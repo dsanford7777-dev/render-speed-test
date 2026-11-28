@@ -144,7 +144,7 @@ export class TwWorld {
       shadowAll(g); g.visible = false; R.add(g); this.tools.push({ g, barrel, heads }); }
     const caneW = M("dxCane", "#3a2418"), knob = M("dxKnob", "#d8b04a", { emissive: "#5a3a08", emissiveIntensity: 0.3 });
     for (let i = 0; i < 2; i++) { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 1, 8).translate(0, -0.5, 0), caneW)); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), knob)); shadowAll(g); g.visible = false; R.add(g); this.canes.push(g); }
-    for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
+    for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
     this.cards = { paper: new CardPool(R, sheetTex(), 24, 0.24, 0.3, NOINK), spark: new CardPool(R, sparkTex(), 40, 0.14, 0.14, AFTERINK), flake: new CardPool(R, flakeTex(), 80, 0.09, 0.09, AFTERINK), nugget: new CardPool(R, nuggetTex(), 30, 0.22, 0.22, NOINK),
       note: new CardPool(R, noteTex(), 60, 0.34, 0.21, NOINK), coin: new CardPool(R, coinTex(), 70, 0.14, 0.14, NOINK), coal: new CardPool(R, coalTex(), 40, 0.24, 0.24, NOINK),
       dot: new CardPool(R, markTex("."), 30, 0.22, 0.22, AFTERINK), comma: new CardPool(R, markTex(","), 30, 0.22, 0.22, AFTERINK), qmark: new CardPool(R, markTex("?"), 30, 0.22, 0.22, AFTERINK), sack: new CardPool(R, sackTex(), 6, 0.5, 0.6, NOINK) };
@@ -216,8 +216,10 @@ export class TwWorld {
       if (!q.rider) return;
       const fwd = V(Math.cos(q.yaw), 0, -Math.sin(q.yaw)), lz = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), toCam = cam.position.clone().sub(h.g.position).setY(0).normalize();
       const side = Math.sign(lz.dot(toCam)) || 1, screenR = fwd.dot(right) >= 0;
-      const seat = h.saddle.getWorldPosition(this.v2).clone(), ow = OUT[q.rider.who] ?? OUT.rider, up = rideUp(ow.o) * SUc;
-      const base = seat.clone().addScaledVector(lz, side * 0.33).addScaledVector(fwd, RIDE_DX * SUc); base.y -= up;
+      // stock seat (Nov 28, Daniel: "fix how the riders ride"): sitting up over the middle of the back, long stirrups, the near
+      // leg down the horse's side; the card stands just outside the saddle skirt so the leg is drawn over it
+      const seat = h.saddle.getWorldPosition(this.v2).clone(), ow = OUT[q.rider.who] ?? OUT.rider, up = rideUp(ow.o, "upright") * SUc;
+      const base = seat.clone().addScaledVector(lz, side * 0.4).addScaledVector(fwd, RIDE_DX * SUc); base.y -= up;
       riders.push({ who: q.rider.who, p: [base.x, base.y, base.z], expr: q.rider.expr, ride: { pose: q.rider.pose ?? 0, mirror: !screenR, tilt: 0 } });
     });
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
@@ -233,8 +235,8 @@ export class TwWorld {
       const mirror = q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;
       if (q.ride) {
-        const pose = Math.round((q.ride.pose ?? 0) * 8) / 8, kkey = `R|${w.key}|${q.expr}|${pose}|${bl}|${lt.toFixed(2)}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", pose, expr: q.expr, blink: bl, light: lt, seed: w.seed }));
+        const pose = Math.round((q.ride.pose ?? 0) * 8) / 8, kkey = `RU|${w.key}|${q.expr}|${pose}|${bl}|${lt.toFixed(2)}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose, expr: q.expr, blink: bl, light: lt, seed: w.seed }));
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}`;

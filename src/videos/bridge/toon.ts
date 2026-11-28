@@ -786,6 +786,9 @@ export type SideOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
+  /** ride mode: "race" = a jockey on short stirrups (Hayes); "upright" = a stock / cavalry seat (Dubois, Nov 28): sitting up
+   *  over the middle of the horse, long stirrups, the near leg hanging down the horse's side, hands low on the reins */
+  seat?: "race" | "upright";
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
   hand?: [number, number];
   /** both arms held out in front, hands at this point (final canvas units): carrying something */
@@ -802,7 +805,7 @@ const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
 /** ride mode draws the figure this far left of the canvas centre (design units): the hip sits at x = 300 - RIDE_DX */
 export const RIDE_DX = 110;
 /** ride mode: the seat (hip) height above the soles in design units: half the leg (short stirrups) */
-export const rideUp = (o: Outfit) => { const H = headBlob(1, BUILD[o.build ?? "adult"].a, 1), HH = 2 * H.b, u = (2 * H.a) / 100; return 0.5 * ((BUILD[o.build ?? "adult"].legs + 0.12) * HH - 4 * u); };
+export const rideUp = (o: Outfit, seat: "race" | "upright" = "race") => { const H = headBlob(1, BUILD[o.build ?? "adult"].a, 1), HH = 2 * H.b, u = (2 * H.a) / 100; return (seat === "upright" ? 0.9 : 0.5) * ((BUILD[o.build ?? "adult"].legs + 0.12) * HH - 4 * u); };
 
 /** hip height of the seated kid in `swing` mode (design units); swingKid seats the torso bottom on the plank */
 const SWING_HIP = 733;
@@ -811,6 +814,7 @@ const SWING_HIP = 733;
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
+  const upright = mode === "ride" && opts.seat === "upright";
   const Bd = BUILD[o.build ?? "adult"], skin = LOOK.skin ?? o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
@@ -844,9 +848,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   } else if (mode === "ride") {
     // a jockey on short stirrups (Hayes, Nov 22): seat RIDE_UP above the soles, knees up and forward, the body folded
     // over the withers; pose 0 = crouched race seat (40 deg) .. 1 = slumped flat over the neck (70 deg); -1 = sitting up
-    hipY = sole - rideUp(o);
-    for (const [dx, near] of [[-5, false], [0, true]] as const) legs.push({ ank: [300 + 0.16 * legLen + dx * u, ankY], pitch: rad(-12), near });
-    lean = 38 + 24 * pose;
+    hipY = sole - rideUp(o, upright ? "upright" : "race");
+    if (upright) { legs.push({ ank: [300 + 0.2 * legLen, ankY], pitch: rad(-6), near: true }); lean = 4 + 6 * pose; }   // the far leg is behind the horse
+    else { for (const [dx, near] of [[-5, false], [0, true]] as const) legs.push({ ank: [300 + 0.16 * legLen + dx * u, ankY], pitch: rad(-12), near }); lean = 38 + 24 * pose; }
   } else if (mode === "swing") {
     hipY = SWING_HIP;
     const a = rad(60 * pose);
@@ -859,6 +863,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   }
   const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
   p.rot = null;
+  if (upright) { const A = legs[0].ank; p.stroke([[300 - 4 * u, hipY + 6 * u], [A[0] + 5 * u, A[1] - 6 * u]], 4.5 * u, "#3a2618"); }   // the stirrup leather, behind the leg
   for (const L of legs) {
     const knee = mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
     const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
@@ -866,6 +871,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     const c = Math.cos(L.pitch), s = Math.sin(L.pitch);
     footStroke(p, [L.ank[0] - 3 * u * c, L.ank[1] - 3 * u * s], [L.ank[0] + 13 * u * c, L.ank[1] + 13 * u * s + 0.5 * u],
       7.5 * u, L.near ? footCol : footCol === INK ? INK : shade(footCol, 0.82));
+  }
+  if (upright) { // the stirrup leather down from the seat and the iron under the ball of the foot
+    const A = legs[0].ank, ball: P2 = [A[0] + 7 * u, A[1] + 4 * u];
+    p.stroke([[ball[0] - 9 * u, ball[1] - 9 * u], [ball[0] - 9 * u, ball[1] + 4 * u], [ball[0] + 9 * u, ball[1] + 4 * u], [ball[0] + 9 * u, ball[1] - 9 * u]], 2.6 * u, "#3a2618");
   }
   // ---- upper body leans about the hip ----
   p.rot = lean ? [rad(lean), 300, hipY] : null;
@@ -881,7 +890,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const rifle = (!!o.rifle || !!o.spear) && (mode === "march" || mode === "stand");
   const B0: P2 = [tcx + 0.72 * T.a, chin + (o.spear ? 1.0 : 0.58) * HH], B1: P2 = o.spear ? [tcx + 0.2 * T.a, crown - 1.0 * HH] : [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near: [P2, P2, P2], far: [P2, P2, P2] | null;
-  if (mode === "ride") { const hN: P2 = [S[0] + 0.62 * HH, S[1] + 0.5 * HH];
+  if (upright) { const hN: P2 = [300 + 0.42 * HH, hipY - 0.22 * HH];   // hands low over the pommel on the reins, elbows bent at the hips
+    near = [S, [S[0] - 0.02 * HH, S[1] + 0.48 * HH], hN]; far = [S, [S[0] - 0.05 * HH, S[1] + 0.44 * HH], [hN[0] - 6 * u, hN[1] - 0.03 * HH]]; }
+  else if (mode === "ride") { const hN: P2 = [S[0] + 0.62 * HH, S[1] + 0.5 * HH];
     near = [S, [S[0] + 0.2 * HH, S[1] + 0.42 * HH], hN]; far = [S, [S[0] + 0.16 * HH, S[1] + 0.36 * HH], [hN[0] - 6 * u, hN[1] - 0.04 * HH]]; }
   else if (mode === "swing") { near = [S, [S[0] + 12 * u, S[1] - 0.16 * HH], [300 + 6 * u, chin - 0.3 * HH]]; far = [S, [S[0] + 8 * u, S[1] - 0.18 * HH], [300 + 2 * u, chin - 0.36 * HH]]; }
   else if (mode === "push") {

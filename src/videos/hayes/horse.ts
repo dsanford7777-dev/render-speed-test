@@ -34,6 +34,9 @@ const plainCloth = (col: string) => ctex("hsPlain" + col, 256, 192, (g) => {
 export class Horse {
   g = new THREE.Group(); body = new THREE.Group(); neck = new THREE.Group(); head = new THREE.Group(); tail = new THREE.Group();
   saddle = new THREE.Object3D(); hands = new THREE.Object3D(); bit = new THREE.Object3D();
+  private raceSaddle!: THREE.Object3D; private mk!: { mesh: (geo: THREE.BufferGeometry, mat: THREE.Material, p?: [number, number, number], r?: [number, number, number], s?: [number, number, number]) => THREE.Mesh; tack: THREE.Material; cyl: (r0: number, r1: number, h: number, n?: number) => THREE.BufferGeometry };
+  /** x of the rider's seat in the body frame: the race saddle sits forward (0.18), a stock saddle over the middle of the back */
+  seatX = 0.18;
   private legs: Leg[] = []; private reins: THREE.Mesh; private hasRider = true; private tack: THREE.Object3D[] = [];
   private m = new THREE.Matrix4(); private v = new THREE.Vector3(); private v2 = new THREE.Vector3();
   /** plain: a saddle cloth in that colour with no race number (War of the Bucket: war horses, the palio) */
@@ -51,7 +54,8 @@ export class Horse {
     this.body.add(mesh(sph(0.33), C, [0.6, 0.0, 0], undefined, [1.1, 1.05, 0.86]));
     // ---- saddle cloth (the number), the little race saddle, the girth ----
     for (const s of [-1, 1]) { const c = mesh(new THREE.PlaneGeometry(0.62, 0.42), cloth, [-0.06, 0.1, s * 0.33], [0, s > 0 ? 0 : Math.PI, 0]); this.body.add(c); this.tack.push(c); }
-    { const sd = mesh(new THREE.BoxGeometry(0.46, 0.06, 0.34), tack, [0.16, 0.39, 0], [0, 0, -0.04]); this.body.add(sd); this.tack.push(sd); }
+    { const sd = mesh(new THREE.BoxGeometry(0.46, 0.06, 0.34), tack, [0.16, 0.39, 0], [0, 0, -0.04]); this.body.add(sd); this.tack.push(sd); this.raceSaddle = sd; }
+    this.mk = { mesh, tack, cyl };
     this.saddle.position.set(0.18, 0.4, 0); this.body.add(this.saddle);
     this.hands.position.set(0.62, 0.52, 0); this.body.add(this.hands);
     // ---- neck (pivot at the withers' front), head, ears, mane ----
@@ -88,6 +92,19 @@ export class Horse {
     }
     // ---- reins: one strip from the bit to the rider's hands, rebuilt each frame ----
     this.reins = mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 5), tack); this.reins.castShadow = false; this.g.add(this.reins);
+  }
+  /** swap the little race saddle for a stock (Western) saddle: seat over the middle of the back, high cantle and horn
+   *  (no skirts: a dark skirt hid the rider's dark trouser leg) (Dubois, Nov 28). Call once after construction. */
+  western() {
+    const { mesh, tack, cyl } = this.mk, i = this.tack.indexOf(this.raceSaddle); if (i >= 0) this.tack.splice(i, 1); this.body.remove(this.raceSaddle);
+    const add = (o: THREE.Object3D) => { this.body.add(o); this.tack.push(o); };
+    add(mesh(new THREE.BoxGeometry(0.56, 0.07, 0.42), tack, [0.0, 0.385, 0]));                       // seat and tree
+    add(mesh(new THREE.BoxGeometry(0.07, 0.16, 0.36), tack, [-0.27, 0.44, 0], [0, 0, 0.28]));          // cantle
+    add(mesh(new THREE.BoxGeometry(0.1, 0.12, 0.3), tack, [0.25, 0.43, 0], [0, 0, -0.2]));             // fork (swells)
+    add(mesh(cyl(0.035, 0.03, 0.1, 8).translate(0, 0.1, 0), tack, [0.29, 0.47, 0]));                     // horn post
+    add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 10), tack, [0.29, 0.58, 0]));                 // horn cap
+    this.seatX = 0.0; this.saddle.position.set(this.seatX, 0.43, 0);
+    this.hands.position.set(this.seatX + 0.2, 0.55, 0);   // the reins run to the rider's hands, low over the horn
   }
   rider(on: boolean, tacked = on) { this.hasRider = on; this.saddle.visible = on; for (const t of this.tack) t.visible = tacked; }
   /** set the gait and drop the horse onto the ground; returns nothing (read saddle/hands/bit via world positions) */
