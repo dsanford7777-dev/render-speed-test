@@ -284,7 +284,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...right at the foot of the mountain: crane up and back: the headframe small at the foot of the towering face
   foot: (s, f) => ({ light: "day", dof: 0, focus: HEAD_F, cart: CART_AT(0.55), shadowR: 260,
     cam: mv(s, f, { pos: Ds(MINE[0] - 18, PAD_Y + 6, MINE[2] - 40), look: add(HEAD_F, 0, 4, 20), fov: 54, roll: 0.04 }, { pos: Ds(MINE[0] - 26, PAD_Y + 20, MINE[2] - 84), look: add(HEAD_F, -8, 24, 70), fov: 56, roll: -0.03 }),
-    subjects: [["the mine", HEAD_F, 3], ["the mountain", FACE_AT(40, 0.05), 20]] }),
+    subjects: [["the mine", HEAD_F, 3]] }),
   // The Mammoth Mine dug out over $3 million: the full cart rolls along the rails, miners pushing, glints
   mammoth: (s, f) => { const u = clamp01(t(f - s.a) / 3), c = CART_AT(0.95 - 0.5 * u), m1 = add(c, 1.3, PAD_Y - c[1], -0.2);
     return { light: "day", dof: 0.3, focus: add(c, 0, 1, 0), cart: c, glints: cartGlints(c),
