@@ -135,7 +135,7 @@ const BOARD: V3 = Rm(MAP.x, MAP.y, 3.49);
 const LAMP_K: V3 = Rm(BED[0] + 1.6, 1.2, BED[2]);
 /** the canyon: Ruth's camp, the Needle */
 const CAMPP: V3 = gC(CAMP[0], CAMP[2]);
-const NEEDLE_TOP: V3 = Cn(NEEDLE[0], canyonY(NEEDLE[0], NEEDLE[2]) + NEEDLE_H * 0.7, NEEDLE[2]);
+const NEEDLE_TOP: V3 = Cn(NEEDLE[0], canyonY(NEEDLE[0], NEEDLE[2]) + NEEDLE_H * 0.3, NEEDLE[2]);
 /** the trail: a point k (0..1) along it */
 const trailAt = (k: number): V3 => { const n = TRAIL.length - 1, u = clamp01(k) * n, i = Math.min(n - 1, Math.floor(u)), r = u - i, a = TRAIL[i], b = TRAIL[i + 1]; return gD(a[0] + (b[0] - a[0]) * r, a[2] + (b[2] - a[2]) * r); };
 
@@ -148,8 +148,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the mountain", FACE_AT(-14, 0.7), 20]] }),
   // ...and the real gold was at the bottom: whip down to the foot: the mine, ore glinting in the cart
   bottom: (s, f) => { const c = CART_AT(0.9);
-    return { light: "day", dof: 0.3, focus: c, cart: c, glints: cartGlints(c), shadowR: 120,
-      cam: kick(snap(add(c, -6, 3.2, -11), add(c, 6, 4.0, 10), f, s.a, { fov: 50, roll: -0.05 }, 1.6, 6), f, W(0, "bottom"), 0.9),
+    return { light: "day", dof: 0, focus: c, cart: c, glints: cartGlints(c).map(([p, g]) => [p, g * 3] as [V3, number]), shadowR: 120,
+      cam: kick(snap(add(c, -10, 7, -28), add(c, 0, 3.5, 0), f, s.a, { fov: 54, roll: -0.05 }, 1.4, 6), f, W(0, "bottom"), 0.9),
       subjects: [["the ore cart", add(c, 0, 0.9, 0), 0.8], ["the headframe", HEAD_F, 3]] }; },
   // You see, an old German prospector in Phoenix named Jacob Waltz: the street, Waltz walking, the camera tracking him
   waltz: (s, f) => { const u = t(f - s.a), x = 10 + 0.9 * u, p = ST(x);
@@ -180,7 +180,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(WH, -6, 4.0, -16), look: add(WH, 0, 1.2, 3), fov: 52, roll: 0.05 }, { pos: add(WH, -5, 2.6, -13), look: add(WH, 0, 1.4, 3), fov: 52, roll: -0.03 }),
       subjects: [["Waltz's adobe", add(WH, 0, 1.8, 0), 2]] }; },
   // A neighbor, Julia Thomas, took him in: at her door in the rain, her arm round the soaked old man
-  julia: (s, f) => { const jp = add(JDOOR, -0.4, 0, -0.6), wp = add(JDOOR, 0.45, 0, -0.9);
+  julia: (s, f) => { const jp = add(JDOOR, -0.35, 0, -0.6), wp = add(JDOOR, 0.35, 0, -0.9);
     return { light: "storm", dof: 0.6, focus: L3(head(jp), head(wp), 0.5), puffs: rain(f, add(JDOOR, 0, 2.5, -3), 16),
       people: [P("julia", jp, "nervous", 1, { hw: [add(wp, -0.12, 1.35, 0)] }), P("waltz", wp, "pained", -1, { headTilt: 0.1 })],
       cam: mv(s, f, { pos: add(JDOOR, -0.4, 1.15, -4.0), look: add(JDOOR, 0.05, 1.15, 0), fov: 50, roll: -0.04 }, { pos: add(JDOOR, -0.3, 1.15, -3.6), look: add(JDOOR, 0.05, 1.15, 0), fov: 50, roll: 0.03 }),
@@ -209,7 +209,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   looking: (s, f) => { const u = t(f - s.a), x = -60 - 1.8 * u, z = 20;
     return { light: "day", dof: 0, focus: gD(x + 3.4, z), cart: null,
       horses: [horseD(0, x, z, -1.8, "walk", "julia", "stern"), horseD(1, x + 3.4, z - 1.6, -1.8, "walk", "rhine", "neutral"), horseD(2, x + 6.8, z, -1.8, "walk", "herman", "neutral")],
-      cam: { pos: add(gD(x + 3.4, z), 0, 2.2, -12.5), look: add(gD(x + 3.4, z), 0, 3.2, 10), fov: 52, roll: -0.04 + 0.06 * smooth(u / 2) },
+      cam: { pos: add(gD(x + 3.4, z), 0, 2.3, -14.5), look: add(gD(x + 3.4, z), 0, 3.3, 10), fov: 52, roll: -0.04 + 0.06 * smooth(u / 2) },
       subjects: [["Julia's party", add(gD(x + 3.4, z), 0, 2.4, 0), 1.2]] }; },
   // Nothing.: the three of them on foot among the boulders under the face, hands on hips, looking about
   nothing: (s, f) => { const a = gD(-70, 128), b = gD(-68.6, 129.2), c = gD(-71.5, 129.6);
@@ -251,10 +251,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(rp, -1.6, 0.9, -6.2), look: add(rp, -0.3, 2.6, 6), fov: 50, roll: 0.04 }, { pos: add(rp, -1.3, 1.0, -5.4), look: add(rp, -0.3, 2.6, 6), fov: 50, roll: -0.03 }),
       subjects: [["Ruth", head(rp), 0.25], ["Weaver's Needle", NEEDLE_TOP, 30]] }; },
   // ...walked in with a map...: close: the map in his hands
-  map: (s, f) => { const rp = add(CAMPP, -1.2, 0, -2.6), mp = add(rp, 0.05, 1.15, -0.28);
+  map: (s, f) => { const rp = add(CAMPP, -1.2, 0, -2.6), mp = add(rp, 0.05, 1.05, -0.28);
     return { light: "canyon", dof: 0.8, focus: mp, camp: true, people: [P("ruth", rp, "stern", 0, { hw: [add(mp, 0.28, -0.02, -0.02), add(mp, -0.28, -0.02, -0.02)] })],
       cards: [{ kind: "map", p: mp, spin: -0.05, s: 1.0 }],
-      cam: kick(snap(add(mp, -0.25, -0.2, -1.9), add(mp, 0, -0.32, 0), f, s.a, { fov: 50, roll: 0.05 }, 1.6, 6), f, W(7, "map"), 0.6),
+      cam: kick(mv(s, f, { pos: add(mp, -0.3, 0.05, -1.95), look: add(mp, 0, 0.03, 0), fov: 50, roll: 0.05 }, { pos: add(mp, -0.26, 0.05, -1.85), look: add(mp, 0, 0.03, 0), fov: 50, roll: -0.03 }), f, W(7, "map"), 0.6),
       subjects: [["the map", mp, 0.12]] }; },
   // ...and never walked out.: the camp, empty; the tent, the cold fire ring, the canyon going on to the Needle
   gone: (s, f) => ({ light: "canyon", dof: 0, focus: add(CAMPP, 2, 1, 2), camp: true,
@@ -276,15 +276,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the board", BOARD, 0.4]] }),
   // About a year after the Dutchman died, miners struck gold right at the foot of the mountain: Goldfield, 1892;
   // miners at the shaft, the cart full of ore, gold glinting
-  year: (s, f) => { const c = CART_AT(0.55), m1 = Ds(c[0] + 1.4, PAD_Y, c[2] - 0.9), m2 = Ds(c[0] - 1.15, PAD_Y, c[2] - 0.7);
+  year: (s, f) => { const c = CART_AT(0.55), m1 = Ds(c[0] + 1.15, PAD_Y, c[2] - 0.9), m2 = Ds(c[0] - 1.15, PAD_Y, c[2] - 0.7);
     return { light: "day", dof: 0.4, focus: L3(head(m1), add(c, 0, 1, 0), 0.5), cart: c, glints: cartGlints(c),
       people: [P("miner1", m1, "grin", -1, { hw: [add(c, 0.55, 1.05, -0.35)] }), P("miner2", m2, "laugh", 1)],
       cam: mv(s, f, { pos: add(c, 0.1, 1.5, -6.8), look: add(c, 0.1, 1.25, 0), fov: 54, roll: -0.05 }, { pos: add(c, 0.1, 1.45, -6.2), look: add(c, 0.1, 1.25, 0), fov: 54, roll: 0.04 }),
       subjects: [["the miners", head(m1), 0.3], ["the ore", add(c, 0, 1.0, 0), 0.6]] }; },
   // ...right at the foot of the mountain: crane up and back: the headframe small at the foot of the towering face
   foot: (s, f) => ({ light: "day", dof: 0, focus: HEAD_F, cart: CART_AT(0.55), shadowR: 260,
-    cam: mv(s, f, { pos: Ds(MINE[0] - 18, PAD_Y + 6, MINE[2] - 40), look: add(HEAD_F, 0, 4, 20), fov: 54, roll: 0.04 }, { pos: Ds(MINE[0] - 26, PAD_Y + 26, MINE[2] - 96), look: add(HEAD_F, -10, 40, 80), fov: 56, roll: -0.03 }),
-    subjects: [["the mine", HEAD_F, 3], ["the mountain", FACE_AT(40, 0.7), 20]] }),
+    cam: mv(s, f, { pos: Ds(MINE[0] - 18, PAD_Y + 6, MINE[2] - 40), look: add(HEAD_F, 0, 4, 20), fov: 54, roll: 0.04 }, { pos: Ds(MINE[0] - 26, PAD_Y + 20, MINE[2] - 84), look: add(HEAD_F, -8, 24, 70), fov: 56, roll: -0.03 }),
+    subjects: [["the mine", HEAD_F, 3], ["the mountain", FACE_AT(40, 0.3), 20]] }),
   // The Mammoth Mine dug out over $3 million: the full cart rolls along the rails, miners pushing, glints
   mammoth: (s, f) => { const u = clamp01(t(f - s.a) / 3), c = CART_AT(0.95 - 0.5 * u), m1 = add(c, 1.3, PAD_Y - c[1], -0.2);
     return { light: "day", dof: 0.3, focus: add(c, 0, 1, 0), cart: c, glints: cartGlints(c),
@@ -332,7 +332,7 @@ function hookSt(f: number): St3 {
   const p = HOOK_P, c0: Cam = { pos: add(p, -1.2, 1.0, -3.3), look: add(p, -0.3, 1.46, 0), fov: 60, roll: 0.03 };
   return { light: "today", dof: 0.4, focus: head(p), cart: null, closeup: true,
     people: [P("hiker2", p, "grin", 1, { headTilt: -0.08, hw: [add(p, 0.4, 1.05, -0.3)] })], cards: [{ kind: "map", p: add(p, 0.38, 1.12, -0.32), spin: 0.1, s: 0.9 }],
-    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.04) }, f, 0, 14, smooth, 0), subjects: [["the gold hunter", head(p), 0.25], ["the mountain", FACE_AT(-36, 0.6), 20]] };
+    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.04) }, f, 0, 14, smooth, 0), subjects: [["the gold hunter", head(p), 0.25], ["the mountain", FACE_AT(-36, 0.02), 20]] };
 }
 /** the house kit, for the long-form */
 export { clamp01, smooth, expo, L3, move, orb, orbit, snap, kick, t as secs, P, walker, horseD, add, head, hookSt, gD, gT, gC, FACE_AT, HEAD_F, CART_AT, cartGlints, ST, JDOOR, WH, BEDP, BOXP, CTR, BOARD, LAMP_K, CAMPP, NEEDLE_TOP, trailAt, rain };
