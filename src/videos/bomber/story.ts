@@ -170,7 +170,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the crew", Fd(0, 1.6, 4), 1.5]] }),
   // They were headed for Nebraska: the operations board, the route from Pendleton to Grand Island
   route: (s, f) => ({ light: "ops", dof: 0, focus: BOARD, page: "route", key: Rm(0, 2.6, 1),
-    cam: mv(s, f, { pos: Rm(0.5, 1.85, -2.6), look: Rm(0.2, 1.85, 3.86), fov: 46, roll: 0.04 }, { pos: Rm(-0.3, 1.85, -1.9), look: Rm(-0.2, 1.85, 3.86), fov: 44, roll: -0.03 }),
+    cam: mv(s, f, { pos: Rm(0.5, 1.85, -2.6), look: Rm(0.2, 1.35, 3.86), fov: 46, roll: 0.04 }, { pos: Rm(-0.3, 1.85, -1.9), look: Rm(-0.2, 1.35, 3.86), fov: 44, roll: -0.03 }),
     subjects: [["the route", BOARD, 0.4]] }),
   // ...and then the war in Europe: the bomber climbing away into the last light
   europe: (s, f) => ({ light: "skydusk", dof: 0, focus: cruise(f, s.a, 0, 0, 0, 42).p, planes: [cruise(f, s.a, 0, 0, 0, 42, { pitch: 0.08, lights: 1, exhaust: 0.5 })],
@@ -235,9 +235,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: add(WMID, 6, 3, 8), look: Pk(4, 6, -20), fov: 56, roll: 0.04 }, { pos: add(WMID, 6, 14, 12), look: Pk(4, 0, -30), fov: 58, roll: -0.03 }),
     subjects: [["the trees far below", Pk(-60, 8, 0), 300]] }),
   // ...under snow: winter, the pieces half buried, snow blowing
-  snow: (s, f) => ({ light: "winter", dof: 0.4, focus: TAILMID, wreck: "od", snow: "heavy",
-    cam: mv(s, f, { pos: add(TAILMID, 4.5, 2.6, -8.5), look: add(TAILMID, -0.5, 0.2, 0), fov: 52, roll: 0.05 }, { pos: add(TAILMID, 3.5, 2.2, -7.6), look: add(TAILMID, -0.8, 0.2, 0), fov: 52, roll: -0.03 }),
-    subjects: [["the tail", TAILMID, 6]] }),
+  snow: (s, f) => ({ light: "winter", dof: 0.3, focus: FIN, wreck: "od", snow: "heavy",
+    cam: mv(s, f, { pos: add(FIN, 7.5, 4.5, -13), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: 0.05 }, { pos: add(FIN, 6.2, 4.0, -11.5), look: add(FIN, 0.5, -0.8, 0), fov: 50, roll: -0.03 }),
+    subjects: [["the fin", FIN, 4.5]] }),
   // ...it looked just like the rocks: a slow slide across the rubble, the drab skin among the stones
   rocks: (s, f) => ({ light: "alpine", dof: 0.6, focus: add(WMID, -3, 0.5, 3), wreck: "od", snow: "light",
     cam: mv(s, f, { pos: add(WMID, 1, 2.4, -4.5), look: add(WMID, -2, 0.4, 3.5), fov: 50, roll: -0.05 }, { pos: add(WMID, -2.5, 2.2, -4.2), look: add(WMID, -4.5, 0.4, 3.5), fov: 50, roll: 0.04 }),
@@ -274,8 +274,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Two years of sun and snow had worn the paint off: time passing on the tail: the drab paint patchy, the metal coming through
   worn: (s, f) => { const u = (f - s.a) / Math.max(1, s.b - s.a);
     return { light: u < 0.33 ? "winter" : "alpine", dof: 0.5, focus: TAILMID, wreck: u < 0.33 ? "od" : u < 0.7 ? "worn" : "bare", snow: u < 0.33 ? "heavy" : "light",
-      cam: mv(s, f, { pos: add(TAILMID, -4.5, 2.8, -8.0), look: add(TAILMID, 0.4, 0.4, 0), fov: 50, roll: -0.04 }, { pos: add(TAILMID, -3.2, 2.4, -6.8), look: add(TAILMID, 0.4, 0.5, 0), fov: 50, roll: 0.04 }),
-      subjects: [["the tail", TAILMID, 6]] }; },
+      cam: mv(s, f, { pos: add(FIN, -4.5, 3.2, -11.5), look: add(FIN, -0.6, -0.6, 0), fov: 48, roll: -0.04 }, { pos: add(FIN, -3.6, 2.8, -9.8), look: add(FIN, -0.6, -0.6, 0), fov: 48, roll: 0.04 }),
+      subjects: [["the fin", FIN, 4.5]] }; },
   // The bare metal was shining: the fin, bare aluminium, blazing in the sun
   bare: (s, f) => ({ light: "alpine", dof: 0.6, focus: FIN, wreck: "bare", glint: 0.7, glintSize: 1.6, snow: "light",
     cam: kick(snap(add(FIN, 2.6, 1.4, -5.6), FIN, f, s.a, { fov: 46, roll: 0.06 }, 1.6, 6), f, W(9, "shining"), 0.8),
