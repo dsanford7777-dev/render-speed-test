@@ -12,7 +12,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, BED, DESERT_SUN, DUSK_SUN, TOWN_SUN, CANYON_SUN } from "./place";
+import { V3, FPS, SET, BED, DESERT_SUN, DUSK_SUN, TOWN_SUN, CANYON_SUN, groundY, townY, canyonY } from "./place";
 import { buildDesert, buildTown, buildRoom, buildCanyon, DesertSet, TownSet, RoomSet, CanyonSet, RoomKind } from "./lsets";
 import { boardTex } from "./lpaint";
 import type { St3, CardKind, Person3 } from "./story";
@@ -21,13 +21,13 @@ type Light = St3["light"];
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
   // the Sonoran desert at midday: hard sun, warm ground bounce, blue shade
-  day: { ...D, fogNear: 300, fogFar: 2600, lit: [1.5, 1.38, 1.18], shade: [0.46, 0.44, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.6, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b89a72", fog: "#e2dccc" },
+  day: { ...D, fogNear: 300, fogFar: 2600, lit: [1.5, 1.38, 1.18], shade: [0.5, 0.43, 0.42], lift: [0.08, 0.065, 0.06], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.6, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b89a72", fog: "#e2dccc" },
   // today: the same, a touch cleaner
-  today: { ...D, fogNear: 320, fogFar: 2800, lit: [1.46, 1.38, 1.22], shade: [0.46, 0.46, 0.6], lift: [0.07, 0.06, 0.09], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#b89a72", fog: "#e4e0d2" },
+  today: { ...D, fogNear: 320, fogFar: 2800, lit: [1.46, 1.38, 1.22], shade: [0.5, 0.44, 0.44], lift: [0.08, 0.065, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#b89a72", fog: "#e4e0d2" },
   // the desert at sunset: the face glows orange, long blue shadows
-  dusk: { ...D, fogNear: 260, fogFar: 2400, lit: [1.5, 1.0, 0.7], shade: [0.32, 0.28, 0.46], lift: [0.06, 0.04, 0.08], charTint: [1.08, 0.92, 0.82], sideTint: [0.92, 0.84, 0.88], hemiI: 0.5, sunI: 2.2, sunCol: "#ffb070", sky: "#9a7a9a", ground: "#8a5a3a", fog: "#d8a888" },
+  dusk: { ...D, fogNear: 260, fogFar: 2400, lit: [1.5, 1.0, 0.7], shade: [0.38, 0.28, 0.34], lift: [0.06, 0.04, 0.05], charTint: [1.08, 0.92, 0.82], sideTint: [0.92, 0.84, 0.88], hemiI: 0.5, sunI: 2.2, sunCol: "#ffb070", sky: "#9a7a9a", ground: "#8a5a3a", fog: "#d8a888" },
   // Phoenix by day, and in the 1891 storm (flat grey light, rain)
-  town: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.46, 0.44, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b09070", fog: "#e2dccc" },
+  town: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.5, 0.43, 0.42], lift: [0.08, 0.065, 0.06], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b09070", fog: "#e2dccc" },
   storm: { ...D, fogNear: 60, fogFar: 700, lit: [0.96, 0.98, 1.04], shade: [0.46, 0.48, 0.56], lift: [0.06, 0.07, 0.09], charTint: [0.96, 0.96, 1.0], sideTint: [0.9, 0.9, 0.95], hemiI: 0.95, sunI: 0.7, sunCol: "#d8dce4", sky: "#8a8e9a", ground: "#5a5048", fog: "#8a8c94" },
   // inside: the sickroom at night (the lamp), the store (the doorway), the newspaper office, the geologist's office
   sick: { ...D, fogNear: 30, fogFar: 200, lit: [0.98, 0.84, 0.62], shade: [0.24, 0.2, 0.22], lift: [0.04, 0.035, 0.05], charTint: [1.06, 0.95, 0.82], sideTint: [0.92, 0.85, 0.8], hemiI: 0.36, sunI: 0, sunCol: "#ffd8a0", sky: "#6a5040", ground: "#2a1e16", fog: "#120c0a" },
@@ -35,8 +35,8 @@ const LP: Record<Light, LightPreset> = {
   news: { ...D, fogNear: 30, fogFar: 200, lit: [1.04, 1.0, 0.92], shade: [0.32, 0.31, 0.34], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.93], sideTint: [0.92, 0.9, 0.9], hemiI: 0.6, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
   geo: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.1, 1.06], shade: [0.4, 0.4, 0.44], lift: [0.06, 0.06, 0.07], charTint: [1.0, 0.99, 0.97], sideTint: [0.93, 0.93, 0.94], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#e0e0dc", ground: "#8a7a68", fog: "#3a3a38" },
   // inside the range: the canyon by day (1931) and today
-  canyon: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.44, 0.42, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.6, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#a88a6a", fog: "#e0d6c6" },
-  ctoday: { ...D, fogNear: 280, fogFar: 2400, lit: [1.46, 1.38, 1.22], shade: [0.46, 0.46, 0.6], lift: [0.07, 0.06, 0.09], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#a88a6a", fog: "#e4e0d2" },
+  canyon: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.5, 0.43, 0.42], lift: [0.08, 0.065, 0.06], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.6, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#a88a6a", fog: "#e0d6c6" },
+  ctoday: { ...D, fogNear: 280, fogFar: 2400, lit: [1.46, 1.38, 1.22], shade: [0.5, 0.44, 0.44], lift: [0.08, 0.065, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#a88a6a", fog: "#e4e0d2" },
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#e2dccc", today: "#e4e0d2", dusk: "#d8a888", town: "#e2dccc", storm: "#8a8c94", sick: "#120c0a", store: "#2a2018", news: "#2a2420", geo: "#3a3a38", canyon: "#e0d6c6", ctoday: "#e4e0d2" };
@@ -110,7 +110,7 @@ export class LdWorld {
   private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
-  private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
+  private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number; bg: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -200,7 +200,7 @@ export class LdWorld {
       riders.push({ who: q.rider.who, p: [base.x, base.y, base.z], expr: q.rider.expr, ride: { pose: q.rider.pose ?? 0, mirror: !screenR, tilt: 0 } });
     });
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ name: q.who, p: q.p, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1) }));
+    this.lastPeople = people.map(({ q }) => ({ name: q.who, p: q.p, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), bg: !!q.extra }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -274,6 +274,19 @@ export class LdWorld {
       if (head.frac > 0.02 && head.h > 1.6 && !st.closeup) out.push(`${q.name}: face fills the screen`);
       if (!q.extra && head.frac >= 0 && head.frac <= 0.02 && body.frac <= 0.12) out.push(`${q.name}: not in shot at all`);
     }
+    // anyone whose head is behind scenery (a boulder, a wall) from the camera: half-hidden people read as buried
+    for (const q of this.lastPeople) {
+      if (q.bg) continue;
+      const hc = V(q.p[0], q.p[1] + 1.45 * q.s, q.p[2]); p.copy(hc).project(cam); if (p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1) continue;
+      const dir = hc.clone().sub(cam.position), dist = dir.length();
+      this.ray.set(cam.position, dir.normalize()); this.ray.far = dist; this.ray.camera = cam; this.ray.layers.set(0); this.ray.layers.enable(NOINK);
+      const hit = this.ray.intersectObject(this.root, true).find((h) => { const m = h.object as THREE.Mesh, mat = m.material as THREE.Material; if (!m.isMesh) return false; let o: THREE.Object3D | null = m; while (o) { if (!o.visible) return false; o = o.parent; }
+        return !(Array.isArray(mat) ? false : mat.transparent || (mat as THREE.Material & { alphaTest?: number }).alphaTest > 0 || mat.colorWrite === false); });
+      if (hit && hit.distance < dist - 0.6) out.push(`${q.name}: behind scenery (${(dist - hit.distance).toFixed(1)} m in front of the face)`);
+    }
+    // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
+    { const c = cam.position, set = SETOF[st.light], g = set === "desert" ? groundY(c.x - SET.desert[0], c.z) : set === "town" ? townY(c.x - SET.town[0], c.z) : set === "canyon" ? canyonY(c.x - SET.canyon[0], c.z) : -1e9;
+      if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
       p.copy(v3).project(cam);
