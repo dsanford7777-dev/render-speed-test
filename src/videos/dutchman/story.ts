@@ -209,7 +209,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   looking: (s, f) => { const u = t(f - s.a), x = -60 - 1.8 * u, z = 20;
     return { light: "day", dof: 0, focus: gD(x + 3.4, z), cart: null,
       horses: [horseD(0, x, z, -1.8, "walk", "julia", "stern"), horseD(1, x + 3.4, z - 1.6, -1.8, "walk", "rhine", "neutral"), horseD(2, x + 6.8, z, -1.8, "walk", "herman", "neutral")],
-      cam: { pos: add(gD(x + 3.4, z), 0, 2.3, -14.5), look: add(gD(x + 3.4, z), 0, 3.3, 10), fov: 52, roll: -0.04 + 0.06 * smooth(u / 2) },
+      cam: { pos: add(gD(x + 3.4, z), 0, 2.4, -16.5), look: add(gD(x + 3.4, z), 0, 3.4, 10), fov: 52, roll: -0.04 + 0.06 * smooth(u / 2) },
       subjects: [["Julia's party", add(gD(x + 3.4, z), 0, 2.4, 0), 1.2]] }; },
   // Nothing.: the three of them on foot among the boulders under the face, hands on hips, looking about
   nothing: (s, f) => { const a = gD(-70, 128), b = gD(-68.6, 129.2), c = gD(-71.5, 129.6);
@@ -284,7 +284,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...right at the foot of the mountain: crane up and back: the headframe small at the foot of the towering face
   foot: (s, f) => ({ light: "day", dof: 0, focus: HEAD_F, cart: CART_AT(0.55), shadowR: 260,
     cam: mv(s, f, { pos: Ds(MINE[0] - 18, PAD_Y + 6, MINE[2] - 40), look: add(HEAD_F, 0, 4, 20), fov: 54, roll: 0.04 }, { pos: Ds(MINE[0] - 26, PAD_Y + 20, MINE[2] - 84), look: add(HEAD_F, -8, 24, 70), fov: 56, roll: -0.03 }),
-    subjects: [["the mine", HEAD_F, 3], ["the mountain", FACE_AT(40, 0.3), 20]] }),
+    subjects: [["the mine", HEAD_F, 3], ["the mountain", FACE_AT(40, 0.05), 20]] }),
   // The Mammoth Mine dug out over $3 million: the full cart rolls along the rails, miners pushing, glints
   mammoth: (s, f) => { const u = clamp01(t(f - s.a) / 3), c = CART_AT(0.95 - 0.5 * u), m1 = add(c, 1.3, PAD_Y - c[1], -0.2);
     return { light: "day", dof: 0.3, focus: add(c, 0, 1, 0), cart: c, glints: cartGlints(c),
@@ -332,7 +332,7 @@ function hookSt(f: number): St3 {
   const p = HOOK_P, c0: Cam = { pos: add(p, -1.2, 1.0, -3.3), look: add(p, -0.3, 1.46, 0), fov: 60, roll: 0.03 };
   return { light: "today", dof: 0.4, focus: head(p), cart: null, closeup: true,
     people: [P("hiker2", p, "grin", 1, { headTilt: -0.08, hw: [add(p, 0.4, 1.05, -0.3)] })], cards: [{ kind: "map", p: add(p, 0.38, 1.12, -0.32), spin: 0.1, s: 0.9 }],
-    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.04) }, f, 0, 14, smooth, 0), subjects: [["the gold hunter", head(p), 0.25], ["the mountain", FACE_AT(-36, 0.02), 20]] };
+    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.04) }, f, 0, 14, smooth, 0), subjects: [["the gold hunter", head(p), 0.25]] };
 }
 /** the house kit, for the long-form */
 export { clamp01, smooth, expo, L3, move, orb, orbit, snap, kick, t as secs, P, walker, horseD, add, head, hookSt, gD, gT, gC, FACE_AT, HEAD_F, CART_AT, cartGlints, ST, JDOOR, WH, BEDP, BOXP, CTR, BOARD, LAMP_K, CAMPP, NEEDLE_TOP, trailAt, rain };

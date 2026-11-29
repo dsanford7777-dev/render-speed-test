@@ -18,7 +18,7 @@ export const BOARDS: Record<string, React.FC<G>> = {
   papers: checks([{ s: "Naturalization papers" }, { s: "Census records", cue: [4, "census"] }, { s: "Grain receipts", cue: [4, "grain"] }], { top: "Jacob Waltz was real", topCol: INK, size: 80 }),
   deutsch: say([{ s: "\"Dutchman\"", size: 150, col: INK }, { s: "from DEUTSCH = German", cue: [5, "deutsch"], size: 110, col: RED }], { m: 2 }),
   // ---------------- 2 the flood ----------------
-  flood1891: num("1891", "the biggest Salt River flood on record", { col: RED, m: 4, size: 300, sub: "Waltz was around 80", subCue: [8, "around"] }),
+  flood1891: num("1891", "biggest flood on record", { col: RED, m: 4, size: 300, sub: "Waltz was around 80", subCue: [8, "around"] }),
   juliacard: checks([{ s: "Born in Louisiana" }, { s: "German parents", cue: [9, "german"] }, { s: "Spoke his language", cue: [9, "spoke"] }], { top: "Julia Thomas", topCol: INK, size: 80 }),
   // ---------------- 3 the box under the bed ----------------
   lbs: num("48 lbs", "of gold ore under his bed", { col: GOLD, m: 4, size: 280, sub: "by the accounts of people who were there", subCue: [11, "accounts"] }),

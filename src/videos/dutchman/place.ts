@@ -60,7 +60,7 @@ export const ROAD_Z = 74, ROAD_W = 9, FRONT_Z = 92;
 /** the trail up the talus (searchers and hikers): from TRAIL0 zig-zagging up to TRAIL1 */
 export const TRAIL: V3[] = [[-30, 0, 120], [-42, 0, 140], [-26, 0, 158], [-44, 0, 176], [-30, 0, 192], [-46, 0, 206]];
 /** spots the cameras use and the cast stands: kept clear of saguaros and bushes */
-export const CLEAR: [number, number, number][] = [[0, -60, 30], [-38, 160, 22], [70, 100, 44], [0, 74, 10], [-80, 40, 16], [-70, 128, 14], [-70, 200, 11], [-31, 103, 9]];
+export const CLEAR: [number, number, number][] = [[0, -60, 30], [-38, 160, 22], [70, 100, 44], [0, 74, 10], [-80, 40, 16], [-70, 128, 14], [-70, 200, 11], [-31, 103, 9], [-74, 22, 14], [-64, 20, 13]];
 export const DESERT_SUN: V3 = [-0.55, 0.62, -0.56];
 export const DUSK_SUN: V3 = [-0.86, 0.16, -0.48];
 

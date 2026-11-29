@@ -38,7 +38,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   upT: (s, f) => { const u = tt(s, f), a = trailAt(0.1 + 0.01 * u), b = trailAt(0.085 + 0.01 * u);
     return { light: "today", dof: 0.2, focus: head(a), cart: null,
       people: [walker("hiker", a[0], a[1], a[2], -0.01, 0, "grin", { side: { phase: (u * 0.8) % 1, mirror: true, stride: 0.6 } }), walker("hiker3", b[0], b[1], b[2], -0.01, 0, "neutral", { side: { phase: (u * 0.8 + 0.4) % 1, mirror: true, stride: 0.6 } })],
-      cam: mv(s, f, { pos: add(a, 5, 1.6, -11), look: add(a, 0, 4, 12), fov: 40, roll: 0.02 }, { pos: add(a, 4, 2.2, -10), look: add(a, 0, 5, 14), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(a, 3.5, 1.3, -8), look: add(a, 0.5, 2.2, 12), fov: 42, roll: 0.02 }, { pos: add(a, 3.0, 1.5, -7.4), look: add(a, 0.5, 2.6, 12), fov: 42, roll: -0.02 }),
       subjects: [["the hikers", head(a), 0.6]] }; },
   // the subscribe ask (card on the right): the mountain at sunset, the light on the face
   hookL: (s, f) => ({ light: "dusk", dof: 0, focus: FACE_AT(40, 0.7), cart: null, shadowR: 260,
