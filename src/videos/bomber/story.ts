@@ -336,7 +336,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: add(p, 0.5, 5, -34), look: add(p, 0, 5, 60), fov: 48, roll: -0.04 },
       subjects: [["the bomber", p, 6], ["the ridge", Pk(WRECK_X, crestY(WRECK_X) - 4, CREST_Z), 20]] }; },
   // loop: back to the opening frame over the clouds (the subscribe card plays here)
-  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, -2, 0.6, -2), look: add(c0.look, 0, -3, 13) };
+  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, 12, -0.5, -3), look: add(c0.look, 0, 4.5, 8) };
     // the card and the mascot play over the left of frame: the bomber is held on the right, then settles to frame 0
     return { ...st, cam: f < s.b - 10 ? move({ ...hold, pos: add(hold.pos, -1.5, 0.5, -2) }, hold, f, s.a, s.a + 20, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
 };
