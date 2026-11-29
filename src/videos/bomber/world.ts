@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, rideUp, RIDE_DX } from "../bridge/toon";
-import { Horse, COATS, Coat } from "../hayes/horse";
+import { Horse, COATS } from "../hayes/horse";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
@@ -18,6 +18,7 @@ import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY } f
 import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind } from "./bsets";
 import { boardTex } from "./bpaint";
 import { B17, Cub, Wreck } from "./b17";
+import { Cow } from "./cow";
 import type { St3, CardKind, Person3 } from "./story";
 type Light = St3["light"];
 
@@ -94,7 +95,6 @@ const OUT: Record<string, Who> = {
 export const CREW = ["ronaghan", "tilotta", "phillips", "suppes", "hinds", "shepard", "newburn", "miller", "bell", "penick"];
 /** the horses: the two cowboys', four of the recovery party's */
 export const HORSES = [{ coat: COATS.bay, key: "hb" }, { coat: COATS.chestnut, key: "hk" }, { coat: COATS.grey, key: "h3" }, { coat: COATS.darkbay, key: "h4" }, { coat: COATS.bay, key: "h5" }, { coat: COATS.black, key: "h6" }];
-const HEREFORD: Coat = { body: "#8a3a22", dark: "#5a2416", legs: "#8a3a22", blaze: true }, BLACKCOW: Coat = { body: "#2a2224", dark: "#1a1416", legs: "#2a2224", blaze: true };
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -121,7 +121,7 @@ export class BmWorld {
   private peak: PeakSet; private field: FieldSet; private room: RoomSet; private sky: SkySet;
   private grassP: Grass; private grassF: Grass;
   private planes: B17[] = []; private cub: Cub; wreck: Wreck;
-  private horses: Horse[] = []; private cows: Horse[] = []; private v2 = new THREE.Vector3();
+  private horses: Horse[] = []; private cows: Cow[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
   private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
@@ -141,11 +141,8 @@ export class BmWorld {
     this.cub = new Cub(); this.cub.g.visible = false; R.add(this.cub.g);
     this.wreck = new Wreck((x, z) => fineY(WRECK_X + x, WRECK_Z + z)); this.wreck.g.position.set(SET.peak[0] + WRECK_X, 0, WRECK_Z); this.peak.group.add(this.wreck.g);
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, "#5a4a32"); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
-    // cattle: the horse model made stocky (shorter, wider, a white face) with short horns
-    const horn = M("bmHorn", "#e8e0cc");
-    for (let i = 0; i < 12; i++) { const c = new Horse(i % 4 === 3 ? BLACKCOW : HEREFORD, 0, "cow" + (i % 4 === 3 ? "b" : "h"), "#8a3a22"); c.rider(false, false);
-      for (const s of [-1, 1]) { const hn = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.18, 6), horn); hn.position.set(-0.02, 0.12, s * 0.1); hn.rotation.set(s * 1.1, 0, 0.3); c.head.add(hn); }
-      c.g.scale.set(0.95, 0.86, 1.3); c.g.visible = false; R.add(c.g); this.cows.push(c); }
+    // cattle: Herefords and Angus (cow.ts)
+    for (let i = 0; i < 12; i++) { const c = new Cow(i % 3 === 0 ? "angus" : "hereford"); c.g.visible = false; R.add(c.g); this.cows.push(c); }
     this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 80; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
@@ -200,7 +197,7 @@ export class BmWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
     // cattle
-    this.cows.forEach((cw, i) => { const q = st.cows?.[i]; cw.g.visible = !!q; if (!q) return; cw.g.position.set(...q.p); cw.g.rotation.set(0, q.yaw, 0); cw.pose({ gait: q.gait ?? "stand", phase: q.phase ?? i * 0.37, head: q.head ?? -0.6 }); });
+    this.cows.forEach((cw, i) => { const q = st.cows?.[i]; cw.g.visible = !!q; if (!q) return; cw.g.position.set(...q.p); cw.g.rotation.set(0, q.yaw, 0); cw.pose(q.gait === "walk" || q.gait === "trot", q.phase ?? i * 0.37, (q.head ?? -0.6) < -0.3 ? 1 : 0.15); });
 
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));

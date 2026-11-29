@@ -37,6 +37,7 @@ import { DexterLong, DexterThumb, DEXTERLONG_FRAMES } from "./videos/dexterlong/
 import { Dubois, DUBOIS_FRAMES } from "./videos/dubois/Dubois";
 import { DuboisLong, DuboisThumb, DUBOISLONG_FRAMES } from "./videos/duboislong/DuboisLong";
 import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
+import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Bucket, BUCKET_FRAMES } from "./videos/bucket/Bucket";
 import { BucketLong, BucketThumb, BUCKETLONG_FRAMES } from "./videos/bucketlong/BucketLong";
 import { HayesLong, HayesThumb, HAYESLONG_FRAMES } from "./videos/hayeslong/HayesLong";
@@ -94,6 +95,8 @@ const DuboisPadded = padded(Dubois);
 const DuboisLongPadded = padded(DuboisLong);
 const DuboisThumbPadded = padded(DuboisThumb);
 const BomberPadded = padded(Bomber);
+const BomberLongPadded = padded(BomberLong);
+const BomberThumbPadded = padded(BomberThumb);
 const BucketPadded = padded(Bucket);
 const BucketLongPadded = padded(BucketLong);
 const BucketThumbPadded = padded(BucketThumb);
@@ -189,6 +192,10 @@ export const Root: React.FC = () => (<>
   <Composition id="DuboisThumbPadded" component={DuboisThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BomberLongPadded" component={BomberLongPadded} durationInFrames={BOMBERLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="BomberThumb" component={BomberThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="BomberThumbPadded" component={BomberThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bucket" component={Bucket} durationInFrames={BUCKET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BucketPadded" component={BucketPadded} durationInFrames={BUCKET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BucketLong" component={BucketLong} durationInFrames={BUCKETLONG_FRAMES} fps={30} width={1920} height={1080} />
