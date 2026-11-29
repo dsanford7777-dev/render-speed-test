@@ -24,10 +24,10 @@ const STRIDE: Record<Gait, number> = { gallop: 6.8, canter: 3.6, trot: 2.9, walk
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
-  mountain: R("mountain"), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => far(st, 1.25)), never: R("never", (st) => far(st, 1.3)),
+  mountain: R("mountain"), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => { const g = far(st, 1.25); return { ...g, cam: { ...g.cam, look: add(g.cam.look, 0, -0.14, 0), pos: add(g.cam.pos, 0, 0.05, 0) } }; }), never: R("never", (st) => far(st, 1.3)),
   dutchman: R("dutchman"), flood: R("flood"), julia: R("julia", (st) => far(st, 1.15)), bedside: R("bedside"), died: R("died", (st) => far(st, 1.2)), box: R("box", (st) => far(st, 1.2)),
-  sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer"), chronicle: R("chronicle", (st) => far(st, 0.8)),
-  ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 1.0)), wrong: R("wrong"),
+  sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer", (st) => far(st, 1.3)), chronicle: R("chronicle", (st) => far(st, 0.8)),
+  ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 1.0)), wrong: R("wrong", (st) => ({ ...st, subjects: [] })),
   foot: R("foot"), year: R("year"), mammoth: R("mammoth"), dry: R("dry"), q: R("q", (st) => far(st, 1.2)), today: R("today"), drive: R("drive"), up: R("up"),
   // the mountain again at sunset, from further along
   born2: R("born", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, -30, 2, 10), roll: -st.cam.roll } })),
@@ -91,7 +91,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the miners", add(a, 0, 1.5, 0), 0.4], ["the tents", gD(50, FRONT_Z + 3), 3]] }; },
 };
 // the thumbnail: Waltz with his box of ore, the mountain behind is in the title card (the headline is added by the script)
-SPECS.thumb = (s, f) => { const st = R("q")(s, f); return { ...st, cam: { ...st.cam, fov: 30 } }; };
+SPECS.thumb = (s, f) => { const st = R("q")(s, f), c = st.cam; return { ...st, glints: [...(st.glints ?? []), ...((st.glints ?? []).map(([p, g]) => [add(p, 0.1, 0.02, 0), g * 0.8] as [V3, number]))], cam: { ...c, fov: 36, pos: add(c.pos, 0.6, -0.12, -0.1), look: add(c.look, 0.6, -0.12, 0) } }; };
 void canyonY; void groundY; void MINE; void PAD_Y; void ST; void BOARD; void CAMPP; void gT;
 
 /** every shot is hand-held: a slow sway on top of its move */
