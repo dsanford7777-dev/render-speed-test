@@ -1,6 +1,6 @@
 # Paradox Town: how a short gets made (and checked)
 
-This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Nov 28, 2026).
+This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Nov 29, 2026).
 
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
@@ -137,6 +137,19 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 - **The word the line is about must be whole in frame.** The clerk shot cut the proposed name off at "Ti…"; the camera was moved until the clerk and "Tibo" were both whole.
 - **Long-form boards are laid out on 1920 × 1080.** The closing question board used x = 640 (a 1280-wide layout) and its first line ran off the left edge; check every `At x=` in a new boards file is centred on 960 unless deliberately offset.
 - **Riders sit the way their story rides (Daniel, Nov 28, from the posted Dubois Short: "We need to fix how the riders ride").** The `ride` card's default is the Hayes jockey crouch (short stirrups, body folded over the neck), and the Dubois mail rider went out hunched over the withers with no leg showing. Anyone who isn't race-riding uses `seat: "upright"` (bridge/toon.ts: sitting up over the middle of the back, the near leg down the horse's side in a stirrup, hands low on the reins) with `rideUp(o, "upright")` for the card height and the card 0.4 m off the horse's centre line; Western stories also call `horse.western()` (hayes/horse.ts: stock saddle with horn and cantle, seat and reins moved back). The Dubois world does all of this; copy it. Check every rider in a still: back upright, a leg visible down the side, foot in a stirrup, hands on the reins.
+
+### Added Nov 29 (Bomber Mountain Short and long-form)
+- **A long-form that re-shoots Short shots (`R()`) changes when the Short does.** Every fix to a Short spec after the long-form render (the snow, wear and route shots here) means the long-form is rendered again; recheck those shots in 16:9 first.
+- **The end loop keeps the subject in frame.** Holding the plane half off the right edge behind the subscribe card failed the framing check ("the bomber: not in shot"); pull back so the whole plane sits under the card, then settle to frame 0.
+- **A wreck reads only through a part people know.** Close shots of loose skin panels read as white shards; frame wreck shots on the fin with its number, or an engine with its propeller, and run snow / worn / bare as a time-lapse on that same view.
+- **Wall boards in 9:16 sit above the captions.** The route board's bottom row (Grand Island) was under the caption; aim the camera lower so the board ends above ~60 %.
+- **Close-ups of a map board keep every label whole** (the ring board cut "CLOUD PEAK" at the frame edge in 16:9); pull back until the labels fit, then check the caption isn't on the key one.
+- **Big single-line boards fit at 15 characters:** "BOMBER MOUNTAIN" at size 170 ran off both edges; 136 fits.
+- **Cattle need their own model.** The horse made stocky didn't read as a cow; `bomber/cow.ts` has a boxy Hereford/Angus with short legs and horns, grazing and walking poses.
+- **Planes as subjects:** radius ~4–6 m for a plane or its tail, 4.5 for a fin; a point inside the fuselage reads as hidden.
+- **Thumbnails show the thing people know.** The wreck close-up read as abstract shapes; the B-17 flying at the ridge reads at a glance.
+- **Remux from a push:** `remux.json` `{ "source_tag": "...", "composition": "..." }` runs the Remux soundtrack workflow (no `gh` token needed).
+- **Disk:** every local stills/QA run leaves a ~650 MB `/tmp/remotion-webpack-bundle-*`; delete them after each run or the sandbox disk fills.
 
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
