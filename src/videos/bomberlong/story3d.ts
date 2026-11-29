@@ -130,8 +130,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "museum", dof: 0.3, focus: Rm(0, 1.4, 2.8), key: Rm(0, 2.8, 0), people: [P("visitor", v, "neutral", -1, { headTilt: -0.05 })],
       cam: mv(s, f, { pos: Rm(0.8, 1.6, -2.8), look: Rm(0.2, 1.4, 2.8), fov: 38, roll: 0.02 }, { pos: Rm(0.5, 1.6, -2.3), look: Rm(0.1, 1.4, 2.8), fov: 38, roll: -0.02 }),
       subjects: [["the propeller blades", Rm(0, 1.4, 2.8), 0.4], ["the machine gun", Rm(2.9, 1.0, 3.0), 0.2]] }; },
-  // the thumbnail: the tail on the ridge, bare metal flashing, the sky behind
-  thumb: () => ({ light: "alpine", dof: 0, focus: FIN, wreck: "bare", glint: 1, glintSize: 3.2, snow: "light", cam: { pos: add(FIN, 7, 2.2, -11), look: add(FIN, 1.2, 0.8, 0), fov: 40, roll: 0.03 } }),
+  // the thumbnail: the bomber, low and head-on, flying at the snowy ridge (text goes on the left)
+  thumb: () => { const p: V3 = Pk(WRECK_X - 6, crestY(WRECK_X) - 4, 150);
+    return { light: "alpine", dof: 0, focus: p, snow: "light", planes: [flying(p, 0.9, { roll: -0.15, pitch: 0.06, prop: 1 })],
+      cam: { pos: add(p, 14, -4.5, -30), look: add(p, 2.6, 2.3, 20), fov: 50, roll: 0.02 } }; },
 };
 void TIP; void MEAD_CAM; void CAMP; void LAKE; void crestY; void CREST_Z; void Sk; void flying; void RWY; void B17; void walker; void herd;
 /** every shot is hand-held: a slow sway on top of its move */
