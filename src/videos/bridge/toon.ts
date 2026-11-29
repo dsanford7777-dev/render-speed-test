@@ -20,7 +20,7 @@ const SH_FELT: C3 = [0.62, 0.62, 0.7];
 export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
-  sash?: string; sword?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
+  sash?: string; sword?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
   shirt?: string; tie?: string; plaid?: string; braces?: string;
@@ -352,6 +352,24 @@ const bandana = (p: Pen, hp: P2[], cx: number, cy: number, W: number, col: strin
   p.poly(arc.length >= 3 ? arc : low, col, 3.2 * u);
   p.stroke([[x0 + 1.5 * u, yb], [x1 - 1.5 * u, yb]], 3.2 * u);
   p.stroke([[mx - 13 * u, yb + 9 * u], [mx - 3 * u, yb + 15 * u]], 2 * u, dk); p.stroke([[mx + 15 * u, yb + 8 * u], [mx + 6 * u, yb + 16 * u]], 2 * u, dk);
+};
+
+/** a full beard: the head outline below the cheekbones plus a point under the chin; then the mouth and moustache again on top */
+const beard = (p: Pen, hp: P2[], cx: number, cy: number, W: number, col: string, facing: number, expr: Expr, mx: number, my: number, side: boolean, moustache?: string) => {
+  const u = (W / 100) * LOOK.face, yb = cy + 9 * u, low = hp.filter((q) => q[1] > yb);
+  if (low.length < 3) return;
+  const ymax = Math.max(...low.map((q) => q[1])), dk = mul(col, [0.8, 0.8, 0.82]);
+  const i0 = hp.findIndex((q, i) => q[1] > yb && hp[(i + hp.length - 1) % hp.length][1] <= yb), arc: P2[] = [];
+  for (let k = 0; k < hp.length; k++) { const q = hp[(Math.max(0, i0) + k) % hp.length]; if (q[1] <= yb) break; arc.push(q); }
+  const pts = arc.length >= 3 ? arc : low, tipx = side ? mx - 6 * u : cx + 6 * u * facing;
+  // the chin point: the lowest stretch of the outline pulled down
+  const out = pts.map((q): P2 => { const k = Math.max(0, 1 - Math.abs(q[0] - tipx) / (26 * u)); return [q[0], q[1] + k * k * 18 * u]; });
+  p.poly(out, col, 3.2 * u);
+  for (let k = 0; k < 7; k++) { const x = tipx + (k - 3) * 6 * u; p.stroke([[x, ymax - 4 * u], [x + 1.5 * u, ymax + 7 * u * (1 - Math.abs(k - 3) / 4)]], 1.6 * u, dk); }
+  // a clear patch for the mouth, then the mouth and the moustache
+  p.ell(mx, my + 1 * u, 9 * u * (side ? 0.62 : 1), 5.5 * u, mul(col, [0.62, 0.58, 0.6]), 0);
+  mouth(p, FACE[expr].mouth, mx, my, u, side ? 0.62 : 1);
+  if (moustache) for (const s2 of side ? [-1] : [-1, 1]) taper(p, [mx + s2 * 1.5 * u, my - 7.5 * u], [mx + s2 * 15 * u, my - 4 * u], 4.5 * u, 1.6 * u, moustache);
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
@@ -779,6 +797,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
+  if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache); }
   p.rot = null;
 };
 
@@ -947,6 +966,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   if (o.bandana) bandana(p, hp, hx + 22 * (W / 100), hc, W, o.bandana, 1);
+  if (o.beard) { const u0 = W / 100, kk = LOOK.face; beard(p, hp, hx, hc, W, o.beard, 1, expr, hx + (33 - 4 * (kk - 1)) * u0, hc + (21 + 8 * (kk - 1)) * u0, true, o.moustache); }
   p.rot = null;
   if (mode === "ride") p.g.restore();
 };

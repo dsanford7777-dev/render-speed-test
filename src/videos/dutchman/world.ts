@@ -1,8 +1,8 @@
-// The Bomber Mountain world: four sets (bsets.ts), only the one in shot is switched on.
+// The Lost Dutchman world: four sets (lsets.ts), only the one in shot is switched on.
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source,
-// characters cast real shadows (a shadow twin turned to the light), grass near the camera on every lawn.
-// Posed per frame: the B-17 (and two parked ones), the search plane, the wreck on the ridge (paint state, the glint),
-// horses with riders (hayes/horse.ts, upright stock seat), cattle, people, paper cards and puffs.
+// characters cast real shadows (a shadow twin turned to the light).
+// Posed per frame: the ore cart, the cars on the road (today), gold glints, the flood's height, horses with riders
+// (hayes/horse.ts, upright stock seat), people, paper and map cards, puffs.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, rideUp, RIDE_DX } from "../bridge/toon";
@@ -11,94 +11,82 @@ import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
-import { Grass } from "../bridge/grass";
-import { M } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY } from "./place";
-import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind } from "./bsets";
-import { boardTex } from "./bpaint";
-import { B17, Cub, Wreck } from "./b17";
-import { Cow } from "./cow";
+import { V3, FPS, SET, BED, DESERT_SUN, DUSK_SUN, TOWN_SUN, CANYON_SUN } from "./place";
+import { buildDesert, buildTown, buildRoom, buildCanyon, DesertSet, TownSet, RoomSet, CanyonSet, RoomKind } from "./lsets";
+import { boardTex } from "./lpaint";
 import type { St3, CardKind, Person3 } from "./story";
 type Light = St3["light"];
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
-  // the Bighorns on a clear August day: high sun, crisp blue shade, thin air
-  alpine: { ...D, fogNear: 220, fogFar: 2200, lit: [1.4, 1.32, 1.16], shade: [0.42, 0.47, 0.64], lift: [0.06, 0.06, 0.1], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.66, sunI: 2.4, sunCol: "#fff2dc", sky: "#9cc2ea", ground: "#6a6a58", fog: "#c8d8e6" },
-  // the 1944 summer search: the same, a little hazier
-  search: { ...D, fogNear: 180, fogFar: 1800, lit: [1.36, 1.3, 1.16], shade: [0.44, 0.48, 0.64], lift: [0.06, 0.07, 0.1], charTint: [1.02, 0.98, 0.94], sideTint: [0.9, 0.9, 0.96], hemiI: 0.68, sunI: 2.2, sunCol: "#fff0d8", sky: "#a4c4e6", ground: "#6a6a58", fog: "#ccd8e4" },
-  // winter on the ridge: overcast, flat light, snow
-  winter: { ...D, fogNear: 60, fogFar: 700, lit: [1.1, 1.12, 1.18], shade: [0.56, 0.6, 0.7], lift: [0.08, 0.09, 0.12], charTint: [0.98, 0.98, 1.02], sideTint: [0.92, 0.93, 0.98], hemiI: 0.95, sunI: 0.8, sunCol: "#e8eef6", sky: "#b8c2d0", ground: "#8a8e96", fog: "#a8b2c0" },
-  // the ridge at night: no moon, starlight and the cloud glow (readable blue, the plane's own lights)
-  night: { ...D, fogNear: 120, fogFar: 1400, lit: [0.5, 0.58, 0.92], shade: [0.14, 0.18, 0.36], lift: [0.03, 0.04, 0.09], charTint: [0.8, 0.86, 1.04], sideTint: [0.76, 0.8, 0.98], hemiI: 0.42, sunI: 0.9, sunCol: "#9ab0e8", sky: "#4a5a8e", ground: "#22283e", fog: "#10162e", charShade: 0.8 },
-  // today: bright and clear
-  today: { ...D, fogNear: 240, fogFar: 2400, lit: [1.38, 1.32, 1.2], shade: [0.44, 0.48, 0.66], lift: [0.06, 0.06, 0.1], charTint: [1.01, 0.99, 0.96], sideTint: [0.9, 0.91, 0.96], hemiI: 0.68, sunI: 2.35, sunCol: "#fff4e4", sky: "#98c0ea", ground: "#6a6a58", fog: "#cadcea" },
-  // Pendleton at four in the afternoon, and at dusk (nine at night in June: the last of the sunset)
-  afternoon: { ...D, fogNear: 260, fogFar: 2200, lit: [1.42, 1.3, 1.12], shade: [0.44, 0.46, 0.6], lift: [0.06, 0.06, 0.09], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.95], hemiI: 0.64, sunI: 2.4, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#8a7a58", fog: "#dcdcd4" },
-  dusk: { ...D, fogNear: 200, fogFar: 1800, lit: [1.18, 0.86, 0.72], shade: [0.3, 0.27, 0.42], lift: [0.05, 0.04, 0.08], charTint: [1.06, 0.92, 0.86], sideTint: [0.9, 0.84, 0.9], hemiI: 0.55, sunI: 1.7, sunCol: "#ffb070", sky: "#8a6a8a", ground: "#4a3a3a", fog: "#9a7a7a" },
-  // in the air over the clouds: dusk, and the moonless night
-  skydusk: { ...D, fogNear: 300, fogFar: 2200, lit: [1.3, 1.02, 0.86], shade: [0.36, 0.34, 0.5], lift: [0.06, 0.05, 0.09], charTint: [1.04, 0.94, 0.88], sideTint: [0.9, 0.86, 0.92], hemiI: 0.7, sunI: 2.0, sunCol: "#ffc088", sky: "#9a8aaa", ground: "#e0b0a0", fog: "#e8b4a0" },
-  skynight: { ...D, fogNear: 200, fogFar: 2000, lit: [0.52, 0.6, 0.95], shade: [0.15, 0.19, 0.38], lift: [0.03, 0.04, 0.1], charTint: [0.82, 0.88, 1.04], sideTint: [0.78, 0.82, 0.98], hemiI: 0.6, sunI: 0.5, sunCol: "#9ab0e8", sky: "#3a4a7e", ground: "#4a5680", fog: "#0e1530", charShade: 0.8 },
-  // inside: the cockpit (panel glow), the radio room (desk lamp), the operations office, the parlour, the museum
-  cockpit: { ...D, fogNear: 30, fogFar: 200, lit: [0.62, 0.86, 0.7], shade: [0.12, 0.16, 0.2], lift: [0.03, 0.05, 0.05], charTint: [0.86, 1.02, 0.92], sideTint: [0.8, 0.9, 0.86], hemiI: 0.3, sunI: 0, sunCol: "#8affb0", sky: "#2a3a4a", ground: "#101410", fog: "#06080c" },
-  radio: { ...D, fogNear: 30, fogFar: 200, lit: [0.92, 0.82, 0.64], shade: [0.24, 0.21, 0.22], lift: [0.04, 0.04, 0.05], charTint: [1.05, 0.96, 0.84], sideTint: [0.92, 0.86, 0.8], hemiI: 0.4, sunI: 0, sunCol: "#ffe0a8", sky: "#6a5a48", ground: "#2a2018", fog: "#120e0c" },
-  ops: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.04, 0.96], shade: [0.34, 0.33, 0.36], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.62, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
-  parlour: { ...D, fogNear: 30, fogFar: 200, lit: [1.02, 0.96, 0.86], shade: [0.3, 0.28, 0.3], lift: [0.05, 0.05, 0.05], charTint: [1.03, 0.97, 0.9], sideTint: [0.92, 0.88, 0.86], hemiI: 0.56, sunI: 0, sunCol: "#ffffff", sky: "#c8b8a0", ground: "#5a4a38", fog: "#2a2220" },
-  museum: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.1, 1.06], shade: [0.4, 0.4, 0.44], lift: [0.06, 0.06, 0.07], charTint: [1.0, 0.99, 0.97], sideTint: [0.93, 0.93, 0.94], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#e0e0dc", ground: "#8a7a68", fog: "#3a3a38" },
+  // the Sonoran desert at midday: hard sun, warm ground bounce, blue shade
+  day: { ...D, fogNear: 300, fogFar: 2600, lit: [1.5, 1.38, 1.18], shade: [0.46, 0.44, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.6, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b89a72", fog: "#e2dccc" },
+  // today: the same, a touch cleaner
+  today: { ...D, fogNear: 320, fogFar: 2800, lit: [1.46, 1.38, 1.22], shade: [0.46, 0.46, 0.6], lift: [0.07, 0.06, 0.09], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#b89a72", fog: "#e4e0d2" },
+  // the desert at sunset: the face glows orange, long blue shadows
+  dusk: { ...D, fogNear: 260, fogFar: 2400, lit: [1.5, 1.0, 0.7], shade: [0.32, 0.28, 0.46], lift: [0.06, 0.04, 0.08], charTint: [1.08, 0.92, 0.82], sideTint: [0.92, 0.84, 0.88], hemiI: 0.5, sunI: 2.2, sunCol: "#ffb070", sky: "#9a7a9a", ground: "#8a5a3a", fog: "#d8a888" },
+  // Phoenix by day, and in the 1891 storm (flat grey light, rain)
+  town: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.46, 0.44, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.62, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#b09070", fog: "#e2dccc" },
+  storm: { ...D, fogNear: 60, fogFar: 700, lit: [0.96, 0.98, 1.04], shade: [0.46, 0.48, 0.56], lift: [0.06, 0.07, 0.09], charTint: [0.96, 0.96, 1.0], sideTint: [0.9, 0.9, 0.95], hemiI: 0.95, sunI: 0.7, sunCol: "#d8dce4", sky: "#8a8e9a", ground: "#5a5048", fog: "#8a8c94" },
+  // inside: the sickroom at night (the lamp), the store (the doorway), the newspaper office, the geologist's office
+  sick: { ...D, fogNear: 30, fogFar: 200, lit: [0.98, 0.84, 0.62], shade: [0.24, 0.2, 0.22], lift: [0.04, 0.035, 0.05], charTint: [1.06, 0.95, 0.82], sideTint: [0.92, 0.85, 0.8], hemiI: 0.36, sunI: 0, sunCol: "#ffd8a0", sky: "#6a5040", ground: "#2a1e16", fog: "#120c0a" },
+  store: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.0, 0.88], shade: [0.34, 0.31, 0.32], lift: [0.05, 0.05, 0.05], charTint: [1.03, 0.97, 0.9], sideTint: [0.92, 0.88, 0.86], hemiI: 0.6, sunI: 0, sunCol: "#ffffff", sky: "#c8b090", ground: "#5a4232", fog: "#2a2018" },
+  news: { ...D, fogNear: 30, fogFar: 200, lit: [1.04, 1.0, 0.92], shade: [0.32, 0.31, 0.34], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.93], sideTint: [0.92, 0.9, 0.9], hemiI: 0.6, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
+  geo: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.1, 1.06], shade: [0.4, 0.4, 0.44], lift: [0.06, 0.06, 0.07], charTint: [1.0, 0.99, 0.97], sideTint: [0.93, 0.93, 0.94], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#e0e0dc", ground: "#8a7a68", fog: "#3a3a38" },
+  // inside the range: the canyon by day (1931) and today
+  canyon: { ...D, fogNear: 260, fogFar: 2200, lit: [1.48, 1.36, 1.18], shade: [0.44, 0.42, 0.58], lift: [0.07, 0.06, 0.09], charTint: [1.03, 0.97, 0.92], sideTint: [0.92, 0.9, 0.94], hemiI: 0.6, sunI: 2.5, sunCol: "#fff0d4", sky: "#a8c8ea", ground: "#a88a6a", fog: "#e0d6c6" },
+  ctoday: { ...D, fogNear: 280, fogFar: 2400, lit: [1.46, 1.38, 1.22], shade: [0.46, 0.46, 0.6], lift: [0.07, 0.06, 0.09], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.91, 0.95], hemiI: 0.64, sunI: 2.5, sunCol: "#fff4e2", sky: "#a8cbee", ground: "#a88a6a", fog: "#e4e0d2" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { alpine: "#c8d8e6", search: "#ccd8e4", winter: "#a8b2c0", night: "#0a0e22", today: "#cadcea", afternoon: "#dcdcd4", dusk: "#6a5060", skydusk: "#e8b4a0", skynight: "#080c20",
-  cockpit: "#06080c", radio: "#120e0c", ops: "#2a2420", parlour: "#2a2220", museum: "#3a3a38" };
-const SUN: Record<Light, V3> = { alpine: PEAK_SUN, search: PEAK_SUN, winter: [0.2, 0.9, -0.3], night: [-0.3, 0.6, -0.74], today: [0.38, 0.6, -0.7], afternoon: [-0.5, 0.55, -0.67], dusk: FIELD_SUN, skydusk: SKY_SUN, skynight: [-0.3, 0.7, -0.6],
-  cockpit: [0, 1, 0], radio: [0, 1, 0], ops: [0, 1, 0], parlour: [0, 1, 0], museum: [0, 1, 0] };
-type SetKey = "peak" | "field" | "room" | "sky";
-const SETOF: Record<Light, SetKey> = { alpine: "peak", search: "peak", winter: "peak", night: "peak", today: "peak", afternoon: "field", dusk: "field", skydusk: "sky", skynight: "sky",
-  cockpit: "room", radio: "room", ops: "room", parlour: "room", museum: "room" };
-const ROOMOF: Partial<Record<Light, RoomKind>> = { cockpit: "cockpit", radio: "radio", ops: "ops", parlour: "parlour", museum: "museum" };
+const BG: Record<Light, string> = { day: "#e2dccc", today: "#e4e0d2", dusk: "#d8a888", town: "#e2dccc", storm: "#8a8c94", sick: "#120c0a", store: "#2a2018", news: "#2a2420", geo: "#3a3a38", canyon: "#e0d6c6", ctoday: "#e4e0d2" };
+const SUN: Record<Light, V3> = { day: DESERT_SUN, today: DESERT_SUN, dusk: DUSK_SUN, town: TOWN_SUN, storm: [0.2, 0.9, -0.3], sick: [0, 1, 0], store: [0, 1, 0], news: [0, 1, 0], geo: [0, 1, 0], canyon: CANYON_SUN, ctoday: CANYON_SUN };
+type SetKey = "desert" | "town" | "room" | "canyon";
+const SETOF: Record<Light, SetKey> = { day: "desert", today: "desert", dusk: "desert", town: "town", storm: "town", sick: "room", store: "room", news: "room", geo: "room", canyon: "canyon", ctoday: "canyon" };
+const ROOMOF: Partial<Record<Light, RoomKind>> = { sick: "sick", store: "store", news: "news", geo: "geo" };
 /** lamp-lit sets: characters take light from the point lights, their shadows fall from the key lamp */
-const LAMPLIT = new Set<Light>(["cockpit", "radio", "ops", "parlour", "museum"]);
+const LAMPLIT = new Set<Light>(["sick", "store", "news", "geo"]);
 
-// ---------------- cast (1943 airmen, 1945 cowboys and the recovery party, today) ----------------
+// ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
-/** an officer of the Army Air Forces, 1943: the brown A-2 leather jacket, khaki trousers, the crush cap */
-const OFF = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#6a4428", pants: "#9a8a62", boots: "#3a2a1e", hat: "visor", cap: "#5a5236", band: "#3a2e1e", buttons: "#6a4428", skin: "#f0d2b0", shirt: "#c8b890", tie: "#6a5a3a", ...extra });
-/** an enlisted airman: olive flight jacket, khaki, the garrison cap */
-const ENL = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#5a5a3a", pants: "#9a8a62", boots: "#3a2a1e", hat: "cap", cap: "#6a6440", buttons: "#5a5a3a", skin: "#f0d2b0", shirt: "#c8b890", ...extra });
-/** a cowboy of 1945: work shirt, denim, the wide hat */
-const RANCH = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a4a6a", boots: "#3a2a1e", hat: "cowboy", cap: "#b08a5a", buttons: jacket, skin: "#e8c4a0", shirt: "#e8dcc4", ...extra });
-/** a soldier of the recovery party, 1945: khaki shirt, the garrison cap */
-const SOL = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#a8946a", pants: "#8a7a56", boots: "#3a2a1e", hat: "cap", cap: "#8a7a56", buttons: "#a8946a", skin: "#f0d2b0", shirt: "#a8946a", tie: "#6a5a3a", ...extra });
+/** a prospector or miner of the 1880s-90s: work shirt, braces, the slouch hat (the wide "cowboy" hat in a dusty colour) */
+const MINER = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#5a4a3a", boots: "#3a2a1e", hat: "cowboy", cap: "#7a6a52", buttons: jacket, skin: "#e8c4a0", shirt: "#d8ccb0", braces: "#3a2a1e", ...extra });
 const OUT: Record<string, Who> = {
-  // the crew (the four officers, six sergeants); Billy Ronaghan the pilot, Tony Tilotta the co-pilot, Lewis Shepard
-  ronaghan: who(OFF({ hair: "#3a2a1a", skin: "#f2d4b4" }), 601, "ronaghan"), tilotta: who(OFF({ skin: "#e8c09a", hair: "#1a1410" }), 602, "tilotta"),
-  phillips: who(OFF({ skin: "#f0d2b0" }), 603, "phillips"), suppes: who(OFF({ skin: "#f4d8bc", cap: "#5a5236" }), 604, "suppes"),
-  hinds: who(ENL({ skin: "#ecc8a6" }), 605, "hinds"), shepard: who(ENL({ skin: "#f2d0ae" }), 606, "shepard"), newburn: who(ENL({ skin: "#e8c4a0" }), 607, "newburn"),
-  miller: who(ENL({ skin: "#f0d0b0" }), 608, "miller"), bell: who(ENL({ skin: "#f2d4b8" }), 609, "bell"), penick: who(ENL({ skin: "#e4bc96" }), 610, "penick"),
-  // the radio operator at Casper, an officer in the operations office, the forest supervisor (Forest Service green)
-  radioman: who(ENL({ jacket: "#8a7a56", buttons: "#8a7a56", shirt: "#a8946a", tie: "#6a5a3a" }), 620, "radioman"),
-  officer: who(OFF({ jacket: "#7a6a4a", buttons: "#7a6a4a", moustache: "#5a4030" }), 621, "officer"),
-  ranger: who({ jacket: "#4a5a3a", pants: "#4a5a3a", boots: "#3a2a1e", hat: "cowboy", cap: "#8a7454", buttons: "#4a5a3a", skin: "#eec6a2", shirt: "#c8b890", tie: "#3a3022", moustache: "#6a4a30" }, 622, "ranger"),
-  // the two cowboys, Berl Bader and Albert Kirkpatrick
-  bader: who(RANCH("#7a3a2a", { cap: "#a07a4a", moustache: "#5a4030" }), 630, "bader"), kirk: who(RANCH("#3a5a7a", { cap: "#c8a878", skin: "#f0d2b0" }), 631, "kirk"),
-  // the recovery party: soldiers and local hikers
-  sol1: who(SOL(), 640, "sol1"), sol2: who(SOL({ skin: "#e8c4a0" }), 641, "sol2"), sol3: who(SOL({ skin: "#f2d4b8", moustache: "#6a4a30" }), 642, "sol3"),
-  capt: who(OFF({ jacket: "#a8946a", buttons: "#a8946a", shirt: "#a8946a" }), 643, "capt"),
-  hiker1: who(RANCH("#5a6a3a", { hat: "fedora", cap: "#5a4a3a" }), 644, "hiker1"), hiker2: who(RANCH("#8a5a3a", { hat: "fedora", cap: "#3a3028", skin: "#f0d2b0" }), 645, "hiker2"),
-  // a mother at home (long-form), a hiker and a museum visitor today
-  mother: who({ jacket: "#5a6a8a", pants: "#3a3040", boots: "#2a221c", hat: "hair", hair: "#6a4a2e", dress: "#6a7a9a", buttons: "#5a6a8a", skin: "#f5d6b8" }, 650, "mother"),
-  hiker: who({ jacket: "#d8502a", pants: "#4a4a52", boots: "#5a3a24", hat: "cap", cap: "#2a4a6a", buttons: "#d8502a", skin: "#f2d0ae", shirt: "#f2f2f2" }, 660, "hiker"),
-  visitor: who({ jacket: "#2a8ad8", pants: "#c8b890", boots: "#f2f2f2", hat: "hair", hair: "#3a2a1a", buttons: "#2a8ad8", skin: "#e8c4a0", shirt: "#f2f2f2" }, 661, "visitor"),
-  man: who(RANCH("#5a5a5a"), 699, "man"),
+  // Jacob Waltz, the Dutchman: an old German prospector, white beard, battered dark hat, faded blue shirt
+  waltz: who(MINER("#5a6a8a", { beard: "#ecebe6", moustache: "#f4f4f0", hair: "#e8e8e4", cap: "#4a3a2e", skin: "#e8c09a", pants: "#4a3e34" }), 701, "waltz"),
+  // Julia Thomas: a Black woman in her late twenties who ran a business in Phoenix; dark dress, white apron collar
+  julia: who({ jacket: "#5a3a4a", pants: "#3a2a34", boots: "#2a1e1a", hat: "hair", hair: "#1e1612", dress: "#6a3a4e", buttons: "#5a3a4a", skin: "#8a5a3e", shirt: "#f2ead8" }, 702, "julia"),
+  // the Petrasch brothers who searched with her
+  rhine: who(MINER("#8a5a3a", { moustache: "#6a4a30" }), 703, "rhine"), herman: who(MINER("#6a6a4a", { moustache: "#3a2a1a", skin: "#f0d2b0" }), 704, "herman"),
+  // townsfolk of Phoenix, a customer at Julia's
+  townA: who(MINER("#7a4a3a", { hat: "fedora", cap: "#5a4a3a" }), 710, "townA"), townB: who({ jacket: "#6a7a5a", pants: "#4a3a30", boots: "#2a1e1a", hat: "bonnet", cap: "#e8dcc4", dress: "#8a9a7a", buttons: "#6a7a5a", skin: "#f2d0ae" }, 711, "townB"),
+  customer: who(MINER("#4a5a6a", { hat: "fedora", cap: "#3a3028", moustache: "#5a3a24" }), 712, "customer"),
+  // Pierpont Bicknell, the writer: a town suit, a moustache, a straw boater would do; here a light fedora
+  bicknell: who({ jacket: "#5a5048", pants: "#4a4038", boots: "#2a1e1a", hat: "fedora", cap: "#c8b48a", buttons: "#5a5048", skin: "#f0d2b0", shirt: "#f2ead8", tie: "#6a2a2a", moustache: "#5a3a24" }, 720, "bicknell"),
+  // Adolph Ruth, 1931: an old man in a grey suit and fedora, white moustache, a cane; the two cowboys who packed him in
+  ruth: who({ jacket: "#7a7a72", pants: "#6a6a62", boots: "#2a221c", hat: "fedora", cap: "#5a5248", buttons: "#7a7a72", skin: "#ecc8a6", shirt: "#e8e4d8", tie: "#3a3a4a", moustache: "#e8e8e4", hair: "#e0e0dc" }, 730, "ruth"),
+  purnell: who(MINER("#8a3a2a", { pants: "#3a4a6a", cap: "#b08a5a" }), 731, "purnell"), keenan: who(MINER("#3a5a7a", { pants: "#3a4a6a", cap: "#c8a878", moustache: "#5a4030" }), 732, "keenan"),
+  // miners at Goldfield, 1892-93
+  miner1: who(MINER("#8a6a4a", { moustache: "#4a3020" }), 740, "miner1"), miner2: who(MINER("#5a5a6a", { skin: "#f0d2b0" }), 741, "miner2"), miner3: who(MINER("#7a3a2a", { moustache: "#2a1e14", skin: "#d8a880" }), 742, "miner3"),
+  // searchers through the years: a prospector of 1900, a 1950s treasure hunter, hikers today
+  pros: who(MINER("#6a5a3a", { beard: "#5a4a3a" }), 750, "pros"), hunter: who({ jacket: "#8a7a52", pants: "#6a5a42", boots: "#3a2a1e", hat: "fedora", cap: "#6a5a42", buttons: "#8a7a52", skin: "#f0d2b0", shirt: "#d8ccb0" }, 751, "hunter"),
+  hiker: who({ jacket: "#d8502a", pants: "#4a4a52", boots: "#5a3a24", hat: "cap", cap: "#2a4a6a", buttons: "#d8502a", skin: "#f2d0ae", shirt: "#f2f2f2" }, 760, "hiker"),
+  hiker2: who({ jacket: "#2a8ad8", pants: "#c8b890", boots: "#5a3a24", hat: "cowboy", cap: "#c8b48a", buttons: "#2a8ad8", skin: "#c89a72", shirt: "#f2f2f2" }, 761, "hiker2"),
+  hiker3: who({ jacket: "#5a8a3a", pants: "#4a4a52", boots: "#5a3a24", hat: "hair", hair: "#3a2a1a", buttons: "#5a8a3a", skin: "#f2d4b8", shirt: "#f2f2f2" }, 762, "hiker3"),
+  // the geologist (today): a field shirt, sun hat, a rock hammer
+  geo: who({ jacket: "#c8b890", pants: "#6a6a5a", boots: "#5a3a24", hat: "cowboy", cap: "#e8dcc0", buttons: "#c8b890", skin: "#e8c4a0", shirt: "#f2f2f2", hair: "#5a3a24" }, 770, "geo"),
+  // Dick Holmes, who walked out with the box
+  holmes: who(MINER("#6a4a3a", { moustache: "#3a2a1a", hat: "fedora", cap: "#4a3a2e", skin: "#f0d2b0" }), 721, "holmes"),
+  driver: who({ jacket: "#3a3a42", pants: "#3a3a42", boots: "#2a2a2a", hat: "hair", hair: "#2a1e14", buttons: "#3a3a42", skin: "#e8c4a0" }, 780, "driver"),
+  man: who(MINER("#5a5a5a"), 799, "man"),
 };
-export const CREW = ["ronaghan", "tilotta", "phillips", "suppes", "hinds", "shepard", "newburn", "miller", "bell", "penick"];
-/** the horses: the two cowboys', four of the recovery party's */
-export const HORSES = [{ coat: COATS.bay, key: "hb" }, { coat: COATS.chestnut, key: "hk" }, { coat: COATS.grey, key: "h3" }, { coat: COATS.darkbay, key: "h4" }, { coat: COATS.bay, key: "h5" }, { coat: COATS.black, key: "h6" }];
+/** the horses: Ruth's packers, Julia's party, a miner's mule */
+export const HORSES = [{ coat: COATS.bay, key: "h1" }, { coat: COATS.chestnut, key: "h2" }, { coat: COATS.grey, key: "h3" }, { coat: COATS.darkbay, key: "h4" }];
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
-const newsTex = () => boardTex("news"), teleTex = () => boardTex("telegram");
+const newsTex = () => boardTex("news"), mapTex = () => boardTex("map");
 
 /** camera-facing cut-out cards of one kind */
 class CardPool {
@@ -112,16 +100,14 @@ class CardPool {
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
 
-export class BmWorld {
+export class LdWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private peak: PeakSet; private field: FieldSet; private room: RoomSet; private sky: SkySet;
-  private grassP: Grass; private grassF: Grass;
-  private planes: B17[] = []; private cub: Cub; wreck: Wreck;
-  private horses: Horse[] = []; private cows: Cow[] = []; private v2 = new THREE.Vector3();
+  private desert: DesertSet; private town: TownSet; private room: RoomSet; private canyon: CanyonSet;
+  private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
   private lastPeople: { name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
@@ -134,16 +120,12 @@ export class BmWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.peak = buildPeak(); this.field = buildField(); this.room = buildRoom(); this.sky = buildSky();
-    R.add(this.peak.group, this.field.group, this.room.group, this.sky.group);
-    this.grassP = new Grass(this.peak.group, this.peak.turf); this.grassF = new Grass(this.field.group, this.field.turf);
-    for (let i = 0; i < 3; i++) { const p = new B17(); p.g.visible = false; R.add(p.g); this.planes.push(p); }
-    this.cub = new Cub(); this.cub.g.visible = false; R.add(this.cub.g);
-    this.wreck = new Wreck((x, z) => fineY(WRECK_X + x, WRECK_Z + z)); this.wreck.g.position.set(SET.peak[0] + WRECK_X, 0, WRECK_Z); this.peak.group.add(this.wreck.g);
+    this.desert = buildDesert(); this.town = buildTown(); this.room = buildRoom(); this.canyon = buildCanyon();
+    R.add(this.desert.group, this.town.group, this.room.group, this.canyon.group);
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, "#5a4a32"); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
-    // cattle: Herefords and Angus (cow.ts)
-    for (let i = 0; i < 12; i++) { const c = new Cow(i % 3 === 0 ? "angus" : "hereford"); c.g.visible = false; R.add(c.g); this.cows.push(c); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), telegram: new CardPool(R, teleTex(), 2, 0.3, 0.2, NOINK) };
+    // the gold glints play in every set
+    for (const g of this.desert.glints) { this.desert.group.remove(g); R.add(g); }
+    this.cards = { paper: new CardPool(R, sheetTex(), 12, 0.24, 0.3, NOINK), news: new CardPool(R, newsTex(), 2, 0.52, 0.35, NOINK), map: new CardPool(R, mapTex(), 4, 0.5, 0.32, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 80; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
   }
@@ -162,7 +144,7 @@ export class BmWorld {
     // ---- lights ----
     const sunDir = this.v.set(...SUN[light]).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
-    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = L.sunI > 0 && light !== "skynight";
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = L.sunI > 0;
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
     this.sun.position.copy(focus).addScaledVector(sunDir, 200); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
@@ -176,28 +158,29 @@ export class BmWorld {
     const flick = (k: number) => 1 + 0.1 * Math.sin(t * 9 + k) + 0.05 * Math.sin(t * 23 + 2 * k);
 
     // ---------------- the sets ----------------
-    this.peak.group.visible = set === "peak"; this.field.group.visible = set === "field"; this.room.group.visible = set === "room"; this.sky.group.visible = set === "sky";
-    if (set === "peak") { const P = this.peak, sk = light === "night" ? "night" : light === "winter" ? "winter" : light === "today" ? "today" : "day";
-      for (const [k, m] of Object.entries(P.skies)) m.visible = k === sk;
-      P.snowHeavy.visible = st.snow === "heavy"; P.snowLight.visible = st.snow === "light"; P.camp.visible = !!st.camp; P.plaque.visible = !!st.plaque;
-      P.water.U.uSun.value.set(...SUN[light]); P.drift(t); this.grassP.update(cam);
-      const w = this.wreck; w.g.visible = !!st.wreck; if (st.wreck) { w.skin(st.wreck); w.glint(st.glint ?? 0, st.glintSize ?? 6, cam); } }
-    if (set === "field") { const F = this.field; F.skies.day.visible = light === "afternoon"; F.skies.dusk.visible = light === "dusk"; F.lamps.visible = light === "dusk"; this.grassF.update(cam); }
-    if (set === "sky") { const S = this.sky; S.skies.dusk.visible = light === "skydusk"; S.skies.night.visible = light === "skynight"; S.drift(t); }
+    this.desert.group.visible = set === "desert"; this.town.group.visible = set === "town"; this.room.group.visible = set === "room"; this.canyon.group.visible = set === "canyon";
+    if (set === "desert") { const Dz = this.desert, sk = light === "dusk" ? "dusk" : light === "today" ? "today" : "day", now = light === "today";
+      for (const [k, m] of Object.entries(Dz.skies)) m.visible = k === sk;
+      Dz.old.visible = !now; Dz.today.visible = now; Dz.drift(t);
+      Dz.cart.visible = st.cart !== null; if (st.cart) { Dz.cart.position.set(...st.cart); }
+      Dz.cars.forEach((c, i) => { const q = st.cars?.[i]; c.visible = !!q; if (q) { c.position.set(...q.p); c.rotation.y = q.dir > 0 ? Math.PI / 2 * 0 : Math.PI; } });
+    }
+    this.desert.glints.forEach((g, i) => { const q = st.glints?.[i]; g.visible = !!q; if (q) { g.position.set(...q[0]); const tw = 0.6 + 0.4 * Math.sin(t * 9 + i * 2.3); g.scale.setScalar(q[1] * tw); } });
+    if (set === "town") { const Tw = this.town, sk = light === "storm" ? "storm" : "day";
+      for (const [k, m] of Object.entries(Tw.skies)) m.visible = k === sk; for (const [k, m] of Object.entries(Tw.ranges)) m.visible = k === sk;
+      Tw.flood.visible = st.flood !== undefined; if (st.flood !== undefined) Tw.flood.position.y = st.flood; Tw.drift(t); }
+    if (set === "canyon") { const C = this.canyon; C.skies.day.visible = light === "canyon"; C.skies.today.visible = light === "ctoday"; C.camp.visible = !!st.camp; }
+    if (set !== "room") this.room.box.visible = false;
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
-      if (kind === "ops") { Rm.board.map = Rm.boardTex[st.page ?? "route"]; Rm.board.needsUpdate = true; }
-      Rm.lamp.intensity = light === "radio" ? 9 * flick(1) * 0.95 : 0; Rm.panelGlow.intensity = light === "cockpit" ? 6 : 0;
-      Rm.win.intensity = light === "ops" ? 10 : light === "parlour" ? 9 : light === "museum" ? 12 : 0; Rm.drift(t); }
-    // ---------------- planes ----------------
-    this.planes.forEach((p, i) => { const q = st.planes?.[i]; p.g.visible = !!q; if (q) p.pose(q, t); });
-    this.cub.g.visible = !!st.cub; if (st.cub) this.cub.pose(st.cub.p, st.cub.yaw, st.cub.bank ?? 0, t);
+      if (kind === "news" || kind === "geo") { Rm.board.map = Rm.boardTex[st.page ?? "chronicle"]; Rm.board.needsUpdate = true; }
+      Rm.box.visible = st.box !== false && (kind === "sick" || !!st.boxAt); if (st.boxAt) Rm.box.position.set(...st.boxAt); else Rm.box.position.set(SET.room[0] + BED[0] - 0.15, 0, BED[2] - 0.05);
+      Rm.lamp.intensity = light === "sick" ? 7 * flick(1) : 0; Rm.flame.h.scale.setScalar(0.48 * flick(2));
+      Rm.win.intensity = light === "store" ? 10 : light === "news" ? 9 : light === "geo" ? 12 : 0; Rm.drift(t); }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
-    // cattle
-    this.cows.forEach((cw, i) => { const q = st.cows?.[i]; cw.g.visible = !!q; if (!q) return; cw.g.position.set(...q.p); cw.g.rotation.set(0, q.yaw, 0); cw.pose(q.gait === "walk" || q.gait === "trot", q.phase ?? i * 0.37, (q.head ?? -0.6) < -0.3 ? 1 : 0.15); });
 
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -254,7 +237,7 @@ export class BmWorld {
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
     // ---- contact shadows ----
-    const cc = set === "room" ? "#2a2420" : "#5a5440";
+    const cc = set === "room" ? "#2a2420" : "#6a5440";
     let fi = 0;
     for (const { q } of people) {
       if (q.low || q.air || q.ride || q.mode === "sit") continue;

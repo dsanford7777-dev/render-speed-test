@@ -1,4 +1,4 @@
-// "Lost for Two Years" (Paradox Town Short #23): the B-17 lost over Wyoming, 1943-45. One persistent 3D
+// "The Lost Dutchman" (Paradox Town Short #24): the mine nobody found, and the gold at the mountain's foot. One persistent 3D
 // canvas posed per frame (View3D), name tags and stamps, captions on top. Narration is muxed in later (public/dutchman/voice.mp3).
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";

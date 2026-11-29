@@ -1,4 +1,4 @@
-// The Bomber Mountain Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The Lost Dutchman Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
@@ -13,16 +13,15 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { BmWorld } from "./world";
+import { LdWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const GR: Record<string, GradeParams> = {
-  alpine: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, search: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.36] }, winter: { ...GRADES.day, sat: sat(0.85), vig: [0.32, 0.34] },
-  night: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.3] }, today: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] }, afternoon: { ...GRADES.day, sat: sat(0.98), vig: [0.3, 0.36] },
-  dusk: { ...GRADES.golden, vig: [0.38, 0.32] }, skydusk: { ...GRADES.golden, vig: [0.34, 0.34] }, skynight: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.3] },
-  cockpit: { ...GRADES.day, sat: sat(0.9), vig: [0.5, 0.24] }, radio: { ...GRADES.day, sat: sat(0.95), vig: [0.46, 0.26] }, ops: { ...GRADES.day, sat: sat(0.94), vig: [0.36, 0.3] },
-  parlour: { ...GRADES.day, sat: sat(0.94), vig: [0.4, 0.28] }, museum: { ...GRADES.day, sat: sat(0.96), vig: [0.32, 0.32] } };
+  day: { ...GRADES.day, sat: sat(1.02), vig: [0.3, 0.36] }, today: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] }, dusk: { ...GRADES.golden, vig: [0.36, 0.32] },
+  town: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, storm: { ...GRADES.day, sat: sat(0.8), vig: [0.4, 0.32] },
+  sick: { ...GRADES.day, sat: sat(0.95), vig: [0.48, 0.26] }, store: { ...GRADES.day, sat: sat(0.96), vig: [0.38, 0.3] }, news: { ...GRADES.day, sat: sat(0.94), vig: [0.36, 0.3] }, geo: { ...GRADES.day, sat: sat(0.96), vig: [0.32, 0.32] },
+  canyon: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, ctoday: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
@@ -35,7 +34,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 export const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
-  const [handle] = useState(() => delayRender("bomber kit"));
+  const [handle] = useState(() => delayRender("dutchman kit"));
   useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(handle); }); }, [handle]);
   return kit;
 };
@@ -44,7 +43,7 @@ export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !
 
 const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, shot, f }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new BmWorld(kit), [kit]);
+  const world = useMemo(() => new LdWorld(kit), [kit]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -82,8 +81,8 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
 export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920 }) => {
   const whip = visible && shot && has3D(shot) ? whipAt(shot, f) : 0;
   return (
-  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#bmwhip)" : undefined }}>
-    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="bmwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
+  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#ldwhip)" : undefined }}>
+    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="ldwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
     <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 4000 }}>
       <Inner kit={kit} shot={visible ? shot : null} f={f} />
