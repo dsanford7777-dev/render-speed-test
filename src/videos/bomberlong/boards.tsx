@@ -37,7 +37,7 @@ export const BOARDS: Record<string, React.FC<G>> = {
   why: checks([{ s: "The weather?" }, { s: "A bad compass?", cue: [39, "bad"] }, { s: "Flying too low?", cue: [39, "flying"] }], { top: "Nobody knows", topCol: RED, size: 84 }),
   myths: checks([{ s: "A lone survivor", mark: "x", strike: true }, { s: "Gold bars on board", cue: [40, "gold"], mark: "x", strike: true }], { top: "Stories people tell", topCol: INK, size: 84, stamp: { s: "NOT TRUE", cue: [40, "aren't"], col: RED } }),
   // ---------------- 9 Bomber Mountain ----------------
-  named: num("Aug. 22, 1946", "the ridge gets a name", { col: GREEN, m: 2, size: 190, sub: "Bomber Mountain", subCue: 0 }),
+  named: say([{ s: "BOMBER MOUNTAIN", size: 170, col: RED }, { s: "named Aug. 22, 1946", size: 96, col: GREEN }], { m: 2 }),
   // kept left of x ~1400: the subscribe card and mascot may still be on the right
   endq: ({ t, d, c }) => (
     <Paper tone="#141a2a"><Mv t={t} d={d} m={4}>

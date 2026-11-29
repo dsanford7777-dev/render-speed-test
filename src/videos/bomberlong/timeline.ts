@@ -171,7 +171,7 @@ const raw: RawShot[] = [
   D3(41, null, "hookR"),
   // 9 Bomber Mountain
   D3(42, null, "plaque"), D3(42, "florence", "lakeT"),
-  D2(43, null, "named"), D3(43, "unnamed", "today2"),
+  D3(43, null, "today2"), D2(43, "bomber", "named"),
   D3(44, null, "tailT"),
   D3(45, null, "rocksT"), D3(45, "some", "museum"),
   D3(46, null, "hiker"), D3(46, "flash", "shines"),

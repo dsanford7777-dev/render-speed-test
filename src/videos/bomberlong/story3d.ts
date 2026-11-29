@@ -25,7 +25,7 @@ const TODAY: Partial<St3> = { wreck: "bare", snow: "light", plaque: true };
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
   today: R("today"), shines: R("shines", (st) => far(st, 1.3)), week: R("week"), ranges: R("ranges"), climbers: R("climbers"), cowboys: R("cowboys"), flash: R("flash"),
-  new: R("new"), ten: R("ten", (st) => far(st, 1.1)), route: R("route"), takeoff: R("takeoff"), cockpit: R("cockpit", (st) => far(st, 1.2)), powder: R("powder"), radio: R("radio"),
+  new: R("new"), ten: R("ten", (st) => far(st, 1.1)), route: R("route"), takeoff: R("takeoff"), cockpit: (s, f) => ({ ...SPECS.cockpit2(s, f), people: [P("ronaghan", PILOT, "neutral", 0, { mode: "sit", hw: [Rm(-0.35, 1.0, -0.2)] })] }), powder: R("powder"), radio: R("radio"),
   nothing: R("nothing"), mountain: R("mountain"), ring: R("ring"), ringc: R("ringc", (st) => far(st, 1.3)), still: R("still"), trees: R("trees"), snow: R("snow"), painted: R("painted", (st) => far(st, 1.3)),
   rocks: R("rocks"), names: R("names"), cattle: R("cattle"), look: R("look", (st) => far(st, 1.3)), worn: R("worn"), bare: R("bare", (st) => far(st, 1.3)), found: R("found"), twist: R("twist"),
   ride: R("ride"), down: R("down"), over: R("over", (st) => far(st, 1.4)), ended: R("ended"), course: R("course"), because: R("because"), hiker: R("hiker", (st) => far(st, 1.2)),
@@ -37,7 +37,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...on the shore of Florence Lake, below the ridge: the lake today, the boulder with the plaque in front
   lakeT: (s, f) => { const pl: V3 = [PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]) + 1.0, PLAQUE[2]];
     return { light: "today", dof: 0, focus: pl, ...TODAY, shadowR: 160,
-      cam: mv(s, f, { pos: add(pl, 3, 1.5, -12), look: add(pl, -2, 12, 60), fov: 40, roll: 0.02 }, { pos: add(pl, 2.4, 2.2, -11), look: add(pl, -2, 14, 60), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(pl, 4, 2.0, -8), look: add(pl, -2, 5, 30), fov: 40, roll: 0.02 }, { pos: add(pl, 3.4, 2.4, -7.4), look: add(pl, -2, 6, 30), fov: 40, roll: -0.02 }),
       subjects: [["the plaque boulder", pl, 0.8]] }; },
   // Over the years, people hauled off pieces: the debris field today, picked over, a slow slide
   rocksT: R("rocks", (st) => ({ ...st, light: "today", wreck: "bare", plaque: true })),
@@ -48,11 +48,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the tail", TAILMID, 1.2]] }) as St3,
   // the subscribe ask (card on the right): the bomber at dusk over the clouds, kept to the left of frame
   hookL: (s, f) => { const st = hookSt(f - s.a + 30), p = st.planes![0]!.p;
-    return { ...st, closeup: false, cam: mv(s, f, { pos: add(p, 34, -3.5, -26), look: add(p, 13, -2, 0), fov: 34, roll: 0.03 }, { pos: add(p, 32, -3.2, -24), look: add(p, 12, -2, 0), fov: 34, roll: -0.02 }) }; },
+    return { ...st, closeup: false, cam: mv(s, f, { pos: add(p, 30, -3.5, -30), look: add(p, -9, -2.5, 0), fov: 34, roll: 0.03 }, { pos: add(p, 28, -3.2, -28), look: add(p, -9, -2.5, 0), fov: 34, roll: -0.02 }) }; },
   // ...the end ask: the bomber in the night over the clouds, kept left
   hookR: (s, f) => { const p = cruise(f, s.a, 0, 0, 0, 0, { lights: 1, exhaust: 1 }), q = { ...p, p: add(p.p, 0, 0, 0) };
     return { light: "skynight", dof: 0, focus: q.p, planes: [q],
-      cam: mv(s, f, { pos: add(q.p, 30, 3, -32), look: add(q.p, 14, 0, 0), fov: 34, roll: 0.03 }, { pos: add(q.p, 28, 3.4, -30), look: add(q.p, 13, 0, 0), fov: 34, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(q.p, 30, 3, -32), look: add(q.p, -9, 0, 0), fov: 34, roll: 0.03 }, { pos: add(q.p, 28, 3.4, -30), look: add(q.p, -9, 0, 0), fov: 34, roll: -0.02 }),
       subjects: [["the bomber", q.p, 4]] }; },
   // Its crew got there at four in the afternoon on June 28, 1943: Pendleton in the afternoon, the new bomber on the apron
   fieldday: (s, f) => ({ light: "afternoon", dof: 0, focus: Fd(0, 3, 24), planes: [{ ...PARKED }, ...OTHERS()],
@@ -118,15 +118,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(pl, 0.8, 0.5, -3.2), look: add(pl, 0, 0.15, 0), fov: 34, roll: 0.02 }, { pos: add(pl, 0.6, 0.5, -2.7), look: add(pl, 0, 0.15, 0), fov: 34, roll: -0.02 }),
       subjects: [["the plaque", pl, 0.1]] }; },
   // He pushed the throttles forward and pulled the nose up: Ronaghan in the dark cockpit, tense, hands on the yoke
-  cockpit2: (s, f) => ({ light: "cockpit", dof: 0.8, closeup: true, focus: head(PILOT, 0.85), key: Rm(0, 1.1, -0.4), people: [P("ronaghan", PILOT, "nervous", 0, { mode: "sit", hw: [Rm(-0.4, 1.12, -0.2), Rm(-0.7, 1.12, -0.2)], headTilt: 0.06 })],
-    cam: mv(s, f, { pos: Rm(-0.3, 1.55, -1.1), look: Rm(-0.5, 1.15, 0.85), fov: 40, roll: -0.04 }, { pos: Rm(-0.35, 1.5, -0.9), look: Rm(-0.52, 1.15, 0.85), fov: 40, roll: 0.03 }),
+  cockpit2: (s, f) => ({ light: "cockpit", dof: 0.8, closeup: true, focus: head(PILOT, 0.85), key: Rm(0, 1.1, -0.4), people: [P("ronaghan", PILOT, "nervous", 0, { mode: "sit", hw: [Rm(-0.35, 1.0, -0.2), Rm(-0.75, 1.0, -0.2)], headTilt: 0.06 })],
+    cam: mv(s, f, { pos: Rm(-0.3, 1.45, -1.35), look: Rm(-0.5, 1.12, 0.85), fov: 42, roll: -0.04 }, { pos: Rm(-0.35, 1.42, -1.15), look: Rm(-0.52, 1.12, 0.85), fov: 42, roll: 0.03 }),
     subjects: [["Ronaghan", head(PILOT, 0.85), 0.2]] }),
   // ...the Forest Service gave that unnamed ridge a name: the lake and the ridge, wide, today
   today2: (s, f) => ({ light: "today", dof: 0, focus: RIDGE_LOOK, ...TODAY, shadowR: 200,
     cam: mv(s, f, { pos: Pk(30, 12, -240), look: Pk(-10, 70, 200), fov: 36, roll: 0.02 }, { pos: Pk(26, 16, -232), look: Pk(-12, 74, 200), fov: 36, roll: -0.02 }),
     subjects: [["the ridge", RIDGE_LOOK, 6]] }),
   // ...turned up at a museum in Buffalo, Wyoming: the blades and the gun on their stands, a visitor looking
-  museum: (s, f) => { const v = Rm(-2.4, 0, 1.2);
+  museum: (s, f) => { const v = Rm(-1.5, 0, 1.6);
     return { light: "museum", dof: 0.3, focus: Rm(0, 1.4, 2.8), key: Rm(0, 2.8, 0), people: [P("visitor", v, "neutral", -1, { headTilt: -0.05 })],
       cam: mv(s, f, { pos: Rm(0.8, 1.6, -2.8), look: Rm(0.2, 1.4, 2.8), fov: 38, roll: 0.02 }, { pos: Rm(0.5, 1.6, -2.3), look: Rm(0.1, 1.4, 2.8), fov: 38, roll: -0.02 }),
       subjects: [["the propeller blades", Rm(0, 1.4, 2.8), 0.4], ["the machine gun", Rm(2.9, 1.0, 3.0), 0.2]] }; },

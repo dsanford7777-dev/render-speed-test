@@ -178,7 +178,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the bomber", cruise(f, s.a, 0, 0, 0, 42).p, 4]] }),
   // Around midnight, the pilot, Billy Ronaghan, radioed in: the cockpit at night, the panel glowing, Ronaghan at the yoke
   cockpit: (s, f) => ({ light: "cockpit", dof: 0.8, closeup: true, focus: head(PILOT, 0.85), key: Rm(0, 1.1, -0.4),
-    people: [P("ronaghan", PILOT, "neutral", 0, { mode: "sit", hw: [Rm(-0.35, 1.15, -0.2)] })],
+    people: [P("ronaghan", PILOT, "neutral", 0, { mode: "sit", hw: [Rm(-0.35, 1.0, -0.2)] })],
     cam: kick(mv(s, f, { pos: Rm(-0.3, 1.5, -1.5), look: Rm(-0.5, 1.2, 0.85), fov: 62, roll: -0.04 }, { pos: Rm(-0.35, 1.5, -1.35), look: Rm(-0.5, 1.2, 0.85), fov: 62, roll: 0.03 }), f, W(3, "radioed"), 0.4),
     subjects: [["Ronaghan", head(PILOT, 0.85), 0.2]] }),
   // They were near the Powder River, in Wyoming: the bomber at night over the cloud deck, its lights and exhausts
@@ -224,8 +224,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Still nothing.: the search plane drones over the ridge, and right under the camera the wreck lies in the rocks
   still: (s, f) => { const u = t(f - s.a), cp: V3 = add(TAILMID, 9 - 18 * u, 13, 19);
     return { light: "search", dof: 0, focus: L3(TAILMID, cp, 0.4), cub: { p: cp, yaw: Math.PI, bank: 0.1 }, wreck: "worn", snow: "light",
-      cam: mv(s, f, { pos: add(TAILMID, -1.5, 2.6, -9.0), look: add(TAILMID, 1.0, 6.5, 14), fov: 72, roll: -0.05 }, { pos: add(TAILMID, -1.0, 2.8, -8.4), look: add(TAILMID, 0.5, 7, 14), fov: 72, roll: 0.03 }),
-      subjects: [["the search plane", cp, 3], ["the tail", TAILMID, 6]] }; },
+      cam: mv(s, f, { pos: add(TAILMID, -1.5, 3.4, -9.0), look: add(TAILMID, 1.0, 5.0, 14), fov: 74, roll: -0.05 }, { pos: add(TAILMID, -1.0, 3.6, -8.4), look: add(TAILMID, 0.5, 5.4, 14), fov: 74, roll: 0.03 }),
+      subjects: [["the search plane", cp, 3], ["the tail fin", FIN, 4.5]] }; },
   // Because that bomber was painted to blend in: the drab fin against the grey granite, close
   painted: (s, f) => ({ light: "alpine", dof: 0.7, focus: FIN, wreck: "od", snow: "light",
     cam: kick(snap(add(FIN, -2.2, 1.0, -5.2), FIN, f, s.a, { fov: 46, roll: -0.05 }, 1.6, 6), f, W(7, "blend"), 0.7),
@@ -295,7 +295,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The men who rode up to bring the crew home...: the party climbing the boulder field on foot, slow
   ride: (s, f) => { const u = t(f - s.a), base = gP(WRECK_X - 24 + 0.8 * u, WRECK_Z - 26);
     return { light: "alpine", dof: 0.4, focus: head(base), wreck: "bare", snow: "light",
-      people: ["capt", "sol1", "sol2", "hiker1"].map((w, i) => { const q = gP(base[0] - i * 1.6, base[2] - i * 0.9); return walker(w, q[0], q[1], q[2], 0.01, 0, i % 2 ? "stern" : "neutral", { side: { phase: (u * 0.7 + i * 0.3) % 1, mirror: false, stride: 0.55 } }); }),
+      people: ["capt", "sol1", "sol2"].map((w, i) => { const q = gP(base[0] - i * 1.6, base[2] - i * 0.9); return walker(w, q[0], q[1], q[2], 0.01, 0, i % 2 ? "stern" : "neutral", { side: { phase: (u * 0.7 + i * 0.3) % 1, mirror: false, stride: 0.55 } }); }),
       cam: mv(s, f, { pos: add(base, -5, 2.8, -11), look: add(base, -3, 1.6, 0), fov: 52, roll: 0.04 }, { pos: add(base, -3.5, 2.4, -10.4), look: add(base, -2.5, 1.6, 0), fov: 52, roll: -0.03 }),
       subjects: [["the recovery party", head(base), 0.6]] }; },
   // ...came back down... to find out the war was over: the camp below, the ranger runs out waving the newspaper

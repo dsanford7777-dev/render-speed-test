@@ -75,10 +75,10 @@ export function buildPeak(): PeakSet {
     const rk = lam("bmRockM", () => ({ map: graniteTex(), vertexColors: true, flatShading: true, color: "#d8d0c4" }));
     const mb = new THREE.Mesh(mergeFacets(big), rk); shadowAll(mb); G.add(mb); const ms = new THREE.Mesh(mergeFacets(small), rk); shadowAll(ms); G.add(ms);
     // meadow stones near the lake, the plaque boulder
-    const mead: Fol = []; for (let i = 0; i < 140; i++) { const x = -120 + rr(i + 30000) * 240, z = -110 + rr(i + 31000) * 130, s = 0.3 + rr(i + 32000) * 0.9; if (Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) < 1.15) continue; mead.push({ g: rockGeo(s, i + 40, 0, 0.6), m: M4(x, peakY(x, z) + s * 0.1, z, i), tint: 0.9 + 0.2 * rr(i) }); }
+    const mead: Fol = []; for (let i = 0; i < 140; i++) { const x = -120 + rr(i + 30000) * 240, z = -110 + rr(i + 31000) * 130, s = 0.3 + rr(i + 32000) * 0.9; if (Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) < 1.15) continue; if (Math.hypot(x - PLAQUE[0], z - PLAQUE[2]) < 7) continue; mead.push({ g: rockGeo(s, i + 40, 0, 0.6), m: M4(x, peakY(x, z) + s * 0.1, z, i), tint: 0.9 + 0.2 * rr(i) }); }
     const mm = new THREE.Mesh(mergeFacets(mead), rk); shadowAll(mm); G.add(mm);
-    const pb = new THREE.Mesh(rockGeo(1.5, 77, 1, 0.8), rk); pb.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]) + 0.6, PLAQUE[2] + 0.9); shadowAll(pb); plaque.add(pb);
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), lam("bmPlaqueM", () => ({ map: plaqueTex() }))); pl.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]) + 1.15, PLAQUE[2] - 0.32); pl.rotation.set(-0.25, Math.PI, 0); plaque.add(pl); }
+    const pb = new THREE.Mesh(boxGeo(V(-0.95, -0.3, 0), V(0.95, 1.55, 1.0)), lam("bmSlab", () => ({ map: graniteTex(), color: "#c8c0b4" }))); pb.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]), PLAQUE[2] - 0.25); pb.rotation.x = -0.12; shadowAll(pb); plaque.add(pb);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), lam("bmPlaqueM", () => ({ map: plaqueTex() }))); pl.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]) + 1.0, PLAQUE[2] - 0.39); pl.rotation.set(-0.12, Math.PI, 0); plaque.add(pl); }
   // ---- crags along the crest and Cloud Peak's summit block (faceted rock faces with snow on the ledges); none straight
   // behind the wreck, so the skyline over it stays clean ----
   void mountain; void CLOUD;
@@ -184,9 +184,9 @@ export function buildRoom(): RoomSet {
       // the seats (back, cushion) and the control column
       cb.add(B(ox + sx * 0.55 - 0.32, 0.45, 0.95, ox + sx * 0.55 + 0.32, 1.35, 1.1), M("bmSeat", "#4a3a2a")); cb.add(B(ox + sx * 0.55 - 0.32, 0.4, 0.4, ox + sx * 0.55 + 0.32, 0.5, 1.0), M("bmSeat", "#4a3a2a")); }
     // the panel: a box low in front with the dial face toward the pilots (the cameras see its back edge and its glow)
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.7), new THREE.MeshBasicMaterial({ map: panelTex(), color: new THREE.Color(1.3, 1.3, 1.3) })); panel.position.set(ox, 0.95, -0.55); C.add(panel);
-    cb.add(B(ox - 1.4, 0.55, -0.62, ox + 1.4, 1.32, -0.58), metal);
-    for (const sx of [-1, 1]) { cb.add(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 6).translate(ox + sx * 0.55, 0.85, -0.2), metal); cb.add(new THREE.TorusGeometry(0.15, 0.025, 6, 16, Math.PI).translate(ox + sx * 0.55, 1.15, -0.2), M("bmYoke", "#1a1a1a")); }
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.7), new THREE.MeshBasicMaterial({ map: panelTex(), color: new THREE.Color(1.3, 1.3, 1.3) })); panel.position.set(ox, 0.72, -0.55); C.add(panel);
+    cb.add(B(ox - 1.4, 0.35, -0.62, ox + 1.4, 1.0, -0.58), metal);
+    for (const sx of [-1, 1]) { cb.add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 6).translate(ox + sx * 0.55, 0.72, -0.2), metal); cb.add(new THREE.TorusGeometry(0.15, 0.025, 6, 16, Math.PI).translate(ox + sx * 0.55, 0.97, -0.2), M("bmYoke", "#1a1a1a")); }
     cb.build(C, true); }
   // ---- the radio room at Casper: board walls, the radio set on its desk, a lamp, a window on the night, a wall clock ----
   { const R = dress.radio, rb = new Batch(), wall = lam("bmRadWall", () => ({ map: planksHD(), color: "#b8ae94" })); walls(rb, wall, M("bmCeilR", "#d8d0bc"));
