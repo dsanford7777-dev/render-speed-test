@@ -179,7 +179,7 @@ export function buildDesert(): DesertSet {
     b.build(G, true);
     // the ore dump: a pale fan of waste rock spilling down from the pad's edge
     const dump: Fol = []; for (let i = 0; i < 600; i++) { const a = rr(i + 500) * 3.14, d = Math.pow(rr(i + 600), 0.7) * 14, x = DUMP[0] - 6 + Math.cos(a) * d * 0.9, z = DUMP[2] + Math.sin(a) * d * 0.6 + 2, s = 0.25 + rr(i + 700) * 0.7; dump.push({ g: rockGeo(s, i + 900, 0, 0.7), m: M4(x, Math.max(groundY(x, z), PAD_Y - d * 0.4) + s * 0.2, z, i), tint: 0.95 + 0.15 * rr(i) }); }
-    const dm = new THREE.Mesh(mergeFacets(dump), lam("ldDumpM", () => ({ color: "#d8cfc0", vertexColors: true, flatShading: true }))); shadowAll(dm); G.add(dm); }
+    const dm = new THREE.Mesh(mergeFacets(dump), lam("ldDumpM", () => ({ color: "#b4a088", vertexColors: true, flatShading: true }))); shadowAll(dm); G.add(dm); }
   const cart = oreCart(); cart.position.set(MINE[0] - 8, PAD_Y + 0.12, MINE[2] - 4.5); G.add(cart);
   // ---- 1893: tents and board shacks along the dirt road; today: the ghost town's false fronts along the paved road ----
   { const b = new Batch(), canvas = M("ldCanvas", "#e2d8bc");
@@ -267,7 +267,7 @@ export function buildTown(): TownSet {
   // ---- the Salt River: its normal water in the channel, and the 1891 flood (brown, high, over the street) ----
   const river = waterMat("#5a5040", "#8a7a5a", "#c8c0b0", "ldRiver"); river.U.uAmp.value = 0.25;
   { const g = new THREE.PlaneGeometry(1400, 36, 280, 12); g.rotateX(-Math.PI / 2); g.translate(ox, RIVER_Y, RIVER_Z); const w = new THREE.Mesh(g, river.mat); w.receiveShadow = true; G.add(w); }
-  const floodWater = waterMat("#6a4e30", "#a07848", "#9a8a72", "ldFlood"); floodWater.U.uAmp.value = 0.7;
+  const floodWater = waterMat("#6a4422", "#a8763e", "#8a6a44", "ldFlood"); floodWater.U.uAmp.value = 1.3;
   { const g = new THREE.PlaneGeometry(1400, 260, 280, 60); g.rotateX(-Math.PI / 2); g.translate(ox, FLOOD_Y, 70); const w = new THREE.Mesh(g, floodWater.mat); w.receiveShadow = true; flood.add(w);
     // debris riding the flood: planks and brush
     const deb: Fol = []; for (let i = 0; i < 120; i++) { const x = -300 + rr(i + 100) * 600, z = 4 + rr(i + 200) * 90; deb.push({ g: (i % 3 ? B(-0.8, 0, -0.1, 0.8, 0.12, 0.1) : bushGeo(0.5, i, 3)).clone(), m: M4(ox + x, FLOOD_Y + 0.05, z, rr(i) * 6), tint: 0.8 + 0.3 * rr(i + 300) }); }

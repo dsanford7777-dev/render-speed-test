@@ -218,11 +218,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(a, 0, 1.4, -6.4), look: add(a, 0, 2.4, 6), fov: 56, roll: 0.05 }, { pos: add(a, 0, 1.6, -7.2), look: add(a, 0, 2.6, 6), fov: 56, roll: -0.03 }),
       subjects: [["Julia", head(a), 0.3]] }; },
   // So she sold maps to it instead.: the store; Julia hands a map across the counter to a customer
-  maps: (s, f) => { const jp = Rm(COUNTER[0] + 0.4, 0, COUNTER[2] + 0.75), cp = Rm(COUNTER[0] - 1.05, 0, COUNTER[2] - 0.5), mp = add(CTR, -0.15, 0.32, -0.05);
+  maps: (s, f) => { const jp = Rm(COUNTER[0] + 0.4, 0, COUNTER[2] + 0.75), cp = Rm(COUNTER[0] - 0.8, 0, COUNTER[2] - 0.5), mp = add(CTR, -0.15, 0.32, -0.05);
     return { light: "store", dof: 0.6, focus: mp, key: Rm(2, 2.4, 0), box: false,
       people: [P("julia", jp, "grin", -1, { hw: [add(mp, 0.2, 0.0, 0)] }), P("customer", cp, "grin", 1, { hw: [add(mp, -0.2, -0.02, 0)] })],
       cards: [{ kind: "map", p: mp, spin: 0.06, s: 1.1 }],
-      cam: kick(mv(s, f, { pos: add(mp, -0.1, 0.35, -3.4), look: add(mp, -0.15, 0.3, 0.5), fov: 56, roll: -0.05 }, { pos: add(mp, -0.1, 0.35, -3.0), look: add(mp, -0.15, 0.3, 0.5), fov: 56, roll: 0.03 }), f, W(4, "maps"), 0.6),
+      cam: kick(mv(s, f, { pos: add(mp, -0.3, 0.35, -3.5), look: add(mp, -0.3, 0.3, 0.5), fov: 56, roll: -0.05 }, { pos: add(mp, -0.3, 0.35, -3.1), look: add(mp, -0.3, 0.3, 0.5), fov: 56, roll: 0.03 }), f, W(4, "maps"), 0.6),
       subjects: [["the map", mp, 0.12], ["Julia", head(jp), 0.25]] }; },
   // Then a writer with a taste for tall tales: the newspaper office, Bicknell at his desk, grinning as he writes
   writer: (s, f) => { const bp = Rm(DESK[0], 0.05, DESK[2] + 0.55);
@@ -252,7 +252,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Ruth", head(rp), 0.25], ["Weaver's Needle", NEEDLE_TOP, 30]] }; },
   // ...walked in with a map...: close: the map in his hands
   map: (s, f) => { const rp = add(CAMPP, -1.2, 0, -2.6), mp = add(rp, 0.05, 1.15, -0.28);
-    return { light: "canyon", dof: 0.8, focus: mp, camp: true, people: [P("ruth", rp, "stern", 0, { hw: [add(mp, 0.22, 0, 0), add(mp, -0.22, 0, 0)] })],
+    return { light: "canyon", dof: 0.8, focus: mp, camp: true, people: [P("ruth", rp, "stern", 0, { hw: [add(mp, 0.28, -0.02, -0.02), add(mp, -0.28, -0.02, -0.02)] })],
       cards: [{ kind: "map", p: mp, spin: -0.05, s: 1.0 }],
       cam: kick(snap(add(mp, -0.25, -0.2, -1.9), add(mp, 0, -0.32, 0), f, s.a, { fov: 50, roll: 0.05 }, 1.6, 6), f, W(7, "map"), 0.6),
       subjects: [["the map", mp, 0.12]] }; },
@@ -276,10 +276,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the board", BOARD, 0.4]] }),
   // About a year after the Dutchman died, miners struck gold right at the foot of the mountain: Goldfield, 1892;
   // miners at the shaft, the cart full of ore, gold glinting
-  year: (s, f) => { const c = CART_AT(0.55), m1 = Ds(MINE[0] - 8.5, PAD_Y, MINE[2] - 6.6), m2 = Ds(MINE[0] - 11.2, PAD_Y, MINE[2] - 6.2);
+  year: (s, f) => { const c = CART_AT(0.55), m1 = Ds(c[0] + 1.4, PAD_Y, c[2] - 0.9), m2 = Ds(c[0] - 1.15, PAD_Y, c[2] - 0.7);
     return { light: "day", dof: 0.4, focus: L3(head(m1), add(c, 0, 1, 0), 0.5), cart: c, glints: cartGlints(c),
-      people: [P("miner1", m1, "grin", 1, { hw: [add(c, 0.4, 1.05, -0.3)] }), P("miner2", m2, "laugh", 1)],
-      cam: mv(s, f, { pos: add(c, 1.2, 1.5, -8.6), look: add(c, -1.6, 1.3, -0.5), fov: 52, roll: -0.05 }, { pos: add(c, 1.0, 1.45, -8.0), look: add(c, -1.6, 1.3, -0.5), fov: 52, roll: 0.04 }),
+      people: [P("miner1", m1, "grin", -1, { hw: [add(c, 0.55, 1.05, -0.35)] }), P("miner2", m2, "laugh", 1)],
+      cam: mv(s, f, { pos: add(c, 0.1, 1.5, -6.8), look: add(c, 0.1, 1.25, 0), fov: 54, roll: -0.05 }, { pos: add(c, 0.1, 1.45, -6.2), look: add(c, 0.1, 1.25, 0), fov: 54, roll: 0.04 }),
       subjects: [["the miners", head(m1), 0.3], ["the ore", add(c, 0, 1.0, 0), 0.6]] }; },
   // ...right at the foot of the mountain: crane up and back: the headframe small at the foot of the towering face
   foot: (s, f) => ({ light: "day", dof: 0, focus: HEAD_F, cart: CART_AT(0.55), shadowR: 260,
@@ -308,7 +308,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   up: (s, f) => { const u = t(f - s.a), a = trailAt(0.12 + 0.012 * u), b = trailAt(0.095 + 0.012 * u);
     return { light: "today", dof: 0.2, focus: head(a), cart: null,
       people: [walker("hiker", a[0], a[1], a[2], -0.01, 0, "grin", { side: { phase: (u * 0.8) % 1, mirror: true, stride: 0.6 } }), walker("hiker3", b[0], b[1], b[2], -0.01, 0, "neutral", { side: { phase: (u * 0.8 + 0.4) % 1, mirror: true, stride: 0.6 } })],
-      cam: mv(s, f, { pos: add(a, 2.6, 1.5, -7.5), look: add(a, 0, 3.4, 12), fov: 56, roll: 0.05 }, { pos: add(a, 2.2, 2.2, -7.0), look: add(a, 0, 4.4, 14), fov: 56, roll: -0.03 }),
+      cam: mv(s, f, { pos: add(L3(a, b, 0.5), 1.0, 1.5, -8.5), look: add(L3(a, b, 0.5), 0, 3.4, 12), fov: 56, roll: 0.05 }, { pos: add(L3(a, b, 0.5), 0.8, 2.2, -8.0), look: add(L3(a, b, 0.5), 0, 4.4, 14), fov: 56, roll: -0.03 }),
       subjects: [["the hikers", head(a), 0.6]] }; },
   // So... where do you think the Dutchman's gold really came from?: Waltz behind the counter, the box of ore, a sly look
   q: (s, f) => { const bx = add(CTR, 0.1, 0, 0.05), wp = Rm(COUNTER[0] + 0.1, 0, COUNTER[2] + 0.75);
