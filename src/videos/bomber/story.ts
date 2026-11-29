@@ -148,7 +148,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the ridge", RIDGE_LOOK, 6]] }),
   // ...because its own paint was hiding it: snap in on the tail lying in the rocks, olive drab on grey granite
   because: (s, f) => ({ light: "alpine", dof: 0.6, focus: TAILMID, wreck: "od", snow: "light",
-    cam: kick(snap(add(TAILMID, -3.0, 3.6, -9.0), add(TAILMID, 0.6, 0.4, 0), f, s.a, { fov: 46, roll: 0.05 }, 1.7, 6), f, W(0, "hiding"), 0.8),
+    cam: kick(snap(add(TAILMID, -1.0, 5.0, -13.0), add(TAILMID, 0.4, 0.8, 0), f, s.a, { fov: 46, roll: 0.05 }, 1.5, 6), f, W(0, "hiding"), 0.8),
     subjects: [["the tail", TAILMID, 6]] }),
   // You see, on the night of June 28, 1943: Pendleton at dusk, the bomber on the apron, engines turning over; crane down
   night: (s, f) => ({ light: "dusk", dof: 0, focus: add(PARKED.p, 0, 0, 0), planes: [{ ...PARKED, prop: 0.5 + 0.5 * smooth(t(f - s.a) / 3), exhaust: 0.6, lights: 1 }, ...OTHERS()],
@@ -184,7 +184,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // They were near the Powder River, in Wyoming: the bomber at night over the cloud deck, its lights and exhausts
   powder: (s, f) => { const p = cruise(f, s.a, -6, 0, 0, 40, { lights: 1, exhaust: 1 });
     return { light: "skynight", dof: 0, focus: p.p, planes: [p],
-      cam: { pos: add(p.p, -18, 5, -30), look: add(p.p, 2, 0, 0), fov: 44, roll: 0.06 - 0.04 * smooth(t(f - s.a) / 2) },
+      cam: { pos: add(p.p, -6, 6, -42), look: add(p.p, -1, 0, 0), fov: 44, roll: 0.06 - 0.04 * smooth(t(f - s.a) / 2) },
       subjects: [["the bomber", p.p, 4]] }; },
   // Nobody ever heard from them again: the radio room at Casper, the operator listening to nothing
   radio: (s, f) => ({ light: "radio", dof: 0.8, focus: head(OPER, 0.85), key: LAMP_K,
@@ -207,7 +207,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: Pk(150, 128, 40), look: Pk(60, 115, 140), fov: 54, roll: 0.05 }, { pos: Pk(140, 136, 46), look: Pk(40, 118, 150), fov: 52, roll: -0.03 }),
       subjects: [["the search plane", Pk(x, 134, 96), 3]] }; },
   // ...with climbers from Utah helping: three men climbing the boulder slope, packs and ropes
-  climbers: (s, f) => { const u = t(f - s.a), base = (dx: number, dz: number): V3 => gP(-30 + dx + 0.9 * u, 100 + dz);
+  climbers: (s, f) => { const u = t(f - s.a), base = (dx: number, dz: number): V3 => gP(-60 + dx + 0.9 * u, 165 + dz);
     return { light: "search", dof: 0.6, focus: head(base(0, 0)), wreck: "worn", snow: "light",
       people: [walker("sol1", base(0, 0)[0], base(0, 0)[1], base(0, 0)[2], 0.01, 0, "stern", { side: { phase: (u * 0.8) % 1, mirror: false, stride: 0.6 } }), walker("sol2", base(-2.6, -1.2)[0], base(-2.6, -1.2)[1], base(-2.6, -1.2)[2], 0.01, 0, "neutral", { side: { phase: (u * 0.8 + 0.4) % 1, mirror: false, stride: 0.6 } })],
       cam: mv(s, f, { pos: add(base(-2, -1), -3.5, 2.6, -10.5), look: add(base(-2, -1), 0, 1.4, 0), fov: 50, roll: 0.04 }, { pos: add(base(-2, -1), -2.0, 2.2, -9.8), look: add(base(-2, -1), 0.5, 1.4, 0), fov: 50, roll: -0.04 }),
@@ -228,7 +228,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the search plane", cp, 3], ["the tail fin", FIN, 4.5]] }; },
   // Because that bomber was painted to blend in: the drab fin against the grey granite, close
   painted: (s, f) => ({ light: "alpine", dof: 0.7, focus: FIN, wreck: "od", snow: "light",
-    cam: kick(snap(add(FIN, -2.2, 1.0, -5.2), FIN, f, s.a, { fov: 46, roll: -0.05 }, 1.6, 6), f, W(7, "blend"), 0.7),
+    cam: kick(snap(add(FIN, -3.5, 3.0, -10.5), add(FIN, 1.5, -0.5, 0), f, s.a, { fov: 46, roll: -0.05 }, 1.5, 6), f, W(7, "blend"), 0.7),
     subjects: [["the fin", FIN, 4.5]] }),
   // Way up above the trees: crane up from the wreck, looking back down the slope to the lake and the trees far below
   trees: (s, f) => ({ light: "alpine", dof: 0, focus: Pk(4, 10, -10), wreck: "od", snow: "light", shadowR: 220,
@@ -336,8 +336,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: add(p, 0.5, 5, -34), look: add(p, 0, 5, 60), fov: 48, roll: -0.04 },
       subjects: [["the bomber", p, 6], ["the ridge", Pk(WRECK_X, crestY(WRECK_X) - 4, CREST_Z), 20]] }; },
   // loop: back to the opening frame over the clouds (the subscribe card plays here)
-  end: (s, f) => { const st = hookSt(0), c0 = st.cam;
-    return { ...st, cam: f < s.b - 10 ? move({ ...c0, pos: add(c0.pos, -3, 1, -4) }, { ...c0, pos: add(c0.pos, -1, 0.3, -1.2) }, f, s.a, s.b - 10, smooth, 0) : move({ ...c0, pos: add(c0.pos, -1, 0.3, -1.2) }, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
+  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, -2, 0.6, -2), look: add(c0.look, 0, -3, 13) };
+    // the card and the mascot play over the left of frame: the bomber is held on the right, then settles to frame 0
+    return { ...st, cam: f < s.b - 10 ? move({ ...hold, pos: add(hold.pos, -1.5, 0.5, -2) }, hold, f, s.a, s.a + 20, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
 };
 // the crew in a row under the wing, left to right on screen (officers in the middle)
 const CREW_LINE: [string, number, Expr][] = [["penick", 7.2, "grin"], ["shepard", 5.6, "neutral"], ["miller", 4.0, "grin"], ["phillips", 2.4, "neutral"], ["ronaghan", 0.8, "grin"],

@@ -219,13 +219,13 @@ export class Wreck {
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.55, 14), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.42; e.add(face);
       for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.5, 0.22), METAL_M()); b.geometry.translate(0, 0.75, 0); b.position.x = 0.5; b.rotation.set((k * Math.PI * 2) / 3 + seed, 0, 0.5 * Math.sin(seed + k)); if (k !== 1) e.add(b); }
       e.rotation.set(0.3 * Math.sin(seed), yaw, 0.25 * Math.cos(seed)); e.position.set(x, ground(x, z) + 0.45, z); this.g.add(e); };
-    eng(-6.5, 3.2, 0.6, 1); eng(-2.5, -2.4, 2.2, 2); eng(9.5, -3.5, -0.4, 3); eng(-11.0, -1.0, 1.4, 4);
+    eng(2.5, 6.0, 0.6, 1); eng(-2.5, -3.2, 2.2, 2); eng(9.5, -3.5, -0.4, 3); eng(-13.5, -2.0, 1.4, 4);
     // two wing panels, bent, one still showing its star; skin panels and small pieces
     const panel = (x: number, z: number, yaw: number, tilt: number, len: number, seed: number, star = false) => { const pg = new THREE.Group();
       add(jag(slab([1.2, -1.4, 0, 0, 0.22], [0.6, -1.0, len, 0.25 * Math.sin(seed), 0.14]), 0.18, seed), pg);
       if (star) { const st = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: starTex(), transparent: true, alphaTest: 0.3, polygonOffset: true, polygonOffsetFactor: -2 })); st.rotation.set(-Math.PI / 2, 0, Math.PI / 2); st.position.set(-0.1, 0.16, len * 0.55); pg.add(st); this.decals.push(st); }
       pg.rotation.set(tilt, yaw, 0.1 * Math.cos(seed)); pg.position.set(x, ground(x, z) + 0.35, z); this.g.add(pg); };
-    panel(-1.0, 4.5, 1.9, 0.18, 6.5, 7, true); panel(7.0, 4.2, -2.6, -0.2, 4.8, 9);
+    panel(11.5, 1.0, 0.5, 0.18, 6.5, 7, true); panel(-12.5, 4.0, -2.6, -0.2, 4.8, 9);
     for (let i = 0; i < 14; i++) { const x = -14 + h3(i, 1, 2) * 28, z = -6 + h3(i, 3, 4) * 12, r = 0.5 + h3(i, 5, 6) * 0.9;
       const g = jag(loft([[-r, 0.9, 0.9, 0], [r, 0.9, 0.9, 0]], 10, false, false), 0.15, i); g.scale(1, 1, 1); const sk = new THREE.Group(); add(g, sk);
       // keep only part of the tube: a curved sheet (scale it flat)
