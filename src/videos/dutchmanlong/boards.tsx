@@ -27,7 +27,7 @@ export const BOARDS: Record<string, React.FC<G>> = {
   california: say([{ s: "The real Peralta mine:", size: 100 }, { s: "CALIFORNIA", cue: [20, "california"], size: 190, col: RED }], { m: 4 }),
   addons: checks([{ s: "Massacres", mark: "x" }, { s: "Curses", cue: [21, "curses"], mark: "x" }, { s: "Maps carved in stone", cue: [21, "maps"], mark: "x" }], { top: "Added over the years", topCol: INK, size: 84, stamp: { s: "LEGEND", cue: [21, "maps"], col: RED } }),
   // ---------------- 6 the man with the map ----------------
-  unsolved: say([{ s: "Shot?", size: 150, col: INK }, { s: "NEVER SOLVED", cue: [25, "never"], size: 170, col: RED }], { dark: true, m: 4 }),
+  unsolved: say([{ s: "Shot?", size: 150, col: "#ffffff" }, { s: "NEVER SOLVED", cue: [25, "never"], size: 170, col: RED }], { dark: true, m: 4 }),
   // ---------------- 7 the wrong rock ----------------
   wrongplace: checks([{ s: "A little loose gold in the washes", mark: "check" }, { s: "A hidden bonanza up top", cue: [29, "bonanza"], mark: "x", strike: true }], { top: "What geologists say", topCol: INK, size: 72 }),
   // ---------------- 8 gold at the bottom ----------------

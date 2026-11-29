@@ -27,12 +27,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   mountain: R("mountain"), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => far(st, 1.25)), never: R("never", (st) => far(st, 1.3)),
   dutchman: R("dutchman"), flood: R("flood"), julia: R("julia", (st) => far(st, 1.15)), bedside: R("bedside"), died: R("died", (st) => far(st, 1.2)), box: R("box", (st) => far(st, 1.2)),
   sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer"), chronicle: R("chronicle", (st) => far(st, 0.8)),
-  ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 0.8)), wrong: R("wrong"),
+  ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 1.0)), wrong: R("wrong"),
   foot: R("foot"), year: R("year"), mammoth: R("mammoth"), dry: R("dry"), q: R("q", (st) => far(st, 1.2)), today: R("today"), drive: R("drive"), up: R("up"),
   // the mountain again at sunset, from further along
   born2: R("born", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, -30, 2, 10), roll: -st.cam.roll } })),
   // the foot again, from the other side: the headframe small under the face
-  foot2: R("foot", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 30, 0, 0), roll: -st.cam.roll } })),
+  foot2: (s, f) => ({ light: "day", dof: 0, focus: HEAD_F, cart: CART_AT(0.4), shadowR: 260,
+    cam: mv(s, f, { pos: add(gD(MINE[0] + 20, 40), 0, 6, 0), look: add(HEAD_F, -4, 12, 30), fov: 40, roll: 0.02 }, { pos: add(gD(MINE[0] + 16, 46), 0, 7, 0), look: add(HEAD_F, -4, 14, 30), fov: 40, roll: -0.02 }),
+    subjects: [["the mine", HEAD_F, 3]] }),
   // ---------------- the long-form's own ----------------
   // Every year, people hike into the Superstition Mountains: hikers on the trail, the cliff behind
   upT: (s, f) => { const u = tt(s, f), a = trailAt(0.1 + 0.01 * u), b = trailAt(0.085 + 0.01 * u);
@@ -85,7 +87,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   town1893: (s, f) => { const u = tt(s, f), z = ROAD_Z + 2, a = gD(40 - 1.2 * u, z), b = gD(44 - 1.2 * u, z + 1.2);
     return { light: "day", dof: 0, focus: gD(60, FRONT_Z + 2), cart: CART_AT(0.3),
       people: [walker("miner1", a[0], a[1], a[2], -0.01, 0, "grin", { side: { phase: (u * 0.75) % 1, mirror: true, stride: 0.6 } }), walker("miner3", b[0], b[1], b[2], -0.01, 0, "neutral", { side: { phase: (u * 0.75 + 0.4) % 1, mirror: true, stride: 0.6 } })],
-      cam: mv(s, f, { pos: gD(52, ROAD_Z - 16).map((v, i) => (i === 1 ? v + 3 : v)) as V3, look: gD(48, FRONT_Z + 8).map((v, i) => (i === 1 ? v + 3 : v)) as V3, fov: 40, roll: 0.02 }, { pos: gD(48, ROAD_Z - 14).map((v, i) => (i === 1 ? v + 3 : v)) as V3, look: gD(44, FRONT_Z + 8).map((v, i) => (i === 1 ? v + 3 : v)) as V3, fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(L3(a, b, 0.5), -1.5, 2.2, -11), look: add(L3(a, b, 0.5), 2, 2.6, 12), fov: 40, roll: 0.02 }, { pos: add(L3(a, b, 0.5), -1.5, 2.2, -10), look: add(L3(a, b, 0.5), 2, 2.8, 12), fov: 40, roll: -0.02 }),
       subjects: [["the miners", add(a, 0, 1.5, 0), 0.4], ["the tents", gD(50, FRONT_Z + 3), 3]] }; },
 };
 // the thumbnail: Waltz with his box of ore, the mountain behind is in the title card (the headline is added by the script)
