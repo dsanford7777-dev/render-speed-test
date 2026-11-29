@@ -261,9 +261,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: add(CAMPP, -4, 2.2, -10), look: add(CAMPP, 2, 1.4, 4), fov: 54, roll: -0.04 }, { pos: add(CAMPP, -2.5, 2.6, -8.5), look: add(CAMPP, 2, 1.6, 4), fov: 54, roll: 0.03 }),
     subjects: [["the empty camp", add(CAMPP, 3, 0.7, 1), 1.4]] }),
   // But here's the twist. Geologists say...: a geologist at the foot of the face taps the rock with a hammer
-  twist: (s, f) => { const gp = gD(-70, 199);
-    return { light: "today", dof: 0.5, focus: head(gp), cart: null, people: [P("geo", gp, "stern", 1, { headTilt: -0.12 })],
-      cam: mv(s, f, { pos: add(gp, -0.6, 0.9, -3.4), look: add(gp, -0.3, 2.0, 4), fov: 56, roll: 0.05 }, { pos: add(gp, -0.5, 0.95, -3.0), look: add(gp, -0.3, 2.0, 4), fov: 56, roll: -0.03 }),
+  twist: (s, f) => { const gp = gD(-74, 125);
+    return { light: "today", dof: 0.3, focus: head(gp), cart: null, people: [P("geo", gp, "stern", 1, { headTilt: -0.12 })],
+      cam: mv(s, f, { pos: add(gp, -0.6, 1.1, -3.4), look: add(gp, -0.3, 1.9, 4), fov: 56, roll: 0.05 }, { pos: add(gp, -0.5, 1.15, -3.0), look: add(gp, -0.3, 1.9, 4), fov: 56, roll: -0.03 }),
       subjects: [["the geologist", head(gp), 0.25]] }; },
   // ...this mountain is the wrong kind of rock for rich gold: up the face from its foot, the banded ash rock
   wrong: (s, f) => { const fp = FACE_AT(-60, 0.15);

@@ -64,13 +64,15 @@ const shrub = (s: number, seed: number) => bushGeo(0.55 * s, seed, 4).scale(1.1,
 /** scatter desert plants and rocks over an area, avoiding `keep(x, z)` (true = keep clear) */
 const scatter = (G: THREE.Object3D, key: string, gy: (x: number, z: number) => number, x0: number, x1: number, z0: number, z1: number, n: { sag: number; palo: number; shrub: number; rock: number }, keep: (x: number, z: number, r: number) => boolean, maxY = 1e9) => {
   const sag: Fol = [], bark: Fol = [], leaf: Fol = [], sh: Fol = [], cho: Fol = [], rk: Fol = [];
-  for (let i = 0; i < n.sag; i++) { const x = x0 + rr(i + 1000) * (x1 - x0), z = z0 + rr(i + 2000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 2.5)) continue;
+  // slope (rise per metre): plants on a steep face read as green saucers stuck to the cliff
+  const slope = (x: number, z: number) => Math.hypot(gy(x + 1, z) - gy(x - 1, z), gy(x, z + 1) - gy(x, z - 1)) / 2;
+  for (let i = 0; i < n.sag; i++) { const x = x0 + rr(i + 1000) * (x1 - x0), z = z0 + rr(i + 2000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 2.5) || slope(x, z) > 0.6) continue;
     const h = 3 + rr(i + 3000) * 7; for (const e of saguaro(h, i)) sag.push({ g: e.g, m: M4(x, y - 0.15, z, rr(i) * 6), tint: 0.88 + 0.2 * rr(i + 4000) }); }
-  for (let i = 0; i < n.palo; i++) { const x = x0 + rr(i + 5000) * (x1 - x0), z = z0 + rr(i + 6000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 4)) continue;
+  for (let i = 0; i < n.palo; i++) { const x = x0 + rr(i + 5000) * (x1 - x0), z = z0 + rr(i + 6000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 4) || slope(x, z) > 0.5) continue;
     const s = 0.9 + rr(i + 7000) * 0.9, p = paloVerde(s, i); for (const e of p.bark) bark.push({ g: e.g, m: M4(x, y - 0.1, z, i) }); for (const e of p.leaf) leaf.push({ g: e.g, m: M4(x, y - 0.1, z, i), tint: 0.85 + 0.25 * rr(i + 8000) }); }
-  for (let i = 0; i < n.shrub; i++) { const x = x0 + rr(i + 9000) * (x1 - x0), z = z0 + rr(i + 10000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 1.2)) continue;
+  for (let i = 0; i < n.shrub; i++) { const x = x0 + rr(i + 9000) * (x1 - x0), z = z0 + rr(i + 10000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 1.2) || slope(x, z) > 0.9) continue;
     const s = 0.7 + rr(i + 11000) * 1.2; (i % 5 === 0 ? cho : sh).push({ g: shrub(s, i), m: M4(x, y - 0.05, z, i), tint: 0.82 + 0.3 * rr(i + 12000) }); }
-  for (let i = 0; i < n.rock; i++) { const x = x0 + rr(i + 13000) * (x1 - x0), z = z0 + rr(i + 14000) * (z1 - z0), y = gy(x, z); if (keep(x, z, 1.5)) continue;
+  for (let i = 0; i < n.rock; i++) { const x = x0 + rr(i + 13000) * (x1 - x0), z = z0 + rr(i + 14000) * (z1 - z0), y = gy(x, z); if (keep(x, z, 1.5) || slope(x, z) > 1.2) continue;
     const s = 0.25 + Math.pow(rr(i + 15000), 3) * 2.2; rk.push({ g: rockGeo(s, i, 0, 0.7), m: M4(x, y + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 16000) }); }
   mk(G, sag, key + "Sag", "#5f8048"); mk(G, bark, key + "PvBark", "#8aa04a"); mk(G, leaf, key + "PvLeaf", "#a8b85a"); mk(G, sh, key + "Creo", "#5e6a3a"); mk(G, cho, key + "Cholla", "#c8b878");
   if (rk.length) { const m = new THREE.Mesh(mergeFacets(rk), lam(key + "RockM", () => ({ map: tuffTex(), vertexColors: true, flatShading: true, color: "#d8c4b0" }))); shadowAll(m); G.add(m); }
