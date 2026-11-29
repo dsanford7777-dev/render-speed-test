@@ -151,6 +151,19 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 - **Remux from a push:** `remux.json` `{ "source_tag": "...", "composition": "..." }` runs the Remux soundtrack workflow (no `gh` token needed).
 - **Disk:** every local stills/QA run leaves a ~650 MB `/tmp/remotion-webpack-bundle-*`; delete them after each run or the sandbox disk fills.
 
+### Added Nov 29 (Daniel's frames from the posted Bomber Mountain long-form: "issues that need to be fixed for future runs")
+- **Rocks read as stone, not blue glass.** A blue-purple world shade (`shade` in the light preset) paints the dark faces of boulders and their cast shadows the same blue, so each boulder and its shadow read as one translucent pane. Outdoors keep the shade warm and near neutral (Lost Dutchman: `shade: [0.5, 0.43, 0.42]`, `lift: [0.08, 0.065, 0.06]`) and look at a boulder field in a still before rendering.
+- **Nobody stands half behind a boulder or a wall.** The framing check now casts a ray from the camera to every person's head (walkers and riders too) and fails "behind scenery" (`qa()` in dutchman/world.ts: copy it into every new world). Stage people in front of the rocks, or keep a clear spot round them (`CLEAR` in dutchman/place.ts).
+- **Cameras never go under the ground.** Terrain sheets are one-sided: from below, the slope vanishes and the boulders on it float in the sky (Bomber long-form, the bomber flying at the ridge). The framing check fails "camera: under the ground" by comparing the camera with the set's ground function; chase and fly-past shots near a slope need it most.
+- **Snow patches don't glow.** A bright white patch on shaded rock reads as a light; snow in shadow takes the shadow like the rock round it.
+
+### Added Nov 29 (Lost Dutchman build)
+- **A subject point high on a backdrop fails the check** ("the mountain: not in shot" when the camera frames its foot). Point at the part the shot shows (its base) or leave the backdrop out of the subjects.
+- **A cliff made from a height sheet needs front-projected texture.** Top-down UVs stretch on a steep face into streaks that look like planks: project the face's UVs from the front (x, y), break regular ribbing with noise, and give the crown spires and notches.
+- **Every camera and cast spot gets a keep-clear circle** in the plant and rock scatter (`CLEAR`), or a saguaro or boulder ends up in the lens or through a rider.
+- **Long-form re-shoots (`R()`) of a Short shot can put its subject under the 16:9 captions:** drop or move that subject in the long-form spec (`subjects: []`) rather than changing the Short.
+- **Beards:** `beard: "<colour>"` on an outfit (bridge/toon.ts) draws a full beard, front and side, with the mouth on top.
+
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
 ## Fixing a video after it's rendered or uploaded (Nov 16)
