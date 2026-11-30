@@ -24,7 +24,7 @@ export const BOARDS: Record<string, React.FC<G>> = {
   eighteen: num("18", "ships", { col: NAVY, m: 4, size: 330 }),
   // ---------------- 4 the Tecumseh ----------------
   afteryou: say([{ s: "“After you, pilot.”", cue: [17, "after"], size: 150, col: NAVY }, { s: "Commander Tunis Craven, USS Tecumseh", cue: [17, "pilot."], size: 60 }], { m: 0, top: "The pilot's story" }),
-  lost: num("90+", "men lost", { col: RED, m: 4, size: 320, cue: [18, "more"], sub: "of about 114 aboard", top: "USS Tecumseh" }),
+  lost: checks([{ s: "The pilot got out", mark: "check" }, { s: "Commander Craven did not", cue: [18, "craven"], mark: "x" }, { s: "90+ of about 114 men lost", cue: [18, "more"], mark: "x" }], { top: "USS Tecumseh", topCol: INK, size: 84 }),
   // ---------------- 5 the stop ----------------
   choices: checks([{ s: "Back out, and lose the battle", mark: "x" }, { s: "Go across the torpedoes", cue: [21, "or"], mark: "check" }], { top: "Two choices", topCol: INK, size: 80 }),
   // ---------------- 6 into the minefield ----------------
