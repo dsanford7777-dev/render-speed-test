@@ -33,7 +33,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   tec: R("tec"), hit: R("hit"), sank: R("sank"), stop: R("stop"), pile: R("pile"), never: R("never", (st) => up(far(st, 1.4), 0.3)), swing: R("swing"),
   hear: R("hear", (st) => up(st, 0.25)), knock: R("knock"), snap: R("snap", (st) => far(st, 1.2)), none: R("none", (st) => up(st, 0.25)), salt: R("salt", (st) => far(st, 1.2)),
   won: R("won"), bayhis: R("bayhis", (st) => up(far(st, 1.15), 0.3)), twist: R("twist", (st) => low(far(st, 1.2), 0.75)), paper: R("paper", (st) => up(far(st, 0.78), -0.2)),
-  bell1: R("bell1", (st) => up(st, 0.3)), bell2: R("bell2", (st) => up(st, 0.3)), bell8: R("bell8", (st) => up(far(st, 1.6), 0.3)),
+  bell1: R("bell1", (st) => up(st, 0.3)), bell2: R("bell2", (st) => up(far(st, 1.25), 0.3)), bell8: R("bell8", (st) => up(far(st, 1.6), 0.3)),
   nodamn: R("nodamn", (st) => far(st, 0.8)), notorp: R("notorp", (st) => far(st, 0.8)), book: R("book", (st) => low(far(st, 1.2), 0.75)), page: R("page", (st) => up(far(st, 0.78), -0.2)),
   officer: R("officer", (st) => up(far(st, 1.15), 0.3)), loud: R("loud"), heard: R("heard", (st) => up(far(st, 1.15), 0.3)),
   // the same shots again, from further along
@@ -112,7 +112,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "morn", dof: 0, focus: hl(Rr, 0, 3, 0), shadowR: 260, ram: Rr, hart: H, brook: S(10, 470, 0.3, 2, u), pairs: [S(110, 430, 0.2, 3, u)], mons: [S(-20, 520, 0.4, 9, u), S(-50, 440, 0.2, 10, u)],
       puffs: [...funnel(Rr, [-2, 9.5, 0], f, 6, 1), ...steam(H, f), ...funnel(S(10, 470, 0.3, 2, u), FUNNEL, f, 4)],
       cam: mv(s, f, { pos: By(40, 40, 380), look: hl(Rr, 0, 0, 0), fov: 40, roll: 0.02 }, { pos: By(46, 34, 392), look: hl(Rr, 0, 0, 0), fov: 40, roll: -0.02 }),
-      subjects: [["the Tennessee", hl(Rr, 0, 3, 0), 5]] }; },
+      subjects: [["the Tennessee", hl(Rr, 0, 3, 0), 9]] }; },
   // Her pilot lived to tell one story.: the water where she went down, white and quiet; the other monitors going on past
   spot: (s, f) => { const u = tt(s, f), c: V3 = By(SINK[0], 0.5, SINK[2]);
     return { light: "morn", dof: 0, focus: c, shadowR: 200, mons: [S(MON_X, 300 + SPEED * u, 0, 9, u), S(MON_X, 214 + SPEED * u, 0, 10, u)],
@@ -123,7 +123,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   fortT: (s, f) => ({ light: "morn", dof: 0, focus: FORT_FACE, shadowR: 240,
     puffs: fortFire(f, 40, 0.9),
     cam: mv(s, f, { pos: By(-60, 6, 240), look: add(FORT_FACE, -20, 0, 0), fov: 36, roll: 0.02 }, { pos: By(-70, 7, 250), look: add(FORT_FACE, -20, 0, 0), fov: 36, roll: -0.02 }),
-    subjects: [["Fort Morgan", FORT_FACE, 6]] }),
+    subjects: [["Fort Morgan", FORT_FACE, 10]] }),
   // The chief engineer remembered asking if he should ring four bells.: on the Hartford's deck, the engineer looking up into the rigging
   engineerT: (s, f) => { const u = tt(s, f), J = jam(u, 236 + SPEED * u, 1), H = J.hart!, ep = hl(H, 2.6, DK, -1.6);
     return { light: "smoke", dof: 0.4, focus: head(ep), ...J, lash: lashOf(H),
