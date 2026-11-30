@@ -166,7 +166,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   order: (s, f) => { const tt = t(f), H = HT(236 + SPEED * tt, tt), c = hl(H, 0, 12, 0);
     return { light: "smoke", dof: 0, focus: c, shadowR: 140, hart: H, ...{ brook: S(WOOD_X - 1, BROOK_Z, -0.05, 2, tt) },
       puffs: [...steam(H, f), ...fortFire(f), ...shells(hl(H, 30, 0, -40), 30, f, 3)],
-      cam: mv(s, f, { pos: hl(H, 58, 2.2, -50), look: add(c, 0, 0, 0), fov: 58, roll: 0.06 }, { pos: hl(H, 70, 4.5, -38), look: add(c, 0, 1, 0), fov: 56, roll: -0.03 }),
+      cam: mv(s, f, { pos: hl(H, 54, 2.2, -44), look: add(c, 0, -5, 0), fov: 58, roll: 0.06 }, { pos: hl(H, 64, 4.5, -34), look: add(c, 0, -4, 0), fov: 56, roll: -0.03 }),
       subjects: [["the Hartford", hl(H, 6, DK + 6, 0), 6]] }; },
   // ...and the admiral may never have said it: snap close on his face from inboard, mouth shut, eyes to the side
   never: (s, f) => { const tt = t(f), H = HT(244 + SPEED * tt, tt), fp = perch(H);
@@ -189,7 +189,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ships: (s, f) => { const tt = t(f), zh = 60 + SPEED * tt, L = inLine(zh, tt);
     return { light: "morn", dof: 0, focus: By(WOOD_X, 10, zh), shadowR: 300, ...L,
       puffs: [...steam(L.brook, f), ...steam(L.hart, f), ...L.pairs!.slice(0, 4).flatMap((p, i) => [...funnel(p, FUNNEL, f + i * 9, 4), ...bowWave(p, SLOOP.L, f)]), ...funnel(L.tec!, MFUNNEL, f, 3, 0.7), ...L.mons!.flatMap((m, i) => funnel(m, MFUNNEL, f + 5 * i, 2, 0.7))],
-      cam: kick(mv(s, f, { pos: By(74, 9, zh + 250), look: By(-6, 12, zh - 60), fov: 30, roll: 0.05 }, { pos: By(62, 7, zh + 236), look: By(-8, 12, zh - 60), fov: 28, roll: -0.03 }), f, W(1, "18"), 0.6),
+      cam: kick(mv(s, f, { pos: By(32, 9, zh + 250), look: By(0, 12, zh - 60), fov: 30, roll: 0.05 }, { pos: By(27, 7, zh + 236), look: By(0, 12, zh - 60), fov: 28, roll: -0.03 }), f, W(1, "18"), 0.6),
       subjects: [["the Brooklyn", hl(L.brook!, 0, 12, 0), 8]] }; },
   // ...into Mobile Bay, Alabama...: the one map beat: straight down on the mouth of the bay: fort, gap, torpedo field, the fleet coming in
   bay: (s, f) => { const tt = t(f), L = inLine(70 + SPEED * tt, tt);
@@ -201,12 +201,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   fort: (s, f) => ({ light: "smoke", dof: 0, focus: FORT_FACE, shadowR: 200,
     puffs: fortFire(f, 5, 1.2),
     cam: kick(mv(s, f, { pos: By(-132, 1.5, 286), look: add(FORT_FACE, 0, -2, 0), fov: 60, roll: -0.06 }, { pos: By(-138, 1.9, 296), look: add(FORT_FACE, 0, 0, 0), fov: 58, roll: 0.04 }), f, W(1, "guns"), 0.9),
-    subjects: [["Fort Morgan", FORT_FACE, 6]] }),
+    subjects: [["Fort Morgan", FORT_FACE, 12]] }),
   // And the channel was full of torpedoes.: low over the water along the rows of kegs, the black buoy at their end
   torps: (s, f) => { const u = clamp01((f - s.a) / Math.max(1, s.b - s.a)), bz: V3 = By(BUOY[0], 1.2, BUOY[2]);
     return { light: "morn", dof: 0.2, focus: By(60, 0, 300),
       cam: mv(s, f, { pos: By(29, 1.5, 290.5), look: By(52, 0.2, 300), fov: 52, roll: 0.05 }, { pos: By(30.5, 1.9, 289.5), look: By(56, 0.1, 301), fov: 52, roll: -0.03 }),
-      puffs: [], subjects: [["the buoy", bz, 1.2]], kegs: [{ p: By(34.6, 0.0, 294.0), yaw: 0.6 + 0.05 * Math.sin(u * 9), roll: 0.12 * Math.sin(u * 14) }, { p: By(40.5, -0.02, 297.5), yaw: 2.1, roll: 0.1 * Math.sin(u * 11 + 1) }] }; },
+      puffs: [], subjects: [["the torpedoes", By(54, 0.3, 301), 4]], kegs: [{ p: By(40.5, -0.02, 297.5), yaw: 2.1, roll: 0.1 * Math.sin(u * 11 + 1) }] }; },
   // That's what they called mines.: under the surface: a keg on its mooring, primers up, waiting
   mines: (s, f) => ({ light: "under", dof: 0.5, focus: KEG1, kegs: [{ p: add(KEG1, 0, 0.08 * Math.sin(f * 0.12), 0), yaw: 0.5 + 0.1 * Math.sin(f * 0.05), roll: 0.08 * Math.sin(f * 0.09) }], puffs: bubbles(add(KEG1, 0.3, -3, 0.2), f, 6, 0.6),
     cam: kick(mv(s, f, { pos: add(KEG1, -2.6, -1.3, -3.2), look: add(KEG1, 0, -0.2, 0), fov: 46, roll: 0.06 }, { pos: add(KEG1, -1.9, -0.9, -2.8), look: add(KEG1, 0, -0.1, 0), fov: 46, roll: -0.04 }), f, W(2, "mines"), 0.7),
@@ -237,15 +237,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the Brooklyn", hl(Bk, 6, DK + 6, 0), 6]] }; },
   // And the whole fleet piled up under the fort's guns.: high: the pairs closing up astern of her, the fort hammering them
   pile: (s, f) => { const tt = t(f), u = clamp01((f - s.a) / Math.max(1, s.b - s.a)), J = jam(tt, 150, 0.5 + 0.5 * u);
-    return { light: "smoke", dof: 0, focus: By(0, 4, 150), shadowR: 300, ...J,
+    return { light: "morn", dof: 0, focus: By(0, 4, 150), shadowR: 300, ...J,
       puffs: [...fortFire(f, 5, 1.5), ...shells(By(4, 0, 120), 60, f, 6, 9, 1.5), ...funnel(J.hart!, FUNNEL, f, 4, 1.4), ...J.pairs!.slice(0, 2).flatMap((p) => funnel(p, FUNNEL, f, 3, 1.4))],
-      cam: mv(s, f, { pos: By(150, 96, -70), look: By(-30, 0, 170), fov: 50, roll: 0.06 }, { pos: By(132, 84, -40), look: By(-36, 0, 180), fov: 50, roll: -0.04 }),
+      cam: mv(s, f, { pos: By(120, 70, -40), look: By(-30, 0, 170), fov: 50, roll: 0.06 }, { pos: By(104, 60, -14), look: By(-36, 0, 180), fov: 50, roll: -0.04 }),
       subjects: [["the Hartford", hl(J.hart!, 0, 12, 0), 8]] }; },
   // Farragut was 63...: the admiral in the shrouds, whole figure, the deck and the water far below him
   age: (s, f) => { const tt = t(f), J = jam(tt, 142 + tt, 0.6), H = J.hart!, fp = perch(H);
     return { light: "smoke", dof: 0.3, focus: head(fp), ...J, lash: lashOf(H), people: [farragut(H, "stern", -1, { headTilt: -0.05 })],
       puffs: [...pall(hl(H, 40, 0, -120), f, 8, 80), ...shells(hl(H, 20, 0, -44), 22, f, 2)],
-      cam: mv(s, f, { pos: hl(H, PERCH[0] + 3.6, PERCH[1] - 0.4, PERCH[2] - 4.4), look: add(fp, 0, 1.0, 0), fov: 54, roll: 0.06 }, { pos: hl(H, PERCH[0] + 3.0, PERCH[1] + 0.5, PERCH[2] - 4.2), look: add(fp, 0, 1.05, 0), fov: 54, roll: -0.04 }),
+      cam: mv(s, f, { pos: hl(H, PERCH[0] + 2.3, PERCH[1] + 0.1, PERCH[2] - 3.0), look: add(fp, 0, 1.55, 0), fov: 54, roll: 0.06 }, { pos: hl(H, PERCH[0] + 2.0, PERCH[1] + 0.6, PERCH[2] - 2.8), look: add(fp, 0, 1.6, 0), fov: 54, roll: -0.04 }),
       subjects: [["Farragut", head(fp), 0.3]] }; },
   // ...tied high in the rigging of his flagship...: the quartermaster passes the line round him and the shroud
   tied: (s, f) => { const tt = t(f), J = jam(tt, 146 + tt, 0.7), H = J.hart!, fp = perch(H), kp = hl(H, PERCH[0] - 1.05, PERCH[1] - 0.3, PERCH[2] - 0.08), L = lashOf(H);
@@ -264,14 +264,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "smoke", dof: 0, focus: c, shadowR: 240, ...J,
       puffs: [...steam(H, f, 1.3), ...funnel(J.brook!, FUNNEL, f, 3, 0.9), ...fortFire(f, 7, 1.2), ...shells(hl(H, 10, 0, 30), 30, f, 3, 12, 1.3)],
       cam: { pos: add(c, 46 - 10 * u, 56 - 8 * u, -96 + 6 * u), look: add(c, 2, 0, 36), fov: 50, roll: 0.07 - 0.11 * u },
-      subjects: [["the Hartford", hl(H, 0, 12, 0), 8], ["the Brooklyn", hl(J.brook!, 0, 12, 0), 8]] }; },
+      subjects: [["the Hartford", hl(H, 0, 12, 0), 16]] }; },
   // ...and steamed straight into the minefield.: at water level among the kegs: her bow coming straight at the lens
-  into: (s, f) => { const tt = t(f), e = t(f - s.a), zh = 246 + 5.2 * e, H = HT(zh, tt), kp: V3 = By(41.4, 0.0, 316.5);
+  into: (s, f) => { const tt = t(f), e = t(f - s.a), zh = 246 + 5.2 * e, H = HT(zh, tt), kp: V3 = By(41.9, 0.0, 305.5);
     return { light: "smoke", dof: 0.2, focus: hl(H, 30, 5, 0), shadowR: 160, hart: H, brook: S(WOOD_X - 1, BROOK_Z, -0.05, 2, tt),
-      kegs: [{ p: add(kp, 0, 0.06 * Math.sin(f * 0.3), 0), yaw: 1.0, roll: 0.15 * Math.sin(f * 0.21) }, { p: By(37.8, -0.02, 312), yaw: 2.4, roll: 0.12 * Math.sin(f * 0.17 + 1) }],
+      kegs: [{ p: add(kp, 0, 0.06 * Math.sin(f * 0.3), 0), yaw: 1.0, roll: 0.15 * Math.sin(f * 0.21) }, { p: By(38.8, -0.02, 300.5), yaw: 2.4, roll: 0.12 * Math.sin(f * 0.17 + 1) }],
       puffs: [...funnel(H, FUNNEL, f, 6, 1.2), ...bowWave(H, SLOOP.L, f, 1.5), ...pall(By(40, 0, 150), f, 8, 80)],
-      cam: kick(mv(s, f, { pos: By(43.0, 1.5, 323), look: hl(H, 31, 6.5, 0), fov: 56, roll: 0.07 }, { pos: By(42.2, 1.25, 321.5), look: hl(H, 31, 7.5, 0), fov: 60, roll: -0.05 }), f, W(6, "minefield"), 1.2),
-      subjects: [["the Hartford's bow", hl(H, 31, 4, 0), 3], ["a torpedo", kp, 0.6]] }; },
+      cam: kick(mv(s, f, { pos: By(43.0, 1.5, 323), look: hl(H, 31, 6.5, 0), fov: 56, roll: 0.07 }, { pos: By(42.2, 1.35, 321.5), look: hl(H, 31, 5.5, 0), fov: 58, roll: -0.05 }), f, W(6, "minefield"), 1.2),
+      subjects: [["the Hartford's bow", hl(H, 31, 4, 0), 3]] }; },
   // Sailors said they heard...: the berth deck by lantern light: three men stock still, eyes on the planking
   hear: (s, f) => { const a = Rm(-0.42, 0, 1.55), b = Rm(0.3, 0, 2.3), c = Rm(1.02, 0, 1.45);
     return { light: "hold", dof: 0.6, focus: head(b), key: HOLD_LAMP,
@@ -279,27 +279,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(b, -0.3, 1.25, -5.0), look: add(b, 0, 1.1, 0), fov: 52, roll: 0.05 }, { pos: add(b, -0.1, 1.25, -4.6), look: add(b, 0, 1.1, 0), fov: 52, roll: -0.04 }),
       subjects: [["the sailors", head(b), 0.3]] }; },
   // ...torpedoes knocking along the hull...: under water: kegs bumping down her copper as she steams through them
-  knock: (s, f) => { const e = t(f - s.a), zh = 288 + SPEED * e, H: Ship = { p: By(hartX(300), 0, zh), a: 0 }, hx = hartX(300) - SLOOP.hb - 0.3;
-    const ks = [0, 1, 2, 3].map((i) => { const z = 292 + i * 5.2, rel = z - zh, touch = Math.abs(rel) < 30 ? 1 : 0; return { p: By(hx - 0.1 - 0.12 * Math.abs(Math.sin(f * 0.35 + i * 2)) * touch, -1.0 - 0.1 * i, z), yaw: Math.PI / 2 + 0.15 * Math.sin(f * 0.3 + i), roll: 0.35 * Math.sin(f * 0.4 + i * 1.3) * touch }; });
-    return { light: "under", dof: 0.2, focus: By(hx, -1, 300), hart: H, kegs: ks, puffs: [...bubbles(By(hx - 0.3, -3.5, 298), f, 12, 6), ...bubbles(By(hx - 0.3, -3.5, 304), f + 20, 8, 5)],
-      cam: kick(kick(mv(s, f, { pos: By(hx - 8.5, -1.9, 292), look: By(hx, -1.1, 300.5), fov: 56, roll: 0.07 }, { pos: By(hx - 7, -1.6, 294), look: By(hx, -1.1, 301), fov: 56, roll: -0.04 }), f, W(7, "knocking"), 0.7), f, W(7, "along"), 0.7),
-      subjects: [["the torpedoes", By(hx - 0.4, -1.1, 297.2), 0.6]] }; },
+  knock: (s, f) => { const e = t(f - s.a), zh = 328 + SPEED * e, H: Ship = { p: By(hartX(300), 0, zh), a: 0 }, hx = hartX(300) - SLOOP.hb - 0.3;
+    const ks = [0, 1, 2, 3].map((i) => { const z = 332 + i * 5.2, rel = z - zh, touch = Math.abs(rel) < 30 ? 1 : 0; return { p: By(hx - 0.1 - 0.12 * Math.abs(Math.sin(f * 0.35 + i * 2)) * touch, -1.0 - 0.1 * i, z), yaw: Math.PI / 2 + 0.15 * Math.sin(f * 0.3 + i), roll: 0.35 * Math.sin(f * 0.4 + i * 1.3) * touch }; });
+    return { light: "under", dof: 0.2, focus: By(hx, -1, 340), hart: H, kegs: ks, puffs: [...bubbles(By(hx - 0.3, -3.5, 338), f, 12, 6), ...bubbles(By(hx - 0.3, -3.5, 344), f + 20, 8, 5)],
+      cam: kick(kick(mv(s, f, { pos: By(hx - 8.5, -1.9, 332), look: By(hx, -1.1, 340.5), fov: 56, roll: 0.07 }, { pos: By(hx - 7, -1.6, 334), look: By(hx, -1.1, 341), fov: 56, roll: -0.04 }), f, W(7, "knocking"), 0.7), f, W(7, "along"), 0.7),
+      subjects: [["the torpedoes", By(hx - 0.4, -1.15, 342.4), 0.9]] }; },
   // ...and the triggers snapping.: closer: a keg's primers pressed against the copper plates
-  snap: (s, f) => { const e = t(f - s.a), hx = hartX(300) - SLOOP.hb - 0.3, H: Ship = { p: By(hartX(300), 0, 286 + SPEED * e), a: 0 }, kp: V3 = By(hx - 0.02, -0.95, 301.5);
+  snap: (s, f) => { const e = t(f - s.a), hx = hartX(300) - SLOOP.hb - 0.3, H: Ship = { p: By(hartX(300), 0, 326 + SPEED * e), a: 0 }, kp: V3 = By(hx - 0.02, -0.95, 341.5);
     return { light: "under", dof: 0.7, focus: kp, hart: H, kegs: [{ p: add(kp, -0.05 * Math.abs(Math.sin(f * 0.5)), 0, 0), yaw: Math.PI / 2, roll: -0.85 + 0.1 * Math.sin(f * 0.6) }], puffs: bubbles(add(kp, 0, -1, 0), f, 8, 1.2),
       cam: kick(snap(add(kp, -2.2, -0.15, -2.4), add(kp, 0.2, 0.05, 0.3), f, s.a, { fov: 46, roll: -0.06 }, 1.5, 6), f, W(7, "snapping"), 0.8),
-      subjects: [["the torpedo", add(kp, -0.3, 0, 0), 0.4]] }; },
+      subjects: [["the torpedo", add(kp, -0.3, 0, 0), 0.9]] }; },
   // Not one went off.: the berth deck: the three of them breathe out
   none: (s, f) => { const a = Rm(-0.42, 0, 1.55), b = Rm(0.3, 0, 2.3), c = Rm(1.02, 0, 1.45);
     return { light: "hold", dof: 0.6, focus: head(b), key: HOLD_LAMP,
       people: [P("jack1", a, "relief_open", 0, { headTilt: -0.06 }), P("jack2", b, "relief", 0), P("jack4", c, "grin", -1, { headTilt: 0.05 })],
-      cam: kick(mv(s, f, { pos: add(b, 0.3, 1.2, -4.7), look: add(b, 0, 1.1, 0), fov: 52, roll: -0.05 }, { pos: add(b, 0.1, 1.2, -4.4), look: add(b, 0, 1.1, 0), fov: 52, roll: 0.04 }), f, W(7, "not"), 0.6),
+      cam: kick(mv(s, f, { pos: add(b, 0.2, 1.2, -5.0), look: add(b, 0, 1.1, 0), fov: 52, roll: -0.05 }, { pos: add(b, 0.05, 1.2, -4.8), look: add(b, 0, 1.1, 0), fov: 52, roll: 0.04 }), f, W(7, "not"), 0.6),
       subjects: [["the sailors", head(b), 0.3]] }; },
   // Salt water had most likely ruined them.: under water: a dead keg hanging slack on its mooring, leaking bubbles
   salt: (s, f) => { const kp: V3 = By(132, -2.2, 303);
     return { light: "under", dof: 0.5, focus: kp, kegs: [{ p: add(kp, 0.1 * Math.sin(f * 0.05), 0.06 * Math.sin(f * 0.08), 0), yaw: 0.9, roll: 0.5 + 0.08 * Math.sin(f * 0.07) }], puffs: bubbles(add(kp, 0.2, 0.2, 0), f, 14, 0.5),
       cam: orbit(s, f, kp, [200, 236], [4.2, 3.4], [-0.9, -0.3], 46),
-      subjects: [["the torpedo", kp, 0.5]] }; },
+      subjects: [["the torpedo", kp, 1.1]] }; },
   // By 10 that morning...: past the fort: the ram Tennessee stopped and smoking, the Hartford and the monitors closed round her
   won: (s, f) => { const tt = t(f), Rr: Ship = S(120, 600, 2.5, 5, tt), H = S(64, 548, 0.95, 1, tt), c = hl(Rr, 0, 3, 0);
     return { light: "morn", dof: 0, focus: c, shadowR: 200, ram: Rr, hart: H, mons: [S(170, 566, -0.9, 9, tt), S(150, 650, 3.6, 10, tt)], brook: S(20, 640, 1.6, 2, tt),
@@ -316,7 +316,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   twist: (s, f) => { const ep = Rm(DESK[0], 0.05, DESK[2] + 0.55);
     return { light: "news", dof: 0.7, focus: head(ep, 0.85), page: "times", key: Rm(0, 2.2, 1),
       people: [P("editor", ep, "grin", -1, { mode: "sit", hw: [Rm(DESK[0] - 0.42, 0.98, DESK[2] + 0.2)] })], cards: [{ kind: "news", p: Rm(DESK[0] - 0.62, 1.12, DESK[2] + 0.18), spin: 0.08, s: 0.9 }],
-      cam: mv(s, f, { pos: add(ep, -1.2, 1.7, -2.6), look: add(ep, -0.1, 0.95, 0), fov: 52, roll: 0.05 }, { pos: add(ep, -0.9, 1.65, -2.2), look: add(ep, -0.1, 0.95, 0), fov: 52, roll: -0.03 }),
+      cam: mv(s, f, { pos: add(ep, -1.2, 1.5, -2.6), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: 0.05 }, { pos: add(ep, -0.9, 1.45, -2.2), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: -0.03 }),
       subjects: [["the editor", head(ep, 0.85), 0.25], ["the paper", Rm(DESK[0] - 0.62, 1.12, DESK[2] + 0.18), 0.15]] }; },
   // Two weeks later, a newspaper printed what he shouted.: the page on the wall, close
   paper: (s, f) => ({ light: "news", dof: 0.5, focus: BOARD, page: "times", key: Rm(0, 2.2, 1),
@@ -346,7 +346,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   book: (s, f) => { const pp = Rm(DESK[0], 0.05, DESK[2] + 0.55);
     return { light: "study", dof: 0.7, focus: head(pp, 0.85), page: "book", key: Rm(0, 2.2, 1),
       people: [P("parker", pp, "smile_closed", 0, { mode: "sit", hw: [Rm(DESK[0] + 0.1, 0.86, DESK[2] - 0.05)] })], cards: [{ kind: "paper", p: Rm(DESK[0] + 0.05, 0.815, DESK[2] - 0.08), spin: 0.2, s: 1.0, flat: true }],
-      cam: mv(s, f, { pos: add(pp, 1.2, 1.7, -2.6), look: add(pp, 0, 0.95, 0), fov: 52, roll: -0.05 }, { pos: add(pp, 0.9, 1.65, -2.2), look: add(pp, 0, 0.95, 0), fov: 52, roll: 0.03 }),
+      cam: mv(s, f, { pos: add(pp, 1.2, 1.5, -2.6), look: add(pp, 0, 0.5, 0), fov: 52, roll: -0.05 }, { pos: add(pp, 0.9, 1.45, -2.2), look: add(pp, 0, 0.5, 0), fov: 52, roll: 0.03 }),
       subjects: [["the commodore", head(pp, 0.85), 0.25]] }; },
   // ...until 14 years later...: the title page on the wall: 1878, the line in print at last
   page: (s, f) => ({ light: "study", dof: 0.5, focus: BOARD, page: "book", key: Rm(0, 2.2, 1),
@@ -435,7 +435,7 @@ export const ITEMS = (): Item[] => ([
   { key: "30", kind: "stamp", text: "HALF A MINUTE", f0: W(3, "half"), f1: B("sank"), y: 26, rot: -4, bg: DARK, fg: "#ffffff", size: 104 },
   { key: "stop", kind: "stamp", text: "STOPPED", f0: W(4, "stopped"), f1: B("stop"), y: 26, rot: 4, bg: RED, fg: "#ffffff", size: 140 },
   { key: "guns", kind: "call", text: "UNDER THE GUNS", f0: W(4, "piled"), f1: B("pile"), y: 24, fg: "#ff6a5a", size: 100 },
-  { key: "63", kind: "stamp", text: "AGE 63", f0: W(5, "63"), f1: B("age"), y: 26, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
+  { key: "63", kind: "stamp", text: "AGE 63", f0: W(5, "63"), f1: B("age"), y: 23, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "tied", kind: "call", text: "TIED TO THE RIGGING", f0: W(5, "tied"), f1: B("tied"), y: 24, fg: GOLD, size: 86 },
   { key: "hart", kind: "pill", text: "USS HARTFORD", sub: "his flagship", f0: W(6, "hartford"), f1: B("swing"), y: 22, size: 84 },
   { key: "into", kind: "call", text: "INTO THE MINEFIELD", f0: W(6, "straight"), f1: B("into"), y: 24, fg: "#ff6a5a", size: 90 },
