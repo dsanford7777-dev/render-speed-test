@@ -92,7 +92,7 @@ export const wordAt = (seg: number, w: string, fallbackU = 0.5) => {
 };
 export const segAt = (seg: number) => Math.round(SEG_TIMES[seg][0] * FPS);
 
-export const CHAPTERS: { seg: number; num: string; title: string }[] = [
+export const CHAPTERS: { seg: number; num: string; title: string; right?: boolean; delay?: number; len?: number }[] = [
   { seg: 4, num: "1", title: "THE DUTCHMAN" },
   { seg: 8, num: "2", title: "THE FLOOD" },
   { seg: 10, num: "3", title: "THE BOX UNDER THE BED" },
@@ -100,7 +100,7 @@ export const CHAPTERS: { seg: number; num: string; title: string }[] = [
   { seg: 17, num: "5", title: "THE NEWSPAPER" },
   { seg: 22, num: "6", title: "THE MAN WITH THE MAP" },
   { seg: 27, num: "7", title: "THE WRONG ROCK" },
-  { seg: 30, num: "8", title: "GOLD AT THE BOTTOM" },
+  { seg: 30, num: "8", title: "GOLD AT THE BOTTOM", delay: 12, len: 2.9 },
   { seg: 34, num: "9", title: "WHERE DID HIS GOLD COME FROM?" },
 ];
 
