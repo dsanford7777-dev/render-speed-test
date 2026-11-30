@@ -5,7 +5,7 @@
 // On the bay north is +z, the fort is east (-x). Non-graphic throughout.
 import { SPECS as FS, SHOTS as SSH, St3, Cam, ShotDef as FShot, V3, Puff, smooth, L3, move, secs, P, add, head, hash, fr, S, HT, inLine, jam, hl, perch, farragut, lashOf, funnel, shot1, fortFire, shells, pall, bowWave, steam,
   SPEED, BROOK_Z, DK, zAt, FUNNEL, MFUNNEL, FORT_FACE, BOARD } from "../mobile/story";
-import { By, Rm, MON_X, WOOD_X, BUOY, FORT, FORT_H, FORT_Y, SINK, SLOOP, MONITOR, PERCH, Ship, onShip, MAP, ROOM } from "../mobile/place";
+import { By, Rm, MON_X, WOOD_X, BUOY, FORT, FORT_H, FORT_Y, SINK, SLOOP, MONITOR, PERCH, Ship, onShip, MAP, ROOM, bayY } from "../mobile/place";
 import { ShotDef } from "./timeline";
 
 const vfov = (v: number) => (2 * Math.atan(0.74 * Math.tan((v * Math.PI) / 360)) * 180) / Math.PI;
@@ -20,6 +20,8 @@ const tt = (s: ShotDef, f: number) => secs(f - s.a);
 /** pull the camera back (k > 1) along its line of sight */
 const far = (st: St3, k: number): St3 => ({ ...st, cam: { ...st.cam, pos: L3(st.cam.look, st.cam.pos, k) } });
 /** tip the camera down so a face sits above the 16:9 captions */
+// the Short's desk shots look down from high to fit 9:16: bring the camera back down for 16:9
+const low = (st: St3, dy: number): St3 => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 0, -dy, 0) } });
 const up = (st: St3, dy: number): St3 => ({ ...st, cam: { ...st.cam, look: add(st.cam.look, 0, -dy, 0) } });
 const mv = (s: ShotDef, f: number, a: Partial<Cam> & { pos: V3; look: V3 }, b: Partial<Cam> & { pos: V3; look: V3 }) => move(a, b, f, s.a, s.b, smooth, 0);
 const fnum = (s: ShotDef, f: number) => f - s.a;
@@ -30,9 +32,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   bay: R("bay"), fort: R("fort"), torps: R("torps"), mines: R("mines", (st) => far(st, 1.2)), ships: R("ships"), smoke: R("smoke"), tied: R("tied", (st) => up(far(st, 1.2), 0.3)),
   tec: R("tec"), hit: R("hit"), sank: R("sank"), stop: R("stop"), pile: R("pile"), never: R("never", (st) => up(far(st, 1.4), 0.3)), swing: R("swing"),
   hear: R("hear", (st) => up(st, 0.25)), knock: R("knock"), snap: R("snap", (st) => far(st, 1.2)), none: R("none", (st) => up(st, 0.25)), salt: R("salt", (st) => far(st, 1.2)),
-  won: R("won"), bayhis: R("bayhis", (st) => up(far(st, 1.15), 0.3)), twist: R("twist", (st) => far(st, 1.2)), paper: R("paper", (st) => far(st, 0.78)),
-  bell1: R("bell1", (st) => up(st, 0.3)), bell2: R("bell2", (st) => up(st, 0.3)), bell8: R("bell8", (st) => up(far(st, 1.25), 0.3)),
-  nodamn: R("nodamn", (st) => far(st, 0.8)), notorp: R("notorp", (st) => far(st, 0.8)), book: R("book", (st) => far(st, 1.2)), page: R("page", (st) => far(st, 0.78)),
+  won: R("won"), bayhis: R("bayhis", (st) => up(far(st, 1.15), 0.3)), twist: R("twist", (st) => low(far(st, 1.2), 0.75)), paper: R("paper", (st) => up(far(st, 0.78), -0.2)),
+  bell1: R("bell1", (st) => up(st, 0.3)), bell2: R("bell2", (st) => up(st, 0.3)), bell8: R("bell8", (st) => up(far(st, 1.6), 0.3)),
+  nodamn: R("nodamn", (st) => far(st, 0.8)), notorp: R("notorp", (st) => far(st, 0.8)), book: R("book", (st) => low(far(st, 1.2), 0.75)), page: R("page", (st) => up(far(st, 0.78), -0.2)),
   officer: R("officer", (st) => up(far(st, 1.15), 0.3)), loud: R("loud"), heard: R("heard", (st) => up(far(st, 1.15), 0.3)),
   // the same shots again, from further along
   ships2: R("ships", (st) => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } })), smoke2: R("smoke", (st) => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } })), fort2: R("fort", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 14, 1.5, -10), roll: -st.cam.roll } })),
@@ -54,7 +56,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the pilings", By(500, 1.5, 300), 3]] }),
   // They left one gap, right under the fort's guns: over the open water between the buoy and the point, the fort above it
   gap: (s, f) => ({ light: "morn", dof: 0, focus: By(-60, 0, 300), shadowR: 300,
-    cam: mv(s, f, { pos: By(60, 26, 150), look: By(-150, 6, 330), fov: 40, roll: 0.02 }, { pos: By(50, 20, 170), look: By(-160, 7, 332), fov: 40, roll: -0.02 }),
+    cam: mv(s, f, { pos: By(74, 8, 282), look: By(-150, 5, 316), fov: 40, roll: 0.02 }, { pos: By(64, 6.5, 286), look: By(-150, 5, 316), fov: 40, roll: -0.02 }),
     subjects: [["the buoy", By(BUOY[0], 1.2, BUOY[2]), 1.5], ["Fort Morgan", By(FORT[0] + 80, FORT_Y + FORT_H, FORT[2]), 12]] }),
   // A black buoy marked the edge of the field: the buoy close, the first kegs beyond it
   buoyT: (s, f) => { const b: V3 = By(BUOY[0], 1.4, BUOY[2]);
@@ -125,19 +127,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The chief engineer remembered asking if he should ring four bells.: on the Hartford's deck, the engineer looking up into the rigging
   engineerT: (s, f) => { const u = tt(s, f), J = jam(u, 236 + SPEED * u, 1), H = J.hart!, ep = hl(H, 2.6, DK, -1.6);
     return { light: "smoke", dof: 0.4, focus: head(ep), ...J, lash: lashOf(H),
-      people: [P("engineer", ep, "nervous", -1, { headTilt: -0.14, hw: [add(ep, -0.3, 1.5, 0)] }), farragut(H, "shock", 1, {}, true)], puffs: [...funnel(H, FUNNEL, f, 5), ...pall(hl(H, 0, 0, 120), f, 6, 60)],
-      cam: mv(s, f, { pos: hl(H, 6.9, DK + 1.7, -0.2), look: add(ep, 0, 1.15, 0), fov: 30, roll: 0.03 }, { pos: hl(H, 6.4, DK + 1.75, -0.5), look: add(ep, 0, 1.15, 0), fov: 30, roll: -0.02 }),
+      people: [P("engineer", ep, "nervous", -1, { headTilt: -0.14, hw: [add(ep, -0.3, 1.5, 0)] })], puffs: [...funnel(H, FUNNEL, f, 5), ...pall(hl(H, 0, 0, 120), f, 6, 60)],
+      cam: mv(s, f, { pos: hl(H, 6.3, DK + 1.7, -3.6), look: add(ep, 0, 1.15, 0), fov: 30, roll: 0.03 }, { pos: hl(H, 5.9, DK + 1.75, -3.3), look: add(ep, 0, 1.15, 0), fov: 30, roll: -0.02 }),
       subjects: [["the engineer", head(ep), 0.25]] }; },
   // By the First World War... on a Navy recruiting poster: a museum wall, the poster in its frame
   poster: (s, f) => ({ light: "museum", dof: 0.3, focus: BOARD, page: "poster", key: Rm(0, 2.2, 0.6),
     cam: mv(s, f, { pos: add(BOARD, 0.5, 0.0, -4.4), look: add(BOARD, 0, -0.25, 0), fov: 38, roll: 0.02 }, { pos: add(BOARD, 0.3, 0.0, -3.9), look: add(BOARD, 0, -0.25, 0), fov: 38, roll: -0.02 }),
     subjects: [["the poster", BOARD, 0.4]] }),
   // Today, Fort Morgan still stands at the mouth of the bay.: the fort today, the flag over it, two visitors on the beach
-  fortToday: (s, f) => { const a = By(-158, 0, 262), b = By(-159.3, 0, 263.2); const ya = 1.3;
+  fortToday: (s, f) => { const a = By(-158, 0, 262), b = By(-159.3, 0, 263.2); const ya = bayY(-158, 262);
     return { light: "today", dof: 0, focus: FORT_FACE, shadowR: 240,
       people: [P("visitor", add(a, 0, ya, 0), "grin", 1), P("kid", add(b, 0, ya, 0), "grin", -1)],
-      cam: mv(s, f, { pos: By(-150, 3.2, 252), look: By(FORT[0] + 70, FORT_Y + FORT_H + 2, FORT[2] - 10), fov: 44, roll: 0.02 }, { pos: By(-151, 3.4, 254), look: By(FORT[0] + 70, FORT_Y + FORT_H + 3, FORT[2] - 10), fov: 44, roll: -0.02 }),
-      subjects: [["Fort Morgan", FORT_FACE, 6]] }; },
+      cam: mv(s, f, { pos: By(-154.6, ya + 1.75, 256.0), look: By(FORT[0] + 70, FORT_Y + FORT_H - 1, FORT[2] - 10), fov: 44, roll: 0.02 }, { pos: By(-155.0, ya + 1.8, 256.6), look: By(FORT[0] + 70, FORT_Y + FORT_H - 1, FORT[2] - 10), fov: 44, roll: -0.02 }),
+      subjects: [["Fort Morgan", FORT_FACE, 10]] }; },
   // Just offshore, a buoy marks the spot where the Tecumseh still lies.: the buoy alone on the water, the fort behind
   buoyToday: (s, f) => { const b: V3 = By(SINK[0], 1.4, SINK[2]);
     return { light: "today", dof: 0.2, focus: b,
