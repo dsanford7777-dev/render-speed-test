@@ -35,6 +35,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   nodamn: R("nodamn", (st) => far(st, 0.8)), notorp: R("notorp", (st) => far(st, 0.8)), book: R("book", (st) => far(st, 1.2)), page: R("page", (st) => far(st, 0.78)),
   officer: R("officer", (st) => up(far(st, 1.15), 0.3)), loud: R("loud"), heard: R("heard", (st) => up(far(st, 1.15), 0.3)),
   // the same shots again, from further along
+  ships2: R("ships", (st) => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } })), smoke2: R("smoke", (st) => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } })), fort2: R("fort", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 14, 1.5, -10), roll: -st.cam.roll } })),
+  torps2: R("torps", (st) => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 2, 0.8, 0), roll: -st.cam.roll } })),
   fleet2: R("fleet", (st) => ({ ...st, light: "smoke", cam: { ...st.cam, pos: add(st.cam.pos, -60, -14, 30), roll: -st.cam.roll } })),
   age2: R("age", (st) => up({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, 0, -1.6, 0), roll: -st.cam.roll } }, 0.2)),
   into2: R("into", (st) => ({ ...st, cam: { ...st.cam, roll: -st.cam.roll } })),
@@ -70,6 +72,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "morn", dof: 0, focus: hl(H, 6, 6, -6), shadowR: 200, ...L, puffs: [...steam(H, f), ...steam(L.pairs![0], f)],
       cam: mv(s, f, { pos: hl(H, 66, 12, -44), look: hl(H, 2, 6, -7), fov: 34, roll: 0.02 }, { pos: hl(H, 60, 10, -40), look: hl(H, 2, 6, -7), fov: 34, roll: -0.02 }),
       subjects: [["the Hartford", hl(H, 6, DK + 5, 0), 6], ["her consort", hl(H, 0, 6, -11.4), 4]] }; },
+  // Past the fort, one enemy was left.: the ram again, from her other side
+  ramT2: (s, f) => { const st = SPECS.ramT(s, f), c = st.cam; return { ...st, cam: { ...c, pos: add(c.pos, 120, 2, 20), roll: -c.roll } }; },
   // ...saw the Confederate ironclad Tennessee beyond the mines: the ram waiting, low and dark, past the field
   ramT: (s, f) => { const u = tt(s, f), Rr: Ship = S(150 - 2 * u, 640 - 3 * u, 3.6, 5, u), c = hl(Rr, 0, 3, 0);
     return { light: "morn", dof: 0, focus: c, ram: Rr, puffs: [...funnel(Rr, [-2, 9.5, 0], f, 6, 0.9), ...bowWave(Rr, 64, f)],
@@ -88,18 +92,31 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: hl(Rr, 78, 3.5, 16), look: hl(Rr, 6, 3, 0), fov: 34, roll: 0.02 }, { pos: hl(Rr, 70, 4.5, 14), look: hl(Rr, 6, 3, 0), fov: 34, roll: -0.02 }),
       subjects: [["the Tennessee", hl(Rr, 10, 3, 0), 5]] }; },
   // They rammed her three times.: the Hartford's bow driving into the ram's side, white water flying
-  ramhit: (s, f) => { const u = tt(s, f), e = fnum(s, f), Rr: Ship = S(120, 600, 2.5, 5, u), d = 36 - 9 * Math.min(1, e / 16), H: Ship = S(120 - d * Math.sin(0.2) - 30 * 0, 600 - d * Math.cos(0.2), 0.2, 1, u), c = hl(Rr, 0, 3, 0);
-    const spray: Puff[] = e > 14 ? Array.from({ length: 8 }, (_, i) => ({ p: add(hl(H, 34, 1 + 5 * Math.min(1, (e - 14) / 20) * hash(i), (hash(i + 3) - 0.5) * 8), 0, 0, 0) as V3, s: 2 + 3 * hash(i + 1), c: [0.95, 0.98, 1] as [number, number, number], a: 0.8 * Math.max(0, 1 - (e - 14) / 50) })) : [];
-    return { light: "smoke", dof: 0, focus: c, shadowR: 200, ram: Rr, hart: H, mons: [S(170, 566, -0.9, 9, u)],
+  ramhit: (s, f) => { const u = tt(s, f), e = fnum(s, f), Rr: Ship = S(120, 600, 2.5, 5, u), d = 46 - 9 * Math.min(1, e / 16), H: Ship = S(120 - d * Math.sin(0.2), 600 - d * Math.cos(0.2), 0.2, 1, u), c = hl(Rr, 0, 3, 0);
+    const spray: Puff[] = e > 14 ? Array.from({ length: 8 }, (_, i) => ({ p: hl(H, 34, 1 + 5 * Math.min(1, (e - 14) / 20) * hash(i), (hash(i + 3) - 0.5) * 8), s: 2 + 3 * hash(i + 1), c: [0.95, 0.98, 1] as [number, number, number], a: 0.8 * Math.max(0, 1 - (e - 14) / 50) })) : [];
+    const c0 = mv(s, f, { pos: add(c, -58, 8, -40), look: add(c, 4, 3, -6), fov: 38, roll: 0.03 }, { pos: add(c, -52, 7, -36), look: add(c, 4, 3, -6), fov: 38, roll: -0.02 });
+    return { light: "smoke", dof: 0, focus: c, shadowR: 200, ram: Rr, hart: H,
       puffs: [...funnel(Rr, [-2, 9.5, 0], f, 5, 0.8), ...funnel(H, FUNNEL, f, 6), ...spray],
-      cam: (() => { const c0 = mv(s, f, { pos: add(c, 60, 9, -46), look: add(c, -4, 2, -8), fov: 36, roll: 0.03 }, { pos: add(c, 54, 8, -42), look: add(c, -4, 2, -8), fov: 36, roll: -0.02 }); return e >= 16 && e < 23 ? { ...c0, pos: add(c0.pos, 0, 0.5 * ((e % 2) ? -1 : 1) * (1 - (e - 16) / 7), 0) } : c0; })(),
-      subjects: [["the Tennessee", c, 5], ["the Hartford", hl(H, 20, DK + 4, 0), 6]] }; },
+      cam: e >= 16 && e < 23 ? { ...c0, pos: add(c0.pos, 0, 0.5 * ((e % 2) ? -1 : 1) * (1 - (e - 16) / 7), 0) } : c0,
+      subjects: [["the Tennessee", c, 5]] }; },
   // The monitors pounded her at close range.: a monitor's turret firing into the ram's casemate
   pound: (s, f) => { const u = tt(s, f), Rr: Ship = S(120, 600, 2.5, 5, u), Mn: Ship = S(162, 560, -0.9, 9, u), mz = hl(Mn, MONITOR.tx + MONITOR.tr + 1.2, MONITOR.deck + 1.3, 0), dir: V3 = [Math.sin(Mn.a), 0, Math.cos(Mn.a)];
     return { light: "smoke", dof: 0, focus: hl(Mn, MONITOR.tx, 2, 0), shadowR: 160, ram: Rr, mons: [Mn, S(150, 650, 3.6, 10, u)],
       puffs: [...shot1(add(mz, 0, 0, 0), dir, f, s.a + 8, 1.4), ...shot1(add(mz, 0, 0, 0), dir, f, s.a + 44, 1.4), ...funnel(Mn, MFUNNEL, f, 4, 0.8), ...funnel(Rr, [-2, 9.5, 0], f, 4, 0.8)],
       cam: mv(s, f, { pos: hl(Mn, -26, 5, -30), look: hl(Mn, 24, 2, 4), fov: 36, roll: 0.03 }, { pos: hl(Mn, -22, 4.5, -27), look: hl(Mn, 24, 2, 4), fov: 36, roll: -0.02 }),
       subjects: [["the monitor", hl(Mn, MONITOR.tx, 2, 0), 4], ["the Tennessee", hl(Rr, 0, 3, 0), 5]] }; },
+  // ...came on alone against the whole fleet: from behind the Union ships: one low hull coming at all of them
+  charge2: (s, f) => { const u = tt(s, f), Rr: Ship = S(140 - 3 * u, 600 - 5 * u, 3.65, 5, u), H = S(60, 500 + 2 * u, 0.5, 1, u);
+    return { light: "morn", dof: 0, focus: hl(Rr, 0, 3, 0), shadowR: 260, ram: Rr, hart: H, brook: S(10, 470, 0.3, 2, u), pairs: [S(110, 430, 0.2, 3, u)], mons: [S(-20, 520, 0.4, 9, u), S(-50, 440, 0.2, 10, u)],
+      puffs: [...funnel(Rr, [-2, 9.5, 0], f, 6, 1), ...steam(H, f), ...funnel(S(10, 470, 0.3, 2, u), FUNNEL, f, 4)],
+      cam: mv(s, f, { pos: By(40, 40, 380), look: hl(Rr, 0, 0, 0), fov: 40, roll: 0.02 }, { pos: By(46, 34, 392), look: hl(Rr, 0, 0, 0), fov: 40, roll: -0.02 }),
+      subjects: [["the Tennessee", hl(Rr, 0, 3, 0), 5]] }; },
+  // Her pilot lived to tell one story.: the water where she went down, white and quiet; the other monitors going on past
+  spot: (s, f) => { const u = tt(s, f), c: V3 = By(SINK[0], 0.5, SINK[2]);
+    return { light: "morn", dof: 0, focus: c, shadowR: 200, mons: [S(MON_X, 300 + SPEED * u, 0, 9, u), S(MON_X, 214 + SPEED * u, 0, 10, u)],
+      puffs: Array.from({ length: 12 }, (_, i) => ({ p: add(c, (hash(i) - 0.5) * 34, -0.2, (hash(i + 4) - 0.5) * 22) as V3, s: 3 + 3 * hash(i + 2) + 0.6 * Math.sin(f * 0.1 + i), c: [0.95, 0.98, 1] as [number, number, number], a: 0.5 })),
+      cam: mv(s, f, { pos: By(120, 12, 250), look: add(c, 0, 0, 0), fov: 36, roll: 0.02 }, { pos: By(112, 9, 256), look: add(c, 0, 0, 0), fov: 36, roll: -0.02 }),
+      subjects: [["the spot", c, 4]] }; },
   // The forts held out for a few more weeks.: Fort Morgan from the water, quiet, a little smoke
   fortT: (s, f) => ({ light: "morn", dof: 0, focus: FORT_FACE, shadowR: 240,
     puffs: fortFire(f, 40, 0.9),
@@ -109,7 +126,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   engineerT: (s, f) => { const u = tt(s, f), J = jam(u, 236 + SPEED * u, 1), H = J.hart!, ep = hl(H, 2.6, DK, -1.6);
     return { light: "smoke", dof: 0.4, focus: head(ep), ...J, lash: lashOf(H),
       people: [P("engineer", ep, "nervous", -1, { headTilt: -0.14, hw: [add(ep, -0.3, 1.5, 0)] }), farragut(H, "shock", 1, {}, true)], puffs: [...funnel(H, FUNNEL, f, 5), ...pall(hl(H, 0, 0, 120), f, 6, 60)],
-      cam: mv(s, f, { pos: hl(H, 8.6, DK + 1.2, -8.8), look: hl(H, 0.6, DK + 3.2, -2.2), fov: 44, roll: 0.03 }, { pos: hl(H, 8.0, DK + 1.2, -8.2), look: hl(H, 0.6, DK + 3.4, -2.2), fov: 44, roll: -0.02 }),
+      cam: mv(s, f, { pos: hl(H, 6.9, DK + 1.7, -0.2), look: add(ep, 0, 1.15, 0), fov: 30, roll: 0.03 }, { pos: hl(H, 6.4, DK + 1.75, -0.5), look: add(ep, 0, 1.15, 0), fov: 30, roll: -0.02 }),
       subjects: [["the engineer", head(ep), 0.25]] }; },
   // By the First World War... on a Navy recruiting poster: a museum wall, the poster in its frame
   poster: (s, f) => ({ light: "museum", dof: 0.3, focus: BOARD, page: "poster", key: Rm(0, 2.2, 0.6),

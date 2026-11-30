@@ -100,7 +100,7 @@ export const CHAPTERS: { seg: number; num: string; title: string; right?: boolea
   { seg: 19, num: "5", title: "THE STOP" },
   { seg: 22, num: "6", title: "INTO THE MINEFIELD" },
   { seg: 25, num: "7", title: "THE IRONCLAD" },
-  { seg: 28, num: "8", title: "WHAT HE REALLY SAID", right: true },
+  { seg: 28, num: "8", title: "WHAT HE REALLY SAID", right: true, len: 2.6 },
   { seg: 35, num: "9", title: "WHY IT STUCK" },
 ];
 
@@ -117,7 +117,7 @@ const raw: RawShot[] = [
   D2(2, null, "title"),
   D3(3, null, "hookL"),
   // 1 the last big port
-  D3(4, null, "fleet"), D2(4, "mobile", "lastport"),
+  D3(4, null, "fleet"), D3(4, "shut", "ships2"), D2(4, "mobile", "lastport"),
   D2(5, null, "runners"),
   D3(6, null, "admiral"), D2(6, "63", "age63"),
   // 2 the gate
@@ -133,19 +133,19 @@ const raw: RawShot[] = [
   // 4 the Tecumseh
   D3(15, null, "tec"), D3(15, "saw", "ramT"),
   D3(16, null, "wrongside"), D3(16, "torpedo", "hit"), D3(16, "she", "sank"),
-  D2(17, null, "afteryou"),
+  D3(17, null, "spot"), D2(17, "craven", "afteryou"),
   D2(18, null, "lost"),
   // 5 the stop
-  D3(19, null, "stop"),
-  D3(20, null, "pile"),
-  D3(21, null, "never"), D2(21, "back", "choices"),
+  D3(19, null, "smoke2"), D3(19, "brooklyn", "stop"),
+  D3(20, null, "pile"), D3(20, "right", "fort2"),
+  D3(21, null, "never"), D2(21, "back", "choices"), D3(21, "straight", "torps2"),
   // 6 into the minefield
   D3(22, null, "swing"), D3(22, "steamed", "into2"),
   D3(23, null, "hear"), D3(23, "torpedoes", "knock"), D3(23, "primers", "snap"), D3(23, "not", "none"),
   D3(24, null, "salt"), D2(24, "it", "gamble"),
   // 7 the ironclad
-  D3(25, null, "charge"),
-  D3(26, null, "ramhit"), D3(26, "monitors", "pound"), D2(26, "her", "damage"),
+  D3(25, null, "ramT2"), D3(25, "tennessee", "charge"), D3(25, "came", "charge2"),
+  D3(26, null, "ramhit"), D3(26, "monitors", "pound"), D2(26, "smokestack", "damage"),
   D3(27, null, "won"), D3(27, "forts", "fortT"), D3(27, "but", "bayhis"),
   // 8 what he really said
   D2(28, null, "q1"), D3(28, "13", "twist"), D3(28, "printed", "paper"),

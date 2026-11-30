@@ -30,14 +30,14 @@ export const BOARDS: Record<string, React.FC<G>> = {
   // ---------------- 6 into the minefield ----------------
   gamble: say([{ s: "A GAMBLE", size: 190, col: INK }, { s: "It paid off", cue: [24, "paid"], size: 130, col: "#2f9a57" }], { m: 4 }),
   // ---------------- 7 the ironclad ----------------
-  damage: checks([{ s: "Rammed 3 times" }, { s: "Smokestack shot away", cue: [26, "smokestack"] }, { s: "Steering chains cut", cue: [26, "steering"] }], { top: "CSS Tennessee", topCol: INK, size: 84 }),
+  damage: checks([{ s: "Rammed 3 times" }, { s: "Smokestack shot away", cue: 6 }, { s: "Steering chains cut", cue: [26, "steering"] }], { top: "CSS Tennessee", topCol: INK, size: 84 }),
   // ---------------- 8 what he really said ----------------
   q1: say([{ s: "So where does", size: 90 }, { s: "“DAMN THE TORPEDOES”", size: 120, col: RED }, { s: "come in?", size: 90 }], { m: 2 }),
-  fourbells: num("4 BELLS", "= full speed", { col: NAVY, m: 4, size: 260, cue: [29, "four"], top: "Signals to the engine room" }),
+  fourbells: say([{ s: "Bells = signals to the engine room", size: 84, col: INK }, { s: "4 BELLS = FULL SPEED", cue: [29, "four"], size: 150, col: NAVY }], { m: 2 }),
   letters: say([{ s: "Officers' letters after the battle:", size: 70 }, { s: "NO MENTION", cue: [30, "didn't"], size: 190, col: RED }], { m: 2 }),
   died1870: num("1870", "Farragut dies", { col: INK, m: 4, size: 320 }),
   versions: checks([{ s: "“Damn the torpedoes, go on!”", cue: [32, "damn"] }, { s: "“Go ahead!”", cue: [32, "another"] }], { top: "What witnesses remembered, later", topCol: INK, size: 76 }),
-  bellsquote: say([{ s: "“Four bells, eight bells,", cue: [33, "eight"], size: 104, col: NAVY }, { s: "sixteen bells...", cue: [33, "sixteen"], size: 104, col: NAVY }, { s: "I don't care how many", cue: [33, "i"], size: 104, col: RED }, { s: "bells you ring!”", cue: [33, "ring!"], size: 104, col: RED }], { m: 0, top: "What the chief engineer remembered" }),
+  bellsquote: say([{ s: "“Four bells, eight bells,", cue: [33, "eight"], size: 104, col: NAVY }, { s: "sixteen bells...", cue: [33, "sixteen"], size: 104, col: NAVY }, { s: "I don't care how many", cue: [33, "don't"], size: 104, col: RED }, { s: "bells you ring!”", cue: [33, "many"], size: 104, col: RED }], { m: 0, top: "What the chief engineer remembered" }),
   // ---------------- 9 why it stuck ----------------
   tidy: say([{ s: "The tidy version", size: 130, col: INK }, { s: "came together years afterward", cue: [35, "came"], size: 84, col: RED }], { m: 2 }),
   sure: checks([{ s: "He was 63", cue: [38, "63."] }, { s: "He was tied to the rigging", cue: [38, "tied"] }, { s: "He led the way through the mines", cue: [38, "took"] }], { top: "What we know for sure", topCol: "#2f9a57", size: 76 }),

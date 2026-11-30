@@ -316,11 +316,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   twist: (s, f) => { const ep = Rm(DESK[0], 0.05, DESK[2] + 0.55);
     return { light: "news", dof: 0.7, focus: head(ep, 0.85), page: "times", key: Rm(0, 2.2, 1),
       people: [P("editor", ep, "grin", -1, { mode: "sit", hw: [Rm(DESK[0] - 0.42, 0.98, DESK[2] + 0.2)] })], cards: [{ kind: "news", p: Rm(DESK[0] - 0.62, 1.12, DESK[2] + 0.18), spin: 0.08, s: 0.9 }],
-      cam: mv(s, f, { pos: add(ep, -1.2, 1.5, -2.6), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: 0.05 }, { pos: add(ep, -0.9, 1.45, -2.2), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: -0.03 }),
+      cam: mv(s, f, { pos: add(ep, -1.2, 2.25, -2.6), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: 0.05 }, { pos: add(ep, -0.9, 2.15, -2.2), look: add(ep, -0.1, 0.5, 0), fov: 52, roll: -0.03 }),
       subjects: [["the editor", head(ep, 0.85), 0.25], ["the paper", Rm(DESK[0] - 0.62, 1.12, DESK[2] + 0.18), 0.15]] }; },
   // Two weeks later, a newspaper printed what he shouted.: the page on the wall, close
   paper: (s, f) => ({ light: "news", dof: 0.5, focus: BOARD, page: "times", key: Rm(0, 2.2, 1),
-    cam: kick(snap(add(BOARD, 0.05, 0.2, -5.6), add(BOARD, 0, 0.2, 0), f, s.a, { fov: 48, roll: -0.03 }, 1.3, 6), f, W(9, "printed"), 0.6),
+    cam: kick(snap(add(BOARD, 0.05, 0.1, -5.6), add(BOARD, 0, -0.45, 0), f, s.a, { fov: 48, roll: -0.03 }, 1.3, 6), f, W(9, "printed"), 0.6),
     subjects: [["the newspaper", BOARD, 0.4]] }),
   // Give her one bell!: back in the rigging: Farragut shouting down at the deck
   bell1: (s, f) => bellSt(s, f, 0),
@@ -346,11 +346,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   book: (s, f) => { const pp = Rm(DESK[0], 0.05, DESK[2] + 0.55);
     return { light: "study", dof: 0.7, focus: head(pp, 0.85), page: "book", key: Rm(0, 2.2, 1),
       people: [P("parker", pp, "smile_closed", 0, { mode: "sit", hw: [Rm(DESK[0] + 0.1, 0.86, DESK[2] - 0.05)] })], cards: [{ kind: "paper", p: Rm(DESK[0] + 0.05, 0.815, DESK[2] - 0.08), spin: 0.2, s: 1.0, flat: true }],
-      cam: mv(s, f, { pos: add(pp, 1.2, 1.5, -2.6), look: add(pp, 0, 0.5, 0), fov: 52, roll: -0.05 }, { pos: add(pp, 0.9, 1.45, -2.2), look: add(pp, 0, 0.5, 0), fov: 52, roll: 0.03 }),
+      cam: mv(s, f, { pos: add(pp, 1.2, 2.25, -2.6), look: add(pp, 0, 0.5, 0), fov: 52, roll: -0.05 }, { pos: add(pp, 0.9, 2.15, -2.2), look: add(pp, 0, 0.5, 0), fov: 52, roll: 0.03 }),
       subjects: [["the commodore", head(pp, 0.85), 0.25]] }; },
   // ...until 14 years later...: the title page on the wall: 1878, the line in print at last
   page: (s, f) => ({ light: "study", dof: 0.5, focus: BOARD, page: "book", key: Rm(0, 2.2, 1),
-    cam: kick(snap(add(BOARD, -0.05, 0.2, -5.6), add(BOARD, 0, 0.2, 0), f, s.a, { fov: 48, roll: 0.03 }, 1.3, 6), f, W(10, "14"), 0.7),
+    cam: kick(snap(add(BOARD, -0.05, 0.1, -5.6), add(BOARD, 0, -0.45, 0), f, s.a, { fov: 48, roll: 0.03 }, 1.3, 6), f, W(10, "14"), 0.7),
     subjects: [["the book", BOARD, 0.4]] }),
   // ...after Farragut was dead.: the Hartford at anchor, quiet: the shrouds where he stood, empty
   dead: (s, f) => { const tt = t(f), H = S(0, 100, 0, 1, tt), fp = perch(H);
@@ -445,15 +445,15 @@ export const ITEMS = (): Item[] => ([
   { key: "duds", kind: "stamp", text: "DUDS", f0: W(7, "ruined"), f1: B("salt"), y: 26, rot: -4, bg: DARK, fg: "#ffffff", size: 160 },
   { key: "10", kind: "stamp", text: "10 A.M.", f0: W(8, "10"), f1: B("won"), y: 26, rot: 4, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "won", kind: "call", text: "THE BAY WAS HIS", f0: W(8, "won"), f1: B("bayhis"), y: 24, fg: GOLD, size: 96 },
-  { key: "not", kind: "pill", text: "THE NEW ORLEANS TIMES", sub: "August 18, 1864", f0: W(9, "newspaper"), f1: B("paper"), y: 22, size: 60 },
+  { key: "not", kind: "pill", text: "THE NEW ORLEANS TIMES", sub: "August 18, 1864", f0: W(9, "newspaper"), f1: B("paper"), y: 12, size: 60 },
   { key: "b1", kind: "call", text: "“ONE BELL!”", f0: W(9, "one"), f1: B("bell1"), y: 24, fg: "#ffffff", size: 120 },
   { key: "b2", kind: "call", text: "“TWO BELLS!”", f0: Wn(9, "two", 2), f1: B("bell2"), y: 24, fg: "#ffffff", size: 120 },
   { key: "b8", kind: "call", text: "“EIGHT BELLS!”", f0: W(9, "eight"), f1: B("bell8"), y: 24, fg: GOLD, size: 110 },
   { key: "fast", kind: "call", text: "= GO FASTER", f0: W(9, "go"), f1: B("engine"), y: 24, fg: GOLD, size: 120 },
   { key: "nd", kind: "stamp", text: "NO “DAMN”", f0: Wn(9, "no", 1), f1: B("nodamn"), y: 26, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
   { key: "nt", kind: "stamp", text: "NO “TORPEDOES”", f0: Wn(9, "no", 2), f1: B("notorp"), y: 26, rot: 4, bg: RED, fg: "#ffffff", size: 100 },
-  { key: "fp", kind: "pill", text: "1878", sub: "a book about the battle", f0: W(10, "famous"), f1: B("book"), y: 22, size: 110 },
-  { key: "14", kind: "stamp", text: "14 YEARS LATER", f0: W(10, "14"), f1: B("page"), y: 26, rot: -4, bg: DARK, fg: "#ffffff", size: 104 },
+  { key: "fp", kind: "pill", text: "1878", sub: "a book about the battle", f0: W(10, "famous"), f1: B("book"), y: 11, size: 110 },
+  { key: "14", kind: "stamp", text: "14 YEARS LATER", f0: W(10, "14"), f1: B("page"), y: 13, rot: -4, bg: DARK, fg: "#ffffff", size: 104 },
   { key: "died", kind: "pill", text: "FARRAGUT DIED IN 1870", sub: "8 years before the book", f0: W(10, "farragut"), f1: B("dead"), y: 22, size: 60 },
   { key: "kin", kind: "pill", text: "LT. JOHN KINNEY", sub: "Army signal officer, on the Hartford", f0: W(11, "officer"), f1: B("officer"), y: 22, size: 76 },
   { key: "loud", kind: "call", text: "TOO LOUD", f0: W(11, "loud"), f1: B("loud"), y: 24, fg: "#ff6a5a", size: 140 },
