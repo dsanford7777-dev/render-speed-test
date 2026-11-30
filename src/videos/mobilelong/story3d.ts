@@ -53,11 +53,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Across the shallows... rows of wooden pilings: along the line of piles, low
   piles: (s, f) => ({ light: "morn", dof: 0, focus: By(520, 1, 300),
     cam: mv(s, f, { pos: By(452, 2.2, 284), look: By(560, 1.2, 302), fov: 36, roll: 0.02 }, { pos: By(458, 3.0, 280), look: By(580, 1.0, 303), fov: 36, roll: -0.02 }),
-    subjects: [["the pilings", By(500, 1.5, 300), 3]] }),
+    subjects: [["the pilings", By(500, 1.5, 300), 8]] }),
   // They left one gap, right under the fort's guns: over the open water between the buoy and the point, the fort above it
   gap: (s, f) => ({ light: "morn", dof: 0, focus: By(-60, 0, 300), shadowR: 300,
     cam: mv(s, f, { pos: By(74, 8, 282), look: By(-150, 5, 316), fov: 40, roll: 0.02 }, { pos: By(64, 6.5, 286), look: By(-150, 5, 316), fov: 40, roll: -0.02 }),
-    subjects: [["the buoy", By(BUOY[0], 1.2, BUOY[2]), 1.5], ["Fort Morgan", By(FORT[0] + 80, FORT_Y + FORT_H, FORT[2]), 12]] }),
+    subjects: [["the buoy", By(BUOY[0], 1.2, BUOY[2]), 1.5], ["Fort Morgan", By(FORT[0] + 80, FORT_Y + FORT_H, FORT[2]), 28]] }),
   // A black buoy marked the edge of the field: the buoy close, the first kegs beyond it
   buoyT: (s, f) => { const b: V3 = By(BUOY[0], 1.4, BUOY[2]);
     return { light: "morn", dof: 0.3, focus: b, kegs: [{ p: By(46, 0, 296.5), yaw: 0.7, roll: 0.12 * Math.sin(f * 0.2) }],
@@ -80,7 +80,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ramT: (s, f) => { const u = tt(s, f), Rr: Ship = S(150 - 2 * u, 640 - 3 * u, 3.6, 5, u), c = hl(Rr, 0, 3, 0);
     return { light: "morn", dof: 0, focus: c, ram: Rr, puffs: [...funnel(Rr, [-2, 9.5, 0], f, 6, 0.9), ...bowWave(Rr, 64, f)],
       cam: mv(s, f, { pos: add(c, -70, 5, -64), look: add(c, 0, 0.5, 0), fov: 30, roll: 0.02 }, { pos: add(c, -62, 6, -58), look: add(c, 0, 0.5, 0), fov: 30, roll: -0.02 }),
-      subjects: [["the Tennessee", c, 5]] }; },
+      subjects: [["the Tennessee", c, 12]] }; },
   // That took him to the wrong side of the black buoy: from above the buoy: the Tecumseh sheering west of it, into the field
   wrongside: (s, f) => { const u = tt(s, f), T: Ship = S(18 + 5.5 * u, 280 + 3.4 * u, 0.9, 8, u), b: V3 = By(BUOY[0], 1.4, BUOY[2]);
     return { light: "morn", dof: 0, focus: b, shadowR: 200, tec: T, mons: [S(MON_X, 200 + SPEED * u, 0, 9, u)], brook: S(WOOD_X, 190 + SPEED * u, 0, 2, u),

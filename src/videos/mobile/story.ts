@@ -222,7 +222,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "morn", dof: 0, focus: By(SINK[0], 3, SINK[2]), tec: T, brook: S(WOOD_X, 214, 0, 2, t(f)), mons: [S(MON_X, 238, 0, 9, t(f))],
       puffs: [...splash(bl, f, s.a, 5.5), ...splash(add(bl, 4, 0, -3), f, s.a + 3, 3.6), ...splash(add(bl, -5, 0, 3), f, s.a + 5, 3), ...(e < 5 ? [{ p: add(bl, 0, 2, 0), s: 16 * (1 - e / 6), c: [1, 0.9, 0.6] as [number, number, number], a: 0.9, add: true }] : []), ...funnel(T, MFUNNEL, f, 4, 0.8)],
       cam: kick(snap(By(112, 5, 246), By(SINK[0] + 6, 4, SINK[2]), f, s.a, { fov: 52, roll: -0.06 }, 1.35, 5), f, s.a + 1, 1.6),
-      subjects: [["the Tecumseh", hl(T, 0, 2, 0), 5]] }; },
+      subjects: [["the Tecumseh", hl(T, 0, 2, 0), 8]] }; },
   // ...and sank in about half a minute.: from far off: she rolls on her side and slides under, bow first
   sank: (s, f) => { const u = clamp01((f - s.a) / Math.max(1, s.b - s.a - 4)), T: Ship = { p: By(SINK[0], 0, SINK[2]), a: 0.75, roll: 0.5 + 1.25 * smooth(u), pitch: -0.1 - 0.32 * smooth(u), sink: 1.2 + 7.2 * u * u }, c: V3 = By(SINK[0], 1.5, SINK[2]);
     return { light: "morn", dof: 0, focus: c, tec: T, brook: S(WOOD_X - 1, BROOK_Z - 14 + 14 * smooth(u), -0.05 * u, 2, t(f)), mons: [S(MON_X, 250, 0, 9, t(f))],
