@@ -10,7 +10,7 @@ import { ctex } from "../bridge/paint";
 import { NOINK, AFTERINK } from "../bridge/ink";
 
 export type Skin = "od" | "worn" | "bare";
-const OD = new THREE.Color("#6c6a4c"), OD2 = new THREE.Color("#646248"), GREY = new THREE.Color("#a2a49e"), AL = new THREE.Color("#c4c9cf"), AL2 = new THREE.Color("#aab0b8");
+const OD = new THREE.Color("#6c6a4c"), OD2 = new THREE.Color("#646248"), GREY = new THREE.Color("#a2a49e"), AL = new THREE.Color("#a9aeb5"), AL2 = new THREE.Color("#949aa2");
 const h3 = (x: number, y: number, z: number) => { const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return s - Math.floor(s); };
 /** smooth-ish value noise for the worn paint: bare patches where it is high */
 const blot = (x: number, y: number, z: number) => 0.5 + 0.25 * Math.sin(x * 1.7 + z * 0.6) * Math.sin(y * 2.3 + x * 0.4) + 0.25 * Math.sin(z * 2.1 - y * 1.3 + x * 0.9);
@@ -232,12 +232,12 @@ export class Wreck {
       sk.scale.set(1, 0.35, 0.6); sk.rotation.set(h3(i, 7, 8) * 3, h3(i, 9, 1) * 6, h3(i, 2, 3) * 3); sk.position.set(x, ground(x, z) + 0.25, z); this.g.add(sk); }
     this.g.traverse((m) => { m.layers.set(NOINK); });
     // the glint: a flare sprite on the fin, shown only when the metal shines and the sun is on it
-    this.flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: flareTex(), color: new THREE.Color(1.6, 1.5, 1.3), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
+    this.flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: flareTex(), color: new THREE.Color(1.6, 1.5, 1.3), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     this.flare.layers.set(AFTERINK); this.flare.visible = false; this.g.add(this.flare);
   }
   skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; } for (const d of this.decals) d.visible = k === "od";
-    // bare aluminium throws the light back: it reads as metal, not as more rock
-    (this.mat as THREE.MeshLambertMaterial).emissive.set(k === "bare" ? "#5a5e66" : k === "worn" ? "#202226" : "#000000"); }
+    // bare aluminium: a little lift so it reads as metal, never a glow (Daniel, Nov 29: the old emissive made the wreck read as a glowing snow patch)
+    (this.mat as THREE.MeshLambertMaterial).emissive.set(k === "bare" ? "#1c1e22" : k === "worn" ? "#0c0d0f" : "#000000"); }
   /** world position of the fin tip */
   tip(v = new THREE.Vector3()) { this.g.updateMatrixWorld(true); return this.tailTip.getWorldPosition(v); }
   glint(k: number, size: number, cam: THREE.Camera) { this.flare.visible = k > 0.01; if (!this.flare.visible) return; const w = this.tip().clone(); this.g.worldToLocal(w); this.flare.position.copy(w);

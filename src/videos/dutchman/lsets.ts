@@ -61,7 +61,12 @@ const paloVerde = (s: number, seed: number): { bark: Fol; leaf: Fol } => {
 /** a creosote bush (dark olive, open) or a cholla (pale gold, small) */
 const shrub = (s: number, seed: number) => bushGeo(0.55 * s, seed, 4).scale(1.1, 0.8, 1.1);
 
+/** every rock big enough to trip over, per set (world x, base y, z, radius): the framing check fails anyone walking through one */
+export const ROCKS: Record<string, [number, number, number, number][]> = {};
+const rockAt = (set: string, x: number, y: number, z: number, r: number) => { if (r >= 0.3) (ROCKS[set] ??= []).push([x, y, z, r]); };
+
 /** scatter desert plants and rocks over an area, avoiding `keep(x, z)` (true = keep clear) */
+const SETK: Record<string, string> = { ldD: "desert", ldT: "town", ldC: "canyon" };
 const scatter = (G: THREE.Object3D, key: string, gy: (x: number, z: number) => number, x0: number, x1: number, z0: number, z1: number, n: { sag: number; palo: number; shrub: number; rock: number }, keep: (x: number, z: number, r: number) => boolean, maxY = 1e9) => {
   const sag: Fol = [], bark: Fol = [], leaf: Fol = [], sh: Fol = [], cho: Fol = [], rk: Fol = [];
   // slope (rise per metre): plants on a steep face read as green saucers stuck to the cliff
@@ -73,7 +78,7 @@ const scatter = (G: THREE.Object3D, key: string, gy: (x: number, z: number) => n
   for (let i = 0; i < n.shrub; i++) { const x = x0 + rr(i + 9000) * (x1 - x0), z = z0 + rr(i + 10000) * (z1 - z0), y = gy(x, z); if (y > maxY || keep(x, z, 1.2) || slope(x, z) > 0.9) continue;
     const s = 0.7 + rr(i + 11000) * 1.2; (i % 5 === 0 ? cho : sh).push({ g: shrub(s, i), m: M4(x, y - 0.05, z, i), tint: 0.82 + 0.3 * rr(i + 12000) }); }
   for (let i = 0; i < n.rock; i++) { const x = x0 + rr(i + 13000) * (x1 - x0), z = z0 + rr(i + 14000) * (z1 - z0), y = gy(x, z); if (keep(x, z, 1.5) || slope(x, z) > 1.2) continue;
-    const s = 0.25 + Math.pow(rr(i + 15000), 3) * 2.2; rk.push({ g: rockGeo(s, i, 0, 0.7), m: M4(x, y + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 16000) }); }
+    const s = 0.25 + Math.pow(rr(i + 15000), 3) * 2.2; rk.push({ g: rockGeo(s, i, 0, 0.7), m: M4(x, y + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 16000) }); rockAt(SETK[key], x, y, z, s); }
   mk(G, sag, key + "Sag", "#5f8048"); mk(G, bark, key + "PvBark", "#8aa04a"); mk(G, leaf, key + "PvLeaf", "#a8b85a"); mk(G, sh, key + "Creo", "#5e6a3a"); mk(G, cho, key + "Cholla", "#c8b878");
   if (rk.length) { const m = new THREE.Mesh(mergeFacets(rk), lam(key + "RockM", () => ({ map: tuffTex(), vertexColors: true, flatShading: true, color: "#d8c4b0" }))); shadowAll(m); G.add(m); }
 };
@@ -142,7 +147,7 @@ export function buildDesert(): DesertSet {
   scatter(G, "ldD", groundY, -700, 700, -420, TALUS_Z + 40, { sag: 1500, palo: 380, shrub: 5200, rock: 2400 }, keepD, 55);
   // talus boulders under the face (big, lighter rock)
   { const big: Fol = []; for (let i = 0; i < 1800; i++) { const x = -600 + rr(i + 20000) * 1200, zf = TALUS_Z + rr(i + 21000) * (FACE_Z + 8 - TALUS_Z), z = zf + faceDz(x), s = 0.6 + Math.pow(rr(i + 22000), 2) * 4; if (keepD(x, z, s)) continue;
-      big.push({ g: rockGeo(s, i + 300, 0, 0.75), m: M4(x, groundY(x, z) + s * 0.1, z, i), tint: 0.85 + 0.3 * rr(i + 23000) }); }
+      big.push({ g: rockGeo(s, i + 300, 0, 0.75), m: M4(x, groundY(x, z) + s * 0.1, z, i), tint: 0.85 + 0.3 * rr(i + 23000) }); rockAt("desert", x, groundY(x, z), z, s); }
     const m = new THREE.Mesh(mergeFacets(big), lam("ldTalusM", () => ({ map: tuffTex(), vertexColors: true, flatShading: true, color: "#e0ccb4" }))); shadowAll(m); G.add(m); }
   // ---- the road along the foot: dirt (1893), paved with a centre line (today) ----
   { const mkRoad = (par: THREE.Group, mat: THREE.Material, lift: number) => { const g = sheet(-800, 800, ROAD_Z - ROAD_W / 2, ROAD_Z + ROAD_W / 2, 400, 4, (x, z) => groundY(x, z) + lift, 1); const uv = g.attributes.uv as THREE.BufferAttribute, p = g.attributes.position as THREE.BufferAttribute;

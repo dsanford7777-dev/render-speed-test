@@ -14,8 +14,8 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { M } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY } from "./place";
-import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind } from "./bsets";
+import { V3, FPS, SET, PEAK_SUN, FIELD_SUN, SKY_SUN, WRECK_X, WRECK_Z, fineY, peakY, fieldY } from "./place";
+import { buildPeak, buildField, buildRoom, buildSky, PeakSet, FieldSet, RoomSet, SkySet, RoomKind, PEAK_ROCKS } from "./bsets";
 import { boardTex } from "./bpaint";
 import { B17, Cub, Wreck } from "./b17";
 import { Cow } from "./cow";
@@ -291,6 +291,25 @@ export class BmWorld {
       if (head.frac > 0.02 && head.h > 1.6 && !st.closeup) out.push(`${q.name}: face fills the screen`);
       if (!q.extra && head.frac >= 0 && head.frac <= 0.02 && body.frac <= 0.12) out.push(`${q.name}: not in shot at all`);
     }
+    // ---- Daniel, Nov 29 (posted Bomber long-form): a man walking through the rocks, the plane flying into and through the mountain ----
+    const set = SETOF[st.light], ground = (x: number, z: number) => set === "peak" ? peakY(x - SET.peak[0], z) : set === "field" ? fieldY(x - SET.field[0], z) : -1e9;
+    if (set === "peak") {
+      const inRock = (x: number, y: number, z: number, pad: number) => PEAK_ROCKS.find(([rx, ry, rz, r]) => Math.hypot(x - rx, z - rz) < r * 0.8 + pad && ry + r * 0.6 > y + 0.15);
+      for (const q of this.lastPeople) { if (q.low) continue; const hit = inRock(q.p[0], q.p[1], q.p[2], 0.2); if (hit) out.push(`${q.name}: walking through a rock (${hit[3].toFixed(1)} m boulder)`); }
+      for (const h of st.horses ?? []) { const f = V(Math.cos(h.yaw), 0, -Math.sin(h.yaw)); for (const d of [-1.1, 0, 1.1]) { const hit = inRock(h.p[0] + f.x * d, h.p[1], h.p[2] + f.z * d, 0.35); if (hit) { out.push(`horse ${h.k}: through a rock`); break; } } }
+      (st.cows ?? []).forEach((c, i) => { if (inRock(c.p[0], c.p[1], c.p[2], 0.5)) out.push(`cow ${i}: through a rock`); });
+    }
+    // planes: any part (nose, tail, wing tips, belly, fin) under the ground means it is flying through the mountain
+    if (set === "peak" || set === "field") {
+      const pts: [string, THREE.Object3D, [number, number, number][]][] = [];
+      this.planes.forEach((pl, i) => { if (pl.g.visible) pts.push([i ? `parked B-17 ${i}` : "the B-17", pl.body, [[11, 0, 0], [-12.5, 0, 0], [-12, 3.6, 0], [0, -1, 0], [-1, 0.6, 15.8], [-1, 0.6, -15.8], [6, 0, 7], [6, 0, -7]]]); });
+      if (this.cub.g.visible) pts.push(["the search plane", this.cub.g, [[1.6, 0, 0], [-4, 0, 0], [0, 0.6, 5.3], [0, 0.6, -5.3], [0, -0.9, 0]]]);
+      for (const [name, o, list] of pts) { o.updateMatrixWorld(true); let worst = 0;
+        for (const q of list) { const w = V(...q).applyMatrix4(o.matrixWorld), g = ground(w.x, w.z); worst = Math.max(worst, g - w.y); }
+        if (worst > 0.2) out.push(`${name}: inside the mountain (${worst.toFixed(1)} m under the ground)`); }
+    }
+    // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
       p.copy(v3).project(cam);

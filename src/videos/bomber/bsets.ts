@@ -12,6 +12,9 @@ import { signTex } from "../cahaba/cpaint";
 import { SET, LAKE, LAKE_Y, CREST_Z, CLOUD, crestY, WRECK_X, WRECK_Z, peakY, fineY, CAMP, PLAQUE, APRON_Z0, APRON_Z1, RWY_Z0, RWY_Z1, HANGAR, TOWER, fieldY, ROOM, MAP, RADIO, DESK, DECK_Y } from "./place";
 import { bmSkyTex, SkyKind, concreteTex, runwayTex, graniteTex, meadowTex, snowPatchTex, boardTex, Page, plaqueTex, panelTex, radioTex, rep } from "./bpaint";
 
+/** every boulder on the peak big enough to trip over (x, base y, z, radius): the framing check fails anyone walking through one */
+export const PEAK_ROCKS: [number, number, number, number][] = [];
+
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, s, s));
 type Fol = { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[];
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -67,15 +70,15 @@ export function buildPeak(): PeakSet {
   { const big: Fol = [], small: Fol = [];
     for (let i = 0; i < 2600; i++) { const x = -360 + rr(i) * 720, z = 60 + Math.pow(rr(i + 5000), 0.6) * (CREST_Z + 30 - 60); const s = 0.8 + rr(i + 9000) * 2.6 * (0.5 + 0.5 * Math.min(1, (z - 60) / 120));
       if (x > FX0 + 2 && x < FX1 - 2 && z > FZ0 + 2 && z < FZ1 - 2) continue;
-      big.push({ g: rockGeo(s, i, 0, 0.7), m: M4(x, peakY(x, z) + s * 0.15, z, i), tint: 0.85 + 0.3 * rr(i + 300) }); }
+      big.push({ g: rockGeo(s, i, 0, 0.7), m: M4(x, peakY(x, z) + s * 0.15, z, i), tint: 0.85 + 0.3 * rr(i + 300) }); PEAK_ROCKS.push([x, peakY(x, z), z, s]); }
     for (let i = 0; i < 1500; i++) { const x = FX0 + 1 + rr(i + 20000) * (FX1 - FX0 - 2), z = FZ0 + 1 + rr(i + 21000) * (FZ1 - FZ0 - 2), s = 0.3 + rr(i + 22000) * 1.4;
       // keep the debris field's middle (where the pieces lie) to small rubble only
       const inner = Math.abs(x - WRECK_X) < 16 && Math.abs(z - WRECK_Z) < 8; if (inner && s > 0.55) continue;
-      small.push({ g: rockGeo(s, i + 7, 0, 0.65), m: M4(x, fineY(x, z) + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 800) }); }
+      small.push({ g: rockGeo(s, i + 7, 0, 0.65), m: M4(x, fineY(x, z) + s * 0.12, z, i), tint: 0.85 + 0.3 * rr(i + 800) }); if (s >= 0.45) PEAK_ROCKS.push([x, fineY(x, z), z, s]); }
     const rk = lam("bmRockM", () => ({ map: graniteTex(), vertexColors: true, flatShading: true, color: "#d8d0c4" }));
     const mb = new THREE.Mesh(mergeFacets(big), rk); shadowAll(mb); G.add(mb); const ms = new THREE.Mesh(mergeFacets(small), rk); shadowAll(ms); G.add(ms);
     // meadow stones near the lake, the plaque boulder
-    const mead: Fol = []; for (let i = 0; i < 140; i++) { const x = -120 + rr(i + 30000) * 240, z = -110 + rr(i + 31000) * 130, s = 0.3 + rr(i + 32000) * 0.9; if (Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) < 1.15) continue; if (Math.hypot(x - PLAQUE[0], z - PLAQUE[2]) < 7) continue; mead.push({ g: rockGeo(s, i + 40, 0, 0.6), m: M4(x, peakY(x, z) + s * 0.1, z, i), tint: 0.9 + 0.2 * rr(i) }); }
+    const mead: Fol = []; for (let i = 0; i < 140; i++) { const x = -120 + rr(i + 30000) * 240, z = -110 + rr(i + 31000) * 130, s = 0.3 + rr(i + 32000) * 0.9; if (Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) < 1.15) continue; if (Math.hypot(x - PLAQUE[0], z - PLAQUE[2]) < 7) continue; mead.push({ g: rockGeo(s, i + 40, 0, 0.6), m: M4(x, peakY(x, z) + s * 0.1, z, i), tint: 0.9 + 0.2 * rr(i) }); if (s >= 0.45) PEAK_ROCKS.push([x, peakY(x, z), z, s]); }
     const mm = new THREE.Mesh(mergeFacets(mead), rk); shadowAll(mm); G.add(mm);
     const pb = new THREE.Mesh(boxGeo(V(-0.95, -0.3, 0), V(0.95, 1.55, 1.0)), lam("bmSlab", () => ({ map: graniteTex(), color: "#c8c0b4" }))); pb.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]), PLAQUE[2] - 0.25); pb.rotation.x = -0.12; shadowAll(pb); plaque.add(pb);
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), lam("bmPlaqueM", () => ({ map: plaqueTex() }))); pl.position.set(PLAQUE[0], peakY(PLAQUE[0], PLAQUE[2]) + 1.0, PLAQUE[2] - 0.39); pl.rotation.set(-0.12, Math.PI, 0); plaque.add(pl); }

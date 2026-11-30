@@ -13,7 +13,7 @@ import { NOINK, AFTERINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, BED, DESERT_SUN, DUSK_SUN, TOWN_SUN, CANYON_SUN, groundY, townY, canyonY } from "./place";
-import { buildDesert, buildTown, buildRoom, buildCanyon, DesertSet, TownSet, RoomSet, CanyonSet, RoomKind } from "./lsets";
+import { buildDesert, buildTown, buildRoom, buildCanyon, DesertSet, TownSet, RoomSet, CanyonSet, RoomKind, ROCKS } from "./lsets";
 import { boardTex } from "./lpaint";
 import type { St3, CardKind, Person3 } from "./story";
 type Light = St3["light"];
@@ -284,6 +284,12 @@ export class LdWorld {
         return !(Array.isArray(mat) ? false : mat.transparent || (mat as THREE.Material & { alphaTest?: number }).alphaTest > 0 || mat.colorWrite === false); });
       if (hit && hit.distance < dist - 0.6) out.push(`${q.name}: behind scenery (${(dist - hit.distance).toFixed(1)} m in front of the face)`);
     }
+    // nobody walks or rides through a rock: feet (or a horse's body) inside a boulder that stands above the ground there
+    { const set = SETOF[st.light], rocks = set ? ROCKS[set] ?? [] : [];
+      const inRock = (x: number, y: number, z: number, pad: number) => rocks.find(([rx, ry, rz, r]) => Math.hypot(x - rx, z - rz) < r * 0.8 + pad && ry + r * 0.6 > y + 0.15);
+      for (const q of this.lastPeople) { if (q.low) continue; const hit = inRock(q.p[0], q.p[1], q.p[2], 0.2); if (hit) out.push(`${q.name}: walking through a rock (${hit[3].toFixed(1)} m boulder)`); }
+      for (const h of st.horses ?? []) { const f = V(Math.cos(h.yaw), 0, -Math.sin(h.yaw));
+        for (const d of [-1.1, 0, 1.1]) { const hit = inRock(h.p[0] + f.x * d, h.p[1], h.p[2] + f.z * d, 0.35); if (hit) { out.push(`horse ${h.k}: through a rock (${hit[3].toFixed(1)} m boulder)`); break; } } } }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
     { const c = cam.position, set = SETOF[st.light], g = set === "desert" ? groundY(c.x - SET.desert[0], c.z) : set === "town" ? townY(c.x - SET.town[0], c.z) : set === "canyon" ? canyonY(c.x - SET.canyon[0], c.z) : -1e9;
       if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
