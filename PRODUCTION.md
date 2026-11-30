@@ -311,3 +311,14 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 - **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` (hourly, minute 17, or run by hand) posts it once the video is public. The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
 - Privacy policy / home page for the audit: `docs/` on GitHub Pages.
+
+## Lessons from Mobile Bay (Nov 30, Session 27)
+- **A man in the shrouds:** every camera on him stays outboard of the shrouds (local z beyond his perch), or the ratlines cross his face.
+- **Seated at a desk:** in 9:16 lift the camera (about 2.2 m) so the desk doesn't hide the chin, and keep pills clear of the head. In 16:9 bring it back down (`low()` in `mobilelong/story3d.ts`), or the person is a small head behind a desk.
+- **Wall pages:** aim below the page so it sits high in frame and the caption falls under it, never on its last line.
+- **Boards are never nearly empty for seconds:** give a board a line for each beat of the narration (the casualty board sat with one tiny line for 5 s and had to be patched).
+- **Framing check, "hidden behind something":** a subject point inside a hull or wall trips it. Make the zone radius larger than the solid. Check at the step the render will use: `render.json` without `"step"` checks every 5th frame.
+- **A camera inside a solid** (the funnel) can look fine in a still; "behind scenery" in the framing check catches it.
+- **A shot re-used from the Short changes when the Short's shot changes:** after fixing a Short shot, re-check the long-form's `R()` copy of it.
+- **Cloud sessions:** the `gh` token is not valid; trigger align by changing the voice file's bytes (`ffmpeg -c copy -metadata title=...`) and pushing. Releases download with plain curl. Read the qa branch with `git fetch origin +qa:refs/remotes/origin/qa` (it is force-pushed).
+- **Helpers:** `node scripts/shots.mjs <folder>` prints the shot list as JSON; `python3 scripts/sheet.py <dir> <out.jpg> [cols] [labels.json]` makes a contact sheet.
