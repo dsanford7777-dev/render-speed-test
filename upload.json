@@ -1,20 +1,26 @@
 {
-  "release": "Dutchman-20261129-2331",
-  "channel": "shorts",
-  "channelId": "UCl-QfCSpuFSXpego91Z5i7A",
-  "title": "The Lost Gold Mine Everyone Searches in the Wrong Place #history #shorts",
-  "description": "For more than 100 years, gold hunters have searched Arizona's Superstition Mountains for the Lost Dutchman Mine. But the one big gold strike around there was at the bottom of the mountain.\n\nFacts used: Jacob Waltz, a German-born prospector (\"Dutchman\" came from Deutsch), lived in Phoenix and had rich gold ore he never clearly explained. The February 1891 Salt River flood ruined his place; his neighbor Julia Thomas took him in, and he died at her home on Oct. 25, 1891, with a candle box of high-grade ore under his bed. Julia and the Petrasch brothers searched the Superstitions in August 1892 and found nothing; she then sold maps. Pierpont Bicknell's 1895 San Francisco Chronicle story turned it into the Lost Dutchman legend. In 1931 Adolph Ruth went in with a map and did not come back. Geologists say the Superstitions are the remains of ancient volcanoes, the wrong kind of rock for rich gold veins. In 1892-93 miners struck gold at the foot of the mountain; the Mammoth Mine produced more than $3 million in about four years and was worked out by 1897. Goldfield Ghost Town stands there today. Sources include Tom Kollenborn's histories (Apache Junction Public Library), Skeptoid, True West, and Wikipedia.\n\nThe scenes are an animated dramatization.\n\n#history #shorts #weirdhistory",
+  "release": "DutchmanLong-20261130-0142-patch",
+  "channel": "explained",
+  "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
+  "title": "Why People Hunt the Lost Dutchman Mine in the Wrong Place",
+  "description": "For more than 100 years, people have searched Arizona's Superstition Mountains for the Lost Dutchman Mine, and some never came back. But the one big gold strike around there wasn't up in the mountains at all. It was at the bottom. Here is what's real, what was added later, and where the gold actually was.\n\nChapters\n0:00 A mine nobody can find\n0:29 The Dutchman\n1:03 The flood\n1:26 The box under the bed\n1:50 The first treasure hunter\n2:15 The newspaper\n3:00 The man with the map\n3:39 The wrong rock\n4:07 Gold at the bottom\n4:37 Where did his gold come from?\n\nFacts used: Jacob Waltz was real: born in Germany around 1810 (\"Dutchman\" came from Deutsch), he appears on naturalization papers, census records and grain receipts, and from about 1870 had a homestead near the Salt River in Phoenix. He had rich gold ore and never clearly said where it came from. The February 1891 Salt River flood, the biggest on record there, wrecked his place. Julia Thomas, a Black woman born in Louisiana to German parents who ran a business in Phoenix, took him in and nursed him; he died of pneumonia at her home on Oct. 25, 1891. Under his bed was a candle box of high-grade gold ore, about 48 pounds by the accounts of people who were there; Dick Holmes took the box, saying Waltz had given it to him. Assayer Joe Porterie of the Vulture Mine called it the richest ore he had studied closely and said it did not come from the Vulture. In August 1892 Julia and the brothers Rhinehart and Herman Petrasch searched the Superstitions and found nothing; she then sold maps. Pierpont C. Bicknell, known for tall tales, wrote the story up in the San Francisco Chronicle on Jan. 13, 1895, tying Waltz to a lost Peralta family mine and Weaver's Needle; a real Peralta mine existed in California. Massacres, curses and stone maps were added later. In June 1931 Adolph Ruth, a retired government worker from Washington, D.C., who walked with a cane, was packed into West Boulder Canyon and vanished; his remains were found that winter, and whether he was shot is still argued. Geologists say the Superstitions are the remains of volcanoes active about 15 to 25 million years ago: tuff and rhyolite, the wrong kind of rock for rich gold veins, with a little loose gold in the washes. At the foot of the mountain, the first gold claim was staked in November 1892 and the Mammoth Mine was found in April 1893 after a flash flood; it produced more than $3 million in gold in about four years and was worked out by 1897. Goldfield Ghost Town stands there today, on the road to the trailheads. Theories about Waltz's own gold (an early find at the foot of the mountain, or stolen ore) are theories, not proof. Sources include Tom Kollenborn's histories (Apache Junction Public Library), Skeptoid, True West, the Outcrop blog, Clio, ABC15 and Wikipedia.\n\nThe scenes are an animated dramatization.\n\nThe 60-second version: https://youtu.be/RWg--2c7Keo\n\n#history #weirdhistory #arizona",
   "tags": [
     "history",
-    "shorts",
     "lost dutchman mine",
+    "lost dutchman",
     "superstition mountains",
     "arizona history",
     "jacob waltz",
-    "gold mine",
+    "julia thomas",
+    "adolph ruth",
     "goldfield ghost town",
-    "weird history"
+    "gold mine",
+    "weird history",
+    "animated history",
+    "paradox town explained"
   ],
-  "publishAt": "2026-11-30T10:00:00-06:00",
-  "comment": "So where do you think the Dutchman's gold really came from?"
+  "thumbnail": "public/dutchmanlong/thumb.jpg",
+  "publishAt": "2026-11-30T12:00:00-06:00",
+  "comment": "A secret mine, or just a secret? Where do you think the Dutchman's gold came from?",
+  "asset": "DutchmanLong.mp4"
 }
