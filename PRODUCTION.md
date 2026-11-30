@@ -163,6 +163,9 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 - **Every camera and cast spot gets a keep-clear circle** in the plant and rock scatter (`CLEAR`), or a saguaro or boulder ends up in the lens or through a rider.
 - **Long-form re-shoots (`R()`) of a Short shot can put its subject under the 16:9 captions:** drop or move that subject in the long-form spec (`subjects: []`) rather than changing the Short.
 - **Beards:** `beard: "<colour>"` on an outfit (bridge/toon.ts) draws a full beard, front and side, with the mouth on top.
+- **No plants on a cliff face.** Palo verdes and saguaros scattered over a steep height sheet read as green saucers stuck to the rock; `scatter()` in dutchman/lsets.ts skips plants and loose rocks where the slope is steep.
+- **People stand on the plain, not on the talus.** A geologist placed at the foot of the face stood on a steep, streaky slope with the blurred face filling the frame behind him; moved onto the flat desert a few metres out, the face reads as a backdrop.
+- **A chapter tag that starts on a cut must not cover the boards either side of it.** Long-form chapter 8 started 10 frames into a board's header and ran on into the next board's header; `CHAPTERS` now takes `delay` (frames) and `len` (seconds) so a tag can sit only over the shot between (dutchmanlong).
 
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 

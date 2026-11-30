@@ -24,7 +24,7 @@ const STRIDE: Record<Gait, number> = { gallop: 6.8, canter: 3.6, trot: 2.9, walk
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
-  mountain: R("mountain"), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => { const g = far(st, 1.25); return { ...g, cam: { ...g.cam, look: add(g.cam.look, 0, -0.14, 0), pos: add(g.cam.pos, 0, 0.05, 0) } }; }), never: R("never", (st) => far(st, 1.3)),
+  mountain: R("mountain", (st) => ({ ...st, subjects: [["the mountain", FACE_AT(-14, 0.55), 20]] })), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => { const g = far(st, 1.25); return { ...g, cam: { ...g.cam, look: add(g.cam.look, 0, -0.14, 0), pos: add(g.cam.pos, 0, 0.05, 0) } }; }), never: R("never", (st) => far(st, 1.3)),
   dutchman: R("dutchman"), flood: R("flood"), julia: R("julia", (st) => far(st, 1.15)), bedside: R("bedside"), died: R("died", (st) => far(st, 1.2)), box: R("box", (st) => far(st, 1.2)),
   sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer", (st) => far(st, 1.3)), chronicle: R("chronicle", (st) => far(st, 0.8)),
   ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 1.0)), wrong: R("wrong", (st) => ({ ...st, subjects: [] })),
