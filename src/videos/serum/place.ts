@@ -77,7 +77,7 @@ export const HOSPITAL: V3 = [-(STREET_W + WALK + 6), 0, -40];
 
 // ---------------- the park (set-local) ----------------
 /** the statue's rock: centre, top height, where the dog stands on it */
-export const ROCK: V3 = [0, 0, 6], ROCK_TOP = 2.3;
+export const ROCK: V3 = [0, 0, 6], ROCK_TOP = 1.75;
 
 // ---------------- the room ----------------
 export const ROOM = { w: 4.4, z0: -5, z1: 3.6, h: 2.8 };

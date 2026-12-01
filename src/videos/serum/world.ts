@@ -210,7 +210,7 @@ export class SrWorld {
       d.g.visible = true; d.g.position.set(...q.p); d.g.rotation.set(0, q.a - Math.PI / 2, q.roll ?? 0); d.g.scale.setScalar(q.s ?? 1); d.pose({ gait: q.gait as Gait, phase: q.phase ?? t * 1.9, head: q.head, tail: q.tail, pant: q.pant }); }
     // ---------------- cards, puffs, snow ----------------
     this.news.hide(); (st.cards ?? []).forEach((cd, i) => this.news.put(i, cd.p, cam, cd.spin, cd.s));
-    this.vial.visible = !!st.vial; if (st.vial) { this.vial.position.set(...st.vial); this.vial.rotation.z = 0.25; }
+    this.vial.visible = !!st.vial; if (st.vial) { this.vial.position.set(...st.vial); this.vial.rotation.z = 0.25; this.vial.scale.setScalar(1.8); }
     this.lantern.visible = !!st.lantern; if (st.lantern) { this.lantern.position.set(...st.lantern); this.lanternL.intensity = 7 * flick(7); }
     this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
     { const k = st.snow ?? 0; this.snow.visible = k > 0;

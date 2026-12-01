@@ -174,7 +174,7 @@ export function buildSound(): SoundSet {
     const ridge = (xa: number, za: number, xb: number, zb: number, h: number, seed: number) => { const L = Math.hypot(xb - xa, zb - za), n = Math.round(L / 1.6);
       for (let k = 0; k < n; k++) { const u = k / n, x = xa + (xb - xa) * u, z = za + (zb - za) * u, s = 0.8 + 1.4 * rr(seed + k), hh = h * (0.5 + rr(seed + k * 3)), g = new THREE.BoxGeometry(1.8 * s, hh, 0.5 + 0.4 * rr(k + seed));
         const mm = new THREE.Matrix4().compose(V(ox + x + (rr(k * 7 + seed) - 0.5) * 1.6, soundY(x, z) + hh * 0.3, z + (rr(k * 5 + seed) - 0.5) * 1.6), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(k + seed * 2) - 0.5) * 1.1, rr(k * 3 + seed) * 6.28, (rr(k * 9 + seed) - 0.5) * 0.9)), V(1, 1, 1)); b.add(g, m, mm); } };
-    ridge(-600, 40, -190, 120, 2.6, 1); ridge(190, 160, 700, 60, 3.0, 2); ridge(-700, 560, -190, 590, 2.4, 3); ridge(190, 600, 800, 540, 2.2, 4); ridge(-500, -300, 500, -260, 2.8, 5); ridge(-900, 300, -400, 360, 2.0, 6);
+    ridge(-600, 40, -190, 120, 2.6, 1); ridge(190, 160, 700, 60, 3.0, 2); ridge(-700, 560, -190, 590, 2.4, 3); ridge(190, 600, 800, 540, 2.2, 4); ridge(-500, -330, -60, -310, 2.8, 5); ridge(-900, 300, -400, 360, 2.0, 6);
     b.build(G, true); }
   // the far shore: spruce on the slope, the shelter cabin at Isaac's Point on a level spot by the shore
   const sx0 = soundX(SHORE_Z + 70) + 34, shelter = V(ox + sx0, soundY(sx0, SHORE_Z + 70), SHORE_Z + 70);
@@ -235,7 +235,8 @@ export function buildNome(): NomeSet {
       if (Math.round((z + 260) / 28) % 2 === 0) { b.add(rod(V(x, 6.6, z), V(x + 2.4, 6.6, z), 0.04, 5), pm); const l = new THREE.PointLight("#ffd8a0", 0, 22, 1.3); l.position.set(x + 2.4, 6.1, z); G.add(l); lamps.push(l); flame(G, V(x + 2.4, 6.2, z), 0.08); const c = lightCone(2.6, 6, new THREE.Color(1, 0.86, 0.6), 0.16); c.position.set(x + 2.4, 6.2, z); lit.add(c); } } }
   b.build(G, true);
   // the frozen Bering Sea at the end of the street: rough shore ice; Anvil Mountain far behind the town (the -z end)
-  { const rb = new Batch(), m = lam("srRidgeN", () => ({ map: iceEdgeTex(), color: "#e4f0f6" })); for (let k = 0; k < 90; k++) { const x = -260 + k * 6 + (rr(k) - 0.5) * 3, z = SEA_Z + 40 + (rr(k * 3) - 0.5) * 8, hh = 1 + 2 * rr(k * 7); rb.add(new THREE.BoxGeometry(2.6, hh, 0.7), m, new THREE.Matrix4().compose(V(ox + x, -1 + hh * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(k + 1) - 0.5), rr(k + 2) * 6, (rr(k + 3) - 0.5) * 0.8)), V(1, 1, 1))); } rb.build(G, true); }
+  { const rb = new Batch(), m = lam("srRidgeN", () => ({ map: iceEdgeTex(), color: "#e4f0f6" })); // five rows of pressure ice out to the horizon (two rows alone read as an empty sea from the street's end)
+    const ROWS = [36, 50, 80, 130, 210]; for (let k = 0; k < 80 * ROWS.length; k++) { const row = Math.floor(k / 80), sc = 1 + row * 0.45, x = -260 + (k % 80) * 6.5 + (rr(k) - 0.5) * 5, z = SEA_Z + ROWS[row] + (rr(k * 3) - 0.5) * 12 * sc, hh = (0.6 + 2.6 * rr(k * 7) * rr(k + 9)) * sc; rb.add(new THREE.BoxGeometry(2.6 * sc, hh, 0.7 * sc), m, new THREE.Matrix4().compose(V(ox + x, -1 + hh * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(k + 1) - 0.5), rr(k + 2) * 6, (rr(k + 3) - 0.5) * 0.8)), V(1, 1, 1))); } rb.build(G, true); }
   { const m = mountain(G, "srNomeHills", ox, 0, -1200, 2600, 220, 61, 0.1, 0.85, "#6a6a70"); m.rock.rotation.y = Math.PI; m.rock.position.set(2 * ox, 0, -2400); }
   // a biplane taken apart for the winter on the beach ice past the end of the street: fuselage on trestles, the wings
   // stacked against a crate, the propeller off; and a press photographer's camera on its tripod (posed per shot)
@@ -279,14 +280,16 @@ export function buildPark(): ParkSet {
   for (const [x, z] of [[-3.8, -4], [3.8, -16], [-3.8, -40], [7, rz - 3]] as [number, number][]) { b.add(new THREE.CylinderGeometry(0.06, 0.1, 3.6, 8).translate(ox + x, 1.8, z), M("srRail2", "#2a2a2e")); const l = new THREE.PointLight("#ffe2b0", 0, 12, 1.4); l.position.set(ox + x, 3.7, z); G.add(l); lamps.push(l);
     const gl = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.4, 1.1) })); gl.position.set(ox + x, 3.8, z); G.add(gl); }
   // the rock: a cluster of grey boulders with a flat top where the bronze dog stands; the plaque on its face
-  { const rm = lam("srParkRock", () => ({ map: rockTex("srParkRockT", "#8a8a8e"), vertexColors: true, flatShading: true }));
-    const parts: { g: THREE.BufferGeometry; m: THREE.Matrix4 }[] = [{ g: rockGeo(2.2, 11, 2, 0.75), m: M4(ox + rx, 0.9, rz, 0.3, 1.25, 1.1) }, { g: rockGeo(1.6, 12, 1, 0.7), m: M4(ox + rx + 2.2, 0.6, rz + 1.0, 1.1) }, { g: rockGeo(1.4, 13, 1, 0.7), m: M4(ox + rx - 2.4, 0.5, rz + 0.6, 2.1) }, { g: rockGeo(1.2, 14, 1, 0.7), m: M4(ox + rx + 0.4, 0.45, rz - 2.2, 0.7) }];
+  { const rm = lam("srParkRock", () => ({ map: rockTex("srParkRockT", "#5e5e64"), vertexColors: true, flatShading: true }));
+    const parts: { g: THREE.BufferGeometry; m: THREE.Matrix4 }[] = [{ g: rockGeo(1.5, 11, 2, 0.75), m: M4(ox + rx, 0.55, rz, 0.3, 1.15, 1.05) }, { g: rockGeo(1.0, 12, 1, 0.7), m: M4(ox + rx + 1.5, 0.35, rz + 0.8, 1.1) }, { g: rockGeo(0.9, 13, 1, 0.7), m: M4(ox + rx - 1.6, 0.3, rz + 0.5, 2.1) }];
     const rk = new THREE.Mesh(mergeFacets(parts), rm); rk.castShadow = rk.receiveShadow = true; G.add(rk);
-    b.add(new THREE.CylinderGeometry(1.3, 1.5, 0.35, 12).translate(ox + rx, ROCK_TOP - 0.18, rz), rm);
-    for (let i = 0; i < 40; i++) { const a = rr(i) * 6.28, d = 2.8 + 2 * rr(i + 3); b.add(rockGeo(0.25 + 0.3 * rr(i + 5), 20 + i, 0, 0.7), rm, M4(ox + rx + Math.cos(a) * d, 0.05, rz + Math.sin(a) * d)); } }
-  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), new THREE.MeshLambertMaterial({ map: signTex("BALTO", "#5a4a36", "#e8c878", 1.6) })); plaque.rotation.y = Math.PI; plaque.rotation.x = -0.25; plaque.position.set(ox + rx, 1.1, rz - 2.55); G.add(plaque);
+    // the cap and the loose stones as their own meshes (merged into the shared batch they drew black)
+    const rp = lam("srParkRockP2", () => ({ color: "#74747c", flatShading: true }));
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.3, 12), rp); cap.position.set(ox + rx, ROCK_TOP - 0.15, rz); cap.castShadow = cap.receiveShadow = true; G.add(cap);
+    for (let i = 0; i < 24; i++) { const a = rr(i) * 6.28, d = 2.2 + 1.6 * rr(i + 3), st = new THREE.Mesh(rockGeo(0.25 + 0.3 * rr(i + 5), 20 + i, 0, 0.7), rp); st.position.set(ox + rx + Math.cos(a) * d, 0.05, rz + Math.sin(a) * d); st.castShadow = st.receiveShadow = true; G.add(st); } }
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), new THREE.MeshLambertMaterial({ map: signTex("BALTO", "#5a4a36", "#e8c878", 1.6) })); plaque.rotation.y = Math.PI; plaque.rotation.x = -0.25; plaque.position.set(ox + rx, 0.85, rz - 1.72); G.add(plaque);
   // bare trees round the lawn, not on the paths or the rock (keep-clear circles)
-  { const tm = M("srBareTree", "#3a3230"); for (let i = 0; i < 70; i++) { const x = (rr(i + 1) - 0.5) * 300, z = -150 + rr(i + 2) * 420; if (Math.abs(x) < 9 || Math.hypot(x - rx, z - rz) < 14 || Math.abs(z - rz + 7) < 6) continue; bareTree(b, tm, ox + x, 0, z, 9 + 7 * rr(i + 3), i * 11); } }
+  { const tm = M("srBareTree", "#3a3230"); for (let i = 0; i < 70; i++) { const x = (rr(i + 1) - 0.5) * 300, z = -150 + rr(i + 2) * 420; if (Math.abs(x) < 9 || Math.hypot(x - rx, z - rz) < 20 || Math.abs(z - rz + 7) < 6) continue; bareTree(b, tm, ox + x, 0, z, 9 + 7 * rr(i + 3), i * 11); } }
   b.build(G, true);
   // the skyline beyond the park's trees
   for (const [z, w, y] of [[260, 900, 0], [300, 1200, 0]] as [number, number, number][]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshBasicMaterial({ map: skylineTex(), transparent: true, fog: true, depthWrite: false })); m.rotation.y = Math.PI; m.position.set(ox, y + w / 8 - 4, z); m.renderOrder = -4; G.add(m); }
