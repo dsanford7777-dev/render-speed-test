@@ -179,7 +179,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Dr. Welch", head(wp), 0.25], ["the vial", vp, 0.1]] }; },
   // The sea was frozen...: the end of Front Street: the frozen Bering Sea out to the horizon, no ship anywhere
   sea: (s, f) => ({ set: "nome", light: "day", dof: 0, focus: Nm(0, 0, SEA_Z + 200), shadowR: 160,
-    people: [P("nome4", Nm(0, 0.02, SEA_Z - 4), "nervous", 1, { extra: true })],
+    people: [P("nome4", Nm(2.0, 0.02, SEA_Z - 4), "nervous", 1, { extra: true })],
     cam: mv(s, f, { pos: Nm(1.5, 1.9, SEA_Z - 14), look: Nm(-6, 1.4, SEA_Z + 200), fov: 50, roll: -0.04 }, { pos: Nm(2.2, 2.6, SEA_Z - 11), look: Nm(-8, 1.0, SEA_Z + 200), fov: 50, roll: 0.03 }),
     subjects: [["the frozen sea", Nm(-6, 0, SEA_Z + 120), 10]] }),
   // ...the few planes in Alaska had been taken apart for the winter.: the biplane in pieces on the beach ice
@@ -230,12 +230,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   out: (s, f) => { const e = t(f - s.a), sa = -470 + V_LOPE * e, sc = 452 + V_LOPE * e, zc = -462, xc = soundX(zc) + 2.2, ha = leadHead("a", "sound", pS, sa), hc = leadHead("c", "sound", pS2, sc);
     return { set: "sound", light: "dusk", dof: 0, focus: Sd(xc, 0, zc), shadowR: 60, teams: [T("a", pS, sa), T("c", pS2, sc)],
       people: [mush("a", "seppala", "sound", pS, sa, "stern", { extra: true }), mush("c", "ivanoff", "sound", pS2, sc, "shock", { extra: true })],
-      cam: kick(mv(s, f, { pos: Sd(xc - 7, 15, zc - 12), look: Sd(xc, 0, zc - 3), fov: 50, roll: 0.05 }, { pos: Sd(xc - 6, 13, zc - 10.5), look: Sd(xc, 0, zc - 3), fov: 50, roll: -0.03 }), f, W(6, "170"), 0.6),
+      cam: kick(mv(s, f, { pos: Sd(xc - 7, 15, zc - 12), look: Sd(xc, 0, zc - 3), fov: 50, roll: 0.05 }, { pos: Sd(xc - 6, 13, zc - 10.5), look: Sd(xc, 0, zc + 2), fov: 50, roll: -0.03 }), f, W(6, "170"), 0.6),
       subjects: [["Seppala's team", ha, 0.4], ["Ivanoff's team", hc, 0.4]] }; },
   // ...then turned around in the dark...: from above, Seppala's team swinging round in a tight half circle
   turn: (s, f) => { const u = uOf(s, f), s0 = U1 - 4 + (Math.PI * UR + 14) * u, c = Sd(soundX(U1) - UR, 0, U1);
     return { set: "sound", light: "night", dof: 0, focus: c, teams: [T("a", pU, s0)], people: [mush("a", "seppala", "sound", pU, s0, "stern", { extra: true })], snow: 0.2,
-      cam: mv(s, f, { pos: add(c, 10, 22, -16), look: add(c, 0, 0, 2), fov: 58, roll: 0.06 }, { pos: add(c, 8, 20, -14), look: add(c, 0, 0, 2), fov: 58, roll: -0.04 }),
+      cam: mv(s, f, { pos: add(c, 10, 22, -16), look: add(c, 2, 0, 0), fov: 58, roll: 0.06 }, { pos: add(c, 8, 20, -14), look: add(c, 0, 0, 2), fov: 58, roll: -0.04 }),
       subjects: [["the team", on("sound", pU, s0, 0, 0.5), 1]] }; },
   // ...and crossed the sea ice of Norton Sound...: the gale: snow streaming flat across the ice, the team leaning into it
   cross: (s, f) => { const s0 = 160 + V_LOPE * t(f - s.a), hd = leadHead("a", "sound", pS, s0), mp = on("sound", pS, s0 - SLED.a, 0, 0);
@@ -286,7 +286,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   asleep: (s, f) => { const kp = add(RH, -6, 0, -4);
     return { set: "trail", light: "storm", dof: 0.3, focus: add(RH, 0, 1.5, 0), snow: 0.9, wind: [8, -3], fog: [12, 140],
       people: [P("kaasen", kp, "nervous", 1)],
-      cam: mv(s, f, { pos: add(RH, -11, 1.7, -8.5), look: add(RH, -1.5, 1.6, 0), fov: 48, roll: -0.04 }, { pos: add(RH, -10.5, 1.7, -8), look: add(RH, -1.5, 1.6, 0), fov: 48, roll: 0.03 }),
+      cam: mv(s, f, { pos: add(RH, -11, 1.7, -8.5), look: add(RH, -0.5, 1.6, -2), fov: 48, roll: -0.04 }, { pos: add(RH, -10.5, 1.7, -8), look: add(RH, -0.5, 1.6, -2), fov: 48, roll: 0.03 }),
       subjects: [["Kaasen", head(kp), 0.25], ["the roadhouse", add(RH, 0, 1.6, -3.2), 1]] }; },
   // ...so he kept going.: the team whips past the camera, snow kicking up
   kept: (s, f) => { const s0 = 344 + 7.0 * t(f - s.a), hd = leadHead("b", "trail", pT, s0);
@@ -301,9 +301,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...Balto led the team down Front Street in Nome.: low ahead of Balto, people with lanterns on the walks behind him
   arrive: (s, f) => { const s0 = -60 + V_TROT * t(f - s.a), hd = leadHead("b", "nome", pN, s0);
     return { set: "nome", light: "dawn", dof: 0.4, focus: hd, snow: 0.15, teams: [T("b", pN, s0, "trot")], lantern: Nm(-STREET_W - 0.3, 1.5, 70),
-      people: [P("nome1", Nm(-STREET_W - 0.6, 0.38, 70), "grin", 1, { extra: true }), P("nome3", Nm(STREET_W + 0.4, 0.38, 73), "laugh", -1, { extra: true, wave: fr(t(f) * 2) }), P("nome2", Nm(STREET_W + 0.6, 0.38, 78), "smile", -1, { extra: true })],
+      people: [P("nome1", Nm(-STREET_W - 0.6, 0.38, 76), "grin", 1, { extra: true }), P("nome3", Nm(STREET_W + 0.4, 0.38, 80), "laugh", -1, { extra: true, wave: fr(t(f) * 2) }), P("nome2", Nm(STREET_W + 0.6, 0.38, 86), "smile", -1, { extra: true })],
       cam: kick(mv(s, f, { pos: on("nome", pN, s0 + 3.4, 0.5, 0.5), look: add(hd, 0, 0.05, 0), fov: 48, roll: 0.05 }, { pos: on("nome", pN, s0 + 2.8, 0.4, 0.5), look: add(hd, 0, 0.05, 0), fov: 48, roll: -0.04 }), f, W(9, "nome."), 0.7),
-      subjects: [["Balto", hd, 0.2]] }; },
+      subjects: [["Balto", hd, 0.4]] }; },
   // The reporters only saw the dog at the finish line.: the team pulled up on Front Street, a photographer's flash on Balto
   reporters: (s, f) => { const s0 = 40, hd = leadHead("b", "nome", pN, s0), cp = add(hd, 1.1, -0.6, -1.8), rp = add(cp, 0.45, 0, -0.2);
     return { set: "nome", light: "dawn", dof: 0.4, focus: hd, teams: [T("b", pN, s0, "stand")], press: { p: cp, a: 0.1 },
@@ -318,10 +318,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Pk(0.9, 1.6, -3.4), look: Pk(0.3, 1.75, 5.0), fov: 52, roll: 0.04 }, { pos: Pk(0.8, 1.7, -3.0), look: Pk(0.3, 1.85, 5.0), fov: 52, roll: -0.03 }), f, W(10, "statue"), 0.7),
       subjects: [["the statue", STAT_HEAD, 0.6], ["Balto", add(bp, 0, 0.55, -0.3), 0.25]] }; },
   // ...and a movie.: the newspaper office: the front page on the wall, the editor beaming at it
-  movie: (s, f) => { const ep = Rm(0.75, 0, 2.3);
+  movie: (s, f) => { const ep = Rm(0.75, 0, 2.9);
     return { set: "room", light: "news", room: "news", page: "paper", dof: 0.4, focus: BOARD, key: Rm(0.2, 2.4, 1.2),
       people: [P("editor", ep, "grin", -1)],
-      cam: kick(mv(s, f, { pos: add(BOARD, 0.9, -0.2, -4.6), look: add(BOARD, 0.5, -0.35, 0), fov: 50, roll: -0.04 }, { pos: add(BOARD, 0.85, -0.2, -4.3), look: add(BOARD, 0.5, -0.35, 0), fov: 50, roll: 0.03 }), f, W(10, "movie."), 0.6),
+      cam: kick(mv(s, f, { pos: add(BOARD, 0.9, -0.2, -4.6), look: add(BOARD, 0.7, -0.35, 0), fov: 50, roll: -0.04 }, { pos: add(BOARD, 0.85, -0.2, -4.3), look: add(BOARD, 0.7, -0.35, 0), fov: 50, roll: 0.03 }), f, W(10, "movie."), 0.6),
       subjects: [["the front page", BOARD, 0.4], ["the editor", head(ep), 0.25]] }; },
   // Seppala called him "the newspaper dog.": Seppala in the roadhouse by the stove, the paper in his hand, not smiling
   newsdog: (s, f) => { const sp = Rm(STOVE[0] + 1.3, 0, STOVE[2] - 0.6), np = add(sp, -0.32, 1.15, -0.25);
