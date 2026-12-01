@@ -46,12 +46,12 @@ const map = (o: { frame?: [number, number, number, number]; legs?: Leg[]; draw?:
           return <polyline key={i} points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={g.col} strokeWidth={g.w ?? 22} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${tot} ${tot}`} strokeDashoffset={tot * (1 - u)} />; })}
         {TOWNS.map((q, i) => { const [x, y] = all[i], big = shown.includes(q.n); return <circle key={q.n} cx={x} cy={y} r={big ? 14 : 8} fill={INK} />; })}
       </svg>
-      {TOWNS.filter((q) => shown.includes(q.n) && inMap(xy(q.lon, q.lat))).map((q, i) => { const [x, y] = xy(q.lon, q.lat), up = q.n === "Shaktoolik" || q.n === "Golovin" ? 58 : -52, dx = q.n === "Nome" ? 70 : q.n === "Nenana" ? -60 : q.n === "Bluff" ? 30 : 0;
+      {TOWNS.filter((q) => shown.includes(q.n) && inMap(xy(q.lon, q.lat))).map((q, i) => { const [x, y] = xy(q.lon, q.lat), up = q.n === "Shaktoolik" || q.n === "Golovin" ? 58 : -52, dx = q.n === "Nome" ? 70 : q.n === "Nenana" ? -100 : q.n === "Bluff" ? 30 : 0;
         return <At key={q.n} x={x + dx} y={y + up} s={pop(t, 4 + i * 2)}><T size={40} col={INK}>{q.n === "Isaac's Point" ? "ISAAC'S PT." : q.n.toUpperCase()}</T></At>; })}
       {(o.legs ?? []).filter((g) => g.label).map((g, i) => { const a = xy(TOWNS[idx(g.from)].lon, TOWNS[idx(g.from)].lat), b = xy(TOWNS[idx(g.to)].lon, TOWNS[idx(g.to)].lat), p = g.at ? xy(g.at[0], g.at[1]) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 86];
         return <At key={i} x={Math.min(1640, Math.max(300, p[0]))} y={Math.min(760, Math.max(150, p[1]))} s={pop(t, at(g.cue, c) + 14)}><div style={{ background: g.col, border: `5px solid ${INK}`, borderRadius: 14, padding: "6px 22px" }}><T size={46} col="#fff">{g.label}</T></div></At>; })}
       {o.tag ? <At x={o.tag.x} y={o.tag.y} s={pop(t, at(o.tag.cue, c))}><T size={70} col={o.tag.col ?? RED}>{o.tag.s}</T></At> : null}
-      {o.plan !== undefined ? <At x={1340} y={760} s={pop(t, at(o.plan, c))}><div style={{ background: "#fffaf0", border: `5px solid ${INK}`, borderRadius: 14, padding: "10px 26px" }}><T size={40} col={INK}>More teams added. Nobody could tell him.</T></div></At> : null}
+      {o.plan !== undefined ? <At x={1180} y={760} s={pop(t, at(o.plan, c))}><div style={{ background: "#fffaf0", border: `5px solid ${INK}`, borderRadius: 14, padding: "10px 26px" }}><T size={40} col={INK}>More teams added. No one could tell him.</T></div></At> : null}
     </Mv></Paper>
   );
 };
@@ -82,16 +82,16 @@ export const BOARDS: Record<string, React.FC<G>> = {
   shortcut: map({ frame: SOUND, shortcut: [24, "or"], towns: ["Shaktoolik", "Isaac's Point", "Golovin", "Nome"], tag: { s: "SAVES MOST OF A DAY", cue: [24, "save"], x: 1360, y: 720, col: GOLD } }),
   m85: num("–85°", "with the wind", { col: BLUE, m: 4, size: 340 }),
   m84: num("84", "miles in one day", { col: GOLD, m: 4, size: 340 }),
-  m261: num("261", "miles in all: Seppala and Togo", { col: GOLD, m: 4, size: 360 }),
+  m261: num("261", "miles in all", { col: GOLD, m: 4, size: 360, sub: "Seppala and Togo" }),
   // ---------------- 6 the last leg ----------------
   legmap: map({ frame: SOUND, legs: [{ from: "Nome", to: "Shaktoolik", col: GOLD, label: "SEPPALA & TOGO: 261", cue: 0, w: 16, at: [161.9, 63.85] }, { from: "Golovin", to: "Bluff", col: INK, label: "OLSON: 25", cue: [29, "olson"], w: 14, at: [163.3, 64.22] }, { from: "Bluff", to: "Nome", col: BLUE, label: "KAASEN & BALTO: 55", cue: [29, "kaasen"], w: 16, at: [164.8, 64.97] }], towns: ["Shaktoolik", "Golovin", "Bluff", "Nome"] }),
-  record: checks([{ s: "674 miles" }, { s: "5 and a half days", cue: [34, "5"] }, { s: "Nobody had ever done it faster", cue: [34, "nobody"] }], { top: "February 2, 1925", topCol: INK, size: 84 }),
+  record: checks([{ s: "674 miles" }, { s: "5 and a half days", cue: [34, "5"] }, { s: "Never done faster", cue: [34, "nobody"] }], { top: "February 2, 1925", topCol: INK, size: 80 }),
   // ---------------- 7 the newspaper dog ----------------
   moviedeal: say([{ s: "BALTO", size: 200, col: BLUE }, { s: "a movie deal within weeks", size: 84, col: INK, cue: [36, "movie"] }], { m: 4 }),
   barely: say([{ s: "Togo did the hardest work", size: 100, col: GOLD }, { s: "BARELY MENTIONED", size: 150, col: RED, cue: [37, "barely"] }], { m: 2 }),
   names: say([{ s: "The Native mushers", size: 110, col: INK }, { s: "NAMES NEVER IN THE PAPERS", size: 104, col: RED, cue: [38, "never"] }], { m: 2 }),
   // ---------------- 8 what happened next ----------------
-  dead: checks([{ s: "Officially: at least 5 died in Nome" }, { s: "More cases in the Native camps", cue: [39, "more"] }, { s: "Never counted", cue: [39, "never"], mark: "x" }], { top: "The serum worked", topCol: C.green, size: 76 }),
+  dead: checks([{ s: "At least 5 died in Nome" }, { s: "More in the Native camps", cue: [39, "more"] }, { s: "Never counted", cue: [39, "never"], mark: "x" }], { top: "The serum worked", topCol: C.green, size: 76 }),
   second: say([{ s: "A SECOND RELAY", size: 150, col: INK }, { s: "reached Nome February 15", size: 90, col: RED, cue: [40, "reached"] }], { m: 2 }),
   cleveland: say([{ s: "Bought in 10 days", size: 100, col: INK }, { s: "THE CLEVELAND ZOO", size: 130, col: BLUE, cue: [42, "zoo."] }], { m: 2 }),
   togoend: checks([{ s: "Retired to a kennel in Maine" }, { s: "Died in 1929", cue: [43, "died"] }, { s: "Age 16", cue: [43, "16."] }], { top: "Togo", topCol: GOLD, size: 84 }),
@@ -99,9 +99,9 @@ export const BOARDS: Record<string, React.FC<G>> = {
   endq: ({ t, d, c }) => (
     <Paper tone="#141a2a"><Mv t={t} d={d} m={4}>
       <At x={860} y={250} s={pop(t, 0)}><T size={84} col="#fff">Who was the real hero?</T></At>
-      <At x={860} y={420} s={pop(t, at([47, "finish"], c))}><T size={70} col="#7fb0ff">The dog at the finish line</T></At>
-      <At x={860} y={540} s={pop(t, at([47, "farthest"], c))}><T size={70} col="#ffd166">The dog who ran the farthest</T></At>
-      <At x={860} y={660} s={pop(t, at([47, "mushers"], c))}><T size={70} col="#ff8a7a">The mushers nobody wrote down</T></At>
+      <At x={860} y={420} s={pop(t, at([47, "finish"], c))}><T size={62} col="#7fb0ff">The dog at the finish line</T></At>
+      <At x={860} y={540} s={pop(t, at([47, "farthest"], c))}><T size={62} col="#ffd166">The dog who ran the farthest</T></At>
+      <At x={860} y={660} s={pop(t, at([47, "mushers"], c))}><T size={62} col="#ff8a7a">The mushers nobody wrote down</T></At>
     </Mv></Paper>
   ),
 };

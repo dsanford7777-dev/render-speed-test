@@ -107,7 +107,7 @@ export const CHAPTERS: { seg: number; num: string; title: string; right?: boolea
   { seg: 24, num: "5", title: "NORTON SOUND", right: true },
   { seg: 29, num: "6", title: "THE LAST LEG", right: true },
   { seg: 35, num: "7", title: "THE NEWSPAPER DOG" },
-  { seg: 39, num: "8", title: "WHAT HAPPENED NEXT" },
+  { seg: 39, num: "8", title: "WHAT HAPPENED NEXT", len: 2.0 },
   { seg: 44, num: "9", title: "TODAY" },
 ];
 
