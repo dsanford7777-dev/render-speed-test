@@ -5,7 +5,7 @@
 // Teams follow paths on the ground (pT river trail +z, pS sound +z, pN Front Street -z); pD is the depot yard at Nenana,
 // east of the rails (+z). Non-graphic throughout: the sick children sit up in bed; nobody is shown hurt.
 import { SPECS as FS, SHOTS as SSH, St3, Cam, ShotDef as FShot, V3, smooth, L3, move, orbit, snap, kick, secs, P, add, head, fr, on, mush, leadHead, T, SLED,
-  V_TROT, V_LOPE, breath, chimney, drift, STAT, BOARD, RH, statue, kidIn, pT, pS, pN, Path, gT } from "../serum/story";
+  V_TROT, V_LOPE, breath, pS2, chimney, drift, STAT, BOARD, RH, statue, kidIn, pT, pS, pN, Path, gT } from "../serum/story";
 import { SET, Tr, Sd, Nm, Pk, Rm, trailX, soundX, DEPOT, RAIL_X, SEA_Z, SHORE_Z, RIDGE_Z, BEDS, BED_Z, STOVE, CASE, DESK, STREET_W } from "../serum/place";
 import { ShotDef, wordAt } from "./timeline";
 
@@ -42,7 +42,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   togo: R("togo", (st) => far(st, 1.2)), cross: R("cross"), nothing: R("nothing", (st) => up(st, 0.35)),
   nome: R("nome"), sea: R("sea"), ward: R("ward", (st) => far(st, 1.2)), welch: R("welch", (st) => up(far(st, 1.2), 0.2)),
   planes: R("planes"), relay: R("relay", (st) => far(st, 1.2)), cold: R("cold", (st) => up(far(st, 1.25), 0.2)), native: R("native", (st) => far(st, 1.2)),
-  togoc: R("togoc", (st) => far(st, 1.2)), age12: R("age12", (st) => far(st, 1.15)), out: R("out"), turn: R("turn"),
+  togoc: R("togoc", (st) => far(st, 1.2)), age12: R("age12", (st) => far(st, 1.15)), out: (s, f) => { const e = tt(s, f), sa = -469 + V_TROT * e, sc = 445 + V_TROT * e, zc = -462, xc = soundX(zc) + 2.2;
+    // the long version of the passing: from high off to the side, so both teams stay in frame as they draw apart
+    return { ...R("out")(s, f), teams: [T("a", pS, sa, "trot"), T("c", pS2, sc, "trot")], people: [mush("a", "seppala", "sound", pS, sa, "stern", { extra: true }), mush("c", "ivanoff", "sound", pS2, sc, "shock", { extra: true })],
+      cam: mv(s, f, { pos: Sd(xc - 41, 20, zc + 4), look: Sd(xc, -1, zc + 5), fov: 40, roll: 0.02 }, { pos: Sd(xc - 38, 18, zc + 4.5), look: Sd(xc, -1, zc + 5), fov: 40, roll: -0.02 }),
+      subjects: [["Seppala's team", leadHead("a", "sound", pS, sa), 1], ["Ivanoff's team", leadHead("c", "sound", pS2, sc), 1]] }; }, turn: R("turn"),
   gale: R("gale", (st) => up(far(st, 1.25), 0.15)), later: R("later"), blew: R("blew"),
   kaasen: R("kaasen", (st) => up(far(st, 1.2), 0.2)), balto: R("balto", (st) => far(st, 1.2)), spare: R("spare"), blizzard: R("blizzard"),
   asleep: R("asleep"), kept: R("kept"), frontst: R("frontst"), reporters: R("reporters", (st) => far(st, 1.1)), statue: R("statue", (st) => up(far(st, 1.15), 0.3)),
@@ -162,7 +166,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cross2: (s, f) => { const s0 = 240 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
     return { set: "sound", light: "storm", dof: 0.3, focus: on("sound", pS, s0 - 6, 0, 0.6), snow: 1, wind: [-9, 1], fog: [6, 60], teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "pained")],
       puffs: drift(on("sound", pS, s0 - 6, 0, 0), f, 10, 12, [-1, 0]),
-      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 4.0, -1.4, 3.2), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 3.7, -1.3, 3.1), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: 0.03 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 4.0, -1.4, 3.2), look: on("sound", pS, s0 - 5, 0, 0.0), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 3.7, -1.3, 3.1), look: on("sound", pS, s0 - 5, 0, 0.0), fov: 42, roll: 0.03 }),
       subjects: [["Seppala", head(mp), 0.3]] }; },
   // Togo found it, mile after mile...: low on Togo's face in the storm, ears flat, nose down
   togoStorm: (s, f) => { const s0 = 260 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
