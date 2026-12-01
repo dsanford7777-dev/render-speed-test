@@ -58,6 +58,9 @@ export const soundY = (x: number, z: number) => {
   y += 64 * sstep(SHORE_Z, SHORE_Z + 380, z) + 6 * Math.sin(x * 0.02 + z * 0.01) * sstep(SHORE_Z + 40, SHORE_Z + 200, z);
   return y;
 };
+/** where feet and runners stand on the sound: on the floe tops inside the floe field (they sit up to ~0.3 m over the
+ *  snow under them), on the snow elsewhere */
+export const soundStand = (x: number, z: number) => { const y = soundY(x, z); return x > FLOES.x0 && x < FLOES.x1 && z > FLOES.z0 && z < FLOES.z1 ? Math.max(y, 0.33) : y; };
 /** the crest of the far-shore ridge the trail climbs over */
 export const RIDGE_Z = SHORE_Z + 380;
 

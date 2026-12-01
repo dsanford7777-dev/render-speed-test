@@ -84,7 +84,7 @@ export const BOARDS: Record<string, React.FC<G>> = {
   m84: num("84", "miles in one day", { col: GOLD, m: 4, size: 340 }),
   m261: num("261", "miles in all: Seppala and Togo", { col: GOLD, m: 4, size: 360 }),
   // ---------------- 6 the last leg ----------------
-  legmap: map({ frame: SOUND, legs: [{ from: "Nome", to: "Shaktoolik", col: GOLD, label: "SEPPALA & TOGO: 261", cue: 0, w: 16, at: [161.4, 64.97] }, { from: "Golovin", to: "Bluff", col: INK, label: "OLSON: 25", cue: [29, "olson"], w: 14, at: [163.3, 64.22] }, { from: "Bluff", to: "Nome", col: BLUE, label: "KAASEN & BALTO: 55", cue: [29, "kaasen"], w: 16, at: [164.8, 64.97] }], towns: ["Shaktoolik", "Golovin", "Bluff", "Nome"] }),
+  legmap: map({ frame: SOUND, legs: [{ from: "Nome", to: "Shaktoolik", col: GOLD, label: "SEPPALA & TOGO: 261", cue: 0, w: 16, at: [161.9, 63.85] }, { from: "Golovin", to: "Bluff", col: INK, label: "OLSON: 25", cue: [29, "olson"], w: 14, at: [163.3, 64.22] }, { from: "Bluff", to: "Nome", col: BLUE, label: "KAASEN & BALTO: 55", cue: [29, "kaasen"], w: 16, at: [164.8, 64.97] }], towns: ["Shaktoolik", "Golovin", "Bluff", "Nome"] }),
   record: checks([{ s: "674 miles" }, { s: "5 and a half days", cue: [34, "5"] }, { s: "Nobody had ever done it faster", cue: [34, "nobody"] }], { top: "February 2, 1925", topCol: INK, size: 84 }),
   // ---------------- 7 the newspaper dog ----------------
   moviedeal: say([{ s: "BALTO", size: 200, col: BLUE }, { s: "a movie deal within weeks", size: 84, col: INK, cue: [36, "movie"] }], { m: 4 }),

@@ -14,7 +14,7 @@ import { NOINK, AFTERINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { puffTex } from "../frozen/paint";
 import { ctex } from "../bridge/paint";
-import { V3, FPS, SET, SetKey, trailY, soundY, nomeY, CASE } from "./place";
+import { V3, FPS, SET, SetKey, trailY, soundY, soundStand, nomeY, CASE } from "./place";
 import { buildTrail, buildSound, buildNome, buildPark, buildRoom, TrailSet, SoundSet, NomeSet, ParkSet, RoomSet, RoomKind } from "./ssets";
 import { HAZE, cardTex } from "./spaint";
 import { Dog, Team, COATS, Gait } from "./dog";
@@ -98,7 +98,7 @@ const OUT: Record<string, Who> = {
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 /** ground height on whichever set (world x, z) */
-export const groundAt = (set: SetKey, x: number, z: number) => set === "trail" ? trailY(x - SET.trail[0], z) : set === "sound" ? soundY(x - SET.sound[0], z) : set === "nome" ? nomeY(x - SET.nome[0], z) : 0;
+export const groundAt = (set: SetKey, x: number, z: number) => set === "trail" ? trailY(x - SET.trail[0], z) : set === "sound" ? soundStand(x - SET.sound[0], z) : set === "nome" ? nomeY(x - SET.nome[0], z) : 0;
 
 /** camera-facing cut-out cards (a newspaper in a hand) */
 class CardPool {

@@ -4,7 +4,7 @@
 // Street (toward -z, at the lens). The musher of each team stands on its runner tails (mush()).
 // Non-graphic throughout: sick children sit up in bed with their mother beside them; nobody is shown hurt.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, SET, SetKey, Tr, Sd, Nm, Pk, Rm, trailX, trailY, soundX, soundY, nomeY, ROADHOUSE, DEPOT, SEA_Z, ROCK, ROCK_TOP, BEDS, BED_Z, MAP, ROOM, DESK, STOVE, CASE, STREET_W, WALK } from "./place";
+import { V3, FPS, SET, SetKey, Tr, Sd, Nm, Pk, Rm, trailX, trailY, soundX, soundY, soundStand, nomeY, ROADHOUSE, DEPOT, SEA_Z, ROCK, ROCK_TOP, BEDS, BED_Z, MAP, ROOM, DESK, STOVE, CASE, STREET_W, WALK } from "./place";
 import type { Page } from "./spaint";
 import type { RoomKind } from "./ssets";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
@@ -95,7 +95,7 @@ const uOf = (s: ShotDef, f: number) => clamp01((f - s.a) / Math.max(1, s.b - s.a
 
 // ---------------- paths and the ground ----------------
 const OX = { trail: SET.trail[0], sound: SET.sound[0], nome: SET.nome[0] };
-const gT = (x: number, z: number) => trailY(x - OX.trail, z), gS = (x: number, z: number) => soundY(x - OX.sound, z), gN = (x: number, z: number) => nomeY(x - OX.nome, z);
+const gT = (x: number, z: number) => trailY(x - OX.trail, z), gS = (x: number, z: number) => soundStand(x - OX.sound, z), gN = (x: number, z: number) => nomeY(x - OX.nome, z);
 /** the river trail, toward +z */
 export const pT: Path = (s) => [OX.trail + trailX(s), s];
 /** across the sound, toward +z; the same line the other way (toward -z) a few metres over */
@@ -154,7 +154,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The dog who ran 261 miles...: Togo leading Seppala's team over the sea ice at dusk, the camera tracking low beside him
   togo: (s, f) => { const s0 = -330 + V_LOPE * t(f - s.a), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "dusk", dof: 0.3, focus: hd, snow: 0.15, wind: [2, 0], teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
-      cam: kick(mv(s, f, { pos: on("sound", pS, s0 + 1.2, 2.4, 0.5), look: add(hd, 0, 0.0, -0.4), fov: 46, roll: -0.05 }, { pos: on("sound", pS, s0 + 0.4, 2.2, 0.55), look: add(hd, 0, 0, -0.8), fov: 46, roll: 0.04 }), f, W(1, "261"), 0.8),
+      cam: kick(mv(s, f, { pos: on("sound", pS, s0 + 3.2, 1.0, 0.6), look: on("sound", pS, s0 - 1.5, 0, 0.5), fov: 46, roll: -0.05 }, { pos: on("sound", pS, s0 + 2.8, 0.9, 0.6), look: on("sound", pS, s0 - 1.5, 0, 0.5), fov: 46, roll: 0.04 }), f, W(1, "261"), 0.8),
       subjects: [["Togo", hd, 0.2]] }; },
   // ...got almost nothing.: low beside the rock: the statue up there, Togo sitting in the snow below it
   nothing: (s, f) => ({ set: "park", light: "city", dof: 0.3, focus: add(TOGO_SIT, 0, 0.5, 0), dogs: [statue(), togoSit()], snow: 0.35,
@@ -169,7 +169,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Children were falling sick...: the ward: two children sitting up in bed, a mother between them
   ward: (s, f) => ({ set: "room", light: "ward", room: "ward", dof: 0.5, focus: Rm(-0.9, 1.0, 2.4), key: Rm(0.2, 2.4, 1.2),
     people: [kidIn(0, "kid1", "pained", -1), P("mother", Rm(-1.35, 0, 2.5), "nervous", 1, { headTilt: 0.08 })],
-    cam: mv(s, f, { pos: Rm(-0.4, 1.4, -0.6), look: Rm(-1.75, 1.05, 2.5), fov: 50, roll: 0.05 }, { pos: Rm(-0.45, 1.4, -0.3), look: Rm(-1.75, 1.05, 2.5), fov: 50, roll: -0.03 }),
+    cam: mv(s, f, { pos: Rm(0.2, 1.5, -1.7), look: Rm(-1.8, 1.1, 2.5), fov: 50, roll: 0.05 }, { pos: Rm(0.15, 1.5, -1.4), look: Rm(-1.8, 1.1, 2.5), fov: 50, roll: -0.03 }),
     subjects: [["the child", Rm(BEDS[0], 1.2, BED_Z + 0.35), 0.3], ["the mother", head(Rm(-1.35, 0, 2.5)), 0.25]] }),
   // ...the town's only doctor had nothing but expired serum.: Dr. Welch at the medicine cabinet, a vial held up to the lamp
   welch: (s, f) => { const wp = Rm(2.2, 0, 2.1), vp = Rm(1.86, 1.36, 1.86);

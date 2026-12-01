@@ -151,7 +151,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Seppala set out east to meet the serum.: from behind the sled, the team going away over the ice at dawn
   sepGo: (s, f) => { const s0 = -560 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
     return { set: "sound", light: "dusk", dof: 0, focus: add(mp, 0, 1, 8), snow: 0.05, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern")],
-      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 3.4, 0.8, 1.9), look: on("sound", pS, s0 + 6, 0, 0.8), fov: 42, roll: 0.03 }, { pos: on("sound", pS, s0 - SLED.a - 4.4, 0.6, 2.1), look: on("sound", pS, s0 + 6, 0, 0.8), fov: 42, roll: -0.02 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 - 5, 9, 1.6), look: on("sound", pS, s0 - 6, 0, 0.8), fov: 42, roll: 0.03 }, { pos: on("sound", pS, s0 - 7, 8.5, 1.7), look: on("sound", pS, s0 - 6.5, 0, 0.8), fov: 42, roll: -0.02 }),
       subjects: [["Seppala", head(mp), 0.3]] }; },
   // The sea ice was moving. A storm was coming in...: high over the sound at nightfall, cracks opening, the team small
   stormWide: (s, f) => { const u = uo(s, f), s0 = 60 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
@@ -162,7 +162,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cross2: (s, f) => { const s0 = 240 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
     return { set: "sound", light: "storm", dof: 0.3, focus: on("sound", pS, s0 - 6, 0, 0.6), snow: 1, wind: [-9, 1], fog: [6, 60], teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "pained")],
       puffs: drift(on("sound", pS, s0 - 6, 0, 0), f, 10, 12, [-1, 0]),
-      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 3.0, -1.4, 2.5), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 2.7, -1.3, 2.4), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: 0.03 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 4.0, -1.4, 3.2), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 3.7, -1.3, 3.1), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: 0.03 }),
       subjects: [["Seppala", head(mp), 0.3]] }; },
   // Togo found it, mile after mile...: low on Togo's face in the storm, ears flat, nose down
   togoStorm: (s, f) => { const s0 = 260 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
@@ -188,7 +188,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He dug for it with his bare hands, and found it.: Kaasen down on his knees in the snow beside the sled
   dig: (s, f) => { const s0 = 760, kp = on("trail", pT, s0 - SLED.b + 0.4, 1.3, 0), dig = on("trail", pT, s0 - SLED.b + 0.6, 0.8, 0.1), u = uo(s, f);
     return { set: "trail", light: "storm", dof: 0.6, focus: head(kp, 1.0), snow: 1, wind: [8, -3], fog: [6, 50], teams: [T("b", pT, s0, "stand", { tip: 1 })],
-      people: [P("kaasen", kp, u > 0.6 ? "relief" : "pained", -1, { low: true, headTilt: 0.2, hw: [add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9), -0.1), add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9 + 2), 0.15)] })],
+      people: [P("kaasen", add(kp, 0, 0.35, 0), u > 0.6 ? "relief" : "pained", -1, { mode: "sit", headTilt: 0.2, hw: [add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9), -0.1), add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9 + 2), 0.15)] })],
       cam: mv(s, f, { pos: add(kp, 2.8, 1.6, -2.6), look: add(kp, -0.1, 1.15, 0), fov: 38, roll: 0.04 }, { pos: add(kp, 2.6, 1.55, -2.4), look: add(kp, -0.1, 1.15, 0), fov: 38, roll: -0.03 }),
       subjects: [["Kaasen", head(kp, 1.0), 0.25]] }; },
   // The serum was frozen solid... but not one vial was broken.: Welch holding a vial up to the lamp
@@ -251,7 +251,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Togo", add(tp, 0, 0.55, -0.3), 0.3]] }; },
 };
 // the thumbnail: Togo's grizzled face low in the storm (the headline is added by the script)
-SPECS.thumb = (s, f) => { const st = SPECS.togoStorm({ ...s, a: 0, b: 60 }, 30); return { ...st, cam: { ...st.cam, fov: 34 } }; };
+SPECS.thumb = (s, f) => { void f; const st = SPECS.togoStorm({ ...s, a: 0, b: 60 }, 30), c0 = st.cam, c = { ...c0, pos: L3(c0.look, c0.pos, 1.25) }, hd = st.focus!;
+  // aim past the dog so his face sits right of centre, under a clear left half for the headline
+  const side: V3 = [c.pos[2] - hd[2], 0, -(c.pos[0] - hd[0])], n = Math.hypot(side[0], side[2]);
+  return { ...st, snow: 0.6, cam: { ...c, fov: 40, roll: 0.02, pos: add(c.pos, 0, 0.05, 0), look: add(hd, -(side[0] / n) * 0.42, 0.05, -(side[2] / n) * 0.42) } }; };
 void Sd; void soundX; void trailX; void SEA_Z; void Pk;
 
 /** every shot is hand-held: a slow sway on top of its move */
