@@ -397,6 +397,15 @@ const spearAt = (p: Pen, a: P2, b: P2, u: number) => {
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 /** parts of a hat that sit behind the head (bonnet) */
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
+  if (o.hat === "furhood") {
+    // a parka hood: a ring of fur ruff all round the face (drawn behind the head, so only the rim shows), spiky at its edge
+    const R0 = { ...H, a: H.a * 1.36, b: H.b * 1.27, asym: 0, egg: 0.02, noise: 0.12, seed: H.seed + 5 }, cyR = hc - 0.04 * H.b, cxR = cx - (side ? 10 : 0) * (H.a / 50);
+    const fur = blobPts(cxR, cyR, R0, 96).map(([x, y], i) => { const k = i % 2 ? 1.0 : 1.075; return [cxR + (x - cxR) * k, cyR + (y - cyR) * k] as P2; });
+    const ruff = o.band ?? "#d9cbb0";
+    p.shadedFill(fur, ruff, mul(ruff, SH_CLOTH), light, H.a * 1.36);
+    p.inkRing(fur, ow * 0.8, thick);
+    return;
+  }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -578,6 +587,18 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.shadedFill(body, gold, mul(gold, SH_FELT), light, wb, 0.4);
     p.poly(body, null, ow);
     for (const k of [-0.5, 0, 0.5]) { const [sx, sy] = R([[hx + k * wb, yb - 0.18 * ht]])[0]; p.ell(sx, sy, 4.5 * u, 4.5 * u, k ? "#2a6ac0" : "#c0353a", 1.4 * u); }
+  } else if (o.hat === "furhood") {
+    // the hood's crown over the hair (colour = o.cap), its fur edge across the brow (colour = o.band)
+    const cut = crown + 0.3 * HH, keep = (_x: number, y: number) => y < cut;
+    const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
+    const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([x, y]) => keep(x, y)).map(([x, y]) => [cx + (x - cx) * 1.05, hc + (y - hc) * 1.05] as P2);
+    if (arc.length < 3) return;
+    const col = o.cap ?? "#6a4a32", ruff = o.band ?? "#d9cbb0";
+    p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
+    p.poly(arc, null, ow);
+    const x0 = arc[arc.length - 1][0], x1 = arc[0][0], tufts: P2[] = [];
+    for (let i = 0; i <= 14; i++) { const t = i / 14, x = Math.min(x0, x1) + Math.abs(x1 - x0) * t, y = cut + 2 * u * Math.sin(t * Math.PI) - (i % 2 ? 7 * u : 0); tufts.push([x, y]); }
+    p.stroke(R(tufts), 9 * u, ruff); p.stroke(R(tufts), 1.4 * u);
   } else if (o.hat === "beret") {
     // a soft flat cap worn tilted (nobles, scholars): a wide disc lying on the crown (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, col = o.cap ?? "#2a2430";
