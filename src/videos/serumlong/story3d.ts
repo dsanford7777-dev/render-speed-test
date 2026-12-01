@@ -58,8 +58,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the team", on("sound", pS, s0 - 6, 0, 0.5), 1], ["Seppala", head(mp), 0.3]] }; },
   // About 1,400 people...: down at street level, people going about Front Street on a grey day
   street: (s, f) => ({ set: "nome", light: "day", dof: 0.2, focus: Nm(0, 1.5, 0), shadowR: 60, snow: 0.1,
-    people: [P("nome1", Nm(1.6, 0, 8 - 1.1 * tt(s, f)), "neutral", 0, { side: { phase: fr(secs(f) * 0.9), mirror: false } }), P("nome3", Nm(-1.8, 0, -6 + 1.0 * tt(s, f)), "smile", 0, { side: { phase: fr(secs(f) * 0.9 + 0.5), mirror: true } }),
-      P("nome2", Nm(-STREET_W - 0.8, 0.38, 2), "neutral", 1, { extra: true }), P("nome4", Nm(STREET_W + 0.7, 0.38, -4), "smile_closed", -1, { extra: true })],
+    people: [P("nome1", Nm(1.4, 0, 0 - 1.1 * tt(s, f)), "neutral", 0, { side: { phase: fr(secs(f) * 0.9), mirror: false } }), P("nome3", Nm(-1.6, 0, -8 + 1.0 * tt(s, f)), "smile", 0, { side: { phase: fr(secs(f) * 0.9 + 0.5), mirror: true } }),
+      P("nome2", Nm(-STREET_W - 0.8, 0.38, -4), "neutral", 1, { extra: true }), P("nome4", Nm(STREET_W + 0.7, 0.38, -7), "smile_closed", -1, { extra: true })],
     puffs: [-30, 10].flatMap((z, i) => chimney(Nm(i % 2 ? 14 : -14, 7.5, z), f + i * 40, 4)),
     cam: mv(s, f, { pos: Nm(0.5, 1.7, -14), look: Nm(-0.3, 1.6, 10), fov: 40, roll: 0.03 }, { pos: Nm(0.3, 1.75, -11), look: Nm(-0.3, 1.6, 10), fov: 40, roll: -0.02 }),
     subjects: [["Front Street", Nm(0, 1.6, 0), 3]] }),
@@ -118,7 +118,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   roadhouse: (s, f) => { const s0 = 296, mp = add(RH, -4.6, 0, -3.4);
     return { set: "trail", light: "night", dof: 0.2, focus: add(RH, 0, 1.5, 0), snow: 0.15, teams: [T("c", pT, s0, "lie")],
       people: [P("musher", mp, "neutral", -1, { extra: true })], puffs: [...chimney(add(RH, 0, 3.6, 0), f, 6), ...breath(add(mp, -0.05, 1.5, 0.1), f)],
-      cam: mv(s, f, { pos: on("trail", pT, s0 - 16, -6, 3.0), look: add(RH, -6, 1.4, -2), fov: 40, roll: 0.03 }, { pos: on("trail", pT, s0 - 14, -5.5, 2.8), look: add(RH, -6, 1.4, -2), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(RH, -13, 2.4, -13), look: add(RH, -1.5, 1.6, -1), fov: 40, roll: 0.03 }, { pos: add(RH, -12, 2.3, -12), look: add(RH, -1.5, 1.6, -1), fov: 40, roll: -0.02 }),
       subjects: [["the roadhouse", add(RH, 0, 1.6, -3.2), 1.2]] }; },
   // A 21-year-old named Edgar Kallands took the serum next.: Kallands on the runners, close, setting off
   kallands: (s, f) => { const s0 = 312 + V_TROT * tt(s, f), mp = on("trail", pT, s0 - SLED.c - 0.05, 0, 0.06);
@@ -129,7 +129,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Team after team, it moved west along the frozen Yukon River.: high over the river at dawn, one team small on it
   yukon: (s, f) => { const s0 = 120 + V_LOPE * tt(s, f), hd = leadHead("c", "trail", pT, s0);
     return { set: "trail", light: "dawn", dof: 0, focus: hd, shadowR: 200, teams: [T("c", pT, s0)], people: [mush("c", "rohn", "trail", pT, s0, "stern", { extra: true })],
-      cam: mv(s, f, { pos: on("trail", pT, s0 - 40, -38, 30), look: on("trail", pT, s0 + 10, 0, 0), fov: 38, roll: 0.03 }, { pos: on("trail", pT, s0 - 34, -34, 27), look: on("trail", pT, s0 + 10, 0, 0), fov: 38, roll: -0.02 }),
+      cam: mv(s, f, { pos: on("trail", pT, s0 - 24, -20, 15), look: on("trail", pT, s0 + 4, 0, 0), fov: 38, roll: 0.03 }, { pos: on("trail", pT, s0 - 21, -18, 13), look: on("trail", pT, s0 + 4, 0, 0), fov: 38, roll: -0.02 }),
       subjects: [["the team", hd, 1]] }; },
   // At the roadhouses, the mushers warmed the package by the stove...: inside, a musher holding the bundle to the stove
   warm: (s, f) => { const [sx, , sz] = STOVE, mp = Rm(sx + 1.2, 0, sz - 0.5), pk = Rm(sx + 0.62, 0.95, sz - 0.45);
@@ -150,7 +150,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Togo", hd, 0.2]] }; },
   // Seppala set out east to meet the serum.: from behind the sled, the team going away over the ice at dawn
   sepGo: (s, f) => { const s0 = -560 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
-    return { set: "sound", light: "dawn", dof: 0, focus: add(mp, 0, 1, 8), snow: 0.05, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern")],
+    return { set: "sound", light: "dusk", dof: 0, focus: add(mp, 0, 1, 8), snow: 0.05, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern")],
       cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 3.4, 0.8, 1.9), look: on("sound", pS, s0 + 6, 0, 0.8), fov: 42, roll: 0.03 }, { pos: on("sound", pS, s0 - SLED.a - 4.4, 0.6, 2.1), look: on("sound", pS, s0 + 6, 0, 0.8), fov: 42, roll: -0.02 }),
       subjects: [["Seppala", head(mp), 0.3]] }; },
   // The sea ice was moving. A storm was coming in...: high over the sound at nightfall, cracks opening, the team small
@@ -162,7 +162,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cross2: (s, f) => { const s0 = 240 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
     return { set: "sound", light: "storm", dof: 0.3, focus: on("sound", pS, s0 - 6, 0, 0.6), snow: 1, wind: [-9, 1], fog: [6, 60], teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "pained")],
       puffs: drift(on("sound", pS, s0 - 6, 0, 0), f, 10, 12, [-1, 0]),
-      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 1.4, -0.7, 2.0), look: on("sound", pS, s0 - 3, 0, 0.6), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 1.2, -0.6, 2.0), look: on("sound", pS, s0 - 3, 0, 0.6), fov: 42, roll: 0.03 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 3.0, -1.4, 2.5), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: -0.04 }, { pos: on("sound", pS, s0 - SLED.a - 2.7, -1.3, 2.4), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 42, roll: 0.03 }),
       subjects: [["Seppala", head(mp), 0.3]] }; },
   // Togo found it, mile after mile...: low on Togo's face in the storm, ears flat, nose down
   togoStorm: (s, f) => { const s0 = 260 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
@@ -172,12 +172,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // They made it to the far shore.: from the bank, the team coming up off the ice toward the shelter cabin
   shore: (s, f) => { const s0 = SHORE_Z - 30 + V_TROT * tt(s, f), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "night", dof: 0.2, focus: hd, snow: 0.4, wind: [-5, 0], teams: [T("a", pS, s0, "trot")], people: [mush("a", "seppala", "sound", pS, s0, "relief", { extra: true })],
-      cam: mv(s, f, { pos: on("sound", pS, SHORE_Z + 18, -5, 2.2), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 40, roll: 0.03 }, { pos: on("sound", pS, SHORE_Z + 16, -4.6, 2.0), look: on("sound", pS, s0 - 5, 0, 0.6), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 + 8, -3.5, 1.5), look: on("sound", pS, s0 - 4, 0, 0.6), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 7, -3.2, 1.4), look: on("sound", pS, s0 - 4, 0, 0.6), fov: 40, roll: -0.02 }),
       subjects: [["the team", hd, 0.5]] }; },
   // The next day, Togo led them up over a mountain...: low on the slope, the team climbing against a clear sky
   ridge: (s, f) => { const s0 = RIDGE_Z - 120 + V_TROT * tt(s, f), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "day", dof: 0, focus: hd, shadowR: 80, teams: [T("a", pS, s0, "trot")], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
-      cam: mv(s, f, { pos: on("sound", pS, s0 + 14, 6, 0.8), look: on("sound", pS, s0 - 5, 0, 1.2), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 13, 5.4, 0.9), look: on("sound", pS, s0 - 5, 0, 1.2), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 + 8, 4, 0.7), look: on("sound", pS, s0 - 5, 0, 1.0), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 7.5, 3.6, 0.8), look: on("sound", pS, s0 - 5, 0, 1.0), fov: 40, roll: -0.02 }),
       subjects: [["the team", on("sound", pS, s0 - 5, 0, 0.5), 1]] }; },
   // The wind flipped his sled...: the sled going over in the blizzard, Kaasen thrown off beside it
   flip: (s, f) => { const u = uo(s, f), s0 = 760, tip = smooth(Math.min(1, u * 2.2)), kp = on("trail", pT, s0 - SLED.b - 0.2, 1.0 + 0.4 * tip, 0.06);
@@ -189,7 +189,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   dig: (s, f) => { const s0 = 760, kp = on("trail", pT, s0 - SLED.b + 0.4, 1.3, 0), dig = on("trail", pT, s0 - SLED.b + 0.6, 0.8, 0.1), u = uo(s, f);
     return { set: "trail", light: "storm", dof: 0.6, focus: head(kp, 1.0), snow: 1, wind: [8, -3], fog: [6, 50], teams: [T("b", pT, s0, "stand", { tip: 1 })],
       people: [P("kaasen", kp, u > 0.6 ? "relief" : "pained", -1, { low: true, headTilt: 0.2, hw: [add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9), -0.1), add(dig, 0.1, 0.05 + 0.05 * Math.sin(f * 0.9 + 2), 0.15)] })],
-      cam: mv(s, f, { pos: add(kp, 2.2, 1.3, -1.6), look: add(kp, -0.1, 0.8, 0), fov: 38, roll: 0.04 }, { pos: add(kp, 2.0, 1.25, -1.4), look: add(kp, -0.1, 0.8, 0), fov: 38, roll: -0.03 }),
+      cam: mv(s, f, { pos: add(kp, 2.8, 1.6, -2.6), look: add(kp, -0.1, 1.15, 0), fov: 38, roll: 0.04 }, { pos: add(kp, 2.6, 1.55, -2.4), look: add(kp, -0.1, 1.15, 0), fov: 38, roll: -0.03 }),
       subjects: [["Kaasen", head(kp, 1.0), 0.25]] }; },
   // The serum was frozen solid... but not one vial was broken.: Welch holding a vial up to the lamp
   vials: (s, f) => { const wp = Rm(2.2, 0, 2.1), vp = Rm(1.86, 1.46, 1.86);
