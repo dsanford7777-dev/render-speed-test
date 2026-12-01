@@ -39,14 +39,14 @@ const CAR_DOOR: V3 = Tr(RAIL_X - 1.42, DEPOT[1] + 1.4, DEPOT[2] - 15.4);
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
   hook: R("hook", (st) => far(st, 1.2)), park: R("park"), last: R("last", (st) => far(st, 1.2)), arrive: R("arrive", (st) => far(st, 1.25)),
-  togo: R("togo", (st) => far(st, 1.2)), cross: R("cross"), nothing: R("nothing", (st) => up(st, -0.15)),
+  togo: R("togo", (st) => far(st, 1.2)), cross: R("cross"), nothing: R("nothing", (st) => up(st, 0.35)),
   nome: R("nome"), sea: R("sea"), ward: R("ward", (st) => far(st, 1.2)), welch: R("welch", (st) => up(far(st, 1.2), 0.2)),
   planes: R("planes"), relay: R("relay", (st) => far(st, 1.2)), cold: R("cold", (st) => up(far(st, 1.25), 0.2)), native: R("native", (st) => far(st, 1.2)),
   togoc: R("togoc", (st) => far(st, 1.2)), age12: R("age12", (st) => far(st, 1.15)), out: R("out"), turn: R("turn"),
   gale: R("gale", (st) => up(far(st, 1.25), 0.15)), later: R("later"), blew: R("blew"),
   kaasen: R("kaasen", (st) => up(far(st, 1.2), 0.2)), balto: R("balto", (st) => far(st, 1.2)), spare: R("spare"), blizzard: R("blizzard"),
-  asleep: R("asleep"), kept: R("kept"), frontst: R("frontst"), reporters: R("reporters", (st) => far(st, 1.1)), statue: R("statue", (st) => far(st, 1.15)),
-  newsdog: R("newsdog", (st) => up(far(st, 1.2), 0.2)), twist: R("twist", (st) => far(st, 1.2)), crate: R("crate"), home: R("home", (st) => far(st, 1.1)),
+  asleep: R("asleep"), kept: R("kept"), frontst: R("frontst"), reporters: R("reporters", (st) => far(st, 1.1)), statue: R("statue", (st) => up(far(st, 1.15), 0.3)),
+  newsdog: R("newsdog", (st) => up(far(st, 1.2), 0.2)), twist: R("twist", (st) => far({ ...st, people: [] }, 1.2)), crate: R("crate"), home: R("home", (st) => far(st, 1.1)),
   // the same shot again, from the other side of the street
   arrive2: R("arrive", (st) => flipRoll({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, -2.6, 0.8, -1.5) } })),
 
@@ -55,7 +55,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   subL: (s, f) => { const s0 = -420 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0), mp = on("sound", pS, s0 - SLED.a, 0, 0);
     return { set: "sound", light: "dusk", dof: 0, focus: add(hd, 0, 0, -6), shadowR: 60, snow: 0.1, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
       cam: mv(s, f, { pos: on("sound", pS, s0 - 4, 9, 2.6), look: on("sound", pS, s0 - 7, -5, 0.8), fov: 42, roll: 0.03 }, { pos: on("sound", pS, s0 - 5, 8.5, 2.4), look: on("sound", pS, s0 - 7, -5, 0.8), fov: 42, roll: -0.02 }),
-      subjects: [["the team", on("sound", pS, s0 - 6, 0, 0.5), 1], ["Seppala", head(mp), 0.3]] }; },
+      subjects: [["the team", on("sound", pS, s0 - 6, 0, 0.5), 1]] }; void mp; },
   // About 1,400 people...: down at street level, people going about Front Street on a grey day
   street: (s, f) => ({ set: "nome", light: "day", dof: 0.2, focus: Nm(0, 1.5, 0), shadowR: 60, snow: 0.1,
     people: [P("nome1", Nm(1.4, 0, 0 - 1.1 * tt(s, f)), "neutral", 0, { side: { phase: fr(secs(f) * 0.9), mirror: false } }), P("nome3", Nm(-1.6, 0, -8 + 1.0 * tt(s, f)), "smile", 0, { side: { phase: fr(secs(f) * 0.9 + 0.5), mirror: true } }),
@@ -108,7 +108,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("shannon", sp, "stern", 1, { headTilt: 0.15, hw: [add(sl, 0, 0.55, -0.2), add(sl, 0, 0.55, 0.25)] })],
       puffs: breath(add(sp, 0.1, 1.45, 0.1), f),
       cam: mv(s, f, { pos: onD(s0 - SLED.c - 2.6, -3.2, 1.6), look: add(sl, 0, 0.6, 1.2), fov: 40, roll: 0.03 }, { pos: onD(s0 - SLED.c - 2.3, -2.9, 1.6), look: add(sl, 0, 0.6, 1.2), fov: 40, roll: -0.02 }),
-      subjects: [["Shannon", head(sp), 0.3], ["the team", headD(s0), 0.3]] }; },
+      subjects: [["Shannon", head(sp), 0.3]] }; },
   // ...and set off into fifty below.: the team pulling out of the yard into the dark, the depot lamps behind
   shannonGo: (s, f) => { const s0 = 14 + V_TROT * Math.max(0, tt(s, f) - 0.3), hd = headD(s0);
     return { set: "trail", light: "night", dof: 0, focus: add(hd, 0, 0, -6), snow: 0.25, train: 0, teams: [T("c", pD, s0, "trot")], people: [mushD("shannon", s0, "stern", { extra: true })],
@@ -140,19 +140,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In Nome, everyone agreed...: Seppala with his team staked out on Front Street, townspeople round him
   sepNome: (s, f) => { const s0 = 20, mp = on("nome", pN, s0 - SLED.a - 0.6, 1.1, 0);
     return { set: "nome", light: "day", dof: 0.4, focus: head(mp), snow: 0.05, teams: [T("a", pN, s0, "stand")],
-      people: [P("seppala", mp, "stern", 1), P("nome1", Nm(-2.8, 0, -SLED.a - 18), "smile", -1, { extra: true }), P("nome3", Nm(-3.6, 0, -SLED.a - 16), "grin", -1, { extra: true })],
+      people: [P("seppala", mp, "stern", 1), P("nome1", Nm(-2.8, 0, 6), "smile", -1, { extra: true }), P("nome3", Nm(-3.6, 0, 8), "grin", -1, { extra: true })],
       cam: mv(s, f, { pos: add(mp, 2.6, 1.5, -4.2), look: add(mp, -0.6, 1.2, 1.4), fov: 40, roll: 0.03 }, { pos: add(mp, 2.4, 1.5, -3.8), look: add(mp, -0.6, 1.2, 1.4), fov: 40, roll: -0.02 }),
       subjects: [["Seppala", head(mp), 0.25]] }; },
   // He was still the best leader Seppala had.: beside Togo at the head of the team, the line stretching back
   togoLead: (s, f) => { const s0 = -200 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "dusk", dof: 0.3, focus: hd, snow: 0.1, teams: [T("a", pS, s0)],
-      cam: mv(s, f, { pos: on("sound", pS, s0 + 0.5, 2.6, 0.7), look: on("sound", pS, s0 - 4, 0, 0.45), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 0.2, 2.4, 0.7), look: on("sound", pS, s0 - 4, 0, 0.45), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: on("sound", pS, s0 + 3.5, 2.4, 0.7), look: on("sound", pS, s0 - 4, 0, 0.45), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 3.2, 2.2, 0.7), look: on("sound", pS, s0 - 4, 0, 0.45), fov: 40, roll: -0.02 }),
       subjects: [["Togo", hd, 0.2]] }; },
   // Seppala set out east to meet the serum.: from behind the sled, the team going away over the ice at dawn
   sepGo: (s, f) => { const s0 = -560 + V_LOPE * tt(s, f), mp = on("sound", pS, s0 - SLED.a - 0.05, 0, 0.06);
-    return { set: "sound", light: "dusk", dof: 0, focus: add(mp, 0, 1, 8), snow: 0.05, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern")],
+    return { set: "sound", light: "dusk", dof: 0, focus: add(mp, 0, 1, 8), snow: 0.05, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
       cam: mv(s, f, { pos: on("sound", pS, s0 - 5, 9, 1.6), look: on("sound", pS, s0 - 6, 0, 0.8), fov: 42, roll: 0.03 }, { pos: on("sound", pS, s0 - 7, 8.5, 1.7), look: on("sound", pS, s0 - 6.5, 0, 0.8), fov: 42, roll: -0.02 }),
-      subjects: [["Seppala", head(mp), 0.3]] }; },
+      subjects: [["the team", on("sound", pS, s0 - 6, 0, 0.5), 1]] }; void mp; },
   // The sea ice was moving. A storm was coming in...: high over the sound at nightfall, cracks opening, the team small
   stormWide: (s, f) => { const u = uo(s, f), s0 = 60 + V_LOPE * tt(s, f), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "storm", dof: 0, focus: hd, shadowR: 200, snow: 0.6, wind: [-6, 1], breakup: 0.02 + 0.04 * u, teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
@@ -178,7 +178,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ridge: (s, f) => { const s0 = RIDGE_Z - 120 + V_TROT * tt(s, f), hd = leadHead("a", "sound", pS, s0);
     return { set: "sound", light: "day", dof: 0, focus: hd, shadowR: 80, teams: [T("a", pS, s0, "trot")], people: [mush("a", "seppala", "sound", pS, s0, "stern", { extra: true })],
       cam: mv(s, f, { pos: on("sound", pS, s0 + 8, 4, 0.7), look: on("sound", pS, s0 - 5, 0, 1.0), fov: 40, roll: 0.03 }, { pos: on("sound", pS, s0 + 7.5, 3.6, 0.8), look: on("sound", pS, s0 - 5, 0, 1.0), fov: 40, roll: -0.02 }),
-      subjects: [["the team", on("sound", pS, s0 - 5, 0, 0.5), 1]] }; },
+      subjects: [["the team", hd, 0.5]] }; },
   // The wind flipped his sled...: the sled going over in the blizzard, Kaasen thrown off beside it
   flip: (s, f) => { const u = uo(s, f), s0 = 760, tip = smooth(Math.min(1, u * 2.2)), kp = on("trail", pT, s0 - SLED.b - 0.2, 1.0 + 0.4 * tip, 0.06);
     return { set: "trail", light: "storm", dof: 0.4, focus: on("trail", pT, s0 - SLED.b + 1, 0, 0.5), snow: 1, wind: [8, -3], fog: [6, 60], teams: [T("b", pT, s0, "stand", { tip })],
@@ -218,12 +218,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: on("trail", pT, s0 + 9, -1.8, 1.1), look: on("trail", pT, s0 - 4, 0, 0.8), fov: 40, roll: 0.03 }, { pos: on("trail", pT, s0 + 7.5, -1.6, 1.0), look: on("trail", pT, s0 - 4, 0, 0.8), fov: 40, roll: -0.02 }),
       subjects: [["the team", hd, 0.3]] }; },
   // ...chained in a cheap sideshow in Los Angeles.: the pen: the dogs lying in the straw, the barker by the card
-  show: (s, f) => { const dz = [1.0, 1.6, 2.2], bp = Rm(2.6, 0, -1.0);
+  show: (s, f) => { const dz = [1.0, 1.6, 2.2], bp = Rm(2.1, 0, 0.1);
     return { set: "room", light: "show", room: "show", page: "show", dof: 0.4, focus: Rm(0, 0.4, 1.4), key: Rm(0.2, 2.4, 1.2),
       dogs: [{ coat: "balto", p: Rm(-0.4, 0, 1.2), a: Math.PI + 0.2, gait: "lie", phase: 0, head: -0.2, pant: false, harness: false },
         ...["grey", "black", "sable", "white"].map((c, i) => ({ coat: c, p: Rm(-1.6 + i * 0.9, 0, dz[i % 3] + 0.3), a: Math.PI + (i % 2 ? -0.5 : 0.4), gait: "lie", phase: i * 0.2, head: -0.2, pant: false, harness: false }))],
       people: [P("barker", bp, "grin", -1, { wave: fr(secs(f) * 0.6) })],
-      cam: mv(s, f, { pos: Rm(-0.6, 1.25, -3.2), look: Rm(0.4, 0.75, 1.6), fov: 40, roll: 0.03 }, { pos: Rm(-0.5, 1.2, -2.8), look: Rm(0.4, 0.75, 1.6), fov: 40, roll: -0.02 }),
+      cam: mv(s, f, { pos: Rm(0.4, 1.3, -3.4), look: Rm(0.6, 0.8, 1.4), fov: 40, roll: 0.03 }, { pos: Rm(0.4, 1.25, -3.0), look: Rm(0.6, 0.8, 1.4), fov: 40, roll: -0.02 }),
       subjects: [["Balto", Rm(-0.4, 0.45, 0.9), 0.25], ["the barker", head(bp), 0.25]] }; },
   // A businessman from Cleveland was so upset...: Kimble at the rail, looking at the dogs
   kimble: (s, f) => { const kp = Rm(-1.0, 0, -0.75), st = SPECS.show(s, f);
@@ -234,13 +234,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   clevMus: (s, f) => { const tp = Rm(CASE[0], 0.71, CASE[2]);
     return { set: "room", light: "museum", room: "museum", page: "balto", dof: 0.3, focus: add(tp, 0, 0.5, 0), key: Rm(CASE[0], 2.4, CASE[2] - 0.4),
       dogs: [{ coat: "balto", p: tp, a: Math.PI * 1.15, gait: "stand", phase: 0, head: 0.2, pant: false, harness: false }],
-      people: [P("visitor", Rm(1.9, 0, 0.3), "smile", -1, { extra: true })],
       cam: orbit(s as never, f, add(tp, 0, 0.45, 0), [10, 28], [3.4, 3.0], [0.3, 0.4], 40),
       subjects: [["Balto", add(tp, 0, 0.55, -0.3), 0.3]] }; },
   // In 2001, he finally got his own statue in New York...: a bronze Togo on his rock in a small park, low
   seward: (s, f) => { const dog = { ...statue(), coat: "bronze", a: 0.4, head: 0.25, s: 0.86 };
     return { set: "park", light: "city", dof: 0.3, focus: add(STAT, 0, 0.5, 0), snow: 0.15, dogs: [dog],
-      people: [P("nykid", Pk(1.6, 0, 9.2), "grin", -1, { extra: true })],
       cam: kick(mv(s, f, { pos: Pk(1.8, 1.2, 11.5), look: add(STAT, 0, 0.4, 0), fov: 34, roll: 0.03 }, { pos: Pk(1.6, 1.25, 10.8), look: add(STAT, 0, 0.45, 0), fov: 34, roll: -0.02 }), f, W(44, "statue"), 0.6),
       subjects: [["the statue", add(STAT, 0, 0.55, 0.4), 0.5]] }; },
   // the end ask (card on the right): Togo in his glass case, kept left
