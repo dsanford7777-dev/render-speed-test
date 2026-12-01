@@ -158,7 +158,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Togo", hd, 0.4]] }; },
   // ...got almost nothing.: low beside the rock: the statue up there, Togo sitting in the snow below it
   nothing: (s, f) => ({ set: "park", light: "city", dof: 0.3, focus: add(TOGO_SIT, 0, 0.5, 0), dogs: [statue(), togoSit()], snow: 0.35,
-    cam: kick(mv(s, f, { pos: Pk(-1.5, 0.7, -1.6), look: Pk(-2.0, 1.45, 5.0), fov: 54, roll: 0.05 }, { pos: Pk(-1.6, 0.68, -1.2), look: Pk(-2.0, 1.45, 5.0), fov: 54, roll: -0.03 }), f, W(1, "nothing"), 0.6),
+    cam: kick(mv(s, f, { pos: Pk(-1.5, 0.75, -3.0), look: Pk(-1.4, 1.5, 5.0), fov: 54, roll: 0.05 }, { pos: Pk(-1.6, 0.75, -2.6), look: Pk(-1.4, 1.5, 5.0), fov: 54, roll: -0.03 }), f, W(1, "nothing"), 0.6),
     subjects: [["Togo", add(TOGO_SIT, -0.2, 0.55, -0.25), 0.25], ["the statue", STAT_HEAD, 0.6]] }),
   // You see, in January 1925... Nome, Alaska: high over Front Street on a low winter day, the frozen sea at its end
   nome: (s, f) => ({ set: "nome", light: "day", dof: 0, focus: Nm(0, 3, 40), shadowR: 160,
@@ -233,9 +233,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Sd(xc - 7, 15, zc - 12), look: Sd(xc, 0, zc - 3), fov: 50, roll: 0.05 }, { pos: Sd(xc - 6, 13, zc - 10.5), look: Sd(xc, 0, zc + 2), fov: 50, roll: -0.03 }), f, W(6, "170"), 0.6),
       subjects: [["Seppala's team", ha, 0.4], ["Ivanoff's team", hc, 0.4]] }; },
   // ...then turned around in the dark...: from above, Seppala's team swinging round in a tight half circle
-  turn: (s, f) => { const u = uOf(s, f), s0 = U1 - 4 + (Math.PI * UR + 14) * u, c = Sd(soundX(U1) - UR, 0, U1);
+  turn: (s, f) => { const u = uOf(s, f), s0 = U1 - 4 + (Math.PI * UR + 6) * u, c = Sd(soundX(U1) - UR, 0, U1);
     return { set: "sound", light: "night", dof: 0, focus: c, teams: [T("a", pU, s0)], people: [mush("a", "seppala", "sound", pU, s0, "stern", { extra: true })], snow: 0.2,
-      cam: mv(s, f, { pos: add(c, 10, 22, -16), look: add(c, 2, 0, 0), fov: 58, roll: 0.06 }, { pos: add(c, 8, 20, -14), look: add(c, 0, 0, 2), fov: 58, roll: -0.04 }),
+      cam: mv(s, f, { pos: add(c, 10, 22, -16), look: add(c, 2, 0, 0), fov: 58, roll: 0.06 }, { pos: add(c, 8, 20, -14), look: add(c, -2, 0, -2), fov: 58, roll: -0.04 }),
       subjects: [["the team", on("sound", pU, s0, 0, 0.5), 3]] }; },
   // ...and crossed the sea ice of Norton Sound...: the gale: snow streaming flat across the ice, the team leaning into it
   cross: (s, f) => { const s0 = 160 + V_LOPE * t(f - s.a), hd = leadHead("a", "sound", pS, s0), mp = on("sound", pS, s0 - SLED.a, 0, 0);
