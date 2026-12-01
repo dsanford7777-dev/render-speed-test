@@ -42,6 +42,7 @@ import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
 import { Mobile, MOBILE_FRAMES } from "./videos/mobile/Mobile";
 import { MobileLong, MobileThumb, MOBILELONG_FRAMES } from "./videos/mobilelong/MobileLong";
+import { Serum, SERUM_FRAMES } from "./videos/serum/Serum";
 import { Bucket, BUCKET_FRAMES } from "./videos/bucket/Bucket";
 import { BucketLong, BucketThumb, BUCKETLONG_FRAMES } from "./videos/bucketlong/BucketLong";
 import { HayesLong, HayesThumb, HAYESLONG_FRAMES } from "./videos/hayeslong/HayesLong";
@@ -107,6 +108,7 @@ const DutchmanThumbPadded = padded(DutchmanThumb);
 const MobilePadded = padded(Mobile);
 const MobileLongPadded = padded(MobileLong);
 const MobileThumbPadded = padded(MobileThumb);
+const SerumPadded = padded(Serum);
 const BucketPadded = padded(Bucket);
 const BucketLongPadded = padded(BucketLong);
 const BucketThumbPadded = padded(BucketThumb);
@@ -218,6 +220,8 @@ export const Root: React.FC = () => (<>
   <Composition id="MobileLongPadded" component={MobileLongPadded} durationInFrames={MOBILELONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="MobileThumb" component={MobileThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="MobileThumbPadded" component={MobileThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Serum" component={Serum} durationInFrames={SERUM_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SerumPadded" component={SerumPadded} durationInFrames={SERUM_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bucket" component={Bucket} durationInFrames={BUCKET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BucketPadded" component={BucketPadded} durationInFrames={BUCKET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BucketLong" component={BucketLong} durationInFrames={BUCKETLONG_FRAMES} fps={30} width={1920} height={1080} />
