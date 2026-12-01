@@ -1,21 +1,28 @@
 {
-  "release": "Serum-20261201-1628",
-  "channel": "shorts",
-  "channelId": "UCl-QfCSpuFSXpego91Z5i7A",
-  "title": "The Dog Who Ran 261 Miles and Got Forgotten #history #shorts",
-  "description": "Balto has a statue in Central Park for running the last 55 miles of the 1925 serum run to Nome. Togo ran 261, over the worst of it, and got almost nothing.\n\nFacts used: In January 1925 diphtheria broke out in Nome, Alaska, and Dr. Curtis Welch's antitoxin serum had expired. The sea was frozen and the few planes in Alaska were taken apart for the winter, so about 20 mushers and some 150 dogs carried the serum 674 miles from the railhead at Nenana in a relay, in temperatures around 50 below. Many of them were Alaska Native mail carriers. Leonhard Seppala and his 12-year-old lead dog Togo ran about 170 miles out from Nome, met Henry Ivanoff near Shaktoolik, turned around and crossed the sea ice of Norton Sound in a storm; the ice broke up a few hours later. Their run came to 261 miles. Gunnar Kaasen ran the last 55 miles behind Balto, a dog Seppala had left behind, through a blizzard, and kept going when the next musher at Point Safety was asleep. They reached Front Street at about 5:30 a.m. on February 2. Balto got the newspapers, a movie and a statue in Central Park that December; Seppala called him \"the newspaper dog.\" In September 2026 Togo's skeleton, kept for decades at Yale's Peabody Museum, went to the University of Alaska Museum of the North in Fairbanks. Sources: National Park Service, Alaska Beacon, Cleveland Museum of Natural History.\n\nThe scenes are an animated dramatization.\n\n#history #shorts #weirdhistory",
+  "release": "SerumLong-20261201-1944-patch",
+  "channel": "explained",
+  "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
+  "title": "Did the Wrong Dog Get the Statue? The 1925 Serum Run",
+  "description": "Balto has the statue in Central Park. But Balto ran the last 55 miles of the 1925 serum run to Nome. Togo ran 261, across the sea ice of Norton Sound in a storm, and for decades almost nobody knew his name. Here is the whole relay, from the train at Nenana to Front Street in Nome, and what happened to the dogs and the mushers afterward.\n\nChapters\n0:00 The statue\n0:27 Iced in\n1:25 Dogs, not planes\n1:57 The relay\n2:42 Seppala and Togo\n3:37 Norton Sound\n4:25 The last leg\n5:20 The newspaper dog\n5:51 What happened next\n6:31 Today\n\nFacts used: In January 1925 Nome, Alaska (about 1,400 people) had one doctor, Curtis Welch, and a small hospital with four nurses. He recognized diphtheria in children he first thought had tonsillitis; his antitoxin had expired and the fresh supply he ordered had not arrived before the port froze. His telegram asked for one million units. A hospital in Anchorage found 300,000 units, enough to start, and the railroad carried them to Nenana. From there to Nome was 674 miles. Planes were new in Alaska, the few there were had been taken apart for the winter, and the governor turned down flying it, so it went by dog sled, the way the mail went; the fastest the trip had been made was nine days. About 20 mushers and some 150 dogs ran it as a relay. \"Wild Bill\" Shannon left Nenana on the night of January 27 at about 50 below and finished with his face black with frostbite. Many of the mushers were Alaska Native mail carriers, Athabaskan men who knew the trail; Edgar Kallands, 21, took it next. At roadhouses the mushers warmed the package so the serum would not freeze. Leonhard Seppala, who had won the All Alaska Sweepstakes three years in a row, set out east from Nome with 12-year-old Togo in the lead, expecting to go about halfway. More teams were added while he was gone and no one could tell him. On January 31 near Shaktoolik he passed Henry Ivanoff, who had the serum, after about 170 miles. He turned around and crossed Norton Sound on the ice as a storm came in after dark, about 85 below with the wind; the ice broke up and went out to sea a few hours later. That day they ran 84 miles, and the next day climbed Little McKinley and handed the serum to Charlie Olson at Golovin: 261 miles in all. Olson ran 25 miles to Bluff, where Gunnar Kaasen waited with 13 of Seppala's spare dogs led by Balto. In a blizzard Kaasen's sled overturned and he dug the serum out of the snow by hand. At Point Safety the next musher was asleep, and Kaasen went on. Balto led the team down Front Street at about 5:30 a.m. on February 2. The serum was frozen but no vials were broken. 674 miles in five and a half days. Balto got the photographs, a movie and, that December, a statue in Central Park, with Balto at the unveiling. Seppala called him \"the newspaper dog.\" Officially at least five people died in Nome; Welch believed there were more cases in Native camps that were never counted. A second, larger shipment came by relay and reached Nome on February 15. In 1927 Balto and his teammates were found in a Los Angeles sideshow; George Kimble of Cleveland raised the money to buy them in ten days, and Balto lived at the Cleveland zoo. Togo retired to Seppala's kennel in Maine and died in December 1929, at 16. Balto is at the Cleveland Museum of Natural History; Togo's mounted body is at the Iditarod headquarters in Wasilla; his statue stands in Seward Park, New York, since 2001; and in September 2026 his skeleton went from Yale's Peabody Museum to the University of Alaska Museum of the North in Fairbanks. Sources include the National Park Service, the Alaska Beacon, the Anchorage Daily News and the Cleveland Museum of Natural History.\n\nThe scenes are an animated dramatization.\n\nThe 60-second version: https://youtu.be/SUJ2I8HdHr8\n\n#history #weirdhistory #alaska",
   "tags": [
     "history",
-    "shorts",
     "balto",
     "togo",
     "serum run",
     "1925 serum run to nome",
+    "leonhard seppala",
+    "gunnar kaasen",
+    "nome alaska",
     "sled dogs",
     "alaska history",
-    "weird history"
+    "diphtheria",
+    "iditarod",
+    "weird history",
+    "animated history",
+    "paradox town explained"
   ],
-  "publishAt": "2026-12-02T10:00:00-06:00",
-  "comment": "Togo or Balto: which one deserved the statue?",
-  "asset": "Serum.mp4"
+  "thumbnail": "public/serumlong/thumb.jpg",
+  "publishAt": "2026-12-02T12:00:00-06:00",
+  "comment": "Who was the real hero: Balto, Togo, or the mushers nobody named?",
+  "asset": "SerumLong.mp4"
 }
