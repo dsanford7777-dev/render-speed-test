@@ -1,6 +1,6 @@
 # Paradox Town: how a short gets made (and checked)
 
-This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Nov 29, 2026).
+This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 1, 2026).
 
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
@@ -167,6 +167,28 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 - **People stand on the plain, not on the talus.** A geologist placed at the foot of the face stood on a steep, streaky slope with the blurred face filling the frame behind him; moved onto the flat desert a few metres out, the face reads as a backdrop.
 - **A chapter tag that starts on a cut must not cover the boards either side of it.** Long-form chapter 8 started 10 frames into a board's header and ran on into the next board's header; `CHAPTERS` now takes `delay` (frames) and `len` (seconds) so a tag can sit only over the shot between (dutchmanlong).
 
+### Added Nov 30 (Mobile Bay Short and long-form)
+- **A man in the shrouds:** every camera on him stays outboard of the shrouds (local z beyond his perch), or the ratlines cross his face.
+- **Seated at a desk:** in 9:16 lift the camera (about 2.2 m) so the desk doesn't hide the chin, and keep pills clear of the head. In 16:9 bring it back down (`low()` in `mobilelong/story3d.ts`), or the person is a small head behind a desk.
+- **Wall pages:** aim below the page so it sits high in frame and the caption falls under it, never on its last line.
+- **Boards are never nearly empty for seconds:** give a board a line for each beat of the narration (the casualty board sat with one tiny line for 5 s and had to be patched).
+- **Framing check, "hidden behind something":** a subject point inside a hull or wall trips it. Make the zone radius larger than the solid. Check at the step the render will use: `render.json` without `"step"` checks every 5th frame.
+- **A camera inside a solid** (the funnel) can look fine in a still; "behind scenery" in the framing check catches it.
+- **A shot re-used from the Short changes when the Short's shot changes:** after fixing a Short shot, re-check the long-form's `R()` copy of it.
+- **Cloud sessions:** the `gh` token is not valid; trigger align by changing the voice file's bytes (`ffmpeg -c copy -metadata title=...`) and pushing. Releases download with plain curl. Read the qa branch with `git fetch origin +qa:refs/remotes/origin/qa` (it is force-pushed).
+- **Helpers:** `node scripts/shots.mjs <folder>` prints the shot list as JSON; `python3 scripts/sheet.py <dir> <out.jpg> [cols] [labels.json]` makes a contact sheet.
+
+### Added Dec 1 (Serum Run Short and long-form)
+- **Portrait framing in numbers:** at a vertical fov of 50, a 9:16 frame is only about ±14.7° wide. A subject more than ~13° off the look line is cut or out. Most "not in shot" failures were a camera 2-3 m to the side of a dog team looking at a point behind the lead dog. Look at the subject (or just past it), or put the camera ahead of the team looking back along it.
+- **Card actors always face the lens:** a shot from behind a musher still shows his face, so "going away" reads as "coming at you". Shoot a team leaving from the side.
+- **A dog's head is not a point:** the muzzle sits in front of the head centre, so give lead-dog subjects a zone of 0.4, or "hidden behind something 0.3 m" fires on every frame.
+- **Ground under feet includes the slabs on it:** the sea-ice floes stood 0.3 m over the snow under them and buried the dogs' legs. Feet and runners use `soundStand()` (floe top inside the floe field), not the snow height.
+- **Merged batches and vertex colours:** a geometry with no colour attribute merged into a vertex-coloured batch draws black (the statue rock's cap and stones). Give it its own mesh and material.
+- **Set dressing isn't a subject.** A curator or a passer-by who was never meant to be the point of the shot gets no subject entry (and `extra: true`), or the check fails "not in shot" on them. Anyone who is seen still has to be whole in frame: move them in or take them out.
+- **Alignment collapse:** when the aligner squeezes several words onto one instant ("Then he recognized what it really was. Diphtheria."), find the real word gaps with `ffmpeg -af silencedetect=n=-30dB:d=0.08` and set WORDS/SEG_TIMES by hand.
+- **Maps for a long route:** draw the whole route once, then a close-up frame for the part the story happens in (`frame: SOUND` in serumlong/boards.tsx). Leg labels take explicit positions; midpoints of short legs land on top of each other.
+- **Chapter tags on the right** cover the top-right corner of boards for ~4 s; keep labels out of it.
+
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
 ## Fixing a video after it's rendered or uploaded (Nov 16)
@@ -311,25 +333,3 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 - **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` (hourly, minute 17, or run by hand) posts it once the video is public. The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
 - Privacy policy / home page for the audit: `docs/` on GitHub Pages.
-
-## Lessons from Mobile Bay (Nov 30, Session 27)
-- **A man in the shrouds:** every camera on him stays outboard of the shrouds (local z beyond his perch), or the ratlines cross his face.
-- **Seated at a desk:** in 9:16 lift the camera (about 2.2 m) so the desk doesn't hide the chin, and keep pills clear of the head. In 16:9 bring it back down (`low()` in `mobilelong/story3d.ts`), or the person is a small head behind a desk.
-- **Wall pages:** aim below the page so it sits high in frame and the caption falls under it, never on its last line.
-- **Boards are never nearly empty for seconds:** give a board a line for each beat of the narration (the casualty board sat with one tiny line for 5 s and had to be patched).
-- **Framing check, "hidden behind something":** a subject point inside a hull or wall trips it. Make the zone radius larger than the solid. Check at the step the render will use: `render.json` without `"step"` checks every 5th frame.
-- **A camera inside a solid** (the funnel) can look fine in a still; "behind scenery" in the framing check catches it.
-- **A shot re-used from the Short changes when the Short's shot changes:** after fixing a Short shot, re-check the long-form's `R()` copy of it.
-- **Cloud sessions:** the `gh` token is not valid; trigger align by changing the voice file's bytes (`ffmpeg -c copy -metadata title=...`) and pushing. Releases download with plain curl. Read the qa branch with `git fetch origin +qa:refs/remotes/origin/qa` (it is force-pushed).
-- **Helpers:** `node scripts/shots.mjs <folder>` prints the shot list as JSON; `python3 scripts/sheet.py <dir> <out.jpg> [cols] [labels.json]` makes a contact sheet.
-
-## Lessons from the Serum Run (Dec 1, Session 28)
-- **Portrait framing in numbers:** at a vertical fov of 50, a 9:16 frame is only about ±14.7° wide. A subject more than ~13° off the look line is cut or out. Most "not in shot" failures were a camera 2-3 m to the side of a dog team looking at a point behind the lead dog. Look at the subject (or just past it), or put the camera ahead of the team looking back along it.
-- **Card actors always face the lens:** a shot from behind a musher still shows his face, so "going away" reads as "coming at you". Shoot a team leaving from the side.
-- **A dog's head is not a point:** the muzzle sits in front of the head centre, so give lead-dog subjects a zone of 0.4, or "hidden behind something 0.3 m" fires on every frame.
-- **Ground under feet includes the slabs on it:** the sea-ice floes stood 0.3 m over the snow under them and buried the dogs' legs. Feet and runners use `soundStand()` (floe top inside the floe field), not the snow height.
-- **Merged batches and vertex colours:** a geometry with no colour attribute merged into a vertex-coloured batch draws black (the statue rock's cap and stones). Give it its own mesh and material.
-- **Extras in the framing check:** people who are only set dressing get `extra: true` and no subject entry; otherwise the check fails on a curator who was never meant to be in the shot.
-- **Alignment collapse:** when the aligner squeezes several words onto one instant ("Then he recognized what it really was. Diphtheria."), find the real word gaps with `ffmpeg -af silencedetect=n=-30dB:d=0.08` and set WORDS/SEG_TIMES by hand.
-- **Maps for a long route:** draw the whole route once, then a close-up frame for the part the story happens in (`frame: SOUND` in serumlong/boards.tsx). Leg labels take explicit positions; midpoints of short legs land on top of each other.
-- **Chapter tags on the right** cover the top-right corner of boards for ~4 s; keep labels out of it.
