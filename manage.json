@@ -1,9 +1,9 @@
 [
   {
-    "channel": "explained",
-    "videoId": "Xg6yuten9QM",
+    "channel": "shorts",
+    "videoId": "SUJ2I8HdHr8",
     "action": "replace_text",
-    "find": "The scenes are an animated dramatization.\n\n#history #weirdhistory #civilwar",
-    "replace": "The scenes are an animated dramatization.\n\nThe 60-second version: https://youtu.be/XlEd0-Es5IY\n\n#history #weirdhistory #civilwar"
+    "find": "The scenes are an animated dramatization.\n\n#history #shorts #weirdhistory",
+    "replace": "The scenes are an animated dramatization.\n\nThe full story: https://youtu.be/FKrD5YYgDWI\n\n#history #shorts #weirdhistory"
   }
 ]
