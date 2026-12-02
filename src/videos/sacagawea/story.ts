@@ -25,7 +25,7 @@ const CUTS: [string, number][] = [
   ["said", A(8)], ["raised", W(8, "and") - 2],
   ["twist", A(9)], ["elder", W(9, "hidatsa") - 2], ["council", W(9, "say") - 2],
   ["map3", A(10)],
-  ["three", A(11)], ["which", W(11, "so") - 2], ["end", VOICE_END],
+  ["three", A(11)], ["which", W(11, "so") - 2], ["end", VOICE_END - 10],   // 10 frames early: the subscribe card comes up about here, and it never plays over the grave
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
