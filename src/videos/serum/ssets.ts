@@ -10,7 +10,7 @@ import { mergeFacets, bushGeo, pineGeo, rockGeo, rockTex, dustMotes, lightCone }
 import { M, noInk, shadowAll, sheet, flame, glow, mountain } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, V3, riverX, RIVER_W, trailX, trailY, ROADHOUSE, DEPOT, RAIL_X, soundX, soundY, SHORE_Z, FLOES, nomeY, STREET_W, WALK, SEA_Z, HOSPITAL, ROCK, ROCK_TOP, ROOM, DESK, MAP, BEDS, BED_Z, STOVE, CASE, sstep } from "./place";
-import { srSkyTex, SkyKind, snowTex, trailTex, iceTex, iceEdgeTex, logTex, boardsTex, signTex, winTex, skylineTex, boardTex, Page, rep } from "./spaint";
+import { srSkyTex, SkyKind, snowTex, trailTex, iceTex, iceEdgeTex, packIceTex, logTex, boardsTex, signTex, winTex, skylineTex, boardTex, Page, rep } from "./spaint";
 
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile, true);
@@ -144,6 +144,20 @@ export function buildTrail(): TrailSet {
 }
 
 // =====================================================================================================================
+/** pressure ice: a line of snow hummocks with angular slabs of ice heaved up out of them, each one sunk into the snow.
+ *  Never boxes: loose bricks of one size, textured bright blue and lying on top of the snow, read as toy blocks, not as a
+ *  frozen sea (Daniel, Dec 2, from the posted Short). The slabs are irregular blades, pale, and stand IN the hummocks. */
+export type Rubble = { x: number; y: number; z: number; s: number; a: number };
+export const iceRubble = (G: THREE.Object3D, key: string, at: Rubble[]) => {
+  const snow: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [], ice: typeof snow = [], Q = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
+  at.forEach((q, i) => { const r = (0.8 + 0.8 * rr(i * 3 + 1)) * q.s;
+    snow.push({ g: rockGeo(r, 100 + (i % 17), 1, 0.5), m: new THREE.Matrix4().compose(V(q.x, q.y - r * 0.1, q.z), Q(0, q.a + (rr(i) - 0.5) * 0.7, 0), V(1.9, 1, 1.0)), tint: 0.96 + 0.08 * rr(i + 4) });
+    const n = rr(i * 7 + 2) > 0.3 ? (rr(i * 5) > 0.55 ? 2 : 1) : 0;
+    for (let k = 0; k < n; k++) { const h = (0.6 + 1.5 * rr(i * 11 + k) * rr(i + k * 3)) * q.s;
+      ice.push({ g: rockGeo(1, 200 + ((i * 3 + k) % 23), 0, 1), m: new THREE.Matrix4().compose(V(q.x + (rr(i + k * 13) - 0.5) * 1.6 * q.s, q.y + h * 0.3, q.z + (rr(i * 2 + k) - 0.5) * 0.9 * q.s), Q((rr(i + k) - 0.5) * 0.9, rr(i * 3 + k) * 6.28, (rr(i * 9 + k) - 0.5) * 0.9), V(h * 0.8, h, h * 0.24)), tint: 0.9 + 0.2 * rr(i + k) }); } });
+  const sm = new THREE.Mesh(mergeFacets(snow), lam(key + "S", () => ({ color: "#f6f8fc", vertexColors: true, flatShading: true }))), im = new THREE.Mesh(mergeFacets(ice), lam(key + "I", () => ({ color: "#bcdcea", emissive: "#16303c", vertexColors: true, flatShading: true })));
+  for (const m of [sm, im]) { m.castShadow = m.receiveShadow = true; G.add(m); }
+};
 export type Floe = { mesh: THREE.Mesh; base: THREE.Vector3; dir: THREE.Vector3; spin: number };
 export type SoundSet = { group: THREE.Group; skies: Skies; floes: Floe[]; water: THREE.Mesh; shelter: THREE.Vector3; lamp: THREE.PointLight; drift: (t: number) => void };
 export function buildSound(): SoundSet {
@@ -169,13 +183,12 @@ export function buildSound(): SoundSet {
       // breakup: the floes nearest the open sea (the -x side, the Bering) go first and furthest
       const away = V(-(0.6 + 0.8 * rr(i * 5 + j)), 0, (rr(i + j * 11) - 0.5) * 0.9).normalize().multiplyScalar(18 + 60 * rr(i * 3 + j * 17) + (x1 - cx) * 0.18);
       floes.push({ mesh, base: mesh.position.clone(), dir: away, spin: (rr(i * 7 + j) - 0.5) * 0.6 }); } }
-  // pressure ridges: jumbled slabs of upturned ice in long lines (off the crossing line, and one low one across it)
-  { const b = new Batch(), m = lam("srRidge", () => ({ map: iceEdgeTex(), color: "#e4f0f6" }));
-    const ridge = (xa: number, za: number, xb: number, zb: number, h: number, seed: number) => { const L = Math.hypot(xb - xa, zb - za), n = Math.round(L / 1.6);
-      for (let k = 0; k < n; k++) { const u = k / n, x = xa + (xb - xa) * u, z = za + (zb - za) * u, s = 0.8 + 1.4 * rr(seed + k), hh = h * (0.5 + rr(seed + k * 3)), g = new THREE.BoxGeometry(1.8 * s, hh, 0.5 + 0.4 * rr(k + seed));
-        const mm = new THREE.Matrix4().compose(V(ox + x + (rr(k * 7 + seed) - 0.5) * 1.6, soundY(x, z) + hh * 0.3, z + (rr(k * 5 + seed) - 0.5) * 1.6), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(k + seed * 2) - 0.5) * 1.1, rr(k * 3 + seed) * 6.28, (rr(k * 9 + seed) - 0.5) * 0.9)), V(1, 1, 1)); b.add(g, m, mm); } };
+  // pressure ridges: long lines of heaved-up ice (off the crossing line, and one low one across it)
+  { const at: Rubble[] = [];
+    const ridge = (xa: number, za: number, xb: number, zb: number, h: number, seed: number) => { const L = Math.hypot(xb - xa, zb - za), n = Math.round(L / 2.2), a0 = Math.atan2(-(zb - za), xb - xa);
+      for (let k = 0; k < n; k++) { const u = k / n, x = xa + (xb - xa) * u + (rr(k * 7 + seed) - 0.5) * 1.6, z = za + (zb - za) * u + (rr(k * 5 + seed) - 0.5) * 1.6; at.push({ x: ox + x, y: soundY(x, z), z, s: (h / 2.6) * (0.7 + 0.6 * rr(seed + k)), a: a0 }); } };
     ridge(-600, 40, -190, 120, 2.6, 1); ridge(190, 160, 700, 60, 3.0, 2); ridge(-700, 560, -190, 590, 2.4, 3); ridge(190, 600, 800, 540, 2.2, 4); ridge(-500, -330, -60, -310, 2.8, 5); ridge(-900, 300, -400, 360, 2.0, 6);
-    b.build(G, true); }
+    iceRubble(G, "srRidge", at); }
   // the far shore: spruce on the slope, the shelter cabin at Isaac's Point on a level spot by the shore
   const sx0 = soundX(SHORE_Z + 70) + 34, shelter = V(ox + sx0, soundY(sx0, SHORE_Z + 70), SHORE_Z + 70);
   { const at: { x: number; y: number; z: number; h: number; s: number }[] = [];
@@ -235,19 +248,49 @@ export function buildNome(): NomeSet {
       if (Math.round((z + 260) / 28) % 2 === 0) { b.add(rod(V(x, 6.6, z), V(x + 2.4, 6.6, z), 0.04, 5), pm); const l = new THREE.PointLight("#ffd8a0", 0, 22, 1.3); l.position.set(x + 2.4, 6.1, z); G.add(l); lamps.push(l); flame(G, V(x + 2.4, 6.2, z), 0.08); const c = lightCone(2.6, 6, new THREE.Color(1, 0.86, 0.6), 0.16); c.position.set(x + 2.4, 6.2, z); lit.add(c); } } }
   b.build(G, true);
   // the frozen Bering Sea at the end of the street: rough shore ice; Anvil Mountain far behind the town (the -z end)
-  { const rb = new Batch(), m = lam("srRidgeN", () => ({ map: iceEdgeTex(), color: "#e4f0f6" })); // five rows of pressure ice out to the horizon (two rows alone read as an empty sea from the street's end)
-    const ROWS = [36, 50, 80, 130, 210]; for (let k = 0; k < 80 * ROWS.length; k++) { const row = Math.floor(k / 80), sc = 1 + row * 0.45, x = -260 + (k % 80) * 6.5 + (rr(k) - 0.5) * 5, z = SEA_Z + ROWS[row] + (rr(k * 3) - 0.5) * 12 * sc, hh = (0.6 + 2.6 * rr(k * 7) * rr(k + 9)) * sc; rb.add(new THREE.BoxGeometry(2.6 * sc, hh, 0.7 * sc), m, new THREE.Matrix4().compose(V(ox + x, -1 + hh * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(k + 1) - 0.5), rr(k + 2) * 6, (rr(k + 3) - 0.5) * 0.8)), V(1, 1, 1))); } rb.build(G, true); }
+  { // the pack ice: pans of bare ice and dark frozen cracks painted over the snow, then lines of pressure ice that wander
+    // roughly along the shore, smaller and closer together toward the horizon
+    const pk = new THREE.Mesh(new THREE.PlaneGeometry(900, 420).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: rep(packIceTex(), 9, 4.2), transparent: true, depthWrite: false })); pk.position.set(ox, -1.12, SEA_Z + 16 + 210); pk.receiveShadow = true; pk.renderOrder = 1; G.add(pk);
+    const at: Rubble[] = [], ROWS = [30, 47, 74, 116, 180, 270];
+    ROWS.forEach((R, row) => { const sc = 1 + row * 0.3, step = 3.4 * sc; for (let x = -330; x < 330; x += step) { const k = Math.round(x * 3 + row * 977); if (rr(k) > 0.78) { x += step * 2; continue; }
+      const z = SEA_Z + R + 7 * sc * Math.sin(x * 0.021 / sc + row * 2.1) + (rr(k * 3) - 0.5) * 3 * sc; at.push({ x: ox + x + (rr(k + 1) - 0.5) * 2, y: -1.2, z, s: sc * (0.7 + 0.6 * rr(k * 7)), a: 0.15 * Math.cos(x * 0.021 / sc + row * 2.1) }); } });
+    iceRubble(G, "srRidgeN", at);
+    // what says "sea" at the end of the street: a jetty on piles running out over the ice, and a dory hauled up and turned over
+    const jb = new Batch(), wd = lam("srJetty", () => ({ map: planksHD(), color: "#6a5240" })), dk = M("srJettyDk", "#3e3028"), sn = M("srJettySnow", "#f2f5fa"), jx = -9.6, jw = 3.0, jz0 = SEA_Z - 6, jz1 = SEA_Z + 36, jy = 0.5;
+    jb.add(B(ox + jx, jy - 0.16, jz0, ox + jx + jw, jy, jz1, 1), wd); jb.add(B(ox + jx + 0.25, jy, jz0 + 4, ox + jx + jw - 0.25, jy + 0.07, jz1 - 0.3), sn);
+    for (let z = jz0 + 2; z <= jz1; z += 4) { for (const dx of [0.15, jw - 0.15]) jb.add(new THREE.CylinderGeometry(0.16, 0.19, jy + 2.0, 7).translate(ox + jx + dx, (jy - 2.0) / 2 - 0.08, z), dk); jb.add(B(ox + jx, jy - 0.5, z - 0.08, ox + jx + jw, jy - 0.34, z + 0.08), dk);
+      if (z + 4 <= jz1) jb.add(rod(V(ox + jx + 0.15, jy - 0.3, z), V(ox + jx + 0.15, -1.1, z + 4), 0.05, 5), dk); }
+    for (const z of [jz1 - 0.3, jz1 - 14]) jb.add(new THREE.CylinderGeometry(0.2, 0.22, 1.5, 8).translate(ox + jx + jw - 0.2, jy + 0.6, z), dk);   // mooring posts
+    const hull = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); hull.scale(0.85, 0.7, 2.5);
+    jb.add(hull, M("srDory", "#2f5a4c"), new THREE.Matrix4().makeRotationY(0.5).setPosition(ox + 9.5, -0.62, SEA_Z + 8)); jb.add(B(-0.05, 0.62, -2.3, 0.05, 0.76, 2.3), dk, new THREE.Matrix4().makeRotationY(0.5).setPosition(ox + 9.5, -0.62, SEA_Z + 8));
+    const cap = new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 3.2); cap.scale(0.6, 0.5, 2.0); jb.add(cap, sn, new THREE.Matrix4().makeRotationY(0.5).setPosition(ox + 9.5, -0.36, SEA_Z + 8));
+    jb.build(G, true); }
   { const m = mountain(G, "srNomeHills", ox, 0, -1200, 2600, 220, 61, 0.1, 0.85, "#6a6a70"); m.rock.rotation.y = Math.PI; m.rock.position.set(2 * ox, 0, -2400); }
   // a biplane taken apart for the winter on the beach ice past the end of the street: fuselage on trestles, the wings
   // stacked against a crate, the propeller off; and a press photographer's camera on its tripod (posed per shot)
   const plane = new THREE.Group(), camera = new THREE.Group();
-  { const b2 = new Batch(), skin = M("srPlaneSkin", "#c8b48a"), red = M("srPlaneRed", "#a8322a"), wood2 = lam("srTrestle", () => ({ map: planksHD(), color: "#7a5a3a" }));
-    const fus = new THREE.CylinderGeometry(0.55, 0.22, 6.4, 8); fus.rotateZ(Math.PI / 2); b2.add(fus.translate(0, 1.45, 0), skin); b2.add(new THREE.CylinderGeometry(0.62, 0.58, 0.9, 10).rotateZ(Math.PI / 2).translate(3.5, 1.45, 0), red);
-    b2.add(B(-3.2, 1.4, -0.05, -2.6, 2.4, 0.05), red); b2.add(B(-3.3, 1.4, -1.2, -2.7, 1.48, 1.2), skin); b2.add(B(1.3, 1.95, -0.35, 2.3, 2.05, 0.35), M("srCockpit", "#3a2a20"));
-    for (const x of [-1.6, 1.8]) { b2.add(B(x - 0.5, 0.0, -0.06, x + 0.5, 0.95, 0.06), wood2); b2.add(B(x - 0.05, 0, -0.7, x + 0.05, 0.95, 0.7), wood2); }
-    for (let k = 0; k < 4; k++) b2.add(B(-2.6 + k * 0.08, 0.1, 2.6, 2.6 + k * 0.08, 0.25, 4.0), skin, new THREE.Matrix4().makeRotationX(-0.95 + k * 0.03).setPosition(0, 0.2 + k * 0.05, 0.4 * k));
-    b2.add(B(-1.2, 0, 3.4, 1.2, 1.0, 4.6), wood2); b2.add(B(-0.06, 0.2, -2.4, 0.06, 2.1, -2.2), M("srProp", "#5a3a22")); b2.add(B(-0.9, 0.0, -2.6, 0.9, 0.08, -2.0), M("srProp", "#5a3a22"));
-    b2.add(B(-3.6, 1.95, -0.62, 1.0, 2.05, 0.62), M("srSnowOnPlane", "#eef2f8"));
+  { // colours that stand off the snow (a pale tan plane on white snow under a warm sun vanished: Daniel, Dec 2): a red
+    // fuselage on its own wheels, yellow wings with dark ribs stacked on edge against a crate, the propeller leaned beside them
+    const b2 = new Batch(), red = M("srPlaneRed", "#a3271e"), yel = M("srPlaneYel", "#d89a1c"), rib = M("srPlaneRib", "#7a4f10"), metal = M("srPlaneMetal", "#3c3f46"), tyre = M("srTyre", "#1c1c20"), hub = M("srHub", "#d8ccb0"), wood2 = lam("srTrestle", () => ({ map: planksHD(), color: "#7a5a3a" })), prop = M("srProp", "#4a2e1a"), snw = M("srSnowOnPlane", "#f2f5fa");
+    const fy = 1.55, RZ = (g: THREE.BufferGeometry) => g.rotateZ(Math.PI / 2);
+    b2.add(RZ(new THREE.CylinderGeometry(0.62, 0.2, 6.6, 10)).translate(-0.1, fy, 0), red);                         // fuselage, tapering to the tail (-x)
+    b2.add(RZ(new THREE.CylinderGeometry(0.66, 0.62, 1.0, 12)).translate(3.7, fy, 0), metal);                       // engine cowl
+    b2.add(RZ(new THREE.CylinderGeometry(0.2, 0.3, 0.3, 10)).translate(4.3, fy, 0), hub);                           // the bare propeller shaft
+    b2.add(B(1.0, fy + 0.5, -0.36, 2.2, fy + 0.64, 0.36), M("srCockpit", "#1e1a1c")); b2.add(B(2.2, fy + 0.5, -0.34, 2.26, fy + 0.95, 0.34), M("srGlass", "#9ac0d0"));
+    b2.add(B(-3.5, fy - 0.1, -0.05, -2.5, fy + 1.15, 0.05), yel); b2.add(B(-3.5, fy - 0.1, -0.06, -3.1, fy + 1.15, 0.06), red); b2.add(B(-3.4, fy, -1.3, -2.6, fy + 0.09, 1.3), yel);  // fin, rudder, tailplane
+    for (const z of [-0.95, 0.95]) { b2.add(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 16).rotateX(Math.PI / 2).translate(2.2, 0.42, z), tyre); b2.add(new THREE.CylinderGeometry(0.1, 0.1, 0.2, 10).rotateX(Math.PI / 2).translate(2.2, 0.42, z), red);
+      b2.add(rod(V(2.9, fy - 0.4, z * 0.5), V(2.2, 0.42, z), 0.045, 5), metal); b2.add(rod(V(1.5, fy - 0.4, z * 0.5), V(2.2, 0.42, z), 0.045, 5), metal); }
+    b2.add(rod(V(2.2, 0.42, -0.95), V(2.2, 0.42, 0.95), 0.04, 5), metal);
+    for (const dz of [-0.5, 0.5]) b2.add(rod(V(-2.6, fy - 0.2, 0), V(-2.6, 0, dz), 0.06, 5), wood2); b2.add(B(-2.9, 0, -0.6, -2.3, 0.1, 0.6), wood2);   // the tail on a trestle
+    b2.add(B(-3.0, fy + 0.2, -0.3, 0.9, fy + 0.62, 0.3), snw);                                                      // snow along the top
+    // the wings: four panels on edge, leaning on the crate; rounded tips, ribs showing on the outer one
+    const turn = new THREE.Matrix4().makeRotationY(Math.PI).setPosition(1.2, 0, 0.2), lean = (k: number) => turn.clone().multiply(new THREE.Matrix4().makeRotationX(-1.12 + k * 0.03).setPosition(0.3, 0.08 + k * 0.02, 2.5 + 0.34 * k));   // on the town side of the fuselage, where every camera sees them apart from it
+    for (let k = 0; k < 4; k++) { b2.add(B(-2.5, 0, -0.07, 2.5, 1.45, 0.07), yel, lean(k)); for (const sx of [-2.5, 2.5]) b2.add(new THREE.CylinderGeometry(0.725, 0.725, 0.14, 14, 1, false, sx < 0 ? Math.PI : 0, Math.PI).rotateX(Math.PI / 2).translate(sx, 0.725, 0), yel, lean(k)); }
+    for (let x = -2.4; x <= 2.41; x += 0.6) b2.add(B(x - 0.03, 0.03, -0.1, x + 0.03, 1.42, -0.07), rib, lean(0));
+    b2.add(B(-1.3, 0, 3.7, 1.5, 1.15, 4.9), wood2, turn);                                                                 // the crate they lean on
+    // the propeller, off, leaned against the crate's end: two blades and a brass hub
+    { const pm = turn.clone().multiply(new THREE.Matrix4().makeRotationZ(0.22).setPosition(2.3, 0, 3.2)); const blade = new THREE.CylinderGeometry(0.2, 0.09, 1.25, 8); blade.scale(1, 1, 0.3);
+      b2.add(blade.clone().translate(0, 1.9, 0), prop, pm); b2.add(blade.clone().rotateZ(Math.PI).translate(0, 0.65, 0), prop, pm); b2.add(new THREE.CylinderGeometry(0.16, 0.16, 0.2, 10).rotateX(Math.PI / 2).translate(0, 1.27, 0), M("srBrassC", "#c9a23a"), pm); }
     b2.build(plane, true); plane.position.set(ox + 22, nomeY(22, SEA_Z + 6), SEA_Z + 6); plane.rotation.y = 0.5; shadowAll(plane); G.add(plane);
     const cb = new Batch(), blk = M("srCamBox", "#1e1c20"), brass = M("srBrassC", "#c9a23a");
     for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2; cb.add(rod(V(0, 1.25, 0), V(Math.cos(a) * 0.45, 0, Math.sin(a) * 0.45), 0.02, 4), wood2); }

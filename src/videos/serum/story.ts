@@ -37,6 +37,9 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit"; air?: boolean;
+  /** the way this person faces (yaw, 0 = +z). Set it on anyone who rides or drives something: seen from behind, the card
+   *  draws their back instead of a face looking the wrong way, and the framing check fails if the shot is about them */
+  heading?: number;
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3 } };
 export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
 export type Card = { p: V3; spin: number; s: number };
@@ -116,7 +119,8 @@ const SLED: Record<"a" | "b" | "c", number> = { a: 14.0, b: 14.0, c: 11.1 };
 const SCALE: Record<"a" | "b" | "c", number> = { a: 0.86, b: 1.0, c: 1.05 };
 /** the musher on his runners, both hands on the handlebar */
 const mush = (k: "a" | "b" | "c", who: string, set: "trail" | "sound" | "nome", path: Path, s0: number, expr: Expr, extra: Partial<Person3> = {}): Person3 => {
-  const p = on(set, path, s0 - SLED[k] - 0.05, 0, 0.06), hb = s0 - SLED[k] + 0.22; return P(who, p, expr, 0, { hw: [on(set, path, hb, 0.3, 0.93), on(set, path, hb, -0.3, 0.93)], ...extra }); };
+  const p = on(set, path, s0 - SLED[k] - 0.05, 0, 0.06), hb = s0 - SLED[k] + 0.22, [xa, za] = path(s0 - SLED[k] - 0.3), [xb, zb] = path(s0 - SLED[k] + 0.3);
+  return P(who, p, expr, 0, { heading: Math.atan2(xb - xa, zb - za), hw: [on(set, path, hb, 0.3, 0.93), on(set, path, hb, -0.3, 0.93)], ...extra }); };
 /** the lead dog's head, a team's middle */
 const leadHead = (k: "a" | "b" | "c", set: "trail" | "sound" | "nome", path: Path, s0: number): V3 => on(set, path, s0 + 0.32 * SCALE[k], 0, 0.6 * SCALE[k]);
 const T = (k: "a" | "b" | "c", path: Path, s0: number, gait: TeamSpec["gait"] = "lope", extra: Partial<TeamSpec> = {}): TeamSpec => ({ k, path, s0, gait, ...extra });
@@ -185,7 +189,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the few planes in Alaska had been taken apart for the winter.: the biplane in pieces on the beach ice
   planes: (s, f) => { const pl = Nm(22, 1.4, SEA_Z + 6);
     return { set: "nome", light: "day", dof: 0.3, focus: pl, snow: 0.2,
-      cam: kick(orbit(s, f, add(pl, 0, -0.4, 0), [-20, 4], [17, 15], [4.2, 3.4], 46), f, W(3, "apart"), 0.7),
+      cam: kick(orbit(s, f, add(pl, 0.4, -2.6, -1.6), [-20, 4], [22, 20], [7.0, 6.2], 46), f, W(3, "apart"), 0.7),
       subjects: [["the plane", pl, 1.5]] }; },
   // So 20 mushers and about 150 dogs...: night on the river: a team running past the roadhouse, its window lit
   relay: (s, f) => { const s0 = 268 + V_LOPE * t(f - s.a), hd = leadHead("c", "trail", pT, s0);
@@ -210,10 +214,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       puffs: [...breath(add(sp, 0.05, 1.5, 0.1), f), ...breath(add(kp, -0.05, 1.5, 0.1), f + 13)],
       cam: kick(mv(s, f, { pos: on("trail", pT, b - 4.2, 0.6, 1.6), look: on("trail", pT, b + 0.2, 0.33, 1.15), fov: 48, roll: 0.05 }, { pos: on("trail", pT, b - 3.8, 0.55, 1.6), look: on("trail", pT, b + 0.2, 0.33, 1.15), fov: 48, roll: -0.03 }), f, W(4, "native"), 0.6),
       subjects: [["Kallands", head(kp), 0.25], ["Shannon", head(sp), 0.25], ["the serum", ld, 0.2]] }; },
-  // The longest, worst stretch went to Leonhard Seppala...: wide on the sea ice at dusk, Seppala and his twenty dogs going away
+  // The longest, worst stretch went to Leonhard Seppala...: on the sea ice at dusk, from beside the wheel dogs looking back
+  // at him on the runners, the team running past the lens (the camera is AHEAD of him: from behind, a card shows a face
+  // looking backwards over a team that runs away from it)
   seppala: (s, f) => { const s0 = -280 + V_LOPE * t(f - s.a), mp = on("sound", pS, s0 - SLED.a, 0, 0);
-    return { set: "sound", light: "dusk", dof: 0.3, focus: head(mp), teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { look: -1 })], snow: 0.1,
-      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a - 4.5, -1.0, 2.0), look: on("sound", pS, s0 - SLED.a + 3, 0, 1.0), fov: 50, roll: -0.05 }, { pos: on("sound", pS, s0 - SLED.a - 4.2, -1.1, 2.0), look: on("sound", pS, s0 - SLED.a + 3, 0, 1.0), fov: 50, roll: 0.04 }),
+    return { set: "sound", light: "dusk", dof: 0.3, focus: head(mp), teams: [T("a", pS, s0)], people: [mush("a", "seppala", "sound", pS, s0, "stern", { look: 1 })], snow: 0.1,
+      cam: mv(s, f, { pos: on("sound", pS, s0 - SLED.a + 9.6, -1.5, 2.3), look: on("sound", pS, s0 - SLED.a + 2.6, 0, 0.85), fov: 46, roll: -0.05 }, { pos: on("sound", pS, s0 - SLED.a + 8.6, -1.4, 2.2), look: on("sound", pS, s0 - SLED.a + 2.6, 0, 0.85), fov: 46, roll: 0.04 }),
       subjects: [["Seppala", head(mp), 0.25]] }; },
   // ...and his lead dog, Togo.: snap low and close on the old lead dog at the front of the line
   togoc: (s, f) => { const s0 = -250 + V_LOPE * t(f - s.a), hd = leadHead("a", "sound", pS, s0);

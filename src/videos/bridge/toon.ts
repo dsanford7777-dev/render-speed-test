@@ -634,6 +634,9 @@ export type FrontOpts = {
   hands?: { l?: [number, number]; r?: [number, number] };
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** seen from behind (the camera is behind someone who faces away from it): no face, no shirt front or buttons, the
+   *  back of the hood, hat or hair, and reaching arms drawn behind the body (the hands are on its far side) */
+  back?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -643,7 +646,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, hands,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, back = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = LOOK.skin ?? o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -711,7 +714,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     const reach = (side: number, H: P2): Arm => { const S = sh(side), mx = (S[0] + H[0]) / 2, my = (S[1] + H[1]) / 2, d = Math.hypot(H[0] - S[0], H[1] - S[1]), bend = Math.max(0, 0.55 * HH - d * 0.3);
-      return { pts: [S, [mx + side * bend * 0.5, my + bend], H], front: true }; };
+      return { pts: [S, [mx + side * bend * 0.5, my + bend], H], front: !back }; };
     if (hands?.l) arms.push(reach(-1, hands.l)); else
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (hands?.r) arms.push(reach(1, hands.r));
@@ -762,7 +765,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
       if (o.braces) for (const s of [-1, 1]) p.band([[tcx + s * 0.42 * T.a, chin - 0.2 * HH], [tcx + s * 0.5 * T.a, torsoBot + 0.05 * HH]], o.braces, 5 * u, 1.6 * u);
       if (o.cross) { p.band([[tcx, chin - 0.3 * HH], [tcx, torsoBot + 0.1 * HH]], o.cross, 0.2 * T.a, 0); p.band([[tcx - 1.3 * T.a, chin + 0.28 * HH], [tcx + 1.3 * T.a, chin + 0.28 * HH]], o.cross, 0.2 * T.a, 0); }
-      if (o.shirt) {
+      if (o.shirt && !back) {
         const vx = tcx + 2 * u * facing, vy = chin + 0.5 * HH, top = chin - 0.2 * HH, hw = 0.5 * T.a;
         p.poly([[vx - hw, top], [vx + hw, top], [vx, vy]], o.shirt, 0);
         if (o.tie) p.poly([[vx - 3.5 * u, top], [vx + 3.5 * u, top], [vx + 5 * u, vy - 0.14 * HH], [vx, vy - 0.06 * HH], [vx - 5 * u, vy - 0.14 * HH]], o.tie, 1.6 * u);
@@ -776,7 +779,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
-      for (let i = o.shirt ? 3 : 0; i < (o.shirt ? 5 : 4); i++) {
+      for (let i = o.shirt ? 3 : 0; i < (back ? 0 : o.shirt ? 5 : 4); i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
@@ -814,6 +817,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hp = blobPts(300, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
+  if (back) {
+    // the back of the head: the hood, or hair under whatever hat there is; no face
+    const hood = o.hat === "furhood", col = hood ? (o.cap ?? o.jacket) : (o.hair ?? "#4a3426");
+    p.shadedFill(hp, col, mul(col, SH_FELT), light, H.a, 0.35); p.inkRing(hp, ow, thick);
+    if (hood) p.stroke([[300, hc - 0.72 * H.b], [300, hc + 0.8 * H.b]], 1.6 * u, mul(col, [0.7, 0.7, 0.7]));   // the hood's seam
+    else hatOn(p, o, hp, H, 300, hc, light, seed, 0, false);
+    p.rot = null; return;
+  }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");

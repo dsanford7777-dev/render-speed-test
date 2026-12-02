@@ -54,6 +54,16 @@ export const iceTex = () => ctex("srIce", 1024, 1024, (g, r) => {
   for (let i = 0; i < 26; i++) { let x = r() * 1024, y = r() * 1024; g.strokeStyle = "rgba(60,90,120,0.45)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += (r() - 0.5) * 60; y += 14 + r() * 26; g.lineTo(x, y); } g.stroke(); }
   for (let i = 0; i < 2000; i++) { g.fillStyle = r() > 0.6 ? "rgba(255,255,255,0.9)" : "rgba(80,110,140,0.2)"; g.fillRect(r() * 1024, r() * 1024, 2, 2); }
 });
+/** pack ice seen across its top (an overlay on the snow): pans of wind-swept bare ice, the cracks (leads) between them
+ *  frozen over dark, a rim of white rubble along each crack. Mostly see-through: the snow sheet shows between */
+export const packIceTex = () => ctex("srPackIce", 1024, 1024, (g, r) => {
+  g.clearRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 26; i++) { g.fillStyle = r() > 0.5 ? "rgba(150,186,214,0.42)" : "rgba(176,204,226,0.36)"; g.beginPath(); const x = r() * 1024, y = r() * 1024, n = 7; for (let k = 0; k < n; k++) { const a2 = (k / n) * 6.283, d = 50 + r() * 110; g.lineTo(x + Math.cos(a2) * d * 1.6, y + Math.sin(a2) * d * 0.7); } g.closePath(); g.fill(); }
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (let i = 0; i < 16; i++) { let x = r() * 1024, y = r() * 1024; const pts: [number, number][] = [[x, y]]; const dir = r() * 6.283; for (let k = 0; k < 12; k++) { x += Math.cos(dir + (r() - 0.5) * 1.6) * (30 + r() * 50); y += Math.sin(dir + (r() - 0.5) * 1.6) * (30 + r() * 50); pts.push([x, y]); }
+    const line = (w: number, c: string, dy = 0) => { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); pts.forEach(([px, py], k) => (k ? g.lineTo(px, py + dy) : g.moveTo(px, py + dy))); g.stroke(); };
+    line(13, "rgba(255,255,255,0.8)", -3); line(6, "rgba(62,96,128,0.7)"); line(2, "rgba(30,56,84,0.75)", 1); }
+});
 /** the edge of a floe seen from the side: blue-green ice with layers */
 export const iceEdgeTex = () => ctex("srIceEdge", 512, 256, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#f2f6fa"); gr.addColorStop(0.18, "#b8d8e4"); gr.addColorStop(1, "#4a8aa0"); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);

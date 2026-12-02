@@ -1,6 +1,6 @@
 # Paradox Town: how a short gets made (and checked)
 
-This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 1, 2026).
+This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 2, 2026).
 
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
@@ -192,6 +192,14 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 ### Added Dec 1 (Daniel's frame from the posted Lost Dutchman long-form, 1:22 "tall tales": "We've got to fix this graphic")
 - **A seated person at a desk sits on a chair, and the chin clears the desk top.** Bicknell sat on nothing, sunk so the desk edge cut through his mouth, with one leg dangling between the pedestals. Sit cards behind a desk get a chair under them and their position raised to its seat (`bp` y 0.36 in dutchman/story.ts), and the desk gets a modesty panel so the legs don't show. Check every desk shot in a still: the whole face above the desk edge.
 - **A wall board is whole in frame or out of it.** The same shot cut the Chronicle page at the top and right edges. In 16:9, frame the person to one side and the page whole on the other (dutchmanlong `writer`); in 9:16, aim away from it.
+
+### Added Dec 2 (Daniel's frames from the posted Serum Run Short: "it just needs to be figured out how to create the videos correctly")
+All three were already rules (card actors face the lens, Dec 1; no blocks, Nov 13; set dressing reads as what it is, Nov 17) and shipped anyway, because a written rule only works if someone remembers it on every shot. Each is now built into the code or the framing check.
+- **Nobody the shot is about is seen from behind (now a framing-check failure).** A card always turns to the lens, so a camera behind a musher showed his face looking backwards while his team ran away from him ("went to Leonhard Seppala", 0:32). Anyone who rides or drives something gets `heading` (the way they face; `mush()` sets it from the path). From behind, the card now draws a back view (`back` in `bodyFront`, bridge/toon.ts: back of the hood or hair, no face, no shirt front, hands behind the body), and the check fails "seen from behind" unless that person is `extra`. Introduce a person from ahead of them or from the side. Copy `backTo()` and the `heading` field from serum/world.ts and serum/story.ts into every new world.
+- **Ice, rubble and wreckage are never boxes.** Rows of same-size `BoxGeometry` slabs with a bright blue texture, lying on top of the snow, read as toy blocks ("no ships till spring", 0:17). Pressure ice is `iceRubble()` (serum/ssets.ts): snow hummocks with irregular pale blades of ice sunk into them, in wandering lines that get smaller toward the horizon. Any pile of broken material (ice, rock, timber, masonry) is built from irregular pieces (`rockGeo`) of mixed sizes, half buried in what they sit on, in the colours of that material in that light. Before using `BoxGeometry` for anything that is not sawn or built, stop.
+- **A frozen sea needs something that says "sea".** Flat white to the horizon reads as a snowfield. The Nome set now has pack-ice pans and dark frozen cracks painted over the snow (`packIceTex`), a jetty on piles running out over the ice, and an upturned dory on the beach.
+- **A subject is never the colour of what is behind it.** The plane was pale tan on white snow under a warm sun and vanished ("taken apart", 0:20). The thing the line is about gets a strong, darker or saturated colour against its background (the plane is now red with yellow wings), parts a viewer knows (wheels, a cockpit, a tail, wings with ribs), and its loose parts sit apart from it, whole in frame, between the Shorts buttons (top 17 %) and the captions (from 61 %). Look at the subject in a greyscale still: if it merges with the background, recolour it.
+- **Read the shot comment against the cast.** The shot's own comment said "going away" with a face card in it. Any comment that says a person is seen going away, from behind or leaving gets restaged or that person marked `extra`.
 
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
