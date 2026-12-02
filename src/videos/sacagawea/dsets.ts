@@ -206,10 +206,7 @@ export function buildRoom(): RoomSet {
     for (const [z, y] of [[-1.4, 0], [-2.6, 0.18], [-3.8, 0.36]]) { bc.add(B(ox - 4.4, 0, z - 0.5, ox + 4.4, y, z + 0.5), floorM); for (const x of [-3.0, -1.0, 1.0, 3.0]) { bc.add(B(ox + x - 0.6, y, z + 0.2, ox + x + 0.6, y + 0.82, z + 0.45), oak); bc.add(B(ox + x - 0.62, y + 0.82, z + 0.1, ox + x + 0.62, y + 0.86, z + 0.5), dark); } }
     // the map: a framed board on the back wall above the speaker's desk
     bc.add(B(ox + MAP.x - MAP.w / 2 - 0.1, MAP.y - MAP.h / 2 - 0.1, z1 - 0.12, ox + MAP.x + MAP.w / 2 + 0.1, MAP.y + MAP.h / 2 + 0.1, z1 - 0.04), dark);
-    // a flag on a pole with a stand
-    bc.add(B(ox - 2.4, 0, z1 - 1.0, ox - 2.34, 2.8, z1 - 0.94), M("twPole", "#c9a23a")); bc.add(B(ox - 2.55, 0, z1 - 1.15, ox - 2.2, 0.1, z1 - 0.8), M("twPole", "#c9a23a"));
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.68), new THREE.MeshLambertMaterial({ map: (() => { const t = signTex("", "#ffffff", "#ffffff", 512, 320); const c = t.image as HTMLCanvasElement, g = c.getContext("2d")!; for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f2f2f2" : "#b3262b"; g.fillRect(0, k * 320 / 13, 512, 320 / 13 + 1); } g.fillStyle = "#2a3a6a"; g.fillRect(0, 0, 220, 172); g.fillStyle = "#ffffff"; [7, 6, 7, 6, 6, 6].forEach((n, row) => { for (let i = 0; i < n; i++) { g.beginPath(); g.arc(18 + (row % 2 ? 15 : 0) + i * 30, 15 + row * 28, 6, 0, 6.3); g.fill(); } }); /* 38 stars (1889) */ t.needsUpdate = true; return t; })(), side: THREE.DoubleSide }));
-    fl.rotation.y = Math.PI; fl.position.set(ox - 1.8, 2.4, z1 - 0.97); congress.add(fl);
+    // (no flag here: in 16:9 it peeked in beside the documents, cut by the frame edge)
     // tall windows in the side wall with daylight
     bc.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), plaster); bc.add(B(ox - w, 0, z0, ox + w, 1.0, z0 + 0.06), M("twWainscot", "#7a5a3e"));
     for (const x of [-2.6, 2.6]) { const wf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.0), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.5, 1.45) })); wf.position.set(ox + x, 2.0, z0 + 0.02); congress.add(wf); for (const sx of [-1, 1]) bc.add(B(ox + x + sx * 0.75 - 0.25, 0.9, z0 + 0.02, ox + x + sx * 0.75 + 0.25, 3.2, z0 + 0.12), drape); }

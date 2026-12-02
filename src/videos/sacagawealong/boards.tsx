@@ -49,15 +49,15 @@ export const BOARDS: Record<string, React.FC<G>> = {
   thebook: say([{ s: "2021", size: 150 }, { s: "Our Story of Eagle Woman", cue: [33, "book"], size: 80 }, { s: "\"THEY GOT IT WRONG\"", cue: [33, "they"], size: 130, col: RED }], { dark: true, m: 2 }),
   // ---------------- 8 three endings ----------------
   endings: say([{ s: "THREE ENDINGS", size: 96 }, { s: "1812 · the Missouri", cue: [34, "1812"], size: 110, col: RED }, { s: "1869 · Montana", cue: [34, "1869"], size: 110, col: GREEN }, { s: "1884 · Wyoming", cue: [34, "1884"], size: 110, col: BLUE }], { m: 0 }),
-  mobridge: say([{ s: "Mobridge, South Dakota", size: 90 }, { s: "\"somewhere near", cue: [35, "somewhere"], size: 110, col: RED }, { s: "old Fort Manuel\"", cue: [35, "old"], size: 110, col: RED }], { m: 0 }),
+  mobridge: say([{ s: "Mobridge, South Dakota", size: 90 }, { s: "a monument from schoolchildren", cue: [35, "monument"], size: 64 }, { s: "\"somewhere near", cue: [35, "somewhere"], size: 110, col: RED }, { s: "old Fort Manuel\"", cue: [35, "old"], size: 110, col: RED }], { m: 0 }),
   remains: say([{ s: "Her remains:", size: 110, col: "#fff" }, { s: "NEVER IDENTIFIED", cue: [36, "identified"], size: 150, col: RED }], { dark: true, m: 2 }),
   // kept left of x ~1400: the subscribe card and mascot are still on the right when this board comes in
   endq: ({ t, d, c }) => (
     <Paper tone="#141a2a"><Mv t={t} d={d} m={4}>
-      <At x={760} y={200} s={pop(t, 2)}><T size={56} col="#aeb6c8">One question</T></At>
-      <At x={760} y={340} s={pop(t, at([38, "written"], c))}><T size={84} col="#fff">A written record...</T></At>
-      <At x={760} y={500} s={pop(t, at([38, "memory"], c))}><T size={84} col="#fff">or a people's memory?</T></At>
-      <At x={760} y={680} s={pop(t, at([38, "which"], c))}><T size={84} col="#ffb347">Which one do you trust?</T></At>
+      <At x={800} y={200} s={pop(t, 2)}><T size={56} col="#aeb6c8">One question</T></At>
+      <At x={800} y={340} s={pop(t, at([38, "written"], c))}><T size={84} col="#fff">A written record...</T></At>
+      <At x={800} y={500} s={pop(t, at([38, "memory"], c))}><T size={84} col="#fff">or a people's memory?</T></At>
+      <At x={800} y={680} s={pop(t, at([38, "which"], c))}><T size={76} col="#ffb347">Which one do you trust?</T></At>
     </Mv></Paper>
   ),
 };
