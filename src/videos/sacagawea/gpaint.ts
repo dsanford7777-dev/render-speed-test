@@ -3,7 +3,7 @@
 // holds only the middle 1.6 m of the 2.6 m board, an overlay sits on the top band, and the captions cover the bottom.
 import { ctex } from "../bridge/paint";
 import { fitText, oldPaper } from "./dpaint";
-export type PageKind = "journal" | "list" | "burial" | "map2" | "map3";
+export type PageKind = "journal" | "list" | "list0" | "burial" | "map2" | "map3";
 const SERIF = "Georgia, 'DejaVu Serif', serif";
 import { PG, MX, MY } from "./pages";
 export { onPage, PG } from "./pages";
@@ -19,13 +19,13 @@ export const page = (kind: PageKind) => ctex("sgPage3_" + kind, 1300, 880, (g, r
     hand("died of a putrid fever.", 650, 436, 37); rule(462, 380, 920, 0.3);
     hand("she was a good and the best", 650, 498, 35); hand("Woman in the fort, aged abt 25", 650, 546, 35); rule(572, 380, 920, 0.3);
     hand("she left a fine infant girl.", 650, 606, 33);
-  } else if (kind === "list") {
+  } else if (kind === "list" || kind === "list0") {
     // William Clark's cash book, 1825-28: the men (and one woman) of the expedition and what became of them
     fitText(g, "CAPT. CLARK'S LIST · 1825–28", 650, 190, 32, 600, "#4a3a2a", undefined, "900"); rule(220);
-    const rows: [string, string][] = [["Capt. Lewis", "Dead"], ["Tous. Charbono", "Mand."], ["Se car ja we au", "Dead"]];
+    const rows: [string, string][] = [["Capt. Lewis", "Dead"], ["Tous. Charbono", "Mand."], ["Se car ja we au", kind === "list0" ? "" : "Dead"]];
     rows.forEach(([n, v], i) => { const y = 290 + i * 90, big = i === 2; g.font = `italic ${big ? 700 : 400} ${big ? 46 : 38}px ${SERIF}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#1e1a22"; g.fillText(n, 360, y);
       g.textAlign = "right"; g.fillStyle = big ? "#b0201c" : "#1e1a22"; g.fillText(v, 930, y); rule(y + 34, 360, 940, 0.35); });
-    g.strokeStyle = "#b0201c"; g.lineWidth = 6; g.beginPath(); g.ellipse(868, 470, 84, 40, -0.04, 0, 6.3); g.stroke();
+    if (kind === "list") { g.strokeStyle = "#b0201c"; g.lineWidth = 6; g.beginPath(); g.ellipse(868, 470, 84, 40, -0.04, 0, 6.3); g.stroke(); }
   } else if (kind === "burial") {
     // the mission's burial book, April 1884, in Rev. John Roberts's hand
     fitText(g, "BURIALS · SHOSHONE AGENCY", 650, 190, 32, 600, "#4a3a2a", undefined, "900"); rule(220);

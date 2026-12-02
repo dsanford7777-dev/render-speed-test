@@ -119,7 +119,7 @@ const raw: RawShot[] = [
   D2(6, null, "journey"), D2(6, "when", "pay"),
   D3(7, null, "sac2"), D2(7, "horses", "horses"),
   D2(8, null, "peace"),
-  D3(9, null, "clarkL"), D2(9, "nicknamed", "pomp"),
+  D3(9, null, "sac"), D2(9, "nicknamed", "pomp"),
   // 2 Fort Manuel
   D2(10, null, "stl"), D3(10, "two", "couple"), D2(10, "sickly", "sickly"),
   D3(11, null, "fort"), D3(11, "upriver", "river"),
@@ -127,7 +127,7 @@ const raw: RawShot[] = [
   D3(13, null, "journal"), D3(13, "died", "window"), D3(13, "she", "best"), D2(13, "left", "girl"),
   D3(14, null, "fortdusk"), D2(14, "no", "nograve"),
   // 3 one word
-  D2(15, null, "guardian"), D3(15, "william", "clark"),
+  D2(15, null, "guardian"),
   D3(16, null, "clarkL"), D3(16, "next", "dead"),
   D2(17, null, "settles"),
   // 4 no name
@@ -135,7 +135,7 @@ const raw: RawShot[] = [
   D2(19, null, "n1920"),
   D2(20, null, "heroine"), D3(20, "wyoming", "windriver"),
   // 5 Porivo
-  D3(21, null, "porivo"), D2(21, "chief", "chief"),
+  D3(21, null, "porivo"), D2(21, "called", "chief"),
   D2(22, null, "life"),
   D3(23, null, "tale"),
   D3(24, null, "burial"), D3(24, "wrote", "book"),

@@ -24,7 +24,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
   hook: R("hook", far(1.25)), stone84: R("stone84", far(1.15)), clerk: R("clerk"), clerk2: R("clerk"), elder: R("elder", far(1.4)), elder2: R("elder", far(1.5)), three: R("three"), three2: R("three"),
   wives: R("wives"), wives2: R("wives"), couple: R("couple"), fort: R("fort"), fort2: R("fort"), river: R("river"), fort3: R("river"), write: R("write", far(1.3)), journal: R("journal"), window: R("window"), best: R("best", far(1.4)),
-  clark: R("clark"), clarkL: R("clark", far(1.15)), dead: R("dead"), noname: R("noname"), windriver: R("windriver"), porivo: R("porivo"), porivo2: R("porivo", far(1.15)), tale: R("tale"), burial: R("burial"), book: R("book"),
+  clark: R("clark"), clarkL: R("clark", (st) => ({ ...far(1.15)(st), page: "list0" })), dead: R("dead"), noname: R("noname"), windriver: R("windriver"), porivo: R("porivo"), porivo2: R("porivo", far(1.15)), tale: R("tale"), burial: R("burial"), book: R("book"),
   said: R("said"), raised: R("raised"), council: R("council"), map3: R("map3"),
   // ---------------- the long-form's own ----------------
   // the subscribe asks (card and mascot on the right): the mission in the sagebrush, the chapel kept to the left of frame

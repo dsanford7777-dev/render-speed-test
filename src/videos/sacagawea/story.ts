@@ -55,7 +55,7 @@ export type St3 = {
   tools?: Tool[]; canes?: Cane[]; cards?: Card[]; puffs?: Puff[];
   posign?: boolean; plate?: boolean;
   /** the wall board's page */
-  page?: "journal" | "list" | "burial" | "map2" | "map3";
+  page?: "journal" | "list" | "list0" | "burial" | "map2" | "map3";
   /** the grave at the mission: the fresh mound with a wooden cross (1884, the default) or the granite headstone (today) */
   grave?: "mound" | "stone";
   /** the lamp lamp-lit shadows fall from */

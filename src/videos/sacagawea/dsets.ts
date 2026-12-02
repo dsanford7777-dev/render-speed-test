@@ -215,7 +215,7 @@ export function buildRoom(): RoomSet {
     for (const x of [-2.6, 2.6]) { const wf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.0), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.5, 1.45) })); wf.position.set(ox + x, 2.0, z0 + 0.02); congress.add(wf); for (const sx of [-1, 1]) bc.add(B(ox + x + sx * 0.75 - 0.25, 0.9, z0 + 0.02, ox + x + sx * 0.75 + 0.25, 3.2, z0 + 0.12), drape); }
     for (const z of [-3.6, -0.8]) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.6, 1.55) })); wn.rotation.y = -Math.PI / 2; wn.position.set(ox + w - 0.02, 1.9, z); congress.add(wn); } }
   bc.build(congress, true);
-  const map = new THREE.MeshLambertMaterial({ map: page("journal") }), mapTx = { journal: page("journal"), list: page("list"), burial: page("burial"), map2: page("map2"), map3: page("map3") }; void doc;
+  const map = new THREE.MeshLambertMaterial({ map: page("journal") }), mapTx = { journal: page("journal"), list: page("list"), list0: page("list0"), burial: page("burial"), map2: page("map2"), map3: page("map3") }; void doc;
   { const mp = new THREE.Mesh(new THREE.PlaneGeometry(MAP.w, MAP.h), map); mp.rotation.y = Math.PI; mp.position.set(ox + MAP.x, MAP.y, z1 - 0.13); congress.add(mp); }
   // ---- Dexter's study: panelled plaster, bookshelves, a window, a tall standing desk with a candle, a quill and ink, and
   // the page board on the back wall above the desk (it shows the page he is on: his book's opening, then the page of stops) ----
