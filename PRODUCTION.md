@@ -203,6 +203,17 @@ All three were already rules (card actors face the lens, Dec 1; no blocks, Nov 1
 
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
+### Added Dec 2 (Sacagawea Short + long-form #21)
+- **A Short's shots reused in 16:9 show more of the room.** The widened frame caught a wall flag beside the journal and the list, sharp and cut by the frame edge; it cost a second full render. Before the long-form render, look at a full-size still of the first and last frame of every reused document or close-up shot, not only the middle.
+- **A reused shot brings its props with it.** Clark's study had the finished list on the wall, "Dead" already ringed, two shots before the narration got there. When a shot is reused earlier than its reveal, give it its own prop state (`page: "list0"` here).
+- **After aligning, list every shot under 45 frames.** A cut cued on a word the aligner squeezed (a name after a colon, a two-word tag) made two 1-second shots. Move the cue to an earlier word or fold the beat into the board before it.
+- **Checklist boards with a top banner use motion 2 or 3 (slide).** Motion 0 zooms in and pushes the banner into the top edge late in the shot.
+- **Nothing near a grave shows shock or pain, and no card or mascot sits over the headstone.** Faces are stern or a closed smile; the subscribe asks and the end hook play over another set (the mission chapel).
+- **A board never sits empty.** If the first row is cued more than a second in, give it a small lead-in row.
+- **Page textures: text inside x 340..960, y 150..620** (`pages.ts`, no three.js import so `scripts/shots.mjs` can load the story).
+- **A new light name also needs a row in the View3D grade table**, or the render dies with "reading 'ky'".
+- **Cloud sessions:** `qa.mjs` and `stills.mjs` need `BROWSER_EXE=/usr/bin/google-chrome`; without it the check "passes" with 0 frames measured. A report that says 0 frames is a failed run. A 5.5-minute long-form takes about an hour to render (20 chunks).
+
 ## Fixing a video after it's rendered or uploaded (Nov 16)
 - **Patch a few shots instead of re-rendering:** push `render.json` with `"range": [first, last]` (frames of the shots to fix; cuts are hard, so a shot runs from its `a` to the next shot's `a` − 1), then push `splice.json` `{"base": <final release>, "patch": <range release>, "frames": [first, last], "composition": ...}`. The Splice workflow swaps those frames in, keeps the base audio, checks the frame count, and releases `<Comp>-<date>-patch`. Render patches on Actions (`render.json` with a range), not locally: the release must come from the same pipeline as the base video.
 - **YouTube can't swap the file of an existing upload.** Upload the fixed release as a new video, then push `manage.json` (Edit or delete uploaded videos workflow, `scripts/youtube_manage.py`): `replace_text` fixes links in other videos' descriptions; `delete` removes the old upload only if its exact title matches. Also drop the old id from `pending-comments.json`.
