@@ -263,6 +263,6 @@ export const ITEMS = (): Item[] => ([
   { key: "hid", kind: "pill", text: "BULLS EYE", sub: "a Hidatsa elder, 1923", f0: W(9, "hidatsa"), f1: B("elder"), y: 22, size: 84 },
   { key: "wrong", kind: "stamp", text: "BOTH WRONG?", f0: W(9, "both"), f1: B("council"), y: 23, rot: -4, bg: "#e0332e", fg: "#ffffff", size: 116 },
   { key: "1869", kind: "stamp", text: "1869 · MONTANA", f0: W(10, "1869"), f1: B("map3"), y: 23, rot: 3, bg: "#2f8a4a", fg: "#ffffff", size: 100 },
-  { key: "q", kind: "call", text: "1812? 1869? 1884?", f0: W(11, "so"), f1: B("which"), y: 60, fg: "#ffd166", size: 96 },
+  { key: "q", kind: "call", text: "1812? 1869? 1884?", f0: W(11, "so"), f1: B("which"), y: 50, fg: "#ffd166", size: 96 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 void Rv; void BOARD; void DSK;

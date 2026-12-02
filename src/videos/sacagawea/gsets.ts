@@ -22,7 +22,7 @@ const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; 
 export type Cemetery = { mound: THREE.Group; stone: THREE.Group };
 export const cemetery = (G: THREE.Object3D, ox: number): Cemetery => {
   const b = new Batch(), mound = new THREE.Group(), stone = new THREE.Group(); G.add(mound, stone);
-  const rail = lam("sgFence", () => ({ map: planksHD(), color: "#d8d0c0" })), wood = lam("sgCross", () => ({ map: planksHD(), color: "#a89c88" })), sod = M("sgSod", "#76763f"), earth = M("sgEarth", "#7a5a40"), slab = M("sgSlab", "#9a968e");
+  const rail = lam("sgFence", () => ({ map: planksHD(), color: "#d8d0c0" })), wood = lam("sgCross", () => ({ map: planksHD(), color: "#a89c88" })), sod = M("sgSod2", "#56542f"), earth = M("sgEarth", "#7a5a40"), slab = M("sgSlab", "#9a968e");
   const { x0, x1, z0, z1 } = CEM;
   // the fence: posts every 2 m, two rails; an opening in the front for the path to the grave
   const post = (x: number, z: number) => b.add(Bx(ox + x - 0.06, 0, z - 0.06, ox + x + 0.06, 1.05, z + 0.06), rail);
