@@ -231,7 +231,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     : { light: "mission", dof: 0, focus: Ms(0, 3, CHAPEL_Z), cam: mv(s, f, { pos: Ms(-1.2, 3.2, CHAPEL_Z - 17), look: Ms(0, 2.2, CHAPEL_Z), fov: 54, roll: 0.02 }, { pos: Ms(-0.8, 3.0, CHAPEL_Z - 15.5), look: Ms(0, 2.2, CHAPEL_Z), fov: 54, roll: 0.0 }), subjects: [["the mission", Ms(0, 4, CHAPEL_Z - 0.4), 1]] }),
 };
 /** the house kit, for the long-form */
-export { clamp01, smooth, expo, L3, move, orb, orbit, snap, kick, t as secs, P, walker, horse, add, head, hookCam, pageCam, at, BOARD, GR, FACE, L84, NAME, RB, G1, G2, PV, E1, E2, KID, WR, WR2, TBL, HAND, DSK, CLK, GATE, WINDOW, smoke, Ms, WIN_K, LAMP_K };
+export { clamp01, smooth, expo, L3, move, orb, orbit, snap, kick, t as secs, P, walker, horse, add, head, hookCam, stoneState, pageCam, at, BOARD, GR, FACE, L84, NAME, RB, G1, G2, PV, E1, E2, KID, WR, WR2, TBL, HAND, DSK, CLK, GATE, WINDOW, smoke, Ms, WIN_K, LAMP_K };
 
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
 export const specAt = (s: ShotDef, f: number): St3 => {

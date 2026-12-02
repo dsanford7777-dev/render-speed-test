@@ -36,6 +36,7 @@ import { Dexter, DEXTER_FRAMES } from "./videos/dexter/Dexter";
 import { DexterLong, DexterThumb, DEXTERLONG_FRAMES } from "./videos/dexterlong/DexterLong";
 import { Dubois, DUBOIS_FRAMES } from "./videos/dubois/Dubois";
 import { Sacagawea, SACAGAWEA_FRAMES } from "./videos/sacagawea/Sacagawea";
+import { SacagaweaLong, SacagaweaThumb, SACAGAWEALONG_FRAMES } from "./videos/sacagawealong/SacagaweaLong";
 import { DuboisLong, DuboisThumb, DUBOISLONG_FRAMES } from "./videos/duboislong/DuboisLong";
 import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
@@ -100,6 +101,8 @@ const DexterLongPadded = padded(DexterLong);
 const DexterThumbPadded = padded(DexterThumb);
 const DuboisPadded = padded(Dubois);
 const SacagaweaPadded = padded(Sacagawea);
+const SacagaweaLongPadded = padded(SacagaweaLong);
+const SacagaweaThumbPadded = padded(SacagaweaThumb);
 const DuboisLongPadded = padded(DuboisLong);
 const DuboisThumbPadded = padded(DuboisThumb);
 const BomberPadded = padded(Bomber);
@@ -201,6 +204,10 @@ export const Root: React.FC = () => (<>
   <Composition id="DexterLongPadded" component={DexterLongPadded} durationInFrames={DEXTERLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="DexterThumb" component={DexterThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
   <Composition id="DexterThumbPadded" component={DexterThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="SacagaweaLong" component={SacagaweaLong} durationInFrames={SACAGAWEALONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="SacagaweaLongPadded" component={SacagaweaLongPadded} durationInFrames={SACAGAWEALONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="SacagaweaThumb" component={SacagaweaThumb} durationInFrames={10} fps={30} width={1920} height={1080} />
+  <Composition id="SacagaweaThumbPadded" component={SacagaweaThumbPadded} durationInFrames={10 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Sacagawea" component={Sacagawea} durationInFrames={SACAGAWEA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="SacagaweaPadded" component={SacagaweaPadded} durationInFrames={SACAGAWEA_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Dubois" component={Dubois} durationInFrames={DUBOIS_FRAMES} fps={30} width={1080} height={1920} />
