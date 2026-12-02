@@ -189,6 +189,10 @@ Fixed in the code the same day (Peigneur world and the shared `bridge/scenery.ts
 - **Maps for a long route:** draw the whole route once, then a close-up frame for the part the story happens in (`frame: SOUND` in serumlong/boards.tsx). Leg labels take explicit positions; midpoints of short legs land on top of each other.
 - **Chapter tags on the right** cover the top-right corner of boards for ~4 s; keep labels out of it.
 
+### Added Dec 1 (Daniel's frame from the posted Lost Dutchman long-form, 1:22 "tall tales": "We've got to fix this graphic")
+- **A seated person at a desk sits on a chair, and the chin clears the desk top.** Bicknell sat on nothing, sunk so the desk edge cut through his mouth, with one leg dangling between the pedestals. Sit cards behind a desk get a chair under them and their position raised to its seat (`bp` y 0.36 in dutchman/story.ts), and the desk gets a modesty panel so the legs don't show. Check every desk shot in a still: the whole face above the desk edge.
+- **A wall board is whole in frame or out of it.** The same shot cut the Chronicle page at the top and right edges. In 16:9, frame the person to one side and the page whole on the other (dutchmanlong `writer`); in 9:16, aim away from it.
+
 If one of these can't be fixed in a reasonable time, the shot is restaged or cut so the problem is gone. The report to Daniel after an upload should have nothing under "weak spots".
 
 ## Fixing a video after it's rendered or uploaded (Nov 16)

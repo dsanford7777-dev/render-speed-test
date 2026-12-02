@@ -334,6 +334,11 @@ export function buildRoom(): RoomSet {
   // ---- the newspaper office: board walls, a desk with paper and an inkstand, a type case, the wall board ----
   { const S = dress.news, sb = new Batch(), wallN = lam("ldNewsWall", () => ({ map: planksHD(), color: "#b8a888" })); walls(sb, wallN, M("ldCeilN", "#d8d0bc"));
     const [dx, , dz] = DESK; sb.add(B(ox + dx - 0.8, 0.74, dz - 0.4, ox + dx + 0.8, 0.8, dz + 0.4), wood); sb.add(B(ox + dx - 0.75, 0, dz - 0.35, ox + dx - 0.25, 0.74, dz + 0.35), wood); sb.add(B(ox + dx + 0.72, 0, dz - 0.35, ox + dx + 0.78, 0.74, dz + 0.35), wood);
+    // a modesty panel across the front (it hides the seated writer's legs) and his chair behind the desk (Daniel, Dec 1: the
+    // writer sat on nothing, sunk to the mouth behind the desk, one leg dangling between the pedestals)
+    sb.add(B(ox + dx - 0.25, 0.22, dz - 0.37, ox + dx + 0.74, 0.74, dz - 0.33), wood);
+    sb.add(B(ox + dx - 0.26, 0.46, dz + 0.4, ox + dx + 0.26, 0.51, dz + 0.9), wood); for (const [cx, cz] of [[-0.23, 0.43], [0.23, 0.43], [-0.23, 0.87], [0.23, 0.87]]) sb.add(B(ox + dx + cx - 0.025, 0, dz + cz - 0.025, ox + dx + cx + 0.025, 0.46, dz + cz + 0.025), wood);
+    sb.add(B(ox + dx - 0.26, 0.51, dz + 0.87, ox + dx + 0.26, 1.08, dz + 0.92), wood);
     sb.add(B(ox + dx - 0.2, 0.8, dz - 0.25, ox + dx + 0.3, 0.81, dz + 0.1), M("ldPaperM", "#f2ecdc")); sb.add(new THREE.CylinderGeometry(0.05, 0.06, 0.08, 10).translate(ox + dx + 0.5, 0.84, dz), M("ldInk", "#1e1a22"));
     sb.add(B(ox - 3.6, 0, z1 - 0.6, ox - 2.4, 1.3, z1 - 0.05), dark);
     sb.add(B(ox + MAP.x - MAP.w / 2 - 0.08, MAP.y - MAP.h / 2 - 0.08, z1 - 0.1, ox + MAP.x + MAP.w / 2 + 0.08, MAP.y + MAP.h / 2 + 0.08, z1 - 0.03), dark);

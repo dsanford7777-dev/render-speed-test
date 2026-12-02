@@ -26,7 +26,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- straight from the Short ----------------
   mountain: R("mountain", (st) => ({ ...st, subjects: [["the mountain", FACE_AT(-14, 0.55), 20]] })), gone: R("gone"), born: R("born"), bottom: R("bottom"), waltz: R("waltz"), stash: R("stash", (st) => { const g = far(st, 1.25); return { ...g, cam: { ...g.cam, look: add(g.cam.look, 0, -0.14, 0), pos: add(g.cam.pos, 0, 0.05, 0) } }; }), never: R("never", (st) => far(st, 1.3)),
   dutchman: R("dutchman"), flood: R("flood"), julia: R("julia", (st) => far(st, 1.15)), bedside: R("bedside"), died: R("died", (st) => far(st, 1.2)), box: R("box", (st) => far(st, 1.2)),
-  sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer", (st) => far(st, 1.3)), chronicle: R("chronicle", (st) => far(st, 0.8)),
+  sure: R("sure"), looking: R("looking"), nothing: R("nothing"), maps: R("maps"), writer: R("writer", (st, s, f) => ({ ...st, dof: 0.3,
+    // 16:9: Bicknell at his desk on the left, the Chronicle page whole on the wall to the right (Dec 1: the page was cut by the frame edge)
+    cam: { ...st.cam, ...mv(s, f, { pos: Rm(0.15, 1.45, -0.9), look: Rm(-0.1, 1.38, 3.0), fov: 40, roll: 0.03 }, { pos: Rm(0.1, 1.45, -0.6), look: Rm(-0.1, 1.38, 3.0), fov: 40, roll: -0.02 }) } })), chronicle: R("chronicle", (st) => far(st, 0.8)),
   ruth: R("ruth"), map: R("map", (st) => far(st, 1.2)), thousands: R("thousands"), twist: R("twist"), volcano: R("volcano", (st) => far(st, 1.0)), wrong: R("wrong", (st) => ({ ...st, subjects: [] })),
   foot: R("foot"), year: R("year"), mammoth: R("mammoth"), dry: R("dry"), q: R("q", (st) => far(st, 1.2)), today: R("today"), drive: R("drive"), up: R("up"),
   // the mountain again at sunset, from further along

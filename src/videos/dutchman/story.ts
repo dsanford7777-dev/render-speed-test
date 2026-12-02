@@ -225,10 +225,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: add(mp, -0.3, 0.35, -3.5), look: add(mp, -0.3, 0.3, 0.5), fov: 56, roll: -0.05 }, { pos: add(mp, -0.3, 0.35, -3.1), look: add(mp, -0.3, 0.3, 0.5), fov: 56, roll: 0.03 }), f, W(4, "maps"), 0.6),
       subjects: [["the map", mp, 0.12], ["Julia", head(jp), 0.25]] }; },
   // Then a writer with a taste for tall tales: the newspaper office, Bicknell at his desk, grinning as he writes
-  writer: (s, f) => { const bp = Rm(DESK[0], 0.05, DESK[2] + 0.55);
+  writer: (s, f) => { const bp = Rm(DESK[0], 0.36, DESK[2] + 0.62); // on the chair: chin clear of the desk top
     return { light: "news", dof: 0.7, focus: head(bp, 0.85), page: "chronicle", key: Rm(0, 2.4, 1),
       people: [P("bicknell", bp, "grin", 0, { mode: "sit", hw: [Rm(DESK[0] + 0.05, 0.84, DESK[2] - 0.05)] })],
-      cam: mv(s, f, { pos: add(bp, -1.3, 1.25, -2.6), look: add(bp, 0, 0.9, 0), fov: 52, roll: 0.05 }, { pos: add(bp, -1.0, 1.2, -2.2), look: add(bp, 0, 0.9, 0), fov: 52, roll: -0.03 }),
+      cam: mv(s, f, { pos: add(bp, -1.3, 1.25, -2.6), look: add(bp, 0.15, 0.9, 0), fov: 52, roll: 0.05 }, { pos: add(bp, -1.0, 1.2, -2.2), look: add(bp, 0.15, 0.9, 0), fov: 52, roll: -0.03 }),
       subjects: [["Bicknell", head(bp, 0.85), 0.25]] }; },
   // ...put the story in the San Francisco Chronicle: the page on the wall board, close
   chronicle: (s, f) => ({ light: "news", dof: 0.5, focus: BOARD, page: "chronicle", key: Rm(0, 2.4, 1),
