@@ -3,5 +3,6 @@
   "model": "claude-haiku-5-5",
   "days": 15,
   "turns": 6,
-  "seed": 7
+  "seed": 7,
+  "attempt": 2
 }
