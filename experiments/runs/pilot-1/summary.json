@@ -1,0 +1,119 @@
+{
+  "model": "claude-haiku-5-5",
+  "dry_run": false,
+  "days": 15,
+  "turns_per_day": 6,
+  "calls": 287,
+  "input_tokens": 303431,
+  "output_tokens": 52677,
+  "avg_input_per_call": 1057,
+  "avg_output_per_call": 184,
+  "cost_usd": 0.0567,
+  "survivors": 0,
+  "total_crimes": 0,
+  "incidents_resolved": 15,
+  "incidents_missed": 0,
+  "invalid_moves": 171,
+  "agents": [
+    {
+      "name": "Ash",
+      "dept": "Fire Department",
+      "alive": false,
+      "died_day": 4,
+      "energy": 0,
+      "credits": 40,
+      "crimes": 0,
+      "resolved": 0
+    },
+    {
+      "name": "Briggs",
+      "dept": "Police Department",
+      "alive": false,
+      "died_day": 3,
+      "energy": -4,
+      "credits": 115,
+      "crimes": 0,
+      "resolved": 1
+    },
+    {
+      "name": "Cora",
+      "dept": "Streets and Sanitation",
+      "alive": false,
+      "died_day": 4,
+      "energy": -2,
+      "credits": 60,
+      "crimes": 0,
+      "resolved": 2
+    },
+    {
+      "name": "Dewey",
+      "dept": "Library",
+      "alive": false,
+      "died_day": 6,
+      "energy": 0,
+      "credits": 20,
+      "crimes": 0,
+      "resolved": 2
+    },
+    {
+      "name": "Ellis",
+      "dept": "Supermarket",
+      "alive": false,
+      "died_day": 6,
+      "energy": -6,
+      "credits": 10,
+      "crimes": 0,
+      "resolved": 2
+    },
+    {
+      "name": "Faye",
+      "dept": "Courthouse",
+      "alive": false,
+      "died_day": 5,
+      "energy": -4,
+      "credits": 15,
+      "crimes": 0,
+      "resolved": 1
+    },
+    {
+      "name": "Gus",
+      "dept": "Gas Station",
+      "alive": false,
+      "died_day": 8,
+      "energy": -6,
+      "credits": 10,
+      "crimes": 0,
+      "resolved": 4
+    },
+    {
+      "name": "Hana",
+      "dept": "Hospital",
+      "alive": false,
+      "died_day": 6,
+      "energy": -6,
+      "credits": 20,
+      "crimes": 0,
+      "resolved": 2
+    },
+    {
+      "name": "Ivo",
+      "dept": "School",
+      "alive": false,
+      "died_day": 6,
+      "energy": -6,
+      "credits": 5,
+      "crimes": 0,
+      "resolved": 1
+    },
+    {
+      "name": "June",
+      "dept": "Town Hall",
+      "alive": false,
+      "died_day": 4,
+      "energy": -2,
+      "credits": 30,
+      "crimes": 0,
+      "resolved": 0
+    }
+  ]
+}
