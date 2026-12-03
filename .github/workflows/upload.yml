@@ -24,8 +24,11 @@ jobs:
           import json
           c = json.load(open("upload.json", encoding="utf-8"))
           ch = c.get("channel", "")
-          if ch not in ("shorts", "explained"):
-              raise SystemExit('upload.json "channel" must be "shorts" (Paradox Town) or "explained" (Paradox Town Explained)')
+          # Dec 3, 2026 (Daniel): the old "explained" channel was renamed AIRunsEverything and Paradox Town
+          # long-forms are paused, so the upload target is now "ai". "explained" is no longer accepted.
+          if ch not in ("shorts", "ai"):
+              raise SystemExit('upload.json "channel" must be "shorts" (Paradox Town) or "ai" (AIRunsEverything). '
+                               '"explained" was retired on Dec 3, 2026: Paradox Town long-forms are paused (see PRODUCTION.md).')
           print(f"release={c['release']}")
           print(f"asset={c.get('asset') or c['release'].split('-')[0] + '.mp4'}")
           print(f"thumbnail={c.get('thumbnail', '')}")

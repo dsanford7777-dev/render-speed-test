@@ -1,7 +1,7 @@
 """Edit or delete videos that are already uploaded.
 
 Reads manage.json: a list of actions, run in order:
-  {"channel": "shorts"|"explained", "videoId": "...", "action": "replace_text", "find": "...", "replace": "..."}
+  {"channel": "shorts"|"ai", "videoId": "...", "action": "replace_text", "find": "...", "replace": "..."}
       replaces text in the description (fails if `find` isn't there); everything else is resent unchanged
   {"channel": ..., "videoId": "...", "action": "delete", "title": "<exact current title>"}
       deletes the video, only if its current title matches exactly (guards against a wrong id)
@@ -16,7 +16,9 @@ import sys
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-TOKENS = {"shorts": "YT_REFRESH_SHORTS", "explained": "YT_REFRESH_EXPLAINED"}
+# "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
+# "explained" is kept only so entries queued before the rename still resolve.
+TOKENS = {"shorts": "YT_REFRESH_SHORTS", "ai": "YT_REFRESH_EXPLAINED", "explained": "YT_REFRESH_EXPLAINED"}
 SNIPPET_KEYS = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
 
 

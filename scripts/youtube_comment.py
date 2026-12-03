@@ -17,7 +17,9 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 PENDING = "pending-comments.json"
-TOKENS = {"shorts": "YT_REFRESH_SHORTS", "explained": "YT_REFRESH_EXPLAINED"}
+# "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
+# "explained" is kept only so entries queued before the rename still resolve.
+TOKENS = {"shorts": "YT_REFRESH_SHORTS", "ai": "YT_REFRESH_EXPLAINED", "explained": "YT_REFRESH_EXPLAINED"}
 
 
 def say(line: str) -> None:
