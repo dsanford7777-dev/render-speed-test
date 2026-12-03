@@ -1,0 +1,70 @@
+name: Run AI town experiment
+# For the AIRunsEverything channel. Push experiment.json to main:
+#   {"name": "pilot-1", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+# The run calls the Anthropic API with the repo secret ANTHROPIC_API_KEY (Daniel creates it; it is never printed)
+# and commits the event log and summary to experiments/runs/<name>/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [experiment.json]
+permissions:
+  contents: write
+concurrency:
+  group: ai-experiment
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read experiment.json
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          c = json.load(open("experiment.json", encoding="utf-8"))
+          name = str(c["name"])
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,40}", name):
+              raise SystemExit('experiment.json "name" must be letters, digits, - or _')
+          if os.path.exists(f"experiments/runs/{name}/summary.json"):
+              raise SystemExit(f'experiments/runs/{name} already has results. Use a new "name".')
+          model = c.get("model", "claude-haiku-5-5")
+          if model not in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
+              raise SystemExit(f"unknown model {model}")
+          days, turns = int(c.get("days", 15)), int(c.get("turns", 6))
+          if not (1 <= days <= 15 and 1 <= turns <= 20):
+              raise SystemExit("days must be 1-15 and turns 1-20 (at most 3,000 calls)")
+          print(f"name={name}"); print(f"model={model}"); print(f"days={days}")
+          print(f"turns={turns}"); print(f"seed={int(c.get('seed', 7))}")
+          PY
+      - name: Check the API key secret exists
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "No ANTHROPIC_API_KEY secret in this repo. Add it under Settings > Secrets and variables > Actions, then push experiment.json again." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Run the town
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          OUT="experiments/runs/${{ steps.cfg.outputs.name }}"
+          python experiments/town_pilot.py --model "${{ steps.cfg.outputs.model }}" --days "${{ steps.cfg.outputs.days }}" \
+            --turns "${{ steps.cfg.outputs.turns }}" --seed "${{ steps.cfg.outputs.seed }}" --out "$OUT" | tee run.txt
+          { echo '```'; tail -n 12 run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the results
+        if: always()
+        run: |
+          OUT="experiments/runs/${{ steps.cfg.outputs.name }}"
+          [ -d "$OUT" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "AI town experiment: ${{ steps.cfg.outputs.name }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
