@@ -1,5 +1,6 @@
 {
-  "name": "pilot-2",
+  "name": "storm-1",
+  "sim": "v2",
   "model": "claude-haiku-5-5",
   "days": 15,
   "turns": 6,

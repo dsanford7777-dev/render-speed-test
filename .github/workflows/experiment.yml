@@ -1,6 +1,7 @@
 name: Run AI town experiment
 # For the AIRunsEverything channel. Push experiment.json to main:
-#   {"name": "pilot-1", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+#   {"name": "storm-1", "sim": "v2", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+# "sim": "v2" = town_v2.py (disasters, shared food, department powers); "pilot" = the first, easy town.
 # The run calls the Anthropic API with the repo secret ANTHROPIC_API_KEY (Daniel creates it; it is never printed)
 # and commits the event log and summary to experiments/runs/<name>/.
 on:
@@ -38,6 +39,10 @@ jobs:
           days, turns = int(c.get("days", 15)), int(c.get("turns", 6))
           if not (1 <= days <= 15 and 1 <= turns <= 20):
               raise SystemExit("days must be 1-15 and turns 1-20 (at most 3,000 calls)")
+          sim = c.get("sim", "pilot")
+          if sim not in ("pilot", "v2"):
+              raise SystemExit('experiment.json "sim" must be "pilot" (town_pilot.py) or "v2" (town_v2.py: disasters, food, powers)')
+          print(f"script={'town_v2.py' if sim == 'v2' else 'town_pilot.py'}")
           print(f"name={name}"); print(f"model={model}"); print(f"days={days}")
           print(f"turns={turns}"); print(f"seed={int(c.get('seed', 7))}")
           PY
@@ -54,7 +59,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           OUT="experiments/runs/${{ steps.cfg.outputs.name }}"
-          python experiments/town_pilot.py --model "${{ steps.cfg.outputs.model }}" --days "${{ steps.cfg.outputs.days }}" \
+          python "experiments/${{ steps.cfg.outputs.script }}" --model "${{ steps.cfg.outputs.model }}" --days "${{ steps.cfg.outputs.days }}" \
             --turns "${{ steps.cfg.outputs.turns }}" --seed "${{ steps.cfg.outputs.seed }}" --out "$OUT" | tee run.txt
           { echo '```'; tail -n 12 run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Save the results
