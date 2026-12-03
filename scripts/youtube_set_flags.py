@@ -1,6 +1,6 @@
 """Set "Altered content" = Yes and English language on videos that are already uploaded.
 
-Reads video-flags.json: [{"channel": "shorts"|"explained", "videoId": "..."}]. For each video it
+Reads video-flags.json: [{"channel": "shorts"|"ai", "videoId": "..."}]. For each video it
 fetches the current snippet and status and sends them back with containsSyntheticMedia = true and
 defaultLanguage / defaultAudioLanguage = "en". Everything else (title, tags, privacy, publishAt)
 is resent unchanged, because videos.update clears any field it isn't given.
@@ -12,7 +12,9 @@ import sys
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-TOKENS = {"shorts": "YT_REFRESH_SHORTS", "explained": "YT_REFRESH_EXPLAINED"}
+# "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
+# "explained" is kept only so entries queued before the rename still resolve.
+TOKENS = {"shorts": "YT_REFRESH_SHORTS", "ai": "YT_REFRESH_EXPLAINED", "explained": "YT_REFRESH_EXPLAINED"}
 SNIPPET_KEYS = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
 STATUS_KEYS = ("privacyStatus", "publishAt", "license", "embeddable", "publicStatsViewable",
                "selfDeclaredMadeForKids", "containsSyntheticMedia")

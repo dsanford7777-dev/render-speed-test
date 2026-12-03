@@ -4,7 +4,7 @@ This file and the Claude project doc `claude/production-checklist.md` hold the s
 
 ## Long-forms are paused: Shorts only (Daniel, Dec 3, 2026)
 - **Do not script, voice, render or upload a history long-form** until Daniel says to resume. Every "Short + long-form" and "long-form" step below is on hold; the notes stay for when they come back.
-- The `explained` channel (`UCx1xmhy5MastJ1ug1-KqygA`) was renamed **AIRunsEverything** and is now for AI-experiment videos. Its 20 history long-forms are unlisted. `upload.yml` refuses `"channel": "explained"` unless upload.json also has `"allowExplained": true`.
+- The `explained` channel (`UCx1xmhy5MastJ1ug1-KqygA`) was renamed **AIRunsEverything** and is now for AI-experiment videos. Its 20 history long-forms are unlisted. In `upload.json` that channel is now `"channel": "ai"`; `upload.yml` no longer accepts `"explained"`. It still uses the secret named `YT_REFRESH_EXPLAINED` (same channel, same token).
 - Short descriptions carry **no long-form link** (the "full story" lines were removed from the 16 Shorts that had one).
 - Why: the long-forms had a median of about 5 views each against about 1,475 for a Short, at four to five times the voice credits.
 
@@ -340,7 +340,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 ## Uploading (YouTube API, `upload.yml`)
 - Status: working. Scheduled API uploads go public at `publishAt` (first proven with Titanic v2, Nov 14). Full notes in the Claude project doc `claude/youtube-upload.md`.
 - Google Cloud project `paradox-town-uploads` (account axonlearning.appreview@gmail.com), YouTube Data API v3, OAuth app "Paradox Town Uploader".
-- Repo secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_SHORTS` (Paradox Town), `YT_REFRESH_EXPLAINED` (Paradox Town Explained). Never print them.
+- Repo secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_SHORTS` (Paradox Town), `YT_REFRESH_EXPLAINED` (AIRunsEverything, the `ai` channel; the secret kept its old name). Never print them.
 - Push `upload.json` to main:
   ```json
   {
@@ -354,10 +354,10 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
     "channelId": "UC..."
   }
   ```
-  - `channel`: `shorts` or `explained`. `asset` defaults to `<Composition>.mp4` from the release.
+  - `channel`: `shorts` or `ai` (`explained` was retired Dec 3, 2026). `asset` defaults to `<Composition>.mp4` from the release.
   - `publishAt` needs a time zone and must be in the future; without it the video stays private.
   - `thumbnail`: a repo path or a release asset name (long-forms). Optional fields: `categoryId` (default 27 Education), `madeForKids` (default false), `containsSyntheticMedia` (default true: Studio's "Altered content" = Yes), `language` (default en; sets video and title/description language), `force` (re-upload a release already in `uploads.log`), `channelId` (fails the run loudly if the token belongs to another channel).
-- Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `explained` = AIRunsEverything (was ParadoxTownExplained until Dec 3, 2026; uploads blocked without `"allowExplained": true`) `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
+- Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `ai` = AIRunsEverything (was `explained` / ParadoxTownExplained until Dec 3, 2026) `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
 - Every upload is logged in `uploads.log`; the same release can't go to the same channel twice without `"force": true`.
 - **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` (hourly, minute 17, or run by hand) posts it once the video is public. The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.

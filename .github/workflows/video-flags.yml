@@ -1,5 +1,5 @@
 name: Mark uploaded videos as AI-made and English
-# Push video-flags.json: [{"channel": "shorts"|"explained", "videoId": "..."}].
+# Push video-flags.json: [{"channel": "shorts"|"ai", "videoId": "..."}].
 # New uploads already get these settings from upload.yml; this fixes videos uploaded before that.
 on:
   workflow_dispatch:
