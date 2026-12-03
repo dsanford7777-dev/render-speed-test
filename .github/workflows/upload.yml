@@ -25,7 +25,12 @@ jobs:
           c = json.load(open("upload.json", encoding="utf-8"))
           ch = c.get("channel", "")
           if ch not in ("shorts", "explained"):
-              raise SystemExit('upload.json "channel" must be "shorts" (Paradox Town) or "explained" (Paradox Town Explained)')
+              raise SystemExit('upload.json "channel" must be "shorts" (Paradox Town) or "explained" (AIRunsEverything, was Paradox Town Explained)')
+          # Dec 3, 2026 (Daniel): history long-forms are paused and the "explained" channel was renamed
+          # AIRunsEverything. An upload there would go public on a different brand, so it needs an explicit opt-in.
+          if ch == "explained" and c.get("release") != "test" and not c.get("allowExplained"):
+              raise SystemExit('Blocked: "explained" is now the AIRunsEverything channel and Paradox Town long-forms are paused '
+                               '(see PRODUCTION.md). Add "allowExplained": true to upload.json only for a video meant for that channel.')
           print(f"release={c['release']}")
           print(f"asset={c.get('asset') or c['release'].split('-')[0] + '.mp4'}")
           print(f"thumbnail={c.get('thumbnail', '')}")

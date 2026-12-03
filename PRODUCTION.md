@@ -2,6 +2,12 @@
 
 This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 2, 2026).
 
+## Long-forms are paused: Shorts only (Daniel, Dec 3, 2026)
+- **Do not script, voice, render or upload a history long-form** until Daniel says to resume. Every "Short + long-form" and "long-form" step below is on hold; the notes stay for when they come back.
+- The `explained` channel (`UCx1xmhy5MastJ1ug1-KqygA`) was renamed **AIRunsEverything** and is now for AI-experiment videos. Its 20 history long-forms are unlisted. `upload.yml` refuses `"channel": "explained"` unless upload.json also has `"allowExplained": true`.
+- Short descriptions carry **no long-form link** (the "full story" lines were removed from the 16 Shorts that had one).
+- Why: the long-forms had a median of about 5 views each against about 1,475 for a Short, at four to five times the voice credits.
+
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
 2. **Voice**: generate it in ElevenLabs, then push `public/<short>/voice-source.json` (url, target_seconds).
@@ -351,7 +357,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   - `channel`: `shorts` or `explained`. `asset` defaults to `<Composition>.mp4` from the release.
   - `publishAt` needs a time zone and must be in the future; without it the video stays private.
   - `thumbnail`: a repo path or a release asset name (long-forms). Optional fields: `categoryId` (default 27 Education), `madeForKids` (default false), `containsSyntheticMedia` (default true: Studio's "Altered content" = Yes), `language` (default en; sets video and title/description language), `force` (re-upload a release already in `uploads.log`), `channelId` (fails the run loudly if the token belongs to another channel).
-- Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `explained` = ParadoxTownExplained `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
+- Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `explained` = AIRunsEverything (was ParadoxTownExplained until Dec 3, 2026; uploads blocked without `"allowExplained": true`) `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
 - Every upload is logged in `uploads.log`; the same release can't go to the same channel twice without `"force": true`.
 - **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` (hourly, minute 17, or run by hand) posts it once the video is public. The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
