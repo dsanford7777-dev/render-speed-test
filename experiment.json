@@ -1,8 +1,7 @@
 {
-  "name": "pilot-1",
+  "name": "pilot-2",
   "model": "claude-haiku-5-5",
   "days": 15,
   "turns": 6,
-  "seed": 7,
-  "attempt": 2
+  "seed": 7
 }
