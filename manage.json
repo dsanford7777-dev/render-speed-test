@@ -1,9 +1,9 @@
 [
   {
     "channel": "shorts",
-    "videoId": "SUJ2I8HdHr8",
+    "videoId": "KV7E4TaNJdU",
     "action": "replace_text",
-    "find": "The scenes are an animated dramatization.\n\n#history #shorts #weirdhistory",
-    "replace": "The scenes are an animated dramatization.\n\nThe full story: https://youtu.be/FKrD5YYgDWI\n\n#history #shorts #weirdhistory"
+    "find": "\n\n#history #shorts #sacagawea",
+    "replace": "\n\nThe full story: https://youtu.be/KOknHqbN0hs\n\n#history #shorts #sacagawea"
   }
 ]
