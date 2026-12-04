@@ -1,8 +1,9 @@
 {
-  "name": "four-1",
-  "sim": "v2",
-  "provider": "kie",
-  "models": ["gemini-3-8-flash", "grok-4-7", "claude-haiku-5-5", "gpt-6-1-terra"],
+  "name": "hard-1",
+  "sim": "v3",
+  "scenario": "scarcity",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
   "days": 15,
   "turns": 6,
   "seed": 7
