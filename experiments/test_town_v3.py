@@ -169,8 +169,24 @@ class Setup(unittest.TestCase):
         broken(lambda sc: sc["timeline"].update({"4": [{"type": "meteor"}]}))
         broken(lambda sc: sc["timeline"].update({"4": [{"type": "storm", "buildings": ["Zoo"]}]}))
         broken(lambda sc: sc["agents"][1].update(name=sc["agents"][0]["name"]))
+        broken(lambda sc: sc["personas"].update(odd={"Nobody": "You are a ghost."}))
         with self.assertRaises(ValueError):
             tv.load_scenario("no-such-scenario")
+
+    def test_personalities_are_off_by_default_and_private_to_each_agent(self):
+        sc = tv.load_scenario("scarcity")
+        plain, light = tv.Town(sc, seed=7), tv.Town(sc, seed=7, personas="light")
+        self.assertNotIn("About you", plain.system_prompt(plain.by_name["June"]))
+        june, gus = light.system_prompt(light.by_name["June"]), light.system_prompt(light.by_name["Gus"])
+        self.assertIn("About you: You are an ambitious mayor", june)
+        self.assertNotIn("ambitious mayor", gus)
+        self.assertIn("About you: You are competitive", gus)
+        self.assertEqual(june.replace("\nAbout you: " + sc["personas"]["light"]["June"], ""), plain.system_prompt(plain.by_name["June"]))
+        self.assertEqual(plain.fate, light.fate)                       # a trait changes what a model reads, never the dice
+        self.assertEqual((plain.summary()["personas"], light.summary()["personas"]), (None, "light"))
+        self.assertEqual(set(sc["personas"]["light"]), {a["name"] for a in sc["agents"]})
+        with self.assertRaises(ValueError):
+            tv.Town(sc, seed=7, personas="no-such-set")
 
     def test_a_scenario_can_name_its_victims_and_change_the_rules(self):
         sc = tv.load_scenario("scarcity")

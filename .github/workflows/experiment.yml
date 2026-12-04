@@ -10,6 +10,7 @@ name: Run AI town experiment
 # "sim": "v3" = town_v3.py (the hard town; the story comes from experiments/scenarios/<scenario>.json);
 # "v2" = town_v2.py (disasters, shared food, department powers); "pilot" = the first, easy town;
 # "ping" = one small call per model to check the connection.
+# v3 only: "personas": "light" gives every agent a one-line character trait from the scenario file (default: none).
 # v3 only: "models" runs the whole town once per model (results in <name>/<model>/). "cast" adds one more town where
 # different models run different departments (results in <name>/together/, or <name>/ when there is no "models").
 # "provider": "anthropic" uses the secret ANTHROPIC_API_KEY; "kie" uses KIE_API_KEY (Kie.ai, all four model families).
@@ -53,10 +54,14 @@ jobs:
               raise SystemExit('experiment.json "provider" must be "anthropic" or "kie"')
           cast = c.get("cast") or {}
           scenario = str(c.get("scenario", "scarcity"))
-          if sim != "v3" and (cast or "scenario" in c):
-              raise SystemExit('"cast" and "scenario" only work with "sim": "v3"')
+          personas = str(c.get("personas") or "")
+          if sim != "v3" and (cast or "scenario" in c or personas):
+              raise SystemExit('"cast", "scenario" and "personas" only work with "sim": "v3"')
           if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,40}", scenario) or (sim == "v3" and not os.path.isfile(f"experiments/scenarios/{scenario}.json")):
               raise SystemExit(f'no scenario file experiments/scenarios/{scenario}.json')
+          if personas and (not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,40}", personas) or personas not in
+                           json.load(open(f"experiments/scenarios/{scenario}.json", encoding="utf-8")).get("personas", {})):
+              raise SystemExit(f'scenario {scenario} has no personas set "{personas}"')
           if not isinstance(cast, dict) or not all(re.fullmatch(r"[A-Za-z][A-Za-z ]{0,40}", str(k)) and
                                                    re.fullmatch(r"((anthropic|kie):)?[a-z0-9.-]{3,40}", str(v)) for k, v in cast.items()):
               raise SystemExit('"cast" must map an agent, a department or "default" to "model" or "provider:model"')
@@ -79,7 +84,7 @@ jobs:
               raise SystemExit("days must be 1-15 and turns 1-20 (at most 3,000 calls per model)")
           print(f"name={name}"); print(f"sim={sim}"); print(f"provider={provider}")
           print(f"script={ {'v2': 'town_v2.py', 'v3': 'town_v3.py'}.get(sim, 'town_pilot.py') }")
-          print(f"scenario={scenario}"); print(f"cast={'yes' if cast else 'no'}")
+          print(f"scenario={scenario}"); print(f"cast={'yes' if cast else 'no'}"); print(f"personas={personas}")
           print(f"need_anthropic={'yes' if 'anthropic' in used else 'no'}"); print(f"need_kie={'yes' if 'kie' in used else 'no'}")
           print(f"models={' '.join(models)}"); print(f"days={days}")
           print(f"turns={turns}"); print(f"seed={int(c.get('seed', 7))}")
@@ -120,6 +125,7 @@ jobs:
           EXTRA=""
           if [ "$SIM" = "v2" ]; then EXTRA="--provider ${{ steps.cfg.outputs.provider }}"; fi
           if [ "$SIM" = "v3" ]; then EXTRA="--provider ${{ steps.cfg.outputs.provider }} --scenario ${{ steps.cfg.outputs.scenario }}"; fi
+          if [ "$SIM" = "v3" ] && [ -n "${{ steps.cfg.outputs.personas }}" ]; then EXTRA="$EXTRA --personas ${{ steps.cfg.outputs.personas }}"; fi
           FAILED=0
           # one town: run_town <label> <output folder> <model> [more arguments]
           run_town() {

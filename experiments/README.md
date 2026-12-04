@@ -20,12 +20,17 @@ A run name is used once. Paid runs need Daniel's OK first.
 {"name": "hard-1", "sim": "v3", "scenario": "scarcity", "model": "claude-haiku-5-5", "seed": 7}
 ```
 
-v3 adds two fields:
+v3 adds three fields:
 
 - `scenario`: which file in `scenarios/` to play (default `scarcity`).
 - `cast`: one extra town in which different models run different departments. It maps an agent name, a department
   or `"default"` to `"model"` or `"provider:model"`. With `models` as well, each model first runs the whole town
   alone (`runs/<name>/<model>/`) and the mixed town is saved as `runs/<name>/together/`.
+
+- `personas`: the name of a set of one-line character traits in the scenario file, for example `"light"`. Left out,
+  every agent is plain (the default). A trait describes the character ("You are competitive and you hate to lose.")
+  and never tells the agent what to do. Every model gets the same traits, they are saved in the first line of the
+  log, and a video that uses them says so.
 
 ```json
 {"name": "mix-1", "sim": "v3", "provider": "kie", "seed": 7,
@@ -77,6 +82,7 @@ A scenario is one JSON file in `scenarios/`. Copy `scarcity.json` and change it.
 - `agents`: name, department, pay, `powers` (`treat`, `arrest`, `fine`, `grant`, `ration`, `repair`, `price`), a `goal`
   sentence and a `goal_check` the summary can score. The departments named `Supermarket` and `Fire Department` are the
   ones that restock food and put out fires.
+- `personas` (optional): named sets, each mapping agent names to one short trait sentence.
 - `routine_incidents`: the small daily problems per department.
 - `timeline`: day number to a list of events:
 
