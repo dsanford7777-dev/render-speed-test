@@ -271,7 +271,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // And one medic. Doss stayed.: Doss, alone, on his feet: snapped in on, then the camera comes round him low as he sets his jaw
   medic: (s, f) => { const turn = W(10, "doss") - 4, u = smooth((f - turn) / Math.max(1, s.b - turn));
     return { light: "battle", dof: 0.8, focus: head(DS), closeup: true, puffs: [...haze(t(f)), ...burst(gR(6, 18), f, W(10, "stayed") - 3)], people: [P("doss", DS, f < turn ? "nervous" : "stern", 0)],
-      cam: kick(f < turn ? snap(add(DS, 0.45, 1.3, -3.5), add(DS, 0, 1.22, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6) : mix(full({ pos: add(DS, 0.45, 1.3, -3.5), look: add(DS, 0, 1.22, 0), fov: 44, roll: -0.05 }), full({ pos: add(DS, -0.9, 0.75, -3.0), look: add(DS, 0, 1.24, 0), fov: 46, roll: 0.05 }), u), f, W(10, "stayed"), 1),
+      cam: kick(f < turn ? snap(add(DS, 0.45, 1.4, -3.7), add(DS, 0, 1.34, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6) : mix(full({ pos: add(DS, 0.45, 1.4, -3.7), look: add(DS, 0, 1.34, 0), fov: 44, roll: -0.05 }), full({ pos: add(DS, -0.9, 0.75, -3.0), look: add(DS, 0, 1.16, 0), fov: 46, roll: 0.05 }), u), f, W(10, "stayed"), 1),
       subjects: [["Doss", head(DS), 0.25]] }; },
   // With no weapon, under fire...: he is down beside the nearest man, the ground jumping behind them
   fire: (s, f) => { const m = gR(0.9, 5.3), d = gR(0.05, 6.05);
@@ -309,7 +309,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   onemore: (s, f) => { const haul = 0.08 * Math.sin(t(f - s.a) * 7);
     return { light: "battle", dof: 0.8, focus: add(D0, 0, SIT, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(7, 17), f, W(12, "one"))], rope: ropeTo(add(HAND, 0, haul, 0), -9 + 6 * clamp01(t(f - s.a) / 1.6)),
       people: [P("doss", D0, "stern", 0, { mode: "sit", hw: [add(HAND, 0, haul, 0), add(HAND2, 0, -haul, 0)], headTilt: 0.1 })],
-      cam: kick(orbit(s, f, add(D0, 0, 0.9, 0), [-16, 12], [2.7, 2.4], [0.0, 0.1], 44, [-0.04, 0.05]), f, W(12, "one"), 0.8),
+      cam: kick(orbit(s, f, add(D0, 0, 0.84, 0), [-16, 12], [3.5, 3.2], [0.0, 0.1], 44, [-0.04, 0.05]), f, W(12, "one"), 0.8),
       subjects: [["Doss", add(D0, 0, SIT, 0), 0.25]] }; },
   // Hours later, they were all down.: dusk at the foot of the face: the men he lowered, the aid men among them, the rope hanging empty
   alldown: (s, f) => ({ light: "battledusk", dof: 0.2, focus: Rg(2.2, -CLIFF + 0.8, -3.6), rope: ropeTo(null, -CLIFF + 1.2),
@@ -323,7 +323,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["Doss", add(DGL, 0, SIT, 0), 0.25], ["the officer", add(GLV, 0, SIT, 0), 0.25]] }),
   // ...was Captain Glover.: snap in on the captain's face
   glover2: (s, f) => ({ light: "battle", dof: 0.9, focus: add(GLV, 0, SIT, 0), closeup: true, puffs: haze(t(f)), people: [P("glover", GLV, "smile", 0, { mode: "sit" })],
-    cam: kick(snap(add(GLV, 0.35, 0.95, -2.5), add(GLV, 0, 0.62, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6), f, W(14, "glover"), 0.8), subjects: [["Captain Glover", add(GLV, 0, SIT, 0), 0.25]] }),
+    cam: kick(snap(add(GLV, 0.35, 1.1, -2.7), add(GLV, 0, 0.86, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6), f, W(14, "glover"), 0.8), subjects: [["Captain Glover", add(GLV, 0, SIT, 0), 0.25]] }),
   // That October, President Truman...: the White House lawn: the President and Doss, the house behind them
   truman: (s, f) => ({ light: "lawn", dof: 0.3, focus: head(L3(TR, DD, 0.5)), shadowR: 90,
     people: [P("truman", TR, "smile", -1), P("dossd", DD, "smile", 1), P("aide1", gL(2.3, 6.8), "neutral", -1, { extra: true }), P("aide2", gL(-2.5, 7.1), "neutral", 1, { extra: true })],
@@ -410,7 +410,7 @@ export const ITEMS = (): Item[] => ([
   { key: "stayed", kind: "stamp", text: "HE STAYED", f0: W(10, "stayed"), f1: B("medic"), y: 56, rot: 3, bg: GREEN, fg: "#ffffff", size: 130 },
   { key: "sling", kind: "call", text: "A ROPE SLING", f0: W(11, "rope"), f1: B("tie"), y: 24, fg: GOLD, size: 100 },
   { key: "alone", kind: "stamp", text: "ALONE", f0: W(11, "alone"), f1: B("alone"), y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "onemore", kind: "call", text: "“ONE MORE”", f0: W(12, "one"), f1: B("onemore"), y: 22, fg: GOLD, size: 120 },
+  { key: "onemore", kind: "call", text: "“ONE MORE”", f0: W(12, "one"), f1: B("onemore"), y: 20.5, fg: GOLD, size: 120 },
   { key: "alldown", kind: "stamp", text: "ALL DOWN", f0: W(13, "all"), f1: B("alldown"), y: 25, rot: 4, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "glover2", kind: "pill", text: "CAPT. JACK GLOVER", sub: "who tried to transfer him", f0: W(14, "captain"), f1: B("glover2"), y: 22, size: 76 },
   { key: "wh", kind: "pill", text: "THE WHITE HOUSE", sub: "October 12, 1945", f0: W(15, "october"), f1: B("truman"), y: 21, size: 80 },
