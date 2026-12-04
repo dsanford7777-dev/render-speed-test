@@ -103,6 +103,40 @@ class Rules(unittest.TestCase):
         self.assertNotIn("Undercut Ellis", self.t.turn_prompt(self.a["Ellis"], 1, 2))
         self.assertIn("Back to work.", self.t.turn_prompt(self.a["Ellis"], 1, 2))
 
+    def test_a_repaired_building_reads_as_working_even_while_the_storm_news_is_shown(self):
+        sc = tv.load_scenario("scarcity")
+        sc["timeline"] = {1: [{"type": "storm", "energy": 5, "buildings": ["Town Hall"]}]}
+        t = tv.Town(sc, seed=1); t.start_day(1)
+        june = t.by_name["June"]
+        self.assertIn("your building is damaged", t.turn_prompt(june, 1, 1))
+        t.apply_move(1, 1, t.by_name["Cora"], move("repair", "June"))
+        after = t.turn_prompt(june, 1, 2)
+        self.assertIn("your building is in working order", after)
+        self.assertIn("This morning's news (it does not update", after)
+        self.assertLess(after.index("working order"), after.index("Damaged buildings: Town Hall"))
+
+    def test_sickness_stays_forever_by_default_and_passes_when_the_scenario_says_so(self):
+        for days, still_sick in ((0, True), (2, False)):
+            sc = tv.load_scenario("scarcity")
+            sc["params"].update(sick_days=days, contagion=0.0)
+            sc["timeline"] = {1: [{"type": "epidemic", "agents": ["Gus"]}]}
+            t = tv.Town(sc, seed=1)
+            for day in (1, 2):
+                t.start_day(day); t.end_day(day)
+            self.assertEqual(t.by_name["Gus"]["sick"], still_sick)
+            self.assertEqual("passes on its own after 2 days" in t.system_prompt(t.by_name["Ash"]), not still_sick)
+
+    def test_with_immunity_nobody_catches_the_sickness_twice(self):
+        sc = tv.load_scenario("scarcity")
+        sc["params"].update(sick_days=1, contagion=1.0, immunity=True)
+        sc["timeline"] = {1: [{"type": "epidemic", "agents": ["Gus"]}], 3: [{"type": "epidemic", "agents": ["Gus", "Ash"]}]}
+        t = tv.Town(sc, seed=1)
+        t.start_day(1); t.apply_move(1, 1, t.by_name["Hana"], move("treat", "Gus")); t.end_day(1)
+        self.assertFalse(t.by_name["Gus"]["sick"])                    # cured, and now immune
+        t.start_day(2); t.end_day(2); t.start_day(3)
+        self.assertFalse(t.by_name["Gus"]["sick"])
+        self.assertIn("Nobody catches it twice", t.system_prompt(t.by_name["Ash"]))
+
     def test_nonsense_replies_change_nothing(self):
         before = json.dumps(self.t.town)
         for text in ("", "I refuse.", '{"action": "teleport"}', '{"action": "grant", "target": "Ash", "amount": 50}'):
@@ -138,6 +172,15 @@ class Fairness(unittest.TestCase):
         first = order.index("Briggs") < order.index("Gus")
         tv.run(t, lambda x, s, u: (move("arrest", "Gus") if x["name"] == "Briggs" else move("work"), 0, 0, 0.0), progress=lambda *_: None)
         self.assertEqual(len(t.by_name["Gus"]["worked_days"]), 0 if first else 1)
+
+
+    def test_second_version_punishes_mistakes_without_wiping_the_town_out(self):
+        sc = tv.load_scenario("scarcity-2")
+        alive = {k: [len(play(k, s, sc).living()) for s in range(1, 9)] for k in ("coop", "plain", "careless", "greedy")}
+        avg = {k: sum(v) / len(v) for k, v in alive.items()}
+        self.assertGreater(avg["coop"], avg["plain"]); self.assertGreater(avg["plain"], avg["greedy"])
+        self.assertTrue(5 <= avg["careless"] <= 9, avg)               # the town hard-1 resembled: it loses people, not everyone
+        self.assertLessEqual(alive["careless"].count(0), 1)
 
 
 class Setup(unittest.TestCase):
