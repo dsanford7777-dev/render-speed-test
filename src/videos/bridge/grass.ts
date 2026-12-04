@@ -13,7 +13,8 @@ const hsh = (i: number, j: number, k: number) => { let n = (Math.imul(i, 3747613
 export class Grass {
   private layers: { mesh: THREE.InstancedMesh; cell: number; R: number; f0: number; sc: number; cap: number }[] = [];
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler(); private v = new THREE.Vector3(); private s = new THREE.Vector3(); private c = new THREE.Color();
-  constructor(root: THREE.Object3D, private turfY: (x: number, z: number) => number | null) {
+  /** hk: blade height as a fraction of the meadow default (a mown lawn: about 0.4) */
+  constructor(root: THREE.Object3D, private turfY: (x: number, z: number) => number | null, private hk = 1) {
     const P: number[] = [], C: number[] = [], N: number[] = []; let sg = 91; const rnd = () => (sg = (sg * 16807) % 2147483647) / 2147483647;
     for (let b = 0; b < 9; b++) { const a = b * 0.698 + rnd(), rr = b ? 0.03 + 0.07 * rnd() : 0, ox = Math.cos(a * 2.3) * rr, oz = Math.sin(a * 2.3) * rr, h = 0.14 + 0.15 * rnd(), wd = 0.008 + 0.005 * rnd(), ln = 0.03 + 0.11 * rnd();
       const cx = Math.cos(a + 1.57), cz = Math.sin(a + 1.57), lx = Math.cos(a) * ln, lz = Math.sin(a) * ln;
@@ -37,7 +38,7 @@ export class Grass {
         if (d > R || d < 0.45 || (d > 3 && dx * fx + dz * fz < 0.5 * d)) continue;
         const y = this.turfY(x, z); if (y === null) continue;
         const h3 = hsh(i, j, li * 7 + 3), fade = d > f0 ? 1 - (d - f0) / (R - f0) : 1, s = sc * (0.75 + 0.6 * h3) * fade;
-        this.e.set(0, h1 * 6.283, 0); this.m.compose(this.v.set(x, y, z), this.q.setFromEuler(this.e), this.s.set(s, (1 + 0.45 * (s - 1)) * (0.8 + 0.5 * hsh(i, j, li * 7 + 4)) * Math.min(1, fade * 3), s)); mesh.setMatrixAt(n, this.m);
+        this.e.set(0, h1 * 6.283, 0); this.m.compose(this.v.set(x, y, z), this.q.setFromEuler(this.e), this.s.set(s, this.hk * (1 + 0.45 * (s - 1)) * (0.8 + 0.5 * hsh(i, j, li * 7 + 4)) * Math.min(1, fade * 3), s)); mesh.setMatrixAt(n, this.m);
         // patches of colour a few metres across, plus blade-to-blade variety
         const patch = 0.5 + 0.5 * Math.sin(x * 0.31 + 1.7 * Math.sin(z * 0.23)) * Math.cos(z * 0.27 + 0.6);
         mesh.setColorAt(n, PAL[Math.min(PAL.length - 1, Math.floor((0.55 * patch + 0.45 * h3) * PAL.length))]); n++; }

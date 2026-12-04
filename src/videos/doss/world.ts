@@ -6,7 +6,7 @@
 // Non-graphic throughout: nobody is shown hurt; the wounded lie still or sit, eyes closed or looking on.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, slingKnotUp } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
@@ -14,7 +14,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { M } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, RIDGE_SUN, CAMP_SUN, LAWN_SUN, ridgeY, campY, lawnY } from "./place";
+import { V3, FPS, SET, RIDGE_SUN, CAMP_SUN, LAWN_SUN, ridgeY, campY, lawnY, STUMP, LIE_UP } from "./place";
 import { buildRidge, buildCamp, buildRoom, buildLawn, RidgeSet, CampSet, RoomSet, LawnSet, RoomKind, RIDGE_ROCKS } from "./dsets";
 import { formTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
@@ -67,23 +67,32 @@ const OUT: Record<string, Who> = {
   sarge: who(KH({ skin: "#e8c09a", moustache: "#4a3424", build: "stout" }), 717, "sarge"),
   bully1: who(KH({ hat: "hair", hair: "#6a4a2a", tie: undefined, skin: "#f2d0ae" }), 718, "bully1"), bully2: who(KH({ hat: "hair", hair: "#1e1814", tie: undefined, skin: "#e8c4a0", build: "stout" }), 719, "bully2"),
   // Captain Jack Glover, his commanding officer: in camp, and on Okinawa
-  gloverc: who(OFF({ skin: "#eec6a2", hair: "#5a4030" }), 720, "gloverc"), glover: who(GI({ skin: "#eec6a2", hair: "#5a4030", buttons: "#c8b06a" }), 720, "glover"),
+  gloverc: who(OFF({ skin: "#eec6a2", hair: "#5a4030" }), 720, "gloverc"), glover: who(GI({ skin: "#eec6a2", hair: "#5a4030", buttons: "#c8b06a", bars: true }), 720, "glover"),
   // the officer at the desk
   major: who(OFF({ moustache: "#6a5a4a", skin: "#f0cca8", build: "stout" }), 721, "major"),
   // the battalion on the ridge
   gi1: who(GI({ rifle: true }), 731, "gi1"), gi2: who(GI({ rifle: true, skin: "#e8c4a0" }), 732, "gi2"), gi3: who(GI({ rifle: true, skin: "#f4d8bc" }), 733, "gi3"), gi4: who(GI({ rifle: true, skin: "#e4bc96" }), 734, "gi4"),
-  gi5: who(GI({ rifle: true, skin: "#f2d0ae" }), 735, "gi5"), gi6: who(GI({ skin: "#ecc8a6" }), 736, "gi6"), lt: who(GI({ skin: "#f0d2b0", buttons: "#c8b06a" }), 737, "lt"),
+  gi5: who(GI({ rifle: true, skin: "#f2d0ae" }), 735, "gi5"), gi6: who(GI({ skin: "#ecc8a6" }), 736, "gi6"), gi7: who(GI({ skin: "#e4bc96" }), 738, "gi7"), gi8: who(GI({ skin: "#f0d0b0" }), 739, "gi8"), lt: who(GI({ skin: "#f0d2b0", buttons: "#c8b06a" }), 737, "lt"),
   // the wounded (helmets off) and the aid men at the foot of the cliff
   w1: who(GI({ hat: "hair", hair: "#5a3a22" }), 741, "w1"), w2: who(GI({ hat: "hair", hair: "#1e1814", skin: "#e8c4a0" }), 742, "w2"), w3: who(GI({ hat: "hair", hair: "#8a6a3a", skin: "#f4d8bc" }), 743, "w3"),
   w4: who(GI({ hat: "hair", hair: "#3a2a1c", skin: "#e4bc96" }), 744, "w4"), w5: who(GI({ hat: "hair", hair: "#6a4a2a", skin: "#f2d0ae" }), 745, "w5"), w6: who(GI({ hat: "hair", hair: "#2a2018", skin: "#ecc8a6" }), 746, "w6"),
   aid1: who(GI({ medic: true, skin: "#e8c4a0" }), 751, "aid1"), aid2: who(GI({ medic: true, skin: "#f4d8bc" }), 752, "aid2"),
   // President Truman (a grey double-breasted suit, white hair) and two officers looking on
-  truman: who({ jacket: "#70727c", pants: "#70727c", boots: "#1e1a1c", hat: "hair", hair: "#b4b4b8", buttons: "#4a4c54", skin: "#f2d2b6", shirt: "#f6f4ee", tie: "#2a3a6a" }, 761, "truman"),
+  truman: who({ jacket: "#70727c", pants: "#70727c", boots: "#1e1a1c", hat: "hair", hair: "#e4e4e6", buttons: "#4a4c54", skin: "#f2d2b6", shirt: "#f6f4ee", tie: "#2a3a6a", glasses: true, sleeve: "#565862" }, 761, "truman"),
   aide1: who(OFF({ skin: "#f0d2b0" }), 762, "aide1"), aide2: who(OFF({ skin: "#e8c4a0", moustache: "#5a4030" }), 763, "aide2"),
   man: who(GI(), 799, "man"),
 };
+// nobody carries the "nervous" sweat drop (it read as a blue bead stuck on the helmets); brows sit under every cap
+for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
+/** the rope's colour (the 3D rope and the harness drawn on a figure) */
+const ROPE = "#e2c98e";
+/** how far below a standing figure a kneeling one / one hanging in the sling carries its head (metres) */
+export const KNEEL_DROP = 0.4, SLING_DROP = 0.35;
 
 const SUc = 0.00216;
+const ROPE_N = 64;
+/** the harness knot above the feet point of someone hanging in the sling (metres) */
+export const slingKnot = (who: string) => { const w = OUT[who] ?? OUT.man; return slingKnotUp(w.o, w.seed) * SUc; };
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
 class CardPool {
@@ -107,7 +116,7 @@ export class DsWorld {
   private grassC: Grass; private grassL: Grass;
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
-  private rope: THREE.Mesh[] = []; private rifle: THREE.Group; private boots: THREE.Group[] = []; private medal: THREE.Group;
+  private rope: THREE.Mesh[] = []; private tie!: THREE.Group; private rifle: THREE.Group; private boots: THREE.Group[] = []; private medal: THREE.Group;
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3(); private up = new THREE.Vector3(0, 1, 0);
@@ -120,13 +129,16 @@ export class DsWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.ridge = buildRidge(); this.camp = buildCamp(); this.room = buildRoom(); this.lawn = buildLawn();
     R.add(this.ridge.group, this.camp.group, this.room.group, this.lawn.group);
-    this.grassC = new Grass(this.camp.group, this.camp.turf); this.grassL = new Grass(this.lawn.group, this.lawn.turf);
+    this.grassC = new Grass(this.camp.group, this.camp.turf); this.grassL = new Grass(this.lawn.group, this.lawn.turf, 0.38);
     this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 90; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     // the rope: straight pieces between the points the story gives (pale manila, thick enough to read at phone size)
-    const ropeM = M("dsRope", "#e2c98e");
-    for (let i = 0; i < 7; i++) { const g = new THREE.CylinderGeometry(0.038, 0.038, 1, 8); g.translate(0, 0.5, 0); const m = new THREE.Mesh(g, ropeM); m.visible = false; m.castShadow = true; R.add(m); this.rope.push(m); }
+    const ropeM = M("dsRope", ROPE);
+    for (let i = 0; i < ROPE_N; i++) { const g = new THREE.CylinderGeometry(0.03, 0.03, 1, 7); g.translate(0, 0.5, 0); const m = new THREE.Mesh(g, ropeM); m.visible = false; R.add(m); this.rope.push(m); }
+    // the rope's turns round the stump it is tied off to
+    { const g = new THREE.Group(); for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.31 - 0.012 * k, 0.03, 6, 20).rotateX(Math.PI / 2), ropeM); t.position.y = 0.3 + 0.062 * k; g.add(t); }
+      g.position.set(SET.ridge[0] + STUMP[0], ridgeY(STUMP[0], STUMP[2]), STUMP[2]); g.visible = false; R.add(g); this.tie = g; }
     // a rifle (the M1): a wooden stock and fore-end, a dark barrel and receiver; it lies along its own x
     { const g = new THREE.Group(), wood = M("dsStock", "#7a4a26"), steel = M("dsSteel", "#2a2a2e");
       const add = (geo: THREE.BufferGeometry, mat: THREE.Material) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; g.add(m); };
@@ -139,12 +151,13 @@ export class DsWorld {
       add(new THREE.BoxGeometry(0.3, 0.035, 0.11).translate(0, -0.07, 0), sole); add(new THREE.BoxGeometry(0.28, 0.1, 0.1).translate(0, 0, 0), lea); add(new THREE.BoxGeometry(0.12, 0.2, 0.1).translate(-0.08, 0.13, 0), lea);
       g.visible = false; R.add(g); this.boots.push(g); }
     // the Medal of Honor: a pale blue ribbon and a gold star
-    { const g = new THREE.Group(), sh = new THREE.Shape(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + (q * Math.PI) / 5 + Math.PI, r = q % 2 ? 0.02 : 0.05; if (q) sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); else sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    { const g = new THREE.Group(), sh = new THREE.Shape(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + (q * Math.PI) / 5 + Math.PI, r = q % 2 ? 0.034 : 0.085; if (q) sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); else sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
       const blue = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.36, 0.62, 0.98), side: THREE.DoubleSide });
-      const star = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.15, 0.35), side: THREE.DoubleSide })); star.position.y = -0.075; g.add(star);
-      const knot = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.045), blue); knot.position.y = -0.012; g.add(knot);
+      const star = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.15, 0.35), side: THREE.DoubleSide })); star.position.y = -0.115; g.add(star);
+      const ink = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.14, 0.09, 0.15), side: THREE.DoubleSide })); ink.scale.setScalar(1.28); ink.position.set(0, -0.115, -0.004); g.add(ink);
+      const knot = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.06), blue); knot.position.y = -0.012; g.add(knot);
       // the neck ribbon: two short bands from the knot up to the collar
-      for (const sx of [-1, 1]) { const band = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 0.11), blue); band.position.set(sx * 0.035, 0.05, 0); band.rotation.z = -sx * 0.52; g.add(band); }
+      for (const sx of [-1, 1]) { const band = new THREE.Mesh(new THREE.PlaneGeometry(0.042, 0.17), blue); band.position.set(sx * 0.052, 0.075, 0); band.rotation.z = -sx * 0.52; g.add(band); }
       g.visible = false; R.add(g); this.medal = g; }
   }
 
@@ -183,11 +196,16 @@ export class DsWorld {
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.lamp.intensity = kind === "barracks" ? 14 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "office" ? 11 : 0; }
     // ---------------- props ----------------
-    this.rope.forEach((m, i) => { const a = st.rope?.[i], b = st.rope?.[i + 1]; m.visible = !!a && !!b; if (!a || !b) return;
-      const d = this.v.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]), len = d.length(); const kr = THREE.MathUtils.clamp(cam.position.distanceTo(m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2)) / 7, 0.42, 1.3); m.position.set(...a); m.scale.set(kr, Math.max(0.01, len), kr); m.quaternion.setFromUnitVectors(this.up, d.normalize()); });
+    // the rope: one smooth line through the story's points (no elbows), drawn as short pieces; its thickness follows the
+    // camera distance so it reads at phone size without becoming a pole in a close-up
+    { const pts = st.rope && st.rope.length > 1 ? new THREE.CatmullRomCurve3(st.rope.map((q) => V(...q)), false, "centripetal", 0.5).getSpacedPoints(ROPE_N) : null;
+      this.tie.visible = !!st.rope && !st.noTie;
+      this.rope.forEach((m, i) => { m.visible = !!pts; if (!pts) return; const a = pts[i], b = pts[i + 1];
+        const d = this.v.copy(b).sub(a), len = d.length(), kr = THREE.MathUtils.clamp(cam.position.distanceTo(a) / 6.5, 0.5, 1.5);
+        m.position.copy(a); m.scale.set(kr, Math.max(0.01, len * 1.04), kr); m.quaternion.setFromUnitVectors(this.up, d.normalize()); m.castShadow = !st.ropeNoShadow; }); }
     this.rifle.visible = !!st.rifle; if (st.rifle) { this.rifle.position.set(...st.rifle.p); this.rifle.rotation.set(0, st.rifle.yaw, st.rifle.pitch, "YXZ"); }
     this.boots.forEach((g, i) => { const q = st.boots?.[i]; g.visible = !!q; if (q) { g.position.set(...q.p); g.rotation.set(0, 0, q.spin); } });
-    this.medal.visible = !!st.medal; if (st.medal) { this.medal.position.set(...st.medal); this.medal.quaternion.copy(cam.quaternion); }
+    this.medal.visible = !!st.medal; if (st.medal) { this.medal.position.set(...st.medal); this.medal.quaternion.copy(cam.quaternion); this.medal.scale.setScalar(st.medalS ?? 1); }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
@@ -200,7 +218,7 @@ export class DsWorld {
     const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
-    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1 }));
+    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.mode === "sling" ? [q.p[0], q.p[1] - SLING_DROP, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1 }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -210,9 +228,13 @@ export class DsWorld {
       const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
       const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
       const back = backTo(q, cam);
-      const mirror = q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
+      const mirror = q.lie ? q.lie === 1 : q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;
-      if (q.ride) {
+      if (q.lie) {
+        // lying on the back, seen from the side: the profile figure laid down (face to the sky), eyes shut unless told
+        const eyes = q.eyes ?? 1, kkey = `L|${w.key}|${q.expr}|${eyes}|${lt.toFixed(2)}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, { ...w.o, rifle: false }, { mode: "stand", expr: q.expr, blink: eyes, light: lt, seed: w.seed }));
+      } else if (q.ride) {
         const pose = Math.round((q.ride.pose ?? 0) * 8) / 8, kkey = `RU|${w.key}|${q.expr}|${pose}|${bl}|${lt.toFixed(2)}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose, expr: q.expr, blink: bl, light: lt, seed: w.seed }));
       } else if (q.side) {
@@ -224,13 +246,13 @@ export class DsWorld {
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${bl}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}`;
+        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${q.harness ? "H" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: bl, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, harness: q.harness ? ROPE : undefined, tilt: q.lean ?? 0 }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
-      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.lie ? -q.lie * Math.PI / 2 : q.tilt ?? 0);
+      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.lie ? -q.lie * (Math.PI / 2 - (q.lieUp ?? 0)) : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
       act.caster.visible = !q.air && !q.lie; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
@@ -243,11 +265,11 @@ export class DsWorld {
     for (const { q } of people) {
       if (q.low || q.air || q.ride) continue;
       // someone lying down: a long shadow under the body (the card's head lies to screen right or left of its feet)
-      const pos: V3 = q.lie ? [q.p[0] + right.x * q.lie * 0.85, q.p[1] - 0.26, q.p[2] + right.z * q.lie * 0.85] : [q.p[0], q.p[1] + 0.03, q.p[2]];
+      const pos: V3 = q.lie ? [q.p[0] + right.x * q.lie * 0.8, q.p[1] - LIE_UP + 0.02, q.p[2] + right.z * q.lie * 0.8] : [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
       e2.r = this.pool.req(`blob|contact|${cc}`, 128, 128, 1, (p) => fxContact(p, cc));
-      e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(...pos); e2.mesh.rotation.set(-Math.PI / 2, 0, q.lie ? Math.atan2(-right.z, right.x) : 0); e2.mesh.scale.set(q.lie ? 2.1 : q.mode === "sit" ? 0.7 : 0.55, q.lie ? 0.6 : 0.42, 1);
+      e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(...pos); e2.mesh.rotation.set(-Math.PI / 2, 0, q.lie ? Math.atan2(-right.z, right.x) : 0); e2.mesh.scale.set(q.lie ? 1.9 : q.mode === "sit" || q.mode === "kneel" || q.mode === "kneel2" ? 0.7 : 0.55, q.lie ? 0.5 : 0.42, 1);
     }
     for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
     this.pool.flush();

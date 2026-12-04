@@ -67,3 +67,6 @@ export const DESK: V3 = [1.0, 0, 2.3], BUNK: V3 = [-1.6, 0, 3.0];
 export const WH = { z: 46, w: 52, h: 14, colZ: 39, colH: 10.5 };
 export const lawnY = (x: number, z: number) => 0.1 * Math.sin(x * 0.07 + z * 0.06) + 0.06 * Math.sin(x * 0.15 - z * 0.11);
 export const LAWN_SUN: V3 = [0.45, 0.62, -0.64];
+
+/** someone lying on their back: how far above the ground their feet point is carried (half the body's thickness) */
+export const LIE_UP = 0.17;

@@ -8,7 +8,7 @@ import { mergeFacets, pineGeo, bushGeo, rockGeo, rockWall, rockTex, dirtTex } fr
 import { M, noInk, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, CLIFF, CRATERS, rimY, ridgeY, STUMP, NET, PARADE, BARRACKS, FLAGPOLE, campY, ROOM, DESK, BUNK, WH, lawnY } from "./place";
-import { dsSkyTex, SkyKind, flag48Tex, netTex, mudTex, lawnTex, rep } from "./dpaint";
+import { dsSkyTex, SkyKind, flag48Tex, netTex, mudTex, lawnTex, rep, coralTex } from "./dpaint";
 
 /** every rock on the ridge big enough to trip over (x, base y, z, radius): the framing check fails anyone standing in one */
 export const RIDGE_ROCKS: [number, number, number, number][] = [];
@@ -69,7 +69,8 @@ export function buildRidge(): RidgeSet {
     const p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const v = p.getY(i) / H0; p.setY(i, -CLIFF - 1 + v * (CLIFF + 1 + rimY(p.getX(i)) + 0.3)); }
     p.needsUpdate = true; g.computeVertexNormals();
-    const m = new THREE.Mesh(g, lam("dsFaceM", () => ({ map: rockTex("dsCoral", "#aea692", true), vertexColors: true, flatShading: true, color: "#e6dfd0" }))); m.position.z = 0.15; shadowAll(m); G.add(m); }
+    // smooth-shaded and its own shadows off: flat facets and the rim's cast shadows read as panes of paper and glass on a face this big
+    const m = new THREE.Mesh(g, lam("dsFaceM3", () => ({ map: coralTex(), color: "#ece4d2" }))); m.position.z = 0.15; m.castShadow = true; m.receiveShadow = false; G.add(m); }
   // ---- rocks: the broken rim, teeth along the skyline, rubble on the plateau, talus at the foot of the face ----
   { const rim: Fol = [], big: Fol = [], rub: Fol = [], tal: Fol = [];
     for (let i = 0; i < 1500; i++) { const x = -260 + (i / 1500) * 520 + (rr(i) - 0.5) * 0.4, s = 0.12 + rr(i + 100) * 0.22, z = -0.12 + rr(i + 200) * 0.6; rim.push({ g: rockGeo(s, i, 1, 0.75), m: M4(x, ridgeY(x, Math.max(z, 0.01)) + 0.02, z, i), tint: 0.9 + 0.25 * rr(i + 300) }); }
@@ -82,7 +83,7 @@ export function buildRidge(): RidgeSet {
     for (let i = 0; i < 520; i++) { const x = -120 + rr(i + 3000) * 240, z = -0.9 - Math.pow(rr(i + 3100), 1.6) * 5.5, s = 0.2 + rr(i + 3200) * 0.8;
       if (x > -2.5 && x < 6 && z < -1.2) continue; if (Math.abs(x - NET.x) < NET.w + 1.5 && z < -1.3) continue; if (z < -2.6 && s > 0.4) continue;
       tal.push({ g: rockGeo(s, i + 31, 0, 0.7), m: M4(x, -CLIFF + s * 0.1, z, i), tint: 0.88 + 0.26 * rr(i + 3300) }); if (s >= 0.45) RIDGE_ROCKS.push([x, -CLIFF, z, s]); }
-    const coral = () => rockTex("dsCoralPlain", "#aea692", false);
+    const coral = () => coralTex("dsCoralRockC", "#b2a68e");
     facets(G, rim, "dsRimRock", "#d8ccb4", coral); facets(G, big, "dsBigRock", "#d0c4ac", coral); facets(G, rub, "dsRubble", "#c4b8a0", coral); facets(G, tal, "dsTalus", "#d0c4ac", coral); }
   // ---- shattered trees: bare trunks broken off at different heights, each sunk into the ground; the stump Doss ties off to ----
   { const bark = M("dsBurnt", "#3a322a"), cut = M("dsCutWood", "#c8a878");
@@ -107,7 +108,7 @@ export function buildRidge(): RidgeSet {
       if (Math.hypot(x + 31, z + 138) < 26 || Math.hypot(x - 40, z + 206) < 16) continue;
       scrub.push({ g: bushGeo(s, i + 3, 4), m: M4(x, ridgeY(x, z) - 0.15, z, i), tint: 0.75 + 0.45 * rr(i + 5300) }); }
     { const hr: Fol = []; for (let i = 0; i < 700; i++) { const x = -260 + rr(i + 5500) * 520, z = -15 - rr(i + 5600) * 400, s = 0.25 + rr(i + 5700) * 1.1; if (Math.hypot(x + 31, z + 138) < 26 && s > 0.4) continue; hr.push({ g: rockGeo(s, i + 41, 0, 0.6), m: M4(x, ridgeY(x, z) + s * 0.05, z, i), tint: 0.85 + 0.3 * rr(i + 5800) }); }
-      facets(G, hr, "dsHillRock", "#c4baa4", () => rockTex("dsCoralPlain", "#aea692", false)); }
+      facets(G, hr, "dsHillRock", "#c4baa4", () => coralTex("dsCoralRockC", "#b2a68e")); }
     for (let i = 0; i < 160; i++) { const x = -240 + rr(i + 6000) * 480, z = 70 + rr(i + 6100) * 200, s = 0.6 + rr(i + 6200) * 1.2; scrub.push({ g: bushGeo(s, i + 5, 4), m: M4(x, ridgeY(x, z) - 0.15, z, i), tint: 0.7 + 0.3 * rr(i + 6300) }); }
     facets(G, scrub, "dsScrub", "#56663a"); }
   const skies = { battle: skyPl(G, "battle", "#7f8894", 0, -80, 1500, 1100, -330), dusk: skyPl(G, "dusk", "#5a3f6e", 0, -80, 1499, 1100, -330) };
@@ -210,7 +211,10 @@ export function buildLawn(): LawnSet {
     const sh = new THREE.Shape([new THREE.Vector2(-11.6, 0), new THREE.Vector2(0, 3.3), new THREE.Vector2(11.6, 0)]), pg = new THREE.ExtrudeGeometry(sh, { depth: z - colZ + 1.1, bevelEnabled: false }); pg.translate(ox, top + 1.4, colZ - 1.1); b.add(pg, white);
     b.add(B(ox - 11.7, top + 1.4, colZ - 1.2, ox + 11.7, top + 1.62, z), stone);
     // the door and its fan light, lamps left out
-    const door = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.6), M("dsWhDoor", "#2a2a2e")); door.rotation.y = Math.PI; door.position.set(ox, base + 1.8, z - 0.02); G.add(door);
+    b.add(B(ox - 1.55, base, z - 0.22, ox + 1.55, base + 4.5, z), stone);
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.6), M("dsWhDoor2", "#d9d2bf")); door.rotation.y = Math.PI; door.position.set(ox, base + 1.8, z - 0.24); G.add(door);
+    for (const sx of [-1, 1]) for (const row of [0, 1]) { const pn = new THREE.Mesh(new THREE.PlaneGeometry(0.72, row ? 1.5 : 1.3), M("dsWhPanel", "#c4bca6")); pn.rotation.y = Math.PI; pn.position.set(ox + sx * 0.52, base + 0.95 + row * 1.7, z - 0.25); G.add(pn); }
+    b.add(B(ox - 0.03, base, z - 0.27, ox + 0.03, base + 3.6, z - 0.24), stone);
     // the flag on the roof
     b.add(new THREE.CylinderGeometry(0.06, 0.08, 6.5, 8).translate(ox, h + 3.6, z + 6), M("dsPole", "#e8e8e4")); const fl = flagMesh(3.4, 1.8); fl.position.set(ox - 1.76, h + 5.9, z + 6); fl.rotation.y = Math.PI; G.add(fl);
     // a clipped hedge along the foot of the wall, either side of the steps

@@ -42,11 +42,14 @@ export const netTex = () => ctex("dsNet", 512, 1024, (g) => {
 });
 
 /** churned, shelled earth: brown mud with darker scorch and pale coral grit */
-export const mudTex = () => ctex("dsMud", 1024, 1024, (g, r) => {
+export const mudTex = () => ctex("dsMud2", 1024, 1024, (g, r) => {
   g.fillStyle = "#857258"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 2600; i++) { const x = r() * 1024, y = r() * 1024, s = 6 + r() * 34, k = r(); g.fillStyle = k < 0.4 ? `rgba(70,58,44,${0.1 + 0.2 * r()})` : k < 0.75 ? `rgba(150,134,104,${0.1 + 0.2 * r()})` : `rgba(196,186,160,${0.1 + 0.16 * r()})`;
+  // soft, broad stains only: hard round blotches read as a leopard pattern when the camera is close to the ground
+  for (let i = 0; i < 520; i++) { const x = r() * 1024, y = r() * 1024, s = 30 + r() * 120, k = r(); g.fillStyle = k < 0.4 ? `rgba(70,58,44,${0.03 + 0.05 * r()})` : k < 0.75 ? `rgba(150,134,104,${0.03 + 0.05 * r()})` : `rgba(196,186,160,${0.03 + 0.045 * r()})`;
     for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) { g.beginPath(); g.ellipse(x + dx, y + dy, s, s * (0.4 + 0.5 * r()), r() * 3, 0, 6.3); g.fill(); } }
-  for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? "rgba(40,32,24,0.35)" : "rgba(214,204,180,0.4)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 3, 2 + r() * 3); }
+  for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? "rgba(40,32,24,0.3)" : "rgba(214,204,180,0.34)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 3, 2 + r() * 3); }
+  // clods and stones: small, with a dark underside
+  for (let i = 0; i < 420; i++) { const x = r() * 1024, y = r() * 1024, s = 3 + r() * 6; g.fillStyle = "rgba(46,36,28,0.4)"; g.beginPath(); g.ellipse(x, y + s * 0.4, s, s * 0.6, 0, 0, 6.3); g.fill(); g.fillStyle = "rgba(176,160,128,0.75)"; g.beginPath(); g.ellipse(x, y, s, s * 0.6, 0, 0, 6.3); g.fill(); }
 });
 
 /** mown lawn: an even green with soft mottling (the blades of bridge/grass.ts stand on it) */
@@ -61,4 +64,19 @@ export const formTex = () => ctex("dsForm", 512, 640, (g, r) => {
   g.fillStyle = "#f2ecd8"; g.fillRect(0, 0, 512, 640); g.strokeStyle = "#1e1a22"; g.lineWidth = 6; g.strokeRect(10, 10, 492, 620);
   g.fillStyle = "#1e1a22"; g.fillRect(60, 50, 392, 26);
   for (let k = 0; k < 16; k++) { g.fillStyle = "rgba(30,26,34,0.75)"; g.fillRect(50, 120 + k * 30, 220 + r() * 190, 9); }
+});
+
+/** weathered coral limestone for the escarpment and its rocks: pale, mottled and pitted. No ruled strata, no crack
+ *  lines and no streaks (on a big face they read as wallpaper, torn paper and straw). */
+export const coralTex = (key = "dsCoralRock3", base = "#b7ab92") => ctex(key, 1024, 1024, (g, r) => {
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+  const wrap = (x: number, y: number, draw: (x: number, y: number) => void) => { for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) draw(x + dx, y + dy); };
+  // broad light and dark patches
+  for (let i = 0; i < 90; i++) { const x = r() * 1024, y = r() * 1024, rx = 70 + r() * 190, ry = 40 + r() * 110, a = r() * 3; g.fillStyle = r() < 0.5 ? `rgba(255,244,220,${0.05 + 0.07 * r()})` : `rgba(74,60,44,${0.05 + 0.08 * r()})`;
+    wrap(x, y, (X, Y) => { g.beginPath(); g.ellipse(X, Y, rx, ry, a, 0, 6.3); g.fill(); }); }
+  // pits and pocks: a dark hollow with a pale lip under it
+  for (let i = 0; i < 1500; i++) { const x = r() * 1024, y = r() * 1024, s = 2.5 + r() * r() * 13, a = r() * 3, k = 0.14 + 0.22 * r();
+    wrap(x, y, (X, Y) => { g.fillStyle = `rgba(250,242,224,${k * 0.6})`; g.beginPath(); g.ellipse(X, Y + s * 0.35, s, s * 0.6, a, 0, 6.3); g.fill(); g.fillStyle = `rgba(58,46,36,${k})`; g.beginPath(); g.ellipse(X, Y, s, s * 0.6, a, 0, 6.3); g.fill(); }); }
+  // fine grit
+  for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? "rgba(48,38,30,0.22)" : "rgba(246,238,220,0.3)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 2, 2 + r() * 2); }
 });

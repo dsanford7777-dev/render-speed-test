@@ -3,8 +3,8 @@
 // each, cameras sit on the -z side looking toward +z (world +x is screen LEFT). On the ridge that means the camera is out
 // in the air beyond the rim looking in, or down on the ledge looking up the face.
 // Non-graphic throughout: nobody is shown hurt. The wounded lie still or sit; no blood, no fighting, no enemy on screen.
-import { Expr } from "../bridge/toon";
-import { V3, FPS, Rg, Cp, Rm, Lw, CLIFF, ridgeY, campY, lawnY, STUMP, OVER, NET, DESK } from "./place";
+import { Expr, slingKnotUp } from "../bridge/toon";
+import { V3, FPS, Rg, Cp, Rm, Lw, CLIFF, ridgeY, campY, lawnY, STUMP, OVER, NET, DESK, LIE_UP } from "./place";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -35,7 +35,7 @@ const CUTS: [string, number][] = [
   ["twist", A(17)], ["howmany", W(17, "nobody") - 2],
   ["hundred", A(18)], ["fifty", W(18, "doss") - 2],
   ["split", A(19)], ["wrote", W(19, "and") - 2],
-  ["believe", A(20)], ["there", Wn(20, "the", 1) - 2], ["end", VOICE_END],
+  ["believe", A(20)], ["there", Wn(20, "the", 1) - 2], ["end", VOICE_END - 6],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -43,7 +43,11 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Ride = { pose: number; mirror: boolean; tilt?: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
-  march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit";
+  march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2" | "sling";
+  /** wears the rope harness; lean: the upper body tipped about the hips (degrees, + = toward canvas right); eyes: 1 = shut */
+  harness?: boolean; lean?: number; eyes?: number;
+  /** lying: the head end raised off the ground by this angle (radians): being dragged, or propped up */
+  lieUp?: number;
   /** in the air (on the rope): no contact shadow */
   air?: boolean;
   /** lying on the ground: the head toward screen right (1) or screen left (-1) of the feet at p */
@@ -61,7 +65,7 @@ export type St3 = {
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[]; puffs?: Puff[];
   /** the rope: the points it runs through, in order */
-  rope?: V3[];
+  rope?: V3[]; noTie?: boolean; ropeNoShadow?: boolean; medalS?: number;
   /** a rifle held out (its middle; yaw 0 = muzzle toward +x) */
   rifle?: { p: V3; yaw: number; pitch: number };
   boots?: { p: V3; spin: number }[];
@@ -117,18 +121,29 @@ const SIT = 0.72;
 const gR = (x: number, z: number): V3 => Rg(x, ridgeY(x, z), z);
 const gC = (x: number, z: number): V3 => Cp(x, campY(x, z), z);
 const gL = (x: number, z: number): V3 => Lw(x, lawnY(x, z), z);
-/** someone lying on the ground at their feet point (the card is turned on its side, so it sits a body's half-width up) */
-const lying = (who: string, p: V3, lie: 1 | -1, expr: Expr = "neutral"): Person3 => ({ who, p: add(p, 0, 0.27, 0), expr, lie, look: 0 });
+/** someone lying on their back at their feet point, seen from the side (a profile figure laid down, face to the sky) */
+const lying = (who: string, p: V3, lie: 1 | -1, expr: Expr = "neutral", extra: Partial<Person3> = {}): Person3 => ({ who, p: add(p, 0, LIE_UP, 0), expr, lie, look: 0, ...extra });
 
 // ---------------- the rope ----------------
+// One rule for every shot: the rope never crosses a body it is not tied to or held by. Doss stands right over the line of
+// the rope: it comes from the stump, round his hip, through both his hands, and drops in front of him over the lip.
 const TOP = ridgeY(OVER[0], 0.3);
-/** where Doss kneels at the rim, and his hands on the rope */
-const D0: V3 = gR(0.45, 1.0), HAND: V3 = add(D0, 0.36, 0.42, -0.16), HAND2: V3 = add(D0, 0.1, 0.46, -0.14);
-const STUMP_TIE: V3 = [STUMP[0] + 0.1, ridgeY(STUMP[0], STUMP[2]) + 0.36, STUMP[2] - 0.3];
-/** the rope from the stump, through his hands if he holds it, over the rim and down the face to `end` (a height) */
-const ropeTo = (hand: V3 | null, end: number): V3[] => [STUMP_TIE, ...(hand ? [hand] : []), Rg(OVER[0], TOP + 0.42, 0.22), Rg(OVER[0], TOP + 0.08, -1.2), Rg(OVER[0], Math.min(end, TOP - 0.1), -1.22)];
-/** the man in the sling at the rope's end (a seated card hanging on it) */
-const slung = (who: string, end: number, expr: Expr = "nervous"): Person3 => P(who, Rg(OVER[0], end - 0.62, -1.3), expr, 0, { mode: "sit", air: true, extra: true });
+/** the harness knot above the feet point of a man hanging in the sling (metres; the figure's seed sets his head size) */
+const KNOT = (seed: number) => slingKnotUp({ jacket: "", pants: "", boots: "" }, seed) * 0.00216;
+/** where the rope leaves its turns round the stump */
+const STUMP_TIE: V3 = Rg(STUMP[0] + 0.3, ridgeY(STUMP[0], STUMP[2]) + 0.36, STUMP[2] - 0.12);
+/** Doss's spot at the rim */
+const DR: V3 = gR(OVER[0], 0.85);
+/** his two hands on the rope (h: the upper hand's travel as he hauls or pays out) */
+const grip = (h = 0): [V3, V3] => [add(DR, -0.07, 0.95 + h, -0.14), add(DR, 0.06, 0.72 - h, -0.17)];
+const LIP: V3[] = [Rg(OVER[0], TOP + 0.1, 0.12), Rg(OVER[0], TOP - 0.05, -1.12)];
+const DOWN = (end: number): V3[] => { const e = Math.min(end, TOP - 0.9); return [Rg(OVER[0], (TOP - 0.5 + e) / 2, -1.25), Rg(OVER[0], e, -1.25)]; };
+/** held: stump -> round his hip -> his hands -> over the lip -> down the face to the height `end` */
+const ropeHeld = (end: number, h = 0): V3[] => { const [a, b] = grip(h); return [STUMP_TIE, Rg(0.35, TOP + 0.5, 1.75), add(DR, -0.3, 0.84, 0.04), a, b, ...LIP, ...DOWN(end)]; };
+/** tied off and left: stump -> along the ground -> over the lip -> down the face */
+const ropeTied = (end: number): V3[] => [STUMP_TIE, Rg(0.2, TOP + 0.1, 1.5), Rg(1.2, TOP + 0.07, 0.5), ...LIP, ...DOWN(end)];
+/** the man in the sling, hanging from the rope's end (the knot, at the height knotY): seated in the harness, his hands on its lines */
+const slung = (who: string, seed: number, knotY: number, expr: Expr = "nervous"): Person3 => P(who, Rg(OVER[0], knotY - KNOT(seed), -1.3), expr, 0, { mode: "sling", air: true, harness: true });
 
 // ---------------- smoke and shell bursts ----------------
 const GREY: [number, number, number] = [0.36, 0.34, 0.32], DIRT: [number, number, number] = [0.44, 0.36, 0.27];
@@ -142,19 +157,14 @@ const burst = (p: V3, f: number, f0: number): Puff[] => { const age = (f - f0) /
   for (let k = 0; k < 6; k++) { const a = k * 1.05, vx = Math.cos(a) * (1.2 + 0.4 * (k % 3)), vy = 7 + 2 * (k % 2); out.push({ p: add(p, vx * age, Math.max(0.2, vy * age - 6.5 * age * age), Math.sin(a) * 0.6 * age), s: 1.4 + 2.6 * age, c: k % 2 ? DIRT : GREY, a: 0.85 * (1 - age / 1.5) }); }
   return out; };
 
-/** frame 0: Doss kneeling at the rim with the rope in his hands, seen from out in the air: big, three-quarter, the plateau and its smoke behind */
+/** frame 0: Doss on his feet at the rim, the rope in both hands, seen from out in the air and a little below: big, the sky behind him */
+const HOOK_CAM: Cam = { pos: Rg(OVER[0] - 1.0, TOP + 0.5, -3.3), look: add(DR, 0, 1.16, 0), fov: 42, roll: 0.03 };
 function hookSt(f: number): St3 {
-  const c0: Cam = { pos: Rg(1.5, TOP + 0.9, -2.0), look: add(D0, 0.1, 0.76, 0), fov: 42, roll: 0.03 };
-  return { light: "battle", dof: 0.5, focus: add(D0, 0, SIT, 0), closeup: true, rope: ropeTo(HAND, -3.2), puffs: haze(t(f)),
-    people: [P("doss", D0, "stern", 0, { mode: "sit", hw: [HAND, HAND2] })],
-    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.05) }, f, 0, 16, smooth, 0), subjects: [["Doss", add(D0, 0, SIT, 0), 0.3]] };
+  const c0 = HOOK_CAM;
+  return { light: "battle", dof: 0.5, focus: add(DR, 0, 1.4, 0), closeup: true, rope: ropeHeld(-3.2), puffs: haze(t(f)),
+    people: [P("doss", DR, "set", 0, { hw: grip() })],
+    cam: move(c0, { ...c0, pos: L3(c0.pos, c0.look, 0.05) }, f, 0, 16, smooth, 0), subjects: [["Doss", add(DR, 0, 1.4, 0), 0.3]] };
 }
-/** the ledge under the rope: the two aid men waiting with their arms up */
-const AID1 = gR(0.7, -2.3), AID2 = gR(2.4, -2.6);
-const aidMen = (up: boolean): Person3[] => [P("aid1", AID1, up ? "nervous" : "relief_open", -1, { extra: true, hw: up ? [add(AID1, 0.35, 1.95, 0.2), add(AID1, -0.05, 1.9, 0.2)] : undefined }), P("aid2", AID2, up ? "nervous" : "relief", 1, { extra: true, hw: up ? [add(AID2, -0.35, 1.95, 0.2), add(AID2, 0.05, 1.9, 0.2)] : undefined })];
-/** Doss standing at the very rim, paying the rope out hand over hand (seen from below) */
-const RIM: V3 = gR(0.5, 0.42), RIMH: V3 = add(RIM, 0.4, 1.0, -0.2);
-const payOut = (expr: Expr = "stern"): Person3 => P("doss", RIM, expr, 1, { hw: [RIMH, add(RIMH, -0.22, 0.12, 0)], extra: true });
 
 // the camp: Doss's spot, the squad on the parade ground
 const DC: V3 = gC(0, 4);
@@ -168,21 +178,24 @@ const boot = (k: number, f: number, f0: number): { p: V3; spin: number } | null 
 // the office: the major behind his desk, Doss in front of it, the form on the desk
 const MAJ: V3 = Rm(DESK[0], 0, DESK[2] + 0.95), DOF: V3 = Rm(-0.5, 0, 1.6), FORM: V3 = Rm(DESK[0] - 0.25, 0.835, DESK[2] - 0.05), OKEY: V3 = Rm(-1.0, 2.4, 2.4);
 // the plateau behind the rim: where the wounded lie
-const WOUNDED = (): Person3[] => [lying("w1", gR(0.9, 4.4), 1), lying("w2", gR(-0.4, 6.2), -1, "nervous"), lying("w3", gR(2.6, 7.6), 1), lying("w4", gR(-2.4, 8.6), -1), lying("w5", gR(1.4, 10.4), 1, "nervous"), P("w6", gR(-1.3, 10.8), "nervous", 1, { mode: "sit", extra: true })];
+const WOUNDED = (): Person3[] => [lying("w1", gR(1.9, 4.4), 1), lying("w2", gR(-1.6, 6.0), -1, "nervous"), lying("w3", gR(3.4, 7.4), 1), lying("w4", gR(-3.2, 8.4), -1), lying("w5", gR(2.4, 10.2), 1, "nervous"), lying("w6", gR(-2.6, 11.0), -1)];
 const DS: V3 = gR(0.3, 2.6);
-const GLV: V3 = gR(2.4, 3.4), DGL: V3 = gR(3.6, 3.9);
-// the lawn: the President and Doss
-const TR: V3 = gL(0.5, 3.0), DD: V3 = gL(-0.5, 3.0), MEDAL: V3 = add(DD, 0, 1.05, -0.07);
+/** where he kneels to pray: beside the rope (it passes on his right, never across him) */
+const DKN: V3 = gR(2.4, 0.95);
+// Captain Glover: lying propped up (his feet point, his collar where Doss's arm holds him), then up on one knee
+const GLF: V3 = gR(1.5, 3.5), GUP = 0.42, GCOL: V3 = add(GLF, 1.2 * Math.cos(GUP), LIE_UP + 1.2 * Math.sin(GUP), 0), DGL: V3 = gR(3.35, 3.85), GK: V3 = gR(2.4, 3.6);
+// the lawn: the President and Doss (the President steps in close to hang the medal)
+const TR: V3 = gL(0.45, 3.0), TR2: V3 = gL(0.2, 2.94), DD: V3 = gL(-0.42, 3.0), MEDAL: V3 = add(DD, 0, 1.07, -0.09);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // This soldier refused to touch a gun...: Doss at the rim, the rope in his hands (frame 0 = frames 1..16: a creep)
   hook: (s, f) => hookSt(f),
-  // ...and then saved 75 men off a single cliff.: from the ledge, a man in the sling coming down the face; the camera follows him down to the waiting hands
-  cliff: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), y = -5.7 - 1.7 * u;
-    // the rim (and Doss on it) stays above the frame: everyone in shot is whole, from the first frame to the last
-    return { light: "battle", dof: 0.3, focus: Rg(OVER[0], y, -1.2), rope: ropeTo(RIMH, y), people: [slung("w1", y), ...aidMen(true)],
-      cam: kick(mv(s, f, { pos: Rg(3.2, -8.0, -7.9), look: Rg(1.5, -8.3, -1.0), fov: 50, roll: 0.05 }, { pos: Rg(2.5, -8.5, -7.1), look: Rg(1.5, -8.6, -1.0), fov: 50, roll: -0.03 }), f, W(0, "75"), 0.8),
-      subjects: [["the man on the rope", Rg(OVER[0], y, -1.3), 0.5]] }; },
+  // ...and then saved 75 men off a single cliff.: from the ledge, looking up the face: a man in the sling coming down it,
+  // his hands on its lines, the rope running up to the rim (which stays above the frame, so everyone in shot is whole)
+  cliff: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), ky = -3.9 - 1.5 * u;
+    return { light: "battle", dof: 0.25, focus: Rg(OVER[0], ky - 0.6, -1.3), rope: ropeHeld(ky), ropeNoShadow: true, noTie: true, people: [slung("w1", 741, ky)],
+      cam: kick({ pos: Rg(2.9, ky - 3.4, -6.4), look: Rg(1.5, ky - 1.05, -1.0), fov: 46, roll: 0.05 - 0.08 * u }, f, W(0, "75"), 0.8),
+      subjects: [["the man on the rope", Rg(OVER[0], ky - 0.45, -1.36), 0.5]] }; },
   // You see, Desmond Doss...: the camp, 1942: Doss, snapped in on
   doss: (s, f) => ({ light: "camp", dof: 0.8, focus: head(DC), people: [P("dossc", DC, "smile", 0)],
     cam: snap(add(DC, -0.5, 1.42, -3.3), add(DC, 0, 1.22, 0), f, s.a, { fov: 44, roll: -0.04 }, 1.5, 6), subjects: [["Doss", head(DC), 0.25]] }),
@@ -237,7 +250,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the ridge", Rg(0, -5, -0.6), 30]] }),
   // His battalion attacked a 400-foot escarpment...: from the hill below, craning up toward the face; riflemen climbing ahead of the camera
   // (set dressing: seen from behind, the shot is about the ridge)
-  height: (s, f) => { const tt = t(f - s.a), men: [string, number, number][] = [["gi1", -30.5, -131], ["gi2", -27.6, -127.5], ["gi3", -32.6, -124], ["gi4", -29.4, -120.5]];
+  height: (s, f) => { const tt = t(f - s.a), men: [string, number, number][] = [["gi1", -28.6, -121], ["gi2", -25.7, -117.5], ["gi3", -30.7, -114], ["gi4", -27.5, -110.5]];
     return { light: "battle", dof: 0, focus: Rg(-6, -8, 0), shadowR: 320, puffs: [...column(gR(-18, 20), t(f), 12, 6), ...column(gR(22, 30), t(f) + 1.2, 13, 6)],
       people: men.map(([w, x, z], i) => P(w, gR(x + 0.25 * tt, z + 1.0 * tt), "stern", 0, { march: (tt * 1.5 + i * 0.3) % 1, heading: 0, extra: true })),
       cam: kick(mv(s, f, { pos: add(gR(-34, -150), 0, 4, 0), look: Rg(-10, -34, 0), fov: 58, roll: -0.05 }, { pos: add(gR(-29, -140), 0, 6.5, 0), look: Rg(-6, -16, 0), fov: 54, roll: 0.03 }), f, W(7, "400-foot"), 0.8),
@@ -246,18 +259,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hacksaw: (s, f) => ({ light: "battle", dof: 0, focus: Rg(22, 0.6, 0.5), puffs: haze(t(f)),
     cam: kick(mv(s, f, { pos: Rg(-2, -CLIFF + 1.6, -8.5), look: Rg(24, 0.2, 0.5), fov: 48, roll: 0.07 }, { pos: Rg(3, -CLIFF + 1.9, -7.8), look: Rg(27, 0.5, 0.5), fov: 46, roll: 0.02 }), f, W(7, "hacksaw"), 0.9),
     subjects: [["the rim", Rg(24, 0.5, -0.8), 3]] }),
-  // At the top, the fire was so heavy...: on the plateau, three riflemen flat behind nothing, shells walking toward them
-  top: (s, f) => { const a = gR(-0.7, 6.0), b = gR(0.35, 7.2), c = gR(1.4, 6.3);
-    return { light: "battle", dof: 0.3, focus: add(b, 0, SIT, 0), puffs: [...haze(t(f)), ...burst(gR(-4, 15), f, s.a + 6), ...burst(gR(5, 17), f, W(8, "fire")), ...burst(gR(0.5, 14), f, W(8, "heavy"))],
-      people: [P("gi4", a, "nervous", 1, { mode: "sit" }), P("gi5", b, "shock", 0, { mode: "sit" }), P("gi6", c, "nervous", -1, { mode: "sit" })],
-      cam: kick(kick(kick(mv(s, f, { pos: Rg(0.7, TOP + 0.75, 0.75), look: add(b, 0, 0.6, 0), fov: 60, roll: -0.06 }, { pos: Rg(0.25, TOP + 0.7, 1.2), look: add(b, 0, 0.6, 0), fov: 58, roll: 0.05 }), f, s.a + 6, 0.8), f, W(8, "fire"), 1), f, W(8, "heavy"), 1.2),
-      subjects: [["the riflemen", add(b, 0, SIT, 0), 0.3]] }; },
+  // At the top, the fire was so heavy...: on the plateau, three men down on one knee, two with their hands over their
+  // helmets, shells landing close behind them (seen from above head height, so nothing on the skyline sits on a helmet)
+  top: (s, f) => { const a = gR(-0.55, 5.3), b = gR(0.45, 6.7), c = gR(1.4, 4.9), duck = (p: V3): V3[] => [add(p, 0.21, 1.2, -0.05), add(p, -0.21, 1.2, -0.05)];
+    return { light: "battle", dof: 0.25, focus: add(b, 0, 0.9, 0), puffs: [...haze(t(f)), ...burst(gR(-2.6, 8.6), f, s.a + 3), ...burst(gR(3.2, 8.4), f, W(8, "fire")), ...burst(gR(0.6, 9.6), f, W(8, "heavy")), ...burst(gR(-0.4, 8.9), f, s.a + 20)],
+      people: [P("gi7", a, "nervous", 1, { mode: "kneel", hw: duck(a), headTilt: -7 }), P("gi5", b, "shock", 0, { mode: "kneel" }), P("gi8", c, "nervous", -1, { mode: "kneel", hw: duck(c), headTilt: 7 })],
+      cam: kick(kick(kick(mv(s, f, { pos: Rg(0.75, TOP + 2.3, -0.5), look: add(b, 0, 0.3, -1.2), fov: 50, roll: -0.05 }, { pos: Rg(0.5, TOP + 2.2, -0.1), look: add(b, 0, 0.3, -1.2), fov: 48, roll: 0.04 }), f, s.a + 4, 0.8), f, W(8, "fire"), 1), f, W(8, "heavy"), 1.2),
+      subjects: [["the riflemen", add(b, 0, 1.0, 0), 0.3]] }; },
   // ...that the order came down: retreat.: a lieutenant up on one knee, shouting, his arm sweeping them back toward the rim
   retreat: (s, f) => { const p = gR(0.2, 4.1);
-    return { light: "battle", dof: 0.7, focus: add(p, 0, SIT, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(-5, 16), f, s.a + 2), ...burst(gR(4, 14), f, W(8, "retreat") - 2)],
-      people: [P("lt", p, "shock", 0, { mode: "sit", hw: [add(p, 0.5, 1.1 + 0.08 * Math.sin(t(f) * 10), -0.1)] })],
-      cam: kick(snap(add(p, 0.5, 0.95, -2.9), add(p, 0, 0.7, 0), f, s.a, { fov: 46, roll: 0.06 }, 1.5, 6), f, W(8, "retreat"), 1.1),
-      subjects: [["the lieutenant", add(p, 0, SIT, 0), 0.25]] }; },
+    return { light: "battle", dof: 0.7, focus: add(p, 0, 1.0, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(-5, 16), f, s.a + 2), ...burst(gR(4, 14), f, W(8, "retreat") - 2)],
+      people: [P("lt", p, "shock", 0, { mode: "kneel", hw: [add(p, 0.55, 1.2 + 0.08 * Math.sin(t(f) * 10), -0.1)] })],
+      cam: kick(snap(add(p, 0.5, 1.35, -3.1), add(p, 0, 0.88, 0), f, s.a, { fov: 46, roll: 0.06 }, 1.5, 6), f, W(8, "retreat"), 1.1),
+      subjects: [["the lieutenant", add(p, 0, 1.0, 0), 0.25]] }; },
   // Everyone who could climb down, did.: the foot of the cargo net: men coming off it and away toward the camera
   climb: (s, f) => { const tt = t(f - s.a), row: [string, number, number, Expr][] = [["gi1", 1.2, 0, "nervous"], ["gi2", -0.2, 1.3, "stern"], ["gi3", -1.3, 2.5, "nervous"]];
     return { light: "battle", dof: 0.2, focus: Rg(NET.x, -CLIFF + 1.4, -4), puffs: column(gR(NET.x + 4, 9), t(f), 5, 5),
@@ -270,79 +284,87 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the wounded", Rg(0.1, 0.4, 5.2), 0.8]] }),
   // And one medic. Doss stayed.: Doss, alone, on his feet: snapped in on, then the camera comes round him low as he sets his jaw
   medic: (s, f) => { const turn = W(10, "doss") - 4, u = smooth((f - turn) / Math.max(1, s.b - turn));
-    return { light: "battle", dof: 0.8, focus: head(DS), closeup: true, puffs: [...haze(t(f)), ...burst(gR(6, 18), f, W(10, "stayed") - 3)], people: [P("doss", DS, f < turn ? "nervous" : "stern", 0)],
-      cam: kick(f < turn ? snap(add(DS, 0.45, 1.4, -3.7), add(DS, 0, 1.34, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6) : mix(full({ pos: add(DS, 0.45, 1.4, -3.7), look: add(DS, 0, 1.34, 0), fov: 44, roll: -0.05 }), full({ pos: add(DS, -0.9, 0.75, -3.0), look: add(DS, 0, 1.16, 0), fov: 46, roll: 0.05 }), u), f, W(10, "stayed"), 1),
+    return { light: "battle", dof: 0.8, focus: head(DS), closeup: true, puffs: [...haze(t(f)), ...burst(gR(6, 18), f, W(10, "stayed") - 3)], people: [P("doss", DS, f < turn ? "nervous" : "set", 0)],
+      cam: kick(f < turn ? snap(add(DS, 0.45, 1.4, -3.7), add(DS, 0, 1.45, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6) : mix(full({ pos: add(DS, 0.45, 1.4, -3.7), look: add(DS, 0, 1.45, 0), fov: 44, roll: -0.05 }), full({ pos: add(DS, -0.9, 0.75, -3.0), look: add(DS, 0, 1.16, 0), fov: 46, roll: 0.05 }), u), f, W(10, "stayed"), 1),
       subjects: [["Doss", head(DS), 0.25]] }; },
-  // With no weapon, under fire...: he is down beside the nearest man, the ground jumping behind them
-  fire: (s, f) => { const m = gR(0.9, 5.3), d = gR(0.05, 6.05);
-    return { light: "battle", dof: 0.4, focus: add(d, 0, SIT, 0), puffs: [...haze(t(f)), ...burst(gR(4.5, 14), f, W(11, "under") - 2), ...burst(gR(-4, 16), f, W(11, "fire"))],
-      people: [lying("w1", m, 1, "nervous"), P("doss", d, "stern", -1, { mode: "sit", hw: [add(m, -0.75, 0.45, 0.1), add(m, -0.45, 0.45, 0.1)] })],
-      cam: kick(kick(mv(s, f, { pos: Rg(0.9, TOP + 0.7, 0.9), look: Rg(0.05, 0.62, 5.8), fov: 54, roll: 0.06 }, { pos: Rg(0.4, TOP + 0.75, 1.2), look: Rg(0.05, 0.62, 5.8), fov: 54, roll: -0.04 }), f, W(11, "under") - 2, 1), f, W(11, "fire"), 1.2),
-      subjects: [["Doss", add(d, 0, SIT, 0), 0.25]] }; },
-  // ...he dragged each man to the edge...: along the rim, Doss hauling a man by the collar, the camera going with them
-  drag: (s, f) => { const tt = t(f - s.a), x = -4.6 + 1.25 * tt, z = 1.7, y = ridgeY(x, z);
-    return { light: "battle", dof: 0.3, focus: Rg(x - 0.9, y + 0.8, z), puffs: [...haze(t(f)), ...burst(gR(-9, 19), f, s.a + 8)],
-      people: [walker("doss", -4.6, y, z, 1.25, tt, "stern", { side: { phase: (tt * 1.1) % 1, mirror: false, stride: 0.7, carry: Rg(x - 0.62, y + 0.42, z) } }), lying("w2", Rg(x - 2.3, ridgeY(x - 1.4, z), z), -1, "nervous")],
-      cam: { pos: Rg(x - 0.5, TOP + 1.25, -3.7), look: Rg(x - 1.0, y + 0.8, z), fov: 54, roll: -0.04 + 0.06 * smooth(tt) },
-      subjects: [["Doss", Rg(x, y + 1.45, z), 0.3]] }; },
-  // ...tied him into a rope sling...: at the rim, the man sitting up, Doss's hands working the rope round his chest
-  tie: (s, f) => { const m = gR(1.5, 0.85), chest = add(m, 0, 0.5, -0.12), wig = 0.03 * Math.sin(t(f - s.a) * 14);
-    return { light: "battle", dof: 0.7, focus: chest, closeup: true, puffs: haze(t(f)), rope: [STUMP_TIE, add(chest, -0.2, 0.05 + wig, 0), add(chest, 0.22, -0.02, 0)],
-      people: [P("w2", m, "nervous", -1, { mode: "sit" }), P("doss", D0, "stern", 1, { mode: "sit", hw: [add(chest, -0.2, 0.05 + wig, 0), add(chest, -0.32, -0.1 - wig, 0)] })],
-      cam: mv(s, f, { pos: Rg(1.9, TOP + 1.05, -2.7), look: Rg(1.05, TOP + 0.62, 0.9), fov: 46, roll: 0.05 }, { pos: Rg(1.65, TOP + 1.0, -2.55), look: Rg(1.05, TOP + 0.6, 0.9), fov: 46, roll: -0.02 }),
-      subjects: [["the man in the sling", add(m, 0, SIT, 0), 0.25], ["Doss", add(D0, 0, SIT, 0), 0.25]] }; },
-  // ...and lowered him down the cliff.: from the ledge on the other side: the man swings down the face to the waiting hands
-  lower: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), y = -3.0 - 3.4 * u;
-    // close on the man going down: the rim above the frame, the ledge below it
-    return { light: "battle", dof: 0.3, focus: Rg(OVER[0], y, -1.2), rope: ropeTo(RIMH, y), people: [slung("w2", y)],
-      cam: { pos: Rg(-1.3, y + 0.7, -4.7), look: Rg(1.5, y - 0.1, -1.1), fov: 46, roll: -0.05 + 0.08 * u },
-      subjects: [["the man on the rope", Rg(OVER[0], y, -1.3), 0.5]] }; },
-  // Alone.: pulling up and away: one man on the rim, the smoke, nobody else
-  alone: (s, f) => ({ light: "battle", dof: 0, focus: add(D0, 0, 0.6, 0), puffs: haze(t(f)), rope: ropeTo(HAND, -3), people: [P("doss", D0, "stern", 0, { mode: "sit", hw: [HAND, HAND2] })],
-    cam: mv(s, f, { pos: Rg(2.6, TOP + 4.2, -5.2), look: add(D0, 0, 0.6, 0.6), fov: 50, roll: 0.05 }, { pos: Rg(3.4, TOP + 6.4, -7.4), look: add(D0, 0, 0.6, 0.8), fov: 50, roll: -0.02 }),
-    subjects: [["Doss", add(D0, 0, SIT, 0), 0.3]] }),
-  // And every time, he prayed the same thing: close on him at the rim, eyes shut, the rope still in his hands
-  pray: (s, f) => ({ light: "battle", dof: 0.9, focus: add(D0, 0, SIT, 0), closeup: true, puffs: haze(t(f)), rope: ropeTo(HAND, -9), people: [P("doss", D0, "smile_closed", 0, { mode: "sit", hw: [HAND, HAND2], headTilt: -0.08 })],
-    cam: mv(s, f, { pos: Rg(-0.5, TOP + 0.95, -1.9), look: add(D0, 0, 0.66, 0), fov: 42, roll: -0.05 }, { pos: Rg(-0.3, TOP + 0.92, -1.6), look: add(D0, 0, 0.66, 0), fov: 42, roll: 0.02 }),
-    subjects: [["Doss", add(D0, 0, SIT, 0), 0.25]] }),
-  // Lord, help me get one more.: he looks up and hauls the rope back in
-  onemore: (s, f) => { const haul = 0.08 * Math.sin(t(f - s.a) * 7);
-    return { light: "battle", dof: 0.8, focus: add(D0, 0, SIT, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(7, 17), f, W(12, "one"))], rope: ropeTo(add(HAND, 0, haul, 0), -9 + 6 * clamp01(t(f - s.a) / 1.6)),
-      people: [P("doss", D0, "stern", 0, { mode: "sit", hw: [add(HAND, 0, haul, 0), add(HAND2, 0, -haul, 0)], headTilt: 0.1 })],
-      cam: kick(orbit(s, f, add(D0, 0, 0.84, 0), [-16, 12], [3.5, 3.2], [0.0, 0.1], 44, [-0.04, 0.05]), f, W(12, "one"), 0.8),
-      subjects: [["Doss", add(D0, 0, SIT, 0), 0.25]] }; },
-  // Hours later, they were all down.: dusk at the foot of the face: the men he lowered, the aid men among them, the rope hanging empty
-  alldown: (s, f) => ({ light: "battledusk", dof: 0.2, focus: Rg(2.2, -CLIFF + 0.8, -3.6), rope: ropeTo(null, -CLIFF + 1.2),
-    people: [lying("w1", gR(2.9, -2.6), 1), lying("w3", gR(1.2, -3.8), -1), lying("w4", gR(2.9, -5.0), 1, "nervous"), P("aid1", gR(3.75, -3.4), "smile", -1, { mode: "sit" }), P("aid2", gR(1.9, -1.9), "smile", 0)],
-    cam: kick(mv(s, f, { pos: Rg(3.0, -CLIFF + 3.2, -10.4), look: Rg(2.45, -CLIFF + 0.2, -3.4), fov: 56, roll: 0.05 }, { pos: Rg(2.6, -CLIFF + 2.8, -9.9), look: Rg(2.45, -CLIFF + 0.3, -3.4), fov: 56, roll: -0.03 }), f, W(13, "all"), 0.6),
-    subjects: [["the aid man", add(gR(3.75, -3.4), 0, SIT, 0), 0.3]] }),
-  // And one of the men he saved on Okinawa...: back on the plateau: Doss kneeling by an officer who is sitting up
-  saved: (s, f) => ({ light: "battle", dof: 0.5, focus: add(L3(GLV, DGL, 0.5), 0, SIT, 0), puffs: haze(t(f)),
-    people: [P("glover", GLV, "nervous", 1, { mode: "sit" }), P("doss", DGL, "stern", -1, { mode: "sit", hw: [add(GLV, 0.3, 0.55, -0.1), add(GLV, 0.42, 0.42, -0.1)] })],
-    cam: mv(s, f, { pos: Rg(3.8, TOP + 1.25, -1.9), look: add(L3(GLV, DGL, 0.5), 0, 0.62, 0), fov: 48, roll: 0.05 }, { pos: Rg(3.3, TOP + 1.1, -1.5), look: add(L3(GLV, DGL, 0.5), 0, 0.62, 0), fov: 48, roll: -0.03 }),
-    subjects: [["Doss", add(DGL, 0, SIT, 0), 0.25], ["the officer", add(GLV, 0, SIT, 0), 0.25]] }),
-  // ...was Captain Glover.: snap in on the captain's face
-  glover2: (s, f) => ({ light: "battle", dof: 0.9, focus: add(GLV, 0, SIT, 0), closeup: true, puffs: haze(t(f)), people: [P("glover", GLV, "smile", 0, { mode: "sit" })],
-    cam: kick(snap(add(GLV, 0.35, 1.1, -2.7), add(GLV, 0, 0.86, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6), f, W(14, "glover"), 0.8), subjects: [["Captain Glover", add(GLV, 0, SIT, 0), 0.25]] }),
-  // That October, President Truman...: the White House lawn: the President and Doss, the house behind them
-  truman: (s, f) => ({ light: "lawn", dof: 0.3, focus: head(L3(TR, DD, 0.5)), shadowR: 90,
-    people: [P("truman", TR, "smile", -1), P("dossd", DD, "smile", 1), P("aide1", gL(2.3, 6.8), "neutral", -1, { extra: true }), P("aide2", gL(-2.5, 7.1), "neutral", 1, { extra: true })],
-    cam: mv(s, f, { pos: add(gL(0.5, -3.4), 0, 1.5, 0), look: add(gL(0, 3), 0, 1.72, 0), fov: 56, roll: 0.03 }, { pos: add(gL(0, -2.6), 0, 1.6, 0), look: add(gL(0, 3), 0, 1.62, 0), fov: 54, roll: -0.02 }),
-    subjects: [["President Truman", head(TR), 0.25], ["Doss", head(DD), 0.25]] }),
-  // ...gave him the Medal of Honor.: close: the President's hands on the ribbon, the star on Doss's chest
-  medal: (s, f) => ({ light: "lawn", dof: 0.7, focus: MEDAL, medal: MEDAL,
-    people: [P("truman", TR, "smile_closed", -1, { hw: [add(MEDAL, 0.13, 0.12, 0), add(MEDAL, 0.22, 0.02, 0)] }), P("dossd", DD, "smile", 1)],
-    cam: kick(mv(s, f, { pos: add(gL(0.15, -0.9), 0, 1.6, 0), look: add(gL(0, 3), 0, 1.28, 0), fov: 50, roll: -0.04 }, { pos: add(gL(-0.05, -0.5), 0, 1.55, 0), look: add(gL(-0.05, 3), 0, 1.28, 0), fov: 50, roll: 0.03 }), f, W(15, "medal"), 0.9),
-    subjects: [["the medal", MEDAL, 0.12], ["Doss", head(DD), 0.25], ["President Truman", head(TR), 0.25]] }),
-  // The first ever given to a conscientious objector.: Doss, the medal on him, the camera turning round him
-  first: (s, f) => ({ light: "lawn", dof: 0.8, focus: head(DD), medal: MEDAL, closeup: true, people: [P("dossd", DD, "smile", 0)],
-    cam: orbit(s, f, add(DD, 0, 1.22, 0), [-20, 16], [3.0, 2.6], [0.1, 0.2], 46, [0.05, -0.04]), subjects: [["Doss", head(DD), 0.25], ["the medal", MEDAL, 0.12]] }),
+  // With no weapon, under fire...: he is down on one knee at a man's shoulder, the ground jumping behind them
+  fire: (s, f) => { const m = gR(-0.55, 4.6), d = gR(1.3, 5.0), sh: V3 = add(m, 0.86, LIE_UP + 0.16, 0);
+    return { light: "battle", dof: 0.35, focus: add(d, 0, 0.9, 0), puffs: [...haze(t(f)), ...burst(gR(3.6, 9.5), f, W(11, "under") - 2), ...burst(gR(-2.8, 10), f, W(11, "fire"))],
+      people: [lying("w1", m, -1, "nervous"), P("doss", d, "set", 1, { mode: "kneel", hw: [sh] })],
+      cam: kick(kick(mv(s, f, { pos: Rg(1.0, TOP + 1.7, -0.3), look: Rg(0.48, 0.2, 4.8), fov: 48, roll: 0.06 }, { pos: Rg(0.75, TOP + 1.6, 0.0), look: Rg(0.48, 0.2, 4.8), fov: 48, roll: -0.04 }), f, W(11, "under") - 2, 1), f, W(11, "fire"), 1.2),
+      subjects: [["Doss", add(d, 0, 1.0, 0), 0.25]] }; },
+  // ...he dragged each man to the edge...: along the rim, Doss hauling a man by the collar: the man's shoulders are lifted
+  // to Doss's hands, his boots trail on the ground; the camera goes with them
+  drag: (s, f) => { const tt = t(f - s.a), x = 3.4 + 1.1 * tt, z = 1.5, y = ridgeY(x, z), up = 0.33, Lc = 1.2;
+    const fx = x - 0.52 - Lc * Math.cos(up), fy = ridgeY(fx, z), collar: V3 = Rg(x - 0.52, fy + LIE_UP + Lc * Math.sin(up), z);
+    return { light: "battle", dof: 0.3, focus: Rg(x - 0.7, y + 0.8, z), puffs: [...haze(t(f)), ...burst(gR(6.5, 11), f, s.a + 8)],
+      people: [walker("doss", 3.4, y, z, 1.1, tt, "set", { side: { phase: (tt * 1.0) % 1, mirror: false, stride: 0.7, carry: collar } }), lying("w2", Rg(fx, fy, z), -1, "nervous", { lieUp: up, eyes: 0 })],
+      cam: { pos: Rg(x - 0.6, TOP + 1.5, -4.3), look: Rg(x - 0.72, y + 0.55, z), fov: 50, roll: -0.04 + 0.06 * smooth(tt) },
+      subjects: [["Doss", Rg(x, y + 1.4, z), 0.3]] }; },
+  // ...tied him into a rope sling...: at the rim, the man up on one knee with the rope round his chest and under his
+  // legs, Doss beside him pulling the knot tight
+  tie: (s, f) => { const m = gR(1.12, 0.95), d = gR(1.86, 1.0), knot: V3 = add(m, 0, 0.66, -0.07), wig = 0.035 * Math.sin(t(f - s.a) * 14);
+    return { light: "battle", dof: 0.6, focus: add(m, 0.3, 0.8, 0), closeup: true, puffs: haze(t(f)), rope: [STUMP_TIE, Rg(-0.1, TOP + 0.1, 1.6), Rg(0.7, TOP + 0.12, 0.95), add(knot, -0.02, -0.02, -0.02)], noTie: true,
+      people: [P("w2", m, "nervous", -1, { mode: "kneel", harness: true }), P("doss", d, "set", 1, { mode: "kneel", hw: [add(knot, 0.07, 0.03 + wig, 0), add(knot, 0.15, -0.1 - wig, 0)] })],
+      cam: mv(s, f, { pos: Rg(1.95, TOP + 1.35, -2.7), look: Rg(1.5, TOP + 0.6, 0.95), fov: 46, roll: 0.05 }, { pos: Rg(1.75, TOP + 1.3, -2.5), look: Rg(1.5, TOP + 0.58, 0.95), fov: 46, roll: -0.02 }),
+      subjects: [["the man in the sling", add(m, 0, 1.0, 0), 0.25], ["Doss", add(d, 0, 1.0, 0), 0.25]] }; },
+  // ...and lowered him down the cliff.: from out in the air, along the face: Doss on the rim paying the rope out through
+  // his hands, the man in the sling going down the rock below him, the drop falling away under them
+  lower: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), ky = -0.95 - 0.45 * u, pay = 0.09 * Math.sin(t(f - s.a) * 6);
+    return { light: "battle", dof: 0.15, focus: Rg(OVER[0], -0.6, -0.4), rope: ropeHeld(ky, pay), ropeNoShadow: true,
+      people: [P("doss", DR, "set", 0, { hw: grip(pay) }), slung("w2", 742, ky)],
+      cam: mv(s, f, { pos: Rg(-7.6, -1.0, -7.4), look: Rg(1.35, -1.42, -0.5), fov: 48, roll: -0.04 }, { pos: Rg(-7.2, -1.3, -7.8), look: Rg(1.35, -1.5, -0.5), fov: 48, roll: 0.03 }),
+      subjects: [["the man on the rope", Rg(OVER[0], ky - 0.45, -1.36), 0.5], ["Doss", add(DR, 0, 1.4, 0), 0.3]] }; },
+  // Alone.: pulling up and back from him: one man on the rim with the rope, the smoke, nobody else (he stays big enough to read)
+  alone: (s, f) => ({ light: "battle", dof: 0, focus: add(DR, 0, 1.0, 0), puffs: haze(t(f)), rope: ropeHeld(-4), people: [P("doss", DR, "set", 0, { hw: grip() })],
+    cam: mv(s, f, { pos: Rg(2.3, TOP + 2.2, -3.4), look: add(DR, 0, 0.75, 0.3), fov: 50, roll: 0.05 }, { pos: Rg(3.0, TOP + 3.4, -4.9), look: add(DR, 0, 0.62, 0.5), fov: 50, roll: -0.02 }),
+    subjects: [["Doss", add(DR, 0, 1.4, 0), 0.3]] }),
+  // And every time, he prayed the same thing: he is down on one knee beside the rope, eyes shut, his hands together
+  pray: (s, f) => ({ light: "battle", dof: 0.8, focus: add(DKN, 0, 1.0, 0), closeup: true, puffs: haze(t(f)), rope: ropeTied(-9), noTie: true,
+    people: [P("doss", DKN, "pray", 0, { mode: "kneel2", hw: [add(DKN, 0.05, 0.56, -0.14), add(DKN, -0.05, 0.56, -0.14)], eyes: 1 })],
+    cam: mv(s, f, { pos: Rg(1.75, TOP + 1.3, -2.5), look: add(DKN, -0.28, 0.76, 0), fov: 42, roll: -0.05 }, { pos: Rg(1.9, TOP + 1.25, -2.15), look: add(DKN, -0.28, 0.76, 0), fov: 42, roll: 0.02 }),
+    subjects: [["Doss", add(DKN, 0, 1.0, 0), 0.25]] }),
+  // Lord, help me get one more.: back on his feet over the rope, hauling it up hand over hand
+  onemore: (s, f) => { const tt = t(f - s.a), haul = 0.1 * Math.sin(tt * 7);
+    return { light: "battle", dof: 0.7, focus: add(DR, 0, 1.4, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(7, 17), f, W(12, "one"))], rope: ropeHeld(-8 + 5 * clamp01(tt / 1.6), haul),
+      people: [P("doss", DR, "set", 0, { hw: grip(haul) })],
+      cam: kick(orbit(s, f, add(DR, 0, 1.02, 0), [-22, -4], [4.1, 3.8], [-0.3, -0.2], 44, [-0.04, 0.05]), f, W(12, "one"), 0.8),
+      subjects: [["Doss", add(DR, 0, 1.4, 0), 0.25]] }; },
+  // Hours later, they were all down.: dusk at the foot of the face: the men he lowered lying safe, the aid men with them, the rope hanging empty
+  alldown: (s, f) => ({ light: "battledusk", dof: 0.2, focus: Rg(2.2, -CLIFF + 0.8, -3.6), rope: ropeTied(-CLIFF + 1.2), noTie: true,
+    people: [lying("w1", gR(3.4, -2.7), 1), lying("w3", gR(0.9, -3.9), -1), lying("w4", gR(3.5, -5.2), 1, "nervous", { eyes: 0 }), P("aid1", gR(3.95, -3.5), "smile", -1, { mode: "kneel" })],
+    cam: kick(mv(s, f, { pos: Rg(3.0, -CLIFF + 3.4, -10.6), look: Rg(2.3, -CLIFF + 0.1, -3.4), fov: 56, roll: 0.05 }, { pos: Rg(2.6, -CLIFF + 3.0, -10.1), look: Rg(2.3, -CLIFF + 0.2, -3.4), fov: 56, roll: -0.03 }), f, W(13, "all"), 0.6),
+    subjects: [["the aid man", add(gR(3.95, -3.5), 0, 1.0, 0), 0.3]] }),
+  // And one of the men he saved on Okinawa...: back on the plateau: an officer lying with his shoulders lifted on Doss's
+  // arm, Doss down on one knee at his head
+  saved: (s, f) => ({ light: "battle", dof: 0.4, focus: add(DGL, 0, 0.9, 0), puffs: haze(t(f)),
+    people: [lying("glover", GLF, -1, "nervous", { lieUp: GUP, eyes: 0 }), P("doss", DGL, "set", 1, { mode: "kneel", hw: [GCOL] })],
+    cam: mv(s, f, { pos: Rg(3.0, TOP + 1.75, -1.3), look: Rg(2.5, 0.42, 3.7), fov: 48, roll: 0.05 }, { pos: Rg(2.6, TOP + 1.65, -1.0), look: Rg(2.5, 0.42, 3.7), fov: 48, roll: -0.03 }),
+    subjects: [["Doss", add(DGL, 0, 1.0, 0), 0.25]] }),
+  // ...was Captain Glover.: snap in on the captain's face (he is up on one knee: the bars on his helmet say officer)
+  glover2: (s, f) => ({ light: "battle", dof: 0.9, focus: add(GK, 0, 1.0, 0), closeup: true, puffs: haze(t(f)), people: [P("glover", GK, "smile", 0, { mode: "kneel" })],
+    cam: kick(snap(add(GK, 0.3, 1.25, -2.4), add(GK, 0, 1.04, 0), f, s.a, { fov: 44, roll: -0.05 }, 1.5, 6), f, W(14, "glover"), 0.8), subjects: [["Captain Glover", add(GK, 0, 1.0, 0), 0.25]] }),
+  // That October, President Truman...: the White House lawn: the President holding the medal up by its ribbon, Doss facing him
+  truman: (s, f) => { const mp: V3 = add(TR, -0.26, 1.24, -0.12);
+    return { light: "lawn", dof: 0.3, focus: add(L3(TR, DD, 0.5), 0, 1.4, 0), shadowR: 90, medal: mp,
+      people: [P("truman", TR, "smile", 1, { hw: [add(mp, 0.0, 0.14, 0.02)] }), P("dossd", DD, "smile", -1)],
+      cam: mv(s, f, { pos: add(gL(0.5, -2.5), 0, 1.6, 0), look: add(gL(0, 3), 0, 1.12, 0), fov: 46, roll: 0.03 }, { pos: add(gL(0.1, -2.0), 0, 1.6, 0), look: add(gL(0, 3), 0, 1.12, 0), fov: 46, roll: -0.02 }),
+      subjects: [["President Truman", add(TR, 0, 1.4, 0), 0.25], ["Doss", add(DD, 0, 1.4, 0), 0.25]] }; },
+  // ...gave him the Medal of Honor.: close: the President hangs the ribbon round Doss's neck with both hands, then lets go
+  medal: (s, f) => { const k = smooth((f - s.a) / 12), on = W(15, "medal"), mp = L3(add(TR2, -0.3, 1.26, -0.12), MEDAL, k), go = f >= on + 6;
+    return { light: "lawn", dof: 0.6, focus: MEDAL, medal: mp,
+      people: [P("truman", TR2, "smile_closed", 1, { hw: go ? undefined : [add(mp, 0.085, 0.13, 0.02), add(mp, -0.06, 0.13, 0.02)] }), P("dossd", DD, "smile", -1)],
+      cam: kick(mv(s, f, { pos: add(gL(0.05, -0.7), 0, 1.5, 0), look: add(gL(-0.12, 3), 0, 1.1, 0), fov: 46, roll: -0.04 }, { pos: add(gL(-0.15, -0.4), 0, 1.47, 0), look: add(gL(-0.12, 3), 0, 1.1, 0), fov: 46, roll: 0.03 }), f, on, 0.9),
+      subjects: [["the medal", add(MEDAL, 0, -0.1, 0), 0.14], ["Doss", add(DD, 0, 1.4, 0), 0.25], ["President Truman", add(TR2, 0, 1.4, 0), 0.25]] }; },
+  // The first ever given to a conscientious objector.: Doss, the medal on his chest above the captions, the camera turning round him
+  first: (s, f) => ({ light: "lawn", dof: 0.8, focus: add(DD, 0, 1.4, 0), medal: MEDAL, closeup: true, people: [P("dossd", DD, "smile", 0)],
+    cam: orbit(s, f, add(DD, 0, 0.98, 0), [-20, 16], [3.0, 2.7], [0.35, 0.45], 46, [0.05, -0.04]), subjects: [["Doss", add(DD, 0, 1.4, 0), 0.25], ["the medal", add(MEDAL, 0, -0.1, 0), 0.14]] }),
   // But here's the twist.: dusk, the face from the ledge, the rope hanging empty
-  twist: (s, f) => ({ light: "battledusk", dof: 0, focus: Rg(OVER[0], -5, -1.2), rope: ropeTo(null, -CLIFF + 1.0),
+  twist: (s, f) => ({ light: "battledusk", dof: 0, focus: Rg(OVER[0], -5, -1.2), rope: ropeTied(-CLIFF + 1.0), noTie: true, ropeNoShadow: true,
     cam: kick(mv(s, f, { pos: Rg(5.6, -CLIFF + 1.4, -9.4), look: Rg(1.5, -6.4, -0.6), fov: 56, roll: 0.06 }, { pos: Rg(4.6, -CLIFF + 2.6, -8.6), look: Rg(1.5, -4.2, -0.6), fov: 54, roll: -0.03 }), f, W(17, "twist"), 0.8),
     subjects: [["the rope", Rg(OVER[0], -5, -1.22), 0.4]] }),
   // Nobody knows how many men he really saved.: the empty plateau at dusk, sliding across where they lay
-  howmany: (s, f) => ({ light: "battledusk", dof: 0, focus: Rg(0, 0.3, 7), puffs: haze(t(f)).map((p) => ({ ...p, c: [0.3, 0.26, 0.3] as [number, number, number] })), rope: ropeTo(null, -3),
+  howmany: (s, f) => ({ light: "battledusk", dof: 0, focus: Rg(0, 0.3, 7), puffs: haze(t(f)).map((p) => ({ ...p, c: [0.3, 0.26, 0.3] as [number, number, number] })), rope: ropeTied(-3),
     cam: mv(s, f, { pos: Rg(3.4, TOP + 2.6, -3.4), look: Rg(0.6, 0.4, 6.5), fov: 56, roll: 0.05 }, { pos: Rg(-1.8, TOP + 3.4, -3.8), look: Rg(-0.4, 0.3, 7.2), fov: 54, roll: -0.03 }),
     subjects: [["the empty plateau", Rg(0, 0.3, 7), 1.5]] }),
   // The Army said 100.: the office again: the major holds the report up
@@ -365,14 +387,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Rm(DESK[0] - 0.5, 2.05, DESK[2] - 2.9), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: -0.05 }, { pos: Rm(DESK[0] - 0.35, 2.0, DESK[2] - 2.6), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: 0.03 }), f, W(19, "75"), 1.1),
       subjects: [["the major", head(MAJ), 0.25]] }; },
   // So... who do you believe?: dusk on the ridge: Doss on his feet at the rim, the camera coming round him from below
-  believe: (s, f) => ({ light: "battledusk", dof: 0.6, focus: head(DS), puffs: haze(t(f)).map((p) => ({ ...p, c: [0.3, 0.26, 0.3] as [number, number, number] })), rope: ropeTo(null, -3), people: [P("doss", DS, "neutral", 0)],
+  believe: (s, f) => ({ light: "battledusk", dof: 0.6, focus: head(DS), puffs: haze(t(f)).map((p) => ({ ...p, c: [0.3, 0.26, 0.3] as [number, number, number] })), people: [P("doss", DS, "set", 0)],
     cam: orbit(s, f, add(DS, 0, 1.2, 0), [-24, 6], [4.6, 3.8], [-0.4, -0.2], 48, [-0.05, 0.03]), subjects: [["Doss", head(DS), 0.25]] }),
   // The Army, or the man who was there?: close on him
   there: (s, f) => ({ light: "battledusk", dof: 0.9, focus: head(DS), closeup: true, puffs: haze(t(f)).map((p) => ({ ...p, c: [0.3, 0.26, 0.3] as [number, number, number] })), people: [P("doss", DS, "smile", 0)],
     cam: kick(snap(add(DS, -0.4, 1.32, -2.9), add(DS, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.05 }, 1.5, 6), f, W(20, "man"), 0.6), subjects: [["Doss", head(DS), 0.25]] }),
-  // loop: back to the opening frame (the subscribe card plays here: Doss is held on the right, the mascot's spot on the left is empty air)
-  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, 0.45, 0.3, -1.5), look: add(c0.look, 0.42, 0.42, 0) };
-    return { ...st, puffs: haze(t(f)), cam: f < s.b - 10 ? move({ ...hold, pos: add(hold.pos, 0.3, 0.1, -0.4) }, hold, f, s.a, s.a + 20, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
+  // loop: back to the opening frame. The subscribe card plays here: Doss is held right of centre (clear of the Shorts
+  // buttons) and seen from low down, so the mascot's spot on the left is open sky, not ground he would seem to stand on
+  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, 0.35, -0.25, -1.3), look: add(c0.look, 0.34, 0.2, 0) }, back = f >= s.b - 10;
+    return { ...st, puffs: haze(t(f)), people: [P("doss", DR, back ? "set" : "smile", 0, { hw: grip() })], cam: !back ? move({ ...hold, pos: add(hold.pos, 0.3, 0.05, -0.4) }, hold, f, s.a, s.a + 20, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
 };
 
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
@@ -390,14 +413,13 @@ export type Item = { key: string; kind: "stamp" | "pill" | "call"; text: string;
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const DARK = "#2f2a3a", RED = "#e0332e", GREEN = "#2f9a57", GOLD = "#ffd166";
 export const ITEMS = (): Item[] => ([
-  { key: "nogun", kind: "stamp", text: "NO GUN", f0: W(0, "refused"), f1: B("hook"), y: 21.5, rot: -4, bg: RED, fg: "#ffffff", size: 150 },
-  { key: "75", kind: "stamp", text: "75 MEN", f0: W(0, "75"), f1: B("cliff"), y: 52, rot: 4, bg: GREEN, fg: "#ffffff", size: 150 },
+  { key: "nogun", kind: "stamp", text: "NO GUN", f0: W(0, "refused"), f1: B("hook"), y: 21, rot: -4, bg: RED, fg: "#ffffff", size: 150 },
+  // said by the voice at the same moment: this stamp stands in the caption's place (CAPTION_MUTE), never above it
+  { key: "75", kind: "stamp", text: "75 MEN", f0: W(0, "75"), f1: W(0, "off"), y: 65.5, rot: -2, bg: GREEN, fg: "#ffffff", size: 150 },
   { key: "name", kind: "pill", text: "DESMOND DOSS", sub: "Lynchburg, Virginia", f0: W(1, "desmond"), f1: B("doss"), y: 22, size: 84 },
-  { key: "sda", kind: "call", text: "SEVENTH-DAY ADVENTIST", f0: W(1, "seventh-day"), f1: B("sda"), y: 24, fg: GOLD, size: 80 },
   { key: "1942", kind: "stamp", text: "1942", f0: W(2, "1942"), f1: W(2, "medic") - 1, y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "medic", kind: "stamp", text: "MEDIC", f0: W(2, "medic"), f1: B("army"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 150 },
   { key: "noweapon", kind: "stamp", text: "NO WEAPON", f0: W(2, "never"), f1: B("weapon"), y: 25, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "shoes", kind: "call", text: "WHILE HE PRAYED", f0: W(3, "while"), f1: B("shoes"), y: 24, fg: GOLD, size: 96 },
   { key: "disch", kind: "stamp", text: "DISCHARGE?", f0: W(4, "discharged"), f1: B("discharge"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 120 },
   { key: "glover", kind: "pill", text: "CAPT. JACK GLOVER", sub: "his commanding officer", f0: W(5, "jack"), f1: B("glover"), y: 22, size: 76 },
   { key: "transfer", kind: "stamp", text: "TRANSFER HIM", f0: W(5, "transferred"), f1: B("transfer"), y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 110 },
@@ -408,20 +430,18 @@ export const ITEMS = (): Item[] => ([
   { key: "75w", kind: "stamp", text: "75 WOUNDED", f0: W(10, "75"), f1: B("left"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 120 },
   { key: "1medic", kind: "stamp", text: "1 MEDIC", f0: W(10, "one"), f1: W(10, "doss") - 3, y: 21, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "stayed", kind: "stamp", text: "HE STAYED", f0: W(10, "stayed"), f1: B("medic"), y: 56, rot: 3, bg: GREEN, fg: "#ffffff", size: 130 },
-  { key: "sling", kind: "call", text: "A ROPE SLING", f0: W(11, "rope"), f1: B("tie"), y: 24, fg: GOLD, size: 100 },
-  { key: "alone", kind: "stamp", text: "ALONE", f0: W(11, "alone"), f1: B("alone"), y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "onemore", kind: "call", text: "“ONE MORE”", f0: W(12, "one"), f1: B("onemore"), y: 20.5, fg: GOLD, size: 120 },
+  { key: "alone", kind: "stamp", text: "ALONE", f0: W(11, "alone"), f1: B("alone"), y: 22, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "alldown", kind: "stamp", text: "ALL DOWN", f0: W(13, "all"), f1: B("alldown"), y: 25, rot: 4, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "glover2", kind: "pill", text: "CAPT. JACK GLOVER", sub: "who tried to transfer him", f0: W(14, "captain"), f1: B("glover2"), y: 22, size: 76 },
   { key: "wh", kind: "pill", text: "THE WHITE HOUSE", sub: "October 12, 1945", f0: W(15, "october"), f1: B("truman"), y: 21, size: 80 },
-  { key: "moh", kind: "stamp", text: "MEDAL OF HONOR", f0: W(15, "medal"), f1: B("medal"), y: 22, rot: -3, bg: "#2a5aa8", fg: "#ffffff", size: 100 },
-  { key: "co", kind: "pill", text: "CONSCIENTIOUS OBJECTOR", sub: "the first to receive it", f0: W(16, "first"), f1: B("first"), y: 22, size: 58 },
-  { key: "howmany", kind: "call", text: "HOW MANY?", f0: W(17, "how"), f1: B("howmany"), y: 24, fg: GOLD, size: 130 },
+  { key: "moh", kind: "stamp", text: "MEDAL OF HONOR", f0: W(15, "medal"), f1: B("medal"), y: 20.5, rot: -3, bg: "#2a5aa8", fg: "#ffffff", size: 100 },
   { key: "100", kind: "stamp", text: "ARMY: 100", f0: W(18, "100"), f1: B("hundred"), y: 25, rot: 4, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "50", kind: "stamp", text: "DOSS: 50", f0: W(18, "50"), f1: B("fifty"), y: 56, rot: -3, bg: GREEN, fg: "#ffffff", size: 130 },
   { key: "75f", kind: "stamp", text: "75", f0: W(19, "75"), f1: B("wrote"), y: 23, rot: -4, bg: RED, fg: "#ffffff", size: 180 },
-  { key: "q", kind: "call", text: "WHO DO YOU BELIEVE?", f0: W(20, "who"), f1: B("believe"), y: 23, fg: GOLD, size: 84 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
-void Wn; void expo; void Lw; void Cp;
+/** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) of the words' onsets.
+ *  Rule (Daniel, Dec 4): the same words never appear twice on screen. A gold callout that only repeats the caption is not made at all. */
+export const CAPTION_MUTE: [number, number][] = [[W(0, "75"), W(0, "off")], [W(10, "stayed"), W(10, "stayed") + 1], [W(11, "alone"), W(11, "alone") + 1], [W(18, "50"), W(18, "50") + 1]];
+void Wn; void expo; void Lw; void Cp; void NET; void SIT; void head;
