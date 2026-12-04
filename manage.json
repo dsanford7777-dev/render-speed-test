@@ -1,9 +1,8 @@
 [
   {
     "channel": "shorts",
-    "videoId": "KV7E4TaNJdU",
-    "action": "replace_text",
-    "find": "\n\n#history #shorts #sacagawea",
-    "replace": "\n\nThe full story: https://youtu.be/KOknHqbN0hs\n\n#history #shorts #sacagawea"
+    "videoId": "oKRVBPlU9Bg",
+    "action": "publish",
+    "title": "Why Nobody Knows How Many Men This Unarmed Medic Saved #history #shorts"
   }
 ]
