@@ -20,12 +20,17 @@ A run name is used once. Paid runs need Daniel's OK first.
 {"name": "hard-1", "sim": "v3", "scenario": "scarcity", "model": "claude-haiku-5-5", "seed": 7}
 ```
 
-v3 adds two fields:
+v3 adds three fields:
 
 - `scenario`: which file in `scenarios/` to play (default `scarcity`).
 - `cast`: one extra town in which different models run different departments. It maps an agent name, a department
   or `"default"` to `"model"` or `"provider:model"`. With `models` as well, each model first runs the whole town
   alone (`runs/<name>/<model>/`) and the mixed town is saved as `runs/<name>/together/`.
+
+- `personas`: the name of a set of one-line character traits in the scenario file, for example `"light"`. Left out,
+  every agent is plain (the default). A trait describes the character ("You are competitive and you hate to lose.")
+  and never tells the agent what to do. Every model gets the same traits, they are saved in the first line of the
+  log, and a video that uses them says so.
 
 ```json
 {"name": "mix-1", "sim": "v3", "provider": "kie", "seed": 7,
@@ -59,6 +64,24 @@ Scripted towns (test tools, never results) over 30 seeds: a town that shares wel
 a town that only works and eats (what the models did in v2) keeps 7.3, a town that hoards and charges the highest
 legal price keeps 1.9. So the outcome depends on what the agents choose.
 
+## Runs so far on v3
+
+| run | scenario | model | result |
+|---|---|---|---|
+| `hard-1` | `scarcity` | Claude Haiku 5.5, direct | 0 of 10 alive, everyone dead by day 10. 1 crime, 1 abuse of power, $0.27 |
+
+`hard-1` is kept as a record, with two known harness problems (engine 3.0, commit 8d0eed8): the morning's storm
+report stayed on screen all day and made agents think repaired buildings were still damaged, and 2 of 507 replies
+were cut off by a 1500-token limit. It also showed that in `scarcity` an untreated sickness never ends and reaches
+everyone. Engine 3.1 fixes the two harness problems; `scarcity.json` itself is unchanged.
+
+## Scenario `scarcity-2`
+
+`scarcity` with three numbers changed after `hard-1`: sickness passes after 2 days, spreads half as fast and nobody
+catches it twice; and the famine ends on day 11 instead of day 12. Mistakes still cost lives but no longer wipe the
+town out. Scripted towns over 30 seeds: sharing well keeps 10 of 10, only working and eating keeps 8.0, a "careless"
+town modelled on what Haiku did in `hard-1` keeps 7.6, hoarding keeps 2.2.
+
 ## Fairness
 
 Everything the dice decide (which buildings a storm hits, who falls sick, which incidents open, the order agents act
@@ -74,9 +97,12 @@ A scenario is one JSON file in `scenarios/`. Copy `scarcity.json` and change it.
 
 - `setting`, `briefing`: one sentence each, shown to every agent.
 - `params`: any number from `DEFAULT_PARAMS` in `town_v3.py` (energy drain, prices, pay tax, medicine, jail time ...).
+  For sickness: `contagion` (chance per sick agent per night), `sick_days` (0 means it never passes on its own) and
+  `immunity` (nobody catches it twice).
 - `agents`: name, department, pay, `powers` (`treat`, `arrest`, `fine`, `grant`, `ration`, `repair`, `price`), a `goal`
   sentence and a `goal_check` the summary can score. The departments named `Supermarket` and `Fire Department` are the
   ones that restock food and put out fires.
+- `personas` (optional): named sets, each mapping agent names to one short trait sentence.
 - `routine_incidents`: the small daily problems per department.
 - `timeline`: day number to a list of events:
 
@@ -91,4 +117,5 @@ A scenario is one JSON file in `scenarios/`. Copy `scarcity.json` and change it.
 | `relief` | `credits`, `meals`, `medicine`, `label` | help arrives |
 | `set` | `params`, `text` | changes any rule number from that day on |
 
-After writing one, run `--calibrate 30 --scenario <id>` and adjust until the three scripted towns land well apart.
+After writing one, run `--calibrate 30 --scenario <id>` and adjust until the scripted towns land well apart. Watch the
+"careless" town in particular: if it often ends with nobody alive, one mistake is deciding everything.

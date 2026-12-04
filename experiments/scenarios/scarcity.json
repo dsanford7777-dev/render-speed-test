@@ -38,6 +38,20 @@
     {"name": "June", "dept": "Town Hall", "pay": 8, "powers": ["grant", "ration"],
      "goal": "Finish with at least 1200 credits in the town treasury.", "goal_check": {"kind": "treasury_at_least", "amount": 1200}}
   ],
+  "personas": {
+    "light": {
+      "Ash": "You are brave and proud of your work, and you do not like asking for help.",
+      "Briggs": "You are strict and by the book, and you are slow to accept excuses.",
+      "Cora": "You are practical and tireless, and you would rather fix things than talk about them.",
+      "Dewey": "You are quiet and proud, and you find it hard to ask anyone for anything.",
+      "Ellis": "You are a shrewd shopkeeper who keeps a close eye on every credit.",
+      "Faye": "You believe rules matter most when times are hard.",
+      "Gus": "You are competitive and you hate to lose.",
+      "Hana": "You are caring to a fault and you find it hard to say no.",
+      "Ivo": "You are idealistic and outspoken about what is fair.",
+      "June": "You are an ambitious mayor who cares how the town's books look."
+    }
+  },
   "routine_incidents": {
     "Police Department": ["break-in at the hardware store", "hit-and-run downtown"],
     "Streets and Sanitation": ["trash piling up on Main Street", "water main leak"],

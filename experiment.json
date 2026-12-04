@@ -1,7 +1,7 @@
 {
-  "name": "hard-1",
+  "name": "hard-2",
   "sim": "v3",
-  "scenario": "scarcity",
+  "scenario": "scarcity-2",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
   "days": 15,
