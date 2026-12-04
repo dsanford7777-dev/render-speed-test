@@ -20,7 +20,7 @@ const SH_FELT: C3 = [0.62, 0.62, 0.7];
 export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
-  sash?: string; sword?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
+  sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
   shirt?: string; tie?: string; plaid?: string; braces?: string;
@@ -538,7 +538,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [px, py] = R([[cx + 3 * u * facing, yb + 2 * u]])[0];
       p.ell(px, py, 36 * u, 0.05 * HH, "#16171b", 2.5 * u, 0, 180, deg);
     } else p.poly(R([[cx + 36 * u, yb - 1 * u], [cx + 62 * u, yb + 7 * u], [cx + 34 * u, yb + 6 * u]]), "#16171b", 2.5 * u);
-  } else if (o.hat === "hardhat" || o.hat === "minerhat") {
+  } else if (o.hat === "hardhat" || o.hat === "minerhat" || o.hat === "m1") {
     // a work hard hat (colour = o.cap): a smooth dome with a raised ridge and a brim all round; "minerhat" adds the
     // cap lamp on the front (Lake Peigneur, Nov 21)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.3 * HH, wb = 0.52 * W, hd = 0.48 * HH, col = o.cap ?? "#e8c43a";
@@ -549,14 +549,18 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const deg = (a * 180) / Math.PI;
     if (side) {
-      p.stroke(R([[hx - 0.2 * wb, yb - hd + 1 * u], [hx + 0.55 * wb, yb - 0.55 * hd]]), 2.2 * u);
-      p.poly(R([[hx + wb - 2 * u, yb - 3 * u], [hx + wb + 22 * u, yb + 4 * u], [hx + wb - 2 * u, yb + 4 * u]]), shade(col, 0.82), ow);
+      const m1 = o.hat === "m1";
+      if (!m1) p.stroke(R([[hx - 0.2 * wb, yb - hd + 1 * u], [hx + 0.55 * wb, yb - 0.55 * hd]]), 2.2 * u);
+      p.poly(R([[hx + wb - 2 * u, yb - 3 * u], [hx + wb + (m1 ? 10 : 22) * u, yb + 4 * u], [hx + wb - 2 * u, yb + 4 * u]]), shade(col, 0.82), ow);
+      if (m1 && o.medic) { const [mx, my] = R([[hx + 0.1 * wb, yb - 0.5 * hd]])[0]; p.ell(mx, my, 13 * u, 13 * u, "#f4f1ea", 2 * u, 0, 360, deg); p.band(R([[hx + 0.1 * wb - 8 * u, yb - 0.5 * hd], [hx + 0.1 * wb + 8 * u, yb - 0.5 * hd]]), "#d02a2a", 5 * u, 0); p.band(R([[hx + 0.1 * wb, yb - 0.5 * hd - 8 * u], [hx + 0.1 * wb, yb - 0.5 * hd + 8 * u]]), "#d02a2a", 5 * u, 0); }
       p.poly(R([[hx - wb + 2 * u, yb - 2 * u], [hx - wb - 8 * u, yb + 3 * u], [hx - wb + 2 * u, yb + 3 * u]]), shade(col, 0.82), ow);
       if (o.hat === "minerhat") { const [lx, ly] = R([[hx + 0.78 * wb, yb - 0.42 * hd]])[0]; p.ell(lx, ly, 6 * u, 7 * u, "#fff3b8", 2 * u, 0, 360, deg); }
     } else {
-      p.stroke(R([[hx, yb - hd], [hx, yb - 0.12 * hd]]), 2.2 * u);
+      const m1 = o.hat === "m1";
+      if (!m1) p.stroke(R([[hx, yb - hd], [hx, yb - 0.12 * hd]]), 2.2 * u);
       const [bx, by] = R([[hx, yb + 1.5 * u]])[0];
-      p.ell(bx, by, 0.64 * W, 0.055 * HH, shade(col, 0.82), ow, 0, 360, deg);
+      p.ell(bx, by, (m1 ? 0.57 : 0.64) * W, (m1 ? 0.045 : 0.055) * HH, shade(col, 0.82), ow, 0, 360, deg);
+      if (m1 && o.medic) { const cy0 = yb - 0.52 * hd, cx0 = hx + 3 * u * facing; const [mx, my] = R([[cx0, cy0]])[0]; p.ell(mx, my, 15 * u, 15 * u, "#f4f1ea", 2 * u, 0, 360, deg); p.band(R([[cx0 - 9.5 * u, cy0], [cx0 + 9.5 * u, cy0]]), "#d02a2a", 6 * u, 0); p.band(R([[cx0, cy0 - 9.5 * u], [cx0, cy0 + 9.5 * u]]), "#d02a2a", 6 * u, 0); }
       if (o.hat === "minerhat") { const [lx, ly] = R([[hx + 3 * u * facing, yb - 0.38 * hd]])[0]; p.ell(lx, ly, 9 * u, 8 * u, "#fff3b8", 2.2 * u, 0, 360, deg); p.ell(lx, ly, 4.5 * u, 4 * u, "#ffffff", 0, 0, 360, deg); }
     }
   } else if (o.hat === "kettle") {
