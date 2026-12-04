@@ -289,7 +289,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   tie: (s, f) => { const m = gR(1.5, 0.85), chest = add(m, 0, 0.5, -0.12), wig = 0.03 * Math.sin(t(f - s.a) * 14);
     return { light: "battle", dof: 0.7, focus: chest, closeup: true, puffs: haze(t(f)), rope: [STUMP_TIE, add(chest, -0.2, 0.05 + wig, 0), add(chest, 0.22, -0.02, 0)],
       people: [P("w2", m, "nervous", -1, { mode: "sit" }), P("doss", D0, "stern", 1, { mode: "sit", hw: [add(chest, -0.2, 0.05 + wig, 0), add(chest, -0.32, -0.1 - wig, 0)] })],
-      cam: mv(s, f, { pos: Rg(1.9, TOP + 1.05, -2.5), look: Rg(1.0, TOP + 0.62, 0.9), fov: 46, roll: 0.05 }, { pos: Rg(1.5, TOP + 0.95, -2.2), look: Rg(1.0, TOP + 0.6, 0.9), fov: 46, roll: -0.03 }),
+      cam: mv(s, f, { pos: Rg(1.9, TOP + 1.05, -2.7), look: Rg(1.05, TOP + 0.62, 0.9), fov: 46, roll: 0.05 }, { pos: Rg(1.65, TOP + 1.0, -2.55), look: Rg(1.05, TOP + 0.6, 0.9), fov: 46, roll: -0.02 }),
       subjects: [["the man in the sling", add(m, 0, SIT, 0), 0.25], ["Doss", add(D0, 0, SIT, 0), 0.25]] }; },
   // ...and lowered him down the cliff.: from the ledge on the other side: the man swings down the face to the waiting hands
   lower: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), y = -3.0 - 3.4 * u;
