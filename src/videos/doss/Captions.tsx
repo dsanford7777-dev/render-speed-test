@@ -23,6 +23,8 @@ const groupWords = (all: Word[]): Group[] => {
   flush();
   // each group stays up until the next one starts (no flicker in short gaps)
   for (let i = 0; i < out.length - 1; i++) if (out[i + 1].s - out[i].e < 0.6) out[i].e = out[i + 1].s;
+  // a group never stays up into a stretch where a label speaks in the captions' place
+  for (const g of out) for (const [a] of CAPTION_MUTE) { const ta = a / FPS; if (g.s < ta && g.e > ta) g.e = ta; }
   return out;
 };
 

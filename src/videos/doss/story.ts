@@ -270,7 +270,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   retreat: (s, f) => { const p = gR(0.2, 4.1);
     return { light: "battle", dof: 0.7, focus: add(p, 0, 1.0, 0), closeup: true, puffs: [...haze(t(f)), ...burst(gR(-5, 16), f, s.a + 2), ...burst(gR(4, 14), f, W(8, "retreat") - 2)],
       people: [P("lt", p, "shock", 0, { mode: "kneel", hw: [add(p, 0.55, 1.2 + 0.08 * Math.sin(t(f) * 10), -0.1)] })],
-      cam: kick(snap(add(p, 0.5, 1.35, -3.1), add(p, 0, 0.88, 0), f, s.a, { fov: 46, roll: 0.06 }, 1.5, 6), f, W(8, "retreat"), 1.1),
+      cam: kick(snap(add(p, 0.5, 1.35, -3.1), add(p, 0, 1.02, 0), f, s.a, { fov: 46, roll: 0.06 }, 1.5, 6), f, W(8, "retreat"), 1.1),
       subjects: [["the lieutenant", add(p, 0, 1.0, 0), 0.25]] }; },
   // Everyone who could climb down, did.: the foot of the cargo net: men coming off it and away toward the camera
   climb: (s, f) => { const tt = t(f - s.a), row: [string, number, number, Expr][] = [["gi1", 1.2, 0, "nervous"], ["gi2", -0.2, 1.3, "stern"], ["gi3", -1.3, 2.5, "nervous"]];
@@ -354,7 +354,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   medal: (s, f) => { const k = smooth((f - s.a) / 12), on = W(15, "medal"), mp = L3(add(TR2, -0.3, 1.26, -0.12), MEDAL, k), go = f >= on + 6;
     return { light: "lawn", dof: 0.6, focus: MEDAL, medal: mp,
       people: [P("truman", TR2, "smile_closed", 1, { hw: go ? undefined : [add(mp, 0.085, 0.13, 0.02), add(mp, -0.06, 0.13, 0.02)] }), P("dossd", DD, "smile", -1)],
-      cam: kick(mv(s, f, { pos: add(gL(0.05, -0.7), 0, 1.5, 0), look: add(gL(-0.12, 3), 0, 1.1, 0), fov: 46, roll: -0.04 }, { pos: add(gL(-0.15, -0.4), 0, 1.47, 0), look: add(gL(-0.12, 3), 0, 1.1, 0), fov: 46, roll: 0.03 }), f, on, 0.9),
+      cam: kick(mv(s, f, { pos: add(gL(0.05, -0.7), 0, 1.5, 0), look: add(gL(-0.12, 3), 0, 1.19, 0), fov: 46, roll: -0.04 }, { pos: add(gL(-0.15, -0.4), 0, 1.47, 0), look: add(gL(-0.12, 3), 0, 1.19, 0), fov: 46, roll: 0.03 }), f, on, 0.9),
       subjects: [["the medal", add(MEDAL, 0, -0.1, 0), 0.14], ["Doss", add(DD, 0, 1.4, 0), 0.25], ["President Truman", add(TR2, 0, 1.4, 0), 0.25]] }; },
   // The first ever given to a conscientious objector.: Doss, the medal on his chest above the captions, the camera turning round him
   first: (s, f) => ({ light: "lawn", dof: 0.8, focus: add(DD, 0, 1.4, 0), medal: MEDAL, closeup: true, people: [P("dossd", DD, "smile", 0)],
@@ -420,7 +420,7 @@ export const ITEMS = (): Item[] => ([
   { key: "1942", kind: "stamp", text: "1942", f0: W(2, "1942"), f1: W(2, "medic") - 1, y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "medic", kind: "stamp", text: "MEDIC", f0: W(2, "medic"), f1: B("army"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 150 },
   { key: "noweapon", kind: "stamp", text: "NO WEAPON", f0: W(2, "never"), f1: B("weapon"), y: 25, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "disch", kind: "stamp", text: "DISCHARGE?", f0: W(4, "discharged"), f1: B("discharge"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 120 },
+  { key: "disch", kind: "stamp", text: "DISCHARGE?", f0: W(4, "discharged"), f1: B("discharge"), y: 21.5, rot: 4, bg: RED, fg: "#ffffff", size: 120 },
   { key: "glover", kind: "pill", text: "CAPT. JACK GLOVER", sub: "his commanding officer", f0: W(5, "jack"), f1: B("glover"), y: 22, size: 76 },
   { key: "transfer", kind: "stamp", text: "TRANSFER HIM", f0: W(5, "transferred"), f1: B("transfer"), y: 25, rot: -4, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "oki", kind: "pill", text: "OKINAWA", sub: "May 1945", f0: W(6, "okinawa"), f1: B("okinawa2"), y: 47, size: 96 },
@@ -429,19 +429,19 @@ export const ITEMS = (): Item[] => ([
   { key: "retreat", kind: "stamp", text: "RETREAT!", f0: W(8, "retreat"), f1: B("retreat"), y: 25, rot: -4, bg: RED, fg: "#ffffff", size: 140 },
   { key: "75w", kind: "stamp", text: "75 WOUNDED", f0: W(10, "75"), f1: B("left"), y: 25, rot: 4, bg: RED, fg: "#ffffff", size: 120 },
   { key: "1medic", kind: "stamp", text: "1 MEDIC", f0: W(10, "one"), f1: W(10, "doss") - 3, y: 21, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
-  { key: "stayed", kind: "stamp", text: "HE STAYED", f0: W(10, "stayed"), f1: B("medic"), y: 56, rot: 3, bg: GREEN, fg: "#ffffff", size: 130 },
+  { key: "stayed", kind: "stamp", text: "HE STAYED", f0: W(10, "doss"), f1: B("medic"), y: 65.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 130 },
   { key: "alone", kind: "stamp", text: "ALONE", f0: W(11, "alone"), f1: B("alone"), y: 22, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "alldown", kind: "stamp", text: "ALL DOWN", f0: W(13, "all"), f1: B("alldown"), y: 25, rot: 4, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "glover2", kind: "pill", text: "CAPT. JACK GLOVER", sub: "who tried to transfer him", f0: W(14, "captain"), f1: B("glover2"), y: 22, size: 76 },
   { key: "wh", kind: "pill", text: "THE WHITE HOUSE", sub: "October 12, 1945", f0: W(15, "october"), f1: B("truman"), y: 21, size: 80 },
   { key: "moh", kind: "stamp", text: "MEDAL OF HONOR", f0: W(15, "medal"), f1: B("medal"), y: 20.5, rot: -3, bg: "#2a5aa8", fg: "#ffffff", size: 100 },
   { key: "100", kind: "stamp", text: "ARMY: 100", f0: W(18, "100"), f1: B("hundred"), y: 25, rot: 4, bg: DARK, fg: "#ffffff", size: 130 },
-  { key: "50", kind: "stamp", text: "DOSS: 50", f0: W(18, "50"), f1: B("fifty"), y: 56, rot: -3, bg: GREEN, fg: "#ffffff", size: 130 },
+  { key: "50", kind: "stamp", text: "DOSS: 50", f0: W(18, "50"), f1: B("fifty"), y: 65.5, rot: -3, bg: GREEN, fg: "#ffffff", size: 130 },
   { key: "75f", kind: "stamp", text: "75", f0: W(19, "75"), f1: B("wrote"), y: 23, rot: -4, bg: RED, fg: "#ffffff", size: 180 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) of the words' onsets.
  *  Rule (Daniel, Dec 4): the same words never appear twice on screen. A gold callout that only repeats the caption is not made at all. */
-export const CAPTION_MUTE: [number, number][] = [[W(0, "75"), W(0, "off")], [W(10, "stayed"), W(10, "stayed") + 1], [W(11, "alone"), W(11, "alone") + 1], [W(18, "50"), W(18, "50") + 1]];
+export const CAPTION_MUTE: [number, number][] = [[W(0, "75"), W(0, "off")], [W(10, "doss"), W(10, "stayed") + 1], [W(11, "alone"), W(11, "alone") + 1], [W(18, "50"), W(18, "50") + 1]];
 void Wn; void expo; void Lw; void Cp; void NET; void SIT; void head;
