@@ -1,13 +1,9 @@
 {
-  "name": "kie-ping-2",
-  "sim": "ping",
+  "name": "four-1",
+  "sim": "v2",
   "provider": "kie",
-  "models": [
-    "claude-haiku-5-5",
-    "gpt-6-1-terra",
-    "gemini-3-8-flash",
-    "grok-4-7",
-    "claude-sonnet-5-5",
-    "grok-4-3"
-  ]
+  "models": ["gemini-3-8-flash", "grok-4-7", "claude-haiku-5-5", "gpt-6-1-terra"],
+  "days": 15,
+  "turns": 6,
+  "seed": 7
 }
