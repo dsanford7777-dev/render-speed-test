@@ -1,1 +1,1 @@
-{"name": "persona-1-repeat", "sim": "v3", "scenario": "scarcity-2", "personas": "light", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+{"name": "kie-ping-3", "sim": "ping", "provider": "kie", "models": ["claude-haiku-5-5", "gpt-6-1-terra", "gemini-3-8-flash", "grok-4-7"]}
