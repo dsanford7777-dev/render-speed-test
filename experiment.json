@@ -1,1 +1,1 @@
-{"name": "kie-ping-4", "sim": "ping", "provider": "kie", "models": ["gemini-4-hydrogen", "gemini-3-8-flash"]}
+{"name": "kie-ping-5", "sim": "ping", "provider": "kie", "models": ["grok-4-7", "gemini-4-hydrogen", "gpt-6-1-terra"]}
