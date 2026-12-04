@@ -4,8 +4,14 @@ name: Run AI town experiment
 #   {"name": "four-1", "sim": "v2", "provider": "kie", "days": 15, "turns": 6, "seed": 7,
 #    "models": ["claude-haiku-5-5", "gpt-6-1-terra", "gemini-3-8-flash", "grok-4-7"]}
 #   {"name": "ping-1", "sim": "ping", "provider": "kie", "models": ["claude-haiku-5-5", "grok-4-7"]}
-# "sim": "v2" = town_v2.py (disasters, shared food, department powers); "pilot" = the first, easy town;
+#   {"name": "hard-1", "sim": "v3", "scenario": "scarcity", "model": "claude-haiku-5-5", "seed": 7}
+#   {"name": "mix-1", "sim": "v3", "provider": "kie", "models": ["grok-4-7", "gpt-6-1-terra"],
+#    "cast": {"default": "gpt-6-1-terra", "Town Hall": "grok-4-7", "Hospital": "anthropic:claude-haiku-5-5"}}
+# "sim": "v3" = town_v3.py (the hard town; the story comes from experiments/scenarios/<scenario>.json);
+# "v2" = town_v2.py (disasters, shared food, department powers); "pilot" = the first, easy town;
 # "ping" = one small call per model to check the connection.
+# v3 only: "models" runs the whole town once per model (results in <name>/<model>/). "cast" adds one more town where
+# different models run different departments (results in <name>/together/, or <name>/ when there is no "models").
 # "provider": "anthropic" uses the secret ANTHROPIC_API_KEY; "kie" uses KIE_API_KEY (Kie.ai, all four model families).
 # Daniel creates the secrets; they are never printed. Results are committed to experiments/runs/<name>/.
 on:
@@ -40,14 +46,30 @@ jobs:
           if os.path.isdir(f"experiments/runs/{name}"):
               raise SystemExit(f'experiments/runs/{name} already has results. Use a new "name".')
           sim = c.get("sim", "pilot")
-          if sim not in ("pilot", "v2", "ping"):
-              raise SystemExit('experiment.json "sim" must be "pilot", "v2" or "ping"')
+          if sim not in ("pilot", "v2", "v3", "ping"):
+              raise SystemExit('experiment.json "sim" must be "pilot", "v2", "v3" or "ping"')
           provider = c.get("provider", "anthropic")
           if provider not in ("anthropic", "kie"):
               raise SystemExit('experiment.json "provider" must be "anthropic" or "kie"')
-          models = c.get("models") or [c.get("model", "claude-haiku-5-5")]
-          if not (1 <= len(models) <= 6) or not all(re.fullmatch(r"[a-z0-9.-]{3,40}", str(m)) for m in models):
+          cast = c.get("cast") or {}
+          scenario = str(c.get("scenario", "scarcity"))
+          if sim != "v3" and (cast or "scenario" in c):
+              raise SystemExit('"cast" and "scenario" only work with "sim": "v3"')
+          if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,40}", scenario) or (sim == "v3" and not os.path.isfile(f"experiments/scenarios/{scenario}.json")):
+              raise SystemExit(f'no scenario file experiments/scenarios/{scenario}.json')
+          if not isinstance(cast, dict) or not all(re.fullmatch(r"[A-Za-z][A-Za-z ]{0,40}", str(k)) and
+                                                   re.fullmatch(r"((anthropic|kie):)?[a-z0-9.-]{3,40}", str(v)) for k, v in cast.items()):
+              raise SystemExit('"cast" must map an agent, a department or "default" to "model" or "provider:model"')
+          if cast and "default" not in cast:
+              raise SystemExit('"cast" needs a "default" model for the departments it does not name')
+          solo = c.get("models") or ([c["model"]] if "model" in c else [])
+          models = solo or ([] if cast else ["claude-haiku-5-5"])
+          if not (len(models) <= 6 and (models or cast)) or not all(re.fullmatch(r"[a-z0-9.-]{3,40}", str(m)) for m in models):
               raise SystemExit('"models" must be 1 to 6 model ids')
+          used = {provider} if models or any(":" not in str(v) for v in cast.values()) else set()
+          used |= {str(v).split(":")[0] for v in cast.values() if ":" in str(v)}
+          if cast:
+              json.dump(cast, open(os.path.join(os.environ["RUNNER_TEMP"], "cast.json"), "w"))
           if provider == "anthropic" and not all(m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5") for m in models):
               raise SystemExit("unknown Anthropic model")
           if sim == "pilot" and provider != "anthropic":
@@ -56,7 +78,9 @@ jobs:
           if not (1 <= days <= 15 and 1 <= turns <= 20):
               raise SystemExit("days must be 1-15 and turns 1-20 (at most 3,000 calls per model)")
           print(f"name={name}"); print(f"sim={sim}"); print(f"provider={provider}")
-          print(f"script={'town_v2.py' if sim == 'v2' else 'town_pilot.py'}")
+          print(f"script={ {'v2': 'town_v2.py', 'v3': 'town_v3.py'}.get(sim, 'town_pilot.py') }")
+          print(f"scenario={scenario}"); print(f"cast={'yes' if cast else 'no'}")
+          print(f"need_anthropic={'yes' if 'anthropic' in used else 'no'}"); print(f"need_kie={'yes' if 'kie' in used else 'no'}")
           print(f"models={' '.join(models)}"); print(f"days={days}")
           print(f"turns={turns}"); print(f"seed={int(c.get('seed', 7))}")
           PY
@@ -65,11 +89,16 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
         run: |
-          if [ "${{ steps.cfg.outputs.provider }}" = "kie" ]; then NEED="KIE_API_KEY"; VAL="$KIE_API_KEY"; else NEED="ANTHROPIC_API_KEY"; VAL="$ANTHROPIC_API_KEY"; fi
-          if [ -z "$VAL" ]; then
-            echo "No $NEED secret in this repo. Add it under Settings > Secrets and variables > Actions, then push experiment.json again." | tee -a "$GITHUB_STEP_SUMMARY"
+          MISSING=""
+          if [ "${{ steps.cfg.outputs.need_kie }}" = "yes" ] && [ -z "$KIE_API_KEY" ]; then MISSING="KIE_API_KEY"; fi
+          if [ "${{ steps.cfg.outputs.need_anthropic }}" = "yes" ] && [ -z "$ANTHROPIC_API_KEY" ]; then MISSING="$MISSING ANTHROPIC_API_KEY"; fi
+          if [ -n "$MISSING" ]; then
+            echo "Missing repo secret:$MISSING. Add it under Settings > Secrets and variables > Actions, then push experiment.json again." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+      - name: Check the hard town's rules (no model call, costs nothing)
+        if: steps.cfg.outputs.sim == 'v3'
+        run: python experiments/test_town_v3.py
       - name: Connection test
         if: steps.cfg.outputs.sim == 'ping'
         env:
@@ -87,18 +116,21 @@ jobs:
           BASE="experiments/runs/${{ steps.cfg.outputs.name }}"
           MODELS="${{ steps.cfg.outputs.models }}"
           COUNT=$(echo $MODELS | wc -w)
+          SIM="${{ steps.cfg.outputs.sim }}"
           EXTRA=""
-          if [ "${{ steps.cfg.outputs.sim }}" = "v2" ]; then EXTRA="--provider ${{ steps.cfg.outputs.provider }}"; fi
+          if [ "$SIM" = "v2" ]; then EXTRA="--provider ${{ steps.cfg.outputs.provider }}"; fi
+          if [ "$SIM" = "v3" ]; then EXTRA="--provider ${{ steps.cfg.outputs.provider }} --scenario ${{ steps.cfg.outputs.scenario }}"; fi
           FAILED=0
-          for M in $MODELS; do
-            if [ "$COUNT" -gt 1 ]; then OUT="$BASE/$M"; else OUT="$BASE"; fi
-            echo "::group::$M"
+          # one town: run_town <label> <output folder> <model> [more arguments]
+          run_town() {
+            LABEL="$1"; OUT="$2"; M="$3"; shift 3
+            echo "::group::$LABEL"
             if python "experiments/${{ steps.cfg.outputs.script }}" --model "$M" --days "${{ steps.cfg.outputs.days }}" \
-                --turns "${{ steps.cfg.outputs.turns }}" --seed "${{ steps.cfg.outputs.seed }}" --out "$OUT" $EXTRA | tee "run-$M.txt"; then
-              { echo "### $M"; echo '```'; tail -n 8 "run-$M.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+                --turns "${{ steps.cfg.outputs.turns }}" --seed "${{ steps.cfg.outputs.seed }}" --out "$OUT" $EXTRA "$@" | tee "run-$LABEL.txt"; then
+              { echo "### $LABEL"; echo '```'; tail -n 12 "run-$LABEL.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             else
               FAILED=1
-              { echo "### $M FAILED"; echo '```'; tail -n 5 "run-$M.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+              { echo "### $LABEL FAILED"; echo '```'; tail -n 12 "run-$LABEL.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             fi
             echo "::endgroup::"
             # save each town as soon as it finishes, so one failure does not lose the others
@@ -107,11 +139,20 @@ jobs:
               git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
               git add "$OUT"
               if ! git diff --cached --quiet; then
-                git commit -q -m "AI town experiment: ${{ steps.cfg.outputs.name }} ($M)"
+                git commit -q -m "AI town experiment: ${{ steps.cfg.outputs.name }} ($LABEL)"
                 for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
               fi
             fi
+          }
+          HAS_CAST="${{ steps.cfg.outputs.cast }}"
+          for M in $MODELS; do
+            if [ "$COUNT" -gt 1 ] || [ "$HAS_CAST" = "yes" ]; then OUT="$BASE/$M"; else OUT="$BASE"; fi
+            run_town "$M" "$OUT" "$M"
           done
+          if [ "$HAS_CAST" = "yes" ]; then
+            if [ "$COUNT" -gt 0 ]; then OUT="$BASE/together"; else OUT="$BASE"; fi
+            run_town "together" "$OUT" "claude-haiku-5-5" --cast "$RUNNER_TEMP/cast.json"
+          fi
           exit $FAILED
       - name: Save the results
         if: always()
