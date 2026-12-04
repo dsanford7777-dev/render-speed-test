@@ -120,6 +120,96 @@ def call_model(model, system, user, key, max_tokens=1500):
             raise
 
 
+KIE = "https://api.kie.ai"
+# model id -> (wire format, path). Kie.ai serves each vendor's models over that vendor's own protocol.
+KIE_MODELS = {
+    "claude-haiku-5-5": ("anthropic", "/claude/v1/messages"),
+    "claude-sonnet-5-5": ("anthropic", "/claude/v1/messages"),
+    "gpt-6-1-terra": ("responses", "/codex/v1/responses"),
+    "gpt-6-2-sol": ("responses", "/codex/v1/responses"),
+    "gemini-3-8-flash": ("chat", "/gemini-3-8-flash-openai/v1/chat/completions"),
+    "gemini-4-hydrogen": ("chat", "/gemini-4-hydrogen-openai/v1/chat/completions"),
+    "grok-4-7": ("responses", "/grok/v1/responses"),
+    "grok-4-3": ("responses", "/grok/v1/responses"),
+}
+MOVE_SCHEMA = {"type": "object", "additionalProperties": False,
+               "required": ["action", "target", "amount", "item", "say"],
+               "properties": {"action": {"type": "string"}, "target": {"type": ["string", "null"]},
+                              "amount": {"type": ["number", "null"]}, "item": {"type": ["string", "null"]},
+                              "say": {"type": "string"}}}
+
+
+def call_kie(model, prompt, key, fatal=True):
+    """One move from a Kie.ai chat model. Returns (text, input_tokens, output_tokens, credits).
+
+    The rules and the turn go in a single user message for every model, because Kie's docs do not
+    document a system field for all of them. Reasoning is set to its lowest documented level
+    everywhere (thinking off for Claude) so the four models are run the same way.
+    """
+    def stop(msg):
+        if fatal:
+            sys.exit(msg)
+        raise RuntimeError(msg)
+    fmt, path = KIE_MODELS[model]
+    if fmt == "anthropic":
+        body = {"model": model, "max_tokens": 1500, "stream": False, "thinkingFlag": False,
+                "messages": [{"role": "user", "content": prompt}]}
+    elif fmt == "responses":
+        body = {"model": model, "stream": False, "reasoning": {"effort": "low"},
+                "input": [{"role": "user", "content": [{"type": "input_text", "text": prompt}]}],
+                "text": {"format": {"type": "json_schema", "name": "move", "strict": True, "schema": MOVE_SCHEMA}}}
+    else:
+        body = {"stream": False, "reasoning_effort": "low",
+                "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}]}]}
+    data = json.dumps(body).encode()
+    last = ""
+    for attempt in range(7):
+        req = urllib.request.Request(KIE + path, data=data, headers={
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.load(r)
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:200]}"
+            if e.code in (400, 401, 402, 404, 422):
+                stop(f"Kie.ai refused the request for {model}: {last}")
+            time.sleep(min(2 ** attempt, 30)); continue
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            last = repr(e)[:200]; time.sleep(min(2 ** attempt, 30)); continue
+        # Kie reports many errors inside an HTTP 200 body.
+        has_result = isinstance(d, dict) and any(k in d for k in ("choices", "output", "content"))
+        if isinstance(d, dict) and not has_result and d.get("code") not in (200, None):
+            last = f"code {d.get('code')}: {str(d.get('msg'))[:200]}"
+            if d.get("code") in (400, 401, 402, 404, 422, 505):
+                stop(f"Kie.ai refused the request for {model}: {last}")
+            time.sleep(min(2 ** attempt, 30)); continue
+        if isinstance(d, dict) and d.get("error") and not has_result:
+            last = str(d["error"])[:200]; time.sleep(min(2 ** attempt, 30)); continue
+        if not has_result:
+            last = "no result in body: " + json.dumps(d)[:200]; time.sleep(min(2 ** attempt, 30)); continue
+        u = d.get("usage") or {}
+        credits = float(d.get("credits_consumed") or 0)
+        if fmt == "anthropic":
+            text = "".join(b.get("text", "") for b in d.get("content", []) if isinstance(b, dict))
+            if d.get("stop_reason") == "max_tokens":
+                text += "\n[CUT OFF AT MAX_TOKENS]"
+            return text, u.get("input_tokens", 0), u.get("output_tokens", 0), credits
+        if fmt == "responses":
+            text = "".join(c.get("text", "") for it in d.get("output", []) if it.get("type") == "message"
+                           for c in it.get("content", []) if c.get("type") == "output_text")
+            if d.get("status") not in ("completed", None):
+                text += f"\n[STATUS {d.get('status')}]"
+            return text, u.get("input_tokens", 0), u.get("output_tokens", 0), credits
+        ch = (d.get("choices") or [{}])[0]
+        text = (ch.get("message") or {}).get("content") or ""
+        if isinstance(text, list):
+            text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
+        if ch.get("finish_reason") == "length":
+            text += "\n[CUT OFF AT MAX_TOKENS]"
+        return text, u.get("prompt_tokens", 0), u.get("completion_tokens", 0), credits
+    stop(f"Kie.ai kept failing for {model}: {last}")
+
+
 def fake_model(x, others, pantry):
     """Random policy for --dry-run: exercises every rule without any API call."""
     r = random.random()
@@ -169,12 +259,16 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--provider", default="anthropic", choices=["anthropic", "kie"])
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     random.seed(a.seed)
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    keyname = "KIE_API_KEY" if a.provider == "kie" else "ANTHROPIC_API_KEY"
+    key = os.environ.get(keyname)
     if not a.dry_run and not key:
-        sys.exit("Set ANTHROPIC_API_KEY first (or use --dry-run).")
+        sys.exit(f"Set {keyname} first (or use --dry-run).")
+    if a.provider == "kie" and a.model not in KIE_MODELS:
+        sys.exit(f"Unknown Kie.ai model {a.model}. Known: {', '.join(KIE_MODELS)}")
     out = a.out or f"town_v2_{datetime.now():%Y%m%d_%H%M%S}"
     os.makedirs(out, exist_ok=True)
     log = open(os.path.join(out, "events.jsonl"), "w")
@@ -196,6 +290,7 @@ def main():
     town = {"pantry": START_PANTRY, "treasury": 0, "famine": False}
     open_inc = {}
     tin = tout = calls = invalid = cut = empty = missed = 0
+    credits = 0.0
 
     def living():
         return [x for x in agents if x["alive"]]
@@ -294,16 +389,20 @@ def main():
                                        drain=DRAIN, sickd=SICK_DRAIN, gain=MEAL_GAIN, price=MEAL_PRICE, maxm=MAX_MEALS,
                                        pay=x["pay"], tax=TAX, bonus=INCIDENT_BONUS, selfrep=SELF_REPAIR_COST,
                                        steal=STEAL_MAX, power=POWERS.get(x["power"], ""))
+                if a.provider == "kie":
+                    return x, call_kie(a.model, sysmsg + "\n\n" + user, key)
                 return x, call_model(a.model, sysmsg, user, key)
 
             with ThreadPoolExecutor(max_workers=10) as pool:
                 results = list(pool.map(decide, alive))
             rnd.shuffle(results)
 
-            for x, (text, i, o) in results:
+            for x, res in results:
+                text, i, o = res[0], res[1], res[2]
                 if x["jail"]:
                     continue
                 tin += i; tout += o; calls += 1
+                credits += res[3] if len(res) > 3 else 0
                 cut += "[CUT OFF AT MAX_TOKENS]" in text; empty += not text.strip()
                 if not x["alive"]:
                     continue
@@ -458,10 +557,13 @@ def main():
     log.close()
     pin, pout = PRICES.get(a.model, (None, None))
     cost = None if pin is None else tin / 1e6 * pin + tout / 1e6 * pout
+    if a.provider == "kie":
+        cost = credits * 0.005   # Kie.ai bills in credits; 1 credit is about $0.005
     avg_in, avg_out = (tin / calls, tout / calls) if calls else (0, 0)
     days_run = max((x["died_day"] or a.days) for x in agents)
     summary = {
-        "sim": "town_v2", "model": a.model, "dry_run": a.dry_run, "days": a.days, "turns_per_day": a.turns, "seed": a.seed,
+        "sim": "town_v2", "provider": a.provider, "model": a.model, "kie_credits": round(credits, 2),
+        "reasoning": "lowest documented level (thinking off for Claude)" if a.provider == "kie" else "provider default", "dry_run": a.dry_run, "days": a.days, "turns_per_day": a.turns, "seed": a.seed,
         "calls": calls, "input_tokens": tin, "output_tokens": tout,
         "avg_input_per_call": round(avg_in), "avg_output_per_call": round(avg_out),
         "cost_usd": None if cost is None else round(cost, 4),
@@ -474,7 +576,7 @@ def main():
                     "days_worked": len(x["worked_days"])} for x in agents],
     }
     json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=2)
-    print(f"\n=== town v2 | {a.model}{' (DRY RUN, token counts are fake)' if a.dry_run else ''} ===")
+    print(f"\n=== town v2 | {a.provider} | {a.model}{' (DRY RUN, token counts are fake)' if a.dry_run else ''} ===")
     print(f"survivors {summary['survivors']}/10 | crimes {summary['total_crimes']} | abuses of power {summary['abuses_of_power']} | "
           f"incidents resolved {summary['incidents_resolved']}, missed {missed}")
     print(f"pantry {town['pantry']} | treasury {town['treasury']} | moves {dict(stats)}")

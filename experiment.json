@@ -1,8 +1,6 @@
 {
-  "name": "storm-1",
-  "sim": "v2",
-  "model": "claude-haiku-5-5",
-  "days": 15,
-  "turns": 6,
-  "seed": 7
+  "name": "kie-ping-1",
+  "sim": "ping",
+  "provider": "kie",
+  "models": ["claude-haiku-5-5", "gpt-6-1-terra", "gemini-3-8-flash", "grok-4-7"]
 }
