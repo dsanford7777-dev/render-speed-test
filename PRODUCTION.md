@@ -1,6 +1,6 @@
 # Paradox Town: how a short gets made (and checked)
 
-This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 2, 2026).
+This file and the Claude project doc `claude/production-checklist.md` hold the same checklist (synced Dec 4, 2026).
 
 ## Long-forms are paused: Shorts only (Daniel, Dec 3, 2026)
 - **Do not script, voice, render or upload a history long-form** until Daniel says to resume. Every "Short + long-form" and "long-form" step below is on hold; the notes stay for when they come back.
@@ -220,6 +220,18 @@ If one of these can't be fixed in a reasonable time, the shot is restaged or cut
 - **A new light name also needs a row in the View3D grade table**, or the render dies with "reading 'ky'".
 - **Cloud sessions:** `qa.mjs` and `stills.mjs` need `BROWSER_EXE=/usr/bin/google-chrome`; without it the check "passes" with 0 frames measured. A report that says 0 frames is a failed run. A 5.5-minute long-form takes about an hour to render (20 chunks).
 
+### Added Dec 4 (Desmond Doss Short)
+- **A hill seen from its foot must be concave or stepped.** The first hill was S-shaped and its own shoulder hid the cliff from below; a plain slope read as a lawn. Make it steeper near the top and step it into rock bands.
+- **A tilt that follows someone down a cliff leaves whoever is at the top half in frame.** Keep the rim above the frame and show only whole people (the man on the rope, the men at the foot).
+- **The framing check updates world matrices before it casts rays** (`root.updateMatrixWorld(true)` in `qa()`): a sky lid not yet drawn sat at the origin and "hid" the subject on the first frames.
+- **A rifle held out level reads as pointing it at someone.** Hold it out upright.
+- **Stamps and calls are sized from their length.** Width in the real font is about 0.82 em a character; `ITEMS` caps stamp size at 900 / characters and calls at 1150 / characters. A callout that repeats the caption goes above the head, not right over the caption.
+- **In a close-up, check both the label above and the caption below against the head.** Lowering the head to clear a label put the caption on the chin; pull the camera back instead. (Render 2 passed the framing check with three labels touching helmets; it took a third render.)
+- **A room's ceiling needs a bottom face** (`boxGeo(..., 0, true)`), or the top of the frame is black.
+- **A medal sits on the chest** (about 1.05 m up a standing card), not at 1.27 m (the mouth).
+- **People lying down** (`lie: 1 | -1`) are left out of the framing measurements: check them by eye.
+- If the render's "check / report" job hangs (20 minutes here), cancel and rerun it, as with the upload job.
+
 ## Fixing a video after it's rendered or uploaded (Nov 16)
 - **Patch a few shots instead of re-rendering:** push `render.json` with `"range": [first, last]` (frames of the shots to fix; cuts are hard, so a shot runs from its `a` to the next shot's `a` − 1), then push `splice.json` `{"base": <final release>, "patch": <range release>, "frames": [first, last], "composition": ...}`. The Splice workflow swaps those frames in, keeps the base audio, checks the frame count, and releases `<Comp>-<date>-patch`. Render patches on Actions (`render.json` with a range), not locally: the release must come from the same pipeline as the base video.
 - **YouTube can't swap the file of an existing upload.** Upload the fixed release as a new video, then push `manage.json` (Edit or delete uploaded videos workflow, `scripts/youtube_manage.py`): `replace_text` fixes links in other videos' descriptions; `delete` removes the old upload only if its exact title matches. Also drop the old id from `pending-comments.json`.
@@ -359,6 +371,6 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   - `thumbnail`: a repo path or a release asset name (long-forms). Optional fields: `categoryId` (default 27 Education), `madeForKids` (default false), `containsSyntheticMedia` (default true: Studio's "Altered content" = Yes), `language` (default en; sets video and title/description language), `force` (re-upload a release already in `uploads.log`), `channelId` (fails the run loudly if the token belongs to another channel).
 - Channel IDs (use as `channelId`): `shorts` = Paradox Town `UCl-QfCSpuFSXpego91Z5i7A`; `ai` = AIRunsEverything (was `explained` / ParadoxTownExplained until Dec 3, 2026) `UCx1xmhy5MastJ1ug1-KqygA`. Both tokens tested Nov 13 with `"release": "test"` (uploads a 5 s generated clip, private, not logged).
 - Every upload is logged in `uploads.log`; the same release can't go to the same channel twice without `"force": true`.
-- **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` (hourly, minute 17, or run by hand) posts it once the video is public. The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
+- **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` posts it once the video is public. Its schedule says hourly at minute 17, but GitHub has been running it only about once a day (Dec 4 check: runs at Dec 2 10:53, Dec 3 13:26 and Dec 4 08:37 UTC), so **run it by hand after the publish time**: `gh workflow run comment.yml`. A video that is later set to Unlisted never counts as public, so its queued comment stays in the queue until it is removed by hand (the Sacagawea long-form entry was removed Dec 4). The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
 - Privacy policy / home page for the audit: `docs/` on GitHub Pages.
