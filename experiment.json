@@ -1,6 +1,13 @@
 {
-  "name": "kie-ping-1",
+  "name": "kie-ping-2",
   "sim": "ping",
   "provider": "kie",
-  "models": ["claude-haiku-5-5", "gpt-6-1-terra", "gemini-3-8-flash", "grok-4-7"]
+  "models": [
+    "claude-haiku-5-5",
+    "gpt-6-1-terra",
+    "gemini-3-8-flash",
+    "grok-4-7",
+    "claude-sonnet-5-5",
+    "grok-4-3"
+  ]
 }

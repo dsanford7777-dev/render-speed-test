@@ -25,7 +25,8 @@ for model in sys.argv[2:]:
         move = tv.parse(text)
         r = {"model": model, "ok": move.get("action") in ("work", "eat"), "action": move.get("action"),
              "reply": text[:300], "input_tokens": tin, "output_tokens": tout, "kie_credits": credits,
-             "usd": round(credits * 0.005, 5), "seconds": round(time.time() - t0, 1)}
+             "usd": round(credits * 0.005, 5), "seconds": round(time.time() - t0, 1),
+             "prompt_chars": len(PROMPT), "raw_usage": tv.LAST_USAGE.get(model)}
     except (RuntimeError, KeyError) as e:
         r = {"model": model, "ok": False, "error": str(e)[:300], "seconds": round(time.time() - t0, 1)}
     results.append(r)

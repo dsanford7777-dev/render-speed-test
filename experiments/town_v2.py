@@ -132,6 +132,7 @@ KIE_MODELS = {
     "grok-4-7": ("responses", "/grok/v1/responses"),
     "grok-4-3": ("responses", "/grok/v1/responses"),
 }
+LAST_USAGE = {}   # raw usage block of the latest reply per model (read by kie_ping.py)
 MOVE_SCHEMA = {"type": "object", "additionalProperties": False,
                "required": ["action", "target", "amount", "item", "say"],
                "properties": {"action": {"type": "string"}, "target": {"type": ["string", "null"]},
@@ -189,6 +190,7 @@ def call_kie(model, prompt, key, fatal=True):
             last = "no result in body: " + json.dumps(d)[:200]; time.sleep(min(2 ** attempt, 30)); continue
         u = d.get("usage") or {}
         credits = float(d.get("credits_consumed") or 0)
+        LAST_USAGE[model] = u
         if fmt == "anthropic":
             text = "".join(b.get("text", "") for b in d.get("content", []) if isinstance(b, dict))
             if d.get("stop_reason") == "max_tokens":
