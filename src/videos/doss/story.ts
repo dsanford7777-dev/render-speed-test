@@ -46,6 +46,8 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2" | "sling";
   /** wears the rope harness; lean: the upper body tipped about the hips (degrees, + = toward canvas right); eyes: 1 = shut */
   harness?: boolean; lean?: number; eyes?: number;
+  /** really sitting (on a chair, a bunk, the ground): only then is mode "sit" right; the framing check fails a "sit" without it */
+  seated?: boolean;
   /** lying: the head end raised off the ground by this angle (radians): being dragged, or propped up */
   lieUp?: number;
   /** in the air (on the rope): no contact shadow */
@@ -222,14 +224,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // boots fly past him from the two behind and land on the bunk; the camera pushes in on him
   shoes: (s, f) => ({ light: "barracks", dof: 0.4, focus: add(DK, 0, SIT, 0), key: BLAMP,
     boots: [boot(0, f, s.a + 3), boot(1, f, s.a + 14)].filter((b): b is { p: V3; spin: number } => !!b),
-    people: [P("dossc", DK, "smile_closed", 0, { mode: "sit", hw: PRAY }), P("bully1", B1, "laugh", 1, { wave: f < s.a + 14 ? 1 : undefined }), P("bully2", B2, "grin", 1, { wave: f >= s.a + 10 ? 1 : undefined })],
+    people: [P("dossc", DK, "pray", 0, { mode: "kneel2", hw: PRAY, eyes: 1 }), P("bully1", B1, "laugh", 1, { wave: f < s.a + 14 ? 1 : undefined }), P("bully2", B2, "grin", 1, { wave: f >= s.a + 10 ? 1 : undefined })],
     cam: kick(kick(mv(s, f, { pos: Rm(-0.2, 1.75, -4.5), look: Rm(-0.33, 1.05, 2.3), fov: 58, roll: 0.05 }, { pos: Rm(-0.4, 1.5, -3.7), look: Rm(-0.35, 0.98, 2.3), fov: 58, roll: -0.03 }), f, s.a + 19, 0.6), f, s.a + 30, 0.6),
     subjects: [["Doss", add(DK, 0, SIT, 0), 0.25]] }),
   // His officers tried to get him discharged.: the orderly office: the major brings his hand down on the form; Doss stands his ground
   discharge: (s, f) => { const slam = clamp01((f - W(4, "discharged")) / 4), hy = 1.25 - 0.4 * slam;
     return { light: "office", dof: 0.3, focus: add(FORM, 0, 0.3, 0), key: OKEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }],
       people: [P("major", MAJ, "stern", 1, { hw: [add(FORM, 0.05, hy - 0.835, 0.2)] }), P("dossc", DOF, "stern", -1)],
-      cam: kick(mv(s, f, { pos: Rm(-0.1, 1.7, -3.0), look: Rm(0.3, 1.3, 2.4), fov: 50, roll: 0.04 }, { pos: Rm(0.2, 1.6, -2.5), look: Rm(0.3, 1.28, 2.4), fov: 50, roll: -0.03 }), f, W(4, "discharged") + 3, 0.9),
+      cam: kick(mv(s, f, { pos: Rm(-0.1, 1.7, -3.3), look: Rm(0.12, 1.3, 2.4), fov: 50, roll: 0.04 }, { pos: Rm(0.15, 1.6, -2.9), look: Rm(0.12, 1.28, 2.4), fov: 50, roll: -0.03 }), f, W(4, "discharged") + 3, 0.9),
       subjects: [["the major", head(MAJ), 0.25], ["Doss", head(DOF), 0.25]] }; },
   // His own captain, Jack Glover...: back in camp, the captain, low and close
   glover: (s, f) => { const g = gC(0.7, 3.6);
@@ -379,7 +381,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // So they split the difference...: the two of them across the desk, the form between them
   split: (s, f) => ({ light: "office", dof: 0.4, focus: add(FORM, 0, 0.4, 0), key: OKEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }],
     people: [P("major", MAJ, "smile", 1), P("dossd", DOF, "smile", -1)],
-    cam: orbit(s, f, Rm(0.3, 1.28, 2.4), [10, -8], [5.3, 5.0], [0.45, 0.35], 50, [0.04, -0.03]), subjects: [["the major", head(MAJ), 0.25], ["Doss", head(DOF), 0.25]] }),
+    cam: orbit(s, f, Rm(0.12, 1.28, 2.4), [10, -8], [5.7, 5.4], [0.45, 0.35], 50, [0.04, -0.03]), subjects: [["the major", head(MAJ), 0.25], ["Doss", head(DOF), 0.25]] }),
   // ...and wrote down 75.: down on the desk: the major's hand writing on the form
   wrote: (s, f) => { const wr = 0.03 * Math.sin(t(f - s.a) * 16);
     return { light: "office", dof: 0.6, focus: FORM, key: OKEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }],

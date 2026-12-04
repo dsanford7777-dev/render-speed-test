@@ -8,6 +8,71 @@ This file and the Claude project doc `claude/production-checklist.md` hold the s
 - Short descriptions carry **no long-form link** (the "full story" lines were removed from the 16 Shorts that had one).
 - Why: the long-forms had a median of about 5 views each against about 1,475 for a Short, at four to five times the voice credits.
 
+## Start here: every mistake so far, by kind (digest, Dec 4, 2026)
+Thirty Shorts and twenty long-forms went out with faults that Daniel caught afterwards, and one Short (Desmond Doss) was stopped before it went public. This is the short form of every lesson; the dated sections further down have the detail and the code. **Read this list before scripting, again before the first render, and tick it shot by shot before uploading.** Goal (Daniel, Dec 4): every video better than the last.
+
+**How to start a new video**
+- Copy `src/videos/doss/` (the newest world: it has the shared rope, the lying figures, the shared captions with muting, and the shared screen checks wired into `qa()`). A world copied from an older folder lacks them.
+- Shared pieces live in `src/videos/bridge/` (`toon.ts` figures, `rope.ts`, `checks.ts`, `grass.ts`, `scenery.ts`) and `src/videos/shared/` (`Captions.tsx`, `SubscribeTag.tsx`). When a fix would help the next video, put it there, not only in the video's own folder.
+- Paradox Town is Shorts only (Dec 3). Titles get a vidIQ score again (allowed since Dec 2).
+
+**People**
+- Every pose says what the person is doing. `sit` is only for someone really sitting (`seated: true`); kneeling is `kneel` or `kneel2`, lying is `lie` (a profile figure on its back). The check fails a bare `sit`.
+- Hands are on what they hold, every prop, every shot. No arm longer than about 0.6 m: move the people closer.
+- The face fits the line and stays consistent across a cut. `set` for effort and resolve, `pray` for prayer; `stern` reads bored, `smile_closed` is a grin, `shock` and `pained` near a grave or over a moustache read wrong.
+- Nobody is half in frame, anywhere; nobody the shot is about is seen from behind; whoever the line is about shows their face.
+- Walkers face the way they move; riders sit the way their story rides (`seat: "upright"`); people in a boat ride it; nobody stands on a seat, a grave or in a rock.
+- Three people in a row doing nothing is not a scene: stage in depth, give each an action.
+- The subject is big enough to read (a standing figure about 12 % of the frame height at the very least; aim for a fifth or more).
+- People are who the line says they are (bars on a captain, glasses on Truman, the right flag, the right uniform). No sweat drops on hats or helmets.
+- The dead and the hurt are never shown hurt; nothing playful over a grave or a death (no subscribe card, no grin).
+
+**Props, ropes, water**
+- A rope, cord or line never crosses a head, and crosses a body only if that person holds it or is tied into it. It is a smooth curve, it ends in a knot or a tie, and a sling is drawn as a sling (`harness`). The check fails the rest.
+- Nothing floats, nothing passes through anything: supports reach the ground, rocks rest on it, trees keep clear of structures, cameras and cast.
+- Every held prop reads as what it is at phone size; a round prop that doesn't read is cut. A thing being given is seen being given.
+- Water is never one flat plane, runs the right way, is never blocky, and one body of water is one colour family. Liquid is at least as thick as an arm.
+- Ice, rubble, wreckage and broken ground are irregular pieces, never boxes or cubes. Metal doesn't glow. A subject is never the colour of what is behind it.
+- Wheels have all their spokes; paper on a table lies flat; everything on a table sits on it.
+
+**Sets**
+- The set matches the line ("in prison" is a prison). Every thing the narration names is on screen when it is named, every party too.
+- Big rock faces: no ruled strata, no crack lines, no flat facets, no rim shadows (wallpaper, torn paper, glass). Rocks read as stone (warm neutral shade, not blue).
+- Ground near the camera: no hard round blotches, no bare flat lawn; a mown lawn is short (`Grass(..., 0.38)`); no grass through pads and floors.
+- Skies are closed; distant slopes have texture; buildings sit on level ground with foundations; a reverse angle in a room has its fourth wall; a ceiling has a bottom face.
+- A dark door between pale columns is a black rectangle between two heads. Small dressing reads as what it is; flags read correctly.
+- Winter sets get pines only; no plants on a cliff face; a hill seen from its foot is concave or stepped.
+- Shoot a group from above head height when the skyline is busy, so nothing on the horizon sits on a hat.
+
+**Camera and frame (Shorts)**
+- Usable picture: below 17 % (YouTube's top buttons), left of 84 % between 46 % and 84 % down (Like / Share), captions from 61 %. Heads and the thing the line is about live in what is left.
+- A 9:16 frame is about ±14° wide: stage in depth, track anything that moves, look at the subject.
+- Frame 0 is the subject big and readable and matches the frames after it; the first 3 s are three pictures; a new setup every ~1.5 s; no creeping push-ins.
+- Cameras stay above the ground, outside solids and armies, and are not shot through a lattice.
+- A shot reused in 16:9 shows more: recheck it, its props and its reveal order.
+
+**Labels and captions**
+- No label touches a head, a hat or the subject, in its settled position. Check at full size on the rendered MP4. The check fails a label on a head.
+- The same words are not shown twice in the same place: a gold callout that only repeats the caption is not made; a stamp that says the caption's words at the caption's height stands in its place (`CAPTION_MUTE`). Top-of-frame stamps for numbers and names stay.
+- Captions never hide the action (hands, a rope, a medal, a face), never sit on the subject in the first 2 s, and are never wider than about 790 px.
+- Every narrated number or motive gets a callout; stamps are sized from their length; when a shot is split, check the overlays that end on it.
+- Boards and maps: text fits at the board's largest zoom, labels never cover what they label, dots sit on land, colours match the facts, nothing sits empty.
+
+**Story and voice**
+- Hook: the surprising noun inside 1.5 s, no year as the first words, first word at frame 0.
+- ~210-230 words in ~60 s; fact check before voice; say "claimed" and "legend" where the record is thin; no verdict forced on a disputed history.
+- After aligning: look for collapsed words and for shots under 45 frames.
+- Spacing: no two deadly disasters back to back; no two "why is X this colour" Shorts close together.
+
+**The end card**
+- The mascot stands left of centre with his feet at about 57 %: end on a low angle so that spot is open sky and empty of people; hold the main figure right of centre but left of 84 %, with a friendly face; cut to that shot a few frames before the card starts (104 frames before the end).
+
+**Checking (what failed on Doss)**
+- The framing check passing is not a pass. Before rendering, write down for every shot who is in it, what each one is doing, what each hand holds, where every rope and prop runs and which label is up; then look at a still of the first, middle and last frame and tick each line. "Clean" is not a finding.
+- A weak spot that has been noticed is a defect to fix before upload, not a note for the report.
+- After the render: every 10th frame on contact sheets, then every label against the head under it at full size.
+- When Daniel sends frames: number every fault in every frame back to him first, fix all of them, add each as a rule here, and build it into shared code or the check where it can be measured.
+
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
 2. **Voice**: generate it in ElevenLabs, then push `public/<short>/voice-source.json` (url, target_seconds).
@@ -19,6 +84,8 @@ This file and the Claude project doc `claude/production-checklist.md` hold the s
        filling the screen (except shots listed in `CLOSEUP_OK`); people walking through a street may cross the sides;
      - every shot's **subjects** (`FWorld.subjects`: the prop or painted mark the narration is about at that moment)
        must be in shot, not hidden behind anything, and painted numbers must not sit under the subtitles.
+   - **Screen checks shared by every world** (`bridge/checks.ts`, Dec 4; call `screenChecks()` from the world's `qa()` as `doss/world.ts` does): a label touching or covering a head; a rope drawn across a head, or across the body of someone who is not holding it or tied into it; a head under YouTube's top buttons or its Like / Share column; nobody in the shot big enough to read; the `sit` pose without `seated: true`; a callout that only repeats the caption, or a stamp that repeats it at the captions' height.
+   - What it still cannot see: whether a pose, a face or a picture means the right thing. That is the by-eye pass.
    - Problems that last two samples or more fail the check. One-sample blips during camera moves are listed but allowed.
    - Publishes `qa.md` and numbered contact sheets (`sheet_*.jpg`, frame, shot and time on every tile) to the `qa` branch.
    - **Run it locally first on every changed range** (Nov 21): `node scripts/qa.mjs <Comp> <first> <last> <step> 0.3 <dir>` then `node scripts/qa-report.mjs <dir> <step>`, with `BROWSER_EXE` set. One range at a time (parallel runs share a tmp folder).
@@ -235,16 +302,16 @@ If one of these can't be fixed in a reasonable time, the shot is restaged or cut
 ### Added Dec 4 (Daniel's 12 frames from the scheduled Doss Short; he stopped it going public: "Pretty self evident")
 The Short had passed the framing check and a "clean" by-eye pass and was still wrong in almost every ridge shot. The check measures heads and subjects; it cannot see that a pose, a rope or a label reads wrong. Each fault below is now a rule, and where possible it is built into the code (`bridge/toon.ts`, `doss/world.ts`, `doss/story.ts`); copy the code, do not re-invent it.
 - **A rope never crosses a body it is not tied to or held by, and never runs through a head.** A 3D rope drawn past a flat figure reads as a pole through the chest, a spear in the belly, or a man hung by the head. The rope ends at a knot (above the head of a man hanging in it, on the chest of a man wearing it). Whoever holds it stands over its line with **both hands on it** (`grip()`), and it runs stump -> round his hip -> hands -> over the lip (`ropeHeld()` / `ropeTied()` in doss/story.ts).
-- **A rope is a smooth curve, not sticks with elbows.** `DsWorld` draws it as 64 short pieces along a Catmull-Rom curve through the story's points. It is tied off with visible turns round the stump.
+- **A rope is a smooth curve, not sticks with elbows.** `RopeLine` (`bridge/rope.ts`) draws it as 64 short pieces along a Catmull-Rom curve through the story's points. It is tied off with visible turns round the stump.
 - **A sling is drawn as a sling.** `harness: true` draws a band round the chest, a loop under the thighs and two lines to a knot; `mode: "sling"` hangs the figure in it with his hands on the lines.
 - **`mode: "sit"` is not kneeling, crouching or lying.** It draws a short figure with splayed legs that reads as "sitting, and weird". Use `"kneel"` (one knee down), `"kneel2"` (both knees: praying) or a lying figure. Check every `sit` in a still and ask what the person is meant to be doing.
 - **Someone lying down is a profile figure laid on their back** (`lie`, drawn with `bodySide`): face to the sky, eyes shut unless told. A front-view card turned on its side is a plank with a face. `lieUp` lifts the head end for someone being dragged or held up.
 - **Hands go where the action is.** Drag by the collar, not the head (the collar is 1.2 m from the feet of a lying figure); a medal is hung with both hands on the ribbon; a prayer has the hands together and the eyes shut. An arm longer than about 0.6 m is a stick: move the people closer.
 - **The face fits the moment.** `stern` (lidded eyes, a frown) reads as bored or annoyed: for effort and resolve use `set`. `smile_closed` is a grin: for prayer use `pray`. Check the expression in every shot against the line being spoken, and from shot to shot (he went from a grin to a scowl across one cut).
 - **No sweat drops on helmets.** The "nervous" drop reads as a blue bead stuck to a helmet or a head: `noDrop` on the outfit (the Doss world sets it for everyone).
-- **The same words never appear twice on screen.** A gold callout that only repeats the caption is not made. A stamp that says the caption's words at the caption's height stands in its place (`CAPTION_MUTE` in doss/story.ts), never right above it.
+- **The same words are not shown twice in the same place.** A gold callout that only repeats the caption is not made. A stamp that says the caption's words at the caption's height stands in its place (`CAPTION_MUTE` in doss/story.ts), never right above it. Stamps and pills at the top of the frame (numbers, names, places) stay, as on every Short.
 - **No label touches a head, a hat or the thing the line is about.** Leave a visible gap under every stamp and pill in its settled position; the medal sits above the captions, not under them. (The Doss doc said render 3 fixed "labels touching helmets"; three were still touching.)
-- **Captions stay out from under the Shorts buttons:** a long group is set smaller so it is never wider than about 790 px (`doss/Captions.tsx`).
+- **Captions stay out from under the Shorts buttons:** a long group is set smaller so it is never wider than about 790 px (now in `shared/Captions.tsx`, which every new Short uses).
 - **Three people in a row facing the camera doing nothing is not a scene.** Stage a group in depth, give each a different action, and put what the line names on screen ("the fire was so heavy": shells land behind them).
 - **Shoot a group from above head height** when the skyline is busy: a bush or a broken trunk on the horizon right behind a helmet reads as part of the helmet.
 - **The person the shot is about is big enough to read.** In "Alone" Doss was under a tenth of the frame; keep the subject at a fifth of the frame height or more, even in a wide.

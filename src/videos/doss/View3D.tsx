@@ -66,7 +66,7 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
     world.root.visible = true;
     const target = world.update(shot.id, st, f, cam, scene);
     noInkFallback(world.root);
-    if (QA) console.log(`QA|${f}|${shot.id}|${JSON.stringify(world.qa(st, cam))}`);
+    if (QA) console.log(`QA|${f}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
     cam.getWorldDirection(fwd);
     fx.lens.focus = Math.max(0.3, fpt.copy(target).sub(cam.position).dot(fwd));
     fx.lens.cInf = st.dof ?? 0;

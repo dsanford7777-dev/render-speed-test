@@ -12,12 +12,16 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
+import { RopeLine } from "../bridge/rope";
+import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
 import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, RIDGE_SUN, CAMP_SUN, LAWN_SUN, ridgeY, campY, lawnY, STUMP, LIE_UP } from "./place";
 import { buildRidge, buildCamp, buildRoom, buildLawn, RidgeSet, CampSet, RoomSet, LawnSet, RoomKind, RIDGE_ROCKS } from "./dsets";
 import { formTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
+import { ITEMS, CAPTION_MUTE } from "./story";
+import { words } from "./timeline";
 type Light = St3["light"];
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
 export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === undefined || q.side || q.ride || q.lie) return false;
@@ -90,7 +94,6 @@ const ROPE = "#e2c98e";
 export const KNEEL_DROP = 0.4, SLING_DROP = 0.35;
 
 const SUc = 0.00216;
-const ROPE_N = 64;
 /** the harness knot above the feet point of someone hanging in the sling (metres) */
 export const slingKnot = (who: string) => { const w = OUT[who] ?? OUT.man; return slingKnotUp(w.o, w.seed) * SUc; };
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -116,8 +119,8 @@ export class DsWorld {
   private grassC: Grass; private grassL: Grass;
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
-  private rope: THREE.Mesh[] = []; private tie!: THREE.Group; private rifle: THREE.Group; private boots: THREE.Group[] = []; private medal: THREE.Group;
-  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number }[] = [];
+  private rope!: RopeLine; private tie!: THREE.Group; private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b)); private rifle: THREE.Group; private boots: THREE.Group[] = []; private medal: THREE.Group;
+  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3(); private up = new THREE.Vector3(0, 1, 0);
 
@@ -135,7 +138,7 @@ export class DsWorld {
     for (let i = 0; i < 90; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     // the rope: straight pieces between the points the story gives (pale manila, thick enough to read at phone size)
     const ropeM = M("dsRope", ROPE);
-    for (let i = 0; i < ROPE_N; i++) { const g = new THREE.CylinderGeometry(0.03, 0.03, 1, 7); g.translate(0, 0.5, 0); const m = new THREE.Mesh(g, ropeM); m.visible = false; R.add(m); this.rope.push(m); }
+    this.rope = new RopeLine(R, ropeM);
     // the rope's turns round the stump it is tied off to
     { const g = new THREE.Group(); for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.31 - 0.012 * k, 0.03, 6, 20).rotateX(Math.PI / 2), ropeM); t.position.y = 0.3 + 0.062 * k; g.add(t); }
       g.position.set(SET.ridge[0] + STUMP[0], ridgeY(STUMP[0], STUMP[2]), STUMP[2]); g.visible = false; R.add(g); this.tie = g; }
@@ -198,11 +201,7 @@ export class DsWorld {
     // ---------------- props ----------------
     // the rope: one smooth line through the story's points (no elbows), drawn as short pieces; its thickness follows the
     // camera distance so it reads at phone size without becoming a pole in a close-up
-    { const pts = st.rope && st.rope.length > 1 ? new THREE.CatmullRomCurve3(st.rope.map((q) => V(...q)), false, "centripetal", 0.5).getSpacedPoints(ROPE_N) : null;
-      this.tie.visible = !!st.rope && !st.noTie;
-      this.rope.forEach((m, i) => { m.visible = !!pts; if (!pts) return; const a = pts[i], b = pts[i + 1];
-        const d = this.v.copy(b).sub(a), len = d.length(), kr = THREE.MathUtils.clamp(cam.position.distanceTo(a) / 6.5, 0.5, 1.5);
-        m.position.copy(a); m.scale.set(kr, Math.max(0.01, len * 1.04), kr); m.quaternion.setFromUnitVectors(this.up, d.normalize()); m.castShadow = !st.ropeNoShadow; }); }
+    this.tie.visible = !!st.rope && !st.noTie; this.rope.set(st.rope, cam, !st.ropeNoShadow);
     this.rifle.visible = !!st.rifle; if (st.rifle) { this.rifle.position.set(...st.rifle.p); this.rifle.rotation.set(0, st.rifle.yaw, st.rifle.pitch, "YXZ"); }
     this.boots.forEach((g, i) => { const q = st.boots?.[i]; g.visible = !!q; if (q) { g.position.set(...q.p); g.rotation.set(0, 0, q.spin); } });
     this.medal.visible = !!st.medal; if (st.medal) { this.medal.position.set(...st.medal); this.medal.quaternion.copy(cam.quaternion); this.medal.scale.setScalar(st.medalS ?? 1); }
@@ -218,7 +217,7 @@ export class DsWorld {
     const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
-    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.mode === "sling" ? [q.p[0], q.p[1] - SLING_DROP, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1 }));
+    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.mode === "sling" ? [q.p[0], q.p[1] - SLING_DROP, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.harness || q.mode === "sling" || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -278,7 +277,7 @@ export class DsWorld {
     return focus;
   }
   /** framing checks for this frame (call right after update). Pure measurement, no drawing. */
-  qa(st: St3, cam: THREE.PerspectiveCamera): string[] {
+  qa(st: St3, cam: THREE.PerspectiveCamera, f = -1): string[] {
     const out: string[] = [], right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0), p = new THREE.Vector3();
     const box = (c: V3, x0: number, x1: number, y0: number, y1: number) => {
       let a = 9, b = -9, cc = 9, d = -9;
@@ -299,6 +298,13 @@ export class DsWorld {
       if (!q.extra && head.frac >= 0 && head.frac <= 0.02 && body.frac <= 0.12) out.push(`${q.name}: not in shot at all`);
       if (q.back && !q.extra && head.frac > 0.02) out.push(`${q.name}: seen from behind (the camera is behind someone the shot is about; shoot from ahead or the side, or mark them extra)`);
     }
+    // ---- the shared screen checks (bridge/checks.ts): labels on heads, the rope across a head or a body, heads under
+    // YouTube's buttons, nobody big enough to read, the sit pose, labels that only repeat the caption ----
+    { const rect = (c: V3, x0: number, x1: number, y0: number, y1: number): Rect | null => { let a = 9, b = -9, cc = 9, d = -9;
+        for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
+        return [a, cc, b, d]; };
+      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
+      out.push(...screenChecks({ f, people: ppl, line: st.rope ? this.rope.ndc(cam) : undefined, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "ridge" ? ridgeY(x - SET.ridge[0], z) : set === "camp" ? campY(x - SET.camp[0], z) : set === "lawn" ? lawnY(x - SET.lawn[0], z) : -1e9;
     // nobody stands in a rock, a tree stump or a crater's rubble
     if (set === "ridge") for (const q of this.lastPeople) { const hit = RIDGE_ROCKS.find(([rx, ry, rz, r]) => Math.hypot(q.p[0] - rx, q.p[2] - rz) < r * 0.8 + 0.2 && Math.abs(ry - q.p[1]) < 2.5); if (hit) out.push(`${q.name}: standing in a rock or a stump (${hit[3].toFixed(1)} m)`); }
