@@ -77,7 +77,7 @@ were cut off by a 1500-token limit. It also showed that in `scarcity` an untreat
 everyone. Engine 3.1 fixes the two harness problems; `scarcity.json` itself is unchanged.
 
 `hard-2` (engine 3.1, same seed as `hard-1`) had no cut-off, empty or invalid replies, and the sickness killed
-nobody: the two agents the Hospital could not treat recovered on their own. The town starved in the famine instead.
+nobody: the three agents the Hospital could not treat recovered on their own. The town starved in the famine instead.
 The Supermarket restocked on 12 shifts during the famine (days 6 to 10) and on none at all on day 7, when the grocer
 was sick and spent the day eating four meals, giving credits and buying a meal to hold. The scripted towns restock
 on 18 to 20 famine shifts on this seed and keep 7 to 10 alive. The pantry first hit zero on day 9; five agents died
