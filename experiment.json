@@ -1,1 +1,1 @@
-{"name": "persona-1", "sim": "v3", "scenario": "scarcity-2", "personas": "light", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+{"name": "hard-2-repeat", "sim": "v3", "scenario": "scarcity-2", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
