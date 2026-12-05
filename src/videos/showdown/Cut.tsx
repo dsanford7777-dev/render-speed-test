@@ -62,8 +62,12 @@ export const ShowdownCut: React.FC<{ ranges: Range[]; voice: string; card: React
 export const SETUP: Range[] = [[208, 323], [405, 866, 405, 856]];
 /** "The fine print. Two runs per AI is thin: GPT doubled its survivors on identical rules." (the card shows every line) */
 export const FINE_SHORT: Range[] = [[3830, 3993]];
-/** the whole fine print */
-export const FINE_FULL: Range[] = [[3830, 4130]];
+/** the fine print up to "...called directly.", then the notice held 6 frames (a breath before the ending) */
+export const FINE_FULL: Range[] = [[3830, 4075, 3830, 4068]];
+// Frames 4069 to 4127 of the base composition ("The other three went through a third-party provider.") are in NO
+// video: Daniel, Dec 5 2026: no video says or shows how the models were called. Every published video is a cut.
+/** the whole episode as published */
+export const EPISODE: Range[] = [[0, 4069], [4127, 4541, 4130, 4540]];
 /** "So... which AI do you want running your town?" and the subscribe card (a cut ends on this, so its own
  *  <SubscribeTag total={its length}> plays exactly as the episode's does) */
 export const END: Range[] = [[4359, 4541]];

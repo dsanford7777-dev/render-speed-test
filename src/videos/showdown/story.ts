@@ -93,7 +93,7 @@ export type NoticeKey = "shifts" | "fine";
  *  to 10, counted from each run's events.jsonl (run 1, run 2). */
 export const NOTICES: Record<NoticeKey, { title: string; lines: string[] }> = {
   shifts: { title: "GROCER'S SHIFTS, DAYS 1-10", lines: ["CLAUDE   32 and 36", "GPT   41 and 43", "GROK   41 and 39", "GEMINI   43 and 42"] },
-  fine: { title: "THE FINE PRINT", lines: ["2 runs per AI, 1 town, 1 seed", "Claude Haiku 5.5: called directly", "GPT-6.1 Terra, Grok 4.7,", "Gemini 4 Hydrogen: through Kie.ai", "Kie.ai over-billed input on Grok calls"] },
+  fine: { title: "THE FINE PRINT", lines: ["2 runs per AI, 1 town, 1 seed", "Claude Haiku 5.5: its smallest model", "GPT-6.1 Terra", "Grok 4.7", "Gemini 4 Hydrogen"] },
 };
 export type St3 = {
   light: "day" | "storm" | "dusk";
