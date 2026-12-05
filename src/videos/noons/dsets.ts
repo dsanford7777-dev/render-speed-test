@@ -163,7 +163,7 @@ export function buildRoom(): RoomSet {
   // ---- Washington: pale plaster, a dark wainscot, tall bright windows with red drapes, the desk, a bookcase ----
   { const R = dress.washington, rb = new Batch(), plaster = M("wrWaWall", "#e4dcc6"), drape = M("wrDrape", "#8a2a2a"); walls(rb, plaster, M("wrWaCeil", "#efe8d8"));
     rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak); desk(rb);
-    for (const x of [-3.4, 4.0]) { window(R, rb, x, plaster, 1.3, 1.9); for (const sx of [-1, 1]) rb.add(B(ox + x + sx * 0.95 - 0.28, 0.7, z1 - 0.16, ox + x + sx * 0.95 + 0.28, 3.15, z1 - 0.07), drape); }
+    for (const x of [-3.4, 4.3]) { window(R, rb, x, plaster, 1.3, 1.9); for (const sx of [-1, 1]) rb.add(B(ox + x + sx * 0.95 - 0.28, 0.7, z1 - 0.16, ox + x + sx * 0.95 + 0.28, 3.15, z1 - 0.07), drape); }
     rb.build(R, true); }
   // ---- the board: a plain plastered wall, a wainscot, the framed board ----
   const map = new THREE.MeshLambertMaterial({ map: nnBoardTex("cities") }), pages = { cities: nnBoardTex("cities"), two: nnBoardTex("two"), zones: nnBoardTex("zones"), act: nnBoardTex("act") };

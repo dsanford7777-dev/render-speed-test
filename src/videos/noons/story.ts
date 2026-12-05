@@ -18,16 +18,16 @@ const CUTS: [string, number][] = [
   ["sun", A(1)], ["clocks3", W(1, "set") - 2],
   ["two", A(2)],
   ["juggle", A(3)],
-  ["congress", A(4)], ["never", Wn(4, "it", 2) - 2],
+  ["congress", A(4)],
   ["allen", A(5)], ["zones", W(5, "5") - 2],
-  ["hotel", A(6)], ["yes", W(6, "voted") - 2],
+  ["october", A(6)], ["hotel", W(6, "the") - 2],
   ["telegraph", A(7)],
-  ["ny", A(8)], ["chi", Wn(8, "in", 2) - 2],
-  ["passed", A(9)], ["again", W(9, "then") - 2], ["rrtime", W(9, "on") - 2],
+  ["ny", A(8)], ["ny2", W(8, "3") - 2], ["chi", Wn(8, "in", 2) - 2],
+  ["passed", A(9)], ["again", W(9, "then") - 2],
   ["paper", A(10)], ["marry", W(10, "marry") - 2],
-  ["twist", A(11)], ["notlaw", W(11, "none") - 2],
-  ["ag", A(12)], ["govclock", W(12, "government") - 2],
-  ["act", A(13)],
+  ["twist", A(11)],
+  ["ag", A(12)],
+  ["late", A(13)], ["act", W(13, "until") - 2],
   ["years", A(14)], ["madeup", W(14, "that") - 2],
   ["today", A(15)], ["end", TOTAL - 104],
 ];
@@ -112,7 +112,7 @@ const steam = (tt: number): Puff[] => Array.from({ length: 5 }, (_, q) => { cons
 
 // ---------------- where people stand ----------------
 // the depot: the stationmaster beside the post clock (the clock is on screen left of him, above his head)
-const SM: V3 = gT(DEP - 12.45, 8.9), PC: V3 = Tn(...CLOCKS[0].p), DUO: V3 = Tn(DEP - 11.83, 1.6, 8.75);
+const SM: V3 = gT(DEP - 12.45, 8.9), PC: V3 = Tn(...CLOCKS[0].p), DUO: V3 = Tn(DEP - 11.83, 1.9, 8.75);
 /** the hand a watch is held up in (screen right), and the watch in it */
 const wHand = (p: V3): V3 => add(p, -0.42, 1.36, -0.2);
 const watch = (p: V3, s = 2): Card => ({ kind: "watch", p: add(wHand(p), 0, 0.1, -0.03), spin: 0.05, s });
@@ -145,8 +145,8 @@ const boardCam = (s: ShotDef, f: number): Cam => mv(s, f, { pos: add(BOARD, 0.25
 /** a snap in on one standing person */
 const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1): Cam => { const c = snap(add(p, 0.4 * side, 1.4, -3.2), add(p, 0, 1.22, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6); return kickAt >= 0 ? kick(c, f, kickAt, 0.8) : c; };
 // the hotel parlour: three railroad bosses behind the long table (staged in depth), Allen in front of its end with the plan
-const T = TABLE, B1: V3 = Rm(T.x + 0.75, 0, T.z + 0.95), B2: V3 = Rm(T.x, 0, T.z + 1.2), B3: V3 = Rm(T.x - 0.75, 0, T.z + 0.95), AL: V3 = Rm(T.x - 1.95, 0, 1.45);
-const HT_LOOK: V3 = Rm(T.x - 0.7, 1.35, T.z + 0.4);
+const T = TABLE, B1: V3 = Rm(T.x + 0.85, 0, T.z + 0.95), B2: V3 = Rm(T.x + 0.15, 0, T.z + 1.2), B3: V3 = Rm(T.x - 0.55, 0, T.z + 0.95), AL: V3 = Rm(T.x - 1.55, 0, 1.45);
+const HT_LOOK: V3 = Rm(T.x - 0.68, 1.35, T.z + 0.4);
 const hotelSt = (s: ShotDef, f: number, vote: boolean, side: number): St3 => { void vote; const hand = add(AL, 0.42, 1.36, -0.2), up = (p: V3): V3 => add(p, -0.3, 1.8 + 0.03 * Math.sin(t(f) * 8 + p[0]), 0);
   return { light: "hotel", dof: 0.25, focus: head(B2), key: KEY, cards: [{ kind: "plan", p: add(hand, 0, 0.22, -0.03), spin: -0.04, s: 1 }],
     people: [P("boss1", B1, "smile", -1, { hw: vote ? [up(B1)] : undefined }), P("boss2", B2, "smile", -1, { hw: vote ? [up(B2)] : undefined }), P("boss3", B3, vote ? "smile" : "set", -1, { hw: vote ? [up(B3)] : undefined }), P("allen", AL, "smile", 1, { hw: [hand] })],
@@ -185,23 +185,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Tn(DEP - 4.2, 1.9, 2.0), look: Tn(DEP - 4.35, 1.9, 9.4), fov: 46, roll: 0.04 }, { pos: Tn(DEP - 4.5, 1.85, 2.4), look: Tn(DEP - 4.35, 1.9, 9.4), fov: 46, roll: -0.03 }), f, W(3, "dozens"), 0.8),
       subjects: [["the railroad clocks", Tn(...CLOCKS[8].p), 0.5], ["the stationmaster", head(m), 0.25]] }; },
   // Congress had been asked to fix it, more than once.: a man holds a petition out across the desk
-  congress: (s, f) => { const hand = add(VIS, 0.5, 1.12 + 0.03 * Math.sin(t(f - s.a) * 6), -0.14);
+  congress: (s, f) => { const no = Wn(4, "it", 2), back = smooth((f - no - 3) / 8), hand = add(VIS, 0.5 - 0.22 * back, 1.12 - 0.12 * back + 0.03 * Math.sin(t(f - s.a) * 6), -0.14);
     return { light: "washington", dof: 0.3, focus: head(L3(DSK, VIS, 0.5)), key: KEY, cards: [{ kind: "form", p: add(hand, 0, 0.16, -0.03), spin: 0.06, s: 1 }],
-      people: [P("congressman", DSK, "set", 1), P("petitioner", VIS, "smile", -1, { hw: [hand] })],
-      cam: kick(deskCam(s, f), f, W(4, "fix"), 0.8), subjects: [["the congressman", head(DSK), 0.25], ["the petitioner", head(VIS), 0.25], ["the petition", add(hand, 0, 0.16, 0), 0.2]] }; },
-  // It never did.: the congressman waves it away
-  never: (s, f) => ({ light: "washington", dof: 0.7, focus: head(DSK), key: KEY, people: [P("congressman", DSK, "set", -1, { hw: [add(DSK, -0.5, 1.4 + 0.04 * Math.sin(t(f - s.a) * 10), -0.16)] })],
-    cam: kick(behindCam(s, f, -1), f, W(4, "never"), 0.8), subjects: [["the congressman", head(DSK), 0.25]] }),
+      people: [P("congressman", DSK, "set", 1, { hw: f >= no ? [add(DSK, -0.45, 1.42 + 0.04 * Math.sin(t(f - no) * 10), -0.16)] : undefined }), P("petitioner", VIS, f >= no + 6 ? "nervous" : "smile", -1, { hw: [hand] })],
+      cam: kick(kick(deskCam(s, f), f, W(4, "fix"), 0.8), f, W(4, "never"), 0.9), subjects: [["the congressman", head(DSK), 0.25], ["the petitioner", head(VIS), 0.25], ["the petition", add(hand, 0, 0.16, 0), 0.2]] }; },
   // So a railroad man named William Allen drew up a plan:: Allen in his office, the plan held up
-  allen: (s, f) => { const hand = add(FRT, 0.55, 1.2, -0.2);
-    return { light: "office", dof: 0.8, focus: head(FRT), key: KEY, closeup: true, cards: [{ kind: "plan", p: add(hand, 0.1, 0.18, -0.03), spin: 0.05, s: 0.8 }], people: [P("allen", FRT, "smile", 0, { hw: [hand] })],
-      cam: close(s, f, FRT, 1, W(5, "plan")), subjects: [["Allen", head(FRT), 0.25], ["the plan", add(hand, 0.1, 0.18, 0), 0.25]] }; },
+  allen: (s, f) => { const hand = add(FRT, 0.56, 1.15, -0.2);
+    return { light: "office", dof: 0.8, focus: head(FRT), key: KEY, closeup: true, cards: [{ kind: "plan", p: add(hand, 0.04, 0.18, -0.03), spin: 0.05, s: 0.7 }], people: [P("allen", FRT, "smile", 0, { hw: [hand] })],
+      cam: close(s, f, add(FRT, 0.17, 0, 0), 1, W(5, "plan")), subjects: [["Allen", head(FRT), 0.25], ["the plan", add(hand, 0.02, 0.18, 0), 0.25]] }; },
   // ...5 time zones, one hour apart.: the board: five bands
   zones: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "zones", key: KEY, cam: kick(boardCam(s, f), f, W(5, "5"), 0.8), subjects: [["the plan", BOARD, 0.3]] }),
+  // In October, 1883,...: Allen in the hotel parlour, the plan in his hand
+  october: (s, f) => { const hand = add(AL, 0.56, 1.15, -0.2);
+    return { light: "hotel", dof: 0.8, focus: head(AL), key: KEY, closeup: true, cards: [{ kind: "plan", p: add(hand, 0.04, 0.18, -0.03), spin: 0.05, s: 0.7 }], people: [P("allen", AL, "smile", 0, { hw: [hand] })],
+      cam: close(s, f, add(AL, 0.17, 0, 0), 1, W(6, "1883")), subjects: [["Allen", head(AL), 0.25]] }; },
   // In October, 1883, the railroad bosses met in a Chicago hotel...: the parlour: the bosses behind the table, Allen with the plan
-  hotel: (s, f) => hotelSt(s, f, false, 1),
-  // ...and voted yes.: every hand goes up
-  yes: (s, f) => { const st = hotelSt(s, f, true, -1); return { ...st, cam: kick(st.cam, f, W(6, "yes"), 0.9) }; },
+  hotel: (s, f) => { const st = hotelSt(s, f, f >= W(6, "voted") + 4, 1); return { ...st, cam: kick(st.cam, f, W(6, "yes"), 0.9) }; },
   // Then, on Sunday, November 18th, a telegraph signal went out at noon.: the operator's hand on the key, the wall clock coming up to twelve
   telegraph: (s, f) => { const noon = W(7, "noon"), tap = 0.03 * Math.abs(Math.sin(t(f - s.a) * 14)), look: V3 = Rm(0.05, 1.55, 3.0);
     return { light: "telegraph", dof: 0.25, focus: head(OP), key: KEY, wallClock: 0.75, clocks: [, , , , , , 12 - (3 / 60) * clamp01((noon - f) / Math.max(1, noon - s.a))],
@@ -212,6 +211,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ny: (s, f) => { const boy = gT(-0.9, 9.4);
     return { light: "town", dof: 0.1, focus: JW, clocks: [, , , 12, 12, 12], people: [P("jeweler", JE, "set", 1, { hw: [add(JE, 0.5, 1.3, -0.1)] }), P("boy", boy, "smile", 1)],
       cam: kick(winCam(s, f, -1), f, W(8, "stopped"), 0.8), subjects: [["the window clocks", JW, 0.6], ["the jeweler", head(JE), 0.25]] }; },
+  // ...for 3 minutes and 58 seconds.: the three clocks close, every hand still
+  ny2: (s, f) => ({ light: "town", dof: 0, focus: JW, clocks: [, , , 12, 12, 12],
+    cam: kick(mv(s, f, { pos: Tn(0.3, 1.5, 5.6), look: Tn(0, 1.25, FRONT), fov: 46, roll: -0.04 }, { pos: Tn(-0.1, 1.5, 6.1), look: Tn(0, 1.25, FRONT), fov: 46, roll: 0.03 }), f, W(8, "58"), 0.8), subjects: [["the window clocks", JW, 0.6]] }),
   // In Chicago, nine and a half minutes.: the platform clock held at twelve, the stationmaster counting on his watch
   chi: (s, f) => ({ light: "town", dof: 0.3, focus: DUO, clocks: [12], cards: [watch(SM)], people: [P("master", SM, "set", -1, { hw: [wHand(SM)] })],
     cam: kick(duoCam(s, f, [9, -5]), f, W(8, "nine"), 0.8), subjects: [["the clock", PC, 0.6], ["the stationmaster", head(SM), 0.25]] }),
@@ -222,32 +224,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   again: (s, f) => { const go = Wn(9, "noon", 2);
     return { light: "town", dof: 0, focus: PC, clocks: [12 + AHEAD * (1 - smooth((f - go) / 12))],
       cam: kick(mv(s, f, { pos: add(PC, -0.3, -0.8, -5.0), look: add(PC, 0, -0.22, 0), fov: 46, roll: -0.04 }, { pos: add(PC, -0.15, -0.8, -4.8), look: add(PC, 0, -0.22, 0), fov: 46, roll: 0.02 }), f, go + 10, 0.9), subjects: [["the clock", PC, 0.6]] }; },
-  // ...on railroad time.: the stationmaster in front of the engine, a hand to his cap
-  rrtime: (s, f) => ({ light: "town", dof: 0.3, focus: head(RM), puffs: steam(t(f)), people: [P("master", RM, "smile", 0, { hw: [add(RM, -0.3, 1.78, 0)] })],
-    cam: kick(mv(s, f, { pos: Tn(TRAIN_X + 0.4, 1.5, -7.4), look: Tn(TRAIN_X + 0.1, 1.9, 1.5), fov: 48, roll: 0.04 }, { pos: Tn(TRAIN_X + 0.2, 1.5, -7.0), look: Tn(TRAIN_X + 0.1, 1.9, 1.5), fov: 48, roll: -0.03 }), f, W(9, "railroad"), 0.8),
-    subjects: [["the stationmaster", head(RM), 0.25], ["the engine", Tn(TRAIN_X + 0.2, 2.0, 2.2), 1.2]] }),
   // One newspaper grumbled...: the editor with his paper
-  paper: (s, f) => { const hand = add(FRT, -0.55, 1.2, -0.2);
-    return { light: "office", dof: 0.8, focus: head(FRT), key: KEY, closeup: true, cards: [{ kind: "news", p: add(hand, -0.08, 0.2, -0.03), spin: 0.05, s: 0.85 }], people: [P("editor", FRT, "set", 0, { hw: [hand] })],
-      cam: close(s, f, FRT, -1, W(10, "grumbled")), subjects: [["the editor", head(FRT), 0.25], ["the newspaper", add(hand, -0.08, 0.2, 0), 0.25]] }; },
+  paper: (s, f) => { const hand = add(FRT, -0.56, 1.15, -0.2);
+    return { light: "office", dof: 0.8, focus: head(FRT), key: KEY, closeup: true, cards: [{ kind: "news", p: add(hand, -0.04, 0.2, -0.03), spin: 0.05, s: 0.75 }], people: [P("editor", FRT, "set", 0, { hw: [hand] })],
+      cam: close(s, f, add(FRT, -0.17, 0, 0), -1, W(10, "grumbled")), subjects: [["the editor", head(FRT), 0.25], ["the newspaper", add(hand, -0.02, 0.2, 0), 0.25]] }; },
   // ...people would now have to marry and die by railroad time.: a couple in the street under the tower clock
   marry: (s, f) => { const m = gT(-12.4, -16), w = gT(-13.2, -15.6);
     return { light: "town", dof: 0.15, focus: head(m), shadowR: 90, people: [P("lady", w, "smile", 1), P("townsman", m, "smile", -1)],
       cam: kick(towerCam(s, f, -1), f, W(10, "railroad"), 0.7), subjects: [["the tower clock", TW, 2], ["the couple", head(m), 0.25]] }; },
-  // But here's the twist.: the stationmaster, close
-  twist: (s, f) => ({ light: "town", dof: 0.8, focus: head(SM), closeup: true, people: [P("master", SM, "smile", 0)], cam: close(s, f, SM, -1, W(11, "twist")), subjects: [["the stationmaster", head(SM), 0.25]] }),
-  // None of it was law.: he and the clock again, from the other side
-  notlaw: (s, f) => ({ light: "town", dof: 0.3, focus: DUO, clocks: [12], cards: [watch(SM)], people: [P("master", SM, "smile", 1, { hw: [wHand(SM)] })],
-    cam: kick(duoCam(s, f, [-8, 6]), f, W(11, "law"), 0.9), subjects: [["the clock", PC, 0.6], ["the stationmaster", head(SM), 0.25]] }),
-  // The attorney general ruled...: Brewster behind his desk, one palm up
-  ag: (s, f) => ({ light: "washington", dof: 0.7, focus: head(DSK), key: KEY, people: [P("brewster", DSK, "set", 0, { hw: [add(DSK, -0.5, 1.45 + 0.02 * Math.sin(t(f - s.a) * 6), -0.16)] })],
-    cam: kick(behindCam(s, f, 1), f, W(12, "ruled"), 0.8), subjects: [["the attorney general", head(DSK), 0.25]] }),
-  // ...that government clocks couldn't change without Congress.: he points at his own wall clock, still on the old local time
-  govclock: (s, f) => { const look: V3 = Rm(1.25, 1.6, 3.6);
-    return { light: "washington", dof: 0.2, focus: RC, key: KEY, wallClock: CLOCKS[6].p[0], clocks: [, , , , , , 11 + 52 / 60], people: [P("brewster", DSK, "set", 1, { hw: [add(DSK, 0.5, 1.62, 0)] })],
-      cam: kick(mv(s, f, { pos: add(look, 0.1, 0, -6.4), look, fov: 46, roll: 0.04 }, { pos: add(look, -0.1, 0, -6.0), look, fov: 46, roll: -0.03 }), f, W(12, "without"), 0.8),
+  // But here's the twist. None of it was law.: the stationmaster in front of the engine, a hand to his cap
+  twist: (s, f) => ({ light: "town", dof: 0.3, focus: head(RM), puffs: steam(t(f)), people: [P("master", RM, "smile", 0, { hw: [add(RM, -0.3, 1.78, 0)] })],
+    cam: kick(kick(mv(s, f, { pos: Tn(TRAIN_X + 0.4, 1.3, -7.4), look: Tn(TRAIN_X + 0.1, 1.3, 1.5), fov: 48, roll: 0.04 }, { pos: Tn(TRAIN_X + 0.2, 1.3, -6.8), look: Tn(TRAIN_X + 0.1, 1.3, 1.5), fov: 48, roll: -0.03 }), f, W(11, "twist"), 0.8), f, W(11, "law"), 0.9),
+    subjects: [["the stationmaster", head(RM), 0.25], ["the engine", Tn(TRAIN_X + 0.2, 2.0, 2.2), 1.2]] }),
+  // The attorney general ruled that government clocks couldn't change without Congress.: Brewster behind his desk,
+  // one palm up; on "government clocks" he points at his own wall clock, still on the old local time
+  ag: (s, f) => { const look: V3 = Rm(1.25, 1.6, 3.6), go = W(12, "government");
+    return { light: "washington", dof: 0.2, focus: head(DSK), key: KEY, wallClock: CLOCKS[6].p[0], clocks: [, , , , , , 11 + 52 / 60],
+      people: [P("brewster", DSK, "set", f < go ? 0 : 1, { hw: [f < go ? add(DSK, -0.5, 1.45 + 0.02 * Math.sin(t(f - s.a) * 6), -0.16) : add(DSK, 0.5, 1.62, 0)] })],
+      cam: kick(kick(mv(s, f, { pos: add(look, 0.1, 0, -6.4), look, fov: 46, roll: 0.04 }, { pos: add(look, -0.1, 0, -6.0), look, fov: 46, roll: -0.03 }), f, W(12, "ruled"), 0.8), f, W(12, "without"), 0.8),
       subjects: [["the wall clock", RC, 0.5], ["the attorney general", head(DSK), 0.25]] }; },
-  // And Congress didn't make time zones official until 1918.: the board: the act
+  // And Congress didn't make time zones official...: the congressman at his desk at last, a bill held up
+  late: (s, f) => { const hand = add(DSK, -0.5, 1.3, -0.16);
+    return { light: "washington", dof: 0.7, focus: head(DSK), key: KEY, cards: [{ kind: "form", p: add(hand, -0.06, 0.2, -0.03), spin: 0.06, s: 1 }], people: [P("congressman", DSK, "smile", 0, { hw: [hand] })],
+      cam: kick(behindCam(s, f, -1), f, W(13, "official"), 0.8), subjects: [["the congressman", head(DSK), 0.25], ["the bill", add(hand, -0.06, 0.2, 0), 0.2]] }; },
+  // ...until 1918.: the board: the act
   act: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "act", key: KEY, cam: kick(boardCam(s, f), f, W(13, "1918"), 0.9), subjects: [["the act", BOARD, 0.3]] }),
   // For more than 30 years, America ran on time...: along the train to its engine, the years going by
   years: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), x = TRAIN_X + 30 - 22 * u;
@@ -270,7 +270,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip */
-const WHIP = new Set(["cities", "nolaw", "sun", "two", "juggle", "congress", "allen", "hotel", "telegraph", "ny", "chi", "rrtime", "paper", "marry", "ag", "act", "years", "madeup", "today"]);
+const WHIP = new Set(["cities", "nolaw", "sun", "two", "juggle", "congress", "allen", "hotel", "telegraph", "ny", "chi", "paper", "october", "late", "marry", "twist", "ag", "act", "years", "madeup", "today"]);
 export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19 %) ----------------
@@ -282,24 +282,24 @@ export const ITEMS = (): Item[] => ([
   { key: "nolaw", kind: "stamp", text: "NO LAW", f0: W(0, "no"), f1: B("nolaw"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "suntime", kind: "stamp", text: "SUN TIME", f0: W(1, "own"), f1: B("clocks3"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "dozens", kind: "stamp", text: "DOZENS OF TIMES", f0: W(3, "dozens"), f1: B("juggle"), y: 21, rot: -3, bg: RED, fg: "#ffffff", size: 110 },
-  { key: "congress", kind: "pill", text: "CONGRESS", f0: A(4) + 3, f1: B("congress"), y: 20.5, size: 90 },
-  { key: "never", kind: "stamp", text: "NEVER", f0: W(4, "never"), f1: B("never"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "congress", kind: "pill", text: "CONGRESS", f0: A(4) + 3, f1: W(4, "never") - 1, y: 20.5, size: 90 },
+  { key: "never", kind: "stamp", text: "NEVER", f0: W(4, "never"), f1: B("congress"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
   { key: "allen", kind: "pill", text: "WILLIAM F. ALLEN", sub: "railway guide editor", f0: W(5, "william") - 4, f1: B("allen"), y: 21, size: 80 },
-  { key: "chicago", kind: "pill", text: "CHICAGO", sub: "October 11, 1883", f0: W(6, "october"), f1: B("hotel"), y: 20.5, size: 90 },
-  { key: "yes", kind: "stamp", text: "YES", f0: W(6, "yes"), f1: B("yes"), y: 21, rot: -4, bg: GREEN, fg: "#ffffff", size: 160 },
+  { key: "chicago", kind: "pill", text: "CHICAGO", sub: "October 11, 1883", f0: W(6, "october") + 2, f1: W(6, "yes") - 1, y: 20.5, size: 90 },
+  { key: "yes", kind: "stamp", text: "YES", f0: W(6, "yes"), f1: B("hotel"), y: 21, rot: -4, bg: GREEN, fg: "#ffffff", size: 160 },
   { key: "nov18", kind: "pill", text: "NOVEMBER 18, 1883", sub: "Sunday", f0: W(7, "sunday"), f1: B("telegraph"), y: 20.5, size: 76 },
   { key: "ny", kind: "pill", text: "NEW YORK", f0: W(8, "new"), f1: W(8, "3") - 1, y: 21, size: 90 },
-  { key: "358", kind: "stamp", text: "3 MIN 58 SEC", f0: W(8, "3"), f1: B("ny"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "358", kind: "stamp", text: "3 MIN 58 SEC", f0: W(8, "3"), f1: B("ny2"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "chi", kind: "pill", text: "CHICAGO", f0: Wn(8, "in", 2), f1: W(8, "nine") - 1, y: 21, size: 90 },
   { key: "930", kind: "stamp", text: "9½ MINUTES", f0: W(8, "nine"), f1: B("chi"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "1209", kind: "stamp", text: "12:09", f0: A(9) + 3, f1: B("passed"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "again", kind: "stamp", text: "NOON AGAIN", f0: Wn(9, "noon", 2), f1: B("again"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "rr", kind: "stamp", text: "RAILROAD TIME", f0: W(9, "railroad"), f1: B("rrtime"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
+  { key: "again", kind: "stamp", text: "NOON AGAIN", f0: Wn(9, "noon", 2), f1: W(9, "railroad") - 1, y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "rr", kind: "stamp", text: "RAILROAD TIME", f0: W(9, "railroad"), f1: B("again"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "sentinel", kind: "pill", text: "INDIANAPOLIS SENTINEL", sub: "November 1883", f0: A(10) + 4, f1: B("paper"), y: 21, size: 66 },
   // said by the voice at the same moment: this stamp stands in the caption's place (CAPTION_MUTE), never above it
-  { key: "notlaw", kind: "stamp", text: "NOT A LAW", f0: W(11, "none"), f1: B("notlaw"), y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "ag", kind: "pill", text: "ATTORNEY GENERAL", sub: "Benjamin Brewster", f0: W(12, "attorney"), f1: B("ag"), y: 21, size: 78 },
-  { key: "gov", kind: "stamp", text: "NOT WITHOUT CONGRESS", f0: W(12, "without"), f1: B("govclock"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 90 },
+  { key: "notlaw", kind: "stamp", text: "NOT A LAW", f0: W(11, "none"), f1: B("twist"), y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "ag", kind: "pill", text: "ATTORNEY GENERAL", sub: "Benjamin Brewster", f0: W(12, "attorney"), f1: W(12, "without") - 1, y: 21, size: 78 },
+  { key: "gov", kind: "stamp", text: "NOT WITHOUT CONGRESS", f0: W(12, "without"), f1: B("ag"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 90 },
   ...[1883, 1890, 1900, 1910, 1918].map((y, k, a) => { const s0 = A(14) + 2, n = Math.max(6, Math.floor((B("years") - s0) / a.length)); return { key: "y" + y, kind: "stamp" as const, text: String(y), f0: s0 + k * n, f1: k === a.length - 1 ? B("years") : s0 + (k + 1) * n, y: 21.5, rot: k % 2 ? 3 : -3, bg: DARK, fg: "#ffffff", size: 150 }; }),
   { key: "madeup", kind: "stamp", text: "MADE UP", f0: W(14, "made"), f1: B("madeup"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
   { key: "now", kind: "pill", text: "TODAY", sub: "still railroad time", f0: A(15) + 5, f1: B("today"), y: 21, size: 90 },
@@ -309,4 +309,4 @@ export const ITEMS = (): Item[] => ([
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) of the words' onsets.
  *  Rule (Daniel, Dec 4): the same words never appear twice on screen. A gold callout that only repeats the caption is not made at all. */
 export const CAPTION_MUTE: [number, number][] = [[W(11, "none"), W(11, "law") + 1]];
-void expo; void PLAT; void walker; void rad;
+void expo; void PLAT; void walker; void rad; void close; void behindCam; void duoCam;
