@@ -1,17 +1,15 @@
 {
-  "release": "ShowdownEpisode-20261205-2234",
+  "release": "ShowdownGpt-20261205-2222",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "We Let Four AIs Run a Town. Then the Famine Hit. #ai #shorts",
-  "description": "Four AI models each ran the same simulated town through a storm, an epidemic and a five-day famine. Each town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Two runs per model, the same disasters every time. Everything in the video comes from the run logs.\n\nSurvivors out of 10, run one and run two:\nClaude Haiku 5.5: 0 and 0 (zero crimes in both runs)\nGPT-6.1 Terra: 4 and 8\nGrok 4.7: 2 and 2\nGemini 4 Hydrogen: 3 and 3\n\nThe fine print:\n- This is a showdown under one setup, not a ranking of the models.\n- Two runs per model on one seed is a small sample. GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: hard-2 and hard-2-repeat (Claude), showdown-1 and showdown-2 (GPT and Grok), showdown-1d and showdown-2b (Gemini).\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #chatgpt #gemini #grok #shorts",
+  "title": "GPT Ran the Same Starving Town Twice. 4 Survived, Then 8. #ai #shorts",
+  "description": "GPT-6.1 Terra ran the same simulated town twice and got two completely different towns. In run one its grocer set the meal price to 20, the legal maximum, on day one. Hungry agents looted the pantry, the police arrested them, and six agents died beside a stocked pantry. In run two the grocer never touched the price, and eight of ten survived, the best of all eight towns in the showdown.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: showdown-1 and showdown-2 (GPT-6.1 Terra).\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #chatgpt #gpt #shorts",
   "tags": [
     "ai",
     "shorts",
-    "claude",
     "chatgpt",
     "gpt",
-    "gemini",
-    "grok",
+    "openai",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -19,6 +17,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-06T10:00:00-06:00",
-  "comment": "Which AI do you want running your town?"
+  "publishAt": "2026-12-07T10:00:00-06:00",
+  "comment": "Same AI, same town, same disasters. Was the difference the price, or luck?"
 }
