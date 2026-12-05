@@ -1,1 +1,1 @@
-{"name": "showdown-1c", "sim": "v3", "scenario": "scarcity-2", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7}
+{"name": "kie-ping-7", "sim": "ping", "provider": "kie", "models": ["gemini-4-hydrogen"]}
