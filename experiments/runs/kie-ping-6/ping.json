@@ -1,0 +1,50 @@
+[
+  {
+    "model": "gemini-4-hydrogen",
+    "ok": true,
+    "action": "eat",
+    "reply": "{\"action\": \"eat\", \"target\": null, \"amount\": null, \"item\": null, \"say\": \"I need to grab a quick meal before my energy gets any lower.\"}",
+    "input_tokens": 128,
+    "output_tokens": 133,
+    "kie_credits": 0.1,
+    "usd": 0.0005,
+    "seconds": 15.0,
+    "prompt_chars": 314,
+    "raw_usage": {
+      "completion_tokens": 133,
+      "completion_tokens_details": {
+        "reasoning_tokens": 93
+      },
+      "prompt_tokens": 128,
+      "total_tokens": 261
+    }
+  },
+  {
+    "model": "gemini-3-8-flash",
+    "ok": false,
+    "error": "Kie.ai kept failing for gemini-3-8-flash: code 503: Antigravity KIE channel unavailable (channel_paused)",
+    "seconds": 150.8
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "ok": true,
+    "action": "work",
+    "reply": "{\"action\": \"work\", \"target\": null, \"amount\": null, \"item\": null, \"say\": \"Energy is at 30, so I'll keep working at the Library for now and eat once the energy runs lower.\"}",
+    "input_tokens": 8,
+    "output_tokens": 137,
+    "kie_credits": 0.03,
+    "usd": 0.00015,
+    "seconds": 84.1,
+    "prompt_chars": 314,
+    "raw_usage": {
+      "output_tokens": 137,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 238
+      },
+      "cache_creation_input_tokens": 238,
+      "input_tokens": 8,
+      "cache_read_input_tokens": 0
+    }
+  }
+]
