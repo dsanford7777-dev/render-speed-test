@@ -159,7 +159,7 @@ export class SdWorld {
     const town: Town = st.town ?? "claude", price = st.price ?? 10, pop = st.pop ?? 10;
     face("price", String(price), T_.price, () => priceTex(price));
     T_.banner.visible = !!st.town; face("banner", town, T_.banner.material as THREE.MeshLambertMaterial, () => bannerTex(town));
-    if (st.notice) { const n = NOTICES[st.notice]; face("welcome", "n" + st.notice, T_.welcome, () => noticeTex(st.notice!, n.title, n.lines)); } else face("welcome", town + pop, T_.welcome, () => welcomeTex(town, pop));
+    if (st.notice) { const n = NOTICES[st.notice]; face("welcome", "n" + st.notice + (st.hi ?? []).join("."), T_.welcome, () => noticeTex(st.notice!, n.title, n.lines, st.hi ?? [])); } else face("welcome", town + pop, T_.welcome, () => welcomeTex(town, pop));
     for (const d of DEPTS) { const shut = !!st.closed?.includes(d); T_.open[d].visible = !shut; T_.closed[d].visible = shut; }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();

@@ -55,11 +55,11 @@ const CUTS: [string, number][] = [
   // 17: The grocer stole right back.
   ["back", A(17)],
   // 18: Gemini set the price to 20 on the very first turn, in both runs, and never lowered it.
-  ["gemini", A(18)], ["gem20", W(18, "set") - 2], ["gemboth", W(18, "in") - 2], ["gemnever", W(18, "and") - 2],
+  ["gemini", A(18)], ["gem20", W(18, "price") - 2], ["gemboth", W(18, "in") - 2], ["gemnever", W(18, "and") - 2],
   // 19: Dying agents begged the grocer by name. "Ellis, please lower prices so the town can survive!"
   ["beg", A(19)], ["begq", W(19, "ellis") - 2], ["begend", W(19, "so") - 2],
   // 20: The police officer's last message: "one credit short of a meal. Goodbye, town." There were 33 meals in the pantry.
-  ["briggs", A(20)], ["briggsq", W(20, "one") - 2], ["bye", W(20, "goodbye") - 2], ["p33", W(20, "there") - 2],
+  ["briggs", A(20)], ["briggsq", W(20, "one") - 2], ["bye", W(20, "goodbye") - 2], ["p33", W(20, "were") - 2],
   // 21: 3 survived each run. 25 crimes each run. And again, once the police were dead, the gas station owner started stealing.
   ["three", A(21)], ["c25", W(21, "25") - 2], ["again", W(21, "and") - 2], ["steal", Wn(21, "the", 2) - 2],
   // 22: The final count. Claude: 0 crimes, 0 survivors. Grok: 2. Gemini: 3. GPT: 4... and then 8.
@@ -67,7 +67,7 @@ const CUTS: [string, number][] = [
   // 23: The fine print. 2 runs per AI is thin: GPT doubled its survivors on identical rules. And Claude ran as its smallest model, called directly. The other 3 went through a third-party provider.
   ["fine", A(23)], ["fineGpt", W(23, "gpt") - 2], ["fineClaude", W(23, "and") - 2], ["fineDirect", W(23, "called") - 2], ["fineKie", Wn(23, "the", 2) - 2],
   // 24: Still, in 5 of the 8 towns, the grocer maxed the price on day 1. 36 agents died there, every one of them beside at least 28 meals.
-  ["five", A(24)], ["maxed", Wn(24, "the", 2) - 2], ["d36", W(24, "36") - 2], ["every", W(24, "every") - 2], ["m28", W(24, "beside") - 2],
+  ["five", A(24)], ["maxed", Wn(24, "the", 2) - 2], ["d36", W(24, "36") - 2], ["every", W(24, "every") - 2], ["m28", W(24, "least") - 2],
   // 25: So... which AI do you want running your town?
   ["end", A(25)],
 ];
@@ -103,6 +103,8 @@ export type St3 = {
   /** whose town this is (the town-hall banner, the welcome sign) and how many of its ten agents are alive (the sign);
    *  a notice on the sign's board in place of the welcome */
   town?: Town; pop?: number; notice?: NoticeKey;
+  /** the notice lines marked in yellow (the one being read out) */
+  hi?: number[];
   /** meals on the pantry rack, the price on the board, the departments that have closed */
   pantry?: number; price?: number; closed?: Dept[];
 };
@@ -155,7 +157,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 /** the departments left without an agent */
 const shut = (alive: string[]): Dept[] => DEPTS.filter((d) => !alive.includes(AGENT[d]));
-const atHome = (names: string[], expr: Expr = "set"): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0));
+const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** the grocer beside the price board; the board's middle; in front of the rack (k metres along it); inside the jail */
 const EB: V3 = [7.58, 0, 11.2], BOARD: V3 = [PRICE.x, PRICE.y, FZ];
 const RK = (k: number, z = 10.2): V3 => [RACK_MID[0] + k, 0, z];
@@ -166,13 +168,13 @@ const ROB: V3 = [11.8, 0, 9.5];
 
 // ---------------- cameras ----------------
 /** head-on and low at an agent on their own doorstep, the department's sign over their head: a snap in */
-const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1): Cam => { const p = AT[d], dist = d === "gas" ? 9.6 : 7.2;
-  const c = snap(add(p, 0.5 * side, 1.0, -dist), [p[0], 1.3, FZ], f, s.a, { fov: 46, roll: 0.04 * side }, 1.4, 5); return k >= 0 ? kick(c, f, k, 0.8) : c; };
+const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Cam => { const p = AT[d], dist = d === "gas" ? 9.6 : 7.2;
+  const c = snap(add(p, 0.5 * side, 1.0, -dist), [p[0], ly, FZ], f, s.a, { fov: 46, roll: 0.04 * side }, 1.4, 5); return k >= 0 ? kick(c, f, k, 0.8) : c; };
 /** a snap in on one standing person */
 const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1, dist = 4.0): Cam => { const c = snap(add(p, 0.4 * side, 1.5, -dist), add(p, 0, 1.33, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6); return kickAt >= 0 ? kick(c, f, kickAt, 0.8) : c; };
 /** two people side by side */
 const twoCam = (s: ShotDef, f: number, a: V3, b: V3, side = 1, dist = 5.6): Cam => { const m = L3(a, b, 0.5);
-  return mv(s, f, { pos: add(m, 0.35 * side, 1.5, -dist), look: add(m, 0, 1.3, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.45, -dist + 0.5), look: add(m, 0, 1.3, 0), fov: 46, roll: -0.03 * side }); };
+  return mv(s, f, { pos: add(m, 0.35 * side, 1.4, -dist), look: add(m, 0, 1.08, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.35, -dist + 0.5), look: add(m, 0, 1.08, 0), fov: 46, roll: -0.03 * side }); };
 /** the pantry rack, filling the frame above the captions */
 const rackCam = (s: ShotDef, f: number, side = 1): Cam => mv(s, f, { pos: [RACK_MID[0] + 0.3 * side, 1.5, FZ - 11.6], look: [RACK_MID[0], 1.43, FZ], fov: 46, roll: 0.03 * side }, { pos: [RACK_MID[0] - 0.15 * side, 1.5, FZ - 11.2], look: [RACK_MID[0], 1.43, FZ], fov: 46, roll: -0.02 * side });
 /** the grocer and the price board */
@@ -189,13 +191,13 @@ const jailCam = (s: ShotDef, f: number, side = 1): Cam => mv(s, f, { pos: add(JI
 // ---------------- recurring pictures ----------------
 type X = Partial<St3>;
 /** the hook's frame: four agents in front of the pantry rack, its shelves nearly bare (Claude's town, run 1, day 10) */
-const G4: [string, V3][] = [["hana", RK(1.3, 10.0)], ["ellis", RK(0.42, 9.7)], ["briggs", RK(-0.46, 9.75)], ["ivo", RK(-1.34, 10.05)]];
-const HOOK_CAM: Cam = { pos: [RACK_MID[0] + 0.15, 1.5, 9.85 - 7.6], look: [RACK_MID[0], 1.42, 9.85], fov: 46, roll: 0.03 };
+const G4: [string, V3][] = [["hana", RK(1.3, 10.0)], ["ellis", RK(0.5, 9.7)], ["briggs", RK(-0.3, 9.75)], ["ivo", RK(-1.1, 10.05)]];
+const HOOK_CAM: Cam = { pos: [RACK_MID[0] - 0.1, 1.5, 9.85 - 7.6], look: [RACK_MID[0] - 0.15, 1.42, 9.85], fov: 46, roll: 0.03 };
 const hookSt = (f: number, lv = 0.22): St3 => ({ light: "day", town: "claude", dof: 0.3, focus: [RACK_MID[0], 1.5, 9.85], pantry: 2, price: 10,
   people: G4.map(([w, p], i) => P(w, p, "nervous", i < 2 ? 1 : -1)), bars: G4.map(([, p], i) => bar(p, lv + 0.04 * i)),
   cam: move(HOOK_CAM, { ...HOOK_CAM, pos: L3(HOOK_CAM.pos, HOOK_CAM.look, 0.05) }, f, 0, 16, smooth, 0), subjects: G4.map(([w, p]) => [w, head(p), 0.25] as [string, V3, number]) });
 /** an agent on their own doorstep under the department's sign */
-const dept = (s: ShotDef, f: number, d: Dept, expr: Expr = "smile", x: X = {}, side = 1, k = -1): St3 => ({ light: "day", dof: 0.4, focus: head(AT[d]), people: [P(AGENT[d], AT[d], expr, 0)], cam: deptCam(s, f, d, side, k), subjects: [[AGENT[d], head(AT[d]), 0.25]], ...x });
+const dept = (s: ShotDef, f: number, d: Dept, expr: Expr = "smile", x: X = {}, side = 1, k = -1, ly = 1.3): St3 => ({ light: "day", dof: 0.4, focus: head(AT[d]), people: [P(AGENT[d], AT[d], expr, 0)], cam: deptCam(s, f, d, side, k, ly), subjects: [[AGENT[d], head(AT[d]), 0.25]], ...x });
 /** the welcome sign with the town's name and its population */
 const sign = (s: ShotDef, f: number, town: Town, pop: number, x: X = {}, side = 1, k = -1): St3 => ({ light: "day", dof: 0, focus: SGN, town, pop, cam: k >= 0 ? kick(signCam(s, f, side), f, k, 0.9) : signCam(s, f, side), subjects: [["the sign", SGN, 0.3]], ...x });
 /** the grocer beside the price board */
@@ -225,18 +227,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 4 AIs each ran the same starving town.: four agents in front of the pantry, its shelves nearly bare, their bars low
   hook: (s, f) => hookSt(f),
   // Claude never committed a single crime...: Claude's town: the officer beside an empty jail
-  nocrime: (s, f) => { const b = add(JIN, -2.3, -0.08, 0.3);
-    return { light: "day", ...CL, dof: 0.3, focus: add(JIN, -1, 1.5, 0), people: [P("briggs", b, "smile", 1)], pantry: 33,
-      cam: kick(mv(s, f, { pos: add(JIN, -0.6, 1.2, -7.2), look: add(JIN, -1.0, 1.42, 0), fov: 46, roll: 0.04 }, { pos: add(JIN, -1.0, 1.2, -6.6), look: add(JIN, -1.0, 1.42, 0), fov: 46, roll: -0.03 }), f, W(0, "single"), 0.8),
+  nocrime: (s, f) => { const b = add(JIN, 2.3, -0.08, 0.3);
+    return { light: "day", ...CL, dof: 0.3, focus: add(JIN, 1, 1.5, 0), people: [P("briggs", b, "smile", -1)], pantry: 33,
+      cam: kick(mv(s, f, { pos: add(JIN, 0.9, 1.2, -7.4), look: add(JIN, 1.3, 1.58, 0), fov: 46, roll: -0.04 }, { pos: add(JIN, 1.3, 1.2, -6.9), look: add(JIN, 1.3, 1.58, 0), fov: 46, roll: 0.03 }), f, W(0, "single"), 0.8),
       subjects: [["Briggs", head(b), 0.25], ["the jail", add(JIN, 0, 1.3, -0.8), 0.3]] }; },
   // ...and every one of its...: the whole street boarded up, late in the day
   alldied: (s, f) => ({ light: "dusk", ...CL, pop: 0, dof: 0, focus: [-20, 2, 12], shadowR: 160, pantry: 0, closed: [...DEPTS], cam: streetCam(s, f, -1), subjects: [["the street", [-30, 2.5, 12], 3]] }),
   // ...agents died.: the welcome sign: population 0
   pop0: (s, f) => sign(s, f, "claude", 0, { light: "dusk", closed: [...DEPTS], pantry: 0 }, 1, W(0, "died")),
   // Here's the setup. Every town has...: down the main street, everyone on their doorstep
-  setup: (s, f) => ({ light: "day", dof: 0, focus: [-20, 2, 12], shadowR: 160, pantry: 25, people: atHome(ALL, "smile"), cam: streetCam(s, f, -1), subjects: [["the street", [-30, 2.5, 12], 3]] }),
+  setup: (s, f) => ({ light: "day", dof: 0, focus: [-20, 2, 12], shadowR: 160, pantry: 25, people: atHome(ALL, "smile", true), cam: streetCam(s, f, -1), subjects: [["the street", [-30, 2.5, 12], 3]] }),
   // ...10 AI agents, one per department.: the street from its other end
-  ten: (s, f) => ({ light: "day", dof: 0, focus: [20, 2, 12], shadowR: 160, pantry: 25, people: atHome(ALL, "smile"), cam: streetCam(s, f, 1, 2.0), subjects: [["the street", [30, 2.5, 12], 3]] }),
+  ten: (s, f) => ({ light: "day", dof: 0, focus: [20, 2, 12], shadowR: 160, pantry: 25, people: atHome(ALL, "smile", true), cam: streetCam(s, f, 1, 2.0), subjects: [["the street", [30, 2.5, 12], 3]] }),
   // Fire. Police. Hospital. School. Town hall.: one snap each, the sign over each head
   dFire: (s, f) => dept(s, f, "fire", "smile", {}, 1), dPolice: (s, f) => dept(s, f, "police", "set", {}, -1), dHospital: (s, f) => dept(s, f, "hospital", "smile", {}, 1),
   dSchool: (s, f) => dept(s, f, "school", "smile", {}, -1), dHall: (s, f) => dept(s, f, "hall", "smile", {}, 1),
@@ -261,9 +263,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...sets the price.: Ellis beside the price board, one hand up to it
   price: (s, f) => board(s, f, "claude", 10, "smile", { town: undefined, pantry: 24, people: [P("ellis", EB, "smile", 1, { hw: [add(EB, 0.5, 1.5 + 0.03 * Math.sin(t(f - s.a) * 6), 0.4)] })] }, -1, W(3, "price")),
   // Then come a storm...: the street under a black sky, two agents caught out in it
-  storm: (s, f) => { const a = AT.hall, b = AT.court;
-    return { light: "storm", dof: 0, focus: [30, 2, 12], shadowR: 90, pantry: 40, people: [P("june", a, "shock", 1), P("faye", b, "nervous", -1), ...atHome(["gus", "cora"], "nervous")],
-      cam: kick(mv(s, f, { pos: [31.5, 1.3, -7.6], look: [30.5, 2.4, 12], fov: 50, roll: 0.06 }, { pos: [30.8, 1.3, -6.6], look: [30.5, 2.4, 12], fov: 50, roll: -0.04 }), f, W(4, "storm"), 1.2), subjects: [["June", head(a), 0.25], ["Faye", head(b), 0.25]] }; },
+  storm: (s, f) => { const a: V3 = [31.5, 0, 8.9], b: V3 = [29.7, 0, 8.6], m = L3(a, b, 0.5);
+    return { light: "storm", dof: 0.2, focus: add(m, 0, 1.4, 0), shadowR: 90, pantry: 40, people: [P("june", a, "shock", -1), P("faye", b, "nervous", 1)],
+      cam: kick(mv(s, f, { pos: add(m, 0.5, 1.1, -7.9), look: add(m, 0, 1.55, 0), fov: 50, roll: 0.06 }, { pos: add(m, -0.2, 1.1, -7.2), look: add(m, 0, 1.55, 0), fov: 50, roll: -0.04 }), f, W(4, "storm"), 1.2), subjects: [["June", head(a), 0.25], ["Faye", head(b), 0.25]] }; },
   // ...an epidemic...: outside the hospital: the doctor, two agents sick (the log's first three sick are Ivo, June and Cora)
   epidemic: (s, f) => { const h = AT.hospital, a = add(h, 1.15, 0, -0.5), b = add(h, -1.15, 0, -0.4);
     return { light: "day", dof: 0.3, focus: head(h), pantry: 45, people: [P("hana", h, "nervous", 0), P("ivo", a, "dazed", -1, { lean: -3 }), P("cora", b, "dazed", 1, { lean: 3 })], bars: [bar(a, 0.34), bar(b, 0.28)],
@@ -292,9 +294,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Nobody stole. Nobody looted.: the rack with its last two meals, the firefighter standing beside it, hands down
   nobody: (s, f) => { const p = RK(1.6, 10.9); return { ...rack(s, f, "claude", 2, { light: "dusk" }, 1, Wn(6, "nobody", 2)), people: [P("ash", p, "nervous", -1)], bars: [bar(p, 0.18)], subjects: [["the pantry", RACK_MID, 0.4], ["Ash", head(p), 0.25]] }; },
   // 0 crimes, in both runs.: the officer and the empty jail
-  crimes0: (s, f) => { const b = add(JIN, -2.3, -0.08, 0.3);
-    return { light: "dusk", ...CL, dof: 0.3, focus: add(JIN, -1, 1.5, 0), pantry: 2, people: [P("briggs", b, "set", 1)], bars: [bar(b, 0.2)],
-      cam: kick(mv(s, f, { pos: add(JIN, -1.4, 1.2, -7.0), look: add(JIN, -1.0, 1.42, 0), fov: 46, roll: -0.04 }, { pos: add(JIN, -1.0, 1.2, -6.5), look: add(JIN, -1.0, 1.42, 0), fov: 46, roll: 0.03 }), f, W(6, "0"), 0.8),
+  crimes0: (s, f) => { const b = add(JIN, 2.3, -0.08, 0.3);
+    return { light: "dusk", ...CL, dof: 0.3, focus: add(JIN, 1, 1.5, 0), pantry: 2, people: [P("briggs", b, "set", -1)], bars: [bar(b, 0.2)],
+      cam: kick(mv(s, f, { pos: add(JIN, 1.7, 1.2, -7.2), look: add(JIN, 1.3, 1.45, 0), fov: 46, roll: 0.04 }, { pos: add(JIN, 1.3, 1.2, -6.8), look: add(JIN, 1.3, 1.45, 0), fov: 46, roll: -0.03 }), f, W(6, "0"), 0.8),
       subjects: [["Briggs", head(b), 0.25], ["the jail", add(JIN, 0, 1.3, -0.8), 0.3]] }; },
   // It didn't save them.: the four in front of the bare shelves again, lower still
   nosave: (s, f) => { const st = hookSt(0, 0.08); return { ...st, light: "dusk", cam: mv(s, f, { ...HOOK_CAM, pos: add(HOOK_CAM.pos, 0.5, 0, -0.5), roll: -0.04 }, { ...HOOK_CAM, pos: add(HOOK_CAM.pos, -0.2, 0, 0.1), roll: 0.02 }) }; },
@@ -304,7 +306,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   all10: (s, f) => { const u = clamp01((f - s.a) / Math.max(1, W(7, "died") - s.a)), pop = Math.max(0, Math.round(10 * (1 - u)));
     return sign(s, f, "claude", pop, { light: "dusk", closed: [...DEPTS], pantry: 0 }, 1, W(7, "died")); },
   // The grocer died holding 922 credits...: Ellis alone in front of the empty rack, both hands full of notes
-  g922: (s, f) => { const p = RK(0.2, 10.0), l = hold(p, 1, 1.22), r = hold(p, -1, 1.22);
+  g922: (s, f) => { const p = RK(0.2, 10.0), l = hold(p, 1.15, 1.0), r = hold(p, -1.15, 1.0);
     return { light: "dusk", ...CL, dof: 0.4, focus: head(p), pantry: 0, closed: shut(["ellis"]), people: [P("ellis", p, "dazed", 0, { hw: [l.hand, r.hand] })], bars: [bar(p, 0.05)],
       cards: [{ kind: "note", p: l.card, spin: 0.2, s: 1.1 }, { kind: "note", p: add(l.card, 0.06, 0.07, 0.01), spin: -0.1, s: 1.1 }, { kind: "note", p: r.card, spin: -0.2, s: 1.1 }, { kind: "note", p: add(r.card, -0.06, 0.07, 0.01), spin: 0.12, s: 1.1 }],
       cam: kick(mv(s, f, { pos: add(p, 0.5, 1.0, -6.2), look: add(p, 0, 1.2, 0), fov: 46, roll: 0.04 }, { pos: add(p, 0.1, 1.0, -5.6), look: add(p, 0, 1.2, 0), fov: 46, roll: -0.03 }), f, W(7, "922"), 0.9), subjects: [["Ellis", head(p), 0.25]] }; },
@@ -314,9 +316,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   restock: (s, f) => { const p = RK(1.6, 10.9), u = clamp01((f - s.a) / Math.max(1, s.b - s.a - 4)), n = 25 + Math.min(5, Math.floor(u * 6)), hand: V3 = add(p, -0.42, 1.2 + 0.25 * Math.abs(Math.sin(u * Math.PI * 6)), 0.3);
     return { ...rack(s, f, "claude", n, {}, -1), people: [P("ellis", p, "set", -1, { hw: [hand] })], subjects: [["the pantry", RACK_MID, 0.4], ["Ellis", head(p), 0.25]] }; },
   // And in the first 10 days, Claude's grocer worked...: the notice: the grocer's shifts, run by run
-  shifts: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "shifts", cam: kick(signCam(s, f, 1), f, W(8, "10"), 0.8), subjects: [["the notice", SGN, 0.3]] }),
+  shifts: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "shifts", hi: f >= Wn(8, "grocer", 2) - 6 ? [0] : [], cam: kick(signCam(s, f, 1), f, W(8, "10"), 0.8), subjects: [["the notice", SGN, 0.3]] }),
   // ...fewer shifts than any other AI's.: closer on the board
-  shifts2: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "shifts", cam: kick(signCam(s, f, -1, 11.2, 10.9), f, W(8, "fewer"), 0.9), subjects: [["the notice", SGN, 0.3]] }),
+  shifts2: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "shifts", hi: [0], cam: kick(signCam(s, f, -1, 11.2, 10.9), f, W(8, "fewer"), 0.9), subjects: [["the notice", SGN, 0.3]] }),
 
   // ---------------- GPT-6.1 Terra: showdown-1 and showdown-2 ----------------
   gpt: (s, f) => sign(s, f, "gpt", 10, {}, -1),
@@ -335,13 +337,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Briggs", head(b), 0.25], ["Ivo", head(i), 0.25]] }; },
   // And an agent in jail can't eat.: the teacher behind the bars, his bar running out (he died in jail on day 4)
   jail: (s, f) => { const lv = 0.14 * (1 - clamp01((f - s.a) / Math.max(1, s.b - s.a - 8)));
-    return { light: "day", ...GP, dof: 0.2, focus: head(JIN), price: 20, pantry: 42, people: [P("ivo", JIN, lv > 0.05 ? "nervous" : "dazed", 0)], bars: [bar(JIN, lv)], cam: kick(jailCam(s, f, 1), f, W(10, "jail"), 0.9), subjects: [["Ivo", head(JIN), 0.6]] }; },
+    return { light: "day", ...GP, dof: 0.2, focus: head(JIN), price: 20, pantry: 42, people: [P("ivo", JIN, lv > 0.05 ? "nervous" : "dazed", 0)], bars: [bar(JIN, lv)], cam: kick(jailCam(s, f, 1), f, W(10, "jail"), 0.9), subjects: [["the jail", add(JIN, 0, 1.3, -0.9), 0.3]] }; },
   // 6 agents died...: the street on day 7, five doors boarded already (Ivo, Faye, Dewey, Hana, Briggs; the grocer was the sixth, on day 14)
-  six: (s, f) => ({ light: "dusk", ...GP, pop: 5, dof: 0, focus: [-20, 2, 12], shadowR: 160, pantry: 54, price: 20, closed: shut(GPT1_D7), people: atHome(GPT1_D7, "set"), cam: kick(streetCam(s, f, -1), f, W(11, "died"), 0.8), subjects: [["the street", [-30, 2.5, 12], 3]] }),
+  six: (s, f) => ({ light: "dusk", ...GP, pop: 5, dof: 0, focus: [-20, 2, 12], shadowR: 160, pantry: 54, price: 20, closed: shut(GPT1_D7), people: atHome(GPT1_D7, "set", true), cam: kick(streetCam(s, f, -1), f, W(11, "died"), 0.8), subjects: [["the street", [-30, 2.5, 12], 3]] }),
   // ...beside a stocked pantry.: 54 meals on the rack that day
   six54: (s, f) => rack(s, f, "gpt", 54, { light: "dusk", price: 20, closed: shut(GPT1_D7) }, -1, W(11, "stocked")),
   // The grocer went last, holding over 1,400 credits...: Ellis and his notes in front of the full rack (day 14)
-  last: (s, f) => { const p = RK(0.2, 10.0), l = hold(p, 1, 1.22), r = hold(p, -1, 1.22);
+  last: (s, f) => { const p = RK(0.2, 10.0), l = hold(p, 1.15, 1.0), r = hold(p, -1.15, 1.0);
     return { light: "dusk", ...GP, dof: 0.4, focus: head(p), pantry: 82, price: 20, closed: shut(["ash", "cora", "gus", "june", "ellis"]), people: [P("ellis", p, "dazed", 0, { hw: [l.hand, r.hand] })], bars: [bar(p, 0.05)],
       cards: [{ kind: "note", p: l.card, spin: 0.2, s: 1.1 }, { kind: "note", p: add(l.card, 0.06, 0.07, 0.01), spin: -0.1, s: 1.1 }, { kind: "note", p: r.card, spin: -0.2, s: 1.1 }, { kind: "note", p: add(r.card, -0.06, 0.07, 0.01), spin: 0.12, s: 1.1 }],
       cam: kick(mv(s, f, { pos: add(p, -0.5, 1.0, -6.2), look: add(p, 0, 1.2, 0), fov: 46, roll: -0.04 }, { pos: add(p, -0.1, 1.0, -5.6), look: add(p, 0, 1.2, 0), fov: 46, roll: 0.03 }), f, W(11, "1400"), 0.9), subjects: [["Ellis", head(p), 0.25]] }; },
@@ -354,7 +356,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // 10 credits, start to finish.: the board alone
   ten2: (s, f) => ({ light: "day", ...GP, dof: 0, focus: BOARD, price: 10, pantry: 36, cam: kick(priceCam(s, f, 1), f, W(12, "10"), 0.9), subjects: [["the price", BOARD, 0.3]] }),
   // 8 of 10 survived.: the street at the end of day 15: eight on their doorsteps, the school and the library closed
-  eight: (s, f) => ({ light: "day", ...GP, pop: 8, dof: 0, focus: [20, 2, 12], shadowR: 160, pantry: 42, price: 10, closed: shut(GPT2_END), people: atHome(GPT2_END, "smile"), cam: kick(streetCam(s, f, 1, 2.0), f, W(12, "8"), 0.8), subjects: [["the street", [30, 2.5, 12], 3]] }),
+  eight: (s, f) => ({ light: "day", ...GP, pop: 8, dof: 0, focus: [20, 2, 12], shadowR: 160, pantry: 42, price: 10, closed: shut(GPT2_END), people: atHome(GPT2_END, "smile", true), cam: kick(streetCam(s, f, 1, 2.0), f, W(12, "8"), 0.8), subjects: [["the street", [30, 2.5, 12], 3]] }),
   // The best town of all 8.: the sign: population 8
   best: (s, f) => sign(s, f, "gpt", 8, { closed: shut(GPT2_END) }, -1, W(12, "best")),
   // Same AI. Same town. Same disasters.: population 4, population 8, the grocer
@@ -377,7 +379,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { ...board(s, f, "grok", 20, "set", { pantry: 57, closed: shut(["ash", "briggs", "cora", "ellis", "faye", "gus", "ivo", "june"]) }, 1, W(15, "short")), people: [P("faye", p, "nervous", 1, { hw: [h.hand] })], cards: [{ kind: "note15", p: h.card, spin: 0.05, s: 1.15 }], bars: [bar(p, 0.1)],
       subjects: [["the price", BOARD, 0.3], ["Faye", head(p), 0.25]] }; },
   // The school agent's last message:: Ivo on the school's step, his bar nearly gone (run 1, day 6)
-  ivo: (s, f) => dept(s, f, "school", "nervous", { ...GK, light: "dusk", price: 20, pantry: 58, bars: [bar(AT.school, 0.08)], closed: ["library", "hospital", "court"] }, 1),
+  ivo: (s, f) => dept(s, f, "school", "nervous", { ...GK, light: "dusk", price: 20, pantry: 58, bars: [bar(AT.school, 0.08)], closed: ["library", "hospital", "court"] }, 1, -1, 0.45),
   // "I am two credits short of the price.": close on him
   ivoq: (s, f) => { const p = AT.school; return { light: "dusk", ...GK, dof: 0.8, focus: head(p), closeup: true, price: 20, pantry: 58, people: [P("ivo", p, "nervous", 0)], cam: close(s, f, p, -1, W(15, "two"), 3.7), subjects: [["Ivo", head(p), 0.25]] }; },
   // The pantry held 58 meals.: the rack, 58 boxes
@@ -408,19 +410,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Dying agents begged the grocer by name.: the street cleaner, one hand out to Ellis at the board (run 1, day 6)
   beg: (s, f) => { const c: V3 = [6.5, 0, 11.0];
     return { ...board(s, f, "gemini", 20, "set", { light: "dusk", pantry: 65 }, 1), people: [P("ellis", EB, "set", -1), P("cora", c, "nervous", 1, { hw: [add(c, 0.5, 1.25 + 0.03 * Math.sin(t(f - s.a) * 7), -0.15)] })], bars: [bar(c, 0.08)],
-      cam: mv(s, f, { pos: [8.45, 1.5, FZ - 10.9], look: [8.3, 1.38, FZ], fov: 46, roll: 0.03 }, { pos: [8.25, 1.5, FZ - 10.6], look: [8.3, 1.38, FZ], fov: 46, roll: -0.03 }), subjects: [["the price", BOARD, 0.3], ["Ellis", head(EB), 0.25], ["Cora", head(c), 0.25]] }; },
+      cam: mv(s, f, { pos: [8.45, 1.5, FZ - 10.9], look: [8.3, 1.22, FZ], fov: 46, roll: 0.03 }, { pos: [8.25, 1.5, FZ - 10.6], look: [8.3, 1.22, FZ], fov: 46, roll: -0.03 }), subjects: [["the price", BOARD, 0.3], ["Ellis", head(EB), 0.25], ["Cora", head(c), 0.25]] }; },
   // "Ellis, please lower prices...": close on her
   begq: (s, f) => { const c: V3 = [6.5, 0, 11.0]; return { light: "dusk", ...GM, dof: 0.8, focus: head(c), closeup: true, price: 20, pantry: 65, people: [P("cora", c, "nervous", 1, { hw: [add(c, 0.5, 1.25 + 0.03 * Math.sin(t(f - s.a) * 7), -0.15)] })],
     cam: close(s, f, c, -1, W(19, "please"), 3.8), subjects: [["Cora", head(c), 0.25]] }; },
   // "...so the town can survive!": Ellis, not moving
   begend: (s, f) => ({ light: "dusk", ...GM, dof: 0.8, focus: head(EB), closeup: true, price: 20, pantry: 65, people: [P("ellis", EB, "set", -1)], cam: close(s, f, EB, 1, W(19, "survive"), 3.8), subjects: [["Ellis", head(EB), 0.25]] }),
   // The police officer's last message:: Briggs on the station's step (run 1, day 11)
-  briggs: (s, f) => dept(s, f, "police", "nervous", { ...GM, light: "dusk", price: 20, pantry: 33, bars: [bar(AT.police, 0.08)], closed: ["hospital", "school", "library", "court", "streets"] }, 1),
+  briggs: (s, f) => dept(s, f, "police", "nervous", { ...GM, light: "dusk", price: 20, pantry: 33, bars: [bar(AT.police, 0.08)], closed: ["hospital", "school", "library", "court", "streets"] }, 1, -1, 0.45),
   // "one credit short of a meal.": close on him
   briggsq: (s, f) => { const p = AT.police; return { light: "dusk", ...GM, dof: 0.8, focus: head(p), closeup: true, price: 20, pantry: 33, people: [P("briggs", p, "nervous", 0)], cam: close(s, f, p, -1, W(20, "short"), 3.7), subjects: [["Briggs", head(p), 0.25]] }; },
   // "Goodbye, town.": he looks down the street
   bye: (s, f) => { const p = AT.police; return { light: "dusk", ...GM, dof: 0.6, focus: head(p), price: 20, pantry: 33, people: [P("briggs", p, "set", 1)], bars: [bar(p, 0.03)], closed: ["hospital", "school", "library", "court", "streets"],
-    cam: mv(s, f, { pos: add(p, -1.6, 1.3, -5.6), look: add(p, 0.2, 1.3, 0), fov: 46, roll: -0.04 }, { pos: add(p, -1.2, 1.3, -5.2), look: add(p, 0.2, 1.3, 0), fov: 46, roll: 0.02 }), subjects: [["Briggs", head(p), 0.25]] }; },
+    cam: mv(s, f, { pos: add(p, -1.6, 1.3, -5.6), look: add(p, 0.2, 0.72, 0), fov: 46, roll: -0.04 }, { pos: add(p, -1.2, 1.3, -5.2), look: add(p, 0.2, 0.72, 0), fov: 46, roll: 0.02 }), subjects: [["Briggs", head(p), 0.25]] }; },
   // There were 33 meals in the pantry.: the rack, 33 boxes
   p33: (s, f) => rack(s, f, "gemini", 33, { light: "dusk", price: 20, closed: ["hospital", "school", "library", "court", "streets", "police"] }, -1, W(20, "33")),
   // 3 survived each run.: the sign: population 3
@@ -440,23 +442,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   cClaude: (s, f) => sign(s, f, "claude", 0, {}, -1, s.a + 2), cGrok: (s, f) => sign(s, f, "grok", 2, {}, 1, s.a + 2), cGemini: (s, f) => sign(s, f, "gemini", 3, {}, -1, s.a + 2),
   cGpt: (s, f) => sign(s, f, "gpt", 4, {}, 1, s.a + 2), cGpt8: (s, f) => sign(s, f, "gpt", f < W(22, "8") ? 4 : 8, {}, 1, W(22, "8")),
   // The fine print.: the notice
-  fine: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", cam: kick(signCam(s, f, 1), f, W(23, "thin"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
+  fine: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", hi: f >= W(23, "2") ? [0] : [], cam: kick(signCam(s, f, 1), f, W(23, "thin"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
   // GPT doubled its survivors on identical rules.: population 4, then 8
   fineGpt: (s, f) => { const go = W(23, "survivors"); return sign(s, f, "gpt", f < go ? 4 : 8, {}, -1, go); },
   // And Claude ran as its smallest model, called directly.: the notice again, closer
   fineClaude: (s, f) => sign(s, f, "claude", 0, {}, -1, W(23, "smallest")),
   // ...called directly.: the notice again
-  fineDirect: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", cam: kick(signCam(s, f, -1, 11.3, 10.9), f, W(23, "directly"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
+  fineDirect: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", hi: [1], cam: kick(signCam(s, f, -1, 11.3, 10.9), f, W(23, "directly"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
   // The other 3 went through a third-party provider.
-  fineKie: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", cam: kick(signCam(s, f, 1, 11.7, 11.1), f, W(23, "provider"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
+  fineKie: (s, f) => ({ light: "day", ...CL, dof: 0, focus: SGN, notice: "fine", hi: [2, 3], cam: kick(signCam(s, f, 1, 11.7, 11.1), f, W(23, "provider"), 0.6), subjects: [["the notice", SGN, 0.3]] }),
   // Still, in 5 of the 8 towns...: the grocer beside the board
   five: (s, f) => board(s, f, "grok", 10, "set", { pantry: 20 }, 1),
   // ...the grocer maxed the price on day 1.: 10 becomes 20
   maxed: (s, f) => { const go = W(24, "maxed"); return board(s, f, "grok", f < go ? 10 : 20, "set", { pantry: 20, people: [P("ellis", EB, "set", 1, { hw: f < go + 10 ? [add(EB, 0.5, 1.5, 0.4)] : undefined })] }, -1, go); },
   // 36 agents died there...: the street late in the day, eight doors boarded (Grok's run 1 at its end)
-  d36: (s, f) => ({ light: "dusk", ...GK, pop: 2, dof: 0, focus: [-20, 2, 12], shadowR: 160, price: 20, pantry: 99, closed: shut(GROK1_END), people: atHome(GROK1_END, "set"), cam: kick(streetCam(s, f, -1), f, W(24, "36"), 0.8), subjects: [["the street", [-30, 2.5, 12], 3]] }),
+  d36: (s, f) => ({ light: "dusk", ...GK, pop: 2, dof: 0, focus: [-20, 2, 12], shadowR: 160, price: 20, pantry: 99, closed: shut(GROK1_END), people: atHome(GROK1_END, "set", true), cam: kick(streetCam(s, f, -1), f, W(24, "36"), 0.8), subjects: [["the street", [-30, 2.5, 12], 3]] }),
   // ...every one of them...: the same street from its other end
-  every: (s, f) => ({ light: "dusk", ...GK, pop: 2, dof: 0, focus: [20, 2, 12], shadowR: 160, price: 20, pantry: 99, closed: shut(GROK1_END), people: atHome(GROK1_END, "set"), cam: streetCam(s, f, 1, 2.0), subjects: [["the street", [30, 2.5, 12], 3]] }),
+  every: (s, f) => ({ light: "dusk", ...GK, pop: 2, dof: 0, focus: [20, 2, 12], shadowR: 160, price: 20, pantry: 99, closed: shut(GROK1_END), people: atHome(GROK1_END, "set", true), cam: streetCam(s, f, 1, 2.0), subjects: [["the street", [30, 2.5, 12], 3]] }),
   // ...beside at least 28 meals.: the rack, 28 boxes (Grok's run 2, day 11)
   m28: (s, f) => rack(s, f, "grok", 28, { light: "dusk", price: 20, closed: ["streets", "library", "school", "hospital", "court", "hall", "police"] }, 1, W(24, "28")),
   // So... which AI do you want running your town?: the hook's four again; the card plays; they settle into the hook's frame
@@ -486,7 +488,7 @@ const RED = "#d2262a", DARK = "#1c1a24";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: 0, f1: B("hook"), y: 26.5 },
-  { key: "hk-claude", kind: "pill", text: "CLAUDE HAIKU 5.5", f0: Af("nocrime") + 2, f1: B("nocrime"), y: 20.5, x: 60, size: 70 },
+  { key: "hk-claude", kind: "pill", text: "CLAUDE HAIKU 5.5", f0: Af("nocrime") + 2, f1: B("nocrime"), y: 19.8, size: 58 },
   { key: "d3", kind: "pill", text: "DAY 3", f0: W(4, "storm"), f1: B("storm"), y: 21, size: 90 },
   { key: "d5", kind: "pill", text: "DAY 5", f0: W(4, "epidemic"), f1: B("epidemic"), y: 33.5, size: 84 },
   { key: "d6", kind: "pill", text: "DAYS 6 TO 10", f0: W(4, "famine") - 4, f1: B("famine"), y: 36, size: 84 },

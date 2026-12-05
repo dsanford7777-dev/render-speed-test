@@ -26,9 +26,9 @@ if (brief.length) lines.push("", `<details><summary>${brief.length} one-sample b
 fs.writeFileSync(path.join(dir, "qa.md"), lines.join("\n") + "\n");
 console.log(lines.join("\n"));
 // contact sheets: 8 x 3 per sheet, each tile labelled with its frame, shot and time
-const imgs = fs.readdirSync(dir).filter((x) => /^f\d{4}_s\d\d\.jpg$/.test(x)).sort();
+const imgs = fs.readdirSync(dir).filter((x) => /^f\d{4}_s\d+\.jpg$/.test(x)).sort();
 for (let i = 0, k = 1; i < imgs.length; i += 24, k++) {
-  const part = imgs.slice(i, i + 24).map((x) => { const f = Number(x.slice(1, 5)); return `-label "${f}  s${Number(x.slice(7, 9))}  ${ts(f)}" ${path.join(dir, x)}`; }).join(" ");
+  const part = imgs.slice(i, i + 24).map((x) => { const f = Number(x.slice(1, 5)); return `-label "${f}  s${Number(x.slice(7, -4))}  ${ts(f)}" ${path.join(dir, x)}`; }).join(" ");
   execSync(`montage ${part} -tile 8x3 -geometry 180x320+3+3 -pointsize 15 -background "#111" -fill white ${path.join(dir, `sheet_${String(k).padStart(2, "0")}.jpg`)}`);
 }
 if (bad.length) process.exit(1);

@@ -37,9 +37,10 @@ export const welcomeTex = (t: Town, pop: number) => ctex(`sdWelcome_${t}_${pop}`
   frame(g, 920, 540, INK, 16);
 });
 /** a plain notice on the same board: a title bar and a few lines */
-export const noticeTex = (key: string, title: string, lines: string[]) => ctex("sdNotice_" + key, 920, 540, (g) => {
+export const noticeTex = (key: string, title: string, lines: string[], hi: number[] = []) => ctex("sdNotice_" + key + "_" + hi.join("."), 920, 540, (g) => {
   g.fillStyle = "#fdf6e0"; g.fillRect(0, 0, 920, 540); g.fillStyle = INK; g.fillRect(0, 0, 920, 110); T(g, title, 460, 60, 70, 850, "#ffffff");
-  const dy = 400 / lines.length; lines.forEach((l, i) => T(g, l, 460, 130 + dy * (i + 0.5), Math.min(64, dy * 0.62), 850, INK));
+  const dy = 400 / lines.length; for (const i of hi) { g.fillStyle = "#ffd84a"; g.fillRect(26, 130 + dy * i + 5, 868, dy - 10); }
+  lines.forEach((l, i) => T(g, l, 460, 130 + dy * (i + 0.5), Math.min(64, dy * 0.62), 850, INK));
   frame(g, 920, 540, INK, 16);
 });
 /** the banner on the town hall */
