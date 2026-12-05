@@ -38,7 +38,7 @@ export const useKit = () => {
 
 export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !!SPECS[s.g];
 
-const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, shot, f }) => {
+const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }> = ({ kit, shot, f, qf }) => {
   const { camera, scene } = useThree();
   const world = useMemo(() => new SdWorld(kit), [kit]);
   const fx = useMemo(() => ({
@@ -65,7 +65,7 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
     world.root.visible = true;
     const target = world.update(shot.id, st, f, cam, scene);
     noInkFallback(world.root);
-    if (QA) console.log(`QA|${f}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
+    if (QA) console.log(`QA|${qf ?? f}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
     cam.getWorldDirection(fwd);
     fx.lens.focus = Math.max(0.3, fpt.copy(target).sub(cam.position).dot(fwd));
     fx.lens.cInf = st.dof ?? 0;
@@ -75,14 +75,14 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
-export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920 }) => {
+export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number; qf?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920, qf }) => {
   const whip = visible && shot && has3D(shot) ? whipAt(shot, f) : 0;
   return (
   <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#sdwhip)" : undefined }}>
     <svg width="0" height="0" style={{ position: "absolute" }}><filter id="sdwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
     <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 4000 }}>
-      <Inner kit={kit} shot={visible ? shot : null} f={f} />
+      <Inner kit={kit} shot={visible ? shot : null} f={f} qf={qf} />
     </ThreeCanvas>
   </div>
   );

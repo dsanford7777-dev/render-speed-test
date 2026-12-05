@@ -16,8 +16,9 @@ const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"]
 const INK = "#120c16";
 const CHIP = [AI_COL.claude, AI_COL.gpt, AI_COL.grok, AI_COL.gemini];
 
-const Overlays: React.FC = () => {
-  const f = useCurrentFrame();
+// `at`: the frame to show instead of the composition's own (the cut-downs, Cut.tsx)
+export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
+  const cf = useCurrentFrame(), f = at ?? cf;
   const all = useMemo(ITEMS, []);
   return (
     <AbsoluteFill>
@@ -59,8 +60,8 @@ const Overlays: React.FC = () => {
 };
 
 /** the storm's rain: slanted streaks falling across the whole picture */
-const Rain: React.FC = () => {
-  const f = useCurrentFrame(), k = rainAt(f);
+export const Rain: React.FC<{ at?: number }> = ({ at }) => {
+  const cf = useCurrentFrame(), f = at ?? cf, k = rainAt(f);
   if (k <= 0) return null;
   const drops = Array.from({ length: 150 }, (_, i) => { const r1 = (Math.sin(i * 127.1) * 43758.5453) % 1, r2 = (Math.sin(i * 311.7) * 24634.6345) % 1, a = Math.abs(r1), b = Math.abs(r2);
     const sp = 70 + 50 * b, y = ((a * 2300 + f * sp) % 2300) - 200, x = ((b * 1500 - 0.28 * (f * sp)) % 1500 + 1500) % 1500 - 200; return { x, y, l: 70 + 60 * a, o: 0.25 + 0.4 * b }; });
