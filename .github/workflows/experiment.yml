@@ -30,7 +30,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350   # was 240 until showdown-1d: Gemini through Kie.ai needed 231 minutes for one town
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
