@@ -150,7 +150,7 @@ export function buildRoom(): RoomSet {
   for (const kind of ["office", "telegraph"] as const) { const R = dress[kind], rb = new Batch(), paper = M("nnOfWall", "#9aa890"); walls(rb, paper, M("nnOfCeil", "#e8e0cc"));
     rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak); desk(rb); window(R, rb, -3.3, M("nnOfTrim", "#e8e0cc"), 1.2, 1.6); books(rb, 3.0);
     if (kind === "telegraph") { const [dx, , dz] = DESK, brassM = M("nnBrass", "#d8a93a");
-      rb.add(B(ox + dx - 0.92, 0.82, dz - 0.3, ox + dx - 0.5, 0.86, dz - 0.04), darkOak); rb.add(B(ox + dx - 0.88, 0.9, dz - 0.19, ox + dx - 0.56, 0.925, dz - 0.15), brassM); rb.add(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 12).translate(ox + dx - 0.84, 0.95, dz - 0.17), M("nnKnob", "#17151a")); rb.add(B(ox + dx - 0.62, 0.86, dz - 0.21, ox + dx - 0.58, 0.92, dz - 0.13), brassM);
+      rb.add(B(ox + dx - 0.94, 0.82, dz - 0.36, ox + dx - 0.36, 0.88, dz + 0.02), darkOak); rb.add(B(ox + dx - 0.9, 0.95, dz - 0.2, ox + dx - 0.44, 0.99, dz - 0.14), brassM); rb.add(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 14).translate(ox + dx - 0.84, 1.025, dz - 0.17), M("nnKnob", "#17151a")); rb.add(B(ox + dx - 0.52, 0.88, dz - 0.24, ox + dx - 0.44, 0.99, dz - 0.1), brassM); rb.add(B(ox + dx - 0.72, 0.88, dz - 0.21, ox + dx - 0.66, 0.95, dz - 0.13), brassM);
       rb.add(B(ox + dx + 0.3, 0.82, dz - 0.05, ox + dx + 0.62, 0.98, dz + 0.2), darkOak); rb.add(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 12).translate(ox + dx + 0.46, 1.04, dz + 0.07), brassM); }
     rb.build(R, true); }
   // ---- the hotel parlour, Chicago: wine-red paper, a dark wainscot, two tall windows with gold drapes, a long table

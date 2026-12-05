@@ -153,7 +153,7 @@ const hotelSt = (s: ShotDef, f: number, vote: boolean, side: number): St3 => { v
     cam: mv(s, f, { pos: add(HT_LOOK, 0.25 * side, 0.3, -7.6), look: HT_LOOK, fov: 48, roll: 0.04 * side }, { pos: add(HT_LOOK, -0.1 * side, 0.25, -7.2), look: HT_LOOK, fov: 48, roll: -0.03 * side }),
     subjects: [["Allen", head(AL), 0.25], ["the bosses", head(B2), 0.25]] }; };
 // the telegraph office: the operator stands at the end of the desk, his hand on the key; the regulator clock on the wall
-const OP: V3 = Rm(DESK[0] - 1.32, 0, DESK[2] - 0.05), KNOB: V3 = Rm(DESK[0] - 0.84, 0.99, DESK[2] - 0.17), RC: V3 = Rm(...CLOCKS[6].p), RCT: V3 = Rm(0.75, CLOCKS[6].p[1], CLOCKS[6].p[2]);
+const OP: V3 = Rm(DESK[0] - 1.32, 0, DESK[2] - 0.05), KNOB: V3 = Rm(DESK[0] - 0.84, 1.06, DESK[2] - 0.17), RC: V3 = Rm(...CLOCKS[6].p), RCT: V3 = Rm(0.75, CLOCKS[6].p[1], CLOCKS[6].p[2]);
 // in front of the engine
 const RM: V3 = gT(TRAIN_X - 0.75, 0.4);
 // the platform's open west end, past the station house: sky behind (the end card)
@@ -202,9 +202,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In October, 1883, the railroad bosses met in a Chicago hotel...: the parlour: the bosses behind the table, Allen with the plan
   hotel: (s, f) => { const st = hotelSt(s, f, f >= W(6, "voted") + 4, 1); return { ...st, cam: kick(st.cam, f, W(6, "yes"), 0.9) }; },
   // Then, on Sunday, November 18th, a telegraph signal went out at noon.: the operator's hand on the key, the wall clock coming up to twelve
-  telegraph: (s, f) => { const noon = W(7, "noon"), tap = 0.03 * Math.abs(Math.sin(t(f - s.a) * 14)), look: V3 = Rm(0.05, 1.55, 3.0);
+  telegraph: (s, f) => { const noon = W(7, "noon"), tap = 0.03 * Math.abs(Math.sin(t(f - s.a) * 14)), look: V3 = Rm(0.05, 1.25, 3.0);
     return { light: "telegraph", dof: 0.25, focus: head(OP), key: KEY, wallClock: 0.75, clocks: [, , , , , , 12 - (3 / 60) * clamp01((noon - f) / Math.max(1, noon - s.a))],
       people: [P("operator", OP, "set", 1, { hw: [add(KNOB, 0, 0.03 + tap, 0)] })],
+      puffs: f >= noon - 2 && f < noon + 24 ? [0, 1, 2].map((q) => { const u = ((f - noon + 2) / 9 + q / 3) % 1; return { p: add(KNOB, 0.1 + 0.5 * u, 0.12 + 0.25 * u, -0.05), s: 0.1 + 0.22 * u, c: [1.6, 1.3, 0.4] as [number, number, number], a: 0.9 * (1 - u), add: true }; }) : undefined,
       cam: kick(mv(s, f, { pos: add(look, 0.2, 0.1, -6.6), look, fov: 48, roll: 0.04 }, { pos: add(look, -0.1, 0.05, -6.2), look, fov: 48, roll: -0.03 }), f, noon, 0.9),
       subjects: [["the operator", head(OP), 0.25], ["the wall clock", RCT, 0.5]] }; },
   // In New York, the clocks were stopped for 3 minutes and 58 seconds.: the jeweler's window: every clock held at twelve, a boy looking up at them
@@ -250,8 +251,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...until 1918.: the board: the act
   act: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "act", key: KEY, cam: kick(boardCam(s, f), f, W(13, "1918"), 0.9), subjects: [["the act", BOARD, 0.3]] }),
   // For more than 30 years, America ran on time...: along the train to its engine, the years going by
-  years: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), x = TRAIN_X + 30 - 22 * u;
-    return { light: "town", dof: 0, focus: Tn(x - 2, 2.3, 3), shadowR: 60, puffs: steam(t(f)), cam: { pos: Tn(x, 2.0, -7.5), look: Tn(x - 2.5, 2.3, 3), fov: 50, roll: 0.03 - 0.05 * u }, subjects: [["the train", Tn(x - 2.5, 2.6, 1.6), 1.5]] }; },
+  years: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), x = TRAIN_X + 30 - 24 * u;
+    return { light: "town", dof: 0, focus: Tn(x - 2, 2.3, 3), shadowR: 60, puffs: steam(t(f)), cam: { pos: Tn(x, 2.0, -7.5), look: Tn(x - 0.8, 2.3, 3), fov: 50, roll: 0.03 - 0.05 * u }, subjects: [["the train", Tn(x - 0.8, 2.6, 1.6), 1.5]] }; },
   // ...that a group of train companies simply made up.: the bosses and Allen again, pleased with themselves
   madeup: (s, f) => { const st = hotelSt(s, f, false, -1); return { ...st, people: st.people!.map((q) => ({ ...q, expr: "smile" as const })), cam: kick(st.cam, f, W(14, "made"), 0.9) }; },
   // And you're still living on it today.: the same platform today: someone checks a phone under the same clock
@@ -287,7 +288,7 @@ export const ITEMS = (): Item[] => ([
   { key: "allen", kind: "pill", text: "WILLIAM F. ALLEN", sub: "railway guide editor", f0: W(5, "william") - 4, f1: B("allen"), y: 21, size: 80 },
   { key: "chicago", kind: "pill", text: "CHICAGO", sub: "October 11, 1883", f0: W(6, "october") + 2, f1: W(6, "yes") - 1, y: 20.5, size: 90 },
   { key: "yes", kind: "stamp", text: "YES", f0: W(6, "yes"), f1: B("hotel"), y: 21, rot: -4, bg: GREEN, fg: "#ffffff", size: 160 },
-  { key: "nov18", kind: "pill", text: "NOVEMBER 18, 1883", sub: "Sunday", f0: W(7, "sunday"), f1: B("telegraph"), y: 20.5, size: 76 },
+  { key: "nov18", kind: "pill", text: "NOVEMBER 18, 1883", sub: "Sunday", f0: W(7, "sunday"), f1: B("telegraph"), y: 20, size: 76 },
   { key: "ny", kind: "pill", text: "NEW YORK", f0: W(8, "new"), f1: W(8, "3") - 1, y: 21, size: 90 },
   { key: "358", kind: "stamp", text: "3 MIN 58 SEC", f0: W(8, "3"), f1: B("ny2"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "chi", kind: "pill", text: "CHICAGO", f0: Wn(8, "in", 2), f1: W(8, "nine") - 1, y: 21, size: 90 },

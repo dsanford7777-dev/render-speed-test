@@ -163,7 +163,7 @@ export class NnWorld {
     if (set === "town") { T_.skies.day.visible = light === "town"; T_.skies.today.visible = light === "today"; T_.clocks.forEach((c, k) => { if (c) setClock(c, st.clocks?.[k] ?? CLOCK_DEF[k]); }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
-      Rm.lamp.intensity = kind === "office" || kind === "telegraph" ? 12 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "board" ? 5 : 11;
+      Rm.lamp.intensity = kind === "office" ? 12 * (1 + 0.03 * Math.sin(t * 7)) : kind === "telegraph" ? 3.5 : 0; Rm.win.intensity = kind === "board" ? 5 : 11;
       Rm.clock.g.visible = st.wallClock !== undefined; if (st.wallClock !== undefined) Rm.clock.g.position.x = Rm.clock.g.userData.ox + st.wallClock; setClock(Rm.clock, st.clocks?.[6] ?? CLOCK_DEF[6]);
       const pg = Rm.pages[st.page ?? "cities"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
     // ---------------- props ----------------
