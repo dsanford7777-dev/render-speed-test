@@ -284,6 +284,24 @@ class Runs(unittest.TestCase):
         self.assertEqual(s["cast"]["Hana"], "anthropic:claude-haiku-5-5")
         self.assertEqual([a["last_note"] for a in s["agents"] if a["name"] == "June"], ["keep working"])
 
+    def test_kie_tries_eight_times_unless_told_to_wait_longer(self):
+        saved, clock = (dict(os.environ), tv.time.time, sys.stdout), [1000.0]
+        tv.time.time, sys.stdout = (lambda: clock[0]), io.StringIO()
+        try:
+            os.environ.pop("KIE_WAIT_MINUTES", None)
+            self.assertEqual(list(tv.kie_attempts("m")), list(range(8)))
+            os.environ["KIE_WAIT_MINUTES"] = "0"
+            self.assertEqual(list(tv.kie_attempts("m")), list(range(8)))
+            os.environ["KIE_WAIT_MINUTES"] = "10"
+            tries = []
+            for n in tv.kie_attempts("m"):
+                tries.append(n); clock[0] += 30          # every try costs half a minute
+            self.assertEqual(tries, list(range(20)))     # 10 minutes of waiting, then it gives up
+            self.assertIn("still waiting for Kie.ai", sys.stdout.getvalue())
+        finally:
+            env, tv.time.time, sys.stdout = saved
+            os.environ.clear(); os.environ.update(env)
+
     def test_a_provider_failure_stops_the_run_and_says_so(self):
         calls = []
         def anthropic(model, system, user, key):

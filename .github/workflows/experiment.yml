@@ -11,6 +11,8 @@ name: Run AI town experiment
 # "v2" = town_v2.py (disasters, shared food, department powers); "pilot" = the first, easy town;
 # "ping" = one small call per model to check the connection.
 # v3 only: "personas": "light" gives every agent a one-line character trait from the scenario file (default: none).
+# v3 only: "kie_wait_minutes": 45 keeps retrying a Kie.ai call for up to that many minutes when the channel drops out
+# (default 0: 8 tries, about two minutes, then the town stops). It changes how long the runner waits, not the town.
 # v3 only: "models" runs the whole town once per model (results in <name>/<model>/). "cast" adds one more town where
 # different models run different departments (results in <name>/together/, or <name>/ when there is no "models").
 # "provider": "anthropic" uses the secret ANTHROPIC_API_KEY; "kie" uses KIE_API_KEY (Kie.ai, all four model families).
@@ -79,6 +81,9 @@ jobs:
               raise SystemExit("unknown Anthropic model")
           if sim == "pilot" and provider != "anthropic":
               raise SystemExit('the pilot town only runs with "provider": "anthropic"')
+          wait = int(c.get("kie_wait_minutes", 0))
+          if not 0 <= wait <= 90 or (wait and sim != "v3"):
+              raise SystemExit('"kie_wait_minutes" must be 0-90 and only works with "sim": "v3"')
           days, turns = int(c.get("days", 15)), int(c.get("turns", 6))
           if not (1 <= days <= 15 and 1 <= turns <= 20):
               raise SystemExit("days must be 1-15 and turns 1-20 (at most 3,000 calls per model)")
@@ -88,6 +93,7 @@ jobs:
           print(f"need_anthropic={'yes' if 'anthropic' in used else 'no'}"); print(f"need_kie={'yes' if 'kie' in used else 'no'}")
           print(f"models={' '.join(models)}"); print(f"days={days}")
           print(f"turns={turns}"); print(f"seed={int(c.get('seed', 7))}")
+          print(f"kie_wait={wait}")
           PY
       - name: Check the API key secret exists
         env:
@@ -117,6 +123,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
+          KIE_WAIT_MINUTES: ${{ steps.cfg.outputs.kie_wait }}
         run: |
           BASE="experiments/runs/${{ steps.cfg.outputs.name }}"
           MODELS="${{ steps.cfg.outputs.models }}"

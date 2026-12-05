@@ -89,6 +89,20 @@ def call_anthropic(model, system, user, key, max_tokens=MAX_TOKENS):
     raise ProviderError(f"Anthropic kept failing for {model}: {last}")
 
 
+def kie_attempts(model):
+    """Attempt numbers for one Kie.ai call: 8 tries, as every run before showdown-1d had. When KIE_WAIT_MINUTES is set
+    (experiment.json "kie_wait_minutes"), keep trying after that until that many minutes have passed, so a channel that
+    drops out for a while does not end the town. Waiting changes nothing in the town: every move of a turn is chosen
+    from the state at the start of that turn, however long a reply takes."""
+    give_up = time.time() + 60 * float(os.environ.get("KIE_WAIT_MINUTES") or 0)
+    n = 0
+    while n < 8 or time.time() < give_up:
+        if n >= 8 and n % 8 == 0:
+            print(f"  still waiting for Kie.ai to answer for {model} (try {n + 1})", flush=True)
+        yield n
+        n += 1
+
+
 def call_kie(model, prompt, key):
     """One move from a Kie.ai chat model. Returns (text, input_tokens, output_tokens, credits).
 
@@ -108,7 +122,7 @@ def call_kie(model, prompt, key):
                 "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}]}]}
     data = json.dumps(body).encode()
     last = ""
-    for attempt in range(8):
+    for attempt in kie_attempts(model):
         req = urllib.request.Request(KIE + path, data=data, headers={
             "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         try:
@@ -1018,6 +1032,8 @@ def main():
                "reasoning": "Kie.ai models: lowest documented level (thinking off for Claude). Anthropic direct: provider default.",
                "calls": calls, "cost_usd": round(total, 4) if priced and not a.dry_run else None, "usage_by_model": models,
                "replies_cut_off": sum(u["cut_off"] for u in usage.values()), "replies_empty": sum(u["empty"] for u in usage.values())}
+    if float(os.environ.get("KIE_WAIT_MINUTES") or 0) and any(p == "kie" for p, _ in cast.values()) and not a.dry_run:
+        summary["kie_wait_minutes"] = float(os.environ["KIE_WAIT_MINUTES"])   # only written when the run asked for it
     with open(os.path.join(out, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     who = "mixed cast" if mixed else ":".join(next(iter(cast.values())))

@@ -20,7 +20,7 @@ A run name is used once. Paid runs need Daniel's OK first.
 {"name": "hard-1", "sim": "v3", "scenario": "scarcity", "model": "claude-haiku-5-5", "seed": 7}
 ```
 
-v3 adds three fields:
+v3 adds four fields:
 
 - `scenario`: which file in `scenarios/` to play (default `scarcity`).
 - `cast`: one extra town in which different models run different departments. It maps an agent name, a department
@@ -31,6 +31,11 @@ v3 adds three fields:
   every agent is plain (the default). A trait describes the character ("You are competitive and you hate to lose.")
   and never tells the agent what to do. Every model gets the same traits, they are saved in the first line of the
   log, and a video that uses them says so.
+- `kie_wait_minutes`: how long to keep retrying one Kie.ai call when the channel drops out, for example `45`
+  (0 to 90). Left out, a call gets 8 tries, about two minutes, and then the town stops, as in every run up to
+  `showdown-1c`. It changes how long the runner waits and nothing in the town: every move of a turn is chosen from
+  the state at the start of that turn. The summary records it as `kie_wait_minutes` when it was used. Added after
+  Kie stopped Gemini 4 Hydrogen's town four times with `code 500: Network error`.
 
 ```json
 {"name": "mix-1", "sim": "v3", "provider": "kie", "seed": 7,
