@@ -1,1 +1,1 @@
-{"name": "showdown-2", "sim": "v3", "scenario": "scarcity-2", "provider": "kie", "models": ["grok-4-7", "gemini-4-hydrogen", "gpt-6-1-terra"], "days": 15, "turns": 6, "seed": 7}
+{"name": "showdown-1b", "sim": "v3", "scenario": "scarcity-2", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7}
