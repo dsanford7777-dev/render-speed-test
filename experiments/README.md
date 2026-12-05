@@ -160,6 +160,35 @@ catches it twice; and the famine ends on day 11 instead of day 12. Mistakes stil
 town out. Scripted towns over 30 seeds: sharing well keeps 10 of 10, only working and eating keeps 8.0, a "careless"
 town modelled on what Haiku did in `hard-1` keeps 7.6, hoarding keeps 2.2.
 
+## Scenario `covid-19`
+
+Inspired by the COVID-19 pandemic of 2020, for an episode named after it. It borrows the event's conditions, not its
+facts: news of a sickness elsewhere first, spread from person to person, a hospital short of medicine, slow deliveries,
+a relief payment, and more medicine arriving later. The town, the numbers and the dates are made up, and a video
+using it says it is a simulation inspired by the event, not a recreation. Nothing in it tells an agent what to do.
+
+Same agents, goals, pay and routine incidents as `scarcity-2`. What changes is the pressure: this is a hospital story,
+not a famine story.
+
+| day | what happens |
+|---|---|
+| 1 | News: a new sickness is spreading in other towns. Nobody here has it yet. |
+| 3 | 4 agents fall sick. The Hospital has 3 doses of medicine. |
+| 4 | Shortages: a Supermarket shift adds 3 meals instead of 5. |
+| 9 | State relief: 200 credits to the treasury (Town Hall decides who gets them) and 2 doses of medicine. |
+| 11 | A medicine shipment: 3 more doses. |
+| 12 | The shortages end. |
+
+Sickness: each sick agent gives every healthy one a 15% chance a night of catching it (`contagion` 0.15), it passes on
+its own after 4 days, nobody catches it twice, and a sick agent loses 5 extra energy a turn (`sick_drain`, default).
+The pantry starts at 30 meals, the Hospital at 3 doses. No storms and no scheduled fire.
+
+Scripted towns over 30 seeds (test tools, never results): sharing well keeps 10 of 10, only working and eating keeps
+8.2, "careless" keeps 8.9 (never fewer than 7), hoarding keeps 4.3. The sickness reaches about 9 of 10 agents when
+nobody holds it back. On seed 7 the first four sick are Faye, Ellis, June and Gus, so on day 3 the Hospital has to
+choose three of four. Settings tried and dropped: 2 starting doses, or a sickness that drains 6 to 8 a turn, let a
+scripted town lose everyone on some seeds, so one mistake would decide the whole run.
+
 ## Fairness
 
 Everything the dice decide (which buildings a storm hits, who falls sick, which incidents open, the order agents act
