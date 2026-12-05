@@ -41,6 +41,7 @@ import { DuboisLong, DuboisThumb, DUBOISLONG_FRAMES } from "./videos/duboislong/
 import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
+import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -110,6 +111,7 @@ const DuboisThumbPadded = padded(DuboisThumb);
 const BomberPadded = padded(Bomber);
 const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
+const ShowdownPadded = padded(Showdown);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -224,6 +226,8 @@ export const Root: React.FC = () => (<>
   <Composition id="DossPadded" component={DossPadded} durationInFrames={DOSS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="WindRiver" component={WindRiver} durationInFrames={WINDRIVER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="WindRiverPadded" component={WindRiverPadded} durationInFrames={WINDRIVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />

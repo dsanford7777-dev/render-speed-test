@@ -30,6 +30,8 @@ type Props = {
   outfit?: Outfit;    // who slaps the button (default: the red-cap mascot)
   seed?: number;      // face seed for that character
   mascot?: boolean;   // false = card only, no character
+  name?: string;      // channel name on the card (default: Paradox Town)
+  badge?: string;     // letters drawn in a dark circle in place of the Paradox Town avatar (a channel with no avatar file in the repo)
 };
 
 /** frames from the end of the video to the slap with the default len/tail (8 + 96 - 34). The render workflow mixes
@@ -110,7 +112,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layout(width, height, top), k = L.k;
@@ -137,10 +139,11 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
         <div style={{ width: 760, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, background: "#fffaf0", border: `10px solid ${INK}`, borderRadius: 44, padding: "28px 34px 32px", boxShadow: `0 14px 0 rgba(18,12,22,0.55)`, fontFamily }}>
           <div style={{ display: "flex", alignItems: "center", gap: 24, alignSelf: "stretch" }}>
             <div style={{ width: 120, height: 120, flex: "0 0 120px", borderRadius: 60, border: `8px solid ${INK}`, overflow: "hidden", boxSizing: "border-box" }}>
-              <Img src={staticFile("brand/avatar.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              {badge ? <div style={{ width: "100%", height: "100%", background: INK, color: "#fffaf0", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 50, letterSpacing: 1 }}>{badge}</div>
+                : <Img src={staticFile("brand/avatar.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ fontWeight: 900, fontSize: 64, color: INK, lineHeight: 1 }}>Paradox Town</div>
+              <div style={{ fontWeight: 900, fontSize: Math.min(64, Math.round(860 / name.length)), color: INK, lineHeight: 1, whiteSpace: "nowrap" }}>{name}</div>
               <div style={{ fontWeight: 700, fontSize: 34, color: "#6b5d63", lineHeight: 1.1, whiteSpace: "nowrap" }}>{line}</div>
             </div>
           </div>
