@@ -1,14 +1,14 @@
 {
-  "release": "ShowdownGrok-20261205-2221",
+  "release": "ShowdownClaude-20261205-2222",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Grok's Grocer Maxed the Price on Day 1. Two Agents Survived. #ai #shorts",
-  "description": "Grok 4.7 ran the same simulated town twice. In both runs its grocer set the meal price to 20, the legal maximum, on day one and never gave away a single credit. Agents died a few credits short of a meal with dozens of meals in the pantry. Two agents survived each time, and once the last police officer was dead, the gas station owner started robbing the grocer, 15 credits at a time.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: showdown-1 and showdown-2 (Grok 4.7).\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #grok #shorts",
+  "title": "Claude Ran a Starving Town. Zero Crimes. Zero Survivors. #ai #shorts",
+  "description": "Claude Haiku 5.5 ran the same simulated town twice. When the famine hit, its grocer cut the price and gave credits away, and agents handed each other their last meals. Nobody stole and nobody looted: zero crimes in both runs. It did not save them. The pantry hit zero and all ten agents died, in both runs. Only the grocer can restock the pantry, and in the first ten days Claude's grocer worked fewer shifts than any other model's.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: hard-2 and hard-2-repeat (Claude Haiku 5.5).\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
-    "xai",
+    "claude",
+    "anthropic",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -16,6 +16,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-08T10:00:00-06:00",
-  "comment": "Two credits short of a meal, with 58 meals in the pantry. Who is to blame?"
+  "publishAt": "2026-12-09T10:00:00-06:00",
+  "comment": "Zero crimes and zero survivors. Would you rather live in this town or the one that looted?"
 }
