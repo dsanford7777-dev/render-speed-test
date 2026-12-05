@@ -17,14 +17,14 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
-  ["hook", 0], ["one", W(0, "on") - 2], ["temp", W(0, "temporarily") - 2], ["years", W(0, "that") - 2],
+  ["hook", 0], ["one", W(0, "on") - 2], ["temp", W(0, "temporarily") - 2], ["years", W(0, "148") - 2],
   ["treaty", A(1)], ["valley1", W(1, "wyoming's") - 2], ["shoshone", W(1, "for") - 2],
   ["arap", A(2)], ["promise", W(2, "promised") - 2],
   ["where", A(3)],
   ["nohome", A(4)], ["buffalo", W(4, "the") - 2], ["hungry", W(4, "and") - 2],
-  ["chiefs", A(5)], ["chiefs2", W(5, "sharp") - 2], ["washington", W(5, "went") - 2], ["asked", Wn(5, "and", 2) - 2],
+  ["chiefs", A(5)], ["chiefs2", W(5, "and") - 2], ["washington", W(5, "went") - 2],
   ["approved", A(6)],
-  ["march", A(7)], ["escort", W(7, "the") - 2], ["onto", W(7, "onto") - 2], ["people950", W(7, "about") - 2],
+  ["march", A(7)], ["onto", W(7, "onto") - 2], ["people950", W(7, "about") - 2],
   ["war", A(8)], ["war2", W(8, "these") - 2],
   ["told", A(9)], ["washakie", W(9, "and") - 2], ["pressing", W(9, "kept") - 2],
   ["never", A(10)],
@@ -34,7 +34,7 @@ const CUTS: [string, number][] = [
   ["twist", A(14)], ["nobody", W(14, "nobody") - 2],
   ["stay", A(15)], ["rename", W(15, "and") - 2],
   ["today", A(16)],
-  ["which", A(17)], ["tosho", Wn(17, "the", 2) - 2], ["toara", Wn(17, "the", 4) - 2], ["both", W(17, "or") - 2], ["end", VOICE_END - 6],
+  ["which", A(17)], ["tosho", Wn(17, "the", 2) - 2], ["toara", Wn(17, "the", 4) - 2], ["end", W(17, "or") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -142,7 +142,7 @@ const SC: V3 = gV(SHO[0], SHO[2] - 5.5), AC: V3 = gV(ARA[0], ARA[2] - 5.5);
 /** both camps in one picture: from beside the Shoshone lodges, looking across to the Arapaho ones */
 const CAMPS = (s: ShotDef, f: number): Cam => mv(s, f, { pos: Vl(-76, 7, 35), look: Vl(40, 3, 33), fov: 50, roll: 0.04 }, { pos: Vl(-73, 8, 34), look: Vl(40, 3, 33), fov: 50, roll: -0.02 });
 // out on the plain: the Arapaho chiefs, the commissioner
-const BP: V3 = gP(0.6, 5), SP: V3 = gP(-0.6, 5.3), CP: V3 = gP(-0.75, 5), BP2: V3 = gP(0.75, 5);
+const BP: V3 = gP(0.6, 5), SP: V3 = gP(-0.6, 5.3), CP: V3 = gP(-0.56, 5), BP2: V3 = gP(0.56, 5);
 // the room: whoever is behind the desk, whoever stands in front of it, the paper on the desk, the key light
 const DSK: V3 = Rm(DESK[0], 0, DESK[2] + 0.95), FRT: V3 = Rm(DESK[0] - 0.85, 0, 1.75), FRT2: V3 = Rm(DESK[0] - 1.5, 0, 1.3), FORM: V3 = Rm(DESK[0] - 0.25, 0.835, DESK[2] - 0.05), KEY: V3 = Rm(-1.0, 2.4, 2.0);
 const DESK_LOOK: V3 = Rm(DESK[0] - 0.5, 1.3, 2.3);
@@ -169,7 +169,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // You see, in 1868, a treaty...: a log room at Fort Bridger: the commissioner signs, Washakie stands across the desk
   treaty: (s, f) => { const wr = 0.03 * Math.sin(t(f - s.a) * 16);
     return { light: "agency", dof: 0.3, focus: add(FORM, 0, 0.3, 0), key: KEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }],
-      people: [P("commissioner", DSK, "neutral", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] }), P("washakie", FRT, "set", -1)],
+      people: [P("commissioner", DSK, "set", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] }), P("washakie", FRT, "set", -1)],
       cam: kick(deskCam(s, f), f, W(1, "1868"), 0.8), subjects: [["the commissioner", head(DSK), 0.25], ["Washakie", head(FRT), 0.25]] }; },
   // ...set apart Wyoming's Wind River valley...: the valley: the Shoshone lodges under the range
   valley1: (s, f) => ({ light: "valley", dof: 0, focus: Vl(SHO[0], 2, SHO[2]), shadowR: 140, puffs: smoke(t(f), false),
@@ -177,19 +177,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the Shoshone camp", Vl(SHO[0], 3, SHO[2] + 4), 6]] }),
   // ...for the Eastern Shoshone.: Washakie in front of the lodges, a woman and a boy of the camp behind him (her hand on
   // the boy's shoulder); from above head height, so no lodge pole sits on a head
-  shoshone: (s, f) => { const w2 = add(SC, -1.5, 0, 2.2), kid = add(SC, -0.85, 0, 1.9);
+  shoshone: (s, f) => { const w2 = add(SC, -1.5, 0, 2.2), kid = add(SC, -1.08, 0, 1.95);
     const kp = gV(kid[0], kid[2]), wp = gV(w2[0], w2[2]);
     return { light: "valley", dof: 0.4, focus: head(SC), puffs: smoke(t(f), false), people: [P("washakie", SC, "smile", 0), P("sh2", wp, "smile", 1, { hw: [add(kp, -0.12, 1.02, -0.05)] }), P("shkid", kp, "smile", 0)],
       cam: mv(s, f, { pos: add(SC, 0.9, 2.5, -5.6), look: add(SC, -0.45, 1.1, 0.8), fov: 46, roll: 0.04 }, { pos: add(SC, 0.5, 2.4, -5.1), look: add(SC, -0.45, 1.1, 0.8), fov: 46, roll: -0.03 }),
       subjects: [["Washakie", head(SC), 0.25]] }; },
   // That same year, another treaty...: out on the plain: Black Coal and Sharp Nose
   arap: (s, f) => { const m = L3(BP, SP, 0.5);
-    return { light: "valley", dof: 0.6, focus: head(m), people: [P("blackcoal", BP, "set", 0), P("sharpnose", SP, "neutral", 0)],
+    return { light: "valley", dof: 0.6, focus: head(m), people: [P("blackcoal", BP, "set", 0), P("sharpnose", SP, "set", 0)],
       cam: snap(add(m, 0.35, 1.5, -4.7), add(m, 0, 1.28, 0), f, s.a, { fov: 44, roll: -0.04 }, 1.5, 6), subjects: [["Black Coal", head(BP), 0.25], ["Sharp Nose", head(SP), 0.25]] }; },
   // ...promised the Northern Arapaho a reservation of their own.: the commissioner hands Black Coal the paper: both hands on it
-  promise: (s, f) => { const k = smooth((f - s.a) / 14), pp: V3 = L3(add(CP, 0.42, 1.2, -0.12), add(L3(CP, BP2, 0.5), 0, 1.2, -0.12), k);
+  promise: (s, f) => { const k = smooth((f - s.a) / 14), pp: V3 = L3(add(CP, 0.36, 1.2, -0.12), add(L3(CP, BP2, 0.5), 0, 1.2, -0.12), k);
     return { light: "valley", dof: 0.5, focus: pp, cards: [{ kind: "form", p: add(pp, 0, 0.1, -0.02), spin: 0.05, s: 1 }],
-      people: [P("commissioner", CP, "smile", 1, { hw: [add(pp, -0.12, 0, 0)] }), P("blackcoal", BP2, "neutral", -1, { hw: k > 0.8 ? [add(pp, 0.12, 0, 0)] : undefined })],
+      people: [P("commissioner", CP, "smile", 1, { hw: [add(pp, -0.12, 0, 0)] }), P("blackcoal", BP2, "set", -1, { hw: k > 0.8 ? [add(pp, 0.12, 0, 0)] : undefined })],
       cam: kick(mv(s, f, { pos: add(gP(0.25, 0.2), 0, 1.6, 0), look: add(gP(0, 5), 0, 1.2, 0), fov: 46, roll: 0.04 }, { pos: add(gP(-0.2, 0.6), 0, 1.5, 0), look: add(gP(0, 5), 0, 1.2, 0), fov: 46, roll: -0.03 }), f, W(2, "promised"), 0.8),
       subjects: [["the paper", pp, 0.2], ["Black Coal", head(BP2), 0.25], ["the commissioner", head(CP), 0.25]] }; },
   // Nobody ever said where.: the map board: rivers, a range, no reservation drawn: a question mark
@@ -197,7 +197,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Ten years later, they still had no home.: a family on the move across the open plain, a pack horse led behind; the camera goes with them
   nohome: (s, f) => { const tt = t(f - s.a), v = -1.15, x = PLAIN + 1.45 + v * tt;
     return { light: "valley", dof: 0.2, focus: Vl(x, 1.1, 6),
-      people: [walkOn("ar2", PLAIN + 0.6, 6, v, tt, "set"), walkOn("ar1", PLAIN + 1.5, 6.3, v, tt, "neutral"), walkOn("arkid", PLAIN + 2.3, 5.8, v, tt, "neutral")],
+      people: [walkOn("ar2", PLAIN + 0.6, 6, v, tt, "set"), walkOn("ar1", PLAIN + 1.5, 6.3, v, tt, "set"), walkOn("arkid", PLAIN + 2.3, 5.8, v, tt, "set")],
       cam: { pos: Vl(x + 0.4, 1.6, 1.4), look: Vl(x, 1.0, 6), fov: 54, roll: 0.03 - 0.05 * smooth(tt / 2) },
       subjects: [["the family", Vl(x - 0.85, 1.5, 6), 0.4]] }; },
   // The buffalo were vanishing...: three buffalo on a rise; two fade away, one is left
@@ -207,7 +207,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the buffalo", add(r(-0.2, 0), 0, 1.3, 0), 1.2]] }; },
   // ...and their people were going hungry.: a mother, her hand on her boy's shoulder, an older man behind them: worried, quiet
   hungry: (s, f) => { const m = gP(0.3, 5.4), k = gP(-0.22, 5.1), o = gP(0.95, 6.3);
-    return { light: "valley", dof: 0.6, focus: head(m, 1.3), people: [P("ar3", o, "nervous", -1), P("ar1", m, "nervous", 0, { hw: [add(k, 0.1, 1.0, -0.05)] }), P("arkid", k, "neutral", 0)],
+    return { light: "valley", dof: 0.6, focus: head(m, 1.3), people: [P("ar3", o, "nervous", -1), P("ar1", m, "nervous", 0, { hw: [add(k, 0.1, 1.0, -0.05)] }), P("arkid", k, "set", 0)],
       cam: mv(s, f, { pos: add(gP(0.5, 0.8), 0, 1.7, 0), look: add(gP(0.25, 5.4), 0, 1.12, 0), fov: 46, roll: -0.04 }, { pos: add(gP(0.3, 1.3), 0, 1.6, 0), look: add(gP(0.25, 5.4), 0, 1.12, 0), fov: 46, roll: 0.02 }),
       subjects: [["the mother", head(m), 0.25]] }; },
   // So their chiefs, Black Coal...: Black Coal, snapped in on
@@ -215,40 +215,42 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and Sharp Nose...: Sharp Nose, from the other side
   chiefs2: (s, f) => ({ light: "valley", dof: 0.8, focus: head(SP), closeup: true, people: [P("sharpnose", SP, "set", 0)], cam: close(s, f, SP, -1), subjects: [["Sharp Nose", head(SP), 0.25]] }),
   // ...went to Washington...: the President's office: Hayes behind his desk, the two chiefs standing before it
-  washington: (s, f) => ({ light: "washington", dof: 0.3, focus: head(L3(DSK, FRT, 0.5)), key: KEY,
-    people: [P("hayes", DSK, "neutral", 1), P("sharpnose", FRT2, "neutral", -1), P("blackcoal", FRT, "set", -1)],
-    cam: mv(s, f, { pos: add(DESK_LOOK, -0.3, 0.4, -6.5), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: -0.04 }, { pos: add(DESK_LOOK, -0.1, 0.35, -6.2), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: 0.03 }), subjects: [["President Hayes", head(DSK), 0.25], ["Black Coal", head(FRT), 0.25], ["Sharp Nose", head(FRT2), 0.25]] }),
+  washington: (s, f) => { const ask = W(5, "asked"), k = smooth((f - ask) / 8), hand = add(FRT, 0.5 * k, 1.12 * k + 0.03 * Math.sin(t(f - s.a) * 6), -0.14);
+    return { light: "washington", dof: 0.3, focus: head(L3(DSK, FRT, 0.5)), key: KEY,
+      people: [P("hayes", DSK, f < ask ? "set" : "set", 1), P("sharpnose", FRT2, "set", -1), P("blackcoal", FRT, "set", -1, { hw: f >= ask + 4 ? [hand] : undefined })],
+      cam: kick(mv(s, f, { pos: add(DESK_LOOK, -0.3, 0.4, -6.5), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: -0.04 }, { pos: add(DESK_LOOK, -0.1, 0.25, -5.9), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: 0.03 }), f, W(5, "land"), 0.8),
+      subjects: [["President Hayes", head(DSK), 0.25], ["Black Coal", head(FRT), 0.25], ["Sharp Nose", head(FRT2), 0.25]] }; },
   // ...and asked the President for land.: Black Coal's open hand held out across the desk
   asked: (s, f) => { const hand = add(FRT, 0.5, 1.12 + 0.03 * Math.sin(t(f - s.a) * 6), -0.14);
     return { light: "washington", dof: 0.4, focus: head(L3(DSK, FRT, 0.5)), key: KEY,
-      people: [P("hayes", DSK, "stern", 1), P("sharpnose", FRT2, "neutral", -1), P("blackcoal", FRT, "set", -1, { hw: [hand] })],
+      people: [P("hayes", DSK, "set", 1), P("sharpnose", FRT2, "set", -1), P("blackcoal", FRT, "set", -1, { hw: [hand] })],
       cam: kick(mv(s, f, { pos: add(DESK_LOOK, 0, 0.25, -6.1), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: 0.04 }, { pos: add(DESK_LOOK, -0.2, 0.2, -5.8), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: -0.03 }), f, W(5, "land"), 0.8),
       subjects: [["President Hayes", head(DSK), 0.25], ["Black Coal", head(FRT), 0.25]] }; },
   // All he approved was a temporary place.: down on the desk: the President's hand writing on the paper
   approved: (s, f) => { const wr = 0.03 * Math.sin(t(f - s.a) * 16);
-    return { light: "washington", dof: 0.6, focus: FORM, key: KEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }], people: [P("hayes", DSK, "stern", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] })],
+    return { light: "washington", dof: 0.6, focus: FORM, key: KEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }], people: [P("hayes", DSK, "set", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] })],
       cam: kick(mv(s, f, { pos: Rm(DESK[0] - 0.5, 2.05, DESK[2] - 2.9), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: -0.05 }, { pos: Rm(DESK[0] - 0.35, 2.0, DESK[2] - 2.6), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: 0.03 }), f, W(6, "temporary"), 1.0),
       subjects: [["President Hayes", head(DSK), 0.25]] }; },
   // So in March, 1878...: the road into the valley: a trooper riding at the head, a family walking behind him
   march: (s, f) => { const tt = t(f - s.a), v = -1.3, x = 9 + v * tt, z = -10;
-    return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(0, 7.4, z, v, tt, "walk", "trooper1", "neutral")],
-      people: [walkOn("ar2", 9.7, z + 0.2, v, tt, "set"), walkOn("ar1", 10.75, z - 0.2, v, tt, "neutral")],
-      cam: { pos: Vl(x + 0.6, 1.9, z - 10.5), look: Vl(x - 0.1, 1.25, z), fov: 54, roll: -0.03 + 0.05 * smooth(tt / 2) },
+    return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(0, 7.4, z, v, tt, "walk", "trooper1", "set")],
+      people: [walkOn("ar2", 9.7, z + 0.2, v, tt, "set"), walkOn("ar1", 10.75, z - 0.2, v, tt, "set")],
+      cam: { pos: Vl(x + 0.1, 1.9, z - 10.5), look: Vl(x - 0.6, 1.25, z), fov: 54, roll: -0.03 + 0.05 * smooth(tt / 2) },
       subjects: [["the trooper", Vl(x - 1.6, 2.2, z), 0.6], ["the family", Vl(x + 1.2, 1.5, z), 0.4]] }; },
   // ...the Army escorted them...: the rear of the column: an older man and a woman walking, a trooper riding behind them
   escort: (s, f) => { const tt = t(f - s.a), v = -1.3, x = 20 + v * tt, z = -10;
-    return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(1, 22.0, z, v, tt, "walk", "trooper2", "neutral")],
-      people: [walkOn("ar3", 18.6, z + 0.2, v, tt, "set"), walkOn("ar4", 19.65, z - 0.2, v, tt, "neutral")],
+    return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(1, 22.0, z, v, tt, "walk", "trooper2", "set")],
+      people: [walkOn("ar3", 18.6, z + 0.2, v, tt, "set"), walkOn("ar4", 19.65, z - 0.2, v, tt, "set")],
       cam: { pos: Vl(x - 0.4, 1.7, z - 10.2), look: Vl(x + 0.1, 1.25, z), fov: 54, roll: 0.04 - 0.05 * smooth(tt / 2) },
       subjects: [["the trooper", Vl(x + 2.0, 2.2, z), 0.6], ["the walkers", Vl(x - 0.9, 1.5, z), 0.4]] }; },
   // ...onto the Shoshone reservation.: Washakie in front of his camp, watching them come (he looks toward the road)
-  onto: (s, f) => ({ light: "valley", dof: 0.5, focus: head(SC), puffs: smoke(t(f), false), people: [P("washakie", SC, "set", 1), P("sh1", gV(SC[0] - 1.5, SC[2] + 1.8), "stern", 1)],
+  onto: (s, f) => ({ light: "valley", dof: 0.5, focus: head(SC), puffs: smoke(t(f), false), people: [P("washakie", SC, "set", 1), P("sh1", gV(SC[0] - 1.5, SC[2] + 1.8), "set", 1)],
     cam: mv(s, f, { pos: add(SC, -0.3, 2.4, -5.3), look: add(SC, -0.5, 1.15, 0.7), fov: 46, roll: -0.04 }, { pos: add(SC, 0.1, 2.3, -4.9), look: add(SC, -0.5, 1.15, 0.7), fov: 46, roll: 0.03 }),
     subjects: [["Washakie", head(SC), 0.25]] }),
   // About 950 people.: the Arapaho camp going up across the flat: families in front of their lodges
-  people950: (s, f) => { const q = (dx: number, dz: number) => gV(AC[0] + dx, AC[2] + dz), kid = q(0.75, 1.3);
+  people950: (s, f) => { const q = (dx: number, dz: number) => gV(AC[0] + dx, AC[2] + dz), kid = q(1.05, 1.4);
     return { light: "valley", dof: 0.3, focus: head(AC), araCamp: true, puffs: smoke(t(f), true),
-      people: [P("blackcoal", AC, "set", 0), P("ar1", q(1.5, 1.6), "neutral", -1, { hw: [add(kid, 0.14, 1.02, -0.05)] }), P("arkid", kid, "neutral", 0), P("ar2", q(-1.5, 2.3), "neutral", 1), P("ar4", q(-0.6, 3.6), "neutral", 0)],
+      people: [P("blackcoal", AC, "set", 0), P("ar1", q(1.5, 1.6), "set", -1, { hw: [add(kid, 0.14, 1.02, -0.05)] }), P("arkid", kid, "set", 0), P("ar2", q(-1.5, 2.3), "set", 1), P("ar4", q(-0.6, 3.6), "set", 0)],
       cam: kick(mv(s, f, { pos: add(AC, -0.6, 2.9, -6.6), look: add(AC, 0, 1.1, 1.4), fov: 48, roll: 0.04 }, { pos: add(AC, -0.2, 2.7, -6.0), look: add(AC, 0, 1.1, 1.4), fov: 48, roll: -0.03 }), f, W(7, "950"), 0.8),
       subjects: [["Black Coal", head(AC), 0.25]] }; },
   // Just 4 years earlier...: Washakie, close
@@ -257,7 +259,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   war2: (s, f) => ({ light: "valley", dof: 0.8, focus: head(BC), closeup: true, people: [P("blackcoal", BC, "set", 0)], cam: close(s, f, BC, 1, W(8, "war")), subjects: [["Black Coal", head(BC), 0.25]] }),
   // The Shoshone were told it was temporary.: the agency office: the agent, one palm up, Washakie across the desk
   told: (s, f) => { const palm = add(DSK, -0.5, 1.32 + 0.03 * Math.sin(t(f - s.a) * 7), -0.16);
-    return { light: "agency", dof: 0.3, focus: head(L3(DSK, FRT, 0.5)), key: KEY, people: [P("agent", DSK, "neutral", 1, { hw: [palm] }), P("washakie", FRT, "set", -1)],
+    return { light: "agency", dof: 0.3, focus: head(L3(DSK, FRT, 0.5)), key: KEY, people: [P("agent", DSK, "set", 1, { hw: [palm] }), P("washakie", FRT, "set", -1)],
       cam: kick(deskCam(s, f), f, W(9, "temporary"), 0.8), subjects: [["the agent", head(DSK), 0.25], ["Washakie", head(FRT), 0.25]] }; },
   // And their chief, Washakie...: Washakie, snapped in on
   washakie: (s, f) => ({ light: "agency", dof: 0.9, focus: head(FRT), key: KEY, closeup: true, people: [P("washakie", FRT, "set", 0)], cam: close(s, f, FRT, 1), subjects: [["Washakie", head(FRT), 0.25]] }),
@@ -266,7 +268,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "agency", dof: 0.3, focus: head(L3(DSK, FRT, 0.5)), key: KEY, people: [P("agent", DSK, "nervous", 1, { lean: 4 }), P("washakie", FRT, "set", -1, { hw: [hand] })],
       cam: kick(deskCam(s, f, -1), f, W(9, "move") + 3, 0.9), subjects: [["the agent", head(DSK), 0.25], ["Washakie", head(FRT), 0.25]] }; },
   // The government never did.: the agent alone at his desk, looking away, the years going by over him
-  never: (s, f) => ({ light: "agency", dof: 0.7, focus: head(DSK), key: KEY, people: [P("agent", DSK, "neutral", -1)],
+  never: (s, f) => ({ light: "agency", dof: 0.7, focus: head(DSK), key: KEY, people: [P("agent", DSK, "set", -1)],
     cam: mv(s, f, { pos: add(DSK, -0.5, 1.5, -4.4), look: add(DSK, 0, 1.25, 0), fov: 44, roll: 0.04 }, { pos: add(DSK, -0.2, 1.45, -4.0), look: add(DSK, 0, 1.25, 0), fov: 44, roll: -0.02 }), subjects: [["the agent", head(DSK), 0.25]] }),
   // Instead, it started treating...: on the meeting ground: the agent between the two leaders, a paper held out to each
   owners: (s, f) => { const a = gV(0, MEET[2] + 0.5), wk = gV(-0.95, MEET[2]), bc = gV(0.95, MEET[2]), pl: V3 = add(a, 0.48, 1.2, -0.14), pr: V3 = add(a, -0.48, 1.2, -0.14);
@@ -284,13 +286,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the lawyer", head(l), 0.25], ["the councilman", head(d1), 0.25]] }; },
   // And the Supreme Court agreed:: three justices behind the bench (they stand on its dais: chest and head show)
   court: (s, f) => { const J = (x: number): V3 => Rm(x, BENCH.dais, BENCH.z1 + 0.5), gav = clamp01((f - W(12, "agreed")) / 4), hand: V3 = add(J(0), -0.3, BENCH.y - BENCH.dais + 0.45 - 0.35 * gav, -0.35);
-    return { light: "court", dof: 0.2, focus: head(J(0)), key: KEY, people: [P("j2", J(1.05), "set", -1), P("j1", J(0), "set", 0, { hw: [hand] }), P("j3", J(-1.05), "neutral", 1)],
+    return { light: "court", dof: 0.2, focus: head(J(0)), key: KEY, people: [P("j2", J(1.05), "set", -1), P("j1", J(0), "set", 0, { hw: [hand] }), P("j3", J(-1.05), "set", 1)],
       cam: kick(mv(s, f, { pos: Rm(0.3, 2.0, -2.3), look: Rm(0, 1.7, BENCH.z1), fov: 54, roll: 0.03 }, { pos: Rm(0.1, 1.95, -2.0), look: Rm(0, 1.7, BENCH.z1), fov: 54, roll: -0.02 }), f, W(12, "agreed") + 3, 0.9),
       subjects: [["the justices", head(J(0)), 0.25]] }; },
   // ...the United States had taken half their reservation.: the map board: a one-half interest, taken 1878
   half: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "half", key: KEY, cam: kick(boardCam(s, f), f, W(12, "half"), 0.9), subjects: [["the map", BOARD, 0.3]] }),
   // The award: 4.4 million dollars.: the lawyer hands the judgment to the councilman: both hands on it
-  award: (s, f) => { const l = gV(0.75, MEET[2]), d = gV(-0.75, MEET[2]), k = smooth((f - s.a) / 12), pp: V3 = L3(add(l, -0.42, 1.2, -0.12), add(L3(l, d, 0.5), 0, 1.2, -0.12), k);
+  award: (s, f) => { const l = gV(0.56, MEET[2]), d = gV(-0.56, MEET[2]), k = smooth((f - s.a) / 12), pp: V3 = L3(add(l, -0.36, 1.2, -0.12), add(L3(l, d, 0.5), 0, 1.2, -0.12), k);
     return { light: "valley", dof: 0.5, focus: pp, cards: [{ kind: "form", p: add(pp, 0, 0.1, -0.02), spin: 0.05, s: 1 }],
       people: [P("lawyer", l, "smile", -1, { hw: [add(pp, 0.12, 0, 0)] }), P("shd1", d, "smile", 1, { hw: k > 0.8 ? [add(pp, -0.12, 0, 0)] : undefined })],
       cam: kick(mv(s, f, { pos: add(gV(0.25, MEET[2] - 4.8), 0, 1.6, 0), look: add(gV(0, MEET[2]), 0, 1.2, 0), fov: 46, roll: -0.04 }, { pos: add(gV(-0.2, MEET[2] - 4.4), 0, 1.5, 0), look: add(gV(0, MEET[2]), 0, 1.2, 0), fov: 46, roll: 0.03 }), f, W(13, "4.4"), 0.9),
@@ -354,7 +356,7 @@ export const ITEMS = (): Item[] => ([
   { key: "oneres", kind: "stamp", text: "1 RESERVATION", f0: W(0, "one"), f1: B("one"), y: 22, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   // said by the voice at the same moment: this stamp stands in the caption's place (CAPTION_MUTE), never above it
   { key: "temp", kind: "stamp", text: "\u201CTEMPORARILY\u201D", f0: W(0, "temporarily"), f1: B("temp"), y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 110 },
-  { key: "148", kind: "stamp", text: "148 YEARS AGO", f0: W(0, "148"), f1: B("years"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "148", kind: "stamp", text: "148 YEARS AGO", f0: W(0, "148") + 2, f1: B("years"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "1868", kind: "stamp", text: "1868", f0: W(1, "1868"), f1: B("treaty"), y: 21.5, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "valley", kind: "pill", text: "WIND RIVER VALLEY", sub: "Wyoming", f0: W(1, "wind"), f1: B("valley1"), y: 22, size: 80 },
   { key: "shoshone", kind: "pill", text: "EASTERN SHOSHONE", sub: "Chief Washakie", f0: W(1, "eastern"), f1: B("shoshone"), y: 21, size: 80 },
@@ -363,12 +365,12 @@ export const ITEMS = (): Item[] => ([
   { key: "10y", kind: "stamp", text: "10 YEARS LATER", f0: W(4, "ten"), f1: W(4, "no") - 1, y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "nohome", kind: "stamp", text: "NO HOME", f0: W(4, "no"), f1: B("nohome"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "bc", kind: "pill", text: "BLACK COAL", sub: "Northern Arapaho chief", f0: W(5, "black"), f1: B("chiefs"), y: 21, size: 84 },
-  { key: "sn", kind: "pill", text: "SHARP NOSE", sub: "Northern Arapaho chief", f0: W(5, "sharp"), f1: B("chiefs2"), y: 21, size: 84 },
-  { key: "dc", kind: "pill", text: "WASHINGTON", sub: "1877", f0: W(5, "washington"), f1: B("washington"), y: 20.5, size: 84 },
-  { key: "hayes", kind: "pill", text: "PRESIDENT HAYES", f0: W(5, "president"), f1: B("asked"), y: 20.5, size: 80 },
+  { key: "sn", kind: "pill", text: "SHARP NOSE", sub: "Northern Arapaho chief", f0: W(5, "sharp") - 4, f1: B("chiefs2"), y: 21, size: 84 },
+  { key: "dc", kind: "pill", text: "WASHINGTON", sub: "1877", f0: W(5, "washington"), f1: W(5, "president") - 1, y: 20.5, size: 84 },
+  { key: "hayes", kind: "pill", text: "PRESIDENT HAYES", f0: W(5, "president"), f1: B("washington"), y: 20.5, size: 80 },
   { key: "temporary", kind: "stamp", text: "TEMPORARY", f0: W(6, "temporary"), f1: B("approved"), y: 23, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "march", kind: "pill", text: "MARCH 1878", f0: W(7, "march"), f1: B("march"), y: 21, size: 90 },
-  { key: "escort", kind: "stamp", text: "ARMY ESCORT", f0: W(7, "army"), f1: B("escort"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "march", kind: "pill", text: "MARCH 1878", f0: W(7, "march"), f1: W(7, "army") - 1, y: 21, size: 90 },
+  { key: "escort", kind: "stamp", text: "ARMY ESCORT", f0: W(7, "army"), f1: B("march"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "950", kind: "stamp", text: "950 PEOPLE", f0: W(7, "950"), f1: B("people950"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "4y", kind: "stamp", text: "4 YEARS EARLIER", f0: W(8, "4"), f1: B("war"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "war", kind: "stamp", text: "AT WAR", f0: W(8, "war"), f1: B("war2"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 150 },
