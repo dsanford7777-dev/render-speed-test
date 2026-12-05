@@ -227,10 +227,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: add(DESK_LOOK, 0, 0.25, -6.1), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: 0.04 }, { pos: add(DESK_LOOK, -0.2, 0.2, -5.8), look: add(DESK_LOOK, -0.3, -0.3, 0), fov: 48, roll: -0.03 }), f, W(5, "land"), 0.8),
       subjects: [["President Hayes", head(DSK), 0.25], ["Black Coal", head(FRT), 0.25]] }; },
   // All he approved was a temporary place.: down on the desk: the President's hand writing on the paper
-  approved: (s, f) => { const wr = 0.03 * Math.sin(t(f - s.a) * 16);
-    return { light: "washington", dof: 0.6, focus: FORM, key: KEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }], people: [P("hayes", DSK, "set", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] })],
+  approved: (s, f) => { const hy: V3 = Rm(DESK[0], 0, DESK[2] + 0.78), up = smooth((f - s.a) / 10), hand: V3 = add(hy, -0.42, 1.0 + 0.32 * up, -0.2);
+    // he lifts the signed paper in his hand (a hand cannot be drawn reaching forward onto a desk in front of him)
+    return { light: "washington", dof: 0.6, focus: head(hy), key: KEY, cards: [{ kind: "form", p: add(hand, 0, 0.14, -0.03), spin: 0.06, s: 1 }], people: [P("hayes", hy, "set", 1, { hw: [hand] })],
       cam: kick(mv(s, f, { pos: Rm(DESK[0] - 0.45, 1.7, DESK[2] - 3.3), look: add(FORM, 0.2, 0.05, 0.6), fov: 46, roll: -0.05 }, { pos: Rm(DESK[0] - 0.3, 1.65, DESK[2] - 3.0), look: add(FORM, 0.2, 0.05, 0.6), fov: 46, roll: 0.03 }), f, W(6, "temporary"), 1.0),
-      subjects: [["President Hayes", head(DSK), 0.25]] }; },
+      subjects: [["President Hayes", head(hy), 0.25], ["the paper", add(hand, 0, 0.14, 0), 0.15]] }; },
   // So in March, 1878...: the road into the valley: a trooper riding at the head, a family walking behind him
   march: (s, f) => { const tt = t(f - s.a), v = -1.3, x = 9 + v * tt, z = -10;
     return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(0, 7.4, z, v, tt, "walk", "trooper1", "set")],
@@ -331,7 +332,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   both: (s, f) => ({ ...hookSt(0), cam: kick(orbit(s, f, add(MG, 0, 1.2, 0), [10, -4], [5.2, 4.8], [0.1, 0.2], 46, [0.04, -0.03]), f, W(17, "both"), 0.8) }),
   // loop: back to the opening frame. The subscribe card plays here: both leaders are held right of centre (their heads
   // above the Shorts buttons) and seen from low down, so the mascot's spot on the left is open sky
-  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, 0.6, -0.8, -3.4), look: add(c0.look, 0.7, 0.25, 0), fov: 44 }, back = f >= s.b - 10, k = back ? smooth((f - (s.b - 10)) / 7) : 0;
+  end: (s, f) => { const st = hookSt(0), c0 = st.cam, hold: Cam = { ...c0, pos: add(c0.pos, 0.5, -0.8, -2.0), look: add(c0.look, 0.56, 0.2, 0), fov: 44 }, back = f >= s.b - 10, k = back ? smooth((f - (s.b - 10)) / 7) : 0;
     // for the card they stand closer together, Black Coal half a step behind; they step back to the opening places as it loops
     const wk = L3(gV(-0.25, MEET[2]), WK, k), bc = L3(gV(0.25, MEET[2] + 0.5), BC, k);
     return { ...st, people: [P("blackcoal", bc, back ? "set" : "smile", -1), P("washakie", wk, back ? "set" : "smile", 1)], cam: !back ? move({ ...hold, pos: add(hold.pos, 0.3, 0.05, -0.4) }, hold, f, s.a, s.a + 20, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0) }; },
@@ -368,7 +369,7 @@ export const ITEMS = (): Item[] => ([
   { key: "sn", kind: "pill", text: "SHARP NOSE", sub: "Northern Arapaho chief", f0: W(5, "sharp") - 4, f1: B("chiefs2"), y: 21, size: 84 },
   { key: "dc", kind: "pill", text: "WASHINGTON", sub: "1877", f0: W(5, "washington"), f1: W(5, "president") - 1, y: 20.5, size: 84 },
   { key: "hayes", kind: "pill", text: "PRESIDENT HAYES", f0: W(5, "president"), f1: B("washington"), y: 20.5, size: 80 },
-  { key: "temporary", kind: "stamp", text: "TEMPORARY", f0: W(6, "temporary"), f1: W(6, "place") - 1, y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "temporary", kind: "stamp", text: "A TEMPORARY PLACE", f0: W(6, "was"), f1: B("approved"), y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 96 },
   { key: "march", kind: "pill", text: "MARCH 1878", f0: W(7, "march"), f1: W(7, "army") - 1, y: 21, size: 90 },
   { key: "escort", kind: "stamp", text: "ARMY ESCORT", f0: W(7, "army"), f1: B("march"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "950", kind: "stamp", text: "950 PEOPLE", f0: W(7, "950"), f1: B("people950"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
@@ -389,5 +390,5 @@ export const ITEMS = (): Item[] => ([
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) of the words' onsets.
  *  Rule (Daniel, Dec 4): the same words never appear twice on screen. A gold callout that only repeats the caption is not made at all. */
-export const CAPTION_MUTE: [number, number][] = [[W(0, "temporarily"), W(0, "temporarily") + 1], [W(6, "temporary"), W(6, "temporary") + 1], [W(13, "4.4"), W(13, "dollars") + 1], [W(14, "nobody"), W(14, "moved") + 1]];
+export const CAPTION_MUTE: [number, number][] = [[W(0, "temporarily"), W(0, "temporarily") + 1], [W(6, "was"), W(6, "place") + 1], [W(13, "4.4"), W(13, "dollars") + 1], [W(14, "nobody"), W(14, "moved") + 1]];
 void Wn; void expo; void head; void ARA; void BENCH; void gP;

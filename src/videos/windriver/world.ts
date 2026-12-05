@@ -68,7 +68,7 @@ const TROOPER = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#2c3a5e", p
 const SUIT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: jacket, boots: "#2a1e18", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#3a2a4a", ...extra });
 const OUT: Record<string, Who> = {
   // Washakie, chief of the Eastern Shoshone, in his seventies in 1878: white hair, a dark blue coat
-  washakie: who(MAN("#34507a", { hair: "#e2ded6", skin: "#b07c54", build: "stout" }), 801, "washakie"),
+  washakie: who(MAN("#34507a", { hair: "#8e8a86", skin: "#b07c54", build: "stout" }), 801, "washakie"),
   // Black Coal and Sharp Nose, chiefs of the Northern Arapaho (Sharp Nose in the Army scout's blue coat he was photographed in)
   blackcoal: who(MAN("#6a3a2e", { skin: "#a87048" }), 802, "blackcoal"),
   sharpnose: who(MAN("#2c3a5e", { buttons: "#d8b04a", skin: "#b8805a", pants: "#4a4a58" }), 803, "sharpnose"),

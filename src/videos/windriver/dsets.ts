@@ -103,6 +103,8 @@ export function buildValley(): ValleySet {
   // ---- pines on the bench under the range (far back: never near a lodge, the agency or a camera) ----
   { const fol: Fol = [], bark: Fol = [];
     for (let i = 0; i < 520; i++) { const x = -700 + rr(i + 1000) * 1800, z = 150 + rr(i + 1100) * 520, s = 0.8 + rr(i + 1200) * 0.8, h = 11 * s, [f, t] = pineGeo(h, 2.6 * s, i + 3), y = valleyY(x, z) - 0.2;
+      // no pine on the skyline straight behind where people stand (the meeting ground, the plain): a tree top behind a head reads as growing out of it
+      if (Math.abs(x) < 75 || Math.abs(x - PLAIN) < 75) continue;
       fol.push({ g: f, m: M4(x, y, z, i), tint: 0.8 + 0.26 * ((i * 3) % 5) / 5 }); bark.push({ g: t, m: M4(x, y, z, i) }); }
     facets(G, fol, "wrPine", "#36543a"); facets(G, bark, "wrBark", "#4a3c30"); }
   const skies = { day: skyPl(G, "day", "#5a8ec8", 200, 60, 1700, 1100, -300), dusk: skyPl(G, "dusk", "#4a5a8a", 200, 60, 1699, 1100, -300), today: skyPl(G, "today", "#4f86c6", 200, 60, 1698, 1100, -300) };

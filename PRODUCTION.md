@@ -17,6 +17,10 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Paradox Town is Shorts only (Dec 3). Titles get a vidIQ score again (allowed since Dec 2).
 
 **People**
+- (Wind River, Dec 4) `neutral` and `stern` both read as bored, half-shut eyes at phone size: use `set`, `smile` or `nervous`, and look at one full-size still of every face before rendering.
+- (Wind River) Two people handing something over stand about 1.1 m apart; further and both arms stretch. A hand on a child's shoulder needs the child within 0.5 m.
+- (Wind River) A front-view figure cannot reach forward onto a desk in front of him: the hand ends up hidden behind it. Have him hold the paper up in his hand instead.
+- (Wind River) White hair reads as a cap; a mid grey (`#8e8a86`) reads as hair.
 - Every pose says what the person is doing. `sit` is only for someone really sitting (`seated: true`); kneeling is `kneel` or `kneel2`, lying is `lie` (a profile figure on its back). The check fails a bare `sit`.
 - Hands are on what they hold, every prop, every shot. No arm longer than about 0.6 m: move the people closer.
 - The face fits the line and stays consistent across a cut. `set` for effort and resolve, `pray` for prayer; `stern` reads bored, `smile_closed` is a grin, `shock` and `pained` near a grave or over a moustache read wrong.
@@ -45,6 +49,11 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Shoot a group from above head height when the skyline is busy, so nothing on the horizon sits on a hat.
 
 **Camera and frame (Shorts)**
+- (Wind River) A horse in profile needs about 1.4 m of clear frame ahead of its saddle for the neck and head; check the nose against the frame edge.
+- (Wind River) Two groups far apart (camps 80 m apart) only fit one picture when shot along the line through both: the near one big, the far one small.
+- (Wind River) A camera 0.25 m off the ground is inside the grass; 0.6 m clears it.
+- (Wind River) No tree top on the skyline straight behind where people stand: leave a treeless gap in the far tree line behind every spot used for close shots.
+- (Wind River) Lodges, tents and other tall props must be fully in or fully out of every close shot: place camps well outside the close shots' view.
 - Usable picture: below 17 % (YouTube's top buttons), left of 84 % between 46 % and 84 % down (Like / Share), captions from 61 %. Heads and the thing the line is about live in what is left.
 - A 9:16 frame is about ±14° wide: stage in depth, track anything that moves, look at the subject.
 - Frame 0 is the subject big and readable and matches the frames after it; the first 3 s are three pictures; a new setup every ~1.5 s; no creeping push-ins.
@@ -52,6 +61,8 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - A shot reused in 16:9 shows more: recheck it, its props and its reveal order.
 
 **Labels and captions**
+- (Wind River) Muting one word inside a caption group leaves the rest reading wrong ("WAS A PLACE"): mute the whole group and let the stamp say the whole phrase.
+- (Wind River) When a shot is reframed to lift a head, recheck the top stamp in that shot against the head.
 - No label touches a head, a hat or the subject, in its settled position. Check at full size on the rendered MP4. The check fails a label on a head.
 - The same words are not shown twice in the same place: a gold callout that only repeats the caption is not made; a stamp that says the caption's words at the caption's height stands in its place (`CAPTION_MUTE`). Top-of-frame stamps for numbers and names stay.
 - Captions never hide the action (hands, a rope, a medal, a face), never sit on the subject in the first 2 s, and are never wider than about 790 px.
@@ -59,15 +70,20 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Boards and maps: text fits at the board's largest zoom, labels never cover what they label, dots sit on land, colours match the facts, nothing sits empty.
 
 **Story and voice**
+- (Wind River) A slow take cannot be saved by Align (it stops at 1.3x): 235 words came out at 200 wpm, 74 s. Aim for about 215 words, and plan fewer cuts per sentence (16 of 44 shots fell under 45 frames and had to be merged).
+- (Wind River) An undivided share is not a geographic half: on a map, stripe the whole area in both colours. Check where a treaty was actually signed before choosing the room.
 - Hook: the surprising noun inside 1.5 s, no year as the first words, first word at frame 0.
 - ~210-230 words in ~60 s; fact check before voice; say "claimed" and "legend" where the record is thin; no verdict forced on a disputed history.
 - After aligning: look for collapsed words and for shots under 45 frames.
 - Spacing: no two deadly disasters back to back; no two "why is X this colour" Shorts close together.
 
 **The end card**
+- (Wind River) Two people on the end card: stand them shoulder to shoulder, one half a step behind, so both fit right of centre at about a quarter of the frame height.
 - The mascot stands left of centre with his feet at about 57 %: end on a low angle so that spot is open sky and empty of people; hold the main figure right of centre but left of 84 %, with a friendly face; cut to that shot a few frames before the card starts (104 frames before the end).
 
 **Checking (what failed on Doss)**
+- (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
+- (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
 - The framing check passing is not a pass. Before rendering, write down for every shot who is in it, what each one is doing, what each hand holds, where every rope and prop runs and which label is up; then look at a still of the first, middle and last frame and tick each line. "Clean" is not a finding.
 - A weak spot that has been noticed is a defect to fix before upload, not a note for the report.
 - After the render: every 10th frame on contact sheets, then every label against the head under it at full size.
