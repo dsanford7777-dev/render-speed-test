@@ -1,0 +1,4 @@
+public/noons/voice-source.json: raw 71.840000s, pauses cut to 71.742812s, tempo 1.2263728547008548 -> 58.499796s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+matched 214/214 script words (100%)
+segments: [[np.float64(0.0), np.float64(5.18)], [np.float64(5.52), np.float64(8.74)], [np.float64(9.08), np.float64(11.46)], [np.float64(11.96), np.float64(13.94)], [np.float64(14.4), np.float64(16.96)], [np.float64(17.34), np.float64(21.54)], [np.float64(21.88), np.float64(26.02)], [np.float64(26.54), np.float64(29.72)], [np.float64(29.72), np.float64(34.94)], [np.float64(35.38), np.float64(39.26)], [np.float64(39.6), np.float64(43.3)], [np.float64(43.62), np.float64(45.54)], [np.float64(45.88), np.float64(48.84)], [np.float64(49.12), np.float64(51.94)], [np.float64(52.42), np.float64(56.74)], [np.float64(57.02), np.float64(58.28)]]
