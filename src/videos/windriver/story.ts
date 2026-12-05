@@ -229,14 +229,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // All he approved was a temporary place.: down on the desk: the President's hand writing on the paper
   approved: (s, f) => { const wr = 0.03 * Math.sin(t(f - s.a) * 16);
     return { light: "washington", dof: 0.6, focus: FORM, key: KEY, cards: [{ kind: "form", p: FORM, spin: 0.1, s: 1, flat: true }], people: [P("hayes", DSK, "set", 1, { hw: [add(FORM, 0.06 + wr, 0.06, 0.06)] })],
-      cam: kick(mv(s, f, { pos: Rm(DESK[0] - 0.5, 2.05, DESK[2] - 2.9), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: -0.05 }, { pos: Rm(DESK[0] - 0.35, 2.0, DESK[2] - 2.6), look: add(FORM, 0.14, 0.72, 0.4), fov: 46, roll: 0.03 }), f, W(6, "temporary"), 1.0),
+      cam: kick(mv(s, f, { pos: Rm(DESK[0] - 0.45, 1.7, DESK[2] - 3.3), look: add(FORM, 0.2, 0.05, 0.6), fov: 46, roll: -0.05 }, { pos: Rm(DESK[0] - 0.3, 1.65, DESK[2] - 3.0), look: add(FORM, 0.2, 0.05, 0.6), fov: 46, roll: 0.03 }), f, W(6, "temporary"), 1.0),
       subjects: [["President Hayes", head(DSK), 0.25]] }; },
   // So in March, 1878...: the road into the valley: a trooper riding at the head, a family walking behind him
   march: (s, f) => { const tt = t(f - s.a), v = -1.3, x = 9 + v * tt, z = -10;
     return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(0, 7.4, z, v, tt, "walk", "trooper1", "set")],
-      people: [walkOn("ar2", 9.7, z + 0.2, v, tt, "set"), walkOn("ar1", 10.75, z - 0.2, v, tt, "set")],
-      cam: { pos: Vl(x + 0.1, 1.9, z - 10.5), look: Vl(x - 0.6, 1.25, z), fov: 54, roll: -0.03 + 0.05 * smooth(tt / 2) },
-      subjects: [["the trooper", Vl(x - 1.6, 2.2, z), 0.6], ["the family", Vl(x + 1.2, 1.5, z), 0.4]] }; },
+      people: [walkOn("ar2", 9.2, z + 0.2, v, tt, "set"), walkOn("ar1", 9.65, z - 0.25, v, tt, "set")],
+      cam: { pos: Vl(x - 0.8, 1.8, z - 8.5), look: Vl(x - 1.2, 1.3, z), fov: 54, roll: -0.03 + 0.05 * smooth(tt / 2) },
+      subjects: [["the trooper", Vl(x - 1.6, 2.2, z), 0.6], ["the family", Vl(x + 0.4, 1.5, z), 0.4]] }; },
   // ...the Army escorted them...: the rear of the column: an older man and a woman walking, a trooper riding behind them
   escort: (s, f) => { const tt = t(f - s.a), v = -1.3, x = 20 + v * tt, z = -10;
     return { light: "valley", dof: 0.15, focus: Vl(x, 1.2, z), horses: [horse(1, 22.0, z, v, tt, "walk", "trooper2", "set")],
@@ -368,7 +368,7 @@ export const ITEMS = (): Item[] => ([
   { key: "sn", kind: "pill", text: "SHARP NOSE", sub: "Northern Arapaho chief", f0: W(5, "sharp") - 4, f1: B("chiefs2"), y: 21, size: 84 },
   { key: "dc", kind: "pill", text: "WASHINGTON", sub: "1877", f0: W(5, "washington"), f1: W(5, "president") - 1, y: 20.5, size: 84 },
   { key: "hayes", kind: "pill", text: "PRESIDENT HAYES", f0: W(5, "president"), f1: B("washington"), y: 20.5, size: 80 },
-  { key: "temporary", kind: "stamp", text: "TEMPORARY", f0: W(6, "temporary"), f1: B("approved"), y: 23, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "temporary", kind: "stamp", text: "TEMPORARY", f0: W(6, "temporary"), f1: W(6, "place") - 1, y: 65.5, rot: -2, bg: RED, fg: "#ffffff", size: 130 },
   { key: "march", kind: "pill", text: "MARCH 1878", f0: W(7, "march"), f1: W(7, "army") - 1, y: 21, size: 90 },
   { key: "escort", kind: "stamp", text: "ARMY ESCORT", f0: W(7, "army"), f1: B("march"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "950", kind: "stamp", text: "950 PEOPLE", f0: W(7, "950"), f1: B("people950"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
@@ -389,5 +389,5 @@ export const ITEMS = (): Item[] => ([
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) of the words' onsets.
  *  Rule (Daniel, Dec 4): the same words never appear twice on screen. A gold callout that only repeats the caption is not made at all. */
-export const CAPTION_MUTE: [number, number][] = [[W(0, "temporarily"), W(0, "temporarily") + 1], [W(13, "4.4"), W(13, "dollars") + 1], [W(14, "nobody"), W(14, "moved") + 1]];
+export const CAPTION_MUTE: [number, number][] = [[W(0, "temporarily"), W(0, "temporarily") + 1], [W(6, "temporary"), W(6, "temporary") + 1], [W(13, "4.4"), W(13, "dollars") + 1], [W(14, "nobody"), W(14, "moved") + 1]];
 void Wn; void expo; void head; void ARA; void BENCH; void gP;
