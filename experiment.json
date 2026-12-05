@@ -1,1 +1,1 @@
-{"name": "showdown-1d", "sim": "v3", "scenario": "scarcity-2", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7, "kie_wait_minutes": 45}
+{"name": "showdown-2b", "sim": "v3", "scenario": "scarcity-2", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7, "kie_wait_minutes": 45}
