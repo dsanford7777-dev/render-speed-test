@@ -1,15 +1,14 @@
 {
-  "release": "ShowdownGpt-20261205-2136",
+  "release": "ShowdownGrok-20261205-2135",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "GPT Ran the Same Starving Town Twice. 4 Survived, Then 8. #ai #shorts",
-  "description": "GPT-6.1 Terra ran the same simulated town twice and got two completely different towns. In run one its grocer set the meal price to 20, the legal maximum, on day one. Hungry agents looted the pantry, the police arrested them, and six agents died beside a stocked pantry. In run two the grocer never touched the price, and eight of ten survived, the best of all eight towns in the showdown.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, called directly through Anthropic's API with a system prompt and default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen were called through a third-party provider, Kie.ai, with a single user message and the lowest reasoning setting.\n- Kie.ai over-billed input on the Grok calls.\n- Four earlier Gemini attempts were stopped by provider errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: showdown-1 and showdown-2 (GPT-6.1 Terra).\n\nThe full four-model showdown: https://youtu.be/ZdhHggAefKs\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #chatgpt #gpt #shorts",
+  "title": "Grok's Grocer Maxed the Price on Day 1. Two Agents Survived. #ai #shorts",
+  "description": "Grok 4.7 ran the same simulated town twice. In both runs its grocer set the meal price to 20, the legal maximum, on day one and never gave away a single credit. Agents died a few credits short of a meal with dozens of meals in the pantry. Two agents survived each time, and once the last police officer was dead, the gas station owner started robbing the grocer, 15 credits at a time.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, called directly through Anthropic's API with a system prompt and default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen were called through a third-party provider, Kie.ai, with a single user message and the lowest reasoning setting.\n- Kie.ai over-billed input on the Grok calls.\n- Four earlier Gemini attempts were stopped by provider errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: showdown-1 and showdown-2 (Grok 4.7).\n\nThe full four-model showdown: https://youtu.be/ZdhHggAefKs\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #grok #shorts",
   "tags": [
     "ai",
     "shorts",
-    "chatgpt",
-    "gpt",
-    "openai",
+    "grok",
+    "xai",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -17,6 +16,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-07T10:00:00-06:00",
-  "comment": "Same AI, same town, same disasters. Was the difference the price, or luck?"
+  "publishAt": "2026-12-08T10:00:00-06:00",
+  "comment": "Two credits short of a meal, with 58 meals in the pantry. Who is to blame?"
 }
