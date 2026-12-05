@@ -1,1 +1,1 @@
-{"name": "kie-ping-8", "sim": "ping", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7", "gemini-4-hydrogen"]}
+{"name": "covid-2", "sim": "v3", "scenario": "covid-19", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7"], "days": 15, "turns": 6, "seed": 7}
