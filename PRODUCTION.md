@@ -81,6 +81,16 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Wind River) Two people on the end card: stand them shoulder to shoulder, one half a step behind, so both fit right of centre at about a quarter of the frame height.
 - The mascot stands left of centre with his feet at about 57 %: end on a low angle so that spot is open sky and empty of people; hold the main figure right of centre but left of 84 %, with a friendly face; cut to that shot a few frames before the card starts (104 frames before the end).
 
+**Clocks, labels and props (Day of Two Noons, Dec 5)**
+- (Noons) A top-of-frame label needs clear sky over the subject: frame a tall prop (a clock on a post) so its top sits below 27 %, and check every label on that shot against it, not only against heads.
+- (Noons) Brows on dark hair are drawn in a mid tone (`browRim` in `bridge/toon.ts`); a dress is no wider than a man's torso. Both are in the shared figure code now.
+- (Noons) A paper held up beside a head needs the close shot centred between the two (`close(s, f, add(p, 0.17, 0, 0))`), or the card is cut by the frame or sits on the head.
+- (Noons) A lamp near a pale prop washes it out (the telegraph office clock lost its hands): look at every pale prop under lamp light in a full-size still.
+- (Noons) A small prop the line is about (a telegraph key) must sit above 58 % of the frame, or the captions cover it and the hand on it.
+- (Noons) A wall prop that only some shots need is switched per shot (`wallClock`), so it is never half in a close shot.
+- (Noons) A pan along a building passes its signs: end the move before a sign enters, or frame it whole.
+- (Noons) A direction tag at the start of the voice text ("[fast-paced, energetic documentary narration]") gave a 71.8 s raw take for 214 words; Align brought it to 58.5 s (219 wpm) at 1.23x.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
