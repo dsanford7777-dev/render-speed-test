@@ -74,6 +74,7 @@ def main():
             say(f"- {vid} ({ch}): privacy now {now.get('privacyStatus')}, publish at {now.get('publishAt', 'none')}")
         elif act == "schedule":
             # move a private (scheduled) video to a new publish time; never touches a public video
+            # (the read-back right after the update can still show the old time: run it again to see the new one)
             if sn["title"] != it.get("title"):
                 say(f"- {vid}: NOT rescheduled, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
             cur = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
