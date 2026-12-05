@@ -184,7 +184,7 @@ export class WrWorld {
       V_.bison.forEach((g, i) => { const q = st.bison?.[i]; g.visible = !!q && q.a > 0.01; if (q) { g.position.set(...q.p); g.rotation.y = q.yaw; for (let k = 0; k < 3; k++) V_.bisonMat[i * 3 + k].opacity = q.a; } }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
-      Rm.lamp.intensity = kind === "agency" ? 9 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "agency" ? 6 : 11;
+      Rm.lamp.intensity = kind === "agency" ? 13 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "agency" ? 10 : 11;
       const pg = Rm.pages[st.page ?? "where"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();

@@ -72,7 +72,7 @@ export function buildValley(): ValleySet {
   SHO_TIPIS.forEach(([x, z, r], k) => tipi(G, b, x, z, r, k + 1, coverS, pole, door));
   ARA_TIPIS.forEach(([x, z, r], k) => tipi(ara, ba, x, z, r, k + 20, coverA, pole, door, 1));
   // cook fires' thin smoke is left to the story (puffs); drying racks beside a few lodges: two forked posts and a rail
-  for (const [x, z] of [[-18, 24], [-34, 25], [-25, 43]] as [number, number][]) { const y = valleyY(x, z); for (const dx of [-0.9, 0.9]) b.add(new THREE.CylinderGeometry(0.04, 0.05, 1.7, 6).translate(x + dx, y + 0.75, z), pole); b.add(new THREE.CylinderGeometry(0.03, 0.03, 2.0, 6).rotateZ(Math.PI / 2).translate(x, y + 1.5, z), pole); SOLIDS.push([x, z, 1.1, 0]); }
+  for (const [x, z] of [[-31, 24], [-47, 25], [-38, 43]] as [number, number][]) { const y = valleyY(x, z); for (const dx of [-0.9, 0.9]) b.add(new THREE.CylinderGeometry(0.04, 0.05, 1.7, 6).translate(x + dx, y + 0.75, z), pole); b.add(new THREE.CylinderGeometry(0.03, 0.03, 2.0, 6).rotateZ(Math.PI / 2).translate(x, y + 1.5, z), pole); SOLIDS.push([x, z, 1.1, 0]); }
   // ---- the agency: a long log house on a stone footing, a porch on posts, a board over the door ----
   { const { x, z, w, d, h } = AGENCY, y0 = valleyY(x, z - d / 2) - 0.3, logM = lam("wrLog", () => ({ map: rep(logTex("wrLogT", "#8a6a4a"), 5, 1.2) })), roof = M("wrRoof", "#5a4634"), stone = M("wrFoot", "#8a8478");
     b.add(B(x - w / 2 - 0.2, y0 - 0.3, z - d / 2 - 0.2, x + w / 2 + 0.2, y0 + 0.3, z + d / 2 + 0.2), stone); b.add(B(x - w / 2, y0 + 0.3, z - d / 2, x + w / 2, y0 + 0.3 + h, z + d / 2, 2), logM);
@@ -95,7 +95,7 @@ export function buildValley(): ValleySet {
   for (let k = 0; k < 3; k++) { const mat = new THREE.MeshLambertMaterial({ color: "#5a3e2a", transparent: true }), dark = new THREE.MeshLambertMaterial({ color: "#33241a", transparent: true }), horn = new THREE.MeshLambertMaterial({ color: "#d8d0bc", transparent: true });
     const g = bisonAt(mat, dark, horn); g.visible = false; G.add(g); bison.push(g); bisonMat.push(mat, dark, horn as THREE.MeshLambertMaterial); }
   // ---- sagebrush and rocks: everywhere but where the cast and the cameras work ----
-  { const clear = (x: number, z: number) => { for (const cx of [0, PLAIN]) if (Math.abs(x - cx) < 16 && z < 22) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < 7) return true; for (const [sx, sz, r] of SOLIDS) if (Math.hypot(x - sx, z - sz) < r + 1.2) return true; if (Math.abs(x - MEET[0]) < 44 && z > 16 && z < 50) return true; return false; };
+  { const clear = (x: number, z: number) => { for (const cx of [0, PLAIN]) if (Math.abs(x - cx) < 16 && z < 22) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < 7) return true; for (const [sx, sz, r] of SOLIDS) if (Math.hypot(x - sx, z - sz) < r + 1.2) return true; if (Math.abs(x - MEET[0]) < 58 && z > 16 && z < 50) return true; return false; };
     const sage: Fol = [], rocks: Fol = [];
     for (let i = 0; i < 2600; i++) { const x = -420 + rr(i + 100) * 1260, z = -160 + Math.pow(rr(i + 200), 0.8) * 560, s = 0.35 + rr(i + 300) * 0.55; if (clear(x, z)) continue; sage.push({ g: bushGeo(s, i + 3, 4), m: M4(x, valleyY(x, z) - 0.1, z, i), tint: 0.8 + 0.4 * rr(i + 400) }); }
     for (let i = 0; i < 260; i++) { const x = -300 + rr(i + 500) * 1040, z = -120 + rr(i + 600) * 420, s = 0.18 + rr(i + 700) * 0.4; if (clear(x, z)) continue; rocks.push({ g: rockGeo(s, i + 7, 0, 0.6), m: M4(x, valleyY(x, z) + s * 0.05, z, i), tint: 0.85 + 0.3 * rr(i + 800) }); }
@@ -129,8 +129,6 @@ export function buildRoom(): RoomSet {
   { const R = dress.washington, rb = new Batch(), plaster = M("wrWaWall", "#e4dcc6"), drape = M("wrDrape", "#8a2a2a"); walls(rb, plaster, M("wrWaCeil", "#efe8d8"));
     rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak); desk(rb);
     for (const x of [-3.4, 3.3]) { window(R, rb, x, plaster, 1.3, 1.9); for (const sx of [-1, 1]) rb.add(B(ox + x + sx * 0.95 - 0.28, 0.7, z1 - 0.16, ox + x + sx * 0.95 + 0.28, 3.15, z1 - 0.07), drape); }
-    // a bookcase between the windows, clear of the people at the desk (it stands against the back wall, left of the desk)
-    { const x0 = -1.9, x1 = -0.5; rb.add(B(ox + x0, 0, z1 - 0.42, ox + x1, 2.5, z1 - 0.05), darkOak); for (const y of [0.55, 1.15, 1.75]) { let x = x0 + 0.08, k = 0; while (x < x1 - 0.14) { const bw = 0.07 + 0.05 * ((k * 7) % 3) / 2, bh = 0.4 + 0.12 * ((k * 5) % 4) / 3; rb.add(B(ox + x, y, z1 - 0.46, ox + x + bw, y + bh, z1 - 0.42), M("wrBook" + (k % 5), ["#7a2a24", "#2a4a3a", "#3a3a5a", "#8a6a3a", "#4a2a1a"][k % 5])); x += bw + 0.012; k++; } } }
     rb.build(R, true); }
   // ---- the agency office: squared-log walls, a small window, the desk, a ledger shelf ----
   { const R = dress.agency, rb = new Batch(), logM = lam("wrAgLog", () => ({ map: rep(logTex("wrAgLogT", "#8a6a4a"), 3, 1.1) })); walls(rb, logM, darkOak); desk(rb);
@@ -145,7 +143,7 @@ export function buildRoom(): RoomSet {
     for (const x of [-4.3, -2.95, 2.95, 4.3]) { rb.add(new THREE.CylinderGeometry(0.2, 0.23, h - 0.3, 14).translate(ox + x, (h - 0.3) / 2 + 0.15, z1 - 0.4), marble); rb.add(B(ox + x - 0.3, 0, z1 - 0.7, ox + x + 0.3, 0.15, z1 - 0.1), marble); rb.add(B(ox + x - 0.28, h - 0.15, z1 - 0.68, ox + x + 0.28, h, z1 - 0.12), marble); }
     rb.add(B(ox - BENCH.x - 0.3, 0, BENCH.z1, ox + BENCH.x + 0.3, BENCH.dais, z1), floorM);
     rb.add(B(ox - BENCH.x, 0, BENCH.z0, ox + BENCH.x, BENCH.y, BENCH.z1, 1), panel); rb.add(B(ox - BENCH.x - 0.08, BENCH.y, BENCH.z0 - 0.08, ox + BENCH.x + 0.08, BENCH.y + 0.07, BENCH.z1 + 0.05), darkOak);
-    for (const x of [-1.5, 0, 1.5]) rb.add(B(ox + x - 0.42, BENCH.dais, z1 - 0.5, ox + x + 0.42, BENCH.dais + 1.75, z1 - 0.38), M("wrCtChair", "#3a2420"));
+    for (const x of [-1.05, 0, 1.05]) rb.add(B(ox + x - 0.42, BENCH.dais, z1 - 0.5, ox + x + 0.42, BENCH.dais + 1.75, z1 - 0.38), M("wrCtChair", "#3a2420"));
     rb.build(R, true); }
   // ---- the map board: a plain plastered wall, a wainscot, the framed board ----
   const map = new THREE.MeshLambertMaterial({ map: boardTex("where") }), pages = { where: boardTex("where"), both: boardTex("both"), half: boardTex("half") };
