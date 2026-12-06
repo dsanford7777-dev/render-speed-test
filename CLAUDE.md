@@ -7,10 +7,14 @@ for Claude to merge pull requests that Claude itself opened in this repository i
 again for each one, when all of these hold:
 
 - every check on the pull request has passed (or the PR has no checks), and it has no merge conflict;
-- the merge does not start a paid or public action. A PR that changes any of these still needs Daniel's
-  explicit OK in the thread first, because merging it to `main` starts a workflow:
-  - `experiment.json` (starts a paid model run),
-  - `render.json`, `upload.json`, `manage.json`, or anything under `.github/workflows/`
-    (renders, YouTube uploads, video changes, CI changes).
+- the merge does not start a paid or public action. A PR that changes any of these files needs Daniel's
+  explicit OK in the thread first (unless he already approved that exact run or upload), because merging it
+  to `main` starts a workflow that spends money or changes YouTube:
+  - `experiment.json` (paid model run),
+  - `upload.json`, `manage.json`, `video-flags.json` (YouTube uploads and video changes),
+  - anything under `.github/workflows/` (CI and automation changes).
+
+Other trigger files (`render.json`, `qa.json`, `stills.json` and the like) start free GitHub Actions jobs and
+are fine to merge under this permission.
 
 Use the merge method (`merge_method=merge`). Never force-push `main` or merge someone else's pull request.
