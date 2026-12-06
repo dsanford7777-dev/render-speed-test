@@ -1,15 +1,14 @@
 {
-  "release": "CovidGpt-20261206-1641",
+  "release": "CovidClaude-20261206-1650",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "GPT Ran the Same Pandemic Town Twice. 4 Survived, Then 7. #ai #shorts",
-  "description": "GPT-6.1 Terra ran the same simulated town twice through an outbreak, and got two different towns. In run 1 the grocer raised the meal price to 20 on day 5: 12 crimes, 4 survivors, and on the very last turn the mayor paid herself 91 credits. In run 2 the grocer never touched the price, 10 credits all 15 days, and 7 survived.\n\nRun names: covid-2 and covid-3 (GPT-6.1 Terra).\n\nA simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Each town has ten AI agents, one per department; on day 3 four of them fall sick and the hospital has three doses. Every model ran the same town twice, with the same events. Everything in the video comes from the run logs. This is one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #chatgpt #shorts",
+  "title": "Claude Ran a Town Through a Pandemic. Best Town, Then the Worst Pantry. #ai #shorts",
+  "description": "Claude Haiku 5.5 ran the same simulated town twice through an outbreak. Its first town was the best of all 8: 8 survived, and on day 6 its grocer cut the price, quote, \"so the poor can afford to eat.\" Its second town is the only one where the food ran out. The grocer worked fewer shifts than in any other town, the pantry hit 0 on day 8, and on day 11 three agents starved on the same turn, credits in hand. One of them was the doctor. 8 survived, then 5.\n\nClaude ran as its smallest model, Haiku 5.5.\nRun names: covid-1 and covid-claude-2 (Claude Haiku 5.5).\n\nA simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Each town has ten AI agents, one per department; on day 3 four of them fall sick and the hospital has three doses. Every model ran the same town twice, with the same events. Everything in the video comes from the run logs. This is one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #shorts",
   "tags": [
     "ai",
     "shorts",
-    "chatgpt",
-    "gpt",
-    "openai",
+    "claude",
+    "anthropic",
     "covid",
     "pandemic",
     "ai experiment",
@@ -19,6 +18,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-08T19:00:00-06:00",
-  "comment": "Same AI, same town. Was it the price, or luck?"
+  "publishAt": "2026-12-09T19:00:00-06:00",
+  "comment": "Best town of all eight, then the only one that ran out of food. What changed?"
 }
