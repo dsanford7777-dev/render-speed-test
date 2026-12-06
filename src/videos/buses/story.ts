@@ -228,9 +228,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "strips", dof: 0, focus: Rm(xc, 1.8, 3.9), key: KEYL, cam: { pos: Rm(xc + 0.15, 1.6, 1.4), look: Rm(xc, 1.4, 3.96), fov: 46, roll: 0.03 - 0.05 * u },
       subjects: [["the strips", Rm(xc, STRIPS.y0, 3.94), 0.05]] }; },
   // Safety came first. They picked the one...: Cyr's hand on the picked strip; at "picked" a black frame goes round it
-  safety: (s, f) => { const c = Rm(stripAt(PICK)[0] + 0.5, 0, 3.55), hand = add(SP(PICK), 0.1, -0.25, -0.03);
+  safety: (s, f) => { const c = Rm(stripAt(PICK)[0] + 0.42, 0, 3.55), hand = add(SP(PICK), 0.1, -0.25, -0.03);
     return { light: "strips", dof: 0.3, focus: SP(PICK), key: KEYL, ring: f >= W(8, "picked"), people: [P("cyr", c, "smile", -1, { hw: [hand] })],
-      cam: kick(mv(s, f, { pos: Rm(stripAt(PICK)[0] + 0.35, 1.75, 0.6), look: Rm(stripAt(PICK)[0] + 0.2, 1.6, 3.9), fov: 46, roll: -0.04 }, { pos: Rm(stripAt(PICK)[0] + 0.25, 1.8, 1.1), look: Rm(stripAt(PICK)[0] + 0.15, 1.62, 3.9), fov: 46, roll: 0.03 }), f, W(8, "picked"), 0.9),
+      cam: kick(mv(s, f, { pos: Rm(stripAt(PICK)[0] + 0.35, 1.75, 0.6), look: Rm(stripAt(PICK)[0] + 0.2, 1.6, 3.9), fov: 46, roll: -0.04 }, { pos: Rm(stripAt(PICK)[0] + 0.3, 1.8, 0.85), look: Rm(stripAt(PICK)[0] + 0.22, 1.62, 3.9), fov: 46, roll: 0.03 }), f, W(8, "picked"), 0.9),
       subjects: [["the picked strip", SP(PICK), 0.05], ["Cyr", head(c), 0.25]] }; },
   // ...easiest to see in the early morning and at dusk...: first light: the yellow bus coming down the road
   dawn: (s, f) => { const tt = t(f - s.a), bx = -12 + 4 * tt;
