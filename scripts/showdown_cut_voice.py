@@ -17,7 +17,10 @@ words = json.loads(re.search(r"export const WORDS: Word\[\] \| null = (\[.*?\]);
 # little more or less sound than their frames. pre: start that much earlier (mixed over the pause before it);
 # post: end that much later (negative: stop early, before the next word's first sound).
 TRIM = {(208, 323): (0, -0.05), (0, 323): (0, -0.05), (4359, 4541): (0.18, 0), (2341, 2483): (0, -0.02), (2483, 2954): (0.02, -0.12),
-        (405, 1541): (0, -0.06), (3830, 4075): (0, -0.14)}
+        (405, 1541): (0, -0.06), (3830, 4075): (0, -0.14),
+        # showdown2 (the new format: parts reordered, no fine print, ends on the question)
+        (0, 1541): (0, -0.06), (1541, 2341): (0.06, 0), (2341, 2954): (0, -0.12), (2954, 3590): (0.12, -0.06), (3590, 3830): (0.06, 0),
+        (4127, 4359): (0, -0.2), (4359, 4445): (0.2, 0)}
 raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "public/showdown/voice.mp3", "-f", "s16le", "-ac", "1", "-ar", "22050", "-"], capture_output=True, check=True).stdout
 import struct, math
 smp = struct.unpack("<%dh" % (len(raw) // 2), raw)
