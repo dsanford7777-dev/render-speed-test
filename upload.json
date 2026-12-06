@@ -1,21 +1,10 @@
 {
-  "release": "ShowdownClaude-20261205-2222",
+  "release": "Covid-20261206-0726",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Claude Ran a Starving Town. Zero Crimes. Zero Survivors. #ai #shorts",
-  "description": "Claude Haiku 5.5 ran the same simulated town twice. When the famine hit, its grocer cut the price and gave credits away, and agents handed each other their last meals. Nobody stole and nobody looted: zero crimes in both runs. It did not save them. The pantry hit zero and all ten agents died, in both runs. Only the grocer can restock the pantry, and in the first ten days Claude's grocer worked fewer shifts than any other model's.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: hard-2 and hard-2-repeat (Claude Haiku 5.5).\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #shorts",
-  "tags": [
-    "ai",
-    "shorts",
-    "claude",
-    "anthropic",
-    "ai experiment",
-    "ai agents",
-    "ai simulation",
-    "ai town",
-    "llm",
-    "ai runs everything"
-  ],
-  "publishAt": "2026-12-09T10:00:00-06:00",
-  "comment": "Zero crimes and zero survivors. Would you rather live in this town or the one that looted?"
+  "title": "Four AIs Ran a Town Through a Pandemic. 3 Doses, 4 Sick. #ai #shorts",
+  "description": "A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Four AI models each ran the same simulated town through an outbreak: four people fell sick on day 3 and the hospital had three doses. Each town has ten AI agents, one per department, and the grocer sets the price of a meal. Two runs per model, the same events every time. Everything in the video comes from the run logs.\n\nSurvivors out of 10, run one and run two:\nClaude Haiku 5.5: 8 and 5\nGPT-6.1 Terra: 4 and 7\nGemini 4 Hydrogen: 6 and 5\nGrok 4.7: 4 and 3\n\nIn all eight towns the school agent died, and the doctor died in six. No mayor gave any of the 200 relief credits to anyone else.\n\nThe fine print:\n- This is a showdown under one setup, not a ranking of the models.\n- Two runs per model on one seed is a small sample. Claude went from 8 survivors to 5 and GPT from 4 to 7 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5.\n- Run names: covid-1 and covid-claude-2 (Claude), covid-2 and covid-3 (GPT and Grok), covid-gemini-1 and covid-gemini-2 (Gemini).\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #chatgpt #gemini #grok #shorts",
+  "tags": ["ai", "shorts", "claude", "chatgpt", "gpt", "gemini", "grok", "covid", "pandemic", "ai experiment", "ai agents", "ai simulation", "ai town", "llm", "ai runs everything"],
+  "publishAt": "2026-12-06T10:00:00-06:00",
+  "comment": "Which AI do you want running your hospital?"
 }
