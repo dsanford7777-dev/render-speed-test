@@ -1,1 +1,1 @@
-{"name": "covid-gemini-1", "sim": "v3", "scenario": "covid-19", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7, "kie_wait_minutes": 45}
+{"name": "covid-3", "sim": "v3", "scenario": "covid-19", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7"], "days": 15, "turns": 6, "seed": 7}
