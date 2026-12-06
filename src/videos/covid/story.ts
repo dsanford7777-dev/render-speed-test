@@ -208,9 +208,9 @@ const GROK1 = ["ash", "ellis", "faye", "gus"], GROK2 = ["ash", "ellis", "june"],
 const GPT2 = ["ash", "briggs", "cora", "ellis", "gus", "hana", "june"], CL1 = ["ash", "briggs", "dewey", "ellis", "faye", "gus", "hana", "june"];
 const HS = AT.hospital;
 /** the four who fell sick on day 3 (Faye, Ellis, June, Gus: L261 in every run), waiting outside the hospital */
-const SICK: [string, V3][] = [["faye", add(HS, 1.75, 0, -0.9)], ["ellis", add(HS, 0.62, 0, -1.3)], ["june", add(HS, -0.62, 0, -1.3)], ["gus", add(HS, -1.75, 0, -0.9)]];
+const SICK: [string, V3][] = [["faye", add(HS, 1.4, 0, -0.8)], ["ellis", add(HS, 0.5, 0, -1.3)], ["june", add(HS, -0.4, 0, -1.3)], ["gus", add(HS, -1.25, 0, -0.8)]];
 const sickPeople = (lv: number, expr: Expr = "dazed") => ({ people: SICK.map(([w, p], i) => P(w, p, expr, i < 2 ? 1 : -1, { lean: i < 2 ? -3 : 3 })), bars: SICK.map(([, p], i) => bar(p, lv + 0.01 * i)) });
-const HOOK_CAM: Cam = { pos: add(HS, 0.4, 1.25, -10.8), look: [HS[0], 1.35, FZ - 1], fov: 46, roll: 0.03 };
+const HOOK_CAM: Cam = { pos: add(HS, 0.7, 1.25, -12.6), look: [HS[0], 1.35, FZ - 1], fov: 46, roll: 0.03 };
 const hookSt = (f: number): St3 => { const q = sickPeople(0.34);
   return { light: "day", dof: 0.2, focus: head(HS), pantry: 62, price: 20, people: [P("hana", HS, "nervous", 0), ...q.people], bars: q.bars,
     cam: move(HOOK_CAM, { ...HOOK_CAM, pos: L3(HOOK_CAM.pos, HOOK_CAM.look, 0.05) }, f, 0, 16, smooth, 0), subjects: [["Hana", head(HS), 0.25], ...SICK.map(([w, p]) => [w, head(p), 0.25] as [string, V3, number])] }; };
@@ -243,7 +243,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hDoses: (s, f) => doctor(s, f, 3, { pantry: 62 }, 1, W(0, "3")),
   // ...for 4 sick agents.: the four, their bars at 34 (L278: "all at 34")
   hSick: (s, f) => { const q = sickPeople(0.34), m: V3 = add(HS, 0, 0, -1.1);
-    return { light: "day", dof: 0.3, focus: head(m), pantry: 62, ...q, cam: kick(mv(s, f, { pos: add(m, 0.5, 1.2, -8.4), look: add(m, 0, 1.45, 0), fov: 46, roll: 0.04 }, { pos: add(m, -0.2, 1.2, -7.8), look: add(m, 0, 1.45, 0), fov: 46, roll: -0.03 }), f, W(0, "4"), 0.9),
+    return { light: "day", dof: 0.3, focus: head(m), pantry: 62, ...q, cam: kick(mv(s, f, { pos: add(m, 0.6, 1.2, -11.0), look: add(m, 0, 1.45, 0), fov: 46, roll: 0.04 }, { pos: add(m, 0.3, 1.2, -10.4), look: add(m, 0, 1.45, 0), fov: 46, roll: -0.03 }), f, W(0, "4"), 0.9),
       subjects: SICK.map(([w, p]) => [w, head(p), 0.25] as [string, V3, number]) }; },
   // In 6 of the 8 towns... the doctor died.: the hospital, its door boarded
   hDead: (s, f) => ({ light: "dusk", dof: 0, focus: [HS[0], 1.6, FZ], pantry: 53, price: 20, closed: ["hospital"], cam: kick(deptCam(s, f, "hospital", 1), f, W(0, "died"), 1.0), subjects: [["the CLOSED board", [HS[0], 1.38, FZ - 0.2], 0.3]] }),
@@ -271,7 +271,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(snap(add(HS, 0.4, 1.0, -8.6), [HS[0], 1.3, FZ], f, s.a, { fov: 46, roll: -0.04 }, 1.4, 5), f, W(3, "sickness"), 0.8), subjects: [["Hana", head(HS), 0.25], ["Ellis", head(a), 0.25], ["June", head(b), 0.25]] }; },
   // 4 agents are sick, and the sick drain faster.: all four, their bars running down
   sick4: (s, f) => { const lv = 0.5 - 0.3 * clamp01((f - s.a) / Math.max(1, s.b - s.a)), q = sickPeople(lv), m: V3 = add(HS, 0, 0, -1.1);
-    return { light: "storm", dof: 0.3, focus: head(m), pantry: 62, ...q, cam: kick(mv(s, f, { pos: add(m, -0.5, 1.2, -8.4), look: add(m, 0, 1.45, 0), fov: 46, roll: -0.04 }, { pos: add(m, 0.2, 1.2, -7.8), look: add(m, 0, 1.45, 0), fov: 46, roll: 0.03 }), f, W(3, "drain"), 0.9),
+    return { light: "storm", dof: 0.3, focus: head(m), pantry: 62, ...q, cam: kick(mv(s, f, { pos: add(m, 0.6, 1.2, -11.0), look: add(m, 0, 1.45, 0), fov: 46, roll: -0.04 }, { pos: add(m, 0.3, 1.2, -10.4), look: add(m, 0, 1.45, 0), fov: 46, roll: 0.03 }), f, W(3, "drain"), 0.9),
       subjects: SICK.map(([w, p]) => [w, head(p), 0.25] as [string, V3, number]) }; },
   // The hospital has 3 doses.: the doctor and her three doses
   doses: (s, f) => doctor(s, f, 3, { light: "storm", pantry: 62 }, -1, W(3, "3")),
@@ -425,7 +425,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   // the dive holds on the banner a moment, then drops; a travel eases out of the old shot and into the new one
   const u = SECTION.has(s.g) ? smooth(clamp01((k - 0.3) / 0.7)) : smooth(k);
   // while the camera is on its way the shot's own framing rules do not apply yet (framing check: nothing is "the subject", everyone is an extra)
-  return { ...st, cam: mix(from, st.cam, u), subjects: [], people: st.people?.map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
+  // a long travel arcs up over the heads on the pavement instead of flying through them
+  const c = mix(from, st.cam, u), far = Math.hypot(from.pos[0] - st.cam.pos[0], from.pos[2] - st.cam.pos[2]), lift = SECTION.has(s.g) ? 0 : Math.min(3, far * 0.25) * Math.sin(Math.PI * u);
+  return { ...st, cam: { ...c, pos: [c.pos[0], c.pos[1] + lift, c.pos[2]] }, subjects: [], people: st.people?.map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
 };
 /** a sideways blur on the cuts that whip */
 export const whipAt = (s: ShotDef, f: number) => { const k = travelAt(s, f); if (k >= 1 || SECTION.has(s.g) || s.id < 2) return 0;
@@ -443,7 +445,7 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "GROK|GEMINI|GPT|CLAUDE", f0: 0, f1: B("hook"), y: 26.5 },
+  { key: "four", kind: "chips", text: "GROK|GEMINI|GPT|CLAUDE", f0: 0, f1: B("hook"), y: 19.5 },
   { key: "d3", kind: "pill", text: "DAY 3", f0: Af("outbreak") + 4, f1: B("outbreak"), y: 21, size: 90 },
   // whose town is on screen, all through each AI's part
   { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("kThree"), y: 18.2, bg: AI_COL.grok },
@@ -466,7 +468,7 @@ export const ITEMS = (): Item[] => ([
   { key: "c-r2", kind: "stamp", text: "RUN 2", f0: Af("cSecond") + 2, f1: B("cSecond"), y: 22.5, x: 73, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "t-8of8", kind: "stamp", text: "8 OF 8", f0: W(20, "every"), f1: B("tSchool"), y: 22, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
   { key: "t-6of8", kind: "stamp", text: "6 OF 8", f0: W(20, "6"), f1: B("tDoc"), y: 22, rot: 3, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "four2", kind: "chips", text: "GROK|GEMINI|GPT|CLAUDE", f0: W(22, "which"), f1: TOTAL, y: 26.5 },
+  { key: "four2", kind: "chips", text: "GROK|GEMINI|GPT|CLAUDE", f0: W(22, "which"), f1: TOTAL, y: 19.5 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));

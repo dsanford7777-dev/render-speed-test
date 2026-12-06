@@ -8,7 +8,7 @@ import { Captions } from "./Captions";
 
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 const INK = "#120c16";
-const CHIP = [AI_COL.claude, AI_COL.gpt, AI_COL.grok, AI_COL.gemini];
+const CHIP = [AI_COL.grok, AI_COL.gemini, AI_COL.gpt, AI_COL.claude];
 
 // `at`: the frame to show instead of the composition's own (the cut-downs, Cut.tsx)
 export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
