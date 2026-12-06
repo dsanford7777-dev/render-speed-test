@@ -38,6 +38,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Water is never one flat plane, runs the right way, is never blocky, and one body of water is one colour family. Liquid is at least as thick as an arm.
 - Ice, rubble, wreckage and broken ground are irregular pieces, never boxes or cubes. Metal doesn't glow. A subject is never the colour of what is behind it.
 - Wheels have all their spokes; paper on a table lies flat; everything on a table sits on it.
+- (School buses) A vehicle's sign board seen from behind is a blank fin: paint the sign into the body (today's bus), or only show that side from the front.
 
 **Sets**
 - The set matches the line ("in prison" is a prison). Every thing the narration names is on screen when it is named, every party too.
@@ -59,6 +60,8 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Frame 0 is the subject big and readable and matches the frames after it; the first 3 s are three pictures; a new setup every ~1.5 s; no creeping push-ins.
 - Cameras stay above the ground, outside solids and armies, and are not shot through a lattice.
 - A shot reused in 16:9 shows more: recheck it, its props and its reveal order.
+- (School buses, Dec 6) Children are short: frame them from about 2 m up looking down a little, or their heads sit in the captions (61 %+). A big vehicle behind them fills the top; that is fine.
+- (School buses) In a room set the wall of things on it sits low on screen when the camera looks level at head height: aim the camera a little below the wall's middle so the wall rides above the captions and people stay clear of the frame edges (people beside a 4.5 m wall need a camera about 7 m back).
 
 **Labels and captions**
 - (Wind River) Muting one word inside a caption group leaves the rest reading wrong ("WAS A PLACE"): mute the whole group and let the stamp say the whole phrase.
@@ -98,6 +101,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - A weak spot that has been noticed is a defect to fix before upload, not a note for the report.
 - After the render: every 10th frame on contact sheets, then every label against the head under it at full size.
 - When Daniel sends frames: number every fault in every frame back to him first, fix all of them, add each as a rule here, and build it into shared code or the check where it can be measured.
+- (School buses) The cloud check measures more frames than the local every-5th pass and fails on a head cut for a few frames at the end of a camera move: when the local report shows a one-sample blip on a person, run the local check on every frame of that shot before pushing.
 
 ## Pipeline
 1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).

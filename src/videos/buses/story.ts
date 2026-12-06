@@ -158,7 +158,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   thirties: (s, f) => { const k1 = gR(DOOR_X + 0.3, DOOR_Z - 0.42);
     return { light: "road", dof: 0.4, focus: add(k1, 0, 1, 0), buses: [bus(0, SB, "purple", PI)],
       people: [P("k1", k1, "smile", -1, { hw: [Rd(DOOR_X, 1.0, DOOR_Z - 0.03)] }), P("k2", gR(DOOR_X + 1.15, DOOR_Z - 0.95), "smile", -1), P("k3", gR(DOOR_X + 1.95, DOOR_Z - 0.7), "smile", 0)],
-      cam: kick(mv(s, f, { pos: Rd(DOOR_X + 3.4, 2.1, -2.6), look: Rd(DOOR_X + 0.4, 1.15, DOOR_Z), fov: 46, roll: 0.04 }, { pos: Rd(DOOR_X + 2.8, 2.0, -2.1), look: Rd(DOOR_X + 0.4, 1.15, DOOR_Z), fov: 46, roll: -0.03 }), f, W(1, "1930s"), 0.7),
+      cam: kick(mv(s, f, { pos: Rd(DOOR_X + 3.4, 2.1, -2.6), look: Rd(DOOR_X + 0.4, 0.75, DOOR_Z), fov: 46, roll: 0.04 }, { pos: Rd(DOOR_X + 2.8, 2.0, -2.1), look: Rd(DOOR_X + 0.4, 0.75, DOOR_Z), fov: 46, roll: -0.03 }), f, W(1, "1930s"), 0.7),
       subjects: [["the bus", Rd(SB, 2.2, DOOR_Z), 0.3], ["the children", head(k1, 1.0), 0.2]] }; },
   // ...there was no standard school bus color.: four buses nose to camera, four colours
   nocolor: (s, f) => { const P4: Paint[] = ["purple", "green", "red", "white"], b = P4.map((p, k) => ({ k, p: gR(12 + k * 2.9, 20), yaw: PI / 2, paint: p }));
@@ -170,7 +170,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const kid = (who: string, lx: number, k: number): Person3 => P(who, Rd(tx + lx, 1.44 + bob(k), RZ + 0.62), "smile", k - 1, { mode: "sit", seated: true, air: true });
     return { light: "road", dof: 0.2, focus: Rd(tx - 1.2, 1.9, RZ), truck: { p: gR(tx, RZ), yaw: 0 },
       people: [kid("k1", -2.25, 0), kid("k2", -1.45, 1), kid("k3", -0.65, 2)],
-      cam: { pos: Rd(tx + 2.4, 2.65, 2.1), look: Rd(tx - 1.3, 1.85, RZ + 0.5), fov: 46, roll: 0.04 - 0.06 * smooth(tt / 1.6) },
+      cam: { pos: Rd(tx - 5.6, 2.7, 0.9), look: Rd(tx - 1.2, 1.6, RZ + 0.5), fov: 46, roll: 0.04 - 0.06 * smooth(tt / 1.6) },
       subjects: [["the children", Rd(tx - 1.45, 2.0, RZ + 0.62), 0.2]] }; },
   // ...in buses of every color...: a green, a red and a white bus coming down the road
   colors: (s, f) => { const tt = t(f - s.a), gx = -14 + 5 * tt;
@@ -188,7 +188,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Some states painted their buses red, white and blue, to make the kids patriotic.: the children proud in front of it
   rwb: (s, f) => { const c = gR(-13.6, 4.1), kids: Person3[] = [P("k2", gR(-12.7, 3.95), "smile", 0, { wave: 1 }), P("k1", gR(-13.55, 3.55), "smile", 0), P("k5", gR(-14.45, 3.85), "smile", 0)];
     return { light: "road", dof: 0.3, focus: add(c, 0, 1.0, 0), buses: [bus(0, -13.2, "rwb")], people: kids,
-      cam: kick(orbit(s, f, add(c, 0, 1.0, 0.4), [-14, 5], [7.2, 6.4], [0.9, 0.7], 46, [0.04, -0.04]), f, W(3, "patriotic"), 0.8),
+      cam: kick(orbit(s, f, add(c, 0, 0.55, 0.4), [-14, 5], [7.2, 6.4], [1.3, 1.1], 46, [0.04, -0.04]), f, W(3, "patriotic"), 0.8),
       subjects: [["the bus", Rd(-13.2, 2.2, RZ - 1.2), 0.3], ["the children", head(c, 1.0), 0.3]] }; },
   // So a Columbia professor named Frank Cyr...: Cyr in his office by the desk
   cyr: (s, f) => ({ light: "office", dof: 0.7, focus: head(CO), key: KEYL, closeup: true, people: [P("cyr", CO, "smile", 0, { hw: [Rm(-0.2, 0.84, 1.95)] })],
@@ -206,7 +206,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In April, 1939, he brought officials...: the conference room: Cyr shakes a state official's hand, two more behind the table
   arrive: (s, f) => { const c = Rm(1.95, 0, 1.25), o1 = Rm(0.85, 0, 1.25), mid = Rm(1.4, 1.08, 1.1), sh = 0.03 * Math.sin(t(f - s.a) * 9);
     return { light: "college", dof: 0.3, focus: head(L3(c, o1, 0.5)), key: KEYL,
-      people: [P("off2", Rm(-0.55, 0, TABLE.z + TABLE.hz + 0.3), "smile", 1, { extra: true }), P("off3", Rm(0.35, 0, TABLE.z + TABLE.hz + 0.3), "smile", 1, { extra: true }), P("cyr", c, "smile", -1, { hw: [add(mid, 0, sh, 0)] }), P("off1", o1, "smile", 1, { hw: [add(mid, 0, sh, 0)] })],
+      people: [P("cyr", c, "smile", -1, { hw: [add(mid, 0, sh, 0)] }), P("off1", o1, "smile", 1, { hw: [add(mid, 0, sh, 0)] })],
       cam: kick(mv(s, f, { pos: Rm(1.7, 1.75, -3.1), look: Rm(1.35, 1.3, 1.8), fov: 48, roll: 0.04 }, { pos: Rm(1.5, 1.7, -2.6), look: Rm(1.35, 1.3, 1.8), fov: 48, roll: -0.03 }), f, W(5, "1939"), 0.8),
       subjects: [["Cyr", head(c), 0.25], ["the official", head(o1), 0.25]] }; },
   // ...from all 48 states to New York.: the board: the map, a line from every state to New York
@@ -218,10 +218,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: kick(mv(s, f, { pos: Rm(0.3, 1.25, -4.6), look: Rm(0, 1.55, 3.9), fov: 58, roll: -0.03 }, { pos: Rm(-0.1, 1.2, -4.1), look: Rm(0, 1.55, 3.9), fov: 58, roll: 0.03 }), f, W(6, "aisle"), 0.7),
       subjects: [["the board", BOARD, 0.3], ["the official", head(a), 0.25], ["the other official", head(b), 0.25]] }; },
   // Then Cyr hung up 50 shades...: the wall of strips, Cyr beside it, two officials looking on
-  shades: (s, f) => { const c = Rm(2.22, 0, 3.4);
+  shades: (s, f) => { const c = Rm(2.42, 0, 3.45);
     return { light: "strips", dof: 0, focus: Rm(0, 1.8, 3.9), key: KEYL,
-      people: [P("cyr", c, "smile", -1, { hw: [add(SP(0), 0.0, -0.25, -0.02)] }), P("off1", Rm(-0.45, 0, 2.2), "smile", 1)],
-      cam: kick(mv(s, f, { pos: Rm(0.75, 1.45, -3.5), look: Rm(0.65, 1.1, 3.9), fov: 56, roll: 0.04 }, { pos: Rm(0.7, 1.45, -3.1), look: Rm(0.65, 1.1, 3.9), fov: 56, roll: -0.03 }), f, W(7, "50"), 0.8),
+      people: [P("cyr", c, "smile", -1, { hw: [add(SP(0), 0.0, -0.25, -0.02)] })],
+      cam: kick(mv(s, f, { pos: Rm(1.1, 1.45, -2.6), look: Rm(1.05, 1.05, 3.9), fov: 56, roll: 0.04 }, { pos: Rm(1.15, 1.45, -2.3), look: Rm(1.15, 1.05, 3.9), fov: 56, roll: -0.03 }), f, W(7, "50"), 0.8),
       subjects: [["the wall", SP(12), 0.1], ["Cyr", head(c), 0.25]] }; },
   // ...from lemon yellow to deep orange-red.: along the strips, lemon (screen left) to red (screen right)
   range: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a)), xc = 1.75 - 3.5 * u;
@@ -245,14 +245,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // "It wasn't because we thought it was beautiful," Cyr said.: Cyr, close, in earnest
   quote: (s, f) => ({ light: "office", dof: 0.8, focus: head(CO), key: KEYL, closeup: true, people: [P("cyr", CO, "smile", 0)], cam: close(s, f, CO, -1), subjects: [["Cyr", head(CO), 0.25]] }),
   // And the red, white and blue buses? He called them "just camouflage.": at first light the yellow bus reads, the red, white and blue one beside it fades into the dark
-  camo: (s, f) => ({ light: "dawn", dof: 0, focus: Rd(14, 1.8, 16), shadowR: 40, buses: [{ k: 0, p: gR(15.6, 20), yaw: PI / 2, paint: "yellow" }, { k: 1, p: gR(12.4, 20), yaw: PI / 2, paint: "rwb" }],
+  camo: (s, f) => ({ light: "dawn", dof: 0, focus: Rd(14, 1.8, 16), shadowR: 40, buses: [{ k: 0, p: gR(15.6, 20), yaw: PI / 2 + 0.5, paint: "yellow" }, { k: 1, p: gR(11.2, 20.5), yaw: PI / 2 + 0.5, paint: "rwb" }],
     cam: kick(mv(s, f, { pos: Rd(14.4, 1.7, 3.6), look: Rd(14.0, 1.9, 16), fov: 46, roll: -0.04 }, { pos: Rd(14.1, 1.7, 4.8), look: Rd(14.0, 1.9, 16), fov: 46, roll: 0.03 }), f, W(9, "camouflage"), 0.8),
     subjects: [["the yellow bus", Rd(15.6, 2.0, 15.9), 0.3], ["the other bus", Rd(12.4, 2.0, 15.9), 0.3]] }),
   // But here's the twist.: today: a yellow bus at the stop, a child climbing aboard
   twist: (s, f) => { const DX = SB - 1.56, n1 = gR(DX + 0.3, DOOR_Z - 0.42);
     return { light: "today", dof: 0.4, focus: add(n1, 0, 1, 0), modern: [{ k: STOPBUS, p: gR(SB, RZ), yaw: PI }],
       people: [P("now1", n1, "smile", -1, { hw: [Rd(DX, 1.0, DOOR_Z - 0.03)] }), P("now2", gR(DX + 1.2, DOOR_Z - 0.9), "smile", -1)],
-      cam: kick(mv(s, f, { pos: Rd(DX + 3.2, 2.1, -2.5), look: Rd(DX + 0.4, 1.15, DOOR_Z), fov: 46, roll: -0.04 }, { pos: Rd(DX + 2.6, 2.0, -2.0), look: Rd(DX + 0.4, 1.15, DOOR_Z), fov: 46, roll: 0.03 }), f, W(10, "twist"), 0.9),
+      cam: kick(mv(s, f, { pos: Rd(DX + 3.2, 2.1, -2.5), look: Rd(DX + 0.4, 0.75, DOOR_Z), fov: 46, roll: -0.04 }, { pos: Rd(DX + 2.6, 2.0, -2.0), look: Rd(DX + 0.4, 0.75, DOOR_Z), fov: 46, roll: 0.03 }), f, W(10, "twist"), 0.9),
       subjects: [["the bus", Rd(SB, 2.2, DOOR_Z), 0.3], ["the child", head(n1, 1.0), 0.2]] }; },
   // No federal law says a school bus has to be yellow.: the board: the federal rule, REQUIRED struck through
   law: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "law", key: KEYL, cam: kick(boardCam(s, f), f, W(10, "law"), 0.9), subjects: [["the rule", BOARD, 0.3]] }),
@@ -313,7 +313,7 @@ export const ITEMS = (): Item[] => ([
   { key: "1939", kind: "stamp", text: "APRIL 1939", f0: W(5, "april"), f1: B("arrive"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "week", kind: "stamp", text: "1 WEEK", f0: W(6, "week"), f1: B("argue"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "50", kind: "stamp", text: "50 SHADES", f0: W(7, "50"), f1: B("shades"), y: 21, rot: -3, bg: YEL, fg: "#1c1a20", size: 130 },
-  { key: "safety", kind: "stamp", text: "SAFETY", f0: A(8) + 2, f1: B("safety"), y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
+  { key: "safety", kind: "stamp", text: "SAFETY", f0: A(8) + 2, f1: W(8, "picked") - 1, y: 21, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "years", kind: "stamp", text: "1939 → 2026", f0: W(11, "90"), f1: B("today"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "480k", kind: "stamp", text: "480,000 BUSES", f0: W(11, "half"), f1: B("depot"), y: 21, rot: 3, bg: YEL, fg: "#1c1a20", size: 110 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
