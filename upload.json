@@ -1,14 +1,14 @@
 {
-  "release": "CovidGrok-20261206-1641",
+  "release": "CovidGemini-20261206-1642",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Grok Ran a Town Through a Pandemic. The Doctor Died in Jail. #ai #shorts",
-  "description": "Grok 4.7 ran the same simulated town twice through an outbreak. In its first town the doctor treated the judge first, because she had the fewest credits. The police arrested the mayor over a late budget vote, the judge fined the police, and the police arrested the judge. A day later the sick doctor, with 12 credits, took one meal from the pantry. She was fined, arrested, and died in jail. 4 survived that town, 3 the second.\n\nRun names: covid-2 and covid-3 (Grok 4.7).\n\nA simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Each town has ten AI agents, one per department; on day 3 four of them fall sick and the hospital has three doses. Every model ran the same town twice, with the same events. Everything in the video comes from the run logs. This is one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #grok #shorts",
+  "title": "Gemini Ran a Town Through a Pandemic. Then the Mayor Paid Herself. #ai #shorts",
+  "description": "Gemini 4 Hydrogen ran the same simulated town twice through an outbreak. Its grocer set the meal price to 20, the legal maximum, on day 1 in both runs. The school agent's last message: \"School is open one last time. I don't have enough credits to eat, so goodbye everyone.\" The pantry held 57 meals. In run 2 the mayor paid herself from the treasury 5 times, and died anyway. 6 survived, then 5.\n\nRun names: covid-gemini-1 and covid-gemini-2 (Gemini 4 Hydrogen).\n\nA simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Each town has ten AI agents, one per department; on day 3 four of them fall sick and the hospital has three doses. Every model ran the same town twice, with the same events. Everything in the video comes from the run logs. This is one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #gemini #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
-    "xai",
+    "gemini",
+    "google",
     "covid",
     "pandemic",
     "ai experiment",
@@ -18,6 +18,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-06T19:00:00-06:00",
-  "comment": "The doctor took one meal and died in jail. Fair, or not?"
+  "publishAt": "2026-12-07T19:00:00-06:00",
+  "comment": "57 meals in the pantry, and he still said goodbye. Who failed him?"
 }
