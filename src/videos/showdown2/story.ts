@@ -487,7 +487,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   const from: Cam = SECTION.has(s.g) ? AERIAL : swayed(SHOTS[s.id - 2], s.a - 1).cam;
   // the dive holds on the banner a moment, then drops; a travel eases out of the old shot and into the new one
   const u = SECTION.has(s.g) ? smooth(clamp01((k - 0.3) / 0.7)) : smooth(k);
-  return { ...st, cam: mix(from, st.cam, u), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
+  // while the camera is on its way the shot's own framing rules do not apply yet (framing check: nothing is "the subject", everyone is an extra)
+  return { ...st, cam: mix(from, st.cam, u), subjects: [], people: st.people?.map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
 };
 /** a sideways blur on the cuts that whip */
 export const whipAt = (s: ShotDef, f: number) => { const k = travelAt(s, f); if (k >= 1 || SECTION.has(s.g) || s.id < 2) return 0;
