@@ -11,6 +11,8 @@ import { shotAt } from "./story";
 import { TOTAL } from "./timeline";
 import { Overlays } from "./Overlays";
 import { Captions } from "./Captions";
+import { SubscribeTag } from "../shared/SubscribeTag";
+import { OUT } from "./world";
 
 export const COVID_FRAMES = TOTAL;
 export const Covid: React.FC = () => {
@@ -22,6 +24,8 @@ export const Covid: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
+      {/* the subscribe end card, as Paradox Town does (Daniel, Dec 6) */}
+      <SubscribeTag total={COVID_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.ellis.o} seed={OUT.ellis.seed} />
       {voice ? <Audio src={staticFile("covid/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

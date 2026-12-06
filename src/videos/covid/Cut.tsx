@@ -60,4 +60,5 @@ export const CovidCut: React.FC<{ ranges: Range[]; voice: string; card?: React.R
 // the parts every COVID short shares: the hook (3 doses for 4 sick, the doctor died in 6 of 8), the setup and the question
 export const HOOK: Range[] = [[0, 297]];
 export const SETUP: Range[] = [[297, 1098]];
-export const END: Range[] = [[4410, 4509]];
+// the question, then its last picture held 2.5 s under the subscribe card (so the slap does not land on the words)
+export const END: Range[] = [[4410, 4584, 4410, 4508]];

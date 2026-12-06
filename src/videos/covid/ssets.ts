@@ -71,7 +71,7 @@ export function buildTown(): TownSet {
     // the sign over the door, centred on it so a head-on shot of the agent reads it whole (the gas station's sits on its canopy)
     if (d !== "gas") { const sx = DOOR[d]; b.add(B(sx - 2.3, 2.84, FZ - 0.1, sx + 2.3, 3.76, FZ), trim); face(G, 4.4, 0.8, sx, 3.3, FZ - 0.12, pic(signTex(L.sign, L.bg, L.fg))); }
     // the door
-    const dx = DOOR[d]; b.add(B(dx - 0.9, 0, FZ - 0.05, dx + 0.9, 2.45, FZ), trim); b.add(B(dx - 0.72, 0, FZ - 0.08, dx + 0.72, 2.3, FZ), doorM);
+    const dx = DOOR[d]; b.add(B(dx - 0.9, 0, FZ - 0.05, dx + 0.9, 2.45, FZ), trim); b.add(B(dx - 0.72, 0, FZ - 0.1, dx + 0.72, 2.3, FZ), doorM); // in front of the footing (flush faces flickered)
     // windows: a frame in the wall; lit glass while the department is open, dark glass once it has closed
     const og = new THREE.Group(), cg = new THREE.Group(); open[d] = og; closed[d] = cg; G.add(og, cg);
     for (const wx of L.wins) { const ww = d === "gas" ? 3.0 : 1.5; b.add(B(x + wx - ww / 2 - 0.1, 1.25, FZ - 0.05, x + wx + ww / 2 + 0.1, 2.75, FZ), trim);
