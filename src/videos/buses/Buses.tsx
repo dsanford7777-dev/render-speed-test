@@ -1,5 +1,5 @@
-// "The temporary guests" (Paradox Town Short #29): two nations on one reservation, Wind River, 1878 to today. One persistent 3D
-// canvas posed per frame (View3D), name tags and stamps, captions on top. Narration is muxed in later (public/windriver/voice.mp3).
+// "Why school buses are yellow" (Paradox Town Short #31): Frank Cyr's 1939 conference and the 50 paint strips. One persistent
+// 3D canvas posed per frame (View3D), name tags and stamps, captions on top. Narration is muxed in later (public/buses/voice.mp3).
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
@@ -9,7 +9,7 @@ import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
 
-export const WINDRIVER_FRAMES = TOTAL;
+export const BUSES_FRAMES = TOTAL;
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 const INK = "#120c16";
 
@@ -44,7 +44,7 @@ const Overlays: React.FC = () => {
   );
 };
 
-export const WindRiver: React.FC = () => {
+export const Buses: React.FC = () => {
   const f = useCurrentFrame(), kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
   if (!kit) return null;
@@ -54,7 +54,7 @@ export const WindRiver: React.FC = () => {
       <Overlays />
       <Captions />
       <SubscribeTag total={TOTAL} />
-      {voice ? <Audio src={staticFile("windriver/voice.mp3")} /> : null}
+      {voice ? <Audio src={staticFile("buses/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
 };

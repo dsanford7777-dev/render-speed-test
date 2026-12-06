@@ -1,9 +1,9 @@
-// The Wind River world: two sets (dsets.ts), only the one in shot is switched on.
+// The school bus world: two sets (dsets.ts), only the one in shot is switched on.
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source,
-// characters cast real shadows (a shadow twin turned to the light), grass near the camera across the valley.
-// Posed per frame: people (standing, kneeling, walking in profile), horses with riders (hayes/horse.ts), the buffalo,
-// the reservation sign's two boards, the map board's page, paper cards and puffs of smoke.
-// Respectful throughout: both nations are shown in the everyday dress of their time; nobody is shown hurt or fighting.
+// characters cast real shadows (a shadow twin turned to the light).
+// Posed per frame: people (standing, walking in profile, sitting in a truck bed or a wagon), the buses (1930s, repainted
+// per shot, or today's), the farm truck, the wheat wagon and its team (hayes/horse.ts), the board's page, the frame round
+// the picked paint strip, paper cards.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, rideUp, RIDE_DX } from "../bridge/toon";
@@ -15,9 +15,10 @@ import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, VALLEY_SUN, valleyY } from "./place";
-import { buildValley, buildRoom, ValleySet, RoomSet, RoomKind, SOLIDS, UP, isUp } from "./dsets";
-import { formTex } from "./dpaint";
+import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
+import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
+import { Bus, Truck, Wagon } from "./vehicles";
+import { formTex, stripCardTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -28,80 +29,63 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
-  // the valley, 1868-1878: a clear, dry day under the range (the shade kept near neutral, never blue)
-  valley: { ...D, fogNear: 220, fogFar: 1900, lit: [1.38, 1.3, 1.12], shade: [0.48, 0.47, 0.52], lift: [0.06, 0.06, 0.075], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.68, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#8a8a5c", fog: "#dcdccc" },
-  // the same valley late in the day: the years going by
-  valleydusk: { ...D, fogNear: 200, fogFar: 1700, lit: [1.26, 1.0, 0.8], shade: [0.44, 0.38, 0.4], lift: [0.065, 0.052, 0.058], charTint: [1.06, 0.94, 0.86], sideTint: [0.9, 0.86, 0.9], hemiI: 0.6, sunI: 1.9, sunCol: "#ffb878", sky: "#8a86a8", ground: "#6a5a44", fog: "#d8b494" },
-  // the valley today
+  // the prairie in the 1930s: a clear spring morning (the shade kept near neutral, never blue)
+  road: { ...D, fogNear: 220, fogFar: 1900, lit: [1.38, 1.3, 1.12], shade: [0.48, 0.47, 0.52], lift: [0.06, 0.06, 0.075], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.68, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#7a8a58", fog: "#dcdccc" },
+  // the same road at first light: low warm sun, dim (the yellow still reads)
+  dawn: { ...D, fogNear: 120, fogFar: 1300, lit: [1.0, 0.82, 0.7], shade: [0.34, 0.31, 0.36], lift: [0.05, 0.045, 0.055], charTint: [1.04, 0.92, 0.86], sideTint: [0.88, 0.84, 0.9], hemiI: 0.5, sunI: 1.5, sunCol: "#ffb070", sky: "#7a7898", ground: "#4a4a3a", fog: "#b89a8a" },
+  // today
   today: { ...D, fogNear: 240, fogFar: 2200, lit: [1.4, 1.33, 1.18], shade: [0.47, 0.48, 0.56], lift: [0.06, 0.06, 0.08], charTint: [1.01, 0.99, 0.96], sideTint: [0.9, 0.91, 0.95], hemiI: 0.68, sunI: 2.35, sunCol: "#fff4e4", sky: "#98c0ea", ground: "#7a8a58", fog: "#d8e2e6" },
-  // Washington: daylight from tall windows
-  washington: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.04, 0.96], shade: [0.34, 0.33, 0.36], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.62, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
-  // the agency office: a small window and a lamp
-  agency: { ...D, fogNear: 30, fogFar: 200, lit: [1.04, 0.98, 0.86], shade: [0.31, 0.29, 0.29], lift: [0.048, 0.044, 0.05], charTint: [1.04, 0.97, 0.9], sideTint: [0.92, 0.88, 0.86], hemiI: 0.56, sunI: 0, sunCol: "#ffe8c0", sky: "#b8a888", ground: "#4a3a2c", fog: "#1e1814" },
-  // the Supreme Court
-  court: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.03, 0.95], shade: [0.33, 0.32, 0.35], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.62, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#5a4a3c", fog: "#2a2420" },
-  // the map board
+  // the conference room: daylight from tall windows
+  college: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.04, 0.96], shade: [0.34, 0.33, 0.36], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.62, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
+  // Cyr's office: a window and a lamp
+  office: { ...D, fogNear: 30, fogFar: 200, lit: [1.06, 1.0, 0.9], shade: [0.33, 0.31, 0.32], lift: [0.05, 0.047, 0.052], charTint: [1.03, 0.98, 0.92], sideTint: [0.92, 0.89, 0.88], hemiI: 0.6, sunI: 0, sunCol: "#ffe8c0", sky: "#b8b098", ground: "#4a3a2c", fog: "#1e1a16" },
+  // the wall of paint strips: even daylight, so the colours read true
+  strips: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.0], shade: [0.38, 0.37, 0.39], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d8d0c0", ground: "#6a5a48", fog: "#2a2420" },
+  // the board
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { valley: "#dcdccc", valleydusk: "#d8b494", today: "#d8e2e6", washington: "#2a2420", agency: "#1e1814", court: "#2a2420", board: "#2a2420" };
-const SUN: Record<Light, V3> = { valley: VALLEY_SUN, valleydusk: [-0.74, 0.3, -0.6], today: VALLEY_SUN, washington: [0, 1, 0], agency: [0, 1, 0], court: [0, 1, 0], board: [0, 1, 0] };
-type SetKey = "valley" | "room";
-const SETOF: Record<Light, SetKey> = { valley: "valley", valleydusk: "valley", today: "valley", washington: "room", agency: "room", court: "room", board: "room" };
-const ROOMOF: Partial<Record<Light, RoomKind>> = { washington: "washington", agency: "agency", court: "court", board: "board" };
+const BG: Record<Light, string> = { road: "#dcdccc", dawn: "#b89a8a", today: "#d8e2e6", college: "#2a2420", office: "#1e1a16", strips: "#2a2420", board: "#2a2420" };
+const SUN: Record<Light, V3> = { road: ROAD_SUN, dawn: DAWN_SUN, today: ROAD_SUN, college: [0, 1, 0], office: [0, 1, 0], strips: [0, 1, 0], board: [0, 1, 0] };
+type SetKey = "road" | "room";
+const SETOF: Record<Light, SetKey> = { road: "road", dawn: "road", today: "road", college: "room", office: "room", strips: "room", board: "room" };
+const ROOMOF: Partial<Record<Light, RoomKind>> = { college: "college", office: "office", strips: "strips", board: "board" };
 /** lamp-lit sets: characters take light from the point lights, their shadows fall from the key lamp */
-const LAMPLIT = new Set<Light>(["washington", "agency", "court", "board"]);
+const LAMPLIT = new Set<Light>(["college", "office", "strips", "board"]);
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
-/** a man of either nation in the 1870s as the photographs of the time show him at a council or in Washington: a cloth
- *  coat and shirt, his hair worn long (drawn as dark hair), no costume */
-const MAN = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a3640", boots: "#6a4a30", hat: "hair", hair: "#1a1414", buttons: jacket, skin: "#b07c54", shirt: "#e8dcc4", ...extra });
-/** a woman: a cloth dress and a shawl-coloured top */
-const WOMAN = (dress: string, top: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket: top, pants: "#3a2a2a", boots: "#6a4a30", hat: "hair", hair: "#1a1414", dress, buttons: top, skin: "#a87048", ...extra });
-/** a Washington man of the 1860s-70s: a dark frock coat, a white collar */
-const DC = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#2a2a30", boots: "#1a1618", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#1e1a22", ...extra });
-/** a cavalry trooper of 1878: the dark blue blouse, sky-blue trousers, a forage cap */
-const TROOPER = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#2c3a5e", pants: "#7f9cc4", boots: "#2a2220", hat: "cap", cap: "#27324e", buttons: "#d8b04a", skin: "#f0d2b0", ...extra });
-/** a man of the 1930s in a suit */
+/** a man of the 1930s in a suit and tie */
 const SUIT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: jacket, boots: "#2a1e18", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#3a2a4a", ...extra });
+/** a farm child of the 1930s: overalls or a plain dress, a cap or bare head */
+const KID = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a4a6a", boots: "#4a3020", hat: "hair", hair: "#6a4a2c", buttons: jacket, skin: "#f0d2b0", build: "kid", ...extra });
 const OUT: Record<string, Who> = {
-  // Washakie, chief of the Eastern Shoshone, in his seventies in 1878: white hair, a dark blue coat
-  washakie: who(MAN("#34507a", { hair: "#8e8a86", skin: "#b07c54", build: "stout" }), 801, "washakie"),
-  // Black Coal and Sharp Nose, chiefs of the Northern Arapaho (Sharp Nose in the Army scout's blue coat he was photographed in)
-  blackcoal: who(MAN("#6a3a2e", { skin: "#a87048" }), 802, "blackcoal"),
-  sharpnose: who(MAN("#2c3a5e", { buttons: "#d8b04a", skin: "#b8805a", pants: "#4a4a58" }), 803, "sharpnose"),
-  // Shoshone people of the camp
-  sh1: who(MAN("#5a6a3a", { skin: "#b8805a" }), 811, "sh1"), sh2: who(WOMAN("#6a3a5a", "#8a2a2a"), 812, "sh2"), sh3: who(MAN("#7a5a3a", { skin: "#a87048", hair: "#2a2220" }), 813, "sh3"),
-  shkid: who({ ...MAN("#c8943a"), build: "kid" }, 814, "shkid"),
-  // Arapaho people on the road and in their camp
-  ar1: who(WOMAN("#3a4a6a", "#7a5a2a"), 821, "ar1"), ar2: who(MAN("#4a4a3a", { skin: "#b8805a" }), 822, "ar2"), ar3: who(MAN("#5a3a4a", { skin: "#a87048", hair: "#55504c" }), 823, "ar3"),
-  arkid: who({ ...MAN("#a8523a"), build: "kid" }, 824, "arkid"), ar4: who(WOMAN("#5a3a2a", "#3a5a4a", { hair: "#55504c" }), 825, "ar4"),
-  // the treaty commissioner of 1868, President Hayes in 1877 (a full beard), the agent on the reservation
-  commissioner: who(DC("#2e2e3a", { moustache: "#5a4030", hair: "#5a4030", build: "stout" }), 831, "commissioner"),
-  hayes: who(DC("#22222a", { beard: "#8a7c6c", hair: "#8a7c6c", tie: "#1e1a22" }), 832, "hayes"),
-  agent: who(DC("#5a4a36", { moustache: "#3a2a1e", hair: "#3a2a1e", tie: "#3a2a1e" }), 833, "agent"),
-  // the escort
-  trooper1: who(TROOPER({ moustache: "#5a4030" }), 841, "trooper1"), trooper2: who(TROOPER({ skin: "#e8c4a0" }), 842, "trooper2"),
-  // the 1930s: the Shoshone's lawyer and two men of the Shoshone business council in suits and hats
-  lawyer: who(SUIT("#5a5a62", { glasses: true, hair: "#6a5a4a" }), 851, "lawyer"),
-  shd1: who(SUIT("#3a3a44", { skin: "#b07c54", hair: "#1a1414", hat: "cowboy", cap: "#2a2422" }), 852, "shd1"), shd2: who(SUIT("#4a3a30", { skin: "#a87048", hair: "#55504c", tie: "#6a2a2a" }), 853, "shd2"),
-  // the justices: black robes
-  j1: who({ jacket: "#1a1a20", pants: "#1a1a20", boots: "#1a1618", hat: "hair", hair: "#d8d4cc", buttons: "#1a1a20", skin: "#f0d2b0", shirt: "#f6f2e8", glasses: true }, 861, "j1"),
-  j2: who({ jacket: "#1a1a20", pants: "#1a1a20", boots: "#1a1618", hat: "hair", hair: "#9a9088", buttons: "#1a1a20", skin: "#eec6a2", shirt: "#f6f2e8", moustache: "#9a9088" }, 862, "j2"),
-  j3: who({ jacket: "#1a1a20", pants: "#1a1a20", boots: "#1a1618", hat: "hair", hair: "#e6e2da", buttons: "#1a1a20", skin: "#f2d4b4", shirt: "#f6f2e8" }, 863, "j3"),
-  // the Arapaho in the 1930s
-  ar30: who(SUIT("#4a4234", { skin: "#a87048", hair: "#55504c", tie: undefined, hat: "cowboy", cap: "#3a3028" }), 871, "ar30"), ar30w: who(WOMAN("#4a3a5a", "#7a3a3a", { hair: "#55504c" }), 872, "ar30w"),
-  // today: one from each nation, in everyday clothes
-  now1: who({ jacket: "#3a5a8a", pants: "#3a4a6a", boots: "#5a3a24", hat: "cap", cap: "#2a2a30", buttons: "#3a5a8a", skin: "#b07c54", hair: "#1a1414", shirt: "#f2f2f2" }, 881, "now1"),
-  now2: who({ jacket: "#a83a2e", pants: "#3a3a44", boots: "#3a2a1e", hat: "hair", hair: "#1a1414", buttons: "#a83a2e", skin: "#a87048", shirt: "#f2f2f2" }, 882, "now2"),
-  man: who(MAN("#5a5a5a"), 899, "man"),
+  // Frank W. Cyr, 39 in 1939, professor of rural education at Teachers College: brown hair, a brown suit
+  cyr: who(SUIT("#5a4634", { hair: "#4a3424", tie: "#7a2a24" }), 701, "cyr"),
+  // the state officials at the conference
+  off1: who(SUIT("#2a2a32", { hair: "#8e8a86", build: "stout", moustache: "#8e8a86" }), 711, "off1"),
+  off2: who(SUIT("#3a3a44", { hair: "#3a2a1e", glasses: true, tie: "#2a3a5a" }), 712, "off2"),
+  off3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a" }), 713, "off3"),
+  // the farmer leading the wagon team: overalls, a work shirt, a fedora
+  farmer: who({ jacket: "#3a5a8a", pants: "#3a5a8a", boots: "#4a3020", hat: "fedora", cap: "#5a4a3a", buttons: "#3a5a8a", skin: "#eec6a2", hair: "#5a4030", shirt: "#c8b890", braces: "#2a3a5a" }, 721, "farmer"),
+  // the children
+  k1: who(KID("#c8b890", { braces: "#3a5a8a", hat: "cap", cap: "#5a4a3a" }), 731, "k1"),
+  k2: who(KID("#b8473a", { dress: "#b8473a", hair: "#a8743a" }), 732, "k2"),
+  k3: who(KID("#5a7a9a", { hair: "#3a2a20" }), 733, "k3"),
+  k4: who(KID("#d8c070", { dress: "#5a8a5a", hair: "#2a1e18" }), 734, "k4"),
+  k5: who(KID("#8a5a3a", { braces: "#3a4a6a", hair: "#c89a5a" }), 735, "k5"),
+  // today: two children with backpacks drawn as plain coats
+  now1: who(KID("#3a6ab0", { pants: "#2a3a5a", hair: "#2a1e18", skin: "#b07c54" }), 741, "now1"),
+  now2: who(KID("#e05a4a", { dress: "#6a4a9a", hair: "#3a2a20", skin: "#f0c8a0" }), 742, "now2"),
+  // the homesteader's wife at the sod house (Cyr's mother, 1900): a long dress, hair up
+  ma: who({ jacket: "#6a5a7a", pants: "#6a5a7a", boots: "#3a2a20", hat: "hair", hair: "#5a3a24", buttons: "#6a5a7a", skin: "#f0d2b0", dress: "#6a5a7a" }, 722, "ma"),
+  man: who(SUIT("#5a5a5a"), 799, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
 for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
-/** the horses: the two troopers' and a pack horse led by the Arapaho */
-export const HORSES = [{ coat: COATS.bay, key: "wr1", cloth: "#27324e" }, { coat: COATS.chestnut, key: "wr2", cloth: "#27324e" }, { coat: COATS.grey, key: "wr3", cloth: "#7a5a32" }];
+/** the wagon team: two work horses */
+export const HORSES = [{ coat: COATS.bay, key: "bs1", cloth: "#5a3a26" }, { coat: COATS.chestnut, key: "bs2", cloth: "#5a3a26" }];
 /** how far below a standing figure a kneeling one carries its head (metres) */
 export const KNEEL_DROP = 0.4;
 
@@ -119,13 +103,14 @@ class CardPool {
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
 
-export class WrWorld {
+export class BsWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private valley: ValleySet; private room: RoomSet;
+  private road: RoadSet; private room: RoomSet;
+  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon();
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -140,13 +125,16 @@ export class WrWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.valley = buildValley(); this.room = buildRoom();
-    R.add(this.valley.group, this.room.group);
-    this.grass = new Grass(this.valley.group, this.valley.turf, 0.8);
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK) };
+    this.road = buildRoad(); this.room = buildRoom();
+    R.add(this.road.group, this.room.group);
+    this.grass = new Grass(this.road.group, this.road.turf, 0.8);
+    for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
+    for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
+    for (const v of [this.truck, this.wagon]) { v.g.visible = false; R.add(v.g); }
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
-    for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
+    for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.rider(false, false); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -176,16 +164,19 @@ export class WrWorld {
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    const V_ = this.valley;
-    V_.group.visible = set === "valley"; this.room.group.visible = set === "room";
-    UP.ara = !!st.araCamp; UP.sign = !!st.sign;
-    if (set === "valley") { V_.skies.day.visible = light === "valley"; V_.skies.dusk.visible = light === "valleydusk"; V_.skies.today.visible = light === "today"; this.grass.update(cam);
-      V_.ara.visible = !!st.araCamp; V_.sign.visible = !!st.sign; V_.signOld.visible = st.sign === "old"; V_.signNew.visible = st.sign === "new";
-      V_.bison.forEach((g, i) => { const q = st.bison?.[i]; g.visible = !!q && q.a > 0.01; if (q) { g.position.set(...q.p); g.rotation.y = q.yaw; for (let k = 0; k < 3; k++) V_.bisonMat[i * 3 + k].opacity = q.a; } }); }
+    const R_ = this.road;
+    R_.group.visible = set === "road"; this.room.group.visible = set === "room";
+    if (set === "road") { for (const k of ["day", "dawn", "today"] as const) R_.skies[k].visible = (light === "road" ? "day" : light) === k; R_.depot.visible = light === "today"; this.grass.update(cam); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
-      Rm.lamp.intensity = kind === "agency" ? 13 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "agency" ? 10 : 11;
-      const pg = Rm.pages[st.page ?? "where"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
+      Rm.lamp.intensity = kind === "office" ? 12 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "board" || kind === "strips" ? 6 : 11;
+      Rm.ring.visible = !!st.ring;
+      const pg = Rm.pages[st.page ?? "states"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
+    // ---------------- vehicles ----------------
+    this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); });
+    this.modern.forEach((b, i) => { const q = st.modern?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); });
+    this.truck.g.visible = !!st.truck; if (st.truck) { this.truck.g.position.set(...st.truck.p); this.truck.g.rotation.set(0, st.truck.yaw, 0); }
+    this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -294,9 +285,14 @@ export class WrWorld {
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
-    const set = SETOF[st.light], ground = (x: number, z: number) => set === "valley" ? valleyY(x - SET.valley[0], z) : -1e9;
-    // nobody stands in a lodge, a wall of the agency or a sign post
-    if (set === "valley") for (const q of this.lastPeople) { if (SOLIDS.some(([sx, sz, r, tag]) => isUp(tag) && Math.hypot(q.p[0] - sx, q.p[2] - sz) < r * 0.9)) out.push(`${q.name}: standing in a lodge, a wall or a post`); }
+    const set = SETOF[st.light], ground = (x: number, z: number) => set === "road" ? roadY(x - SET.road[0], z) : -1e9;
+    // nobody stands in a building or inside a vehicle (riders in a truck bed or a wagon box are marked air and checked by eye)
+    if (set === "road") { const inV = (q: { p: V3 }, c: V3, yaw: number, x0: number, x1: number, hw: number) => { const dx = q.p[0] - c[0], dz = q.p[2] - c[2], lx = dx * Math.cos(yaw) - dz * Math.sin(yaw), lz = dx * Math.sin(yaw) + dz * Math.cos(yaw); return lx > x0 && lx < x1 && Math.abs(lz) < hw; };
+      for (const q of st.people ?? []) { if (q.air) continue;
+        if (BLOCKS.some(([x0, x1, z0, z1]) => q.p[0] > x0 && q.p[0] < x1 && q.p[2] > z0 && q.p[2] < z1)) out.push(`${q.who}: standing inside a building`);
+        for (const b of [...(st.buses ?? []), ...(st.modern ?? [])]) if (inV(q, b.p, b.yaw, -5.7, 4.2, 1.25)) out.push(`${q.who}: standing inside a bus`);
+        if (st.truck && inV(q, st.truck.p, st.truck.yaw, -2.9, 3.3, 1.05)) out.push(`${q.who}: standing inside the truck`);
+        if (st.wagon && inV(q, st.wagon.p, st.wagon.yaw, -1.9, 4.7, 0.8)) out.push(`${q.who}: standing inside the wagon`); } }
     // everyone stands on the ground of their set (not sunk into it, not floating)
     if (set !== "room") for (const q of st.people ?? []) { if (q.air) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky

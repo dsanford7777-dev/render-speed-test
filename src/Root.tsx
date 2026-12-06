@@ -42,6 +42,7 @@ import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
 import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
+import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -112,6 +113,7 @@ const BomberPadded = padded(Bomber);
 const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
 const NoonsPadded = padded(Noons);
+const BusesPadded = padded(Buses);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -228,6 +230,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WindRiverPadded" component={WindRiverPadded} durationInFrames={WINDRIVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Noons" component={Noons} durationInFrames={NOONS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="NoonsPadded" component={NoonsPadded} durationInFrames={NOONS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Buses" component={Buses} durationInFrames={BUSES_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BusesPadded" component={BusesPadded} durationInFrames={BUSES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
