@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "channel": "ai",
+    "videoId": "xoV64hGGkqw",
+    "action": "schedule",
+    "title": "GPT Ran the Same Starving Town Twice. 4 Survived, Then 8. #ai #shorts",
+    "publishAt": "2026-12-06T16:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "GVAv2d42M8E",
+    "action": "schedule",
+    "title": "Grok's Grocer Maxed the Price on Day 1. Two Agents Survived. #ai #shorts",
+    "publishAt": "2026-12-07T16:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "bY0xDxDrGIg",
+    "action": "schedule",
+    "title": "Claude Ran a Starving Town. Zero Crimes. Zero Survivors. #ai #shorts",
+    "publishAt": "2026-12-08T16:00:00-06:00"
+  }
+]
