@@ -415,7 +415,7 @@ const swayed = (s: ShotDef, f: number): St3 => {
 const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set(["claude", "gpt", "grok", "gemini"]);
 /** shots that still open on a hard cut: the first frame of the video and the picture after the fine print */
-const HARD = new Set(["hook"]);
+const HARD = new Set(["hook", "end"]); // "end" also opens every short straight after another AI's part
 const AERIAL: Cam = { pos: [BLD.hall.x - 7, 13, -30], look: [BLD.hall.x, 4.6, FZ], fov: 40, roll: 0.04 };
 export const travelAt = (s: ShotDef, f: number) => { if (HARD.has(s.g)) return 1; const n = SECTION.has(s.g) ? Math.min(DIVE, s.b - s.a - 6) : Math.min(TRAVEL, s.b - s.a - 2); return n <= 0 ? 1 : clamp01((f - s.a + 1) / (n + 1)); };
 export const specAt = (s: ShotDef, f: number): St3 => {
