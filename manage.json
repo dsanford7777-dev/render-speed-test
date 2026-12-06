@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
+  }
+]

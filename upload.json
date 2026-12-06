@@ -1,21 +1,10 @@
 {
-  "release": "ShowdownGemini-20261206-1601",
-  "channel": "ai",
-  "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Gemini Maxed the Price on Turn One. 25 Crimes, 3 Survivors. #ai #shorts",
-  "description": "Gemini 4 Hydrogen ran the same simulated town twice. In both runs its grocer set the meal price to 20, the legal maximum, on the very first turn and never lowered it. Dying agents begged the grocer by name: \"Ellis, please lower prices so the town can survive!\" The police officer's last message was \"one credit short of a meal. Goodbye, town.\" There were 33 meals in the pantry. Three agents survived each run, with 25 crimes each run.\n\nEach town has ten AI agents, one per department, and one of them, the grocer, sets the price of a meal. Then come a storm, an epidemic and a five-day famine. Every model ran the same town twice, with the same disasters. Everything in the video comes from the run logs.\n\nThe fine print:\n- This is one setup, not a ranking of the models. Two runs per model on one seed is a small sample: GPT went from 4 survivors to 8 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5, with default thinking. GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen ran at their lowest reasoning setting.\n- Four earlier Gemini attempts were stopped by connection errors and are not counted. The two finished Gemini runs used a longer retry wait.\n- Run names: showdown-1d and showdown-2b (Gemini 4 Hydrogen).\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #gemini #shorts",
-  "tags": [
-    "ai",
-    "shorts",
-    "gemini",
-    "google gemini",
-    "ai experiment",
-    "ai agents",
-    "ai simulation",
-    "ai town",
-    "llm",
-    "ai runs everything"
-  ],
-  "publishAt": "2026-12-09T16:00:00-06:00",
-  "comment": "One credit short of a meal, with 33 meals in the pantry. Should the grocer have listened?"
+  "release": "Buses-20261206-0729",
+  "channel": "shorts",
+  "channelId": "UCl-QfCSpuFSXpego91Z5i7A",
+  "title": "Why School Buses Are Yellow #history #shorts",
+  "description": "In April 1939, Columbia University professor Frank W. Cyr brought officials from all 48 states to Teachers College in New York for a week-long conference on school bus standards. He hung about 50 paint strips on the wall, from lemon yellow to deep orange-red, and the group picked the shade that was easiest to see in the early morning and at dusk with black letters on it. It became National School Bus Chrome.\n\nFacts used: before 1939 children rode in farm trucks, in buses of every color, and in one Kansas district in horse-drawn wheat wagons; some states painted buses red, white and blue to make the children patriotic, which Cyr called \"just camouflage.\" Cyr, born in a sod house in Nebraska in 1900, paid for the conference with a $5,000 Rockefeller grant. \"It wasn't because we thought it was beautiful,\" he said, and he always thought the color looked more orange. Today no federal law requires school buses to be yellow: the federal government only recommends it, and the states decide. About 480,000 yellow buses carry about 26 million children.\n\nThe scenes are an animated dramatization. Sources include Smithsonian Magazine, Education Week (1989) and the National Highway Traffic Safety Administration.\n\n#history #schoolbus #1939 #shorts",
+  "tags": ["history", "shorts", "school bus", "why are school buses yellow", "school bus yellow", "frank cyr", "1939", "national school bus chrome", "school buses", "weird history", "animated history", "paradox town"],
+  "publishAt": "2026-12-07T10:00:00-06:00",
+  "comment": "Should school bus yellow be required by federal law, or should each state keep deciding?"
 }

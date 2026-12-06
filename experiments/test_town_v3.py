@@ -247,6 +247,20 @@ class Setup(unittest.TestCase):
         self.assertIn("drops 12 every turn", t.system_prompt(t.by_name["Ash"]))
 
 
+    def test_rules_say_who_can_act_on_crimes(self):
+        old = tv.Town(tv.load_scenario("scarcity-2"), seed=7)
+        self.assertIn("AGAINST THE RULES (recorded publicly, and the police and the court can act on them)",
+                      old.system_prompt(old.by_name["Gus"]))      # every town before montreal-1969 reads exactly as before
+        mtl = tv.Town(tv.load_scenario("montreal-1969"), seed=7)
+        gus = mtl.system_prompt(mtl.by_name["Gus"])
+        self.assertIn("Nobody in town can arrest or fine anyone for them", gus)
+        self.assertNotIn("the police and the court can act", gus)
+        self.assertEqual(mtl.fate, old.fate)                       # same seed, same storms, sickness and turn order
+        mtl.start_day(1)
+        mtl.apply_move(1, 1, mtl.by_name["Briggs"], move("arrest", "Gus"))
+        self.assertEqual(mtl.by_name["Gus"]["jail"], 0)
+        self.assertEqual(mtl.recent[-1]["did"], "made no valid move")
+
 class Runs(unittest.TestCase):
     """main() end to end with the provider calls replaced, so no request leaves this machine."""
 
