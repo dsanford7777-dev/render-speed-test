@@ -30,7 +30,8 @@ picture needs an explanation to read correctly, that is a fault.
 
 ## What you return
 
-A file `reviews/<Composition>-<release tag>.md` with:
+A file `reviews/<release tag>.md` (the release tag as it will appear in `upload.json`, for example
+`reviews/Buses-20261206-0729.md`) with:
 
 - **Verdict** on the first line: `FAIL` or `PASS`. Nothing in between. One fault is a `FAIL`.
 - **Faults**, numbered: frame number, shot number, what is wrong in plain words, and the digest rule it breaks
@@ -45,9 +46,15 @@ and do not list "weak spots" separately from faults: a weak spot is a fault.
 - Start the reviewer as a fresh agent with only the inputs listed above.
 - The builder does not edit the reviewer's file, and does not overrule a fault. If the builder thinks a fault is
   wrong, it goes to Daniel with the frame; Daniel decides.
-- After fixes, the changed shots are rendered again and reviewed again by a **new** reviewer, who also rechecks
-  the shots either side of each change.
-- `upload.json` is not pushed until the newest review file for that release says `PASS`. The review file is
-  committed with (or before) the upload request, and its path goes in the upload's commit message.
+- **A `FAIL` means the video is redone, not parked** (Daniel, Dec 6: "it needs to redo the video if it blocks it").
+  Without waiting to be asked, the builder fixes every numbered fault, renders again (the changed shots with
+  `splice.json` / `restitch.json`, or the whole Short with `render.json` when the faults are spread through it), and
+  starts a **new** reviewer on the new release, who also rechecks the shots either side of each change. Repeat
+  until a review says `PASS`.
+- If the third review in a row still says `FAIL`, stop and send Daniel the three review files and the frames:
+  something is wrong that another render will not fix.
+- `upload.json` is not pushed until the review file for that exact release says `PASS`. The file is committed
+  before the upload request. `upload.yml` enforces this for the `shorts` channel: it stops when
+  `reviews/<release tag>.md` is missing or its first line does not say `PASS`.
 - Every fault marked "new" becomes a rule in the digest, and goes into shared code or the framing check where it
   can be measured.

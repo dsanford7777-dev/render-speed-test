@@ -43,6 +43,21 @@ jobs:
             echo "Already uploaded: $(grep "^$KEY " uploads.log). Add \"force\": true to upload it again." | tee -a $GITHUB_STEP_SUMMARY
             exit 1
           fi
+      - name: Stop if the independent review has not passed (Paradox Town Shorts)
+        # Dec 6, 2026 (Daniel): a Short is not uploaded until a fresh reviewer has passed it (see REVIEW.md).
+        if: steps.cfg.outputs.channel == 'shorts' && steps.cfg.outputs.release != 'test'
+        run: |
+          F="reviews/${{ steps.cfg.outputs.release }}.md"
+          if [ ! -f "$F" ]; then
+            echo "Blocked: no independent review at $F. Run the review in REVIEW.md on this release, commit the file, then push upload.json again." | tee -a $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+          FIRST="$(grep -m1 -v '^[[:space:]]*$' "$F" || true)"
+          if ! echo "$FIRST" | grep -qw PASS || echo "$FIRST" | grep -qw FAIL; then
+            echo "Blocked: $F does not say PASS on its first line (it says: $FIRST). Fix every fault, render again, and have a new reviewer look (REVIEW.md)." | tee -a $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+          echo "Independent review passed: $F" | tee -a $GITHUB_STEP_SUMMARY
       - name: Download the video (and thumbnail) from the release
         env:
           GH_TOKEN: ${{ github.token }}
