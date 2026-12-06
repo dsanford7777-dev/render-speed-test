@@ -427,7 +427,10 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   // while the camera is on its way the shot's own framing rules do not apply yet (framing check: nothing is "the subject", everyone is an extra)
   // a long travel arcs up over the heads on the pavement instead of flying through them
   const c = mix(from, st.cam, u), far = Math.hypot(from.pos[0] - st.cam.pos[0], from.pos[2] - st.cam.pos[2]), lift = SECTION.has(s.g) ? 0 : Math.min(3, far * 0.25) * Math.sin(Math.PI * u);
-  return { ...st, cam: { ...c, pos: [c.pos[0], c.pos[1] + lift, c.pos[2]] }, subjects: [], people: st.people?.map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
+  const pos: V3 = [c.pos[0], c.pos[1] + lift, c.pos[2]];
+  // anyone the path passes right over is left out for those few blurred frames (else they fill the lens)
+  const clear = (q: Person3) => Math.hypot(q.p[0] - pos[0], q.p[1] + 1.2 - pos[1], q.p[2] - pos[2]) > 2.6;
+  return { ...st, cam: { ...c, pos }, subjects: [], people: st.people?.filter(clear).map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
 };
 /** a sideways blur on the cuts that whip */
 export const whipAt = (s: ShotDef, f: number) => { const k = travelAt(s, f); if (k >= 1 || SECTION.has(s.g) || s.id < 2) return 0;
