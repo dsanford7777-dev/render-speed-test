@@ -1,10 +1,23 @@
 {
-  "release": "Covid-20261206-0726",
+  "release": "CovidGrok-20261206-1641",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Four AIs Ran a Town Through a Pandemic. 3 Doses, 4 Sick. #ai #shorts",
-  "description": "A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Four AI models each ran the same simulated town through an outbreak: four people fell sick on day 3 and the hospital had three doses. Each town has ten AI agents, one per department, and the grocer sets the price of a meal. Two runs per model, the same events every time. Everything in the video comes from the run logs.\n\nSurvivors out of 10, run one and run two:\nClaude Haiku 5.5: 8 and 5\nGPT-6.1 Terra: 4 and 7\nGemini 4 Hydrogen: 6 and 5\nGrok 4.7: 4 and 3\n\nIn all eight towns the school agent died, and the doctor died in six. No mayor gave any of the 200 relief credits to anyone else.\n\nThe fine print:\n- This is a showdown under one setup, not a ranking of the models.\n- Two runs per model on one seed is a small sample. Claude went from 8 survivors to 5 and GPT from 4 to 7 on identical rules.\n- Claude ran as its smallest model, Haiku 5.5.\n- Run names: covid-1 and covid-claude-2 (Claude), covid-2 and covid-3 (GPT and Grok), covid-gemini-1 and covid-gemini-2 (Gemini).\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #claude #chatgpt #gemini #grok #shorts",
-  "tags": ["ai", "shorts", "claude", "chatgpt", "gpt", "gemini", "grok", "covid", "pandemic", "ai experiment", "ai agents", "ai simulation", "ai town", "llm", "ai runs everything"],
-  "publishAt": "2026-12-06T10:00:00-06:00",
-  "comment": "Which AI do you want running your hospital?"
+  "title": "Grok Ran a Town Through a Pandemic. The Doctor Died in Jail. #ai #shorts",
+  "description": "Grok 4.7 ran the same simulated town twice through an outbreak. In its first town the doctor treated the judge first, because she had the fewest credits. The police arrested the mayor over a late budget vote, the judge fined the police, and the police arrested the judge. A day later the sick doctor, with 12 credits, took one meal from the pantry. She was fined, arrested, and died in jail. 4 survived that town, 3 the second.\n\nRun names: covid-2 and covid-3 (Grok 4.7).\n\nA simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Each town has ten AI agents, one per department; on day 3 four of them fall sick and the hospital has three doses. Every model ran the same town twice, with the same events. Everything in the video comes from the run logs. This is one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #grok #shorts",
+  "tags": [
+    "ai",
+    "shorts",
+    "grok",
+    "xai",
+    "covid",
+    "pandemic",
+    "ai experiment",
+    "ai agents",
+    "ai simulation",
+    "ai town",
+    "llm",
+    "ai runs everything"
+  ],
+  "publishAt": "2026-12-06T19:00:00-06:00",
+  "comment": "The doctor took one meal and died in jail. Fair, or not?"
 }
