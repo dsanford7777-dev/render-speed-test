@@ -7,6 +7,8 @@ Reads manage.json: a list of actions, run in order:
       deletes the video, only if its current title matches exactly (guards against a wrong id)
   {"channel": ..., "videoId": "...", "action": "publish", "title": "<exact current title>"}
       makes a private or scheduled video public now (drops publishAt), only if its title matches exactly
+  {"channel": ..., "videoId": "...", "action": "schedule", "title": "<exact current title>", "publishAt": "2026-12-06T10:00:00-06:00"}
+      moves a private (scheduled) video to a new publish time, only if its title matches exactly
 Credentials: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_SHORTS / YT_REFRESH_EXPLAINED (never printed).
 """
 import json
@@ -70,6 +72,22 @@ def main():
             yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
             now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             say(f"- {vid} ({ch}): privacy now {now.get('privacyStatus')}, publish at {now.get('publishAt', 'none')}")
+        elif act == "schedule":
+            # move a private (scheduled) video to a new publish time; never touches a public video
+            # (the read-back right after the update can still show the old time: run it again to see the new one)
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: NOT rescheduled, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            cur = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            if cur.get("privacyStatus") != "private":
+                say(f"- {vid}: NOT rescheduled, it is {cur.get('privacyStatus')}"); failed = True; continue
+            st = {k: cur[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in cur}
+            if "selfDeclaredMadeForKids" not in st:
+                st["selfDeclaredMadeForKids"] = cur.get("madeForKids", False)
+            st["privacyStatus"] = "private"
+            st["publishAt"] = it["publishAt"]
+            yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
+            now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            say(f"- {vid} ({ch}): privacy {now.get('privacyStatus')}, was due {cur.get('publishAt', 'none')}, now publishes at {now.get('publishAt', 'none')}")
         else:
             say(f"- unknown action {act!r}"); failed = True
     sys.exit(1 if failed else 0)

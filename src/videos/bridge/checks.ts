@@ -9,7 +9,7 @@
 // Everything is in normalised device coordinates: x and y from -1 to 1, y up. No three.js here, so scripts can load it.
 export type Rect = [x0: number, y0: number, x1: number, y1: number];
 export type QaPerson = { name: string; head: Rect | null; body: Rect | null; extra: boolean; holds: boolean; mode?: string; seated?: boolean };
-export type QaLabel = { key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; size?: number };
+export type QaLabel = { key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; x?: number; size?: number };
 export type QaWord = { w: string; f: number };
 
 /** Shorts: YouTube covers the top of the frame (to about 17 %) and a column of buttons on the right. Measured on Daniel's
@@ -26,7 +26,7 @@ export const labelRect = (i: QaLabel, W = 1080, H = 1920): Rect => {
   const fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 820 / (n * 0.7)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
   const w = i.kind === "stamp" ? n * 0.7 * fit + 120 : i.kind === "pill" ? Math.max(n * 0.68 * fit, (i.sub?.length ?? 0) * 26) + 108 : n * 0.7 * fit + 32;
   const h = i.kind === "stamp" ? fit + 68 + Math.abs(w) * 0.07 : i.kind === "pill" ? fit * 1.05 + (i.sub ? 44 : 0) + 50 : fit + 32;
-  const cx = W / 2, cy = (i.y / 100) * H;
+  const cx = (W * (i.x ?? 50)) / 100, cy = (i.y / 100) * H;
   return [((cx - w / 2) / W) * 2 - 1, 1 - ((cy + h / 2) / H) * 2, ((cx + w / 2) / W) * 2 - 1, 1 - ((cy - h / 2) / H) * 2];
 };
 

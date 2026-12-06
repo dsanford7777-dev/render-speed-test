@@ -1,0 +1,1 @@
+This voice is already aligned (src/videos/showdown/timeline.ts). The published episode and the per-model shorts are cut from its word times (src/videos/showdown/Cut.tsx), so a push of this folder must not re-time it. To align on purpose, run the Align workflow by hand with short = showdown.

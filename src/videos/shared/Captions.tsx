@@ -31,8 +31,9 @@ export const groupWords = (all: CapWord[], mute: [number, number][], fps: number
   return out;
 };
 
-export const ShortCaptions: React.FC<{ words: CapWord[]; fps?: number; mute?: [number, number][]; top?: number; maxWidth?: number }> = ({ words, fps = 30, mute = NONE, top = 61, maxWidth = 790 }) => {
-  const f = useCurrentFrame(), t = f / fps;
+// `frame`: show the captions of that frame instead of the composition's own (a cut-down that replays another video's frames)
+export const ShortCaptions: React.FC<{ words: CapWord[]; fps?: number; mute?: [number, number][]; top?: number; maxWidth?: number; frame?: number }> = ({ words, fps = 30, mute = NONE, top = 61, maxWidth = 790, frame }) => {
+  const cf = useCurrentFrame(), f = frame ?? cf, t = f / fps;
   const groups = useMemo(() => groupWords(words.filter((w) => !mute.some(([a, b]) => { const fw = Math.round(w.s * fps); return fw >= a && fw < b; })), mute, fps), [words, mute, fps]);
   const g = groups.find((x) => t >= x.s && t < x.e);
   if (!g) return null;

@@ -41,6 +41,12 @@ import { DuboisLong, DuboisThumb, DUBOISLONG_FRAMES } from "./videos/duboislong/
 import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
+import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
+import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownGpt";
+import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
+import { ShowdownClaude, SHOWDOWN_CLAUDE_FRAMES } from "./videos/showdownclaude/ShowdownClaude";
+import { ShowdownEpisode, SHOWDOWN_EPISODE_FRAMES } from "./videos/showdownepisode/ShowdownEpisode";
+import { ShowdownGemini, SHOWDOWN_GEMINI_FRAMES } from "./videos/showdowngemini/ShowdownGemini";
 import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
 import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
@@ -112,6 +118,12 @@ const DuboisThumbPadded = padded(DuboisThumb);
 const BomberPadded = padded(Bomber);
 const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
+const ShowdownPadded = padded(Showdown);
+const ShowdownGptPadded = padded(ShowdownGpt);
+const ShowdownGrokPadded = padded(ShowdownGrok);
+const ShowdownClaudePadded = padded(ShowdownClaude);
+const ShowdownEpisodePadded = padded(ShowdownEpisode);
+const ShowdownGeminiPadded = padded(ShowdownGemini);
 const NoonsPadded = padded(Noons);
 const BusesPadded = padded(Buses);
 const BomberLongPadded = padded(BomberLong);
@@ -228,6 +240,18 @@ export const Root: React.FC = () => (<>
   <Composition id="DossPadded" component={DossPadded} durationInFrames={DOSS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="WindRiver" component={WindRiver} durationInFrames={WINDRIVER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="WindRiverPadded" component={WindRiverPadded} durationInFrames={WINDRIVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGpt" component={ShowdownGpt} durationInFrames={SHOWDOWN_GPT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGptPadded" component={ShowdownGptPadded} durationInFrames={SHOWDOWN_GPT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGrok" component={ShowdownGrok} durationInFrames={SHOWDOWN_GROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGrokPadded" component={ShowdownGrokPadded} durationInFrames={SHOWDOWN_GROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownClaude" component={ShowdownClaude} durationInFrames={SHOWDOWN_CLAUDE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownClaudePadded" component={ShowdownClaudePadded} durationInFrames={SHOWDOWN_CLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownEpisode" component={ShowdownEpisode} durationInFrames={SHOWDOWN_EPISODE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownEpisodePadded" component={ShowdownEpisodePadded} durationInFrames={SHOWDOWN_EPISODE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGemini" component={ShowdownGemini} durationInFrames={SHOWDOWN_GEMINI_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ShowdownGeminiPadded" component={ShowdownGeminiPadded} durationInFrames={SHOWDOWN_GEMINI_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Noons" component={Noons} durationInFrames={NOONS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="NoonsPadded" component={NoonsPadded} durationInFrames={NOONS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Buses" component={Buses} durationInFrames={BUSES_FRAMES} fps={30} width={1080} height={1920} />
