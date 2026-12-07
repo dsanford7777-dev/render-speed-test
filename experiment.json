@@ -1,1 +1,1 @@
-{"name": "montreal-gemini-1", "sim": "v3", "scenario": "montreal-1969", "provider": "kie", "model": "gemini-4-hydrogen", "days": 15, "turns": 6, "seed": 7, "kie_wait_minutes": 45}
+{"name": "montreal-2", "sim": "v3", "scenario": "montreal-1969", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7"], "days": 15, "turns": 6, "seed": 7}
