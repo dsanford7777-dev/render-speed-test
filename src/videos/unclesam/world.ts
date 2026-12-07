@@ -1,9 +1,8 @@
-// The school bus world: two sets (dsets.ts), only the one in shot is switched on.
+// The Uncle Sam world: two sets (dsets.ts), only the one in shot is switched on.
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source,
 // characters cast real shadows (a shadow twin turned to the light).
-// Posed per frame: people (standing, walking in profile, sitting in a truck bed or a wagon), the buses (1930s, repainted
-// per shot, or today's), the farm truck, the wheat wagon and its team (hayes/horse.ts), the board's page, the frame round
-// the picked paint strip, paper cards.
+// Posed per frame: people (standing, walking in profile), the meat barrels (standing, stacked, rolling, plain or stamped
+// "E.A.-U.S."), the army wagon and its team (hayes/horse.ts), the poster on the easel, the board's page, paper cards.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, rideUp, RIDE_DX } from "../bridge/toon";
@@ -15,10 +14,10 @@ import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
 import { puffTex, sheetTex } from "../frozen/paint";
-import { V3, FPS, SET, ROAD_SUN, DAWN_SUN, roadY, DEPOT } from "./place";
-import { buildRoad, buildRoom, RoadSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
-import { Bus, Truck, Wagon } from "./vehicles";
-import { formTex, stripCardTex } from "./dpaint";
+import { V3, FPS, SET, YARD_SUN, yardY } from "./place";
+import { buildYard, buildRoom, YardSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
+import { Wagon, Barrel } from "./vehicles";
+import { formTex, mirrorTex, brushTex, hamTex, boardTex, diaryTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -29,63 +28,70 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
-  // the prairie in the 1930s: a clear spring morning (the shade kept near neutral, never blue)
-  road: { ...D, fogNear: 220, fogFar: 1900, lit: [1.38, 1.3, 1.12], shade: [0.48, 0.47, 0.52], lift: [0.06, 0.06, 0.075], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.68, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#7a8a58", fog: "#dcdccc" },
-  // the same road at first light: low warm sun, dim (the yellow still reads)
-  dawn: { ...D, fogNear: 120, fogFar: 1300, lit: [1.0, 0.82, 0.7], shade: [0.34, 0.31, 0.36], lift: [0.05, 0.045, 0.055], charTint: [1.04, 0.92, 0.86], sideTint: [0.88, 0.84, 0.9], hemiI: 0.5, sunI: 1.5, sunCol: "#ffb070", sky: "#7a7898", ground: "#4a4a3a", fog: "#b89a8a" },
-  // today
-  today: { ...D, fogNear: 240, fogFar: 2200, lit: [1.4, 1.33, 1.18], shade: [0.47, 0.48, 0.56], lift: [0.06, 0.06, 0.08], charTint: [1.01, 0.99, 0.96], sideTint: [0.9, 0.91, 0.95], hemiI: 0.68, sunI: 2.35, sunCol: "#fff4e4", sky: "#98c0ea", ground: "#7a8a58", fog: "#d8e2e6" },
-  // the conference room: daylight from tall windows
-  college: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.04, 0.96], shade: [0.34, 0.33, 0.36], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.62, sunI: 0, sunCol: "#ffffff", sky: "#c8c0b0", ground: "#6a5a48", fog: "#2a2420" },
-  // Cyr's office: a window and a lamp
-  office: { ...D, fogNear: 30, fogFar: 200, lit: [1.06, 1.0, 0.9], shade: [0.33, 0.31, 0.32], lift: [0.05, 0.047, 0.052], charTint: [1.03, 0.98, 0.92], sideTint: [0.92, 0.89, 0.88], hemiI: 0.6, sunI: 0, sunCol: "#ffe8c0", sky: "#b8b098", ground: "#4a3a2c", fog: "#1e1a16" },
-  // the wall of paint strips: even daylight, so the colours read true
-  strips: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.0], shade: [0.38, 0.37, 0.39], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d8d0c0", ground: "#6a5a48", fog: "#2a2420" },
+  // Troy in 1812: a clear morning (the shade kept near neutral, never blue)
+  yard: { ...D, fogNear: 220, fogFar: 1900, lit: [1.38, 1.3, 1.12], shade: [0.48, 0.47, 0.52], lift: [0.06, 0.06, 0.075], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.68, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#7a8a58", fog: "#dcdccc" },
+  // the studio: north light from the tall window
+  studio: { ...D, fogNear: 30, fogFar: 200, lit: [1.08, 1.05, 1.0], shade: [0.34, 0.34, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.95], sideTint: [0.92, 0.91, 0.92], hemiI: 0.64, sunI: 0, sunCol: "#ffffff", sky: "#c8c8c0", ground: "#5a4a3a", fog: "#2a2420" },
+  // the Capitol chamber: warm, even light
+  congress: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.04, 0.94], shade: [0.35, 0.33, 0.34], lift: [0.05, 0.048, 0.05], charTint: [1.03, 0.98, 0.93], sideTint: [0.92, 0.9, 0.89], hemiI: 0.66, sunI: 0, sunCol: "#ffe8c0", sky: "#d0c4a8", ground: "#5a2a2a", fog: "#2a2420" },
   // the board
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { road: "#dcdccc", dawn: "#b89a8a", today: "#d8e2e6", college: "#2a2420", office: "#1e1a16", strips: "#2a2420", board: "#2a2420" };
-const SUN: Record<Light, V3> = { road: ROAD_SUN, dawn: DAWN_SUN, today: ROAD_SUN, college: [0, 1, 0], office: [0, 1, 0], strips: [0, 1, 0], board: [0, 1, 0] };
-type SetKey = "road" | "room";
-const SETOF: Record<Light, SetKey> = { road: "road", dawn: "road", today: "road", college: "room", office: "room", strips: "room", board: "room" };
-const ROOMOF: Partial<Record<Light, RoomKind>> = { college: "college", office: "office", strips: "strips", board: "board" };
+const BG: Record<Light, string> = { yard: "#dcdccc", studio: "#2a2420", congress: "#2a2420", board: "#2a2420" };
+const SUN: Record<Light, V3> = { yard: YARD_SUN, studio: [0, 1, 0], congress: [0, 1, 0], board: [0, 1, 0] };
+type SetKey = "yard" | "room";
+const SETOF: Record<Light, SetKey> = { yard: "yard", studio: "room", congress: "room", board: "room" };
+const ROOMOF: Partial<Record<Light, RoomKind>> = { studio: "studio", congress: "congress", board: "board" };
 /** lamp-lit sets: characters take light from the point lights, their shadows fall from the key lamp */
-const LAMPLIT = new Set<Light>(["college", "office", "strips", "board"]);
+const LAMPLIT = new Set<Light>(["studio", "congress", "board"]);
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
-/** a man of the 1930s in a suit and tie */
+/** a man in a suit and tie (1917, 1961) */
 const SUIT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: jacket, boots: "#2a1e18", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#3a2a4a", ...extra });
-/** a farm child of the 1930s: overalls or a plain dress, a cap or bare head */
-const KID = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a4a6a", boots: "#4a3020", hat: "hair", hair: "#6a4a2c", buttons: jacket, skin: "#f0d2b0", build: "kid", ...extra });
+/** a Troy man of 1812: a tailcoat over a waistcoat, a stock at the neck (the shirt front), breeches and boots */
+const COAT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#c8b48a", boots: "#2a1e18", hat: "tophat", hair: "#5a4030", buttons: "#c8a050", skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#f6f2e8", ...extra });
+/** a worker at the packing house: shirt sleeves, braces, a cap */
+const HAND = (shirt: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket: shirt, pants: "#5a4a3a", boots: "#3a2a1e", hat: "cap", cap: "#5a4a3a", buttons: shirt, skin: "#eec6a2", hair: "#5a4030", braces: "#3a2a1e", ...extra });
+/** a US infantryman of 1812: dark blue coat, white belts crossed, a shako, a musket */
+const SOLDIER = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#26365a", pants: "#e8e2d2", boots: "#1e1a1c", hat: "shako", belt: "#f1efe6", buttons: "#e8e2d2", rifle: true, skin: "#f0d2b0", ...extra });
 const OUT: Record<string, Who> = {
-  // Frank W. Cyr, 39 in 1939, professor of rural education at Teachers College: brown hair, a brown suit
-  cyr: who(SUIT("#5a4634", { hair: "#4a3424", tie: "#7a2a24" }), 701, "cyr"),
-  // the state officials at the conference
-  off1: who(SUIT("#2a2a32", { hair: "#8e8a86", build: "stout", moustache: "#8e8a86" }), 711, "off1"),
-  off2: who(SUIT("#3a3a44", { hair: "#3a2a1e", glasses: true, tie: "#2a3a5a" }), 712, "off2"),
-  off3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a" }), 713, "off3"),
-  // the farmer leading the wagon team: overalls, a work shirt, a fedora
-  farmer: who({ jacket: "#3a5a8a", pants: "#3a5a8a", boots: "#4a3020", hat: "fedora", cap: "#5a4a3a", buttons: "#3a5a8a", skin: "#eec6a2", hair: "#5a4030", shirt: "#c8b890", braces: "#2a3a5a" }, 721, "farmer"),
-  // the children
-  k1: who(KID("#c8b890", { braces: "#3a5a8a", hat: "cap", cap: "#5a4a3a" }), 731, "k1"),
-  k2: who(KID("#b8473a", { dress: "#b8473a", hair: "#a8743a" }), 732, "k2"),
-  k3: who(KID("#5a7a9a", { hair: "#3a2a20" }), 733, "k3"),
-  k4: who(KID("#d8c070", { dress: "#5a8a5a", hair: "#2a1e18" }), 734, "k4"),
-  k5: who(KID("#8a5a3a", { braces: "#3a4a6a", hair: "#c89a5a" }), 735, "k5"),
-  // today: two children with backpacks drawn as plain coats
-  now1: who(KID("#3a6ab0", { pants: "#2a3a5a", hair: "#2a1e18", skin: "#b07c54" }), 741, "now1"),
-  now2: who(KID("#e05a4a", { dress: "#6a4a9a", hair: "#3a2a20", skin: "#f0c8a0" }), 742, "now2"),
-  // the homesteader's wife at the sod house (Cyr's mother, 1900): a long dress, hair up
-  ma: who({ jacket: "#6a5a7a", pants: "#6a5a7a", boots: "#3a2a20", hat: "hair", hair: "#5a3a24", buttons: "#6a5a7a", skin: "#f0d2b0", dress: "#6a5a7a" }, 722, "ma"),
-  man: who(SUIT("#5a5a5a"), 799, "man"),
+  // Samuel Wilson, 46 in 1812: a dark green tailcoat, a buff waistcoat, a top hat, greying hair; known for a friendly face
+  sam: who(COAT("#2f4a3a", { hair: "#8e8a86" }), 801, "sam"),
+  // his workers
+  w1: who(HAND("#d8c8a8", { braces: "#3a4a6a" }), 811, "w1"),
+  w2: who(HAND("#a8b8c8", { cap: "#3a3a44", hair: "#2a1e18", skin: "#d8a880" }), 812, "w2"),
+  // townspeople of Troy: a man in a top hat, a woman in a bonnet
+  tm: who(COAT("#4a3a5a", { hair: "#3a2a20" }), 821, "tm"),
+  tw: who({ jacket: "#8a4a3a", pants: "#8a4a3a", boots: "#3a2a20", hat: "bonnet", hair: "#5a3a24", buttons: "#8a4a3a", skin: "#f0d2b0", dress: "#8a4a3a" }, 822, "tw"),
+  // soldiers
+  s1: who(SOLDIER({ hair: "#3a2a20" }), 831, "s1"),
+  s2: who(SOLDIER({ skin: "#e0b48c" }), 832, "s2"),
+  s3: who(SOLDIER({ moustache: "#5a4030" }), 833, "s3"),
+  // the teamster driving the army wagon
+  driver: who(HAND("#8a7a5a", { hat: "fedora", cap: "#4a3a2a" }), 841, "driver"),
+  // the artist, 1917: dark hair, shirt sleeves and a waistcoat (a painter at work)
+  artist: who(SUIT("#3a3a44", { hair: "#2a1e18", tie: "#7a2a24" }), 851, "artist"),
+  // members of Congress, 1961
+  c1: who(SUIT("#2a2a32", { hair: "#8e8a86", glasses: true }), 861, "c1"),
+  c2: who(SUIT("#3a3a44", { hair: "#3a2a1e", tie: "#2a3a5a" }), 862, "c2"),
+  c3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a", build: "stout" }), 863, "c3"),
+  man: who(SUIT("#5a5a5a"), 899, "man"),
+  // a news crier of 1830 selling the New-York Gazette: shirt sleeves, a waistcoat, a cap
+  news: who(HAND("#e8e0cc", { cap: "#5a4a3a", hair: "#7a4a2a", jacket: "#8a5a3a", braces: "#3a2a20" }), 871, "news"),
+  // a historian today: tweed jacket, glasses, no hat
+  hist: who(SUIT("#7a6a4a", { hair: "#4a3a2a", glasses: true, tie: "#2a4a3a", skin: "#e8c4a0" }), 881, "hist"),
+  // Elbert Anderson, the army's contractor, 1812: a plum coat and a black top hat
+  anderson: who(COAT("#4a3050", { hair: "#5a4434" }), 905, "anderson"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
 for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
 /** the wagon team: two work horses */
-export const HORSES = [{ coat: COATS.bay, key: "bs1", cloth: "#5a3a26" }, { coat: COATS.chestnut, key: "bs2", cloth: "#5a3a26" }];
+export const HORSES = [{ coat: COATS.bay, key: "us1", cloth: "#5a3a26" }, { coat: COATS.chestnut, key: "us2", cloth: "#5a3a26" }];
+/** barrels in the pool: plain ones and stamped ones */
+export const NB = 8, NBS = 64;
 /** how far below a standing figure a kneeling one carries its head (metres) */
 export const KNEEL_DROP = 0.4;
 
@@ -103,14 +109,14 @@ class CardPool {
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
 
-export class BsWorld {
+export class UsWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private road: RoadSet; private room: RoomSet;
-  private buses: Bus[] = []; private modern: Bus[] = []; private truck = new Truck(); private wagon = new Wagon();
+  private yard: YardSet; private room: RoomSet;
+  private wagon = new Wagon(); private barrels: Barrel[] = []; private stamped: Barrel[] = []; private opened: Barrel[] = [];
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -125,13 +131,15 @@ export class BsWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.road = buildRoad(); this.room = buildRoom();
-    R.add(this.road.group, this.room.group);
-    this.grass = new Grass(this.road.group, this.road.turf, 0.8);
-    for (let k = 0; k < 4; k++) { const b = new Bus("old" + k); b.g.visible = false; R.add(b.g); this.buses.push(b); }
-    for (let k = 0; k < DEPOT.rows * DEPOT.cols + 1; k++) { const b = new Bus("new" + k, true); b.paint("yellow"); b.g.visible = false; R.add(b.g); this.modern.push(b); }
-    for (const v of [this.truck, this.wagon]) { v.g.visible = false; R.add(v.g); }
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), strip: new CardPool(R, stripCardTex(), 2, 0.12, 0.5, NOINK) };
+    this.yard = buildYard(); this.room = buildRoom();
+    R.add(this.yard.group, this.room.group);
+    this.grass = new Grass(this.yard.group, this.yard.turf, 0.8);
+    for (let k = 0; k < NB; k++) { const b = new Barrel(false); b.g.visible = false; R.add(b.g); this.barrels.push(b); }
+    for (let k = 0; k < NBS; k++) { const b = new Barrel(true); b.g.visible = false; R.add(b.g); this.stamped.push(b); }
+    for (let k = 0; k < 3; k++) { const b = new Barrel(true, true); b.g.visible = false; R.add(b.g); this.opened.push(b); }
+    this.wagon.g.visible = false; R.add(this.wagon.g);
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), mirror: new CardPool(R, mirrorTex(), 2, 0.2, 0.3, NOINK), brush: new CardPool(R, brushTex(), 2, 0.05, 0.32, NOINK), ham: new CardPool(R, hamTex(), 2, 0.26, 0.39, NOINK),
+      gazette: new CardPool(R, boardTex("gazette"), 1, 0.66, 0.447, NOINK), resdoc: new CardPool(R, boardTex("resolution"), 1, 0.66, 0.447, NOINK), diary: new CardPool(R, diaryTex(), 1, 0.66, 0.447, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.rider(false, false); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
@@ -164,19 +172,19 @@ export class BsWorld {
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    const R_ = this.road;
-    R_.group.visible = set === "road"; this.room.group.visible = set === "room";
-    if (set === "road") { for (const k of ["day", "dawn", "today"] as const) R_.skies[k].visible = (light === "road" ? "day" : light) === k; R_.depot.visible = light === "today"; this.grass.update(cam); }
+    this.yard.group.visible = set === "yard"; this.room.group.visible = set === "room";
+    if (set === "yard") this.grass.update(cam);
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
-      Rm.lamp.intensity = kind === "office" ? 12 * (1 + 0.03 * Math.sin(t * 7)) : 0; Rm.win.intensity = kind === "board" || kind === "strips" ? 6 : 11;
-      Rm.ring.visible = !!st.ring;
-      const pg = Rm.pages[st.page ?? "states"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
+      Rm.lamp.intensity = kind === "congress" ? 10 : 0; Rm.win.intensity = kind === "board" ? 6 : kind === "studio" ? 6 : 11;
+      if (kind === "studio") Rm.win.position.set(SET.room[0] + 2.2, 2.7, 0.2); else Rm.win.position.set(SET.room[0] - 1.0, 2.4, 2.0);
+      const pg = Rm.pages[st.page ?? "gazette"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; }
+      const pt = Rm.posters[st.poster ?? "done"]; if (Rm.canvas.map !== pt) { Rm.canvas.map = pt; Rm.canvas.emissiveMap = pt; Rm.canvas.needsUpdate = true; } }
     // ---------------- vehicles ----------------
-    this.buses.forEach((b, i) => { const q = st.buses?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); b.paint(q.paint); });
-    this.modern.forEach((b, i) => { const q = st.modern?.find((x) => x.k === i); b.g.visible = !!q; if (!q) return; b.g.position.set(...q.p); b.g.rotation.set(0, q.yaw, 0); });
-    this.truck.g.visible = !!st.truck; if (st.truck) { this.truck.g.position.set(...st.truck.p); this.truck.g.rotation.set(0, st.truck.yaw, 0); }
-    this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); }
+    this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); for (const m of this.wagon.us) m.visible = !!st.wagon.us; }
+    { let np = 0, ns = 0, no = 0; for (const q of st.barrels ?? []) { const b = q.open ? this.opened[no++] : q.stamp ? this.stamped[ns++] : this.barrels[np++]; if (!b) continue; b.g.visible = true; b.pose(q.p, q.yaw ?? 0, !!q.lying, q.roll ?? 0); }
+      for (let i = np; i < this.barrels.length; i++) this.barrels[i].g.visible = false; for (let i = ns; i < this.stamped.length; i++) this.stamped[i].g.visible = false; for (let i = no; i < this.opened.length; i++) this.opened[i].g.visible = false; }
+    this.yard.rack.visible = !!st.rack;
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -191,7 +199,7 @@ export class BsWorld {
     // ---- horses: each is posed on the ground; its rider is a side-view card set on the saddle ----
     const riders: Person3[] = [];
     this.horses.forEach((h, i) => { const q = st.horses?.find((x) => x.k === i); h.g.visible = !!q; if (!q) return;
-      h.g.position.set(...q.p); h.g.rotation.set(0, q.yaw, 0); h.rider(!!q.rider, true);
+      h.g.position.set(...q.p); h.g.rotation.set(0, q.yaw, 0); h.rider(!!q.rider, !!q.rider);
       h.pose({ gait: q.gait, phase: q.phase, head: q.head });
       if (!q.rider) return;
       const fwd = V(Math.cos(q.yaw), 0, -Math.sin(q.yaw)), lz = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), toCam = cam.position.clone().sub(h.g.position).setY(0).normalize();
@@ -285,13 +293,12 @@ export class BsWorld {
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
-    const set = SETOF[st.light], ground = (x: number, z: number) => set === "road" ? roadY(x - SET.road[0], z) : -1e9;
+    const set = SETOF[st.light], ground = (x: number, z: number) => set === "yard" ? yardY(x - SET.yard[0], z) : -1e9;
     // nobody stands in a building or inside a vehicle (riders in a truck bed or a wagon box are marked air and checked by eye)
-    if (set === "road") { const inV = (q: { p: V3 }, c: V3, yaw: number, x0: number, x1: number, hw: number) => { const dx = q.p[0] - c[0], dz = q.p[2] - c[2], lx = dx * Math.cos(yaw) - dz * Math.sin(yaw), lz = dx * Math.sin(yaw) + dz * Math.cos(yaw); return lx > x0 && lx < x1 && Math.abs(lz) < hw; };
+    if (set === "yard") { const inV = (q: { p: V3 }, c: V3, yaw: number, x0: number, x1: number, hw: number) => { const dx = q.p[0] - c[0], dz = q.p[2] - c[2], lx = dx * Math.cos(yaw) - dz * Math.sin(yaw), lz = dx * Math.sin(yaw) + dz * Math.cos(yaw); return lx > x0 && lx < x1 && Math.abs(lz) < hw; };
       for (const q of st.people ?? []) { if (q.air) continue;
         if (BLOCKS.some(([x0, x1, z0, z1]) => q.p[0] > x0 && q.p[0] < x1 && q.p[2] > z0 && q.p[2] < z1)) out.push(`${q.who}: standing inside a building`);
-        for (const b of [...(st.buses ?? []), ...(st.modern ?? [])]) if (inV(q, b.p, b.yaw, -5.7, 4.2, 1.25)) out.push(`${q.who}: standing inside a bus`);
-        if (st.truck && inV(q, st.truck.p, st.truck.yaw, -2.9, 3.3, 1.05)) out.push(`${q.who}: standing inside the truck`);
+        for (const b of st.barrels ?? []) if (Math.hypot(q.p[0] - b.p[0], q.p[2] - b.p[2]) < 0.36) out.push(`${q.who}: standing inside a barrel`);
         if (st.wagon && inV(q, st.wagon.p, st.wagon.yaw, -1.9, 4.7, 0.8)) out.push(`${q.who}: standing inside the wagon`); } }
     // everyone stands on the ground of their set (not sunk into it, not floating)
     if (set !== "room") for (const q of st.people ?? []) { if (q.air) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }

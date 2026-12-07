@@ -32,6 +32,12 @@ type Props = {
   mascot?: boolean;   // false = card only, no character
   name?: string;      // channel name on the card (default: Paradox Town)
   badge?: string;     // letters drawn in a dark circle in place of the Paradox Town avatar (a channel with no avatar file in the repo)
+  gap?: number;       // extra px between the card and the mascot (moves him down; default 0 keeps every earlier Short as it was)
+  hold?: boolean;    // keep the card, unfaded, to the very last frame (default false keeps every earlier Short as it was)
+  feet?: number;     // the mascot's feet, % of height (overrides gap; default: under the card as before)
+  scale?: number;    // the mascot's size (default 1)
+  cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
+                     // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
 
 /** frames from the end of the video to the slap with the default len/tail (8 + 96 - 34). The render workflow mixes
@@ -43,11 +49,11 @@ export const SLAP_TAP = 34;
 export const subscribeAt = (slapFrame: number) => slapFrame - SLAP_TAP;
 // Layout: Shorts (portrait) as designed at 1080x1920; long-forms (landscape) scale everything by k, put the card in
 // the upper right, and mirror the mascot so he walks in from the right edge and slaps from the right of the button.
-type Lay = { W: number; H: number; k: number; cardX: number; cardY: number; S: number; CX: number; FEET: number; mir: boolean };
-const layout = (W: number, H: number, top: number): Lay => {
+type Lay = { W: number; H: number; k: number; cardX: number; cardY: number; S: number; CX: number; FEET: number; mir: boolean; cs: number };
+const layout = (W: number, H: number, top: number, gap = 0, feet?: number, scale = 1, cs = 1): Lay => {
   const land = W > H, k = land ? 0.72 : 1;
   const cardX = land ? W - 500 : W / 2, cardY = land ? 0.21 * H : (top / 100) * H;
-  return { W, H, k, cardX, cardY, S: 0.75 * k, CX: cardX + (land ? 180 : -180) * k, FEET: cardY + (69 + 650) * k, mir: land };
+  return { W, H, k, cardX, cardY, S: 0.75 * k * scale, CX: cardX + (land ? 180 : -180) * k * cs, FEET: feet !== undefined ? (feet / 100) * H : cardY + (69 + 650) * k + gap, mir: land, cs };
 };
 const CW = 900, CH = 1100, OX = 150, OY = 60;    // character canvas; canvas offset of design unit (0,0)
 
@@ -112,18 +118,18 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1 }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const L = layout(width, height, top), k = L.k;
+  const L = layout(width, height, top, gap, feet, scale, cardScale), k = L.k;
   const start = at ?? (total ?? 0) - tail - len, d = f - start;
   if (d < 0 || d >= len) return null;
 
   const inU = interpolate(d, [0, 12], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.6)) });
-  const outU = interpolate(d, [len - 12, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
+  const outU = hold ? 0 : interpolate(d, [len - 12, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
   const y = ((1 - inU) * 220 - outU * 160 + (d > 12 ? Math.sin(d / 9) * 5 : 0)) * k;
   const op = Math.min(1, d / 5) * (1 - outU);
-  const sc = (0.82 + 0.18 * inU) * k;
+  const sc = (0.82 + 0.18 * inU) * k * cardScale;
 
   const TAP = SLAP_TAP;
   const subbed = d >= TAP;
@@ -158,9 +164,9 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
           </div>
         </div>
       </div>
-      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX, L.cardY + 69 * k]} o={outfit} seed={seed} op={op} L={L} /> : null}
+      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX, L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} /> : null}
       {smack ? (
-        <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k, top: L.cardY + (L.mir ? -20 : 69 - 130) * k, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
+        <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k * cardScale, top: L.cardY + (L.mir ? -20 : 69 - 130) * k * cardScale, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
       ) : null}
     </AbsoluteFill>
   );

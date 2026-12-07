@@ -71,6 +71,9 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Captions never hide the action (hands, a rope, a medal, a face), never sit on the subject in the first 2 s, and are never wider than about 790 px.
 - Every narrated number or motive gets a callout; stamps are sized from their length; when a shot is split, check the overlays that end on it.
 - Boards and maps: text fits at the board's largest zoom, labels never cover what they label, dots sit on land, colours match the facts, nothing sits empty.
+- (Uncle Sam) Captions write an abbreviation as it is written everywhere else on screen: "U.S." keeps its last full stop (shared `capText` in `shared/Captions.tsx` now does this).
+- (Uncle Sam) Never hold the same flat composition (a framed paper on a wall, seen straight on, nobody in it) through more than one line: a document is shown held by a person (a crier with the paper, a member with the resolution, a historian with the diary), and a diary is drawn as an open bound book, not a sheet.
+- (Uncle Sam) A thing the narration names must show itself without help: "he sold meat" needs meat (an open barrel of salt pork, a ham), not closed barrels.
 
 **Story and voice**
 - (Wind River) A slow take cannot be saved by Align (it stops at 1.3x): 235 words came out at 200 wpm, 74 s. Aim for about 215 words, and plan fewer cuts per sentence (16 of 44 shots fell under 45 frames and had to be merged).
@@ -93,6 +96,80 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Noons) A wall prop that only some shots need is switched per shot (`wallClock`), so it is never half in a close shot.
 - (Noons) A pan along a building passes its signs: end the move before a sign enters, or frame it whole.
 - (Noons) A direction tag at the start of the voice text ("[fast-paced, energetic documentary narration]") gave a 71.8 s raw take for 214 words; Align brought it to 58.5 s (219 wpm) at 1.23x.
+
+**Rock, caves, water and boards (Sinks Canyon review, Dec 7: 35 faults)**
+- (Sinks) A cliff is never an extruded slab with a ruled-bed texture: it read as masonry and the cave as a culvert. Build the face as a bulging grid that only bulges out (never leans back into the terrain behind it, or the terrain pokes through), cut a ragged opening, and line it with a rough tunnel that starts at the face and darkens to black. No seams or straight lines in rock textures.
+- (Sinks) Ground UVs on steep walls are laid along the slope (`unstretch` in `sinks/ssets.ts`); xz-only UVs smear into streaks on walls.
+- (Sinks) A cap the same colour as the skin reads as a bald head with a stripe: caps are a colour well away from skin.
+- (Sinks) An interior set must say where it is in its first wide shot: a sign (VISITOR CENTER), a person using it.
+- (Sinks) A pill's second line is at least 58 px (`SUB` in `sinks/story.ts`); 40 px could not be read on a phone.
+- (Sinks) No frame is mostly black: a push into a dark opening stops while the rock still frames it.
+- (Sinks) Anything near a person in a close shot (bushes, rocks) is cleared from that spot; nothing low-poly hides legs, and nothing is see-through.
+- (Sinks) A minor character never wears the mascot's look (red cap, blue jacket), or the end card's mascot reads as that character.
+- (Sinks) A close-up cut waits until the caption naming the other person has moved on.
+- (Sinks) Stamps slam in from 1.4x at most and are sized so the slam stays inside the frame; every label's top edge at rest is at or below 19.6 % (computed from its size in `ITEMS`, not guessed).
+- (Sinks) A stamp that repeats the caption's words is not made; names and numbers are the only exception.
+- (Sinks) Water that "wells up" shows it: a lighter dome and rings running out (`uBoil`). A pool fed only from below shows no surface stream running into it from the camera's side (hide the outlet in shots looking downstream).
+- (Sinks) A flood is the same river's colour family clouded with silt, never beige.
+- (Sinks) End card: the mascot needs floor under his spot (grass, not water), the card clear of his head (`gap` on `SubscribeTag`), and the story's people shoulder to shoulder right of centre.
+
+**Second Sinks review (Dec 7: 23 faults)**
+- A cliff's top edge never stands against the sky as a sheet edge: it curls back into the hill behind it. No high-frequency bumps along a skyline (they read as needle spikes).
+- Bumps on a rock face are round (products of sines), never long slanted ridges: those shade into straight streaks.
+- A hole cut in a mesh pulls its edge vertices onto the outline (no cell steps), and the tunnel or lining behind it starts a fifth wider than the hole, so nothing shows through at the rim.
+- A rock rib across a valley is a ridge: an uneven crest, sloping ends, a long back slope, trees on top. A flat top with square ends reads as a dam.
+- No pines placed where a cliff face or a camera's path will slice them.
+- Painted mountain textures: no straight gully lines down from the snow.
+- A point light in a board room stays well back from the board: close in, it washes dark ink to grey.
+- Board text that must be read is at least 100 px type on the page texture; map labels on boxed paper in near-black.
+- Poured liquid leaves the spout and falls in a curve; any water that joins dyed water takes the dye's colour.
+- Size words ("giant") need a size cue in the shot: a person beside the thing.
+- One costume per character: no two people in the same shirt or vest.
+- The end card holds to the last frame: no fade, no one vanishing, no swing back to the opening.
+
+**Third Sinks review (Dec 7: 17 faults)**
+- A colour or height term with no change along a wall's length (x and y only, on walls running along z) draws long straight streaks down every wall; per-cell random shades draw a checker. Ground colour is smooth round mottling (products of sines) over the ground's own two directions, slow up the slope (sheet rows on a wall are ~2 m apart up it) and broad along it (a wall is seen edge-on, which squeezes anything under tens of metres into stripes). Ripples (`wob`) go only on flat ground.
+- Colour bands on terrain (red beds) blend over several metres; a hard threshold on sheet vertices draws a sawtooth along the rim.
+- Ground detail textures on steep walls are sampled triplanar (`triplanar` in `sinks/ssets.ts`), never with xz or stretched UVs.
+- No boulders on steep walls: their shadows run down the slope as long dark wedges.
+- A rock face's end that looks like a square block end may be the near canyon wall's foot cutting across it: check what the edge is, then move the camera so the joint is out of frame or buried.
+- A sky texture wrapped round a cylinder uses mirrored repeat, an even number of times: a cloud running off the canvas edge was cut into a card with a straight edge.
+- A camera path through a set clears trees along its whole length (shot 17 started inside a pine on the ridge's back).
+- A size cue is an anonymous extra in a look nobody else wears, turned to the thing and pointing at it, not a story character before he is introduced grinning at the camera.
+- No blinks in a Short's cast: a still that lands on a blink reads as shut, bored eyes. `set` brows read cross: a curious scientist is `smile`.
+- No parting stroke on "hair" heads (`noParting`): it read as a black slash. `shock` is never used on a bearded man (the shock eyes also draw ink brows, which broke the mid-tone brows across the cut); the world maps it to `nervous`.
+- A wide hat brim sits level (`hatLevel`) and the close shot on it has no camera roll; tipped with the head it read lopsided.
+- The Like / Share check in Sinks is the digest's (left of 84 %, 46-84 % down, no part of a head: `strictRight` in `screenChecks`).
+- One river at flood: the water's edges dip under the banks (no sheet edge over the grass), the overflow starts out in the river itself in the river's colour, and white breaks along the banks.
+- Board layout is planned around every camera on it: a push-in on one item (the thermometer) needs that item in its own clear column with no word above, beside or below it within the frame; labels sit inside the border with a margin; a callout pill never overlaps the symbol it names (move the camera or the symbol, check at the pill's settled size).
+- End card in a Short whose card top must stay at or below 19.6 %: `cardScale` 0.86 with `top` 27.5, the mascot at `feet` 58 % and `scale` 0.66, so his feet are at about 57-58 % and his head clears the card.
+- The tourist wears a straw hat and an orange shirt: unlike the mascot (red cap, blue jacket), the scientists (white coats) and the local (brown).
+
+**Fourth Sinks review (Dec 7: 10 faults)**
+- A size cue's pointing reads only in profile: draw the extra side-on (`side: { stand: true, point }` in `sinks/story.ts`, `point` in `bodySide`), turned to the thing, one arm out and down at it. A front-on figure with a hand target near the hip reads as arms hanging, smiling at the camera. A long one-colour dress reads as a robe: use a jacket and trousers.
+- One face per person per scene: check every shot a character is in against the one before it. `set` is never used for a calm scientist (it reads as angry V brows; over a beard the dash mouth reads as an O).
+- A wide shot of a sign or board keeps the whole sign (plank, frame) inside the frame with a margin on both sides; when a presenter stands beside it, move the camera back rather than off-centre, and keep his head left of 84 %.
+- Nothing stands in a cave's opening or behind it inside the arch: no boulders inside the hole (a sunlit rock in there reads as a pale wedge in the black), no grass under the arch (its blades stood up out of the water), no rocks heaped behind the face within the arch's width.
+- A flood is the river's own mesh and material, not a second sheet: lay it at the water's level wherever the ground is lower and sink it under the ground elsewhere, so its edge is the bank's contour; the overflow channel is part of the same mesh, leaving the river through the cut in its bank and running at the same depth down its bed (`over` in `sinks/ssets.ts`). Keep the flood level just under the floor's height so it fills the banks and not the valley. Flood flecks are few and drawn out along the current, foam runs in long thin lines with the flow; round white dots read as a printed pattern and round foam as blobs.
+- No bushes, boulders or grass in a channel bed or out to the edge its flood water reaches (`clear()` and the turf grid use the distance from the channel's line, plus the wet margin), even in shots where it is dry.
+- Facial features never draw over a hat: `browUnderBrim` (bridge/toon.ts) keeps brows under a fedora's or cowboy hat's brim and leaves them out where there is no room; set `hatLevel` too so the brim's line is known.
+- A stamp over a close shot of someone in a hat: frame the shot lower (`close(..., up)`), so the crown sits a clear gap under the stamp's settled bottom edge.
+- Two people in wide hats side by side: check the brims in every two-shot and on the end card. A camera far round to the side closes them up; shoot nearly square on, and stage the half step (one 0.6 m back, 0.85 m apart) so the brims have a gap.
+- An opaque water mesh hides a subject point set under its surface: put channel subjects at the water's surface.
+
+**Fifth Sinks review (Dec 7: 14 faults)**
+- A size cue's pointing must read with the figure's short arms: put the camera where the thing sits a little below the pointer's shoulder on screen (here behind the deck looking out over the pool, the extra side-on at the rail, the fish beyond him). An arm aimed at something far below a short figure hangs down his front and reads as a hanging arm; an arm out level reads as resting on a rail. Check his facing against where the thing really is on screen.
+- Moving props never pass through each other: give each its own lane (fish on rings wider apart than a fish plus its sag across the ring, fish on one ring turning together, evenly spaced), keep them at one depth (from a low camera a deeper fish slides across the others' lanes), and lay a close group out across their heading, a clear width apart. Draw a fish nose first.
+- No colour switch at a threshold on terrain seen through clear water: blend a pool or river bed in over metres. A second water mesh (an outlet ribbon) never starts inside or right against a clear pool: start it at the rim and hide it in shots looking over that rim.
+- Trees cast no shadows in a canyon: low-poly pine shadows lay long jagged dark slashes on the floor and walls that read as cracks.
+- No sprite puffs for spray or foam: round puffs read as blobs and float in the air in front of rock. Foam is only in the water's shader, in thin lines along the flow.
+- Water that runs into a cave darkens to the tunnel's black a few metres in (`uCave` on `riverMat` in `sinks/ssets.ts`): a bright flood or dye surface climbing into the dark read as a bulge, and its edge on the lining showed every step. A tunnel lining has no per-vertex random jitter (it draws a sawtooth where water meets it). Nothing pale lies just under a water surface (the spill ribbon showed through the wave troughs as an undyed sliver).
+- Dye that is meant to have reached a place has its front well past it, past the smoothstep at its edge, from the first frame of the shot.
+- The caption band (61 %+) is measured against where the subject really sits: a camera low and aimed up at a cliff put the cave mouth at 60-72 %; go higher and further back and aim lower.
+- One face per person per scene means the next shot too: a worried scientist stays worried (`nervous`) in his close-up; never `smile_closed`, `set` or `shock` on him.
+- A presenter's hand ends on the exact thing the line names (the dashed route, the "?"), within arm's reach (about 0.6 m): stand him in front of the board's quieter half rather than beside it, and check his head stays under the map's lines. Work out board points from the page's pixel layout (`PAGE` in `sinks/story.ts`).
+- "Geologists think..." needs a geologist: every line naming a party shows one, even over a diagram board.
+- End card with wide hats: measure the brims, not the heads. From 11.2 m the pair fits right of the mascot's thumbs-up with a clear gap, a clear gap between the brims, and the far brim left of 84 % (the `strictRight` check measures heads only, so check brims by eye at full size).
 
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.

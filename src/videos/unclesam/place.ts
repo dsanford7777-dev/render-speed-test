@@ -1,52 +1,41 @@
-// Why school buses are yellow: where things stand. Two sets far apart along x.
+// Uncle Sam: where things stand. Two sets far apart along x.
 // In every set the cameras usually sit on the -z side looking toward +z, so world +x is screen LEFT.
-//   road    a flat Kansas prairie in the 1930s: a dirt road along x, grass and wheat stubble to a low horizon, a white
-//           one-room schoolhouse beside the road (screen right of the middle), a sod house far off along x (SOD), a
-//           farmstead with a windmill far back. Buses, a farm truck and a horse-drawn wheat wagon are posed per shot.
-//           The same road at dawn, and today (the bus depot: a paved lot with rows of yellow buses, DEPOT).
-//   room    one room, four dressings: the Teachers College conference room (a long table), Cyr's office (a desk), the
-//           wall of paint strips (fifty shades, lemon yellow to deep orange-red), and a plain wall with the board.
+//   yard    Troy, New York, 1812: the dirt yard in front of E. & S. Wilson's packing house (a two-storey brick building,
+//           its long front wall facing the cameras, a sign over the double doors). Barrels, the army wagon and its team,
+//           Sam, his workers, townspeople and soldiers are posed per shot. Far along x (CAMP) the army camp at Greenbush:
+//           rows of white wedge tents on a flat field.
+//   room    one room, three dressings: an artist's studio in 1917 (an easel with the poster on it), the Capitol in 1961
+//           (tiered desks, pilasters, drapes; no flag) and a plain wall with the board (1830 newspaper, 1810 diary,
+//           the 1961 resolution, a timeline).
 export type V3 = [number, number, number];
 export const FPS = 30;
 
-export type SetKey = "road" | "room";
-export const SET: Record<SetKey, V3> = { road: [0, 0, 0], room: [5000, 0, 0] };
+export type SetKey = "yard" | "room";
+export const SET: Record<SetKey, V3> = { yard: [0, 0, 0], room: [5000, 0, 0] };
 const at = (k: SetKey) => (x: number, y: number, z: number): V3 => [SET[k][0] + x, SET[k][1] + y, SET[k][2] + z];
-export const Rd = at("road"), Rm = at("room");
+export const Yd = at("yard"), Rm = at("room");
 
-// ---- the road ----
+// ---- the yard ----
 /** ground height (set-local): dead flat where the story plays, the faintest long swells further out */
-export const roadY = (x: number, z: number) => 0.06 * Math.sin(x * 0.03 + z * 0.02) * Math.min(1, Math.max(0, (Math.abs(z - ROAD.z) - 6) / 20));
-/** the dirt road: its middle line (z) and half-width; it runs the whole way along x */
-export const ROAD = { z: 6, hw: 2.8 };
-/** the schoolhouse: its front wall's middle (x), the front wall (z), half-width, depth, wall height; the stop in front of it */
-export const SCHOOL = { x: -16, z: 14, hw: 4, d: 8, h: 3.4 };
-export const STOP: V3 = [-14.2, 0, 10.2];
-/** the sod house, far along the road (set-local middle) */
-export const SOD: V3 = [260, 0, 16];
-/** the bus depot today, far the other way along x: rows of buses parked nose toward the camera (-z) */
-export const DEPOT = { x: -300, z: 14, rows: 3, cols: 7, dx: 3.6, dz: 13 };
-export const ROAD_SUN: V3 = [-0.46, 0.6, -0.65];
-export const DAWN_SUN: V3 = [-0.9, 0.16, -0.4];
+export const yardY = (x: number, z: number) => 0.06 * Math.sin(x * 0.03 + z * 0.02) * Math.min(1, Math.max(0, (Math.hypot(x - (Math.abs(x - CAMP.x) < 120 ? CAMP.x : 0), z - 8) - 40) / 30));
+/** the packing house: its front wall's middle (x), the front wall (z), half-width, depth, wall height; the doors' half-width */
+export const SHOP = { x: 0, z: 12, hw: 9, d: 10, h: 6.2, door: 1.3 };
+/** the packed-dirt yard in front of it (set-local box) */
+export const DIRT = { x0: -22, x1: 22, z0: -14, z1: 12 };
+/** the army camp at Greenbush, far along x: its middle (x), the front row (z), rows and columns of tents, spacing */
+export const CAMP = { x: 300, z: 30, rows: 6, cols: 9, dx: 5.2, dz: 6.5 };
+export const YARD_SUN: V3 = [-0.46, 0.62, -0.64];
 
 // ---- the room ----
-export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.3 };
-/** the desk (Cyr's office) */
-export const DESK: V3 = [0.7, 0, 2.3];
-/** the conference table: its middle, half-length along x, half-depth, top */
-export const TABLE = { x: 0.2, z: 2.1, hx: 2.0, hz: 0.5, y: 0.78 };
-/** the paint strips on the back wall: two rows of 25, each strip w x h, the rows' middles (room-local) */
-export const STRIPS = { n: 50, cols: 25, w: 0.15, h: 0.62, gap: 0.03, x: 0, y0: 1.98, y1: 1.24, z: 3.96 };
+export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.6 };
+/** the easel in the studio: where the canvas stands (room-local middle of the canvas), its size */
+export const EASEL = { x: -0.9, y: 1.42, z: 2.4, w: 1.0, h: 1.35 };
 /** the board on the back wall */
-export const MAP = { x: 0, y: 1.95, w: 2.7, h: 1.8 };
-/** the strip they picked (index into the 50): the 16th of the top row, an orange-yellow */
-export const PICK = 15;
-/** a strip's middle (room-local) */
-export const stripAt = (k: number): V3 => { const row = Math.floor(k / STRIPS.cols), c = k % STRIPS.cols, span = STRIPS.cols * (STRIPS.w + STRIPS.gap) - STRIPS.gap;
-  // the first strip of each row is at screen LEFT (+x), so the row reads lemon (left) to red (right)
-  return [STRIPS.x + span / 2 - STRIPS.w / 2 - c * (STRIPS.w + STRIPS.gap), row ? STRIPS.y1 : STRIPS.y0, STRIPS.z]; };
-/** each strip's colour: lemon yellow through orange to a deep orange-red, in order */
-export const stripCol = (k: number) => { const u = k / (STRIPS.n - 1), lerp = (a: number, b: number, v: number) => Math.round(a + (b - a) * v);
-  const A = [250, 236, 90], Bm = [246, 168, 26], C = [196, 62, 34];
-  const [p, q, v] = u < 0.38 ? [A, Bm, u / 0.38] : [Bm, C, (u - 0.38) / 0.62];
-  return `rgb(${lerp(p[0], q[0], v)},${lerp(p[1], q[1], v)},${lerp(p[2], q[2], v)})`; };
+export const MAP = { x: 0, y: 2.0, w: 2.9, h: 1.96 };
+/** the Capitol dressing: the speaker's rostrum (middle of its front), the rows of desks start here */
+export const ROSTRUM = { x: 0, z: 3.0, h: 0.82 };
+/** a meat barrel's size: height, end radius, belly radius */
+export const BARREL = { h: 0.86, r0: 0.27, r1: 0.33 };
+/** the meat rack in the yard (shown only in the "meat" shot): its posts at x0 and x1, the rail height, z; the x of each
+ *  thing hanging from it (index 1 and 4 are sides of pork, the rest hams) */
+export const RACK = { x0: 3.3, x1: 5.15, z: 10.1, h: 1.95, hams: [3.52, 3.88, 4.24, 4.58, 4.93] };

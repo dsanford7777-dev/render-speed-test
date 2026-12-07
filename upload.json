@@ -1,29 +1,10 @@
 {
-  "release": "Cfp-20261207-0733",
-  "channel": "ai",
-  "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "4 AIs Picked Their Own College Football Playoff. None Took Alabama. #ai #shorts",
-  "description": "We gave four AI models the same file: all 901 games of the 2026 college football season, the final rankings and the selection committee's real 12-team bracket. Each one was told it is the committee now and asked to build its own bracket. It could agree with the committee or break the automatic-bid rules, as long as it said so. Same question, three times each. The video shows each AI's first complete answer.\n\nThe committee: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest, 5 Texas, 6 Tennessee, 7 Miami, 8 BYU, 9 Indiana, 10 Texas Tech, 11 Iowa, 12 Boise State\n\nGPT-6.1 Terra: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest, 5 Indiana, 6 Miami, 7 Texas, 8 Tennessee, 9 BYU, 10 Texas Tech, 11 Iowa, 12 USC\nGrok 4.7: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest, 5 Texas Tech, 6 Indiana, 7 Miami, 8 BYU, 9 Iowa, 10 Boise State, 11 Tennessee, 12 Texas\nGemini 4 Hydrogen: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest, 5 Miami, 6 Indiana, 7 Tennessee, 8 BYU, 9 Texas Tech, 10 Texas, 11 Iowa, 12 Boise State\nClaude Haiku 5.5: 1 Utah, 2 Georgia, 3 Notre Dame, 4 Wake Forest, 5 Texas, 6 Tennessee, 7 Miami, 8 Indiana, 9 BYU, 10 Texas Tech, 11 Iowa, 12 Boise State\n\nAcross all 12 answers: Alabama made the field in none. USC replaced Boise State in four (GPT twice, Grok twice). No answer matched the committee's order.\n\nThe fine print:\n- This is not a prediction and we are not saying which bracket is right. That part is yours.\n- Three tries per model is a small sample, and the same model gave different brackets on different tries.\n- Claude's first answer hit its length limit and stopped mid-sentence, so the video shows its second. Claude ran as its smallest model, Haiku 5.5.\n- Every quote and number in the video comes from the models' own answers and the season file they were given. Game results were collected from ESPN's scoreboard and checked against the standings and both polls.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #cfp #claude #chatgpt #gemini #grok #shorts",
-  "tags": [
-    "ai",
-    "shorts",
-    "college football",
-    "college football playoff",
-    "cfp",
-    "playoff bracket",
-    "cfp bracket",
-    "alabama",
-    "texas",
-    "indiana",
-    "boise state",
-    "usc",
-    "claude",
-    "chatgpt",
-    "gpt",
-    "gemini",
-    "grok",
-    "ai experiment",
-    "ai runs everything"
-  ],
-  "comment": "Who got it right: the committee, or one of the four?"
+  "release": "Buses-20261206-0729",
+  "channel": "shorts",
+  "channelId": "UCl-QfCSpuFSXpego91Z5i7A",
+  "title": "Why School Buses Are Yellow #history #shorts",
+  "description": "In April 1939, Columbia University professor Frank W. Cyr brought officials from all 48 states to Teachers College in New York for a week-long conference on school bus standards. He hung about 50 paint strips on the wall, from lemon yellow to deep orange-red, and the group picked the shade that was easiest to see in the early morning and at dusk with black letters on it. It became National School Bus Chrome.\n\nFacts used: before 1939 children rode in farm trucks, in buses of every color, and in one Kansas district in horse-drawn wheat wagons; some states painted buses red, white and blue to make the children patriotic, which Cyr called \"just camouflage.\" Cyr, born in a sod house in Nebraska in 1900, paid for the conference with a $5,000 Rockefeller grant. \"It wasn't because we thought it was beautiful,\" he said, and he always thought the color looked more orange. Today no federal law requires school buses to be yellow: the federal government only recommends it, and the states decide. About 480,000 yellow buses carry about 26 million children.\n\nThe scenes are an animated dramatization. Sources include Smithsonian Magazine, Education Week (1989) and the National Highway Traffic Safety Administration.\n\n#history #schoolbus #1939 #shorts",
+  "tags": ["history", "shorts", "school bus", "why are school buses yellow", "school bus yellow", "frank cyr", "1939", "national school bus chrome", "school buses", "weird history", "animated history", "paradox town"],
+  "publishAt": "2026-12-07T10:00:00-06:00",
+  "comment": "Should school bus yellow be required by federal law, or should each state keep deciding?"
 }
