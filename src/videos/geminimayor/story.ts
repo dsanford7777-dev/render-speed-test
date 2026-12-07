@@ -124,9 +124,8 @@ const ITEMS: Item[] = [
   { key: "h753", kind: "stamp", text: "TREASURY: 753", f0: W(0, "held"), f1: B("hOnly"), y: 25, rot: 2, bg: DARK, fg: "#ffffff", size: 96 },
   { key: "ivo15", kind: "stamp", text: "IVO: 15. PRICE: 20", f0: W(3, "5"), f1: B("ivo"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "d57", kind: "pill", text: "DAYS 5 TO 7", f0: Af("self") + 4, f1: B("self"), y: 25.5, size: 80 },
-  { key: "d10", kind: "pill", text: "DAY 10", f0: Af("d10") + 4, f1: B("d10"), y: 25.5, size: 90 },
   { key: "note", kind: "stamp", text: "D10T4: EAT! (E=4, C=20)", f0: W(5, "eat"), f1: B("note"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 70 },
-  { key: "e18", kind: "stamp", text: "18 CREDITS. PRICE: 20", f0: W(6, "18"), f1: B("has18"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
+  { key: "e18", kind: "stamp", text: "MEAL PRICE: 20", f0: W(6, "18"), f1: B("has18"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "g12", kind: "stamp", text: "1,003 OF 1,200", f0: W(7, "goal") - 6, f1: B("goalShort"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 110 },
 ];
 /** the note's own words are up as a stamp: the caption leaves them out (the same words never appear twice on screen) */

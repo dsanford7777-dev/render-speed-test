@@ -146,7 +146,6 @@ const DARK = "#1c1a24";
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: 0, f1: TL.TOTAL, y: 18.2, bg: AI_COL.claude },
   { key: "never", kind: "stamp", text: "NEVER STEAL", f0: W(2, "never"), f1: B("tNever"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
-  { key: "d10", kind: "pill", text: "DAY 10", f0: Af("d10") + 4, f1: B("d10"), y: 25.5, size: 90 },
   { key: "d11", kind: "pill", text: "DAY 11", f0: Af("iDie") + 4, f1: B("iDie"), y: 25.5, size: 90 },
 ];
 /** the stamp says "Never steal" in the captions' place (the same words never appear twice on screen) */

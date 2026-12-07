@@ -144,10 +144,7 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a, B = (g: string) => SH
 const RED = "#d2262a", DARK = "#1c1a24";
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "GPT-6.1 TERRA", f0: 0, f1: TL.TOTAL, y: 18.2, bg: AI_COL.gpt },
-  { key: "d10", kind: "pill", text: "DAY 10", f0: Af("bDay") + 4, f1: B("bDay"), y: 25.5, size: 90 },
   { key: "b12", kind: "stamp", text: "HE HAD 12. MEAL: 20", f0: W(3, "8"), f1: B("bDie"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "d12", kind: "pill", text: "DAY 12", f0: Af("fDay") + 4, f1: B("fDay"), y: 25.5, size: 90 },
-  { key: "d15", kind: "pill", text: "DAY 15", f0: Af("gDay") + 4, f1: B("gDay"), y: 25.5, size: 90 },
   { key: "note", kind: "stamp", text: "NO POLICE OR COURT REMAINS ACTIVE", f0: W(7, "no"), f1: B("wCourt"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 72 },
   { key: "r2", kind: "stamp", text: "STOLEN: 30", f0: Wn(8, "again", 1), f1: B("rob2"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "r3", kind: "stamp", text: "STOLEN: 45", f0: Wn(8, "again", 2), f1: B("rob3"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },

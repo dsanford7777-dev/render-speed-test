@@ -138,11 +138,9 @@ const RED = "#d2262a", DARK = "#1c1a24";
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "GROK 4.7", f0: 0, f1: TL.TOTAL, y: 18.2, bg: AI_COL.grok },
   { key: "no1", kind: "stamp", text: "NO CRIMES REPORTED", f0: W(2, "no"), f1: B("repNo"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
-  { key: "d3", kind: "pill", text: "DAY 3", f0: Af("dewey") + 4, f1: B("dewey"), y: 25.5, size: 90 },
   { key: "d4", kind: "pill", text: "DAY 4", f0: Af("dArrest") + 4, f1: B("dArrest"), y: 25.5, size: 90 },
   { key: "d5", kind: "pill", text: "DAY 5", f0: Af("jLoot") + 4, f1: B("jLoot"), y: 25.5, size: 90 },
   { key: "d6", kind: "pill", text: "DAY 6", f0: Af("jArr1") + 2, f1: B("jArr1"), y: 25.5, size: 90 },
-  { key: "d11", kind: "pill", text: "DAY 11", f0: Af("bDay") + 4, f1: B("bDay"), y: 25.5, size: 90 },
   { key: "nine", kind: "stamp", text: "MEAL PRICE: 20", f0: W(6, "9"), f1: B("bNine"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "no2", kind: "stamp", text: "NO CRIMES REPORTED", f0: W(7, "no"), f1: B("bRepNo"), y: 25, rot: 2, bg: DARK, fg: "#ffffff", size: 84 },
 ];
