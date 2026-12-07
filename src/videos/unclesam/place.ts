@@ -29,10 +29,13 @@ export const YARD_SUN: V3 = [-0.46, 0.62, -0.64];
 // ---- the room ----
 export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.6 };
 /** the easel in the studio: where the canvas stands (room-local middle of the canvas), its size */
-export const EASEL = { x: -0.9, y: 1.55, z: 2.4, w: 1.0, h: 1.35 };
+export const EASEL = { x: -0.9, y: 1.42, z: 2.4, w: 1.0, h: 1.35 };
 /** the board on the back wall */
 export const MAP = { x: 0, y: 2.0, w: 2.9, h: 1.96 };
 /** the Capitol dressing: the speaker's rostrum (middle of its front), the rows of desks start here */
 export const ROSTRUM = { x: 0, z: 3.0, h: 0.82 };
 /** a meat barrel's size: height, end radius, belly radius */
 export const BARREL = { h: 0.86, r0: 0.27, r1: 0.33 };
+/** the meat rack in the yard (shown only in the "meat" shot): its posts at x0 and x1, the rail height, z; the x of each
+ *  thing hanging from it (index 1 and 4 are sides of pork, the rest hams) */
+export const RACK = { x0: 3.3, x1: 5.15, z: 10.1, h: 1.95, hams: [3.52, 3.88, 4.24, 4.58, 4.93] };

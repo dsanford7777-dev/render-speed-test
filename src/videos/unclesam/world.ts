@@ -17,7 +17,7 @@ import { puffTex, sheetTex } from "../frozen/paint";
 import { V3, FPS, SET, YARD_SUN, yardY } from "./place";
 import { buildYard, buildRoom, YardSet, RoomSet, RoomKind, BLOCKS } from "./dsets";
 import { Wagon, Barrel } from "./vehicles";
-import { formTex, mirrorTex, brushTex } from "./dpaint";
+import { formTex, mirrorTex, brushTex, hamTex, boardTex, diaryTex } from "./dpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -79,6 +79,10 @@ const OUT: Record<string, Who> = {
   c2: who(SUIT("#3a3a44", { hair: "#3a2a1e", tie: "#2a3a5a" }), 862, "c2"),
   c3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a", build: "stout" }), 863, "c3"),
   man: who(SUIT("#5a5a5a"), 899, "man"),
+  // a news crier of 1830 selling the New-York Gazette: shirt sleeves, a waistcoat, a cap
+  news: who(HAND("#e8e0cc", { cap: "#5a4a3a", hair: "#7a4a2a", jacket: "#8a5a3a", braces: "#3a2a20" }), 871, "news"),
+  // a historian today: tweed jacket, glasses, no hat
+  hist: who(SUIT("#7a6a4a", { hair: "#4a3a2a", glasses: true, tie: "#2a4a3a", skin: "#e8c4a0" }), 881, "hist"),
   // Elbert Anderson, the army's contractor, 1812: a plum coat and a black top hat
   anderson: who(COAT("#4a3050", { hair: "#5a4434" }), 905, "anderson"),
 };
@@ -112,7 +116,7 @@ export class UsWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private yard: YardSet; private room: RoomSet;
-  private wagon = new Wagon(); private barrels: Barrel[] = []; private stamped: Barrel[] = [];
+  private wagon = new Wagon(); private barrels: Barrel[] = []; private stamped: Barrel[] = []; private opened: Barrel[] = [];
   private grass: Grass; private horses: Horse[] = []; private v2 = new THREE.Vector3();
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
@@ -132,8 +136,10 @@ export class UsWorld {
     this.grass = new Grass(this.yard.group, this.yard.turf, 0.8);
     for (let k = 0; k < NB; k++) { const b = new Barrel(false); b.g.visible = false; R.add(b.g); this.barrels.push(b); }
     for (let k = 0; k < NBS; k++) { const b = new Barrel(true); b.g.visible = false; R.add(b.g); this.stamped.push(b); }
+    for (let k = 0; k < 3; k++) { const b = new Barrel(true, true); b.g.visible = false; R.add(b.g); this.opened.push(b); }
     this.wagon.g.visible = false; R.add(this.wagon.g);
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), mirror: new CardPool(R, mirrorTex(), 2, 0.2, 0.3, NOINK), brush: new CardPool(R, brushTex(), 2, 0.05, 0.32, NOINK) };
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), mirror: new CardPool(R, mirrorTex(), 2, 0.2, 0.3, NOINK), brush: new CardPool(R, brushTex(), 2, 0.05, 0.32, NOINK), ham: new CardPool(R, hamTex(), 2, 0.26, 0.39, NOINK),
+      gazette: new CardPool(R, boardTex("gazette"), 1, 0.66, 0.447, NOINK), resdoc: new CardPool(R, boardTex("resolution"), 1, 0.66, 0.447, NOINK), diary: new CardPool(R, diaryTex(), 1, 0.66, 0.447, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
     for (const h of HORSES) { const hr = new Horse(h.coat, 0, h.key, h.cloth); hr.western(); hr.rider(false, false); hr.g.visible = false; R.add(hr.g); this.horses.push(hr); }
@@ -176,8 +182,9 @@ export class UsWorld {
       const pt = Rm.posters[st.poster ?? "done"]; if (Rm.canvas.map !== pt) { Rm.canvas.map = pt; Rm.canvas.emissiveMap = pt; Rm.canvas.needsUpdate = true; } }
     // ---------------- vehicles ----------------
     this.wagon.g.visible = !!st.wagon; if (st.wagon) { this.wagon.g.position.set(...st.wagon.p); this.wagon.g.rotation.set(0, st.wagon.yaw, 0); for (const m of this.wagon.us) m.visible = !!st.wagon.us; }
-    { let np = 0, ns = 0; for (const q of st.barrels ?? []) { const b = q.stamp ? this.stamped[ns++] : this.barrels[np++]; if (!b) continue; b.g.visible = true; b.pose(q.p, q.yaw ?? 0, !!q.lying, q.roll ?? 0); }
-      for (let i = np; i < this.barrels.length; i++) this.barrels[i].g.visible = false; for (let i = ns; i < this.stamped.length; i++) this.stamped[i].g.visible = false; }
+    { let np = 0, ns = 0, no = 0; for (const q of st.barrels ?? []) { const b = q.open ? this.opened[no++] : q.stamp ? this.stamped[ns++] : this.barrels[np++]; if (!b) continue; b.g.visible = true; b.pose(q.p, q.yaw ?? 0, !!q.lying, q.roll ?? 0); }
+      for (let i = np; i < this.barrels.length; i++) this.barrels[i].g.visible = false; for (let i = ns; i < this.stamped.length; i++) this.stamped[i].g.visible = false; for (let i = no; i < this.opened.length; i++) this.opened[i].g.visible = false; }
+    this.yard.rack.visible = !!st.rack;
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -192,7 +199,7 @@ export class UsWorld {
     // ---- horses: each is posed on the ground; its rider is a side-view card set on the saddle ----
     const riders: Person3[] = [];
     this.horses.forEach((h, i) => { const q = st.horses?.find((x) => x.k === i); h.g.visible = !!q; if (!q) return;
-      h.g.position.set(...q.p); h.g.rotation.set(0, q.yaw, 0); h.rider(!!q.rider, true);
+      h.g.position.set(...q.p); h.g.rotation.set(0, q.yaw, 0); h.rider(!!q.rider, !!q.rider);
       h.pose({ gait: q.gait, phase: q.phase, head: q.head });
       if (!q.rider) return;
       const fwd = V(Math.cos(q.yaw), 0, -Math.sin(q.yaw)), lz = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), toCam = cam.position.clone().sub(h.g.position).setY(0).normalize();
