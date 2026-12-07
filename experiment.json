@@ -1,1 +1,1 @@
-{"name": "kie-ping-9", "sim": "ping", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7", "gemini-4-hydrogen"]}
+{"name": "montreal-1", "sim": "v3", "scenario": "montreal-1969", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7"], "days": 15, "turns": 6, "seed": 7}
