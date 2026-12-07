@@ -1,1 +1,1 @@
-{"name": "montreal-claude-1", "sim": "v3", "scenario": "montreal-1969", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
+{"name": "montreal-claude-2", "sim": "v3", "scenario": "montreal-1969", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}
