@@ -52,10 +52,12 @@ const OUT: Record<string, Who> = {
   sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
   // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
   // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
-  tourist: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8" }, 903, "tourist"),
-  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true }, 904, "local"),
-  // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a woman in a purple dress, dark hair
-  visitor: who({ jacket: "#7a4aa0", dress: "#7a4aa0", pants: "#3a3040", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#7a4aa0", skin: "#f2d0ae", noParting: true }, 905, "visitor"),
+  // (brows kept under the straw brim: his grin raised them onto it, where they read as black bars on the hat)
+  tourist: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true }, 903, "tourist"),
+  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true, browUnderBrim: true }, 904, "local"),
+  // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a purple jacket over grey trousers (a long purple
+  // dress read as a robe), dark hair; drawn in profile, turned to the fish and pointing down at them
+  visitor: who({ jacket: "#7a4aa0", pants: "#5a5a66", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#d8c8e8", skin: "#f2d0ae", noParting: true }, 905, "visitor"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -126,7 +128,7 @@ export class SkWorld {
       const flood = !!st.flood, ox = SET.canyon[0];
       // the river: its flow, its level, the dye in it; the Rise: its dye bloom
       C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.8 : 1;
-      C.river.position.y = flood ? FLOOD_Y : WATER_Y;
+      C.river.position.y = WATER_Y; C.river.visible = !flood; void FLOOD_Y;
       const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0);
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
       C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
@@ -181,8 +183,9 @@ export class SkWorld {
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose, expr: q.expr, blink: bl, light: lt, seed: w.seed }));
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry }));
+        const pw = q.side.point, py = pw ? onCard(V(...pw)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };

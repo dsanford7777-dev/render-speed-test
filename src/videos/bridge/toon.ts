@@ -31,6 +31,8 @@ export type Outfit = {
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
+  /** brows never drawn on a fedora's or cowboy hat's brim: raised brows (a grin) are pushed down under the brim's lower edge,
+   *  or left out where there is no room (Sinks review 4: black bars drawn across a straw brim read as marks on the hat) */ browUnderBrim?: boolean;
 };
 type P2 = [number, number];
 
@@ -347,14 +349,17 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null) => {
+  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null, browMin?: number) => {
   const u = (W / 100) * LOOK.face, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+    const [dI, dO] = F.brow, by0 = ey - (brim ? 17 : 20) * u;
+    // under a brim (browUnderBrim): the brow's top edge kept below the brim's lower edge; no room above the eyes = no brows
+    const lift = browMin === undefined ? 0 : Math.max(0, browMin + 3 * u - (by0 + Math.min(dI, dO) * u)), by = by0 + lift;
+    if (browMin !== undefined && by + Math.max(dI, dO) * u + 3 * u > ey - 7 * u) continue;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else brow(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], u, rim);
   }
@@ -437,6 +442,14 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
   p.inkRing(bb, ow * 0.85, thick);
 };
 
+/** the lowest point of a fedora's or cowboy hat's brim (its ink line included) on the front view, plus room for the hat's tip
+ *  with the head when it is not level; undefined for other hats */
+const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
+  const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
+  if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
+  if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
+  return undefined;
+};
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
   const a = o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
@@ -892,7 +905,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin));
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
   if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache); }
   p.rot = null;
@@ -914,6 +927,8 @@ export type SideOpts = {
   hand?: [number, number];
   /** both arms held out in front, hands at this point (final canvas units): carrying something */
   carry?: [number, number];
+  /** stand or march with the near arm pointing at this point (final canvas units), the far arm hanging */
+  point?: [number, number];
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -1027,6 +1042,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+  } else if (opts.point) {
+    // one arm straight out toward a point (final canvas units), as far as the arm reaches; the far arm hangs behind the body
+    const dx = opts.point[0] - S[0], dy = opts.point[1] - S[1], d = Math.hypot(dx, dy) || 1, r = Math.min(d, 0.9 * aLen), hN: P2 = [S[0] + (dx / d) * r, S[1] + (dy / d) * r];
+    near = [S, [(S[0] + hN[0]) / 2 + 0.03 * HH * (dy / d), (S[1] + hN[1]) / 2 - 0.03 * HH * (dx / d)], hN]; far = null;
   } else if (opts.carry) { const hN: P2 = opts.carry;
     near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.16 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 + 4 * u, (S[1] + hN[1]) / 2 + 0.05 * HH], [hN[0] + 10 * u, hN[1] - 0.2 * HH]];
