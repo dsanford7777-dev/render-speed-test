@@ -60,6 +60,6 @@ export class Wagon {
     // the neck yoke across the tongue's end, between the two horses' collars
     mesh(G, box(this.tongue.x - 0.05, this.tongue.y - 0.04, -0.55, this.tongue.x + 0.05, this.tongue.y + 0.04, 0.55), dark);
     const usm = new THREE.MeshLambertMaterial({ map: usTex(), transparent: true, alphaTest: 0.3 });
-    for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.36), usm); m.position.set(0.6, 1.22, s * 0.795); m.rotation.y = s < 0 ? Math.PI : 0; G.add(m); this.us.push(m); }
+    for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.46), usm); m.position.set(0.6, 1.22, s * 0.795); m.rotation.y = s < 0 ? Math.PI : 0; G.add(m); this.us.push(m); }
   }
 }

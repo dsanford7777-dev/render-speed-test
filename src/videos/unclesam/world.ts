@@ -79,6 +79,8 @@ const OUT: Record<string, Who> = {
   c2: who(SUIT("#3a3a44", { hair: "#3a2a1e", tie: "#2a3a5a" }), 862, "c2"),
   c3: who(SUIT("#4a4234", { hair: "#5a4030", tie: "#5a2a2a", build: "stout" }), 863, "c3"),
   man: who(SUIT("#5a5a5a"), 899, "man"),
+  // Elbert Anderson, the army's contractor, 1812: a plum coat and a black top hat
+  anderson: who(COAT("#4a3050", { hair: "#5a4434" }), 905, "anderson"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
 for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }

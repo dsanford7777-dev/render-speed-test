@@ -163,9 +163,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Yd(6.4 - 2.2 * u, 1.05 + 0.25 * u, 7.1 - 0.4 * u), look: Yd(4.2 - 2.2 * u, 0.95, SHOP.z - 1.2), fov: 46, roll: 0.05 - 0.07 * u },
       subjects: [["the barrels", Yd(4.6 - 2.2 * u, 0.5, SHOP.z - 1.55), 0.1]] }; },
   // His name was Samuel Wilson, a meat packer in Troy, New York...: Sam at his doors, the sign over him
-  name: (s, f) => { const c = gY(0.3, SHOP.z - 5.5);
+  name: (s, f) => { const c = gY(0.3, SHOP.z - 3.5);
     return { light: "yard", dof: 0.3, focus: head(c), shadowR: 30, barrels: walls(Yd(0.4, 0.9, 1.2)), people: [P("sam", c, "smile", 0)],
-      cam: kick(mv(s, f, { pos: Yd(0.5, 0.9, 1.0), look: Yd(0.1, 1.9, SHOP.z), fov: 52, roll: 0.03 }, { pos: Yd(0.3, 0.95, 1.5), look: Yd(0.1, 1.9, SHOP.z), fov: 52, roll: -0.02 }), f, W(1, "samuel"), 0.8),
+      cam: kick(mv(s, f, { pos: Yd(0.4, 0.6, 1.0), look: Yd(0.2, 1.76, SHOP.z), fov: 60, roll: 0.03 }, { pos: Yd(0.3, 0.62, 1.4), look: Yd(0.2, 1.76, SHOP.z), fov: 60, roll: -0.02 }), f, W(1, "samuel"), 0.8),
       subjects: [["Sam", head(c), 0.25], ["the sign", Yd(0, 4.05, SHOP.z - 0.06), 0.1]] }; },
   // ...and the whole town called him Uncle Sam.: a townsman tips his hat, a woman waves, Sam waves back
   town: (s, f) => { const c = gY(0.6, SHOP.z - 2.6), wp = gY(-0.9, SHOP.z - 4.6), cam0: V3 = Yd(-0.6, 1.2, 2.8), tt = t(f - s.a), ww = 0.5 + 0.5 * Math.sin(tt * 8);
@@ -181,24 +181,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the soldiers", Yd(-8.0 + 1.1 * tt, 1.5, z), 0.25]] }; },
   // ...his company packed beef and pork for the army. 5,000 barrels.: a worker rolls a barrel; at "5,000" the camera
   // rises over the walls of barrels
-  pack: (s, f) => { const tt = t(f - s.a), z = SHOP.z - 3.6, v = 0.75, x0 = -4.2, bx = x0 + 0.55 + v * tt, k5 = W(2, "5,000"), up = smooth((f - k5) / 30), cam0: V3 = Yd(-2, 2.2, 2);
+  pack: (s, f) => { const tt = t(f - s.a), z = SHOP.z - 3.6, v = 0.75, x0 = -7.7, bx = x0 + 0.55 + v * tt, k5 = W(2, "5,000"), up = smooth((f - k5) / 30), cam0: V3 = Yd(-2, 2.2, 2);
     const rolling: BarrelSt = { p: gY(bx, z), yaw: Math.PI / 2, lying: true, roll: -(v * tt) / BARREL.r1, stamp: true };
     return { light: "yard", dof: 0, focus: Yd(bx, 0.8, z), shadowR: 40, barrels: [...walls3(cam0), rolling],
       people: [walkOn("w1", x0, z, v, tt, "set", { side: { phase: ((v * tt / 1.6) % 1), mirror: false, stride: 0.6, carry: Yd(bx - 0.2, 0.6, z) } })],
-      cam: kick(mv(s, f, { pos: Yd(bx + 0.25, 2.4, z - 6.5), look: Yd(bx - 0.3, 0.51, z), fov: 46, roll: 0.04 }, { pos: Yd(bx + 0.25 + 0.4 * up, 2.4 + 1.2 * up, z - 6.5 - 1.5 * up), look: Yd(bx - 0.3 + 0.3 * up, 0.51 - 0.82 * up, z + 1.0 * up), fov: 46, roll: -0.03 }), f, k5, 0.8),
+      cam: kick(mv(s, f, { pos: Yd(bx + 0.25, 2.4, z - 6.5), look: Yd(bx - 0.3, 0.7, z), fov: 46, roll: 0.04 }, { pos: Yd(bx + 0.25 + 0.3 * up, 2.4 + 0.25 * up, z - 6.5 - 1.6 * up), look: Yd(bx - 0.3 + 0.2 * up, 0.7, z), fov: 46, roll: -0.03 }), f, k5, 0.8),
       subjects: [["the worker", head(gY(x0 + v * tt, z)), 0.25], ["the barrel", Yd(bx, BARREL.r1, z - BARREL.r1 - 0.02), 0.15]] }; },
   // Every barrel was stamped E.A.-U.S....: a worker paints the brand on through a stencil; it shows on "stamped"
-  stamp: (s, f) => { const bp = gY(5.2, 7.2), c = add(bp, 0.6, 0, -0.55), camP = Yd(5.45, 1.35, 1.4), on = f >= W(3, "stamped"), sw = 0.06 * Math.sin(t(f - s.a) * 10);
+  stamp: (s, f) => { const bp = gY(5.2, 7.2), c = add(bp, 0.6, 0, -0.55), camP = Yd(5.45, 1.35, 1.4), on = f >= W(3, "stamped") + 6, sw = 0.06 * Math.sin(t(f - s.a) * 10);
     const brush = add(bp, 0.16 + sw, 0.55, -0.42);
     return { light: "yard", dof: 0.3, focus: add(bp, 0, 0.6, -0.3), shadowR: 25, barrels: [{ p: bp, yaw: faceTo(bp, camP), stamp: on }, ...walls(camP)],
-      people: [P("w2", c, "smile", -1, { hw: [add(brush, 0.05, -0.16, -0.02)] })], cards: [{ kind: "brush", p: brush, spin: 0.6, s: 1.6 }],
+      people: [P("w2", c, "smile", -1, { lean: -8, hw: [add(brush, 0.05, -0.2, -0.02)] })], cards: [{ kind: "brush", p: brush, spin: 0.6, s: 2.0 }],
       cam: kick(mv(s, f, { pos: camP, look: add(bp, 0.2, 0.38, 0), fov: 46, roll: 0.04 }, { pos: add(camP, -0.1, 0, 0), look: add(bp, 0.2, 0.38, 0), fov: 46, roll: -0.03 }), f, W(3, "stamped"), 0.9),
       subjects: [["the brand", add(bp, 0, 0.45, -0.31), 0.05], ["the worker", head(c), 0.25]] }; },
   // ...for the contractor, Elbert Anderson, and the United States.: along the front row of branded barrels
-  ea: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a)), cam0: V3 = Yd(4.6, 0.9, 4.3);
-    return { light: "yard", dof: 0, focus: Yd(4.6 - 1.4 * u, 0.7, SHOP.z - 1.2), shadowR: 25, barrels: walls(cam0),
-      cam: kick({ pos: Yd(5.1 - 1.4 * u, 0.9, 4.3), look: Yd(4.6 - 1.4 * u, 0.68, SHOP.z - 1.2), fov: 44, roll: 0.03 - 0.05 * u }, f, W(3, "united"), 0.7),
-      subjects: [["the brand", Yd(4.6 - 1.4 * u, 0.45, SHOP.z - 1.53), 0.05]] }; },
+  ea: (s, f) => { const u = smooth((f - s.a) / (s.b - s.a)), cam0: V3 = Yd(5.8, 1.25, 3.4), an = gY(6.25, 9.4), so = gY(4.95, 9.5);
+    return { light: "yard", dof: 0, focus: Yd(5.6, 1.2, 9.4), shadowR: 25, barrels: walls(cam0),
+      people: [P("anderson", an, "smile", -1, { hw: [add(an, -0.3, 1.05, -0.2)] }), P("s1", so, "smile", 1)], cards: [{ kind: "paper", p: add(an, -0.34, 1.12, -0.24), spin: 0.1, s: 1 }],
+      cam: kick({ pos: Yd(6.0 - 0.4 * u, 1.25, 3.4), look: Yd(5.9 - 0.5 * u, 0.85, SHOP.z - 1.2), fov: 46, roll: 0.03 - 0.05 * u }, f, W(3, "united"), 0.7),
+      subjects: [["Elbert Anderson", head(an), 0.25], ["the soldier", head(so), 0.25], ["the brand", Yd(5.6, 0.45, SHOP.z - 1.53), 0.05]] }; },
   // Most of it went to an army camp nearby, with about 6,000 soldiers.: the camp at Greenbush from above; the wagon
   // brings barrels in, soldiers wait in front of the tents
   camp: (s, f) => { const cx = CAMP.x, tt = t(f - s.a), SS = ["s1", "s2", "s3"], men: Person3[] = [];
@@ -228,31 +229,32 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: cam0, look: Yd(-0.2, 1.07, 8.0), fov: 40, roll: 0.04 }, { pos: add(cam0, -0.1, 0, 0.15), look: Yd(-0.2, 1.07, 8.0), fov: 40, roll: -0.03 }),
       subjects: [["Sam", head(c), 0.25], ["the soldiers", head(d), 0.25]] }; },
   // Soon, anything stamped U.S. belonged to Uncle Sam.: the army wagon, "U.S." on its side, loaded with branded barrels
-  anything: (s, f) => { const tt = t(f - s.a), z = SHOP.z - 5.0, wx = -10.5 + 1.1 * tt, camP = Yd(wx + 15.5, 1.8, z - 7.0);
+  anything: (s, f) => { const tt = t(f - s.a), z = SHOP.z - 5.0, wx = -10.5 + 1.1 * tt, camP = Yd(wx + 13.6, 1.7, z - 6.0);
     return { light: "yard", dof: 0, focus: Yd(wx + 2.6, 1.2, z), shadowR: 40, wagon: { p: gY(wx, z), yaw: 0, us: true }, horses: team(wx, z, true),
-      barrels: [...wagonLoad(wx, z, camP), ...walls(camP)], people: [walkOn("driver", -10.5 + 7.2, z - 1.3, 1.1, tt, "smile")],
+      barrels: [...wagonLoad(wx, z, camP), ...walls(camP)], people: [walkOn("driver", -10.5 + 6.6, z - 1.25, 1.1, tt, "smile", { side: { phase: ((1.1 * tt / 1.6) % 1), mirror: false, stride: 0.7, carry: Yd(wx + 7.3, 1.35, z - 0.9) } })],
       cam: { pos: camP, look: Yd(wx + 3.5, 0.8, z), fov: 50, roll: 0.03 - 0.05 * smooth(tt / 2) },
       subjects: [["the U.S. on the wagon", Yd(wx + 0.6, 1.22, z - 0.8), 0.1], ["the horses", Yd(wx + 5.9, 1.3, z - 0.95), 0.25]] }; },
   // A century later, an artist painted Uncle Sam pointing right at you...: the studio: the artist at the easel, brush on the canvas
-  artist: (s, f) => { const brush = add(CANVAS, 0.42, -0.25, -0.06), sw = 0.03 * Math.sin(t(f - s.a) * 9);
+  artist: (s, f) => { const ART = Rm(EASEL.x + 0.66, 0, EASEL.z - 0.3), brush = add(CANVAS, 0.34, -0.12, -0.06), sw = 0.03 * Math.sin(t(f - s.a) * 9);
     return { light: "studio", dof: 0.3, focus: head(ART), key: KEYL, poster: "sketch",
-      people: [P("artist", ART, "smile", -1, { hw: [add(brush, 0.0, -0.13 + sw, 0)] })], cards: [{ kind: "brush", p: add(brush, 0, sw, 0), spin: 0.7, s: 1 }],
+      people: [P("artist", ART, "smile", -1, { lean: -6, hw: [add(brush, 0.05, -0.14 + sw, -0.01)] })], cards: [{ kind: "brush", p: add(brush, 0, sw, 0), spin: 0.5, s: 1.2 }],
       cam: kick(mv(s, f, { pos: Rm(0.15, 1.5, -1.6), look: Rm(-0.45, 1.35, EASEL.z), fov: 48, roll: 0.04 }, { pos: Rm(-0.05, 1.5, -1.2), look: Rm(-0.45, 1.35, EASEL.z), fov: 48, roll: -0.03 }), f, W(7, "artist"), 0.7),
       subjects: [["the artist", head(ART), 0.25], ["the poster", CANVAS, 0.1]] }; },
   // ...and used his own face.: the poster done; the artist beside it holding up a hand mirror, the same face twice
-  face: (s, f) => { const u = smooth((f - W(7, "used")) / 12), AF = Rm(EASEL.x + 0.62, 0, EASEL.z - 0.32), mh = add(AF, 0.26, 1.25 + 0.15 * u, -0.3), bt = add(PFACE, 0.2, -0.12, -0.07);
+  face: (s, f) => { const u = smooth((f - W(7, "used")) / 12), AF = Rm(EASEL.x + 0.62, 0, EASEL.z - 0.32), mh = add(AF, 0.26, 1.25 + 0.15 * u, -0.3), bt = add(CANVAS, 0.3, -0.12, -0.07);
     return { light: "studio", dof: 0.2, focus: L3(PFACE, head(AF), 0.5), key: KEYL, poster: "done", closeup: true,
-      people: [P("artist", AF, "smile", -1, { hw: [mh, add(bt, 0.06, -0.12, -0.02)] })], cards: [{ kind: "mirror", p: add(mh, 0.0, 0.26, -0.02), spin: 0.05, s: 1.7 }, { kind: "brush", p: bt, spin: 0.9, s: 1 }],
+      people: [P("artist", AF, "smile", -1, { hw: [mh, add(bt, 0.05, -0.14, -0.01)] })], cards: [{ kind: "mirror", p: add(mh, 0.0, 0.26, -0.02), spin: 0.05, s: 1.7 }, { kind: "brush", p: bt, spin: 0.5, s: 1.2 }],
       cam: kick(mv(s, f, { pos: Rm(-0.35, 1.62, -1.5), look: add(L3(PFACE, head(AF, 1.55), 0.5), 0, -0.3, 0), fov: 50, roll: -0.04 }, { pos: Rm(-0.4, 1.62, -1.15), look: add(L3(PFACE, head(AF, 1.55), 0.5), 0, -0.3, 0), fov: 50, roll: 0.03 }), f, W(7, "face"), 0.8),
       subjects: [["the poster's face", PFACE, 0.05], ["the artist", head(AF), 0.25]] }; },
   // And in 1961, Congress made it official...: the chamber: a member at the rostrum, members at their desks
-  congress: (s, f) => { const sp = Rm(0, 0.3, ROSTRUM.z + 0.35), tt = t(f - s.a), men: Person3[] = [], CC = ["c2", "c3", "c1", "man"];
-    // members at their desks, backs to us, hands going up for the vote; the speaker at the rostrum
-    for (const [k, [x, z]] of ([[-1.0, 1.3], [0.0, 1.25], [1.0, 1.3], [-0.5, 0.0], [0.5, 0.0]] as [number, number][]).entries()) men.push(P(CC[k % 4] , Rm(x, 0, z), "smile", 0, { heading: 0, extra: true, wave: clamp01((tt - 0.3 - 0.25 * k) * 2) }));
+  congress: (s, f) => { const sp = Rm(0, 0.3, ROSTRUM.z + 0.35), tt = t(f - s.a);
+    // members in front of the dais voting aye, hands going up one after another; the speaker at the rostrum above them
+    const men = ([["c2", -0.8, 0.3], ["c3", 0.8, 0.3], ["man", -0.45, 1.4], ["anderson", 0.45, 1.4]] as [string, number, number][]).map(([w, x, z], k) =>
+      P(w === "anderson" ? "c3" : w, Rm(x, 0, z), "smile", x > 0 ? -1 : 1, { extra: true, wave: clamp01((tt - 0.2 - 0.3 * k) * 2) }));
     return { light: "congress", dof: 0.2, focus: head(sp), key: Rm(0, 3.0, 0),
-      people: [P("c1", sp, "smile", 0, { wave: 0.5 + 0.5 * Math.sin(tt * 9) }), ...men.slice(0, 3).map((m, k) => ({ ...m, who: ["c2", "c3", "man"][k] })), ...men.slice(3).map((m, k) => ({ ...m, who: ["c2", "c3"][k] }))],
-      cam: kick(mv(s, f, { pos: Rm(0.2, 2.3, -5.6), look: Rm(0, 1.85, 3.0), fov: 50, roll: 0.03 }, { pos: Rm(0.0, 2.25, -5.1), look: Rm(0, 1.85, 3.0), fov: 50, roll: -0.03 }), f, W(8, "1961"), 0.8),
-      subjects: [["the member at the rostrum", head(sp), 0.25], ["the name board", Rm(0, 2.3, ROOM.z1 - 0.1), 0.3]] }; },
+      people: [P("c1", sp, "smile", 0, { wave: 0.5 + 0.5 * Math.sin(tt * 9) }), ...men],
+      cam: kick(mv(s, f, { pos: Rm(0.1, 2.35, -4.1), look: Rm(0, 1.85, 3.0), fov: 50, roll: 0.03 }, { pos: Rm(0.05, 2.32, -3.95), look: Rm(0, 1.85, 3.0), fov: 50, roll: -0.03 }), f, W(8, "1961"), 0.8),
+      subjects: [["the member at the rostrum", head(sp), 0.25], ["a member", head(Rm(-0.8, 0, 0.3)), 0.25], ["the name board", Rm(0, 2.75, ROOM.z1 - 0.1), 0.3]] }; },
   // ...and saluted Sam Wilson as the original Uncle Sam.: the resolution on the board
   res: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "resolution", key: KEYL, cam: kick(boardCam(s, f), f, W(8, "saluted"), 0.8), subjects: [["the resolution", BOARD, 0.3]] }),
   // But here's the twist.: Sam, close, not so sure now
@@ -263,14 +265,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // And historians found "Uncle Sam" in a navy midshipman's diary from 1810...: the diary page; in on the underlined line
   diary: (s, f) => { const ln = add(BOARD, 0.25, 0.05, 0), k = W(10, "diary"), u = smooth((f - k) / 20);
     return { light: "board", dof: 0, focus: ln, page: "diary", key: KEYL,
-      cam: kick(move({ pos: add(BOARD, 0.2, -0.3, -6.6), look: add(BOARD, 0, -0.38, 0), fov: 50, roll: 0.03 }, { pos: add(ln, 0.05, 0.02, -3.6), look: add(ln, 0, 0.06, 0), fov: 48, roll: -0.03 }, f, k, k + 20, smooth, 0.0008), f, W(10, "1810"), 0.8),
+      cam: kick(move({ pos: add(BOARD, 0.2, -0.3, -6.6), look: add(BOARD, 0, -0.38, 0), fov: 50, roll: 0.03 }, { pos: add(ln, 0.05, 0.02, -4.7), look: add(ln, 0, 0.1, 0), fov: 48, roll: -0.03 }, f, k, k + 20, smooth, 0.0008), f, W(10, "1810"), 0.8),
       subjects: [["the line", ln, 0.05]] }; void u; },
   // ...2 years before the war even started.: the timeline: 1810 before 1812 before 1830
   timeline: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "timeline", key: KEYL, cam: kick(boardCam(s, f), f, W(10, "before"), 0.8), subjects: [["the timeline", BOARD, 0.3]] }),
   // So Sam Wilson may not have started the name at all.: Sam looks down at the brand on his barrel, thinking
   stuck: (s, f) => { const camP = Yd(-13.05, 1.5, 5.0);
     return { light: "yard", dof: 0.3, focus: head(SAM0), shadowR: 25, barrels: stackA(camP), people: [P("sam", SAM0, "nervous", -1, { hw: [SAMHAND], headTilt: -0.12 })],
-      cam: mv(s, f, { pos: camP, look: Yd(-13.5, 1.15, 8.2), fov: 46, roll: -0.04 }, { pos: add(camP, -0.2, 0.05, 0.6), look: Yd(-13.5, 1.15, 8.2), fov: 46, roll: 0.03 }),
+      cam: mv(s, f, { pos: camP, look: Yd(-13.5, 1.45, 8.2), fov: 46, roll: -0.04 }, { pos: add(camP, -0.15, 0.05, 0.35), look: Yd(-13.5, 1.45, 8.2), fov: 46, roll: 0.03 }),
       subjects: [["Sam", head(SAM0), 0.25], ["the brand", TOPB, 0.05]] }; },
   // He may just be the man it stuck to.: Sam looks up and smiles
   man: (s, f) => ({ light: "yard", dof: 0.6, focus: head(SAM0), shadowR: 25, closeup: true, barrels: stackA(Yd(-12.9, 1.5, 4.8)), people: [P("sam", SAM0, "smile", 0, { hw: [SAMHAND] })],
@@ -281,7 +283,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "yard", dof: 0, focus: head(c), shadowR: 30, barrels: [{ p: bq, yaw: faceTo(bq, camP), stamp: true }, ...walls(camP)],
       people: [P("sam", c, "smile", 0, { wave: 0.5 + 0.5 * Math.sin(tt * 8) }), P("w1", wk, "laugh", -1, { hw: [add(bq, -0.22, 0.88, -0.05)] }),
         P("s1", so, "smile", 1, { hw: [add(head(so), -0.16, 0.12, -0.12)] })],
-      cam: { pos: Yd(0.05 - 0.1 * u, 2.3 + 0.5 * u, 3.0 - 0.6 * u), look: Yd(0.0, 1.35, SHOP.z - 3.6), fov: 52, roll: 0.03 - 0.05 * u },
+      cam: { pos: Yd(0.05 - 0.1 * u, 1.6, 3.0 - 0.4 * u), look: Yd(0.0, 0.25, SHOP.z - 3.4), fov: 52, roll: 0.03 - 0.05 * u },
       subjects: [["Sam", head(c), 0.25], ["the barrel", add(bq, 0, 0.45, -0.31), 0.05]] }; },
   // loop: back to the opening frame. The subscribe card plays here: Sam right of centre, seen from low down, so the
   // mascot's spot on the left is open sky
@@ -304,18 +306,18 @@ export type Item = { key: string; kind: "stamp" | "pill" | "call"; text: string;
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const DARK = "#2f2a3a", RED = "#e0332e", BLUE = "#2a4a8a";
 export const ITEMS = (): Item[] => ([
-  { key: "sam", kind: "pill", text: "SAMUEL WILSON", sub: "meat packer, Troy, N.Y.", f0: W(1, "samuel"), f1: B("name"), y: 21, size: 84 },
-  { key: "1812", kind: "stamp", text: "1812", f0: W(2, "1812"), f1: B("war"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "5000", kind: "stamp", text: "5,000 BARRELS", f0: W(2, "5,000"), f1: B("pack"), y: 21, rot: -3, bg: RED, fg: "#ffffff", size: 120 },
-  { key: "ea", kind: "pill", text: "E.A. = ELBERT ANDERSON", sub: "the army's contractor", f0: W(3, "elbert"), f1: W(3, "united"), y: 21, size: 70 },
-  { key: "us", kind: "pill", text: "U.S. = UNITED STATES", sub: "the buyer", f0: W(3, "united"), f1: B("ea"), y: 21, size: 70 },
-  { key: "6000", kind: "stamp", text: "6,000 SOLDIERS", f0: W(4, "6,000"), f1: B("camp"), y: 21, rot: 3, bg: BLUE, fg: "#ffffff", size: 120 },
-  { key: "uncle", kind: "stamp", text: "U.S. = UNCLE SAM", f0: W(6, "belonged"), f1: B("anything"), y: 21, rot: -3, bg: RED, fg: "#ffffff", size: 110 },
-  { key: "1917", kind: "stamp", text: "1917", f0: W(7, "century"), f1: B("artist"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "flagg", kind: "pill", text: "JAMES MONTGOMERY FLAGG", sub: "the artist", f0: W(7, "used"), f1: B("face"), y: 21, size: 62 },
-  { key: "1961", kind: "stamp", text: "1961", f0: W(8, "1961"), f1: B("congress"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "1830", kind: "stamp", text: "1830", f0: W(9, "1830"), f1: B("gazette"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "1810", kind: "stamp", text: "1810", f0: W(10, "1810"), f1: B("diary"), y: 21, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "sam", kind: "pill", text: "SAMUEL WILSON", sub: "meat packer, Troy, N.Y.", f0: W(1, "samuel"), f1: B("name"), y: 25, size: 84 },
+  { key: "1812", kind: "stamp", text: "1812", f0: W(2, "1812"), f1: B("war"), y: 25, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "5000", kind: "stamp", text: "5,000 BARRELS", f0: W(2, "5,000"), f1: B("pack"), y: 25, rot: -3, bg: RED, fg: "#ffffff", size: 120 },
+  { key: "ea", kind: "pill", text: "E.A. = ELBERT ANDERSON", sub: "the army's contractor", f0: W(3, "elbert"), f1: W(3, "united"), y: 25, size: 70 },
+  { key: "us", kind: "pill", text: "U.S. = UNITED STATES", sub: "the buyer", f0: W(3, "united"), f1: B("ea"), y: 25, size: 70 },
+  { key: "6000", kind: "stamp", text: "6,000 SOLDIERS", f0: W(4, "6,000"), f1: B("camp"), y: 25, rot: 3, bg: BLUE, fg: "#ffffff", size: 120 },
+  { key: "uncle", kind: "stamp", text: "U.S. = UNCLE SAM", f0: W(6, "belonged"), f1: B("anything"), y: 25, rot: -3, bg: RED, fg: "#ffffff", size: 110 },
+  { key: "1917", kind: "stamp", text: "1917", f0: W(7, "century"), f1: B("artist"), y: 25, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "flagg", kind: "pill", text: "JAMES MONTGOMERY FLAGG", sub: "the artist", f0: W(7, "used"), f1: B("face"), y: 25, size: 62 },
+  { key: "1961", kind: "stamp", text: "1961", f0: W(8, "1961"), f1: B("congress"), y: 25, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1830", kind: "stamp", text: "1830", f0: W(9, "1830"), f1: B("gazette"), y: 25, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1810", kind: "stamp", text: "1810", f0: W(10, "1810"), f1: B("diary"), y: 25, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));

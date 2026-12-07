@@ -73,18 +73,16 @@ export const posterTex = (stage: "sketch" | "done") => ctex("usPoster_" + stage,
   // white shirt front and the bow tie
   g.beginPath(); g.moveTo(400, 630); g.lineTo(450, 760); g.lineTo(500, 630); g.closePath(); g.fillStyle = white; g.fill(); line(6); g.stroke();
   g.fillStyle = sk ? "rgba(28,24,32,0.2)" : ink; g.beginPath(); g.moveTo(420, 640); g.lineTo(450, 655); g.lineTo(480, 640); g.lineTo(480, 672); g.lineTo(450, 658); g.lineTo(420, 672); g.closePath(); g.fill();
-  // the pointing arm: across the chest under the goatee, the finger held straight out at the viewer's side
-  // (drawn on the poster's right, away from the painter who stands at its left)
-  g.save(); g.translate(W, 0); g.scale(-1, 1);
+  // the pointing arm, foreshortened straight at the viewer: the sleeve narrows to a cuff, a big fist in front of the
+  // chest (right of the bow tie), the index finger end-on toward us: a round fingertip with its nail
   { const sl = sk ? "rgba(42,74,138,0.15)" : blue, sn = sk ? "rgba(240,200,164,0.35)" : skin;
-    g.beginPath(); g.moveTo(670, 770); g.quadraticCurveTo(690, 690, 640, 650); g.lineTo(330, 598); g.quadraticCurveTo(300, 640, 322, 690); g.quadraticCurveTo(520, 700, 600, 780); g.closePath(); g.fillStyle = sl; g.fill(); line(7); g.stroke();
-    g.beginPath(); g.ellipse(318, 644, 30, 50, 0.12, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
-    g.lineCap = "round"; g.strokeStyle = ink; g.lineWidth = 42; g.beginPath(); g.moveTo(250, 628); g.lineTo(140, 606); g.stroke();
-    g.strokeStyle = sn; g.lineWidth = 28; g.beginPath(); g.moveTo(250, 628); g.lineTo(140, 606); g.stroke();
-    g.beginPath(); g.ellipse(262, 644, 52, 46, 0, 0, 6.3); g.fillStyle = sn; g.fill(); line(6); g.stroke();
-    line(4); for (const dy of [0, 18]) { g.beginPath(); g.moveTo(240, 650 + dy); g.lineTo(285, 652 + dy); g.stroke(); }
-    g.beginPath(); g.ellipse(244, 616, 22, 12, -0.25, 0, 6.3); g.fillStyle = sn; g.fill(); line(4); g.stroke(); }
-  g.restore();
+    g.beginPath(); g.moveTo(700, 860); g.quadraticCurveTo(720, 700, 640, 640); g.quadraticCurveTo(560, 610, 520, 660); g.quadraticCurveTo(560, 760, 600, 880); g.closePath(); g.fillStyle = sl; g.fill(); line(7); g.stroke();
+    g.beginPath(); g.ellipse(560, 650, 62, 40, -0.5, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
+    g.beginPath(); g.ellipse(540, 620, 78, 66, 0, 0, 6.3); g.fillStyle = sn; g.fill(); line(7); g.stroke();
+    line(5); for (const k of [0, 1, 2]) { g.beginPath(); g.arc(510 + k * 30, 668, 16, 0.2, Math.PI - 0.2); g.stroke(); }
+    g.beginPath(); g.arc(520, 600, 40, 0, 6.3); g.fillStyle = sn; g.fill(); line(7); g.stroke();
+    g.beginPath(); g.ellipse(520, 588, 20, 15, 0, 0, 6.3); g.fillStyle = sk ? "rgba(246,214,182,0.4)" : "#f8dcc4"; g.fill(); line(4); g.stroke();
+    if (!sk) { g.strokeStyle = "rgba(28,24,32,0.5)"; g.lineWidth = 4; for (const a of [-2.4, -1.9, -1.2, -0.7]) { g.beginPath(); g.moveTo(520 + 52 * Math.cos(a), 600 + 52 * Math.sin(a)); g.lineTo(520 + 70 * Math.cos(a), 600 + 70 * Math.sin(a)); g.stroke(); } } }
   // the head: face, white hair at the sides, eyebrows, eyes looking straight out, the goatee
   if (!sk) {
     g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
@@ -197,9 +195,11 @@ export const usTex = () => ctex("usUS", 512, 144, (g) => {
 /** a long paintbrush: a dark handle, a brass ferrule, a red-tipped bristle head (transparent round it) */
 export const brushTex = () => ctex("usBrush", 64, 512, (g) => {
   g.clearRect(0, 0, 64, 512);
-  g.fillStyle = "#3a2418"; g.fillRect(24, 150, 16, 360); g.fillStyle = "#c8a050"; g.fillRect(22, 100, 20, 60);
-  g.fillStyle = "#6a4a2e"; g.beginPath(); g.moveTo(22, 102); g.lineTo(32, 10); g.lineTo(42, 102); g.closePath(); g.fill();
-  g.fillStyle = "#c8302a"; g.beginPath(); g.moveTo(27, 50); g.lineTo(32, 10); g.lineTo(37, 50); g.closePath(); g.fill();
+  // a dark handle, a brass ferrule, a wide flat bristle head with black paint on its tip
+  g.fillStyle = "#3a2418"; g.fillRect(25, 170, 14, 340); g.fillStyle = "#c8a050"; g.fillRect(16, 120, 32, 56);
+  g.fillStyle = "#c89a5a"; g.beginPath(); g.moveTo(16, 122); g.lineTo(8, 20); g.quadraticCurveTo(32, 0, 56, 20); g.lineTo(48, 122); g.closePath(); g.fill();
+  g.fillStyle = "#16141a"; g.beginPath(); g.moveTo(10, 52); g.lineTo(8, 20); g.quadraticCurveTo(32, 0, 56, 20); g.lineTo(54, 52); g.closePath(); g.fill();
+  g.strokeStyle = "#1c1820"; g.lineWidth = 3; g.strokeRect(16, 120, 32, 56);
 });
 
 /** a 1961 flag: 13 stripes, a blue canton with rows of white stars (dots at this size) */

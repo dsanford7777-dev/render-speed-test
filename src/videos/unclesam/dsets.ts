@@ -115,7 +115,7 @@ export function buildRoom(): RoomSet {
     rb.add(B(ex - cw / 2 - 0.02, y - ch / 2 - 0.02, z - 0.01, ex + cw / 2 + 0.02, y + ch / 2 + 0.02, z + 0.03), M("usStretch", "#d8cdb2"));
     rb.add(B(ex - cw / 2 - 0.08, y - ch / 2 - 0.08, z - 0.12, ex + cw / 2 + 0.08, y - ch / 2 - 0.02, z + 0.04), wd);
     rb.add(B(ex - 0.04, 0, z + 0.04, ex + 0.04, y + ch / 2 + 0.25, z + 0.12), wd);
-    for (const sx of [-1, 1]) { const a = V(ex + sx * 0.38, 0, z - 0.14), c = V(ex + sx * 0.06, y + ch / 2 + 0.1, z + 0.04), dd = c.clone().sub(a), g = new THREE.BoxGeometry(0.05, dd.length(), 0.05); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dd.clone().normalize())); g.translate((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2); rb.add(g, wd); }
+    for (const sx of [-1, 1]) { const a = V(ex + sx * 0.38, 0, z + 0.06), c = V(ex + sx * 0.06, y + ch / 2 + 0.1, z + 0.08), dd = c.clone().sub(a), g = new THREE.BoxGeometry(0.05, dd.length(), 0.05); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dd.clone().normalize())); g.translate((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2); rb.add(g, wd); }
     { const a = V(ex, 0, z + 0.75), c = V(ex, y + 0.3, z + 0.1), dd = c.clone().sub(a), g = new THREE.BoxGeometry(0.05, dd.length(), 0.05); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dd.clone().normalize())); g.translate((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2); rb.add(g, wd); }
     // the paint table (screen right of the easel): a top on four legs, paint pots and a jar of brushes on it
     const tx = ox + x - 1.4, tz = z - 0.2; rb.add(B(tx - 0.4, 0.72, tz - 0.3, tx + 0.4, 0.77, tz + 0.3), oak); for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(tx + sx * 0.35 - 0.03, 0, tz + sz * 0.25 - 0.03, tx + sx * 0.35 + 0.03, 0.72, tz + sz * 0.25 + 0.03), oak);
@@ -130,10 +130,10 @@ export function buildRoom(): RoomSet {
     for (const px of [-4.2, -2.2, 2.2, 4.2]) { rb.add(B(ox + px - 0.22, 0, z1 - 0.2, ox + px + 0.22, h, z1), M("usPilaster", "#f2ead6")); rb.add(B(ox + px - 0.3, h - 0.3, z1 - 0.26, ox + px + 0.3, h - 0.1, z1), M("usPilaster", "#f2ead6")); }
     for (const px of [-3.2, 3.2]) rb.add(B(ox + px - 0.7, 1.3, z1 - 0.14, ox + px + 0.7, h - 0.35, z1 - 0.06), lam("usDrape", () => ({ color: "#8a2a30" })));
     // a gilt name board over the rostrum, and a flag on a pole each side of the dais (1961: fifty stars)
-    { const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.38), new THREE.MeshLambertMaterial({ map: signTex("CONGRESS OF THE UNITED STATES") })); nb.rotation.y = Math.PI; nb.position.set(ox, 2.3, z1 - 0.09); R.add(nb);
-      rb.add(B(ox - 1.23, 2.07, z1 - 0.08, ox + 1.23, 2.53, z1 - 0.04), M("usPlaque", "#c8a050"));
-      for (const s of [-1, 1]) { const px = ox + s * 2.15, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
-        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.2, pz); if (s < 0) fl.scale.x = -1; R.add(fl); } }
+    { const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.38), new THREE.MeshBasicMaterial({ map: signTex("CONGRESS OF THE UNITED STATES"), color: new THREE.Color("#d8ceb8") })); nb.rotation.y = Math.PI; nb.position.set(ox, 2.75, z1 - 0.09); R.add(nb);
+      rb.add(B(ox - 1.23, 2.52, z1 - 0.08, ox + 1.23, 2.98, z1 - 0.04), M("usPlaque", "#c8a050"));
+      for (const s of [-1, 1]) { const px = ox + s * 1.6, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.15, pz); if (s < 0) fl.scale.x = -1; R.add(fl); } }
     // the rostrum: a raised dais, a long desk front in panels
     const rz = ROSTRUM.z; rb.add(B(ox - 2.0, 0, rz - 0.2, ox + 2.0, 0.3, z1 - 0.06), oak); rb.add(B(ox - 1.6, 0.3, rz - 0.15, ox + 1.6, ROSTRUM.h + 0.3, rz + 0.05), darkOak);
     for (let k = 0; k < 4; k++) rb.add(B(ox - 1.5 + k * 0.8, 0.45, rz - 0.18, ox - 0.9 + k * 0.8, ROSTRUM.h + 0.15, rz - 0.15), oak);
