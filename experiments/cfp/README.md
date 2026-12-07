@@ -5,6 +5,8 @@ Playoff bracket. No winner is declared; the video shows what each one chose. Ide
 
 ## Files
 - `prompt.md`: the instructions every model gets, word for word.
+- `prompt-24.md`: the instructions for the 24-team question (see the last section).
+- `check_video.py`: re-checks the brackets and counts shown in the first video against the answer files.
 - `season-2026/data-pack.md`: the season record that follows the instructions in the same message (about 84,000
   characters): the playoff's rules, the ten conference title games, the committee's final top 25 with last week's
   rank, the committee's 12 seeds and who was left out, the final AP poll, and every game of all 138 FBS teams.
@@ -46,3 +48,30 @@ its first valid try.
 The pack tells the models what the real committee decided, on purpose (Daniel: "It needs to know how the season has
 went and who was left out"). The prompt says they are bound neither by the committee nor by the automatic-bid
 rules, and that agreeing is as acceptable as disagreeing.
+
+## The 24-team question (`"format": "cfp24"`, added Dec 7 2026)
+
+Daniel, Dec 7 2026: "can you do a playoff simulation if it was the 24 team playoff with overall football team
+winner?" Same data pack, byte for byte; a second prompt, `prompt-24.md`: pick and seed 24 teams, then decide all 23
+games to one champion (winner, loser, a score, a short reason). Put `"format": "cfp24"` in `bracket.json`; the
+workflow passes no format, so the runner reads it from that file. Without it nothing changes for the 12-team
+question (same prompt, same SHA-256 as run cfp-bracket-1).
+
+The format is the real one that starts with the 2027-28 season (announced Nov 9 2026): automatic places for the
+ACC, Big Ten, Big 12 and SEC champions and the highest-ranked Group of Six team, 19 at-large places; seeds 1 to 8
+get a bye and host a second-round game; seeds 9 to 16 host seeds 17 to 24 (9 v 24 ... 16 v 17); quarterfinals and
+semifinals at bowls. Source: collegefootballplayoff.com, "About the 24-Team CFP Format"; ESPN's explainer (story
+50433738) adds "the No. 1 seed would face the winner of No. 16 vs. No. 17" and No. 2 the 15/18 winner. The other
+second-round pairings (3 v 14/19 ... 8 v 9/24) and the quarterfinal pairings (1/8, 4/5, 3/6, 2/7) are the same
+pattern, read from the order of the official bracket graphic (1, 8, 5, 4, 6, 3, 7, 2); no source read says the
+bracket is re-seeded, so the prompt says it is fixed. A video must call this "this season's teams in next season's
+format": the 2026 season was played with conference title games, which the 24-team era ends for the power leagues.
+
+A valid answer (`check24`): seeds 1 to 24 in order, team names from the data, no team twice; the 23 games in the
+bracket's order, each between the two teams the seeds and the earlier results put there; a score with the winner's
+points first and no tie; the champion is the winner of the final. The scores are the model's own picks, not
+results: a video says so. Claude's answer limit is 16,000 tokens here (6,000 cut one 12-team answer short).
+
+Decided before the first run, as for the 12-team question: try 1 of each model is the playoff the video shows;
+tries 2 and 3 only say how often a model made the same choice (for example, the same champion). If try 1 is not
+valid, the video says so and shows the first valid try.
