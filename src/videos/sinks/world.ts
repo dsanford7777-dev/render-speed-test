@@ -48,11 +48,14 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
   // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
-  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
-  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
-  // a visitor today (yellow visor, bright teal shirt: nothing like the channel mascot or the scientists), and a local in a work jacket and hat
-  tourist: who({ jacket: "#2ab0c8", pants: "#c8b48a", boots: "#e8e4dc", hat: "visor", cap: "#f2d23a", buttons: "#2ab0c8", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
-  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4" }, 904, "local"),
+  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
+  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
+  // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
+  // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
+  tourist: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8" }, 903, "tourist"),
+  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true }, 904, "local"),
+  // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a woman in a purple dress, dark hair
+  visitor: who({ jacket: "#7a4aa0", dress: "#7a4aa0", pants: "#3a3040", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#7a4aa0", skin: "#f2d0ae", noParting: true }, 905, "visitor"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -128,7 +131,7 @@ export class SkWorld {
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
       C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
       // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
-      { const dIn = dy && dy.a > 0 && dy.front > CAVE.z - 2 ? dy.a : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
+      { const dIn = dy && dy.a > 0 ? dy.a * Math.max(0, Math.min(1, (dy.front - (CAVE.z - 6)) / 4)) : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
       (C.outlet.material as THREE.MeshBasicMaterial).color.setRGB(...((dr && dr.a > 0.2 ? [1, 0.55 + 0.45 * (1 - dr.a), 0.6 + 0.4 * (1 - dr.a)] : [1, 1, 1]) as [number, number, number]));
       // the trout: slow circles at different depths in the Rise, each its own pace
       C.trout.forEach((m, i) => { const a = t * (0.12 + 0.05 * (i % 4)) * (i % 2 ? 1 : -1) + i * 2.1, r = 2.5 + (i * 1.37) % (RISE_R - 4), x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
@@ -156,9 +159,10 @@ export class SkWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
+    // no blinks: a review still that lands on a blink reads as shut, bored eyes (Sinks review 3, shot 12)
+    const blink = (seed: number) => { void seed; return 0; };
     const riders: Person3[] = [];
-    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
@@ -242,7 +246,7 @@ export class SkWorld {
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
-      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true })); }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "canyon" ? canyonY(x - SET.canyon[0], z) : -1e9;
     // nobody stands in the river or the Rise
     if (set === "canyon") for (const q of this.lastPeople) { const x = q.p[0] - SET.canyon[0], z = q.p[2]; if ((z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW - 0.3) || Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R - 0.5) out.push(`${q.name}: standing in the water`); }
