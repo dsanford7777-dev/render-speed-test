@@ -1,0 +1,54 @@
+name: Post queued Facebook and Instagram posts
+# upload.yml schedules each video's Facebook post and queues its Instagram post in
+# pending-socials.json (Instagram's API can't schedule). This posts each entry once its
+# publishAt has passed and the YouTube video is public. GitHub runs schedules late, so it is
+# also dispatched by hand or by a reminder right after each publish slot: gh workflow run socials.yml
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5,20,35,50 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: |
+          N=$(python3 -c "import json,os;print(len(json.load(open('pending-socials.json'))) if os.path.exists('pending-socials.json') else 0)")
+          echo "n=$N" >> "$GITHUB_OUTPUT"; echo "queued: $N"
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.n != '0'
+        with: { python-version: "3.12" }
+      - name: Post what is due
+        if: steps.q.outputs.n != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_SHORTS: ${{ secrets.YT_REFRESH_SHORTS }}
+          YT_REFRESH_EXPLAINED: ${{ secrets.YT_REFRESH_EXPLAINED }}
+          META_PAGE_TOKEN_PARADOX: ${{ secrets.META_PAGE_TOKEN_PARADOX }}
+          META_PAGE_ID_PARADOX: ${{ secrets.META_PAGE_ID_PARADOX }}
+          META_IG_USER_ID_PARADOX: ${{ secrets.META_IG_USER_ID_PARADOX }}
+          META_PAGE_TOKEN_AI: ${{ secrets.META_PAGE_TOKEN_AI }}
+          META_PAGE_ID_AI: ${{ secrets.META_PAGE_ID_AI }}
+          META_IG_USER_ID_AI: ${{ secrets.META_IG_USER_ID_AI }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          pip install --quiet requests google-api-python-client google-auth
+          python scripts/socials.py post-due
+      - name: Save the queue
+        if: always() && steps.q.outputs.n != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add pending-socials.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update queued Facebook and Instagram posts"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

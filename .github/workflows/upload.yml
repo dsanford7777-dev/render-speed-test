@@ -76,6 +76,21 @@ jobs:
             echo "Missing YouTube secrets for channel ${{ steps.cfg.outputs.channel }}" | tee -a $GITHUB_STEP_SUMMARY; exit 1
           fi
           python scripts/youtube_upload.py upload.json video.mp4 "$( [ -f thumb.jpg ] && echo thumb.jpg )"
+      - name: Schedule Facebook, queue Instagram
+        # Never blocks the YouTube upload: a Meta failure only leaves a note (scripts/socials.py).
+        if: success() && steps.cfg.outputs.release != 'test'
+        continue-on-error: true
+        env:
+          META_PAGE_TOKEN_PARADOX: ${{ secrets.META_PAGE_TOKEN_PARADOX }}
+          META_PAGE_ID_PARADOX: ${{ secrets.META_PAGE_ID_PARADOX }}
+          META_IG_USER_ID_PARADOX: ${{ secrets.META_IG_USER_ID_PARADOX }}
+          META_PAGE_TOKEN_AI: ${{ secrets.META_PAGE_TOKEN_AI }}
+          META_PAGE_ID_AI: ${{ secrets.META_PAGE_ID_AI }}
+          META_IG_USER_ID_AI: ${{ secrets.META_IG_USER_ID_AI }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null; }
+          pip install --quiet requests
+          python scripts/socials.py schedule upload.json video.mp4 upload-result.json
       - name: Record the upload
         if: success() && steps.cfg.outputs.release != 'test'
         run: |
@@ -85,5 +100,6 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add uploads.log
           if [ -f pending-comments.json ]; then git add pending-comments.json; fi
+          if [ -f pending-socials.json ]; then git add pending-socials.json; fi
           git commit -m "Uploaded ${{ steps.cfg.outputs.release }} to YouTube ($VID)"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
