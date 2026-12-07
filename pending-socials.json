@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "OsNLrPaNsjY",
+    "release": "ClaudeTeacher-20261207-0416",
+    "asset": "ClaudeTeacher.mp4",
+    "publishAt": "2026-12-08T22:00:00Z",
+    "title": "Claude's Teacher Gave Away His Last Meal. Then the Famine Ended. #ai #shorts",
+    "caption": "Claude's Teacher Gave Away His Last Meal. Then the Famine Ended. #ai\n\nClaude ran a simulated town of ten AI agents, one per department. Run out of energy, and you die. The teacher's notes, turn after turn: \"Never steal.\"\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
