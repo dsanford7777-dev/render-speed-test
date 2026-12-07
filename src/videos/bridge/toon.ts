@@ -209,7 +209,7 @@ const browRim = (o: { hat?: string; hair?: string; cap?: string }, skin: string)
   const c = o.hat === "hair" ? o.hair : o.hat === "cap" ? o.cap : undefined;
   if (!c || !/^#[0-9a-f]{6}$/i.test(c)) return null;
   const n = parseInt(c.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return l < 0.2 ? mix(c, skin, 0.6) : null;
+  return l < 0.36 ? mix(c, skin, 0.6) : null;
 };
 const brow = (p: Pen, a: P2, b: P2, u: number, rim: string | null) => {
   if (rim) taper(p, a, b, 5.6 * u, 3 * u, rim);
@@ -481,7 +481,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(arc, null, ow);
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
-      p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
+      p.stroke([[cx + s * 10 * u, cut - 40 * u], [cx + s * 3 * u, cut - 25 * u]], 1.2 * u); // the parting: kept well above the brows
     }
     if (o.hat === "cap") {
       const deg = (a * 180) / Math.PI;
@@ -526,7 +526,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
     p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.09 * HH], [hx + wb + 4 * u, yb - 0.09 * HH]]), o.band ?? "#3a2a1e", 0.11 * HH, 0.8 * u));
     p.poly(body, null, ow);
-    const brim = R([[hx - 0.9 * W, yb - 0.2 * HH], [hx - 0.62 * W, yb + 0.02 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.02 * HH], [hx + 0.9 * W, yb - 0.2 * HH], [hx + 0.66 * W, yb - 0.06 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.06 * HH]]);
+    // (a gentle curl with rounded ends: a sharp upturned tip reads as a spike)
+    const brim = R([[hx - 0.86 * W, yb - 0.1 * HH], [hx - 0.88 * W, yb - 0.05 * HH], [hx - 0.62 * W, yb + 0.03 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.03 * HH], [hx + 0.88 * W, yb - 0.05 * HH], [hx + 0.86 * W, yb - 0.1 * HH], [hx + 0.66 * W, yb - 0.05 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.05 * HH]]);
     p.shadedFill(brim, shade(col, 0.88), mul(shade(col, 0.88), SH_FELT), light, 0.9 * W, 0.4);
     p.poly(brim, null, ow);
   } else if (o.hat === "visor") {

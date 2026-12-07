@@ -33,6 +33,7 @@ type Props = {
   name?: string;      // channel name on the card (default: Paradox Town)
   badge?: string;     // letters drawn in a dark circle in place of the Paradox Town avatar (a channel with no avatar file in the repo)
   gap?: number;       // extra px between the card and the mascot (moves him down; default 0 keeps every earlier Short as it was)
+  hold?: boolean;    // keep the card, unfaded, to the very last frame (default false keeps every earlier Short as it was)
 };
 
 /** frames from the end of the video to the slap with the default len/tail (8 + 96 - 34). The render workflow mixes
@@ -113,7 +114,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0 }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layout(width, height, top, gap), k = L.k;
@@ -121,7 +122,7 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
   if (d < 0 || d >= len) return null;
 
   const inU = interpolate(d, [0, 12], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.6)) });
-  const outU = interpolate(d, [len - 12, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
+  const outU = hold ? 0 : interpolate(d, [len - 12, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
   const y = ((1 - inU) * 220 - outU * 160 + (d > 12 ? Math.sin(d / 9) * 5 : 0)) * k;
   const op = Math.min(1, d / 5) * (1 - outU);
   const sc = (0.82 + 0.18 * inU) * k;

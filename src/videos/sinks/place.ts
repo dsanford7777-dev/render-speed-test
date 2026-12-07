@@ -40,7 +40,7 @@ export const OVER: [number, number][] = [[3.5, 14], [9, 24], [16.5, 33], [19, 48
 const overD = (x: number, z: number) => { let d = 1e9; for (let i = 0; i < OVER.length - 1; i++) { const [ax, az] = OVER[i], [bx, bz] = OVER[i + 1], vx = bx - ax, vz = bz - az, u = clamp01(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = Math.min(d, Math.hypot(x - ax - u * vx, z - az - u * vz)); } return d; };
 export const OVER_HW = 2.6;
 /** ground height (set-local x, z), before the small noise the set adds */
-export const canyonY = (x: number, z: number) => {
+export const canyonY = (x: number, z: number, noNotch = false) => {
   // the canyon floor and its walls: steep sides rising from about 16 m off the middle
   const mid = z < RIB.z ? riverX(z) : 2, dx = Math.max(0, Math.abs(x - mid) - 7 * sstep(-30, 10, z) * (1 - sstep(70, 120, z)));
   const wall = 6 + 54 * sstep(15, 48, dx) + 30 * sstep(45, 130, dx) + 3 * Math.sin(z * 0.05 + x * 0.03) * sstep(14, 30, dx);
@@ -49,9 +49,13 @@ export const canyonY = (x: number, z: number) => {
   if (z < RIB.z + 9) { const rd = Math.abs(x - riverX(z)); y = Math.min(y, -0.7 + 1.15 * sstep(RIVER_HW - 0.6, RIVER_HW + 1.4, rd)); }
   // the rib: a wall across the canyon, from the far (-x) wall to its end short of the gap
   // (a notch is left where the cave's plug of rock stands: the set fills it with the arched mouth)
-  const notch = (1 - sstep(CAVE.w / 2 + 0.8, CAVE.w / 2 + 1.6, Math.abs(x - CAVE.x))) * (1 - sstep(RIB.z + 7.5, RIB.z + 9, z));
-  const ribK = sstep(RIB.z - 0.5, RIB.z + 3.5, z) * (1 - sstep(RIB.z + 14, RIB.z + 26, z)) * (1 - sstep(RIB.gap - 3, RIB.gap + 2, x)) * (1 - notch);
-  y = Math.max(y, y + RIB.h * ribK);
+  // it is a ridge, not a block: highest where it joins the far wall, falling in a rounded spur toward the gap, its crest
+  // uneven, its back a long lumpy slope down the canyon
+  const notch = noNotch ? 0 : (1 - sstep(CAVE.w / 2 + 0.8, CAVE.w / 2 + 1.6, Math.abs(x - CAVE.x))) * (1 - sstep(RIB.z + 7.5, RIB.z + 9, z));
+  const ribK = sstep(RIB.z - 0.5, RIB.z + 3.5, z) * (1 - sstep(RIB.z + 10, RIB.z + 58, z)) * (1 - sstep(RIB.gap - 12, RIB.gap + 2, x)) * (1 - notch);
+  const ribH = RIB.h * (0.62 + 0.38 * sstep(RIB.gap, -28, x)) + 2.2 * Math.sin(x * 0.19 + 0.5) + 1.3 * Math.sin(x * 0.47 + 2)
+    + sstep(RIB.z + 5, RIB.z + 12, z) * (1.8 * Math.sin(x * 0.13 + z * 0.21) + 1.1 * Math.sin(x * 0.31 - z * 0.17 + 1));
+  y = Math.max(y, y + ribH * ribK);
   // below the rib the floor falls away toward the Rise
   if (z > RIB.z) y += fall(z) * sstep(30, 8, dx) + fall(z) * (1 - sstep(30, 8, dx)) * 0.4;
   // the overflow channel's bed: a shallow cut

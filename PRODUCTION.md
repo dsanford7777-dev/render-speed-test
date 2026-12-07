@@ -110,6 +110,20 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Sinks) A flood is the same river's colour family clouded with silt, never beige.
 - (Sinks) End card: the mascot needs floor under his spot (grass, not water), the card clear of his head (`gap` on `SubscribeTag`), and the story's people shoulder to shoulder right of centre.
 
+**Second Sinks review (Dec 7: 23 faults)**
+- A cliff's top edge never stands against the sky as a sheet edge: it curls back into the hill behind it. No high-frequency bumps along a skyline (they read as needle spikes).
+- Bumps on a rock face are round (products of sines), never long slanted ridges: those shade into straight streaks.
+- A hole cut in a mesh pulls its edge vertices onto the outline (no cell steps), and the tunnel or lining behind it starts a fifth wider than the hole, so nothing shows through at the rim.
+- A rock rib across a valley is a ridge: an uneven crest, sloping ends, a long back slope, trees on top. A flat top with square ends reads as a dam.
+- No pines placed where a cliff face or a camera's path will slice them.
+- Painted mountain textures: no straight gully lines down from the snow.
+- A point light in a board room stays well back from the board: close in, it washes dark ink to grey.
+- Board text that must be read is at least 100 px type on the page texture; map labels on boxed paper in near-black.
+- Poured liquid leaves the spout and falls in a curve; any water that joins dyed water takes the dye's colour.
+- Size words ("giant") need a size cue in the shot: a person beside the thing.
+- One costume per character: no two people in the same shirt or vest.
+- The end card holds to the last frame: no fade, no one vanishing, no swing back to the opening.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

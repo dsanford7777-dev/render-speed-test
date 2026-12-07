@@ -42,7 +42,7 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     // the Rise and the river on from it
     g.fillStyle = BLUE; g.beginPath(); g.ellipse(900, 480, 52, 40, 0, 0, 6.3); g.fill(); g.strokeStyle = BLUE; g.lineWidth = 20; g.beginPath(); g.moveTo(950, 490); g.bezierCurveTo(1030, 520, 1110, 470, 1190, 500); g.stroke();
     // the labels on clear paper above the canyon-wall hatching, in heavy ink
-    for (const [lab, x] of [["THE SINKS", 410], ["THE RISE", 900]] as [string, number][]) { g.fillStyle = "rgba(250,244,228,0.95)"; g.fillRect(x - 175, 168, 350, 74); fitText(g, lab, x, 205, 62, 330, "#1a120c"); }
+    for (const [lab, x] of [["THE SINKS", 380], ["THE RISE", 930]] as [string, number][]) { g.fillStyle = "#fbf6e8"; g.fillRect(x - 240, 150, 480, 120); g.strokeStyle = INKC; g.lineWidth = 5; g.strokeRect(x - 240, 150, 480, 120); fitText(g, lab, x, 212, 100, 450, "#140c06"); }
     // the distance bracket under the map
     g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(410, 690); g.lineTo(410, 720); g.lineTo(900, 720); g.lineTo(900, 690); g.stroke();
     fitText(g, "1/4 MILE", 655, 775, 56, 500, INKC);
@@ -52,10 +52,10 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     fitText(g, "WATER IN / WATER OUT", 650, 96, 64, 1100, INKC);
     // two arrows: the one out of the Rise is the bigger
     // water going into the Sinks points down (into the ground); water out of the Rise points up (out of the ground)
-    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); fitText(g, lab, x, 730, 54, 300, INKC); };
+    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); const [l1, l2] = lab.split("|"); fitText(g, l1, x, 690, 104, 480, INKC); fitText(g, l2, x, 790, 104, 480, INKC); };
     // the ground line both arrows cross
-    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(90, 410); g.lineTo(980, 410); g.stroke();
-    arrow(300, 70, "INTO THE SINKS", false); arrow(760, 150, "OUT OF THE RISE", true);
+    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(70, 410); g.lineTo(1010, 410); g.stroke();
+    arrow(265, 70, "INTO|THE SINKS", false); arrow(790, 150, "OUT OF|THE RISE", true);
     // a thermometer: warmer
     const tx = 1120; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 190, 52, 400, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 620, 50, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
     g.fillStyle = RED; g.fillRect(tx - 12, 330, 24, 260);

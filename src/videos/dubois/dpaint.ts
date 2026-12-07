@@ -170,7 +170,7 @@ export const brickTex = () => ctex("dxBrick", 512, 512, (g, r) => {
 // ---------------- Dubois ----------------
 /** the Wind River sky: blue overhead, a pale band at the horizon, the snowy Absaroka / Wind River peaks behind a line of
  *  red-and-cream striped badlands, sage flats below the horizon (the cylinder's foot, under the far ground) */
-export const wySkyTex = (kind: "day" | "today" | "dusk") => ctex("dbSky_" + kind, 2048, 1024, (g, r) => {
+export const wySkyTex = (kind: "day" | "today" | "dusk", gullies = true) => ctex("dbSky_" + kind + (gullies ? "" : "_ng"), 2048, 1024, (g, r) => {
   const W = 2048, H = 1024, HZ = 880;
   const [a, b, c] = kind === "dusk" ? ["#4a5a8a", "#c88a6a", "#f2c890"] : kind === "today" ? ["#4f86c6", "#9cc2e4", "#e4ecee"] : ["#5a8ec8", "#a6c8e4", "#ece8dc"];
   const gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, a); gr.addColorStop(0.62, b); gr.addColorStop(1, c); g.fillStyle = gr; g.fillRect(0, 0, W, HZ);
@@ -183,7 +183,7 @@ export const wySkyTex = (kind: "day" | "today" | "dusk") => ctex("dbSky_" + kind
     // lit faces: a lighter wedge down the left of each peak
     for (let k = 1; k < n; k++) { const [x, y] = pts[k]; if (y > pts[k - 1][1] || y > pts[k + 1][1]) continue; g.fillStyle = "rgba(255,255,255,0.13)"; g.beginPath(); g.moveTo(x, y); g.lineTo(pts[k - 1][0], pts[k - 1][1]); g.lineTo(x - 10, y0 + 30); g.closePath(); g.fill();
       if (snow > 0) { g.fillStyle = "#f4f6f8"; g.beginPath(); g.moveTo(x, y); g.lineTo(x - snow * 1.1, y + snow * 0.9); g.lineTo(x - snow * 0.4, y + snow * 0.7); g.lineTo(x, y + snow * 1.05); g.lineTo(x + snow * 0.5, y + snow * 0.65); g.lineTo(x + snow * 1.0, y + snow * 0.85); g.closePath(); g.fill(); }
-      g.strokeStyle = "rgba(40,50,70,0.25)"; g.lineWidth = 3; for (let q = 0; q < 3; q++) { g.beginPath(); g.moveTo(x + (q - 1) * 14, y + 26); g.lineTo(x + (q - 1) * 30 + (r() - 0.5) * 20, y0 + 10); g.stroke(); } } };
+      g.strokeStyle = "rgba(40,50,70,0.25)"; g.lineWidth = 3; for (let q = 0; q < (gullies ? 3 : 0); q++) { g.beginPath(); g.moveTo(x + (q - 1) * 14, y + 26); g.lineTo(x + (q - 1) * 30 + (r() - 0.5) * 20, y0 + 10); g.stroke(); } } };
   ridge(770, 210, 26, "#7f8fa8", 46, 1.3);
   ridge(800, 120, 34, "#6a7a90", 26, 4.1);
   // the badlands: flat-topped buttes in red, cream and rust bands, eroded gullies down their fronts
