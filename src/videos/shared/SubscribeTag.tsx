@@ -32,6 +32,7 @@ type Props = {
   mascot?: boolean;   // false = card only, no character
   name?: string;      // channel name on the card (default: Paradox Town)
   badge?: string;     // letters drawn in a dark circle in place of the Paradox Town avatar (a channel with no avatar file in the repo)
+  gap?: number;       // extra px between the card and the mascot (moves him down; default 0 keeps every earlier Short as it was)
 };
 
 /** frames from the end of the video to the slap with the default len/tail (8 + 96 - 34). The render workflow mixes
@@ -44,10 +45,10 @@ export const subscribeAt = (slapFrame: number) => slapFrame - SLAP_TAP;
 // Layout: Shorts (portrait) as designed at 1080x1920; long-forms (landscape) scale everything by k, put the card in
 // the upper right, and mirror the mascot so he walks in from the right edge and slaps from the right of the button.
 type Lay = { W: number; H: number; k: number; cardX: number; cardY: number; S: number; CX: number; FEET: number; mir: boolean };
-const layout = (W: number, H: number, top: number): Lay => {
+const layout = (W: number, H: number, top: number, gap = 0): Lay => {
   const land = W > H, k = land ? 0.72 : 1;
   const cardX = land ? W - 500 : W / 2, cardY = land ? 0.21 * H : (top / 100) * H;
-  return { W, H, k, cardX, cardY, S: 0.75 * k, CX: cardX + (land ? 180 : -180) * k, FEET: cardY + (69 + 650) * k, mir: land };
+  return { W, H, k, cardX, cardY, S: 0.75 * k, CX: cardX + (land ? 180 : -180) * k, FEET: cardY + (69 + 650) * k + gap, mir: land };
 };
 const CW = 900, CH = 1100, OX = 150, OY = 60;    // character canvas; canvas offset of design unit (0,0)
 
@@ -112,10 +113,10 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0 }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const L = layout(width, height, top), k = L.k;
+  const L = layout(width, height, top, gap), k = L.k;
   const start = at ?? (total ?? 0) - tail - len, d = f - start;
   if (d < 0 || d >= len) return null;
 

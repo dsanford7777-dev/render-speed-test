@@ -94,6 +94,22 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Noons) A pan along a building passes its signs: end the move before a sign enters, or frame it whole.
 - (Noons) A direction tag at the start of the voice text ("[fast-paced, energetic documentary narration]") gave a 71.8 s raw take for 214 words; Align brought it to 58.5 s (219 wpm) at 1.23x.
 
+**Rock, caves, water and boards (Sinks Canyon review, Dec 7: 35 faults)**
+- (Sinks) A cliff is never an extruded slab with a ruled-bed texture: it read as masonry and the cave as a culvert. Build the face as a bulging grid that only bulges out (never leans back into the terrain behind it, or the terrain pokes through), cut a ragged opening, and line it with a rough tunnel that starts at the face and darkens to black. No seams or straight lines in rock textures.
+- (Sinks) Ground UVs on steep walls are laid along the slope (`unstretch` in `sinks/ssets.ts`); xz-only UVs smear into streaks on walls.
+- (Sinks) A cap the same colour as the skin reads as a bald head with a stripe: caps are a colour well away from skin.
+- (Sinks) An interior set must say where it is in its first wide shot: a sign (VISITOR CENTER), a person using it.
+- (Sinks) A pill's second line is at least 58 px (`SUB` in `sinks/story.ts`); 40 px could not be read on a phone.
+- (Sinks) No frame is mostly black: a push into a dark opening stops while the rock still frames it.
+- (Sinks) Anything near a person in a close shot (bushes, rocks) is cleared from that spot; nothing low-poly hides legs, and nothing is see-through.
+- (Sinks) A minor character never wears the mascot's look (red cap, blue jacket), or the end card's mascot reads as that character.
+- (Sinks) A close-up cut waits until the caption naming the other person has moved on.
+- (Sinks) Stamps slam in from 1.4x at most and are sized so the slam stays inside the frame; every label's top edge at rest is at or below 19.6 % (computed from its size in `ITEMS`, not guessed).
+- (Sinks) A stamp that repeats the caption's words is not made; names and numbers are the only exception.
+- (Sinks) Water that "wells up" shows it: a lighter dome and rings running out (`uBoil`). A pool fed only from below shows no surface stream running into it from the camera's side (hide the outlet in shots looking downstream).
+- (Sinks) A flood is the same river's colour family clouded with silt, never beige.
+- (Sinks) End card: the mascot needs floor under his spot (grass, not water), the card clear of his head (`gap` on `SubscribeTag`), and the story's people shoulder to shoulder right of centre.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
