@@ -9,7 +9,7 @@ import { dirtTex } from "../bridge/scenery";
 import { M, noInk, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, yardY, SHOP, DIRT, CAMP, ROOM, EASEL, MAP, ROSTRUM } from "./place";
-import { rep, usSkyTex, meadowTex, signTex, posterTex, boardTex, PageKind } from "./dpaint";
+import { rep, usSkyTex, meadowTex, signTex, posterTex, boardTex, PageKind, flagTex } from "./dpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 /** a sky all the way round with a lid in its top colour (checklist: skies are closed) */
@@ -124,13 +124,16 @@ export function buildRoom(): RoomSet {
     // canvases leaning on the wall, screen left
     for (let k = 0; k < 3; k++) { const cx = ox + 3.2 + k * 0.35, g = new THREE.BoxGeometry(0.9 - k * 0.1, 1.1 - k * 0.12, 0.04); g.rotateX(-0.18); g.translate(cx, 0.55 - k * 0.06, z1 - 0.25 - k * 0.12); rb.add(g, M("usCanv" + k, ["#d8cdb2", "#c8b898", "#e2d8c0"][k])); }
     rb.build(R, true); }
-  // ---- the Capitol, 1961: a panelled wall with pilasters and red drapes, the rostrum, rows of desks; no flag ----
+  // ---- the Capitol, 1961: a panelled wall with pilasters and red drapes, the rostrum, rows of desks, two flags ----
   { const R = dress.congress, rb = new Batch(), plaster = M("usCgWall", "#e8dcc0"); walls(rb, plaster, M("usCgCeil", "#efe8d8"), lam("usCgCarpet", () => ({ color: "#6a2a2e" })));
     rb.add(B(ox - w, 0, z1 - 0.06, ox + w, 1.3, z1), darkOak);
     for (const px of [-4.2, -2.2, 2.2, 4.2]) { rb.add(B(ox + px - 0.22, 0, z1 - 0.2, ox + px + 0.22, h, z1), M("usPilaster", "#f2ead6")); rb.add(B(ox + px - 0.3, h - 0.3, z1 - 0.26, ox + px + 0.3, h - 0.1, z1), M("usPilaster", "#f2ead6")); }
     for (const px of [-3.2, 3.2]) rb.add(B(ox + px - 0.7, 1.3, z1 - 0.14, ox + px + 0.7, h - 0.35, z1 - 0.06), lam("usDrape", () => ({ color: "#8a2a30" })));
-    // a round gilt plaque over the rostrum (a plain medallion: no seal to get wrong)
-    { const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 40).rotateX(Math.PI / 2), M("usPlaque", "#c8a050")); pl.position.set(ox, 2.85, z1 - 0.1); R.add(pl); const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 40).rotateX(Math.PI / 2), M("usPlaqueIn", "#a8803a")); pin.position.set(ox, 2.85, z1 - 0.12); R.add(pin); }
+    // a gilt name board over the rostrum, and a flag on a pole each side of the dais (1961: fifty stars)
+    { const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.38), new THREE.MeshLambertMaterial({ map: signTex("CONGRESS OF THE UNITED STATES") })); nb.rotation.y = Math.PI; nb.position.set(ox, 2.3, z1 - 0.09); R.add(nb);
+      rb.add(B(ox - 1.23, 2.07, z1 - 0.08, ox + 1.23, 2.53, z1 - 0.04), M("usPlaque", "#c8a050"));
+      for (const s of [-1, 1]) { const px = ox + s * 2.15, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.2, pz); if (s < 0) fl.scale.x = -1; R.add(fl); } }
     // the rostrum: a raised dais, a long desk front in panels
     const rz = ROSTRUM.z; rb.add(B(ox - 2.0, 0, rz - 0.2, ox + 2.0, 0.3, z1 - 0.06), oak); rb.add(B(ox - 1.6, 0.3, rz - 0.15, ox + 1.6, ROSTRUM.h + 0.3, rz + 0.05), darkOak);
     for (let k = 0; k < 4; k++) rb.add(B(ox - 1.5 + k * 0.8, 0.45, rz - 0.18, ox - 0.9 + k * 0.8, ROSTRUM.h + 0.15, rz - 0.15), oak);
