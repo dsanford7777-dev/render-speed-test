@@ -56,6 +56,7 @@ import { CovidGemini, COVID_GEMINI_FRAMES } from "./videos/covidgemini/CovidGemi
 import { CovidGpt, COVID_GPT_FRAMES } from "./videos/covidgpt/CovidGpt";
 import { CovidClaude, COVID_CLAUDE_FRAMES } from "./videos/covidclaude/CovidClaude";
 import { GrokOfficer, GROK_OFFICER_FRAMES } from "./videos/grokofficer/GrokOfficer";
+import { ClaudeTeacher, CLAUDE_TEACHER_FRAMES } from "./videos/claudeteacher/ClaudeTeacher";
 import { GeminiMayor, GEMINI_MAYOR_FRAMES } from "./videos/geminimayor/GeminiMayor";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
@@ -141,6 +142,7 @@ const CovidGeminiPadded = padded(CovidGemini);
 const CovidGptPadded = padded(CovidGpt);
 const CovidClaudePadded = padded(CovidClaude);
 const GrokOfficerPadded = padded(GrokOfficer);
+const ClaudeTeacherPadded = padded(ClaudeTeacher);
 const GeminiMayorPadded = padded(GeminiMayor);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
@@ -286,6 +288,8 @@ export const Root: React.FC = () => (<>
   <Composition id="CovidClaudePadded" component={CovidClaudePadded} durationInFrames={COVID_CLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GrokOfficer" component={GrokOfficer} durationInFrames={GROK_OFFICER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GrokOfficerPadded" component={GrokOfficerPadded} durationInFrames={GROK_OFFICER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ClaudeTeacher" component={ClaudeTeacher} durationInFrames={CLAUDE_TEACHER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ClaudeTeacherPadded" component={ClaudeTeacherPadded} durationInFrames={CLAUDE_TEACHER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="GeminiMayor" component={GeminiMayor} durationInFrames={GEMINI_MAYOR_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GeminiMayorPadded" component={GeminiMayorPadded} durationInFrames={GEMINI_MAYOR_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
