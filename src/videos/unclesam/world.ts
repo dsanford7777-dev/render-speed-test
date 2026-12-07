@@ -56,7 +56,7 @@ const COAT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket,
 /** a worker at the packing house: shirt sleeves, braces, a cap */
 const HAND = (shirt: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket: shirt, pants: "#5a4a3a", boots: "#3a2a1e", hat: "cap", cap: "#5a4a3a", buttons: shirt, skin: "#eec6a2", hair: "#5a4030", braces: "#3a2a1e", ...extra });
 /** a US infantryman of 1812: dark blue coat, white belts crossed, a shako, a musket */
-const SOLDIER = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#26365a", pants: "#e8e2d2", boots: "#1e1a1c", hat: "shako", belt: "#f1efe6", buttons: "#e8e2d2", rifle: true, skin: "#f0d2b0", ...extra });
+const SOLDIER = (extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#26365a", pants: "#e8e2d2", boots: "#1e1a1c", hat: "shako", belt: "#f1efe6", buttons: "#e8e2d2", rifle: true, grip: 0.3, skin: "#f0d2b0", ...extra });
 const OUT: Record<string, Who> = {
   // Samuel Wilson, 46 in 1812: a dark green tailcoat, a buff waistcoat, a top hat, greying hair; known for a friendly face
   sam: who(COAT("#2f4a3a", { hair: "#8e8a86" }), 801, "sam"),
@@ -73,7 +73,7 @@ const OUT: Record<string, Who> = {
   // the teamster driving the army wagon
   driver: who(HAND("#8a7a5a", { hat: "fedora", cap: "#4a3a2a" }), 841, "driver"),
   // the artist, 1917: dark hair, shirt sleeves and a waistcoat (a painter at work)
-  artist: who(SUIT("#3a3a44", { hair: "#2a1e18", tie: "#7a2a24" }), 851, "artist"),
+  artist: who(SUIT("#9a7a52", { hair: "#2a1e18", tie: "#7a2a24", skin: "#f2d6b6" }), 851, "artist"),
   // members of Congress, 1961
   c1: who(SUIT("#2a2a32", { hair: "#8e8a86", glasses: true }), 861, "c1"),
   c2: who(SUIT("#3a3a44", { hair: "#3a2a1e", tie: "#2a3a5a" }), 862, "c2"),
@@ -138,7 +138,7 @@ export class UsWorld {
     for (let k = 0; k < NBS; k++) { const b = new Barrel(true); b.g.visible = false; R.add(b.g); this.stamped.push(b); }
     for (let k = 0; k < 3; k++) { const b = new Barrel(true, true); b.g.visible = false; R.add(b.g); this.opened.push(b); }
     this.wagon.g.visible = false; R.add(this.wagon.g);
-    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), mirror: new CardPool(R, mirrorTex(), 2, 0.2, 0.3, NOINK), brush: new CardPool(R, brushTex(), 2, 0.05, 0.32, NOINK), ham: new CardPool(R, hamTex(), 2, 0.26, 0.39, NOINK),
+    this.cards = { paper: new CardPool(R, sheetTex(), 6, 0.24, 0.3, NOINK), form: new CardPool(R, formTex(), 3, 0.3, 0.38, NOINK), mirror: new CardPool(R, mirrorTex(), 2, 0.2, 0.3, NOINK), brush: new CardPool(R, brushTex(), 2, 0.05, 0.32, NOINK), ham: new CardPool(R, hamTex(), 8, 0.26, 0.39, NOINK),
       gazette: new CardPool(R, boardTex("gazette"), 1, 0.66, 0.447, NOINK), resdoc: new CardPool(R, boardTex("resolution"), 1, 0.66, 0.447, NOINK), diary: new CardPool(R, diaryTex(), 1, 0.66, 0.447, NOINK) };
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
