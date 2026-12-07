@@ -180,15 +180,16 @@ const bandShot = (yb: number, yt: number, side: number, back = 1): Shot => {
 };
 const bandCam = (s: ShotDef, f: number, yb: number, yt: number, side = 1, kAt = -1): Cam => { const c = mv(s, f, bandShot(yb, yt, side, 1.05), bandShot(yb, yt, -0.3 * side, 1)); return kAt >= 0 ? kick(c, f, kAt, 0.8) : c; };
 type X = Partial<St3>;
+const CROWD_Z = -3.0;
 /** the townsfolk watching the board, seen from behind (they stand well in front of it, low in the frame) */
-const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 1.15, 0, 5.2 - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = ["june", "faye", "ellis", "cora"];
+const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
+const WATCH = ["june", "ellis", "cora"];
 /** the whole board */
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
   cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
 /** rows a to b of the board (with the header when the band starts at seed 1) */
 const rows = (s: ShotDef, f: number, b: BoardSpec, a: number, z: number, x: X = {}, side = 1, kAt = -1): St3 => { const yt = a === 1 ? TOP : rowY(a) + ROW_H * 0.62, yb = rowY(z) - ROW_H * 0.62;
-  return { light: "day", dof: 0, focus: [BX, (yt + yb) / 2, BZ], shadowR: 60, board: b, cam: bandCam(s, f, yb, yt, side, kAt), subjects: [["the rows", [BX, (yt + yb) / 2, BZ - 0.12], 0.3]], ...x }; };
+  return { light: "day", dof: 0, focus: [BX, (yt + yb) / 2, BZ], shadowR: 60, board: b.kind === "bracket" ? { ...b, focus: [a, z] } : b, cam: bandCam(s, f, yb, yt, side, kAt), subjects: [["the rows", [BX, (yt + yb) / 2, BZ - 0.12], 0.3]], ...x }; };
 
 // ---------------- cameras for people ----------------
 /** head-on and low at an agent on their own doorstep, the department's sign over their head: a snap in */
@@ -208,14 +209,14 @@ const pair = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3
   return { light: "day", dof: 0.5, focus: head(m), people: [P(CARRY[l[0]], pa, l[1], -1, { hw: A1.hw }), P(CARRY[r[0]], pb, r[1], 1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[CARRY[l[0]], head(pa), 0.25], [CARRY[r[0]], head(pb), 0.25]], ...x }; };
 /** the mayor in front of the town hall holding one thing up in both hands (the golden ticket, the cup) */
-const mayor = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 1.12): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
-  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("june", p, expr, 0, { hw: [add(p, 0.24, y - 0.04, -0.2), add(p, -0.24, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: 1 }],
+const mayor = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 0.96, sc = 1.6): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
+  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("june", p, expr, 0, { hw: [add(p, 0.24 * sc, y - 0.04, -0.2), add(p, -0.24 * sc, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: sc }],
     cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [["June", head(p), 0.25], ["what she holds", add(p, 0, y, -0.26), 0.2]], ...x }; };
 /** one hands a thing to the other: it travels from the giver's hand to between them (take = true: the other way, snatched) */
 const pass = (s: ShotDef, f: number, giver: string, taker: string, kind: CardKind, at: V3, x: X = {}, side = 1, take = false, go = 4, reach = 12): St3 => {
-  const g = add(at, 0.62, 0, 0), k2 = add(at, -0.62, 0, 0), u = smooth((f - s.a - go) / reach), from = add(g, -0.34, 1.22, -0.18), to = take ? add(k2, 0.3, 1.34, -0.2) : add(at, 0, 1.22, -0.18), cp = L3(from, to, u);
+  const g = add(at, 0.62, 0, 0), k2 = add(at, -0.62, 0, 0), u = smooth((f - s.a - go) / reach), from = add(g, -0.34, 1.0, -0.18), to = take ? add(k2, 0.3, 1.02, -0.2) : add(at, 0, 1.0, -0.18), cp = L3(from, to, u);
   const c = mv(s, f, { pos: add(at, 0.35 * side, 1.4, -5.8), look: add(at, 0, 1.15, 0), fov: 46, roll: 0.04 * side }, { pos: add(at, -0.1 * side, 1.35, -5.3), look: add(at, 0, 1.15, 0), fov: 46, roll: -0.03 * side });
-  return { light: "day", dof: 0.5, focus: add(at, 0, 1.4, 0), cards: [{ kind, p: add(cp, 0, 0.1, -0.04), spin: take ? 0.1 * u : 0.04, s: 1 }],
+  return { light: "day", dof: 0.5, focus: add(at, 0, 1.4, 0), cards: [{ kind, p: add(cp, 0, 0, -0.04), spin: take ? 0.1 * u : 0.04, s: 1.5 }],
     people: [P(giver, g, take ? (u > 0.3 ? "shock" : "set") : "smile", -1, { hw: take ? (u < 0.4 ? [add(cp, 0.1, 0, 0)] : undefined) : [add(cp, 0.1, 0, 0)] }),
       P(taker, k2, take ? "grin" : u > 0.8 ? "smile" : "set", 1, { hw: take || u > 0.7 ? [add(cp, -0.1, 0, 0)] : undefined })],
     cam: c, subjects: [[giver, head(g), 0.25], [taker, head(k2), 0.25]], ...x }; };
@@ -231,7 +232,7 @@ const beat = (s: ShotDef, f: number, n: number): [number, number] => { const k =
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the hook ----------------
   // We gave 4 AIs the entire college football season...: the empty board, the town looking up at it
-  hook: (s, f) => { const st = boardAll(s, f, BLANK, {}, 1, -1, ["june", "faye", "ellis", "cora", "gus"]), c0 = bandShot(BRD.y0, TOP, 1, 1.12), c1 = bandShot(BRD.y0, TOP, -0.3, 1);
+  hook: (s, f) => { const st = boardAll(s, f, BLANK, {}, 1, -1, ["gus", "june", "ellis"]), c0 = bandShot(BRD.y0, TOP, 1, 1.06), c1 = bandShot(BRD.y0, TOP, -0.3, 1);
     return { ...st, cam: move(c0, c1, f, 0, 40, smooth, 0) }; },
   // ...pick your own playoff.: the top of the empty board
   hPick: (s, f) => rows(s, f, BLANK, 1, 4, {}, -1, W(0, "playoff")),
@@ -244,7 +245,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Here's the setup.: down the main street, everyone on their doorstep
   setup: (s, f) => ({ light: "day", dof: 0, focus: [-20, 2, 12], shadowR: 160, people: atHome(ALL, "smile", true), cam: streetCam(s, f, -1), subjects: [["the street", [-30, 2.5, 12], 3]] }),
   // Every AI got the same file.: the librarian with the season file
-  file: (s, f) => { const p = AT.library, y = 1.06, c = snap(add(p, 0.4, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 }, 1.5, 6);
+  file: (s, f) => { const p = AT.library, y = 0.93, c = snap(add(p, 0.4, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 }, 1.5, 6);
     return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("dewey", p, "smile", 0, { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] })], cards: [{ kind: "file", p: add(p, 0, y, -0.26), spin: -0.03, s: 0.9 }],
       cam: kick(c, f, W(1, "file"), 0.8), subjects: [["Dewey", head(p), 0.25], ["the file", add(p, 0, y, -0.26), 0.2]] }; },
   // All 901 games of the 2026 season...: what is in the file, on the board
@@ -354,11 +355,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...Indiana hosts BYU.: the two plates
   cHosts: (s, f) => pair(s, f, ["Indiana", "smile"], ["BYU", "set"], HALL, CL, -1, W(16, "hosts")),
   // In that answer, Claude picked Utah to win it all.: the mayor hands Utah's carrier the cup
-  cChamp: (s, f) => { const st = holder(s, f, "Utah", add(HALL, -0.7, 0, 0), "grin", CL, 1, W(17, "utah"), 5.0), j = add(HALL, 0.75, 0, 0), y = 1.1;
+  cChamp: (s, f) => { const st = holder(s, f, "Utah", add(HALL, -0.7, 0, 0), "grin", CL, 1, W(17, "utah"), 5.0), j = add(HALL, 0.75, 0, 0), y = 0.93;
     return { ...st, people: [...st.people!, P("june", j, "smile", -1, { hw: [add(j, 0.2, y - 0.12, -0.2), add(j, -0.2, y - 0.12, -0.2)] })], cards: [...st.cards!, { kind: "cup", p: add(j, 0, y, -0.26), spin: 0, s: 0.8 }],
       cam: mv(s, f, { pos: add(HALL, 0.4, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.04 }, { pos: add(HALL, -0.1, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.03 }), closeup: false, subjects: [["Ellis", head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; },
   // The other 3 picked Georgia.: Georgia's plate and the cup
-  cOthers: (s, f) => { const st = holder(s, f, "Georgia", add(HALL, -0.7, 0, 0), "smile", {}, -1, W(17, "georgia"), 5.0), j = add(HALL, 0.75, 0, 0), y = 1.1;
+  cOthers: (s, f) => { const st = holder(s, f, "Georgia", add(HALL, -0.7, 0, 0), "smile", {}, -1, W(17, "georgia"), 5.0), j = add(HALL, 0.75, 0, 0), y = 0.93;
     return { ...st, people: [...st.people!, P("june", j, "smile", -1, { hw: [add(j, 0.2, y - 0.12, -0.2), add(j, -0.2, y - 0.12, -0.2)] })], cards: [...st.cards!, { kind: "cup", p: add(j, 0, y, -0.26), spin: 0, s: 0.8 }],
       cam: kick(mv(s, f, { pos: add(HALL, -0.4, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.04 }, { pos: add(HALL, 0.1, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.03 }), f, W(17, "georgia"), 0.9), closeup: false, subjects: [["Faye", head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; },
 

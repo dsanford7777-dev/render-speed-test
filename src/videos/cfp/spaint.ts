@@ -111,15 +111,16 @@ export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
 };
 /** the real committee's seeds 1 to 12 (data-pack.md, section 3) */
 export const COMMITTEE = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"];
-/** what the big board shows: a 12-team bracket (blank: seeds only; plain: records instead of moves against the committee),
+/** `focus` [a, z]: the camera is on seeds a to z, so the other rows are drawn faint (captions and labels can lie over them).
+ * what the big board shows: a 12-team bracket (blank: seeds only; plain: records instead of moves against the committee),
  *  or a page of lines. `hi`: the rows (seeds) or lines (from 0) marked in yellow. */
 export type BoardSpec =
-  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean }
+  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean; focus?: [number, number] }
   | { kind: "page"; key: string; title: string; col: string; fg?: string; lines: string[]; hi?: number[]; small?: boolean };
 export const BW = 880, BH = 1100, B_HEAD = 132, B_ROW = 78, B_TOP = 146;
 const tri = (g: CanvasRenderingContext2D, x: number, y: number, s: number, up: boolean, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(x - s, y + (up ? s * 0.8 : -s * 0.8)); g.lineTo(x + s, y + (up ? s * 0.8 : -s * 0.8)); g.lineTo(x, y + (up ? -s * 0.9 : s * 0.9)); g.closePath(); g.fill(); };
 const TL = (g: CanvasRenderingContext2D, s: string, x: number, y: number, px: number, maxW: number, col: string, weight = "700") => { let z = px; g.font = `${weight} ${z}px ${SANS}`; while (g.measureText(s).width > maxW && z > 8) { z -= 2; g.font = `${weight} ${z}px ${SANS}`; } g.fillStyle = col; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s, x, y); };
-export const boardTex = (b: BoardSpec) => ctex("cfpBoard_" + b.kind + "_" + b.key + "_" + (b.hi ?? []).join("."), BW, BH, (g) => {
+export const boardTex = (b: BoardSpec) => ctex("cfpBoard_" + b.kind + "_" + b.key + "_" + (b.hi ?? []).join(".") + (b.kind === "bracket" && b.focus ? "_f" + b.focus.join("-") : ""), BW, BH, (g) => {
   g.fillStyle = "#fdf6e0"; g.fillRect(0, 0, BW, BH);
   g.fillStyle = b.col; g.fillRect(0, 0, BW, B_HEAD); T(g, b.title, BW / 2, B_HEAD / 2 + 4, 84, BW - 70, b.fg ?? "#ffffff");
   if (b.kind === "page") {
@@ -131,6 +132,7 @@ export const boardTex = (b: BoardSpec) => ctex("cfpBoard_" + b.kind + "_" + b.ke
     const hi = new Set(b.hi ?? []);
     b.rows.forEach((team, i) => {
       const seed = i + 1, y = B_TOP + i * B_ROW, mid = y + B_ROW / 2, tm = TEAMS[team];
+      g.globalAlpha = b.focus && (seed < b.focus[0] || seed > b.focus[1]) ? 0.3 : 1;
       if (hi.has(seed)) { g.fillStyle = "#ffd84a"; g.fillRect(14, y + 3, BW - 28, B_ROW - 6); }
       // the seed: gold for a bye (1 to 4), white for a home game (5 to 8), grey for a road game (9 to 12)
       g.fillStyle = INK; g.fillRect(26, y + 8, 92, B_ROW - 16); g.fillStyle = seed <= 4 ? "#f2c230" : seed <= 8 ? "#ffffff" : "#b9b4ac"; g.fillRect(31, y + 13, 82, B_ROW - 26);
@@ -144,6 +146,7 @@ export const boardTex = (b: BoardSpec) => ctex("cfpBoard_" + b.kind + "_" + b.ke
       else if (d !== 0) { const up = d > 0, c = up ? "#1e8a46" : "#d2262a"; tri(g, BW - 150, mid, 19, up, c); g.textAlign = "left"; g.font = `800 50px ${SANS}`; g.fillStyle = c; g.textBaseline = "middle"; g.fillText(String(Math.abs(d)), BW - 122, mid + 3); }
       else { g.fillStyle = "rgba(22,18,26,0.35)"; g.fillRect(BW - 130, mid - 4, 44, 8); }
     });
+    g.globalAlpha = 1;
     // the lines under seed 4 (the byes end) and seed 8 (the home games end)
     for (const k of [4, 8]) { g.fillStyle = INK; g.fillRect(14, B_TOP + k * B_ROW - 3, BW - 28, 6); }
   }
