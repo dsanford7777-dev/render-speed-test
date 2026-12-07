@@ -29,6 +29,8 @@ export type Outfit = {
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1": an officer's two white bars on the front of the helmet */ bars?: boolean;
   /** round wire spectacles */ glasses?: boolean;
+  /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
+  /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
 };
 type P2 = [number, number];
 
@@ -437,7 +439,7 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
 
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
-  const a = H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
+  const a = o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
   const R = (pts: P2[]) => rotPts(pts, a, cx, hc);
   const sag = (yb: number, wb: number): P2[] => {
     const base: P2[] = [];
@@ -479,7 +481,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(arc, null, ow);
-    if (o.hat === "hair") {
+    if (o.hat === "hair" && !o.noParting) {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 40 * u], [cx + s * 3 * u, cut - 25 * u]], 1.2 * u); // the parting: kept well above the brows
     }

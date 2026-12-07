@@ -9,7 +9,7 @@ import { M, noInk, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { wySkyTex } from "../dubois/dpaint";
 import { groundTex, flowTex } from "../peigneur/ppaint";
-import { SET, canyonY, riverX, RIVER_HW, RIB, CAVE, RISE, RISE_R, RISE_Y, DECK, OVER, OVER_HW, ROOM, MAP } from "./place";
+import { SET, canyonY, riverX, RIVER_HW, RIB, CAVE, FLOOD_Y, RISE, RISE_R, RISE_Y, DECK, OVER, OVER_HW, ROOM, MAP } from "./place";
 import { rep, caveTex, troutTex, limeTex, boardTex, plaqueTex, PageKind } from "./spaint";
 
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, s, s));
@@ -18,10 +18,27 @@ const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: numbe
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const sstep = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-const facets = (G: THREE.Object3D, l: Fol, key: string, col: string) => { if (!l.length) return; const a = new THREE.Mesh(mergeFacets(l), lam(key, () => ({ color: col, vertexColors: true, flatShading: true }))); shadowAll(a); G.add(a); };
+const facets = (G: THREE.Object3D, l: Fol, key: string, col: string, cast = true) => { if (!l.length) return; const a = new THREE.Mesh(mergeFacets(l), lam(key, () => ({ color: col, vertexColors: true, flatShading: true }))); shadowAll(a); if (!cast) a.castShadow = false; G.add(a); };
+/** ground detail sampled three ways in world space (triplanar), blended by the surface normal: steep walls, the rib's face and
+ *  the floor all get the same scale of speckle, never a texture smeared down a slope into long straight streaks */
+const triplanar = (m: THREE.MeshLambertMaterial, tile: number) => { const prev = m.onBeforeCompile, key = m.customProgramCacheKey.bind(m);
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vTpP; varying vec3 vTpN;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTpP = (modelMatrix * vec4(transformed, 1.0)).xyz; vTpN = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vTpP; varying vec3 vTpN;")
+      .replace("#include <map_fragment>", `#ifdef USE_MAP
+  vec3 tpB = pow(abs(normalize(vTpN)), vec3(4.0)); tpB /= (tpB.x + tpB.y + tpB.z);
+  vec4 tpT = texture2D(map, vTpP.zy * ${(1 / tile).toFixed(4)}) * tpB.x + texture2D(map, vTpP.xz * ${(1 / tile).toFixed(4)}) * tpB.y + texture2D(map, vTpP.xy * ${(1 / tile).toFixed(4)}) * tpB.z;
+  // on the steep walls, seen edge-on down the canyon, the speckle still smeared into fine streaks: there only its average
+  tpT = mix(tpT, vec4(vec3(0.84), 1.0), 0.75 * smoothstep(0.8, 0.55, abs(normalize(vTpN).y)));
+  diffuseColor *= tpT;
+#endif`); };
+  m.customProgramCacheKey = () => "skTri_" + key(); return m; };
 /** a sky all the way round with a lid in its top colour (checklist: skies are closed) */
 const skyPl = (G: THREE.Object3D, kind: "day" | "dusk", top: string, x: number, z: number, r: number, h: number, y0: number) => {
-  const tx = wySkyTex(kind, false).clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(3, 1); tx.needsUpdate = true;
+  // mirrored, an even number of times round: a cloud running off the painted canvas's edge was cut into a flat card with a
+  // straight edge at the seam; mirrored, every edge meets its own reflection
+  const tx = wySkyTex(kind, false).clone(); tx.wrapS = THREE.MirroredRepeatWrapping; tx.repeat.set(4, 1); tx.needsUpdate = true;
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
   m.position.set(x, y0 + h / 2, z); m.layers.set(NOINK); m.renderOrder = -6;
   const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide }));
@@ -53,7 +70,7 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   wc = mix(wc, vec3(0.8, 0.05, 0.12), dye * 0.85);
   wc = mix(wc, uSky, (0.22 + 0.55 * fr) * (1.0 - 0.6 * dye) * (1.0 - 0.6 * uMud));
   vec2 fq = vec2(vWP.x * 5.0, (vWP.z - uTime * uFlow) * 1.6); vec2 cg = floor(fq); vec2 lc = fract(fq) - 0.5;
-  float fl = step(0.93 - 0.05 * uMud, hs(cg)) * (1.0 - smoothstep(0.12, 0.32, length(lc * vec2(1.0, 2.6)))) * (1.0 - smoothstep(25.0, 70.0, length(cameraPosition - vWP)));
+  float fl = step(0.93 - 0.16 * uMud, hs(cg)) * (1.0 - smoothstep(0.12, 0.32, length(lc * vec2(1.0, 2.6)))) * (1.0 - smoothstep(25.0, 70.0, length(cameraPosition - vWP)));
   wc = mix(wc, vec3(0.95, 0.97, 1.0), fl * 0.7 * (1.0 - 0.5 * dye));
   // the Rise welling up from below: a smooth lighter dome over the spring, rings running out from it
   float br = length(vWP.xz - uBoil.xy), bm = uBoil.z;
@@ -87,17 +104,31 @@ const GRASS = [hex("#7e9a52"), hex("#93a85e"), hex("#6f8c48")], SOIL = hex("#a89
 /** ground colour at (x, z): grass on the flats, soil and scree on slopes, limestone in beds on the cliffs, red rock up high */
 const groundCol = (x: number, z: number, out: THREE.Color) => {
   const y = canyonY(x, z), e = 0.6, gx = (canyonY(x + e, z) - canyonY(x - e, z)) / (2 * e), gz = (canyonY(x, z + e) - canyonY(x, z - e)) / (2 * e), s = Math.hypot(gx, gz);
-  const n = rr(Math.floor(x * 0.7) * 31 + Math.floor(z * 0.7) * 17);
+  // smooth round mottling only (products of sines over the ground's own two directions): per-cell random shades drew a
+  // checker on the floor, and terms that did not change along the canyon (x and y only) ran into long straight streaks
+  // down the length of every wall. a runs along both the walls (z) and the rib (x); b climbs every slope.
+  const a = z + 0.7 * x, b = y + 0.35 * Math.abs(x);
+  const hf = 1 - sstep(0.3, 0.8, s), n = clamp01(0.5 + 0.3 * Math.sin(a * 0.31 + 1.1) * Math.sin((b * 0.37 + x * 0.21) * (0.3 + 0.7 * hf) + 0.3) + 0.2 * hf * Math.sin(a * 0.83 + 2.3) * Math.sin(b * 0.71 - x * 0.53 + 1.7));
   // the river bed and the Rise's hollow (seen through the water): wet gravel
   const rd = Math.hypot(x - RISE[0], z - RISE[2]);
   if ((z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.4) || rd < RISE_R + 0.3) return out.copy(BED).multiplyScalar(0.85 + 0.25 * n);
-  if (s < 0.32) { out.copy(GRASS[Math.floor(n * 3) % 3]); if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 2.5) out.lerp(COBBLE, 0.7); return out; }
-  if (s < 0.9) return out.copy(SOIL).lerp(SCREE, n).lerp(GRASS[1], 0.25 * (1 - (s - 0.32) / 0.58));
-  // the cliffs: beds of limestone a metre or two thick, a dark seam under each ledge; red beds above the limestone
-  // (smooth, broad mottling only: thin bands alias into streaks on the steep sheet)
-  const n2 = clamp01(0.5 + 0.3 * Math.sin(x * 0.09 + z * 0.05 + y * 0.11) + 0.2 * Math.sin(x * 0.23 - z * 0.13 + y * 0.07));
-  out.copy(LIME[0]).lerp(LIME[2], n2); out.multiplyScalar(0.93 + 0.06 * Math.sin(x * 0.05 + z * 0.08) + 0.07 * Math.sin(x * 0.7 + y * 0.5) * Math.sin(z * 0.6 - y * 0.4));
-  if (y > 44 + 6 * Math.sin(z * 0.02)) out.lerp(RED, 0.8);
+  // grass on the flats, soil and scree on the slopes, limestone on the walls: blended, never switched at a threshold
+  out.copy(GRASS[0]).lerp(GRASS[1], n).lerp(GRASS[2], 0.5 * clamp01(0.5 + 0.5 * Math.sin(a * 0.19 - 0.7) * Math.sin(x * 0.23 + 1.9)));
+  if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 2.5) out.lerp(COBBLE, 0.7);
+  const kSoil = sstep(0.26, 0.42, s), kLime = sstep(0.75, 1.05, s);
+  if (kSoil > 0) { const soil = SOIL.clone().lerp(SCREE, n).lerp(GRASS[1], 0.2 * (1 - kLime)); out.lerp(soil, kSoil); }
+  if (kLime > 0) {
+    // (only slow changes up the slope: a wall's sheet rows are nearly 2 m apart up it, and colour that changes fast from row to
+    // row is interpolated across the long thin triangles as fine diagonal streaks)
+    // and only broad changes along the canyon: a wall is seen edge-on down its length, where anything smaller than tens of
+    // metres along it is squeezed into stripes running down the slope
+    const n2 = clamp01(0.5 + 0.3 * Math.sin(a * 0.07 + 1.3) * Math.sin(b * 0.1 + 0.4) + 0.15 * Math.sin(a * 0.13 + 2) * Math.sin(b * 0.17 + 1.1));
+    const lime = LIME[0].clone().lerp(LIME[2], n2).multiplyScalar(0.95 + 0.04 * Math.sin(a * 0.05 + 0.6) * Math.sin(b * 0.04 + 1.2) + 0.03 * Math.sin(a * 0.15 + 0.5) * Math.sin(b * 0.19 + 2.3));
+    // red beds above the limestone, their lower edge wandering (a soft blend over a few metres: a hard threshold on the
+    // sheet's vertices drew a sawtooth of teeth along the rim)
+    lime.lerp(RED, 0.8 * sstep(41, 51, y - 6 * Math.sin(z * 0.02) - 2.5 * Math.sin(a * 0.05 + 0.8)));
+    out.lerp(lime, kLime);
+  }
   return out;
 };
 /** walls run along z and climb in x: lay the detail texture along the slope (x plus the rise), so steep walls don't smear it */
@@ -107,6 +138,8 @@ const colourSheet = (g: THREE.BufferGeometry) => { const p = g.attributes.positi
   for (let i = 0; i < p.count; i++) { groundCol(p.getX(i), p.getZ(i), t); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; };
 const wob = (x: number, z: number) => 0.05 * Math.sin(x * 1.7 + z * 0.9) + 0.04 * Math.sin(x * 3.1 - z * 2.3);
+/** the same ripple only on flat ground: on a steep wall it shades into long straight parallel streaks down the slope */
+const wobFlat = (x: number, z: number) => { const e = 0.6, gx = canyonY(x + e, z) - canyonY(x - e, z), gz = canyonY(x, z + e) - canyonY(x, z - e); return wob(x, z) * (1 - sstep(0.25, 0.6, Math.hypot(gx, gz) / (2 * e))); };
 
 // =====================================================================================================================
 export type CanyonSet = { group: THREE.Group; skies: Record<"day" | "dusk", THREE.Mesh>; turf: (x: number, z: number) => number | null;
@@ -115,13 +148,15 @@ export type CanyonSet = { group: THREE.Group; skies: Record<"day" | "dusk", THRE
 export function buildCanyon(): CanyonSet {
   const G = new THREE.Group(), b = new Batch(), ox = SET.canyon[0];
   // ---- the ground: a fine sheet over the canyon floor and the lower walls, a coarse one out to the rims ----
-  const gT = rep(groundTex(), 1, 1), gm = lam("skGround", () => ({ map: gT, vertexColors: true }));
-  const Y = (x: number, z: number) => canyonY(x, z) + wob(x, z);
-  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-75, 75, -170, 500, 200, 800, Y, 5), 5)), gm); m.receiveShadow = true; G.add(m); }
-  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-520, 520, -700, 1100, 220, 380, (x, z) => canyonY(x, z) - ((Math.abs(x) < 60 && z > -150 && z < 482) ? 40 : (Math.abs(x) < 74 && z > -169 && z < 499) ? 0.5 : 0), 5), 5)), gm); m.receiveShadow = true; G.add(m); }
+  const gT = rep(groundTex(), 1, 1), gm = triplanar(lam("skGround", () => ({ map: gT, vertexColors: true })), 5);
+  const Y = (x: number, z: number) => canyonY(x, z) + wobFlat(x, z);
+  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-75, 75, -170, 500, 300, 800, Y, 5), 5)), gm); m.receiveShadow = true; G.add(m); }
+  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-520, 520, -700, 1100, 220, 380, (x, z) => canyonY(x, z) - ((Math.abs(x) < 60 && z > -150 && z < 482) ? 40 : (Math.abs(x) < 74.5 && z > -169.5 && z < 499.5) ? 1.5 : 0), 5), 5)), gm); m.receiveShadow = true; G.add(m); }
   // ---- the cliff over the cave mouth: a bulging, leaning limestone face (no ruled beds, no flat facets) with a ragged
   // natural opening at the waterline; inside, rough walls that darken to black as they go back ----
-  { const xl = -38, xr = RIB.gap, y0 = canyonY(CAVE.x, CAVE.z - 2) - 1.5, z0 = CAVE.z - 0.6, nX = 170, nY = 90;
+  { const xl = -64, xr = RIB.gap, y0 = canyonY(CAVE.x, CAVE.z - 2) - 1.5, z0 = CAVE.z - 0.6, nX = 240, nY = 90;
+    // past x = -34 the face turns back and runs into the canyon wall and the ridge (no flat square end standing on the grass)
+    const RECEDE = (x: number) => 18 * sstep(-32, -62, x);
     // its top meets the ridge just behind it (no sawtooth edge against the sky): the last metres curl back into the hill
     const top = (x: number) => Math.max(y0 + 1.5, Math.min(RIB.h + 2, canyonY(x, RIB.z + 4.2, true) - 0.25)), CURL = 4.2;
     // the opening: an irregular rounded hole, its floor the water
@@ -129,7 +164,7 @@ export function buildCanyon(): CanyonSet {
     const hw = (th: number) => 1 + 0.07 * Math.sin(th * 5 + 1.3) + 0.04 * Math.sin(th * 11 + 0.4);
     const holeR = (x: number, y: number) => { const dx = (x - CAVE.x) / cw, dy = Math.max(0, y - y0 - 1.0) / chh, th = Math.atan2(dy, dx); return Math.hypot(dx, dy) / hw(th); };
     // the face only ever bulges out toward the river (it never leans back into the rib's slope behind it)
-    const fz = (x: number, y: number) => z0 - 0.7 * (Math.abs(bulge(x, y)) + 0.25) * Math.min(1, (y - y0 + 1) / 3) * sstep(xl, xl + 6, x) * sstep(xr, xr - 4, x) + CURL * sstep(top(x) - 3.5, top(x), y);
+    const fz = (x: number, y: number) => z0 - 0.7 * (Math.abs(bulge(x, y)) + 0.25) * Math.min(1, (y - y0 + 1) / 3) * sstep(xl, xl + 6, x) * sstep(xr, xr - 4, x) + CURL * sstep(top(x) - 3.5, top(x), y) + RECEDE(x);
     const bulge = (x: number, y: number) => (0.9 * Math.sin(x * 0.31 + y * 0.17) + 0.6 * Math.sin(x * 0.83 - y * 0.41 + 1.7) + 0.5 * Math.sin(x * 0.57 + 0.4) * Math.sin(y * 0.49 + 1.1) + 0.18 * Math.sin(x * 1.3 + 0.7) * Math.sin(y * 1.15 + 2.1)) * sstep(xl, xl + 6, x) * sstep(xr, xr - 4, x);
     const pos: number[] = [], uvs: number[] = [], col: number[] = [], idx: number[] = [], inside: boolean[] = [], tc = new THREE.Color();
     for (let j = 0; j <= nY; j++) for (let i = 0; i <= nX; i++) {
@@ -170,13 +205,15 @@ export function buildCanyon(): CanyonSet {
   // ---- the river above the Sinks: a moving sheet bent along the river's line, into the cave ----
   const water = riverMat("#2c4a46", "#5f8a7a", "#bccfd8", "river", 1.6);
   const river = (() => { const g = new THREE.PlaneGeometry((RIVER_HW + 2.2) * 2, CAVE.z + 5 + 300, 40, 600); g.rotateX(-Math.PI / 2); g.translate(0, 0, (CAVE.z + 5 - 300) / 2);
-    const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + riverX(p.getZ(i)) + ox);
+    // its edges dip under the banks: risen in a flood, the water meets the bank along the bank's own contour, not a straight sheet edge
+    const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const d = Math.abs(p.getX(i)); p.setY(i, p.getY(i) - 1.4 * sstep(RIVER_HW + 0.4, RIVER_HW + 2.2, d)); p.setX(i, p.getX(i) + riverX(p.getZ(i)) + ox); }
     g.computeVertexNormals(); const m = new THREE.Mesh(g, water.mat); m.receiveShadow = true; G.add(m); return m; })();
   // the water dropping into the dark: a short steep ribbon just inside the mouth
-  const flowA = flowTex("skSpill", "#6a8a80", "rgba(236,242,240,0.85)"), flowB = flowTex("skOver", "#6e7a5e", "rgba(230,230,214,0.8)");
-  const spill = ribbon([V(ox + CAVE.x, 0.02, CAVE.z - 1.0), V(ox + CAVE.x, -0.3, CAVE.z + 1.5), V(ox + CAVE.x, -1.6, CAVE.z + 4.6)], CAVE.w - 1.2, flowA, 24); G.add(spill);
+  const flowA = flowTex("skSpill", "#6a8a80", "rgba(236,242,240,0.85)"), flowB = flowTex("skOver", "#8a9e98", "rgba(236,242,240,0.85)"); // (the flood river's own silty green-grey: one body of water)
+  const spill = ribbon([V(ox + CAVE.x, -0.22, CAVE.z - 0.2), V(ox + CAVE.x, -0.3, CAVE.z + 1.5), V(ox + CAVE.x, -1.6, CAVE.z + 4.6)], CAVE.w - 1.2, flowA, 24); G.add(spill);
   // ---- the overflow channel: dry cobbles; in a spring flood, running water along it ----
-  const overPts = OVER.map(([x, z]) => V(ox + x, canyonY(x, z) + 0.35, z));
+  // it starts out in the flooded river itself, so the water is seen leaving the river into the channel
+  const overPts = [V(ox + riverX(2) + 0.6, FLOOD_Y + 0.14, 2), V(ox + riverX(8) + 2.2, FLOOD_Y + 0.14, 8), ...OVER.map(([x, z]) => V(ox + x, canyonY(x, z) + 0.35, z))];
   const over = ribbon(overPts, OVER_HW * 2 - 0.6, flowB, 300, (x, z) => canyonY(x - ox, z) + 0.2); over.visible = false; G.add(over);
   { const cob: Fol = []; for (let i = 0; i < 700; i++) { const k = Math.floor(rr(i + 900) * (OVER.length - 1)), u = rr(i + 901), [ax, az] = OVER[k], [bx, bz] = OVER[k + 1], s = 0.12 + 0.25 * rr(i + 902);
       const x = ax + (bx - ax) * u + (rr(i + 903) - 0.5) * OVER_HW * 1.6, z = az + (bz - az) * u + (rr(i + 904) - 0.5) * 2; cob.push({ g: rockGeo(s, i + 700, 0, 0.55), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.85 + 0.3 * rr(i + 905) }); }
@@ -205,8 +242,9 @@ export function buildCanyon(): CanyonSet {
     if (Math.hypot(x - (riverX(6) - RIVER_HW - 2.6), z - 9) < 8 && x < riverX(z) - RIVER_HW) return true; return false; };
   { const rocks: Fol = [];
     for (let i = 0; i < 900; i++) { const z = -160 + rr(i + 1) * 650, side = rr(i + 2) > 0.5 ? 1 : -1, mid = z < RIB.z ? riverX(z) : 2, dx = rr(i + 3) < 0.45 ? RIVER_HW + 0.6 + rr(i + 4) * 3 : 8 + rr(i + 5) * 30, x = mid + side * dx, s = 0.25 + Math.pow(rr(i + 6), 2) * (dx > 16 ? 2.6 : 1.1);
-      if (clear(x, z)) continue; rocks.push({ g: rockGeo(s, i + 11, 0, 0.62), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.82 + 0.3 * rr(i + 7) }); }
-    facets(G, rocks, "skRock", "#bcae94"); }
+      // (no boulders stuck on the steep walls: they cast long dark wedges down the slope)
+      if (clear(x, z) || Math.hypot(canyonY(x + 1, z) - canyonY(x - 1, z), canyonY(x, z + 1) - canyonY(x, z - 1)) / 2 > 0.75) continue; rocks.push({ g: rockGeo(s, i + 11, 0, 0.62), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.82 + 0.3 * rr(i + 7) }); }
+    facets(G, rocks, "skRock", "#bcae94", false); }
   // ---- sagebrush and low shrubs on the floor; pines and firs up the walls (never right over a camera's spot) ----
   { const sage: Fol = [], fol: Fol = [], bark: Fol = [];
     for (let i = 0; i < 2400; i++) { const z = -170 + rr(i + 100) * 680, mid = z < RIB.z ? riverX(z) : 2, side = rr(i + 101) > 0.5 ? 1 : -1, x = mid + side * (RIVER_HW + 3 + rr(i + 102) * 26), s = 0.3 + rr(i + 103) * 0.5;
@@ -216,7 +254,9 @@ export function buildCanyon(): CanyonSet {
       fol.push({ g: f, m: M4(x, y - 0.3, z, i), tint: 0.78 + 0.28 * ((i * 3) % 5) / 5 }); bark.push({ g: t, m: M4(x, y - 0.3, z, i) }); }
     // pines along the ridge's crest and down its back (well behind the cliff's top, so none stands cut off on the face)
     for (let i = 0; i < 160; i++) { const x = -36 + rr(i + 1500) * 46, z = RIB.z + 8 + rr(i + 1501) * 46, y = canyonY(x, z), sl = Math.hypot(canyonY(x + 1, z) - canyonY(x - 1, z), canyonY(x, z + 1) - canyonY(x, z - 1)) / 2;
-      if (sl > 0.9 || x > RIB.gap - 3 || y < 3) continue; const s = 0.6 + rr(i + 1504) * 0.7, h = 10 * s, [f, t] = pineGeo(h, 2.3 * s, i + 77);
+      if (sl > 0.9 || x > RIB.gap - 3 || y < 3) continue;
+      // (clear of the low run down the canyon in shot 17: its camera starts over the ridge's back)
+      if (Math.abs(x - 6 - 2 * Math.sin(z * 0.02)) < 8) continue; const s = 0.6 + rr(i + 1504) * 0.7, h = 10 * s, [f, t] = pineGeo(h, 2.3 * s, i + 77);
       fol.push({ g: f, m: M4(x, y - 0.3, z, i), tint: 0.78 + 0.28 * ((i * 3) % 5) / 5 }); bark.push({ g: t, m: M4(x, y - 0.3, z, i) }); }
     facets(G, sage, "skSage", "#8a9870"); facets(G, fol, "skPine", "#3a5a3c"); facets(G, bark, "skBark", "#4a3c30"); }
   const skies = { day: skyPl(G, "day", "#5a8ec8", 0, 150, 1700, 1300, -300), dusk: skyPl(G, "dusk", "#4a5a8a", 0, 150, 1699, 1300, -300) };

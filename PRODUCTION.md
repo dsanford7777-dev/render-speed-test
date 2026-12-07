@@ -127,6 +127,24 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - One costume per character: no two people in the same shirt or vest.
 - The end card holds to the last frame: no fade, no one vanishing, no swing back to the opening.
 
+**Third Sinks review (Dec 7: 17 faults)**
+- A colour or height term with no change along a wall's length (x and y only, on walls running along z) draws long straight streaks down every wall; per-cell random shades draw a checker. Ground colour is smooth round mottling (products of sines) over the ground's own two directions, slow up the slope (sheet rows on a wall are ~2 m apart up it) and broad along it (a wall is seen edge-on, which squeezes anything under tens of metres into stripes). Ripples (`wob`) go only on flat ground.
+- Colour bands on terrain (red beds) blend over several metres; a hard threshold on sheet vertices draws a sawtooth along the rim.
+- Ground detail textures on steep walls are sampled triplanar (`triplanar` in `sinks/ssets.ts`), never with xz or stretched UVs.
+- No boulders on steep walls: their shadows run down the slope as long dark wedges.
+- A rock face's end that looks like a square block end may be the near canyon wall's foot cutting across it: check what the edge is, then move the camera so the joint is out of frame or buried.
+- A sky texture wrapped round a cylinder uses mirrored repeat, an even number of times: a cloud running off the canvas edge was cut into a card with a straight edge.
+- A camera path through a set clears trees along its whole length (shot 17 started inside a pine on the ridge's back).
+- A size cue is an anonymous extra in a look nobody else wears, turned to the thing and pointing at it, not a story character before he is introduced grinning at the camera.
+- No blinks in a Short's cast: a still that lands on a blink reads as shut, bored eyes. `set` brows read cross: a curious scientist is `smile`.
+- No parting stroke on "hair" heads (`noParting`): it read as a black slash. `shock` is never used on a bearded man (the shock eyes also draw ink brows, which broke the mid-tone brows across the cut); the world maps it to `nervous`.
+- A wide hat brim sits level (`hatLevel`) and the close shot on it has no camera roll; tipped with the head it read lopsided.
+- The Like / Share check in Sinks is the digest's (left of 84 %, 46-84 % down, no part of a head: `strictRight` in `screenChecks`).
+- One river at flood: the water's edges dip under the banks (no sheet edge over the grass), the overflow starts out in the river itself in the river's colour, and white breaks along the banks.
+- Board layout is planned around every camera on it: a push-in on one item (the thermometer) needs that item in its own clear column with no word above, beside or below it within the frame; labels sit inside the border with a margin; a callout pill never overlaps the symbol it names (move the camera or the symbol, check at the pill's settled size).
+- End card in a Short whose card top must stay at or below 19.6 %: `cardScale` 0.86 with `top` 27.5, the mascot at `feet` 58 % and `scale` 0.66, so his feet are at about 57-58 % and his head clears the card.
+- The tourist wears a straw hat and an orange shirt: unlike the mascot (red cap, blue jacket), the scientists (white coats) and the local (brown).
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

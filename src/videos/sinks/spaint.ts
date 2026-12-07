@@ -49,17 +49,18 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     return;
   }
   if (kind === "inout") {
-    fitText(g, "WATER IN / WATER OUT", 650, 96, 64, 1100, INKC);
-    // two arrows: the one out of the Rise is the bigger
+    fitText(g, "WATER IN / WATER OUT", 560, 96, 64, 900, INKC);
+    // two arrows: the one out of the Rise is the bigger; their labels sit above them, under the title
     // water going into the Sinks points down (into the ground); water out of the Rise points up (out of the ground)
-    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); const [l1, l2] = lab.split("|"); fitText(g, l1, x, 690, 104, 480, INKC); fitText(g, l2, x, 790, 104, 480, INKC); };
+    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => 140 + (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); const [l1, l2] = lab.split("|"); fitText(g, l1, x, 200, 100, 420, INKC); fitText(g, l2, x, 290, 100, 420, INKC); };
     // the ground line both arrows cross
-    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(70, 410); g.lineTo(1010, 410); g.stroke();
-    arrow(265, 70, "INTO|THE SINKS", false); arrow(790, 150, "OUT OF|THE RISE", true);
-    // a thermometer: warmer
-    const tx = 1120; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 190, 52, 400, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 620, 50, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
-    g.fillStyle = RED; g.fillRect(tx - 12, 330, 24, 260);
-    for (let k = 0; k < 8; k++) { g.fillStyle = INKC; g.fillRect(tx + 26, 220 + k * 44, 22, 5); }
+    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(70, 550); g.lineTo(900, 550); g.stroke();
+    arrow(280, 70, "INTO|THE SINKS", false); arrow(740, 150, "OUT OF|THE RISE", true);
+    // a thermometer: warmer. It stands low in its own clear column at the right (no word above, beside or below it), so the
+    // push-in on it (shot 21) holds only the thermometer: a frame that also took in the words cut them at its edges
+    const tx = 1150; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 500, 52, 250, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 760, 44, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
+    g.fillStyle = RED; g.fillRect(tx - 12, 580, 24, 170);
+    for (let k = 0; k < 5; k++) { g.fillStyle = INKC; g.fillRect(tx + 26, 525 + k * 42, 22, 5); }
     return;
   }
   fitText(g, "MADISON LIMESTONE", 650, 96, 64, 1100, INKC);
@@ -72,7 +73,7 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
   // the river going in, the pool coming up
   g.fillStyle = BLUE; g.beginPath(); g.moveTo(180, sy - 24); g.lineTo(260, sy - 24); g.lineTo(236, sy + 70); g.lineTo(204, sy + 70); g.closePath(); g.fill();
   g.beginPath(); g.ellipse(1060, sy - 12, 90, 22, 0, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(1040, sy); g.lineTo(1080, sy); g.lineTo(1074, sy + 90); g.lineTo(1046, sy + 90); g.closePath(); g.fill();
-  fitText(g, "?", 650, sy + 270, 300, 300, RED);
+  fitText(g, "?", 650, sy + 300, 220, 220, RED);
 });
 
 /** limestone face in layers: warm cream-grey beds, dark seams between them, pits and streaks (tile it on a cliff face) */
