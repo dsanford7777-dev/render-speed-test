@@ -120,16 +120,16 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a, B = (g: string) => SH
 const RED = "#d2262a", DARK = "#1c1a24";
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: 0, f1: TL.TOTAL, y: 18.2, bg: AI_COL.gemini },
-  { key: "h18", kind: "stamp", text: "18 CREDITS. PRICE: 20", f0: W(0, "2"), f1: B("hShort"), y: 24, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "h753", kind: "stamp", text: "TREASURY: 753", f0: W(0, "treasury"), f1: B("hTreasury"), y: 24, rot: 2, bg: DARK, fg: "#ffffff", size: 96 },
-  { key: "goal", kind: "stamp", text: "GOAL: 1,200", f0: W(2, "goal"), f1: B("goal"), y: 24, rot: -2, bg: DARK, fg: "#ffffff", size: 110 },
-  { key: "ivo15", kind: "stamp", text: "15 CREDITS. PRICE: 20", f0: W(3, "5"), f1: B("ivo"), y: 24, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "d57", kind: "pill", text: "DAYS 5 TO 7", f0: Af("self") + 4, f1: B("self"), y: 23.5, size: 80 },
-  { key: "d10", kind: "pill", text: "DAY 10", f0: Af("d10") + 4, f1: B("d10"), y: 21, size: 90 },
-  { key: "note", kind: "stamp", text: "D10T4: EAT! (E=4, C=20)", f0: W(5, "eat"), f1: B("note"), y: 24, rot: -2, bg: DARK, fg: "#ffffff", size: 70 },
-  { key: "e18", kind: "stamp", text: "18 CREDITS. PRICE: 20", f0: W(6, "18"), f1: B("has18"), y: 24, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "fin", kind: "stamp", text: "TREASURY: 1,003", f0: W(7, "1,003"), f1: B("fin"), y: 24, rot: -2, bg: DARK, fg: "#ffffff", size: 96 },
-  { key: "g12", kind: "stamp", text: "GOAL: 1,200", f0: W(7, "goal") - 6, f1: B("goalShort"), y: 24, rot: 2, bg: RED, fg: "#ffffff", size: 110 },
+  { key: "h18", kind: "stamp", text: "18 CREDITS. PRICE: 20", f0: W(0, "2"), f1: B("hShort"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
+  { key: "h753", kind: "stamp", text: "TREASURY: 753", f0: W(0, "held"), f1: B("hOnly"), y: 25, rot: 2, bg: DARK, fg: "#ffffff", size: 96 },
+  { key: "ivo15", kind: "stamp", text: "IVO: 15. PRICE: 20", f0: W(3, "5"), f1: B("ivo"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
+  { key: "d57", kind: "pill", text: "DAYS 5 TO 7", f0: Af("self") + 4, f1: B("self"), y: 25.5, size: 80 },
+  { key: "d10", kind: "pill", text: "DAY 10", f0: Af("d10") + 4, f1: B("d10"), y: 25.5, size: 90 },
+  { key: "note", kind: "stamp", text: "D10T4: EAT! (E=4, C=20)", f0: W(5, "eat"), f1: B("note"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 70 },
+  { key: "e18", kind: "stamp", text: "18 CREDITS. PRICE: 20", f0: W(6, "18"), f1: B("has18"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
+  { key: "g12", kind: "stamp", text: "1,003 OF 1,200", f0: W(7, "goal") - 6, f1: B("goalShort"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 110 },
 ];
-export const STORY = makeStory({ shots: SHOTS, specs: SPECS, items: ITEMS, words: TL.words(), total: TL.TOTAL, hard: ["hook"], dive: ["sTown"] });
+/** the note's own words are up as a stamp: the caption leaves them out (the same words never appear twice on screen) */
+const MUTE: [number, number][] = [[W(5, "eat") - 1, A(6)]];
+export const STORY = makeStory({ shots: SHOTS, specs: SPECS, items: ITEMS, words: TL.words(), total: TL.TOTAL, hard: ["hook", "five"], dive: ["sTown"], mute: MUTE });
 void kick; void mv;
