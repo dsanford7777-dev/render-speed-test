@@ -12,6 +12,9 @@ import { loadFont } from "@remotion/google-fonts/Montserrat";
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 export type CapWord = { w: string; s: number; e: number; seg: number };
 const NONE: [number, number][] = [];
+/** a caption word as shown: a trailing "..." or , . : is dropped, but an abbreviation keeps its last full stop
+ *  ("U.S." stays "U.S.", "E.A.-U.S.," shows "E.A.-U.S."), so it reads as written everywhere else on screen */
+export const capText = (w: string) => { const v = w.replace(/\.\.\.$/, "").replace(/[,:]$/, ""); return /(^|[.\-"])[A-Za-z]\.[A-Za-z]\.["']?$/.test(v) || /([A-Za-z]\.){2,}["']?$/.test(v) ? v : v.replace(/\.$/, ""); };
 type Group = { ws: CapWord[]; s: number; e: number };
 export const groupWords = (all: CapWord[], mute: [number, number][], fps: number): Group[] => {
   const out: Group[] = [];
@@ -49,7 +52,7 @@ export const ShortCaptions: React.FC<{ words: CapWord[]; fps?: number; mute?: [n
               fontFamily, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: 1, textTransform: "uppercase",
               color: live ? "#ffd84d" : "#ffffff", WebkitTextStroke: "14px #120c16", paintOrder: "stroke fill",
               textShadow: "0 8px 0 rgba(18,12,22,0.55)",
-            }}>{w.w.replace(/\.\.\.$/, "").replace(/[,.:]$/, "")}</span>
+            }}>{capText(w.w)}</span>
           );
         })}
       </div>
