@@ -5,7 +5,7 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "This river runs straight into a cave... and disappears.", show: "This river runs straight into a cave... and disappears." },
+  { say: "This river runs into a cave... and disappears.", show: "This river runs into a cave... and disappears." },
   { say: "You see, outside Lander, Wyoming, the Middle Fork of the puh-POE-zha River runs down Sinks Canyon and hits a wall of limestone.", show: "You see, outside Lander, Wyoming, the Middle Fork of the Popo Agie River runs down Sinks Canyon and hits a wall of limestone." },
   { say: "The whole river pours into a cavern called the Sinks.", show: "The whole river pours into a cavern called the Sinks." },
   { say: "And a quarter mile down the canyon, a calm pool wells up out of the ground. It's called the Rise, and it's full of giant trout.", show: "And a quarter mile down the canyon, a calm pool wells up out of the ground. It's called the Rise, and it's full of giant trout." },
