@@ -1,0 +1,30 @@
+{
+ "files": {
+  "public/cfp/raw/ncaa-week01.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/01/scoreboard.json",
+  "public/cfp/raw/ncaa-week02.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/02/scoreboard.json",
+  "public/cfp/raw/ncaa-week03.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/03/scoreboard.json",
+  "public/cfp/raw/ncaa-week04.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/04/scoreboard.json",
+  "public/cfp/raw/ncaa-week05.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/05/scoreboard.json",
+  "public/cfp/raw/ncaa-week06.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/06/scoreboard.json",
+  "public/cfp/raw/ncaa-week07.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/07/scoreboard.json",
+  "public/cfp/raw/ncaa-week08.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/08/scoreboard.json",
+  "public/cfp/raw/ncaa-week09.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/09/scoreboard.json",
+  "public/cfp/raw/ncaa-week10.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/10/scoreboard.json",
+  "public/cfp/raw/ncaa-week11.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/11/scoreboard.json",
+  "public/cfp/raw/ncaa-week12.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/12/scoreboard.json",
+  "public/cfp/raw/ncaa-week13.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/13/scoreboard.json",
+  "public/cfp/raw/ncaa-week14.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/14/scoreboard.json",
+  "public/cfp/raw/ncaa-week15.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/15/scoreboard.json",
+  "public/cfp/raw/ncaa-week16.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/16/scoreboard.json",
+  "public/cfp/raw/ncaa-weekP.json": "https://data.ncaa.com/casablanca/scoreboard/football/fbs/2026/P/scoreboard.json",
+  "public/cfp/raw/espn-rankings.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings",
+  "public/cfp/raw/espn-standings.json": "https://site.api.espn.com/apis/v2/sports/football/college-football/standings?season=2026&group=80&level=3",
+  "public/cfp/raw/espn-week15.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=2&week=15&groups=80&limit=300",
+  "public/cfp/raw/espn-week16.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=2&week=16&groups=80&limit=300",
+  "public/cfp/raw/espn-teams.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?groups=80&limit=400",
+  "public/cfp/raw/wiki-rankings.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=2026_NCAA_Division_I_FBS_football_rankings",
+  "public/cfp/raw/wiki-playoff.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=2026%E2%80%9327_College_Football_Playoff",
+  "public/cfp/raw/wiki-season.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=2026_NCAA_Division_I_FBS_football_season",
+  "public/cfp/raw/sref-schedule.html": "https://www.sports-reference.com/cfb/years/2026-schedule.html"
+ }
+}
