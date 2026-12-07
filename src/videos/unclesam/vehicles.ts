@@ -4,7 +4,7 @@
 //           side; it can stand or lie on its side (rolling).
 import * as THREE from "three";
 import { lam } from "../bridge/build";
-import { staveTex, headTex, usTex } from "./dpaint";
+import { staveTex, headTex, usTex, porkTex } from "./dpaint";
 
 const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => { const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return g; };
 const mesh = (G: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, cast = true) => { const ms = new THREE.Mesh(g, m); ms.castShadow = cast; ms.receiveShadow = true; G.add(ms); return ms; };
@@ -22,14 +22,17 @@ export class Barrel {
   g = new THREE.Group();
   /** the barrel itself, turned about its own middle (so it can lie on its side) */
   body = new THREE.Group();
-  constructor(stamp: boolean) {
+  /** open: no lid; the top shows the meat packed in brine just under the rim */
+  constructor(stamp: boolean, open = false) {
     const { h, r0, r1 } = BARREL, pts: THREE.Vector2[] = [];
     for (let k = 0; k <= 16; k++) { const v = k / 16, y = v * h - h / 2; pts.push(new THREE.Vector2(r0 + (r1 - r0) * Math.sin(v * Math.PI), y)); }
     const geo = new THREE.LatheGeometry(pts, 40);
-    const side = lam("usStaves" + (stamp ? "S" : ""), () => ({ map: staveTex(stamp) })), iron = lam("usHoop", () => ({ color: "#3a3430" })), top = lam("usBarrelHead", () => ({ map: headTex() }));
+    const side = lam("usStaves" + (stamp ? "S" : ""), () => ({ map: staveTex(stamp) })), iron = lam("usHoop", () => ({ color: "#3a3430" })), top = lam("usBarrelHead", () => ({ map: headTex() })), meat = lam("usBarrelPork", () => ({ map: porkTex() }));
     mesh(this.body, geo, side);
     for (const v of [0.06, 0.16, 0.84, 0.94]) { const rr = r0 + (r1 - r0) * Math.sin(v * Math.PI) + 0.006; mesh(this.body, new THREE.TorusGeometry(rr, 0.014, 5, 40).rotateX(Math.PI / 2).translate(0, v * h - h / 2, 0), iron, false); }
-    for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.CircleGeometry(r0 - 0.01, 32), top); d.rotation.x = -s * Math.PI / 2; d.position.y = s * (h / 2 - 0.025); d.receiveShadow = true; this.body.add(d); }
+    for (const s of [-1, 1]) { const o = open && s > 0, d = new THREE.Mesh(new THREE.CircleGeometry(r0 - 0.01, 32), o ? meat : top); d.rotation.x = -s * Math.PI / 2; d.position.y = s * (h / 2 - (o ? 0.05 : 0.025)); d.receiveShadow = true; this.body.add(d); }
+    // an open barrel shows the inside of its staves above the meat
+    if (open) { const ins = new THREE.Mesh(new THREE.CylinderGeometry(r0 - 0.005, r0 - 0.005, 0.05, 32, 1, true), lam("usBarrelIn", () => ({ color: "#7a5030", side: THREE.BackSide }))); ins.position.y = h / 2 - 0.025; this.body.add(ins); }
     this.body.position.y = h / 2; this.g.add(this.body);
   }
   /** stand at p turned yaw (its stamp faces local -z, i.e. toward the camera at yaw 0); lying: on its side, rolled by roll */

@@ -71,6 +71,9 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Captions never hide the action (hands, a rope, a medal, a face), never sit on the subject in the first 2 s, and are never wider than about 790 px.
 - Every narrated number or motive gets a callout; stamps are sized from their length; when a shot is split, check the overlays that end on it.
 - Boards and maps: text fits at the board's largest zoom, labels never cover what they label, dots sit on land, colours match the facts, nothing sits empty.
+- (Uncle Sam) Captions write an abbreviation as it is written everywhere else on screen: "U.S." keeps its last full stop (shared `capText` in `shared/Captions.tsx` now does this).
+- (Uncle Sam) Never hold the same flat composition (a framed paper on a wall, seen straight on, nobody in it) through more than one line: a document is shown held by a person (a crier with the paper, a member with the resolution, a historian with the diary), and a diary is drawn as an open bound book, not a sheet.
+- (Uncle Sam) A thing the narration names must show itself without help: "he sold meat" needs meat (an open barrel of salt pork, a ham), not closed barrels.
 
 **Story and voice**
 - (Wind River) A slow take cannot be saved by Align (it stops at 1.3x): 235 words came out at 200 wpm, 74 s. Aim for about 215 words, and plan fewer cuts per sentence (16 of 44 shots fell under 45 frames and had to be merged).
