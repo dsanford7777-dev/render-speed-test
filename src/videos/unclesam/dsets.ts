@@ -84,18 +84,16 @@ export function buildYard(): YardSet {
       BLOCKS.push([tx - w / 2 - 0.2, tx + w / 2 + 0.2, tz - 0.3, tz + dd + 0.2]); } }
   skyPl(G, "#3f7cc4", 100, 60, 1700, 1100, -300);
   b.build(G, true); noInk(G);
-  // ---- the meat rack (shown only where a shot asks for it): two posts and a rail in front of the barrel wall, cured
-  // hams and two sides of salt pork hanging from iron hooks on cords ----
+  // ---- the meat rack (shown only where a shot asks for it): two posts and a rail in front of the barrel wall, iron
+  // hooks on cords; the shot hangs ham cards from them ----
   const rack = new THREE.Group(); G.add(rack); rack.visible = false;
   { const rb = new Batch(), post = lam("usRackWood", () => ({ map: planksHD(), color: "#7a5434" })), iron = M("usHook", "#2a2622"), cord = M("usCord", "#c8b48a");
     const { x0, x1, z, h } = RACK;
     for (const x of [x0, x1]) rb.add(B(x - 0.06, 0, z - 0.06, x + 0.06, h + 0.08, z + 0.06), post);
     rb.add(B(x0 - 0.12, h, z - 0.07, x1 + 0.12, h + 0.12, z + 0.07), post);
-    const ham = lam("usHamSkin", () => ({ color: "#a8603a" })), fat = lam("usHamFat", () => ({ color: "#f2e8da" })), pork = lam("usSidePork", () => ({ color: "#c8705e" }));
-    RACK.hams.forEach((hx, k) => { const side = k === 1 || k === 4, len = side ? 0.7 : 0.42, top = h - 0.12;
-      rb.add(B(hx - 0.008, top, z - 0.008, hx + 0.008, h, z + 0.008), cord); rb.add(B(hx - 0.02, top - 0.06, z - 0.02, hx + 0.02, top, z + 0.02), iron);
-      if (side) { const g = new THREE.BoxGeometry(0.3, len, 0.07); g.translate(hx, top - 0.06 - len / 2, z); rb.add(g, pork); for (const fy of [0.09, 0.3, 0.52]) { const f2 = new THREE.BoxGeometry(0.31, 0.05, 0.075); f2.translate(hx, top - fy, z); rb.add(f2, fat); } }
-      else { const g = new THREE.SphereGeometry(0.15, 18, 14); g.scale(1, 1.55, 0.85); g.translate(hx, top - 0.06 - 0.24, z); rb.add(g, ham); const bn = new THREE.CylinderGeometry(0.03, 0.035, 0.1, 10); bn.translate(hx, top - 0.06 - 0.02, z); rb.add(bn, fat); } });
+    // the hams themselves are drawn cards hung from these hooks by the shot (review 4: 3D ovals read as balloons)
+    RACK.hams.forEach((hx) => { const top = h - 0.12;
+      rb.add(B(hx - 0.008, top, z - 0.008, hx + 0.008, h, z + 0.008), cord); rb.add(B(hx - 0.02, top - 0.06, z - 0.02, hx + 0.02, top, z + 0.02), iron); });
     rb.build(rack, true); }
   // grass everywhere but the dirt and the buildings
   const turf = (x: number, z: number) => { if (x > DIRT.x0 - 0.3 && x < DIRT.x1 + 0.3 && z > DIRT.z0 - 0.3 && z < DIRT.z1 + 0.8) return null;
@@ -146,7 +144,7 @@ export function buildRoom(): RoomSet {
     { const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.38), new THREE.MeshBasicMaterial({ map: signTex("CONGRESS OF THE UNITED STATES"), color: new THREE.Color("#d8ceb8") })); nb.rotation.y = Math.PI; nb.position.set(ox, 2.75, z1 - 0.09); R.add(nb);
       rb.add(B(ox - 1.23, 2.52, z1 - 0.08, ox + 1.23, 2.98, z1 - 0.04), M("usPlaque", "#c8a050"));
       for (const s of [-1, 1]) { const px = ox + s * 1.72, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
-        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.15, pz); if (s < 0) fl.scale.x = -1; R.add(fl); } }
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.15, pz); /* both flags show the stars top left (review 4: a mirrored flag reads wrong) */ R.add(fl); } }
     // the rostrum: a raised dais, a long desk front in panels
     const rz = ROSTRUM.z; rb.add(B(ox - 2.0, 0, rz - 0.2, ox + 2.0, 0.3, z1 - 0.06), oak); rb.add(B(ox - 1.6, 0.3, rz - 0.15, ox + 1.6, ROSTRUM.h + 0.3, rz + 0.05), darkOak);
     for (let k = 0; k < 4; k++) rb.add(B(ox - 1.5 + k * 0.8, 0.45, rz - 0.18, ox - 0.9 + k * 0.8, ROSTRUM.h + 0.15, rz - 0.15), oak);

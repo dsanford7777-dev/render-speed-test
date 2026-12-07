@@ -20,6 +20,7 @@ const SH_FELT: C3 = [0.62, 0.62, 0.7];
 export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
+  /** where the hanging right hand grips the rifle at the order, 0 = butt .. 1 = muzzle (default 0.1) */ grip?: number;
   sash?: string; sword?: boolean; /** hat "m1" (the WWII steel helmet): a medic's white disc with a red cross on it */ medic?: boolean; /** a spear held at the order instead of the rifle (medieval foot) */ spear?: boolean; /** a cross on the tunic (colour), e.g. Bologna's red cross on white */ cross?: string; moustache?: string; /** visor cap: the coloured band round it */ band?: string; /** a kerchief tied over the nose and mouth (colour) */ bandana?: string; /** a full beard (colour): cheeks and chin, the mouth drawn over it */ beard?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
   /** costume detail (front view): shirt front + lapels, tie, plaid lines, braces */
@@ -805,7 +806,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (hands?.r) arms.push(reach(1, hands.r));
     else if (rifle) {
-      const G = lerp2(R0, R1, 0.1);
+      const G = lerp2(R0, R1, o.grip ?? 0.1);
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
     } else if (wave !== undefined) {
       const S = sh(1);
