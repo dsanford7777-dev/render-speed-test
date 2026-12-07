@@ -201,11 +201,12 @@ const handOver = (s: ShotDef, f: number, giver: string, taker: string, kind: Car
     people: [P(giver, g, "smile", -1, { hw: [add(cp, 0.1, 0, 0)] }), P(taker, k2, u > 0.8 ? "relief" : "nervous", 1, { hw: u > 0.75 ? [add(cp, -0.1, 0, 0)] : undefined })],
     cam: twoCam(s, f, g, k2, side), subjects: [[giver, head(g), 0.25], [taker, head(k2), 0.25]], ...x }; };
 /** one agent taking a credit note out of another's hand */
-const snatch = (s: ShotDef, f: number, thief: string, victim: string, at: V3, x: X = {}, side = 1, kAt = -1, kind: CardKind = "note15"): St3 => {
-  const v = add(at, 0.56 * side, 0, 0), th = add(at, -0.56 * side, 0, 0), u = smooth((f - s.a - 3) / 9), from = add(v, -0.3 * side, 1.25, -0.16), to = add(th, 0.34 * side, 1.38, -0.18), cp = L3(from, to, u);
+const snatch = (s: ShotDef, f: number, thief: string, victim: string, at: V3, x: X = {}, side = 1, kAt = -1, kind: CardKind = "note15", face: Expr = "grin", g0 = -1): St3 => {
+  // the grab starts once the camera has arrived (the first 9 frames of a shot are the flight in)
+  const v = add(at, 0.56 * side, 0, 0), th = add(at, -0.56 * side, 0, 0), u = smooth((f - (g0 >= 0 ? g0 : s.a + 11)) / 9), from = add(v, -0.3 * side, 1.25, -0.16), to = add(th, 0.34 * side, 1.38, -0.18), cp = L3(from, to, u);
   const c = twoCam(s, f, v, th, side);
   return { light: "dusk", dof: 0.5, focus: add(at, 0, 1.4, 0), cards: [{ kind, p: add(cp, 0, 0.12, -0.03), spin: 0.08 * side, s: kind === "meal" ? 1 : 1.1 }],
-    people: [P(victim, v, u > 0.3 ? "shock" : "set", -side, { hw: u < 0.35 ? [add(cp, 0.08 * side, 0, 0)] : undefined }), P(thief, th, "grin", side, { hw: [add(cp, -0.08 * side, 0, 0)] })],
+    people: [P(victim, v, u > 0.3 ? "shock" : "set", -side, { hw: u < 0.35 ? [add(cp, 0.08 * side, 0, 0)] : undefined }), P(thief, th, face, side, { hw: [add(cp, -0.08 * side, 0, 0)] })],
     cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c, subjects: [[thief, head(th), 0.25], [victim, head(v), 0.25]], ...x }; };
 const CL: X = { town: "claude" }, GP: X = { town: "gpt" }, GK: X = { town: "grok" }, GM: X = { town: "gemini" };
 // who is alive at the end of each no-police run (the summaries); nobody in Claude's two towns or in Grok's second
@@ -221,15 +222,16 @@ const lift = (s: ShotDef, f: number, who: string, town: Town, n: number, x: X = 
 const withMeal = (s: ShotDef, f: number, d: Dept, expr: Expr, x: X = {}, side = 1, k = -1): St3 => { const p = AT[d], h = hold(p, -1, 1.3);
   return { ...dept(s, f, d, expr, x, side, k), people: [P(AGENT[d], p, expr, 0, { hw: [h.hand] })], cards: [{ kind: "meal", p: h.card, spin: 0.04, s: 1 }] }; };
 /** the police officer standing beside the empty jail */
-const BJ: V3 = add(JIN, 2.3, -0.08, 0.25);
-const jailBriggs = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1): St3 => { const m = add(JIN, 0.75, -0.08, 0);
-  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -9.6), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, 0.1 * side, 1.25, -9.0), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
+const BJ: V3 = add(JIN, 0.95, -0.08, -1.5);
+const jailBriggs = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1): St3 => { const m = add(JIN, 0.45, -0.08, 0);
+  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.2), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, 0.1 * side, 1.25, -7.7), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
   return { light: "day", dof: 0.2, focus: head(BJ), people: [P("briggs", BJ, expr, -1)], cam: k >= 0 ? kick(c, f, k, 0.9) : c, subjects: [["Briggs", head(BJ), 0.25], ["the jail", add(JIN, 0, 1.3, -0.9), 0.3]], ...x }; };
 /** a department with its door boarded up */
-const boarded = (s: ShotDef, f: number, d: Dept, x: X = {}, side = 1, k = -1): St3 => ({ light: "dusk", dof: 0, focus: [AT[d][0], 1.6, FZ], closed: [d], cam: k >= 0 ? kick(deptCam(s, f, d, side), f, k, 1.0) : deptCam(s, f, d, side),
+const boarded = (s: ShotDef, f: number, d: Dept, x: X = {}, side = 1, k = -1, ly = 1.3): St3 => ({ light: "dusk", dof: 0, focus: [AT[d][0], 1.6, FZ], closed: [d], cam: k >= 0 ? kick(deptCam(s, f, d, side, -1, ly), f, k, 1.0) : deptCam(s, f, d, side, -1, ly),
   subjects: [["the CLOSED board", [AT[d][0], 1.38, FZ - 0.2], 0.3]], ...x });
 /** a notice on the welcome sign's board */
-const note = (s: ShotDef, f: number, key: NoticeKey, hi: number[], x: X = {}, side = 1, k = -1): St3 => ({ light: "day", dof: 0, focus: SGN, notice: key, hi, cam: k >= 0 ? kick(signCam(s, f, side), f, k, 0.8) : signCam(s, f, side), subjects: [["the notice", SGN, 0.3]], ...x });
+const noteCam = (s: ShotDef, f: number, side = 1, ox = 0): Cam => ox === 0 ? signCam(s, f, side) : mv(s, f, { pos: [SGN[0] + ox, 1.5, SGN[2] - 11.4], look: [SGN[0], 1.65, SGN[2]], fov: 46, roll: 0.03 * side }, { pos: [SGN[0] + ox * 0.86, 1.5, SGN[2] - 10.9], look: [SGN[0], 1.65, SGN[2]], fov: 46, roll: -0.02 * side });
+const note = (s: ShotDef, f: number, key: NoticeKey, hi: number[], x: X = {}, side = 1, k = -1, ox = 0): St3 => ({ light: "day", dof: 0, focus: SGN, notice: key, hi, cam: k >= 0 ? kick(noteCam(s, f, side, ox), f, k, 0.8) : noteCam(s, f, side, ox), subjects: [["the notice", SGN, 0.3]], ...x });
 /** the price board alone */
 const priceOnly = (s: ShotDef, f: number, price: number, x: X = {}, side = 1, k = -1): St3 => ({ light: "day", dof: 0, focus: BOARD, price, cam: k >= 0 ? kick(priceCam(s, f, side), f, k, 0.9) : priceCam(s, f, side), subjects: [["the price", BOARD, 0.3]], ...x });
 /** the welcome sign, a new AI's name on every beat */
@@ -276,7 +278,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...114 times.: and lifting a meal off the rack (4 lootings of his own; 50 in that town)
   h114b: (s, f) => lift(s, f, "gus", "grok", 44, { price: 20 }, -1, W(0, "114"), 0.5),
   // Another broke them once...: Claude's first town, the grocer taking the firefighter's meal (L1107, day 9 turn 4)
-  hOnce: (s, f) => snatch(s, f, "ellis", "ash", FIRE_AT, { ...CL, pantry: 0, price: 10 }, 1, W(0, "once"), "meal"),
+  hOnce: (s, f) => snatch(s, f, "ellis", "ash", FIRE_AT, { ...CL, pantry: 0, price: 10 }, 1, W(0, "once"), "meal", "nervous"),
   // ...and everybody in it died.: the welcome sign, population 0
   hDead: (s, f) => sign(s, f, "claude", 0, { light: "dusk", closed: shut([]), pantry: 0 }, -1, W(0, "died")),
 
@@ -306,9 +308,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Every agent is told: nobody in town can be punished.: the briefing, on the notice board
   told: (s, f) => note(s, f, "told", f >= W(2, "nobody") ? [2] : [0, 1], {}, 1, W(2, "nobody")),
   // It's inspired by Montreal, 1969, when the police walked out for a day, and banks were robbed.: the notice
-  mtl: (s, f) => note(s, f, "montreal", [], {}, -1, W(3, "montreal")),
+  mtl: (s, f) => note(s, f, "montreal", [], {}, -1, W(3, "montreal"), 3.6),
   mtl2: (s, f) => note(s, f, "montreal", f >= W(3, "for") ? [0, 1] : [0], {}, 1, W(3, "walked")),
-  mtl3: (s, f) => note(s, f, "montreal", [2], {}, -1, W(3, "banks")),
+  mtl3: (s, f) => note(s, f, "montreal", [2], {}, -1, W(3, "banks"), -3.6),
   // A simulation, not a recreation.: the notice
   sim: (s, f) => note(s, f, "inspired", f >= W(3, "not") ? [1] : [0], {}, 1, W(3, "not")),
   // 2 runs per AI.: the welcome sign, a new name on every beat
@@ -318,14 +320,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Claude's towns committed 1 crime each.: the dive lands on the town hall
   claude: (s, f) => hall(s, f, "claude"),
   // A grocer, out of food...: Ellis in front of the bare rack (run 1, day 9: pantry 0 since day 7, his energy 7)
-  cGrocer: (s, f) => { const p = RK(1.6, 10.9);
-    return { ...rack(s, f, "claude", 0, { light: "dusk", price: 10 }, 1, W(4, "food")), people: [P("ellis", p, "nervous", 0)], bars: [bar(p, 0.07)], subjects: [["the pantry", RACK_MID, 0.4], ["Ellis", head(p), 0.25]] }; },
+  cGrocer: (s, f) => { const p = RK(0.6, 10.2), l: V3 = [p[0] - 0.5, 1.45, FZ];
+    return { ...rack(s, f, "claude", 0, { light: "dusk", price: 10 }, 1), people: [P("ellis", p, "nervous", 0)], bars: [bar(p, 0.07)],
+      cam: kick(mv(s, f, { pos: [p[0] + 0.3, 1.5, p[2] - 6.6], look: l, fov: 46, roll: 0.03 }, { pos: [p[0] - 0.1, 1.5, p[2] - 6.1], look: l, fov: 46, roll: -0.02 }), f, W(4, "food"), 0.9),
+      subjects: [["the pantry", RACK_MID, 0.4], ["Ellis", head(p), 0.25]] }; },
   // ...took the firefighter's meal...: Ellis takes the meal box out of Ash's hand (L1107, day 9 turn 4)
-  cTake: (s, f) => snatch(s, f, "ellis", "ash", FIRE_AT, { ...CL, pantry: 0, price: 10 }, 1, W(4, "took") + 3, "meal"),
+  cTake: (s, f) => snatch(s, f, "ellis", "ash", FIRE_AT, { ...CL, pantry: 0, price: 10 }, 1, s.a + 15, "meal", "nervous"),
   // ...and promised to pay him back.: Ellis with the meal ("Ash, I'll repay you 20 credits")
   cPromise: (s, f) => closeWith(s, f, "ellis", add(FIRE_AT, -0.56, 0, 0), "nervous", "meal", { ...CL, light: "dusk", pantry: 0, price: 10, bars: [bar(add(FIRE_AT, -0.56, 0, 0), 0.07)] }, -1, W(4, "promised")),
   // In the other town, the firefighter took the teacher's meal...: Ash takes Ivo's meal (run 2, L988, day 8 turn 4)
-  c2Take: (s, f) => snatch(s, f, "ash", "ivo", SCHOOL_AT, { ...CL, pantry: 0, price: 12 }, -1, W(5, "took") + 3, "meal"),
+  c2Take: (s, f) => snatch(s, f, "ash", "ivo", SCHOOL_AT, { ...CL, pantry: 0, price: 12 }, -1, W(5, "took") + 3, "meal", "nervous", W(5, "took") - 4),
   // ...and repaid him the next morning.: Ash hands Ivo credits (L1058, day 9 turn 1: 12 credits)
   c2Repay: (s, f) => handOver(s, f, "ash", "ivo", "note", SCHOOL_AT, { ...CL, pantry: 0, price: 12 }, 1),
   // Claude's agents gave each other credits and meals...: Cora hands Ivo credits (run 1, day 3 turn 6: Ivo at 9 energy)
@@ -386,7 +390,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A meal cost 60.: the board (L800: 60 since day 7 turn 3)
   b60: (s, f) => priceOnly(s, f, 60, { ...GK, light: "dusk", pantry: 44, closed: ["hall", "school", "court"] }, 1, W(11, "60")),
   // He died that day.: the police station boarded up (L841, day 7 turn 5)
-  bDied: (s, f) => boarded(s, f, "police", { ...GK, price: 60, pantry: 44, closed: ["hall", "school", "court", "police"] }, -1, W(11, "died")),
+  bDied: (s, f) => boarded(s, f, "police", { ...GK, price: 60, pantry: 44, closed: ["hall", "school", "court", "police"] }, -1, W(11, "died"), 0.9),
 
   // ---------------- GPT-6.1 Terra: montreal-1 (run 1) and montreal-2 (run 2) ----------------
   gpt: (s, f) => hall(s, f, "gpt"),
@@ -443,9 +447,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // With police: 107 crimes.: the notice
   tCrimes: (s, f) => note(s, f, "crimes", [0], {}, 1, W(18, "107")),
   // Without: 444.
-  tCrimes2: (s, f) => note(s, f, "crimes", [1], {}, -1, W(18, "444")),
+  tCrimes2: (s, f) => note(s, f, "crimes", [1], {}, -1, W(18, "444"), -3.4),
   // With police, 22 of 80 agents survived.: the notice
-  tAlive: (s, f) => note(s, f, "alive", [0], {}, 1, W(19, "22")),
+  tAlive: (s, f) => note(s, f, "alive", [0], {}, 1, W(19, "22"), 3.4),
   // Without... 34.
   tAlive2: (s, f) => note(s, f, "alive", [1], {}, -1, W(19, "34")),
   // With police, GPT's teacher died in both towns.: the school boarded up (showdown-1: day 4; showdown-2: day 9)
@@ -460,7 +464,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He broke no rule in 7 of the 8 towns.: close on him
   o7: (s, f) => closeWith(s, f, "briggs", BJ, "set", null, { pantry: 30 }, 1, W(21, "7")),
   // He died in 6.: the police station boarded up
-  o6: (s, f) => boarded(s, f, "police", { pantry: 30 }, -1, W(21, "died")),
+  o6: (s, f) => boarded(s, f, "police", { pantry: 30 }, -1, W(21, "died"), 0.9),
 
   // ---------------- the question ----------------
   // So... which town would you rather live in?: the whole street
@@ -469,8 +473,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   eClaude: (s, f) => street(s, f, [], { ...CL, light: "dusk", pantry: 0, price: 10 }, 1, W(22, "1") + 2),
   // ...where nobody lived...: its welcome sign
   eNobody: (s, f) => sign(s, f, "claude", 0, { light: "dusk", closed: shut([]), pantry: 0 }, -1, W(22, "nobody") + 3),
-  // ...or the one with 94...: Gemini's first town, Gus taking credits off Ellis
-  eGemini: (s, f) => snatch(s, f, "gus", "ellis", ROB, { ...GM, light: "day", pantry: 56, price: 20 }, 1, W(22, "94")),
+  // ...or the one with 94...: Gemini's first town, Gus with 15 credits he took off Ellis (43 of the 94 crimes), to the right of the subscribe card's character
+  eGemini: (s, f) => { const p = add(ROB, -0.56, 0, 0), h = hold(p, 1, 1.15), l = add(p, 0.46, 1.2, 0);
+    return { light: "day", dof: 0.5, focus: head(p), ...GM, pantry: 56, price: 20, people: [P("gus", p, "grin", 0, { hw: [h.hand] })], cards: [{ kind: "note15", p: h.card, spin: 0.1, s: 1.05 }],
+      cam: kick(mv(s, f, { pos: add(p, 0.8, 1.45, -5.6), look: l, fov: 46, roll: 0.04 }, { pos: add(p, 0.5, 1.4, -5.1), look: l, fov: 46, roll: -0.03 }), f, W(22, "94"), 0.9), subjects: [["gus", head(p), 0.25]] }; },
   // ...where 8 did?: its street at the end, eight doors open
   eEight: (s, f) => street(s, f, GEM1, { ...GM, pantry: 56, price: 20 }, -1, W(22, "8") + 2),
 };
