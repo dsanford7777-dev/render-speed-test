@@ -73,11 +73,18 @@ export const posterTex = (stage: "sketch" | "done") => ctex("usPoster_" + stage,
   // white shirt front and the bow tie
   g.beginPath(); g.moveTo(400, 630); g.lineTo(450, 760); g.lineTo(500, 630); g.closePath(); g.fillStyle = white; g.fill(); line(6); g.stroke();
   g.fillStyle = sk ? "rgba(28,24,32,0.2)" : ink; g.beginPath(); g.moveTo(420, 640); g.lineTo(450, 655); g.lineTo(480, 640); g.lineTo(480, 672); g.lineTo(450, 658); g.lineTo(420, 672); g.closePath(); g.fill();
-  // the pointing arm, foreshortened toward the viewer: a sleeve, a cuff, a fist with the finger straight out
-  g.beginPath(); g.moveTo(560, 720); g.quadraticCurveTo(600, 640, 560, 560); g.lineTo(470, 590); g.quadraticCurveTo(480, 670, 500, 740); g.closePath(); g.fillStyle = sk ? "rgba(42,74,138,0.15)" : blue; g.fill(); line(7); g.stroke();
-  g.beginPath(); g.ellipse(520, 568, 56, 34, -0.3, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
-  g.beginPath(); g.ellipse(515, 525, 50, 46, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(6); g.stroke();
-  g.beginPath(); g.ellipse(512, 512, 22, 22, 0, 0, 6.3); g.fillStyle = "#f6d6b6"; g.fill(); line(5); g.stroke();
+  // the pointing arm: across the chest under the goatee, the finger held straight out at the viewer's side
+  // (drawn on the poster's right, away from the painter who stands at its left)
+  g.save(); g.translate(W, 0); g.scale(-1, 1);
+  { const sl = sk ? "rgba(42,74,138,0.15)" : blue, sn = sk ? "rgba(240,200,164,0.35)" : skin;
+    g.beginPath(); g.moveTo(670, 770); g.quadraticCurveTo(690, 690, 640, 650); g.lineTo(330, 598); g.quadraticCurveTo(300, 640, 322, 690); g.quadraticCurveTo(520, 700, 600, 780); g.closePath(); g.fillStyle = sl; g.fill(); line(7); g.stroke();
+    g.beginPath(); g.ellipse(318, 644, 30, 50, 0.12, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
+    g.lineCap = "round"; g.strokeStyle = ink; g.lineWidth = 42; g.beginPath(); g.moveTo(250, 628); g.lineTo(140, 606); g.stroke();
+    g.strokeStyle = sn; g.lineWidth = 28; g.beginPath(); g.moveTo(250, 628); g.lineTo(140, 606); g.stroke();
+    g.beginPath(); g.ellipse(262, 644, 52, 46, 0, 0, 6.3); g.fillStyle = sn; g.fill(); line(6); g.stroke();
+    line(4); for (const dy of [0, 18]) { g.beginPath(); g.moveTo(240, 650 + dy); g.lineTo(285, 652 + dy); g.stroke(); }
+    g.beginPath(); g.ellipse(244, 616, 22, 12, -0.25, 0, 6.3); g.fillStyle = sn; g.fill(); line(4); g.stroke(); }
+  g.restore();
   // the head: face, white hair at the sides, eyebrows, eyes looking straight out, the goatee
   if (!sk) {
     g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
@@ -104,10 +111,16 @@ export const posterTex = (stage: "sketch" | "done") => ctex("usPoster_" + stage,
  *  seen beside it, so the glass is kept simple: it reads as a mirror, not a picture) */
 export const mirrorTex = () => ctex("usMirror", 256, 384, (g) => {
   g.clearRect(0, 0, 256, 384);
-  g.fillStyle = "#5a3a22"; g.beginPath(); g.ellipse(128, 130, 120, 124, 0, 0, 6.3); g.fill(); g.fillRect(112, 240, 32, 140);
-  const gr = g.createLinearGradient(30, 20, 220, 240); gr.addColorStop(0, "#f4f8fa"); gr.addColorStop(0.5, "#b8c6cc"); gr.addColorStop(1, "#e4ecef");
-  g.fillStyle = gr; g.beginPath(); g.ellipse(128, 130, 102, 106, 0, 0, 6.3); g.fill();
-  g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 10; g.beginPath(); g.moveTo(70, 90); g.lineTo(120, 50); g.stroke(); g.beginPath(); g.moveTo(80, 130); g.lineTo(150, 72); g.stroke();
+  // a hand mirror: a carved frame and handle, the glass showing his own face (dark hair, a smile)
+  g.fillStyle = "#6a4422"; g.beginPath(); g.ellipse(128, 136, 112, 128, 0, 0, 6.3); g.fill(); g.fillRect(108, 250, 40, 130); g.beginPath(); g.ellipse(128, 262, 34, 16, 0, 0, 6.3); g.fill();
+  g.strokeStyle = "#c8a050"; g.lineWidth = 8; g.beginPath(); g.ellipse(128, 136, 104, 120, 0, 0, 6.3); g.stroke();
+  const gr = g.createLinearGradient(30, 20, 220, 250); gr.addColorStop(0, "#e4f0f6"); gr.addColorStop(1, "#a8c0cc");
+  g.fillStyle = gr; g.beginPath(); g.ellipse(128, 136, 94, 110, 0, 0, 6.3); g.fill();
+  g.fillStyle = "#f0d2b0"; g.strokeStyle = "#1c1820"; g.lineWidth = 6; g.beginPath(); g.ellipse(128, 150, 54, 60, 0, 0, 6.3); g.fill(); g.stroke();
+  g.fillStyle = "#2a1e18"; g.beginPath(); g.ellipse(128, 106, 56, 26, 0, Math.PI, 2 * Math.PI); g.fill();
+  g.fillStyle = "#1c1820"; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(128 + s * 20, 146, 6, 8, 0, 0, 6.3); g.fill(); }
+  g.beginPath(); g.lineWidth = 5; g.arc(128, 166, 20, 0.2, Math.PI - 0.2); g.stroke();
+  g.strokeStyle = "rgba(255,255,255,0.75)"; g.lineWidth = 9; g.beginPath(); g.moveTo(52, 110); g.lineTo(92, 60); g.stroke();
 });
 
 /** the resolution paper a congressman holds up: a heading, lines, a seal */
@@ -138,7 +151,7 @@ export const boardTex = (kind: PageKind) => ctex("usBoard_" + kind, 1300, 880, (
     // the story's column: its heading, ringed in red
     fitText(g, "UNCLE SAM", 650, 300, 64, 340, INK, "'Times New Roman', Georgia, serif", "900");
     lines(480, 820, 350, 820, 26, 8);
-    g.strokeStyle = RED; g.lineWidth = 12; g.beginPath(); g.ellipse(650, 560, 220, 320, 0, 0, 6.3); g.stroke();
+    g.strokeStyle = RED; g.lineWidth = 12; g.beginPath(); g.ellipse(650, 300, 235, 66, 0, 0, 6.3); g.stroke();
     return;
   }
   if (kind === "diary") {
@@ -172,7 +185,7 @@ export const boardTex = (kind: PageKind) => ctex("usBoard_" + kind, 1300, 880, (
   const mark = (x: number, yr: string, what: string, col: string) => { g.fillStyle = col; g.beginPath(); g.arc(x, 455, 34, 0, 6.3); g.fill(); g.strokeStyle = INK; g.lineWidth = 6; g.stroke();
     fitText(g, yr, x, 330, 88, 330, col, "'Times New Roman', Georgia, serif", "900"); fitText(g, what, x, 580, 46, 340, INK, undefined, "700"); };
   mark(230, "1810", "THE DIARY", RED); mark(650, "1812", "THE WAR", INK); mark(1070, "1830", "THE STORY", INK);
-  fitText(g, "\"UNCLE SAM\"", 230, 680, 44, 340, RED, undefined, "700"); fitText(g, "WILSON'S BARRELS", 650, 680, 40, 340, INK, undefined, "400"); fitText(g, "IN PRINT", 1070, 680, 44, 340, INK, undefined, "400");
+  fitText(g, "\"UNCLE SAM\"", 230, 690, 62, 380, RED, undefined, "900"); fitText(g, "THE BARRELS", 650, 690, 62, 380, INK, undefined, "900"); fitText(g, "IN PRINT", 1070, 690, 62, 380, INK, undefined, "900");
 });
 
 /** "U.S." stencilled in white on the wagon's side (transparent round it) */
@@ -187,4 +200,11 @@ export const brushTex = () => ctex("usBrush", 64, 512, (g) => {
   g.fillStyle = "#3a2418"; g.fillRect(24, 150, 16, 360); g.fillStyle = "#c8a050"; g.fillRect(22, 100, 20, 60);
   g.fillStyle = "#6a4a2e"; g.beginPath(); g.moveTo(22, 102); g.lineTo(32, 10); g.lineTo(42, 102); g.closePath(); g.fill();
   g.fillStyle = "#c8302a"; g.beginPath(); g.moveTo(27, 50); g.lineTo(32, 10); g.lineTo(37, 50); g.closePath(); g.fill();
+});
+
+/** a 1961 flag: 13 stripes, a blue canton with rows of white stars (dots at this size) */
+export const flagTex = () => ctex("usFlag", 380, 200, (g) => {
+  for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f6f2ea" : "#b8303a"; g.fillRect(0, (k * 200) / 13, 380, 200 / 13 + 1); }
+  g.fillStyle = "#26386a"; g.fillRect(0, 0, 160, 108);
+  g.fillStyle = "#f6f2ea"; for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) { g.beginPath(); g.arc(14 + c * 26 + (r % 2 ? 13 : 0), 9 + r * 11.2, 3.2, 0, 6.3); g.fill(); }
 });
