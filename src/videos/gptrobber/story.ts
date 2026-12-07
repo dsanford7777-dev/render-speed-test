@@ -145,12 +145,12 @@ const RED = "#d2262a", DARK = "#1c1a24";
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "GPT-6.1 TERRA", f0: 0, f1: TL.TOTAL, y: 18.2, bg: AI_COL.gpt },
   { key: "b12", kind: "stamp", text: "HE HAD 12. MEAL: 20", f0: W(3, "8"), f1: B("bDie"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "note", kind: "stamp", text: "NO POLICE OR COURT REMAINS ACTIVE", f0: W(7, "no"), f1: B("wCourt"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 72 },
+  { key: "note", kind: "stamp", text: "NO POLICE OR COURT\nREMAINS ACTIVE", f0: W(7, "no"), f1: B("wCourt"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 72 },
   { key: "r2", kind: "stamp", text: "STOLEN: 30", f0: Wn(8, "again", 1), f1: B("rob2"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "r3", kind: "stamp", text: "STOLEN: 45", f0: Wn(8, "again", 2), f1: B("rob3"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "r4", kind: "stamp", text: "STOLEN: 60", f0: Wn(8, "again", 3), f1: B("rob4"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "r5", kind: "stamp", text: "STOLEN: 75", f0: Wn(8, "again", 4), f1: B("rob5"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 84 },
-  { key: "fin", kind: "stamp", text: "GROCER 1,345. GAS 356.", f0: W(9, "behind"), f1: B("behind"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 80 },
+  { key: "fin", kind: "stamp", text: "GROCER 1,345. GAS 356.", f0: W(9, "almost"), f1: B("behind"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 80 },
 ];
 /** the stamp carries Gus's note in the captions' place (the same words never appear twice on screen) */
 const MUTE: [number, number][] = [[W(7, "no") - 1, A(8)]];

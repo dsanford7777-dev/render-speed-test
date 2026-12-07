@@ -17,13 +17,13 @@ export const Overlays: React.FC<{ items: Item[]; at?: number }> = ({ items, at }
   return (
     <AbsoluteFill>
       {all.filter((i) => f >= i.f0 && f < i.f1).map((i) => {
-        const d = f - i.f0, u = Math.min(1, d / 4), n = i.text.length;
+        const d = f - i.f0, u = Math.min(1, d / 4), n = Math.max(...i.text.split("\n").map((ln) => ln.length)); // a "\n" breaks a long label into lines
         // fit every label inside the 1080 px width (stamps carry a border and padding, calls a thick outline)
         const fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 820 / (n * 0.7)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
         const sc = i.kind === "stamp" ? 2.3 - 1.3 * u + (d >= 4 && d < 8 ? 0.06 * Math.sin((d - 4) * 1.6) : 0) : 0.3 + 0.7 * u + 0.14 * Math.sin(Math.min(1, d / 9) * Math.PI);
         const base: React.CSSProperties = {
           position: "absolute", left: `${i.x ?? 50}%`, top: `${i.y}%`, transform: `translate(-50%, -50%) rotate(${i.rot ?? 0}deg) scale(${sc})`,
-          fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: "nowrap", opacity: i.kind === "stamp" ? Math.min(1, 0.4 + 0.6 * u) : 1,
+          fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: i.text.includes("\n") ? "pre" : "nowrap", opacity: i.kind === "stamp" ? Math.min(1, 0.4 + 0.6 * u) : 1,
         };
         // the four AIs' names in their colours, popping in one after the other
         if (i.kind === "chips") return (
@@ -37,7 +37,7 @@ export const Overlays: React.FC<{ items: Item[]; at?: number }> = ({ items, at }
           <div key={i.key} style={{ position: "absolute", left: "4.5%", top: `${i.y}%`, transform: `translateY(-50%) scale(${0.6 + 0.4 * u})`, transformOrigin: "0 50%", background: i.bg, color: "#ffffff", border: `7px solid ${INK}`, borderRadius: 18, padding: "8px 16px 10px", fontFamily, fontWeight: 900, fontSize: 36, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", boxShadow: `0 6px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
         );
         if (i.kind === "stamp") return (
-          <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg, background: i.bg, padding: "18px 46px 22px", border: `14px solid ${INK}`, borderRadius: 26, letterSpacing: 4, boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
+          <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: i.text.includes("\n") ? 1.12 : 1, color: i.fg, background: i.bg, padding: "18px 46px 22px", border: `14px solid ${INK}`, borderRadius: 26, letterSpacing: 4, boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
         );
         if (i.kind === "pill") return (
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `10px solid ${INK}`, borderRadius: 60, padding: "14px 44px 16px", boxShadow: `0 10px 0 rgba(18,12,22,0.55)` }}>
