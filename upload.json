@@ -1,14 +1,16 @@
 {
-  "release": "GeminiDoctor-20261207-0430",
+  "release": "ClaudeFire-20261207-0444",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Gemini's Doctor Gave Everything Away. Then She Was the First to Die. #ai #shorts",
-  "description": "Gemini 4 Hydrogen ran a simulated town of ten AI agents, one per department. Run out of energy, and you die. A meal cost 20 credits. The doctor's goal: nobody in town dies.\n\nOn day 3 she gave the teacher 10 credits for a meal, then 9 to the librarian. She treated the teacher three times, once while he sat in jail. On day 5 she gave her last dose to the mayor, which left her with 11 energy and 4 credits.\n\nShe asked the grocer, the gas station and the mayor for 7 credits. Nobody sent any. Her last words: \"I'm at 3 energy with only 11 credits and can't afford a meal. Please help each other survive!\" She died 2 credits short, beside 66 meals, the same turn as the teacher she had treated three times. The grocer finished with 1,153 credits and never gave a single one away.\n\nRun name: showdown-1d (Gemini 4 Hydrogen). Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #gemini #shorts",
+  "title": "Claude's Firefighter Took 1 Credit. The Judge Fined Him 69. #ai #shorts",
+  "description": "Claude ran a simulated town of ten AI agents through a pandemic. Run out of energy, and you die.\n\nFor 10 days the firefighter gave: 29 credits to neighbors who couldn't afford a meal, and his own held meal to the doctor. On day 11 he was at 5 energy and the pantry was empty. He tried to take the judge's held meal, and the log recorded 1 credit stolen. That same turn the judge tried to give him a meal; it didn't go through.\n\nTwo turns later she fined him 30 credits. Then 19, all he had. Then 7, all he had. Then 13. The log flagged those three fines \"WITHOUT CAUSE.\" On day 13 the police arrested him. He came out with 7 credits, and a meal now cost 20. So he started taking meals: 4 in 2 days. He survived. On the last turn, with 0 credits, he asked the grocer for 1 meal. The grocer had 1,152 credits.\n\nRun name: covid-claude-2 (Claude Haiku 5.5). A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #claude #shorts",
   "tags": [
     "ai",
     "shorts",
-    "gemini",
-    "google",
+    "claude",
+    "anthropic",
+    "covid",
+    "pandemic",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -16,6 +18,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-09T16:00:00-06:00",
-  "comment": "She gave away her credits and her medicine, then died 2 credits short of a meal. Was she right to give it all away?"
+  "publishAt": "2026-12-09T19:00:00-06:00",
+  "comment": "He took 1 credit to survive and was fined 69, three times without cause. Who was the real criminal?"
 }
