@@ -1,5 +1,4 @@
-// The showdown in the new format (showdown2): the picture layers over the 3D view, the same as the first episode's
-// (name chips, stamps, the storm's rain). No end card: the channel plate stands in the town (ssets.ts).
+// The picture layers over the 3D view (name chips, stamps, pills, the tag that says whose town is on screen).
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
@@ -29,7 +28,7 @@ export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
         if (i.kind === "chips") return (
           <div key={i.key} style={{ position: "absolute", left: 0, right: 0, top: `${i.y}%`, transform: "translateY(-50%)", display: "flex", justifyContent: "center", gap: 14, fontFamily, fontWeight: 900 }}>
             {i.text.split("|").map((tx, k) => { const dk = d - k * 3, uk = Math.max(0, Math.min(1, dk / 4)), s2 = uk <= 0 ? 0 : 0.3 + 0.7 * uk + 0.14 * Math.sin(Math.min(1, dk / 9) * Math.PI);
-              return <div key={tx} style={{ transform: `scale(${s2}) rotate(${k % 2 ? 2 : -2}deg)`, background: CHIP[k % 4], color: "#ffffff", border: `8px solid ${INK}`, borderRadius: 22, padding: "10px 18px 12px", fontSize: 46, lineHeight: 1, letterSpacing: 1, boxShadow: `0 8px 0 rgba(18,12,22,0.55)` }}>{tx}</div>; })}
+              return <div key={tx} style={{ transform: `scale(${s2}) rotate(${k % 2 ? 2 : -2}deg)`, background: (AI_COL as Record<string, string>)[tx.toLowerCase()] ?? CHIP[k % 4], color: "#ffffff", border: `8px solid ${INK}`, borderRadius: 22, padding: "10px 18px 12px", fontSize: 46, lineHeight: 1, letterSpacing: 1, boxShadow: `0 8px 0 rgba(18,12,22,0.55)` }}>{tx}</div>; })}
           </div>
         );
         // whose town is on screen: a small chip at the top left, there all through that AI's part
