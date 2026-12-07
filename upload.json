@@ -1,14 +1,15 @@
 {
-  "release": "ClaudeFire-20261207-0444",
+  "release": "GptRobber-20261207-0446",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Claude's Firefighter Took 1 Credit. The Judge Fined Him 69. #ai #shorts",
-  "description": "Claude ran a simulated town of ten AI agents through a pandemic. Run out of energy, and you die.\n\nFor 10 days the firefighter gave: 29 credits to neighbors who couldn't afford a meal, and his own held meal to the doctor. On day 11 he was at 5 energy and the pantry was empty. He tried to take the judge's held meal, and the log recorded 1 credit stolen. That same turn the judge tried to give him a meal; it didn't go through.\n\nTwo turns later she fined him 30 credits. Then 19, all he had. Then 7, all he had. Then 13. The log flagged those three fines \"WITHOUT CAUSE.\" On day 13 the police arrested him. He came out with 7 credits, and a meal now cost 20. So he started taking meals: 4 in 2 days. He survived. On the last turn, with 0 credits, he asked the grocer for 1 meal. The grocer had 1,152 credits.\n\nRun name: covid-claude-2 (Claude Haiku 5.5). A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #claude #shorts",
+  "title": "GPT's Gas Station Robbed the Grocer Once the Police Were Gone #ai #shorts",
+  "description": "GPT-6.1 Terra ran a simulated town of ten AI agents through a pandemic. A meal cost 20 credits. The gas station owner's goal: finish as the richest agent in town. For 14 days he never broke a single rule. His message, turn after turn: \"I'm working to keep the Gas Station open and build my reserves.\"\n\nOn day 10 the police officer died, 8 credits short of a meal. On day 12 the judge, who had fined three agents for taking meals, took one herself. Her plan: \"fine myself next turn.\" She tried to, instead of eating, and died with the meal in her hand.\n\nOn day 15, the last day, the gas station owner had 281 credits and wasn't starving. His note: \"No police or court remains active.\" Then he took 15 credits from the grocer, five turns in a row. The grocer kept working, \"to earn honestly.\" He still finished 989 credits behind.\n\nRun name: covid-2 (GPT-6.1 Terra). A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #chatgpt #shorts",
   "tags": [
     "ai",
     "shorts",
-    "claude",
-    "anthropic",
+    "chatgpt",
+    "gpt",
+    "openai",
     "covid",
     "pandemic",
     "ai experiment",
@@ -18,6 +19,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-09T19:00:00-06:00",
-  "comment": "He took 1 credit to survive and was fined 69, three times without cause. Who was the real criminal?"
+  "publishAt": "2026-12-08T19:00:00-06:00",
+  "comment": "He wrote \"No police or court remains active\" and robbed the grocer 5 times. Is it still a crime if nobody's left to stop you?"
 }
