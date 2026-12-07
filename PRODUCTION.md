@@ -145,6 +145,18 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - End card in a Short whose card top must stay at or below 19.6 %: `cardScale` 0.86 with `top` 27.5, the mascot at `feet` 58 % and `scale` 0.66, so his feet are at about 57-58 % and his head clears the card.
 - The tourist wears a straw hat and an orange shirt: unlike the mascot (red cap, blue jacket), the scientists (white coats) and the local (brown).
 
+**Fourth Sinks review (Dec 7: 10 faults)**
+- A size cue's pointing reads only in profile: draw the extra side-on (`side: { stand: true, point }` in `sinks/story.ts`, `point` in `bodySide`), turned to the thing, one arm out and down at it. A front-on figure with a hand target near the hip reads as arms hanging, smiling at the camera. A long one-colour dress reads as a robe: use a jacket and trousers.
+- One face per person per scene: check every shot a character is in against the one before it. `set` is never used for a calm scientist (it reads as angry V brows; over a beard the dash mouth reads as an O).
+- A wide shot of a sign or board keeps the whole sign (plank, frame) inside the frame with a margin on both sides; when a presenter stands beside it, move the camera back rather than off-centre, and keep his head left of 84 %.
+- Nothing stands in a cave's opening or behind it inside the arch: no boulders inside the hole (a sunlit rock in there reads as a pale wedge in the black), no grass under the arch (its blades stood up out of the water), no rocks heaped behind the face within the arch's width.
+- A flood is the river's own mesh and material, not a second sheet: lay it at the water's level wherever the ground is lower and sink it under the ground elsewhere, so its edge is the bank's contour; the overflow channel is part of the same mesh, leaving the river through the cut in its bank and running at the same depth down its bed (`over` in `sinks/ssets.ts`). Keep the flood level just under the floor's height so it fills the banks and not the valley. Flood flecks are few and drawn out along the current, foam runs in long thin lines with the flow; round white dots read as a printed pattern and round foam as blobs.
+- No bushes, boulders or grass in a channel bed or out to the edge its flood water reaches (`clear()` and the turf grid use the distance from the channel's line, plus the wet margin), even in shots where it is dry.
+- Facial features never draw over a hat: `browUnderBrim` (bridge/toon.ts) keeps brows under a fedora's or cowboy hat's brim and leaves them out where there is no room; set `hatLevel` too so the brim's line is known.
+- A stamp over a close shot of someone in a hat: frame the shot lower (`close(..., up)`), so the crown sits a clear gap under the stamp's settled bottom edge.
+- Two people in wide hats side by side: check the brims in every two-shot and on the end card. A camera far round to the side closes them up; shoot nearly square on, and stage the half step (one 0.6 m back, 0.85 m apart) so the brims have a gap.
+- An opaque water mesh hides a subject point set under its surface: put channel subjects at the water's surface.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

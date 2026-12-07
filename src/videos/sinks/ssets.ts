@@ -18,6 +18,8 @@ const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: numbe
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const sstep = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+/** distance from the overflow channel's line */
+const overD = (x: number, z: number) => { let d = 1e9; for (let k = 0; k < OVER.length - 1; k++) { const [ax, az] = OVER[k], [bx, bz] = OVER[k + 1], vx = bx - ax, vz = bz - az, u = clamp01(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = Math.min(d, Math.hypot(x - ax - u * vx, z - az - u * vz)); } return d; };
 const facets = (G: THREE.Object3D, l: Fol, key: string, col: string, cast = true) => { if (!l.length) return; const a = new THREE.Mesh(mergeFacets(l), lam(key, () => ({ color: col, vertexColors: true, flatShading: true }))); shadowAll(a); if (!cast) a.castShadow = false; G.add(a); };
 /** ground detail sampled three ways in world space (triplanar), blended by the surface normal: steep walls, the rib's face and
  *  the floor all get the same scale of speckle, never a texture smeared down a slope into long straight streaks */
@@ -70,8 +72,14 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   wc = mix(wc, vec3(0.8, 0.05, 0.12), dye * 0.85);
   wc = mix(wc, uSky, (0.22 + 0.55 * fr) * (1.0 - 0.6 * dye) * (1.0 - 0.6 * uMud));
   vec2 fq = vec2(vWP.x * 5.0, (vWP.z - uTime * uFlow) * 1.6); vec2 cg = floor(fq); vec2 lc = fract(fq) - 0.5;
-  float fl = step(0.93 - 0.16 * uMud, hs(cg)) * (1.0 - smoothstep(0.12, 0.32, length(lc * vec2(1.0, 2.6)))) * (1.0 - smoothstep(25.0, 70.0, length(cameraPosition - vWP)));
-  wc = mix(wc, vec3(0.95, 0.97, 1.0), fl * 0.7 * (1.0 - 0.5 * dye));
+  // (in flood the flecks are fewer and drawn out along the flow: an even field of round white dots read as a printed pattern)
+  float fl = step(0.93 + 0.035 * uMud, hs(cg)) * (1.0 - smoothstep(0.12, 0.32, length(lc * vec2(1.0, mix(2.6, 0.8, uMud))))) * (1.0 - smoothstep(25.0, 70.0, length(cameraPosition - vWP)));
+  wc = mix(wc, vec3(0.95, 0.97, 1.0), fl * 0.7 * (1.0 - 0.5 * dye) * (1.0 - 0.35 * uMud));
+  // a flood's surface is never one flat plane: broad light and dark swirls and streaks of foam, all carried down with the flow
+  { float zs = vWP.z - uTime * uFlow, sw = sin(zs * 0.45 + 1.6 * sin(vWP.x * 0.55 + zs * 0.12)) * sin(vWP.x * 0.8 + 0.9 * sin(zs * 0.3));
+    // (foam in long thin lines along the current, broken up slowly along it: round foam patches read as blobs)
+    float fo = smoothstep(0.82, 1.0, sin(vWP.x * 3.1 + 1.8 * sin(zs * 0.21 + vWP.x * 0.3))) * smoothstep(0.1, 0.8, sin(zs * 0.33 + 1.3 * sin(vWP.x * 0.4)));
+    wc *= 1.0 + uMud * 0.16 * sw; wc = mix(wc, vec3(0.84, 0.86, 0.8), uMud * 0.35 * fo); }
   // the Rise welling up from below: a smooth lighter dome over the spring, rings running out from it
   float br = length(vWP.xz - uBoil.xy), bm = uBoil.z;
   float ring = smoothstep(0.55, 1.0, sin(br * 2.6 - uTime * 2.4)) * (1.0 - smoothstep(1.0, 9.5, br)) * smoothstep(0.6, 1.6, br);
@@ -199,8 +207,10 @@ export function buildCanyon(): CanyonSet {
     // boulders heaped in the mouth and either side of it, the river breaking on them
     const rocks: Fol = [];
     for (let i = 0; i < 26; i++) { const a = rr(i + 40), x = CAVE.x + (a - 0.5) * (CAVE.w + 10), z = CAVE.z - 1.5 + rr(i + 41) * 4.5 - (Math.abs(x) < CAVE.w / 2 ? 0 : 2), s = 0.5 + rr(i + 42) * (Math.abs(x) < CAVE.w / 2 ? 0.7 : 1.6);
-      if (Math.abs(x - CAVE.x) < 1.6 && z < CAVE.z + 1) continue; rocks.push({ g: rockGeo(s, i + 300, 1, 0.65), m: M4(x, canyonY(x, z) - s * 0.25, z, i), tint: 0.85 + 0.25 * rr(i + 43) }); }
-    for (let i = 0; i < 40; i++) { const x = -30 + rr(i + 60) * 42, s = 0.8 + rr(i + 61) * 1.8, z = CAVE.z + 5 + rr(i + 62) * 6; rocks.push({ g: rockGeo(s, i + 400, 1, 0.6), m: M4(x, canyonY(x, z) - s * 0.3, z, i), tint: 0.85 + 0.25 * rr(i + 63) }); }
+      if (Math.abs(x - CAVE.x) < 1.6 && z < CAVE.z + 1) continue;
+      // nothing inside the opening: a sunlit boulder in there read as a pale wedge sticking up out of the black
+      if (Math.abs(x - CAVE.x) < cw + 0.8 && z > z0 - 0.6 - s) continue; rocks.push({ g: rockGeo(s, i + 300, 1, 0.65), m: M4(x, canyonY(x, z) - s * 0.25, z, i), tint: 0.85 + 0.25 * rr(i + 43) }); }
+    for (let i = 0; i < 40; i++) { const x = -30 + rr(i + 60) * 42, s = 0.8 + rr(i + 61) * 1.8, z = CAVE.z + 5 + rr(i + 62) * 6; if (Math.abs(x - CAVE.x) < cw + 2.5 + s) continue; rocks.push({ g: rockGeo(s, i + 400, 1, 0.6), m: M4(x, canyonY(x, z) - s * 0.3, z, i), tint: 0.85 + 0.25 * rr(i + 63) }); }
     facets(G, rocks, "skMouthRock", "#c2b296"); }
   // ---- the river above the Sinks: a moving sheet bent along the river's line, into the cave ----
   const water = riverMat("#2c4a46", "#5f8a7a", "#bccfd8", "river", 1.6);
@@ -211,10 +221,28 @@ export function buildCanyon(): CanyonSet {
   // the water dropping into the dark: a short steep ribbon just inside the mouth
   const flowA = flowTex("skSpill", "#6a8a80", "rgba(236,242,240,0.85)"), flowB = flowTex("skOver", "#8a9e98", "rgba(236,242,240,0.85)"); // (the flood river's own silty green-grey: one body of water)
   const spill = ribbon([V(ox + CAVE.x, -0.22, CAVE.z - 0.2), V(ox + CAVE.x, -0.3, CAVE.z + 1.5), V(ox + CAVE.x, -1.6, CAVE.z + 4.6)], CAVE.w - 1.2, flowA, 24); G.add(spill);
-  // ---- the overflow channel: dry cobbles; in a spring flood, running water along it ----
-  // it starts out in the flooded river itself, so the water is seen leaving the river into the channel
-  const overPts = [V(ox + riverX(2) + 0.6, FLOOD_Y + 0.14, 2), V(ox + riverX(8) + 2.2, FLOOD_Y + 0.14, 8), ...OVER.map(([x, z]) => V(ox + x, canyonY(x, z) + 0.35, z))];
-  const over = ribbon(overPts, OVER_HW * 2 - 0.6, flowB, 300, (x, z) => canyonY(x - ox, z) + 0.2); over.visible = false; G.add(over);
+  // ---- the overflow channel: dry cobbles; in a spring flood, the river itself running out along it ----
+  // One river at flood (Sinks review 4): the flood is the river's own material (one colour family, the same moving surface),
+  // laid over the ground at the water's level wherever the ground is lower, and sunk under it everywhere else, so the edge is
+  // the bank's own contour (never a sheet edge lying over the grass). The river's level holds above the Sinks; the channel
+  // leaves the river where its cut opens through the +x bank and runs on down its own bed at the same depth.
+  const over = (() => { const pos: number[] = [], idx: number[] = [], wetA: boolean[] = [];
+    const ter = (x: number, z: number) => canyonY(x, z) + wobFlat(x, z);
+    const inRiver = (x: number, z: number) => z < RIB.z + 9 && Math.abs(x - riverX(z)) < RIVER_HW + 3;
+    const put = (x: number, z: number, L: number) => { const g = ter(x, z), wet = g < L - 0.03; pos.push(ox + x, wet ? L : g - 0.45, z); wetA.push(wet); };
+    const tri = (a: number, b: number, c: number) => { if (wetA[a] || wetA[b] || wetA[c]) idx.push(a, b, c); };
+    // the river from far upstream to the Sinks
+    { const X0 = -12, X1 = 15, Z0 = -170, Z1 = RIB.z + 9, nx = Math.round((X1 - X0) / 0.25), nz = Math.round((Z1 - Z0) / 0.3);
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = X0 + ((X1 - X0) * i) / nx, z = Z0 + ((Z1 - Z0) * j) / nz; put(x, z, inRiver(x, z) ? FLOOD_Y : -1e3); }
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; tri(a, c, b); tri(b, c, d); } }
+    // the channel: a strip along its line, the water the same depth over its bed all the way down
+    { const cv = new THREE.CatmullRomCurve3(OVER.map(([x, z]) => V(x, 0, z))), n = 1100, nk = 28, half = OVER_HW + 2.2, base = pos.length / 3;
+      for (let i = 0; i <= n; i++) { const p = cv.getPoint(i / n), tg = cv.getTangent(i / n), sx = -tg.z, sz = tg.x, sl = Math.hypot(sx, sz) || 1;
+        let bed = 1e9; for (let t = -1.6; t <= 1.6; t += 0.4) bed = Math.min(bed, canyonY(p.x + (sx / sl) * t, p.z + (sz / sl) * t));
+        for (let k = 0; k <= nk; k++) { const t = -half + (2 * half * k) / nk, x = p.x + (sx / sl) * t, z = p.z + (sz / sl) * t; put(x, z, Math.max(bed + 0.72, inRiver(x, z) ? FLOOD_Y : -1e3)); } }
+      for (let i = 0; i < n; i++) for (let k = 0; k < nk; k++) { const a = base + i * (nk + 1) + k, b = a + 1, c = a + nk + 1, d = c + 1; tri(a, b, c); tri(b, d, c); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, water.mat); m.receiveShadow = true; m.visible = false; G.add(m); return m; })(); void flowB;
   { const cob: Fol = []; for (let i = 0; i < 700; i++) { const k = Math.floor(rr(i + 900) * (OVER.length - 1)), u = rr(i + 901), [ax, az] = OVER[k], [bx, bz] = OVER[k + 1], s = 0.12 + 0.25 * rr(i + 902);
       const x = ax + (bx - ax) * u + (rr(i + 903) - 0.5) * OVER_HW * 1.6, z = az + (bz - az) * u + (rr(i + 904) - 0.5) * 2; cob.push({ g: rockGeo(s, i + 700, 0, 0.55), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.85 + 0.3 * rr(i + 905) }); }
     facets(G, cob, "skCobble", "#c4b8a0"); }
@@ -239,7 +267,9 @@ export function buildCanyon(): CanyonSet {
   // ---- boulders: along the river's banks, scattered on the floor, talus at the foot of the walls ----
   const clear = (x: number, z: number) => { if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.8) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 6) return true; if (Math.abs(x - DECK.x) < 8 && z > DECK.z0 - 12 && z < DECK.z1 + 2) return true;
     // the bank where the visitor and the local stand (and the end card's camera on them): open grass, nothing in front of them
-    if (Math.hypot(x - (riverX(6) - RIVER_HW - 2.6), z - 9) < 8 && x < riverX(z) - RIVER_HW) return true; return false; };
+    if (Math.hypot(x - (riverX(6) - RIVER_HW - 2.6), z - 9) < 8 && x < riverX(z) - RIVER_HW) return true;
+    // the overflow channel's bed and the edge its flood water reaches: no bushes or boulders standing in the running water
+    if (z > 8 && overD(x, z) < OVER_HW + 1.8) return true; return false; };
   { const rocks: Fol = [];
     for (let i = 0; i < 900; i++) { const z = -160 + rr(i + 1) * 650, side = rr(i + 2) > 0.5 ? 1 : -1, mid = z < RIB.z ? riverX(z) : 2, dx = rr(i + 3) < 0.45 ? RIVER_HW + 0.6 + rr(i + 4) * 3 : 8 + rr(i + 5) * 30, x = mid + side * dx, s = 0.25 + Math.pow(rr(i + 6), 2) * (dx > 16 ? 2.6 : 1.1);
       // (no boulders stuck on the steep walls: they cast long dark wedges down the slope)
@@ -264,9 +294,12 @@ export function buildCanyon(): CanyonSet {
   // ---- where grass grows: a lookup grid over the floor (flat ground, out of the water, the channel and the deck) ----
   const GX0 = -60, GZ0 = -160, STEP = 0.5, NX = 240, NZ = 1320, grid = new Float32Array(NX * NZ);
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = GX0 + i * STEP, z = GZ0 + j * STEP, y = canyonY(x, z), s = Math.hypot(canyonY(x + 0.5, z) - canyonY(x - 0.5, z), canyonY(x, z + 0.5) - canyonY(x, z - 0.5));
-    let ok = s < 0.32; if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 1.6) ok = false; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 1.5) ok = false;
+    let ok = s < 0.32; if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 1.6) ok = false;
+    // no grass under the rib's arch (its blades stood up out of the water inside the black mouth)
+    if (z > RIB.z - 3 && z < RIB.z + 12 && Math.abs(x - CAVE.x) < CAVE.w / 2 + 3) ok = false; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 1.5) ok = false;
     if (Math.abs(x - DECK.x) < DECK.w / 2 + 0.2 && z > DECK.z0 - 0.2 && z < DECK.z1 + 0.2) ok = false;
-    for (let k = 0; ok && k < OVER.length - 1; k++) { const [ax, az] = OVER[k], [bx, bz] = OVER[k + 1], vx = bx - ax, vz = bz - az, u = clamp01(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); if (Math.hypot(x - ax - u * vx, z - az - u * vz) < OVER_HW) ok = false; }
+    // (out to where the channel's flood water reaches, so no blade stands in it)
+    if (ok && z > 8 && overD(x, z) < OVER_HW + 1.3) ok = false;
     if (z > RISE[2]) { const oxx = RISE[0] + 0.03 * (z - RISE[2]) ** 1.2; if (Math.abs(x - oxx) < 4.5) ok = false; }
     grid[j * NX + i] = ok ? y + 0.02 : NaN; }
   const turf = (x: number, z: number) => { const i = Math.round((x - ox - GX0) / STEP), j = Math.round((z - GZ0) / STEP); if (i < 0 || j < 0 || i >= NX || j >= NZ) return null; const v = grid[j * NX + i]; return Number.isNaN(v) ? null : v + wob(x, z); };
