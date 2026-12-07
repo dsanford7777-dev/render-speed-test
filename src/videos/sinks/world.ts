@@ -135,13 +135,20 @@ export class SkWorld {
       // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
       { const dIn = dy && dy.a > 0 ? dy.a * Math.max(0, Math.min(1, (dy.front - (CAVE.z - 6)) / 4)) : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
       (C.outlet.material as THREE.MeshBasicMaterial).color.setRGB(...((dr && dr.a > 0.2 ? [1, 0.55 + 0.45 * (1 - dr.a), 0.6 + 0.4 * (1 - dr.a)] : [1, 1, 1]) as [number, number, number]));
-      // the trout: slow circles at different depths in the Rise, each its own pace
-      C.trout.forEach((m, i) => { const a = t * (0.12 + 0.05 * (i % 4)) * (i % 2 ? 1 : -1) + i * 2.1, r = 2.5 + (i * 1.37) % (RISE_R - 4), x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
-        m.position.set(x, RISE_Y - 0.3 - 0.25 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, -(a + (i % 2 ? Math.PI / 2 : -Math.PI / 2)) + 0.12 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
-      // a close look at the trout: three of them swim slowly through the middle of the shot, side by side
-      // (a close look: five big trout together under the deck's rail, none at the frame's edges; the rest of the pool's fish are left out)
-      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 5) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, hd = 0.5 + 0.25 * i, x = tx + (i - 2) * 0.38 + 0.15 * Math.sin(t * 0.35 + i), z = tz + ((i * 0.618) % 1 - 0.5) * 0.55 + 0.12 * Math.sin(t * 0.9 + i);
-        m.position.set(x, ty - 0.05 - 0.04 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, Math.PI - hd * 0.25 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(1.3 + 0.12 * (i % 3)); });
+      // the trout: slow circles in the Rise, nose first. Nothing swims through anything (Sinks review 5, shot 15): the fish
+      // keep to five rings 1.8 m apart (wider than a fish plus the sag of its length across the ring), the fish on one ring
+      // all turn together at the same pace, evenly spaced round it, and all of them swim at one depth (a deeper fish seen
+      // from a low camera slid across the others' rings on screen)
+      C.trout.forEach((m, i) => { const k = i % 5, slot = Math.floor(i / 5), nk = k === 0 ? 3 : 2, dir = k % 2 ? 1 : -1;
+        const a = dir * t * (0.1 + 0.025 * k) + (slot * 2 * Math.PI) / nk + k * 1.3, r = 3.2 + 1.8 * k, x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
+        // the texture's head is at its -x end: the fish's -x axis points along its way round
+        m.position.set(x, RISE_Y - 0.35, z); m.rotation.set(-Math.PI / 2, 0, -(a + dir * Math.PI / 2) + Math.PI + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
+      // a close look at the trout: three side by side under the deck's rail, all nosing the same way, each a clear fish-width
+      // from the next (laid out across their heading, so their slow drift, all in step, never lays one over another: Sinks
+      // review 5)
+      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 3) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, th = 0.25, hx = Math.cos(th), hz = Math.sin(th), nx = -hz, nz = hx;
+        const along = [-0.12, 0.2, -0.05][i] + 0.1 * Math.sin(t * 0.35), across = (i - 1) * 0.62, x = tx + hx * along + nx * across, z = tz + hz * along + nz * across;
+        m.position.set(x, ty - 0.06, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - th + 0.04 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.1 * (i % 2)); });
       else C.trout.forEach((m) => (m.visible = true));
       C.outlet.visible = !st.noOutlet;
       // the dye jug: held tipped over the water, a red stream from its mouth to the surface

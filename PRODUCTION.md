@@ -157,6 +157,20 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Two people in wide hats side by side: check the brims in every two-shot and on the end card. A camera far round to the side closes them up; shoot nearly square on, and stage the half step (one 0.6 m back, 0.85 m apart) so the brims have a gap.
 - An opaque water mesh hides a subject point set under its surface: put channel subjects at the water's surface.
 
+**Fifth Sinks review (Dec 7: 14 faults)**
+- A size cue's pointing must read with the figure's short arms: put the camera where the thing sits a little below the pointer's shoulder on screen (here behind the deck looking out over the pool, the extra side-on at the rail, the fish beyond him). An arm aimed at something far below a short figure hangs down his front and reads as a hanging arm; an arm out level reads as resting on a rail. Check his facing against where the thing really is on screen.
+- Moving props never pass through each other: give each its own lane (fish on rings wider apart than a fish plus its sag across the ring, fish on one ring turning together, evenly spaced), keep them at one depth (from a low camera a deeper fish slides across the others' lanes), and lay a close group out across their heading, a clear width apart. Draw a fish nose first.
+- No colour switch at a threshold on terrain seen through clear water: blend a pool or river bed in over metres. A second water mesh (an outlet ribbon) never starts inside or right against a clear pool: start it at the rim and hide it in shots looking over that rim.
+- Trees cast no shadows in a canyon: low-poly pine shadows lay long jagged dark slashes on the floor and walls that read as cracks.
+- No sprite puffs for spray or foam: round puffs read as blobs and float in the air in front of rock. Foam is only in the water's shader, in thin lines along the flow.
+- Water that runs into a cave darkens to the tunnel's black a few metres in (`uCave` on `riverMat` in `sinks/ssets.ts`): a bright flood or dye surface climbing into the dark read as a bulge, and its edge on the lining showed every step. A tunnel lining has no per-vertex random jitter (it draws a sawtooth where water meets it). Nothing pale lies just under a water surface (the spill ribbon showed through the wave troughs as an undyed sliver).
+- Dye that is meant to have reached a place has its front well past it, past the smoothstep at its edge, from the first frame of the shot.
+- The caption band (61 %+) is measured against where the subject really sits: a camera low and aimed up at a cliff put the cave mouth at 60-72 %; go higher and further back and aim lower.
+- One face per person per scene means the next shot too: a worried scientist stays worried (`nervous`) in his close-up; never `smile_closed`, `set` or `shock` on him.
+- A presenter's hand ends on the exact thing the line names (the dashed route, the "?"), within arm's reach (about 0.6 m): stand him in front of the board's quieter half rather than beside it, and check his head stays under the map's lines. Work out board points from the page's pixel layout (`PAGE` in `sinks/story.ts`).
+- "Geologists think..." needs a geologist: every line naming a party shows one, even over a diagram board.
+- End card with wide hats: measure the brims, not the heads. From 11.2 m the pair fits right of the mascot's thumbs-up with a clear gap, a clear gap between the brims, and the far brim left of 84 % (the `strictRight` check measures heads only, so check brims by eye at full size).
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
