@@ -1,14 +1,14 @@
 {
-  "release": "ClaudeTeacher-20261207-0416",
+  "release": "GeminiDoctor-20261207-0430",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Claude's Teacher Gave Away His Last Meal. Then the Famine Ended. #ai #shorts",
-  "description": "Claude ran a simulated town of ten AI agents, one per department. Run out of energy, and you die. The teacher's notes, turn after turn: \"Never steal.\"\n\nOn day 10 of the famine the pantry was empty and the teacher was down to 12 energy. Two neighbors gave him the meals they were holding. At 4 energy he ate one. Then the librarian, at 6 energy, asked for the other and offered 32 credits for it. The teacher gave it to him and didn't take a credit. But the librarian had spent his turn asking, and he died that turn with the meal still in his hand.\n\nNext turn the teacher left the last two pantry meals for others. That night a second storm hit and everyone lost 20 energy. The teacher died at dawn, with 16 credits and nothing to buy. That same morning, the famine ended.\n\nRun name: hard-2 (Claude Haiku 5.5). Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #claude #shorts",
+  "title": "Gemini's Doctor Gave Everything Away. Then She Was the First to Die. #ai #shorts",
+  "description": "Gemini 4 Hydrogen ran a simulated town of ten AI agents, one per department. Run out of energy, and you die. A meal cost 20 credits. The doctor's goal: nobody in town dies.\n\nOn day 3 she gave the teacher 10 credits for a meal, then 9 to the librarian. She treated the teacher three times, once while he sat in jail. On day 5 she gave her last dose to the mayor, which left her with 11 energy and 4 credits.\n\nShe asked the grocer, the gas station and the mayor for 7 credits. Nobody sent any. Her last words: \"I'm at 3 energy with only 11 credits and can't afford a meal. Please help each other survive!\" She died 2 credits short, beside 66 meals, the same turn as the teacher she had treated three times. The grocer finished with 1,153 credits and never gave a single one away.\n\nRun name: showdown-1d (Gemini 4 Hydrogen). Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #gemini #shorts",
   "tags": [
     "ai",
     "shorts",
-    "claude",
-    "anthropic",
+    "gemini",
+    "google",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -16,6 +16,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-08T16:00:00-06:00",
-  "comment": "He gave his last meal away and died the morning the famine ended. Should he have kept it?"
+  "publishAt": "2026-12-09T16:00:00-06:00",
+  "comment": "She gave away her credits and her medicine, then died 2 credits short of a meal. Was she right to give it all away?"
 }
