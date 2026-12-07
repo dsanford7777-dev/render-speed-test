@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "qIRB_iRJu7U",
+    "release": "ClaudeFire-20261207-0444",
+    "asset": "ClaudeFire.mp4",
+    "publishAt": "2026-12-10T01:00:00Z",
+    "title": "Claude's Firefighter Took 1 Credit. The Judge Fined Him 69. #ai #shorts",
+    "caption": "Claude's Firefighter Took 1 Credit. The Judge Fined Him 69. #ai\n\nClaude ran a simulated town of ten AI agents through a pandemic. Run out of energy, and you die.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
