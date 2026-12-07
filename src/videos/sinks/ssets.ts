@@ -157,7 +157,7 @@ export function buildCanyon(): CanyonSet {
   const jug = new THREE.Group(); { const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.34, 16), lam("skJug", () => ({ color: "#ece8dc" }))); jug.add(body);
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.1, 10), lam("skJug", () => ({ color: "#ece8dc" }))); neck.position.y = 0.21; jug.add(neck);
     const band = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.142, 0.1, 16), lam("skJugRed", () => ({ color: "#c0242e" }))); band.position.y = -0.04; jug.add(band); } jug.visible = false; G.add(jug);
-  const pour = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.06, 0.12), transparent: true, opacity: 0.9 })); pour.visible = false; G.add(pour);
+  const pour = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.06, 0.12), transparent: true, opacity: 0.8 })); pour.visible = false; G.add(pour);
   // ---- boulders: along the river's banks, scattered on the floor, talus at the foot of the walls ----
   const clear = (x: number, z: number) => { if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.8) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 6) return true; if (Math.abs(x - DECK.x) < 8 && z > DECK.z0 - 12 && z < DECK.z1 + 2) return true; return false; };
   { const rocks: Fol = [];
