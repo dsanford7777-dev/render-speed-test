@@ -48,8 +48,10 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
   // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
-  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
-  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
+  // (both with a high hairline and the brows a little nearer the eyes: with the default the brows sat up on the hair and the
+  // fringe cut the tops of the eyes, the hair a cap with brows painted on it, Sinks review 6)
+  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
+  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
   // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
   // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
   // (brows kept under the straw brim: his grin raised them onto it, where they read as black bars on the hat)
@@ -57,7 +59,9 @@ const OUT: Record<string, Who> = {
   local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true, browUnderBrim: true }, 904, "local"),
   // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a purple jacket over grey trousers (a long purple
   // dress read as a robe), dark hair; drawn in profile, turned to the fish and pointing down at them
-  visitor: who({ jacket: "#7a4aa0", pants: "#5a5a66", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#d8c8e8", skin: "#f2d0ae", noParting: true }, 905, "visitor"),
+  // (Sinks review 6: in profile his one eye sat on the fringe's edge and the ">" nose in front of it read as a second,
+  // squinting eye, a wink; now a high hairline, the brow on his forehead and the nose a bump past his outline)
+  visitor: who({ jacket: "#7a4aa0", pants: "#5a5a66", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#d8c8e8", skin: "#f2d0ae", noParting: true, hairTop: 0.15, browY: 15, noseOut: true }, 905, "visitor"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -77,6 +81,8 @@ export class SkWorld {
   private canyon: CanyonSet; private room: RoomSet;
   private grass: Grass;
   private puffs: THREE.Sprite[] = [];
+  /** where the shot's people stand (the grass is cut low round their feet) */
+  private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -90,7 +96,12 @@ export class SkWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.canyon = buildCanyon(); this.room = buildRoom();
     R.add(this.canyon.group, this.room.group);
-    this.grass = new Grass(this.canyon.group, this.canyon.turf, 0.8);
+    // the grass is sunk into the ground round everyone's feet (the shot's people), shortest under their soles and back to
+    // full height a metre out: tall blades in front of a figure cut his legs off above the feet (Sinks review 6)
+    const turf = this.canyon.turf;
+    this.grass = new Grass(this.canyon.group, (x, z) => { const y = turf(x, z); if (y === null) return null; let sink = 0;
+      for (const p of this.feet) { const d = Math.hypot(x - p[0], z - p[2]); if (d < 1.4) sink = Math.max(sink, 0.6 * (1 - Math.min(1, Math.max(0, (d - 0.55) / 0.85))) ** 2); }
+      return y - sink; }, 0.8);
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
   }
@@ -124,7 +135,7 @@ export class SkWorld {
     // ---------------- the sets ----------------
     const C = this.canyon;
     C.group.visible = set === "canyon"; this.room.group.visible = set === "room";
-    if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.grass.update(cam);
+    if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.feet = (st.people ?? []).map((q) => q.p); this.grass.update(cam);
       const flood = !!st.flood, ox = SET.canyon[0];
       // the river: its flow, its level, the dye in it; the Rise: its dye bloom
       C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.8 : 1;

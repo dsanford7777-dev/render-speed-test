@@ -171,6 +171,25 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - "Geologists think..." needs a geologist: every line naming a party shows one, even over a diagram board.
 - End card with wide hats: measure the brims, not the heads. From 11.2 m the pair fits right of the mascot's thumbs-up with a clear gap, a clear gap between the brims, and the far brim left of 84 % (the `strictRight` check measures heads only, so check brims by eye at full size).
 
+**Sixth Sinks review (Dec 7: 17 faults)**
+- A cut-out prop under a railing (fish under a deck) is an opaque alpha-tested card in the normal draw order (`renderOrder` 0, `transparent: false`): drawn late as a see-through card it showed through the rails and posts. Check every prop seen through a railing at full size.
+- A profile face needs its eye clear of the hair and a nose that stands out past the outline (`noseOut`): a ">" nose drawn inside the face in front of the one eye reads as a second, squinting eye, a wink.
+- Hair is hair, not a cap: the hairline sits above the brows (`hairTop` about 0.15 with `browY` 15 in `bridge/toon.ts`). With the default line the brows land on the hair and the fringe cuts the tops of the eyes.
+- A colleague's gesture ends on the prop the line is about, within arm's reach: stand him a step nearer and hold the prop out between them; an arm that ends in the air beside a head points at nothing.
+- Grass is cut low round everyone's feet (the turf lookup sinks blades within about a metre of the shot's people, `feet` in `sinks/world.ts`): tall blades in front of a standing figure cut his legs off above the feet. The coarse far grass layers stand up to half a metre tall.
+- "Bright red" dye is the same bright red everywhere: no sky reflection mixed over it (it went bubblegum pink) and no see-through water over a bed under it (it went brick red); the dye makes the water nearly opaque.
+- A shape that grows from a point (a dye bloom) is round with gentle lobes measured round its own middle; a world-space wobble as big as the young shape cuts it along a straight edge.
+- A presenter's hand on the board item the line names, at his first line too: plan where he stands from the page layout (`PAGE`) so the named item is within reach.
+- Detail textures borrowed from another world are checked for strokes: wandering dark lines on ground read as graffiti or cracks. The Sinks ground uses its own grit-only texture (`gritTex`).
+- Moving flecks on water are few, thin streaks along the flow, each its own length and place: round dots on a grid read as a polka-dot print.
+- Water running into a cave shades to the same black as the tunnel over several metres, starting under the arch's curve, with its ripples carried in: a fade that starts on a straight line and ends in dark brown reads as a ledge or a floor.
+- A stamp lands clear of the subject: when it lands near the end of a push-in, pull back instead so the subject sits under the stamp's settled bottom edge.
+- A tunnel lining is the face's own material and colour at the lip, lit like the face there, darkening a metre or more in: an unlit flat-colour lining reads as a thin shell or a sheet draped into the hole.
+- A camera path clears trees in its first frames too, including a whip's blurred opening frames (check them with the pine layout, not by eye on the blurred still).
+- A cut changes the picture: a different side, height or distance, not the same view from a few metres away.
+- A close shot with a slow creep is checked at its last frame: the creep grows the head down into the captions (frame it from further back).
+- A mascot's arm is never longer than normal: where the button is out of reach he jumps for it (`reach` and `mascotX` on `SubscribeTag`), standing beside the card so his head clears it in the air.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

@@ -33,6 +33,13 @@ export type Outfit = {
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
   /** brows never drawn on a fedora's or cowboy hat's brim: raised brows (a grin) are pushed down under the brim's lower edge,
    *  or left out where there is no room (Sinks review 4: black bars drawn across a straw brim read as marks on the hat) */ browUnderBrim?: boolean;
+  /** hat "hair": its lower edge this far down from the crown (fraction of the head's height; default 0.42), a smooth hairline
+   *  that comes down only at the temples (front) or behind the ear (profile), with no scalloped dips. With the default the
+   *  brows land on the hair and the fringe cuts the tops of the eyes, so the hair reads as a cap with brows painted on it
+   *  (Sinks review 6). Pair it with `browY`. */ hairTop?: number;
+  /** how far above the eyes the brows sit (face units; default 20, 17 under a brim) */ browY?: number;
+  /** profile: the nose is a small bump standing out past the face's outline, not a ">" drawn inside it (a ">" in front of
+   *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
 };
 type P2 = [number, number];
 
@@ -349,14 +356,14 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null, browMin?: number) => {
+  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null, browMin?: number, browY?: number) => {
   const u = (W / 100) * LOOK.face, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by0 = ey - (brim ? 17 : 20) * u;
+    const [dI, dO] = F.brow, by0 = ey - (browY ?? (brim ? 17 : 20)) * u;
     // under a brim (browUnderBrim): the brow's top edge kept below the brim's lower edge; no room above the eyes = no brows
     const lift = browMin === undefined ? 0 : Math.max(0, browMin + 3 * u - (by0 + Math.min(dI, dO) * u)), by = by0 + lift;
     if (browMin !== undefined && by + Math.max(dI, dO) * u + 3 * u > ey - 7 * u) continue;
@@ -403,14 +410,15 @@ const beard = (p: Pen, hp: P2[], cx: number, cy: number, W: number, col: string,
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, drop = true, rim: string | null = null) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, drop = true, rim: string | null = null, browY?: number, nose?: P2) => {
   const u0 = W / 100, k = LOOK.face, u = u0 * k, F = FACE[expr], ex = hx + (27 - 5 * (k - 1)) * u0, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
-  const by = ey - (brim ? 17 : 20) * u, [dI, dO] = F.brow;
+  const by = ey - (browY ?? (brim ? 17 : 20)) * u, [dI, dO] = F.brow;
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
   else brow(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - u + dO * u], u, rim);
-  p.stroke([[hx + 44 * u0, hy + 4 * u0], [hx + 47.5 * u0, hy + 9 * u0], [hx + 43 * u0, hy + 10 * u0]], 3 * u);
+  if (nose) { p.ell(nose[0], nose[1], 6.5 * u0, 5.5 * u0, skin, 0); p.arc(nose[0], nose[1], 6.5 * u0, 5.5 * u0, -95, 95, 3 * u); }
+  else p.stroke([[hx + 44 * u0, hy + 4 * u0], [hx + 47.5 * u0, hy + 9 * u0], [hx + 43 * u0, hy + 10 * u0]], 3 * u);
   mouth(p, F.mouth, hx + (33 - 4 * (k - 1)) * u0, hy + (21 + 8 * (k - 1)) * u0, u, 0.62);
   if (moustache) taper(p, [hx + 41 * u0, hy + (13.5 + 5 * (k - 1)) * u0], [hx + (25 - 6 * (k - 1)) * u0, hy + ((stout ? 11.5 : 16) + 5 * (k - 1)) * u0], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous" && drop) p.ell(hx - 30 * u0, hy - 24 * u0, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -480,14 +488,21 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
   } else if (o.hat === "cap" || o.hat === "hair") {
-    const cut = crown + (o.hat === "cap" ? 0.3 : 0.42) * HH;
-    const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
+    const top = o.hat === "hair" && o.hairTop !== undefined;
+    const cut = crown + (o.hat === "cap" ? 0.3 : o.hairTop ?? 0.42) * HH;
+    // (hairTop, front view: the hairline curves down at the temples only, outside the brows)
+    const temple = (x: number) => (top && !side ? 0.2 * H.b * Math.min(1, Math.max(0, (Math.abs(x - cx) - 0.7 * H.a) / (0.25 * H.a))) : 0);
+    const keep = (x: number, y: number) => y < cut + temple(x) || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
     const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([x, y]) => keep(x, y))
       .map(([x, y]) => [cx + (x - cx) * 1.03, hc + (y - hc) * 1.03] as P2);
     if (arc.length < 3) return;
-    if (o.hat === "hair") { // scalloped lower edge
+    if (top) { // a smooth hairline: across the forehead above the brows; in profile up from behind the ear, then forward
+      const [x0] = arc[arc.length - 1], [x1] = arc[0];
+      if (side) arc.push([cx + 0.08 * H.a, cut + 0.05 * HH]);
+      else for (let i = 1; i < 8; i++) { const x = x0 + ((x1 - x0) * i) / 8; arc.push([x, cut + temple(x)]); }
+    } else if (o.hat === "hair") { // scalloped lower edge
       const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
       for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 4 * u : 0)]);
     }
@@ -905,7 +920,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined);
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
   if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache); }
   p.rot = null;
@@ -1085,7 +1100,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin));
+  // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
+  const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt);
   if (o.bandana) bandana(p, hp, hx + 22 * (W / 100), hc, W, o.bandana, 1);
   if (o.beard) { const u0 = W / 100, kk = LOOK.face; beard(p, hp, hx, hc, W, o.beard, 1, expr, hx + (33 - 4 * (kk - 1)) * u0, hc + (21 + 8 * (kk - 1)) * u0, true, o.moustache); }
   p.rot = null;

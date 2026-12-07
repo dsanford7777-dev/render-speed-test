@@ -55,7 +55,7 @@ export const Sinks: React.FC = () => {
       <Overlays />
       <Captions />
       {/* card top at about 20 % (below YouTube's top band), the mascot's feet at about 58 % with his head clear of the card */}
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={58} scale={0.66} tail={0} len={100} hold />
+      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={58} scale={0.66} tail={0} len={100} hold reach={300} mascotX={14} />
       {voice ? <Audio src={staticFile("sinks/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

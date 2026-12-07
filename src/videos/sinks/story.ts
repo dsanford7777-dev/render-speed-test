@@ -129,15 +129,20 @@ const RZ = DECK.z1 - 0.55, R1: V3 = dk(RISE[0] - 0.5, RZ), R2: V3 = dk(RISE[0] +
 const T1: V3 = gC(riverX(6) - RIVER_HW - 2.0, 6), L1: V3 = gC(riverX(6) - RIVER_HW - 3.2, 7.2);
 /** the close shot on the tourist is framed this much lower (m): his hat's crown clear of the "POPO AGGIE" stamp above it */
 const TUP = 0.24;
+/** ...and from a little further back (3.6 m, not 3.2): with the slow creep in after the snap his chin had sunk onto the
+ *  caption's top by the end of the shot (Sinks review 6) */
+const TDIST = 3.6;
 /** the map board, filling the width of the frame above the captions */
 const BOARD: V3 = Rm(MAP.x, MAP.y, ROOM.z1 - 0.13), KEY: V3 = Rm(-1.0, 2.4, 2.0);
 const boardCam = (s: ShotDef, f: number, dx = 0, z = 1): Cam => mv(s, f, { pos: add(BOARD, 0.25 + dx, -0.35, -6.6 / z), look: add(BOARD, dx, -0.75 / z, 0), fov: 50, roll: 0.03 }, { pos: add(BOARD, -0.1 + dx, -0.4, -6.0 / z), look: add(BOARD, dx, -0.75 / z, 0), fov: 50, roll: -0.02 });
 /** a snap in on one standing person (dz: which side of them the camera stands; -1 = the -z side) */
-const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1, dz = -1, up = 0): Cam => { const c = snap(add(p, 0.4 * side, 1.4 + up, 3.2 * dz), add(p, 0, 1.22 + up, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6); return kickAt >= 0 ? kick(c, f, kickAt, 0.8) : c; };
+const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1, dz = -1, up = 0, dist = 3.2): Cam => { const c = snap(add(p, 0.4 * side, 1.4 + up, dist * dz), add(p, 0, 1.22 + up, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6); return kickAt >= 0 ? kick(c, f, kickAt, 0.8) : c; };
 /** the geologist presenting at the visitor centre's board: standing to the board's right (screen right), pointing up at it */
-const GEO: V3 = Rm(MAP.x - 1.55, 0, ROOM.z1 - 0.75);
+// (Sinks review 6: from beside the board he could only reach the thermometer, and pointed at it over "more water comes out of
+// the Rise"; now he stands in front of its right-hand column, his hand on the big OUT OF THE RISE arrow, page (800, 560))
+const GEO: V3 = Rm(MAP.x - 0.95, 0, ROOM.z1 - 0.7);
 // (the same calm smile in both board shots: "set" read as angry V brows and an O mouth over the beard)
-const presenter = (): Person3 => P("sci2", GEO, "smile", 1, { heading: Math.PI + 0.35, hw: [Rm(MAP.x - 0.9, 1.75, ROOM.z1 - 0.35)] });
+const presenter = (): Person3 => P("sci2", GEO, "smile", 1, { heading: Math.PI + 0.35, hw: [PAGE(800, 560)] });
 /** a point on the board's page (texture pixels, 1300 x 880) in the room */
 const PAGE = (px: number, py: number): V3 => Rm(MAP.x + MAP.w / 2 - (px / 1300) * MAP.w, MAP.y + MAP.h / 2 - (py / 880) * MAP.h, ROOM.z1 - 0.16);
 /** at the map (shot 24): on the board's left (screen left), a step in from its edge, his hand on the dashed route where it
@@ -186,10 +191,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   wall: (s, f) => ({ light: "canyon", dof: 0, focus: W3(0, 8, RIB.z), shadowR: 120,
     // (Sinks review 5: from low down and aimed up at the wall the mouth sat 60-72 % down, under the "A WALL OF LIMESTONE"
     // caption: from higher and further back, aimed lower, the river going into the mouth sits above the captions' 61 %)
-    cam: kick(mv(s, f, { pos: W3(-9, 8.5, -26), look: W3(1, 4.2, RIB.z + 2), fov: 54, roll: 0.05 }, { pos: W3(-7.5, 8.0, -21), look: W3(1, 4.2, RIB.z + 2), fov: 54, roll: -0.02 }), f, W(1, "limestone"), 0.9),
+    // (Sinks review 6: from that side and height it was nearly the picture shot 5 had just held: the cut changed nothing.
+    // Now the other bank, nearer and lower, the wall big across the frame)
+    cam: kick(mv(s, f, { pos: W3(15, 9, RIB.z - 28), look: W3(CAVE.x - 1, 0.2, RIB.z + 2), fov: 50, roll: -0.04 }, { pos: W3(13.5, 8.5, RIB.z - 25), look: W3(CAVE.x - 1, 0.2, RIB.z + 2), fov: 50, roll: 0.02 }), f, W(1, "limestone"), 0.9),
     subjects: [["the cliff", W3(-6, 10, RIB.z - 1), 3], ["the cave mouth", MOUTH, 1.2]] }),
   // The whole river pours into a cavern called the Sinks.: from the bank beside the mouth, the river going in
-  pours: (s, f) => ({ light: "canyon", dof: 0.2, focus: MOUTH, cam: kick(mv(s, f, { pos: W3(-9.5, 3.0, CAVE.z - 10), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: -0.04 }, { pos: W3(-8.6, 2.6, CAVE.z - 8.5), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: 0.03 }), f, W(2, "sinks"), 0.8),
+  pours: (s, f) => ({ light: "canyon", dof: 0.2, focus: MOUTH, // (Sinks review 6: pushing in, the arch's rim ended up under the THE SINKS stamp when it landed. Now the camera pulls back
+    // from the bank, so by the stamp the whole arch sits below it, the river still going in above the captions)
+    cam: kick(mv(s, f, { pos: W3(-8.6, 2.8, CAVE.z - 9), look: W3(CAVE.x - 0.5, 1.4, CAVE.z + 1), fov: 46, roll: -0.04 }, { pos: W3(-13.5, 4.6, CAVE.z - 17.5), look: W3(CAVE.x - 0.5, 2.0, CAVE.z + 1), fov: 46, roll: 0.03 }), f, W(2, "sinks"), 0.8),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // And a quarter mile down the canyon...: from over the rib, flying down the canyon to the Rise
   quarter: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 300, noOutlet: true, cam: move({ pos: W3(4, 58, 14), look: W3(2, 0, 150), fov: 52, roll: 0.04 }, { pos: W3(0, 40, 330), look: W3(RISE[0], RISE_Y, RISE[2]), fov: 52, roll: -0.03 }, f, s.a, s.b, smooth, 0),
@@ -215,11 +224,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Same river?: the map: the river going into the Sinks, the Rise a quarter mile on, between them only a dashed "?"
   same: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "map", key: KEY, cam: kick(boardCam(s, f), f, W(4, "river"), 0.8), subjects: [["the map", BOARD, 0.3]] }),
   // In 1983, scientists...: two scientists on the bank above the Sinks, the jug of dye at their feet... in his hands
-  sci: (s, f) => { const hand = add(S1, 0.42, 1.0, -0.15);
-    return { light: "canyon", dof: 0.4, focus: head(L3(S1, S2, 0.5)), jug: { p: add(hand, 0, 0.1, 0), tilt: 0, yaw: 0, pour: false },
-      people: [P("sci1", S1, "smile", -1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2, "smile", 1, { hw: [add(S2, 0.75, 1.35, 0.35)], heading: FACE_N + 0.6 })],
-      cam: kick(mv(s, f, { pos: add(L3(S1, S2, 0.5), 1.35, 1.6, -6.9), look: add(L3(S1, S2, 0.5), -0.2, 1.5, 0), fov: 46, roll: 0.03 }, { pos: add(L3(S1, S2, 0.5), 1.15, 1.55, -6.4), look: add(L3(S1, S2, 0.5), -0.2, 1.5, 0), fov: 46, roll: -0.02 }), f, W(4, "1983"), 0.8),
-      subjects: [["the scientist", head(S1), 0.25], ["his colleague", head(S2), 0.25]] }; },
+  // (Sinks review 6: his colleague's arm ran out level and ended in the air beside his head, pointing at nothing. Now the jug
+  // is held out in front, on the side toward his colleague, who stands a step nearer and has his hand on it: the dye)
+  sci: (s, f) => { const hand = add(S1, -0.22, 1.0, -0.3), S2n = gC(BANKX - 0.8, 15.35), mid = L3(S1, S2n, 0.5);
+    return { light: "canyon", dof: 0.4, focus: head(mid), jug: { p: add(hand, 0, 0.1, 0), tilt: 0, yaw: 0, pour: false },
+      people: [P("sci1", S1, "smile", -1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2n, "smile", 1, { hw: [add(hand, 0.06, 0.16, 0)], heading: FACE_N + 0.6 })],
+      cam: kick(mv(s, f, { pos: add(mid, 1.35, 1.6, -6.9), look: add(mid, -0.2, 1.5, 0), fov: 46, roll: 0.03 }, { pos: add(mid, 1.15, 1.55, -6.4), look: add(mid, -0.2, 1.5, 0), fov: 46, roll: -0.02 }), f, W(4, "1983"), 0.8),
+      subjects: [["the scientist", head(S1), 0.25], ["his colleague", head(S2n), 0.25]] }; },
   // ...poured bright red dye into the Sinks...: the jug tipped, the red stream, the red running off toward the cave
   dye: (s, f) => { const k = smooth((f - s.a) / 6), hand = add(S1, 0.42, 1.05, -0.1), front = 16.5 + Math.max(0, f - s.a - 3) * 0.28;
     return { light: "canyon", dof: 0.2, focus: POUR_TO, jug: { p: add(hand, 0.12, 0.08, 0), tilt: -1.75 * k, yaw: 0, pour: k > 0.8, to: POUR_TO }, dye: { z0: 15.6, front, a: smooth((f - s.a - 4) / 6) },
@@ -293,10 +304,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Oh, and the river's name?: a visitor on the bank above the Sinks
   name: (s, f) => { const say = W(11, "if") - 2;
     return { light: "canyon", dof: f < say ? 0.5 : 0.8, focus: head(T1), closeup: f >= say, people: [P("tourist", T1, f < say ? "smile" : "grin", f < say ? 1 : 0, { heading: FACE_N + 0.5 })],
-      cam: f < say ? mv({ ...s, b: say }, f, { pos: add(T1, 3.2, 1.5, -4.2), look: add(T1, -0.5, 1.2, 1.0), fov: 46, roll: 0.03 }, { pos: add(T1, 2.9, 1.45, -3.8), look: add(T1, -0.45, 1.2, 1.0), fov: 46, roll: -0.02 }) : close({ ...s, a: say }, f, T1, 1, W(11, "popo"), -1, TUP),
+      cam: f < say ? mv({ ...s, b: say }, f, { pos: add(T1, 3.2, 1.5, -4.2), look: add(T1, -0.5, 1.2, 1.0), fov: 46, roll: 0.03 }, { pos: add(T1, 2.9, 1.45, -3.8), look: add(T1, -0.45, 1.2, 1.0), fov: 46, roll: -0.02 }) : close({ ...s, a: say }, f, T1, 1, W(11, "popo"), -1, TUP, TDIST),
       subjects: [["the visitor", head(T1), 0.25]] }; },
   // If you say "Popo Aggie"...: the visitor says it, beaming
-  aggie: (s, f) => ({ light: "canyon", dof: 0.8, focus: head(T1), closeup: true, people: [P("tourist", T1, "grin", 0, { heading: FACE_N + 0.5 })], cam: close(s, f, T1, 1, W(11, "popo"), -1, TUP), subjects: [["the visitor", head(T1), 0.25]] }),
+  aggie: (s, f) => ({ light: "canyon", dof: 0.8, focus: head(T1), closeup: true, people: [P("tourist", T1, "grin", 0, { heading: FACE_N + 0.5 })], cam: close(s, f, T1, 1, W(11, "popo"), -1, TUP, TDIST), subjects: [["the visitor", head(T1), 0.25]] }),
   // ...locals know you're a tourist.: the local beside him, one eyebrow up
   local: (s, f) => { const its = Wn(11, "it's", 2) + 1; if (f >= its) return { light: "canyon", dof: 0.8, focus: head(L1), closeup: true, people: [P("local", L1, "smile", 0, { heading: FACE_N + 0.2 })], cam: snap(add(L1, -0.4, 1.62, -3.2), add(L1, 0, 1.44, 0), f, its, { fov: 44, roll: 0 }, 1.5, 6), subjects: [["the local", head(L1), 0.25]] }; // (framed a little lower: his hat clear of the name label)
     // (the camera nearly square on to the pair: from far round to the side their two brims met)
