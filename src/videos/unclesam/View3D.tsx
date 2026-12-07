@@ -13,13 +13,13 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { BsWorld } from "./world";
+import { UsWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const GR: Record<string, GradeParams> = {
-  road: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, dawn: { ...GRADES.golden, vig: [0.4, 0.3] }, today: { ...GRADES.day, sat: sat(1.02), vig: [0.28, 0.36] },
-  college: { ...GRADES.day, sat: sat(0.95), vig: [0.36, 0.3] }, office: { ...GRADES.day, sat: sat(0.95), vig: [0.42, 0.28] }, strips: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.34] }, board: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.32] } };
+  yard: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] },
+  studio: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, congress: { ...GRADES.day, sat: sat(0.96), vig: [0.36, 0.3] }, board: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.32] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
@@ -32,7 +32,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 export const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
-  const [handle] = useState(() => delayRender("buses kit"));
+  const [handle] = useState(() => delayRender("unclesam kit"));
   useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(handle); }); }, [handle]);
   return kit;
 };
@@ -41,7 +41,7 @@ export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !
 
 const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, shot, f }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new BsWorld(kit), [kit]);
+  const world = useMemo(() => new UsWorld(kit), [kit]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
