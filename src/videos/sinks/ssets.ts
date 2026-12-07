@@ -52,13 +52,16 @@ const skyPl = (G: THREE.Object3D, kind: "day" | "dusk", top: string, x: number, 
  *  strength); uMud: spring-flood colour (0..1). */
 export const riverMat = (deep: string, shallow: string, sky: string, key: string, flow: number, clear = false) => {
   const U = { uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0.5, 0.6, -0.6) }, uDeep: { value: new THREE.Color(deep) }, uShal: { value: new THREE.Color(shallow) }, uSky: { value: new THREE.Color(sky) }, uAmp: { value: 1 },
-    uFlow: { value: flow }, uDye: { value: new THREE.Vector4(0, 0, 0, 0) }, uDyeR: { value: new THREE.Vector4(0, 0, 1, 0) }, uMud: { value: 0 }, uBoil: { value: new THREE.Vector4(0, 0, 0, 0) } };
+    uFlow: { value: flow }, uDye: { value: new THREE.Vector4(0, 0, 0, 0) }, uDyeR: { value: new THREE.Vector4(0, 0, 1, 0) }, uMud: { value: 0 }, uBoil: { value: new THREE.Vector4(0, 0, 0, 0) },
+    // uCave: the cave mouth (x, the face's z, half width, strength): water going in darkens with the tunnel round it, so a
+    // bright flood or dye surface never climbs up into the black (Sinks review 5); uSpec: the sun glint's strength
+    uCave: { value: new THREE.Vector4(0, 0, 1, 0) }, uSpec: { value: 1 } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: clear, opacity: clear ? 0.5 : 1, depthWrite: !clear });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime, uAmp, uFlow;\nvarying vec3 vWP; varying vec3 vWN;\nfloat wv(vec2 p){ float s = p.y - uTime * uFlow; return 0.06*sin(p.x*1.1+s*0.9+uTime*0.8)+0.05*sin(s*1.7-p.x*0.5)+0.03*sin((p.x+s)*3.1+uTime*1.9)+0.02*sin(p.x*5.3-s*4.1); }")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 wp0 = modelMatrix * vec4(position, 1.0);\nfloat hh = wv(wp0.xz) * uAmp;\ntransformed.y += hh;\nfloat ex = (wv(wp0.xz + vec2(0.15, 0.0)) - wv(wp0.xz - vec2(0.15, 0.0))) * uAmp / 0.3, ez = (wv(wp0.xz + vec2(0.0, 0.15)) - wv(wp0.xz - vec2(0.0, 0.15))) * uAmp / 0.3;\nvWN = normalize(vec3(-ex, 1.0, -ez));\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime, uFlow, uMud; uniform vec3 uSun, uDeep, uShal, uSky; uniform vec4 uDye, uDyeR, uBoil; varying vec3 vWP; varying vec3 vWN;\nfloat hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime, uFlow, uMud, uSpec; uniform vec3 uSun, uDeep, uShal, uSky; uniform vec4 uDye, uDyeR, uBoil, uCave; varying vec3 vWP; varying vec3 vWN;\nfloat hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }")
       .replace("#include <map_fragment>", `
   vec3 Vd = normalize(cameraPosition - vWP); vec3 N = normalize(vWN);
   float fr = pow(1.0 - max(dot(N, Vd), 0.0), 3.0);
@@ -85,7 +88,10 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   float ring = smoothstep(0.55, 1.0, sin(br * 2.6 - uTime * 2.4)) * (1.0 - smoothstep(1.0, 9.5, br)) * smoothstep(0.6, 1.6, br);
   float dome = 1.0 - smoothstep(0.0, 2.2, br + 0.35 * sin(uTime * 1.7 + vWP.x * 1.3));
   wc = mix(wc, uSky * 1.05, bm * (0.5 * ring + 0.16 * dome));
-  vec3 Hh = normalize(normalize(uSun) + Vd); float sp = pow(max(dot(N, Hh), 0.0), 120.0);
+  vec3 Hh = normalize(normalize(uSun) + Vd); float sp = pow(max(dot(N, Hh), 0.0), 120.0) * uSpec;
+  // into the cave: the water darkens to the tunnel's black a few metres in (its edge against the lining is then dark on dark)
+  float cv = uCave.w * smoothstep(uCave.y - 0.3, uCave.y + 2.6, vWP.z) * (1.0 - smoothstep(uCave.z + 0.4, uCave.z + 2.0, abs(vWP.x - uCave.x)));
+  wc = mix(wc, vec3(0.035, 0.028, 0.022), cv); sp *= 1.0 - cv;
   diffuseColor.rgb = wc + vec3(1.0, 0.92, 0.78) * sp * 2.0;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.62; reflectedLight.indirectDiffuse = diffuseColor.rgb * 0.38;");
   };
@@ -118,8 +124,12 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   const a = z + 0.7 * x, b = y + 0.35 * Math.abs(x);
   const hf = 1 - sstep(0.3, 0.8, s), n = clamp01(0.5 + 0.3 * Math.sin(a * 0.31 + 1.1) * Math.sin((b * 0.37 + x * 0.21) * (0.3 + 0.7 * hf) + 0.3) + 0.2 * hf * Math.sin(a * 0.83 + 2.3) * Math.sin(b * 0.71 - x * 0.53 + 1.7));
   // the river bed and the Rise's hollow (seen through the water): wet gravel
+  // (blended in over a few metres, never switched at a threshold: on the sheet's cells a hard edge drew a stair-stepped ring
+  // through the clear water of the Rise, Sinks review 5)
   const rd = Math.hypot(x - RISE[0], z - RISE[2]);
-  if ((z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.4) || rd < RISE_R + 0.3) return out.copy(BED).multiplyScalar(0.85 + 0.25 * n);
+  if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.4) return out.copy(BED).multiplyScalar(0.85 + 0.25 * n);
+  const kBed = 1 - sstep(RISE_R - 1.5, RISE_R + 1.5, rd);
+  if (kBed >= 1) return out.copy(BED).multiplyScalar(0.85 + 0.25 * n);
   // grass on the flats, soil and scree on the slopes, limestone on the walls: blended, never switched at a threshold
   out.copy(GRASS[0]).lerp(GRASS[1], n).lerp(GRASS[2], 0.5 * clamp01(0.5 + 0.5 * Math.sin(a * 0.19 - 0.7) * Math.sin(x * 0.23 + 1.9)));
   if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 2.5) out.lerp(COBBLE, 0.7);
@@ -137,6 +147,7 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
     lime.lerp(RED, 0.8 * sstep(41, 51, y - 6 * Math.sin(z * 0.02) - 2.5 * Math.sin(a * 0.05 + 0.8)));
     out.lerp(lime, kLime);
   }
+  if (kBed > 0) out.lerp(BED.clone().multiplyScalar(0.85 + 0.25 * n), kBed);
   return out;
 };
 /** walls run along z and climb in x: lay the detail texture along the slope (x plus the rise), so steep walls don't smear it */
@@ -192,7 +203,7 @@ export function buildCanyon(): CanyonSet {
     const face = new THREE.Mesh(geo, lime); face.position.x = ox; G.add(face);
     // the cave inside: a rough tunnel, its walls shading from the rock's own brown at the lip to black a few metres in
     { const nA = 110, nD = 48, depth = 7, tp: number[] = [], tcl: number[] = [], ti: number[] = [];
-      for (let d = 0; d <= nD; d++) for (let k = 0; k <= nA; k++) { const u = d / nD, th = Math.PI * (k / nA), sh = 1 - 0.45 * u, wob = hw(th) * (1 + 0.14 * (1 - sstep(0, 0.12, u))) * (1 + sstep(0, 0.2, u) * (0.05 * Math.sin(th * 7 + u * 4.5) + 0.07 * (rr(d * 131 + k) - 0.5)));
+      for (let d = 0; d <= nD; d++) for (let k = 0; k <= nA; k++) { const u = d / nD, th = Math.PI * (k / nA), sh = 1 - 0.45 * u, wob = hw(th) * (1 + 0.14 * (1 - sstep(0, 0.12, u))) * (1 + sstep(0, 0.2, u) * (0.05 * Math.sin(th * 7 + u * 4.5) + 0.025 * Math.sin(th * 13 + u * 9.1 + 0.7)));
         const x = CAVE.x + Math.cos(th) * cw * sh * wob, y = y0 + 1.0 + Math.sin(th) * chh * sh * wob - 1.6 * (1 - Math.sin(th));
         // the tunnel starts just behind the face wherever the face is (it bulges and leans), so its rim never stands proud of the rock
         const zf = fz(x, y) + 0.08, z = zf + u * (z0 + depth - zf);
@@ -213,7 +224,7 @@ export function buildCanyon(): CanyonSet {
     for (let i = 0; i < 40; i++) { const x = -30 + rr(i + 60) * 42, s = 0.8 + rr(i + 61) * 1.8, z = CAVE.z + 5 + rr(i + 62) * 6; if (Math.abs(x - CAVE.x) < cw + 2.5 + s) continue; rocks.push({ g: rockGeo(s, i + 400, 1, 0.6), m: M4(x, canyonY(x, z) - s * 0.3, z, i), tint: 0.85 + 0.25 * rr(i + 63) }); }
     facets(G, rocks, "skMouthRock", "#c2b296"); }
   // ---- the river above the Sinks: a moving sheet bent along the river's line, into the cave ----
-  const water = riverMat("#2c4a46", "#5f8a7a", "#bccfd8", "river", 1.6);
+  const water = riverMat("#2c4a46", "#5f8a7a", "#bccfd8", "river", 1.6); water.U.uCave.value.set(ox + CAVE.x, CAVE.z, CAVE.w / 2 + 0.3, 1);
   const river = (() => { const g = new THREE.PlaneGeometry((RIVER_HW + 2.2) * 2, CAVE.z + 5 + 300, 40, 600); g.rotateX(-Math.PI / 2); g.translate(0, 0, (CAVE.z + 5 - 300) / 2);
     // its edges dip under the banks: risen in a flood, the water meets the bank along the bank's own contour, not a straight sheet edge
     const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const d = Math.abs(p.getX(i)); p.setY(i, p.getY(i) - 1.4 * sstep(RIVER_HW + 0.4, RIVER_HW + 2.2, d)); p.setX(i, p.getX(i) + riverX(p.getZ(i)) + ox); }
@@ -221,6 +232,9 @@ export function buildCanyon(): CanyonSet {
   // the water dropping into the dark: a short steep ribbon just inside the mouth
   const flowA = flowTex("skSpill", "#6a8a80", "rgba(236,242,240,0.85)"), flowB = flowTex("skOver", "#8a9e98", "rgba(236,242,240,0.85)"); // (the flood river's own silty green-grey: one body of water)
   const spill = ribbon([V(ox + CAVE.x, -0.22, CAVE.z - 0.2), V(ox + CAVE.x, -0.3, CAVE.z + 1.5), V(ox + CAVE.x, -1.6, CAVE.z + 4.6)], CAVE.w - 1.2, flowA, 24); G.add(spill);
+  // (hidden: it lay just under the river's surface and its pale undyed streaks showed through the wave troughs at the lip,
+  // a blue sliver beside the dye; the river itself now runs on into the dark)
+  spill.visible = false;
   // ---- the overflow channel: dry cobbles; in a spring flood, the river itself running out along it ----
   // One river at flood (Sinks review 4): the flood is the river's own material (one colour family, the same moving surface),
   // laid over the ground at the water's level wherever the ground is lower, and sunk under it everywhere else, so the edge is
@@ -248,8 +262,14 @@ export function buildCanyon(): CanyonSet {
     facets(G, cob, "skCobble", "#c4b8a0"); }
   // ---- the Rise: clear, still water welling up, trout under it; the outlet running on down the canyon ----
   const rise = riverMat("#1f4a48", "#6a9e8e", "#c6d6dc", "rise", 0.12, true); rise.U.uAmp.value = 0.55; rise.U.uBoil.value.set(ox + RISE[0], RISE[2], 1, 0);
+  // (a weak sun glint: looking up the canyon toward the sun from low down, the full glint and its bloom laid a milky haze over
+  // the near water and washed out a trout, Sinks review 5)
+  rise.U.uSpec.value = 0.18;
   { const g = new THREE.CircleGeometry(RISE_R + 1.6, 96); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, rise.mat); m.position.set(ox + RISE[0], RISE_Y, RISE[2]); m.renderOrder = 3; G.add(m); }
-  const outPts: THREE.Vector3[] = []; for (let i = 0; i <= 10; i++) { const z = RISE[2] + RISE_R - 2 + i * 14, x = RISE[0] + 0.03 * Math.max(0, z - RISE[2]) ** 1.2; outPts.push(V(ox + x, canyonY(x, z) + 0.45, z)); }
+  const outPts: THREE.Vector3[] = []; for (let i = 0; i <= 10; i++) { const z = RISE[2] + RISE_R + 1.2 + i * 14, x = RISE[0] + 0.03 * Math.max(0, z - RISE[2]) ** 1.2; outPts.push(V(ox + x, canyonY(x, z) + 0.45, z)); }
+  // (it starts at the pool's rim, not inside it: begun 2 m inside, its brighter water and white streaks showed through the
+  // clear pool as a turquoise strip cut off by a straight line, Sinks review 5; shots looking up the canyon over the pool's
+  // downstream rim hide it altogether)
   const outlet = ribbon(outPts, 6.5, flowA, 140, (x, z) => canyonY(x - ox, z) + 0.3); G.add(outlet);
   const tT = troutTex(), tm = new THREE.MeshBasicMaterial({ map: tT, transparent: true, alphaTest: 0.3, fog: true, side: THREE.DoubleSide, color: new THREE.Color(0.95, 0.97, 0.9) });
   const trout: THREE.Mesh[] = []; for (let i = 0; i < 11; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.24), tm); m.rotation.x = -Math.PI / 2; m.renderOrder = 2; G.add(m); trout.push(m); }
@@ -288,7 +308,9 @@ export function buildCanyon(): CanyonSet {
       // (clear of the low run down the canyon in shot 17: its camera starts over the ridge's back)
       if (Math.abs(x - 6 - 2 * Math.sin(z * 0.02)) < 8) continue; const s = 0.6 + rr(i + 1504) * 0.7, h = 10 * s, [f, t] = pineGeo(h, 2.3 * s, i + 77);
       fol.push({ g: f, m: M4(x, y - 0.3, z, i), tint: 0.78 + 0.28 * ((i * 3) % 5) / 5 }); bark.push({ g: t, m: M4(x, y - 0.3, z, i) }); }
-    facets(G, sage, "skSage", "#8a9870"); facets(G, fol, "skPine", "#3a5a3c"); facets(G, bark, "skBark", "#4a3c30"); }
+    facets(G, sage, "skSage", "#8a9870"); // (the pines cast no shadows: low-poly cones laid long, jagged dark slashes across the floor and down the walls that read as
+    // cracks and gashes in the rock, Sinks review 5)
+    facets(G, fol, "skPine", "#3a5a3c", false); facets(G, bark, "skBark", "#4a3c30", false); }
   const skies = { day: skyPl(G, "day", "#5a8ec8", 0, 150, 1700, 1300, -300), dusk: skyPl(G, "dusk", "#4a5a8a", 0, 150, 1699, 1300, -300) };
   b.build(G, true); noInk(G);
   // ---- where grass grows: a lookup grid over the floor (flat ground, out of the water, the channel and the deck) ----

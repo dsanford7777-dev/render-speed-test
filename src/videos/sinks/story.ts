@@ -113,14 +113,8 @@ const W3 = (x: number, y: number, z: number): V3 => Cn(x, y, z);
 const SET_CX = Cn(0, 0, 0)[0];
 
 // ---------------- spray and mist ----------------
-const WHITE: [number, number, number] = [0.94, 0.95, 0.96];
-/** spray where the river drops into the cave mouth (more of it in a flood) */
-const spray = (tt: number, n: number, big = 1): Puff[] => Array.from({ length: n }, (_, q) => { const u = (q / n + tt * 0.35) % 1, x = CAVE.x + (((q * 0.618) % 1) - 0.5) * (CAVE.w - 1.5);
-  return { p: W3(x, 0.15 + u * 0.7 * big, CAVE.z - 1.2 + u * 0.8), s: (0.35 + 0.7 * u) * big, c: WHITE, a: 0.35 * (1 - u) }; });
-/** a flood breaking white where it meets both banks above the Sinks */
-const bankFoam = (tt: number): Puff[] => Array.from({ length: 24 }, (_, q) => { const side = q % 2 ? 1 : -1, z = -6 + (q >> 1) * 2.9 + 0.8 * Math.sin(tt * 1.3 + q), u = (tt * 0.5 + q * 0.37) % 1;
-  return { p: W3(riverX(z) + side * (RIVER_HW + 0.9), FLOOD_Y + 0.1 + 0.25 * u, z), s: 0.8 + 0.6 * u, c: WHITE, a: 0.32 * (1 - u) }; });
-/** the Rise welling up: faint boils of mist on cold mornings are not used; instead nothing (the water's own rings move) */
+// none (Sinks review 5): round white sprite puffs over the water at the cave mouth read as blobs and smudges, some hanging in
+// the air in front of the rock. Foam is drawn in the water's own shader, in thin lines along the flow, and nowhere else.
 
 // ---------------- where things stand ----------------
 // the Sinks: the cave's middle on the water, the mouth's opening (its middle), the -x bank (screen right) above it
@@ -143,7 +137,19 @@ const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1, dz = -1, up 
 /** the geologist presenting at the visitor centre's board: standing to the board's right (screen right), pointing up at it */
 const GEO: V3 = Rm(MAP.x - 1.55, 0, ROOM.z1 - 0.75);
 // (the same calm smile in both board shots: "set" read as angry V brows and an O mouth over the beard)
-const presenter = (k: number): Person3 => P("sci2", GEO, "smile", 1, { heading: Math.PI + 0.35, hw: [Rm(MAP.x - 0.9, 1.75 - 0.15 * k, ROOM.z1 - 0.35)] });
+const presenter = (): Person3 => P("sci2", GEO, "smile", 1, { heading: Math.PI + 0.35, hw: [Rm(MAP.x - 0.9, 1.75, ROOM.z1 - 0.35)] });
+/** a point on the board's page (texture pixels, 1300 x 880) in the room */
+const PAGE = (px: number, py: number): V3 => Rm(MAP.x + MAP.w / 2 - (px / 1300) * MAP.w, MAP.y + MAP.h / 2 - (py / 880) * MAP.h, ROOM.z1 - 0.16);
+/** at the map (shot 24): on the board's left (screen left), a step in from its edge, his hand on the dashed route where it
+ *  dips just left of the red "?" (page (560, 525)). From the board's right side his arm ended on the hatched band in its
+ *  corner, pointing at nothing, and the route was too far for an arm to reach (Sinks review 5); on this side the route runs
+ *  low, near his shoulder, and his head stays clear under the river line */
+const GEO_MAP: V3 = Rm(MAP.x + 0.88, 0, ROOM.z1 - 0.75), ROUTE: V3 = PAGE(560, 525);
+/** the second geologist at the rock page (shot 25: "Geologists think..."): the fair-haired scientist, at the board's right
+ *  (where his colleague stood in shot 19), his hand on the cracks in its lower right (page (1110, 670)) */
+const GEO_ROCK: V3 = Rm(MAP.x - 1.55, 0, ROOM.z1 - 0.75), CRACKS: V3 = PAGE(1110, 670);
+/** wide on the board with the presenter in front of its left half: the whole board centred, a margin either side */
+const wideBoardL = (s: ShotDef, f: number): Cam => mv(s, f, { pos: Rm(MAP.x + 0.1 + 0.3, 1.5, ROOM.z1 - 9.5), look: Rm(MAP.x + 0.1, 1.42, ROOM.z1), fov: 50, roll: -0.02 }, { pos: Rm(MAP.x + 0.1 - 0.1, 1.46, ROOM.z1 - 9.0), look: Rm(MAP.x + 0.1, 1.42, ROOM.z1), fov: 50, roll: 0.015 });
 /** wide on the board and the geologist beside it (side: which way the camera drifts) */
 // (further back and centred nearer the board: the whole VISITOR CENTER plank and the board's frame stay inside the frame with a
 // margin on the left, the geologist's head still left of the Like / Share column)
@@ -156,14 +162,14 @@ const HOOK_A: Shot = { pos: W3(riverX(-20) + 0.6, 1.4, -20), look: W3(CAVE.x, 2.
 const HOOK_B: Shot = { pos: W3(riverX(9) + 0.3, 1.7, 9), look: W3(CAVE.x, 2.0, CAVE.z), fov: 50, roll: -0.03 };
 function hookSt(s: ShotDef | null, f: number): St3 {
   const cam = s ? move(HOOK_A, HOOK_B, f, 0, s.b, smooth, 0) : full(HOOK_A);
-  return { light: "canyon", dof: 0, focus: MOUTH, shadowR: 90, puffs: spray(t(f), 10), cam, subjects: [["the cave mouth", MOUTH, 1.2], ["the river", W3(riverX(20), 0.1, 20), 1]] };
+  return { light: "canyon", dof: 0, focus: MOUTH, shadowR: 90, cam, subjects: [["the cave mouth", MOUTH, 1.2], ["the river", W3(riverX(20), 0.1, 20), 1]] };
 }
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // This river runs straight into a cave...: low over the water, flying down it at the cave mouth
   hook: (s, f) => hookSt(s, f),
   // ...and disappears.: close at the mouth, the water dropping into the dark; the camera leans in after it
-  gone: (s, f) => ({ light: "canyon", dof: 0.3, focus: CAVEIN, puffs: spray(t(f), 12), cam: kick(mv(s, f, { pos: W3(CAVE.x + 1.2, 2.6, CAVE.z - 9), look: W3(CAVE.x, 0.8, CAVE.z + 3), fov: 46, roll: -0.04 }, { pos: W3(CAVE.x + 0.4, 2.0, CAVE.z - 5.5), look: W3(CAVE.x, 0.6, CAVE.z + 4), fov: 46, roll: 0.03 }), f, W(0, "disappears"), 0.8),
+  gone: (s, f) => ({ light: "canyon", dof: 0.3, focus: CAVEIN, cam: kick(mv(s, f, { pos: W3(CAVE.x + 1.2, 2.6, CAVE.z - 9), look: W3(CAVE.x, 0.8, CAVE.z + 3), fov: 46, roll: -0.04 }, { pos: W3(CAVE.x + 0.4, 2.0, CAVE.z - 5.5), look: W3(CAVE.x, 0.6, CAVE.z + 4), fov: 46, roll: 0.03 }), f, W(0, "disappears"), 0.8),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // You see, outside Lander, Wyoming...: the canyon from high up, the river running down it to the rib
   canyon: (s, f) => ({ light: "canyon", dof: 0, focus: W3(0, 6, 20), shadowR: 260, cam: mv(s, f, { pos: W3(14, 46, -110), look: W3(0, 4, 30), fov: 50, roll: 0.04 }, { pos: W3(8, 40, -92), look: W3(0, 4, 30), fov: 50, roll: -0.02 }),
@@ -177,31 +183,34 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   down: (s, f) => ({ light: "canyon", dof: 0, focus: W3(0, 6, RIB.z), shadowR: 160, cam: mv(s, f, { pos: W3(-16, 15, -52), look: W3(1, 2, RIB.z - 6), fov: 50, roll: -0.05 }, { pos: W3(-13, 13.5, -40), look: W3(1, 2, RIB.z - 6), fov: 50, roll: 0.02 }),
     subjects: [["the river", W3(riverX(-10), 0.1, -10), 2], ["the cliff", W3(0, 10, RIB.z), 3]] }),
   // ...and hits a wall of limestone.: the rib across the canyon, the river running into its foot
-  wall: (s, f) => ({ light: "canyon", dof: 0, focus: W3(0, 8, RIB.z), shadowR: 120, puffs: spray(t(f), 8),
-    cam: kick(mv(s, f, { pos: W3(-9, 3.4, -14), look: W3(1, 9, RIB.z + 2), fov: 54, roll: 0.05 }, { pos: W3(-7, 3.2, -8), look: W3(1, 9, RIB.z + 2), fov: 54, roll: -0.02 }), f, W(1, "limestone"), 0.9),
+  wall: (s, f) => ({ light: "canyon", dof: 0, focus: W3(0, 8, RIB.z), shadowR: 120,
+    // (Sinks review 5: from low down and aimed up at the wall the mouth sat 60-72 % down, under the "A WALL OF LIMESTONE"
+    // caption: from higher and further back, aimed lower, the river going into the mouth sits above the captions' 61 %)
+    cam: kick(mv(s, f, { pos: W3(-9, 8.5, -26), look: W3(1, 4.2, RIB.z + 2), fov: 54, roll: 0.05 }, { pos: W3(-7.5, 8.0, -21), look: W3(1, 4.2, RIB.z + 2), fov: 54, roll: -0.02 }), f, W(1, "limestone"), 0.9),
     subjects: [["the cliff", W3(-6, 10, RIB.z - 1), 3], ["the cave mouth", MOUTH, 1.2]] }),
   // The whole river pours into a cavern called the Sinks.: from the bank beside the mouth, the river going in
-  pours: (s, f) => ({ light: "canyon", dof: 0.2, focus: MOUTH, puffs: spray(t(f), 14), cam: kick(mv(s, f, { pos: W3(-9.5, 3.0, CAVE.z - 10), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: -0.04 }, { pos: W3(-8.6, 2.6, CAVE.z - 8.5), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: 0.03 }), f, W(2, "sinks"), 0.8),
+  pours: (s, f) => ({ light: "canyon", dof: 0.2, focus: MOUTH, cam: kick(mv(s, f, { pos: W3(-9.5, 3.0, CAVE.z - 10), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: -0.04 }, { pos: W3(-8.6, 2.6, CAVE.z - 8.5), look: W3(CAVE.x - 0.5, 1.0, CAVE.z + 1), fov: 46, roll: 0.03 }), f, W(2, "sinks"), 0.8),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // And a quarter mile down the canyon...: from over the rib, flying down the canyon to the Rise
   quarter: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 300, noOutlet: true, cam: move({ pos: W3(4, 58, 14), look: W3(2, 0, 150), fov: 52, roll: 0.04 }, { pos: W3(0, 40, 330), look: W3(RISE[0], RISE_Y, RISE[2]), fov: 52, roll: -0.03 }, f, s.a, s.b, smooth, 0),
     subjects: [["the canyon", L3(W3(2, canyonY(2, 160) + 1, 160), POOL, smooth((f - s.a) / Math.max(1, s.b - s.a))), 3]] }),
   // ...a calm pool wells up out of the ground.: the Rise from above its far edge, the water stirring, the deck beyond
-  pool: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 70, cam: mv(s, f, { pos: W3(RISE[0] + 4, RISE_Y + 9, RISE[2] + 22), look: add(POOL, 0, 0, -3), fov: 48, roll: 0.04 }, { pos: W3(RISE[0] + 2.5, RISE_Y + 7.5, RISE[2] + 19), look: add(POOL, 0, 0, -3), fov: 48, roll: -0.02 }),
+  pool: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 70, noOutlet: true, cam: mv(s, f, { pos: W3(RISE[0] + 4, RISE_Y + 9, RISE[2] + 22), look: add(POOL, 0, 0, -3), fov: 48, roll: 0.04 }, { pos: W3(RISE[0] + 2.5, RISE_Y + 7.5, RISE[2] + 19), look: add(POOL, 0, 0, -3), fov: 48, roll: -0.02 }),
     subjects: [["the pool", POOL, 3]] }),
   // It's called the Rise...: low over the water, the deck across the pool
   rise: (s, f) => ({ light: "canyon", dof: 0.1, focus: W3(RISE[0], DECK.y + 0.6, DECK.z1), shadowR: 60, cam: kick(mv(s, f, { pos: W3(RISE[0] + 2.5, RISE_Y + 1.6, RISE[2] + 6), look: W3(RISE[0], DECK.y + 0.3, DECK.z1), fov: 48, roll: -0.04 }, { pos: W3(RISE[0] + 1.6, RISE_Y + 1.5, RISE[2] + 3.5), look: W3(RISE[0], DECK.y + 0.3, DECK.z1), fov: 48, roll: 0.03 }), f, W(3, "rise"), 0.8),
     subjects: [["the deck", W3(RISE[0], DECK.y + 0.5, DECK.z1), 1]] }),
   // ...and it's full of giant trout.: looking down into the clear water, the trout turning below
   // three big trout slide through the middle of the frame, close under the surface
-  trout: (s, f) => { const FISH = W3(RISE[0] - 0.4, RISE_Y, DECK.z1 + 1.5), AT = add(FISH, 0, 0, -1.1);
-    // from across the water: the fish big in the clear water in front, a visitor at the deck's rail just behind them (a person beside them shows how big they are)
-    // (an anonymous visitor, nobody from the story: she stands at the rail beside the fish, turned to them and pointing down at them)
-    // (drawn in profile, turned to the fish, one arm out and down over the rail at them: front-on with her arms at her
-    // sides she smiled at the camera and nothing tied her to the trout)
-    const VIS = dk(RISE[0] - 1.15, RZ);
-    return { light: "canyon", dof: 0, focus: FISH, shadowR: 30, troutAt: AT, people: [P("visitor", VIS, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(VIS, 0.85, 0.5, 0.2) } })],
-      cam: mv(s, f, { pos: add(FISH, 0.35, 5.6, 8.4), look: add(FISH, 0, 0.5, -1.3), fov: 40, roll: 0.04 }, { pos: add(FISH, 0.25, 5.3, 7.8), look: add(FISH, 0, 0.5, -1.3), fov: 40, roll: -0.03 }),
+  trout: (s, f) => {
+    // (Sinks review 5, the third try: seen from over the water he faced the rail, and with the fish 2.5 m below his shoulder
+    // his short arm pointing at them hung down his front. Now the camera stands up behind the deck looking out over the
+    // pool, the sun behind it: the visitor at the rail big on the left, side-on, facing the water (screen right), one arm out
+    // and down over the rail; the trout beyond him in the clear water lower right, on the line of his arm)
+    const C0 = RISE[0] - 1.0, VIS = dk(C0 + 0.6, RZ + 0.25), AT = W3(C0 - 0.55, RISE_Y, DECK.z1 + 2.25);
+    return { light: "canyon", dof: 0, focus: AT, shadowR: 30, troutAt: AT, people: [P("visitor", VIS, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(AT, 0.15, 0, -0.62) } })], // (his hand on the line down to the nearest fish)
+      // (the fish seen between the rail's bars, a little below his shoulder on screen, so his arm runs out and down to them)
+      cam: mv(s, f, { pos: W3(C0 + 0.1, DECK.y + 4.7, DECK.z1 - 4.9), look: W3(C0, DECK.y - 1.2, DECK.z1 + 1.5), fov: 42, roll: 0.03 }, { pos: W3(C0, DECK.y + 4.55, DECK.z1 - 4.5), look: W3(C0, DECK.y - 1.2, DECK.z1 + 1.5), fov: 42, roll: -0.02 }),
       subjects: [["the trout", AT, 0.4], ["the visitor", head(VIS), 0.3]] }; },
   // Same river?: the map: the river going into the Sinks, the Rise a quarter mile on, between them only a dashed "?"
   same: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "map", key: KEY, cam: kick(boardCam(s, f), f, W(4, "river"), 0.8), subjects: [["the map", BOARD, 0.3]] }),
@@ -220,7 +229,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the scientist", head(S1), 0.25], ["the dye", POUR_TO, 0.4]] }; },
   // ...and waited.: the red water running into the cave mouth and gone
   waited: (s, f) => { const front = 16.5 + (W(4, "and") - 2 - SHOTS.find((x) => x.g === "dye")!.a - 3) * 0.28 + (f - s.a) * 0.28;
-    return { light: "canyon", dof: 0.2, focus: MOUTH, puffs: spray(t(f), 10), dye: { z0: Math.min(CAVE.z + 6, 15.6 + Math.max(0, f - s.a - 10) * 0.35), front: Math.min(front, CAVE.z + 8), a: 1 },
+    return { light: "canyon", dof: 0.2, focus: MOUTH, dye: { z0: Math.min(CAVE.z + 6, 15.6 + Math.max(0, f - s.a - 10) * 0.35), front: Math.max(front, CAVE.z + 14), a: 1 },
       cam: mv(s, f, { pos: W3(-5.5, 2.4, CAVE.z - 14), look: W3(CAVE.x, 0.7, CAVE.z + 1), fov: 46, roll: 0.04 }, { pos: W3(-4.6, 2.2, CAVE.z - 12), look: W3(CAVE.x, 0.7, CAVE.z + 1), fov: 46, roll: -0.03 }),
       subjects: [["the cave mouth", MOUTH, 1.2]] }; },
   // The dye did come up in the Rise.: hours later, the light low: red blooming up through the pool
@@ -237,10 +246,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "canyonlate", dof: 0, focus: W3(x, 0, z + 40), shadowR: 120, noOutlet: true, cam: { pos: W3(x, canyonY(x, z) + 7, z), look: W3(x - 2, canyonY(x, z + 40) + 2, z + 40), fov: 54, roll: 0.06 * Math.sin(u * 3) },
       subjects: [["the canyon floor", W3(x - 2, canyonY(x, z + 30), z + 30), 3]] }; },
   // And that wasn't the strangest part.: the second scientist, close, puzzled
-  strange: (s, f) => ({ light: "canyonlate", dof: 0.9, focus: head(R2), closeup: true, dyeR: { r: 11, a: 0.85 }, people: [P("sci2", R2, "smile_closed", 0, { heading: FACE_S, headTilt: 8 })], cam: close(s, f, R2, -1, W(6, "strangest"), 1),
+  strange: (s, f) => ({ light: "canyonlate", dof: 0.9, focus: head(R2), closeup: true, dyeR: { r: 11, a: 0.85 }, people: [P("sci2", R2, "nervous", 0, { heading: FACE_S, headTilt: -6 })], cam: close(s, f, R2, -1, W(6, "strangest"), 1),
     subjects: [["the scientist", head(R2), 0.25]] }),
   // More water comes out of the Rise...: the geologist at the visitor centre's board, pointing up at it
-  more: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "inout", key: KEY, people: [presenter(0)], cam: kick(wideBoard(s, f, 1), f, W(7, "more"), 0.8),
+  more: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "inout", key: KEY, people: [presenter()], cam: kick(wideBoard(s, f, 1), f, W(7, "more"), 0.8),
     subjects: [["the board", BOARD, 0.3], ["the geologist", head(GEO), 0.25]] }),
   // ...than ever goes into the Sinks.: in on the two arrows, the thin one in and the fat one out
   arrows: (s, f) => ({ light: "board", dof: 0, focus: add(BOARD, 0.25, -0.2, 0), page: "inout", key: KEY, cam: boardCam(s, f, 0, 0.9), // (the whole board and its plaque, a margin on every side)
@@ -251,15 +260,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: kick(mv(s, f, { pos: add(BOARD, -1.04, -0.6, -1.85), look: add(BOARD, -1.04, -0.6, 0), fov: 46, roll: -0.015 }, { pos: add(BOARD, -1.04, -0.6, -1.72), look: add(BOARD, -1.04, -0.6, 0), fov: 46, roll: 0.01 }), f, W(7, "warmer"), 0.9),
     subjects: [["the thermometer", add(BOARD, -1.04, -0.55, 0), 0.2]] }),
   // So where does the extra water come from?: low round the Rise, the water welling up
-  extra: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 60, cam: orbit(s, f, add(POOL, 0, 0.3, 0), [150, 200], [14, 13], [2.2, 2.6], 48, [0.04, -0.03]), subjects: [["the pool", POOL, 3]] }),
+  extra: (s, f) => ({ light: "canyon", dof: 0, focus: POOL, shadowR: 60, noOutlet: true, cam: orbit(s, f, add(POOL, 0, 0.3, 0), [150, 200], [14, 13], [2.2, 2.6], 48, [0.04, -0.03]), subjects: [["the pool", POOL, 3]] }),
   // Where does the river go for all those hours?: back at the Sinks, leaning in on the dark
-  go: (s, f) => ({ light: "canyon", dof: 0.2, focus: CAVEIN, puffs: spray(t(f), 10), cam: mv(s, f, { pos: W3(CAVE.x - 1.0, 2.2, CAVE.z - 10), look: CAVEIN, fov: 46, roll: 0.04 }, { pos: W3(CAVE.x - 0.4, 1.8, CAVE.z - 6.5), look: CAVEIN, fov: 46, roll: -0.03 }),
+  go: (s, f) => ({ light: "canyon", dof: 0.2, focus: CAVEIN, cam: mv(s, f, { pos: W3(CAVE.x - 1.0, 2.2, CAVE.z - 10), look: CAVEIN, fov: 46, roll: 0.04 }, { pos: W3(CAVE.x - 0.4, 1.8, CAVE.z - 6.5), look: CAVEIN, fov: 46, roll: -0.03 }),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // Nobody knows the exact route.: the map: the dashed line and the "?"
-  route: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "map", key: KEY, people: [presenter(1)], cam: kick(wideBoard(s, f, -1), f, W(9, "nobody"), 0.8),
-    subjects: [["the map", BOARD, 0.3], ["the geologist", head(GEO), 0.25]] }),
+  route: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "map", key: KEY, people: [P("sci2", GEO_MAP, "smile", -1, { heading: Math.PI - 0.35, hw: [ROUTE] })], cam: kick(wideBoardL(s, f), f, W(9, "nobody"), 0.8),
+    subjects: [["the map", BOARD, 0.3], ["the geologist", head(GEO_MAP), 0.25]] }),
   // Geologists think it winds through cracks in rock over 300 million years old...: the canyon cut open: beds, cracks, "?"
-  cracks: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "rock", key: KEY, cam: kick(boardCam(s, f), f, W(9, "cracks"), 0.8), subjects: [["the board", BOARD, 0.3]] }),
+  // (Sinks review 5: "Geologists think..." over the board alone, nobody in the shot: a second geologist stands at it, pointing at
+  // the cracks, on the other side of the board from his colleague at the map one cut earlier, so the cut is not the same picture)
+  cracks: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "rock", key: KEY, people: [P("sci1", GEO_ROCK, "smile", 1, { heading: Math.PI + 0.35, hw: [CRACKS] })],
+    cam: kick(wideBoard(s, f, -1), f, W(9, "cracks"), 0.8),
+    subjects: [["the board", BOARD, 0.3], ["the geologist", head(GEO_ROCK), 0.25]] }),
   // ...over 300 million years old,: in close on the cracks and the "?"
   deep: (s, f) => ({ light: "board", dof: 0, focus: add(BOARD, 0, -0.05, 0), page: "rock", key: KEY, // (the "?" sits between the 300 MILLION pill and the captions: the pill covered its top; the title stays out of the frame)
     cam: kick(mv(s, f, { pos: add(BOARD, -0.15, -0.33, -2.55), look: add(BOARD, 0, -0.33, 0), fov: 40, roll: -0.02 }, { pos: add(BOARD, -0.05, -0.33, -2.4), look: add(BOARD, 0, -0.33, 0), fov: 40, roll: 0.015 }), f, W(9, "300"), 0.9),
@@ -268,7 +281,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   follow: (s, f) => ({ light: "canyon", dof: 0.2, focus: CAVEIN, cam: move({ pos: W3(CAVE.x + 0.6, 2.0, CAVE.z - 7.5), look: CAVEIN, fov: 46, roll: 0.03 }, { pos: W3(CAVE.x + 0.2, 1.7, CAVE.z - 3.6), look: add(CAVEIN, 0, -0.1, 1), fov: 46, roll: -0.03 }, f, s.a, s.b, smooth, 0),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // In spring floods, the cave can't swallow it all...: the river high and brown, piling up white at the mouth
-  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, puffs: [...spray(t(f), 22, 1.7), ...bankFoam(t(f))], cam: kick(mv(s, f, { pos: W3(-1, 13, CAVE.z - 32), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: -0.04 }, { pos: W3(-0.5, 12, CAVE.z - 29), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: 0.03 }), f, W(10, "swallow"), 0.9),
+  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, cam: kick(mv(s, f, { pos: W3(-1, 13, CAVE.z - 32), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: -0.04 }, { pos: W3(-0.5, 12, CAVE.z - 29), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: 0.03 }), f, W(10, "swallow"), 0.9),
     subjects: [["the cave mouth", add(MOUTH, 0, FLOOD_Y, 0), 1.2]] }),
   // ...and the river spills down a channel...: following the overflow running past the end of the rib
   spill: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), z = 36 + 15 * u, ci = OVER.findIndex(([, oz]) => oz > z), [ax, az] = OVER[Math.max(0, ci - 1)], [bx, bz] = OVER[Math.max(1, ci)], x = ax + (bx - ax) * ((z - az) / (bz - az));
@@ -292,12 +305,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the visitor", head(T1), 0.25], ["the local", head(L1), 0.25]] }; },
   // the end card: the local and the visitor, the subscribe card over them, held to the last frame
   // (half a step apart: the tourist a little further right and back, the local a little left, so the brims never meet)
-  end: (s, f) => { const T2 = gC(L1[0] - SET_CX + 0.84, L1[2] - 0.65), LE = gC(L1[0] - SET_CX - 0.14, L1[2]), mid = L3(T2, LE, 0.5), back = false; void hookSt;
-    // the two shoulder to shoulder right of centre (local at ~57 %, visitor at ~76 %), open grass on the left for the mascot
-    const hold: Cam = { pos: add(L1, -0.25, 1.9, 8.0), look: add(L1, -0.25, 1.45, 0), fov: 46, roll: 0.02 }; // (their hats well below the card)
+  // (Sinks review 5: from 8 m the local stood at the centre, his brim under the mascot's thumbs-up arm, and the tourist's brim
+  // reached into the Like / Share column. From 11.2 m both are smaller, the local at ~59 % and the tourist at ~76 %, half a
+  // step behind him, every brim clear of the mascot, of each other and of the column right of 84 %)
+  end: (s, f) => { const T2 = gC(L1[0] - SET_CX + 0.86, L1[2] - 0.6), LE = gC(L1[0] - SET_CX - 0.14, L1[2]), mid = L3(T2, LE, 0.5), back = false; void hookSt;
+    // the two shoulder to shoulder right of centre, open grass on the left for the mascot
+    const hold: Cam = { pos: add(LE, -0.45, 1.95, 11.2), look: add(LE, -0.45, 1.4, 0), fov: 46, roll: 0.02 }; // (their hats well below the card)
     // the card shot holds to the last frame (no swing back)
     const cam = move({ ...hold, pos: add(hold.pos, 0.25, 0.05, 0.5) }, hold, f, s.a, s.a + 24, smooth, 0);
-    return { light: "canyon", dof: back ? 0 : 0.4, focus: back ? MOUTH : head(mid), puffs: spray(t(f), 10), cam,
+    return { light: "canyon", dof: back ? 0 : 0.4, focus: back ? MOUTH : head(mid), cam,
       people: back ? [] : [P("tourist", T2, "grin", 0, { heading: FACE_S + 0.15 }), P("local", LE, "smile", 0, { heading: FACE_S - 0.15 })],
       subjects: back ? [] : [["the visitor", head(T2), 0.25], ["the local", head(LE), 0.25]] }; },
 };
