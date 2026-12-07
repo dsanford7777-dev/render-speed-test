@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { puffTex } from "../frozen/paint";
-import { V3, FPS, SET, CANYON_SUN, canyonY, riverX, RIVER_HW, RIB, RISE, RISE_R, RISE_Y, DECK, WATER_Y, FLOOD_Y } from "./place";
+import { V3, FPS, SET, CANYON_SUN, canyonY, riverX, RIVER_HW, RIB, CAVE, RISE, RISE_R, RISE_Y, DECK, WATER_Y, FLOOD_Y } from "./place";
 import { buildCanyon, buildRoom, CanyonSet, RoomSet } from "./ssets";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -47,10 +47,11 @@ type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
-  sci1: who({ jacket: "#b8643a", plaid: "#5a2a1e", pants: "#3a4a6a", boots: "#5a3a24", hat: "cap", cap: "#2f5a3a", buttons: "#b8643a", skin: "#f0d2b0", moustache: "#5a4030", shirt: "#e8dcc4" }, 901, "sci1"),
+  // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
+  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
   sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
-  // a visitor today (yellow visor, loud orange shirt: nothing like the channel mascot), and a local in a work jacket and hat
-  tourist: who({ jacket: "#f08a2c", plaid: "#c8401e", pants: "#c8b48a", boots: "#e8e4dc", hat: "visor", cap: "#f2d23a", buttons: "#f08a2c", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
+  // a visitor today (yellow visor, bright teal shirt: nothing like the channel mascot or the scientists), and a local in a work jacket and hat
+  tourist: who({ jacket: "#2ab0c8", pants: "#c8b48a", boots: "#e8e4dc", hat: "visor", cap: "#f2d23a", buttons: "#2ab0c8", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
   local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4" }, 904, "local"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
@@ -126,18 +127,26 @@ export class SkWorld {
       const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0);
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
       C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
+      // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
+      { const dIn = dy && dy.a > 0 && dy.front > CAVE.z - 2 ? dy.a : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
       (C.outlet.material as THREE.MeshBasicMaterial).color.setRGB(...((dr && dr.a > 0.2 ? [1, 0.55 + 0.45 * (1 - dr.a), 0.6 + 0.4 * (1 - dr.a)] : [1, 1, 1]) as [number, number, number]));
       // the trout: slow circles at different depths in the Rise, each its own pace
       C.trout.forEach((m, i) => { const a = t * (0.12 + 0.05 * (i % 4)) * (i % 2 ? 1 : -1) + i * 2.1, r = 2.5 + (i * 1.37) % (RISE_R - 4), x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
         m.position.set(x, RISE_Y - 0.3 - 0.25 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, -(a + (i % 2 ? Math.PI / 2 : -Math.PI / 2)) + 0.12 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
       // a close look at the trout: three of them swim slowly through the middle of the shot, side by side
-      if (st.troutAt) for (let i = 0; i < 3; i++) { const [tx, ty, tz] = st.troutAt, hd = 0.5 + 0.25 * i, x = tx + (i - 1) * 0.5 + 0.4 * Math.sin(t * 0.35) - 0.2 * i * Math.sin(t * 0.7), z = tz + (i - 1) * 0.55 + 0.15 * Math.sin(t * 0.9 + i);
-        const m = C.trout[i]; m.position.set(x, ty - 0.2 - 0.18 * i, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - hd * 0.2 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.2 * i); }
+      // (a close look: five big trout together under the deck's rail, none at the frame's edges; the rest of the pool's fish are left out)
+      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 5) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, hd = 0.5 + 0.25 * i, x = tx + (i - 2) * 0.38 + 0.15 * Math.sin(t * 0.35 + i), z = tz + ((i * 0.618) % 1 - 0.5) * 0.55 + 0.12 * Math.sin(t * 0.9 + i);
+        m.position.set(x, ty - 0.05 - 0.04 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, Math.PI - hd * 0.25 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(1.3 + 0.12 * (i % 3)); });
+      else C.trout.forEach((m) => (m.visible = true));
       C.outlet.visible = !st.noOutlet;
       // the dye jug: held tipped over the water, a red stream from its mouth to the surface
       const jg = st.jug; C.jug.visible = !!jg; C.pour.visible = !!jg?.pour;
       if (jg) { C.jug.position.set(...jg.p); C.jug.rotation.set(0, jg.yaw, jg.tilt, "YXZ"); C.jug.updateMatrixWorld();
-        if (jg.pour) { const mouth = C.jug.localToWorld(V(0, 0.26, 0)), to = V(...jg.to!), d = to.clone().sub(mouth); C.pour.position.copy(mouth).addScaledVector(d, 0.5); C.pour.scale.set(1, d.length(), 1); C.pour.quaternion.setFromUnitVectors(this.up, d.clone().normalize()); } } }
+        // poured liquid leaves the spout moving a little sideways and falls, bending down to the water (never a stiff rod)
+        if (jg.pour) { const mouth = C.jug.localToWorld(V(0, 0.26, 0)), to0 = V(...jg.to!), hz = V(to0.x - mouth.x, 0, to0.z - mouth.z); const hl = Math.min(0.32, hz.length()); hz.normalize().multiplyScalar(hl);
+          const end = V(mouth.x + hz.x, to0.y, mouth.z + hz.z), ctl = V(mouth.x + hz.x * 0.85, mouth.y - 0.04, mouth.z + hz.z * 0.85), wob = 0.012 * Math.sin(t * 9);
+          const curve = new THREE.QuadraticBezierCurve3(mouth, ctl.add(V(wob, 0, -wob)), end); C.pour.geometry.dispose(); C.pour.geometry = new THREE.TubeGeometry(curve, 24, 0.032, 8, false);
+          C.pour.position.set(0, 0, 0); C.pour.scale.set(1, 1, 1); C.pour.quaternion.identity(); } } }
     if (set === "room") { const Rm = this.room;
       const pg = Rm.pages[st.page ?? "map"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
     // ---------------- props ----------------

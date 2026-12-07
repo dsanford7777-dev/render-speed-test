@@ -136,7 +136,7 @@ const boardCam = (s: ShotDef, f: number, dx = 0, z = 1): Cam => mv(s, f, { pos: 
 const close = (s: ShotDef, f: number, p: V3, side = 1, kickAt = -1, dz = -1): Cam => { const c = snap(add(p, 0.4 * side, 1.4, 3.2 * dz), add(p, 0, 1.22, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6); return kickAt >= 0 ? kick(c, f, kickAt, 0.8) : c; };
 /** the geologist presenting at the visitor centre's board: standing to the board's right (screen right), pointing up at it */
 const GEO: V3 = Rm(MAP.x - 1.55, 0, ROOM.z1 - 0.75);
-const presenter = (k: number): Person3 => P("sci2", GEO, k ? "neutral" : "smile", 1, { heading: Math.PI + 0.35, hw: [Rm(MAP.x - 0.9, 1.75 - 0.15 * k, ROOM.z1 - 0.35)] });
+const presenter = (k: number): Person3 => P("sci2", GEO, k ? "set" : "smile", 1, { heading: Math.PI + 0.35, hw: [Rm(MAP.x - 0.9, 1.75 - 0.15 * k, ROOM.z1 - 0.35)] });
 /** wide on the board and the geologist beside it (side: which way the camera drifts) */
 const wideBoard = (s: ShotDef, f: number, side: number): Cam => mv(s, f, { pos: Rm(MAP.x - 0.6 + 0.35 * side, 1.45, ROOM.z1 - 8.4), look: Rm(MAP.x - 0.6, 1.4, ROOM.z1), fov: 50, roll: 0.03 * side }, { pos: Rm(MAP.x - 0.6 - 0.1 * side, 1.4, ROOM.z1 - 7.9), look: Rm(MAP.x - 0.6, 1.4, ROOM.z1), fov: 50, roll: -0.02 * side });
 /** facing the camera from the -z side (heading 0 faces +z) */
@@ -184,21 +184,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the deck", W3(RISE[0], DECK.y + 0.5, DECK.z1), 1]] }),
   // ...and it's full of giant trout.: looking down into the clear water, the trout turning below
   // three big trout slide through the middle of the frame, close under the surface
-  trout: (s, f) => ({ light: "canyon", dof: 0, focus: add(POOL, 0, -0.5, 0), shadowR: 30, troutAt: add(POOL, 0.25, 0, 0.9), cam: mv(s, f, { pos: add(POOL, 0.3, 4.4, -3.6), look: add(POOL, 0.2, -0.5, 0.2), fov: 48, roll: 0.04 }, { pos: add(POOL, 0.2, 4.0, -3.2), look: add(POOL, 0.2, -0.5, 0.2), fov: 48, roll: -0.03 }),
-    subjects: [["the trout", add(POOL, 0, -0.5, 0), 1.2]] }),
+  trout: (s, f) => { const FISH = W3(RISE[0] - 0.4, RISE_Y, DECK.z1 + 1.5), AT = add(FISH, 0, 0, -1.1);
+    // from across the water: the fish big in the clear water in front, a visitor at the deck's rail just behind them (a person beside them shows how big they are)
+    return { light: "canyon", dof: 0, focus: FISH, shadowR: 30, troutAt: AT, people: [P("tourist", R1, "grin", 0, { heading: FACE_S + 0.1 })],
+      cam: mv(s, f, { pos: add(FISH, 0.35, 5.6, 8.4), look: add(FISH, 0, 0.5, -1.3), fov: 40, roll: 0.04 }, { pos: add(FISH, 0.25, 5.3, 7.8), look: add(FISH, 0, 0.5, -1.3), fov: 40, roll: -0.03 }),
+      subjects: [["the trout", AT, 0.4], ["the visitor", head(R1), 0.3]] }; },
   // Same river?: the map: the river going into the Sinks, the Rise a quarter mile on, between them only a dashed "?"
   same: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "map", key: KEY, cam: kick(boardCam(s, f), f, W(4, "river"), 0.8), subjects: [["the map", BOARD, 0.3]] }),
   // In 1983, scientists...: two scientists on the bank above the Sinks, the jug of dye at their feet... in his hands
   sci: (s, f) => { const hand = add(S1, 0.42, 1.0, -0.15);
     return { light: "canyon", dof: 0.4, focus: head(L3(S1, S2, 0.5)), jug: { p: add(hand, 0, 0.1, 0), tilt: 0, yaw: 0, pour: false },
-      people: [P("sci1", S1, "neutral", -1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2, "smile_closed", 1, { hw: [add(S2, 0.75, 1.35, 0.35)], heading: FACE_N + 0.6 })],
+      people: [P("sci1", S1, "set", -1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2, "smile", 1, { hw: [add(S2, 0.75, 1.35, 0.35)], heading: FACE_N + 0.6 })],
       cam: kick(mv(s, f, { pos: add(L3(S1, S2, 0.5), 1.6, 1.6, -6.2), look: add(L3(S1, S2, 0.5), 0, 1.55, 0), fov: 46, roll: 0.04 }, { pos: add(L3(S1, S2, 0.5), 1.4, 1.55, -5.7), look: add(L3(S1, S2, 0.5), 0, 1.55, 0), fov: 46, roll: -0.03 }), f, W(4, "1983"), 0.8),
       subjects: [["the scientist", head(S1), 0.25], ["his colleague", head(S2), 0.25]] }; },
   // ...poured bright red dye into the Sinks...: the jug tipped, the red stream, the red running off toward the cave
   dye: (s, f) => { const k = smooth((f - s.a) / 6), hand = add(S1, 0.42, 1.05, -0.1), front = 16.5 + Math.max(0, f - s.a - 3) * 0.28;
     return { light: "canyon", dof: 0.2, focus: POUR_TO, jug: { p: add(hand, 0.12, 0.08, 0), tilt: -1.75 * k, yaw: 0, pour: k > 0.8, to: POUR_TO }, dye: { z0: 15.6, front, a: smooth((f - s.a - 4) / 6) },
-      people: [P("sci1", S1, "neutral", 1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2, "smile", 1, { heading: FACE_N + 0.6, extra: true })],
-      cam: mv(s, f, { pos: add(S1, 1.6, 1.8, -4.8), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, 0.2, 0), fov: 54, roll: -0.04 }, { pos: add(S1, 1.4, 1.7, -4.3), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, 0.2, 0), fov: 54, roll: 0.03 }),
+      people: [P("sci1", S1, "set", 1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", S2, "smile", 1, { heading: FACE_N + 0.6, extra: true })],
+      cam: mv(s, f, { pos: add(S1, 1.7, 3.4, -4.9), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, -0.55, 0), fov: 56, roll: -0.04 }, { pos: add(S1, 1.5, 3.2, -4.4), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, -0.55, 0), fov: 56, roll: 0.03 }),
       subjects: [["the scientist", head(S1), 0.25], ["the dye", POUR_TO, 0.4]] }; },
   // ...and waited.: the red water running into the cave mouth and gone
   waited: (s, f) => { const front = 16.5 + (W(4, "and") - 2 - SHOTS.find((x) => x.g === "dye")!.a - 3) * 0.28 + (f - s.a) * 0.28;
@@ -211,7 +214,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the pool", POOL, 3]] }),
   // But it took hours to travel a quarter mile...: the two scientists at the deck's rail, the red pool in front of them
   hours: (s, f) => ({ light: "canyonlate", dof: 0.4, focus: head(L3(R1, R2, 0.5)), dyeR: { r: 11, a: 0.9 },
-    people: [P("sci1", R1, "nervous", 1, { heading: FACE_S }), P("sci2", R2, "neutral", -1, { heading: FACE_S, headTilt: -6 })],
+    people: [P("sci1", R1, "nervous", 1, { heading: FACE_S }), P("sci2", R2, "shock", -1, { heading: FACE_S, headTilt: -6 })],
     cam: kick(mv(s, f, { pos: add(L3(R1, R2, 0.5), 0.4, 1.3, 4.6), look: add(L3(R1, R2, 0.5), 0, 1.15, 0), fov: 46, roll: 0.04 }, { pos: add(L3(R1, R2, 0.5), 0.1, 1.25, 4.1), look: add(L3(R1, R2, 0.5), 0, 1.15, 0), fov: 46, roll: -0.03 }), f, W(5, "hours"), 0.9),
     subjects: [["the scientist", head(R1), 0.25], ["his colleague", head(R2), 0.25]] }),
   // ...a trip that takes minutes above ground.: racing low down the canyon floor, along the dry channel, to the Rise
@@ -241,13 +244,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Geologists think it winds through cracks in rock over 300 million years old...: the canyon cut open: beds, cracks, "?"
   cracks: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: "rock", key: KEY, cam: kick(boardCam(s, f), f, W(9, "cracks"), 0.8), subjects: [["the board", BOARD, 0.3]] }),
   // ...over 300 million years old,: in close on the cracks and the "?"
-  deep: (s, f) => ({ light: "board", dof: 0, focus: add(BOARD, 0, -0.05, 0), page: "rock", key: KEY, cam: kick(mv(s, f, { pos: add(BOARD, -0.2, -0.25, -2.6), look: add(BOARD, 0, -0.25, 0), fov: 40, roll: -0.04 }, { pos: add(BOARD, -0.05, -0.25, -2.3), look: add(BOARD, 0, -0.25, 0), fov: 40, roll: 0.03 }), f, W(9, "300"), 0.9),
+  deep: (s, f) => ({ light: "board", dof: 0, focus: add(BOARD, 0, -0.05, 0), page: "rock", key: KEY, cam: kick(mv(s, f, { pos: add(BOARD, -0.2, -0.47, -2.6), look: add(BOARD, 0, -0.47, 0), fov: 40, roll: -0.04 }, { pos: add(BOARD, -0.05, -0.47, -2.3), look: add(BOARD, 0, -0.47, 0), fov: 40, roll: 0.03 }), f, W(9, "300"), 0.9),
     subjects: [["the cracks", add(BOARD, 0, -0.05, 0), 0.4]] }),
   // ...where no one can follow.: into the cave mouth until the dark fills the frame
   follow: (s, f) => ({ light: "canyon", dof: 0.2, focus: CAVEIN, cam: move({ pos: W3(CAVE.x + 0.6, 2.0, CAVE.z - 7.5), look: CAVEIN, fov: 46, roll: 0.03 }, { pos: W3(CAVE.x + 0.2, 1.7, CAVE.z - 3.6), look: add(CAVEIN, 0, -0.1, 1), fov: 46, roll: -0.03 }, f, s.a, s.b, smooth, 0),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // In spring floods, the cave can't swallow it all...: the river high and brown, piling up white at the mouth
-  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, puffs: spray(t(f), 22, 1.7), cam: kick(mv(s, f, { pos: W3(-7, 4.2, CAVE.z - 19), look: W3(CAVE.x + 2, 1.4, CAVE.z - 1), fov: 52, roll: -0.04 }, { pos: W3(-6, 3.9, CAVE.z - 17), look: W3(CAVE.x + 2, 1.4, CAVE.z - 1), fov: 52, roll: 0.03 }), f, W(10, "swallow"), 0.9),
+  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, puffs: spray(t(f), 22, 1.7), cam: kick(mv(s, f, { pos: W3(-3, 13, CAVE.z - 32), look: W3(6, 0, CAVE.z + 1), fov: 55, roll: -0.04 }, { pos: W3(-2.5, 12, CAVE.z - 29), look: W3(6, 0, CAVE.z + 1), fov: 55, roll: 0.03 }), f, W(10, "swallow"), 0.9),
     subjects: [["the cave mouth", add(MOUTH, 0, FLOOD_Y, 0), 1.2]] }),
   // ...and the river spills down a channel...: following the overflow running past the end of the rib
   spill: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), z = 36 + 15 * u, ci = OVER.findIndex(([, oz]) => oz > z), [ax, az] = OVER[Math.max(0, ci - 1)], [bx, bz] = OVER[Math.max(1, ci)], x = ax + (bx - ax) * ((z - az) / (bz - az));
@@ -264,15 +267,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // If you say "Popo Aggie"...: the visitor says it, beaming
   aggie: (s, f) => ({ light: "canyon", dof: 0.8, focus: head(T1), closeup: true, people: [P("tourist", T1, "grin", 0, { heading: FACE_N + 0.5 })], cam: close(s, f, T1, 1, W(11, "popo")), subjects: [["the visitor", head(T1), 0.25]] }),
   // ...locals know you're a tourist.: the local beside him, one eyebrow up
-  local: (s, f) => { const its = Wn(11, "it's", 2) + 1; if (f >= its) return { light: "canyon", dof: 0.8, focus: head(L1), closeup: true, people: [P("local", L1, "smile", 0, { heading: FACE_N + 0.2 })], cam: close({ ...s, a: its }, f, L1, -1), subjects: [["the local", head(L1), 0.25]] };
+  local: (s, f) => { const its = Wn(11, "it's", 2) + 1; if (f >= its) return { light: "canyon", dof: 0.8, focus: head(L1), closeup: true, people: [P("local", L1, "smile", 0, { heading: FACE_N + 0.2 })], cam: snap(add(L1, -0.4, 1.62, -3.2), add(L1, 0, 1.44, 0), f, its, { fov: 44, roll: -0.05 }, 1.5, 6), subjects: [["the local", head(L1), 0.25]] }; // (framed a little lower: his hat clear of the name label)
     return { light: "canyon", dof: 0.5, focus: head(L3(T1, L1, 0.5)), people: [P("tourist", T1, "grin", -1, { heading: FACE_N + 0.5 }), P("local", L1, "smile", 1, { heading: FACE_N + 0.5 })],
     cam: kick(mv({ ...s, b: its }, f, { pos: add(L3(T1, L1, 0.5), 1.9, 1.5, -4.6), look: add(L3(T1, L1, 0.5), 0, 1.22, 0), fov: 46, roll: -0.04 }, { pos: add(L3(T1, L1, 0.5), 1.6, 1.45, -4.2), look: add(L3(T1, L1, 0.5), 0, 1.22, 0), fov: 46, roll: 0.03 }), f, W(11, "tourist"), 0.8),
     subjects: [["the visitor", head(T1), 0.25], ["the local", head(L1), 0.25]] }; },
-  // loop: back to the opening frame. The subscribe card plays here, over the river and the cave (open water on the left)
-  end: (s, f) => { const T2 = add(L1, 0.75, 0, -0.4), mid = L3(T2, L1, 0.5), back = f >= s.b - 10, c0 = hookSt(null, 0).cam;
+  // the end card: the local and the visitor, the subscribe card over them, held to the last frame
+  end: (s, f) => { const T2 = add(L1, 0.75, 0, -0.4), mid = L3(T2, L1, 0.5), back = false; void hookSt;
     // the two shoulder to shoulder right of centre (local at ~57 %, visitor at ~76 %), open grass on the left for the mascot
-    const hold: Cam = { pos: add(L1, -0.25, 1.6, 8.0), look: add(L1, -0.25, 1.0, 0), fov: 46, roll: 0.02 };
-    const cam = !back ? move({ ...hold, pos: add(hold.pos, 0.25, 0.05, 0.5) }, hold, f, s.a, s.a + 24, smooth, 0) : move(hold, c0, f, s.b - 10, s.b - 3, smooth, 0);
+    const hold: Cam = { pos: add(L1, -0.25, 1.9, 8.0), look: add(L1, -0.25, 1.45, 0), fov: 46, roll: 0.02 }; // (their hats well below the card)
+    // the card shot holds to the last frame (no swing back)
+    const cam = move({ ...hold, pos: add(hold.pos, 0.25, 0.05, 0.5) }, hold, f, s.a, s.a + 24, smooth, 0);
     return { light: "canyon", dof: back ? 0 : 0.4, focus: back ? MOUTH : head(mid), puffs: spray(t(f), 10), cam,
       people: back ? [] : [P("tourist", T2, "grin", 0, { heading: FACE_S + 0.15 }), P("local", L1, "smile", 0, { heading: FACE_S - 0.15 })],
       subjects: back ? [] : [["the visitor", head(T2), 0.25], ["the local", head(L1), 0.25]] }; },
@@ -298,6 +302,7 @@ export const ITEMS = (): Item[] => ([
   { key: "sinks", kind: "stamp", text: "THE SINKS", f0: W(2, "sinks"), f1: B("pours"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "quarter", kind: "stamp", text: "1/4 MILE", f0: W(3, "quarter"), f1: B("quarter"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "rise", kind: "stamp", text: "THE RISE", f0: W(3, "rise"), f1: B("rise"), y: 21, rot: 3, bg: BLUE, fg: "#ffffff", size: 140 },
+  { key: "300", kind: "pill", text: "300 MILLION", sub: "years old", f0: W(9, "300"), f1: B("follow"), y: 21, size: 90 },
   { key: "1983", kind: "stamp", text: "1983", f0: W(4, "1983"), f1: B("sci"), y: 21.5, rot: -4, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "aggie", kind: "stamp", text: "“POPO AGGIE”", f0: W(11, "popo"), f1: W(11, "locals") - 2, y: 21, rot: -3, bg: RED, fg: "#ffffff", size: 120 },
   { key: "say", kind: "pill", text: "POPO AGIE", sub: "say: puh-POE-zha", f0: Wn(11, "it's", 2) + 2, f1: B("local"), y: 21, size: 90 },

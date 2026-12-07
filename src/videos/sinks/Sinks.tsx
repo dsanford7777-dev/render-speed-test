@@ -54,7 +54,7 @@ export const Sinks: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} gap={70} />
+      <SubscribeTag total={TOTAL} top={29} gap={90} tail={0} len={100} hold />
       {voice ? <Audio src={staticFile("sinks/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
