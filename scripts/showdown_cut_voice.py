@@ -1,24 +1,31 @@
 """Voice for a cut-down of the showdown episode: joins the cut's frame ranges of public/showdown/voice.mp3.
-usage: python3 scripts/showdown_cut_voice.py <folder> <Name>     e.g. showdowngpt ShowdownGpt
+usage: python3 scripts/showdown_cut_voice.py <folder> <Name> [episode]     e.g. showdowngpt ShowdownGpt
+episode (default showdown): the folder the cut comes from, e.g. covid for covidgrok CovidGrok covid
 Reads RANGES from src/videos/<folder>/<Name>.tsx (and the shared ranges from src/videos/showdown/Cut.tsx), checks that
 every join falls in a pause of the voice (measured on the sound itself), writes public/<folder>/voice.mp3."""
 import json, pathlib, re, subprocess, sys
 folder, name = sys.argv[1], sys.argv[2]
+EP = sys.argv[3] if len(sys.argv) > 3 else "showdown"
 FPS = 30
-cut = pathlib.Path("src/videos/showdown/Cut.tsx").read_text()
+cut = pathlib.Path(f"src/videos/{EP}/Cut.tsx").read_text()
 shared = {m.group(1): json.loads(m.group(2)) for m in re.finditer(r"export const (\w+): Range\[\] = (\[\[.*?\]\]);", cut)}
 src = pathlib.Path(f"src/videos/{folder}/{name}.tsx").read_text()
 expr = re.search(r"export const RANGES: Range\[\] = \[(.*)\];", src).group(1)
 expr = re.sub(r"\.\.\.(\w+)", lambda m: json.dumps(shared[m.group(1)])[1:-1], expr)
 ranges = json.loads("[" + expr + "]")
-tl = pathlib.Path("src/videos/showdown/timeline.ts").read_text()
+tl = pathlib.Path(f"src/videos/{EP}/timeline.ts").read_text()
 words = json.loads(re.search(r"export const WORDS: Word\[\] \| null = (\[.*?\]);", tl, re.S).group(1))
 # Sound trims per range (seconds): the aligned word times are up to 0.1 s off the sound, so a few joins take a
 # little more or less sound than their frames. pre: start that much earlier (mixed over the pause before it);
 # post: end that much later (negative: stop early, before the next word's first sound).
 TRIM = {(208, 323): (0, -0.05), (0, 323): (0, -0.05), (4359, 4541): (0.18, 0), (2341, 2483): (0, -0.02), (2483, 2954): (0.02, -0.12),
-        (405, 1541): (0, -0.06), (3830, 4075): (0, -0.14)}
-raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "public/showdown/voice.mp3", "-f", "s16le", "-ac", "1", "-ar", "22050", "-"], capture_output=True, check=True).stdout
+        (405, 1541): (0, -0.06), (3830, 4075): (0, -0.14),
+        # showdown2 (the new format: parts reordered, no fine print, ends on the question)
+        (0, 1541): (0, -0.06), (1541, 2341): (0.06, 0), (2341, 2954): (0, -0.12), (2954, 3590): (0.12, -0.06), (3590, 3830): (0.06, 0),
+        (4127, 4359): (0, -0.2), (4359, 4445): (0.2, 0),
+        # covid shorts (frames of public/covid/voice.mp3)
+        (1098, 1793): (0, -0.13), (1793, 2426): (0.15, 0), (2426, 2981): (0.02, -0.05), (2981, 3641): (0.07, 0), (4410, 4509): (0.01, 0), (4410, 4584): (0.01, 0)}
+raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"public/{EP}/voice.mp3", "-f", "s16le", "-ac", "1", "-ar", "22050", "-"], capture_output=True, check=True).stdout
 import struct, math
 smp = struct.unpack("<%dh" % (len(raw) // 2), raw)
 def rms(t0, t1):
@@ -41,6 +48,6 @@ for i, r in enumerate(ranges):
     at += (b - a) / FPS
 if bad: sys.exit("a join is not in a pause of the voice")
 out = pathlib.Path(f"public/{folder}"); out.mkdir(parents=True, exist_ok=True)
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "public/showdown/voice.mp3", "-filter_complex", f"{fc}{labels}amix=inputs={len(ranges)}:duration=longest:normalize=0[o]",
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"public/{EP}/voice.mp3", "-filter_complex", f"{fc}{labels}amix=inputs={len(ranges)}:duration=longest:normalize=0[o]",
                 "-map", "[o]", "-c:a", "libmp3lame", "-b:a", "192k", str(out / "voice.mp3")], check=True)
 print(f"{folder}: {len(ranges)} ranges, {total} frames = {total / FPS:.2f} s -> {out / 'voice.mp3'}")
