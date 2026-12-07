@@ -36,6 +36,11 @@ type Props = {
   hold?: boolean;    // keep the card, unfaded, to the very last frame (default false keeps every earlier Short as it was)
   feet?: number;     // the mascot's feet, % of height (overrides gap; default: under the card as before)
   scale?: number;    // the mascot's size (default 1)
+  mascotX?: number;   // where the mascot stands, % of the width (default: under the card's left half, as before). With `reach`, stand
+                     // him left of the card (about 14 %), so his head jumps up beside it, not into it
+  reach?: number;     // the mascot's longest arm, design units (about 280 = 0.6 m). A button further off than that is reached with a
+                     // jump: he springs up as he winds up, smacks it, and lands. Default: no limit, the arm stretches to the button as
+                     // in every earlier Short (Sinks review 6: with the card high and the mascot at 57 %, a stick arm as long as his body)
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
                      // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
@@ -50,10 +55,10 @@ export const subscribeAt = (slapFrame: number) => slapFrame - SLAP_TAP;
 // Layout: Shorts (portrait) as designed at 1080x1920; long-forms (landscape) scale everything by k, put the card in
 // the upper right, and mirror the mascot so he walks in from the right edge and slaps from the right of the button.
 type Lay = { W: number; H: number; k: number; cardX: number; cardY: number; S: number; CX: number; FEET: number; mir: boolean; cs: number };
-const layout = (W: number, H: number, top: number, gap = 0, feet?: number, scale = 1, cs = 1): Lay => {
+const layout = (W: number, H: number, top: number, gap = 0, feet?: number, scale = 1, cs = 1, mx?: number): Lay => {
   const land = W > H, k = land ? 0.72 : 1;
   const cardX = land ? W - 500 : W / 2, cardY = land ? 0.21 * H : (top / 100) * H;
-  return { W, H, k, cardX, cardY, S: 0.75 * k * scale, CX: cardX + (land ? 180 : -180) * k * cs, FEET: feet !== undefined ? (feet / 100) * H : cardY + (69 + 650) * k + gap, mir: land, cs };
+  return { W, H, k, cardX, cardY, S: 0.75 * k * scale, CX: mx !== undefined ? (mx / 100) * W : cardX + (land ? 180 : -180) * k * cs, FEET: feet !== undefined ? (feet / 100) * H : cardY + (69 + 650) * k + gap, mir: land, cs };
 };
 const CW = 900, CH = 1100, OX = 150, OY = 60;    // character canvas; canvas offset of design unit (0,0)
 
@@ -85,9 +90,13 @@ const palm = (g: CanvasRenderingContext2D, x: number, y: number, ang: number, sk
   g.restore();
 };
 
-const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay }> = ({ d, tap, slapAt, o, seed, op, L }) => {
+const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number }> = ({ d, tap, slapAt, o, seed, op, L, reach }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { S, CX, FEET, mir, W } = L;
+  // with a reach: how high he jumps (design units) so the button is within one arm of his shoulder, and how far up he is now
+  const SX = 380, SY = 600, btx = 300 + (mir ? CX - slapAt[0] : slapAt[0] - CX) / S, bty = 975 + (slapAt[1] - FEET) / S;
+  const need = reach === undefined ? 0 : Math.max(0, SY - bty - Math.sqrt(Math.max(0, reach * reach - (btx - SX) * (btx - SX))) + 10);
+  const lift = need * (d < 24 ? 0 : d < tap - 3 ? interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : d < tap + 6 ? 1 : Math.max(0, 1 - Easing.in(Easing.quad)((d - tap - 6) / 6)));
   const walkU = interpolate(d, [4, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const x = interpolate(walkU, [0, 1], [mir ? W + 260 * L.k : -260, CX], { easing: Easing.out(Easing.quad) });
   const walking = d < 24;
@@ -97,9 +106,10 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
     g.translate(OX, OY);
     const p = new Pen(g);
     if (walking) { bodySide(p, o, { phase: (d / 7.5) % 1, mode: "march", expr: "grin", seed }); return; }
-    const tx = 300 + (mir ? CX - slapAt[0] : slapAt[0] - CX) / S, ty = 975 + (slapAt[1] - FEET) / S;   // the button, in design units
+    const tx = btx, ty = bty + lift;   // the button, in design units (relative to him, up in the air when he jumps)
     if (d < tap + 12) {
-      const up: [number, number] = [tx + 30, ty - 170];
+      // the wind-up: above the button, or with a reach, one arm's length from the shoulder, up and back from the button
+      const ba = Math.atan2(ty - SY, tx - SX) - 0.45, up: [number, number] = reach === undefined ? [tx + 30, ty - 170] : [SX + 0.95 * reach * Math.cos(ba), SY + 0.95 * reach * Math.sin(ba)];
       let hand: [number, number];
       if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
       else if (d < tap) { const k = (d - (tap - 3)) / 3; hand = [up[0] + (tx - up[0]) * k, up[1] + (ty - up[1]) * k]; }
@@ -115,13 +125,13 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
     bodyFront(p, o, { mode: "stand", facing: 0, expr: "grin", hands: { r: th }, seed, headTilt: -0.06, blink: d > tap + 26 && d < tap + 30 ? 1 : 0 });
     thumb(g, th[0], th[1], o.skin ?? SKIN);
   });
-  return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975) * S }} />;
+  return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975 + lift) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1 }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const L = layout(width, height, top, gap, feet, scale, cardScale), k = L.k;
+  const L = layout(width, height, top, gap, feet, scale, cardScale, mascotX), k = L.k;
   const start = at ?? (total ?? 0) - tail - len, d = f - start;
   if (d < 0 || d >= len) return null;
 
@@ -164,7 +174,7 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
           </div>
         </div>
       </div>
-      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX, L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} /> : null}
+      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} /> : null}
       {smack ? (
         <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k * cardScale, top: L.cardY + (L.mir ? -20 : 69 - 130) * k * cardScale, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
       ) : null}

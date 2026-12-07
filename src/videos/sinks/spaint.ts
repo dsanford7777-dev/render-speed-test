@@ -13,6 +13,13 @@ export const caveTex = () => ctex("skCave", 512, 512, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
 });
 
+/** the ground's detail: fine grit and pebbles only (Sinks review 6). The Lake Peigneur ground texture this set used to share
+ *  carries 40 wandering dark strokes; on the dirt banks and the Rise's bed they read as scratched letters, graffiti or cracks */
+export const gritTex = () => ctex("skGrit", 1024, 1024, (g, r) => {
+  g.fillStyle = "#d8d4cc"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 5200; i++) { const v = 150 + r() * 105 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 14},${(0.25 + 0.5 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 7, 2 + r() * 5); }
+});
+
 /** a trout's side, seen from above: olive back, speckles, a pink stripe (alpha outside the fish) */
 export const troutTex = () => ctex("skTrout", 512, 128, (g, r) => {
   g.clearRect(0, 0, 512, 128);
