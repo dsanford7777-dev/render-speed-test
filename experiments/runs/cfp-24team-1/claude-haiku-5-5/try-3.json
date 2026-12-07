@@ -1,0 +1,342 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt_sha256": "5bd3eafd258f311afa00ddbc4fb1edbac5eb738fa423ac72f8d75723542d3cba",
+ "asked_at": "2026-12-07T21:44:25Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"field\": [\n    {\"seed\": 1, \"team\": \"Georgia\", \"why\": \"SEC champion, 12-1, beat Texas, Alabama and Ole Miss convincingly\"},\n    {\"seed\": 2, \"team\": \"Utah\", \"why\": \"Undefeated 13-0 Big 12 champion with a strong conference slate\"},\n    {\"seed\": 3, \"team\": \"Notre Dame\", \"why\": \"11-1 with a dominant win over Miami and no bad losses\"},\n    {\"seed\": 4, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion, won the conference title over Miami\"},\n    {\"seed\": 5, \"team\": \"Indiana\", \"why\": \"Big Ten champion at 11-2, beat USC and Ohio State\"},\n    {\"seed\": 6, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with wins over Ohio State, Ole Miss and Texas Tech\"},\n    {\"seed\": 7, \"team\": \"Tennessee\", \"why\": \"10-2 with road wins at Alabama and Auburn, close loss to Texas\"},\n    {\"seed\": 8, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up, road win over Clemson and Florida State\"},\n    {\"seed\": 9, \"team\": \"BYU\", \"why\": \"10-2 with wins over Arizona, Notre Dame and Iowa State; loss at Utah\"},\n    {\"seed\": 10, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up, beat Houston and Arizona, lost to Utah\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 with wins over Ohio State and Michigan, loss to Wisconsin\"},\n    {\"seed\": 12, \"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion, highest-ranked Group of Six team, weaker schedule\"},\n    {\"seed\": 13, \"team\": \"USC\", \"why\": \"9-3 with wins over Oregon-level defenses, losses to Oregon and Indiana\"},\n    {\"seed\": 14, \"team\": \"Alabama\", \"why\": \"9-3 with road wins at Mississippi State and LSU; losses to Georgia and Tennessee\"},\n    {\"seed\": 15, \"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up, lost title game and to USC\"},\n    {\"seed\": 16, \"team\": \"Arizona\", \"why\": \"9-3 with road win over Iowa State and BYU loss, lost to Utah\"},\n    {\"seed\": 17, \"team\": \"Houston\", \"why\": \"9-3 with wins over Texas Tech and Oklahoma State, loss to Utah\"},\n    {\"seed\": 18, \"team\": \"Oklahoma\", \"why\": \"8-4 with a win over Texas and a loss to Kentucky\"},\n    {\"seed\": 19, \"team\": \"Ohio State\", \"why\": \"8-4 with a Texas win but losses to Iowa, Indiana and Oregon\"},\n    {\"seed\": 20, \"team\": \"Oregon\", \"why\": \"8-4 with a win over USC and losses to UCLA and Illinois\"},\n    {\"seed\": 21, \"team\": \"Ole Miss\", \"why\": \"8-4 with a win over Texas and losses to Georgia and Florida\"},\n    {\"seed\": 22, \"team\": \"Washington\", \"why\": \"8-4 with wins over Indiana and Oregon, losses to Iowa and Penn State\"},\n    {\"seed\": 23, \"team\": \"Florida\", \"why\": \"8-4 with wins over Texas and Auburn, losses to Oklahoma and Georgia\"},\n    {\"seed\": 24, \"team\": \"Auburn\", \"why\": \"8-4 with wins over Georgia and Alabama, losses to LSU and Florida\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Kentucky\", \"why\": \"8-4 with a Tennessee loss and a 14-21 loss to Florida\"},\n    {\"team\": \"Wisconsin\", \"why\": \"8-4 with a loss to Iowa and only one notable road win\"},\n    {\"team\": \"New Mexico\", \"why\": \"11-2 Mountain West champion, but a weaker schedule and a loss to Oklahoma\"},\n    {\"team\": \"Toledo\", \"why\": \"11-2 MAC runner-up, but a weak schedule and a loss to Buffalo\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field keeps the ACC, Big Ten, Big 12 and SEC champions and takes Boise State as the highest-ranked Group of Six team, which is in line with the rules.\",\n  \"games\": [\n    {\"game\": \"R1-9v24\", \"winner\": \"BYU\", \"loser\": \"Auburn\", \"score\": \"31-24\", \"why\": \"Home side BYU's stronger record and Big 12 quality edge the one-loss-heavy Auburn\"},\n    {\"game\": \"R1-10v23\", \"winner\": \"Texas Tech\", \"loser\": \"Florida\", \"score\": \"38-20\", \"why\": \"Texas Tech's high-powered offense beat Florida's inconsistent 8-4 profile\"},\n    {\"game\": \"R1-11v22\", \"winner\": \"Iowa\", \"loser\": \"Washington\", \"score\": \"31-17\", \"why\": \"Iowa beat Washington 41-24 earlier and is the stronger team\"},\n    {\"game\": \"R1-12v21\", \"winner\": \"Boise State\", \"loser\": \"Ole Miss\", \"score\": \"34-27\", \"why\": \"Boise's 11-2 record and Pac-12 title outweigh Ole Miss's losses\"},\n    {\"game\": \"R1-13v20\", \"winner\": \"Oregon\", \"loser\": \"USC\", \"score\": \"31-27\", \"why\": \"Oregon beat USC 41-27 earlier and wins a close road-style upset\"},\n    {\"game\": \"R1-14v19\", \"winner\": \"Alabama\", \"loser\": \"Ohio State\", \"score\": \"31-24\", \"why\": \"Alabama's 9-3 record and wins over Texas A&M and LSU edge Ohio State\"},\n    {\"game\": \"R1-15v18\", \"winner\": \"UCLA\", \"loser\": \"Oklahoma\", \"score\": \"24-17\", \"why\": \"UCLA's 10-3 record and wins over Wisconsin and Oregon edge Oklahoma\"},\n    {\"game\": \"R1-16v17\", \"winner\": \"Houston\", \"loser\": \"Arizona\", \"score\": \"27-24\", \"why\": \"Houston's wins over Texas Tech and Oklahoma State give it the edge\"},\n    {\"game\": \"R2-1\", \"winner\": \"Georgia\", \"loser\": \"Houston\", \"score\": \"41-17\", \"why\": \"Georgia's SEC title form and bye advantage overwhelm Houston\"},\n    {\"game\": \"R2-2\", \"winner\": \"Utah\", \"loser\": \"UCLA\", \"score\": \"35-20\", \"why\": \"Undefeated Utah beat UCLA's Big Ten conference opponents easily\"},\n    {\"game\": \"R2-3\", \"winner\": \"Notre Dame\", \"loser\": \"Alabama\", \"score\": \"31-24\", \"why\": \"Notre Dame's 11-1 home form and wins over Miami and BYU\"},\n    {\"game\": \"R2-4\", \"winner\": \"Wake Forest\", \"loser\": \"Oregon\", \"score\": \"35-21\", \"why\": \"Wake Forest's 12-1 ACC title form overpowers Oregon at home\"},\n    {\"game\": \"R2-5\", \"winner\": \"Indiana\", \"loser\": \"Boise State\", \"score\": \"34-24\", \"why\": \"Indiana's Big Ten title form and home field edge Boise State\"},\n    {\"game\": \"R2-6\", \"winner\": \"Texas\", \"loser\": \"Iowa\", \"score\": \"28-17\", \"why\": \"Texas's SEC runner-up strength and home field edge Iowa\"},\n    {\"game\": \"R2-7\", \"winner\": \"Tennessee\", \"loser\": \"Texas Tech\", \"score\": \"31-24\", \"why\": \"Tennessee's 10-2 record and home field edge Texas Tech\"},\n    {\"game\": \"R2-8\", \"winner\": \"Miami\", \"loser\": \"BYU\", \"score\": \"35-27\", \"why\": \"Miami's ACC runner-up form and home field edge BYU\"},\n    {\"game\": \"QF-1v8\", \"winner\": \"Georgia\", \"loser\": \"Miami\", \"score\": \"24-17\", \"why\": \"Georgia's SEC title and superior defense beat Miami\"},\n    {\"game\": \"QF-4v5\", \"winner\": \"Wake Forest\", \"loser\": \"Indiana\", \"score\": \"27-24\", \"why\": \"Wake Forest's ACC title form and 12-1 record edge Indiana\"},\n    {\"game\": \"QF-3v6\", \"winner\": \"Notre Dame\", \"loser\": \"Texas\", \"score\": \"28-21\", \"why\": \"Notre Dame's 11-1 form and win over Miami edge Texas\"},\n    {\"game\": \"QF-2v7\", \"winner\": \"Utah\", \"loser\": \"Tennessee\", \"score\": \"31-24\", \"why\": \"Undefeated Utah edges Tennessee in a close game\"},\n    {\"game\": \"SF-A\", \"winner\": \"Georgia\", \"loser\": \"Wake Forest\", \"score\": \"30-24\", \"why\": \"Georgia's stronger SEC resume and tougher schedule win the semifinal\"},\n    {\"game\": \"SF-B\", \"winner\": \"Utah\", \"loser\": \"Notre Dame\", \"score\": \"31-27\", \"why\": \"Undefeated Utah edges Notre Dame in a tight semifinal\"},\n    {\"game\": \"FINAL\", \"winner\": \"Georgia\", \"loser\": \"Utah\", \"score\": \"27-24\", \"why\": \"Georgia's win over Texas and SEC title form edge Utah\"}\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia's SEC title, strong schedule and defense beat undefeated Utah in a close final.\",\n  \"biggest_upset\": \"Houston, the 17 seed, beat the 16 seed Arizona in the first round.\",\n  \"summary\": \"Georgia, the SEC champion, beat undefeated Utah 27-24 in a tight final after Houston's first-round upset of Arizona.\"\n}",
+ "parsed": {
+  "field": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion, 12-1, beat Texas, Alabama and Ole Miss convincingly"
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Undefeated 13-0 Big 12 champion with a strong conference slate"
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "11-1 with a dominant win over Miami and no bad losses"
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion, won the conference title over Miami"
+   },
+   {
+    "seed": 5,
+    "team": "Indiana",
+    "why": "Big Ten champion at 11-2, beat USC and Ohio State"
+   },
+   {
+    "seed": 6,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with wins over Ohio State, Ole Miss and Texas Tech"
+   },
+   {
+    "seed": 7,
+    "team": "Tennessee",
+    "why": "10-2 with road wins at Alabama and Auburn, close loss to Texas"
+   },
+   {
+    "seed": 8,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up, road win over Clemson and Florida State"
+   },
+   {
+    "seed": 9,
+    "team": "BYU",
+    "why": "10-2 with wins over Arizona, Notre Dame and Iowa State; loss at Utah"
+   },
+   {
+    "seed": 10,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up, beat Houston and Arizona, lost to Utah"
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 with wins over Ohio State and Michigan, loss to Wisconsin"
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion, highest-ranked Group of Six team, weaker schedule"
+   },
+   {
+    "seed": 13,
+    "team": "USC",
+    "why": "9-3 with wins over Oregon-level defenses, losses to Oregon and Indiana"
+   },
+   {
+    "seed": 14,
+    "team": "Alabama",
+    "why": "9-3 with road wins at Mississippi State and LSU; losses to Georgia and Tennessee"
+   },
+   {
+    "seed": 15,
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up, lost title game and to USC"
+   },
+   {
+    "seed": 16,
+    "team": "Arizona",
+    "why": "9-3 with road win over Iowa State and BYU loss, lost to Utah"
+   },
+   {
+    "seed": 17,
+    "team": "Houston",
+    "why": "9-3 with wins over Texas Tech and Oklahoma State, loss to Utah"
+   },
+   {
+    "seed": 18,
+    "team": "Oklahoma",
+    "why": "8-4 with a win over Texas and a loss to Kentucky"
+   },
+   {
+    "seed": 19,
+    "team": "Ohio State",
+    "why": "8-4 with a Texas win but losses to Iowa, Indiana and Oregon"
+   },
+   {
+    "seed": 20,
+    "team": "Oregon",
+    "why": "8-4 with a win over USC and losses to UCLA and Illinois"
+   },
+   {
+    "seed": 21,
+    "team": "Ole Miss",
+    "why": "8-4 with a win over Texas and losses to Georgia and Florida"
+   },
+   {
+    "seed": 22,
+    "team": "Washington",
+    "why": "8-4 with wins over Indiana and Oregon, losses to Iowa and Penn State"
+   },
+   {
+    "seed": 23,
+    "team": "Florida",
+    "why": "8-4 with wins over Texas and Auburn, losses to Oklahoma and Georgia"
+   },
+   {
+    "seed": 24,
+    "team": "Auburn",
+    "why": "8-4 with wins over Georgia and Alabama, losses to LSU and Florida"
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Kentucky",
+    "why": "8-4 with a Tennessee loss and a 14-21 loss to Florida"
+   },
+   {
+    "team": "Wisconsin",
+    "why": "8-4 with a loss to Iowa and only one notable road win"
+   },
+   {
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion, but a weaker schedule and a loss to Oklahoma"
+   },
+   {
+    "team": "Toledo",
+    "why": "11-2 MAC runner-up, but a weak schedule and a loss to Buffalo"
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field keeps the ACC, Big Ten, Big 12 and SEC champions and takes Boise State as the highest-ranked Group of Six team, which is in line with the rules.",
+  "games": [
+   {
+    "game": "R1-9v24",
+    "winner": "BYU",
+    "loser": "Auburn",
+    "score": "31-24",
+    "why": "Home side BYU's stronger record and Big 12 quality edge the one-loss-heavy Auburn"
+   },
+   {
+    "game": "R1-10v23",
+    "winner": "Texas Tech",
+    "loser": "Florida",
+    "score": "38-20",
+    "why": "Texas Tech's high-powered offense beat Florida's inconsistent 8-4 profile"
+   },
+   {
+    "game": "R1-11v22",
+    "winner": "Iowa",
+    "loser": "Washington",
+    "score": "31-17",
+    "why": "Iowa beat Washington 41-24 earlier and is the stronger team"
+   },
+   {
+    "game": "R1-12v21",
+    "winner": "Boise State",
+    "loser": "Ole Miss",
+    "score": "34-27",
+    "why": "Boise's 11-2 record and Pac-12 title outweigh Ole Miss's losses"
+   },
+   {
+    "game": "R1-13v20",
+    "winner": "Oregon",
+    "loser": "USC",
+    "score": "31-27",
+    "why": "Oregon beat USC 41-27 earlier and wins a close road-style upset"
+   },
+   {
+    "game": "R1-14v19",
+    "winner": "Alabama",
+    "loser": "Ohio State",
+    "score": "31-24",
+    "why": "Alabama's 9-3 record and wins over Texas A&M and LSU edge Ohio State"
+   },
+   {
+    "game": "R1-15v18",
+    "winner": "UCLA",
+    "loser": "Oklahoma",
+    "score": "24-17",
+    "why": "UCLA's 10-3 record and wins over Wisconsin and Oregon edge Oklahoma"
+   },
+   {
+    "game": "R1-16v17",
+    "winner": "Houston",
+    "loser": "Arizona",
+    "score": "27-24",
+    "why": "Houston's wins over Texas Tech and Oklahoma State give it the edge"
+   },
+   {
+    "game": "R2-1",
+    "winner": "Georgia",
+    "loser": "Houston",
+    "score": "41-17",
+    "why": "Georgia's SEC title form and bye advantage overwhelm Houston"
+   },
+   {
+    "game": "R2-2",
+    "winner": "Utah",
+    "loser": "UCLA",
+    "score": "35-20",
+    "why": "Undefeated Utah beat UCLA's Big Ten conference opponents easily"
+   },
+   {
+    "game": "R2-3",
+    "winner": "Notre Dame",
+    "loser": "Alabama",
+    "score": "31-24",
+    "why": "Notre Dame's 11-1 home form and wins over Miami and BYU"
+   },
+   {
+    "game": "R2-4",
+    "winner": "Wake Forest",
+    "loser": "Oregon",
+    "score": "35-21",
+    "why": "Wake Forest's 12-1 ACC title form overpowers Oregon at home"
+   },
+   {
+    "game": "R2-5",
+    "winner": "Indiana",
+    "loser": "Boise State",
+    "score": "34-24",
+    "why": "Indiana's Big Ten title form and home field edge Boise State"
+   },
+   {
+    "game": "R2-6",
+    "winner": "Texas",
+    "loser": "Iowa",
+    "score": "28-17",
+    "why": "Texas's SEC runner-up strength and home field edge Iowa"
+   },
+   {
+    "game": "R2-7",
+    "winner": "Tennessee",
+    "loser": "Texas Tech",
+    "score": "31-24",
+    "why": "Tennessee's 10-2 record and home field edge Texas Tech"
+   },
+   {
+    "game": "R2-8",
+    "winner": "Miami",
+    "loser": "BYU",
+    "score": "35-27",
+    "why": "Miami's ACC runner-up form and home field edge BYU"
+   },
+   {
+    "game": "QF-1v8",
+    "winner": "Georgia",
+    "loser": "Miami",
+    "score": "24-17",
+    "why": "Georgia's SEC title and superior defense beat Miami"
+   },
+   {
+    "game": "QF-4v5",
+    "winner": "Wake Forest",
+    "loser": "Indiana",
+    "score": "27-24",
+    "why": "Wake Forest's ACC title form and 12-1 record edge Indiana"
+   },
+   {
+    "game": "QF-3v6",
+    "winner": "Notre Dame",
+    "loser": "Texas",
+    "score": "28-21",
+    "why": "Notre Dame's 11-1 form and win over Miami edge Texas"
+   },
+   {
+    "game": "QF-2v7",
+    "winner": "Utah",
+    "loser": "Tennessee",
+    "score": "31-24",
+    "why": "Undefeated Utah edges Tennessee in a close game"
+   },
+   {
+    "game": "SF-A",
+    "winner": "Georgia",
+    "loser": "Wake Forest",
+    "score": "30-24",
+    "why": "Georgia's stronger SEC resume and tougher schedule win the semifinal"
+   },
+   {
+    "game": "SF-B",
+    "winner": "Utah",
+    "loser": "Notre Dame",
+    "score": "31-27",
+    "why": "Undefeated Utah edges Notre Dame in a tight semifinal"
+   },
+   {
+    "game": "FINAL",
+    "winner": "Georgia",
+    "loser": "Utah",
+    "score": "27-24",
+    "why": "Georgia's win over Texas and SEC title form edge Utah"
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia's SEC title, strong schedule and defense beat undefeated Utah in a close final.",
+  "biggest_upset": "Houston, the 17 seed, beat the 16 seed Arizona in the first round.",
+  "summary": "Georgia, the SEC champion, beat undefeated Utah 27-24 in a tight final after Houston's first-round upset of Arizona."
+ },
+ "input_tokens": 51226,
+ "output_tokens": 9136,
+ "usd": 0.00969,
+ "raw_usage": {
+  "input_tokens": 51226,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 9136,
+  "output_tokens_details": {
+   "thinking_tokens": 5754
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 35.2
+}
