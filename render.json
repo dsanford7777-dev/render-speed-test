@@ -1,1 +1,5 @@
-{"composition": "GeminiDoctor", "chunks": 10, "note": "reworked per-model Short"}
+{
+  "composition": "ClaudeFire",
+  "chunks": 10,
+  "note": "Reworked Claude COVID Short (firefighter Ash, covid-claude-2), slot Dec 9 7 PM CT"
+}
