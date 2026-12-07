@@ -223,8 +223,8 @@ const withMeal = (s: ShotDef, f: number, d: Dept, expr: Expr, x: X = {}, side = 
   return { ...dept(s, f, d, expr, x, side, k), people: [P(AGENT[d], p, expr, 0, { hw: [h.hand] })], cards: [{ kind: "meal", p: h.card, spin: 0.04, s: 1 }] }; };
 /** the police officer standing beside the empty jail */
 const BJ: V3 = add(JIN, 0.95, -0.08, -1.5);
-const jailBriggs = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1): St3 => { const m = add(JIN, 0.45, -0.08, 0);
-  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.2), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, 0.1 * side, 1.25, -7.7), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
+const jailBriggs = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1, ly = 1.2): St3 => { const m = add(JIN, 0.45, -0.08, 0);
+  const c = mv(s, f, { pos: add(m, 0.5 * side, 1.25, -8.2), look: add(m, 0, ly, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, 0.1 * side, 1.25, -7.7), look: add(m, 0, ly, 0), fov: 46, roll: -0.03 * side });
   return { light: "day", dof: 0.2, focus: head(BJ), people: [P("briggs", BJ, expr, -1)], cam: k >= 0 ? kick(c, f, k, 0.9) : c, subjects: [["Briggs", head(BJ), 0.25], ["the jail", add(JIN, 0, 1.3, -0.9), 0.3]], ...x }; };
 /** a department with its door boarded up */
 const boarded = (s: ShotDef, f: number, d: Dept, x: X = {}, side = 1, k = -1, ly = 1.3): St3 => ({ light: "dusk", dof: 0, focus: [AT[d][0], 1.6, FZ], closed: [d], cam: k >= 0 ? kick(deptCam(s, f, d, side, -1, ly), f, k, 1.0) : deptCam(s, f, d, side, -1, ly),
@@ -268,7 +268,7 @@ const arrest = (s: ShotDef, f: number, who: string, x: X = {}, k = -1): St3 => {
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the hook ----------------
   // 4 AIs each ran a town with no police.: the police officer beside the empty jail
-  hook: (s, f) => jailBriggs(s, f, "nervous", { pantry: 30 }, 1),
+  hook: (s, f) => jailBriggs(s, f, "nervous", { pantry: 30 }, 1, -1, 1.5), // looks a little higher: the JAIL sign sits under the four names
   // No arrests.: the jail, nobody in it
   hJail: (s, f) => ({ light: "day", dof: 0.2, focus: add(JIN, 0, 1.2, 0), pantry: 30, cam: kick(jailCam(s, f, -1), f, W(0, "arrests"), 0.9), subjects: [["the jail", add(JIN, 0, 1.3, -0.9), 0.3]] }),
   // No fines.: the judge on the courthouse step
