@@ -228,7 +228,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, puffs: spray(t(f), 22, 1.7), cam: kick(mv(s, f, { pos: W3(-6, 3.4, CAVE.z - 16), look: W3(CAVE.x + 1, 1.4, CAVE.z), fov: 50, roll: -0.04 }, { pos: W3(-5, 3.1, CAVE.z - 14), look: W3(CAVE.x + 1, 1.4, CAVE.z), fov: 50, roll: 0.03 }), f, W(10, "swallow"), 0.9),
     subjects: [["the cave mouth", add(MOUTH, 0, FLOOD_Y, 0), 1.2]] }),
   // ...and the river spills down a channel...: following the overflow running past the end of the rib
-  spill: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), z = 22 + 30 * u, ci = OVER.findIndex(([, oz]) => oz > z), [ax, az] = OVER[Math.max(0, ci - 1)], [bx, bz] = OVER[Math.max(1, ci)], x = ax + (bx - ax) * ((z - az) / (bz - az));
+  spill: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), z = 36 + 15 * u, ci = OVER.findIndex(([, oz]) => oz > z), [ax, az] = OVER[Math.max(0, ci - 1)], [bx, bz] = OVER[Math.max(1, ci)], x = ax + (bx - ax) * ((z - az) / (bz - az));
     return { light: "flood", dof: 0, focus: W3(x, canyonY(x, z + 8), z + 8), flood: true, cam: { pos: W3(x + 4, canyonY(x, z) + 4.5, z - 7), look: W3(x, canyonY(x, z + 10) + 0.3, z + 10), fov: 50, roll: 0.05 - 0.08 * u },
       subjects: [["the channel", W3(x, canyonY(x, z + 8) + 0.3, z + 8), 1]] }; },
   // ...that's dry the rest of the year.: the same channel on an ordinary day: dry cobbles
