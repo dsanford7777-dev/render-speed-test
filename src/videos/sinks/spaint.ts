@@ -41,7 +41,8 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     fitText(g, "?", 650, 470, 150, 200, RED);
     // the Rise and the river on from it
     g.fillStyle = BLUE; g.beginPath(); g.ellipse(900, 480, 52, 40, 0, 0, 6.3); g.fill(); g.strokeStyle = BLUE; g.lineWidth = 20; g.beginPath(); g.moveTo(950, 490); g.bezierCurveTo(1030, 520, 1110, 470, 1190, 500); g.stroke();
-    fitText(g, "THE SINKS", 410, 300, 50, 300, INKC); fitText(g, "THE RISE", 900, 300, 50, 300, INKC);
+    // the labels on clear paper above the canyon-wall hatching, in heavy ink
+    for (const [lab, x] of [["THE SINKS", 410], ["THE RISE", 900]] as [string, number][]) { g.fillStyle = "rgba(250,244,228,0.95)"; g.fillRect(x - 175, 168, 350, 74); fitText(g, lab, x, 205, 62, 330, "#1a120c"); }
     // the distance bracket under the map
     g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(410, 690); g.lineTo(410, 720); g.lineTo(900, 720); g.lineTo(900, 690); g.stroke();
     fitText(g, "1/4 MILE", 655, 775, 56, 500, INKC);
@@ -50,8 +51,11 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
   if (kind === "inout") {
     fitText(g, "WATER IN / WATER OUT", 650, 96, 64, 1100, INKC);
     // two arrows: the one out of the Rise is the bigger
-    const arrow = (x: number, w: number, lab: string) => { g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, 200); g.lineTo(x + w / 2, 200); g.lineTo(x + w / 2, 460); g.lineTo(x + w, 460); g.lineTo(x, 620); g.lineTo(x - w, 460); g.lineTo(x - w / 2, 460); g.closePath(); g.fill(); g.stroke(); fitText(g, lab, x, 700, 54, 420, INKC); };
-    arrow(300, 70, "INTO THE SINKS"); arrow(760, 150, "OUT OF THE RISE");
+    // water going into the Sinks points down (into the ground); water out of the Rise points up (out of the ground)
+    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); fitText(g, lab, x, 730, 54, 300, INKC); };
+    // the ground line both arrows cross
+    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(90, 410); g.lineTo(980, 410); g.stroke();
+    arrow(300, 70, "INTO THE SINKS", false); arrow(760, 150, "OUT OF THE RISE", true);
     // a thermometer: warmer
     const tx = 1120; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 190, 52, 400, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 620, 50, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
     g.fillStyle = RED; g.fillRect(tx - 12, 330, 24, 260);
@@ -72,10 +76,20 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
 });
 
 /** limestone face in layers: warm cream-grey beds, dark seams between them, pits and streaks (tile it on a cliff face) */
-export const limeTex = () => ctex("skLime", 1024, 1024, (g, r) => {
-  g.fillStyle = "#c6c0b0"; g.fillRect(0, 0, 1024, 1024);
-  for (let y = 0; y < 1024;) { const h = 60 + r() * 160; g.fillStyle = ["rgba(214,204,180,0.6)", "rgba(184,170,146,0.5)", "rgba(200,188,162,0.5)", "rgba(170,154,128,0.45)"][Math.floor(r() * 4)]; g.fillRect(0, y, 1024, h); for (let x = 0; x < 1024; x += 8) { g.fillStyle = "rgba(70,56,44,0.4)"; g.fillRect(x, y + h - 4 + 6 * Math.sin(x * 0.02 + y), 9, 3 + r() * 5); } y += h; }
-  for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? "rgba(120,108,92,0.18)" : "rgba(235,228,212,0.16)"; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 20 + r() * 80, 10 + r() * 40, r() * 3, 0, 6.3); g.fill(); }
-  for (let i = 0; i < 70; i++) { const x = r() * 1024, y = r() * 1024, gr = g.createLinearGradient(0, y, 0, y + 120 + r() * 200); gr.addColorStop(0, "rgba(90,74,58,0.3)"); gr.addColorStop(1, "rgba(90,74,58,0)"); g.fillStyle = gr; g.fillRect(x, y, 3 + r() * 10, 300); }
-  for (let i = 0; i < 4000; i++) { g.fillStyle = r() > 0.5 ? "rgba(255,246,224,0.12)" : "rgba(50,40,30,0.14)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 6, 2 + r() * 4); }
+export const limeTex = () => ctex("skLime2", 1024, 1024, (g, r) => {
+  // weathered limestone: soft mottling, pits and lichen; no ruled beds, no straight lines (it must read as rock, not masonry)
+  g.fillStyle = "#cfc6b2"; g.fillRect(0, 0, 1024, 1024);
+  const blob = (x: number, y: number, rx: number, ry: number, c: string) => { for (const ox of [-1024, 0, 1024]) for (const oy of [-1024, 0, 1024]) { g.fillStyle = c; g.beginPath(); g.ellipse(x + ox, y + oy, rx, ry, r() * 3, 0, 6.3); g.fill(); } };
+  for (let i = 0; i < 160; i++) blob(r() * 1024, r() * 1024, 60 + r() * 160, 40 + r() * 120, r() > 0.5 ? "rgba(150,136,114,0.13)" : "rgba(236,228,210,0.14)");
+  for (let i = 0; i < 500; i++) blob(r() * 1024, r() * 1024, 6 + r() * 26, 5 + r() * 18, r() > 0.6 ? "rgba(112,98,80,0.16)" : "rgba(244,238,224,0.14)");
+  for (let i = 0; i < 90; i++) blob(r() * 1024, r() * 1024, 8 + r() * 20, 6 + r() * 14, "rgba(150,160,110,0.12)");
+  for (let i = 0; i < 900; i++) { g.fillStyle = "rgba(70,58,46,0.22)"; g.beginPath(); g.arc(r() * 1024, r() * 1024, 1 + r() * 3.5, 0, 6.3); g.fill(); }
+  for (let i = 0; i < 5000; i++) { g.fillStyle = r() > 0.5 ? "rgba(255,248,230,0.10)" : "rgba(50,40,30,0.10)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 4, 2 + r() * 4); }
+});
+
+/** the visitor centre's sign over the board: carved wood, cream letters */
+export const plaqueTex = () => ctex("skPlaque", 1400, 170, (g) => {
+  g.fillStyle = "#5a3a22"; g.fillRect(0, 0, 1400, 170); g.strokeStyle = "#2a1a10"; g.lineWidth = 12; g.strokeRect(6, 6, 1388, 158);
+  for (let i = 0; i < 14; i++) { g.strokeStyle = "rgba(30,18,10,0.25)"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 20 + i * 11); g.bezierCurveTo(400, 14 + i * 11, 900, 30 + i * 11, 1400, 18 + i * 11); g.stroke(); }
+  fitText(g, "SINKS CANYON STATE PARK · VISITOR CENTER", 700, 88, 78, 1320, "#f2e6c8", "Montserrat, 'DejaVu Sans', sans-serif", "900");
 });

@@ -10,7 +10,7 @@ import { NOINK } from "../bridge/ink";
 import { wySkyTex } from "../dubois/dpaint";
 import { groundTex, flowTex } from "../peigneur/ppaint";
 import { SET, canyonY, riverX, RIVER_HW, RIB, CAVE, RISE, RISE_R, RISE_Y, DECK, OVER, OVER_HW, ROOM, MAP } from "./place";
-import { rep, caveTex, troutTex, limeTex, boardTex, PageKind } from "./spaint";
+import { rep, caveTex, troutTex, limeTex, boardTex, plaqueTex, PageKind } from "./spaint";
 
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, s, s));
 type Fol = { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[];
@@ -33,18 +33,19 @@ const skyPl = (G: THREE.Object3D, kind: "day" | "dusk", top: string, x: number, 
  *  strength); uMud: spring-flood colour (0..1). */
 export const riverMat = (deep: string, shallow: string, sky: string, key: string, flow: number, clear = false) => {
   const U = { uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0.5, 0.6, -0.6) }, uDeep: { value: new THREE.Color(deep) }, uShal: { value: new THREE.Color(shallow) }, uSky: { value: new THREE.Color(sky) }, uAmp: { value: 1 },
-    uFlow: { value: flow }, uDye: { value: new THREE.Vector4(0, 0, 0, 0) }, uDyeR: { value: new THREE.Vector4(0, 0, 1, 0) }, uMud: { value: 0 } };
+    uFlow: { value: flow }, uDye: { value: new THREE.Vector4(0, 0, 0, 0) }, uDyeR: { value: new THREE.Vector4(0, 0, 1, 0) }, uMud: { value: 0 }, uBoil: { value: new THREE.Vector4(0, 0, 0, 0) } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: clear, opacity: clear ? 0.5 : 1, depthWrite: !clear });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime, uAmp, uFlow;\nvarying vec3 vWP; varying vec3 vWN;\nfloat wv(vec2 p){ float s = p.y - uTime * uFlow; return 0.06*sin(p.x*1.1+s*0.9+uTime*0.8)+0.05*sin(s*1.7-p.x*0.5)+0.03*sin((p.x+s)*3.1+uTime*1.9)+0.02*sin(p.x*5.3-s*4.1); }")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 wp0 = modelMatrix * vec4(position, 1.0);\nfloat hh = wv(wp0.xz) * uAmp;\ntransformed.y += hh;\nfloat ex = (wv(wp0.xz + vec2(0.15, 0.0)) - wv(wp0.xz - vec2(0.15, 0.0))) * uAmp / 0.3, ez = (wv(wp0.xz + vec2(0.0, 0.15)) - wv(wp0.xz - vec2(0.0, 0.15))) * uAmp / 0.3;\nvWN = normalize(vec3(-ex, 1.0, -ez));\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime, uFlow, uMud; uniform vec3 uSun, uDeep, uShal, uSky; uniform vec4 uDye, uDyeR; varying vec3 vWP; varying vec3 vWN;\nfloat hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime, uFlow, uMud; uniform vec3 uSun, uDeep, uShal, uSky; uniform vec4 uDye, uDyeR, uBoil; varying vec3 vWP; varying vec3 vWN;\nfloat hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }")
       .replace("#include <map_fragment>", `
   vec3 Vd = normalize(cameraPosition - vWP); vec3 N = normalize(vWN);
   float fr = pow(1.0 - max(dot(N, Vd), 0.0), 3.0);
   vec3 wc = mix(uShal, uDeep, clamp(0.4 + 0.5 * N.x + 0.25 * sin(vWP.x * 0.37 + vWP.z * 0.11), 0.0, 1.0));
-  wc = mix(wc, vec3(0.46, 0.36, 0.24), uMud * 0.85);
+  // a spring flood: the same green-grey river, clouded olive-brown with silt (never sand-coloured)
+  wc = mix(wc, vec3(0.33, 0.31, 0.22), uMud * 0.55);
   float wob = 0.6 * sin(vWP.x * 1.3 + vWP.z * 0.4) + 0.4 * sin(vWP.z * 0.9 - vWP.x * 0.7);
   float dz = smoothstep(uDye.x - 1.0, uDye.x + 1.5, vWP.z + wob) * (1.0 - smoothstep(uDye.y - 3.0 + wob, uDye.y + wob, vWP.z));
   float dr = 1.0 - smoothstep(uDyeR.z * 0.55, uDyeR.z, length(vWP.xz - uDyeR.xy) + 1.5 * wob);
@@ -54,6 +55,11 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   vec2 fq = vec2(vWP.x * 5.0, (vWP.z - uTime * uFlow) * 1.6); vec2 cg = floor(fq); vec2 lc = fract(fq) - 0.5;
   float fl = step(0.93 - 0.05 * uMud, hs(cg)) * (1.0 - smoothstep(0.12, 0.32, length(lc * vec2(1.0, 2.6)))) * (1.0 - smoothstep(25.0, 70.0, length(cameraPosition - vWP)));
   wc = mix(wc, vec3(0.95, 0.97, 1.0), fl * 0.7 * (1.0 - 0.5 * dye));
+  // the Rise welling up from below: a smooth lighter dome over the spring, rings running out from it
+  float br = length(vWP.xz - uBoil.xy), bm = uBoil.z;
+  float ring = smoothstep(0.55, 1.0, sin(br * 2.6 - uTime * 2.4)) * (1.0 - smoothstep(1.0, 9.5, br)) * smoothstep(0.6, 1.6, br);
+  float dome = 1.0 - smoothstep(0.0, 2.2, br + 0.35 * sin(uTime * 1.7 + vWP.x * 1.3));
+  wc = mix(wc, uSky * 1.05, bm * (0.5 * ring + 0.16 * dome));
   vec3 Hh = normalize(normalize(uSun) + Vd); float sp = pow(max(dot(N, Hh), 0.0), 120.0);
   diffuseColor.rgb = wc + vec3(1.0, 0.92, 0.78) * sp * 2.0;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.62; reflectedLight.indirectDiffuse = diffuseColor.rgb * 0.38;");
@@ -89,10 +95,13 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   if (s < 0.9) return out.copy(SOIL).lerp(SCREE, n).lerp(GRASS[1], 0.25 * (1 - (s - 0.32) / 0.58));
   // the cliffs: beds of limestone a metre or two thick, a dark seam under each ledge; red beds above the limestone
   const bed = y * 0.62 + 0.6 * Math.sin(x * 0.09 + z * 0.05), k = bed - Math.floor(bed);
-  out.copy(LIME[Math.floor(bed) % 3 < 0 ? 0 : Math.floor(bed) % 3]); if (k > 0.88) out.lerp(SEAM, 0.65); out.multiplyScalar(0.92 + 0.14 * n);
+  out.copy(LIME[Math.floor(bed) % 3 < 0 ? 0 : Math.floor(bed) % 3]); if (k > 0.86) out.lerp(SEAM, 0.18 * Math.min(1, (k - 0.86) / 0.14)); out.multiplyScalar(0.92 + 0.14 * n);
   if (y > 44 + 6 * Math.sin(z * 0.02)) out.lerp(RED, 0.8);
   return out;
 };
+/** walls run along z and climb in x: lay the detail texture along the slope (x plus the rise), so steep walls don't smear it */
+const unstretch = (g: THREE.BufferGeometry, tile: number) => { const p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), mid = z < RIB.z ? riverX(z) : 2; uv.setXY(i, (x + Math.sign(x - mid) * Math.max(0, y)) / tile, z / tile); } return g; };
 const colourSheet = (g: THREE.BufferGeometry) => { const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3), t = new THREE.Color();
   for (let i = 0; i < p.count; i++) { groundCol(p.getX(i), p.getZ(i), t); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
   g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; };
@@ -107,19 +116,46 @@ export function buildCanyon(): CanyonSet {
   // ---- the ground: a fine sheet over the canyon floor and the lower walls, a coarse one out to the rims ----
   const gT = rep(groundTex(), 1, 1), gm = lam("skGround", () => ({ map: gT, vertexColors: true }));
   const Y = (x: number, z: number) => canyonY(x, z) + wob(x, z);
-  { const m = new THREE.Mesh(colourSheet(sheet(-75, 75, -170, 500, 150, 600, Y, 5)), gm); m.receiveShadow = true; m.castShadow = true; G.add(m); }
-  { const m = new THREE.Mesh(colourSheet(sheet(-520, 520, -700, 1100, 130, 225, (x, z) => canyonY(x, z) - ((Math.abs(x) < 60 && z > -150 && z < 482) ? 40 : (Math.abs(x) < 74 && z > -169 && z < 499) ? 0.5 : 0), 5)), gm); m.receiveShadow = true; G.add(m); }
-  // ---- the plug of rock over the cave mouth: the rib's face with an arched hole through it, its walls going in ----
-  { const xl = -38 - CAVE.x, xr = RIB.gap - CAVE.x, sh = new THREE.Shape(); sh.moveTo(xl, -1.5); sh.lineTo(xr, -1.5); for (let k = 0; k <= 60; k++) { const x = xr + ((xl - xr) * k) / 60; sh.lineTo(x, RIB.h - 2.5 + 1.6 * Math.sin(x * 0.7) + 1.1 * Math.sin(x * 1.9 + 1) + 0.8 * (rr(k + 77) - 0.5) - (k === 0 ? 3 : 0)); } sh.closePath();
-    const hole = new THREE.Path(); hole.moveTo(-CAVE.w / 2, -1.2); hole.lineTo(CAVE.w / 2, -1.2); hole.lineTo(CAVE.w / 2, CAVE.h * 0.45); hole.absellipse(0, CAVE.h * 0.45, CAVE.w / 2, CAVE.h * 0.55, 0, Math.PI, false); hole.lineTo(-CAVE.w / 2, -1.2); sh.holes.push(hole);
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: 5.5, bevelEnabled: true, bevelSize: 0.5, bevelThickness: 0.5, bevelSegments: 2, curveSegments: 24 });
-    // the front face's UVs are in metres; the walls of the hole take the same texture
-    const uv = geo.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 9, uv.getY(i) / 9);
-    const lime = lam("skLimeRock", () => ({ map: rep(limeTex(), 1, 1), color: "#f4eee4" }));
-    const plug = new THREE.Mesh(geo, lime); plug.position.set(ox + CAVE.x, canyonY(CAVE.x, CAVE.z - 2), CAVE.z - 0.6); plug.castShadow = true; plug.receiveShadow = true; G.add(plug);
-    // the dark inside: a back wall of near-black at the hole's end, a dark ceiling over it
+  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-75, 75, -170, 500, 150, 600, Y, 5), 5)), gm); m.receiveShadow = true; G.add(m); }
+  { const m = new THREE.Mesh(colourSheet(unstretch(sheet(-520, 520, -700, 1100, 130, 225, (x, z) => canyonY(x, z) - ((Math.abs(x) < 60 && z > -150 && z < 482) ? 40 : (Math.abs(x) < 74 && z > -169 && z < 499) ? 0.5 : 0), 5), 5)), gm); m.receiveShadow = true; G.add(m); }
+  // ---- the cliff over the cave mouth: a bulging, leaning limestone face (no ruled beds, no flat facets) with a ragged
+  // natural opening at the waterline; inside, rough walls that darken to black as they go back ----
+  { const xl = -38, xr = RIB.gap, y0 = canyonY(CAVE.x, CAVE.z - 2) - 1.5, z0 = CAVE.z - 0.6, nX = 170, nY = 90;
+    const top = (x: number) => RIB.h - 2.5 + 1.6 * Math.sin(x * 0.7) + 1.1 * Math.sin(x * 1.9 + 1) + 0.9 * Math.sin(x * 3.7 + 2) - 9 * Math.max(0, Math.min(1, (x - (xr - 9)) / 9)) ** 1.5;
+    // the opening: an irregular rounded hole, its floor the water
+    const cw = CAVE.w / 2 + 0.3, chh = CAVE.h + 0.4;
+    const holeR = (x: number, y: number) => { const dx = (x - CAVE.x) / cw, dy = Math.max(0, y - y0 - 1.0) / chh, th = Math.atan2(dy, dx); const wob = 1 + 0.13 * Math.sin(th * 5 + 1.3) + 0.08 * Math.sin(th * 11 + 0.4); return Math.hypot(dx, dy) / wob; };
+    // the face only ever bulges out toward the river (it never leans back into the rib's slope behind it)
+    const fz = (x: number, y: number) => z0 - 0.7 * (Math.abs(bulge(x, y)) + 0.25) * Math.min(1, (y - y0 + 1) / 3);
+    const bulge = (x: number, y: number) => 0.9 * Math.sin(x * 0.31 + y * 0.17) + 0.6 * Math.sin(x * 0.83 - y * 0.41 + 1.7) + 0.35 * Math.sin(x * 1.9 + y * 1.3) + 0.2 * Math.sin(x * 4.1 - y * 3.3);
+    const pos: number[] = [], uvs: number[] = [], col: number[] = [], idx: number[] = [], inside: boolean[] = [], tc = new THREE.Color();
+    for (let j = 0; j <= nY; j++) for (let i = 0; i <= nX; i++) {
+      const x = xl + ((xr - xl) * i) / nX, ht = top(x), y = y0 + ((ht - y0) * j) / nY, h = holeR(x, y);
+      // the face leans back as it climbs and bulges out and in; round the lip of the opening back into it
+      const z = fz(x, y);
+      pos.push(x, y, z); uvs.push(x / 7 + 0.08 * bulge(x, y), y / 7); inside.push(h < 1);
+      const n = 0.5 + 0.22 * Math.sin(x * 0.21 + 1) + 0.16 * Math.sin(y * 0.33 + x * 0.04) + 0.08 * Math.sin(x * 0.7 - y * 0.5 + 2) + 0.06 * Math.sin(x * 1.3 + y * 1.1);
+      tc.setRGB(0.84, 0.79, 0.69).lerp(new THREE.Color(0.72, 0.64, 0.52), 0.5 * n); if (y < y0 + 2.2) tc.lerp(new THREE.Color(0.42, 0.38, 0.32), 0.5 * (1 - (y - y0) / 2.2));
+      col.push(tc.r, tc.g, tc.b); }
+    const at = (i: number, j: number) => j * (nX + 1) + i;
+    for (let j = 0; j < nY; j++) for (let i = 0; i < nX; i++) { const a = at(i, j), b2 = at(i + 1, j), c = at(i, j + 1), d = at(i + 1, j + 1); if (inside[a] || inside[b2] || inside[c] || inside[d]) continue; idx.push(a, c, b2, b2, c, d); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const lime = lam("skLimeRock", () => ({ map: rep(limeTex(), 1, 1), vertexColors: true, side: THREE.DoubleSide }));
+    const face = new THREE.Mesh(geo, lime); face.position.x = ox; G.add(face);
+    // the cave inside: a rough tunnel, its walls shading from the rock's own brown at the lip to black a few metres in
+    { const nA = 110, nD = 48, depth = 7, tp: number[] = [], tcl: number[] = [], ti: number[] = [];
+      for (let d = 0; d <= nD; d++) for (let k = 0; k <= nA; k++) { const u = d / nD, th = Math.PI * (k / nA), sh = 1 - 0.45 * u, wob = 1 + 0.12 * Math.sin(th * 5 + u * 4.5) + 0.05 * Math.sin(th * 9 - u * 7) + (d > 0 ? 0.07 * (rr(d * 131 + k) - 0.5) : 0);
+        const x = CAVE.x + Math.cos(th) * cw * (1.08 + 0.12 * (1 - u) ** 4) * sh * wob, y = y0 + 1.0 + Math.sin(th) * chh * (1.05 + 0.12 * (1 - u) ** 4) * sh * wob - 1.6 * (1 - Math.sin(th));
+        // the tunnel starts just behind the face wherever the face is (it bulges and leans), so its rim never stands proud of the rock
+        const zf = fz(x, y) + 0.08, z = zf + u * (z0 + depth - zf);
+        tp.push(ox + x, y, z); const L = (0.24 + 0.06 * (rr(d * 77 + k * 3) - 0.5)) * (1 - u) ** 1.4 + 0.015; tcl.push(L * 1.12, L * 0.9, L * 0.68); }
+      for (let d = 0; d < nD; d++) for (let k = 0; k < nA; k++) { const a = d * (nA + 1) + k, b2 = a + 1, c = a + nA + 1, e = c + 1; ti.push(a, b2, c, b2, e, c); }
+      const tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.Float32BufferAttribute(tp, 3)); tg.setAttribute("color", new THREE.Float32BufferAttribute(tcl, 3)); tg.setIndex(ti);
+      tg.computeVertexNormals(); G.add(new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: true }))); }
+    const plug = { position: new THREE.Vector3(ox + CAVE.x, y0 + 1.5, z0) };
+    // the dark at the tunnel's end
     const dark = new THREE.Mesh(new THREE.PlaneGeometry(CAVE.w + 1, CAVE.h + 2), new THREE.MeshBasicMaterial({ map: caveTex(), fog: false }));
-    dark.rotation.y = Math.PI; dark.position.set(ox + CAVE.x, plug.position.y + CAVE.h / 2 - 0.4, CAVE.z + 5.3); G.add(dark);
+    dark.rotation.y = Math.PI; dark.position.set(ox + CAVE.x, plug.position.y + CAVE.h / 2 - 0.4, z0 + 7.2); G.add(dark);
     // boulders heaped in the mouth and either side of it, the river breaking on them
     const rocks: Fol = [];
     for (let i = 0; i < 26; i++) { const a = rr(i + 40), x = CAVE.x + (a - 0.5) * (CAVE.w + 10), z = CAVE.z - 1.5 + rr(i + 41) * 4.5 - (Math.abs(x) < CAVE.w / 2 ? 0 : 2), s = 0.5 + rr(i + 42) * (Math.abs(x) < CAVE.w / 2 ? 0.7 : 1.6);
@@ -141,7 +177,7 @@ export function buildCanyon(): CanyonSet {
       const x = ax + (bx - ax) * u + (rr(i + 903) - 0.5) * OVER_HW * 1.6, z = az + (bz - az) * u + (rr(i + 904) - 0.5) * 2; cob.push({ g: rockGeo(s, i + 700, 0, 0.55), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.85 + 0.3 * rr(i + 905) }); }
     facets(G, cob, "skCobble", "#c4b8a0"); }
   // ---- the Rise: clear, still water welling up, trout under it; the outlet running on down the canyon ----
-  const rise = riverMat("#1f4a48", "#6a9e8e", "#c6d6dc", "rise", 0.12, true); rise.U.uAmp.value = 0.25;
+  const rise = riverMat("#1f4a48", "#6a9e8e", "#c6d6dc", "rise", 0.12, true); rise.U.uAmp.value = 0.55; rise.U.uBoil.value.set(ox + RISE[0], RISE[2], 1, 0);
   { const g = new THREE.CircleGeometry(RISE_R + 1.6, 96); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, rise.mat); m.position.set(ox + RISE[0], RISE_Y, RISE[2]); m.renderOrder = 3; G.add(m); }
   const outPts: THREE.Vector3[] = []; for (let i = 0; i <= 10; i++) { const z = RISE[2] + RISE_R - 2 + i * 14, x = RISE[0] + 0.03 * Math.max(0, z - RISE[2]) ** 1.2; outPts.push(V(ox + x, canyonY(x, z) + 0.45, z)); }
   const outlet = ribbon(outPts, 6.5, flowA, 140, (x, z) => canyonY(x - ox, z) + 0.3); G.add(outlet);
@@ -159,7 +195,9 @@ export function buildCanyon(): CanyonSet {
     const band = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.142, 0.1, 16), lam("skJugRed", () => ({ color: "#c0242e" }))); band.position.y = -0.04; jug.add(band); } jug.visible = false; G.add(jug);
   const pour = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1, 10, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.06, 0.12), transparent: true, opacity: 0.8 })); pour.visible = false; G.add(pour);
   // ---- boulders: along the river's banks, scattered on the floor, talus at the foot of the walls ----
-  const clear = (x: number, z: number) => { if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.8) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 6) return true; if (Math.abs(x - DECK.x) < 8 && z > DECK.z0 - 12 && z < DECK.z1 + 2) return true; return false; };
+  const clear = (x: number, z: number) => { if (z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW + 0.8) return true; if (Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R + 6) return true; if (Math.abs(x - DECK.x) < 8 && z > DECK.z0 - 12 && z < DECK.z1 + 2) return true;
+    // the bank where the visitor and the local stand (and the end card's camera on them): open grass, nothing in front of them
+    if (Math.hypot(x - (riverX(6) - RIVER_HW - 2.6), z - 9) < 8 && x < riverX(z) - RIVER_HW) return true; return false; };
   { const rocks: Fol = [];
     for (let i = 0; i < 900; i++) { const z = -160 + rr(i + 1) * 650, side = rr(i + 2) > 0.5 ? 1 : -1, mid = z < RIB.z ? riverX(z) : 2, dx = rr(i + 3) < 0.45 ? RIVER_HW + 0.6 + rr(i + 4) * 3 : 8 + rr(i + 5) * 30, x = mid + side * dx, s = 0.25 + Math.pow(rr(i + 6), 2) * (dx > 16 ? 2.6 : 1.1);
       if (clear(x, z)) continue; rocks.push({ g: rockGeo(s, i + 11, 0, 0.62), m: M4(x, canyonY(x, z) - s * 0.2, z, i), tint: 0.82 + 0.3 * rr(i + 7) }); }
@@ -199,6 +237,8 @@ export function buildRoom(): RoomSet {
   rb.add(B(ox + MAP.x - MAP.w / 2 - 0.1, MAP.y - MAP.h / 2 - 0.1, z1 - 0.12, ox + MAP.x + MAP.w / 2 + 0.1, MAP.y + MAP.h / 2 + 0.1, z1 - 0.04), darkOak);
   const pages = { map: boardTex("map"), inout: boardTex("inout"), rock: boardTex("rock") }, map = new THREE.MeshLambertMaterial({ map: pages.map });
   const mp = new THREE.Mesh(new THREE.PlaneGeometry(MAP.w, MAP.h), map); mp.rotation.y = Math.PI; mp.position.set(ox + MAP.x, MAP.y, z1 - 0.13); G.add(mp);
+  // the sign over the board, so the room reads as the park's visitor centre
+  const pq = new THREE.Mesh(new THREE.PlaneGeometry(MAP.w + 0.3, (MAP.w + 0.3) * 170 / 1400), new THREE.MeshLambertMaterial({ map: plaqueTex() })); pq.rotation.y = Math.PI; pq.position.set(ox + MAP.x, MAP.y + MAP.h / 2 + 0.27, z1 - 0.06); G.add(pq);
   rb.build(G, true);
   const win = new THREE.PointLight("#fff6e0", 11, 14, 1.1); win.position.set(ox - 1.0, 2.4, 2.0); G.add(win);
   noInk(G);

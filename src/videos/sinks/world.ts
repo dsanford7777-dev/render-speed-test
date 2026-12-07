@@ -46,11 +46,11 @@ const LAMPLIT = new Set<Light>(["board"]);
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
-  // the two scientists of 1983 (field clothes of the day: a plaid work shirt, jeans, a cap; a down vest, a beard)
-  sci1: who({ jacket: "#b8643a", plaid: "#5a2a1e", pants: "#3a4a6a", boots: "#5a3a24", hat: "cap", cap: "#d8cca8", buttons: "#b8643a", skin: "#f0d2b0", moustache: "#5a4030", shirt: "#e8dcc4" }, 901, "sci1"),
-  sci2: who({ jacket: "#3a5a7a", pants: "#4a4a40", boots: "#4a3220", hat: "hair", hair: "#6a4a30", beard: "#6a4a30", buttons: "#3a5a7a", skin: "#eec6a2", glasses: true, shirt: "#c8a46a" }, 902, "sci2"),
-  // a visitor today, and a local in a work jacket and hat
-  tourist: who({ jacket: "#3aa0c8", pants: "#c8b48a", boots: "#e8e4dc", hat: "cap", cap: "#e04a3a", buttons: "#3aa0c8", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
+  // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
+  sci1: who({ jacket: "#b8643a", plaid: "#5a2a1e", pants: "#3a4a6a", boots: "#5a3a24", hat: "cap", cap: "#2f5a3a", buttons: "#b8643a", skin: "#f0d2b0", moustache: "#5a4030", shirt: "#e8dcc4" }, 901, "sci1"),
+  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
+  // a visitor today (yellow visor, loud orange shirt: nothing like the channel mascot), and a local in a work jacket and hat
+  tourist: who({ jacket: "#f08a2c", plaid: "#c8401e", pants: "#c8b48a", boots: "#e8e4dc", hat: "visor", cap: "#f2d23a", buttons: "#f08a2c", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
   local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4" }, 904, "local"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
@@ -130,6 +130,10 @@ export class SkWorld {
       // the trout: slow circles at different depths in the Rise, each its own pace
       C.trout.forEach((m, i) => { const a = t * (0.12 + 0.05 * (i % 4)) * (i % 2 ? 1 : -1) + i * 2.1, r = 2.5 + (i * 1.37) % (RISE_R - 4), x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
         m.position.set(x, RISE_Y - 0.3 - 0.25 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, -(a + (i % 2 ? Math.PI / 2 : -Math.PI / 2)) + 0.12 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
+      // a close look at the trout: three of them swim slowly through the middle of the shot, side by side
+      if (st.troutAt) for (let i = 0; i < 3; i++) { const [tx, ty, tz] = st.troutAt, hd = 0.5 + 0.25 * i, x = tx + (i - 1) * 0.5 + 0.4 * Math.sin(t * 0.35) - 0.2 * i * Math.sin(t * 0.7), z = tz + (i - 1) * 0.55 + 0.15 * Math.sin(t * 0.9 + i);
+        const m = C.trout[i]; m.position.set(x, ty - 0.2 - 0.18 * i, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - hd * 0.2 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.2 * i); }
+      C.outlet.visible = !st.noOutlet;
       // the dye jug: held tipped over the water, a red stream from its mouth to the surface
       const jg = st.jug; C.jug.visible = !!jg; C.pour.visible = !!jg?.pour;
       if (jg) { C.jug.position.set(...jg.p); C.jug.rotation.set(0, jg.yaw, jg.tilt, "YXZ"); C.jug.updateMatrixWorld();
