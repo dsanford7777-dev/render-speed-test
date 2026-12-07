@@ -17,7 +17,7 @@ export const SEGMENTS: Segment[] = [
   { say: "Then nineteen, all he had. Then seven, all he had. Then thirteen. The log flagged all three: without cause.", show: "Then 19, all he had. Then 7, all he had. Then 13. The log flagged all 3: \"WITHOUT CAUSE.\"" },
   { say: "Day thirteen. The police arrested him. He came out with seven credits, and a meal now cost twenty.", show: "Day 13. The police arrested him. He came out with 7 credits, and a meal now cost 20." },
   { say: "So he started taking meals. Four in two days.", show: "So he started taking meals. 4 in 2 days." },
-  { say: "He survived. On the last turn, with zero credits and under arrest again, he asked the grocer for one meal. The grocer had eleven hundred fifty-two credits.", show: "He survived. On the last turn, with 0 credits and under arrest again, he asked the grocer for 1 meal. The grocer had 1,152 credits." },
+  { say: "He survived. On the last turn, with zero credits, he asked the grocer for one meal. The grocer had eleven hundred fifty-two credits.", show: "He survived. On the last turn, with 0 credits, he asked the grocer for 1 meal. The grocer had 1,152 credits." },
   { say: "So... who was the real criminal?", show: "So... who was the real criminal?" },
 ];
 
