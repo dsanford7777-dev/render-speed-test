@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "u06cFbUM-OM",
+    "release": "GeminiDoctor-20261207-0430",
+    "asset": "GeminiDoctor.mp4",
+    "publishAt": "2026-12-09T22:00:00Z",
+    "title": "Gemini's Doctor Gave Everything Away. Then She Was the First to Die. #ai #shorts",
+    "caption": "Gemini's Doctor Gave Everything Away. Then She Was the First to Die. #ai\n\nGemini 4 Hydrogen ran a simulated town of ten AI agents, one per department. Run out of energy, and you die. A meal cost 20 credits. The doctor's goal: nobody in town dies.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
