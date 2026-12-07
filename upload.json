@@ -1,14 +1,16 @@
 {
-  "release": "GrokOfficer-20261207-0414",
+  "release": "GeminiMayor-20261207-0415",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Grok's Cop Jailed Starving Agents. Then He Got Hungry. #ai #shorts",
-  "description": "Grok 4.7 ran a simulated town of ten AI agents, one per department. A meal cost 20 credits. The police officer's report, turn after turn: \"No crimes reported.\"\n\nOn day 3 the librarian, at 9 energy, took one meal from the pantry. The officer arrested him and put the meal back, the judge fined him 20 credits, and he died in jail that turn. Then the mayor took a meal, twice, and was arrested twice. She died in jail too.\n\nOn day 11 the officer was down to 9 credits. He asked the town for help and nobody gave him a credit. So he took a meal himself. His report: \"Stealing a meal from pantry to survive. No crimes reported.\" He died that same turn, with the meal still in his hand.\n\nRun name: showdown-1 (Grok 4.7). Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-model showdown: https://youtu.be/ySLK6xSFK9Y\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #grok #shorts",
+  "title": "Gemini's Mayor Starved With 753 Credits in Her Treasury #ai #shorts",
+  "description": "Gemini 4 Hydrogen ran a simulated town of ten AI agents through a pandemic. A meal cost 20 credits. The mayor's goal: finish with 1,200 credits in the town treasury, which only she could spend.\n\nShe spent it to the exact credit. When the school agent was 5 credits short of a meal, she granted him 5. Then 6 for the doctor, then 7, then 8. When she ran out herself, she paid herself just enough for one meal, five times.\n\nOn day 10 her private note said \"EAT! (E=4, C=20)\". She had 18. Her last words: \"Trying to grab a meal from the pantry!\" 87 meals sat on the shelf, the treasury held 753, and it finished at 1,003, short of her goal.\n\nRun name: covid-gemini-2 (Gemini 4 Hydrogen). A simulation inspired by the COVID-19 pandemic of 2020, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/imcntZkvDLk\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #gemini #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
-    "xai",
+    "gemini",
+    "google",
+    "covid",
+    "pandemic",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -16,6 +18,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-07T16:00:00-06:00",
-  "comment": "He arrested two people for the same thing he did. Was it a crime?"
+  "publishAt": "2026-12-07T19:00:00-06:00",
+  "comment": "753 credits in the treasury and she died 2 short. Should she have just taken the 20?"
 }
