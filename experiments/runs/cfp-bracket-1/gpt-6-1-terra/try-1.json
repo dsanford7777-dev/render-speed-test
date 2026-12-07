@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:34:19Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"biggest_disagreement\": \"I put USC in over Boise State: USC beat UCLA, Ohio State and Washington, while Boise State lost its toughest game at Oregon and also fell at home to San Diego State. I also move Indiana up to No. 5 for winning the Big Ten and beating USC and UCLA.\",\n  \"bracket\": [\n    {\n      \"seed\": 1,\n      \"team\": \"Georgia\",\n      \"why\": \"SEC champion with decisive wins over Texas, Oklahoma, Florida and Ole Miss; its lone loss was by three.\"\n    },\n    {\n      \"seed\": 2,\n      \"team\": \"Utah\",\n      \"why\": \"The only unbeaten team won the Big 12, beating Texas Tech, BYU, Houston and Arizona.\"\n    },\n    {\n      \"seed\": 3,\n      \"team\": \"Notre Dame\",\n      \"why\": \"An 11-1 record, a win over Miami and a four-point road loss to BYU earn a bye.\"\n    },\n    {\n      \"seed\": 4,\n      \"team\": \"Wake Forest\",\n      \"why\": \"The 12-1 ACC champion avenged its only loss against Miami and won most games comfortably.\"\n    },\n    {\n      \"seed\": 5,\n      \"team\": \"Indiana\",\n      \"why\": \"The Big Ten champion beat USC and UCLA; both losses came by four points or fewer.\"\n    },\n    {\n      \"seed\": 6,\n      \"team\": \"Miami\",\n      \"why\": \"Won at Wake Forest and lost only to Notre Dame and Wake Forest, each by a touchdown or less.\"\n    },\n    {\n      \"seed\": 7,\n      \"team\": \"Texas\",\n      \"why\": \"A road win over Tennessee and victories against Ohio State and Ole Miss offset three losses.\"\n    },\n    {\n      \"seed\": 8,\n      \"team\": \"Tennessee\",\n      \"why\": \"Beat Alabama, Auburn and Kentucky decisively; close losses to Texas and South Carolina keep it behind Texas.\"\n    },\n    {\n      \"seed\": 9,\n      \"team\": \"BYU\",\n      \"why\": \"Beat Notre Dame and Arizona, with an overtime loss at UCF and an eight-point loss at unbeaten Utah.\"\n    },\n    {\n      \"seed\": 10,\n      \"team\": \"Texas Tech\",\n      \"why\": \"Beat Houston, Arizona and Oklahoma State and came within one point of unbeaten Utah in the title game.\"\n    },\n    {\n      \"seed\": 11,\n      \"team\": \"Iowa\",\n      \"why\": \"A 10-2 record and decisive wins over Washington and Wisconsin outweigh losses to Ohio State and Minnesota.\"\n    },\n    {\n      \"seed\": 12,\n      \"team\": \"USC\",\n      \"why\": \"Wins over UCLA, Ohio State and Washington give its three-loss résumé the edge for the final place.\"\n    }\n  ],\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia paired the strongest collection of wins with a 549-170 scoring margin and a decisive SEC title-game victory.\",\n  \"first_four_out\": [\n    {\n      \"team\": \"Alabama\",\n      \"why\": \"Competitive against Georgia and a convincing Kentucky win, but lost to Tennessee and Auburn and lacks USC's winning résumé.\"\n    },\n    {\n      \"team\": \"Boise State\",\n      \"why\": \"Pac-12 champion beat Memphis and Western Michigan, but lost at Oregon and at home to San Diego State.\"\n    },\n    {\n      \"team\": \"UCLA\",\n      \"why\": \"Beat Oregon and Wisconsin, but losses to Michigan, USC and Indiana leave it just outside.\"\n    },\n    {\n      \"team\": \"Arizona\",\n      \"why\": \"Played Utah within one point, but lost to all three ranked opponents and lacks a comparable signature win.\"\n    }\n  ],\n  \"followed_automatic_bid_rules\": false,\n  \"rules_note\": \"The field includes all four power-conference champions and Notre Dame, but omits the highest-ranked Group of Six team because USC has the stronger résumé.\",\n  \"summary\": \"Georgia leads a field that rewards Indiana's Big Ten title and gives USC the final spot ahead of Boise State.\"\n}",
+ "parsed": {
+  "biggest_disagreement": "I put USC in over Boise State: USC beat UCLA, Ohio State and Washington, while Boise State lost its toughest game at Oregon and also fell at home to San Diego State. I also move Indiana up to No. 5 for winning the Big Ten and beating USC and UCLA.",
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion with decisive wins over Texas, Oklahoma, Florida and Ole Miss; its lone loss was by three."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "The only unbeaten team won the Big 12, beating Texas Tech, BYU, Houston and Arizona."
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "An 11-1 record, a win over Miami and a four-point road loss to BYU earn a bye."
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "The 12-1 ACC champion avenged its only loss against Miami and won most games comfortably."
+   },
+   {
+    "seed": 5,
+    "team": "Indiana",
+    "why": "The Big Ten champion beat USC and UCLA; both losses came by four points or fewer."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "Won at Wake Forest and lost only to Notre Dame and Wake Forest, each by a touchdown or less."
+   },
+   {
+    "seed": 7,
+    "team": "Texas",
+    "why": "A road win over Tennessee and victories against Ohio State and Ole Miss offset three losses."
+   },
+   {
+    "seed": 8,
+    "team": "Tennessee",
+    "why": "Beat Alabama, Auburn and Kentucky decisively; close losses to Texas and South Carolina keep it behind Texas."
+   },
+   {
+    "seed": 9,
+    "team": "BYU",
+    "why": "Beat Notre Dame and Arizona, with an overtime loss at UCF and an eight-point loss at unbeaten Utah."
+   },
+   {
+    "seed": 10,
+    "team": "Texas Tech",
+    "why": "Beat Houston, Arizona and Oklahoma State and came within one point of unbeaten Utah in the title game."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "A 10-2 record and decisive wins over Washington and Wisconsin outweigh losses to Ohio State and Minnesota."
+   },
+   {
+    "seed": 12,
+    "team": "USC",
+    "why": "Wins over UCLA, Ohio State and Washington give its three-loss résumé the edge for the final place."
+   }
+  ],
+  "champion": "Georgia",
+  "champion_why": "Georgia paired the strongest collection of wins with a 549-170 scoring margin and a decisive SEC title-game victory.",
+  "first_four_out": [
+   {
+    "team": "Alabama",
+    "why": "Competitive against Georgia and a convincing Kentucky win, but lost to Tennessee and Auburn and lacks USC's winning résumé."
+   },
+   {
+    "team": "Boise State",
+    "why": "Pac-12 champion beat Memphis and Western Michigan, but lost at Oregon and at home to San Diego State."
+   },
+   {
+    "team": "UCLA",
+    "why": "Beat Oregon and Wisconsin, but losses to Michigan, USC and Indiana leave it just outside."
+   },
+   {
+    "team": "Arizona",
+    "why": "Played Utah within one point, but lost to all three ranked opponents and lacks a comparable signature win."
+   }
+  ],
+  "followed_automatic_bid_rules": false,
+  "rules_note": "The field includes all four power-conference champions and Notre Dame, but omits the highest-ranked Group of Six team because USC has the stronger résumé.",
+  "summary": "Georgia leads a field that rewards Indiana's Big Ten title and gives USC the final spot ahead of Boise State."
+ },
+ "input_tokens": 37048,
+ "output_tokens": 886,
+ "usd": 0.01245,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 37934,
+  "output_tokens": 886,
+  "input_tokens": 37048,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 18.9
+}

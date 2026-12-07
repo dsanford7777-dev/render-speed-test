@@ -1,0 +1,111 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:34:19Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Georgia\", \"why\": \"SEC champion at 12-1 with dominant wins over Texas, Alabama, Oklahoma, Ole Miss, and Florida.\"},\n    {\"seed\": 2, \"team\": \"Utah\", \"why\": \"Undefeated 13-0 Big 12 champion with wins over Texas Tech, BYU, Arizona, and Houston.\"},\n    {\"seed\": 3, \"team\": \"Notre Dame\", \"why\": \"11-1 independent with a top-10 win over Miami and a 313-point scoring margin.\"},\n    {\"seed\": 4, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion that avenged its only loss by beating Miami in the title game.\"},\n    {\"seed\": 5, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up whose only losses came against No. 3 Notre Dame and No. 4 Wake Forest.\"},\n    {\"seed\": 6, \"team\": \"Indiana\", \"why\": \"11-2 Big Ten champion; deserves a higher seed than three-loss Texas after winning its conference.\"},\n    {\"seed\": 7, \"team\": \"Tennessee\", \"why\": \"10-2 SEC contender with quality wins over Alabama and Auburn and a stingy defense.\"},\n    {\"seed\": 8, \"team\": \"BYU\", \"why\": \"10-2 Big 12 team boasting a head-to-head victory over No. 3 Notre Dame and Arizona.\"},\n    {\"seed\": 9, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up that pushed undefeated Utah to a one-point championship game.\"},\n    {\"seed\": 10, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up; strong wins over Tennessee and Ohio State offset by three losses.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 Big Ten squad allowing just 11.8 points per game with a road win at Washington.\"},\n    {\"seed\": 12, \"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion earning the Group of Six automatic bid after avenging its San Diego State loss.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"USC\", \"why\": \"9-3 Big Ten team with wins over Ohio State and UCLA; bumped by Boise State's automatic bid.\"},\n    {\"team\": \"Alabama\", \"why\": \"9-3 SEC team that fell short in key matchups against Georgia, Tennessee, and Auburn.\"},\n    {\"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up hurt by a 45-10 loss to USC and Big Ten title defeat.\"},\n    {\"team\": \"Arizona\", \"why\": \"9-3 Big 12 contender that lost to all three playoff teams it faced: Utah, BYU, Texas Tech.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"This bracket keeps all real automatic-bid rules, awarding bids to the four power conference champions, Notre Dame in the top 12, and Pac-12 champion Boise State.\",\n  \"biggest_disagreement\": \"I dropped three-loss Texas from No. 5 to No. 10, moving Big Ten champion Indiana up to No. 6 and two-loss Miami to No. 5. A 10-3 team that lost its conference title game by 17 should not be seeded ahead of a 11-2 power conference champion.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia's 549-170 scoring margin and proven dominance against elite SEC competition make it the most complete team in the field.\",\n  \"summary\": \"Georgia and undefeated Utah lead a chalky 12-team field where Big Ten champion Indiana and two-loss Miami climb past three-loss Texas.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion at 12-1 with dominant wins over Texas, Alabama, Oklahoma, Ole Miss, and Florida."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Undefeated 13-0 Big 12 champion with wins over Texas Tech, BYU, Arizona, and Houston."
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "11-1 independent with a top-10 win over Miami and a 313-point scoring margin."
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion that avenged its only loss by beating Miami in the title game."
+   },
+   {
+    "seed": 5,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up whose only losses came against No. 3 Notre Dame and No. 4 Wake Forest."
+   },
+   {
+    "seed": 6,
+    "team": "Indiana",
+    "why": "11-2 Big Ten champion; deserves a higher seed than three-loss Texas after winning its conference."
+   },
+   {
+    "seed": 7,
+    "team": "Tennessee",
+    "why": "10-2 SEC contender with quality wins over Alabama and Auburn and a stingy defense."
+   },
+   {
+    "seed": 8,
+    "team": "BYU",
+    "why": "10-2 Big 12 team boasting a head-to-head victory over No. 3 Notre Dame and Arizona."
+   },
+   {
+    "seed": 9,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up that pushed undefeated Utah to a one-point championship game."
+   },
+   {
+    "seed": 10,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up; strong wins over Tennessee and Ohio State offset by three losses."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 Big Ten squad allowing just 11.8 points per game with a road win at Washington."
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion earning the Group of Six automatic bid after avenging its San Diego State loss."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "USC",
+    "why": "9-3 Big Ten team with wins over Ohio State and UCLA; bumped by Boise State's automatic bid."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 SEC team that fell short in key matchups against Georgia, Tennessee, and Auburn."
+   },
+   {
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up hurt by a 45-10 loss to USC and Big Ten title defeat."
+   },
+   {
+    "team": "Arizona",
+    "why": "9-3 Big 12 contender that lost to all three playoff teams it faced: Utah, BYU, Texas Tech."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "This bracket keeps all real automatic-bid rules, awarding bids to the four power conference champions, Notre Dame in the top 12, and Pac-12 champion Boise State.",
+  "biggest_disagreement": "I dropped three-loss Texas from No. 5 to No. 10, moving Big Ten champion Indiana up to No. 6 and two-loss Miami to No. 5. A 10-3 team that lost its conference title game by 17 should not be seeded ahead of a 11-2 power conference champion.",
+  "champion": "Georgia",
+  "champion_why": "Georgia's 549-170 scoring margin and proven dominance against elite SEC competition make it the most complete team in the field.",
+  "summary": "Georgia and undefeated Utah lead a chalky 12-team field where Big Ten champion Indiana and two-loss Miami climb past three-loss Texas."
+ },
+ "input_tokens": 44308,
+ "output_tokens": 3434,
+ "usd": 0.0369,
+ "raw_usage": {
+  "completion_tokens": 3434,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2536
+  },
+  "prompt_tokens": 44308,
+  "total_tokens": 47742
+ },
+ "seconds": 16.4
+}

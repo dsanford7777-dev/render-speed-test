@@ -1,0 +1,114 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:34:35Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Georgia\", \"why\": \"12-1 SEC champion with dominant 549-170 point differential and decisive title-game win over Texas.\"},\n    {\"seed\": 2, \"team\": \"Utah\", \"why\": \"Only undefeated FBS team at 13-0, capturing the Big 12 title with wins over BYU and Texas Tech.\"},\n    {\"seed\": 3, \"team\": \"Notre Dame\", \"why\": \"11-1 independent with a 471-158 scoring margin and key wins over Miami and Wisconsin.\"},\n    {\"seed\": 4, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion that avenged its lone loss by beating Miami in the title game.\"},\n    {\"seed\": 5, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up whose only losses came against No. 3 Notre Dame and No. 4 Wake Forest.\"},\n    {\"seed\": 6, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with a road win at Tennessee and victories over Ohio State and Ole Miss.\"},\n    {\"seed\": 7, \"team\": \"Tennessee\", \"why\": \"10-2 SEC contender with wins over Alabama and Auburn, seeded behind Texas due to head-to-head loss.\"},\n    {\"seed\": 8, \"team\": \"BYU\", \"why\": \"10-2 Big 12 team holding a marquee victory over No. 3 Notre Dame and Arizona.\"},\n    {\"seed\": 9, \"team\": \"Indiana\", \"why\": \"11-2 Big Ten champion with key late-season wins over USC and UCLA.\"},\n    {\"seed\": 10, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up that fell by one point to undefeated Utah in the title game.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 Big Ten finisher boasting an elite defense that allowed just 141 points all season.\"},\n    {\"seed\": 12, \"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion earning the Group of Six automatic bid with wins over Memphis and Oregon State.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"USC\", \"why\": \"9-3 Big Ten team with good wins over Ohio State and UCLA, but three losses kept it out.\"},\n    {\"team\": \"Alabama\", \"why\": \"9-3 SEC squad hurt by a home loss to Auburn and defeats to Georgia and Tennessee.\"},\n    {\"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up that suffered a 45-10 blowout loss to USC and fell to Indiana.\"},\n    {\"team\": \"Arizona\", \"why\": \"9-3 in the Big 12 with close losses to top teams, but lacked a signature victory.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The bracket keeps all real automatic-bid rules, including the four power-conference champions, highest-ranked Group of Six champion Boise State, and top-12 independent Notre Dame.\",\n  \"biggest_disagreement\": \"The only difference from the real committee is swapping Miami to No. 5 ahead of Texas (No. 6) and Tennessee (No. 7) because Miami's only two losses came against top-four teams.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia has the most complete resume, a +379 point differential, and proved its dominance by beating Texas 34-17 in the SEC Championship.\",\n  \"summary\": \"Undefeated Utah and one-loss Georgia headline a chalky 12-team playoff bracket that rewards conference champions while giving Miami a slight bump to the five-seed.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "12-1 SEC champion with dominant 549-170 point differential and decisive title-game win over Texas."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Only undefeated FBS team at 13-0, capturing the Big 12 title with wins over BYU and Texas Tech."
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "11-1 independent with a 471-158 scoring margin and key wins over Miami and Wisconsin."
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion that avenged its lone loss by beating Miami in the title game."
+   },
+   {
+    "seed": 5,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up whose only losses came against No. 3 Notre Dame and No. 4 Wake Forest."
+   },
+   {
+    "seed": 6,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with a road win at Tennessee and victories over Ohio State and Ole Miss."
+   },
+   {
+    "seed": 7,
+    "team": "Tennessee",
+    "why": "10-2 SEC contender with wins over Alabama and Auburn, seeded behind Texas due to head-to-head loss."
+   },
+   {
+    "seed": 8,
+    "team": "BYU",
+    "why": "10-2 Big 12 team holding a marquee victory over No. 3 Notre Dame and Arizona."
+   },
+   {
+    "seed": 9,
+    "team": "Indiana",
+    "why": "11-2 Big Ten champion with key late-season wins over USC and UCLA."
+   },
+   {
+    "seed": 10,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up that fell by one point to undefeated Utah in the title game."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 Big Ten finisher boasting an elite defense that allowed just 141 points all season."
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion earning the Group of Six automatic bid with wins over Memphis and Oregon State."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "USC",
+    "why": "9-3 Big Ten team with good wins over Ohio State and UCLA, but three losses kept it out."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 SEC squad hurt by a home loss to Auburn and defeats to Georgia and Tennessee."
+   },
+   {
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up that suffered a 45-10 blowout loss to USC and fell to Indiana."
+   },
+   {
+    "team": "Arizona",
+    "why": "9-3 in the Big 12 with close losses to top teams, but lacked a signature victory."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The bracket keeps all real automatic-bid rules, including the four power-conference champions, highest-ranked Group of Six champion Boise State, and top-12 independent Notre Dame.",
+  "biggest_disagreement": "The only difference from the real committee is swapping Miami to No. 5 ahead of Texas (No. 6) and Tennessee (No. 7) because Miami's only two losses came against top-four teams.",
+  "champion": "Georgia",
+  "champion_why": "Georgia has the most complete resume, a +379 point differential, and proved its dominance by beating Texas 34-17 in the SEC Championship.",
+  "summary": "Undefeated Utah and one-loss Georgia headline a chalky 12-team playoff bracket that rewards conference champions while giving Miami a slight bump to the five-seed."
+ },
+ "input_tokens": 44308,
+ "output_tokens": 2851,
+ "usd": 0.01105,
+ "raw_usage": {
+  "completion_tokens": 2851,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1975
+  },
+  "prompt_tokens": 44308,
+  "prompt_tokens_details": {
+   "cached_tokens": 42259
+  },
+  "total_tokens": 47159
+ },
+ "seconds": 21.4
+}

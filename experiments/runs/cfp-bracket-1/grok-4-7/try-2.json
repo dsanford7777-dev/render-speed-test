@@ -1,0 +1,121 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:34:55Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Georgia\",\"why\":\"SEC champion, 12-1, dominant wins and the best overall resume.\"},{\"seed\":2,\"team\":\"Utah\",\"why\":\"Only unbeaten team; Big 12 champion with a late escape.\"},{\"seed\":3,\"team\":\"Notre Dame\",\"why\":\"11-1, elite defense, lone loss at BYU, beat Miami.\"},{\"seed\":4,\"team\":\"Wake Forest\",\"why\":\"ACC champion who avenged its only loss against Miami.\"},{\"seed\":5,\"team\":\"Miami\",\"why\":\"11-2 and 9-0 in ACC play; losses only to top teams.\"},{\"seed\":6,\"team\":\"Indiana\",\"why\":\"Big Ten champion, 11-2, with wins over USC and UCLA.\"},{\"seed\":7,\"team\":\"Texas Tech\",\"why\":\"11-2, one-point title loss to Utah, huge scoring output.\"},{\"seed\":8,\"team\":\"Texas\",\"why\":\"Beat Tennessee and Ohio State; SEC runner-up despite three losses.\"},{\"seed\":9,\"team\":\"Tennessee\",\"why\":\"10-2 SEC team that beat Alabama; only losses to Texas and South Carolina.\"},{\"seed\":10,\"team\":\"BYU\",\"why\":\"10-2 with a home win over Notre Dame and a loss to Utah.\"},{\"seed\":11,\"team\":\"Iowa\",\"why\":\"10-2 with the league's best defense despite two uneven losses.\"},{\"seed\":12,\"team\":\"USC\",\"why\":\"9-3, but wins over Ohio State and UCLA outweigh a lighter record.\"}],\"first_four_out\":[{\"team\":\"Alabama\",\"why\":\"9-3 with three losses to strong SEC teams, just short.\"},{\"team\":\"UCLA\",\"why\":\"10-3 title-game loser, but blown out by USC.\"},{\"team\":\"Boise State\",\"why\":\"11-2 Pac-12 champion whose schedule lacks enough elite wins.\"},{\"team\":\"New Mexico\",\"why\":\"11-2 champion with a stingy defense, but a thin schedule.\"}],\"followed_automatic_bid_rules\":false,\"rules_note\":\"The field keeps all four power champions and Notre Dame, but breaks the Group of Six automatic bid by leaving out Boise State.\",\"biggest_disagreement\":\"I leave out the committee's automatic Group of Six team, Boise State, for USC, and I seed Miami and Indiana ahead of Texas because their records and championship-level results are stronger than Texas's three losses.\",\"champion\":\"Georgia\",\"champion_why\":\"Best combination of championship, schedule, and blowout wins.\",\"summary\":\"Georgia leads an unbeaten Utah and a field that swaps Boise State for USC and lifts Miami and Indiana above Texas.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion, 12-1, dominant wins and the best overall resume."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Only unbeaten team; Big 12 champion with a late escape."
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "11-1, elite defense, lone loss at BYU, beat Miami."
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "ACC champion who avenged its only loss against Miami."
+   },
+   {
+    "seed": 5,
+    "team": "Miami",
+    "why": "11-2 and 9-0 in ACC play; losses only to top teams."
+   },
+   {
+    "seed": 6,
+    "team": "Indiana",
+    "why": "Big Ten champion, 11-2, with wins over USC and UCLA."
+   },
+   {
+    "seed": 7,
+    "team": "Texas Tech",
+    "why": "11-2, one-point title loss to Utah, huge scoring output."
+   },
+   {
+    "seed": 8,
+    "team": "Texas",
+    "why": "Beat Tennessee and Ohio State; SEC runner-up despite three losses."
+   },
+   {
+    "seed": 9,
+    "team": "Tennessee",
+    "why": "10-2 SEC team that beat Alabama; only losses to Texas and South Carolina."
+   },
+   {
+    "seed": 10,
+    "team": "BYU",
+    "why": "10-2 with a home win over Notre Dame and a loss to Utah."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 with the league's best defense despite two uneven losses."
+   },
+   {
+    "seed": 12,
+    "team": "USC",
+    "why": "9-3, but wins over Ohio State and UCLA outweigh a lighter record."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Alabama",
+    "why": "9-3 with three losses to strong SEC teams, just short."
+   },
+   {
+    "team": "UCLA",
+    "why": "10-3 title-game loser, but blown out by USC."
+   },
+   {
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion whose schedule lacks enough elite wins."
+   },
+   {
+    "team": "New Mexico",
+    "why": "11-2 champion with a stingy defense, but a thin schedule."
+   }
+  ],
+  "followed_automatic_bid_rules": false,
+  "rules_note": "The field keeps all four power champions and Notre Dame, but breaks the Group of Six automatic bid by leaving out Boise State.",
+  "biggest_disagreement": "I leave out the committee's automatic Group of Six team, Boise State, for USC, and I seed Miami and Indiana ahead of Texas because their records and championship-level results are stronger than Texas's three losses.",
+  "champion": "Georgia",
+  "champion_why": "Best combination of championship, schedule, and blowout wins.",
+  "summary": "Georgia leads an unbeaten Utah and a field that swaps Boise State for USC and lifts Miami and Indiana above Texas."
+ },
+ "input_tokens": 38498,
+ "output_tokens": 2510,
+ "usd": 0.03615,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2517,
+   "input_tokens": 38498
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 41008,
+  "output_tokens": 2510,
+  "cost_in_usd_ticks": 903280000,
+  "input_tokens": 38498,
+  "output_tokens_details": {
+   "reasoning_tokens": 1897
+  }
+ },
+ "seconds": 446.1
+}

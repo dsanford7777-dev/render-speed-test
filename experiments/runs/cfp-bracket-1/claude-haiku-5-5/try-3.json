@@ -1,0 +1,119 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:35:08Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Georgia\", \"why\": \"SEC champion; beat Alabama, Oklahoma and Texas in the title game, with a 12-1 record against a strong schedule.\"},\n    {\"seed\": 2, \"team\": \"Utah\", \"why\": \"Undefeated 13-0 Big 12 champion, beating BYU, Arizona and Texas Tech in the title game; a close second to Georgia.\"},\n    {\"seed\": 3, \"team\": \"Notre Dame\", \"why\": \"11-1 with a four-point loss at BYU; wins over Wisconsin, Miami, Michigan State, Purdue and Stanford.\"},\n    {\"seed\": 4, \"team\": \"Wake Forest\", \"why\": \"ACC champion at 12-1, beating Miami in the title game and Louisville, Purdue and Virginia along the way.\"},\n    {\"seed\": 5, \"team\": \"Indiana\", \"why\": \"Big Ten champion at 11-2, beating UCLA in the title game plus USC and Nebraska; only losses were close.\"},\n    {\"seed\": 6, \"team\": \"Miami\", \"why\": \"11-2 with a perfect 9-0 ACC record, wins over Florida State, Clemson and Pittsburgh; lost to Notre Dame and Wake Forest.\"},\n    {\"seed\": 7, \"team\": \"Tennessee\", \"why\": \"10-2 with wins over Alabama, Auburn, Kentucky and Texas A&M; losses to Texas and South Carolina were narrow.\"},\n    {\"seed\": 8, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with wins over Ohio State, Ole Miss and Tennessee; three losses, one to Florida by three.\"},\n    {\"seed\": 9, \"team\": \"Texas Tech\", \"why\": \"11-2 with a narrow Big 12 title-game loss to Utah; wins over Houston, Arizona, Oklahoma State and Oregon State.\"},\n    {\"seed\": 10, \"team\": \"BYU\", \"why\": \"10-2 with wins over Arizona, Notre Dame, Iowa State and Arizona State; losses to Utah and UCF in double overtime.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 with wins over Michigan, Washington and Wisconsin (30-0); losses to Ohio State and Minnesota by 4 and 14.\"},\n    {\"seed\": 12, \"team\": \"Boise State\", \"why\": \"Pac-12 champion and highest-ranked Group of Six team at 11-2, with wins over Memphis, Fresno State and Texas State.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"USC\", \"why\": \"9-3 with a 45-10 win over UCLA and a win over Washington; losses to Oregon and Indiana kept it out.\"},\n    {\"team\": \"Alabama\", \"why\": \"9-3 with a close loss to Georgia and a 26-10 loss to Tennessee; lost to Auburn at home, leaving it short.\"},\n    {\"team\": \"Arizona\", \"why\": \"9-3 with a win over BYU and a 40-39 loss to Utah; lost to Texas Tech and Utah in the conference race.\"},\n    {\"team\": \"Ohio State\", \"why\": \"8-4 with losses to Indiana, Texas, USC, Oregon and Nebraska; too many losses to justify a bid.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field keeps all four power champions (Georgia, Utah, Wake Forest, Indiana), Notre Dame, and Boise State as the highest-ranked Group of Six team, so it follows the automatic-bid rules.\",\n  \"biggest_disagreement\": \"I agree with the committee's 12-team field but place Georgia ahead of Utah, since Georgia's win over Texas in the SEC title game and its Alabama and Oklahoma wins outweigh Utah's weaker schedule.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Best résumé: SEC champion, quality wins over Alabama, Oklahoma and Texas, and the deepest path through the bracket.\",\n  \"summary\": \"Georgia, Utah, Notre Dame and Wake Forest earn byes, while Indiana, Miami, Tennessee, Texas, Texas Tech, BYU, Iowa and Boise State fight it out for the rest.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Georgia",
+    "why": "SEC champion; beat Alabama, Oklahoma and Texas in the title game, with a 12-1 record against a strong schedule."
+   },
+   {
+    "seed": 2,
+    "team": "Utah",
+    "why": "Undefeated 13-0 Big 12 champion, beating BYU, Arizona and Texas Tech in the title game; a close second to Georgia."
+   },
+   {
+    "seed": 3,
+    "team": "Notre Dame",
+    "why": "11-1 with a four-point loss at BYU; wins over Wisconsin, Miami, Michigan State, Purdue and Stanford."
+   },
+   {
+    "seed": 4,
+    "team": "Wake Forest",
+    "why": "ACC champion at 12-1, beating Miami in the title game and Louisville, Purdue and Virginia along the way."
+   },
+   {
+    "seed": 5,
+    "team": "Indiana",
+    "why": "Big Ten champion at 11-2, beating UCLA in the title game plus USC and Nebraska; only losses were close."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "11-2 with a perfect 9-0 ACC record, wins over Florida State, Clemson and Pittsburgh; lost to Notre Dame and Wake Forest."
+   },
+   {
+    "seed": 7,
+    "team": "Tennessee",
+    "why": "10-2 with wins over Alabama, Auburn, Kentucky and Texas A&M; losses to Texas and South Carolina were narrow."
+   },
+   {
+    "seed": 8,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with wins over Ohio State, Ole Miss and Tennessee; three losses, one to Florida by three."
+   },
+   {
+    "seed": 9,
+    "team": "Texas Tech",
+    "why": "11-2 with a narrow Big 12 title-game loss to Utah; wins over Houston, Arizona, Oklahoma State and Oregon State."
+   },
+   {
+    "seed": 10,
+    "team": "BYU",
+    "why": "10-2 with wins over Arizona, Notre Dame, Iowa State and Arizona State; losses to Utah and UCF in double overtime."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 with wins over Michigan, Washington and Wisconsin (30-0); losses to Ohio State and Minnesota by 4 and 14."
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "Pac-12 champion and highest-ranked Group of Six team at 11-2, with wins over Memphis, Fresno State and Texas State."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "USC",
+    "why": "9-3 with a 45-10 win over UCLA and a win over Washington; losses to Oregon and Indiana kept it out."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 with a close loss to Georgia and a 26-10 loss to Tennessee; lost to Auburn at home, leaving it short."
+   },
+   {
+    "team": "Arizona",
+    "why": "9-3 with a win over BYU and a 40-39 loss to Utah; lost to Texas Tech and Utah in the conference race."
+   },
+   {
+    "team": "Ohio State",
+    "why": "8-4 with losses to Indiana, Texas, USC, Oregon and Nebraska; too many losses to justify a bid."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field keeps all four power champions (Georgia, Utah, Wake Forest, Indiana), Notre Dame, and Boise State as the highest-ranked Group of Six team, so it follows the automatic-bid rules.",
+  "biggest_disagreement": "I agree with the committee's 12-team field but place Georgia ahead of Utah, since Georgia's win over Texas in the SEC title game and its Alabama and Oklahoma wins outweigh Utah's weaker schedule.",
+  "champion": "Georgia",
+  "champion_why": "Best résumé: SEC champion, quality wins over Alabama, Oklahoma and Texas, and the deepest path through the bracket.",
+  "summary": "Georgia, Utah, Notre Dame and Wake Forest earn byes, while Indiana, Miami, Tennessee, Texas, Texas Tech, BYU, Iowa and Boise State fight it out for the rest."
+ },
+ "input_tokens": 50436,
+ "output_tokens": 5846,
+ "usd": 0.00797,
+ "raw_usage": {
+  "input_tokens": 50436,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 5846,
+  "output_tokens_details": {
+   "thinking_tokens": 4379
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 24.7
+}

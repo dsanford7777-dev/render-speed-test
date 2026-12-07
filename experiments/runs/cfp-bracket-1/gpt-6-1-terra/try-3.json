@@ -1,0 +1,114 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "c1c172da43334350c08a2869e070daaa88c33aaecebc1fa44edea66329e69cca",
+ "asked_at": "2026-12-07T05:34:56Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"summary\":\"Undefeated Utah leads a field rewarding championship success, elite head-to-head wins, and New Mexico’s remarkable Mountain West title run.\",\"rules_note\":\"I keep all five automatic-bid pathways: the four power-conference champions, highest-ranked Group of Six team, and Notre Dame’s top-12 guarantee.\",\"first_four_out\":[{\"why\":\"Strong 9-3 résumé, but Alabama’s SEC wins and schedule narrowly fell short of this field.\",\"team\":\"Alabama\"},{\"why\":\"Excellent 10-3 record and quality wins, but three losses and a championship defeat limited UCLA’s case.\",\"team\":\"UCLA\"},{\"why\":\"Nine wins and several quality victories, but too many losses against the top of the field.\",\"team\":\"Arizona\"},{\"why\":\"Strong champion with two North Dakota State wins, but Boise State’s broader résumé edged it out.\",\"team\":\"New Mexico\"}],\"bracket\":[{\"seed\":1,\"why\":\"Undefeated Big 12 champion with a commanding résumé and the season’s best overall record.\",\"team\":\"Utah\"},{\"seed\":2,\"why\":\"SEC champion with elite scoring margin, a title win over Texas, and only one narrow upset loss.\",\"team\":\"Georgia\"},{\"seed\":3,\"why\":\"ACC champion who beat Miami twice, including the conference title game, with a dominant overall résumé.\",\"team\":\"Wake Forest\"},{\"seed\":4,\"why\":\"Independent with an 11-1 record, wins over Miami and Wisconsin, and the field’s strongest overall defensive profile.\",\"team\":\"Notre Dame\"},{\"seed\":5,\"why\":\"ACC runner-up defeated Wake Forest earlier and owns an outstanding 11-2 record with explosive wins.\",\"team\":\"Miami\"},{\"seed\":6,\"why\":\"Three losses hurt, but Texas beat Tennessee and Ohio State before reaching the SEC title game.\",\"team\":\"Texas\"},{\"seed\":7,\"why\":\"Two-loss SEC team with strong wins over Alabama and Kentucky, narrowly behind the elite one-loss contenders.\",\"team\":\"Tennessee\"},{\"seed\":8,\"why\":\"Big Ten champion with an 11-2 record, excellent defense, and wins over USC, Michigan, and UCLA.\",\"team\":\"Indiana\"},{\"seed\":9,\"why\":\"Beat Notre Dame and finished 10-2, though losses to Utah and UCF prevent a higher seed.\",\"team\":\"BYU\"},{\"seed\":10,\"why\":\"11-2 Big 12 runner-up with a high-powered offense and several quality wins despite losing twice to Utah.\",\"team\":\"Texas Tech\"},{\"seed\":11,\"why\":\"10-2 Iowa owns outstanding defensive numbers and a strong win over Washington despite losses to Ohio State and Minnesota.\",\"team\":\"Iowa\"},{\"seed\":12,\"why\":\"11-2 Pac-12 champion with quality wins over Oregon State and Texas State, earning the final place.\",\"team\":\"Boise State\"}],\"biggest_disagreement\":\"I replace USC with Boise State as the final team, valuing Boise State’s conference championship and 11-2 record. I also seed Miami above Texas because Miami won the ACC regular season and owns a win over Wake Forest.\",\"followed_automatic_bid_rules\":true,\"champion_why\":\"Utah is undefeated, balanced, battle-tested, and already owns a championship-level win over Texas Tech.\",\"champion\":\"Utah\"}",
+ "parsed": {
+  "summary": "Undefeated Utah leads a field rewarding championship success, elite head-to-head wins, and New Mexico’s remarkable Mountain West title run.",
+  "rules_note": "I keep all five automatic-bid pathways: the four power-conference champions, highest-ranked Group of Six team, and Notre Dame’s top-12 guarantee.",
+  "first_four_out": [
+   {
+    "why": "Strong 9-3 résumé, but Alabama’s SEC wins and schedule narrowly fell short of this field.",
+    "team": "Alabama"
+   },
+   {
+    "why": "Excellent 10-3 record and quality wins, but three losses and a championship defeat limited UCLA’s case.",
+    "team": "UCLA"
+   },
+   {
+    "why": "Nine wins and several quality victories, but too many losses against the top of the field.",
+    "team": "Arizona"
+   },
+   {
+    "why": "Strong champion with two North Dakota State wins, but Boise State’s broader résumé edged it out.",
+    "team": "New Mexico"
+   }
+  ],
+  "bracket": [
+   {
+    "seed": 1,
+    "why": "Undefeated Big 12 champion with a commanding résumé and the season’s best overall record.",
+    "team": "Utah"
+   },
+   {
+    "seed": 2,
+    "why": "SEC champion with elite scoring margin, a title win over Texas, and only one narrow upset loss.",
+    "team": "Georgia"
+   },
+   {
+    "seed": 3,
+    "why": "ACC champion who beat Miami twice, including the conference title game, with a dominant overall résumé.",
+    "team": "Wake Forest"
+   },
+   {
+    "seed": 4,
+    "why": "Independent with an 11-1 record, wins over Miami and Wisconsin, and the field’s strongest overall defensive profile.",
+    "team": "Notre Dame"
+   },
+   {
+    "seed": 5,
+    "why": "ACC runner-up defeated Wake Forest earlier and owns an outstanding 11-2 record with explosive wins.",
+    "team": "Miami"
+   },
+   {
+    "seed": 6,
+    "why": "Three losses hurt, but Texas beat Tennessee and Ohio State before reaching the SEC title game.",
+    "team": "Texas"
+   },
+   {
+    "seed": 7,
+    "why": "Two-loss SEC team with strong wins over Alabama and Kentucky, narrowly behind the elite one-loss contenders.",
+    "team": "Tennessee"
+   },
+   {
+    "seed": 8,
+    "why": "Big Ten champion with an 11-2 record, excellent defense, and wins over USC, Michigan, and UCLA.",
+    "team": "Indiana"
+   },
+   {
+    "seed": 9,
+    "why": "Beat Notre Dame and finished 10-2, though losses to Utah and UCF prevent a higher seed.",
+    "team": "BYU"
+   },
+   {
+    "seed": 10,
+    "why": "11-2 Big 12 runner-up with a high-powered offense and several quality wins despite losing twice to Utah.",
+    "team": "Texas Tech"
+   },
+   {
+    "seed": 11,
+    "why": "10-2 Iowa owns outstanding defensive numbers and a strong win over Washington despite losses to Ohio State and Minnesota.",
+    "team": "Iowa"
+   },
+   {
+    "seed": 12,
+    "why": "11-2 Pac-12 champion with quality wins over Oregon State and Texas State, earning the final place.",
+    "team": "Boise State"
+   }
+  ],
+  "biggest_disagreement": "I replace USC with Boise State as the final team, valuing Boise State’s conference championship and 11-2 record. I also seed Miami above Texas because Miami won the ACC regular season and owns a win over Wake Forest.",
+  "followed_automatic_bid_rules": true,
+  "champion_why": "Utah is undefeated, balanced, battle-tested, and already owns a championship-level win over Texas Tech.",
+  "champion": "Utah"
+ },
+ "input_tokens": 37046,
+ "output_tokens": 1334,
+ "usd": 0.0131,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 38380,
+  "output_tokens": 1334,
+  "input_tokens": 37046,
+  "output_tokens_details": {
+   "reasoning_tokens": 665
+  }
+ },
+ "seconds": 59.1
+}
