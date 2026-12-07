@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "twjaY9bVmM0",
+    "release": "GeminiMayor-20261207-0415",
+    "asset": "GeminiMayor.mp4",
+    "publishAt": "2026-12-08T01:00:00Z",
+    "title": "Gemini's Mayor Starved With 753 Credits in Her Treasury #ai #shorts",
+    "caption": "Gemini's Mayor Starved With 753 Credits in Her Treasury #ai\n\nGemini 4 Hydrogen ran a simulated town of ten AI agents through a pandemic. A meal cost 20 credits. The mayor's goal: finish with 1,200 credits in the town treasury, which only she could spend.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
