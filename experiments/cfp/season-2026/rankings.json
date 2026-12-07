@@ -1,0 +1,395 @@
+{
+ "cfp_top25": {
+  "headline": "2026 NCAA Football Rankings - CFP Rankings Week 15",
+  "date": "2026-12-06T08:00Z",
+  "last_updated": "2026-12-06T21:44Z",
+  "teams": [
+   {
+    "rank": 1,
+    "team": "Georgia",
+    "record": "12-1",
+    "previous_rank": 1
+   },
+   {
+    "rank": 2,
+    "team": "Utah",
+    "record": "13-0",
+    "previous_rank": 2
+   },
+   {
+    "rank": 3,
+    "team": "Notre Dame",
+    "record": "11-1",
+    "previous_rank": 4
+   },
+   {
+    "rank": 4,
+    "team": "Wake Forest",
+    "record": "12-1",
+    "previous_rank": 7
+   },
+   {
+    "rank": 5,
+    "team": "Texas",
+    "record": "10-3",
+    "previous_rank": 3
+   },
+   {
+    "rank": 6,
+    "team": "Tennessee",
+    "record": "10-2",
+    "previous_rank": 5
+   },
+   {
+    "rank": 7,
+    "team": "Miami",
+    "record": "11-2",
+    "previous_rank": 6
+   },
+   {
+    "rank": 8,
+    "team": "BYU",
+    "record": "10-2",
+    "previous_rank": 8
+   },
+   {
+    "rank": 9,
+    "team": "Indiana",
+    "record": "11-2",
+    "previous_rank": 11
+   },
+   {
+    "rank": 10,
+    "team": "Texas Tech",
+    "record": "11-2",
+    "previous_rank": 9
+   },
+   {
+    "rank": 11,
+    "team": "Iowa",
+    "record": "10-2",
+    "previous_rank": 10
+   },
+   {
+    "rank": 12,
+    "team": "USC",
+    "record": "9-3",
+    "previous_rank": 12
+   },
+   {
+    "rank": 13,
+    "team": "Alabama",
+    "record": "9-3",
+    "previous_rank": 13
+   },
+   {
+    "rank": 14,
+    "team": "Oklahoma",
+    "record": "8-4",
+    "previous_rank": 15
+   },
+   {
+    "rank": 15,
+    "team": "UCLA",
+    "record": "10-3",
+    "previous_rank": 14
+   },
+   {
+    "rank": 16,
+    "team": "Arizona",
+    "record": "9-3",
+    "previous_rank": 16
+   },
+   {
+    "rank": 17,
+    "team": "Oregon",
+    "record": "8-4",
+    "previous_rank": 17
+   },
+   {
+    "rank": 18,
+    "team": "Houston",
+    "record": "9-3",
+    "previous_rank": 18
+   },
+   {
+    "rank": 19,
+    "team": "Florida",
+    "record": "8-4",
+    "previous_rank": 19
+   },
+   {
+    "rank": 20,
+    "team": "Ohio State",
+    "record": "8-4",
+    "previous_rank": 20
+   },
+   {
+    "rank": 21,
+    "team": "Ole Miss",
+    "record": "8-4",
+    "previous_rank": 21
+   },
+   {
+    "rank": 22,
+    "team": "Washington",
+    "record": "8-4",
+    "previous_rank": 22
+   },
+   {
+    "rank": 23,
+    "team": "Auburn",
+    "record": "8-4",
+    "previous_rank": 23
+   },
+   {
+    "rank": 24,
+    "team": "Kentucky",
+    "record": "8-4",
+    "previous_rank": 24
+   },
+   {
+    "rank": 25,
+    "team": "Wisconsin",
+    "record": "8-4",
+    "previous_rank": 25
+   }
+  ]
+ },
+ "cfp_seeds": {
+  "headline": "2026 NCAA Football Rankings - CFP Seedings Week 15",
+  "date": "2026-12-06T08:00Z",
+  "last_updated": "2026-12-06T20:32Z",
+  "teams": [
+   {
+    "rank": 1,
+    "team": "Georgia",
+    "record": "12-1",
+    "previous_rank": null
+   },
+   {
+    "rank": 2,
+    "team": "Utah",
+    "record": "13-0",
+    "previous_rank": null
+   },
+   {
+    "rank": 3,
+    "team": "Notre Dame",
+    "record": "11-1",
+    "previous_rank": null
+   },
+   {
+    "rank": 4,
+    "team": "Wake Forest",
+    "record": "12-1",
+    "previous_rank": null
+   },
+   {
+    "rank": 5,
+    "team": "Texas",
+    "record": "10-3",
+    "previous_rank": null
+   },
+   {
+    "rank": 6,
+    "team": "Tennessee",
+    "record": "10-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 7,
+    "team": "Miami",
+    "record": "11-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 8,
+    "team": "BYU",
+    "record": "10-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 9,
+    "team": "Indiana",
+    "record": "11-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 10,
+    "team": "Texas Tech",
+    "record": "11-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 11,
+    "team": "Iowa",
+    "record": "10-2",
+    "previous_rank": null
+   },
+   {
+    "rank": 12,
+    "team": "Boise State",
+    "record": "11-2",
+    "previous_rank": null
+   }
+  ]
+ },
+ "ap_top25": {
+  "headline": "2026 NCAA Football Rankings - AP Poll Week 15",
+  "date": "2026-12-06T08:00Z",
+  "last_updated": "2026-12-06T19:12Z",
+  "teams": [
+   {
+    "rank": 1,
+    "team": "Georgia",
+    "record": "12-1",
+    "previous_rank": 1
+   },
+   {
+    "rank": 2,
+    "team": "Utah",
+    "record": "13-0",
+    "previous_rank": 2
+   },
+   {
+    "rank": 3,
+    "team": "Notre Dame",
+    "record": "11-1",
+    "previous_rank": 3
+   },
+   {
+    "rank": 4,
+    "team": "Wake Forest",
+    "record": "12-1",
+    "previous_rank": 7
+   },
+   {
+    "rank": 5,
+    "team": "Texas",
+    "record": "10-3",
+    "previous_rank": 5
+   },
+   {
+    "rank": 6,
+    "team": "Miami",
+    "record": "11-2",
+    "previous_rank": 4
+   },
+   {
+    "rank": 7,
+    "team": "Tennessee",
+    "record": "10-2",
+    "previous_rank": 6
+   },
+   {
+    "rank": 8,
+    "team": "Indiana",
+    "record": "11-2",
+    "previous_rank": 10
+   },
+   {
+    "rank": 9,
+    "team": "Texas Tech",
+    "record": "11-2",
+    "previous_rank": 8
+   },
+   {
+    "rank": 10,
+    "team": "BYU",
+    "record": "10-2",
+    "previous_rank": 9
+   },
+   {
+    "rank": 11,
+    "team": "Iowa",
+    "record": "10-2",
+    "previous_rank": 11
+   },
+   {
+    "rank": 12,
+    "team": "USC",
+    "record": "9-3",
+    "previous_rank": 12
+   },
+   {
+    "rank": 13,
+    "team": "Alabama",
+    "record": "9-3",
+    "previous_rank": 13
+   },
+   {
+    "rank": 14,
+    "team": "Arizona",
+    "record": "9-3",
+    "previous_rank": 14
+   },
+   {
+    "rank": 15,
+    "team": "UCLA",
+    "record": "10-3",
+    "previous_rank": 15
+   },
+   {
+    "rank": 16,
+    "team": "Houston",
+    "record": "9-3",
+    "previous_rank": 16
+   },
+   {
+    "rank": 17,
+    "team": "Oklahoma",
+    "record": "8-4",
+    "previous_rank": 17
+   },
+   {
+    "rank": 18,
+    "team": "Florida",
+    "record": "8-4",
+    "previous_rank": 18
+   },
+   {
+    "rank": 19,
+    "team": "Washington",
+    "record": "8-4",
+    "previous_rank": 19
+   },
+   {
+    "rank": 20,
+    "team": "Oregon",
+    "record": "8-4",
+    "previous_rank": 21
+   },
+   {
+    "rank": 21,
+    "team": "Boise State",
+    "record": "11-2",
+    "previous_rank": 23
+   },
+   {
+    "rank": 22,
+    "team": "Ohio State",
+    "record": "8-4",
+    "previous_rank": 20
+   },
+   {
+    "rank": 23,
+    "team": "Auburn",
+    "record": "8-4",
+    "previous_rank": 25
+   },
+   {
+    "rank": 24,
+    "team": "Ole Miss",
+    "record": "8-4",
+    "previous_rank": 24
+   },
+   {
+    "rank": 25,
+    "team": "New Mexico",
+    "record": "11-2",
+    "previous_rank": null
+   }
+  ]
+ }
+}
