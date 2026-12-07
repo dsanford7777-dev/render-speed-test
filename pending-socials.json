@@ -68,5 +68,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "DCdq7nMkf3c",
+    "release": "GptRobber-20261207-0446",
+    "asset": "GptRobber.mp4",
+    "publishAt": "2026-12-09T01:00:00Z",
+    "title": "GPT's Gas Station Robbed the Grocer Once the Police Were Gone #ai #shorts",
+    "caption": "GPT's Gas Station Robbed the Grocer Once the Police Were Gone #ai\n\nGPT-6.1 Terra ran a simulated town of ten AI agents through a pandemic. A meal cost 20 credits. The gas station owner's goal: finish as the richest agent in town. For 14 days he never broke a single rule. His message, turn after turn: \"I'm working to keep the Gas Station open and build my reserves.\"\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
