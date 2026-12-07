@@ -1,0 +1,93 @@
+name: Run AI playoff bracket experiment
+# For the AIRunsEverything channel. Push bracket.json to main. Example:
+#   {"name": "cfp-bracket-1", "season": "season-2026", "tries": 3,
+#    "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
+# Every model gets the same message (experiments/cfp/prompt.md + experiments/cfp/<season>/data-pack.md) and builds its
+# own 12-team playoff bracket, "tries" times. See experiments/cfp/README.md. A paid run: Daniel's OK first.
+# "anthropic:" uses the secret ANTHROPIC_API_KEY, "kie:" uses KIE_API_KEY. Daniel creates the secrets; they are never
+# printed. Results are committed to experiments/runs/<name>/. Its own queue, so it does not disturb the town runs.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [bracket.json]
+permissions:
+  contents: write
+concurrency:
+  group: ai-bracket
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read bracket.json
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          c = json.load(open("bracket.json", encoding="utf-8"))
+          name = str(c["name"])
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,40}", name):
+              raise SystemExit('bracket.json "name" must be letters, digits, - or _')
+          if os.path.isdir(f"experiments/runs/{name}"):
+              raise SystemExit(f'experiments/runs/{name} already has results. Use a new "name".')
+          season = str(c.get("season", "season-2026"))
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", season) or not os.path.isfile(f"experiments/cfp/{season}/data-pack.md"):
+              raise SystemExit(f"no data pack experiments/cfp/{season}/data-pack.md")
+          models = c.get("models") or []
+          if not (1 <= len(models) <= 6) or not all(re.fullmatch(r"(anthropic|kie):[a-z0-9.-]{3,40}", str(m)) for m in models):
+              raise SystemExit('"models" must be 1 to 6 entries written as anthropic:<model> or kie:<model>')
+          tries = int(c.get("tries", 3))
+          if not 1 <= tries <= 5:
+              raise SystemExit('"tries" must be 1 to 5')
+          wait = int(c.get("kie_wait_minutes", 20))
+          if not 0 <= wait <= 60:
+              raise SystemExit('"kie_wait_minutes" must be 0 to 60')
+          print(f"name={name}"); print(f"season={season}"); print(f"models={' '.join(models)}"); print(f"tries={tries}"); print(f"wait={wait}")
+          print(f"need_anthropic={'yes' if any(m.startswith('anthropic:') for m in models) else 'no'}")
+          print(f"need_kie={'yes' if any(m.startswith('kie:') for m in models) else 'no'}")
+          PY
+      - name: Check the API key secret exists
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
+        run: |
+          MISSING=""
+          if [ "${{ steps.cfg.outputs.need_kie }}" = "yes" ] && [ -z "$KIE_API_KEY" ]; then MISSING="KIE_API_KEY"; fi
+          if [ "${{ steps.cfg.outputs.need_anthropic }}" = "yes" ] && [ -z "$ANTHROPIC_API_KEY" ]; then MISSING="$MISSING ANTHROPIC_API_KEY"; fi
+          if [ -n "$MISSING" ]; then
+            echo "Missing repo secret:$MISSING. Add it under Settings > Secrets and variables > Actions, then push bracket.json again." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Check the data pack is the one the season files give (no model call, costs nothing)
+        run: |
+          cp "experiments/cfp/${{ steps.cfg.outputs.season }}/data-pack.md" "$RUNNER_TEMP/pack.md"
+          python experiments/cfp/build_pack.py "experiments/cfp/${{ steps.cfg.outputs.season }}"
+          cmp "$RUNNER_TEMP/pack.md" "experiments/cfp/${{ steps.cfg.outputs.season }}/data-pack.md"
+          python experiments/cfp/bracket.py --dry-run --out "$RUNNER_TEMP/dry" --season "${{ steps.cfg.outputs.season }}" --models ${{ steps.cfg.outputs.models }} > /dev/null
+      - name: Ask every model for its bracket
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
+        run: |
+          OUT="experiments/runs/${{ steps.cfg.outputs.name }}"
+          python experiments/cfp/bracket.py --out "$OUT" --season "${{ steps.cfg.outputs.season }}" --tries "${{ steps.cfg.outputs.tries }}" \
+            --kie-wait-minutes "${{ steps.cfg.outputs.wait }}" --models ${{ steps.cfg.outputs.models }} | tee run.txt
+          { echo '```'; cat run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the results
+        if: always()
+        run: |
+          OUT="experiments/runs/${{ steps.cfg.outputs.name }}"
+          [ -d "$OUT" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "AI playoff bracket experiment: ${{ steps.cfg.outputs.name }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
