@@ -102,28 +102,28 @@ const page = (key: string, title: string, lines: string[], hi: number[] = [], co
 /** the file every AI was given (data-pack.md: 901 games, 138 FBS teams, the committee's top 25; prompt-24.md: the 24-team rules) */
 const FILE = (hi: number[] = []) => page("file", "THE FILE", ["901 GAMES", "138 TEAMS", "THE FINAL TOP 25", "THE 24-TEAM RULES"], hi);
 /** what each AI was asked to do (prompt-24.md) */
-const JOB = (hi: number[] = []) => page("job", "THE JOB", ["PICK 24 TEAMS", "SEED THEM 1 TO 24", "DECIDE ALL 23 GAMES", "ONE CHAMPION"], hi);
+const JOB = (hi: number[] = []) => page("job", "THE JOB", ["PICK 24 TEAMS", "SEED THEM", "DECIDE 23 GAMES", "ONE CHAMPION"], hi);
 const SCORE = (hi: number[] = []) => page("score", "EVERY SCORE", ["IS AN AI'S PICK", "NOT A REAL RESULT"], hi);
 /** the real 24-team format (README.md, "The 24-team question") */
-const FORMAT = (hi: number[] = []) => page("format", "THE FORMAT", ["SEEDS 1 TO 8: A WEEK OFF", "SEEDS 9 TO 16: HOME GAME", "SEEDS 17 TO 24: ON THE ROAD", "LOSE ONCE: OUT"], hi, NAVY, true);
+const FORMAT = (hi: number[] = []) => page("format", "THE FORMAT, BY SEED", ["1 TO 8: WEEK OFF", "9 TO 16: HOME GAME", "17 TO 24: ROAD GAME", "LOSE ONCE: OUT"], hi, NAVY, true);
 /** how the run went (experiments/cfp/README.md) */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["SAME FILE, SAME QUESTION", "3 TRIES PER AI", "SHOWN: THE FIRST TRY"], hi, DARKB, true);
+const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["SAME FILE", "3 TRIES PER AI", "SHOWN: FIRST TRY"], hi, DARKB, true);
 /** Grok's rules_note (grok-4-7/try-1.json), the part that names Boise State; the last line is what its field holds */
-const NOTE = (hi: number[] = []) => page("note", "GROK'S OWN NOTE", ["\"...AND HIGHEST-RANKED", "GROUP OF SIX TEAM", "(BOISE STATE)...\"", "ITS FIELD: NO BOISE STATE"], hi, TOWN.grok.col, true);
+const NOTE = (hi: number[] = []) => page("note", "GROK'S OWN NOTE", ["\"...HIGHEST-RANKED", "GROUP OF SIX TEAM", "(BOISE STATE)...\"", "NOT IN ITS FIELD"], hi, TOWN.grok.col, true);
 /** counts over the 23 games of the first try (a win by the team with the larger seed number is an upset) */
-const GKGAMES = (hi: number[] = []) => page("gkgames", "GROK'S 23 GAMES", ["HIGHER SEED WON: 23", "UPSETS: 0"], hi, TOWN.grok.col);
-const CLGAMES = (hi: number[] = []) => page("clgames", "CLAUDE'S 23 GAMES", ["HIGHER SEED WON: 22", "UPSETS: 1"], hi, TOWN.claude.col);
+const GKGAMES = (hi: number[] = []) => page("gkgames", "GROK'S 23 GAMES", ["HIGHER SEED WON", "23 OF 23", "UPSETS: 0"], hi, TOWN.grok.col);
+const CLGAMES = (hi: number[] = []) => page("clgames", "CLAUDE'S 23 GAMES", ["HIGHER SEED WON", "22 OF 23", "UPSETS: 1"], hi, TOWN.claude.col);
 /** the real season numbers behind GPT's reason (data-pack.md: points for and against; Nov 7, Notre Dame 31, Miami 24) */
-const WHY = (hi: number[] = []) => page("why", "THE REAL SEASON", ["NOTRE DAME: 471 TO 158", "UTAH: 503 TO 264", "NOV 7: NOTRE DAME 31, MIAMI 24"], hi, TOWN.gpt.col, true);
+const WHY = (hi: number[] = []) => page("why", "THE REAL SEASON", ["POINTS FOR-AGAINST", "NOTRE DAME 471-158", "UTAH 503-264", "ND 31, MIAMI 24"], hi, TOWN.gpt.col, true);
 /** Gemini's second-round pick in each of its three tries (gemini-4-hydrogen/try-1.json, try-2.json, try-3.json) */
-const TRIES3 = (hi: number[] = []) => page("tries3", "GEMINI, ALL 3 TRIES", ["ALABAMA 31, WAKE FOREST 27", "ALABAMA 31, WAKE FOREST 27", "ALABAMA 31, WAKE FOREST 28"], hi, TOWN.gemini.col, true);
+const TRIES3 = (hi: number[] = []) => page("tries3", "ALABAMA AT WAKE FOREST", ["TRY 1: ALABAMA 31-27", "TRY 2: ALABAMA 31-27", "TRY 3: ALABAMA 31-28"], hi, TOWN.gemini.col, true);
 /** the 12 answers (summary.json: 11 valid; grok-4-7 try 3 is not: its games do not match its own field) */
 const VALID = (hi: number[] = []) => page("valid", "12 ANSWERS", ["COUNTED: 11", "THROWN OUT: 1", "(GROK, TRY 3)"], hi);
 /** counts over the 11 valid answers */
-const TALLY = (hi: number[] = []) => page("tally", "ALL 11 PLAYOFFS", ["GEORGIA WON: 11", "UTAH WON: 0", "UTAH LOST THE FINAL: 5", "UTAH LOST A SEMIFINAL: 6"], hi, DARKB, true);
+const TALLY = (hi: number[] = []) => page("tally", "ALL 11 PLAYOFFS", ["GEORGIA WON: 11", "UTAH WON: 0", "UTAH LOST FINAL: 5", "UTAH LOST SEMI: 6"], hi, DARKB, true);
 const SEMIS = (hi: number[] = []) => page("semis", "44 SEMIFINAL SPOTS", ["SEEDS 1 TO 5: 44", "SEEDS 6 TO 24: 0"], hi);
 /** the real first round (data-pack.md section 3) */
-const ROUND1 = page("round1", "ROUND 1, FOR REAL", ["DEC 18: INDIANA AT BYU", "DEC 19: IOWA AT TENNESSEE", "DEC 19: BOISE STATE AT TEXAS", "DEC 19: TEXAS TECH AT MIAMI"], [0], NAVY, true);
+const ROUND1 = page("round1", "REAL ROUND 1: DEC 18-19", ["INDIANA AT BYU", "IOWA AT TENNESSEE", "BOISE STATE AT TEXAS", "TEXAS TECH AT MIAMI"], [0], NAVY, true);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -323,9 +323,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...in the committee's exact order.: the top of the board
   kOrder: (s, f) => rows(s, f, fld("grok"), 1, 6, GK, -1, W(7, "exact")),
   // And in every one of its 23 games, the higher seed won.
-  kChalk: (s, f) => boardAll(s, f, GKGAMES(f >= W(7, "higher") ? [0] : []), GK, 1, W(7, "higher"), []),
+  kChalk: (s, f) => boardAll(s, f, GKGAMES(f >= W(7, "higher") ? [0, 1] : []), GK, 1, W(7, "higher"), []),
   // Zero upsets.
-  kZero: (s, f) => boardAll(s, f, GKGAMES([1]), GK, -1, W(7, "zero"), []),
+  kZero: (s, f) => boardAll(s, f, GKGAMES([2]), GK, -1, W(7, "zero"), []),
   // Its final: Georgia 27, Utah 24.: the two plates
   kFinal: (s, f) => pair(s, f, ["Georgia", "grin"], ["Utah", "dazed"], HALL, GK, 1, W(7, "27")),
 
@@ -335,7 +335,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In round 1, 19 seed Ohio State wins at Oklahoma, 28 to 24.: the two plates
   cUpset: (s, f) => pair(s, f, ["Ohio State", "grin"], ["Oklahoma", "shock"], HALL, CL, -1, W(8, "28")),
   // After that, the higher seed won every game.
-  cAfter: (s, f) => boardAll(s, f, CLGAMES([0]), CL, 1, W(8, "higher"), []),
+  cAfter: (s, f) => boardAll(s, f, CLGAMES([0, 1]), CL, 1, W(8, "higher"), []),
   // Same two teams in the final: Georgia 30, Utah 24.
   cFinal: (s, f) => pair(s, f, ["Georgia", "grin"], ["Utah", "dazed"], HALL, CL, -1, W(8, "30")),
 
@@ -347,9 +347,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In GPT's semifinal, Notre Dame beats them, 31 to 28.
   pSemi: (s, f) => pair(s, f, ["Notre Dame", "grin"], ["Utah", "shock"], HALL, GP, -1, W(9, "31")),
   // Its reason: Notre Dame's stronger scoring margin...: the real season's points, for and against
-  pWhy: (s, f) => boardAll(s, f, WHY(f >= W(10, "stronger") ? [0, 1] : []), GP, 1, W(10, "stronger"), []),
+  pWhy: (s, f) => boardAll(s, f, WHY(f >= W(10, "stronger") ? [1, 2] : []), GP, 1, W(10, "stronger"), []),
   // ...and its win over Miami.
-  pMiami: (s, f) => boardAll(s, f, WHY([2]), GP, -1, W(10, "miami"), []),
+  pMiami: (s, f) => boardAll(s, f, WHY([3]), GP, -1, W(10, "miami"), []),
   // Then Georgia beats Notre Dame for the title, 31 to 24.
   pFinal: (s, f) => pair(s, f, ["Georgia", "grin"], ["Notre Dame", "dazed"], HALL, GP, 1, W(10, "31")),
 
@@ -393,7 +393,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // So... would 24 teams change anything?: the empty 24-team board
   end: (s, f) => boardAll(s, f, BLANK, {}, 1, W(15, "24")),
   // Or does Georgia win it anyway?: Georgia's plate at its carrier's own door
-  endGa: (s, f) => holder(s, f, "Georgia", AT.court, "grin", {}, -1, W(15, "georgia"), 5.2),
+  endGa: (s, f) => { const st = holder(s, f, "Georgia", AT.court, "grin", {}, -1, W(15, "georgia"), 5.2), c = st.cam!; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; },
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */

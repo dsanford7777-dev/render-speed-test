@@ -177,7 +177,7 @@ export class SdWorld {
     const face = (slot: "price" | "welcome" | "banner" | "board", key: string, mat: THREE.MeshLambertMaterial, tex: () => THREE.Texture) => { if (this.faceKey[slot] === key) return; this.faceKey[slot] = key; mat.map = tex(); mat.needsUpdate = true; };
     const town: Town = st.town ?? "claude", price = st.price ?? 10, pop = st.pop ?? 10;
     face("price", String(price), T_.price, () => priceTex(price));
-    if (st.board) { const bd = st.board; face("board", bd.kind + bd.key + (bd.hi ?? []).join(".") + (bd.kind === "bracket" && bd.focus ? "f" + bd.focus.join("-") : ""), T_.board, () => boardTex(bd)); }
+    if (st.board) { const bd = st.board; face("board", bd.kind + bd.key + (bd.hi ?? []).join(".") + (bd.kind !== "page" && bd.focus ? "f" + bd.focus.join("-") : ""), T_.board, () => boardTex(bd)); }
     T_.banner.visible = !!st.town; face("banner", town, T_.banner.material as THREE.MeshLambertMaterial, () => bannerTex(town));
     if (st.notice) { const n = NOTICES[st.notice]; face("welcome", "n" + st.notice + (st.hi ?? []).join("."), T_.welcome, () => noticeTex(st.notice!, n.title, n.lines, st.hi ?? [])); } else face("welcome", town + pop, T_.welcome, () => welcomeTex(town, pop));
     for (const d of DEPTS) { const shut = !!st.closed?.includes(d); T_.open[d].visible = !shut; T_.closed[d].visible = shut; }

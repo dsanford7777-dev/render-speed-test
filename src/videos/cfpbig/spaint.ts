@@ -136,7 +136,10 @@ export const boardTex = (b: BoardSpec) => ctex("cfpBigBoard_" + b.kind + "_" + b
   if (b.kind === "page") {
     const n = b.lines.length, y0 = B_HEAD + 24, dy = (BH - y0 - 30) / n;
     for (const i of b.hi ?? []) { g.fillStyle = "#ffd84a"; g.fillRect(22, y0 + dy * i + 6, BW - 44, dy - 12); }
-    b.lines.forEach((l, i) => T(g, l, BW / 2, y0 + dy * (i + 0.5) + 2, Math.min(b.small ? 62 : 84, dy * 0.56), BW - 80, INK));
+    // one size for the whole page: the biggest that fits its longest line
+    let z = Math.min(b.small ? 84 : 100, dy * 0.56); g.font = `700 ${z}px ${SANS}`;
+    while (z > 8 && Math.max(...b.lines.map((l) => g.measureText(l).width)) > BW - 80) { z -= 2; g.font = `700 ${z}px ${SANS}`; }
+    b.lines.forEach((l, i) => T(g, l, BW / 2, y0 + dy * (i + 0.5) + 2, z, BW - 80, INK));
     for (let i = 1; i < n; i++) { g.fillStyle = "rgba(22,18,26,0.18)"; g.fillRect(40, y0 + dy * i - 1.5, BW - 80, 3); }
   } else if (b.kind === "field") {
     const hi = new Set(b.hi ?? []), CW = BW / 2;
