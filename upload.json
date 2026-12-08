@@ -1,9 +1,9 @@
 {
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "release": "CfpAla-20261208-0432",
-  "title": "No AI Put Alabama in the 12-Team Playoff. Then We Made It 24. #ai #shorts",
-  "description": "Alabama went 9-3 and the committee left it out of this season's 12-team playoff. In our 12-team bracket video (https://youtu.be/RQXshRzJNPw), four AI models built their own brackets and not one of the 12 had Alabama in it.\n\nThen we gave the same four AIs next season's 24-team format and the same file: all 901 games of the 2026 season and the committee's final ranking. Each one picked 24 teams and decided all 23 games itself, three times.\n\nAlabama in the 11 answers that counted:\n- In the field all 11 times, as the 13 seed (9 times) or the 14 seed (2 times)\n- Round 1, at home: 11-0 (Ohio State 8 times, Oregon 2, Ole Miss 1)\n- Round 2, on the road at Wake Forest or Notre Dame: 3-8\n- Claude, GPT and Grok: 0 for 8 in round 2\n- Gemini, all 3 tries: Alabama wins at Wake Forest (31-27, 31-27, 31-28), then loses to Texas (27-20, 27-20, 27-21)\n- Never past the quarterfinals\n\nThe full episode, with all four 24-team brackets: https://youtu.be/827OpQXmyEE\n\nThe fine print:\n- Every score here is an AI's pick. None of these games was played.\n- This is not a prediction, and we are not saying which AI got it right. That part is yours.\n- Three tries per model is a small sample. One of Grok's three answers was thrown out because the games it listed did not match its own seeding, so 11 answers were counted.\n- The bracket follows the announced 24-team format: seeds 1 to 8 get a week off, seeds 9 to 16 host the first round, and the round 1 winners travel to seeds 1 to 8.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The real results (records, the committee's ranking) come from the season file every AI was given, collected from ESPN's scoreboard and checked against the standings and both polls.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #alabama #cfp #claude #chatgpt #gemini #grok #shorts",
+  "release": "CfpUtah-20261208-0425",
+  "title": "4 AIs Played a 24-Team Playoff 11 Times. Unbeaten Utah Won Zero. #ai #shorts",
+  "description": "Utah went 13-0, the only unbeaten team in major college football this season. We gave four AI models next season's 24-team playoff format and the same file: all 901 games of the 2026 season and the committee's final ranking. Each one picked 24 teams and decided all 23 games itself, three times.\n\nUtah in the 11 answers that counted:\n- Champion: 0 times. Georgia won all 11.\n- Won its first two games (round 2 and the quarterfinal) all 11 times\n- GPT and Gemini: lost the semifinal to Notre Dame 6 times, every time by 3 (31-28 three times, 27-24 three times)\n- Claude and Grok: lost the final to Georgia 5 times (30-24, 27-24, 27-24, 27-24, 31-24)\n- Claude's second try seeded Utah 1 and Georgia 2, and Georgia still won, 27-24. Its reason: \"Georgia's SEC-tested resume and defence edge Utah's unbeaten but thinner schedule.\"\n\nThe full episode, with all four 24-team brackets: https://youtu.be/827OpQXmyEE\n\nThe fine print:\n- Every score here is an AI's pick. None of these games was played.\n- This is not a prediction, and we are not saying which AI got it right. That part is yours.\n- Three tries per model is a small sample. One of Grok's three answers was thrown out because the games it listed did not match its own seeding, so 11 answers were counted.\n- The bracket follows the announced 24-team format: seeds 1 to 8 get a week off, seeds 9 to 16 host the first round, and the round 1 winners travel to seeds 1 to 8.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The real results (records, the committee's ranking) come from the season file every AI was given, collected from ESPN's scoreboard and checked against the standings and both polls.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #utah #cfp #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -12,12 +12,13 @@
     "cfp",
     "24 team playoff",
     "playoff expansion",
-    "alabama",
-    "alabama football",
-    "roll tide",
-    "wake forest",
-    "texas",
-    "ohio state",
+    "utah",
+    "utah football",
+    "utes",
+    "georgia",
+    "notre dame",
+    "big 12",
+    "sec",
     "claude",
     "chatgpt",
     "gemini",
@@ -25,6 +26,6 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-09T13:00:00-06:00",
-  "comment": "Is a 9-3 Alabama a playoff team? Yes or no."
+  "publishAt": "2026-12-09T21:00:00-06:00",
+  "comment": "Is 13-0 in the Big 12 worth less than 12-1 in the SEC?"
 }
