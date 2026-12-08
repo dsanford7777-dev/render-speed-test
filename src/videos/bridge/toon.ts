@@ -39,6 +39,10 @@ export type Outfit = {
    *  brows land on the hair and the fringe cuts the tops of the eyes, so the hair reads as a cap with brows painted on it
    *  (Sinks review 6). Pair it with `browY`. */ hairTop?: number;
   /** how far above the eyes the brows sit (face units; default 20, 17 under a brim) */ browY?: number;
+  /** brows drawn in this colour, an even width (default: ink, or a mid tone on dark hair). For fair hair, a shade of the hair:
+   *  ink brows on a blond head read heavy and cross (Sinks review 7) */ browCol?: string;
+  /** brows never slant down to the nose (a V): an expression whose inner ends sit lower than the outer is drawn level, a
+   *  touch raised (friendly). Worried brows (inner ends up) are kept */ browLevel?: boolean;
   /** profile: the nose is a small bump standing out past the face's outline, not a ">" drawn inside it (a ">" in front of
    *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
 };
@@ -217,14 +221,16 @@ const taper = (p: Pen, a: P2, b: P2, wa: number, wb: number, col = INK) => {
 
 /** brows are drawn over the fringe, so on dark hair ink brows vanish: there they are drawn in a
  *  tone halfway between the hair and the skin instead of ink. Returns the rim colour, or null when the hair is light enough. */
-const browRim = (o: { hat?: string; hair?: string; cap?: string }, skin: string): string | null => {
+const browRim = (o: { hat?: string; hair?: string; cap?: string; browCol?: string }, skin: string): string | null => {
+  if (o.browCol) return o.browCol;
   const c = o.hat === "hair" ? o.hair : o.hat === "cap" ? o.cap : undefined;
   if (!c || !/^#[0-9a-f]{6}$/i.test(c)) return null;
   const n = parseInt(c.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return l < 0.36 ? mix(c, skin, 0.6) : null;
 };
-const brow = (p: Pen, a: P2, b: P2, u: number, rim: string | null) => {
-  if (rim) taper(p, a, b, 5.6 * u, 3 * u, rim);
+const brow = (p: Pen, a: P2, b: P2, u: number, rim: string | null, even = false) => {
+  if (even) taper(p, a, b, 4 * u, 3.4 * u, rim ?? INK);
+  else if (rim) taper(p, a, b, 5.6 * u, 3 * u, rim);
   else taper(p, a, b, 5 * u, 2.5 * u);
 };
 
@@ -357,19 +363,19 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null, browMin?: number, browY?: number) => {
+  skin: string, moustache?: string, stout = false, drop = true, glasses = false, rim: string | null = null, browMin?: number, browY?: number, level = false) => {
   const u = (W / 100) * LOOK.face, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by0 = ey - (browY ?? (brim ? 17 : 20)) * u;
+    const [dI, dO] = level && F.brow[0] > F.brow[1] ? [Math.min(...F.brow) - 0.5, Math.min(...F.brow) - 0.5] : F.brow, by0 = ey - (browY ?? (brim ? 17 : 20)) * u;
     // under a brim (browUnderBrim): the brow's top edge kept below the brim's lower edge; no room above the eyes = no brows
     const lift = browMin === undefined ? 0 : Math.max(0, browMin + 3 * u - (by0 + Math.min(dI, dO) * u)), by = by0 + lift;
     if (browMin !== undefined && by + Math.max(dI, dO) * u + 3 * u > ey - 7 * u) continue;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
-    else brow(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], u, rim);
+    else brow(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], u, rim, level);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
@@ -411,13 +417,13 @@ const beard = (p: Pen, hp: P2[], cx: number, cy: number, W: number, col: string,
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, drop = true, rim: string | null = null, browY?: number, nose?: P2) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, drop = true, rim: string | null = null, browY?: number, nose?: P2, level = false) => {
   const u0 = W / 100, k = LOOK.face, u = u0 * k, F = FACE[expr], ex = hx + (27 - 5 * (k - 1)) * u0, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
-  const by = ey - (browY ?? (brim ? 17 : 20)) * u, [dI, dO] = F.brow;
+  const by = ey - (browY ?? (brim ? 17 : 20)) * u, [dI, dO] = level && F.brow[0] > F.brow[1] ? [Math.min(...F.brow) - 0.5, Math.min(...F.brow) - 0.5] : F.brow;
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
-  else brow(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - u + dO * u], u, rim);
+  else brow(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - (level ? 0 : u) + dO * u], u, rim, level);
   if (nose) { p.ell(nose[0], nose[1], 6.5 * u0, 5.5 * u0, skin, 0); p.arc(nose[0], nose[1], 6.5 * u0, 5.5 * u0, -95, 95, 3 * u); }
   else p.stroke([[hx + 44 * u0, hy + 4 * u0], [hx + 47.5 * u0, hy + 9 * u0], [hx + 43 * u0, hy + 10 * u0]], 3 * u);
   mouth(p, F.mouth, hx + (33 - 4 * (k - 1)) * u0, hy + (21 + 8 * (k - 1)) * u0, u, 0.62);
@@ -921,7 +927,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY);
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY, !!o.browLevel);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
   if (o.beard) { const uu = (W / 100) * LOOK.face; beard(p, hp, 300, hc, W, o.beard, facing, expr, 300 + 8 * uu * facing, hc + 20 * uu, false, o.moustache); }
   p.rot = null;
@@ -1103,7 +1109,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt);
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, browRim(o, skin), o.browY, noseAt, !!o.browLevel);
   if (o.bandana) bandana(p, hp, hx + 22 * (W / 100), hc, W, o.bandana, 1);
   if (o.beard) { const u0 = W / 100, kk = LOOK.face; beard(p, hp, hx, hc, W, o.beard, 1, expr, hx + (33 - 4 * (kk - 1)) * u0, hc + (21 + 8 * (kk - 1)) * u0, true, o.moustache); }
   p.rot = null;

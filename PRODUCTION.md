@@ -190,6 +190,24 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - A close shot with a slow creep is checked at its last frame: the creep grows the head down into the captions (frame it from further back).
 - A mascot's arm is never longer than normal: where the button is out of reach he jumps for it (`reach` and `mascotX` on `SubscribeTag`), standing beside the card so his head clears it in the air.
 
+**Seventh Sinks review (Dec 7: 17 faults)**
+- A cave opening is carved out of the face's own mesh (the grid pressed back into a deep recess inside the outline, `recess` in `sinks/ssets.ts`), shading to black by depth: a separate lining behind a hole showed a shell edge, flaps and a second colour after two rounds of fixes. Its outline has only gentle lobes, or the recess shows square steps along the black's top.
+- Water running into a dark opening also mirrors it: follow the reflected view ray to the face (`uCaveH`), darken where it meets the opening, and treat the water under the arch as fully dark. From a low camera a few metres of fade inside the mouth squeeze into a line.
+- The frame's near-black share is measured at the end of every push toward a cave (aim under 15 %); the dark core of a 10 m opening needs about 18 m of distance square on, or a three-quarter angle from a bank.
+- Structures over water and banks cast no sun shadows (deck rails drew straight dark lines, read as cracks); a side-on extra at a railing casts none either (`noCast`): his shadow twin fell on the rail as a grey see-through panel.
+- A prop the line is about sits above 58 %: when it is held at chest height, aim the camera lower (at the waist, not the heads), then recheck the heads against the top stamp.
+- Brows on fair hair are a shade of the hair (`browCol`) and level (`browLevel`, opt-in in `bridge/toon.ts`): ink brows tapering toward the nose read smug or cross.
+- Every red of the dye is one opaque red, the poured stream included (a see-through stream read pink); a bloom grows to cover the whole pool by the shot's end, so no half-dyed edge goes brown over the bed.
+- A dye bloom is a soft cloud (billows measured in its own radius, a wide feathered edge), and the spring's rings stop wherever there is dye: rings over a red disc read as a target.
+- A board item that a presenter stands in front of is either hidden whole behind him or clear of him; a tall item whose top sticks out over a head reads as an antenna. Check the page layout against where he stands.
+- A diagram shows the claim: "winds through cracks" is one connected, winding crack from one end to the other (with the water drawn in it), not scattered scribbles.
+- Foam and flecks are hashed streaks, each its own place, length, width and brightness, few of them, and none in the dark: sine-based foam lines are evenly spaced parallel stripes and break into rows of dashes.
+- A flood's wave height is kept low (crests stood up as stacked steps), and the water's dry edge vertices sit just under the water level, not deep under the ground, so the edge follows the bank's contour without a sawtooth.
+- A channel bed is coloured as gravel in the ground's own colour function (`groundCol`); clearing grass blades alone leaves a green lawn strip.
+- Close shots start on their framing (no snap in from further out in the first frames) and a shot has one setup and one face per person; a cut inside a shot spec is a cut the reviewer will count.
+- Hats are shot against light ground: raise the camera above head height and look down a little so the background behind a brim is bank or river, not a dark cave mouth.
+- A mascot's arm is clamped to `reach` at every frame of the hit, including the landing after a jump (the hand comes away from the button with him); check every frame of the hit.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
