@@ -142,7 +142,7 @@ export class SkWorld {
       // the river: its flow, its level, the dye in it; the Rise: its dye bloom
       C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.0 : 1; // (Sinks review 7: at 1.8 the flood's crests stood up as stacked steps)
       C.river.position.y = WATER_Y; C.river.visible = !flood; void FLOOD_Y;
-      const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0);
+      const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0); C.water.U.uDyeP.value.set(dy?.from ? ox + dy.from[0] : 0, dy?.from ? dy.from[1] : 0, dy?.from ? 1 : 0, 0);
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
       C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
       // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
@@ -163,6 +163,8 @@ export class SkWorld {
         const along = [-0.12, 0.2, -0.05][i] + 0.1 * Math.sin(t * 0.35), across = (i - 1) * 0.62, x = tx + hx * along + nx * across, z = tz + hz * along + nz * across;
         m.position.set(x, ty - 0.06, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - th + 0.04 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.1 * (i % 2)); });
       else C.trout.forEach((m) => (m.visible = true));
+      // (seen through the dye, the trout take its red: Sinks review 8, fish inside the bloom, not lying on top of it)
+      { const k = dr && dr.a > 0 ? Math.min(1, dr.r / 10) * dr.a : 0; (C.trout[0].material as THREE.MeshBasicMaterial).color.setRGB(0.95 - 0.1 * k, 0.97 - 0.55 * k, 0.9 - 0.5 * k); }
       C.outlet.visible = !st.noOutlet;
       // the dye jug: held tipped over the water, a red stream from its mouth to the surface
       const jg = st.jug; C.jug.visible = !!jg; C.pour.visible = !!jg?.pour;

@@ -708,6 +708,10 @@ export type FrontOpts = {
   /** seen from behind (the camera is behind someone who faces away from it): no face, no shirt front or buttons, the
    *  back of the hood, hat or hair, and reaching arms drawn behind the body (the hands are on its far side) */
   back?: boolean;
+  /** knees bent (0..1, stand mode only; default 0 leaves every figure as it was): the body sinks and the knees bow out, for a
+   *  crouch before a hop, tucked legs in the air and the landing (Sinks review 8: a jump drawn with straight standing legs
+   *  read as hovering) */
+  crouch?: number;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -718,12 +722,13 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, hands,
     light = DEF_LIGHT, facing = 0, seed = 1, back = false } = opts;
+  const crouch = mode === "stand" ? Math.max(0, Math.min(1, opts.crouch ?? 0)) : 0;
   const Bd = BUILD[o.build ?? "adult"], skin = LOOK.skin ?? o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : mode === "kneel" ? sole - 0.52 * HH : mode === "kneel2" ? sole - 0.36 * HH : mode === "sling" ? sole - 0.62 * HH : sole - Bd.legs * HH + bob;
+  const torsoBot = mode === "sit" ? sole - 0.2 * HH : mode === "kneel" ? sole - 0.52 * HH : mode === "kneel2" ? sole - 0.36 * HH : mode === "sling" ? sole - 0.62 * HH : sole - Bd.legs * HH + bob + crouch * 0.3 * Bd.legs * HH;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u * LOOK.ink;
   const legCol = mix(o.pants, INK, Math.max(0.55, LOOK.limbInk)), armCol = o.sleeve ?? mix(o.jacket, INK, Math.max(0.5, LOOK.limbInk)), footCol = o.boots;
@@ -776,7 +781,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
       const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
-      const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
+      const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16 + crouch * 16 * u), (hipY + fy) / 2 - up * 0.08];
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
