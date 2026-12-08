@@ -54,8 +54,9 @@ export const Sinks: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* card top at about 20 % (below YouTube's top band), the mascot's feet at about 58 % with his head clear of the card */}
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={58} scale={0.66} tail={0} len={100} hold reach={280} mascotX={14} />
+      {/* card top at about 20 % (below YouTube's top band); the mascot (Sinks review 8) stands beside the card, big enough and high
+          enough (feet at 47 %, on the far grass) that the button is within one normal arm's reach: no jump, nothing hovering */}
+      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop />
       {voice ? <Audio src={staticFile("sinks/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

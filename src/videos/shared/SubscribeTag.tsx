@@ -41,6 +41,10 @@ type Props = {
   reach?: number;     // the mascot's longest arm, design units (about 280 = 0.6 m). A button further off than that is reached with a
                      // jump: he springs up as he winds up, smacks it, and lands. Default: no limit, the arm stretches to the button as
                      // in every earlier Short (Sinks review 6: with the card high and the mascot at 57 %, a stick arm as long as his body)
+  hop?: boolean;      // with `reach`: a quick hop for the button (crouch with bent knees, spring up, smack it at the top, drop
+                     // straight back down and land in a crouch), a friendly face throughout. Default false keeps every earlier
+                     // Short's jump as it was (Sinks review 8: rising early and hanging at the top for 14 frames with straight
+                     // legs and a frown, he read as hovering)
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
                      // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
@@ -90,13 +94,17 @@ const palm = (g: CanvasRenderingContext2D, x: number, y: number, ang: number, sk
   g.restore();
 };
 
-const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number }> = ({ d, tap, slapAt, o, seed, op, L, reach }) => {
+const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number; hop?: boolean }> = ({ d, tap, slapAt, o, seed, op, L, reach, hop }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { S, CX, FEET, mir, W } = L;
   // with a reach: how high he jumps (design units) so the button is within one arm of his shoulder, and how far up he is now
   const SX = 380, SY = 600, btx = 300 + (mir ? CX - slapAt[0] : slapAt[0] - CX) / S, bty = 975 + (slapAt[1] - FEET) / S;
   const need = reach === undefined ? 0 : Math.max(0, SY - bty - Math.sqrt(Math.max(0, reach * reach - (btx - SX) * (btx - SX))) + 10);
-  const lift = need * (d < 24 ? 0 : d < tap - 3 ? interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : d < tap + 6 ? 1 : Math.max(0, 1 - Easing.in(Easing.quad)((d - tap - 6) / 6)));
+  // the hop: 6 frames up (fast, slowing to the top), the smack at the top, 6 frames down (falling faster), then the landing
+  const UP = 6, DN = 6;
+  const hopLift = d < tap - UP ? 0 : d <= tap ? Easing.out(Easing.quad)((d - (tap - UP)) / UP) : d < tap + DN ? 1 - Easing.in(Easing.quad)((d - tap) / DN) : 0;
+  const crouch = !hop || need <= 0 ? 0 : d < 24 ? 0 : d < tap - UP ? interpolate(d, [24, tap - UP], [0, 1], { extrapolateRight: "clamp" }) : d < tap + DN ? 0.45 : d < tap + DN + 5 ? 1 - (d - tap - DN) / 5 : 0;
+  const lift = hop ? need * hopLift : need * (d < 24 ? 0 : d < tap - 3 ? interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : d < tap + 6 ? 1 : Math.max(0, 1 - Easing.in(Easing.quad)((d - tap - 6) / 6)));
   const walkU = interpolate(d, [4, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const x = interpolate(walkU, [0, 1], [mir ? W + 260 * L.k : -260, CX], { easing: Easing.out(Easing.quad) });
   const walking = d < 24;
@@ -117,7 +125,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
       // with a reach, the arm is never longer than that at any frame: as he lands after the smack the hand comes away from the
       // button with him (Sinks review 7: held on the button while he dropped, the arm stretched to two thirds of his height)
       if (reach !== undefined) { const ax = hand[0] - SX, ay = hand[1] - SY, al = Math.hypot(ax, ay); if (al > reach) hand = [SX + (ax / al) * reach, SY + (ay / al) * reach]; }
-      bodyFront(p, o, { mode: "stand", facing: 1, expr: d < tap ? "stern" : "laugh", hands: { r: hand }, seed, tilt: d >= tap && d < tap + 4 ? 0.05 : 0 });
+      bodyFront(p, o, { mode: "stand", facing: 1, expr: d < tap ? (hop ? "grin" : "stern") : "laugh", hands: { r: hand }, seed, tilt: d >= tap && d < tap + 4 ? 0.05 : 0, crouch });
       // palm faces the button: fingers point away from the shoulder
       const sx = 380, sy = 600, ang = Math.atan2(hand[1] - sy, hand[0] - sx) + Math.PI / 2;
       palm(g, hand[0], hand[1], ang, o.skin ?? SKIN);
@@ -131,7 +139,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975 + lift) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layout(width, height, top, gap, feet, scale, cardScale, mascotX), k = L.k;
@@ -177,7 +185,7 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
           </div>
         </div>
       </div>
-      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} /> : null}
+      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} hop={hop} /> : null}
       {smack ? (
         <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k * cardScale, top: L.cardY + (L.mir ? -20 : 69 - 130) * k * cardScale, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
       ) : null}

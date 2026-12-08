@@ -32,7 +32,7 @@ export const troutTex = () => ctex("skTrout", 512, 128, (g, r) => {
 export type PageKind = "map" | "inout" | "rock";
 const BLUE = "#3f74b8", RED = "#c23a2e", INKC = "#2a1f16";
 /** the map board's pages: "map" the canyon from above (the Sinks, the Rise, a quarter mile between, the route unknown);
- *  "inout" water in against water out, and a thermometer; "rock" the canyon cut open: layers of limestone, cracks, a "?" */
+ *  "inout" water in against water out, and two thermometers (in and out); "rock" the canyon cut open: layers of limestone, cracks, a "?" */
 export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (g, r) => {
   oldPaper(g, r, 1300, 880);
   g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(24, 24, 1252, 832);
@@ -67,9 +67,16 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     // push-in on it (shot 21) holds only the thermometer: a frame that also took in the words cut them at its edges
     // (short and stout, low in the column: in shot 19 the presenter stands in front of this column, and a tall thermometer's top
     // stuck up out of his head like an antenna, Sinks review 7; now his head hides all of it there)
-    const tx = 1150; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 30, 618, 60, 170, 30); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 792, 46, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
-    g.fillStyle = RED; g.fillRect(tx - 14, 660, 28, 130);
-    for (let k = 0; k < 3; k++) { g.fillStyle = INKC; g.fillRect(tx + 30, 640 + k * 40, 22, 5); }
+    // (Sinks review 8: one thermometer had nothing to compare with and "warmer" did not show. Now two side by side, labelled:
+    // IN (the river going into the Sinks, a cool low blue column) and OUT (the Rise, a red column far higher))
+    const thermo = (tx: number, top: number, col: string, lab: string) => {
+      // (low in the column, labels and all, so the presenter in front of it in shot 19 hides the whole of both)
+      fitText(g, lab, tx, 638, 54, 130, INKC);
+      g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 22, 676, 44, 90, 22); g.fill(); g.stroke();
+      g.beginPath(); g.arc(tx, 766, 30, 0, 6.3); g.fillStyle = col; g.fill(); g.stroke();
+      g.fillStyle = col; g.fillRect(tx - 10, top, 20, 766 - top);
+      for (let k = 0; k < 4; k++) { g.fillStyle = INKC; g.fillRect(tx + 22, 690 + k * 17, 13, 5); } };
+    thermo(1076, 748, BLUE, "IN"); thermo(1190, 690, RED, "OUT");
     return;
   }
   fitText(g, "MADISON LIMESTONE", 650, 96, 64, 1100, INKC);
