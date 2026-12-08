@@ -90,13 +90,14 @@ export const posterTex = (stage: PosterStage) => ctex("usPoster_" + stage, 900, 
     g.beginPath(); g.ellipse(tx + Math.cos(ang) * r1 * 0.25, ty + Math.sin(ang) * r1 * 0.25 - r1 * 0.15, r1 * 0.5, r1 * 0.38, ang, 0, 6.3); g.fillStyle = sk ? "rgba(246,214,182,0.4)" : "#fbe4d0"; g.fill(); line(4); g.stroke(); }
   // the head: face, white hair at the sides, eyebrows, eyes looking straight out, the goatee
   if (!hs) {
-    g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
-    g.fillStyle = white; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 92, 380, 26, 46, s * 0.2, 0, 6.3); g.fill(); line(5); g.stroke(); }
-    line(8); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(450 + s * 20, 352); g.lineTo(450 + s * 62, 342 - 8); g.stroke(); }
-    g.fillStyle = ink; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 40, 375, 10, 12, 0, 0, 6.3); g.fill(); }
-    line(5); g.beginPath(); g.moveTo(450, 382); g.lineTo(440, 425); g.lineTo(455, 428); g.stroke();
-    g.beginPath(); g.moveTo(412, 452); g.quadraticCurveTo(450, 442, 488, 452); g.stroke();
-    g.fillStyle = white; g.beginPath(); g.moveTo(420, 470); g.quadraticCurveTo(450, 560, 480, 470); g.closePath(); g.fill(); line(5); g.stroke();
+    // drawn as the artist's own face (review 4: the poster face must read as his): his round head, his dot eyes and short
+    // dark brows, no nose, set stern; only the white sideburns and goatee age him into Uncle Sam
+    g.beginPath(); g.ellipse(450, 400, 108, 112, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
+    g.fillStyle = white; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 102, 395, 24, 52, s * 0.15, 0, 6.3); g.fill(); line(5); g.stroke(); }
+    line(11); g.lineCap = "round"; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(450 + s * 24, 360); g.lineTo(450 + s * 58, 350); g.stroke(); }
+    g.fillStyle = ink; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 40, 392, 12, 15, 0, 0, 6.3); g.fill(); }
+    line(7); g.beginPath(); g.moveTo(425, 448); g.lineTo(475, 448); g.stroke();
+    g.fillStyle = white; g.beginPath(); g.moveTo(418, 470); g.quadraticCurveTo(450, 565, 482, 470); g.closePath(); g.fill(); line(5); g.stroke();
   } else { line(4); g.setLineDash([14, 10]); g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.stroke(); g.setLineDash([]); }
   // the top hat: white crown, a blue band with white stars, a dark brim
   g.beginPath(); g.moveTo(370, 300); g.lineTo(378, 120); g.quadraticCurveTo(450, 104, 522, 120); g.lineTo(530, 300); g.closePath(); g.fillStyle = hs ? "rgba(255,255,255,0.4)" : white; g.fill(); line(7); g.stroke();
