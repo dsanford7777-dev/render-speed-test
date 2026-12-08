@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "question": "open",
+ "try": 1,
+ "prompt_sha256": "ec03b70595815f082c1caa553ed565c21e2b96125277d25919ed4444a299de0c",
+ "asked_at": "2026-12-08T07:45:31Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"next_two_out\": [\n    {\n      \"player\": \"Gio Lopez\",\n      \"team\": \"Wake Forest\",\n      \"why\": \"A 12-1 record, 37 combined touchdowns and just two interceptions made him a close fifth.\"\n    },\n    {\n      \"player\": \"Andrew Zock\",\n      \"team\": \"Toledo\",\n      \"why\": \"His 14.5 sacks and five forced fumbles for an 11-2 team made him my closest defensive candidate.\"\n    }\n  ],\n  \"summary\": \"Devon Dampier wins my Heisman vote for leading unbeaten Utah with 45 passing and rushing touchdowns.\",\n  \"top_four\": [\n    {\n      \"player\": \"Devon Dampier\",\n      \"rank\": 1,\n      \"team\": \"Utah\",\n      \"why\": \"He accounted for 4,096 passing and rushing yards and 45 touchdowns for the 13-0 team.\"\n    },\n    {\n      \"player\": \"Darian Mensah\",\n      \"rank\": 2,\n      \"team\": \"Miami\",\n      \"why\": \"He passed for 3,970 yards and 36 touchdowns, with four interceptions and 76.1% completions, for an 11-2 team.\"\n    },\n    {\n      \"player\": \"Jeremiah Smith\",\n      \"rank\": 3,\n      \"team\": \"Ohio State\",\n      \"why\": \"His 94 catches, 1,572 receiving yards and 20 receiving touchdowns were exceptional for an 8-4 team.\"\n    },\n    {\n      \"player\": \"Nate Sheppard\",\n      \"rank\": 4,\n      \"team\": \"Duke\",\n      \"why\": \"He produced 1,985 rushing and receiving yards and 25 touchdowns on a 7-5 team.\"\n    }\n  ],\n  \"what_mattered_most\": \"I weighed individual production and efficiency most heavily, with team record as a meaningful secondary factor.\",\n  \"winner_case\": \"Dampier's 45 combined touchdowns and 4,096 passing and rushing yards powered a 13-0 season, with 767 of those yards coming on the ground. Mensah was the more accurate and careful passer, but Dampier's two-way production and unbeaten record give him my vote.\"\n}",
+ "parsed": {
+  "next_two_out": [
+   {
+    "player": "Gio Lopez",
+    "team": "Wake Forest",
+    "why": "A 12-1 record, 37 combined touchdowns and just two interceptions made him a close fifth."
+   },
+   {
+    "player": "Andrew Zock",
+    "team": "Toledo",
+    "why": "His 14.5 sacks and five forced fumbles for an 11-2 team made him my closest defensive candidate."
+   }
+  ],
+  "summary": "Devon Dampier wins my Heisman vote for leading unbeaten Utah with 45 passing and rushing touchdowns.",
+  "top_four": [
+   {
+    "player": "Devon Dampier",
+    "rank": 1,
+    "team": "Utah",
+    "why": "He accounted for 4,096 passing and rushing yards and 45 touchdowns for the 13-0 team."
+   },
+   {
+    "player": "Darian Mensah",
+    "rank": 2,
+    "team": "Miami",
+    "why": "He passed for 3,970 yards and 36 touchdowns, with four interceptions and 76.1% completions, for an 11-2 team."
+   },
+   {
+    "player": "Jeremiah Smith",
+    "rank": 3,
+    "team": "Ohio State",
+    "why": "His 94 catches, 1,572 receiving yards and 20 receiving touchdowns were exceptional for an 8-4 team."
+   },
+   {
+    "player": "Nate Sheppard",
+    "rank": 4,
+    "team": "Duke",
+    "why": "He produced 1,985 rushing and receiving yards and 25 touchdowns on a 7-5 team."
+   }
+  ],
+  "what_mattered_most": "I weighed individual production and efficiency most heavily, with team record as a meaningful secondary factor.",
+  "winner_case": "Dampier's 45 combined touchdowns and 4,096 passing and rushing yards powered a 13-0 season, with 767 of those yards coming on the ground. Mensah was the more accurate and careful passer, but Dampier's two-way production and unbeaten record give him my vote."
+ },
+ "input_tokens": 14877,
+ "output_tokens": 485,
+ "usd": 0.0052,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 15362,
+  "output_tokens": 485,
+  "input_tokens": 14877,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 104.1
+}

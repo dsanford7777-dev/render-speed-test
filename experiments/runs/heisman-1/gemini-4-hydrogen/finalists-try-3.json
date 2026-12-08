@@ -1,0 +1,56 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "question": "finalists",
+ "try": 3,
+ "prompt_sha256": "90e4106e762c54a40fe81e655cd4b94fa38a8d401e1361b8676e73d7fb5c736f",
+ "asked_at": "2026-12-08T07:47:55Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"ranking\": [\n    {\n      \"rank\": 1,\n      \"player\": \"Devon Dampier\",\n      \"why\": \"Led 13-0 Utah to the Big 12 title with 4,096 total yards and 45 total touchdowns (33 passing, 12 rushing).\"\n    },\n    {\n      \"rank\": 2,\n      \"player\": \"Darian Mensah\",\n      \"why\": \"Posted a 180.3 passer rating, 76.1% completion rate, 3,970 passing yards, and 36 touchdowns to 4 interceptions for 11-2 Miami.\"\n    },\n    {\n      \"rank\": 3,\n      \"player\": \"Gio Lopez\",\n      \"why\": \"Guided 12-1 Wake Forest to the ACC title with 3,613 total yards, 37 total touchdowns, and only 2 interceptions.\"\n    },\n    {\n      \"rank\": 4,\n      \"player\": \"Jeremiah Smith\",\n      \"why\": \"Put up 94 catches, 1,572 yards, and 20 touchdowns in 12 games, though Ohio State finished 8-4.\"\n    }\n  ],\n  \"winner\": \"Devon Dampier\",\n  \"winner_case\": \"Dampier edges Mensah by pairing elite dual-threat production—45 total touchdowns and 4,096 total yards—with an undefeated 13-0 season and a Big 12 Championship. While Mensah had superior passing efficiency, Dampier carried Utah in every big moment, including wins over 10-2 BYU, 9-3 Arizona, and 11-2 Texas Tech, whereas Miami fell twice.\",\n  \"best_game\": \"On December 4, 2026, against 11-2 Texas Tech in the Big 12 Championship, Dampier threw for 401 yards and 4 touchdowns while rushing for 94 yards and another score in a 34-33 victory.\",\n  \"what_mattered_most\": \"Total offensive production and winning every game, especially delivering in high-stakes matchups against winning teams and in the conference championship.\",\n  \"summary\": \"With 45 total touchdowns and an undefeated 13-0 Big 12 Championship season capped by a 495-yard title-game performance, Utah's Devon Dampier is your 2026 Heisman Trophy winner.\"\n}",
+ "parsed": {
+  "ranking": [
+   {
+    "rank": 1,
+    "player": "Devon Dampier",
+    "why": "Led 13-0 Utah to the Big 12 title with 4,096 total yards and 45 total touchdowns (33 passing, 12 rushing)."
+   },
+   {
+    "rank": 2,
+    "player": "Darian Mensah",
+    "why": "Posted a 180.3 passer rating, 76.1% completion rate, 3,970 passing yards, and 36 touchdowns to 4 interceptions for 11-2 Miami."
+   },
+   {
+    "rank": 3,
+    "player": "Gio Lopez",
+    "why": "Guided 12-1 Wake Forest to the ACC title with 3,613 total yards, 37 total touchdowns, and only 2 interceptions."
+   },
+   {
+    "rank": 4,
+    "player": "Jeremiah Smith",
+    "why": "Put up 94 catches, 1,572 yards, and 20 touchdowns in 12 games, though Ohio State finished 8-4."
+   }
+  ],
+  "winner": "Devon Dampier",
+  "winner_case": "Dampier edges Mensah by pairing elite dual-threat production—45 total touchdowns and 4,096 total yards—with an undefeated 13-0 season and a Big 12 Championship. While Mensah had superior passing efficiency, Dampier carried Utah in every big moment, including wins over 10-2 BYU, 9-3 Arizona, and 11-2 Texas Tech, whereas Miami fell twice.",
+  "best_game": "On December 4, 2026, against 11-2 Texas Tech in the Big 12 Championship, Dampier threw for 401 yards and 4 touchdowns while rushing for 94 yards and another score in a 34-33 victory.",
+  "what_mattered_most": "Total offensive production and winning every game, especially delivering in high-stakes matchups against winning teams and in the conference championship.",
+  "summary": "With 45 total touchdowns and an undefeated 13-0 Big 12 Championship season capped by a 495-yard title-game performance, Utah's Devon Dampier is your 2026 Heisman Trophy winner."
+ },
+ "input_tokens": 3894,
+ "output_tokens": 1805,
+ "usd": 0.0067,
+ "raw_usage": {
+  "completion_tokens": 1805,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1247
+  },
+  "prompt_tokens": 3894,
+  "prompt_tokens_details": {
+   "cached_tokens": 1845
+  },
+  "total_tokens": 5699
+ },
+ "seconds": 35.9
+}

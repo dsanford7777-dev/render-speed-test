@@ -11,6 +11,9 @@ Two questions ("format"): "cfp12" (the default: build a 12-team bracket, prompt.
 under the format that starts with the 2027 season and play all 23 games to a champion, prompt-24.md). The workflow
 passes no format, so without --format the runner reads "format" from bracket.json at the repo root.
 
+A third "format", "heisman" (season folder heisman-2026), is not a bracket at all: two questions about the 2026
+Heisman Trophy, each asked in its own fresh call (see heisman.py and README-heisman.md).
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -42,6 +45,7 @@ KIE_MODELS = {  # same table as town_v3.py
     "grok-4-3": ("responses", "/grok/v1/responses"),
 }
 MAX_TOKENS = 6000   # room for the whole answer; only the Anthropic wire format needs the number (cfp24: MAX_TOKENS_24)
+MAX_TOKENS_HEISMAN = 8000   # the Heisman answers are short; the room is there so no reply is cut off
 MAX_TOKENS_24 = 16000   # 24 seeds and 23 games; cfp-bracket-1 showed 6,000 can cut a 12-team answer short
 _pick = {"type": "object", "additionalProperties": False, "required": ["team", "why"],
          "properties": {"team": {"type": "string"}, "why": {"type": "string"}}}
@@ -268,6 +272,83 @@ def fake_reply(teams, rng):
                        "champion": pool[0], "champion_why": "dry run", "summary": "dry run"})
 
 
+def run_heisman(a):
+    """Two questions per model per try, each a fresh call: "open" (the whole player pool, never told the finalists)
+    and "finalists" (the four real finalists). Saved as <model>/open-try-N.json and <model>/finalists-try-N.json."""
+    sys.path.insert(0, HERE)
+    import heisman
+    folder = os.path.join(HERE, a.season)
+    d = heisman.load(folder)
+    players = {r["player"]: r["team"] for r in d["players"]}
+    four = [f["player"] for f in d["finalists"]["finalists"]]
+    rd = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
+    packs = {"open": rd(folder, "data-pack.md"), "finalists": rd(folder, "finalists-pack.md")}
+    if packs["open"] != heisman.build_open_pack(folder) or packs["finalists"] != heisman.build_finalists_pack(folder):
+        sys.exit("a pack on disk is not the one the season files give: run build_pack.py on the folder")
+    Q = {"open": (rd(HERE, "prompt-heisman-open.md") + packs["open"], heisman.SCHEMA_OPEN, lambda x: heisman.check_open(x, players),
+                  lambda rng: heisman.fake_open(d["players"], rng), "top_four"),
+         "finalists": (rd(HERE, "prompt-heisman-finalists.md") + packs["finalists"], heisman.SCHEMA_FINALISTS, lambda x: heisman.check_finalists(x, four),
+                       lambda rng: heisman.fake_finalists(four, rng), "ranking")}
+    sha = {q: hashlib.sha256(Q[q][0].encode()).hexdigest() for q in Q}
+    os.makedirs(a.out, exist_ok=True)
+    for q in Q:
+        open(os.path.join(a.out, f"prompt-{q}.txt"), "w", encoding="utf-8").write(Q[q][0])
+        print(f"heisman, question {q}: {len(Q[q][0]):,} characters, sha256 {sha[q][:16]}", flush=True)
+    keys = {"anthropic": os.environ.get("ANTHROPIC_API_KEY"), "kie": os.environ.get("KIE_API_KEY")}
+    specs = []
+    for m in a.models:
+        provider, _, model = m.partition(":")
+        if provider not in ("anthropic", "kie") or model not in (PRICES if provider == "anthropic" else KIE_MODELS):
+            sys.exit(f'unknown model "{m}": write it as anthropic:<model> or kie:<model>')
+        if not a.dry_run and not keys[provider]:
+            sys.exit(f"Set {'ANTHROPIC_API_KEY' if provider == 'anthropic' else 'KIE_API_KEY'} first.")
+        specs.append((provider, model))
+    if len({m for _, m in specs}) != len(specs):
+        sys.exit("the same model is listed twice")
+
+    def run_model(spec):
+        provider, model = spec
+        rows = []
+        os.makedirs(os.path.join(a.out, model), exist_ok=True)
+        for n in range(1, a.tries + 1):
+            for q, (prompt, schema, checker, faker, listkey) in Q.items():
+                t0 = time.time()
+                row = {"model": model, "provider": provider, "question": q, "try": n, "prompt_sha256": sha[q],
+                       "asked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                try:
+                    if a.dry_run:
+                        text, tin, tout, usd, usage = faker(random.Random(f"{model}{q}{n}")), 0, 0, 0.0, {}
+                    elif provider == "anthropic":
+                        text, tin, tout, usd, usage = call_anthropic(model, prompt, keys["anthropic"], MAX_TOKENS_HEISMAN)
+                    else:
+                        text, tin, tout, usd, usage = call_kie(model, prompt, keys["kie"], a.kie_wait_minutes, MAX_TOKENS_HEISMAN, schema)
+                    p = parse(text)
+                    problems = checker(p)
+                    row.update({"answered": True, "valid": not problems, "problems": problems, "reply": text, "parsed": p,
+                                "input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5), "raw_usage": usage})
+                except ProviderError as e:
+                    row.update({"answered": False, "valid": False, "problems": [str(e)[:300]], "usd": 0.0})
+                row["seconds"] = round(time.time() - t0, 1)
+                json.dump(row, open(os.path.join(a.out, model, f"{q}-try-{n}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+                row["picks"] = [x.get("player") for x in row["parsed"][listkey]] if row["valid"] else None
+                print(f"{model} {q} try {n}: {'valid' if row['valid'] else 'NOT VALID'} in {row['seconds']} s, ${row['usd']:.4f}: "
+                      f"{', '.join(row['picks']) if row['valid'] else '; '.join(row['problems'])}", flush=True)
+                rows.append(row)
+        return rows
+
+    with ThreadPoolExecutor(max_workers=len(specs)) as pool:
+        results = [r for rows in pool.map(run_model, specs) for r in rows]
+    summary = {"experiment": "heisman", "format": "heisman", "max_tokens": MAX_TOKENS_HEISMAN, "season": a.season, "prompt_sha256": sha,
+               "prompt_characters": {q: len(Q[q][0]) for q in Q}, "tries_per_model": a.tries, "dry_run": a.dry_run,
+               "kie_wait_minutes": a.kie_wait_minutes, "finalists": four, "usd_total": round(sum(r["usd"] for r in results), 4),
+               "tries": [{k: r.get(k) for k in ("model", "provider", "question", "try", "answered", "valid", "problems", "usd", "seconds",
+                                                 "input_tokens", "output_tokens", "picks")} for r in results]}
+    json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    good = sum(r["valid"] for r in results)
+    print(f"{good} of {len(results)} answers are valid; total ${summary['usd_total']:.2f}")
+    sys.exit(0 if good == len(results) else 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="season-2026")
@@ -276,13 +357,15 @@ def main():
     ap.add_argument("--kie-wait-minutes", type=float, default=20)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--format", choices=["cfp12", "cfp24"], help='default: "format" in bracket.json at the repo root, else cfp12')
+    ap.add_argument("--format", choices=["cfp12", "cfp24", "heisman"], help='default: "format" in bracket.json at the repo root, else cfp12')
     a = ap.parse_args()
     if not a.format:
         cfg = os.path.join(HERE, "..", "..", "bracket.json")
         a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
-        if a.format not in ("cfp12", "cfp24"):
-            sys.exit('bracket.json "format" must be "cfp12" or "cfp24"')
+        if a.format not in ("cfp12", "cfp24", "heisman"):
+            sys.exit('bracket.json "format" must be "cfp12", "cfp24" or "heisman"')
+    if a.format == "heisman":
+        return run_heisman(a)
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
