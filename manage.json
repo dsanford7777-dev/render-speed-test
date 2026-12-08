@@ -1,9 +1,70 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "list_comments"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@josephvore9714",
+    "contains": "why are you using Claude haiku",
+    "text": "Haiku has come a long way lately, so we wanted to see how it held up. Might bump it up next time and see if the picks change",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@nicolaskeenan8839",
+    "contains": "selection better than the real",
+    "text": "GPT's was the boldest one. It even left Boise State out for USC",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@itsjustpap",
+    "contains": "been okay with USC over Boise",
+    "text": "GPT agreed with you. It took USC over Boise and admitted in its own answer that it broke the automatic-bid rule",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@kirkharris5798",
+    "contains": "not abiding by the playoff framework",
+    "text": "They did get the committee's rules. GPT was the only one that knowingly broke one, and it said so",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@jtrader37",
+    "contains": "common opponents",
+    "text": "Head-to-head and common opponents are fair. They had every score, but only Claude and GPT kept Texas ahead of Tennessee",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@carlpeterson8182",
+    "contains": "forget the SOS",
+    "text": "Schedule strength is exactly what the next experiment looks at",
+    "dryRun": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@DrewBreezy1234fifth",
+    "contains": "credited the conference champions",
+    "text": "Appreciate you laying it all out. Your top 4 is close to what Claude had",
+    "dryRun": true
   }
 ]
