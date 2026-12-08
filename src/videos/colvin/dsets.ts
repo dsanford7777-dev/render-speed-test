@@ -1,140 +1,188 @@
-// The school bus sets (place.ts says where). Built to the background rules and the production checklist: every post
-// reaches the ground, nothing floats, far ground has texture, skies are closed and flat (no tree or hill on the skyline
-// behind a head), no flag anywhere (a wrong star count reads worse than none), signs sit where cameras hold them whole.
+// The Claudette Colvin sets (place.ts says where). Built to the background rules and the production checklist: skies
+// are closed and flat, every post reaches the ground, buildings stand on level ground with a footing, a reverse angle in
+// a room has its fourth wall and the ceiling a bottom face, no flag anywhere, signs are whole words.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
-import { planksHD, brick } from "../bridge/paint";
-import { dirtTex } from "../bridge/scenery";
-import { M, noInk, sheet } from "../frozen/fsets";
+import { planksHD } from "../bridge/paint";
+import { M, noInk } from "../frozen/fsets";
+import { brickTex } from "../frozen/paint";
 import { NOINK } from "../bridge/ink";
-import { SET, roadY, ROAD, SCHOOL, SOD, DEPOT, ROOM, DESK, TABLE, STRIPS, MAP, stripAt, stripCol, PICK } from "./place";
-import { rep, bsSkyTex, meadowTex, sodTex, asphaltTex, nameTex, boardTex, PageKind, SkyKind } from "./dpaint";
+import { SET, STREET, FAR, NEAR, ROOM, MAP, COURT, WITNESS, PLAQUE, CELL, BLACK, TABLE, DESK } from "./place";
+import { rep, cvSkyTex, asphaltTex, walkTex, blackboardTex, cinderTex, plaqueTex, boardTex, PageKind } from "./dpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
-/** a sky all the way round with a lid in its top colour (checklist: skies are closed) */
-const skyPl = (G: THREE.Object3D, kind: SkyKind, top: string, x: number, z: number, r: number, h: number, y0: number) => {
-  const tx = bsSkyTex(kind).clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(3, 1); tx.needsUpdate = true;
+/** a sky all the way round with a lid in its top colour (checklist: skies are closed; mirrored repeat, an even count) */
+const skyPl = (G: THREE.Object3D, top: string, x: number, z: number, r: number, h: number, y0: number) => {
+  const tx = cvSkyTex("day").clone(); tx.wrapS = THREE.MirroredRepeatWrapping; tx.repeat.set(4, 1); tx.needsUpdate = true;
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
   m.position.set(x, y0 + h / 2, z); m.layers.set(NOINK); m.renderOrder = -6;
   const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide }));
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
-/** a gable roof along x over a box (x0..x1, z0..z1) from height h, rising `rise` */
-const gableX = (b: Batch, x0: number, x1: number, z0: number, z1: number, h: number, rise: number, over: number, m: THREE.Material) => {
-  const d = z1 - z0, sh = new THREE.Shape([new THREE.Vector2(-d / 2 - over, 0), new THREE.Vector2(0, rise), new THREE.Vector2(d / 2 + over, 0)]), g = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0 + 2 * over, bevelEnabled: false });
-  g.translate(0, 0, -(x1 - x0) / 2 - over); g.rotateY(Math.PI / 2); g.translate((x0 + x1) / 2, h, (z0 + z1) / 2); b.add(g, m); };
-/** a gable roof along z (its gable end faces the cameras) */
-const gableZ = (b: Batch, x0: number, x1: number, z0: number, z1: number, h: number, rise: number, over: number, m: THREE.Material) => {
-  const w = x1 - x0, sh = new THREE.Shape([new THREE.Vector2(-w / 2 - over, 0), new THREE.Vector2(0, rise), new THREE.Vector2(w / 2 + over, 0)]), g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0 + 2 * over, bevelEnabled: false });
-  g.translate((x0 + x1) / 2, h, z0 - over); b.add(g, m); };
-/** the triangle that closes a gable end facing -z */
-const gableEnd = (b: Batch, x0: number, x1: number, z: number, h: number, rise: number, m: THREE.Material) => { const w = x1 - x0, sh = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(0, rise), new THREE.Vector2(w / 2, 0)]), g = new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }); g.translate((x0 + x1) / 2, h, z); b.add(g, m); };
-const pane = (G: THREE.Object3D, x: number, y: number, z: number, w: number, h: number, col: THREE.Color, ry = Math.PI) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col })); m.rotation.y = ry; m.position.set(x, y, z); G.add(m); return m; };
-
-/** footprints nobody may stand in (set-local boxes: x0, x1, z0, z1): the schoolhouse, the sod house, the farm, the garage */
-export const BLOCKS: [number, number, number, number][] = [];
+/** a flat picture facing the cameras (-z), or facing +z (face = 1) */
+const card = (G: THREE.Object3D, mat: THREE.Material, x: number, y: number, z: number, w: number, h: number, face: -1 | 1 = -1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.rotation.y = face < 0 ? Math.PI : 0; m.position.set(x, y, z); G.add(m); return m; };
 
 // =====================================================================================================================
-export type RoadSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>; turf: (x: number, z: number) => number | null; depot: THREE.Group };
-export function buildRoad(): RoadSet {
-  const G = new THREE.Group(), b = new Batch();
-  // ---- the ground: fine sheets where the story plays (the road and the school, the sod house, the depot), a coarse one out to the horizon ----
-  const gm = lam("bsGround", () => ({ map: rep(meadowTex(), 1, 1), color: "#d8e0c0" }));
-  const fine: [number, number][] = [[0, 0], [SOD[0], 0], [DEPOT.x, 0]];
-  for (const [cx] of fine) { const m = new THREE.Mesh(sheet(cx - 90, cx + 90, -60, 110, 200, 180, roadY, 6), gm); m.receiveShadow = true; G.add(m); }
-  { const m = new THREE.Mesh(sheet(-900, 1100, -500, 1000, 200, 150, (x, z) => roadY(x, z) - (fine.some(([cx]) => Math.abs(x - cx) < 89) && z > -59 && z < 109 ? 0.3 : 0), 6), gm); m.receiveShadow = true; G.add(m); }
-  // ---- the dirt road along x (two wheel ruts), not through the depot lot ----
-  { const rm = lam("bsRoad", () => ({ map: rep(dirtTex("bsDirt", "#b49a72", true), 60, 1.2), color: "#e8dcc4" }));
-    for (const [x0, x1] of [[-240, 400]] as [number, number][]) { const m = new THREE.Mesh(sheet(x0, x1, ROAD.z - ROAD.hw, ROAD.z + ROAD.hw, 320, 6, (x, z) => roadY(x, z) + 0.025, 1), rm); m.receiveShadow = true; G.add(m); } }
-  const white = lam("bsClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#f0ece2" })), trim = M("bsTrim", "#5a4a3a"), roofM = M("bsRoof", "#5a5058"), dark = new THREE.Color(0.12, 0.13, 0.16), stone = M("bsStone", "#a8a090");
-  // ---- the schoolhouse: white clapboard on a stone footing, its gable end to the road, a bell cupola, steps, a sign ----
-  { const { x, z, hw, d, h } = SCHOOL;
-    b.add(B(x - hw - 0.15, -0.3, z - 0.15, x + hw + 0.15, 0.45, z + d + 0.15), stone); b.add(B(x - hw, 0.45, z, x + hw, h, z + d, 2), white);
-    gableEnd(b, x - hw, x + hw, z - 0.05, h, 2.2, white); gableZ(b, x - hw, x + hw, z, z + d, h, 2.2, 0.35, roofM);
-    // the cupola on the ridge over the front, its bell under a little pyramid roof
-    b.add(B(x - 0.55, h + 1.6, z + 0.9, x + 0.55, h + 2.9, z + 2.0), white); b.add(new THREE.ConeGeometry(0.95, 0.9, 4).rotateY(Math.PI / 4).translate(x, h + 3.35, z + 1.45), roofM);
-    pane(G, x, h + 2.3, z + 0.89, 0.6, 0.7, dark); b.add(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI).translate(x, h + 2.45, z + 1.3), M("bsBell", "#9a7a3a"));
-    // the door, two windows beside it, the sign over it; the steps
-    b.add(B(x - 0.6, 0.45, z - 0.06, x + 0.6, 2.55, z), trim); for (const dx of [-2.6, 2.6]) { pane(G, x + dx, 1.9, z - 0.02, 1.1, 1.5, dark); b.add(B(x + dx - 0.62, 1.1, z - 0.08, x + dx + 0.62, 1.17, z), trim); }
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.5), new THREE.MeshLambertMaterial({ map: nameTex("SCHOOL", "#2f3a4a") })); sg.rotation.y = Math.PI; sg.position.set(x, 2.95, z - 0.03); G.add(sg);
-    for (let k = 0; k < 3; k++) b.add(B(x - 1.0, 0, z - 0.4 - (2 - k) * 0.3, x + 1.0, 0.15 * (k + 1), z), M("bsStep", "#b8b0a0"));
-    BLOCKS.push([x - hw - 0.2, x + hw + 0.2, z - 1.0, z + d + 0.2]); }
-  // ---- the farm far back on screen left: a red barn and a windmill (well off the skyline behind the close shots) ----
-  { const fx = 70, fz = 150, red = lam("bsBarn", () => ({ map: rep(planksHD(), 3, 2), color: "#a8443a" }));
-    b.add(B(fx - 8, 0, fz, fx + 8, 6, fz + 12, 2), red); gableX(b, fx - 8, fx + 8, fz, fz + 12, 6, 4, 0.4, roofM);
-    const wx = fx - 16, wz = fz + 4, iron = M("bsMill", "#6a6a70");
-    for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const a = V(wx + dx * 1.4, 0, wz + dz * 1.4), c = V(wx + dx * 0.25, 11, wz + dz * 0.25), dd = c.clone().sub(a), g = new THREE.CylinderGeometry(0.07, 0.09, dd.length(), 6); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dd.clone().normalize())); g.translate((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2); b.add(g, iron); }
-    b.add(new THREE.CylinderGeometry(1.8, 1.8, 0.1, 18).rotateX(Math.PI / 2).translate(wx, 11.4, wz - 0.4), iron);
-    BLOCKS.push([fx - 18, fx + 9, fz - 1, fz + 13]); }
-  // ---- the sod house: sod walls, a low sod roof with grass on it, a plank door, one small window ----
-  { const [x, , z] = SOD, sm = lam("bsSodWall", () => ({ map: rep(sodTex(), 2, 1.2) })), hw = 3.2, d = 4.4, h = 2.1;
-    b.add(B(x - hw, -0.1, z, x + hw, h, z + d, 2), sm); gableX(b, x - hw, x + hw, z, z + d, h, 0.8, 0.3, lam("bsSodRoof", () => ({ map: rep(meadowTex(), 2, 1), color: "#c8d4a8" })));
-    b.add(B(x - 0.45, 0, z - 0.06, x + 0.45, 1.8, z), M("bsSodDoor", "#6a4a2e")); pane(G, x + 1.7, 1.25, z - 0.02, 0.6, 0.5, dark);
-    BLOCKS.push([x - hw - 0.2, x + hw + 0.2, z - 0.2, z + d + 0.2]); }
-  // ---- today's depot: an asphalt lot with bay lines, a brick garage behind it (the buses are posed by the world) ----
-  const depot = new THREE.Group(); G.add(depot);
-  { const db = new Batch(), x0 = DEPOT.x - 40, x1 = DEPOT.x + 40, z0 = -10, z1 = DEPOT.z + DEPOT.rows * DEPOT.dz + 6;
-    const am = new THREE.Mesh(sheet(x0, x1, z0, z1, 80, 60, (x, z) => roadY(x, z) + 0.03, 1), lam("bsAsphalt", () => ({ map: rep(asphaltTex(), 12, 12), color: "#d8d6dc" }))); am.receiveShadow = true; depot.add(am);
-    const line = M("bsBay", "#ece8d8");
-    for (let r = 0; r < DEPOT.rows; r++) for (let c = 0; c <= DEPOT.cols; c++) { const lx = DEPOT.x + (c - DEPOT.cols / 2) * DEPOT.dx, lz = DEPOT.z + r * DEPOT.dz; db.add(B(lx - 0.06, 0.035, lz - 5.5, lx + 0.06, 0.05, lz + 5.5), line); }
-    const gz = z1 + 2; db.add(B(x0 + 4, 0, gz, x1 - 4, 6.5, gz + 14, 3), lam("bsGarage", () => ({ map: rep(brick(), 8, 3), color: "#c89a80" }))); db.add(B(x0 + 3.6, 6.5, gz - 0.4, x1 - 3.6, 7.0, gz + 14.4), M("bsGarageTop", "#5a5058"));
-    for (let k = 0; k < 6; k++) { const dx = x0 + 10 + k * 12; db.add(B(dx, 0, gz - 0.06, dx + 6, 4.6, gz), M("bsGarageDoor", "#c8ccd2")); }
-    db.build(depot, true); }
-  const skies = { day: skyPl(G, "day", "#3f7cc4", 100, 60, 1700, 1100, -300), dawn: skyPl(G, "dawn", "#33406e", 100, 60, 1699, 1100, -300), today: skyPl(G, "today", "#3a7ed0", 100, 60, 1698, 1100, -300) };
+// the street: downtown Montgomery in 1955. Shopfronts of two and three storeys on both sides (the far row faces the
+// cameras; the near row, facing +z, closes the reverse angles), sidewalks on kerbs, the asphalt street between.
+const SHOPS = ["DRUGS", "HARDWARE", "SHOES", "CAFE", "GROCERY", "FURNITURE", "BARBER", "BAKERY", "HATS", "TAILOR", "RADIO", "BOOKS", "LUNCH", "DRY GOODS", "JEWELRY", "FLORIST"];
+const FACADES: { brick: string[]; mortar: string; tint: string; trim: string; awning: string; sign: [string, string] }[] = [
+  { brick: ["#9a4a36", "#8a4030", "#a85a42"], mortar: "#c8b8a0", tint: "#ffffff", trim: "#efe6d0", awning: "#2f6a4c", sign: ["#1e3a2c", "#f4ecd0"] },
+  { brick: ["#c8a878", "#bc9a6a", "#d2b488"], mortar: "#e2d6c0", tint: "#ffffff", trim: "#5a3a2a", awning: "#a8382c", sign: ["#f4ecd0", "#6a2420"] },
+  { brick: ["#7a3a2e", "#6e3428", "#864434"], mortar: "#b8a890", tint: "#ffffff", trim: "#e8dcc0", awning: "#2c4a7a", sign: ["#2c2a34", "#f2d27a"] },
+  { brick: ["#e6dcc6", "#ddd2ba", "#ece2ce"], mortar: "#d8ccb4", tint: "#ffffff", trim: "#4a5a6a", awning: "#d8a23a", sign: ["#4a5a6a", "#ffffff"] },
+  { brick: ["#a8603e", "#9a5636", "#b46a48"], mortar: "#cfc0a6", tint: "#ffffff", trim: "#f0e8d4", awning: "#6a2e4a", sign: ["#f0e8d4", "#2a2a30"] },
+];
+export type StreetSet = { group: THREE.Group };
+export function buildStreet(): StreetSet {
+  const G = new THREE.Group(), b = new Batch(), { z0, z1, kerb, walk, x0, x1 } = STREET;
+  // ---- the street, kerbs, sidewalks ----
+  { const am = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0 + 0.4), lam("cvAsph", () => ({ map: rep(asphaltTex(), (x1 - x0) / 6, 1.5), color: "#d8d6dc" })));
+    am.rotation.x = -Math.PI / 2; am.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); am.receiveShadow = true; G.add(am); }
+  const wm = lam("cvWalk", () => ({ map: rep(walkTex(), 1, 1), color: "#e8e2d6" })), kerbM = M("cvKerb", "#b4ac9e");
+  for (const [a, c] of [[NEAR, z0], [z1, FAR]] as [number, number][]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, c - a), lam("cvWalkT", () => ({ map: rep(walkTex(), (x1 - x0) / 3.2, 1), color: "#e8e2d6" }))); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, kerb, (a + c) / 2); m.receiveShadow = true; G.add(m); }
+  void wm;
+  b.add(B(x0, 0, z0 - 0.18, x1, kerb, z0), kerbM); b.add(B(x0, 0, z1, x1, kerb, z1 + 0.18), kerbM);
+  // ---- the shopfronts: a row of buildings on each side, each with a shop window band, a sign, an awning, upper windows ----
+  const dark = new THREE.Color(0.1, 0.11, 0.13), shopGlass = new THREE.Color(0.2, 0.22, 0.24);
+  let n = 0;
+  for (const side of [1, -1] as const) {
+    const face = side > 0 ? FAR : NEAR, out = side, dz = (d: number) => face + out * d;
+    let x = x0 + 4, k = side > 0 ? 0 : 7;
+    while (x < x1 - 4) {
+      const w = 6 + ((k * 37) % 5), h = 7 + ((k * 53) % 4) * 1.4, F = FACADES[k % FACADES.length], name = SHOPS[(k * 5 + (side > 0 ? 0 : 3)) % SHOPS.length];
+      const bm = lam(`cvBrick${k % FACADES.length}`, () => ({ map: rep(brickTex(`cvBrickT${k % FACADES.length}`, F.brick, F.mortar, 0.1), 2, 2), color: F.tint }));
+      const trim = M(`cvTrim${k % FACADES.length}`, F.trim);
+      // the body, on a footing at the sidewalk's height; a cornice along the top
+      b.add(B(x, kerb, dz(0), x + w - 0.08, h, dz(10), 2), bm);
+      b.add(B(x - 0.04, h - 0.35, dz(-0.18), x + w - 0.04, h, dz(0)), trim);
+      b.add(B(x - 0.04, h, dz(-0.1), x + w - 0.04, h + 0.12, dz(0.4)), trim);
+      // the shop band: a pale frame, two big windows either side of a door, the sign over them
+      b.add(B(x + 0.2, kerb, dz(-0.06), x + w - 0.28, 3.55, dz(0)), trim);
+      const pw = (w - 0.48 - 1.2) / 2;
+      for (const [a, c] of [[x + 0.35, x + 0.35 + pw - 0.15], [x + 0.35 + pw + 1.05, x + w - 0.43]] as [number, number][]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(c - a, 1.9), new THREE.MeshLambertMaterial({ color: shopGlass })); m.rotation.y = side > 0 ? Math.PI : 0; m.position.set((a + c) / 2, kerb + 0.6 + 0.95, dz(-0.07)); G.add(m);
+        b.add(B(a - 0.04, kerb, dz(-0.1), c + 0.04, kerb + 0.6, dz(-0.06)), trim); }
+      { const dx0 = x + 0.35 + pw - 0.05, dx1 = dx0 + 1.0; b.add(B(dx0, kerb, dz(-0.07), dx1, kerb + 2.5, dz(-0.06)), M("cvDoor", "#3a2a22")); }
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.9, 0.62), new THREE.MeshLambertMaterial({ map: plaqueTex(name, F.sign[0], F.sign[1], 1400, 260) })); sg.rotation.y = side > 0 ? Math.PI : 0; sg.position.set(x + (w - 0.08) / 2, 3.18, dz(-0.075)); G.add(sg);
+      // the awning over the windows: a sloped canvas with a valance, on two thin rods back to the wall
+      { const aw = M(`cvAwn${k % FACADES.length}`, F.awning), ax0 = x + 0.3, ax1 = x + w - 0.38, g = new THREE.PlaneGeometry(ax1 - ax0, 1.25); g.rotateX(side > 0 ? -Math.PI / 2 + 0.55 : Math.PI / 2 - 0.55); g.rotateY(side > 0 ? Math.PI : 0);
+        g.translate((ax0 + ax1) / 2, 2.72, dz(-0.55)); const m = new THREE.Mesh(g, aw); (m.material as THREE.Material).side = THREE.DoubleSide; m.castShadow = true; G.add(m);
+        b.add(B(ax0, 2.22, dz(-1.06), ax1, 2.42, dz(-1.1)), aw); }
+      // the upper floors: rows of windows with pale sills and heads
+      for (let fl = 0; fl * 3.0 + 4.4 < h - 1.0; fl++) { const wy = 4.4 + fl * 3.0 + 0.9, nw = Math.max(2, Math.floor(w / 2.1));
+        for (let j = 0; j < nw; j++) { const wx = x + (w - 0.08) * (j + 0.5) / nw; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.5), new THREE.MeshLambertMaterial({ color: dark })); m.rotation.y = side > 0 ? Math.PI : 0; m.position.set(wx, wy, dz(-0.02)); G.add(m);
+          b.add(B(wx - 0.58, wy - 0.86, dz(-0.12), wx + 0.58, wy - 0.76, dz(0)), trim); b.add(B(wx - 0.55, wy + 0.75, dz(-0.06), wx + 0.55, wy + 0.86, dz(0)), trim); b.add(B(wx - 0.025, wy - 0.75, dz(-0.04), wx + 0.025, wy + 0.75, dz(-0.02)), trim); } }
+      x += w; k++; n++;
+    }
+  }
+  // ---- street lamps on the sidewalks' outer edges (each post on the sidewalk) ----
+  const iron = M("cvIron", "#2e3034"), globe = lam("cvGlobe", () => ({ color: "#f4f0e0", emissive: "#3a3628" }));
+  for (const [z, s] of [[z0 - 0.6, -1], [z1 + 0.6, 1]] as [number, number][]) for (let lx = -100; lx <= 100; lx += 24) { const xx = lx + (s > 0 ? 12 : 0);
+    b.add(new THREE.CylinderGeometry(0.07, 0.1, 4.2, 10).translate(xx, kerb + 2.1, z), iron); b.add(new THREE.CylinderGeometry(0.16, 0.2, 0.35, 10).translate(xx, kerb + 0.17, z), iron); b.add(new THREE.SphereGeometry(0.24, 14, 10).translate(xx, kerb + 4.45, z), globe); }
+  skyPl(G, "#3f7cc4", 0, 4.5, 600, 700, -100);
   b.build(G, true); noInk(G);
-  // grass everywhere but the road, the depot lot and the buildings
-  const turf = (x: number, z: number) => { if (Math.abs(z - ROAD.z) < ROAD.hw + 0.15 && x > -240 && x < 400) return null; if (Math.abs(x - DEPOT.x) < 41 && z > -11) return null;
-    for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return roadY(x, z) + 0.02; };
-  return { group: G, skies, turf, depot };
+  void n;
+  return { group: G };
 }
 
 // =====================================================================================================================
-export type RoomKind = "college" | "office" | "strips" | "board";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight; map: THREE.MeshLambertMaterial; pages: Record<PageKind, THREE.Texture>; ring: THREE.Mesh };
+export type RoomKind = "class" | "cell" | "court55" | "court56" | "court21" | "meeting" | "office" | "board";
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight; map: THREE.MeshLambertMaterial; pages: Record<PageKind, THREE.Texture> };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
-  const dress = { college: new THREE.Group(), office: new THREE.Group(), strips: new THREE.Group(), board: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  const kinds: RoomKind[] = ["class", "cell", "court55", "court56", "court21", "meeting", "office", "board"];
+  const dress = Object.fromEntries(kinds.map((k) => [k, new THREE.Group()])) as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
-  const floorM = lam("bsRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("bsRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("bsRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
+  const floorM = lam("cvRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("cvRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("cvRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
   // four walls, a floor and a ceiling with a bottom face (a reverse angle always has its wall)
-  const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM); };
-  const window = (R: THREE.Group, bb: Batch, x: number, trim: THREE.Material, wd = 1.3, ht = 1.6) => { const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.4, 1.35) })); wn.rotation.y = Math.PI; wn.position.set(ox + x, 2.0, z1 - 0.04); R.add(wn);
-    bb.add(B(ox + x - 0.03, 2.0 - ht / 2, z1 - 0.07, ox + x + 0.03, 2.0 + ht / 2, z1 - 0.045), trim); bb.add(B(ox + x - wd / 2, 1.97, z1 - 0.07, ox + x + wd / 2, 2.03, z1 - 0.045), trim); };
-  const books = (bb: Batch, x: number) => { bb.add(B(ox + x, 1.7, z1 - 0.34, ox + x + 1.8, 1.76, z1 - 0.02), darkOak); for (let k = 0; k < 9; k++) bb.add(B(ox + x + 0.1 + k * 0.18, 1.76, z1 - 0.3, ox + x + 0.22 + k * 0.18, 2.12 + 0.06 * (k % 3), z1 - 0.06), M("bsBook" + (k % 5), ["#7a2a24", "#2a4a3a", "#3a3a5a", "#8a6a3a", "#4a2a1a"][k % 5])); };
-  // ---- the conference room at Teachers College: oak panelling, cream plaster above, tall windows, the long table with
-  // papers on it and chairs behind ----
-  { const R = dress.college, rb = new Batch(), plaster = M("bsCoWall", "#e6dcc4"); walls(rb, plaster, M("bsCoCeil", "#efe8d8"));
-    rb.add(B(ox - w, 0, z1 - 0.05, ox + w, 1.25, z1), darkOak);
-    for (const x of [-3.5, 3.5]) window(R, rb, x, M("bsCoTrim", "#efe8d8"), 1.3, 1.9);
+  const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material, flo: THREE.Material = floorM) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), flo); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM); };
+  const window = (R: THREE.Group, bb: Batch, x: number, trim: THREE.Material, wd = 1.3, ht = 1.6, y = 2.0) => { card(R, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.4, 1.35) }), ox + x, y, z1 - 0.04, wd, ht);
+    bb.add(B(ox + x - 0.03, y - ht / 2, z1 - 0.07, ox + x + 0.03, y + ht / 2, z1 - 0.045), trim); bb.add(B(ox + x - wd / 2, y - 0.03, z1 - 0.07, ox + x + wd / 2, y + 0.03, z1 - 0.045), trim); bb.add(B(ox + x - wd / 2 - 0.08, y - ht / 2 - 0.1, z1 - 0.12, ox + x + wd / 2 + 0.08, y - ht / 2, z1), trim); };
+  const books = (bb: Batch, x: number, y = 1.7) => { for (const yy of [y, y + 0.5]) { bb.add(B(ox + x, yy, z1 - 0.34, ox + x + 1.8, yy + 0.06, z1 - 0.02), darkOak); for (let k = 0; k < 9; k++) bb.add(B(ox + x + 0.1 + k * 0.18, yy + 0.06, z1 - 0.3, ox + x + 0.22 + k * 0.18, yy + 0.38 + 0.04 * (k % 3), z1 - 0.06), M("cvBook" + (k % 5), ["#7a2a24", "#2a4a3a", "#3a3a5a", "#8a6a3a", "#4a2a1a"][k % 5])); } };
+  const plaque = (R: THREE.Group, s: string, bg: string, fg: string) => card(R, new THREE.MeshLambertMaterial({ map: plaqueTex(s, bg, fg, 1400, 240) }), ox + PLAQUE.x, PLAQUE.y, z1 - 0.03, PLAQUE.w, PLAQUE.h);
+
+  // ---- the classroom (1955): cream plaster over a green wainscot, the blackboard on the back wall with its chalk ledge,
+  // the teacher's desk at screen right, two rows of pupils' desks along screen left, a window ----
+  { const R = dress.class, rb = new Batch(); walls(rb, M("cvClWall", "#e8dcbc"), M("cvClCeil", "#f0e8d6")); rb.add(B(ox - w, 0, z1 - 0.05, ox + w, 1.0, z1), M("cvClWain", "#5a7a5e"));
+    const bx = ox + BLACK.x; rb.add(B(bx - BLACK.w / 2 - 0.08, BLACK.y - BLACK.h / 2 - 0.08, z1 - 0.08, bx + BLACK.w / 2 + 0.08, BLACK.y + BLACK.h / 2 + 0.08, z1 - 0.03), oak);
+    rb.add(B(bx - BLACK.w / 2, BLACK.y - BLACK.h / 2 - 0.08, z1 - 0.16, bx + BLACK.w / 2, BLACK.y - BLACK.h / 2 - 0.04, z1 - 0.08), oak);
+    card(R, new THREE.MeshLambertMaterial({ map: blackboardTex() }), bx, BLACK.y, z1 - 0.085, BLACK.w, BLACK.h);
+    for (let k = 0; k < 3; k++) rb.add(B(bx - 1.2 + k * 0.3, BLACK.y - BLACK.h / 2 - 0.04, z1 - 0.13, bx - 1.12 + k * 0.3, BLACK.y - BLACK.h / 2 - 0.02, z1 - 0.1), M("cvChalk", "#f2f0e6"));
+    window(R, rb, -3.7, M("cvClTrim", "#f0e8d6"), 1.2, 1.5);
+    // the teacher's desk (screen right) with a book and an apple-free blotter
+    rb.add(B(ox - 3.6, 0.74, 1.9, ox - 2.2, 0.8, 2.6), oak); rb.add(B(ox - 3.55, 0, 1.95, ox - 2.25, 0.74, 2.0), oak); for (const sx of [-3.55, -2.3]) rb.add(B(ox + sx, 0, 1.95, ox + sx + 0.05, 0.74, 2.55), oak);
+    rb.add(B(ox - 3.2, 0.8, 2.1, ox - 2.75, 0.86, 2.4), M("cvClBook", "#7a2a24"));
+    // pupils' desks along screen left, clear of where people stand
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { const dx = ox + 3.0 + c * 1.1, dzz = 0.6 + r * 1.3; rb.add(B(dx - 0.35, 0.7, dzz - 0.25, dx + 0.35, 0.75, dzz + 0.25), oak); for (const s of [-1, 1]) rb.add(B(dx + s * 0.3 - 0.03, 0, dzz - 0.22, dx + s * 0.3 + 0.03, 0.7, dzz + 0.22), M("cvClIron", "#2e3034")); }
+    rb.build(R, true); }
+
+  // ---- the jail cell: painted concrete, a solid wall on screen left, the bars on screen right (the cameras are inside the
+  // cell, so no shot looks through them), a bunk with a grey blanket on the back wall, a small high window ----
+  { const R = dress.cell, rb = new Batch(), conc = lam("cvCellWall", () => ({ map: rep(cinderTex(), 1, 1), color: "#c4cabc" })), bunkM = M("cvBunk", "#5a5e62"), blanket = M("cvBlanket", "#7a7a74");
+    walls(rb, M("cvCorr", "#6a7068"), M("cvCellCeil", "#b8bcb0"), M("cvCellFloor", "#8a8a84"));
+    rb.add(B(ox - w, 0, z1 - 0.05, ox + w, h, z1, 1.6), conc); rb.add(B(ox + CELL.wallX, 0, z0, ox + CELL.wallX + 0.2, h, z1, 1.6), conc);
+    rb.add(B(ox - w, 0, z1 - 0.06, ox + w, 0.9, z1 - 0.05), M("cvCellBand", "#6a7a6a"));
+    // the bars: round bars floor to ceiling along z at x = -barsX, two cross straps
+    const iron = M("cvBars", "#3a3c40"), bx = ox - CELL.barsX;
+    for (let zz = z0 + 0.2; zz < z1 - 0.05; zz += 0.16) rb.add(new THREE.CylinderGeometry(0.018, 0.018, h, 8).translate(bx, h / 2, zz), iron);
+    for (const yy of [0.12, 1.2, 2.2, h - 0.1]) rb.add(B(bx - 0.03, yy - 0.04, z0 + 0.1, bx + 0.03, yy + 0.04, z1), iron);
+    // the bunk: a steel frame on the back wall, a thin mattress, a folded blanket
+    const K = CELL.bunk; rb.add(B(ox + K.x0, K.top - 0.08, K.z0, ox + K.x1, K.top - 0.02, z1 - 0.05), bunkM); for (const xx of [K.x0, K.x1 - 0.06]) rb.add(B(ox + xx, 0, K.z0, ox + xx + 0.06, K.top - 0.02, K.z0 + 0.06), bunkM);
+    rb.add(B(ox + K.x0 + 0.05, K.top - 0.02, K.z0 + 0.03, ox + K.x1 - 0.05, K.top + 0.06, z1 - 0.08), M("cvMatt", "#b8b2a2")); rb.add(B(ox + K.x1 - 0.75, K.top + 0.06, K.z0 + 0.08, ox + K.x1 - 0.1, K.top + 0.16, z1 - 0.12), blanket);
+    // the high window: a pale opening with three bars (well above every head in the cell shots)
+    card(R, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.32, 1.3) }), ox + 0.3, 2.75, z1 - 0.06, 0.8, 0.45); for (let k = 0; k < 3; k++) rb.add(new THREE.CylinderGeometry(0.015, 0.015, 0.45, 6).translate(ox + 0.1 + k * 0.2, 2.75, z1 - 0.08), iron);
+    rb.build(R, true); }
+
+  // ---- the courtrooms: panelled walls, the bench on a dais across the back with the judges' chairs behind it, the
+  // witness box at screen right, a plaque over the bench that says which court it is ----
+  const court = (R: THREE.Group, wallCol: string, panelCol: string, benchCol: string, plq: string, chairs: number) => {
+    const rb = new Batch(), panel = lam("cvCtPanel" + panelCol, () => ({ map: planksHD(), color: panelCol })), bench = lam("cvCtBench" + benchCol, () => ({ map: planksHD(), color: benchCol })), C = COURT;
+    walls(rb, M("cvCtWall" + wallCol, wallCol), M("cvCtCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.06, ox + w, 1.9, z1), panel); for (const sx of [-1, 1]) rb.add(B(ox + sx * (w - 0.06), 0, z0, ox + sx * w, 1.2, z1), panel);
+    // the dais, the bench (front panel, top, the end returns)
+    rb.add(B(ox - w, 0, C.daisZ, ox + w, C.dais, z1), bench);
+    rb.add(B(ox - C.hx, 0, C.benchZ, ox + C.hx, C.benchTop - 0.06, C.benchZ + 0.12), bench); rb.add(B(ox - C.hx - 0.06, C.benchTop - 0.06, C.benchZ - 0.06, ox + C.hx + 0.06, C.benchTop, C.benchZ + 0.62), bench);
+    for (const sx of [-1, 1]) rb.add(B(ox + sx * C.hx - 0.06, C.dais, C.benchZ, ox + sx * C.hx + 0.06, C.benchTop - 0.06, C.benchZ + 0.6), bench);
+    for (let k = 0; k < 8; k++) rb.add(B(ox - C.hx + 0.2 + k * (2 * C.hx - 0.4) / 7 - 0.02, 0.15, C.benchZ - 0.015, ox - C.hx + 0.2 + k * (2 * C.hx - 0.4) / 7 + 0.02, C.benchTop - 0.2, C.benchZ), M("cvCtRib", "#3a2418"));
+    // tall chair backs behind the bench, one per judge (they show above the judges' shoulders, dark leather)
+    for (let k = 0; k < chairs; k++) { const cx = ox + (chairs === 1 ? 0 : (k - 1) * C.jx); rb.add(B(cx - 0.34, C.dais, C.seatZ + 0.25, cx + 0.34, C.dais + 1.75, C.seatZ + 0.38), M("cvCtChair", "#3a1e1a")); }
+    // the gavel's block on the bench
+    rb.add(B(ox + 0.55, C.benchTop, C.benchZ + 0.15, ox + 0.75, C.benchTop + 0.04, C.benchZ + 0.3), darkOak);
+    // the witness box: a raised floor and a panelled rail round three sides
+    const Wt = WITNESS; rb.add(B(ox + Wt.x - Wt.hw, 0, Wt.z - Wt.hw, ox + Wt.x + Wt.hw, Wt.floor, Wt.z + Wt.hw), bench);
+    rb.add(B(ox + Wt.x - Wt.hw, Wt.floor, Wt.z - Wt.hw - 0.05, ox + Wt.x + Wt.hw, Wt.rail, Wt.z - Wt.hw), bench);
+    for (const sx of [-1, 1]) rb.add(B(ox + Wt.x + sx * Wt.hw - 0.05 * sx, Wt.floor, Wt.z - Wt.hw, ox + Wt.x + sx * Wt.hw, Wt.rail, Wt.z + Wt.hw), bench);
+    rb.add(B(ox + Wt.x - Wt.hw - 0.04, Wt.rail, Wt.z - Wt.hw - 0.08, ox + Wt.x + Wt.hw + 0.04, Wt.rail + 0.05, Wt.z - Wt.hw + 0.04), bench);
+    window(R, rb, 3.9, M("cvCtTrim", "#efe8d8"), 1.0, 1.4, 2.5);
+    plaque(R, plq, "#2a2026", "#e8d8a8");
+    rb.build(R, true); };
+  court(dress.court55, "#d8ccb0", "#5a3a26", "#4a2e1e", "MONTGOMERY COUNTY|CIRCUIT COURT", 1);
+  court(dress.court56, "#d6d0c0", "#4a3a2e", "#3e2a1e", "UNITED STATES|DISTRICT COURT", 3);
+  court(dress.court21, "#e4e0d6", "#9a7a56", "#8a6a48", "MONTGOMERY COUNTY|JUVENILE COURT", 1);
+
+  // ---- the meeting room (a church hall): cream walls, a long table with papers, chairs behind, a window ----
+  { const R = dress.meeting, rb = new Batch(); walls(rb, M("cvMtWall", "#e6dcc0"), M("cvMtCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.05, ox + w, 1.1, z1), darkOak);
+    for (const x of [-3.4, 3.4]) window(R, rb, x, M("cvMtTrim", "#efe8d8"), 1.2, 1.7);
     const T = TABLE; rb.add(B(ox + T.x - T.hx, T.y - 0.06, T.z - T.hz, ox + T.x + T.hx, T.y, T.z + T.hz), oak);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(ox + T.x + sx * (T.hx - 0.12) - 0.05, 0, T.z + sz * (T.hz - 0.1) - 0.05, ox + T.x + sx * (T.hx - 0.12) + 0.05, T.y - 0.06, T.z + sz * (T.hz - 0.1) + 0.05), darkOak);
-    // papers lying flat on the table, and the chair backs behind it (below the standing men's hands)
-    const pap = M("bsPaper", "#f2ecdc"); for (let k = 0; k < 6; k++) { const px = ox + T.x - 1.6 + k * 0.62; rb.add(B(px, T.y, T.z - 0.32, px + 0.26, T.y + 0.008, T.z - 0.0), pap); }
-    for (let k = 0; k < 5; k++) { const cx = ox + T.x - 1.6 + k * 0.8; rb.add(B(cx - 0.22, 0, T.z + T.hz + 0.5, cx + 0.22, 0.46, T.z + T.hz + 0.9), darkOak); rb.add(B(cx - 0.22, 0.46, T.z + T.hz + 0.86, cx + 0.22, 0.98, T.z + T.hz + 0.92), darkOak); }
+    const pap = M("cvPaper", "#f2ecdc"); for (let k = 0; k < 5; k++) { const px = ox + T.x - 1.4 + k * 0.66; rb.add(B(px, T.y, T.z - 0.3, px + 0.26, T.y + 0.008, T.z - 0.02), pap); }
+    for (let k = 0; k < 4; k++) { const cx = ox + T.x - 1.3 + k * 0.86; rb.add(B(cx - 0.22, 0, T.z + T.hz + 0.55, cx + 0.22, 0.46, T.z + T.hz + 0.95), darkOak); rb.add(B(cx - 0.22, 0.46, T.z + T.hz + 0.9, cx + 0.22, 0.98, T.z + T.hz + 0.96), darkOak); }
     rb.build(R, true); }
-  // ---- Cyr's office: green paper over a dark wainscot, a window, the desk, a shelf of books ----
-  { const R = dress.office, rb = new Batch(); walls(rb, M("bsOfWall", "#9aa890"), M("bsOfCeil", "#e8e0cc"));
-    rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak);
+
+  // ---- Fred Gray's law office: pale green walls over a dark wainscot, the desk, shelves of law books, the plaque ----
+  { const R = dress.office, rb = new Batch(); walls(rb, M("cvOfWall", "#b8c4ac"), M("cvOfCeil", "#e8e0cc")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak);
     const [dx, , dz] = DESK; rb.add(B(ox + dx - 0.95, 0.76, dz - 0.45, ox + dx + 0.95, 0.82, dz + 0.45), oak); rb.add(B(ox + dx - 0.9, 0, dz - 0.4, ox + dx + 0.9, 0.76, dz - 0.34), oak); for (const sx of [-1, 1]) rb.add(B(ox + dx + sx * 0.9, 0, dz - 0.4, ox + dx + sx * 0.84, 0.76, dz + 0.4), oak);
-    window(R, rb, -3.3, M("bsOfTrim", "#e8e0cc"), 1.2, 1.6); books(rb, 3.0);
+    window(R, rb, 3.4, M("cvOfTrim", "#e8e0cc"), 1.2, 1.6); books(rb, -4.6, 1.3);
+    plaque(R, "FRED D. GRAY|ATTORNEY AT LAW", "#1e2a24", "#e8d8a8");
     rb.build(R, true); }
-  // ---- the wall of paint strips: cream plaster, a wainscot, two rows of 25 strips pinned up, lemon to deep orange-red;
-  // a black frame goes round the one they picked when the story says so ----
-  let ring: THREE.Mesh;
-  { const R = dress.strips, rb = new Batch(); walls(rb, M("bsStWall", "#ece4d0"), M("bsStCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.85, z1), darkOak);
-    for (let k = 0; k < STRIPS.n; k++) { const [x, y, z] = stripAt(k), m = new THREE.Mesh(new THREE.PlaneGeometry(STRIPS.w, STRIPS.h), new THREE.MeshLambertMaterial({ color: stripCol(k) })); m.rotation.y = Math.PI; m.position.set(ox + x, y, z - 0.012); R.add(m);
-      const pin = new THREE.Mesh(new THREE.CircleGeometry(0.012, 8), M("bsPin", "#2a2a30")); pin.rotation.y = Math.PI; pin.position.set(ox + x, y + STRIPS.h / 2 - 0.03, z - 0.014); R.add(pin); }
-    const [px, py, pz] = stripAt(PICK), shp = new THREE.Shape(); const ow = STRIPS.w / 2 + 0.045, oh = STRIPS.h / 2 + 0.045, iw = STRIPS.w / 2 + 0.012, ih = STRIPS.h / 2 + 0.012;
-    shp.moveTo(-ow, -oh); shp.lineTo(ow, -oh); shp.lineTo(ow, oh); shp.lineTo(-ow, oh); shp.closePath(); const hole = new THREE.Path(); hole.moveTo(-iw, -ih); hole.lineTo(-iw, ih); hole.lineTo(iw, ih); hole.lineTo(iw, -ih); hole.closePath(); shp.holes.push(hole);
-    ring = new THREE.Mesh(new THREE.ShapeGeometry(shp), new THREE.MeshBasicMaterial({ color: "#121014" })); ring.rotation.y = Math.PI; ring.position.set(ox + px, py, pz - 0.016); R.add(ring);
-    rb.build(R, true); }
+
   // ---- the board: a plain plastered wall, a wainscot, the framed board ----
-  const map = new THREE.MeshLambertMaterial({ map: boardTex("states") }), pages = { states: boardTex("states"), standards: boardTex("standards"), law: boardTex("law") };
-  { const R = dress.board, rb = new Batch(); walls(rb, M("bsBdWall", "#dcd4bc"), M("bsBdCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.85, z1), darkOak);
+  const pages = Object.fromEntries((["record", "charges", "dropped", "kept", "probation", "ruling", "cleared"] as PageKind[]).map((k) => [k, boardTex(k)])) as unknown as Record<PageKind, THREE.Texture>;
+  const map = new THREE.MeshLambertMaterial({ map: pages.record });
+  { const R = dress.board, rb = new Batch(); walls(rb, M("cvBdWall", "#dcd4bc"), M("cvBdCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.85, z1), darkOak);
     rb.add(B(ox + MAP.x - MAP.w / 2 - 0.1, MAP.y - MAP.h / 2 - 0.1, z1 - 0.12, ox + MAP.x + MAP.w / 2 + 0.1, MAP.y + MAP.h / 2 + 0.1, z1 - 0.04), darkOak);
-    const mp = new THREE.Mesh(new THREE.PlaneGeometry(MAP.w, MAP.h), map); mp.rotation.y = Math.PI; mp.position.set(ox + MAP.x, MAP.y, z1 - 0.13); R.add(mp);
+    card(R, map, ox + MAP.x, MAP.y, z1 - 0.13, MAP.w, MAP.h);
     rb.build(R, true); }
-  const lamp = new THREE.PointLight("#ffe0a8", 0, 12, 1.2); lamp.position.set(ox + 0.6, h - 0.85, 1.4); G.add(lamp);
-  const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox - 1.0, 2.4, 2.0); G.add(win);
+  const lamp = new THREE.PointLight("#ffe0a8", 0, 12, 1.2); lamp.position.set(ox + 0.6, h - 0.6, -0.6); G.add(lamp);
+  const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox - 1.0, 2.6, -1.0); G.add(win);
   noInk(G);
-  return { group: G, dress, lamp, win, map, pages, ring: ring! };
+  return { group: G, dress, lamp, win, map, pages };
 }

@@ -1,52 +1,53 @@
-// Why school buses are yellow: where things stand. Two sets far apart along x.
+// Claudette Colvin: where things stand. Two sets far apart along x.
 // In every set the cameras usually sit on the -z side looking toward +z, so world +x is screen LEFT.
-//   road    a flat Kansas prairie in the 1930s: a dirt road along x, grass and wheat stubble to a low horizon, a white
-//           one-room schoolhouse beside the road (screen right of the middle), a sod house far off along x (SOD), a
-//           farmstead with a windmill far back. Buses, a farm truck and a horse-drawn wheat wagon are posed per shot.
-//           The same road at dawn, and today (the bus depot: a paved lot with rows of yellow buses, DEPOT).
-//   room    one room, four dressings: the Teachers College conference room (a long table), Cyr's office (a desk), the
-//           wall of paint strips (fifty shades, lemon yellow to deep orange-red), and a plain wall with the board.
+//   street  downtown Montgomery, 1955: an asphalt street along x, sidewalks and two- and three-storey brick and stucco
+//           shopfronts on both sides (the far row faces the cameras, the near row closes reverse angles). The city bus
+//           (vehicles.ts) is posed per shot; its inside is built too, so the story inside the bus is shot in it.
+//   room    one room, five dressings: a 1955 classroom (blackboard), a jail cell, a courtroom (one judge in 1955 and
+//           2021, three in 1956), a meeting room, and a plain wall with the board (the record and the charges).
 export type V3 = [number, number, number];
 export const FPS = 30;
 
-export type SetKey = "road" | "room";
-export const SET: Record<SetKey, V3> = { road: [0, 0, 0], room: [5000, 0, 0] };
+export type SetKey = "street" | "room";
+export const SET: Record<SetKey, V3> = { street: [0, 0, 0], room: [5000, 0, 0] };
 const at = (k: SetKey) => (x: number, y: number, z: number): V3 => [SET[k][0] + x, SET[k][1] + y, SET[k][2] + z];
-export const Rd = at("road"), Rm = at("room");
+export const St = at("street"), Rm = at("room");
 
-// ---- the road ----
-/** ground height (set-local): dead flat where the story plays, the faintest long swells further out */
-export const roadY = (x: number, z: number) => 0.06 * Math.sin(x * 0.03 + z * 0.02) * Math.min(1, Math.max(0, (Math.abs(z - ROAD.z) - 6) / 20));
-/** the dirt road: its middle line (z) and half-width; it runs the whole way along x */
-export const ROAD = { z: 6, hw: 2.8 };
-/** the schoolhouse: its front wall's middle (x), the front wall (z), half-width, depth, wall height; the stop in front of it */
-export const SCHOOL = { x: -16, z: 14, hw: 4, d: 8, h: 3.4 };
-export const STOP: V3 = [-14.2, 0, 10.2];
-/** the sod house, far along the road (set-local middle) */
-export const SOD: V3 = [260, 0, 16];
-/** the bus depot today, far the other way along x: rows of buses parked nose toward the camera (-z) */
-export const DEPOT = { x: -300, z: 14, rows: 3, cols: 7, dx: 3.6, dz: 13 };
-export const ROAD_SUN: V3 = [-0.46, 0.6, -0.65];
-export const DAWN_SUN: V3 = [-0.9, 0.16, -0.4];
+// ---- the street ----
+/** the street: flat. The roadway between the kerbs, the sidewalks beyond them, the shopfront lines */
+export const STREET = { z0: 0, z1: 9, kerb: 0.15, walk: 3.2, x0: -120, x1: 120 };
+/** the far shopfronts' faces (z) and the near row's (z) */
+export const FAR = STREET.z1 + STREET.walk, NEAR = STREET.z0 - STREET.walk;
+/** the bus lane: the bus drives toward +x (screen left) along this line, its door (right side, +z) toward the far kerb */
+export const LANE = 6.6;
+/** where the bus stands for the story inside it (its middle) */
+export const STOP_X = 0;
+export const STREET_SUN: V3 = [-0.42, 0.62, -0.66];
 
-// ---- the room ----
-export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.3 };
-/** the desk (Cyr's office) */
-export const DESK: V3 = [0.7, 0, 2.3];
-/** the conference table: its middle, half-length along x, half-depth, top */
-export const TABLE = { x: 0.2, z: 2.1, hx: 2.0, hz: 0.5, y: 0.78 };
-/** the paint strips on the back wall: two rows of 25, each strip w x h, the rows' middles (room-local) */
-export const STRIPS = { n: 50, cols: 25, w: 0.15, h: 0.62, gap: 0.03, x: 0, y0: 1.98, y1: 1.24, z: 3.96 };
-/** the board on the back wall */
-export const MAP = { x: 0, y: 1.95, w: 2.7, h: 1.8 };
-/** the strip they picked (index into the 50): the 16th of the top row, an orange-yellow */
-export const PICK = 15;
-/** a strip's middle (room-local) */
-export const stripAt = (k: number): V3 => { const row = Math.floor(k / STRIPS.cols), c = k % STRIPS.cols, span = STRIPS.cols * (STRIPS.w + STRIPS.gap) - STRIPS.gap;
-  // the first strip of each row is at screen LEFT (+x), so the row reads lemon (left) to red (right)
-  return [STRIPS.x + span / 2 - STRIPS.w / 2 - c * (STRIPS.w + STRIPS.gap), row ? STRIPS.y1 : STRIPS.y0, STRIPS.z]; };
-/** each strip's colour: lemon yellow through orange to a deep orange-red, in order */
-export const stripCol = (k: number) => { const u = k / (STRIPS.n - 1), lerp = (a: number, b: number, v: number) => Math.round(a + (b - a) * v);
-  const A = [250, 236, 90], Bm = [246, 168, 26], C = [196, 62, 34];
-  const [p, q, v] = u < 0.38 ? [A, Bm, u / 0.38] : [Bm, C, (u - 0.38) / 0.62];
-  return `rgb(${lerp(p[0], q[0], v)},${lerp(p[1], q[1], v)},${lerp(p[2], q[2], v)})`; };
+// ---- the bus (local frame: +x the nose, +z the right side with the door, y up from the street) ----
+export const BUS = { xb: -5.3, xf: 5.3, hw: 1.27, floor: 0.72, roof: 3.05, seat: 1.18, pitch: 0.78, rows: 10, aisle: 0.3, seatIn: 0.33, seatOut: 1.12 };
+/** row k's seat cushion middle along x (row 0 is the front pair behind the driver) */
+export const rowX = (k: number) => 3.15 - k * BUS.pitch;
+/** a seat's middle (bus-local) on side s (-1 left, +1 right), window (w = 1) or aisle (w = 0) */
+export const seatAt = (k: number, s: -1 | 1, w: 0 | 1): V3 => [rowX(k), BUS.seat, s * (w ? 0.88 : 0.52)];
+/** Claudette's seat: row 5, left side, by the window */
+export const HER_ROW = 5;
+
+// ---- the room (cameras on -z looking toward +z: +x is screen LEFT; the back wall is z1) ----
+export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.6 };
+/** the board on the back wall (its page is portrait, 900 x 1300 px) */
+export const MAP = { x: 0, y: 1.5, w: 1.246, h: 1.8 };
+/** a point on the board's page from its pixel position (set-local, on the page's face) */
+export const pagePt = (px: number, py: number): V3 => [MAP.x + (0.5 - px / 900) * MAP.w, MAP.y + (0.5 - py / 1300) * MAP.h, ROOM.z1 - 0.13];
+/** the court: the dais (from z0 back to the wall, `dais` high), the bench's front face (z) and its top (absolute heights),
+ *  half its length along x; the witness box (screen right) and its floor; the plaque over the bench */
+export const COURT = { dais: 0.4, daisZ: 1.95, benchZ: 2.2, benchTop: 1.25, hx: 1.7, seatZ: 3.1, chair: 0.9, jx: 0.95 };
+export const WITNESS = { x: 2.1, z: 1.3, hw: 0.6, floor: 0.25, rail: 1.25 };
+export const PLAQUE = { x: 0, y: 2.78, w: 2.9, h: 0.5 };
+/** the cell: a solid wall at x = +wallX (screen left), the bars at x = -barsX (screen right), the bunk on the back wall */
+export const CELL = { wallX: 1.9, barsX: 1.9, bunk: { x0: -1.5, x1: 1.4, z0: 3.2, top: 0.52 } };
+/** the classroom blackboard on the back wall (its texture is 1300 x 800) */
+export const BLACK = { x: 0.4, y: 1.85, w: 2.8, h: 1.72 };
+/** the meeting room's table and Fred Gray's desk */
+export const TABLE = { x: 0.3, z: 2.4, hx: 1.7, hz: 0.45, y: 0.76 };
+export const DESK: V3 = [-1.6, 0, 2.7];
