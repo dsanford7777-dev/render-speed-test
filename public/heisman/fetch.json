@@ -1,0 +1,13 @@
+{
+ "files": {
+  "public/heisman/raw/probe-gamelog-mensah.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5121169/gamelog?region=us&lang=en&contentorigin=espn&season=2026",
+  "public/heisman/raw/probe-gamelog-dampier.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5105849/gamelog?region=us&lang=en&contentorigin=espn&season=2026",
+  "public/heisman/raw/probe-gamelog-lopez.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/4920227/gamelog?region=us&lang=en&contentorigin=espn&season=2026",
+  "public/heisman/raw/probe-gamelog-smith.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5079720/gamelog?region=us&lang=en&contentorigin=espn&season=2026",
+  "public/heisman/raw/probe-stats-mensah.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5121169/stats?region=us&lang=en&contentorigin=espn",
+  "public/heisman/raw/probe-splits-mensah.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5121169/splits?region=us&lang=en&contentorigin=espn&season=2026",
+  "public/heisman/raw/probe-overview-mensah.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5121169/overview?region=us&lang=en&contentorigin=espn",
+  "public/heisman/raw/probe-athlete-mensah.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/5121169?region=us&lang=en&contentorigin=espn",
+  "public/heisman/raw/cfbstats-cat12.html": "http://www.cfbstats.com/2026/leader/national/player/split01/category12/sort01.html"
+ }
+}
