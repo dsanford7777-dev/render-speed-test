@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "RrC7yJnhp8k",
+    "release": "CfpUtah-20261208-0425",
+    "asset": "CfpUtah.mp4",
+    "publishAt": "2026-12-10T03:00:00Z",
+    "title": "4 AIs Played a 24-Team Playoff 11 Times. Unbeaten Utah Won Zero. #ai #shorts",
+    "caption": "4 AIs Played a 24-Team Playoff 11 Times. Unbeaten Utah Won Zero. #ai\n\nUtah went 13-0, the only unbeaten team in major college football this season. We gave four AI models next season's 24-team playoff format and the same file: all 901 games of the 2026 season and the committee's final ranking. Each one picked 24 teams and decided all 23 games itself, three times.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
