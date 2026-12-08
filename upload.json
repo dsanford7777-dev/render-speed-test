@@ -1,22 +1,22 @@
 {
-  "release": "HeisSmith-20261208-0906",
+  "release": "HeisStock-20261208-0927",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "The Heisman Favorite Finished Last With 3 of 4 AIs #ai #shorts",
-  "description": "Jeremiah Smith is the betting favorite to win the Heisman on Saturday, December 12. We showed four AI models the four real finalists, every stat and every game, and asked them to rank the four. Three times each.\n\nSmith in the 12 answers:\n- Won 0\n- Ranked last in 11 (Claude, Grok and Gemini's first answers all point to Ohio State's 8-4 record)\n- Ranked third once, by GPT, which pointed to his game against Illinois: 12 catches, 217 yards, 4 touchdowns\n- His season: 94 catches, 1,572 yards, 20 touchdowns\n\nThe AIs' pick: Utah quarterback Devon Dampier, in 10 of the 12 (33 touchdown passes, 12 rushing touchdowns, Utah 13-0). Miami's Darian Mensah won the other 2.\n\nThe full episode, with both questions and every ballot: https://youtu.be/Xx-bwehBu3s\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is announced Saturday night.\n- Three tries per model is a small sample. The boards show each AI's first answer.\n- The AIs got player stats, game logs and team records only. No polls, rankings or betting odds. \"Betting favorite\" is from sportsbook odds published the week of the ceremony.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The stats were collected from ESPN and checked against cfbstats.com.\n\nThe scenes are an animation of the answers.\n\n#ai #heisman #collegefootball #ohiostate #claude #chatgpt #gemini #grok #shorts",
+  "title": "3 AIs Picked the Same Heisman Finalist. He Isn't One. #ai #shorts",
+  "description": "We asked four AI models to pick their own Heisman finalists, blind: the season stats of 262 players and each team's record. No polls, no betting odds, no list of the real finalists. Three times each.\n\nClaude, Gemini and Grok all put Georgia quarterback Gunner Stockton in their top four. He is not one of the four real finalists (Jeremiah Smith, Devon Dampier, Darian Mensah, Gio Lopez).\n\nWhat the AIs saw for Stockton: a 183.3 passer rating, the best of the 46 quarterbacks in the file, 27 touchdown passes, 4 interceptions, and a 12-1 Georgia team.\n\nFirst answers: Claude had him third, Gemini and Grok fourth. GPT left him off.\nOver the 10 answers that counted: Stockton was on 7. Jeremiah Smith, the betting favorite, was on 3, all GPT's.\n\nThe full episode, with both questions and every ballot: https://youtu.be/Xx-bwehBu3s\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is announced Saturday, December 12.\n- Three tries per model is a small sample. Two of Grok's answers were thrown out because they named the same player twice, so 10 were counted.\n- \"Best passer rating\" means best in the file the AIs were given, not an official national ranking.\n- \"Betting favorite\" is from sportsbook odds published the week of the ceremony. The AIs were never shown odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- The stats were collected from ESPN and checked against cfbstats.com.\n\nThe scenes are an animation of the answers.\n\n#ai #heisman #collegefootball #georgia #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
     "heisman",
     "heisman trophy",
     "heisman 2026",
+    "heisman snub",
     "college football",
+    "gunner stockton",
+    "georgia",
+    "georgia football",
+    "go dawgs",
     "jeremiah smith",
-    "ohio state",
-    "ohio state football",
-    "buckeyes",
-    "devon dampier",
-    "utah",
     "claude",
     "chatgpt",
     "gemini",
@@ -24,6 +24,6 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-10T16:00:00-06:00",
-  "comment": "Does an 8-4 record cost a receiver the Heisman?"
+  "publishAt": "2026-12-10T19:00:00-06:00",
+  "comment": "Was Stockton snubbed?"
 }
