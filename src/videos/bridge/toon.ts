@@ -38,6 +38,8 @@ export type Outfit = {
    *  that comes down only at the temples (front) or behind the ear (profile), with no scalloped dips. With the default the
    *  brows land on the hair and the fringe cuts the tops of the eyes, so the hair reads as a cap with brows painted on it
    *  (Sinks review 6). Pair it with `browY`. */ hairTop?: number;
+  /** hat "hair": a curly outline, a row of small curls round the top of the head, so short hair reads as hair and not as a
+   *  smooth shell or helmet (Colvin review 1) */ curls?: boolean;
   /** how far above the eyes the brows sit (face units; default 20, 17 under a brim) */ browY?: number;
   /** brows drawn in this colour, an even width (default: ink, or a mid tone on dark hair). For fair hair, a shade of the hair:
    *  ink brows on a blond head read heavy and cross (Sinks review 7) */ browCol?: string;
@@ -292,8 +294,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   set: { eye: ["dot", "dot"], brow: [5, -3], mouth: "dash" },
   // praying: eyes shut, brows raised a little at the middle, a level mouth (no grin)
   pray: { eye: ["dash", "dash"], brow: [-3, 2], mouth: "dash" },
-  // calm and resolved: eyes wide open, brows level (no V: `set` read cross on calm people), a level mouth (Colvin, Dec 8)
-  resolve: { eye: ["dot", "dot"], brow: [0, 0], mouth: "dash" },
+  // calm and resolved: eyes wide open, brows drawn in a little (level brows read bored, Colvin review 1; `set`'s deeper V read cross), a level mouth
+  resolve: { eye: ["dot", "dot"], brow: [3, -2], mouth: "dash" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -516,6 +518,10 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 4 * u : 0)]);
     }
     const col = o.hat === "cap" ? o.cap! : o.hair!;
+    if (o.hat === "hair" && o.curls) { // curls first: the shell drawn over them leaves only their outer halves, a bumpy outline
+      const up = arc.filter(([, y]) => y < cut - 2 * u);
+      for (let i = 0; i < up.length; i += Math.max(1, Math.floor(up.length / 14))) { const [x, y] = up[i]; p.ell(x, y, 7 * u, 7 * u, col, ow); }
+    }
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(arc, null, ow);
     if (o.hat === "hair" && !o.noParting) {

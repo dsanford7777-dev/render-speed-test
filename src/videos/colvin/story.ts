@@ -5,7 +5,7 @@
 // window side (-z) toward the near one. Inside it, cameras look toward the back (-x) or across the aisle, never from
 // behind the people sitting (they face the nose).
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Rm, LANE, BUS, rowX, HER_ROW, MAP, ROOM, pagePt, COURT, WITNESS, CELL, BLACK, TABLE, DESK } from "./place";
+import { V3, FPS, Rm, LANE, BUS, rowX, HER_ROW, MAP, ROOM, pagePt, COURT, WITNESS, CELL, BLACK, TABLE, DESK, EASEL } from "./place";
 import type { PageKind } from "./dpaint";
 import { CHARGE_Y } from "./dpaint";
 import { DOOR } from "./vehicles";
@@ -16,7 +16,7 @@ export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
 const A = (seg: number) => (seg === 0 ? 0 : Math.round(SEG_TIMES[seg][0] * FPS) - 2);
 const W = (seg: number, w: string) => wordAt(seg, w);
 const CUTS: [string, number][] = [
-  ["hook", 0], ["busx", W(0, "segregation")], ["record", W(0, "stayed") - 2],
+  ["hook", 0], ["busx", W(0, "segregation")], ["record", W(0, "arrest") - 4],
   ["street", A(1)], ["riding", W(1, "claudette") - 2],
   ["front", A(2)], ["giveup", W(2, "when") - 2],
   ["driver", A(3)], ["standoff", W(3, "white") - 2],
@@ -29,7 +29,7 @@ const CUTS: [string, number][] = [
   ["plaintiffs", A(10)], ["testify", W(10, "3") - 4],
   ["judges", A(11) + 3], ["supreme", W(11, "and") - 3],
   ["gone", A(12)], ["record2", W(12, "record") + 2],
-  ["court21", W(13, "82") - 1], ["end", TOTAL - 104],
+  ["court21", W(13, "82") - 1], ["cleared", W(13, "and") - 1], ["end", TOTAL - 104],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -48,10 +48,10 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; stand?: boolean; point?: V3 } };
 export type Book = { p: V3; rot: V3 };
 export type St3 = {
-  light: "street" | "bus" | "class" | "cell" | "court55" | "court56" | "court21" | "meeting" | "office" | "board";
+  light: "street" | "bus" | "class" | "cell" | "court55" | "court56" | "scotus" | "court21" | "meeting" | "office" | "board";
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number;
   people?: Person3[]; subjects?: [string, V3, number][];
-  bus?: { p: V3; yaw: number }; car?: { p: V3; yaw: number }; books?: Book[];
+  bus?: { p: V3; yaw: number }; car?: { p: V3; yaw: number }; books?: Book[]; cuffs?: Book;
   /** the bus lamp's place along the bus (local x) for the shots inside it */
   bulbX?: number;
   page?: PageKind;
@@ -138,199 +138,234 @@ const WIT: V3 = Rm(WITNESS.x, WITNESS.floor, WITNESS.z + 0.1);
 /** the cell's bunk: where she sits */
 const BUNK: V3 = Rm(0.1, CELL.bunk.top + 0.02, CELL.bunk.z0 + 0.32);
 
+/** a sideways camera move (a truck): the camera and its aim both shift d metres to the camera's right */
+const truck = (c: Shot, d: number): Shot => { const dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], n = Math.hypot(dx, dz) || 1, rx = (-dz / n) * d, rz = (dx / n) * d;
+  return { ...c, pos: add(c.pos, rx, 0, rz), look: add(c.look, rx, 0, rz) }; };
+/** a shot that slides sideways across its length (no push-ins): from d/2 left of c to d/2 right of it */
+const slide = (s: ShotDef, f: number, c: Shot, d = 0.3) => mv(s, f, truck(c, -d / 2), truck(c, d / 2));
+/** the handcuffs lying flat toward the camera at p */
+const cuffAt = (p: V3, cam: V3): Book => ({ p, rot: [0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), 0] });
+/** two hands held together in front of a seated or standing person, toward the camera (cuffed), and the cuffs on them */
+const wrists = (p: V3, cam: V3, y: number): { hands: V3[]; cuffs: Book } => { const dx = cam[0] - p[0], dz = cam[2] - p[2], d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d;
+  const c: V3 = [p[0] + ux * 0.2, p[1] + y, p[2] + uz * 0.2];
+  return { hands: [add(c, uz * 0.07, 0, -ux * 0.07), add(c, -uz * 0.07, 0, ux * 0.07)], cuffs: cuffAt(add(c, ux * 0.03, 0.01, uz * 0.03), cam) }; };
+/** a judge seated at the bench (k: the chair, from the middle) */
+const judge = (who: string, k: number, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => P(who, judgeAt(k), expr, look, { mode: "sit", seated: true, noShadow: true, ...extra });
+/** a point on the bench top in front of chair k (a judge's hand) */
+const benchPt = (k: number, dx = 0): V3 => Rm(k * COURT.jx + dx, COURT.benchTop + 0.03, COURT.benchZ + 0.12);
+
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // This 15-year-old...: Claudette by the bus window, books in her lap, riders behind her (the bus rolling)
+  // This 15-year-old...: from the street, Claudette at her bus window, high in the frame so the captions fall on the bus's
+  // side below her (the bus rolling, the camera sliding along with it, never pushing in)
   hook: (s, f) => { const bx = -6 + 2.5 * t(f), b = inB(bx), hp = HER(bx);
-    const cam = move({ pos: b(1.55, 2.3, 0.06), look: b(-0.82, 2.06, -0.8), fov: 46, roll: 0.03 }, { pos: b(1.45, 2.3, 0.04), look: b(-0.82, 2.06, -0.8), fov: 46, roll: 0.0 }, f, 0, 50, smooth, 0), lb = lapAt(hp, cam.pos);
-    return { light: "bus", dof: 0.5, focus: sHead(hp, CVS), closeup: true, bus: BUS_AT(bx), bulbX: -0.8, books: lb.books,
-      people: [rider("cv", hp, "resolve", 0, { s: CVS, hw: lb.hands, heading: NOSE })], cam,
+    const c0: Shot = { pos: b(-0.65, 2.1, -5.4), look: b(-0.8, 1.78, -0.82), fov: 40, roll: 0.02 };
+    const cam = move(truck(c0, -0.15), truck(c0, 0.15), f, 0, 50, smooth, 0);
+    return { light: "street", dof: 0.3, focus: sHead(hp, CVS), shadowR: 30, bus: BUS_AT(bx), bulbX: -0.8,
+      people: [rider("cv", hp, "resolve", 0, { s: CVS, heading: NOSE })], cam,
       subjects: [["Claudette", sHead(hp, CVS), 0.2]] }; },
-  // ...helped end bus segregation...: outside, the bus rolling down the street, her at her window
+  // ...helped end bus segregation...: the whole bus from the front: white riders up front, empty rows, Black riders and her
+  // behind (the street going by)
   busx: (s, f) => { const bx = -2 + 3 * t(f - s.a), b = inB(bx);
-    return { light: "street", dof: 0, focus: b(0, 1.8, -1.27), shadowR: 40, bus: BUS_AT(bx), bulbX: -0.8,
-      people: [rider("cv", HER(bx), "resolve", 0, { s: CVS, heading: NOSE }), ...[...FRONT(bx).filter((q) => q.who !== "wr3"), ...BACK(bx)].map((q) => ({ ...q, extra: true }))],
-      cam: kick(mv(s, f, { pos: [bx + 7.5, 1.15, -0.9], look: b(-0.2, 1.95, -1.27), fov: 44, roll: -0.04 }, { pos: [bx + 6.6, 1.2, -0.5], look: b(-0.4, 1.95, -1.27), fov: 44, roll: 0.03 }), f, W(0, "segregation"), 0.7),
-      subjects: [["the bus", b(-0.4, 2.0, -1.27), 0.3]] }; },
+    return { light: "bus", dof: 0.2, focus: sHead(HER(bx), CVS), bus: BUS_AT(bx), bulbX: 0.5,
+      people: [rider("wr1", seat(bx, 2, 1, 1), "set"), rider("wr4", seat(bx, 2, -1, 1), "set"),
+        rider("cv", HER(bx), "resolve", 0, { s: CVS, heading: NOSE }), rider("br2", seat(bx, 6, 1, 1), "set")].map((q) => ({ ...q, extra: true })),
+      cam: slide(s, f, { pos: b(3.7, 2.4, 0.25), look: b(-2.2, 1.75, -0.3), fov: 60, roll: -0.02 }, 0.25),
+      subjects: [["the white riders", sHead(seat(bx, 2, -1, 1)), 0.2], ["Claudette", sHead(HER(bx), CVS), 0.2]] }; },
   // ...and her arrest stayed on her record for 66 years.: the board: her juvenile court card, DELINQUENT; she stands by it
   record: (s, f) => { const c = Rm(1.0, 0, 3.45);
-    return { light: "board", dof: 0, focus: BOARD, page: "record", key: KEYL, people: [P("cv", c, "resolve", -1, { s: CVS, hw: [PG(110, 960)] })],
-      cam: kick(mv(s, f, { pos: Rm(0.12, 1.1, -1.95), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: 0.03 }, { pos: Rm(0.24, 1.1, -1.95), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: -0.02 }), f, W(0, "66"), 0.8),
-      subjects: [["the record", PG(450, 960), 0.2], ["Claudette", head(c, 1.5 * CVS), 0.25]] }; },
-  // March 2, 1955. Montgomery, Alabama.: the city bus coming down the street between the shopfronts
+    return { light: "board", dof: 0, focus: BOARD, page: "record", key: KEYL, people: [P("cv", c, "resolve", -1, { s: CVS, hw: [PG(110, 690)] })],
+      cam: kick(slide(s, f, { pos: Rm(0.18, 1.15, -1.95), look: Rm(0.3, 1.52, 3.87), fov: 50, roll: 0.02 }, 0.16), f, W(0, "66"), 0.8),
+      subjects: [["the record", PG(450, 690), 0.2], ["Claudette", head(c, 1.5 * CVS), 0.25]] }; },
+  // March 2, 1955. Montgomery, Alabama.: the city bus coming down the street between the shopfronts, its driver at the wheel
   street: (s, f) => { const tt = t(f - s.a), bx = -18 + 3.2 * tt;
     return { light: "street", dof: 0, focus: [bx + 5, 2.0, LANE], shadowR: 50, bus: BUS_AT(bx),
-      people: [rider("cv", HER(bx), "resolve", 0, { s: CVS }), ...FRONT(bx), ...BACK(bx)].map((q) => ({ ...q, extra: true })),
+      people: [rider("driver", inB(bx)(4.3, BUS.seat + 0.02, -0.72), "set", 0, { heading: NOSE }), rider("cv", HER(bx), "resolve", 0, { s: CVS }), ...FRONT(bx, "set"), ...BACK(bx)].map((q) => ({ ...q, extra: true })),
       cam: { pos: [bx + 13, 1.9 - 0.3 * smooth(tt / 2.8), 2.6], look: [bx + 2.5, 2.3, LANE + 0.4], fov: 50, roll: 0.03 - 0.05 * smooth(tt / 2.8) },
       subjects: [["the bus's sign", [bx + BUS.xf + 0.04, 2.45, LANE], 0.2]] }; },
-  // Claudette Colvin is riding the city bus home from school.: inside, her and the riders behind her, the street going by
+  // Claudette Colvin is riding the city bus home from school.: inside, her by the window, the street going by
   riding: (s, f) => { const bx = 4 + 3 * t(f - s.a), b = inB(bx), hp = HER(bx);
-    const cam = kick(mv(s, f, { pos: b(1.75, 2.25, 0.18), look: b(-1.2, 1.78, -0.8), fov: 52, roll: -0.03 }, { pos: b(1.55, 2.24, 0.14), look: b(-1.2, 1.78, -0.8), fov: 52, roll: 0.03 }), f, W(1, "claudette"), 0.6), lb = lapAt(hp, cam.pos);
+    const cam = kick(slide(s, f, { pos: b(1.65, 2.35, 0.16), look: b(-1.2, 2.08, -0.8), fov: 52, roll: 0 }, 0.3), f, W(1, "claudette"), 0.6), lb = lapAt(hp, cam.pos);
     return { light: "bus", dof: 0.3, focus: sHead(hp, CVS), bus: BUS_AT(bx), bulbX: -1.2, books: lb.books, cam,
       people: [rider("cv", hp, "smile", 0, { s: CVS, hw: lb.hands, heading: NOSE })],
       subjects: [["Claudette", sHead(hp, CVS), 0.2]] }; },
-  // The front seats were for white riders.: from the front of the bus: the white riders big, the Black riders behind
+  // The front seats were for white riders.: from the front of the bus: the white riders in the front rows
   front: (s, f) => { const b = inB(BX);
     return { light: "bus", dof: 0.3, focus: b(2.4, 1.9, 0), bus: BUS_AT(BX), bulbX: 2.0,
-      people: [...FRONT(BX).filter((q) => q.who !== "wr2"), rider("cv", HER(BX), "resolve", 0, { s: CVS }), rider("br1", seat(BX, 5, 1, 1)), ...BACK(BX)],
-      cam: kick(mv(s, f, { pos: b(5.1, 2.42, -0.4), look: b(1.5, 1.9, -0.3), fov: 64, roll: 0.03 }, { pos: b(5.0, 2.4, -0.4), look: b(1.5, 1.9, -0.3), fov: 64, roll: -0.03 }), f, W(2, "white"), 0.6),
+      people: FRONT(BX, "set"),
+      cam: kick(slide(s, f, { pos: b(5.05, 2.42, -0.4), look: b(1.5, 1.9, -0.3), fov: 64, roll: 0 }, 0.3), f, W(2, "white"), 0.6),
       subjects: [["the white riders", sHead(seat(BX, 1, -1, 0)), 0.2]] }; },
-  // When they filled, Black riders had to give theirs up.: a white man has taken the seat; the Black rider stands in the aisle
-  giveup: (s, f) => { const b = inB(BX), br = aisle(BX, -0.15, 0.08);
+  // When they filled, Black riders had to give theirs up.: the Black rider on his feet beside the seat he gave up, his hand
+  // on its back; the white man sitting in it
+  giveup: (s, f) => { const b = inB(BX), br = aisle(BX, -0.45, 0.12);
     return { light: "bus", dof: 0.3, focus: head(br), bus: BUS_AT(BX), bulbX: 0.5,
-      people: [rider("wr5", seat(BX, 4, -1, 0), "smile"), stander("br1", br, "nervous", 0, { hw: [b(-0.15, 2.2, -0.42)] }), rider("cv", HER(BX), "resolve", 0, { s: CVS })],
-      cam: kick(mv(s, f, { pos: b(2.9, 2.38, 0.05), look: b(-0.3, 1.75, -0.35), fov: 50, roll: -0.04 }, { pos: b(2.6, 2.35, 0.05), look: b(-0.25, 1.75, -0.35), fov: 52, roll: 0.03 }), f, W(2, "black"), 0.6),
+      people: [rider("wr5", seat(BX, 4, -1, 0), "set", -1, { heading: NOSE }), stander("br1", br, "nervous", -1, { hw: [b(-0.23, 1.66, -0.36)] })],
+      cam: kick(slide(s, f, { pos: b(2.6, 2.35, 0.15), look: b(-0.3, 1.75, -0.3), fov: 50, roll: 0 }, 0.3), f, W(2, "black"), 0.6),
       subjects: [["the rider standing", head(br), 0.2], ["the white rider", sHead(seat(BX, 4, -1, 0)), 0.2]] }; },
-  // That afternoon, the driver told her to get up for a white passenger.: the driver in the aisle, pointing at her seat
-  driver: (s, f) => { const b = inB(BX), d = aisle(BX, 0.6, 0.05), u = smooth((f - W(3, "told")) / 8);
-    return { light: "bus", dof: 0.3, focus: head(d), bus: BUS_AT(BX), bulbX: 0.8,
-      people: [stander("driver", d, "set", 1, { hw: [b(0.6 - 0.25 - 0.2 * u, 1.85 + 0.08 * u, -0.25 - 0.15 * u)] }), ...FRONT(BX, "nervous").filter((p) => p.who !== "wr3")],
-      cam: kick(mv(s, f, { pos: b(-2.6, 2.3, 0.1), look: b(0.6, 1.85, -0.1), fov: 54, roll: 0.03 }, { pos: b(-2.4, 2.3, 0.1), look: b(0.6, 1.85, -0.1), fov: 54, roll: -0.03 }), f, W(3, "driver"), 0.7),
-      subjects: [["the driver", head(d), 0.25]] }; },
-  // ...a white passenger. She stayed put.: the white woman standing over her in the aisle; Claudette stays in her seat
+  // That afternoon, the driver told her to get up for a white passenger.: the driver in the aisle, pointing at her in her seat
+  driver: (s, f) => { const b = inB(BX), d = aisle(BX, -0.1, 0.1), hp = HER(BX), u = smooth((f - W(3, "told")) / 8);
+    return { light: "bus", dof: 0.3, focus: head(d), bus: BUS_AT(BX), bulbX: 0.0,
+      people: [stander("driver", d, "set", -1, { hw: [L3(b(-0.3, 1.75, -0.2), b(-0.5, 2.0, -0.5), u)] }), rider("cv", hp, "resolve", 1, { s: CVS, heading: NOSE })],
+      cam: kick(slide(s, f, { pos: b(1.6, 2.3, 0.85), look: b(-0.6, 1.85, -0.5), fov: 54, roll: 0 }, 0.3), f, W(3, "driver"), 0.7),
+      subjects: [["the driver", head(d), 0.25], ["Claudette", sHead(hp, CVS), 0.2]] }; },
+  // ...a white passenger. She stayed put.: the white woman standing in the aisle; Claudette stays in her seat
   standoff: (s, f) => { const b = inB(BX), wp = aisle(BX, -0.55, 0.02);
     return { light: "bus", dof: 0.3, focus: sHead(HER(BX), CVS), bus: BUS_AT(BX), bulbX: -0.6,
-      people: [stander("wpass", wp, "nervous", -1), rider("cv", HER(BX), "resolve", 0, { s: CVS, heading: NOSE }), ...BACK(BX).filter((q) => q.who === "br2")],
-      cam: kick(mv(s, f, { pos: b(3.55, 2.4, 0.0), look: b(-0.72, 2.02, -0.45), fov: 42, roll: -0.03 }, { pos: b(3.35, 2.38, 0.0), look: b(-0.72, 2.02, -0.45), fov: 42, roll: 0.03 }), f, W(3, "stayed"), 0.9),
+      people: [stander("wpass", wp, "set", -1), rider("cv", HER(BX), "resolve", 0, { s: CVS, heading: NOSE })],
+      cam: kick(slide(s, f, { pos: b(2.3, 2.3, 0.4), look: b(-0.75, 1.95, -0.4), fov: 46, roll: 0 }, 0.3), f, W(3, "stayed"), 0.9),
       subjects: [["Claudette", sHead(HER(BX), CVS), 0.2], ["the white passenger", head(wp), 0.25]] }; },
   // She said she'd paid her fare...: close on her, speaking up
   fare: (s, f) => { const b = inB(BX);
     return { light: "bus", dof: 0.6, focus: sHead(HER(BX), CVS), closeup: true, bus: BUS_AT(BX), bulbX: -0.6,
       people: [rider("cv", HER(BX), "resolve", -1, { s: CVS, heading: NOSE })],
-      cam: kick(mv(s, f, { pos: b(1.1, 2.1, 0.0), look: b(-0.82, 1.85, -0.8), fov: 48, roll: -0.03 }, { pos: b(0.95, 2.08, -0.03), look: b(-0.82, 1.85, -0.8), fov: 48, roll: 0.02 }), f, W(4, "paid"), 0.6),
+      cam: kick(slide(s, f, { pos: b(1.05, 2.1, 0.0), look: b(-0.82, 1.85, -0.8), fov: 48, roll: 0 }, 0.25), f, W(4, "paid"), 0.6),
       subjects: [["Claudette", sHead(HER(BX), CVS), 0.2]] }; },
-  // ...and sitting there was her constitutional right.: from the street, close on her window: Claudette calm in her seat
+  // ...and sitting there was her constitutional right.: from the street, at her window: Claudette calm in her seat
   right: (s, f) => { const b = inB(BX);
     return { light: "street", dof: 0.3, focus: sHead(HER(BX), CVS), shadowR: 30, bus: BUS_AT(BX), bulbX: -0.6,
       people: [rider("cv", HER(BX), "resolve", 0, { s: CVS, heading: NOSE })],
-      cam: kick(mv(s, f, { pos: b(-0.2, 2.05, -3.0), look: b(-0.8, 1.85, -0.82), fov: 40, roll: 0.03 }, { pos: b(-0.35, 2.05, -2.7), look: b(-0.8, 1.85, -0.82), fov: 40, roll: -0.02 }), f, W(4, "constitutional"), 0.8),
+      cam: kick(slide(s, f, { pos: b(-0.3, 2.05, -2.9), look: b(-0.8, 1.85, -0.82), fov: 40, roll: 0 }, 0.4), f, W(4, "constitutional"), 0.8),
       subjects: [["Claudette", sHead(HER(BX), CVS), 0.25]] }; },
-  // She'd been studying Black history.: the classroom: the teacher at the board, Claudette with her books
-  class: (s, f) => { const tc = Rm(-0.9, 0, 3.35), cv = Rm(0.8, 0, 1.9), bk: V3 = add(cv, -0.02, 0.98 * CVS, -0.08);
+  // She'd been studying Black history.: the classroom: the teacher's hand on the board, Claudette with her book
+  class: (s, f) => { const tc = Rm(-1.05, 0, 3.35), cv = Rm(0.95, 0, 1.9), bk: V3 = add(cv, -0.02, 0.98 * CVS, -0.08);
     return { light: "class", dof: 0.2, focus: head(cv, 1.5 * CVS), key: KEYL, books: [{ p: bk, rot: [0, 0, 0.0] }],
-      people: [P("teacher", tc, "smile", 1, { hw: [Rm(-0.55, 1.6, 3.85)] }), P("cv", cv, "smile", -1, { s: CVS, hw: [add(bk, 0.1, -0.05, 0), add(bk, -0.1, -0.05, 0)] })],
-      cam: kick(mv(s, f, { pos: Rm(-0.2, 1.6, -2.6), look: Rm(0, 1.3, 3.9), fov: 56, roll: -0.03 }, { pos: Rm(-0.15, 1.6, -2.35), look: Rm(0, 1.3, 3.9), fov: 56, roll: 0.03 }), f, W(5, "studying"), 0.6),
+      people: [P("teacher", tc, "smile", 1, { hw: [Rm(-0.55, 2.0, 3.85)] }), P("cv", cv, "smile", -1, { s: CVS, hw: [add(bk, 0.1, -0.05, 0), add(bk, -0.1, -0.05, 0)] })],
+      cam: kick(slide(s, f, { pos: Rm(-0.1, 1.45, -2.5), look: Rm(0, 1.55, 3.9), fov: 56, roll: 0 }, 0.3), f, W(5, "studying"), 0.6),
       subjects: [["the blackboard", Rm(BLACK.x, BLACK.y + 0.5, ROOM.z1 - 0.09), 0.1], ["Claudette", head(cv, 1.5 * CVS), 0.25], ["the teacher", head(tc), 0.25]] }; },
-  // ...Harriet Tubman and Sojourner Truth...: the two names on the blackboard, the teacher's hand under each in turn
-  names: (s, f) => ({ light: "class", dof: 0, focus: Rm(BLACK.x, BLACK.y, ROOM.z1 - 0.09), key: KEYL,
-    cam: kick(kick(mv(s, f, { pos: Rm(0.4, 1.85, -2.0), look: Rm(0.4, 0.95, 3.9), fov: 50, roll: 0.02 }, { pos: Rm(0.4, 1.85, -2.25), look: Rm(0.4, 0.95, 3.9), fov: 50, roll: -0.02 }), f, W(5, "harriet"), 0.6), f, W(5, "sojourner"), 0.6),
-    subjects: [["HARRIET TUBMAN", Rm(BLACK.x, BLACK.y + (0.5 - 390 / 800) * BLACK.h, ROOM.z1 - 0.09), 0.1], ["SOJOURNER TRUTH", Rm(BLACK.x, BLACK.y + (0.5 - 600 / 800) * BLACK.h, ROOM.z1 - 0.09), 0.1]] }),
-  // ...were holding her down in that seat.: back on the bus, low and close: her hands flat on the seat, staying
+  // ...Harriet Tubman and Sojourner Truth...: the teacher's hand under each name in turn (the captions keep quiet here)
+  names: (s, f) => { const tc = Rm(-1.15, 0, 3.4), soj = f >= W(5, "sojourner") - 2, nameY = (py: number) => BLACK.y + (0.5 - py / 800) * BLACK.h;
+    const hand = Rm(-0.45, nameY(soj ? 600 : 390) - 0.14, ROOM.z1 - 0.12);
+    return { light: "class", dof: 0, focus: Rm(BLACK.x, BLACK.y, ROOM.z1 - 0.09), key: KEYL,
+      people: [P("teacher", tc, "smile", 1, { hw: [hand] })],
+      cam: kick(kick(slide(s, f, { pos: Rm(0.1, 1.75, -2.2), look: Rm(0.05, 1.75, 3.9), fov: 50, roll: 0 }, 0.3), f, W(5, "harriet"), 0.6), f, W(5, "sojourner"), 0.6),
+      subjects: [["HARRIET TUBMAN", Rm(BLACK.x, nameY(390), ROOM.z1 - 0.09), 0.1], ["SOJOURNER TRUTH", Rm(BLACK.x, nameY(600), ROOM.z1 - 0.09), 0.1], ["the teacher", head(tc), 0.25]] }; },
+  // ...were holding her down in that seat.: back on the bus, close: her hands on the seat, staying
   seat: (s, f) => { const b = inB(BX), hp = HER(BX);
     return { light: "bus", dof: 0.6, focus: sHead(hp, CVS), closeup: true, bus: BUS_AT(BX), bulbX: -0.8,
       people: [rider("cv", hp, "resolve", 0, { s: CVS, heading: NOSE })],
-      cam: kick(mv(s, f, { pos: b(0.45, 1.78, 0.32), look: b(-0.82, 1.9, -0.8), fov: 50, roll: 0.06 }, { pos: b(0.4, 1.76, 0.28), look: b(-0.82, 1.9, -0.8), fov: 50, roll: 0.02 }), f, W(5, "holding"), 0.7),
+      cam: kick(slide(s, f, { pos: b(0.5, 2.0, 0.3), look: b(-0.82, 1.95, -0.8), fov: 44, roll: 0 }, 0.25), f, W(5, "holding"), 0.7),
       subjects: [["Claudette", sHead(hp, CVS), 0.2]] }; },
-  // Two officers came aboard.: outside, at the bus door: two policemen climbing in, the patrol car behind them
-  officers: (s, f) => { const b = inB(BX), o1: V3 = [BX + 4.15, WALK_Y * 0, LANE + BUS.hw + 0.5], o2: V3 = [BX + 5.4, 0, LANE + BUS.hw + 0.95];
-    return { light: "street", dof: 0.2, focus: head(o1), shadowR: 30, bus: BUS_AT(BX), car: { p: [BX + 10.2, 0, LANE + 0.9], yaw: 0 },
-      people: [P("off1", o1, "set", 1, { hw: [b(DOOR.x0 + 0.04, 1.3, BUS.hw - 0.22)] }), P("off2", o2, "set", 1)],
-      cam: kick(mv(s, f, { pos: [BX + 7.2, 1.6, FARW + 1.2], look: [BX + 4.6, 1.35, LANE + 1.2], fov: 46, roll: -0.03 }, { pos: [BX + 6.8, 1.6, FARW + 0.9], look: [BX + 4.6, 1.35, LANE + 1.2], fov: 46, roll: 0.03 }), f, W(6, "officers"), 0.7),
-      subjects: [["the officer", head(o1), 0.25], ["the other officer", head(o2), 0.25], ["the door", b(DOOR.x0 + 0.5, 1.5, BUS.hw), 0.3]] }; },
-  // Her books went flying. They handcuffed her...: inside: her books in the air, an officer's hands on her wrists
-  books: (s, f) => { const b = inB(BX), hp = HER(BX), u = clamp01((f - s.a) / 22), cuff = f >= W(6, "handcuffed") - 2;
-    const fly = (k: number): Book => { const p0 = b(rowX(HER_ROW) + 0.16, BUS.seat + 0.3, -0.82), dz = 0.35 + 0.25 * k, dx = 0.15 - 0.2 * k, up = 0.35 + 0.1 * k, uu = clamp01((f - s.a - 2 * k) / 20);
-      const y = Math.max(FLOOR + 0.02, p0[1] + up * 4 * uu * (1 - uu) * 1.2 - 0.9 * uu * uu);
+  // Two officers came aboard.: inside, from her row: two policemen coming up the steps at the front door
+  officers: (s, f) => { const b = inB(BX), u = smooth((f - s.a) / 30), o1 = aisle(BX, 3.4 - 0.3 * u, 0.1), o2 = b(4.2, BUS.floor, 0.6);
+    return { light: "bus", dof: 0.2, focus: head(o1), bus: BUS_AT(BX), bulbX: 2.5,
+      people: [stander("off1", o1, "set", 0, { heading: -NOSE }), stander("off2", o2, "set", 1, { heading: -NOSE })],
+      cam: kick(slide(s, f, { pos: b(-0.5, 2.3, -0.1), look: b(3.8, 1.8, 0.2), fov: 50, roll: 0 }, 0.3), f, W(6, "officers"), 0.7),
+      subjects: [["the officer", head(o1), 0.25], ["the other officer", head(o2), 0.25]] }; },
+  // Her books went flying. They handcuffed her...: inside: her books thrown up out of her lap, an officer's hand on her
+  // shoulder, then the cuffs on her wrists
+  books: (s, f) => { const b = inB(BX), hp = HER(BX), cuff = f >= W(6, "handcuffed") - 2;
+    const cam = kick(slide(s, f, { pos: b(2.3, 2.4, -0.12), look: b(-1.2, 1.75, -0.6), fov: 58, roll: 0 }, 0.3), f, W(6, "handcuffed"), 0.8);
+    const fly = (k: number): Book => { const p0 = b(rowX(HER_ROW) + 0.16, BUS.seat + 0.3, -0.82), dz = 0.3 + 0.2 * k, dx = 0.35 - 0.25 * k, uu = clamp01((f - s.a - 3 * k) / 40);
+      const y = Math.max(FLOOR + 0.02, p0[1] + 0.7 * 4 * uu * (1 - uu) - 0.5 * uu * uu);
       return { p: [p0[0] + dx * uu, y, p0[2] + dz * uu], rot: [-PI / 2 + 2.4 * uu * (k % 2 ? 1 : -1), 0, 0.3 + 3 * uu * (k - 1)] }; };
-    const o1 = aisle(BX, -1.35, 0.1), o2 = aisle(BX, -2.3, 0.3);
-    return { light: "bus", dof: 0.3, focus: sHead(hp, CVS), bus: BUS_AT(BX), bulbX: -0.6, books: [fly(0), fly(1), fly(2)],
-      people: [rider("cv", hp, "nervous", 0, { s: CVS, heading: NOSE, hw: cuff ? [add(hp, 0.18, 0.36, 0.1), add(hp, 0.18, 0.36, -0.08)] : undefined }),
-        stander("off1", o1, "set", 1, { hw: [cuff ? add(hp, 0.2, 0.38, 0.06) : b(-0.95, 1.55, -0.45)] }), stander("off2", o2, "set", -1)],
-      cam: kick(mv(s, f, { pos: b(2.5, 2.4, -0.12), look: b(-1.5, 1.6, -0.6), fov: 60, roll: 0.03 }, { pos: b(2.3, 2.38, -0.12), look: b(-1.5, 1.6, -0.6), fov: 60, roll: -0.03 }), f, W(6, "handcuffed"), 0.8),
-      subjects: [["Claudette", sHead(hp, CVS), 0.2]] }; void u; },
-  // ...dragged her off...: outside: the two officers walking her from the bus to the patrol car
+    const w = wrists(hp, cam.pos, 0.42 * CVS), o1 = aisle(BX, -0.95, 0.12), o2 = aisle(BX, -1.6, 0.3);
+    return { light: "bus", dof: 0.3, focus: sHead(hp, CVS), bus: BUS_AT(BX), bulbX: -0.6, books: [fly(0), fly(1)], cuffs: cuff ? w.cuffs : undefined,
+      people: [rider("cv", hp, "nervous", 1, { s: CVS, heading: NOSE, hw: cuff ? w.hands : undefined }),
+        stander("off1", o1, "set", -1, { hw: [cuff ? add(w.hands[0], 0.02, 0.04, 0.02) : add(sHead(hp, CVS), 0.05, -0.3, 0.2)] }), stander("off2", o2, "set", -1)],
+      cam, subjects: [["Claudette", sHead(hp, CVS), 0.2], ["the other officer", head(o2), 0.25]] }; },
+  // ...dragged her off...: outside: the two officers walking her from the bus to the patrol car, a hand at each elbow, her
+  // wrists cuffed in front of her
   off: (s, f) => { const tt = t(f - s.a), v = 1.15, x0 = BX + 4.9, z = LANE + BUS.hw + 0.55, cx = x0 + v * tt;
-    return { light: "street", dof: 0.2, focus: [cx, 1.4, z], shadowR: 30, bus: BUS_AT(BX), car: { p: [BX + 10.2, 0, LANE + 0.9], yaw: 0 },
-      people: [walker("off2", x0 + 0.85, 0, z + 0.15, v, tt, "set", { side: { phase: 0, mirror: false, carry: [cx + 0.45, 1.2, z] } }),
-        walker("cv", x0, 0, z, v, tt, "nervous", { s: CVS }), walker("off1", x0 - 0.85, 0, z - 0.15, v, tt, "set", { side: { phase: 0, mirror: false, carry: [cx - 0.42, 1.2, z] } })].map((q, i) => ({ ...q, side: { ...q.side!, phase: (((v * tt) / 1.6) + i * 0.33) % 1, mirror: false, stride: v / 1.6 } })),
-      cam: { pos: [cx + 0.6, 1.55, FARW + 1.7], look: [cx + 0.05, 1.25, z], fov: 60, roll: 0.03 - 0.05 * smooth(tt / 1.6) },
+    const cuffP: V3 = [cx + 0.26, 0.82, z + 0.06], camP: V3 = [cx + 0.6, 1.45, FARW + 1.4];
+    return { light: "street", dof: 0.2, focus: [cx, 1.4, z], shadowR: 30, bus: BUS_AT(BX), car: { p: [BX + 10.2, 0, LANE + 0.9], yaw: 0 }, cuffs: cuffAt(cuffP, camP),
+      people: [walker("off2", x0 + 0.7, 0, z + 0.15, v, tt, "set", { side: { phase: 0, mirror: false, carry: [cx + 0.24, 1.0, z] } }),
+        walker("cv", x0, 0, z, v, tt, "nervous", { s: CVS, side: { phase: 0, mirror: false, carry: cuffP } }), walker("off1", x0 - 0.7, 0, z - 0.15, v, tt, "set", { side: { phase: 0, mirror: false, carry: [cx - 0.24, 1.0, z] } })].map((q, i) => ({ ...q, side: { ...q.side!, phase: (((v * tt) / 1.6) + i * 0.33) % 1, mirror: false, stride: v / 1.6 } })),
+      cam: { pos: camP, look: [cx + 0.05, 1.15, z], fov: 70, roll: 0.03 - 0.05 * smooth(tt / 1.6) },
       subjects: [["Claudette", [cx, 1.5 * CVS, z], 0.25]] }; },
-  // ...and locked her in a cell.: the jail cell: she sits on the bunk, alone
-  cell: (s, f) => ({ light: "cell", dof: 0.4, focus: sHead(BUNK, CVS), key: Rm(0.3, 2.7, 3.6),
-    people: [P("cv", BUNK, "nervous", 0, { s: CVS, mode: "sit", seated: true, noShadow: true, heading: PI })],
-    cam: kick(mv(s, f, { pos: Rm(-0.75, 1.55, 0.2), look: Rm(0.05, 1.05, 3.55), fov: 46, roll: -0.03 }, { pos: Rm(-0.65, 1.5, 0.55), look: Rm(0.05, 1.05, 3.55), fov: 46, roll: 0.03 }), f, W(6, "cell"), 0.6),
-    subjects: [["Claudette", sHead(BUNK, CVS), 0.2]] }),
-  // ...disturbing the peace, and assaulting an officer.: the charge sheet on the board; the clerk's hand on each charge
-  charges: (s, f) => { const c = Rm(1.0, 0, 3.45), k = f < W(7, "assaulting") - 3 ? 1 : 2, hand = PG(50, CHARGE_Y[k]);
-    return { light: "board", dof: 0, focus: BOARD, page: "charges", key: KEYL, people: [P("clerk", c, "set", -1, { hw: [hand] })],
-      cam: kick(mv(s, f, { pos: Rm(0.26, 1.15, -1.8), look: Rm(0.32, 1.4, 3.87), fov: 50, roll: 0.03 }, { pos: Rm(0.14, 1.15, -1.75), look: Rm(0.32, 1.4, 3.87), fov: 50, roll: -0.02 }), f, W(7, "assaulting"), 0.7),
-      subjects: [["the charges", PG(450, CHARGE_Y[k]), 0.2], ["the clerk", head(c), 0.25]] }; },
-  // A court dropped the first two, kept the third...: the same sheet straight on: two struck out, the third ringed
-  verdict: (s, f) => ({ light: "board", dof: 0, focus: BOARD, page: f >= W(8, "kept") + 2 ? "kept" : f >= W(8, "dropped") + 2 ? "dropped" : "charges", key: KEYL,
-    cam: kick(kick(mv(s, f, { pos: Rm(0.1, 1.3, 3.87 - 4.3), look: Rm(0, 0.95, 3.87), fov: 46, roll: -0.03 }, { pos: Rm(0.03, 1.3, 3.87 - 4.05), look: Rm(0, 0.95, 3.87), fov: 46, roll: 0.02 }), f, W(8, "dropped") + 2, 0.7), f, W(8, "kept") + 2, 0.7),
-    subjects: [["the charges", PG(450, CHARGE_Y[2]), 0.2]] }),
-  // ...and put her on probation as a ward of the state.: the courtroom: the judge at the bench, Claudette before it
-  court: (s, f) => { const j = judgeAt(0), c = Rm(0.85, 0, 1.3);
+  // ...and locked her in a cell.: the jail cell: she sits on the bunk, alone, the bars beside her
+  cell: (s, f) => { const bk = Rm(-0.95, CELL.bunk.top + 0.02, CELL.bunk.z0 + 0.32);
+    return { light: "cell", dof: 0.4, focus: sHead(bk, CVS), key: Rm(0.3, 2.7, 3.6),
+      people: [P("cv", bk, "nervous", -1, { s: CVS, mode: "sit", seated: true, noShadow: true, heading: PI })],
+      cam: kick(slide(s, f, { pos: Rm(0.5, 1.55, 0.3), look: Rm(-0.75, 1.05, 3.3), fov: 50, roll: 0 }, 0.3), f, W(6, "cell"), 0.6),
+      subjects: [["Claudette", sHead(bk, CVS), 0.2], ["the bars", Rm(-CELL.barsX, 1.6, 2.4), 0.2]] }; },
+  // She was charged with...: the charge sheet on the board; Claudette's hand on each charge as it is read
+  charges: (s, f) => { const c = Rm(1.0, 0, 3.45), k = f < W(7, "disturbing") - 3 ? 0 : f < W(7, "assaulting") - 3 ? 1 : 2, hand = PG(50, CHARGE_Y[k]);
+    return { light: "board", dof: 0, focus: BOARD, page: "charges", key: KEYL, people: [P("cv", c, "nervous", -1, { s: CVS, hw: [hand] })],
+      cam: kick(slide(s, f, { pos: Rm(0.2, 1.15, -1.8), look: Rm(0.32, 1.4, 3.87), fov: 50, roll: 0 }, 0.16), f, W(7, "assaulting"), 0.7),
+      subjects: [["the charges", PG(450, CHARGE_Y[k]), 0.2], ["Claudette", head(c, 1.5 * CVS), 0.25]] }; },
+  // A court dropped the first two, kept the third...: the juvenile court: the judge at the bench, the charge sheet on an easel
+  // beside him: two struck out, the third ringed
+  verdict: (s, f) => ({ light: "court55", dof: 0.1, focus: head(judgeAt(0)), key: KEYL, page: f >= W(8, "kept") + 2 ? "kept" : f >= W(8, "dropped") + 2 ? "dropped" : "charges",
+    people: [judge("j55", 0, "set", -1, { hw: [benchPt(0, -0.35)] })],
+    cam: kick(kick(slide(s, f, { pos: Rm(-1.2, 1.95, -3.2), look: Rm(-0.6, 1.65, 2.4), fov: 50, roll: 0 }, 0.25), f, W(8, "dropped") + 2, 0.7), f, W(8, "kept") + 2, 0.7),
+    subjects: [["the judge", sHead(judgeAt(0)), 0.25], ["the charges", Rm(EASEL.x, EASEL.y, EASEL.z), 0.2]] }),
+  // ...and put her on probation as a ward of the state.: Claudette before the bench, the judge looking down at her
+  court: (s, f) => { const c = Rm(0.95, 0, 1.0);
     return { light: "court55", dof: 0.2, focus: head(c, 1.5 * CVS), key: KEYL,
-      people: [P("j55", j, "set", 1, { mode: "sit", seated: true, noShadow: true }), P("cv", c, "nervous", -1, { s: CVS })],
-      cam: kick(mv(s, f, { pos: Rm(-0.8, 1.6, -3.6), look: Rm(0.3, 1.4, 2.6), fov: 50, roll: 0.03 }, { pos: Rm(-0.7, 1.6, -3.3), look: Rm(0.3, 1.4, 2.6), fov: 50, roll: -0.03 }), f, W(8, "probation"), 0.7),
-      subjects: [["the judge", sHead(j), 0.25], ["Claudette", head(c, 1.5 * CVS), 0.25], ["the court's sign", Rm(0, 2.78, ROOM.z1 - 0.04), 0.1]] }; },
+      people: [judge("j55", 0, "set", 1, { hw: [benchPt(0, 0.3)] }), P("cv", c, "nervous", -1, { s: CVS })],
+      cam: kick(slide(s, f, { pos: Rm(0.9, 1.3, -2.0), look: Rm(0.6, 1.4, 2.4), fov: 56, roll: 0 }, 0.3), f, W(8, "probation"), 0.7),
+      subjects: [["the judge", sHead(judgeAt(0)), 0.25], ["Claudette", head(c, 1.5 * CVS), 0.25]] }; },
   // Nine months later, Rosa Parks refused too...: another bus, December: Rosa Parks in her seat
   parks: (s, f) => { const b = inB(BX), pk = seat(BX, 4, -1, 1);
     return { light: "bus", dof: 0.4, focus: sHead(pk), bus: BUS_AT(BX), bulbX: 0.5,
-      people: [rider("parks", pk, "resolve", 0, { heading: NOSE }), rider("br3", seat(BX, 5, -1, 1))],
-      cam: kick(mv(s, f, { pos: b(2.5, 2.3, -0.1), look: b(-0.15, 1.95, -0.78), fov: 50, roll: 0.03 }, { pos: b(2.35, 2.28, -0.1), look: b(-0.15, 1.95, -0.78), fov: 50, roll: -0.03 }), f, W(9, "rosa"), 0.7),
+      people: [rider("parks", pk, "resolve", 0, { heading: NOSE })],
+      cam: kick(slide(s, f, { pos: b(2.45, 2.3, -0.1), look: b(-0.15, 1.95, -0.78), fov: 50, roll: 0 }, 0.3), f, W(9, "rosa"), 0.7),
       subjects: [["Rosa Parks", sHead(pk), 0.2]] }; },
-  // ...and the boycott began.: Black riders walking to work on the sidewalk
+  // ...and the boycott began.: Black riders walking to work past the bus stop, the bus far off and empty
   boycott: (s, f) => { const tt = t(f - s.a), bx = -40, v = -1.25, z = NEARW + 0.45, dx = v * tt;
     return { light: "street", dof: 0, focus: [3 + dx, 1.4, z], shadowR: 40, bus: BUS_AT(bx),
-      people: [walker("br1", 3.0, WALK_Y, z, v, tt, "resolve"), walker("br2", 3.8, WALK_Y, z - 0.5, v, tt, "resolve"), walker("parks", 2.2, WALK_Y, z - 0.25, v, tt, "smile"),
-        walker("br4", 4.6, WALK_Y, z + 0.2, v, tt, "smile"), walker("br3", 5.4, WALK_Y, z - 0.35, v, tt, "resolve")],
-      cam: kick({ pos: [3.8 + dx, 1.4, 7.6], look: [3.8 + dx, 0.85, -1.0], fov: 50, roll: -0.02 * Math.cos(tt) }, f, W(9, "boycott"), 0.7),
-      subjects: [["the walkers", [3.8 + dx, 1.6, z], 0.3]] }; },
-  // Leaders felt a teenager was the wrong face for it.: the leaders at their table; Claudette apart, by the window
-  leaders: (s, f) => { const T = TABLE, bz = T.z + T.hz + 0.35, cv = Rm(1.75, 0, 1.2);
-    return { light: "meeting", dof: 0.2, focus: Rm(0.1, 1.5, bz), key: KEYL,
-      people: [P("l1", Rm(0.9, 0, bz), "nervous", -1, { hw: [Rm(0.55, 1.2, bz - 0.3)] }), P("l2", Rm(0.05, 0, bz + 0.15), "nervous", 1), P("l3", Rm(-0.8, 0, bz), "set", 1),
-        P("cv", cv, "nervous", -1, { s: CVS })],
-      cam: kick(mv(s, f, { pos: Rm(1.1, 2.1, -4.2), look: Rm(0.4, 1.2, 2.4), fov: 58, roll: 0.03 }, { pos: Rm(1.05, 2.08, -3.95), look: Rm(0.4, 1.2, 2.4), fov: 58, roll: -0.03 }), f, W(9, "teenager"), 0.7),
-      subjects: [["the leaders", head(Rm(0.05, 0, bz + 0.15)), 0.25], ["Claudette", head(cv, 1.5 * CVS), 0.25]] }; },
-  // But in 1956, Claudette joined 3 other women suing the city...: Fred Gray's office: the lawyer and the four women
-  plaintiffs: (s, f) => { const g = Rm(-1.05, 0, 2.45), cv = Rm(0.55, 0, 1.2), up = smooth((f - s.a) / 10), hand = add(g, 0.42, 1.12 + 0.26 * up, -0.2);
-    return { light: "office", dof: 0.2, focus: Rm(0, 1.5, 1.8), key: KEYL, books: [{ p: add(hand, 0, 0.16, -0.03), rot: [0, 0, 0.05] }],
-      people: [P("gray", g, "smile", 1, { hw: [hand] }), P("cv", cv, "resolve", 0, { s: CVS }), P("smith", Rm(1.3, 0, 2.6), "resolve", -1),
-        P("browder", Rm(-0.4, 0, 1.25), "resolve", 1), P("mcdonald", Rm(-0.05, 0, 2.6), "smile", 0)],
-      cam: kick(mv(s, f, { pos: Rm(-0.4, 1.9, -4.2), look: Rm(-0.2, 1.1, 2.0), fov: 54, roll: -0.03 }, { pos: Rm(-0.35, 1.88, -3.95), look: Rm(-0.2, 1.1, 2.0), fov: 54, roll: 0.03 }), f, W(10, "1956"), 0.7),
-      subjects: [["Claudette", head(cv, 1.5 * CVS), 0.25], ["Fred Gray", head(g), 0.25]] }; },
-  // ...and testified in court.: the federal courtroom: three judges, Claudette in the witness box, Fred Gray questioning her
-  testify: (s, f) => { const g = Rm(1.5, 0, 1.0);
+      people: [walker("br1", 3.4, WALK_Y, z, v, tt, "resolve"), walker("br2", 4.3, WALK_Y, z - 0.5, v, tt, "resolve"), walker("parks", 2.5, WALK_Y, z - 0.25, v, tt, "smile"),
+        walker("br4", 5.2, WALK_Y, z + 0.2, v, tt, "smile"), walker("br3", 6.1, WALK_Y, z - 0.35, v, tt, "resolve")],
+      cam: kick({ pos: [3.8 + dx, 1.3, 5.5], look: [3.8 + dx, 0.95, -1.0], fov: 56, roll: -0.02 * Math.cos(tt) }, f, W(9, "boycott"), 0.7),
+      subjects: [["the walkers", [3.8 + dx, 1.6, z], 0.3], ["the bus stop", [3.0, 2.45, -0.3], 0.2]] }; },
+  // Leaders felt a teenager was the wrong face for it.: the leaders round their table, one shaking his hand no at her;
+  // Claudette near the camera, hurt
+  leaders: (s, f) => { const cv = Rm(-1.0, 0, 1.6), wag = 0.08 * Math.sin(f * 0.5);
+    return { light: "meeting", dof: 0.2, focus: head(Rm(0.6, 0, 3.1)), key: KEYL,
+      people: [P("l1", Rm(0.6, 0, 3.1), "set", -1, { hw: [Rm(0.25 + wag, 1.5, 2.75)] }), P("l2", Rm(0.1, 0, 3.25), "set", -1), P("cv", cv, "nervous", 1, { s: CVS })],
+      cam: kick(slide(s, f, { pos: Rm(-0.8, 1.5, -1.2), look: Rm(-0.2, 1.3, 2.4), fov: 56, roll: 0 }, 0.25), f, W(9, "teenager"), 0.7),
+      subjects: [["the leaders", head(Rm(0.6, 0, 3.1)), 0.25], ["Claudette", head(cv, 1.5 * CVS), 0.25]] }; },
+  // But in 1956, Claudette joined 3 other women suing the city...: the four women together in the lawyer's office
+  plaintiffs: (s, f) => { const cv = Rm(0.3, 0, 1.1);
+    return { light: "office", dof: 0.2, focus: head(cv, 1.5 * CVS), key: KEYL,
+      people: [P("cv", cv, "resolve", -1, { s: CVS }), P("smith", Rm(1.0, 0, 2.0), "resolve", -1), P("browder", Rm(-0.35, 0, 1.7), "resolve", 1), P("mcdonald", Rm(-1.0, 0, 2.3), "smile", 1)],
+      cam: kick(slide(s, f, { pos: Rm(-0.6, 1.3, -3.4), look: Rm(0.0, 1.2, 2.4), fov: 56, roll: 0 }, 0.3), f, W(10, "claudette"), 0.7),
+      subjects: [["Claudette", head(cv, 1.5 * CVS), 0.25]] }; },
+  // ...and testified in court.: the federal courtroom: Claudette in the witness box speaking, the judge listening
+  testify: (s, f) => {
     return { light: "court56", dof: 0.2, focus: head(WIT, 1.5 * CVS), key: KEYL,
-      people: [P("j1", judgeAt(1), "set", 1, { mode: "sit", seated: true, noShadow: true }),
-        P("cv", WIT, "resolve", -1, { s: CVS }), P("gray", g, "smile", 1, { hw: [add(g, 0.4, 1.2, 0.2)] })],
-      cam: kick(mv(s, f, { pos: Rm(1.2, 1.7, -3.2), look: Rm(1.35, 1.45, 2.0), fov: 52, roll: 0.03 }, { pos: Rm(1.1, 1.7, -2.9), look: Rm(1.35, 1.45, 2.0), fov: 52, roll: -0.03 }), f, W(10, "testified"), 0.7),
+      people: [judge("j1", 1, "set", 1), P("cv", WIT, "resolve", -1, { s: CVS, hw: [add(WIT, -0.25, 1.05, -0.35)] })],
+      cam: kick(slide(s, f, { pos: Rm(-0.6, 2.2, -2.4), look: Rm(1.7, 1.35, 2.4), fov: 52, roll: 0 }, 0.3), f, W(10, "testified"), 0.7),
       subjects: [["Claudette", head(WIT, 1.5 * CVS), 0.25], ["the judge", sHead(judgeAt(1)), 0.25]] }; },
-  // The judges struck down bus segregation...: the three judges at the bench, close
-  judges: (s, f) => ({ light: "court56", dof: 0.3, focus: sHead(judgeAt(0)), key: KEYL,
-    people: [P("j1", judgeAt(1), "set", -1, { mode: "sit", seated: true, noShadow: true }), P("j2", judgeAt(0), "set", 0, { mode: "sit", seated: true, noShadow: true }), P("j3", judgeAt(-1), "set", 1, { mode: "sit", seated: true, noShadow: true })],
-    cam: kick(mv(s, f, { pos: Rm(0.05, 1.7, -4.2), look: Rm(0.0, 1.5, 3.1), fov: 50, roll: -0.03 }, { pos: Rm(0.0, 1.7, -4.0), look: Rm(0.0, 1.5, 3.1), fov: 50, roll: 0.02 }), f, W(11, "struck"), 0.8),
-    subjects: [["the judges", sHead(judgeAt(0)), 0.25], ["the court's sign", Rm(0, 2.78, ROOM.z1 - 0.04), 0.1]] }),
-  // ...and the Supreme Court agreed.: the ruling on the board, Fred Gray's hand on UNCONSTITUTIONAL
-  supreme: (s, f) => { const g = Rm(1.0, 0, 3.45), hand = PG(60, 960);
-    return { light: "board", dof: 0, focus: BOARD, page: "ruling", key: KEYL, people: [P("gray", g, "smile", -1, { hw: [hand] })],
-      cam: kick(mv(s, f, { pos: Rm(0.24, 1.05, -1.75), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: -0.03 }, { pos: Rm(0.12, 1.05, -1.8), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: 0.03 }), f, W(11, "supreme"), 0.8),
-      subjects: [["the ruling", PG(450, 960), 0.2], ["Fred Gray", head(g), 0.25]] }; },
+  // The judges struck down bus segregation...: the three judges at the bench, from the side, the middle one's hand on the
+  // ruling
+  judges: (s, f) => ({ light: "court56", dof: 0.3, focus: sHead(judgeAt(0)), key: KEYL, books: [{ p: benchPt(0, -0.15), rot: [-PI / 2, 0, 0.1] }],
+    people: [judge("j1", 1, "resolve", -1), judge("j2", 0, "resolve", 0, { hw: [benchPt(0, -0.15)] }), judge("j3", -1, "resolve", 1)],
+    cam: kick(slide(s, f, { pos: Rm(0.7, 1.3, -1.4), look: Rm(0.0, 1.9, 3.1), fov: 60, roll: 0 }, 0.3), f, W(11, "struck"), 0.8),
+    subjects: [["the judges", sHead(judgeAt(0)), 0.25]] }),
+  // ...and the Supreme Court agreed.: the Supreme Court's bench, the justices in their chairs
+  supreme: (s, f) => ({ light: "scotus", dof: 0.2, focus: sHead(judgeAt(0)), key: KEYL,
+    people: [judge("s1", 1, "resolve", -1), judge("s2", 0, "resolve", 0, { hw: [benchPt(0, 0.2)] }), judge("s3", -1, "resolve", 1)],
+    cam: kick(slide(s, f, { pos: Rm(1.7, 2.4, -1.4), look: Rm(-0.3, 1.7, 3.1), fov: 60, roll: 0 }, 0.3), f, W(11, "supreme"), 0.8),
+    subjects: [["the justices", sHead(judgeAt(0)), 0.25]] }),
   // The law was gone.: the bus after the ruling: riders sitting where they like, Black and white, up front too
   gone: (s, f) => { const b = inB(BX);
     return { light: "bus", dof: 0.3, focus: b(2.0, 1.9, 0), bus: BUS_AT(BX), bulbX: 2.0,
       people: [rider("br2", seat(BX, 1, -1, 0)), rider("wr4", seat(BX, 2, -1, 1)), rider("br1", seat(BX, 2, 1, 0)), rider("br4", seat(BX, 3, -1, 0)), rider("wr1", seat(BX, 3, 1, 1)), rider("br3", seat(BX, 4, -1, 1))],
-      cam: kick(mv(s, f, { pos: b(5.2, 2.42, -0.38), look: b(1.3, 1.95, -0.26), fov: 64, roll: -0.03 }, { pos: b(5.1, 2.4, -0.38), look: b(1.3, 1.95, -0.26), fov: 64, roll: 0.03 }), f, W(12, "gone"), 0.7),
+      cam: kick(slide(s, f, { pos: b(5.15, 2.42, -0.38), look: b(1.3, 1.95, -0.26), fov: 64, roll: 0 }, 0.3), f, W(12, "gone"), 0.7),
       subjects: [["the riders", sHead(seat(BX, 2, 1, 0)), 0.2]] }; },
   // Her record wasn't.: the same record card, and Claudette at 82 beside it, decades later
   record2: (s, f) => { const c = Rm(1.0, 0, 3.45);
-    return { light: "board", dof: 0, focus: BOARD, page: "record", key: KEYL, people: [P("cv82", c, "resolve", -1, { hw: [PG(110, 960)] })],
-      cam: kick(mv(s, f, { pos: Rm(0.1, 1.15, -2.3), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: -0.03 }, { pos: Rm(0.22, 1.15, -2.3), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: 0.03 }), f, W(13, "2021"), 0.8),
-      subjects: [["the record", PG(450, 960), 0.2], ["Claudette", head(c), 0.25]] }; },
-  // In 2021, at 82, she asked a judge to clear it... and he did.: the juvenile court today: Judge Williams grants it
-  court21: (s, f) => { const j = judgeAt(0), c = Rm(-0.8, 0, 1.3), did = f >= W(13, "did") - 2;
-    return { light: "court21", dof: 0.2, focus: head(c), key: KEYL,
-      people: [P("j21", j, did ? "smile" : "resolve", -1, { mode: "sit", seated: true, noShadow: true }), P("cv82", c, did ? "smile" : "resolve", 1)],
-      cam: kick(mv(s, f, { pos: Rm(-1.2, 1.6, -3.6), look: Rm(-0.6, 1.4, 2.6), fov: 50, roll: -0.03 }, { pos: Rm(-1.1, 1.6, -3.3), look: Rm(-0.6, 1.4, 2.6), fov: 50, roll: 0.03 }), f, W(13, "judge"), 0.7),
-      subjects: [["the judge", sHead(j), 0.25], ["Claudette", head(c), 0.25]] }; },
-  // the end card: Claudette at 82 right of centre, smiling, the court behind her; the mascot's spot on the left is open floor
-  end: (s, f) => { const c = Rm(-0.6, 0, 1.0), j = judgeAt(0);
+    return { light: "board", dof: 0, focus: BOARD, page: "record", key: KEYL, people: [P("cv82", c, "resolve", -1, { hw: [PG(110, 690)] })],
+      cam: kick(slide(s, f, { pos: Rm(0.16, 1.15, -2.3), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: 0 }, 0.16), f, W(13, "2021"), 0.8),
+      subjects: [["the record", PG(450, 690), 0.2], ["Claudette", head(c), 0.25]] }; },
+  // In 2021, at 82, she asked a judge to clear it...: the juvenile court today: the judge signs the order at his bench
+  court21: (s, f) => { const c = Rm(-0.5, 0, 1.4), did = f >= W(13, "did") - 2, sign = 0.06 * Math.sin(f * 0.6);
+    return { light: "court21", dof: 0.2, focus: sHead(judgeAt(0)), key: KEYL, books: [{ p: benchPt(0, 0.1), rot: [-PI / 2, 0, 0.1] }],
+      people: [judge("j21", 0, did ? "smile" : "resolve", -1, { hw: [benchPt(0, 0.1 + sign)] }), P("cv82", c, did ? "smile" : "resolve", 1)],
+      cam: kick(slide(s, f, { pos: Rm(1.8, 1.6, -2.4), look: Rm(-0.6, 1.5, 2.6), fov: 56, roll: 0 }, 0.3), f, W(13, "judge"), 0.7),
+      subjects: [["the judge", sHead(judgeAt(0)), 0.25], ["Claudette", head(c), 0.25]] }; },
+  // ...and he did.: the record card again, EXPUNGED across it; Claudette at 82 beside it, smiling, her hand on the word
+  cleared: (s, f) => { const c = Rm(1.0, 0, 3.45);
+    return { light: "board", dof: 0, focus: BOARD, page: "cleared", key: KEYL, people: [P("cv82", c, "smile", -1, { hw: [PG(110, 700)] })],
+      cam: slide(s, f, { pos: Rm(0.0, 1.2, -1.6), look: Rm(0.3, 1.4, 3.87), fov: 50, roll: 0 }, 0.16),
+      subjects: [["the record", PG(450, 700), 0.2], ["Claudette", head(c), 0.25]] }; },
+  // the end card: the court from low on its other side: Claudette at 82 right of centre, smiling, the judge clear behind
+  // the bench; the mascot's spot on the left is open floor
+  end: (s, f) => { const c = Rm(-0.9, 0, 1.0);
     return { light: "court21", dof: 0.3, focus: head(c), key: KEYL,
-      people: [P("cv82", c, "smile", 0), P("j21", j, "smile", -1, { mode: "sit", seated: true, noShadow: true })],
-      cam: move({ pos: Rm(-0.45, 1.2, -3.0), look: Rm(-0.2, 1.5, 1.6), fov: 50, roll: 0 }, { pos: Rm(-0.45, 1.2, -2.85), look: Rm(-0.2, 1.5, 1.6), fov: 50, roll: 0 }, f, s.a, s.a + 30, smooth, 0),
-      subjects: [["Claudette", head(c), 0.25]] }; },
+      people: [P("cv82", c, "smile", 1), judge("j21", 0, "smile", -1)],
+      cam: move({ pos: Rm(-0.5, 1.2, -3.2), look: Rm(-0.3, 1.4, 2.2), fov: 56, roll: 0 }, { pos: Rm(-0.7, 1.2, -3.2), look: Rm(-0.3, 1.4, 2.2), fov: 56, roll: 0 }, f, s.a, s.a + 30, smooth, 0),
+      subjects: [["Claudette", head(c), 0.25], ["the judge", sHead(judgeAt(0)), 0.25]] }; },
 };
 
 /** every shot is hand-held: a slow sway on top of its move (none on the end card's hold) */
@@ -358,12 +393,9 @@ export const ITEMS = (): Item[] => ([
   { key: "two", kind: "stamp", text: "2 OFFICERS", f0: W(6, "two"), f1: B("officers"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "9m", kind: "stamp", text: "9 MONTHS LATER", f0: W(9, "nine"), f1: W(9, "rosa") - 1, y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "parks", kind: "pill", text: "ROSA PARKS", sub: "December 1, 1955", f0: W(9, "rosa"), f1: B("parks"), y: 21, size: 90 },
-  { key: "1956", kind: "stamp", text: "1956", f0: W(10, "1956"), f1: W(10, "3") - 6, y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "case", kind: "pill", text: "BROWDER v. GAYLE", sub: "4 women v. the city", f0: W(10, "3") - 4, f1: B("testify"), y: 21, size: 84 },
+  { key: "case", kind: "pill", text: "BROWDER v. GAYLE", sub: "4 women against the city", f0: W(10, "claudette"), f1: B("plaintiffs"), y: 21, size: 84 },
   { key: "scotus", kind: "pill", text: "U.S. SUPREME COURT", sub: "November 1956", f0: W(11, "supreme"), f1: B("supreme"), y: 21, size: 80 },
-  { key: "2021", kind: "stamp", text: "2021", f0: W(13, "2021"), f1: B("record2"), y: 21, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "82", kind: "stamp", text: "AGE 82", f0: W(13, "82"), f1: W(13, "asked"), y: 21, rot: -3, bg: DARK, fg: "#ffffff", size: 140 },
-  { key: "exp", kind: "stamp", text: "EXPUNGED", f0: W(13, "and") + 2, f1: B("court21"), y: 21, rot: -3, bg: GREEN, fg: "#ffffff", size: 130 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
@@ -371,6 +403,6 @@ export const ITEMS = (): Item[] => ([
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
     const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
-/** caption words that a label says at the same moment in the same place are left out of the captions (none here: every label sits at the top) */
-export const CAPTION_MUTE: [number, number][] = [];
+/** caption words left out: over the names shot the board says the two names itself */
+export const CAPTION_MUTE: [number, number][] = [[W(5, "harriet"), W(5, "truth") + 8]];
 void expo; void DESK; void WITNESS;

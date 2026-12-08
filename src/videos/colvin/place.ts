@@ -43,11 +43,13 @@ export const pagePt = (px: number, py: number): V3 => [MAP.x + (0.5 - px / 900) 
  *  half its length along x; the witness box (screen right) and its floor; the plaque over the bench */
 export const COURT = { dais: 0.4, daisZ: 1.95, benchZ: 2.2, benchTop: 1.25, hx: 1.7, seatZ: 3.1, chair: 0.9, jx: 0.95 };
 export const WITNESS = { x: 2.1, z: 1.3, hw: 0.6, floor: 0.25, rail: 1.25 };
-export const PLAQUE = { x: 0, y: 2.78, w: 2.9, h: 0.5 };
+/** the easel in the 1955 court, screen right of the bench: the charge sheet (the board's page, same aspect) */
+export const EASEL = { x: -0.9, y: 1.6, z: 1.5, w: 0.9, h: 1.3 };
+export const PLAQUE = { x: 0, y: 2.78, w: 2.2, h: 0.38 };
 /** the cell: a solid wall at x = +wallX (screen left), the bars at x = -barsX (screen right), the bunk on the back wall */
 export const CELL = { wallX: 1.9, barsX: 1.9, bunk: { x0: -1.5, x1: 1.4, z0: 3.2, top: 0.52 } };
 /** the classroom blackboard on the back wall (its texture is 1300 x 800) */
-export const BLACK = { x: 0.4, y: 1.85, w: 2.8, h: 1.72 };
+export const BLACK = { x: 0.4, y: 2.25, w: 2.2, h: 1.35 };
 /** the meeting room's table and Fred Gray's desk */
 export const TABLE = { x: 0.3, z: 2.4, hx: 1.7, hz: 0.45, y: 0.76 };
 export const DESK: V3 = [-1.6, 0, 2.7];

@@ -89,10 +89,9 @@ export class CityBus {
       mesh(G, box(x - 0.22, BUS.seat - 0.1, z0, x + 0.22, BUS.seat, z1), seatM);
       mesh(G, box(x - 0.3, BUS.seat, z0, x - 0.22, BUS.seat + 0.46, z1), seatBk);
       mesh(G, box(x - 0.05, floor, z0 + s * 0.05, x + 0.05, BUS.seat - 0.1, z0 + s * 0.12), chrome, false);
-      rod(G, new THREE.Vector3(x - 0.26, BUS.seat + 0.5, z0), new THREE.Vector3(x - 0.26, BUS.seat + 0.5, z1 - s * 0.05), 0.018, chrome);
     }
     { const x = xb + 0.45; mesh(G, box(x - 0.25, BUS.seat - 0.1, -hw + 0.08, x + 0.25, BUS.seat, hw - 0.08), seatM); mesh(G, box(xb + 0.1, BUS.seat, -hw + 0.08, xb + 0.2, BUS.seat + 0.66, hw - 0.08), seatBk); }
-    for (const s of [-1, 1]) rod(G, new THREE.Vector3(xb + 0.4, 2.35, s * 0.42), new THREE.Vector3(3.9, 2.35, s * 0.42), 0.018, chrome);
+    // (no seat-top rods and no overhead rails: from inside, their ends ran into riders' chests and foreheads, Colvin review 1)
     // the driver: his seat at the front left, the wheel, the fare box by the door
     { const dx = 4.35, dz = -0.72; mesh(G, box(dx - 0.25, BUS.seat - 0.1, dz - 0.25, dx + 0.25, BUS.seat, dz + 0.25), seatM); mesh(G, box(dx - 0.33, BUS.seat, dz - 0.25, dx - 0.25, BUS.seat + 0.6, dz + 0.25), seatBk);
       mesh(G, new THREE.TorusGeometry(0.22, 0.025, 8, 24).rotateY(Math.PI / 2).rotateZ(-0.5).translate(dx + 0.45, 1.55, dz), black, false);

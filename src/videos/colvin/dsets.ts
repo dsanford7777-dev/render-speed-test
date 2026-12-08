@@ -7,7 +7,7 @@ import { planksHD } from "../bridge/paint";
 import { M, noInk } from "../frozen/fsets";
 import { brickTex } from "../frozen/paint";
 import { NOINK } from "../bridge/ink";
-import { SET, STREET, FAR, NEAR, ROOM, MAP, COURT, WITNESS, PLAQUE, CELL, BLACK, TABLE, DESK } from "./place";
+import { SET, STREET, FAR, NEAR, ROOM, MAP, COURT, WITNESS, EASEL, PLAQUE, CELL, BLACK, TABLE, DESK } from "./place";
 import { rep, cvSkyTex, asphaltTex, walkTex, blackboardTex, cinderTex, plaqueTex, boardTex, PageKind } from "./dpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -62,7 +62,7 @@ export function buildStreet(): StreetSet {
       for (const [a, c] of [[x + 0.35, x + 0.35 + pw - 0.15], [x + 0.35 + pw + 1.05, x + w - 0.43]] as [number, number][]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(c - a, 1.9), new THREE.MeshLambertMaterial({ color: shopGlass })); m.rotation.y = side > 0 ? Math.PI : 0; m.position.set((a + c) / 2, kerb + 0.6 + 0.95, dz(-0.07)); G.add(m);
         b.add(B(a - 0.04, kerb, dz(-0.1), c + 0.04, kerb + 0.6, dz(-0.06)), trim); }
       { const dx0 = x + 0.35 + pw - 0.05, dx1 = dx0 + 1.0; b.add(B(dx0, kerb, dz(-0.07), dx1, kerb + 2.5, dz(-0.06)), M("cvDoor", "#3a2a22")); }
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.9, 0.62), new THREE.MeshLambertMaterial({ map: plaqueTex(name, F.sign[0], F.sign[1], 1400, 260) })); sg.rotation.y = side > 0 ? Math.PI : 0; sg.position.set(x + (w - 0.08) / 2, 3.18, dz(-0.075)); G.add(sg);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.9, 0.62), new THREE.MeshLambertMaterial({ map: plaqueTex(" ", F.sign[0], F.sign[1], 1400, 260) })); sg.rotation.y = side > 0 ? Math.PI : 0; sg.position.set(x + (w - 0.08) / 2, 3.18, dz(-0.075)); G.add(sg);
       // the awning over the windows: a sloped canvas with a valance, on two thin rods back to the wall
       { const aw = M(`cvAwn${k % FACADES.length}`, F.awning), ax0 = x + 0.3, ax1 = x + w - 0.38, g = new THREE.PlaneGeometry(ax1 - ax0, 1.25); g.rotateX(side > 0 ? -Math.PI / 2 + 0.55 : Math.PI / 2 - 0.55); g.rotateY(side > 0 ? Math.PI : 0);
         g.translate((ax0 + ax1) / 2, 2.72, dz(-0.55)); const m = new THREE.Mesh(g, aw); (m.material as THREE.Material).side = THREE.DoubleSide; m.castShadow = true; G.add(m);
@@ -78,6 +78,9 @@ export function buildStreet(): StreetSet {
   const iron = M("cvIron", "#2e3034"), globe = lam("cvGlobe", () => ({ color: "#f4f0e0", emissive: "#3a3628" }));
   for (const [z, s] of [[z0 - 0.6, -1], [z1 + 0.6, 1]] as [number, number][]) for (let lx = -100; lx <= 100; lx += 24) { const xx = lx + (s > 0 ? 12 : 0);
     b.add(new THREE.CylinderGeometry(0.07, 0.1, 4.2, 10).translate(xx, kerb + 2.1, z), iron); b.add(new THREE.CylinderGeometry(0.16, 0.2, 0.35, 10).translate(xx, kerb + 0.17, z), iron); b.add(new THREE.SphereGeometry(0.24, 14, 10).translate(xx, kerb + 4.45, z), globe); }
+  // ---- the bus stop on the near sidewalk by the kerb (the boycott shot walks past it): a post and a BUS STOP plate facing the road ----
+  { const sx = 3.0, sz = -0.3; b.add(new THREE.CylinderGeometry(0.045, 0.045, 2.6, 10).translate(sx, kerb + 1.3, sz), iron);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.42), new THREE.MeshLambertMaterial({ map: plaqueTex("BUS|STOP", "#f2eee2", "#1e3a6a", 720, 420), side: THREE.DoubleSide })); pl.position.set(sx, kerb + 2.3, sz + 0.05); G.add(pl); }
   skyPl(G, "#3f7cc4", 0, 4.5, 600, 700, -100);
   b.build(G, true); noInk(G);
   void n;
@@ -85,11 +88,11 @@ export function buildStreet(): StreetSet {
 }
 
 // =====================================================================================================================
-export type RoomKind = "class" | "cell" | "court55" | "court56" | "court21" | "meeting" | "office" | "board";
+export type RoomKind = "class" | "cell" | "court55" | "court56" | "scotus" | "court21" | "meeting" | "office" | "board";
 export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight; map: THREE.MeshLambertMaterial; pages: Record<PageKind, THREE.Texture> };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
-  const kinds: RoomKind[] = ["class", "cell", "court55", "court56", "court21", "meeting", "office", "board"];
+  const kinds: RoomKind[] = ["class", "cell", "court55", "court56", "scotus", "court21", "meeting", "office", "board"];
   const dress = Object.fromEntries(kinds.map((k) => [k, new THREE.Group()])) as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
   const floorM = lam("cvRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("cvRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("cvRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
@@ -133,8 +136,10 @@ export function buildRoom(): RoomSet {
     rb.build(R, true); }
 
   // ---- the courtrooms: panelled walls, the bench on a dais across the back with the judges' chairs behind it, the
+  const pages = Object.fromEntries((["record", "charges", "dropped", "kept", "probation", "ruling", "cleared"] as PageKind[]).map((k) => [k, boardTex(k)])) as unknown as Record<PageKind, THREE.Texture>;
+  const map = new THREE.MeshLambertMaterial({ map: pages.record });
   // witness box at screen right, a plaque over the bench that says which court it is ----
-  const court = (R: THREE.Group, wallCol: string, panelCol: string, benchCol: string, plq: string, chairs: number) => {
+  const court = (R: THREE.Group, wallCol: string, panelCol: string, benchCol: string, plq: string | null, chairs: number, easel = false, witness = true) => {
     const rb = new Batch(), panel = lam("cvCtPanel" + panelCol, () => ({ map: planksHD(), color: panelCol })), bench = lam("cvCtBench" + benchCol, () => ({ map: planksHD(), color: benchCol })), C = COURT;
     walls(rb, M("cvCtWall" + wallCol, wallCol), M("cvCtCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.06, ox + w, 1.9, z1), panel); for (const sx of [-1, 1]) rb.add(B(ox + sx * (w - 0.06), 0, z0, ox + sx * w, 1.2, z1), panel);
     // the dais, the bench (front panel, top, the end returns)
@@ -143,20 +148,26 @@ export function buildRoom(): RoomSet {
     for (const sx of [-1, 1]) rb.add(B(ox + sx * C.hx - 0.06, C.dais, C.benchZ, ox + sx * C.hx + 0.06, C.benchTop - 0.06, C.benchZ + 0.6), bench);
     for (let k = 0; k < 8; k++) rb.add(B(ox - C.hx + 0.2 + k * (2 * C.hx - 0.4) / 7 - 0.02, 0.15, C.benchZ - 0.015, ox - C.hx + 0.2 + k * (2 * C.hx - 0.4) / 7 + 0.02, C.benchTop - 0.2, C.benchZ), M("cvCtRib", "#3a2418"));
     // tall chair backs behind the bench, one per judge (they show above the judges' shoulders, dark leather)
-    for (let k = 0; k < chairs; k++) { const cx = ox + (chairs === 1 ? 0 : (k - 1) * C.jx); rb.add(B(cx - 0.34, C.dais, C.seatZ + 0.25, cx + 0.34, C.dais + 1.75, C.seatZ + 0.38), M("cvCtChair", "#3a1e1a")); }
+    for (let k = 0; k < chairs; k++) { const cx = ox + (k - (chairs - 1) / 2) * C.jx; rb.add(B(cx - 0.34, C.dais, C.seatZ + 0.25, cx + 0.34, C.dais + 1.75, C.seatZ + 0.38), M("cvCtChair", "#3a1e1a")); }
     // the gavel's block on the bench
     rb.add(B(ox + 0.55, C.benchTop, C.benchZ + 0.15, ox + 0.75, C.benchTop + 0.04, C.benchZ + 0.3), darkOak);
     // the witness box: a raised floor and a panelled rail round three sides
-    const Wt = WITNESS; rb.add(B(ox + Wt.x - Wt.hw, 0, Wt.z - Wt.hw, ox + Wt.x + Wt.hw, Wt.floor, Wt.z + Wt.hw), bench);
+    if (witness) { const Wt = WITNESS; rb.add(B(ox + Wt.x - Wt.hw, 0, Wt.z - Wt.hw, ox + Wt.x + Wt.hw, Wt.floor, Wt.z + Wt.hw), bench);
     rb.add(B(ox + Wt.x - Wt.hw, Wt.floor, Wt.z - Wt.hw - 0.05, ox + Wt.x + Wt.hw, Wt.rail, Wt.z - Wt.hw), bench);
     for (const sx of [-1, 1]) rb.add(B(ox + Wt.x + sx * Wt.hw - 0.05 * sx, Wt.floor, Wt.z - Wt.hw, ox + Wt.x + sx * Wt.hw, Wt.rail, Wt.z + Wt.hw), bench);
-    rb.add(B(ox + Wt.x - Wt.hw - 0.04, Wt.rail, Wt.z - Wt.hw - 0.08, ox + Wt.x + Wt.hw + 0.04, Wt.rail + 0.05, Wt.z - Wt.hw + 0.04), bench);
+    rb.add(B(ox + Wt.x - Wt.hw - 0.04, Wt.rail, Wt.z - Wt.hw - 0.08, ox + Wt.x + Wt.hw + 0.04, Wt.rail + 0.05, Wt.z - Wt.hw + 0.04), bench); }
+    // an easel by the bench holding the charge sheet (the shared page material)
+    if (easel) { const E = EASEL; rb.add(B(ox + E.x - E.w / 2 - 0.06, E.y - E.h / 2 - 0.06, E.z + 0.02, ox + E.x + E.w / 2 + 0.06, E.y + E.h / 2 + 0.06, E.z + 0.06), darkOak);
+      for (const sx of [-1, 1]) rb.add(B(ox + E.x + sx * (E.w / 2 - 0.05) - 0.025, 0, E.z + 0.06, ox + E.x + sx * (E.w / 2 - 0.05) + 0.025, E.y - E.h / 2, E.z + 0.1), darkOak);
+      card(R, map, ox + E.x, E.y, E.z, E.w, E.h); }
     window(R, rb, 3.9, M("cvCtTrim", "#efe8d8"), 1.0, 1.4, 2.5);
-    plaque(R, plq, "#2a2026", "#e8d8a8");
+    if (plq) plaque(R, plq, "#2a2026", "#e8d8a8");
     rb.build(R, true); };
-  court(dress.court55, "#d8ccb0", "#5a3a26", "#4a2e1e", "MONTGOMERY COUNTY|CIRCUIT COURT", 1);
-  court(dress.court56, "#d6d0c0", "#4a3a2e", "#3e2a1e", "UNITED STATES|DISTRICT COURT", 3);
-  court(dress.court21, "#e4e0d6", "#9a7a56", "#8a6a48", "MONTGOMERY COUNTY|JUVENILE COURT", 1);
+  court(dress.court55, "#d8ccb0", "#5a3a26", "#4a2e1e", "MONTGOMERY COUNTY|CIRCUIT COURT", 1, true, false);
+  court(dress.court56, "#d6d0c0", "#4a3a2e", "#3e2a1e", null, 3);
+  court(dress.court21, "#e4e0d6", "#9a7a56", "#8a6a48", null, 1, false, false);
+  // the Supreme Court: pale marble walls, dark bench, five chairs; no plaque (the pill names it)
+  court(dress.scotus, "#e8e6e0", "#3a2e28", "#2e221c", null, 5, false, false);
 
   // ---- the meeting room (a church hall): cream walls, a long table with papers, chairs behind, a window ----
   { const R = dress.meeting, rb = new Batch(); walls(rb, M("cvMtWall", "#e6dcc0"), M("cvMtCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.05, ox + w, 1.1, z1), darkOak);
@@ -171,12 +182,9 @@ export function buildRoom(): RoomSet {
   { const R = dress.office, rb = new Batch(); walls(rb, M("cvOfWall", "#b8c4ac"), M("cvOfCeil", "#e8e0cc")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 1.0, z1), darkOak);
     const [dx, , dz] = DESK; rb.add(B(ox + dx - 0.95, 0.76, dz - 0.45, ox + dx + 0.95, 0.82, dz + 0.45), oak); rb.add(B(ox + dx - 0.9, 0, dz - 0.4, ox + dx + 0.9, 0.76, dz - 0.34), oak); for (const sx of [-1, 1]) rb.add(B(ox + dx + sx * 0.9, 0, dz - 0.4, ox + dx + sx * 0.84, 0.76, dz + 0.4), oak);
     window(R, rb, 3.4, M("cvOfTrim", "#e8e0cc"), 1.2, 1.6); books(rb, -4.6, 1.3);
-    plaque(R, "FRED D. GRAY|ATTORNEY AT LAW", "#1e2a24", "#e8d8a8");
     rb.build(R, true); }
 
   // ---- the board: a plain plastered wall, a wainscot, the framed board ----
-  const pages = Object.fromEntries((["record", "charges", "dropped", "kept", "probation", "ruling", "cleared"] as PageKind[]).map((k) => [k, boardTex(k)])) as unknown as Record<PageKind, THREE.Texture>;
-  const map = new THREE.MeshLambertMaterial({ map: pages.record });
   { const R = dress.board, rb = new Batch(); walls(rb, M("cvBdWall", "#dcd4bc"), M("cvBdCeil", "#efe8d8")); rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.85, z1), darkOak);
     rb.add(B(ox + MAP.x - MAP.w / 2 - 0.1, MAP.y - MAP.h / 2 - 0.1, z1 - 0.12, ox + MAP.x + MAP.w / 2 + 0.1, MAP.y + MAP.h / 2 + 0.1, z1 - 0.04), darkOak);
     card(R, map, ox + MAP.x, MAP.y, z1 - 0.13, MAP.w, MAP.h);

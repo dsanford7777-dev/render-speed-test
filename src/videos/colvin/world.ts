@@ -36,17 +36,18 @@ const LP: Record<Light, LightPreset> = {
   cell: room([0.96, 0.96, 0.94], [0.3, 0.31, 0.33], "#a8b0b0", { hemiI: 0.56, charTint: [1.0, 0.98, 0.96] }),
   court55: room([1.06, 1.0, 0.92], [0.33, 0.31, 0.32], "#c8b8a0"),
   court56: room([1.06, 1.02, 0.95], [0.34, 0.33, 0.34], "#c8c0b0"),
+  scotus: room([1.06, 1.04, 1.0], [0.34, 0.34, 0.35], "#d0ccc4"),
   court21: room([1.12, 1.1, 1.04], [0.38, 0.38, 0.4], "#d8d4cc", { hemiI: 0.74 }),
   meeting: room([1.06, 1.0, 0.9], [0.33, 0.31, 0.32], "#c8b8a0"),
   office: room([1.06, 1.02, 0.94], [0.34, 0.33, 0.34], "#c0c8b8"),
   board: room([1.1, 1.06, 0.98], [0.36, 0.35, 0.37], "#d0c8b8", { hemiI: 0.7 }),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { street: "#dcdccc", bus: "#dcdccc", class: "#2a2420", cell: "#2a2420", court55: "#2a2420", court56: "#2a2420", court21: "#2a2420", meeting: "#2a2420", office: "#2a2420", board: "#2a2420" };
+const BG: Record<Light, string> = { street: "#dcdccc", bus: "#dcdccc", class: "#2a2420", cell: "#2a2420", court55: "#2a2420", court56: "#2a2420", scotus: "#2a2420", court21: "#2a2420", meeting: "#2a2420", office: "#2a2420", board: "#2a2420" };
 type SetKey = "street" | "room";
 const SETOF = (l: Light): SetKey => (l === "street" || l === "bus" ? "street" : "room");
 /** lamp-lit sets: characters take light from the point lights, their shadows fall from the key lamp */
-const LAMPLIT = new Set<Light>(["class", "cell", "court55", "court56", "court21", "meeting", "office", "board"]);
+const LAMPLIT = new Set<Light>(["class", "cell", "court55", "court56", "scotus", "court21", "meeting", "office", "board"]);
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -61,24 +62,24 @@ const LADY = (jacket: string, dress: string, skin: string, extra: Partial<Outfit
 const ROBE = (skin: string, hair: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket: "#1c1a22", pants: "#1c1a22", boots: "#1a1410", ...HAIR, hair, buttons: "#1c1a22", skin, dress: "#1c1a22", shirt: "#f2eee6", ...extra });
 const DK = "#6e4630", MD = "#8a5a3a", LT = "#f0d2b0";
 const OUT: Record<string, Who> = {
-  // Claudette Colvin at 15: a white school blouse, a navy skirt, her hair pulled back
-  cv: who(LADY("#f2eee4", "#2c3a5e", "#5e3a26", { hair: "#16100e", shirt: "#f2eee4", hairTop: 0.28, browY: 17 }), 801, "cv"),
+  // Claudette Colvin at 15: one navy school dress everywhere (a white jacket on the bus and a dress in the rooms read as two girls), short curled hair
+  cv: who(LADY("#2c3a5e", "#2c3a5e", "#5e3a26", { hair: "#16100e", hairTop: 0.28, browY: 17, curls: true }), 801, "cv"),
   // Claudette Colvin at 82 (2021): grey hair, glasses, a plum jacket over a dark dress
-  cv82: who(LADY("#6a3a5e", "#2a2030", "#5e3a26", { hair: "#8e8a86", glasses: true }), 802, "cv82"),
+  cv82: who(LADY("#6a3a5e", "#2a2030", "#5e3a26", { hair: "#b8b4ae", glasses: true, curls: true }), 802, "cv82"),
   // the driver: a grey transit uniform and a visor cap
   driver: who({ jacket: "#5a626e", pants: "#5a626e", boots: "#1e1a18", hat: "visor", cap: "#3a4250", band: "#1e2228", browLow: true, buttons: "#c8c0a0", skin: LT, hair: "#5a4030", shirt: "#e8e4da", tie: "#1e2228" }, 811, "driver"),
   // the white woman passenger: a green coat, a small hat drawn as her hair
-  wpass: who(LADY("#5a7a5a", "#5a7a5a", "#f0d0b0", { hair: "#7a5434" }), 812, "wpass"),
+  wpass: who(LADY("#e8e0cc", "#5a7a5a", "#f0d0b0", { hair: "#7a5434" }), 812, "wpass"),
   // the two officers: dark blue, visor caps with a gold band
   off1: who({ jacket: "#26304a", pants: "#26304a", boots: "#14141a", hat: "visor", cap: "#1e2436", band: "#b8902e", browLow: true, buttons: "#d8b84a", skin: LT, hair: "#4a3424", shirt: "#d8dce4", tie: "#14141a", build: "stout" }, 821, "off1"),
   off2: who({ jacket: "#26304a", pants: "#26304a", boots: "#14141a", hat: "visor", cap: "#1e2436", band: "#b8902e", browLow: true, buttons: "#d8b84a", skin: "#eec6a2", hair: "#8a6a44", shirt: "#d8dce4", tie: "#14141a", moustache: "#8a6a44" }, 822, "off2"),
   // white riders up front and Black riders behind (extras)
-  wr1: who(SUIT("#6a5a44", LT, { hat: "fedora", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true }), 831, "wr1"),
-  wr2: who(LADY("#a85a4a", "#a85a4a", "#f2d6b8", { hair: "#c89a5a" }), 832, "wr2"),
+  wr1: who(SUIT("#6a5a44", LT, { hair: "#6a4a30" }), 831, "wr1"),
+  wr2: who(LADY("#6a7a9a", "#6a7a9a", "#f2d6b8", { hair: "#c89a5a" }), 832, "wr2"),
   wr3: who(SUIT("#4a4a52", "#eec6a2", { hair: "#8e8a86" }), 833, "wr3"),
   wr4: who(LADY("#3a5a8a", "#3a5a8a", LT, { hair: "#4a3020" }), 834, "wr4"),
   wr5: who(SUIT("#7a6a54", "#f2d6b8", { hair: "#a87a44", tie: "#2a4a3a" }), 835, "wr5"),
-  br1: who(SUIT("#5a4a3a", DK, { tie: "#7a2a24" }), 841, "br1"),
+  br1: who(SUIT("#3a4a3a", DK, { tie: "#7a2a24" }), 841, "br1"),
   br2: who(LADY("#c8a050", "#7a4a3a", MD, {}), 842, "br2"),
   br3: who({ jacket: "#3a5a7a", pants: "#3a4a5a", boots: "#2a1e18", hat: "cap", cap: "#8a7a5a", browLow: true, buttons: "#3a5a7a", skin: "#5a3a28", hair: "#16100e", shirt: "#d8d0c0" }, 843, "br3"),
   br4: who(LADY("#7a5a8a", "#4a3a5a", DK, {}), 844, "br4"),
@@ -92,7 +93,7 @@ const OUT: Record<string, Who> = {
   gray: who(SUIT("#2a2e3a", "#6a4430", { tie: "#7a2a24" }), 871, "gray"),
   // the other plaintiffs: Aurelia Browder, Susie McDonald (77), Mary Louise Smith (18)
   browder: who(LADY("#4a6a8a", "#4a6a8a", MD, {}), 872, "browder"),
-  mcdonald: who(LADY("#5a4a5a", "#3a3040", DK, { hair: "#8e8a86", glasses: true }), 873, "mcdonald"),
+  mcdonald: who(LADY("#8a6a3a", "#5a4428", DK, { hair: "#3a3a3a" }), 873, "mcdonald"),
   smith: who(LADY("#c86a4a", "#c86a4a", "#7a4a30", {}), 874, "smith"),
   // the judges: 1955 (circuit court), the three-judge panel in 1956, Judge Calvin L. Williams in 2021
   j55: who(ROBE(LT, "#8e8a86"), 881, "j55"),
@@ -100,9 +101,12 @@ const OUT: Record<string, Who> = {
   j2: who(ROBE("#eec6a2", "#5a4030"), 883, "j2"),
   j3: who(ROBE(LT, "#3a2a20"), 884, "j3"),
   j21: who(ROBE("#5a3a28", "#16100e", { glasses: true }), 885, "j21"),
+  s1: who(ROBE("#eec6a2", "#d8d4cc", { glasses: true }), 886, "s1"),
+  s2: who(ROBE(LT, "#6a4a30"), 887, "s2"),
+  s3: who(ROBE("#f2d6b8", "#a8a4a0", { moustache: "#a8a4a0" }), 888, "s3"),
   // the clerk who reads the charges; the history teacher
   clerk: who(SUIT("#5a5048", LT, { hair: "#6a4a30", tie: "#2a3a5a" }), 891, "clerk"),
-  teacher: who(LADY("#8a4a5a", "#3a3448", MD, { glasses: true }), 892, "teacher"),
+  teacher: who(LADY("#3a6a5a", "#2a4a40", MD, { hair: "#2a1e18" }), 892, "teacher"),
   man: who(SUIT("#5a5a5a", LT), 899, "man"),
 };
 // nobody carries the "nervous" sweat drop
@@ -114,11 +118,14 @@ const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0
 /** her school books: a closed book's cover (cloth, a paler spine band) */
 const bookTex = () => ctex("cvBook", 256, 340, (g, r) => { g.fillStyle = "#6a2a24"; g.fillRect(0, 0, 256, 340); g.fillStyle = "#f2ead6"; g.fillRect(236, 8, 16, 324); g.fillStyle = "#4a1a16"; g.fillRect(0, 0, 30, 340);
   g.strokeStyle = "#d8b860"; g.lineWidth = 6; g.strokeRect(60, 60, 150, 90); for (let i = 0; i < 300; i++) { g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.08)"; g.fillRect(r() * 256, r() * 340, 3, 3); } });
+/** handcuffs: two steel rings and the chain between them, on a clear card */
+const cuffsTex = () => ctex("cvCuffs", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.lineWidth = 14; g.strokeStyle = "#2a2a30"; for (const x of [62, 194]) { g.beginPath(); g.arc(x, 64, 42, 0, 6.3); g.stroke(); }
+  g.lineWidth = 8; g.strokeStyle = "#c8ccd4"; for (const x of [62, 194]) { g.beginPath(); g.arc(x, 64, 42, 0, 6.3); g.stroke(); } g.fillStyle = "#2a2a30"; g.fillRect(104, 58, 48, 12); });
 class CardPool {
   list: THREE.Mesh[] = [];
-  constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
-    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.DoubleSide });
-    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.035), mat); m.visible = false; m.layers.set(layer); m.castShadow = true; root.add(m); this.list.push(m); }
+  constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number, flat = false) {
+    const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.DoubleSide, ...(flat ? { transparent: true, alphaTest: 0.5 } : {}) });
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(flat ? new THREE.PlaneGeometry(w, h) : new THREE.BoxGeometry(w, h, 0.035), mat); m.visible = false; m.layers.set(layer); m.castShadow = true; root.add(m); this.list.push(m); }
   }
   hide() { for (const m of this.list) m.visible = false; }
   put(k: number, p: V3, rot: V3) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p); m.rotation.set(...rot); }
@@ -133,6 +140,7 @@ export class CvWorld {
   private street: StreetSet; private room: RoomSet;
   private bus = new CityBus(); private car = new Patrol();
   private books: CardPool;
+  private cuffs: CardPool;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -149,6 +157,7 @@ export class CvWorld {
     R.add(this.street.group, this.room.group);
     for (const v of [this.bus, this.car]) { v.g.visible = false; R.add(v.g); }
     this.books = new CardPool(R, bookTex(), 3, 0.2, 0.27, NOINK);
+    this.cuffs = new CardPool(R, cuffsTex(), 1, 0.2, 0.1, NOINK, true);
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -192,6 +201,7 @@ export class CvWorld {
     // ---------------- props ----------------
     this.books.hide();
     (st.books ?? []).forEach((bk, i) => this.books.put(i, bk.p, bk.rot));
+    this.cuffs.hide(); if (st.cuffs) this.cuffs.put(0, st.cuffs.p, st.cuffs.rot);
 
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));

@@ -31,7 +31,7 @@ export const asphaltTex = () => ctex("cvAsphalt", 1024, 1024, (g, r) => {
 /** sidewalk: pale concrete slabs */
 export const walkTex = () => ctex("cvWalk", 1024, 1024, (g, r) => {
   g.fillStyle = "#c4beb2"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 3000; i++) { g.fillStyle = r() > 0.5 ? "rgba(214,208,196,0.5)" : "rgba(160,154,144,0.4)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 4, 2 + r() * 3); }
+  for (let i = 0; i < 3000; i++) { g.fillStyle = r() > 0.5 ? "rgba(214,208,196,0.18)" : "rgba(160,154,144,0.14)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 3, 2 + r() * 2); }
   g.strokeStyle = "rgba(110,104,96,0.6)"; g.lineWidth = 4; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 256, 0); g.lineTo(k * 256, 1024); g.stroke(); g.beginPath(); g.moveTo(0, k * 256); g.lineTo(1024, k * 256); g.stroke(); }
 });
 
@@ -71,7 +71,7 @@ const stamp = (g: CanvasRenderingContext2D, s: string, x: number, y: number, w: 
 /** the board's page is portrait (900 x 1300 px), so it fits a 9:16 frame with a person standing beside it */
 export const PAGE = { w: 900, h: 1300 };
 /** where each charge sits on the page (the middle of its two lines, px from the top), for the clerk's pointing hand */
-export const CHARGE_Y = [420, 690, 960];
+export const CHARGE_Y = [380, 590, 800];
 /** the wall board (900 x 1300; every line at least 90 px so it reads on a phone):
  *  record:    her juvenile court card: name, age, date, DELINQUENT
  *  charges:   the three charges, numbered
@@ -87,9 +87,9 @@ export const boardTex = (kind: PageKind) => ctex("cvBoard_" + kind, 900, 1300, (
   if (kind === "record" || kind === "cleared") {
     fitText(g, "JUVENILE", cx, 120, 96, mw, INK); fitText(g, "COURT", cx, 225, 96, mw, INK); g.fillStyle = INK; g.fillRect(90, 290, W - 180, 6);
     fitText(g, "CLAUDETTE", cx, 410, 112, mw, INK); fitText(g, "COLVIN", cx, 530, 112, mw, INK);
-    fitText(g, "AGE 15", cx, 660, 92, mw, INK, undefined, "400"); fitText(g, "MARCH 2, 1955", cx, 765, 92, mw, INK, undefined, "400");
-    if (kind === "record") stamp(g, "DELINQUENT", cx, 950, 760, 190, RED, -0.06, 112);
-    else { g.globalAlpha = 0.4; stamp(g, "DELINQUENT", cx, 950, 760, 190, RED, -0.06, 112); g.globalAlpha = 1; stamp(g, "EXPUNGED", cx, 960, 780, 170, GREEN, 0.06, 120); fitText(g, "2021", cx, 1150, 110, mw, GREEN, "Arial Black, Arial, sans-serif", "900"); }
+    fitText(g, "AGE 15", cx, 860, 88, mw, INK, undefined, "400"); fitText(g, "MARCH 2, 1955", cx, 955, 88, mw, INK, undefined, "400");
+    if (kind === "record") stamp(g, "DELINQUENT", cx, 690, 760, 190, RED, -0.06, 112);
+    else { g.globalAlpha = 0.4; stamp(g, "DELINQUENT", cx, 690, 760, 190, RED, -0.06, 112); g.globalAlpha = 1; stamp(g, "EXPUNGED", cx, 700, 800, 200, GREEN, 0.06, 130); }
     return;
   }
   if (kind === "ruling") {
@@ -102,6 +102,6 @@ export const boardTex = (kind: PageKind) => ctex("cvBoard_" + kind, 900, 1300, (
   const lines: [string, string][] = [["1. SEGREGATION", "LAW"], ["2. DISTURBING", "THE PEACE"], ["3. ASSAULTING", "AN OFFICER"]], late = kind === "kept" || kind === "probation";
   lines.forEach(([a, b], k) => { const y = CHARGE_Y[k]; fitText(g, a, cx, y - 55, 96, mw, INK); fitText(g, b, cx, y + 55, 96, mw, INK);
     if (kind !== "charges" && k < 2) { g.strokeStyle = RED; g.lineWidth = 16; for (const dy of [-55, 55]) { g.beginPath(); g.moveTo(70, y + dy + 6); g.lineTo(W - 70, y + dy - 8); g.stroke(); } }
-    if (late && k === 2) { g.strokeStyle = RED; g.lineWidth = 12; g.beginPath(); g.ellipse(cx, y, 410, 140, 0, 0, 6.3); g.stroke(); } });
+    if (late && k === 2) { g.strokeStyle = RED; g.lineWidth = 12; g.beginPath(); g.ellipse(cx, y, 438, 138, 0, 0, 6.3); g.stroke(); } });
   if (kind === "probation") stamp(g, "PROBATION", cx, 1180, 640, 120, RED, -0.03, 84);
 });
