@@ -9,6 +9,9 @@ Reads manage.json: a list of actions, run in order:
       makes a private or scheduled video public now (drops publishAt), only if its title matches exactly
   {"channel": ..., "videoId": "...", "action": "schedule", "title": "<exact current title>", "publishAt": "2026-12-06T10:00:00-06:00"}
       moves a private (scheduled) video to a new publish time, only if its title matches exactly
+  {"channel": ..., "videoId": "...", "action": "thumbnail", "title": "<exact current title>", "file": "thumbs/covers/<Name>.jpg"}
+      sets the custom thumbnail (for a Short: its cover on the channel page), only if its title matches exactly;
+      a public video is refused unless the entry also has "allowPublic": true
 Credentials: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_SHORTS / YT_REFRESH_EXPLAINED (never printed).
 """
 import json
@@ -17,6 +20,8 @@ import sys
 
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
 
 # "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
 # "explained" is kept only so entries queued before the rename still resolve.
@@ -88,6 +93,25 @@ def main():
             yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
             now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             say(f"- {vid} ({ch}): privacy {now.get('privacyStatus')}, was due {cur.get('publishAt', 'none')}, now publishes at {now.get('publishAt', 'none')}")
+        elif act == "thumbnail":
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: thumbnail NOT set, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            if not os.path.isfile(it["file"]):
+                say(f"- {vid}: thumbnail NOT set, no file {it['file']}"); failed = True; continue
+            cur = yt.videos().list(part="status,processingDetails", id=vid).execute()["items"][0]
+            privacy = cur["status"].get("privacyStatus")
+            if privacy == "public" and not it.get("allowPublic"):
+                say(f"- {vid}: thumbnail NOT set, the video is public and the entry has no allowPublic"); failed = True; continue
+            # YouTube's rule for Shorts: set the thumbnail only once processing has succeeded
+            proc = cur.get("processingDetails", {}).get("processingStatus")
+            if proc != "succeeded":
+                say(f"- {vid}: thumbnail NOT set, processing is {proc!r}"); failed = True; continue
+            try:
+                res = yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(it["file"])).execute()
+            except HttpError as e:
+                say(f"- {vid}: thumbnail NOT set: {e.resp.status} {e._get_reason()}"); failed = True; continue
+            sizes = sorted((v.get("width", 0), v.get("height", 0)) for v in res.get("items", [{}])[0].values() if isinstance(v, dict))
+            say(f"- {vid} ({ch}, {privacy}): thumbnail set from {it['file']} ({sn['title']}); YouTube returned sizes {sizes}")
         else:
             say(f"- unknown action {act!r}"); failed = True
     sys.exit(1 if failed else 0)
