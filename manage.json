@@ -1,4 +1,9 @@
 [
-  {"channel": "ai", "videoId": "ySLK6xSFK9Y", "action": "thumbnail", "title": "I let 4 AIs run a town and one of them failed #ai #simulation #shorts", "file": "thumbs/covers/ShowdownEpisode.jpg", "allowPublic": true},
-  {"channel": "ai", "videoId": "xoV64hGGkqw", "action": "thumbnail", "title": "The AI town where greed was a death sentence #ai #experiment", "file": "thumbs/covers/ShowdownGpt.jpg", "allowPublic": true}
+  {
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
+  }
 ]
