@@ -63,3 +63,22 @@ to 4 in order, exactly the four finalists, and "winner" is the player ranked 1.
 Decided before the run: try 1 of each model, for each question, is the answer the video shows; tries 2 and 3
 only say how often a model made the same choice. If a try 1 is not valid, the video says so and shows that
 model's first valid try. The video says the AIs saw statistics and team records only.
+
+## Run heisman-1 (Dec 8 2026) and a correction to the check
+
+Run `heisman-1`: 24 calls, $0.17. All 12 "finalists" answers were valid. Of the 12 "open" answers the run marked
+only 4 valid, and that was the check's mistake, not the models':
+
+- The prompt says "Write every player's name and team exactly as they are written in the data", and the pack's
+  Team column prints "Utah (Big 12, 13-0)". Six answers copied that cell (and one wrote "Utah (Big 12)"). The check
+  only accepted the bare "Utah", so it refused them.
+- Fixed after the run (`same_team` in `heisman.py`): the team is right if it is the bare name or the name followed
+  by a bracket. Nothing else in the checks changed, and no model was asked again.
+- `heisman_recheck.py` checked the saved replies again and wrote `experiments/runs/heisman-1/recheck.json`: 22 of
+  24 valid. The try files and `summary.json` are left exactly as the run wrote them, so the first verdicts stay on
+  record.
+- Still not valid, under the rule written before the run: Grok's open tries 2 and 3, which each name one of their
+  own top four again under "next two out" (Darian Mensah in try 2, Noah Fifita in try 3).
+
+So the video shows try 1 of every model for both questions (all eight are valid), and counts over "all answers"
+are over the 10 valid open answers and the 12 finalists answers.

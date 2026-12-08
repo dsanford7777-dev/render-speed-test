@@ -156,6 +156,13 @@ SCHEMA_FINALISTS = _obj(["ranking", "winner", "winner_case", "best_game", "what_
     "winner": _s, "winner_case": _s, "best_game": _s, "what_mattered_most": _s, "summary": _s})
 
 
+def same_team(team, said, others=()):
+    """The reply names the player's team: the bare name ("Utah") or the name followed by a bracket, as the pack's Team
+    column prints it ("Utah (Big 12, 13-0)"), unless that is another team's own name ("Miami (OH)"). Until run heisman-1 only the bare name passed, which wrongly failed
+    replies that copied the Team column exactly, as the prompt asks. See README-heisman.md, "Correction"."""
+    return isinstance(said, str) and (said == team or (said.startswith(team + " (") and said not in others))
+
+
 def check_open(d, players):
     """Why a reply is not a usable top four (empty list = it is one). players: {name: team} of the pool."""
     if d is None:
@@ -170,7 +177,7 @@ def check_open(d, players):
     for x in t:
         if x.get("player") not in players:
             bad.append(f"not a player in the data: {x.get('player')}")
-        elif players[x["player"]] != x.get("team"):
+        elif not same_team(players[x["player"]], x.get("team"), set(players.values())):
             bad.append(f"{x['player']} plays for {players[x['player']]}, the reply says {x.get('team')}")
     if len(set(names)) != len(names):
         bad.append("a player is listed twice")
