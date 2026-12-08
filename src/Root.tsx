@@ -50,6 +50,7 @@ import { ShowdownEpisode, SHOWDOWN_EPISODE_FRAMES } from "./videos/showdownepiso
 import { ShowdownGemini, SHOWDOWN_GEMINI_FRAMES } from "./videos/showdowngemini/ShowdownGemini";
 import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
 import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
+import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
@@ -130,6 +131,7 @@ const ShowdownEpisodePadded = padded(ShowdownEpisode);
 const ShowdownGeminiPadded = padded(ShowdownGemini);
 const NoonsPadded = padded(Noons);
 const BusesPadded = padded(Buses);
+const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
 const CfpPadded = padded(Cfp);
 const BomberLongPadded = padded(BomberLong);
@@ -264,6 +266,8 @@ export const Root: React.FC = () => (<>
   <Composition id="NoonsPadded" component={NoonsPadded} durationInFrames={NOONS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Buses" component={Buses} durationInFrames={BUSES_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BusesPadded" component={BusesPadded} durationInFrames={BUSES_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Colvin" component={Colvin} durationInFrames={COLVIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ColvinPadded" component={ColvinPadded} durationInFrames={COLVIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="UncleSam" component={UncleSam} durationInFrames={UNCLESAM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="UncleSamPadded" component={UncleSamPadded} durationInFrames={UNCLESAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
