@@ -18,6 +18,10 @@ Reads manage.json: a list of actions, run in order:
       replies as the channel to the one top-level comment by that author containing those words. Refused when
       the video is not the channel's own, when no comment or more than one matches, or when the channel has
       already replied to it (so a second run posts nothing twice). Add "dryRun": true to see the match only.
+      "commentId" (as list_unanswered prints it) can replace "contains".
+  {"channel": ..., "action": "list_unanswered"}
+      no videoId: goes through every public video on the channel and prints, in full, each top-level comment
+      the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones
       Hearts can't be given through the API: do those in Studio.
 Credentials: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_SHORTS / YT_REFRESH_EXPLAINED (never printed).
 """
@@ -81,6 +85,8 @@ def threads(yt, vid):
                     if not rp:
                         break
             out.append({"id": top["id"], "author": top["snippet"].get("authorDisplayName", ""),
+                        "authorId": top["snippet"].get("authorChannelId", {}).get("value"),
+                        "at": top["snippet"].get("publishedAt", ""), "likes": top["snippet"].get("likeCount", 0),
                         "text": top["snippet"].get("textDisplay", ""), "replies": n, "repliers": repliers})
         page = res.get("nextPageToken")
         if not page:
@@ -92,8 +98,37 @@ def threads(yt, vid):
 def main():
     failed = False
     for it in json.load(open("manage.json", encoding="utf-8")):
-        ch, vid, act = it["channel"], it["videoId"], it["action"]
+        ch, vid, act = it["channel"], it.get("videoId"), it["action"]
         yt = client(ch)
+        if act == "list_unanswered":
+            me = my_channel(yt, ch)
+            ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            ids, page = [], None
+            while True:
+                res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+                ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+                page = res.get("nextPageToken")
+                if not page:
+                    break
+            vids = []
+            for i in range(0, len(ids), 50):
+                vids += yt.videos().list(part="snippet,status,statistics", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            cutoff = None
+            if it.get("sinceHours"):
+                from datetime import datetime, timedelta, timezone
+                cutoff = (datetime.now(timezone.utc) - timedelta(hours=it["sinceHours"])).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for v in vids:
+                if v["status"].get("privacyStatus") != "public":
+                    continue
+                try:
+                    ts = threads(yt, v["id"])
+                except HttpError as e:
+                    say(f"- {v['id']}: comments not readable: {e.resp.status} {e._get_reason()}"); continue
+                open_ = [t for t in ts if me not in t["repliers"] and t["authorId"] != me and (not cutoff or t["at"] >= cutoff)]
+                say(f"- {v['id']} ({v['snippet']['title']}): {len(ts)} top-level comments, {len(open_)} without a reply from the channel")
+                for t in open_:
+                    say(f"  - {t['id']} | {t['at']} | likes {t['likes']} | replies {t['replies']} | {t['author']} | {' '.join(t['text'].split())}")
+            continue
         found = yt.videos().list(part="snippet", id=vid).execute().get("items", [])
         if not found:
             say(f"- {vid} ({ch}): not found"); failed = True; continue
@@ -168,11 +203,12 @@ def main():
             me = my_channel(yt, ch)
             if sn.get("channelId") != me:
                 say(f"- {vid}: NOT replied, the video is not on the {ch} channel"); failed = True; continue
-            who, words = it["author"].lower(), " ".join(it["contains"].lower().split())
+            who, words = it["author"].lower(), " ".join(it.get("contains", "").lower().split())
             hits = [t for t in threads(yt, vid)
-                    if t["author"].lower() == who and words in " ".join(t["text"].lower().split())]
-            if len(hits) != 1:
-                say(f"- {vid}: NOT replied to {it['author']}, {len(hits)} comments match {it['contains']!r}"); failed = True; continue
+                    if t["author"].lower() == who and words in " ".join(t["text"].lower().split())
+                    and it.get("commentId") in (None, t["id"])]
+            if len(hits) != 1 or not (words or it.get("commentId")):
+                say(f"- {vid}: NOT replied to {it['author']}, {len(hits)} comments match {it.get('contains') or it.get('commentId')!r}"); failed = True; continue
             t = hits[0]
             if me in t["repliers"]:
                 say(f"- {vid}: NOT replied to {it['author']}, the channel already replied to that comment"); continue
