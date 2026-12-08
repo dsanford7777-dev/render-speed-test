@@ -12,6 +12,13 @@ Reads manage.json: a list of actions, run in order:
   {"channel": ..., "videoId": "...", "action": "thumbnail", "title": "<exact current title>", "file": "thumbs/covers/<Name>.jpg"}
       sets the custom thumbnail (for a Short: its cover on the channel page), only if its title matches exactly;
       a public video is refused unless the entry also has "allowPublic": true
+  {"channel": ..., "videoId": "...", "action": "list_comments"}
+      prints every top-level comment on the video (author, replies, whether the channel has replied, first words)
+  {"channel": ..., "videoId": "...", "action": "reply", "author": "@handle", "contains": "<words from the comment>", "text": "..."}
+      replies as the channel to the one top-level comment by that author containing those words. Refused when
+      the video is not the channel's own, when no comment or more than one matches, or when the channel has
+      already replied to it (so a second run posts nothing twice). Add "dryRun": true to see the match only.
+      Hearts can't be given through the API: do those in Studio.
 Credentials: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_SHORTS / YT_REFRESH_EXPLAINED (never printed).
 """
 import json
@@ -42,6 +49,44 @@ def client(channel):
                         client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
                         token_uri="https://oauth2.googleapis.com/token")
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+_threads, _mine = {}, {}
+
+
+def my_channel(yt, ch):
+    if ch not in _mine:
+        _mine[ch] = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    return _mine[ch]
+
+
+def threads(yt, vid):
+    """Every top-level comment on the video, with the ids of the channels that replied to it."""
+    if vid in _threads:
+        return _threads[vid]
+    out, page = [], None
+    while True:
+        res = yt.commentThreads().list(part="snippet,replies", videoId=vid, maxResults=100, order="time",
+                                       textFormat="plainText", pageToken=page).execute()
+        for t in res.get("items", []):
+            top = t["snippet"]["topLevelComment"]
+            repliers = [r["snippet"].get("authorChannelId", {}).get("value") for r in t.get("replies", {}).get("comments", [])]
+            n = t["snippet"].get("totalReplyCount", 0)
+            if n > len(repliers):  # the thread only carries a few replies: fetch them all
+                repliers, rp = [], None
+                while True:
+                    rr = yt.comments().list(part="snippet", parentId=top["id"], maxResults=100, pageToken=rp).execute()
+                    repliers += [r["snippet"].get("authorChannelId", {}).get("value") for r in rr.get("items", [])]
+                    rp = rr.get("nextPageToken")
+                    if not rp:
+                        break
+            out.append({"id": top["id"], "author": top["snippet"].get("authorDisplayName", ""),
+                        "text": top["snippet"].get("textDisplay", ""), "replies": n, "repliers": repliers})
+        page = res.get("nextPageToken")
+        if not page:
+            break
+    _threads[vid] = out
+    return out
 
 
 def main():
@@ -112,6 +157,33 @@ def main():
                 say(f"- {vid}: thumbnail NOT set: {e.resp.status} {e._get_reason()}"); failed = True; continue
             sizes = sorted((v.get("width", 0), v.get("height", 0)) for v in res.get("items", [{}])[0].values() if isinstance(v, dict))
             say(f"- {vid} ({ch}, {privacy}): thumbnail set from {it['file']} ({sn['title']}); YouTube returned sizes {sizes}")
+        elif act == "list_comments":
+            me = my_channel(yt, ch)
+            ts = threads(yt, vid)
+            say(f"- {vid} ({ch}): {len(ts)} top-level comments ({sn['title']})")
+            for t in ts:
+                mark = "replied" if me in t["repliers"] else "-"
+                say(f"  - {t['author']} | replies {t['replies']} | {mark} | {' '.join(t['text'].split())[:70]}")
+        elif act == "reply":
+            me = my_channel(yt, ch)
+            if sn.get("channelId") != me:
+                say(f"- {vid}: NOT replied, the video is not on the {ch} channel"); failed = True; continue
+            who, words = it["author"].lower(), " ".join(it["contains"].lower().split())
+            hits = [t for t in threads(yt, vid)
+                    if t["author"].lower() == who and words in " ".join(t["text"].lower().split())]
+            if len(hits) != 1:
+                say(f"- {vid}: NOT replied to {it['author']}, {len(hits)} comments match {it['contains']!r}"); failed = True; continue
+            t = hits[0]
+            if me in t["repliers"]:
+                say(f"- {vid}: NOT replied to {it['author']}, the channel already replied to that comment"); continue
+            if it.get("dryRun"):
+                say(f"- {vid}: would reply to {t['author']} ({' '.join(t['text'].split())[:60]!r}) with {it['text']!r}"); continue
+            try:
+                yt.comments().insert(part="snippet", body={"snippet": {"parentId": t["id"], "textOriginal": it["text"]}}).execute()
+            except HttpError as e:
+                say(f"- {vid}: reply to {it['author']} FAILED: {e.resp.status} {e._get_reason()}"); failed = True; continue
+            t["repliers"].append(me)
+            say(f"- {vid} ({ch}): replied to {t['author']} ({' '.join(t['text'].split())[:60]!r}) with {it['text']!r}")
         else:
             say(f"- unknown action {act!r}"); failed = True
     sys.exit(1 if failed else 0)
