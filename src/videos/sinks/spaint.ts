@@ -65,9 +65,11 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     arrow(280, 70, "INTO|THE SINKS", false); arrow(740, 150, "OUT OF|THE RISE", true);
     // a thermometer: warmer. It stands low in its own clear column at the right (no word above, beside or below it), so the
     // push-in on it (shot 21) holds only the thermometer: a frame that also took in the words cut them at its edges
-    const tx = 1150; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 500, 52, 250, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 760, 44, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
-    g.fillStyle = RED; g.fillRect(tx - 12, 580, 24, 170);
-    for (let k = 0; k < 5; k++) { g.fillStyle = INKC; g.fillRect(tx + 26, 525 + k * 42, 22, 5); }
+    // (short and stout, low in the column: in shot 19 the presenter stands in front of this column, and a tall thermometer's top
+    // stuck up out of his head like an antenna, Sinks review 7; now his head hides all of it there)
+    const tx = 1150; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 30, 618, 60, 170, 30); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 792, 46, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
+    g.fillStyle = RED; g.fillRect(tx - 14, 660, 28, 130);
+    for (let k = 0; k < 3; k++) { g.fillStyle = INKC; g.fillRect(tx + 30, 640 + k * 40, 22, 5); }
     return;
   }
   fitText(g, "MADISON LIMESTONE", 650, 96, 64, 1100, INKC);
@@ -75,8 +77,16 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
   const sy = 260; g.fillStyle = "#7a9a5a"; g.fillRect(60, sy - 24, 1180, 24);
   // the layers
   for (let k = 0; k < 6; k++) { g.fillStyle = ["#d8ccb0", "#c8b896", "#d2c4a6", "#bcab8a", "#cdbf9f", "#b8a684"][k]; g.fillRect(60, sy + k * 90, 1180, 90); g.fillStyle = "rgba(60,44,30,0.4)"; g.fillRect(60, sy + k * 90, 1180, 4); }
-  // cracks all through it
-  g.strokeStyle = "rgba(40,30,24,0.85)"; g.lineWidth = 5; for (let i = 0; i < 26; i++) { let x = 120 + r() * 1060, y = sy + 20 + r() * 500; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 6; q++) { x += (r() - 0.5) * 120; y += (r() - 0.5) * 70; g.lineTo(x, Math.max(sy + 10, Math.min(sy + 530, y))); } g.stroke(); }
+  // the cracks: one connected, winding crack from the Sinks down through the beds and up again to the Rise, a few side cracks
+  // branching off it, the water (blue) running along it. (Sinks review 7: scattered unconnected scribbles showed nothing
+  // "winding" from one to the other and read as doodles in the close-up)
+  const PATH: [number, number][] = [[220, 330], [252, 398], [204, 456], [246, 526], [332, 566], [398, 642], [470, 700], [562, 742], [662, 752], [760, 734], [850, 700], [930, 722], [1010, 692], [1098, 660], [1122, 590], [1082, 522], [1102, 452], [1064, 396], [1060, 350]];
+  const BR: [number, number][][] = [[[332, 566], [362, 492], [338, 428]], [[204, 456], [138, 474], [104, 520]], [[562, 742], [598, 790]], [[850, 700], [882, 622], [862, 560]], [[1122, 590], [1182, 612]], [[470, 700], [432, 772]]];
+  const curve = (pts: [number, number][]) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } const e = pts[pts.length - 1]; g.lineTo(e[0], e[1]); g.stroke(); };
+  g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "rgba(40,30,24,0.9)";
+  g.lineWidth = 8; for (const b of BR) curve(b);
+  g.lineWidth = 18; curve(PATH);
+  g.strokeStyle = BLUE; g.lineWidth = 7; curve(PATH);
   // the river going in, the pool coming up
   g.fillStyle = BLUE; g.beginPath(); g.moveTo(180, sy - 24); g.lineTo(260, sy - 24); g.lineTo(236, sy + 70); g.lineTo(204, sy + 70); g.closePath(); g.fill();
   g.beginPath(); g.ellipse(1060, sy - 12, 90, 22, 0, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(1040, sy); g.lineTo(1080, sy); g.lineTo(1074, sy + 90); g.lineTo(1046, sy + 90); g.closePath(); g.fill();

@@ -50,7 +50,9 @@ const OUT: Record<string, Who> = {
   // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
   // (both with a high hairline and the brows a little nearer the eyes: with the default the brows sat up on the hair and the
   // fringe cut the tops of the eyes, the hair a cap with brows painted on it, Sinks review 6)
-  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
+  // (Sinks review 7: on his blond hair the default brows were near-black ink wedges slanting down to his nose over a grin, a
+  // smug or cross look: brows in his moustache's sandy brown, level, never a V)
+  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a", browCol: "#a87a44", browLevel: true }, 901, "sci1"),
   sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
   // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
   // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
@@ -138,7 +140,7 @@ export class SkWorld {
     if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.feet = (st.people ?? []).map((q) => q.p); this.grass.update(cam);
       const flood = !!st.flood, ox = SET.canyon[0];
       // the river: its flow, its level, the dye in it; the Rise: its dye bloom
-      C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.8 : 1;
+      C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.0 : 1; // (Sinks review 7: at 1.8 the flood's crests stood up as stacked steps)
       C.river.position.y = WATER_Y; C.river.visible = !flood; void FLOOD_Y;
       const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0);
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
@@ -218,7 +220,7 @@ export class SkWorld {
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.ride ? q.ride.tilt ?? 0 : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air && !q.ride; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      act.caster.visible = !q.air && !q.ride && !q.noCast; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, L.sunI <= 0 || LAMPLIT.has(light) ? Math.atan2(key[0] - q.p[0], key[2] - q.p[2]) : Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
