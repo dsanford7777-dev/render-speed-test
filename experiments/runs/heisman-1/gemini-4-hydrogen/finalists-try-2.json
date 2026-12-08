@@ -1,0 +1,53 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "question": "finalists",
+ "try": 2,
+ "prompt_sha256": "90e4106e762c54a40fe81e655cd4b94fa38a8d401e1361b8676e73d7fb5c736f",
+ "asked_at": "2026-12-08T07:46:56Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"ranking\": [\n    {\n      \"rank\": 1,\n      \"player\": \"Devon Dampier\",\n      \"why\": \"Led Utah to 13-0 with 4,096 total yards and 45 touchdowns (33 passing, 12 rushing), capped by a Big 12 title.\"\n    },\n    {\n      \"rank\": 2,\n      \"player\": \"Darian Mensah\",\n      \"why\": \"Posted an elite 76.1% completion rate, 3,970 passing yards, 36 touchdowns, and a 180.3 rating, though Miami finished 11-2.\"\n    },\n    {\n      \"rank\": 3,\n      \"player\": \"Gio Lopez\",\n      \"why\": \"Guided Wake Forest to a 12-1 ACC title with 37 total touchdowns and just 2 interceptions on 9.9 yards per attempt.\"\n    },\n    {\n      \"rank\": 4,\n      \"player\": \"Jeremiah Smith\",\n      \"why\": \"Dominated at receiver with 94 catches, 1,572 yards, and 20 touchdowns, but Ohio State's 8-4 record limits his case.\"\n    }\n  ],\n  \"winner\": \"Devon Dampier\",\n  \"winner_case\": \"Devon Dampier edges out Darian Mensah because he carried Utah to an undefeated 13-0 season and a conference championship while accounting for 45 total touchdowns. Mensah had slightly higher passing efficiency, but Dampier's 767 rushing yards, 12 rushing scores, and clutch 34-33 Big 12 title victory separate him.\",\n  \"best_game\": \"On December 4, 2026, against 11-2 Texas Tech in the Big 12 Championship, Devon Dampier threw for 401 yards and 4 touchdowns while rushing for 94 yards and another score in a 34-33 win.\",\n  \"what_mattered_most\": \"Total dual-threat production combined with undefeated team success and championship-game performance weighed most heavily.\",\n  \"summary\": \"With 4,096 total yards, 45 touchdowns, and an undefeated 13-0 Big 12 championship season, Utah's Devon Dampier is your 2026 Heisman Trophy winner.\"\n}",
+ "parsed": {
+  "ranking": [
+   {
+    "rank": 1,
+    "player": "Devon Dampier",
+    "why": "Led Utah to 13-0 with 4,096 total yards and 45 touchdowns (33 passing, 12 rushing), capped by a Big 12 title."
+   },
+   {
+    "rank": 2,
+    "player": "Darian Mensah",
+    "why": "Posted an elite 76.1% completion rate, 3,970 passing yards, 36 touchdowns, and a 180.3 rating, though Miami finished 11-2."
+   },
+   {
+    "rank": 3,
+    "player": "Gio Lopez",
+    "why": "Guided Wake Forest to a 12-1 ACC title with 37 total touchdowns and just 2 interceptions on 9.9 yards per attempt."
+   },
+   {
+    "rank": 4,
+    "player": "Jeremiah Smith",
+    "why": "Dominated at receiver with 94 catches, 1,572 yards, and 20 touchdowns, but Ohio State's 8-4 record limits his case."
+   }
+  ],
+  "winner": "Devon Dampier",
+  "winner_case": "Devon Dampier edges out Darian Mensah because he carried Utah to an undefeated 13-0 season and a conference championship while accounting for 45 total touchdowns. Mensah had slightly higher passing efficiency, but Dampier's 767 rushing yards, 12 rushing scores, and clutch 34-33 Big 12 title victory separate him.",
+  "best_game": "On December 4, 2026, against 11-2 Texas Tech in the Big 12 Championship, Devon Dampier threw for 401 yards and 4 touchdowns while rushing for 94 yards and another score in a 34-33 win.",
+  "what_mattered_most": "Total dual-threat production combined with undefeated team success and championship-game performance weighed most heavily.",
+  "summary": "With 4,096 total yards, 45 touchdowns, and an undefeated 13-0 Big 12 championship season, Utah's Devon Dampier is your 2026 Heisman Trophy winner."
+ },
+ "input_tokens": 3894,
+ "output_tokens": 1765,
+ "usd": 0.00765,
+ "raw_usage": {
+  "completion_tokens": 1765,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1227
+  },
+  "prompt_tokens": 3894,
+  "total_tokens": 5659
+ },
+ "seconds": 25.0
+}
