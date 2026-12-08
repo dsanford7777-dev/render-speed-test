@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "qtQ_wK8tOZk",
+    "release": "HeisSmith-20261208-0906",
+    "asset": "HeisSmith.mp4",
+    "publishAt": "2026-12-10T22:00:00Z",
+    "title": "The Heisman Favorite Finished Last With 3 of 4 AIs #ai #shorts",
+    "caption": "The Heisman Favorite Finished Last With 3 of 4 AIs #ai\n\nJeremiah Smith is the betting favorite to win the Heisman on Saturday, December 12. We showed four AI models the four real finalists, every stat and every game, and asked them to rank the four. Three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
