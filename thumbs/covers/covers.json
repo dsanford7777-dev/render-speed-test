@@ -1,0 +1,185 @@
+{
+  "Heisman": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PICKS THE",
+        "w"
+      ],
+      [
+        "HEISMAN",
+        "y"
+      ]
+    ],
+    "strip": "NONE TOOK THE FAVORITE"
+  },
+  "HeisSmith": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "HEISMAN",
+        "w"
+      ],
+      [
+        "FAVORITE",
+        "y"
+      ]
+    ],
+    "strip": "LAST ON 11 OF 12 AI BALLOTS"
+  },
+  "HeisStock": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "HEISMAN",
+        "w"
+      ],
+      [
+        "SNUB?",
+        "y"
+      ]
+    ],
+    "strip": "3 AIs PICKED A NON-FINALIST"
+  },
+  "CfpAla": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "ALABAMA IN A",
+        "w"
+      ],
+      [
+        "24-TEAM",
+        "y"
+      ],
+      [
+        "PLAYOFF",
+        "y"
+      ]
+    ],
+    "strip": "MADE ALL 11 AI BRACKETS"
+  },
+  "CfpUtah": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "13-0 UTAH IN A",
+        "w"
+      ],
+      [
+        "24-TEAM",
+        "y"
+      ],
+      [
+        "PLAYOFF",
+        "y"
+      ]
+    ],
+    "strip": "0 TITLES IN 11 AI BRACKETS"
+  },
+  "ClaudeTeacher": {
+    "theme": "town",
+    "kicker": "AI TOWN · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "TEACHER",
+        "y"
+      ]
+    ],
+    "strip": "GAVE AWAY HIS LAST MEAL",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "GptRobber": {
+    "theme": "town",
+    "kicker": "AI TOWN · GPT",
+    "lines": [
+      [
+        "GPT'S",
+        "w"
+      ],
+      [
+        "ROBBER",
+        "y"
+      ]
+    ],
+    "strip": "ROBBED THE GROCER 5 TIMES",
+    "focus": [
+      0.5,
+      0.49
+    ]
+  },
+  "GeminiDoctor": {
+    "theme": "town",
+    "kicker": "AI TOWN · GEMINI",
+    "lines": [
+      [
+        "GEMINI'S",
+        "w"
+      ],
+      [
+        "DOCTOR",
+        "y"
+      ]
+    ],
+    "strip": "GAVE IT ALL AWAY. DIED FIRST.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "ClaudeFire": {
+    "theme": "town",
+    "kicker": "AI TOWN · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "FIREFIGHTER",
+        "y"
+      ]
+    ],
+    "strip": "TOOK 1 CREDIT. FINED 69.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "Montreal": {
+    "theme": "town",
+    "kicker": "AI TOWN · 4 AIs",
+    "lines": [
+      [
+        "TOWN WITH",
+        "w"
+      ],
+      [
+        "NO POLICE",
+        "y"
+      ]
+    ],
+    "strip": "444 CRIMES. MORE SURVIVED.",
+    "focus": [
+      0.25,
+      0.47
+    ],
+    "at": [
+      0.5,
+      0.56
+    ],
+    "zoom": 1.7
+  }
+}
