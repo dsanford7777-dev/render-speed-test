@@ -44,6 +44,19 @@ export function buildYard(): YardSet {
   const dm = lam("usDirt", () => ({ map: rep(dirtTex("usDirtT", "#a88a62", false), 6, 6), color: "#e8dcc4" }));
   { const m = new THREE.Mesh(sheet(DIRT.x0, DIRT.x1, DIRT.z0, DIRT.z1 + 0.5, 120, 80, (x, z) => yardY(x, z) + 0.02, 1), dm); m.receiveShadow = true; G.add(m); }
   { const m = new THREE.Mesh(sheet(CAMP.x - 34, CAMP.x + 34, -20, CAMP.z + CAMP.rows * CAMP.dz + 4, 120, 80, (x, z) => yardY(x, z) + 0.02, 1), dm); m.receiveShadow = true; G.add(m); }
+  // ---- the yard's near ground is never bare (review 4): pebbles, loose straw, dropped planks and hoops, and two worn
+  // wagon ruts, all low enough never to hide anyone's feet ----
+  { let sd = 90211; const rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const peb = [M("usPeb1", "#8a7a62"), M("usPeb2", "#b8a88a"), M("usPeb3", "#6a5e4e")], straw = M("usStraw", "#e8cc78"), straw2 = M("usStraw2", "#c8a858"), plank = M("usPlank", "#8a6a44"), hoop = M("usHoop", "#3a3430"), rut = M("usRut", "#8e7452");
+    const ok = (x: number, z: number) => z < SHOP.z - 0.7 && !(x > 2.0 && x < 6.0 && z > 9.6);
+    for (let i = 0; i < 2600; i++) { const x = DIRT.x0 + 1 + rr() * (DIRT.x1 - DIRT.x0 - 2), z = DIRT.z0 + 1 + rr() * (DIRT.z1 - DIRT.z0 - 1.5); if (!ok(x, z)) continue;
+      const r = 0.025 + 0.06 * rr() * rr(), g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(), 0.45, 1 + 0.6 * rr()); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.02 + r * 0.2, z); b.add(g, peb[i % 3]); }
+    for (let i = 0; i < 3200; i++) { const cx = DIRT.x0 + 1 + rr() * (DIRT.x1 - DIRT.x0 - 2), cz = DIRT.z0 + 1 + rr() * (DIRT.z1 - DIRT.z0 - 1.5); if (!ok(cx, cz)) continue;
+      const g = new THREE.BoxGeometry(0.1 + 0.12 * rr(), 0.008, 0.012); g.rotateY(rr() * 6.3); g.rotateZ((rr() - 0.5) * 0.3); g.translate(cx, yardY(cx, cz) + 0.03, cz); b.add(g, i % 2 ? straw : straw2); }
+    for (let i = 0; i < 60; i++) { const x = DIRT.x0 + 2 + rr() * (DIRT.x1 - DIRT.x0 - 4), z = DIRT.z0 + 2 + rr() * (DIRT.z1 - DIRT.z0 - 3); if (!ok(x, z) || Math.abs(x) < 2.2) continue;
+      if (i % 3) { const g = new THREE.BoxGeometry(0.9 + 0.6 * rr(), 0.035, 0.16); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.035, z); b.add(g, plank); }
+      else { const g = new THREE.TorusGeometry(0.28, 0.012, 4, 24); g.rotateX(Math.PI / 2); g.translate(x, yardY(x, z) + 0.03, z); b.add(g, hoop); } }
+    for (const z0 of [1.6, 3.1]) for (let x = DIRT.x0 + 1; x < DIRT.x1 - 1; x += 0.8) { const z = z0 + 0.08 * Math.sin(x * 0.4), g = new THREE.BoxGeometry(0.84, 0.006, 0.2 + 0.05 * Math.sin(x * 1.7)); g.translate(x + 0.4, yardY(x, z) + 0.025, z); b.add(g, rut); } }
   const brk = lam("usBrick", () => ({ map: rep(brick(), 6, 3), color: "#c88a70" })), stone = M("usStone", "#c8c0ac"), roofM = M("usRoof", "#4a4048"), trim = M("usTrim", "#efe8d8");
   const wood = lam("usDoor", () => ({ map: rep(planksHD(), 1, 1), color: "#8a6440" })), dark = new THREE.Color(0.14, 0.15, 0.18);
   // ---- the packing house: two storeys of brick on a stone footing, a gable roof along the street, double wooden doors

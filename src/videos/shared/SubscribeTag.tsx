@@ -114,6 +114,9 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
       if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
       else if (d < tap) { const k = (d - (tap - 3)) / 3; hand = [up[0] + (tx - up[0]) * k, up[1] + (ty - up[1]) * k]; }
       else hand = [tx, ty];
+      // with a reach, the arm is never longer than that at any frame: as he lands after the smack the hand comes away from the
+      // button with him (Sinks review 7: held on the button while he dropped, the arm stretched to two thirds of his height)
+      if (reach !== undefined) { const ax = hand[0] - SX, ay = hand[1] - SY, al = Math.hypot(ax, ay); if (al > reach) hand = [SX + (ax / al) * reach, SY + (ay / al) * reach]; }
       bodyFront(p, o, { mode: "stand", facing: 1, expr: d < tap ? "stern" : "laugh", hands: { r: hand }, seed, tilt: d >= tap && d < tap + 4 ? 0.05 : 0 });
       // palm faces the button: fingers point away from the shoulder
       const sx = 380, sy = 600, ang = Math.atan2(hand[1] - sy, hand[0] - sx) + Math.PI / 2;
