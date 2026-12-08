@@ -53,6 +53,8 @@ import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { CfpBig, CFPBIG_FRAMES } from "./videos/cfpbig/CfpBig";
+import { CfpAla, CFPALA_FRAMES } from "./videos/cfpala/CfpAla";
+import { CfpUtah, CFPUTAH_FRAMES } from "./videos/cfputah/CfpUtah";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -134,6 +136,8 @@ const BusesPadded = padded(Buses);
 const UncleSamPadded = padded(UncleSam);
 const CfpPadded = padded(Cfp);
 const CfpBigPadded = padded(CfpBig);
+const CfpAlaPadded = padded(CfpAla);
+const CfpUtahPadded = padded(CfpUtah);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -272,6 +276,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CfpBig" component={CfpBig} durationInFrames={CFPBIG_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpBigPadded" component={CfpBigPadded} durationInFrames={CFPBIG_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="CfpAla" component={CfpAla} durationInFrames={CFPALA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CfpAlaPadded" component={CfpAlaPadded} durationInFrames={CFPALA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="CfpUtah" component={CfpUtah} durationInFrames={CFPUTAH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CfpUtahPadded" component={CfpUtahPadded} durationInFrames={CFPUTAH_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
