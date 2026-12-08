@@ -48,7 +48,12 @@ def main():
         if not found:
             say(f"- {vid} ({ch}): not found"); failed = True; continue
         sn = found[0]["snippet"]
-        if act == "delete":
+        if act == "status":
+            # read only: privacy, schedule and processing state
+            v = yt.videos().list(part="status,processingDetails", id=vid).execute()["items"][0]
+            st, pr = v["status"], v.get("processingDetails", {})
+            say(f"- {vid} ({ch}): {sn['title']!r}: privacy {st.get('privacyStatus')}, publish at {st.get('publishAt', 'none')}, upload {st.get('uploadStatus')}, processing {pr.get('processingStatus')}")
+        elif act == "delete":
             if sn["title"] != it.get("title"):
                 say(f"- {vid}: NOT deleted, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
             yt.videos().delete(id=vid).execute()
