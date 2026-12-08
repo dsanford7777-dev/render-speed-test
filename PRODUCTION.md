@@ -221,6 +221,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Calm water has no moving flecks (`uFleck` 0 on the Rise): long white streaks on still water read as rain or scratches.
 - "Warmer" is a comparison: two labelled thermometers, IN low and blue, OUT high and red, side by side, the push framing both and their labels above the captions; and still hidden whole behind the presenter in the shot where he stands in front of them (check every frame of his shot at full size).
 
+**Ninth Sinks review (Dec 8: 6 faults)**
+- Why the eighth round's cave-water fix failed in shots 1, 2, 4 and 5: its mirror of the dark opening was cut off 3-22 m out from the face and capped at 0.8. From a low camera 30-80 m off, those metres squeeze into a few pixels, and the shading is linear while the screen is not (0.8 darker in linear light is only about half as dark on screen), so lit water still met the black on a line. Seen from far off (`far` in `riverMat`, `sinks/ssets.ts`), the mirror is worked out from the pixel's own view ray mirrored in the water's level plane (never from the displaced hit point, which jumps at every crest's silhouette, nor from ripples read off it), as wide as the black, black at the waterline and lightening evenly in screen terms with the height it shows: a soft band as tall as the arch. Close cameras keep the eighth round's weaker mirror, or the frame goes past the near-black limit.
+- The calm water at a dark opening reaches further out the lower and further off the camera is (`calmL`); a high camera keeps its waves.
+- A line of shader code inside a `//` comment does nothing: the glint was never darkened under the arch. Check that every "fix" line is really live.
+- Measure a cave edge on columns starting in the black and running down into the water: the rise per 8 px stays under about 40 (the open water's own ripple bands run 20-60 on their own).
+- Dyed water keeps the water's surface: the ripples' lit and shaded faces, a fine moving ripple of light, small irregular glints; and no depth blur on a dye shot (it smeared the ripples flat). A plume poured from a bank is a thread where the stream lands, rounded upstream, widening about 0.16 m per metre, and only drawn to the river's middle far down.
+- A jug held in front of a flat card figure hides the hands drawn behind it: put each hand just outside the prop's outline as the camera sees it (offset along the camera's right, not world x), and centre the prop on him so his arms run down beside his coat.
+- Flecks and flood foam near the camera are short (0.3-0.9 m) and fade out within several metres of the lens: 2.5 m streaks seen from 3 m away ran 400-800 px as rain or scratches.
+- A close-up on a board item is planned so the whole item (the "?" and the entire crack) fits between the pill's bottom and 61 %; move or resize the item on the page if the camera alone cannot.
+- Check every corner of a wide shot for the end of a set piece: aimed at the rib's end, the flood shot showed it as a straight-edged wedge against a hazy wall. Aim so the face runs out past the frame.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

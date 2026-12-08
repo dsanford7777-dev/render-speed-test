@@ -97,7 +97,9 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
   // the river going in, the pool coming up
   g.fillStyle = BLUE; g.beginPath(); g.moveTo(180, sy - 24); g.lineTo(260, sy - 24); g.lineTo(236, sy + 70); g.lineTo(204, sy + 70); g.closePath(); g.fill();
   g.beginPath(); g.ellipse(1060, sy - 12, 90, 22, 0, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(1040, sy); g.lineTo(1080, sy); g.lineTo(1074, sy + 90); g.lineTo(1046, sy + 90); g.closePath(); g.fill();
-  fitText(g, "?", 650, sy + 300, 220, 220, RED);
+  // (a little lower and smaller, just over the crack's lowest bend: the close-up then holds the "?" and the whole crack
+  // between the pill and the captions, Sinks review 9)
+  fitText(g, "?", 650, sy + 340, 190, 190, RED);
 });
 
 /** limestone face in layers: warm cream-grey beds, dark seams between them, pits and streaks (tile it on a cliff face) */

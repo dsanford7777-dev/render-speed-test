@@ -235,16 +235,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // is held out in front, on the side toward his colleague, who stands a step nearer and has his hand on it: the dye)
   // (Sinks review 8: held up at his shoulder the jug hid his short reaching arm, so his arms seemed to hang empty and the jug
   // to float. Now he holds it low in front of his chest in both hands, one either side of it, his colleague's hand on its neck)
-  sci: (s, f) => { const JUG = add(S1, -0.12, 0.88, -0.32), S2n = gC(BANKX - 0.8, 15.35), mid = L3(S1, S2n, 0.5);
+  // (Sinks review 9: his hands sat 0.15 m either side of the jug's middle, inside its silhouette as the camera sees it; drawn on
+  // his card behind the jug, both hands and the ends of his arms were hidden and the jug floated. Now each hand grips a side
+  // just outside the jug's outline across the camera's view, so both show, fingers on its edge)
+  // (and the jug is centred in front of him, so his arms run down beside his coat to its sides, not behind it)
+  sci: (s, f) => { const S2n = gC(BANKX - 0.68, 15.38), mid = L3(S1, S2n, 0.5);
+    const cx = mid[0] + 1.3 - S1[0], cz = mid[2] - 7.15 - S1[2], cl = Math.hypot(cx, cz), Rx = cz / cl, Rz = -cx / cl, G = 0.185;
+    const JUG = add(S1, 0.3 * cx / cl - 0.04 * Rx, 0.86, 0.3 * cz / cl - 0.04 * Rz);
     return { light: "canyon", dof: 0.4, focus: head(mid), jug: { p: JUG, tilt: 0, yaw: 0, pour: false },
-      people: [P("sci1", S1, "smile", -1, { hw: [add(JUG, 0.15, -0.04, 0), add(JUG, -0.15, -0.04, 0)], heading: FACE_N + 0.6 }), P("sci2", S2n, "smile", 1, { hw: [add(JUG, -0.07, 0.2, 0)], heading: FACE_N + 0.6 })],
+      people: [P("sci1", S1, "smile", -1, { hw: [add(JUG, G * Rx, -0.02, G * Rz), add(JUG, -G * Rx, -0.02, -G * Rz)], heading: FACE_N + 0.6 }), P("sci2", S2n, "smile", 1, { hw: [add(JUG, -0.07, 0.2, 0)], heading: FACE_N + 0.6 })],
       // (Sinks review 7: aimed at their heads the jug and the hands on it sat in the caption band; aimed lower, the two men ride
       // up the frame and the jug and both hands sit above 58 %)
       cam: kick(mv(s, f, { pos: add(mid, 1.4, 1.8, -7.4), look: add(mid, -0.2, 1.02, 0), fov: 46, roll: 0.03 }, { pos: add(mid, 1.2, 1.75, -6.9), look: add(mid, -0.2, 1.02, 0), fov: 46, roll: -0.02 }), f, W(4, "1983"), 0.8),
       subjects: [["the scientist", head(S1), 0.25], ["his colleague", head(S2n), 0.25]] }; },
   // ...poured bright red dye into the Sinks...: the jug tipped, the red stream, the red running off toward the cave
   dye: (s, f) => { const k = smooth((f - s.a) / 6), hand = add(S1, 0.42, 1.05, -0.1), front = 16.5 + Math.max(0, f - s.a - 3) * 0.28;
-    return { light: "canyon", dof: 0.2, focus: POUR_TO, jug: { p: add(hand, 0.12, 0.08, 0), tilt: -1.75 * k, yaw: 0, pour: k > 0.8, to: POUR_TO }, dye: { z0: 12, front, a: smooth((f - s.a - 4) / 6), from: POUR_AT },
+    // (no depth blur: at 0.2 the plume and the river's ripples beyond the pour point were smeared flat, Sinks review 9)
+    return { light: "canyon", dof: 0, focus: POUR_TO, jug: { p: add(hand, 0.12, 0.08, 0), tilt: -1.75 * k, yaw: 0, pour: k > 0.8, to: POUR_TO }, dye: { z0: 12, front, a: smooth((f - s.a - 4) / 6), from: POUR_AT },
       // (smiling, as in shot 12: "set" brows read cross)
       people: [P("sci1", S1, "smile", 1, { hw: [hand], heading: FACE_N + 0.6 }), P("sci2", gC(BANKX - 1.7, 14.9), "smile", 1, { heading: FACE_N + 0.6, extra: true })],
       cam: mv(s, f, { pos: add(S1, 1.7, 3.4, -4.9), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, -0.55, 0), fov: 56, roll: -0.04 }, { pos: add(S1, 1.5, 3.2, -4.4), look: add(L3(add(S1, 0, 1.0, 0), POUR_TO, 0.4), 0, -0.55, 0), fov: 56, roll: 0.03 }),
@@ -303,7 +310,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the board", BOARD, 0.3], ["the geologist", head(GEO_ROCK), 0.25]] }),
   // ...over 300 million years old,: in close on the cracks and the "?"
   deep: (s, f) => ({ light: "board", dof: 0, focus: add(BOARD, 0, -0.05, 0), page: "rock", key: KEY, // (the "?" sits between the 300 MILLION pill and the captions: the pill covered its top; the title stays out of the frame)
-    cam: kick(mv(s, f, { pos: add(BOARD, -0.15, -0.33, -2.55), look: add(BOARD, 0, -0.33, 0), fov: 40, roll: -0.02 }, { pos: add(BOARD, -0.05, -0.33, -2.4), look: add(BOARD, 0, -0.33, 0), fov: 40, roll: 0.015 }), f, W(9, "300"), 0.9),
+    // (Sinks review 9: from 2.4 m the water-filled crack ran through the caption band, y 1100-1320, under "OVER 300 MILLION".
+    // From 2.8-2.95 m, aimed lower, with the "?" drawn a little lower and smaller, the "?" and the whole crack fit between the
+    // pill's bottom and the captions' 61 %)
+    cam: kick(mv(s, f, { pos: add(BOARD, -0.15, -0.495, -2.95), look: add(BOARD, 0, -0.495, 0), fov: 40, roll: -0.02 }, { pos: add(BOARD, -0.05, -0.495, -2.8), look: add(BOARD, 0, -0.495, 0), fov: 40, roll: 0.015 }), f, W(9, "300"), 0.9),
     subjects: [["the cracks", add(BOARD, 0, -0.05, 0), 0.4]] }),
   // ...where no one can follow.: into the cave mouth until the dark fills the frame
   // (Sinks review 7: pushed in to 3.6 m the frame was 47 % near-black, the cave's sides gone: the push stops while the rock
@@ -311,7 +321,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   follow: (s, f) => ({ light: "canyon", dof: 0.2, focus: MOUTH, cam: move({ pos: W3(CAVE.x + 0.8, 2.6, CAVE.z - 22), look: W3(CAVE.x, 1.6, CAVE.z + 1), fov: 48, roll: 0.03 }, { pos: W3(CAVE.x + 0.4, 2.3, CAVE.z - 18.5), look: W3(CAVE.x, 1.5, CAVE.z + 1), fov: 48, roll: -0.03 }, f, s.a, s.b, smooth, 0),
     subjects: [["the cave mouth", MOUTH, 1.2]] }),
   // In spring floods, the cave can't swallow it all...: the river high and brown, piling up white at the mouth
-  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, cam: kick(mv(s, f, { pos: W3(-1, 13, CAVE.z - 32), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: -0.04 }, { pos: W3(-0.5, 12, CAVE.z - 29), look: W3(4, 0, CAVE.z + 1), fov: 55, roll: 0.03 }), f, W(10, "swallow"), 0.9),
+  // (Sinks review 9: aimed at x 4 the frame's top left took in the rib's end at the gap, a flat wedge with a straight edge,
+  // against the hazy far wall, a blank grey-brown smear. Aimed at x -2.4 and lower, the face runs out past the frame's left edge and top, rock all
+  // across the top, the mouth a little left of centre)
+  flood: (s, f) => ({ light: "flood", dof: 0, focus: MOUTH, flood: true, cam: kick(mv(s, f, { pos: W3(-1, 13, CAVE.z - 32), look: W3(-2.4, -2.5, CAVE.z + 1), fov: 55, roll: -0.04 }, { pos: W3(-0.5, 12, CAVE.z - 29), look: W3(-2.4, -2.5, CAVE.z + 1), fov: 55, roll: 0.03 }), f, W(10, "swallow"), 0.9),
     subjects: [["the cave mouth", add(MOUTH, 0, FLOOD_Y, 0), 1.2]] }),
   // ...and the river spills down a channel...: following the overflow running past the end of the rib
   spill: (s, f) => { const u = smooth((f - s.a) / Math.max(1, s.b - s.a)), z = 36 + 15 * u, ci = OVER.findIndex(([, oz]) => oz > z), [ax, az] = OVER[Math.max(0, ci - 1)], [bx, bz] = OVER[Math.max(1, ci)], x = ax + (bx - ax) * ((z - az) / (bz - az));
