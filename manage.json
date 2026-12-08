@@ -1,9 +1,66 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "thumbnail",
+    "title": "4 AIs Picked Their Own College Football Playoff. None Took Alabama. #ai #shorts",
+    "file": "thumbs/covers/Cfp.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "827OpQXmyEE",
+    "action": "thumbnail",
+    "title": "4 AIs Played a 24-Team College Football Playoff. All 4 Got the Same Champion. #ai #shorts",
+    "file": "thumbs/covers/CfpBig.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "ySLK6xSFK9Y",
+    "action": "thumbnail",
+    "title": "We Let Four AIs Run a Town. Then the Famine Hit. #ai #shorts",
+    "file": "thumbs/covers/ShowdownEpisode.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "xoV64hGGkqw",
+    "action": "thumbnail",
+    "title": "GPT Ran the Same Starving Town Twice. 4 Survived, Then 8. #ai #shorts",
+    "file": "thumbs/covers/ShowdownGpt.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "imcntZkvDLk",
+    "action": "thumbnail",
+    "title": "Four AIs Ran a Town Through a Pandemic. 3 Doses, 4 Sick. #ai #shorts",
+    "file": "thumbs/covers/Covid.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "RG8QhztR_LE",
+    "action": "thumbnail",
+    "title": "Grok Ran a Town Through a Pandemic. The Doctor Died in Jail. #ai #shorts",
+    "file": "thumbs/covers/CovidGrok.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "wMserW-cL60",
+    "action": "thumbnail",
+    "title": "Grok's Cop Jailed Starving Agents. Then He Got Hungry. #ai #shorts",
+    "file": "thumbs/covers/GrokOfficer.jpg",
+    "allowPublic": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "twjaY9bVmM0",
+    "action": "thumbnail",
+    "title": "Gemini's Mayor Starved With 753 Credits in Her Treasury #ai #shorts",
+    "file": "thumbs/covers/GeminiMayor.jpg",
+    "allowPublic": true
   }
 ]

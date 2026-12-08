@@ -237,5 +237,124 @@
       0.34,
       0.56
     ]
+  },
+  "ShowdownEpisode": {
+    "theme": "town",
+    "kicker": "AI TOWN · 4 AIs",
+    "lines": [
+      [
+        "TOWN IN A",
+        "w"
+      ],
+      [
+        "FAMINE",
+        "y"
+      ]
+    ],
+    "strip": "4 AIs RAN THE SAME TOWN",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "Covid": {
+    "theme": "town",
+    "kicker": "AI TOWN · 4 AIs",
+    "lines": [
+      [
+        "TOWN IN A",
+        "w"
+      ],
+      [
+        "PANDEMIC",
+        "y"
+      ]
+    ],
+    "strip": "3 DOSES. 4 SICK.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "ShowdownGpt": {
+    "theme": "town",
+    "kicker": "AI TOWN · GPT",
+    "lines": [
+      [
+        "GPT'S",
+        "w"
+      ],
+      [
+        "TWO TOWNS",
+        "y"
+      ]
+    ],
+    "strip": "4 SURVIVED. THEN 8.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "CovidGrok": {
+    "theme": "town",
+    "kicker": "AI TOWN · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "DOCTOR",
+        "y"
+      ]
+    ],
+    "strip": "DIED IN JAIL",
+    "zoom": 1.5,
+    "focus": [
+      0.46,
+      0.45
+    ],
+    "at": [
+      0.5,
+      0.56
+    ]
+  },
+  "GrokOfficer": {
+    "theme": "town",
+    "kicker": "AI TOWN · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "COP",
+        "y"
+      ]
+    ],
+    "strip": "JAILED THE STARVING",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "GeminiMayor": {
+    "theme": "town",
+    "kicker": "AI TOWN · GEMINI",
+    "lines": [
+      [
+        "GEMINI'S",
+        "w"
+      ],
+      [
+        "MAYOR",
+        "y"
+      ]
+    ],
+    "strip": "STARVED WITH 753 IN THE TREASURY",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
