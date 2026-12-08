@@ -213,7 +213,7 @@ const champ = (s: ShotDef, f: number, team: string, x: X = {}, side = 1, kAt = -
     cam: kick(mv(s, f, { pos: add(HALL, 0.4 * side, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(HALL, -0.1 * side, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.03 * side }), f, kAt, 0.9), closeup: false,
     subjects: [[CARRY[team], head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; };
 /** every score is an AI's pick (prompt-24.md: each AI decides every game itself) */
-const SCORE = (hi: number[] = []) => page("score", "EVERY SCORE", ["IS AN AI'S PICK", "NOT A REAL RESULT"], hi);
+const SCORE = (hi: number[] = []) => page("score", "EVERY SCORE", ["AN AI'S PICK", "NOT A RESULT"], hi);
 /** the 12 answers (summary.json: 11 valid; grok-4-7 try 3 is not: its games do not match its own field) */
 const VALID = (hi: number[] = []) => page("valid", "12 ANSWERS", ["COUNTED: 11", "THROWN OUT: 1", "(GROK, TRY 3)"], hi);
 /** the end shot: the camera a little to the side, so the plate stands to the right of the subscribe card's character */

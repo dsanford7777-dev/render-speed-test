@@ -69,7 +69,7 @@ shows(ala, "HOME", ["SEEDS 9 TO 16", "PLAY AT HOME"])
 shows(ala, "SEEDS", ["13 SEED: 9 TIMES", "14 SEED: 2 TIMES"])
 shows(ala, "BEAT", ["OHIO STATE: 8", "OREGON: 2", "OLE MISS: 1"])
 shows(ala, "ROAD", ["CLAUDE: 0-3", "GPT: 0-3", "GROK: 0-2"])
-shows(ala, "TALLY", ["ROUND 1: 11-0", "ROUND 2: 3-8", "QUARTERFINAL: 0-3"])
+shows(ala, "TALLY", ["ROUND 1: 11-0", "ROUND 2: 3-8", "QUARTERS: 0-3"])
 for lab in ('text: "3 LOSSES", sub: "Georgia, Tennessee, Auburn"', 'text: "11-0", sub: "round 1, at home"', 'text: "SEEDS 4 AND 3"', 'text: "31-27, 31-27, 31-28", sub: "Gemini\'s picks: Alabama"', 'text: "27-20, 27-20, 27-21", sub: "Gemini\'s picks: Texas"', 'text: "CLAUDE|GPT|GROK"'):
     need(lab in ala, "Alabama short label: " + lab)
 g1 = json.loads((RUN / MODELS["gemini"] / "try-1.json").read_text())["parsed"]["field"]
@@ -109,7 +109,7 @@ need("unbeaten but thinner schedule" in fin[("claude", 2)]["why"], "the quoted w
 for lab in ('text: "BIG 12 CHAMPION", sub: "9-0 in the conference"', 'text: "11 OF 11", sub: "champion: Georgia"', 'text: "27-24", sub: "Claude, try 2: Georgia"', 'text: "GPT|GEMINI"', 'text: "CLAUDE|GROK"'):
     need(lab in utah, "Utah short label: " + lab)
 for story in (ala, utah):
-    shows(story, "SCORE", ["IS AN AI'S PICK", "NOT A REAL RESULT"])
+    shows(story, "SCORE", ["AN AI'S PICK", "NOT A RESULT"])
     shows(story, "VALID", ["COUNTED: 11", "THROWN OUT: 1", "(GROK, TRY 3)"])
 print(f"\n{len(bad)} problem(s)" if bad else "\nall checks pass")
 sys.exit(1 if bad else 0)

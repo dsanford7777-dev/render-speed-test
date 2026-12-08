@@ -40,7 +40,8 @@ Every score is an AI's own pick, not a real result; the narration says so (segme
 
 ## Segment 5
 - "In 11 playoffs, Alabama never got past the quarterfinals": its last game is round 2 in eight answers and the
-  quarterfinal in three, a loss every time. Board "ROUND 1: 11-0 / ROUND 2: 3-8 / QUARTERFINAL: 0-3".
+  quarterfinal in three, a loss every time. Board "ROUND 1: 11-0 / ROUND 2: 3-8 / QUARTERS: 0-3"
+  (quarterfinals).
 - "Every score here is an AI's pick, not a real result": each AI decided every game itself (`prompt-24.md` L19).
 
 ## Not said

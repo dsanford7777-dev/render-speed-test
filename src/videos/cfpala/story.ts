@@ -92,7 +92,7 @@ const BEAT = (hi: number[] = []) => page("beat", "ALABAMA'S ROUND 1 WINS", ["OHI
 /** Alabama's second-round game with the three AIs that had it lose (claude 3 tries, gpt 3 tries, grok 2 valid tries) */
 const ROAD = (hi: number[] = []) => page("road", "ALABAMA IN ROUND 2", ["CLAUDE: 0-3", "GPT: 0-3", "GROK: 0-2"], hi);
 /** Alabama's wins and losses by round over the 11 valid answers */
-const TALLY = (hi: number[] = []) => page("tally", "ALABAMA, 11 PLAYOFFS", ["ROUND 1: 11-0", "ROUND 2: 3-8", "QUARTERFINAL: 0-3"], hi, "#9e1b32");
+const TALLY = (hi: number[] = []) => page("tally", "ALABAMA, 11 PLAYOFFS", ["ROUND 1: 11-0", "ROUND 2: 3-8", "QUARTERS: 0-3"], hi, "#9e1b32");
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -214,7 +214,7 @@ const champ = (s: ShotDef, f: number, team: string, x: X = {}, side = 1, kAt = -
     cam: kick(mv(s, f, { pos: add(HALL, 0.4 * side, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(HALL, -0.1 * side, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.03 * side }), f, kAt, 0.9), closeup: false,
     subjects: [[CARRY[team], head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; };
 /** every score is an AI's pick (prompt-24.md: each AI decides every game itself) */
-const SCORE = (hi: number[] = []) => page("score", "EVERY SCORE", ["IS AN AI'S PICK", "NOT A REAL RESULT"], hi);
+const SCORE = (hi: number[] = []) => page("score", "EVERY SCORE", ["AN AI'S PICK", "NOT A RESULT"], hi);
 /** the 12 answers (summary.json: 11 valid; grok-4-7 try 3 is not: its games do not match its own field) */
 const VALID = (hi: number[] = []) => page("valid", "12 ANSWERS", ["COUNTED: 11", "THROWN OUT: 1", "(GROK, TRY 3)"], hi);
 /** the end shot: the camera a little to the side, so the plate stands to the right of the subscribe card's character */
@@ -335,7 +335,7 @@ export const ITEMS = (): Item[] => ([
   { key: "c-in", kind: "stamp", text: "IN", f0: W(2, "all"), f1: B("cMade"), y: 23, rot: -4, bg: GREEN, fg: "#ffffff", size: 150 },
   { key: "c-won", kind: "pill", text: "11-0", sub: "round 1, at home", f0: W(2, "every"), f1: B("cWon"), y: 24.5, size: 104 },
   { key: "d-host", kind: "pill", text: "SEEDS 4 AND 3", sub: "a week off, then at home", f0: W(3, "wake"), f1: B("dTrips"), y: 24.5, size: 76 },
-  { key: "d-three", kind: "chips", text: "CLAUDE|GPT|GROK", f0: W(3, "claude"), f1: B("dLost"), y: 18.6 },
+  { key: "d-three", kind: "chips", text: "CLAUDE|GPT|GROK", f0: W(3, "claude"), f1: B("dLost"), y: 25.6 },
   { key: "t-gemini", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gemini"), f1: B("eTex"), y: 18.2, bg: AI_COL.gemini },
   { key: "e-wins", kind: "pill", text: "31-27, 31-27, 31-28", sub: "Gemini's picks: Alabama", f0: W(4, "alabama"), f1: B("eWins"), y: 24.5, size: 70 },
   { key: "e-tex", kind: "pill", text: "27-20, 27-20, 27-21", sub: "Gemini's picks: Texas", f0: W(4, "texas"), f1: B("eTex"), y: 24.5, size: 70 },
