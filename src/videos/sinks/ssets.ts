@@ -65,7 +65,7 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime, uAmp, uFlow; uniform vec4 uCave;\nvarying vec3 vWP; varying vec3 vWN;\nfloat wv(vec2 p){ float s = p.y - uTime * uFlow; return 0.06*sin(p.x*1.1+s*0.9+uTime*0.8)+0.05*sin(s*1.7-p.x*0.5)+0.03*sin((p.x+s)*3.1+uTime*1.9)+0.02*sin(p.x*5.3-s*4.1); }")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 wp0 = modelMatrix * vec4(position, 1.0);\n// the waves die away into calm water at the cave mouth: no crest stands against the dark\nfloat calm = 1.0 - uCave.w * smoothstep(-16.0, -1.5, wp0.z - uCave.y) * (1.0 - smoothstep(1.1, 1.9, abs(wp0.x - uCave.x) / uCave.z));\nfloat uA = uAmp * calm;\nfloat hh = wv(wp0.xz) * uA;\ntransformed.y += hh;\nfloat ex = (wv(wp0.xz + vec2(0.15, 0.0)) - wv(wp0.xz - vec2(0.15, 0.0))) * uA / 0.3, ez = (wv(wp0.xz + vec2(0.0, 0.15)) - wv(wp0.xz - vec2(0.0, 0.15))) * uA / 0.3;\nvWN = normalize(vec3(-ex, 1.0, -ez));\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 wp0 = modelMatrix * vec4(position, 1.0);\n// the waves die away into calm water at the cave mouth: no crest stands against the dark\n// (Sinks review 9: from a low camera far off the water's mirror of the opening runs tens of metres out and the crests there cut it into bands: the calm reaches further out the lower and further off the camera is; a high camera sees over the crests and keeps its waves)\nfloat calmL = 16.0 + 0.8 * max(0.0, uCave.y - cameraPosition.z) * (1.0 - smoothstep(3.0, 8.0, cameraPosition.y - wp0.y));\nfloat calm = 1.0 - uCave.w * smoothstep(-calmL, -1.5, wp0.z - uCave.y) * (1.0 - smoothstep(1.1, 1.9, abs(wp0.x - uCave.x) / uCave.z));\nfloat uA = uAmp * calm;\nfloat hh = wv(wp0.xz) * uA;\ntransformed.y += hh;\nfloat ex = (wv(wp0.xz + vec2(0.15, 0.0)) - wv(wp0.xz - vec2(0.15, 0.0))) * uA / 0.3, ez = (wv(wp0.xz + vec2(0.0, 0.15)) - wv(wp0.xz - vec2(0.0, 0.15))) * uA / 0.3;\nvWN = normalize(vec3(-ex, 1.0, -ez));\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime, uFlow, uMud, uSpec, uFleck; uniform vec3 uSun, uDeep, uShal, uSky; uniform vec4 uDye, uDyeR, uBoil, uCave, uCaveH, uDyeP; varying vec3 vWP; varying vec3 vWN;\nfloat hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }\nfloat vfbm(vec2 p){ return 0.55 * vn(p) + 0.3 * vn(p * 2.03 + 7.7) + 0.15 * vn(p * 4.01 + 3.1); }")
       .replace("#include <map_fragment>", `
   vec3 Vd = normalize(cameraPosition - vWP); vec3 N = normalize(vWN);
@@ -82,8 +82,13 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
     float tail = smoothstep(uDye.x - 1.5, uDye.x + 3.0, vWP.z + 3.0 * (n1 - 0.5));
     float head = 1.0 - smoothstep(uDye.y - 5.0, uDye.y, vWP.z + 3.0 * (n2 - 0.5));
     float pl = 1.0;
-    if (uDyeP.z > 0.5) { float dzp = max(0.0, vWP.z - uDyeP.y), w = 0.45 + 0.6 * dzp, c = mix(uDyeP.x, uCave.x, smoothstep(0.0, 9.0, dzp));
-      pl = (1.0 - smoothstep(0.55, 1.2, abs(vWP.x - c) / w + 0.5 * (n2 - 0.5))) * smoothstep(uDyeP.y - 0.6, uDyeP.y + 0.6, vWP.z); }
+    // (Sinks review 9: it widened 0.6 m per metre and swung out toward the mouth's middle within metres, and it started on a
+    // straight line across the river at the pour point: a blunt block as wide there as anywhere. Now it is a thin thread where
+    // the stream lands, rounded at its upstream end, widening slowly as it is carried down, and only far down drawn to the
+    // mouth's middle)
+    if (uDyeP.z > 0.5) { float dzr = vWP.z - uDyeP.y, dzp = max(0.0, dzr), w = 0.25 + 0.16 * dzp + 0.008 * dzp * dzp, c = mix(uDyeP.x, uCave.x, smoothstep(3.0, 16.0, dzp));
+      float dd = length(vec2((vWP.x - c) / w, min(dzr, 0.0) / 0.35));
+      pl = 1.0 - smoothstep(0.5, 1.15, dd + 0.5 * (n2 - 0.5) * smoothstep(0.0, 2.0, dzp)); }
     dzA = tail * head * pl; }
   // the bloom in the Rise: a soft cloud of dye welling up (Sinks review 8: lobes from sines round its middle made a star
   // with sharp notches). Its shape is value noise measured in units of its own radius, its edge feathered over half of it
@@ -99,7 +104,22 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   // (and fine ripples of light running over it, so even a pool full of dye is never one flat field)
   float drip = sin(vWP.x * 1.7 + vWP.z * 0.9 + uTime * 0.6) * sin(vWP.z * 1.3 - vWP.x * 0.6 - uTime * 0.45) + 0.5 * sin(vWP.x * 3.3 - vWP.z * 2.1 + uTime * 0.9);
   vec3 RED = mix(vec3(0.5, 0.02, 0.04), vec3(0.88, 0.05, 0.05), clamp(0.55 + 2.0 * (dens - 0.5), 0.0, 1.0)) * (0.55 + 0.45 * wl) * (0.92 + 0.09 * drip);
-  wc = mix(wc, RED, dS * (0.75 + 0.2 * dens));
+  // (Sinks review 9: in shots 13 and 15 the red was still one flat field. The wave's own light on it, lit and shaded faces of
+  // every ripple, a fine moving ripple of light and dark, and thin irregular glints of light on the ripples' backs, as on
+  // the water round it; never a wash of sky over it, which went pink)
+  float wlitG = 0.5;
+  { vec3 sN = normalize(uSun); float wlit = clamp(1.0 + 3.2 * (dot(N, sN) - sN.y), 0.5, 1.55);
+    float rp = vfbm(vec2(vWP.x * 1.3, (vWP.z - uTime * uFlow * 0.8) * 0.9) + vec2(0.13, 0.07) * uTime + 21.0);
+    // (and small ripples, a few tenths of a metre across, carried with the flow: lit on one side and shaded on the other,
+    // the way the water's own surface breaks up the light)
+    vec2 rq = vec2(vWP.x * 2.1, (vWP.z - uTime * uFlow) * 1.5) + vec2(0.0, 0.2 * uTime);
+    float r0 = vfbm(rq + 31.0), emb = clamp(9.0 * ((vfbm(rq + vec2(0.07, 0.0) + 31.0) - r0) * 0.7 - (vfbm(rq + vec2(0.0, 0.07) + 31.0) - r0)), -1.0, 1.0);
+    wlit *= 1.0 + 0.32 * emb;
+    RED *= wlit * (0.8 + 0.9 * (rp - 0.5)); wlitG = (wlit - 0.5) / 1.05; }
+  wc = mix(wc, RED, dS * (0.6 + 0.38 * dens));
+  { float rg = 1.0 - abs(2.0 * vn(vec2(vWP.x * 1.5 + 0.15 * uTime, (vWP.z - uTime * uFlow * 0.8) * 1.05) + 4.4) - 1.0);
+    float glD = smoothstep(0.93, 0.99, rg) * smoothstep(0.4, 0.75, vn(vWP.xz * 0.45 + 9.0)) * smoothstep(0.3, 0.6, wlitG);
+    wc = mix(wc, vec3(1.0, 0.72, 0.66), 0.35 * glD * dS); }
   // (a little sky sheen stays on the dye: a dab of it on the crests, never enough to turn the red pink)
   wc = mix(wc, uSky, (0.22 + 0.55 * fr) * (1.0 - 0.85 * dS) * (1.0 - 0.6 * uMud));
   // ---- into the cave (Sinks review 8, the fourth round). Why the water met the black on a line: the river's surface is
@@ -116,20 +136,48 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   if (uCaveH.w > 0.0) {
     // (fine ripples bend the mirrored opening's edges, so the reflection breaks up softly)
     vec2 rn = 0.06 * vec2(sin(vWP.x * 2.7 + vWP.z * 0.8 - uTime * 1.3) + 0.6 * sin(vWP.z * 3.9 - uTime * uFlow * 2.0), sin(vWP.z * 2.3 - vWP.x * 1.1 - uTime * uFlow * 1.7) + 0.6 * sin(vWP.x * 4.3 + 1.0));
-    vec3 Rr = reflect(-Vd, normalize(vec3(N.x * 0.2 + rn.x, 1.0, N.z * 0.2 + rn.y)));
+    // Sinks review 9: from a low camera far off (shots 1, 2, 4, 5: 30-80 m out) the lit water still met the black on a line.
+    // Why: a fixed fade 3-22 m out from the face cut the mirrored opening off, and from that far all of those metres squeeze
+    // into a few pixels under the black; the mirror was also capped at 0.8, and the shading is linear while the screen is
+    // not, so the darkest mirrored water still showed at about half the water's brightness on screen. Seen from far off, the
+    // mirror now runs out as far as the reflected ray meets the opening (a band on screen as tall as the arch itself), black
+    // at the waterline and lightening with the height it shows (in screen terms: the 2.2 power), as wide as the black is.
+    // From close in (shots 6, 7, 14, 23, 27, which passed) the eighth round's weaker, broader mirror stays: there the full
+    // mirror filled the frame past the near-black limit. far: how far off the camera is, along the river
+    float far = smoothstep(23.0, 32.0, uCaveH.z - cameraPosition.z);
+    // (the ripples that bend the mirror are scaled, far off, by how steeply the water is seen: at a grazing slope of 0.02,
+    // ripples tipping the mirror by 0.1 threw the reflected rays all over the face, breaking it into dark blots down the river)
+    float pk = mix(1.0, clamp(Vd.y * 0.8, 0.01, 1.0), far);
+    vec3 Rr = reflect(-Vd, normalize(vec3((N.x * 0.2 + rn.x) * pk, 1.0, (N.z * 0.2 + rn.y) * pk)));
     // (past the face's plane the water is under the arch: there the point itself stands for where the ray meets the opening,
     // so the term runs on without a step; a cut-off at the plane drew a dead straight line across the river)
     if (Rr.z > 0.01) { float tR = max(0.0, (uCaveH.z - vWP.z) / Rr.z);
       vec3 Ph = vWP + Rr * tR; float hx = (Ph.x - uCave.x) / uCave.z, hy = max(0.0, Ph.y - uCaveH.x) / uCaveH.y;
-      refl = (1.0 - smoothstep(0.55, 1.15, length(vec2(hx, hy)))) * (1.0 - smoothstep(3.0, 22.0, uCaveH.z - vWP.z)) * (0.55 + 0.45 * smoothstep(0.0, 0.5, fr + 0.15)); }
-    else refl = smoothstep(uCaveH.z - 1.0, uCaveH.z + 1.0, vWP.z) * (1.0 - smoothstep(1.1, 1.45, abs(cxn)));
-    refl *= 0.8 * (1.0 - 0.75 * uMud); }
+      float fresK = 0.55 + 0.45 * smoothstep(0.0, 0.5, fr + 0.15);
+      float rNear = 0.8 * (1.0 - smoothstep(0.55, 1.15, length(vec2(hx, hy)))) * (1.0 - smoothstep(3.0, 22.0, uCaveH.z - vWP.z)) * fresK;
+      // (far off, where on the face the mirror looks is worked out from the pixel's own view ray, mirrored in the water's
+      // level plane, not from the displaced point it lands on: from a low camera each crest hides metres of water behind it,
+      // and a mirror read off the hit points jumped at every crest's silhouette; the view ray runs on smoothly across it.
+      // Nothing read off the hit point bends it either: ripples measured there broke it into streaks the same way)
+      float wl = 0.27 * uMud; vec3 dv = -Vd; float tF = max(0.0, uCaveH.z - cameraPosition.z) / max(dv.z, 0.001);
+      vec3 Pm = vec3(cameraPosition.x, 2.0 * wl - cameraPosition.y, cameraPosition.z) + tF * vec3(dv.x, -dv.y, dv.z);
+      float hxF = (Pm.x - uCave.x) / uCave.z, hyF = max(0.0, Pm.y - uCaveH.x) / uCaveH.y;
+      // (Lb: the mirrored water's brightness on screen as a share of the lit water's: 0 at the waterline, rising evenly with
+      // the height the mirror shows and with the opening's edge, so no part of it ends on a step)
+      float core = 1.0 - smoothstep(0.6, 1.25, length(vec2(hxF, hyF))), q = clamp(max(0.0, Pm.y - wl) / uCaveH.y, 0.0, 1.0);
+      float Lb = 1.0 - core * (1.0 - q) * (1.0 - smoothstep(0.7, 0.98, (uCaveH.z - vWP.z) / max(1.0, uCaveH.z - cameraPosition.z)));
+      float rFar = (1.0 - pow(Lb, 2.2)) * mix(1.0, fresK, Lb);
+      refl = mix(rNear, rFar, far); }
+    else refl = mix(0.8, 1.0, far) * smoothstep(uCaveH.z - 1.0, uCaveH.z + 1.0, vWP.z) * (1.0 - smoothstep(1.1, 1.45, abs(cxn)));
+    refl *= 1.0 - 0.75 * uMud; }
   float shade = 1.0 - (1.0 - cv) * (1.0 - refl);
   // flecks: few, thin and drawn out along the current, each its own length and place in its cell, fading off with distance
   // (Sinks review 6: evenly spaced round white dots read as a polka-dot print on a flat sheet); none in the dark
   vec2 fq = vec2(vWP.x * 2.2, (vWP.z - uTime * uFlow) * 0.32); vec2 cg = floor(fq); vec2 lc = fract(fq) - 0.5;
-  float fx = lc.x - 0.6 * (hs(cg + 3.1) - 0.5), fln = 0.18 + 0.22 * hs(cg + 7.7), fy = lc.y - 0.3 * (hs(cg + 5.3) - 0.5);
-  float fl = step(0.9, hs(cg)) * (1.0 - smoothstep(0.03, 0.08, abs(fx))) * (1.0 - smoothstep(fln * 0.6, fln, abs(fy))) * (1.0 - smoothstep(14.0, 45.0, length(cameraPosition - vWP)));
+  float fx = lc.x - 0.6 * (hs(cg + 3.1) - 0.5), fln = 0.05 + 0.09 * hs(cg + 7.7), fy = lc.y - 0.3 * (hs(cg + 5.3) - 0.5);
+  // (Sinks review 9: up to 2.5 m long, seen from 3 m up beside the river in shot 13 they ran 400-800 px down the frame as
+  // long white slashes, rain or scratches. Now each is 0.3-0.9 m, and none within a few metres of the camera)
+  float fl = step(0.9, hs(cg)) * smoothstep(5.0, 11.0, length(cameraPosition - vWP)) * (1.0 - smoothstep(0.03, 0.08, abs(fx))) * (1.0 - smoothstep(fln * 0.6, fln, abs(fy))) * (1.0 - smoothstep(14.0, 45.0, length(cameraPosition - vWP)));
   wc = mix(wc, vec3(0.92, 0.95, 0.96), uFleck * fl * 0.45 * (1.0 - smoothstep(0.0, 0.3, dye)) * (1.0 - uMud) * (1.0 - shade));
   // a flood's surface is never one flat plane: broad light and dark swirls, all carried down with the flow, and foam in
   // short streaks along the current, each its own length, width and place (Sinks review 7: foam lines from a sine across the
@@ -139,8 +187,10 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
     for (int L = 0; L < 2; L++) { float fL = float(L); vec2 sc = fL < 0.5 ? vec2(0.85, 0.17) : vec2(0.6, 0.11);
       vec2 q = vec2((vWP.x + 0.7 * sin(zs * 0.09 + fL * 2.1)) * sc.x, zs * sc.y + fL * 0.37); vec2 c2 = floor(q), l2 = fract(q) - 0.5;
       float on = step(0.76 + 0.08 * fL, hs(c2 + 11.3 + fL * 5.0)), ox2 = l2.x - 0.55 * (hs(c2 + 2.7 + fL) - 0.5) + 0.06 * sin(l2.y * 5.0 + c2.x * 1.7);
-      float oy2 = l2.y - 0.4 * (hs(c2 + 4.9 + fL) - 0.5), len2 = 0.06 + 0.22 * hs(c2 + 8.1 + fL), w2 = 0.025 + 0.05 * hs(c2 + 6.6 + fL);
+      float oy2 = l2.y - 0.4 * (hs(c2 + 4.9 + fL) - 0.5), len2 = 0.04 + 0.1 * hs(c2 + 8.1 + fL), w2 = 0.025 + 0.05 * hs(c2 + 6.6 + fL);
       fo = max(fo, on * (1.0 - smoothstep(w2 * 0.4, w2, abs(ox2))) * (1.0 - smoothstep(len2 * 0.4, len2, abs(oy2))) * (0.55 + 0.45 * hs(c2 + 9.9 + fL))); }
+    // (shorter, and none right under the camera: long white streaks near the lens read as rain, Sinks review 9)
+    fo *= smoothstep(6.0, 14.0, length(cameraPosition - vWP));
     wc *= 1.0 + uMud * 0.14 * sw; wc = mix(wc, vec3(0.84, 0.86, 0.8), uMud * 0.45 * fo * (1.0 - shade)); }
   // the Rise welling up from below: a smooth lighter dome over the spring, rings running out from it (not over the dye)
   float br = length(vWP.xz - uBoil.xy), bm = uBoil.z * (1.0 - smoothstep(0.0, 0.3, dye)) * (1.0 - 0.85 * uDyeR.w);
@@ -149,7 +199,9 @@ export const riverMat = (deep: string, shallow: string, sky: string, key: string
   wc = mix(wc, uSky * 1.05, bm * (0.5 * ring + 0.16 * dome));
   vec3 Hh = normalize(normalize(uSun) + Vd); float sp = pow(max(dot(N, Hh), 0.0), 120.0) * uSpec;
   float rip = 0.5 + 0.5 * sin((vWP.z - uTime * uFlow) * 2.3 + 1.5 * sin(vWP.x * 1.1));
-  wc = mix(wc, vec3(0.0009, 0.0003, 0.0018), shade); // (the recess rock's own black, no blue cast at the meeting) sp *= (1.0 - shade) * (1.0 - 0.4 * dS);
+  wc = mix(wc, vec3(0.0009, 0.0003, 0.0018), shade); // (the recess rock's own black, no blue cast at the meeting)
+  // (Sinks review 9: this line sat inside the comment above, so sun glints still lit the black water under the arch)
+  sp *= (1.0 - shade);
   diffuseColor.rgb = wc + vec3(1.0, 0.92, 0.78) * sp * 2.0;
   // the bloom hides the Rise's bed: the dyed water is nearly opaque
   // the bloom hides most of the Rise's bed but stays see-through at its feathered edge and thin billows: the trout show
