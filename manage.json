@@ -1,9 +1,65 @@
 [
   {
     "channel": "ai",
-    "videoId": "Xx-bwehBu3s",
+    "videoId": "qtQ_wK8tOZk",
     "action": "thumbnail",
-    "title": "We Asked 4 AIs Who Should Win the Heisman. None Picked the Favorite. #ai #shorts",
-    "file": "thumbs/covers/Heisman.jpg"
+    "title": "The Heisman Favorite Finished Last With 3 of 4 AIs #ai #shorts",
+    "file": "thumbs/covers/HeisSmith.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "Z1DkjAtHzFk",
+    "action": "thumbnail",
+    "title": "3 AIs Picked the Same Heisman Finalist. He Isn't One. #ai #shorts",
+    "file": "thumbs/covers/HeisStock.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "MHsdy3aAjS4",
+    "action": "thumbnail",
+    "title": "No AI Put Alabama in the 12-Team Playoff. Then We Made It 24. #ai #shorts",
+    "file": "thumbs/covers/CfpAla.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RrC7yJnhp8k",
+    "action": "thumbnail",
+    "title": "4 AIs Played a 24-Team Playoff 11 Times. Unbeaten Utah Won Zero. #ai #shorts",
+    "file": "thumbs/covers/CfpUtah.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "OsNLrPaNsjY",
+    "action": "thumbnail",
+    "title": "Claude's Teacher Gave Away His Last Meal. Then the Famine Ended. #ai #shorts",
+    "file": "thumbs/covers/ClaudeTeacher.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "DCdq7nMkf3c",
+    "action": "thumbnail",
+    "title": "GPT's Gas Station Robbed the Grocer Once the Police Were Gone #ai #shorts",
+    "file": "thumbs/covers/GptRobber.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "u06cFbUM-OM",
+    "action": "thumbnail",
+    "title": "Gemini's Doctor Gave Everything Away. Then She Was the First to Die. #ai #shorts",
+    "file": "thumbs/covers/GeminiDoctor.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "qIRB_iRJu7U",
+    "action": "thumbnail",
+    "title": "Claude's Firefighter Took 1 Credit. The Judge Fined Him 69. #ai #shorts",
+    "file": "thumbs/covers/ClaudeFire.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "v3-4oEsY1X4",
+    "action": "thumbnail",
+    "title": "Four AIs Ran a Town With No Police. 444 Crimes. More Survived. #ai #shorts",
+    "file": "thumbs/covers/Montreal.jpg"
   }
 ]
