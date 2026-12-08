@@ -48,6 +48,11 @@ jobs:
         if: steps.cfg.outputs.channel == 'shorts' && steps.cfg.outputs.release != 'test'
         run: |
           F="reviews/${{ steps.cfg.outputs.release }}.md"
+          # Dec 8, 2026 (Daniel, Uncle Sam, on the thread's decision card "Yes, add your override"): Daniel can send a
+          # release out without a PASS. The builder commits reviews/<release>.override.md, first line OVERRIDE, quoting
+          # his choice; the reviewer's own file is left as written.
+          O="reviews/${{ steps.cfg.outputs.release }}.override.md"
+          if [ -f "$O" ] && head -1 "$O" | grep -qw OVERRIDE; then echo "Posted on Daniel's override: $O" | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
           if [ ! -f "$F" ]; then
             echo "Blocked: no independent review at $F. Run the review in REVIEW.md on this release, commit the file, then push upload.json again." | tee -a $GITHUB_STEP_SUMMARY
             exit 1
