@@ -1,6 +1,58 @@
 [
   {
     "channel": "ai",
-    "action": "list_unanswered"
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@Dustomatic",
+    "commentId": "UgwceLxBE6Xi-FHRatN4AaABAg",
+    "text": "Three of the four are with you on Texas. Only Claude left them at 5. GPT had them 7, Gemini 10, Grok 12"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@sjay149",
+    "commentId": "Ugx45d1lJ7cODjY6vul4AaABAg",
+    "text": "For what it's worth, all four AIs gave Indiana a home game"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@dickkopsea24",
+    "commentId": "UgzSGVjxR59b_aABb094AaABAg",
+    "text": "Yep, all four. Counting every try we ran, it was 11 out of 12"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@Bennett-l5j",
+    "commentId": "UgyHMwaZyyzo1UQFd2N4AaABAg",
+    "text": "All four kept Iowa in. Grok even bumped them up to 9"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@Thor23",
+    "commentId": "UgzlreEV9aP1FOdTCdt4AaABAg",
+    "text": "All four had Notre Dame at 3, same spot the committee gave them"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@Bender1208",
+    "commentId": "UgxHKy05LD41Mhb0UFN4AaABAg",
+    "text": "Grok was the hardest on Texas. Dropped them all the way to 12"
+  },
+  {
+    "channel": "ai",
+    "videoId": "827OpQXmyEE",
+    "action": "reply",
+    "author": "@LG-nw5vm",
+    "commentId": "UgxQVvD11tYZ2C2U4dV4AaABAg",
+    "text": "Pretty much. Georgia won it in every bracket the AIs filled out"
   }
 ]
