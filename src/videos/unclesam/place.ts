@@ -29,7 +29,7 @@ export const YARD_SUN: V3 = [-0.46, 0.62, -0.64];
 // ---- the room ----
 export const ROOM = { w: 5.0, z0: -6, z1: 4.0, h: 3.6 };
 /** the easel in the studio: where the canvas stands (room-local middle of the canvas), its size */
-export const EASEL = { x: -0.9, y: 1.42, z: 2.4, w: 1.0, h: 1.35 };
+export const EASEL = { x: -0.9, y: 1.25, z: 2.4, w: 1.0, h: 1.35 };
 /** the board on the back wall */
 export const MAP = { x: 0, y: 2.0, w: 2.9, h: 1.96 };
 /** the Capitol dressing: the speaker's rostrum (middle of its front), the rows of desks start here */
