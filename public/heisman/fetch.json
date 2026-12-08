@@ -1,0 +1,11 @@
+{
+ "files": {
+  "public/heisman/raw/espn-rushing-p3.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=3&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p4.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=4&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p5.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=5&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p6.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=6&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p7.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=7&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p8.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=8&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc",
+  "public/heisman/raw/espn-rushing-p9.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&isqualified=false&limit=200&page=9&category=offense%3Arushing&sort=rushing.rushingYards%3Adesc"
+ }
+}
