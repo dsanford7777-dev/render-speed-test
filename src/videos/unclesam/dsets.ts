@@ -54,8 +54,11 @@ export function buildYard(): YardSet {
     for (let i = 0; i < 3200; i++) { const cx = DIRT.x0 + 1 + rr() * (DIRT.x1 - DIRT.x0 - 2), cz = DIRT.z0 + 1 + rr() * (DIRT.z1 - DIRT.z0 - 1.5); if (!ok(cx, cz)) continue;
       const g = new THREE.BoxGeometry(0.1 + 0.12 * rr(), 0.008, 0.012); g.rotateY(rr() * 6.3); g.rotateZ((rr() - 0.5) * 0.3); g.translate(cx, yardY(cx, cz) + 0.03, cz); b.add(g, i % 2 ? straw : straw2); }
     for (let i = 0; i < 60; i++) { const x = DIRT.x0 + 2 + rr() * (DIRT.x1 - DIRT.x0 - 4), z = DIRT.z0 + 2 + rr() * (DIRT.z1 - DIRT.z0 - 3); if (!ok(x, z) || Math.abs(x) < 2.2) continue;
-      if (i % 3) { const g = new THREE.BoxGeometry(0.9 + 0.6 * rr(), 0.035, 0.16); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.035, z); b.add(g, plank); }
-      else { const g = new THREE.TorusGeometry(0.28, 0.012, 4, 24); g.rotateX(Math.PI / 2); g.translate(x, yardY(x, z) + 0.03, z); b.add(g, hoop); } }
+      { const g = new THREE.BoxGeometry(0.9 + 0.6 * rr(), 0.035, 0.16); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.035, z); b.add(g, plank); }
+      void hoop; }
+    for (let i = 0; i < 2200; i++) { const x = CAMP.x - 33 + rr() * 66, z = -19 + rr() * (CAMP.z + CAMP.rows * CAMP.dz + 22);
+      if (i % 2) { const r = 0.03 + 0.06 * rr() * rr(), g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(), 0.45, 1 + 0.6 * rr()); g.translate(x, yardY(x, z) + 0.02 + r * 0.2, z); b.add(g, peb[i % 3]); }
+      else { const g = new THREE.BoxGeometry(0.12 + 0.14 * rr(), 0.008, 0.014); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.03, z); b.add(g, i % 4 ? straw : straw2); } }
     for (const z0 of [1.6, 3.1]) for (let x = DIRT.x0 + 1; x < DIRT.x1 - 1; x += 0.8) { const z = z0 + 0.08 * Math.sin(x * 0.4), g = new THREE.BoxGeometry(0.84, 0.006, 0.2 + 0.05 * Math.sin(x * 1.7)); g.translate(x + 0.4, yardY(x, z) + 0.025, z); b.add(g, rut); } }
   const brk = lam("usBrick", () => ({ map: rep(brick(), 6, 3), color: "#c88a70" })), stone = M("usStone", "#c8c0ac"), roofM = M("usRoof", "#4a4048"), trim = M("usTrim", "#efe8d8");
   const wood = lam("usDoor", () => ({ map: rep(planksHD(), 1, 1), color: "#8a6440" })), dark = new THREE.Color(0.14, 0.15, 0.18);
