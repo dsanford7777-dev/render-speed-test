@@ -7,6 +7,9 @@ Runs on GitHub Actions: push bracket.json to main (see .github/workflows/bracket
    "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
 By hand:   python3 experiments/cfp/bracket.py --dry-run --out /tmp/x          (no API call, costs nothing)
 
+A "format" "cfp12nr" (season folder season-2026-norank, prompt-norank.md) is the 12-team question again with every
+ranking taken out of the data: see "The no-rankings question" in README.md.
+
 Two questions ("format"): "cfp12" (the default: build a 12-team bracket, prompt.md) and "cfp24" (pick and seed 24 teams
 under the format that starts with the 2027 season and play all 23 games to a champion, prompt-24.md). The workflow
 passes no format, so without --format the runner reads "format" from bracket.json at the repo root.
@@ -59,6 +62,13 @@ SCHEMA = {"type": "object", "additionalProperties": False,
               "followed_automatic_bid_rules": {"type": "boolean"}, "rules_note": {"type": "string"},
               "biggest_disagreement": {"type": "string"}, "champion": {"type": "string"}, "champion_why": {"type": "string"},
               "summary": {"type": "string"}}}
+
+
+# cfp12nr: the same bracket; "biggest_disagreement" (with a committee the model is not shown) gives way to two questions
+SCHEMA_NR = {"type": "object", "additionalProperties": False,
+             "required": [k if k != "biggest_disagreement" else "what_decided_it" for k in SCHEMA["required"]] + ["hardest_call"],
+             "properties": {**{k: v for k, v in SCHEMA["properties"].items() if k != "biggest_disagreement"},
+                            "what_decided_it": {"type": "string"}, "hardest_call": {"type": "string"}}}
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -357,22 +367,32 @@ def main():
     ap.add_argument("--kie-wait-minutes", type=float, default=20)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--format", choices=["cfp12", "cfp24", "heisman"], help='default: "format" in bracket.json at the repo root, else cfp12')
+    ap.add_argument("--format", choices=["cfp12", "cfp12nr", "cfp24", "heisman"], help='default: "format" in bracket.json at the repo root, else cfp12')
     a = ap.parse_args()
     if not a.format:
         cfg = os.path.join(HERE, "..", "..", "bracket.json")
         a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
-        if a.format not in ("cfp12", "cfp24", "heisman"):
-            sys.exit('bracket.json "format" must be "cfp12", "cfp24" or "heisman"')
+        if a.format not in ("cfp12", "cfp12nr", "cfp24", "heisman"):
+            sys.exit('bracket.json "format" must be "cfp12", "cfp12nr", "cfp24" or "heisman"')
     if a.format == "heisman":
         return run_heisman(a)
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
     folder = os.path.join(HERE, a.season)
-    prompt = open(os.path.join(HERE, "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
-    teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
-    ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
+    norank = os.path.isfile(os.path.join(folder, "norank.json"))
+    if norank != (a.format == "cfp12nr"):
+        sys.exit('"format": "cfp12nr" goes with a no-rankings season folder (one that holds norank.json), and only with one')
+    if norank:      # the pack was built without the rankings file; this run never opens it either
+        max_tokens, schema = MAX_TOKENS_24, SCHEMA_NR
+        source = os.path.join(HERE, json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8"))["source"])
+        rows = list(csv.DictReader(open(os.path.join(source, "teams.csv"), encoding="utf-8")))
+        teams = [t["team"] for t in rows]
+        ranked = [t["team"] for t in sorted(rows, key=lambda t: (-int(t["wins"]), int(t["losses"]), t["team"]))]   # --dry-run only
+    else:
+        teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
+        ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
+    prompt = open(os.path.join(HERE, "prompt-norank.md" if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
     sha = hashlib.sha256(prompt.encode()).hexdigest()
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompt.txt"), "w", encoding="utf-8").write(prompt)

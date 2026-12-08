@@ -16,6 +16,11 @@ if os.path.isfile(os.path.join(folder, "players.csv")):     # a Heisman season f
     import heisman
     heisman.write_packs(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "norank.json")):     # the no-rankings pack: build_pack_norank.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pack_norank
+    build_pack_norank.write(folder)
+    sys.exit(0)
 games = list(csv.DictReader(open(os.path.join(folder, "games.csv"), encoding="utf-8")))
 teams = {t["espn_id"]: t for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))}
 rank = json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))
