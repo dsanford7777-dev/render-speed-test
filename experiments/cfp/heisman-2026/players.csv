@@ -1,0 +1,263 @@
+espn_id,player,position,team,conference,team_wins,team_losses,games,pass_cmp,pass_att,pass_pct,pass_yds,pass_ypa,pass_td,pass_int,times_sacked,passer_rating,rush_att,rush_yds,rush_avg,rush_td,rush_fum_lost,rec,rec_yds,rec_avg,rec_td,total_td,return_td,tackles,solo_tackles,sacks,passes_defended,def_int,def_int_td,forced_fumbles,kick_ret,kick_ret_yds,kick_ret_td,punt_ret,punt_ret_yds,punt_ret_td,in_pool_for
+5076653,Brandon Hills,WR,Akron,Mid-American Conference,2,10,12,,,,,,,,,,1,2,2.0,0,0,,,,,,,,,,,,,,30,821,1,0,0,0,kickReturnYards
+5084582,Jordan Gant,RB,Akron,Mid-American Conference,2,10,12,,,,,,,,,,193,1014,5.3,9,2,,,,,9,0,,,,,,,,,,,,,,rushingYards
+5141629,Keelon Russell,QB,Alabama,Southeastern Conference,9,3,11,206,309,66.7,2696,8.7,22,7,31,158.7,92,271,2.9,5,1,,,,,,,,,,,,,,,,,,,,passingYards
+4870999,Malachi Singleton,QB,App State,Sun Belt Conference,7,5,12,230,352,65.3,2715,7.7,13,9,25,137.0,80,-27,-0.3,2,3,,,,,,,,,,,,,,,,,,,,passingYards
+5198318,Isaiah Mizell,WR,Arizona,Big 12 Conference,9,3,12,,,,,,,,,,2,9,4.5,0,0,56,1033,18.4,10,10,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+4801717,Noah Fifita,QB,Arizona,Big 12 Conference,9,3,12,293,410,71.5,3705,9.0,29,6,33,167.4,105,190,1.8,6,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5219133,Owen Long,LB,Arizona State,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,117,56,0.5,3,1,0,2,,,,,,,totalTackles
+5031157,Reed Harris,WR,Arizona State,Big 12 Conference,6,6,12,,,,,,,,,,1,9,9.0,0,0,82,1332,16.2,13,13,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+4717430,Chris Marshall,WR,Arkansas,Southeastern Conference,4,8,11,,,,,,,,,,,,,,,66,924,14.0,3,,,,,,,,,,,,,,,,receivingYards
+5294514,Joe Drew,S,Arkansas State,Sun Belt Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,113,51,1,2,0,0,0,,,,,,,totalTackles
+5150297,Cale Hellums,QB,Army,American Conference,6,5,11,56,107,52.3,574,5.4,4,4,5,102.6,225,1071,4.8,20,0,,,,,20,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5219412,Caleb Williams,S,Army,American Conference,6,5,11,,,,,,,,,,,,,,,,,,,,,41,24,0,3,4,1,0,,,,,,,interceptions
+5141367,Bear Bachmeier,QB,BYU,Big 12 Conference,10,2,12,206,327,63.0,2631,8.0,17,8,11,142.6,130,569,4.4,13,0,,,,,14,0,,,,,,,,,,,,,,passingYards rushingTouchdowns
+5279329,Legend Glasker,WR,BYU,Big 12 Conference,10,2,12,,,,,,,,,,23,116,5.0,2,0,55,896,16.3,7,9,0,,,,,,,,,,,,,,receivingYards
+5147178,Devon Jordan,CB,Baylor,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,46,34,0,5,5,1,0,,,,,,,interceptions
+4896289,Gavin Freeman,WR,Baylor,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,90,991,11.0,3,,,,,,,,,,0,0,0,6,45,0,receivingYards
+5078158,LeVar Thornton Jr.,CB,Baylor,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,27,22,0,12,1,0,0,,,,,,,passesDefended
+4917621,Micah Gifford,S,Baylor,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,72,49,0,1,4,0,2,,,,,,,interceptions
+5146712,Dylan Riley,RB,Boise State,Pac-12 Conference,11,2,13,,,,,,,,,,242,1511,6.2,14,1,28,353,12.6,2,16,0,,,,,,,,5,104,0,0,0,0,rushingYards rushingTouchdowns totalTouchdowns
+4870513,Maddux Madsen,QB,Boise State,Pac-12 Conference,11,2,12,229,345,66.4,2847,8.3,21,5,9,153.4,55,204,3.7,5,1,,,,,,,,,,,,,,,,,,,,passingYards
+5290573,Rasean Jones,WR,Boise State,Pac-12 Conference,11,2,12,,,,,,,,,,11,68,6.2,2,0,72,1150,16.0,8,10,0,,,,,,,,,,,,,,receivingYards
+5147509,Travis Anderson,DB,Boise State,Pac-12 Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,74,36,0,6,5,1,0,,,,,,,interceptions
+5147375,Charlie Comella,DB,Boston College,Atlantic Coast Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,59,46,0,6,4,1,0,0,0,0,7,32,0,interceptions
+4921446,KP Price,DB,Boston College,Atlantic Coast Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,85,49,1,2,4,0,1,,,,,,,interceptions
+5193283,Dorian Pringle,LB,Bowling Green,Mid-American Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,116,55,1,2,0,0,2,,,,,,,totalTackles
+5093334,Myles Bradley,DE,Bowling Green,Mid-American Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,41,24,17,2,0,0,5,,,,,,,sacks
+4869601,Chance Morrow,WR,Buffalo,Mid-American Conference,9,4,13,,,,,,,,,,,,,,,61,810,13.3,10,10,0,,,,,,,,,,,,,,receivingTouchdowns
+5151369,Messiah Burch,RB,Buffalo,Mid-American Conference,9,4,13,,,,,,,,,,255,1460,5.7,11,0,,,,,11,0,,,,,,,,,,,,,,rushingYards
+5141771,Jae'on Young,DB,California,Atlantic Coast Conference,4,8,9,,,,,,,,,,,,,,,,,,,,,19,14,0,11,0,0,0,,,,,,,passesDefended
+5087950,Kingston Lopa,DB,California,Atlantic Coast Conference,4,8,11,,,,,,,,,,,,,,,,,,,,,58,42,0,3,5,1,0,,,,,,,interceptions
+5069279,Justin Taylor,DB,Central Michigan,Mid-American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,57,30,0,5,4,1,0,,,,,,,interceptions
+5152266,Gavin Willis,LB,Charlotte,American Conference,1,11,12,,,,,,,,,,,,,,,,,,,,,115,58,0.5,3,0,0,2,,,,,,,totalTackles
+5107875,Cole Tabb,RB,Cincinnati,Big 12 Conference,6,6,12,,,,,,,,,,149,1225,8.2,12,0,38,392,10.3,6,18,0,,,,,,,,,,,,,,rushingYards totalTouchdowns
+5087223,MJ Cannon,S,Cincinnati,Big 12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,60,34,0,4,4,0,2,,,,,,,interceptions
+5127738,Ashton Hampton,CB,Clemson,Atlantic Coast Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,48,35,1,14,2,0,0,,,,,,,passesDefended
+4871026,Elliot Washington II,CB,Clemson,Atlantic Coast Conference,8,4,11,,,,,,,,,,,,,,,,,,,,,33,20,0,11,5,0,1,,,,,,,interceptions passesDefended
+4918441,Marcellius Pulliam,LB,Coastal Carolina,Sun Belt Conference,4,8,12,,,,,,,,,,,,,,,,,,,,,124,38,0,3,0,0,1,,,,,,,totalTackles
+5086986,Gideon ESPN Lampron,LB,Colorado,Big 12 Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,134,69,5.5,4,0,0,0,,,,,,,totalTackles
+5189530,Joseph Williams,WR,Colorado,Big 12 Conference,5,7,12,,,,,,,,,,1,6,6.0,0,0,71,1081,15.2,8,8,0,,,,,,,,,,,,,,receivingYards
+5121899,Oumar Diomande,LB,Colorado State,Pac-12 Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,115,42,1,0,2,0,0,,,,,,,totalTackles
+5157266,Bryson Graves,WR,Delaware,Conference USA,6,6,12,,,,,,,,,,1,20,20.0,0,0,48,594,12.4,2,,,,,,,,,,25,562,0,6,45,1,kickReturnYards
+5166833,George Mullins,S,Delaware,Conference USA,6,6,12,,,,,,,,,,,,,,,,,,,,,53,29,0,4,4,0,0,,,,,,,interceptions
+5296317,Jamarion Kolagbodi,CB,Delaware,Conference USA,6,6,12,,,,,,,,,,,,,,,,,,,,,41,30,0,11,0,0,0,,,,,,,passesDefended
+5153846,Nick Minicucci,QB,Delaware,Conference USA,6,6,10,234,341,68.6,2795,8.2,23,5,23,156.7,58,114,2.0,3,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5164332,Nate Sheppard,RB,Duke,Atlantic Coast Conference,7,5,12,,,,,,,,,,248,1508,6.1,21,1,55,477,8.7,4,25,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5079322,Jadan Baugh,RB,Florida,Southeastern Conference,8,4,12,,,,,,,,,,216,1057,4.9,17,0,,,,,17,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5141766,Jayden Woods,LB,Florida,Southeastern Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,51,30,10,2,0,0,2,,,,,,,sacks
+4869991,Caden Veltkamp,QB,Florida Atlantic,American Conference,8,4,12,326,467,69.8,3725,8.0,34,7,19,158.0,67,-5,-0.1,2,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+4914830,Easton Messer,WR,Florida Atlantic,American Conference,8,4,12,,,,,,,,,,4,26,6.5,2,0,92,1112,12.1,15,19,2,,,,,,,,0,0,0,13,266,2,receivingYards receivingTouchdowns totalTouchdowns puntReturnYards
+4920163,Kelby Valsin,WR,Florida Atlantic,American Conference,8,4,12,,,,,,,,,,,,,,,96,1130,11.8,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5390418,Leonard Farrow,RB,Florida Atlantic,American Conference,8,4,12,,,,,,,,,,117,582,5.0,3,0,,,,,,,,,,,,,,24,753,3,0,0,0,kickReturnYards
+5083313,DeeJay Holmes Jr.,DL,Florida International,Conference USA,5,7,12,,,,,,,,,,,,,,,,,,,,,23,16,11,2,0,0,6,,,,,,,sacks
+4870883,JJ Kohl,QB,Florida International,Conference USA,5,7,12,244,389,62.7,2817,7.2,16,14,15,129.6,58,128,2.2,2,1,,,,,,,,,,,,,,,,,,,,passingYards
+4838679,Ashton Daniels,QB,Florida State,Atlantic Coast Conference,5,7,12,195,332,58.7,2698,8.1,14,16,31,131.1,146,489,3.3,13,2,,,,,13,0,,,,,,,,,,,,,,passingYards rushingTouchdowns
+5092483,Josiah Freeman,WR,Fresno State,Pac-12 Conference,6,6,12,,,,,,,,,,4,27,6.8,1,0,63,893,14.2,6,7,0,,,,,,,,,,,,,,receivingYards
+4715346,Simeon Harris,DB,Fresno State,Pac-12 Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,54,27,0,2,4,1,0,,,,,,,interceptions
+4685578,Gunner Stockton,QB,Georgia,Southeastern Conference,12,1,13,216,294,73.5,2878,9.8,27,4,14,183.3,73,299,4.1,5,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5105269,Sacovie White-Helton,WR,Georgia,Southeastern Conference,12,1,13,,,,,,,,,,3,24,8.0,0,0,,,,,,,,,,,,,,5,130,0,23,270,1,puntReturnYards
+4685740,Max Johnson,QB,Georgia Southern,Sun Belt Conference,9,4,13,283,408,69.4,3110,7.6,22,4,11,149.0,41,39,1.0,1,2,,,,,,,,,,,,,,,,,,,,passingYards
+5225013,Rodshaun Dorsey,WR,Georgia State,Sun Belt Conference,5,7,12,,,,,,,,,,,,,,,36,666,18.5,11,11,0,,,,,,,,,,,,,,receivingTouchdowns
+5295776,Tyson McCrary,CB,Georgia State,Sun Belt Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,54,44,0,15,1,0,1,,,,,,,passesDefended
+5166484,Xavier Esqillion,LB,Georgia State,Sun Belt Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,30,18,10.5,2,0,0,2,,,,,,,sacks
+4870760,Justice Haynes,RB,Georgia Tech,Atlantic Coast Conference,3,9,11,,,,,,,,,,162,894,5.5,6,2,,,,,8,0,,,,,,,,,,,,,,rushingYards
+5085830,Rahkeem Smith,WR,Georgia Tech,Atlantic Coast Conference,3,9,10,,,,,,,,,,3,8,2.7,0,0,,,,,,,,,,,,,,27,700,1,1,-10,0,kickReturnYards
+5101124,Micah Alejado,QB,Hawai'i,Mountain West Conference,4,8,11,271,444,61.0,2815,6.3,10,9,31,117.4,63,-47,-0.7,0,3,,,,,,,,,,,,,,,,,,,,passingYards
+5077060,Amare Thomas,WR,Houston,Big 12 Conference,9,3,12,,,,,,,,,,,,,,,66,932,14.1,10,10,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+4685574,Conner Weigman,QB,Houston,Big 12 Conference,9,3,10,196,299,65.6,2552,8.5,25,3,11,162.6,79,308,3.9,7,0,,,,,7,0,,,,,,,,,,,,,,passingTouchdowns
+4816098,Makhi Hughes,RB,Houston,Big 12 Conference,9,3,12,,,,,,,,,,187,963,5.1,9,1,,,,,9,0,,,,,,,,,,,,,,rushingYards
+4966464,Will James,DB,Houston,Big 12 Conference,9,3,12,,,,,,,,,,,,,,,,,,,,,40,24,0,12,2,0,1,,,,,,,passesDefended
+4923226,Collin Dixon,WR,Illinois,Big Ten Conference,6,6,12,,,,,,,,,,1,15,15.0,0,0,88,1179,13.4,14,14,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+4870711,Amare Ferrell,DB,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,77,33,0,7,4,0,0,,,,,,,interceptions
+5146735,Charlie Becker,WR,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,2,27,13.5,1,0,67,1293,19.3,14,15,0,,,,,,,,0,0,0,6,52,0,receivingYards receivingTouchdowns totalTouchdowns
+4685401,Josh Hoover,QB,Indiana,Big Ten Conference,11,2,12,156,254,61.4,2380,9.4,25,2,17,171.2,49,52,1.1,2,0,,,,,,,,,,,,,,,,,,,,passingTouchdowns
+5091725,Lee Beebe Jr.,RB,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,194,1012,5.2,5,0,,,,,,,,,,,,,,5,111,0,0,0,0,rushingYards
+5079600,Nick Marsh,WR,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,,,,,,49,858,17.5,10,10,0,,,,,,,,,,,,,,receivingTouchdowns
+4605838,Preston Zachman,DB,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,84,45,0,5,4,0,1,,,,,,,interceptions
+4912558,Stephen Daley,DL,Indiana,Big Ten Conference,11,2,12,,,,,,,,,,,,,,,,,,,,,48,28,8.5,0,0,0,3,,,,,,,sacks
+4857878,Tobi Osunsanmi,DL,Indiana,Big Ten Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,37,23,10,0,0,0,1,,,,,,,sacks
+5300482,Evan James,WR,Iowa,Big Ten Conference,10,2,12,,,,,,,,,,1,0,0.0,0,0,,,,,,,,,,,,,,0,0,0,27,313,1,puntReturnYards
+5219258,Aiden Flora,RB,Iowa State,Big 12 Conference,6,6,12,,,,,,,,,,229,1714,7.5,17,0,,,,,18,1,,,,,,,,0,0,0,12,166,1,rushingYards rushingTouchdowns totalTouchdowns
+5122157,Caden Creel,QB,Jacksonville State,Conference USA,10,3,13,241,355,67.9,2852,8.0,19,9,16,147.8,193,1003,5.2,11,2,,,,,11,0,,,,,,,,,,,,,,passingYards rushingYards
+5150919,Tae Floyd,DL,Jacksonville State,Conference USA,10,3,12,,,,,,,,,,,,,,,,,,,,,36,20,8.5,1,0,0,0,,,,,,,sacks
+5295448,DJ Kelly,CB,James Madison,Sun Belt Conference,9,3,12,,,,,,,,,,,,,,,,,,,,,23,15,0,7,4,0,0,,,,,,,interceptions
+5214955,Michael Scott,WR,James Madison,Sun Belt Conference,9,3,12,,,,,,,,,,4,49,12.3,0,0,31,421,13.6,3,,,,,,,,,,20,611,0,19,288,2,kickReturnYards puntReturnYards
+5223986,Leroy Harris III,DE,Kansas,Big 12 Conference,4,8,12,,,,,,,,,,,,,,,,,,,,,57,37,8.5,11,0,0,4,,,,,,,sacks passesDefended
+5125335,Rodney Fields Jr.,RB,Kansas State,Big 12 Conference,4,8,12,,,,,,,,,,167,891,5.3,8,1,,,,,8,0,,,,,,,,,,,,,,rushingYards
+5194617,Jaiden Grimes,DL,Kennesaw State,Conference USA,6,6,12,,,,,,,,,,1,0,0.0,0,0,,,,,,,34,18,8.5,1,0,0,2,,,,,,,sacks
+5147053,Wayne Harris,WR,Kent State,Mid-American Conference,3,9,12,,,,,,,,,,3,2,0.7,0,0,60,988,16.5,7,7,0,,,,,,,,,,,,,,receivingYards
+4870660,Jordan Castell,DB,Kentucky,Southeastern Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,89,41,0,5,4,1,0,,,,,,,interceptions
+4966262,Ty Bryant,DB,Kentucky,Southeastern Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,86,44,0.5,1,4,0,0,,,,,,,interceptions
+5079482,Dilin Jones,RB,LSU,Southeastern Conference,7,5,12,,,,,,,,,,225,1073,4.8,10,1,,,,,10,0,,,,,,,,,,,,,,rushingYards
+5114311,Jackson Harris,WR,LSU,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,61,925,15.2,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+4917971,Princewill Umanmielen,DE,LSU,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,46,21,9.5,1,0,0,0,,,,,,,sacks
+5078810,Sam Leavitt,QB,LSU,Southeastern Conference,7,5,12,292,413,70.7,3250,7.9,21,12,27,148.0,119,369,3.1,8,0,,,,,8,0,,,,,,,,,,,,,,passingYards
+5079364,Kam Davis,RB,Liberty,Conference USA,11,2,13,,,,,,,,,,158,1014,6.4,14,1,,,,,15,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5222655,Brent Gordon Jr.,CB,Louisiana,Sun Belt Conference,9,3,12,,,,,,,,,,,,,,,,,,,,,60,38,0,19,2,0,2,0,0,0,12,107,0,passesDefended
+5197102,Alonzo Jackson Jr.,LB,Louisiana Tech,Sun Belt Conference,9,4,13,,,,,,,,,,,,,,,,,,,,,94,48,11.5,3,1,0,2,,,,,,,sacks
+5218381,Jalen Mickens,WR,Louisiana Tech,Sun Belt Conference,9,4,13,,,,,,,,,,12,125,10.4,2,0,70,894,12.8,6,8,0,,,,,,,,,,,,,,receivingYards
+5296381,Jordan McRae,DB,Louisiana Tech,Sun Belt Conference,9,4,13,,,,,,,,,,,,,,,,,,,,,59,33,0,4,4,2,1,,,,,,,interceptions
+5082149,Clev Lubin,DL,Louisville,Atlantic Coast Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,56,27,10,0,0,0,2,,,,,,,sacks
+5079321,Kaleb Beasley,DB,Louisville,Atlantic Coast Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,77,37,0,8,5,0,0,,,,,,,interceptions
+5078278,Lincoln Kienholz,QB,Louisville,Atlantic Coast Conference,8,4,12,229,341,67.2,2889,8.5,21,4,19,156.5,122,483,4.0,12,1,,,,,12,0,,,,,,,,,,,,,,passingYards
+5092433,Timmy Hinspeter,LB,Massachusetts,Mid-American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,112,30,3,1,1,1,0,,,,,,,totalTackles
+5146968,Elijah Kinsler,DL,Memphis,American Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,47,26,8.5,2,0,0,1,,,,,,,sacks
+5222671,Jaylin Carter,RB,Memphis,American Conference,8,4,12,,,,,,,,,,216,1370,6.3,17,0,,,,,18,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5165807,Marcus Stokes,QB,Memphis,American Conference,8,4,12,225,342,65.8,3307,9.7,30,9,20,171.0,99,372,3.8,5,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5121169,Darian Mensah,QB,Miami,Atlantic Coast Conference,11,2,13,324,426,76.1,3970,9.3,36,4,15,180.3,55,192,3.5,2,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5159175,Malachi Toney,WR,Miami,Atlantic Coast Conference,11,2,9,,,,,,,,,,4,61,15.3,0,0,89,1179,13.2,13,13,0,,,,,,,,0,0,0,6,69,0,receivingYards receivingTouchdowns
+4870736,Mark Fletcher Jr.,RB,Miami,Atlantic Coast Conference,11,2,12,,,,,,,,,,156,716,4.6,15,0,,,,,16,0,,,,,,,,,,,,,,rushingTouchdowns totalTouchdowns
+5126999,Marquise Lightfoot,DL,Miami,Atlantic Coast Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,45,26,9.5,3,0,0,2,,,,,,,sacks
+4893102,Amariyun Knighten,DB,Miami (OH),Mid-American Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,34,23,0,14,4,1,1,,,,,,,interceptions passesDefended
+5174993,Kenneth Williams,RB,Michigan State,Big Ten Conference,4,8,12,,,,,,,,,,38,131,3.4,0,1,,,,,,,,,,,,,,31,615,0,0,0,0,kickReturnYards
+5220395,Korey Smith,LB,Middle Tennessee,Conference USA,7,5,12,,,,,,,,,,,,,,,,,,,,,114,54,1.5,1,2,0,0,,,,,,,totalTackles
+5194626,Roman Gagliano,QB,Middle Tennessee,Conference USA,7,5,12,235,380,61.8,2595,6.8,24,6,12,136.6,70,334,4.8,4,2,,,,,,,,,,,,,,,,,,,,passingTouchdowns
+4870691,Santana Fleming,WR,Middle Tennessee,Conference USA,7,5,11,,,,,,,,,,1,7,7.0,0,0,,,,,,,,,,,,,,23,532,1,0,0,0,kickReturnYards
+5216702,Aydan West,DB,Minnesota,Big Ten Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,38,21,0,13,1,0,0,,,,,,,passesDefended
+4831976,Javon Tracy,WR,Minnesota,Big Ten Conference,6,6,12,,,,,,,,,,5,22,4.4,0,0,62,593,9.6,3,,,,,,,,,,1,2,0,23,345,2,puntReturnYards
+4907671,Anthony Evans III,WR,Mississippi State,Southeastern Conference,5,7,12,,,,,,,,,,6,-4,-0.7,0,0,78,944,12.1,6,,,,,,,,,,0,0,0,6,29,0,receivingYards
+5146736,Sanfrisco Magee,WR,Mississippi State,Southeastern Conference,5,7,12,,,,,,,,,,,,,,,28,523,18.7,9,9,0,,,,,,,,,,,,,,receivingTouchdowns
+5141684,Austin Simmons,QB,Missouri,Southeastern Conference,7,5,12,228,357,63.9,3078,8.6,28,6,10,158.6,29,15,0.5,0,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+4870858,Cayden Lee,WR,Missouri,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,80,1070,13.4,5,,,,,,,,,,,,,,,,receivingYards
+5201870,Daeden Hopkins,EDGE,Missouri,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,28,11,9,2,0,0,3,,,,,,,sacks
+5141582,Donovan Olugbode,WR,Missouri,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,52,796,15.3,10,10,0,,,,,,,,,,,,,,receivingTouchdowns
+4921116,Jamal Roberts,RB,Missouri,Southeastern Conference,7,5,12,,,,,,,,,,260,1212,4.7,9,2,,,,,10,0,,,,,,,,,,,,,,rushingYards
+5079582,Nicholas Rodriguez,LB,Missouri,Southeastern Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,121,46,4,0,0,0,1,,,,,,,totalTackles
+5219476,Isaiah Myers,WR,Missouri State,Conference USA,4,8,12,,,,,,,,,,2,30,15.0,1,0,69,1273,18.4,10,11,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5085721,Jared Lloyd,LB,Missouri State,Conference USA,4,8,12,,,,,,,,,,,,,,,,,,,,,146,69,2,3,0,0,1,,,,,,,totalTackles
+5079301,CJ Bailey,QB,NC State,Atlantic Coast Conference,5,7,12,231,368,62.8,2747,7.5,17,8,19,136.6,85,240,2.8,3,4,,,,,,,,,,,,,,,,,,,,passingYards
+5220473,Jackson Gutierrez,QB,Navy,American Conference,5,6,11,53,104,51.0,1095,10.5,10,2,13,167.1,276,1571,5.7,23,5,,,,,23,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5044387,Anthony Colandrea,QB,Nebraska,Big Ten Conference,7,5,12,246,385,63.9,2650,6.9,21,8,21,135.7,110,498,4.5,6,1,,,,,,,,,,,,,,,,,,,,passingYards
+5296359,EJ Smith,LB,Nevada,Mountain West Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,124,70,2.5,7,0,0,1,,,,,,,totalTackles
+5083308,Austin Brawley,S,New Mexico,Mountain West Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,54,28,0.5,2,4,2,0,0,0,0,2,46,0,interceptions
+5220449,Brett Karhu,DE,New Mexico,Mountain West Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,42,19,11,1,0,0,3,,,,,,,sacks
+5327582,Marco Beltran Jr.,S,New Mexico,Mountain West Conference,11,2,13,,,,,,,,,,1,13,13.0,0,0,,,,,,,,,,,,,,10,267,0,29,367,0,puntReturnYards
+5166161,Scottre Humphrey,RB,New Mexico,Mountain West Conference,11,2,12,,,,,,,,,,151,766,5.1,14,0,,,,,14,0,,,,,,,,,,,,,,rushingTouchdowns
+4612991,Tavian Combs,S,New Mexico,Mountain West Conference,11,2,11,,,,,,,,,,,,,,,,,,,,,45,20,0,1,5,0,0,,,,,,,interceptions
+4917309,Gabe Peterson,DE,New Mexico State,Conference USA,3,9,12,,,,,,,,,,,,,,,,,,,,,45,21,8.5,1,0,0,2,,,,,,,sacks
+5220253,James Jones,RB,New Mexico State,Conference USA,3,9,12,,,,,,,,,,204,1241,6.1,6,2,,,,,7,0,,,,,,,,,,,,,,rushingYards
+4683224,Derek McDonald,LB,North Carolina,Atlantic Coast Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,112,43,0,3,0,0,1,,,,,,,totalTackles
+5079687,Jordan Shipp,WR,North Carolina,Atlantic Coast Conference,6,6,12,,,,,,,,,,,,,,,74,1010,13.6,6,,,,,,,,,,,,,,,,receivingYards
+5297938,Marion Moore,CB,North Dakota State,Mountain West Conference,10,3,13,,,,,,,,,,,,,,,,,,,,,36,19,0,4,5,1,0,,,,,,,interceptions
+5228007,Ray James Jr.,LB,North Dakota State,Mountain West Conference,10,3,13,,,,,,,,,,,,,,,,,,,,,66,41,1.5,3,4,2,0,,,,,,,interceptions
+4603750,Davion Rhodes,DL,North Texas,American Conference,8,5,13,,,,,,,,,,,,,,,,,,,,,26,16,8.5,2,0,0,4,,,,,,,sacks
+4911971,Jahiem White,RB,North Texas,American Conference,8,5,13,,,,,,,,,,224,1453,6.5,16,0,38,355,9.3,2,18,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5122082,Justin Stevenson,WR,North Texas,American Conference,8,5,13,,,,,,,,,,,,,,,66,1105,16.7,8,8,0,,,,,,,,,,,,,,receivingYards
+4801307,Tayven Jackson,QB,North Texas,American Conference,8,5,10,221,318,69.5,3005,9.4,23,6,7,168.5,38,108,2.8,4,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5296150,DeAree Rogers,WR,Northern Illinois,Mountain West Conference,1,11,12,,,,,,,,,,2,11,5.5,0,0,92,919,10.0,8,8,0,,,,,,,,4,73,0,11,77,0,receivingYards
+5388918,Yassine Falke,CB,Northern Illinois,Mountain West Conference,1,11,12,,,,,,,,,,,,,,,,,,,,,35,19,0,2,4,0,0,,,,,,,interceptions
+5078244,Caleb Komolafe,RB,Northwestern,Big Ten Conference,7,5,12,,,,,,,,,,158,933,5.9,6,0,,,,,,,,,,,,,,,,,,,,rushingYards
+5154734,Griffin Wilde,WR,Northwestern,Big Ten Conference,7,5,12,,,,,,,,,,,,,,,59,956,16.2,6,,,,,,,,,,,,,,,,receivingYards
+5079369,CJ Carr,QB,Notre Dame,FBS Independents,11,1,12,231,342,67.5,2966,8.7,27,4,4,164.2,35,100,2.9,4,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5189515,Nolan James Jr.,RB,Notre Dame,FBS Independents,11,1,12,,,,,,,,,,145,787,5.4,12,0,19,192,10.1,4,16,0,,,,,,,,,,,,,,totalTouchdowns
+5155789,Darren James-Hamilton,S,Ohio,Mid-American Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,56,26,0,7,2,1,1,23,607,2,10,59,0,kickReturnYards
+5141517,Bo Jackson,RB,Ohio State,Big Ten Conference,8,4,12,,,,,,,,,,195,1021,5.2,12,0,,,,,13,0,,,,,,,,,,,,,,rushingYards
+5079720,Jeremiah Smith,WR,Ohio State,Big Ten Conference,8,4,12,,,,,,,,,,2,7,3.5,0,0,94,1572,16.7,20,20,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns totalTouchdowns
+4915980,John Mateer,QB,Oklahoma,Southeastern Conference,8,4,12,240,363,66.1,2680,7.4,19,10,28,139.9,149,396,2.7,4,2,,,,,,,,,,,,,,,,,,,,passingYards
+5258016,Caleb Hawkins,RB,Oklahoma State,Big 12 Conference,8,4,12,,,,,,,,,,237,1339,5.6,10,1,53,598,11.3,4,14,0,,,,,,,,,,,,,,rushingYards
+5219834,Drew Mestemaker,QB,Oklahoma State,Big 12 Conference,8,4,12,286,435,65.7,3926,9.0,34,11,14,162.1,50,181,3.6,5,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5083747,Justin Bowick,WR,Oklahoma State,Big 12 Conference,8,4,12,,,,,,,,,,,,,,,59,1002,17.0,10,10,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5156853,LaDainian Fields,CB,Oklahoma State,Big 12 Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,43,31,0,6,7,0,0,,,,,,,interceptions
+5148787,Wyatt Young,WR,Oklahoma State,Big 12 Conference,8,4,12,,,,,,,,,,6,15,2.5,0,0,63,964,15.3,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5193330,Brandon Crutchfield,CB,Old Dominion,Sun Belt Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,42,28,1,5,4,1,1,,,,,,,interceptions
+4911529,Trinidad Chambliss,QB,Ole Miss,Southeastern Conference,8,4,12,263,413,63.7,3090,7.5,26,9,14,143.1,77,289,3.8,8,2,,,,,8,0,,,,,,,,,,,,,,passingYards passingTouchdowns
+5141586,Dakorien Moore,WR,Oregon,Big Ten Conference,8,4,12,,,,,,,,,,5,-1,-0.2,0,0,66,824,12.5,9,9,0,,,,,,,,0,0,0,12,99,0,receivingTouchdowns
+5079551,Ify Obidegwu,DB,Oregon,Big Ten Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,40,25,0,11,1,0,0,,,,,,,passesDefended
+4871052,Matayo Uiagalelei,LB,Oregon,Big Ten Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,47,22,10.5,1,2,0,0,,,,,,,sacks
+5141617,Na'eem Offord,DB,Oregon,Big Ten Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,30,21,0,12,0,0,0,,,,,,,passesDefended
+5212654,Braden Atkinson,QB,Oregon State,Pac-12 Conference,7,5,9,242,368,65.8,3169,8.6,25,3,15,158.9,35,-7,-0.2,2,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5289510,Jesse Legree,WR,Oregon State,Pac-12 Conference,7,5,12,,,,,,,,,,2,-9,-4.5,0,0,88,1541,17.5,16,16,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns totalTouchdowns
+4872750,Takari Hickle,LB,Oregon State,Pac-12 Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,58,22,9,0,0,0,2,,,,,,,sacks
+4801299,Rocco Becht,QB,Penn State,Big Ten Conference,7,5,12,209,332,63.0,2635,7.9,21,6,19,146.6,100,202,2.0,5,1,,,,,,,,,,,,,,,,,,,,passingYards
+5104738,Ryan Browne,QB,Purdue,Big Ten Conference,3,9,12,223,367,60.8,2667,7.3,12,9,23,127.9,68,78,1.1,2,0,,,,,,,,,,,,,,,,,,,,passingYards
+5209945,Antwan Raymond,RB,Rutgers,Big Ten Conference,3,9,12,,,,,,,,,,194,923,4.8,8,0,,,,,9,0,,,,,,,,,,,,,,rushingYards
+5084771,KJ Duff,WR,Rutgers,Big Ten Conference,3,9,8,,,,,,,,,,,,,,,45,774,17.2,9,9,0,,,,,,,,,,,,,,receivingTouchdowns
+4899368,Kendrick Raphael,RB,SMU,Atlantic Coast Conference,7,5,12,,,,,,,,,,197,954,4.8,10,0,,,,,11,0,,,,,,,,,,,,,,rushingYards
+5084084,Kevin Jennings,QB,SMU,Atlantic Coast Conference,7,5,12,281,402,69.9,3514,8.7,28,8,20,162.0,77,135,1.8,3,1,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+4571284,Marques White,DE,SMU,Atlantic Coast Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,30,20,8.5,3,0,0,2,,,,,,,sacks
+5121750,Yamir Knight,WR,SMU,Atlantic Coast Conference,7,5,12,,,,,,,,,,4,13,3.3,0,0,76,900,11.8,6,,,,,,,,,,2,17,0,17,156,0,receivingYards
+4701591,Boogsie Silvera,S,Sacramento State,Mid-American Conference,2,10,12,,,,,,,,,,,,,,,,,,,,,91,39,0,3,4,0,2,,,,,,,interceptions
+5086522,Ishmel Atkins,CB,Sam Houston,Conference USA,1,11,12,,,,,,,,,,,,,,,,,,,,,42,31,0,11,2,0,1,,,,,,,passesDefended
+5254150,Javion Kinnard,RB,San Diego State,Pac-12 Conference,6,7,12,,,,,,,,,,154,930,6.0,6,0,,,,,,,,,,,,,,2,53,0,5,74,0,rushingYards
+5216639,Jaylon Hawkins,WR,San Diego State,Pac-12 Conference,6,7,12,,,,,,,,,,1,3,3.0,0,0,33,560,17.0,4,7,3,,,,,,,,26,791,3,0,0,0,kickReturnYards
+5224059,Mike Lindsay,CB,San Diego State,Pac-12 Conference,6,7,13,,,,,,,,,,,,,,,,,,,,,39,26,0,9,5,0,0,,,,,,,interceptions
+4685379,Sione Hala,LB,San Diego State,Pac-12 Conference,6,7,13,,,,,,,,,,,,,,,,,,,,,117,53,3.5,3,0,0,1,,,,,,,totalTackles
+5150322,Tano Letuli,LB,San Diego State,Pac-12 Conference,6,7,13,,,,,,,,,,,,,,,,,,,,,121,56,1.5,0,0,0,0,,,,,,,totalTackles
+5161012,Carson Clark,WR,San José State,Mountain West Conference,5,8,13,,,,,,,,,,3,17,5.7,0,0,88,985,11.2,8,8,0,,,,,,,,,,,,,,receivingYards
+5125470,Dylan Lee,LB,San José State,Mountain West Conference,5,8,13,,,,,,,,,,,,,,,,,,,,,116,61,5,5,4,0,0,,,,,,,totalTackles interceptions
+5192954,Damyrion Darby,CB,South Alabama,Sun Belt Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,27,12,1.5,2,4,0,1,,,,,,,interceptions
+4921117,Vicari Swain,DB,South Carolina,Southeastern Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,35,24,1,6,1,0,0,0,0,0,20,275,2,puntReturnYards
+5081081,Kobi Albert,DB,Southern Miss,Sun Belt Conference,4,8,12,,,,,,,,,,,,,,,,,,,,,41,26,1,6,4,0,1,,,,,,,interceptions
+5218891,Mario Sanders,WR,Southern Miss,Sun Belt Conference,4,8,12,,,,,,,,,,1,9,9.0,0,0,72,1113,15.5,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5394596,Steven Robinson,RB,Southern Miss,Sun Belt Conference,4,8,12,,,,,,,,,,201,1020,5.1,11,0,,,,,12,0,,,,,,,,,,,,,,rushingYards
+4878681,Davis Warren,QB,Stanford,Atlantic Coast Conference,7,5,12,247,410,60.2,3009,7.3,19,5,16,134.4,33,-14,-0.4,2,0,,,,,,,,,,,,,,,,,,,,passingYards
+5143191,Micah Ford,RB,Stanford,Atlantic Coast Conference,7,5,12,,,,,,,,,,226,1142,5.1,14,1,,,,,15,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5235453,Davien Kerr,DB,Syracuse,Atlantic Coast Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,56,31,2.5,8,4,0,0,1,16,0,8,121,0,interceptions
+5158837,Keyshawn Johnson,LB,Syracuse,Atlantic Coast Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,42,19,10,2,0,0,2,,,,,,,sacks
+4691315,Umari Hatcher,WR,Syracuse,Atlantic Coast Conference,5,7,12,,,,,,,,,,4,55,13.8,0,0,80,1274,15.9,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5083569,Jaden Craig,QB,TCU,Big 12 Conference,5,7,10,223,344,64.8,2664,7.7,13,7,28,138.0,83,117,1.4,4,1,,,,,,,,,,,,,,,,,,,,passingYards
+5296366,Curly Ordonez,LB,Temple,American Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,128,82,3.5,2,0,0,0,,,,,,,totalTackles
+4726152,JoJo Bermudez,WR,Temple,American Conference,3,9,11,,,,,,,,,,8,73,9.1,0,0,26,338,13.0,5,,,,,,,,,,2,-3,0,14,295,1,puntReturnYards
+4921108,DeSean Bishop,RB,Tennessee,Southeastern Conference,10,2,11,,,,,,,,,,248,1215,4.9,13,1,,,,,13,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns
+5079483,Dejuan Lane,DB,Tennessee,Southeastern Conference,10,2,12,,,,,,,,,,,,,,,,,,,,,56,38,3,4,5,1,0,,,,,,,interceptions
+5141645,Ty Redmond,DB,Tennessee,Southeastern Conference,10,2,12,,,,,,,,,,,,,,,,,,,,,51,31,1,12,0,0,0,,,,,,,passesDefended
+4870906,Arch Manning,QB,Texas,Southeastern Conference,10,3,13,246,384,64.1,2822,7.3,23,12,36,139.0,109,219,2.0,5,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5079689,Colin Simmons,EDGE,Texas,Southeastern Conference,10,3,9,,,,,,,,,,,,,,,,,,,,,35,23,10.5,0,0,0,2,,,,,,,sacks
+4922989,Jelani McDonald,DB,Texas,Southeastern Conference,10,3,13,,,,,,,,,,,,,,,,,,,,,95,50,0,6,5,1,0,,,,,,,interceptions
+5148803,Brad Jackson,QB,Texas State,Pac-12 Conference,7,5,12,235,349,67.3,3018,8.6,26,7,15,160.1,128,755,5.9,10,0,,,,,10,0,,,,,,,,,,,,,,passingYards passingTouchdowns
+5216509,Davian Jackson,RB,Texas State,Pac-12 Conference,7,5,10,,,,,,,,,,112,479,4.3,12,1,,,,,15,0,,,,,,,,7,127,0,0,0,0,totalTouchdowns
+5088888,Torrance Burgess Jr.,RB,Texas State,Pac-12 Conference,7,5,12,,,,,,,,,,212,1428,6.7,7,1,,,,,7,0,,,,,,,,,,,,,,rushingYards
+5159343,Trez Moore,DB,Texas State,Pac-12 Conference,7,5,12,,,,,,,,,,,,,,,,,,,,,44,28,0,11,1,0,0,,,,,,,passesDefended
+4702828,A.J. Holmes Jr.,DL,Texas Tech,Big 12 Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,46,25,12,0,0,0,1,,,,,,,sacks
+5084891,Austin Romaine,LB,Texas Tech,Big 12 Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,119,60,1.5,4,2,2,0,,,,,,,totalTackles
+5086393,J'Koby Williams,RB,Texas Tech,Big 12 Conference,11,2,13,,,,,,,,,,177,1243,7.0,9,1,38,347,9.1,2,11,0,,,,,,,,8,227,0,0,0,0,rushingYards
+4908551,John Curry,LB,Texas Tech,Big 12 Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,63,36,2,3,5,2,1,,,,,,,interceptions
+5153399,Adjatay Dabbs,WR,Toledo,Mid-American Conference,11,2,13,,,,,,,,,,,,,,,62,923,14.9,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5224269,Andrew Zock,DE,Toledo,Mid-American Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,66,38,14.5,1,0,0,5,,,,,,,sacks
+5092811,CJ Miller,RB,Toledo,Mid-American Conference,11,2,13,,,,,,,,,,190,1021,5.4,10,2,,,,,11,0,,,,,,,,,,,,,,rushingYards
+5227167,Israel Petite,CB,Toledo,Mid-American Conference,11,2,13,,,,,,,,,,,,,,,,,,,,,54,38,0,12,2,0,0,,,,,,,passesDefended
+5082330,John Alan Richter,QB,Toledo,Mid-American Conference,11,2,13,253,388,65.2,3153,8.1,22,4,20,150.0,45,-17,-0.4,1,1,,,,,,,,,,,,,,,,,,,,passingYards
+5295862,Donnie Smith,DB,Troy,Sun Belt Conference,4,8,12,,,,,,,,,,,,,,,,,,,,,50,28,9.5,7,0,0,3,,,,,,,sacks
+5082572,Justin Powe,S,Troy,Sun Belt Conference,4,8,12,,,,,,,,,,,,,,,,,,,,,90,41,0,4,4,1,1,,,,,,,interceptions
+5091817,Dickson Agu,LB,Tulane,American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,121,48,0,2,0,0,0,,,,,,,totalTackles
+5294303,TJ Smith,DB,Tulane,American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,27,19,0,7,1,1,1,18,548,1,0,0,0,kickReturnYards
+4710860,Oran Singleton Jr.,WR,Tulsa,American Conference,7,5,12,,,,,,,,,,10,49,4.9,0,0,78,949,12.2,10,10,0,,,,,,,,0,0,0,14,68,0,receivingYards receivingTouchdowns
+5195616,Jo'Tavion Pierce,DB,UAB,American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,110,74,2.5,4,0,0,3,,,,,,,totalTackles
+5220652,Marlin Dean,LB,UAB,American Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,51,36,11.5,0,0,0,5,,,,,,,sacks
+4918110,Rod Robinson II,RB,UAB,American Conference,6,6,12,,,,,,,,,,171,880,5.1,6,4,,,,,8,0,,,,,,,,,,,,,,rushingYards
+5153889,Josh Derry,WR,UCF,Big 12 Conference,6,6,12,,,,,,,,,,1,8,8.0,0,0,61,947,15.5,9,9,0,,,,,,,,,,,,,,receivingYards receivingTouchdowns
+5152410,Scooter Jackson,DB,UCLA,Big Ten Conference,10,3,13,,,,,,,,,,,,,,,,,,,,,33,25,0,10,5,1,1,,,,,,,interceptions
+5077815,Ta'Shawn James,DB,UCLA,Big Ten Conference,10,3,13,,,,,,,,,,,,,,,,,,,,,70,35,0.5,2,4,1,0,,,,,,,interceptions
+4912342,Wayne Knight,RB,UCLA,Big Ten Conference,10,3,13,,,,,,,,,,181,1006,5.6,14,0,,,,,16,0,,,,,,,,10,204,0,0,0,0,rushingYards rushingTouchdowns totalTouchdowns
+5296247,Cyncir Bowers,RB,UConn,FBS Independents,7,5,12,,,,,,,,,,158,1001,6.3,13,0,,,,,14,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns
+5079619,Kalieb Osborne,QB,UConn,FBS Independents,7,5,12,187,313,59.7,2809,9.0,20,6,34,152.6,146,594,4.1,8,1,,,,,8,0,,,,,,,,,,,,,,passingYards
+4700805,Mumu Bin-Wahad,DB,UNLV,Mountain West Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,46,27,1,7,4,1,0,,,,,,,interceptions
+4685454,Jayden Maiava,QB,USC,Big Ten Conference,9,3,12,261,395,66.1,3251,8.2,25,9,12,151.3,28,-52,-1.9,2,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+4683061,Prophet Brown,CB,USC,Big Ten Conference,9,3,12,,,,,,,,,,,,,,,,,,,,,31,22,0,3,4,1,0,,,,,,,interceptions
+4918111,A'Marion Peterson,RB,UTSA,American Conference,11,2,12,,,,,,,,,,93,732,7.9,17,2,,,,,18,0,,,,,,,,,,,,,,rushingTouchdowns totalTouchdowns
+4775136,Owen McCown,QB,UTSA,American Conference,11,2,13,260,387,67.2,2735,7.1,18,8,26,138.0,74,100,1.4,1,1,,,,,,,,,,,,,,,,,,,,passingYards
+5223167,Will Henderson III,RB,UTSA,American Conference,11,2,13,,,,,,,,,,181,975,5.4,5,1,,,,,,,,,,,,,,,,,,,,rushingYards
+4869422,Braden Pegan,WR,Utah,Big 12 Conference,13,0,13,,,,,,,,,,3,23,7.7,1,0,64,1096,17.1,13,14,0,0,0,0,0,2,0,0,,,,,,,receivingYards receivingTouchdowns
+5105849,Devon Dampier,QB,Utah,Big 12 Conference,13,0,13,243,367,66.2,3329,9.1,33,9,27,167.3,171,767,4.5,12,3,,,,,12,0,,,,,,,,,,,,,,passingYards passingTouchdowns
+5219991,Jackson Bennee,S,Utah,Big 12 Conference,13,0,13,,,,,,,,,,,,,,,,,,,,,52,32,1,8,4,0,1,,,,,,,interceptions
+5173431,Wayshawn Parker,RB,Utah,Big 12 Conference,13,0,13,,,,,,,,,,143,802,5.6,9,0,35,313,8.9,6,15,0,,,,,,,,,,,,,,totalTouchdowns
+5228807,D'Angelo Mayes,CB,Utah State,Pac-12 Conference,5,7,12,,,,,,,,,,,,,,,,,,,,,65,48,0,12,2,0,0,,,,,,,passesDefended
+5078165,Junior Sherrill,WR,Vanderbilt,Southeastern Conference,4,8,12,,,,,,,,,,2,5,2.5,0,0,76,1089,14.3,5,,,,,,,,,,8,178,0,0,0,0,receivingYards
+5103804,Brandyn Hillman,S,Virginia,Atlantic Coast Conference,7,5,9,,,,,,,,,,,,,,,,,,,,,34,12,1,1,4,1,1,,,,,,,interceptions
+5078423,Kam Robinson,LB,Virginia,Atlantic Coast Conference,7,5,11,,,,,,,,,,,,,,,,,,,,,63,28,3,3,4,1,1,,,,,,,interceptions
+4920136,Aycen Stevens,DL,Virginia Tech,Atlantic Coast Conference,6,6,12,,,,,,,,,,,,,,,,,,,,,27,18,8.5,1,0,0,3,,,,,,,sacks
+5144078,Ethan Grunkemeyer,QB,Virginia Tech,Atlantic Coast Conference,6,6,12,278,412,67.5,3090,7.5,23,7,37,145.5,89,-31,-0.3,6,0,,,,,,,,,,,,,,,,,,,,passingYards passingTouchdowns
+5214409,Jeffrey Overton Jr.,RB,Virginia Tech,Atlantic Coast Conference,6,6,12,,,,,,,,,,174,935,5.4,7,1,,,,,10,0,,,,,,,,8,208,0,0,0,0,rushingYards
+5218787,Que'Sean Brown,WR,Virginia Tech,Atlantic Coast Conference,6,6,12,,,,,,,,,,8,51,6.4,0,1,78,939,12.0,6,,,,,,,,,,0,0,0,14,326,0,receivingYards puntReturnYards
+5153074,Carlos Hernandez,WR,Wake Forest,Atlantic Coast Conference,12,1,13,,,,,,,,,,,,,,,86,1347,15.7,9,9,0,,,,,,,,0,0,0,6,39,0,receivingYards receivingTouchdowns
+4920227,Gio Lopez,QB,Wake Forest,Atlantic Coast Conference,12,1,12,210,316,66.5,3123,9.9,25,2,18,174.6,118,490,4.2,12,0,,,,,12,0,,,,,,,,,,,,,,passingYards passingTouchdowns
+5121666,Kam Shanks,WR,Wake Forest,Atlantic Coast Conference,12,1,13,,,,,,,,,,,,,,,25,382,15.3,2,,,,,,,,,,0,0,0,12,330,1,puntReturnYards
+5141559,Chris Lawson,WR,Washington,Big Ten Conference,8,4,12,,,,,,,,,,3,3,1.0,0,0,68,1057,15.5,6,,,,,,,,,,,,,,,,receivingYards
+4923299,Emmanuel Karnley,CB,Washington,Big Ten Conference,8,4,10,,,,,,,,,,,,,,,,,,,,,35,21,0,12,1,0,0,,,,,,,passesDefended
+5215567,Jamarey Smith,CB,Washington State,Pac-12 Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,44,30,0,11,0,0,0,,,,,,,passesDefended
+5220604,Jaylen Thomas,S,Washington State,Pac-12 Conference,3,9,12,,,,,,,,,,,,,,,,,,,,,47,26,0,4,5,1,0,6,132,0,17,179,1,interceptions
+4918103,Cam Cook,RB,West Virginia,Big 12 Conference,5,7,12,,,,,,,,,,256,1258,4.9,9,2,,,,,11,0,,,,,,,,,,,,,,rushingYards
+5079465,Michael Hawkins Jr.,QB,West Virginia,Big 12 Conference,5,7,11,133,233,57.1,2258,9.7,14,3,22,155.8,226,1055,4.7,21,1,,,,,21,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns totalTouchdowns
+5085006,Jalen Buckley,RB,Western Michigan,Mid-American Conference,8,4,12,,,,,,,,,,206,1098,5.3,14,0,,,,,14,0,,,,,,,,,,,,,,rushingYards rushingTouchdowns
+5167173,Cooper Catalano,LB,Wisconsin,Big Ten Conference,8,4,12,,,,,,,,,,,,,,,,,,,,,110,54,0,5,0,0,1,,,,,,,totalTackles
