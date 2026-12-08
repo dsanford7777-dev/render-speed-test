@@ -391,8 +391,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the close ----------------
   // The real winner is announced Saturday night.: the cup
   lDate: (s, f) => mayor(s, f, "cup", "smile", {}, -1, W(14, "saturday"), 0.93, 0.8),
-  // So... are the AIs right about Devon Dampier?: Dampier's plate
-  end: (s, f) => holder(s, f, "Dampier", DOORP("Dampier"), "grin", {}, 1, W(14, "devon"), 5.0),
+  // So... are the AIs right about Devon Dampier?: Dampier's plate, to the right of where the subscribe card's character walks in
+  end: (s, f) => { const st = holder(s, f, "Dampier", DOORP("Dampier"), "grin", {}, 1, W(14, "devon"), 5.2), c = st.cam!; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; },
   // Or does Jeremiah Smith win it anyway?: Smith's plate at its carrier's own door, to the right of the subscribe card
   endSm: (s, f) => { const st = holder(s, f, "Smith", DOORP("Smith"), "smile", {}, -1, W(14, "jeremiah"), 5.2), c = st.cam!; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; },
 };
