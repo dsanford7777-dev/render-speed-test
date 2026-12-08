@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "v3-4oEsY1X4",
+    "action": "unschedule",
+    "title": "Four AIs Ran a Town With No Police. 444 Crimes. More Survived. #ai #shorts"
   }
 ]
