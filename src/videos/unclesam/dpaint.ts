@@ -235,10 +235,11 @@ export const hamTex = () => ctex("usHam", 256, 384, (g) => {
   // the ham: a teardrop, narrow at the shank, round at the bottom
   g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath();
   g.fillStyle = "#a8603a"; g.fill(); g.lineWidth = 7; g.stroke();
-  // the cut face: white fat rim round pink meat
-  g.fillStyle = "#f6eee2"; g.beginPath(); g.ellipse(128, 280, 74, 62, 0, 0, 6.3); g.fill(); g.lineWidth = 5; g.stroke();
-  g.fillStyle = "#d4685c"; g.beginPath(); g.ellipse(128, 284, 60, 48, 0, 0, 6.3); g.fill();
-  g.fillStyle = "#f6eee2"; g.beginPath(); g.ellipse(140, 270, 12, 10, 0, 0, 6.3); g.fill();
+  // a whole cured ham, skin side out, in its string net (review: a row of pink cut faces read as eyeballs)
+  g.save(); g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath(); g.clip();
+  g.fillStyle = "#c8784a"; g.beginPath(); g.ellipse(150, 260, 60, 90, 0.2, 0, 6.3); g.fill();
+  g.strokeStyle = "rgba(240,220,180,0.85)"; g.lineWidth = 4; for (let k = -6; k < 8; k++) { g.beginPath(); g.moveTo(k * 40, 60); g.lineTo(k * 40 + 260, 400); g.stroke(); g.beginPath(); g.moveTo(k * 40 + 260, 60); g.lineTo(k * 40, 400); g.stroke(); }
+  g.restore(); g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath(); g.stroke();
   g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.ellipse(84, 170, 14, 40, 0.3, 0, 6.3); g.fill();
 });
 

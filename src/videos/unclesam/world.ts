@@ -50,7 +50,7 @@ const LAMPLIT = new Set<Light>(["studio", "congress", "board"]);
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 /** a man in a suit and tie (1917, 1961) */
-const SUIT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: jacket, boots: "#2a1e18", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#3a2a4a", ...extra });
+const SUIT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: jacket, boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#3a2a4a", ...extra });
 /** a Troy man of 1812: a tailcoat over a waistcoat, a stock at the neck (the shirt front), breeches and boots */
 const COAT = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#c8b48a", boots: "#2a1e18", hat: "tophat", hair: "#5a4030", buttons: "#c8a050", skin: "#f0d2b0", shirt: "#f6f2e8", tie: "#f6f2e8", ...extra });
 /** a worker at the packing house: shirt sleeves, braces, a cap */
@@ -65,7 +65,7 @@ const OUT: Record<string, Who> = {
   w2: who(HAND("#a8b8c8", { cap: "#3a3a44", hair: "#2a1e18", skin: "#d8a880" }), 812, "w2"),
   // townspeople of Troy: a man in a top hat, a woman in a bonnet
   tm: who(COAT("#4a3a5a", { hair: "#3a2a20" }), 821, "tm"),
-  tw: who({ jacket: "#8a4a3a", pants: "#8a4a3a", boots: "#3a2a20", hat: "bonnet", hair: "#5a3a24", buttons: "#8a4a3a", skin: "#f0d2b0", dress: "#8a4a3a" }, 822, "tw"),
+  tw: who({ jacket: "#8a4a3a", pants: "#8a4a3a", boots: "#3a2a20", hat: "bonnet", hair: "#5a3a24", buttons: "#e8dcc4", skin: "#f0d2b0", dress: "#3a4a6a" }, 822, "tw"),
   // soldiers
   s1: who(SOLDIER({ hair: "#3a2a20" }), 831, "s1"),
   s2: who(SOLDIER({ skin: "#e0b48c" }), 832, "s2"),
@@ -195,7 +195,8 @@ export class UsWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
+    // no blinks: a frame that lands on a blink reads as shut, bored eyes (review UncleSam-20261208-0318)
+    const blink = (seed: number) => { void seed; return 0; };
     // ---- horses: each is posed on the ground; its rider is a side-view card set on the saddle ----
     const riders: Person3[] = [];
     this.horses.forEach((h, i) => { const q = st.horses?.find((x) => x.k === i); h.g.visible = !!q; if (!q) return;
