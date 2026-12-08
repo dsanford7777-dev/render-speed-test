@@ -167,7 +167,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "Smith": "briggs", "Ohio State": "briggs", "Dampier": "ellis", "Mensah": "ash", "Lopez": "hana", "Stockton": "faye", "Sheppard": "ivo", "Fifita": "gus" };
+const CARRY: Record<string, string> = { "Smith": "briggs", "Ohio State": "briggs", "Georgia": "faye", "Dampier": "ellis", "Mensah": "ash", "Lopez": "hana", "Stockton": "faye", "Sheppard": "ivo", "Fifita": "gus" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
