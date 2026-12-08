@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "MHsdy3aAjS4",
+    "release": "CfpAla-20261208-0432",
+    "asset": "CfpAla.mp4",
+    "publishAt": "2026-12-09T19:00:00Z",
+    "title": "No AI Put Alabama in the 12-Team Playoff. Then We Made It 24. #ai #shorts",
+    "caption": "No AI Put Alabama in the 12-Team Playoff. Then We Made It 24. #ai\n\nAlabama went 9-3 and the committee left it out of this season's 12-team playoff. In our 12-team bracket video (https://youtu.be/RQXshRzJNPw), four AI models built their own brackets and not one of the 12 had Alabama in it.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
