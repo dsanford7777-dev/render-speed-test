@@ -1,0 +1,179 @@
+// The B-29 Superfortress (45-21847) for the Lake Mead Short: low-poly, built in code, toon-lit.
+// Local frame (as the B-17 in bomber/b17.ts): +x forward (the nose), +y up, +z the right wing; origin on the fuselage axis at
+// the wing root. Real size: 30.2 m long, 43.1 m span, a tall fin; four engines with four-blade props.
+// Skins: "metal" (1948: bare aluminium, the 1947 star-and-bar, the serial on the fin), "silt" (2001: dulled grey-brown under
+// a film of silt, the insignia faint), "mussel" (today: every surface crusted with quagga mussels, dark brown-black shells).
+// The wreck is the same plane: three engines torn off (`engines`), and today its fin broken off and lying on the bed (`finDown`).
+import * as THREE from "three";
+import { lam } from "../bridge/build";
+import { ctex } from "../bridge/paint";
+import { NOINK } from "../bridge/ink";
+import { loft, slab } from "../bomber/b17";
+
+export type Skin = "metal" | "silt" | "mussel";
+const h3 = (x: number, y: number, z: number) => { const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return s - Math.floor(s); };
+const AL = new THREE.Color("#a7adb4"), AL2 = new THREE.Color("#959ca5"), SILT = new THREE.Color("#a09884"), SILT2 = new THREE.Color("#8c8572"), MUS = new THREE.Color("#a89580"), MUS2 = new THREE.Color("#8e7c68");
+const AG = new THREE.Color("#3a3c34");
+/** per-vertex colours for the three skins (from the facet's position; panels by a coarse hash, never a checker at phone size) */
+const paintSets = (g: THREE.BufferGeometry, antiGlare = false) => {
+  const p = g.attributes.position as THREE.BufferAttribute, N = p.count;
+  const metal = new Float32Array(N * 3), silt = new Float32Array(N * 3), mussel = new Float32Array(N * 3), c = new THREE.Color();
+  for (let i = 0; i < N; i += 3) {
+    const x = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3, y = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3, z = (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) / 3;
+    const j = 0.95 + 0.07 * h3(Math.floor(x * 0.6), Math.floor(y * 0.6), Math.floor(z * 0.6));
+    const ag = antiGlare && x > 9.6 && x < 11.8 && y > 0.6;
+    const sm = 0.5 + 0.5 * Math.sin(x * 0.7 + z * 0.4) * Math.sin(y * 1.1 - x * 0.3);
+    for (let k = 0; k < 3; k++) {
+      c.copy(ag ? AG : h3(Math.floor(x * 0.5), 0, Math.floor(z * 0.5)) > 0.5 ? AL : AL2).multiplyScalar(j); metal.set([c.r, c.g, c.b], (i + k) * 3);
+      c.copy(SILT).lerp(SILT2, sm).multiplyScalar(j); silt.set([c.r, c.g, c.b], (i + k) * 3);
+      c.copy(MUS).lerp(MUS2, sm).multiplyScalar(j); mussel.set([c.r, c.g, c.b], (i + k) * 3);
+    }
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(metal.slice(), 3));
+  return { metal, silt, mussel };
+};
+const plate = (pts: [number, number][], th: number) => { const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false }); g.translate(0, 0, -th / 2); return g.toNonIndexed(); };
+
+/** the 1947 national insignia: white star on a blue disc, white bars with a red stripe */
+const starTex = () => ctex("lmStar", 512, 256, (g) => {
+  g.clearRect(0, 0, 512, 256);
+  g.fillStyle = "#f2f2ee"; g.fillRect(30, 92, 452, 72); g.fillStyle = "#c22a2a"; g.fillRect(30, 118, 452, 20); g.strokeStyle = "#1e2c5a"; g.lineWidth = 8; g.strokeRect(30, 92, 452, 72);
+  g.fillStyle = "#1e2c5a"; g.beginPath(); g.arc(256, 128, 112, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#f2f2ee"; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 41 : 106; g.lineTo(256 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.closePath(); g.fill();
+});
+const serialTex = () => ctex("lmSerial", 512, 160, (g) => { g.clearRect(0, 0, 512, 160); g.fillStyle = "#16181c"; g.font = "900 112px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("521847", 256, 84); });
+/** the nose glazing: pale tinted panes in a dark frame (a texture on the nose cone, so the frame never stands out as bars) */
+const glazeTex = () => ctex("lmGlaze", 512, 256, (g) => {
+  g.fillStyle = "#8fb0c8"; g.fillRect(0, 0, 512, 256);
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "rgba(255,255,255,0.35)"); gr.addColorStop(0.5, "rgba(255,255,255,0)"); gr.addColorStop(1, "rgba(20,40,60,0.35)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = "#2a3038"; g.lineWidth = 7; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo((i * 512) / 8, 0); g.lineTo((i * 512) / 8, 256); g.stroke(); }
+  for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(0, (j * 256) / 4); g.lineTo(512, (j * 256) / 4); g.stroke(); }
+});
+/** a crust of quagga mussels: packed small dark shells with pale lips, nothing else */
+export const musselTex = () => ctex("lmMussel", 1024, 1024, (g, r) => {
+  g.fillStyle = "#6a5a48"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 5200; i++) { const x = r() * 1024, y = r() * 1024, w = 9 + r() * 12, h = w * (0.5 + 0.15 * r()), a = r() * Math.PI;
+    const v = 105 + r() * 70 | 0; g.fillStyle = `rgb(${v + 12},${v},${v - 10})`; g.beginPath(); g.ellipse(x, y, w, h, a, 0, 6.3); g.fill();
+    g.strokeStyle = `rgba(${200 + r() * 40 | 0},${180 + r() * 30 | 0},${140 + r() * 30 | 0},0.55)`; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y, w, h, a, -0.3, 1.6); g.stroke();
+    g.strokeStyle = "rgba(10,8,6,0.7)"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - Math.cos(a) * w * 0.8, y - Math.sin(a) * w * 0.8); g.lineTo(x + Math.cos(a) * w * 0.8, y + Math.sin(a) * w * 0.8); g.stroke(); }
+});
+const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
+
+/** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube) */
+const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { const tag = m as unknown as { _tri?: boolean }; if (tag._tri) return m; tag._tri = true; const prev = m.onBeforeCompile; // the material is shared by both planes: patch it once
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
+    // declarations prepended once (the shared tone patch may repeat <common>)
+    sh.vertexShader = "varying vec3 vB29P; varying vec3 vB29N;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvB29P = position; vB29N = normal;");
+    sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
+  vec3 tb = pow(abs(normalize(vB29N)), vec3(4.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
+  vec4 tt = texture2D(map, vB29P.zy * s) * tb.x + texture2D(map, vB29P.xz * s) * tb.y + texture2D(map, vB29P.xy * s) * tb.z;
+  diffuseColor.rgb *= mix(vec3(1.0), tt.rgb * 1.6, uMus);
+#endif`);
+    sh.uniforms.uMus = U_MUS;
+  };
+  m.customProgramCacheKey = () => key; return m;
+};
+const U_MUS = { value: 0 };
+const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
+
+type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
+const DARK_M = () => lam("lmDarkM", () => ({ color: "#1c2228", flatShading: true }));
+const GLAZE_M = () => lam("lmGlazeM", () => ({ map: glazeTex(), color: "#ffffff", emissive: "#1a2a36" }));
+const METAL_M = () => lam("lmMetalM", () => ({ color: "#5a5c60", flatShading: true }));
+const BLADE_M = () => lam("lmBladeM", () => ({ color: "#1a1a1c", flatShading: true }));
+const TIP_M = () => lam("lmTipM", () => ({ color: "#e8c23a" }));
+
+/** fuselage stations [x, half height, half width, centre y]: a long round tube, a bullet nose, a tapering tail */
+const FUSE: [number, number, number, number][] = [
+  [-15.0, 0.42, 0.42, 0.55], [-14.2, 0.62, 0.6, 0.45], [-12.0, 0.98, 0.95, 0.28], [-9.0, 1.3, 1.28, 0.08], [-6.0, 1.45, 1.45, 0.0],
+  [9.0, 1.45, 1.45, 0.0], [11.0, 1.4, 1.4, 0.0]];
+const NOSE: [number, number, number, number][] = [[11.0, 1.4, 1.4, 0.0], [12.6, 1.28, 1.28, -0.05], [13.8, 0.98, 0.98, -0.12], [14.7, 0.55, 0.55, -0.2], [15.15, 0.06, 0.06, -0.24]];
+/** engine spans (z); the wing's leading edge x and height at a span */
+export const ENG_Z = [-13.2, -6.8, 6.8, 13.2];
+const leX = (z: number) => 3.0 - Math.max(0, Math.abs(z) - 1.4) * 0.06;
+const teX = (z: number) => -2.6 + Math.max(0, Math.abs(z) - 1.4) * 0.085;
+const wingY = (z: number) => -0.55 + Math.max(0, Math.abs(z) - 1.4) * 0.045;
+export const FIN_BASE: [number, number, number] = [-10.5, 1.1, 0];
+
+export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: number; roll?: number; prop?: number; skin?: Skin;
+  /** which engines are still on (default all four) */ engines?: [boolean, boolean, boolean, boolean];
+  /** today: the fin broken off and lying on the bed, beside the tail */ finDown?: boolean };
+
+export class B29 {
+  g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group();
+  private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = [];
+  private mat: THREE.MeshLambertMaterial;
+  constructor() {
+    this.g.add(this.body);
+    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex() })) as THREE.MeshLambertMaterial, 1.6, "lmSkinTri");
+    void blank;
+    const add = (geo: THREE.BufferGeometry, par: THREE.Object3D = this.body, ag = false) => { const sets = paintSets(geo, ag), m = new THREE.Mesh(geo, this.mat); m.castShadow = m.receiveShadow = true; par.add(m); this.parts.push({ mesh: m, sets }); return m; };
+    add(loft(FUSE, 24, true, false), this.body, true);
+    // the bullet nose: glazed all round, the frame painted on
+    { const g = loft(NOSE, 24, false, true), p = g.attributes.position as THREE.BufferAttribute, uv = new Float32Array(p.count * 2);
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv[i * 2] = (Math.atan2(z, y) / Math.PI + 1) * 2; uv[i * 2 + 1] = (x - 11) / 4.2; }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); }
+    // the tail gunner's glazing, small dark side windows, the blisters
+    { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg);
+      for (const s of [-1, 1]) for (const x of [-4.5, 5.5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.04), DARK_M()); w.position.set(x, 0.55, s * 1.39); this.body.add(w); } }
+    // wings: long and slender, the tips rounded off by a last narrow section
+    for (const s of [-1, 1]) {
+      add(slab([leX(1.4), teX(1.4), s * 1.4, wingY(1.4), 0.75], [leX(19.8), teX(19.8), s * 19.8, wingY(19.8), 0.22]));
+      add(slab([leX(19.8), teX(19.8), s * 19.8, wingY(19.8), 0.22], [leX(21.5) - 0.5, teX(21.5) + 0.3, s * 21.5, wingY(21.5), 0.1]));
+      // the horizontal stabiliser
+      add(slab([-11.2, -14.0, s * 0.6, 0.35, 0.34], [-12.8, -14.3, s * 5.3, 0.35, 0.12]));
+    }
+    // the tall fin (its own group, so the wreck can lose it), the serial on both sides
+    { const F = this.fin; F.position.set(...FIN_BASE); this.body.add(F);
+      const pts: [number, number][] = [[4.5, -0.3], [2.6, 0.6], [-1.4, 4.2], [-2.2, 5.2], [-3.2, 5.6], [-3.9, 5.2], [-4.2, 3.6], [-4.4, -0.4]];
+      add(plate(pts, 0.26), F);
+      for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.68), new THREE.MeshBasicMaterial({ map: serialTex(), transparent: true, alphaTest: 0.3, fog: true })); d.position.set(-2.4, 2.6, s * 0.14); d.rotation.y = s > 0 ? 0 : Math.PI; F.add(d); this.decals.push(d); } }
+    // insignia on both sides of the rear fuselage, the left upper wing, the right lower wing
+    { const mk = (w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: starTex(), transparent: true, alphaTest: 0.3, fog: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+      for (const s of [-1, 1]) { const d = mk(3.4, 1.7); d.position.set(-7.0, 0.15, s * 1.47); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); }
+      const up = mk(3.6, 1.8); up.rotation.set(-Math.PI / 2, 0, Math.PI / 2); up.position.set(-0.2, wingY(16) + 0.16, -16); this.body.add(up); this.decals.push(up);
+      const dn = mk(3.6, 1.8); dn.rotation.set(Math.PI / 2, 0, -Math.PI / 2); dn.position.set(-0.2, wingY(16) - 0.12, 16); this.body.add(dn); this.decals.push(dn); }
+    // nacelles: the rear part stays in the wing; the engine (cowling, face, prop) is its own group and can be torn off
+    ENG_Z.forEach((z) => {
+      const x0 = leX(z) + 3.0, y = wingY(z) - 0.1;
+      add(loft([[leX(z) + 0.2, 0.68, 0.66, y], [leX(z) - 2.5, 0.58, 0.55, y - 0.05], [teX(z) - 1.2, 0.22, 0.3, y + 0.1]], 14, true, true));
+      const E = new THREE.Group(); E.position.set(0, 0, z); this.body.add(E); this.engs.push(E);
+      add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
+      const pg = new THREE.Group(); pg.position.set(x0 + 0.25, y, 0); E.add(pg); this.props.push(pg);
+      const hub = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.15; pg.add(hub);
+      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28), BLADE_M()); b.geometry.translate(0, 1.2, 0); b.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(b);
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip); }
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
+    });
+  }
+  /** the four engine groups (body frame), for the loose engines thrown off at the crash */
+  static engineAt(i: number): [number, number, number] { const z = ENG_Z[i]; return [leX(z) + 1.6, wingY(z) - 0.1, z]; }
+  skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; }
+    for (const d of this.decals) { d.visible = k !== "mussel"; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : 1); }
+    U_MUS.value = k === "mussel" ? 1 : 0;
+    // the glazing: clear in 1948, murky under silt in 2001, crusted over today
+    const gm = GLAZE_M() as THREE.MeshLambertMaterial; gm.color.set(k === "metal" ? "#ffffff" : k === "silt" ? "#7a7a6a" : "#4a4038"); gm.emissive.set(k === "metal" ? "#1a2a36" : "#000000"); }
+  pose(q: PlanePose, t: number) {
+    this.g.position.set(...q.p); this.g.rotation.set(0, q.yaw, 0); this.body.rotation.order = "ZXY"; this.body.rotation.set(q.roll ?? 0, 0, q.pitch ?? 0);
+    const sp = q.prop ?? 0;
+    this.props.forEach((pg, i) => { pg.rotation.x = (sp > 0.5 ? t * 40 + i * 1.3 : t * 6 * sp + i * 0.7) % (Math.PI * 2); pg.children.forEach((c, k) => { if (k > 0) c.visible = sp < 0.85; }); });
+    this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
+    const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
+    if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
+      this.fin.position.set(-13.0, -1.32, -3.4); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.5, 0.04); }
+    else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }
+    this.skin(q.skin ?? "metal");
+  }
+}
+
+/** one engine torn off at the crash: the cowling and the stopped prop, tumbling */
+export class LooseEngine {
+  g = new THREE.Group();
+  constructor() {
+    const m = lam("lmLooseM", () => ({ color: "#9aa0a8", flatShading: true }));
+    const c = new THREE.Mesh(loft([[0.5, 0.66, 0.66, 0], [0, 0.76, 0.76, 0], [-2.4, 0.66, 0.62, 0], [-2.9, 0.4, 0.4, 0]], 14), m); c.castShadow = true; this.g.add(c);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.51; this.g.add(face);
+    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.2, 0.28), BLADE_M()); b.geometry.translate(0, 1.1, 0); b.position.x = 0.7; b.rotation.set((k * Math.PI) / 2 + 0.3, 0, 0.35 * Math.sin(k * 2.1)); this.g.add(b); }
+  }
+}
