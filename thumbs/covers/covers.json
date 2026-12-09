@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "NoRank": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PLAYOFF,",
+        "w"
+      ],
+      [
+        "NO RANKINGS",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 PUT UTAH AT NO. 1"
+  },
+  "NrGrok": {
+    "theme": "football",
+    "kicker": "GROK · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "GROK'S 3",
+        "w"
+      ],
+      [
+        "PLAYOFFS",
+        "y"
+      ]
+    ],
+    "strip": "5 SMALL-CONFERENCE TEAMS, THEN 0"
+  },
+  "NrUtah": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "IS GEORGIA",
+        "w"
+      ],
+      [
+        "NO. 1?",
+        "y"
+      ]
+    ],
+    "strip": "UTAH NO. 1 IN 12 OF 12 AI ANSWERS"
   }
 }
