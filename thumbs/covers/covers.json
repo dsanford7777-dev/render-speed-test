@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "Conf": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "TOUGHEST",
+        "w"
+      ],
+      [
+        "CONFERENCE",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 AIs SAID THE SEC"
+  },
+  "ConfSked": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "HARDEST",
+        "w"
+      ],
+      [
+        "SCHEDULE",
+        "y"
+      ]
+    ],
+    "strip": "TEXAS? ONE AI SAID 3-9 PURDUE"
+  },
+  "ConfTwo": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "BIG 12 OR",
+        "w"
+      ],
+      [
+        "BIG TEN?",
+        "y"
+      ]
+    ],
+    "strip": "AI VOTE FOR NO. 2: 8 TO 4"
   }
 }
