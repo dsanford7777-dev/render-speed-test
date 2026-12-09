@@ -2,3 +2,4 @@ node_modules/
 out/
 .scratch/
 .sync/
+__pycache__/
