@@ -362,6 +362,25 @@ def run_heisman(a):
     sys.exit(0 if good == len(results) else 1)
 
 
+def kie_reachable(a):
+    """Stop before anything is asked or saved if a Kie.ai model is listed and Kie.ai's address does not resolve. Run
+    conf-toughest-1 (Dec 8 2026) met this: the domain was gone from DNS, every Kie.ai call waited its full 20 minutes,
+    and the run took an hour to return Claude's answers alone. Stopping here leaves the run name unused."""
+    if a.dry_run or not any(str(m).startswith("kie:") for m in a.models):
+        return
+    import socket
+    host = KIE.split("//", 1)[1]
+    for attempt in range(4):
+        try:
+            socket.getaddrinfo(host, 443)
+            return
+        except socket.gaierror as e:
+            last = e
+            time.sleep(5 * (attempt + 1))
+    sys.exit(f"{host} does not resolve ({last}): Kie.ai cannot be reached. Nothing was asked and nothing was saved; "
+             "run again under the same name when it is back.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", default="season-2026")
@@ -377,6 +396,7 @@ def main():
         a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
         if a.format not in ("cfp12", "cfp12nr", "cfp24", "heisman", "conference"):
             sys.exit('bracket.json "format" must be "cfp12", "cfp12nr", "cfp24", "heisman" or "conference"')
+    kie_reachable(a)
     if a.format == "heisman":
         return run_heisman(a)
     if a.format == "conference":
