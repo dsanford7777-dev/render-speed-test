@@ -23,6 +23,7 @@ WHITE, YELLOW, INK = (255, 255, 255), (255, 214, 64), (14, 14, 26)
 # one colour family per series, so the grid can be scanned by colour as well as by words
 THEMES = {
     "football": {"block": (11, 70, 38), "edge": YELLOW, "kicker": (255, 214, 64), "kink": INK, "strip": (214, 40, 40)},
+    "christmas": {"block": (122, 18, 26), "edge": (255, 214, 64), "kicker": (255, 214, 64), "kink": INK, "strip": (22, 96, 52)},
     "town": {"block": (20, 28, 68), "edge": (255, 170, 40), "kicker": (60, 200, 190), "kink": INK, "strip": (214, 40, 40)},
 }
 

@@ -28,7 +28,7 @@ const CUTS: [string, number][] = [
   // 5: A preacher in that city did object. But he didn't call it idolatry. He called it child's play.
   ["preach", A(5)], ["play", W(5, "but") - 2],
   // 6: 4 AIs. 9 valid answers. All 9: not idol worship. Is that a real difference? Or a loophole?
-  ["endAll", A(6)], ["end", W(6, "is") - 2], ["end2", W(6, "or") - 2],
+  ["endAll", A(6)], ["end", W(6, "not") - 2], ["end2", W(6, "or") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -241,7 +241,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But he didn't call it idolatry. He called it child's play.
   play: (s, f) => boardAll(s, f, PLAY(f >= W(5, "child's") ? [3] : []), {}, -1, W(5, "child's"), []),
   // 4 AIs. 9 valid answers. All 9: not idol worship.
-  endAll: (s, f) => boardAll(s, f, VD2(f >= W(6, "not") ? [0, 1, 2, 3] : []), {}, 1, W(6, "not")),
+  endAll: (s, f) => boardAll(s, f, VD2(f >= W(6, "all") ? [0, 1, 2, 3] : []), {}, 1, W(6, "all")),
   // Is that a real difference?: the tree's plate, to the right of where the subscribe card's character walks in
   end: (s, f) => aside(holder(s, f, "The tree", DOORP("The tree"), "smile", {}, -1, W(6, "difference"), 5.2)),
   // Or a loophole?

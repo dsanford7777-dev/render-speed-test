@@ -39,7 +39,7 @@ const CUTS: [string, number][] = [
   // 9: One catch. 2 of Claude's 3 answers broke our format, so you're seeing the one that didn't. And those other 2? They cleared Gregory.
   ["catch", A(9)], ["other", W(9, "and") - 2],
   // 10: So. 4 AIs. Nobody given a side. 9 valid answers. Is Christmas idol worship? All 9 said no. And all 9 said bowing to the sun is. Do you buy it? Where would you draw the line?
-  ["endAll", A(10)], ["end9", W(10, "9") - 2], ["endSun", W(10, "and") - 2], ["end", W(10, "do") - 2], ["end2", W(10, "where") - 2],
+  ["endAll", A(10)], ["end9", W(10, "9") - 2], ["endSun", W(10, "and") - 2], ["end", Wn(10, "is", 2) - 2], ["end2", W(10, "where") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];

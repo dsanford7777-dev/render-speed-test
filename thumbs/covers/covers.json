@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "Xmas": {
+    "theme": "christmas",
+    "kicker": "4 AIs · CHRISTMAS",
+    "lines": [
+      [
+        "IDOL",
+        "w"
+      ],
+      [
+        "WORSHIP?",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 AIs FOUND ONE THING GUILTY"
+  },
+  "XmasSun": {
+    "theme": "christmas",
+    "kicker": "4 AIs · CHRISTMAS",
+    "lines": [
+      [
+        "BOWING TO",
+        "w"
+      ],
+      [
+        "THE SUN",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 AIs: IDOL WORSHIP"
+  },
+  "XmasTree": {
+    "theme": "christmas",
+    "kicker": "4 AIs · CHRISTMAS",
+    "lines": [
+      [
+        "JEREMIAH 10",
+        "w"
+      ],
+      [
+        "VS THE TREE",
+        "y"
+      ]
+    ],
+    "strip": "9 OF 9: NOT IDOL WORSHIP"
   }
 }
