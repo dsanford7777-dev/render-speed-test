@@ -13,12 +13,15 @@ Reads manage.json: a list of actions, run in order:
       sets the custom thumbnail (for a Short: its cover on the channel page), only if its title matches exactly;
       a public video is refused unless the entry also has "allowPublic": true
   {"channel": ..., "videoId": "...", "action": "list_comments"}
-      prints every top-level comment on the video (author, replies, whether the channel has replied, first words)
+      prints every top-level comment on the video (author, replies, whether the channel has replied, first words);
+      "full": true prints the comment ids, the whole text and every reply under each comment
   {"channel": ..., "videoId": "...", "action": "reply", "author": "@handle", "contains": "<words from the comment>", "text": "..."}
       replies as the channel to the one top-level comment by that author containing those words. Refused when
       the video is not the channel's own, when no comment or more than one matches, or when the channel has
       already replied to it (so a second run posts nothing twice). Add "dryRun": true to see the match only.
-      "commentId" (as list_unanswered prints it) can replace "contains".
+      "commentId" (as list_unanswered prints it) can replace "contains". "again": true allows one more reply
+      under a comment the channel already answered, unless a reply of the channel's there already has the
+      text's link (or, with no link, the same text).
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones
@@ -62,6 +65,19 @@ def my_channel(yt, ch):
     if ch not in _mine:
         _mine[ch] = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     return _mine[ch]
+
+
+def replies_of(yt, parent):
+    """Every reply under one top-level comment (author, channel id, text), oldest first."""
+    out, rp = [], None
+    while True:
+        rr = yt.comments().list(part="snippet", parentId=parent, maxResults=100, textFormat="plainText", pageToken=rp).execute()
+        out += [{"author": r["snippet"].get("authorDisplayName", ""), "authorId": r["snippet"].get("authorChannelId", {}).get("value"),
+                 "at": r["snippet"].get("publishedAt", ""), "text": r["snippet"].get("textDisplay", "")} for r in rr.get("items", [])]
+        rp = rr.get("nextPageToken")
+        if not rp:
+            break
+    return sorted(out, key=lambda r: r["at"])
 
 
 def threads(yt, vid):
@@ -198,6 +214,11 @@ def main():
             say(f"- {vid} ({ch}): {len(ts)} top-level comments ({sn['title']})")
             for t in ts:
                 mark = "replied" if me in t["repliers"] else "-"
+                if it.get("full"):  # ids, whole text and every reply under each comment
+                    say(f"  - {t['id']} | {t['at']} | likes {t['likes']} | {mark} | {t['author']} | {' '.join(t['text'].split())}")
+                    for r in (replies_of(yt, t["id"]) if t["replies"] else []):
+                        say(f"      > {'CHANNEL' if r['authorId'] == me else r['author']} | {' '.join(r['text'].split())}")
+                    continue
                 say(f"  - {t['author']} | replies {t['replies']} | {mark} | {' '.join(t['text'].split())[:70]}")
         elif act == "reply":
             me = my_channel(yt, ch)
@@ -211,7 +232,11 @@ def main():
                 say(f"- {vid}: NOT replied to {it['author']}, {len(hits)} comments match {it.get('contains') or it.get('commentId')!r}"); failed = True; continue
             t = hits[0]
             if me in t["repliers"]:
-                say(f"- {vid}: NOT replied to {it['author']}, the channel already replied to that comment"); continue
+                link = next((w for w in it["text"].split() if w.startswith("http")), it["text"])
+                if not it.get("again"):
+                    say(f"- {vid}: NOT replied to {it['author']}, the channel already replied to that comment"); continue
+                if any(r["authorId"] == me and link in r["text"] for r in replies_of(yt, t["id"])):
+                    say(f"- {vid}: NOT replied to {it['author']}, the channel's replies there already have {link!r}"); continue
             if it.get("dryRun"):
                 say(f"- {vid}: would reply to {t['author']} ({' '.join(t['text'].split())[:60]!r}) with {it['text']!r}"); continue
             try:
