@@ -43,6 +43,19 @@ export const labelEchoes = (labels: QaLabel[], words: QaWord[], muted: (f: numbe
   return out;
 };
 
+/** a real artifact on screen (bridge/artifact.ts, Dec 9, 2026): it stays a prop in our world, never the whole picture, and
+ *  when it is what the line is about it is big enough to read. `r` is its box from artifactRect(). */
+export const artifactScreen = (name: string, r: Rect, subject: boolean, people: QaPerson[] = []): string[] => {
+  const out: string[] = [], vis: Rect = [Math.max(-1, r[0]), Math.max(-1, r[1]), Math.min(1, r[2]), Math.min(1, r[3])];
+  if (vis[2] <= vis[0] || vis[3] <= vis[1]) return subject ? [`${name}: the artifact the line is about is out of shot`] : [];
+  const w = (vis[2] - vis[0]) / 2, h = (vis[3] - vis[1]) / 2;
+  if (h > 0.72 || (w > 0.92 && h > 0.45)) out.push(`${name}: fills the frame (${Math.round(w * 100)} % x ${Math.round(h * 100)} %): an artifact is a prop in the world, never full screen. Pull back so its holder, frame or wall shows`);
+  if (subject && h < 0.16) out.push(`${name}: too small to read (${Math.round(h * 100)} % of the frame height; 16 % or more when the line is about it)`);
+  if (subject && (r[0] < -1 || r[2] > 1 || r[1] < -1 || r[3] > 1)) out.push(`${name}: cut by the frame edge`);
+  for (const q of people) if (q.head && onScreen(q.head) && hit(r, q.head, -0.01)) out.push(`${name}: covers ${q.name}'s face (a held paper sits under the chin: bridge/artifact.ts HOLD_Y)`);
+  return out;
+};
+
 export const screenChecks = (o: { f: number; people: QaPerson[]; line?: [number, number][]; lineName?: string; labels?: QaLabel[]; echoes?: Map<string, string>; minHead?: number;
   /** opt-in stricter Like / Share column: the digest's numbers (left of 84 %, 46 %-84 % down) and no part of a head in it */ strictRight?: boolean }): string[] => {
   const out: string[] = [], { f, people } = o;

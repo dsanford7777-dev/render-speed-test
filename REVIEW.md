@@ -58,3 +58,20 @@ and do not list "weak spots" separately from faults: a weak spot is a fault.
   `reviews/<release tag>.md` is missing or its first line does not say `PASS`.
 - Every fault marked "new" becomes a rule in the digest, and goes into shared code or the framing check where it
   can be measured.
+
+## Contact sheet review (before the render; Dec 9, 2026)
+
+Daniel asked for this gate to be run by Claude, not by him, so the render does not wait on him. The same rules as above
+apply, with these inputs and outputs:
+
+- **You get:** the contact sheet (one still per shot, the middle frame, labelled `#<shot> <name>`), the stills themselves at
+  half size, the narration with the shot number over each line (`shots.md`), the digest in `PRODUCTION.md`, and the
+  artifact log `sources.json` when the Short uses real artifacts. Not the builder's notes.
+- **You check:** everything in "How to review" above, plus: every artifact is a prop in the world (held, framed, posted or
+  on a screen), never the whole picture; it is at a believable size next to the people (a newspaper about the size of a
+  torso, a photo the size of a hand); the same angle is not used twice in a row; every label matches the line it sits on.
+- **You write:** `reviews/<folder>-contact.md`, first line `PASS` or `FAIL`, then numbered faults by shot number (what is
+  wrong, the digest rule or "new"), then the one-line table of every shot.
+- **The builder** fixes every fault, re-runs `scripts/plancheck.mjs` and the stills of the changed shots, and starts a **new**
+  reviewer, until `PASS`; then renders without asking. Three `FAIL`s in a row: stop and send Daniel the three files and the
+  sheets, as above. This gate does not replace the review of the rendered MP4.
