@@ -42,6 +42,7 @@ import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
 import { Sinks, SINKS_FRAMES } from "./videos/sinks/Sinks";
+import { LakeMead, LAKEMEAD_FRAMES } from "./videos/lakemead/LakeMead";
 import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
 import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownGpt";
 import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
@@ -250,6 +251,7 @@ export const Root: React.FC = () => (<>
   <Composition id="WindRiverPadded" component={WindRiverPadded} durationInFrames={WINDRIVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Sinks" component={Sinks} durationInFrames={SINKS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="SinksPadded" component={SinksPadded} durationInFrames={SINKS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="LakeMead" component={LakeMead} durationInFrames={LAKEMEAD_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownGpt" component={ShowdownGpt} durationInFrames={SHOWDOWN_GPT_FRAMES} fps={30} width={1080} height={1920} />
