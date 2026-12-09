@@ -61,13 +61,21 @@ export const altTex = () => ctex("lmAlt2", 512, 512, (g) => {
   g.fillStyle = "#e8e8e0"; g.fillRect(300, 236, 62, 40); g.fillStyle = "#141416"; g.font = "800 26px Montserrat, sans-serif"; g.fillText("29.9", 331, 257);
   g.font = "900 40px Montserrat, sans-serif"; g.fillStyle = "#f2f2ea"; g.fillText("ALT", 256, 340); g.font = "800 22px Montserrat, sans-serif"; g.fillText("100 FEET", 256, 372);
 });
-/** the instrument panel's face: dark grey with a few round gauges (the altimeter is its own disc) */
-export const panelTex = () => ctex("lmPanel", 1024, 384, (g, r) => {
-  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 384);
-  for (const [x, y, s] of [[120, 120, 70], [300, 120, 70], [720, 120, 70], [900, 120, 70], [210, 280, 60], [810, 280, 60], [420, 290, 50], [600, 290, 50]] as [number, number, number][]) {
-    g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 6; g.stroke();
-    g.strokeStyle = "#e8e8e0"; g.lineWidth = 3; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.8, y + Math.sin(a) * s * 0.8); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
-    g.lineWidth = 5; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); }
+/** the instrument panel's face (2.2 x 0.75 m, seen from the pilots' side, so u runs right to left in the world): rows of round
+ *  gauges, a row of switches and placards along the bottom, a clear round seat where the altimeter's own disc sits (Lake Mead
+ *  review: an empty grey panel under the altimeter read as a dead lower third) */
+export const panelTex = () => ctex("lmPanel2", 1024, 350, (g, r) => {
+  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 350);
+  const AX = 372, AY = 110; // the altimeter's disc (r ~ 80 px)
+  const gauge = (x: number, y: number, s: number) => { if (Math.hypot(x - AX, y - AY) < s + 92) return;
+    g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 5; g.stroke();
+    g.strokeStyle = "#e8e8e0"; g.lineWidth = 2.5; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.78, y + Math.sin(a) * s * 0.78); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
+    g.lineWidth = 4; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.68, y + Math.sin(a) * s * 0.68); g.stroke(); };
+  for (const x of [80, 200, 560, 690, 820, 950]) gauge(x, 85, 50);
+  for (const x of [70, 180, 290, 400, 510, 620, 740, 860, 970]) gauge(x, 215, 44);
+  // switches and small placards along the bottom
+  for (let k = 0; k < 18; k++) { const x = 40 + k * 55; g.fillStyle = "#1a1b1c"; g.fillRect(x - 10, 278, 20, 30); g.fillStyle = "#c8c8c0"; g.fillRect(x - 3, 266, 6, 20); }
+  g.fillStyle = "#d8d4c4"; for (const x of [120, 420, 720]) g.fillRect(x, 318, 160, 18);
 });
 /** the secret instrument's plate */
 export const secretTex = () => ctex("lmSecret", 512, 256, (g) => {

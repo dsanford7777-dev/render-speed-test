@@ -816,7 +816,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hRope = (pts: P2[]) => p.band(pts, opts.harness!, 5.5 * u, 1.5 * u, "round");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  if (mode === "sit") for (const side of [-1, 1]) {
+    // a seated figure's hands on what it holds (a control wheel, an instrument; Lake Mead review: seated pilots' hands hung at
+    // their sides); without a target the arms rest at the sides as before
+    const H = side < 0 ? hands?.l : hands?.r;
+    if (H) { const S = sh(side), mx = (S[0] + H[0]) / 2, my = (S[1] + H[1]) / 2, d = Math.hypot(H[0] - S[0], H[1] - S[1]), bend = Math.max(0, 0.55 * HH - d * 0.3);
+      arms.push({ pts: [S, [mx + side * bend * 0.5, my + bend * 0.6], H], front: !back }); }
+    else arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  }
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else if (mode === "sling") for (const side of [-1, 1]) { const g = lerp2(HK, HB(side), 0.62); arms.push({ pts: [sh(side), [tcx + side * (1.25 * T.a + 10 * u), sh(side)[1] + 0.1 * HH], [g[0] + side * 3 * u, g[1]]], front: true }); }
   else {

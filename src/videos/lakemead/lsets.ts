@@ -133,7 +133,7 @@ vec2 grad(vec2 p, float t, float px){
 
 // ---------------- the ground's colour ----------------
 const hex = (s: string) => new THREE.Color(s);
-const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), RING = [hex("#e4ded2"), hex("#d4cebf")], MUD = hex("#8a7a62"), FLAT = [hex("#c2ad8c"), hex("#b29c7a")];
+const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), RING = [hex("#d6cab4"), hex("#c8baa2")], MUD = hex("#8a7a62"), FLAT = [hex("#c2ad8c"), hex("#b29c7a")];
 const groundCol = (x: number, z: number, out: THREE.Color) => {
   const y = lakeY(x, z), e = 1.5, s = Math.hypot(lakeY(x + e, z) - lakeY(x - e, z), lakeY(x, z + e) - lakeY(x, z - e)) / (2 * e);
   const a = z + 0.6 * x, b = y + 0.3 * x;
@@ -187,8 +187,9 @@ const launch = () => { const g = hull(8.5, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
 const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "lmSonarB");
   const con = new THREE.Mesh(boxGeo(V(0.3, 0.05, -0.45), V(0.9, 1.05, 0.45)), lam("lmCon", () => ({ color: "#d8d8d2", flatShading: true }))); g.add(con);
-  const scr = new THREE.Mesh(boxGeo(V(0.12, 1.0, -0.42), V(0.3, 1.58, 0.42)), lam("lmScrB", () => ({ color: "#2a2c30", flatShading: true }))); g.add(scr);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.5), new THREE.MeshBasicMaterial({ map: sonarTex(), fog: true })); face.position.set(0.115, 1.29, 0); face.rotation.y = -Math.PI / 2; g.add(face);
+  // a big screen (Lake Mead review: a small screen between two heads did not read)
+  const scr = new THREE.Mesh(boxGeo(V(0.12, 0.95, -0.62), V(0.3, 1.77, 0.62)), lam("lmScrB", () => ({ color: "#2a2c30", flatShading: true }))); g.add(scr);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.72), new THREE.MeshBasicMaterial({ map: sonarTex(), fog: true })); face.position.set(0.115, 1.36, 0); face.rotation.y = -Math.PI / 2; g.add(face);
   shadowAll(g); face.castShadow = false; return g; };
 
 // =====================================================================================================================
@@ -281,7 +282,7 @@ export function buildLake(): LakeSet {
       for (let k = 0; k < 4; k++) { const x = -0.09 + k * 0.06; C.add(new THREE.Mesh(boxGeo(V(x - 0.008, 0.62, -0.32), V(x + 0.008, 0.78, -0.3)), frame)); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), M("lmKnob", "#c22a2a")); kn.position.set(x, 0.79, -0.31); C.add(kn); } }
     // the instrument panel in front of the seats (its top below their chins), the altimeter on its face (facing the pilots)
     C.add(new THREE.Mesh(boxGeo(V(-1.1, 0, 0.35), V(1.1, 0.8, 0.5)), M("lmPanelBox", "#4e5648", { flatShading: true })));
-    { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.46), lam("lmPanelF", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.55, 0.345); C.add(pf);
+    { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.75), lam("lmPanelF2", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.42, 0.345); C.add(pf);
       // the altimeter: its face and bezel are one painted disc (a separate ring read as broken segments, off centre)
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.17, 48), lam("lmAltF", () => ({ map: altTex(), emissive: "#202020" }))); face.rotation.y = Math.PI; face.position.set(0.3, 0.56, 0.336); C.add(face);
       const hm = new THREE.MeshBasicMaterial({ color: "#f4f4ec" });
@@ -298,7 +299,8 @@ export function buildLake(): LakeSet {
       for (const dx of [-0.15, 0.15]) { const d = new THREE.Mesh(new THREE.CircleGeometry(0.075, 20), lam("lmDial", () => ({ map: altTex() }))); d.rotation.x = -Math.PI / 2; d.position.set(dx, 0.985, 0); bx.add(d); }
       C.add(bx); }
     // a stool for the scientist beside it
-    C.add(new THREE.Mesh(boxGeo(V(-0.62, 0, 0.78), V(-0.3, 0.42, 1.1)), seat));
+    // (dark, so it never reads as an orange box in the foreground of the pilots' shots)
+    C.add(new THREE.Mesh(boxGeo(V(-0.6, 0, 0.8), V(-0.32, 0.42, 1.08)), M("lmStool", "#34352f", { flatShading: true })));
     shadowAll(C); C.traverse((o) => { o.layers.set(NOINK); const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && (m.transparent || m === frame)) o.castShadow = false; }); }
   // ---- the crash's spray: three curved sheets of streaky white water, thrown up and back (posed per frame) ----
   const spray: THREE.Mesh[] = [];

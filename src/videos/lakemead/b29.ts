@@ -52,19 +52,20 @@ const glazeTex = () => ctex("lmGlaze", 512, 256, (g) => {
 /** a crust of quagga mussels: packed D-shaped shells, each pale with dark zigzag stripes and a dark hinge line, drawn wrapped
  *  round the canvas edges so the crust tiles without a seam (Lake Mead review: oat-flake specks read as gravel, and the old
  *  crust's cut-off shells drew tile seams and torn-paper patches) */
-export const musselTex = () => ctex("lmMussel2", 1024, 1024, (g, r) => {
-  g.fillStyle = "#3e3a34"; g.fillRect(0, 0, 1024, 1024);
+export const musselTex = () => ctex("lmMussel3", 1024, 1024, (g, r) => {
+  // round-cornered, slightly elongated shells packed edge to edge, each shaded from a dark hinge to a lighter rim with a few
+  // soft curved growth bands following the rim (Lake Mead review 1 round 2: sharp zigzag stripes read as a chevron print)
+  g.fillStyle = "#2e2a24"; g.fillRect(0, 0, 1024, 1024);
   const shell = (x: number, y: number, w: number, a: number, v: number) => {
     g.save(); g.translate(x, y); g.rotate(a);
-    const h = w * 0.9; g.beginPath(); g.moveTo(-w, 0); g.bezierCurveTo(-w * 0.9, -h * 0.9, w * 0.3, -h * 1.1, w * 0.85, -h * 0.45); g.quadraticCurveTo(w * 1.1, -h * 0.1, w, 0); g.quadraticCurveTo(0, h * 0.35, -w, 0); g.closePath();
-    g.fillStyle = `rgb(${v + 14},${v + 8},${v - 6})`; g.fill();
-    g.save(); g.clip(); g.strokeStyle = `rgba(40,30,20,0.75)`; g.lineWidth = w * 0.13;
-    for (let k = 1; k <= 2; k++) { const yy = -h * (0.95 - k * 0.3); g.beginPath(); for (let t = 0; t <= 8; t++) { const xx = -w + (2 * w * t) / 8; g.lineTo(xx, yy + (t % 2 ? -1 : 1) * h * 0.08); } g.stroke(); }
+    const h = w * 0.62, path = () => { g.beginPath(); g.moveTo(-w, -h * 0.15); g.bezierCurveTo(-w * 0.7, -h * 1.05, w * 0.5, -h * 1.0, w, -h * 0.1); g.bezierCurveTo(w * 0.85, h * 0.75, -w * 0.6, h * 0.8, -w, -h * 0.15); g.closePath(); };
+    path(); const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, `rgb(${v - 50},${v - 56},${v - 62})`); gr.addColorStop(1, `rgb(${v + 22},${v + 12},${v - 6})`); g.fillStyle = gr; g.fill();
+    g.save(); g.clip(); g.lineWidth = w * 0.12; g.strokeStyle = "rgba(30,22,14,0.32)";
+    for (const k of [0.35, 0.6, 0.85]) { g.beginPath(); g.ellipse(-w, -h * 0.15, w * 2 * k, h * 1.3 * k, 0, -1.4, 1.4); g.stroke(); }
     g.restore();
-    g.strokeStyle = "rgba(20,14,8,0.9)"; g.lineWidth = Math.max(1.5, w * 0.1); g.stroke();
-    g.beginPath(); g.moveTo(-w, 0); g.quadraticCurveTo(0, h * 0.5, w, 0); g.strokeStyle = "rgba(12,8,4,0.95)"; g.lineWidth = Math.max(2, w * 0.14); g.stroke();
+    path(); g.strokeStyle = "rgba(16,12,8,0.85)"; g.lineWidth = Math.max(1.5, w * 0.08); g.stroke();
     g.restore(); };
-  for (let i = 0; i < 2100; i++) { const x = r() * 1024, y = r() * 1024, w = 18 + r() * 12, a = r() * Math.PI * 2, v = 120 + (r() * 60 | 0);
+  for (let i = 0; i < 3400; i++) { const x = r() * 1024, y = r() * 1024, w = 20 + r() * 12, a = r() * Math.PI * 2, v = 118 + (r() * 50 | 0);
     for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) { const X = x + dx, Y = y + dy; if (X > -40 && X < 1064 && Y > -40 && Y < 1064) shell(X, Y, w, a, v); } }
 });
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
@@ -115,7 +116,7 @@ export class B29 {
   private mat: THREE.MeshLambertMaterial;
   constructor() {
     this.g.add(this.body);
-    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 0.9, "lmSkinTri2");
+    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmSkinTri3");
     void blank;
     const add = (geo: THREE.BufferGeometry, par: THREE.Object3D = this.body, ag = false) => { const sets = paintSets(geo, ag), m = new THREE.Mesh(geo, this.mat); m.castShadow = m.receiveShadow = true; par.add(m); this.parts.push({ mesh: m, sets }); return m; };
     add(loft(FUSE, 24, true, false), this.body, true);
@@ -173,7 +174,7 @@ export class B29 {
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
-      this.fin.position.set(-13.0, -1.32, -3.4); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.5, 0.04); }
+      this.fin.position.set(-13.4, -1.32, -6.9); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.3, 0.04); /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
     else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }
     this.skin(q.skin ?? "metal");
   }
