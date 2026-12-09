@@ -674,3 +674,38 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   2. Open that token in the Access Token Debugger (developers.facebook.com/tools/debug/accesstoken) and press "Extend Access Token" (long-lived user token).
   3. Back in the Explorer, with the long-lived token, run `me/accounts`: each Page's `access_token` there does not expire. Save it as the brand's `META_PAGE_TOKEN_*` and its `id` as `META_PAGE_ID_*`.
 - Not yet proven with a real post (first run will tell): Instagram resumable upload with this app (falls back to the public release URL, DreadLore's method), `is_ai_generated` on Instagram (falls back to no label, with a note), Facebook fetching the release URL for long videos (falls back to sending the file).
+
+## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
+
+Every new **main episode** gets one ~5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
+Daniel's own businesses (self-promotion, not paid): Axon Learning Co, Healthcare Ready, Four Pines Digital. Registry,
+lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the break: `src/videos/shared/SponsorSpot.tsx`;
+preview of all three cards: composition `SponsorPreview`.
+
+- **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
+  the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
+  places it in the middle of the pause before segment `k`, so no word is cut.
+- **What it looks like:** the episode cuts to a dark backdrop in the sponsor's colour, the card pops up (logo, line,
+  QR code, web address, "A company from the creator of this channel"), and the episode cuts back for the reveal.
+  The scene is covered, not shown paused: `@remotion/three` only draws when its frame changes, so a held 3D canvas
+  renders black (and `<Freeze>` did too).
+- **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
+  outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
+  `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
+- **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
+  `public/sponsors/<id>/line.mp3`; never generate them again for an episode. After align, run
+  `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
+  writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
+  prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
+  it again whenever align rewrites `SEG_TIMES`.
+- **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
+  is brought to you by Healthcare Ready, a company from the creator of this channel: https://axonlearningco.com/healthcareready".
+  Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
+  code do the work. Don't tick "paid promotion" (YouTube's rule is about brand partners paying; recommended Dec 9,
+  Daniel's answer pending): the on-card line discloses that the company is the creator's own (FTC: disclose it in the video).
+- **QR codes:** `scripts/sponsor_qr.py` (needs `pip install segno`) makes `public/sponsors/<id>/qr.png` from `qrUrl`
+  (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
+- **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
+  here when the episode is uploaded:
+  - (none yet)
