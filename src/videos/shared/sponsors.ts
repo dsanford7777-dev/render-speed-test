@@ -2,8 +2,9 @@
 // own businesses (self-promotion, not paid sponsors), so the card carries a small "from the creator of this channel"
 // line. Logos were copied from his own sites (axonlearningco.com, fourpinesdigital.com). How to add a spot to an
 // episode: PRODUCTION.md, "Sponsor spots". The QR codes are made by scripts/sponsor_qr.py from `qrUrl` below.
-// Voice lines: one Aaron Gerard take per sponsor, made once and reused (public/sponsors/<id>/line.mp3); `frames` is the
-// spot's length, set from that take (line length + 0.7 s, rounded up). Change a `say` only together with a new take.
+// Voice lines: one Aaron Gerard take per sponsor (eleven_v4), made Dec 9 2026 and reused for every episode
+// (public/sponsors/<id>/line.mp3, raw takes: Axon 6.4 s, Healthcare Ready 6.8 s, Four Pines 6.4 s). scripts/sponsor_mix.py
+// speeds a line up to the episode's tempo and prints the spot's length. Change a `say` only together with a new take.
 export type SponsorId = "axon" | "healthcareready" | "fourpines";
 
 export type Sponsor = {
@@ -19,7 +20,6 @@ export type Sponsor = {
   logoH: number;
   nameUnderLogo: boolean; // true when the logo itself has no name in it
   accent: string;        // brand colour: strip at the top of the card
-  frames: number;        // spot length, frames at 30 fps
 };
 
 const UTM = "?utm_source=youtube";
@@ -37,7 +37,6 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
     logoW: 760, logoH: 196,
     nameUnderLogo: false,
     accent: "#1E8A80",
-    frames: 150,
   },
   healthcareready: {
     id: "healthcareready",
@@ -51,7 +50,6 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
     logoW: 230, logoH: 230,
     nameUnderLogo: true,
     accent: "#1d4fb8",
-    frames: 150,
   },
   fourpines: {
     id: "fourpines",
@@ -65,7 +63,6 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
     logoW: 470, logoH: 344,
     nameUnderLogo: false,
     accent: "#2f6b3a",
-    frames: 150,
   },
 };
 

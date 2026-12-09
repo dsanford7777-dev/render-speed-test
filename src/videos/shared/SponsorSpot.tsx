@@ -6,7 +6,7 @@
 //
 // Usage (portrait episode). Wrap everything that follows the episode clock, and leave the subscribe card and the
 // <Audio> outside it, the subscribe card with the longer total:
-//   const SP = sponsorBreak("healthcareready", SEG_TIMES, 7);   // spot just before segment 7 (the reveal)
+//   const SP = sponsorBreak("healthcareready", SEG_TIMES, 7, 190);   // before segment 7 (the reveal); 190 = len from sponsor_mix.py
 //   <SponsorBreak {...SP}>  <View3D .../> <Overlays /> <Captions />  </SponsorBreak>
 //   <SubscribeTag total={TOTAL + SP.len} ... />
 // and register the composition with durationInFrames={TOTAL + SP.len}. The soundtrack is made by
@@ -23,10 +23,11 @@ const CREAM = "#fbf7ef";
 const FPS = 30;
 
 /** Where the spot goes: the middle of the pause before segment `before` (the reveal), so no word is cut. */
-export const sponsorBreak = (id: SponsorId, segTimes: [number, number][], before: number) => {
+/** `len` is the spot's length in frames, as printed by scripts/sponsor_mix.py (it depends on the episode's tempo). */
+export const sponsorBreak = (id: SponsorId, segTimes: [number, number][], before: number, len: number) => {
   if (before < 1 || before >= segTimes.length) throw new Error("sponsorBreak: the spot needs a segment before and after it");
   const at = Math.round(((segTimes[before - 1][1] + segTimes[before][0]) / 2) * FPS);
-  return { id, at, len: SPONSORS[id].frames };
+  return { id, at, len };
 };
 
 /** Runs the episode on its own clock with a pause of `len` frames at `at` for the sponsor card. The children's

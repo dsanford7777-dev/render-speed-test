@@ -683,21 +683,22 @@ lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the bre
 preview of all three cards: composition `SponsorPreview`.
 
 - **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
-  the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k)`
+  the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
   places it in the middle of the pause before segment `k`, so no word is cut.
 - **What it looks like:** the episode cuts to a dark backdrop in the sponsor's colour, the card pops up (logo, line,
   QR code, web address, "A company from the creator of this channel"), and the episode cuts back for the reveal.
   The scene is covered, not shown paused: `@remotion/three` only draws when its frame changes, so a held 3D canvas
   renders black (and `<Freeze>` did too).
 - **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k)`; leave `<SubscribeTag>` and `<Audio>`
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
   outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
   `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
-- **Sound:** the sponsor lines are made once (Aaron Gerard, eleven_v4, one take each) and kept in
+- **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
   `public/sponsors/<id>/line.mp3`; never generate them again for an episode. After align, run
-  `python3 scripts/sponsor_at.py <Comp> <id> <k>` (prints `at len`) and
-  `python3 scripts/sponsor_mix.py <Comp> <id> <at> <len>`, which writes `public/<comp>/mix.m4a` (the voice with the line
-  spliced in); `render.yml` uses `mix.m4a` over `voice.mp3`. Run both again whenever align rewrites `SEG_TIMES`.
+  `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
+  writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
+  prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
+  it again whenever align rewrites `SEG_TIMES`.
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
   is brought to you by Healthcare Ready, a company from the creator of this channel: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
