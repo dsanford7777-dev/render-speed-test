@@ -141,7 +141,7 @@ export type BoardSpec =
   /** a ballot: up to four players (PLAYERS keys) in order, big. `hi`: ranks marked in yellow; `marks`: each row says whether
    *  the player is one of the four real finalists; `bare`: no rank numbers (a list, not a ranking); `shown`: only the first
    *  n rows are filled in yet. Give `key` everything that changes the picture (it names the texture). */
-  | { kind: "ballot"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; marks?: boolean; bare?: boolean; shown?: number; focus?: [number, number] };
+  | { kind: "ballot"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; marks?: boolean; bare?: boolean; shown?: number; focus?: [number, number] }
   /** a ranking of the ten conferences (CONFS keys) in order. `hi`: ranks marked in yellow; `tags`: a short note at the right of
    *  each row (a record, say); `focus` [a, z]: the camera is on ranks a to z; `bare`: no rank numbers (a list, not a ranking);
    *  `shown`: only the first n rows are filled in yet. */

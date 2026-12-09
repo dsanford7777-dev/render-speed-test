@@ -53,6 +53,9 @@ import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
+import { Conf, CONF_FRAMES } from "./videos/conf/Conf";
+import { ConfSked, CONFSKED_FRAMES } from "./videos/confsked/ConfSked";
+import { ConfTwo, CONFTWO_FRAMES } from "./videos/conftwo/ConfTwo";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -134,6 +137,9 @@ const BusesPadded = padded(Buses);
 const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
 const CfpPadded = padded(Cfp);
+const ConfPadded = padded(Conf);
+const ConfSkedPadded = padded(ConfSked);
+const ConfTwoPadded = padded(ConfTwo);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -272,6 +278,12 @@ export const Root: React.FC = () => (<>
   <Composition id="UncleSamPadded" component={UncleSamPadded} durationInFrames={UNCLESAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Conf" component={Conf} durationInFrames={CONF_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ConfPadded" component={ConfPadded} durationInFrames={CONF_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ConfSked" component={ConfSked} durationInFrames={CONFSKED_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ConfSkedPadded" component={ConfSkedPadded} durationInFrames={CONFSKED_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="ConfTwo" component={ConfTwo} durationInFrames={CONFTWO_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ConfTwoPadded" component={ConfTwoPadded} durationInFrames={CONFTWO_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
