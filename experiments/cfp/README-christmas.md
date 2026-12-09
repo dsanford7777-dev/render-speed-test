@@ -80,3 +80,10 @@ Paid (Daniel's OK first): push `bracket.json` to main, for example
 
 Results land in `experiments/runs/<name>/`: `prompt.txt`, `<model>/try-N.json` (the reply as it came, the parsed answer,
 valid or not, tokens, cost), `summary.json` (every try's verdicts).
+
+## After the run: passages the AIs named themselves
+
+The question lets an AI name a source that is not on the sheet, if it names it exactly. `christmas-2026/sources/outside-*.json`
+holds the text of the passages named in the answers of `christmas-1` (fetched after the run, so they were never part of the
+sheet): Job 31:26-28 and Deuteronomy 12:2-4 (Claude, World English Bible), and the King James text of three verses for
+comparison. `check_video_xmas.py` looks the videos' quotations up in the sheet, the shown answers and these files.

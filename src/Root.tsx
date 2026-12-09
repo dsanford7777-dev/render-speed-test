@@ -53,6 +53,9 @@ import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
+import { Xmas, XMAS_FRAMES } from "./videos/xmas/Xmas";
+import { XmasSun, XMASSUN_FRAMES } from "./videos/xmassun/XmasSun";
+import { XmasTree, XMASTREE_FRAMES } from "./videos/xmastree/XmasTree";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -134,6 +137,9 @@ const BusesPadded = padded(Buses);
 const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
 const CfpPadded = padded(Cfp);
+const XmasPadded = padded(Xmas);
+const XmasSunPadded = padded(XmasSun);
+const XmasTreePadded = padded(XmasTree);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -272,6 +278,12 @@ export const Root: React.FC = () => (<>
   <Composition id="UncleSamPadded" component={UncleSamPadded} durationInFrames={UNCLESAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Xmas" component={Xmas} durationInFrames={XMAS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="XmasPadded" component={XmasPadded} durationInFrames={XMAS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="XmasSun" component={XmasSun} durationInFrames={XMASSUN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="XmasSunPadded" component={XmasSunPadded} durationInFrames={XMASSUN_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="XmasTree" component={XmasTree} durationInFrames={XMASTREE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="XmasTreePadded" component={XmasTreePadded} durationInFrames={XMASTREE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
