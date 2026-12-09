@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "5wZ2V4rU5KM",
+    "release": "NoRank-20261209-0407",
+    "asset": "NoRank.mp4",
+    "publishAt": "2026-12-09T16:00:00Z",
+    "title": "We Deleted the Rankings and 4 AIs Picked the Playoff Again. All 4 Put Utah No. 1. #ai #shorts",
+    "caption": "We Deleted the Rankings and 4 AIs Picked the Playoff Again. All 4 Put Utah No. 1. #ai\n\nAfter our playoff bracket video (https://youtu.be/RQXshRzJNPw), some of you said the AIs only agreed with the committee because we gave them the committee's rankings. So we took every ranking out and ran it again.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
