@@ -677,7 +677,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 
 ## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
 
-Every new **main episode** gets one ~5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
+Every new **main episode** gets one ~4.5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
 Daniel's own businesses (self-promotion, not paid): Axon Learning Co, Healthcare Ready, Four Pines Digital. Registry,
 lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the break: `src/videos/shared/SponsorSpot.tsx`;
 preview of all three cards: composition `SponsorPreview`.
@@ -685,25 +685,30 @@ preview of all three cards: composition `SponsorPreview`.
 - **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
   the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
   places it in the middle of the pause before segment `k`, so no word is cut.
-- **What it looks like:** the episode cuts to a dark backdrop in the sponsor's colour, the card pops up (logo, line,
-  QR code, web address, "A company from the creator of this channel"), and the episode cuts back for the reveal.
-  The scene is covered, not shown paused: `@remotion/three` only draws when its frame changes, so a held 3D canvas
-  renders black (and `<Freeze>` did too).
+- **What it looks like** (reworked Dec 9 evening after Daniel's friend: no dark screen, nothing that reads like a pitch,
+  nothing that says who owns the company): the episode cuts to the town's notice board, the kind towns pin jobs and
+  wanted ads to. A host from the town (the episode's `host`, e.g. June) stands in front of it and points at the
+  sponsor's flyer, pinned up among the other notices (logo, one line, QR code, web address). The narrator says only
+  "This episode is brought to you by <name>." The board stays up 1.4 s after the line, then the episode cuts back for
+  the reveal. The board is opaque and cut in and out, never faded over the episode: `@remotion/three` only draws when
+  its frame changes, so the held 3D canvas underneath renders black (and `<Freeze>` did too).
 - **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
+  `<SponsorBreak {...SP} host={OUT.june}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
   outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
   `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
 - **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
-  `public/sponsors/<id>/line.mp3`; never generate them again for an episode. After align, run
+  `public/sponsors/<id>/line-full.mp3`; the spot uses only their first sentence, `line.mp3` (cut at the first pause).
+  Never generate them again for an episode. After align, run
   `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
   writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
   prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
   it again whenever align rewrites `SEG_TIMES`.
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
-  is brought to you by Healthcare Ready, a company from the creator of this channel: https://axonlearningco.com/healthcareready".
+  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
-  code do the work. Don't tick "paid promotion" (YouTube's rule is about brand partners paying; recommended Dec 9,
-  Daniel's answer pending): the on-card line discloses that the company is the creator's own (FTC: disclose it in the video).
+  code do the work. Don't tick "paid promotion" (YouTube's rule is about brand partners paying). Never say anywhere (video, description,
+  comment) that the company belongs to the channel's creator (Daniel, Dec 9 2026, via his friend's advice: keep the
+  channel and the businesses apart).
 - **QR codes:** `scripts/sponsor_qr.py` (needs `pip install segno`) makes `public/sponsors/<id>/qr.png` from `qrUrl`
   (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
 - **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it

@@ -16,9 +16,10 @@ import { SubscribeTag } from "../shared/SubscribeTag";
 import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
 
-// Sponsor spot (Daniel, Dec 9 2026: "Lines OK, redo Heisman tonight"): Axon Learning Co, right before the question-two
-// reveal (segment 9). at/len from scripts/sponsor_mix.py Heisman axon 9 1.1194862962962961 (also writes mix.m4a).
-const SP = sponsorBreak("axon", SEG_TIMES, 9, 192);
+// Sponsor spot (Daniel, Dec 9 2026: "Lines OK, redo Heisman tonight"; reworked that evening as the town board with June
+// in front of it): Axon Learning Co, right before the question-two reveal (segment 9). at/len from
+// scripts/sponsor_mix.py Heisman axon 9 1.1194862962962961 (also writes mix.m4a).
+const SP = sponsorBreak("axon", SEG_TIMES, 9, 131);
 export const HEISMAN_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
@@ -31,7 +32,7 @@ export const Heisman: React.FC = () => {
   if (!kit) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
-      <SponsorBreak {...SP}>
+      <SponsorBreak {...SP} host={OUT.june}>
         <Body kit={kit} />
         <Overlays />
         <Captions />
