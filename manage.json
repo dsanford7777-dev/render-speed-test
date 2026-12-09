@@ -1,3 +1,42 @@
 [
-  {"channel": "ai", "action": "list_unanswered"}
+  {
+    "channel": "ai",
+    "videoId": "RrC7yJnhp8k",
+    "action": "reply",
+    "author": "@Cgriffrun",
+    "commentId": "Ugz0IlnOrkp6BWg-8SJ4AaABAg",
+    "text": "One of the tries actually put Utah at 1 over Georgia. Georgia still won that final 27-24"
+  },
+  {
+    "channel": "ai",
+    "videoId": "827OpQXmyEE",
+    "action": "reply",
+    "author": "@americanmade1st755",
+    "commentId": "Ugxf7WYBrYo3vhQqvLR4AaABAg",
+    "text": "Not every game, but the loser did end up with 24 in all four finals. The AIs pick the scores themselves and that was their most common number for the losing team"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@NFace23",
+    "commentId": "UgyCPy_f9N-2WjJkl4p4AaABAg",
+    "text": "Two of them were with you. Claude and GPT kept Texas ahead of Tennessee, Grok and Gemini flipped it"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@galenmarek8287",
+    "commentId": "UgyPi8FxMpiuLbjwbM54AaABAg",
+    "text": "Maybe, but the four couldn't agree with each other either"
+  },
+  {
+    "channel": "ai",
+    "videoId": "RQXshRzJNPw",
+    "action": "reply",
+    "author": "@scottintexas",
+    "commentId": "UgwpuUMI2jwAsbtbaoV4AaABAg",
+    "text": "Fair point. They got the score of every game, all 901, plus the committee's ranking. No film, so anything that doesn't show up in a result they can't see"
+  }
 ]
