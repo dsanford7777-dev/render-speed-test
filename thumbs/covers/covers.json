@@ -370,7 +370,8 @@
         "y"
       ]
     ],
-    "strip": "ALL 4 PUT UTAH AT NO. 1"
+    "strip": "ALL 4 PUT UTAH AT NO. 1",
+    "zoom": 1.0
   },
   "NrGrok": {
     "theme": "football",
