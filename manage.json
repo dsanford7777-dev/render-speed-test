@@ -1,26 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "RQXshRzJNPw",
-    "action": "reply",
-    "author": "@ryanm2834",
-    "commentId": "Ugyu_wVJ0j5AUHh2kp54AaABAg",
-    "text": "Four different brackets, actually. They did agree on a few things though: the same top four teams, a home game for Indiana, and no Alabama"
-  },
-  {
-    "channel": "ai",
-    "videoId": "RQXshRzJNPw",
-    "action": "reply",
-    "author": "@eaglevision9791",
-    "commentId": "Ugw82A_4r4Rt8onqgU94AaABAg",
-    "text": "Claude was with you on that. It put Utah at 1 and picked them to win it. The other three kept Georgia on top"
-  },
-  {
-    "channel": "ai",
-    "videoId": "RQXshRzJNPw",
-    "action": "reply",
-    "author": "@keinlieb3818",
-    "commentId": "UgxmqcSZjuX_9zSKfNV4AaABAg",
-    "text": "It was the only one of the four that had Utah winning the whole thing"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
