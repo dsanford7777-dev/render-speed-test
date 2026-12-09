@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "zirc7KO6Kag",
+    "release": "NrUtah-20261209-0410",
+    "asset": "NrUtah.mp4",
+    "publishAt": "2026-12-10T03:00:00Z",
+    "title": "4 AIs, 12 Tries, No Rankings: Georgia Was No. 1 Zero Times #ai #shorts",
+    "caption": "4 AIs, 12 Tries, No Rankings: Georgia Was No. 1 Zero Times #ai\n\nThe committee has Georgia (12-1) as the 1 seed and Utah (13-0) as the 2 seed. We gave four AI models all 901 games of the 2026 college football season, with every ranking and poll taken out, and asked each to build its own 12-team playoff. Three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
