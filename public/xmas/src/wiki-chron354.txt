@@ -1,0 +1,168 @@
+{{Short description|Roman chronological and calendrical text}}
+[[File:01 dedicatio354.png|thumb|right|270px|The title page and Dedication from the Barberini MS. The texts read: "Valentinus, may you flourish in God" (top), "Furius Dionysius Filocalus illustrated this work" (in triangles), "Valentinus, enjoy reading this" (main in placard), on the left "Valentinus, may you live long and flourish", on the right "Valentinus, may you live long and rejoice".]]
+[[File:07 constantius2Chrono354.png|thumb|right|270px|Portrait of [[Constantius II]], dispensing largesse, from part 7 of the Barberini MS]]
+[[File:Chronography of 354 Mensis Iunius.png|thumb|right|270px|Personification of June]]
+
+The '''Chronograph of 354''' is a compilation of chronological and calendrical texts produced in 354 AD for a wealthy Roman Christian named Valentinus by the calligrapher and [[manuscript illuminator|illustrator]] [[Furius Dionysius Filocalus]]. The original [[illuminated manuscript|illustrated manuscript]] is lost, but several copies have survived. It is the earliest known [[codex]] to have had full page illustrations.<ref>Salzman, p. 3: "the earliest full-page illustrations in a codex in the history of Western art".</ref> The work is also called the '''Chronography''' or '''Calendar of 354''', and the name '''Calendar of Filocalus''' or '''Filocalian Calendar''' is sometimes used to describe the whole collection, and sometimes just the sixth part, which is the Calendar itself.  Other versions of the names ("Philocalus", "Philocalian", "Codex-Calendar of 354", etc.) are occasionally used. The text and illustrations are available online.<ref name=tert>[http://www.tertullian.org/fathers/index.htm#Chronography_of_354 Tertullian.org:Chronography of 354 ]</ref> It has had a variety of other names over the years; the historian [[Theodor Mommsen]] titled it "Chronica urbis Romae".<ref>{{cite book
+ | last1 =Stover
+ | first1 =Justin A.
+ | last2 =Woudhuysen
+ | first2 =George
+ | title =The Lost History of Sextus Aurelius Victor
+ | publisher =[[Edinburgh University Press]]
+ | date =2023
+ | pages =80
+ | language =English
+ | url =https://books.google.com/books?id=doXZEAAAQBAJ
+ | isbn = 9781474492874
+ | accessdate=2024-12-07}}</ref>
+
+Amongst other historically significant information, the work contains the earliest reference to the celebration of [[Christmas]] as an annual holiday or feast, on {{nowrap|December 25}}, although unique historical dates had been mentioned much earlier by [[Hippolytus of Rome]] during 202–211.<ref>{{citation |last=Schmidt |first=Tom |title=Hippolytus and the Original Date of Christmas |date=November 21, 2010 |url=http://chronicon.net/blog/chronology/hippolytus-and-the-original-date-of-christmas |archiveurl=https://web.archive.org/web/20130303163053/http://chronicon.net/blog/chronology/hippolytus-and-the-original-date-of-christmas |publisher=chronicon.net |archive-date=March 3, 2013 |access-date=December 29, 2018 |url-status=live }}. Schmidt is translator of ''Hippolytus of Rome: Commentary on Daniel and 'Chronicon'. ''</ref>
+
+==Transmission from antiquity==
+
+Various partial copies or adaptations survive from the [[Carolingian Renaissance]] of the 8th–9th centuries,<ref>cf. M. Salzman</ref><ref>The Leiden [[Aratus]], a Carolingian manuscript of ''Phaenomena'' edited by [[Hugo Grotius]] in 1600, is illustrated in part with figures drawn from the Codex-Calendar of 354 (Meyer Schapiro, "The Carolingian Copy of the Calendar of 354" ''The Art Bulletin'' '''22'''.4 (December 1940, pp. 270-272) p 270).</ref> which were themselves copied in the Renaissance period. For example, [[Botticelli]] adapted a figure of the city of ''Treberis'' ([[Trier]]) who grasps a bound barbarian by the hair for his painting, traditionally called ''[[Pallas and the Centaur]]''.<ref>A. L. Frothingham, who noted Botticelli's source, in "The Real Title of Botticelli's 'Pallas'" ''American Journal of Archaeology'' '''12'''.4 (October 1908), pp. 438-444, reidentified the subject as ''[[Florence|Florentia]]'' and unruly civic strife.</ref>
+
+The most complete and faithful copies of the illustrations are the pen drawings in a 17th-century [[manuscript]] from the [[Barberini]] collection ([[Vatican Library]], [https://digi.vatlib.it/view/MSS_Barb.lat.2154.pt.B cod. Barberini lat. 2154]). This was carefully copied in 1620, under the supervision of the great antiquary [[Nicholas-Claude Fabri de Peiresc]], from the ''Codex Luxemburgensis'', (which Peiresc had on long-term "loan").  These drawings, although twice removed from the originals, show the variety of sources that the earliest illuminators used as models for manuscript illustration, including metalwork, frescoes, and floor mosaics.  The Roman originals were probably fully painted miniatures.
+
+The copy used for the Vatican Barberini manuscript disappeared after Peiresc's death in 1637. However some folios had evidently already been lost from this ''Codex Luxemburgensis'' before Peiresc received it, since other copies include them. The suggestion of [[Carl Nordenfalk]] that the Codex Luxemburgensis copied by Peiresc was actually the Roman original has not been accepted.<ref>Nordenfalk, "Der Kalendar vom Jahre 354 und die lateinische Buchmalerei des IV. Jahrhunderts" (Göteborg) 1936, noted in  Schapiro 1940:270, reprinted in Schapiro,  ''Selected Papers: volume 3, Late Antique, Early Christian and Mediaeval Art'', 1980, Chatto & Windus, London, {{ISBN|0-7011-2514-4}} [https://www.jstor.org/stable/3046717 online at JSTOR]</ref> Peiresc himself thought the manuscript was seven or eight hundred years old when he had it, and, though [[Jean Mabillon|Mabillon]] had not yet published his ''De re diplomatica'' (1681), the first systematic work of [[paleography]], most scholars, following Meyer Schapiro, believe Peiresc would have been able to make a correct judgement on its age.  For a full list of manuscripts with copies after the originals, see the external link.
+
+==Contents==
+[[Furius Dionysius Filocalus]] was the leading scribe or calligrapher of the period, and possibly also executed the original miniatures.  His name is on the dedication page. He was also a Christian, living in a moment that lay on the cusp between a pagan and a [[Christian Roman Empire]].<ref>[[Ramsay MacMullen]], ''Christianizing the Roman Empire A.D. 100–400'' (Yale University Press) 1984, ch. VIII "Conversions of intellectuals".</ref>
+
+The Chronography, like all Roman calendars, is as much an [[almanac]] as a calendar; it includes various texts and lists, including elegant [[Allegory|allegorical depictions]] of the months.  It also includes the important [[Liberian Catalogue]], a [[list of popes]], and the Calendar of Filocalus, from which copies of eleven miniatures survive.  Among other information, it contains the earliest reference to Christmas (see Part 12 below) and the dates of Roman Games, with their number of [[Chariot racing|chariot-races]].<ref>The date of the [[Nativity of Jesus]] is given as December 25th in considerably earlier sources, but this is the first reference to a holiday or [[feast day]] being celebrated.  The [[epiphany (holiday)|feast of the Epiphany]] had been celebrated for some time at this date.</ref>
+
+The contents are as follows (from the Barberini Ms. unless stated).  All surviving miniatures are full-page, often combined with some text in various ways:
+
+*Part 1: title page and dedication - 1 miniature
+*Part 2: images of the personifications of the cities of Rome, Alexandria, Constantinople and Trier - 4 miniatures
+*Part 3: images of the emperors and the birthdays of the Caesars - 2 miniatures
+*Part 4: images of the seven planets with a calendar of the hours - 5 surviving miniatures. Copies of the emblematic drawings appear in a [[Leiden Aratea|Carolingian text]] that portrays Mercury and Venus in [[heliocentric orbit]]s.<ref>University of Leiden, [[Gerhard Johann Vossius|Ms. Vossianus]] Q79, noted in Salzmann 1991.</ref>
+*Part 5: the signs of the Zodiac – no miniatures surviving in this manuscript; four in other copies
+*Part 6: the Philocalian calendar – seven miniatures of personifications of the Months in this MS; the full set appears in other copies <br> On December 25: "{{overline|N}}·INVICTI·{{overline|CM}}·XXX" – "Birthday of the unconquered, games ordered, thirty races" – is the oldest literary reference to the pagan feast of [[Sol Invictus]]
+*Part 7: consular portraits of the emperors – 2 miniatures (the last in the MS)
+*Part 8: [[List of Roman consuls|list (fasti)]] of the [[Roman consul]]s to AD 354 <br> At AD 1: "Hoc cons. dominus Iesus Christus natus est VIII kal. Ian. d. Ven. luna xv." – "When these [<nowiki/>[[Gaius Caesar]] and [[Lucius Aemilius Paullus (consul 1)|Lucius Aemilius Paullus]]] were consuls, Lord Jesus Christ was born 8 days before the kalends of January [December 25] on the day of Venus Moon 15" – is a historical reference
+*Part 9: the dates of Easter from AD 312 to 411
+*Part 10: [[List of urban prefects of Rome|list]] of the [[Praefectus urbi|prefects of the city of Rome]] from 254 to 354 AD
+*Part 11: commemoration dates of past popes from AD 255 to 352
+*Part 12: commemoration dates of the martyrs <br> Line 1: "VIII kal. Ian. natus Christus in Betleem Iudeae" – "Eighth day before the kalends of January [December 25] Birth of Christ in Bethlehem of Judea" – is the oldest reference to Jesus' birth as an annual feast day
+*Part 13: bishops of Rome, the Liberian Catalogue
+*Part 14: The [[14 regions of Augustan Rome|14 regions of the City]] [of Rome]
+*Part 15: Chronicle of the Bible
+*Part 16: Chronicle of the City of Rome (a list of rulers with short comments)
+
+{{wide image|Panoramic photograph of interior of Colosseum.jpg|800px|align-cap=left|According to the Codex-Calendar of 354, the [[Colosseum]] could accommodate 87,000 people.}}
+
+==Chronology of Rome==
+
+[[Kings of Rome]] [753–509 BC]<ref name=tert/>
+
+# ''[[Romulus]]'' son of Mars and Ilia reigned for 38 {{abbr|years|reckoning inclusively}}... ''with'' [[Titus Tatius]] for 5 years.
+# ''[[Numa Pompilius]]'' reigned for {{abbr|41 years|actually 43 years (following Livy's chronology)}}
+# ''[[Tullus Hostilius]]'' reigned 32 years
+# {{abbr|''Marius Phillipus''|Ancus Marcius}} reigned for {{abbr|36 years|actually 24 years}}<ref>The author probably confused Marcius with [[Lucius Marcius Philippus (consul 38 BC)|Lucius Marcius Philippus]], who claimed ancestry from Marius and struck silver [[denarius]] in his honor.</ref>
+# ''[[Lucius Tarquinius Priscus|L. Tarquinius Priscus]]'' reigned {{abbr|28 years|actually 38 years}}
+# ''[[Servius Tullius]]'' reigned 46 {{abbr|years|reckoning inclusively}}
+# ''[[Tarquinius Superbus]]'' reigned 25 years
+
+[[List of Roman dictators|The Dictators]]:<ref name=tert/>
+
+# [[Publius Cornelius Scipio Africanus]]<ref>This is a list of famous men (in no particular order) rather than a list of actual dictators. Only 10 names held the position of [[Roman dictator]].</ref>
+# [Quintus] [[Fabius Maximus]]
+# [[Appius Claudius Caecus|Apulius Claudius]] [Caecus]
+# [Publius] [[Publius Valerius Poplicola (dictator)|Valerius P[o]blicola]]
+# [Lucius Cornelius] [[Sulla|Sulla Felix]]
+# [Publius Cornelius Scipio] [[Publius Cornelius Scipio Barbatus|Barbatus]]
+# [Lucius Quinctius] [[Cincinnatus]]
+# [[List of Roman dictators|Quintus Fabius]] (?)
+# [Marcus] [[Marcus Livius Salinator|Lu[v]ius Salinator]]
+# [Gaius] [[Gaius Junius Bubulcus Brutus|Iu[n]ius Brutus]]
+
+[[List of Roman emperors|Rulership of the Caesars]] [48 BC–AD 324]<ref name=tert/>
+
+# ''[[C. Julius Caesar]]'' ruled 3 years, 7 months, 6 days.<ref>Reckoning from the [[Battle of Pharsalus]] (9&nbsp;August&nbsp;48&nbsp;BC)</ref>
+# ''[[Octavian Augustus]]'' ruled 56 years, 4 months, {{abbr|1 day|3 days}}.<ref>Reckoning from the [[Battle of Mutina]] (21&nbsp;April&nbsp;43&nbsp;BC)</ref>
+# ''[[Tiberius Caesar]]'' ruled 22 years, {{abbr|7 months|5 months}}, 28 days.<ref>Reckoning inclusively from his confirmation as ''[[Augustus (title)|augustus]]'' on 17 September AD 14.</ref><!-- Funny how almost none of these numbers are actually accurate -->
+# ''[[Caligula|C. Gallicula]]'' ruled 3 years, {{abbr|8 months, 12 days.|10 months, 6 days}}
+# ''[[Claudius|Tiberius Claudius]]'' ruled 13 years, 8 months, {{abbr|27 days.|19 days}}
+# ''[[Nero]]'' ruled {{abbr|14 years, 5 months|13 years, 7 months, reckoning inclusively}}, 28 days.
+# ''[[Galba]]'' ruled {{abbr|8 months and 12 days|7 months and 6 (or 7) days}}<ref>The writer most likely based his numbers from [[Cassius Dio]] [https://penelope.uchicago.edu/Thayer/e/roman/texts/cassius_dio/63*.html#14 (63)], who also gave Galba a larger reign ("nine months and thirteen days").</ref>
+# ''[[Otho]]'' ruled 90 days
+# ''[[Vitellius]]'' ruled 8 months and {{abbr|11 days.|1 day}}
+# ''The deified [[Vespasian]]'' ruled {{abbr|12 years, 8 months, 28 days.|9 years, 11 months, 22 days}}
+# ''The deified [[Titus]]'' ruled {{abbr|...|2 years, 2 months, 20 days}}<ref name=":5">The inclusion of [[Titus]] may have been a later addition, as [[Domitian]]'s reign seems to be reckoned from [[Vespasian]]'s death.</ref>
+# ''[[Domitian]]'' ruled {{abbr|17 years, 5 months, 5 days|17 years, 2 months, 25 days... actually 15 years and 5 days}}<ref name=":5"/>
+# ''[[Nerva]]'' ruled {{abbr|5 years|1 year}}, 4 months, {{abbr|1 days.|9 (or 10) days}}
+# ''[[Trajan]]'' ruled 19 years, {{abbr|4 months, 27 days|6 months and 25 days}}
+# ''[[Hadrian]]'' ruled 20 years, 10 months, {{abbr|14 days.|29 day}}
+# ''[[Antoninus Pius]]'' ruled 22 years, {{abbr|8 months, 28 days|7 months, 25 days}}
+# ''The deified [[Lucius Verus|Verus]]'' ruled 7 years, {{abbr|8 months, 12 days|10 months, exact spam unknown}}
+# [[Marcus Aurelius|''Marcus Antoninus'']] ruled {{abbr|18 years, 11 months, 14 days|19 years and 10 days}}
+# ''[[Commodus]]'' ruled 16 years, {{abbr|8 months, 12 days|1 month, 4 days}}
+# ''[[Pertinax]]'' ruled {{abbr|75 days|87 (or 86) day}}
+# ''[[Didius Julianus|Julianus]]'' ruled 65 days
+# ''The deified [[Septimius Severus|Severus]]'' ruled 17 years, {{abbr|11 months, 28 days|9 months, 26 days}}  
+# ''[[Geta (emperor)|Geta]]'' ruled 10 months and 12 days<ref>Reckoning from Severus' death. This calculation gives 16 December 211, probably referring to his attempted murder during the [[Saturnalia]].</ref>
+# [[Caracalla|''Antoninus'' [Caracalla] ''the Great'']] ruled 6 years, {{abbr|2 months, 15 days|and 4 days}}
+# ''[[Macrinus]]'' rule 1 year, {{abbr|4 months, 2 days|1 month, 28 days}}
+# ''[[Elagabalus|Antoninus Elagaballus]]'' ruled {{abbr|6 years, 8 months, 18 days|3 years, 9 months, 24 days}}
+# ''[[Severus Alexander|Alexander]]'' ruled 13 years, {{abbr|8 months|0 months}} and 9 days
+# ''[[Maximinus Thrax|Maximinus]]'' ruled 3 years, 4 months and 2 days<ref name=":2">The chronology of the [[Crisis of the Third Century]] is largely speculative and unknown. No primary source corroborates any of these lengths.</ref>
+# ''[[Gordian I|The two]] [[Gordian II|Gordians]]'' ruled for 20 days
+# ''[[Pupienus]] and [[Balbinus]]'' ruled 99 days
+# [[Gordian III|''Gordian'' [III]]] ruled 5 years, 5 months and 5 days
+# ''[[Philip the Arab|The two]] [[Philip II (Roman emperor)|Philips]]'' ruled 5 years, 5 months and 29 days
+# ''[[Decius]]'' ruled 1 year, 11 months and 18 days
+# ''[[Trebonianus Gallus|Gallus]] and [[Volusianus]]'' ruled 2 years, 4 months and 9 days
+# ''[[Aemilianus]]'' ruled 88 days
+# ''[[Gallienus]] with [[Valerian (emperor)|Valerian]]'' ruled 14 years, 4 months and 28 days
+# ''[[Claudius Gothicus|Claudius]]'' ruled 1 year, 4 months and 14 days
+# ''[[Quintillus]]'' ruled 77 days
+# ''[[Aurelian]]'' ruled 5 years, 4 months and 20 days
+# ''[[Tacitus (emperor)|Tacitus]]'' ruled 8 months, 12 days
+# ''[[Florianus|Florian]]'' ruled 88 days
+# ''[[Probus (emperor)|Probus]]'' ruled 6 years, 2 months, 12 days
+# ''[[Carus]]'' ruled 10 months and 5 days
+# ''[[Carinus]] and [[Numerian]]'' ruled 2 years, 11 months, 2 days<ref name=":2"/>
+# ''[[Diocletian]] and'' {{abbr|''Maximian''|Marcus Aurelius Valerius Maximianus}} ruled {{abbr|21 years, 11 months|20 years, 5 months}}, 12 days<ref name=":4">The names of [[Maximian]], [[Galerius]], and [[Maximinus Daza]] are all mixed.</ref>
+# ''[[Constantius Chlorus|Constantius]] and'' {{abbr|''Maximian''|Gaius Galerius Valerius Maximianus}} ruled {{abbr|16 years, 8 months and 12 days|18 years and less than a month}}<ref name=":4"/><ref name=":3">Reckoning from their appointment as ''[[Caesar (title)|caesar]]''.</ref>
+# ''[[Severus II|Severus]]'' ruled {{abbr|3 years|2 years}}, 4 months and 15 days<ref name=":3"/><ref>Severus abdicated in April 307 and was executed 5 months later. The author extends his reign up until his death.</ref>
+# ''[[Maxentius]]'' ruled 6 years
+# {{abbr|''Maximian''|(Daza) Galerius Valerius Maximinus}} ruled {{abbr|9 years, 8 months|about 8 years and 2 months}}, 6 days.<ref name=":4"/><ref name=":3"/>
+# ''[[Licinius]]'' ruled 15 years, {{abbr|4 months, 16 days|10 months, 8 days}}<ref>The original manuscript may have been written around 330, as there is no mention of [[Constantine I]] (r. 306–334).</ref>
+
+==See also==
+* [[Fasti]]
+* [[Menologia rustica]]
+* ''[[On Weights and Measures]]''
+* [[Roman calendar]]
+
+==Notes==
+{{Reflist|2}}
+
+==References==
+* Salzman, Michele Renee. ''On Roman Time: The Codex-Calendar of 354 and the Rhythms of Urban Life in Late Antiquity'' (The Transformation of the Classical Heritage 17). Berkeley: University of California Press, 1991.
+* [[Kurt Weitzmann|Weitzmann, Kurt]]. ''Late Antique and Early Christian Book Illumination''. New York: George Braziller, 1977.
+
+==Further reading==
+* Burgess, R. W. [https://www.academia.edu/3432108/_The_Chronograph_of_354_its_Manuscripts_Contents_and_History_Journal_of_Late_Antiquity_5_2012_345-96 "The Chronograph of 354: its Manuscripts, Contents, and History"], ''Journal of Late Antiquity'' '''5''' (2012) 345–396.
+* Divjak, Johannes; Wischmeyer, Wolfgang (2014). ''Das Kalenderhandbuch von 354: Der Chronograph des Filocalus'' ([https://library.oapen.org/handle/20.500.12657/33285 volume 1], [https://library.oapen.org/handle/20.500.12657/33284 volume 2]). Wien: Holzhausen, {{ISBN|978-3-902976-29-1}} (volume 1) and {{ISBN|978-3-902976-30-7}}.
+** On the problems with the edition part of this work, see Burgess, R. W. [https://www.academia.edu/35224834/The_New_Edition_of_the_Chronograph_of_354_A_Detailed_Critique_ZAC_21_2017_383-415 "The New Edition of the Chronograph of 354: A Detailed Critique"], ''Zeitschrift für Antikes Christentum'' '''21''' (2017): 383–415.
+* [[Carl Nordenfalk|Nordenfalk, Carl]] (1938). ''[https://archive.org/details/MN41671ucmf_3 Die spätantiken Kanontafeln. Kunstgeschichtliche Studien über die eusebianische Evangelien-Konkordanz in den vier ersten Jahrhunderten ihrer Geschichte.]'' Gothenburg: Oscar Isacsons Boktryckery.
+* Pfund, Günther (2021). ''Von Picus bis Licinius: historischer Kommentar zu den „Chronica urbis Romae“ im Chronographen von 354.'' Stuttgart: Franz Steiner, {{ISBN|978-3-515-12875-9}}.
+* Stern, Henri (1953). ''Le calendrier de 354. Étude sur son texte et ses illustrations.'' Paris: Geuthner.
+
+==External links==
+{{Commons category}}
+* Online text and images, full introduction and bibliography at [http://www.tertullian.org/fathers/index.htm#Chronography_of_354 Tertullian.org: Chronography of 354]
+
+{{Authority control}}
+
+{{DEFAULTSORT:Chronography Of 354}}
+[[Category:4th-century illuminated manuscripts]]
+[[Category:4th-century history books]]
+[[Category:354]]
+[[Category:Culture of ancient Rome]]
+[[Category:Early Christian art]]
+[[Category:Late Roman Empire art]]
+[[Category:Specific calendars]]
