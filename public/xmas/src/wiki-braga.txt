@@ -1,0 +1,95 @@
+{{short description|6th century Archbishop of Braga in Portugal}}
+{{Infobox saint
+| honorific_prefix = [[Saint]]
+| name = Martin of Dume
+| titles = Apostle of the Suevi
+Bishop of Dume
+Bishop of Braga
+| birth_date = c. 518
+| death_date = 580 (age 62)
+| venerated_in = [[Catholic Church]]<br>[[Eastern Orthodox Church]]<ref>[https://orthochristian.com/118409.html "Russian Church officially adds saints of Spain, Portugal to liturgical calendar", Orthodox Christiantity]</ref>
+| feast_day = 20 March
+| image = MartindeBraga-Albelda.jpg
+| caption = Image of Saint Martin of Braga in a 10th-century manuscript.
+| birth_place = [[Pannonia]]
+}}
+
+'''Martin of Dume''' (in [[Latin]] ''Martinus Bracarensis'', in [[Portuguese language|Portuguese]], known as ''Martinho de Dume'' {{circa}} 518&ndash;580 AD), also known as '''Martin of Braga''', was an [[archbishop]] of Bracara Augusta in [[Gallaecia]] (now [[Braga]] in [[Portugal]]), a [[missionary]], a monastic founder, and an ecclesiastical author. According to his contemporary, the historian [[Gregory of Tours]], Martin was ''plenus virtutibus'' ("full of virtue") and ''in tantum se litteris imbuit ut nulli secundus sui temporis haberetur'' ("he so instructed himself in learning that he was considered second to none in his lifetime").<ref name=Gregory>''Decem Libri Historiarum'', V.37; translated by Lewis Thorpe, ''History of the Franks'' (Harmondsworth: Penguin, 1974), p. 301</ref> He was later canonized by the [[Catholic Church]] for his work in converting the inhabitants of [[Gallaecia]] to [[Chalcedonian Christianity]], being granted the cognomen of "'''[[Apostle]] to the [[Kingdom of the Suebi|Suevi]]'''". His feast day is 20 March.<ref>Ghezzi, Bert. ''Voices of the Saints'', Liturgical Press, {{ISBN|978-0-8294-2806-3}}</ref>
+
+==Life==
+[[File:Eastern Orthodox Icon of St. Martin of Braga.png|thumb|Eastern Orthodox Icon of St. Martin of Dume]]
+
+Born in [[Pannonia]], in [[Central Europe]], Martin made a pilgrimage to the [[Holy Land]], where he became a monk.<ref name=ott>[https://www.newadvent.org/cathen/09731b.htm Ott, Michael. "St. Martin of Braga." The Catholic Encyclopedia. Vol. 9. New York: Robert Appleton Company, 1910. 12 Mar. 2013]</ref> Around 550, he travelled by sea to Hispania and settled in [[Gallaecia]]. "His intentions in going to a place so remote by the standards of his own day are unknown," writes [[Roger Collins]].<ref>Collins, ''Early Medieval Spain: Unity in Diversity 400-1000'', second edition (New York: St. Martins, 1995), p. 82</ref> Though some scholars have suggested that he was an agent of Byzantine diplomacy (owing to the coincidence between his date of travel and the beginnings of the Byzantine reconquest of parts of [[Visigothic Kingdom|Visigothic]] [[Spania|south-eastern Hispania]]), and others have suggested he was sent to the Suevic court as a missionary, neither hypothesis is certain.<ref>{{Cite book |last1=Martin |title=Oeuvres morales et pastorales |last2=Sabbah |first2=Guy |last3=Berthet |first3=Jean-François |last4=Angliviel de La Beaumelle |first4=Laurent |date=2018 |publisher=les Éditions du Cerf |isbn=978-2-204-12789-9 |series=Sources chrétiennes |location=Paris |pages=18}}</ref><ref name=":0">{{Cite book |last=Díaz Martínez |first=Pablo de la Cruz |title=El reino suevo (411-585) |date=2011 |publisher=Akal |isbn=978-84-460-2850-5 |series=Akal universitaria. Serie Reinos y dominios en la historia de España |location=Tres Cantos |pages=230–44}}</ref> 
+
+Nonetheless, his arrival in Gallaecia was historically significant, for he played an important role in converting the [[Suevi]] from their current [[Arianism|Arian]] beliefs to the [[Chalcedonian Christianity]]. While there he founded several monasteries, the best known of which was at [[Monastery of Dumio|Dumium]] (modern-day [[Dume]]), established close to the Suevic capital at Braga.<ref name="ott" /> He became bishop of this monastic bishopric and attended the [[First Council of Braga]] in 561 in this capacity. He was subsequently raised to the status of [[metropolitan bishop]] of Braga some point before the [[Second Council of Braga]], over which he presided in 572, near the end of his life.<ref name=ott/> He played a central role in the reorganization of the church in the Suevic kingdom.<ref name=":0" />
+
+==Works==
+Martin of Dume was a prolific author. Besides his contributions to the two provincial councils, produced numerous translations from Greek and original Latin works. He translated from Greek into Latin a collection of 109 [[Sayings of the Desert Fathers]], producing a collection known as the ''Sententiae patrum Aegyptiorum.'' Meanwhile, at Martin's instigation, the monk [[Paschasius of Dumium]] translated a larger collection of sayings, which he titled ''Liber geronticon'' and dedicated to Martin.<ref>{{Cite book |last=Freire |first=José Geraldes |title=A Versão Latina por Pascásio de Dume dos Apophthegmata Patrum |publisher=Centro de Estudos Clássicos e Humanisticos da Universidade de Coimbra |year=2011 |isbn=978-989-8281-81-4 |edition=2nd |location=Coimbra}}</ref> Martin also produced a large collection of [[church canons]], mostly translated from Greek. These were presented to the Suevic church at the Second Council of Braga.<ref>{{Cite book |last=Martínez Díez |first=Gonzalo |title=Actas do Congresso de estudos da comemoraçâo do 13 centenário da morte de S. Frutuoso, Vol. 1 |date=1967 |location=Braga |pages=224–43 |chapter=La colección canónica de la Iglesia sueva. Los "Capitula Martini"}}</ref>
+
+In the final decade of his life he composed two short treatises, ''De ira'' and ''Formula vitae honestae'', which drew heavily on the work of [[Seneca the Younger]]. "Martin's tract are valuable evidence that some at least of Seneca's writings were still available in the land of his birth in the sixth century," writes Laistner. Three other short essays on ethics demonstrate his clear familiarity with the works of [[John Cassian]].<ref name="Laistner-117">M.L.W. Laistner, ''Thought and Letters in Western Europe: A.D. 500 to 900'', second edition (Ithaca: Cornell University, 1957), p. 117</ref>
+
+Another important work is his model sermon, written in the form of a letter to his fellow bishop Polemius of [[Asturica]], ''[[De correctione rusticorum]]'', which discusses the issue of rural paganism. Noting that this sermon has often been seen as evidence of Martin's missionary work against rural paganism, Collins asserts that a closer look does not support this thesis, for "there are no points of contact [in this work] with what is known of the indigenous pre-Christian cults of rural Galicia."<ref>Collins, ''Early Medieval Spain'', p. 83</ref> The influences present in this work have been debated: Laistner sees evidence of the sermons of the Gallic bishop [[Caesarius of Arles]], who lived a generation ago; Collins believes it is modelled on a treatise of [[Augustine of Hippo]] on the same topic.<ref>Laistner, ''Thought and letters'', p. 118; Collins, ''Early Medieval Spain'', p. 83</ref>
+
+Martin also composed poetry; Gregory of Tours notes that he authored the verses over the southern portal of the church of Saint Martins of Tours in that city.<ref name=Gregory/>
+
+===Moral treatises===
+* ''Formula vitae honestae'' or ''De quattuor virtutibus'' ''(Rules for an Honest Life, or On the Four Cardinal Virtues)'': addressed to [[Kingdom of the Suebi#King Miro|Miro]], king of the [[Kingdom of the Suebi|Sueves]], it gave an account of the four [[cardinal virtues]], derivied from ancient philosophy. Due to its similarities to other works of [[Seneca the Younger]], some modern scholars believe that Martin adapted his work from a lost writing of Seneca, in the same way as was done in ''De ira''.<ref name=follis>Follis, E. K. (1992). ''[http://circle.ubc.ca/handle/2429/2905 "St. Martin of Braga : Sources for His Tolerance toward the Rustici in Sixth Century Galicia."]''(Unpublished doctoral dissertation). The University of British Columbia, Vancouver.</ref><ref name=Braga>Braga, M. & Dumium, P. & Seville, L. & Barlow, C. W.(2010). Iberian Fathers, Volume 1 (The Fathers of the Church, Volume 62). Washington: The Catholic University of America Press. Retrieved March 5, 2015.</ref> By the twelfth century the work circulated widely without Martin's dedicatory preface, causing scribes and readers mistakenly to identify the treatise as a genuine work by Seneca. As such, over the next three centuries, ''Formula vitae honestae'' was used alongside the [[Pseudepigrapha|pseudo-epigraphic]] [[correspondence of Paul and Seneca]] as proof for Seneca's adherence to Christianity.<ref name=Braga /><ref name="Ferguson2003">{{cite book|author=Everett Ferguson|title=Backgrounds of Early Christianity|url=https://books.google.com/books?id=3tuKkxU4-ncC&pg=PA365|year=2003|publisher=Wm. B. Eerdmans Publishing|isbn=978-0-8028-2221-5|page=365}}</ref>
+* (572) ''De ira (On Anger)'': adapted from a work of the same name by [[Seneca the Younger|Seneca]].<ref>Barlow, C. (1937). ''[https://www.jstor.org/stable/283251 "A Sixth-Century Epitome of Seneca, De Ira."]'' Retrieved March 5, 2015</ref><ref>{{Cite book |last1=Martin |title=Martini Bracarensis "De ira": introduzione, testo, traduzione e commento |last2=Torre |first2=Chiara |date=2008 |publisher=Herder |isbn=978-88-89670-34-7 |series=Studi e testi tardoantichi |location=Roma}}</ref>
+* Three linked treatises: the two vices, vanity and pride, are taken from a list of eight set out by [[John Cassian]].<ref name=Braga />
+** ''Pro repellenda iactantia (Driving Away Vanity)''
+** ''De superbia (On Pride)''
+** ''Exhortatio humilitatis (Exhortation to Humility)''
+
+===Councils and canons===
+* (561) ''[[First Council of Braga]]''
+* (572) ''[[Second Council of Braga]]''
+* (572) ''Canons of St. Martin'': appended to the text of the [[Second Council of Braga|Second Council]]. These a collection of eighty-four canons translated by Martin from the (Greek and Egyptian) [[Biblical canon#Eastern Church|canons]] of the [[Eastern Christianity|Eastern church]].<ref name=farmer>Farmer, D.(2011). ''[http://www.oxfordreference.com/view/10.1093/acref/9780199596607.001.0001/acref-9780199596607-e-1093. Martin of Braga]''. In The Oxford Dictionary of Saints. : Oxford University Press. Retrieved 5 Mar. 2015</ref>
+* (570?) ''De Pascha (On Easter)'': part of the Canons of St. Martin and the [[Second Council of Braga]] ''De Pascha'' is Martin's explanation on how to calculate the date of [[Easter]]. According to Martin, Easter may be observed no earlier than March 22, and no later than April 21, and the date may be announced during [[Advent]] so the people may know when [[Lent]] begins.<ref name=Braga />
+
+===Other works and treatises===
+* '' [[Martin of Braga#De correctione rusticorum|De correctione rusticorum]] (On the Reform of Rustics)''
+* ''De trina mersione (On Triple Immersion)'': addressed to Bishop Boniface, of whom little is known other than that he resided in sixth century [[Visigothic Kingdom|Visigothic Iberia]]. In his letter, Martin denounces the [[Arianism|Arian]] practice of performing [[Immersion baptism|baptism]] in the three names of the [[Trinity]]. Martin insists the correct practice is to perform [[Immersion baptism#Eastern Churches|triple immersion]] in the [[Trinity| Trinity's]] single name.<ref name=Braga />
+* ''Sententiae Patrum Aegyptiorum (Saying of the Egyptian Fathers)'': translated by Martin from an anonymous Greek manuscript he carried with him to Iberia.<ref name=Braga /> Two translations exist: one by the monk [[Paschasius of Dumium|Paschasius]], who was instructed in Greek by Martin, and one by Martin himself. The version by Martin is twenty-two sections shorter than Paschasius's, as most of the anecdotes about the daily life of the Egyptian [[Desert Fathers|ascetic monks]] were removed to focus on their moral instruction.<ref name=Braga /> 
+* ''Poetry'': only three poems by Martin are preserved from history. Two of them are inscriptions for buildings,<ref name=Braga /><ref>Decem Libri Historiarum, V.37; translated by Lewis Thorpe, History of the Franks (Harmondsworth: Penguin, 1974), p. 301</ref> and the third is a six-line epitaph about Martin's own life.<ref name=Braga />
+
+==De correctione rusticorum==
+[[File:São Martinho de Dume - Galeria dos Arcebispos de Braga.png|thumb|Martin, Archbishop of Braga]]
+In 572, the [[Second Council of Braga]] decreed that bishops are to call the people of their church together, so they may be converted to [[Christianity]]. After the council, a bishop named Polemius of Astorga wrote to Martin of Dume asking for advice on the conversion of rural pagans. Polemius was especially concerned about their perceived [[idolatry]] and [[sin]]. Martin's reply was a treatise in the form of a sermon, enclosed in his responding letter to Polemius.
+
+Out of all of Martin's works, ''De correctione rusticorum (On the Reform of Rustics)'' is of particular interest to modern scholars. It contains both a detailed catalogue of sixth-century Iberian pagan practices, and an unusually tolerant approach to them by Martin. Alberto Ferreiro attributes Martin's acceptance to his classical education in the East, as well as the influence of philosophers like [[Seneca the Younger|Seneca]] and [[Plato]].<ref>Ferreiro, A. (1995). [https://www.proquest.com/docview/1308097160 "Braga and tours: Some Observations on Gregory's 'De virtutibus sancti martini'] (1.11). Journal of Early Christian Studies, 3, 195. Retrieved March 5, 2015</ref> Martin himself had avoided religious suppression by traveling to [[Monastery of Dumio|Dumium]], in what is now [[Portugal]].<ref name="farmer"/> He had sailed east around 550, during the period when [[Justinian I]] was attempting to reunite the [[Later Roman Empire]] through consolidation of the empire's faith. In 529, Justinian had placed the [[Neoplatonic Academy]] under state control, effectively signifying the end of pagan philosophical teaching. Later, in 553, [[Origen]] was also anathematized, effectively crushing [[Origenism]].<ref name=follis /> The [[Codex Justinianus]] enforced [[Nicaean Christianity]] over all other rival doctrines.<ref>Corcoran, S.(2009). Anastasius, Justinian, and the Pagans: A Tale of Two Law Codes and a Papyrus. Journal of Late Antiquity 2(2), 183-208. The Johns Hopkins University Press. Retrieved March 6, 2015, from Project MUSE database.</ref> Martin may have chosen to flee east to avoid Rome's anti-intellectual policies, which possible explains his relatively gentle approach to the [[Suevi]] in [[Gallaecia]].<ref name=follis />
+
+Although Martin's training as a monk was based on the ascetic [[Desert Fathers]] of the Egyptian desert, he lessened their severe monastic regulations to aid the Iberians to adapt. When converting the [[Suevi]], he avoided enforcing [[Catholicism]], preferring persuasion over coercion.<ref name=farmer/> He also wrote his sermon in a deliberately rustic style, incorporating ungrammatical Latin constructions and local vulgarisms.<ref name=Braga />{{refn|group=note|From ''De correctione rusticorum'': ''"Sed quia oportet ab initio mundi vel modicam illis rationis notitiam quasi pro gustu porrigere, necesse me fuit ingentem praeteritorum temporum gestorumque silvam breviato tenuis compendii sermone contingere et cibum rusticis rustico sermone condire."''
+
+"Since it is necessary to offer them some small explanation for these idols' existence from the beginning of the world to whet the appetite, as it were, I have had to touch upon a vast forest of past times and events in a treatise of very brief compass and to offer the rustics food seasoned with rustic speech."<ref name="Braga, M. 2010">(Braga, M. & Dumium, P. & Seville, L. & Barlow, C. W.(2010). Iberian Fathers, Volume 1 (The Fathers of the Church, Volume 62). Washington: The Catholic University of America Press. Retrieved March 5, 2015.)</ref>}}
+
+In his instructions, Martin objects to the [[Hellenistic astrology|astrological]] custom of naming the [[Names of the days of the week#Greco-Roman tradition|days of the week]] after gods ([[classical planets|planets]]).<ref>Kimminich, E. (1991). ''[https://www.proquest.com/docview/740655028 "The way of vice and virtue: A medieval psychology."]''Comparative Drama, 25(1), 77-86. Retrieved March 5, 2015.</ref>{{refn|group=note|From ''De correctione rusticorum'': "for the infidels have angered God and do not believe wholeheartedly in the faith of Christ, but are such disbelievers that they place the very names of the demons on each day of the week, and speak of the day of Mars and of Mercury and of Jupiter and of Venus and of Saturn, who never created a day, but were evil and wicked men among the race of the Greeks."<ref name="Braga, M. 2010"/>}} Due to his influence [[Portuguese language|Portuguese]] and [[Galician language|Galician]] (which, at the time, were one single language), alone among the [[Romance language]]s, assumed names for the days from numbers and Catholic liturgy, rather than from pagan deities.<ref name="Fletcher1999">{{cite book|author=Richard A. Fletcher|title=The Barbarian Conversion: From Paganism to Christianity|url=https://books.google.com/books?id=RB5aWgr7l-gC&pg=PA257|year=1999|publisher=University of California Press|isbn=978-0-520-21859-8|page=257}}</ref> Galician has largely returned to the earlier nomenclature.
+
+==Notes==
+{{reflist|group=note}}
+
+==Sources==
+<references/>
+
+== Further reading ==
+* Barlow, Claude W., ''Martini episcopi Bracarensis opera omnia'' (New Haven, CT: Yale University Press, 1950). [Papers and Monographs of the American Academy in Rome, 12].
+* Barlow, Claude W. (trans.), ''Iberian Fathers, 1: Martin of Dume, Paschasius of Dumium, Leander of Seville'' (Washington, DC: Catholic University of America Press, 1969). [Fathers of the Church, 62].
+* Berthet, Jean-François, and Guy Sabbah (eds and trans), ''Martin de Braga, Oeuvres morales et pastorales'' (Paris: Les Éditions du Cerf, 2018). [Sources chrétiennes, 594].
+* Díaz Martínez, Pablo de la Cruz'', El Reino Suevo (411-585)'' (Madrid: Ediciones Akal, 2011).
+* Torre, Chiara (ed., trans., comm.). ''Martini Bracarensis De ira: introduzione, testo, traduzione e commento'' (Roma: Herder, 2008). [Studi e testi tardoantichi, 7].
+
+{{commons category|Martin of Braga}}
+{{catholic saints}}
+{{Catholic saints - missionaries}}
+{{Authority control}}
+
+[[Category:520 births]]
+[[Category:Bishops of Braga]]
+[[Category:580 deaths]]
+[[Category:6th-century bishops in the Visigothic Kingdom]]
+[[Category:6th-century Christian saints]]
+[[Category:6th-century Latin-language writers]]
+[[Category:Converts to Catholicism from Arianism]]
+[[Category:Greek–Latin translators]]
+[[Category:6th-century translators]]
+[[Category:Portuguese saints]]
+[[Category:Portuguese Roman Catholic saints]]
