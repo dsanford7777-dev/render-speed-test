@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "5wZ2V4rU5KM",
+    "action": "thumbnail",
+    "title": "We Deleted the Rankings and 4 AIs Picked the Playoff Again. All 4 Put Utah No. 1. #ai #shorts",
+    "file": "thumbs/covers/NoRank.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "l7CuQ6Nmx_c",
+    "action": "thumbnail",
+    "title": "Grok Picked the College Football Playoff 3 Times and Gave 3 Different Answers #ai #shorts",
+    "file": "thumbs/covers/NrGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "zirc7KO6Kag",
+    "action": "thumbnail",
+    "title": "4 AIs, 12 Tries, No Rankings: Georgia Was No. 1 Zero Times #ai #shorts",
+    "file": "thumbs/covers/NrUtah.jpg"
   }
 ]
