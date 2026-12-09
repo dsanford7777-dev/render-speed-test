@@ -28,7 +28,7 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
   axon: {
     id: "axon",
     name: "Axon Learning Co",
-    say: "This episode is brought to you by Axon Learning Co. Exam prep apps for healthcare and EMS.",
+    say: "This episode is brought to you by Axon Learning Company. Exam prep apps for healthcare and EMS.",
     tagline: "Exam prep apps for healthcare and EMS",
     url: ["axonlearningco.com"],
     qrUrl: "https://axonlearningco.com/" + UTM,
