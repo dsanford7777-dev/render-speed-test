@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "shorts",
+    "videoId": "rKtnRjuUBno",
+    "release": "Sinks-20261208-2230",
+    "asset": "Sinks.mp4",
+    "publishAt": "2026-12-09T16:15:00Z",
+    "title": "This River Vanishes Into a Cave #history #shorts",
+    "caption": "This River Vanishes Into a Cave #history\n\nOutside Lander, Wyoming, the Middle Fork of the Popo Agie River runs down Sinks Canyon, hits a wall of limestone and pours into a cavern called the Sinks. A quarter mile down the canyon, a calm pool full of giant trout wells up out of the ground: the Rise.\n\nMore on YouTube: @ParadoxTownhq",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
