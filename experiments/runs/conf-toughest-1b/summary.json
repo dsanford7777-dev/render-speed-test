@@ -1,0 +1,287 @@
+{
+ "experiment": "toughest-conference",
+ "format": "conference",
+ "max_tokens": 8000,
+ "season": "conf-2026",
+ "prompt_sha256": "16941329b80577e31ba6d555095a2dff1b428bf29cd2415f0f0859a398c2d59c",
+ "prompt_characters": 110249,
+ "tries_per_model": 3,
+ "dry_run": false,
+ "kie_wait_minutes": 20.0,
+ "conferences": [
+  "ACC",
+  "American",
+  "Big 12",
+  "Big Ten",
+  "Conference USA",
+  "MAC",
+  "Mountain West",
+  "Pac-12",
+  "SEC",
+  "Sun Belt"
+ ],
+ "usd_total": 0.2604,
+ "tries": [
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0169,
+   "seconds": 110.8,
+   "input_tokens": 47431,
+   "output_tokens": 1790,
+   "ranking": [
+    "SEC",
+    "Big 12",
+    "Big Ten",
+    "ACC",
+    "Pac-12",
+    "Mountain West",
+    "Sun Belt",
+    "American",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "Big 12",
+    "deepest": "Big Ten",
+    "hardest_schedule": "Texas"
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0163,
+   "seconds": 73.9,
+   "input_tokens": 47427,
+   "output_tokens": 1390,
+   "ranking": [
+    "SEC",
+    "Big Ten",
+    "Big 12",
+    "ACC",
+    "Pac-12",
+    "American",
+    "Sun Belt",
+    "Mountain West",
+    "MAC",
+    "Conference USA"
+   ],
+   "picks": {
+    "best_at_the_top": "SEC",
+    "deepest": "Big Ten",
+    "hardest_schedule": "Georgia"
+   }
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0161,
+   "seconds": 58.6,
+   "input_tokens": 47427,
+   "output_tokens": 1247,
+   "ranking": [
+    "SEC",
+    "Big 12",
+    "Big Ten",
+    "ACC",
+    "Pac-12",
+    "American",
+    "Sun Belt",
+    "Mountain West",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "SEC",
+    "deepest": "Big Ten",
+    "hardest_schedule": "Miami"
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0434,
+   "seconds": 35.8,
+   "input_tokens": 48882,
+   "output_tokens": 2086,
+   "ranking": [
+    "SEC",
+    "Big 12",
+    "Big Ten",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Pac-12",
+    "Sun Belt",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "SEC",
+    "deepest": "SEC",
+    "hardest_schedule": "Texas"
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0146,
+   "seconds": 29.1,
+   "input_tokens": 48882,
+   "output_tokens": 1980,
+   "ranking": [
+    "SEC",
+    "Big 12",
+    "Big Ten",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Sun Belt",
+    "Pac-12",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "SEC",
+    "deepest": "Big 12",
+    "hardest_schedule": "Texas"
+   }
+  },
+  {
+   "model": "grok-4-7",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.0195,
+   "seconds": 53.0,
+   "input_tokens": 48882,
+   "output_tokens": 4024,
+   "ranking": [
+    "SEC",
+    "Big Ten",
+    "Big 12",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Pac-12",
+    "Sun Belt",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "SEC",
+    "deepest": "SEC",
+    "hardest_schedule": "Texas"
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 1,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.04545,
+   "seconds": 23.4,
+   "input_tokens": 55177,
+   "output_tokens": 4121,
+   "ranking": [
+    "SEC",
+    "Big 12",
+    "Big Ten",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Pac-12",
+    "Sun Belt",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "Big 12",
+    "deepest": "SEC",
+    "hardest_schedule": "Purdue"
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 2,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.04465,
+   "seconds": 174.0,
+   "input_tokens": 55177,
+   "output_tokens": 3850,
+   "ranking": [
+    "SEC",
+    "Big Ten",
+    "Big 12",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Pac-12",
+    "Sun Belt",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "Big 12",
+    "deepest": "Big Ten",
+    "hardest_schedule": "Purdue"
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "provider": "kie",
+   "try": 3,
+   "answered": true,
+   "valid": true,
+   "problems": [],
+   "usd": 0.04345,
+   "seconds": 26.8,
+   "input_tokens": 55177,
+   "output_tokens": 3446,
+   "ranking": [
+    "SEC",
+    "Big Ten",
+    "Big 12",
+    "ACC",
+    "Mountain West",
+    "American",
+    "Pac-12",
+    "Sun Belt",
+    "Conference USA",
+    "MAC"
+   ],
+   "picks": {
+    "best_at_the_top": "Big 12",
+    "deepest": "Big Ten",
+    "hardest_schedule": "Purdue"
+   }
+  }
+ ]
+}
