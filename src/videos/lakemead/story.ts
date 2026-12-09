@@ -216,7 +216,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, 0.6 - 1.6 * u, 0.12 + 0.06 * u, 0.04, { engines: TORN, prop: 0 }), m = L3(RAFT1, RAFT2, 0.5);
     return { light: "lake", dof: 0, focus: add(m, 0, 0.8, 0), plane: q, rafts: raftsAt(f), people: crew(f, "nervous", -1),
       hull: { a: [PX, STOP_Z - 13], b: [PX, STOP_Z + 14], r: 1.7, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 12], w: 12, s: 0.45, fresh: 0 },
-      cam: mv(s, f, { pos: add(m, -11.1, 2.6, -5.4), look: add(L3(m, SINK, 0.3), -0.6, 3.6, 1.03), fov: 52, roll: 0.03 }, { pos: add(m, -10.4, 2.5, -5.0), look: add(L3(m, SINK, 0.3), -0.6, 3.6, 1.03), fov: 52, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(m, -11.1, 2.6, -5.4), look: add(L3(m, SINK, 0.3), -0.3, 3.6, 0.5), fov: 56, roll: 0.03 }, { pos: add(m, -10.4, 2.5, -5.0), look: add(L3(m, SINK, 0.3), -0.3, 3.6, 0.5), fov: 56, roll: -0.02 }),
       subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the bomber", add(SINK, 0, 2.2, 0), 5]] }; },
   // They were rescued hours later.: late light, the Park Service launch coming alongside the rafts
   rescue: (s, f) => { const lp = LAUNCH_AT(f, s), m = L3(RAFT1, RAFT2, 0.5);
@@ -257,7 +257,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the ring", gL(240, 40), 6]] }),
   // ...that the bomber sits only about 100 feet down...: today, the wreck with the surface bright and near overhead
   shallow: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-    cam: mv(s, f, { pos: Dp(-13, 6.5, -12), look: Dp(-1, 1.2, 2), fov: 58, roll: -0.03 }, { pos: Dp(-11.8, 6.0, -10.8), look: Dp(-1, 1.2, 2), fov: 58, roll: 0.02 }),
+    cam: mv(s, f, { pos: Dp(-12, 9, 14), look: Dp(-1, 0.6, 3), fov: 56, roll: -0.03 }, { pos: Dp(-11, 8.4, 13), look: Dp(-1, 0.6, 3), fov: 56, roll: 0.02 }),
     subjects: [["the bomber", WR_MID, 4]] }),
   // Tons of invasive mussels cover it...: close on the engine still on its wing, crusted all over
   mussels: (s, f) => ({ light: "shallow", dof: 0.3, focus: WR_ENG, wreck: MUSSEL,
@@ -265,8 +265,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the engine", add(WR_ENG, 0, 0.2, 1.2), 0.8]] }),
   // ...and its tail fin has already broken off.: the tall fin lying flat on the silt beside the broken tail
   fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL,
-    cam: mv(s, f, { pos: Dp(10, 9.5, -23), look: add(WR_FIN, -2, -0.8, 1), fov: 50, roll: 0.03 }, { pos: Dp(9.2, 8.8, -21.5), look: add(WR_FIN, -2, -0.8, 1), fov: 50, roll: -0.02 }),
-    subjects: [["the fin", WR_FIN, 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 0.5, -12.5), 1]] }),
+    cam: mv(s, f, { pos: Dp(9.5, 13, -21), look: add(WR_FIN, -1.2, -0.6, 1.5), fov: 50, roll: 0.03 }, { pos: Dp(8.8, 12, -20), look: add(WR_FIN, -1.2, -0.6, 1.5), fov: 50, roll: -0.02 }),
+    subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 0.5, -12.5), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: over today's water, the old town's ruins on the flat
   town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160,
     cam: mv(s, f, { pos: Lk(ST.x - 52, ST.y + 11, ST.z - 34), look: Lk(ST.x - 4, ST.y - 1.5, ST.z + 2), fov: 46, roll: 0.03 }, { pos: Lk(ST.x - 47, ST.y + 10, ST.z - 30), look: Lk(ST.x - 4, ST.y - 1.5, ST.z + 2), fov: 46, roll: -0.02 }),
