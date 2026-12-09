@@ -1,0 +1,86 @@
+// Painted textures for the Lake Mead Short: the desert sky with soft far ranges (no snow), ground grit, the cracked mud of
+// the drowned town, the sonar screen, the altimeter, the sign.
+import * as THREE from "three";
+import { ctex } from "../bridge/paint";
+
+export const rep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
+
+/** a Nevada summer sky: deep blue overhead to a pale hazy horizon, a few soft clouds, far desert ranges in hazy violet-brown
+ *  with no snow and no gully lines; it wraps without a seam (the canvas is mirrored when repeated) */
+export const desertSkyTex = (kind: "day" | "late") => ctex("lmSky_" + kind, 2048, 1024, (g, r) => {
+  const W = 2048, H = 1024, HZ = 900;
+  const [a, b, c] = kind === "late" ? ["#4e6a9a", "#c8a07e", "#f0c894"] : ["#3f78c0", "#8fbce2", "#e8ecea"];
+  const gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, a); gr.addColorStop(0.6, b); gr.addColorStop(1, c); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) { const x = 100 + r() * (W - 200), y = 160 + r() * 380, w = 140 + r() * 260; for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? "rgba(255,255,255,0.42)" : "rgba(236,240,246,0.32)"; g.beginPath(); g.ellipse(x + (r() - 0.5) * w * 0.6, y + (r() - 0.5) * 24, w * (0.3 + 0.3 * r()), 14 + r() * 16, 0, 0, 6.3); g.fill(); } }
+  // far ranges: two soft layers, rounded crests (no spikes), fading into the haze
+  const range = (y0: number, amp: number, col: string, seed: number) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) { const u = x / W * Math.PI * 2, y = y0 - amp * (0.55 + 0.25 * Math.sin(u * 3 + seed) + 0.15 * Math.sin(u * 7 + seed * 2) + 0.05 * Math.sin(u * 17 + seed)); g.lineTo(x, y); }
+    g.lineTo(W, H); g.closePath(); g.fill(); };
+  range(HZ - 10, 110, kind === "late" ? "#a08a8a" : "#a9a3b2", 1.3);
+  range(HZ + 10, 70, kind === "late" ? "#9a7a68" : "#9e8c86", 4.1);
+  const gg = g.createLinearGradient(0, HZ - 60, 0, HZ + 40); gg.addColorStop(0, "rgba(232,228,220,0)"); gg.addColorStop(1, "rgba(232,228,220,0.55)"); g.fillStyle = gg; g.fillRect(0, HZ - 60, W, 100);
+  g.fillStyle = kind === "late" ? "#8a6a58" : "#9c8670"; g.fillRect(0, HZ + 40, W, H - HZ - 40);
+});
+
+/** fine grit and pebbles only (no strokes: dark lines on ground read as cracks or graffiti) */
+export const gritTex = () => ctex("lmGrit", 1024, 1024, (g, r) => {
+  g.fillStyle = "#d8d2c8"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 5200; i++) { const v = 150 + r() * 105 | 0; g.fillStyle = `rgba(${v},${v - 8},${v - 18},${(0.25 + 0.5 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 7, 2 + r() * 5); }
+});
+/** silt on the lake bed: soft, fine, with a few small shells */
+export const siltTex = () => ctex("lmSilt", 1024, 1024, (g, r) => {
+  g.fillStyle = "#b8b0a0"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 260; i++) { const x = r() * 1024, y = r() * 1024, rr = 40 + r() * 120; const gr = g.createRadialGradient(x, y, 0, x, y, rr); const v = 150 + r() * 70 | 0; gr.addColorStop(0, `rgba(${v},${v - 6},${v - 16},0.35)`); gr.addColorStop(1, `rgba(${v},${v - 6},${v - 16},0)`); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+  for (let i = 0; i < 900; i++) { const v = 90 + r() * 60 | 0; g.fillStyle = `rgba(${v},${v - 8},${v - 14},0.5)`; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 3 + r() * 4, 2 + r() * 2, r() * 3, 0, 6.3); g.fill(); }
+});
+/** the side-scan sonar's picture: the plane's shape bright on a dark amber field, its shadow behind it, the scan lines */
+export const sonarTex = () => ctex("lmSonar", 1024, 640, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 1024, 0); gr.addColorStop(0, "#2a1606"); gr.addColorStop(0.5, "#6a3a10"); gr.addColorStop(1, "#2a1606"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 640);
+  for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = `rgba(${200 + v * 55 | 0},${130 + v * 70 | 0},${40 + v * 30 | 0},${(0.08 + 0.18 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 640, 3, 2); }
+  g.fillStyle = "#120802"; g.fillRect(500, 0, 24, 640);
+  // the plane seen from above: fuselage, long wings, the tail; bright, with a dark acoustic shadow cast to the right
+  const plane = (ox: number, oy: number, col: string) => { g.fillStyle = col; g.beginPath(); g.ellipse(ox, oy, 26, 230, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.moveTo(ox - 330, oy - 10); g.lineTo(ox + 330, oy - 10); g.lineTo(ox + 300, oy + 30); g.lineTo(ox - 300, oy + 30); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(ox - 95, oy + 190); g.lineTo(ox + 95, oy + 190); g.lineTo(ox + 85, oy + 215); g.lineTo(ox - 85, oy + 215); g.closePath(); g.fill();
+    for (const ex of [-190, -100, 100, 190]) { g.beginPath(); g.ellipse(ox + ex, oy - 30, 14, 40, 0, 0, 6.3); g.fill(); } };
+  plane(270 + 40, 330, "rgba(10,4,0,0.85)");
+  plane(270, 320, "#ffd890");
+  g.strokeStyle = "rgba(255,220,150,0.25)"; g.lineWidth = 2; for (let y = 0; y < 640; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
+  g.fillStyle = "#ffe0a0"; g.font = "700 40px Montserrat, sans-serif"; g.fillText("DEPTH 280 FT", 600, 70);
+});
+/** the altimeter's face: black dial, white numbers 0-9 round it, a long and a short hand (set by rotating the hand meshes) */
+export const altTex = () => ctex("lmAlt", 512, 512, (g) => {
+  g.fillStyle = "#1a1a1c"; g.beginPath(); g.arc(256, 256, 250, 0, 6.3); g.fill();
+  g.strokeStyle = "#c8c8c0"; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 240, 0, 6.3); g.stroke();
+  g.fillStyle = "#f2f2ea"; g.font = "900 64px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI * 2) / 10; g.fillText(String(k), 256 + Math.cos(a) * 180, 256 + Math.sin(a) * 180);
+    for (let m = 0; m < 5; m++) { const b = a + (m * Math.PI * 2) / 50; g.lineWidth = m ? 4 : 9; g.strokeStyle = "#e8e8e0"; g.beginPath(); g.moveTo(256 + Math.cos(b) * 236, 256 + Math.sin(b) * 236); g.lineTo(256 + Math.cos(b) * (m ? 218 : 206), 256 + Math.sin(b) * (m ? 218 : 206)); g.stroke(); } }
+  g.font = "800 34px Montserrat, sans-serif"; g.fillStyle = "#e8e8e0"; g.fillText("ALT", 256, 330); g.font = "700 24px Montserrat, sans-serif"; g.fillText("FEET", 256, 362);
+});
+/** the instrument panel's face: dark grey with a few round gauges (the altimeter is its own disc) */
+export const panelTex = () => ctex("lmPanel", 1024, 384, (g, r) => {
+  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 384);
+  for (const [x, y, s] of [[120, 120, 70], [300, 120, 70], [720, 120, 70], [900, 120, 70], [210, 280, 60], [810, 280, 60], [420, 290, 50], [600, 290, 50]] as [number, number, number][]) {
+    g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 6; g.stroke();
+    g.strokeStyle = "#e8e8e0"; g.lineWidth = 3; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.8, y + Math.sin(a) * s * 0.8); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
+    g.lineWidth = 5; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); }
+});
+/** the secret instrument's plate */
+export const secretTex = () => ctex("lmSecret", 512, 256, (g) => {
+  g.fillStyle = "#4a5a48"; g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = "#c22a2a"; g.lineWidth = 12; g.strokeRect(40, 54, 432, 148);
+  g.fillStyle = "#d8302a"; g.font = "900 104px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SECRET", 256, 132);
+});
+/** the Park Service sign at St. Thomas: cream letters routed into brown wood */
+export const signTex = () => ctex("lmSign", 1024, 384, (g, r) => {
+  g.fillStyle = "#5a3a22"; g.fillRect(0, 0, 1024, 384);
+  for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(30,18,10,${(0.1 + 0.15 * r()).toFixed(2)})`; g.lineWidth = 2 + r() * 3; const y = r() * 384; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(300, y + (r() - 0.5) * 20, 700, y + (r() - 0.5) * 20, 1024, y + (r() - 0.5) * 10); g.stroke(); }
+  g.strokeStyle = "#e8dcc0"; g.lineWidth = 10; g.strokeRect(24, 24, 976, 336);
+  g.fillStyle = "#efe4c8"; g.font = "900 150px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ST. THOMAS", 512, 170, 860);
+  g.font = "800 52px Montserrat, sans-serif"; g.fillText("TOWNSITE", 512, 290, 600);
+});
+/** the bathtub ring's chalky crust: pale mineral with fine darker speckle and soft horizontal tide bands of varied width */
+export const crustTex = () => ctex("lmCrust", 1024, 1024, (g, r) => {
+  g.fillStyle = "#e2ddd2"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 4000; i++) { const v = 170 + r() * 70 | 0; g.fillStyle = `rgba(${v},${v - 4},${v - 12},${(0.2 + 0.4 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 6, 2 + r() * 4); }
+});

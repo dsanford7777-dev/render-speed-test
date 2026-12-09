@@ -1,20 +1,19 @@
-// The Sinks Canyon world: two sets (ssets.ts), only the one in shot is switched on.
+// The Lake Mead world: two sets (lsets.ts), only the one in shot is switched on.
 // Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source,
-// characters cast real shadows (a shadow twin turned to the light), grass near the camera on the canyon floor.
-// Posed per frame: the people, the river (its flow, the red dye, a spring flood), the Rise (its dye bloom, the trout),
-// the dye jug and its stream, the overflow channel, the map board's page, puffs of spray.
+// characters cast real shadows (a shadow twin turned to the light).
+// Posed per frame: the people, the B-29 (flying, hitting the water, floating, sinking), the engines torn off, the spray, the
+// water (its level, the wake, the foam round the hull, the rings), the rafts and the boats, the altimeter, the wreck on the bed.
 import * as THREE from "three";
 import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
-import { NOINK, AFTERINK } from "../bridge/ink";
+import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
-import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { puffTex } from "../frozen/paint";
-import { V3, FPS, SET, CANYON_SUN, canyonY, riverX, RIVER_HW, RIB, CAVE, RISE, RISE_R, RISE_Y, DECK, WATER_Y, FLOOD_Y } from "./place";
-import { buildCanyon, buildRoom, CanyonSet, RoomSet } from "./ssets";
+import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS } from "./place";
+import { buildLake, buildDeep, LakeSet, DeepSet } from "./lsets";
+import { B29, LooseEngine } from "./b29";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -25,45 +24,46 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
-  // the canyon on a clear summer day: the sun high over the south wall (the shade kept near neutral, never blue)
-  canyon: { ...D, fogNear: 160, fogFar: 1500, lit: [1.38, 1.3, 1.12], shade: [0.46, 0.45, 0.49], lift: [0.06, 0.06, 0.072], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.68, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#8a8a5c", fog: "#d4d8cc" },
-  // the same day hours later: the light low and gold, the wall's shadow across the floor
-  canyonlate: { ...D, fogNear: 150, fogFar: 1400, lit: [1.28, 1.02, 0.8], shade: [0.44, 0.38, 0.4], lift: [0.065, 0.052, 0.058], charTint: [1.06, 0.94, 0.86], sideTint: [0.9, 0.86, 0.9], hemiI: 0.6, sunI: 1.9, sunCol: "#ffbe80", sky: "#8a86a8", ground: "#6a5a44", fog: "#d8b494" },
-  // a spring flood: fresher light, a softer sun
-  flood: { ...D, fogNear: 140, fogFar: 1300, lit: [1.32, 1.3, 1.2], shade: [0.48, 0.48, 0.52], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.91, 0.95], hemiI: 0.75, sunI: 2.0, sunCol: "#fff6e6", sky: "#a8c4dc", ground: "#7a8a58", fog: "#d8dee0" },
-  // the map board
-  board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
+  // July 1948, about noon: hard desert sun, a pale hazy horizon (the shade kept warm and near neutral, never blue)
+  lake: { ...D, fogNear: 300, fogFar: 3600, lit: [1.4, 1.32, 1.14], shade: [0.47, 0.45, 0.47], lift: [0.06, 0.06, 0.07], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.3, sunCol: "#fff0d4", sky: "#a6c8e4", ground: "#9a8462", fog: "#dfe0da" },
+  // the same day, hours later: low gold light
+  late: { ...D, fogNear: 280, fogFar: 3400, lit: [1.3, 1.04, 0.82], shade: [0.45, 0.39, 0.41], lift: [0.065, 0.052, 0.058], charTint: [1.06, 0.94, 0.86], sideTint: [0.9, 0.86, 0.9], hemiI: 0.62, sunI: 1.9, sunCol: "#ffc488", sky: "#8a86a8", ground: "#7a6048", fog: "#e0bc98" },
+  // today: the lake far lower, the same hard sun
+  today: { ...D, fogNear: 300, fogFar: 3600, lit: [1.4, 1.32, 1.16], shade: [0.47, 0.45, 0.48], lift: [0.06, 0.06, 0.07], charTint: [1.03, 0.98, 0.93], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.3, sunCol: "#fff2da", sky: "#a8cae6", ground: "#9a8462", fog: "#e2e2dc" },
+  // inside the nose: the same day light through the glazing
+  cabin: { ...D, fogNear: 300, fogFar: 3600, lit: [1.32, 1.26, 1.12], shade: [0.5, 0.48, 0.5], lift: [0.07, 0.07, 0.075], charTint: [1.02, 0.98, 0.93], sideTint: [0.92, 0.92, 0.95], hemiI: 0.8, sunI: 1.9, sunCol: "#fff0d4", sky: "#b0cce4", ground: "#8a7a62", fog: "#dfe0da" },
+  // 280 feet down: dim green-blue, the light from straight above, the murk close
+  deep: { ...D, fogNear: 8, fogFar: 85, lit: [0.95, 1.08, 1.05], shade: [0.42, 0.5, 0.5], lift: [0.05, 0.07, 0.07], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.75, sunI: 1.0, sunCol: "#cfeee4", sky: "#5a9a96", ground: "#3a4a42", fog: "#123c40" },
+  // about 100 feet down today: brighter, the surface shimmering overhead
+  shallow: { ...D, fogNear: 10, fogFar: 110, lit: [1.1, 1.2, 1.12], shade: [0.46, 0.53, 0.52], lift: [0.06, 0.08, 0.08], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.85, sunI: 1.4, sunCol: "#dff6ea", sky: "#7ab8b0", ground: "#4a5a50", fog: "#24605e" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { canyon: "#d4d8cc", canyonlate: "#d8b494", flood: "#d8dee0", board: "#2a2420" };
-const SUN: Record<Light, V3> = { canyon: CANYON_SUN, canyonlate: [-0.7, 0.32, -0.62], flood: [0.4, 0.7, -0.6], board: [0, 1, 0] };
-type SetKey = "canyon" | "room";
-const SETOF: Record<Light, SetKey> = { canyon: "canyon", canyonlate: "canyon", flood: "canyon", board: "room" };
-/** lamp-lit sets: characters take light from the point lights, their shadows fall from the key lamp */
-const LAMPLIT = new Set<Light>(["board"]);
+const BG: Record<Light, string> = { lake: "#dfe0da", late: "#e0bc98", today: "#e2e2dc", cabin: "#dfe0da", deep: "#123c40", shallow: "#24605e" };
+const SUN: Record<Light, V3> = { lake: SUN_DAY, late: [-0.55, 0.3, 0.78], today: SUN_DAY, cabin: SUN_DAY, deep: [0.1, 1, 0.15], shallow: [0.15, 1, 0.2] };
+type SetKey = "lake" | "deep";
+const SETOF: Record<Light, SetKey> = { lake: "lake", late: "lake", today: "lake", cabin: "lake", deep: "deep", shallow: "deep" };
+const LAMPLIT = new Set<Light>([]);
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
-  // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
-  // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
-  // (both with a high hairline and the brows a little nearer the eyes: with the default the brows sat up on the hair and the
-  // fringe cut the tops of the eyes, the hair a cap with brows painted on it, Sinks review 6)
-  // (Sinks review 7: on his blond hair the default brows were near-black ink wedges slanting down to his nose over a grin, a
-  // smug or cross look: brows in his moustache's sandy brown, level, never a V)
-  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a", browCol: "#a87a44", browLevel: true }, 901, "sci1"),
-  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
-  // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
-  // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
-  // (brows kept under the straw brim: his grin raised them onto it, where they read as black bars on the hat)
-  tourist: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true }, 903, "tourist"),
-  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true, browUnderBrim: true }, 904, "local"),
-  // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a purple jacket over grey trousers (a long purple
-  // dress read as a robe), dark hair; drawn in profile, turned to the fish and pointing down at them
-  // (Sinks review 6: in profile his one eye sat on the fringe's edge and the ">" nose in front of it read as a second,
-  // squinting eye, a wink; now a high hairline, the brow on his forehead and the nose a bump past his outline)
-  visitor: who({ jacket: "#7a4aa0", pants: "#5a5a66", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#d8c8e8", skin: "#f2d0ae", noParting: true, hairTop: 0.15, browY: 15, noseOut: true }, 905, "visitor"),
+  // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each
+  // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
+  // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
+  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
+  // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
+  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
+  // SSgt. David Burns: auburn hair, a sand-khaki suit
+  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
+  // John Simeroth, the scientist: a civilian in shirt sleeves and a tie, glasses
+  simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
+  // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
+  sonar1: who({ jacket: "#2a7a7a", pants: "#4a4a50", boots: "#2a2a2a", hat: "hair", hair: "#5a4030", noParting: true, hairTop: 0.15, browY: 15, buttons: "#2a7a7a", skin: "#f0d2b0", noseOut: true }, 806, "sonar1"),
+  sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "cap", cap: "#f2f2ea", buttons: "#e8c030", skin: "#e8c09c", hair: "#2a1e16" }, 807, "sonar2"),
+  // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
+  ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -74,17 +74,14 @@ export const KNEEL_DROP = 0.4;
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-export class SkWorld {
+export class LmWorld {
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private canyon: CanyonSet; private room: RoomSet;
-  private grass: Grass;
-  private puffs: THREE.Sprite[] = [];
-  /** where the shot's people stand (the grass is cut low round their feet) */
-  private feet: V3[] = [];
+  private lake: LakeSet; private deep: DeepSet;
+  private plane = new B29(); private wreck = new B29(); private loose: LooseEngine[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -96,16 +93,12 @@ export class SkWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.canyon = buildCanyon(); this.room = buildRoom();
-    R.add(this.canyon.group, this.room.group);
-    // the grass is sunk into the ground round everyone's feet (the shot's people), shortest under their soles and back to
-    // full height a metre out: tall blades in front of a figure cut his legs off above the feet (Sinks review 6)
-    const turf = this.canyon.turf;
-    this.grass = new Grass(this.canyon.group, (x, z) => { const y = turf(x, z); if (y === null) return null; let sink = 0;
-      for (const p of this.feet) { const d = Math.hypot(x - p[0], z - p[2]); if (d < 1.4) sink = Math.max(sink, 0.6 * (1 - Math.min(1, Math.max(0, (d - 0.55) / 0.85))) ** 2); }
-      return y - sink; }, 0.8);
-    const puffT = puffTex();
-    for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
+    this.lake = buildLake(); this.deep = buildDeep();
+    R.add(this.lake.group, this.deep.group);
+    this.plane.g.visible = false; this.lake.group.add(this.plane.g);
+    for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
+    // the wreck on the bed: its belly on the silt, nose toward +z
+    this.wreck.g.traverse((o) => o.layers.set(NOINK)); this.deep.group.add(this.wreck.g);
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -116,13 +109,13 @@ export class SkWorld {
     const t = f / FPS, light: Light = st.light, L = LP[light], set = SETOF[light];
     const c = st.cam;
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = set === "room" ? 0.04 : 0.1; cam.far = 3600; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = light === "cabin" ? 0.04 : 0.1; cam.far = 6500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...(st.focus ?? c.look)), dist = cam.position.distanceTo(focus);
     cam.layers.enable(NOINK);
     // ---- lights ----
     const sunDir = this.v.set(...SUN[light]).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
-    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = L.sunI > 0;
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = L.sunI > 0 && SETOF[light] === "lake"; // no hard shadows on the lake bed
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
     this.sun.position.copy(focus).addScaledVector(sunDir, 200); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
@@ -135,50 +128,33 @@ export class SkWorld {
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
 
     // ---------------- the sets ----------------
-    const C = this.canyon;
-    C.group.visible = set === "canyon"; this.room.group.visible = set === "room";
-    if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.feet = (st.people ?? []).map((q) => q.p); this.grass.update(cam);
-      const flood = !!st.flood, ox = SET.canyon[0];
-      // the river: its flow, its level, the dye in it; the Rise: its dye bloom
-      C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.0 : 1; // (Sinks review 7: at 1.8 the flood's crests stood up as stacked steps)
-      C.river.position.y = WATER_Y; C.river.visible = !flood; void FLOOD_Y;
-      const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0); C.water.U.uDyeP.value.set(dy?.from ? ox + dy.from[0] : 0, dy?.from ? dy.from[1] : 0, dy?.from ? 1 : 0, 0);
-      C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
-      C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
-      // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
-      { const dIn = dy && dy.a > 0 ? dy.a * Math.max(0, Math.min(1, (dy.front - (CAVE.z - 6)) / 4)) : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
-      (C.outlet.material as THREE.MeshBasicMaterial).color.setRGB(...((dr && dr.a > 0.2 ? [1, 0.55 + 0.45 * (1 - dr.a), 0.6 + 0.4 * (1 - dr.a)] : [1, 1, 1]) as [number, number, number]));
-      // the trout: slow circles in the Rise, nose first. Nothing swims through anything (Sinks review 5, shot 15): the fish
-      // keep to five rings 1.8 m apart (wider than a fish plus the sag of its length across the ring), the fish on one ring
-      // all turn together at the same pace, evenly spaced round it, and all of them swim at one depth (a deeper fish seen
-      // from a low camera slid across the others' rings on screen)
-      C.trout.forEach((m, i) => { const k = i % 5, slot = Math.floor(i / 5), nk = k === 0 ? 3 : 2, dir = k % 2 ? 1 : -1;
-        const a = dir * t * (0.1 + 0.025 * k) + (slot * 2 * Math.PI) / nk + k * 1.3, r = 3.2 + 1.8 * k, x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
-        // the texture's head is at its -x end: the fish's -x axis points along its way round
-        m.position.set(x, RISE_Y - 0.35, z); m.rotation.set(-Math.PI / 2, 0, -(a + dir * Math.PI / 2) + Math.PI + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
-      // a close look at the trout: three side by side under the deck's rail, all nosing the same way, each a clear fish-width
-      // from the next (laid out across their heading, so their slow drift, all in step, never lays one over another: Sinks
-      // review 5)
-      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 3) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, th = 0.25, hx = Math.cos(th), hz = Math.sin(th), nx = -hz, nz = hx;
-        const along = [-0.12, 0.2, -0.05][i] + 0.1 * Math.sin(t * 0.35), across = (i - 1) * 0.62, x = tx + hx * along + nx * across, z = tz + hz * along + nz * across;
-        m.position.set(x, ty - 0.06, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - th + 0.04 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.1 * (i % 2)); });
-      else C.trout.forEach((m) => (m.visible = true));
-      // (seen through the dye, the trout take its red: Sinks review 8, fish inside the bloom, not lying on top of it)
-      { const k = dr && dr.a > 0 ? Math.min(1, dr.r / 10) * dr.a : 0; (C.trout[0].material as THREE.MeshBasicMaterial).color.setRGB(0.95 - 0.1 * k, 0.97 - 0.55 * k, 0.9 - 0.5 * k); }
-      C.outlet.visible = !st.noOutlet;
-      // the dye jug: held tipped over the water, a red stream from its mouth to the surface
-      const jg = st.jug; C.jug.visible = !!jg; C.pour.visible = !!jg?.pour;
-      if (jg) { C.jug.position.set(...jg.p); C.jug.rotation.set(0, jg.yaw, jg.tilt, "YXZ"); C.jug.updateMatrixWorld();
-        // poured liquid leaves the spout moving a little sideways and falls, bending down to the water (never a stiff rod)
-        if (jg.pour) { const mouth = C.jug.localToWorld(V(0, 0.26, 0)), to0 = V(...jg.to!), hz = V(to0.x - mouth.x, 0, to0.z - mouth.z); const hl = Math.min(0.32, hz.length()); hz.normalize().multiplyScalar(hl);
-          const end = V(mouth.x + hz.x, to0.y, mouth.z + hz.z), ctl = V(mouth.x + hz.x * 0.85, mouth.y - 0.04, mouth.z + hz.z * 0.85), wob = 0.012 * Math.sin(t * 9);
-          const curve = new THREE.QuadraticBezierCurve3(mouth, ctl.add(V(wob, 0, -wob)), end); C.pour.geometry.dispose(); C.pour.geometry = new THREE.TubeGeometry(curve, 24, 0.032, 8, false);
-          C.pour.position.set(0, 0, 0); C.pour.scale.set(1, 1, 1); C.pour.quaternion.identity(); } } }
-    if (set === "room") { const Rm = this.room;
-      const pg = Rm.pages[st.page ?? "map"]; if (Rm.map.map !== pg) { Rm.map.map = pg; Rm.map.needsUpdate = true; } }
-    // ---------------- props ----------------
-    this.puffs.forEach((s, i) => { const pf = st.puffs?.[i]; s.visible = !!pf; if (pf) { s.position.set(...pf.p); s.scale.setScalar(pf.s); const m2 = s.material as THREE.SpriteMaterial; m2.color.setRGB(...pf.c); m2.opacity = pf.a; m2.rotation = i * 1.7; m2.blending = pf.add ? THREE.AdditiveBlending : THREE.NormalBlending; } });
-
+    const K = this.lake, Dd = this.deep;
+    K.group.visible = set === "lake"; Dd.group.visible = set === "deep";
+    if (set === "lake") {
+      K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
+      const lvl = st.level ?? (light === "today" ? WATER_NOW : WATER_1948), U = K.water.U;
+      K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
+      const wk = st.wake; U.uWakeP.value.set(wk ? wk.w : 4, wk ? wk.s : 0, wk?.fresh ?? 0, 0); if (wk) U.uWake.value.set(wk.a[0], wk.a[1], wk.b[0], wk.b[1]);
+      const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
+      const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
+      // the plane, the engines torn off, the spray
+      this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
+      this.loose.forEach((e, i) => { const q = st.loose?.[i]; e.g.visible = !!q; if (q) { e.g.position.set(...q.p); e.g.rotation.set(q.r[0], q.r[1], q.r[2]); } });
+      K.spray.forEach((m, i) => { const sp = st.spray?.[i]; m.visible = !!sp && sp.k > 0 && sp.k < 1; if (sp && m.visible) { const k = sp.k, rise = Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5), fall = 1 - Math.max(0, (k - 0.55) / 0.45);
+          m.position.set(sp.p[0], lvl - 0.2, sp.p[2]); m.rotation.set(0, sp.yaw, 0); m.scale.set(sp.r * (0.4 + 0.8 * k), sp.h * rise * (0.4 + 0.6 * fall), sp.r * (0.4 + 0.8 * k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fall; } });
+      // the rafts and the boats
+      K.rafts.forEach((r, i) => { const q = st.rafts?.[i]; r.visible = !!q; if (q) { r.position.set(...q.p); r.rotation.set(0, q.yaw, 0); } });
+      K.launch.visible = !!st.launch; if (st.launch) { K.launch.position.set(...st.launch.p); K.launch.rotation.set(0, st.launch.yaw, 0); }
+      K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
+      // the altimeter: hundreds on the long hand, thousands on the short
+      const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
+      K.cabin.visible = !!st.cabin;
+    }
+    if (set === "deep") {
+      Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);
+      const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
+      this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown }, t);
+    }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -227,7 +203,7 @@ export class SkWorld {
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
     // ---- contact shadows ----
-    const cc = set === "room" ? "#2a2420" : "#4a4436";
+    const cc = "#4a4436";
     let fi = 0;
     for (const { q } of people) {
       if (q.low || q.air || q.ride) continue;
@@ -272,13 +248,15 @@ export class SkWorld {
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true })); }
-    const set = SETOF[st.light], ground = (x: number, z: number) => set === "canyon" ? canyonY(x - SET.canyon[0], z) : -1e9;
-    // nobody stands in the river or the Rise
-    if (set === "canyon") for (const q of this.lastPeople) { const x = q.p[0] - SET.canyon[0], z = q.p[2]; if ((z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW - 0.3) || Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R - 0.5) out.push(`${q.name}: standing in the water`); }
-    // everyone stands on the ground of their set (not sunk into it, not floating)
-    if (set !== "room") for (const q of st.people ?? []) { if (q.air) continue; const onDeck = Math.abs(q.p[0] - SET.canyon[0] - DECK.x) < DECK.w / 2 && q.p[2] > DECK.z0 && q.p[2] < DECK.z1, g = onDeck ? DECK.y : ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    const set = SETOF[st.light], ground = (x: number, z: number) => set === "lake" ? lakeY(x - SET.lake[0], z) : bedY(x - SET.deep[0], z);
+    const lvl = st.level ?? (st.light === "today" ? WATER_NOW : WATER_1948);
+    // anyone standing on dry ground stands on it (people in rafts, boats and the cabin are placed on those: onBoard)
+    for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); if (set === "lake" && g < lvl) out.push(`${q.who}: standing in the water`); }
+    // the plane never flies through the hills (its wing tips, nose, tail and props over the ground)
+    if (set === "lake" && st.plane) { this.plane.g.updateMatrixWorld(true); for (const [nm, lp] of [["nose", [15, 0, 0]], ["tail", [-15, 0, 0]], ["left tip", [0, 0, -21.5]], ["right tip", [0, 0, 21.5]], ["fin", [-13.5, 6, 0]]] as [string, V3][]) {
+      const w = this.plane.body.localToWorld(V(...lp)); if (w.y < ground(w.x, w.z) + 0.3) out.push(`the B-29's ${nm}: inside the ground`); } }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
-    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); if (set === "deep" && st.light === "shallow" && c.y > 29.5) out.push("camera: above the surface"); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {

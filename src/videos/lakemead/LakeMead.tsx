@@ -1,5 +1,5 @@
-// "Sinks Canyon" (Paradox Town Short #40): the river that goes into a cave and comes up a quarter mile away, hours later. One persistent 3D
-// canvas posed per frame (View3D), name tags and stamps, captions on top. Narration is muxed in later (public/lakemead/voice.mp3).
+// "Lake Mead B-29" (Paradox Town Short #35): the secret bomber that skipped into Lake Mead in 1948, its crew all rescued, the plane found 280 ft
+// down in 2001 and coming back up as the lake drops. One persistent 3D canvas (View3D), name tags, captions. Voice: public/lakemead/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
