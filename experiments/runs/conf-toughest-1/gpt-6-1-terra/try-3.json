@@ -1,0 +1,14 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "16941329b80577e31ba6d555095a2dff1b428bf29cd2415f0f0859a398c2d59c",
+ "asked_at": "2026-12-09T00:26:21Z",
+ "answered": false,
+ "valid": false,
+ "problems": [
+  "Kie.ai kept failing for gpt-6-1-terra: URLError(gaierror(-2, 'Name or service not known'))"
+ ],
+ "usd": 0.0,
+ "seconds": 1202.3
+}
