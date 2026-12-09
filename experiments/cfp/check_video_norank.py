@@ -122,7 +122,7 @@ need((v11, g11) == (11, 9), f"first video (cfp-bracket-1): Georgia is the champi
 # ---------------- the boards ----------------
 i1 = [seeds((t, 1)).get("Indiana") for t in MODELS]; t1 = [seeds((t, 1)).get("Texas") for t in MODELS]
 for v in VID:
-    shows(v, "FILE", ["901 GAMES", "NO COMMITTEE RANKING", "NO POLLS", "NO REAL BRACKET"])
+    shows(v, "FILE", ["901 GAMES", "NO RANKINGS", "NO POLLS", "NO BRACKET"])
     shows(v, "CONF", [f"SEC: {conf['SEC']}", f"BIG 12: {conf['Big 12']}", f"BIG TEN: {conf['Big Ten']}", f"ACC: {conf['ACC']}"])
     shows(v, "SEED1", ["UTAH: 12", "GEORGIA: 0"])
     shows(v, "SOS", [f"UTAH: {T['Utah']['opp']}", f"GEORGIA: {T['Georgia']['opp']}"])

@@ -133,7 +133,7 @@ export type BoardSpec =
 export const BW = 880, BH = 1100, B_HEAD = 132, B_ROW = 78, B_TOP = 146;
 const tri = (g: CanvasRenderingContext2D, x: number, y: number, s: number, up: boolean, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(x - s, y + (up ? s * 0.8 : -s * 0.8)); g.lineTo(x + s, y + (up ? s * 0.8 : -s * 0.8)); g.lineTo(x, y + (up ? -s * 0.9 : s * 0.9)); g.closePath(); g.fill(); };
 const TL = (g: CanvasRenderingContext2D, s: string, x: number, y: number, px: number, maxW: number, col: string, weight = "700") => { let z = px; g.font = `${weight} ${z}px ${SANS}`; while (g.measureText(s).width > maxW && z > 8) { z -= 2; g.font = `${weight} ${z}px ${SANS}`; } g.fillStyle = col; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s, x, y); };
-export const boardTex = (b: BoardSpec) => ctex("nrutahBoard_" + b.kind + "_" + b.key + "_" + (b.hi ?? []).join(".") + (b.kind !== "page" && b.focus ? "_f" + b.focus.join("-") : ""), BW, BH, (g) => {
+export const boardTex = (b: BoardSpec) => ctex("nrUtahBoard_" + b.kind + "_" + b.key + "_" + (b.hi ?? []).join(".") + (b.kind !== "page" && b.focus ? "_f" + b.focus.join("-") : ""), BW, BH, (g) => {
   g.fillStyle = "#fdf6e0"; g.fillRect(0, 0, BW, BH);
   g.fillStyle = b.col; g.fillRect(0, 0, BW, B_HEAD); T(g, b.title, BW / 2, B_HEAD / 2 + 4, 84, BW - 70, b.fg ?? "#ffffff");
   if (b.kind === "page") {
@@ -188,8 +188,10 @@ export const boardTex = (b: BoardSpec) => ctex("nrutahBoard_" + b.kind + "_" + b
   frame(g, BW, BH, INK, 16);
 });
 /** a team's plate, carried in both hands: the name on the team's colour */
-export const plateTex = (team: string) => ctex("nrutahPlate_" + team, 640, 220, (g) => { const tm = TEAMS[team] ?? { col: "#444444", fg: "#ffffff" };
-  g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168); T(g, team.toUpperCase(), 320, 114, 110, 540, tm.fg, "800"); });
+export const plateTex = (team: string) => ctex("nrUtahPlate_" + team, 640, 220, (g) => { const tm = TEAMS[team] ?? { col: "#444444", fg: "#ffffff" };
+  g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168); // a long two-word name (JACKSONVILLE STATE) goes on two lines, so it is not shrunk to a sliver
+  const up = team.toUpperCase(), sp = up.lastIndexOf(" ");
+  if (up.length > 13 && sp > 0) { T(g, up.slice(0, sp), 320, 80, 82, 540, tm.fg, "800"); T(g, up.slice(sp + 1), 320, 150, 82, 540, tm.fg, "800"); } else T(g, up, 320, 114, 110, 540, tm.fg, "800"); });
 /** the automatic bid: a golden ticket */
 export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 512, 260); g.fillStyle = "#f2c230"; g.fillRect(10, 10, 492, 240); g.strokeStyle = "#7a5a10"; g.lineWidth = 6; g.setLineDash([16, 10]); g.strokeRect(26, 26, 460, 208); g.setLineDash([]);
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });

@@ -189,7 +189,9 @@ export const boardTex = (b: BoardSpec) => ctex("noRankBoard_" + b.kind + "_" + b
 });
 /** a team's plate, carried in both hands: the name on the team's colour */
 export const plateTex = (team: string) => ctex("noRankPlate_" + team, 640, 220, (g) => { const tm = TEAMS[team] ?? { col: "#444444", fg: "#ffffff" };
-  g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168); T(g, team.toUpperCase(), 320, 114, 110, 540, tm.fg, "800"); });
+  g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168); // a long two-word name (JACKSONVILLE STATE) goes on two lines, so it is not shrunk to a sliver
+  const up = team.toUpperCase(), sp = up.lastIndexOf(" ");
+  if (up.length > 13 && sp > 0) { T(g, up.slice(0, sp), 320, 80, 82, 540, tm.fg, "800"); T(g, up.slice(sp + 1), 320, 150, 82, 540, tm.fg, "800"); } else T(g, up, 320, 114, 110, 540, tm.fg, "800"); });
 /** the automatic bid: a golden ticket */
 export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 512, 260); g.fillStyle = "#f2c230"; g.fillRect(10, 10, 492, 240); g.strokeStyle = "#7a5a10"; g.lineWidth = 6; g.setLineDash([16, 10]); g.strokeRect(26, 26, 460, 208); g.setLineDash([]);
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });

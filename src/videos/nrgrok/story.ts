@@ -29,7 +29,7 @@ const CUTS: [string, number][] = [
   // 5: Try 3. 0 again. Texas, Tennessee and Miami were back in, both times.
   ["try3", A(5)], ["t3back", W(5, "texas") - 2],
   // 6: All 3 times, Grok's 1 seed was Utah. So... which Grok got it right? The first? Or the other 2?
-  ["utah", A(6)], ["q", W(6, "so") - 2], ["qFirst", W(6, "the") - 2], ["qOther", W(6, "or") - 2],
+  ["utah", A(6)], ["qFirst", W(6, "so") - 2], ["qOther", W(6, "or") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -86,16 +86,16 @@ const GONE: BoardSpec = { kind: "bracket", key: "gone", title: "THE COMMITTEE", 
 const tryB = (n: 1 | 2 | 3, hi: number[] = []): BoardSpec => ({ kind: "bracket", key: "grok" + n, title: "GROK: TRY " + n, col: TOWN.grok.col, rows: n === 1 ? PICKS.grok : n === 2 ? GROK2 : GROK3, hi });
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
 /** the file every AI was given (season-2026-norank/data-pack.md: 901 games, 138 FBS teams, no ranking, poll or real field) */
-const FILE = (hi: number[] = []) => page("file", "THE FILE", ["901 GAMES", "NO COMMITTEE RANKING", "NO POLLS", "NO REAL BRACKET"], hi, DARKB, true);
+const FILE = (hi: number[] = []) => page("file", "THE FILE", ["901 GAMES", "NO RANKINGS", "NO POLLS", "NO BRACKET"], hi);
 /** what stands on every team's "schedule:" line in the file */
-const SCHED = (hi: number[] = []) => page("sched", "EVERY TEAM'S SCHEDULE", ["OPPONENTS' RECORD", "THEIR OPPONENTS' RECORD", "RECORD V WINNING TEAMS"], hi, NAVY, true);
+const SCHED = (hi: number[] = []) => page("sched", "SCHEDULE STRENGTH", ["HOW GOOD WERE", "THE TEAMS", "THEY PLAYED?"], hi, NAVY);
 /** the file's section 3: each conference against all FBS teams outside it */
-const CONF = (hi: number[] = []) => page("conf", "V EVERY OTHER CONFERENCE", ["SEC: 31-3", "BIG 12: 24-8", "BIG TEN: 31-11", "ACC: 20-19"], hi, NAVY);
+const CONF = (hi: number[] = []) => page("conf", "OUT OF CONFERENCE", ["SEC: 31-3", "BIG 12: 24-8", "BIG TEN: 31-11", "ACC: 20-19"], hi, NAVY);
 /** how the run went (experiments/cfp/README.md, "The no-rankings question") */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["SAME FILE", "3 TRIES PER AI", "SHOWN: FIRST TRY"], hi, DARKB, true);
+const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["SAME FILE", "3 TRIES EACH", "SHOWN: TRY 1"], hi);
 const ONE = (hi: number[] = []) => page("one", "THE 1 SEED", ["CLAUDE: ?", "GPT: ?", "GROK: ?", "GEMINI: ?"], hi);
 /** seed 1 in the 12 answers */
-const SEED1 = (hi: number[] = []) => page("seed1", "THE 1 SEED, 12 ANSWERS", ["UTAH: 12", "GEORGIA: 0"], hi);
+const SEED1 = (hi: number[] = []) => page("seed1", "THE 1 SEED", ["UTAH: 12", "GEORGIA: 0"], hi);
 /** the file's schedule lines: Utah's opponents 79-54 (.594), Georgia's 78-55 (.586) */
 const SOS = (hi: number[] = [], col = DARKB) => page("sos" + col, "OPPONENTS' RECORD", ["UTAH: 79-54", "GEORGIA: 78-55"], hi, col);
 /** Indiana's seed: the committee's, then each AI's first try */
@@ -113,24 +113,24 @@ const LIBQ = (hi: number[] = []) => page("libq", "GROK ON LIBERTY", ["\"11-2 REC
 /** the file's schedule line for Liberty: opponents 60-73 (.451) */
 const LIBF = (hi: number[] = [], n = 3) => page("libf" + n, "THE FILE ON LIBERTY", ["OPPONENTS' RECORD", "60-73", "A LOSING RECORD"].slice(0, n), hi, TOWN.grok.col);
 /** teams from the Group of Six conferences in each of Grok's three answers */
-const G6N = (hi: number[] = [], n = 3) => page("g6n" + n, "SMALL-CONFERENCE TEAMS", ["GROK, TRY 1: 5", "GROK, TRY 2: 0", "GROK, TRY 3: 0"].slice(0, n), hi, TOWN.grok.col);
+const G6N = (hi: number[] = [], n = 3) => page("g6n" + n, "SMALL CONFERENCES", ["GROK, TRY 1: 5", "GROK, TRY 2: 0", "GROK, TRY 3: 0"].slice(0, n), hi, TOWN.grok.col);
 /** counts over the 12 answers */
 const ALL12 = (hi: number[] = []) => page("all12", "ALL 12 ANSWERS", ["THE COMMITTEE'S", "EXACT 12 TEAMS: 0"], hi);
-const CHAMPS = (hi: number[] = []) => page("champs", "THE CHAMPION, 12 ANSWERS", ["UTAH: 6", "GEORGIA: 6"], hi);
+const CHAMPS = (hi: number[] = []) => page("champs", "WHO WINS IT ALL?", ["UTAH: 6", "GEORGIA: 6"], hi);
 /** the committee's seeds 5, 6 and 7, none of them in Grok's first try (records: the file) */
 const NOT1 = (hi: number[] = []) => page("not1", "NOT IN GROK'S TRY 1", ["TEXAS, 10-3", "TENNESSEE, 10-2", "MIAMI, 11-2"], hi, TOWN.grok.col);
-const FILEG = (hi: number[] = []) => page("fileg", "THE FILE", ["901 GAMES", "NO RANKINGS OF ANY KIND", "EVERY RESULT", "STRENGTH OF SCHEDULE"], hi, DARKB, true);
-const FILEU = (hi: number[] = []) => page("fileu", "THE FILE", ["901 GAMES, EVERY SCORE", "NO POLLS", "NO COMMITTEE RANKING", "STRENGTH OF SCHEDULE"], hi, DARKB, true);
+const FILEG = (hi: number[] = []) => page("fileg", "THE FILE", ["901 GAMES", "NO RANKINGS", "EVERY RESULT", "STRENGTH OF", "SCHEDULE"], hi);
+const FILEU = (hi: number[] = []) => page("fileu", "THE FILE", ["EVERY SCORE", "NO POLLS", "NO RANKINGS", "STRENGTH OF", "SCHEDULE"], hi);
 /** Grok's rules_note in its second try (grok-4-7/try-2.json), the part that gives the reason */
 const Q2 = (hi: number[] = []) => page("q2", "GROK, TRY 2", ["\"THEIR LEAGUES", "RARELY BEAT", "POWER OPPONENTS.\""], hi, TOWN.grok.col, true);
 /** the file's section 3: the six Group of Six conferences against power-four teams, added up (1-10, 0-10, 1-17, 1-9, 0-12, 0-15) */
-const G6P = (hi: number[] = []) => page("g6p", "SMALL V POWER CONFERENCES", ["WINS: 3", "LOSSES: 73"], hi, TOWN.grok.col);
-const ONE12 = (hi: number[] = []) => page("one12", "THE 1 SEED, 12 ANSWERS", ["CLAUDE: ? ? ?", "GPT: ? ? ?", "GROK: ? ? ?", "GEMINI: ? ? ?"], hi);
+const G6P = (hi: number[] = []) => page("g6p", "SMALL V POWER", ["WINS: 3", "LOSSES: 73"], hi, TOWN.grok.col);
+const ONE12 = (hi: number[] = []) => page("one12", "THE 1 SEED", ["CLAUDE: ? ? ?", "GPT: ? ? ?", "GROK: ? ? ?", "GEMINI: ? ? ?"], hi);
 const SEED12 = (hi: number[] = []) => page("seed12", "ALL 12 ANSWERS", ["1 SEED: UTAH", "2 SEED: GEORGIA"], hi);
 /** the file: Georgia's points for and against (549-170) */
 const PTS = (hi: number[] = []) => page("pts", "GEORGIA'S POINTS", ["SCORED: 549", "ALLOWED: 170"], hi, TOWN.gemini.col);
 /** the real first round (season-2026/data-pack.md section 3) */
-const ROUND1 = page("round1", "REAL ROUND 1: DEC 18-19", ["INDIANA AT BYU", "IOWA AT TENNESSEE", "BOISE STATE AT TEXAS", "TEXAS TECH AT MIAMI"], [0], NAVY, true);
+const ROUND1 = page("round1", "ROUND 1: DEC 18-19", ["INDIANA AT BYU", "IOWA AT TENNESSEE", "BOISE STATE AT TEXAS", "TEXAS TECH AT MIAMI"], [0], NAVY, true);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -273,7 +273,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The setup. All 901 games of the season...: the librarian with the season file
   setup: fileShot,
   // ...and no rankings of any kind. Just results, and strength of schedule.
-  sNo: (s, f) => boardAll(s, f, FILEG(f >= W(1, "strength") ? [3] : f >= W(1, "just") ? [2] : [1]), {}, -1, W(1, "no"), []),
+  sNo: (s, f) => boardAll(s, f, FILEG(f >= W(1, "strength") ? [3, 4] : f >= W(1, "just") ? [2] : [1]), {}, -1, W(1, "no"), []),
 
   // ---------------- try 1 ----------------
   // Try 1. Grok put in 5 teams from the smaller conferences.: the dive lands on its first board
@@ -311,9 +311,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the close ----------------
   // All 3 times, Grok's 1 seed was Utah.: Utah's plate
   utah: (s, f) => holder(s, f, "Utah", HALL, "grin", GK, 1, W(6, "utah")),
-  // So... which Grok got it right?: the count in each try
-  q: (s, f) => boardAll(s, f, G6N([0, 1, 2]), GK, -1, W(6, "which"), []),
-  // The first?: Liberty's plate at its carrier's own door
+  // So... which Grok got it right? The first?: Liberty's plate at its carrier's own door (the subscribe card is up from here on,
+  // so the plate stands to one side and the labels sit beside the card's mascot)
   qFirst: (s, f) => shift(holder(s, f, "Liberty", AT.fire, "smile", GK, 1, W(6, "first"), 5.2)),
   // Or the other 2?: Texas's plate (in tries 2 and 3)
   qOther: (s, f) => shift(holder(s, f, "Texas", AT.streets, "smile", GK, -1, W(6, "other"), 5.2)),
@@ -371,8 +370,8 @@ export const ITEMS = (): Item[] => ([
   { key: "l-6", kind: "pill", text: "6 SEED", sub: "a home playoff game", f0: W(2, "6"), f1: B("t1lib"), y: 24.5, size: 96 },
   { key: "l-ccg", kind: "pill", text: "20-17", sub: "Conference USA title game", f0: W(3, "jacksonville"), f1: B("wTitle"), y: 24.5, size: 104 },
   { key: "u-1", kind: "pill", text: "1 SEED", sub: "in all 3 tries", f0: W(6, "utah"), f1: B("utah"), y: 24.5, size: 96 },
-  { key: "q-1", kind: "pill", text: "TRY 1", sub: "5 small-conference teams", f0: W(6, "first"), f1: B("qFirst"), y: 24.5, size: 90 },
-  { key: "q-2", kind: "pill", text: "TRIES 2 AND 3", sub: "0 small-conference teams", f0: W(6, "other"), f1: TOTAL, y: 24.5, size: 76 },
+  { key: "q-1", kind: "pill", text: "TRY 1", f0: W(6, "which"), f1: B("qFirst"), x: 70, y: 33.6, size: 52 },
+  { key: "q-2", kind: "pill", text: "TRIES 2 AND 3", f0: W(6, "other"), f1: TOTAL, x: 70, y: 33.6, size: 52 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
