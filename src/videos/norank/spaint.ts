@@ -99,7 +99,7 @@ export const skyTex = (kind: SkyKind) => ctex("sdSky_" + kind, 2048, 1024, (g, r
 
 // ======================= the playoff bracket episode =======================
 // No team logos, mascots or wordmarks anywhere: a team is its name in plain type beside a bar of its colour.
-/** the 25 teams the brackets name: record (experiments/cfp/season-2026/teams.csv), a colour for the bar and the plate */
+/** the teams the brackets name: record (experiments/cfp/season-2026/teams.csv), a colour for the bar and the plate */
 export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
   "Georgia": { rec: "12-1", col: "#ba0c2f", fg: "#ffffff" }, "Utah": { rec: "13-0", col: "#be0000", fg: "#ffffff" },
   "Notre Dame": { rec: "11-1", col: "#0c2340", fg: "#e8c14a" }, "Wake Forest": { rec: "12-1", col: "#2c2a29", fg: "#ceb888" },
@@ -114,6 +114,9 @@ export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
   "Ohio State": { rec: "8-4", col: "#bb0000", fg: "#ffffff" }, "Ole Miss": { rec: "8-4", col: "#13294b", fg: "#ffffff" },
   "Washington": { rec: "8-4", col: "#33006f", fg: "#e8d3a2" }, "Auburn": { rec: "8-4", col: "#0c2340", fg: "#f26522" },
   "Kentucky": { rec: "8-4", col: "#0033a0", fg: "#ffffff" },
+  // the no-rankings episode's new names (records: experiments/cfp/season-2026-norank/data-pack.md)
+  "Liberty": { rec: "11-2", col: "#0a254e", fg: "#ffffff" }, "UTSA": { rec: "11-2", col: "#0c2340", fg: "#f15a22" },
+  "New Mexico": { rec: "11-2", col: "#a7a8aa", fg: "#ba0c2f" }, "Jacksonville State": { rec: "10-3", col: "#cc0000", fg: "#ffffff" },
 };
 /** the real committee's seeds 1 to 12 (data-pack.md, section 3) */
 export const COMMITTEE = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"];
