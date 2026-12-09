@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "OU3HLEi4VOM",
+    "release": "Conf-20261209-0500",
+    "asset": "Conf.mp4",
+    "publishAt": "2026-12-11T16:00:00Z",
+    "title": "4 AIs Picked College Football's Toughest Conference. Then We Made Them Argue Against It #ai #shorts",
+    "caption": "4 AIs Picked College Football's Toughest Conference. Then We Made Them Argue Against It #ai\n\nWhich conference was the toughest in college football this season? A viewer asked us to put that to the AIs after our playoff bracket video (https://youtu.be/RQXshRzJNPw), so we did.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
