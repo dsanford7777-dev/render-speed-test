@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "90ffh7duNKw",
+    "release": "ConfTwo-20261209-0518",
+    "asset": "ConfTwo.mp4",
+    "publishAt": "2026-12-12T01:00:00Z",
+    "title": "The SEC Is No. 1. Who's No. 2? 3 of 4 AIs Changed Their Answer When We Asked Again #ai #shorts",
+    "caption": "The SEC Is No. 1. Who's No. 2? 3 of 4 AIs Changed Their Answer When We Asked Again #ai\n\nFour AI models agree the SEC was the toughest conference in college football this season: it was first in all 12 of their answers. So who is number 2?\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
