@@ -24,7 +24,9 @@ Reads manage.json: a list of actions, run in order:
       text's link (or, with no link, the same text).
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
-      the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones
+      the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
+      "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
+      (the comment, the channel's last reply and every reply after it), so a viewer answering us is not missed.
       Hearts can't be given through the API: do those in Studio.
 Credentials: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_SHORTS / YT_REFRESH_EXPLAINED (never printed).
 """
@@ -72,7 +74,7 @@ def replies_of(yt, parent):
     out, rp = [], None
     while True:
         rr = yt.comments().list(part="snippet", parentId=parent, maxResults=100, textFormat="plainText", pageToken=rp).execute()
-        out += [{"author": r["snippet"].get("authorDisplayName", ""), "authorId": r["snippet"].get("authorChannelId", {}).get("value"),
+        out += [{"id": r["id"], "author": r["snippet"].get("authorDisplayName", ""), "authorId": r["snippet"].get("authorChannelId", {}).get("value"),
                  "at": r["snippet"].get("publishedAt", ""), "text": r["snippet"].get("textDisplay", "")} for r in rr.get("items", [])]
         rp = rr.get("nextPageToken")
         if not rp:
@@ -144,6 +146,20 @@ def main():
                 say(f"- {v['id']} ({v['snippet']['title']}): {len(ts)} top-level comments, {len(open_)} without a reply from the channel")
                 for t in open_:
                     say(f"  - {t['id']} | {t['at']} | likes {t['likes']} | replies {t['replies']} | {t['author']} | {' '.join(t['text'].split())}")
+                if not it.get("followUps"):
+                    continue
+                for t in ts:
+                    if me not in t["repliers"] or all(r == me for r in t["repliers"]):
+                        continue
+                    rs = replies_of(yt, t["id"])
+                    last = max((i for i, r in enumerate(rs) if r["authorId"] == me), default=-1)
+                    after = [r for r in rs[last + 1:] if r["authorId"] != me]
+                    if last < 0 or not after or (cutoff and after[-1]["at"] < cutoff):
+                        continue
+                    say(f"  - FOLLOW-UP under {t['id']} | {t['author']} | {' '.join(t['text'].split())}")
+                    say(f"      > CHANNEL | {rs[last]['at']} | {' '.join(rs[last]['text'].split())}")
+                    for r in after:
+                        say(f"      > {r['id']} | {r['at']} | {r['author']} | {' '.join(r['text'].split())}")
             continue
         found = yt.videos().list(part="snippet", id=vid).execute().get("items", [])
         if not found:
