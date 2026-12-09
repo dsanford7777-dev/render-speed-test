@@ -114,6 +114,7 @@ export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
   "Ohio State": { rec: "8-4", col: "#bb0000", fg: "#ffffff" }, "Ole Miss": { rec: "8-4", col: "#13294b", fg: "#ffffff" },
   "Washington": { rec: "8-4", col: "#33006f", fg: "#e8d3a2" }, "Auburn": { rec: "8-4", col: "#0c2340", fg: "#f26522" },
   "Kentucky": { rec: "8-4", col: "#0033a0", fg: "#ffffff" }, "Duke": { rec: "7-5", col: "#003087", fg: "#ffffff" },
+  "Arkansas": { rec: "4-8", col: "#9d2235", fg: "#ffffff" }, "Purdue": { rec: "3-9", col: "#16121a", fg: "#cfb991" },
 };
 /** the seven players the ballots name (experiments/cfp/heisman-2026/players.csv: position and team; the team's record is
  *  TEAMS[team].rec, the same as that file's team_wins and team_losses). A player is a last name in plain type on the
@@ -177,10 +178,10 @@ export const boardTex = (b: BoardSpec) => ctex("confBoard_" + b.kind + "_" + b.k
       if (hi.has(rank)) { g.fillStyle = "#ffd84a"; g.fillRect(14, y + 3, BW - 28, dy - 6); }
       let nx = 30;
       // the rank: gold for first, white for the rest
-      if (!b.bare) { g.fillStyle = INK; g.fillRect(24, y + 8, 100, dy - 16); g.fillStyle = rank === 1 ? "#f2c230" : "#ffffff"; g.fillRect(30, y + 14, 88, dy - 28); T(g, String(rank), 74, mid + 3, 58, 78, INK, "800"); nx = 140; }
+      if (!b.bare) { g.fillStyle = INK; g.fillRect(24, y + 8, 100, dy - 16); g.fillStyle = rank === 1 ? "#f2c230" : "#ffffff"; g.fillRect(30, y + 14, 88, dy - 28); T(g, String(rank), 74, mid + 3, 64, 78, INK, "800"); nx = 140; }
       if (!name || (b.shown !== undefined && rank > b.shown)) return;
       g.fillStyle = cf?.col ?? "#888888"; g.fillRect(nx, y + 13, 24, dy - 26);
-      TL(g, name.toUpperCase(), nx + 42, mid + 3, 62, BW - (nx + 42) - 30 - (tag ? 190 : 0), INK, "800");
+      TL(g, name.toUpperCase(), nx + 42, mid + 3, 74, BW - (nx + 42) - 30 - (tag ? 190 : 0), INK, "800");
       if (tag) { g.textAlign = "right"; g.font = `800 50px ${SANS}`; g.fillStyle = "#3a3440"; g.textBaseline = "middle"; g.fillText(tag, BW - 34, mid + 3); }
     });
     g.globalAlpha = 1;
@@ -257,7 +258,7 @@ export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK;
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });
 /** the file every AI was given: a folder */
 export const fileTex = () => ctex("confFile", 420, 520, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 420, 520); g.fillStyle = "#d9b45c"; g.fillRect(10, 10, 400, 500); g.fillStyle = "#c59a3e"; g.fillRect(10, 10, 170, 60);
-  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "2026", 210, 190, 96, 290, INK, "800"); T(g, "STATS", 210, 280, 70, 290, INK, "800"); });
+  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "2026", 210, 190, 96, 290, INK, "800"); T(g, "GAMES", 210, 280, 70, 290, INK, "800"); });
 /** the cup: a plain gold trophy, no event's name on it */
 export const cupTex = () => ctex("cfpCup", 300, 420, (g) => { g.clearRect(0, 0, 300, 420); const gold = "#f2c230", dk = "#7a5a10";
   const shape = (c: string, k: number) => { g.fillStyle = c; g.beginPath(); g.moveTo(70 - k, 40 - k); g.lineTo(230 + k, 40 - k); g.quadraticCurveTo(232 + k, 200 + k, 150, 232 + k); g.quadraticCurveTo(68 - k, 200 + k, 70 - k, 40 - k); g.closePath(); g.fill();

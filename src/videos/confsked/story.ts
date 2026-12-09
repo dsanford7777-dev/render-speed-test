@@ -1,12 +1,10 @@
-// "4 AIs pick the Heisman": the shots. Same town and format as the playoff episodes (camera travel, a dive at the start
-// of each AI's part, a skin per AI). The board on the lawn past the streets depot holds a ballot (four players, big) or a
-// page of lines; the townsfolk carry the players' plates (a last name on the team's colour: no photos, no logos).
-// The pictures illustrate the four AIs' saved answers (experiments/runs/heisman-1; validity: recheck.json) and the two
-// data packs (experiments/cfp/heisman-2026); nothing a townsperson does is a claim of its own. No pick here is a real
-// result: the real winner is announced Dec 12, 2026. The sources, line by line: claims.md.
+// "The hardest schedule": the shots. Same town and format as the toughest-conference episode. The board holds pages of
+// lines; the townsfolk carry a team's plate (its name on a plain colour: no logos). The pictures illustrate the four
+// AIs' saved answers (experiments/runs/conf-toughest-1 and conf-toughest-1b, field hardest_schedule) and the games file
+// (experiments/cfp/conf-2026); nothing a townsperson does is a claim of its own. The sources, line by line: claims.md.
 import { Expr } from "../bridge/toon";
 import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, BRD } from "./place";
-import { Town, TOWN, BoardSpec, FINALISTS } from "./spaint";
+import { Town, TOWN, BoardSpec } from "./spaint";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -17,36 +15,20 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
-  // 0: The Heisman Trophy is handed out Saturday night. The betting favorite is Ohio State receiver Jeremiah Smith. So we gave 4 AIs nothing but the stats, and asked who should win. Not one of them picked him.
-  ["hook", 0], ["hFav", Wn(0, "the", 2) - 2], ["hAIs", W(0, "so") - 2], ["hStats", W(0, "nothing") - 2], ["hNone", W(0, "not") - 2],
-  // 1: Here's the setup. Question 1 is blind. Every AI gets the same file: the season stats of 262 players, and each team's record. No polls. No rankings. No betting odds. And no list of finalists. The job: name your own top 4.
-  ["setup", A(1)], ["q1", W(1, "question") - 2], ["file", W(1, "every") - 2], ["stats", W(1, "season") - 5], ["recs", W(1, "and") - 2], ["noA", Wn(1, "no", 1) - 2], ["noB", Wn(1, "no", 3) - 2], ["job", W(1, "job") - 6],
-  // 2: Question 2, in a fresh chat: here are the 4 real finalists, and every game they played. Who wins? We asked each question 3 times. You'll see each AI's first answer.
-  ["q2", A(2)], ["q2b", W(2, "here") - 2], ["q2c", W(2, "who") - 2], ["q2d", W(2, "we") - 2], ["q2e", W(2, "you'll") - 2],
-  // 3: The real finalists: Jeremiah Smith. Utah quarterback Devon Dampier. Miami quarterback Darian Mensah. And Wake Forest quarterback Gio Lopez.
-  ["real", A(3)], ["fSmith", W(3, "jeremiah") - 2], ["fDamp", W(3, "utah") - 2], ["fMens", W(3, "miami") - 2], ["fLopez", W(3, "and") - 2],
-  // 4: Question 1. GPT was the only AI to put Smith on its ballot. Dampier first. Mensah second. Smith third. Its fourth pick: Duke running back Nate Sheppard, who scored 25 touchdowns.
-  ["gpt", A(4)], ["pList", W(4, "dampier") - 2], ["pShep", Wn(4, "its", 2) - 2], ["pShep2", W(4, "who") - 2],
-  // 5: Claude also had Dampier first. Its reason: 45 total touchdowns, for a team that went 13 and 0. Mensah second. And third, a player who isn't a finalist at all: Georgia quarterback Gunner Stockton.
-  ["claude", A(5)], ["cWhy", W(5, "its") - 2], ["cWhy2", W(5, "for") - 2], ["cMens", W(5, "mensah") - 2], ["cThird", Wn(5, "and", 2) - 2], ["cStock", W(5, "georgia") - 2],
-  // 6: Gemini put Mensah first. Its reason: turnovers. Dampier gave the ball away 12 times. Mensah, 4. Stockton made Gemini's ballot too.
-  ["gemini", A(6)], ["mWhy", W(6, "its") - 2], ["mTurn", W(6, "dampier") - 2], ["mStock", W(6, "stockton") - 2],
-  // 7: Grok picked 4 quarterbacks. Mensah, Arizona's Noah Fifita, Dampier, and Stockton again.
-  ["grok", A(7)], ["kList", W(7, "mensah") - 2],
-  // 8: Now count every answer. 2 of Grok's were thrown out for naming the same player twice. That leaves 10 ballots. Gunner Stockton, who is not a finalist, is on 7 of them. Jeremiah Smith, the favorite, is on 3. All 3 are GPT's.
-  ["tNow", A(8)], ["tGrok", W(8, "2") - 2], ["tTen", W(8, "that") - 2], ["tStock", W(8, "gunner") - 2], ["tSmith", W(8, "jeremiah") - 2], ["tGpt", W(8, "all") + 8],
-  // 9: Question 2. Now each AI sees the 4 real finalists, game by game. 3 of the 4 picked Devon Dampier. And all 3 named the same game as his best: the Big 12 title game. 401 yards passing. 4 touchdown passes. And a one-point win over Texas Tech.
-  ["two", A(9)], ["twoB", W(9, "now") - 2], ["three", W(9, "3") - 2], ["game", W(9, "and") - 2], ["g401", W(9, "401") - 2], ["gWin", Wn(9, "and", 2) - 2],
-  // 10: Claude picked Darian Mensah. Its case: 36 touchdown passes, and only 4 interceptions. But we asked Claude 2 more times. Both times, it said Dampier.
-  ["cPick", A(10)], ["cCase", W(10, "its") - 2], ["cAgain", W(10, "but") - 2],
-  // 11: So, blind, Gemini and Grok had Mensah first. Once they saw the games, both switched to Dampier. Claude went the other way.
-  ["fBlind", A(11)], ["fSeen", W(11, "once") - 2], ["fClaude", W(11, "claude") - 2],
-  // 12: And Jeremiah Smith? 94 catches. 1,572 yards. 20 touchdowns. 3 AIs still ranked him last of the 4. All 3 gave the same reason: Ohio State went 8 and 4. Only GPT had him higher. Third.
-  ["sSmith", A(12)], ["sNums", W(12, "94") - 2], ["sLast", W(12, "3") - 2], ["sWhy", W(12, "all") - 2], ["sGpt", W(12, "only") - 2],
-  // 13: Across all 12 answers to question 2, Dampier won 10. Mensah, 2. Smith, 0. He finished last in 11 of the 12.
-  ["aAll", A(13)], ["aMens", W(13, "mensah") - 2], ["aLast", W(13, "he") - 2],
-  // 14: The real winner is announced Saturday night. So... are the AIs right about Devon Dampier? Or does Jeremiah Smith win it anyway?
-  ["lDate", A(14)], ["end", W(14, "so") - 2], ["endSm", W(14, "or") - 2],
+  // 0: Which team played the hardest schedule in college football this season? We asked 4 AIs. 3 said Texas. One picked a team that went 3 and 9.
+  ["hook", 0], ["hAIs", W(0, "we") - 2], ["hTex", W(0, "3") - 2], ["hPur", W(0, "one") - 2],
+  // 1: Each AI got all 901 games of the season. No polls. No rankings. Just scores.
+  ["file", A(1)], ["no", Wn(1, "no", 1) - 2],
+  // 2: Claude, GPT and Grok said Texas. It played Georgia, Tennessee, Ohio State, Oklahoma, Florida and Ole Miss. And still finished 10 and 3.
+  ["tex", A(2)], ["texList", W(2, "it") - 2], ["tex103", W(2, "still") - 6],
+  // 3: Gemini said Purdue. 3 and 9. Its reason: Purdue played 5 teams that won at least 10 games. Wake Forest. Notre Dame. Indiana. UCLA. And Iowa. It lost to all 5.
+  ["gem", A(3)], ["pWhy", W(3, "its") - 2], ["pList", W(3, "wake") - 2], ["pLost", W(3, "it") - 2],
+  // 4: We asked Gemini 2 more times. Purdue. And Purdue.
+  ["again", A(4)],
+  // 5: So we counted. Texas's opponents won 99 games. The most in the country. But Purdue's opponents won 69 percent of theirs. The highest rate in the country.
+  ["cTex", A(5)], ["cPur", W(5, "but") - 2],
+  // 6: So... which schedule is harder? The one Texas survived? Or the one that buried Purdue?
+  ["endQ", A(6)], ["end", W(6, "the") - 2], ["end2", W(6, "or") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -79,54 +61,27 @@ export type St3 = {
   board?: BoardSpec;
 };
 
-// ---------------- the ballots (each AI's own first answer) and the board's pages ----------------
-/** question 1, blind: each AI's top four, in its order, as the video shows them: its first answer (all four first answers
- *  are valid in recheck.json). <model>/open-try-1.json, field top_four */
-export const OPEN: Record<Town, string[]> = {
-  claude: ["Dampier", "Mensah", "Stockton", "Lopez"], gpt: ["Dampier", "Mensah", "Smith", "Sheppard"],
-  grok: ["Mensah", "Fifita", "Dampier", "Stockton"], gemini: ["Mensah", "Dampier", "Lopez", "Stockton"],
-};
-/** question 2, the four real finalists: each AI's ranking in its first answer. <model>/finalists-try-1.json, field ranking */
-export const FIN: Record<Town, string[]> = {
-  claude: ["Mensah", "Dampier", "Lopez", "Smith"], gpt: ["Dampier", "Mensah", "Smith", "Lopez"],
-  grok: ["Dampier", "Lopez", "Mensah", "Smith"], gemini: ["Dampier", "Mensah", "Lopez", "Smith"],
-};
-const NAVY = "#1c2a4a", DARKB = "#16121a";
-/** an AI's blind ballot; every row says whether that player is one of the four real finalists */
-const ob = (t: Town, hi: number[] = []): BoardSpec => ({ kind: "ballot", key: t + "-open", title: TOWN[t].name + "'S TOP 4, BLIND", col: TOWN[t].col, rows: OPEN[t], hi, marks: true });
-/** an AI's ranking of the four real finalists */
-const fb = (t: Town, hi: number[] = []): BoardSpec => ({ kind: "ballot", key: t + "-fin", title: TOWN[t].name + " RANKS THE 4", col: TOWN[t].col, rows: FIN[t], hi });
-const BLANK: BoardSpec = { kind: "ballot", key: "blank", title: "YOUR TOP 4", col: DARKB, rows: ["", "", "", ""] };
-/** the four real finalists (finalists.json), a list and not a ranking */
-const REAL = (hi: number[] = []): BoardSpec => ({ kind: "ballot", key: "real", title: "THE 4 REAL FINALISTS", col: NAVY, rows: FINALISTS, hi, bare: true });
+
+// ---------------- the board's pages ----------------
+const NAVY = "#1c2a4a", DARKB = "#16121a", TEXC = "#bf5700", PURC = "#16121a";
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
-/** question 1 (prompt-heisman-open.md) */
-const Q1 = (hi: number[] = []) => page("q1", "QUESTION 1", ["BLIND", "NAME YOUR OWN", "TOP 4"], hi);
-/** the file of question 1 (heisman-2026/data-pack.md: 262 players' season statistics, each with his team's conference and record) */
-const FILE = (hi: number[] = []) => page("file", "THE FILE", ["262 PLAYERS", "SEASON STATS", "TEAM RECORDS"], hi);
-/** what the file leaves out (README-heisman.md; the prompt says so too) */
-const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["POLLS", "RANKINGS", "BETTING ODDS", "THE FINALISTS"], hi);
-/** question 2 (prompt-heisman-finalists.md + finalists-pack.md), a fresh call */
-const Q2 = (hi: number[] = []) => page("q2", "QUESTION 2", ["A FRESH CHAT", "THE 4 FINALISTS", "EVERY GAME", "WHO WINS?"], hi, NAVY);
-/** how the run went (README-heisman.md: three tries per question; the first answer is the one shown) */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["EACH QUESTION", "ASKED 3 TIMES", "SHOWN: FIRST ANSWER"], hi, DARKB, true);
-/** Claude's reason for Dampier first (claude-haiku-5-5/open-try-1.json: "13-0 record ... Forty-five total TDs") */
-const CWHY = (hi: number[] = []) => page("cwhy", "CLAUDE'S REASON", ["DAMPIER", "45 TOTAL TDS", "UTAH WENT 13-0"], hi, TOWN.claude.col);
-/** Gemini's reason for Mensah first (gemini-4-hydrogen/open-try-1.json, winner_case; the numbers are players.csv's:
- *  Dampier 9 interceptions + 3 fumbles lost, Mensah 4 interceptions + 0 fumbles lost) */
-const TURN = (hi: number[] = []) => page("turn", "TURNOVERS", ["DAMPIER: 12", "9 INT + 3 FUMBLES", "MENSAH: 4", "4 INT + 0 FUMBLES"], hi, TOWN.gemini.col, true);
-/** the 12 blind answers (recheck.json: 10 valid; grok-4-7 open tries 2 and 3 name a top-four player again as "next two out") */
-const VALID = (hi: number[] = []) => page("valid", "12 BLIND BALLOTS", ["COUNTED: 10", "THROWN OUT: 2", "GROK: A NAME TWICE"], hi, DARKB, true);
-/** on how many of the 10 valid blind ballots Smith is in the top four, by AI (Grok: one valid ballot) */
-const SMITH3 = (hi: number[] = []) => page("smith3", "SMITH IN THE TOP 4", ["GPT: 3 OF 3", "CLAUDE: 0 OF 3", "GEMINI: 0 OF 3", "GROK: 0 OF 1"], hi, DARKB, true);
-/** the game three AIs named as Dampier's best (gamelogs.csv, 2026-12-04: Utah 34, Texas Tech 33; 401 passing yards, 4 touchdown passes) */
-const GAME = (hi: number[] = []) => page("game", "DAMPIER'S BEST GAME", ["BIG 12 TITLE GAME", "VS TEXAS TECH", "401 PASSING YARDS", "4 TD PASSES"], hi, NAVY, true);
-/** Claude's three answers to question 2 (claude-haiku-5-5/finalists-try-1.json to -3.json, field winner) */
-const CL3 = (hi: number[] = []) => page("cl3", "CLAUDE, 3 ANSWERS", ["1: MENSAH", "2: DAMPIER", "3: DAMPIER"], hi, TOWN.claude.col);
-/** Smith's season (players.csv) */
-const SMITH = (hi: number[] = []) => page("smith", "JEREMIAH SMITH", ["94 CATCHES", "1,572 YARDS", "20 TOUCHDOWNS"], hi, "#bb0000");
-/** counts over the 12 answers to question 2 (all valid) */
-const TALLY2 = (hi: number[] = []) => page("tally2", "QUESTION 2: 12 ANSWERS", ["DAMPIER WON: 10", "MENSAH WON: 2", "SMITH WON: 0", "SMITH LAST: 11"], hi, DARKB, true);
+/** the question (prompt-conference.md, field hardest_schedule) */
+const Q = (hi: number[] = []) => page("q", "THE QUESTION", ["WHICH TEAM PLAYED", "THE HARDEST", "SCHEDULE?"], hi, NAVY);
+/** what the file leaves out (prompt-conference.md) */
+const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["POLLS", "RANKINGS", "PLAYOFF PICKS", "BETTING ODDS"], hi);
+/** hardest_schedule in each AI's first answer (<model>/try-1.json) */
+const PICKS = (hi: number[] = []) => page("picks", "HARDEST SCHEDULE", ["CLAUDE: TEXAS", "GPT: TEXAS", "GROK: TEXAS", "GEMINI: PURDUE"], hi);
+/** the same page with Purdue's record (teams.csv: 3-9) */
+const PICKS39 = (hi: number[] = []) => page("picks39", "HARDEST SCHEDULE", ["CLAUDE: TEXAS", "GPT: TEXAS", "GROK: TEXAS", "GEMINI: PURDUE, 3-9"], hi);
+/** six teams Texas played, named in all three answers; records from teams.csv */
+const TEXP = (hi: number[] = []) => page("texp", "TEXAS PLAYED", ["GEORGIA 12-1", "TENNESSEE 10-2", "OHIO STATE 8-4", "OKLAHOMA 8-4", "FLORIDA 8-4", "OLE MISS 8-4"], hi, TEXC, true);
+/** the five 10-win teams Purdue played (gemini-4-hydrogen/try-1.json, hardest_schedule.why; records from teams.csv) */
+const PURP = (hi: number[] = []) => page("purp", "PURDUE PLAYED", ["WAKE FOREST 12-1", "NOTRE DAME 11-1", "INDIANA 11-2", "UCLA 10-3", "IOWA 10-2"], hi, PURC, true);
+/** Gemini's three answers (gemini-4-hydrogen/try-1.json to try-3.json, hardest_schedule.team); n lines filled in */
+const GEM3 = (n: number, hi: number[] = []) => page("gem3-" + n, "GEMINI, 3 ANSWERS", ["TRY 1: PURDUE", n > 1 ? "TRY 2: PURDUE" : "TRY 2:", n > 2 ? "TRY 3: PURDUE" : "TRY 3:"], hi, TOWN.gemini.col);
+/** our count from the games file (check_video_conf.py): the full-season records of each team's FBS opponents */
+const COUNT = (hi: number[] = []) => page("count", "THEIR OPPONENTS", ["TEXAS: 99 WINS", "THE MOST", "PURDUE: WON 69%", "THE BEST RATE"], hi);
+const BLANK: BoardSpec = Q();
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -167,7 +122,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "Smith": "briggs", "Ohio State": "briggs", "Georgia": "faye", "Dampier": "ellis", "Mensah": "ash", "Lopez": "hana", "Stockton": "faye", "Sheppard": "ivo", "Fifita": "gus" };
+const CARRY: Record<string, string> = { "Texas": "briggs", "Purdue": "gus" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
@@ -236,172 +191,68 @@ const filer = (s: ShotDef, f: number, side = 1, kAt = -1): St3 => { const p = AT
 /** the door of the one who carries a player's plate */
 const DOORP = (name: string): V3 => SPOT(CARRY[name]);
 
+/** the town hall, a new AI's banner on each cue */
+const bannersAt = (s: ShotDef, f: number, at: number[], order: Town[] = ["claude", "gpt", "grok", "gemini"]): St3 => { const n = Math.max(1, at.filter((x) => f >= x).length) - 1, st = hall(s, f, order[n]); return { ...st, cam: kick(st.cam, f, at[n], 0.9) }; };
+/** a shot moved over so its subject stands to the right of the subscribe card */
+const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, dx, 0, 0), look: add(st.cam.look, dx, 0, 0) } });
+
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the hook ----------------
-  // The Heisman Trophy is handed out Saturday night.: the mayor with a plain gold cup
-  hook: (s, f) => { const st = mayor(s, f, "cup", "smile", {}, 1, -1, 0.93, 0.8), p = HALL; return { ...st, cam: kick(move({ pos: add(p, 0.6, 1.4, -5.6), look: add(p, 0, 1.2, 0), fov: 46, roll: 0.04 }, { pos: add(p, 0.3, 1.35, -4.4), look: add(p, 0, 1.2, 0), fov: 44, roll: 0.03 }, f, 0, 40, smooth, 0), f, W(0, "saturday"), 0.8) }; },
-  // The betting favorite is Ohio State receiver Jeremiah Smith.: Smith's plate
-  hFav: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "smile", {}, -1, W(0, "jeremiah")),
-  // So we gave 4 AIs...: the town hall, each AI's banner in turn
+  // Which team played the hardest schedule in college football this season?
+  hook: (s, f) => boardAll(s, f, Q(f >= W(0, "hardest") ? [1, 2] : []), {}, 1, W(0, "hardest")),
+  // We asked 4 AIs.: the town hall, each AI's banner in turn
   hAIs: (s, f) => banners(s, f),
-  // ...nothing but the stats, and asked who should win.: the librarian with the season file
-  hStats: (s, f) => filer(s, f, 1, W(0, "stats")),
-  // Not one of them picked him.: Smith's plate again (no answer of the 24 has him first)
-  hNone: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "dazed", {}, 1, W(0, "one"), 5.2),
+  // 3 said Texas.: Texas's plate
+  hTex: (s, f) => holder(s, f, "Texas", DOORP("Texas"), "grin", {}, 1, W(0, "texas")),
+  // One picked a team that went 3 and 9.: Purdue's plate
+  hPur: (s, f) => holder(s, f, "Purdue", DOORP("Purdue"), "dazed", {}, -1, Wn(0, "3", 2)),
 
   // ---------------- the set-up ----------------
-  // Here's the setup.: down the main street, everyone on their doorstep
-  setup: (s, f) => street(s, f, -1),
-  // Question 1 is blind.
-  q1: (s, f) => boardAll(s, f, Q1(f >= W(1, "blind") ? [0] : []), {}, 1, W(1, "blind"), []),
-  // Every AI gets the same file:
-  file: (s, f) => filer(s, f, -1, W(1, "file")),
-  // ...the season stats of 262 players...: what is in the file, on the board
-  stats: (s, f) => boardAll(s, f, FILE(f >= W(1, "262") ? [0, 1] : [1]), {}, 1, W(1, "262"), []),
-  // ...and each team's record.
-  recs: (s, f) => boardAll(s, f, FILE([2]), {}, -1, W(1, "record"), []),
-  // No polls. No rankings.
-  noA: (s, f) => boardAll(s, f, NOTIN(f >= Wn(1, "no", 2) ? [1] : [0]), {}, 1, Wn(1, "no", 2), []),
-  // No betting odds. And no list of finalists.
-  noB: (s, f) => boardAll(s, f, NOTIN(f >= Wn(1, "no", 4) ? [3] : [2]), {}, -1, Wn(1, "no", 4), []),
-  // The job: name your own top 4.: the empty ballot, the town looking up at it
-  job: (s, f) => boardAll(s, f, BLANK, {}, 1, W(1, "top")),
-  // Question 2, in a fresh chat:
-  q2: (s, f) => boardAll(s, f, Q2(f >= W(2, "fresh") ? [0] : []), {}, -1, W(2, "fresh"), []),
-  // ...here are the 4 real finalists, and every game they played.
-  q2b: (s, f) => boardAll(s, f, Q2(f >= W(2, "every") ? [2] : [1]), {}, 1, W(2, "every"), []),
-  // Who wins?: the cup
-  q2c: (s, f) => mayor(s, f, "cup", "set", {}, -1, W(2, "wins"), 0.93, 0.8),
-  // We asked each question 3 times.: the town hall, each AI's banner in turn
-  q2d: (s, f) => banners(s, f),
-  // You'll see each AI's first answer.
-  q2e: (s, f) => boardAll(s, f, HOW([2]), {}, 1, W(2, "first"), []),
+  // Each AI got all 901 games of the season.: the librarian with the season file
+  file: (s, f) => filer(s, f, 1, W(1, "901")),
+  // No polls. No rankings. Just scores.
+  no: (s, f) => boardAll(s, f, NOTIN(f >= Wn(1, "no", 2) ? [1] : [0]), {}, -1, Wn(1, "no", 2), []),
 
-  // ---------------- the real finalists ----------------
-  // The real finalists:: the four names
-  real: (s, f) => boardAll(s, f, REAL(), {}, 1, W(3, "finalists")),
-  // Jeremiah Smith.
-  fSmith: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "smile", {}, -1, W(3, "smith")),
-  // Utah quarterback Devon Dampier.
-  fDamp: (s, f) => holder(s, f, "Dampier", DOORP("Dampier"), "smile", {}, 1, W(3, "dampier")),
-  // Miami quarterback Darian Mensah.
-  fMens: (s, f) => holder(s, f, "Mensah", DOORP("Mensah"), "smile", {}, -1, W(3, "mensah")),
-  // And Wake Forest quarterback Gio Lopez.
-  fLopez: (s, f) => holder(s, f, "Lopez", DOORP("Lopez"), "smile", {}, 1, W(3, "lopez")),
+  // ---------------- Texas ----------------
+  // Claude, GPT and Grok said Texas.
+  tex: (s, f) => boardAll(s, f, PICKS(f >= W(2, "texas") ? [0, 1, 2] : []), {}, 1, W(2, "texas"), []),
+  // It played Georgia, Tennessee, Ohio State, Oklahoma, Florida and Ole Miss.
+  texList: (s, f) => { const at = [W(2, "georgia"), W(2, "tennessee"), W(2, "ohio"), W(2, "oklahoma"), W(2, "florida"), W(2, "ole")], k = Math.max(1, at.filter((x) => f >= x).length) - 1; return boardAll(s, f, TEXP(f >= at[0] ? [k] : []), {}, -1, at[k], []); },
+  // And still finished 10 and 3.: Texas's plate
+  tex103: (s, f) => holder(s, f, "Texas", DOORP("Texas"), "grin", {}, 1, W(2, "10")),
 
-  // ---------------- question 1, blind: GPT-6.1 Terra ----------------
-  // Question 1. GPT was the only AI to put Smith on its ballot.: the dive lands on GPT's ballot
-  gpt: (s, f) => boardAll(s, f, ob("gpt", f >= W(4, "smith") ? [3] : []), GP, 1, W(4, "smith")),
-  // Dampier first. Mensah second. Smith third.
-  pList: (s, f) => boardAll(s, f, ob("gpt", [f >= Wn(4, "smith", 2) ? 3 : f >= W(4, "mensah") ? 2 : 1]), GP, -1, f >= Wn(4, "smith", 2) ? Wn(4, "smith", 2) : f >= W(4, "mensah") ? W(4, "mensah") : W(4, "dampier")),
-  // Its fourth pick: Duke running back Nate Sheppard, who scored 25 touchdowns.
-  pShep: (s, f) => holder(s, f, "Sheppard", HALL, "smile", GP, 1, W(4, "nate")),
-  pShep2: (s, f) => holder(s, f, "Sheppard", HALL, "grin", GP, -1, W(4, "25"), 5.0),
+  // ---------------- Purdue ----------------
+  // Gemini said Purdue. 3 and 9.: its line on the page, then Purdue's record beside it
+  gem: (s, f) => boardAll(s, f, f >= W(3, "3") ? PICKS39([3]) : PICKS(f >= W(3, "purdue") ? [3] : []), GM, 1, f >= W(3, "3") ? W(3, "3") : W(3, "purdue"), []),
+  // Its reason: Purdue played 5 teams that won at least 10 games.
+  pWhy: (s, f) => boardAll(s, f, PURP(f >= W(3, "5") ? [0, 1, 2, 3, 4] : []), GM, 1, W(3, "5"), []),
+  // Wake Forest. Notre Dame. Indiana. UCLA. And Iowa.
+  pList: (s, f) => { const at = [W(3, "wake"), W(3, "notre"), W(3, "indiana"), W(3, "ucla"), W(3, "iowa")], k = Math.max(1, at.filter((x) => f >= x).length) - 1; return boardAll(s, f, PURP([k]), GM, -1, at[k], []); },
+  // It lost to all 5.: Purdue's plate
+  pLost: (s, f) => holder(s, f, "Purdue", DOORP("Purdue"), "dazed", GM, 1, W(3, "all"), 5.0),
+  // We asked Gemini 2 more times. Purdue. And Purdue.
+  again: (s, f) => { const at = [s.a, W(4, "purdue"), Wn(4, "purdue", 2)], n = Math.max(1, at.filter((x) => f >= x).length); return boardAll(s, f, GEM3(n, [n - 1]), GM, 1, n > 1 ? at[n - 1] : -1, []); },
 
-  // ---------------- Claude Haiku 5.5 ----------------
-  // Claude also had Dampier first.
-  claude: (s, f) => boardAll(s, f, ob("claude", f >= W(5, "dampier") ? [1] : []), CL, 1, W(5, "dampier")),
-  // Its reason: 45 total touchdowns, for a team that went 13 and 0.
-  cWhy: (s, f) => boardAll(s, f, CWHY(f >= W(5, "45") ? [1] : [0]), CL, -1, W(5, "45"), []),
-  cWhy2: (s, f) => boardAll(s, f, CWHY([2]), CL, 1, W(5, "13"), []),
-  // Mensah second.
-  cMens: (s, f) => boardAll(s, f, ob("claude", [2]), CL, 1, W(5, "mensah")),
-  // And third, a player who isn't a finalist at all: Georgia quarterback Gunner Stockton.
-  cThird: (s, f) => boardAll(s, f, ob("claude", [3]), CL, -1, W(5, "isn't")),
-  cStock: (s, f) => holder(s, f, "Stockton", HALL, "smile", CL, 1, W(5, "gunner")),
-
-  // ---------------- Gemini 4 Hydrogen ----------------
-  // Gemini put Mensah first.
-  gemini: (s, f) => boardAll(s, f, ob("gemini", f >= W(6, "mensah") ? [1] : []), GM, 1, W(6, "mensah")),
-  // Its reason: turnovers. Dampier gave the ball away 12 times. Mensah, 4.
-  mWhy: (s, f) => boardAll(s, f, TURN([]), GM, -1, W(6, "turnovers"), []),
-  mTurn: (s, f) => boardAll(s, f, TURN(f >= Wn(6, "mensah", 2) ? [2, 3] : f >= W(6, "12") ? [0, 1] : []), GM, 1, f >= Wn(6, "mensah", 2) ? Wn(6, "mensah", 2) : W(6, "12"), []),
-  // Stockton made Gemini's ballot too.
-  mStock: (s, f) => boardAll(s, f, ob("gemini", [4]), GM, 1, W(6, "stockton")),
-
-  // ---------------- Grok 4.7 ----------------
-  // Grok picked 4 quarterbacks.
-  grok: (s, f) => boardAll(s, f, ob("grok"), GK, 1, W(7, "4")),
-  // Mensah, Arizona's Noah Fifita, Dampier, and Stockton again.
-  kList: (s, f) => { const at = [W(7, "mensah"), W(7, "arizona's"), W(7, "dampier"), W(7, "stockton")], n = at.filter((x) => f >= x).length || 1; return boardAll(s, f, ob("grok", [n]), GK, -1, at[n - 1]); },
-
-  // ---------------- every blind answer ----------------
-  // Now count every answer.: the whole street
-  tNow: (s, f) => street(s, f, -1, "set"),
-  // 2 of Grok's were thrown out for naming the same player twice.
-  tGrok: (s, f) => boardAll(s, f, VALID(f >= W(8, "thrown") ? [1, 2] : []), {}, 1, W(8, "thrown"), []),
-  // That leaves 10 ballots.
-  tTen: (s, f) => boardAll(s, f, VALID([0]), {}, -1, W(8, "10"), []),
-  // Gunner Stockton, who is not a finalist, is on 7 of them.: Stockton's plate at its carrier's own door
-  tStock: (s, f) => holder(s, f, "Stockton", DOORP("Stockton"), "grin", {}, 1, W(8, "7"), 5.0),
-  // Jeremiah Smith, the favorite, is on 3.
-  tSmith: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "dazed", {}, -1, W(8, "3"), 5.0),
-  // All 3 are GPT's.
-  tGpt: (s, f) => boardAll(s, f, SMITH3([0]), {}, 1, W(8, "gpt's"), []),
-
-  // ---------------- question 2: the four real finalists ----------------
-  // Question 2. Now each AI sees the 4 real finalists, game by game.
-  two: (s, f) => boardAll(s, f, Q2([1, 2]), {}, -1, W(9, "2"), []),
-  twoB: (s, f) => boardAll(s, f, REAL(), {}, 1, W(9, "4")),
-  // 3 of the 4 picked Devon Dampier.: Dampier's plate and the cup
-  three: (s, f) => champ(s, f, "Dampier", {}, -1, W(9, "devon")),
-  // And all 3 named the same game as his best: the Big 12 title game.
-  game: (s, f) => boardAll(s, f, GAME(f >= W(9, "big") ? [0] : []), {}, 1, W(9, "big"), []),
-  // 401 yards passing. 4 touchdown passes.
-  g401: (s, f) => boardAll(s, f, GAME(f >= Wn(9, "4", 3) ? [3] : [2]), {}, -1, f >= Wn(9, "4", 3) ? Wn(9, "4", 3) : W(9, "401"), []),
-  // And a one-point win over Texas Tech.: Dampier's plate
-  gWin: (s, f) => holder(s, f, "Dampier", DOORP("Dampier"), "grin", {}, 1, W(9, "one-point"), 5.0),
-
-  // ---------------- Claude's answer to question 2 ----------------
-  // Claude picked Darian Mensah.
-  cPick: (s, f) => boardAll(s, f, fb("claude", f >= W(10, "darian") ? [1] : []), CL, 1, W(10, "darian")),
-  // Its case: 36 touchdown passes, and only 4 interceptions.: Mensah's plate
-  cCase: (s, f) => holder(s, f, "Mensah", HALL, "grin", CL, -1, W(10, "36")),
-  // But we asked Claude 2 more times. Both times, it said Dampier.
-  cAgain: (s, f) => boardAll(s, f, CL3(f >= W(10, "both") ? [1, 2] : [0]), CL, 1, W(10, "both"), []),
-
-  // ---------------- blind against shown the games ----------------
-  // So, blind, Gemini and Grok had Mensah first.: their two blind ballots
-  fBlind: (s, f) => { const [n, f0] = beat(s, f, 2), tw = (["gemini", "grok"] as Town[])[n]; return boardAll(s, f, ob(tw, [1]), { town: tw }, 1, n ? f0 : W(11, "mensah")); },
-  // Once they saw the games, both switched to Dampier.: their two rankings of the finalists
-  fSeen: (s, f) => { const [n, f0] = beat(s, f, 2), tw = (["gemini", "grok"] as Town[])[n]; return boardAll(s, f, fb(tw, [1]), { town: tw }, -1, n ? f0 : W(11, "both")); },
-  // Claude went the other way.: its blind ballot (Dampier first), then its ranking (Mensah first)
-  fClaude: (s, f) => { const [n, f0] = beat(s, f, 2); return boardAll(s, f, n ? fb("claude", [1]) : ob("claude", [1]), CL, 1, n ? f0 : W(11, "other")); },
-
-  // ---------------- Smith ----------------
-  // And Jeremiah Smith?
-  sSmith: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "set", {}, 1, W(12, "smith")),
-  // 94 catches. 1,572 yards. 20 touchdowns.
-  sNums: (s, f) => boardAll(s, f, SMITH([f >= W(12, "20") ? 2 : f >= W(12, "1,572") ? 1 : 0]), {}, -1, f >= W(12, "20") ? W(12, "20") : f >= W(12, "1,572") ? W(12, "1,572") : W(12, "94"), []),
-  // 3 AIs still ranked him last of the 4.: Claude's, Grok's and Gemini's rankings, the last place marked
-  sLast: (s, f) => { const [n, f0] = beat(s, f, 3), tw = (["claude", "grok", "gemini"] as Town[])[n]; return boardAll(s, f, fb(tw, [4]), { town: tw }, 1, n ? f0 : W(12, "last")); },
-  // All 3 gave the same reason: Ohio State went 8 and 4.: Ohio State's plate
-  sWhy: (s, f) => holder(s, f, "Ohio State", DOORP("Smith"), "dazed", {}, -1, W(12, "8"), 5.0),
-  // Only GPT had him higher. Third.
-  sGpt: (s, f) => boardAll(s, f, fb("gpt", [3]), GP, 1, W(12, "third")),
-
-  // ---------------- every answer to question 2 ----------------
-  // Across all 12 answers to question 2, Dampier won 10.
-  aAll: (s, f) => boardAll(s, f, TALLY2(f >= W(13, "dampier") ? [0] : []), {}, 1, W(13, "10"), []),
-  // Mensah, 2. Smith, 0.
-  aMens: (s, f) => boardAll(s, f, TALLY2(f >= W(13, "smith") ? [2] : [1]), {}, -1, f >= W(13, "smith") ? W(13, "smith") : W(13, "mensah"), []),
-  // He finished last in 11 of the 12.
-  aLast: (s, f) => holder(s, f, "Smith", DOORP("Smith"), "dazed", {}, 1, W(13, "11"), 5.2),
+  // ---------------- the count ----------------
+  // So we counted. Texas's opponents won 99 games. The most in the country.
+  cTex: (s, f) => boardAll(s, f, COUNT(f >= W(5, "most") ? [0, 1] : f >= W(5, "99") ? [0] : []), {}, -1, f >= W(5, "most") ? W(5, "most") : W(5, "99"), []),
+  // But Purdue's opponents won 69 percent of theirs. The highest rate in the country.
+  cPur: (s, f) => boardAll(s, f, COUNT(f >= W(5, "highest") ? [2, 3] : f >= W(5, "69") ? [2] : []), {}, 1, f >= W(5, "highest") ? W(5, "highest") : W(5, "69"), []),
 
   // ---------------- the close ----------------
-  // The real winner is announced Saturday night.: the cup
-  lDate: (s, f) => mayor(s, f, "cup", "smile", {}, -1, W(14, "saturday"), 0.93, 0.8),
-  // So... are the AIs right about Devon Dampier?: Dampier's plate, to the right of where the subscribe card's character walks in
-  end: (s, f) => { const st = holder(s, f, "Dampier", DOORP("Dampier"), "grin", {}, 1, W(14, "devon"), 5.2), c = st.cam!; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; },
-  // Or does Jeremiah Smith win it anyway?: Smith's plate at its carrier's own door, to the right of the subscribe card
-  endSm: (s, f) => { const st = holder(s, f, "Smith", DOORP("Smith"), "smile", {}, -1, W(14, "jeremiah"), 5.2), c = st.cam!; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; },
+  // So... which schedule is harder?
+  endQ: (s, f) => boardAll(s, f, Q([1, 2]), {}, 1, W(6, "harder"), []),
+  // The one Texas survived?: Texas's plate, to the right of where the subscribe card's character walks in
+  end: (s, f) => aside(holder(s, f, "Texas", DOORP("Texas"), "grin", {}, -1, W(6, "texas"), 5.2)),
+  // Or the one that buried Purdue?: Purdue's plate
+  end2: (s, f) => aside(holder(s, f, "Purdue", DOORP("Purdue"), "dazed", {}, 1, W(6, "purdue"), 5.2)),
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
 const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
-  const board = st.board ?? (st.town ? ob(st.town) : BLANK);
+  const board = st.board ?? BLANK;
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
@@ -444,39 +295,16 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "h-date", kind: "pill", text: "SATURDAY, DEC 12", sub: "the winner is announced", f0: W(0, "saturday"), f1: B("hook"), y: 24.5, size: 62 },
-  { key: "h-fav", kind: "pill", text: "THE BETTING FAVORITE", f0: W(0, "favorite"), f1: B("hFav"), y: 24.5, size: 60 },
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hAIs"), y: 18.6 },
-  { key: "h-stats", kind: "pill", text: "STATS ONLY", sub: "and team records", f0: W(0, "stats"), f1: B("hStats"), y: 24.5, size: 84 },
-  { key: "h-none", kind: "stamp", text: "NOT ONE", f0: W(0, "one"), f1: B("hNone"), y: 24, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "f-smith", kind: "pill", text: "JEREMIAH SMITH", sub: "Ohio State receiver", f0: W(3, "jeremiah") + 3, f1: B("fSmith"), y: 24.5, size: 66 },
-  { key: "f-damp", kind: "pill", text: "DEVON DAMPIER", sub: "Utah quarterback", f0: W(3, "devon"), f1: B("fDamp"), y: 24.5, size: 66 },
-  { key: "f-mens", kind: "pill", text: "DARIAN MENSAH", sub: "Miami quarterback", f0: W(3, "darian"), f1: B("fMens"), y: 24.5, size: 66 },
-  { key: "f-lopez", kind: "pill", text: "GIO LOPEZ", sub: "Wake Forest quarterback", f0: W(3, "gio"), f1: B("fLopez"), y: 24.5, size: 66 },
-  // whose answer is on screen, all through each AI's part
-  { key: "t-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpt"), f1: B("pShep"), y: 18.2, bg: AI_COL.gpt },
-  { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("claude"), f1: B("cStock"), y: 18.2, bg: AI_COL.claude },
-  { key: "t-gemini", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gemini"), f1: B("mStock"), y: 18.2, bg: AI_COL.gemini },
-  { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("kList"), y: 18.2, bg: AI_COL.grok },
-  { key: "t-claude2", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("cPick"), f1: B("cAgain"), y: 18.2, bg: AI_COL.claude },
-  { key: "t-gpt2", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("sGpt"), f1: B("sGpt"), y: 18.2, bg: AI_COL.gpt },
-  // the AIs' own picks and the numbers behind them
-  { key: "p-not", kind: "stamp", text: "NOT A FINALIST", f0: W(4, "duke"), f1: B("pShep"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 96 },
-  { key: "p-shep", kind: "pill", text: "25 TOUCHDOWNS", sub: "GPT's fourth pick", f0: W(4, "25"), f1: B("pShep"), y: 24.5, size: 72 },
-  { key: "c-stock", kind: "pill", text: "NOT A FINALIST", sub: "Claude's third pick", f0: Af("cStock") + 6, f1: B("cStock"), y: 24.5, size: 66 },
-  { key: "t-stock", kind: "stamp", text: "7 OF 10", f0: W(8, "7"), f1: B("tStock"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
-  { key: "t-stock0", kind: "pill", text: "NOT A FINALIST", f0: W(8, "not"), f1: W(8, "7"), y: 24.5, size: 66 },
-  { key: "t-smith0", kind: "pill", text: "THE FAVORITE", f0: W(8, "favorite"), f1: W(8, "3"), y: 24.5, size: 66 },
-  { key: "t-smith", kind: "stamp", text: "3 OF 10", f0: W(8, "3"), f1: B("tSmith"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "q-three", kind: "chips", text: "GPT|GROK|GEMINI", f0: W(9, "3"), f1: B("three"), y: 27 },
-  { key: "q-win", kind: "pill", text: "34-33", sub: "Utah over Texas Tech", f0: W(9, "one-point"), f1: B("gWin"), y: 24.5, size: 104 },
-  { key: "c-case", kind: "pill", text: "36 TD PASSES", sub: "4 interceptions", f0: W(10, "36"), f1: B("cCase"), y: 24.5, size: 76 },
-  { key: "s-rec", kind: "pill", text: "8-4", sub: "Ohio State's record", f0: W(12, "8"), f1: B("sWhy"), y: 24.5, size: 104 },
-  { key: "a-last", kind: "stamp", text: "LAST: 11 OF 12", f0: W(13, "11"), f1: B("aLast"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 100 },
-  { key: "l-date", kind: "pill", text: "SATURDAY, DEC 12", sub: "the real winner", f0: W(14, "saturday"), f1: B("lDate"), y: 24.5, size: 62 },
+  { key: "h-tex", kind: "chips", text: "CLAUDE|GPT|GROK", f0: Af("hTex") + 5, f1: B("hTex"), y: 24.5 },
+  { key: "h-pur", kind: "stamp", text: "3-9", f0: Wn(0, "3", 2), f1: B("hPur"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 160 },
+  { key: "f-901", kind: "pill", text: "901 GAMES", sub: "every result of the season", f0: W(1, "901"), f1: B("file"), y: 24.5, size: 92 },
+  { key: "t-103", kind: "stamp", text: "10-3", f0: W(2, "10"), f1: B("tex103"), y: 24, rot: -3, bg: GREEN, fg: "#ffffff", size: 160 },
+  { key: "t-gem", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gem"), f1: B("again"), y: 18.2, bg: AI_COL.gemini },
+  { key: "p-lost", kind: "stamp", text: "LOST ALL 5", f0: W(3, "all"), f1: B("pLost"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 110 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
 export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void pair; void GREEN; void deptCam;
+void expo; void t; void pair; void GREEN; void deptCam; void NAVY; void TOWN; void champ; void mayor; void CL; void GP; void GK; void bannersAt; void street; void DARK;
