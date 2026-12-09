@@ -53,3 +53,14 @@ pack writes them, "toughest" equal to rank 1, `best_at_the_top` and `deepest` ea
   same choice ("3 of 3"). If a model's try 1 is not valid, the video says so and shows its first valid try.
 - The reasons a model writes can contain slips. A quoted reason is checked against the pack before it is used.
 - The video says the AIs saw results only, and that this is one setup, not a leaderboard of the models.
+
+## Run conf-toughest-1 (Dec 8 2026): only Claude answered
+`experiments/runs/conf-toughest-1/`: Claude Haiku 5.5 (called straight from Anthropic) gave three valid answers. All
+nine calls to GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen failed without an answer: Kie.ai's address did not
+resolve (`Name or service not known`; a public DNS lookup at 00:50 UTC on Dec 9 returned "no such domain" for
+`kie.ai` itself). Nothing was charged for them; the run cost $0.03. The runner now checks the address before it asks
+anything (`kie_reachable` in bracket.py) and stops without using up the run name.
+
+The three missing models are asked under a new run name with the same prompt (the same SHA-256,
+`16941329b80577e3...`); Claude's three answers stand and are not asked again. The video's rules above apply to each
+model's own tries.
