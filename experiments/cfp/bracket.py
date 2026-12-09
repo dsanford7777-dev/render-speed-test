@@ -20,6 +20,9 @@ Heisman Trophy, each asked in its own fresh call (see heisman.py and README-heis
 A fourth, "conference" (season folder conf-2026): rank the ten conferences from toughest to least tough, from game
 results alone (see conference.py and README-conference.md).
 
+A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
+exhibits from one evidence sheet (see christmas.py and README-christmas.md).
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -389,13 +392,13 @@ def main():
     ap.add_argument("--kie-wait-minutes", type=float, default=20)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--format", choices=["cfp12", "cfp12nr", "cfp24", "heisman", "conference"], help='default: "format" in bracket.json at the repo root, else cfp12')
+    ap.add_argument("--format", choices=["cfp12", "cfp12nr", "cfp24", "heisman", "conference", "christmas"], help='default: "format" in bracket.json at the repo root, else cfp12')
     a = ap.parse_args()
     if not a.format:
         cfg = os.path.join(HERE, "..", "..", "bracket.json")
         a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
-        if a.format not in ("cfp12", "cfp12nr", "cfp24", "heisman", "conference"):
-            sys.exit('bracket.json "format" must be "cfp12", "cfp12nr", "cfp24", "heisman" or "conference"')
+        if a.format not in ("cfp12", "cfp12nr", "cfp24", "heisman", "conference", "christmas"):
+            sys.exit('bracket.json "format" must be "cfp12", "cfp12nr", "cfp24", "heisman", "conference" or "christmas"')
     kie_reachable(a)
     if a.format == "heisman":
         return run_heisman(a)
@@ -403,6 +406,10 @@ def main():
         sys.path.insert(0, HERE)
         import conference
         return conference.run(a, sys.modules[__name__])
+    if a.format == "christmas":
+        sys.path.insert(0, HERE)
+        import christmas
+        return christmas.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
