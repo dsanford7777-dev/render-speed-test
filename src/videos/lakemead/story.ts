@@ -221,8 +221,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // They were rescued hours later.: late light, the Park Service launch coming alongside the rafts
   rescue: (s, f) => { const lp = LAUNCH_AT(f, s), m = L3(RAFT1, RAFT2, 0.5);
     return { light: "late", dof: 0, focus: add(m, 0, 0.8, 0), rafts: raftsAt(f), people: crew(f, "smile", 1, true), launch: { p: lp, yaw: Math.PI * 0.85 }, ring: { c: [PX, STOP_Z], r: 20, s: 0.25 },
-      cam: mv(s, f, { pos: add(m, -8.5, 4.2, -11), look: add(m, 1.6, 0.4, 2.2), fov: 50, roll: -0.03 }, { pos: add(m, -8, 4.0, -10.2), look: add(m, 1.6, 0.4, 2.2), fov: 50, roll: 0.02 }),
-      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the launch", add(lp, 0, 1.2, 0), 2]] }; },
+      cam: mv(s, f, { pos: add(m, -8.5, 4.2, -11), look: add(m, 1.6, 0.4, 2.2), fov: 54, roll: -0.03 }, { pos: add(m, -8.3, 4.1, -10.7), look: add(m, 1.6, 0.4, 2.2), fov: 54, roll: 0.02 }),
+      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the launch", add(lp, 0, 2.0, 0), 1.5]] }; },
   // The worst injury? One broken arm.: the five men aboard the launch, safe, Rico in front
   arm: (s, f) => { const lp = add(RAFT1, 4, 0.02, -6), deck = (x: number, z: number): V3 => add(lp, x, 0.06, z);
     // the launch's bow points away to -x (yaw pi): the open cockpit is on its +x side; the men stand there in two rows
