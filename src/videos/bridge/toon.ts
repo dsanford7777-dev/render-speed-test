@@ -28,7 +28,7 @@ export type Outfit = {
   /** no sweat drop beside a "nervous" face (it reads as a blue bead stuck on a helmet) */ noDrop?: boolean;
   /** arm colour (default: the jacket darkened toward the ink) */ sleeve?: string;
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
-  /** hat "m1": an officer's two white bars on the front of the helmet */ bars?: boolean;
+  /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -579,8 +579,12 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const deg = (a * 180) / Math.PI;
     if (side) p.poly(R([[hx + 30 * u, yb - 2 * u], [hx + 66 * u, yb + 6 * u], [hx + 30 * u, yb + 5 * u]]), "#16171b", ow);
     else {
+      if (o.bars) { // a captain: two silver bars on the cap's front, no cockade (Lake Mead review: a crescent badge read as no rank)
+        const cy0 = yb - 0.55 * ht; for (const dx of [-6, 6]) p.band(R([[hx + dx * u, cy0 - 8 * u], [hx + dx * u, cy0 + 8 * u]]), "#f4f1ea", 6.5 * u, 1.6 * u);
+      } else {
       const [kx, ky] = R([[hx, yb - bandH / 2 + 1 * u]])[0];
       p.ell(kx, ky, 4.5 * u, 4.5 * u, o.buttons ?? "#e8c45a", 1.6 * u, 0, 360, deg);
+      }
       const [px, py] = R([[hx + 3 * u * facing, yb + 1.5 * u]])[0];
       p.ell(px, py, 33 * u, 0.06 * HH, "#16171b", ow, 0, 180, deg);
     }
@@ -712,6 +716,9 @@ export type FrontOpts = {
    *  crouch before a hop, tucked legs in the air and the landing (Sinks review 8: a jump drawn with straight standing legs
    *  read as hovering) */
   crouch?: number;
+  /** a broken arm (front view, stand): the left forearm folded across the chest in a cloth sling of this colour, knotted at
+   *  the right shoulder (Lake Mead review: "one broken arm" needs the arm in a sling) */
+  armSling?: string;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -815,6 +822,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   else {
     const reach = (side: number, H: P2): Arm => { const S = sh(side), mx = (S[0] + H[0]) / 2, my = (S[1] + H[1]) / 2, d = Math.hypot(H[0] - S[0], H[1] - S[1]), bend = Math.max(0, 0.55 * HH - d * 0.3);
       return { pts: [S, [mx + side * bend * 0.5, my + bend], H], front: !back }; };
+    if (opts.armSling) { const S = sh(-1); arms.push({ pts: [S, [tcx - 1.12 * T.a - 4 * u, S[1] + 0.5 * HH], [tcx + 0.42 * T.a, S[1] + 0.42 * HH]], front: true }); } else
     if (hands?.l) arms.push(reach(-1, hands.l)); else
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (hands?.r) arms.push(reach(1, hands.r));
@@ -896,6 +904,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (mode !== "sling") p.ell(HK[0], HK[1] + 0.05 * HH, 6.5 * u, 6.5 * u, opts.harness, 1.6 * u);
   }
   // in front of the body: hands holding props
+  if (opts.armSling) { // the strap from the right shoulder down to the cradle round the folded forearm, then the cradle over it
+    const S = sh(-1), y0 = S[1] + 0.42 * HH, xl = tcx - 1.12 * T.a - 10 * u, xr = tcx + 0.5 * T.a;
+    p.band([[tcx + 0.7 * T.a, chin + 0.06 * HH], [xr - 4 * u, y0 - 0.1 * HH]], opts.armSling, 9 * u, 1.6 * u, "round");
+    p.band([[tcx - 0.55 * T.a, chin + 0.06 * HH], [xl + 8 * u, y0 - 0.04 * HH]], opts.armSling, 9 * u, 1.6 * u, "round");
+  }
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
@@ -910,6 +923,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
     }
+  }
+  if (opts.armSling) { // the cradle: a cloth trough under and round the folded forearm, the hand peeking out past it
+    const S = sh(-1), y0 = S[1] + 0.42 * HH, xl = tcx - 1.12 * T.a - 10 * u, xr = tcx + 0.5 * T.a;
+    p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
   }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];

@@ -56,7 +56,7 @@ export const LakeMead: React.FC = () => {
       <Captions />
       {/* card top at about 20 % (below YouTube's top band); the mascot (Sinks review 8) stands beside the card, big enough and high
           enough (feet at 47 %, on the far grass) that the button is within one normal arm's reach: no jump, nothing hovering */}
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop />
+      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn />
       {voice ? <Audio src={staticFile("lakemead/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
