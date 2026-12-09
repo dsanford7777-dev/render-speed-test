@@ -1,6 +1,6 @@
 [
-  {"channel": "ai", "videoId": "5wZ2V4rU5KM", "action": "reply", "author": "@tfjohnson55", "commentId": "UgyAJJ6w7aivq45ngs54AaABAg", "text": "Ha, I'll take it", "dryRun": true},
-  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@keinlieb3818", "commentId": "UgxmqcSZjuX_9zSKfNV4AaABAg", "again": true, "text": "@keinlieb3818 Good luck to the Utes. We'll find out soon enough", "dryRun": true},
-  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@DrewBreezy1234fifth", "commentId": "UgyJTFFyXbu3m2ubH4V4AaABAg", "again": true, "text": "@DrewBreezy1234fifth Don't tell Claude, it'll go to its head", "dryRun": true},
-  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@stevencraven4897", "commentId": "UgwCUEeCt2Y5rCzaBLx4AaABAg", "again": true, "text": "@stevencraven4897 It sure moved Utah. With the polls out, all four had them at 1", "dryRun": true}
+  {"channel": "ai", "videoId": "5wZ2V4rU5KM", "action": "reply", "author": "@tfjohnson55", "commentId": "UgyAJJ6w7aivq45ngs54AaABAg", "text": "Ha, I'll take it"},
+  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@keinlieb3818", "commentId": "UgxmqcSZjuX_9zSKfNV4AaABAg", "again": true, "text": "@keinlieb3818 Good luck to the Utes. We'll find out soon enough"},
+  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@DrewBreezy1234fifth", "commentId": "UgyJTFFyXbu3m2ubH4V4AaABAg", "again": true, "text": "@DrewBreezy1234fifth Don't tell Claude, it'll go to its head"},
+  {"channel": "ai", "videoId": "RQXshRzJNPw", "action": "reply", "author": "@stevencraven4897", "commentId": "UgwCUEeCt2Y5rCzaBLx4AaABAg", "again": true, "text": "@stevencraven4897 It sure moved Utah. With the polls out, all four had them at 1"}
 ]
