@@ -430,7 +430,7 @@
     "strip": "RIVERS, RIVERA, PETRINO: BOTTOM 4",
     "focus": [
       0.5,
-      0.47
+      0.45
     ]
   },
   "HiresRivers": {
@@ -449,7 +449,7 @@
     "strip": "NC STATE: NO GRADE ABOVE C+",
     "focus": [
       0.5,
-      0.47
+      0.39
     ]
   },
   "HiresFsu": {
@@ -472,7 +472,7 @@
     "strip": "BEST HIRE OR BIGGEST GAMBLE?",
     "focus": [
       0.5,
-      0.47
+      0.39
     ]
   }
 }
