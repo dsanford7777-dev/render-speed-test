@@ -908,7 +908,7 @@ export const ITEMS = (): Item[] => ([
   pill("c2-i", "SEEDS 3 TO 7", "all 12, no rankings", W(61, "seeds"), B("c2b"), 70),
   pill("c3-t", "LEFT OUT ONCE", "Grok, try 1", W(62, "left"), B("c3b"), 66),
   pill("c4-n", "7 OF 12", "New Mexico, no rankings", W(63, "7"), B("c4b")),
-  pill("c7-s", "6 - 6", "champions, no rankings", W(66, "utah"), B("c7b"), 96),
+  { ...pill("c7-s", "6 - 6", "champions, no rankings", W(66, "utah"), B("c7b"), 96), y: 18 },
   pill("c8-g", "6 OF 6", "champion: Georgia", W(67, "6"), B("c8b")),
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the frame with a margin, at its largest pop-in size
