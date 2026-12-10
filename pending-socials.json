@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "2iYbUqygByE",
+    "release": "Dream-20261210-1845",
+    "asset": "Dream.mp4",
+    "publishAt": "2026-12-22T16:00:00Z",
+    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts",
+    "caption": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai\n\nCould the national champions beat the worst team in the NFL? We gave four AIs the 2017 Alabama team that won the national title and the 2017 Cleveland Browns, who went 0-16. Every AI coached both teams, once each, against a different AI.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
