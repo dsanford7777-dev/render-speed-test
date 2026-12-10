@@ -196,7 +196,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the bill", bill, 0.1], ["the banker", head(BK), 0.25], ["the manager", head(MG), 0.25]] }; },
   // Then, on a single night in January 1919...: plant 1 at night under the stars, quiet; a first glow in its windows at the end
   night: (s, f) => { const u = u01(s, f);
-    return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: u > 0.65 ? [[add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]] : [],
+    return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: [[add(P1F, 1.5, 4.6, -7.5), 70], [add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]],
       cam: mv(s, f, { pos: add(P1F, 14, 3.5, -30), look: add(P1F, -2, 5, 5), fov: 46, roll: 0.02 }, { pos: add(P1F, 13, 3.4, -28), look: add(P1F, -2, 5, 5), fov: 46, roll: -0.02 }),
       subjects: [["the plant", add(P1F, 0, 4, 0), 3]] }; },
   // ...fires tore through two rival diamond plants.: from high and far back, plant 1 burning in front and its rival, plant 2,
@@ -218,15 +218,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(EN, 0.0, 1.8, -11.6), look: add(EN, 0.0, 1.25, 0), fov: 50, roll: 0.02 }, { pos: add(EN, 0.0, 1.8, -11.2), look: add(EN, 0.0, 1.25, 0), fov: 50, roll: -0.02 }),
       subjects: [["the burning engine", add(EN, -1.6, 1.4, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
   // In 1924, a worker dug up a 40-carat...: the worker digging in the field, both hands on his shovel, the blade in the soil
-  dig: (s, f) => { const u = u01(s, f), dip = 0.08 * Math.sin(u * PI * 2), bl = add(DG, -0.15, -0.22 + dip, -0.62), gp = add(DG, -0.08, 1.1 + dip, -0.24);
+  dig: (s, f) => { const u = u01(s, f), dip = 0.08 * Math.sin(u * PI * 2), bl = add(DG, -0.15, -0.09 + dip, -0.62), gp = add(DG, -0.08, 1.1 + dip, -0.24);
     return { light: "day", dof: 0.2, focus: head(DG), people: [P("basham", DG, "smile", 0, { hw: [add(gp, 0.0, -0.02, 0), L3(gp, bl, 0.38)], heading: PI })],
       shovels: [{ a: gp, b: bl }],
-      cam: mv(s, f, { pos: add(DG, -2.6, 1.6, -4.2), look: add(DG, -0.2, 1.3, 0), fov: 46, roll: -0.02 }, { pos: add(DG, -2.45, 1.6, -4.0), look: add(DG, -0.2, 1.3, 0), fov: 46, roll: 0.02 }),
+      cam: mv(s, f, { pos: add(DG, -2.6, 2.1, -4.6), look: add(DG, -0.2, 1.05, 0), fov: 46, roll: -0.02 }, { pos: add(DG, -2.45, 2.1, -4.4), look: add(DG, -0.2, 1.05, 0), fov: 46, roll: 0.02 }),
       subjects: [["the worker", head(DG), 0.25], ["the shovel", gp, 0.2]] }; },
   // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone up beside his face, grinning
   bigstone: (s, f) => { const hd = add(DG, -0.3, 1.38, -0.2);
     return { light: "day", dof: 0.35, focus: head(DG), closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, 0.06, 0.06, -0.38), s: 0.1, spark: 0.6 }],
+      gems: [{ p: add(hd, 0.06, 0.06, -0.38), s: 0.155, spark: 0.5 }],
       cam: mv(s, f, { pos: add(DG, 0.3, 1.55, -3.9), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: 0.02 }, { pos: add(DG, 0.26, 1.55, -3.75), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: -0.01 }),
       subjects: [["the big diamond", add(hd, 0.075, 0.065, -0.45), 0.03], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, idle, its door boarded up with a CLOSED sign, from off its left side
