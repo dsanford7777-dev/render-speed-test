@@ -1,0 +1,185 @@
+{
+ "team": "2016 Cleveland Browns",
+ "record": "1-15",
+ "points_for": 264,
+ "points_against": 452,
+ "league_avg_points_per_team_game": 22.775,
+ "offense_vs_avg_nfl_team": -4.78,
+ "defense_vs_avg_nfl_team": -5.21,
+ "scores_second_source": "ESPN agrees on all games",
+ "sources": [
+  "wiki-2016-Cleveland_Browns.txt",
+  "wiki-2016-AFC-East-standings.txt",
+  "wiki-2016-AFC-North-standings.txt",
+  "wiki-2016-AFC-South-standings.txt",
+  "wiki-2016-AFC-West-standings.txt",
+  "wiki-2016-NFC-East-standings.txt",
+  "wiki-2016-NFC-North-standings.txt",
+  "wiki-2016-NFC-South-standings.txt",
+  "wiki-2016-NFC-West-standings.txt",
+  "espn-2016-cle-schedule.json"
+ ],
+ "problems": [],
+ "games": [
+  {
+   "week": 1,
+   "date": "September 11",
+   "home": false,
+   "opponent": "Philadelphia Eagles",
+   "points_for": 10,
+   "points_against": 29,
+   "opp_avg_scored": 22.938,
+   "opp_avg_allowed": 20.688
+  },
+  {
+   "week": 2,
+   "date": "September 18",
+   "home": true,
+   "opponent": "Baltimore Ravens",
+   "points_for": 20,
+   "points_against": 25,
+   "opp_avg_scored": 21.438,
+   "opp_avg_allowed": 20.062
+  },
+  {
+   "week": 3,
+   "date": "September 25",
+   "home": false,
+   "opponent": "Miami Dolphins",
+   "points_for": 24,
+   "points_against": 30,
+   "opp_avg_scored": 22.688,
+   "opp_avg_allowed": 23.75
+  },
+  {
+   "week": 4,
+   "date": "October 2",
+   "home": false,
+   "opponent": "Washington Redskins",
+   "points_for": 20,
+   "points_against": 31,
+   "opp_avg_scored": 24.75,
+   "opp_avg_allowed": 23.938
+  },
+  {
+   "week": 5,
+   "date": "October 9",
+   "home": true,
+   "opponent": "New England Patriots",
+   "points_for": 13,
+   "points_against": 33,
+   "opp_avg_scored": 27.562,
+   "opp_avg_allowed": 15.625
+  },
+  {
+   "week": 6,
+   "date": "October 16",
+   "home": false,
+   "opponent": "Tennessee Titans",
+   "points_for": 26,
+   "points_against": 28,
+   "opp_avg_scored": 23.812,
+   "opp_avg_allowed": 23.625
+  },
+  {
+   "week": 7,
+   "date": "October 23",
+   "home": false,
+   "opponent": "Cincinnati Bengals",
+   "points_for": 17,
+   "points_against": 31,
+   "opp_avg_scored": 20.312,
+   "opp_avg_allowed": 19.688
+  },
+  {
+   "week": 8,
+   "date": "October 30",
+   "home": true,
+   "opponent": "New York Jets",
+   "points_for": 28,
+   "points_against": 31,
+   "opp_avg_scored": 17.188,
+   "opp_avg_allowed": 25.562
+  },
+  {
+   "week": 9,
+   "date": "November 6",
+   "home": true,
+   "opponent": "Dallas Cowboys",
+   "points_for": 10,
+   "points_against": 35,
+   "opp_avg_scored": 26.312,
+   "opp_avg_allowed": 19.125
+  },
+  {
+   "week": 10,
+   "date": "{{dow tooltip|November 10, 2016}}",
+   "home": false,
+   "opponent": "Baltimore Ravens",
+   "points_for": 7,
+   "points_against": 28,
+   "opp_avg_scored": 21.438,
+   "opp_avg_allowed": 20.062
+  },
+  {
+   "week": 11,
+   "date": "November 20",
+   "home": true,
+   "opponent": "Pittsburgh Steelers",
+   "points_for": 9,
+   "points_against": 24,
+   "opp_avg_scored": 24.938,
+   "opp_avg_allowed": 20.438
+  },
+  {
+   "week": 12,
+   "date": "November 27",
+   "home": true,
+   "opponent": "New York Giants",
+   "points_for": 13,
+   "points_against": 27,
+   "opp_avg_scored": 19.375,
+   "opp_avg_allowed": 17.75
+  },
+  {
+   "week": 14,
+   "date": "December 11",
+   "home": true,
+   "opponent": "Cincinnati Bengals",
+   "points_for": 10,
+   "points_against": 23,
+   "opp_avg_scored": 20.312,
+   "opp_avg_allowed": 19.688
+  },
+  {
+   "week": 15,
+   "date": "December 18",
+   "home": false,
+   "opponent": "Buffalo Bills",
+   "points_for": 13,
+   "points_against": 33,
+   "opp_avg_scored": 24.938,
+   "opp_avg_allowed": 23.625
+  },
+  {
+   "week": 16,
+   "date": "{{dow tooltip|December 24, 2016}}",
+   "home": true,
+   "opponent": "San Diego Chargers",
+   "points_for": 20,
+   "points_against": 17,
+   "opp_avg_scored": 25.625,
+   "opp_avg_allowed": 26.438
+  },
+  {
+   "week": 17,
+   "date": "January 1",
+   "home": false,
+   "opponent": "Pittsburgh Steelers",
+   "points_for": 24,
+   "points_against": 27,
+   "opp_avg_scored": 24.938,
+   "opp_avg_allowed": 20.438
+  }
+ ]
+}

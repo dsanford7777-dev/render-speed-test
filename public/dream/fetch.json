@@ -1,0 +1,16 @@
+{
+ "files": {
+  "public/dream/src/espn-2016-cle-stats-site.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/5/statistics?season=2016",
+  "public/dream/src/espn-2016-cle-stats-core.json": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2016/types/2/teams/5/statistics",
+  "public/dream/src/espn-2017-cle-stats-site.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/5/statistics?season=2017",
+  "public/dream/src/espn-2017-cle-stats-core.json": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2017/types/2/teams/5/statistics",
+  "public/dream/src/espn-2019-cin-stats-site.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/4/statistics?season=2019",
+  "public/dream/src/espn-2019-cin-stats-core.json": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2019/types/2/teams/4/statistics",
+  "public/dream/src/espn-2009-stl-stats-site.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/14/statistics?season=2009",
+  "public/dream/src/espn-2009-stl-stats-core.json": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2009/types/2/teams/14/statistics",
+  "public/dream/src/espn-2009-stl-schedule.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/14/schedule?season=2009&seasontype=2",
+  "public/dream/src/wiki-coach-Hue_Jackson.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=Hue_Jackson",
+  "public/dream/src/wiki-coach-Zac_Taylor.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=Zac_Taylor",
+  "public/dream/src/wiki-coach-Steve_Spagnuolo.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=Steve_Spagnuolo"
+ }
+}
