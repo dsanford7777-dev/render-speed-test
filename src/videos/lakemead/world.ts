@@ -50,15 +50,15 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
-  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
+  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
-  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
+  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", noseOut: true, skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
   // SSgt. David Burns: auburn hair, a sand-khaki suit
-  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
+  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", noseOut: true, skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
   // John Simeroth, the scientist: a civilian in shirt sleeves and a tie, glasses
-  simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
+  simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", noseOut: true, skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
   // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
   sonar1: who({ jacket: "#2a7a7a", pants: "#4a4a50", boots: "#2a2a2a", hat: "hair", hair: "#5a4030", noParting: true, hairTop: 0.15, browY: 15, buttons: "#2a7a7a", skin: "#f0d2b0", noseOut: true }, 806, "sonar1"),
   // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
@@ -84,7 +84,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private loose: LooseEngine[] = [];
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private loose: LooseEngine[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -99,6 +99,11 @@ export class LmWorld {
     this.lake = buildLake(); this.deep = buildDeep();
     R.add(this.lake.group, this.deep.group);
     this.plane.g.visible = false; this.lake.group.add(this.plane.g);
+    // the plane's mirror image in glassy water ("smooth as glass", Lake Mead review 3): a dim, blue-tinted copy flipped under the
+    // surface, drawn over the water (the water is opaque) after everything else, never inked
+    { const mm = new THREE.MeshBasicMaterial({ color: "#6f8a9c", transparent: true, opacity: 0.42, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: true });
+      this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { m.material = (m.material as THREE.Material).transparent ? new THREE.MeshBasicMaterial({ visible: false }) : mm; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
+      this.mirror.g.visible = false; this.lake.group.add(this.mirror.g); }
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
     // the wreck on the bed: its belly on the silt, nose toward +z
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
@@ -142,9 +147,12 @@ export class LmWorld {
       const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
       U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
+      for (let k = 0; k < 3; k++) { const sp = st.splash?.[k]; (U.uSpl.value as THREE.Vector4[])[k].set(sp ? sp[0] : 0, sp ? sp[1] : 0, sp ? sp[2] : 1, sp ? sp[3] : 0); }
+      U.uBank.value = st.bank ?? 1;
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
+      this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { this.mirror.pose(st.plane, t); this.mirror.g.position.y = 2 * lvl - st.plane.p[1]; this.mirror.g.scale.y = -1; }
       this.loose.forEach((e, i) => { const q = st.loose?.[i]; e.g.visible = !!q; if (q) { e.g.position.set(...q.p); e.g.rotation.set(q.r[0], q.r[1], q.r[2]); } });
       K.spray.forEach((m, i) => { const sp = st.spray?.[i]; m.visible = !!sp && sp.k > 0 && sp.k < 1; if (sp && m.visible) { const k = sp.k, rise = Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5), fall = 1 - Math.max(0, (k - 0.55) / 0.45);
           m.position.set(sp.p[0], lvl - 0.2, sp.p[2]); m.rotation.set(0, sp.yaw, 0); m.scale.set(sp.r * (0.4 + 0.8 * k), sp.h * rise * (0.4 + 0.6 * fall), sp.r * (0.4 + 0.8 * k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fall; } });
@@ -157,7 +165,7 @@ export class LmWorld {
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.stool.visible = false; // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
-      Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);
+      Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
       this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown }, t);
     }
@@ -195,9 +203,9 @@ export class LmWorld {
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const eb = q.eyes ?? bl, kkey = `F|${q.sling ? "SL|" : ""}${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
+        const eb = q.eyes ?? bl, kkey = `F|${q.sling ? "SL|" : ""}${q.bandage ? "BD" + q.bandage + "|" : ""}${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, bandage: q.bandage }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
@@ -212,7 +220,7 @@ export class LmWorld {
     const cc = "#4a4436";
     let fi = 0;
     for (const { q } of people) {
-      if (q.low || q.air || q.ride) continue;
+      if (q.low || q.air || q.ride || q.side?.sit) continue; // no dark blob on a raft's floor under a seated man
       const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
