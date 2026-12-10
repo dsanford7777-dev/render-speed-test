@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('set', 'developer_id.dNzMyY2', true);
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+gtag('js', new Date());
+</script>
+
+<!-- OneTrust Cookies Consent Notice start for yardbarker.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="019dde51-37ef-7ac6-96fd-2f8d8f116c4a"></script>
+<script type="text/javascript">
+(function () {
+  // Last consent selection we have already enqueued. Written immediately so the
+  // next full page load can recognise an unchanged selection before RudderStack's
+  // delivery callback returns. OneTrust re-initialises on every navigation.
+  var CMI_SIGNATURE_KEY = 'yb_cmi_consent_signature';
+  // Selection whose CMI event has not yet been accepted by the SDK. Cleared only
+  // from the delivery callback for that same selection, so a stale callback
+  // cannot drop a newer change. A later page retries it once per browser session.
+  var CMI_PENDING_KEY = 'yb_cmi_pending_signature';
+  var CMI_ATTEMPTS_KEY = 'yb_cmi_pending_attempts';
+  var CMI_SESSION_RETRY_KEY = 'yb_cmi_session_retry';
+  var CMI_MAX_RETRY_ATTEMPTS = 3;
+
+  // Blocks a second enqueue of the same selection during this page load
+  // (duplicate OnConsentChanged calls, or a retry overlapping one). Not
+  // persisted, so it cannot suppress a retry on a later page.
+  var inFlightSignature = null;
+  var consentChangedListenerRegistered = false;
+
+  function getActiveGroups() {
+    return window.OnetrustActiveGroups || '';
+  }
+
+  // Normalise the comma-separated active groups into a stable, order-independent
+  // signature so consent changes can be compared reliably. Empty input stays
+  // empty so SDK init cannot look like a consent change.
+  function consentSignature(activeGroups) {
+    return String(activeGroups || '')
+      .split(',')
+      .map(function (g) { return g.trim(); })
+      .filter(function (g) { return g.length > 0; })
+      .sort()
+      .join(',');
+  }
+
+  function readStorage(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (e) { return null; }
+  }
+
+  function writeStorage(key, value) {
+    try { window.localStorage.setItem(key, value); }
+    catch (e) { 
+      /* localStorage unavailable — fail open, CMI may repeat */ 
+      console.error('localStorage unavailable', e);
+    }
+  }
+
+  function removeStorage(key) {
+    try { window.localStorage.removeItem(key); }
+    catch (e) { 
+      /* ignore */ 
+      console.error('localStorage removeItem unavailable', e);
+    }
+  }
+
+  function readStoredSignature() {
+    return readStorage(CMI_SIGNATURE_KEY);
+  }
+
+  function readPending() {
+    return readStorage(CMI_PENDING_KEY);
+  }
+
+  function clearPending() {
+    removeStorage(CMI_PENDING_KEY);
+  }
+
+  function readAttempts() {
+    var n = parseInt(readStorage(CMI_ATTEMPTS_KEY), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function storeAttempts(count) {
+    writeStorage(CMI_ATTEMPTS_KEY, String(count));
+  }
+
+  function readSessionRetry() {
+    try { return window.sessionStorage.getItem(CMI_SESSION_RETRY_KEY); }
+    catch (e) { return null; }
+  }
+
+  function storeSessionRetry(sig) {
+    try { window.sessionStorage.setItem(CMI_SESSION_RETRY_KEY, sig); }
+    catch (e) { /* session retry dedup is best-effort */ }
+  }
+
+  // Prefer the categories OneTrust passes to OnConsentChanged. Fall back to
+  // OnetrustActiveGroups, which may still be empty while the SDK is starting.
+  function groupsFromConsentChange(event) {
+    var detail = event && event.detail;
+    if (Array.isArray(detail)) return detail.join(',');
+    if (typeof detail === 'string') return detail;
+    return getActiveGroups();
+  }
+
+  // rudderanalytics.consent() re-syncs the SDK's cached consent with OneTrust's
+  // current groups BEFORE emitting, otherwise the event carries the snapshot
+  // cached at load() time.
+  function enqueueCmi(currentSig) {
+    inFlightSignature = currentSig;
+    writeStorage(CMI_SIGNATURE_KEY, currentSig);
+    writeStorage(CMI_PENDING_KEY, currentSig);
+
+    var onCmiDelivered = function () {
+      if (readPending() === currentSig) {
+        clearPending();
+        storeAttempts(0);
+      }
+    };
+
+    window.rudderanalytics = window.rudderanalytics || [];
+
+    if (Array.isArray(window.rudderanalytics)) {
+      window.rudderanalytics.push(['consent']);
+      window.rudderanalytics.push(['track', 'Consent Management Interaction', {}, {}, onCmiDelivered]);
+    } else {
+      window.rudderanalytics.consent();
+      window.rudderanalytics.track('Consent Management Interaction', {}, {}, onCmiDelivered);
+    }
+  }
+
+  // OneTrust.OnConsentChanged runs when the visitor accepts, rejects, or saves
+  // preferences. It does not run because the SDK initialised on navigation.
+  function handleConsentChange(event) {
+    var groups = groupsFromConsentChange(event);
+    syncPageConsent(groups);
+
+    var currentSig = consentSignature(groups);
+    if (!currentSig || currentSig === inFlightSignature) return;
+    if (currentSig === readStoredSignature()) return;
+
+    storeAttempts(0);
+    enqueueCmi(currentSig);
+  }
+
+  // An undelivered CMI is retried once per browser session, and at most three
+  // times. After the cap, drop the pending marker but keep the consent signature
+  // so ordinary navigation still does not emit another event.
+  function maybeRetryPendingCmi() {
+    var currentSig = consentSignature(getActiveGroups());
+    if (!currentSig || readPending() !== currentSig || currentSig === inFlightSignature) return;
+
+    if (readAttempts() >= CMI_MAX_RETRY_ATTEMPTS) {
+      clearPending();
+      return;
+    }
+
+    if (readSessionRetry() === currentSig) return;
+
+    storeSessionRetry(currentSig);
+    storeAttempts(readAttempts() + 1);
+    enqueueCmi(currentSig);
+  }
+
+  function registerConsentChangedListener() {
+    if (consentChangedListenerRegistered) return;
+    if (!window.OneTrust || typeof window.OneTrust.OnConsentChanged !== 'function') return;
+
+    window.OneTrust.OnConsentChanged(handleConsentChange);
+    consentChangedListenerRegistered = true;
+  }
+
+  // Map OneTrust consent categories to Google Consent Mode v2 signals.
+  // Required for Advanced Consent Mode when GA is fired directly via gtag
+  // (not through GTM): the gtag('consent','default') block denies all storage
+  // on page load and this update restores the signals per the user's state.
+  // Runs on every invocation (idempotent) so each fresh page render reflects
+  // the current consent state.
+  function syncGoogleConsentMode(activeGroups) {
+    var groups = String(activeGroups || '');
+    gtag('consent', 'update', {
+      'analytics_storage':   groups.includes('C0002') ? 'granted' : 'denied',
+      'ad_storage':          groups.includes('C0004') ? 'granted' : 'denied',
+      'ad_user_data':        groups.includes('C0004') ? 'granted' : 'denied',
+      'ad_personalization':  groups.includes('C0004') ? 'granted' : 'denied'
+    });
+  }
+
+  // Gamera consent hook — only signal consent if C0004 (Targeting) is granted.
+  // In GDPR zones this fires on page load before user interaction with C0004=0,
+  // so dispatching unconditionally would signal consent prematurely.
+  // wait=1 in the Gamera script URL ensures no data is collected until this fires.
+  function signalGameraConsent(activeGroups) {
+    if (String(activeGroups || '').includes('C0004')) {
+      window.gamera = window.gamera || {};
+      window.gamera.cmd = window.gamera.cmd || [];
+      window.gamera.cmd.push(function () {
+        window.dispatchEvent(new Event('gamera.consentProceed'));
+      });
+    }
+  }
+
+  function syncPageConsent(activeGroups) {
+    var groups = activeGroups || getActiveGroups();
+    syncGoogleConsentMode(groups);
+    signalGameraConsent(groups);
+  }
+
+  // OptanonWrapper runs on every page once OneTrust has initialised. It refreshes
+  // Consent Mode and Gamera, and may retry one undelivered CMI. It does not
+  // treat initialisation itself as a consent interaction.
+  window.OptanonWrapper = function () {
+    syncPageConsent(getActiveGroups());
+    registerConsentChangedListener();
+    maybeRetryPendingCmi();
+  };
+
+  // OneTrustGroupsUpdated also fires on initialisation, so it only refreshes
+  // Consent Mode and Gamera. Preference changes emit CMI through OnConsentChanged.
+  window.addEventListener('OneTrustGroupsUpdated', function () {
+    syncPageConsent(getActiveGroups());
+  });
+})();
+</script>
+<!-- OneTrust Cookies Consent Notice end for yardbarker.com -->
+
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Florida Atlantic hiring Miami OC Shannon Dawson as new HC | Yardbarker</title>
+    <script type="text/plain" class="optanon-category-C0004" src="https://link.rubiconproject.com/magnite/14194.js" async></script>
+      <style>
+  	img{max-width:100%;-ms-interpolation-mode:bicubic;border-style:none;display:inline-block;vertical-align:middle;max-width:100%;height:auto;-ms-interpolation-mode:bicubic}button{text-transform:none;appearance:none}@media print,screen and (min-width:40em){.grid-container{padding-right:.9375rem;padding-left:.9375rem}.grid-x>.medium-4{flex-basis:auto;width:33.3333333333%}}a{-webkit-text-decoration-skip:objects;line-height:inherit}@media print,screen and (min-width:60em){.grid-x>.large-shrink{flex-basis:auto}.grid-x>.large-auto{flex:1 1 0px;width:auto}.grid-x>.large-shrink{flex:0 0 auto;width:auto}}.menu{display:flex;flex-wrap:wrap;flex-wrap:wrap;flex-direction:row}.top-bar{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;flex-wrap:wrap;font-family:-apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';font-weight:500;}.mega{box-shadow:0 3px 4px 0 rgba(0,0,0,.5)}@media screen and (min-width:60em){#yb-grid-right{padding-left:15px}.top-bar-left .mega{width:950px}#yb-grid-right.large-shrink{max-width:315px;min-width:315px}}@media screen and (min-width:40em) and (max-width:59.9375em){.list_head_group{width:50%;float:left}#yb-grid-container{max-width:800px!important}}.slide_title{margin-top:24px}html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;box-sizing:border-box;font-family:sans-serif;line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;box-sizing:border-box;font-size:100%}button,input{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}input{overflow:visible}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}*,::after,::before{box-sizing:inherit}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0;padding:0;background:#fefefe;font-family:-apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';font-weight:400;line-height:1.5;color:#2b2b2b;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}button{overflow:visible;text-transform:none;padding:0;appearance:none;border:0;border-radius:0;background:0 0;line-height:1}button,input{font-family:inherit}.grid-container{padding-right:.625rem;padding-left:.625rem;max-width:75rem;margin:0 auto}.grid-x{display:flex;flex-flow:row wrap}.cell{flex:0 0 auto;min-height:0;min-width:0;width:100%}.cell.auto{flex:1 1 0px}.cell.shrink{flex:0 0 auto}.grid-x>.auto,.grid-x>.shrink{width:auto}.grid-x>.small-12{flex-basis:auto;width:100%}@media print,screen and (min-width:40em){.grid-container{padding-right:.9375rem;padding-left:.9375rem}.grid-x>.medium-4{flex-basis:auto}}@media print,screen and (min-width:60em){.grid-x>.large-shrink{flex-basis:auto}}@media print,screen and (min-width:40em){.grid-x>.medium-auto{flex:1 1 0px;width:auto}.grid-x>.medium-4{width:33.3333333333%}}@media print,screen and (min-width:60em){.grid-x>.large-auto{flex:1 1 0px;width:auto}.grid-x>.large-shrink{flex:0 0 auto;width:auto}}.small-up-2>.cell{width:50%}@media print,screen and (min-width:40em){.medium-up-3>.cell{width:33.3333333333%}}@media print,screen and (min-width:60em){.large-up-5>.cell{width:20%}}div,h1,h2,h3,li,p,ul{margin:0;padding:0}p{margin-bottom:1rem;font-size:inherit;line-height:1.5;text-rendering:auto}h1,h2,h3{text-rendering:auto;font-family:'Arial Narrow', Arial, sans-serif;font-style:normal;font-weight:700;color:#2b2b2b;text-rendering:auto}h1{font-size:1.95625rem;line-height:1.25;margin-top:0;margin-bottom:.5rem}h2{font-size:1.5625rem;line-height:1.25;margin-top:0;margin-bottom:.5rem}h3{font-size:1.25rem;line-height:1.25;margin-top:0;margin-bottom:.5rem}@media print,screen and (min-width:40em){h1{font-size:1.95625rem}h2{font-size:1.5625rem}h3{font-size:1.25rem}}a{background-color:transparent;-webkit-text-decoration-skip:objects;line-height:inherit;color:#1779ba;text-decoration:none}a img{border:0}ul{margin-bottom:1rem;list-style-position:outside;line-height:1.5;margin-left:1.25rem;list-style-type:disc}li{font-size:inherit}ul ul{margin-left:1.25rem;margin-bottom:0}.button{display:inline-block;vertical-align:middle;margin:0 0 1rem;font-family:inherit;padding:.85em 1em;-webkit-appearance:none;border:1px solid transparent;border-radius:2px;font-size:.9rem;line-height:1;text-align:center;background-color:#1779ba;color:#fefefe}.button.expanded{display:block;width:100%;margin-right:0;margin-left:0}[type=search]{display:block;box-sizing:border-box;width:100%;height:2.4375rem;margin:0 0 1rem;padding:.5rem;border:1px solid #ccc;border-radius:0;background-color:#fefefe;box-shadow:inset 0 1px 2px rgba(47,47,47,.1);font-family:inherit;font-size:1rem;font-weight:400;line-height:1.5;color:#2b2b2b;appearance:none}[type=button]{appearance:none;border-radius:0}input[type=search]{box-sizing:border-box}@media screen and (max-width:39.9375em){.show-for-medium{display:none!important}}@media print,screen and (min-width:60em){.hide-for-large{display:none!important}}@media screen and (max-width:59.9375em){.show-for-large{display:none!important}}.float-center{display:block;margin-right:auto;margin-left:auto}.clearfix::after,.clearfix::before{display:table;content:' ';flex-basis:0;order:1}.accordion-menu li{width:100%}.accordion-menu a{padding:.7rem 1rem}.dropdown-pane{position:absolute;z-index:10;width:300px;padding:1rem;visibility:hidden;display:none;border:1px solid #ccc;border-radius:0;background-color:#fefefe;font-size:1rem}.menu{padding:0;margin:0;list-style:none;position:relative;display:flex;flex-wrap:wrap;flex-wrap:wrap;flex-direction:row}.menu .button,.menu a{line-height:1;text-decoration:none;display:block;padding:.7rem 1rem}.menu a,.menu button,.menu input{margin-bottom:0}.menu input{display:inline-block}.menu.vertical{flex-wrap:nowrap;flex-direction:column}@media print,screen and (min-width:40em){.menu.medium-horizontal{flex-wrap:wrap;flex-direction:row}}.menu-icon{position:relative;display:inline-block;vertical-align:middle;width:20px;height:16px}.menu-icon::after{position:absolute;top:0;left:0;display:block;width:100%;height:2px;background:#fefefe;box-shadow:0 7px 0 #fefefe,0 14px 0 #fefefe;content:''}.title-bar{padding:.5rem;background:#000;color:#fefefe;display:flex;justify-content:flex-start;align-items:center}.title-bar .menu-icon{margin-left:.25rem;margin-right:.25rem}.top-bar{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:0;flex-wrap:wrap;}.top-bar,.top-bar ul{background-color:#000}.top-bar input{max-width:200px;margin-right:1rem}.top-bar .top-bar-left,.top-bar .top-bar-right{flex:0 0 100%;max-width:100%}@media print,screen and (min-width:40em){.top-bar{flex-wrap:nowrap}.top-bar .top-bar-left{flex:1 1 auto;margin-right:auto}.top-bar .top-bar-right{flex:0 1 auto;margin-left:auto}}.top-bar-title{flex:0 0 auto;margin:1rem}.top-bar-left,.top-bar-right{flex:0 0 auto}@media screen and (min-width:60em) and (max-width:74.9375em){#yb-grid-container{max-width:1100px!important}}#yb-grid-container.full_width{padding:0 15px}@media screen and (max-width:39.9375em){#yb-grid-container.full_width{padding:0 5px}}.right-column-ad{margin:0 0 15px;min-height:250px}#desktop-nav-cont{z-index:10}#desktop-nav-cont>div{width:100%;background:#000}#desktop-menu,.title-bar{height:44px;max-width:1200px;margin:0 auto}#title-bar-mobile button{margin:0 10px 0 0}#title-bar-mobile .yb-button{margin:0;padding:1px 10px;}#title-bar-mobile .menu-icon{font-weight:700;float:left;margin:0 5px}#title-bar-mobile img{display:block;float:left;margin-left:7px}.top-bar .top-bar-title{padding:0;margin:0 15px}.top-bar-title img{display:block}.top-bar li.mega-menu{padding:5px 0;margin-top:3px;font-size:14px}.top-bar .top-bar-right li.mega-menu{padding:5px 0 0;margin-right:5px;margin-top:4px}.top-bar li.mega-menu a{padding:1px 7px 0;margin:0;line-height:1.35;}.top-bar li.mega-menu>span{display:inline-block;padding:0 7px;margin:0}.top-bar .top-bar-left{margin:0}.top-bar .top-bar-right{margin:-6px 0 0;position:relative;padding-right:0}.top-bar li.mega-menu,.top-bar li.mega-menu a{color:#fefefe}.top-bar li.mega-menu .dropdown-pane a{color:#2b2b2b}.top-bar li.mega-menu ul{background:#fefefe;list-style-type:none}.mega{top:40px!important;left:0!important;right:0!important;box-shadow:0 3px 4px 0 rgba(0,0,0,.5)}.top-bar-left .mega{margin-left:-155px}.top-bar-right .mega{margin-left:150px;top:41px!important}@media screen and (min-width:60em){#yb-grid-right{padding-left:15px}.top-bar-left .mega{width:950px}}@media screen and (max-width:59.9375em){.top-bar-left .mega{width:640px}}#top-nav-sea,#top-nav-soc{margin-top:2px}#top-nav-sea{margin-right:7px}#more-nav-drop{max-width:500px!important;margin-left:200px}#soc-nav-drop{max-width:200px!important;margin-left:-50px;color:#2b2b2b}#top-nav-soc img:first-child{margin-right:20px}#top-nav-sub{display:block}#top-nav-sub button{width:150px;}#soc-nav-drop ul{margin:0}#soc-nav-drop ul li a{margin:0 0 10px;padding:0}#soc-nav-drop ul li img{width:25px;margin-right:10px}#top-nav-acct a{margin-top:0}#top-nav-acct>a>img{margin-top:-2px}#acct-nav-drop{max-width:278px!important;margin-top:0;margin-left:0;color:#2b2b2b}@media (max-width:359px){.hide-for-xs{display:none}}.mega ul{font-size:13px}.taxon_list ul{padding:0;margin:5px 0 20px}.taxon_list ul li{margin:5px -7px;padding-left:0}.reddit-button{background:#ff4500}.flipboard-button{background:#f52828}.twitter-button{background:#1da1f2}.fb-button{background:#3b579d}.fb-button,.flipboard-button,.reddit-button,.twitter-button,.yb-button{font-weight:600;letter-spacing:-.25px;vertical-align:5px;line-height:20px;padding-top:7px;padding-bottom:7px;border-radius:2px}.fb-button.compact,.flipboard-button.compact,.reddit-button.compact,.twitter-button.compact{width:40px;border-radius:2px;height:30px;padding:0;text-align:center;float:left;margin-right:10px}.yb-button{background:#9d262a;color:#fefefe;font-size:13px;line-height:13px;border:none}.top-bar-right .sub-button{padding:1px 7px;margin:5px 15px 0 10px}.yb-button .yb-button-subhead{font-size:11px;letter-spacing:-0.5px;font-weight:500;text-style:italic}#mobile-menu ul{background:#fefefe;color:#2b2b2b;margin:0;padding:0;font-size:14px;line-height:14px;width:100%}#mobile-menu{box-shadow:0 4px 10px 0 rgba(0,0,0,.6);margin-bottom:20px}#mobile-menu ul a{padding:10px 0;margin:0;color:#2b2b2b}#mobile-menu ul li{padding:1px 10px;border-top:1px solid #e6e6e6}#mobile-menu ul li.section-head{font-size:13px;background:#2b2b2b;padding:7px 10px;color:#fefefe}#mobile-menu ul ul{margin:0}#yb-container{min-height:100vh;display:block;position:relative;padding-bottom:400px}#page-bottom h3{font-size:23px}.footer-story-grid .cell{padding:0 10px}#page-bottom .footer-story-grid h3{margin-top:5px;margin-bottom:30px;font-size:20px}h2 a,h3 a{color:#000}.clearfix{clear:both}.art_byline,.art_source{font-size:14px;font-style:italic}.list_head{padding-left:15px;margin:5px 0 10px;background-image:url(/images/icons/icon-red-triangle.png);background-position-y:8px;background-repeat:no-repeat}@media screen and (min-width:40em) and (max-width:59.9375em){.list_head_group{width:50%;float:left}.list_head{margin-right:15px}}.list_head a{color:#333;line-height:1}.list_head .head_pre{font-weight:500;color:#000;}#top_sticky{z-index:9999999}#yb_subnav_cont{z-index:9999;height:45px;max-height:45px;overflow-y:hidden;}#yb-grid-container{margin-top:15px}#leaderboard_container{background:#1e1e1e;padding:15px 0;min-height:80px}@media screen and (min-width:750px){#leaderboard_container{min-height:120px}}#mobile-menu #search_li{width:100%;padding:7px}#mobile-menu .search_bar{width:100%}#tns_search_container{display:none;position:relative;max-width:1px}#tns_search_container>div{position:absolute;width:270px;top:0;right:5px}#top-bar-search{width:270px}.yb_module{font-size:14px;border-radius:2px;box-shadow:0 1px 2px 0 rgba(0,0,0,.15);background:#fff;margin-bottom:15px;padding:15.1px}@media screen and (max-width:39.9375em){.yb_module{padding:10px}.slide_title{font-size:20px}}@media screen and (max-width:59.9375em){.yb_module{margin-bottom:10px}}#yb-grid-right .yb_module h3{color:#333;font-size:23px}.lzy{position:relative;background:#f5f5f5;padding-bottom:56.25%;margin-bottom:5px}.lzy img{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2}.lazyload{opacity:0}.slideshow_title_bar{margin-top:30px}.slideshow_image_div{clear:both;margin:7px 0 5px}.slide_title{display:inline;float:left;line-height:1.25;margin-block-end:0;clear:none}.slide_count{float:right;margin-top:2px;margin-left:15px;text-align:right;font-size:16px;color:#595959;display:inline}.slide_credit{text-style:italic;margin:5px 0;color:#595959;font-size:12px;font-style:italic}.slide_description{margin-top:8px}.subnav{position:relative;z-index:9;background:#fff;box-shadow:0 2px 2px 0 rgba(0,0,0,.25);}.subnav_inner{max-width:1180px;margin:0 auto;padding:5px 0}.subnav_logo{margin-left:10px;padding-right:5px}.subnav_title{font-family:-apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';margin-left:10px;margin-right:15px;padding-top:8px}.subnav_title h2{font-weight:600;font-family:-apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';font-size:14px;padding:0;margin:0;display:inline-block;vertical-align:4px;}.subnav_links{padding-top:8px;border-left:1px solid #e5e5e5;margin-left:0}@media screen and (max-width:39.9375em){#yb_subnav_cont{height:79px;max-height:79px;}.subnav_title h2{font-size:16px;}.subnav_links{border-left:0 solid #fff;}}.subnav_link{float:left;margin-left:15px;font-size:13px;padding-bottom:1px;border-bottom:3px solid #fff}.subnav a{color:#333}.proper-ad-unit{padding:0!important}.proper_oop{display:none}button::-moz-focus-inner{padding:0;border:0}.clearfix::after{clear:both;display:block;content:"";height:0}#yb-grid-right .yb_module{border-top:5px solid #9d262a}#apl_nested{background:#fff}#apl_nested>div{margin:0 15px}#apl-inner{padding:0 0 15px;max-width:650px;font-size:16px;margin:0 auto}.aph_inner{max-width:650px;margin:0 auto;padding:15px 0 10px;text-align:left}@media (min-width:640px){h1{font-size:39px;line-height:1.2!important}}.article_chunk{margin-top:15px;margin-bottom:15px}.art_byline{color:#595959}.art_byline .art_source{font-style:normal;font-size:12px!important}.subnav_links{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (min-width:960px){.slide_anchor{margin-top:-70px;padding-bottom:70px;display:block}}@media (max-width: 750px){.yb_ad_container_article_inline{width:100%;height:270px;padding:10px 0;background:#f8f8f8;overflow:hidden;margin:10px auto;} }
+
+  h1, h2, h3, h4 {font-family: 'Fira Sans Condensed', 'Arial Narrow', Arial, sans-serif; color: #000;}
+  @media print,screen and (min-width:960px){
+  	.right_400 #yb-grid-right {max-width: 315px;min-width:315px;width:315px;}
+  	.right_400 #yb-grid-right.large-shrink {max-width: 415px;min-width:415px;width:415px;}
+  }
+  @media print,screen and (max-width:990px){#top-nav-soc{display:none;}}
+</style>
+
+      <link rel="preconnect" href="https://res.cloudinary.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preload" as="script" href="https://www.googletagservices.com/tag/js/gpt.js" />
+      <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+      <link rel="dns-prefetch" href="https://www.google-analytics.com">
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700&amp;display=swap" media="print" onload="this.media='all';this.onload=null;">
+
+      <link rel="stylesheet" href="/assets/application_responsive-1a93897386fce677a0a001af8698286fe036ef60f97439bd2cadc4ab1af97e09.css" media="print" onload="this.media='all';this.onload=null;">
+
+      <script>
+        if (sessionStorage.fontsLoaded) {
+        	document.documentElement.className += " fonts-loaded";
+        }
+      </script>
+          <script type="text/plain" class="optanon-category-C0004" src="//cadmus.script.ac/dc19s0tq5ynbc/script.js" async></script>
+    <script>
+  var lazyFns = [];
+</script>
+
+    <script>
+  window.NAV_CATEGORIES = [{"id":"2","ot":"2","name":"NFL","url":"/nfl","e_url":"/sports/nfl/newsletter","q_url":"/quizzes/category/nfl","o_url":"https://www.yardbarker.com","subcats":[{"name":"AFC East","id":"22","ot":"54","subcats":[{"name":"Buffalo Bills","id":"32","ot":"3","url":"/nfl/teams/buffalo_bills/32","logo":"/uploads/logo/image/1177/buffalo_bills_150x150.jpg"},{"name":"Miami Dolphins","id":"40","ot":"3","url":"/nfl/teams/miami_dolphins/40","logo":"/uploads/logo/image/1201/dolphins.jpg"},{"name":"New England Patriots","id":"41","ot":"3","url":"/nfl/teams/new_england_patriots/41","logo":"/uploads/logo/image/1204/new_england_patriots_150x150.jpg"},{"name":"New York Jets","id":"42","ot":"3","url":"/nfl/teams/new_york_jets/42","logo":"/uploads/logo/image/1207/Jets150x150.jpg"}]},{"name":"AFC North","id":"25","ot":"54","subcats":[{"name":"Baltimore Ravens","id":"31","ot":"3","url":"/nfl/teams/baltimore_ravens/31","logo":"/uploads/logo/image/1174/baltimore_ravens_150x150.jpg"},{"name":"Cincinnati Bengals","id":"33","ot":"3","url":"/nfl/teams/cincinnati_bengals/33","logo":"/uploads/logo/image/1180/cincinnati_bengals_150x150.jpg"},{"name":"Cleveland Browns","id":"34","ot":"3","url":"/nfl/teams/cleveland_browns/34","logo":"/uploads/logo/image/1183/Browns150x150.jpg"},{"name":"Pittsburgh Steelers","id":"44","ot":"3","url":"/nfl/teams/pittsburgh_steelers/44","logo":"/uploads/logo/image/1213/pittsburgh_steelers_150x150.jpg"}]},{"name":"AFC South","id":"28","ot":"54","subcats":[{"name":"Houston Texans","id":"36","ot":"3","url":"/nfl/teams/houston_texans/36","logo":"/uploads/logo/image/1189/houston_texans_150x150.jpg"},{"name":"Indianapolis Colts","id":"37","ot":"3","url":"/nfl/teams/indianapolis_colts/37","logo":"/uploads/logo/image/1192/indianapolis_colts_150x150.jpg"},{"name":"Jacksonville Jaguars","id":"38","ot":"3","url":"/nfl/teams/jacksonville_jaguars/38","logo":"/uploads/logo/image/1195/jj.jpg"},{"name":"Tennessee Titans","id":"46","ot":"3","url":"/nfl/teams/tennessee_titans/46","logo":"/uploads/logo/image/1219/tennessee_titans_150x150.jpg"}]},{"name":"AFC West","id":"31","ot":"54","subcats":[{"name":"Denver Broncos","id":"35","ot":"3","url":"/nfl/teams/denver_broncos/35","logo":"/uploads/logo/image/1186/denver_broncos_150x150.jpg"},{"name":"Kansas City Chiefs","id":"39","ot":"3","url":"/nfl/teams/kansas_city_chiefs/39","logo":"/uploads/logo/image/1198/kansas_city_chiefs_150x150.jpg"},{"name":"Las Vegas Raiders","id":"43","ot":"3","url":"/nfl/teams/las_vegas_raiders/43","logo":"/uploads/logo/image/1210/oakland_raiders_150x150.jpg"},{"name":"Los Angeles Chargers","id":"45","ot":"3","url":"/nfl/teams/los_angeles_chargers/45","logo":"/uploads/logo/image/1216/Chargers150x150.jpg"}]},{"name":"NFC East","id":"34","ot":"54","subcats":[{"name":"Dallas Cowboys","id":"51","ot":"3","url":"/nfl/teams/dallas_cowboys/51","logo":"/uploads/logo/image/1234/dallas_cowboys_150x150.jpg"},{"name":"New York Giants","id":"56","ot":"3","url":"/nfl/teams/new_york_giants/56","logo":"/uploads/logo/image/1249/new_york_giants_150x150.jpg"},{"name":"Philadelphia Eagles","id":"57","ot":"3","url":"/nfl/teams/philadelphia_eagles/57","logo":"/uploads/logo/image/1252/philadelphia_eagles_150x150.jpg"},{"name":"Washington Commanders","id":"62","ot":"3","url":"/nfl/teams/washington_commanders/62","logo":"/uploads/logo/image/3501/Commanders150x150.jpg"}]},{"name":"NFC North","id":"37","ot":"54","subcats":[{"name":"Chicago Bears","id":"50","ot":"3","url":"/nfl/teams/chicago_bears/50","logo":"/uploads/logo/image/3774/Bears150x150.png"},{"name":"Detroit Lions","id":"52","ot":"3","url":"/nfl/teams/detroit_lions/52","logo":"/uploads/logo/image/1237/lions.jpg"},{"name":"Green Bay Packers","id":"53","ot":"3","url":"/nfl/teams/green_bay_packers/53","logo":"/uploads/logo/image/1240/green_bay_packers_150x150.jpg"},{"name":"Minnesota Vikings","id":"54","ot":"3","url":"/nfl/teams/minnesota_vikings/54","logo":"/uploads/logo/image/1243/vikings.jpg"}]},{"name":"NFC South","id":"40","ot":"54","subcats":[{"name":"Atlanta Falcons","id":"48","ot":"3","url":"/nfl/teams/atlanta_falcons/48","logo":"/uploads/logo/image/1225/atlanta_falcons_150x150.jpg"},{"name":"Carolina Panthers","id":"49","ot":"3","url":"/nfl/teams/carolina_panthers/49","logo":"/uploads/logo/image/1228/carolina_panthers_150x150.jpg"},{"name":"New Orleans Saints","id":"55","ot":"3","url":"/nfl/teams/new_orleans_saints/55","logo":"/uploads/logo/image/1246/new_orleans_saints_150x150.jpg"},{"name":"Tampa Bay Buccaneers","id":"61","ot":"3","url":"/nfl/teams/tampa_bay_buccaneers/61","logo":"/uploads/logo/image/1264/tampa_bay_buccaneers_150x150.jpg"}]},{"name":"NFC West","id":"43","ot":"54","subcats":[{"name":"Arizona Cardinals","id":"47","ot":"3","url":"/nfl/teams/arizona_cardinals/47","logo":"/uploads/logo/image/1222/az_cards.jpg"},{"name":"San Francisco 49ers","id":"58","ot":"3","url":"/nfl/teams/san_francisco_49ers/58","logo":"/uploads/logo/image/1255/san_francisco_49ers_150x150.jpg"},{"name":"Seattle Seahawks","id":"59","ot":"3","url":"/nfl/teams/seattle_seahawks/59","logo":"/uploads/logo/image/1258/seattle_seahawks_150x150.jpg"},{"name":"Los Angeles Rams","id":"60","ot":"3","url":"/nfl/teams/los_angeles_rams/60","logo":"/uploads/logo/image/1261/LARams150x150.jpg"}]}]},{"id":"1","ot":"2","name":"MLB","url":"/mlb","e_url":"/sports/mlb/newsletter","q_url":"/quizzes/category/mlb","o_url":"https://www.yardbarker.com","subcats":[{"name":"AL East","id":"4","ot":"54","subcats":[{"name":"Baltimore Orioles","id":"3","ot":"3","url":"/mlb/teams/baltimore_orioles/3","logo":"/uploads/logo/image/3764/Orioles150x150.jpg"},{"name":"Boston Red Sox","id":"4","ot":"3","url":"/mlb/teams/boston_red_sox/4","logo":"/uploads/logo/image/1093/boston_red_sox_150x150.jpg"},{"name":"New York Yankees","id":"18","ot":"3","url":"/mlb/teams/new_york_yankees/18","logo":"/uploads/logo/image/1135/new_york_yankees_150x150.jpg"},{"name":"Tampa Bay Rays","id":"27","ot":"3","url":"/mlb/teams/tampa_bay_rays/27","logo":"/uploads/logo/image/1162/tampa_bay_rays_150x150.jpg"},{"name":"Toronto Blue Jays","id":"29","ot":"3","url":"/mlb/teams/toronto_blue_jays/29","logo":"/uploads/logo/image/1168/toronto_blue_jays_150x150.jpg"}]},{"name":"AL Central","id":"1","ot":"54","subcats":[{"name":"Chicago White Sox","id":"5","ot":"3","url":"/mlb/teams/chicago_white_sox/5","logo":"/uploads/logo/image/1096/chicago_white_sox_150x150.jpg"},{"name":"Cleveland Guardians","id":"8","ot":"3","url":"/mlb/teams/cleveland_guardians/8","logo":"/uploads/logo/image/1105/Guardians150x150.jpg"},{"name":"Detroit Tigers","id":"10","ot":"3","url":"/mlb/teams/detroit_tigers/10","logo":"/uploads/logo/image/1111/detroit_tigers_150x150.jpg"},{"name":"Kansas City Royals","id":"13","ot":"3","url":"/mlb/teams/kansas_city_royals/13","logo":"/uploads/logo/image/1120/kansas_city_royals_150x150.jpg"},{"name":"Minnesota Twins","id":"17","ot":"3","url":"/mlb/teams/minnesota_twins/17","logo":"/uploads/logo/image/1132/Twins150x150.jpg"}]},{"name":"AL West","id":"7","ot":"54","subcats":[{"name":"Houston Astros","id":"12","ot":"3","url":"/mlb/teams/houston_astros/12","logo":"/uploads/logo/image/1117/astros.jpg"},{"name":"Los Angeles Angels","id":"14","ot":"3","url":"/mlb/teams/los_angeles_angels/14","logo":"/uploads/logo/image/1123/los_angeles_angels_150x150.jpg"},{"name":"Athletics","id":"20","ot":"3","url":"/mlb/teams/athletics/20","logo":"/uploads/logo/image/3499/Athletics150x150.jpg"},{"name":"Seattle Mariners","id":"25","ot":"3","url":"/mlb/teams/seattle_mariners/25","logo":"/uploads/logo/image/1156/seattle_mariners_150x150.jpg"},{"name":"Texas Rangers","id":"28","ot":"3","url":"/mlb/teams/texas_rangers/28","logo":"/uploads/logo/image/1165/texas_rangers_150x150.jpg"}]},{"name":"NL East","id":"13","ot":"54","subcats":[{"name":"Atlanta Braves","id":"2","ot":"3","url":"/mlb/teams/atlanta_braves/2","logo":"/uploads/logo/image/1087/atlanta_braves_150x150.jpg"},{"name":"Miami Marlins","id":"11","ot":"3","url":"/mlb/teams/miami_marlins/11","logo":"/uploads/logo/image/1114/MiamiMarlins150x150.jpeg"},{"name":"New York Mets","id":"19","ot":"3","url":"/mlb/teams/new_york_mets/19","logo":"/uploads/logo/image/1138/new_york_mets_150x150.jpg"},{"name":"Philadelphia Phillies","id":"21","ot":"3","url":"/mlb/teams/philadelphia_phillies/21","logo":"/uploads/logo/image/1144/Phillies150x150.jpg"},{"name":"Washington Nationals","id":"30","ot":"3","url":"/mlb/teams/washington_nationals/30","logo":"/uploads/logo/image/1171/washington_nationals_150x150.jpg"}]},{"name":"NL Central","id":"10","ot":"54","subcats":[{"name":"Chicago Cubs","id":"6","ot":"3","url":"/mlb/teams/chicago_cubs/6","logo":"/uploads/logo/image/1099/chicago_cubs_150x150.jpg"},{"name":"Cincinnati Reds","id":"7","ot":"3","url":"/mlb/teams/cincinnati_reds/7","logo":"/uploads/logo/image/1102/cincinnati_reds_150x150.jpg"},{"name":"Milwaukee Brewers","id":"16","ot":"3","url":"/mlb/teams/milwaukee_brewers/16","logo":"/uploads/logo/image/1129/Brewers150x150.jpg"},{"name":"Pittsburgh Pirates","id":"22","ot":"3","url":"/mlb/teams/pittsburgh_pirates/22","logo":"/uploads/logo/image/1147/Pirates150x150.jpg"},{"name":"St. Louis Cardinals","id":"26","ot":"3","url":"/mlb/teams/st_louis_cardinals/26","logo":"/uploads/logo/image/1159/st_louis_cardinals_150x150.jpg"}]},{"name":"NL West","id":"16","ot":"54","subcats":[{"name":"Arizona Diamondbacks","id":"1","ot":"3","url":"/mlb/teams/arizona_diamondbacks/1","logo":"/uploads/logo/image/1084/Diamondbacks150x150.jpg"},{"name":"Colorado Rockies","id":"9","ot":"3","url":"/mlb/teams/colorado_rockies/9","logo":"/uploads/logo/image/1108/cr.jpg"},{"name":"Los Angeles Dodgers","id":"15","ot":"3","url":"/mlb/teams/los_angeles_dodgers/15","logo":"/uploads/logo/image/1126/los_angeles_dodgers_150x150.jpg"},{"name":"San Diego Padres","id":"23","ot":"3","url":"/mlb/teams/san_diego_padres/23","logo":"/uploads/logo/image/3775/Padres150x150.png"},{"name":"San Francisco Giants","id":"24","ot":"3","url":"/mlb/teams/san_francisco_giants/24","logo":"/uploads/logo/image/1153/san_francisco_giants_150x150.jpg"}]}]},{"id":"3","ot":"2","name":"NBA","url":"/nba","e_url":"/sports/nba/newsletter","q_url":"/quizzes/category/nba","o_url":"https://www.yardbarker.com","subcats":[{"name":"Atlantic","id":"67","ot":"54","subcats":[{"name":"Boston Celtics","id":"63","ot":"3","url":"/nba/teams/boston_celtics/63","logo":"/uploads/logo/image/1270/boston_celtics_150x150.jpg"},{"name":"Brooklyn Nets","id":"64","ot":"3","url":"/nba/teams/brooklyn_nets/64","logo":"/uploads/logo/image/1273/Nets150x150.jpg"},{"name":"New York Knicks","id":"65","ot":"3","url":"/nba/teams/new_york_knicks/65","logo":"/uploads/logo/image/1276/new_york_knicks_150x150.jpg"},{"name":"Philadelphia 76ers","id":"66","ot":"3","url":"/nba/teams/philadelphia_76ers/66","logo":"/uploads/logo/image/1279/76ers.jpg"},{"name":"Toronto Raptors","id":"67","ot":"3","url":"/nba/teams/toronto_raptors/67","logo":"/uploads/logo/image/1282/Raptors150x150.jpg"}]},{"name":"Central","id":"70","ot":"54","subcats":[{"name":"Chicago Bulls","id":"68","ot":"3","url":"/nba/teams/chicago_bulls/68","logo":"/uploads/logo/image/1285/chicago_bulls_150x150.jpg"},{"name":"Cleveland Cavaliers","id":"69","ot":"3","url":"/nba/teams/cleveland_cavaliers/69","logo":"/uploads/logo/image/1288/Cavaliers150x150.jpg"},{"name":"Detroit Pistons","id":"70","ot":"3","url":"/nba/teams/detroit_pistons/70","logo":"/uploads/logo/image/1291/pistons.jpg"},{"name":"Indiana Pacers","id":"71","ot":"3","url":"/nba/teams/indiana_pacers/71","logo":"/uploads/logo/image/1294/pacers2017.jpg"},{"name":"Milwaukee Bucks","id":"72","ot":"3","url":"/nba/teams/milwaukee_bucks/72","logo":"/uploads/logo/image/1297/bucks.jpg"}]},{"name":"Southeast","id":"73","ot":"54","subcats":[{"name":"Atlanta Hawks","id":"73","ot":"3","url":"/nba/teams/atlanta_hawks/73","logo":"/uploads/logo/image/1300/hawks.jpg"},{"name":"Charlotte Hornets","id":"74","ot":"3","url":"/nba/teams/charlotte_hornets/74","logo":"/uploads/logo/image/1303/ch.jpg"},{"name":"Miami Heat","id":"75","ot":"3","url":"/nba/teams/miami_heat/75","logo":"/uploads/logo/image/1306/miami_heat_150x150.jpg"},{"name":"Washington Wizards","id":"76","ot":"3","url":"/nba/teams/washington_wizards/76","logo":"/uploads/logo/image/1309/wizards.jpg"},{"name":"Orlando Magic","id":"122","ot":"3","url":"/nba/teams/orlando_magic/122","logo":"/uploads/logo/image/1444/OrlandoMagic150x150.png"}]},{"name":"Pacific","id":"79","ot":"54","subcats":[{"name":"Golden State Warriors","id":"87","ot":"3","url":"/nba/teams/golden_state_warriors/87","logo":"/uploads/logo/image/1342/gsw.jpg"},{"name":"Los Angeles Clippers","id":"88","ot":"3","url":"/nba/teams/los_angeles_clippers/88","logo":"/uploads/logo/image/1345/clippers.jpg"},{"name":"Los Angeles Lakers","id":"89","ot":"3","url":"/nba/teams/los_angeles_lakers/89","logo":"/uploads/logo/image/1348/los_angeles_lakers_150x150.jpg"},{"name":"Phoenix Suns","id":"90","ot":"3","url":"/nba/teams/phoenix_suns/90","logo":"/uploads/logo/image/1351/suns.jpg"},{"name":"Sacramento Kings","id":"91","ot":"3","url":"/nba/teams/sacramento_kings/91","logo":"/uploads/logo/image/1354/sac_kings.jpg"}]},{"name":"Southwest","id":"82","ot":"54","subcats":[{"name":"Dallas Mavericks","id":"77","ot":"3","url":"/nba/teams/dallas_mavericks/77","logo":"/uploads/logo/image/1312/dallas_mavericks_150x150.jpg"},{"name":"Houston Rockets","id":"78","ot":"3","url":"/nba/teams/houston_rockets/78","logo":"/uploads/logo/image/1315/houston_rockets_150x150.jpg"},{"name":"Memphis Grizzlies","id":"79","ot":"3","url":"/nba/teams/memphis_grizzlies/79","logo":"/uploads/logo/image/1318/Grizzlies150x150.jpg"},{"name":"New Orleans Pelicans","id":"80","ot":"3","url":"/nba/teams/new_orleans_pelicans/80","logo":"/uploads/logo/image/1321/PelicansSecondary150x150.jpg"},{"name":"San Antonio Spurs","id":"81","ot":"3","url":"/nba/teams/san_antonio_spurs/81","logo":"/uploads/logo/image/1324/Spurs150x150.jpg"}]},{"name":"Northwest","id":"76","ot":"54","subcats":[{"name":"Denver Nuggets","id":"82","ot":"3","url":"/nba/teams/denver_nuggets/82","logo":"/uploads/logo/image/1327/Nuggets150x150.jpg"},{"name":"Minnesota Timberwolves","id":"83","ot":"3","url":"/nba/teams/minnesota_timberwolves/83","logo":"/uploads/logo/image/1330/twolves.jpg"},{"name":"Portland Trail Blazers","id":"84","ot":"3","url":"/nba/teams/portland_trail_blazers/84","logo":"/uploads/logo/image/1333/portland.jpg"},{"name":"Oklahoma City Thunder","id":"85","ot":"3","url":"/nba/teams/oklahoma_city_thunder/85","logo":"/uploads/logo/image/1336/oklahoma_city_thunder_150x150.jpg"},{"name":"Utah Jazz","id":"86","ot":"3","url":"/nba/teams/utah_jazz/86","logo":"/uploads/logo/image/1339/Jazz150x150v2.jpg"}]}]},{"id":"4","ot":"2","name":"NHL","url":"/nhl","e_url":"/sports/nhl/newsletter","q_url":"/quizzes/category/nhl","o_url":"https://www.yardbarker.com","subcats":[{"name":"Atlantic","id":"109","ot":"54","subcats":[{"name":"Boston Bruins","id":"97","ot":"3","url":"/nhl/teams/boston_bruins/97","logo":"/uploads/logo/image/1372/boston_bruins_150x150.jpg"},{"name":"Buffalo Sabres","id":"98","ot":"3","url":"/nhl/teams/buffalo_sabres/98","logo":"/uploads/logo/image/1375/buffalo_sabres_150x150.jpg"},{"name":"Ottawa Senators","id":"99","ot":"3","url":"/nhl/teams/ottawa_senators/99","logo":"/uploads/logo/image/1378/Senators150x150.jpg"},{"name":"Montreal Canadiens","id":"100","ot":"3","url":"/nhl/teams/montreal_canadiens/100","logo":"/uploads/logo/image/1381/montreal_canadiens_150x150.jpg"},{"name":"Toronto Maple Leafs","id":"101","ot":"3","url":"/nhl/teams/toronto_maple_leafs/101","logo":"/uploads/logo/image/2173/tml.jpg"},{"name":"Florida Panthers","id":"104","ot":"3","url":"/nhl/teams/florida_panthers/104","logo":"/uploads/logo/image/1390/floridapanthers.jpg"},{"name":"Tampa Bay Lightning","id":"105","ot":"3","url":"/nhl/teams/tampa_bay_lightning/105","logo":"/uploads/logo/image/1393/tampa_bay_lightning_150x150.jpg"},{"name":"Detroit Red Wings","id":"109","ot":"3","url":"/nhl/teams/detroit_red_wings/109","logo":"/uploads/logo/image/1405/detroit_red_wings_150x150.jpg"}]},{"name":"Central","id":"115","ot":"54","subcats":[{"name":"Winnipeg Jets","id":"102","ot":"3","url":"/nhl/teams/winnipeg_jets/102","logo":"/uploads/logo/image/1384/winnipeg_jets_150x150.jpg"},{"name":"Chicago Blackhawks","id":"107","ot":"3","url":"/nhl/teams/chicago_blackhawks/107","logo":"/uploads/logo/image/1399/chicago_blackhawks_150x150.jpg"},{"name":"Nashville Predators","id":"110","ot":"3","url":"/nhl/teams/nashville_predators/110","logo":"/uploads/logo/image/1408/nashville_predators_150x150.jpg"},{"name":"St. Louis Blues","id":"111","ot":"3","url":"/nhl/teams/st_louis_blues/111","logo":"/uploads/logo/image/1411/st_louis_blues_150x150.jpg"},{"name":"Colorado Avalanche","id":"113","ot":"3","url":"/nhl/teams/colorado_avalanche/113","logo":"/uploads/logo/image/1417/colorado_avalanche_150x150.jpg"},{"name":"Minnesota Wild","id":"115","ot":"3","url":"/nhl/teams/minnesota_wild/115","logo":"/uploads/logo/image/1423/minnesota_wild_150x150.jpg"},{"name":"Dallas Stars","id":"118","ot":"3","url":"/nhl/teams/dallas_stars/118","logo":"/uploads/logo/image/1432/dallas.jpg"},{"name":"Utah Mammoth","id":"120","ot":"3","url":"/nhl/teams/utah_mammoth/120","logo":"/uploads/logo/image/1438/UtahMammoth150x150.png"}]},{"name":"Metropolitan","id":"112","ot":"54","subcats":[{"name":"New Jersey Devils","id":"92","ot":"3","url":"/nhl/teams/new_jersey_devils/92","logo":"/uploads/logo/image/1357/new_jersey_devils_150x150.jpg"},{"name":"New York Islanders","id":"93","ot":"3","url":"/nhl/teams/new_york_islanders/93","logo":"/uploads/logo/image/1360/new_york_islanders_150x150.jpg"},{"name":"New York Rangers","id":"94","ot":"3","url":"/nhl/teams/new_york_rangers/94","logo":"/uploads/logo/image/1363/new_york_rangers_150x150.jpg"},{"name":"Philadelphia Flyers","id":"95","ot":"3","url":"/nhl/teams/philadelphia_flyers/95","logo":"/uploads/logo/image/1366/philadelphia_flyers_150x150.jpg"},{"name":"Pittsburgh Penguins","id":"96","ot":"3","url":"/nhl/teams/pittsburgh_penguins/96","logo":"/uploads/logo/image/1369/pittsburgh_penguins_150x150.jpg"},{"name":"Carolina Hurricanes","id":"103","ot":"3","url":"/nhl/teams/carolina_hurricanes/103","logo":"/uploads/logo/image/1387/carolina_hurricanes_150x150.jpg"},{"name":"Washington Capitals","id":"106","ot":"3","url":"/nhl/teams/washington_capitals/106","logo":"/uploads/logo/image/1396/washington_capitals_150x150.jpg"},{"name":"Columbus Blue Jackets","id":"108","ot":"3","url":"/nhl/teams/columbus_blue_jackets/108","logo":"/uploads/logo/image/1402/columbus_blue_jackets_150x150.jpg"}]},{"name":"Pacific","id":"118","ot":"54","subcats":[{"name":"Calgary Flames","id":"112","ot":"3","url":"/nhl/teams/calgary_flames/112","logo":"/uploads/logo/image/1414/calgary_flames_150x150.jpg"},{"name":"Edmonton Oilers","id":"114","ot":"3","url":"/nhl/teams/edmonton_oilers/114","logo":"/uploads/logo/image/1420/edmonton_oilers_150x150.jpg"},{"name":"Vancouver Canucks","id":"116","ot":"3","url":"/nhl/teams/vancouver_canucks/116","logo":"/uploads/logo/image/1426/vancouver_canucks_150x150.jpg"},{"name":"Anaheim Ducks","id":"117","ot":"3","url":"/nhl/teams/anaheim_ducks/117","logo":"/uploads/logo/image/1429/Ducks150x150.jpg"},{"name":"Los Angeles Kings","id":"119","ot":"3","url":"/nhl/teams/los_angeles_kings/119","logo":"/uploads/logo/image/1435/KingsLA150x150.jpg"},{"name":"San Jose Sharks","id":"121","ot":"3","url":"/nhl/teams/san_jose_sharks/121","logo":"/uploads/logo/image/1441/san_jose_sharks_150x150.jpg"},{"name":"Vegas Golden Knights","id":"17347","ot":"3","url":"/nhl/teams/vegas_golden_knights/17347","logo":"/uploads/logo/image/2299/las_vegas_golden_knights_150x150.jpg"},{"name":"Seattle Kraken","id":"17492","ot":"3","url":"/nhl/teams/seattle_kraken/17492","logo":"/uploads/logo/image/2486/Kraken150.png"}]}]},{"id":"5","ot":"2","name":"College Football","url":"/college_football","e_url":"/sports/college_football/newsletter","q_url":"/quizzes/category/college_football","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"6","ot":"2","name":"College Basketball","url":"/college_basketball","e_url":"/sports/college_basketball/newsletter","q_url":"/quizzes/category/college_basketball","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"49","ot":"2","name":"Olympics","url":"/olympics","e_url":"/sports/olympics/newsletter","q_url":"/quizzes/category/olympics","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"19","ot":"2","name":"Boxing","url":"/boxing","e_url":"/sports/boxing/newsletter","q_url":"/quizzes/category/boxing","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"9","ot":"2","name":"Entertainment","url":"/entertainment","subcats":[{"name":"Movies","id":"17057","ot":"5","url":"/entertainment/topics/movies/17057"},{"name":"TV","id":"17054","ot":"5","url":"/entertainment/topics/tv/17054"},{"name":"Streaming","id":"17069","ot":"5","url":"/entertainment/topics/streaming/17069"},{"name":"Music","id":"17060","ot":"5","url":"/entertainment/topics/music/17060"},{"name":"Comic Books","id":"17253","ot":"5","url":"/entertainment/topics/comic_books/17253"},{"name":"Lifestyle","id":"129","ot":"2","url":"/lifestyle"},{"name":"Health","id":"17117","ot":"5","url":"/lifestyle/topics/health/17117"},{"name":"Food","id":"17075","ot":"5","url":"/lifestyle/topics/food/17075"},{"name":"Drinks","id":"17186","ot":"5","url":"/lifestyle/topics/drinks/17186"},{"name":"Travel","id":"17120","ot":"5","url":"/lifestyle/topics/travel/17120"}]},{"id":"129","ot":"2","name":"Lifestyle","url":"/lifestyle","e_url":"/sports/lifestyle/newsletter","q_url":"/quizzes/category/lifestyle","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"7","ot":"2","name":"Golf","url":"/golf","e_url":"/sports/golf/newsletter","q_url":"/quizzes/category/golf","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"25","ot":"2","name":"MMA","url":"/mma","e_url":"/sports/mma/newsletter","q_url":"/quizzes/category/mma","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"11","ot":"2","name":"Soccer","url":"/soccer","e_url":"/sports/soccer/newsletter","q_url":"/quizzes/category/soccer","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"10","ot":"2","name":"Tennis","url":"/tennis","e_url":"/sports/tennis/newsletter","q_url":"/quizzes/category/tennis","o_url":"https://www.yardbarker.com","subcats":[]},{"id":"26","ot":"2","name":"Wrestling","url":"/wrestling","e_url":"/sports/wrestling/newsletter","q_url":"/quizzes/category/wrestling","o_url":"https://www.yardbarker.com","subcats":[]}];
+  window.SPORT_ENTERTAINMENT_ID = 9;
+  window.NAV_ODDS_BOL = false;
+</script>
+
+      <script src="/assets/application_responsive-60802639b3cd03c39c2d5ab0ba9aad6de6b8d64f8017d11bffbaaa5cc216c4a8.js" defer="defer"></script>
+        <script type="text/plain" class="optanon-category-C0004">
+          var tude = window.tude || { cmd: [] };
+        </script>
+        <script type="text/plain" class="optanon-category-C0004" async src="https://dn0qt3r0xannq.cloudfront.net/playmaker-30ZVDl3T1o/yardbarker-longform/prebid-load.js"></script>
+        <style>
+          .aditude_inline_container {margin-bottom: 15px; text-align: center; max-height: 280px; overflow: hidden;}
+          .aditude_div {margin: 0 auto; text-align: center;}
+        </style>
+            <script type="text/plain" class="optanon-category-C0004" async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
+  <script type="text/plain" class="optanon-category-C0004">
+    window.googletag = window.googletag || {cmd: []};
+    googletag.cmd.push(function() {
+    	googletag.defineSlot('/63317524/yardbarker/spotlight_oop', [MISSING_WIDTH, MISSING_HEIGHT], 'div-gpt-ad-1761231989757-0').addService(googletag.pubads());
+    	googletag.pubads().enableSingleRequest();
+    	googletag.enableServices();
+    });
+  </script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="mask-icon" href="/safari-pinned-tab.svg?v=2" color="#b82c30">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+
+        <script type="text/plain" class="optanon-category-C0001">
+      !function(){"use strict";window.RudderSnippetVersion="3.2.0";var e="rudderanalytics";window[e]||(window[e]=[])
+      ;var rudderanalytics=window[e];if(Array.isArray(rudderanalytics)){
+      if(true===rudderanalytics.snippetExecuted&&window.console&&console.error){
+      console.error("RudderStack JavaScript SDK snippet included more than once.")}else{rudderanalytics.snippetExecuted=true,
+      window.rudderAnalyticsBuildType="legacy";var sdkBaseUrl="https://cdn.rudderlabs.com";var sdkVersion="v3"
+      ;var sdkFileName="rsa.min.js";var scriptLoadingMode="async"
+      ;var r=["setDefaultInstanceKey","load","ready","page","track","identify","alias","group","reset","setAnonymousId","startSession","endSession","consent","addCustomIntegration"]
+      ;for(var n=0;n<r.length;n++){var t=r[n];rudderanalytics[t]=function(r){return function(){var n
+      ;Array.isArray(window[e])?rudderanalytics.push([r].concat(Array.prototype.slice.call(arguments))):null===(n=window[e][r])||void 0===n||n.apply(window[e],arguments)
+      }}(t)}try{
+      new Function('class Test{field=()=>{};test({prop=[]}={}){return prop?(prop?.property??[...prop]):import("");}}'),
+      window.rudderAnalyticsBuildType="modern"}catch(i){}var d=document.head||document.getElementsByTagName("head")[0]
+      ;var o=document.body||document.getElementsByTagName("body")[0];window.rudderAnalyticsAddScript=function(e,r,n){
+      var t=document.createElement("script");t.src=e,t.setAttribute("data-loader","RS_JS_SDK"),r&&n&&t.setAttribute(r,n),
+      "async"===scriptLoadingMode?t.async=true:"defer"===scriptLoadingMode&&(t.defer=true),
+      d?d.insertBefore(t,d.firstChild):o.insertBefore(t,o.firstChild)},window.rudderAnalyticsMount=function(){!function(){
+      if("undefined"==typeof globalThis){var e;var r=function getGlobal(){
+      return"undefined"!=typeof self?self:"undefined"!=typeof window?window:null}();r&&Object.defineProperty(r,"globalThis",{
+      value:r,configurable:true})}
+      }(),window.rudderAnalyticsAddScript("".concat(sdkBaseUrl,"/").concat(sdkVersion,"/").concat(window.rudderAnalyticsBuildType,"/").concat(sdkFileName),"data-rsa-write-key","3EfjIkxanPUdBfXZsJlMWwkXxv5")
+      },
+      "undefined"==typeof Promise||"undefined"==typeof globalThis?window.rudderAnalyticsAddScript("https://polyfill-fastly.io/v3/polyfill.min.js?version=3.111.0&features=Symbol%2CPromise&callback=rudderAnalyticsMount"):window.rudderAnalyticsMount()
+      ;var loadOptions = {
+        consentManagement: {
+          enabled: true,
+          provider: "oneTrust"
+        }
+      };rudderanalytics.load("3EfjIkxanPUdBfXZsJlMWwkXxv5","https://bettercollkagp.dataplane.rudderstack.com",loadOptions)}}}();
+    </script>
+
+          <link rel="canonical" href="https://www.yardbarker.com/college_football/articles/florida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach/s1_13132_44689505" />
+
+        <meta name="description" content="According to Pete Thamel of ESPN, Florida Atlantic will be hiring Miami Hurricanes offensive coordinator and quarterbacks coach Shannon Dawson as the program&#39;s next head coach."/>
+<meta property="fb:app_id" content="125075807517358"/>
+<meta property="og:title" content="Florida Atlantic hiring Miami OC Shannon Dawson as new head coach"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.yardbarker.com/college_football/articles/florida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach/s1_13132_44689505"/>
+<meta property="og:image" content="https://www.yardbarker.com/media/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/thumb_16x9/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg?v=1"/>
+<meta property="og:description" content="According to Pete Thamel of ESPN, Florida Atlantic will be hiring Miami Hurricanes offensive coordinator and quarterbacks coach Shannon Dawson as the program's next head coach."/>
+<meta property="og:site_name" content="Yardbarker"/>
+    <meta property="article:published_time" content="2026-12-09T18:58:23-05:00" />
+    <meta property="article:modified_time" content="2026-12-09T18:58:23-05:00" />
+  <meta property="article:publisher" content="https://www.facebook.com/Yardbarker" />
+    <meta property="article:tag" content="Florida Atlantic Owls,Florida Atlantic Owls,Miami Hurricanes,Miami Hurricanes,College Football,Yardbarker Originals" />
+<meta itemprop="name" content="Florida Atlantic hiring Miami OC Shannon Dawson as new head coach">
+<meta itemprop="description" content="According to Pete Thamel of ESPN, Florida Atlantic will be hiring Miami Hurricanes offensive coordinator and quarterbacks coach Shannon Dawson as the program's next head coach.">
+<meta itemprop="image" content="https://www.yardbarker.com/media/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/thumb_16x9/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg?v=1"/>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yardbarker">
+<meta name="twitter:title" content="Florida Atlantic hiring Miami OC Shannon Dawson as new head coach">
+<meta name="twitter:description" content="According to Pete Thamel of ESPN, Florida Atlantic will be hiring Miami Hurricanes offensive coordinator and quarterbacks coach Shannon Dawson as the program's next head coach.">
+  <meta name="twitter:image" content="https://www.yardbarker.com/media/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/thumb_16x9/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg?v=1">
+  <script type="application/ld+json">
+    {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    		{
+    			"@type": "ListItem",
+    			"position": 1,
+    			"item": {
+    				"@id": "https://www.yardbarker.com",
+    				"name": "Yardbarker.com"
+    			}
+    		},
+    		{
+    			"@type": "ListItem",
+    			"position": 2,
+    			"item": {
+    				"@id": "https://www.yardbarker.com/college_football",
+    				"name": "College Football"
+    			}
+    		}
+    ]
+    }
+  </script>
+
+        <meta property="mrf:authors" content="Andrew Kulha, Yardbarker">
+      <meta property="mrf:canonical" content="https://www.yardbarker.com/college_football/articles/florida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach/s1_13132_44689505">
+      <meta property="mrf:sections" content="article;ae_ineligible;article_type_article;Yardbarker Originals;College Football">
+        <meta property="mrf:tags" content="College Football;Yardbarker Originals">
+
+  <script type="application/ld+json">
+    {
+    	"@context": "http://schema.org",
+    	"@type": "NewsArticle",
+    	"mainEntityOfPage": {
+    		"@type": "WebPage",
+    		"@id": "https://www.yardbarker.com/college_football/articles/florida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach/s1_13132_44689505"
+    	},
+    	"headline": "Florida Atlantic hiring Miami OC Shannon Dawson as new head coach",
+    		"image": [
+    			{
+    				"@type": "ImageObject",
+    				"url": "http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1049,w_1868,x_0,y_49/c_fill,f_auto,h_1215,q_auto,w_2160/v1/m/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg",
+    				"width": 2160,
+    				"height": 1215
+    			},
+    			{
+    				"@type": "ImageObject",
+    				"url": "http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1333,w_2000,x_0,y_0/c_fill,f_auto,h_1200,q_auto,w_1600/v1/m/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg",
+    				"width": 1600,
+    				"height": 1200
+    			},
+    			{
+    				"@type": "ImageObject",
+    				"url": "http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1333,w_2000,x_0,y_0/c_fill,f_auto,h_1200,q_auto,w_1200/v1/m/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg",
+    				"width": 1200,
+    				"height": 1200
+    			}
+    		],
+    		"author": 
+    				{
+    					"@type": "Person",
+    					"name": "Andrew Kulha",
+    					"url": "https://www.yardbarker.com/authors/andrew_kulha/953"
+    				},
+    		
+    		"publisher":
+    			{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "Yardbarker",
+  "url": "https://www.yardbarker.com",
+  "foundingDate": "2006",
+  "description": "Yardbarker is your home for sports and entertainment news, analysis and commentary.",
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Better Collective",
+    "url": "https://bettercollective.com/"
+  },
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.yardbarker.com/images/logos/amp_logo.png",
+    "width": 343,
+    "height": 60
+  },
+  "founders": [
+    {
+      "@type": "Person",
+      "name": "Mark Johns"
+    },
+    {
+      "@type": "Person",
+      "name": "Jeff Kloster"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "feedback@yardbarker.com",
+      "areaServed": "US",
+      "availableLanguage": [ "English" ]
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1534 Plaza Lane, #146",
+    "addressLocality": "Burlingame",
+    "addressRegion": "CA",
+    "postalCode": "94010",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://x.com/Yardbarker",
+    "https://www.facebook.com/Yardbarker/#",
+    "https://www.linkedin.com/company/yardbarker-inc.",
+    "https://www.msn.com/en-us/community/channel/vid-cj9pqbr0vn9in2b6ddcd8sfgpfq6x6utp44fssrv6mc2gtybw0us",
+    "https://www.youtube.com/@YardbarkerSports",
+    "https://flipboard.com/@Yardbarker",
+    "https://en.wikipedia.org/wiki/Yardbarker"
+  ],
+  "publishingPrinciples": "https://www.yardbarker.com/editorial_policy",
+  "mainEntityOfPage": "https://www.yardbarker.com"
+}
+
+    		,
+    	"datePublished": "2026-12-09T18:58:23-05:00",
+    	"dateModified": "2026-12-09T18:58:23-05:00",
+	"description": "According to Pete Thamel of ESPN, Florida Atlantic will be hiring Miami Hurricanes offensive coordinator and quarterbacks coach Shannon Dawson as the program's next head coach.",
+	"keywords": ["College Football","Florida Atlantic Owls","Florida Atlantic Owls","Miami Hurricanes","Miami Hurricanes","Yardbarker Originals","Sports"]
+    }
+  </script>
+  <script>
+    var om_tags = "Florida Atlantic Owls,Florida Atlantic Owls,Miami Hurricanes,Miami Hurricanes,College Football,Yardbarker Originals";
+  </script>
+
+    <script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var root = document.querySelector('.art_body_article');
+    if (!root) return;
+    root.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+      a.setAttribute('target', '_blank');
+    });
+  });
+</script>
+
+    <link rel="stylesheet" media="screen" href="/assets/article_responsive-938cdb2225d650c876c4cf2f25aed281133aa9b3d00bfa770ad480dbc2a1587d.css" />
+        <script>
+    function yblsGet(key) {
+    	var record = JSON.parse(localStorage.getItem(key));
+    	if (!record){return false;}
+    	return (new Date().getTime() < record.timestamp && JSON.parse(record.value));
+    }
+
+    var googletag = googletag || {};
+    googletag.cmd = googletag.cmd || [];
+
+    	    window.marfeel = window.marfeel || { cmd: [] };
+    googletag.cmd.push(function () {
+    googletag.pubads().addEventListener('slotRenderEnded', function (event) {
+    if (!event.isEmpty) {
+    window.marfeel.cmd.push(['compass', function (compass) {
+    compass.trackAdEvent('slotRenderEnded', event.slot);
+    }]);
+    }
+    });
+    googletag.pubads().addEventListener('slotVisibilityChanged', function (event) {
+    window.marfeel.cmd.push(['compass', function (compass) {
+    compass.trackAdEvent('slotVisibilityChanged', event.slot);
+    }]);
+    });
+    });
+
+
+    	tude.cmd.push(function() {
+    		tude.setPageTargeting({
+    				pageType: 'article',
+    				postID: '44689505',
+    					ampExperimentGroup: 'ineligible',
+    					siteID: '13132',
+    					authorName: 'Andrew Kulha',
+    					categories: ["College Football", "article"],
+    				sc: 'yardbarker.com',
+    			he: yblsGet('AB_YB'),
+    			cw: 'yardbarker.com'
+      				});
+    	});
+    	tude.cmd.push(function() {
+    		const ybhls = yblsGet('AB_YB');
+    		if (ybhls) {
+      					tude.setIdProfile({
+        					e: ybhls
+      					});
+    		}
+    	});
+  </script>
+
+      <meta name="robots" content="max-image-preview:large">
+
+  <script>
+  var ybAdorn=true;
+</script>
+
+      <script async type="text/javascript" src="https://embed.sendtonews.com/player3/embedcode.js?fk=p72x6hiy"></script>
+    <style>
+  @media (max-width: 640px) {
+  	#leaderboard_container {display: none;}
+  	#yb_ff_container {position: fixed; background: #fff; bottom: 0px; width: 100%; z-index: 999999999; padding: 2px 0px; }
+  	#yb_ff_close {width: 16px; height: 16px; border: solid 1px #ddd; border-radius: 10px; background: #eee; font-weight: bold; position: absolute; color: #888; text-align: center; right: 5px; top: 5px; font-size: 12px; vertical-align: middle; line-height: 1.0; cursor: pointer;}
+  }
+  @media (min-width: 640px) {
+  		#yb_ff_container {display: none;}
+  }
+</style>
+
+  <style>
+    .aditude_inline_container.aditude_ic_2 {max-height: 630px;}
+    .aditude_div {margin: 0 auto; text-align: center;}
+  </style>
+  <script type="text/plain" class="optanon-category-C0001">
+    window.rudderanalytics = window.rudderanalytics || [];
+    var payload = {
+      league: 'college football',
+      teams: ["florida atlantic owls","miami hurricanes"]
+    };
+    if (Array.isArray(window.rudderanalytics)) {
+      window.rudderanalytics.push(['page', 'article_viewed', payload]);
+    } else {
+      window.rudderanalytics.page('article_viewed', payload);
+    }
+  </script>
+
+          <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-F53QBC2JJX"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-F53QBC2JJX');
+      </script>
+
+      <script type="text/plain" class="optanon-category-C0004">
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1324276914788316');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=1324276914788316&ev=PageView&noscript=1"
+	/></noscript>
+
+      <script type="text/plain" class="optanon-category-C0004">
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+    },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+    a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    twq('config','o403j');
+  </script>
+
+      <script type="text/plain" class="optanon-category-C0004">
+    !function(w, d){
+        w.__adrsbl = {
+            queue: [],
+            run: function(){
+                this.queue.push(arguments);
+            }
+        };
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://tag.adrsbl.io/p.js?tid=0fae942721a04094b90c5b032bc0c687';
+        var b = d.getElementsByTagName('script')[0];
+        b.parentNode.insertBefore(s, b);
+    }(window, document);
+  </script>
+
+          <script type="text/plain" class="optanon-category-C0004" src="//b-code.liadm.com/a-0439.min.js" async="true" charset="utf-8"></script>
+
+        <script type="text/plain" class="optanon-category-C0002-C0004">
+      function e(e){var t=!(arguments.length>1&&void 0!==arguments[1])||arguments[1],c=document.createElement("script");c.src=e,t?c.type="module":(c.async=!0,c.type="text/javascript",c.setAttribute("nomodule",""));var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(c,n)}function t(t,c,n){var a,o,r;null!==(a=t.marfeel)&&void 0!==a||(t.marfeel={}),null!==(o=(r=t.marfeel).cmd)&&void 0!==o||(r.cmd=[]),t.marfeel.config=n,t.marfeel.config.accountId=c;var i="https://sdk.mrf.io/statics";e("".concat(i,"/marfeel-sdk.js?id=").concat(c),!0),e("".concat(i,"/marfeel-sdk.es5.js?id=").concat(c),!1)}!function(e,c){var n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};t(e,c,n)}(window,294,{adsTrackingFromClient:true});
+    </script>
+
+      <script type="text/plain" class="optanon-category-C0003" src="https://cdn.p-n.io/pushly-sdk.min.js?domain_key=MYM43SEBpW9IPOPtSz4WSpdT8J5rb6CJbY8N" async></script>
+  <script type="text/plain" class="optanon-category-C0003">
+    window.PushlySDK = window.PushlySDK || [];
+    function pushly() { window.PushlySDK.push(arguments) }
+    pushly('load', {
+        	domainKey: 'MYM43SEBpW9IPOPtSz4WSpdT8J5rb6CJbY8N'
+    });
+  </script>
+
+      <script type="text/plain" class="optanon-category-C0002" async id="ebx" src="//applets.ebxcdn.com/ebx.js"></script>
+
+  </head>
+  <body id="yb-body" style="background: #eef0f3;">
+    <div id="yb-container">
+      <div id="top_sticky">
+            <div id="mobile-nav-container" class="hide-for-large" style="">
+    <div id="title-bar-mobile" class="title-bar grid-x" data-responsive-toggle="mobile-menu" data-hide-for="large">
+      <div class="cell auto">
+        <button class="menu-icon" type="button" data-toggle="mobile-menu" aria-label="Open Menu"></button>
+        <a href="/">
+          <img src="/images/logos/131016_YBlogos_H_line_W_T.png" width="125" height="17" border="0" alt="Yardbarker">
+        </a>
+      </div>
+      <div id="title-bar-right" class="cell shrink" style="display: none;">
+        <button type="button" class="button yb-button hide-for-xs" onclick="document.location='/newsletters?sf=top_nav_button_mobile';">
+          NEWSLETTERS
+          <div class="yb-button-subhead">Emailed Daily.  Always Free!</div>
+        </button>
+      </div>
+    </div>
+    <div class="top-bar" id="mobile-menu" style="display: none;">
+      <ul class="vertical menu accordion-menu" data-accordion-menu data-submenu-toggle="true">
+        <li id="search_li"><input type="search" class="search_bar" id="top-bar-search-2" placeholder="Search Sports, Teams or Players"></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/quizzes">Quizzes</a></li>
+        <li><a href="/user_settings/quiz_results">My Quiz Activity</a></li>
+        <li><a href="/newsletters">Newsletters</a></li>
+        <li id="favs-head-mobile" class="section-head">MY FAVORITES</li>
+        <li><a href="https://www.yardbarker.com/favorites">Add Sports/Teams</a></li>
+        <li class="section-head">SPORTS</li>
+          <li id="small-nav-2_2">
+            <a href="/nfl">NFL</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/nfl">NFL Home</a></li>
+                    <li><a href="/nfl/teams/arizona_cardinals/47">Arizona Cardinals</a></li>
+                    <li><a href="/nfl/teams/atlanta_falcons/48">Atlanta Falcons</a></li>
+                    <li><a href="/nfl/teams/baltimore_ravens/31">Baltimore Ravens</a></li>
+                    <li><a href="/nfl/teams/buffalo_bills/32">Buffalo Bills</a></li>
+                    <li><a href="/nfl/teams/carolina_panthers/49">Carolina Panthers</a></li>
+                    <li><a href="/nfl/teams/chicago_bears/50">Chicago Bears</a></li>
+                    <li><a href="/nfl/teams/cincinnati_bengals/33">Cincinnati Bengals</a></li>
+                    <li><a href="/nfl/teams/cleveland_browns/34">Cleveland Browns</a></li>
+                    <li><a href="/nfl/teams/dallas_cowboys/51">Dallas Cowboys</a></li>
+                    <li><a href="/nfl/teams/denver_broncos/35">Denver Broncos</a></li>
+                    <li><a href="/nfl/teams/detroit_lions/52">Detroit Lions</a></li>
+                    <li><a href="/nfl/teams/green_bay_packers/53">Green Bay Packers</a></li>
+                    <li><a href="/nfl/teams/houston_texans/36">Houston Texans</a></li>
+                    <li><a href="/nfl/teams/indianapolis_colts/37">Indianapolis Colts</a></li>
+                    <li><a href="/nfl/teams/jacksonville_jaguars/38">Jacksonville Jaguars</a></li>
+                    <li><a href="/nfl/teams/kansas_city_chiefs/39">Kansas City Chiefs</a></li>
+                    <li><a href="/nfl/teams/las_vegas_raiders/43">Las Vegas Raiders</a></li>
+                    <li><a href="/nfl/teams/los_angeles_chargers/45">Los Angeles Chargers</a></li>
+                    <li><a href="/nfl/teams/los_angeles_rams/60">Los Angeles Rams</a></li>
+                    <li><a href="/nfl/teams/miami_dolphins/40">Miami Dolphins</a></li>
+                    <li><a href="/nfl/teams/minnesota_vikings/54">Minnesota Vikings</a></li>
+                    <li><a href="/nfl/teams/new_england_patriots/41">New England Patriots</a></li>
+                    <li><a href="/nfl/teams/new_orleans_saints/55">New Orleans Saints</a></li>
+                    <li><a href="/nfl/teams/new_york_jets/42">New York Jets</a></li>
+                    <li><a href="/nfl/teams/new_york_giants/56">New York Giants</a></li>
+                    <li><a href="/nfl/teams/philadelphia_eagles/57">Philadelphia Eagles</a></li>
+                    <li><a href="/nfl/teams/pittsburgh_steelers/44">Pittsburgh Steelers</a></li>
+                    <li><a href="/nfl/teams/san_francisco_49ers/58">San Francisco 49ers</a></li>
+                    <li><a href="/nfl/teams/seattle_seahawks/59">Seattle Seahawks</a></li>
+                    <li><a href="/nfl/teams/tampa_bay_buccaneers/61">Tampa Bay Buccaneers</a></li>
+                    <li><a href="/nfl/teams/tennessee_titans/46">Tennessee Titans</a></li>
+                    <li><a href="/nfl/teams/washington_commanders/62">Washington Commanders</a></li>
+                </ul>
+</li>          <li id="small-nav-2_1">
+            <a href="/mlb">MLB</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/mlb">MLB Home</a></li>
+                    <li><a href="/mlb/teams/athletics/20">Athletics</a></li>
+                    <li><a href="/mlb/teams/arizona_diamondbacks/1">Arizona Diamondbacks</a></li>
+                    <li><a href="/mlb/teams/atlanta_braves/2">Atlanta Braves</a></li>
+                    <li><a href="/mlb/teams/baltimore_orioles/3">Baltimore Orioles</a></li>
+                    <li><a href="/mlb/teams/boston_red_sox/4">Boston Red Sox</a></li>
+                    <li><a href="/mlb/teams/chicago_white_sox/5">Chicago White Sox</a></li>
+                    <li><a href="/mlb/teams/chicago_cubs/6">Chicago Cubs</a></li>
+                    <li><a href="/mlb/teams/cincinnati_reds/7">Cincinnati Reds</a></li>
+                    <li><a href="/mlb/teams/cleveland_guardians/8">Cleveland Guardians</a></li>
+                    <li><a href="/mlb/teams/colorado_rockies/9">Colorado Rockies</a></li>
+                    <li><a href="/mlb/teams/detroit_tigers/10">Detroit Tigers</a></li>
+                    <li><a href="/mlb/teams/houston_astros/12">Houston Astros</a></li>
+                    <li><a href="/mlb/teams/kansas_city_royals/13">Kansas City Royals</a></li>
+                    <li><a href="/mlb/teams/los_angeles_angels/14">Los Angeles Angels</a></li>
+                    <li><a href="/mlb/teams/los_angeles_dodgers/15">Los Angeles Dodgers</a></li>
+                    <li><a href="/mlb/teams/miami_marlins/11">Miami Marlins</a></li>
+                    <li><a href="/mlb/teams/milwaukee_brewers/16">Milwaukee Brewers</a></li>
+                    <li><a href="/mlb/teams/minnesota_twins/17">Minnesota Twins</a></li>
+                    <li><a href="/mlb/teams/new_york_yankees/18">New York Yankees</a></li>
+                    <li><a href="/mlb/teams/new_york_mets/19">New York Mets</a></li>
+                    <li><a href="/mlb/teams/philadelphia_phillies/21">Philadelphia Phillies</a></li>
+                    <li><a href="/mlb/teams/pittsburgh_pirates/22">Pittsburgh Pirates</a></li>
+                    <li><a href="/mlb/teams/san_diego_padres/23">San Diego Padres</a></li>
+                    <li><a href="/mlb/teams/san_francisco_giants/24">San Francisco Giants</a></li>
+                    <li><a href="/mlb/teams/seattle_mariners/25">Seattle Mariners</a></li>
+                    <li><a href="/mlb/teams/st_louis_cardinals/26">St. Louis Cardinals</a></li>
+                    <li><a href="/mlb/teams/tampa_bay_rays/27">Tampa Bay Rays</a></li>
+                    <li><a href="/mlb/teams/texas_rangers/28">Texas Rangers</a></li>
+                    <li><a href="/mlb/teams/toronto_blue_jays/29">Toronto Blue Jays</a></li>
+                    <li><a href="/mlb/teams/washington_nationals/30">Washington Nationals</a></li>
+                </ul>
+</li>          <li id="small-nav-2_3">
+            <a href="/nba">NBA</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/nba">NBA Home</a></li>
+                    <li><a href="/nba/teams/atlanta_hawks/73">Atlanta Hawks</a></li>
+                    <li><a href="/nba/teams/boston_celtics/63">Boston Celtics</a></li>
+                    <li><a href="/nba/teams/brooklyn_nets/64">Brooklyn Nets</a></li>
+                    <li><a href="/nba/teams/charlotte_hornets/74">Charlotte Hornets</a></li>
+                    <li><a href="/nba/teams/chicago_bulls/68">Chicago Bulls</a></li>
+                    <li><a href="/nba/teams/cleveland_cavaliers/69">Cleveland Cavaliers</a></li>
+                    <li><a href="/nba/teams/dallas_mavericks/77">Dallas Mavericks</a></li>
+                    <li><a href="/nba/teams/denver_nuggets/82">Denver Nuggets</a></li>
+                    <li><a href="/nba/teams/detroit_pistons/70">Detroit Pistons</a></li>
+                    <li><a href="/nba/teams/golden_state_warriors/87">Golden State Warriors</a></li>
+                    <li><a href="/nba/teams/houston_rockets/78">Houston Rockets</a></li>
+                    <li><a href="/nba/teams/indiana_pacers/71">Indiana Pacers</a></li>
+                    <li><a href="/nba/teams/los_angeles_clippers/88">Los Angeles Clippers</a></li>
+                    <li><a href="/nba/teams/los_angeles_lakers/89">Los Angeles Lakers</a></li>
+                    <li><a href="/nba/teams/memphis_grizzlies/79">Memphis Grizzlies</a></li>
+                    <li><a href="/nba/teams/miami_heat/75">Miami Heat</a></li>
+                    <li><a href="/nba/teams/milwaukee_bucks/72">Milwaukee Bucks</a></li>
+                    <li><a href="/nba/teams/minnesota_timberwolves/83">Minnesota Timberwolves</a></li>
+                    <li><a href="/nba/teams/new_orleans_pelicans/80">New Orleans Pelicans</a></li>
+                    <li><a href="/nba/teams/new_york_knicks/65">New York Knicks</a></li>
+                    <li><a href="/nba/teams/oklahoma_city_thunder/85">Oklahoma City Thunder</a></li>
+                    <li><a href="/nba/teams/orlando_magic/122">Orlando Magic</a></li>
+                    <li><a href="/nba/teams/philadelphia_76ers/66">Philadelphia 76ers</a></li>
+                    <li><a href="/nba/teams/phoenix_suns/90">Phoenix Suns</a></li>
+                    <li><a href="/nba/teams/portland_trail_blazers/84">Portland Trail Blazers</a></li>
+                    <li><a href="/nba/teams/sacramento_kings/91">Sacramento Kings</a></li>
+                    <li><a href="/nba/teams/san_antonio_spurs/81">San Antonio Spurs</a></li>
+                    <li><a href="/nba/teams/toronto_raptors/67">Toronto Raptors</a></li>
+                    <li><a href="/nba/teams/utah_jazz/86">Utah Jazz</a></li>
+                    <li><a href="/nba/teams/washington_wizards/76">Washington Wizards</a></li>
+                </ul>
+</li>          <li id="small-nav-2_4">
+            <a href="/nhl">NHL</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/nhl">NHL Home</a></li>
+                    <li><a href="/nhl/teams/anaheim_ducks/117">Anaheim Ducks</a></li>
+                    <li><a href="/nhl/teams/boston_bruins/97">Boston Bruins</a></li>
+                    <li><a href="/nhl/teams/buffalo_sabres/98">Buffalo Sabres</a></li>
+                    <li><a href="/nhl/teams/calgary_flames/112">Calgary Flames</a></li>
+                    <li><a href="/nhl/teams/carolina_hurricanes/103">Carolina Hurricanes</a></li>
+                    <li><a href="/nhl/teams/chicago_blackhawks/107">Chicago Blackhawks</a></li>
+                    <li><a href="/nhl/teams/colorado_avalanche/113">Colorado Avalanche</a></li>
+                    <li><a href="/nhl/teams/columbus_blue_jackets/108">Columbus Blue Jackets</a></li>
+                    <li><a href="/nhl/teams/dallas_stars/118">Dallas Stars</a></li>
+                    <li><a href="/nhl/teams/detroit_red_wings/109">Detroit Red Wings</a></li>
+                    <li><a href="/nhl/teams/edmonton_oilers/114">Edmonton Oilers</a></li>
+                    <li><a href="/nhl/teams/florida_panthers/104">Florida Panthers</a></li>
+                    <li><a href="/nhl/teams/los_angeles_kings/119">Los Angeles Kings</a></li>
+                    <li><a href="/nhl/teams/minnesota_wild/115">Minnesota Wild</a></li>
+                    <li><a href="/nhl/teams/montreal_canadiens/100">Montreal Canadiens</a></li>
+                    <li><a href="/nhl/teams/nashville_predators/110">Nashville Predators</a></li>
+                    <li><a href="/nhl/teams/new_jersey_devils/92">New Jersey Devils</a></li>
+                    <li><a href="/nhl/teams/new_york_islanders/93">New York Islanders</a></li>
+                    <li><a href="/nhl/teams/new_york_rangers/94">New York Rangers</a></li>
+                    <li><a href="/nhl/teams/ottawa_senators/99">Ottawa Senators</a></li>
+                    <li><a href="/nhl/teams/philadelphia_flyers/95">Philadelphia Flyers</a></li>
+                    <li><a href="/nhl/teams/pittsburgh_penguins/96">Pittsburgh Penguins</a></li>
+                    <li><a href="/nhl/teams/san_jose_sharks/121">San Jose Sharks</a></li>
+                    <li><a href="/nhl/teams/seattle_kraken/17492">Seattle Kraken</a></li>
+                    <li><a href="/nhl/teams/st_louis_blues/111">St. Louis Blues</a></li>
+                    <li><a href="/nhl/teams/tampa_bay_lightning/105">Tampa Bay Lightning</a></li>
+                    <li><a href="/nhl/teams/toronto_maple_leafs/101">Toronto Maple Leafs</a></li>
+                    <li><a href="/nhl/teams/utah_mammoth/120">Utah Mammoth</a></li>
+                    <li><a href="/nhl/teams/vancouver_canucks/116">Vancouver Canucks</a></li>
+                    <li><a href="/nhl/teams/vegas_golden_knights/17347">Vegas Golden Knights</a></li>
+                    <li><a href="/nhl/teams/washington_capitals/106">Washington Capitals</a></li>
+                    <li><a href="/nhl/teams/winnipeg_jets/102">Winnipeg Jets</a></li>
+                </ul>
+</li>          <li id="small-nav-2_5">
+            <a href="/college_football">NCAAF</a>
+</li>          <li id="small-nav-2_6">
+            <a href="/college_basketball">NCAAM</a>
+</li>          <li id="small-nav-2_49">
+            <a href="/olympics">Olympics</a>
+</li>          <li id="small-nav-2_19">
+            <a href="/boxing">Boxing</a>
+</li>          <li id="small-nav-2_9">
+            <a href="/entertainment">Entertainment</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/entertainment">Entertainment Home</a></li>
+                    <li><a href="/entertainment/topics/movies/17057">Movies</a></li>
+                    <li><a href="/entertainment/topics/tv/17054">TV</a></li>
+                    <li><a href="/entertainment/topics/streaming/17069">Streaming</a></li>
+                    <li><a href="/entertainment/topics/music/17060">Music</a></li>
+                    <li><a href="/entertainment/topics/comic_books/17253">Comic Books</a></li>
+                </ul>
+</li>          <li id="small-nav-2_129">
+            <a href="/lifestyle">Lifestyle</a>
+                <ul class="vertical menu accordion-menu" data-accordion-menu>
+                  <li><a href="/lifestyle">Lifestyle Home</a></li>
+                    <li><a href="/lifestyle/topics/health/17117">Health</a></li>
+                    <li><a href="/lifestyle/topics/food/17075">Food</a></li>
+                    <li><a href="/lifestyle/topics/drinks/17186">Drinks</a></li>
+                    <li><a href="/lifestyle/topics/travel/17120">Travel</a></li>
+                </ul>
+</li>          <li id="small-nav-2_7">
+            <a href="/golf">Golf</a>
+</li>          <li id="small-nav-2_25">
+            <a href="/mma">MMA</a>
+</li>          <li id="small-nav-2_11">
+            <a href="/soccer">Soccer</a>
+</li>          <li id="small-nav-2_10">
+            <a href="/tennis">Tennis</a>
+</li>          <li id="small-nav-2_26">
+            <a href="/wrestling">Wrestling</a>
+</li>        <li><a href="/sports_betting">Sports Betting</a></li>
+        <li id="small-nav-all">
+          <a href="/stats/sport_list">More Sports</a>
+        </li>
+        <li class="section-head">RESOURCES</li>
+        <li id="my_acct_mobile">
+          <a href="https://www.yardbarker.com/user_settings/profile">My Account</a>
+        </li>
+        <li><a href="http://www.facebook.com/pages/Yardbarker/14819567244">YB on Facebook</a></li>
+        <li><a href="https://x.com/Yardbarker">YB on X</a></li>
+        <li><a href="https://flipboard.com/@Yardbarker">YB on Flipboard</a></li>
+        <li><a href="https://www.google.com/preferences/source?q=https://www.yardbarker.com">YB on Google</a></li>
+        <li><a href="https://www.yardbarker.com/contact">Contact Us</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+      </ul>
+    </div>
+</div>  <div id="desktop-nav-cont" class="show-for-large">
+    <div>
+      <div class="top-bar" id="desktop-menu">
+        <div class="top-bar-title">
+          <a href="/">
+            <img src="/images/logos/131016_YBlogos_H_line_W_T.png" width="125" height="17" border="0" alt="Yardbarker">
+          </a>
+        </div>
+        <div class="top-bar-left" id="yb-tbl">
+          <ul class="menu medium-horizontal">
+              <li id="top-nav-2_2" class="mega-menu">
+                <a data-toggle="2_2-nav-drop" href="/nfl">NFL</a>
+</li>              <li id="top-nav-2_1" class="mega-menu">
+                <a data-toggle="2_1-nav-drop" href="/mlb">MLB</a>
+</li>              <li id="top-nav-2_3" class="mega-menu">
+                <a data-toggle="2_3-nav-drop" href="/nba">NBA</a>
+</li>              <li id="top-nav-2_4" class="mega-menu">
+                <a data-toggle="2_4-nav-drop" href="/nhl">NHL</a>
+</li>              <li id="top-nav-2_5" class="mega-menu show-for-large">
+                <a data-toggle="2_5-nav-drop" href="/college_football">NCAAF</a>
+</li>              <li id="top-nav-2_9" class="mega-menu show-for-large">
+                <a data-toggle="2_9-nav-drop" href="/entertainment">Entertainment</a>
+</li>            <li class="mega-menu"><a href="/quizzes">Quizzes</a></li>
+            <li id="more-nav" class="mega-menu">
+              <a data-toggle="more-nav-drop" href="/stats/sport_list">&middot;&middot;&middot;</a>
+              <div class="mega dropdown-pane" id="more-nav-drop" data-dropdown data-position="bottom" data-alignment="center" data-options="closeOnClick: true; hover: true; hoverPane: true; vOffset: 14;">
+                <div class="grid-x taxon_list">
+                    <div class="taxon_list_column medium-4 cell">
+                      <ul>
+                            <li><a href="/boxing">Boxing</a></li>
+                            <li><a href="/cfl">CFL</a></li>
+                            <li><a href="/casino">Casino</a></li>
+                            <li><a href="/college_basketball">College Basketball</a></li>
+                            <li><a href="/college_football">College Football</a></li>
+                            <li><a href="/entertainment">Entertainment</a></li>
+                            <li><a href="/formula_one">Formula One</a></li>
+                            <li><a href="/golf">Golf</a></li>
+                            <li><a href="/gymnastics">Gymnastics</a></li>
+                      </ul>
+                    </div>
+                    <div class="taxon_list_column medium-4 cell">
+                      <ul>
+                            <li><a href="/horse_racing">Horse Racing</a></li>
+                            <li><a href="/indycar">IndyCar</a></li>
+                            <li><a href="/soccer/leagues/mls">MLS</a></li>
+                            <li><a href="/mma">MMA</a></li>
+                            <li><a href="/motor_sports">Motor Sports</a></li>
+                            <li><a href="/nascar">NASCAR</a></li>
+                            <li><a href="/olympics">Olympics</a></li>
+                            <li><a href="/soccer/leagues/premier_league">Premier League</a></li>
+                            <li><a href="/skiing">Skiing</a></li>
+                      </ul>
+                    </div>
+                    <div class="taxon_list_column medium-4 cell">
+                      <ul>
+                            <li><a href="/soccer">Soccer</a></li>
+                            <li><a href="/sports_betting">Sports Betting</a></li>
+                            <li><a href="/topics/sports_business/17246">Sports Business</a></li>
+                            <li><a href="/tennis">Tennis</a></li>
+                            <li><a href="/track_and_field">Track and Field</a></li>
+                            <li><a href="/ufl">UFL</a></li>
+                            <li><a href="/wnba">WNBA</a></li>
+                            <li><a href="/wrestling">Wrestling</a></li>
+                            <li>
+                              <a href="/stats/sport_list">More Sports &#9656;</a>
+                            </li>
+                      </ul>
+                    </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="top-bar-right">
+          <ul class="menu">
+            <li id="top-nav-sea" class="mega-menu">
+              <div id="tns_search_container">
+                <div>
+                  <input type="search" name="search" id="top-bar-search" class="search_bar" placeholder="Search Sports, Teams or Players" />
+                </div>
+              </div>
+              <a href="#" onclick="toggleNavSearch();">
+                <img id="nav-search-toggle" alt="search" src="/images/icons/icon-search-white.svg" width="19" height="19">
+              </a>
+            </li>
+            <li class="mega-menu" id="top-nav-soc">
+              <a data-toggle="soc-nav-drop" href="#">
+                <img src="/images/icons/icon-fb-f-2.svg" width="11" height="19" alt="Facebook">
+                <img src="/images/icons/x_logo_white.png" width="17" height="17" alt="X">
+              </a>
+              <div class="mega dropdown-pane bottom" id="soc-nav-drop" data-dropdown data-options="closeOnClick:true; hover: true; hoverPane: true; vOffset: 14;">
+                <h3>Follow Us</h3>
+                <ul>
+                  <li>  <a href="http://www.facebook.com/pages/Yardbarker/14819567244" target="_blank"><img src="/images/icons/facebook_square.png" width="20" height="20" alt="Facebook">On Facebook</a>
+</li>
+                  <li>  <a href="https://flipboard.com/@Yardbarker" target="_blank"><img src="/images/icons/flipboard.png" width="20" height="20" alt="Flipboard">On Flipboard</a>
+</li>
+                  <li>  <a href="https://x.com/Yardbarker" target="_blank" class="follow-us-social-link follow-us-social-link--x">
+    <span class="follow-us-icon follow-us-x-icon"><img src="/images/icons/x_logo_white.png" width="15" height="15" alt=""></span>On X
+  </a>
+</li>
+                  <li>  <a href="https://www.google.com/preferences/source?q=https://www.yardbarker.com" target="_blank" class="follow-us-social-link follow-us-social-link--google">
+    <span class="follow-us-icon follow-us-google-icon"><img src="/images/icons/google.png" width="15" height="15" alt=""></span>On Google
+  </a>
+</li>
+                </ul>
+              </div>
+            </li>
+            <li id="top-nav-acct" class="mega-menu show-for-large">
+              <a data-toggle="acct-nav-drop" href="https://www.yardbarker.com/favorites">
+                <img src="/images/icons/icon-account.svg" width="16" height="17" alt="Account">
+</a>              <div class="mega dropdown-pane bottom" id="acct-nav-drop" data-dropdown data-options="closeOnClick:true; hover: true; hoverPane: true; vOffset: 14;">
+              </div>
+            </li>
+            <li id="top-nav-sub">
+              <button type="button" class="button yb-button sub-button" onclick="document.location='/newsletters?sf=top_nav_button_desktop';">
+                NEWSLETTERS<br>
+                <span class="yb-button-subhead">Emailed Daily.  Always Free!</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+        
+      </div>
+          <div id="leaderboard_container">
+            <div id="aditude-leaderboard" class="aditude_div"></div>
+            <script>
+              window.tude = window.tude || { cmd: [] };
+                              if (window.innerWidth > 640) {
+                  tude.cmd.push(function() {
+                                    tude.refreshAdsViaDivMappings([
+                                        {
+                                          divId: 'aditude-leaderboard',
+                                            baseDivId: 'pb-slot-leaderboard'
+                                        }
+                                    ]);
+                  });
+                              }
+            </script>
+          </div>
+          <div id="yb_ff_container">
+              <div id="aditude-leaderboard-sticky" class="aditude_div"></div>
+              <script>
+                window.tude = window.tude || { cmd: [] };
+                                  if (window.innerWidth <= 640) {
+                  tude.cmd.push(function() {
+                                      tude.refreshAdsViaDivMappings([
+                                          {
+                                            divId: 'aditude-leaderboard-sticky',
+                                            baseDivId: 'pb-slot-fixed-footer'
+                                          }
+                                      ]);
+                  });
+                  }
+              </script>
+            <div id="yb_ff_close" onclick="document.getElementById('yb_ff_container').remove();">x</div>
+          </div>
+        <div id="yb_subnav_cont">
+                  <div id="yb_subnav" class="subnav">
+      <div class="subnav_inner grid-x">
+          <div class="cell shrink subnav_logo">
+            
+
+  <a title="College Football" href="/college_football">
+    <img alt="College Football" class="yard_taxon_logo" width="32" height="32" ssl_detected="false" src="https://www.yardbarker.com/uploads/logo/image/13/CollegeFootballMedium.jpg" />
+</a>
+
+          </div>
+          <div class="cell shrink subnav_title">
+              <h2><a href="/college_football">NCAAF News</a></h2>
+</div>
+  <div class="cell small-12 medium-auto subnav_links">
+      <div class="subnav_link">
+            <a href="/college_football">Home</a>
+      </div>
+      <div class="subnav_link">
+            <a href="/sports/college_football/teams">Teams</a>
+      </div>
+      <div class="subnav_link">
+            <a href="/quizzes/category/college_football">Quizzes</a>
+      </div>
+      <div class="subnav_link">
+            <a href="https://www.yardbarker.com/sports/college_football/newsletter">Newsletter</a>
+      </div>
+      <div class="subnav_link">
+            <a href="/college_football/power_rankings">Power Rankings</a>
+      </div>
+      <script>
+        var savedGuid = "2_5";
+      </script>
+  </div>
+</div>
+</div>
+
+
+        </div>
+      
+        <div class="grid-container right_400" id="yb-grid-container">
+          
+            <div id="yb-grid" class="grid-x">
+              <div id="yb-grid-left-main" class="cell large-auto">
+                      <div class="aalc" id="aalc_12_44689505" style="display: none;"></div>
+
+    <div id="apl_nested">
+        <div class="lzy it-large_16_9"><img class=" flipboard-image" alt="Florida Atlantic hiring Miami OC Shannon Dawson as new HC" fetchpriority="high" width="1600" height="900" src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1049,w_1868,x_0,y_49/c_fill,f_auto,h_900,q_auto,w_1600/v1/m/1/2/12a200022ba0daf96e97b37f89b127bc4feaa0e7/florida-atlantic-hiring-miami-oc-shannon-dawson.jpg"></div>
+      <div>
+        <div class="aph_inner">
+              <div class="image-caption">
+                  <span class="image-description"> Shannon Dawson. </span>
+                   IMAGN IMAGES via Reuters Connect 
+              </div>
+          <div>
+  <button type="button" class="button expanded fb-button compact" onclick="window.open('https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.yardbarker.com%2Fcollege_football%2Farticles%2Fflorida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach%2Fs1_13132_44689505');" title="Share this article on Facebook">
+  <span class="share-fb-icon">
+    <img src="/images/icons/fb.png" width="10" height="18" alt="Facebook">
+  </span>
+</button>
+
+  <button type="button" class="button expanded twitter-button compact" onclick="window.open('https://www.x.com/intent/post?via=yardbarker&amp;url=https%3A%2F%2Fwww.yardbarker.com%2Fcollege_football%2Farticles%2Fflorida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach%2Fs1_13132_44689505&amp;text=Florida+Atlantic+hiring+Miami+OC+Shannon+Dawson+as+new+head+coach');" title="Share this article on X">
+  <span class="share-x-icon share-x-icon--compact">
+    <img src="/images/icons/x_logo_white.png" width="12" height="12" alt="X">
+  </span>
+</button>
+
+  <button type="button" class="button expanded flipboard-button compact" onclick="window.open('https://share.flipboard.com/bookmarklet/popout?url=https%3A%2F%2Fwww.yardbarker.com%2Fcollege_football%2Farticles%2Fflorida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach%2Fs1_13132_44689505&amp;title=Florida+Atlantic+hiring+Miami+OC+Shannon+Dawson+as+new+head+coach');" title="Share this article on Flipboard">
+  <span class="share-flipboard-icon">
+    <img src="/images/icons/flipboard_white.png" width="20" height="20" alt="Flipboard">
+  </span>
+</button>
+
+  <button type="button" class="button expanded reddit-button compact" onclick="window.open('https://www.reddit.com/submit?url=https%3A%2F%2Fwww.yardbarker.com%2Fcollege_football%2Farticles%2Fflorida_atlantic_hiring_miami_oc_shannon_dawson_as_new_head_coach%2Fs1_13132_44689505&amp;title=Florida+Atlantic+hiring+Miami+OC+Shannon+Dawson+as+new+head+coach');" title="Share this article on Reddit">
+  <span class="share-reddit-icon">
+    <img src="/images/icons/reddit.png" width="18" height="16" alt="Reddit">
+  </span>
+</button>
+
+    <span class="show-for-large"><a href="https://www.google.com/preferences/source?q=https://www.yardbarker.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; box-sizing:border-box; min-height:30px; padding:4px 8px; background:#EFEFEF; border:1px solid #E0E0E0; text-decoration:none; gap:8px;">
+  <span style="display:inline-flex; align-items:center; flex-shrink:0;">
+    <img src="/images/icons/google.png" width="18" height="18" alt="Google">
+  </span>
+  <span style="font-family: Segoe UI, sans-serif; font-size: 12px; font-weight: bold; color: #000;">
+    Add us as a preferred source on Google
+  </span>
+</a>
+</span>
+  <div class="clearfix"></div>
+</div>
+
+            <div class="art_headline">
+    <h1>Florida Atlantic hiring Miami OC Shannon Dawson as new head coach</h1>
+  </div>
+
+              <div class="art_byline">
+      <div class="art_source">
+            By <a class="inline_link" href="https://www.yardbarker.com/authors/andrew_kulha/953">Andrew Kulha</a>
+          &nbsp;|&nbsp;
+        Last&nbsp;updated&nbsp;Dec&nbsp;9,&nbsp;2026&nbsp;6:58&nbsp;PM&nbsp;ET
+  </div>
+
+  </div>
+
+          <div class="hide-for-large" style="margin: 10px 0 12px;">
+            <a href="https://www.google.com/preferences/source?q=https://www.yardbarker.com" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; box-sizing:border-box; min-height:30px; padding:4px 8px; background:#EFEFEF; border:1px solid #E0E0E0; text-decoration:none; gap:8px;">
+  <span style="display:inline-flex; align-items:center; flex-shrink:0;">
+    <img src="/images/icons/google.png" width="18" height="18" alt="Google">
+  </span>
+  <span style="font-family: Segoe UI, sans-serif; font-size: 12px; font-weight: bold; color: #000;">
+    Add us as a preferred source on Google
+  </span>
+</a>
+
+          </div>
+          <div class="msnfc"></div>
+        </div>
+      </div>
+      <div>
+        <div class="apl-inner">
+              <div class="art_body_article" style=";">
+          <!-- Article Start -->
+        
+
+
+
+			
+
+
+	<div class="article_chunk type_15" id="ac_128881491">
+	</div>
+
+
+			
+
+
+	<div class="article_chunk type_50" id="ac_128881129">
+			<div class="froala-view custom-theme first_text_block">
+								<p>The <a href="https://www.yardbarker.com/colleges/florida_atlantic_owls/567" target="_blank">Florida Atlantic Owls</a> are looking to replace Zach Kittley, who left FAU to become the new head coach at UTSA.</p><p>Kittley went 8-4 last season and led the Owls to the Boca Raton Bowl. He was the youngest head coach in the FBS at just 35 years old, and as a Lubbock, Texas, native, much of his coaching career was spent in Texas.</p><p>Notably, he was the offensive coordinator and quarterbacks coach at Texas Tech from 2022 to 2024.</p>
+									
+			<div id="yb_recirc_container_mobile" style="min-height: 170px; margin-bottom: 15px;">
+			</div>
+
+								<p>The move to Texas made sense for Kittley, and FAU's pick to replace him makes just as much sense for the Owls.</p><p>According to Pete Thamel of ESPN, Florida Atlantic will be hiring <a href="https://www.yardbarker.com/colleges/miami_hurricanes/35" target="_blank">Miami Hurricanes</a> offensive coordinator and quarterbacks coach Shannon Dawson as the program's next head coach.</p>
+			</div>
+	</div>
+
+
+			
+
+
+	<div class="article_chunk type_51" id="ac_128881130">
+					<center>
+						<blockquote class="twitter-tweet">
+<p lang="en" dir="ltr">Sources: Shannon Dawson has verbally accepted the FAU head job, and the sides are working to finalize a 5-year deal that averages $2 million per season. There are still pending details that need to be completed. Dawson is the Miami offensive coordinator and brings a long history… <a href="https://t.co/4swPzPist5">pic.twitter.com/4swPzPist5</a></p>— Pete Thamel (@PeteThamel) <a href="https://x.com/PeteThamel/status/2130801261599473715?ref_src=twsrc%5Etfw">December 9, 2026</a>
+</blockquote>
+					</center>
+	</div>
+
+
+			
+
+
+	<div class="article_chunk type_50" id="ac_128881131">
+			<div class="froala-view custom-theme ">
+								<p>Dawson is 49 and will be a first-time head coach after playing his trade in the college ranks since 2022.</p><h2>New FAU head coach Shannon Dawson is a noted offensive mind </h2><p>He's a noted offensive mind who learned under "Air Raid" founding father Hal Mumme at Southeastern Louisiana.</p>
+									
+					    <div class="aditude_inline_container aditude_ic_2">
+    <div id="aditude_article_inline_2" class="aditude_div"></div>
+    </div>
+<script>
+  window.tude = window.tude || { cmd: [] };
+  	tude.cmd.push(function() {
+     	tude.refreshAdsViaDivMappings([
+        {
+         	divId: 'aditude_article_inline_2',
+         	baseDivId: 'pb-slot-article-dynamic-2'
+       	}
+     	]);
+  	});
+</script>	
+
+
+								<p>Dawson burst onto the national scene as the offensive coordinator at West Virginia from 2011 to 2014, where his offense in 2014 set a school record by scoring at least 30 points in eight consecutive games. The Mountaineers averaged 499.8 yards per game and 33.5 points per game that season under Dawson and head coach Dana Holgorsen.</p><p>He's been Miami's quarterbacks coach and offensive coordinator since 2023 and has presided over offenses featuring star quarterbacks in Cam Ward, Carson Beck and Darian Mensah.</p><p>Miami's offense has averaged 37.3 points per game and 6.9 yards per play over the last three seasons, which ranks second in all of college football.</p><p>Dawson is from Clinton, Louisiana, originally. He's also been the offensive coordinator at Houston, Southern Miss, Kentucky, Stephen F. Austin and Millsaps College (Jackson, Mississippi).</p>
+			</div>
+	</div>
+
+
+
+          <!-- Article End -->
+    
+        
+  <div class="grid-x author_bio verbose">
+    <div class="cell auto">
+      <div class="author_headline">
+        <span class="author_name">
+            <a href="/authors/andrew_kulha/953">Andrew Kulha</a>
+        </span>
+        <div class="author_body">
+          <p>Andrew Kulha is probably the only sports writer you know who also doubles as a mortician. Spooky! @KulhaSports</p>
+        </div>
+        <div style="clear: both; float: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+          <div class="msnfc"></div>
+              <p><strong>More must-reads:</strong></p>
+  <ul id="must-reads">
+      <li><a href='https://www.yardbarker.com/college_football/articles/hc_jake_dickert_has_no_bad_options_whether_he_stays_at_wake_forest_or_leaves_for_michigan/s1_13132_44688597'>HC Jake Dickert has no bad options, whether he stays at Wake Forest or leaves for Michigan</a></li>
+      <li><a href='https://www.yardbarker.com/college_football/articles/details_emerge_from_jake_dickerts_meeting_with_wake_forest_amid_michigan_rumors/s1_127_44689469'>Details emerge from Jake Dickert’s meeting with Wake Forest amid Michigan rumors</a></li>
+      <li><a href='https://www.yardbarker.com/college_football/articles/can_you_name_the_college_football_coaches_with_the_highest_salaries_in_2026/s1__44583428'>Can you name the college football coaches with the highest salaries in 2026?</a></li>
+  </ul>
+
+            <div style="margin: 20px 0px;">
+                <div class="cr-ad-container">
+                  
+    <div id="aditude-native-post-article" class="aditude_div"></div>
+    <script>
+  window.tude = window.tude || { cmd: [] };
+  	tude.cmd.push(function() {
+     	tude.refreshAdsViaDivMappings([
+        {
+         	divId: 'aditude-native-post-article',
+         	baseDivId: 'pb-slot-native'
+       	}
+     	]);
+  	});
+</script>	
+
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+                <div class="grid-x">
+                  <div id="yb-grid-main" class="cell small-12 ">
+</div>                </div>
+              </div>
+                <div id="yb-grid-right" class="cell large-shrink">
+                    <div id="right_top_non_sticky">
+                          <div class="show-for-large">
+        <div class="right-column-ad ybb_module" style="border-top: solid 0px #fff; background: #eee;">
+          
+    <div id="aditude-rightrail-1" class="aditude_div"></div>
+    <script>
+  window.tude = window.tude || { cmd: [] };
+  	tude.cmd.push(function() {
+     	tude.refreshAdsViaDivMappings([
+        {
+         	divId: 'aditude-rightrail-1',
+         	baseDivId: 'pb-slot-boxbanner-right-top'
+       	}
+     	]);
+  	});
+</script>	
+
+        </div>
+    </div>
+
+                    </div>
+                    <div id="right_top_sticky">
+                          <div id="yb_recirc_container_desktop" class="show-for-large">
+        <div id="stn_sticky"></div>
+      <div id="yb_recirc" style="width: 400px; min-width: 400px; min-height: 226px;">
+          <div data-stn-player="p72x6hiy"></div>
+</div>    </div>
+      <script>
+        function moveModules() {
+        		$('#yb_recirc').css('width', '100%').css('min-width', '300px').css('min-height', '170px');
+        		$('#yb_recirc').appendTo('#yb_recirc_container_mobile');
+        }
+        function insertTopInlineAd() {
+            var d1 = document.createElement("div");
+            d1.className = "aditude_inline_container";
+            var d2 = document.createElement("div");
+            d2.id = "aditude_ad_article_inline_1";
+            d2.className = "aditude_div";
+            var con = document.getElementById('yb_recirc_container_mobile');
+            con.innerHTML = "";
+            con.appendChild(d1);
+            con.className = "";
+            d1.appendChild(d2);
+
+                      tude.cmd.push(function() {
+                        tude.refreshAdsViaDivMappings([
+                            {
+                              divId: 'aditude_ad_article_inline_1',
+                              baseDivId: 'pb-slot-article-dynamic-1'
+                            }
+                        ]);
+                      });
+        }
+        window.addEventListener('DOMContentLoaded', function() {
+        	moveModules();
+        		$(window).on("window:resize", function () {
+        			moveModules();
+        		});
+        });
+      </script>
+
+                    </div>
+                    <div id="right_non_sticky">
+                        <div class="show-for-large">
+          <div id="top_stories" class="breaking_news yb_module">
+          <h3>Breaking News</h3>
+          <div class="list_head_group">
+                <div class="list_head">
+                      <span class="head_pre">NFL</span> - 
+                  <a href="/nfl/articles/qb_joe_milton_iii_wants_to_stay_with_eagles_amid_jalen_hurts_uncertainty/s1_13132_44692205">QB Joe Milton III wants to stay with Eagles</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NFL</span> - 
+                  <a href="/nfl/articles/former_steelers_qb_aaron_rodgers_reportedly_left_dealers_suv_at_airport/s1_17101_44687972">Former Steelers QB Aaron Rodgers reportedly left dealer&#39;s SUV at airport</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NFL</span> - 
+                  <a href="/nfl/articles/michael_penix_jr_may_not_play_for_falcons_again_this_season_or_ever_again_after_latest_injury/s1_13132_44687601">Injured Michael Penix Jr. may not play for Falcons ever again</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NCAAF</span> - 
+                  <a href="/college_football/articles/utahs_morgan_scalley_becomes_only_second_first_year_coach_to_win_walter_camp_award/s1_13132_44688267">Utah&#39;s Scalley becomes only second first-year coach to win Walter Camp Award</a>
+                </div>
+          </div>
+          <div class="list_head_group">
+                <div class="list_head">
+                      <span class="head_pre">NFL</span> - 
+                  <a href="/nfl/articles/damage_has_reportedly_been_done_regarding_relationship_between_cowboys_players_brian_schottenheimer/s1_13132_44687216">Damage has &#39;been done&#39; between players, Brian Schottenheimer</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NBA</span> - 
+                  <a href="/nba/articles/chris_paul_may_finally_be_joining_the_lakers_15_years_after_vetoed_trade/s1_13132_44690143">Chris Paul may finally be joining the Lakers</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NBA</span> - 
+                  <a href="/nba/articles/malik_beasley_pleads_guilty_to_allegations_he_altered_play_to_help_gamblers_bringing_one_of_the_nbas_biggest_problems_back_to_light/s1_13132_44688993">Malik Beasley pleads guilty to allegations he altered play to help gamblers</a>
+                </div>
+                <div class="list_head">
+                      <span class="head_pre">NFL</span> - 
+                  <a href="/nfl/articles/tyreek_hill_suspended_for_rest_of_season_could_face_banishment_for_another_incident/s1_13132_44688974">Tyreek Hill suspended for rest of season, could face banishment</a>
+                </div>
+          </div>
+        <div class="clearfix"></div>
+      </div>
+
+        <div class="right-column-ad ybb_module sticky-ad" style="border-top: solid 0px #fff; background: #eee;">
+          
+    <div id="aditude-rightrail-2" class="aditude_div"></div>
+    <script>
+  window.tude = window.tude || { cmd: [] };
+  	tude.cmd.push(function() {
+     	tude.refreshAdsViaDivMappings([
+        {
+         	divId: 'aditude-rightrail-2',
+         	baseDivId: 'pb-slot-boxbanner-right-middle'
+       	}
+     	]);
+  	});
+</script>	
+
+        </div>
+        <div id="trending_news" class="trending_news yb_module">
+      <h3>Trending News</h3>
+    <div class="grid-x">
+        <div class="cell small-12 medium-6 large-12 tn_col">
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">MLB</div>
+                    <a href="/mlb/articles/opening_day_countdown_5_dates_that_decide_if_and_when_mlb_launches_in_2027/s1_13132_44687878">Opening Day countdown: 5 dates that decide if and when MLB launches in 2027</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/mlb/articles/opening_day_countdown_5_dates_that_decide_if_and_when_mlb_launches_in_2027/s1_13132_44687878"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_858,w_1529,x_9,y_18/c_fill,f_auto,h_225,q_auto,w_400/v1/m/b/5/b52e968ea0c257b2428b6d4edf9229d03fcfcd77/opening-day-countdown-5-dates-decide-mlb-launches.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">1</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NHL</div>
+                    <a href="/nhl/articles/2026_27_nhl_rookie_rankings_cole_hutson_jacob_fowler_emerge_as_calder_candidates/s1_13132_44683844">2026-27 NHL rookie rankings: Cole Hutson, Jacob Fowler emerge as Calder candidates</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/nhl/articles/2026_27_nhl_rookie_rankings_cole_hutson_jacob_fowler_emerge_as_calder_candidates/s1_13132_44683844"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_750,w_1333,x_0,y_40/c_fill,f_auto,h_225,q_auto,w_400/v1/m/2/5/252c86d793a4dc7fff2f69a96e948af5b5464709/nhl-rookie-rankings-cole-hutson-jacob-fowler.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">2</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NCAAF</div>
+                    <a href="/college_football/articles/mascot_madness_ranking_the_12_mascots_in_the_2026_27_college_football_playoff/s1_13132_44687078">MASCOT MADNESS: Ranking the 12 mascots in the 2026-27 College Football Playoff</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/college_football/articles/mascot_madness_ranking_the_12_mascots_in_the_2026_27_college_football_playoff/s1_13132_44687078"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1123,w_2000,x_0,y_46/c_fill,f_auto,h_225,q_auto,w_400/v1/m/a/0/a0d9f479ac7a1d5360d82737b7e6621103a5b4e9/ranking-12-mascots-2026-27-college-football.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">3</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NCAAF</div>
+                    <a href="/college_football/articles/released_email_reveals_more_bizarre_details_of_jim_mora_colorado_state_drama/s1_13132_44682962">Released email reveals more bizarre details of Jim Mora-Colorado State drama</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/college_football/articles/released_email_reveals_more_bizarre_details_of_jim_mora_colorado_state_drama/s1_13132_44682962"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_726,w_1292,x_363,y_18/c_fill,f_auto,h_225,q_auto,w_400/v1/m/8/7/870887a0355a7653921110fb27d983f9fd05aac9/released-email-reveals-bizarre-details-jim-mora.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">4</div>
+                  </div>
+                </div>
+        </div>
+        <div class="cell small-12 medium-6 large-12 tn_col">
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">MLB</div>
+                    <a href="/mlb/articles/hall_of_famer_jeff_kent_dusty_baker_is_gods_gift_to_baseball/s1_13132_44682661">Hall of Famer Jeff Kent: Dusty Baker 'is God’s gift to baseball'</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/mlb/articles/hall_of_famer_jeff_kent_dusty_baker_is_gods_gift_to_baseball/s1_13132_44682661"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_615,w_1098,x_757,y_200/c_fill,f_auto,h_225,q_auto,w_400/v1/m/4/7/473f99570c2fda84d4eeb6798164a54c45e9ce94/hall-famer-jeff-kent-dusty-baker-gods-gift.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">5</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NFL</div>
+                    <a href="/nfl/articles/two_minute_drill_chiefs_take_on_bengals_in_crucial_afc_clash_brock_purdy_surges_to_top_of_mvp_race_cowboys_reach_new_low_more/s1_13132_44685336">Two-minute drill: Chiefs take on Bengals in crucial AFC clash, Brock Purdy surges to top of MVP race, Cowboys reach new low, more</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/nfl/articles/two_minute_drill_chiefs_take_on_bengals_in_crucial_afc_clash_brock_purdy_surges_to_top_of_mvp_race_cowboys_reach_new_low_more/s1_13132_44685336"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_628,w_1117,x_711,y_62/c_fill,f_auto,h_225,q_auto,w_400/v1/m/1/c/1c86d791e4b9632dcce406a3ad752742131c8036/two-minute-drill-chiefs-on-bengals-crucial-afc.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">6</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NFL</div>
+                    <a href="/nfl/articles/3_landing_spots_for_tyrique_stevenson_after_bears_waive_veteran_db/s1_13132_44684585">3 landing spots for Tyrique Stevenson after Bears waive veteran DB</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/nfl/articles/3_landing_spots_for_tyrique_stevenson_after_bears_waive_veteran_db/s1_13132_44684585"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_1123,w_2000,x_0,y_58/c_fill,f_auto,h_225,q_auto,w_400/v1/m/7/b/7bfff6ae5f2e49ffe973a3518e98b28cf3ba454f/3-landing-spots-tyrique-stevenson-bears-waive.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">7</div>
+                  </div>
+                </div>
+                <div class="trending_article grid-x show-for-medium-only">
+                  <div class="cell small-9 medium-8">
+                        <div class="head_pre">NFL</div>
+                    <a href="/nfl/articles/3_possible_mike_mcdaniel_landing_spots_after_chargers_exit/s1_13132_44678987">3 possible Mike McDaniel landing spots after Chargers exit</a>
+                  </div>
+                  <div class="cell small-3 medium-4" style="overflow: hidden;">
+                    <a href="/nfl/articles/3_possible_mike_mcdaniel_landing_spots_after_chargers_exit/s1_13132_44678987"><img src="http://res.cloudinary.com/ybmedia/image/upload/c_crop,e_improve,h_708,w_1262,x_366,y_62/c_fill,f_auto,h_225,q_auto,w_400/v1/m/3/3/336e00363fbdc8995201c956fa5d57cc48acabe2/3-possible-mike-mcdaniel-landing-spots-chargers.jpg" width="144" height="81"></a>
+                    <div class="ta_rank">8</div>
+                  </div>
+                </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+  </div>
+
+  </div>
+  <div class="show-for-large">
+          <div class="mb_promo_responsive_right yb_module">
+      <h3>Customize Your Newsletter</h3>
+        <div class="mpr_logos">
+          <img src="/images/logos/131006_YBlogos_L_Bug_T.png" class="lazyload" alt="Yardbarker">
+          +
+            
+
+  
+    <img alt="Los Angeles Dodgers" class="yard_taxon_logo lazyload" width="36" height="36" data-src="https://www.yardbarker.com/uploads/logo/image/1126/los_angeles_dodgers_150x150.jpg"></img>
+
+
+
+            
+
+  
+    <img alt="Philadelphia Eagles" class="yard_taxon_logo lazyload" width="36" height="36" data-src="https://www.yardbarker.com/uploads/logo/image/1252/philadelphia_eagles_150x150.jpg"></img>
+
+
+
+            
+
+  
+    <img alt="Oklahoma City Thunder" class="yard_taxon_logo lazyload" width="36" height="36" data-src="https://www.yardbarker.com/uploads/logo/image/1336/oklahoma_city_thunder_150x150.jpg"></img>
+
+
+
+            
+
+  
+    <img alt="Florida Panthers" class="yard_taxon_logo lazyload" width="36" height="36" data-src="https://www.yardbarker.com/uploads/logo/image/1390/floridapanthers.jpg"></img>
+
+
+
+        </div>
+        <p>Get the latest news and rumors, customized to your favorite sports and teams. Emailed daily. Always free!</p>
+    <form id="news_form_1_responsive_right" autocomplete="off" action="https://www.yardbarker.com/newsletter/morning_bark/subscribe/1?source=responsive_right" accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="&#x2713;" /><input type="hidden" name="authenticity_token" value="VCv3Fa6pReZdHPyrnmVVSbmft2b+PAW/puMcnsDoSNG7/dZva2psXBFFJq2zuVOpBIdM54elEdJkFZkRUIkbmw==" />
+  <div class="grid-x">
+    <div class="cell small-7">
+      <input type="email" name="email" id="mb_promo_email" placeholder="Enter your email" required="required" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" />
+      <input type="hidden" name="sf" id="sf" value="mb_promo_responsive_right_default" />
+        <div class="g-recaptcha" data-sitekey="6LeeciwsAAAAAGCub1BnzpGsnE0LXekEdi_D_dQF" data-size="invisible" data-callback="rcSubmit"></div>
+  <input type="hidden" name="rc_type" value="invisible">
+  <input id="news_form_1_responsive_right_rc_val" type="hidden" name="rc_val" value="">
+
+</div>    <div class="cell small-5">
+      <input type="submit" name="commit" value="SUBSCRIBE" id="submit_news_form_1_responsive_right" class="button expanded yb-button" style="height: 40px; margin: 0;" data-disable-with="SUBSCRIBE" />
+</div>  </div>
+</form>  <script>
+    	window.addEventListener("DOMContentLoaded", function() {
+    		jQuery('#mb_promo_email').on("focus", function() {
+    			rcFocus("mb_promo_email");
+    		});
+    	});
+    document.querySelector("#news_form_1_responsive_right").addEventListener("submit", function(event) {
+    	event.preventDefault();
+    	lastRcFormId = "news_form_1_responsive_right";
+    	jQuery("#submit_news_form_1_responsive_right").css("background", "#eee").css("color", "#333").val("SAVING...");
+    	grecaptcha.execute();
+    });
+  </script>
+
+<div class="mb_promo_footer">
+  This site is protected by reCAPTCHA.
+</div>
+
+  </div>
+ <!-- end of cache block -->
+
+  </div>
+
+                    </div>
+</div>            </div>
+          
+          
+
+
+          <div id="page-bottom">
+            
+          </div>
+</div>            <div id="ff-main"></div>
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+      	jQuery.ajax({
+      			url: ("/content/grid_footer_feed/2_5/aditude"),
+      		type: "GET",
+      		dataType: "html",
+      		success: function(html) {
+      			jQuery('#ff-main').html(html);
+      			if (typeof requestStickyAdTick === 'function') {
+      				requestStickyAdTick();
+      			}
+      		}
+      	});
+      });
+    </script>
+      <div class="proper_oop">
+            
+
+      </div>
+
+        <div class="grid-x float-center" id="site-footer">
+    <div class="small-12" id="footer-header">
+      <a href="/">
+        <img src="/images/logos/131016_YBlogos_H_line_W_T.png" width="158" height="21.4" border="0" class="lazyload" alt="Yardbarker">
+      </a>
+      <br>
+    </div>
+    <div class="small-12" id="footer-links">
+      <a href="/favorites">MY ACCOUNT</a>
+      &nbsp;
+      <a href="/newsletters?sf=footer_link">SUBSCRIBE</a>
+      <a href="/advertise">ADVERTISE</a>
+      &nbsp;
+      <a href="/jobs">JOBS</a>
+      &nbsp;
+      <a href="/help/faq">FAQ</a>
+      <br>
+      <a href="/account/privacy">PRIVACY POLICY</a>
+      &nbsp;
+      <a href="/account/privacy#collect">COOKIE POLICY</a>
+      &nbsp;
+      <button id="ot-sdk-btn" class="ot-sdk-show-settings" style="background:none;border:none;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none;text-transform:uppercase;">Cookie Settings</button>
+      &nbsp;
+      <a href="/help/contact_us">CONTACT US</a>
+      <br>
+      <a href="/about">ABOUT YARDBARKER</a>
+      &nbsp;
+      <a href="/terms">TERMS OF SERVICE</a>
+      <br>
+      <br>
+      <a target="_blank" href="https://flipboard.com/@Yardbarker">
+        <img src="/images/icons/flipboard_white.png" height="20" width="20" alt="Flipboard">
+</a>      <a target="_blank" href="http://www.facebook.com/pages/Yardbarker/14819567244">
+        <img src="/images/icons/fb.png" height="20" width="11" alt="Facebook">
+</a>      <a target="_blank" href="https://x.com/Yardbarker">
+        <img src="/images/icons/x_logo_white.png" height="20" width="16" alt="X">
+</a>      <br>
+      <button type="button" class="button yb-button" onclick="document.location='/newsletters?sf=footer_button';">
+        FREE NEWSLETTERS
+      </button>
+    </div>
+    <div class="small-12" id="footer-copyright">
+      Copyright 2026 YB Media, LLC. All rights reserved.
+      <br>
+      <br>
+      By using this site, you agree to our <a href="/terms">Terms of Service</a> and <a href="/account/privacy">Privacy Policy</a>.
+      <br>
+      <br>
+        This site is for entertainment purposes only.<br> There is no gambling offered on this site.<br> Gambling Problem? <a rel="nofollow" href="https://www.ncpgambling.org">Call 1-800-Gambler</a>.
+        <br>
+        <span class="sbf_icon">
+          <a href="https://www.ncpgambling.org" rel="nofollow">
+            <img src="/images/ncpg_logo.png" width="78" height="24" alt="NCPG logo">
+          </a>
+        </span>
+    </div>
+        <!-- Begin comScore Tag -->
+    <script type="text/plain" class="optanon-category-C0002">
+      var _comscore = _comscore || [];
+      _comscore.push({
+      	c1: "2", c2: "7161055",
+      	options: {
+      		enableFirstPartyCookie: true
+      	}
+      });
+      (function () {
+      	var s = document.createElement("script"), el = document.getElementsByTagName("script")[0]; s.async = true;
+      	s.src = "https://sb.scorecardresearch.com/cs/7161055/beacon.js";
+      	el.parentNode.insertBefore(s, el);
+      })();
+    </script>
+    <noscript>
+      <img src="https://sb.scorecardresearch.com/p?c1=2&amp;c2=7161055&amp;cv=4.4.0&amp;cj=1">
+    </noscript>
+    <!-- End comScore Tag -->
+
+    <div id="admin-tools" class="admin_tools" style="display: none;"> </div>
+
+      <script type="text/plain" class="optanon-category-C0004">
+    !function(a,e,d,m,t){a.adm={};a.adm.pixid=153623;var o=e.getElementsByTagName("head")[0],c=e.createElement("script");a.adm.json="https://ps.l.admedo.com/8992c1f2-15b6-4fc5-8632-55f9c3000bf9.json",a.adm.pixurl="https://pool.admedo.com",c.src="https://pj.l.admedo.com/admtracker.lib.min.js",c.async=!0,o.appendChild(c)}(window,document);
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://pool.admedo.com/pixel?id=153623&t=img" /></noscript>
+
+  </div>
+  	<script src="https://platform.twitter.com/widgets.js" defer="defer" type="text/plain" class="optanon-category-C0004"></script>
+
+
+                  <script type="text/javascript">
+        document.addEventListener('om.success', function() {
+          window.rudderanalytics = window.rudderanalytics || [];
+          var payload = {
+            registration_type: 'newsletter',
+            leagues: ["college football"]
+          };
+          if (Array.isArray(window.rudderanalytics)) {
+            window.rudderanalytics.push(['track', 'register', payload]);
+          } else {
+            window.rudderanalytics.track('register', payload);
+          }
+        });
+      </script>
+    <script type="text/javascript">
+      var OptinMonsterCustomVariables = function(app) {
+      	app.setCustomVariable('taxon_short_name', 'College Football');
+      	app.setCustomVariable('taxon_name', 'College Football');
+      	app.setCustomVariable('taxon_guid', '2_5');
+      		app.setCustomVariable('taxon_logo_url', 'https://www.yardbarker.com/uploads/logo/image/13/CollegeFootballMedium.jpg');
+      };
+
+      	if (window.innerWidth > 640) {
+      		var om_s = document.createElement("script");
+      		om_s.type = "text/javascript";
+      			om_s.async="async";
+      		om_s.setAttribute("data-account", "78644");
+      		om_s.setAttribute("data-user", "69966");
+      		om_s.src = "https://a.opmnstr.com/app/js/api.min.js";
+      		var myElement = document.getElementById('yb-body');
+      		myElement.appendChild(om_s);
+      	}
+    </script>
+
+
+    </div>
+          <div id='div-gpt-ad-1761231989757-0'>
+    <script>
+      googletag.cmd.push(function() { googletag.display('div-gpt-ad-1761231989757-0'); });
+    </script>
+  </div>
+<script>
+  window.tude = window.tude || { cmd: [] };
+  			window.tude.cmd.push(function () {
+  				window.tude.interstitial('pb-slot-spotlight_oop', oopType='div-gpt-ad-1761231989757-0');
+  			});
+</script>	
+
+
+</body></html>
