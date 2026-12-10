@@ -299,8 +299,8 @@ export const plateTex = (key: string) => ctex("xmasPlate_" + key, 640, 220, (g) 
 export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 512, 260); g.fillStyle = "#f2c230"; g.fillRect(10, 10, 492, 240); g.strokeStyle = "#7a5a10"; g.lineWidth = 6; g.setLineDash([16, 10]); g.strokeRect(26, 26, 460, 208); g.setLineDash([]);
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });
 /** the file every AI was given: a folder */
-export const fileTex = () => ctex("xmasFile", 420, 520, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 420, 520); g.fillStyle = "#d9b45c"; g.fillRect(10, 10, 400, 500); g.fillStyle = "#c59a3e"; g.fillRect(10, 10, 170, 60);
-  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "19", 210, 190, 110, 290, INK, "800"); T(g, "RECORDS", 210, 285, 60, 290, INK, "800"); });
+export const fileTex = () => ctex("hiresFile", 420, 520, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 420, 520); g.fillStyle = "#d9b45c"; g.fillRect(10, 10, 400, 500); g.fillStyle = "#c59a3e"; g.fillRect(10, 10, 170, 60);
+  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "14", 210, 190, 110, 290, INK, "800"); T(g, "HIRES", 210, 285, 60, 290, INK, "800"); });
 /** the cup: a plain gold trophy, no event's name on it */
 export const cupTex = () => ctex("cfpCup", 300, 420, (g) => { g.clearRect(0, 0, 300, 420); const gold = "#f2c230", dk = "#7a5a10";
   const shape = (c: string, k: number) => { g.fillStyle = c; g.beginPath(); g.moveTo(70 - k, 40 - k); g.lineTo(230 + k, 40 - k); g.quadraticCurveTo(232 + k, 200 + k, 150, 232 + k); g.quadraticCurveTo(68 - k, 200 + k, 70 - k, 40 - k); g.closePath(); g.fill();
