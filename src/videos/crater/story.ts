@@ -424,7 +424,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // in, a load out) beside his heap; the mother kneeling near the lens with the stone they found in her open palm at her chest;
   // the blade, the hole and the stone all above the captions (Crater review 2)
   dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 1.0), 0, 1.15, 0), look: add(gF(-2.4, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 1.2), 0, 1.15, 0), look: add(gF(-2.45, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
-    const D = digSide(DAD, u, cam, true), kh = add(MOM, -0.42, 1.18, -0.25);
+    const D = digSide(DAD, 0.3 + 0.7 * u, cam, true), kh = add(MOM, -0.42, 1.18, -0.25);
     return { light: "today", dof: 0.15, focus: head(DAD), cam,
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { hw: [kh], heading: PI })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.0, -0.02, 0.3), r: 0.36 }],
@@ -440,11 +440,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // between the two a man in profile digging once (blade in, levered, lifted with a load), his spade in his own card plane
   visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.2, 3.4), 0, 1.75, 0), look: add(gF(-3.2, 10.2), 0, 0.3, 0), fov: 50, roll: 0.02 }, { pos: add(gF(-3.17, 3.6), 0, 1.72, 0), look: add(gF(-3.17, 10.2), 0, 0.3, 0), fov: 50, roll: -0.01 });
     const A5 = gF(-2.15, 10.0), A4 = gF(-3.75, 9.8), A1 = gF(-2.75, 12.6);
-    const d1 = digSide(A1, Math.min(1, u * 1.15), cam, true), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.46, -0.42), h5 = add(A5, -0.42, 1.18, -0.25);
+    const d1 = digSide(A1, Math.min(1, 0.42 + 0.7 * u), cam, true), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.43, -0.32), h5 = add(A5, -0.42, 1.18, -0.25);
     const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }),
-      P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.26, 0.03, 0), add(sv, 0.26, 0.03, 0)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
+      P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
     const glints: V3[] = [[-0.5, 8.4], [0.6, 8.0], [-1.4, 7.8], [1.3, 8.9]].map(([x, z]) => add(gF(x - 2.95, z), 0, 0.012, 0));
-    return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: -0.5 }, cam, bucket: gF(-2.6, 9.7),
+    return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: -0.5 }, grips: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], cam, bucket: gF(-2.6, 9.7),
       heaps: [{ p: add(d1.g, -camRight(cam)[0] * 0.9, -0.02, 0.4), r: 0.34 }],
       gems: [{ p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.05, -0.05), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.04, 0.0), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
       subjects: [...ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, 1.5), 0.25] as [string, V3, number]), ["the sieve", sv, 0.28], ["the blade", d1.sh.b, 0.1]] }; },
