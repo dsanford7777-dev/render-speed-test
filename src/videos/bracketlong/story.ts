@@ -372,7 +372,13 @@ type X = Partial<St3>;
 const CROWD_Z = -3.0;
 /** the townsfolk watching the board, seen from behind (they stand well in front of it, low in the frame) */
 const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = ["june", "ellis", "cora"];
+/** no townsfolk in front of the board in the wide frame (the wide lens put them right at the camera) */
+const WATCH: string[] = [];
+/** the wide frame: people shots keep their subject in the left part of the picture, so the labels on the right stay off
+ *  the faces (the pan grows with the camera's distance: about 15 % of the frame's width) */
+const PAN = -0.24;
+const pan = (st: St3): St3 => { const c = st.cam, m = PAN * Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  return { ...st, cam: { ...c, pos: add(c.pos, m, 0, 0), look: add(c.look, m, 0, 0) } }; };
 /** the whole board */
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
   cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
@@ -389,18 +395,21 @@ const streetCam = (s: ShotDef, f: number, end = -1, h = 2.3): Cam => mv(s, f, { 
 /** a plate held in both hands at the chest: the card and where the two hands go */
 const plate = (p: V3, team: string, y = 1.08): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
 /** one person holding a team's plate: a snap in, the plate above the captions */
-const holder = (s: ShotDef, f: number, team: string, p: V3, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4, who = CARRY[team]): St3 => { const pl = plate(p, team);
+const holder0 = (s: ShotDef, f: number, team: string, p: V3, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4, who = CARRY[team]): St3 => { const pl = plate(p, team);
   const c = snap(add(p, 0.4 * side, 1.35, -dist), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: pl.hw })], cards: [pl.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], [team + " plate", pl.card.p, 0.2]], ...x }; };
+const holder = (...a: Parameters<typeof holder0>): St3 => pan(holder0(...a));
 /** two people side by side, each with a plate */
-const pair = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3, x: X = {}, side = 1, kAt = -1): St3 => { const pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[0]), B1 = plate(pb, r[0]);
+const pair0 = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3, x: X = {}, side = 1, kAt = -1): St3 => { const pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[0]), B1 = plate(pb, r[0]);
   const c = mv(s, f, { pos: add(m, 0.35 * side, 1.35, -6.3), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.3, -5.8), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
   return { light: "day", dof: 0.5, focus: head(m), people: [P(CARRY[l[0]], pa, l[1], -1, { hw: A1.hw }), P(CARRY[r[0]], pb, r[1], 1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[CARRY[l[0]], head(pa), 0.25], [CARRY[r[0]], head(pb), 0.25]], ...x }; };
+const pair = (...a: Parameters<typeof pair0>): St3 => pan(pair0(...a));
 /** the mayor in front of the town hall holding one thing up in both hands (the golden ticket, the cup) */
-const mayor = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 0.96, sc = 1.6): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
+const mayor0 = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 0.96, sc = 1.6): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("june", p, expr, 0, { hw: [add(p, 0.24 * sc, y - 0.04, -0.2), add(p, -0.24 * sc, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: sc }],
     cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [["June", head(p), 0.25], ["what she holds", add(p, 0, y, -0.26), 0.2]], ...x }; };
+const mayor = (...a: Parameters<typeof mayor0>): St3 => pan(mayor0(...a));
 /** one hands a thing to the other: it travels from the giver's hand to between them (take = true: the other way, snatched) */
 const pass = (s: ShotDef, f: number, giver: string, taker: string, kind: CardKind, at: V3, x: X = {}, side = 1, take = false, go = 4, reach = 12): St3 => {
   const g = add(at, 0.62, 0, 0), k2 = add(at, -0.62, 0, 0), u = smooth((f - s.a - go) / reach), from = add(g, -0.34, 1.0, -0.18), to = take ? add(k2, 0.3, 1.02, -0.2) : add(at, 0, 1.0, -0.18), cp = L3(from, to, u);
@@ -418,7 +427,7 @@ const ORDER: Town[] = ["claude", "gpt", "grok", "gemini"];
 /** which of n beats of a shot the frame is in, and the frame that beat starts on */
 const beat = (s: ShotDef, f: number, n: number): [number, number] => { const k = Math.min(n - 1, Math.floor(((f - s.a) / Math.max(1, s.b - s.a)) * n)); return [k, s.a + Math.round((k * (s.b - s.a)) / n)]; };
 /** the whole street, everyone on their doorstep */
-const street = (s: ShotDef, f: number, end: number, expr: Expr = "smile", x: X = {}): St3 => ({ light: "day", dof: 0, focus: [end * 20, 2, 12], shadowR: 160, people: atHome(ALL, expr, true), cam: streetCam(s, f, end, end > 0 ? 2.0 : 2.3), subjects: [["the street", [end * 30, 2.5, 12], 3]], ...x });
+const street = (s: ShotDef, f: number, end: number, expr: Expr = "smile", x: X = {}): St3 => ({ light: "day", dof: 0, focus: [end * 20, 2, 12], shadowR: 160, people: atHome(ALL.filter((n) => n !== (end > 0 ? "cora" : "ash")), expr, true), cam: streetCam(s, f, end, end > 0 ? 2.0 : 2.3), subjects: [["the street", [end * 30, 2.5, 12], 3]], ...x });
 /** the same town hall, a new AI's banner on every beat */
 const banners = (s: ShotDef, f: number): St3 => { const [n, f0] = beat(s, f, 4), st = hall(s, f, ORDER[n]); return { ...st, cam: kick(st.cam, f, f0, 0.9) }; };
 /** a team's plate carried down the street (a road game) */
@@ -426,11 +435,12 @@ const walk = (s: ShotDef, f: number, team: string, x: X = {}): St3 => { const u 
   return { light: "day", dof: 0.3, focus: head(p), people: [P(who, p, "set", 0, { side: { phase: (u * 1.7) % 1, mirror: true, stride: 0.8, carry } })], cards: [{ kind: "p:" + team, p: add(carry, -0.12, 0.04, -0.06), spin: 0, s: 1 }],
     cam: { pos: [x0 - 0.9, 1.4, z - 5.8], look: [x0 - 0.5, 1.2, z], fov: 46, roll: 0.02 }, subjects: [[who, head(p), 0.25]], ...x }; };
 /** a team's plate beside the mayor, who holds the cup */
-const champ = (s: ShotDef, f: number, team: string, x: X = {}, side = 1, kAt = -1): St3 => { const st = holder(s, f, team, add(HALL, -0.7, 0, 0), "grin", x, side, -1, 5.0), j = add(HALL, 0.75, 0, 0), y = 0.93;
+const champ0 = (s: ShotDef, f: number, team: string, x: X = {}, side = 1, kAt = -1): St3 => { const st = holder(s, f, team, add(HALL, -0.7, 0, 0), "grin", x, side, -1, 5.0), j = add(HALL, 0.75, 0, 0), y = 0.93;
   return { ...st, people: [...st.people!, P("june", j, "smile", -1, { hw: [add(j, 0.2, y - 0.12, -0.2), add(j, -0.2, y - 0.12, -0.2)] })], cards: [...st.cards!, { kind: "cup", p: add(j, 0, y, -0.26), spin: 0, s: 0.8 }],
     cam: kick(mv(s, f, { pos: add(HALL, 0.4 * side, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(HALL, -0.1 * side, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.03 * side }), f, kAt, 0.9), closeup: false,
     subjects: [[CARRY[team], head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; };
 
+const champ = (...a: Parameters<typeof champ0>): St3 => pan(champ0(...a));
 /** the camera a little to one side, so the subscribe card at the foot does not cover the plate */
 const shift = (st: St3): St3 => { const c = st.cam; return { ...st, cam: { ...c, pos: add(c.pos, 0.5, 0, 0), look: add(c.look, 0.5, 0, 0) } }; };
 /** the librarian with the season file (kick: the frame of the word it lands on) */
@@ -844,25 +854,25 @@ const RED = "#d2262a";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 const PX = 73, PY = 40;
 const pill = (key: string, text: string, sub: string | undefined, f0: number, f1: number, size = 84): Item => ({ key, kind: "pill", text, sub, f0, f1, y: PY, x: PX, size });
-const stamp = (key: string, text: string, f0: number, f1: number, size = 150, y = 42): Item => ({ key, kind: "stamp", text, f0, f1, y, rot: -4, bg: RED, fg: "#ffffff", size });
+const stamp = (key: string, text: string, f0: number, f1: number, size = 150, y = 42, x = 50): Item => ({ key, kind: "stamp", text, f0, f1, y, x, rot: -4, bg: RED, fg: "#ffffff", size });
 const tag = (key: string, text: string, t: Town, a: string, b: string): Item => ({ key, kind: "tag", text, f0: Af(a), f1: B(b), y: 7, bg: AI_COL[t] });
 export const ITEMS = (): Item[] => ([
   { key: "four0", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("h4"), y: 10 },
   stamp("h-del", "DELETED", W(2, "deleted") + 2, B("hDel")),
-  stamp("h-not", "NOT NO. 1", W(2, "georgia"), B("hNot"), 130),
+  stamp("h-not", "NOT NO. 1", W(2, "georgia"), B("hNot"), 110, PY, PX),
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(4, "claude"), f1: B("setup"), y: 10 },
-  pill("dec6", "DECEMBER 6", "the committee's bracket", W(8, "december"), B("realB"), 70),
+  pill("dec6", "DECEMBER 6", "the committee's bracket", Af("realB"), B("realB"), 70),
   pill("x-tex", "10-3", "the committee's 5 seed", W(9, "3"), B("tex5")),
   pill("i-big", "11-2", "Big Ten champion", W(10, "big"), B("ind")),
   pill("b-boise", "11-2", "Pac-12 champion", W(11, "boise"), B("boiseR")),
   pill("o-first", "FIRST 2 OUT", undefined, W(11, "usc"), B("firstOut"), 64),
-  stamp("r1", "ROUND 1", Af("r1") + 4, B("r1"), 170),
+  stamp("r1", "ROUND 1", Af("r1") + 4, B("r1"), 150, 18),
   // round 1: whose answer is on screen
   tag("t-gpt1", "GPT-6.1 TERRA, ROUND 1", "gpt", "gpt1", "gPts"),
   tag("t-grok1", "GROK 4.7, ROUND 1", "grok", "grok1", "kChamp1"),
   tag("t-gem1", "GEMINI 4 HYDROGEN, ROUND 1", "gemini", "gem1", "mChamp1"),
   tag("t-cl1", "CLAUDE HAIKU 5.5, ROUND 1", "claude", "cl1", "cChamp1"),
-  stamp("g-out", "OUT", W(13, "boise") + 2, B("gCut"), 170),
+  stamp("g-out", "OUT", W(13, "boise") + 2, B("gCut"), 150, PY, PX),
   stamp("g-ch", "GEORGIA", W(17, "georgia"), B("gChamp"), 110, 18),
   stamp("k-last", "DEAD LAST", W(18, "dead"), B("kLast"), 140),
   pill("k-ch", "3 OF 3", "champion: Georgia", W(22, "3"), B("kChamp1")),
@@ -875,7 +885,7 @@ export const ITEMS = (): Item[] => ([
   stamp("c-ch", "UTAH", W(29, "utah"), B("cChamp1"), 110, 18),
   pill("a-zero", "0 OF 12", "Alabama in the playoff", W(30, "0"), B("t1Ala")),
   pill("t1-ch", "9 OF 11", "champion: Georgia", W(32, "9"), B("t1Champ")),
-  stamp("r2", "ROUND 2", Af("r2") + 4, B("r2"), 170),
+  stamp("r2", "ROUND 2", Af("r2") + 4, B("r2"), 150, 18),
   pill("u-12", "12 OF 12", "Utah 1, Georgia 2", W(39, "12"), B("utah1")),
   pill("u-only", "13-0", "the only unbeaten team", W(40, "unbeaten"), B("uOnly")),
   // round 2
@@ -887,9 +897,9 @@ export const ITEMS = (): Item[] => ([
   tag("t-grok2", "GROK 4.7, ROUND 2", "grok", "grok2", "kCh"),
   pill("c-utsa", "11-2", "American champion", W(44, "american"), B("cUtsa")),
   pill("c-ore", "8-4", "Claude's 12 seed", W(45, "8"), B("cOre84")),
-  stamp("c-out", "OUT", W(45, "byu") + 2, B("cOut"), 170),
+  stamp("c-out", "OUT", W(45, "byu") + 2, B("cOut"), 150, PY, PX),
   stamp("c-ch2", "UTAH", W(46, "utah"), B("cChamp2"), 110, 18),
-  stamp("p-out", "OUT", W(48, "iowa") + 2, B("pIowa"), 170),
+  stamp("p-out", "OUT", W(48, "iowa") + 2, B("pIowa"), 150, PY, PX),
   stamp("p-ch", "UTAH", W(49, "utah"), B("pUtah"), 110, 18),
   pill("m-nm", "11-2", "Gemini's 12 seed", W(50, "mexico"), B("mNM")),
   pill("m-ch2", "3 FOR 3", "champion: Georgia", W(52, "3"), B("mChamp2")),
