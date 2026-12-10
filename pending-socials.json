@@ -68,5 +68,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "PKAj-0v3edE",
+    "release": "ConfSked-20261210-2028",
+    "asset": "ConfSked.mp4",
+    "publishAt": "2026-12-11T22:00:00Z",
+    "title": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai #shorts",
+    "caption": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai\n\nWhich team played the hardest schedule in college football this season? We gave four AI models all 901 games of the 2026 season, with no polls and no rankings, and asked each one for the single team that had it hardest. Three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
