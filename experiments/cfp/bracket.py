@@ -33,6 +33,9 @@ A sixth, "coach" (folder coach-2026): two questions about the 2026 coach of the 
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
+A sixth, "cfppicks" (season folder season-2026, the first run's pack byte for byte): pick the winner and score of all 11
+games of the real playoff before any is played, to be scored against the results (see picks.py and README-picks.md).
+
 A sixth, "country" (folder country-2026), is not football either: every AI builds the same made-up country, governs it
 through a crisis and scores the others, in three stages (see country.py and README-country.md).
 
@@ -111,7 +114,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -447,6 +450,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "cfppicks":
+        sys.path.insert(0, HERE)
+        import picks
+        return picks.run(a, sys.modules[__name__])
     if a.format == "coach":
         sys.path.insert(0, HERE)
         import coach
