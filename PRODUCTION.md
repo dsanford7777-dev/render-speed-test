@@ -784,9 +784,10 @@ composition `SponsorPreview`.
   has the usual captions (at 70 % height), and as the line ends the flyer is pulled off and the reveal starts. The
   slow motion is what keeps the 3D canvas drawing: `@remotion/three` only draws when its frame changes, so a held
   frame renders black (Dec 9). Earlier versions (a dark card, then a town notice board cut-away) are gone.
-- **Code, per episode (any kit):** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len, TEMPO)`; leave `<SubscribeTag>` and
-  `<Audio>` outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin)
+- **Code, per episode (any kit):** wrap everything that follows the episode clock (3D view, overlays) in
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len, TEMPO)`. Put the episode's own
+  captions OUTSIDE it, in `<OutsideSpot at={SP.at} len={SP.len}>` (same file): inside SponsorBreak the last caption
+  before the spot freezes on screen for the whole spot (Bowls, Dec 10). Leave `<SubscribeTag>` and `<Audio>` outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin)
   with `TOTAL + SP.len` frames. Everything inside SponsorBreak must take its frame from `useCurrentFrame()` (not from a
   prop computed outside it), so it sees the episode's own clock. Frame and framing checks count on the longer clock.
 - **Sound:** one take per sponsor (Aaron Gerard, eleven_v4, Dec 10 2026) in `public/sponsors/<id>/line.mp3`, with
