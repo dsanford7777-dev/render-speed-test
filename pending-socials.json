@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZgS7em-dDzY",
+    "release": "SecBama-20261210-1455",
+    "asset": "SecBama.mp4",
+    "publishAt": "2026-12-18T22:00:00Z",
+    "title": "One Rule Took Alabama From 1 Playoff Bracket to 10 #ai #shorts",
+    "caption": "One Rule Took Alabama From 1 Playoff Bracket to 10 #ai\n\nAlabama went 9-3 in 2026. We had four AI models build a 12-team playoff from the season's 901 games, with no rankings, three times each. Alabama made 1 bracket in 12.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
