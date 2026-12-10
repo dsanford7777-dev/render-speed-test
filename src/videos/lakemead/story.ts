@@ -23,7 +23,7 @@ const CUTS: [string, number][] = [
   ["altim", A(4)], ["verdict", Wc(4, "the")],
   // the hit (with the skip) and the engines tearing off as it slides to a stop: two shots from very different places
   ["speed", A(5)], ["hit", Wc(5, "the")], ["engines", Wc(6, "tore")],
-  ["rafts2", A(7)], ["rescue", Wc(7, "they")], ["arm", Wc(7, "the", 2)],
+  ["rafts2", A(7)], ["watch", Wc(7, "life")], ["rescue", Wc(7, "they")], ["arm", Wc(7, "the", 2)],
   ["gone", A(8)],
   ["sonar", A(9)], ["found", Wc(9, "almost")],
   ["today", A(10)], ["drought", Wc(10, "drought")], ["shallow", Wc(10, "bomber")],
@@ -74,6 +74,9 @@ export type St3 = {
   /** today: the wreck's dark shape under the water at (x, z), this strong */ ghost?: [number, number, number];
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
   wreck?: { skin: Skin; finDown: boolean };
+  /** foam round the torn-off engines lying in the water: (x, z, radius, strength) */ splash?: [number, number, number, number][];
+  /** the water mirrors the banks (default on) */ bank?: number;
+  /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
   /** a deliberate close-up on part of the aircraft: the whole-plane-in-frame check is off */ planeCrop?: boolean;
 };
 
@@ -165,6 +168,27 @@ const crew = (f: number, expr: Expr, look = 0, waves = false): Person3[] => {
     sit("rico", add(r2, 0.1, 0, -0.42), 3), sit("burns", add(r2, 0.0, 0, 0.42), 4)];
 };
 const RM = (): V3 => L3(RAFT1, RAFT2, 0.5);
+/** One raft staging for every raft shot (Lake Mead review 3: two raft models, men standing in open rings in some shots and in a
+ *  line along the view with heads overlapping in another). The same fat raft with its floor, the five men always seated side-on
+ *  (bodySide "sit") on it, spread along each raft's long axis, which lies across the camera's view, so they sit side by side
+ *  across the frame. Each raft is placed by its bearing (degrees, + = screen right) and distance from the camera; the near raft
+ *  sits low in the frame and the far one higher, clear of the near men's heads. face: each raft's men face screen right (true)
+ *  or left (false). */
+/** a look point d metres from cp along the heading (dx, dz), at height y */
+const aim = (cp: V3, dx: number, dz: number, d: number, y: number): V3 => { const l = Math.hypot(dx, dz); return [cp[0] + dx / l * d, y, cp[2] + dz / l * d]; };
+/** the heading (dx, dz) from cp toward a point p, turned so p lands `deg` degrees right of the frame's middle */
+const headTo = (cp: V3, p: V3, deg: number): [number, number] => { const a = Math.atan2(p[2] - cp[2], p[0] - cp[0]) + (deg * Math.PI) / 180; return [Math.cos(a), Math.sin(a)]; };
+const RAFT_CREW: string[][] = [["hesler", "madison", "simeroth"], ["rico", "burns"]];
+const stageRafts = (cp: V3, lk: V3, f: number, place: [number, number][], face: [boolean, boolean], expr: Expr, more: (who: string) => Partial<Person3> = () => ({})) => {
+  const fx0 = lk[0] - cp[0], fz0 = lk[2] - cp[2], fl = Math.hypot(fx0, fz0), fx = fx0 / fl, fz = fz0 / fl, rx = -fz, rz = fx;
+  const at = (deg: number, d: number): V3 => { const a = (deg * Math.PI) / 180; return [cp[0] + (fx * Math.cos(a) + rx * Math.sin(a)) * d, 0, cp[2] + (fz * Math.cos(a) + rz * Math.sin(a)) * d]; };
+  const yaw = Math.atan2(-rz, rx);
+  const rafts = place.map(([deg, d], i) => ({ p: add(at(deg, d), 0, bob(f, i), 0), yaw: yaw + (i ? 0.04 : -0.03) }));
+  const people: Person3[] = [];
+  rafts.forEach((r, i) => { const ws = RAFT_CREW[i], sp = ws.length === 3 ? [-0.92, 0, 0.92] : [-0.5, 0.5];
+    ws.forEach((w, k) => people.push(P(w, add(r.p, rx * sp[k], 0.13, rz * sp[k]), expr, 0, { seated: true, onBoard: true, noCast: true, side: { phase: 0, mirror: face[i] ? rx < 0 : !(rx < 0), sit: true }, ...more(w) }))); });
+  return { rafts, people, right: [rx, 0, rz] as V3, at };
+};
 
 // ---------------- the launch and the sonar boat ----------------
 const SB: V3 = SONAR;
@@ -202,10 +226,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: move({ pos: Dp(-39, 27.5, 41), look: Dp(-1.5, -4, -0.5), fov: 66, roll: 0.02 }, { pos: Dp(-38.3, 27, 40.3), look: Dp(-1.5, -4, -0.5), fov: 66, roll: -0.01 }, f, 0, s.b),
     subjects: [["the bomber", WR_MID, 4]] }),
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
-  rafts: (s, f) => { const m = RM();
-    return { light: "lake", dof: 0.2, focus: add(m, 0, 0.9, 0), rafts: raftsAt(f), people: crew(f, "smile", 0),
-      cam: mv(s, f, { pos: add(m, 9.9, 2.6, -0.45), look: add(m, 0, -0.35, -0.4), fov: 56, roll: 0.03 }, { pos: add(m, 9.6, 2.5, -0.5), look: add(m, 0, -0.35, -0.4), fov: 56, roll: -0.02 }),
-      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the second raft", add(RAFT2, 0, 0.8, 0), 0.5]] }; },
+  rafts: (s, f) => { const cp0 = Lk(PX + 24, 4.6, STOP_Z - 17), lk0 = aim(cp0, -10.5, 2.8, 9.5, -0.6);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 54, roll: 0.02 }, { pos: add(cp0, -0.5, -0.1, 0.3), look: lk0, fov: 54, roll: -0.02 });
+    // one raft near and lower in the frame, the other further and higher, the men in each facing the other raft, smiling: safe
+    const R = stageRafts(cp0, lk0, f, [[-5, 9.0], [7, 12.8]], [true, false], "smile");
+    return { light: "lake", dof: 0.15, focus: add(R.rafts[0].p, 0, 0.9, 0), rafts: R.rafts, people: R.people, cam,
+      subjects: [["the crew", add(R.rafts[0].p, 0, 0.8, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.8, 0), 0.5]] }; },
   // You see, on July 21, 1948, this Superfortress...: the B-29 high over the lake and the desert, the camera flying with it
   fly: (s, f) => { const z = -1500 + V_PLANE * t(f - s.a), q = fly(z, 160, 0.02, -0.05), u = u01(s, f), c = planeAt(q);
     return { light: "lake", dof: 0, focus: c, shadowR: 120, plane: q,
@@ -216,7 +242,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   secret: (s, f) => { const SIM = C(-0.42, 0, 0.92);
     return { light: "cabin", dof: 0.3, focus: head(SIM), cabin: true, alt: 4200,
       people: [P("simeroth", SIM, "smile", 1, { onBoard: true, noCast: true, hw: [C(-0.66, 0.97, 1.0), C(-0.78, 0.96, 1.28)] })],
-      cam: mv(s, f, { pos: C(0.55, 1.45, 2.75), look: C(-0.55, 0.86, 1.0), fov: 70, roll: 0.02 }, { pos: C(0.52, 1.44, 2.69), look: C(-0.55, 0.86, 1.0), fov: 70, roll: -0.02 }),
+      cam: mv(s, f, { pos: C(0.42, 1.36, 2.5), look: C(-0.55, 0.86, 1.0), fov: 72, roll: 0.02 }, { pos: C(0.4, 1.35, 2.45), look: C(-0.55, 0.86, 1.0), fov: 72, roll: -0.02 }), // inside the glazing from the first frame (Lake Mead review 3: it started just outside the dome, its tint a grey haze over the picture)
       subjects: [["the scientist", head(SIM), 0.25], ["the instrument", C(-0.82, 0.8, 1.32), 0.2]] }; },
   // Then the pilots dropped low over the lake.: from the water on its right, the bomber coming down out of the sky
   drop: (s, f) => { const u = u01(s, f), z = -900 + V_PLANE * t(f - s.a), h = 128 - 108 * smooth(u * 1.05), q = fly(z, h, -0.2 * (1 - smooth(u * 1.2)) - 0.03, 0.04 * Math.sin(u * 3)), c = planeAt(q);
@@ -274,28 +300,37 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le,
       hull: u > 0.6 ? { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.6, s: 0.8 * (u - 0.6) / 0.4 } : undefined,
       cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 76, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8 /* the engine with its curled prop spans about 2.7 m: its own blade in front of its middle is not something hiding it */] as [string, V3, number])] }; },
-  // All 5 men got into 2 life rafts and watched their plane sink.: low on the water, the five men seated side-on in the two
-  // rafts, all turned to the right where, further off, the bomber goes down nose first, its tail and tall fin standing up out of
-  // the water (Lake Mead review 2: facing the camera with their backs to the fin, nobody was watching it)
-  rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.2 * u, -0.36 - 0.04 * u, 0.04, { engines: TORN, prop: 0 }), T = Lk(PX, 3.5, STOP_Z - 14.5);
-    const cam = mv(s, f, { pos: Lk(PX + 17, 1.35, STOP_Z - 31), look: Lk(PX + 6, 0.2, STOP_Z - 17), fov: 62, roll: 0.02 }, { pos: Lk(PX + 16.8, 1.34, STOP_Z - 30.6), look: Lk(PX + 6, 0.2, STOP_Z - 17), fov: 62, roll: -0.01 });
-    const C0 = Lk(PX + 17, 0, STOP_Z - 31), fw = [(PX + 6) - (PX + 17), 0, 14], fl = Math.hypot(fw[0], fw[2]), fx = fw[0] / fl, fz = fw[2] / fl, rx = -fz, rz = fx;
-    /** a point at this bearing (degrees, + = screen right) and distance from the camera, on the water */
-    const rp = (deg: number, d: number): V3 => { const a = deg * Math.PI / 180, c = Math.cos(a) * d, sn = Math.sin(a) * d; return [C0[0] + fx * c + rx * sn, 0, C0[2] + fz * c + rz * sn]; };
-    const yaw = Math.atan2(rz, rx) * -1, R2 = add(rp(-5.5, 8.8), 0, bob(f, 1), 0), R1 = add(rp(1.5, 11.5), 0, bob(f, 0), 0);
-    const mir = rx < 0; // drawn facing screen right (toward the plane)
-    const seat = (who: string, r: V3, k: number): Person3 => P(who, add(r, rx * k, 0.13, rz * k), "nervous", 0, { seated: true, onBoard: true, noCast: true, side: { phase: 0, mirror: mir, sit: true } });
-    return { light: "lake", dof: 0, focus: add(R1, 0, 0.8, 0), plane: q, rafts: [{ p: R1, yaw }, { p: R2, yaw: yaw + 0.05 }],
-      people: [seat("hesler", R1, -0.95), seat("madison", R1, 0.0), seat("simeroth", R1, 0.95), seat("rico", R2, -0.6), seat("burns", R2, 0.6)],
-      hull: { a: [PX, STOP_Z - 14.5], b: [PX, STOP_Z - 5], r: 1.5, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.35, fresh: 0 },
-      cam, subjects: [["the crew", add(R1, 0, 0.9, 0), 0.5], ["the second raft", add(R2, 0, 0.9, 0), 0.5], ["the tail", T, 3]] }; },
-  // They were rescued hours later.: late light, from high beyond the launch (the other side from the rafts' first shot, higher
-  // and further): the Park Service launch coming in beside the rafts, its boatman at the wheel, the men waving to it
-  rescue: (s, f) => { const u = u01(s, f), m = RM(), lp = add(m, -6.6, 0.02, 2.4 - 1.6 * smooth(u)), LY = Math.PI / 2 - 0.7, wh = lwY(lp, LY, 0.85, 1.05, 0.45);
-    return { light: "late", dof: 0, focus: add(m, 0, 0.8, 0), rafts: raftsAt(f), people: [...crew(f, "smile", 0, true), P("boatman", lwY(lp, LY, 0.3, 0.06, 0.45), "smile", 0, { onBoard: true, hw: [lwY(wh, LY, 0, 0, 0.16), lwY(wh, LY, 0, 0, -0.16)] })],
-      launch: { p: lp, yaw: LY }, ring: { c: [PX, STOP_Z - 8], r: 20, s: 0.2 },
-      cam: mv(s, f, { pos: add(m, -17.5, 7.2, 1.2), look: add(m, -3.4, -0.4, 0.9), fov: 54, roll: -0.03 }, { pos: add(m, -15.6, 6.6, 1.15), look: add(m, -3.4, -0.4, 0.9), fov: 52, roll: 0.02 }),
-      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the boatman", head(lwY(lp, LY, 0.3, 0.06, 0.45)), 0.25]] }; },
+  // All 5 men got into 2...: from high off the rafts, both rafts side by side on the water by the floating bomber, the five men
+  // seated in them, worried, looking back at the plane they just left
+  rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -0.9 - 0.5 * u, -0.06 - 0.04 * u, 0.03, { engines: TORN, prop: 0 });
+    const cp0 = Lk(PX + 17, 6.0, STOP_Z - 3), lk0 = aim(cp0, -0.25, -1, 12, 0.6);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 56, roll: 0.02 }, { pos: add(cp0, -0.4, -0.2, 0.25), look: lk0, fov: 56, roll: -0.01 });
+    const R = stageRafts(cp0, lk0, f, [[-5, 9.5], [7, 13.0]], [true, false], "nervous");
+    void q; // the bomber is behind the camera: looking back down its wake (Lake Mead review 3 by eye: the bomber whole would make the men tiny)
+    return { light: "lake", dof: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: R.people, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.3, fresh: 0 },
+      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.9, 0), 0.5]] }; },
+  // ...life rafts and watched their plane sink.: lower and further round, the two rafts on the left of the frame, the men turned
+  // side-on to the right, all looking at the bomber's tail and tall fin standing up out of the water as it goes down nose first
+  // (Lake Mead review 3: they faced away from the fin, and the fin stood behind the captain's head)
+  watch: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.4 * u, -0.36 - 0.05 * u, 0.04, { engines: TORN, prop: 0 }), T = Lk(PX, 3.5, STOP_Z - 14.5);
+    const cp0 = Lk(PX + 17, 2.5, STOP_Z - 29), hd = headTo(cp0, T, -12), lk0 = aim(cp0, hd[0], hd[1], 10, 0.2);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 60, roll: 0.02 }, { pos: add(cp0, -0.5, -0.05, 0.4), look: lk0, fov: 60, roll: -0.01 });
+    const R = stageRafts(cp0, lk0, f, [[-8, 8.5], [8, 12.5]], [true, true], "nervous");
+    return { light: "lake", dof: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), plane: q, rafts: R.rafts, people: R.people,
+      hull: { a: [PX, STOP_Z - 14.5], b: [PX, STOP_Z - 5], r: 1.5, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.3, fresh: 0 },
+      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.9, 0), 0.5], ["the tail", T, 3]] }; },
+  // They were rescued hours later.: late light, from high beyond the rafts: the Park Service launch coming alongside, its boatman
+  // at the wheel, the men in the same rafts turned to it, two of them pointing at it
+  rescue: (s, f) => { const u = u01(s, f), cp0 = Lk(PX + 27, 5.0, STOP_Z - 9), lk0 = aim(cp0, -14, -6, 11, -0.4);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 56, roll: -0.02 }, { pos: add(cp0, -0.6, -0.15, -0.3), look: lk0, fov: 56, roll: 0.02 });
+    const R = stageRafts(cp0, lk0, f, [[-6, 10.0], [7, 13.5]], [true, false], "smile");
+    // the launch further off on the left, coming in toward the rafts (its bow screen right), the boatman at the wheel
+    const lp = add(R.at(-4 + 3 * smooth(u), 19.5 - 1.5 * smooth(u)), 0, 0.02, 0), Rt = R.right, LY = Math.atan2(-Rt[2], Rt[0]);
+    const wh = lwY(lp, LY, 0.85, 1.05, 0.45), BM = lwY(lp, LY, 0.3, 0.06, 0.45);
+    const people = R.people.map((q2, k) => k === 1 || k === 3 ? { ...q2, side: { ...q2.side!, point: add(lp, 0, 1.4, 0) } } : q2);
+    return { light: "late", dof: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: [...people, P("boatman", BM, "smile", 0, { onBoard: true, noCast: true, hw: [lwY(wh, LY, 0, 0, 0.16), lwY(wh, LY, 0, 0, -0.16)] })],
+      launch: { p: lp, yaw: LY }, cam,
+      subjects: [["the crew", add(R.rafts[0].p, 0, 0.8, 0), 0.5], ["the boatman", head(BM), 0.25]] }; },
   // The worst injury? One broken arm.: aboard the launch, from above its side, Sgt. Rico sitting on the deck, his left arm in a
   // white sling, alone and centred under his name tag (Lake Mead review 2: two men stood on the rail; the tag sat over both)
   arm: (s, f) => { const lp: V3 = Lk(PX + 22, 0.02, STOP_Z - 34), R = lw(lp, -1.7, 0.08, 0.1);

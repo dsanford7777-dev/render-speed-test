@@ -50,15 +50,15 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
-  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
+  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
-  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
+  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", noseOut: true, skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
   // SSgt. David Burns: auburn hair, a sand-khaki suit
-  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
+  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", noseOut: true, skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
   // John Simeroth, the scientist: a civilian in shirt sleeves and a tie, glasses
-  simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
+  simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", noseOut: true, skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
   // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
   sonar1: who({ jacket: "#2a7a7a", pants: "#4a4a50", boots: "#2a2a2a", hat: "hair", hair: "#5a4030", noParting: true, hairTop: 0.15, browY: 15, buttons: "#2a7a7a", skin: "#f0d2b0", noseOut: true }, 806, "sonar1"),
   // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
@@ -142,6 +142,8 @@ export class LmWorld {
       const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
       U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
+      for (let k = 0; k < 3; k++) { const sp = st.splash?.[k]; (U.uSpl.value as THREE.Vector4[])[k].set(sp ? sp[0] : 0, sp ? sp[1] : 0, sp ? sp[2] : 1, sp ? sp[3] : 0); }
+      U.uBank.value = st.bank ?? 1;
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
@@ -212,7 +214,7 @@ export class LmWorld {
     const cc = "#4a4436";
     let fi = 0;
     for (const { q } of people) {
-      if (q.low || q.air || q.ride) continue;
+      if (q.low || q.air || q.ride || q.side?.sit) continue; // no dark blob on a raft's floor under a seated man
       const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
