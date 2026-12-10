@@ -129,7 +129,7 @@ const DG = gF(-8, 18);
 /** the end card: Huddleston on his field */
 const HEND = gF(-1.5, 16);
 /** (Crater review 2: the family moved right of the field's middle, so the farmhouse is fully out of the frame) */
-const DAD = gF(-2.45, 8.4), MOM = gF(-1.85, 5.2);
+const DAD = gF(-2.8, 8.4), MOM = gF(-1.85, 5.2);
 /** the state official with the deed, 1972 */
 const OFF = gF(-3, 3);
 const PI = Math.PI;
@@ -347,7 +347,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
   // In 1972, Arkansas bought...: the state's official on the field holding up the signed deed (DEED, STATE OF ARKANSAS, a red
   // seal) in both hands, the farmhouse behind; deed and seal well above the captions (Crater review 2)
-  deed: (s, f) => { const cam = mv(s, f, { pos: add(OFF, 0.35, 1.5, -4.7), look: add(OFF, 0.25, 1.15, 1), fov: 46, roll: 0.02 }, { pos: add(OFF, 0.2, 1.5, -4.5), look: add(OFF, 0.2, 1.15, 1), fov: 46, roll: -0.01 }), H = held(cam, OFF, "deed", 1.02);
+  deed: (s, f) => { const cam = mv(s, f, { pos: add(OFF, 0.05, 1.5, -4.7), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: 0.02 }, { pos: add(OFF, -0.05, 1.5, -4.5), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: -0.01 }), H = held(cam, OFF, "deed", 1.02);
     return { light: "today", dof: 0.15, focus: head(OFF), cam, people: [P("official", OFF, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the official", head(OFF), 0.25], ["the deed", H.card.p, 0.1], ["the seal", add(H.card.p, 0, -0.12, 0), 0.03]] }; },
   // ...the land and turned it into a state park.: the new park sign whole across the top of the frame, the ranger in front of
@@ -369,7 +369,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...dig in the dirt, and keep whatever they find.: a couple in the field, from low: the father behind in profile digging (blade
   // in, a load out) beside his heap; the mother kneeling near the lens with the stone they found in her open palm at her chest;
   // the blade, the hole and the stone all above the captions (Crater review 2)
-  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 2.0), 0, 0.95, 0), look: add(gF(-2.05, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 2.2), 0, 0.95, 0), look: add(gF(-2.1, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
+  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 2.0), 0, 0.95, 0), look: add(gF(-2.4, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 2.2), 0, 0.95, 0), look: add(gF(-2.45, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
     const D = digSide(DAD, u, cam, false), kh = add(MOM, -0.22, 0.62, -0.34);
     return { light: "today", dof: 0.15, focus: head(DAD), cam,
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { mode: "kneel2", hw: [kh], heading: PI })],
