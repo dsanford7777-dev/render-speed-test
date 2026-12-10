@@ -1,0 +1,18 @@
+INFOBOX
+name = 2026 Colombia earthquake
+timestamp = 2026-08-10 12:34:28
+isc_event = 646132633
+anss_url = us6000tjl2
+local_date = 10 August 2026
+local_time = 07:34:28 COT (UTC-5)
+duration = 2 minutes
+depth = 116.1 km
+type = Strike-slip
+areas_affected = Colombia, Ecuador, Panama
+pga = 0.427 g
+damage = US$13.4 billion
+aftershocks = 100+, largest
+
+LEAD
+On 10 August 2026, a earthquake struck the department of Chocó in Colombia, killing at least 358 people, injuring more than 4,600 others, leaving 98 confirmed missing and causing extensive damage across the country. The earthquake was felt across much of western and central Colombia and in parts of neighbouring Ecuador and Panama, and caused extensive damage in Cali, Pereira, Quibdó, Manizales, Armenia, Buenaventura, and other areas.
+The Colombian government declared a national emergency and launched search and rescue operations in affected areas.

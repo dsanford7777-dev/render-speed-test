@@ -1,0 +1,16 @@
+INFOBOX
+part_of = Operation Metro Surge and shootings by US immigration agents in the second Trump administration
+location = Portland Avenue South Minneapolis, Minnesota, US
+date = January 7, 2026
+time = 9:37 am.
+timezone = CST; UTC-06:00
+type = Shooting by law enforcement
+deaths = 1 (Renée Good)
+custom_data = Jonathan Ross
+custom_data1 = United States Immigration and Customs Enforcement (ICE)
+
+LEAD
+On January 7, 2026, Renée Nicole Macklin Good, a 37-year-old American woman, was fatally shot by United States Immigration and Customs Enforcement (ICE) agent Jonathan Ross in Minneapolis, Minnesota, during Operation Metro Surge. Good was in her car stopped sideways in the street, which led Ross to circle her vehicle on foot. Other agents approached, and one ordered her to get out of the car while reaching through her open window. Good briefly reversed, then began moving forward and to the right, into the direction of traffic. At this point, Ross was at the front-left of the vehicle which was turning away, when he fired three shots, killing her. The killing sparked national protests and multiple investigations.
+Department of Homeland Security officials, Acting Attorney General Todd Blanche, and President Donald Trump defended the shooting, saying the agent acted in self-defense, that Good ran him over, and that the agent was recovering in a hospital. Their accounts of the shooting were contested by eyewitnesses, journalists, federal prosecutors, and Democratic Party lawmakers, some of whom called for criminal proceedings against Ross. The president and federal officials were criticized for espousing conclusions before any investigation had occurred. Minneapolis mayor Jacob Frey and Minnesota governor Tim Walz called on ICE to end their presence in the city.
+The killing sparked widespread protests in Minneapolis and in cities across the country including Chicago, New York City, Los Angeles, San Francisco, Seattle, and Washington, D.C. Marches in Minneapolis prompted the closing of public schools and the deployment of more police officers. Federal agents used tear gas and pepper spray against protesters, and Governor Walz placed the National Guard on standby.
+Leaders of the Department of Justice (DOJ)'s Civil Rights Division declined to open a constitutional investigation, which led more than a dozen federal prosecutors in Minneapolis and Washington to resign in protest. Minnesota attorney general Keith Ellison, along with the cities of Minneapolis and Saint Paul, filed suit against the Department of Homeland Security (DHS) to halt ICE deployments. The incident intensified national debate over immigration enforcement and renewed calls to abolish ICE.
