@@ -822,7 +822,8 @@ composition `SponsorPreview`.
   here when the episode is uploaded:
   - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
-  - next: fourpines
+  - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
+  - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
@@ -863,7 +864,11 @@ optional fields, so older videos draw exactly as before.
 painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
 desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
 zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
-screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Every
+shot is drawn from its own `st` alone: a shot with no `board` shows an EMPTY board and big screen, one with no `teams`
+shows Utah against Georgia (`FB_START_TEAMS`), whatever the shot before it had. So name the teams and the board in every
+shot where they can be seen. (Until Dec 10 the world kept the last shot's board, so a full render and a still of the same
+frame could differ; a kit that copied `football/world.ts` before then should take the fix.) Places:
 `FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
 `ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
 them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a

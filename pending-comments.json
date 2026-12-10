@@ -43,21 +43,21 @@
   },
   {
     "channel": "ai",
-    "videoId": "7tAddwj8FOQ",
+    "videoId": "bigMGXl0hfM",
     "release": "Bowls-20261210-1808",
     "publishAt": "2026-12-13T16:00:00Z",
     "comment": "Toledo or Georgia Southern?"
   },
   {
     "channel": "ai",
-    "videoId": "l8ONQiPi26c",
+    "videoId": "ZNJjyoQAlVk",
     "release": "BowlsGrok-20261210-1521",
     "publishAt": "2026-12-13T22:00:00Z",
     "comment": "Would you take Grok's 28-24 on every game?"
   },
   {
     "channel": "ai",
-    "videoId": "a_pBxWJU_aQ",
+    "videoId": "NOsPsmK1n7U",
     "release": "BowlsClaude-20261210-1522",
     "publishAt": "2026-12-14T01:00:00Z",
     "comment": "Which of Claude's five would you take?"
@@ -82,5 +82,19 @@
     "release": "Country-20261210-1809",
     "publishAt": "2026-12-28T16:00:00Z",
     "comment": "Which of the 4 would you actually live in?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "2iYbUqygByE",
+    "release": "Dream-20261210-1845",
+    "publishAt": "2026-12-22T16:00:00Z",
+    "comment": "Which college team should play which NFL team next?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "hjZuj6y3XW8",
+    "release": "DreamLead-20261210-1820",
+    "publishAt": "2026-12-22T22:00:00Z",
+    "comment": "Should Gemini have kept running?"
   }
 ]

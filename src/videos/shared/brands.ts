@@ -61,9 +61,10 @@ export const billboard = (w = 9, up = 6): BrandSpot => { const G = new THREE.Gro
 /** a poster in a thin frame, flat on a wall (stand it 0.03 in front of the wall) */
 export const poster = (w = 1.5): BrandSpot => { const G = new THREE.Group(), b = new Batch(), h = (w * 4) / 3; b.add(B(-w / 2 - 0.06, -0.06, 0, w / 2 + 0.06, h + 0.06, 0.05), M("brPosterFrame", "#3a2c1e")); b.build(G, false);
   return spot(G, faceOn(G, w, h, 0, h / 2, -0.02, null), "poster"); };
-/** a wall board or a shop sign: w x w/4 on a dark backing */
-export const adBoard = (w = 5): BrandSpot => { const G = new THREE.Group(), b = new Batch(), h = w / 4; b.add(B(-w / 2 - 0.05, -0.05, 0, w / 2 + 0.05, h + 0.05, 0.08), M("brBoardBack", "#16121a")); b.build(G, false);
-  return spot(G, faceOn(G, w, h, 0, h / 2, -0.02, null), "board"); };
+/** a wall board or a shop sign: w x w/4 on a dark backing. `backW` (default w) makes the dark backing wider than the picture, which
+ *  then sits in its middle: a small brand on a full wall panel. */
+export const adBoard = (w = 5, backW = w): BrandSpot => { const G = new THREE.Group(), b = new Batch(), h = w / 4, bh = backW / 4; b.add(B(-backW / 2 - 0.05, -0.05, 0, backW / 2 + 0.05, bh + 0.05, 0.08), M("brBoardBack", "#16121a")); b.build(G, false);
+  return spot(G, faceOn(G, w, h, 0, bh / 2, -0.02, null), "board"); };
 /** a parked delivery van, its long side to the camera with the brand on the panel */
 export const van = (): BrandSpot => { const G = new THREE.Group(), b = new Batch(), white = M("brVan", "#f2f0ea"), dark = M("brVanDark", "#22242a"), glass = M("brVanGlass", "#5a6a78");
   b.add(B(-2.5, 0.55, -1.0, 1.3, 2.75, 1.0), white);                      // the box
