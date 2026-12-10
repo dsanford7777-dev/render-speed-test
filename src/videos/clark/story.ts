@@ -162,7 +162,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "nervous", -0.3, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
         subjects: [["the soldier", add(C, 0, 0.9, 0), 0.25], ["the fever chart", Rm(cx - 0.85, 1.62, 3.97), 0.1]] }; }
     const C = Rm(1.25, 0, 2.7);
-    const cam = move({ pos: add(C, -0.4, 1.0, -6.0), look: add(C, 0.1, 0.55, 0), fov: 44, roll: 0.01 }, { pos: add(C, -0.3, 1.0, -5.7), look: add(C, 0.1, 0.55, 0), fov: 44, roll: -0.01 }, f, 58, 84);
+    const cam = move({ pos: add(C, -0.4, 1.0, -6.0), look: add(C, 0.1, 0.72, 0), fov: 44, roll: 0.01 }, { pos: add(C, -0.3, 1.0, -5.7), look: add(C, 0.1, 0.72, 0), fov: 44, roll: -0.01 }, f, 58, 84);
     return { light: "office", dof: 0.2, focus: head(C), cam, key: Rm(1.6, 2.6, -0.5), people: [P("soldier", C, "firm", 0, { bandage: "l", heading: PI })],
       subjects: [["the soldier", head(C), 0.25], ["the flag", Rm(1.7, 2.3, 3.97), 0.2]] };
   },
@@ -170,7 +170,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // tied behind; the camera comes down from high to the ground into the shade under the bed, where his hat lies (never him)
   empty: (s, f) => { const w = WP(), hat = add(w, 0.1, 0.0, 0.25);
     const cam = mv(s, f, { pos: add(w, -7, 7.5, -13), look: add(w, 0.4, 0.6, 0.5), fov: 40, roll: 0 }, { pos: add(w, 0.75, 0.5, -2.7), look: add(hat, -0.1, -0.05, 0), fov: 40, roll: 0 });
-    return { light: "day", dof: 0.1, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.05 }], subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
+    return { light: "day", dof: 0.1, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.05 }], rigCrop: true, subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
   // His name was John J. Clark.: Clark, about seventy, standing beside his rig at a halt, front on, a calm friendly face
   name: (s, f) => { const rp = rigOn(20), C = gD(20 - 0.2, roadZ(20) - 1.45);
     const cam = mv(s, f, { pos: add(C, 0.05, 1.62, -3.85), look: add(C, 0.05, 1.33, 0.5), fov: 46, roll: 0.015 }, { pos: add(C, 0.25, 1.62, -3.55), look: add(C, 0.05, 1.33, 0.5), fov: 46, roll: -0.01 });
@@ -179,17 +179,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Born in Canada in 1844,: a farmhouse in Canada West: his mother kneeling at the cradle, the baby asleep in it, the HOME /
   // CANADA WEST sampler on the plank wall, a window
   born: (s, f) => { const M0 = Rm(CRADLE.x + 0.85, 0, CRADLE.z - 0.15), rim = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z - 0.1), rim2 = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z + 0.12);
-    const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.75, 1.55, CRADLE.z - 3.9), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.6, 1.5, CRADLE.z - 3.6), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: -0.01 });
+    const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.75, 1.55, CRADLE.z - 4.5), look: Rm(CRADLE.x + 0.6, 0.74, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.6, 1.5, CRADLE.z - 4.2), look: Rm(CRADLE.x + 0.6, 0.74, CRADLE.z), fov: 46, roll: -0.01 });
     return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
       subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(-0.4, 1.0, 3.97), 0.2]] }; },
   // ...he enlisted in a New York infantry regiment in 1862.: the recruiting office (its sign and the flag): the recruiting
   // officer hands him his enlistment paper, both men's hands on it; the camera comes in from the room's width to the two of them
   enlist: (s, f) => { const O = Rm(-0.45, 0, 1.45), Y = Rm(0.65, 0, 1.35);
-    const cam = mv(s, f, { pos: Rm(0.5, 1.75, -4.4), look: Rm(0.4, 1.55, 2.0), fov: 52, roll: 0.01 }, { pos: Rm(0.05, 1.45, -2.7), look: Rm(0.1, 1.25, 1.4), fov: 46, roll: -0.01 });
+    const cam = mv(s, f, { pos: Rm(0.45, 1.75, -4.4), look: Rm(0.3, 1.55, 2.0), fov: 52, roll: 0.01 }, { pos: Rm(0.0, 1.45, -3.3), look: Rm(-0.05, 1.25, 1.4), fov: 46, roll: -0.01 });
     const S2 = swap(cam, O, Y, "enlist", 1.0, 0.9);
     return { light: "office", dof: 0.2, focus: head(L3(O, Y, 0.5)), cam, key: Rm(1.6, 2.6, -0.5),
       people: [P("recruiter", O, "smile", 0.4, { hw: [S2.a], heading: PI }), P("young", Y, "smile", -0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
-      roomSign: { text: "RECRUITING OFFICE", sub: "NEW YORK VOLUNTEERS", p: Rm(-0.1, 2.6, ROOM.z1 - 0.06), w: 2.0 },
+      roomSign: { text: "RECRUITING OFFICE", sub: "NEW YORK VOLUNTEERS", p: Rm(0.62, 2.3, ROOM.z1 - 0.06), w: 1.2 },
       subjects: [["the recruiter", head(O), 0.25], ["young Clark", head(Y), 0.25], ["the paper", S2.card.p, 0.05]] }; },
   // He was shot in the hand, then caught typhoid fever.: the army hospital (its sign): Clark alone, sitting up on his cot, his
   // left arm in a sling with the bandaged hand showing, unwell; the fever chart on the wall by his head; the camera arcs in
@@ -227,10 +227,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // travelling along it
   road: (s, f) => { const u = u01(s, f), X = 352 - 6 * u;
     const cam: Cam = { pos: Ds(X, 2.2 + 0.6 * u, roadZ(X) - 1.0), look: Ds(X - 70, 2.5, roadZ(X - 70) + 1.5), fov: 46, roll: 0 };
-    return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 20, roadZ(X - 20)), 1]] }; },
+    return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 40, roadZ(X - 40)), 1]] }; },
   // ...part of the Arrowhead Trail. Summer highs there usually: high over the trail, Clark's rig small on it among the domes;
   // the camera rises
-  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 12, roadZ(st.rig!.p[0] + 12)), 2]); return st; },
+  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 4, roadZ(st.rig!.p[0] + 4)), 1]); return st; },
   // ...pass 100 degrees.: close on Clark at the reins under the high sun, facing forward on the seat
   heat: (s, f) => ({ ...drive(s, f, 40, "firm", [-3.1, 0.95, -2.3, 0, 0.8, 0, 40], 0.1), rigCrop: true }),
   // In what is now Valley of Fire, he stopped.: high over the valley's red domes, the rig turning off the road and rolling to a
@@ -239,7 +239,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const vz = (WAG.z - roadZ(x)) * 1.2 * 6 * Math.max(0, k * 1.2) * Math.max(0, 1 - k * 1.2) + 0.0001, yaw = k > 0.98 ? YAW : Math.atan2(-vz, -4);
     const rp = gD(x, z), d = driver(rp, "firm", 0.1, yaw), sp = seatOf(rp, yaw);
     const cam = mv(s, f, { pos: add(WP(), -7, 4.6, -17), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 }, { pos: add(WP(), -6.4, 4.4, -16.2), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 });
-    return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
+    return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw, moving: k < 0.98, phase: x / -1.7, reins: d.hands }, rigCrop: true,
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring,
   // both hands on the rope, his horse behind him
@@ -258,12 +258,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // bed, into its shade, and looks out from it at the glare (never him)
   shade: (s, f) => { const w = WP();
     const cam = mv(s, f, { pos: add(w, 0.05, 0.55, -4.6), look: add(w, 0.05, 0.3, 0), fov: 50, roll: 0 }, { pos: add(w, 0.05, 0.3, -0.35), look: add(w, 0.3, 0.32, 5), fov: 56, roll: 0 });
-    return { light: "day", dof: 0, cam, closeup: true, rig: PARKED(), rigCrop: true, subjects: [["the shade", add(w, 0.05, 0.2, 0.3), 0.3]] }; },
+    return { light: "day", dof: 0, cam, closeup: true, rig: PARKED(), rigCrop: true, subjects: [["the shade", add(w, 0.25, 0.32, 1.6), 0.3]] }; },
   // ...and died there, presumably of thirst.: late in the day, low from the far side, the wagon against the low sun, its long
   // shadow toward us; nobody
   died: (s, f) => { const w = WP();
     const cam = mv(s, f, { pos: add(w, -4.5, 1.1, 9.5), look: add(w, 0.6, 1.0, 0), fov: 40, roll: 0 }, { pos: add(w, -3.6, 1.2, 9.0), look: add(w, 0.6, 1.0, 0), fov: 40, roll: 0 });
-    return { light: "late", dof: 0, cam, rig: PARKED(), subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
+    return { light: "late", dof: 0, cam, rig: PARKED(), rigCrop: true, subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
   // His body was found on June 30,: two riders on the road, stopped, looking at the wagon standing off the road ahead of them
   found: (s, f) => { const w = WP(), u = u01(s, f), xr = 4.2 + 0.7 * (1 - smooth(u / 0.6)), walk = u < 0.6;
     const cam = mv(s, f, { pos: Ds(3.6, 2.4, -16), look: Ds(3.1, 1.2, 2), fov: 44, roll: 0 }, { pos: Ds(3.3, 2.4, -15.5), look: Ds(3.0, 1.2, 2), fov: 44, roll: 0 });
@@ -330,7 +330,7 @@ export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.m
   s.g === "hook" ? Math.max(...HOOK_WHIPS.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3))) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2f2a3a", RED = "#c0402a";
@@ -338,8 +338,8 @@ const DARK = "#2f2a3a", RED = "#c0402a";
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "clark", kind: "pill", text: "JOHN J. CLARK", sub: "civil war veteran", f0: S("name"), f1: B("name"), y: 21, size: 80, tail: true },
-  { key: "1844", kind: "stamp", text: "CANADA, 1844", f0: W(2, "canada"), f1: B("born"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "1862", kind: "stamp", text: "1862", f0: W(2, "1862."), f1: B("enlist"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1844", kind: "stamp", text: "CANADA, 1844", f0: W(2, "canada"), f1: B("born"), x: 57, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "1862", kind: "stamp", text: "1862", f0: W(2, "1862."), f1: B("enlist"), x: 70, y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "1863", kind: "stamp", text: "1863", f0: W(4, "1863,"), f1: B("discharge"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "1915", kind: "stamp", text: "1915", f0: W(5, "1915,"), f1: B("setout"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "trail", kind: "pill", text: "ARROWHEAD TRAIL", sub: "l.a. to salt lake city", f0: W(7, "arrowhead"), f1: B("trail"), y: 21, size: 76 },
