@@ -1,23 +1,23 @@
 [
   {
     "channel": "ai",
-    "videoId": "PKAj-0v3edE",
+    "videoId": "I6YKtO7czUs",
     "action": "thumbnail",
-    "title": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai #shorts",
-    "file": "thumbs/covers/ConfSked.jpg"
+    "title": "The SEC Is No. 1. Who's No. 2? 3 of 4 AIs Changed Their Answer When We Asked Again #ai #shorts",
+    "file": "thumbs/covers/ConfTwo.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "90ffh7duNKw",
+    "action": "schedule",
+    "title": "The SEC Is No. 1. Who's No. 2? 3 of 4 AIs Changed Their Answer When We Asked Again #ai #shorts",
+    "publishAt": null
   },
   {
     "channel": "ai",
     "videoId": "gQi4LM3hct0",
     "action": "schedule",
     "title": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai #shorts",
-    "publishAt": null
-  },
-  {
-    "channel": "ai",
-    "videoId": "OU3HLEi4VOM",
-    "action": "schedule",
-    "title": "4 AIs Picked College Football's Toughest Conference. Then We Made Them Argue Against It #ai #shorts",
     "publishAt": null
   }
 ]
