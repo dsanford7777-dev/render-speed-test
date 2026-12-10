@@ -64,6 +64,15 @@ export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; te
   );
 };
 
+/** The episode's own captions go here, OUTSIDE SponsorBreak (Bowls, Dec 10): inside it the last caption before the
+ *  spot is frozen by the slow motion and stays on screen for the whole spot, above the line's captions. This hides
+ *  its children during the spot and shifts them by `len` after it, so they keep the episode's clock. */
+export const OutsideSpot: React.FC<{ at: number; len: number; children: React.ReactNode }> = ({ at, len, children }) => {
+  const f = useCurrentFrame();
+  if (f >= at && f < at + len) return null;
+  return <Sequence from={f >= at + len ? len : 0} layout="none">{children}</Sequence>;
+};
+
 /** the sponsor line's words on the spot's own clock (seconds from the spot's first frame) */
 const lineWords = (id: SponsorId, tempo: number): CapWord[] =>
   (SPONSORS[id].words ?? []).map(([w, s, e]) => ({ w, s: LINE_LEAD / FPS + s / tempo, e: LINE_LEAD / FPS + e / tempo, seg: 0 }));
