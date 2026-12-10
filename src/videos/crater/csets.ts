@@ -198,11 +198,11 @@ export function buildFarm(): FarmSet {
     // windows on both gable ends too (the boiler house stands in front of plant 1's end wall)
     for (const sx of [-1, 1]) for (const wz of [2.5, d - 2.5]) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = sx * Math.PI / 2; pm.position.set(sx * (hw + 0.04), wy, wz); pm.layers.set(NOINK); whole.add(pm);
       wb.add(B(sx * hw - 0.02, wy - 0.85, wz - 0.75, sx * hw + sx * 0.1, wy - 0.75, wz + 0.75), trim); }
-    // the company's sign, big enough to read across the field at night (Crater review 2: the two signs could not be read in the
+    // the company's sign high under the eaves (above the captions in a whole-building shot), big enough to read across the field at night (Crater review 2: the two signs could not be read in the
     // fire): a little self-lit so the moonlight and the fire do not wash it out
     { const tx = k === 0 ? signTex(name, "", "#efe2c2", "#2a1f16", 1536, 220) : signTex(name, "", "#2f4a3a", "#f4ecd6", 1536, 220);
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#5a5a5a") })); sg.rotation.y = Math.PI; sg.position.set(0, 3.6, -0.05); whole.add(sg);
-      wb.add(B(-4.75, 2.86, -0.05, 4.75, 4.34, -0.02), M("crSignBk", "#2a1f16")); }
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#8a8a8a") })); sg.rotation.y = Math.PI; sg.position.set(0, h - 0.8, -0.09); whole.add(sg);
+      wb.add(B(-4.75, h - 1.54, -0.05, 4.75, h - 0.06, -0.02), M("crSignBk", "#2a1f16")); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
     for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
@@ -234,7 +234,7 @@ export function buildFarm(): FarmSet {
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
       { const rf = new THREE.BoxGeometry(7.2, 0.15, 5.6); rf.rotateX(0.12); rf.translate(ex, 4.0, ez + 0.2); eb.add(rf, tin); }
-      eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), plank);
+      eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), lam("crShedW", () => ({ map: rep(planksHD(), 2, 2), color: "#6e4a2e" })));
       eb.add(B(ex - 0.2, 0, ez - 0.2, ex + 2.8, 0.7, ez + 1.6), lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })));
       { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.2, 20); c.rotateZ(Math.PI / 2); c.translate(ex + 1.3, 1.45, ez + 0.7); eb.add(c, iron); const c2 = new THREE.CylinderGeometry(0.2, 0.2, 2.6, 10); c2.translate(ex + 2.3, 3.2, ez + 0.7); eb.add(c2, iron); }
       { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.11, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);

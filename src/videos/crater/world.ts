@@ -41,7 +41,9 @@ const LP: Record<Light, LightPreset> = {
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#4a5480", office: "#2a2420", board: "#2a2420" };
-const MOON: V3 = [0.3, 0.6, 0.74];
+/** the moon: behind the camera's shoulder, so the plants' fronts take its light and their shadows fall behind them (Crater review 2:
+ *  a moon behind the plants threw huge shadows at the lens and left the walls lilac) */
+const MOON: V3 = [-0.32, 0.62, -0.72];
 const SUNOF: Record<Light, V3> = { day: SUN, today: SUN, night: MOON, office: [0, 1, 0], board: [0, 1, 0] };
 type SetKey = "farm" | "room";
 const SETOF: Record<Light, SetKey> = { day: "farm", today: "farm", night: "farm", office: "room", board: "room" };
@@ -78,7 +80,7 @@ export const OUT: Record<string, Who> = {
   sorter: who(HAND("#e2d6b8", { hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a1e" }), 951, "sorter"),
   manager: who(SUIT("#4a4a40", { hair: "#5a4434", tie: "#3a2a1e", moustache: "#5a4434" }), 952, "manager"),
   // the owners watching their plant burn (winter coats)
-  own1: who(SUIT("#3e3a4a", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#2a2a2a" }), 961, "own1"),
+  own1: who(SUIT("#5a6278", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#2a2a2a" }), 961, "own1"),
   own2: who(SUIT("#5a4232", { hair: "#7a5a3a", tie: "#2a2a2a" }), 962, "own2"),
   // the 1924 worker who dug up the big stone: work shirt, a flat cap
   basham: who(HAND("#a83a2e", { cap: "#3a3430", pants: "#3e4a5e", hair: "#3a2a1e" }), 971, "basham"),
@@ -174,7 +176,7 @@ export class CrWorld {
   private cards: Record<CardKind, CardPool>;
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
   private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = [];
-  private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh;
+  private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh; private pools: THREE.Mesh[] = [];
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -206,6 +208,12 @@ export class CrWorld {
       gr.addColorStop(0, "rgba(40,30,20,0.85)"); gr.addColorStop(0.45, "rgba(40,30,20,0.55)"); gr.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
       this.gemShadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }));
       this.gemShadow.rotation.x = -Math.PI / 2; this.gemShadow.layers.set(NOINK); this.gemShadow.renderOrder = 1; this.gemShadow.visible = false; R.add(this.gemShadow); }
+    // the fire's light on the ground: soft orange pools, flat on the soil, no edges (Crater review 2: the yard in front of the
+    // burning plants was a dark empty band; the world's two-tone shading takes no point light)
+    { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 2, 64, 64, 63);
+      gr.addColorStop(0, "rgba(255,150,60,0.75)"); gr.addColorStop(0.4, "rgba(240,110,40,0.4)"); gr.addColorStop(1, "rgba(200,80,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      const pm = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+      for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 32), pm); m.rotation.x = -Math.PI / 2; m.layers.set(NOINK); m.renderOrder = 1; m.visible = false; R.add(m); this.pools.push(m); } }
     // a sign on the room's back wall that says where the room is, set per shot (Crater review 2: an interior says where it is)
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
     for (let i = 0; i < 12; i++) { const g = new Gem(gm, sp); g.body.castShadow = true; R.add(g.g); this.gems.push(g); }
@@ -251,9 +259,13 @@ export class CrWorld {
     if (set === "farm") { this.grass.update(cam); const F = this.farm;
       // at night the grass and the ground take the moonlight (their vertex colours are day colours)
       for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#8a98bc" : "#ffffff");
+      // the plants' planks: warmer at night, so the moonlight does not wash plant 1 lilac (Crater review 2)
+      lam("crPlank", () => ({})).color.set(light === "night" ? "#b07a3e" : "#8a6a4a"); lam("crPlank2", () => ({})).color.set(light === "night" ? "#c04a32" : "#a8483a");
+      // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
+      lam("crPine", () => ({})).color.set(light === "night" ? "#1e3424" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#28401e" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
       F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table;
-      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
+      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
@@ -266,6 +278,7 @@ export class CrWorld {
     this.gems.forEach((g, i) => { const q = st.gems?.[i]; g.g.visible = !!q; if (!q) return; g.g.position.set(...q.p); g.body.scale.set(q.s * 0.5, q.s * 0.62, q.s * 0.5); g.body.rotation.set(0.3, f * 0.0 + i * 0.9, 0.2);
       const tw = q.spark ?? 1, k = 0.65 + 0.35 * Math.sin(f * 0.35 + i * 2.3); g.spark.visible = tw > 0; g.spark.scale.setScalar(q.s * 5.5 * tw * k); g.spark.position.set(0, q.s * 0.25, 0);
       (g.spark.material as THREE.SpriteMaterial).rotation = 0.2 * Math.sin(f * 0.05 + i); });
+    this.pools.forEach((m, i) => { const q = st.pools?.[i]; m.visible = !!q; if (q) { m.position.set(q.p[0], q.p[1] + 0.02, q.p[2]); m.scale.set(q.r, q.r * (q.k ?? 1), 1); } });
     { const q = st.gemShadow; this.gemShadow.visible = !!q; if (q) { this.gemShadow.position.set(q.p[0] - SUNOF[light][0] * q.s * 0.9, q.p[1] + 0.004, q.p[2] - SUNOF[light][2] * q.s * 0.9); this.gemShadow.scale.set(q.s * 1.5, q.s * 1.0, 1); } }
     this.shovels.forEach((s, i) => { const q = st.shovels?.[i]; if (!q) { s.g.visible = false; return; } s.pose(q.a, q.b, q.roll ?? 0, !!q.load, cam.position); });
     this.sieve.g.visible = !!st.sieve; if (st.sieve) { this.sieve.g.position.set(...st.sieve.p); this.sieve.g.rotation.set(st.sieve.tilt ?? 0, 0, st.sieve.tiltZ ?? 0); }
