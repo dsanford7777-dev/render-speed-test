@@ -137,7 +137,7 @@ const DG = gF(-8, 18);
 /** the end card: Huddleston on his field */
 const HEND = gF(-1.5, 16);
 /** (Crater review 2: the family moved right of the field's middle, so the farmhouse is fully out of the frame) */
-const DAD = gF(-2.8, 8.4), MOM = gF(-1.85, 5.2);
+const DAD = gF(-2.65, 8.4), MOM = gF(-1.55, 7.0);
 /** the state official with the deed, 1972 */
 const OFF = gF(-3, 3);
 const PI = Math.PI;
@@ -423,13 +423,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...dig in the dirt, and keep whatever they find.: a couple in the field, from low: the father behind in profile digging (blade
   // in, a load out) beside his heap; the mother kneeling near the lens with the stone they found in her open palm at her chest;
   // the blade, the hole and the stone all above the captions (Crater review 2)
-  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 2.0), 0, 0.95, 0), look: add(gF(-2.4, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 2.2), 0, 0.95, 0), look: add(gF(-2.45, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
-    const D = digSide(DAD, u, cam, false), kh = add(MOM, -0.22, 0.62, -0.34);
+  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 1.0), 0, 1.15, 0), look: add(gF(-2.4, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 1.2), 0, 1.15, 0), look: add(gF(-2.45, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
+    const D = digSide(DAD, u, cam, true), kh = add(MOM, -0.42, 1.18, -0.25);
     return { light: "today", dof: 0.15, focus: head(DAD), cam,
-      people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { mode: "kneel2", hw: [kh], heading: PI })],
-      shovels: [D.sh], heaps: [{ p: add(D.g, camRight(cam)[0] * 1.2, -0.02, 0.3), r: 0.36 }],
+      people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { hw: [kh], heading: PI })],
+      shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.0, -0.02, 0.3), r: 0.36 }],
       gems: [{ p: add(kh, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }],
-      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM, 1.1), 0.25], ["the stone", kh, 0.05], ["the blade", D.sh.b, 0.1]] }; },
+      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM), 0.25], ["the stone", kh, 0.05], ["the blade", D.sh.b, 0.1]] }; },
   // Visitors have found tens of thousands of diamonds.: four visitors side by side across the field, each big in frame and
   // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
   // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
@@ -440,7 +440,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // between the two a man in profile digging once (blade in, levered, lifted with a load), his spade in his own card plane
   visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.2, 3.4), 0, 1.75, 0), look: add(gF(-3.2, 10.2), 0, 0.3, 0), fov: 50, roll: 0.02 }, { pos: add(gF(-3.17, 3.6), 0, 1.72, 0), look: add(gF(-3.17, 10.2), 0, 0.3, 0), fov: 50, roll: -0.01 });
     const A5 = gF(-2.15, 10.0), A4 = gF(-3.75, 9.8), A1 = gF(-2.75, 12.6);
-    const d1 = digSide(A1, Math.min(1, u * 1.15), cam, true), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.46, -0.42), h5 = add(A5, -0.26, 0.92, -0.22);
+    const d1 = digSide(A1, Math.min(1, u * 1.15), cam, true), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.46, -0.42), h5 = add(A5, -0.42, 1.18, -0.25);
     const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }),
       P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.26, 0.03, 0), add(sv, 0.26, 0.03, 0)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
     const glints: V3[] = [[-0.5, 8.4], [0.6, 8.0], [-1.4, 7.8], [1.3, 8.9]].map(([x, z]) => add(gF(x - 2.95, z), 0, 0.012, 0));
