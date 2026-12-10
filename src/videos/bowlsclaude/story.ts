@@ -92,7 +92,7 @@ const LOCK3 = (hi: number[] = []) => page("lock3", "SUREST PICK", ["CLAUDE: ALAB
 /** grok-4-7/try-3.json, first in its list */
 const GLOCK = (hi: number[] = []) => page("glock", "GROK'S SUREST PICK", ["TOLEDO", "OVER GEORGIA SOUTHERN", "THE CURE BOWL"], hi, TOWN.grok.col);
 /** upset_special of GPT (try 1) and Gemini (try 1) */
-const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT: GEORGIA SOUTHERN", "GEMINI: GEORGIA SOUTHERN"], hi, DARKB, true);
+const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT AND GEMINI", "GEORGIA SOUTHERN", "OVER TOLEDO"], hi, DARKB, true);
 /** data-pack.md, the two summary lines: opponents' combined record */
 const SCHED = (hi: number[] = []) => page("sched", "THEIR OPPONENTS' RECORDS", ["GEORGIA SOUTHERN: 80-53", "TOLEDO: 63-70"], hi, DARKB, true);
 /** the Cure Bowl (B09) in the four entries */
@@ -118,12 +118,12 @@ const LONE5 = (hi: number[] = []) => page("lone5", "CLAUDE, ALONE", ["AIR FORCE"
 /** claude-haiku-5-5/try-2.json how_i_picked: "I weighed scoring margin and record against winning FBS teams most heavily" */
 const CHOW = (hi: number[] = []) => page("chow", "CLAUDE: HOW I PICKED", ["SCORING MARGIN", "RECORD AGAINST", "WINNING TEAMS"], hi, TOWN.claude.col);
 /** data-pack.md: points for minus points against */
-const MARG = (hi: number[] = []) => page("marg", "OUTSCORED OPPONENTS BY", ["AIR FORCE (9-3): 112", "UTSA (11-2): 57"], hi, DARKB, true);
+const MARG = (hi: number[] = []) => page("marg", "OUTSCORED OPPONENTS BY", ["AIR FORCE (9-3)", "112 POINTS", "UTSA (11-2)", "57 POINTS"], hi, DARKB, true);
 const OTHER = (hi: number[] = []) => page("other", "ITS OTHER LONE PICKS", ["NEBRASKA OVER FLORIDA", "PENN STATE OVER KENTUCKY", "UCF OVER MINNESOTA", "BAYLOR OVER MISSOURI"], hi, TOWN.claude.col, true);
 /** the five lone picks against the pack's records and points (check_video_bowls.py) */
-const FIVE = (hi: number[] = []) => page("five", "CLAUDE'S 5 LONE PICKS", ["BIGGER MARGIN: 5 OF 5", "BETTER RECORD: 0 OF 5"], hi, TOWN.claude.col, true);
+const FIVE = (hi: number[] = []) => page("five", "CLAUDE'S 5 LONE PICKS", ["BIGGER MARGIN", "5 OF 5", "BETTER RECORD", "0 OF 5"], hi, TOWN.claude.col, true);
 /** claude-haiku-5-5/try-2.json: upset_special B20, the last of its 36 picks (confidence 1) */
-const CMU = (hi: number[] = []) => page("cmu", "CENTRAL MICHIGAN", ["OVER MARSHALL", "UPSET SPECIAL", "SUREST TO SHAKIEST: 36TH"], hi, TOWN.claude.col, true);
+const CMU = (hi: number[] = []) => page("cmu", "CENTRAL MICHIGAN", ["OVER MARSHALL", "UPSET SPECIAL", "SHAKIEST OF ALL 36"], hi, TOWN.claude.col, true);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -260,12 +260,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // UTSA is 11 and 2.
   ut112: (s, f) => holder(s, f, "UTSA", DOORP("UTSA"), "smile", {}, -1, W(4, "11")),
   // But Air Force outscored its opponents by 112. UTSA, by 57.
-  marg: (s, f) => boardAll(s, f, MARG(f >= W(4, "57") ? [0, 1] : f >= W(4, "112") ? [0] : []), {}, 1, f >= W(4, "57") ? W(4, "57") : W(4, "112"), []),
+  marg: (s, f) => boardAll(s, f, MARG(f >= W(4, "57") ? [0, 1, 2, 3] : f >= W(4, "112") ? [0, 1] : []), {}, 1, f >= W(4, "57") ? W(4, "57") : W(4, "112"), []),
   // Its other lone picks: Nebraska over Florida. Penn State over Kentucky. UCF over Minnesota. Baylor over Missouri.
   lone: (s, f) => { const at = [W(5, "nebraska"), W(5, "penn"), W(5, "ucf"), W(5, "baylor")], k = at.filter((x) => f >= x).length - 1;
     return boardAll(s, f, OTHER(k >= 0 ? [k] : []), CL, -1, k >= 0 ? at[k] : -1, []); },
   // All 5 times, Claude took the team with the bigger scoring margin. Not once the better record.
-  five: (s, f) => boardAll(s, f, FIVE(f >= W(6, "not") ? [1] : f >= W(6, "bigger") ? [0] : []), CL, 1, f >= W(6, "not") ? W(6, "not") : W(6, "bigger"), []),
+  five: (s, f) => boardAll(s, f, FIVE(f >= W(6, "not") ? [2, 3] : f >= W(6, "bigger") ? [0, 1] : []), CL, 1, f >= W(6, "not") ? W(6, "not") : W(6, "bigger"), []),
   // And its upset special, Central Michigan over Marshall?
   cmu: (s, f) => pair(s, f, ["Central Michigan", "grin"], ["Marshall", "set"], HALL, CL, -1, W(7, "central")),
   // That's also Claude's least confident pick of all 36.
