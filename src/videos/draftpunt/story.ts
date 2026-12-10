@@ -71,7 +71,7 @@ const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;
 const Af = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a";
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: 8, f1: B("hook"), y: 18.6 },
+  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: 8, f1: B("hook"), y: 30 },
   { key: "x-punt", kind: "pill", text: "THE PUNT", sub: "4th quarter of the final", f0: Af("punt") + 6, f1: B("punt"), y: 24.5, size: 90 },
   { key: "s-96a", kind: "stamp", text: "96 YARDS", f0: W(0, "96"), f1: B("then"), y: 24, rot: -3, bg: "#ffd23a", fg: "#16121a", size: 130 },
   { key: "x-fsu", kind: "pill", text: "2013 FLORIDA STATE", sub: "GPT's offense", f0: Af("fsu") + 6, f1: B("fsu"), y: 24.5, size: 64 },
