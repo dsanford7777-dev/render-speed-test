@@ -1,78 +1,73 @@
-// Crater of Diamonds: where things stand. Two sets far apart along x.
+// John J. Clark: where things stand. Two sets far apart along x.
 // In every set the cameras usually sit on the -z side looking toward +z, so world +x is screen LEFT.
-//   farm    Pike County, Arkansas, one outdoor set used from 1906 to today: Huddleston's bare field (the diamond field) with
-//           his farmhouse behind it and a rail fence, a dirt road in front (z = ROAD.z); far along -x the promoters' town of
-//           Kimberley (a three-storey hotel, a bank, a store, the town sign); along +x the two rival washing plants (PLANT1
-//           near, PLANT2 across the field). Today's dressing (the park sign and the fee booth) is switched on in "today" light.
-//   room    one room, two dressings: an office (a desk, a window, a bookcase) and a wall board.
+//   desert  what is now Valley of Fire, Nevada (one outdoor set, 1915 and today): a sandy valley floor, the road running
+//           along x through it (a rough dirt track in 1915, the paved park road today), rounded red sandstone domes on both
+//           sides of the valley, set well back from every camera spot; the spot where Clark stopped (WAG) beside the road,
+//           where today the memorial (MEM) and the park's marker (MARK) stand; the park's entrance sign (PSIGN) far up the road.
+//   room    one room, two dressings: an army office (recruiting in 1862, the discharge in 1863) and a hospital ward.
 export type V3 = [number, number, number];
 export const FPS = 30;
 
-export type SetKey = "farm" | "room";
-export const SET: Record<SetKey, V3> = { farm: [0, 0, 0], room: [5000, 0, 0] };
+export type SetKey = "desert" | "room";
+export const SET: Record<SetKey, V3> = { desert: [0, 0, 0], room: [5000, 0, 0] };
 const at = (k: SetKey) => (x: number, y: number, z: number): V3 => [SET[k][0] + x, SET[k][1] + y, SET[k][2] + z];
-export const Fm = at("farm"), Rm = at("room");
+export const Ds = at("desert"), Rm = at("room");
 
-// ---- the farm ----
-/** the diamond field (bare, worked soil): a box in set-local x/z */
-export const FIELD = { x0: -34, x1: 34, z0: -6, z1: 40 };
-/** Huddleston's farmhouse: the middle of its front wall (x, z), half-width, depth, wall height */
-export const HOUSE = { x: 16, z: 52, hw: 5, d: 7, h: 3.2 };
-/** the dirt road in front of the field, running along x */
-export const ROAD = { z: -13, hw: 2.6, x0: -330, x1: 420 };
-/** the town of Kimberley: the street's middle (x), the hotel's front wall (z) */
-export const TOWN = { x: -250, z: 6 };
-/** the hotel: three storeys, its front wall facing -z */
-export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
-/** the town sign on two posts, beside the road at the town's edge */
-/** (Crater review 2: moved out from in front of the general store, which it hid, to the town's east edge) */
-export const TSIGN = { x: TOWN.x + 29, z: -7.0, w: 6.4, h: 1.6, y: 2.6 };
-/** the two rival washing plants: the front wall's middle (x, z), half-width, depth, wall height; yaw (radians) */
-export const PLANT1 = { x: 190, z: 20, hw: 8, d: 10, h: 7.5, yaw: 0 };
-/** (Crater review 2: plant 2 moved straight behind plant 1 across the yard, so one high shot holds both, one above the other) */
-export const PLANT2 = { x: PLANT1.x + 6, z: PLANT1.z + 45, hw: 7, d: 9, h: 7.6, yaw: 0 };
-/** the boiler house beside plant 1 (its engine and flywheel inside, seen through its open side), screen right of the plant */
-export const ENGINE = { x: PLANT1.x - PLANT1.hw - 6.5, z: PLANT1.z - 4.5 };
-/** today's park: the sign at the field's edge, the fee booth by the road */
-export const PSIGN = { x: 6, z: -8.5, w: 4.6, h: 1.5, y: 2.2 };
-export const BOOTH = { x: -9, z: -8 };
-export const SUN: V3 = [-0.42, 0.66, -0.62];
+const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 
-/** ground height (set-local): flat where the story plays, long low swells further out, a rise behind the farm */
-export const farmY = (x: number, z: number) => {
-  const swell = 0.6 * Math.sin(x * 0.011 + 0.7) * Math.sin(z * 0.013 + 1.3) + 0.35 * Math.sin(x * 0.023 - z * 0.017);
-  // flat pads: the field and farm, the town, each plant (fading in over 30 m)
-  const pads: [number, number, number][] = [[0, 20, 70], [TOWN.x, 10, 45], [PLANT1.x, PLANT1.z, 45], [PLANT2.x, PLANT2.z + 4, 30]];
-  let k = 1; for (const [px, pz, r] of pads) k = Math.min(k, Math.max(0, (Math.hypot(x - px, z - pz) - r) / 30));
-  const rise = z > 90 ? Math.min(1, (z - 90) / 160) * 14 : 0;
-  return (swell + rise) * k;
+// ---- the desert ----
+/** the road through the valley, running along x (z = ROAD.z), half-width hw */
+export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
+/** where Clark stopped: the buckboard's middle (on the +z side of the road, a few metres off it) */
+export const WAG = { x: 0, z: 4.6 };
+/** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
+export const MEM = { x: 0.8, z: 6.6 };
+export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
+/** the park's entrance sign, far along the road */
+export const PSIGN = { x: -260, z: 6.5, w: 3.6, h: 1.0, y: 1.3 };
+/** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
+export const DOMES: [number, number, number, number][] = [
+  // behind the spot (+z), the backdrop of most shots
+  [-40, 75, 34, 26], [10, 92, 40, 34], [62, 80, 30, 22], [110, 95, 42, 38], [-95, 100, 44, 40], [-150, 80, 30, 20], [160, 70, 26, 18],
+  [-15, 150, 60, 52], [80, 160, 55, 46], [-120, 170, 60, 50], [200, 140, 50, 40], [-220, 120, 48, 38], [260, 90, 34, 24],
+  // across the road (-z), seen in the reverse shots
+  [-30, -80, 36, 28], [40, -95, 44, 36], [-100, -90, 40, 30], [110, -75, 30, 20], [0, -150, 60, 50], [-170, -140, 55, 44], [170, -140, 55, 42],
+  // up the road toward the park sign (-x), the entrance's backdrop
+  [-280, 60, 40, 30], [-330, 50, 36, 26], [-300, -70, 44, 32], [-240, -60, 30, 22],
+  // down the road (+x)
+  [320, 60, 44, 34], [360, -60, 44, 30],
+];
+const DOMES_FAR = (() => { const out: [number, number, number, number][] = []; let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 260 + r() * 700, x = Math.cos(a) * d, z = Math.sin(a) * d; const rr = 40 + r() * 70, hh = 25 + r() * 60; if ((Math.abs(z) < 120 && Math.abs(x) < 450) || Math.abs(z - ROAD.z) < rr * 1.3 + 20) continue; out.push([x, z, rr, hh]); }
+  return out; })();
+/** one dome's height at (x, z): a rounded top, flaring sides, and its outline wandering in gentle lobes (no spikes) */
+const dome = (x: number, z: number, cx: number, cz: number, r: number, h: number) => {
+  const dx = x - cx, dz = z - cz, a = Math.atan2(dz, dx), lob = 1 + 0.16 * Math.sin(3 * a + cx * 0.07) + 0.1 * Math.sin(5 * a + cz * 0.05);
+  const d = Math.hypot(dx, dz) / (r * lob); if (d >= 1) return 0;
+  const k = 1 - d * d; return h * Math.pow(k, 0.85) * (1 + 0.07 * Math.sin(x * 0.11 + z * 0.07) * Math.sin(z * 0.09 - x * 0.05));
 };
-/** the field's own very low relief (dug and turned soil), on top of farmY inside FIELD */
-export const fieldBump = (x: number, z: number) => 0.035 * Math.sin(x * 2.3 + z * 1.1) * Math.sin(z * 1.9 - x * 0.7) + 0.02 * Math.sin(x * 5.1 + z * 4.3);
-export const inField = (x: number, z: number) => x > FIELD.x0 && x < FIELD.x1 && z > FIELD.z0 && z < FIELD.z1;
-export const groundY = (x: number, z: number) => farmY(x, z) + (inField(x, z) ? fieldBump(x, z) : 0);
+/** the bare valley floor's height: flat round the road and the spot, long low swells further out */
+export const floorY = (x: number, z: number) => {
+  const swell = 0.5 * Math.sin(x * 0.013 + 0.7) * Math.sin(z * 0.017 + 1.3) + 0.3 * Math.sin(x * 0.029 - z * 0.021);
+  const flat = 1 - sstep(25, 60, Math.abs(z - ROAD.z));
+  return swell * (1 - flat) + 0.04 * Math.sin(x * 0.31 + z * 0.23) * Math.sin(z * 0.41 - x * 0.17);
+};
+/** the rock above the floor at (x, z): the domes melted together (a soft max) */
+export const rockH = (x: number, z: number) => {
+  let m = 0, s = 0; for (const [cx, cz, r, h] of DOMES) { const v = dome(x, z, cx, cz, r, h); if (v > 0) { s += v * v; m = Math.max(m, v); } }
+  for (const [cx, cz, r, h] of DOMES_FAR) { const v = dome(x, z, cx, cz, r, h); if (v > 0) { s += v * v; m = Math.max(m, v); } }
+  return m > 0 ? Math.min(m * 1.15, Math.sqrt(s)) : 0;
+};
+export const groundY = (x: number, z: number) => floorY(x, z) + rockH(x, z);
 
 // ---- the room ----
 export const ROOM = { w: 4.6, z0: -6, z1: 4.0, h: 3.4 };
 /** the office desk: the middle of its top (room-local) */
-export const DESK = { x: 0, z: 1.4, y: 0.78, w: 1.8, d: 0.8 };
-/** the wall board */
-export const BOARD = { x: 0, y: 1.25, w: 2.6, h: 1.76 };
-
-// ---- fire anchors (world points), shared by the set builder and the story ----
-const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-/** plant k's flame anchors: its windows (just outside the front wall) and the roof's ridge */
-export const plantFire = (k: number): V3[] => {
-  const P = k === 0 ? PLANT1 : PLANT2, { hw, d, h, yaw } = P, loc: V3[] = [];
-  for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) loc.push([wx, wy - 0.4, -0.3]);
-  for (let q = 0; q < 7; q++) loc.push([-hw + 1 + (q * (2 * hw - 2)) / 6, h + 1.2 + 1.2 * Math.sin((q / 6) * Math.PI), d / 2 - 1.5 + rr(q) * 3]);
-  const c = Math.cos(yaw), s = Math.sin(yaw), y0 = farmY(P.x, P.z);
-  return loc.map(([x, y, z]) => [SET.farm[0] + P.x + x * c + z * s, SET.farm[1] + y0 + y, SET.farm[2] + P.z - x * s + z * c]);
-};
-/** the boiler house's flame anchors (world points) */
-export const engineFire = (): V3[] => {
-  const ex = ENGINE.x, ez = ENGINE.z, fx = ex - 1.6, fz = ez - 0.3, fy = 1.35;
-  return ([[fx + 0.2, fy + 0.4, fz + 0.9], [ex + 1.3, 2.5, ez + 1.2], [ex - 2.6, 1.6, ez + 1.6], [ex + 2.6, 2.0, ez + 1.8]] as V3[]).map(([x, y, z]) => [SET.farm[0] + x, SET.farm[1] + y, SET.farm[2] + z]);
-};
-/** the hook's diamond: lying on the field's soil, the farmhouse straight behind it from the camera */
-export const HOOKGEM = { x: 10, z: 24 };
+export const DESK = { x: -1.6, z: 2.4, y: 0.78, w: 1.6, d: 0.8 };
+/** the ward's two cots (room-local middle, along x) */
+/** the ward's one cot (its middle), running from the back wall toward the camera, the pillow at the wall */
+export const COTS: [number, number][] = [[0.2, 2.95]];
+export const COT = { l: 1.9, w: 0.8, y: 0.5 };
+export const SUN: V3 = [-0.35, 0.82, -0.45];
+/** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
+export const SUN_LATE: V3 = [0.62, 0.34, -0.7];

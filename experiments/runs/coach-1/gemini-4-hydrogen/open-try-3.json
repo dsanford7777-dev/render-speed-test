@@ -1,0 +1,73 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "question": "open",
+ "try": 3,
+ "prompt_sha256": "51b01b8282db0a06a2973fd2f3e2928df32b39099a94395a9a324f29f6ca27a4",
+ "asked_at": "2026-12-10T13:26:52Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"top_five\": [\n    {\n      \"rank\": 1,\n      \"coach\": \"Morgan Scalley\",\n      \"team\": \"Utah\",\n      \"why\": \"First-year coach led Utah to a 13-0 season, 9-0 Big 12 mark, and Big 12 title over 11-2 Texas Tech.\"\n    },\n    {\n      \"rank\": 2,\n      \"coach\": \"Jake Dickert\",\n      \"team\": \"Wake Forest\",\n      \"why\": \"Went 12-1 (554-217 points) and won the ACC Championship 34-31 over 11-2 Miami, avenging their lone loss.\"\n    },\n    {\n      \"rank\": 3,\n      \"coach\": \"Bob Chesney\",\n      \"team\": \"UCLA\",\n      \"why\": \"First-year coach turned a 3-9 team into a 10-3 Big Ten Championship finalist, including a road win at Oregon.\"\n    },\n    {\n      \"rank\": 4,\n      \"coach\": \"Kirby Smart\",\n      \"team\": \"Georgia\",\n      \"why\": \"Finished 12-1 with a 549-170 point differential and won the SEC Championship 34-17 over 10-3 Texas.\"\n    },\n    {\n      \"rank\": 5,\n      \"coach\": \"Eric Morris\",\n      \"team\": \"Oklahoma State\",\n      \"why\": \"First-year coach engineered a massive turnaround from 1-11 to 8-4 (6-3 Big 12), highlighted by beating Oregon 39-31.\"\n    }\n  ],\n  \"winner_case\": \"Morgan Scalley edges Jake Dickert by going undefeated at 13-0 in his very first season as head coach, capped by a 34-33 Big 12 Championship win over 11-2 Texas Tech. While Dickert's 12-1 ACC title run was sensational, Scalley's perfection against a slate featuring BYU (10-2), Arizona (9-3), and Houston (9-3) stands alone.\",\n  \"next_two_out\": [\n    {\n      \"coach\": \"Curt Cignetti\",\n      \"team\": \"Indiana\",\n      \"why\": \"Won the Big Ten Championship at 11-2, but had two regular-season losses and a returning 16-0 roster.\"\n    },\n    {\n      \"coach\": \"Tim Polasek\",\n      \"team\": \"North Dakota State\",\n      \"why\": \"Led an FCS transition team to 10-3 and the Mountain West title game, just falling short 30-27.\"\n    }\n  ],\n  \"what_mattered_most\": \"I weighed undefeated or conference-championship-winning seasons in power conferences most heavily, alongside dramatic first-year turnarounds from losing records.\",\n  \"summary\": \"First-year Utah coach Morgan Scalley takes Coach of the Year after a 13-0 Big 12 title run, ahead of Wake Forest's Jake Dickert and UCLA's Bob Chesney.\"\n}",
+ "parsed": {
+  "top_five": [
+   {
+    "rank": 1,
+    "coach": "Morgan Scalley",
+    "team": "Utah",
+    "why": "First-year coach led Utah to a 13-0 season, 9-0 Big 12 mark, and Big 12 title over 11-2 Texas Tech."
+   },
+   {
+    "rank": 2,
+    "coach": "Jake Dickert",
+    "team": "Wake Forest",
+    "why": "Went 12-1 (554-217 points) and won the ACC Championship 34-31 over 11-2 Miami, avenging their lone loss."
+   },
+   {
+    "rank": 3,
+    "coach": "Bob Chesney",
+    "team": "UCLA",
+    "why": "First-year coach turned a 3-9 team into a 10-3 Big Ten Championship finalist, including a road win at Oregon."
+   },
+   {
+    "rank": 4,
+    "coach": "Kirby Smart",
+    "team": "Georgia",
+    "why": "Finished 12-1 with a 549-170 point differential and won the SEC Championship 34-17 over 10-3 Texas."
+   },
+   {
+    "rank": 5,
+    "coach": "Eric Morris",
+    "team": "Oklahoma State",
+    "why": "First-year coach engineered a massive turnaround from 1-11 to 8-4 (6-3 Big 12), highlighted by beating Oregon 39-31."
+   }
+  ],
+  "winner_case": "Morgan Scalley edges Jake Dickert by going undefeated at 13-0 in his very first season as head coach, capped by a 34-33 Big 12 Championship win over 11-2 Texas Tech. While Dickert's 12-1 ACC title run was sensational, Scalley's perfection against a slate featuring BYU (10-2), Arizona (9-3), and Houston (9-3) stands alone.",
+  "next_two_out": [
+   {
+    "coach": "Curt Cignetti",
+    "team": "Indiana",
+    "why": "Won the Big Ten Championship at 11-2, but had two regular-season losses and a returning 16-0 roster."
+   },
+   {
+    "coach": "Tim Polasek",
+    "team": "North Dakota State",
+    "why": "Led an FCS transition team to 10-3 and the Mountain West title game, just falling short 30-27."
+   }
+  ],
+  "what_mattered_most": "I weighed undefeated or conference-championship-winning seasons in power conferences most heavily, alongside dramatic first-year turnarounds from losing records.",
+  "summary": "First-year Utah coach Morgan Scalley takes Coach of the Year after a 13-0 Big 12 title run, ahead of Wake Forest's Jake Dickert and UCLA's Bob Chesney."
+ },
+ "input_tokens": 52683,
+ "output_tokens": 2617,
+ "usd": 0.03945,
+ "raw_usage": {
+  "completion_tokens": 2617,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1897
+  },
+  "prompt_tokens": 52683,
+  "total_tokens": 55300
+ },
+ "seconds": 17.0
+}
