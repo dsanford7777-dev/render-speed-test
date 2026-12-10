@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "sG7Uo4DKGMs",
+    "release": "DreamWall-20261210-1814",
+    "asset": "DreamWall.mp4",
+    "publishAt": "2026-12-23T01:00:00Z",
+    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts",
+    "caption": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai\n\nA football simulation: 2017 Alabama against the 0-16 2017 Cleveland Browns, with AIs making every call.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
