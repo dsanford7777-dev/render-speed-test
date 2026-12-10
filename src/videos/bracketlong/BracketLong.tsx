@@ -47,18 +47,19 @@ export const BracketLong: React.FC = () => {
         <Inner kit={kit} />
       </Sequence>
       {during ? <WideBoard t={t} /> : null}
-      <SubscribeTag total={BRACKETLONG_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
+      {(getInputProps() as { bare?: boolean }).bare ? null : <SubscribeTag total={BRACKETLONG_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />}
       {voice ? <Audio src={staticFile("bracketlong/mix.m4a")} /> : null}
     </AbsoluteFill>
   );
 };
 const Inner: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(), bare = (getInputProps() as { bare?: boolean }).bare;
+  // bare: the 3D view alone (thumbnail frames)
   return (
     <AbsoluteFill>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible w={1920} h={1080} />
-      <Overlays />
-      <Captions />
+      {bare ? null : <Overlays />}
+      {bare ? null : <Captions />}
     </AbsoluteFill>
   );
 };
