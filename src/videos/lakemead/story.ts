@@ -273,7 +273,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (cowlings with their bent props) splashing down into the water beside it
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le,
       hull: u > 0.6 ? { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.6, s: 0.8 * (u - 0.6) / 0.4 } : undefined,
-      cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 72, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8 /* the engine with its curled prop spans about 2.7 m: its own blade in front of its middle is not something hiding it */] as [string, V3, number])] }; },
+      cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 76, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8 /* the engine with its curled prop spans about 2.7 m: its own blade in front of its middle is not something hiding it */] as [string, V3, number])] }; },
   // All 5 men got into 2 life rafts and watched their plane sink.: low on the water, the five men seated side-on in the two
   // rafts, all turned to the right where, further off, the bomber goes down nose first, its tail and tall fin standing up out of
   // the water (Lake Mead review 2: facing the camera with their backs to the fin, nobody was watching it)
