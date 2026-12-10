@@ -1,23 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "Sg6oM1FcQ1c",
-    "action": "thumbnail",
-    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts",
-    "file": "thumbs/covers/Truce.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "_Xx7eW1HnZY",
-    "action": "thumbnail",
-    "title": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai #shorts",
-    "file": "thumbs/covers/TruceWebb.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "qgn7vD4wX4c",
-    "action": "thumbnail",
-    "title": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai #shorts",
-    "file": "thumbs/covers/TruceHale.jpg"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
