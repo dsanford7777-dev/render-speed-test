@@ -141,7 +141,7 @@ const looseAt = (f: number): { p: V3; r: V3 }[] => { const d = (f - TEAR_F()) / 
   // thrown up and forward, tumbling, and down in the water within a second (Lake Mead review 2: they hung in mid-air), then
   // sliding on a little and lying half sunk beside the wake
   return [0, 1, 3].map((i, k) => { const ez = [-13.2, -6.8, 6.8, 13.2][i], tt = Math.min(d, 0.85), z0 = crash(TEAR_F()).z, land = Math.max(0, d - 0.85);
-    const z = z0 + 2 + 22 * tt - 8 * tt * tt + 5 * (1 - Math.exp(-land * 1.4)) - k * 3;
+    const z = z0 + 2 + 22 * tt - 8 * tt * tt + 5 * (1 - Math.exp(-land * 1.4)) + [0, -3, 7][k]; // the outer left one lands well ahead of the wing, in clear water (under it the wing hid it)
     const y = d < 0.85 ? 0.9 + 4 * tt - 5.9 * tt * tt : 0.05 - 0.25 * Math.min(1, land * 0.8);
     const x = PX - ez * (ez > 0 ? 0.6 : 0.9) - Math.sign(ez) * (2.5 * tt + 1.5 * (1 - Math.exp(-land)));
     return { p: Lk(x, y, z), r: [2.6 * tt + 0.4 * k, 1.2 * tt * (k + 1) + 0.6, 0.5 * tt] }; }); };
@@ -199,7 +199,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // There's a B-29 bomber at the bottom of Lake Mead...: today, from high off its nose on the left, the whole crusted plane on
   // the silt above the captions: the glazed nose, the long fuselage, the long straight wings, the fallen fin by the tail
   hook: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-    cam: move({ pos: Dp(-36, 30, 38), look: Dp(1.5, -3, 0), fov: 64, roll: 0.02 }, { pos: Dp(-35.3, 29.5, 37.3), look: Dp(1.5, -3, 0), fov: 64, roll: -0.01 }, f, 0, s.b),
+    cam: move({ pos: Dp(-39, 27.5, 41), look: Dp(-1.5, -4, -0.5), fov: 66, roll: 0.02 }, { pos: Dp(-38.3, 27, 40.3), look: Dp(-1.5, -4, -0.5), fov: 66, roll: -0.01 }, f, 0, s.b),
     subjects: [["the bomber", WR_MID, 4]] }),
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
   rafts: (s, f) => { const m = RM();
@@ -273,7 +273,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (cowlings with their bent props) splashing down into the water beside it
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le,
       hull: u > 0.6 ? { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.6, s: 0.8 * (u - 0.6) / 0.4 } : undefined,
-      cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 72, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 1.6] as [string, V3, number])] }; },
+      cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 72, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8 /* the engine with its curled prop spans about 2.7 m: its own blade in front of its middle is not something hiding it */] as [string, V3, number])] }; },
   // All 5 men got into 2 life rafts and watched their plane sink.: low on the water, the five men seated side-on in the two
   // rafts, all turned to the right where, further off, the bomber goes down nose first, its tail and tall fin standing up out of
   // the water (Lake Mead review 2: facing the camera with their backs to the fin, nobody was watching it)
