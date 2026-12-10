@@ -6,7 +6,7 @@
 // One persistent 3D canvas posed per frame (View3D), labels and captions on top.
 // Narration is muxed in by the render (public/bowls/mix.m4a: voice.mp3 with the sponsor line spliced in). Every claim: claims.md.
 import React from "react";
-import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Sequence, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { View3D, useKit } from "./View3D";
 import { shotAt } from "./story";
 import { TOTAL, SEG_TIMES } from "./timeline";
@@ -16,14 +16,23 @@ import { SubscribeTag } from "../shared/SubscribeTag";
 import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
 
-// Sponsor spot (Daniel, Dec 9 2026; rotation after Axon and Healthcare Ready): Four Pines Digital, right before the
-// Cure Bowl reveal (segment 5). at/len from scripts/sponsor_mix.py Bowls fourpines 5 1.101254457142857 (also writes mix.m4a).
-const SP = sponsorBreak("fourpines", SEG_TIMES, 5, 195);
+// Sponsor spot (Daniel, Dec 9 2026; flowing version Dec 10): Four Pines Digital, right before the picks are revealed
+// (segment 3, "Now the picks."; the line opens "Before we reveal the results"). at/len from
+// scripts/sponsor_mix.py Bowls fourpines 3 1.101254457142857 (also writes mix.m4a).
+const TEMPO = 1.101254457142857;
+const SP = sponsorBreak("fourpines", SEG_TIMES, 3, 251, TEMPO);
 export const BOWLS_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
   const f = useCurrentFrame();
   return <View3D kit={kit} shot={shotAt(f)} f={f} visible />;
+};
+/** the episode's captions on the episode clock, hidden during the spot (else the last caption before it stays up,
+ *  frozen by the slow motion, above the sponsor line's own captions) */
+const EpCaptions: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f >= SP.at && f < SP.at + SP.len) return null;
+  return <Sequence from={f >= SP.at + SP.len ? SP.len : 0} layout="none"><Captions /></Sequence>;
 };
 export const Bowls: React.FC = () => {
   const kit = useKit();
@@ -34,8 +43,8 @@ export const Bowls: React.FC = () => {
       <SponsorBreak {...SP}>
         <Body kit={kit} />
         <Overlays />
-        <Captions />
       </SponsorBreak>
+      <EpCaptions />
       <SubscribeTag total={BOWLS_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
       {voice ? <Audio src={staticFile("bowls/mix.m4a")} /> : null}
     </AbsoluteFill>
