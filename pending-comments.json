@@ -96,5 +96,12 @@
     "release": "DreamLead-20261210-1820",
     "publishAt": "2026-12-22T22:00:00Z",
     "comment": "Should Gemini have kept running?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "sG7Uo4DKGMs",
+    "release": "DreamWall-20261210-1814",
+    "publishAt": "2026-12-23T01:00:00Z",
+    "comment": "Was running the right call?"
   }
 ]
