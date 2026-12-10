@@ -1,0 +1,129 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:28:13Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"This hiring cycle featured a mix of proven coordinators, successful lower-division coaches, and some high-risk famous names taking on tough programs.\",\n  \"worst_why\": \"History of firings and scandals at past jobs.\",\n  \"gamble_why\": \"No prior coaching experience despite high-profile background.\",\n  \"biggest_gamble\": \"nc_state\",\n  \"best_why\": \"Pedigree as elite coordinator with national championship success.\",\n  \"worst_hire\": \"utep\",\n  \"beyond_the_sheet\": [],\n  \"grades\": [\n    {\n      \"school\": \"akron\",\n      \"biggest_risk\": \"underprepared for FBS\",\n      \"grade\": \"C-\",\n      \"why\": \"No college head coaching experience\"\n    },\n    {\n      \"school\": \"arkansas_state\",\n      \"biggest_risk\": \"culture shock to FBS\",\n      \"grade\": \"B\",\n      \"why\": \"Strong FCS record\"\n    },\n    {\n      \"school\": \"baylor\",\n      \"biggest_risk\": \"adjustment to Big 12\",\n      \"grade\": \"B+\",\n      \"why\": \"Winning record at lower level\"\n    },\n    {\n      \"school\": \"california\",\n      \"biggest_risk\": \"college inexperience for him\",\n      \"grade\": \"B-\",\n      \"why\": \"NFL coaching experience\"\n    },\n    {\n      \"school\": \"cincinnati\",\n      \"biggest_risk\": \"adapting to new role\",\n      \"grade\": \"B+\",\n      \"why\": \"Strong defensive coordinator experience\"\n    },\n    {\n      \"school\": \"eastern_michigan\",\n      \"biggest_risk\": \"unprepared for program\",\n      \"grade\": \"C+\",\n      \"why\": \"No full-time head coaching experience\"\n    },\n    {\n      \"school\": \"florida_state\",\n      \"biggest_risk\": \"inexperience as head coach\",\n      \"grade\": \"A-\",\n      \"why\": \"Elite defensive coordinator with national titles\"\n    },\n    {\n      \"school\": \"maryland\",\n      \"biggest_risk\": \"conference jump\",\n      \"grade\": \"B-\",\n      \"why\": \"Successful MAC head coach recently\"\n    },\n    {\n      \"school\": \"nc_state\",\n      \"biggest_risk\": \"lack of coaching knowledge\",\n      \"grade\": \"C+\",\n      \"why\": \"No coaching experience at college level\"\n    },\n    {\n      \"school\": \"new_mexico_state\",\n      \"biggest_risk\": \"stepping to FBS\",\n      \"grade\": \"B\",\n      \"why\": \"Dominant D2 record\"\n    },\n    {\n      \"school\": \"northern_illinois\",\n      \"biggest_risk\": \"poor school record\",\n      \"grade\": \"B+\",\n      \"why\": \"Strong FCS record and assistant experience\"\n    },\n    {\n      \"school\": \"tcu\",\n      \"biggest_risk\": \"maintaining momentum\",\n      \"grade\": \"B+\",\n      \"why\": \"Recent conference title win\"\n    },\n    {\n      \"school\": \"utep\",\n      \"biggest_risk\": \"low expectations, program woes\",\n      \"grade\": \"D+\",\n      \"why\": \"Mixed record with past firings and scandals\"\n    },\n    {\n      \"school\": \"utsa\",\n      \"biggest_risk\": \"sustaining success\",\n      \"grade\": \"A-\",\n      \"why\": \"Already winning at similar level\"\n    }\n  ],\n  \"best_hire\": \"florida_state\"\n}",
+ "parsed": {
+  "summary": "This hiring cycle featured a mix of proven coordinators, successful lower-division coaches, and some high-risk famous names taking on tough programs.",
+  "worst_why": "History of firings and scandals at past jobs.",
+  "gamble_why": "No prior coaching experience despite high-profile background.",
+  "biggest_gamble": "nc_state",
+  "best_why": "Pedigree as elite coordinator with national championship success.",
+  "worst_hire": "utep",
+  "beyond_the_sheet": [],
+  "grades": [
+   {
+    "school": "akron",
+    "biggest_risk": "underprepared for FBS",
+    "grade": "C-",
+    "why": "No college head coaching experience"
+   },
+   {
+    "school": "arkansas_state",
+    "biggest_risk": "culture shock to FBS",
+    "grade": "B",
+    "why": "Strong FCS record"
+   },
+   {
+    "school": "baylor",
+    "biggest_risk": "adjustment to Big 12",
+    "grade": "B+",
+    "why": "Winning record at lower level"
+   },
+   {
+    "school": "california",
+    "biggest_risk": "college inexperience for him",
+    "grade": "B-",
+    "why": "NFL coaching experience"
+   },
+   {
+    "school": "cincinnati",
+    "biggest_risk": "adapting to new role",
+    "grade": "B+",
+    "why": "Strong defensive coordinator experience"
+   },
+   {
+    "school": "eastern_michigan",
+    "biggest_risk": "unprepared for program",
+    "grade": "C+",
+    "why": "No full-time head coaching experience"
+   },
+   {
+    "school": "florida_state",
+    "biggest_risk": "inexperience as head coach",
+    "grade": "A-",
+    "why": "Elite defensive coordinator with national titles"
+   },
+   {
+    "school": "maryland",
+    "biggest_risk": "conference jump",
+    "grade": "B-",
+    "why": "Successful MAC head coach recently"
+   },
+   {
+    "school": "nc_state",
+    "biggest_risk": "lack of coaching knowledge",
+    "grade": "C+",
+    "why": "No coaching experience at college level"
+   },
+   {
+    "school": "new_mexico_state",
+    "biggest_risk": "stepping to FBS",
+    "grade": "B",
+    "why": "Dominant D2 record"
+   },
+   {
+    "school": "northern_illinois",
+    "biggest_risk": "poor school record",
+    "grade": "B+",
+    "why": "Strong FCS record and assistant experience"
+   },
+   {
+    "school": "tcu",
+    "biggest_risk": "maintaining momentum",
+    "grade": "B+",
+    "why": "Recent conference title win"
+   },
+   {
+    "school": "utep",
+    "biggest_risk": "low expectations, program woes",
+    "grade": "D+",
+    "why": "Mixed record with past firings and scandals"
+   },
+   {
+    "school": "utsa",
+    "biggest_risk": "sustaining success",
+    "grade": "A-",
+    "why": "Already winning at similar level"
+   }
+  ],
+  "best_hire": "florida_state"
+ },
+ "input_tokens": 4737,
+ "output_tokens": 2782,
+ "usd": 0.0104,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2789,
+   "input_tokens": 4737
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 7519,
+  "output_tokens": 2782,
+  "cost_in_usd_ticks": 259740000,
+  "input_tokens": 4737,
+  "output_tokens_details": {
+   "reasoning_tokens": 2025
+  }
+ },
+ "seconds": 40.5
+}

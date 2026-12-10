@@ -1,0 +1,3581 @@
+{{short description|American college football season}}
+{{Use American English|date=November 2025}}
+{{Use mdy dates|date=August 2023}}
+{{Infobox college sports team season
+| year = 2022
+| team =  Georgia Bulldogs
+| sport = football
+| image = Georgia Athletics logo.svg
+| image_size = 150
+| conference = [[Southeastern Conference]]
+| short_conf = SEC
+| division = Eastern Division
+| CoachRank = 1
+| APRank = 1
+| record = 15–0
+| conf_record = 8–0
+| head_coach = [[Kirby Smart]]
+| hc_year = 7th
+| off_coach = [[Todd Monken]]
+| oc_year = 3rd
+| off_scheme = [[Spread offense|Pro spread]]
+| codef_coach1 = [[Glenn Schumann]]
+| codc1_year = 4th
+| codef_coach2 = [[Will Muschamp]]
+| codc2_year = 1st
+| def_scheme = [[3–4 defense|3–4]]
+| captain = 
+| stadium = [[Sanford Stadium]]
+| champion = Consensus national champion<br>SEC champion<br>SEC Eastern Division champion<br>Peach Bowl champion
+| conf_champ = [[2022 SEC Championship Game|SEC Championship Game]]
+| conf_champ_result = <br>{{Tooltip|W|Won}} 50–30 vs. [[2022 LSU Tigers football team|LSU]]
+| bowl = [[2022 Peach Bowl|Peach Bowl (CFP Semifinal)]]
+| bowl_result = <br>{{Tooltip|W|Won}} 42–41 vs. [[2022 Ohio State Buckeyes football team|Ohio State]]<br>[[2023 College Football Playoff National Championship|CFP National Championship]],<br> {{Tooltip|W|Won}} 65–7 vs. [[2022 TCU Horned Frogs football team|TCU]]
+| uniform = [[File:SEC-Uniform-UGA-2022-2023.png|340px]]
+}}
+{{2022 Southeastern Conference football standings}}
+The '''2022 Georgia Bulldogs football team''' represented the [[University of Georgia]] in the [[2022 NCAA Division I FBS football season]]. The Bulldogs played their home games at [[Sanford Stadium]] in [[Athens, Georgia]], and competed in the Eastern Division of the [[Southeastern Conference]] (SEC). They were led by seventh-year head coach [[Kirby Smart]]. They entered the season as the defending [[2022 College Football Playoff National Championship|consensus national champions]].
+
+This season is one of two back-to-back Georgia seasons that won a national championship. In the 2021 season, Georgia won 33–18 against Alabama, and in the 2022 season, Georgia won 65–7 against TCU.
+
+The Bulldogs finished the regular season 12–0, 8–0 in SEC play to finish first in the conference's Eastern Division. In the [[2022 SEC Championship Game|SEC Championship Game]], the Bulldogs defeated the [[2022 LSU Tigers football team|LSU Tigers]] 50–30 to win their first SEC title since [[2017 Georgia Bulldogs football team|2017]].<ref>{{cite web |publisher=[[ESPN]] |last=Scarborough |first=Alex |url=https://www.espn.com/college-football/story/_/id/35175557/dominant-georgia-continues-perfect-season-sec-title |title=Dominant Georgia continues perfect season with SEC title |date=December 3, 2022 |access-date=December 3, 2022}}</ref> They advanced to the [[College Football Playoff]] for the second straight year and were selected to play against [[2022 Ohio State Buckeyes football team|Ohio State]] in the [[2022 Peach Bowl|Peach Bowl]]. Georgia mounted the largest 4th-quarter comeback in CFP history to defeat Ohio State by a score of 42–41, after Ohio State missed a potential game-winning 50-yard field goal in the final seconds of the game. As the season's last major team with an undefeated record, the Bulldogs faced off against [[2022 TCU Horned Frogs football team|Texas Christian University]] (TCU) at [[SoFi Stadium]] in [[Inglewood, California]] for the [[2023 College Football Playoff National Championship|2023 CFP National Championship]] on January 9, 2023. They dominated TCU 65–7 to become the first team since the [[2012 Alabama Crimson Tide football team|2012 Alabama Crimson Tide]] to repeat as national champions, along with becoming just the 3rd team to complete a 15–0 season in the modern era, after [[2019 LSU Tigers football team|LSU]] in 2019 and [[2018 Clemson Tigers football team|Clemson]] in 2018. They would be subsequently joined by [[2023 Michigan Wolverines football team|Michigan]] the following year.<ref>{{Cite web |date=2022-12-04 |title=Georgia, Michigan, TCU, Ohio St. picked for CFP |url=https://www.espn.com/college-football/story/_/id/35180211/georgia-michigan-tcu-ohio-state-chosen-college-football-playoff |access-date=2022-12-23 |website=ESPN.com |language=en}}</ref> Their 58-point margin of victory over TCU was the largest of any bowl game result,<ref name=Dodd>{{cite web|url=https://www.cbssports.com/college-football/news/georgias-dominant-national-championship-win-sends-clear-message-to-rest-of-sport-dont-even-think-about-it/|title=Georgia's dominant national championship win sends clear message to rest of sport: Don't even think about it|website=CBS Sports|last=Dodd|first=Dennis|date=January 9, 2023|access-date=January 10, 2023|language=en}}</ref> until next season when [[2023 Georgia Bulldogs football team|Georgia]] defeated [[2023 Florida State Seminoles football team|Florida State]] with a 60-point margin, 63–3, in the [[2023 Orange Bowl]].<ref>{{cite web|title=Georgia puts record-breaking Orange Bowl squeeze on Florida State, 63–3|url=https://www.dawgnation.com/football/sunday-reader/georgia-bowl-record/FEM2GX6EBNCSXO3YBQAE7WVVDA/|last=Griffith|first=Mike|website=Dawg Nation|date=December 30, 2023|access-date=December 30, 2023}}</ref>
+
+== Offseason ==
+
+===NFL draft===
+{{Main|2022 NFL draft}}
+Fifteen Bulldogs were selected in the 2022 NFL Draft, setting a new record for draft picks from a single school in the seven-round draft era (1994–present).<ref name="p724">{{cite web | last=Sutelan | first=Edward | title=Most NFL Draft picks by school: Georgia surpasses Ohio State, LSU to break modern records for players selected in one draft | website=Sporting News | date=2022-04-26 | url=https://www.sportingnews.com/us/nfl/news/nfl-draft-most-players-one-school-ohio-state-lsu/wyaggyvs48qeyerytobzr5d8 | access-date=2024-11-26}}</ref>
+
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|border=2|team=Georgia Bulldogs|Player|Position|Team|Round|Pick}}
+|-
+| [[Travon Walker]]|| [[Defensive end|DE]]|| [[Jacksonville Jaguars]]|| 1||  1
+|-
+|[[Jordan Davis (defensive tackle)|Jordan Davis]]
+|[[Defensive tackle|DT]]
+|[[Philadelphia Eagles]]
+|1
+|13
+|-
+|[[Quay Walker]]
+|[[Linebacker|LB]]
+|[[Green Bay Packers]]
+|1
+|22
+|-
+|[[Devonte Wyatt]]
+|[[Defensive end|DE]]
+|[[Green Bay Packers]]
+|1
+|28
+|-
+|[[Lewis Cine]]
+|[[Safety (gridiron football position)|S]]
+|[[Minnesota Vikings]]
+|1
+|32
+|-
+|[[George Pickens]]
+|[[Wide receiver|WR]]
+|[[Pittsburgh Steelers]]
+|2
+|52
+|-
+|[[James Cook (running back)|James Cook]]
+|[[Running back|RB]]
+|[[Buffalo Bills]]
+|2
+|63
+|-
+|[[Nakobe Dean]]
+|[[Linebacker|LB]]
+|[[Philadelphia Eagles]]
+|3
+|83
+|-
+|[[Channing Tindall]]
+|[[Linebacker|LB]]
+|[[Miami Dolphins]]
+|3
+|102
+|-
+|[[Zamir White]]
+|[[Running back|RB]]
+|[[Las Vegas Raiders]]
+|4
+|122
+|-
+|[[Jake Camarda]]
+|[[Punter (football)|P]]
+|[[Tampa Bay Buccaneers]]
+|4
+|133
+|-
+|[[Justin Shaffer]]
+|[[Guard (gridiron football)|G]]
+|[[Atlanta Falcons]]
+|6
+|190
+|-
+|[[Jamaree Salyer]]
+|[[Guard (gridiron football)|G]]
+|[[Los Angeles Chargers]]
+|6
+|195
+|-
+|[[Derion Kendrick]]
+|[[Cornerback|CB]]
+|[[Los Angeles Rams]]
+|6
+|212
+|-
+|[[John FitzPatrick (American football)|John FitzPatrick]]
+|[[Tight end|TE]]
+|[[Atlanta Falcons]]
+|6
+|213
+|-
+|}
+
+===Players===
+{| class="wikitable sortable collapsible"
+|-
+|+ class="nowrap"| 2022 Georgia offseason departures
+|-
+! Name !! Number !! Pos. !! Height !! Weight !! Year !! Hometown !! class="unsortable" | Notes
+|-style="background:#FFFFE6;
+| [[George Pickens]] || #1 || WR || 6'3" || 200 || Junior  || [[Hoover, Alabama|Hoover, AL]] ||  Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Zamir White]] || #3 || RB || 6'0" || 215 || Junior  || [[Laurinburg, North Carolina|Laurinburg, NC]] ||  Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[James Cook (running back)|James Cook]] || #4 || RB || 5'11" || 190 || Senior  || [[Miami, Florida|Miami, FL]] ||  Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Quay Walker]] || #7 || LB || 6'4" || 240 || Senior || [[Cordele, Georgia|Cordele, GA]] || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Derion Kendrick]] || #11 || DB || 6'0" || 190 || Senior || [[Rock Hill, South Carolina|Rock Hill, SC]] || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Lewis Cine]] || #16 || DB || 6'1" || 200 || Junior || [[Cedar Hill, Texas|Cedar Hill, TX]] || Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Nakobe Dean]] || #17 || LB || 6'0" || 225 || Junior || [[Horn Lake, Mississippi|Horn Lake, MS]] || Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Adam Anderson (American football)|Adam Anderson]] || #19 || LB || 6'5" || 230 || Senior || [[Rome, Georgia|Rome, GA]] || Graduated
+|-style="background:#FFFFE6;
+| John Staton IV || #35 || LB || 6'1" || 225 || Grad Student || Atlanta, GA || Graduated
+|-style="background:#FFFFE6;
+| Brady Tindall || #39 || WR || 5'10" || 192 || Senior || Atlanta, GA || Graduated
+|-style="background:#FFFFE6;
+| [[Channing Tindall]] || #41 || LB || 6'2" || 230 || Senior || [[Columbia, South Carolina|Columbia, SC]] || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| Chase Harof || #43 || TE || 6'2" || 250 || Senior || [[Roswell, Georgia|Roswell, GA]] || Graduated
+|-style="background:#FFFFE6;
+| [[Travon Walker]] || #44 || DL || 6'5" || 275 || Junior || [[Thomaston, Georgia|Thomaston, GA]] || Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Justin Shaffer]] || #54 || OL || 6'4" || 330 || Senior || [[Ellenwood, Georgia|Ellenwood, GA]] || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Jamaree Salyer]] || #69 || OL || 6'4" || 325 || Senior || Atlanta, GA || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[John FitzPatrick (American football)|John FitzPatrick]] || #86 || TE || 6'7" || 250 || Junior || Atlanta, GA || Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Jake Camarda]] || #90 || P/PK || 6'2" || 180 || Senior || [[Norcross, Georgia|Norcross, GA]] || Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| Julian Rochester || #92 || DL || 6'5" || 300 || Senior || [[Mableton, Georgia|Mableton, GA]] || Graduated
+|-style="background:#FFFFE6;
+| [[Devonte Wyatt]] || #95 || DL || 6'3" || 315 || Senior || [[Decatur, Georgia|Decatur, GA]] || Graduated/Declared for the 2022 NFL Draft
+|-style="background:#FFFFE6;
+| [[Jordan Davis (defensive tackle)|Jordan Davis]] || #99 || DL || 6'6" || 340 || Senior || [[Charlotte, North Carolina|Charlotte, NC]] || Graduated/Declared for the 2022 NFL Draft
+|}
+
+====Outgoing transfers====
+Eight players elected to enter the NCAA Transfer Portal during or after the 2021 season.
+
+{| class="wikitable sortable"
+|-
+! Name !! No.!! Pos. !! Height !! Weight !! Year !! Hometown !! class="unsortable" | New school
+|-style="background:#FFFFE6;
+| [[Jalen Kimber]] || #6 || DB || 6'0" || 170 || [[File:Redshirt.svg|10px|Redshirt]] Freshman || [[Mansfield, Texas|Mansfield, TX]] || Transferred to [[Florida Gators football|Florida]]
+|-style="background:#FFFFE6;
+| [[Jermaine Burton]] || #7 || WR || 6'0" || 200 || Sophomore || [[Calabasas, California|Calabasas, CA]] || Transferred to Alabama
+|-style="background:#FFFFE6;
+| [[Ameer Speed]] || #9 || DB || 6'3" || 211 || Senior || [[Jacksonville, Florida|Jacksonville, FL]] || Transferred to [[Michigan State Spartans football|Michigan State]]
+|-style="background:#FFFFE6;
+| Justin Robinson || #9 || WR || 6'4" || 220 || [[File:Redshirt.svg|10px|Redshirt]] Freshman || [[McDonough, Georgia|McDonough, GA]] || Transferred to [[Mississippi State Bulldogs football|Mississippi State]]
+|-style="background:#FFFFE6;
+| Lovasea Carroll || #12 || DB || 6'1" || 195 || Freshman || [[Warrenton, Georgia|Warrenton, GA]] || Transferred to [[South Carolina Gamecocks football|South Carolina]]
+|-style="background:#FFFFE6;
+| [[JT Daniels]] || #18 || QB || 6'3" || 210 || [[File:Redshirt.svg|10px|Redshirt]] Junior || [[Irvine, California|Irvine, CA]] || Transferred to [[West Virginia Mountaineers football|West Virginia]]
+|-style="background:#FFFFE6;
+| [[Jaylen Johnson (American football)|Jaylen Johnson]] || #23 || WR || 6'2" || 192 || Junior || Duluth, GA || Transferred to [[East Carolina Pirates football|East Carolina]]
+|-style="background:#FFFFE6;
+| Daran Branch || #26 || DB || 6'2" || 178 || Freshman || [[Amite, Louisiana|Amite, LA]] || Transferred to [[LSU Tigers football|LSU]]
+|-style="background:#FFFFE6;
+| Latavious Brini || #36 || DB || 6'2" || 210 || Senior || [[Miami Gardens, Florida|Miami Gardens, FL]] || Transferred to [[Arkansas Razorbacks football|Arkansas]]
+|-style="background:#FFFFE6;
+| [[Clay Webb]] || #60 || OL || 6'3" || 290 || Sophomore || [[Oxford, Alabama|Oxford, AL]] || Transferred to [[Jacksonville State Gamecocks football|Jacksonville State]]
+|-style="background:#FFFFE6;
+| Owen Condon || #75 || OL || 6'7" || 310 || Junior || [[Oklahoma City, Oklahoma|Oklahoma City, OK]] || Transferred to [[SMU Mustangs football|SMU]]
+|-style="background:#FFFFE6;
+| Tymon Mitchell || #91 || DL || 6'3" || 300 || Junior || [[Nashville, Tennessee|Nashville, TN]] || Transferred to [[TCU Horned Frogs football|TCU]]
+|-
+|}
+
+† Elected to use the extra year of eligibility granted by the NCAA in response to COVID-19.
+
+===Additions===
+
+====Incoming transfers====
+
+{| class="wikitable sortable"
+|-
+! Name !! No.!! Pos. !! Height !! Weight !! Year !! Hometown !! class="unsortable" | Prev. school
+|-style="background:#FFFFE6;
+| || || || || ||  ||  || 
+|}
+
+====Recruiting class====
+{{Main|2022 college football recruiting class}}
+{{College athlete recruit start|40=No|collapse=no|year=2022}}
+{{College athlete recruit entry
+| recruit      = [[Malaki Starks]]
+| position     = ATH
+| hometown     = [[Jefferson, Georgia|Jefferson, GA]]
+| highschool   = [[Jefferson City School District|Jefferson High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 195
+| 40           = 
+| commitdate   = 03/24/21
+| rivals stars = 4
+| 247 stars    = 5
+| espn grade   = 90
+| espn stars   = 5
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jaheim Singletary
+| position     = CB
+| hometown     = [[Jacksonville, Florida|Jacksonville, FL]]
+| highschool   = [[Riverside High School (Florida)|Riverside High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 175
+| 40           = 
+| commitdate   = 11/21/21
+| rivals stars = 5
+| 247 stars    = 5
+| espn grade   = 89
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Mykel Williams]]
+| position     = DT
+| hometown     = [[Columbus, Georgia|Columbus, GA]]
+| highschool   = [[Hardaway High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 245
+| 40           = 
+| commitdate   = 10/20/21
+| rivals stars = 5
+| 247 stars    = 5
+| espn grade   = 88
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Branson Robinson]]
+| position     = RB
+| hometown     = [[Madison, Mississippi|Madison, MS]]
+| highschool   = [[Germantown High School (Mississippi)|Germantown High School]]
+| feet         = 5
+| inches       = 10
+| weight       = 220
+| 40           = 
+| commitdate   = 07/22/21
+| rivals stars = 5
+| 247 stars    = 4
+| espn grade   = 87
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Jalon Walker]]
+| position     = LB
+| hometown     = [[Salisbury, North Carolina|Salisbury, NC]]
+| highschool   = [[Salisbury High School (North Carolina)|Salisbury High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 220
+| 40           = 
+| commitdate   = 03/28/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 87
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Daylen Everette]]
+| position     = CB
+| hometown     = [[Bradenton, Florida|Bradenton, FL]]
+| highschool   = [[IMG Academy]]
+| feet         = 6
+| inches       = 0
+| weight       = 175
+| 40           = 
+| commitdate   = 12/14/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Bear Alexander]]
+| position     = DT
+| hometown     = Bradenton, FL
+| highschool   = IMG Academy
+| feet         = 6
+| inches       = 4
+| weight       = 335
+| 40           = 
+| commitdate   = 10/21/21
+| rivals stars = 5
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Marvin Jones Jr. (linebacker, born 2004)|Marvin Jones Jr.]]
+| position     = LB
+| hometown     = [[Plantation, Florida|Plantation, FL]]
+| highschool   = [[American Heritage School (Florida)|American Heritage High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 220
+| 40           = 
+| commitdate   = 12/15/21
+| rivals stars = 5
+| 247 stars    = 5
+| espn grade   = 85
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Earnest Greene|Earnest Greene III]]
+| position     = OT
+| hometown     = [[Bellflower, California|Bellflower, CA]]
+| highschool   = [[St. John Bosco High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 300
+| 40           = 
+| commitdate   = 01/08/22
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 85
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = C.J. Washington
+| position     = LB
+| hometown     = [[Cedartown, Georgia|Cedartown, GA]]
+| highschool   = [[Cedartown High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 215
+| 40           = 
+| commitdate   = 07/22/20
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 85
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Gunner Stockton]]
+| position     = QB
+| hometown     = [[Tiger, Georgia|Tiger, GA]]
+| highschool   = [[Rabun County High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 210
+| 40           = 
+| commitdate   = 01/28/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Chandler Smith
+| position     = WR
+| hometown     = [[Mount Dora, Florida|Mount Dora, FL]]
+| highschool   = [[Mount Dora High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 180
+| 40           = 
+| commitdate   = 12/14/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Christen Miller]]
+| position     = DT
+| hometown     = [[Ellenwood, Georgia|Ellenwood, GA]]
+| highschool   = [[Cedar Grove High School (Georgia)|Cedar Grove High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 280
+| 40           = 
+| commitdate   = 02/02/22
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Oscar Delp]]
+| position     = TE
+| hometown     = [[Cumming, Georgia|Cumming, GA]]
+| highschool   = [[West Forsyth High School (Georgia)|West Forsyth High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 220
+| 40           = 
+| commitdate   = 10/13/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Julian Humphrey]]
+| position     = CB
+| hometown     = [[Houston, Texas|Houston, TX]]
+| highschool   = [[Clear Lake High School (Texas)|Clear Lake High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 185
+| 40           = 
+| commitdate   = 11/12/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Darris Smith
+| position     = DE
+| hometown     = [[Baxley, Georgia|Baxley, GA]]
+| highschool   = [[Appling County High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 225
+| 40           = 
+| commitdate   = 12/02/20
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Andrew Paul
+| position     = RB
+| hometown     = [[Dallas, Texas|Dallas, TX]]
+| highschool   = [[Parish Episcopal School]]
+| feet         = 5
+| inches       = 11
+| weight       = 220
+| 40           = 
+| commitdate   = 02/02/22
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = De'Nylon Morrissette
+| position     = WR
+| hometown     = [[Kennesaw, Georgia|Kennesaw, GA]]
+| highschool   = [[North Cobb High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 200
+| 40           = 
+| commitdate   = 04/30/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Shone Washington
+| position     = DT
+| hometown     = [[New Orleans, Louisiana|New Orleans, LA]]
+| highschool   = [[Warren Easton High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 305
+| 40           = 
+| commitdate   = 11/29/21
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Ja'Corey Thomas
+| position     = ATH
+| hometown     = [[Orlando, Florida|Orlando, FL]]
+| highschool   = [[William R. Boone High School|Boone High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 190
+| 40           = 
+| commitdate   = 06/25/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Cole Speer
+| position     = WR
+| hometown     = [[Calhoun, Georgia|Calhoun, GA]]
+| highschool   = [[Calhoun High School (Georgia)|Calhoun High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 185
+| 40           = 
+| commitdate   = 08/12/21
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Dillon Bell (American football)|Dillon Bell]]
+| position     = ATH
+| hometown     = Houston, TX
+| highschool   = [[The Kinkaid School|Kinkaid School]]
+| feet         = 6
+| inches       = 2
+| weight       = 200
+| 40           = 
+| commitdate   = 08/02/21
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Aliou Bah
+| position     = OT
+| hometown     = Bradenton, FL
+| highschool   = IMG Academy
+| feet         = 6
+| inches       = 6
+| weight       = 315
+| 40           = 
+| commitdate   = 10/18/21
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jacob Hood
+| position     = OT
+| hometown     = [[Nashville, Tennessee|Nashville, TN]]
+| highschool   = [[Hillsboro Comprehensive High School|Hillsboro High School]]
+| feet         = 6
+| inches       = 7
+| weight       = 350
+| 40           = 
+| commitdate   = 08/30/21
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = E.J. Lightsey
+| position     = LB
+| hometown     = [[Fitzgerald, Georgia|Fitzgerald, GA]]
+| highschool   = [[Fitzgerald High School (Georgia)|Fitzgerald High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 210
+| 40           = 
+| commitdate   = 02/02/22
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Drew Bobo]]
+| position     = OT
+| hometown     = [[Auburn, Alabama|Auburn, AL]]
+| highschool   = [[Auburn High School (Alabama)|Auburn High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 300
+| 40           = 
+| commitdate   = 12/13/21
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Carlton Madden
+| position     = DE
+| hometown     = Ellenwood, GA
+| highschool   = Cedar Grove High School
+| feet         = 6
+| inches       = 4
+| weight       = 235
+| 40           = 
+| commitdate   = 09/16/21
+| rivals stars = 3
+| 247 stars    = 4
+| espn grade   = 77
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Griffin Scroggs
+| position     = OL
+| hometown     = [[Loganville, Georgia|Loganville, GA]]
+| highschool   = [[Grayson High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 295
+| 40           = 
+| commitdate   = 08/03/21
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 77
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Brett Thorson]]
+| position     = K
+| hometown     = [[Melbourne|Melbourne, AUS]]
+| highschool   = ProKick Australia
+| feet         = 6
+| inches       = 2
+| weight       = 205
+| 40           = 
+| commitdate   = 04/01/21
+| rivals stars = 2
+| 247 stars    = 3
+| espn grade   = 75
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit end
+| year             = 2022
+| rivals ref title = Rivals commits
+| 247 ref title    = 247Sports commits
+| espn ref title   = ESPN commits
+| rivals school    = Georgia
+| 247 school       = Georgia
+| espn schoolid    = 61
+| rivals overall   = #2
+| 247 overall      = #3
+| espn overall     = #2
+| accessdate       = February 2, 2022
+}}
+{{clear}}
+
+<small>'''*'''= [[247Sports.com#247Sports Composite|247Sports Composite rating]]; ratings are out of 1.00. ''(five stars= 1.00–.98, four stars= .97–.90, three stars= .80–.89, two stars= .79–.70, no stars= <70)''</small><br>
+<small>'''†'''= Despite being rated as a four and five star recruit by [[ESPN]], [[On3.com]], [[Rivals.com]] and [[247Sports.com]], TBD received a four-five star [[247Sports.com#247Sports Composite|247Sports Composite rating]].</small><br>
+<small>'''Δ'''= Left the Georgia program following signing but prior to the 2022 season.</small>
+
+===Overall class rankings===
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|team=Georgia Bulldogs|Website|National rank|Conference rank|5 star recruits|4 star recruits|3 star recruits|2 star recruits|1 star recruits|No star ranking}}
+|-
+| ESPN <ref>{{cite web |title=Georgia 2022 Recruiting Class |url= http://www.espn.com/college-sports/football/recruiting/school/_/id/61/class/2022 |website=ESPN.com}}</ref> || #2 || #2 || 1 || 18 || 7 || 0 || 0 || 0
+|-
+| On3 Recruits <ref>{{cite web |title=Georgia 2022 Recruiting Class |url= https://www.on3.com/college/georgia-bulldogs/football/2022/commits/ |website=On3.com}}</ref> || #3 || #3 || 5 || 16 || 6 || 0 || 0 || 0
+|-
+| Rivals <ref>{{cite web |title=Georgia 2022 Recruiting Class |url= https://georgia.rivals.com/commitments/football/2022|website=Rivals.com}}</ref> || #2 || #2 || 5 || 15 || 6 || 0 || 0 || 0
+|-
+| 247 Sports <ref>{{cite web |title=Georgia 2022 Recruiting Class |url= https://247sports.com/college/georgia/Season/2022-Football/Commits/ |website=247sports.com}}</ref> || #3 || #3 || 5 || 15 || 7 || 0 || 0 || 0
+|}
+
+===Returning starters===
+
+'''Offense'''
+{{Col-begin}}
+{{Col-3}}
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Stetson Bennett]]
+| Graduate
+| Quarterback
+|-
+| [[Kendall Milton]]
+| Junior
+| Running Back
+|-
+| [[Adonai Mitchell]]
+| Sophomore
+| Wide receiver
+|-
+| [[Kearis Jackson]]
+| Senior
+| Wide receiver
+|-
+| [[Ladd McConkey]]
+| RS Sophomore
+| Wide receiver
+|-
+| Warren Ericson
+| Senior
+| Offensive Line
+|-
+| [[Sedrick Van Pran-Granger]]
+| RS Sophomore
+| Offensive Line
+|-
+| [[Broderick Jones]]
+| RS Sophomore
+| Offensive Line
+|-
+| [[Brock Bowers]]
+| Sophomore
+| Tight end
+|-
+| colspan="3" style="font-size:8pt; text-align:left;"|'''Reference:'''
+|}
+
+'''Defense'''
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| [[Jalen Carter]]
+| Junior
+| Defensive Line
+|-
+| [[Nolan Smith (American football)|Nolan Smith]]
+| Senior
+| Linebacker
+|-
+| [[Kelee Ringo]]
+| RS Sophomore
+| Cornerback
+|-
+| [[Christopher Smith II]]
+| Senior
+| Defensive Back
+|-
+| William Poole
+| Graduate
+| Defensive Back
+|-
+| colspan="3" style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+
+'''Special teams'''
+
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Jack Podlesny]]
+| Senior
+| Kicker
+|-
+| Payne Walker
+| Senior
+| Long snapper
+|-
+| colspan="3" style="font-size:8pt; text-align:right;"|'''Reference:'''
+|}
+{{Col-3}}
+{{Col-end}}
+
+'''†''' Indicates player was a starter in 2021 but missed all of 2022 due to injury.
+
+==Roster==
+{{American football roster/Header|year=2022|team=Georgia Bulldogs|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=0|class=JR|first=Darnell|last=Washington|pos=TE|link=y}}
+{{American football roster/Player|num=1|class=JR|first=Marcus|last=Rosemy-Jacksaint|pos=WR|link=y}}
+{{American football roster/Player|num=2|class=JR|first=Kendall|last=Milton|pos=RB|link=y}}
+{{American football roster/Player|num=3|class=FR|first=Andrew|last=Paul|pos=RB}}
+{{American football roster/Player|num=4|class=FR|first=Oscar|last=Delp|pos=TE|link=y}}
+{{American football roster/Player|num=5|class=SO|first=Adonai|last=Mitchell|pos=WR|link=y}}
+{{American football roster/Player|num=6|class=SR|first=Kenny|last=McIntosh|pos=RB|link=y}}
+{{American football roster/Player|num=8|class=JR|first=Dominick|last=Blaylock|pos=WR|rs=y}}
+{{American football roster/Player|num=9|class=SO|first=Jackson|last=Meeks|pos=WR|link=y}}
+{{American football roster/Player|num=10|class=SR|first=Kearis|last=Jackson|pos=WR|link=y}}
+{{American football roster/Player|num=11|class=SO|first=Arian|last=Smith|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=12|class=FR|first=Brock|last=Vandagriff|pos=QB|link=y|rs=y}}
+{{American football roster/Player|num=13|class=SR|first=Stetson|last=Bennett|pos=QB|link=y}}
+{{American football roster/Player|num=14|class=JR|first=Arik|last=Gilbert|pos=WR|link=y}}
+{{American football roster/Player|num=14|class=FR|first=Gunner|last=Stockton|pos=QB|link=y}}
+{{American football roster/Player|num=15|class=SO|first=Carson|last=Beck|pos=QB|rs=y|link=y}}
+{{American football roster/Player|num=16|class=SO|first=Jackson|last=Muschamp|pos=QB|rs=y}}
+{{American football roster/Player|num=18|class=FR|first=C. J.|last=Smith|pos=WR}}
+{{American football roster/Player|num=19|class=SO|first=Brock|last=Bowers|pos=TE|link=y}}
+{{American football roster/Player|num=20|class=JR|first=Sevaughn|last=Clark|pos=RB|rs=y}}
+{{American football roster/Player|num=22|class=FR|first=Branson|last=Robinson|pos=RB|link=y}}
+{{American football roster/Player|num=23|class=FR|first=De'Nylon|last=Morrissette|pos=WR}}
+{{American football roster/Player|num=24|class=JR|first=Nathan|last=Priestley|pos=QB|rs=y}}
+{{American football roster/Player|num=26|class=FR|first=Collin|last=Drake|pos=QB|rs=y}}
+{{American football roster/Player|num=28|class=FR|first=Luke|last=Bennett|pos=WR}}
+{{American football roster/Player|num=30|class=JR|first=Daijun|last=Edwards|pos=RB|link=y}}
+{{American football roster/Player|num=31|class=FR|first=Grant|last=Briscoe|pos=WR}}
+{{American football roster/Player|num=32|class=FR|first=Cash|last=Jones|pos=RB|rs=y|link=y|dab=Cash Jones (American football)}}
+{{American football roster/Player|num=36|class=SR|first=Randon|last=Jernigan|pos=WR}}
+{{American football roster/Player|num=38|class=FR|first=Brooks|last=Bortle|pos=WR}}
+{{American football roster/Player|num=39|class=FR|first=Parker|last=Jones|pos=WR}}
+{{American football roster/Player|num=39|class=FR|first=Miles|last=Thornton|pos=WR}}
+{{American football roster/Player|num=43|class=SR|first=Davis|last=Day|pos=TE}}
+{{American football roster/Player|num=44|class=SO|first=Cade|last=Brock|pos=TE|rs=y}}
+{{American football roster/Player|num=45|class=FR|first=Jacob|last=Hardie|pos=RB}}
+{{American football roster/Player|num=46|class=SR|first=George|last=Vining|pos=WR}}
+{{American football roster/Player|num=48|class=FR|first=Cooper|last=Johnson|pos=TE}}
+{{American football roster/Player|num=49|class=SO|first=Samuel|last=Johnson|pos=TE|rs=y}}
+{{American football roster/Player|num=50|class=SR|first=Warren|last=Ericson|pos=OL}}
+{{American football roster/Player|num=53|class=FR|first=Dylan|last=Fairchild|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=55|class=FR|first=Jared|last=Wilson|pos=OL|rs=y|link=y|dab=Jared Wilson (American football)}}
+{{American football roster/Player|num=56|class=FR|first=Micah|last=Morris|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=58|class=SO|first=Austin|last=Blaske|pos=OL|rs=y}}
+{{American football roster/Player|num=59|class=SO|first=Broderick|last=Jones|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=63|class=SO|first=Sedrick|last=Van Pran-Granger|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=64|class=FR|first=Jacob|last=Hood|pos=OL}}
+{{American football roster/Player|num=65|class=SO|first=Amarius|last=Mims|pos=OL|link=y}}
+{{American football roster/Player|num=66|class=FR|first=Aliou|last=Bah|pos=OL}}
+{{American football roster/Player|num=68|class=SO|first=Chris|last=Brown|pos=OL|rs=y}}
+{{American football roster/Player|num=69|class=SO|first=Tate|last=Ratledge|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=70|class=JR|first=Warren|last=McClendon|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=71|class=FR|first=Earnest|last=Greene III|pos=OL|link=y|dab=Earnest Greene}}
+{{American football roster/Player|num=72|class=FR|first=Griffin|last=Scroggs|pos=OL}}
+{{American football roster/Player|num=73|class=JR|first=Xavier|last=Truss|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=74|class=FR|first=Drew|last=Bobo|pos=OL|link=y}}
+{{American football roster/Player|num=76|class=SO|first=Miles|last=Johnson|pos=OL|rs=y}}
+{{American football roster/Player|num=77|class=SO|first=Devin|last=Willock|pos=OL|rs=y}}
+{{American football roster/Player|num=78|class=SO|first=Chad|last=Lindberg|pos=OL|rs=y}}
+{{American football roster/Player|num=79|class=SO|first=Weston|last=Wallace|pos=OL|rs=y}}
+{{American football roster/Player|num=80|class=JR|first=Brett|last=Seither|pos=TE|rs=y}}
+{{American football roster/Player|num=82|class=FR|first=Logan|last=Johnson|pos=WR|rs=y}}
+{{American football roster/Player|num=83|class=FR|first=Cole|last=Speer|pos=WR}}
+{{American football roster/Player|num=84|class=SO|first=Ladd|last=McConkey|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=85|class=JR|first=Drew|last=Sheehan|pos=TE|rs=y}}
+{{American football roster/Player|num=86|class=FR|first=Dillon|last=Bell|pos=WR|link=y|dab=Dillon Bell (American football)}}
+{{American football roster/Player|num=87|class=FR|first=Mekhi|last=Mews|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=88|class=JR|first=Ryland|last=Goede|pos=TE|rs=y}}
+{{American football roster/Player|num=89|class=SO|first=Braxton|last=Hicks|pos=WR|rs=y}}
+
+|defensive_players=
+{{American football roster/Player|num=0|class=JR|first=Rian|last=Davis|pos=ILB|rs=y}}
+{{American football roster/Player|num=1|class=FR|first=Nylan|last=Green|pos=DB|rs=y}}
+{{American football roster/Player|num=2|class=SO|first=Smael|last=Mondon Jr.|pos=ILB|link=y}}
+{{American football roster/Player|num=3|class=SO|first=Kamari|last=Lassiter|pos=DB|link=y}}
+{{American football roster/Player|num=4|class=SR|first=Nolan|last=Smith|pos=OLB|link=y|dab=Nolan Smith (American football)}}
+{{American football roster/Player|num=5|class=SO|first=Kelee|last=Ringo|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=6|class=FR|first=Daylen|last=Everette|pos=DB|link=y}}
+{{American football roster/Player|num=7|class=FR|first=Marvin|last=Jones Jr.|pos=OLB|link=y|dab=Marvin Jones Jr. (linebacker, born 2004)}}
+{{American football roster/Player|num=8|class=JR|first=MJ|last=Sherman|pos=OLB}}
+{{American football roster/Player|num=9|class=FR|first=Jaheim|last=Singletary|pos=DB}}
+{{American football roster/Player|num=10|class=SO|first=Jamon|last=Dumas-Johnson|pos=ILB|link=y}}
+{{American football roster/Player|num=11|class=FR|first=Jalon|last=Walker|pos=ILB|link=y}}
+{{American football roster/Player|num=12|class=FR|first=Julian|last=Humphrey|pos=DB|link=y}}
+{{American football roster/Player|num=13|class=FR|first=Mykel|last=Williams|pos=DL|link=y}}
+{{American football roster/Player|num=14|class=SO|first=David|last=Daniel-Sisavanh|pos=DB}}
+{{American football roster/Player|num=15|class=JR|first=Trezmen|last=Marshall|pos=ILB|rs=y|link=y}}
+{{American football roster/Player|num=16|class=FR|first=C. J.|last=Madden|pos=DE}}
+{{American football roster/Player|num=17|class=JR|first=Dan|last=Jackson|pos=DB|link=y|dab=Dan Jackson (defensive back)}}
+{{American football roster/Player|num=18|class=FR|first=Xavian|last=Sorey Jr.|pos=LB|rs=y|link=y|dab=Xavian Sorey}}
+{{American football roster/Player|num=19|class=FR|first=Darris|last=Smith|pos=OLB}}
+{{American football roster/Player|num=20|class=FR|first=JaCorey|last=Thomas|pos=DB}}
+{{American football roster/Player|num=22|class=SO|first=Javon|last=Bullard|pos=DB|link=y}}
+{{American football roster/Player|num=23|class=JR|first=Tykee|last=Smith|pos=DB|link=y}}
+{{American football roster/Player|num=24|class=FR|first=Malaki|last=Starks|pos=DB|link=y}}
+{{American football roster/Player|num=25|class=FR|first=E. J.|last=Lightsey|pos=ILB}}
+{{American football roster/Player|num=27|class=FR|first=C. J.|last=Washington|pos=LB}}
+{{American football roster/Player|num=28|class=FR|first=Marcus|last=Washington Jr.|pos=DB}}
+{{American football roster/Player|num=29|class=SR|first=Christopher|last=Smith II|pos=DB|link=y}}
+{{American football roster/Player|num=30|class=FR|first=Terrell|last=Foster|pos=ILB}}
+{{American football roster/Player|num=32|class=SO|first=Chaz|last=Chambliss|pos=OLB|link=y}}
+{{American football roster/Player|num=33|class=SR|first=Robert|last=Beal Jr.|pos=OLB|link=y}}
+{{American football roster/Player|num=35|class=FR|first=Jacob|last=Fleming|pos=S}}
+{{American football roster/Player|num=36|class=SO|first=Colby|last=Smith|pos=DB}}
+{{American football roster/Player|num=37|class=FR|first=Drew|last=Southern|pos=DB|rs=y}}
+{{American football roster/Player|num=38|class=SO|first=Patrick|last=Taylor|pos=DB|rs=y}}
+{{American football roster/Player|num=41|class=FR|first=Denton|last=Shamburger|pos=DE}}
+{{American football roster/Player|num=42|class=SO|first=Graham|last=Collins|pos=ILB|rs=y}}
+{{American football roster/Player|num=45|class=JR|first=Bill|last=Norton|pos=DL|rs=y}}
+{{American football roster/Player|num=46|class=SO|first=Payton|last=Bowles|pos=DB|rs=y}}
+{{American football roster/Player|num=48|class=GS|first=Joseph|last=Daniels|pos=DB}}
+{{American football roster/Player|num=49|class=FR|first=Jamier|last=Moten|pos=DB}}
+{{American football roster/Player|num=52|class=FR|first=Christen|last=Miller|pos=DL|link=y}}
+{{American football roster/Player|num=57|class=FR|first=Luke|last=Collins|pos=LB|rs=y}}
+{{American football roster/Player|num=78|class=JR|first=Nazir|last=Stackhouse|pos=DL|link=y}}
+{{American football roster/Player|num=88|class=JR|first=Jalen|last=Carter|pos=DL|link=y}}
+{{American football roster/Player|num=90|class=SR|first=Tramel|last=Walthour|pos=DL}}
+{{American football roster/Player|num=93|class=FR|first=Tyrion|last=Ingram-Dawkins|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=94|class=FR|first=Jonathan|last=Jefferson|pos=DL|rs=y}}
+{{American football roster/Player|num=95|class=FR|first=Shone|last=Washington|pos=DL}}
+{{American football roster/Player|num=96|class=JR|first=Zion|last=Logue|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=97|class=JR|first=Warren|last=Brinson|pos=DL|link=y}}
+{{American football roster/Player|num=99|class=FR|first=Bear|last=Alexander|pos=DL|link=y}}
+
+|special_teams_players=
+{{American football roster/Player|num=47|class=SR|first=Payne|last=Walker|pos=LS}}
+{{American football roster/Player|num=56|class=JR|first=William|last=Mote|pos=LS|rs=y}}
+{{American football roster/Player|num=66|class=FR|first=Jonathan|last=Washburn|pos=LS|rs=y}}
+{{American football roster/Player|num=92|class=FR|first=Brett|last=Thorson|pos=P|link=y}}
+{{American football roster/Player|num=95|class=FR|first=Henry|last=Bates|pos=K}}
+{{American football roster/Player|num=96|class=SR|first=Jack|last=Podlesny|pos=K|rs=y|link=y}}
+{{American football roster/Player|num=97|class=SO|first=Matthew|last=Sumlin|pos=K/P|rs=y}}
+{{American football roster/Player|num=98|class=FR|first=Noah|last=Jones|pos=P|rs=y}}
+{{American football roster/Player|num=99|class=SO|first=Jared|last=Zirkel|pos=K|rs=y}}
+
+}}
+{{American football roster/Footer|roster_url=https://georgiadogs.com/sports/football/roster/2022|accessdate=4/25/23
+
+|head_coach=
+*[[Kirby Smart]]
+|asst_coach=
+*[[Todd Monken]] – ''Offensive Coordinator/Quarterbacks''
+*[[Will Muschamp]] – ''Defensive Coordinator''
+*[[Glenn Schumann]] – ''Defensive Coordinator/Inside Linebackers''
+*[[Scott Cochran]] – ''Special Teams Coordinator''
+*[[Dell McGee]] – ''Run Game Coordinator/Running Backs''
+*[[Bryan McClendon]] – ''Passing Game Coordinator/Wide Receivers''
+*[[Tray Scott]] – ''Defensive Line/Assistant Head Coach''
+*[[Stacy Searels]] – ''Offensive Linemen''
+*[[Todd Hartley]] – ''Tight Ends/Assistant Head Coach''
+*[[Fran Brown]] – ''Defensive Backs''
+*[[Chidera Uzo-Diribe]] – ''Outside Linebackers''
+*Scott Sinclair – ''Director, Strength and Conditioning''
+*Jordan Barber – ''Assistant, Strength and Conditioning''
+*Lonnie Brown – ''Assistant, Strength and Conditioning''
+*[[Mike Bobo]] – ''Quality Control, Offense''
+*Jacob Russell – ''Quality Control, Offense''
+*Jes Sutherland – ''Quality Control, Offense''
+*Montgomery Vangorder – ''Quality Control, Offense''
+*Kirk Benedict – ''Quality Control, Special Teams''
+*Adam Ray – ''Quality Control, Special Teams''
+*Neyland Raper – ''Director, Football Operations''
+*Hunter Parker – ''Assistant, Football Operations''
+*Anna Courson – ''Assistant, Football Operations''
+*Michael Cogan – ''Assistant, Football Operations''
+*[[Jonas Jennings]] – ''Director, Player Development''
+*Juwan Taylor – ''Assistant, Player Development''
+*Austin Chambers – ''Assistant, Player Development''
+}}
+
+==Preseason==
+
+===Spring game===
+{{See also|Georgia Bulldogs football}}
+The Bulldogs held spring practices in March and April 2022 with the Georgia football spring game, "G-Day" taking place in [[Athens, Georgia|Athens, GA]] on April 16, 2022.
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}; ;text-align:center;
+|state=collapsed
+
+|title= 2022 G-Day Spring Game
+|date=April 16, 2022
+|time= 1:00 p.m. [[Eastern Daylight Time|EDT]]
+
+|road=UGA Red
+|R1=7|R2=10|R3=0|R4=6
+|home=UGA Black
+|H1=7|H2=10|H3=6|H4=3
+
+|stadium=[[Sanford Stadium]], [[Athens, Georgia|Athens, GA]]
+|TV=[[ESPN2]]
+|attendance=68,002}}
+
+===Award watch lists===
+<small>Listed in the order that they were released</small>
+
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Alabama Crimson Tide|Award|Player|Position|Year|Source}}
+|-
+|rowspan=2|[[Lott Trophy]]
+|Jalen Carter
+|DT
+|Jr.
+|rowspan=2|<ref>{{cite web|url= https://lottimpacttrophy.org/lott-trophy/lott-impact-trophy-announces-2022-watch-list/|title= LOTT IMPACT® TROPHY ANNOUNCES 2022 WATCH LIST|date=May 19, 2022|access-date=May 19, 2022}}</ref>
+|-
+|[[Kelee Ringo]]
+|CB
+|RS Jr.
+|-
+|[[Bobby Dodd Coach of the Year Award|Dodd Trophy]]
+| [[Kirby Smart]]
+| HC
+| –
+|<ref>{{cite web|title= Dodd Trophy Releases 2022 Preseason Watch List|url= https://chick-fil-apeachbowl.com/news/2022/7/12/dodd-trophy-award-presented-by-peach-bowl-inc-dodd-trophy-releases-2022-preseason-watch-list.aspx|date=July 12, 2022|access-date=July 12, 2022}}</ref>
+|-
+|rowspan=2|[[Maxwell Award]]
+|[[Stetson Bennett]]
+|QB
+|GS
+|rowspan=2|<ref>{{cite web|url=https://maxwellfootballclub.org|title=2022 Maxwell Award Watch List Recipients – Maxwell Football Club|date=18 July 2022}}</ref>
+|-
+|[[Brock Bowers]]
+|[[Tight end|TE]]
+|Jr.
+|-
+|[[Davey O'Brien Award]]
+|Stetson Bennett
+|QB
+|GS
+|<ref>{{cite web|url=https://daveyobrienaward.org/2022/07/davey-obrien-award-announces-2022-preseason-watch-list/|title=Davey O'Brien Award Announces 2022 Preseason Watch List – 35 of nation's top returning quarterbacks honored on initial list|date=July 19, 2022|access-date=July 19, 2022}} {{Dead link|date=September 2026 |bot=InternetArchiveBot }}</ref>
+|-
+|[[Fred Biletnikoff Award|Biletnikoff Award]]
+|Brock Bowers
+|TE
+|So.
+|<ref>{{cite web|url= https://biletnikoffaward.com/2022-watch-list/|title= 2022 Biletnikoff Award Watch List|date=July 21, 2022|access-date=July 21, 2022}}</ref>
+|-
+|rowspan=3|[[John Mackey Award]]
+|Arik Gilbert
+|rowspan=3|TE
+|RS So.
+|rowspan=3|<ref>{{cite web|title=2022 John Mackey Award Preseason Watch List Released|url= https://www.johnmackeyaward.com/uploads/3/4/7/9/34791900/2022.jma.watchlist.pdf |date=July 22, 2022|access-date=July 22, 2021}}</ref>
+|-
+|Brock Bowers
+|So.
+|-
+|Darnell Washington
+|Jr.
+|-
+|[[Rimington Trophy]]
+|[[Sedrick Van Pran-Granger]]
+|OL
+|RS So.
+|<ref>{{cite web|title=Rimington Trophy Press Release|url= https://www.rimingtontrophy.com/watchlist/|date=July 22, 2022|access-date=July 22, 2022}}</ref>
+|-
+|[[Butkus Award]]
+|[[Jamon Dumas-Johnson]]
+|LB
+|So.
+|<ref>{{cite web|title=Butkus Award Preseason Watch List Press Release|url= https://texassports.com/documents/2022/7/24/2022ButkusAward.pdf|date=July 25, 2022|access-date=July 25, 2022}}</ref>
+|-
+|rowspan=2|[[Jim Thorpe Award]]
+|[[Christopher Smith II]]
+|rowspan=2|DB
+|Sr.
+|rowspan=2|<ref>{{cite web|title= 2022 PAYCOM JIM THORPE AWARD WATCH LIST |url= https://www.paycom.com/jim-thorpe-award/|date=July 25, 2022|access-date=July 25, 2022}}</ref>
+|-
+|Kelee Ringo
+|RS So.
+|-
+|rowspan=3|[[Bronko Nagurski Trophy]]
+|Jalen Carter
+|DT
+|Jr.
+|rowspan=3|<ref>{{cite web|url=https://www.sportswriters.net/fwaa/news/2022/07/26/2022-bronko-nagurski-trophy-watch-list-unveiled|title=2022 Bronko Nagurski Trophy Watch List unveiled|website=sportswriters.net|publisher=FWWA|date=July 26, 2022|access-date=July 26, 2022}}</ref>
+|-
+|Kelee Ringo
+|CB
+|RS So.
+|-
+|Nolan Smith
+|LB
+|Sr.
+|-
+|rowspan=3|[[Outland Trophy]]
+|[[Broderick Jones]]
+|OT
+|RS So.
+|rowspan=3|<ref>{{cite web|url=https://www.sportswriters.net/fwaa/news/2022/07/26/2022-outland-trophy-watch-list-unveiled|title=2022 Outland Trophy Watch List unveiled|website=sportswriters.net|publisher=FWWA|date=July 26, 2022|access-date=July 26, 2022}}</ref>
+|-
+|Jalen Carter
+|DT
+|Jr.
+|-
+|Warren Ericson
+|OL
+|rowspan=3|Sr.
+|-
+|[[Lou Groza Award]]
+|[[Jack Podlesny]]
+|PK
+|<ref>{{cite web|title=Lou Groza Collegiate Place-Kicker Award Announces 2022 Preseason Watch List|url= https://www.lougrozaaward.com/Current_Watch_List|date=July 27, 2022|access-date=July 27, 2022}}</ref>
+|-
+| [[Wuerffel Trophy]]
+|[[Kearis Jackson]]
+|WR/ST
+|<ref>{{cite web|title= Wuerffel Trophy Unveils Watch List For 2022 |url= https://wuerffeltrophy.org/wuerffel-trophy-unveils-watch-list-for-2022/ |date=July 28, 2022|access-date=July 28, 2022}}</ref>
+|-
+|rowspan=3|[[Walter Camp Award]]
+|Brock Bowers
+|TE
+|So.
+|rowspan=3|<ref>{{cite web|url= https://waltercamp.org/walter-camp-2022-player-of-year-preseason-watch-list/ |title=Walter Camp 2022 Player of Year Preseason Watch List|website=waltercamp.org|publisher=Walter Camp Football Foundation|first=Al|last=Carbone|date=July 29, 2022|access-date=July 29, 2022}}</ref>
+|-
+|Jalen Carter
+|DT
+|Jr.
+|-
+|Kelee Ringo
+|CB
+|RS So.
+|-
+|rowspan=3|[[Bednarik Award]]
+|Jalen Carter
+|DT
+|Jr.
+|rowspan=3|<ref>{{cite web|url=https://clemsontigers.com/wp-content/uploads/2022/07/2022-Bednarik-PRESEASON-WATCH-LIST-July.pdf|title=2022 Bednarik Award Watch List|date=August 1, 2022|access-date=August 1, 2022|publisher=[[Maxwell Football Club]]}}</ref>
+|-
+|Kelee Ringo
+|CB
+|RS So.
+|-
+|Nolan Smith
+|LB
+|Sr.
+|-
+|rowspan=3|[[Lombardi Award|Rotary Lombardi Award]]
+|Brock Bowers
+|TE
+|So.
+|rowspan=3|<ref>{{cite web|url= https://www.rotarylombardiaward.org/_files/ugd/ae9e43_6277ce2af583489995a75d3db03181f6.pdf |title=Rotary Lombardi Award®, in conjunction with the Rotary Club of Houston, is pleased to announce the 77 players who will compete for this year's coveted award.|date=August 1, 2022|access-date=August 1, 2022|publisher=Rotary Lombardi Award}}</ref>
+|-
+|Jalen Carter
+|DT
+|Jr.
+|-
+|Nolan Smith
+|LB
+|rowspan=3|Sr.
+|-
+|[[Manning Award]]
+|rowspan=2|Stetson Bennett
+|rowspan=2|QB
+|<ref>{{cite web|title= Allstate Sugar Bowl Announces Manning Award Watch List, National Honor Recognizes Top Quarterback in Country After Bowls |url= https://allstatesugarbowl.org/news/2022/8/22/manning-award-watch-list-2022.aspx |date=August 22, 2022|access-date=August 22, 2022}}</ref>
+|-
+|[[Johnny Unitas Golden Arm Award]]
+|<ref>{{cite web|title=The Johnny Unitas Golden Arm Award Unveils 2022 Watch List|url=https://goldenarmfoundation.com/2022/08/the-johnny-unitas-golden-arm-award-unveils-2022-watch-list/|date=August 24, 2022|access-date=August 24, 2022}}</ref>
+|-
+| [[Ted Hendricks Award]]
+|
+|
+|
+|
+|-
+|}
+
+===SEC media days===
+The 2022 SEC Media days will be held in July 2022. The Preseason Polls will be released in July 2022. Each team had their head coach available to talk to the media at the event. Coverage of the event was televised on [[SEC Network]] and [[ESPN]].
+
+{{col-begin}}
+{{col-1-of-2}}
+{| class="wikitable" style="display: inline-table;"
+|align="center" Colspan="3" |'''Media poll (East Division)'''
+|- align="center"
+{{CollegePrimaryHeader|team=Georgia Bulldogs|Predicted finish|Team|Votes (1st place)}}
+|- align="center"
+| 1
+| Georgia
+| 1254 (172)
+|- align="center"
+| 2
+| Kentucky
+| 932 (4)
+|- align="center"
+| 3
+| Tennessee
+| 929 (1)
+|- align="center"
+| 4
+| Florida
+| 712
+|- align="center"
+| 5
+| South Carolina
+| 662 (3)
+|- align="center"
+| 6
+| Missouri
+| 383
+|- align="center"
+| 7
+| Vanderbilt
+| 196 (1)
+|}
+{{col-2-of-2}}
+{| class="wikitable"
+|- align="center"
+|align="center" Colspan="3" |'''Media poll (SEC Championship)'''
+|- align="center"
+{{CollegePrimaryHeader|team=Georgia Bulldogs|Rank|Team|Votes}}
+| 1 || '''Alabama''' || '''158'''
+|- align="center"
+| 2 || Georgia || 18
+|- align="center"
+| 3 || South Carolina || 3
+|}
+
+{{col-end}}
+
+===Preseason All-SEC teams===
+{{col-begin}}
+{{col-2}}
+
+====Media====
+'''First Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |TE
+|[[Brock Bowers]]
+|Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Defense
+|- style="text-align:center;"
+! rowspan="1" |LB
+|[[Nolan Smith (American football)|Nolan Smith]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|- style="text-align:center;"
+! rowspan="1" |DT
+|[[Jalen Carter]]
+|Junior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|- style="text-align:center;"
+! rowspan="1" |CB
+|[[Kelee Ringo]]
+|RS Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Special teams
+|- style="text-align:center;"
+! rowspan="1" |WR/ST
+|[[Kearis Jackson]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|}
+
+'''Second Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |OL
+|Sedrick Van Pran-Granger
+|RS Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Defense
+|- style="text-align:center;"
+! rowspan="1" |SS
+|[[Christopher Smith II]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|}
+
+'''Third Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |RB
+|[[Kenny McIntosh]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|}
+'''Source:'''<ref>{{cite news|last= |url= https://www.secsports.com/article/34280302/preseason-sec-football-media-poll-all-sec-team-announced |work=SEC Sports|title= Preseason SEC Football Media Poll, All-SEC Team Announced |date=July 22, 2022|accessdate=July 22, 2022}}</ref>
+
+{{col-2}}
+
+====Coaches====
+
+'''First Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |TE
+|[[Brock Bowers]]
+|Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|- style="text-align:center;"
+! rowspan="1" |OT
+|[[Warren McClendon]]
+|Junior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Defense
+|- style="text-align:center;"
+! rowspan="1" |DT
+|[[Jalen Carter]]
+|Junior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|- style="text-align:center;"
+! rowspan="1" |CB
+|[[Kelee Ringo]]
+|RS Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|}
+
+'''Second Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |QB
+|[[Stetson Bennett]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|- style="text-align:center;"
+! rowspan="1" |OL
+|[[Sedrick Van Pran-Granger]]
+|RS Sophomore
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Defense
+|- style="text-align:center;"
+! rowspan="1" |LB
+|[[Nolan Smith (American football)|Nolan Smith]]
+|rowspan=2|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|- style="text-align:center;"
+! rowspan="1" |DB
+|[[Christopher Smith II]]
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Special teams
+|- style="text-align:center;"
+! rowspan="1" |WR/ST
+|[[Kearis Jackson]]
+|Senior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|}
+
+'''Third Team'''
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+! colspan="4" style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}"| Offense
+|- style="text-align:center;"
+! rowspan="1" |WR
+|[[Ladd McConkey]]
+|Junior
+!style={{CollegePrimaryStyle|color=white|Georgia Bulldogs}} | Georgia
+|-
+|}
+'''Source:'''<ref>{{cite web|url= https://www.secsports.com/article/34448222/2022-preseason-coaches-all-sec-football-team-announced|title= 2022 Preseason Coaches All-SEC Football Team Announced|publisher=SECsports.com|author=SECSports|date=August 23, 2022|accessdate=August 23, 2022}}</ref>
+
+{{col-end}}
+
+==Schedule==
+Georgia and the SEC announced the 2022 football schedule on September 21, 2021.<ref>{{cite news|last=Marc Weiszer|url=https://www.onlineathens.com/story/sports/college/bulldogs-extra/2021/09/21/georgias-complete-football-schedule-2022-announced-sec/5800060001/|work=Athens Banner-Herald|title=SEC schedule release: Here is Georgia football's complete 2022 slate|date=September 21, 2021|accessdate=December 7, 2021}}</ref><ref>{{cite news|last=Kelly Price|url=https://www.fox5atlanta.com/sports/georgia-bulldogs-2022-schedule-announced|work=WAGA-TV|title=Georgia Bulldogs' 2022 schedule announced|date=September 21, 2021|accessdate=December 7, 2021}}</ref>
+{{CFB schedule
+| rankyear = 2022
+| rankdivision = NCAA Division I FBS
+| poll = [[2022 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2022 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]], after November 1) – Released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 3
+| time = 3:30 p.m.
+| w/l = w
+| score = 49–3
+| neutral = y
+| nonconf = y
+| rank = 3
+| opponent = [[2022 Oregon Ducks football team|Oregon]]
+| opprank = 11
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[Chick-fil-A Kickoff Game]]
+| tv = [[ESPN College Football on ABC|ABC]]
+| attend = 76,490
+}}
+|{{CFB schedule entry
+| date = September 10
+| time = 4:00 p.m.
+| w/l = w
+| score = 33–0
+| nonconf = y
+| rank = 2
+| opponent = [[2022 Samford Bulldogs football team|Samford]]
+| <small>([[2022 NCAA Division I FCS football season|FCS]])</small>
+| site_stadium = [[Sanford Stadium]]
+| cityst = [[Athens, Georgia|Athens, GA]]
+| tv = [[SEC Network|SECN]]
+| attend =92,746
+}}
+|{{CFB schedule entry
+| date = September 17
+| time = 12:00 p.m.
+| w/l = w
+| score = 48–7
+| away = y
+| rank = 1
+| opponent = [[2022 South Carolina Gamecocks football team|South Carolina]]
+| site_stadium = [[Williams–Brice Stadium]]
+| site_cityst = [[Columbia, South Carolina|Columbia, SC]]
+| gamename = [[Georgia–South Carolina football rivalry|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| attend = 78,212
+}}
+|{{CFB schedule entry
+| date = September 24
+| time = 12:00 p.m.
+| w/l = w
+| score = 39–22
+| nonconf = y
+| rank = 1
+| opponent = [[2022 Kent State Golden Flashes football team|Kent State]]
+| site_stadium = Sanford Stadium
+| cityst = Athens, GA
+| tv = SECN+/[[ESPN+]]
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = October 1
+| time = 7:30 p.m.
+| w/l = w
+| score = 26–22
+| rank = 1
+| away = y
+| opponent = [[2022 Missouri Tigers football team|Missouri]]
+| site_stadium = [[Faurot Field]]
+| site_cityst = [[Columbia, Missouri|Columbia, MO]]
+| tv = SECN
+| attend =58,165
+}}
+|{{CFB schedule entry
+| date = October 8
+| time = 3:30 p.m.
+| w/l = w
+| score = 42–10
+| rank = 2
+| opponent = [[2022 Auburn Tigers football team|Auburn]]
+| site_stadium = Sanford Stadium
+| cityst = Athens, GA
+| gamename = [[Deep South's Oldest Rivalry]]
+| tv = [[SEC on CBS|CBS]]
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = October 15
+| time = 3:30 p.m.
+| w/l = w
+| score = 55–0
+| rank = 1
+| homecoming = y
+| opponent = [[2022 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = Sanford Stadium
+| cityst = Athens, GA
+| gamename = [[Georgia–Vanderbilt football rivalry|rivalry]]
+| tv = SECN
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = October 29
+| time = 3:30 p.m.
+| w/l =w
+| score = 42–20
+| rank = 1
+| neutral = y
+| opponent = [[2022 Florida Gators football team|Florida]]
+| site_stadium = [[TIAA Bank Field]]
+| site_cityst = [[Jacksonville, Florida|Jacksonville, FL]]
+| gamename = [[Florida–Georgia football rivalry|rivalry]] / ''[[SEC Nation]]''
+| tv = CBS
+| attend = 75,868
+}}
+|{{CFB schedule entry
+| date = November 5
+| time = 3:30 p.m.
+| w/l = w
+| score = 27–13
+| rank = 3
+| opponent = [[2022 Tennessee Volunteers football team|Tennessee]]
+| opprank = 1
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = [[Georgia–Tennessee football rivalry|rivalry]] / [[College GameDay (football TV program)|College Gameday]] / ''SEC Nation''
+| tv = CBS
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = November 12
+| time = 7:00 p.m.
+| w/l = w
+| score = 45–19
+| rank = 1
+| away = y
+| opponent = [[2022 Mississippi State Bulldogs football team|Mississippi State]]
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| tv = [[ESPN College Football Saturday Primetime|ESPN]]
+| attend = 60,352
+}}
+|{{CFB schedule entry
+| date = November 19
+| time = 3:30 p.m.
+| w/l =w
+| score = 16–6
+| away = y
+| rank = 1
+| opponent = [[2022 Kentucky Wildcats football team|Kentucky]]
+| site_stadium = [[Kroger Field]]
+| site_cityst = [[Lexington, Kentucky|Lexington, KY]]
+| tv = CBS
+| attend =61,022
+}}
+|{{CFB schedule entry
+| date = November 26
+| time = 12:00 p.m.
+| w/l = w
+| score = 37–14
+| nonconf = y
+| rank = 1
+| opponent = [[2022 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = [[Clean, Old-Fashioned Hate]]
+| tv = ESPN
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = December 3
+| time = 4:00 p.m.
+| w/l = w
+| score = 50–30
+| neutral = y
+| rank = 1
+| opponent = [[2022 LSU Tigers football team|LSU]]
+| opprank = 14
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = [[2022 SEC Championship Game|SEC Championship Game]]
+| tv = CBS
+| attend = 74,810
+}}
+|{{CFB schedule entry
+| date = December 31
+| time = 8:00 p.m.
+| w/l =  w
+| score = 42–41
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2022 Ohio State Buckeyes football team|Ohio State]]
+| opprank = 4
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = [[2022 Peach Bowl|Peach Bowl–CFP Semifinal]]
+| tv = ESPN
+| attend = 79,330
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|January 9, 2023|Monday}}
+| time = 7:30 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2022 TCU Horned Frogs football team|TCU]]
+| opprank = 3
+| site_stadium = [[SoFi Stadium]]
+| site_cityst = [[Inglewood, California|Inglewood, CA]]
+| gamename = [[2023 College Football Playoff National Championship|CFP National Championship]]
+| tv = ESPN
+| score = 65–7
+| attend = 72,628
+| source = 
+}}
+}}
+
+==Game summaries==
+===vs No. 11 Oregon===
+{{see also|2022 Oregon Ducks football team|Chick-fil-A Kickoff Game}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game One – No. 3 Georgia Bulldogs (0–0) vs No. 11 Oregon Ducks (0–0)
+|date=Saturday, September 3, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road=No. 11 Oregon
+|R1=0|R2=0|R3=0|R4=3
+|home='''No. 3 Georgia'''
+|H1=7|H2=21|H3=14|H4=7
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta, Georgia]]
+|attendance= 76,490
+|weather=Indoor, {{convert|88|F|C}}
+|referee=Mike Roche
+|TV=[[American Broadcasting Company|ABC]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Todd Blackledge]] (color) and [[Molly McGrath]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(6:15) UGA – Ladd McConkey 9 Yd Run, [[Jack Podlesny]] Kick ('''Georgia 7–0''')
+;Second quarter
+*(14:55) UGA – Stetson Bennett 1 Yd Run, Jack Podlesny Kick ('''Georgia 14–0''')
+*(8:25) UGA – Kenny McIntosh 1 Yd Run, Jack Podlesny Kick ('''Georgia 21–0''')
+*(3:57) ORE – Camden Lewis 35 Yd Field Goal ('''Georgia 21–3''')
+*(0:21) UGA – Ladd McConkey 4 Yd Pass, Jack Podlesny Kick ('''Georgia 28–3''')
+;Third quarter
+*(12:17) UGA – Kendall Milton 12 Yd Run, Jack Podlesny Kick ('''Georgia 35–3''')
+*(5:20) UGA – [[Adonai Mitchell]] 18 Yd Pass, Jack Podlesny Kick ('''Georgia 42–3''')
+;Fourth quarter
+*(14:50) UGA – Kendall Milton 18 Yd Pass, Jack Podlesny Kick ('''Georgia 49–3''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Oregon Ducks
+| VisitorDisplay = ORE
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 21
+| VisPlaysYds    = 68–313
+| VisRushing     = 140
+| VisPassYds     = 173
+| VisPassing     = 21–37–2
+| VisTOP         = 28:50
+| HomeFirsts     = 26
+| HomePlaysYds   = 62–571
+| HomeRushing    = 132
+| HomePassYds    = 439
+| HomePassing    = 30–37–0
+| HomeTOP        = 31:10
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Oregon Ducks
+| VisitorDisplay     = Oregon
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Bo Nix]]
+| VisPassStats       = 21/37, 173 yards, 2 INT
+| VisRusher          = Bo Nix
+| VisRushStats       = 8 carries, 37 yards
+| VisReceiver        = [[Terrance Ferguson (American football)|Terrance Ferguson]]
+| VisReceivingStats  = 4 receptions, 37 yards
+| HomePasser         = [[Stetson Bennett]]
+| HomePassStats      = 25/31, 368 yards, 2 TD
+| HomeRusher         = [[Kendall Milton]]
+| HomeRushStats      = 8 carry, 50 yards, 1 TD
+| HomeReceiver       = [[Kenny McIntosh]]
+| HomeReceivingStats = 9 receptions, 117 yards
+}}
+{{clear}}
+
+===vs No. 25 (FCS) Samford===
+{{see also|2022 Samford Bulldogs football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Two – No. 2 Georgia Bulldogs (1–0) vs. No. 25 (FCS) Samford Bulldogs (1–0)
+|date=Saturday, September 10, 2022
+|time= 4:00 p.m. [[Eastern Time Zone|EST]]
+|road=No. 25 (FCS) Samford
+|R1=0|R2=0|R3=0|R4=0
+|home='''No. 3 Georgia'''
+|H1=13|H2=17|H3=0|H4=3
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Wayne Winkler
+|TV=[[SEC Network]]
+|TVAnnouncers=Taylor Zarzour (play-by-play), [[Matt Stinchcomb]] (color) and Alyssa Lang (sideline)
+|reference=
+|scoring=
+;First quarter
+*(7:51) UGA – Jack Podlesny 27 Yd Field Goal ('''Georgia 3–0''')
+*(5:34) UGA – Jack Podlesny 25 Yd Field Goal ('''Georgia 6–0''')
+*(14:55) UGA – Stetson Bennett 3 Yd Run (Jack Podlesny Kick) ('''Georgia 13–0''')
+;Second quarter
+*(8:48) UGA – Dillon Bell 3 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 20–0''')
+*(5:01) UGA – Jack Podlesny 26 Yd Field Goal ('''Georgia 23–0''')
+*(0:55) UGA – Kenny McIntosh 1 Yd Run (Jack Podlesny Kick) ('''Georgia 30–0''')
+;Third quarter
+''no scoring''
+;Fourth quarter
+*(11:11) UGA – Jack Podlesny 25 Yd Field Goal ('''Georgia 33–0''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Samford Bulldogs
+| VisitorDisplay = SAM
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 3
+| VisPlaysYds    = 43–128
+| VisRushing     = 19
+| VisPassYds     = 109
+| VisPassing     = 16–26–0
+| VisTOP         = 19:57
+| HomeFirsts     = 25
+| HomePlaysYds   = 75–479
+| HomeRushing    = 127
+| HomePassYds    = 352
+| HomePassing    = 29–43–0
+| HomeTOP        = 40:03
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Samford Bulldogs
+| VisitorDisplay     = Samford
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Michael Hiers]]
+| VisPassStats       = 13/21, 62 yards
+| VisRusher          = Jay Stanton
+| VisRushStats       = 5 carries, 12 yards
+| VisReceiver        = Ty King
+| VisReceivingStats  = 4 receptions, 52 yards
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 24/34, 300 yards, 1 TD
+| HomeRusher         = Kendall Milton
+| HomeRushStats      = 10 carry, 85 yards
+| HomeReceiver       = Kenny McIntosh
+| HomeReceivingStats = 5 receptions, 61 yards
+}}
+{{clear}}
+
+===vs South Carolina===
+{{see also|2022 South Carolina Gamecocks football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Three – No. 1 Georgia Bulldogs (2–0) vs. South Carolina Gamecocks (1–1)
+|date=Saturday, September 17, 2022
+|time= 12:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 1 Georgia'''
+|R1=14|R2=10|R3=21|R4=3
+|home=South Carolina
+|H1=0|H2=0|H3=0|H4=7
+|stadium=[[Williams-Brice Stadium]] • [[Columbia, South Carolina]]
+|attendance= 78,212
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Jason Autrey
+|TV=[[ESPN]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Todd Blackledge]] (color) and [[Molly McGrath]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(8:20) UGA – Brock Bowers 5-yard run (Jack Podlesny Kick) ('''Georgia 7–0''')
+*(4:42) UGA – Kendall Milton 1 Yd Run (Jack Podlesny Kick) ('''Georgia 14–0''')
+;Second quarter
+*(11:25) UGA – Brock Bowers 6 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 21–0''')
+*(0:30) UGA – Jack Podlesny 42 Yd Field Goal ('''Georgia 24–0''')
+;Third quarter
+*(13:21) UGA – Brock Bowers 78 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 31–0''')
+*(7:13) UGA – Stetson Bennett 11 Yd Run (Jack Podlesny Kick) ('''Georgia 38–0''')
+*(6:00) UGA – Oscar Delp 28 Yd pass from [[Carson Beck]] (Jack Podlesny Kick) ('''Georgia 45–0''')
+;Fourth quarter
+*(8:57) UGA – Jared Zirkel 21 Yd Field Goal ('''Georgia 48–0''')
+*(0:53) SC – Traevon Kenion 13 Yd pass from Luke Doty (Mitch Jeter Kick)('''Georgia 48–7''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Georgia Bulldogs
+| VisitorDisplay = UGA
+| VisitorAltColors = y
+| Home           = South Carolina Gamecocks
+| HomeDisplay    = SC
+| VisFirsts      = 30
+| VisPlaysYds    = 65–547
+| VisRushing     = 208
+| VisPassYds     = 339
+| VisPassing     = 21–30
+| VisTOP         = 30:40
+| HomeFirsts     = 17
+| HomePlaysYds   = 64–306
+| HomeRushing    = 92
+| HomePassYds    = 214
+| HomePassing    = 19–34–3
+| HomeTOP        = 29:20
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Georgia Bulldogs
+| VisitorDisplay     = Georgia
+| VisitorAltColors = y
+| Home               = South Carolina Gamecocks
+| HomeDisplay        = South Carolina
+| VisPasser          = Stetson Bennett
+| VisPassStats       = 16/23, 284 yards, 2 TD
+| VisRusher          = Stetson Bennett
+| VisRushStats       = 3 carries, 36 yards, 1 TD
+| VisReceiver        = [[Brock Bowers]]
+| VisReceivingStats  = 5 receptions, 121 yards, 2 TD
+| HomePasser         = [[Spencer Rattler]]
+| HomePassStats      = 13/25, 118 yards, 2 INT
+| HomeRusher         = Juju McDowell
+| HomeRushStats      = 8 carry, 33 yards
+| HomeReceiver       = [[Jalen Brooks]]
+| HomeReceivingStats = 5 receptions, 53 yards
+}}
+{{clear}}
+
+===vs Kent State===
+{{see also|2022 Kent State Golden Flashes football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Four – No. 1 Georgia Bulldogs (3–0) vs. Kent State Golden Flashes (1–2)
+|date=Saturday, September 24, 2022
+|time= 12:00 p.m. [[Eastern Time Zone|EST]]
+|road=Kent State
+|R1=3|R2=10|R3=3|R4=6
+|home='''No. 1 Georgia'''
+|H1=12|H2=14|H3=6|H4=7
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Kyle Olson
+|TV=SEC Network+ [[ESPN+]]
+|TVAnnouncers=Taylor Zarzour (play-by-play), [[Matt Stinchcomb]] (color) and Alyssa Lang (sideline)
+|reference=
+|scoring=
+;First quarter
+*(14:41) UGA – Brock Bowers 75 Yd Run (Jack Podlesny Kick) ('''Georgia 7–0''')
+*(10:55) KENT – Andrew Glass 45 Yd Field Goal ('''Georgia 7–3''')
+*(6:51) UGA – Team Safety ('''Georgia 9–3''')
+*(1:07) UGA – Jack Podlesny 39 Yd Field Goal ('''Georgia 12–3''')
+;Second quarter
+*(11:30) KENT – Devontez Walker 56 Yd pass from Collin Schlee (Andrew Glass Kick) ('''Georgia 12–10''')
+*(8:15) UGA – Brock Bowers 2 Yd Run (Jack Podlesny Kick) ('''Georgia 19–10''')
+*(3:39) KENT – Andrew Glass 45 Yd Field Goal ('''Georgia 19–13''')
+*(0:08) UGA – Stetson Bennett 1 Yd Run (Jack Podlesny Kick) ('''Georgia 26–13''')
+;Third quarter
+*(10:41) UGA – Jack Podlesny 31 Yd Field Goal ('''Georgia 29–13''')
+*(5:12) KENT – Andrew Glass 22 Yd Field Goal ('''Georgia 29–16''')
+*(1:44) UGA – Jack Podlesny 32 Yd Field Goal ('''Georgia 32–16''')
+;Fourth quarter
+*(12:13) KENT – Marquez Cooper 1 Yd Run (Two-Point Pass Conversion Failed) ('''Georgia 32–22''')
+*(5:30) UGA – Kendall Milton 1 Yd Run (Jack Podlesny Kick) ('''Georgia 39–22''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Kent State Golden Flashes
+| VisitorDisplay = KENT
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 14
+| VisPlaysYds    = 52–281
+| VisRushing     = 93
+| VisPassYds     = 188
+| VisPassing     = 15–22–1
+| VisTOP         = 23:00
+| HomeFirsts     = 29
+| HomePlaysYds   = 77–529
+| HomeRushing    = 257
+| HomePassYds    = 272
+| HomePassing    = 27–36–1
+| HomeTOP        = 37:00
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Kent State Golden Flashes
+| VisitorDisplay     = Kent State
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Collin Schlee]]
+| VisPassStats       = 14/21, 174 yards, 1 TD, 1 INT
+| VisRusher          = [[Marquez Cooper]]
+| VisRushStats       = 21 carries, 90 yards, 1 TD
+| VisReceiver        = [[Devontez Walker]]
+| VisReceivingStats  = 7 receptions, 106 yards, 1 TD
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 27/36, 272 yards, 1 INT
+| HomeRusher         = Brock Bowers
+| HomeRushStats      = 2 carry, 77 yards, 2 TD
+| HomeReceiver       = [[Ladd McConkey]]
+| HomeReceivingStats = 6 receptions, 65 yards
+}}
+{{clear}}
+
+===vs Missouri===
+{{see also|2022 Missouri Tigers football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Five – No. 1 Georgia Bulldogs (4–0) vs. Missouri Tigers (2–2)
+|date=Saturday, October 1, 2022
+|time= 7:30 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 1 Georgia'''
+|R1=0|R2=6|R3=6|R4=14
+|home=Missouri
+|H1=3|H2=13|H3=3|H4=3
+|stadium=[[Faurot Field]] • [[Columbia, Missouri]]
+|attendance= 58,165
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Matt Loeffler
+|TV= [[SEC Network]]
+|TVAnnouncers=Tom Hart (play-by-play), Jordan Rodgers (color) and Cole Cubelic (sideline)
+|reference=
+|scoring=
+;First quarter
+*(4:11) MIZ – [[Harrison Mevis]] 41 Yd Field Goal ('''Missouri 3–0''')
+;Second quarter
+*(12:43) MIZ – Tyler Stephens 10 Yd pass from Brady Cook (Harrison Mevis Kick) ('''Missouri 10–0''')
+*(8:53) MIZ – Harrison Mevis 49 Yd Field Goal ('''Missouri 13–0''')
+*(6:36) KENT – Jack Podlesny 40 Yd Field Goal ('''Missouri 13–3''')
+*(3:16) MIZ – Harrison Mevis 22 Yd Field Goal ('''Missouri 16–3''')
+*(0:00) UGA – Jack Podlesny 34 Yd Field Goal ('''Missouri 16–6''')
+;Third quarter
+*(5:53) UGA – Jack Podlesny 28 Yd Field Goal ('''Missouri 16–9''')
+*(4:31) MIZ – Harrison Mevis 52 Yd Field Goal ('''Missouri 19–9''')
+*(2:15) UGA – Jack Podlesny 29 Yd Field Goal ('''Missouri 19–12''')
+;Fourth quarter
+*(14:09) MIZ – Harrison Mevis 56 Yd Field Goal ('''Missouri 22–12''')
+*(9:39) UGA – Kendall Milton 1 Yd Run (Jack Podlesny Kick) ('''Missouri 22–19''')
+*(4:03) UGA – Daijun Edwards 1 Yd Run (Jack Podlesny Kick) ('''Georgia 26–22''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Georgia Bulldogs
+| VisitorDisplay = UGA
+| Home           = Missouri Tigers
+| HomeDisplay    = MIZ
+| VisFirsts      = 28
+| VisPlaysYds    = 79–481
+| VisRushing     = 169
+| VisPassYds     = 312
+| VisPassing     = 24–43
+| VisTOP         = 34:48
+| HomeFirsts     = 14
+| HomePlaysYds   = 53–294
+| HomeRushing    = 102
+| HomePassYds    = 192
+| HomePassing    = 20–32
+| HomeTOP        = 25:12
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Georgia Bulldogs
+| VisitorDisplay     = Georgia
+| Home               = Missouri Tigers
+| HomeDisplay        = Missouri
+| VisPasser          = Stetson Bennett
+| VisPassStats       = 24/43, 312 yards
+| VisRusher          = Kenny McIntosh
+| VisRushStats       = 11 carries, 65 yards
+| VisReceiver        = Brock Bowers
+| VisReceivingStats  = 5 receptions, 66 yards
+| HomePasser         = [[Brady Cook]]
+| HomePassStats      = 20/32, 192 yards, 1 TD
+| HomeRusher         = [[Cody Schrader]]
+| HomeRushStats      = 6 carries, 89 yards
+| HomeReceiver       = [[Dominic Lovett]]
+| HomeReceivingStats = 6 receptions, 84 yards
+}}
+{{clear}}
+
+===vs Auburn===
+{{see also|2022 Auburn Tigers football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Six – No. 2 Georgia Bulldogs (5–0) vs. Auburn Tigers (3–2)
+|date=Saturday, October 8, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road=Auburn
+|R1=0|R2=0|R3=3|R4=7
+|home='''No. 2 Georgia'''
+|H1=0|H2=14|H3=7|H4=21
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=James Carter
+|TV=[[CBS]]
+|TVAnnouncers=[[Tom McCarthy (sportscaster)|Tom McCarthy]] (play-by-play), [[Rick Neuheisel]] (color) and Sherree Burruss (sideline)
+|reference=
+|scoring=
+;First quarter
+''no scoring''
+;Second quarter
+*(11:42) UGA – Kenny McIntosh 1 Yd Run (Jack Podlesny Kick) ('''Georgia 7-0''')
+*(8:45) UGA – Daijun Edwards 1 Yd Run (Jack Podlesny Kick) ('''Georgia 14-0''')
+;Third quarter
+*(11:51) AUB – Anders Carlson 29 Yd Field Goal ('''Georgia 14–3''')
+*(7:07) UGA – Daijun Edwards 2 Yd Run (Jack Podlesny Kick) ('''Georgia 21–3''')
+;Fourth quarter
+*(14:49) UGA – Stetson Bennett 64 Yd Run (Jack Podlesny Kick) ('''Georgia 28–3''')
+*(11:10) UGA – Daijun Edwards 7 Yd Run (Jack Podlesny Kick) ('''Georgia 35–3''')
+*(9:51) AUB – Jarquez Hunter 62 Yd pass from Robby Ashford (Anders Carlson Kick) ('''Georgia 35–10''')
+*(4:45) UGA – Branson Robinson 15 Yd Run (Jack Podlesny Kick) ('''Georgia 42–10''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Auburn Tigers
+| VisitorDisplay = AUB
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 10
+| VisPlaysYds    = 63–258
+| VisRushing     = 93
+| VisPassYds     = 165
+| VisPassing     = 13–38
+| VisTOP         = 24:31
+| HomeFirsts     = 22
+| HomePlaysYds   = 71–500
+| HomeRushing    = 292
+| HomePassYds    = 208
+| HomePassing    = 22–32
+| HomeTOP        = 35:29
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Auburn Tigers
+| VisitorDisplay     = Auburn
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Robby Ashford]]
+| VisPassStats       = 13/38, 165 yards, 1 TD
+| VisRusher          = Robby Ashford
+| VisRushStats       = 9 carries, 52 yards
+| VisReceiver        = [[Jarquez Hunter]]
+| VisReceivingStats  = 3 receptions, 73 yards, 1 TD
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 22/32, 208 yards
+| HomeRusher         = [[Branson Robinson]]
+| HomeRushStats      = 12 carry, 98 yards, 1 TD
+| HomeReceiver       = Ladd McConkey
+| HomeReceivingStats = 5 receptions, 47 yards
+}}
+{{clear}}
+
+===vs Vanderbilt===
+{{see also|2022 Vanderbilt Commodores football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Seven – No. 1 Georgia Bulldogs (6–0) vs. Vanderbilt Commodores (3–3)
+|date=Saturday, October 15, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road=Vanderbilt
+|R1=0|R2=0|R3=0|R4=0
+|home='''No. 1 Georgia'''
+|H1=14|H2=14|H3=6|H4=21
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Steve Marlowe
+|TV=[[SEC Network]]
+|TVAnnouncers=Taylor Zarzour (play-by-play), [[Matt Stinchcomb]] (color) and Alyssa Lang (sideline)
+|reference=
+|scoring=
+;First quarter
+*(10:01) UGA – Kenny McIntosh 11 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 7-0''')
+*(1:40) UGA – Kenny McIntosh 7 Yd Run (Jack Podlesny Kick) ('''Georgia 14-0''')
+;Second quarter
+*(9:00) UGA – Daijun Edwards 1 Yd Run (Jack Podlesny Kick) ('''Georgia 21–0''')
+*(1:06) UGA – Dominick Blaylock 10 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 28–0''')
+;Third quarter
+*(9:09) UGA – Jack Podlesny 28 Yd Field Goal ('''Georgia 31–0''')
+*(1:40) UGA – Jack Podlesny 35 Yd Field Goal ('''Georgia 34–0''')
+;Fourth quarter
+*(14:49) UGA – Dillon Bell 24 Yd pass from Carson Beck (Jack Podlesny Kick) ('''Georgia 41–0''')
+*(11:10) UGA – [[Arik Gilbert]] 4 Yd pass from Carson Beck (Jack Podlesny Kick) ('''Georgia 48–0''')
+*(4:45) UGA – [[Cash Jones (American football)|Cash Jones]] 36 Yd Run (Jack Podlesny Kick) ('''Georgia 55–0''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Vanderbilt Commodores
+| VisitorDisplay = VAN
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 10
+| VisPlaysYds    = 47–150
+| VisRushing     = 45
+| VisPassYds     = 105
+| VisPassing     = 12–24
+| VisTOP         = 21:00
+| HomeFirsts     = 30
+| HomePlaysYds   = 79–579
+| HomeRushing    = 192
+| HomePassYds    = 387
+| HomePassing    = 32–41
+| HomeTOP        = 39:00
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Vanderbilt Commodores
+| VisitorDisplay     = Vanderbilt
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[AJ Swann]]
+| VisPassStats       = 12/23, 105 yards
+| VisRusher          = [[Ray Davis (American football)|Ray Davis]]
+| VisRushStats       = 12 carries, 29 yards
+| VisReceiver        = [[Will Sheppard]]
+| VisReceivingStats  = 3 receptions, 45 yards
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 24/30, 289 yards, 2 TD
+| HomeRusher         = Daijun Edwards
+| HomeRushStats      = 10 carry, 49 yards, 1 TD
+| HomeReceiver       = [[Darnell Washington]]
+| HomeReceivingStats = 4 receptions, 78 yards
+}}
+{{clear}}
+
+===vs Florida===
+{{see also|2022 Florida Gators football team|Florida-Georgia rivalry}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Eight – No. 1 Georgia Bulldogs (7–0) vs Florida Gators (4–3)
+|date=Saturday, October 29, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road=Florida
+|R1=0|R2=3|R3=17|R4=0
+|home='''No. 1 Georgia'''
+|H1=14|H2=14|H3=7|H4=7
+|stadium=[[TIAA Bank Field]] • [[Jacksonville, Florida]]
+|attendance= 75,868
+|weather=Clear • '''Temperature''': {{convert|68|F|C}} • '''Wind''': NE at {{convert|7|mph|km/h}}
+|referee=Scott Walker
+|TV=[[CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (color) and [[Jenny Dell]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(7:15) UGA – Daijun Edwards 1 Yd Run (Jack Podlesny Kick) ('''Georgia 7–0''')
+*(1:30) UGA – Kenny McIntosh 2 Yd Run (Jack Podlesny Kick) ('''Georgia 14–0''')
+;Second quarter
+*(12:36) UGA – Brock Bowers 73 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 21–0''')
+*(5:35) FLA – Adam Mihalek 52 Yd Field Goal ('''Georgia 21–3''')
+*(0:17) UGA – Ladd McConkey 7 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 28–3''')
+;Third quarter
+*(9:34) FLA – Trevor Etienne 3 Yd Run (Adam Mihalek Kick) ('''Georgia 28–10''')
+*(6:07) FLA – Adam Mihalek 26 Yd Field Goal ('''Georgia 28–13''')
+*(3:31) FLA – Xzavier Henderson 78 Yd pass from Anthony Richardson (Adam Mihalek Kick) ('''Georgia 28–20''')
+(0:35) UGA – Daijun Edwards 22 Yd Run (Jack Podlesny Kick) ('''Georgia 35–20''')
+;Fourth quarter
+*(11:44) UGA – Kendall Milton 18 Yd Pass, Jack Podlesny Kick ('''Georgia 42–20''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Florida Gators
+| VisitorDisplay = FLA
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 16
+| VisPlaysYds    = 71–371
+| VisRushing     = 100
+| VisPassYds     = 271
+| VisPassing     = 18–37–0
+| VisTOP         = 28:43
+| HomeFirsts     = 26
+| HomePlaysYds   = 78–555
+| HomeRushing    = 239
+| HomePassYds    = 316
+| HomePassing    = 19–38–2
+| HomeTOP        = 31:17
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Florida Gators
+| VisitorDisplay     = Florida
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Anthony Richardson (American football)|Anthony Richardson]]
+| VisPassStats       = 18/37, 271 yards, 1 TD
+| VisRusher          = [[Trevor Etienne]]
+| VisRushStats       = 11 carries, 53 yards, 1 TD
+| VisReceiver        = [[Xzavier Henderson]]
+| VisReceivingStats  = 5 receptions, 110 yards, 1 TD
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 19/38, 316 yards, 2 TD, 2 INT
+| HomeRusher         = Daijun Edwards
+| HomeRushStats      = 12 carries, 106 yards, 2 TD
+| HomeReceiver       = Brock Bowers
+| HomeReceivingStats = 5 receptions, 154 yards, 1 TD
+}}
+{{clear}}
+
+===vs No. 1 Tennessee===
+{{see also|2022 Tennessee Volunteers football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Nine – No. 1 Tennessee Volunteers (8–0) vs No. 3 Georgia Bulldogs (8–0)
+|date=Saturday, November 5, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road=No. 1 Tennessee
+|R1=3|R2=3|R3=0|R4=7
+|home='''No. 3 Georgia'''
+|H1=14|H2=10|H3=3|H4=0
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Clear • '''Temperature''': {{convert|76|F|C}} • '''Wind''':
+|referee=Jason Autrey
+|TV=[[CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (color) and [[Jenny Dell]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(10:05) TENN – [[Chase McGrath]] 47 Yd Field Goal ('''Tennessee 3–0''')
+*(8:32) UGA – Stetson Bennett 13 Yd Run (Jack Podlesny Kick) ('''Georgia 7-3''')
+*(3:32) UGA - Ladd McConkey 37 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 14–3''')
+;Second quarter
+*(14:17) UGA – Marcus Rosemy-Jacksaint 5 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 21–3''')
+*(5:35) TENN – Chase McGrath 36 Yd Field Goal ('''Georgia 21–6''')
+*(0:17) UGA – Jack Podlesny 19 Yd Field Goal ('''Georgia 24–6''')
+;Third quarter
+*(9:34) UGA – Jack Podlesny 38 Yd Field Goal ('''Georgia 27–6''')
+;Fourth quarter
+*(11:44) TENN – Jaylen Wright 5 Yd Run (Chase McGrath Kick) ('''Georgia 27–13''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Tennessee Volunteers
+| VisitorDisplay = TENN
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 21
+| VisPlaysYds    = 75–289
+| VisRushing     = 94
+| VisPassYds     = 195
+| VisPassing     = 23–33–1
+| VisTOP         = 29:00
+| HomeFirsts     = 18
+| HomePlaysYds   = 62–387
+| HomeRushing    = 130
+| HomePassYds    = 257
+| HomePassing    = 17–25–0
+| HomeTOP        = 31:00
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Tennessee Volunteers
+| VisitorDisplay     = Tennessee
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Hendon Hooker]]
+| VisPassStats       = 23/33, 195 yards, INT
+| VisRusher          = [[Jaylen Wright]]
+| VisRushStats       = 21 carries, 69 yards, TD
+| VisReceiver        = [[Cedric Tillman (American football, born 2000)|Cedric Tillman]]
+| VisReceivingStats  = 7 receptions, 68 yards
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 17/25, 257 yards, 2 TD
+| HomeRusher         = Kenny McIntosh
+| HomeRushStats      = 10 carries, 52 yards
+| HomeReceiver       = Ladd McConkey
+| HomeReceivingStats = 5 receptions, 94 yards, 1 TD
+}}
+{{clear}}
+
+===Vs. Mississippi State===
+{{see also|2022 Mississippi State Bulldogs football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Ten – No. 1 Georgia Bulldogs (9–0) vs Mississippi State Bulldogs (6–3)
+|date=Saturday, November 12, 2022
+|time= 7:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 1 Georgia'''
+|R1=7|R2=10|R3=14|R4=14
+|home=Mississippi State
+|H1=0|H2=12|H3=7|H4=0
+|stadium=[[Davis Wade Stadium]] • [[Starkville, Mississippi]]
+|attendance= 60,352
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=Jason Autrey
+|TV=[[ESPN]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Todd Blackledge]] (color)
+|reference=
+|scoring=
+;First quarter
+*(9:50) UGA –  Brock Bowers 2 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 7-0''')
+;Second quarter
+*(11:57) UGA – Jack Podlesny 28 Yd Field Goal ('''Georgia 10-0''')
+*(5:01) MSST – Massimo Biscardi 25 Yd Field Goal ('''Georgia 10–3''')
+*(2:29) UGA – Stetson Bennett 4 Yd Run (Jack Podlesny Kick) ('''Georgia 17–3''')
+*(0:51) MSST – Massimo Biscardi 36 Yd Field Goal ('''Georgia 17–6''')
+*(0:03) MSST – Zavion Thomas 63 Yd Punt Return (2-PT Pass Conversion Failed) ('''Georgia 17–12''')
+;Third quarter
+*(14:13) UGA – Ladd McConkey 70 Yd Run (Jack Podlesny Kick) ('''Georgia 24–12''')
+*(9:19) UGA – Ladd McConkey 17 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 31–12''')
+*(5:17) MSST – Rufus Harvey 6 Yd pass from Will Rogers (Massimo Biscardi Kick) ('''Georgia 31–19''')
+;Fourth quarter
+*(14:55) UGA – Darnell Washington 2 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 38–19''')
+*(2:04) UGA – Kendall Milton 34 Yd Run (Jack Podlesny Kick) ('''Georgia 45–19''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Georgia Bulldogs
+| VisitorDisplay = UGA
+| Home           = Mississippi State Bulldogs
+| HomeDisplay    = MSST
+| VisFirsts      = 21
+| VisPlaysYds    = 70–468
+| VisRushing     = 179
+| VisPassYds     = 289
+| VisPassing     = 25–37–2
+| VisTOP         = 31:43
+| HomeFirsts     = 18
+| HomePlaysYds   = 67–308
+| HomeRushing    = 47
+| HomePassYds    = 261
+| HomePassing    = 29–52–0
+| HomeTOP        = 28:17
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Georgia Bulldogs
+| VisitorDisplay     = Georgia
+| Home               = Mississippi State Bulldogs
+| HomeDisplay        = Mississippi State
+| VisPasser          = Stetson Bennett
+| VisPassStats       = 25/37, 289 yards, 3 TD, 2 INT
+| VisRusher          = Ladd McConkey
+| VisRushStats       = 1 carry, 70 yards, TD
+| VisReceiver        = Ladd McConkey
+| VisReceivingStats  = 5 receptions, 71 yards, TD
+| HomePasser         = [[Will Rogers (American football)|Will Rogers]]
+| HomePassStats      = 29/51, 261 yards, TD
+| HomeRusher         = Joquavious Marks
+| HomeRushStats      = 7 carries, 41 yards
+| HomeReceiver       = Rufus Harvey
+| HomeReceivingStats = 6 receptions, 64 yards, TD
+}}
+{{clear}}
+
+===Vs. Kentucky===
+{{see also|2022 Kentucky Wildcats football team}}
+
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Eleven – No. 1 Georgia Bulldogs (10–0) vs Kentucky Wildcats (6–4)
+|date=Saturday, November 19, 2022
+|time= 3:30 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 1 Georgia'''
+|R1=3|R2=6|R3=7|R4=0
+|home=Kentucky
+|H1=0|H2=0|H3=0|H4=6
+|stadium=[[Kroger Field]] • [[Lexington, Kentucky]]
+|attendance= 61,022
+|weather=Clear • '''Temperature''': – • '''Wind''':
+|referee=James Carter
+|TV=[[CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (color)
+|reference=
+|scoring=
+;First quarter
+*(2:56) UGA –  Jack Podlesny 27 Yd Field Goal ('''Georgia 3-0''')
+;Second quarter
+*(3:40) UGA – Jack Podlesny 24 Yd Field Goal ('''Georgia 6-0''')
+*(0:00) UGA – Jack Podlesny 37 Yd Field Goal ('''Georgia 9-0''')
+;Third quarter
+*(6:22) UGA – Kenny McIntosh 9 Yd Run (Jack Podlesny Kick) ('''Georgia 16–0''')
+;Fourth quarter
+*(9:52) UK – Barion Brown 8 Yd pass from Will Levis (2-PT Pass Conversion Failed) ('''Georgia 16–6''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Georgia Bulldogs
+| VisitorDisplay = UGA
+| Home           = Kentucky Wildcats
+| HomeDisplay    = UK
+| VisFirsts      = 20
+| VisPlaysYds    = 65–363
+| VisRushing     = 247
+| VisPassYds     = 116
+| VisPassing     = 13–19–1
+| VisTOP         = 30:02
+| HomeFirsts     = 17
+| HomePlaysYds   = 56–295
+| HomeRushing    = 89
+| HomePassYds    = 206
+| HomePassing    = 20–31–1
+| HomeTOP        = 29:58
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Georgia Bulldogs
+| VisitorDisplay     = Georgia
+| Home               = Kentucky Wildcats
+| HomeDisplay        = Kentucky
+| VisPasser          = Stetson Bennett
+| VisPassStats       = 13/19, 116 yards, INT
+| VisRusher          = Kenny McIntosh
+| VisRushStats       = 19 carries, 143 yards, TD
+| VisReceiver        = Dominick Blaylock
+| VisReceivingStats  = 2 receptions, 38 yards
+| HomePasser         = [[Will Levis]]
+| HomePassStats      = 20/31, 206 yards, TD, INT
+| HomeRusher         = [[Chris Rodriguez Jr.]]
+| HomeRushStats      = 17 carries, 51 yards
+| HomeReceiver       = [[Barion Brown]]
+| HomeReceivingStats = 10 receptions, 145 yards, TD
+}}
+{{clear}}
+
+===Vs. Georgia Tech===
+[[File:Sanford Stadium 2022.jpg|thumb|Sanford Stadium on November 26, 2022]]
+{{see also|2022 Georgia Tech Yellow Jackets football team|Clean, Old-Fashioned Hate}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=Game Twelve – Georgia Tech Yellow Jackets (5–6) vs No. 1 Georgia Bulldogs (11–0)
+|date=Saturday, November 26, 2022
+|time= 12:00 p.m. [[Eastern Time Zone|EST]]
+|road=Georgia Tech
+|R1=7|R2=0|R3=0|R4=7
+|home='''No. 1 Georgia'''
+|H1=3|H2=7|H3=13|H4=14
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 92,746
+|weather=Sunny • '''Temperature''': {{convert|62|F|C}} • '''Wind''': E {{convert|8|mph|km/h}}
+|referee=Lee Hedrick
+|TV=[[ESPN]]
+|TVAnnouncers=[[Bob Wischusen]] (play-by-play), [[Dan Orlovsky]] (color)
+|reference=
+|scoring=
+;First quarter
+*(10:43) GT – Taisun Phommachanh 7 Yd Run (Gavin Stewart Kick) ('''Georgia Tech 7–0''')
+*(0:18) UGA – Jack Podlesny 30 Yd Field Goal ('''Georgia Tech 7-3''')
+;Second quarter
+*(7:59) UGA – Marcus Rosemy-Jacksaint 5 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 10–7''')
+;Third quarter
+*(10:40) UGA – Jack Podlesny 50 Yd Field Goal ('''Georgia 13–7''')
+*(5:51) UGA – Brock Bowers 1 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 20–7''')
+*(4:11) UGA – Jack Podlesny 36 Yd Field Goal ('''Georgia 23–7''')
+;Fourth quarter
+*(13:45) UGA – Kenny McIntosh 2 Yd Run (Jack Podlesny Kick) ('''Georgia 30–7''')
+*(11:13) UGA – Kendall Milton 44 Yd Run (Jack Podlesny Kick) ('''Georgia 37–7''')
+*(2:55) GT – Malachi Carter 24 Yd pass from Dontae Smith (Gavin Stewart Kick) ('''Georgia 37–14''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Georgia Tech Yellow Jackets
+| VisitorDisplay = GT
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      = 15
+| VisPlaysYds    = 64–255
+| VisRushing     = 40
+| VisPassYds     = 215
+| VisPassing     = 20–36–0
+| VisTOP         = 28:54
+| HomeFirsts     = 16
+| HomePlaysYds   = 61–407
+| HomeRushing    = 264
+| HomePassYds    = 143
+| HomePassing    = 11–20–0
+| HomeTOP        = 31:06
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Georgia Tech Yellow Jackets
+| VisitorDisplay     = Georgia Tech
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Zach Gibson]]
+| VisPassStats       = 19/35, 191 yards
+| VisRusher          = Dontae Smith
+| VisRushStats       = 10 carries, 34 yards
+| VisReceiver        = [[Nate McCollum]]
+| VisReceivingStats  = 6 receptions, 65 yards
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 10/18, 140 yards, 2 TD
+| HomeRusher         = Kenny McIntosh
+| HomeRushStats      = 12 carries, 86 yards, TD
+| HomeReceiver       = Kenny McIntosh
+| HomeReceivingStats = 2 receptions, 96 yards
+}}
+{{clear}}
+
+===Vs. LSU (SEC Championship)===
+{{see also|2022 LSU Tigers football team|2022 SEC Championship Game}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=SEC Championship – No. 14 LSU Tigers (9–3, 6–2) vs No. 1 Georgia Bulldogs (12–0, 8–0)
+|date=Saturday, December 3, 2022
+|time= 4:00 p.m. [[Eastern Time Zone|EST]]
+|road=No. 14 LSU
+|R1=7|R2=3|R3=13|R4=7
+|home='''No. 1 Georgia'''
+|H1=14|H2=21|H3=7|H4=8
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta, Georgia]]
+|attendance=
+|weather=Indoor
+|referee=
+|TV=[[CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (color), Jenny Dell (sideline)
+|reference=
+|scoring=
+;First quarter
+*(3:33) UGA - Damian Ramos 32 yd FG BLOCKED by Nazir Stackhouse, [[Christopher Smith II]] return for 95 yds for a TD (Jack Podlesny Kick) ('''Georgia 7-0''')
+*(2:21) LSU - [[Kayshon Boutte]] 53 yd pass from Jayden Daniels (Damian Ramos Kick) ('''Tied 7–7''')
+*(0:03) UGA – Brock Bowers 4 yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 14–7''')
+;Second quarter
+*(14:43) UGA – Ladd McConkey 22 yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 21–7''')
+*(2:48) UGA – Darnell Washington 14 yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 28–7''')
+*(0:32) UGA – Dillon Bell 3 yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 35–7''')
+*(0:01) LSU – Damian Ramos 42 yd Field Goal ('''Georgia 35–10''')
+;Third quarter
+*(10:33) LSU – Malik Nabers 34 yd pass from Garrett Nussmeier (Damian Ramos Kick) ('''Georgia 35–17''')
+*(3:32) UGA – Kenny McIntosh 2 yd Run (Jack Podlesny Kick) ('''Georgia 42–17''')
+*(1:46) LSU – Noah Cain 1 yd Run (2-PT Pass Conversion Failed) ('''Georgia 42–23''')
+;Fourth quarter
+*(13:13) UGA – Kenny McIntosh 8 yd Run (Adonai Mitchell pass to Darnell Washington for 2-PT Conversion) ('''Georgia 50–23''')
+*(7:12) LSU – [[Jaray Jenkins]] 33 yd pass from Garrett Nussmeier (Damian Ramos Kick) ('''Georgia 50–30''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = LSU Tigers
+| VisitorDisplay = LSU
+| Home           = Georgia Bulldogs
+| HomeDisplay    = UGA
+| VisFirsts      =23
+| VisPlaysYds    =72–549
+| VisRushing     =47
+| VisPassYds     =502
+| VisPassing     =31–52–2
+| VisTOP         =24:02
+| HomeFirsts     =27
+| HomePlaysYds   =73–529
+| HomeRushing    =255
+| HomePassYds    =274
+| HomePassing    =23–29–0
+| HomeTOP        =35:58
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = LSU Tigers
+| VisitorDisplay     = LSU
+| Home               = Georgia Bulldogs
+| HomeDisplay        = Georgia
+| VisPasser          = [[Garrett Nussmeier]]
+| VisPassStats       = 15/27, 294 yards, 2 TD, INT
+| VisRusher          = [[Josh Williams (running back)|Josh Williams]]
+| VisRushStats       = 6 carries, 55 yards
+| VisReceiver        = [[Malik Nabers]]
+| VisReceivingStats  = 5 receptions, 128 yards, TD
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 23/29, 274 yards, 4 TD
+| HomeRusher         = Kendall Milton
+| HomeRushStats      = 8 carries, 113 yards
+| HomeReceiver       = Brock Bowers
+| HomeReceivingStats = 6 receptions, 81 yards, TD
+}}
+{{clear}}
+
+===Vs. Ohio State ([[2022 Peach Bowl|Peach Bowl–CFP Semifinal]])===
+{{see also|2022 Ohio State Buckeyes football team|2022 Peach Bowl}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=No. 4 Ohio State Buckeyes (11–1) vs. No. 1 Georgia Bulldogs (13–0) – Game summary
+|date={{tooltip|December 31|Saturday}}
+|time=8:00&nbsp;p.m. [[Eastern Standard Time|EST]]
+|road= No. 4 Ohio State
+|R1=7 |R2=21 |R3=10 |R4=3
+|home='''No. 1 Georgia'''
+|H1=7 |H2=17 |H3=0 |H4=18
+|stadium=[[Mercedes-Benz Stadium]], [[Atlanta, Georgia]]
+|attendance=79,330
+|weather= Indoors
+|referee=Chris Coyte
+|TV= [[ESPN College Football|ESPN]]
+|TVAnnouncers= [[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), [[Holly Rowe]] (sidelines), and [[Laura Rutledge]] (sidelines)
+|reference='''Spread''': Georgia −5.5 • '''Odds to win''': Georgia 57.7%  • [https://www.espn.com/college-football/game/_/gameId/401442015]
+|scoring=
+;First quarter
+*(10:56) OSU – [[Marvin Harrison Jr.]] 31 yd pass from C. J. Stroud (Noah Ruggles Kick) ('''Ohio State 7–0''')
+*(3:15) UGA – Kenny McIntosh 25 yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Tied 7–7''')
+;Second quarter
+*(12:30) OSU – [[Miyan Williams]] 2 yd Run (Noah Ruggles Kick) ('''Ohio State 14–7''')
+*(10:56) OSU – Marvin Harrison Jr. 16 yd pass from C. J. Stroud (Noah Ruggles Kick) ('''Ohio State 21–7''')
+*(9:16) UGA – Kendall Milton 11 yd run (Jack Podlesny Kick) ('''Ohio State 21–14''')
+*(6:07) UGA – Stetson Bennett 3 yd run ('''Tied 21–21''')
+*(1:44) UGA – Jack Podlesny 32 yd Field Goal ('''Georgia 21–24''')
+*(0:49) OSU – Xavier Johnson 37 yd pass from C. J. Stroud (Noah Ruggles Kick) ('''Ohio State 28–24''')
+;Third quarter
+*(10:37) OSU – Emeka Egbuka 10 yd pass from C. J. Stroud (Noah Ruggles Kick) ('''Ohio State 35–24''')
+*(0:31) OSU – Noah Ruggles 25 yd Field Goal ('''Ohio State 38–24''')
+;Fourth quarter
+*(10:14) UGA – Jack Podlesny 31 yd Field Goal ('''Ohio State 38–27''')
+*(8:41) UGA – Arian Smith 76 Yd pass from Stetson Bennett (Stetson Bennett pass to Ladd McConkey for 2-PT Conversion ('''Ohio State 38–35''')
+*(2:43) OSU – Noah Ruggles 48 yd Field Goal ('''Ohio State 41–35''')
+*(0:54) UGA – Adonai Mitchell 10 Yd pass from Stetson Bennett (Jack Podlesny Kick) ('''Georgia 41–42''')
+}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Ohio State Buckeyes
+| VisitorDisplay = No. 4 Ohio State
+| Home           = Georgia Bulldogs
+| HomeDisplay    = No. 1 Georgia
+| VisFirsts      = 24
+| VisPlaysYds    = 66–467
+| VisRushing     = 32–119
+| VisPassYds     = 348
+| VisPassing     = 23–34–0
+| VisTOP         = 32:36
+| HomeFirsts     = 22
+| HomePlaysYds   = 60–533
+| HomeRushing    = 26–135
+| HomePassYds    = 398
+| HomePassing    = 23–34–1
+| HomeTOP        = 27:24
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Ohio State Buckeyes
+| VisitorDisplay     = No. 4 Ohio State
+| Home               = Georgia Bulldogs
+| HomeDisplay        = No. 1 Georgia
+| VisPasser          = [[C. J. Stroud]]
+| VisPassStats       = 23/34, 348 yards, 4 TD
+| VisReceiver        = [[Emeka Egbuka]]
+| VisReceivingStats  = 8 receptions, 112 yards, TD
+| VisRusher          = [[Dallan Hayden]]
+| VisRushStats       = 9 carries, 43 yards
+| HomePasser         = Stetson Bennett
+| HomePassStats      = 23/34, 398 yards, 3 TD, INT
+| HomeReceiver       = Arian Smith
+| HomeReceivingStats = 3 receptions, 129 yards, TD
+| HomeRusher         = Kenny McIntosh
+| HomeRushStats      = 5 carries, 70 yards
+}}
+{{Clear}}
+
+===vs No. 3 TCU (National Championship)===
+{{See also|2022 TCU Horned Frogs football team|College Football Playoff|2023 CFP National Championship}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; ;text-align:center;
+|state=collapsed
+|title=No. 3 TCU Horned Frogs (13–1) vs No. 1 Georgia Bulldogs (14–0)
+|date=January 9
+|time= 6:45 p.m. [[Central Standard Time|CST]]
+|road=No. 3 Horned Frogs
+|R1=7 |R2=0 |R3=0 |R4=0
+|home='''No. 1 Bulldogs'''
+|H1=17 |H2=21 |H3=14 |H4=13
+|stadium=[[SoFi Stadium]] • [[Los Angeles, California]]
+|attendance=72,628
+|weather=Indoors
+|referee=Jeff Heaser
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers= [[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analysts), [[Molly McGrath]] (sideline reporter), [[Holly Rowe]] (sideline reporter)
+|'''Spread''': Georgia −13.5 • '''Odds to win''': Georgia 73.9%
+|reference= [https://www.espn.com/college-football/game/_/gameId/401442010 Box Score]
+|scoring=
+;1st quarter
+;2nd quarter
+;3rd quarter
+;4th quarter
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|TCU Horned Frogs}}"|No. 3 TCU
+!style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"|No. 1 Georgia
+|-
+| First downs || 9||32
+|-
+| Total yards || 188||589
+|-
+| Rushes/yards || 28–36 ||44–254
+|-
+| Passing yards || 152||335
+|-
+| Passing: Comp–Att–Int || 14–23–2||20–28–0
+|-
+| Time of possession || 23:01||36:59
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|color=white|TCU Horned Frogs}}; text-align:center;"|'''No. 3 TCU''' || Passing || [[Max Duggan]] ||14/22, 152 yards, 2 INT
+|-
+| Rushing || [[Emari Demercado]] ||14 carries, 59 yards
+|-
+| Receiving || [[Derius Davis]] ||5 receptions, 101 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}; text-align:center;"|'''No. 1 Georgia''' || Passing || Stetson Bennett ||18/25, 304 yards, 4 TD
+|-
+| Rushing || Kenny McIntosh ||8 carries, 50 yards
+|-
+| Receiving || Brock Bowers ||7 receptions, 152 yards, TD
+|}
+{{Clear}}
+{{clear}}
+
+==Rankings==
+{{Further|2022 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2022}}
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          =3 <small>(3)</small>
+| coaches_pre     =3 <small>(6)</small>
+| AP_1            =2 <small>(17)</small>
+| coaches_1       =2 <small>(6)</small>
+| AP_2            =1 <small>(53)</small>
+| coaches_2       =2 <small>(25)</small>
+| AP_3            =1 <small>(59)</small>
+| coaches_3       =1 <small>(40)</small>
+| AP_4            =1 <small>(55)</small>
+| coaches_4       =1 <small>(34)</small>
+| AP_5            =2 <small>(28)</small>
+| coaches_5       =2 <small>(23)</small>
+| AP_6            =1 <small>(32)</small>
+| coaches_6       =2 <small>(18)</small>
+| AP_7            =1 <small>(31)</small>
+| coaches_7       =1 <small>(43)</small>
+| AP_8            =1 <small>(31)</small>
+| coaches_8       =1 <small>(43)</small>
+| AP_9            =1 <small>(30)</small>
+| coaches_9       =1 <small>(45)</small>
+| cfp_9           =3
+| AP_10           =1 <small>(62)</small>
+| coaches_10      =1 <small>(61)</small>
+| cfp_10          =1
+| AP_11           =1 <small>(62)</small>
+| coaches_11      =1 <small>(61)</small>
+| cfp_11          =1
+| AP_12           =1 <small>(62)</small>
+| coaches_12      =1 <small>(59)</small>
+| cfp_12          =1
+| AP_13           =1 <small>(58)</small>
+| coaches_13      =1 <small>(60)</small>
+| cfp_13          =1
+| AP_14           =1 <small>(62)</small>
+| coaches_14      =1 <small>(59)</small>
+| cfp_14          =1
+| AP_15           =1 <small>(63)</small>
+| coaches_15      =1 <small>(63)</small>
+}}
+
+==Personnel==
+
+===Coaching staff===
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|border=2|team=Georgia Bulldogs|Name|Position|Consecutive season at<br />Georgia in current position}}
+|-
+| [[Kirby Smart]] || [[Head coach]] ||align=center|7th
+|-
+| [[Todd Monken]]  || [[Offensive coordinator]] / [[quarterbacks]] coach ||align=center|3rd
+|-
+| [[Stacy Searels]] || [[Offensive line]] coach ||align=center|1st
+|-
+| [[Scott Cochran]] || [[Special teams]] coordinator ||align=center|3rd
+|-
+| [[Will Muschamp]] || [[Defensive coordinator]]/[[Safety (gridiron football position)|safeties]] coach ||align=center|1st
+|-
+| [[Glenn Schumann]] || Co-defensive coordinator/inside [[linebackers]] coach ||align=center| 4th
+|-
+| [[Chidera Uzo-Diribe]]|| Outside [[linebackers]] coach ||align=center| 1st
+|-
+| [[Bryan McClendon]] || Pass game coordinator/[[wide receiver]]s coach||align=center|1st
+|-
+| [[Dell McGee]] || Run game coordinator/[[running backs]] coach||align=center| 4th
+|-
+| [[Todd Hartley]]|| [[Tight ends]] coach  ||align=center| 4th
+|-
+| [[Tray Scott]] || [[Defensive line coach]] ||align=center|6th
+|-
+| [[Fran Brown]] || [[Defensive back]] coach ||align=center| 1st
+|-
+| Scott Sinclair || Strength and conditioning coach ||align=center| 2nd
+|-
+| colspan="4"  style="font-size:8pt; text-align:center;"|'''Reference:'''<ref name=a2>''2021 Georgia Bulldogs Football Media Guide'', p. 2</ref>
+|}
+
+; Football support staff
+
+*Eric Black – Director of football creative – football
+*[[Mike Cavan]] – Director of football administration
+*Austin Chambers – Assistant director of player development
+*Jay Chapman – Director of football management
+*David Cooper – Director of recruiting relations
+*Anna Courson – Football operations assistant
+*Chandler Eldridge – Co-director of football creative – design
+*Hunter Parker – Football operations assistant
+*Bryant Gantt – Director of player support and operations
+*Matt Godwin – Player personnel coordinator
+*Christina Harris – Director of recruiting administration
+*Hailey Hughes – Football operations coordinator
+*Ann Hunt – Administrative assistant to head coach
+*[[Jonas Jennings]] – Director of player development
+*Angela Kirkpatrick – On-campus recruiting coordinator
+*Jeremy Klawsky – Director of football technology
+*Collier Madaleno – Director of football performance nutrition
+*John Meshad – Director of equipment operations
+*Chad Morehead – Co-director of football creative design
+*Neyland Raper – Assistant director of football operations & recruiting
+*Logen Reed – Assistant recruiting coordinator
+*Maurice Sims – Associate director of strength and conditioning
+*Juwan Taylor – Player development assistant
+*Meaghan Turcotte – Assistant director of football performance nutrition
+*Tersoo Uhaa – Assistant strength and sonditioning coach
+*Gage Whitten – Director of football equipment and apparel
+
+;Graduate assistants
+
+* Garrett Murphy – Defensive assistant
+* Adam Ray – Special teams assistant
+* Jacob Russell – Offensive assistant
+* [[Rashawn Scott (American football)|Rashawn Scott]] – Offensive assistant
+
+;Analysts
+
+* [[Mike Bobo]] – Offensive analyst
+* Kirk Benedict
+* [[Buster Faulkner]]
+* Davis Merritt
+* Rob Muschamp
+* Montgomery VanGorder
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Spread Option
+| DScheme       = 3–4
+| SpecialTeams  = Yes
+| KeyReserves   = Yes
+| 3Deep         = Yes
+| QB_Starter    = [[Stetson Bennett]]
+| QB_Backup     = [[Carson Beck]]
+| QB_Third      = [[Brock Vandagriff]]
+| RB1_Starter   = [[Kenny McIntosh]]<br> [[Kendall Milton]]
+| RB1_Backup    = [[Daijun Edwards]]
+| RB1_Third     = ''[[Branson Robinson]]''
+| RB2_Starter   = 
+| RB2_Backup    = 
+| RB2_Third     =
+| FB_Starter    = 
+| FB_Backup     = 
+| FB_Third      = 
+| SB1_Starter   = 
+| SB1_Backup    = 
+| SB1_Third     = 
+| SB2_Starter   =
+| SB2_Backup    =
+| SB2_Third     =
+| WR1_Starter   = [[Marcus Rosemy-Jacksaint]]<br> [[Adonai Mitchell]]
+| WR1_Backup    = [[Dillon Bell (American football)|Dillon Bell]]
+| WR1_Third     = –
+| WR1_SchoolName = WR-X
+| WR2_Starter   = [[Kearis Jackson]]<br> Dominick Blaylock
+| WR2_Backup    = [[Mekhi Mews]]
+| WR2_Third     = –
+| WR2_SchoolName = WR-Z
+| WR3_Starter   = [[Ladd McConkey]]<br> [[Arian Smith]]
+| WR3_Backup    = [[Jackson Meeks]]
+| WR3_Third     = ''De'Nylon Morrissette''
+| WR3_SchoolName = WR-Y / WR-A
+| WR4_Starter   = 
+| WR4_Backup    = 
+| WR4_Third     = 
+| TE1_Starter   = [[Brock Bowers]]<br> [[Darnell Washington]]
+| TE1_Backup    = [[Arik Gilbert]]
+| TE1_Third     = ''[[Oscar Delp]]''
+| TE2_Starter   = 
+| TE2_Backup    = 
+| TE2_Third     = 
+| TE2_SchoolName = 
+| LT_Starter    = [[Broderick Jones]]<br>OR [[Amarius Mims]]
+| LT_Backup     = Chad Lindberg
+| LT_Third      = –
+| LG_Starter    = [[Xavier Truss]]<br>OR Devin Willock
+| LG_Backup     = [[Micah Morris]]
+| LG_Third      = –
+| C_Starter     = [[Sedrick Van Pran-Granger]]
+| C_Backup      = Warren Erickson
+| C_Third       = Austin Blaske
+| RG_Starter    = [[Tate Ratledge]]<br>OR [[Jared Wilson (American football)|Jared Wilson]]
+| RG_Backup     = [[Dylan Fairchild]]
+| RG_Third      = –
+| RT_Starter    = [[Warren McClendon]]<br>OR [[Amarius Mims]]
+| RT_Backup     = Chad Lindberg
+| RT_Third      = –
+| WLB_Starter   = 
+| WLB_Backup    = 
+| WLB_Third     = 
+| ROLB_Starter  = [[Javon Bullard]]<br>OR [[Tykee Smith]]
+| ROLB_Backup   = ''Marcus Washington''
+| ROLB_Third    = –
+| ROLB_SchoolName = Star
+| RILB_Starter  = [[Smael Mondon Jr.|Smael Mondon]]
+| RILB_Backup   = [[Trezmen Marshall]]
+| RILB_Third    = [[Xavian Sorey]]
+| RILB_SchoolName = Mac
+| MLB_Starter   = 
+| MLB_Backup    = 
+| MLB_Third     = 
+| LILB_Starter  = [[Jamon Dumas-Johnson]]
+| LILB_Backup   = Rian Davis
+| LILB_Third    = ''[[Jalon Walker]]''
+| LILB_SchoolName = Money
+| LOLB_Starter  =
+| LOLB_Backup   = 
+| LOLB_Third    = 
+| SLB_Starter   = [[Robert Beal Jr.]]
+| SLB_Backup    = [[Chaz Chambliss]]
+| SLB_Third     = MJ Sherman<br>OR ''[[Marvin Jones Jr. (linebacker, born 2004)|Marvin Jones Jr.]]''<br>OR ''Darris Smith''<br>OR ''C.J. Madden''
+| SLB_SchoolName = Outside Linebacker
+| FS_Starter    = ''[[Malaki Starks]]''
+| FS_Backup     = ''Jacorey Thomas''
+| FS_Third      = –
+| SS_Starter    = [[Christopher Smith II]]
+| SS_Backup     = David Daniel-Sisavanh
+| SS_Third      = –
+| SS_SchoolName = SS
+| S_Starter     = 
+| S_Backup      = 
+| S_Third       = 
+| DB1_Starter   = [[Kelee Ringo]]
+| DB1_Backup    = Nyland Green
+| DB1_Third     = ''Jaheim Singletary''
+| DB2_Starter   = [[Kamari Lassiter]]
+| DB2_Backup    = ''[[Daylen Everette]]''
+| DB2_Third     = ''[[Julian Humphrey]]''
+| RDE_Starter   = [[Jalen Carter]]
+| RDE_Backup    = [[Warren Brinson]]
+| RDE_Third     = Bill Norton
+| RDE_SchoolName = DT
+| RDT_Starter   = 
+| RDT_Backup    = 
+| RDT_Third     = 
+| NT_Starter    = [[Nazir Stackhouse]]
+| NT_Backup     = [[Zion Logue]]
+| NT_Third      = ''[[Bear Alexander]]''
+| LDT_Starter   = 
+| LDT_Backup    = 
+| LDT_Third     = 
+| LDE_Starter   = Tramel Walthour<br>OR ''[[Mykel Williams]]''
+| LDE_Backup    = [[Tyrion Ingram-Dawkins]]
+| LDE_Third     = –
+| PK_Starter    = [[Jack Podlesny]]
+| PK_Backup     = Jared Zirkel
+| P_Starter     = ''[[Brett Thorson]]''
+| P_Backup      = Noah Jones
+| Kick_Returner = Kenny McIntosh<br>OR [[Daijun Edwards]]<br>OR Kearis Jackson<br>OR ''Malaki Starks''<br>OR ''Cole Speer''
+| Punt_Returner = Kearis Jackson<br>OR Dominick Blaylock<br>OR Ladd McConkey<br>OR [[Mekhi Mews]]
+| Long_Snapper  = Payne Walker<br>OR William Mote
+| Holder        = Stetson Bennett IV
+
+| Key_Reserve_1 ='''Offense'''
+| Key_Reserve_2 ='''Defense'''
+| Key_Reserve_3 ='''Special teams'''
+| Key_Reserve_4 = '''Out (indefinitely)'''
+| Key_Reserve_5 = '''Out (season)'''
+| Key_Reserve_6 = '''Out (suspended)'''
+| Key_Reserve_7 = '''Out (retired)'''
+
+| ColWidth      = 170
+| Autosize      = Yes
+| RowHeight     =
+| FontSize      = 100
+| Debug         = no
+}}
+
+''True Freshman''
+
+==Statistics==
+
+===Team===
+{|
+|-
+| valign="top" |
+{| class="wikitable" style="white-space:nowrap;"
+! !! Georgia !! Opp
+|-
+| Scoring ||422||64
+|-
+| &nbsp;&nbsp;Points per game ||38.4 ||64
+|-
+| First downs ||275 ||21
+|-
+| &nbsp;&nbsp;Rushing ||108||
+|-
+| &nbsp;&nbsp;Passing ||152||
+|-
+| &nbsp;&nbsp;Penalty || 15 ||
+|-
+| Rushing yards  ||2172 ||140
+|-
+| &nbsp;&nbsp;Avg per play ||5.4 ||
+|-
+| &nbsp;&nbsp;Avg per game ||197.5 ||
+|-
+| &nbsp;&nbsp;Rushing touchdowns ||33 ||
+|-
+| Passing yards  ||3287 ||173
+|-
+| &nbsp;&nbsp;Att-comp-int ||259–381 ||
+|-
+| &nbsp;&nbsp;Avg per pass ||8.6 ||4.7
+|-
+| &nbsp;&nbsp;Avg per catch || ||
+|-
+| &nbsp;&nbsp;Avg per game ||298.8 ||
+|-
+| &nbsp;&nbsp;Passing touchdowns ||18 ||
+|-
+| Total offense ||5459 ||
+|-
+| &nbsp;&nbsp;Avg per play  || ||
+|-
+| &nbsp;&nbsp;Avg per game  ||496.3 ||
+|-
+| Fumbles–lost  ||13–8 ||
+|-
+| Penalties–yards  ||48–495 || 
+|-
+| &nbsp;&nbsp;Avg per game || ||
+|}
+| valign="top" |
+{| class="wikitable" style="white-space:nowrap;"
+! !! Georgia !! Opp
+|-
+| Punts–yards  ||39.2 ||
+|-
+| &nbsp;&nbsp;Avg per punt || ||
+|-
+| Time of possession/game  || 33:50||
+|-
+| 3rd down conversions ||81.88||
+|-
+| 4th down conversions ||81.82||
+|-
+| Touchdowns scored  || 28||
+|-
+| Field goals–attempts ||21–23 ||
+|-
+| PAT–attempts || || 
+|-
+| Attendance   || 92,746||
+|-
+| &nbsp;&nbsp;Games/Avg per game ||92,746 || 
+|-
+| &nbsp;&nbsp;Neutral site || colspan="2" align="center" | 
+|}
+|}
+
+===Individual leaders===
+{| class="wikitable"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="12" align="center" | Passing statistics
+|-
+! # !! NAME !! POS !! RAT !! CMP !! ATT !! YDS !! AVG/G !! CMP% !! TD !! INT !! LONG
+|-
+| 13 || Stetson Bennett || QB || 161.2 || 310 || 454|| 4127 || 275 || 68.3 || 27 ||7 || 83
+|-
+| 15 || Carson Beck || QB || 186.4 || 26 || 35 || 310 || 44.2 || 74.3 || 4 || 0 || 28
+|-
+| 12 || Brock Vandagriff || QB || 0 || 0 || 2 || 0 || 0 || 0 || 0 || 0 || 0
+|-
+| || '''TOTALS''' || || '''162.0''' || '''336''' || '''492''' || '''4437''' || '''296''' || '''68.3%''' || '''31''' || '''7''' || '''83'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="10"| Rushing statistics
+|-
+! # !! NAME !! POS !! ATT !! YDS !! AVG !! TD !! LONG !! AVG/G
+|-
+| 6 || Kenny McIntosh || RB || 150 || 829 || 5.5 || 10 || 52 || 55
+|-
+| 30 || Daijun Edwards || RB || 140 || 769 || 5.5 || 7 || 28 || 51
+|-
+| 2 || Kendall Milton || RB || 85 || 592 || 7.0 || 8 || 51 || 45
+|-
+| 22 || Branson Robinson || RB || 68 || 330 || 4.9 || 3 || 30 || 27
+|-
+| 13 || Stetson Bennett || QB || 57 || 205 || 3.6 || 10 || 64 || 13
+|-
+| 84 || Ladd McConkey || WR || 7 || 134 || 19.1 || 2 || 70 || 9
+|-
+| 19 || Brock Bowers || TE || 9 || 109 || 12.1 || 3 || 75 || 7
+|-
+| 20 || Sevaughn Clark || RB || 7 || 44 || 6.3 || 0 || 18 || 15
+|-
+| 32 || Cash Jones || RB || 2 || 44 || 22.0 || 1 || 36 || 4
+|-
+| 15 || Carson Beck || QB || 7 || 43 || 6.1 || 0 || 20 || 6
+|-
+| 23 || De'Nylon Morrissette || WR || 1 || 8 || 8.0 || 0 || 8 || 0.8
+|-
+| 12 || Brock Vandagriff || QB || 1 || 7 || 7.0 || 0 || 7 || 2
+|-
+| 10 || Kearis Jackson || WR || 1 || −5 || −5.0 || 0 || −5 || −0.3
+|-
+| || '''TOTALS''' || || '''557''' || '''3080''' || '''5.5''' || '''44''' || '''75''' || '''205.3'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="9"| Receiving statistics
+|-
+! # !! NAME !! POS !! CTH !! YDS !! AVG !! TD !! LONG !! AVG/G
+|-
+| 19 || Brock Bowers || TE || 63 || 942 || 15.0 || 7 || 78 || 63
+|-
+| 84 || Ladd McConkey || WR || 58 || 762 || 13.1 || 7 || 37 || 51
+|-
+| 5 || Adonai Mitchell || WR || 4 || 65 || 16.3 || 1 || 27 || 65
+|-
+| 10 || Kearis Jackson || WR || 3 || 45 || 15.0 || 0 || 23 || 45
+|-
+| 19 || Brock Bowers || TE || 2 || 38 || 19.0 || 0 || 29 || 38
+|-
+| 30 || Daijun Edwards || RB || 2 || 34 || 17.0 || 0 || 21 || 34
+|-
+| 0 || Darnell Washington || TE || 2 || 33 || 16.5 || 0 || 25 || 33
+|-
+| 2 || Kendall Milton || RB || 1 || 18 || 18.0 || 1 || 18 || 18
+|-
+| 1 || Marcus Rosemy-Jacksaint	 || WR || 1 || 12 || 12.0 || 0 || 12 || 12
+|-
+| 20 || Sevaughn Clark	 || RB || 1 || 4 || 4.0 || 0 || 4 || 4
+|-
+| || '''TOTALS''' || || '''30''' || '''439''' || '''14.6''' || '''3''' || '''38''' || '''439'''
+|}
+
+====Defense====
+
+{| style="width:90%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="16"| Defense statistics
+|-
+! # !! NAME !! POS !! SOLO !! AST !! TOT !! TFL-YDS !! SACK-YDS !! INT !! BU !! QBH !! FR !! FF !! BLK !! SAF !! TD
+|-
+| – || – || – || – || – || – || – || – || – || – || – || – || – || – || – || –
+|-
+| || '''TOTAL''' || || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-'''
+|}
+<small>Key: POS: Position, SOLO: Solo Tackles, AST: Assisted Tackles, TOT: Total Tackles, TFL: Tackles-for-loss, SACK: Quarterback Sacks, INT: Interceptions, BU: Passes Broken Up, PD: Passes Defended, QBH: Quarterback Hits, FR: Fumbles Recovered, FF: Forced Fumbles, BLK: Kicks or Punts Blocked, SAF: Safeties, TD : Touchdown</small>
+
+====Special teams====
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="16"| Kicking statistics
+|-
+! # !! NAME !! POS !! XPM !! XPA !! XP% !! FGM !! FGA !! FG% !! 1–19 !! 20–29 !! 30–39 !! 40–49 !! 50+ !! LNG
+|-
+| 96 || Jack Podlesny || PK  || 73 || 74 || 98.65% || 26 || 31 || 83.87% || 1/1 || 11/11 || 11/11 || 2/5 || 1/3 || 50
+|-
+| 99 || Jared Zirkel || PK  ||  || – || % || 1 || 1 || 100.00% || 0/0 || 1/1 || 0/0 || 0/0 || 0/0 || 21
+|-
+| || '''TOTALS''' || || '''73''' || '''74''' || '''98.65%''' || '''27''' || '''32''' || '''84.38%''' || '''1/1''' || '''12/12''' || '''11/11''' || '''2/5''' || '''1/3''' || '''50'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="8"| Kickoff statistics
+|-
+! # !! NAME !! POS !! KICKS !! YDS !! AVG !! TB !! OB
+|-
+| – || – || – || – || – || – || – || –
+|-
+| || '''TOTALS''' || || '''-''' || '''-''' || '''-''' || '''-''' || '''-'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="12"| Punting statistics
+|-
+! # !! NAME !! POS !! PUNTS !! YDS !! AVG !! LONG !! TB !! I–20 !! 50+ !! BLK
+|-
+| – || – || – || – || – || – || – || – || – || – || –
+|-
+|  || '''TOTALS''' || || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-''' || '''-'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="8"| Kick return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| – || – || – || – || – || – || – || –
+|-
+| ||  '''TOTALS''' || || '''-''' || '''-''' || '''-''' || '''-''' || '''-'''
+|}
+
+{| style="width:60%; text-align:center;" class="wikitable collapsible collapsed"
+|-
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}"colspan="8"| Punt return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LONG
+|-
+| – || – || – || – || – || – || – || –
+|-
+| ||  '''TOTALS''' || || '''-''' || '''-''' || '''-''' || '''-''' || '''-'''
+|}
+
+===Scoring===
+'''Georgia vs non-conference opponents'''
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Georgia
+|R1=35
+|R2=59
+|R3=33
+|R4=31
+|Home=Opponents
+|H1=10
+|H2=13
+|H3=3
+|H4=13
+}}
+|}
+
+'''Georgia vs SEC opponents'''
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Georgia
+|R1=77
+|R2=99
+|R3=71
+|R4=88
+|Home=Opponents
+|H1=13
+|H2=34
+|H3=43
+|H4=31
+}}
+|}
+
+'''Georgia vs all opponents'''
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=Georgia
+|R1=112
+|R2=158
+|R3=104
+|R4=119
+|Home=Opponents
+|H1=23
+|H2=47
+|H3=46
+|H4=44
+}}
+|}
+[[File:2023-0109-CFPtitlegame-Kirby Smart Stetson Bennett Javon Bullard.JPG|thumb|223x223px]]
+
+==After the season==
+
+===Awards and SEC honors===
+{| class="wikitable sortable" style="text-align:center; float:left; margin-right:1em"
+|-
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" | Weekly honors
+! style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}" | Recipient
+! style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}" | Weekly award (SEC)
+! style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}" | Week #
+! style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}" | Date awarded
+! style="{{CollegeSecondaryStyle|color=white|Georgia Bulldogs}}" class="unsortable" | Ref.
+|-
+| Christopher Smith II, S
+| SEC Defensive Player of the Week
+| 1
+| September 5, 2022
+| <ref name="b918">{{Cite web |date=September 5, 2022 |title=Week 1: Football Players of the Week |url=https://www.secsports.com/news/2022/09/week-1-football-players-of-the-week-2 |access-date=2025-01-04 |website=Southeastern Conference}}</ref>
+|-
+| Brock Bowers, TE
+| SEC Offensive Player of the Week
+| 3
+| September 19, 2022
+| <ref name="o730">{{Cite web |date=September 19, 2022 |title=Week 3: Football Players of the Week |url=https://www.secsports.com/news/2022/09/week-3-football-players-of-the-week-2 |access-date=2025-01-04 |website=Southeastern Conference}}</ref>
+|}
+
+{| class="wikitable sortable" style="text-align:center; float:left; margin-right:1em"
+|-
+|+ style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Southeastern Conference individual awards
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Recipient
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Award
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Date awarded
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" class="unsortable" | Ref.
+|-
+| 
+|
+|
+|
+|}
+
+{| class="wikitable sortable" style="text-align:center; float:left; margin-right:1em"
+|-
+|+ style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Individual yearly awards
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Recipient
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Award
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" | Date awarded
+! style="{{CollegePrimaryStyle|color=white|Georgia Bulldogs}}" class="unsortable" | Ref.
+|-
+|Brock Bowers, TE
+| Mackey Award
+| December 9, 2022
+|
+|}
+
+{{clear left}}
+
+===All-Americans===
+
+{| class="wikitable" style="text-align: center; float:left; margin-right:1em"
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" | All-SEC
+|- align=center
+{{CollegePrimaryHeader|team=Georgia Bulldogs|Player|Position|1st/2nd team}}
+|-
+| 
+| 
+| 
+|-
+| colspan="3" | <small>HM = Honorable mention. Source: </small>
+|}
+{| class="wikitable" style="text-align: center; float:left; margin-right:1em"
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" | All-SEC Freshman
+|- align=center
+{{CollegePrimaryHeader|team=Georgia Bulldogs|Player|Position}}
+|-
+| 
+| 
+|-
+| colspan="3" | <small>HM = Honorable mention. Source: </small>
+|}
+{| class="wikitable" style="text-align: center; float:left; margin-right:1em"
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" | All-SEC Academic
+{{CollegePrimaryHeader|team=Georgia Bulldogs| Player| Position| Class| Major| Ref.}}
+|- align="center"
+| 
+| 
+| 
+| 
+|
+|-
+| colspan="5" | <small>HM = Honorable mention. source: </small>
+|}
+
+{| class="wikitable" style="text-align: center; float:left; margin-right:1em"
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" | NCAA recognized All-American Honors
+{{CollegePrimaryHeader|team=Georgia Bulldogs| Player|[[College Football All-America Team#Associated Press|{{white|''AP''}}]]|[[College Football All-America Team#AFCA|{{white|''AFCA''}}]]|[[College Football All-America Team#FWAA|{{white|''FWAA''}}]]|[[College Football All-America Team#Sporting News|{{white|''TSN''}}]]|[[College Football All-America Team#WCFF|{{white|''WCFF''}}]]| Designation}}
+|- align="center"
+|  || || || || || ||
+|- align="center"
+| colspan=7 | <small>The NCAA recognizes a selection to all five of the AP, AFCA, FWAA, TSN and WCFF first teams for unanimous selections and three of five for consensus selections.</small> <small>HM = Honorable mention. source: </small>
+|}
+
+{| class="wikitable sortable" style="text-align: center; float:left; margin-right:1em"
+|+ style="{{CollegePrimaryStyle|border=2|color=white|Georgia Bulldogs}}" |Other All-American honors
+{{CollegeSecondaryHeader|team=Georgia Bulldogs|Player|Athletic|Athlon|BR|CBS Sports|CFN|ESPN|FOX Sports|Phil Steele|SI|USA Today}}
+|-
+|
+| 
+| 
+| 
+| 
+|
+| 
+|
+|
+| 
+| 
+|-
+|}
+
+{{clear left}}
+
+====All Star game====
+{{see also|2023 Senior Bowl}}
+
+===NFL draft===
+{{see also|2023 NFL draft}}
+The [[NFL draft]] was held at [[Kansas City Union Station|Union Station]] in [[Kansas City, Missouri|Kansas City, MO]] on April 27–29, 2023.
+
+'''Bulldogs who were picked in the 2023 NFL Draft:'''
+{| class="wikitable" style="width:75%;" style="text-align:center"
+{{CollegePrimaryHeader|border=2|team=Georgia Bulldogs|Round |Pick |Player |Position |NFL team }}
+|-
+| 1 || 9 || [[Jalen Carter]] || DT || [[Philadelphia Eagles]]
+|-
+| 1 || 14 || [[Broderick Jones]] || OT || [[Pittsburgh Steelers]]
+|-
+| 1 || 30 || [[Nolan Smith (American football)|Nolan Smith]] || LB || [[Philadelphia Eagles]]
+|-
+| 3 || 93 || [[Darnell Washington]] || TE || [[Pittsburgh Steelers]]
+|-
+| 4 || 105 || [[Kelee Ringo]] || CB || [[Philadelphia Eagles]]
+|-
+| 4 || 128 || [[Stetson Bennett]] || QB || [[Los Angeles Rams]]
+|-
+| 5 || 170 || [[Christopher Smith II]] || S || [[Las Vegas Raiders]]
+|-
+| 5 || 173 || [[Robert Beal Jr.]] || LB || [[San Francisco 49ers]]
+|-
+| 5 || 174 || [[Warren McClendon]] || OT || [[Los Angeles Rams]]
+|-
+| 7 || 237 || [[Kenny McIntosh]] || RB || [[Seattle Seahawks]]
+|}
+
+====NFL Draft combine====
+No members of the 2022 team were invited to participate in drills at the [[2023 NFL scouting combine]].
+
+{| class="wikitable sortable" style="width:90%; text-align:center;"
+|-
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|}
+† Top performer
+
+DNP = Did not participate
+
+==References==
+{{Reflist}}
+
+{{2022 Georgia Bulldogs football navbox}}
+{{Georgia Bulldogs football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Southeastern Conference football champions}}
+
+[[Category:2022 Southeastern Conference football season|Georgia]]
+[[Category:Georgia Bulldogs football seasons]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:2022–23 College Football Playoff participants|Georgia]]
+[[Category:College football undefeated seasons]]
+[[Category:Peach Bowl champion seasons]]
+[[Category:2022 in sports in Georgia (U.S. state)|Georgia Bulldogs football]]
