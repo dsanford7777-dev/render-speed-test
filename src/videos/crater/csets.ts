@@ -191,6 +191,8 @@ export function buildFarm(): FarmSet {
       gb.build(gg, true); };
     // the town: crates and barrels on the dirt in front of the KIMBERLEY sign
     mk("town", [[TOWN.x + 4.1, -43.6, 0, 0.8], [TOWN.x + 4.75, -43.3, 0, 0.7], [TOWN.x + 4.4, -43.5, 0.64, 0.6]], [[TOWN.x + 2.3, -41.4], [TOWN.x + 1.75, -40.9], [TOWN.x + 2.4, -40.6]]);
+    // the hotel's porch: a crate stack and barrels by its steps
+    mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
     mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
   // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----

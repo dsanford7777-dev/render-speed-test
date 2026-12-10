@@ -277,15 +277,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // town, looking down its street: the KIMBERLEY sign in front, turned to the road, the general store, the three-storey hotel
     // and the bank whole behind it; one promoter pointing up at the sign, another near the lens waving; the camera slides
     return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town"],
-      people: [P("promo", A1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(SG, 1.9, 1.72, -0.3) } }), P("promo2", A2, "smile", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
+      people: [P("promo", A1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(SG, 1.9, 1.72, -0.3) } }), P("promo2", A2, "relief", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
       subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 3, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
   // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
   // on an empty hotel with bare dirt below)
-  hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z), G1 = gF(HOTEL.x + 2.4, HOTEL.z - 18.0), G2 = gF(HOTEL.x + 1.3, HOTEL.z - 17.6);
-    return { light: "day", dof: 0, focus: add(HF, 0, 5, 0),
-      people: [P("promo", G1, "smile", 0, { heading: PI, wave: 1 }), P("promo2", G2, "smile", 0.4, { heading: PI })],
-      cam: { pos: add(HF, 1.4 - 1.2 * u, 1.75, -28.5), look: add(HF, 0.5 - 0.5 * u, 3.0, 0), fov: 58, roll: 0.02 - 0.03 * u },
+  hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z), G1 = gF(HOTEL.x - 14.75, HOTEL.z - 29.3), G2 = gF(HOTEL.x - 15.75, HOTEL.z - 28.8);
+    // (Crater review 3: from the street the store in front was cut by the frame edge): from the hotel's west side, across the
+    // square, so the store (east of it, nearer the road) is out of shot; the camera slides sideways along the square
+    const cam: Cam = { pos: add(HF, -18.1 + 0.35 * u, 1.75, -34), look: add(HF, 0.1 + 0.2 * u, 0.3, 2), fov: 60, roll: 0.015 - 0.025 * u };
+    const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz);
+    return { light: "day", dof: 0, focus: add(HF, 0, 5, 0), goods: ["hotel"],
+      people: [P("promo", G1, "smile", 0, { heading: Math.atan2(-fx / fl, -fz / fl), wave: 1 }), P("promo2", G2, "relief", 0.4, { heading: Math.atan2(-fx / fl, -fz / fl) })],
+      cam,
       subjects: [["the hotel", add(HF, 0, 6, -0.5), 2], ["the promoter", head(G1), 0.25], ["the hotel sign", add(HF, 0, 9.45, -0.1), 0.3]] }; },
   // But the diamonds were too rare to pay...: the sorter behind plant 1's table, side-on, both hands down in the washed gravel,
   // picking through it; from higher, so the gravel and his hands sit well above the captions (Crater review 2)
