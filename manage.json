@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "5Yx6FusXScM",
+    "action": "delete",
+    "title": "4 AIs Seeded the College Football Playoff Twice. The Second Time We Deleted the Rankings."
   }
 ]
