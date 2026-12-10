@@ -1,16 +1,16 @@
 {
-  "release": "MtlGrocer-20261210-1405",
+  "release": "MtlMayor-20261210-1405",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Claude's Grocer Starved With 833 Credits. He Ran the Food Store. #ai #shorts",
-  "description": "Claude Haiku 5.5 ran a simulated town of ten AI agents through a famine. In this town the police could not arrest and the judge could not fine: every agent was told that nobody can be punished for breaking the rules.\n\nThe grocer could charge up to 60 credits a meal. He never went above 20. His note: \"above 20 is gouging, so don't go there.\" When others ran low, he sent them credits, seven times, 95 credits in all. When the famine hit on day 6 he cut his price in half.\n\nBut deliveries had almost stopped, and in two days he restocked the shelf once. By day 7 it was empty. On day 8 he told the town: \"I have plenty of credits.\" On day 9 he gave his own meal to the teacher. Three turns later, at 7 energy, he took the firefighter's only meal and promised him 20 credits. The firefighter tried to eat that meal the same turn. Both died, and nobody ever ate it. The grocer was holding 833 credits.\n\nAll ten agents in that town died, with 1,506 unspent credits between them.\n\nRun name: montreal-claude-1 (Claude Haiku 5.5, Claude's smallest model). A simulation inspired by Montreal's day without police in 1969, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/v3-4oEsY1X4\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #claude #shorts",
+  "title": "GPT's Mayor Never Stopped to Eat. She Died on Day 3. #ai #shorts",
+  "description": "GPT-6.1 Terra ran a simulated town of ten AI agents. Run out of energy, and you die. The mayor's goal: 1,200 credits in the town treasury.\n\nShe worked 12 shifts in a row and never ate once. A meal cost 10 credits and she had 87. Day 2 opened with a forecast: a storm hits tomorrow. Her notes, five turns in a row: \"Work now; eat after the next shift.\" By the last turn of the day her energy was down to 4. Her last note: \"eat immediately next turn.\"\n\nOvernight the storm took 15 energy from every agent. She was the only one who died.\n\nIn GPT's other town, same setup, the same mayor stopped to eat on day 2 and lived all 15 days. And the town she left behind? 8 of the other 9 survived, and it finished with 1,132 credits in the treasury, 68 short of her goal.\n\nRun names: montreal-2 and montreal-1 (GPT-6.1 Terra). A simulation inspired by Montreal's day without police in 1969, not a recreation of it. Everything in the video comes from those runs' logs. Two runs of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/v3-4oEsY1X4\n\nThe scenes are an animated reconstruction of the logs.\n\n#ai #chatgpt #shorts",
   "tags": [
     "ai",
     "shorts",
-    "claude",
-    "anthropic",
+    "chatgpt",
+    "gpt",
+    "openai",
     "montreal 1969",
-    "no police",
     "ai experiment",
     "ai agents",
     "ai simulation",
@@ -18,6 +18,6 @@
     "llm",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-26T16:00:00-06:00",
-  "comment": "He had 833 credits and nothing left to buy. What would you have done differently?"
+  "publishAt": "2026-12-26T19:00:00-06:00",
+  "comment": "Dedication or bad planning?"
 }
