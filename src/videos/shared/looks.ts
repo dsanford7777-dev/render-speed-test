@@ -84,7 +84,8 @@ export const cast = (who: string): Cast | null => {
   const m = /^(coach|player|fan)(?::([^@:]+))?(?:@([^:]+))?((?::[\w-]+)*)$/.exec(who); if (!m) return null;
   const [, role, name, at, tail] = m, flags = tail.split(":").filter(Boolean);
   if (role === "fan") { if (!at) return null; const v = Number(flags[0] ?? 0) || 0; return { o: fanOutfit(at, v), seed: seedOf(who), key: who }; }
-  const p = name ? person(name) : Object.values(PEOPLE).find((q) => q.role === role && q.team === at);
+  // "coach@Utah" finds the team's coach; "player@Utah:22" is always a plain player with that number
+  const p = name ? person(name) : role === "coach" ? Object.values(PEOPLE).find((q) => q.role === "coach" && q.team === at) : undefined;
   if (name && !p) return null;
   const team = at ?? p?.team; if (!team) return null;
   const seed = seedOf(p ? p.full : who);
