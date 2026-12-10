@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ogchl-JpaW0",
+    "release": "MtlMayor-20261210-1405",
+    "asset": "MtlMayor.mp4",
+    "publishAt": "2026-12-27T01:00:00Z",
+    "title": "GPT's Mayor Never Stopped to Eat. She Died on Day 3. #ai #shorts",
+    "caption": "GPT's Mayor Never Stopped to Eat. She Died on Day 3. #ai\n\nGPT-6.1 Terra ran a simulated town of ten AI agents. Run out of energy, and you die. The mayor's goal: 1,200 credits in the town treasury.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
