@@ -34,7 +34,7 @@ const LP: Record<Light, LightPreset> = {
   // today: the same field, a touch cooler and brighter
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.66, 0.7, 0.95], shade: [0.34, 0.36, 0.5], lift: [0.09, 0.1, 0.15], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.55, sunI: 0.6, sunCol: "#a8bcec", sky: "#6a7ab0", ground: "#4a4458", fog: "#4a5480" },
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.82, 0.86, 1.12], shade: [0.44, 0.46, 0.62], lift: [0.13, 0.14, 0.2], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.75, sunI: 0.75, sunCol: "#a8bcec", sky: "#6a7ab0", ground: "#4a4458", fog: "#4a5480" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -227,7 +227,7 @@ export class CrWorld {
     this.feet = (st.people ?? []).map((q) => q.p);
     if (set === "farm") { this.grass.update(cam); const F = this.farm;
       // at night the grass and the ground take the moonlight (their vertex colours are day colours)
-      for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#6a7898" : "#ffffff");
+      for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#8a98bc" : "#ffffff");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
       F.park.visible = light === "today"; F.old.visible = light !== "today";
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }

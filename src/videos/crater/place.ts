@@ -55,7 +55,7 @@ export const ROOM = { w: 4.6, z0: -6, z1: 4.0, h: 3.4 };
 /** the office desk: the middle of its top (room-local) */
 export const DESK = { x: 0, z: 1.4, y: 0.78, w: 1.8, d: 0.8 };
 /** the wall board */
-export const BOARD = { x: 0, y: 1.5, w: 2.6, h: 1.76 };
+export const BOARD = { x: 0, y: 1.25, w: 2.6, h: 1.76 };
 
 // ---- fire anchors (world points), shared by the set builder and the story ----
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
