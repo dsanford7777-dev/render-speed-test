@@ -1,9 +1,16 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "EfgTmi6JVDU",
+    "action": "schedule",
+    "title": "A Pope Caught Christians Bowing to the Sun. 4 AIs Ruled on It #ai #shorts",
+    "publishAt": "2026-12-19T16:00:00-06:00"
+  },
+  {
+    "channel": "ai",
+    "videoId": "pim7EwfKmKI",
+    "action": "schedule",
+    "title": "Does the Bible Ban Christmas Trees? 4 AIs Read Jeremiah 10 #ai #shorts",
+    "publishAt": "2026-12-19T19:00:00-06:00"
   }
 ]
