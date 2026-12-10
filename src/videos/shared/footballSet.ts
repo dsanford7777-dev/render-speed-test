@@ -102,7 +102,7 @@ const sky = (G: THREE.Object3D, kind: SkyKind, top: string, r: number) => {
 
 /** the brand spots, in the order brandPicks numbers them */
 /** width of a brand on a wall panel (the panel is 5 wide). 5 fills the panel; 2.6 keeps a brand from filling the frame behind a close-up. */
-const WALL_AD = 2.6;
+const WALL_AD = 5;
 export const BRAND_SLOTS = ["wall board, right of midfield", "wall board, midfield", "wall board, left of midfield", "billboard by the lot at the right end", "van by the near corner", "poster in the war room"] as const;
 export type FootballSet = { group: THREE.Group; skies: Record<SkyKind, THREE.Mesh>;
   /** grass grows here (Grass): the lawn outside the stadium */
