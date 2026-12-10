@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "5Yx6FusXScM",
+    "release": "BracketLong-20261210-1919",
+    "asset": "BracketLong.mp4",
+    "publishAt": "2026-12-13T18:00:00Z",
+    "title": "4 AIs Seeded the College Football Playoff Twice. The Second Time We Deleted the Rankings.",
+    "caption": "4 AIs Seeded the College Football Playoff Twice. The Second Time We Deleted the Rankings.\n\nWe gave four AI models the whole 2026 college football season and asked them to pick the 12-team playoff. Twice.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
