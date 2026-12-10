@@ -123,7 +123,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
       // the wind-up: above the button, or with a reach, one arm's length from the shoulder, up and back from the button
       const ba = Math.atan2(ty - SY, tx - SX) - 0.45, up: [number, number] = reach === undefined ? [tx + 30, ty - 170] : [SX + 0.95 * reach * Math.cos(ba), SY + 0.95 * reach * Math.sin(ba)];
       let hand: [number, number];
-      if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
+      if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
       else if (d < tap) { const k = (d - (tap - 3)) / 3; hand = [up[0] + (tx - up[0]) * k, up[1] + (ty - up[1]) * k]; }
       else hand = [tx, ty];
       // with a reach, the arm is never longer than that at any frame: as he lands after the smack the hand comes away from the

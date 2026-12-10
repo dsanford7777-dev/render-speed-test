@@ -1007,162 +1007,162 @@
    "id": 1,
    "g": "hook",
    "a": 0,
-   "b": 42,
+   "b": 63,
    "whip": false
   },
   {
    "id": 2,
-   "g": "field",
-   "a": 42,
-   "b": 89,
-   "whip": false
-  },
-  {
-   "id": 3,
    "g": "company",
-   "a": 89,
+   "a": 63,
    "b": 143,
    "whip": false
   },
   {
-   "id": 4,
+   "id": 3,
    "g": "walk",
    "a": 143,
    "b": 196,
    "whip": true
   },
   {
-   "id": 5,
+   "id": 4,
    "g": "kneel",
    "a": 196,
    "b": 258,
    "whip": false
   },
   {
-   "id": 6,
+   "id": 5,
    "g": "stones",
    "a": 258,
    "b": 315,
    "whip": false
   },
   {
-   "id": 7,
+   "id": 6,
    "g": "experts",
    "a": 315,
    "b": 384,
    "whip": false
   },
   {
-   "id": 8,
+   "id": 7,
    "g": "deal",
    "a": 384,
    "b": 474,
    "whip": true
   },
   {
-   "id": 9,
+   "id": 8,
    "g": "seekers",
    "a": 474,
    "b": 543,
    "whip": false
   },
   {
-   "id": 10,
+   "id": 9,
    "g": "town",
    "a": 543,
    "b": 640,
    "whip": true
   },
   {
-   "id": 11,
+   "id": 10,
    "g": "hotel",
    "a": 640,
    "b": 685,
    "whip": false
   },
   {
-   "id": 12,
+   "id": 11,
    "g": "sorting",
    "a": 685,
    "b": 733,
    "whip": true
   },
   {
-   "id": 13,
+   "id": 12,
    "g": "debt",
    "a": 733,
    "b": 782,
    "whip": false
   },
   {
-   "id": 14,
+   "id": 13,
    "g": "night",
    "a": 782,
    "b": 863,
    "whip": true
   },
   {
-   "id": 15,
+   "id": 14,
    "g": "fire",
    "a": 863,
    "b": 936,
    "whip": false
   },
   {
-   "id": 16,
+   "id": 15,
    "g": "machines",
    "a": 936,
    "b": 1013,
    "whip": false
   },
   {
-   "id": 17,
+   "id": 16,
    "g": "dig",
    "a": 1013,
    "b": 1085,
    "whip": true
   },
   {
-   "id": 18,
+   "id": 17,
    "g": "bigstone",
    "a": 1085,
    "b": 1176,
    "whip": false
   },
   {
-   "id": 19,
+   "id": 18,
    "g": "closed",
    "a": 1176,
    "b": 1227,
    "whip": false
   },
   {
-   "id": 20,
+   "id": 19,
    "g": "probe",
    "a": 1227,
    "b": 1286,
    "whip": true
   },
   {
-   "id": 21,
+   "id": 20,
    "g": "syndicate",
    "a": 1286,
    "b": 1334,
    "whip": false
   },
   {
-   "id": 22,
+   "id": 21,
    "g": "sabotage",
    "a": 1334,
    "b": 1395,
    "whip": false
   },
   {
+   "id": 22,
+   "g": "deed",
+   "a": 1395,
+   "b": 1445,
+   "whip": true
+  },
+  {
    "id": 23,
    "g": "park",
-   "a": 1395,
+   "a": 1445,
    "b": 1500,
-   "whip": true
+   "whip": false
   },
   {
    "id": 24,
@@ -1194,13 +1194,6 @@
   }
  ],
  "labels": [
-  {
-   "key": "ark",
-   "kind": "pill",
-   "text": "ARKANSAS",
-   "f0": 42,
-   "f1": 89
-  },
   {
    "key": "1906",
    "kind": "stamp",

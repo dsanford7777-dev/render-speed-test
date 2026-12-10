@@ -6,7 +6,9 @@
 // smoke, orange lights, glowing windows), the plants' state (whole, burnt, closed).
 import * as THREE from "three";
 import { V, Kit, lam } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
+import { Horse, COATS } from "../hayes/horse";
+import { Wagon } from "../unclesam/vehicles";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK, AFTERINK } from "../bridge/ink";
@@ -16,7 +18,7 @@ import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
 import { V3, FPS, SET, SUN, groundY } from "./place";
 import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS } from "./csets";
-import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex } from "./cpaint";
+import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -32,12 +34,12 @@ const LP: Record<Light, LightPreset> = {
   // today: the same field, a touch cooler and brighter
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.5, 0.55, 0.8], shade: [0.22, 0.24, 0.36], lift: [0.05, 0.06, 0.1], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.36, sunI: 0.45, sunCol: "#9fb4e8", sky: "#5a6aa0", ground: "#3a3446", fog: "#3a4470" },
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.82, 0.86, 1.12], shade: [0.44, 0.46, 0.62], lift: [0.13, 0.14, 0.2], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.75, sunI: 0.75, sunCol: "#a8bcec", sky: "#6a7ab0", ground: "#4a4458", fog: "#4a5480" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#3a4470", office: "#2a2420", board: "#2a2420" };
+const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#4a5480", office: "#2a2420", board: "#2a2420" };
 const MOON: V3 = [0.3, 0.6, 0.74];
 const SUNOF: Record<Light, V3> = { day: SUN, today: SUN, night: MOON, office: [0, 1, 0], board: [0, 1, 0] };
 type SetKey = "farm" | "room";
@@ -71,7 +73,7 @@ export const OUT: Record<string, Who> = {
   // the town promoter: a cream summer suit and a boater-like light hat
   promo: who(SUIT("#d8ccb0", { hat: "fedora", cap: "#efe2b8", hatLevel: true, browUnderBrim: true, tie: "#2a4a7a", hair: "#5a4030" }), 941, "promo"),
   // a plant worker at the sorting table; the company manager with the ledger
-  sorter: who(HAND("#e2d6b8", { cap: "#5a5a64", hair: "#3a2a1e" }), 951, "sorter"),
+  sorter: who(HAND("#e2d6b8", { hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a1e" }), 951, "sorter"),
   manager: who(SUIT("#4a4a40", { hair: "#5a4434", tie: "#3a2a1e", moustache: "#5a4434" }), 952, "manager"),
   // the owners watching their plant burn (winter coats)
   own1: who(SUIT("#3e3a4a", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#2a2a2a" }), 961, "own1"),
@@ -88,8 +90,19 @@ export const OUT: Record<string, Who> = {
   mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", hair: "#6a3a22", dress: "#2a8a7a", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
   vis2: who({ jacket: "#d8c040", pants: "#5a5a6a", boots: "#4a3a2a", hat: "cap", cap: "#2a5a3a", buttons: "#d8c040", skin: "#c89068", hair: "#2a1e18" } as Outfit, 1004, "vis2"),
   man: who(SUIT("#5a5a5a"), 999, "man"),
+  // the state official who signs for the land, 1972: a tan suit, dark hair
+  official: who(SUIT("#8a7456", { hair: "#3a2a1e", tie: "#2a3a6a", skin: "#e8c4a0" }), 1011, "official"),
+  // more fortune seekers on the road (each in his own look), and the wagon's driver
+  fs4: who(HAND("#7a8a5a", { cap: "#3a3028" }), 934, "fs4"),
+  fs5: who(HAND("#b8706a", { hat: "fedora", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, hair: "#2a1e18" }), 935, "fs5"),
+  fs6: who(HAND("#d8c49a", { cap: "#2a3a4a", moustache: "#4a3020" }), 936, "fs6"),
+  fs7: who(HAND("#6a7a9a", { hat: "fedora", cap: "#8a7a5a", hatLevel: true, browUnderBrim: true, hair: "#5a4030" }), 937, "fs7"),
+  fs8: who(HAND("#a8946a", { cap: "#5a2a2a" }), 938, "fs8"),
+  driver: who(HAND("#8a6a8a", { hat: "fedora", cap: "#3a3028", hatLevel: true, browUnderBrim: true, hair: "#3a2a1e", moustache: "#3a2a1e" }), 939, "driver"),
+  // more visitors today
+  vis3: who({ jacket: "#3a7ab8", pants: "#4a4a5a", boots: "#4a3a2a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a4a", buttons: "#3a7ab8", skin: "#f0d2b0" } as Outfit, 1005, "vis3"),
 };
-for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap") w.o.browLow = true; }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap") { w.o.browLow = true; w.o.browUnderBrim = true; } }
 /** how far below a standing figure a kneeling one carries its head (metres) */
 export const KNEEL_DROP = 0.4;
 
@@ -118,10 +131,14 @@ class Shovel { g = new THREE.Group();
     const h = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 1, 8), wood); h.position.y = 0.5; h.name = "handle"; this.g.add(h);
     const grip = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.013, 6, 12), wood); grip.position.y = 0.02; this.g.add(grip);
     const bl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.02), steel); bl.name = "blade"; this.g.add(bl);
+    // a load of soil on the blade (shown while he lifts it out)
+    const ld = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 1), M("crSoilLoad", "#7a6a54")); ld.scale.set(1.1, 0.55, 0.9); ld.name = "load"; ld.visible = false; this.g.add(ld);
+    this.g.traverse((o) => { o.castShadow = true; });
     this.g.visible = false; }
-  pose(a: V3, b: V3, roll = 0) { const A = V(...a), Bv = V(...b), d = Bv.clone().sub(A), L = d.length(); this.g.visible = true; this.g.position.copy(A);
+  pose(a: V3, b: V3, roll = 0, load = false) { const A = V(...a), Bv = V(...b), d = Bv.clone().sub(A), L = d.length(); this.g.visible = true; this.g.position.copy(A);
     this.g.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); this.g.rotateY(roll);
-    const h = this.g.children[0], bl = this.g.children[2]; h.scale.y = Math.max(0.1, L - 0.26); h.position.y = (L - 0.26) / 2; bl.position.y = L - 0.13; } }
+    const h = this.g.children[0], bl = this.g.children[2], ld = this.g.children[3]; h.scale.y = Math.max(0.1, L - 0.26); h.position.y = (L - 0.26) / 2; bl.position.y = L - 0.13;
+    ld.visible = load; ld.position.set(0, L - 0.12, 0.05); } }
 /** a round sieve: a wooden rim, a wire screen (dark), held level */
 class Sieve { g = new THREE.Group();
   constructor() { const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 28, 1, true), M("crSvRim", "#b08a5a", { side: THREE.DoubleSide })); this.g.add(rim);
@@ -143,7 +160,8 @@ export class CrWorld {
   private grass: Grass;
   private cards: Record<CardKind, CardPool>;
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
-  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = [];
+  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = [];
+  private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -158,15 +176,22 @@ export class CrWorld {
     for (let i = 0; i < 3; i++) { const l = new THREE.PointLight("#ff8a3a", 0, 60, 1.4); R.add(l); this.fireL.push(l); }
     this.farm = buildFarm(); this.room = buildRoom();
     R.add(this.farm.group, this.room.group);
-    this.grass = new Grass(this.farm.group, this.farm.turf, 0.8);
-    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK) };
+    // grass is cut low round everyone's feet (Sixth Sinks review; Crater review 1: blades in front of a standing figure cut his legs)
+    const turf = this.farm.turf;
+    this.grass = new Grass(this.farm.group, (x, z) => { for (const q of this.feet) if ((x - q[0]) * (x - q[0]) + (z - q[2]) * (z - q[2]) < 1.44) return null; return turf(x, z); }, 0.8);
+    for (const m of this.wagon.us) m.visible = false; this.wagon.g.visible = false; R.add(this.wagon.g);
+    for (const c of [COATS.bay, COATS.chestnut]) { const h = new Horse(c, 0, "cr" + this.horses.length, "#5a3a26"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h); }
+    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
+    { const sm2 = lam("crHeap", () => ({ color: "#7e6e58" })); for (let i = 0; i < 6; i++) { const g = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); const m = new THREE.Mesh(g, sm2); m.castShadow = m.receiveShadow = true; m.visible = false; m.layers.set(NOINK); R.add(m); this.heaps.push(m); } }
+    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK) };
     const gm = new THREE.MeshLambertMaterial({ color: "#dff2ff", emissive: new THREE.Color("#8ab0c8"), flatShading: true }), sp = new THREE.SpriteMaterial({ map: sparkTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, fog: false });
-    for (let i = 0; i < 8; i++) { const g = new Gem(gm, sp); R.add(g.g); this.gems.push(g); }
+    for (let i = 0; i < 12; i++) { const g = new Gem(gm, sp); g.body.castShadow = true; R.add(g.g); this.gems.push(g); }
     for (let i = 0; i < 4; i++) { const s = new Shovel(); R.add(s.g); this.shovels.push(s); }
     R.add(this.sieve.g, this.bucket.g);
     const ft = flameTex(), st = smokeTex();
-    for (let i = 0; i < 70; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ft, transparent: true, depthWrite: false, fog: false })); s.center.set(0.5, 0); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.flames.push(s); }
+    for (let i = 0; i < 110; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ft, transparent: true, depthWrite: false, fog: false })); s.center.set(0.5, 0); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.flames.push(s); }
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: st, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); s.renderOrder = 3; R.add(s); this.smoke.push(s); }
+    const gt = glowTex(); for (let i = 0; i < 30; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); s.visible = false; s.layers.set(AFTERINK); s.renderOrder = 1; R.add(s); this.glows.push(s); }
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -199,12 +224,13 @@ export class CrWorld {
 
     // ---------------- the sets ----------------
     this.farm.group.visible = set === "farm"; this.room.group.visible = set === "room";
+    this.feet = (st.people ?? []).map((q) => q.p);
     if (set === "farm") { this.grass.update(cam); const F = this.farm;
       // at night the grass and the ground take the moonlight (their vertex colours are day colours)
-      for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#4a5678" : "#ffffff");
+      for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#8a98bc" : "#ffffff");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
       F.park.visible = light === "today"; F.old.visible = light !== "today";
-      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(1.9 * st.glow + 0.16, 0.62 * st.glow + 0.14, 0.08 * st.glow + 0.12) : new THREE.Color("#2a3038")); if (P.closed) P.closed.visible = !!st.closed; }); }
+      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
@@ -215,21 +241,31 @@ export class CrWorld {
     this.gems.forEach((g, i) => { const q = st.gems?.[i]; g.g.visible = !!q; if (!q) return; g.g.position.set(...q.p); g.body.scale.set(q.s * 0.5, q.s * 0.62, q.s * 0.5); g.body.rotation.set(0.3, f * 0.0 + i * 0.9, 0.2);
       const tw = q.spark ?? 1, k = 0.65 + 0.35 * Math.sin(f * 0.35 + i * 2.3); g.spark.visible = tw > 0; g.spark.scale.setScalar(q.s * 5.5 * tw * k); g.spark.position.set(0, q.s * 0.25, 0);
       (g.spark.material as THREE.SpriteMaterial).rotation = 0.2 * Math.sin(f * 0.05 + i); });
-    this.shovels.forEach((s, i) => { const q = st.shovels?.[i]; if (!q) { s.g.visible = false; return; } s.pose(q.a, q.b, q.roll ?? 0); });
+    this.shovels.forEach((s, i) => { const q = st.shovels?.[i]; if (!q) { s.g.visible = false; return; } s.pose(q.a, q.b, q.roll ?? 0, !!q.load); });
     this.sieve.g.visible = !!st.sieve; if (st.sieve) { this.sieve.g.position.set(...st.sieve.p); this.sieve.g.rotation.set(st.sieve.tilt ?? 0, 0, st.sieve.tiltZ ?? 0); }
     this.bucket.g.visible = !!st.bucket; if (st.bucket) this.bucket.g.position.set(...st.bucket);
     // ---------------- fire and smoke ----------------
     this.flames.forEach((s, i) => { const q = st.fire?.[i]; s.visible = !!q; if (!q) return; const ph = f * 0.45 + i * 1.7, k = 0.82 + 0.18 * Math.sin(ph) * Math.sin(ph * 0.63 + 1);
       s.position.set(...q.p); s.scale.set(q.s * 0.62 * (0.9 + 0.1 * Math.sin(ph * 1.3)), q.s * 1.25 * k, 1); (s.material as THREE.SpriteMaterial).rotation = 0.08 * Math.sin(ph * 0.7); (s.material as THREE.SpriteMaterial).opacity = 0.95; });
-    this.smoke.forEach((s, i) => { const q = st.smoke?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s); (s.material as THREE.SpriteMaterial).opacity = q.a; (s.material as THREE.SpriteMaterial).rotation = i * 1.3; });
+    this.smoke.forEach((s, i) => { const q = st.smoke?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s); (s.material as THREE.SpriteMaterial).opacity = q.a; (s.material as THREE.SpriteMaterial).rotation = i * 1.3; (s.material as THREE.SpriteMaterial).color.set(light === "night" ? "#b8988a" : "#8a8288"); });
 
+    this.glows.forEach((s, i) => { const q = st.glows?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s * (0.92 + 0.08 * Math.sin(f * 0.7 + i))); });
+    // hands on a held card: ink dots on its two side edges, in front of it (the figure's arms end at the same points)
+    this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
+    this.heaps.forEach((m, i) => { const q = st.heaps?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q.p); m.scale.set(q.r, q.r * 0.45, q.r * 0.85); });
+    // the wagon and its team
+    { const w = st.wagon; this.wagon.g.visible = !!w; this.horses.forEach((h) => (h.g.visible = !!w));
+      if (w) { this.wagon.g.position.set(...w.p); this.wagon.g.rotation.set(0, w.yaw, 0);
+        const fx = Math.cos(w.yaw), fz = -Math.sin(w.yaw);
+        this.horses.forEach((h, k) => { const side = k ? 0.55 : -0.55, x = w.p[0] + fx * 5.9 + fz * side * -1, z = w.p[2] + fz * 5.9 + fx * side;
+          h.g.position.set(x, groundY(x - SET.farm[0], z - SET.farm[2]) + SET.farm[1], z); h.g.rotation.set(0, w.yaw, 0); h.pose({ gait: "walk", phase: w.phase + k * 0.5 }); }); } }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     // no blinks: a frame that lands on a blink reads as shut, bored eyes
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -244,7 +280,7 @@ export class CrWorld {
       if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.stand ? "stand" : "march";
+        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
       } else {
@@ -258,10 +294,12 @@ export class CrWorld {
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
+      // seated in profile: p is the seat, the card's foot line hangs below it
+      if (q.side?.sit) act.mesh.position.y -= sideSitUp(w.o) * SUc * ks;
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air && !q.noCast; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      act.caster.visible = !q.air && !q.noCast && !q.side?.sit; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, L.sunI <= 0 || LAMPLIT.has(light) ? Math.atan2(key[0] - q.p[0], key[2] - q.p[2]) : Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;

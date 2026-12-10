@@ -7,8 +7,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, plantFire, engineFire as engineFire_ } from "./place";
-import { rep, daySkyTex, nightSkyTex, signTex, boardTex } from "./cpaint";
+import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
+import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
@@ -80,18 +80,18 @@ export function buildFarm(): FarmSet {
   const G = new THREE.Group(), b = new Batch();
   // ---- the ground: a fine sheet over the field and farm, fine pads at the town and each plant, a coarse one to the horizon ----
   const gm = smoothGround(lam("crGround", () => ({ vertexColors: true })), 0.45, 0.06, "crGroundSm");
-  const fines: [number, number, number, number, number, number][] = [[-50, 50, -30, 75, 400, 420], [TOWN.x - 40, TOWN.x + 40, -30, 40, 160, 140], [PLANT1.x - 40, PLANT1.x + 40, -25, 60, 160, 170], [PLANT2.x - 30, PLANT2.x + 30, PLANT2.z - 30, PLANT2.z + 30, 60, 60]];
+  const fines: [number, number, number, number, number, number][] = [[-50, 50, -30, 75, 400, 420], [TOWN.x - 40, TOWN.x + 40, -30, 40, 160, 140], [PLANT1.x - 40, PLANT1.x + 40, -25, 46, 160, 142], [PLANT2.x - 30, PLANT2.x + 30, PLANT2.z - 30, PLANT2.z + 30, 60, 60]];
   const inFine = (x: number, z: number) => fines.some(([x0, x1, z0, z1]) => x > x0 + 1 && x < x1 - 1 && z > z0 + 1 && z < z1 - 1);
   for (const [x0, x1, z0, z1, nx, nzz] of fines) { const m = new THREE.Mesh(colourSheet(sheet(x0, x1, z0, z1, nx, nzz, groundY, 4)), gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   { const m = new THREE.Mesh(colourSheet(sheet(-1700, 1700, -1500, 1800, 260, 260, (x, z) => farmY(x, z) - (inFine(x, z) ? 0.6 : 0), 4)), gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   // ---- the field's surface: small stones and clods of soil scattered over it, low (never hiding feet), irregular ----
   { const peb = [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c"), M("crClod", "#7e705c")];
     for (let i = 0; i < 5200; i++) { const x = FIELD.x0 + 0.5 + rr(i * 1.7) * (FIELD.x1 - FIELD.x0 - 1), z = FIELD.z0 + 0.5 + rr(i * 2.9 + 4) * (FIELD.z1 - FIELD.z0 - 1);
-      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1), g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
+      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.02 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 1.2) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
   // ---- the road's ruts: soft darker strips (no ruled edge: each is a chain of short, slightly wandering pieces) ----
   { const rut = M("crRut", "#957a56");
     for (const dz of [-0.9, 0.9]) for (let x = ROAD.x0 + 2; x < ROAD.x1 - 2; x += 0.9) { const z = ROAD.z + dz + 0.4 * Math.sin(x * 0.02) + 0.06 * Math.sin(x * 0.7), g = new THREE.BoxGeometry(0.95, 0.01, 0.32 + 0.06 * Math.sin(x * 1.3)); g.rotateY(0.04 * Math.sin(x * 0.9)); g.translate(x + 0.45, groundY(x, z) + 0.012, z); b.add(g, rut); } }
-  const wood = lam("crWood", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7a58" })), white = lam("crClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#efe8da" })), roofM = M("crRoof", "#5a4a44"), trim = M("crTrim", "#efe8d8"), stone = M("crStone", "#b8b0a0"), dark = M("crPane", "#2a3038"), post = M("crPost", "#6a5038");
+  const wood = lam("crWood", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7a58" })), white = lam("crClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#efe8da" })), roofM = M("crRoof", "#5a4a44"), trim = M("crTrim", "#efe8d8"), stone = M("crStone", "#b8b0a0"), dark = lam("crPaneW", () => ({ map: windowTex() })), post = M("crPost", "#6a5038");
   const old = new THREE.Group(); G.add(old); const ob = new Batch();
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   { const { x, z, hw, d, h } = HOUSE;
@@ -162,7 +162,9 @@ export function buildFarm(): FarmSet {
     const g = new THREE.Group(), whole = new THREE.Group(), burnt = new THREE.Group(); g.add(whole, burnt); old.add(g);
     g.position.set(P.x, farmY(P.x, P.z), P.z); g.rotation.y = P.yaw;
     const wb = new Batch(), bb = new Batch(), sh = new Batch();
-    const { hw, d, h } = P, plank = lam("crPlank", () => ({ map: rep(planksHD(), 2, 2), color: "#8a6a4a" })), tin = M("crTin", "#6e6a6a"), char = M("crChar", "#2c2622"), charL = M("crCharL", "#4a3e34");
+    // the rivals look different (Crater review 1): plant 1 bare grey-brown planks under a grey tin roof, plant 2 barn red
+    // under a dark green roof, its sign white on green
+    const { hw, d, h } = P, plank = k === 0 ? lam("crPlank", () => ({ map: rep(planksHD(), 2, 2), color: "#8a6a4a" })) : lam("crPlank2", () => ({ map: rep(planksHD(), 2, 2), color: "#a8483a" })), tin = k === 0 ? M("crTin", "#6e6a6a") : M("crTin2", "#3e5a44"), char = M("crChar", "#2c2622"), charL = M("crCharL", "#4a3e34");
     // shared: the stone footing, the stack, the gravel heaps
     sh.add(B(-hw - 0.15, -0.5, -0.15, hw + 0.15, 0.4, d + 0.15), stone);
     { const brk2 = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })), c = new THREE.CylinderGeometry(0.55, 0.75, 15, 14); c.translate(hw + 2.2, 7.4, d - 2); sh.add(c, brk2); }
@@ -171,12 +173,12 @@ export function buildFarm(): FarmSet {
     wb.add(B(-hw, 0.4, 0, hw, h, d, 2), plank); gableX(wb, -hw, hw, 0, d, h, 2.8, 0.4, tin); for (const sx of [-1, 1]) gableEndX(wb, sx * hw, 0, d, h, 2.8, plank);
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { wb.add(B(wx - 0.7, wy - 0.06 - 0.75, -0.1, wx + 0.7, wy - 0.75, 0), trim); }
     wb.add(B(-1.4, 0.4, -0.06, 1.4, 3.4, -0.02), M("crPDoor", "#5a4030"));
-    { const len = 16, ang = 0.42, gl = new THREE.BoxGeometry(len, 1.6, 1.8); gl.translate(len / 2, 0, 0); gl.rotateZ(ang); gl.translate(-hw - 13, 0.3, d / 2); wb.add(gl, plank);
-      // its trestle legs, every 3 m, each to the ground
-      for (let u = 2; u < len - 1; u += 3) { const lx = -hw - 13 + u * Math.cos(ang), ly = 0.3 + u * Math.sin(ang) - 0.8; if (ly < 0.6) continue; wb.add(B(lx - 0.1, -0.3, d / 2 - 0.8, lx + 0.1, ly, d / 2 - 0.6), post); wb.add(B(lx - 0.1, -0.3, d / 2 + 0.6, lx + 0.1, ly, d / 2 + 0.8), post); } }
-    const win = new THREE.MeshBasicMaterial({ color: new THREE.Color("#2a3038") });
+    const win = new THREE.MeshBasicMaterial({ map: windowTex(), color: new THREE.Color("#ffffff") });
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = Math.PI; pm.position.set(wx, wy, -0.04); pm.layers.set(NOINK); whole.add(pm); }
-    { const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.95), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 236) })); sg.rotation.y = Math.PI; sg.position.set(0, 3.95, -0.05); whole.add(sg); }
+    // windows on both gable ends too (the boiler house stands in front of plant 1's end wall)
+    for (const sx of [-1, 1]) for (const wz of [2.5, d - 2.5]) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = sx * Math.PI / 2; pm.position.set(sx * (hw + 0.04), wy, wz); pm.layers.set(NOINK); whole.add(pm);
+      wb.add(B(sx * hw - 0.02, wy - 0.85, wz - 0.75, sx * hw + sx * 0.1, wy - 0.75, wz + 0.75), trim); }
+    { const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.95), new THREE.MeshLambertMaterial({ map: k === 0 ? signTex(name, "", "#efe2c2", "#2a1f16", 1536, 236) : signTex(name, "", "#2f4a3a", "#f4ecd6", 1536, 236) })); sg.rotation.y = Math.PI; sg.position.set(0, 3.95, -0.05); whole.add(sg); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
     for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
@@ -228,7 +230,7 @@ export function buildFarm(): FarmSet {
     // the booth: a small hut, a counter window toward the road (-z), a pitched roof
     const bx = BOOTH.x, bz = BOOTH.z, bw = 1.4, bd = 1.3;
     pb.add(B(bx - bw, groundY(bx, bz) - 0.2, bz, bx + bw, 2.5, bz + 2 * bd), white);
-    pb.add(B(bx - 1.0, 1.0, bz - 0.06, bx + 1.0, 2.1, bz - 0.02), dark);
+    pb.add(B(bx - 1.0, 1.0, bz - 0.06, bx + 1.0, 2.1, bz - 0.02), M("crBoothIn", "#8a7458"));
     pb.add(B(bx - 1.15, 0.95, bz - 0.5, bx + 1.15, 1.02, bz), wood);
     // the counter's front panel: the ranger stands behind it, in the window
     pb.add(B(bx - 1.15, groundY(bx, bz) - 0.2, bz - 0.5, bx + 1.15, 0.95, bz - 0.44), white);

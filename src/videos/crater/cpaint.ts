@@ -23,12 +23,12 @@ export const daySkyTex = () => ctex("crSkyDay", 2048, 1024, (g, r) => {
  *  horizon is left to the fire's own light */
 export const nightSkyTex = () => ctex("crSkyNight", 2048, 1024, (g, r) => {
   const W = 2048, H = 1024, HZ = 860;
-  const gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, "#1c2a52"); gr.addColorStop(0.7, "#34477a"); gr.addColorStop(1, "#4d5a86"); g.fillStyle = gr; g.fillRect(0, 0, W, HZ);
+  const gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, "#2c3c70"); gr.addColorStop(0.7, "#4a5e96"); gr.addColorStop(1, "#6a76a4"); g.fillStyle = gr; g.fillRect(0, 0, W, HZ);
   for (let i = 0; i < 240; i++) { const x = r() * W, y = r() * HZ * 0.75, s = 0.8 + r() * 1.8; g.fillStyle = `rgba(255,250,235,${0.35 + 0.5 * r()})`; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); }
-  g.fillStyle = "#2a3456"; g.beginPath(); g.moveTo(0, HZ + 4);
+  g.fillStyle = "#3e4a74"; g.beginPath(); g.moveTo(0, HZ + 4);
   for (let x = 0; x <= W; x += 8) g.lineTo(x, HZ - 24 - 15 * Math.sin((x / W) * Math.PI * 4) - 6 * Math.sin((x / W) * Math.PI * 10 + 1));
   g.lineTo(W, HZ + 4); g.closePath(); g.fill();
-  g.fillStyle = "#22293f"; g.fillRect(0, HZ, W, H - HZ);
+  g.fillStyle = "#363f62"; g.fillRect(0, HZ, W, H - HZ);
 });
 
 /** a painted sign board: dark letters on a cream board with a dark border; `sub` a smaller second line */
@@ -94,19 +94,53 @@ export const boardTex = () => ctex("crBoard", 1300, 880, (g, r) => {
   fitText(g, "?", 650, 590, 190, 200, "#c0302a", "Georgia, 'DejaVu Serif', serif", "900");
 });
 
-/** a flame tongue (transparent card, bottom = base): white-yellow core to orange to a red tip, ragged */
-export const flameTex = () => ctex("crFlame", 256, 512, (g) => {
+/** a flame (transparent card, bottom = base): several ragged tongues, a white-yellow core to orange to a red tip; the base
+ *  fades out softly (Crater review 1: the straight bottom edge of each card showed as a dash where a roof cut it) */
+export const flameTex = () => ctex("crFlame2", 256, 512, (g) => {
   g.clearRect(0, 0, 256, 512);
-  const tongue = (cx: number, w: number, top: number, col: string, a: number) => { g.fillStyle = col; g.globalAlpha = a; g.beginPath(); g.moveTo(cx - w, 512);
-    g.bezierCurveTo(cx - w * 1.1, 380, cx - w * 0.2, 300, cx - w * 0.05, top); g.bezierCurveTo(cx + w * 0.4, 300, cx + w * 1.15, 360, cx + w, 512); g.closePath(); g.fill(); };
-  tongue(128, 118, 30, "#e2401c", 0.85); tongue(118, 96, 110, "#f47a1e", 0.95); tongue(132, 70, 200, "#ffb432", 1); tongue(126, 40, 300, "#fff0a0", 1);
+  const tongue = (cx: number, w: number, top: number, col: string, a: number, lean = 0) => { g.fillStyle = col; g.globalAlpha = a; g.beginPath(); g.moveTo(cx - w, 470);
+    g.bezierCurveTo(cx - w * 1.15, 360, cx - w * 0.3 + lean * 0.5, 280, cx + lean, top); g.bezierCurveTo(cx + w * 0.35 + lean * 0.5, 280, cx + w * 1.2, 340, cx + w, 470);
+    g.bezierCurveTo(cx + w * 0.6, 512, cx - w * 0.6, 512, cx - w, 470); g.closePath(); g.fill(); };
+  tongue(128, 112, 40, "#d8381a", 0.9); tongue(76, 50, 150, "#e2401c", 0.9, -18); tongue(186, 46, 170, "#e2401c", 0.9, 16);
+  tongue(122, 90, 110, "#f47a1e", 0.97, -6); tongue(80, 34, 230, "#f68a22", 0.95, -10); tongue(178, 32, 240, "#f68a22", 0.95, 10);
+  tongue(132, 62, 200, "#ffb432", 1, 4); tongue(126, 36, 300, "#fff0a0", 1);
   g.globalAlpha = 1;
+  // soft base: fade the bottom fifth to nothing
+  g.globalCompositeOperation = "destination-out"; const gr = g.createLinearGradient(0, 512, 0, 400); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 400, 256, 112);
+  g.globalCompositeOperation = "source-over";
+});
+/** a fire's glow (additive): a soft warm disc that lights the air and the wall round the flames */
+export const glowTex = () => ctex("crGlow", 256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256);
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(255,150,60,0.55)"); gr.addColorStop(0.45, "rgba(255,110,40,0.22)"); gr.addColorStop(1, "rgba(255,90,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+});
+/** a window: four panes of glass (pale sky at the top, darker below, a soft diagonal glare), white sash bars and frame,
+ *  so it never reads as a flat black hole (Crater review 1). Multiplied by the material colour (orange at night in the fire) */
+export const windowTex = () => ctex("crWindow", 256, 288, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 288); gr.addColorStop(0, "#9fb8c8"); gr.addColorStop(0.55, "#5f7686"); gr.addColorStop(1, "#46596a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 288);
+  // the room behind: a dim band low in the glass
+  g.fillStyle = "rgba(60,48,40,0.35)"; g.fillRect(0, 190, 256, 98);
+  g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.moveTo(30, 288); g.lineTo(110, 0); g.lineTo(150, 0); g.lineTo(70, 288); g.closePath(); g.fill();
+  g.fillStyle = "#ece6da"; g.fillRect(0, 0, 256, 18); g.fillRect(0, 270, 256, 18); g.fillRect(0, 0, 18, 288); g.fillRect(238, 0, 18, 288); g.fillRect(120, 0, 16, 288); g.fillRect(0, 136, 256, 16);
+  g.strokeStyle = "rgba(40,30,24,0.6)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 253, 285);
+});
+/** the state's deed for the land (1972): DEED heading, STATE OF ARKANSAS, typed lines, a signature, a red seal */
+export const deedTex = () => ctex("crDeed", 640, 820, (g, r) => {
+  oldPaper(g, r, 640, 820, "#f6f1e2");
+  fitText(g, "DEED", 320, 92, 110, 420, "#2a1f16", "'Times New Roman', Georgia, serif", "900");
+  fitText(g, "STATE OF ARKANSAS", 320, 176, 54, 560, "#2a1f16", "'Times New Roman', Georgia, serif", "900");
+  g.fillStyle = "#2a1f16"; g.fillRect(50, 214, 540, 5);
+  for (let k = 0; k < 7; k++) { g.fillStyle = "rgba(42,31,22,0.6)"; g.fillRect(60, 260 + k * 38, 380 + r() * 140, 8); }
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 6; g.beginPath(); g.moveTo(80, 640); g.bezierCurveTo(140, 580, 180, 680, 240, 620); g.bezierCurveTo(280, 590, 300, 660, 360, 630); g.stroke();
+  g.fillStyle = "#2a1f16"; g.fillRect(70, 664, 320, 4);
+  g.fillStyle = "#c0302a"; g.beginPath(); for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, rr = k % 2 ? 78 : 92; g.lineTo(500 + rr * Math.cos(a), 650 + rr * Math.sin(a)); } g.closePath(); g.fill();
+  g.strokeStyle = "#f6f1e2"; g.lineWidth = 5; g.beginPath(); g.arc(500, 650, 56, 0, 6.3); g.stroke();
 });
 /** soft smoke puff (transparent), grey */
 export const smokeTex = () => ctex("crSmoke", 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256);
   for (let k = 0; k < 6; k++) { const x = 128 + 46 * Math.cos(k * 1.05), y = 128 + 40 * Math.sin(k * 1.05), gr = g.createRadialGradient(x, y, 4, x, y, 78);
-    gr.addColorStop(0, "rgba(70,66,74,0.5)"); gr.addColorStop(1, "rgba(70,66,74,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }
+    gr.addColorStop(0, "rgba(150,140,146,0.5)"); gr.addColorStop(1, "rgba(150,140,146,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }
 });
 /** a four-point sparkle star (additive), the glint of a diamond */
 export const sparkTex = () => ctex("crSpark", 256, 256, (g) => {
