@@ -375,6 +375,7 @@
   },
   "ConfSked": {
     "theme": "football",
+    "focus": [0.5, 0.37],
     "kicker": "4 AIs · COLLEGE FOOTBALL",
     "lines": [
       [
