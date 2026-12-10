@@ -347,7 +347,7 @@ const swayed = (s: ShotDef, f: number): St3 => {
 const TRAVEL = 9, DIVE = 30;
 const SECTION = new Set(["gLock", "how"]);
 /** shots that open on a hard cut: the first frame of the video */
-const HARD = new Set(["hook"]);
+const HARD = new Set(["hook", "end"]);
 const AERIAL: Cam = { pos: [BX - 8, 15, BZ - 46], look: [BX, 4.4, BZ], fov: 40, roll: 0.04 };
 export const travelAt = (s: ShotDef, f: number) => { if (HARD.has(s.g)) return 1; const n = SECTION.has(s.g) ? Math.min(DIVE, s.b - s.a - 6) : Math.min(TRAVEL, s.b - s.a - 2); return n <= 0 ? 1 : clamp01((f - s.a + 1) / (n + 1)); };
 export const specAt = (s: ShotDef, f: number): St3 => {
