@@ -1,8 +1,9 @@
-// The Crater of Diamonds Short: every shot's camera, cast and props, frame by frame (house moving camera: nothing is still).
+// The John J. Clark Short: every shot's camera, cast and props, frame by frame (house moving camera: nothing is still).
 // Cuts come from the narration (timeline.ts), so re-timing the voice re-times the shots. Sets are in place.ts; in each,
-// cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT).
+// cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT). The rig always travels toward -x (screen
+// right). Clark is never shown dead or suffering: from "he stopped" on, the 1915 shots show only the empty wagon.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Fm, Rm, groundY, FIELD, HOUSE, ROAD, HOTEL, TSIGN, TOWN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, DESK, BOARD, ROOM, HOOKGEM } from "./place";
+import { V3, FPS, Ds, Rm, groundY, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -13,23 +14,28 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** the exact frame of the n-th (1-based) match of w in a segment */
 const Wc = (seg: number, w: string, n = 1) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.ceil(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
-  // the first 3 s are three pictures: a diamond lying on the soil, the field it lies in, the plant that lost money on it
-  // (Crater review 1: the 42-frame opening was under the 45-frame minimum: the diamond in its field is one shot to "and")
-  ["hook", 0], ["company", Wc(0, "and")],
-  ["walk", A(1)], ["kneel", Wc(1, "john")], ["stones", Wc(1, "stones")],
-  ["experts", A(2)],
-  ["deal", A(3)], ["seekers", Wc(3, "and")],
-  ["town", A(4)], ["hotel", Wc(4, "with")],
-  ["sorting", A(5)], ["debt", Wc(5, "and")],
-  ["night", A(6)], ["fire", Wc(6, "fires")],
-  ["machines", A(7)],
-  ["dig", A(8)], ["bigstone", Wc(8, "stone,")],
-  ["closed", A(9)],
-  ["probe", A(10)], ["syndicate", Wc(10, "powerful")], ["sabotage", Wc(10, "secretly")],
-  ["deed", A(11)], ["park", Wc(11, "the")],
-  ["fee", A(12)], ["dig2", Wc(12, "dig")], ["visitors", Wc(12, "visitors")],
-  // the end card's shot: Huddleston on his field, held to the last frame
-  ["end", A(13)],
+  // the opening (Clark review 1): three pictures in the first 3 s of what the line names, a bullet (a young Union soldier's
+  // bandaged hand), typhoid (the fever cot) and the Civil War (the soldier under the flag), joined by whips at the caption-group
+  // starts 37 and 58 inside one 85-frame shot (no cut under 45 frames); then his wagon's shade with his hat lying in it
+  ["hook", 0], ["empty", Wc(0, "and", 2)],
+  ["name", A(1)],
+  ["born", A(2)], ["enlist", Wc(2, "he")],
+  ["ward", A(3)],
+  ["discharge", A(4)],
+  ["setout", A(5)], ["rig", Wc(5, "he")], ["map", Wc(5, "from")],
+  ["desert", A(6)],
+  ["road", A(7)], ["trail", Wc(7, "part")],
+  ["heat", Wc(8, "pass")],
+  ["valley", A(9)],
+  ["tie", A(10)], ["wander", Wc(10, "wandered")],
+  ["shade", A(11)], ["died", Wc(11, "and")],
+  ["found", A(12)], ["finders", Wc(12, "1915,")],
+  ["nopark", A(13)], ["statepark", Wc(13, "it")],
+  ["roadtoday", A(14)], ["memorial", Wc(14, "and")],
+  ["marker", Wc(15, "marker")],
+  ["question", A(16)],
+  // the end card: a quiet one over a death (no swing back to the opening): the visitor at the memorial at dusk
+  ["end", Wc(16, "for")],
 ];
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx). Every cut is snapped onto the
  *  nearest one, so no caption is ever carried across a cut onto the next picture (Lake Mead review) */
@@ -46,41 +52,34 @@ export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
   lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean;
+  /** an arm in a cloth sling of this colour (front view) */
+  sling?: string;
+  /** a bandaged hand (front view) */
+  bandage?: "l" | "r";
+  /** a rider on a horse (filled in by the world from `mounts`) */
+  ride?: { mirror: boolean };
   /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
   heading?: number;
-  /** in profile: walking (phase) or standing (stand); mirror = facing -x; carry = both hands out to a point; point = the near
-   *  arm pointing at a point */
+  /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
-export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed" | "cash";
+export type CardKind = "enlist" | "discharge" | "chart" | "map";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
-  light: "day" | "today" | "night" | "office" | "board";
+  light: "day" | "late" | "today" | "office" | "ward" | "discharge" | "farm";
+  /** hats as props: lying on the ground, or held (its middle, its yaw, tilt about x, roll about z) */
+  hats?: ({ p: V3; yaw?: number; tilt?: number; roll?: number } | undefined)[];
+  /** the search party's horses (up to two): where they stand, their yaw (0 = facing +x), their rider (none = led, saddled) */
+  mounts?: { p: V3; yaw: number; who?: string; expr?: Expr; walk?: boolean; phase?: number; head?: number }[];
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
-  /** diamonds: where (the stone's middle), its size (m), how much it sparkles (0..1) */
-  gems?: { p: V3; s: number; spark?: number }[];
-  /** a soft shadow on the ground beside a stone lying there (its ground point, the stone's size) */
-  gemShadow?: { p: V3; s: number };
-  /** the fire's light on the ground: soft orange pools (centre, radius, depth/width) */
-  pools?: { p: V3; r: number; k?: number }[];
-  /** shovels from grip (a) to blade tip (b); load = a shovelful of soil on the blade */
-  shovels?: { a: V3; b: V3; roll?: number; load?: boolean }[];
   /** hands on a held card: ink dots at these points (the holder's hands end there too) */
   grips?: V3[];
-  /** heaps of dug soil (the middle of the base, radius) */
-  heaps?: { p: V3; r: number }[];
-  /** the fire's glow (additive discs): where, size */
-  glows?: { p: V3; s: number }[];
-  /** a wagon (the box's middle on the ground) and its team walking ahead of it */
-  wagon?: { p: V3; yaw: number; phase: number };
-  sieve?: { p: V3; tilt?: number; tiltZ?: number }; bucket?: V3;
-  /** flames (base point, height), smoke puffs, the fire's lights [where, strength], the windows' glow 0..1 */
-  fire?: { p: V3; s: number; toCam?: number }[]; smoke?: { p: V3; s: number; a: number }[]; fireLight?: [V3, number][]; glow?: number;
-  /** each plant: whole or burnt; plant 1's door boarded up */
-  plants?: ("whole" | "burnt" | "none")[]; closed?: boolean;
-  /** plant 1's sorting table is there */
-  table?: boolean;
+  /** the buckboard (its bed's middle on the ground, its yaw: 0 = facing +x), its horse hitched (walking if moving) or tied
+   *  behind the tailboard; reins = the driver's two hands */
+  rig?: { p: V3; yaw: number; moving: boolean; phase: number; tied?: boolean; reins?: V3[]; tieBack?: number };
+  /** the rig is deliberately cropped by the frame (the check on its wheels, tailboard and horse is skipped) */
+  rigCrop?: boolean;
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
   roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
 };
@@ -96,360 +95,263 @@ const move = (a: Shot, b: Shot, f: number, f0: number, f1: number, ease: (u: num
 const mv = (s: ShotDef, f: number, a: Shot, b: Shot) => move(a, b, f, s.a, s.b, smooth);
 const u01 = (s: ShotDef, f: number) => clamp01((f - s.a) / Math.max(1, s.b - s.a));
 const t = (f: number) => f / FPS;
-const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => ({ who, p, expr, look, ...extra });
+const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => ({ who, p, expr, look, noCast: true, ...extra });
 const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y, p[2] + z];
 /** a standing person's head */
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
-/** a ground point on the farm set */
-const gF = (x: number, z: number): V3 => Fm(x, groundY(x, z), z);
-/** someone walking in profile along x at v m/s, kept on the ground as they go */
-const walkOn = (who: string, x0: number, z: number, v: number, tt: number, expr: Expr = "smile", extra: Partial<Person3> = {}): Person3 => {
-  const x = x0 + v * tt, d = Math.abs(v) * tt; return { who, p: gF(x, z), expr, side: { phase: ((d / 1.6) % 1 + 1) % 1, mirror: v < 0, stride: Math.min(1.25, Math.abs(v) / 1.6) }, ...extra }; };
-/** a flickering ring of flames along a list of anchors (each a base point), sized s */
-const flames = (pts: V3[], s: number, f: number, seed = 0): { p: V3; s: number }[] => pts.map((p, i) => ({ p, s: s * (0.75 + 0.35 * Math.abs(Math.sin(i * 2.7 + seed + f * 0.06))) }));
-/** smoke rising from points: puffs climbing and growing, cycling */
-const smokeFrom = (pts: V3[], f: number, k = 1, n = 5): { p: V3; s: number; a: number }[] => { const out: { p: V3; s: number; a: number }[] = [];
-  pts.forEach((b, i) => { for (let j = 0; j < n; j++) { const u = ((f * 0.012 * k + j / n + i * 0.37) % 1 + 1) % 1; out.push({ p: add(b, 1.5 * Math.sin(i + j) + 3 * u, 2 + 16 * u * k, 0.8 * Math.cos(i * 1.3 + j)), s: (3 + 9 * u) * k, a: 0.55 * (1 - u) * smooth(u * 6) }); } }); return out; };
-
-// ---------------- where things stand ----------------
-/** the hook's diamond, lying on the soil near the field's back fence (the farmhouse behind it); its middle sits a little
- *  into the soil so it rests on it (Crater review 1: it hung 2 cm over the ground) */
-const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.01, 0);
-/** where Huddleston kneels and finds them */
-const K = gF(6, 12);
-/** the deal: by the field's back fence, the farmhouse behind */
-const DH = gF(12.4, 37.2), DB = gF(11.3, 37.0);
-/** plant 1's front, the sorting table */
-const P1F = gF(PLANT1.x, PLANT1.z), TBL = gF(PLANT1.x + 4.2, PLANT1.z - 3.0);
-const P2F = gF(PLANT2.x, PLANT2.z);
-/** the manager with the ledger, in front of plant 1 (screen right of the door) */
-const MGR = gF(PLANT1.x - 3.2, PLANT1.z - 3.6);
-/** the 1924 dig */
-const DG = gF(-8, 18);
-/** the end card: Huddleston on his field */
-const HEND = gF(-1.5, 16);
-/** (Crater review 2: the family moved right of the field's middle, so the farmhouse is fully out of the frame) */
-const DAD = gF(-2.8, 8.4), MOM = gF(-1.85, 5.2);
-/** the state official with the deed, 1972 */
-const OFF = gF(-3, 3);
+/** a ground point in the desert */
+const gD = (x: number, z: number): V3 => Ds(x, groundY(x, z), z);
 const PI = Math.PI;
 /** the camera's right (horizontal) */
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-/** a paper held up in front of a standing figure at p: centred at HOLD_Y (0.9 m) or `y`, 0.22 m toward the camera; both hands on
- *  its side edges (Eighth Sinks: a held prop sits in two visible hands at chest height; Crater review 1: the hands hung at the
- *  sides, so the hands are drawn as dots on the paper's edges and the arms end there) */
+/** a paper held up in front of a standing figure at p: centred at y (0.9 m), 0.22 m toward the camera; both hands on its side
+ *  edges, drawn as ink dots, the arms ending there (Eighth Sinks, Crater review 1) */
+const CARD_W: Record<CardKind, number> = { enlist: 0.3, discharge: 0.3, chart: 0.3, map: 0.62 };
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.9, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
-  const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = 0.148 * s;
+  const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
   const L = add(cp, -r[0] * e, -0.04, -r[2] * e), Rr = add(cp, r[0] * e, -0.04, r[2] * e);
   return { card: { kind, p: cp, spin: 0, s }, hw: [L, Rr], grips: [L, Rr] }; };
-/** a digger's shovel over a shot: thrust down into the soil (first 40 %), then lifted out with a load. Blade in front of him,
- *  to his side; returns the shovel and both hands */
-const digging = (p: V3, u: number, side = -1): { sh: { a: V3; b: V3; load: boolean }; hw: V3[] } => {
-  const k = u < 0.4 ? smooth(u / 0.4) : 1 - smooth((u - 0.4) / 0.6) * 0.0, lift = u < 0.4 ? 0 : smooth((u - 0.4) / 0.5);
-  const bl = add(p, side * 0.32, -0.02 - 0.14 * k + 0.32 * lift, -0.55 + 0.1 * lift), gp = add(p, side * 0.06, 1.12 - 0.12 * k + 0.1 * lift, -0.26 + 0.04 * lift);
-  return { sh: { a: gp, b: bl, load: lift > 0.25 }, hw: [add(gp, 0, -0.02, 0), L3(gp, bl, 0.4)] }; };
-
-/** a thing changing hands between two people standing side by side (a and b, both facing the camera), at height y: the item
- *  between them, a little toward the camera, each person's hand on its near side edge (Crater review 2: a thing given is seen
- *  being given; the hands are on it) */
-const CARD_W: Record<CardKind, number> = { ledger: 0.3, report: 0.3, bill: 0.3, deed: 0.3, ticket: 0.12, cash: 0.2 };
+/** a thing changing hands between two people standing side by side (a and b), at height y: each one's hand on its near edge */
 const swap = (c: Cam, a: V3, b: V3, kind: CardKind, y: number, s = 1): { card: Card; a: V3; b: V3 } => {
   const m = L3(a, b, 0.5), tx = c.pos[0] - m[0], tz = c.pos[2] - m[2], l = Math.hypot(tx, tz) || 1, cp = add(m, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] * s) / 2;
   const sa = Math.sign((a[0] - m[0]) * r[0] + (a[2] - m[2]) * r[2]) || 1;
   return { card: { kind, p: cp, spin: 0, s }, a: add(cp, r[0] * e * sa, -0.01, r[2] * e * sa), b: add(cp, -r[0] * e * sa, -0.01, -r[2] * e * sa) }; };
-/** a digger in profile over a shot (u 0..1): the blade driven down into the soil in front of him, levered back, then lifted
- *  out with a load. The shovel lies in the figure's own card plane (along the camera's right), so both hands sit on its shaft:
- *  h1 the near hand low on the shaft, h2 the far hand on the grip (Crater review 2: "dug up" shows the blade going in) */
-const digSide = (p: V3, u: number, c: Cam, faceRight: boolean) => {
-  const r = camRight(c), dx = faceRight ? r[0] : -r[0], dz = faceRight ? r[2] : -r[2], at = (k: number, y: number): V3 => add(p, dx * k, y, dz * k);
-  const k1 = smooth(u / 0.4), k2 = smooth((u - 0.4) / 0.2), k3 = smooth((u - 0.6) / 0.4);
-  const tipY = 0.14 - 0.36 * k1 + 0.1 * k2 + 0.42 * k3, tipX = 0.58 - 0.04 * k2 - 0.06 * k3;
-  const gX = 0.2 - 0.14 * k2 + 0.04 * k3, gY = 1.04 - 0.1 * k1 - 0.1 * k2 + 0.16 * k3;
-  const tip = at(tipX, tipY), grip = at(gX, gY);
-  return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.36), h2: add(grip, 0, -0.01, 0), g: at(0.58, 0), mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
+
+// ---------------- the rig ----------------
+/** the rig heads toward -x (yaw PI) everywhere: screen right from the cameras on the road's -z side */
+const YAW = PI;
+const SEAT_X = 0.55, SEAT_Y = 1.12;
+/** the seat's middle in the world for a rig at rp facing yaw (0 = +x) */
+const seatOf = (rp: V3, yaw = YAW): V3 => add(rp, SEAT_X * Math.cos(yaw), SEAT_Y, -SEAT_X * Math.sin(yaw));
+/** Clark on the seat, facing forward (the way the rig drives): seated, both hands forward in his lap holding the reins */
+const driver = (rp: V3, expr: Expr, look = 0, yaw = YAW): { q: Person3; hands: V3[] } => {
+  const s = seatOf(rp, yaw), fx = Math.cos(yaw) * 0.32, fz = -Math.sin(yaw) * 0.32, sx = Math.sin(yaw) * 0.14, sz = Math.cos(yaw) * 0.14;
+  const hands: V3[] = [add(s, fx - sx, 0.3, fz - sz), add(s, fx + sx, 0.3, fz + sz)];
+  return { q: P("clark", add(s, 0, -0.04, 0), expr, look, { mode: "sit", seated: true, onBoard: true, hw: hands, heading: PI / 2 - yaw }), hands }; };
+/** the rig driving along the road: its middle at x, its wheels in the road's two ruts (Clark review 1: it drove beside them) */
+const DRIVE_V = 1.35;
+const rigOn = (x: number): V3 => gD(x, roadZ(x));
+/** the parked wagon at the spot, its horse tied behind */
+const PARKED = (): St3["rig"] => ({ p: gD(WAG.x, WAG.z), yaw: YAW, moving: false, phase: 0, tied: true });
+const WP = (): V3 => gD(WAG.x, WAG.z);
+/** the rig's camera relative to the seat [pos x, y, z, look x, y, z, fov]: high on the front quarter, the whole rig under the stamp */
+const SO = [-11.5, 7, -9.6, -0.6, -0.4, 0, 44];
+/** a driving shot: the rig at x0 at the shot's start, the camera fixed to the seat by c (relative pos, look, fov) */
+const drive = (s: ShotDef, f: number, x0: number, expr: Expr, c: number[], look = 0.2): St3 => {
+  const x = x0 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, expr, look), sp = seatOf(rp);
+  const cam: Cam = { pos: add(sp, c[0], c[1], c[2]), look: add(sp, c[3], c[4], c[5]), fov: c[6], roll: 0 };
+  return { light: "day", dof: 0.05, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands }, subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] };
+};
+/** the opening's young soldier: the ward (his cot), the office (the flag) */
+const COTC = (): V3 => { const [cx, cz] = COTS[0]; return Rm(cx, COT.y + 0.1, cz - 0.6); };
+/** a held hat (front view): its middle in front of the chest, brim to the camera */
+const heldHat = (c: Cam, p: V3, y = 1.0): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
+  return { p: add(p, (tx / l) * 0.2, y, (tz / l) * 0.2), yaw: Math.atan2(tx, tz), tilt: 0.35, roll: 1.25 }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // Diamonds were lying in this Arkansas field... : one rough diamond lying on the soil of the field, low and close, its shadow
-  // beside it; behind it the rest of the field, the grass beyond its back edge, the rail fence and Huddleston's farmhouse. The
-  // camera eases back and a little up
-  hook: (s, f) => { const u = smooth(u01(s, f) * 1.1), hx = HOUSE.x - HOOKGEM.x, hz = HOUSE.z - HOOKGEM.z, hl = Math.hypot(hx, hz), dx = hx / hl, dz = hz / hl;
-    // (Crater review 2: the stone sits in the soil in a furrow with its shadow beside it, framed at about half height, the plough
-    // ridges filling the frame below it and leading to the farmhouse)
-    const D = 1.2 + 0.2 * u, h = 0.26 + 0.03 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
-    return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.085, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.08 },
-      cam: { pos, look, fov: 58, roll: 0.01 - 0.02 * u },
-      subjects: [["the diamond", GEM0, 0.09], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
-  // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
-  // the company ledger with LOSS ringed in red, both hands on it (Crater review 2: the ledger held higher and the camera aimed
-  // lower, so the LOSS stamp sits well above the captions)
-  company: (s, f) => { const cam = mv(s, f, { pos: add(MGR, 0.35, 1.55, -3.5), look: add(MGR, 0.1, 0.72, 0.6), fov: 50, roll: 0.02 }, { pos: add(MGR, 0.3, 1.53, -3.2), look: add(MGR, 0.1, 0.72, 0.6), fov: 50, roll: -0.01 });
-    const H = held(cam, MGR, "ledger", 1.0);
-    return { light: "day", dof: 0.25, focus: head(MGR), cam, people: [P("manager", MGR, "nervous", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
-      subjects: [["the ledger", add(H.card.p, 0, -0.12, 0), 0.05], ["the manager", head(MGR), 0.25], ["the plant", Fm(PLANT1.x - 3, 1.6, PLANT1.z), 1.5]] }; },
-  // In August 1906, a farmer named...: Huddleston walking across his field in profile (screen left), the house behind; both
-  // arms and both legs show (shared side figure), the camera aimed so his hat sits a clear gap under the AUGUST 1906 stamp
-  walk: (s, f) => { const q = walkOn("hud", -1.2, 12.6, 1.15, t(f - s.a), "smile"), hx = q.p[0];
-    return { light: "day", dof: 0.15, focus: head(q.p), people: [q],
-      cam: { pos: add(q.p, -0.6, 1.3, -4.6), look: add(q.p, 0.45, 1.16, 0.6), fov: 44, roll: 0.02 * Math.sin(hx) },
-      subjects: [["Huddleston", head(q.p), 0.25]] }; },
-  // ...John Wesley Huddleston found two glittering...: kneeling in his field, the two stones he has just picked up glinting in
-  // his open palm at his chest, seen frontally and whole (shot 5 is the close, high look over his shoulder at them) (Crater review 2: a half-crouch read as neither standing nor kneeling)
-  kneel: (s, f) => { const u = u01(s, f), hand = add(K, -0.22, 0.56 + 0.06 * smooth(u / 0.5), -0.24);
-    return { light: "day", dof: 0.2, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0.4, { mode: "kneel2", hw: [hand], heading: PI })],
-      gems: [{ p: add(hand, -0.035, 0.012, -0.04), s: 0.036, spark: 1.2 }, { p: add(hand, 0.035, 0.01, -0.045), s: 0.032, spark: 1.2 }],
-      cam: mv(s, f, { pos: add(K, 0.35, 0.95, -3.4), look: add(K, -0.2, 0.84, 0), fov: 46, roll: 0.02 }, { pos: add(K, 0.28, 0.95, -3.25), look: add(K, -0.2, 0.84, 0), fov: 46, roll: -0.01 }),
-      subjects: [["Huddleston", add(K, 0, 0.9, 0), 0.25], ["the stones", add(hand, 0, 0.012, -0.04), 0.02]] }; },
-  // ...stones on his land near Murfreesboro.: close on his open palm at his chest, the two stones lying in it, his smile above
-  // (Crater review 2: the same frontal view again read as no cut; the stones floated at eye level)
-
-
-  stones: (s, f) => { const hd = add(K, -0.22, 0.6, -0.26);
-    return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("hud", K, "smile", 0.5, { mode: "kneel2", hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, -0.03, 0.02, -0.04), s: 0.045, spark: 0.45 }, { p: add(hd, 0.035, 0.018, -0.045), s: 0.04, spark: 0.45 }],
-      cam: mv(s, f, { pos: add(hd, -1.5, 0.95, -2.15), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: -0.03 }, { pos: add(hd, -1.43, 0.93, -2.06), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: 0.01 }),
-      subjects: [["the stones", add(hd, 0, 0.02, -0.04), 0.02], ["Huddleston", add(K, 0, 0.9, 0), 0.25]] }; },
-  // Experts confirmed it. They were real diamonds.: the assay office (its sign on the wall): the jeweller and the geologist side
-  // by side, each with one of the two stones lying in his open palm at his chest, both looking at them (Crater review 2: one
-  // stone floating between two hands; a bare wall)
-  experts: (s, f) => { const E1 = Rm(0.5, 0, 0.55), E2 = Rm(-0.55, 0, 0.6), h1 = add(E1, -0.26, 1.06, -0.3), h2 = add(E2, 0.26, 1.06, -0.3);
-    return { light: "office", dof: 0.12, focus: L3(h1, h2, 0.5), key: Rm(1.6, 2.6, 0.5),
-      roomSign: { text: "ASSAY OFFICE", sub: "MINERALS  ·  GEMS", p: Rm(-0.05, 2.55, ROOM.z1 - 0.06), w: 2.4 },
-      people: [P("exp1", E1, "smile", -0.6, { hw: [h1] }), P("exp2", E2, "smile", 0.6, { hw: [h2] })],
-      gems: [{ p: add(h1, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }, { p: add(h2, 0, 0.022, -0.04), s: 0.04, spark: 1.2 }],
-      cam: mv(s, f, { pos: Rm(-0.17, 1.5, -3.75), look: Rm(-0.17, 1.22, 1), fov: 48, roll: 0.02 }, { pos: Rm(-0.14, 1.49, -3.6), look: Rm(-0.14, 1.22, 1), fov: 48, roll: -0.02 }),
-      subjects: [["the jeweller", head(E1), 0.25], ["stone 1", h1, 0.08], ["stone 2", h2, 0.08], ["the geologist", head(E2), 0.25], ["the sign", Rm(-0.05, 2.55, ROOM.z1 - 0.06), 0.2]] }; },
-  // He agreed to sell the farm to mining men for $36,000...: by the field's back fence, the farmhouse behind: the buyer hands
-  // over a bundle of banknotes and Huddleston hands over the deed to his farm, each man's hands on both (Crater review 2: a
-  // fist bump; no money and no deed changed hands)
-  deal: (s, f) => { const cam = mv(s, f, { pos: add(L3(DH, DB, 0.5), -0.4, 1.45, -5.3), look: add(L3(DH, DB, 0.5), -0.35, 1.22, 1), fov: 46, roll: -0.02 }, { pos: add(L3(DH, DB, 0.5), -0.37, 1.45, -5.1), look: add(L3(DH, DB, 0.5), -0.32, 1.22, 1), fov: 46, roll: 0.02 });
-    const D1 = swap(cam, DH, DB, "deed", 1.08, 0.75), C1 = swap(cam, DH, DB, "cash", 0.84, 1.25);
-    return { light: "day", dof: 0.2, focus: head(L3(DH, DB, 0.5)), cam, people: [P("hud", DH, "smile", -0.4, { hw: [D1.a, C1.a], heading: PI }), P("buyer", DB, "smile", 0.4, { hw: [D1.b, C1.b], heading: PI })],
-      cards: [D1.card, C1.card], grips: [D1.a, D1.b, C1.a, C1.b],
-      subjects: [["Huddleston", head(DH), 0.25], ["the buyer", head(DB), 0.25], ["the deed", D1.card.p, 0.05], ["the money", C1.card.p, 0.05]] }; },
-  // ...and fortune seekers poured into Pike County.: a stream of people coming up the dirt road toward the camera, facing the way
-  // they walk (Crater review 2: profiles walking toward the camera), shovels over their shoulders in their hands, a loaded
-  // wagon among them; from high on the road's shoulder looking back down it
-  seekers: (s, f) => { const tt = t(f - s.a), v = 1.3, X0 = -50, Z = ROAD.z;
-    const cam: Cam = { pos: Fm(X0 + 0.4 * tt, 3.4, Z - 2.3), look: Fm(X0 - 22 + 0.6 * tt, -0.5, Z + 0.6), fov: 46, roll: 0.02 }, r = camRight(cam);
-    const lanes: [string, number, number, boolean][] = [["fs1", -60, -1.4, true], ["fs2", -61, -0.2, false], ["fs3", -64.5, -1.5, true], ["fs4", -67.5, -0.3, false], ["fs5", -71, -1.4, false], ["fs6", -75, -0.2, true], ["fs7", -79.5, -1.3, false], ["fs8", -84, -0.3, true]];
-    const shovels: { a: V3; b: V3 }[] = [];
-    const ppl = lanes.map(([w, x0, dz, sh], i) => { const x = x0 + v * tt, p = gF(x, Z + dz), q = P(w, p, "smile", 0, { march: (((x / 1.6) % 1) + 1 + i * 0.37) % 1, heading: PI / 2 });
-      if (sh) { const g = add(p, r[0] * 0.26, 1.02, r[2] * 0.26); q.hw = [g]; shovels.push({ a: g, b: add(p, r[0] * 0.5, 1.95, r[2] * 0.5 + 0.0) }); } return q; });
-    const wx = -74.5 + v * tt, wz = Z + 1.15, wp = gF(wx, wz);
-    const drv = P("driver", add(wp, 1.7, 1.5, -0.1), "smile", 0, { air: true, onBoard: true, noCast: true, side: { phase: 0, mirror: false, sit: true } });
-    return { light: "day", dof: 0, focus: head(ppl[1].p), people: [...ppl, drv], shovels, wagon: { p: wp, yaw: 0, phase: (wx + 5.9) / 1.7 }, cam,
-      subjects: ppl.slice(0, 4).map((q, i) => [`seeker ${i + 1}`, head(q.p), 0.25] as [string, V3, number]) }; },
-  // Promoters even built a town called Kimberley, named after South Africa's diamond city...: the new town from the road at its
-  // east end: the KIMBERLEY sign whole in front, the general store, the hotel and the bank down the street behind it, and three
-  // promoters in their summer suits in front, one waving (Crater review 2: one sign hiding one store
-  // and one man stood in for a town and its promoters)
-  town: (s, f) => { const T = (x: number, z: number) => gF(TOWN.x + x, z), A1 = T(17.2, -55.2), A2 = T(16.2, -55.6), A3 = T(15.2, -55.1);
-    return { light: "day", dof: 0, focus: head(A2),
-      people: [P("promo", A1, "smile", 0, { heading: PI, wave: 1 }), P("promo2", A2, "smile", 0, { heading: PI }), P("promo3", A3, "smile", 0, { heading: PI })],
-      cam: mv(s, f, { pos: Fm(TOWN.x + 16.6, 1.8, -63.0), look: Fm(TOWN.x + 16.2, 2.6, 0), fov: 64, roll: 0.02 }, { pos: Fm(TOWN.x + 15.6, 1.8, -62.4), look: Fm(TOWN.x + 15.6, 2.6, 0), fov: 64, roll: -0.01 }),
-      subjects: [["the town sign", Fm(TSIGN.x, TSIGN.y, TSIGN.z), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["promoter 3", head(A3), 0.25], ["the store", Fm(TOWN.x + 17, 3, TOWN.z + 1), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
-  // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
-  // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
-  // on an empty hotel with bare dirt below)
-  hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z), G1 = gF(HOTEL.x + 2.4, HOTEL.z - 18.0), G2 = gF(HOTEL.x + 1.3, HOTEL.z - 17.6);
-    return { light: "day", dof: 0, focus: add(HF, 0, 5, 0),
-      people: [P("promo", G1, "smile", 0, { heading: PI, wave: 1 }), P("promo2", G2, "smile", 0.4, { heading: PI })],
-      cam: { pos: add(HF, 1.4 - 1.2 * u, 1.75, -28.5), look: add(HF, 0.5 - 0.5 * u, 3.0, 0), fov: 58, roll: 0.02 - 0.03 * u },
-      subjects: [["the hotel", add(HF, 0, 6, -0.5), 2], ["the promoter", head(G1), 0.25], ["the hotel sign", add(HF, 0, 9.45, -0.1), 0.3]] }; },
-  // But the diamonds were too rare to pay...: the sorter behind plant 1's table, side-on, both hands down in the washed gravel,
-  // picking through it; from higher, so the gravel and his hands sit well above the captions (Crater review 2)
-  sorting: (s, f) => { const SR = add(TBL, 0.52, 0, 0.3), u = u01(s, f), w = 0.04 * Math.sin(f * 0.3), hp = add(TBL, 0.02 + w, 0.985, 0.08), hp2 = add(TBL, -0.24 - w, 0.985, 0.02);
-    return { light: "day", dof: 0.2, focus: add(TBL, 0.2, 1.1, 0.4), table: true, people: [P("sorter", SR, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, carry: hp, carry2: hp2 } })],
-      cam: { pos: add(TBL, 0.3 - 0.2 * u, 2.75, -2.6 + 0.12 * u), look: add(TBL, 0.2, 0.62, 0.45), fov: 46, roll: 0.02 - 0.02 * u },
-      subjects: [["the sorter", head(SR), 0.25], ["the gravel", add(TBL, -0.1, 0.96, 0), 0.1]] }; },
-  // ...and the companies sank into debt.: the company's office (its sign on the wall): the banker holding up the overdue bill,
-  // serious; the manager beside the desk with the ledger, worried; nobody behind the desk (Crater review 2: the desk cut
-  // through the manager; the banker's flat mouth read bored)
-  debt: (s, f) => { const MG = Rm(1.12, 0, 0.3), BK = Rm(0.12, 0, -0.05);
-    const cam = mv(s, f, { pos: Rm(0.55, 1.55, -4.7), look: Rm(0.55, 1.12, 1.6), fov: 50, roll: -0.02 }, { pos: Rm(0.55, 1.55, -4.55), look: Rm(0.55, 1.12, 1.6), fov: 50, roll: 0.02 });
-    const B1 = held(cam, BK, "bill", 0.98), B2 = held(cam, MG, "ledger", 0.98);
-    return { light: "office", dof: 0.15, focus: head(BK), key: Rm(1.6, 2.6, 0.5), cam,
-      roomSign: { text: "DIAMOND MINING CO.", sub: "OFFICE", p: Rm(0.6, 2.55, ROOM.z1 - 0.06), w: 2.4 },
-      people: [P("banker", BK, "firm", 0.4, { hw: B1.hw }), P("manager", MG, "nervous", -0.3, { hw: B2.hw })],
-      cards: [B1.card, B2.card], grips: [...B1.grips, ...B2.grips],
-      subjects: [["the bill", B1.card.p, 0.1], ["the banker", head(BK), 0.25], ["the manager", head(MG), 0.25]] }; },
-  // Then, on a single night in January 1919...: plant 1 at night under the stars, quiet, its brown planks and its sign as by day;
-  // a first glow in its windows at the end (Crater review 2: a warm lamp washed the walls lilac; the sorting table is put away)
-  night: (s, f) => { const u = u01(s, f);
-    return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: [[add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]],
-      cam: mv(s, f, { pos: add(P1F, 3.0, 2.2, -38), look: add(P1F, 0.2, 6.4, 5), fov: 46, roll: 0.02 }, { pos: add(P1F, 2.4, 2.2, -36.5), look: add(P1F, 0.2, 6.4, 5), fov: 46, roll: -0.02 }),
-      subjects: [["the plant", add(P1F, 0, 4, 0), 3], ["the sign", add(P1F, 0, 6.7, -0.1), 0.5]] }; },
-  // ...fires tore through two rival diamond plants.: both plants burning in one high picture, one above the other: plant 1
-  // (brown planks, DIAMOND MINING CO.) near and low, filling the width; its rival plant 2 (barn red, green roof, OZARK DIAMOND
-  // MINES) across the yard above it;
-  // flames out of the windows and along the roofs, soft at their bases, the smoke dark (Crater review 2)
-  fire: (s, f) => { const a = firePlant(0, f, 1), b = firePlant(1, f, 1.1);
-    return { light: "night", dof: 0, focus: add(P1F, 10, 4, 30), glow: 1, fire: [...a.flames, ...b.flames],
-      pools: [{ p: add(P1F, 0, 0, -6), r: 13, k: 0.6 }, { p: add(P2F, 0, 0, -5), r: 11, k: 0.6 }],
-      smoke: [...smokeFrom([add(P1F, 0, 13, 5), add(P1F, -4, 12, 4)], f, 1.2, 3), ...smokeFrom([add(P2F, 0, 12, 4)], f, 1.2, 3)],
-      fireLight: [[add(P1F, 0, 6, -7), 520], [add(P2F, 0, 6, -7), 520], [add(P1F, 10, 3, -22), 140]],
-      cam: mv(s, f, { pos: add(P1F, 0.4, 20, -37), look: add(P1F, 0.6, 0, 24), fov: 46, roll: 0.01 }, { pos: add(P1F, 0.6, 19.6, -36), look: add(P1F, 0.6, 0, 24), fov: 46, roll: -0.01 }),
-      subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(P2F, 0, 5, 3), 4], ["sign 1", add(P1F, 0, 6.7, -0.1), 0.3], ["sign 2", add(P2F, 0, 6.8, -0.1), 0.3]] }; },
-  // Buildings and machines burned, and many suspected arson.: the boiler house burning: flames over its roof and around the
-  // flywheel and the boiler under it, both machines dark and solid in the fire; the two owners in front on the left, side-on,
-  // facing the fire, near the lens on the left (Crater review 2: they faced away, the machines were washed out pink, the roof
-  // cut the flames)
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 1.45, ENGINE.z - 12.6), O2 = gF(ENGINE.x + 0.85, ENGINE.z - 11.9), fl = fireEngine(f);
-    return { light: "night", dof: 0.08, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
-      pools: [{ p: add(EN, 0, 0, -2.5), r: 6.5, k: 0.7 }, { p: add(EN, 0.8, 0, -9), r: 5, k: 0.7 }],
-      people: [P("own1", O1, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } }), P("own2", O2, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } })],
-      smoke: smokeFrom([add(EN, 0, 7, 1.5)], f, 0.8, 3),
-      fireLight: [[add(EN, 0.5, 2.0, -2.5), 120], [add(EN, 0, 5, 1), 90], [add(EN, 2, 2.5, -9), 40]],
-      cam: mv(s, f, { pos: add(EN, 0.7, 1.6, -19.2), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.6, 1.6, -18.6), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: -0.02 }),
-      subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
-  // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
-  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 0.35, -7.0), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.2, 0.35, -6.8), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
-    return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
-      shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
-      subjects: [["the worker", head(DG), 0.25], ["the blade", D.sh.b, 0.1]] }; },
-  // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone on his open palm at his
-  // chest, grinning; from low, against the sky (Crater review 2: the stone floated at his ear, in the same setup as shot 5)
-  bigstone: (s, f) => { const hd = add(DG, -0.26, 1.05, -0.22);
-    return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, 0.0, 0.06, -0.05), s: 0.13, spark: 0.5 }], gemShadow: undefined,
-      cam: mv(s, f, { pos: add(DG, 0.7, 1.3, -3.1), look: add(DG, -0.1, 1.22, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.64, 1.3, -2.98), look: add(DG, -0.1, 1.22, 0), fov: 46, roll: -0.01 }),
-      subjects: [["the big diamond", add(hd, 0.0, 0.06, -0.05), 0.1], ["the worker", head(DG), 0.25]] }; },
-  // Still, the mining never paid.: plant 1 by day, its door boarded up with a CLOSED sign, the company's sign whole above it;
-  // the manager standing by the door, worried (Crater review 2: the sign ran off both frame edges)
-  closed: (s, f) => { const MG = add(P1F, -0.75, 0, -31.6);
-    return { light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true, people: [P("manager", MG, "nervous", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: add(P1F, -0.7, 1.2, -36.5), look: add(P1F, -0.5, 3.6, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, -0.5, 1.2, -36.0), look: add(P1F, -0.4, 3.6, 0), fov: 46, roll: 0.02 }),
-      subjects: [["the closed sign", add(P1F, 0, 1.75, -0.14), 0.3], ["the company sign", add(P1F, 0, 6.7, -0.1), 0.3], ["the manager", head(MG), 0.25]] }; },
-  // Years later, a federal investigation alleged...: the Department of Justice (its name on the wall): the investigator by the
-  // window, holding up his report, serious (Crater review 2: he looked frightened; the window was a blank glowing panel)
-  probe: (s, f) => { const IV = Rm(1.55, 0, 2.6);
-    const cam = mv(s, f, { pos: Rm(0.2, 1.6, -1.2), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: 0.02 }, { pos: Rm(0.3, 1.6, -1.0), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: -0.02 }), H = held(cam, IV, "report", 0.98);
-    return { light: "office", dof: 0.2, focus: head(IV), key: Rm(2.4, 2.6, 2.0), cam,
-      roomSign: { text: "DEPARTMENT OF JUSTICE", p: Rm(1.3, 2.62, ROOM.z1 - 0.06), w: 1.5, bg: "#1e2a3e", fg: "#f2e6c4" },
-      people: [P("inv", IV, "smile", 0, { hw: H.hw })], cards: [H.card], grips: H.grips,
-      subjects: [["the investigator", head(IV), 0.25], ["the report", H.card.p, 0.1]] }; },
-  // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
-  // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
-  // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.3, 0, ROOM.z1 - 0.95), S2 = Rm(-1.5, 0, ROOM.z1 - 0.9), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
-    return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5),
-      people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: Rm(-0.38, 1.45, -3.4), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(-0.38, 1.45, -3.25), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: -0.01 }),
-      subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25]] }; },
-  // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
-  // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
-  // investigator, paper and room as shot 19); in the yard in front of plant 1, seen from the plant's side
-  sabotage: (s, f) => { const A = add(P1F, -3.0, 0, -12.2), Bw = add(P1F, -4.1, 0, -12.3);
-    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), 0.1, 1.45, 4.6), look: add(L3(A, Bw, 0.5), 0.25, 1.05, -1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), 0.15, 1.45, 4.4), look: add(L3(A, Bw, 0.5), 0.25, 1.05, -1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
-    return { light: "night", dof: 0.15, focus: head(L3(A, Bw, 0.5)), cam, key: add(L3(A, Bw, 0.5), 0, 4.5, 5), fireLight: [[add(L3(A, Bw, 0.5), -1.0, 3.5, 4), 14]],
-      people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: 0 }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: 0 })],
-      cards: [C1.card], grips: [C1.a, C1.b],
-      subjects: [["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
-  // In 1972, Arkansas bought...: the state's official on the field holding up the signed deed (DEED, STATE OF ARKANSAS, a red
-  // seal) in both hands, the farmhouse behind; deed and seal well above the captions (Crater review 2)
-  deed: (s, f) => { const cam = mv(s, f, { pos: add(OFF, 0.05, 1.5, -4.7), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: 0.02 }, { pos: add(OFF, -0.05, 1.5, -4.5), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: -0.01 }), H = held(cam, OFF, "deed", 1.02);
-    return { light: "today", dof: 0.15, focus: head(OFF), cam, people: [P("official", OFF, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
-      subjects: [["the official", head(OFF), 0.25], ["the deed", H.card.p, 0.1], ["the seal", add(H.card.p, 0, -0.12, 0), 0.03]] }; },
-  // ...the land and turned it into a state park.: the new park sign whole across the top of the frame, the ranger in front of
-  // it, close and big, waving visitors in; the camera slides along the road (Crater review 2: a side-on ranger with no arms,
-  // under the captions, the lower third empty road)
-  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + 2.75, PSIGN.z - 0.7), u = u01(s, f);
-    return { light: "today", dof: 0.1, focus: head(RG), people: [P("ranger", RG, "smile", 0, { heading: PI, wave: 1 })],
-      cam: { pos: add(SG, 0.55 - 0.4 * u, -0.6, -13.6), look: add(SG, 0.9 - 0.15 * u, -0.75, 0), fov: 46, roll: 0.02 - 0.03 * u },
-      subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25]] }; },
-  // Today, anyone can pay a small fee...: at the park's fee booth (PARK ADMISSION over its window): the visitor hands his money
-  // over the counter and the ranger hands him his ticket, all four hands above the counter (Crater review 2: the visitor
-  // handed over a ticket; no money; the clerk's hands were hidden)
-  fee: (s, f) => { const RG = gF(BOOTH.x + 0.15, BOOTH.z - 0.25), DD = gF(BOOTH.x - 0.95, BOOTH.z - 0.75);
-    const cam = mv(s, f, { pos: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.75, -6.5), look: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.5, 1), fov: 54, roll: 0.02 }, { pos: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.08, 1.75, -6.3), look: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.5, 1), fov: 54, roll: -0.02 });
-    const C1 = swap(cam, DD, RG, "cash", 1.2, 1.1), T1 = swap(cam, DD, RG, "ticket", 1.03, 1.15);
-    return { light: "today", dof: 0.2, focus: head(RG), cam, people: [P("ranger", RG, "smile", -0.4, { hw: [C1.b, T1.b], heading: PI, noCast: true }), P("dad", DD, "smile", 0.4, { hw: [C1.a, T1.a], noCast: true, heading: PI })],
-      cards: [C1.card, T1.card], grips: [C1.a, C1.b, T1.a, T1.b],
-      subjects: [["the ranger", head(RG), 0.25], ["the visitor", head(DD), 0.25], ["the money", C1.card.p, 0.05], ["the ticket", T1.card.p, 0.03], ["the booth sign", Fm(BOOTH.x, 2.29, BOOTH.z - 0.05), 0.2]] }; },
-  // ...dig in the dirt, and keep whatever they find.: a couple in the field, from low: the father behind in profile digging (blade
-  // in, a load out) beside his heap; the mother kneeling near the lens with the stone they found in her open palm at her chest;
-  // the blade, the hole and the stone all above the captions (Crater review 2)
-  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-2.0, 2.0), 0, 0.95, 0), look: add(gF(-2.4, 8.2), 0, 0.36, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-2.05, 2.2), 0, 0.95, 0), look: add(gF(-2.45, 8.2), 0, 0.36, 0), fov: 48, roll: -0.02 });
-    const D = digSide(DAD, u, cam, false), kh = add(MOM, -0.22, 0.62, -0.34);
-    return { light: "today", dof: 0.15, focus: head(DAD), cam,
-      people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { mode: "kneel2", hw: [kh], heading: PI })],
-      shovels: [D.sh], heaps: [{ p: add(D.g, camRight(cam)[0] * 1.2, -0.02, 0.3), r: 0.36 }],
-      gems: [{ p: add(kh, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }],
-      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM, 1.1), 0.25], ["the stone", kh, 0.05], ["the blade", D.sh.b, 0.1]] }; },
-  // Visitors have found tens of thousands of diamonds.: four visitors side by side across the field, each big in frame and
-  // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
-  // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
-  // held at the ears like phones, tools that read as rings)
-  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.15, 3.2), 0, 1.75, 0), look: add(gF(-3.15, 10.2), 0, 0.72, 0), fov: 46, roll: 0.02 }, { pos: add(gF(-3.1, 3.4), 0, 1.72, 0), look: add(gF(-3.1, 10.2), 0, 0.72, 0), fov: 46, roll: -0.01 });
-    const A5 = gF(-1.85, 10.4), A2 = gF(-2.7, 10.0), A4 = gF(-3.55, 10.1), A1 = gF(-4.5, 10.5);
-    const d1 = digSide(A1, (u * 1.4) % 1, cam, false), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.6, -0.32), h2 = add(A2, -0.22, 0.62, -0.24), h5 = add(A5, -0.26, 0.92, -0.22);
-    const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }), P("mom", A2, "smile", 0.5, { mode: "kneel2", hw: [h2], heading: PI }),
-      P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.25, 0.03, 0), add(sv, 0.25, 0.03, 0)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
-    const glints: V3[] = [[-0.2, 8.2], [1.6, 8.8], [-1.2, 8.0], [0.6, 7.6], [2.0, 9.6]].map(([x, z]) => add(gF(x - 2.55, z), 0, 0.012, 0));
-    return { light: "today", dof: 0, focus: gF(0, 10), people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: 0.2 }, cam,
-      heaps: [{ p: add(d1.g, camRight(cam)[0] * 1.1, -0.02, 0.4), r: 0.34 }],
-      gems: [{ p: add(h2, 0, 0.022, -0.04), s: 0.04, spark: 1.3 }, { p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.03, 0), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.03, 0.05), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
-      subjects: ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, q.mode ? 0.9 : 1.5), 0.25] as [string, V3, number]) }; },
-  // So... was it bad luck... or sabotage?: Huddleston on his field again (1906), friendly, right of centre (his brim left of the
-  // Like column); the subscribe card over the open ground left of him, held to the last frame
-  // (Crater review 2: the mascot's feet at about 57 % on the ground with open sky behind his head and shoulders: the camera is
-  // high and nearly level, so the horizon sits at about 44 %, and Huddleston stands further off, right of centre, his head under
-  // the card)
-  end: (s, f) => { const hold: Cam = { pos: add(HEND, 0.41, 2.1, -6.8), look: add(HEND, 0.41, 1.755, 0), fov: 46, roll: 0 };
-    const cam = move({ ...hold, pos: add(hold.pos, 0.3, 0.05, -0.3) }, hold, f, s.a, s.a + 30);
-    return { light: "day", dof: 0.2, focus: head(HEND), cam, people: [P("hud", HEND, "smile", 0, { heading: PI, noCast: true })], subjects: [["Huddleston", head(HEND), 0.25]] }; },
+  // He survived a bullet / and typhoid in the / Civil War...: three pictures of the young soldier (one face per picture, the same
+  // man, his left hand bandaged in all three): A his bandaged hand held up, B on his fever cot under the TYPHOID FEVER chart,
+  // C in Union blue under the flag. Whips at 37 and 58 (caption-group starts)
+  hook: (s, f) => {
+    if (f < 37) { const C = Rm(-1.7, 0, 1.4), hl = add(C, 0.3, 1.02, -0.25);
+      const cam = move({ pos: add(C, 0.3, 0.95, -5.3), look: add(C, 0.05, 0.5, 0), fov: 42, roll: 0.01 }, { pos: add(C, 0.2, 0.95, -5.0), look: add(C, 0.05, 0.5, 0), fov: 42, roll: -0.01 }, f, 0, 36);
+      return { light: "ward", dof: 0.25, focus: head(C), cam, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "firm", 0, { hw: [hl], bandage: "l", heading: PI })],
+        subjects: [["the soldier", head(C), 0.25], ["his bandaged hand", hl, 0.06]] }; }
+    if (f < 58) { const C = COTC(), [cx, cz] = COTS[0];
+      const cam = move({ pos: Rm(cx + 0.2, 1.5, cz - 5.6), look: Rm(cx - 0.4, 0.45, cz), fov: 42, roll: -0.01 }, { pos: Rm(cx + 0.15, 1.5, cz - 5.3), look: Rm(cx - 0.4, 0.45, cz), fov: 42, roll: 0.01 }, f, 37, 57);
+      return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "nervous", -0.3, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
+        subjects: [["the soldier", add(C, 0, 0.9, 0), 0.25], ["the fever chart", Rm(cx - 0.85, 1.62, 3.97), 0.1]] }; }
+    const C = Rm(1.25, 0, 2.7);
+    const cam = move({ pos: add(C, -0.4, 1.0, -6.0), look: add(C, 0.1, 0.72, 0), fov: 44, roll: 0.01 }, { pos: add(C, -0.3, 1.0, -5.7), look: add(C, 0.1, 0.72, 0), fov: 44, roll: -0.01 }, f, 58, 84);
+    return { light: "office", dof: 0.2, focus: head(C), cam, key: Rm(1.6, 2.6, -0.5), people: [P("soldier", C, "firm", 0, { bandage: "l", heading: PI })],
+      subjects: [["the soldier", head(C), 0.25], ["the flag", Rm(1.7, 2.3, 3.97), 0.2]] };
+  },
+  // ...and died over fifty years later, in the shade of his own wagon.: his wagon standing alone under the red rocks, its horse
+  // tied behind; the camera comes down from high to the ground into the shade under the bed, where his hat lies (never him)
+  empty: (s, f) => { const w = WP(), hat = add(w, 0.1, 0.0, 0.25);
+    const cam = mv(s, f, { pos: add(w, -7, 7.5, -13), look: add(w, 0.4, 0.6, 0.5), fov: 40, roll: 0 }, { pos: add(w, 0.75, 0.5, -2.7), look: add(hat, -0.1, -0.05, 0), fov: 40, roll: 0 });
+    return { light: "day", dof: 0.1, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.05 }], rigCrop: true, subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
+  // His name was John J. Clark.: Clark, about seventy, standing beside his rig at a halt, front on, a calm friendly face
+  name: (s, f) => { const rp = rigOn(20), C = gD(20 - 0.2, roadZ(20) - 1.45);
+    const cam = mv(s, f, { pos: add(C, 0.05, 1.62, -3.85), look: add(C, 0.05, 1.33, 0.5), fov: 46, roll: 0.015 }, { pos: add(C, 0.25, 1.62, -3.55), look: add(C, 0.05, 1.33, 0.5), fov: 46, roll: -0.01 });
+    return { light: "day", dof: 0.2, focus: head(C), cam, people: [P("clark", C, "smile", 0, { heading: PI })], rig: { p: rp, yaw: YAW, moving: false, phase: 0 }, rigCrop: true,
+      subjects: [["Clark", head(C), 0.25]] }; },
+  // Born in Canada in 1844,: a farmhouse in Canada West: his mother kneeling at the cradle, the baby asleep in it, the HOME /
+  // CANADA WEST sampler on the plank wall, a window
+  born: (s, f) => { const M0 = Rm(CRADLE.x + 0.85, 0, CRADLE.z - 0.15), rim = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z - 0.1), rim2 = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z + 0.12);
+    const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.75, 1.55, CRADLE.z - 4.5), look: Rm(CRADLE.x + 0.6, 0.74, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.6, 1.5, CRADLE.z - 4.2), look: Rm(CRADLE.x + 0.6, 0.74, CRADLE.z), fov: 46, roll: -0.01 });
+    return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
+      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(-0.4, 1.0, 3.97), 0.2]] }; },
+  // ...he enlisted in a New York infantry regiment in 1862.: the recruiting office (its sign and the flag): the recruiting
+  // officer hands him his enlistment paper, both men's hands on it; the camera comes in from the room's width to the two of them
+  enlist: (s, f) => { const O = Rm(-0.45, 0, 1.45), Y = Rm(0.65, 0, 1.35);
+    const cam = mv(s, f, { pos: Rm(0.45, 1.75, -4.4), look: Rm(0.3, 1.55, 2.0), fov: 52, roll: 0.01 }, { pos: Rm(0.0, 1.45, -3.3), look: Rm(-0.05, 1.25, 1.4), fov: 46, roll: -0.01 });
+    const S2 = swap(cam, O, Y, "enlist", 1.0, 0.9);
+    return { light: "office", dof: 0.2, focus: head(L3(O, Y, 0.5)), cam, key: Rm(1.6, 2.6, -0.5),
+      people: [P("recruiter", O, "smile", 0.4, { hw: [S2.a], heading: PI }), P("young", Y, "smile", -0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
+      roomSign: { text: "RECRUITING OFFICE", sub: "NEW YORK VOLUNTEERS", p: Rm(0.62, 2.3, ROOM.z1 - 0.06), w: 1.2 },
+      subjects: [["the recruiter", head(O), 0.25], ["young Clark", head(Y), 0.25], ["the paper", S2.card.p, 0.05]] }; },
+  // He was shot in the hand, then caught typhoid fever.: the army hospital (its sign): Clark alone, sitting up on his cot, his
+  // left arm in a sling with the bandaged hand showing, unwell; the fever chart on the wall by his head; the camera arcs in
+  ward: (s, f) => { const [cx, cz] = COTS[0], C = COTC();
+    const cam = mv(s, f, { pos: Rm(cx + 0.9, 1.6, -3.3), look: Rm(cx - 0.35, 1.45, cz), fov: 48, roll: 0.01 }, { pos: Rm(cx - 0.35, 1.45, -2.1), look: Rm(cx - 0.4, 1.3, cz - 0.3), fov: 46, roll: -0.01 });
+    return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4),
+      people: [P("soldier", C, "nervous", -0.2, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
+      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.3, 2.7, ROOM.z1 - 0.06), w: 1.7 },
+      subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["the chart", Rm(cx - 0.85, 1.62, 3.97), 0.1]] }; },
+  // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag): Clark in uniform with a sergeant's
+  // three chevrons on each sleeve, holding up his discharge in both hands, glad
+  discharge: (s, f) => { const C = Rm(-0.15, 0, 1.7);
+    const cam = mv(s, f, { pos: Rm(-0.9, 1.3, -3.6), look: Rm(0.05, 1.25, 1.7), fov: 48, roll: -0.01 }, { pos: Rm(-0.45, 1.3, -2.9), look: Rm(0.25, 1.2, 1.7), fov: 46, roll: 0.01 });
+    const H = held(cam, C, "discharge", 0.95);
+    return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+      roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(1.2, 1.95, ROOM.z1 - 0.06), w: 1.5 },
+      subjects: [["Clark", head(C), 0.25], ["the discharge", H.card.p, 0.05]] }; },
+  // Then, in the summer of 1915,: Clark, about seventy, at the reins on his wagon's seat, close from the front quarter
+  setout: (s, f) => ({ ...drive(s, f, 150, "smile", [-4.2, 0.9, -3.1, 0, 0.72, 0, 40]), rigCrop: true }),
+  // ...he set out in a buckboard, a light open wagon,: the whole rig on the road from high on the front quarter, tracked
+  rig: (s, f) => { const st = drive(s, f, 146, "smile", SO); st.subjects!.push(["the wagon's bed", add(st.rig!.p, 0.5, 0.8, 0), 0.4]); return st; },
+  // ...from Bakersfield toward Salt Lake City.: at a halt, Clark holding his route map up in both hands, sky behind him
+  map: (s, f) => { const C = gD(-30.2, roadZ(-30.2) - 1.3);
+    const cam = mv(s, f, { pos: add(C, -0.5, 1.0, -3.3), look: add(C, -0.05, 0.88, 0.5), fov: 46, roll: -0.01 }, { pos: add(C, -0.3, 1.0, -3.05), look: add(C, -0.05, 0.88, 0.5), fov: 46, roll: 0.01 });
+    const H = held(cam, C, "map", 0.98);
+    return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+      subjects: [["Clark", head(C), 0.25], ["the map", H.card.p, 0.08]] }; },
+  // His way crossed the Nevada desert.: the rig coming down the dirt road toward us across the desert, from the front quarter
+  // and above the horse's head, so the horse never covers his face
+  desert: (s, f) => { const x = 110 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "firm", 0.2), sp = seatOf(rp);
+    const cam: Cam = { pos: add(sp, -19, 2.6, -10), look: add(sp, -1.2, -0.3, 0), fov: 30, roll: 0 };
+    return { light: "day", dof: 0, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
+      subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
+  // A rough dirt road ran through the red rocks there,: low on the rutted road between the red sandstone domes, the camera
+  // travelling along it
+  road: (s, f) => { const u = u01(s, f), X = 352 - 6 * u;
+    const cam: Cam = { pos: Ds(X, 2.2 + 0.6 * u, roadZ(X) - 1.0), look: Ds(X - 70, 2.5, roadZ(X - 70) + 1.5), fov: 46, roll: 0 };
+    return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 40, roadZ(X - 40)), 1]] }; },
+  // ...part of the Arrowhead Trail. Summer highs there usually: high over the trail, Clark's rig small on it among the domes;
+  // the camera rises
+  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); return st; },
+  // ...pass 100 degrees.: close on Clark at the reins under the high sun, facing forward on the seat
+  heat: (s, f) => ({ ...drive(s, f, 40, "firm", [-3.1, 0.95, -2.3, 0, 0.8, 0, 40], 0.1), rigCrop: true }),
+  // In what is now Valley of Fire, he stopped.: high over the valley's red domes, the rig turning off the road and rolling to a
+  // halt at the spot
+  valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.85), x = WAG.x + 4 * (1 - k), zk = smooth(k * 1.2), z = roadZ(x) + (WAG.z - roadZ(x)) * zk;
+    const vz = (WAG.z - roadZ(x)) * 1.2 * 6 * Math.max(0, k * 1.2) * Math.max(0, 1 - k * 1.2) + 0.0001, yaw = k > 0.98 ? YAW : Math.atan2(-vz, -4);
+    const rp = gD(x, z), d = driver(rp, "firm", 0.1, yaw), sp = seatOf(rp, yaw);
+    const cam = mv(s, f, { pos: add(WP(), -7, 4.6, -17), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 }, { pos: add(WP(), -6.4, 4.4, -16.2), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 });
+    return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw, moving: k < 0.98, phase: x / -1.7, reins: d.hands }, rigCrop: true,
+      subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
+  // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring,
+  // both hands on the rope, his horse behind him
+  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.62, WAG.z - 0.5), u = u01(s, f);
+    const h1 = add(ring, 0.05, 0.03 + 0.04 * Math.sin(u * 9), -0.03), h2 = add(ring, 0.2, 0.06 - 0.03 * Math.sin(u * 9), -0.02);
+    const cam = mv(s, f, { pos: add(w, 1.8, 1.7, -9.6), look: add(w, 2.0, 1.0, 0), fov: 42, roll: 0.01 }, { pos: add(w, 1.6, 1.7, -9.2), look: add(w, 2.0, 1.0, 0), fov: 42, roll: -0.01 });
+    return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], rig: { ...PARKED()!, tieBack: 3.2 }, rigCrop: true,
+      subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
+  // ...wandered off, possibly looking for water.: Clark walking away from the wagon across the sand in profile, the way he
+  // faces; the wagon and the tied horse left behind him
+  wander: (s, f) => { const tt = t(f - s.a), v = 0.9, w = WP(), p = gD(WAG.x - 3.2 - v * tt, WAG.z - 2.4 - 0.1 * tt);
+    const q = P("clark", p, "nervous", 0, { side: { phase: ((tt * v) / 1.4) % 1, mirror: true } });
+    const cam: Cam = { pos: add(p, 0.6, 1.8, -9.5), look: add(p, 0.3, 1.0, 0), fov: 46, roll: 0 };
+    return { light: "day", dof: 0.05, focus: head(p), cam, people: [q], rig: PARKED(), rigCrop: true, subjects: [["Clark", head(p), 0.25]] }; },
+  // Eventually, he crawled under the buckboard, into its shade,: his way in, at ground level: the camera goes in under the wagon's
+  // bed, into its shade, and looks out from it at the glare (never him)
+  shade: (s, f) => { const w = WP();
+    const cam = mv(s, f, { pos: add(w, 0.05, 0.55, -4.6), look: add(w, 0.05, 0.3, 0), fov: 50, roll: 0 }, { pos: add(w, 0.05, 0.3, -0.35), look: add(w, 0.3, 0.32, 5), fov: 56, roll: 0 });
+    return { light: "day", dof: 0, cam, closeup: true, rig: PARKED(), rigCrop: true, subjects: [["the shade", add(w, 0.25, 0.32, 1.6), 0.3]] }; },
+  // ...and died there, presumably of thirst.: late in the day, low from the far side, the wagon against the low sun, its long
+  // shadow toward us; nobody
+  died: (s, f) => { const w = WP();
+    const cam = mv(s, f, { pos: add(w, -4.5, 1.1, 9.5), look: add(w, 0.6, 1.0, 0), fov: 40, roll: 0 }, { pos: add(w, -3.6, 1.2, 9.0), look: add(w, 0.6, 1.0, 0), fov: 40, roll: 0 });
+    return { light: "late", dof: 0, cam, rig: PARKED(), rigCrop: true, subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
+  // His body was found on June 30,: two riders on the road, stopped, looking at the wagon standing off the road ahead of them
+  found: (s, f) => { const w = WP(), u = u01(s, f), xr = 4.2 + 0.7 * (1 - smooth(u / 0.6)), walk = u < 0.6;
+    const cam = mv(s, f, { pos: Ds(3.6, 2.4, -16), look: Ds(3.1, 1.2, 2), fov: 44, roll: 0 }, { pos: Ds(3.3, 2.4, -15.5), look: Ds(3.0, 1.2, 2), fov: 44, roll: 0 });
+    return { light: "day", dof: 0, cam, rig: PARKED(),
+      mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: PI, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 0.9, roadZ(xr) + 1.3), yaw: PI, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
+      subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
+  // ...1915, several days later.: the two men on foot at a little distance from the wagon, side on, looking at it; their
+  // horses behind them
+  finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 3.7, WAG.z - 1.5), A2 = gD(WAG.x - 4.3, WAG.z - 0.1);
+    const cam = mv(s, f, { pos: add(w, -3.6, 1.5, -8.4), look: add(w, -2.9, 1.1, 0), fov: 44, roll: 0 }, { pos: add(w, -3.9, 1.5, -8.1), look: add(w, -3.0, 1.1, 0), fov: 44, roll: 0 });
+    return { light: "day", dof: 0.05, focus: head(A1), cam, rig: PARKED(), rigCrop: true,
+      people: [P("finder1", A1, "firm", 0, { side: { phase: 0, mirror: false, stand: true } }), P("finder2", A2, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
+      subjects: [["the first man", head(A1), 0.25], ["the second man", head(A2), 0.25]] }; },
+  // There was no park here then.: high over the empty valley, the rough road running through the domes, no one in sight
+  nopark: (s, f) => { const u = u01(s, f);
+    const cam: Cam = { pos: Ds(-120 + 14 * u, 34, -70), look: Ds(20, 0, 40), fov: 48, roll: 0 };
+    return { light: "day", dof: 0, cam, subjects: [["the road", gD(-20, 0), 2]] }; },
+  // Decades later, it became Nevada's first state park.: today, the park's entrance sign set back from the paved road, a ranger
+  // standing whole beside it, his hand on its corner
+  statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x + PSIGN.w / 2 + 0.7, PSIGN.z - 0.75), corner = Ds(PSIGN.x + PSIGN.w / 2 + 0.05, y0 + 1.1, PSIGN.z - 0.2);
+    const cam = mv(s, f, { pos: Ds(PSIGN.x + 5.4, 1.55, PSIGN.z - 10.4), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: 0.01 }, { pos: Ds(PSIGN.x + 5.3, 1.55, PSIGN.z - 9.9), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: -0.01 });
+    return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.3, { hw: [corner], heading: PI })],
+      subjects: [["the sign", Ds(PSIGN.x, y0 + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
+  // Today, the park road runs right past the spot,: today, low beside the paved road, the memorial and the marker at the
+  // roadside by the spot, the road running on past them between the rocks
+  roadtoday: (s, f) => { const u = u01(s, f);
+    const cam: Cam = { pos: Ds(24 - 3 * u, 1.4, -7.5), look: Ds(-2.5, 0.9, 7.5), fov: 36, roll: 0 };
+    return { light: "today", dof: 0, cam, subjects: [["the memorial", Ds(MEM.x, groundY(MEM.x, MEM.z) + 1.2, MEM.z), 0.4]] }; },
+  // ...and a memorial stands beside it.: a visitor at the memorial, his hat taken off and held at his chest
+  memorial: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 1.0, MEM.z - 0.9);
+    const cam = mv(s, f, { pos: add(m, -1.9, 1.45, -5.4), look: add(m, -0.55, 1.15, 0), fov: 44, roll: 0.01 }, { pos: add(m, -1.3, 1.45, -5.0), look: add(m, -0.55, 1.15, 0), fov: 44, roll: -0.01 });
+    const hh = heldHat(cam, V0, 1.0), r = camRight(cam), hands: V3[] = [add(hh.p, -r[0] * 0.2, 0.02, -r[2] * 0.2), add(hh.p, r[0] * 0.2, 0.02, r[2] * 0.2)];
+    return { light: "today", dof: 0.08, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.4, { hw: hands, heading: PI })], hats: [undefined, hh],
+      subjects: [["the memorial", add(m, 0, 1.4, 0), 0.4], ["the visitor", head(V0), 0.25]] }; },
+  // The park's marker reads: In Memory of Sergeant John J. Clark.: a ranger beside the marker, his hand on its post, the
+  // board's heading readable; the camera arcs round in front of it
+  marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x + MARK.w / 2 + 0.55, MARK.z - 0.45), post = Ds(MARK.x + MARK.w / 2 - 0.05, y0 + 1.0, MARK.z - 0.1);
+    const cam = mv(s, f, { pos: add(mk, 1.5, 0.35, -6.3), look: add(mk, 0.45, -0.05, 0), fov: 46, roll: 0.01 }, { pos: add(mk, 1.0, 0.35, -5.9), look: add(mk, 0.45, -0.05, 0), fov: 46, roll: -0.01 });
+    return { light: "today", dof: 0.08, focus: mk, cam, people: [P("ranger", R0, "firm", 0.5, { hw: [post], heading: PI })], subjects: [["the marker", add(mk, 0, 0.2, 0), 0.3], ["the ranger", head(R0), 0.25]] }; },
+  // Would you have stayed with the wagon... or gone looking: 1915, late in the day: Clark standing beside his halted rig,
+  // looking out over the desert, his face serious
+  question: (s, f) => { const w = WP(), C = gD(WAG.x - 19.5, WAG.z - 1.2);
+    const cam = mv(s, f, { pos: add(w, -24.6, 1.45, -0.6), look: add(C, 0.6, 1.0, 0.3), fov: 44, roll: -0.01 }, { pos: add(w, -24.3, 1.45, -0.8), look: add(C, 0.6, 1.0, 0.3), fov: 44, roll: 0.01 });
+    return { light: "late", dof: 0.1, focus: head(C), cam, people: [P("clark", C, "firm", -0.4, { heading: -PI / 2 })], rig: PARKED(),
+      subjects: [["Clark", head(C), 0.25]] }; },
+  // the end card (a quiet one over a death): today, the visitor standing by the memorial, hat in hand, right of centre; open sky
+  // on the left for the mascot, who stands still and respectful (no slap, no grin)
+  end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.95, MEM.z - 0.8), u = u01(s, f);
+    const cam: Cam = { pos: add(m, 0.9 - 0.3 * u, 0.9, -6.4), look: add(m, -0.6, 1.75, 0), fov: 46, roll: 0 };
+    const hh = heldHat(cam, V0, 1.0), r = camRight(cam), hands: V3[] = [add(hh.p, -r[0] * 0.2, 0.02, -r[2] * 0.2), add(hh.p, r[0] * 0.2, 0.02, r[2] * 0.2)];
+    return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh],
+      subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
 };
-/** a burning plant: flames bursting out of every front window (their bases at the sill, licking up the wall) and a row of big
- *  flames along the roof, set toward the camera so the roof never cuts their soft bases (Crater review 2: flames cut by the
- *  roof line drew hard straight bases); k = 0 plant 1, 1 plant 2 */
-const firePlant = (k: number, f: number, sz: number) => { const P = k === 0 ? PLANT1 : PLANT2, { hw, d, h, yaw } = P, c = Math.cos(yaw), sn = Math.sin(yaw), base = gF(P.x, P.z);
-  const at = (x: number, y: number, z: number): V3 => add(base, x * c + z * sn, y, -x * sn + z * c);
-  const flames: { p: V3; s: number; toCam?: number }[] = [];
-  const wxs = [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8);
-  wxs.forEach((wx, i) => [2.0, 5.2].forEach((wy, j) => { const q = i * 2 + j; flames.push({ p: at(wx, wy - 0.72, -0.4), s: sz * (j ? 1.2 : 2.1) * (0.8 + 0.3 * Math.abs(Math.sin(q * 2.1 + f * 0.07))), toCam: 0.3 }); }));
-  // plant 1 (near, low in the picture) burns along its right half only, so its roof fire never hides plant 2 behind it
-  const n = k === 0 ? 5 : 9, x0 = -hw + 0.8, x1 = k === 0 ? -0.5 : hw - 0.8;
-  for (let q = 0; q < n; q++) { const x = x0 + (q * (x1 - x0)) / (n - 1); flames.push({ p: at(x, h + 0.2 + 0.9 * Math.sin((q / (n - 1)) * PI), d * 0.3), s: sz * (k === 0 ? 4.0 : 5.0) + sz * 1.6 * Math.abs(Math.sin(q * 1.7 + k + f * 0.05)), toCam: 7 }); }
-  return { flames }; };
-/** the boiler house burning: flames over its roof (in front of the roof's edge, so nothing cuts them) and low round the
- *  flywheel and the boiler under it, their bases soft on the ground; the machines stay dark and solid (Crater review 2) */
-const fireEngine = (f: number) => { const ex = ENGINE.x, ez = ENGINE.z;
-  const roof = [-2.8, -1.2, 0.4, 2.0, 3.0].map((dx, i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez - 2.3), 0, 3.85, 0), s: 2.8 + 0.8 * Math.abs(Math.sin(i * 1.9 + f * 0.08)), toCam: 0.7 }));
-  // low flames at the flywheel's foot and along the top of the boiler, set a little toward the lens so the iron stays solid behind them
-  const low = [[-2.6, 0.3, 0, 1.6, 0.2], [-0.7, 0.1, 0, 1.7, 0.2], [0.5, 0.7, 2.05, 1.3, 1.0], [1.6, 0.7, 2.1, 1.2, 1.0], [2.6, 0.7, 2.05, 1.1, 1.0]].map(([dx, dz, y, sz, tc], i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez + dz), 0, y, 0), s: sz + 0.4 * Math.abs(Math.sin(i * 2.3 + f * 0.09)), toCam: tc }));
-  return [...roof, ...low]; };
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = 0.0032 * Math.min(d, 60) * loop;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
-/** a sideways blur on the cuts that whip */
-const WHIP = new Set(["walk", "deal", "town", "sorting", "night", "dig", "probe", "deed", "fee"]);
-export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
+/** a sideways blur on the cuts that whip (none over the death or the memorial), and inside the opening at its two new pictures */
+const WHIP = new Set(["name", "setout", "desert", "heat"]);
+const HOOK_WHIPS = [37, 58];
+export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0,
+  s.g === "hook" ? Math.max(...HOOK_WHIPS.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3))) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
-const DARK = "#2f2a3a", RED = "#e0332e", GREEN = "#2f7a4a";
+const DARK = "#2f2a3a", RED = "#c0402a";
 /** a pill's red second line: big enough to read on a phone */
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
-  { key: "1906", kind: "stamp", text: "AUGUST 1906", f0: W(1, "august"), f1: B("walk"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true },
-  { key: "36000", kind: "stamp", text: "$36,000", f0: W(3, "$36,000"), f1: B("deal"), y: 21.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 140 },
-  { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
-  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 21.5, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "1972", kind: "stamp", text: "1972", f0: W(11, "1972"), f1: W(11, "arkansas"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "clark", kind: "pill", text: "JOHN J. CLARK", sub: "civil war veteran", f0: S("name"), f1: B("name"), y: 21, size: 80, tail: true },
+  { key: "1844", kind: "stamp", text: "CANADA, 1844", f0: W(2, "canada"), f1: B("born"), x: 57, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "1862", kind: "stamp", text: "1862", f0: W(2, "1862."), f1: B("enlist"), x: 70, y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1863", kind: "stamp", text: "1863", f0: W(4, "1863,"), f1: B("discharge"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1915", kind: "stamp", text: "1915", f0: W(5, "1915,"), f1: B("setout"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "trail", kind: "pill", text: "ARROWHEAD TRAIL", sub: "l.a. to salt lake city", f0: W(7, "arrowhead"), f1: B("trail"), y: 21, size: 76 },
+  { key: "100", kind: "stamp", text: "100°F+", f0: W(8, "100"), f1: B("heat"), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 150 },
+  { key: "vof", kind: "pill", text: "VALLEY OF FIRE", sub: "nevada", f0: W(9, "valley"), f1: B("valley"), y: 21, size: 80 },
+  { key: "found", kind: "stamp", text: "JUNE 30, 1915", f0: W(12, "june"), f1: B("finders"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
     const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
-/** caption words that something on screen already says are left out of the captions: the town sign says KIMBERLEY while
- *  "Kimberley," is spoken; the park sign says STATE PARK while "a state park." is spoken */
-export const CAPTION_MUTE: [number, number][] = [[Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
-void FIELD; void HOUSE; void DESK; void PLANT1;
+/** caption words that something on screen already says are left out of the captions: the entrance sign says STATE PARK while
+ *  "state park." is spoken; the marker's board says IN MEMORY OF SERGEANT JOHN J. CLARK while those words are spoken */
+export const CAPTION_MUTE: [number, number][] = [[Wc(13, "state"), B("statepark")], [Wc(15, "in"), B("marker")]];
+void DESK; void L3; void head; void PSIGN; void ROOM;

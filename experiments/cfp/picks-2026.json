@@ -1,0 +1,24 @@
+{
+ "about": "The real 2026-27 College Football Playoff bracket, game by game, for the playoff picks experiment (README-picks.md). Written by hand from the sources below. A side is a seeded team or the id of the game whose winner plays here. 'results' is filled in after each real game by the scorecard episodes; nothing in it is shown to a model.",
+ "sources": [
+  "experiments/cfp/season-2026/sources/wiki-playoff.txt (Wikipedia '2026-27 College Football Playoff', saved Dec 7 2026): dates, bowls, stadiums, which quarterfinal winners meet in which semifinal",
+  "experiments/cfp/season-2026/rankings.json (ESPN, CFP seedings of Dec 6 2026): the 12 seeds",
+  "https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-playoff-schedule-dates-tv-channel-sites (read Dec 9 2026): dates"
+ ],
+ "seeds": {"Georgia": 1, "Utah": 2, "Notre Dame": 3, "Wake Forest": 4, "Texas": 5, "Tennessee": 6, "Miami": 7, "BYU": 8,
+           "Indiana": 9, "Texas Tech": 10, "Iowa": 11, "Boise State": 12},
+ "games": [
+  {"id": "R1-8v9", "round": "first round", "date": "2026-12-18", "a": "BYU", "b": "Indiana", "site": "BYU's home stadium, Provo, Utah"},
+  {"id": "R1-6v11", "round": "first round", "date": "2026-12-19", "a": "Tennessee", "b": "Iowa", "site": "Tennessee's home stadium, Knoxville, Tennessee"},
+  {"id": "R1-5v12", "round": "first round", "date": "2026-12-19", "a": "Texas", "b": "Boise State", "site": "Texas's home stadium, Austin, Texas"},
+  {"id": "R1-7v10", "round": "first round", "date": "2026-12-19", "a": "Miami", "b": "Texas Tech", "site": "Miami's home stadium, Miami Gardens, Florida"},
+  {"id": "QF-FIESTA", "round": "quarterfinal", "date": "2026-12-30", "a": "Utah", "b": "R1-7v10", "site": "Fiesta Bowl, Glendale, Arizona"},
+  {"id": "QF-COTTON", "round": "quarterfinal", "date": "2027-01-01", "a": "Notre Dame", "b": "R1-6v11", "site": "Cotton Bowl, Arlington, Texas"},
+  {"id": "QF-PEACH", "round": "quarterfinal", "date": "2027-01-01", "a": "Georgia", "b": "R1-8v9", "site": "Peach Bowl, Atlanta, Georgia"},
+  {"id": "QF-ROSE", "round": "quarterfinal", "date": "2027-01-01", "a": "Wake Forest", "b": "R1-5v12", "site": "Rose Bowl, Pasadena, California"},
+  {"id": "SF-ORANGE", "round": "semifinal", "date": "2027-01-14", "a": "QF-PEACH", "b": "QF-ROSE", "site": "Orange Bowl, Miami Gardens, Florida"},
+  {"id": "SF-SUGAR", "round": "semifinal", "date": "2027-01-15", "a": "QF-FIESTA", "b": "QF-COTTON", "site": "Sugar Bowl, New Orleans, Louisiana"},
+  {"id": "FINAL", "round": "championship", "date": "2027-01-25", "a": "SF-ORANGE", "b": "SF-SUGAR", "site": "Las Vegas, Nevada"}
+ ],
+ "results": {}
+}
