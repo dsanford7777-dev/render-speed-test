@@ -8,8 +8,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, groundY, floorY, rockH, ROAD, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
-import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex } from "./cpaint";
+import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
+import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
@@ -47,11 +47,11 @@ const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.
  *  smeared down it), then the road */
 const groundMat = (k: number, amp: number) => { const m = lam("clGround", () => ({ vertexColors: true }));
   m.onBeforeCompile = (sh) => { sh.uniforms.uPaved = ROADU.uPaved;
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSgP; varying vec3 vSgN;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSgP = (modelMatrix * vec4(transformed, 1.0)).xyz; vSgN = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSgP; varying vec3 vSgN; attribute float aRock; varying float vRock;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSgP = (modelMatrix * vec4(transformed, 1.0)).xyz; vSgN = normalize(mat3(modelMatrix) * objectNormal); vRock = aRock;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
 uniform float uPaved;
-varying vec3 vSgP; varying vec3 vSgN;
+varying vec3 vSgP; varying vec3 vSgN; varying float vRock;
 float sgH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float sgN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(sgH(i), sgH(i + vec2(1.0, 0.0)), f.x), mix(sgH(i + vec2(0.0, 1.0)), sgH(i + vec2(1.0, 1.0)), f.x), f.y); }
 float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p = R * p * 2.3 + 7.1; n += 0.3 * sgN(p); p = R * p * 2.3 + 3.7; n += 0.2 * sgN(p); return n; }`)
@@ -60,21 +60,41 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
     float n = sgF(vSgP.zy * kk) * b.x + sgF(vSgP.xz * kk) * b.y + sgF(vSgP.xy * kk) * b.z;
     float n2 = sgF(vSgP.zy * kk * 6.1 + 3.1) * b.x + sgF(vSgP.xz * kk * 6.1 + 3.1) * b.y + sgF(vSgP.xy * kk * 6.1 + 3.1) * b.z;
     diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.5).toFixed(3)} * (n2 - 0.5) * 2.0; }
+  // the domes' Aztec sandstone (Clark review 1: "a featureless orange haze"): broad pale and deep-red patches, soft swirled
+  // cross-bedding (bands warped hard by noise, never ruled), round dark pockets with pale rims (the honeycomb weathering),
+  // all in world space, triplanar, faded in with the rock amount
+  if (vRock > 0.01) { vec3 b = pow(abs(normalize(vSgN)), vec3(4.0)); b /= (b.x + b.y + b.z);
+    vec2 pa = vSgP.zy, pb = vSgP.xz, pc = vSgP.xy;
+    float big = sgF(pa * 0.035) * b.x + sgF(pb * 0.035) * b.y + sgF(pc * 0.035) * b.z;
+    float wrp = sgF(pa * 0.06 + 2.0) * b.x + sgF(pb * 0.06 + 2.0) * b.y + sgF(pc * 0.06 + 2.0) * b.z;
+    float band = sin(vSgP.y * 0.55 + wrp * 9.0 + 2.5 * sin(vSgP.x * 0.02 + vSgP.z * 0.015));
+    float bandK = smoothstep(0.35, 0.95, band) * (0.6 + 0.4 * big);
+    float pk = sgN(pa * 0.45) * b.x + sgN(pb * 0.45) * b.y + sgN(pc * 0.45) * b.z;
+    float pk2 = sgN(pa * 1.1 + 5.0) * b.x + sgN(pb * 1.1 + 5.0) * b.y + sgN(pc * 1.1 + 5.0) * b.z;
+    float hole = smoothstep(0.80, 0.88, pk) + 0.7 * smoothstep(0.84, 0.9, pk2), rim = smoothstep(0.7, 0.8, pk) - smoothstep(0.8, 0.86, pk);
+    vec3 rc = diffuseColor.rgb;
+    rc = mix(rc, rc * vec3(1.32, 1.18, 1.1), 0.55 * smoothstep(0.45, 0.8, big));
+    rc = mix(rc, rc * vec3(0.72, 0.6, 0.58), 0.45 * smoothstep(0.55, 0.2, big));
+    rc = mix(rc, rc * vec3(1.25, 1.2, 1.12), 0.45 * bandK);
+    rc = mix(rc, rc * vec3(1.15, 1.1, 1.05), 0.6 * rim);
+    rc = mix(rc, rc * vec3(0.42, 0.3, 0.3), 0.85 * clamp(hole, 0.0, 1.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, rc, vRock); }
   ${ROADGLSL}`); };
-  m.customProgramCacheKey = () => "clGroundSm"; return m; };
+  m.customProgramCacheKey = () => "clGroundSm2"; return m; };
 
 /** the ground's colour (set-local x, z): pinkish sand on the floor, the domes' red sandstone above it (deep red and orange
  *  mottled in broad round patches, paler on the rounded tops), blended over metres */
 const SAND = new THREE.Color("#d8ae88"), SAND2 = new THREE.Color("#cf9c78"), RED = new THREE.Color("#c2552e"), RED2 = new THREE.Color("#a8432a"), PALE = new THREE.Color("#dc9a68");
 const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-const groundCol = (x: number, z: number, out: THREE.Color) => {
+const groundCol = (x: number, z: number, out: THREE.Color): number => {
   out.copy(SAND).lerp(SAND2, 0.5 + 0.5 * Math.sin(x * 0.031 + z * 0.023) * Math.sin(z * 0.041 - x * 0.017));
   const h = rockH(x, z), k = sstep(0.2, 2.4, h + 0.6 * Math.sin(x * 0.17 + z * 0.13));
   if (k > 0) { const rc = RED.clone().lerp(RED2, 0.5 + 0.5 * Math.sin(x * 0.045 + z * 0.06) * Math.sin(z * 0.035 - x * 0.05)); rc.lerp(PALE, 0.35 * sstep(14, 40, h) * (0.6 + 0.4 * Math.sin(x * 0.02 - z * 0.03))); out.lerp(rc, k); }
+  return k;
 };
-const colourSheet = (g: THREE.BufferGeometry) => { const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3), t = new THREE.Color();
-  for (let i = 0; i < p.count; i++) { groundCol(p.getX(i), p.getZ(i), t); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
-  g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g; };
+const colourSheet = (g: THREE.BufferGeometry) => { const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3), rk = new Float32Array(p.count), t = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { rk[i] = groundCol(p.getX(i), p.getZ(i), t); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
+  g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.setAttribute("aRock", new THREE.BufferAttribute(rk, 1)); g.computeVertexNormals(); return g; };
 
 /** a sky all the way round with a lid in its top colour (skies are closed); mirrored repeat, an even number of times */
 const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z: number, r: number, h: number, y0: number) => {
@@ -86,7 +106,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
 export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
-const clearOf = (x: number, z: number) => Math.abs(z - ROAD.z) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
+const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
 
@@ -106,14 +126,19 @@ export function buildDesert(): DesertSet {
       if (rockH(x, z) > 0.05 || !clearOf(x, z)) continue; const y = floorY(x, z), sc = 0.7 + 0.7 * rr(i * 2.2);
       bl.push({ g: bushGeo(0.45 + 0.25 * rr(i), i, 5), m: M4(x, y - 0.12 * sc, z, rr(i * 1.3) * 6, sc, sc * 1.55), tint: 0.82 + 0.25 * rr(i * 5) }); }
     for (let i = 0; i < 2600; i++) { const x = -60 + rr(i * 1.7 + 9) * 120, z = -40 + rr(i * 2.9 + 4) * 80;
-      if (rockH(x, z) > 0.02 || Math.abs(z - ROAD.z) < ROAD.hw + 0.6) continue; const s = 0.03 + 0.09 * rr(i * 3.3) * rr(i * 5.1);
+      if (rockH(x, z) > 0.02 || Math.abs(z - roadZ(x)) < ROAD.hw + 0.6 + 0.6 * Math.sin(x * 0.9 + z) || rr(i * 5.9 + 3) > Math.min(1, Math.min(x + 60, 60 - x, z + 40, 40 - z) / (5 + 4 * Math.sin(x * 0.3 + z * 0.4)))) continue; const s = 0.03 + 0.09 * rr(i * 3.3) * rr(i * 5.1);
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
     // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
     // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
-    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
-    for (let i = 0; i < 30000; i++) { const x = -285 + rr(i * 4.7 + 2) * 460, z = -46 + rr(i * 6.1 + 3) * 62, k = rr(i * 8.3 + 5);
-      if (rockH(x, z) > 0.02 || Math.abs(z - ROAD.z) < 1.3) continue;
-      const s = 0.05 + 0.34 * k * k; if (s > 0.09 && (Math.abs(z - ROAD.z) < ROAD.hw + 1 || keep.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r))) continue;
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    // the field's edges are ragged (Clark review 1: it ended in ruler-straight lines): its density falls off over a noisy margin
+    // of several metres at its bounds, and the clear strip down the road follows the road's own wandering centre line
+    const wob = (x: number, z: number) => 0.5 + 0.3 * Math.sin(x * 0.37 + z * 0.21) * Math.sin(z * 0.43 - x * 0.19) + 0.2 * Math.sin(x * 1.1 - z * 0.7);
+    for (let i = 0; i < 36000; i++) { const x = -300 + rr(i * 4.7 + 2) * 500, z = -62 + rr(i * 6.1 + 3) * 94, k = rr(i * 8.3 + 5);
+      if (rockH(x, z) > 0.02) continue;
+      const rz = Math.abs(z - roadZ(x)), edge = Math.min(x + 300, 200 - x, z + 62, 32 - z), dens = Math.min(1, edge / (4 + 10 * wob(x, z)));
+      if (rr(i * 3.7 + 11) > dens || rz < 1.0 + 0.9 * wob(x * 2.3, z)) continue;
+      const s = 0.05 + 0.34 * k * k; if (s > 0.09 && (rz < ROAD.hw + 0.6 + 1.2 * wob(x, z * 1.7) || keep.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r))) continue;
       fl.push({ g: rockGeo(s, i + 7000, 0, 0.45 + 0.2 * rr(i * 2.1)), m: M4(x, floorY(x, z) - s * 0.18, z, rr(i * 1.9) * 6, 1), tint: 0.5 + 0.45 * rr(i * 9.7) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
@@ -147,26 +172,33 @@ export function buildDesert(): DesertSet {
 }
 
 // =====================================================================================================================
-export type RoomKind = "office" | "ward";
+export type RoomKind = "office" | "discharge" | "ward" | "farm";
 export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
-  const dress = { office: new THREE.Group(), ward: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  const dress = { office: new THREE.Group(), discharge: new THREE.Group(), ward: new THREE.Group(), farm: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
   const floorM = lam("clRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("clRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("clRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
-  const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM);
-    bb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.9, z1), darkOak); };
+  const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material, wains: THREE.Material = darkOak) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM);
+    bb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.9, z1), wains); };
   const windowAt = (R: THREE.Group, rb: Batch, wx: number) => { const wd = 1.4, ht = 1.8, wy = 1.95, trim = M("clTrim", "#efe8d8");
     const wt = windowTex().clone(); wt.needsUpdate = true;
     const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
-  // ---- the army office: buff walls, bare walls ----
+  /** a flat picture on the back wall (its middle x, y, its width and height) */
+  const onWall = (R: THREE.Group, tex: THREE.Texture, x: number, y: number, ww: number, hh: number, key: string) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), lam(key, () => ({ map: tex }))); m.rotation.y = Math.PI; m.position.set(ox + x, y, z1 - 0.03); R.add(m); return m; };
+  /** a U.S. flag hung on the back wall from a short gilt pole (its middle x, top y) */
+  const flagAt = (R: THREE.Group, rb: Batch, x: number, top: number) => { const fw = 1.5, fh = 0.8; onWall(R, flagTex(), x, top - fh / 2 - 0.04, fw, fh, "clFlagM"); rb.add(B(ox + x - fw / 2 - 0.12, top - 0.04, z1 - 0.1, ox + x + fw / 2 + 0.12, top + 0.02, z1 - 0.02), M("clGilt", "#c8a048")); };
+  // ---- the recruiting office (1862): buff walls, the flag ----
   { const R = dress.office, rb = new Batch(); walls(rb, M("clOfWall", "#c8bc98"), M("clOfCeil", "#e8e0cc"));
-    // (no window: in the enlist framing it sat cut by the left edge of the frame)
-    // (no desk: in every framing it sat cut by the right edge of the frame)
-    void DESK; void oak; void darkOak;
+    flagAt(R, rb, 1.7, 2.75);
+    void DESK; void oak;
     rb.build(R, true); }
-  // ---- the hospital ward: whitewashed walls, a window, two iron cots with white sheets and grey blankets ----
+  // ---- the discharge office (1863): grey-green walls, a pale wainscot, the flag on the other side ----
+  { const R = dress.discharge, rb = new Batch(); walls(rb, M("clDsWall", "#a9b096"), M("clDsCeil", "#e0e2d4"), oak);
+    flagAt(R, rb, -1.7, 2.75);
+    rb.build(R, true); }
+  // ---- the hospital ward: whitewashed walls, a window, an iron cot with a white sheet and a grey blanket, the fever chart ----
   { const R = dress.ward, rb = new Batch(); walls(rb, M("clWdWall", "#e2ddd0"), M("clWdCeil", "#efeadc"));
     windowAt(R, rb, 2.9);
     const iron = M("clIron", "#3a3a40"), sheetM = M("clSheet", "#f4f2ea"), blanket = M("clBlanket", "#7a7e86");
@@ -175,7 +207,23 @@ export function buildRoom(): RoomSet {
       rb.add(B(x - W2, COT.y - 0.05, z - L, x + W2, COT.y, z + L), iron);
       rb.add(B(x - W2 + 0.02, COT.y, z - L + 0.02, x + W2 - 0.02, COT.y + 0.1, z + L - 0.02), sheetM);
       rb.add(B(x - W2 + 0.02, COT.y + 0.1, z - L + 0.02, x + W2 - 0.02, COT.y + 0.14, z + 0.25), blanket);
-      rb.add(B(x - 0.28, COT.y + 0.1, z + L - 0.45, x + 0.28, COT.y + 0.2, z + L - 0.08), sheetM); }
+      rb.add(B(x - 0.28, COT.y + 0.1, z + L - 0.45, x + 0.28, COT.y + 0.2, z + L - 0.08), sheetM);
+      // the fever chart pinned on the wall at the head of the cot, at head height (above the captions in every framing)
+      onWall(R, chartTex(), cx - 0.85, 1.62, 0.5, 0.64, "clChartW"); }
+    rb.build(R, true); }
+  // ---- the farmhouse (Canada West, 1844): plank walls, a window, the sampler, the cradle with the baby ----
+  { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
+    walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
+    windowAt(R, rb, 2.6);
+    onWall(R, samplerTex(), -0.4, 1.0, 0.96, 0.6, "clSamplerM");
+    rb.add(B(ox - 0.4 - 0.54, 0.66, z1 - 0.02, ox - 0.4 + 0.54, 1.34, z1), M("clSampFr", "#4a2e1c"));
+    const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
+    // the cradle: a wooden box on two curved rockers, a patchwork quilt, the baby asleep in it
+    rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);
+    for (const s2 of [-1, 1]) { rb.add(B(X - 0.45, 0.16, cz + s2 * 0.24 - 0.02, X + 0.45, 0.5, cz + s2 * 0.24 + 0.02), cw); rb.add(B(X + s2 * 0.45 - 0.02, 0.16, cz - 0.24, X + s2 * 0.45 + 0.02, s2 > 0 ? 0.62 : 0.5, cz + 0.24), cw); }
+    for (const s2 of [-1, 1]) { const rk = new THREE.TorusGeometry(0.9, 0.025, 6, 24, 0.9); rk.rotateZ(-Math.PI / 2 - 0.45); rk.translate(X, 0.93, cz + s2 * 0.2); rb.add(rk, cw); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.42, cz); R.add(q); }
+    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.47, cz - 0.02); R.add(bm); }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
