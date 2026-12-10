@@ -209,18 +209,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...with a three-story hotel.: the hotel from the street, low and rising
   hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z);
     return { light: "day", dof: 0, focus: add(HF, 0, 5, 0),
-      cam: { pos: add(HF, 3 - 1.5 * u, 1.6 + 2.2 * smooth(u), -35 + 2 * u), look: add(HF, 0.3, 4.6, 0), fov: 50, roll: 0.02 - 0.03 * u },
+      cam: { pos: add(HF, 3 - 1.5 * u, 3.6 + 1.4 * smooth(u), -30.5 + 1.5 * u), look: add(HF, 0.3, 4.4, 0), fov: 55, roll: 0.02 - 0.03 * u },
       subjects: [["the hotel", add(HF, 0, 6, -0.5), 2]] }; },
   // But the diamonds were too rare to pay...: the sorter behind plant 1's table, side-on, both hands in the washed gravel,
   // picking through it
-  sorting: (s, f) => { const SR = add(TBL, 0.52, 0, 0.74), u = u01(s, f), hp = add(TBL, 0.02 + 0.05 * Math.sin(f * 0.3), 1.07, 0.1);
+  sorting: (s, f) => { const SR = add(TBL, 0.52, 0, 0.3), u = u01(s, f), hp = add(TBL, 0.02 + 0.05 * Math.sin(f * 0.3), 1.0, 0.1);
     return { light: "day", dof: 0.2, focus: add(TBL, 0.2, 1.1, 0.4), people: [P("sorter", SR, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, carry: hp } })],
       cam: { pos: add(TBL, 0.35 - 0.2 * u, 2.25, -2.95 + 0.15 * u), look: add(TBL, 0.25, 0.98, 0.45), fov: 46, roll: 0.02 - 0.02 * u },
       subjects: [["the sorter", head(SR), 0.25], ["the gravel", add(TBL, -0.2, 0.96, 0), 0.2]] }; },
   // ...and the companies sank into debt.: the office: a banker holding up an overdue bill, the manager behind the desk with
   // the ledger, worried; both papers in both hands
   debt: (s, f) => { const MG = Rm(0.3, 0, 2.15), BK = Rm(-0.4, 0, 0.45);
-    const cam = mv(s, f, { pos: Rm(-0.25, 1.6, -2.7), look: Rm(-0.25, 0.95, 1.6), fov: 50, roll: -0.02 }, { pos: Rm(-0.25, 1.6, -2.55), look: Rm(-0.25, 0.95, 1.6), fov: 50, roll: 0.02 });
+    const cam = mv(s, f, { pos: Rm(-0.25, 1.6, -2.7), look: Rm(-0.25, 0.74, 1.6), fov: 50, roll: -0.02 }, { pos: Rm(-0.25, 1.6, -2.55), look: Rm(-0.25, 0.74, 1.6), fov: 50, roll: 0.02 });
     const B1 = held(cam, BK, "bill"), B2 = held(cam, MG, "ledger", 1.0);
     return { light: "office", dof: 0.15, focus: head(BK), key: Rm(1.6, 2.6, 0.5), cam,
       people: [P("banker", BK, "set", 0, { hw: B1.hw }), P("manager", MG, "nervous", 0, { hw: B2.hw })],
@@ -229,7 +229,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Then, on a single night in January 1919...: plant 1 at night under the stars, quiet; a first glow in its windows at the end
   night: (s, f) => { const u = u01(s, f);
     return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: [[add(P1F, 1.5, 4.6, -7.5), 70], [add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]],
-      cam: mv(s, f, { pos: add(P1F, 14, 3.5, -30), look: add(P1F, -2, 5, 5), fov: 46, roll: 0.02 }, { pos: add(P1F, 13, 3.4, -28), look: add(P1F, -2, 5, 5), fov: 46, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(P1F, 14, 5.2, -30), look: add(P1F, -2, 4.6, 5), fov: 46, roll: 0.02 }, { pos: add(P1F, 13, 5.1, -28), look: add(P1F, -2, 4.6, 5), fov: 46, roll: -0.02 }),
       subjects: [["the plant", add(P1F, 0, 4, 0), 3]] }; },
   // ...fires tore through two rival diamond plants.: both plants burning in one picture, from the road: plant 1 (grey planks,
   // DIAMOND MINING CO.) near on the right, its rival plant 2 (barn red, green roof, OZARK DIAMOND MINES) across the field on
@@ -243,12 +243,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Buildings and machines burned, and many suspected arson.: plant 1's end and its boiler house burning: flames out of the
   // plant's windows and over the boiler house roof, the boiler and the red flywheel under it lit by the fire; the two
   // owners in front, side-on, turned to it, one with his hand at his mouth
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 2.66, ENGINE.z - 6.38), O2 = gF(ENGINE.x - 2.0, ENGINE.z - 5.6), fl = fireEngine(f);
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 2.66, ENGINE.z - 6.38), O2 = gF(ENGINE.x - 3.3, ENGINE.z - 5.2), fl = fireEngine(f);
     return { light: "night", dof: 0.1, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl.flames, glows: fl.glows,
       people: [P("own1", O1, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } }), P("own2", O2, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } })],
       smoke: smokeFrom([add(EN, 0, 5, 0.5), add(EN, 8, 8, 6)], f, 0.8, 4),
       fireLight: [[add(EN, 0.5, 2.5, -3.5), 160], [add(EN, 9, 4, -2), 200], [add(EN, -2, 2.5, -6), 60]],
-      cam: mv(s, f, { pos: add(EN, -7.5, 1.75, -11.5), look: add(EN, 4.5, 2.4, 4.5), fov: 48, roll: 0.02 }, { pos: add(EN, -7.2, 1.75, -11.1), look: add(EN, 4.5, 2.4, 4.5), fov: 48, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(EN, -7.5, 1.75, -11.5), look: add(EN, 4.5, 1.5, 4.5), fov: 48, roll: 0.02 }, { pos: add(EN, -7.2, 1.75, -11.1), look: add(EN, 4.5, 1.5, 4.5), fov: 48, roll: -0.02 }),
       subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
   // In 1924, a worker dug up a 40-carat...: the worker digging in the field: the blade driven into the soil, then lifted out
   // with a load; a heap of dug soil beside him
@@ -295,9 +295,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the official", head(OFF), 0.25], ["the deed", H.card.p, 0.1]] }; },
   // ...the land and turned it into a state park.: the new park sign, whole, the park's ranger side-on beside it with his hand
   // on its corner; the camera slides along the road
-  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + PSIGN.w / 2 + 0.32, PSIGN.z - 0.3), pt = Fm(PSIGN.x + PSIGN.w / 2 - 0.08, PSIGN.y - PSIGN.h / 2 + 0.08, PSIGN.z - 0.16);
+  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + PSIGN.w / 2 - 0.55, PSIGN.z - 0.6), pt = Fm(PSIGN.x + PSIGN.w / 2 - 1.05, PSIGN.y - PSIGN.h / 2 + 0.1, PSIGN.z - 0.16);
     return { light: "today", dof: 0, focus: SG, people: [P("ranger", RG, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: pt } })],
-      cam: mv(s, f, { pos: add(SG, 1.0, 2.3, -13.4), look: add(SG, 0.25, -0.65, 0), fov: 46, roll: 0.02 }, { pos: add(SG, -0.4, 2.4, -12.9), look: add(SG, 0.2, -0.6, 0), fov: 46, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(SG, 0.6, 2.1, -11.4), look: add(SG, 0.1, -0.55, 0), fov: 46, roll: 0.02 }, { pos: add(SG, -0.2, 2.2, -11.0), look: add(SG, 0.1, -0.52, 0), fov: 46, roll: -0.01 }),
       subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25]] }; },
   // Today, anyone can pay a small fee...: a visitor at the fee booth handing his fee to the ranger, who gives him a ticket
   fee: (s, f) => { const RG = gF(BOOTH.x + 0.1, BOOTH.z - 0.25), DD = gF(BOOTH.x - 0.85, BOOTH.z - 0.85), mid = add(gF(BOOTH.x - 0.38, BOOTH.z - 0.6), 0, 1.08, 0);
