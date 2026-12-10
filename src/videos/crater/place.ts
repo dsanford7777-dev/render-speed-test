@@ -89,9 +89,9 @@ export const HOOKGEM = { x: 10, z: 24 };
  *  belongs to ("old" = 1906-1924, "park" = today, "all" = always). The framing check fails any box that is part in, part out
  *  of the frame at a side edge (Crater review 3: farmhouses, chimneys, plants and signs cut by the left or right edge; a
  *  building is whole or fully out of frame) */
-export type Building = { name: string; x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; era: "old" | "park" | "all"; plant?: number; engine?: boolean };
+export type Building = { name: string; x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; era: "old" | "park" | "all"; plant?: number; engine?: boolean; house?: boolean };
 export const BUILDINGS: Building[] = [
-  { name: "the farmhouse", x0: HOUSE.x - HOUSE.hw - 0.1, x1: HOUSE.x + HOUSE.hw + 0.1, y0: 0, y1: HOUSE.h + 3.4, z0: HOUSE.z - 2.2, z1: HOUSE.z + HOUSE.d + 0.1, era: "all" },
+  { name: "the farmhouse", x0: HOUSE.x - HOUSE.hw - 0.1, x1: HOUSE.x + HOUSE.hw + 0.1, y0: 0, y1: HOUSE.h + 3.4, z0: HOUSE.z - 2.2, z1: HOUSE.z + HOUSE.d + 0.1, era: "all", house: true },
   { name: "the hotel", x0: HOTEL.x - HOTEL.hw - 0.1, x1: HOTEL.x + HOTEL.hw + 0.1, y0: 0, y1: HOTEL.h + 2.4, z0: HOTEL.z - 2.5, z1: HOTEL.z + HOTEL.d + 0.1, era: "old" },
   { name: "the general store", x0: STORE.x - STORE.hw - 0.1, x1: STORE.x + STORE.hw + 0.1, y0: 0, y1: 5.8, z0: STORE.z - 0.15, z1: STORE.z + 8.1, era: "old" },
   { name: "the town sign", x0: TSIGN.x - 2.65 * Math.abs(Math.cos(TSIGN.yaw)) - 0.12, x1: TSIGN.x + 2.65 * Math.abs(Math.cos(TSIGN.yaw)) + 0.12, y0: 0, y1: TSIGN.y + TSIGN.h / 2 + 0.15, z0: TSIGN.z - 2.65 * Math.abs(Math.sin(TSIGN.yaw)) - 0.12, z1: TSIGN.z + 2.65 * Math.abs(Math.sin(TSIGN.yaw)) + 0.12, era: "old" },

@@ -92,7 +92,7 @@ const gableEndX = (b: Batch, x: number, z0: number, z1: number, h: number, rise:
 export const BLOCKS: [number, number, number, number][] = [];
 
 export type PlantSet = { g: THREE.Group; win: THREE.MeshBasicMaterial; fire: THREE.Vector3[]; closed?: THREE.Group; burnt: THREE.Group; whole: THREE.Group };
-export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group; goods: Record<string, THREE.Group>; engine: THREE.Group };
+export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group; goods: Record<string, THREE.Group>; engine: THREE.Group; house: THREE.Group };
 
 // =====================================================================================================================
 export function buildFarm(): FarmSet {
@@ -124,7 +124,9 @@ export function buildFarm(): FarmSet {
       if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.5) continue;
       const g = new THREE.IcosahedronGeometry(r, 1); g.scale(1 + 0.5 * rr(i + 3), 0.55, 1 + 0.5 * rr(i + 9)); g.rotateY(rr(i * 9.1) * 6.3); g.translate(x, groundY(x, z) + r * 0.12, z); ob.add(g, clod[i % 3]); } }
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
-  { const { x, z, hw, d, h } = HOUSE;
+  // its own group: left out of the shots that would cut it at the frame edge (Crater review 3)
+  const houseG = new THREE.Group(); G.add(houseG);
+  { const { x, z, hw, d, h } = HOUSE, b = new Batch();
     b.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.45, z + d + 0.1), stone); b.add(B(x - hw, 0.45, z, x + hw, h, z + d, 2), white);
     gableX(b, x - hw, x + hw, z, z + d, h, 2.2, 0.5, roofM); for (const sx of [-1, 1]) gableEndX(b, x + sx * hw, z, z + d, h, 2.2, white);
     // the porch: a floor, four posts to the ground, a shed roof
@@ -134,6 +136,7 @@ export function buildFarm(): FarmSet {
     b.add(B(x - 0.55, 0.45, z - 0.06, x + 0.55, 2.45, z - 0.02), M("crDoor", "#6a4a30"));
     for (const wx of [-3.1, 3.1]) { b.add(B(x + wx - 0.6, 1.1, z - 0.05, x + wx + 0.6, 2.4, z - 0.02), dark); b.add(B(x + wx - 0.7, 1.0, z - 0.1, x + wx + 0.7, 1.1, z), trim); b.add(B(x + wx - 0.7, 2.4, z - 0.08, x + wx + 0.7, 2.5, z), trim); }
     b.add(B(x + hw - 1.4, 0, z + d - 1.6, x + hw - 0.4, h + 3.4, z + d - 0.6), stone);
+    b.build(houseG, true);
     BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 2.4, z + d + 0.4]); }
   // ---- a split-rail fence round the back and sides of the field (zigzag, each rail a short timber; posts to the ground) ----
   { const rail = M("crRail", "#8a6e50");
@@ -332,7 +335,7 @@ export function buildFarm(): FarmSet {
     if (Math.abs(x - PLANT2.x) < 17 && Math.abs(z - PLANT2.z) < 15) return null;
     if (Math.abs(x - HOUSE.x) < 9 && Math.abs(z - HOUSE.z + 4) < 6) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return groundY(x, z) + 0.01; };
-  return { group: G, turf, skies, park, old, plants, engineFire, table, goods, engine: engineG };
+  return { group: G, turf, skies, park, old, plants, engineFire, table, goods, engine: engineG, house: houseG };
 }
 
 // =====================================================================================================================

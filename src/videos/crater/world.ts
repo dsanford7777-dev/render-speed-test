@@ -268,7 +268,7 @@ export class CrWorld {
       // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
       lam("crPine", () => ({})).color.set(light === "night" ? "#14241a" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#1a2a14" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const m of PLANT_SIGNS) { const hot = (st.fire?.length ?? 0) > 0; m.emissive.set(hot ? "#1c1c1c" : "#686868"); m.color.set(hot ? "#5e5850" : "#ffffff"); } F.engine.visible = !st.noEngine; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const m of PLANT_SIGNS) { const hot = (st.fire?.length ?? 0) > 0; m.emissive.set(hot ? "#1c1c1c" : "#686868"); m.color.set(hot ? "#5e5850" : "#ffffff"); } F.engine.visible = !st.noEngine; F.house.visible = !st.noHouse; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;
@@ -409,6 +409,7 @@ export class CrWorld {
       if (b.era === "park" ? st.light !== "today" : b.era === "old" ? st.light === "today" : false) continue;
       if (b.plant !== undefined && (st.plants?.[b.plant] ?? "whole") === "none") continue;
       if (b.engine && st.noEngine) continue;
+      if (b.house && st.noHouse) continue;
       const g0 = ground((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) + SET.farm[1]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
         if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }

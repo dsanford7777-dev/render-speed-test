@@ -87,6 +87,8 @@ export type St3 = {
   goods?: string[];
   /** the boiler house left out (the plants' night and fire shots) */
   noEngine?: boolean;
+  /** leave Huddleston's farmhouse out (Crater review 3: cut by the frame edge in the park, fee and end shots) */
+  noHouse?: boolean;
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
   roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
 };
@@ -398,19 +400,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the land and turned it into a state park.: the new park sign whole across the top of the frame, the ranger in front of
   // it, close and big, waving visitors in; the camera slides along the road (Crater review 2: a side-on ranger with no arms,
   // under the captions, the lower third empty road)
-  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + 2.75, PSIGN.z - 0.7), u = u01(s, f);
-    return { light: "today", dof: 0.1, focus: head(RG), people: [P("ranger", RG, "smile", 0, { heading: PI, wave: 1 })],
-      cam: { pos: add(SG, 0.55 - 0.4 * u, -0.6, -13.6), look: add(SG, 0.9 - 0.15 * u, -0.75, 0), fov: 46, roll: 0.02 - 0.03 * u },
-      subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25]] }; },
+  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + PSIGN.w / 2 + 0.42, PSIGN.z - 0.45), u = u01(s, f);
+    // (Crater review 3: the ranger waved beside the sign with no hand on it, the sign ran off the right edge and the farmhouse
+    // was half hidden behind it): the ranger at the sign's screen-left end, his hand on its lower corner; the sign whole with a
+    // margin; the farmhouse left out
+    const hand = add(gF(PSIGN.x + PSIGN.w / 2 - 0.05, PSIGN.z), 0, PSIGN.y - PSIGN.h / 2 + 0.08, -0.16);
+    return { light: "today", dof: 0.04, focus: head(RG), noHouse: true, people: [P("ranger", RG, "smile", 0, { heading: PI, hw: [hand] })],
+      cam: { pos: add(SG, 4.7 - 0.15 * u, 0.9, -15.2), look: add(SG, 0.1 - 0.06 * u, -1.9, 0), fov: 46, roll: 0.02 - 0.03 * u },
+      subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25], ["the ranger's hand on the sign", hand, 0.05]] }; },
   // Today, anyone can pay a small fee...: at the park's fee booth (PARK ADMISSION over its window): the visitor hands his money
   // over the counter and the ranger hands him his ticket, all four hands above the counter (Crater review 2: the visitor
   // handed over a ticket; no money; the clerk's hands were hidden)
-  fee: (s, f) => { const RG = gF(BOOTH.x + 0.15, BOOTH.z - 0.25), DD = gF(BOOTH.x - 0.95, BOOTH.z - 0.75);
-    const cam = mv(s, f, { pos: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.75, -6.5), look: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.5, 1), fov: 54, roll: 0.02 }, { pos: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.08, 1.75, -6.3), look: add(gF(BOOTH.x - 0.15, BOOTH.z - 0.5), 0.05, 1.5, 1), fov: 54, roll: -0.02 });
-    const C1 = swap(cam, DD, RG, "cash", 1.2, 1.1), T1 = swap(cam, DD, RG, "ticket", 1.03, 1.15);
-    return { light: "today", dof: 0.2, focus: head(RG), cam, people: [P("ranger", RG, "smile", -0.4, { hw: [C1.b, T1.b], heading: PI, noCast: true }), P("dad", DD, "smile", 0.4, { hw: [C1.a, T1.a], noCast: true, heading: PI })],
-      cards: [C1.card, T1.card], grips: [C1.a, C1.b, T1.a, T1.b],
-      subjects: [["the ranger", head(RG), 0.25], ["the visitor", head(DD), 0.25], ["the money", C1.card.p, 0.05], ["the ticket", T1.card.p, 0.03], ["the booth sign", Fm(BOOTH.x, 2.29, BOOTH.z - 0.05), 0.2]] }; },
+  // (Crater review 3: the visitor held both the money and the ticket, the clerk's hands hidden behind the counter, and a
+  // building was cut at the left edge): one thing at a time over the counter, high enough that the clerk's hand shows above
+  // it: first the money (both their hands on it), then the ticket (both their hands on it); the farmhouse left out
+  fee: (s, f) => { const RG = gF(BOOTH.x + 0.35, BOOTH.z - 0.22), DD = gF(BOOTH.x - 1.0, BOOTH.z - 0.8), u = u01(s, f), first = u < 0.5;
+    const cam = mv(s, f, { pos: add(gF(BOOTH.x - 0.05, BOOTH.z - 0.5), -0.13, 1.75, -6.6), look: add(gF(BOOTH.x - 0.05, BOOTH.z - 0.5), -0.13, 1.45, 1), fov: 56, roll: 0.02 }, { pos: add(gF(BOOTH.x - 0.05, BOOTH.z - 0.5), -0.1, 1.75, -6.4), look: add(gF(BOOTH.x - 0.05, BOOTH.z - 0.5), -0.13, 1.45, 1), fov: 56, roll: -0.02 });
+    const X = first ? swap(cam, DD, RG, "cash", 1.3, 1.4) : swap(cam, DD, RG, "ticket", 1.3, 1.7);
+    return { light: "today", dof: 0.2, focus: head(RG), cam, noHouse: true, people: [P("ranger", RG, "smile", -0.4, { hw: [X.b], heading: PI, noCast: true }), P("dad", DD, "smile", 0.4, { hw: [X.a], noCast: true, heading: PI })],
+      cards: [X.card], grips: [X.a, X.b],
+      subjects: [["the ranger", head(RG), 0.25], ["the visitor", head(DD), 0.25], [first ? "the money" : "the ticket", X.card.p, 0.05], ["the booth sign", Fm(BOOTH.x, 2.29, BOOTH.z - 0.05), 0.2]] }; },
   // ...dig in the dirt, and keep whatever they find.: a couple in the field, from low: the father behind in profile digging (blade
   // in, a load out) beside his heap; the mother kneeling near the lens with the stone they found in her open palm at her chest;
   // the blade, the hole and the stone all above the captions (Crater review 2)
