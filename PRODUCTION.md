@@ -787,3 +787,66 @@ preview of all three cards: composition `SponsorPreview`.
 - **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
   here when the episode is uploaded:
   - (none yet)
+
+## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
+
+Daniel's rules: a character that stands for a real person gets the **team's colours** and a **loose resemblance** in
+the town toon style (hair, skin tone, build, one signature item), never a close likeness. **No copied or near-copied
+logos**: a block letter or the school's initials in team colours. Football and topic episodes get their own sets; the
+town experiments stay in the town. His three brands go **subtly** into backgrounds of new videos, 2 or 3 sightings a
+video, never narrated, never tied to him. Videos already uploaded are not re-rendered unless he asks.
+
+**Team table** (`src/videos/shared/teams.ts`, made by `scripts/team_table.py` from
+`src/videos/shared/sources/espn-team-colours.csv`): 138 FBS teams and 32 NFL teams. `teamKit("Utah")` gives `col`,
+`alt`, `fg` (readable ink on `col`), `abbr`, `letters` (what goes on a cap), `nick`, and `.known` (false = a grey
+fallback: add the team to the CSV and rerun the script; never edit `teams.ts` by hand).
+
+**People** (`src/videos/shared/people.ts`): one entry per person, keyed by last name: role, team, jersey number, a
+`Look` (skin, hair, hair colour, face hair, glasses, build, cap or visor) and `words` (the look in plain words). Every
+look was written from public photos (`seen` says where and when) and is stored as words only: no photo goes in the
+repo. To add someone, look at several captioned news photos, then add one line. A coach who changed jobs sits at the
+NEW school; for his old team write `coach:Eck@New Mexico`.
+
+**Using it in any kit** (`src/videos/shared/looks.ts`). In the kit's world, where a shot's person is looked up, add the
+fallback: `const w = OUT[q0.who] ?? cast(q0.who) ?? OUT.man;`. Then a shot can say:
+
+| `who` | draws |
+|---|---|
+| `coach:Scalley` | that coach in his team's cap or visor and polo |
+| `coach:Rivers@NC State` | a listed person at another team |
+| `coach@Utah` | the team's coach if listed, else a generic coach in team colours |
+| `player:Dampier` | the player in his jersey and number |
+| `player@Utah:22` | a generic player, number 22 (never picks up a listed person) |
+| `fan@Utah:3` | a fan, variant 3 |
+
+Flags after the name: `:headset` (sideline), `:whistle`, `:nohat`, `:helmet`. The toon additions in
+`src/videos/bridge/toon.ts` (cap letters, chest letters and numbers, visor, helmet, headset, trimmed beard) are all
+optional fields, so older videos draw exactly as before.
+
+**Football set** (`src/videos/shared/footballSet.ts`, world in `src/videos/football/world.ts`): one stadium with a
+painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
+desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
+zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+`FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
+`ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
+them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a
+portrait frame is only about 0.2 x distance wide each side of centre, so four people need the camera about 11 back.
+
+**Brand spots** (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
+`van()` each return a `BrandSpot` with `show(id | null)`. Call `await loadBrands()` under `delayRender` before building
+the world. The football set has six spots (`BRAND_SLOTS`: three wall boards, a billboard, a van, a war-room poster);
+`brandsFor: "<video name>"` in a shot dresses 3 of them, picked by the video's name so the same video always gets the
+same ones (`brandCount` changes the number). In another kit, add one or two builders to the set and call
+`brandPicks(video, slots)`. Rules: background only, never the subject of a shot, never in the narration, captions,
+title, description or comments, and nothing anywhere says whose brands they are.
+
+**Paid-promotion box:** any video with a brand spot or a sponsor spot gets YouTube's "Includes paid promotion" box
+ticked (Daniel, Dec 10 2026; this replaces the "don't tick" line in the sponsor section above): `"paidPromotion": true`
+in `upload.json` where the upload script supports it, else `manage.json` action `paid_promotion` after the upload.
+
+**Previews:** compositions `LooksSheet` (style page, then every listed person, 16 a page, 10 frames a page) and
+`FootballPreview` (9 shots, 10 frames each). Stills:
+`node scripts/stills.mjs LooksSheet 1 0,10,20,30 out/looks` and
+`node scripts/stills.mjs FootballPreview 1 3,13,23,33,43,53,63,73,83 out/fb`. Not proven yet: the football set has
+only been seen in these stills (no framing check, no full render), and no brand spot has been placed in the town set.

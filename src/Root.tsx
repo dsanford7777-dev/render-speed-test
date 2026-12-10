@@ -57,6 +57,8 @@ import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
 import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
+import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
+import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -141,6 +143,7 @@ const UncleSamPadded = padded(UncleSam);
 const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const CfpPadded = padded(Cfp);
+const FootballPreviewPadded = padded(FootballPreview);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -285,6 +288,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FootballPreviewPadded" component={FootballPreviewPadded} durationInFrames={FOOTBALL_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
