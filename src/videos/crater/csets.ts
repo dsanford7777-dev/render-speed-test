@@ -105,12 +105,17 @@ export function buildFarm(): FarmSet {
   const old = new THREE.Group(); G.add(old); const ob = new Batch();
   // ---- 1906: plough ridges in the field round the hook's diamond, running toward the farmhouse (the diamond lies in a furrow):
   // the hook's lower frame is the field's ridged soil, not bare flat ground (Crater review 2) ----
-  { const ridge = lam("crRidge", () => ({ color: "#8a7a62" }));
+  { const ridge = lam("crRidge", () => ({ color: "#7c6a50" }));
     for (let k = -8; k <= 8; k++) { const x = HOOKGEM.x + 0.375 + k * 0.75 + 0.05 * Math.sin(k * 2.1), z0 = 16 + 1.5 * rr(k + 40), z1 = 33 - 1.5 * rr(k + 60), L = z1 - z0;
       const g = new THREE.CylinderGeometry(0.2, 0.2, L, 10, 24, false); g.rotateX(Math.PI / 2); g.scale(1, 0.42, 1);
       const pa = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pa.count; i++) { const zz = (z0 + z1) / 2 + pa.getZ(i), xx = x + pa.getX(i) + 0.04 * Math.sin(zz * 0.9 + k);
         const taper = Math.min(1, (zz - z0) / 0.8, (z1 - zz) / 0.8); pa.setXYZ(i, xx, groundY(xx, zz) - 0.03 + Math.max(0, pa.getY(i)) * Math.max(0.15, taper) * (0.9 + 0.2 * Math.sin(zz * 1.7 + k)), zz); }
       g.computeVertexNormals(); ob.add(g, ridge); } }
+  // clods and pebbles in the furrows between the hook's lens and its diamond, so its lower frame reads as turned soil (Crater review 2)
+  { const clod = [lam("crClod1", () => ({ color: "#7e6a50" })), lam("crClod2", () => ({ color: "#94805f" })), lam("crClod3", () => ({ color: "#6a5844" }))];
+    for (let i = 0; i < 70; i++) { const x = HOOKGEM.x - 1.1 + 2.2 * rr(i * 1.7 + 500), z = HOOKGEM.z - 2.2 + 1.95 * rr(i * 2.9 + 600), r = 0.02 + 0.045 * rr(i * 4.1 + 700);
+      if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.22) continue;
+      const g = new THREE.IcosahedronGeometry(r, 1); g.scale(1 + 0.5 * rr(i + 3), 0.55, 1 + 0.5 * rr(i + 9)); g.rotateY(rr(i * 9.1) * 6.3); g.translate(x, groundY(x, z) + r * 0.12, z); ob.add(g, clod[i % 3]); } }
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   { const { x, z, hw, d, h } = HOUSE;
     b.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.45, z + d + 0.1), stone); b.add(B(x - hw, 0.45, z, x + hw, h, z + d, 2), white);
