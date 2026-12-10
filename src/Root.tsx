@@ -2,6 +2,9 @@ import { BannerArt, AvatarArt } from "./videos/brand/Brand";
 import { SponsorPreview, SPONSOR_PREVIEW_FRAMES } from "./videos/shared/SponsorSpot";
 import React from "react";
 import { Composition, Freeze, useCurrentFrame } from "remotion";
+import { Bowls, BOWLS_FRAMES } from "./videos/bowls/Bowls";
+import { BowlsGrok, BOWLSGROK_FRAMES } from "./videos/bowlsgrok/BowlsGrok";
+import { BowlsClaude, BOWLSCLAUDE_FRAMES } from "./videos/bowlsclaude/BowlsClaude";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { FahrenheitShort, FAHRENHEIT_FRAMES } from "./videos/fahrenheit/Fahrenheit";
 import { DSTShort, DST_FRAMES } from "./videos/dst/DST";
@@ -87,6 +90,9 @@ const padded = (C: React.FC) => {
   };
   return P;
 };
+const BowlsPadded = padded(Bowls);
+const BowlsGrokPadded = padded(BowlsGrok);
+const BowlsClaudePadded = padded(BowlsClaude);
 const BridgeShortPadded = padded(BridgeShort);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
@@ -178,6 +184,12 @@ const PhoneThumbPadded = padded(PhoneThumb);
 const CrashThumbPadded = padded(CrashThumb);
 
 export const Root: React.FC = () => (<>
+  <Composition id="Bowls" component={Bowls} durationInFrames={BOWLS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlsPadded" component={BowlsPadded} durationInFrames={BOWLS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlsGrok" component={BowlsGrok} durationInFrames={BOWLSGROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlsGrokPadded" component={BowlsGrokPadded} durationInFrames={BOWLSGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BowlsClaude" component={BowlsClaude} durationInFrames={BOWLSCLAUDE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BowlsClaudePadded" component={BowlsClaudePadded} durationInFrames={BOWLSCLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BridgeShortPadded" component={BridgeShortPadded} durationInFrames={BRIDGE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Banner" component={BannerArt} durationInFrames={3} fps={30} width={2560} height={1440} />

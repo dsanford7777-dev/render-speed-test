@@ -1,9 +1,8 @@
-// "4 AIs rank the conferences": the shots. Same town and format as the playoff episodes (camera travel, a dive at the
-// start of each AI's part, a skin per AI). The board on the lawn past the streets depot holds a ranking of the ten
-// conferences or a page of lines; the townsfolk carry plates (a conference's or a team's name on a plain colour: no logos).
-// The pictures illustrate the four AIs' saved answers (experiments/runs/conf-toughest-1 and conf-toughest-1b) and the
-// data pack (experiments/cfp/conf-2026/data-pack.md); nothing a townsperson does is a claim of its own. A ranking here
-// is an AI's opinion from the results, not an official standing. The sources, line by line: claims.md.
+// "4 AIs pick every bowl game": the shots. Same town and format as the playoff episodes (camera travel, a skin per AI).
+// The board on the lawn past the streets depot holds a page of lines; the townsfolk carry plates (a team's name on a plain
+// colour: no logos). The pictures illustrate the four AIs' saved answers (experiments/runs/bowl-picks-1, entries in
+// experiments/cfp/bowls-2026/picks.json) and the data pack (experiments/cfp/bowls-2026/data-pack.md); nothing a
+// townsperson does is a claim of its own. No pick is a result. The sources, line by line: claims.md.
 import { Expr } from "../bridge/toon";
 import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, BRD } from "./place";
 import { Town, TOWN, BoardSpec } from "./spaint";
