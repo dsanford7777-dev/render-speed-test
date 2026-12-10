@@ -85,6 +85,8 @@ export type St3 = {
   desk?: boolean;
   /** loose goods set out for this shot (csets: town, yard) */
   goods?: string[];
+  /** the boiler house left out (the plants' night and fire shots) */
+  noEngine?: boolean;
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
   roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
 };
@@ -314,7 +316,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // a first glow in its windows at the end (Crater review 2: a warm lamp washed the walls lilac; the sorting table is put away)
   night: (s, f) => { const u = u01(s, f);
     return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: [[add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]],
-      cam: mv(s, f, { pos: add(P1F, 3.0, 2.2, -38), look: add(P1F, 0.2, 6.4, 5), fov: 46, roll: 0.02 }, { pos: add(P1F, 2.4, 2.2, -36.5), look: add(P1F, 0.2, 6.4, 5), fov: 46, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(P1F, 0.4, 2.4, -33.5), look: add(P1F, 0.3, 7.4, 5), fov: 68, roll: 0.02 }, { pos: add(P1F, 0.0, 2.4, -33.5), look: add(P1F, 0.0, 7.4, 5), fov: 68, roll: -0.02 }), noEngine: true,
       subjects: [["the plant", add(P1F, 0, 4, 0), 3], ["the sign", add(P1F, 0, 6.7, -0.1), 0.5]] }; },
   // ...fires tore through two rival diamond plants.: both plants burning in one high picture, one above the other: plant 1
   // (brown planks, DIAMOND MINING CO.) near and low, filling the width; its rival plant 2 (barn red, green roof, OZARK DIAMOND
@@ -322,22 +324,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // flames out of the windows and along the roofs, soft at their bases, the smoke dark (Crater review 2)
   fire: (s, f) => { const a = firePlant(0, f, 1), b = firePlant(1, f, 1.1);
     return { light: "night", dof: 0, focus: add(P1F, 10, 4, 30), glow: 1, fire: [...a.flames, ...b.flames],
-      pools: [{ p: add(P1F, 0, 0, -6), r: 13, k: 0.6 }, { p: add(P2F, 0, 0, -5), r: 11, k: 0.6 }],
+      pools: [{ p: add(P1F, 0, 0, -3.5), r: 9, k: 0.3 }, { p: add(P2F, 0, 0, -5), r: 11, k: 0.6 }],
       smoke: [...smokeFrom([add(P1F, 0, 13, 5), add(P1F, -4, 12, 4)], f, 1.2, 3), ...smokeFrom([add(P2F, 0, 12, 4)], f, 1.2, 3)],
-      fireLight: [[add(P1F, 0, 6, -7), 520], [add(P2F, 0, 6, -7), 520], [add(P1F, 10, 3, -22), 140]],
-      cam: mv(s, f, { pos: add(P1F, 0.4, 20, -37), look: add(P1F, 0.6, 0, 24), fov: 46, roll: 0.01 }, { pos: add(P1F, 0.6, 19.6, -36), look: add(P1F, 0.6, 0, 24), fov: 46, roll: -0.01 }),
+      fireLight: [[add(P1F, -5, 2.2, -5), 260], [add(P1F, 5, 2.2, -5), 260], [add(P2F, 0, 6, -7), 520], [add(P1F, 10, 3, -22), 60]],
+      cam: mv(s, f, { pos: add(P1F, 0.4, 30, -50), look: add(P1F, 0.3, -5, 24), fov: 46, roll: 0.01 }, { pos: add(P1F, 0.1, 30, -50), look: add(P1F, 0.0, -5, 24), fov: 46, roll: -0.01 }), noEngine: true, goods: ["frontyard"],
       subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(P2F, 0, 5, 3), 4], ["sign 1", add(P1F, 0, 6.7, -0.1), 0.3], ["sign 2", add(P2F, 0, 6.8, -0.1), 0.3]] }; },
   // Buildings and machines burned, and many suspected arson.: the boiler house burning: flames over its roof and around the
   // flywheel and the boiler under it, both machines dark and solid in the fire; the two owners in front on the left, side-on,
   // facing the fire, near the lens on the left (Crater review 2: they faced away, the machines were washed out pink, the roof
   // cut the flames)
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 1.45, ENGINE.z - 12.6), O2 = gF(ENGINE.x + 0.85, ENGINE.z - 11.9), fl = fireEngine(f);
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 1.05, ENGINE.z - 15.8), O2 = gF(ENGINE.x + 0.35, ENGINE.z - 15.1), fl = fireEngine(f);
     return { light: "night", dof: 0.08, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
-      pools: [{ p: add(EN, 0, 0, -2.5), r: 6.5, k: 0.7 }, { p: add(EN, 0.8, 0, -9), r: 5, k: 0.7 }],
-      people: [P("own1", O1, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } }), P("own2", O2, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } })],
+      pools: [{ p: add(EN, 0, 0, -2.5), r: 6.0, k: 0.4 }], goods: ["engine"],
+      people: [P("own1", O1, "shock", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(EN, -1.0, 1.75, 0) } }), P("own2", O2, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } })],
       smoke: smokeFrom([add(EN, 0, 7, 1.5)], f, 0.8, 3),
       fireLight: [[add(EN, 0.5, 2.0, -2.5), 120], [add(EN, 0, 5, 1), 90], [add(EN, 2, 2.5, -9), 40]],
-      cam: mv(s, f, { pos: add(EN, 0.7, 1.6, -19.2), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.6, 1.6, -18.6), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(EN, 0.5, 1.6, -23), look: add(EN, 0.15, 0.95, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.35, 1.6, -23), look: add(EN, 0.02, 0.95, 0), fov: 46, roll: -0.02 }),
       subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
   dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 0.35, -7.0), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.2, 0.35, -6.8), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
@@ -451,9 +453,13 @@ const firePlant = (k: number, f: number, sz: number) => { const P = k === 0 ? PL
 /** the boiler house burning: flames over its roof (in front of the roof's edge, so nothing cuts them) and low round the
  *  flywheel and the boiler under it, their bases soft on the ground; the machines stay dark and solid (Crater review 2) */
 const fireEngine = (f: number) => { const ex = ENGINE.x, ez = ENGINE.z;
-  const roof = [-2.8, -1.2, 0.4, 2.0, 3.0].map((dx, i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez - 2.3), 0, 3.85, 0), s: 2.8 + 0.8 * Math.abs(Math.sin(i * 1.9 + f * 0.08)), toCam: 0.7 }));
-  // low flames at the flywheel's foot and along the top of the boiler, set a little toward the lens so the iron stays solid behind them
-  const low = [[-2.6, 0.3, 0, 1.6, 0.2], [-0.7, 0.1, 0, 1.7, 0.2], [0.5, 0.7, 2.05, 1.3, 1.0], [1.6, 0.7, 2.1, 1.2, 1.0], [2.6, 0.7, 2.05, 1.1, 1.0]].map(([dx, dz, y, sz, tc], i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez + dz), 0, y, 0), s: sz + 0.4 * Math.abs(Math.sin(i * 2.3 + f * 0.09)), toCam: tc }));
+  // (Crater review 3: an identical row of flames along the roof's front edge): tongues of different sizes at different depths
+  // across the roof, each standing on it
+  const roof = ([[-2.7, -1.9, 1.7], [-1.1, -0.6, 2.6], [0.2, -1.6, 1.3], [1.5, 0.3, 2.2], [2.8, -1.1, 1.5]] as number[][]).map(([dx, dz, sz], i): { p: V3; s: number; toCam?: number } =>
+    ({ p: add(gF(ex + dx, ez + dz), 0, 3.95 - 0.12 * (dz - 0.2), 0), s: sz + 0.35 * Math.abs(Math.sin(i * 1.9 + f * 0.08)), toCam: 0.25 }));
+  // low flames at the flywheel's foot and standing on the boiler's top (Crater review 3: set toward the lens they floated in
+  // front of the wall): only a little toward the lens, so their feet stay on the iron
+  const low = [[-2.6, 0.3, 0, 1.4, 0.2], [-0.7, 0.1, 0, 1.5, 0.2], [0.6, 0.7, 1.95, 1.0, 0.15], [2.1, 0.7, 1.95, 0.8, 0.15]].map(([dx, dz, y, sz, tc], i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez + dz), 0, y, 0), s: sz + 0.3 * Math.abs(Math.sin(i * 2.3 + f * 0.09)), toCam: tc }));
   return [...roof, ...low]; };
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {

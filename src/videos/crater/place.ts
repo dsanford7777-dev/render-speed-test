@@ -89,7 +89,7 @@ export const HOOKGEM = { x: 10, z: 24 };
  *  belongs to ("old" = 1906-1924, "park" = today, "all" = always). The framing check fails any box that is part in, part out
  *  of the frame at a side edge (Crater review 3: farmhouses, chimneys, plants and signs cut by the left or right edge; a
  *  building is whole or fully out of frame) */
-export type Building = { name: string; x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; era: "old" | "park" | "all"; plant?: number };
+export type Building = { name: string; x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; era: "old" | "park" | "all"; plant?: number; engine?: boolean };
 export const BUILDINGS: Building[] = [
   { name: "the farmhouse", x0: HOUSE.x - HOUSE.hw - 0.1, x1: HOUSE.x + HOUSE.hw + 0.1, y0: 0, y1: HOUSE.h + 3.4, z0: HOUSE.z - 2.2, z1: HOUSE.z + HOUSE.d + 0.1, era: "all" },
   { name: "the hotel", x0: HOTEL.x - HOTEL.hw - 0.1, x1: HOTEL.x + HOTEL.hw + 0.1, y0: 0, y1: HOTEL.h + 2.4, z0: HOTEL.z - 2.5, z1: HOTEL.z + HOTEL.d + 0.1, era: "old" },
@@ -97,7 +97,7 @@ export const BUILDINGS: Building[] = [
   { name: "the town sign", x0: TSIGN.x - 2.65 * Math.abs(Math.cos(TSIGN.yaw)) - 0.12, x1: TSIGN.x + 2.65 * Math.abs(Math.cos(TSIGN.yaw)) + 0.12, y0: 0, y1: TSIGN.y + TSIGN.h / 2 + 0.15, z0: TSIGN.z - 2.65 * Math.abs(Math.sin(TSIGN.yaw)) - 0.12, z1: TSIGN.z + 2.65 * Math.abs(Math.sin(TSIGN.yaw)) + 0.12, era: "old" },
   { name: "plant 1", x0: PLANT1.x - PLANT1.hw - 0.15, x1: PLANT1.x + PLANT1.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT1.z - 0.2, z1: PLANT1.z + PLANT1.d + 0.2, era: "old", plant: 0 },
   { name: "plant 2", x0: PLANT2.x - PLANT2.hw - 0.15, x1: PLANT2.x + PLANT2.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT2.z - 0.2, z1: PLANT2.z + PLANT2.d + 0.2, era: "old", plant: 1 },
-  { name: "the boiler house", x0: ENGINE.x - 3.35, x1: ENGINE.x + 3.35, y0: 0, y1: 4.4, z0: ENGINE.z - 2.35, z1: ENGINE.z + 2.8, era: "old" },
+  { name: "the boiler house", x0: ENGINE.x - 3.35, x1: ENGINE.x + 3.35, y0: 0, y1: 4.4, z0: ENGINE.z - 2.35, z1: ENGINE.z + 2.8, era: "old", engine: true },
   { name: "the Murfreesboro sign", x0: MSIGN.x - MSIGN.w / 2 - 0.35, x1: MSIGN.x + MSIGN.w / 2 + 0.05, y0: 0, y1: MSIGN.y + MSIGN.h / 2 + 0.1, z0: MSIGN.z - 0.12, z1: MSIGN.z + 0.12, era: "old" },
   { name: "the park sign", x0: PSIGN.x - PSIGN.w / 2 - 0.1, x1: PSIGN.x + PSIGN.w / 2 + 0.1, y0: 0, y1: PSIGN.y + PSIGN.h / 2 + 0.2, z0: PSIGN.z - 0.14, z1: PSIGN.z + 0.14, era: "park" },
   { name: "the fee booth", x0: BOOTH.x - 1.4, x1: BOOTH.x + 1.4, y0: 0, y1: 3.4, z0: BOOTH.z - 0.5, z1: BOOTH.z + 2.6, era: "park" },

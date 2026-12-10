@@ -17,7 +17,7 @@ import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
 import { V3, FPS, SET, SUN, groundY, BUILDINGS } from "./place";
-import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS } from "./csets";
+import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS, PLANT_SIGNS } from "./csets";
 import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex, cashTex, signTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -35,7 +35,7 @@ const LP: Record<Light, LightPreset> = {
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
   // (Crater review 2: a bluer moon turned plant 1's brown planks lilac; the moonlight is nearer neutral so wood stays brown)
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.12, 0.12, 0.16], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#2e3656" },
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.035, 0.035, 0.05], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#2e3656" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -268,7 +268,7 @@ export class CrWorld {
       // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
       lam("crPine", () => ({})).color.set(light === "night" ? "#14241a" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#1a2a14" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const m of PLANT_SIGNS) { const hot = (st.fire?.length ?? 0) > 0; m.emissive.set(hot ? "#1c1c1c" : "#686868"); m.color.set(hot ? "#5e5850" : "#ffffff"); } F.engine.visible = !st.noEngine; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;
@@ -408,6 +408,7 @@ export class CrWorld {
     if (set === "farm") for (const b of BUILDINGS) {
       if (b.era === "park" ? st.light !== "today" : b.era === "old" ? st.light === "today" : false) continue;
       if (b.plant !== undefined && (st.plants?.[b.plant] ?? "whole") === "none") continue;
+      if (b.engine && st.noEngine) continue;
       const g0 = ground((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) + SET.farm[1]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
         if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }

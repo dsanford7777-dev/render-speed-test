@@ -7,6 +7,7 @@ import { planksHD, brick } from "../bridge/paint";
 import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
+import { twoTone } from "../bridge/shade";
 import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, STORE, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
 import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
@@ -14,7 +15,13 @@ const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: numbe
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
 type Fol = { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[];
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-const facets = (G: THREE.Object3D, l: Fol, key: string, col: string) => { if (!l.length) return; const a = new THREE.Mesh(mergeFacets(l), lam(key, () => ({ color: col, vertexColors: true, flatShading: true }))); shadowAll(a); G.add(a); };
+// foliage takes a fifth of the shade lift: the lift greys a dark crown's shaded underside, so night trees went ghost-white
+// (Crater reviews 2 and 3)
+const lowLift = new WeakSet<THREE.Material>();
+/** the plants' sign materials: world.ts turns their self-light down in the fire (Crater review 3: washed out against it) */
+export const PLANT_SIGNS: THREE.MeshLambertMaterial[] = [];
+const facets = (G: THREE.Object3D, l: Fol, key: string, col: string) => { if (!l.length) return; const m = lam(key, () => ({ color: col, vertexColors: true, flatShading: true }));
+  if (!lowLift.has(m)) { twoTone(m, 0.2); lowLift.add(m); } const a = new THREE.Mesh(mergeFacets(l), m); shadowAll(a); G.add(a); };
 
 /** seamless soft value noise over the vertex colour, in world space (Lake Mead fix round: no tiled bitmap on the ground) */
 const smoothGround = (m: THREE.MeshLambertMaterial, k: number, amp: number, key: string) => { const prev = m.onBeforeCompile;
@@ -85,7 +92,7 @@ const gableEndX = (b: Batch, x: number, z0: number, z1: number, h: number, rise:
 export const BLOCKS: [number, number, number, number][] = [];
 
 export type PlantSet = { g: THREE.Group; win: THREE.MeshBasicMaterial; fire: THREE.Vector3[]; closed?: THREE.Group; burnt: THREE.Group; whole: THREE.Group };
-export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group; goods: Record<string, THREE.Group> };
+export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group; goods: Record<string, THREE.Group>; engine: THREE.Group };
 
 // =====================================================================================================================
 export function buildFarm(): FarmSet {
@@ -198,6 +205,13 @@ export function buildFarm(): FarmSet {
     mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
     // by plant 1's sorting table: the washed gravel shovelled out in heaps on the ground in front of it
     mk("sort", [], [], [[PLANT1.x + 4.2 + 0.05, PLANT1.z - 3.0 - 1.05, 0.5, 0.3], [PLANT1.x + 4.2 + 0.95, PLANT1.z - 3.0 - 1.2, 0.38, 0.22], [PLANT1.x + 4.2 - 0.75, PLANT1.z - 3.0 - 0.95, 0.4, 0.2]], "#6e6456");
+    // plant 1's yard in front of its door (the fire shot from high): gravel heaps, a stack of crates, barrels
+    mk("frontyard", [[PLANT1.x + 7.5, PLANT1.z - 15.5, 0, 1.2], [PLANT1.x + 8.6, PLANT1.z - 15.2, 0, 1.1], [PLANT1.x + 8.0, PLANT1.z - 15.4, 1.0, 1.0]],
+      [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]],
+      [[PLANT1.x - 2.5, PLANT1.z - 17.5, 2.4, 1.7], [PLANT1.x + 2.6, PLANT1.z - 19.0, 2.0, 1.4], [PLANT1.x - 7.0, PLANT1.z - 18.5, 1.7, 1.2]], "#6e6456");
+    // in front of the boiler house: coal heaps and a stack of crates either side of the owners
+    mk("engine", [[ENGINE.x + 4.4, ENGINE.z - 17.4, 0, 0.8], [ENGINE.x + 5.0, ENGINE.z - 17.1, 0, 0.7], [ENGINE.x + 4.7, ENGINE.z - 17.3, 0.64, 0.6]], [[ENGINE.x - 2.4, ENGINE.z - 16.6], [ENGINE.x - 2.9, ENGINE.z - 16.2]],
+      [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
     mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
   // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
@@ -214,6 +228,9 @@ export function buildFarm(): FarmSet {
   const plants: PlantSet[] = [];
   // plant 1's sorting table: shown only where a shot asks for it (Crater review 2: at night it read as a ghostly see-through table)
   const table = new THREE.Group(); old.add(table); table.visible = false;
+  // the boiler house, its own group: left out of the night and fire shots of the plants (Crater review 3: beside plant 1 it was
+  // cut by the frame edge in every whole-plant shot)
+  const engineG = new THREE.Group(); old.add(engineG);
   const engineFire: THREE.Vector3[] = [];
   for (const [P, name, k] of [[PLANT1, "DIAMOND MINING CO.", 0], [PLANT2, "OZARK DIAMOND MINES", 1]] as [typeof PLANT1, string, number][]) {
     const g = new THREE.Group(), whole = new THREE.Group(), burnt = new THREE.Group(); g.add(whole, burnt); old.add(g);
@@ -238,7 +255,7 @@ export function buildFarm(): FarmSet {
     // the company's sign high under the eaves (above the captions in a whole-building shot), big enough to read across the field at night (Crater review 2: the two signs could not be read in the
     // fire): a little self-lit so the moonlight and the fire do not wash it out
     { const tx = k === 0 ? signTex(name, "", "#efe2c2", "#2a1f16", 1536, 220) : signTex(name, "", "#2f4a3a", "#f4ecd6", 1536, 220);
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#8a8a8a") })); sg.rotation.y = Math.PI; sg.position.set(0, h - 0.8, -0.09); whole.add(sg);
+      const sgm = new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#686868") }); PLANT_SIGNS.push(sgm); const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), sgm); sg.rotation.y = Math.PI; sg.position.set(0, h - 0.8, -0.09); whole.add(sg);
       wb.add(B(-4.75, h - 1.54, -0.05, 4.75, h - 0.06, -0.02), M("crSignBk", "#2a1f16")); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
     for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
@@ -270,7 +287,7 @@ export function buildFarm(): FarmSet {
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
-      { const rf = new THREE.BoxGeometry(7.2, 0.15, 5.6); rf.rotateX(0.12); rf.translate(ex, 4.0, ez + 0.2); eb.add(rf, tin); }
+      { const rf = new THREE.BoxGeometry(7.2, 0.15, 5.6); rf.rotateX(0.12); rf.translate(ex, 4.0, ez + 0.2); eb.add(rf, M("crShedRoof", "#3e3634")); } // old dark tin (Crater review 3: the burning roof was a pale unburnt slab)
       eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), lam("crShedW", () => ({ map: rep(planksHD(), 2, 2), color: "#6e4a2e" })));
       eb.add(B(ex - 0.2, 0, ez - 0.2, ex + 2.8, 0.7, ez + 1.6), lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })));
       { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.2, 20); c.rotateZ(Math.PI / 2); c.translate(ex + 1.3, 1.45, ez + 0.7); eb.add(c, iron); const c2 = new THREE.CylinderGeometry(0.2, 0.2, 2.6, 10); c2.translate(ex + 2.3, 3.2, ez + 0.7); eb.add(c2, iron); }
@@ -279,7 +296,7 @@ export function buildFarm(): FarmSet {
         eb.add(B(fx - 0.25, -0.1, fz + 0.2, fx + 0.25, fy, fz + 0.5), iron); eb.add(B(fx + 0.3, 0, fz + 0.1, fx + 1.5, 0.9, fz + 0.9), iron);
       }
       for (const [x, y, z] of engineFire_()) engineFire.push(V(x - SET.farm[0], y - SET.farm[1], z - SET.farm[2]));
-      eb.build(old, true); BLOCKS.push([ex - 3.4, ex + 3.4, ez - 2.4, ez + 2.8]);
+      eb.build(engineG, true); BLOCKS.push([ex - 3.4, ex + 3.4, ez - 2.4, ez + 2.8]);
     }
   }
 
@@ -315,7 +332,7 @@ export function buildFarm(): FarmSet {
     if (Math.abs(x - PLANT2.x) < 17 && Math.abs(z - PLANT2.z) < 15) return null;
     if (Math.abs(x - HOUSE.x) < 9 && Math.abs(z - HOUSE.z + 4) < 6) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return groundY(x, z) + 0.01; };
-  return { group: G, turf, skies, park, old, plants, engineFire, table, goods };
+  return { group: G, turf, skies, park, old, plants, engineFire, table, goods, engine: engineG };
 }
 
 // =====================================================================================================================
