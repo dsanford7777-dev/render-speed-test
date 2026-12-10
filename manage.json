@@ -5,26 +5,5 @@
     "action": "schedule",
     "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts",
     "publishAt": null
-  },
-  {
-    "channel": "ai",
-    "videoId": "Y-l2bRly07I",
-    "action": "replace_text",
-    "find": "https://youtu.be/bg3KyxbTDOg",
-    "replace": "https://youtu.be/ht2uP5jCOMs"
-  },
-  {
-    "channel": "ai",
-    "videoId": "1zhr120qow8",
-    "action": "replace_text",
-    "find": "https://youtu.be/bg3KyxbTDOg",
-    "replace": "https://youtu.be/ht2uP5jCOMs"
-  },
-  {
-    "channel": "ai",
-    "videoId": "ht2uP5jCOMs",
-    "action": "thumbnail",
-    "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts",
-    "file": "thumbs/covers/Coach.jpg"
   }
 ]
