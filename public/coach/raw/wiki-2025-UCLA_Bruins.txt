@@ -1,0 +1,1379 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2025
+| team = UCLA Bruins
+| sport = football
+| image = UCLA Bruins primary logo.svg
+| image_size = 200
+| conference = [[Big Ten Conference]]
+| short_conf = Big Ten
+| record = 3–9
+| conf_record = 3–6
+| head_coach = [[DeShaun Foster]]
+| hc_year = 2nd
+| hc_games = first 3 games
+| head_coach2 = [[Tim Skipper (American football)|Tim Skipper]]
+| hc_games2 = interim; remainder of season
+| off_coach = [[Tino Sunseri]] (1st season; first four games)<br>[[Jerry Neuheisel]] (interim; remainder of season)
+| off_scheme = [[Spread offense|Spread]]
+| def_coach = [[Ikaika Malloe]] (2nd season; first three games)<br>[[Kevin Coyle]] (interim; remainder of season) 
+| def_scheme = [[4–3 defense|4–3]]
+| captain = 
+| stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| uniform = [[File:UCLA Bruins Uniforms (2024).png|250px]]
+}}
+{{2025 Big Ten Conference football standings}}
+The '''2025 UCLA Bruins football team''' represented the [[University of California, Los Angeles]] in the [[Big Ten Conference]] during the [[2025 NCAA Division I FBS football season]]. The Bruins played their home games at the [[Rose Bowl (stadium)|Rose Bowl]] located in [[Pasadena, California]].
+
+The Bruins were led by second-year head coach [[DeShaun Foster]], but he was fired on September 14 after the team opened the season 0–3; special assistant to the head coach [[Tim Skipper (American football)|Tim Skipper]] was named interim head coach for the remainder of the season.<ref>{{cite news |newspaper=[[Los Angeles Times]] |last=Bolch |first=Ben |url=https://www.latimes.com/sports/ucla/story/2025-09-14/ucla-fires-football-coach-deshaun-foster-after-winless-start |title=UCLA fires football coach DeShaun Foster after winless start |date=September 14, 2025 |access-date=September 14, 2025}}</ref> Three days later, on September 17, UCLA parted ways with defensive coordinator Ikaika Malloe.<ref>{{cite news |newspaper=[[Los Angeles Times]] |last=Bolch |first=Ben |url=https://www.latimes.com/sports/ucla/story/2025-09-17/ucla-loses-defensive-coordinator-ikaika-malloe-after-0-3-start |title=UCLA loses defensive coordinator Ikaika Malloe after 0-3 start |date=September 17, 2025 |access-date=September 17, 2025}}</ref> After a demoralizing loss to Northwestern, UCLA and offensive coordinator [[Tino Sunseri]] mutually parted ways, ending his tenure with an offense that averaged 14.3 points per game, which ranked No. 132 out of 134 major college teams.<ref>{{cite news |newspaper=[[Los Angeles Times]] |last=Bolch |first=Ben |url=https://www.latimes.com/sports/ucla/story/2025-09-30/offensive-coordinator-tino-sunseri-leaving-ucla |title=UCLA offensive coordinator Tino Sunseri is leaving team in mutual parting of ways |date=September 30, 2025 |access-date=September 30, 2025}}</ref> In their next game, on October 4, UCLA upset No. 7 [[2025 Penn State Nittany Lions football team|Penn State]] 42–37, becoming the first team to enter a game 0–4 or worse and beat an [[AP poll]] top ten opponent since [[1985 UTEP Miners football team|UTEP]] defeated No. 7 [[1985 BYU Cougars football team|BYU]] in 1985.<ref>{{cite web|last=Uggetti|first=Paolo|location=[[Pasadena, California]], U.S.|title=No. 7 Penn State searching for answers after loss to UCLA|url=https://www.espn.com/college-football/story/_/id/46489952/ucla-notches-first-victory-season-stuns-no-7-penn-state|website=ESPN.com|date=October 4, 2025|access-date=October 5, 2025}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 4) - Released prior to game 
+| timezone = Pacific
+| seasonsource = <ref>{{Cite web |last=Cavanaugh |first=Tom |date=11 December 2024 |title=BREAKING: Bruins' 2025 2025 Football Schedule Revealed |url=https://www.si.com/college/ucla/football/breaking-bruins-2025-2025-football-schedule-revealed-01jevmafnwza |access-date=20 December 2024 |website=SI.com}}</ref><ref>{{cite web |title=2025 UCLA Football Schedule |url=https://fbschedules.com/2025-ucla-football-schedule/ |website=FBSchedules.com |access-date=20 December 2024}}</ref>
+
+|{{CFB schedule entry
+| date = August 30
+| time = 8:00 p.m.
+| w/l = l
+| nonconf = y
+| opponent = [[2025 Utah Utes football team|Utah]]
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| tv = [[Fox College Football|FOX]]
+| score = 10–43
+| attend = 35,032
+}}
+|{{CFB schedule entry
+| date = September 6
+| time = 5:00 p.m.
+| w/l = l
+| nonconf = y
+| away = y
+| opponent = [[2025 UNLV Rebels football team|UNLV]]
+| site_stadium = [[Allegiant Stadium]]
+| site_cityst = [[Paradise, Nevada|Paradise, NV]]
+| tv = [[CBS Sports Network|CBSSN]]
+| score = 23–30
+| attend = 36,117
+}}
+|{{CFB schedule entry
+| date = {{tooltip|September 12|Friday}}
+| time = 7:00 p.m.
+| w/l = l
+| nonconf = y
+| opponent = [[2025 New Mexico Lobos football team|New Mexico]]
+| site_stadium = Rose Bowl
+| site_cityst = Pasadena, CA
+| tv = [[Big Ten Network|BTN]]
+| score = 10–35
+| attend = 31,163
+}}
+|{{CFB schedule entry
+| date = September 27 
+| time = 12:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Northwestern Wildcats football team|Northwestern]]
+| site_stadium = [[Martin Stadium (Northwestern University)|Martin Stadium]]
+| site_cityst = [[Evanston, Illinois|Evanston, IL]]
+| tv = BTN
+| score = 14–17
+| attend = 12,023
+}}
+|{{CFB schedule entry
+| date = October 4
+| time = 12:30 p.m.
+| w/l = w
+| opponent = [[2025 Penn State Nittany Lions football team|Penn State]]
+| opprank = 7
+| site_stadium = Rose Bowl
+| site_cityst = Pasadena, CA
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 42–37
+| attend = 39,256
+}}
+|{{CFB schedule entry
+| date = October 11 
+| time = 9:00 a.m.
+| w/l = w
+| away = y
+| opponent = [[2025 Michigan State Spartans football team|Michigan State]]
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| tv = BTN
+| score = 38–13
+| attend = 72,109
+}}
+|{{CFB schedule entry
+| date = October 18
+| time = 4:00 p.m.
+| w/l = w
+| rank = 
+| homecoming = y
+| opponent = [[2025 Maryland Terrapins football team|Maryland]]
+| site_stadium = Rose Bowl
+| site_cityst = Pasadena, CA
+| tv = [[Fox College Football|FS1]]
+| score = 20–17
+| attend = 35,561 
+}}
+|{{CFB schedule entry
+| date = October 25
+| time = 9:00 a.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Indiana Hoosiers football team|Indiana]]
+| opprank = 2
+| site_stadium = [[Memorial Stadium (Indiana University)|Memorial Stadium]]
+| site_cityst = [[Bloomington, Indiana|Bloomington, IN]]
+| tv = FOX
+| gamename = ''[[Big Noon Kickoff]]''
+| score = 6–56
+| attend = 54,867 
+}}
+|{{CFB schedule entry
+| date = November 8
+| time = 6:00 p.m.
+| w/l = l
+| opponent = [[2025 Nebraska Cornhuskers football team|Nebraska]]
+| site_stadium = Rose Bowl
+| site_cityst = Pasadena, CA
+| gamename = Veteran & Armed Forces Appreciation
+| tv = FOX/FS2{{efn|group=schedule|First part of the game was moved to [[Fox Sports 2|FS2]] to accommodate the conclusion of the men's basketball game between [[2025–26 Michigan State Spartans men's basketball team|Michigan State]] and [[2025–26 Arkansas Razorbacks men's basketball team|Arkansas]], which originally aired on FOX.}}
+| score = 21–28
+| attend = 44,481
+}}
+|{{CFB schedule entry
+| date = November 15
+| time = 4:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Ohio State Buckeyes football team|Ohio State]]
+| opprank = 1
+| site_stadium = [[Ohio Stadium]]
+| site_cityst = [[Columbus, Ohio|Columbus, OH]]
+| tv = [[College Football on NBC Sports|NBC]]
+| score = 10–48
+| attend = 104,168
+}}
+|{{CFB schedule entry
+| date = November 22
+| time = 7:30 p.m.
+| w/l = l
+| opponent = [[2025 Washington Huskies football team|Washington]]
+| site_stadium = Rose Bowl
+| site_cityst = Pasadena, CA
+| gamename = Senior Day
+| tv = NBC
+| score = 14–48
+| attend = 38,201
+}}
+|{{CFB schedule entry
+| date = November 29
+| time = 4:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 USC Trojans football team|USC]]
+| opprank = 17
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles, California|Los Angeles, CA]]
+| gamename = [[Victory Bell (UCLA–USC)|Victory Bell]]
+| tv = NBC
+| score = 10–29
+| attend = 69,614
+}}
+}}
+
+==Preseason==
+* April 18, 2025 – UCLA Football Friday Night Lights, [[Drake Stadium (UCLA)|Drake Stadium]], 6:00 p.m.
+* May 3, 2025 – UCLA Football Spring Showcase, Rose Bowl, 2:00 p.m.
+* July 22–24, 2025 – Media Days, Las Vegas ([[Mandalay Bay]])
+
+{{clear}}
+==Game summaries==
+===vs Utah===
+{{see also|2025 Utah Utes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title=Utah Utes (0–0) at UCLA Bruins (0–0) – Game summary
+|date={{tooltip|August 30|Saturday}}
+|time=8:00 p.m.
+|road='''Utes'''
+|R1=13 |R2=10 |R3=7 |R4=13
+|home=Bruins
+|H1=0 |H2=7 |H3=3 |H4=0
+|stadium=[[Rose Bowl (stadium)|Rose Bowl]] • [[Pasadena, California]]
+|attendance=35,032
+|weather=Partly cloudy • {{convert|85|F}}
+|referee= Mike McCabe
+|TV=[[Fox College Football|FOX]]
+|TVAnnouncers=Connor Onion (play-by-play) and [[Mark Helfrich (American football)|Mark Helfrich]] (analyst)
+|reference=
+|scoring=
+;First quarter
+*UTAH – [[Wayshawn Parker]] 13-yard run (Dillon Curtis kick failed), 10:49. ''Utes 6–0. '''Drive: 11 plays, 75 yards, 4:11.'''''
+*UTAH – [[Smith Snowden]] 8-yard run (Dillon Curtis kick), 1:27. ''Utes 13–0. '''Drive: 10 plays, 60 yards, 5:10.''''' 
+;Second quarter
+*UTAH – [[Lander Barton]] 14-yard pass from [[Devon Dampier]] (Dillon Curtis kick), 12:44. ''Utes 20–0. '''Drive: 5 plays, 49 yards, 2:12.'''''
+*UCLA – Anthony Woods 19-yard pass from Nico Iamaleava (Mateen Bhaghani kick), 6:46. ''Utes 20–7. '''Drive: 10 plays, 75 yards, 5:58.'''''
+*UTAH – Dillon Curtis 54-yard field goal, 0:00. ''Utes 23–7. '''Drive: 8 plays, 34 yards, 1:01.'''''
+;Third quarter
+*UCLA – Mateen Bhaghani 46-yard field goal, 12:38. ''Utes 23–10. '''Drive: 7 plays, 47 yards, 2:22.'''''
+*UTAH – Devon Dampier 2-yard run (Dillon Curtis kick), 2:50. ''Utes 30–10. '''Drive: 21 plays, 80 yards, 9:44.'''''
+;Fourth quarter
+*UTAH – Dallen Bentley 2-yard pass from Devon Dampier (run failed), 10:05. ''Utes 36–10. '''Drive: 10 plays, 81 yards, 4:49.'''''
+*UTAH – NaQuari Rogers 1-yard run (Dillon Curtis kick), 6:29. ''Utes 43–10. '''Drive: 4 plays, 29 yards, 2:08.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Utah Utes|color=white}}"|UTAH!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 30 || 14
+|-
+| Plays–yards || 80–492 || 50–220
+|-
+| Rushes–yards || 54–286 || 28–84
+|-
+| Passing yards || 206  || 136
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 21–26–0 || 11–22–1  
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 37:28 || 22:32
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Utah Utes|color=white}}| Utah
+| Passing
+| [[Devon Dampier]]
+| 21/25, 206 yards, 2 TD
+|-
+| Rushing
+| Devon Dampier
+| 16 carries, 87 yards, TD
+|-
+| Receiving
+| [[Smith Snowden]]
+| 6 receptions, 51 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| [[Nico Iamaleava]]
+| 11/22, 136 yards, TD, INT
+|-
+| Rushing
+| Nico Iamaleava
+| 13 carries, 47 yards
+|-
+| Receiving
+| [[Anthony Woods (American football)|Anthony Woods]]
+| 3 receptions, 48 yards, TD
+|}
+{{Clear}}
+
+===at UNLV===
+{{see also|2025 UNLV Rebels football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (0–1) at UNLV Rebels (2–0) – Game summary
+|date={{tooltip|September 6|Saturday}}
+|time=5:00 p.m.
+|road=Bruins
+|R1=0 |R2=3 |R3=10 |R4=10
+|home='''Rebels'''
+|H1=10 |H2=13 |H3=0 |H4=7
+|stadium=[[Allegiant Stadium]] • [[Paradise, Nevada]]
+|attendance= 36,117
+|weather= Indoor
+|referee= Bryan Banks
+|TV=[[CBS Sports Network|CBSSN]]
+|TVAnnouncers= [[Rich Waltz]] (play-by-play), [[Robert Turbin]] (analyst), and Jordan Giorgio (sideline)
+|reference=
+|scoring=
+;First quarter
+* UNLV – Ramon Villela 50-yard field goal, 8:01. ''UNLV 3–0'', '''Drive: 11 plays, 43 yards, 6:59'''.
+* UNLV – Nick Elksnis 21-yard pass from Anthony Colandrea (Ramon Villela kick), 0:13. ''UNLV 10–0'', '''Drive: 6 plays, 81 yards, 4:28'''.
+;Second quarter
+* UNLV – [[Troy Omeire]] 21-yard pass from Anthony Colandrea (Ramon Villela kick), 5:39. ''UNLV 17–0'', '''Drive: 11 plays, 87 yards, 5:38'''.
+* UNLV  – Keyvone Lee 19-yard run, 1:49. ''UNLV 23–0'', '''Drive: 5 plays, 44 yards, 1:41'''.
+* UCLA – Mateen Bhagani 33-yard field goal, 0:04. ''UNLV 23–3'', '''Drive: 9 plays, 46 yards, 1:31'''.
+;Third quarter
+*UCLA – Noah Fox-Flores 4-yard pass from Nico Iamaleava (Mateen Bhaghani kick), 7:48. ''UNLV 23–10'', '''Drive: 12 plays, 75 yards, 7:12'''.
+*UCLA – Mateen Bhagani 35-yard field goal, 0:03. ''UNLV 23–13'', '''Drive: 14 plays, 52 yards, 6:50'''.
+;Fourth quarter
+* UNLV – Var'Keyes Gumms 17-yard pass from Anthony Colandrea (Ramon Villela kick), 12:04. ''UNLV 30–13'', '''Drive: 6 plays, 75 yards, 2:59'''.
+* UCLA – Nico Iamaleava 30-yard run (Mateen Bhagnani kick), 8:50. ''UNLV 30–20'', '''Drive: 8 plays, 78 yards, 3:08'''.
+* UCLA – Mateen Bhagnani 33-yard field goal, 5:25. ''UNLV 30–23'', '''Drive: 6 plays, 42 yards, 1:35'''.
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{CollegePrimaryStyle|UNLV Rebels|color=white}}"|UNLV
+|-
+| First downs || 27 || 20
+|-
+| Plays–yards || 72–428 || 53–351
+|-
+| Rushes–yards || 30–173 || 32–148
+|-
+| Passing yards || 255 || 203
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 29–42–1 || 15–21–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 31:26 || 28:34
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| Nico Iamaleava
+| 29/41, 255 yards, TD, INT
+|-
+| Rushing
+| Nico Iamaleava
+| 11 carries, 59 yards, TD
+|-
+| Receiving
+| Kwazi Gilmer
+| 8 receptions, 87 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UNLV Rebels|color=white}}| UNLV
+| Passing
+| [[Anthony Colandrea]]
+| 15/21, 203 yards, 3 TD
+|-
+| Rushing
+| Anthony Colandrea
+| 11 carries, 59 yards
+|-
+| Receiving
+| Var'keyes Gumms
+| 3 receptions, 40 yards, TD
+|}
+{{Clear}}
+
+===vs New Mexico===
+{{see also|2025 New Mexico Lobos football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title=New Mexico Lobos (1–1) at UCLA Bruins (0–2) – Game summary
+|date={{tooltip|September 12|Friday}}
+|time= 7:00 p.m.
+|road='''Lobos'''
+|R1=7 |R2=7 |R3=0 |R4=21
+|home=Bruins
+|H1=0 |H2=7 |H3=3 |H4=0
+|stadium= Rose Bowl • Pasadena, California
+|attendance= 31,163
+|weather=Clear • '''Temperature''': {{convert|71|F|C}} • '''Wind''': SW at {{convert|7|mph|km/h}}
+|referee=Ron Snodrass
+|TV= [[Big Ten Network|BTN]]
+|TVAnnouncers= Carlo Jimenez (play-by-play), [[Brock Vereen]] (analyst), and Drea Avent (sideline)
+|reference=
+|scoring=
+;First quarter
+*(3:10) UNM – Scottre Humphrey 1-yard run, [[Luke Drzewiecki]] kick (''Drive: 9 plays, 64 yards, 5:25; '''New Mexico 7–0''''')
+;Second quarter
+*(12:43) UNM – Simon Mapa 8-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 7 plays, 59 yards, 3:56; '''New Mexico 14–0''''')
+*(8:59) UCLA – Titus Mokiao-Atimalala 12-yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 8 plays, 78 yards, 3:39; '''New Mexico 14–7''''')
+;Third quarter
+*(3:34) UCLA – Mateen Bhaghani 51-yard field goal (''Drive: 5 plays, 26 yards, 3:00; '''New Mexico 14–10''''')
+;Fourth quarter
+*(10:42) UNM – Damon Bankston 2-yard run, Luke Drzewiecki kick (''Drive: 13 plays, 75 yards, 7:52; '''New Mexico 21–10''''')
+*(7:06) UNM – Damon Bankston 43-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 3 plays, 42 yards, 2:07; '''New Mexico 28–10''''')
+*(0:36) UNM – D. J. McKinney 3-yard run, Luke Drzewiecki kick (''Drive: 7 plays, 74 yards, 3:22; '''New Mexico 35–10''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 22 || 15
+|-
+| Plays–yards || 63–450 || 56–326
+|-
+| Rushes–yards || 46–298 || 22–109
+|-
+| Passing yards || 152 || 217
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 12–17–0 || 22–34–1
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 36:38 || 23:22
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}| New Mexico
+| Passing
+| Jack Layne
+| 12/16, 152 yards, 2 TD
+|-
+| Rushing
+| Damon Bankston
+| 15 carries, 154 yards, TD
+|-
+| Receiving
+| Damon Bankston
+| 3 receptions, 49 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| Nico Iamaleava
+| 22/34, 217 yards, TD, INT
+|-
+| Rushing
+| Anthony Woods
+| 10 carries, 64 yards
+|-
+| Receiving
+| Mikey Matthews
+| 3 receptions, 67 yards
+|}
+{{Clear}}
+
+===at Northwestern===
+{{see also|2025 Northwestern Wildcats football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (0–3) at Northwestern Wildcats (1–2) – Game summary
+|date={{tooltip|September 27|Saturday}}
+|time= 12:30 p.m.
+|road=Bruins
+|R1=0 |R2=3 |R3=3 |R4=8
+|home='''Wildcats'''
+|H1=3 |H2=14 |H3=0 |H4=0
+|stadium=[[Martin Stadium (Northwestern University)|Martin Stadium]] • [[Evanston, Illinois]]
+|attendance=12,023
+|weather= Sunny • '''Temperature''': {{convert|83|F|C}} • '''Wind''': NE at {{convert|6|mph|km/h}}
+|referee= Francisco Villar
+|TV=BTN
+|TVAnnouncers= [[Jeff Levering]] (play-by-play), [[Jake Butt]] (analyst), and [[Brooke Fletcher]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*NU – Jack Olsen 33-yard field goal, 2:20. ''Wildcats 3–0. '''Drive: 17 plays, 74 yards, 9:09.'''''
+;Second quarter
+*NU – Caleb Komolafe 9-yard run (Jack Olsen kick), 13:29. ''Wildcats 10–0. '''Drive: 6 plays, 69 yards, 2:57.'''''
+*NU – Griffin Wilde 10-yard pass from Preston Stone (Jack Olsen kick), 3:33. ''Wildcats 17–0. '''Drive: 5 plays, 64 yards, 2:46.'''''
+*UCLA – Mateen Bhaghani 28-yard field goal, 0:00. ''Wildcats 17–3. '''Drive: 13 plays, 73 yards, 3:26.'''''
+;Third quarter
+*UCLA – Mateen Bhaghani 25-yard field goal, 2:49. ''Wildcats 17–6. '''Drive: 12 plays, 73 yards, 6:12.'''''
+;Fourth quarter
+*UCLA – Kwazi Gilmer 29-yard pass from Nico Iamaleava (Nico Iamaleava–Anthony Woods pass), 6:19. ''Wildcats 17–14. '''Drive: 5 plays, 80 yards, 1:29.'''''
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{CollegePrimaryStyle|Northwestern Wildcats|color=white}}"|NU
+|-
+| First downs || 21 || 18
+|-
+| Plays–yards || 63–314 || 60–311
+|-
+| Rushes–yards || 42–199 || 30–131
+|-
+| Passing yards || 115 || 180
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 12–18–0 || 19–27–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 34:21 || 25:39
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| Nico Iamaleava
+| 19/27, 180 yards, TD
+|-
+| Rushing
+| Nico Iamaleava
+| 14 carries, 65 yards
+|-
+| Receiving
+| Kwazi Gilmer
+| 3 receptions, 51 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Northwestern Wildcats|color=white}}| Northwestern
+| Passing
+| [[Preston Stone]]
+| 12/18, 115 yards, TD
+|-
+| Rushing
+| Caleb Komolafe
+| 27 carries, 119 yards, TD
+|-
+| Receiving
+| [[Griffin Wilde]]
+| 7 receptions, 98 yards, TD
+|}
+{{Clear}}
+
+===vs No. 7 Penn State===
+{{see also|2025 Penn State Nittany Lions football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 7 Penn State Nittany Lions (3–1) at UCLA Bruins (0–4) – Game summary
+|date={{tooltip|October 4|Saturday}}
+|time= 12:30 p.m.
+|road=No. 7 Nittany Lions
+|R1=7 |R2=0 |R3=14 |R4=16
+|home='''Bruins'''
+|H1=10 |H2=17 |H3=7 |H4=8
+|stadium= Rose Bowl • Pasadena, Cali,fornia
+|attendance=39,256
+|weather= Sunny, • '''Temperature''': {{convert|72|F|C}} • '''Wind''': South at {{convert|3|mph|km/h}}
+|referee= Gregory Blum
+|TV=[[College Football on CBS Sports|CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (analyst), and [[Jenny Dell]] (sideline)
+|reference=[https://www.espn.com/college-football/boxscore/_/gameId/401752855 ESPN box score]
+|scoring=
+;First quarter
+*UCLA – Kwazi Gilmer 11-yard pass from [[Nico Iamaleava]] (Mateen Bhaghani kick), 10:32. ''Bruins 7–0. '''Drive: 11 plays, 75 yards, 4:34.''''' 
+*UCLA – Mateen Bhaghani 24-yard field goal, 7:22. ''Bruins 10–0. '''Drive: 7 plays, 40 yards, 3:05.'''''
+*PSU – [[Kaytron Allen]] 13-yard run (Ryan Barker kick), 5:14. ''Bruins 10–7. '''Drive: 10 plays, 75 yards, 5:14.'''''
+;Second quarter
+*UCLA – Titus Mokiao-Atimalala 6-yard pass from Nico Iamaleava (Mateen Bhaghani kick), 8:52. ''Bruins 17–7. '''Drive: 17 plays, 75 yards, 8:16.'''''
+*UCLA – Nico Iamaleava 3-yard run (Mateen Bhaghani kick), 4:49. ''Bruins 24–7. '''Drive: 6 plays, 68 yards, 3:07.''''' 
+*UCLA – Mateen Bhaghani 54-yard field goal, 0:00. ''Bruins 27–7. '''Drive: 3 plays, 17 yards, 0:22.'''''
+;Third quarter
+*PSU – [[Khalil Dinkins]] 40-yard pass from [[Drew Allar]] (Ryan Barker kick), 11:32. ''Bruins 27–14. '''Drive: 5 plays, 62 yards, 1:44.'''''
+*PSU – Liam Clifford 6-yard return of blocked punt (Ryan Barker kick), 7:25. ''Bruins 27–21.''
+*UCLA – Nico Iamaleava 1-yard run (Mateen Bhaghani kick), 2:58. ''Bruins 34–21. '''Drive: 8 plays, 75 yards, 4:24.'''''
+;Fourth quarter
+*PSU – Kaytron Allen 2-yard run (Ryan Barker kick), 14:27. ''Bruins 34–28. '''Drive: 10 plays, 75 yards, 3:29.'''''
+*UCLA – Nico Iamaleava 7-yard run (Nico Iamaleava–Kwazi Gilmer pass), 6:46. ''Bruins 42–28. '''Drive: 13 plays, 75 yards, 7:45.'''''
+*PSU – [[Kyron Hudson]] 15-yard pass from Drew Allar (Ryan Barker kick), 4:11. ''Bruins 42–35. '''Drive: 10 plays, 75 yards, 2:30.'''''
+*PSU – A.J. Harris Safety, 0:17. ''Bruins 42–37.''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Penn State Nittany Lions}}"|PSU!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 21 || 22
+|-
+| Plays–yards || 57–357 || 77–435
+|-
+| Rushes–yards || 31–157 || 53–269
+|-
+| Passing yards || 200 || 166
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19–26–0 || 17–24–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 20:43 || 39:17
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Penn State Nittany Lions}}| Penn State
+| Passing
+| [[Drew Allar]]
+| 19/26, 200 yards, 2 TD
+|-
+| Rushing
+| Drew Allar
+| 11 carries, 78 yards
+|-
+| Receiving
+| [[Kyron Hudson]]
+| 4 receptions, 52 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| Nico Iamaleava
+| 17/24, 166 yards, 2 TD
+|-
+| Rushing
+| Nico Iamaleava
+| 16 carries, 128 yards, 3 TD
+|-
+| Receiving
+| Kwazi Gilmer
+| 5 receptions, 79 yards, TD
+|}
+{{Clear}}
+
+===at Michigan State===
+{{see also|2025 Michigan State Spartans football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (1–4) at Michigan State Spartans (3–2) – Game summary
+|date={{tooltip|October 11|Saturday}}
+|time=9:00 a.m.
+|road='''Bruins'''
+|R1=10 |R2=14 |R3=14 |R4=0
+|home=Spartans
+|H1=7 |H2=0 |H3=0 |H4=6
+|stadium=[[Spartan Stadium (East Lansing)|Spartan Stadium]] • [[East Lansing, Michigan]]
+|attendance= 72,109
+|weather= Sunny, • '''Temperature''': {{convert|56|F|C}} • '''Wind''': NW at {{convert|10|mph|km/h}}
+|referee= Bryan Banks
+|TV=BTN
+|TVAnnouncers= [[Mark Followill]] (play-by-play), [[Yogi Roth]] (analyst), [[Rhett Lewis]] (sideline)
+|reference= [https://www.espn.com/college-football/boxscore/_/gameId/401752863 ESPN box score]
+|scoring=
+;First quarter
+*(9:07) MSU – Aidan Chiles 2‑yard run, Martin Connington kick (''Drive: 10 plays, 59 yards, 4:49; '''Michigan State 7–0''''')
+*(4:41) UCLA – Mateen Bhaghani 47‑yard field goal (''Drive: 10 plays, 46 yards, 4:26; '''Michigan State 7–3''''')
+*(1:39) UCLA – Jalen Berger 16‑yard run, Mateen Bhaghani kick (''Drive: 3 plays, 34 yards, 1:25; '''UCLA 10–7''''')
+;Second quarter
+*(10:17) UCLA – Jalen Berger 3‑yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 10 plays, 63 yards, 5:21; '''UCLA 17–7''''')
+*(4:09) UCLA – Titus Mokiao‑Atimalala 12‑yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 8 plays, 32 yards, 4:05; '''UCLA 24–7''''')
+;Third quarter
+*(3:55) UCLA – Jaivian Thomas 1‑yard run, Mateen Bhaghani kick (''Drive: 11 plays, 62 yards, 6:46; '''UCLA 31–7''''')
+*(1:44) UCLA – Jalen Berger 13‑yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 4 plays, 33 yards, 1:12; '''UCLA 38–7''''') 
+;Fourth quarter
+*(13:09) MSU – Nick Marsh 5‑yard pass from [[Alessio Milivojevic]], Martin Connington kick missed (''Drive: 9 plays, 75 yards, 3:35; '''UCLA 38–13''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{NCAA color cell|Michigan State Spartans}}"|MSU
+|-
+| First downs || 20 || 14
+|-
+| Plays–yards || 67-418 || 60-253
+|-
+| Rushes–yards || 43-238 || 25-87
+|-
+| Passing yards || 180 || 166
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16-24-0 || 16-35-0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 36:24 || 23:36
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| [[Nico Iamaleava]]
+| 16/24, 180 yards, 3 TD
+|-
+| Rushing
+| [[Jalen Berger]]
+| 12 carries, 89 yards, TD
+|-
+| Receiving
+| Mikey Matthews
+| 2 receptions, 46 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Michigan State Spartans}}| Michigan State
+| Passing
+| [[Alessio Milivojevic]]
+| 8/18, 100 yards, TD
+|-
+| Rushing
+| Makhi Frazier
+| 12 carries, 58 yards
+|-
+| Receiving
+| Nick Marsh
+| 7 receptions, 77 yards, TD
+|}
+{{Clear}}
+
+===vs Maryland (Homecoming)===
+{{see also|2025 Maryland Terrapins football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title= Maryland Terrapins (4–2) at UCLA Bruins (2–4) – Game summary
+|date={{tooltip|October 18|Saturday}}
+|time=4:05 p.m.
+|road=Terrapins
+|R1=0 |R2=3 |R3=7 |R4=7
+|home='''Bruins'''
+|H1=0 |H2=7 |H3=0 |H4=13
+|stadium=[[Rose Bowl (stadium)|Rose Bowl]] • Pasadena, California
+|attendance=35,561
+|weather=Sunny • '''Temperature''': {{convert|83|F|C}} • '''Wind''': SW at {{convert|5|mph|km/h}}
+|referee=Tim O'Dey
+|TV=[[FS1]]
+|TVAnnouncers=Noah Reed (play-by-play) and [[Robert Smith (running back)|Robert Smith]] (analyst)
+|reference= [https://www.espn.com/college-football/boxscore/_/gameId/401752879 ESPN box score]
+|scoring=
+;First quarter
+*''No scoring plays.''
+;Second quarter
+*(14:11) MD – Sean O'Haire 24-yard field goal (''Drive: 17 plays, 88 yards, 8:09; '''Maryland 3–0''''')
+*(12:05) UCLA – Anthony Frias II 55-yard run, Mateen Bhaghani kick (''Drive: 4 plays, 71 yards, 2:03; '''UCLA 7–3''''')
+;Third quarter
+*(4:40) MD – Jamare Glasker 8-yard interception return, Ryan Capriotti kick (''Drive: 0:33; '''Maryland 10–7''''')
+;Fourth quarter
+*(3:33) UCLA – Mikey Matthews 14-yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 8 plays, 80 yards, 2:06; '''UCLA 14–10''''')
+*(2:04) UCLA – Mateen Bhaghani 42-yard field goal (''Drive: 4 plays, −4 yards, 0:52; '''UCLA 17–10''''')
+*(0:40) MD – Jalil Farooq 8-yard pass from Malik Washington, Ryan Capriotti kick (''Drive: 9 plays, 75 yards, 1:24; '''Tie 17–17''''')
+*(0:02) UCLA – Mateen Bhaghani 23-yard field goal (''Drive: 5 plays, 68 yards, 0:33; '''UCLA 20–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Maryland Terrapins|color=black}}"|MD !! style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 17 || 21
+|-
+| Plays–yards || 74–337 || 70–414
+|-
+| Rushes–yards || 26–127 || 35–193
+|-
+| Passing yards || 210 || 221
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 23–48–1 || 21–35–2
+|-
+| Turnovers || 2 || 3
+|-
+| Time of possession || 27:00 || 33:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Maryland Terrapins|color=black}}| Maryland
+| Passing
+| [[Malik Washington (quarterback)|Malik Washington]]
+| 23/48, 210 yards, TD, INT
+|-
+| Rushing
+| Malik Washington
+| 6 carries, 67 yards
+|-
+| Receiving
+| [[DeJuan Williams]]
+| 7 receptions, 86 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| Nico Iamaleava
+| 21/35, 221 yards, TD, 2 INT
+|-
+| Rushing
+| Anthony Frias II
+| 4 carries, 97 yards, TD
+|-
+| Receiving
+| Titus Mokiao-Atimalala
+| 6 receptions, 102 yards
+|}
+{{Clear}}
+
+===at No. 2 Indiana===
+{{see also|2025 Indiana Hoosiers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (3–4) at No. 2 Indiana Hoosiers (7–0) – Game summary
+|date={{tooltip|October 25|Saturday}}
+|time=9:00 a.m.
+|road=Bruins
+|R1=0 |R2=3 |R3=3 |R4=0
+|home='''No. 2 Hoosiers'''
+|H1=14 |H2=21 |H3=14 |H4=7
+|stadium=[[Memorial Stadium (Indiana University)|Memorial Stadium]] • [[Bloomington, Indiana]]
+|attendance= 54,867
+|weather= Sunny
+|referee= Mark Kluczynski
+|TV=FOX
+|TVAnnouncers=[[Gus Johnson (sportscaster)|Gus Johnson]] (play-by-play), [[Joel Klatt]] (analyst), and [[Jenny Taft]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*IU – [[Aiden Fisher]] 25-yard interception return ([[Nico Radicic]] kick) 14:03. ''Hoosiers 7–0''
+*IU – [[Roman Hemby]] 1-yard run (Nico Radicic kick), 4:02. ''Hoosiers 14–0. '''8 plays, 59 yards, 4:04.'''''
+;Second quarter
+*IU – [[Elijah Sarratt]] 1-yard pass from [[Fernando Mendoza]] (Nico Radicic kick), 12:30. ''Hoosiers 21–0. '''11 plays, 75 yards, 4:46.'''''
+*IU – Roman Hemby 13-yard run (Nico Radicic kick), 8:44.''Hoosiers 28–0. '''3 plays, 29 yards, 1:15.'''''
+*UCLA – Mateen Bhaghani 44-yard field goal, 1:55.''Hoosiers 28–3. '''7 plays, 36 yards, 3:21.'''''
+*IU – [[E.J. Williams Jr.]] 2-yard pass from Fernando Mendoza (Nico Radicic kick), 00:13. ''Hoosiers 35–3. '''8 plays, 75 yards, 1:36.'''''
+;Third quarter
+*IU – Fernando Mendoza 20-yard run (Nico Radicic kick), 9:15. ''Hoosiers 42–3. '''10 plays, 75 yards, 5:45.'''''
+*IU – E.J. Williams Jr. 62-yard pass from Fernando Mendoza (Nico Radicic kick), 4:13. ''Hoosiers 49–3. '''6 plays, 74 yards, 3:35.'''''
+*UCLA – Mateen Bhaghani 30-yard field goal, 00:23.''Hoosiers 49–6. '''10 plays, 64 yards, 3:50.'''''
+;Fourth quarter
+*IU – Alberto Mendoza 4-yard run (Nico Radicic kick), 11:11. ''Hoosiers 56–6. '''10 plays, 75 yards, 4:12.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{CollegePrimaryStyle|Indiana Hoosiers}}"|IU
+|-
+| First downs || 12 || 27
+|-
+| Plays–yards || 53–201 || 76–475
+|-
+| Rushes–yards || 25–88 || 47–262
+|-
+| Passing yards || 113 || 213
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–28–2 || 19–29–2
+|-
+| Turnovers || 3 || 2
+|-
+| Time of possession || 24:26 || 35:34
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| Nico Iamaleava
+| 13/27, 113 yards, 2 INT
+|-
+| Rushing
+| Nico Iamaleava
+| 7 carries, 46 yards
+|-
+| Receiving
+| Rico Flores Jr.
+| 4 receptions, 50 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Indiana Hoosiers}}| Indiana
+| Passing
+| [[Fernando Mendoza]]
+| 15/22, 168 yards, 3 TD, INT
+|-
+| Rushing
+| [[Roman Hemby]]
+| 17 carries, 81 yards, 2 TD
+|-
+| Receiving
+| [[E.J. Williams Jr.]]
+| 5 receptions, 109 yards, 2 TD
+|}
+{{Clear}}
+
+===vs Nebraska===
+{{see also|2025 Nebraska Cornhuskers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title=Nebraska Cornhuskers (6–3) at UCLA Bruins (3–5) – Game summary
+|date={{tooltip|November 8|Saturday}}
+|time=6:15 p.m.
+|road='''Cornhuskers'''
+|R1=7 |R2=14 |R3=7 |R4=0
+|home=Bruins
+|H1=0 |H2=7 |H3=7 |H4=7
+|stadium= Rose Bowl • Pasadena, California
+|attendance=44,481
+|weather= Sunny, 69 degrees, Wind South @ 2 mph
+|referee= Francisco Villar
+|TV=FOX
+|TVAnnouncers= [[Tim Brando]] (play-by-play), [[Devin Gardner]] (analyst), and Josh Sims (sideline)
+|reference=
+|scoring=
+;First Quarter
+*(6:29) NEB – Jacory Barney Jr. 2-yard pass from TJ Lateef, Kyle Cunanan kick (''Drive: 9 plays, 61 yards, 5:19, '''Nebraska 7–0''''')
+;Second Quarter
+*(13:14) UCLA - Jalen Berger 1-yard run, Mateen Bhaghani kick (''Drive: 17 plays, 75 yards, 9:46, '''7-7''''')
+*(11:01) NEB - Emmett Johnson 56-yard pass from TJ Lateef, Kyle Cunanan kick (''Drive: 4 plays, 75 yards, 2:13, '''Nebraska 14-7''''')
+*(1:47) NEB - Emmett Johnson 1-yard run, Kyle Cunanan kick (''Drive: 9 plays, 60 yards, 4:31, '''Nebraska 21-7''''')
+;Third Quarter
+*(11:44) NEB - Emmett Johnson 40-yard pass from TJ Lateef, Kyle Cunanan kick (''Drive: 6 plays, 75 yards, 3:16, '''Nebraska 28-7''''')
+*(9:58) UCLA - Anthony Woods 45-yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 4 plays, 69 yards, 1:39, '''Nebraska 28-14''''')
+;Fourth Quarter
+*(4:54) UCLA - Anthony Frias II 9-yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 12 plays, 96 yards, 6:39, '''Nebraska 28-21''''')
+
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Nebraska Cornhuskers}}"|NEB!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 20 || 21
+|-
+| Plays–yards || 54–361 || 64–348
+|-
+| Rushes–yards || 39–156 || 37–157
+|-
+| Passing yards || 205 || 191
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–15–0 || 17–27–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 30:00 || 30:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Nebraska Cornhuskers}}| Nebraska
+| Passing
+| [[TJ Lateef]]
+| 13/15, 205 yards, 3 TD
+|-
+| Rushing
+| [[Emmett Johnson]]
+| 28 carries, 129 yards, TD
+|-
+| Receiving
+| [[Jacory Barney Jr.]]
+| 4 receptions, 19 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| Nico Iamaleava
+| 17/25, 191 yards, 2 TD
+|-
+| Rushing
+| Nico Iamaleava
+| 15 carries, 86 yards
+|-
+| Receiving
+| Rico Flores Jr.
+| 6 receptions, 52 yards
+|}
+{{Clear}}
+
+===at No. 1 Ohio State===
+{{see also|2025 Ohio State Buckeyes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (3–6) at No. 1 Ohio State Buckeyes (9–0) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time=4:30 p.m.
+|road=Bruins
+|R1=0 |R2=0 |R3=7 |R4=3
+|home='''No. 1 Buckeyes'''
+|H1=10 |H2=14 |H3=17 |H4=7
+|stadium=[[Ohio Stadium]] • [[Columbus, Ohio]]
+|attendance= 104,168
+|weather= Cloudy • '''Temperature''': {{convert|62|F|C}} • '''Wind''': SW at {{convert|15|mph|km/h}}
+|referee= Ron Snodgrass
+|TV=[[College Football on NBC Sports|NBC]]
+|TVAnnouncers= [[Noah Eagle]] (play-by-play), [[Todd Blackledge]] (analyst), and [[Kathryn Tappen]] (sideline)
+|reference=
+|scoring=
+;First quarter
+* (8:47) OSU – Bo Jackson 1-yard run, Jayden Fielding kick (''Drive: 8 plays, 71 yards, 3:54; '''Ohio State 7–0''''')
+* (0:04) OSU – Jayden Fielding 41-yard field goal (''Drive: 11 plays, 60 yards, 5:41; '''Ohio State 10–0''''')
+;Second quarter
+* (4:41) OSU – Bryson Rodgers 11-yard pass from Julian Sayin, Jayden Fielding kick (''Drive: 12 plays, 82 yards, 6:51; '''Ohio State 17–0''''')
+* (1:19) OSU – [[James Peoples]] 19-yard run, Jayden Fielding kick (''Drive: 5 plays, 81 yards, 1:53; '''Ohio State 24–0''''')
+* (0:01) OSU – Jayden Fielding 33-yard field goal (''Drive: 2 plays, 0 yards, 0:09; '''Ohio State 27–0''''')
+;Third quarter
+* (2:27) OSU – Isaiah West 1-yard run, Jayden Fielding kick (''Drive: 13 plays, 69 yards, 6:16; '''Ohio State 34–0''''')
+* (0:17) UCLA – Kwazi Gilmer 18-yard pass from Luke Duncan, Mateen Bhaghani kick (''Drive: 5 plays, 75 yards, 2:10; '''Ohio State 34–7''''')
+* (0:03) OSU – [[Lorenzo Styles Jr.]] 100-yard kickoff return, Jayden Fielding kick ('''''Ohio State 41–7''''')
+;Fourth quarter
+* (8:49) UCLA – Mateen Bhaghani 32-yard field goal (''Drive: 12 plays, 61 yards, 6:14; '''Ohio State 41–10''''')
+* (1:54) OSU – James Peoples 8-yard run, Jayden Fielding kick (''Drive: 11 plays, 75 yards, 6:55; '''Ohio State 48–10''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 8 || 25
+|-
+| Plays–yards || 48–222 || 67–440
+|-
+| Rushes–yards || 25–68 || 33–222
+|-
+| Passing yards || 154 || 218
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–23–0 || 26–34–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 25:01 || 34:59
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| Luke Duncan
+| 16/23, 154 yards, TD
+|-
+| Rushing
+| Anthony Woods
+| 5 carries, 20 yards
+|-
+| Receiving
+| Rico Flores Jr.
+| 2 receptions, 59 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}| Ohio State
+| Passing
+| [[Julian Sayin]]
+| 23/31, 184 yards, TD
+|-
+| Rushing
+| Bo Jackson
+| 15 carries, 112 yards, TD
+|-
+| Receiving
+| [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| 4 receptions, 40 yards
+|}
+{{Clear}}
+
+===vs Washington (Senior Day)===
+{{see also|2025 Washington Huskies football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UCLA Bruins|color=white}};text-align:center;
+|state=autocollapse
+|title=Washington Huskies (7–3) at UCLA Bruins (3–7) – Game summary
+|date={{tooltip|November 22|Saturday}}
+|time=7:30 p.m.
+|road='''Huskies'''
+|R1=3 |R2=17 |R3=14 |R4=14
+|home=Bruins
+|H1=0 |H2=0 |H3=7 |H4=7
+|stadium= Rose Bowl • Pasadena, California
+|attendance= 38,201
+|weather= Sunny
+|referee= Jason Nickelby
+|TV=NBC
+|TVAnnouncers= [[Paul Burmeister]] (play-by-play), Yogi Roth (analyst), and Caroline Pineda (sideline)
+|reference=
+|scoring=
+;First quarter
+*(1:10) WASH - Grady Gross 36-yard field goal (''Drive: 4 plays, 2 yards, 0:49; '''Washington 3-0''''')
+;Second quarter
+*(10:56) WASH - [[Demond Williams Jr.]] 25-yard run (Grady Gross kick) (''Drive: 8 plays, 65 yards, 3:52; '''Washington 10-0''''')
+*(5:46) WASH - Grady Gross 22-yard field goal (''Drive: 8 plays, 41 yards, 3:04; '''Washington 13-0''''')
+*(1:44) WASH - Alex McLaughlin 59-yard fumble return (Grady Gross kick) (''Drive: 4 plays, -76 yards, 1:27; '''Washington 20-0''''')
+;Third quarter
+*(10:38) WASH - Demond Williams Jr. 11-yard run (Grady Gross kick) (''Drive: 6 plays, 55 yards, 2:57; '''Washington 27-0''''')
+*(5:24) WASH - [[Dezmen Roebuck]] 18-yard pass from Demond Williams Jr. (Grady Gross kick) (''Drive: 4 plays, 68 yards, 2:57; '''Washington 34-0''''')
+*(2:53) UCLA - Mikey Matthews 37-yard pass from Luke Duncan (Mateen Bhaghani kick) (''Drive: 7 plays, 82 yards, 2:26; '''Washington 34-7''''')
+;Fourth quarter
+*(12:53) WASH - [[Jonah Coleman]] 1-yard run (Grady Gross kick) (''Drive: 11 plays, 75 yards, 5:00; '''Washington 41-7''''')
+*(11:19) UCLA - Jamir Benjamin 13-yard fumble return (Mateen Bhaghani kick) (''Drive: 4 plays, 8 yards, 1:34; '''Washington 41-14''''')
+*(7:14) WASH - [[Decker DeGraaf]] 24-yard pass from Demond Williams Jr. (Grady Gross kick) (''Drive: 7 plays, 75 yards, 4:05; '''Washington 48-14''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Washington Huskies}}"|WASH!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 25 || 10
+|-
+| Plays–yards || 69–426 || 60–207
+|-
+| Rushes–yards || 39–212 || 22–57
+|-
+| Passing yards || 214 || 150
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–28–1 || 21–37–0
+|-
+| Turnovers || 2 || 3
+|-
+| Time of possession || 34:27 || 25:33
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Washington Huskies}}| Washington
+| Passing
+| [[Demond Williams Jr.]]
+| 17/26, 213 yards, 2 TD, INT
+|-
+| Rushing
+| [[Adam Mohammed]]
+| 21 carries, 108 yards
+|-
+| Receiving
+| [[Dezmen Roebuck]]
+| 7 receptions, 96 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}| UCLA
+| Passing
+| Luke Duncan
+| 5/11, 81 yards, TD
+|-
+| Rushing
+| Jalen Berger
+| 6 carries, 26 yards
+|-
+| Receiving
+| Mikey Matthews
+| 6 receptions, 38 yards, TD
+|}
+{{Clear}}
+
+===at No. 17 USC (Victory Bell)===
+{{see also|2025 USC Trojans football team|Victory Bell (UCLA–USC)}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|UCLA Bruins|color=black}};text-align:center;
+|state=autocollapse
+|title=UCLA Bruins (3–8) at No. 17 USC Trojans (8–3) – Game summary
+|date={{tooltip|November 29|Saturday}}
+|time=4:30 p.m.
+|road=Bruins
+|R1=0 |R2=10 |R3=0 |R4=0
+|home='''No. 17 Trojans'''
+|H1=7 |H2=0 |H3=7 |H4=15
+|stadium=[[Los Angeles Memorial Coliseum]] • [[Los Angeles|Los Angeles, California]]
+|attendance= 69,614
+|weather= Sunny • '''Temperature''': {{convert|72|F|C}} • '''Wind''': SSW at {{convert|4|mph}}
+|referee= Gregory Blum
+|TV=NBC
+|TVAnnouncers=Noah Eagle (play-by-play), Todd Blackledge (analyst), and Kathryn Tappen (sideline)
+|reference=
+|scoring=
+;First quarter
+* (9:15) USC – King Miller 5-yard run (Ryon Sayeri kick), ('''Drive: 10 plays, 75 yards, 5:45; USC 7–0''') 
+;Second quarter
+* (11:23) UCLA – Kwazi Gilmer 2-yard pass from Nico Lamaleava (Mateen Bhaghani kick), ('''Drive: 13 plays, 79 yards, 7:50; Tied 7–7''')
+* (0:18) UCLA – Mateen Bhaghani 38-yard field goal ('''Drive: 13 plays, 60 yards, 5:24; UCLA 10–7''')
+;Third quarter
+* (0:25) USC – Makai Lemon 42-yard pass from Jayden Maiava (Ryon Sayeri kick), ('''Drive: 10 plays, 91 yards, 4:52; USC 14–10''') 
+;Fourth quarter
+* (11:24) USC – Lake McRee 2-yard pass from Jayden Maiava (Ryon Sayeri kick), ('''Drive: 4 plays, 57 yards, 2:30; USC 21–10''') 
+* (2:29) USC – King Miller 41-yard run (Gage Roy–Walker Lyons pass), ('''Drive: 4 plays, 50 yards, 1:48; USC 29–10''') 
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}"|UCLA!!style="{{CollegePrimaryStyle|USC Trojans}}"|USC
+|-
+| First downs || 20 || 22 
+|-
+| Plays–yards || 64–308 || 55–388
+|-
+| Rushes–yards || 26–108 || 26–131
+|-
+| Passing yards || 200 || 257
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 27–38–0 || 21–29–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 33:16 || 26:44
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCLA Bruins|color=black}}| UCLA
+| Passing
+| Nico Iamaleava
+| 27/38, 200 yards, TD 
+|-
+| Rushing
+| Jalen Berger
+| 7 carries, 57 yards 
+|-
+| Receiving
+| Kwazi Gilmer 
+| 10 receptions, 73 yards, TD 
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|USC Trojans}}| USC
+| Passing
+| [[Jayden Maiava]]
+| 21/29, 257 yards, 2 TD 
+|-
+| Rushing
+| [[King Miller]]
+| 17 carries, 124 yards, 2 TD 
+|-
+| Receiving
+| [[Ja'Kobi Lane]]
+| 3 receptions, 52 yards 
+|}
+{{Clear}}
+
+==Roster==
+{{American football roster/Header|year=2025|team=UCLA Bruins|teamcolors=y
+
+|offensive_players=
+{{American football roster/Player|num=0|class=SR|first=Jalen|last=Berger|pos=RB|rs=y|link=y}}
+{{American football roster/Player|num=1|class=SO|first=Rico|last=Flores Jr.|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=2|class=SR|first=Titus|last=Mokiao-Atimalala|pos=WR|rs=y}}
+{{American football roster/Player|num=3|class=SO|first=Kwazi|last=Gilmer|pos=WR|link=y}}
+{{American football roster/Player|num=4|class=SR|first=Ezavier|last=Staples|pos=WR|rs=y}}
+{{American football roster/Player|num=6|class=JR|first=Anthony|last=Woods|pos=RB|rs=y|link=y|dab=Anthony Woods (American football)}}
+{{American football roster/Player|num=7|class=JR|first=Mikey|last=Matthews|pos=WR}}
+{{American football roster/Player|num=9|class=SO|first=Nico|last=Iamaleava|pos=QB|rs=y|link=y}}
+{{American football roster/Player|num=10|class=FR|first=Madden|last=Iamaleava|pos=QB|link=y}}
+{{American football roster/Player|num=11|class=SR|first=Jaedon|last=Wilson|pos=WR|rs=y}}
+{{American football roster/Player|num=12|class=SO|first=Luke|last=Duncan|pos=QB|rs=y}}
+{{American football roster/Player|num=14|class=SO|first=Carter|last=Shaw|pos=WR|rs=y}}
+{{American football roster/Player|num=15|class=SO|first=Pierce|last=Clarkson|pos=QB|rs=y}}
+{{American football roster/Player|num=17|class=FR|first=Colton|last=Gumino|pos=QB}}
+{{American football roster/Player|num=18|class=FR|first=Henry|last=Hasselbeck|pos=QB|rs=y}}
+{{American football roster/Player|num=18|class=JR|first=Jadyn|last=Marshall|pos=WR|rs=y}}
+{{American football roster/Player|num=19|class=FR|first=Karson|last=Gordon|pos=QB|rs=y}}
+{{American football roster/Player|num=20|class=FR|first=Shane|last=Rosenthal|pos=WR}}
+{{American football roster/Player|num=21|class=JR|first=Jaivian|last=Thomas|pos=RB}}
+{{American football roster/Player|num=22|class=SR|first=Anthony|last=Frias II|pos=RB|rs=y}}
+{{American football roster/Player|num=23|class=SR|first=Kyle|last=Miller|pos=WR}}
+{{American football roster/Player|num=24|class=FR|first=Jonah|last=Smith|pos=WR}}
+{{American football roster/Player|num=27|class=SO|first=Isaiah|last=Carlson|pos=RB|rs=y}}
+{{American football roster/Player|num=28|class=JR|first=Jack|last=Pedersen|pos=TE|rs=y}}
+{{American football roster/Player|num=32|class=FR|first=Troy|last=Leigber|pos=RB|rs=y}}
+{{American football roster/Player|num=33|class=FR|first=Karson|last=Cox|pos=RB}}
+{{American football roster/Player|num=37|class=SR|first=Jackson|last=Meehan|pos=WR}}
+{{American football roster/Player|num=44|class=SO|first=Peter|last=Bario|pos=TE|rs=y}}
+{{American football roster/Player|num=50|class=FR|first=Nehemiah|last=Johnson|pos=OL}}
+{{American football roster/Player|num=54|class=FR|first=Garrison|last=Blank|pos=OL}}
+{{American football roster/Player|num=55|class=FR|first=Eugene|last=Brooks|pos=OL|rs=y}}
+{{American football roster/Player|num=58|class=SR|first=Jaylan|last=Jeffers|pos=OL|rs=y}}
+{{American football roster/Player|num=62|class=FR|first=Michael|last=Sultemeier|pos=OL|rs=y}}
+{{American football roster/Player|num=63|class=JR|first=K.D.|last=Arnold|pos=OL}}
+{{American football roster/Player|num=64|class=JR|first=Sam|last=Yoon|pos=OL|rs=y}}
+{{American football roster/Player|num=66|class=FR|first=Jensen|last=Somerville|pos=OL|rs=y}}
+{{American football roster/Player|num=67|class=SR|first=Yutaka|last=Mahe|pos=OL|rs=y}}
+{{American football roster/Player|num=68|class=SR|first=Noah|last=Pulealii|pos=OL|rs=y}}
+{{American football roster/Player|num=69|class=SR|first=Oluwafunto|last=Akinshilo|pos=OL|rs=y}}
+{{American football roster/Player|num=70|class=JR|first=Caleb|last=Walker|pos=OL|rs=y}}
+{{American football roster/Player|num=71|class=SR|first=Reuben|last=Unije|pos=OL|rs=y}}
+{{American football roster/Player|num=72|class=SR|first=Garrett|last=DiGiorgio|pos=OL|rs=y}}
+{{American football roster/Player|num=73|class=SR|first=Tautai Li'o|last=Marks|pos=OL|rs=y}}
+{{American football roster/Player|num=74|class=JR|first=Julian|last=Armella|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=SR|first=Conor|last=Clyde|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=FR|first=Mark|last=Schroller|pos=OL|rs=y}}
+{{American football roster/Player|num=77|class=SR|first=Courtland|last=Ford|pos=OL|rs=y}}
+{{American football roster/Player|num=81|class=SR|first=Hudson|last=Habermehl|pos=TE|rs=y}}
+{{American football roster/Player|num=82|class=FR|first=Noah|last=Fox-Flores|pos=TE}}
+{{American football roster/Player|num=83|class=FR|first=Russell|last=Weir|pos=WR|rs=y}}
+{{American football roster/Player|num=86|class=FR|first=Jalen|last=Saint Paul|pos=WR|rs=y}}
+{{American football roster/Player|num=87|class=FR|first=Dylan|last=Sims|pos=TE}}
+{{American football roster/Player|num=88|class=JR|first=Jake|last=Renda|pos=TE|rs=y}}
+{{American football roster/Player|num=89|class=FR|first=Jace|last=Brown|pos=WR}}
+
+|defensive_players=
+{{American football roster/Player|num=0|class=FR|first=Donavyn|last=Pellot|pos=LB|rs=y}}
+{{American football roster/Player|num=1|class=FR|first=Kanye|last=Clark|pos=DB|rs=y}}
+{{American football roster/Player|num=2|class=JR|first=Andre|last=Jordan Jr.|pos=DB|link=y}}
+{{American football roster/Player|num=3|class=SO|first=Robert|last=Stafford III|pos=DB|rs=y}}
+{{American football roster/Player|num=4|class=SR|first=Key|last=Lawrence|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=6|class=SR|first=JonJon|last=Vaughns|pos=LB|rs=y}}
+{{American football roster/Player|num=7|class=SO|first=Aaron|last=Williams|pos=DB|rs=y}}
+{{American football roster/Player|num=9|class=JR|first=Jalen|last=Woods|pos=LB|rs=y}}
+{{American football roster/Player|num=10|class=SR|first=Ben|last=Perry|pos=LB|rs=y}}
+{{American football roster/Player|num=11|class=SR|first=Nico|last=Davillier|pos=DL}}
+{{American football roster/Player|num=12|class=FR|first=Jamir|last=Benjamin|pos=DB|rs=y}}
+{{American football roster/Player|num=14|class=FR|first=LaRue|last=Zamorano III|pos=DB}}
+{{American football roster/Player|num=15|class=JR|first=Anthony|last=Jones|pos=DL|rs=y}}
+{{American football roster/Player|num=17|class=FR|first=Lucien|last=Holland|pos=DL}}
+{{American football roster/Player|num=18|class=SO|first=Rodrick|last=Pleasant|pos=DB|rs=y}}
+{{American football roster/Player|num=19|class=SR|first=Jamier|last=Johnson|pos=DB|rs=y}}
+{{American football roster/Player|num=20|class=FR|first=Scott|last=Taylor|pos=LB}}
+{{American football roster/Player|num=21|class=SO|first=Cole|last=Martin|pos=DB|rs=y}}
+{{American football roster/Player|num=22|class=JR|first=Croix|last=Stewart|pos=DB|rs=y}}
+{{American football roster/Player|num=23|class=SR|first=Bryon|last=Threats|pos=DB|rs=y}}
+{{American football roster/Player|num=24|class=FR|first=Cole|last=Cogshell|pos=DL}}
+{{American football roster/Player|num=25|class=FR|first=Kuron|last=Jabari Jr.|pos=DB}}
+{{American football roster/Player|num=27|class=FR|first=Jadyn|last=Hudson|pos=DB}}
+{{American football roster/Player|num=28|class=JR|first=Scooter|last=Jackson|pos=DB}}
+{{American football roster/Player|num=29|class=SO|first=Marquise|last=Villahermosa|pos=DB|rs=y}}
+{{American football roster/Player|num=30|class=FR|first=Zeke|last=Johnson|pos=DB}}
+{{American football roster/Player|num=31|class=FR|first=Chase|last=Coleman|pos=DB}}
+{{American football roster/Player|num=32|class=SO|first=Isaiah|last=Chisom|pos=LB|rs=y}}
+{{American football roster/Player|num=33|class=SO|first=Ty|last=Lee|pos=LB|rs=y}}
+{{American football roster/Player|num=35|class=FR|first=Robert|last=James III|pos=DL}}
+{{American football roster/Player|num=36|class=SO|first=Wyatt|last=Mosier|pos=LB|rs=y}}
+{{American football roster/Player|num=37|class=SO|first=Joshua|last=Dixon|pos=DB|rs=y}}
+{{American football roster/Player|num=40|class=SO|first=Mone|last=Malafu|pos=LB|rs=y}}
+{{American football roster/Player|num=41|class=FR|first=Jewelous "JuJu"|last=Walls|pos=LB}}
+{{American football roster/Player|num=43|class=FR|first=Brett|last=Barry|pos=DB|rs=y}}
+{{American football roster/Player|num=44|class=SR|first=Devin|last=Aupiu|pos=DL|rs=y}}
+{{American football roster/Player|num=52|class=SR|first=Kechaun|last=Bennett|pos=DL|rs=y}}
+{{American football roster/Player|num=53|class=FR|first=Jacob|last=Reis|pos=LB|rs=y}}
+{{American football roster/Player|num=54|class=SO|first=Ashton|last=Sanders|pos=DL|rs=y}}
+{{American football roster/Player|num=55|class=SO|first=A.J.|last=Fuimaono|pos=DL|rs=y}}
+{{American football roster/Player|num=58|class=SR|first=Gary|last=Smith III|pos=DL|rs=y}}
+{{American football roster/Player|num=81|class=FR|first=Tyler|last=Partlow|pos=DL}}
+{{American football roster/Player|num=88|class=FR|first=Grant|last=Buckey|pos=DL|rs=y}}
+{{American football roster/Player|num=91|class=SR|first=Michael|last=Sullivan|pos=DL|rs=y}}
+{{American football roster/Player|num=92|class=JR|first=Siale|last=Taupaki|pos=DL|rs=y}}
+{{American football roster/Player|num=95|class=SR|first=Jalen|last=Hargrove|pos=DL|rs=y}}
+{{American football roster/Player|num=97|class=SR|first=Jacob|last=Busic|pos=DL|rs=y}}
+{{American football roster/Player|num=99|class=SR|first=Keanu|last=Williams|pos=DL|rs=y}}
+|special_teams_players=
+{{American football roster/Player|num=30|class=FR|first=Halakilangi|last=Muagututi'a|pos=LS}}
+{{American football roster/Player|num=35|class=SR|first=Cash|last=Peterman|pos=K|rs=y}}
+{{American football roster/Player|num=41|class=FR|first=Morrow|last=Evans|pos=LS|rs=y}}
+{{American football roster/Player|num=49|class=JR|first=Will|last=Karoll|pos=P}}
+{{American football roster/Player|num=50|class=JR|first=Salem|last=Abdul-Wahab|pos=LS|rs=y}}
+{{American football roster/Player|num=94|class=JR|first=Mateen|last=Bhaghani|pos=K}}
+{{American football roster/Player|num=97|class=FR|first=Lennox|last=Miller|pos=P}}
+}}
+{{American football roster/Footer|roster_url=https://uclabruins.com/sports/football/roster/2025|accessdate=August 29, 2025
+
+|head_coach=
+*[[Tim Skipper (American football)|Tim Skipper]] - ''Interim Head Coach''
+|asst_coach=
+*[[Jerry Neuheisel]] – ''Interim Offensive coordinator''
+*[[Kevin Coyle]] – ''Interim Defensive coordinator''
+*Scott White – ''Associate head coach/Inside linebackers''
+*[[Jethro Franklin]] – ''Defensive line''
+*Andy Kwon – ''Offensive line''
+*Gabe Lynn – ''Safeties''
+*[[Demetrice Martin]] – ''Passing game coordinator/Secondary''
+*A. J. Steward – ''Running backs''
+*[[Burl Toler III]] – ''Passing game coordinator/Recruiting coordinator/Wide receivers''
+}}
+
+== Awards and honors ==
+{| class="wikitable sortable" style="text-align:center"
+|-
+! style="{{CollegePrimaryStyle|UCLA Bruins}};" width="5%" | Recipient
+! style="{{CollegePrimaryStyle|UCLA Bruins}};" width="9%" | Award (Big-Ten Conference)
+! style="{{CollegePrimaryStyle|UCLA Bruins}};" width="5%" | Week #
+! style="{{CollegePrimaryStyle|UCLA Bruins}};" width="5%" | Date awarded
+! style="{{CollegePrimaryStyle|UCLA Bruins}};" width="1%" class="unsortable" | Ref.
+|-
+| Nico Iamaleava
+| Offensive Player of the Week
+| 4
+| October 6, 2025
+| <ref>{{cite web |title=Nico Iamaleava Named Big Ten Offensive Player of the Week |url=https://uclabruins.com/news/2025/10/6/football-nico-iamaleava-named-big-ten-offensive-player-of-the-week |website=uclabruins.com |publisher=UCLA Athletics |access-date=21 October 2025}}</ref>
+|-
+| Mateen Bhaghani
+| Special Teams Player of the Week
+| 6
+| October 20, 2025
+| <ref>{{cite web |title=Bhaghani Named Big Ten Special Teams Player of the Week |url=https://uclabruins.com/news/2025/10/20/football-bhaghani-named-big-ten-special-teams-player-of-the-week |website=uclabruins.com |publisher=UCLA Athletics |access-date=21 October 2025}}</ref>
+|-
+|}
+
+* October 6, 2025 – [[Nico Iamaleava]] was named the [[Associated Press]] National Player of the Week
+* October 6, 2025 – UCLA football team was named the [[Pop-Tarts]] Crazy Good Team of the Week
+* October 7, 2025 – Jerry Neuheisel was named the [[CBS Sports]] coordinator of the week
+* October 7, 2025 – Nico Iamaleava was named to the [[Maxwell Award]] Player of the Week, the [[Davey O'Brien Award|Davey O'Brien]] Quarterback of the Week and the [[Walter Camp Award|Walter Camp]] National FBS Offensive Player of the Week.
+* October 7, 2025 – Tim Skipper was named to the [[Bobby Dodd Coach of the Year Award|Dodd Trophy]] Coach of the Week and to the [[Paul "Bear" Bryant Award|Bear Bryant Awards]] Coach of the Week
+
+==Notes==
+{{notelist}}
+
+==References==
+{{Reflist}}
+
+{{UCLA Bruins football navbox}}
+
+[[Category:2025 Big Ten Conference football season|UCLA]]
+[[Category:UCLA Bruins football seasons]]
+[[Category:2025 in sports in Los Angeles County, California|UCLA Bruins football]]
+[[Category:21st century in Pasadena, California]]

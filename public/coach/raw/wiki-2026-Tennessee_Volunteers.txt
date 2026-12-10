@@ -1,0 +1,1633 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=January 2026}}
+{{Infobox college sports team season
+| year = 2026
+| team = Tennessee Volunteers
+| sport = football
+| image = Tennessee Volunteers logo.svg
+| image_size = 160
+| conference = [[Southeastern Conference]]
+| short_conf = SEC
+| CoachRank = 5
+| APRank = 7
+| CFPRank = 6
+| record = 10–2
+| conf_record = 7–2
+| head_coach = [[Josh Heupel]]
+| hc_year = 6th
+| off_coach = [[Joey Halzle]]
+| oc_year = 4th 
+| off_scheme = [[Spread offense|Veer and shoot]]
+| def_coach = [[Jim Knowles (American football)|Jim Knowles]]
+| dc_year = 1st
+| codef_coach1 = [[Anthony Poindexter]]
+| codc1_year = 1st
+| def_scheme = [[Nickel defense|4–2–5]]
+| captain = 
+| stadium = [[Neyland Stadium]]
+| bowl = [[2026–27 College Football Playoff|CFP]] First Round 
+| bowl_result = vs. [[2026 Iowa Hawkeyes football team|Iowa]] 
+}}
+{{2026 Southeastern Conference football standings}}
+The '''2026 Tennessee Volunteers football team''' represents the [[University of Tennessee]] in the [[Southeastern Conference]] (SEC) during the [[2026 NCAA Division I FBS football season]]. The Volunteers are led by their sixth-year head coach [[Josh Heupel]]. The team plays home games at [[Neyland Stadium]], located in [[Knoxville, Tennessee]].
+
+The Volunteers achieved their third 10-win regular season under Heupel, and their first since the [[2024 Tennessee Volunteers football team|2024 season]], following a 26–12 victory over [[Tennessee–Vanderbilt football rivalry|rival]] [[2026 Vanderbilt Commodores football team|Vanderbilt]].<ref>{{cite web|title=#5 Vols Secure 10th Win with 26-12 Victory Over Vanderbilt|url=https://utsports.com/news/2026/11/28/football-5-vols-secure-10th-win-with-26-12-victory-over-vanderbilt|website=utsports.com|publisher=Tennessee Volunteers Athletics|date=November 28, 2026|access-date=November 29, 2026}}</ref>
+
+==Offseason==
+
+===2026 NFL draft===
+{{See also|2026 NFL draft}}
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Tennessee Volunteers|Round|Pick|Player|Position|Team}}
+|-
+| 2
+| 37
+| [[Colton Hood]]
+| CB
+| [[New York Giants]]
+|-
+| 3
+| 83
+| [[Chris Brazzell II]]
+| WR
+| [[Carolina Panthers]]
+|-
+| 4
+| 101
+| [[Jermod McCoy]]
+| CB
+| [[Las Vegas Raiders]]
+|-
+| 5
+| 147
+| [[Joshua Josephs]]
+| DE
+| [[Washington Commanders]]
+|-
+| 7
+| 222
+| [[Tyre West]]
+| DE
+| [[Detroit Lions]]
+|}
+
+Source:<ref>{{cite web | last=Sparks | first=Adam | title=Tennessee football NFL draft picks 2026, tracking every player drafted | website=Knoxville News Sentinel | date=April 23, 2026 | url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2026/04/23/tennessee-football-players-nfl-draft-2026-jermod-mccoy-colton-hood/89607045007/ | access-date=July 11, 2026}}</ref>
+
+=== Transfers ===
+==== Outgoing ====
+{| class="wikitable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=Tennessee Volunteers}}
+|-
+|-
+| Max Anderson
+| IOL
+| [[Kentucky Wildcats football|Kentucky]]
+|-
+| Brenden Anes
+| LB
+| [[Western Michigan Broncos football|Western Michigan]]
+|-
+| [[Kaleb Beasley]]
+| S
+| [[Louisville Cardinals football |Louisville]]
+|-
+| Colin Brazzell
+| CB
+| [[Abilene Christian Wildcats football|Abilene Christian]]
+|-
+| [[Arion Carter]]
+| LB
+| '''Withdrawn'''
+|-
+| [[Boo Carter]]
+| S
+| [[Colorado Buffaloes football|Colorado]]
+|-
+| Trevor Duncan
+| OT
+| [[The Citadel Bulldogs football|The Citadel]]
+|-
+| Rickey Gibson III
+| CB
+| [[Texas A&M Aggies football|Texas A&M]]
+|-
+| Max Gilbert
+| K
+| [[Arkansas Razorbacks football|Arkansas]]
+|-
+| Marcus Goree Jr.
+| CB
+| [[Troy Trojans football|Troy]]
+|- 
+| Brian Grant
+| OT
+| [[Memphis Tigers football|Memphis]]
+|-
+| Herb Gray
+| DL
+| [[UNLV Rebels football|UNLV]]
+|-
+| Braylon Harmon
+| WR
+| [[Austin Peay Governors football|Austin Peay]]
+|-
+| [[Lance Heard]]
+| OT
+| [[Kentucky Wildcats football|Kentucky]]
+|-
+| Caleb Herring
+| DL
+| [[South Carolina Gamecocks football|South Carolina]]
+|-
+| Amari Jefferson
+| WR
+| Unknown 
+|-
+| [[Peyton Lewis]]
+| RB
+| [[Virginia Cavaliers football|Virginia]]
+|-
+| Kellen Lindstrom
+| DL
+| [[Missouri State Bears football|Missouri State]]
+|-
+| Jayden Loftin
+| DL
+| [[Wisconsin Badgers football|Wisconsin]]
+|-
+| [[Jake Merklinger]]
+| QB
+| [[UConn Huskies football|UConn]]
+|-
+| Emmanuel Okoye
+| DL
+| [[California Golden Bears football|California]]
+|-
+| Jordan Ross
+| DL
+| [[LSU Tigers football|LSU]]
+|-
+| William Satterwhite II
+| IOL
+| [[LSU Tigers football|LSU]]
+|-
+| Josh Schell
+| DL
+|[[UCF Knights football|UCF]]
+|-
+| Jack Van Dorselaer
+| TE
+| [[Oklahoma Sooners football|Oklahoma]]
+|-
+| Jamal Wallace
+| DL
+| [[Utah Utes football|Utah]]
+|-
+| Bennett Warren
+| OT
+| [[Minnesota Golden Gophers football|Minnesota]]
+|-
+|Trey Weary
+| WR
+| [[East Tennessee State Buccaneers football|East Tennessee State]]
+|-
+| Tommy Winton III
+| WR
+| [[East Tennessee State Buccaneers football|East Tennessee State]]
+|-
+|}
+
+==== Incoming ====
+{| class="wikitable"
+{{CollegePrimaryHeader|Player|Position|Former Team|team=Tennessee Volunteers}}
+|-
+|-
+| [[DJ Burks]]
+| S
+| [[Appalachian State Mountaineers football|Appalachian State]]
+|-
+| [[Amare Campbell]]
+| LB
+| [[Penn State Nittany Lions football|Penn State]]
+|- 
+| [[Chaz Coleman]]
+| DL
+| [[Penn State Nittany Lions football|Penn State]]
+|-
+| Ian Duarte
+| WR
+| [[Idaho State Bengals football|Idaho State]]
+|-
+| [[Xavier Gilliam]]
+| DL
+| [[Penn State Nittany Lions football|Penn State]]
+|-
+| [[Javin Gordon]]
+| RB
+| [[Tulane Green Wave football|Tulane]]
+|-
+| Isaiah Hardge
+| CB
+| [[Colorado Buffaloes football|Colorado]]
+|-
+| Donovan Haslam
+| IOL
+| [[West Virginia Mountaineers football|West Virginia]]
+|-
+| Blake Howard
+| LS
+| [[Eastern Kentucky Colonels football|Eastern Kentucky]]
+|-
+| [[Dejuan Lane]]
+| S
+| [[Penn State Nittany Lions football|Penn State]]
+|-
+| [[Kayin Lee]]
+| CB
+| [[Auburn Tigers football|Auburn]]
+|-
+| Drake Martinez
+| TE
+| [[UT Martin Skyhawks football|UT Martin]]
+|-
+| Tevis Metcalf
+| CB
+| [[Michigan Wolverines football|Michigan]]
+|-
+| [[TJ Metcalf]]
+| S
+| [[Michigan Wolverines football|Michigan]]
+|-
+| [[Qua Moss]]
+| S
+| [[Kansas State Wildcats football|Kansas State]]
+|-
+| Jordan Norman
+| DL
+| [[Tulane Green Wave football|Tulane]]
+|-
+| Cooper Ranvier
+| K
+| [[Louisville Cardinals football|Louisville]]
+|-
+| Jadais Richard
+| CB
+| [[Miami Hurricanes football|Miami (FL)]]
+|-
+| [[Ryan Staub]]
+| QB
+|[[Colorado Buffaloes football|Colorado]]
+|-
+| Trent Thomas
+| TE
+| [[South Alabama Jaguars football|South Alabama]]
+|-
+| Ory Williams
+| OT
+| [[LSU Tigers football|LSU]]
+|}
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2026
+| rankdivision = NCAA Division I FBS
+| poll = [[2026 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 3) - Released prior to game 
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 5
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 20
+| opponent = [[2026 Furman Paladins football team|Furman]]
+| site_stadium = [[Neyland Stadium]]
+| site_cityst = [[Knoxville, Tennessee|Knoxville, TN]]
+| tv = [[SEC Network|SECN+]]
+| score = 56–9
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 18
+| opponent = [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| site_stadium = [[Bobby Dodd Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[Georgia Tech–Tennessee football rivalry|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 45–24
+| attend = 52,113
+}}
+|{{CFB schedule entry
+| date = September 19
+| time = 7:45 p.m.
+| w/l = w
+| nonconf = y
+| rank = 15
+| opponent = [[2026 Kennesaw State Owls football team|Kennesaw State]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = SECN
+| score = 42–9
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 12:00 p.m.
+| w/l = l
+| rank = 14
+| opponent = [[2026 Texas Longhorns football team|Texas]]
+| opprank = 1
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[ESPN College Football on ABC|ABC]]
+| score = 17–20
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 3:30 p.m.
+| w/l = W
+| rank = 17
+| opponent = [[2026 Auburn Tigers football team|Auburn]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[Auburn–Tennessee football rivalry|rivalry]]
+| tv = ESPN
+| score = 24–14
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 4:15 p.m.
+| w/l = w
+| away = y
+| rank = 15
+| opponent = [[2026 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = [[Donald W. Reynolds Razorback Stadium]]
+| site_cityst = [[Fayetteville, Arkansas|Fayetteville, AR]]
+| tv = SECN
+| score = 24–17
+| attend = 69,038
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 3:30 p.m.
+| w/l = w
+| rank = 14
+| opponent = [[2026 Alabama Crimson Tide football team|Alabama]]
+| opprank = 6
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[Third Saturday in October]], ''[[SEC Nation]]''
+| tv = ABC
+| score = 26–10
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = October 24
+| time = 3:30 p.m.
+| w/l = l
+| away = y
+| rank = 11
+| opponent = [[2026 South Carolina Gamecocks football team|South Carolina]]
+| site_stadium = [[Williams–Brice Stadium]]
+| site_cityst = [[Columbia, South Carolina|Columbia, SC]]
+| tv = ESPN
+| score = 24–27
+| attend = 79,193
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 6:15 p.m.
+| w/l = w
+| rank = 13
+| opponent = [[2026 Kentucky Wildcats football team|Kentucky]]
+| opprank = 6
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[Kentucky–Tennessee football rivalry|rivalry]]
+| tv = ESPN
+| score = 34–6
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 3:00 p.m.
+| w/l = w
+| rank = 8
+| away = y
+| opponent = [[2026 Texas A&M Aggies football team|Texas A&M]]
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| tv = ESPN
+| score = 22–7
+| attend = 108,504
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 3:30 p.m.
+| w/l = w
+| rank = 9
+| opponent = [[2026 LSU Tigers football team|LSU]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = ABC
+| score = 27–13
+| attend = 101,915
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = 7:00 p.m.
+| w/l = w
+| away = y
+| rank = 5
+| opponent = [[2026 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = [[FirstBank Stadium]]
+| site_cityst = [[Nashville, Tennessee|Nashville, TN]]
+| gamename = [[Tennessee–Vanderbilt football rivalry|rivalry]]
+| tv = ESPN
+| score = 26–12
+| attend = 35,000
+}}
+|{{CFB schedule entry
+| date = December 18
+| time = 12:00 p.m.
+| w/l = 
+| seed = 6
+| rank = 6
+| opponent = [[2026 Iowa Hawkeyes football team|Iowa]]
+| nonconf = y
+| oppseed = 11
+| opprank = 11
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[2026–27 College Football Playoff|CFP First Round]], ''College GameDay''
+| tv = ABC/ESPN
+| score =
+| attend = 
+}}
+}}
+<ref>{{cite web |title=2026 Tennessee Football Schedule|url=https://fbschedules.com/2026-tennessee-football-schedule/|website=fbschedules.com|access-date=11 December 2025}}</ref><ref>{{cite web |date=December 11, 2025 |title=2026 Tennessee Football Schedule Dates Announced |url=https://utsports.com/news/2025/12/11/2026-tennessee-football-schedule-dates-announced |access-date=11 December 2025 |website=utsports.com}}</ref>
+
+==Rankings==
+{{Further|2026 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2026
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = 20
+| coaches_pre     = 18
+| AP_1            = 18
+| coaches_1       = 18
+| AP_2            = 15
+| coaches_2       = 14
+| AP_3            = 14
+| coaches_3       = 13
+| AP_4            = 17
+| coaches_4       = 17
+| AP_5            = 15
+| coaches_5       = 14
+| AP_6            = 14
+| coaches_6       = 14
+| AP_7            = 11
+| coaches_7       = 11
+| AP_8            = 16
+| coaches_8       = 17
+| AP_9            = 16
+| coaches_9       = 16
+| cfp_9           = 13
+| AP_10           = 9
+| coaches_10      = 9
+| cfp_10          = 8
+| AP_11           = 9
+| coaches_11      = 9
+| cfp_11          = 9
+| AP_12           = 7 
+| coaches_12      = 7 
+| cfp_12          = 5
+| AP_13           = 6
+| coaches_13      = 6
+| cfp_13          = 5
+| AP_14           = 7
+| coaches_14      = 5
+| cfp_14          = 6
+| AP_15           = 
+| coaches_15      = 
+}}
+
+==Game summaries==
+=== vs Furman (FCS) ===
+{{see also|2026 Furman Paladins football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=Furman Paladins (FCS) (1–0) at No. 20 Tennessee Volunteers (0–0) – Game summary
+|date={{tooltip|September 5|Saturday}}
+|time=3:30 p.m.
+|road=Paladins {{small|(FCS)}}
+|R1=0 |R2=0 |R3=3 |R4=6
+|home='''No. 20 Volunteers'''
+|H1=7 |H2=21 |H3=21 |H4=7
+|stadium=[[Neyland Stadium]] • [[Knoxville, Tennessee]]
+|attendance=101,915
+|weather=Sunny • '''Temperature''': {{convert|90|°F|°C}}
+|referee=Marc Curles
+|TV=[[SEC Network|SECN+]]
+|TVAnnouncers=Richard Cross, [[Max Starks]] and Ashlyn Sullivan
+|reference=
+|scoring=
+;First quarter
+*TENN – Ethan Davis 17-yard pass from [[Faizon Brandon]] (Cooper Ranvier kick), 10:42. ''Volunteers 7–0. '''Drive: 8 plays, 60 yards, 2:59.'''''
+;Second quarter
+*TENN – Faizon Brandon 6-yard run (Cooper Ranvier kick), 11:14. ''Volunteers 14–0. '''Drive: 7 plays, 42 yards, 3:00.'''''
+*TENN – [[DeSean Bishop]] 1-yard run (Cooper Ranvier kick), 3:05. ''Volunteers 21–0. '''Drive: 11 plays, 66 yards, 4:51.'''''
+*TENN – Faizon Brandon 7-yard run (Cooper Ranvier kick), 0:17. ''Volunteers 28–0. '''Drive: 8 plays, 82 yards, 1:26.'''''
+;Third quarter
+*TENN – [[Mike Matthews (wide receiver)|Mike Matthews]] 55-yard pass from Faizon Brandon (Cooper Ranvier kick), 13:54. ''Volunteers 35–0. '''Drive: 3 plays, 76 yards, 0:59.'''''
+*TENN – Mike Matthews 57-yard pass from Faizon Brandon (Cooper Ranvier kick), 11:38. ''Volunteers 42–0. '''Drive: 3 plays, 80 yards, 1:05.'''''
+*FUR – Nathan Chapman 50-yard field goal, 5:55. ''Volunteers 42–3. '''Drive: 6 plays, 5 yards, 3:31.'''''
+*TENN – TK Keys 22-yard pass from [[George MacIntyre (quarterback)|George MacIntyre]] (Cooper Ranvier kick), 1:50. ''Volunteers 49–3. '''Drive: 10 plays, 75 yards, 4:05.'''''
+;Fourth quarter
+*FUR – Isaiah Davis 23-yard run (run failed), 13:13. ''Volunteers 49–9. '''Drive: 3 plays, 16 yards, 0:42.'''''
+*TENN – Justin Baker 73-yard run (Josh Turbyville kick), 11:40. ''Volunteers 56–9. '''Drive: 3 plays, 90 yards, 1:23.'''''
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Furman Paladins|color=black}}"|FUR!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 10 || 29
+|-
+| Plays–yards || 58–221 || 74–638
+|-
+| Rushes–yards || 36–178 || 47–329
+|-
+| Passing yards || 43 || 309
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 11–22–0 || 21–27–0
+|-
+| Turnovers || 0 || 2
+|-
+| Time of possession || 27:51 || 32:02
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Furman Paladins|color=black}}| Furman
+| Passing
+| [[Jake Garcia (American football)|Jake Garcia]]
+| 8/17, 36 yards
+|-
+| Rushing
+| Isaiah Davis
+| 8 carries, 113 yards, TD
+|-
+| Receiving
+| Daniel Haughton
+| 4 receptions, 13 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+| [[Faizon Brandon]]
+| 13/17, 226 yards, 3 TD
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 14 carries, 97 yards, TD
+|-
+| Receiving
+| [[Mike Matthews (wide receiver)|Mike Matthews]]
+| 4 receptions, 132 yards, 2 TD
+|}
+{{Clear}}
+
+=== at Georgia Tech (rivalry) ===
+{{see also|2026 Georgia Tech Yellow Jackets football team|Georgia Tech–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 18 Tennessee Volunteers (1–0) at Georgia Tech Yellow Jackets (0–1) – Game summary
+|date={{tooltip|September 12|Saturday}}
+|time=7:00 p.m.
+|road='''No. 18 Volunteers'''
+|R1=7 |R2=17 |R3=7 |R4=14
+|home=Yellow Jackets
+|H1=10 |H2=0 |H3=7 |H4=7
+|stadium=Bobby Dodd Stadium • Atlanta, GA
+|attendance=52,113
+|weather=Clear • '''Temperature''': {{convert|80|F|C}} • '''Wind''': NE 4 mph
+|referee=Justin Elliot
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Bob Wischusen]], [[Louis Riddick]], and Stormy Buonantony
+|reference=
+|scoring=
+;First quarter
+*TENN – Ethan Davis 25-yard pass from Faizon Brandon (Cooper Ranvier kick), 12:22. ''Volunteers 7–0. '''Drive: 3 plays, 63 yards, 1:19.'''''
+*GT – Aidan Birr 30-yard field goal, 6:33. ''Volunteers 7–3. '''Drive: 14 plays, 63 yards, 5:49.'''''
+*GT – Elijah Sessions 3-yard blocked punt return (Aidan Birr kick), 5:49. ''Yellow Jackets 10–7.''
+;Second quarter
+*TENN – Cooper Ranvier 32-yard field goal, 14:01. ''Tied 10–10. '''Drive: 14 plays, 61 yards, 6:48.'''''
+*TENN – Dejuan Lane 41-yard interception return (Cooper Ranvier kick), 11:24. ''Volunteers 17–10.''
+*TENN – Braylon Staley 20-yard pass from Faizon Brandon (Cooper Ranvier kick), 4:21. ''Volunteers 24–10. '''Drive: 6 plays, 55 yards, 1:46.'''''
+;Third quarter
+*TENN – DeSean Bishop 17-yard run (Cooper Ranvier kick), 11:41. ''Volunteers 31–10. '''Drive: 8 plays, 75 yards, 3:19.'''''
+*GT – Justice Haynes 2-yard pass from [[Alberto Mendoza]] (Aidan Birr kick), 7:10. ''Volunteers 31–17. '''Drive: 9 plays, 75 yards, 4:31.'''''
+;Fourth quarter
+*TENN – DeSean Bishop 29-yard run (Cooper Ranvier kick), 4:25. ''Volunteers 38–17. '''Drive: 3 plays, 23 yards, 0:18.'''''
+*GT – Justice Haynes 2-yard run (Aidan Birr kick), 1:39. ''Volunteers 38–24. '''Drive: 8 plays, 75 yards, 2:46.'''''
+*TENN – Daune Morris 47-yard run (Cooper Ranvier kick), 1:30. ''Volunteers 45–24. '''Drive: 1 play, 47 yards, 0:08.'''''
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}"| GT
+|-
+| First downs || 24 || 25
+|-
+| Plays–yards || 66–447 || 71–356
+|-
+| Rushes–yards || 45–299 || 31–135
+|-
+| Passing yards || 148 || 221
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 10–21–0 || 26–40–2
+|-
+| Turnovers || 0 || 2
+|-
+| Time of possession || 28:48 || 31:12
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Faizon Brandon]]
+| 10/21, 148 yards, 2 TD
+|-
+| Rushing
+| DeSean Bishop
+| 20 carries, 147 yards, 2 TD
+|-
+| Receiving
+| Radarious Jackson
+| 3 receptions, 64 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}| Georgia Tech
+| Passing
+| [[Alberto Mendoza]]
+| 26/40, 221 yards, TD, 2 INT
+|-
+| Rushing
+| [[Justice Haynes]]
+| 14 carries, 81 yards, TD
+|-
+| Receiving
+| Kevin Roche Jr. 
+| 6 receptions, 66 yards
+|}
+{{Clear}}
+
+=== vs Kennesaw State ===
+{{see also|2026 Kennesaw State Owls football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=Kennesaw State Owls (1–1) at No. 15 Tennessee Volunteers (2–0) – Game summary
+|date={{tooltip|September 19|Saturday}}
+|time=7:45 p.m.
+|road=Owls
+|R1=3 |R2=0 |R3=0 |R4=6
+|home='''No. 15 Volunteers'''
+|H1=15 |H2=6 |H3=14 |H4=7
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Clear • '''Temperature''': {{convert|87|F|C}} • '''Wind''': S 2 mph
+|referee=Ted Pitts
+|TV=SECN
+|TVAnnouncers=[[Dave Neal]], [[Cole Cubelic]] and [[Ashley Stroehlein]]
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Kennesaw State Owls}}"|KENN!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 18 || 26
+|-
+| Plays–yards || 64–291 || 67–446
+|-
+| Rushes–yards || 30–102 || 41–268
+|-
+| Passing yards || 189 || 178
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 22–34–0 || 18–26–0
+|-
+| Time of possession || 30:57 || 29:03
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Kennesaw State Owls}}| Kennesaw State
+| Passing
+| [[Rickie Collins]]
+| 22/34, 189 yards
+|-
+| Rushing
+| Rickie Collins
+| 14 carries, 55 yards
+|-
+| Receiving
+| Zion Booker
+| 10 receptions, 78 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+| [[Faizon Brandon]]
+| 18/26, 178 yards, TD
+|-
+| Rushing
+| [[Daune Morris]]
+| 14 carries, 116 yards, TD
+|-
+| Receiving
+| [[Braylon Staley]]
+| 4 receptions, 59 yards, TD
+|}
+{{Clear}}
+
+=== vs No. 1 Texas ===
+{{see also|2026 Texas Longhorns football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=No. 1 Texas Longhorns (3–0) at No. 14 Tennessee Volunteers (3–0) – Game summary
+|date={{tooltip|September 26|Saturday}}
+|time=12:00 p.m.
+|road='''No. 1 Longhorns'''
+|R1=7 |R2=3 |R3=3 |R4=7
+|home=No. 14 Volunteers
+|H1=3 |H2=0 |H3=7 |H4=7
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Clear • '''Temperature''': {{convert|72|F|C}} • '''Wind''': S 5 mph
+|referee=Kyle Olson
+|TV=[[SEC on ABC|ABC]]
+|TVAnnouncers=[[Chris Fowler]], [[Kirk Herbstreit]], [[Holly Rowe]], and [[Laura Rutledge]]
+|reference=
+|scoring=
+;First quarter
+*(10:58) TEX – [[Raleek Brown]] 9-yard run ([[Gianni Spetic]] kick), (''Drive: 7 plays, 75 yards, 4:02; '''Texas 7–0''''')
+*(07:40) TEN – Cooper Ranvier 33-yard field goal, (''Drive: 9 plays, 60 yards, 3:18; '''Texas 7–3''''')
+;Second quarter
+*(14:29) TEX – Gianni Spetic 22-yard field goal, (''Drive: 10 plays, 62 yards, 4:21; '''Texas 10–3''''')
+;Third quarter
+*(11:14) TEN – Qua Moss 67-yard punt return (Cooper Ranvier kick), (''Drive: 3 plays, 3 yards, 2:07; '''Tied 10–10''''')
+*(09:00) TEX – Gianni Spetic 44-yard field goal, (''Drive: 6 plays, 48 yards, 2:14; '''Texas 13–10''''')
+;Fourth quarter
+*(5:41) TEX – Raleek Brown 4-yard run (Gianni Spetic kick), (''Drive: 8 plays, 60 yards, 4:44; '''Texas 20–10''''')
+*(1:22) TEN – [[Mike Matthews (wide receiver)|Mike Matthews]] 30-yard pass from [[Faizon Brandon]] (Cooper Ranvier kick), (''Drive: 10 plays, 80 yards, 2:45; '''Texas 20–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Longhorns}}"|TEX!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 14 || 22
+|-
+| Plays–yards || 55–262 || 76–221
+|-
+| Rushes–yards || 36–61 || 44–70
+|-
+| Passing yards || 201 || 151
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 14–19–1 || 18–32–0
+|-
+| Time of possession || 28:37 || 31:23
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Longhorns}}| Texas
+| Passing
+|[[Arch Manning]]
+|14/19, 201 yards
+|-
+| Rushing
+|[[Raleek Brown]]
+|17 carries, 72 yards, 2 TD
+|-
+| Receiving
+|[[Ryan Wingo]]
+|6 receptions, 74 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+|[[Faizon Brandon]]
+|17/29, 145 yards, 1 TD
+|-
+| Rushing
+|Faizon Brandon
+|23 carries, 75 yards
+|-
+| Receiving
+|[[Mike Matthews (wide receiver)|Mike Matthews]]
+|4 receptions, 72 yards, 1 TD
+|}
+{{Clear}}
+
+=== vs Auburn (rivalry) ===
+{{see also|2026 Auburn Tigers football team|Auburn–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=Auburn Tigers (3–1) at No. 17 Tennessee Volunteers (3–1) – Game summary
+|date={{tooltip|October 3|Saturday}}
+|time=3:30 p.m.
+|road=Tigers
+|R1=0 |R2=7 |R3=0 |R4=7
+|home='''No. 17 Volunteers'''
+|H1=0 |H2=3 |H3=14 |H4=7
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Cloudy • '''Temperature''': {{convert|80|F|C}} • '''Wind''': N {{convert|5|mph|km/h}}
+|referee=Steve Marlowe
+|TV=ESPN
+|TVAnnouncers=Bob Wischusen, Louis Riddick, and Stormy Buonantony
+|reference=
+|scoring=
+;First quarter
+''No scoring''
+;Second quarter 
+*TENN – Cooper Ranvier 36-yard field goal, 9:51. ''Tennessee 3–0. '''Drive: 10 plays, 24 yards, 4:55.'''''
+*AUB – [[Byrum Brown]] 7-yard rush ([[Alex McPherson]] kick), 3:48. ''Auburn 7–3. '''Drive: 4 plays, 19 yards, 1:13.'''''
+;Third quarter 
+*TENN – [[DeSean Bishop]] 25-yard rush (Cooper Ranvier kick), 8:49. ''Tennessee 10–7. '''Drive: 6 plays, 82 yards, 2:46.'''''
+*TENN – DeSean Bishop 44-yard rush (Cooper Ranvier kick), 5:15. ''Tennessee 17–7. '''Drive: 1 play, 44 yards, 0:10.'''''
+;Fourth quarter
+*AUB – Arlis Boardingham 16-yard pass from Byrum Brown (Alex McPherson kick), 10:57. ''Tennessee 17–14. '''Drive: 4 plays, 94 yards, 1:06.'''''
+*TENN – DeSean Bishop 5-yard rush (Cooper Ranvier kick), 3:30. ''Tennessee 24–14. '''Drive: 5 plays, 24 yards, 3:04.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Auburn Tigers}}"|AUB!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 17 || 17
+|-
+| Plays–yards || 65–345 || 67–323
+|-
+| Rushes–yards || 32–186 || 49–237
+|-
+| Passing yards || 159 || 86
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 22–33–2 || 11–18–1
+|-
+| Time of possession || 28:33 || 31:37
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Auburn Tigers}}| Auburn
+| Passing
+| [[Byrum Brown]]
+| 22/33, 159 yards, TD, 2 INT
+|-
+| Rushing
+| Byrum Brown
+| 19 carries, 107 yards, TD
+|-
+| Receiving
+| [[Keshaun Singleton]]
+| 7 receptions, 54 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 8/10, 86 yards
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 34 carries, 220 yards, 3 TD
+|-
+| Receiving
+| [[Mike Matthews (wide receiver)|Mike Matthews]]
+| 4 receptions, 57 yards
+|}
+{{Clear}}
+
+=== at Arkansas ===
+{{see also|2026 Arkansas Razorbacks football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 15 Tennessee Volunteers (4–1) at Arkansas Razorbacks (2–3) – Game summary
+|date={{tooltip|October 10|Saturday}}
+|time=4:15 p.m.
+|road='''No. 15 Volunteers'''
+|R1=0 |R2=7 |R3=3 |R4=14
+|home=Razorbacks
+|H1=0 |H2=0 |H3=14 |H4=3
+|stadium=[[Donald W. Reynolds Razorback Stadium]] • [[Fayetteville, Arkansas]]
+|attendance=69,038
+|weather=Sunny • '''Temperature''': {{convert|85|F|C}} • '''Wind''': NE {{convert|6|mph|km/h}}
+|referee=Jeff Heaser
+|TV=SECN
+|TVAnnouncers=Matt Schumacker, [[Aaron Murray]], and Taylor Davis
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|Arkansas Razorbacks}}"|ARK
+|-
+| First downs || 20 || 15
+|-
+| Plays–yards || 64–414 || 61–288
+|-
+| Rushes–yards || 35–167 || 34–133
+|-
+| Passing yards || 247 || 155
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–29–2 || 15–27–0
+|-
+| Turnovers || 3 || 1
+|-
+| Time of possession || 27:56 || 32:04
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 18/29, 247 yards, TD, 2 INT
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 19 carries, 138 yards, TD
+|-
+| Receiving
+| DaSaahn Brame
+| 3 receptions, 87 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Arkansas Razorbacks}}| Arkansas
+| Passing
+| [[KJ Jackson]]
+| 15/27, 155 yards, TD
+|-
+| Rushing
+| Cam Settles
+| 8 carries, 50 yards
+|-
+| Receiving
+| [[Chris Marshall (American football)|Chris Marshall]]
+| 7 receptions, 56 yards
+|}
+{{Clear}}
+
+=== vs No. 6 Alabama (Third Saturday in October) ===
+{{see also|2026 Alabama Crimson Tide football team|Third Saturday in October}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=No. 6 Alabama Crimson Tide (5–1) at No. 14 Tennessee Volunteers (5–1) – Game summary
+|date={{tooltip|October 17|Saturday}}
+|time=3:30 p.m.
+|road=No. 6 Crimson Tide
+|R1=0 |R2=10 |R3=0 |R4=0
+|home='''No. 14 Volunteers'''
+|H1=9 |H2=3 |H3=7 |H4=7
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Cloudy • '''Temperature''': {{convert|59|F|C}} • '''Wind''': N {{convert|10|mph|km/h}}
+|referee=Tim Barker
+|TV=ABC
+|TVAnnouncers=[[Sean McDonough]], [[Greg McElroy]], and [[Katie George (sportscaster)|Katie George]] 
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}"|ALA!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 12 || 20
+|-
+| Plays–yards || 55–201 || 72–347
+|-
+| Rushes–yards || 26–54 || 41–150
+|-
+| Passing yards || 147 || 197
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19–29–2 || 21–31–1
+|-
+| Time of possession || 24:16 || 35:44
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Alabama Crimson Tide}}| Alabama
+| Passing
+| [[Keelon Russell]]
+| 19/29, 147 yards, 1 INT
+|-
+| Rushing
+| Keelon Russell
+| 11 carries, 43 yards, 1 TD
+|-
+| Receiving
+| [[Marshall Pritchett]]
+| 6 receptions, 39 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 21/31, 197 yards, 1 INT
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 32 carries, 159 yards, 2 TD
+|-
+| Receiving
+| [[Mike Matthews (wide receiver)|Mike Matthews]]
+| 7 receptions, 85 yards
+|}
+{{Clear}}
+
+=== at South Carolina ===
+{{see also|2026 South Carolina Gamecocks football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 11 Tennessee Volunteers (6–1) at South Carolina Gamecocks (3–3) – Game summary
+|date={{tooltip|October 24|Saturday}}
+|time=3:30 p.m. ET
+|road=No. 11 Volunteers
+|R1=0 |R2=21 |R3=0 |R4=3
+|home='''Gamecocks'''
+|H1=14 |H2=3 |H3=0 |H4=10
+|stadium=[[Williams–Brice Stadium]] • [[Columbia, South Carolina]]
+|attendance=79,193
+|weather=Sunny • '''Temperature''': {{convert|71|F|C}} • '''Wind''': NE {{convert|9|mph|km/h}}
+|referee=David Smith
+|TV=ESPN
+|TVAnnouncers=[[Wes Durham]], [[Dusty Dvoracek]], and Taylor McGregor
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|South Carolina Gamecocks|color=white}}"|SC
+|-
+| First downs || 21 || 21
+|-
+| Plays–yards || 73–320 || 63–344
+|-
+| Rushes–yards || 50–184 || 31–134
+|-
+| Passing yards || 136 || 210
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–23–0 || 18–32–1
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 34:12 || 25:48
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 16/23, 136 yards
+|-
+| Rushing
+| DeSean Bishop
+| 32 carries, 120 yards, TD
+|-
+| Receiving
+| Braylon Staley
+| 6 receptions, 56 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|South Carolina Gamecocks|color=white}}| South Carolina
+| Passing
+| [[LaNorris Sellers]]
+| 18/32, 210 yards, TD, INT
+|-
+| Rushing
+| LaNorris Sellers
+| 18 carries, 96 yards, 2 TD
+|-
+| Receiving
+| [[Mazeo Bennett]]
+| 6 receptions, 88 yards, TD
+|}
+{{Clear}}
+
+=== vs No. 6 Kentucky (rivalry) ===
+{{see also|2026 Kentucky Wildcats football team|Kentucky–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=No. 6 Kentucky Wildcats (7–1) at No. 13 Tennessee Volunteers (6–2) – Game summary
+|date={{tooltip|November 7|Saturday}}
+|time=6:20 p.m.
+|road=No. 6 Wildcats
+|R1= 0|R2= 6|R3= 0|R4= 0
+|home='''No. 13 Volunteers'''
+|H1= 7|H2= 3|H3= 3|H4= 21
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Clear • '''Temperature''': {{convert|54|F|C}} • '''Wind''': E {{convert|3|mph|km/h}}
+|referee=Tim Barker
+|TV=ESPN
+|TVAnnouncers=[[Tom Hart (sportscaster)|Tom Hart]], Roddy Jones, and [[Quint Kessenich]]
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Kentucky Wildcats}}"|UK!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 20 || 14
+|-
+| Plays–yards || 71–361 || 52–389
+|-
+| Rushes–yards || 37–137 || 37–240
+|-
+| Passing yards || 224 || 149
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 26–34–1 || 10–15–0
+|-
+| Time of possession || 35:17 || 24:43
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Kentucky Wildcats}}| Kentucky
+| Passing
+|Kenny Minchey
+|26/34, 224 yards
+|-
+| Rushing
+|C. J. Baxter
+|11 carries, 54 yards
+|-
+| Receiving
+|Willie Rodriguez
+|6 receptions, 81 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+|[[George MacIntyre (quarterback)|George MacIntyre]]
+|9/14, 125 yards
+|-
+| Rushing
+|DeSean Bishop
+|25 carries, 111 yards, 2 TD
+|-
+| Receiving
+|Braylon Staley
+|4 receptions, 50 yards
+|}
+{{Clear}}
+
+=== at Texas A&M ===
+{{see also|2026 Texas A&M Aggies football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 8 Tennessee Volunteers (7–2) at Texas A&M Aggies (4–5) – Game summary
+|date={{tooltip|November 14|Saturday}}
+|time=3:00 p.m.
+|road='''No. 8 Volunteers'''
+|R1= 3|R2= 3|R3= 3|R4=13
+|home=Aggies
+|H1= 0|H2= 7|H3= 0|H4= 0
+|stadium=[[Kyle Field]] • [[College Station, Texas]]
+|attendance=108,504
+|weather=Sunny • '''Temperature''': {{convert|64|F|C}} • '''Wind''': E {{convert|10|mph|km/h}}
+|referee=Daniel Gautreaux
+|TV=ESPN
+|TVAnnouncers=[[Dave Pasch]], Dusty Dvoracek, and Taylor McGregor
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|Texas A&M Aggies}}"|TAMU
+|-
+| First downs || 18 || 8
+|-
+| Plays–yards || 74–310 || 44–179
+|-
+| Rushes–yards || 56–196 || 19–86
+|-
+| Passing yards || 114 || 93
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 14–18–0 || 11–25–2
+|-
+| Time of possession || 42:11 || 17:49
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 13/17, 109 yards
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 34 carries, 98 yards
+|-
+| Receiving
+| [[Braylon Staley]]
+| 4 receptions, 34 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas A&M Aggies}}| Texas A&M
+| Passing
+| [[Marcel Reed]]
+| 9/22, 71 yards, 1 INT
+|-
+| Rushing
+| [[KJ Edwards]]
+| 7 carries, 45 yards, 1 TD
+|-
+| Receiving
+| [[Mario Craver]]
+| 5 receptions, 49 yards
+|}
+{{Clear}}
+
+=== vs LSU ===
+{{see also|2026 LSU Tigers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=LSU Tigers (6–4) at No. 9 Tennessee Volunteers (8–2) – Game summary
+|date={{tooltip|November 21|Saturday}}
+|time=3:30 p.m.
+|road=Tigers
+|R1= 6|R2= 0|R3= 7|R4= 0
+|home='''No. 9 Volunteers'''
+|H1= 0|H2= 10|H3= 3|H4= 14
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Sunny • '''Temperature''': {{convert|70|F|C}} • '''Wind''': SE {{convert|3|mph|km/h}}
+|referee=Jason Autrey
+|TV=ABC
+|TVAnnouncers=Sean McDonough (play-by-play), Greg McElroy (analyst), and Katie George (sideline reporter)
+|reference=[https://apnews.com/article/lsu-tigers-tennessee-volunteers-college-football-4c95bb922dac5dd72194300ac7c27d64 Recap]
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|LSU Tigers}}"|LSU!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs || 16 || 17
+|-
+| Plays–yards || 73–265 || 71–308
+|-
+| Rushes–yards || 34–43 || 43–203
+|-
+| Passing yards || 222 || 105
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 27–39–0 || 14–28–1
+|-
+| Time of possession || 30:29 || 29:31
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|LSU Tigers}}| LSU
+| Passing
+| [[Sam Leavitt (American football)|Sam Leavitt]]
+| 27/39, 222 yards, 1 TD
+|-
+| Rushing
+| [[Dilin Jones]]
+| 17 carries, 50 yards
+|-
+| Receiving
+| [[Eugene Wilson III]]
+| 8 receptions, 43 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 12/21, 79 yards, 1 TD
+|-
+| Rushing
+| [[Faizon Brandon]]
+| 12 carries, 124 yards, 2 TD
+|-
+| Receiving
+| DaSaahn Brame
+| 6 receptions, 41 yards, 1 TD
+|}
+{{Clear}}
+
+=== at Vanderbilt (rivalry) ===
+{{see also|2026 Vanderbilt Commodores football team|Tennessee–Vanderbilt football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 5 Tennessee Volunteers (9–2) at Vanderbilt Commodores (4–7) – Game summary
+|date={{tooltip|November 28|Saturday}}
+|time=7:00 p.m.
+|road='''No. 5 Volunteers'''
+|R1= 0|R2= 20|R3= 3|R4= 3
+|home=Commodores
+|H1= 0|H2= 0|H3= 3|H4= 9
+|stadium=[[FirstBank Stadium]] • [[Nashville, Tennessee]]
+|attendance=35,000
+|weather=Cloudy • '''Temperature''': {{convert|54|F|C}} • '''Wind''': S {{convert|6|mph|km/h}}
+|referee=
+|TV=ESPN
+|TVAnnouncers=Matt Schumacker, Aaron Murray, and Taylor Davis
+|reference=[https://apnews.com/article/tennessee-vanderbilt-score-b15511211d909a0233f45ffa13af7577 Recap]
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|Vanderbilt Commodores}}"|VAN
+|-
+| First downs || 24 || 10
+|-
+| Plays–yards || 82–396 || 52–201
+|-
+| Rushes–yards || 53–231 || 16–30
+|-
+| Passing yards || 165 || 171
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19–21–1 || 17–36–0
+|-
+| Time of possession || 39:08 || 20:52
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[George MacIntyre (quarterback)|George MacIntyre]]
+| 19/21, 165 yards, 2 TD, 1 INT
+|-
+| Rushing
+| [[Javin Gordon]]
+| 31 carries, 130 yards
+|-
+| Receiving
+| [[Braylon Staley]]
+| 9 receptions, 77 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Vanderbilt Commodores}}| Vanderbilt
+| Passing
+| [[Jared Curtis (American football)|Jared Curtis]]
+| 17/36, 171 yards
+|-
+| Rushing
+| Sedrick Alexander
+| 7 carries, 48 yards
+|-
+| Receiving
+| [[Junior Sherrill]]
+| 7 receptions, 93 yards
+|}
+{{Clear}}
+
+=== vs No. 11 Iowa ===
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle={{NCAA color cell|Tennessee Volunteers}};text-align:center;
+|state=autocollapse
+|title=at No. 6 Tennessee Volunteers (10–2) – Game summary
+|date={{tooltip|December 19|Saturday}}
+|time=12:00 p.m.
+|road='''No. 1 Longhorns'''
+|R1=7 |R2=3 |R3=3 |R4=7
+|home=No. 14 Volunteers
+|H1=3 |H2=0 |H3=7 |H4=7
+|stadium=Neyland Stadium • Knoxville, Tennessee
+|attendance=
+|weather=
+|referee=
+|TV=ESPN and ABC
+|TVAnnouncers=[[Chris Fowler]], [[Kirk Herbstreit]], [[Holly Rowe]], and [[Laura Rutledge]]
+|reference=
+|scoring=
+;First quarter
+;Second quarter
+;Third quarter
+;Fourth quarter
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="!!style="{{NCAA color cell|Tennessee Volunteers}}"|TENN
+|-
+| First downs ||  || 
+|-
+| Plays–yards || ||
+|-
+| Rushes–yards || || 
+|-
+| Passing yards || ||
+|-
+|
+|-
+| 
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Longhorns}}| Iowa
+|
+| 
+|
+|-
+|
+|
+|
+|-
+|
+| 
+|
+|-
+! rowspan=3 style="{{NCAA color cell|Tennessee Volunteers}}| Tennessee
+|
+|
+| 
+|-
+| 
+| 
+|
+|-
+|
+| 
+|
+|}
+{{Clear}}
+
+==Personnel==
+{{American football roster/Header|year=2026|team=Tennessee Volunteers|teamcolors=f
+|offensive_players=
+{{American football roster/Player|num=0|class=Jr|first=Ethan|last=Davis|pos=TE|rs=y}}
+{{American football roster/Player|num=1|class=So|first=Travis|last=Smith Jr.|pos=WR|rs=}}
+{{American football roster/Player|num=2|class=So|first=Justin|last=Baker|pos=RB}}
+{{American football roster/Player|num=3|class=So|first=Radarious|last=Jackson|pos=WR}}
+{{American football roster/Player|num=4|class=Jr|first=Mike|last=Matthews|pos=WR|link=y|dab=Mike Matthews (wide receiver)}}
+{{American football roster/Player|num=5|class=Fr|first=TK|last=Keys|pos=WR|link=y|dab=Tristen Keys}}
+{{American football roster/Player|num=6|class=So|first=Javin|last=Gordon|pos=RB|link=y}}
+{{American football roster/Player|num=7|class=So|first=DaSaahn|last=Brame|pos=TE}}
+{{American football roster/Player|num=8|class=Jr|first=Ryan|last=Staub|pos=QB|rs=y|link=y}}
+{{American football roster/Player|num=9|class=So|first=Joakim|last=Dodson|pos=WR}}
+{{American football roster/Player|num=11|class=Fr|first=Faizon|last=Brandon|pos=QB|link=y}}
+{{American football roster/Player|num=12|class=So|first=George|last=MacIntyre|dab=George MacIntyre (quarterback)|pos=QB|rs=y|link=y}}
+{{American football roster/Player|num=13|class=So|first=Mason|last=Phillips|pos=QB}}
+{{American football roster/Player|num=14|class=So|first=Braylon|last=Staley|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=17|class=So|first=Daune|last=Morris|pos=RB|link=y}}
+{{American football roster/Player|num=18|class=Jr|first=DeSean|last=Bishop|pos=RB|link=y|rs=y}}
+{{American football roster/Player|num=19|class=Fr|first=Tyreek|last=King|pos=WR}}
+{{American football roster/Player|num=24|class=Sr|first=Hunter|last=Barnes|pos=RB|rs=y}}
+{{American football roster/Player|num=26|class=Jr|first=Doren|last=Sacha|pos=WR}}
+{{American football roster/Player|num=29|class=Jr|first=Jack-Henry|last=Jakobik|pos=WR|rs=y}}
+{{American football roster/Player|num=30|class=Fr|first=JaColby|last=Cooper|pos=WR}}
+{{American football roster/Player|num=31|class=Fr|first=Lane|last=Cape|pos=WR}}
+{{American football roster/Player|num=34|class=Fr|first=Will|last=Rajecki|pos=RB}}
+{{American football roster/Player|num=35|class=So|first=Ben|last=Petermann|pos=WR}}
+{{American football roster/Player|num=36|class=Jr|first=Nathan|last=Roberts|pos=WR|rs=y}}
+{{American football roster/Player|num=38|class=Fr|first=Brayden|last=Carroll|pos=WR}}
+{{American football roster/Player|num=44|class=Sr|first=Drake|last=Martinez|pos=TE}}
+{{American football roster/Player|num=51|class=So|first=Jeremias|last=Heard|pos=OL|rs=y}}
+{{American football roster/Player|num=55|class=So|first=Antoni|last=Ogumoro|pos=OL}}
+{{American football roster/Player|num=56|class=Jr|first=Sam|last=Pendleton|pos=OL|rs=y}}
+{{American football roster/Player|num=58|class=So|first=Nic|last=Moore|pos=OL}}
+{{American football roster/Player|num=59|class=So|first=Charlie|last=Powell III|pos=OL}}
+{{American football roster/Player|num=60|class=Fr|first=Thomas|last=Storm|pos=OL}}
+{{American football roster/Player|num=63|class=Fr|first=Jeremy|last=George-El|pos=OL}}
+{{American football roster/Player|num=65|class=So|first=Michael|last=Kostantonov|pos=OL|rs=y}}
+{{American football roster/Player|num=66|class=Fr|first=Kamari|last=Blair|pos=OL}}
+{{American football roster/Player|num=69|class=5th|first=Donovan|last=Haslam|pos=OL}}
+{{American football roster/Player|num=70|class=So|first=David|last=Sanders Jr.|pos=OL|link=y}}
+{{American football roster/Player|num=71|class=Fr|first=Ed|last=Baker|pos=OL}}
+{{American football roster/Player|num=72|class=So|first=Jesse|last=Perry|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=74|class=Jr|first=Shamurad|last=Umarov|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=Sr|first=Wendell|last=Moe Jr.|pos=OL|link=y}}
+{{American football roster/Player|num=77|class=Jr|first=Ory|last=Williams|pos=OL}}
+{{American football roster/Player|num=78|class=So|first=Gage|last=Ginther|pos=OL|rs=y}}
+{{American football roster/Player|num=79|class=Fr|first=Gabriel|last=Osenda|pos=OL}}
+{{American football roster/Player|num=80|class=So|first=Cole|last=Harrison|pos=TE|rs=y}}
+{{American football roster/Player|num=81|class=Sr|first=Ian|last=Duarte|pos=WR}}
+{{American football roster/Player|num=82|class=Sr|first=Trent|last=Thomas|pos=TE}}
+{{American football roster/Player|num=85|class=Fr|first=Luke|last=Thompson|pos=WR}}
+{{American football roster/Player|num=87|class=Fr|first=Luca|last=Wolf|pos=TE}}
+{{American football roster/Player|num=88|class=Sr|first=Deon|last=Hardin|pos=WR}}
+|defensive_players=
+{{American football roster/Player|num=0|class=Sr|first=Amare|last=Campbell|pos=LB|link=y}}
+{{American football roster/Player|num=1|class=Sr|first=TJ|last=Metcalf|pos=DB|link=y}}
+{{American football roster/Player|num=2|class=Jr|first=Xavier|last=Gilliam|pos=DL|link=y}}
+{{American football roster/Player|num=3|class=So|first=Tre|last=Poteat|pos=DB}}
+{{American football roster/Player|num=4|class=So|first=Ty|last=Redmond|pos=DB|link=y}}
+{{American football roster/Player|num=5|class=Sr|first=Daevin|last=Hobbs|pos=DL}}
+{{American football roster/Player|num=6|class=Sr|first=Qua|last=Moss|pos=DB|link=y}}
+{{American football roster/Player|num=7|class=Sr|first=Arion|last=Carter|pos=LB|link=y}}
+{{American football roster/Player|num=8|class=Sr|first=Jadais|last=Richard|pos=DB}}
+{{American football roster/Player|num=9|class=So|first=Mariyon|last=Dye|pos=DL|link=y}}
+{{American football roster/Player|num=10|class=Jr|first=Dejuan|last=Lane|pos=DB|link=y}}
+{{American football roster/Player|num=11|class=So|first=Jordan|last=Burns|pos=LB|rs=y}}
+{{American football roster/Player|num=12|class=So|first=Jaedon|last=Harmon|pos=LB}}
+{{American football roster/Player|num=13|class=So|first=Edwin|last=Spillman|pos=LB|rs=y|link=y}}
+{{American football roster/Player|num=14|class=Sr|first=Kayin|last=Lee|pos=DB|link=y}}
+{{American football roster/Player|num=15|class=Jr|first=Edrees|last=Farooq|pos=DB|link=y}}
+{{American football roster/Player|num=17|class=So|first=Ethan|last=Utley|pos=DL}}
+{{American football roster/Player|num=18|class=Jr|first=Tyree|last=Weathersby|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=19|class=Jr|first=Nathan|last=Robinson|pos=DL|rs=y}}
+{{American football roster/Player|num=20|class=Jr|first=Tevis|last=Metcalf|pos=DB}}
+{{American football roster/Player|num=21|class=Fr|first=Jamyan|last=Theodore|pos=DB}}
+{{American football roster/Player|num=22|class=Sr|first=Jeremiah|last=Telander|pos=LB|link=y}}
+{{American football roster/Player|num=23|class=So|first=Sidney|last=Walton|pos=DB}}
+{{American football roster/Player|num=24|class=So|first=Dylan|last=Lewis|pos=DB}}
+{{American football roster/Player|num=25|class=So|first=Timothy|last=Merritt|pos=DB}}
+{{American football roster/Player|num=26|class=Fr|first=JJ|last=Finch|pos=DL}}
+{{American football roster/Player|num=27|class=So|first=Jadon|last=Perlotte|pos=LB}}
+{{American football roster/Player|num=28|class=Fr|first=Brayden|last=Rouse|pos=LB}}
+{{American football roster/Player|num=29|class=Sr|first=Isaiah|last=Hardge|pos=DB}}
+{{American football roster/Player|num=30|class=Fr|first=Javonte|last=Smith|pos=DB}}
+{{American football roster/Player|num=31|class=Fr|first=Joel|last=Wyatt|pos=DB}}
+{{American football roster/Player|num=33|class=Sr|first=Jordan|last=Norman|pos=DL}}
+{{American football roster/Player|num=34|class=Fr|first=Zay|last=Anderson|pos=DB}}
+{{American football roster/Player|num=35|class=So|first=Carson|last=Gentle|pos=DL|rs=y}}
+{{American football roster/Player|num=36|class=Fr|first=Carter|last=Gooden|pos=DL}}
+{{American football roster/Player|num=37|class=Fr|first=Kedric|last=Golston II|pos=DL}}
+{{American football roster/Player|num=38|class=Fr|first=Jowell|last=Combay|pos=DB}}
+{{American football roster/Player|num=39|class=Fr|first=Darryl|last=Rivers|pos=DL}}
+{{American football roster/Player|num=40|class=Fr|first=KJ|last=McClain|pos=DL}}
+{{American football roster/Player|num=42|class=Sr|first=DJ|last=Burks|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=43|class=So|first=Jackson|last=Mathews|pos=DB|rs=y}}
+{{American football roster/Player|num=44|class=So|first=Christian|last=Gass|pos=DL}}
+{{American football roster/Player|num=47|class=So|first=Isaiah|last=Campbell|pos=DL}}
+{{American football roster/Player|num=50|class=So|first=Ryan|last=Scott|pos=LB|rs=y}}
+{{American football roster/Player|num=51|class=Fr|first=TJ|last=White|pos=LB}}
+{{American football roster/Player|num=55|class=Sr|first=Mike|last=Bethea|pos=DL|rs=y}}
+{{American football roster/Player|num=56|class=Fr|first=Zach|last=Groves|pos=DL}}
+{{American football roster/Player|num=57|class=So|first=Grier|last=Short|pos=LB|rs=y}}
+{{American football roster/Player|num=59|class=Fr|first=Dereon|last=Albert|pos=DL}}
+{{American football roster/Player|num=85|class=Fr|first=CJ|last=Edwards|pos=DL}}
+{{American football roster/Player|num=87|class=Fr|first=Nuk|last=Simmons|pos=DL}}
+{{American football roster/Player|num=95|class=Fr|first=Breeze|last=Carter|pos=DL}}
+{{American football roster/Player|num=97|class=Fr|first=Hezekiah|last=Harris|pos=DL}}
+{{American football roster/Player|num=99|class=So|first=Charles|last=House III|pos=DL}}
+<!--{{American football roster/Player|num=44|class=Fr|first=Steele|last=Katina|pos=DB|rs=y}}
+{{American football roster/Player|num=96|class=Fr|first=Isaiah|last=Inge|pos=DL|rs=y}}-->
+|special_teams_players=
+{{American football roster/Player|num=28|class=Jr|first=Cooper|last=Ranvier|pos=PK}}
+{{American football roster/Player|num=48|class=Sr|first=Bennett|last=Brady|pos=LS|rs=y}}
+{{American football roster/Player|num=53|class=Sr|first=Blake|last=Howard|pos=LS}}
+{{American football roster/Player|num=93|class=So|first=Grady|last=Dangerfield|pos=PK}}
+{{American football roster/Player|num=94|class=Sr|first=Josh|last=Turbyville|pos=P/PK|rs=y}}
+{{American football roster/Player|num=98|class=Sr|first=Jackson|last=Ross|pos=P|rs=y}}
+{{American football roster/Player|num=99|class=Fr|first=Logan|last=Foley|pos=P}}
+}}
+{{American football roster/Footer|roster_url=https://utsports.com/sports/football/roster
+|head_coach=
+*[[Josh Heupel]]
+|asst_coach=
+*Alec Abeln – ''Tight ends''
+*Evan Crabtree – ''Special teams coordinator''
+*[[Glen Elarbee]] – ''Offensive line''
+*Rodney Garner – ''Defensive line''
+*[[Joey Halzle]] – ''Offensive coordinator/Quarterbacks''
+*[[William Inge (American football)|William Inge]] – ''Linebackers''
+*Andrew Jackson – ''LEOs''
+*Derek Jones – ''Cornerbacks''
+*[[Jim Knowles (American football)|Jim Knowles]] – ''Defensive coordinator''
+*[[Anthony Poindexter]] – ''Co-Defensive Coordinator/Secondary''
+*Kelsey Pope – ''Pass game coordinator/Wide receivers''
+*De'Rail Sims – ''Running backs''
+*Derek Owings – ''Director of Football Sports Performance''
+|access-date=
+}}
+
+==References==
+{{Reflist}}
+{{Tennessee Volunteers football navbox}}
+
+[[Category:2026 Southeastern Conference football season|Tennessee]]
+[[Category:Tennessee Volunteers football seasons]]
+[[Category:2026–27 College Football Playoff participants|Tennessee]]
+[[Category:2026 in sports in Tennessee|Tennessee Volunteers football]]

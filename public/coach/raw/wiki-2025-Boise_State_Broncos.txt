@@ -1,0 +1,1728 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2025
+| team = Boise State Broncos
+| sport = football
+| image = Boise State Broncos wordmark.svg
+| image_size = 250
+| conference = [[Mountain West Conference]]
+| short_conf = Mountain West
+| CoachRank = 
+| APRank = 
+| CFPRank = 
+| record = 9–5
+| conf_record = 6–2
+| head_coach = [[Spencer Danielson]]
+| hc_year= 2nd
+| off_coach = [[Nate Potter]]
+| oc_year = 2nd
+| cooff_coach1 = [[Matt Miller (wide receiver)|Matt Miller]]
+| cooc1_year = 1st
+| off_scheme = [[Spread offense|Pro spread]]
+| def_coach = [[Erik Chinander]]
+| dc_year = 2nd
+| codef_coach1 = [[Tyler Stockton]]
+| codc1_year = 2nd
+| def_scheme = [[Nickel defense|4–2–5]]
+| stadium = [[Albertsons Stadium]]
+| champion = Mountain West Champion
+| conf_champ = [[2025 Mountain West Conference Football Championship Game|MW Championship Game]]
+| conf_champ_result = W, 38–21 vs [[2025 UNLV Rebels football team|UNLV]]
+| bowl = [[2025 LA Bowl|LA Bowl]]
+| bowl_result = L 10–38 vs. [[2025 Washington Huskies football team|Washington]]
+| uniform =
+}}
+{{2025 Mountain West Conference football standings}}
+The '''2025 Boise State Broncos football team''' represented [[Boise State University]] as a member of the [[Mountain West Conference]] during the [[2025 NCAA Division I FBS football season]]. The Broncos were led by second-year head coach [[Spencer Danielson]] and played their home games on campus at [[Albertsons Stadium]] located in [[Boise, Idaho]]. The 2025 season was the final season in the Mountain West Conference as Boise State will move to the [[Pac-12 Conference]] in 2026.
+
+==Offseason==
+===2025 NFL draft===
+{{See also|2025 NFL draft}}
+{| class="wikitable" 
+{{CollegePrimaryHeader|team=Boise State Broncos|border=2|Round|Pick|Player|Position|Team}} 
+|-
+| 1
+| 6
+| [[Ashton Jeanty]]
+| RB
+| [[Las Vegas Raiders]]
+|-
+| 6
+| 196
+| [[Ahmed Hassanein (American football)|Ahmed Hassanein]]
+| DE
+| [[Detroit Lions]]
+|-
+|}
+
+===Transfers===
+====Outgoing====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=Boise State Broncos|border=2}}
+|-
+|-
+|Jackson Grier
+|WR
+|[[2025 Appalachian State Mountaineers football team|Appalachian State]]
+|-
+|Ty Smith
+|LS
+|[[2025 BYU Cougars football team|BYU]]
+
+|-
+|Ryan Rodieck
+|WR
+|[[Colorado Mesa Mavericks|Colorado Mesa]]
+|-
+|Zamondre Merriweather
+|WR
+|[[Glendale Community College (California)|Glendale CC]]
+|-
+|Oliver Fisher
+|TE
+|[[2025 Idaho Vandals football team|Idaho]]
+|-
+|Gabe Tahir
+|S
+|[[2025 Idaho State Bengals football team|Idaho State]]
+|-
+|Khai Taylor
+|CB
+|[[2025 Idaho State Bengals football team|Idaho State]]
+|-
+|Troy Wilkey 
+|WR
+|[[2025 Idaho State Bengals football team|Idaho State]]
+|-
+|Ethan Mikita
+|RB
+|[[Mary Marauders|Mary]]
+|-
+|Demanuel Brown
+|DE
+|[[2025 New Mexico State Aggies football team|New Mexico State]]
+|-
+|Andrew Simpson
+|LB
+|[[2025 North Carolina Tar Heels  football team|North Carolina]]
+|-
+|Joseph Marsh
+|EDGE
+|[[2025 Ohio Bobcats football team|Ohio]]
+|-
+|James Ferguson-Reynolds
+|P
+|[[2025 Oregon Ducks football team|Oregon]]
+|-
+|Dionte Thornton
+|CB
+|[[2025 Portland State Vikings football team|Portland State]]
+|-
+|Tyrone Jackson
+|WR
+|[[College of San Mateo|San Mateo]]
+|-
+|Tashi Crofut
+|LS
+|[[2025 UConn Huskies football team|UConn]]
+|-
+|Nick Hawthorne
+|DB
+|[[2025 UMass Minutemen football team|UMass]]
+|-
+|Prince Strachan
+|WR
+|[[2025 USC Trojans football team|USC]]
+|-
+|[[Malachi Nelson]]
+|QB
+|[[2025 UTEP Miners football team|UTEP]]
+|-
+|Udoka Ezeani
+|LB
+|[[2025 UTEP Miners football team|UTEP]]
+|-
+|Jack Benson
+|QB
+|[[2025 Western Carolina Catamounts football team|Western Carolina]]
+|-
+|Wyatt Milkovic
+|LB
+|[[2025 Western Illinois Leathernecks football team|Western Illinois]]
+|-
+|Kaden Dudley
+|HB/WR
+|Unknown
+|-
+|Tyler Wegis
+|EDGE
+|Unknown
+|-
+|Evan Kiely
+|K
+|Unknown
+|-
+|Braxton Fely
+|DL
+|'''Withdrawn'''
+|-
+|}
+
+====Incoming====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Previous School|team=Boise State Broncos|border=2}}
+|-
+|-
+|Demetrius Freeney
+|CB
+|[[2024 Arizona Wildcats football team|Arizona]]
+|-
+|Sterling Lane II
+|OLB
+|Arizona
+|-
+|Keanu Mailoto
+|DL
+|Arizona
+|-
+|David Latu
+|DT
+|[[2024 BYU Cougars football team|BYU]]
+|-
+|Kobe Young
+|WR
+|[[2024–25 Cal State Fullerton Titans men's basketball team|Cal State Fullerton]] (Basketball)
+|-
+|Derek Ganter Jr. 
+|S
+|[[2024 Eastern Washington Eagles football team|Eastern Washington]]
+|-
+|Malik Sherrod
+|RB
+|[[2024 Fresno State Bulldogs football team|Fresno State]]
+|-
+|Dion Washington
+|DL
+|[[2024 Hawaii Rainbow Warriors football team|Hawaii]]
+|-
+|Hunter Higham
+|LS
+|Hawaii
+|-
+|Malakai Williams
+|Edge
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Jaden Mickey
+|CB
+|[[2024 Notre Dame Fighting Irish football team|Notre Dame]]
+|-
+|Miles Walker
+|OT
+|[[2024 Ohio State Buckeyes football team|Ohio State]]
+|-
+|Evan Kiely
+|K
+|[[2024 Sacramento State Hornets football team|Sacramento State]]
+|-
+|Colton Boomer
+|K
+|[[2024 UCF Knights football team|UCF]]
+|-
+|Alma Taleni
+|OL
+|[[2024 Utah Utes football team|Utah]]
+|-
+|Camden DeGraw-Tryall
+|EDGE
+|[[2024 Washington State Cougars football team|Washington State]]
+|-
+|Oscar Doyle
+|P
+|[[2024 Weber State Wildcats football team|Weber State]]
+|-
+|}
+
+<ref>{{cite web |last1=Goodwin |first1=Shaun |title=College football transfer portal is creating issues. Here’s how Boise State is dealing |url=https://www.idahostatesman.com/sports/college/mountain-west/boise-state-university/boise-state-football/article297378114.html |website=Idaho Statesman |access-date=5 January 2025}}</ref><ref>{{cite web |title=2025 College Football Transfer Portal |url=https://247sports.com/college/boise-state/season/2025-football/transferportal/ |website=247Sports |access-date=7 January 2025}}</ref><ref>{{cite web|url=https://www.on3.com/college/boise-state-broncos/transfer-portal/wire/football/2025/|title=Boise State Football Transfer Portal|website=On3|access-date=March 5, 2025}}</ref>
+
+==Preseason==
+===Mountain West media poll===
+The Mountain West's preseason prediction poll was released on July 16, 2025.<ref>{{cite web |url=https://themw.com/news/2025/07/16/2025-mountain-west-football-preseason-poll-players-of-the-year/ |title=2025 Mountain West Football Preseason Poll & Players of the Year |date=July 16, 2025 |access-date=July 29, 2025}}</ref>
+
+{| class="wikitable" style="display: inline-table;"
+|align="center" Colspan="3" |'''Mountain West media poll'''
+|- align="center"
+{{CollegePrimaryHeader|team=Boise State Broncos|Predicted finish|Team|Votes (1st place)|border=2}}
+|- align="center"
+| 1 || '''Boise State''' || 464 (35)
+|- align="center"
+| 2 || UNLV || 415 (4)
+|- align="center"
+| 3 || San Jose State || 359
+|- align="center"
+| 4 || Colorado State || 326
+|- align="center"
+| 5 || Fresno State || 301
+|- align="center"
+| 6 || Air Force || 280
+|- align="center"
+| 7 || Hawaii || 213
+|- align="center"
+| 8 || San Diego State || 202
+|- align="center"
+| 9 || Utah State || 165
+|- align="center"
+| 10 || Wyoming || 150
+|- align="center"
+| 11 || New Mexico || 84
+|- align="center"
+| 12 || Nevada || 83
+|}
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] - Released prior to game
+| timezone = Mountain
+
+|{{CFB schedule entry
+| date = {{tooltip|August 28|Thursday}}
+| time = 3:30 p.m.
+| w/l = l 
+| nonconf = y
+| away = y
+| rank = 25
+| opponent = [[2025 South Florida Bulls football team|South Florida]]
+| site_stadium = [[Raymond James Stadium]]
+| site_cityst = [[Tampa, Florida|Tampa, FL]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 7–34
+| attend = 34,707
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|September 5|Friday}}
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| opponent = [[2025 Eastern Washington Eagles football team|Eastern Washington]]
+| site_stadium = [[Albertsons Stadium]]
+| site_cityst = [[Boise, Idaho|Boise, ID]]
+| tv = [[Fox College Football|FS1]]
+| score = 51–14
+| attend = 32,887
+}}
+
+|{{CFB schedule entry
+| date = September 20
+| time = 5:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| opponent = [[2025 Air Force Falcons football team|Air Force]]
+| site_stadium = [[Falcon Stadium]]
+| site_cityst = [[Colorado Springs, Colorado|Colorado Springs, CO]]
+| tv = [[CBSSN]]
+| score = 49–37
+| attend = 24,046
+}}
+
+|{{CFB schedule entry
+| date = September 27
+| time = 5:30 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| opponent = [[2025 Appalachian State Mountaineers football team|Appalachian State]]
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| tv =  FS1
+| score = 47–14
+| attend = 32,904
+}}
+
+|{{CFB schedule entry
+| date = October 4
+| time = 1:30 p.m.
+| w/l = l
+| nonconf = y
+| away = y
+| opponent = [[2025 Notre Dame Fighting Irish football team|Notre Dame]]
+| opprank = 21
+| site_stadium = [[Notre Dame Stadium]]
+| site_cityst = [[Notre Dame, Indiana|Notre Dame, IN]]
+| tv = [[Notre Dame Football on NBC|NBC]]
+| score = 7–28
+| attend = 77,622
+}}
+
+|{{CFB schedule entry
+| date = October 11
+| time = 7:45 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| opponent = [[2025 New Mexico Lobos football team|New Mexico]]
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| tv = FS1
+| score = 41–25
+| attend = 32,982
+}}
+
+|{{CFB schedule entry
+| date = October 18
+| time = 1:30 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| opponent = [[2025 UNLV Rebels football team|UNLV]]
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| tv = FS1
+| score = 56–31
+| attend = 32,927
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|October 24|Friday}}
+| time = 8:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| opponent = [[2025 Nevada Wolf Pack football team|Nevada]]
+| site_stadium = [[Mackay Stadium]]
+| site_cityst = [[Reno, Nevada|Reno, NV]]
+| gamename = [[Boise State–Nevada football rivalry|rivalry]]
+| tv = CBSSN
+| score = 24–3
+| attend = 18,029
+}}
+
+|{{CFB schedule entry
+| date = November 1
+| time = 1:30 p.m.
+| w/l = l
+| nonconf = 
+| away = 
+| opponent = [[2025 Fresno State Bulldogs football team|Fresno State]]
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| gamename = [[Boise State–Fresno State football rivalry|rivalry]]
+| tv = FS1
+| score = 7–30
+| attend = 32,826
+}}
+
+|{{CFB schedule entry
+| date = November 15
+| time = 8:30 p.m.
+| w/l = l
+| nonconf = 
+| away = y
+| opponent = [[2025 San Diego State Aztecs football team|San Diego State]]
+| site_stadium = [[Snapdragon Stadium]]
+| site_cityst = [[San Diego, California|San Diego, CA]]
+| tv = CBSSN
+| score = 7–17
+| attend = 29,201
+}}
+
+|{{CFB schedule entry
+| date = November 22
+| time = 5:00 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| opponent = [[2025 Colorado State Rams football team|Colorado State]]
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| tv = FS1
+| score = 49–21
+| attend = 32,819
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 28|Friday}}
+| time = 2:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| opponent = [[2025 Utah State Aggies football team|Utah State]]
+| site_stadium = [[Maverik Stadium]]
+| site_cityst = [[Logan, Utah|Logan, UT]]
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 25–24
+| attend = 21,115
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|December 5|Friday}}
+| time = 6:00 p.m.
+| w/l = w
+| away = 
+| opponent = UNLV
+| site_stadium = Albertsons Stadium
+| site_cityst = Boise, ID
+| gamename = [[2025 Mountain West Conference Football Championship Game|MW Conference Championship Game]]
+| tv = FOX
+| score = 38–21
+| attend = 27,152
+}}
+
+|{{CFB schedule entry
+| date = December 13
+| time = 6:00 p.m.
+| w/l = l
+| rank = 
+| neutral = yes
+| nonconf = yes
+| opprank = 
+| opponent = [[2025 Washington Huskies football team|Washington]]
+| site_stadium = [[SoFi Stadium]]
+| site_cityst = [[Inglewood, California|Inglewood, CA]]
+| gamename = [[2025 LA Bowl|LA Bowl]]
+| tv = [[Saturday Night Football|ABC]]
+| score = 10–38
+| attend = 23,269
+| source =
+}}
+
+}}
+<ref>{{cite web |last1=Carroll |first1=Nathan |title=Boise State’s 2025 football schedule is out: what should we make of it? |url=https://www.bronconationnews.com/boise-states-2025-football-schedule-is-out-what-should-we-make-of-it/ |website=Bronco Nation News |access-date=5 January 2025}}</ref><ref>{{cite web |title=2025 Boise State Football Schedule |url=https://fbschedules.com/2025-boise-state-football-schedule/ |website=FBScheudles.com |access-date=5 January 2025}}</ref>
+
+==Rankings==
+{{Further|2025 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2025
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 25
+| coaches_pre     = 25
+| AP_1            = NR
+| coaches_1       = NR
+| AP_2            = NR
+| coaches_2       = NR
+| AP_3            = NR
+| coaches_3       = NR
+| AP_4            = NR
+| coaches_4       = NR
+| AP_5            = NR
+| coaches_5       = NR
+| AP_6            = NR
+| coaches_6       = NR
+| AP_7            = NR
+| coaches_7       = NR
+| AP_8            = RV
+| coaches_8       = RV
+| AP_9            = NR
+| coaches_9       = RV
+| AP_10           = NR
+| coaches_10      = NR
+| cfp_10          = NR
+| AP_11           = NR
+| coaches_11      = NR
+| cfp_11          = NR
+| AP_12           = NR
+| coaches_12      = NR
+| cfp_12          = NR
+| AP_13           = NR
+| coaches_13      = NR
+| cfp_13          = NR
+| AP_14           = NR
+| coaches_14      = NR
+| cfp_14          = NR
+| AP_15           = RV
+| coaches_15      = RV
+| cfp_15          = NR
+| AP_16           = RV
+| coaches_16      = RV
+}}
+
+==Game summaries==
+===at South Florida===
+{{See also|2025 South Florida Bulls football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= No. 25 Boise State Broncos (0–0) at South Florida Bulls (0–0) – Game summary
+|date={{tooltip|August 28|Thursday}}
+|time= 3:30 p.m. [[Mountain Time Zone|MDT]]
+|road=No. 25 Broncos
+|R1=7 |R2=0 |R3=0 |R4=0
+|home='''Bulls'''
+|H1=0 |H2=10 |H3=14 |H4=7
+|stadium=[[Raymond James Stadium]] • [[Tampa, FL]]
+|attendance= 34,707
+|weather=Sunny, {{convert|92|°F|°C}}
+|referee= Nolan Dumas
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Matt Barrie (sportscaster)|Matt Barrie]] (play-by-play), [[Tom Luginbill]] (analyst), and Harry Lyles Jr. (sideline)
+|scoring=
+;First quarter
+*(1:10) BOIS – [[Chris Marshall (American football)|Chris Marshall]] 6-yard pass from [[Maddux Madsen]], Colton Boomer kick (''Drive: 9 plays, 38 yards, 4:35; '''Boise State 7–0''''')
+;Second quarter
+*(12:39) USF – Nico Gramatica 52-yard field goal (''Drive: 10 plays, 41 yards, 3:31; '''Boise State 7–3''''')
+*(6:34) USF – [[Byrum Brown]] 23-yard run, Nico Gramatica kick (''Drive: 8 plays, 80 yards, 3:10; '''South Florida 10–7''''')
+;Third quarter
+*(8:18) USF – [[Keshaun Singleton]] 45-yard pass from [[Locklan Hewlett]], Nico Gramatica kick (''Drive: 4 plays, 49 yards, 1:35; '''South Florida 17–7''''')
+*(1:44) USF – Byrum Brown 15-yard run, Nico Gramatica kick (''Drive: 3 plays, 77 yards, 1:03; '''South Florida 24–7''''')
+;Fourth quarter
+*(13:26) USF – Cartevious Norton 8-yard run, Nico Gramatica kick (''Drive: 5 plays, 43 yards, 2:09; '''South Florida 31–7''''')
+*(3:29) USF – Nico Gramatica 33-yard field goal (''Drive: 5 plays, 56 yards, 3:05; '''South Florida 34–7''''')
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS!!style="{{CollegePrimaryStyle|South Florida Bulls|color=white}}"|USF
+|-
+| First downs || 25 || 15
+|-
+| Plays–yards || 86–378 || 55–372
+|-
+| Rushes–yards || 38–122 || 28—117
+|-
+| Passing yards || 256 || 255
+|-
+| Passing: comp–att–int || 27–48–0 || 17–25–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 36:21 || 23:39
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || [[Maddux Madsen]] || 25/46, 225 yards, TD
+|-
+| Rushing || [[Sire Gaines]] || 9 carries, 44 yards
+|-
+| Receiving || [[Latrell Caples]] || 4 receptions, 58 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|South Florida Bulls|color=white}}; text-align:center;"|'''South Florida''' || Passing || [[Byrum Brown]] || 16/24, 210 yards
+|-
+| Rushing || Alvon Isaac || 3 carries, 52 yards
+|-
+| Receiving || [[Chas Nimrod]] || 3 receptions, 96 yards
+|}
+{{-}}
+
+===Eastern Washington (FCS)===
+{{See also|2025 Eastern Washington Eagles football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Eastern Washington Eagles (FCS) (0–1) at Boise State Broncos (0–1) – Game summary
+|date={{tooltip|September 5|Friday}}
+|time= 7:00 p.m. MDT
+|road=Eagles {{small|(FCS)}}
+|R1=0|R2=7|R3=0|R4=7
+|home='''Broncos'''
+|H1=20|H2=10|H3=7|H4=14
+|stadium=[[Albertsons Stadium]] • [[Boise, ID]]
+|attendance=32,887 
+|weather=
+|referee=Christian Watson
+|TV=[[Fox Sports 1|FS1]]
+|TVAnnouncers=Noah Reed (play-by-play) and [[Robert Smith (running back)|Robert Smith]] (analyst)
+|scoring=
+;First quarter
+*BOIS – Malik Sherrod 20-yard run (Colton Boomer kick BLOCKED), 13:50. ''Broncos 6–0. '''Drive: 3 plays, 75 yards, 1:10.'''''
+*BOIS – [[Sire Gaines]] 8-yard run (Colton Boomer kick), 10:01. ''Broncos 13–0. '''Drive: 6 plays, 41 yards, 2:03.'''''
+*BOIS – Ben Ford 60-yard pass from Maddux Madsen (Colton Boomer kick), 2:49. ''Broncos 20–0. '''Drive: 1 play, 60 yards, 0:08.'''''
+;Second quarter
+*EWU – Jared Taylor 5-yard run (Soren McKee kick), 8:53. ''Broncos 20–7. '''Drive: 10 plays, 72 yards, 4:43.'''''
+*BOIS – Maddux Madsen 11-yard run (Canaan Moore kick), 6:26. ''Broncos 27–7. '''Drive: 5 plays, 80 yards, 2:19.'''''
+*BOIS – Canaan Moore 35-yard field goal, 0:50. ''Broncos 30–7. '''Drive: 5 plays, 31 yards, 0:53.'''''
+;Third quarter
+*BOIS – Cameron Bates 20-yard run (Canaan Moore kick), 4:55. ''Broncos 37–7. '''Drive: 9 plays, 65 yards, 4:53.''''' 
+;Fourth quarter
+*BOIS – Ben Ford 6-yard pass from Maddux Madsen (Canaan Moore kick), 11:56. ''Broncos 44–7. '''Drive: 12 plays, 90 yards, 6:02.'''''
+*EWU – Nate Bell 2-yard run (Soren McKee kick), 5:30. ''Broncos 44–14. '''Drive: 6 plays, 80 yards, 2:46.'''''
+*BOIS – [[Dylan Riley (American football)|Dylan Riley]] 77-yard run (Canaan Moore kick), 3:54. ''Broncos 51–14. '''Drive: 3 plays, 75 yards, 1:36.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Eastern Washington Eagles|color=white}}"|EWU !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 13 || 22 
+|-
+| Plays–yards || 68–293 || 68–637 
+|-
+| Rushes–yards || 31–117 || 39–328 
+|-
+| Passing yards || 176 || 309 
+|-
+| Passing: Comp–Att–Int || 19–37–1 || 17–29–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 31:36 || 28:24 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Eastern Washington Eagles|color=white}}; text-align:center;"|'''Eastern Washington'''|| Passing || Jared Taylor || 14/28, 102 yards
+|-
+| Rushing || Jared Taylor || 17 carries, 76 yards, TD
+|-
+| Receiving || Noah Cronquist || 4 receptions, 67 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Maddux Madsen || 16/26, 307 yards, 2 TD
+|-
+| Rushing || [[Dylan Riley (American football)|Dylan Riley]] || 6 carries, 123 yards, TD
+|-
+| Receiving || [[Chris Marshall (American football)|Chris Marshall]] || 4 receptions, 132 yards
+|}
+{{-}}
+
+===at Air Force===
+{{See also|2025 Air Force Falcons football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Boise State Broncos (1–1) at Air Force Falcons (1–1) – Game summary
+|date={{tooltip|September 20|Saturday}}
+|time= 5:00 p.m. MDT
+|road='''Broncos'''
+|R1=14|R2=7|R3=14|R4=14
+|home=Falcons
+|H1=7|H2=7|H3=10|H4=13
+|stadium=[[Falcon Stadium]] • [[Air Force Academy, CO]]
+|attendance= 24,046
+|weather=Cloudy • '''Temperature''': {{convert|66|F|C}} • '''Wind''': N 5 mph
+|referee= Christian Watson
+|TV=[[College Football on CBS Sports|CBSSN]]
+|TVAnnouncers=[[Jason Knapp (sportscaster)|Jason Knapp]] (play-by-play), [[Robert Turbin]] (analyst) and Brandon Baylor (sideline)
+|scoring=
+;First quarter
+*(11:54) AFA – Dylan Carson 2-yard run, Jacob Medina kick (''Drive: 5 plays, 74 yards, 2:07; '''Air Force 7–0''''')
+*(7:09) BOIS – Dylan Riley 4-yard run, Colton Boomer kick (''Drive: 9 plays, 75 yards, 4:45; '''Tied 7–7''''')
+*(2:38) BOIS – Dylan Riley 34-yard run, Colton Boomer kick (''Drive: 5 plays, 68 yards, 1:55; '''Boise State 14–7''''')
+;Second quarter
+*(10:25) BOIS – [[Matt Lauter]] 3-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 10 plays, 52 yards, 4:32; '''Boise State 21–7''''')
+*(4:52) AFA – Kemper Hodges 3-yard run, Jacob Medina kick (''Drive: 10 plays, 75 yards, 5:33; '''Boise State 21–14''''')
+;Third quarter
+*(13:52) AFA – [[Liam Szarka]] 1-yard run, Jacob Medina kick (''Drive: 3 plays, 75 yards, 1:08; '''Tied 21–21''''')
+*(11:51) BOIS – Malik Sherrod 40-yard run, Colton Boomer kick (''Drive: 4 plays, 75 yards, 2:01; '''Boise State 28–21''''')
+*(1:10) AFA – Jacob Medina 25-yard field goal (''Drive: 19 plays, 67 yards, 10:41; '''Boise State 28–24''''')
+*(0:58) BOIS – Dylan Riley 75-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 1 play, 75 yards, 0:12; '''Boise State 35–24''''')
+;Fourth quarter
+*(9:44) AFA – Quin Smith 12-yard pass from Liam Szarka (''Drive: 12 plays, 75 yards, 6:14; '''Boise State 35–30''''')
+*(5:18) BOIS – Dylan Riley 8-yard run, Colton Boomer kick (''Drive: 8 plays, 75 yards, 4:26; '''Boise State 42–30''''')
+*(2:26) AFA – Bruin Fleischmann 5-yard pass from Liam Szarka, Jacob Medina kick (''Drive: 6 plays, 75 yards, 2:52; '''Boise State 42–37''''')
+*(2:08) BOIS – Dylan Riley 43-yard run, Colton Boomer kick (''Drive: 3 plays, 50 yards, 0:16; '''Boise State 49–37''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS !! style="{{CollegePrimaryStyle|Air Force Falcons}}"|AFA
+|-
+| First downs || 23 || 24
+|-
+| Plays–yards || 58–592 || 75–514
+|-
+| Rushes–yards || 31–282 || 55–268
+|-
+| Passing yards || 310 || 246
+|-
+| Passing: Comp–Att–Int || 16–27–1 || 13–20–1
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 23:40 || 36:20
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || Maddux Madsen || 13/23, 276 yards, 2 TD, INT
+|-
+| Rushing || Dylan Riley || 19 carries, 171 yards, 4 TD
+|-
+| Receiving || [[Latrell Caples]] || 5 receptions, 87 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Air Force Falcons}}; text-align:center;"|'''Air Force''' || Passing || [[Liam Szarka]] || 13/18, 246 yards, 2 TD, INT
+|-
+| Rushing || Liam Szarka || 20 carries, 110 yards, TD
+|-
+| Receiving || Cade Harris || 8 receptions, 177 yards
+|}
+{{-}}
+
+===Appalachian State===
+{{See also|2025 Appalachian State Mountaineers football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Appalachian State Mountaineers (2–1) at Boise State Broncos (2–1) – Game summary
+|date={{tooltip|September 27|Saturday}}
+|time=5:30 p.m. MDT
+|road=Mountaineers
+|R1=0|R2=7|R3=7|R4=0
+|home='''Broncos'''
+|H1=14|H2=10|H3=9|H4=14
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=32,904 
+|weather=Sunny • '''Temperature''': {{convert|81|F|C}} • '''Wind''': SE at {{convert|7|mph}}
+|referee=Patrick Foy 
+|TV=FS1
+|TVAnnouncers=Noah Reed (play-by-play) and Robert Smith (analyst)
+|scoring=
+;First quarter
+*(9:49) BOIS - Latrell Caples 10-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 10 plays, 75 yards, 5:11; '''Boise State 7-0''''')
+*(1:49) BOIS – A'Marion McCoy 26-yard interception return, Colton Boomer kick ('''Boise State 14-0''')
+;Second quarter
+*(7:07) BOIS - Ben Ford 14-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 10 plays, 80 yards, 5:53; '''Boise State 21-0''''')
+*(1:16) APP - Dalton Stroman 7-yard pass from [[AJ Swann]], Dominic De Freitas kick (''Drive: 14 plays, 75 yards, 5:51; '''Boise State 21-7''''')
+*(0:05) BOIS - Colton Boomer 25-yard field goal (''Drive: 9 plays, 62 yards, 1:11; '''Boise State 24-7''''')
+;Third quarter
+*(10:40) APP - Jaquari Lewis 3-yard run, Dominic De Freitas kick (''Drive: 3 plays, 42 yards, 0:46; '''Boise State 24-14''''')
+*(5:59) BOIS - Colton Boomer 40-yard field goal (''Drive: 11 plays, 58 yards, 4:35; '''Boise State 27-14''''')
+*(1:24) BOIS - Quinton Brown 29-yard pass from Maddux Madsen, Two-Point Pass Conversion failed (''Drive: 7 plays, 58 yards, 3:07; '''Boise State 33-14''''')
+;Fourth quarter
+*(10:21) BOIS - Boen Phelps 33-yard interception return, Colton Boomer kick ('''Boise State 47-14''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Appalachian State Mountaineers|color=black}}"|APP !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 9 || 25
+|-
+| Plays–yards || 57–184 || 82–473
+|-
+| Rushes–yards || 29–119 || 44–152
+|-
+| Passing yards || 65 || 321
+|-
+| Passing: Comp–Att–Int || 12-28-3 || 25-38-0
+|-
+| Turnovers || 4 || 0
+|-
+| Time of possession || 21:50 || 38:10
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Appalachian State Mountaineers|color=black}}; text-align:center;"|'''Appalachian State'''|| Passing || [[AJ Swann]] || 11/24, 64 yards, TD, 2 INT
+|-
+| Rushing || Rashod Dubinion || 17 carries, 113 yards
+|-
+| Receiving || Izayah Cummings || 3 receptions, 20 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Maddux Madsen || 25/37, 321 yards, 4 TD
+|-
+| Rushing || Sire Gaines || 12 carries, 74 yards
+|-
+| Receiving || Latrell Caples || 5 receptions, 84 yards, 2 TD
+|}
+{{-}}
+
+===at No. 21 Notre Dame===
+{{See also|2025 Notre Dame Fighting Irish football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Boise State Broncos (3–1) at No. 21 Notre Dame Fighting Irish (2–2) – Game summary
+|date={{tooltip|October 4|Saturday}}
+|time= 1:30 p.m. MDT
+|road=Broncos
+|R1=0|R2=7|R3=0|R4=0
+|home='''No. 21 Fighting Irish'''
+|H1=6|H2=8|H3=7|H4=7
+|stadium=[[Notre Dame Stadium]] • [[South Bend, IN]]
+|attendance=77,622
+|weather=Sunny, {{cvt|84|F}}
+|referee=Justin Elliott
+|TV=[[Notre Dame Football on NBC|NBC]]
+|TVAnnouncers=[[Dan Hicks (sportscaster)|Dan Hicks]] (play-by-play), [[Jason Garrett]] (analyst) and Zora Stephenson (sideline)
+|scoring=
+;First quarter
+*(4:47) ND – [[Will Pauling]] 19-yard pass from [[CJ Carr]], Erik Schmidt kick blocked (''Drive: 6 plays, 69 yards, 2:25, '''Notre Dame 6–0''''')
+;Second quarter
+*(4:03) BOIS – Maddux Madsen 1-yard run, Colton Boomer kick (''Drive: 10 plays, 72 yards, 5:24, '''Boise State 7–6''''')
+*(0:48) ND – [[Jeremiyah Love]] 4-yard run, Will Pauling pass from CJ Carr for two-point conversion (''Drive: 9 plays, 75 yards, 3:15, '''Notre Dame 14–7''''')
+;Third quarter
+*(5:49) ND – [[Malachi Fields]] 6-yard pass from CJ Carr, Marcello Diomede kick (''Drive: 10 plays, 79 yards, 4:31, '''Notre Dame 21–7''''')
+;Fourth quarter
+*(7:54) ND – [[Jadarian Price]] 49-yard run, Marcello Diomede kick (''Drive: 2 plays, 52 yards, 0:43, '''Notre Dame 28–7''''')
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS!!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 23 || 19
+|-
+| Plays–yards || 71–315 || 54–389
+|-
+| Rushes–yards || 34–100 || 31–200
+|-
+| Passing yards || 215 || 189
+|-
+| Passing: Comp–Att–Int || 22–37–4 || 15–23–0
+|-
+| Turnovers || 4 || 0
+|-
+| Time of possession || 35:46 || 24:14
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || Maddux Madsen || 22/37, 215 yards, 4 INT
+|-
+| Rushing || Sire Gaines || 11 carries, 39 yards
+|-
+| Receiving || Chris Marshall || 4 receptions, 58 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame''' || Passing || [[CJ Carr]] || 15/23, 189 yards, 2 TD
+|-
+| Rushing || [[Jeremiyah Love]] || 16 carries, 103 yards, TD
+|-
+| Receiving || [[Jordan Faison (American football)|Jordan Faison]] || 6 receptions, 83 yards
+|}
+{{-}}
+
+===New Mexico===
+{{See also|2025 New Mexico Lobos football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (3–2) at Boise State Broncos (3–2) – Game summary
+|date={{tooltip|October 11|Saturday}}
+|time=7:45 p.m. MDT
+|road=Lobos
+|R1=0|R2=14|R3=3|R4=8
+|home='''Broncos'''
+|H1=10|H2=7|H3=3|H4=21
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=32,982 
+|weather=Cloudy • '''Temperature''': {{convert|55|F|C}} • '''Wind''': NW at {{convert|6|mph}}
+|referee=Brad Carrell 
+|TV=FS1
+|TVAnnouncers=Noah Reed (play-by-play) and Robert Smith (analyst)
+|scoring=
+;First quarter
+*(11:19) BOIS - Colton Boomer 24-yard field goal (''Drive: 8 plays, 12 yards, 3:29; '''Boise State 3-0''''')
+*(0:00) BOIS – Sire Gaines 2-yard run, Colton Boomer kick (''Drive: 13 plays, 74 yards, 6:37; '''Boise State 10-0''''')
+;Second quarter
+*(14:47) UNM - Damon Bankston 100-yard kickoff return ('''Boise State 10-7''')
+*(10:30) UNM - Dorian Thomas 1-yard pass from Jack Layne, [[Luke Drzewiecki]] kick (''Drive: 8 plays, 58 yards, 2:50; '''New Mexico 14-10''''')
+*(3:20) BOIS - Ben Ford 6-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 14 plays, 75 yards, 7:10; '''Boise State 17-14''''')
+;Third quarter
+*(9:22) BOIS - Colton Boomer 50-yard field goal (''Drive: 11 plays, 43 yards, 5:38; '''Boise State 20-14''''')
+*(4:21) UNM - Luke Drzewiecki 29-yard field goal (''Drive: 10 plays, 64 yards, 5:01; '''Boise State 20-17''''')
+;Fourth quarter
+*(14:22) BOIS - Sire Gaines 4-yard run, Colton Boomer kick (''Drive: 9 plays, 75 yards, 4:59; '''Boise State 27-17''''')
+*(7:31) BOIS - Troy Grizzle 10-yard pass from Oscar Doyle, Colton Boomer kick (''Drive: 9 plays, 46 yards, 4:18; '''Boise State 34-17''''')
+*(5:14) BOIS - Ben Ford 25-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 4 plays, 33 yards, 1:36; '''Boise State 41-17''''')
+*(1:16) UNM - Keagan Johnson 4-yard pass from James Laubstein, James Laubstein run for two-point conversion (''Drive: 15 plays, 75 yards, 3:58; '''Boise State 41-25''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 11 || 27
+|-
+| Plays–yards || 54–231 || 86–397
+|-
+| Rushes–yards || 24–49 || 54–161
+|-
+| Passing yards || 182 || 236
+|-
+| Passing: Comp–Att–Int || 15–30–2 || 22–32–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 19:25 || 40:35
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 7/17, 115 yards, TD, 2 INT
+|-
+| Rushing || Damon Bankston || 9 carries, 18 yards
+|-
+| Receiving || Dorian Thomas || 4 receptions, 61 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Maddux Madsen || 21/31, 226 yards, 2 TD
+|-
+| Rushing || Dylan Riley || 18 carries, 101 yards
+|-
+| Receiving || Ben Ford || 6 receptions, 78 yards, 2 TD
+|}
+{{-}}
+
+===UNLV===
+{{See also|2025 UNLV Rebels football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= UNLV Rebels (6–0) at Boise State Broncos (4–2) – Game summary
+|date={{tooltip|October 18|Saturday}}
+|time=1:30 p.m. MDT
+|road=Rebels
+|R1=3|R2=21|R3=0|R4=7
+|home='''Broncos'''
+|H1=14|H2=14|H3=21|H4=7
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=32,927 
+|weather=Sunny • '''Temperature''': {{convert|55|F|C}} • '''Wind''': W at {{convert|3|mph}}
+|referee=Nolan Dumas 
+|TV=FS1
+|TVAnnouncers=[[Dan Hellie]] (play-by-play) and [[Petros Papadakis]] (analyst)
+|scoring=
+;First quarter
+*(11:26) BOIS - Sire Gaines 2-yard run, Colton Boomer kick (''Drive: 6 plays, 60 yards, 2:13; '''Boise State 7-0''''')
+*(3:10) UNLV – Ramon Villela 38-yard field goal (''Drive: 6 plays, 35 yards, 3:05; '''Boise State 7-3''''')
+*(1:14) BOIS - Cameron Bates 35-yard run, Colton Boomer kick (''Drive: 4 plays, 75 yards, 1:56; '''Boise State 14-3''''')
+;Second quarter
+*(9:33) UNLV - [[Jai'Den Thomas]] 1-yard run, Ramon Villela kick (''Drive: 4 plays, 16 yards, 1:28; '''Boise State 14-10''''')
+*(7:40) BOIS - Latrell Caples 7-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 4 plays, 76 yards, 1:47; '''Boise State 21-10''''')
+*(5:09) UNLV - Jaden Bradley 35-yard pass from [[Anthony Colandrea]], Roman Villela kick (''Drive: 6 plays, 75 yards, 2:31; '''Boise State 21-17''''')
+*(4:24) BOIS - Dylan Riley 49-yard run, Colton Boomer kick (''Drive: 2 plays, 75 yards, 0:45; '''Boise State 28-17''''')
+*(0:43) UNLV - Anthony Colandrea 8-yard run, Ramon Villela kick (''Drive: 5 plays, 67 yards, 0:30; '''Boise State 28-24''''')
+;Third quarter
+*(9:38) BOIS - Sire Gaines 20-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 3 plays, 68 yards, 1:04; '''Boise State 35-24''''')
+*(2:21) BOIS - Chris Marshall 32-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 6 plays, 88 yards, 3:27; '''Boise State 42-24''''')
+*(0:54) BOIS - A'Marion McCoy 60-yard interception return, Colton Boomer kick ('''Boise State 49-24''')
+;Fourth quarter
+*(5:11) BOIS - Malik Sherrod 21-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 12 plays, 82 yards, 7:52; '''Boise State 56-24''''')
+*(2:45) UNLV - [[Troy Omeire]] 17-yard pass from Anthony Colandrea, Ramon Villela kick (''Drive: 5 plays, 72 yards, 2:18; '''Boise State 56-31''''')
+}}
+
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UNLV Rebels|color=black}}"|UNLV !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 22 || 21
+|-
+| Plays–yards || 70–476 || 57–558
+|-
+| Rushes–yards || 40–261 || 33–294
+|-
+| Passing yards || 215 || 264
+|-
+| Passing: Comp–Att–Int || 18–30–1 || 15–24–1
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 32:07 || 27:53
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|UNLV Rebels|color=black}}; text-align:center;"|'''UNLV'''|| Passing || [[Anthony Colandrea]] || 18/30, 215 yards, 2 TD, INT
+|-
+| Rushing || Jaylon Glover || 6 carries, 112 yards
+|-
+| Receiving || Deangelo Irvin Jr. || 4 receptions, 90 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Maddux Madsen || 14/23, 253 yards, 4 TD, INT
+|-
+| Rushing || Dylan Riley || 15 carries, 201 yards, TD
+|-
+| Receiving || Chris Marshall || 3 receptions, 96 yards, TD
+|}
+{{-}}
+
+===at Nevada (rivalry)===
+{{See also|2025 Nevada Wolf Pack football team|Boise State–Nevada football rivalry}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Boise State Broncos (5–2) at Nevada Wolf Pack (1–6) – Game summary
+|date={{tooltip|October 24|Friday}}
+|time= 8:00 p.m. MDT
+|road='''Broncos'''
+|R1=3|R2=7|R3=7|R4=7
+|home=Wolf Pack
+|H1=3|H2=0|H3=0|H4=0
+|stadium=[[Mackay Stadium]] • [[Reno, NV]]
+|attendance= 18,029
+|weather=Cloudy • '''Temperature''': {{convert|59|F|C}} • '''Wind''': SW 13 mph
+|referee= Cal McNeill
+|TV=CBSSN
+|TVAnnouncers=[[Rich Waltz]] (play-by-play), Robert Turbin (analyst) and Jordan Giorgio (sideline)
+|scoring=
+;First quarter
+*(3:50) NEV – Joe McFadden 40-yard field goal (''Drive: 12 plays, 57 yards, 7:16; '''Nevada 3–0''''')
+*(0:00) BOIS – Colton Boomer 21-yard field goal (''Drive: 13 plays, 73 yards, 3:50; '''Tied 3–3''''')
+;Second quarter
+*(1:35) BOIS – Sire Gaines 2-yard run, Colton Boomer kick (''Drive: 13 plays, 94 yards, 5:53; '''Boise State 10–3''''')
+;Third quarter
+*(1:41) BOIS – Maddux Madsen 1-yard run, Colton Boomer kick (''Drive: 4 plays, 6 yards, 2:08; '''Boise State 17–3''''')
+;Fourth quarter
+*(3:09) BOIS – Dylan Riley 1-yard run, Colton Boomer kick (''Drive: 15 plays, 80 yards, 8:18; '''Boise State 24–3''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS !! style="{{CollegePrimaryStyle|Nevada Wolf Pack|color=white}}"|NEV
+|-
+| First downs || 21 || 15
+|-
+| Plays–yards || 76–309 || 54–249
+|-
+| Rushes–yards || 48–134 || 23–101
+|-
+| Passing yards || 175 || 148
+|-
+| Passing: Comp–Att–Int || 15–28–1 || 18–31–3
+|-
+| Turnovers || 1 || 5
+|-
+| Time of possession || 35:58 || 24:02
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || Maddux Madsen || 15/28, 175 yards, INT
+|-
+| Rushing || Sire Gaines || 17 carries, 61 yards, TD
+|-
+| Receiving || Cameron Bates || 1 reception, 37 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Nevada Wolf Pack|color=white}}; text-align:center;"|'''Nevada''' || Passing || Carter Jones || 16/29, 145 yards, 3 INT
+|-
+| Rushing || Herschel Turner || 7 carries, 77 yards
+|-
+| Receiving || Marshaun Brown || 4 receptions, 35 yards
+|}
+{{-}}
+
+===Fresno State (rivalry)===
+{{See also|2025 Fresno State Bulldogs football team|Boise State–Fresno State football rivalry}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Fresno State Bulldogs (5–3) at Boise State Broncos (6–2) – Game summary
+|date={{tooltip|November 1|Saturday}}
+|time=1:30 p.m. MDT
+|road='''Bulldogs'''
+|R1=7|R2=3|R3=14|R4=6
+|home=Broncos
+|H1=0|H2=7|H3=0|H4=0
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=32,826 
+|weather=Sunny • '''Temperature''': {{convert|66|F|C}} • '''Wind''': SE 10 mph
+|referee=Brad Carrell
+|TV=FS1
+|TVAnnouncers=Noah Reed (play-by-play) and Robert Smith (analyst)
+|scoring=
+;First quarter
+*(2:28) FRES – Elijah Gilliam 1-yard run, Dylan Lynch kick (''Drive: 9 plays, 55 yards, 4:16; '''Fresno State 7–0''''')
+;Second quarter
+*(2:07) BOIS – Chase Penry 10-yard pass from Max Cutforth, Colton Boomer kick (''Drive: 12 plays, 50 yards, 6:17; '''Tied 7–7''''')
+*(0:05) FRES – Dylan Lynch 36-yard field goal (''Drive: 6 plays, 28 yards, 1:23; '''Fresno State 10–7''''')
+;Third quarter
+*(10:47) FRES – Brandon Ramirez 3-yard run, Dylan Lynch kick (''Drive: 3 plays, 27 yards, 1:01; '''Fresno State 17–7''''')
+*(4:30) FRES – Bryson Donelson 2-yard run, Dylan Lynch kick (''Drive: 3 plays, 43 yards, 0:51; '''Fresno State 24–7''''')
+;Fourth quarter
+*(10:35) FRES – Dylan Lynch 43-yard field goal (''Drive: 15 plays, 50 yards, 8:08; '''Fresno State 27–7''''')
+*(3:41) FRES – Dylan Lynch 33-yard field goal (''Drive: 4 plays, 4 yards, 0:25; '''Fresno State 30–7''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Fresno State Bulldogs|color=white}}"|FRES !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 15 || 11
+|-
+| Plays–yards || 68–224 || 62–193
+|-
+| Rushes–yards || 47–189 || 29–91
+|-
+| Passing yards || 35 || 102
+|-
+| Passing: Comp–Att–Int || 10–21–0 || 15–33–2
+|-
+| Turnovers || 0 || 3
+|-
+| Time of possession || 33:14 || 26:46
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Fresno State Bulldogs|color=white}}; text-align:center;"|'''Fresno State'''|| Passing || [[Carson Conklin]] || 10/21, 35 yards
+|-
+| Rushing || Rayshon Luke || 16 carries, 88 yards
+|-
+| Receiving || Josiah Freeman || 5 receptions, 27 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Max Cutforth || 14/29, 106 yards, TD, 2 INT
+|-
+| Rushing || Malik Sherrod || 10 carries, 67 yards
+|-
+| Receiving || Chase Penry || 5 receptions, 44 yards, TD
+|}
+{{-}}
+
+===at San Diego State===
+{{See also|2025 San Diego State Aztecs football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Boise State Broncos (6–3) at San Diego State Aztecs (7-2) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time= 8:30 p.m. MST
+|road=Broncos
+|R1=0|R2=7|R3=0|R4=0
+|home='''Aztecs'''
+|H1=0|H2=14|H3=0|H4=3
+|stadium=[[Snapdragon Stadium]] • [[San Diego, CA]]
+|attendance=29,201 
+|weather=Cloudy • '''Temperature''': {{convert|62|F|C}} • '''Wind''': N 2 mph
+|referee=Kenneth Ray 
+|TV=CBSSN
+|TVAnnouncers=Rich Waltz (play-by-play), Robert Turbin (analyst) and [[Tiffany Blackmon]] (sideline)
+|scoring=
+;First quarter
+*''No scoring plays.''
+;Second quarter
+*SDSU (13:15) – Jayden Denegal 1-yard run (Gabriel Plascencia kick); '''Drive:''' 6 plays, 80 yards, 3:01 ''(Aztecs 7–0)''
+*BOIS (5:29) – Dylan Riley 9-yard run (Colton Boomer kick); '''Drive:''' 14 plays, 75 yards, 7:46 ''(Tied 7–7)''
+*SDSU (1:10) – Jayden Denegal 8-yard run (Gabriel Plascencia kick); '''Drive:''' 11 plays, 71 yards, 4:13 ''(Aztecs 14–7)''
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*SDSU (10:51) – Gabriel Plascencia 47-yard field goal; '''Drive:''' 9 plays, 39 yards, 5:25 ''(Aztecs 17–7)''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS !! style="{{CollegePrimaryStyle|San Diego State Aztecs|color=white}}"|SDSU
+|-
+| First downs || 14 || 12
+|-
+| Plays–yards || 59–268 || 56–294
+|-
+| Rushes–yards || 41–170 || 46–277
+|-
+| Passing yards || 104 || 17
+|-
+| Passing: Comp–Att–Int || 12–18–0 || 6–10–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 31:05 || 28:55
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || Max Cutforth || 12/18, 104 yards
+|-
+| Rushing || Dylan Riley || 21 carries, 79 yards, TD 
+|-
+| Receiving || Chase Penry || 3 receptions, 50 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|San Diego State Aztecs|color=white}}; text-align:center;"|'''San Diego State''' || Passing || [[Jayden Denegal]] || 6/10, 17 yards
+|-
+| Rushing || [[Lucky Sutton]] || 25 carries, 150 yards
+|-
+| Receiving || Mikey Welsh || 3 receptions, 22 yards
+|}
+{{-}}
+
+===Colorado State===
+{{See also|2025 Colorado State Rams football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Colorado State Rams (2-8) at Boise State Broncos (6-4) – Game summary
+|date={{tooltip|November 22|Saturday}}
+|time=5:00 p.m. MST
+|road=Rams
+|R1=7|R2=0|R3=0|R4=14
+|home='''Broncos'''
+|H1=7|H2=20|H3=7|H4=15
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=32,819 
+|weather=Sunny • '''Temperature''': {{convert|52|F|C}} • '''Wind''': SE 3 mph
+|referee=Cal McNeill 
+|TV=FS1
+|TVAnnouncers=[[Chris Myers]] (play-by-play) and [[Spencer Tillman]] (analyst)
+|scoring=
+;First quarter
+*(8:55) BOIS - Sire Gaines 3-yard run, Colton Boomer kick (''Drive: 14 plays, 79 yards, 6:01; '''Boise State 7-0''''')
+*(5:27) CSU - Rocky Beers 3-yard pass from Darius Curry, Isaiah Hankins kick (''Drive: 8 plays, 75 yards, 3:28; '''Tied 7-7''''')
+;Second quarter
+*(11:32) BOIS - Malik Sherrod 1-yard run, Colton Boomer kick (''Drive: 10 plays, 98 yards, 4:38; '''Boise State 14-7''''')
+*(3:37) BOIS - Colton Boomer 27-yard field goal (''Drive: 12 plays, 81 yards, 6:38; '''Boise State 17-7''''')
+*(1:59) BOIS - Dylan Riley 2-yard run, Colton Boomer kick (''Drive: 5 plays, 45 yards, 1:29; '''Boise State 24-7''''')
+*(0:06) BOIS - Colton Boomer 32-yard field goal (''Drive: 12 plays, 58 yards, 1:03; '''Boise State 27-7''''')
+;Third quarter
+*(1:48) BOIS - Sire Gaines 8-yard run, Colton Boomer kick (''Drive: 7 plays, 68 yards, 3:43; '''Boise State 34-7''''')
+;Fourth quarter
+*(11:09) CSU - [[Lloyd Avant]] 4-yard run, Isaiah Hankins kick (''Drive: 9 plays, 91 yards, 2:51; '''Boise State 34-14''''')
+*(9:32) CSU - Tay Lanier 6-yard pass from Darius Curry, Isaiah Hankins kick (''Drive: 5 plays, 49 yards, 1:36; '''Boise State 34-21''''')
+*(5:48) BOIS - Malik Sherrod 24-yard run, Max Cutforth pass to Cameron Bates for two-point conversion (''Drive: 6 plays, 27 yards, 3:43; '''Boise State 42-21''''')
+*(2:29) BOIS - Seth Knothe 9-yard run, Colton Boomer kick (''Drive: 5 plays, 25 yards, 2:53; '''Boise State 49-21''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Colorado State Rams}}"|CSU !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 17 || 32
+|-
+| Plays–yards || 63–332 || 87–533
+|-
+| Rushes–yards || 17–39 || 52–279
+|-
+| Passing yards || 293 || 254
+|-
+| Passing: Comp–Att–Int || 26-46-3 || 23-35-0
+|-
+| Turnovers || 4 || 1
+|-
+| Time of possession || 23:05 || 36:55
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Colorado State Rams}}; text-align:center;"|'''Colorado State'''|| Passing || Darius Curry || 26/46, 293 yards, 2 TD, 3 INT
+|-
+| Rushing || Darius Curry || 6 carries, 23 yards
+|-
+| Receiving || Rocky Beers || 7 receptions, 94 yards, TD 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Max Cutforth || 22/34, 239 yards 
+|-
+| Rushing || Sire Gaines || 22 carries, 149 yards, 2 TD 
+|-
+| Receiving || Latrell Caples || 7 receptions, 70 yards
+|}
+{{-}}
+
+===at Utah State===
+{{See also|2025 Utah State Aggies football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title= Boise State Broncos (7-4) at Utah State Aggies (6-5) – Game summary
+|date={{tooltip|November 28|Friday}}
+|time= 2:00 p.m. MST
+|road='''Broncos'''
+|R1=10|R2=3|R3=6|R4=6
+|home=Aggies
+|H1=14|H2=7|H3=3|H4=0
+|stadium=[[Maverik Stadium]] • [[Logan, UT]]
+|attendance=21,155 
+|weather=Cloudy • '''Temperature''': {{convert|45|F|C}}
+|referee=Christian Watson 
+|TV=[[College Football on CBS Sports|CBS]]
+|TVAnnouncers=[[Chris Lewis (sportscaster)|Chris Lewis]] (play-by-play), [[Logan Ryan]] (analyst) and Brandon Baylor (sideline)
+|scoring=
+;First quarter
+*(12:29) USU - [[Bryson Barnes]] 1-yard run, Tanner Rinker kick (''Drive: 7 plays, 75 yards, 2:31; '''Utah State 7-0''''')
+*(7:58) BOIS - Colton Boomer 27-yard field goal (''Drive: 8 plays, 13 yards, 2:53; '''Utah State 7-3''''')
+*(5:07) BOIS - [[Matt Wagner (American football)|Matt Wagner]] 11-yard pass from Max Cutforth, Colton Boomer kick (''Drive: 4 plays, 46 yards, 1:57; '''Boise State 10-7''''')
+*(4:05) USU - Javen Jacobs 56-yard run, Tanner Rinker kick (''Drive: 3 plays, 75 yards, 1:02; '''Utah State 14-10''''')
+;Second quarter
+*(1:55) USU - [[Miles Davis (American football)|Miles Davis]] 11-yard run, Tanner Rinker kick (''Drive: 9 plays, 74 yards, 2:21; '''Utah State 21-10''''')
+*(0:12) BOIS - Colton Boomer 32-yard field goal (''Drive: 14 plays, 60 yards, 1:43; '''Utah State 21-13''''')
+;Third quarter
+*(4:09) USU - Tanner Rinker 37-yard field goal (''Drive: 10 plays, 51 yards, 3:23; '''Utah State 24-13''''')
+*(3:17) BOIS - Quinton Brown 66-yard pass from Max Cutforth, two-point pass conversion failed (''Drive: 2 plays, 75 yards, 0:44; '''Utah State 24-19''''')
+;Fourth quarter
+*(2:26) BOIS - Dylan Riley 6-yard run, two-point pass conversion failed (''Drive: 7 plays, 41 yards, 2:56; '''Boise State 25-24'''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS !! style="{{CollegePrimaryStyle|Utah State Aggies}}"|USU
+|-
+| First downs || 28 || 22 
+|-
+| Plays–yards || 95–512 || 66–405 
+|-
+| Rushes–yards || 46–171 || 34–221 
+|-
+| Passing yards || 341 || 184 
+|-
+| Passing: Comp–Att–Int || 26-49-0 || 13-32-0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 36:58 || 23:02 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State'''|| Passing || Max Cutforth || 26/49, 341 yards, 2 TD
+|-
+| Rushing || Dylan Riley || 25 carries, 120 yards, TD 
+|-
+| Receiving || [[Matt Wagner (American football)|Matt Wagner]] || 5 receptions, 69 yards, TD 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Utah State Aggies}}; text-align:center;"|'''Utah State''' || Passing || [[Bryson Barnes]] || 13/31, 184 yards 
+|-
+| Rushing || Javen Jacobs || 5 carries, 92 yards, TD 
+|-
+| Receiving || Anthony Garcia || 2 receptions, 54 yards 
+|}
+{{-}}
+
+===UNLV (Mountain West Championship Game)===
+{{See also|2025 Mountain West Conference Football Championship Game}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Boise State Broncos|color=white}};text-align:center
+|state=autocollapse
+|title=2025 Mountain West Championship Game<br>UNLV Rebels (10–2) at Boise State Broncos (8–4) – Game summary
+|date= Friday, December 5, 2025
+|time= 6:00 p.m.  [[Mountain Time Zone|MT]]
+|road=Rebels
+|R1=0|R2=14|R3=7|R4=0
+|home='''Broncos'''
+|H1=14|H2=14|H3=0|H4=10
+|stadium=Albertsons Stadium • Boise, ID
+|attendance=27,152
+|weather=Temperature: 43°
+|referee=Patrick Foy
+|TV= [[College Football on Fox|FOX]]
+|TVAnnouncers=[[Jason Benetti]], [[Robert Griffin III]], and Alexa Landestoy
+|reference=
+|scoring=
+;First quarter
+*BOIS – Maddux Madsen 10-yard run (Colton Boomer kick), 6:40. ''Broncos 7–0. '''Drive: 5 plays, 51 yards, 2:48.'''''
+*BOIS – Dylan Riley 9-yard pass from Maddux Madsen (Colton Boomer kick), 0:18. ''Broncos 14–0. '''Drive: 5 plays, 67 yards, 2:17.'''''
+;Second quarter
+*BOIS – Cameron Bates 7-yard pass from Maddux Madsen (Colton Boomer kick), 8:42. ''Broncos 21–0. '''Drive: 12 plays, 67 yards, 5:36.'''''
+*UNLV – Anthony Colandrea 5-yard run (Ramon Villela kick), 3:08. ''Broncos 21–7. '''Drive: 9 plays, 95 yards, 3:46.'''''
+*BOIS – Malik Sherrod 39-yard pass from Maddux Madsen (Colton Boomer kick), 1:50. ''Broncos 28–7. '''Drive: 3 plays, 5 yards, 1:12.'''''
+*UNLV – Troy Omeire 11-yard pass from Anthony Colandrea (Ramon Villela kick), 0:48. ''Broncos 28–14. '''Drive: 6 plays, 75 yards, 1:01.'''''
+;Third quarter
+*UNLV – JoJo Earle 7-yard run (Ramon Villela kick), 2:59. ''Broncos 28–21. '''Drive: 9 plays, 78 yards, 2:55.'''''
+;Fourth quarter
+*BOIS – Sire Gaines 1-yard run (Colton Boomer kick), 13:21. ''Broncos 35–21. '''Drive: 10 plays, 78 yards, 4:31.'''''
+*BOIS – Colton Boomer 50-yard field goal, 3:13. ''Broncos 38–21. '''Drive: 8 plays, 52 yards, 4:05.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UNLV Rebels|color=black}}"|UNLV !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 22 || 23
+|-
+| Plays–yards || 72–409 || 69–460
+|-
+| Rushes–yards || 34–184 || 38–171
+|-
+| Passing yards || 225 || 289
+|-
+| Passing: Comp–Att–Int || 18–38–0 || 17–31–0 
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 28:40 || 31:20
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|UNLV Rebels|color=black}}; text-align:center;"|'''UNLV'''|| Passing || Anthony Colandrea || 18/38, 225 yards, TD
+|-
+| Rushing || Anthony Colandrea || 12 carries, 66 yards, TD
+|-
+| Receiving || [[JoJo Earle]] || 2 receptions, 45 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Maddux Madsen || 17/31, 289 yards, 3 TD
+|-
+| Rushing || Dylan Riley || 21 carries, 75 yards
+|-
+| Receiving || Chase Penry || 3 receptions, 96 yards
+|}
+{{-}}
+
+===vs. Washington (LA Bowl)===
+{{see also|2025 Washington Huskies football team|2025 LA Bowl|LA Bowl}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Boise State Broncos|color=white}};text-align:center
+|state= autocollapse
+|title=2025 Bucked Up LA Bowl Hosted by Gronk<br>Boise State Broncos (9-4) vs Washington Huskies (8-4) – Game summary
+|date={{tooltip|December 13|Saturday}}
+|time=6:00 p.m. MST
+|road=Broncos
+|R1=3 |R2=0 |R3=0 |R4=7
+|home=Huskies
+|H1=3 |H2=21 |H3=7 |H4=7
+|stadium=[[SoFi Stadium]] • [[Inglewood, CA]]
+|attendance=23,269 
+|weather=Clear • '''Temperature''': {{convert|59|F|C}}
+|referee=Edwin Lee
+|TV=[[Saturday Night Football|ABC]]/[[ESPN Radio]]
+|TVAnnouncers=ABC: [[Dave Pasch]] (play-by-play), [[Dusty Dvoracek]] (analyst), and Taylor McGregor (sideline reporter)<br>ESPN Radio: Mike Couzens (play-by-play) and [[Max Browne]] (analyst)
+|scoring=
+;First quarter
+*(11:35) BOIS - Colton Boomer 52-yard field goal (''Drive: 6 plays, 21 yards, 3:16; '''Boise State 3-0''''')
+*(4:20) WASH - Grady Gross 33-yard field goal (''Drive: 15 plays, 60 yards, 7:15; '''Tied 3-3''''')
+;Second quarter
+*(9:54) WASH - [[Denzel Boston]] 78-yard pass from [[Demond Williams Jr.]], Grady Gross kick (''Drive: 2 plays, 82 yards, 0:52; '''Washington 10-3''''')
+*(1:56) WASH - [[Dezmen Roebuck]] 6-yard pass from Demond Williams Jr., Grady Gross kick (''Drive: 7 plays, 57 yards, 3:03; '''Washington 17-3''''')
+*(1:17) WASH - Raiden Vines-Bright 3-yard pass from Demond Williams Jr., Grady Gross kick (''Drive: 3 plays, 35 yards, 0:22; '''Washington 24-3''''')
+;Third quarter
+*(12:05) WASH - Quentin Moore 32-yard pass from Demond Williams Jr., Grady Gross kick (''Drive: 6 plays, 70 yards, 2:47; '''Washington 31-3''''')
+;Fourth quarter
+*(10:46) WASH - [[Jonah Coleman]] 6-yard run, Grady Gross kick (''Drive: 3 plays, 9 yards, 0:49; '''Washington 38-3''''')
+*(1:18) BOIS - [[Matt Lauter]] 8-yard pass from Max Cutforth, Colton Boomer kick (''Drive: 13 plays, 94 yards, 5:01; '''Washington 38-10''''') 
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Boise State Broncos|color=white}}"|BOIS !!style="{{CollegePrimaryStyle|Washington Huskies}}"|WASH
+|-
+| First downs || 16 || 17
+|-
+| Plays–yards || 72–311 || 61–355
+|-
+| Rushes–yards || 28–58 || 34–127
+|-
+| Passing yards || 253 || 228
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 22–43–5 || 17–28–0
+|-
+| Turnovers || 5 || 1
+|-
+| Time of possession || 32:06 || 28:04
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || Max Cutforth || 15/27, 302 yards, TD, 3 INT
+|-
+| Rushing || Dylan Riley || 10 carries, 34 yards 
+|-
+| Receiving || Chris Marshall || 5 receptions, 97 yards 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Washington Huskies}}; text-align:center;"|'''Washington''' || Passing || [[Demond Williams Jr.]] || 15/24, 215 yards, 4 TD 
+|-
+| Rushing || [[Jonah Coleman]] || 12 carries, 85 yards, TD 
+|-
+| Receiving || [[Denzel Boston]] || 6 receptions, 126 yards, TD 
+|}
+{{-}}
+
+==Roster==
+{{American football roster/Header|year=2025|team=Boise State Broncos|teamcolors=y
+
+|offensive_players=
+{{American football roster/Player|num=1|class=JR|first=Jambres|last=Dubar|pos=RB|link=y}}
+{{American football roster/Player|num=3|class=GS|first=Latrell|last=Caples|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=4|class=JR|first=Maddux|last=Madsen|pos=QB|rs=y|link=y}}
+{{American football roster/Player|num=5|class=JR|first=Chris|last=Marshall|pos=WR|rs=y|link=y|dab=Chris Marshall (American football)}}
+{{American football roster/Player|num=13|class=SR|first=Chase|last=Penry|pos=WR|rs=y}}
+{{American football roster/Player|num=14|class=SO|first=Max|last=Cutforth|pos=QB|rs=y}}
+{{American football roster/Player|num=15|class=FR|first=Zeke|last=Martinez|pos=QB}}
+{{American football roster/Player|num=16|class=FR|first=Kaleb|last=Annett|pos=QB|rs=y}}
+{{American football roster/Player|num=17|class=JR|first=Demetric|last=Whitlock Jr.|pos=WR|rs=y}}
+{{American football roster/Player|num=23|class=GS|first=Malik|last=Sherrod|pos=RB|rs=y}}
+{{American football roster/Player|num=24|class=SO|first=Dylan|last=Riley|pos=RB|link=y|dab=Dylan Riley (American football)}}
+{{American football roster/Player|num=25|class=FR|first=Quinton|last=Brown|pos=WR}}
+{{American football roster/Player|num=26|class=FR|first=Sire|last=Gaines|pos=RB|link=y|rs=y}}
+{{American football roster/Player|num=27|class=JR|first=Kayden|last=Chan|pos=WR|rs=y}}
+{{American football roster/Player|num=28|class=JR|first=Seth|last=Knothe|pos=RB|rs=y}}
+{{American football roster/Player|num=29|class=FR|first=AJ|last=Jones|pos=WR}}
+{{American football roster/Player|num=34|class=FR|first=Greg|last=Ard|pos=RB}}
+{{American football roster/Player|num=45|class=FR|first=Troy|last=Grizzle|pos=TE|rs=y}}
+{{American football roster/Player|num=46|class=FR|first=Carter|last=Kuchenbuch|pos=TE}}
+{{American football roster/Player|num=47|class=FR|first=Kaden|last=Anderson|pos=TE|rs=y}}
+{{American football roster/Player|num=49|class=SO|first=A. J.|last=Maes|pos=WR|rs=y}}
+{{American football roster/Player|num=52|class=FR|first=Stewart|last=Taufa|pos=OL}}
+{{American football roster/Player|num=59|class=FR|first=Jameson|last=Perry|pos=OL}}
+{{American football roster/Player|num=61|class=JR|first=J. J.|last=Talo|pos=OL|rs=y}}
+{{American football roster/Player|num=62|class=JR|first=Roger|last=Carreon|pos=OL|rs=y}}
+{{American football roster/Player|num=63|class=SR|first=Mason|last=Randolph|pos=OL|rs=y}}
+{{American football roster/Player|num=64|class=SO|first=Carson|last=Rasmussen|pos=OL|rs=y}}
+{{American football roster/Player|num=65|class=JR|first=Hall|last=Schmidt|pos=OT|rs=y}}
+{{American football roster/Player|num=66|class=FR|first=Jacob|last=Tracy|pos=OL}}
+{{American football roster/Player|num=67|class=SO|first=Jason|last=Steele|pos=OL|rs=y}}
+{{American football roster/Player|num=68|class=JR|first=Jake|last=Steele|pos=OL|rs=y}}
+{{American football roster/Player|num=69|class=FR|first=Tayo|last=Omotinugbon|pos=OL|rs=y}}
+{{American football roster/Player|num=70|class=SO|first=Kyle|last=Cox|pos=OT|rs=y}}
+{{American football roster/Player|num=71|class=SO|first=Miles|last=Walker|pos=OL|rs=y}}
+{{American football roster/Player|num=72|class=SR|first=Zach|last=Holmes|pos=OL|rs=y}}
+{{American football roster/Player|num=73|class=FR|first=Parker|last=Perkins|pos=OL|rs=y}}
+{{American football roster/Player|num=74|class=FR|first=Alma|last=Taleni|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=JR|first=Daylon|last=Metoyer|pos=OL|rs=y}}
+{{American football roster/Player|num=76|class=FR|first=Greg|last=Bienvenue|pos=OL|rs=y}}
+{{American football roster/Player|num=77|class=JR|first=Kage|last=Casey|pos=OT|rs=y|link=y}}
+{{American football roster/Player|num=78|class=SR|first=Tyler|last=Keinath|pos=OL|rs=y}}
+{{American football roster/Player|num=79|class=FR|first=Connor|last=Warkentin|pos=OL|rs=y}}
+{{American football roster/Player|num=80|class=SO|first=Cameron|last=Bates|pos=WR}}
+{{American football roster/Player|num=81|class=FR|first=Kamryn|last=Jones|pos=WR}}
+{{American football roster/Player|num=82|class=SR|first=Ben|last=Ford|pos=WR|rs=y}}
+{{American football roster/Player|num=83|class=FR|first=Qumonte|last=Williams Jr.|pos=WR}}
+{{American football roster/Player|num=84|class=FR|first=Gavin|last=Packer|pos=WR}}
+{{American football roster/Player|num=85|class=SR|first=Matt|last=Lauter|pos=TE|rs=y|link=y}}
+{{American football roster/Player|num=86|class=JR|first=Austin|last=Terry|pos=TE|rs=y}}
+{{American football roster/Player|num=87|class=SR|first=Mitch|last=Bothwell|pos=TE|rs=y}}
+{{American football roster/Player|num=88|class=SO|first=Matt|last=Wagner|dab=Matt Wagner (American football)|link=y|pos=TE|rs=y}}
+{{American football roster/Player|num=89|class=SR|first=Kobe|last=Young|pos=WR|rs=y}}
+{{American football roster/Player|num=96|class=SR|first=Luke|last=Voorhees|pos=TE|rs=y}}
+<!--{{American football roster/Player|num=17|class=JR|first=Trenton|last=Giles|pos=QB}}
+{{American football roster/Player|num=18|class=SR|first=Cooper|last=Jones|pos=WR|rs=y}}
+{{American football roster/Player|num=40|class=FR|first=Ryker|last=Clinger|pos=RB|rs=y}}
+{{American football roster/Player|num=66|class=GS|first=Ben|last=Dooley|pos=OL}}
+{{American football roster/Player|num=71|class=GS|fist=Cade|last=Beresford|pos=OL|rs=y}}-->
+
+|defensive_players=
+{{American football roster/Player|num=0|class=JR|first=Ty|last=Benefield|pos=S|link=y}}
+{{American football roster/Player|num=4|class=SR|first=Davon|last=Banks|pos=DB|rs=y}}
+{{American football roster/Player|num=5|class=JR|first=Jayden|last=Virgin-Morgan|pos=EDGE|rs=y|link=y}}
+{{American football roster/Player|num=6|class=SR|first=Jeremiah|last=Earby|pos=DB}}
+{{American football roster/Player|num=7|class=GS|first=A'Marion|last=McCoy|pos=DB}}
+{{American football roster/Player|num=10|class=SO|first=Derek|last=Ganter Jr.|pos=DB|rs=y}}
+{{American football roster/Player|num=13|class=JR|first=Sterling|last=Lane II|pos=EDGE|rs=y}}
+{{American football roster/Player|num=14|class=JR|first=Demetrius|last=Freeney|pos=DB|rs=y}}
+{{American football roster/Player|num=15|class=SR|first=Malakai|last=Williams|pos=EDGE|rs=y}}
+{{American football roster/Player|num=16|class=SO|first=Franklyn|last=Johnson Jr.|pos=DB|rs=y}}
+{{American football roster/Player|num=17|class=SO|first=Clay|last=Martineau|pos=LB}}
+{{American football roster/Player|num=18|class=JR|first=Samuel|last=Brooks|pos=DB}}
+{{American football roster/Player|num=19|class=SR|first=Dion|last=Washington|pos=DL|rs=y}}
+{{American football roster/Player|num=20|class=JR|first=Jaden|last=Mickey|pos=DB|rs=y}}
+{{American football roster/Player|num=21|class=SR|first=Zion|last=Washington|pos=S|rs=y}}
+{{American football roster/Player|num=22|class=JR|first=Chase|last=Martin|pos=LB}}
+{{American football roster/Player|num=23|class=SO|first=Sherrod|last=Smith|pos=DB}}
+{{American football roster/Player|num=25|class=JR|first=Jaylen|last=Webb|pos=DB}}
+{{American football roster/Player|num=29|class=FR|first=Arthur|last=de Boachie|pos=DB}}
+{{American football roster/Player|num=31|class=SO|first=Cole|last=Miller|pos=DB|rs=y}}
+{{American football roster/Player|num=32|class=FR|first=Ja'Bree|last=Bickham|pos=DB}}
+{{American football roster/Player|num=33|class=FR|first=Josiah|last=Alanis|pos=DB}}
+{{American football roster/Player|num=34|class=FR|first=Dominik|last=Calhoun|pos=DB}}
+{{American football roster/Player|num=35|class=FR|first=Treyvon|last=Tolmaire|pos=DB|rs=y}}
+{{American football roster/Player|num=36|class=FR|first=Tahj|last=Crutchfield|pos=DB}}
+{{American football roster/Player|num=38|class=FR|first=Travis|last=Anderson|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=39|class=FR|first=Timothy|last=Mitchell|pos=DB|rs=y}}
+{{American football roster/Player|num=40|class=FR|first=De'Shawn|last=Toilolo|pos=EDGE}}
+{{American football roster/Player|num=41|class=SO|first=Boen|last=Phelps|pos=LB|rs=y}}
+{{American football roster/Player|num=43|class=JR|first=Jake|last=Ripp|pos=LB|rs=y}}
+{{American football roster/Player|num=44|class=FR|first=Syncere|last=Brackett|pos=LB}}
+{{American football roster/Player|num=45|class=FR|first=Markell|last=Bowens|pos=EDGE}}
+{{American football roster/Player|num=50|class=FR|first=Jaden|last=Williams|pos=EDGE}}
+{{American football roster/Player|num=51|class=FR|first=Roman|last=Caywood|pos=EDGE|rs=y}}
+{{American football roster/Player|num=53|class=SR|first=Marco|last=Notarainni|pos=LB|rs=y|link=y}}
+{{American football roster/Player|num=55|class=FR|first=Mana|last=Tuioti|pos=LB}}
+{{American football roster/Player|num=56|class=JR|first=Mason|last=Jacobsen|pos=EDGE|rs=y}}
+{{American football roster/Player|num=58|class=FR|first=Trevor|last=McKenna|pos=DT|rs=y}}
+{{American football roster/Player|num=59|class=FR|first=Lopez|last=Sanusi|pos=DL|rs=y}}
+{{American football roster/Player|num=60|class=JR|first=Spencer|last=Gieg|pos=DT|rs=y}}
+{{American football roster/Player|num=90|class=SR|first=Braxton|last=Fely|pos=DT}}
+{{American football roster/Player|num=91|class=FR|first=Bol|last=Bol|pos=EDGE}}
+{{American football roster/Player|num=92|class=JR|first=David|last=Latu|pos=DL|rs=y}}
+{{American football roster/Player|num=93|class=FR|first=Ryder|last=Swanson|pos=DL}}
+{{American football roster/Player|num=94|class=SR|first=Keanu|last=Mailoto|pos=DL|rs=y}}
+{{American football roster/Player|num=95|class=JR|first=Max|last=Stege|pos=DL}}
+{{American football roster/Player|num=97|class=FR|first=Hayden|last=Hanks|pos=DL|rs=y}}
+{{American football roster/Player|num=98|class=FR|first=Bethel|last=Imasuen|pos=DL}}
+{{American football roster/Player|num=99|class=SO|first=Michael|last=Madrie|pos=DT|rs=y}}
+<!--{{American football roster/Player|num=4|class=SR|first=Rodney|last=Robinson|pos=S|rs=y}}
+{{American football roster/Player|num=15|class=SR|first=Tyler|last=Wegis|pos=DE|rs=y}}
+{{American football roster/Player|num=29|class=SR|first=Milo|last=Lopez|pos=S}}
+{{American football roster/Player|num=31|class=SR|first=Tevin|last=Griffey|pos=CB|rs=y}}
+{{American football roster/Player|num=32|class=JR|first=Bryce|last=Cleave|pos=S|rs=y}}
+{{American football roster/Player|num=40|class=JR|first=Davis|last=Thacker|pos=LB|rs=y}}
+{{American football roster/Player|num=47|class=FR|first=Jacob|last=Williams|pos=CB|rs=y}}
+{{American football roster/Player|num=55|class=SO|first=Gavin|last=Hambrick|pos=LB|rs=y}}
+{{American football roster/Player|num=98|class=SR|first=Herbert|last=Gums|pos=DT|rs=y}}-->
+
+|special_teams_players=
+{{American football roster/Player|num=30|class=JR|first=Jarrett|last=Reeser|pos=K/P|rs=y}}
+{{American football roster/Player|num=35|class=JR|first=Colton|last=Boomer|pos=K|rs=y}}
+{{American football roster/Player|num=37|class=JR|first=Oscar|last=Doyle|pos=P}}
+{{American football roster/Player|num=42|class=SR|first=Mason|last=Hutton|pos=LS|rs=y}}
+{{American football roster/Player|num=48|class=FR|first=Canaan|last=Moore|pos=K}}
+{{American football roster/Player|num=54|class=SO|first=Hunter|last=Higham|pos=LS|rs=y}}
+<!--{{American football roster/Player|num=32|class=JR|first=Evan|last=Kiely|pos=K}}
+{{American football roster/Player|num=48|class=FR|first=Roland|last=Podesta|pos=K/P}}-->
+}}
+{{American football roster/Footer|roster_url=https://broncosports.com/sports/football/roster/2025|accessdate=07/29/25
+
+|head_coach=
+*[[Spencer Danielson]]
+|asst_coach=
+*[[Stacy Collins]] – ''Assistant head coach/special teams coordinator/linebackers''
+*[[Erik Chinander]] – ''Defensive coordinator/defensive linemen''
+*[[Nate Potter]] – ''Offensive coordinator/tight ends''
+*[[Matt Miller (wide receiver)|Matt Miller]] – ''Co-offensive coordinator/wide receivers''
+*[[Tyler Stockton]] – ''Co-defensive coordinator/safeties''
+*[[Zak Hill]] – ''Passing game coordinator/quarterbacks''
+*Tim Keane – ''Run game coordinator/offensive linemen''
+*Jabril Frazier – ''Edge rushers''
+*James Montgomery – ''Running backs''
+*[[Demario Warren]] – ''Cornerbacks''
+*George Hicks – ''Assistant wide receivers''
+*D. J. Killings – ''Assistant secondary''
+*[[Frank Maile]] – ''Assistant defensive line''
+*Danny McDonald – ''Assistant tight ends''
+*Derrick McMahen - ''Assistant special teams coordinator/assistant secondary''
+*B. J. Mullin - ''Assistant defensive backs''
+*Tyler Rausa – ''Specialists/external relations coordinator''
+*Kooper Richardson – ''Assistant offensive linemen''
+*Demitri Washington – ''Assistant edge rushers''
+*Justin Udy – ''Assistant quarterbacks''
+*Matt Fleischacker – ''Assistant linebackers''
+*[[Dirk Koetter]] – ''Senior analyst''
+*Benjamin Hilgart – ''Director, strength and conditioning''
+*Jaylan Reid – ''Associate director, strength and conditioning''
+*Marques White – ''Assistant director, strength and conditioning''
+*Collin McKelvey – ''Assistant director, strength and conditioning''
+}}
+
+==References==
+{{Reflist}}
+
+{{Boise State Broncos football navbox}}
+{{Mountain West Conference football champions}}
+
+[[Category:2025 Mountain West Conference football season|Boise State]]
+[[Category:Boise State Broncos football seasons]]
+[[Category:Mountain West Conference football champion seasons]]
+[[Category:2025 in sports in Idaho|Boise State Broncos football]]
+[[Category:2020s in Boise, Idaho]]

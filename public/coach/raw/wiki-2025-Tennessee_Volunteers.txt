@@ -1,0 +1,1717 @@
+{{Short description|American college football season}}
+{{Use American English|date=March 2026}}
+{{Use mdy dates|date=January 2025}}
+{{Infobox college sports team season
+| year = 2025
+| team = Tennessee Volunteers
+| sport = Football
+| image = Tennessee Volunteers logo.svg
+| image_size = 150
+| conference = [[Southeastern Conference]]
+| short_conf = SEC
+| CoachRank = 
+| APRank = 
+| CFPRank =
+| record = 8–5
+| conf_record = 4–4
+| head_coach = [[Josh Heupel]]
+| hc_year = 5th
+| off_coach = [[Joey Halzle]]
+| oc_year = 3rd 
+| off_scheme = [[Spread offense|Veer and Shoot]]
+| def_coach = [[Tim Banks]]
+| dc_year = 5th
+| def_scheme = [[Nickel defense|Multiple 4–2–5]]
+| captain = 
+| stadium = [[Neyland Stadium]]
+| bowl = [[2025 Music City Bowl|Music City Bowl]]
+| bowl_result = L 28–30 vs. [[2025 Illinois Fighting Illini football team|Illinois]]
+}}
+{{2025 Southeastern Conference football standings}}
+The '''2025 Tennessee Volunteers football team''' represented the [[University of Tennessee]] in the [[Southeastern Conference]] (SEC) during the [[2025 NCAA Division I FBS football season]]. The Volunteers were led by head coach [[Josh Heupel]], who was in his fifth year. The team played its home games at [[Neyland Stadium]], located in [[Knoxville, Tennessee]].
+
+The Tennessee Volunteers drew an average home attendance of 101,915, the 6th-highest of all American football teams in the world.<ref>{{cite web |url=https://www.d1ticker.com/2025-fbs-attendance-trends/ |title=2025 FBS Attendance Trends |website=D1.ticker.com}}</ref>
+
+==Offseason==
+
+===2025 NFL draft===
+{{See also|2025 NFL draft}}
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Tennessee Volunteers|Round|Pick|Player|Position|Team}}
+|-
+| 1
+| 26
+| [[James Pearce Jr.]]
+| DE
+| [[Atlanta Falcons]]
+|-
+| 2
+| 63
+| [[Omarr Norman-Lott]]
+| DT
+| [[Kansas City Chiefs]]
+|-
+| 4
+| 108
+| [[Dont'e Thornton]]
+| WR
+| [[Las Vegas Raiders]]
+|-
+| 4
+| 126
+| [[Dylan Sampson]]
+| RB
+| [[Cleveland Browns]]
+|-
+|}
+
+Source:<ref>{{cite web | last=Sparks | first=Adam | title=Tennessee football NFL draft picks: Tracking every player drafted | website=Knoxville News Sentinel | date=2025-04-24 | url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2025/04/24/tennessee-football-nfl-draft-picks-2025/83157370007/ | access-date=2025-05-29}}</ref>
+
+=== Transfers ===
+==== Outgoing ====
+{| class="wikitable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=Tennessee Volunteers}}
+|-
+|-
+| Charlie Browder
+| TE
+| [[East Tennessee State Buccaneers football|East Tennessee State]]
+|-
+| Ayden Bussell
+| IOL
+| Unknown
+|-
+| Christian Charles
+| S
+| [[Virginia Cavaliers football|Virginia]]
+|-
+| Ryan Darmon
+| QB
+| [[Stephen F. Austin Lumberjacks football|Stephen F. Austin]]
+|-
+| Christian Harrison
+| S
+| [[Cincinnati Bearcats football|Cincinnati]]
+|-
+| [[Nico Iamaleava]]
+| QB
+| [[UCLA Bruins football|UCLA]]
+|-
+| Jayson Jenkins
+| DL
+| [[Florida State Seminoles football|Florida State]]
+|-
+| Larry Johnson III
+| OT
+| Unknown
+|-
+| Khalifa Keith
+| RB
+| [[Appalachian State Mountaineers football|Appalachian State]]
+|-
+| Vysen Lang
+| IOL
+| [[Troy Trojans football|Troy]]
+|-
+| Nathan Leacock
+| WR
+| [[Purdue Boilermakers football|Purdue]]
+|-
+| Jordan Matthews
+| CB
+| [[Vanderbilt Commodores football|Vanderbilt]]
+|-
+| [[Gaston Moore (American football)|Gaston Moore]]
+| QB
+| [[South Florida Bulls football|South Florida]]
+|-
+| [[Chas Nimrod]]
+| WR
+| [[South Florida Bulls football|South Florida]]
+|-
+| Kalib Perry
+| LB
+| [[Louisville Cardinals football|Louisville]]
+|-
+| Cameron Seldon
+| RB
+| [[Virginia Tech Hokies football|Virginia Tech]]<ref name="t071">{{cite web | last=Crawford | first=Kolby | title=Tennessee transfer WR Cameron Seldon commits to Virginia Tech | website=247Sports | date=2024-12-29 | url=https://247sports.com/college/virginia-tech/article/tennessee-transfer-wr-cameron-seldon-commits-to-virginia-tech-243058264/ | access-date=2025-03-04}}</ref>
+|-
+| Luke Shouse
+| TE
+| Unknown
+|-
+| John Slaughter
+| S
+| [[Colorado Buffaloes football|Colorado]]
+|-
+| Jalen Smith
+| LB
+| [[Mississippi State Bulldogs football|Mississippi State]]<ref name="x052">{{cite web | last=Sklar | first=Sam | title=Mississippi State football lands Jalen Smith as Tennessee transfer | website=The Clarion-Ledger | date=2024-12-19 | url=https://www.clarionledger.com/story/sports/college/mississippi-state/2024/12/19/jalen-smith-transfer-portal-mississippi-state-football/77086984007/#:~:text=Jalen%20Smith%2C%20a%20Tennessee%20linebacker,in%2012%20games%20this%20season. | access-date=2025-03-04}}</ref>
+|-
+| Dayton Sneed
+| WR
+| [[North Carolina Tar Heels football|North Carolina]]
+|-
+| Nate Spillman
+| WR
+| [[Charlotte 49ers football|Charlotte]]<ref name="p672">{{cite web | last=Londergan | first=Joe | title=TRANSFER PORTAL: Tennessee WR Nate Spillman Commits To Charlotte | website=SI.com| date=2025-01-27 | url=https://www.si.com/college/group-five/aac/transfer-portal-tennessee-wr-nate-spillman-commits-to-charlotte#:~:text=He%20will%20have%20three%20seasons,to%20the%2049ers%20for%202025. | access-date=2025-03-04}}</ref>
+|-
+| [[Holden Staes]]
+| TE
+| [[Indiana Hoosiers football|Indiana]]<ref name="y428">{{cite web | last=Horner | first=Scott | title=Indiana football transfer portal signs tight end Holden Staes | website=IndyStar | date=2025-01-09 | url=https://www.indystar.com/story/sports/college/indiana/2025/01/09/indiana-football-transfer-portal-signs-tight-end-holden-staes-tennessee-notre-dame/77584936007/| access-date=2025-03-04}}</ref>
+|-
+| [[Jakobe Thomas]]
+| S
+| [[Miami Hurricanes football|Miami]]<ref>{{cite web | last=Sparks | first=Adam | title=Tennessee safety Jakobe Thomas transfers to Miami | website=Knoxville News Sentinel | date=2025-05-02 | url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2025/05/02/jakobe-thomas-tennessee-football-transfer-portal-miami/83327512007/ | access-date=2025-12-03}}</ref>
+|-
+| Kaleb Webb
+| WR
+| [[Maryland Terrapins football|Maryland]]<ref name="q530">{{cite web | last=Schumpert | first=Ryan | title=Tennessee Transfer WR Flips Commitment From ACC To Big 10 School | website=Rocky Top Insider | date=2024-12-18 | url=https://www.rockytopinsider.com/2024/12/18/tennessee-transfer-wr-flips-commitment-from-wake-forest-to-maryland-football/ | access-date=2025-03-04}}</ref>
+|-
+| [[Squirrel White]]
+| WR
+| Florida State<ref name="t862">{{cite web | last=Lewis | first=Dustin | title=Florida State Lands Explosive Tennessee Wide Receiver Transfer Squirrel White | website=SI.com | date=2025-01-05 | url=https://www.si.com/college/fsu/florida-state-seminoles-college-football/florida-state-football-lands-explosive-tennessee-wide-receiver-transfer-squirrel-white- | access-date=2025-03-04}}</ref>
+|}
+
+==== Incoming ====
+{| class="wikitable"
+{{CollegePrimaryHeader|Player|Position|Former Team|team=Tennessee Volunteers}}
+|-
+|-
+| [[Joey Aguilar]]
+| QB
+| [[Appalachian State Mountaineers football|Appalachian State]]
+|-
+| Amari Jefferson
+| WR
+| [[Alabama Crimson Tide football|Alabama]]<ref name="n505">{{cite web | last=Hall | first=Cora | title=Tennessee football lands Alabama WR Amari Jefferson from transfer portal | website=Knoxville News Sentinel | date=2025-01-07 | url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2025/01/07/amari-jefferson-transfer-portal-tennessee-football/77414765007/ | access-date=2025-03-04}}</ref>
+|-
+| [[Wendell Moe Jr.]]
+| IOL
+| [[Arizona Wildcats football|Arizona]]<ref name="a323">{{cite web | last=Johnson | first=Tanner | title=Tennessee Football Lands Arizona Transfer OL Wendell Moe | website=SI.com | date=2024-12-18 | url=https://www.si.com/college/tennessee/football/tennessee-football-lands-arizona-transfer-ol-wendell-moe-01jfd66z6991 | access-date=2025-03-04}}</ref>
+|-
+| Michael Kostantonov
+| OL
+| [[Central Michigan Chippewas football|Central Michigan]]
+|-
+| [[Colton Hood]]
+| CB
+| [[Colorado Buffaloes football|Colorado]]<ref>{{cite web | last=Sparks | first=Adam | title=Colorado CB Colton Hood, Travis Hunter backup, transfers to Tennessee football | website=Knoxville News Sentinel | date=May 2, 2025 | url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2025/05/02/colton-hood-tennessee-football-colorado-transfer-portal-travis-hunter-deion-sanders/83407734007/ | access-date=September 22, 2025}}</ref>
+|-
+| Sam Pendleton
+| IOL
+| [[Notre Dame Fighting Irish football|Notre Dame]]<ref name="m839">{{cite web | last=O'Bleness | first=Ryan | title=Notre Dame transfer offensive guard Sam Pendleton commits to Tennessee | website=NBC Sports | date=2025-01-26 | url=https://www.nbcsports.com/college-football/rivals/news/notre-dame-transfer-offensive-guard-sam-pendleton-commits-to-tennessee#:~:text=Former%20Notre%20Dame%20offensive%20lineman,he%20entered%20the%20transfer%20portal. | access-date=2025-03-04}}</ref>
+|-
+| Josh Schell
+| DL
+| [[Grand Valley State Lakers football|Grand Valley State]]
+|-
+| [[Star Thomas]]
+| RB
+| [[Duke Blue Devils football|Duke]]<ref name="z221">{{cite web | last=Giles | first=Matt | title=Duke Football Star Announces Transfer to Tennessee | website=SI.com | date=2025-01-19 | url=https://www.si.com/college/duke/football/duke-football-star-announces-transfer-tennessee-1-19-25#:~:text=On%20Sunday%20afternoon%2C%20On3's%20Hayes,Coffeyville%20Community%20College%20in%20Kansas. | access-date=2025-03-04}}</ref>
+|}
+
+<ref>{{cite web|url=https://247sports.com/college/tennessee/season/2025-football/transferportal/|title=2025 College Football Transfer Portal|website=247Sports.com|access-date=March 2, 2025}}</ref><ref>{{cite web|url=https://www.on3.com/college/tennessee-volunteers/transfer-portal/wire/football/2025/|title=Tennessee Football Transfer Portal|website=On3.com|access-date=March 2, 2025}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 4) - Released prior to game 
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = August 30
+| time = 12:00 p.m.
+| w/l = w
+| score = 45–26
+| nonconf = y
+| neutral = y
+| rank = 24
+| opponent = [[2025 Syracuse Orange football team|Syracuse]]
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta, Georgia|Atlanta, GA]]
+| gamename = [[Aflac Kickoff Game]]
+| tv = [[College Football on ABC|ABC]]
+| attend = 45,918
+}}
+
+|{{CFB schedule entry
+| date = September 6
+| time = 3:30 p.m.
+| w/l = w
+| score = 72–17
+| nonconf = y
+| rank = 22
+| opponent = [[2025 East Tennessee State Buccaneers football team|East Tennessee State]]
+| site_stadium = [[Neyland Stadium]]
+| site_cityst = [[Knoxville, Tennessee|Knoxville, TN]]
+| tv = [[SEC Network|SECN+]]/[[ESPN+]]
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = September 13
+| time = 3:30 p.m.
+| w/l = l
+| score = 41–44
+| overtime = OT
+| rank = 15
+| opprank = 6
+| opponent = [[2025 Georgia Bulldogs football team|Georgia]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[Georgia–Tennessee football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ABC
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = September 20
+| time = 12:45 p.m.
+| w/l = w
+| score = 56–24
+| nonconf = y
+| rank = 15
+| opponent = [[2025 UAB Blazers football team|UAB]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = SECN
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = September 27
+| time = 4:15 p.m.
+| w/l = w
+| score = 41–34
+| overtime = OT
+| away = y
+| rank = 15
+| opponent = [[2025 Mississippi State Bulldogs football team|Mississippi State]]
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| tv = SECN
+| attend = 60,417
+}}
+
+|{{CFB schedule entry
+| date = October 11
+| time = 4:15 p.m.
+| w/l = w
+| rank = 12
+| score = 34–31
+| opponent = [[2025 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = SECN
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = October 18
+| time = 7:30 p.m.
+| w/l = l
+| score = 20–37
+| away = y
+| rank = 11
+| opprank = 6
+| opponent = [[2025 Alabama Crimson Tide football team|Alabama]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| gamename = [[Third Saturday in October]]
+| tv = [[Saturday Night Football|ABC]]
+| attend = 100,077
+}}
+
+|{{CFB schedule entry
+| date = October 25
+| time = 7:45 p.m.
+| w/l = w
+| score = 56–34
+| away = y
+| rank = 17
+| opponent = [[2025 Kentucky Wildcats football team|Kentucky]]
+| site_stadium = [[Kroger Field]]
+| site_cityst = [[Lexington, Kentucky|Lexington, KY]]
+| gamename = [[Kentucky–Tennessee football rivalry|rivalry]]
+| tv = SECN
+| attend = 60,153
+}}
+
+|{{CFB schedule entry
+| date = November 1
+| time = 7:30 p.m.
+| w/l = l
+| score = 27–33
+| rank = 14
+| opponent = [[2025 Oklahoma Sooners football team|Oklahoma]]
+| opprank = 18
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = ABC
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = November 15
+| time = 4:15 p.m.
+| w/l = w
+| homecoming = y
+| score = 42–9
+| nonconf = y
+| rank = 23
+| opponent = [[2025 New Mexico State Aggies football team|New Mexico State]]
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| tv = SECN
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = November 22
+| time = 7:30 p.m.
+| w/l = w
+| rank = 20
+| score = 31–11
+| away = y
+| opponent = [[2025 Florida Gators football team|Florida]]
+| site_stadium = [[Ben Hill Griffin Stadium]]
+| site_cityst = [[Gainesville, Florida|Gainesville, FL]]
+| gamename = [[Florida–Tennessee football rivalry|rivalry]]
+| tv = ABC
+| attend = 90,465
+}}
+
+|{{CFB schedule entry
+| date = November 29
+| time = 3:30 p.m.
+| w/l = l
+| rank = 19
+| score = 24–45
+| opponent = [[2025 Vanderbilt Commodores football team|Vanderbilt]]
+| opprank = 14
+| site_stadium = Neyland Stadium
+| site_cityst = Knoxville, TN
+| gamename = [[Tennessee–Vanderbilt football rivalry|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| attend = 101,915
+}}
+
+|{{CFB schedule entry
+| date = {{dow tooltip|December 30, 2025}}
+| time = 5:30 p.m.
+| w/l = l
+| rank = 
+| neutral = yes
+| nonconf = yes
+| opprank = 
+| opponent = [[2025 Illinois Fighting Illini football team|Illinois]]
+| site_stadium = [[Nissan Stadium (Nashville)|Nissan Stadium]]
+| site_cityst = [[Nashville, Tennessee|Nashville, TN]]
+| gamename = [[2025 Music City Bowl|Music City Bowl]]
+| tv = ESPN
+| score = 28–30
+| attend = 52,815
+| source =
+}}
+}}
+<ref>{{Cite web |last=Sparks |first=Adam |date=December 11, 2024 |title=Tennessee football's 2025 schedule is complete: See the full list of opponents, dates |url=https://www.knoxnews.com/story/sports/college/university-of-tennessee/football/2024/12/11/tennessee-football-schedule-2025-dates-opponents/76803351007/ |access-date=19 December 2024 |website=Knoxville News Sentinel}}</ref><ref>{{cite web |title=2025 Tennessee Football Schedule |url=https://fbschedules.com/2025-tennessee-football-schedule/ |website=FBSchedules.com |access-date=19 December 2024}}</ref>
+
+==Rankings==
+{{Further|2025 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2025
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 24
+| coaches_pre     = 18
+| AP_1            = 22
+| coaches_1       = 17
+| AP_2            = 15
+| coaches_2       = 15
+| AP_3            = 15
+| coaches_3       = 15
+| AP_4            = 15
+| coaches_4       = 15
+| AP_5            = 15
+| coaches_5       = 15
+| AP_6            = 12
+| coaches_6       = 12
+| AP_7            = 11
+| coaches_7       = 11
+| AP_8            = 17
+| coaches_8       = 17
+| AP_9            = 14
+| coaches_9       = 14
+| AP_10           = 23
+| coaches_10      = 22
+| cfp_10          = 25
+| AP_11           = 21
+| coaches_11      = 20
+| cfp_11          = 23
+| AP_12           = 20
+| coaches_12      = 20
+| cfp_12          = 20
+| AP_13           = 18
+| coaches_13      = 18
+| cfp_13          = 19
+| AP_14           = RV
+| coaches_14      = 24
+| cfp_14          = NR
+| AP_15           = RV
+| coaches_15      = 23
+| cfp_15          = NR
+| AP_16           = RV
+| coaches_16      = RV
+}}
+
+==Game summaries==
+===vs. Syracuse===
+{{see also|2025 Syracuse Orange football team|Aflac Kickoff Game}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title= Syracuse Orange (0–0) vs. No. 24 Tennessee Volunteers (0–0) – Game summary
+|date={{tooltip|August 30|Saturday}}
+|time=12:00 p.m.
+|road=Orange
+|R1=0 |R2=14 |R3=6 |R4=6
+|home='''No. 24 Volunteers'''
+|H1=17 |H2=14 |H3=7 |H4=7
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta|Atlanta, Georgia]]
+|attendance= 45,918
+|weather=Indoors
+|referee= Ron Snodgrass
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers= [[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), and [[Kris Budden]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*TENN – Max Gilbert 34-yard field goal, 12:46. ''Volunteers 3–0. '''Drive: 9 plays, 59 yards, 2:14.'''''
+*TENN – Peyton Lewis 2-yard run (Max Gilbert kick), 6:02. ''Volunteers 10–0. '''Drive: 12 plays, 85 yards, 3:35.'''''
+*TENN – Colton Hood 22-yard fumble return (Max Gilbert kick), 0:56. ''Volunteers 17–0.'' 
+;Second quarter
+*SYR – Yasin Willis 2-yard run (Tripp Woody kick), 11:40. ''Volunteers 17–7. '''Drive: 11 plays, 75 yards, 4:16.'''''
+*TENN – Braylon Staley 73-yard pass from Joey Aguilar (Max Gilbert kick), 11:14. ''Volunteers 24–7. '''Drive: 2 plays, 75 yards, 0:26.'''''
+*SYR – [[Johntay Cook II]] 3-yard pass from [[Steve Angeli]] (Tripp Woody kick), 1:55. ''Volunteers 24–14. '''Drive: 9 plays, 49 yards, 3:38.'''''
+*TENN – DeSean Bishop 1-yard run (Max Gilbert kick), 0:21. ''Volunteers 31–14. '''Drive: 6 plays, 75 yards, 1:34.'''''
+;Third quarter
+*TENN – Star Thomas 7-yard pass from Joey Aguilar (Max Gilbert kick), 12:22. ''Volunteers 38–14. '''Drive: 7 plays, 17 yards, 2:27.'''''
+*SYR – Yasin Willis 1-yard run (pass failed), 7:33. ''Volunteers 38–20. '''Drive: 12 plays, 75 yards, 4:49.'''''
+;Fourth quarter
+*SYR – Yasin Willis 1-yard run (run failed), 11:54. ''Volunteers 38–26. '''Drive: 14 plays, 88 yards, 5:19.'''''
+*TENN – Miles Kitselman 2-yard pass from Joey Aguilar (Max Gilbert kick), 3:57. ''Volunteers 45–26. '''Drive: 9 plays, 54 yards, 4:42.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Syracuse Orange}}"|SYR!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 24 || 22
+|-
+| Plays–yards || 84–377 || 67–495 
+|-
+| Rushes–yards || 44–103 || 39–248 
+|-
+| Passing yards || 274 || 247
+|-
+| Passing: comp–att–int || 23–40–1 || 16–28–0 
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 34:31 || 25:29 
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Syracuse Orange}}| Syracuse
+| Passing
+| [[Steve Angeli]]
+| 23/40, 274 yards, TD, INT
+|-
+| Rushing
+| [[Yasin Willis]]
+| 23 carries, 91 yards, 3 TD
+|-
+| Receiving
+| [[Dan Villari]]
+| 5 receptions, 55 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 16/28, 247 yards, 3 TD
+|-
+| Rushing
+| [[Star Thomas]]
+| 12 carries, 92 yards
+|-
+| Receiving
+| [[Braylon Staley]]
+| 4 receptions, 95 yards, TD
+|}
+{{Clear}}
+
+===vs East Tennessee State (FCS)===
+{{see also|2025 East Tennessee State Buccaneers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=East Tennessee State Buccaneers (FCS) (1–0) at No. 22 Tennessee Volunteers (1–0) – Game summary
+|date={{tooltip|September 6|Saturday}}
+|time=3:30 p.m.
+|road=Buccaneers {{small|(FCS)}}
+|R1=0 |R2=7 |R3=3 |R4=7
+|home='''No. 22 Volunteers'''
+|H1=24 |H2=24 |H3=14 |H4=10
+|stadium=[[Neyland Stadium]] • [[Knoxville, Tennessee]]
+|attendance=101,915
+|weather=Rainy • '''Temperature''': {{convert|72|°F|°C}}
+|referee=Ken Williamson
+|TV=[[SEC Network|SECN+]]/[[ESPN+]]
+|TVAnnouncers=Matt Schumacker (play-by-play), [[Dustin Fox]] (analyst), and Stephanie Otey (sideline)
+|reference=
+|scoring=
+;First quarter
+*TENN – Chris Brazzell II 21-yard pass from Joey Aguilar (Max Gilbert kick), 13:08. ''Volunteers 7–0. '''Drive: 6 plays, 82 yards, 1:46.'''''
+*TENN – Max Gilbert 29-yard field goal, 9:28. ''Volunteers 10–0. '''Drive: 7 plays, 38 yards, 2:13.'''''
+*TENN – Star Thomas 2-yard run (Max Gilbert kick), 7:07. ''Volunteers 17–0. '''Drive: 4 plays, 27 yards, 1:17.'''''
+*TENN – Peyton Lewis 1-yard run (Max Gilbert kick), 0:46. ''Volunteers 24–0. '''Drive: 3 plays, 5 yards, 1:09.'''''
+;Second quarter
+*TENN – Star Thomas 2-yard run (Max Gilbert kick), 11:41. ''Volunteers 31–0. '''Drive: 9 plays, 58 yards, 3:09.'''''
+*TENN – Max Gilbert 37-yard field goal, 8:03. ''Volunteers 34–0. '''Drive: 6 plays, 26 yards, 1:57.'''''
+*TENN – Mike Matthews 53-yard pass from Joey Aguilar (Max Gilbert kick), 4:08. ''Volunteers 41–0. '''Drive: 6 plays, 80 yards, 1:30.'''''
+*ETSU – Taharin Sudderth 5-yard pass from [[Cade McNamara]] (Ewan Johnson kick), 1:55. ''Volunteers 41–7. '''Drive: 1 play, 5 yards, 0:06.'''''
+*TENN – Star Thomas 7-yard run (Max Gilbert kick), 0:22. ''Volunteers 48–7. '''Drive: 8 plays, 75 yards, 1:33.'''''
+;Third quarter
+*ETSU – Ewan Johnson 41-yard field goal, 11:52. ''Volunteers 48–10. '''Drive: 8 plays, 51 yards, 3:08.'''''
+*TENN – Chris Brazell II 1-yard pass from Jake Merklinger (Josh Turbyville kick), 8:45. ''Volunteers 55–10. '''Drive: 10 plays, 75 yards, 3:07.'''''
+*TENN – Jack Van Dorselaer 7-yard pass from Jake Merklinger (Josh Turbyville kick), 2:45. ''Volunteers 62–10. '''Drive: 9 plays, 67 yards, 3:22.'''''
+;Fourth quarter
+*TENN – Max Gilbert 53-yard field goal, 10:43. ''Volunteers 65–10. '''Drive: 12 plays, 41 yards, 4:57.'''''
+*ETSU – Jason Albritton 20-yard run (Ewan Johnson kick), 8:46. ''Volunteers 65–17. '''Drive: 6 plays, 75 yards, 1:57.'''''
+*TENN – Daune Morris 10-yard run (Josh Turbyville kick), 3:55. ''Volunteers 72–17. '''Drive: 11 plays, 75 yards, 4:51.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|East Tennessee State Buccaneers}}"|ETSU!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 10 || 41 
+|-
+| Plays–yards || 59–216 || 99–734  
+|-
+| Rushes–yards || 28–49 || 47–276 
+|-
+| Passing yards || 167 || 458
+|-
+| Passing: comp–att–int || 19–31–0 || 38–52–0 
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 24:58 || 35:02 
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|East Tennessee State Buccaneers}}| East Tennessee State
+| Passing
+| [[Cade McNamara]]
+| 11/18, 85 yards, TD
+|-
+| Rushing
+| Jason Albritton
+| 4 carries, 30 yards, TD
+|-
+| Receiving
+| Cole Keller
+| 3 receptions, 47 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| Joey Aguilar
+| 23/31, 288 yards, 2 TD
+|-
+| Rushing
+| Star Thomas
+| 12 carries, 69 yards, 3 TD
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 9 receptions, 125 yards, 2 TD
+|}
+{{Clear}}
+
+===vs No. 6 Georgia (rivalry)===
+{{see also|2025 Georgia Bulldogs football team|Georgia–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 6 Georgia Bulldogs (2–0) at No. 15 Tennessee Volunteers (2–0) – Game summary
+|date={{tooltip|September 13|Saturday}}
+|time=3:30 p.m.
+|road='''No. 6 Bulldogs'''
+|R1=7 |R2=10 |R3=10 |R4=11 |R5=6
+|home=No. 15 Volunteers
+|H1=21 |H2=0 |H3=7 |H4=10 |H5=3
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Sunny • '''Temperature''': {{convert|85|°F|°C}}
+|referee=Steve Marlowe
+|TV=ABC
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), and [[Holly Rowe]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(12:30) TENN – [[Joey Aguilar]] 4 yard run, Max Gilbert kick (''Drive: 8 plays, 75 yards, 2:30; '''Tennessee 7–0''''')
+*(9:58) UGA – Gunner Stockton 6 yard run, [[Peyton Woodring]] kick (''Drive: 6 plays, 75 yards, 2:32; '''Tied 7–7''''')
+*(9:29) TENN – [[Chris Brazzell II]] 72 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 2 plays, 75 yards, 0:29; '''Tennessee 14–7''''')
+*(3:37) TENN – Chris Brazzell II 14 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 11 plays, 83 yards, 4:57; '''Tennessee 21–7''''')
+;Second quarter
+*(14:52) UGA – Zachariah Branch 36 yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 9 plays, 72 yards, 3:45; '''Tennessee 21–14''''')
+*(1:42) UGA – Peyton Woodring 20 yard field goal (''Drive: 14 plays, 88 yards, 6:15; '''Tennessee 21–17''''')
+;Third quarter
+*(7:19) UGA – [[Josh McCray]] 1 yard run, Peyton Woodring kick (''Drive: 14 plays, 75 yards, 7:41; '''Georgia 24–21''''')
+*(1:45) UGA – Peyton Woodring 48 yard field goal (''Drive: 4 plays, 7 yards, 2:03; '''Georgia 27–21''''')
+*(0:07) TENN – Chris Brazzell II 56 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 5 plays, 75 yards, 1:38; '''Tennessee 28–27''''')
+;Fourth quarter
+*(12:17) UGA – Peyton Woodring 24 yard field goal (''Drive: 8 plays, 69 yards, 2:50; '''Georgia 30–28''''')
+*(11:01) TENN – [[Braylon Staley]] II 32 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 4 plays, 75 yards, 1:16; '''Tennessee 35–30''''')
+*(6:40) TENN – Max Gilbert 48 yard field goal (''Drive: 4 plays, 4 yards, 1:41; '''Tennessee 38–30''''')
+*(2:32) UGA – London Humphreys 28 yard pass from Gunner Stockton, (Gunner Stockton pass to Zachariah Branch) (''Drive: 9 plays, 75 yards, 4:08; '''Tied 38–38''''')
+;Overtime
+*TENN – Max Gilbert 42 yard field goal (''Drive: 4 plays, 1 yard; '''Tennessee 41–38''''')
+*UGA – Josh McCray 1 yard run (''Drive: 3 plays, 25 yards; '''Georgia 44–41''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|UGA!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 28 || 23
+|-
+| Plays–yards || 87–502 || 70–496
+|-
+| Rushes–yards || 55–198 || 34–125
+|-
+| Passing yards || 304 || 371
+|-
+| Passing: comp–att–int || 23–32–1 || 24–36–2
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 50:38 || 24:15
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| [[Gunner Stockton]]
+| 23/31, 304 yards, 2 TD
+|-
+| Rushing
+| [[Nate Frazier]]
+| 14 carries, 73 yards
+|-
+| Receiving
+| [[Colbie Young]]
+| 4 receptions, 73 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| Joey Aguilar
+| 24/36, 371 yards, 4 TD, 2 INT
+|-
+| Rushing
+| Star Thomas
+| 9 carries, 60 yards
+|-
+| Receiving
+| Chris Brazzell II
+| 6 receptions, 177 yards, 3 TD
+|}
+{{Clear}}
+
+===vs UAB===
+{{see also|2025 UAB Blazers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=UAB Blazers (2–1) at No. 15 Tennessee Volunteers (2–1) – Game summary
+|date={{tooltip|September 20|Saturday}}
+|time=12:45 p.m.
+|road=Blazers
+|R1=0 |R2=7 |R3=10 |R4=7
+|home='''No. 15 Volunteers'''
+|H1=21 |H2=21 |H3=14 |H4=0
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Sunny • '''Temperature''': {{convert|80|°F|°C}}
+|referee=Daniel Gautreaux
+|TV=SECN
+|TVAnnouncers=Taylor Zarzour (play-by-play), [[Matt Stinchcomb]] (analyst), and [[Alyssa Lang]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*(12:30) TENN – [[Chris Brazzell II]] 19 yard pass from [[Joey Aguilar]], Max Gilbert kick (''Drive: 7 plays, 75 yards, 2:04; '''Tennessee 7–0''''')
+*(11:05) TENN – [[Mike Matthews (wide receiver)|Mike Matthews]] 19 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 2 plays, 59 yards, 0:25; '''Tennessee 14–0''''')
+*(4:01) TENN – [[DeSean Bishop]] 3 yard run, Max Gilbert kick (''Drive: 5 plays, 45 yards, 1:26; '''Tennessee 21–0''''')
+;Second quarter
+*(10:44) TENN – [[Star Thomas]] 1 yard run, Max Gilbert kick (''Drive: 10 plays, 60 yards, 3:25; '''Tennessee 28–0''''')
+*(7:34) UAB – Brandon Hawkins Jr. 30 yard pass from [[Jalen Kitna]], Jonah Delange kick (''Drive: 10 plays, 75 yards, 3:10; '''Tennessee 28–7''''')
+*(2:50) TENN – [[Peyton Lewis]] 32 yard run, Max Gilbert kick (''Drive: 12 plays, 75 yards, 4:44; '''Tennessee 35–7''''')
+*(0:32) TENN – DeSean Bishop 2 yard run, Max Gilbert kick (''Drive: 4 plays, 33 yards, 1:14; '''Tennessee 42–7''''')
+;Third quarter
+*(12:06) UAB – Jonah Delange 45 yard field goal (''Drive: 4 plays, 4 yards, 1:17; '''Tennessee 42–10''''')
+*(9:53) TENN – [[Star Thomas]] 17 yard pass from Joey Aguilar, Max Gilbert kick (''Drive: 5 plays, 54 yards, 2:03; '''Tennessee 49–10''''')
+*(2:37) TENN – [[Kaleb Beasley]] 23 yard fumble recovery, Max Gilbert kick ('''''Tennessee 56–10''''')
+;Fourth quarter
+*(1:24) UAB – [[Kaleb Brown]] 61 yard pass from Jalen Kitna, Jonah Delange kick (''Drive: 3 plays, 75 yards, 1:13; '''Tennessee 56–17''''')
+*(0:48) UAB – Isaiah Jacobs 1 yard run, Jonah Delange kick (''Drive: 14 plays, 82 yards, 6:48; '''Tennessee 56–24''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UAB Blazers}}"|UAB!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 18 || 29
+|-
+| Plays–yards || 71–394 || 73–510
+|-
+| Rushes–yards || 19–23 || 43–235
+|-
+| Passing yards || 371 || 275
+|-
+| Passing: comp–att–int || 39–53–1 || 18–30–1
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 33:52 || 26:08
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UAB Blazers}}| UAB
+| Passing
+| [[Jalen Kitna]]
+| 38/51, 364 yards, 2 TD, INT
+|-
+| Rushing
+| Isaiah Jacobs
+| 6 carries, 19 yards, TD
+|-
+| Receiving
+| [[Kaleb Brown]]
+| 4 receptions, 79 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 15/22, 218 yards, 3 TD, INT
+|-
+| Rushing
+| [[Peyton Lewis]]
+| 11 carries, 81 yards, TD
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 5 receptions, 62 yards, TD
+|}
+{{Clear}}
+
+===at Mississippi State===
+{{see also|2025 Mississippi State Bulldogs football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 15 Tennessee Volunteers (3–1) at Mississippi State Bulldogs (4–0) – Game summary
+|date={{tooltip|September 27|Saturday}}
+|time=4:20 p.m.
+|road='''No. 15 Volunteers'''
+|R1=10 |R2=7 |R3=3 |R4=14 |R5=7
+|home=Bulldogs
+|H1=7 |H2=10 |H3=7 |H4=10 |H5=0
+|stadium=[[Davis Wade Stadium]] • [[Starkville, Mississippi]]
+|attendance=60,417
+|weather=Sunny • '''Temperature''': {{convert|83|°F|°C}}
+|referee=David Smith
+|TV=SECN
+|TVAnnouncers=[[Dave Neal]] (play-by-play), [[Fozzy Whittaker]] (analyst), and Morgan Uber (sideline)
+|reference=
+|scoring=
+;First quarter
+*11:49 MSU – [[Fluff Bothwell]] 5-yard run, Kyle Ferrie kick (''Drive: 5 plays , 20 yards, 01:38; '''MSU 7–0''''')
+*09:19 TENN – Max Gilbert 38-yard field goal (''Drive: 7 plays, 55 yards, 02:30; '''MSU 7–3''''')
+*04:19 TENN – [[Colton Hood]] 23-yard interception return, Max Gilbert kick ('''''TENN 10–7''''')
+;Second quarter
+*13:53 MSU – [[Davon Booth]] 5-yard run, Kyle Ferrie kick (''Drive: 15 plays, 75 yards, 05:26; '''MSU 14–10''''')
+*08:41 MSU – Kyle Ferrie 51-yard field goal (''Drive: 8 plays, 51 yards, 03:10, '''MSU 17–10''''')
+*07:25 TENN – [[Chris Brazzell II]] 15-yard pass from [[Joey Aguilar]], Max Gilbert kick (''Drive: 4 plays, 75 yards, 01:16; '''Tied 17–17'''''
+;Third quarter
+*11:28 TENN – Max Gilbert 27-yard field goal (''Drive: 10 plays 66 yards, 03:32; '''TENN 20–17'''''
+*03:48 MSU – Fluff Bothwell 1-yard run, Kyle Ferrie kick (''Drive: 4 plays, 26 yards, 01:01; '''MSU 24–20''''')
+;Fourth quarter
+*13:29 TENN – [[Joshua Josephs]] 41-yard fumble return, Max Gilbert kick ('''''TENN 27–24''''')
+*10:31 MSU – Kyle Ferrie 38-yard field goal (''Drive: 6 plays, 54 yards, 02:58; '''Tied 27–27''''')
+*07:59 MSU –[[Seydou Traore (American football)|Seydou Traore]] 2-yard pass from [[Blake Shapen]], Kyle Ferrie kick (''Drive: 5 plays, 17 yards, 01:44; '''MSU 34–27''''')
+*01:55 TENN – Joey Aguilar 6-yard run, Max Gilbert kick (''Drive: 13 plays, 75 yards, 06:04; '''Tied 34–34'''''
+;Overtime
+*TENN – [[DeSean Bishop]] 25-yard run, Max Gilbert kick (''Drive: 1 play, 25 yards; '''TENN 41–34''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{NCAA color cell|Mississippi State Bulldogs}}"|MSST
+|-
+| First downs || 24 || 24
+|-
+| Plays–yards || 72–466 || 86–378
+|-
+| Rushes–yards || 32–131 || 57–198
+|-
+| Passing yards || 335 || 180
+|-
+| Passing: comp–att–int || 24–40–2 || 18–29–1
+|-
+| Turnovers || 3 || 2
+|-
+| Time of possession || 27:37 || 32:23
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 24/40, 335 yards, TD, 2 INT
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 11 carries, 72 yards, TD
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 6 receptions, 105 yards, TD
+|-
+! rowspan=3 style="{{NCAA color cell|Mississippi State Bulldogs}}| Mississippi State
+| Passing
+| [[Blake Shapen]]
+| 18/29, 189 yards, TD, INT
+|-
+| Rushing
+| [[Fluff Bothwell]]
+| 23 carries, 135 yards, 2 TD
+|-
+| Receiving
+| [[Seydou Traore (American football)|Seydou Traore]]
+| 4 receptions, 40 yards, TD
+|}
+{{Clear}}
+
+===vs Arkansas===
+{{see also|2025 Arkansas Razorbacks football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=Arkansas Razorbacks (2–3) at No. 12 Tennessee Volunteers (4–1) – Game summary
+|date={{tooltip|October 11|Saturday}}
+|time=4:15 p.m.
+|road=Razorbacks
+|R1=10 |R2=7 |R3=0 |R4=14
+|home='''No. 12 Volunteers'''
+|H1=7 |H2=10 |H3=10 |H4=7
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Sunny • '''Temperature''': {{convert|73|°F|°C}}
+|referee=James Carter
+|TV=SECN
+|TVAnnouncers=Dave Neal (play-by-play), Fozzy Whittaker (analyst), and Morgan Uber (sideline)
+|reference=
+|scoring=
+;First quarter
+*10:10 ARK – [[Taylen Green]] 11-yard run, Scott Starzyk kick (''Drive: 9 plays , 75 yards, 04:50; '''ARK 7–0''''')
+*07:39 TENN – [[DeSean Bishop]] 17-yard run, Max Gilbert kick (''Drive: 7 plays, 75 yards, 02:31; '''Tied 7–7''''')
+*00:20 ARK – Scott Starzyk 28-yard field goal (''Drive: 11 plays, 70 yards, 05:44; '''ARK 10–7''''')
+;Second quarter
+*10:36 TENN – Max Gilbert 27-yard field goal (''Drive: 12 plays, 57 yards, 04:44; '''Tied 10–10''''')
+*04:36 ARK – [[Mike Washington Jr.|Mike Washington]] 1-yard run, Scott Starzyk kick (''Drive: 11 plays, 75 yards, 05:59; '''ARK 17–10''''')
+*02:52 TENN – [[Miles Kitselman]] 8-yard pass from [[Joey Aguilar]], Max Gilbert kick (''Drive: 5 plays, 75 yards, 01:44; '''Tied 17–17''''')
+;Third quarter
+*11:50 TENN – Max Gilbert 50-yard field goal (''Drive: 9 plays, 43 yards, 03:10; '''TENN 20–17''''')
+*02:11 TENN – [[Peyton Lewis]] 2-yard run, Joey Aguilar kick (''Drive: 6 plays, 74 yards, 01:50; '''TENN 27–17''''')
+;Fourth quarter
+*13:14 TENN – Peyton Lewis 3-yard run, Max Gilbert kick (''Drive: 4 plays, 19 yards, 01:31; '''TENN 34–17''''')
+* 08:17 ARK – [[Rohan Jones]] 9-yard pass from T Green, Scott Starzyk kick (''Drive: 10 plays, 81 yards, 04:53; '''TENN 34–24''''')
+* 02:55 ARK – [[Kam Shanks]] 12-yard pass from Taylen Green, Scott Starzyk kick (''Drive: 7 plays, 80 yards, 01:13; '''TENN 34–31''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Arkansas Razorbacks}}"|ARK!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 29 || 22
+|-
+| Plays–yards || 76–496 || 65–485
+|-
+| Rushes–yards || 45–240 || 40–264
+|-
+| Passing yards || 256 || 221
+|-
+| Passing: comp–att–int || 21–31–0 || 16–25–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 34:55 || 25:05
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Arkansas Razorbacks}}| Arkansas
+| Passing
+| [[Taylen Green]]
+| 21/31, 256 yards, 2 TD
+|-
+| Rushing
+| [[Mike Washington Jr.|Mike Washington]]
+| 19 carries, 135 yards, TD
+|-
+| Receiving
+| Raylen Sharpe
+| 7 receptions, 76 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 16/25, 221 yards, TD
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 14 carries, 150 yards, TD
+|-
+| Receiving
+| [[Braylon Staley]]
+| 6 receptions, 109 yards
+|}
+{{Clear}}
+
+===at No. 6 Alabama (Third Saturday in October)===
+{{see also|2025 Alabama Crimson Tide football team|Third Saturday in October}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 11 Tennessee Volunteers (5–1) at No. 6 Alabama Crimson Tide (5–1) – Game summary
+|date={{tooltip|October 18|Saturday}}
+|time=6:30 p.m.
+|road=No. 11 Volunteers
+|R1=0 |R2=7 |R3=6 |R4=7
+|home='''No. 6 Crimson Tide'''
+|H1=7 |H2=16 |H3=7 |H4=7
+|stadium=[[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama]]
+|attendance=100,077
+|weather=Cloudy • '''Temperature''': {{convert|82|F|C}} • '''Wind''': NW at {{convert|10|mph}}
+|referee=Jeff Heaser
+|TV=[[Saturday Night Football|ABC]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Greg McElroy]] (analyst), and [[Molly McGrath]] (sideline) 
+|reference=
+|scoring=
+;First quarter
+*ALA - Isaiah Horton 2-yard pass from Ty Simpson (Conor Talty kick), 6:51. ''Crimson Tide 7-0. '''Drive: 11 plays, 91 yards, 6:02.'''''
+;Second quarter
+*TENN - Braylon Staley 2-yard pass from Joey Aguilar (Max Gilbert kick), 9:46. ''Tied 7-7. '''Drive: 10 plays, 78 yards, 4:14.'''''
+*ALA - Team Safety, 7:27. ''Crimson Tide 9-7.''
+*ALA - Jam Miller 1-yard run (Conor Talty kick), 4:05. ''Crimson Tide 16-7. '''Drive: 7 plays, 69 yards, 3:22.'''''
+*ALA - Zabien Brown 99-yard interception return (Conor Talty kick), 0:00. ''Crimson Tide 23-7.''
+;Third quarter
+*TENN - DeSean Bishop 44-yard run (Two-Point pass Conversion failed), 11:18. ''Crimson Tide 23-13. '''Drive: 4 plays, 61 yards, 1:39.'''''
+*ALA - [[Rico Scott]] 11-yard pass from Ty Simpson (Conor Talty Kick), 0:25. ''Crimson Tide 30-13. '''Drive: 9 plays, 99 yards, 5:26.'''''
+;Fourth quarter
+*TENN - DeSean Bishop 1-yard run (Max Gilbert kick), 10:51. ''Crimson Tide 30-20. '''Drive: 13 plays, 75 yards, 4:34.'''''
+*ALA - [[Daniel Hill (running back)|Daniel Hill]] 4-yard run (Conor Talty kick), 5:49. ''Crimson Tide 37-20. '''Drive: 10 plays, 75 yards, 5:02.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{NCAA color cell|Alabama Crimson Tide}}"|ALA
+|-
+| First downs || 27 || 23
+|-
+| Plays–yards || 77–410 || 61–373
+|-
+| Rushes–yards || 33–142 || 32–120
+|-
+| Passing yards || 268 || 253
+|-
+| Passing: comp–att–int || 28–44–1 || 19–29–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 28:56 || 31:04
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]] 
+| 28/44, 268 yards, TD, INT
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 14 carries, 123 yards, 2 TD
+|-
+| Receiving
+| [[Braylon Staley]]
+| 10 receptions, 92 yards, TD
+|-
+! rowspan=3 style="{{NCAA color cell|Alabama Crimson Tide}}| Alabama
+| Passing
+| [[Ty Simpson]]
+| 19/29, 253 yards, 2 TD
+|-
+| Rushing
+| [[Germie Bernard]]
+| 4 carries, 49 yards
+|-
+| Receiving
+| [[Ryan Coleman-Williams]]
+| 5 receptions, 87 yards
+|}
+{{Clear}}
+
+===at Kentucky (rivalry)===
+{{see also|2025 Kentucky Wildcats football team|Kentucky–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 17 Tennessee Volunteers (5–2) at Kentucky Wildcats (2–4) – Game summary
+|date={{tooltip|October 25|Saturday}}
+|time=7:45 p.m.
+|road='''No. 17 Volunteers'''
+|R1= 21|R2= 14|R3= 14|R4= 7
+|home=Wildcats
+|H1= 7|H2= 14|H3= 6|H4= 7
+|stadium=[[Kroger Field]] • [[Lexington, Kentucky]]
+|attendance=60,153
+|weather=Cloudy • '''Temperature''': {{convert|53|F|C}}
+|referee=Kyle Olson
+|TV=SECN
+|TVAnnouncers=[[Tom Hart (sportscaster)|Tom Hart]] (play-by-play), [[Jordan Rodgers]] (analyst), and [[Cole Cubelic]] (sideline)
+|reference=
+|scoring=
+;First quarter
+*TENN - Chris Brazzell II 35-yard pass from Joey Aguilar (Max Gilbert kick), 13:41. ''Volunteers 7-0. '''Drive: 4 plays, 75 yards, 1:19.'''''
+*TENN - Edrees Farooq 45-yard interception return (Max Gilbert kick), 6:56. ''Volunteers 14-0.''
+*UK - [[Kendrick Law]] 71-yard pass from [[Cutter Boley]] (Jacob Kauwe kick), 6:19. ''Volunteers 14-7. '''Drive: 2 plays, 75 yards, 0:37.'''''
+*TENN - Star Thomas 1-yard run (Max Gilbert kick), 1:49. ''Volunteers 21-7. '''Drive: 5 plays, 72 yards, 2:11.'''''
+;Second quarter
+*TENN - DeSean Bishop 1-yard run (Max Gilbert kick), 13:52. ''Volunteers 28-7. '''Drive: 4 plays, 6 yards, 1:15.'''''
+*UK - DJ Miller 56-yard pass from Cutter Boley (Jacob Kauwe kick), 12:39. ''Volunteers 28-14. '''Drive: 3 plays, 75 yards, 1:13.'''''
+*UK - J.J. Hester 3-yard pass from Cutter Boley (Jacob Kauwe kick), 1:37. ''Volunteers 28-21. '''Drive: 16 plays, 96 yards, 8:35.'''''
+*TENN - Ethan Davis 13-yard pass from Joey Aguilar (Max Gilbert kick), 0:05. ''Volunteers 35-21. '''Drive: 10 plays, 75 yards, 1:32.'''''
+;Third quarter
+*TENN - Mike Matthews 62-yard pass from Joey Aguilar (Max Gilbert kick), 10:40. ''Volunteers 42-21. '''Drive: 2 plays, 70 yards, 0:25.'''''
+*TENN - Peyton Lewis 2-yard run (Max Gilbert kick), 5:46. ''Volunteers 49-21. '''Drive: 5 plays, 63 yards, 1:29.'''''
+*UK - DJ Miller 28-yard pass from Cutter Boley (Two-Point pass Conversion failed), 0:54. ''Volunteers 49-27. '''Drive: 10 plays, 75 yards, 4:52.'''''
+;Fourth quarter
+*TENN - DeSean Bishop 5-yard run (Max Gilbert kick), 13:35. ''Volunteers 56-27. '''Drive: 6 plays, 75 yards, 2:19.'''''
+*UK - J.J. Hester 7-yard pass from Cutter Boley (Jacob Kauwe kick), 8:12. ''Volunteers 56-34. '''Drive: 11 plays, 75 yards, 5:23.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=white}}"|TENN!!style="{{CollegePrimaryStyle|Kentucky Wildcats}}"|UK
+|-
+| First downs || 24 || 25
+|-
+| Plays–yards || 59–504 || 73–476
+|-
+| Rushes–yards || 33–108 || 38–146
+|-
+| Passing yards || 396 || 330
+|-
+| Passing: comp–att–int || 20–26–0 || 26–36–1
+|-
+| Turnovers || 0 || 2
+|-
+| Time of possession || 23:56 || 36:03
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Stat7stics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=white}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 20/26, 396 yards, 3 TD
+|-
+| Rushing
+| [[Star Thomas]]
+| 10 carries, 64 yards, TD
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 4 receptions, 138 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Kentucky Wildcats}}| Kentucky
+| Passing
+| [[Cutter Boley]]
+| 26/35, 330 yards, 5 TD, INT
+|-
+| Rushing
+| [[Dante Dowdell]]
+| 12 carries, 52 yards
+|-
+| Receiving
+| DJ Miller
+| 5 receptions, 120 yards, 2 TD
+|}
+{{Clear}}
+
+===vs No. 18 Oklahoma===
+{{see also|2025 Oklahoma Sooners football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 18 Oklahoma Sooners (6–2) at No. 14 Tennessee Volunteers (6–2) – Game summary
+|date={{tooltip|November 1|Saturday}}
+|time=7:30 p.m.
+|road='''No. 18 Sooners'''
+|R1=7|R2=9|R3=7|R4=10
+|home=No. 14 Volunteers
+|H1=10|H2=0|H3=7|H4=10
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=clear • Temperature: 56 °F 
+|referee=Jason Autrey
+|TV=ABC
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst), and Holly Rowe (sideline)
+|reference=
+|scoring=
+;First quarter
+* (11:17) TENN – Braylon Staley 5-yard pass from Joey Aguilar, Max Gilbert kick ('''Drive: 9 plays, 75 yards, 3:43; TENN 7–0''')
+* (8:01) OU – [[R Mason Thomas]] 71-yard fumble recovery, [[Tate Sandell]] kick ('''Drive: 5 plays, -16 yards, 1:29; Tied 7–7''') 
+* (3:30) TENN – Max Gilbert 45-yard field goal ('''Drive: 11 plays, 48 yards, 4:31; TENN 10–7''')
+;Second quarter
+* (7:36) OU – Tate Sandell 55-yard field goal ('''Drive: 8 plays, 43 yards, 3:38; Tied 10–10''')
+* (1:08) OU – Tate Sandell 51-yard field goal ('''Drive: 7 plays, 26 yards, 2:33; OU 13–10''')
+* (0:00) OU – Tate Sandell 40-yard field goal ('''Drive: 3 plays, 6 yards, 0:16; OU 16–10''') 
+;Third quarter
+* (11:52) TENN – Braylon Staley 54-yard pass from Joey Aguilar, Max Gilbert kick ('''Drive: 5 plays, 83 yards, 1:18; TENN 17–16''') 
+* (2:03) OU – [[Xavier Robinson]] 4-yard run, Tate Sandell kick ('''Drive: 5 plays, 52 yards, 2:48; OU 23–17''') 
+;Fourth quarter
+* (11:05) OU – Tate Sandell 55-yard field goal ('''Drive: 9 plays, 38 yards, 4:46; OU 26–17''')
+* (1:56) TENN – Mike Matthews 15-yard pass from Joey Aguilar, Max Gilbert kick ('''Drive: 6 plays, 55 yards, 2:22; OU 26–24''') 
+* (1:44) OU – [[John Mateer (American football)|John Mateer]] 1-yard run, Tate Sandell kick ('''Drive: 2 plays, 44 yards, 0:11; OU 33–24''') 
+* (0:47) TENN – Max Gilbert 48-yard field goal ('''Drive: 7 plays, 45 yards, 0:57; OU 33–27''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Oklahoma Sooners}}"|OU!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 19 || 28
+|-
+| Plays–yards || 64–351 || 80–456
+|-
+| Rushes–yards || 35–192 || 35–63
+|-
+| Passing yards || 159 || 393
+|-
+| Passing: Comp–Att–Int || 19–29–1 || 29–45–2
+|-
+| Turnovers || 2 || 3
+|-
+| Time of possession || 30:07 || 29:53
+|-
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oklahoma Sooners}}| Oklahoma
+| Passing
+| [[John Mateer (American football)|John Mateer]]
+| 19/29, 159 yards, INT 
+|-
+| Rushing
+| [[Xavier Robinson]]
+| 16 carries, 115 yards, TD 
+|-
+| Receiving
+| [[Isaiah Sategna III]]
+| 6 receptions, 68 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 29/45, 393 yards, 3 TD, 2  INT 
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 12 carries, 38 yards
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 6 receptions, 68 yards 
+|}
+{{Clear}}
+
+===vs New Mexico State===
+{{see also|2025 New Mexico State Aggies football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=New Mexico State Aggies (3–6) at No. 23 Tennessee Volunteers (6–3) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time=4:15 p.m.
+|road=Aggies
+|R1=0|R2=3|R3=0|R4=6
+|home='''No. 23 Volunteers'''
+|H1=14|H2=7|H3=21|H4=0
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance=101,915
+|weather=Partly Cloudy • '''Temperature''': {{convert|66|°F|°C}}
+|referee=Steve Marlowe
+|TV=SECN
+|TVAnnouncers=Dave Neal (play-by-play), Fozzy Whittaker (analyst), and Morgan Uber (sideline)
+|reference=
+|scoring=
+;First quarter
+* TENN – DeSean Bishop 1-yard run (Max Gilbert kick), 7:54. ''Volunteers 7–0. '''Drive: 4 plays, 59 yards, 1:05.'''''
+* TENN – Joey Aguilar 27-yard run (Max Gilbert kick), 5:43. ''Volunteers 14–0. '''Drive: 3 plays, 36 yards, 0:33.'''''
+;Second quarter
+* TENN – Braylon Staley 15-yard pass from Joey Aguilar (Max Gilbert kick), 11:24. ''Volunteers 21–0. '''Drive: 13 plays, 99 yards, 4:46.'''''
+* NMSU – David Barker 32-yard field goal, 1:25. ''Volunteers 21–3. '''Drive: 11 plays, 51 yards, 3:45.'''''
+;Third quarter
+* TENN – Star Thomas 21-yard run (Max Gilbert kick), 10:46. ''Volunteers 28–3. '''Drive: 11 plays, 75 yards, 4:14.'''''
+* TENN – Peyton Lewis 1-yard run (Max Gilbert kick), 2:35. ''Volunteers 35–3. '''Drive: 11 plays, 60 yards, 4:31.'''''
+* TENN – William Wright 35-yard interception return (Max Gilbert kick), 1:24. ''Volunteers 42–3.''
+;Fourth quarter
+* NMSU – Isaiah Rudison 1-yard run (David Barker kick failed), 7:57. ''Volunteers 42–9. '''Drive: 6 plays, 43 yards, 2:59.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico State Aggies|color=white}}"|NMSU !!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 24 || 22
+|-
+| Plays–yards || 83–340 || 66–413
+|-
+| Rushes–yards || 30–27 || 39–194
+|-
+| Passing yards || 313 || 219
+|-
+| Passing: Comp–Att–Int || 35–53–2 || 19–27–2
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 35:39 || 24:21
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|New Mexico State Aggies|color=white}}; text-align:center;"|'''New Mexico State''' || Passing || Logan Fife || 23/34, 166 yards, INT
+|-
+| Rushing || Dijon Stanley || 7 carries, 19 yards
+|-
+| Receiving || Donovan Faupel || 9 receptions, 80 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}; text-align:center;"|'''Tennessee''' || Passing || [[Joey Aguilar]] || 17/23, 204 yards, TD, 2 INT
+|-
+| Rushing || [[DeSean Bishop]] || 16 carries, 80 yards, TD
+|-
+| Receiving || [[Chris Brazzell II]] || 3 receptions, 65 yards
+|}
+{{Clear}}
+
+===at Florida (rivalry)===
+{{see also|2025 Florida Gators football team|Florida–Tennessee football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 20 Tennessee Volunteers (7–3) at Florida Gators (3–7) – Game summary
+|date={{tooltip|November 22|Saturday}}
+|time=7:30 p.m.
+|road=No. 20 Volunteers
+|R1= 14|R2= 17|R3= 0|R4=0
+|home=Gators
+|H1= 0|H2= 0|H3= 3|H4=8
+|stadium=[[Ben Hill Griffin Stadium]] • [[Gainesville, Florida]]
+|attendance=90,465
+|weather=Sunny • '''Temperature''': {{convert|82|°F|°C}}
+|referee=Daniel Gautreaux
+|TV=ABC
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst) and Holly Rowe (sideline)
+|reference=
+|scoring=
+;First quarter
+*TENN – Ethan Davis 23-yard pass from Joey Aguilar (Max Gilbert kick), 11:28. ''Volunteers 7–0. '''Drive: 9 plays, 75 yards, 3:32.'''''
+*TENN – DeSean Bishop 1-yard run (Max Gilbert kick), 5:33. ''Volunteers 14–0. '''Drive: 7 plays, 60 yards, 3:13.'''''
+;Second quarter
+*TENN – DeSean Bishop 1-yard run (Max Gilbert kick), 13:08. ''Volunteers 21–0. '''Drive: 12 plays, 67 yards, 6:00.'''''
+*TENN – Star Thomas 1-yard run (Max Gilbert kick), 9:14. ''Volunteers 28–0. '''Drive: 4 plays, 46 yards, 1:49.'''''
+*TENN – Max Gilbert 26-yard field goal, 0:00. ''Volunteers 31–0. '''Drive: 8 plays, 72 yards, 1:15.'''''
+;Third quarter
+*FLA – Trey Smack 46-yard field goal, 2:04. ''Volunteers 31–3. '''Drive: 13 plays, 71 yards, 8:00.'''''
+;Fourth quarter
+*FLA – Jadan Baugh 33-yard pass from DJ Lagway (DJ Lagway-Tony Livingston pass), 8:15. ''Volunteers 31–11. '''Drive: 7 plays, 68 yards, 3:29.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=white}}"|TENN!!style="{{CollegePrimaryStyle|Florida Gators|color=white}}"|FLA
+|-
+| First downs || 28 || 15
+|-
+| Plays–yards || 73–452 || 47–261
+|-
+| Rushes–yards || 51–248 || 30–145
+|-
+| Passing yards || 204 || 116
+|-
+| Passing: comp–att–int || 17-22-0 || 11-17-0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 35:42 || 24:18
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=white}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+| 17/22, 204 yards, TD
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 24 carries, 116 yards, 2 TD
+|-
+| Receiving
+| Ethan Davis
+| 5 receptions, 72 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Florida Gators|color=white}}| Florida
+| Passing
+| DJ Lagway
+| 11/17, 116 yards, TD
+|-
+| Rushing
+| Jadan Baugh
+| 18 carries, 96 yards
+|-
+| Receiving
+| Jadan Baugh
+| 2 receptions, 35 yards, TD
+|}
+{{Clear}}
+
+===vs No. 14 Vanderbilt (rivalry)===
+{{see also|2025 Vanderbilt Commodores football team|Tennessee–Vanderbilt football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Tennessee Volunteers|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 14 Vanderbilt Commodores (9–2) at No. 19 Tennessee Volunteers (8–3) – Game summary
+|date={{tooltip|November 29|Saturday}}
+|time=3:30 p.m.
+|road='''No. 14 Commodores'''
+|R1= 7|R2= 14|R3= 10|R4= 14
+|home=No. 19 Volunteers
+|H1= 7|H2= 14|H3= 0|H4= 3
+|stadium= Neyland Stadium • Knoxville, Tennessee
+|attendance= 101,914
+|weather=Partly Cloudy • '''Temperature''': {{convert|43|°F|°C}}
+|referee=David Smith
+|TV=ESPN
+|TVAnnouncers=Tom Hart (play-by-play), Jordan Rodgers (analyst) and Cole Cubelic (sideline)
+|reference=
+|scoring=
+;First quarter
+*TENN – DeSean Bishop 2-yard run (Max Gilbert kick), 3:49. ''Volunteers 7–0. '''Drive: 12 plays, 80 yards, 4:35.'''''
+*VAN – Sedrick Alexander 28-yard run (Brock Taylor kick), 0:59. ''Tied 7–7. '''Drive: 6 plays, 75 yards, 2:50.'''''
+;Second quarter
+*VAN – Makhilyn Young 3-yard run (Brock Taylor kick), 11:39. ''Commodores 14–7. '''Drive: 4 plays, 78 yards, 2:14.'''''
+*TENN – Chris Brazzell II 52-yard pass from Joey Aguilar (Max Gilbert kick), 10:34. ''Tied 14–14. '''Drive: 4 plays, 75 yards, 1:05.'''''
+*TENN – DeSean Bishop 35-yard run (Max Gilbert kick), 7:51. ''Volunteers 21–14. '''Drive: 7 plays, 63 yards, 2:35.'''''
+*VAN – Tre Richardson 6-yard pass from Diego Pavia (Brock Taylor kick), 0:12. ''Tied 21–21. '''Drive: 7 plays, 52 yards, 3:12.'''''
+;Third quarter
+*VAN – Sedrick Alexander 5-yard run (Brock Taylor kick), 8:25. ''Commodores 28–21. '''Drive: 11 plays, 75 yards, 6:35.'''''
+*VAN – Brock Taylor 35-yard field goal, 2:12. ''Commodores 31–21. '''Drive: 8 plays, 58 yards, 5:11.'''''
+;Fourth quarter
+*TENN – Max Gilbert 25-yard field goal, 12:31. ''Commodores 31–24. '''Drive: 15 plays, 68 yards, 4:41.'''''
+*VAN – Diego Pavia 24-yard run (Brock Taylor kick), 8:55. ''Commodores 38–24. '''Drive: 7 plays, 70 yards, 3:30.'''''
+*VAN – Sedrick Alexander 39-yard run (Brock Taylor kick), 5:10. ''Commodores 45–24. '''Drive: 3 plays, 50 yards, 1:34.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Vanderbilt Commodores}}"|VAN!!style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}"|TENN
+|-
+| First downs || 27 || 21
+|-
+| Plays–yards || 65–579 || 75–382
+|-
+| Rushes–yards || 37–314 || 31–83
+|-
+| Passing yards || 265 || 299
+|-
+| Passing: comp–att–int || 18-28-2 || 29-44-0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 34:59 || 25:01
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Vanderbilt Commodores}}| Vanderbilt
+| Passing
+| [[Diego Pavia]]
+|18-28, 268 yards, TD, 2 INT
+|-
+| Rushing
+|Diego Pavia
+|20 carries, 165 yards, TD
+|-
+| Receiving
+| [[Junior Sherrill]]
+|3 receptions, 76 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Tennessee Volunteers|color=black}}| Tennessee
+| Passing
+| [[Joey Aguilar]]
+|29-44, 299 yards, TD
+|-
+| Rushing
+| [[DeSean Bishop]]
+| 20 carries, 97 yards, 2 TD
+|-
+| Receiving
+| [[Chris Brazzell II]]
+| 6 receptions, 91 yards, TD
+|}
+{{Clear}}
+
+===vs. Illinois (Music City Bowl)===
+{{see also|2025 Illinois Fighting Illini football team|2025 Music City Bowl}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}; text-align:center;
+|state=collapsed
+|title=2025 Liberty Mutual Music City Bowl<br>Tennessee Volunteers (8-4) vs. Illinois Fighting Illini (8-4) – Game summary
+|date={{tooltip|December 30|Tuesday}}
+|time=5:30 p.m. EST
+|road=Volunteers
+|R1=7 |R2=0 |R3=7 |R4=14
+|home='''Fighting Illini'''
+|H1=7 |H2=3 |H3=14 |H4=6
+|stadium= [[Nissan Stadium (Nashville)|Nissan Stadium]] • [[Nashville, Tennessee|Nashville, TN]]
+|attendance=52,815
+|weather=Clear • '''Temperature''': {{convert|34|F|C}} • '''Wind''': {{convert|7|mph|kph|abbr=on}} northwest
+|referee=Riley Johnson (ACC)
+|TV=ESPN
+|TVAnnouncers=Tom Hart (play-by-play), Jordan Rodgers (analyst) and Cole Cubelic (sideline)
+|reference=<ref>{{cite web | title=Altmeyer accounts for 2 TD, Olano kicks winner as Illinois beats Tennessee 30-28 in Music City Bowl | website=AP News | date=2025-12-31 | url=https://apnews.com/article/tennessee-illinois-music-city-bowl-game-football-score-5f7a7da05aa20d1941997d266be4331b | access-date=2025-12-31}}</ref>
+|scoring=
+;First quarter
+*(5:16) TENN – Joey Aguilar 7-yard run (Max Gilbert kick) (''11 plays, 67 yards, 4:59; '''TENN 7–0''''')
+*(0:36) ILL – Justin Bowick 18-yard pass from [[Luke Altmayer]] (David Olano kick) (''9 plays, 75 yards, 5:40; '''7–7''''')
+;Second quarter
+*(0:21) ILL – David Olano 30-yard field goal (''12 plays, 67 yards, 3:07; '''ILL 10–7''''')
+;Third quarter
+*(0:21) ILL – Leon Lowery Jr. fumble recovery (David Olano kick) ('''''ILL 17–7''''')
+*(7:31) TENN – DeSean Bishop 1-yard run (Max Gilbert kick) (''9 plays, 75 yards, 4:17; '''ILL 17–14''''')
+*(2:41) TENN – Luke Altmayer 2-yard run (David Olano kick) (''8 plays, 68 yards, 4:44; '''ILL 24–14''''')
+;Fourth quarter
+*(11:40) TENN – DeSean Bishop 12-yard run (Max Gilbert kick) (''14 plays, 79 yards, 5:52; '''ILL 24–21''''')
+*(5:14) ILL – David Olano 28-yard field goal (''12 plays, 65 yards, 6:26; '''ILL 27–21''''')
+*(4:58) TENN – Joakim Dodson 94-yard kickoff return (Max Gilbert kick) (''1 plays, 94 yards, 0:00; '''TENN 28–27''''')
+*(0:03) ILL – David Olano 29-yard field goal (''13 plays, 65 yards, 4:58; '''ILL 30–28''''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}"|TENN!!style="{{CollegePrimaryStyle|Illinois Fighting Illini}}"|ILL
+|-
+| First downs || 18 || 27
+|-
+| Plays–yards || 55–278 || 73–417
+|-
+| Rushes–yards || 37–157 || 39–221
+|-
+| Passing yards || 121 || 196
+|-
+| Passing: Comp–Att–Int || 14–18–0 || 20–34–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 24:14 || 35:46
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Tennessee Volunteers|color=black}}; text-align:center;"|'''Tennessee''' || Passing || Joey Aguilar || 14/18, 121 yards 
+|-
+| Rushing || DeSean Bishop || 19 carries, 93 yards
+|-
+| Receiving || [[Mike Matthews (wide receiver)|Mike Matthews]] || 3 receptions, 43 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Illinois Fighting Illini}}; text-align:center;"|'''Illinois''' || Passing || [[Luke Altmyer]] || 20/33, 196 yards, TD
+|-
+| Rushing || [[Aidan Laughery]] || 13 carries, 77 yards
+|-
+| Receiving || [[Hudson Clement]] || 3 receptions, 48 yards
+|}
+{{Clear}}
+
+==Roster==
+{{American football roster/Header|year=2025|team=Tennessee Volunteers|teamcolors=f
+|offensive_players=
+{{American football roster/Player|num=0|class=So|first=Ethan|last=Davis|pos=TE|rs=y}}
+{{American football roster/Player|num=1|class=Fr|first=Travis|last=Smith Jr.|pos=WR|rs=}}
+{{American football roster/Player|num=2|class=So|first=Peyton|last=Lewis|link=y|pos=RB}}
+{{American football roster/Player|num=3|class=Fr|first=Jack|last=Van Dorselaer|pos=TE}}
+{{American football roster/Player|num=4|class=So|first=Mike|last=Matthews|pos=WR|link=y|dab=Mike Matthews (wide receiver)}}
+{{American football roster/Player|num=5|class=Fr|first=Radarious|last=Jackson|pos=WR}}
+{{American football roster/Player|num=6|class=Gr|first=Joey|last=Aguilar|pos=QB|link=y}}
+{{American football roster/Player|num=7|class=Fr|first=DaSaahn|last=Brame|pos=TE}}
+{{American football roster/Player|num=9|class=Sr|first=Star|last=Thomas|pos=RB|link=y}}
+{{American football roster/Player|num=12|class=Fr|first=Jake|last=Merklinger|link=y|pos=QB|rs=y}}
+{{American football roster/Player|num=13|class=Fr|first=Mason|last=Phillips|link=|pos=QB}}
+{{American football roster/Player|num=14|class=Fr|first=Braylon|last=Staley|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=15|class=Fr|first=George|last=MacIntyre|dab=George MacIntyre (quarterback)|pos=QB|link=y}}
+{{American football roster/Player|num=17|class=Jr|first=Chris|last=Brazzell II|link=y|pos=WR|rs=y}}
+{{American football roster/Player|num=18|class=So|first=DeSean|last=Bishop|pos=RB|link=y|rs=y}}
+{{American football roster/Player|num=19|class=Fr|first=Daune|last=Morris|pos=RB|link=y}}
+{{American football roster/Player|num=20|class=Fr|first=Justin|last=Baker|pos=RB}}{{American football roster/Player|num=24|class=Jr|first=Hunter|last=Barnes|pos=RB|rs=y}}
+{{American football roster/Player|num=26|class=Jr|first=Carson|last=Whitehead|pos=WR|rs=y}}
+{{American football roster/Player|num=29|class=So|first=Jack-Henry|last=Jakobik|pos=WR|rs=y}}
+{{American football roster/Player|num=35|class=Fr|first=Ben|last=Petermann|pos=WR}}
+{{American football roster/Player|num=36|class=So|first=Nathan|last=Roberts|pos=WR|rs=y}}
+{{American football roster/Player|num=39|class=Fr|first=Malcolm|last=Kinzer|pos=WR|rs=y}}
+{{American football roster/Player|num=40|class=Sr|first=Seamus|last=Meagher|pos=TE}}
+{{American football roster/Player|num=42|class=Fr|first=Braylon|last=Harmon|pos=WR|rs=y}}
+{{American football roster/Player|num=50|class=Fr|first=William|last=Satterwhite|pos=OL|rs=y}}
+{{American football roster/Player|num=51|class=Fr|first=Jeremias|last=Heard|pos=OL|rs=y}}
+{{American football roster/Player|num=53|class=Jr|first=Lance|last=Heard|pos=OL|link=y}}
+{{American football roster/Player|num=55|class=Fr|first=Antoni|last=Ogumoro|pos=OL}}
+{{American football roster/Player|num=56|class=So|first=Sam|last=Pendleton|pos=OL|rs=y}}
+{{American football roster/Player|num=58|class=Fr|first=Nic|last=Moore|pos=OL}}
+{{American football roster/Player|num=59|class=Fr|first=Charlie|last=Powell III|pos=OL}}
+{{American football roster/Player|num=65|class=Fr|first=Michael|last=Kostantonov|pos=OL|rs=y}}
+{{American football roster/Player|num=68|class=Fr|first=Bennett|last=Warren|pos=OL|rs=y}}
+{{American football roster/Player|num=69|class=Jr|first=Gus|last=Hill|pos=OL|rs=y}}
+{{American football roster/Player|num=70|class=Fr|first=David|last=Sanders Jr.|pos=OL}}
+{{American football roster/Player|num=71|class=Fr|first=Max|last=Anderson|pos=OL|rs=y}}
+{{American football roster/Player|num=72|class=Fr|first=Jesse|last=Perry|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=73|class=Jr|first=Brian|last=Grant|pos=OL|rs=y}}
+{{American football roster/Player|num=74|class=So|first=Shamurad|last=Umarov|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=Jr|first=Wendell|last=Moe Jr.|pos=OL|link=y}}
+{{American football roster/Player|num=78|class=Fr|first=Gage|last=Ginther|pos=OL|rs=y}}
+{{American football roster/Player|num=81|class=Fr|first=Amari|last=Jefferson|pos=WR|rs=y}}
+{{American football roster/Player|num=83|class=Jr|first=Trey|last=Weary|pos=WR|rs=y}}
+{{American football roster/Player|num=84|class=Jr|first=Tommy|last=Winton III|pos=WR|rs=y}}
+{{American football roster/Player|num=86|class=Fr|first=Cole|last=Harrison|pos=TE|rs=y}}
+{{American football roster/Player|num=87|class=Sr|first=Miles|last=Kitselman|pos=TE|link=y}}
+{{American football roster/Player|num=88|class=Jr|first=Deon|last=Hardin|pos=WR}}
+{{American football roster/Player|num=89|class=Fr|first=Joakim|last=Dodson|pos=WR}}
+<!--{{American football roster/Player|num=44|class=Sr|first=Luke|last=Shouse|pos=TE|rs=y}}
+{{American football roster/Player|num=59|class=So|first=Masai|last=Reddick|pos=OL|rs=y}}-->
+|defensive_players=
+{{American football roster/Player|num=0|class=Sr|first=William|last=Wright|pos=DB|rs=y}}
+{{American football roster/Player|num=1|class=Jr|first=Rickey|last=Gibson III|pos=DB}}
+{{American football roster/Player|num=2|class=Sr|first=Andre|last=Turrentine|pos=DB|rs=y}}
+{{American football roster/Player|num=3|class=Jr|first=Jermod|last=McCoy|pos=DB|link=y}}
+{{American football roster/Player|num=4|class=Jr|first=Jourdan|last=Thomas|pos=DB|rs=y}}
+{{American football roster/Player|num=6|class=Sr|first=Jalen|last=McMurray|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=7|class=Jr|first=Arion|last=Carter|pos=LB|link=y}}
+{{American football roster/Player|num=8|class=So|first=Colton|last=Hood|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=9|class=Fr|first=Mariyon|last=Dye|pos=DL|link=y}}
+{{American football roster/Player|num=10|class=So|first=Kaleb|last=Beasley|pos=DB|link=y}}
+{{American football roster/Player|num=11|class=Fr|first=Jordan|last=Burns|pos=LB|rs=y}}
+{{American football roster/Player|num=12|class=Fr|first=Jaedon|last=Harmon|pos=LB}}
+{{American football roster/Player|num=13|class=Fr|first=Edwin|last=Spillman|pos=LB|rs=y|link=y}}
+{{American football roster/Player|num=15|class=So|first=Edrees|last=Farooq|pos=DB|link=y}}
+{{American football roster/Player|num=18|class=So|first=Tyree|last=Weathersby|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=19|class=Sr|first=Joshua|last=Josephs|pos=DL|link=y}}
+{{American football roster/Player|num=20|class=Sr|first=Bryson|last=Eason|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=22|class=Jr|first=Jeremiah|last=Telander|pos=LB|link=y}}
+{{American football roster/Player|num=23|class=So|first=Boo|last=Carter|pos=DB|link=y}}
+{{American football roster/Player|num=24|class=Fr|first=Dylan|last=Lewis|pos=DB}}
+{{American football roster/Player|num=25|class=Fr|first=Timothy|last=Merritt|pos=DB}}
+{{American football roster/Player|num=26|class=Fr|first=Sidney|last=Walton|pos=DB}}
+{{American football roster/Player|num=27|class=Fr|first=Ty|last=Redmond|pos=DB|link=y}}
+{{American football roster/Player|num=28|class=Fr|first=Marcus|last=Goree Jr.|pos=DB|rs=y}}
+{{American football roster/Player|num=29|class=So|first=Jordan|last=Ross|pos=DL}}
+{{American football roster/Player|num=30|class=Jr|first=Jamal|last=Wallace|pos=DL|rs=y}}
+{{American football roster/Player|num=31|class=Jr|first=Caleb|last=Herring|pos=DL}}
+{{American football roster/Player|num=33|class=Jr|first=Ben|last=Bolton|pos=LB|rs=y}}
+{{American football roster/Player|num=34|class=So|first=Emmanuel|last=Okoye|pos=DL|rs=y}}
+{{American football roster/Player|num=35|class=Fr|first=Carson|last=Gentle|pos=DL|rs=y}}
+{{American football roster/Player|num=36|class=Fr|first=Tre|last=Poteat|pos=DB}}
+{{American football roster/Player|num=37|class=Sr|first=Montrell|last=Bandy|pos=DB|rs=y}}
+{{American football roster/Player|num=38|class=Jr|first=Andre|last=Stewart|pos=DB|rs=y}}
+{{American football roster/Player|num=39|class=Fr|first=Jayden|last=Loftin|pos=DL}}
+{{American football roster/Player|num=40|class=Fr|first=Colin|last=Brazzell|pos=DB|rs=y}}
+{{American football roster/Player|num=41|class=Fr|first=Jadon|last=Perlotte|pos=LB}}
+{{American football roster/Player|num=42|class=Sr|first=Tyre|last=West|pos=DL|link=y}}
+{{American football roster/Player|num=43|class=Fr|first=Jackson|last=Mathews|pos=DB|rs=y}}
+{{American football roster/Player|num=44|class=Fr|first=Steele|last=Katina|pos=DB|rs=y}}
+{{American football roster/Player|num=46|class=Fr|first=Christian|last=Gass|pos=DL}}
+{{American football roster/Player|num=47|class=Fr|first=Isaiah|last=Campbell|pos=DL}}
+{{American football roster/Player|num=50|class=Fr|first=Ryan|last=Scott|pos=LB|rs=y}}
+{{American football roster/Player|num=51|class=Sr|first=Jaxson|last=Moi|pos=DL}}
+{{American football roster/Player|num=53|class=Jr|first=Daevin|last=Hobbs|pos=DL}}
+{{American football roster/Player|num=55|class=Fr|first=Brenden|last=Anes|pos=LB}}
+{{American football roster/Player|num=56|class=Fr|first=Kellen|last=Lindstrom|pos=DL|rs=y}}
+{{American football roster/Player|num=57|class=Fr|first=Grier|last=Short|pos=LB|rs=y}}
+{{American football roster/Player|num=58|class=Fr|first=Herb|last=Gray|pos=DL|rs=y}}
+{{American football roster/Player|num=59|class=Sr|first=Tim|last=Amet|pos=DL|rs=y}}
+{{American football roster/Player|num=87|class=Jr|first=Joshua|last=Helsdon|pos=DL|rs=y}}
+{{American football roster/Player|num=89|class=Jr|first=Mike|last=Bethea|pos=DL|rs=y}}
+{{American football roster/Player|num=90|class=Sr|first=Dominic|last=Bailey|pos=DL|rs=y}}
+{{American football roster/Player|num=94|class=So|first=Nathan|last=Robinson|pos=DL|rs=y}}
+{{American football roster/Player|num=96|class=Fr|first=Isaiah|last=Inge|pos=DL|rs=y}}
+{{American football roster/Player|num=97|class=Fr|first=Ethan|last=Utley|pos=DL}}
+{{American football roster/Player|num=99|class=Fr|first=Charles|last=House III|pos=DL}}
+<!--{{American football roster/Player|num=46|class=Jr|first=Cody|last=Duncan|pos=LB|rs=y}}-->
+|special_teams_players=
+{{American football roster/Player|num=48|class=Jr|first=Bennett|last=Brady|pos=LS|rs=y}}
+{{American football roster/Player|num=90|class=So|first=Max|last=Gilbert|pos=PK|rs=y}}
+{{American football roster/Player|num=93|class=Fr|first=Grady|last=Dangerfield|pos=PK}}
+{{American football roster/Player|num=94|class=Jr|first=Josh|last=Turbyville|pos=P/PK|rs=y}}
+{{American football roster/Player|num=98|class=Jr|first=Jackson|last=Ross|pos=P|rs=y}}
+<!--{{American football roster/Player|num=41|class=Jr|first=JT|last=Carver|pos=PK|rs=y}}
+{{American football roster/Player|num=47|class=Sr|first=Matthew|last=Salansky|pos=LS|rs=y}}
+{{American football roster/Player|num=58|class=Fr|first=Marshall|last=Box|pos=LS}}-->
+}}
+{{American football roster/Footer|roster_url=https://utsports.com/sports/football/roster/2025
+|head_coach=
+*[[Josh Heupel]]
+|asst_coach=
+*Alec Abeln – ''Tight ends''
+*[[Tim Banks]] – ''Defensive coordinator''
+*Evan Crabtree – ''Special teams coordinator''
+*[[Glen Elarbee]] – ''Offensive line''
+*Rodney Garner – ''Defensive line''
+*[[Joey Halzle]] – ''Offensive coordinator/Quarterbacks''
+*Levorn Harbin – ''Outside linebackers''
+*[[William Inge (American football)|William Inge]] – ''Linebackers''
+*[[Willie Martinez (American football)|Willie Martinez]] – ''Secondary''
+*Kelsey Pope – ''Wide receivers''
+*De'Rail Sims – ''Running backs''
+*[[Maxwell Thurmond|Max Thurmond]] – ''Senior offensive analyst''
+|access-date=
+}}
+
+==References==
+{{Reflist}}
+
+{{Tennessee Volunteers football navbox}}
+
+[[Category:2025 Southeastern Conference football season|Tennessee]]
+[[Category:Tennessee Volunteers football seasons]]
+[[Category:2025 in sports in Tennessee|Tennessee Volunteers football]]

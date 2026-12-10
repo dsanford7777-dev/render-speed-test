@@ -1,0 +1,1616 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=December 2025}}
+{{Infobox college sports team season
+| year = 2025
+| team = New Mexico Lobos
+| sport = football
+| image = New Mexico Lobos wordmark.svg
+| image_size = 150
+| conference = [[Mountain West Conference]]
+| short_conf = MW
+| record = 9–4
+| conf_record = 6–2
+| head_coach = [[Jason Eck]]
+| hc_year= 1st
+| off_coach = [[Luke Schleusner]]
+| oc_year = 1st
+| off_scheme = [[Spread offense|Pro spread]]
+| def_coach = [[Spence Nowinsky]]
+| dc_year = 1st
+| def_scheme = [[Nickel defense|4–2–5]]
+| captain = 
+| stadium = [[University Stadium (Albuquerque)|University Stadium]]
+| bowl = [[2025 Rate Bowl|Rate Bowl]]
+| bowl_result = L 17–20<sup>OT</sup> vs. [[2025 Minnesota Golden Gophers football team|Minnesota]]
+}}
+{{2025 Mountain West Conference football standings}}
+The '''2025 New Mexico Lobos football team''' represented the [[University of New Mexico]] as a member of the [[Mountain West Conference]] (MW) during the [[2025 NCAA Division I FBS football season]]. Led by first-year head coach [[Jason Eck]], the Lobos played home games at [[University Stadium (Albuquerque)|University Stadium]] in [[Albuquerque, New Mexico]].
+
+With a 40–35 victory over [[2025 UNLV Rebels football team|UNLV]] on November 1, the Lobos became bowl eligible for the first time since the [[2016 New Mexico Lobos football team|2016 season]].<ref>{{cite web |publisher=[[KOB (TV)|KOB]] |url=https://www.kob.com/new-mexico/lobos-defeat-unlv-to-become-bowl-eligible/ |title=UNM Lobos defeat UNLV Rebels to become bowl eligible |date=November 1, 2025 |access-date=November 15, 2025}}</ref>
+
+Hired in December 2024, Eck was previously the head coach at the [[2024 Idaho Vandals football team|University of Idaho]], and led the [[Idaho Vandals football|Vandals]] to the FCS playoffs in all three seasons.
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = AP (and [[2025 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]], after November 5) -
+| timezone = Mountain
+
+|{{CFB schedule entry
+| date = August 30
+| time = 5:30 p.m.
+| w/l = l 
+| nonconf = y
+| away = y
+| opprank = 14
+| opponent = [[2025 Michigan Wolverines football team|Michigan]]
+| site_stadium = [[Michigan Stadium]]
+| site_cityst = [[Ann Arbor, Michigan|Ann Arbor, MI]]
+| tv = [[College Football on NBC Sports|NBC]]
+| score = 17–34
+| attend = 110,648
+}}
+|{{CFB schedule entry
+| date = September 6
+| time = 1:00 p.m.
+| w/l = w
+| nonconf = y
+| opponent = [[2025 Idaho State Bengals football team|Idaho State]]
+| site_stadium = [[University Stadium (Albuquerque)|University Stadium]]
+| site_cityst = [[Albuquerque, New Mexico|Albuquerque, NM]]
+| tv = [[Altitude Sports and Entertainment|Altitude]]
+| score = 32–22
+| attend = 17,639
+}}
+|{{CFB schedule entry
+| date = {{tooltip|September 12|Friday}}
+| time = 8:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| opponent = [[2025 UCLA Bruins football team|UCLA]]
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| tv = [[Big Ten Network|BTN]]
+| score = 35–10
+| attend = 31,163
+}}
+|{{CFB schedule entry
+| date = September 27
+| time = 2:00 p.m.
+| w/l = w
+| nonconf = y
+| opponent = [[2025 New Mexico State Aggies football team|New Mexico State]]
+| site_stadium = University Stadium
+| site_cityst = Albuquerque, NM
+| gamename = [[Rio Grande Rivalry (football)|Rio Grande Rivalry]]
+| tv = Altitude
+| score = 38–20
+| attend = 37,440
+}}
+|{{CFB schedule entry
+| date = {{tooltip|October 3|Friday}}
+| time = 8:00 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 San Jose State Spartans football team|San Jose State]]
+| site_stadium = [[CEFCU Stadium]]
+| site_cityst = [[San Jose, California|San Jose, CA]]
+| tv = [[Fox College Football|FS1]]
+| score = 28–35
+| attend = 12,109
+}}
+|{{CFB schedule entry
+| date = October 11
+| time = 7:45 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Boise State Broncos football team|Boise State]]
+| site_stadium = [[Albertsons Stadium]]
+| site_cityst = [[Boise, Idaho|Boise, ID]]
+| tv = FS1
+| score = 25–41
+| attend = 32,982
+}}
+|{{CFB schedule entry
+| date = October 18
+| time = 7:45 p.m.
+| w/l = w
+| opponent = [[2025 Nevada Wolf Pack football team|Nevada]]
+| opprank =
+| site_stadium = University Stadium
+| site_cityst = Albuquerque, NM
+| tv = FS1
+| score = 24–22
+| attend = 18,233
+}}
+|{{CFB schedule entry
+| date = October 25
+| time = 1:00 p.m.
+| w/l = w
+| opponent = [[2025 Utah State Aggies football team|Utah State]]
+| site_stadium = University Stadium
+| site_cityst = Albuquerque, NM
+| tv = Altitude 
+| score = 33–14
+| attend = 20,097
+}}
+|{{CFB schedule entry
+| date = November 1
+| time = 1:00 p.m.
+| w/l = w
+| away = y
+| opponent = [[2025 UNLV Rebels football team|UNLV]]
+| site_stadium = [[Allegiant Stadium]]
+| site_cityst = [[Paradise, Nevada|Paradise, NV]]
+| tv = MW Network 
+| score = 40–35
+| attend = 25,972
+}}
+|{{CFB schedule entry
+| date = November 15
+| time = 1:00 p.m.
+| w/l = w
+| opponent = [[2025 Colorado State Rams football team|Colorado State]]
+| opprank =
+| site_stadium = University Stadium
+| site_cityst = Albuquerque, NM
+| tv = Altitude
+| score = 20–17
+| attend = 27,526
+}}
+|{{CFB schedule entry
+| date = November 22
+| time = 5:00 p.m.
+| w/l = w
+| away = y
+| opponent = [[2025 Air Force Falcons football team|Air Force]]
+| site_stadium = [[Falcon Stadium]]
+| site_cityst = [[Air Force Academy, Colorado|Air Force Academy, CO]]
+| tv = [[CBSSN]]
+| score = 20–3
+| attend = 20,218
+}}
+|{{CFB schedule entry
+| date = {{tooltip|November 28|Friday}}
+| time = 1:30 p.m.
+| w/l = w
+| opponent = [[2025 San Diego State Aztecs football team|San Diego State]]
+| site_stadium = University Stadium
+| site_cityst = Albuquerque, NM
+| tv = CBSSN
+| score = 23–17
+| overtime = 2OT
+| attend = 30,575
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|December 26, 2025}}
+| time = 2:30 p.m.
+| w/l = l
+| neutral = y
+| opponent = [[2025 Minnesota Golden Gophers football team|Minnesota]]
+| nonconf = y
+| site_stadium = [[Chase Field]]
+| site_cityst = [[Phoenix, Arizona|Phoenix, AZ]]
+| gamename = [[2025 Rate Bowl|Rate Bowl]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 17–20
+| overtime = OT
+| attend = 27,439
+}}
+}}
+<ref>{{cite web |author=<!--Not stated--> |title=New Mexico Lobos Schedule 2025 |url=https://www.espn.com/college-football/team/schedule/_/id/167/season/2025 |publisher=[[ESPN]] |access-date=August 7, 2025 }}</ref><ref>{{cite web |author=<!--Not stated--> |title=2025 New Mexico Lobos Schedule and Results |url=https://www.sports-reference.com/cfb/schools/new-mexico/2025-schedule.html |website=College Football at Sports-Reference.com |publisher=[[Sports Reference]] |access-date=August 7, 2025 }}</ref><ref>{{cite web |author=<!--Not stated--> |title=2025-26 Football Schedule |url=https://golobos.com/sports/football/schedule/season/2025-26/ |publisher=[[University of New Mexico]] |access-date=August 7, 2025 }}</ref>
+
+==Preseason==
+===Mountain West media poll===
+The Mountain West's preseason prediction poll was released on July 16, 2025. New Mexico was predicted to finish 11th in the conference.<ref>{{cite web |url=https://themw.com/news/2025/07/16/2025-mountain-west-football-preseason-poll-players-of-the-year/ |title=2025 Mountain West Football Preseason Poll & Players of the Year |date=July 16, 2025 |access-date=July 29, 2025}}</ref>
+
+==Game summaries==
+===at No. 14 Michigan===
+{{See also|2025 Michigan Wolverines football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (0–0) at No. 14 Michigan Wolverines (0–0) – Game summary
+|date={{tooltip|August 30|Saturday}}
+|time= 5:30 p.m. [[Mountain Time Zone|MDT]]
+|road=Lobos
+|R1=0|R2=10|R3=7|R4=0
+|home='''No. 14 Wolverines'''
+|H1=7|H2=14|H3=14|H4=7
+|stadium=[[Michigan Stadium]] • [[Ann Arbor, Michigan|Ann Arbor, MI]]
+|attendance= 110,648
+|weather = {{convert|70|F|C}}, clear, NE {{convert|2|mph|km/h}}
+|referee= Chris Coyte
+|TV=[[College Football on NBC Sports|NBC]]
+|TVAnnouncers=[[Noah Eagle]] (play-by-play), [[Todd Blackledge]] (analyst), and [[Kathryn Tappen]] (sideline)
+|scoring=
+;First quarter
+*(12:57) MICH – [[Justice Haynes]] 56-yard run, [[Dominic Zvada]] kick (''Drive: 6 plays, 78 yards, 1:57; '''Michigan 7–0''''')
+*(4:26) MICH – Justice Haynes 5-yard run, Dominic Zvada kick (''Drive: 13 plays, 73 yards, 6:46; '''Michigan 14–0''''')
+;Second quarter
+*(8:21) MICH – Dominic Zvada 21-yard field goal (''Drive: 5 plays, 14 yards, 1:54; '''Michigan 17–0''''')
+*(2:23) UNM – Dorian Thomas 9-yard pass from DJ McKinney, [[Luke Drzewiecki]] kick (''Drive: 12 plays, 82 yards, 5:55; '''Michigan 17–7''''')
+*(1:56) UNM – Luke Drzewiecki 44-yard field goal (''Drive: 4 plays, 2 yards, 0:22; '''Michigan 17–10''''')
+*(0:25) MICH – [[Marlin Klein]] 15-yard pass from [[Bryce Underwood]], Dominic Zvada kick (''Drive: 8 plays, 75 yards, 1:31; '''Michigan 24–10''''')
+;Third quarter
+*(10:19) MICH – Dominic Zvada 39-yard field goal (''Drive: 9 plays, 73 yards, 2:47; '''Michigan 27–10''''')
+*(1:40) UNM – Dorian Thomas 3-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 15 plays, 75 yards, 8:39; '''Michigan 27–17''''')
+;Fourth quarter
+*(10:14) MICH – Justice Haynes 1-yard run, Dominic Zvada kick (''Drive: 6 plays, 80 yards, 3:16; '''Michigan 34–17''''')
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM!!style="{{CollegePrimaryStyle|Michigan Wolverines}}"|MICH
+|-
+| First downs || 21 || 20
+|-
+| Plays–yards || 76–267 || 63–452
+|-
+| Rushes–yards || 28–50 || 32–201
+|-
+| Passing yards || 217 || 251
+|-
+| Passing: comp–att–int || 32–48–3 || 21–31–0
+|-
+| Turnovers || 3 || 1
+|-
+| Time of possession || 33:02 || 26:58
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}| New Mexico
+| Passing
+| Jack Layne
+| 31/47, 208 yards, TD, 3 INT
+|-
+| Rushing
+| Scottre Humphrey
+| 10 carries, 33 yards
+|-
+| Receiving
+| Dorian Thomas
+| 10 receptions, 71 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Michigan Wolverines}}| Michigan
+| Passing
+| [[Bryce Underwood]]
+| 21/31, 251 yards, TD
+|-
+| Rushing
+| [[Justice Haynes]]
+| 16 carries, 159 yards, 3 TD
+|-
+| Receiving
+| [[Marlin Klein]]
+| 6 receptions, 93 yards, TD
+|}
+{{Clear}}
+
+===Idaho State (FCS)===
+{{See also|2025 Idaho State Bengals football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= Idaho State Bengals (FCS) (0–2) at New Mexico Lobos (0–1) – Game summary
+|date={{tooltip|September 6|Saturday}}
+|time=1:00 p.m. MDT
+|road=Bengals {{small|(FCS)}}
+|R1=0|R2=10|R3=6|R4=6
+|home='''Lobos'''
+|H1=7|H2=7|H3=3|H4=15
+|stadium=[[University Stadium (Albuquerque)|University Stadium]] • [[Albuquerque, New Mexico|Albuquerque, NM]]
+|attendance=17,639 
+|weather=
+|referee=Gary Reed
+|TV=[[Altitude Sports and Entertainment|Altitude]]
+|TVAnnouncers=Robert Portnoy (play-by-play) and [[DonTrell Moore]] (analyst)
+|scoring=
+;First quarter
+*UNM – Jack Layne 7-yard run (Luke Drzewiecki kick), 0:21. ''Lobos 7–0. '''Drive: 10 plays, 98 yards, 5:04.'''''
+;Second quarter
+*IDST – Trajan Sinatra 27-yard field goal, 8:56. ''Lobos 7–3. '''Drive: 13 plays, 70 yards, 6:21.'''''
+*UNM – Scottre Humphrey 61-yard run (Luke Drzewiecki kick), 7:34. ''Lobos 14–3. '''Drive: 3 plays, 69 yards, 1:22.'''''
+*IDST – Michael Shulikov 30-yard pass from Davis Harsin (Trajan Sinatra kick), 1:03. ''Lobos 14–10. '''Drive: 6 plays, 67 yards, 1:29.'''''
+;Third quarter
+*IDST – Trajan Sinatra 56-yard field goal, 10:30. ''Lobos 14–13. '''Drive: 6 plays, 16 yards, 2:17.'''''
+*IDST – Trajan Sinatra 33-yard field goal, 5:25. ''Bengals 16–14. '''Drive: 7 plays, 27 yards, 3:23.'''''
+*UNM – Luke Drzewiecki 21-yard field goal, 0:13. ''Lobos 17–16. '''Drive: 9 plays, 45 yards, 5:04.'''''
+;Fourth quarter
+*IDST – Tytan Mason 3-yard run (pass failed), 10:40. ''Bengals 22–17. '''Drive: 11 plays, 75 yards, 4:33.'''''
+*UNM – Damon Bankston 1-yard run (Jack Layne–Dorian Thomas pass), 7:17. ''Lobos 25–22. '''Drive: 9 plays, 70 yards, 3:16.'''''
+*UNM – Scottre Humphrey 1-yard run (Luke Drzewiecki kick), 1:48. ''Lobos 32–22. '''Drive: 9 plays, 58 yards, 3:40.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Idaho State Bengals}}"|IDST !! style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 21 || 20
+|-
+| Total yards || 386 || 371 
+|-
+| Rushes–yards || 31–121 || 40–216 
+|-
+| Passing yards || 265 || 155 
+|-
+| Passing: Comp–Att–Int || 28–39–1 || 13–21–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 30:31 || 29:29 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Idaho State Bengals}}; text-align:center;"|'''Idaho State'''|| Passing || Davis Harsin || 17/26, 181 yards, TD, INT
+|-
+| Rushing || Davis Harsin || 11 carries, 60 yards
+|-
+| Receiving || Michael Shulikov || 4 receptions, 74 yards, TD 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 13/21, 155 yards 
+|-
+| Rushing || Scottre Humphrey || 18 carries, 141 yards, 2 TD 
+|-
+| Receiving || Dorian Thomas || 5 receptions, 56 yards 
+|}
+{{-}}
+
+===at UCLA===
+{{See also|2025 UCLA Bruins football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (1–1) at UCLA Bruins (0–2) – Game summary
+|date={{tooltip|September 12, 2025|Friday}}
+|time=8:00 p.m. MDT
+|road='''Lobos'''
+|R1=7|R2=7|R3=0|R4=21
+|home=Bruins
+|H1=0|H2=7|H3=3|H4=0
+|stadium=[[Rose Bowl (stadium)|Rose Bowl]] • [[Pasadena, California|Pasadena, CA]]
+|attendance= 31,163 
+|weather=Clear • '''Temperature''': {{convert|71|F|C}} • '''Wind''': SW at {{convert|7|mph|km/h}}
+|referee=Ron Snodrass
+|TV=[[Big Ten Network|BTN]]
+|TVAnnouncers= [[Carlo Jimenez]] (play-by-play), [[Brock Vereen]] (analyst), and Drea Avent (sideline)
+|scoring=
+;First quarter
+*(3:10) UNM – Scottre Humphrey 1-yard run, Luke Drzewiecki kick (''Drive: 9 plays, 64 yards, 5:25; '''New Mexico 7–0''''')
+;Second quarter
+*(12:43) UNM – Simon Mapa 8-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 7 plays, 59 yards, 3:56; '''New Mexico 14–0''''')
+*(8:59) UCLA – Titus Mokiao-Atimalala 12-yard pass from Nico Iamaleava, Mateen Bhaghani kick (''Drive: 8 plays, 78 yards, 3:39; '''New Mexico 14–7''''')
+;Third quarter
+*(3:34) UCLA – Mateen Bhaghani 51-yard field goal (''Drive: 5 plays, 26 yards, 3:00; '''New Mexico 14–10''''')
+;Fourth quarter
+*(10:42) UNM – Damon Bankston 2-yard run, Luke Drzewiecki kick (''Drive: 13 plays, 75 yards, 7:52; '''New Mexico 21–10''''')
+*(7:06) UNM – Damon Bankston 43-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 3 plays, 42 yards, 2:07; '''New Mexico 28–10''''')
+*(0:36) UNM – D. J. McKinney 3-yard run, Luke Drzewiecki kick (''Drive: 7 plays, 74 yards, 3:22; '''New Mexico 35–10''''')
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM!!style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}"|UCLA
+|-
+| First downs || 22 || 15
+|-
+| Plays–yards || 63–450 || 56–326
+|-
+| Rushes–yards || 46–298 || 22–109
+|-
+| Passing yards || 152 || 217
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 12–17–0 || 22–34–1
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 36:38 || 23:22
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 12/16, 152 yards, 2 TD
+|-
+| Rushing || Damon Bankston || 15 carries, 154 yards, TD
+|-
+| Receiving || Damon Bankston || 3 receptions, 49 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UCLA Bruins|color=white}}; text-align:center;"|'''UCLA''' || Passing || [[Nico Iamaleava]] || 22/34, 217 yards, TD, INT
+|-
+| Rushing || [[Anthony Woods (American football)|Anthony Woods]] || 10 carries, 64 yards
+|-
+| Receiving || Mikey Matthews || 3 receptions, 67 yards
+|}
+{{-}}
+
+===New Mexico State (Rio Grande Rivalry)===
+{{See also|2025 New Mexico State Aggies football team|Rio Grande Rivalry (football)}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= New Mexico State Aggies (2–1) at New Mexico Lobos (2–1) – Game summary
+|date={{tooltip|September 27|Saturday}}
+|time= 2:00 p.m. MDT
+|road=Aggies
+|R1=7|R2=10|R3=0|R4=3
+|home='''Lobos'''
+|H1=7|H2=7|H3=10|H4=14
+|stadium=University Stadium • Albuquerque, NM
+|attendance= 37,440
+|weather=Cloudy • '''Temperature''': {{convert|71|F|C}} • '''Wind''': SE at {{convert|16|mph|km/h}}
+|referee= Nolan Dumas
+|TV=Altitude
+|TVAnnouncers=Robert Portnoy (play-by-play) and DonTrell Moore (analyst)
+|scoring=
+;First quarter
+*(9:21) NMSU – TJ Pride 34-yard pass from Donovan Faupel, Ryan Hawk kick (''Drive: 3 plays, 49 yards, 1:11; '''New Mexico State 7–0''''')
+*(3:56) UNM – Cade Keith 5-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 10 plays, 71 yards, 5:17; '''Tied 7–7''''')
+;Second quarter
+*(14:14) NMSU – Ryan Hawk 47-yard field goal (''Drive: 10 plays, 45 yards, 4:42; '''New Mexico State 10–7''''')
+*(12:18) NMSU – Bernock Iya 42-yard fumble recovery, Ryan Hawk kick ('''''New Mexico State 17–7''''')
+*(9:27) UNM – Shawn Miller 31-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 8 plays, 75 yards, 2:51; '''New Mexico State 17–14''''')
+;Third quarter
+*(9:55) UNM – Luke Drzewiecki 44-yard field goal (''Drive: 10 plays, 49 yards, 5:05; '''Tied 17–17''''')
+*(1:12) UNM – Dorian Thomas 24-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 4 plays, 84 yards, 2:01; '''New Mexico 24–17''''')
+;Fourth quarter
+*(12:34) NMSU – Ryan Hawk 39-yard field goal (''Drive: 8 plays, 53 yards, 3:38; '''New Mexico 24–20''''')
+*(11:37) UNM – Keagan Johnson 41-yard pass from Michael Buckley, Luke Drzewiecki kick (''Drive: 2 plays, 75 yards, 0:57; '''New Mexico 31–20''''')
+*(5:09) UNM – Scottre Humphrey 8-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 8 plays, 38 yards, 4:58; '''New Mexico 38–20''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico State Aggies|color=white}}"|NMSU !!style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 16 || 24
+|-
+| Plays–yards || 68–304 || 69–476
+|-
+| Rushes–yards || 30–15 || 38–132
+|-
+| Passing yards || 289 || 344
+|-
+| Passing: Comp–Att–Int || 21–38–1 || 24–31–0
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 27:55 || 32:05
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico State Aggies|color=white}}; text-align:center;"|'''New Mexico State'''|| Passing || Logan Fife || 20/37, 255 yards, INT
+|-
+| Rushing || Kadarius Calloway || 8 carries, 34 yards
+|-
+| Receiving || Gavin Harris || 6 receptions, 97 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 23/30, 303 yards, 4 TD
+|-
+| Rushing || Scottre Humphrey || 13 carries, 41 yards
+|-
+| Receiving || Keagan Johnson || 5 receptions, 117 yards, TD
+|}
+{{-}}
+
+===at San Jose State===
+{{See also|2025 San Jose State Spartans football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (3–1) at San Jose State Spartans (1–3) – Game summary
+|date={{tooltip|October 3, 2025|Friday}}
+|time= 8:00 p.m. MDT
+|road=Lobos
+|R1=0|R2=17|R3=0|R4=11
+|home='''Spartans'''
+|H1=7|H2=14|H3=14|H4=0
+|stadium=[[CEFCU Stadium]] • [[San Jose, California|San Jose, CA]]
+|attendance=12,109
+|weather=Sunny • '''Temperature''': {{convert|64|F|C}}
+|referee=Patrick Foy
+|TV=FS1
+|TVAnnouncers=Trent Rush (play-by-play) and [[Mark Helfrich (American football)|Mark Helfrich]] (analyst)
+|scoring=
+;First quarter
+*SJSU – Steve Chavez-Soto 4-yard run (Mathias Brown kick), 9:10. ''Spartans 7–0. '''Drive: 12 plays, 75 yards, 5:50.'''''
+;Second quarter
+*SJSU – Matthew Coleman 11-yard pass from [[Walker Eget]] (Mathias Brown kick), 14:22. ''Spartans 14–0. '''Drive: 9 plays, 67 yards, 4:54.'''''
+*UNM – Damon Bankston 4-yard run (Luke Drzewiecki kick), 9:30. ''Spartans 14–7. '''Drive: 10 plays, 75 yards, 4:52.'''''
+*SJSU – Danny Scudero 70-yard pass from Walker Eget (Mathias Brown kick), 6:15. ''Spartans 21–7. '''Drive: 6 plays, 92 yards, 3:03.'''''
+*UNM – Scottre Humphrey 1-yard run (Luke Drzewiecki kick), 3:29. ''Spartans 21–14. '''Drive: 6 plays, 78 yards, 2:41.'''''
+*UNM – Luke Drzewiecki 25-yard field goal, 0:00. ''Spartans 21–17. '''Drive: 11 plays, 72 yards, 1:52.'''''
+;Third quarter
+*SJSU – Steve Chavez-Soto 10-yard run (Mathias Brown kick), 10:27. ''Spartans 28–17. '''Drive: 5 plays, 70 yards, 2:43.'''''
+*SJSU – Leland Smith 8-yard pass from Walker Eget (Mathias Brown kick), 2:42. ''Spartans 35–17. '''Drive: 11 plays, 86 yards, 6:13.'''''
+;Fourth quarter
+*UNM – Jack Layne 3-yard run (Jack Layne–Shawn Miller pass), 11:02. ''Spartans 35–25. '''Drive: 9 plays, 72 yards, 3:00.'''''
+*UNM – Luke Drzewiecki 31-yard field goal, 3:41. ''Spartans 35–28. '''Drive: 12 plays, 80 yards, 2:57.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|San Jose State Spartans}}"|SJSU
+|-
+| First downs || 29 || 24 
+|-
+| Plays–yards || 67–420 || 64–491 
+|-
+| Rushes–yards || 27–76 || 34–157 
+|-
+| Passing yards || 344 || 334 
+|-
+| Passing: Comp–Att–Int || 28–40–3 || 26–30–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 26:33 || 33:27
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 28/40, 344 yards, 3 INT
+|-
+| Rushing || Damon Bankston || 9 carries, 51 yards, TD 
+|-
+| Receiving || Keagan Johnson || 11 receptions, 145 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|San Jose State Spartans}}; text-align:center;"|'''San Jose State''' || Passing || [[Walker Eget]] || 26/30, 334 yards, 3 TD 
+|-
+| Rushing || Steve Chavez-Soto || 14 carries, 71 yards, 2 TD 
+|-
+| Receiving || [[Danny Scudero]] || 7 receptions, 151 yards, TD 
+|}
+{{-}}
+
+===at Boise State===
+{{See also|2025 Boise State Broncos football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (3–2) at Boise State Broncos (3–2) – Game summary
+|date={{tooltip|October 11|Saturday|}}
+|time=7:45 p.m. MDT
+|road=Lobos
+|R1=0|R2=14|R3=3|R4=8
+|home='''Broncos'''
+|H1=10|H2=7|H3=3|H4=21
+|stadium=[[Albertsons Stadium]] • [[Boise, Idaho|Boise, ID]]
+|attendance=32,982 
+|weather=Cloudy • '''Temperature''': {{convert|55|F|C}} • '''Wind''': NW at {{convert|6|mph}}
+|referee=Brad Carrell 
+|TV=FS1
+|TVAnnouncers=Noah Reed (play-by-play) and Robert Smith (analyst)
+|scoring=
+;First quarter
+*(11:19) BOIS - Colton Boomer 24-yard field goal (''Drive: 8 plays, 12 yards, 3:29; '''Boise State 3-0''''')
+*(0:00) BOIS – [[Sire Gaines]] 2-yard run, Colton Boomer kick (''Drive: 13 plays, 74 yards, 6:37; '''Boise State 10-0''''')
+;Second quarter
+*(14:47) UNM - Damon Bankston 100-yard kickoff return ('''Boise State 10-7''')
+*(10:30) UNM - Dorian Thomas 1-yard pass from Jack Layne, Luke Drzewiecki kick (''Drive: 8 plays, 58 yards, 2:50; '''New Mexico 14-10''''')
+*(3:20) BOIS - Ben Ford 6-yard pass from [[Maddux Madsen]], Colton Boomer kick (''Drive: 14 plays, 75 yards, 7:10; '''Boise State 17-14''''')
+;Third quarter
+*(9:22) BOIS - Colton Boomer 50-yard field goal (''Drive: 11 plays, 43 yards, 5:38; '''Boise State 20-14''''')
+*(4:21) UNM - Luke Drzewiecki 29-yard field goal (''Drive: 10 plays, 64 yards, 5:01; '''Boise State 20-17''''')
+;Fourth quarter
+*(14:22) BOIS - Sire Gaines 4-yard run, Colton Boomer kick (''Drive: 9 plays, 75 yards, 4:59; '''Boise State 27-17''''')
+*(7:31) BOIS - Troy Grizzle 10-yard pass from Oscar Doyle, Colton Boomer kick (''Drive: 9 plays, 46 yards, 4:18; '''Boise State 34-17''''')
+*(5:14) BOIS - Ben Ford 25-yard pass from Maddux Madsen, Colton Boomer kick (''Drive: 4 plays, 33 yards, 1:36; '''Boise State 41-17''''')
+*(1:16) UNM - Keagan Johnson 4-yard pass from James Laubstein, James Laubstein run for two-point conversion (''Drive: 15 plays, 75 yards, 3:58; '''Boise State 41-25''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}"|BOIS
+|-
+| First downs || 11 || 27
+|-
+| Plays–yards || 54–231 || 86–397
+|-
+| Rushes–yards || 24–49 || 54–161
+|-
+| Passing yards || 182 || 236
+|-
+| Passing: Comp–Att–Int || 15–30–2 || 22–32–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 19:25 || 40:35
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 7/17, 115 yards, TD, 2 INT
+|-
+| Rushing || Damon Bankston || 9 carries, 18 yards
+|-
+| Receiving || Dorian Thomas || 4 receptions, 61 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Boise State Broncos|color=white}}; text-align:center;"|'''Boise State''' || Passing || [[Maddux Madsen]] || 21/31, 226 yards, 2 TD
+|-
+| Rushing || [[Dylan Riley (American football)|Dylan Riley]] || 18 carries, 101 yards
+|-
+| Receiving || Ben Ford || 6 receptions, 78 yards, 2 TD
+|}
+{{-}}
+
+===Nevada===
+{{See also|2025 Nevada Wolf Pack football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= Nevada Wolf Pack (1–5) at New Mexico Lobos (3–3) – Game summary
+|date={{tooltip|October 18|Saturday}}
+|time=7:45 p.m. MDT 
+|road=Wolf Pack
+|R1=3|R2=9|R3=7|R4=3
+|home='''Lobos'''
+|H1=7|H2=7|H3=10|H4=0
+|stadium=University Stadium • Albuquerque, NM
+|attendance=18,233 
+|weather=
+|referee=Christian Watson 
+|TV=FS1
+|TVAnnouncers=[[Dan Hellie]] (play-by-play) and [[Petros Papadakis]] (analyst)
+|scoring=
+;First quarter
+*UNM – D.J. McKinney 2-yard run (Luke Drzewiecki kick), 7:16. ''Lobos 7–0. '''Drive: 16 plays, 75 yards, 7:44.'''''
+*NEV – Joe McFadden 33-yard field goal, 3:41. ''Lobos 7–3. '''Drive: 4 plays, 1 yard, 1:56.'''''
+;Second quarter
+*UNM – Scottre Humphrey 1-yard run (Luke Drzewiecki kick), 6:51. ''Lobos 14–3. '''Drive: 11 plays, 91 yards, 6:23.'''''
+*NEV – Joe McFadden 36-yard field goal, 1:51. ''Lobos 14–6. '''Drive: 10 plays, 56 yards, 5:00.'''''
+*NEV – Caleb Ramseur 3-yard run (pass failed), 0:41. ''Lobos 14–12. '''Drive: 3 plays, 22 yards, 0:33.'''''
+;Third quarter
+*UNM – D.J. McKinney 22-yard run (Luke Drzewiecki kick), 11:45. ''Lobos 21–12. '''Drive: 4 plays, 32 yards, 1:12.'''''
+*NEV – Caleb Ramseur 4-yard run (Joe McFadden kick), 3:25. ''Lobos 21–19. '''Drive: 15 plays, 75 yards, 8:20.'''''
+*UNM – Luke Drzewiecki 29-yard field goal, 0:00. ''Lobos 24–19. '''Drive: 7 plays, 63 yards, 3:25.'''''
+;Fourth quarter
+*NEV – Joe McFadden 41-yard field goal, 10:55. ''Lobos 24–22. '''Drive: 9 plays, 51 yards, 4:05.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Nevada Wolf Pack|color=white}}"|NEV !! style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 16 || 22
+|-
+| Plays–yards || 57–257 || 64–348
+|-
+| Rushes–yards || 28–55 || 42–210
+|-
+| Passing yards || 202 || 138
+|-
+| Passing: Comp–Att–Int || 23–29–0 || 14–22–0
+|-
+| Turnovers || 0 || 2
+|-
+| Time of possession || 29:27 || 30:33 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Nevada Wolf Pack|color=white}}; text-align:center;"|'''Nevada'''|| Passing || Carter Jones || 23/29, 202 yards
+|-
+| Rushing || Caleb Ramseur || 14 carries, 39 yards, 2 TD
+|-
+| Receiving || Marshaun Brown || 7 receptions, 75 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 14/22, 138 yards
+|-
+| Rushing || Jack Layne || 8 carries, 71 yards
+|-
+| Receiving || Dorian Thomas || 5 receptions, 56 yards
+|}
+{{-}}
+
+===Utah State===
+{{See also|2025 Utah State Aggies football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= Utah State Aggies (4–3) at New Mexico Lobos (4–3) – Game summary
+|date={{tooltip|October 25|Saturday}}
+|time= 1:00 p.m. MDT
+|road=Aggies
+|R1=0|R2=7|R3=0|R4=7
+|home='''Lobos'''
+|H1=7|H2=19|H3=0|H4=7
+|stadium=University Stadium • Albuquerque, NM
+|attendance=20,097 
+|weather=
+|referee=Kenneth Ray 
+|TV=Altitude
+|TVAnnouncers=Robert Portnoy (play-by-play) and [[DonTrell Moore]] (analyst)
+|scoring=
+;First quarter
+*UNM – D.J. McKinney 49-yard punt return (Luke Drzewiecki kick), 9:14. ''Lobos 7–0.''
+;Second quarter
+*UNM – D.J. McKinney 1-yard run (Luke Drzewiecki kick), 13:29. ''Lobos 14–0. '''Drive: 13 plays, 80 yards, 6:54.'''''
+*UNM – Jaxton Eck safety, 9:02. ''Lobos 16–0.''
+*UNM – Luke Drzewiecki 41-yard field goal, 5:59. ''Lobos 19–0. '''Drive: 7 plays, 34 yards, 2:55.'''''
+*USU – [[Miles Davis (American football)|Miles Davis]] 64-yard run (Tanner Rinker kick), 4:51. ''Lobos 19–7. '''Drive: 3 plays, 75 yards, 1:08.'''''
+*UNM – Cade Keith 40-yard pass from Jack Layne (Luke Drzewiecki kick), 2:44. ''Lobos 26–7. '''Drive: 4 plays, 70 yards, 2:08.'''''
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*USU – [[Braden Pegan]] 13-yard pass from [[Bryson Barnes]] (Tanner Rinker kick), 12:49. ''Lobos 26–14. '''Drive: 7 plays, 87 yards, 2:19.'''''
+*UNM – Damon Bankston 41-yard run (Luke Drzewiecki kick), 8:28. ''Lobos 33–14. '''Drive: 7 plays, 75 yards, 4:21.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Utah State Aggies}}"|USU !! style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 15 || 21
+|-
+| Plays–yards || 48–306 || 64–407
+|-
+| Rushes–yards || 25–142 || 42–224
+|-
+| Passing yards || 164 || 183
+|-
+| Passing: Comp–Att–Int || 13–23–1 || 17–22–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 21:44 || 38:16
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Utah State Aggies}}; text-align:center;"|'''Utah State'''|| Passing || [[Bryson Barnes]] || 13/23, 164 yards, TD, INT
+|-
+| Rushing || [[Miles Davis (American football)|Miles Davis]] || 10 carries, 110 yards, TD
+|-
+| Receiving || [[Braden Pegan]] || 5 receptions, 108 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 17/22, 183 yards, TD
+|-
+| Rushing || Damon Bankston || 13 carries, 84 yards, TD
+|-
+| Receiving || Cade Keith || 7 receptions, 104 yards, TD
+|}
+{{-}}
+
+===at UNLV===
+{{See also|2025 UNLV Rebels football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (5–3) at UNLV Rebels (6–1) – Game summary
+|date={{tooltip|November 1|Saturday}}
+|time=1:00 p.m. MDT
+|road='''Lobos'''
+|R1=7|R2=24|R3=3|R4=6
+|home=Rebels
+|H1=0|H2=21|H3=7|H4=7
+|stadium=[[Allegiant Stadium]] • [[Paradise, Nevada|Paradise, NV]]
+|attendance=25,972
+|weather=none (played indoors)
+|referee=Gary Reed 
+|TV=MW Network/KVVU 
+|TVAnnouncers=Matt Neverett (play-by-play) and Caleb Herring (analyst)
+|scoring=
+;First quarter
+*UNM – Damon Bankston 30-yard pass from Jack Layne (Luke Drzewiecki kick), 4:09. ''Lobos 7–0. '''Drive: 10 plays, 78 yards, 5:08.'''''
+;Second quarter
+*UNM – Simon Mapa 12-yard pass from James Laubstein (Luke Drzewiecki kick), 14:52. ''Lobos 14–0. '''Drive: 3 plays, 71 yards, 1:03.'''''
+*UNM – Damon Bankston 84-yard pass from Jack Layne (Luke Drzewiecki kick), 12:43. ''Lobos 21–0. '''Drive: 1 play, 84 yards, 0:13.'''''
+*UNLV – Daejon Reynolds 7-yard pass from [[Anthony Colandrea]] (Ramon Villela kick), 8:55. ''Lobos 21–7. '''Drive: 9 plays, 82 yards, 3:42.'''''
+*UNLV – Keyvone Lee 5-yard run (Ramon Villela kick), 3:14. ''Lobos 21–14. '''Drive: 7 plays, 69 yards, 3:29.'''''
+*UNLV – Quandarius Keyes 25-yard interception return (Ramon Villela kick), 2:20. ''Tied 21–21.''
+*UNM – Keagan Johnson 80-yard pass from Jack Layne (Luke Drzewiecki kick), 1:49. ''Lobos 28–21. '''Drive: 2 plays, 84 yards, 0:27.'''''
+*UNM – Luke Drzewiecki 46-yard field goal, 0:00. ''Lobos 31–21. '''Drive: 5 plays, 25 yards, 0:41.'''''
+;Third quarter
+*UNM – Luke Drzewiecki 40-yard field goal, 10:46. ''Lobos 34–21. '''Drive: 7 plays, 50 yards, 2:52.'''''
+*UNLV – Var'Keyes Gumms 27-yard pass from Anthony Colandrea (Ramon Villela kick), 8:10. ''Lobos 34–28. '''Drive: 6 plays, 75 yards, 2:36.'''''
+;Fourth quarter
+*UNLV – Nick Elksnis 14-yard pass from Anthony Colandrea (Ramon Villela kick), 6:35. ''Rebels 35–34. '''Drive: 7 plays, 34 yards, 3:32.'''''
+*UNM – D.J. McKinney 13-yard run (pass failed), 2:54. ''Lobos 40–35. '''Drive: 8 plays, 75 yards, 3:41.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|UNLV Rebels|color=white}}"|UNLV
+|-
+| First downs || 16 || 25
+|-
+| Plays–yards || 55–532 || 76–470
+|-
+| Rushes–yards || 29–131 || 29–88
+|-
+| Passing yards || 401 || 382
+|-
+| Passing: Comp–Att–Int || 20–26–1 || 36–47–0
+|-
+| Turnovers || 1 || 3
+|-
+| Time of possession || 27:30 || 32:30
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 17/22, 342 yards, 3 TD, INT
+|-
+| Rushing || James Laubstein || 8 carries, 99 yards
+|-
+| Receiving || Keagan Johnson || 6 receptions, 158 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UNLV Rebels|color=white}}; text-align:center;"|'''UNLV''' || Passing || [[Anthony Colandrea]] || 36/46, 382 yards, 3 TD
+|-
+| Rushing || Anthony Colandrea || 8 carries, 40 yards
+|-
+| Receiving || Daejon Reynolds || 5 receptions, 78 yards, TD
+|}
+{{-}}
+
+===Colorado State===
+{{See also|2025 Colorado State Rams football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= Colorado State Rams (2–7) at New Mexico Lobos (6–3) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time=1:00 p.m. MST
+|road=Rams
+|R1=0|R2=0|R3=10|R4=7
+|home='''Lobos'''
+|H1=0|H2=10|H3=0|H4=10
+|stadium=University Stadium • Albuquerque, NM
+|attendance=27,526 
+|weather=
+|referee=Nolan Dumas 
+|TV=Altitude/MWN
+|TVAnnouncers=Robert Portnoy (play-by-play) and DonTrell Moore (analyst)
+|scoring=
+;First quarter
+*''No scoring plays.''
+;Second quarter
+*UNM – D.J. McKinney 1-yard run (Luke Drzewiecki kick), 6:17. ''Lobos 7–0. '''Drive: 12 plays, 77 yards, 6:11.'''''
+*UNM – Luke Drzewiecki 45-yard field goal, 0:01. ''Lobos 10–0. '''Drive: 8 plays, 52 yards, 1:46.'''''
+;Third quarter
+*CSU – [[Rocky Beers]] 3-yard pass from Darius Curry (Isaiah Hankins kick), 7:32. ''Lobos 10–7. '''Drive: 4 plays, 7 yards, 1:33.'''''
+*CSU – Isaiah Hankins 30-yard field goal, 0:18. ''Tied 10–10. '''Drive: 14 plays, 68 yards, 6:25.'''''
+;Fourth quarter
+*UNM – Jack Layne 12-yard run (Luke Drzewiecki kick), 10:32. ''Lobos 17–10. '''Drive: 4 plays, 21 yards, 2:12.'''''
+*UNM – Luke Drzewiecki 35-yard field goal, 8:27. ''Lobos 20–10. '''Drive: 4 plays, 1 yard, 0:46.'''''
+*CSU – [[Lloyd Avant]] 41-yard pass from Darius Curry (Isaiah Hankins kick), 5:09. ''Lobos 20–17. '''Drive: 8 plays, 75 yards, 3:18.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Colorado State Rams}}"|CSU !! style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 19 || 15
+|-
+| Plays–yards || 71–299 || 64–348
+|-
+| Rushes–yards || 25–13 || 39–122 
+|-
+| Passing yards || 286 || 226
+|-
+| Passing: Comp–Att–Int || 34–46–3 || 13–25–0
+|-
+| Turnovers || 4 || 4
+|-
+| Time of possession || 32:30 || 27:30
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|Colorado State Rams}}; text-align:center;"|'''Colorado State'''|| Passing || Darius Curry || 26/34, 248 yards, 2 TD, 3 INT
+|-
+| Rushing || [[Lloyd Avant]] || 12 carries, 36 yards
+|-
+| Receiving || [[Rocky Beers]] || 7 receptions, 67 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 13/25, 226 yards
+|-
+| Rushing || D.J. McKinney || 17 carries, 52 yards, TD
+|-
+| Receiving || Keagan Johnson || 5 receptions, 65 yards
+|}
+{{-}}
+
+===at Air Force===
+{{See also|2025 Air Force Falcons football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= New Mexico Lobos (7–3) at Air Force Falcons (3–7) – Game summary
+|date=November 22
+|time= 5:00 p.m. MST
+|road='''Lobos'''
+|R1=7|R2=10|R3=0|R4=3
+|home=Falcons
+|H1=0|H2=0|H3=0|H4=3
+|stadium=[[Falcon Stadium]] • [[Air Force Academy, Colorado]]
+|attendance=20,218 
+|weather=
+|referee=Brad Carrell
+|TV=CBSSN
+|TVAnnouncers=Chris Lewis (play-by-play) and Randy Cross (analyst)
+|scoring=
+;First quarter
+*UNM – Jack Layne 12-yard run (Luke Drzewiecki kick), 9:27. ''Lobos 7–0. '''Drive: 9 plays, 75 yards, 5:33.'''''
+;Second quarter
+*UNM – Damon Bankston 2-yard run (Luke Drzewiecki kick), 12:08. ''Lobos 14–0. '''Drive: 15 plays, 82 yards, 8:43.'''''
+*UNM – Luke Drzewiecki 27-yard field goal, 9:42. ''Lobos 17–0. '''Drive: 4 plays, 4 yards, 1:32.'''''
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*AFA – Reagan Tubbs 27-yard field goal, 10:12. ''Lobos 17–3. '''Drive: 19 plays, 75 yards, 3:28.'''''
+*UNM – Luke Drzewiecki 23-yard field goal, 3:59. ''Lobos 20–3. '''Drive: 11 plays, 63 yards, 6:08.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|Air Force Falcons}}"|AFA
+|-
+| First downs || 18 || 14  
+|-
+| Plays–yards || 55–277 || 59–161 
+|-
+| Rushes–yards || 40–172 || 48–110 
+|-
+| Passing yards || 105 || 91 
+|-
+| Passing: Comp–Att–Int || 10–15–0 || 4–11–1
+|-
+| Turnovers || 0 || 2 
+|-
+| Time of possession || 30:46 || 29:14 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 10/15, 105 yards
+|-
+| Rushing || Damon Bankston || 10 carries, 61 yards, TD 
+|-
+| Receiving || Keagan Johnson || 4 receptions, 55 yards 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Air Force Falcons}}; text-align:center;"|'''Air Force''' || Passing || Josh Johnson || 3/6, 46 yards, INT 
+|-
+| Rushing || Kemper Hodges || 20 carries, 50 yards 
+|-
+| Receiving || Jonah Dawson || 2 receptions, 28 yards 
+|}
+{{-}}
+
+===San Diego State===
+{{See also|2025 San Diego State Aztecs football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|New Mexico Lobos|color=white}};text-align:center
+|state= autocollapse
+|title= San Diego State Aztecs (9-2) at New Mexico Lobos (8-3) – Game summary
+|date={{tooltip|November 28|Friday}}
+|time= 1:30 p.m. MST
+|road=Aztecs
+|R1=0|R2=14|R3=3|R4=0|R5=0|R6=0
+|home='''Lobos'''
+|H1=3|H2=7|H3=7|H4=0|H5=0|H6=6
+|stadium=University Stadium • Albuquerque, NM
+|attendance=30,575 
+|weather=Sunny • '''Temperature''': {{convert|58|F|C}} • '''Wind''': SW at {{convert|6|mph|km/h}}
+|referee=Gary Reed 
+|TV=CBSSN
+|TVAnnouncers=Jack Gordon (play-by-play) and Randy Cross (analyst)
+|scoring=
+;First quarter
+*UNM (7:25) – Luke Drzewiecki 37-yard field goal; '''Drive:''' 12 plays, 55 yards, 7:35 ''(Lobos 3–0)''
+;Second quarter
+*UNM (13:15) – James Laubstein 40-yard run (Luke Drzewiecki kick); '''Drive:''' 5 plays, 65 yards, 1:55 ''(Lobos 10–0)''
+*SDSU (7:26) – Lucky Sutton 1-yard run (Gabriel Plascencia kick); '''Drive:''' 6 plays, 55 yards, 3:16 ''(Lobos 10–7)''
+*SDSU (0:59) – Donovan Brown 46-yard pass from Jayden Denegal (Gabriel Plascencia kick); '''Drive:''' 8 plays, 70 yards, 4:14 ''(Aztecs 14–10)''
+;Third quarter
+*UNM (8:59) – D.J. McKinney 54-yard run (Luke Drzewiecki kick); '''Drive:''' 6 plays, 80 yards, 2:09 ''(Lobos 17–14)''
+*SDSU (0:51) – Gabriel Plascencia 44-yard field goal; '''Drive:''' 7 plays, 44 yards, 2:35 ''(Tied 17–17)''
+;Fourth quarter
+*''No scoring plays.''
+;First overtime
+*''No scoring plays.''
+;Second overtime
+*UNM – Cade Keith 25-yard pass from Jack Layne (Two-point pass conversion failed); '''Drive:''' 1 play, 25 yards ''(Lobos 23–17)''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|San Diego State Aztecs|color=white}}"|SDSU !! style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}"|UNM
+|-
+| First downs || 20 || 16 
+|-
+| Plays–yards || 66–355 || 60–308
+|-
+| Rushes–yards || 42–193 || 35–181
+|-
+| Passing yards || 162 || 127 
+|-
+| Passing: Comp–Att–Int || 14–24–1 || 14–25–0
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 31:28 || 28:32
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|San Diego State Aztecs|color=white}}; text-align:center;"|'''San Diego State'''|| Passing || [[Jayden Denegal]] || 14/24, 162 yards, TD, INT
+|-
+| Rushing || [[Lucky Sutton]] || 22 carries, 110 yards, TD
+|-
+| Receiving || Donovan Brown || 5 receptions, 91 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|New Mexico Lobos|color=white}}; text-align:center;"|'''New Mexico''' || Passing || Jack Layne || 14/25, 127 yards, TD
+|-
+| Rushing || James Laubstein || 10 carries, 70 yards, TD
+|-
+| Receiving || Keagan Johnson || 3 receptions, 37 yards
+|}
+{{-}}
+
+===vs. Minnesota (Rate Bowl)===
+{{See also|2025 Minnesota Golden Gophers football team|2025 Rate Bowl}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|New Mexico Lobos|color=black}};text-align:center
+|state= autocollapse
+|title= 2025 Rate Bowl<br>New Mexico Lobos (9–3) vs Minnesota Golden Gophers (7–5) – Game summary
+|date={{tooltip|December 26|Friday}}
+|time= 2:30 p.m. MST
+|road=Lobos
+|R1=3|R2=3|R3=0|R4=8|R5=3
+|home='''Golden Gophers'''
+|H1=0|H2=7|H3=0|H4=7|H5=6
+|stadium=[[Chase Field]] • [[Phoenix, Arizona|Phoenix, AZ]]
+|attendance= 27,439 
+|weather= None (retractable roof closed)
+|referee= Cravonne Barrett
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Mike Monaco]] (play-by-play), [[Kirk Morrison]] (analyst) and Dawn Davenport (sideline)
+|scoring=
+;First quarter
+*(1:47) UNM – Luke Drzewiecki 31-yard field goal (''15 plays, 66 yards, 8:35; '''UNM 3–0''''')
+;Second quarter
+*(6:18) UNM – Luke Drzewiecki 29-yard field goal (''11 plays, 34 yards, 5:57; '''UNM 6–0''''')
+*(2:00) MINN – Jalen Smith 10-yard pass from [[Drake Lindsey]] (Brady Denaburg kick) (''9 plays, 75 yards, 4:21; '''MINN 7–6''''')
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*(13:34) MINN – [[Darius Taylor (American football)|Darius Taylor]] 5-yard run (Brady Denaburg kick) (''12 plays, 80 yards, 6:37; '''MINN 14–6''''')
+*(13:30) UNM – Damon Bankston 100-yard kickoff return (Jack Layne pass to Keagan Johnson for two-point conversion) ('''''Tied 14–14''''')
+;Overtime
+*(OT) UNM – Luke Drzewiecki 36-yard field goal (''4 plays, 6 yards; '''UNM 17–14''''')
+*(OT) MINN – Jalen Smith 12-yard pass from Drake Lindsey (''4 plays, 25 yards; '''MINN 20–17''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}"|UNM !! style="{{CollegePrimaryStyle|Minnesota Golden Gophers}}"|MINN
+|-
+| First downs || 17 || 16
+|-
+| Plays–yards || 66–204 || 60–252
+|-
+| Rushes–yards || 38–116 || 32–105
+|-
+| Passing yards || 88 || 147
+|-
+| Passing: Comp–Att–Int || 15–28–1 || 18–28–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 30:29 || 29:31
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style= "{{CollegeSecondaryStyle|New Mexico Lobos|color=black}}; text-align:center;"|'''New Mexico'''|| Passing || Jack Layne || 14/25, 88 yards, INT
+|-
+| Rushing || Damon Bankston || 10 carries, 57 yards 
+|-
+| Receiving || Keagan Johnson || 4 receptions, 42 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Minnesota Golden Gophers}}; text-align:center;"|'''Minnesota''' || Passing || [[Drake Lindsey]] || 18/28, 147 yards, 2 TD 
+|-
+| Rushing || [[Darius Taylor (American football)|Darius Taylor]] || 24 carries, 116 yards, TD 
+|-
+| Receiving || Jalen Smith || 6 receptions, 64 yards, 2 TD 
+|}
+{{-}}
+
+==Personnel==
+===Transfers===
+====Outgoing====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=New Mexico Lobos|border=2}}
+|-
+|-
+|Luke Wysong
+|WR
+|[[2025 Arizona Wildcats football team|Arizona]]
+|-
+|Keayen Nead
+|TE
+|[[2025 BYU Cougars football team|BYU]]
+|-
+|Lajuan Owens
+|OL
+|[[2025 California Golden Bears football team|California]]
+|-
+|Moso'oipala Tuitele
+|DE
+|[[2025 Colorado State Rams football team|Colorado State]]
+|-
+|Everett Hunter
+|TE
+|[[2025 Eastern Michigan Eagles football team|Eastern Michigan]]
+|-
+|[[De'Jon Benton]]
+|DL
+|[[2025 Hawaii Rainbow Warriors football team|Hawaii]]
+|-
+|McKenzie Agnello
+|OL
+|[[2025 Houston Cougars football team|Houston]]
+|-
+|Jer'marques Bailey
+|OL
+|[[2025 Houston Christian Huskies football team|Houston Christian]]
+|-
+|Caleb Medford
+|WR
+|[[2025 Kansas State Wildcats football team|Kansas State]]
+|-
+|Wallace Unamba
+|OL
+|[[2025 Kentucky Wildcats football team|Kentucky]]
+|-
+|Nic Trujillo
+|WR
+|[[2025 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]]
+|-
+|Justin Beadles
+|DL
+|[[2025 Louisville Cardinals football team|Louisville]]
+|-
+|Nigel Williams
+|DB
+|[[2025 Louisville Cardinals football team|Louisville]]
+|-
+|Pierre Kemeni Jr.
+|DB
+|[[2025 Ohio Bobcats football team|Ohio]]
+|-
+|Brendan Durkin
+|LS
+|[[2025 Old Dominion Monarchs football team|Old Dominion]]
+|-
+|Trace Bruckler
+|TE
+|[[2025 Ole Miss Rebels football team|Ole Miss]]
+|-
+|Blake Tabaracci
+|LB
+|[[2025 San Jose State Spartans football team|San Jose State]]
+|-
+|Max Elkman
+|DL
+|[[2025 Southeastern Louisiana Lions football team|Southeastern Louisiana]]
+|-
+|Eli Sanders
+|RB
+|[[2025 USC Trojans football team|USC]]
+|-
+|NaQuari Rogers
+|RB
+|[[2025 Utah Utes football team|Utah]]
+|-
+|[[Devon Dampier]]
+|QB
+|[[2025 Utah Utes football team|Utah]]
+|-
+|Antoineo Harris Jr.
+|DE
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Noah Avinger
+|DB
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Bobby Arnold III
+|DB
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|D'Angelo Mayes
+|WR
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Hyrum Hatch
+|LS
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Bryson Taylor
+|S
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Javen Jacobs
+|RB
+|[[2025 Utah State Aggies football team|Utah State]]
+|-
+|Jayden Wilson
+|LB
+|[[2025 UTEP Miners football team|UTEP]]
+|-
+|Christian Ellis
+|S
+|[[2025 Virginia Tech Hokies football team|Virginia Tech]]
+|-
+|Tavien Ford
+|OL
+|Unknown
+|-
+|James Bailey
+|OL
+|Unknown
+|-
+|Matthew Toilolo
+|IOL
+|Unknown
+|-
+|Takeshi Faupula
+|RB
+|Unknown
+|-
+|Jahvante Royal
+|CB
+|Unknown
+|-
+|Skylar Cook
+|S
+|Unknown
+|-
+|Tavian Combs
+|S
+|'''Withdrawn'''
+|-
+|Elijah Brody
+|ATH
+|'''Withdrawn'''
+|-
+|Malik Aliane
+|OL
+|'''Withdrawn'''
+|-
+|Richard Pearce
+|OL
+|'''Withdrawn'''
+|-
+|Jawaun Singletary
+|OL
+|'''Withdrawn'''
+|-
+|Max Lantzsch
+|DE
+|'''Withdrawn'''
+|-
+|}
+
+====Incoming====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Previous school|team=New Mexico Lobos|border=2}}
+|-
+|-
+|Tyler Lawrence
+|OL
+|[[2024 Air Force Falcons football team|Air Force]]
+|-
+|Nevell Brown
+|OL
+|[[2024 Alabama A&M Bulldogs football team|Alabama A&M]]
+|-
+|Dorian Thomas
+|TE
+|[[2024 Arizona Wildcats football team|Arizona]]
+|-
+|CJ Johnson
+|S
+|[[2024 Auburn Tigers football team|Auburn]]
+|-
+|Mason Jones
+|OL
+|[[2024 Bucknell Bison football team|Bucknell]]
+|-
+|Simon Mapa
+|TE
+|[[2024 California Golden Bears football team|California]]
+|-
+|Aiden Valdez
+|TE
+|[[2024 Campbell Fighting Camels football team|Campbell]]
+|-
+|Jordan Mora
+|OL
+|[[Cerritos College|Cerritos CC]]
+|-
+|Isaiah Blair
+|WR
+|[[Cerritos College|Cerritos CC]]
+|-
+|Kaden Robnett
+|OL
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Abraham Williams
+|DB
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|[[Jaxton Eck]]
+|LB
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Deshaun Buchanan
+|RB
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Jack Layne
+|QB
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Xavier Slayton
+|DL
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|[[Keyshawn James-Newby]]
+|DE
+|[[2024 Idaho Vandals football team|Idaho]]
+|-
+|Ky'won McCray
+|LB
+|[[2024 Jacksonville State Gamecocks football team|Jacksonville State]]
+|-
+|Keagan Johnson
+|WR
+|[[2024 Kansas State Wildcats football team|Kansas State]]
+|-
+|Israel Mukwiza
+|OL
+|[[2024 Mercer Bears football team|Mercer]]
+|-
+|Scottre Humphrey
+|RB
+|[[2024 Montana State Bobcats football team|Montana State]]
+|-
+|RJ Adams
+|OL
+|[[2024 North Carolina A&T Aggies football team|North Carolina A&T]]
+|-
+|Chris Gant Jr.
+|S
+|[[2024 North Texas Mean Green football team|North Texas]]
+|-
+|Albert Nunes
+|S
+|[[2024 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Austin Brawley
+|S
+|[[2024 Ohio Bobcats football team|Ohio]]
+|-
+|DJ McKinney
+|RB
+|[[2024 Sam Houston Bearkats football team|Sam Houston]]
+|-
+|Azariah Levells
+|DB
+|[[2024 Stephen F. Austin Lumberjacks football team|Stephen F. Austin]]
+|-
+|Cade Keith
+|TE
+|[[2024 TCU Horned Frogs football team|TCU]]
+|-
+|Brian Booker
+|DL
+|[[2024 Texas Southern Tigers football team|Texas Southern]]
+|-
+|Caleb Coleman
+|S
+|[[2024 Texas State Bobcats football team|Texas State]]
+|-
+|Clint Stephens
+|S
+|[[2024 UCLA Bruins football team|UCLA]]
+|-
+|Cole Welliver
+|QB
+|[[2024 UConn Huskies football team|UConn]]
+|-
+|Trey Dubuc
+|LS
+|[[2024 South Florida Bulls football team|USF]]
+|-
+|Jayden Sheridan
+|DB
+|[[2024 Utah Tech Trailblazers football team|Utah Tech]]
+|-
+|Darren Agu
+|DE
+|[[2024 Vanderbilt Commodores football team|Vanderbilt]]
+|-
+|Frankie Edwards
+|DB
+|[[2024 Weber State Wildcats football team|Weber State]]
+|-
+|Keayen Nead
+|TE
+|[[2024 Weber State Wildcats football team|Weber State]]
+|-
+|Damon Bankston
+|RB
+|[[2024 Weber State Wildcats football team|Weber State]]
+|-
+|}
+<ref>{{Cite web |title=New Mexico Football Transfer Portal|url=https://www.on3.com/college/new-mexico-lobos/transfer-portal/wire/football/|website=ON3|language=en}}</ref><ref>{{Cite web |title=New Mexico Lobos 2025 College Football Transfer Portal|url=https://247sports.com/college/new-mexico/season/2025-football/transferportal/?institutionkey=24081|website=247Sports|language=en}}</ref><ref>{{Cite web |title=2025 FCS-to-FBS Transfers |url=https://herosports.com/2025-fcs-to-fbs-transfers-bzbz/ |website=herosports |language=en}}</ref>
+
+===Coaching staff additions===
+{| class="wikitable"
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Name
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|New position
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Previous team
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Previous position 
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Source
+|-align="center"
+|[[Jason Eck]]
+|Head coach
+|[[Idaho Vandals football|Idaho]]
+|Head coach
+|<ref>{{cite web|url=https://golobos.com/news/2024/12/14/jason-eck-named-34th-head-football-coach/|title=Jason Eck Named 34th Head Football Coach|website=golobos|access-date=January 18, 2025}}</ref>
+|-align="center"
+|[[Luke Schleusner]]
+|Offensive coordinator/Quarterbacks
+|[[Idaho Vandals football|Idaho]]
+|Offensive coordinator/Quarterbacks
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1871291318426878418|title=Let’s welcome new Offensive Coordinator and QB coach @LukeSchleusner to the Lobo Family! #GoLobos}}</ref>
+|-align="center"
+|[[Daniel Da Prato]]
+|Associate head coach/Special teams
+|[[Texas State Bobcats football|Texas State]]
+|Associate head coach/Special teams
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1876701586476449813|title=WHOA! Let's welcome veteran coach Daniel Da Prato (@CoachDaPrato) as Special Teams Coord. and Assoc. Head Coach!!! Daniel spent the past two years with Texas State, and he is a 21-year Division I veteran who has coached an All-American in 3 of last 4 years. #GoLobos | 🐺⬆️}}</ref>
+|-align="center"
+|Stanley Franks Jr.
+|Defensive backs/Pass game coordinator
+|[[Idaho Vandals football|Idaho]]
+|Cornerbacks
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1872390681060094115|title=Let's throw in a coach for good measure! Big time hire in Stanley Franks, Jr. (@franks_coach) for our secondary and defensive pass game coordinator! He brings professional playing and coaching experience to UNM! He shows up and yards allowed goes ⬇️ #GoLobos}}</ref>
+|-align="center"
+|John Johnson
+|Running backs
+|[[Sam Houston Bearkats football|Sam Houston]]
+|Assistant head coach/Running backs
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1876697116409491608|title=BANG! Let's welcome John Johnson to the Lobo Family as RB coach!  John was at Sam Houston St. for 3 years and was also Asst. Head Coach. He also had two stints with South Dakota St. (With a FCS title game appearance). He also played FB at Oklahoma State. #GoLobos | 🐺}}</ref>
+|-align="center"
+|Cody Booth
+|Offensive line
+|[[Idaho Vandals football|Idaho]]
+|Offensive line
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1871332509604356170|title=It’s like Christmas!!! Let’s welcome new Offensive Line coach @Coach_CBooth to the Lobo Family! #GoLobos}}</ref>
+|-align="center"
+|[[Hebron Fangupo]]
+|Defensive line
+|[[Idaho Vandals football|Idaho]]
+|Defensive line
+|<ref>{{Cite tweet |user=UNMLoboFB|number=1871335752589889609|title=Why stop now? Let’s welcome new Defensive Line coach @LoniFangupo to the Lobo Family! #GoLobos}}</ref>
+|}
+
+===Coaching staff departures===
+{| class="wikitable"
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Name
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Position
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|New team
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|New position 
+! style="text-align:center; {{CollegePrimaryStyle|New Mexico Lobos|border=2|color=white}}"|Source
+|-align="center"
+|[[Bronco Mendenhall]]
+|Head coach
+|[[Utah State Aggies football|Utah State]]
+|Head coach
+|<ref>{{Cite web |date=2024-12-06|title=Bronco Mendenhall hired by Utah State after year at New Mexico|url=https://www.espn.com/college-football/story/_/id/42807372/sources-mendenhall-set-leave-new-mexico-utah-state|access-date=2025-01-19|website=ESPN.com|language=en}}</ref>
+|-align="center"
+|[[Jason Beck (American football)|Jason Beck]]
+|Offensive coordinator/Quarterbacks
+|[[Utah Utes football|Utah]]
+|Offensive coordinator/Quarterbacks
+|<ref>{{cite web|url=https://utahutes.com/news/2024/12/5/utah-football-hires-jason-beck-as-offensive-coordinator.aspx|title=Utah Football Hires Jason Beck As Offensive Coordinator|website=University of Utah Athletics|date=December 5, 2024|access-date=January 19, 2024}}</ref>
+|-align="center"
+|[[Nick Howell (American football)|Nick Howell]]
+|Defensive coordinator
+|[[Utah State Aggies football|Utah State]]
+|Defensive coordinator
+|<ref name=UState>{{cite web|url=https://utahstateaggies.com/news/2025/1/15/utah-states-bronco-mendenhall-announces-football-coaching-and-support-staff.aspx|title=Utah State’s Bronco Mendenhall Announces Football Coaching and Support Staff|publisher=[[Utah State Aggies]] |accessdate=January 19, 2025}}</ref>
+|-align="center"
+|Shane Hunter
+|Special teams/Linebackers
+|[[Utah State Aggies football|Utah State]]
+|Special teams/Linebackers
+|<ref name=UState />
+|-align="center"
+|Kirk Garner
+|Running backs
+|[[Utah State Aggies football|Utah State]]
+|Running backs
+|<ref name=UState />
+|-align="center"
+|[[Matt Johns (American football)|Matt Johns]]
+|Tight ends
+|[[Utah State Aggies football|Utah State]]
+|Quarterbacks
+|<ref name=UState />
+|-align="center"
+|Jan Jorgensen
+|Edge
+|[[Utah State Aggies football|Utah State]]
+|Outside linebackers
+|<ref name=UState />
+|-align="center"
+|Charles Mack
+|Defensive backs
+|[[Utah State Aggies football|Utah State]]
+|Cornerbacks
+|<ref name=UState />
+|-align="center"
+|Donte Wilkins
+|Defensive line
+|[[Utah State Aggies football|Utah State]]
+|Defensive line
+|<ref name=UState />
+|}
+
+==References==
+{{Reflist}}
+
+{{New Mexico Lobos football navbox}}
+
+[[Category:2025 Mountain West Conference football season|New Mexico]]
+[[Category:New Mexico Lobos football seasons]]
+[[Category:2025 in sports in New Mexico|New Mexico Lobos football]]

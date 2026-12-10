@@ -1,0 +1,1974 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2025
+| team = Texas Tech Red Raiders
+| sport = football
+| image = Texas Tech University beveled logo.svg
+| image_size = 125
+| conference = [[Big 12 Conference]]
+| short_conf = Big 12
+| CoachRank = 7
+| APRank = 7
+| CFPRank = 
+| record = 12–2
+| conf_record = 8–1
+| head_coach = [[Joey McGuire]]
+| hc_year = 4th
+| off_coach = [[Mack Leftwich]]
+| oc_year = 1st
+| off_scheme = [[Air raid offense|Run and gun]]
+| def_coach = [[Shiel Wood]]
+| dc_year = 1st
+| def_scheme = [[3–4 defense|Multiple 3–4]]<ref>{{cite news |newspaper=[[Lubbock Avalanche-Journal]] |last=Williams |first=Don |url=https://www.lubbockonline.com/story/sports/college/red-raiders/2024/12/13/texas-tech-football-shiel-wood-wants-to-be-more-than-unique-name/76948305007/ |title=Shiel Wood aims to be more than a unique name for Texas Tech football |date=December 13, 2024 |access-date=August 12, 2025}}</ref>
+| captain = 
+| stadium = [[Jones AT&T Stadium]]
+| conf_champ = [[2025 Big 12 Championship Game|Big 12 Championship Game]]
+| conf_champ_result = {{Tooltip|W|Won}} 34–7 vs. [[2025 BYU Cougars football team|BYU]]
+| bowl = [[2026 Orange Bowl|Orange Bowl (CFP Quarterfinal)]] 
+| bowl_result = {{Tooltip|L|Lost}} 0–23 vs. [[2025 Oregon Ducks football team|Oregon]]
+| champion = Big 12 champion
+}}
+{{2025 Big 12 Conference football standings}}
+
+The '''2025 Texas Tech Red Raiders football team''' represented [[Texas Tech University]] during the [[2025 NCAA Division I FBS football season]]. The Red Raiders played their home games at [[Jones AT&T Stadium]] located in [[Lubbock, Texas]], and competed as members of the [[Big 12 Conference]]. They were led by fourth-year head coach [[Joey McGuire]]. 
+
+With a loss by Arizona State on November 28, the Red Raiders clinched a berth in the Big 12 Championship Game, their first appearance in the game in program history. In the Big 12 Championship Game, Texas Tech defeated BYU 34–7 for the program's first Big 12 title and won their 12th game of the season, setting a school record for the most wins in a single season.<ref>{{cite news |newspaper=[[USA Today]] |url=https://www.usatoday.com/story/sports/ncaaf/2025/12/06/texas-tech-byu-live-updates-score-big-12-championship-game/87591159007/ |title=Texas Tech wins Big 12 championship, highlights from Red Raiders' win |date=December 6, 2025 |access-date=December 6, 2025}}</ref> It was also their first conference title since winning a share of the [[Southwest Conference]] title in [[1994 Texas Tech Red Raiders football team|1994]], and their first outright title since winning the [[Border Conference]] in [[1955 Texas Tech Red Raiders football team|1955]].<ref>{{cite mag |magazine=[[Sports Illustrated]] |last=Andres |first=Patrick |url=https://www.si.com/college-football/patrick-mahomes-pumped-social-media-message-texas-tech-big-12-title |title=Patrick Mahomes Sent Pumped Social-Media Message to Texas Tech After Big 12 Title |date=December 6, 2025 |access-date=December 6, 2025}}</ref> The Big 12 Championship win also guaranteed the Red Raiders a first-round bye in the playoffs, where they would be defeated by [[2025 Oregon Ducks football team|Oregon]] in the [[2026 Orange Bowl|Orange Bowl]].  All 12 of Texas Tech's regular-season wins and the Big 12 Championship Game had a margin of victory of more than three touchdowns.
+
+The Texas Tech Red Raiders drew an average home attendance of 60,143.<ref>{{cite web |url=https://www.d1ticker.com/2025-fbs-attendance-trends/ |title=2025 FBS Attendance Trends |website=D1.ticker.com}}</ref>
+
+==Offseason==
+===Coaching changes===
+On December 1, 2024, it was announced that defensive coordinator [[Tim DeRuyter]] and secondary coach Marcel Yates had been fired.<ref>{{cite news |newspaper=[[Lubbock Avalanche-Journal]] |last=Giese |first=Nathan |url=https://www.lubbockonline.com/story/sports/college/red-raiders/2024/12/01/texas-tech-football-fires-defensive-coordinator-tim-deruyter-marcel-yates/76689749007/ |title=Texas Tech football fires DC Tim DeRuyter, secondary coach Marcel Yates |date=December 1, 2024 |access-date=December 1, 2024}}</ref> The Red Raiders finished the regular season with the worst passing defense in the Big 12, allowing 305.3 passing yards per game, which was also the second-most passing yards allowed per game in all of the FBS; only [[2024 Tulsa Golden Hurricane football team|Tulsa]] allowed more passing yards per game.<ref>{{cite web |last=Trotter |first=Jake |author-link=Jake Trotter |date=December 1, 2024 |title=Texas Tech fires defensive coordinator Tim DeRuyter |url=https://www.lubbockonline.com/story/sports/college/red-raiders/2024/12/01/texas-tech-football-fires-defensive-coordinator-tim-deruyter-marcel-yates/76689749007/ |access-date=December 1, 2024 |publisher=[[ESPN]]}}</ref> The following day, December 2, offensive coordinator [[Zach Kittley]] was named the new head coach at [[Florida Atlantic Owls football|Florida Atlantic]].<ref>{{cite web |publisher=[[ESPN]] |last=Olson |first=Max |url=https://www.espn.com/college-football/story/_/id/42743297/fau-targeting-texas-tech-oc-zach-kittley-coach-sources |title=FAU makes Texas Tech OC Zach Kittley youngest FBS head coach |date=December 2, 2024 |access-date=December 2, 2024}}</ref> On December 4, [[Houston Cougars football|Houston]] defensive coordinator [[Shiel Wood]] was announced as the Red Raiders' new defensive coordinator.<ref>{{cite web |publisher=[[KCBD]] |url=https://www.kcbd.com/2024/12/04/texas-tech-announces-shiel-wood-defensive-coordinator/ |title=Texas Tech announces Shiel Wood as Defensive Coordinator |date=December 4, 2024 |access-date=December 4, 2024}}</ref> On December 6, [[Texas State Bobcats football|Texas State]] offensive coordinator [[Mack Leftwich]] was hired as the Red Raiders' new offensive coordinator.<ref>{{cite news |newspaper=Lubbock Avalanche-Journal |last=Williams |first=Don |url=https://www.lubbockonline.com/story/sports/college/red-raiders/2024/12/06/texas-tech-football-takes-mack-leftwich-texas-state-to-be-offensive-coordinator-utep-incarnate-word/76823945007/ |title=Texas Tech football takes Mack Leftwich from Texas State to be OC |date=December 6, 2024 |access-date=December 6, 2024}}</ref>
+
+===Transfers===
+'''Incoming'''
+{| class="wikitable sortable"
+|-
+! Name !! Pos. !! Height !! Weight !! Hometown !! class="unsortable" | Prev. school
+|-style="background:#FFFFE6;"
+| [[Romello Height]] || OLB|| 6'3" || 240 lbs || [[Dublin, Georgia|Dublin, GA]] || [[Georgia Tech Yellow Jackets football|Georgia Tech]]
+|-style="background:#FFFFE6;"
+| [[Lee Hunter (American football)|Lee Hunter]] || NT || 6'4" || 320 lbs || [[Eight Mile, Alabama|Eight Mile, AL]] || [[UCF Knights football|UCF]]
+|-style="background:#FFFFE6;"
+| [[Skyler Gill-Howard]] || DE || 6'1" || 285 lbs || [[Chicago, Illinois|Chicago, IL]] || [[Northern Illinois Huskies football|Northern Illinois]]
+|-style="background:#FFFFE6;"
+| [[Howard Sampson (offensive tackle)|Howard Sampson]] || OT || 6'8" || 325 lbs || [[Charlotte, North Carolina|Charlotte, NC]] || [[North Carolina Tar Heels football|North Carolina]]
+|-style="background:#FFFFE6;"
+| Upton Bellenfant || K || 6'2" || 180 lbs || [[Murfreesboro, Tennessee|Murfreesboro, TN]] || [[Buffalo Bulls football|Buffalo]]
+|-style="background:#FFFFE6;"
+| [[Terrance Carter Jr.|Terrance Carter]] || TE || 6'2" || 239 lbs || [[Lafayette, Louisiana|Lafayette, LA]] || [[Louisiana Ragin' Cajuns football|Louisiana]]
+|-style="background:#FFFFE6;"
+| Will Jados || OT || 6'8" || 307 lbs || [[Columbus, Ohio|Columbus, OH]] || [[Miami RedHawks football|Miami (OH)]]
+|-style="background:#FFFFE6;"
+| [[A.J. Holmes Jr.|Anthony Holmes Jr.]] || DE || 6'2" || 295 lbs || [[Houston, Texas|Houston, TX]] || [[Houston Cougars football|Houston]]
+|-style="background:#FFFFE6;"
+| [[Brice Pollock]] || CB || 6'1" || 175 lbs || [[Snellville, Georgia|Snellville, GA]] || [[Mississippi State Bulldogs football|Mississippi State]]
+|-style="background:#FFFFE6;"
+| [[Reggie Virgil|Reginald Virgil]] || WR || 6'3" || 170 lbs || [[Mount Dora, Florida|Mount Dora, FL]] || Miami (OH)
+|-style="background:#FFFFE6;"
+| [[Quinten Joyner]] || RB || 5'11" || 205 lbs || [[Manor, Texas|Manor, TX]] || [[USC Trojans football|USC]]
+|-style="background:#FFFFE6;"
+| Tarrion Grant || CB || 6'4" || 175 lbs || Murfreesboro, TN || [[Purdue Boilermakers football|Purdue]]
+|-style="background:#FFFFE6;"
+| Hunter Zambrano || OT || 6'5" || 300 lbs || [[Fort Lauderdale, Florida|Fort Lauderdale, FL]] || [[Illinois State Redbirds football|Illinois State]]
+|-style="background:#FFFFE6;"
+| Amier Boyd-Matthews || DB || 6'1" || 180 lbs || [[Phoenix, Arizona|Phoenix, AZ]] || [[UTEP Miners football|UTEP]]
+|-style="background:#FFFFE6;"
+| [[Dontae Balfour]] || CB || 6'2" || 170 lbs || [[Starke, Florida|Starke, FL]] || [[Charlotte 49ers football|Charlotte]]
+|-style="background:#FFFFE6;"
+| [[Cole Wisniewski]] || S || 6'4" || 218 lbs || [[Sparta, Wisconsin|Sparta, WI]] || [[North Dakota State Bison football|North Dakota State]]
+|-style="background:#FFFFE6;"
+| [[Mitch Griffis]] || QB || 5'11" || 183 lbs || [[Ashburn, Virginia|Ashburn, VA]] || [[Wake Forest Demon Deacons football|Wake Forest]]
+|-style="background:#FFFFE6;"
+| [[David Bailey (American football)|David Bailey]] || OLB || 6'3" || 260 lbs || [[Irvine, California|Irvine, CA]] || [[Stanford Cardinal football|Stanford]]
+|-style="background:#FFFFE6;"
+| Cash Cleveland || G || 6'3" || 290 lbs || [[Rockwall, Texas|Rockwall, TX]] || [[Colorado Buffaloes football|Colorado]]
+|-style="background:#FFFFE6;"
+| Roy Alexander || WR || 5'10" || 200 lbs || [[Fort Myers, Florida|Fort Myers, FL]] || [[Incarnate Word Cardinals football|Incarnate Word]]
+|-style="background:#FFFFE6;"
+| Ian Hershey || K/P || 5'10" || 190 lbs || [[Chubbuck, Idaho|Chubbuck, ID]] || [[Arizona State Sun Devils football|Arizona State]]
+|}
+
+'''Outgoing'''
+{| class="wikitable sortable"
+|-
+! Name !! Pos. !! Height !! Weight !! Hometown !! class="unsortable" | New school
+|-style="background:#FFE6E6;"
+| Sterling Porcher || OT || 6'5" || 305 lbs || [[Sumter, South Carolina|Sumter, SC]] || [[Vanderbilt Commodores football|Vanderbilt]]
+|-style="background:#FFE6E6;"
+| Trevon McAlpine || DE || 6'3" || 280 lbs || [[Saraland, Alabama|Saraland, AL]] || [[Tulane Green Wave football|Tulane]]
+|-style="background:#FFE6E6;"
+| Javeon Wilcox || S || 6'1" || 200 lbs || [[Temple, Texas|Temple, TX]] || [[Abilene Christian Wildcats football|Abilene Christian]]
+|-style="background:#FFE6E6;"
+| Jordan Brown || WR || 5'10" || 160 lbs || [[DeSoto, Texas|DeSoto, TX]] || [[Nevada Wolf Pack football|Nevada]]
+|-style="background:#FFE6E6;"
+| Jalon Peoples || CB || 6'0" || 175 lbs || [[Cedar Hill, Texas|Cedar Hill, TX]] || [[North Dakota State Bison football|North Dakota State]]
+|-style="background:#FFE6E6;"
+| Kaden Carr || IOL || 6'5" || 303 lbs || [[Amarillo, Texas|Amarillo, TX]] || Abilene Christian
+|-style="background:#FFE6E6;"
+| Demarion Crest-Daniels || WR || 6'3" || 185 lbs || [[El Paso, Texas|El Paso, TX]] || [[Garden City Community College|Garden City CC]]
+|-style="background:#FFE6E6;"
+| Jake Strong || QB || 6'1.5" || 196 lbs || [[Justin, Texas|Justin, TX]] || [[McNeese Cowboys football|McNeese]]
+|-style="background:#FFE6E6;"
+| Ty Buchanan || IOL || 6'5" || 280 lbs || [[Corpus Christi, Texas|Corpus Christi, TX]] || [[Arizona Wildcats football|Arizona]]
+|-style="background:#FFE6E6;"
+| Kaden Turner || P || 6'2" || 190 lbs || [[San Antonio, Texas|San Antonio, TX]] || [[Hardin–Simmons Cowboys football|Hardin–Simmons]]
+|-style="background:#FFE6E6;"
+| Cameran Brown || QB || 6'2" || 230 lbs || [[Warner Robins, Georgia|Warner Robins, GA]] || [[Georgia State Panthers football|Georgia State]]
+|-style="background:#FFE6E6;"
+| Garrett Morphis || IOL || 6'4" || 300 lbs || [[Waco, Texas|Waco, TX]] || [[Northwestern State Demons football|Northwestern State]]
+|-style="background:#FFE6E6;"
+| [[Brady Boyd (American football)|Brady Boyd]] || WR || 6'1" || 185 lbs || [[Southlake, Texas|Southlake, TX]] || [[Utah State Aggies football|Utah State]]
+|-style="background:#FFE6E6;"
+| Dalton Merryman || IOL || 6'8" || 315 lbs || [[Montgomery, Texas|Montgomery, TX]] || [[Houston Cougars football|Houston]]
+|-style="background:#FFE6E6;"
+| [[Micah Hudson]] || WR || 5'11.5" || 195 lbs || Temple, TX || [[Texas A&M Aggies football|Texas A&M]]{{refn|group=note|On April 27, 2025, Hudson announced that he would be transferring back to Texas Tech.<ref>{{cite web |publisher=[[CBS Sports]] |last=Johnson |first=Richard |url=https://www.cbssports.com/college-football/news/micah-hudson-returns-to-texas-tech-former-five-star-wr-back-with-red-raiders-after-brief-texas-a-m-stint/ |title=Micah Hudson returns to Texas Tech: Former five-star WR back with Red Raiders after brief Texas A&M stint |date=April 27, 2025 |access-date=April 27, 2025}}</ref>}}
+|-style="background:#FFE6E6;"
+| Miles Thompson || CB || 5'11" || 175 lbs || [[Cedar Rapids, Iowa|Cedar Rapids, IA]] || [[Northern Illinois Huskies football|Northern Illinois]]
+|-style="background:#FFE6E6;"
+| Harvey Dyson III || EDGE || 6'3" || 260 lbs || Cedar Hill, TX || Tulane
+|-style="background:#FFE6E6;"
+| Dylan Shaw || OT || 6'4" || 300 lbs || Corpus Christi, TX || [[North Texas Mean Green football|North Texas]]
+|-style="background:#FFE6E6;"
+| Tyler Murray || OT || 6'4" || 295 lbs || San Antonio, TX || Mercer
+|-style="background:#FFE6E6;"
+| Anthony White || CB || 6'0" || 170 lbs || [[Abernathy, Texas|Abernathy, TX]] || [[Lamar Cardinals football|Lamar]]
+|-style="background:#FFE6E6;"
+| Nick Fattig || IOL || 6'4" || 280 lbs || [[League City, Texas|League City, TX]] || [[Stanford Cardinal football|Stanford]]
+|-style="background:#FFE6E6;"
+| Isaac Smith || EDGE || 6'5" || 235 lbs || [[Wagoner, Oklahoma|Wagoner, OK]] || [[Michigan State Spartans football|Michigan State]]
+|-style="background:#FFE6E6;"
+| Jordan Sanford || CB || 5'10.5" || 182 lbs || Arlington, TX || [[California Golden Bears football|California]]
+|-style="background:#FFE6E6;"
+| [[Devynn Cromwell]]|| CB || 6'0" || 179 lbs || [[Guelph]], [[Ontario|ON]] || Michigan State
+|-style="background:#FFE6E6;"
+| Aiden Meeks || WR || 5'11" || 175 lbs || [[Rockwall, Texas|Rockwall, TX]] || [[Stephen F. Austin Lumberjacks football|Stephen F. Austin]]
+|-style="background:#FFE6E6;"
+| Sammy Morris IV || S || 6'1" || 200 lbs || [[Prosper, Texas|Prosper, TX]] || Abilene Christian
+|-style="background:#FFE6E6;"
+| Charlie Robinson || TE || 6'2" || 220 lbs || [[Lubbock, Texas|Lubbock, TX]] || [[Tarleton State Texans football|Tarleton State]]
+|-style="background:#FFE6E6;"
+| Sam Carrell || EDGE || 6'4" || 254 lbs || [[Albuquerque, New Mexico|Albuquerque, NM]] || [[Rice Owls football|Rice]]
+|-style="background:#FFE6E6;"
+| Joseph Adedire || EDGE || 6'3" || 250 lbs || [[Arlington, Texas|Arlington, TX]] || [[NC State Wolfpack football|NC State]]
+|-style="background:#FFE6E6;"
+| Isaiah Collins || S || 6'3" || 175 lbs || [[Huntsville, Texas|Huntsville, TX]] || North Texas
+|-style="background:#FFE6E6;"
+| Lorenzo Johnson || WR || 5'9.5" || 170 lbs || [[Madisonville, Texas|Madisonville, TX]] || [[Texas State Bobcats football|Texas State]]
+|-style="background:#FFE6E6;"
+| Isaiah Crawford || EDGE || 6'4" || 220 lbs || [[Post, Texas|Post, TX]] || Abilene Christian
+|-style="background:#FFE6E6;"
+| Cam'Ron Valdez || RB || 5'10" || 190 lbs || [[Rockdale, Texas|Rockdale, TX]] || TBA
+|}
+<ref>{{cite web |author=Jarret Johnson |title=Texas Tech Transfer Commit Tracker |url=https://247sports.com/college/texas-tech/longformarticle/texas-tech-red-raiders-college-football-recruiting-transfer-portal-commits-242077461/ |website=247Sports.com |access-date=22 December 2024}}</ref><ref>{{cite web |author=On3 Staff |title=Texas Tech Football Transfer Portal |url=https://www.on3.com/college/texas-tech-red-raiders/transfer-portal/wire/football/ |website=On3.com |access-date=22 December 2024}}</ref><ref>{{cite web | last=Conner | first=Matthew | title=Texas Tech sees one of 2024's best pass rushers enter transfer portal | website=Wreck&#39;Em Red |publisher=FanSided| date=2024-12-20 | url=https://wreckemred.com/texas-tech-sees-one-2024-s-best-pass-rushers-enter-transfer-portal | access-date=2026-04-21}}</ref><ref>{{cite web |author=Brian Davis |title=Texas Tech gains key defensive line additions through transfer portal |url=https://www.texasfootball.com/2025-transfer-news-texas-tech |website=Texas Football |access-date=22 December 2024}}</ref><ref>{{cite web |author=Chris Level |title=Breaking down Texas Tech's transfer portal strategy for 2025 |url=https://www.redraidersports.com/2025/12/texas-tech-transfer-portal-strategy |website=Red Raider Sports |access-date=22 December 2024}}</ref><ref>{{cite web|url=https://247sports.com/college/texas-tech/season/2025-football/transferportal/|title=2025 College Football Transfer Portal|website=247Sports|date=January 10, 2025|access-date=March 5, 2025}}</ref>
+
+===Recruiting class===
+{{see also|2025 college football recruiting class}}
+{{see also|American football positions|Glossary of American football|Recruiting (college athletics)}}
+{{College Athlete Recruit Start|40=no|collapse=no|year=2025}}
+{{College Athlete Recruit Entry
+| recruit = Tristian Gentry
+| position = Wide receiver
+| hometown = [[Stephenville, Texas|Stephenville, TX]]
+| highschool = [[Stephenville High School]]
+| feet = 6
+| inches = 1
+| weight = 165
+| commitdate = September 19, 2023
+| rivals stars = 3
+| 247 stars = 4
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Lloyd Jones III
+| position = Quarterback
+| hometown = [[Hitchcock, Texas|Hitchcock, TX]]
+| highschool = [[Hitchcock High School]]
+| feet = 6
+| inches = 4
+| weight = 210
+| commitdate = November 4, 2023
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Leyton Stone
+| position = Wide receiver
+| hometown = [[Wolfforth, Texas|Wolfforth, TX]]
+| highschool = [[Frenship High School]]
+| feet = 6
+| inches = 2
+| weight = 170
+| commitdate = November 21, 2023
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Brock Golwas
+| position = Linebacker
+| hometown = [[Flower Mound, Texas|Flower Mound, TX]]
+| highschool = [[Edward S. Marcus High School]]
+| feet = 6
+| inches = 1
+| weight = 210
+| commitdate = January 15, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Michael Henderson III
+| position = Defensive back
+| hometown = [[Wylie, Texas|Wylie, TX]]
+| highschool = [[Wylie East High School]]
+| feet = 5
+| inches = 9
+| weight = 185
+| commitdate = January 23, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Preztynn Harrison
+| position = Tight end
+| hometown = [[Mineral Wells, Texas|Mineral Wells, TX]]
+| highschool = [[Mineral Wells High School]]
+| feet = 6
+| inches = 6
+| weight = 210
+| commitdate = March 31, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Dylan Singleton
+| position = Defensive tackle
+| hometown = [[Loreauville, Louisiana|Loreauville, LA]]
+| highschool = [[Loreauville High School]]
+| feet = 6
+| inches = 4
+| weight = 280
+| commitdate = April 17, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Bryson Jones
+| position = Wide receiver
+| hometown = [[Frisco, Texas|Frisco, TX]]
+| highschool = [[Lone Star High School (Frisco, Texas)|Lone Star High School]]
+| feet = 6
+| inches = 3
+| weight = 180
+| commitdate = June 10, 2024
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 4
+}}
+{{College Athlete Recruit Entry
+| recruit = Deante Lindsay
+| position = Defensive back
+| hometown = [[Ada, Oklahoma|Ada, OK]]
+| highschool = [[Ada High School (Oklahoma)|Ada High School]]
+| feet = 6
+| inches = 2
+| weight = 165
+| commitdate = June 15, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Patrick McMath
+| position = Offensive line
+| hometown = [[Katy, Texas|Katy, TX]]
+| highschool = [[Katy High School]]
+| feet = 6
+| inches = 4
+| weight = 265
+| commitdate = June 18, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Garin Maley
+| position = Offensive line
+| hometown = [[Papillion, Nebraska|Papillion, NE]]
+| highschool = [[Papillion-La Vista Senior High School]]
+| feet = 6
+| inches = 6
+| weight = 260
+| commitdate = June 23, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Elias Gillen
+| position = Offensive line
+| hometown = [[Rapid City, South Dakota|Rapid City, SD]]
+| highschool = [[Stevens High School (South Dakota)|Stevens High School]]
+| feet = 6
+| inches = 6
+| weight = 310
+| commitdate = June 24, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Ren Brown
+| position = Offensive line
+| hometown = [[Stanton, Nebraska|Stanton, NE]]
+| highschool = [[Stanton Community School District|Stanton High School]]
+| feet = 6
+| inches = 5
+| weight = 297
+| commitdate = June 28, 2024 
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Michael Dever
+| position = Wide receiver
+| hometown = [[Lubbock, Texas|Lubbock, TX]]
+| highschool = [[Lubbock-Cooper Independent School District|Lubbock-Cooper High School]]
+| feet = 6
+| inches = 2
+| weight = 175
+| commitdate = July 4, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Braylan McDonald
+| position = Safety
+| hometown = [[Lancaster, Texas|Lancaster, TX]]
+| highschool = [[Lancaster High School (Texas)|Lancaster High School]]
+| feet = 6
+| inches = 0
+| weight = 175
+| commitdate = August 2, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Danilo Guberinich
+| position = Offensive line
+| hometown = [[Novi, Michigan|Novi, MI]]
+| highschool = [[Catholic Central High School (Grand Rapids, Michigan)|Catholic Central High School]]
+| feet = 6
+| inches = 5
+| weight = 300
+| commitdate = November 21, 2024
+| rivals stars = 2
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Connor Carty
+| position = Offensive line
+| hometown = [[Prosper, Texas|Prosper, TX]]
+| highschool = [[Prosper High School]]
+| feet = 6
+| inches = 5
+| weight = 295
+| commitdate = December 4, 2024
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 3
+}}
+{{College Athlete Recruit Entry
+| recruit = Sean Robinson
+| position = Wide receiver
+| hometown = [[Cibolo, Texas|Cibolo, TX]]
+| highschool = Byron P. Steele II High School
+| feet = 6
+| inches = 5
+| weight = 215
+| commitdate = December 4, 2024
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3
+}}
+|}
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 4) - Released prior to game
+| timezone = Central
+
+|{{CFB schedule entry
+| date = August 30
+| time = 6:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 23
+| opponent = [[2025 Arkansas–Pine Bluff Golden Lions football team|Arkansas–Pine Bluff]]
+| site_stadium = [[Jones AT&T Stadium]]
+| site_cityst = [[Lubbock, Texas|Lubbock, TX]]
+| score = 67–7
+| tv = [[ESPN+]]
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = September 6
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 24
+| opponent = [[2025 Kent State Golden Flashes football team|Kent State]]
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| score = 62–14
+| tv = [[College Football on TNT Sports|TNT/TruTV]]
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = September 13
+| time = 2:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 21
+| opponent = [[2025 Oregon State Beavers football team|Oregon State]]
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| gamename =
+| score = 45–14
+| tv = [[Fox College Football|Fox]]<!--"Fox" is the proper display name; do not change to "FOX"-->
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = September 20
+| time = 11:00 a.m.
+| w/l = w
+| away = y
+| rank = 17
+| opponent = [[2025 Utah Utes football team|Utah]]
+| opprank = 16
+| site_stadium = [[Rice–Eccles Stadium]]
+| site_cityst = [[Salt Lake City|Salt Lake City, UT]]
+| gamename = ''[[Big Noon Kickoff]]''
+| score = 34–10
+| tv = Fox
+| attend = 52,236
+}}
+
+|{{CFB schedule entry
+| date = October 4
+| time = 6:00 p.m.
+| w/l = w
+| rank = 11
+| away = y
+| opponent = [[2025 Houston Cougars football team|Houston]]
+| site_stadium = [[TDECU Stadium]]
+| site_cityst = [[Houston|Houston, TX]]
+| gamename = [[Houston–Texas Tech football rivalry|rivalry]]
+| score = 35–11
+| tv = [[ESPN College Football|ESPN]]
+| attend = 42,806
+}}
+
+|{{CFB schedule entry
+| date = October 11
+| time = 6:30 p.m.
+| w/l = w
+| rank = 9
+| opponent = [[2025 Kansas Jayhawks football team|Kansas]]
+| homecoming = y
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| score = 42–17
+| tv = Fox
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = October 18
+| time = 3:00 p.m.
+| w/l = l
+| rank = 7
+| away = y
+| opponent = [[2025 Arizona State Sun Devils football team|Arizona State]]
+| site_stadium = [[Mountain America Stadium]]
+| site_cityst = [[Tempe, Arizona|Tempe, AZ]]
+| score = 22–26
+| tv = Fox
+| attend = 54,177
+}}
+
+|{{CFB schedule entry
+| date = October 25
+| time = 3:00 p.m.
+| w/l = w
+| rank = 14
+| opponent = [[2025 Oklahoma State Cowboys football team|Oklahoma State]]
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| score = 42–0
+| tv = [[ESPNU College Football|ESPNU]]
+| attend = 59,625
+}}
+
+|{{CFB schedule entry
+| date = November 1
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 13
+| opponent = [[2025 Kansas State Wildcats football team|Kansas State]]
+| site_stadium = [[Bill Snyder Family Football Stadium]]
+| site_cityst = [[Manhattan, Kansas|Manhattan, KS]]
+| score = 43–20
+| tv = Fox
+| attend = 52,111
+}}
+
+|{{CFB schedule entry
+| date = November 8
+| time = 11:00 a.m.
+| w/l = w
+| rank = 8
+| opponent = [[2025 BYU Cougars football team|BYU]]
+| opprank = 7
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| score = 29–7
+| tv = [[College Football on ABC|ABC]]
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = November 15
+| time = 2:30 p.m.
+| w/l = w
+| rank = 6
+| opponent = [[2025 UCF Knights football team|UCF]]
+| site_stadium = Jones AT&T Stadium
+| site_cityst = Lubbock, TX
+| score = 48–9
+| tv = Fox
+| attend = 60,229
+}}
+
+|{{CFB schedule entry
+| date = November 29
+| time = 11:00 a.m.
+| w/l = w
+| rank = 5
+| away = y
+| opponent = [[2025 West Virginia Mountaineers football team|West Virginia]]
+| site_stadium = [[Milan Puskar Stadium]]
+| site_cityst = [[Morgantown, West Virginia|Morgantown, WV]]
+| score = 49–0
+| tv = ESPN
+| attend = 44,250
+}}
+
+
+|{{CFB schedule entry
+| date = December 6
+| time = 11:00 a.m.
+| w/l = w
+| rank = 4
+| neutral = y
+| opponent = BYU
+| opprank = 11
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[2025 Big 12 Championship Game|Big 12 Championship Game]]
+| tv = ABC
+| score = 34–7
+| attend = 85,519
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|January 1, 2026|Thursday}}
+| time = 11:00 a.m.
+| neutral = y
+| nonconf = y
+| w/l = l
+| seed = 4
+| rank = 4
+| opponent = [[2025 Oregon Ducks football team|Oregon]]
+| oppseed = 5
+| opprank = 5
+| site_stadium = [[Hard Rock Stadium]]
+| site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| gamename = [[2026 Orange Bowl|Orange Bowl–CFP Quarterfinal]]
+| tv = ESPN
+| score = 0–23
+| attend = 65,021
+}}
+}}
+<ref>{{cite web |date=August 19, 2024 |title=Texas Tech announces future non-conference opponents |url=https://texastech.com/news/2024/8/19/football-texas-tech-announces-future-non-conference-opponents |access-date=21 December 2024 |website=Texas Tech Red Raiders}}</ref><ref>{{cite web |title=2025 Texas Tech Football Schedule |url=https://fbschedules.com/2025-texas-tech-football-schedule/ |website=FBSchedules.com |access-date=21 December 2024}}</ref>
+
+==Rankings==
+{{Further|2025 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2025
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 23
+| coaches_pre     = 24
+| AP_1            = 24
+| coaches_1       = 23
+| AP_2            = 21
+| coaches_2       = 20
+| AP_3            = 17
+| coaches_3       = 16
+| AP_4            = 12
+| coaches_4       = 14
+| AP_5            = 11
+| coaches_5       = 14
+| AP_6            = 9
+| coaches_6       = 10
+| AP_7            = 7
+| coaches_7       = 8
+| AP_8            = 14
+| coaches_8       = 15
+| AP_9            = 13
+| coaches_9       = 13
+| AP_10           = 9
+| coaches_10      = 9
+| cfp_10          = 8
+| AP_11           = 8
+| coaches_11      = 8
+| cfp_11          = 6
+| AP_12           = 6т
+| coaches_12      = 7
+| cfp_12          = 5
+| AP_13           = 7
+| coaches_13      = 7
+| cfp_13          = 5
+| AP_14           = 5
+| coaches_14      = 6
+| cfp_14          = 4
+| AP_15           = 4
+| coaches_15      = 4
+| cfp_15          = 4
+| AP_16           = 7
+| coaches_16      = 7
+}}
+
+==Personnel==
+{{American football roster/Header|year=2025|team=Texas Tech Red Raiders|teamcolors=y
+|offensive_players=
+{{American football roster/Player|first=Quinten|last=Joyner|num=0|pos=RB|class=So|link=y|inj=y}}
+{{American football roster/Player|first=Reggie|last=Virgil|num=1|pos=WR|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Behren|last=Morton|num=2|pos=QB|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Coy|last=Eakin|num=3|pos=WR|class=Jr|link=y|note=C}}
+{{American football roster/Player|first=T. J.|last=West|num=4|pos=WR|class=So}}
+{{American football roster/Player|first=Caleb|last=Douglas|num=5|pos=WR|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Kelby|last=Valsin|num=6|pos=WR|class=So}}
+{{American football roster/Player|first=Terrance|last=Carter Jr.|num=7|pos=TE|class=Jr|link=y|note=C}}
+{{American football roster/Player|first=Cameron|last=Dickey|num=8|pos=RB|class=So|link=y}}
+{{American football roster/Player|first=Johncarlos|last=Miller II|num=9|pos=TE|class=Sr|note=C}}
+{{American football roster/Player|first=Lloyd|last=Jones III|num=10|pos=QB|class=Fr}}
+{{American football roster/Player|first=Tyson|last=Turner|num=11|pos=WR|class=Fr|rs=y}}
+{{American football roster/Player|first=Mitch|last=Griffis|num=12|pos=QB|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Price|last=Morgan|num=13|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|first=Micah|last=Hudson|num=14|pos=WR|class=So|link=y}}
+{{American football roster/Player|first=Will|last=Hammond|num=15|pos=QB|class=Fr|rs=y|link=y|inj=y}}
+{{American football roster/Player|first=Holden|last=Phillips|num=16|pos=QB|class=Fr}}
+{{American football roster/Player|first=Leyton|last=Stone|num=17|pos=WR|class=Fr}}
+{{American football roster/Player|first=Roy|last=Alexander|num=18|pos=WR|class=Sr}}
+{{American football roster/Player|first=Haydon|last=Wiginton|num=19|pos=WR|class=Sr|note=C}}
+{{American football roster/Player|first=J'Koby|last=Williams|num=20|pos=RB|class=So|link=y}}
+{{American football roster/Player|first=Tristian|last=Gentry|num=21|pos=WR|class=Fr}}
+{{American football roster/Player|first=Adam|last=Hill|num=23|pos=RB|class=Fr|rs=y}}
+{{American football roster/Player|first=Patrick|last=McMath|num=50|pos=OL|class=Fr}}
+{{American football roster/Player|first=Eddy|last=Smith|num=50|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Cash|last=Cleveland|num=52|pos=OL|class=So}}
+{{American football roster/Player|first=Colton|last=Hendrix|num=53|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Davion|last=Carter|num=56|pos=OL|class=Sr|rs=y|note=C}}
+{{American football roster/Player|first=Hunter|last=Zambrano|num=57|pos=OL|class=Sr|note=C}}
+{{American football roster/Player|first=Connor|last=Carty|num=61|pos=OL|class=Fr}}
+{{American football roster/Player|first=Jurrien|last=Loftin|num=64|pos=OL|class=Jr}}
+{{American football roster/Player|first=D'Anthis|last=Upshaw|num=65|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Jackson|last=Hildebrand|num=66|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Ren|last=Brown|num=68|pos=OL|class=Fr}}
+{{American football roster/Player|first=Jacob|last=Ponton|num=70|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Vinny|last=Sciury|num=71|pos=OL|class=Sr|rs=y}}
+{{American football roster/Player|first=Sheridan|last=Wilson|num=72|pos=OL|class=Jr|note=C}}
+{{American football roster/Player|first=Danilo|last=Guberinich|num=73|pos=OL|class=Fr}}
+{{American football roster/Player|first=Daniel|last=Sill|num=74|pos=OL|class=So}}
+{{American football roster/Player|first=Garin|last=Maley|num=75|pos=OL|class=Fr}}
+{{American football roster/Player|first=Will|last=Jados|num=76|pos=OL|class=Sr|note=C}}
+{{American football roster/Player|first=Elias|last=Gillen|num=77|pos=OL|class=Fr}}
+{{American football roster/Player|first=Ellis|last=Davis|num=78|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Howard|last=Sampson|dab=Howard Sampson (offensive tackle)|link=y|num=79|pos=OL|class=Jr|note=C}}
+{{American football roster/Player|first=Jack|last=Esparza|num=83|pos=TE|class=Jr}}
+{{American football roster/Player|first=Michael|last=Dever|num=84|pos=WR|class=Fr}}
+{{American football roster/Player|first=Bryson|last=Jones|num=85|pos=WR|class=Fr}}
+{{American football roster/Player|first=Sean|last=Robinson|num=86|pos=TE|class=Fr}}
+{{American football roster/Player|first=Preztynn|last=Harrison|num=87|pos=WR|class=Fr}}
+{{American football roster/Player|first=Trey|last=Jackson|num=88|pos=TE|class=Fr|rs=y}}
+{{American football roster/Player|first=Jason|last=Llewellyn|num=89|pos=TE|class=Jr}}
+
+|defensive_players=
+{{American football roster/Player|first=Skyler|last=Gill-Howard|num=0|pos=DL|class=Sr|inj=y|note=C|link=y}}
+{{American football roster/Player|first=A. J.|last=McCarty|num=1|pos=S|class=Sr|note=C}}
+{{American football roster/Player|first=Lee|last=Hunter|num=2|pos=DL|class=Sr|link=y|dab=Lee Hunter (American football)|note=C}}
+{{American football roster/Player|first=Bryce|last=Ramirez|num=3|pos=LB|class=Sr|rs=y|note=C}}
+{{American football roster/Player|first=Maurion|last=Horn|num=4|pos=CB|class=Jr}}
+{{American football roster/Player|first=Cole|last=Wisniewski|num=5|pos=S|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=John|last=Curry|num=6|pos=LB|class=So|link=y|dab=John Curry (American football)}}
+{{American football roster/Player|first=Brenden|last=Jordan|num=7|pos=S|class=Jr|note=C}}
+{{American football roster/Player|first=E'Maurion|last=Banks|num=8|pos=DL|class=Sr|note=C}}
+{{American football roster/Player|first=Romello|last=Height|num=9|pos=OLB|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Jacob|last=Rodriguez|num=10|pos=LB|class=Sr|link=y|note=C}}
+{{American football roster/Player|first=Charles|last=Esters III|num=11|pos=OLB|class=Sr|note=C}}
+{{American football roster/Player|first=Macho|last=Stevenson|num=12|pos=CB|class=So}}
+{{American football roster/Player|first=Ben|last=Roberts|num=13|pos=LB|class=Jr|note=C|link=y|dab=Ben Roberts (linebacker)}}
+{{American football roster/Player|first=Brice|last=Pollock|num=14|pos=CB|class=Jr|link=y|note=C}}
+{{American football roster/Player|first=Oliver|last=Miles|num=15|pos=S|class=Fr|rs=y}}
+{{American football roster/Player|first=Ashton|last=Hampton|num=16|pos=CB|class=Fr|rs=y}}
+{{American football roster/Player|first=Peyton|last=Morgan|num=17|pos=S|class=Fr|rs=y}}
+{{American football roster/Player|first=Terrell|last=Tilmon|num=18|pos=OLB|class=Sr|note=C}}
+{{American football roster/Player|first=Quintaelyn|last=Joyner|num=19|pos=S|class=Fr}}
+{{American football roster/Player|first=Dontae|last=Balfour|num=20|pos=CB|class=Sr|link=y}}
+{{American football roster/Player|first=Miquel|last=Dingle|num=21|pos=S|class=So}}
+{{American football roster/Player|first=Marcus|last=Ramon-Edwards|num=22|pos=S|class=So}}
+{{American football roster/Player|first=Tarrion|last=Grant|num=23|pos=CB|class=So}}
+{{American football roster/Player|first=Malik|last=Esquerra|num=24|pos=S|class=Fr|rs=y}}
+{{American football roster/Player|first=Chapman|last=Lewis|num=25|pos=S|class=Jr}}
+{{American football roster/Player|first=Deante|last=Lindsay|num=26|pos=CB|class=Fr}}
+{{American football roster/Player|first=Amier|last=Boyd|num=27|pos=CB|class=Jr}}
+{{American football roster/Player|first=Braylan|last=McDonald|num=28|pos=S|class=Fr}}
+{{American football roster/Player|first=Chief|last=Collins|num=29|pos=S|class=Sr|note=C}}
+{{American football roster/Player|first=Mikal|last=Harrison-Pilot|num=30|pos=S|class=So}}
+{{American football roster/Player|first=David|last=Bailey|num=31|pos=OLB|class=Sr|link=y|dab=David Bailey (American football)|note=C}}
+{{American football roster/Player|first=Cheta|last=Ofili|num=32|pos=OLB|class=Fr|rs=y}}
+{{American football roster/Player|first=A. J.|last=Holmes Jr.|num=33|pos=DL|class=Jr|note=C|link=y|dab=A.J. Holmes Jr.}}
+{{American football roster/Player|first=Trent|last=Low|num=34|pos=LB|class=Sr|rs=y|note=C}}
+{{American football roster/Player|first=Michael|last=Henderson III|num=35|pos=S|class=Fr}}
+{{American football roster/Player|first=Justin|last=Horne|num=36|pos=LB|class=So}}
+{{American football roster/Player|first=Luke|last=Dillingham|num=39|pos=S|class=Sr|note=C}}
+{{American football roster/Player|first=Wesley|last=Smith|num=40|pos=LB|class=Jr}}
+{{American football roster/Player|first=Brock|last=Golwas|num=41|pos=LB|class=Fr}}
+{{American football roster/Player|first=Chris|last=Lemons|num=43|pos=LB|class=So}}
+{{American football roster/Player|first=Gage|last=Elder|num=48|pos=LB|class=Sr|note=C}}
+{{American football roster/Player|first=Jayden|last=Cofield|num=51|pos=DL|class=So}}
+{{American football roster/Player|first=Tanner|last=Allen|num=58|pos=DL|class=Jr}}
+{{American football roster/Player|first=Dylan|last=Spencer|num=85|pos=OLB|class=So|rs=y}}
+{{American football roster/Player|first=Amier|last=Washington|num=88|pos=DL|class=So}}
+{{American football roster/Player|first=Ansel|last=Nedore|num=90|pos=OLB|class=So}}
+{{American football roster/Player|first=Kasen|last=Long|num=92|pos=DL|class=Fr|rs=y}}
+{{American football roster/Player|first=Dylan|last=Singleton|num=93|pos=DL|class=Fr|inj=y}}
+{{American football roster/Player|first=Braylon|last=Rigsby|num=94|pos=OLB|class=So}}
+{{American football roster/Player|first=Keyshawn|last=Williams|num=96|pos=DL|class=Fr|rs=y}}
+{{American football roster/Player|first=Charles|last=Anderson Jr.|num=97|pos=OLB|class=Fr|rs=y}}
+
+|special_teams_players=
+{{American football roster/Player|first=Upton|last=Bellenfant|num=27|pos=K|class=Jr}}
+{{American football roster/Player|first=Ian|last=Hershey|num=37|pos=P|pos2=K|class=Jr}}
+{{American football roster/Player|first=Jack|last=Burgess|num=41|pos=P|class=Sr}}
+{{American football roster/Player|first=Rylan|last=Vagana|num=47|pos=LS|class=Fr|rs=y}}
+{{American football roster/Player|first=Stone|last=Harrington|num=48|pos=K|class=Jr}}
+}}
+{{American football roster/Footer|roster_url=https://texastech.com/sports/football/roster/2025|accessdate=October 27, 2025
+|head_coach=
+*[[Joey McGuire]]
+|asst_coach=
+*[[Kenny Perry (American football)|Kenny Perry]]<br>{{small|Associate head coach/Special teams coordinator}}
+*[[Justin Johnson (American football)|Justin Johnson]]<br>{{small|Assistant head coach/Passing game coordinator/Wide receivers}}
+*[[Mack Leftwich]]<br>{{small|Offensive coordinator/quarterbacks}}
+*[[Shiel Wood]]<br>{{small|Defensive coordinator}}
+*[[C. J. Ah You]]<br>{{small|Outside linebackers}}
+*[[Josh Cochran]]<br>{{small|Run game coordinator/tight ends}}
+*[[Zarnell Fitch]]<br>{{small|Defensive line}}
+*[[Rob Greene]]<br>{{small|Safeties}}
+*[[Darcel McBath]]<br>{{small|Cornerbacks}}
+*[[Clay McGuire]]<br>{{small|Offensive line}}
+*[[Garret McGuire]]<br>{{small|Running backs}}
+*[[Jack Teachey]]<br>{{small|Senior defensive analyst}}
+*[[Lindsey Scott Jr.]]<br>{{small|Assistant quarterbacks}}
+*[[Lance Barilow]]<br>{{small|Strength and conditioning}}
+}}
+
+==Game summaries==
+===Arkansas–Pine Bluff (FCS)===
+{{see also|2025 Arkansas–Pine Bluff Golden Lions football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=Arkansas–Pine Bluff Golden Lions (FCS) (0–0) at No. 23 Texas Tech Red Raiders (0–0) – Game summary
+|date=August 30
+|time=6:30 p.m. [[Central Time Zone|CDT]]
+|road=Golden Lions {{small|(FCS)}}
+|R1=0 |R2=0 |R3=0 |R4=7
+|home='''No. 23 Red Raiders'''
+|H1=23 |H2=24 |H3=14 |H4=6
+|stadium=[[Jones AT&T Stadium]], [[Lubbock, Texas]]
+|attendance=60,229
+|weather=Cloudy, {{convert|83|F|C}}
+|referee=Dan Scanlan
+|TV=[[ESPN+]]
+|TVAnnouncers=Ted Emrich and Jeff Woody
+|reference=[https://texastech.com/sports/football/stats/2025/arkansas-pine-bluff/boxscore/21224 Box score], [https://texastech.com/news/2025/8/30/football-no-23-texas-tech-routs-uapb-67-7 Recap]
+|scoring=
+'''First quarter'''
+*TTU – [[Reggie Virgil]] 9-yard pass from [[Behren Morton]] (Stone Harrington kick), 11:44. ''Red Raiders 7–0. '''Drive: 4 plays, 39 yards, 1:07.'''''
+*TTU – [[Terrance Carter Jr.]] 21-yard pass from Behren Morton (Stone Harrington kick), 10:12. ''Red Raiders 14–0. '''Drive: 1 play, 21 yards, 0:07.'''''
+*TTU – Upton Bellenfant 29-yard field goal, 4:47. ''Red Raiders 17–0. '''Drive: 8 plays, 61 yards, 3:07.'''''
+*TTU – Terrance Carter Jr. 9-yard pass from Behren Morton (run failed), 2:15. ''Red Raiders 23–0. '''Drive: 6 plays, 28 yards, 2:14.'''''
+'''Second quarter'''
+*TTU – [[Coy Eakin]] 41-yard pass from Behren Morton (Stone Harrington kick), 13:58. ''Red Raiders 30–0. '''Drive: 5 plays, 70 yards, 1:08.'''''
+*TTU – [[J'Koby Williams]] 5-yard run (Stone Harrington kick), 8:56. ''Red Raiders 37–0. '''Drive: 8 plays, 80 yards, 3:06.'''''
+*TTU – Stone Harrington 31-yard field goal, 4:49. ''Red Raiders 40–0. '''Drive: 7 plays, 43 yards, 2:12.'''''
+*TTU – [[Cameron Dickey]] 2-yard run (Ian Hershey kick), 1:21. ''Red Raiders 47–0. '''Drive: 4 plays, 51 yards, 0:54.'''''
+'''Third quarter'''
+*TTU – [[Will Hammond]] 64-yard run (Upton Bellenfant kick), 6:28. ''Red Raiders 54–0. '''Drive: 5 plays, 80 yards, 1:23.'''''
+*TTU – Leyton Stone 9-yard pass from Will Hammond (Stone Harrington kick), 3:00. ''Red Raiders 61–0. '''Drive: 5 plays, 68 yards, 1:47.'''''
+'''Fourth quarter'''
+*UAPB – Ellis Stewart 7-yard pass from Christian Peters (Trey Glymph kick), 6:16. ''Red Raiders 61–7. '''Drive: 12 plays, 75 yards, 11:44.'''''
+*TTU – Bryson Jones 13-yard pass from [[Mitch Griffis]] (kick failed), 3:20. ''Red Raiders 67–7. '''Drive: 7 plays, 85 yards, 2:41.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Arkansas–Pine Bluff Golden Lions}}"|UAPB!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 11 || 33
+|-
+| Plays–yards || 59–175 || 61–608
+|-
+| Rushes–yards || 26–53 || 29–294
+|-
+| Passing yards || 122 || 314
+|-
+| Passing: comp–att–int || 17–33–1 || 25–32–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 32:38 || 27:22
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Arkansas–Pine Bluff Golden Lions}}| Arkansas–Pine Bluff
+| Passing
+| Christian Peters
+| 17/33, 123 yards, TD, INT
+|-
+| Rushing
+| Za'Marion Webber
+| 15 carries, 42 yards
+|-
+| Receiving
+| Kareem Burke
+| 3 receptions, 33 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| [[Behren Morton]]
+| 16/18, 201 yards, 4 TD
+|-
+| Rushing
+| [[Cameron Dickey]]
+| 12 carries, 90 yards, TD
+|-
+| Receiving
+| [[Reggie Virgil]]
+| 4 receptions, 56 yards, TD
+|}
+{{Clear}}
+The game was suspended at halftime due to a thunderstorm entering Lubbock. Once play resumed, the second half was played with two, eight-minute quarters.<ref>{{cite news |newspaper=Lubbock Avalanche-Journal |last=Giese |first=Nathan |url=https://www.lubbockonline.com/story/sports/college/red-raiders/2025/08/30/texas-tech-football-weather-delay-update-arkansas-pine-bluff-rain-lightning-suspend/85909315007/ |title=Weather suspends Texas Tech football's season opener vs. Pine Bluff |date=August 30, 2025 |access-date=August 30, 2025}}</ref>
+
+===Kent State===
+{{see also|2025 Kent State Golden Flashes football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=Kent State Golden Flashes (1–0) at No. 24 Texas Tech Red Raiders (1–0) – Game summary
+|date=September 6
+|time=11:00 a.m. CDT
+|road=Golden Flashes
+|R1= 0|R2= 0|R3= 0|R4=14
+|home='''No. 24 Red Raiders'''
+|H1=21 |H2= 27|H3=7 |H4=7
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=60,229
+|weather=Cloudy, {{convert|58|F|C}}
+|referee=Tim Rich
+|TV=[[College Football on TNT Sports|TNT]]
+|TVAnnouncers=J. B. Long, [[Mike Golic Jr.]], and [[Allie LaForce]]
+|reference=[https://texastech.com/sports/football/stats/2025/kent-state/boxscore/21225 Box score], [https://texastech.com/news/2025/9/6/football-no-24-texas-tech-roll-past-kent-state-62-14 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Reggie Virgil 35-yard pass from Behren Morton (Stone Harrington kick), 11:53. ''Red Raiders 7–0. '''Drive: 8 plays, 78 yards, 3:07.'''''
+*TTU – Cameron Dickey 2-yard run (Upton Bellenfant kick), 9:57. ''Red Raiders 14–0. '''Drive: 3 plays, 12 yards, 1:00.'''''
+*TTU – Coy Eakin 42-yard pass from Behren Morton (Stone Harrington kick), 6:31. ''Red Raiders 21–0. '''Drive: 4 plays, 76 yards, 0:58.'''''
+'''Second quarter'''
+*TTU – Upton Bellenfant 23-yard field goal, 14:19. ''Red Raiders 24–0. '''Drive: 8 plays, 32 yards, 1:42.'''''
+*TTU – Cameron Dickey 1-yard run (Stone Harrington kick), 10:24. ''Red Raiders 31–0. '''Drive: 7 plays, 46 yards, 2:51.'''''
+*TTU – Skyler Gill-Howard 55-yard interception return (Upton Bellenfant kick), 8:35. ''Red Raiders 38–0.''
+*TTU – Stone Harrington 47-yard field goal, 1:48. ''Red Raiders 41–0. '''Drive: 9 plays, 16 yards, 3:10.'''''
+*TTU – Reggie Virgil 3-yard pass from Behren Morton (Upton Bellenfant kick), 0:12. ''Red Raiders 48–0. '''Drive: 4 plays, 60 yards, 0:31.'''''
+'''Third quarter'''
+*TTU – Bryson Jones 38-yard pass from Will Hammond (Stone Harrington kick), 5:06. ''Red Raiders 55–0. '''Drive: 4 plays, 57 yards, 1:16.'''''
+'''Fourth quarter'''
+*KENT – [[Dru DeShields]] 10-yard run (Will Hryszko kick), 12:11. ''Red Raiders 55–7. '''Drive: 7 plays, 83 yards, 3:43.'''''
+*KENT – Cade Wolford 16-yard pass from Dru DeShields (Will Hryszko kick), 10:20. ''Red Raiders 55–14. '''Drive: 3 plays, 31 yards, 1:27.'''''
+*TTU – Will Hammond 13-yard run (Upton Bellenfant kick), 6:49. ''Red Raiders 62–14. '''Drive: 8 plays, 75 yards, 3:31.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Kent State Golden Flashes}}"|KENT!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 10 || 27
+|-
+| Plays–yards || 59–228 || 80–601
+|-
+| Rushes–yards || 34–63 || 42–230
+|-
+| Passing yards || 165 || 371
+|-
+| Passing: comp–att–int || 11–25–1 || 27–38–0
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 29:57 || 30:03
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Kent State Golden Flashes}}| Kent State
+| Passing
+| [[Dru DeShields]]
+| 7/15, 116 yards, TD
+|-
+| Rushing
+| Gavin Garcia
+| 12 carries, 25 yards
+|-
+| Receiving
+| Ardell Banks
+| 2 receptions, 49 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 18/26, 258 yards, 3 TD
+|-
+| Rushing
+| Adam Hill
+| 16 carries, 127 yards
+|-
+| Receiving
+| [[Coy Eakin]]
+| 3 receptions, 59 yards, TD
+|}
+{{Clear}}
+
+===Oregon State===
+{{see also|2025 Oregon State Beavers football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=Oregon State Beavers (0–2) at No. 21 Texas Tech Red Raiders (2–0) – Game summary
+|date=September 13
+|time=2:30 p.m. CDT
+|road=Beavers
+|R1=0 |R2=0 |R3=0 |R4=14
+|home='''No. 21 Red Raiders'''
+|H1=14 |H2=14 |H3=10 |H4=7
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=60,229
+|weather=Cloudy, {{convert|81|F|C}}
+|referee=Chris Wiggins
+|TV=[[Fox College Football|Fox]]
+|TVAnnouncers=[[Tim Brando]], [[Devin Gardner]], and Josh Sims
+|reference=[https://texastech.com/sports/football/stats/2025/oregon-state/boxscore/21226 Box score], [https://texastech.com/news/2025/9/13/football-red-raiders-knock-off-oregon-state-45-14 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Coy Eakin 38-yard pass from Behren Morton (Stone Harrington kick), 12:00. ''Red Raiders 7–0. '''Drive: 5 plays, 50 yards, 0:57.'''''
+*TTU – Caleb Douglas 61-yard pass from Behren Morton (Upton Bellenfant kick), 6:27. ''Red Raiders 14–0. '''Drive: 5 plays, 79 yards, 2:00.'''''
+'''Second quarter'''
+*TTU – J'Koby Williams 30-yard pass from Behren Morton (Stone Harrington kick), 10:01. ''Red Raiders 21–0. '''Drive: 10 plays, 49 yards, 0:31.'''''
+*TTU – J'Koby Williams 3-yard run (Upton Bellenfant kick), 6:35. ''Red Raiders 28–0. '''Drive: 7 plays, 70 yards, 1:26.'''''
+'''Third quarter'''
+*TTU – Terrance Carter Jr. 23-yard pass from Behren Morton (Stone Harrington kick), 11:26. ''Red Raiders 35–0. '''Drive: 10 plays, 84 yards, 3:27.'''''
+*TTU – Upton Bellenfant 21-yard field goal, 1:07. ''Red Raiders 38–0. '''Drive: 12 plays, 94 yards, 5:32.'''''
+'''Fourth quarter'''
+*TTU – Cameron Dickey 4-yard run (Ian Hershey kick), 10:43. ''Red Raiders 45–0. '''Drive: 9 plays, 55 yards, 4:11.'''''
+*ORST – Bryce Caufield 6-yard pass from Maalik Murphy (Caleb Ojeda kick), 5:05. ''Red Raiders 45–7. '''Drive: 5 plays, 72 yards, 3:03.'''''
+*ORST – Karson Boschma 26-yard pass from Maalik Murphy (Caleb Ojeda kick), 1:53. ''Red Raiders 45–14. '''Drive: 5 plays, 40 yards, 3:16.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Oregon State Beavers}}"|ORST!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 17 || 30
+|-
+| Plays–yards || 68–289 || 81–599
+|-
+| Rushes–yards || 22–8 || 40–121
+|-
+| Passing yards || 281 || 478
+|-
+| Passing: comp–att–int || 25–46–2 || 27–41–2
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 29:00 || 31:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oregon State Beavers}}| Oregon State
+| Passing
+| [[Maalik Murphy]]
+| 25/44, 281 yards, 2 TD, 2 INT
+|-
+| Rushing
+| [[Anthony Hankerson]]
+| 11 carries, 12 yards
+|-
+| Receiving
+| David Wells Jr.
+| 6 receptions, 103 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 23/35, 464 yards, 4 TD, INT
+|-
+| Rushing
+| Cameron Dickey
+| 16 carries, 65 yards, TD
+|-
+| Receiving
+| Coy Eakin
+| 5 receptions, 123 yards, TD
+|}
+{{Clear}}
+
+===At No. 16 Utah===
+{{see also|2025 Utah Utes football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Texas Tech Red Raiders}} ;text-align:center;
+|state=autocollapse
+|title=No. 17 Texas Tech Red Raiders (3–0) at No. 16 Utah Utes (3–0) – Game summary
+|date=September 20
+|time=11:00 a.m. CDT/10:00 a.m. [[Mountain Time Zone|MDT]]
+|road='''No. 17 Red Raiders'''
+|R1=7|R2=3|R3=0|R4=24
+|home=No. 16 Utes
+|H1=0|H2=3|H3=0|H4=7
+|stadium=[[Rice–Eccles Stadium]], [[Salt Lake City, Utah]]
+|attendance=52,236
+|weather=Cloudy, {{convert|67|F|C}}
+|referee=Michael VanderVelde
+|TV=Fox
+|TVAnnouncers=[[Gus Johnson (sportscaster)|Gus Johnson]], [[Joel Klatt]], and [[Jenny Taft]]
+|reference=[https://texastech.com/sports/football/stats/2025/utah/boxscore/21236 Box score], [https://texastech.com/news/2025/9/20/football-no-17-texas-tech-earns-a-34-10-road-win-over-no-16-utah Recap]
+|scoring=
+'''First quarter'''
+*TTU – Cameron Dickey 1-yard run (Stone Harrington kick), 10:13. ''Red Raiders 7–0. '''Drive: 7 plays, 85 yards, 3:01.'''''
+'''Second quarter'''
+*TTU – Stone Harrington 58-yard field goal, 0:48. ''Red Raiders 10–0. '''Drive: 8 plays, 13 yards, 1:23.
+*UTAH – Dillon Curtis 32-yard field goal, 0:00. ''Red Raiders 10–3. '''Drive: 9 plays, 61 yards, 0:48.'''''
+'''Third quarter'''
+*''No scoring plays''
+'''Fourth quarter'''
+*TTU – Stone Harrington 25-yard field goal, 12:33. ''Red Raiders 13–3. '''Drive: 12 plays, 79 yards, 4:30.'''''
+*UTAH – Wayshawn Parker 5-yard run (Dillon Curtis kick), 10:22. ''Red Raiders 13–10. '''Drive: 8 plays, 75 yards, 2:11.'''''
+*TTU – Terrance Carter Jr. 24-yard pass from Will Hammond (Stone Harrington kick), 8:29. ''Red Raiders 20–10. '''Drive: 4 plays, 75 yards, 1:53.'''''
+*TTU – Cameron Dickey 24-yard run (Stone Harrington kick), 3:41. ''Red Raiders 27–10. '''Drive: 7 plays, 68 yards, 3:47.'''''
+*TTU – Reggie Virgil 21-yard pass from Will Hammond (Stone Harrington kick), 1:53. ''Red Raiders 34–10. '''Drive: 3 plays, 28 yards, 0:40.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}"|TTU!!style="{{CollegePrimaryStyle|Utah Utes|color=white}}"|UTAH
+|-
+| First downs || 20 || 16
+|-
+| Plays–yards || 72–484 || 69–263
+|-
+| Rushes–yards || 37–173 || 31–101
+|-
+| Passing yards || 311 || 162
+|-
+| Passing: comp–att–int || 25–35–2 || 25–38–2
+|-
+| Turnovers || 2 || 4
+|-
+| Time of possession || 32:15 || 27:45
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}| Texas Tech
+| Passing
+| [[Will Hammond]]
+| 13/16, 169 yards, 2 TD
+|-
+| Rushing
+| Cameron Dickey
+| 13 carries, 67 yards, 2 TD
+|-
+| Receiving
+| Reggie Virgil
+| 6 receptions, 72 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Utah Utes|color=white}}| Utah
+| Passing
+| [[Devon Dampier]]
+| 25/38, 162 yards, 2 INT
+|-
+| Rushing
+| NaQuari Rogers
+| 10 carries, 37 yards
+|-
+| Receiving
+| [[Dallen Bentley]]
+| 6 receptions, 75 yards
+|}
+{{Clear}}
+
+===at Houston===
+{{see also|2025 Houston Cougars football team|Houston–Texas Tech football rivalry}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Texas Tech Red Raiders}} ;text-align:center;
+|state=autocollapse
+|title=No. 11 Texas Tech Red Raiders (4–0) at Houston Cougars (4–0) – Game summary
+|date=October 4
+|time=6:00 p.m. CDT
+|road='''No. 11 Red Raiders'''
+|R1=15 |R2=10 |R3=3 |R4=7
+|home=Cougars
+|H1=3 |H2=8 |H3=0 |H4=0
+|stadium=[[TDECU Stadium]], [[Houston, Texas]]
+|attendance=42,806
+|weather=Cloudy, {{convert|88|F|C}}
+|referee=Mike McCabe
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Dave Pasch]], [[Dusty Dvoracek]], and Taylor McGregor
+|reference=[https://texastech.com/sports/football/stats/2025/houston/boxscore/21237 Box score], [https://texastech.com/news/2025/10/4/football-no-11-texas-tech-tops-houston-35-11 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Stone Harrington 26-yard field goal, 10:31. ''Red Raiders 3–0. '''Drive: 13 plays, 68 yards, 4:25.'''''
+*TTU – Upton Bellenfant 33-yard field goal, 9:38. ''Red Raiders 6–0. '''Drive: 4 plays, 1 yard, 0:47.'''''
+*TTU – Stone Harrington 23-yard field goal, 4:34. ''Red Raiders 9–0. '''Drive: 9 plays, 43 yards, 3:23.'''''
+*HOU – Ethan Sanchez 24-yard field goal, 2:16. ''Red Raiders 9–3. '''Drive: 8 plays, 69 yards, 2:14.'''''
+*TTU – Cameron Dickey 69-yard pass from Behren Morton (pass failed), 0:56. ''Red Raiders 15–3. '''Drive: 3 plays, 75 yards, 1:20.'''''
+'''Second quarter'''
+*TTU – J'Koby Williams 5-yard run (Upton Bellenfant kick), 11:11. ''Red Raiders 22–3. '''Drive: 5 plays, 25 yards, 1:50.'''''
+*TTU – Stone Harrington 26-yard field goal, 1:53. ''Red Raiders 25–3. '''Drive: 10 plays, 47 yards, 4:12.'''''
+*HOU – [[Amare Thomas]] 64-yard pass from [[Zeon Chriss]] (Zeon Chriss pass to Stephon Johnson), 1:27. ''Red Raiders 25–11. '''Drive: 2 plays, 75 yards, 0:26.'''''
+'''Third quarter'''
+*TTU – Upton Bellenfant 29-yard field goal, 7:44. ''Red Raiders 28–11. '''Drive: 13 plays, 73 yards, 5:42.'''''
+'''Fourth quarter'''
+*TTU – J'Koby Williams 1-yard run (Upton Bellenfant kick), 11:34. ''Red Raiders 35–11. '''Drive: 7 plays, 38 yards, 3:22.'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}"|TTU!!style="{{CollegePrimaryStyle|Houston Cougars|color=white}}"|HOU
+|-
+| First downs || 27 || 12
+|-
+| Plays–yards || 90–552 || 55–267
+|-
+| Rushes–yards || 50–207 || 30–103
+|-
+| Passing yards || 345 || 164
+|-
+| Passing: comp–att–int || 28–40–0 || 10–25–2
+|-
+| Turnovers || 1 || 3
+|-
+| Time of possession || 37:58 || 22:02
+|-
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}| Texas Tech
+| Passing
+| Behren Morton
+| 28/40, 345 yards, TD
+|-
+| Rushing
+| [[J'Koby Williams]]
+| 19 carries, 107 yards, 2 TD
+|-
+| Receiving
+| [[Caleb Douglas]]
+| 7 receptions, 114 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Houston Cougars|color=white}}| Houston
+| Passing
+| [[Zeon Chriss]]
+| 5/13, 93 yards, TD, INT
+|-
+| Rushing
+| Zeon Chriss
+| 7 carries, 59 yards
+|-
+| Receiving
+| [[Amare Thomas]]
+| 2 receptions, 70 yards, TD
+|}
+{{Clear}}
+
+===Kansas===
+{{see also|2025 Kansas Jayhawks football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=Kansas Jayhawks (4–2) at No. 9 Texas Tech Red Raiders (5–0) – Game summary
+|date=October 11
+|time=6:30 p.m. CDT
+|road=Jayhawks
+|R1=0 |R2=17 |R3=0 |R4=0
+|home='''No. 9 Red Raiders'''
+|H1=18 |H2=3 |H3=7 |H4=14
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=60,229
+|weather=Sunny, {{convert|81|F|C}}
+|referee=Kevin Boitmann
+|TV=Fox
+|TVAnnouncers=[[Jason Benetti]], [[Robert Griffin III]], and Alexa Landestoy
+|reference=[https://texastech.com/sports/football/stats/2025/kansas/boxscore/21238 Box score], [https://texastech.com/news/2025/10/11/football-no-9-texas-tech-takes-down-kansas-42-17 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Cameron Dickey 71-yard run (Stone Harrington kick), 10:38. ''Red Raiders 7–0. '''Drive: 1 play, 71 yards, 0:11.'''''
+*TTU – Terrance Carter Jr. 21-yard pass from Behren Morton (Johncarlos Miller II run), 8:39. ''Red Raiders 15–0. '''Drive: 5 plays, 36 yards, 1:51.'''''
+*TTU – Upton Bellenfant 25-yard field goal, 3:38. ''Red Raiders 18–0. '''Drive: 11 plays, 69 yards, 3:31.'''''
+'''Second quarter'''
+*TTU – Stone Harrington 40-yard field goal, 11:03. ''Red Raiders 21–0. '''Drive: 11 plays, 58 yards, 3:27.'''''
+*KU – Leshon Williams 10-yard pass from Jalon Daniels (Laith Marjan kick), 6:40. ''Red Raiders 21–7. '''Drive: 8 plays, 75 yards, 4:23.'''''
+*KU – Boden Groen 24-yard pass from Jalon Daniels (Laith Marjan kick), 1:17. ''Red Raiders 21–14. '''Drive: 6 plays, 49 yards, 1:04.'''''
+*KU – Laith Marjan 55-yard field goal, 0:00. ''Red Raiders 21–17. '''Drive: 5 plays, 29 yards, 0:28.'''''
+'''Third quarter'''
+*TTU – Will Hammond 20-yard run (Upton Bellenfant kick), 7:28. ''Red Raiders 28–17. '''Drive: 5 plays, 63 yards, 2:03.'''''
+'''Fourth quarter'''
+*TTU – Cameron Dickey 55-yard run (Stone Harrington kick), 14:12. ''Red Raiders 35–17. '''Drive: 6 plays, 80 yards, 2:00.'''''
+*TTU – Will Hammond 10-yard run (Upton Bellenfant kick), 3:31. ''Red Raiders 42–17. '''Drive: 2 plays, 30 yards, 0:55.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Kansas Jayhawks|color=white}}"|KU!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 23 || 22
+|-
+| Plays–yards || 77–319 || 68–505
+|-
+| Rushes–yards || 38–47 || 40–372
+|-
+| Passing yards || 272 || 133
+|-
+| Passing: comp–att–int || 30–39–0 || 14–28–1
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 36:12 || 23:48
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Kansas Jayhawks|color=white}}| Kansas
+| Passing
+| [[Jalon Daniels]]
+| 27/33, 255 yards, 2 TD
+|-
+| Rushing
+| Daniel Hishaw Jr.
+| 8 carries, 53 yards
+|-
+| Receiving
+| Boden Groen
+| 13 receptions, 76 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 7/12, 91 yards, TD
+|-
+| Rushing
+| Cameron Dickey
+| 21 carries, 263 yards, 2 TD
+|-
+| Receiving
+| Caleb Douglas
+| 6 receptions, 55 yards
+|}
+{{Clear}}
+
+===at Arizona State===
+{{see also|2025 Arizona State Sun Devils football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Texas Tech Red Raiders}} ;text-align:center;
+|state=autocollapse
+|title=No. 7 Texas Tech Red Raiders (6–0) at Arizona State Sun Devils (4–2) – Game summary
+|date=October 18
+|time=3:00 p.m. CDT / 1:00 p.m. MST
+|road=No. 7 Red Raiders
+|R1=0 |R2=7 |R3=0 |R4=15
+|home='''Sun Devils'''
+|H1=3 |H2=6 |H3=7 |H4=10
+|stadium=[[Mountain America Stadium]], [[Tempe, Arizona]]
+|attendance=54,117
+|weather=Clear, {{convert|81|F|C}}
+|referee=Luke Richmond
+|TV=Fox
+|TVAnnouncers=Connor Onion, [[Mark Helfrich (American football)|Mark Helfrich]], and [[Jen Hale]]
+|reference=[https://texastech.com/sports/football/stats/2025/arizona-state/boxscore/21239 Box score], [https://texastech.com/news/2025/10/18/football-no-7-texas-tech-falls-to-arizona-state Recap]
+|scoring=
+'''First quarter'''
+*ASU – [[Jesús Gómez (American football)|Jesus Gomez]] 34-yard field goal, 1:43. ''Sun Devils 3–0. '''Drive: 9 plays, 62 yards, 4:08.'''''
+'''Second quarter'''
+*ASU – Jesus Gomez 47-yard field goal, 14:00. ''Sun Devils 6–0. '''Drive: 5 plays, 33 yards, 1:30.'''''
+*TTU – Coy Eakin 30-yard pass from Will Hammond (Stone Harrington kick), 5:57. ''Red Raiders 7–6. '''Drive: 5 plays, 45 yards, 2:21.'''''
+*ASU – Jesus Gomez 26-yard field goal, 1:43. ''Sun Devils 9–7. '''Drive: 10 plays, 66 yards, 4:14.'''''
+'''Third quarter'''
+*ASU – Jordyn Tyson 2-yard pass from Sam Leavitt (Jesus Gomez kick), 8:50. ''Sun Devils 16–7. '''Drive: 7 plays, 21 yards, 3:41.'''''
+'''Fourth quarter'''
+*ASU – Jesus Gomez 28-yard field goal, 14:14. ''Sun Devils 19–7. '''Drive: 16 plays, 69 yards, 8:20.'''''
+*TTU – Will Hammond 1-yard run (Upton Bellenfant kick), 3:45. ''Sun Devils 19–14. '''Drive: 11 plays, 48 yards, 3:36.'''''
+*TTU – Reggie Virgil 12-yard pass from Will Hammond (Will Hammond run), 2:00. ''Red Raiders 22–19. '''Drive: 1 play, 12 yards, 0:05.'''''
+*ASU – Raleek Brown 1-yard run (Jesus Gomez kick), 0:34. ''Sun Devils 26–22. '''Drive: 10 plays, 75 yards, 1:26.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}"|TTU!!style="{{CollegePrimaryStyle|Arizona State Sun Devils}}"|ASU
+|-
+| First downs || 16 || 21
+|-
+| Plays–yards || 65–276 || 83–394
+|-
+| Rushes–yards || 27–109 || 36–75
+|-
+| Passing yards || 167 || 319
+|-
+| Passing: comp–att–int || 22–38–1 || 28–47–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 22:48 || 37:12
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}| Texas Tech
+| Passing
+| Will Hammond
+| 22/37, 167 yards, 2 TD, INT
+|-
+| Rushing
+| Will Hammond
+| 15 carries, 47 yards, TD
+|-
+| Receiving
+| Coy Eakin
+| 5 receptions, 66 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Arizona State Sun Devils}}| Arizona State
+| Passing
+| [[Sam Leavitt (American football)|Sam Leavitt]]
+| 28/47, 319 yards, TD
+|-
+| Rushing
+| [[Raleek Brown]]
+| 19 carries, 69 yards, TD
+|-
+| Receiving
+| [[Jordyn Tyson]]
+| 10 receptions, 105 yards, TD
+|}
+{{Clear}}
+
+===Oklahoma State===
+{{see also|2025 Oklahoma State Cowboys football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=Oklahoma State Cowboys (1–6) at No. 14 Texas Tech Red Raiders (6–1) – Game summary
+|date=October 25
+|time=3:00&nbsp;p.m. CDT
+|road=Cowboys
+|R1=0 |R2=0 |R3=0 |R4=0
+|home='''No. 14 Red Raiders'''
+|H1=21|H2=7 |H3=14 |H4=0
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=59,625
+|weather=Cloudy, {{convert|69|F|C}}
+|referee=David Alvarez
+|TV=[[ESPNU College Football|ESPNU]]
+|TVAnnouncers=[[Justin Kutcher]] and [[Dustin Fox]]
+|reference=[https://texastech.com/sports/football/stats/2025/oklahoma-state/boxscore/21240 Box score], [https://texastech.com/news/2025/10/25/football-no-14-texas-tech-blanks-oklahoma-state-42-0 Recap]
+|scoring=
+'''First quarter'''
+*TTU – J'Koby Williams 99-yard kickoff return (Upton Bellenfant kick), 14:46. ''Red Raiders 7–0.''
+*TTU – J'Koby Williams 26-yard pass from Will Hammond (kick failed), 12:56. ''Red Raiders 13–0. '''Drive: 1 play, 26 yards, 0:11.'''''
+*TTU – Cameron Dickey 7-yard run (Cameron Dickey run), 1:30. ''Red Raiders 21–0. '''Drive: 13 plays, 82 yards, 5:48.'''''
+'''Second quarter'''
+*TTU – Jacob Rodriguez 69-yard fumble return (Upton Bellenfant kick), 5:30. ''Red Raiders 28–0.''
+'''Third quarter'''
+*TTU – Caleb Douglas 42-yard pass from Mitch Griffis (Stone Harrington kick), 9:25. ''Red Raiders 35–0. '''Drive: 8 plays, 83 yards, 3:17.'''''
+*TTU – Mitch Griffis 1-yard run (Stone Harrington kick), 3:17. ''Red Raiders 42–0. '''Drive: 8 plays, 80 yards, 3:38.'''''
+'''Fourth quarter'''
+*''No scoring plays''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Oklahoma State Cowboys}}"|OKST!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 9 || 21
+|-
+| Plays–yards || 63–182 || 69–370
+|-
+| Rushes–yards || 32–95 || 40–88
+|-
+| Passing yards || 87 || 282
+|-
+| Passing: comp–att–int || 14–31–0 || 19–29–0
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 28:44 || 31:16
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oklahoma State Cowboys}}| Oklahoma State
+| Passing
+| [[Sam Jackson V]]
+| 9/19, 48 yards
+|-
+| Rushing
+| Trent Howland
+| 13 carries, 58 yards
+|-
+| Receiving
+| Gavin Freeman
+| 6 receptions, 47 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| [[Mitch Griffis]]
+| 9/13, 172 yards, TD
+|-
+| Rushing
+| Cameron Dickey
+| 13 carries, 47 yards, TD
+|-
+| Receiving
+| Caleb Douglas
+| 5 receptions, 98 yards, TD
+|}
+{{Clear}}
+
+===At Kansas State===
+{{see also|2025 Kansas State Wildcats football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Texas Tech Red Raiders}} ;text-align:center;
+|state=autocollapse
+|title=No. 13 Texas Tech Red Raiders (7–1) at Kansas State Wildcats (4–4) – Game summary
+|date=November 1
+|time=2:30 p.m. CDT
+|road='''No. 13 Red Raiders'''
+|R1=0 |R2=12 |R3=17 |R4=14
+|home=Wildcats
+|H1=7 |H2=0 |H3=7 |H4=6
+|stadium=[[Bill Snyder Family Football Stadium]], [[Manhattan, Kansas]]
+|attendance=52,111
+|weather=Cloudy, {{convert|48|F|C}}
+|referee=Tuta Salaam
+|TV=Fox
+|TVAnnouncers=Jason Benetti, Robert Griffin III, and Alexa Landestoy
+|reference=[https://texastech.com/sports/football/stats/2025/kansas-state/boxscore/21241 Box Score], [https://texastech.com/news/2025/11/1/football-no-13-texas-tech-collects-43-20-win-at-kansas-state Recap]
+|scoring=
+'''First quarter'''
+*KSU – Avery Johnson 46-yard run (Luis Rodriguez kick), 7:39. ''Wildcats 7–0. '''Drive: 5 plays, 80 yards, 2:53.'''''
+'''Second quarter'''
+*TTU – Stone Harrington 29-yard field goal, 6:31. ''Wildcats 7–3. '''Drive: 12 plays, 79 yards, 5:32.'''''
+*TTU – Cameron Dickey 1-yard run (kick failed), 3:45. ''Red Raiders 9–7. '''Drive: 5 plays, 19 yards, 2:00.'''''
+*TTU – Stone Harrington 55-yard field goal, 0:00. ''Red Raiders 12–7. '''Drive: 7 plays, 11 yards, 1:52.'''''
+'''Third quarter'''
+*TTU – J'Koby Williams 41-yard run (Stone Harrington kick), 12:54. ''Red Raiders 19–7. '''Drive: 3 plays, 49 yards, 0:53.'''''
+*KSU – Avery Johnson 18-yard run (Luis Rodriguez kick), 9:51. ''Red Raiders 19–14. '''Drive: 6 plays, 75 yards, 3:03.'''''
+*TTU – Stone Harrington 29-yard field goal, 6:35. ''Red Raiders 22–14. '''Drive: 7 plays, 63 yards, 3:16.'''''
+*TTU – Caleb Douglas 1-yard pass from Behren Morton (Stone Harrington kick), 1:23. ''Red Raiders 29–14. '''Drive: 7 plays, 74 yards, 3:07.'''''
+'''Fourth quarter'''
+*KSU – Garrett Oakley 9-yard pass from Avery Johnson (pass failed), 12:44. ''Red Raiders 29–20. '''Drive: 8 plays, 75 yards, 3:39.'''''
+*TTU – John Curry 10-yard fumble return (Stone Harrington kick), 4:52. ''Red Raiders 36–20.''
+*TTU – Caleb Douglas 19-yard pass from Behren Morton (Stone Harrington kick), 2:54. ''Red Raiders 43–20. '''Drive: 3 plays, 24 yards, 1:34.'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}"|TTU!!style="{{CollegePrimaryStyle|Kansas State Wildcats}}"|KSU
+|-
+| First downs || 18 || 11
+|-
+| Plays–yards || 76–436 || 63–325
+|-
+| Rushes–yards || 44–187 || 30–126
+|-
+| Passing yards || 249 || 199
+|-
+| Passing: comp–att–int || 21–32–1 || 16–33–2
+|-
+| Turnovers || 2 || 5
+|-
+| Time of possession || 33:24 || 26:36
+|-
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}| Texas Tech
+| Passing
+| Behren Morton
+| 21/32, 249 yards, 2 TD, INT
+|-
+| Rushing
+| J'Koby Williams
+| 17 carries, 135 yards, TD
+|-
+| Receiving
+| Caleb Douglas
+| 8 receptions, 82 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Kansas State Wildcats}}| Kansas State
+| Passing
+| [[Avery Johnson (American football)|Avery Johnson]]
+| 16/33, 199 yards, TD, 2 INT
+|-
+| Rushing
+| Avery Johnson
+| 15 carries, 88 yards, 2 TD
+|-
+| Receiving
+| Garrett Oakley
+| 5 receptions, 62 yards, TD
+|}
+{{Clear}}
+
+===No. 7 BYU===
+{{see also|2025 BYU Cougars football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 7 BYU Cougars (8–0) at No. 8 Texas Tech Red Raiders (8–1) – Game summary
+|date=November 8
+|time=11:00 a.m. CST
+|road=No. 7 Cougars
+|R1=0 |R2=0 |R3=0 |R4=7
+|home='''No. 8 Red Raiders'''
+|H1=10 |H2=3 |H3=6 |H4=10
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=60,229
+|weather=Sunny, {{convert|69|F|C}}
+|referee=Kevin Mar
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers=[[Chris Fowler]], [[Kirk Herbstreit]], and [[Holly Rowe]]
+|reference=[https://texastech.com/sports/football/stats/2025/byu/boxscore/21242 Box score], [https://texastech.com/news/2025/11/8/football-no-8-texas-tech-takes-down-no-7-byu-29-7 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Stone Harrington 47-yard field goal, 10:07. ''Red Raiders 3–0. '''Drive: 4 plays, -12 yards, 1:24.'''''
+*TTU – Caleb Douglas 9-yard pass from Behren Morton (Stone Harrington kick), 0:19. ''Red Raiders 10–0. '''Drive: 12 plays, 92 yards, 5:01.'''''
+'''Second quarter'''
+*TTU – Stone Harrington 27-yard field goal, 8:08. ''Red Raiders 13–0. '''Drive: 8 plays, 59 yards, 2:25.'''''
+'''Third quarter'''
+*TTU – Stone Harrington 39-yard field goal, 7:00. ''Red Raiders 16–0. '''Drive: 12 plays, 59 yards, 4:10.'''''
+*TTU – Stone Harrington 29-yard field goal, 3:41. ''Red Raiders 19–0. '''Drive: 6 plays, 11 yards, 2:03.'''''
+'''Fourth quarter'''
+*TTU – Cameron Dickey 1-yard run (Stone Harrington kick), 10:46. ''Red Raiders 26–0. '''Drive: 9 plays, 80 yards, 4:04.'''''
+*BYU – [[Chase Roberts]] 6-yard pass from [[Bear Bachmeier]] ([[Will Ferrin]] kick), 7:35. ''Red Raiders 26–7. '''Drive: 8 plays, 57 yards, 3:11.'''''
+*TTU – Stone Harrington 34-yard field goal, 2:37. ''Red Raiders 29–7. '''Drive: 4 plays, 0 yards, 1:03.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|BYU Cougars}}"|BYU!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 14 || 17
+|-
+| Plays–yards || 65–255 || 75–368
+|-
+| Rushes–yards || 27–67 || 43–149
+|-
+| Passing yards || 188 || 219
+|-
+| Passing: comp–att–int || 23–28–1 || 17–32–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 30:35 || 29:25
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|BYU Cougars}}| BYU
+| Passing
+| [[Bear Bachmeier]]
+| 23/38, 188 yards, TD, INT
+|-
+| Rushing
+| [[LJ Martin]]
+| 10 carries, 35 yards
+|-
+| Receiving
+| [[Chase Roberts]]
+| 6 receptions, 61 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 17/32, 219 yards, TD
+|-
+| Rushing
+| Cameron Dickey
+| 23 carries, 121 yards, TD
+|-
+| Receiving
+| Reggie Virgil
+| 3 receptions, 54 yards
+|}
+{{Clear}}
+
+===UCF===
+{{see also|2025 UCF Knights football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=UCF Knights (4–5) at No. 6 Texas Tech Red Raiders (9–1) – Game summary
+|date=November 15
+|time=2:30 p.m. CST
+|road=Knights
+|R1=0 |R2=2 |R3=7 |R4=0
+|home='''No. 6 Red Raiders'''
+|H1=14 |H2=24 |H3=10|H4=0
+|stadium= Jones AT&T Stadium, Lubbock, Texas
+|attendance=60,229
+|weather=Sunny, {{convert|86|F|C}}, N 17 mph
+|referee=Henry Johns
+|TV=Fox
+|TVAnnouncers=Tim Brando, Devin Gardner, and Josh Sims
+|reference=[https://texastech.com/sports/football/stats/2025/ucf/boxscore/21243 Box score], [https://texastech.com/news/2025/11/15/football-no-6-texas-tech-defeats-ucf-49-8-to-move-to-10-1 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Cameron Dickey 12-yard run (Stone Harrington kick), 13:57. ''Red Raiders 7–0. '''Drive: 4 plays, 75 yards, 1:03.'''''
+*TTU – Jacob Rodriguez 2-yard run (Stone Harrington kick), 9:29. ''Red Raiders 14–0. '''Drive: 6 plays, 58 yards, 2:14.'''''
+'''Second quarter'''
+*TTU – Reggie Virgil 5-yard run (Stone Harrington kick), 14:55. ''Red Raiders 21–0. '''Drive: 13 plays, 51 yards, 4:05.'''''
+*UCF – Penalty on Howard Sampson enforced in the end zone for a safety, 10:11. ''Red Raiders 21–2.''
+*TTU – Reggie Virgil 30-yard run (Stone Harrington kick), 4:42. ''Red Raiders 28–2. '''Drive: 4 plays, 44 yards, 1:49.'''''
+*TTU – Reggie Virgil 8-yard pass from Behren Morton (Stone Harrington kick), 2:58. ''Red Raiders 35–2. '''Drive: 3 plays, 23 yards, 1:02.'''''
+*TTU – Stone Harrington 45-yard field goal, 0:02. ''Red Raiders 38–2. '''Drive: 6 plays, 70 yards, 1:02.'''''
+'''Third quarter'''
+*UCF – [[Dylan Wade]] 8-yard pass from Tayven Jackson (Noe Ruelas kick), 10:57. ''Red Raiders 38–9. '''Drive: 8 plays, 75 yards, 4:03.'''''
+*TTU – Stone Harrington 53-yard field goal, 9:13. ''Red Raiders 41–9. '''Drive: 5 plays, 31 yards, 1:38.'''''
+*TTU – Cameron Dickey 1-yard run (Stone Harrington kick), 3:10. ''Red Raiders 48–9. '''Drive: 8 plays, 44 yards, 2:45.'''''
+'''Fourth quarter'''
+*''No scoring plays.''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UCF Knights}}"|UCF!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 13 || 26
+|-
+| Plays–yards || 62–230 || 71–499
+|-
+| Rushes–yards || 29–52 || 35–205
+|-
+| Passing yards || 178 || 294
+|-
+| Passing: comp–att–int || 27–33–1 || 27–36–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 30:53 || 29:07
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UCF Knights}}| UCF
+| Passing
+| [[Tayven Jackson]]
+| 27/33, 178 yards, TD, INT
+|-
+| Rushing
+| [[Jaden Nixon]]
+| 15 carries, 32 yards
+|-
+| Receiving
+| [[Dylan Wade]]
+| 6 receptions, 45 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 14/20, 149 yards, TD
+|-
+| Rushing
+| Cameron Dickey
+| 11 carries, 77 yards, 2 TD
+|-
+| Receiving
+| Caleb Douglas
+| 5 receptions, 90 yards
+|}
+{{Clear}}
+
+===At West Virginia===
+{{see also|2025 West Virginia Mountaineers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Texas Tech Red Raiders}} ;text-align:center;
+|state=autocollapse
+|title=No. 5 Texas Tech Red Raiders (10–1) at West Virginia Mountaineers (4–7) – Game summary
+|date=November 29
+|time=11:00 a.m. CST / 12:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 5 Red Raiders'''
+|R1=21 |R2=7 |R3=14 |R4=7
+|home=Mountaineers
+|H1=0 |H2=0 |H3=0 |H4=0
+|stadium=[[Milan Puskar Stadium]], [[Morgantown, West Virginia]]
+|attendance=44,250
+|weather=Sunny, {{convert|35|F|C}}
+|referee=Stephen Baron
+|TV=ESPN
+|TVAnnouncers=Roy Philpott, [[Sam Acho]] and Taylor Davis
+|reference=[https://texastech.com/sports/football/stats/2025/west-virginia/boxscore/21244 Box Score], [https://texastech.com/news/2025/11/29/football-no-5-tech-blanks-wvu-49-0 Recap]
+|scoring=
+'''First quarter'''
+*TTU – Jacob Rodriguez 1-yard run (Stone Harrington kick), 11:17. ''Red Raiders 7–0. '''Drive: 8 plays, 57 yards, 2:27.'''''
+*TTU – Cameron Dickey 4-yard pass from Behren Morton (Stone Harrington kick), 3:03. ''Red Raiders 14–0. '''Drive: 16 plays, 83 yards, 6:23.'''''
+*TTU – Caleb Douglas 19-yard pass from Behren Morton (Stone Harrington kick), 0:13. ''Red Raiders 21–0. '''Drive: 4 plays, 33 yards, 1:38.'''''
+'''Second quarter'''
+*TTU – Caleb Douglas 4-yard pass from Behren Morton (Stone Harrington kick), 6:49. ''Red Raiders 28–0. '''Drive: 11 plays, 73 yards, 4:42.'''''
+'''Third quarter'''
+*TTU – J'Koby Williams 9-yard run (Stone Harrington kick), 12:52. ''Red Raiders 35–0. '''Drive: 5 plays, 74 yards, 2:03.'''''
+*TTU – Micah Hudson 15-yard pass from Lloyd Jones III (Stone Harrington kick), 4:20. ''Red Raiders 42–0. '''Drive: 3 plays, 18 yards, 1:23.'''''
+'''Fourth quarter'''
+*TTU – Micah Hudson 30-yard pass from Lloyd Jones III (Ian Hershey kick), 13:33. ''Red Raiders 49–0. '''Drive: 9 plays, 74 yards, 4:21.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}"|TTU!!style="{{CollegePrimaryStyle|West Virginia Mountaineers}}"|WVU
+|-
+| First downs || 32 || 9
+|-
+| Plays–yards || 94–572 || 54–180
+|-
+| Rushes–yards || 54–188 || 22–37
+|-
+| Passing yards || 384 || 143
+|-
+| Passing: comp–att–int || 29–40–1 || 16–32–2
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 40:00 || 20:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Tech Red Raiders}}| Texas Tech
+| Passing
+| Behren Morton
+| 25/32, 310 yards, 3 TD
+|-
+| Rushing
+| Cameron Dickey
+| 12 carries, 79 yards
+|-
+| Receiving
+| Caleb Douglas
+| 5 receptions, 127 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|West Virginia Mountaineers}}| West Virginia
+| Passing
+| [[Scotty Fox Jr.]]
+| 13/23, 98 yards, INT
+|-
+| Rushing
+| Armoni Weaver
+| 1 carry, 29 yards
+|-
+| Receiving
+| Jeff Weimer
+| 6 receptions, 77 yards
+|}
+{{Clear}}
+
+===Vs. No. 11 BYU (Big 12 Championship Game)===
+{{see also|2025 Big 12 Championship Game}}<!--do not add "2025 BYU Cougars football team"; there is already a link to that page in this section of the article-->
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=2025 Big 12 Championship Game<br>No. 11 BYU Cougars (11–1) vs. No. 4 Texas Tech Red Raiders (11–1) – Game summary
+|date=December 6
+|time=11:00 a.m. CST
+|road=No. 11 Cougars
+|R1=7 |R2=0 |R3=0 |R4=0
+|home='''No. 4 Red Raiders'''
+|H1=0 |H2=13 |H3=11 |H4=10
+|stadium=[[AT&T Stadium]], [[Arlington, Texas]]
+|attendance=85,519
+|weather=None ([[retractable roof]] closed)
+|referee=Kevin Mar
+|TV=ABC
+|TVAnnouncers=[[Joe Tessitore]], [[Jesse Palmer]], [[Katie George (sportscaster)|Katie George]] and [[Kris Budden]]
+|reference=[https://texastech.com/sports/football/stats/2025/byu/boxscore/21665 Box score], [https://texastech.com/news/2025/12/6/Fooball-Tech-downs-BYU-for-1st-Big-12-title Recap]
+|scoring=
+'''First quarter'''
+*BYU – LJ Martin 10-yard run (Will Ferrin kick), 4:58. ''Cougars 7–0. '''Drive: 14 plays, 90 yards, 6:50.'''''
+'''Second quarter'''
+*TTU – Stone Harrrington 23-yard field goal, 14:56. ''Cougars 7–3. '''Drive: 11 plays, 70 yards, 5:02.'''''
+*TTU – Coy Eakin 33-yard pass from Behren Morton (Stone Harrington kick), 10:42. ''Red Raiders 10–7. '''Drive: 7 plays, 61 yards, 2:34.'''''
+*TTU – Stone Harrington 40-yard field goal, 0:21. ''Red Raiders 13–7. '''Drive: 7 plays, 45 yards, 1:16.'''''
+'''Third quarter'''
+*TTU – Cameron Dickey 11-yard run (Behren Morton pass to Terrance Carter Jr.), 3:21. ''Red Raiders 21–7. '''Drive: 1 play, 11 yards, 0:05.'''''
+'''Fourth quarter'''
+*TTU – Stone Harrington 44-yard field goal, 12:49. ''Red Raiders 24–7. '''Drive: 4 plays, -2 yards, 2:00.'''''
+*TTU – Coy Eakin 28-yard pass from Behren Morton (Stone Harrington kick), 7:04. ''Red Raiders 31–7. '''Drive: 4 plays, 37 yards, 1:59.'''''
+*TTU – Stone Harrington 28-yard field goal, 4:39. ''Red Raiders 34–7. '''Drive: 5 plays, 28 yards, 2:14.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|BYU Cougars}}"|BYU!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 14 || 19
+|-
+| Plays–yards || 59–200 || 74–374
+|-
+| Rushes–yards || 30–63 || 41–159
+|-
+| Passing yards || 137 || 215
+|-
+| Passing: comp–att–int || 17-29-2 || 20-33-0
+|-
+| Turnovers || 4 || 0
+|-
+| Time of possession || 28:06 || 31:54
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|BYU Cougars}}| BYU
+| Passing
+| Bear Bachmeier
+| 16/27, 115 yards, 2 INT
+|-
+| Rushing
+| LJ Martin
+| 19 carries, 76 yards, TD
+|-
+| Receiving
+| [[Parker Kingston]]
+| 4 receptions, 44 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 20/33, 215 yards, 2 TD
+|-
+| Rushing
+| J'Koby Williams
+| 15 carries, 80 yards
+|-
+| Receiving
+| Reggie Virgil
+| 8 receptions, 86 yards
+|}
+{{Clear}}
+
+===Vs. No. 5 Oregon (Orange Bowl–CFP Quarterfinal)===
+{{see also|2025 Oregon Ducks football team|2026 Orange Bowl}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}};text-align:center;
+|state=autocollapse
+|title=CFP Quarterfinal at the Capital One Orange Bowl<br>No. 5 Oregon Ducks (12–1) vs. No. 4 Texas Tech Red Raiders (12–1) – Game summary
+|date={{tooltip|January 1, 2026|Thursday}}
+|time=11:00 a.m. CST / 12:00 p.m. EST
+|road='''No. 5 Ducks'''
+|R1=3 |R2=3 |R3=7 |R4=10
+|home=No. 4 Red Raiders
+|H1=0 |H2=0 |H3=0 |H4=0
+|stadium=[[Hard Rock Stadium]], [[Miami Gardens, Florida]]
+|attendance=65,021
+|weather=
+|referee=Jerry Magallanes
+|TV=ESPN
+|TVAnnouncers=Joe Tessitore (play-by-play), Jesse Palmer (analyst), Katie George and Stormy Buonantony (sideline reporters)
+|reference=
+|scoring=
+'''First quarter'''
+*ORE – Atticus Sappington 50-yard field goal, 10:41. ''Ducks 3–0. '''Drive: 10 plays, 43 yards, 4:19.'''''
+'''Second quarter'''
+*ORE – Atticus Sappington 39-yard field goal, 1:33. ''Ducks 6–0. '''Drive: 4 plays, 9 yards, 0:56.'''''
+'''Third quarter'''
+*ORE – Jordon Davison 6-yard run (Atticus Sappington kick), 11:20. ''Ducks 13–0. '''Drive: 1 play, 6 yards, 0:04.'''''
+'''Fourth quarter'''
+*ORE – Atticus Sappington 43-yard field goal, 7:53. ''Ducks 16–0. '''Drive: 10 plays, 55 yards, 5:55.'''''
+*ORE – Jordon Davison 1-yard run (Atticus Sappington kick), 0:16. ''Ducks 23–0. '''Drive: 8 plays, 27 yards, 2:54.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Oregon Ducks}}"|ORE!!style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}"|TTU
+|-
+| First downs || 16 || 10
+|-
+| Plays–yards || 81–309 || 62–215
+|-
+| Rushes–yards || 47–64 || 30–78
+|-
+| Passing yards || 245 || 137
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 27–34–1 || 18–32–2
+|-
+| Turnovers || 1 || 4
+|-
+| Time of possession || 38:00 || 22:00
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oregon Ducks}}| Oregon
+| Passing
+| [[Dante Moore]]
+| 26/33, 234 yards, INT
+|-
+| Rushing
+| [[Jordon Davison]]
+| 15 carries, 42 yards, 2 TD
+|-
+| Receiving
+| [[Jamari Johnson]]
+| 4 receptions, 66 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Texas Tech Red Raiders|color=white}}| Texas Tech
+| Passing
+| Behren Morton
+| 18/32, 137 yards, 2 INT
+|-
+| Rushing
+| J'Koby Williams
+| 13 carries, 81 yards
+|-
+| Receiving
+| Terrance Carter Jr.
+| 9 receptions, 72 yards
+|}
+{{Clear}}
+
+==Notes==
+{{reflist|group=note}}
+
+==References==
+{{Reflist}}
+
+{{Texas Tech Red Raiders football navbox}}
+{{Big 12 Conference football champions}}
+
+[[Category:2025 Big 12 Conference football season|Texas Tech]]
+[[Category:Texas Tech Red Raiders football seasons]]
+[[Category:Big 12 Conference football champion seasons]]
+[[Category:2025–26 College Football Playoff participants|Texas Tech]]
+[[Category:2025 in sports in Texas|Texas Tech Red Raiders football]]

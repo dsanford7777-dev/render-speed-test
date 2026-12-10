@@ -1,0 +1,1536 @@
+{{Short description|American college football season}}
+{{Infobox college sports team season
+| year = 2026
+| team = Wake Forest Demon Deacons
+| sport = football
+| image = Wake Forest University Athletic logo.svg
+| image_size = 125
+| conference = [[Atlantic Coast Conference]]
+| short_conf = ACC
+| CFPRank = 4
+| APRank = 4
+| CoachRank = 4
+| record = 12–1
+| conf_record = 8–1
+| head_coach = [[Jake Dickert]]
+| hc_year = 2nd
+| off_coach = [[Rob Ezell]]
+| oc_year = 2nd
+| off_scheme = [[Spread offense|Spread]]
+| def_coach = [[Scottie Hazelton]]
+| dc_year = 2nd
+| def_scheme = [[Nickel defense|4–2–5]]
+| captain = 
+| stadium = [[Allegacy Federal Credit Union Stadium]]
+| champion = ACC champion
+| conf_champ = [[2026 ACC Championship Game|ACC Championship Game]]
+| conf_champ_result = W 34–31 vs. [[2026 Miami Hurricanes football team|Miami (FL)]]
+| bowl = [[2027 Rose Bowl|Rose Bowl (CFP Quarterfinal)]]
+| bowl_result = vs. [[2026 Texas Longhorns football team|Texas]]/[[2026 Boise State Broncos football team|Boise State]]
+}}
+{{2026 Atlantic Coast Conference football standings}}
+The '''2026 Wake Forest Demon Deacons football team''' represents [[Wake Forest University]] as a member of the [[Atlantic Coast Conference]] (ACC) during the [[2026 NCAA Division I FBS football season]]. The Demon Deacons are led by [[Jake Dickert]] in his second season as their head coach. They play their home games at [[Allegacy Federal Credit Union Stadium]] located in [[Winston-Salem, North Carolina]]. The Demon Deacons went 11-1 in the regular season and secured their first ACC Championship game berth since 2021. They would end up beating [[2026 Miami Hurricanes football team|Miami]] 24-21 in the ACC Championship game to win their first ACC Championship since 2006 and secure their first 12 win season in school history, as well as their first [[College Football Playoff]] berth.
+
+==Offseason==
+===Transfers===
+====Outgoing====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=Wake Forest Demon Deacons|border=2}}
+|-
+|-
+|Drew Pickett
+|RB
+|[[2026 Alabama A&M Bulldogs football team|Alabama A&M]]
+|-
+|Kendal Howard
+|EDGE
+|[[2026 Austin Peay Governors football team|Austin Peay]]
+|-
+|William Wiebush
+|S
+|[[2026 Austin Peay Governors football team|Austin Peay]]
+|-
+|Ka'Shawn Thomas
+|DL
+|[[2026 Ball State Cardinals football team|Ball State]]
+|-
+|Elijah Oehlke
+|QB
+|[[2026 Bryant Bulldogs football team|Bryant]]
+|-
+|Reginald Vick
+|WR
+|[[2026 Colorado State Rams football team|Colorado State]]
+|-
+|Jeremiah Melvin
+|WR
+|[[2026 East Carolina Pirates football team|East Carolina]]
+|-
+|[[Micah Mays Jr.]]
+|WR
+|[[2026 Florida Gators football team|Florida]]
+|-
+|Jaylon Edmond
+|CB
+|[[2026 Hawaii Rainbow Warriors football team|Hawaii]]
+|-
+|Juju Tackie
+|DB
+|[[2026 Holy Cross Crusaders football team|Holy Cross]]
+|-
+|[[Deshawn Purdie]]
+|QB
+|[[2026 Liberty Flames football team|Liberty]]
+|-
+|Cole Funderburk
+|EDGE
+|[[2026 Marshall Thundering Herd football team|Marshall]]
+|-
+|Darius Jones
+|LB
+|[[2026 Morgan State Bears football team|Morgan State]]
+|-
+|Ian VerSteeg
+|WR
+|[[2026 Ohio Bobcats football team|Ohio]]
+|-
+|Chris Barnes
+|WR
+|[[2026 Oklahoma State Cowboys football team|Oklahoma State]]
+|-
+|Dominic DeLuca
+|TE
+|[[2026 Rhode Island Rams football team|Rhode Island]]
+|-
+|Ben Grice
+|WR
+|[[2026 Rice Owls football team|Rice]]
+|-
+|Sterling Berkhalter
+|WR
+|[[2026 Texas Longhorns football team|Texas]]
+|-
+|[[Melvin Siani]]
+|OT
+|[[2026 Texas Longhorns football team|Texas]]
+|-
+|Bryce Butler
+|DL
+|[[2026 Texas Tech Red Raiders football team|Texas Tech]]
+|-
+|Mateen Ibiroga
+|DL
+|[[2026 Texas Tech Red Raiders football team|Texas Tech]]
+|-
+|EJ Reid
+|WR
+|[[2026 UAB Blazers football team|UAB]]
+|-
+|Harry Lodge
+|TE
+|[[2026 UCLA Bruins football team|UCLA]]
+|-
+|Nathan Pahanich
+|OT
+|[[2026 UConn Huskies football team|UConn]]
+|-
+|Jacob Cosby-Mosley
+|S
+|[[2026 Western Kentucky Hilltoppers football team|Western Kentucky]]
+|-
+|Tate Carney
+|RB
+|Unknown
+|-
+|Derrell Johnson II
+|IOL
+|'''Withdrawn'''
+|-
+|}
+
+====Incoming====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Previous school|team=Wake Forest Demon Deacons|border=2}}
+|-
+|-
+|[[Kam Shanks]]
+|WR
+|[[2025 Arkansas Razorbacks football team|Arkansas]]
+|-
+|John Ohnegian
+|IOL
+|[[2025 Bucknell Bison football team|Bucknell]]
+|-
+|Buom Jock
+|LB
+|[[2025 California Golden Bears football team|California]]
+|-
+|[[Landon Morris]]
+|TE
+|[[2025 California Golden Bears football team|California]]
+|-
+|[[Vincent Firenze]]
+|S
+|[[2025 Dayton Flyers football team|Dayton]]
+|-
+|Chase Tyler
+|WR
+|[[2025 Duke Blue Devils football team|Duke]]
+|-
+|Brian Blades II
+|CB
+|[[2025 FIU Panthers football team|FIU]]
+|-
+|KD Daniels
+|RB
+|[[2025 Florida Gators football team|Florida]]
+|-
+|Bernard Causey
+|CB
+|[[2025 Georgia State Panthers football team|Georgia State]]
+|-
+|Joshua Patterson
+|S
+|[[2025 Iowa State Cyclones football team|Iowa State]]
+|-
+|Antonio Meeks
+|WR
+|[[2025 Louisville Cardinals football team|Louisville]]
+|-
+|Ethan Calloway
+|OT
+|[[2025 LSU Tigers football team|LSU]]
+|-
+|Sydir Mitchell
+|DL
+|[[2025 LSU Tigers football team|LSU]]
+|-
+|Ny Carr
+|WR
+|[[2025 Miami Hurricanes football team|Miami (FL)]]
+|-
+|D. J. Johnson
+|EDGE
+|[[2025 New Hampshire Wildcats football team|New Hampshire]]
+|-
+|Tolu Olajide
+|OT
+|[[2025 New Hampshire Wildcats football team|New Hampshire]]
+|-
+|[[Gio Lopez]]
+|QB
+|[[2025 North Carolina Tar Heels football team|North Carolina]]
+|-
+|Sawyer Seidl
+|RB
+|[[2025 North Dakota Fighting Hawks football team|North Dakota]]
+|-
+|Ryan Berger
+|OT
+|[[2025 Oregon State Beavers football team|Oregon State]]
+|-
+|Drayden Dickman
+|WR
+|[[2025 Rice Owls football team|Rice]]
+|-
+|Eli Potts
+|WR
+|[[2025 Tulsa Golden Hurricane football team|Tulsa]]
+|-
+|Tylan McNichols
+|LB
+|[[2025 UAB Blazers football team|UAB]]
+|-
+|Wondame Davis
+|WR
+|[[2025 UTEP Miners football team|UTEP]]
+|-
+|Matt Heron
+|DL
+|[[2025 Weber State Wildcats football team|Weber State]]
+|-
+|Will Way
+|IOL
+|[[2025 Weber State Wildcats football team|Weber State]]
+|-
+|}
+
+<ref>{{Cite web |title=Wake Forest Football Transfer Portal|url=https://www.on3.com/college/wake-forest-demon-deacons/transfer-portal/wire/football/|website=ON3|language=en}}</ref><ref>{{Cite web |title=Wake Forest Demon Deacons 2026 College Football Transfer Portal|url=https://247sports.com/college/wake-forest/season/2026-football/transferportal/?institutionkey=24018|website=247Sports|language=en}}</ref><ref>{{Cite web |title=2026 FBS-to-FCS Transfers|url=https://herosports.com/2026-fbs-to-fcs-transfers-bzbz/|website=herosports |first=Sam |last=Herder |date=25 March 2026 |language=en}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2026
+| rankdivision = NCAA Division I FBS
+| poll = [[2026 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 3) – Released prior to game 
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = {{tooltip|September 3|Thursday}}
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 
+| opponent = [[2026 Akron Zips football team|Akron]]
+| opprank = 
+| site_stadium = [[Allegacy Federal Credit Union Stadium]]
+| site_cityst = [[Winston-Salem, North Carolina|Winston-Salem, NC]]
+| gamename = 
+| tv = [[ACC Network|ACCN]]
+| score = 38–16
+| attend = 30,735
+}}
+
+|{{CFB schedule entry
+| date = September 12
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 
+| opponent = [[2026 Purdue Boilermakers football team|Purdue]]
+| opprank = 
+| site_stadium = [[Ross–Ade Stadium]]
+| site_cityst = [[West Lafayette, Indiana|West Lafayette, IN]]
+| gamename = 
+| tv = [[Fox College Football|FS1]]
+| score = 38–36
+| overtime = 2OT
+| attend = 50,363
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|September 18|Friday}}
+| time = 7:30 p.m.
+| w/l = l
+| nonconf = 
+| away = 
+| rank = 
+| opponent = [[2026 Miami Hurricanes football team|Miami (FL)]]
+| opprank = 5
+| site_stadium = Allegacy Federal Credit Union Stadium
+| site_cityst = Winston-Salem, NC
+| gamename = 
+| tv = [[ESPN College Football|ESPN]]
+| score = 20–33
+| attend = 32,147
+}}
+
+|{{CFB schedule entry
+| date = September 26
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 
+| opponent = [[2026 Louisville Cardinals football team|Louisville]]
+| opprank = 16
+| site_stadium = [[L&N Federal Credit Union Stadium]]
+| site_cityst = [[Louisville, Kentucky|Louisville, KY]]
+| gamename = 
+| tv = ESPN
+| score = 30–27
+| attend = 46,042
+}}
+
+|{{CFB schedule entry
+| date = October 3
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| rank = 
+| opponent = [[2026 Stanford Cardinal football team|Stanford]]
+| opprank = 
+| site_stadium = Allegacy Federal Credit Union Stadium
+| site_cityst = Winston-Salem, NC
+| gamename = 
+| tv = ACCN
+| score = 57–3
+| attend = 29,188
+}}
+
+|{{CFB schedule entry
+| date = October 10
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 
+| opponent = [[2026 NC State Wolfpack football team|NC State]]
+| opprank = 
+| site_stadium = [[Carter–Finley Stadium]]
+| site_cityst = [[Raleigh, North Carolina|Raleigh, NC]]
+| gamename = [[NC State–Wake Forest rivalry|rivalry]]
+| tv = [[CW Football Saturday|The CW]]
+| score = 38–14
+| attend = 56,919
+}}
+
+|{{CFB schedule entry
+| date = October 17
+| time = 10:30 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 21
+| opponent = [[2026 California Golden Bears football team|California]]
+| opprank = 
+| site_stadium = [[California Memorial Stadium]]
+| site_cityst = [[Berkeley, California|Berkeley, CA]]
+| gamename = 
+| tv = ESPN2
+| score = 41–7
+| attend = 34,850
+}}
+
+|{{CFB schedule entry
+| date = October 31
+| time = 3:45 p.m.
+| w/l = w
+| rank = 14
+| opponent = [[2026 Virginia Cavaliers football team|Virginia]]
+| site_stadium = Allegacy Federal Credit Union Stadium
+| site_cityst = Winston-Salem, NC
+| gamename = 
+| tv = ESPN2
+| score = 51–7
+| attend = 30,218
+}}
+
+|{{CFB schedule entry
+| date = November 7
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 16
+| opponent = [[2026 Merrimack Warriors football team|Merrimack]]
+| opprank = 
+| site_stadium = Allegacy Federal Credit Union Stadium
+| site_cityst = Winston-Salem, NC
+| gamename = 
+| homecoming = y
+| tv = ACCN
+| score = 77–0
+| attend = 28,098
+}}
+
+|{{CFB schedule entry
+| date = November 14
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 13
+| opponent = [[2026 SMU Mustangs football team|SMU]]
+| opprank = 
+| site_stadium = [[Gerald J. Ford Stadium]]
+| site_cityst = [[University Park, Texas|University Park, TX]]
+| gamename = 
+| tv = ESPN
+| score = 49–7
+| attend = 33,571
+}}
+
+|{{CFB schedule entry
+| date = November 21
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 11
+| opponent = [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| opprank = 
+| site_stadium = [[Bobby Dodd Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = 
+| tv = ESPN
+| score = 50–29
+| attend = 45,296
+}}
+
+|{{CFB schedule entry
+| date = November 28
+| time = 3:30 p.m.
+| w/l = w
+| rank = 8
+| opponent = [[2026 Duke Blue Devils football team|Duke]]
+| site_stadium = Allegacy Federal Credit Union Stadium
+| site_cityst = Winston-Salem, NC
+| gamename = [[Duke–Wake Forest football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ESPN
+| score = 31–7
+| attend = 34,952
+}}
+
+|{{CFB schedule entry
+| date = December 5
+| time = 12:00 p.m.
+| w/l = W
+| neutral = y
+| rank = 7
+| opprank = 6
+| opponent = Miami (FL)
+| site_stadium = [[Bank of America Stadium]]
+| site_cityst = [[Charlotte, North Carolina|Charlotte, NC]]
+| gamename = [[2026 ACC Championship Game|ACC Championship Game]]
+| tv = ABC
+| score = 34–31
+| attend = 50,328
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 1, 2027|Friday}}
+| time = 8:00 p.m.
+| w/l = 
+| score = 
+| neutral = y
+| nonconf = y
+| seed = 4
+| rank = 4
+| opponent = [[2026 Texas Longhorns football team|Texas]]/[[2026 Boise State Broncos football team|Boise State]]
+| oppseed = 5/12
+| opprank = 5
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| gamename = {{nowrap|[[2027 Rose Bowl|Rose Bowl–CFP Quarterfinal]]}}
+| tv = ESPN
+| attend =
+}}
+}}
+<ref>{{cite web |title=2026 Wake Forest Football Schedule |url=https://fbschedules.com/2026-wake-forest-football-schedule/ |website=fbschedules.com |access-date=17 March 2026}}</ref><ref>{{cite web |title=2026 Football Schedule |url=https://godeacs.com/sports/football/schedule |website=Wake Forest University Athletics |access-date=17 March 2026}}</ref>
+
+==Rankings==
+{{Further|2026 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2026
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = NR
+| coaches_pre     = NR
+| AP_1            = NR
+| coaches_1       = NR
+| AP_2            = NR
+| coaches_2       = RV
+| AP_3            = NR
+| coaches_3       = NR
+| AP_4            = RV
+| coaches_4       = RV
+| AP_5            = RV
+| coaches_5       = RV
+| AP_6            = 21
+| coaches_6       = 23
+| AP_7            = 17
+| coaches_7       = 19
+| AP_8            = 14
+| coaches_8       = 15
+| AP_9            = 14
+| coaches_9       = 14
+| cfp_9           = 16
+| AP_10           = 11
+| coaches_10      = 11
+| cfp_10          = 13
+| AP_11           = 10
+| coaches_11      = 10
+| cfp_11          = 11
+| AP_12           = 8
+| coaches_12      = 8
+| cfp_12          = 8
+| AP_13           = 7
+| coaches_13      = 7
+| cfp_13          = 7
+| AP_14           = 4
+| coaches_14      = 4
+| cfp_14          = 4
+| AP_15           = 
+| coaches_15      = 
+}}
+
+== Game summaries ==
+=== vs. Akron ===
+{{see also|2026 Akron Zips football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Akron Zips (0–0) at Wake Forest Demon Deacons (0–0) – Game summary
+|date={{tooltip|September 3|Thursday}}
+|time=7:00 p.m. [[Eastern Time Zone|EDT]]
+|road=Zips
+|R1=0|R2=3|R3=0|R4=13
+|home='''Demon Deacons'''
+|H1=10|H2=18|H3=3|H4=7
+|stadium=[[Allegacy Federal Credit Union Stadium]] • [[Winston-Salem, North Carolina]]
+|attendance=30,735
+|weather=Sunny
+|referee=Jerry Magallanes
+|TV=[[ACC Network|ACCN]]
+|TVAnnouncers=Matt Schick, Forrest Conoly and Ashley Stroehlein
+|reference=
+|scoring=
+;First quarter
+*WAKE – [[Kam Shanks]] 27-yard pass from [[Gio Lopez]] (Connor Calvert kick), 11:32. ''Demon Deacons 7–0. '''Drive: 8 plays, 82 yards, 3:23.'''''
+*WAKE – Connor Calvert 25-yard field goal, 2:44. ''Demon Deacons 10–0. '''Drive: 14 plays, 57 yards, 6:13.'''''
+;Second quarter
+*WAKE – Antonio Meeks 72-yard pass from Gio Lopez (Connor Calvert kick), 11:39. ''Demon Deacons 17–0. '''Drive: 4 plays, 88 yards, 1:38.'''''
+*WAKE – Connor Calvert 29-yard field goal, 6:53. ''Demon Deacons 20–0. '''Drive: 8 plays, 32 yards, 3:47.'''''
+*WAKE – [[Carlos Hernandez (American football)|Carlos Hernandez]] 78-yard pass from Gio Lopez (Steele Pizzella–Will Loerzel pass), 4:57. ''Demon Deacons 28–0. '''Drive: 1 play, 78 yards, 0:13.'''''
+*AKR – Matthew Schramm 28-yard field goal, 1:35. ''Demon Deacons 28–3. '''Drive: 10 plays, 65 yards, 3:22.'''''
+;Third quarter
+*WAKE – Connor Calvert 26-yard field goal, 10:16. ''Demon Deacons 31–3. '''Drive: 6 plays, 61 yards, 2:17.'''''
+;Fourth quarter
+*WAKE – Deuce Lawrence 4-yard run (Connor Calvert kick), 11:49. ''Demon Deacons 38–3. '''Drive: 11 plays, 46 yards, 5:07.'''''
+*AKR – Elijah Alexander 2-yard pass from Brayden Roggow (Aidan Stire kick), 7:06. ''Demon Deacons 38–10. '''Drive: 10 plays, 75 yards, 4:43.'''''
+*AKR – Titus Myers 4-yard pass from Brayden Roggow (Aidan Stire kick failed), 0:29. ''Demon Deacons 38–16. '''Drive: 11 plays, 79 yards, 4:17.'''''
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Akron Zips}}"|AKR!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 20 || 20
+|-
+| Plays–yards || 69–305 || 68–559
+|-
+| Rushes–yards || 36–149 || 33–203
+|-
+| Passing yards || 156 || 356
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 28–33–0 || 22–35–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 30:36 || 29:24
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Akron Zips}}| Akron
+| Passing
+| Cibastian Broughton
+| 21/26, 111 yards
+|-
+| Rushing
+| Cibastian Broughton
+| 14 carries, 82 yards
+|-
+| Receiving
+| Marcel Williams
+| 4 receptions, 38 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| [[Gio Lopez]]
+| 21/32, 350 yards, 3 TD
+|-
+| Rushing
+| Ty Clark III
+| 7 carries, 105 yards
+|-
+| Receiving
+| [[Carlos Hernandez (American football)|Carlos Hernandez]]
+| 5 receptions, 165 yards, TD
+|}
+{{Clear}}
+
+=== at Purdue ===
+{{see also|2026 Purdue Boilermakers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Wake Forest Demon Deacons (1–0) at Purdue Boilermakers (1–0) – Game summary
+|date={{tooltip|September 12|Saturday}}
+|time=12:00 p.m. EDT
+|road='''Demon Deacons'''
+|R1=7 |R2=10 |R3=3 |R4=3 |R5=7 |R6=8
+|home=Boilermakers
+|H1=7 |H2=3 |H3=3 |H4=10 |H5=7 |H6=6
+|stadium=[[Ross–Ade Stadium]] • [[West Lafayette, Indiana]]
+|attendance=50,363
+|weather=Cloudy • '''Temperature''': {{convert|77|F|C}} • '''Wind''': W at {{convert|6|mph|km/h}}
+|referee=Chris Coyte
+|TV=[[Fox College Football|FS1]]
+|TVAnnouncers=Noah Reed and [[Robert Smith (running back)|Robert Smith]]
+|reference=
+|scoring=
+;First quarter
+*PUR – [[Fame Ijeboi]] 14-yard run (Jacobo Echeverria Lozano kick), 10:43. ''Boilermakers 7–0. '''Drive: 8 plays, 75 yards, 4:17.'''''
+*WAKE – Ty Clark III 4-yard run (Connor Calvert kick), 4:58. ''Tied 7–7. '''Drive: 13 plays, 72 yards, 5:40.'''''
+;Second quarter
+*WAKE – Connor Calvert 39-yard field goal, 11:49. ''Demon Deacons 10–7. '''Drive: 10 plays, 58 yards, 4:26.'''''
+*WAKE – Gio Lopez 1-yard run (Connor Calvert kick), 3:55. ''Demon Deacons 17–7. '''Drive: 10 plays, 76 yards, 5:23.'''''
+*PUR – Jacobo Echeverria Lozano 22-yard field goal, 0:02. ''Demon Deacons 17–10. '''Drive: 15 plays, 71 yards, 3:53.'''''
+;Third quarter
+*WAKE – Connor Calvert 22-yard field goal, 9:31. ''Demon Deacons 20–10. '''Drive: 12 plays, 71 yards, 5:29.'''''
+*PUR – Jacobo Echeverria Lozano 30-yard field goal, 4:49. ''Demon Deacons 20–13. '''Drive: 10 plays, 63 yards, 4:42.'''''
+;Fourth quarter
+*WAKE – Connor Calvert 44-yard field goal, 9:13. ''Demon Deacons 23–13. '''Drive: 8 plays, 73 yards, 4:15.'''''
+*PUR – Fame Ijeboi 7-yard run (Jacobo Echeverria Lozano kick), 3:53. ''Demon Deacons 23–20. '''Drive: 10 plays, 75 yards, 5:20.'''''
+*PUR – Jacobo Echeverria Lozano 20-yard field goal, 0:03. ''Tied 23–23. '''Drive: 11 plays, 59 yards, 3:31.'''''
+;First overtime
+*WAKE – Bryce Kania 24-yard pass from Gio Lopez (Connor Calvert kick). ''Demon Deacons 30–23. '''Drive: 2 plays, 25 yards.'''''
+*PUR – De'Nylon Morrissette 9-yard pass from [[Ryan Browne (American football)|Ryan Browne]] (Jacobo Echeverria Lozano kick). ''Tied 30–30. '''Drive: 6 plays, 25 yards.'''''
+;Second overtime
+*PUR – Fame Ijeboi 3-yard run (two-point conversion failed). ''Boilermakers 36–30. '''Drive: 7 plays, 25 yards.'''''
+*WAKE – Gio Lopez 3-yard run (Gio Lopez run). ''Demon Deacons 38–36. '''Drive: 8 plays, 25 yards.'''''
+}}
+
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|Purdue Boilermakers}}"|PUR
+|-
+| First downs || 25 || 29 
+|-
+| Plays–yards || 68–411 || 82–455  
+|-
+| Rushes–yards || 41–186 || 40–126 
+|-
+| Passing yards || 225 || 329 
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–27–0 || 32–42–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 27:48 || 32:12  
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 16/27, 225 yards, TD
+|-
+| Rushing
+| Gio Lopez
+| 13 carries, 59 yards, 2 TD
+|-
+| Receiving
+| Carlos Hernandez
+| 6 receptions, 88 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Purdue Boilermakers}}| Purdue
+| Passing
+| [[Ryan Browne (American football)|Ryan Browne]]
+| 32/42, 329 yards, TD
+|-
+| Rushing
+| [[Fame Ijeboi]]
+| 27 carries, 114 yards, 3 TD
+|-
+| Receiving
+| Chauncey Magwood
+| 5 receptions, 77 yards
+|}
+{{Clear}}
+
+=== vs. No. 5 Miami (FL) ===
+{{see also|2026 Miami Hurricanes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=No. 5 Miami Hurricanes (2–0) at Wake Forest Demon Deacons (2–0) – Game summary
+|date={{tooltip|September 18|Friday}}
+|time=7:30 p.m. EDT
+|road='''No. 5 Hurricanes'''
+|R1=7 |R2=17 |R3=7 |R4=2
+|home=Demon Deacons
+|H1=7 |H2=0 |H3=6 |H4=7
+|stadium=Allegacy Federal Credit Union Stadium • Winston-Salem, North Carolina
+|attendance=32,147
+|weather=Sunny
+|referee=Riley Johnson
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Mike Monaco]], [[Jordan Rodgers]] and Dana Boyle
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 23 ||20
+|-
+| Plays–yards || 68–378 || 62–334
+|-
+| Rushes–yards || 34–158 || 16–22
+|-
+| Passing yards || 220 || 312
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 30–34–0 || 29–46–1
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 33:24 || 26:36
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}| Miami (FL)
+| Passing
+| [[Darian Mensah]]
+| 30/34, 220 yards, 3 TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 16 carries, 85 yards, TD
+|-
+| Receiving
+| [[Malachi Toney]]
+| 12 receptions, 114 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 29/46, 312 yards, 3 TD, INT
+|-
+| Rushing
+| Deuce Lawrence
+| 6 carries, 27 yards
+|-
+| Receiving
+| Jack Foley
+| 6 receptions, 118 yards, TD
+|}
+{{Clear}}
+
+=== at No. 16 Louisville ===
+{{see also|2026 Louisville Cardinals football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Wake Forest Demon Deacons (2–1) at No. 16 Louisville Cardinals (2–1) – Game summary
+|date={{tooltip|September 26|Saturday}}
+|time=12:00 p.m. EDT
+|road='''Demon Deacons'''
+|R1=3 |R2=21 |R3=3 |R4=3
+|home=No. 16 Cardinals
+|H1=7 |H2=14 |H3=6 |H4=0
+|stadium=[[L&N Federal Credit Union Stadium]] • [[Louisville, Kentucky]]
+|attendance=46,042
+|weather=Sunny • '''Temperature''': {{convert|72|F|C}} • '''Wind''': NE at {{convert|7|mph}}
+|referee=Tim Hedgepeth
+|TV=ESPN
+|TVAnnouncers=[[Tom Hart (sportscaster)|Tom Hart]], Roddy Jones, and [[Quint Kessenich]]
+|reference=
+|scoring=
+;First quarter
+*(6:18) WF – Connor Calvert 39-yard field goal ''(Drive: 6 plays, 38 yards, 2:33; '''Wake Forest 3–0''')''
+*(0:21) LOU – [[Lincoln Kienholz]] 5-yard run (Carson Hilbert kick) ''(Drive: 11 plays, 75 yards, 5:57; '''Louisville 7–3''')''
+;Second quarter
+*(13:34) WF – Ty Clark III 6-yard run (Connor Calvert kick) ''(Drive: 7 plays, 75 yards, 1:47; '''Wake Forest 10–7''')''
+*(7:32) LOU – Lincoln Kienholz 6-yard run (Carson Hilbert kick) ''(Drive: 11 plays, 75 yards, 6:02; '''Louisville 14–10''')''
+*(5:49) WF – Carlos Hernandez 77-yard pass from Gio Lopez (Connor Calvert kick) ''(Drive: 4 plays, 88 yards, 1:38; '''Wake Forest 17–14''')''
+*(1:19) WF – Ty Clark III 6-yard run (Connor Calvert kick) ''(Drive: 5 plays, 65 yards, 2:27; '''Wake Forest 24–14''')''
+*(0:57) LOU – Jaleel Skinner 61-yard pass from Lincoln Kienholz (Carson Hilbert kick) ''(Drive: 3 plays, 75 yards, 0:22; '''Wake Forest 24–21''')''
+;Third quarter
+*(9:37) LOU – Carson Hilbert 41-yard field goal ''(Drive: 8 plays, 42 yards, 3:59; '''Tied 24–24''')''
+*(4:58) WF – Connor Calvert 35-yard field goal ''(Drive: 12 plays, 58 yards, 4:39; '''Wake Forest 27–24''')''
+*(0:42) LOU – Carson Hilbert 54-yard field goal ''(Drive: 9 plays, 38 yards, 4:16; '''Tied 27–27''')''
+;Fourth quarter
+*(6:20) WF – Connor Calvert 32-yard field goal ''(Drive: 11 plays, 48 yards, 6:35; '''Wake Forest 30–27''')''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|Louisville Cardinals|color=white}}"|LOU
+|-
+| First downs || 20 || 24
+|-
+| Plays–yards || 61–402 || 74–399
+|-
+| Rushes–yards || 42–177 || 38–75
+|-
+| Passing yards || 225 || 324
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 12–19–0 || 27–36–1
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 26:26 || 33:34
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 12/19, 225 yards, TD
+|-
+| Rushing
+| Ty Clark III
+| 21 carries, 91 yards, 2 TD
+|-
+| Receiving
+| Carlos Hernandez
+| 9 receptions, 194 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Louisville Cardinals|color=white}}| Louisville
+| Passing
+| [[Lincoln Kienholz]]
+| 27/36, 324 yards, TD, INT
+|-
+| Rushing
+| [[Keyjuan Brown]]
+| 12 carries, 48 yards
+|-
+| Receiving
+| [[Tre Richardson]]
+| 5 receptions, 85 yards
+|}
+{{Clear}}
+
+=== vs. Stanford ===
+{{see also|2026 Stanford Cardinal football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Stanford Cardinal (2–2) at Wake Forest Demon Deacons (3–1) – Game summary
+|date={{tooltip|October 3|Saturday}}
+|time=12:00 p.m. EDT
+|road=Cardinal
+|R1=0 |R2=3 |R3=0 |R4=0
+|home='''Demon Deacons'''
+|H1=15 |H2=14 |H3=14 |H4=14
+|stadium=Allegacy Federal Credit Union Stadium • Winston-Salem, North Carolina
+|attendance=29,188
+|weather=Sunny
+|referee=Jon Noli
+|TV=ACCN
+|TVAnnouncers=[[Jorge Sedano]], [[Rodney McLeod]], and Kendra Douglas
+|reference=
+|scoring=
+'''First quarter'''
+*WAKE – Deuce Lawrence 12-yard run (Connor Calvert kick), 9:02. ''Demon Deacons 7–0. '''Drive: 8 yards, 72 yards, 3:03.'''''
+*WAKE – Gio Lopez 5-yard run (William Loerzel run), 2:28. ''Demon Deacons 15–0. '''Drive: 6 plays, 65 yards, 3:24.'''''
+'''Second quarter'''
+*STAN – Emmet Kenney 43-yard field goal, 11:26. ''Demon Deacons 15–3. '''Drive: 12 plays, 58 yards, 5:58.'''''
+*WAKE – Gio Lopez 12-yard run (Connor Calvert kick), 3:15. ''Demon Deacons 22–3. '''Drive: 5 plays, 50 yards, 2:11.'''''
+*WAKE – Jack Foley 4-yard pass from Gio Lopez (Connor Calvert kick), 0:08. ''Demon Deacons 29–3. '''Drive: 8 plays, 82 yards, 1:26.'''''
+'''Third quarter'''
+*WAKE – Gio Lopez 4-yard run (Connor Calvert kick), 10:01. ''Demon Deacons 36–3. '''Drive: 13 plays, 75 yards, 4:59.'''''
+*WAKE – Will Loerzel 1-yard pass from Gio Lopez (Connor Calvert kick), 1:14. ''Demon Deacons 43–3. '''Drive: 6 plays, 55 yards, 3:32.'''''
+'''Fourth quarter'''
+*WAKE – Steele Pizzella 10-yard run (Connor Calvert kick), 10:43. ''Demon Deacons 50–3. '''Drive: 6 plays, 75 yards, 3:35.'''''
+*WAKE – Jamar Searcy 6-yard run (Connor Calvert kick), 2:19. ''Demon Deacons 57–3. '''Drive: 3 plays, 13 yards, 1:09.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Stanford Cardinal}}"|STAN!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 13 || 26
+|-
+| Plays–yards || 67–197 || 67–519
+|-
+| Rushes–yards || 34–49 || 37–197
+|-
+| Passing yards || 148 || 322
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 21–33–1 || 22–30–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 31:14 || 28:46
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Stanford Cardinal}}| Stanford
+| Passing
+| [[Davis Warren]]
+| 19/30, 136 yards, INT
+|-
+| Rushing
+| Micah Ford
+| 16 carries, 45 yards
+|-
+| Receiving
+| Nico Brown
+| 4 receptions, 42 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 20/27, 265 yards, 2 TD
+|-
+| Rushing
+| Gio Lopez
+| 12 carries, 88 yards, 3 TD
+|-
+| Receiving
+| Carlos Hernandez
+| 7 receptions, 87 yards
+|}
+{{Clear}}
+
+=== at NC State (rivalry) ===
+{{see also|2026 NC State Wolfpack football team|NC State–Wake Forest rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Wake Forest Demon Deacons (4–1) at NC State Wolfpack (3–2) – Game summary
+|date={{tooltip|October 10|Saturday}}
+|time=12:00 p.m. EDT
+|road='''Demon Deacons'''
+|R1=7 |R2=3 |R3=21 |R4=7
+|home=Wolfpack
+|H1=7 |H2=7 |H3=0 |H4=0
+|stadium=[[Carter–Finley Stadium]] • [[Raleigh, North Carolina]]
+|attendance=56,919
+|weather=Rain • '''Temperature''': {{convert|65|°F|°C}} • '''Wind''': NE at {{convert|10|mph}}
+|referee=Garrett Dickerson
+|TV=[[CW Football Saturday|The CW]]
+|TVAnnouncers=[[Thom Brennaman]], [[Jason Cabinda]], and Wes Bryant
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|NC State Wolfpack|color=white}}"|NCSU
+|-
+| First downs || 22 || 16
+|-
+| Plays–yards || 69–387 || 64–258
+|-
+| Rushes–yards || 36–84 || 24–15
+|-
+| Passing yards || 303 || 243
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 26–33–0 || 29–40–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 31:57 || 28:30
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 26/33, 303 yards, 3 TD
+|-
+| Rushing
+| Deuce Lawrence
+| 8 carries, 46 yards, TD
+|-
+| Receiving
+| Jack Foley
+| 8 receptions, 156 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|NC State Wolfpack|color=white}}| NC State
+| Passing
+| [[CJ Bailey]]
+| 28/39, 241 yards, TD
+|-
+| Rushing
+| Davion Gause
+| 7 carries, 11 yards
+|-
+| Receiving
+| Keenan Jackson
+| 5 receptions, 61 yards
+|}
+{{Clear}}
+
+=== at California ===
+{{see also|2026 California Golden Bears football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=No. 21 Wake Forest Demon Deacons (5–1) at California Golden Bears (3–3) – Game summary
+|date={{tooltip|October 17|Saturday}}
+|time=10:30 p.m. EDT
+|road='''No. 21 Demon Deacons'''
+|R1=14 |R2=20 |R3=7 |R4=0
+|home=Golden Bears
+|H1=0 |H2=0 |H3=0 |H4=7
+|stadium=[[California Memorial Stadium]] • [[Berkeley, California]]
+|attendance=34,850
+|weather=Clear • '''Temperature''': {{convert|68|°F|°C}} • '''Wind''': SE at {{convert|5|mph}}
+|referee=Nolan Dumas
+|TV=ESPN2
+|TVAnnouncers=Chuckie Kempf, [[Dustin Fox]], and [[Lauren Sisler]]
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|California Golden Bears}}"|CAL
+|-
+| First downs || 24 || 20
+|-
+| Plays–yards || 62–509 || 68–266
+|-
+| Rushes–yards || 36–220 || 21–75
+|-
+| Passing yards || 289 || 191
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19–26–0 || 32–47–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 27:52 || 32:08
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+| Gio Lopez
+| 16/23, 267 yards, 4 TD
+|-
+| Rushing
+| Jamar Searcy
+| 5 carries, 61 yards, TD
+|-
+| Receiving
+| Dominick Barry
+| 4 receptions, 102 yards, 3 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|California Golden Bears}}| California
+| Passing
+| [[Jaron-Keawe Sagapolutele]]
+| 15/18, 110 yards, TD
+|-
+| Rushing
+| Ashten Emory
+| 12 carries, 56 yards
+|-
+| Receiving
+| [[Chase Hendricks]]
+| 8 receptions, 54 yards
+|}
+{{Clear}}
+
+=== vs. Virginia ===
+{{see also|2026 Virginia Cavaliers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Virginia Cavaliers (4–4) at No. 14 Wake Forest Demon Deacons (6–1) – Game summary
+|date={{tooltip|October 31|Saturday}}
+|time=3:45 p.m. EST
+|road=Cavaliers
+|R1=0 |R2=0 |R3=7 |R4=0
+|home='''No. 14 Demon Deacons'''
+|H1=10 |H2=10 |H3=24 |H4=7
+|stadium=Allegacy Federal Credit Union Stadium • Winston-Salem, North Carolina
+|attendance=30,218
+|weather=
+|referee=
+|TV=ESPN2
+|TVAnnouncers=Roy Philpott, [[Brock Osweiler]], and Sherree Burress
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Virginia Cavaliers|color=black}}"|UVA!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 18 || 28
+|-
+| Plays–yards || 64–330 || 72–538
+|-
+| Rushes–yards || 19–16 || 51–309
+|-
+| Passing yards || 314 || 229
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 32–45–0 || 13–21–0
+|-
+| Time of possession || 26:17 || 33:43
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Virginia Cavaliers|color=black}}| Virginia
+| Passing
+|[[Beau Pribula]]
+|20/29, 212 yards, 1 TD, INT
+|-
+| Rushing
+|Solomon Beebe
+|3 carries, 9 yards
+|-
+| Receiving
+|Da'Shawn Martin
+|9 receptions, 119 yards, 1 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+|Gio Lopez
+|13/21, 229 yards, 1 TD
+|-
+| Rushing
+|Jamar Searcy
+|8 carries, 78 yards, 1 TD
+|-
+| Receiving
+|Carlos Hernandez
+|8 receptions, 136 yards, 1 TD
+|}
+{{Clear}}
+
+=== vs. Merrimack ===
+{{see also|2026 Merrimack Warriors football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Merrimack Warriors (4–5) at No. 16 Wake Forest Demon Deacons (7–1) – Game summary
+|date={{tooltip|November 7|Saturday}}
+|time=3:30 p.m. EST
+|road=Warriors {{small|(FCS)}}
+|R1=0 |R2=0 |R3=0 |R4=0
+|home='''No. 16 Demon Deacons'''
+|H1=20 |H2=29 |H3=14 |H4=14
+|stadium=Allegacy Federal Credit Union Stadium • Winston-Salem, North Carolina
+|attendance=28,098
+|weather=
+|referee=
+|TV=ACCN
+|TVAnnouncers=[[Roxy Bernstein]], Rodney McLeod, and Madison Hock
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Merrimack Warriors}}"|MRMK!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 11 || 31
+|-
+| Plays–yards || 73–202 || 61–730
+|-
+| Rushes–yards || 38–102 || 28–184
+|-
+| Passing yards || 100 || 546
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–35–2 || 27–33–0
+|-
+| Time of possession || 36:40 || 23:20
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Merrimack Warriors}}| Merrimack
+| Passing
+|AJ Hariston Jr.
+|11/27, 80 yards, INT
+|-
+| Rushing
+|DeMarcus McElroy
+|9 carries, 26 yards
+|-
+| Receiving
+|Austin Palmer
+|5 receptions, 48 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+|Steele Pizzella
+|23/28, 432 yards, 3 TD
+|-
+| Rushing
+|Steele Pizzella 
+|7 carries, 63 yards, 1 TD
+|-
+| Receiving
+|Jack Foley
+|6 receptions, 162 yards
+|}
+{{Clear}}
+
+=== at SMU ===
+{{see also|2026 SMU Mustangs football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=No. 13 Wake Forest Demon Deacons (8–1) at SMU Mustangs (7–2) – Game summary
+|date={{tooltip|November 14|Saturday}}
+|time=12:00 p.m. EDT
+|road='''No. 13 Demon Deacons'''
+|R1=14 |R2=28 |R3=0 |R4=7
+|home=Mustangs
+|H1=0 |H2=0 |H3=7 |H4=0
+|stadium=[[Gerald J. Ford Stadium]] • [[University Park, Texas]]
+|attendance=33,571
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=Tom Hart, Roddy Jones, and Quint Kessenich
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|SMU Mustangs|color=white}}"|SMU
+|-
+| First downs || 23 || 14
+|-
+| Plays–yards || 75–535 || 62–275
+|-
+| Rushes–yards || 45–286 || 27–66
+|-
+| Passing yards || 249 || 209
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–30–0 || 22–35–1
+|-
+| Time of possession || 36:59 || 23:01
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+|Gio Lopez
+|14/25, 201 yards, TD
+|-
+| Rushing
+|Ty Clark III
+|11 carries, 77 yards, TD
+|-
+| Receiving
+|Carlos Hernandez
+|6 receptions, 94 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|SMU Mustangs|color=white}}| SMU
+| Passing
+|[[Kevin Jennings (American football)|Kevin Jennings]]
+|22/35, 209 yards, TD, INT
+|-
+| Rushing
+|[[Kendrick Raphael]]
+|15 carries, 54 yards
+|-
+| Receiving
+|Randy Pittman Jr. 
+|5 receptions, 76 yards
+|}
+{{Clear}}
+
+=== at Georgia Tech ===
+{{see also|2026 Georgia Tech Yellow Jackets football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=No. 11 Wake Forest Demon Deacons (9–1) at Georgia Tech Yellow Jackets (3–7) – Game summary
+|date={{tooltip|November 21|Saturday}}
+|time=12:00 p.m. EST
+|road='''No. 11 Demon Deacons'''
+|R1=15 |R2=21 |R3=14 |R4=0
+|home=Yellow Jackets
+|H1=0 |H2=7 |H3=15 |H4=7
+|stadium=[[Bobby Dodd Stadium]] • [[Atlanta, Georgia]]
+|attendance=45,296
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=[[Joe Tessitore]], [[Jesse Palmer]], and [[Kris Budden]]
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}"|WAKE!!style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}"|GT
+|-
+| First downs ||  27  ||26
+|-
+| Plays–yards || 70–607 || 59–389
+|-
+| Rushes–yards || 47–258 || 43–289
+|-
+| Passing yards || 349 || 100
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–23–0 || 10–16–0
+|-
+| Time of possession ||  32:40  ||27:20
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+|[[Gio Lopez]]
+|17/22, 324 yards, 2 TD
+|-
+| Rushing
+|Deuce Lawrence
+|13 carries, 105 yards, TD
+|-
+| Receiving
+|Carlos Hernandez
+|8 receptions, 145 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}| Georgia Tech
+| Passing
+|Grady Adamson
+|6/8, 58 yards
+|-
+| Rushing
+|Grady Adamson
+|16 carries, 143 yards, TD
+|-
+| Receiving
+|Jordan Allen
+|2 receptions, 27 yards
+|}
+{{Clear}}
+
+=== vs. Duke ===
+{{see also|2026 Duke Blue Devils football team|Duke–Wake Forest football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=Duke Blue Devils (7–4) at No. 8 Wake Forest Demon Deacons (10–1) – Game summary
+|date={{tooltip|November 28|Saturday}}
+|time=3:30 p.m. EST
+|road=Blue Devils
+|R1=0 |R2=7 |R3=0 |R4=0
+|home='''No. 8 Demon Deacons'''
+|H1=0 |H2=10 |H3=14 |H4=7
+|stadium=Allegacy Federal Credit Union Stadium • Winston-Salem, North Carolina
+|attendance=34,952
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=[[Lowell Galindo]], [[Kirk Morrison]], and Dawn Davenport
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Duke Blue Devils}}"|DUKE!!style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}"|WAKE
+|-
+| First downs || 15 || 18
+|-
+| Plays–yards || 59–230 || 61–364
+|-
+| Rushes–yards || 30–71 || 39–148
+|-
+| Passing yards || 159 || 216
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–29–1 || 13–22–0
+|-
+| Time of possession ||  29:35  ||30:25
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Duke Blue Devils}}| Duke
+| Passing
+|Dan Mahan
+|12/18, 109 yards, INT
+|-
+| Rushing
+|[[Nate Sheppard]]
+|22 carries, 72 yards, TD
+|-
+| Receiving
+|[[Nate Sheppard]]
+|9 receptions, 75 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wake Forest Demon Deacons}}| Wake Forest
+| Passing
+|[[Gio Lopez]]
+|13/22, 216 yards, 2 TD
+|-
+| Rushing
+|Deuce Lawrence
+|19 carries, 82 yards
+|-
+| Receiving
+|[[Carlos Hernandez (American football)|Carlos Hernandez]]
+|5 receptions, 86 yards
+|}
+{{Clear}}
+
+=== vs No. 6 Miami (FL) (ACC Championship Game) ===
+{{see also|2026 Miami Hurricanes football team|2026 ACC Championship Game}}This win marked the first time Wake Forest defeated an [[AP Top 25|AP Top 10]] opponent since October 26th, 1946, when they defeated #4 [[1946 Tennessee Volunteers football team|Tennessee]] 19-6. Before this game, the Demon Deacons were 1-69 all-time against AP Top 10 teams, including a 67-game losing streak. <ref>{{Cite news |date=2026-12-05 |title=Matt Brown (@MattBrownCFB) on X |url=https://x.com/MattBrownCFB/status/2129308918073483725 |access-date=2026-12-05 |work=X (formerly Twitter) |language=en-US}}</ref>{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Wake Forest Demon Deacons}};text-align:center;
+|state=autocollapse
+|title=2026 ACC Championship Game<br>No. 7 Wake Forest Demon Deacons (11–1) at No. 6 Miami (FL) Hurricanes (11–1) – Game summary
+|date={{tooltip|December 5|Saturday}}
+|time=12:00 p.m. EST
+|road='''No. 7 Demon Deacons'''
+|R1=7 |R2=10 |R3=7 |R4=10
+|home=No. 6 Hurricanes
+|H1=7 |H2=17 |H3=7 |H4=0
+|stadium=[[Bank of America Stadium]] • [[Charlotte, NC]]
+|attendance=50,328
+|weather=Cloudy • '''Temperature''': {{convert|63|F|C}} • '''Wind''': W at {{convert|0|mph}}
+|referee=Tim Hedgepeth
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Greg McElroy]] (color analyst), [[Molly McGrath]] and Taylor McGregor (sideline reporter)
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}" |WAKE !! style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}" |MIA
+|-
+| First downs || 22 || 23
+|-
+| Plays–yards || 55–342 || 66–350
+|-
+| Rushes–yards || 36–136 || 34–128
+|-
+| Passing yards || 206 || 222
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–19–1 || 28–32–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 26:53 || 33:07
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan="3" style="{{CollegeSecondaryStyle|Wake Forest Demon Deacons}}" | Wake Forest
+| Passing
+| [[Gio Lopez]]
+| 13–19, 206 yards, 2 TD, INT
+|-
+| Rushing
+| Gio Lopez
+| 16 carries, 82 yards, TD
+|-
+| Receiving
+| [[Carlos Hernandez (American football)|Carlos Hernandez]]
+| 6 receptions, 77 yards, TD
+|-
+! rowspan="3" style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}" | Miami (FL)
+| Passing
+| [[Darian Mensah]]
+| 28–32, 222 yards, 2 TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 16 carries, 64 yards, 2 TD
+|-
+| Receiving
+| [[Malachi Toney]]
+| 16 receptions, 152 yards
+|}
+{{Clear}}
+
+==References==
+{{Reflist}}
+
+{{Wake Forest Demon Deacons football navbox}}
+{{Atlantic Coast Conference football champions}}
+
+[[Category:2026 Atlantic Coast Conference football season|Wake Forest]]
+[[Category:Wake Forest Demon Deacons football seasons]]
+[[Category:Atlantic Coast Conference football champion seasons]]
+[[Category:2026–27 College Football Playoff participants|Wake Forest]]
+[[Category:2026 in sports in North Carolina|Wake Forest Demon Deacons football]]

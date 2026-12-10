@@ -1,0 +1,1386 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=July 2024}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2026
+| team = UMass Minutemen
+| sport = football
+| image = UMass Amherst Athletics logo.svg
+| image_size = 160
+| conference = [[Mid-American Conference]]
+| short_conf = MAC
+| record = 6–6
+| conf_record = 3–5
+| head_coach = [[Joe Harasymiak]]
+| hc_year = 2nd
+| off_coach = [[Max Warner]]
+| oc_year = 1st
+| off_scheme = [[Spread offense|Pro spread]]
+| def_coach = [[Jared Keyte]]
+| dc_year = 2nd
+| def_scheme = [[Nickel defense|Multiple 4–2–5]]
+| captain = 
+| stadium = [[Warren McGuirk Alumni Stadium]]
+| uniform = [[File:Umass minutemen football unif.png|200px]]
+}}
+{{2026 Mid-American Conference football standings}}
+The '''2026 UMass Minutemen football team''' represented the [[University of Massachusetts Amherst]] during the [[2026 NCAA Division I FBS football season]]. They played their home games on campus at [[Warren McGuirk Alumni Stadium]] in [[Hadley, Massachusetts]], and they competed as a member of the [[Mid-American Conference]] (MAC). They were led by second-year head coach [[Joe Harasymiak]]. 
+
+In the previous season, UMass went 0–12 and entered the 2026 season on a 16-game losing streak dating back to the 2024 season.<ref>{{Cite web |last=Ainsworth |first=Chip |date=2026-08-29 |title=Keeping Score with Chip Ainsworth: Can UMass football keep the streak alive? |url=https://recorder.com/2026/08/29/keeping-score-with-chip-ainsworth-can-umass-football-keep-the-streak-alive/ |access-date=2026-09-04 |website=Greenfield Recorder |language=en-US}}</ref><ref>{{Cite web |last=Mendoza |first=Jordan |title=What comes after 0-12? UMass aims to shed label of college football's worst team |url=https://www.usatoday.com/story/sports/ncaaf/2026/09/03/umass-football-losing-streak-worst-fbs-team-0-12/91483576007/ |access-date=2026-09-04 |website=USA TODAY |language=en-US}}</ref> In the season opener against [[2026 Rutgers Scarlet Knights football team|Rutgers]], the Minutemen upset the Scarlet Knights 37–21, ending their losing streak and earning their first win against an FBS opponent since 2023, and the first time they beat a [[power conference]] team since [[1978 UMass Minutemen football team|1978]].<ref>{{Cite web |last=Mendoza |first=Jordan |title=UMass snaps longest losing streak in country with shocking win over Rutgers |url=https://www.usatoday.com/story/sports/ncaaf/2026/09/03/umass-losing-streak-upset-win-rutgers/91601051007/ |access-date=2026-09-04 |website=USA TODAY |language=en-US}}</ref>
+
+==Preseason==
+===MAC prediction poll===
+The MAC released its preseason coaches poll on July 22, 2026. The Minutemen were predicted to finish 13th (last) in the conference.<ref>{{cite web |url=https://getsomemaction.com/news/2026/7/21/western-michigan-selected-as-favorite-in-head-coaches-preseason-football-poll.aspx |title=Western Michigan Selected as Favorite in MAC Football Preseason Coaches Poll |date=July 22, 2026 |access-date=September 12, 2026}}</ref>
+
+==Schedule==
+{{CFB schedule
+| opprank = y
+| rankyear = 2026
+| rankdivision = NCAA Division I FBS
+| poll = [[2026 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]] released prior to game
+| timezone = Eastern
+| seasonsource =<ref>{{cite web |title=2026 UMass Football Schedule |url=https://fbschedules.com/2026-umass-football-schedule/|access-date=30 March 2026}}</ref>
+|{{CFB schedule entry
+| date = {{tooltip|September 3|Thursday}}
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| nonconf = y
+| opponent = [[2026 Rutgers Scarlet Knights football team|Rutgers]]
+| site_stadium = [[SHI Stadium]]
+| site_cityst = [[Piscataway, New Jersey|Piscataway, NJ]]
+| tv = [[Big Ten Network|BTN]]
+| score = 37–21
+| attend = 42,454
+| source = <ref>{{cite web|title=Minutemen Dominate Rutgers in Season-Opening 37-21 Win|url=https://umassathletics.com/news/2026/9/3/football-minutemen-shock-rutgers-in-season-opening-37-21-win|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=September 3, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 3:30 p.m.
+| w/l = w
+| opponent = [[2026 Sacred Heart Pioneers football team|Sacred Heart]]
+| nonconf = y
+| site_stadium = [[Warren McGuirk Alumni Stadium]]
+| site_cityst = [[Hadley, Massachusetts|Hadley, MA]]
+| tv = [[ESPN+]]
+| score = 37–10
+| attend = 14,895
+| source = <ref>{{cite web|title=Minutemen Run Away From Sacred Heart In Home Opener, 37-10|url=https://umassathletics.com/news/2026/9/12/football-minutemen-run-away-from-sacred-heart-in-home-opener-37-10|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=September 12, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 19 
+| time = 3:30 p.m.
+| w/l = w
+| opponent = [[2026 Stonehill Skyhawks football team|Stonehill]]
+| nonconf = y
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 36–14
+| attend = 12,233
+| source = <ref>{{cite web|title=UMass Improves to 3-0 Behind 36-14 Win Over Stonehill|url=https://umassathletics.com/news/2026/9/19/football-umass-improves-to-3-0-behind-36-14-win-over-stonehill|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=September 19, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 9:00 p.m.
+| w/l = w
+| away = y
+| rank = 
+| nonconf = 
+| opponent = [[2026 Sacramento State Hornets football team|Sacramento State]]
+| site_stadium = [[Hornet Stadium (Sacramento)|Hornet Stadium]]
+| site_cityst = [[Sacramento, California|Sacramento, CA]]
+| tv = ESPN+
+| score = 35–6
+| attend = 11,007
+| source = <ref>{{cite web|title=Massachusetts Football Improves To 4-0 With Emphatic 35-6 Win At Sacramento State|url=https://umassathletics.com/news/2026/9/27/massachusetts-football-improves-to-4-0-with-35-6win-at-sacramento-state|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=September 27, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 3:30 p.m.
+| w/l = l
+| opponent = [[2026 Eastern Michigan Eagles football team|Eastern Michigan]]
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 14–38
+| attend = 17,119
+| source = <ref>{{cite web|title=Minutemen Fall Short To Eastern Michigan|url=https://umassathletics.com/news/2026/10/3/football-minutemen-fall-short-to-eastern-michigan|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=October 3, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 2:00 p.m.
+| w/l = l
+| opponent = [[2026 Miami RedHawks football team|Miami (OH)]]
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 19–20
+| attend = 13,887
+| source = <ref>{{cite web|title=UMass Football Comeback Falls Short to Miami (OH), 20-19|url=https://umassathletics.com/news/2026/10/10/football-minutemen-comeback-falls-one-point-short-to-miami-oh-20-19|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=October 10, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 1:00 p.m.
+| w/l = l
+| away = y
+| opponent = [[2026 Buffalo Bulls football team|Buffalo]]
+| site_stadium = [[Broadview Stadium]]
+| site_cityst = [[Amherst, New York|Amherst, NY]]
+| tv = ESPN+
+| score = 18–25
+| overtime = OT
+| attend = 6,037
+| source = <ref>{{cite web|title=Massachusetts Football Drops 25-18 Contest At Buffalo In Overtime|url=https://umassathletics.com/news/2026/10/17/massachusetts-football-drops-25-18-contest-to-buffalo-in-overtime|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=October 17, 2026|access-date=October 17, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = {{tooltip|October 23|Friday}}
+| time = 7:00 p.m.
+| w/l = l
+| away = y
+| opponent = [[2026 UConn Huskies football team|UConn]]
+| nonconf = y
+| site_stadium = [[Pratt & Whitney Stadium at Rentschler Field]]
+| site_cityst = [[East Hartford, Connecticut|East Hartford, CT]]
+| gamename = [[UConn–UMass rivalry|rivalry]]
+| tv = [[CBSSN]]
+| score = 16–35
+| attend = 32,106
+| source = <ref>{{cite web|title=Football At UConn On Friday Night|url=https://umassathletics.com/news/2026/10/23/football-falls-to-uconn-on-friday-night|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=October 23, 2026|access-date=November 3, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = {{tooltip|November 4|Wednesday}}
+| time = 7:00 p.m.
+| w/l = w
+| opponent = [[2026 Ball State Cardinals football team|Ball State]]
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = [[ESPNU College Football|ESPNU]]
+| score = 31–30
+| overtime = OT
+| attend = 8,881
+| source = <ref>{{cite web|title=Minutemen Outlast Ball State in Overtime Thriller, 31-30|url=https://umassathletics.com/news/2026/11/4/football-minutemen-outlast-ball-state-in-overtime-thriller-31-30|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=November 4, 2026|access-date=November 23, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = {{tooltip|November 11|Wednesday}}
+| time = 7:30 p.m.
+| w/l = l
+| away = y 
+| opponent = [[2026 Toledo Rockets football team|Toledo]]
+| site_stadium = [[Glass Bowl]]
+| site_cityst = [[Toledo, Ohio|Toledo, OH]]
+| tv = CBSSN
+| score = 0–24
+| attend = 19,137
+| source = <ref>{{cite web|title=UMass Football Falls At Toledo On Wednesday Night|url=https://umassathletics.com/news/2026/11/11/umass-football-falls-at-toledo-on-wednesday-night|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=November 11, 2026|access-date=November 23, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = {{tooltip|November 18|Wednesday}}
+| time = 7:00 p.m.
+| w/l = l
+| opponent = [[2026 Akron Zips football team|Akron]]
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = CBSSN
+| score = 33–34
+| attend = 6,698
+| source = <ref>{{cite web|title=Akron Comes Back to Edge The Minutemen, 34-33|url=https://umassathletics.com/news/2026/11/18/football-akron-comes-back-to-edge-minutemen-34-33|website=umassathletics.com|publisher=University of Massachusetts Amherst|date=November 18, 2026|access-date=November 23, 2026}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| nonconf = 
+| opponent = [[2026 Bowling Green Falcons football team|Bowling Green]]
+| site_stadium = [[Doyt Perry Stadium]]
+| site_cityst = [[Bowling Green, Ohio|Bowling Green, OH]]
+| tv = ESPN+
+| score = 16–13
+| attend = 9,353
+| source = 
+}}
+}}
+
+{{clear}}
+
+==Game summaries==
+===at Rutgers===
+{{see also|2026 Rutgers Scarlet Knights football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (0–0) at Rutgers Scarlet Knights (0–0) – Game summary
+|date={{dow tooltip|September 3, 2026}}
+|time=6:00 p.m. [[Eastern Time Zone|EDT]]
+|road='''Minutemen'''
+|R1=7 |R2=17 |R3=3 |R4=10
+|home=Scarlet Knights
+|H1=7 |H2=0 |H3=0 |H4=14
+|stadium=[[SHI Stadium]] • [[Piscataway, New Jersey]]
+|attendance=42,454
+|weather=Cloudy • '''Temperature''': {{convert|86|F|C}} • '''Wind''': W 6 MPH
+|referee=Mark Kluczynski
+|TV=[[Big Ten Network|BTN]]
+|TVAnnouncers=Jason Horowitz, [[Anthony Herron]] and Dannie Rogers
+|reference=[https://umassathletics.com/sports/football/stats/2026/rutgers/boxscore/16714 Box score], [https://umassathletics.com/news/2026/9/3/football-minutemen-shock-rutgers-in-season-opening-37-21-win Recap]
+|scoring=
+'''First quarter'''
+*RUTG – KJ Duff 4-yard pass from Dylan Lonergan (Dane Pizzaro kick), 8:20. ''Scarlet Knights 7–0. '''Drive: 12 plays, 75 yards, 6:40.'''''
+*MASS – Elijah Faulkner 21-yard pass from Pop Watson (Derek Morris kick), 5:26. ''Tied 7–7. '''Drive: 7 plays, 75 yards, 2:54.'''''
+'''Second quarter'''
+*MASS – Elijah Faulkner 2-yard pass from Pop Watson (Derek Morris kick), 11:46. ''Minutemen 14–7. '''Drive: 13 plays, 68 yards, 7:28.'''''
+*MASS – Joseph Griffin Jr. 31-yard pass from Pop Watson (Derek Morris kick), 9:43. ''Minutemen 21–7. '''Drive: 2 plays, 36 yards, 0:33.'''''
+*MASS – Derek Morris 30-yard field goal, 3:42. ''Minutemen 24–7. '''Drive: 8 plays, 51 yards, 4:21.'''''
+'''Third quarter'''
+*MASS – Derek Morris 52-yard field goal, 8:22. ''Minutemen 27–7. '''Drive: 10 plays, 41 yards, 6:38.'''''
+'''Fourth quarter'''
+*MASS – Derek Morris 31-yard field goal, 7:54. ''Minutemen 30–7. '''Drive: 4 plays, -6 yards, 3:10.'''''
+*RUTG – KJ Duff 78-yard pass from Dylan Lonergan (Dane Pizzaro kick), 7:09. ''Minutemen 30–14. '''Drive: 4 plays, 75 yards, 0:45.'''''
+*MASS – Curtis Kimmons IV 17-yard run (Derek Morris kick), 4:27. ''Minutemen 37–14. '''Drive: 2 plays, 22 yards, 0:08.'''''
+*RUTG – KJ Duff 6-yard pass from AJ Surace (Dane Pizzaro kick), 1:57. ''Minutemen 37–21. '''Drive: 11 plays, 75 yards, 2:30.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Rutgers Scarlet Knights|color=white}}"|RUTG
+|-
+| First downs || 21 || 18
+|-
+| Plays–yards || 63–397 || 63–349
+|-
+| Rushes–yards || 41–200 || 25–30
+|-
+| Passing yards || 197 || 319
+|-
+| Passing: Comp–Att–Int || 19–22–0 || 22–38–3
+|-
+| Turnovers || 0 || 4
+|-
+| Time of possession || 36:21 || 23:39
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || [[Pop Watson]] || 19/22, 197 yards, 3 TD
+|-
+| Rushing || Curtis Kimmons IV || 11 carries, 78 yards, TD
+|-
+| Receiving || Joseph Griffin Jr. || 2 receptions, 61 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Rutgers Scarlet Knights|color=white}}; text-align:center;"|'''Rutgers''' || Passing || [[Dylan Lonergan]] || 16/29, 242 yards, 2 TD, 3 INT
+|-
+| Rushing || [[Antwan Raymond]] || 14 carries, 42 yards
+|-
+| Receiving || [[KJ Duff]] || 9 receptions, 196 yards, 3 TD
+
+|}
+{{Clear}}
+
+===Sacred Heart (FCS)===
+{{see also|2026 Sacred Heart Pioneers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Sacred Heart Pioneers (FCS) (0–1) at UMass Minutemen (1–0) – Game summary
+|date=September 12
+|time=3:30 p.m. EDT
+|road=Pioneers {{small|(FCS)}}
+|R1=0|R2=0|R3=3|R4=7
+|home='''Minutemen'''
+|H1=17|H2=6|H3=14|H4=0
+|stadium=[[Warren McGuirk Alumni Stadium]] • [[Hadley, Massachusetts]]
+|attendance=14,895
+|weather=Cloudy • '''Temperature''': {{convert|76|F|C}} • '''Wind''': S 8 MPH
+|referee=Andrew Speciale
+|TV=[[ESPN+]]
+|TVAnnouncers=Joey Lindstrom and Tre Watson
+|reference=[https://umassathletics.com/sports/football/stats/2026/sacred-heart/boxscore/16715 Box score], [https://umassathletics.com/news/2026/9/12/football-minutemen-run-away-from-sacred-heart-in-home-opener-37-10 Recap]
+|scoring=
+'''First quarter'''
+*MASS – T. Y. Harding 49-yard pass from Pop Watson (Derek Morris kick), 14:16. ''Minutemen 7–0. '''Drive: 2 plays, 75 yards, 0:40.'''''
+*MASS – T. Y. Harding 82-yard punt return (Derek Morris kick), 11:44. ''Minutemen 14–0.''
+*MASS – Derek Morris 33-yard field goal, 1:40. ''Minutemen 17–0. '''Drive: 15 plays, 83 yards, 8:18.'''''
+'''Second quarter'''
+*MASS – Pop Watson 8-yard run (kick failed), 0:21. ''Minutemen 23–0. '''Drive: 4 plays, 71 yards, 1:28.'''''
+'''Third quarter'''
+*MASS – Reece Adkins 1-yard run (Derek Morris kick), 11:51. ''Minutemen 30–0. '''Drive: 4 plays, 8 yards, 1:47.'''''
+*MASS – Jahmad Harmon 34-yard interception return (Derek Morris kick), 10:23. ''Minutemen 37–0.''
+*SHU – Ryan Bocklet 35-yard field goal, 5:29. ''Minutemen 37–3. '''Drive: 10 plays, 58 yards, 4:54.'''''
+'''Fourth quarter'''
+*SHU – Cole Snider 1-yard run (Ryan Bocklet kick), 3:32. ''Minutemen 37–10. '''Drive: 15 plays, 75 yards, 8:10.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Sacred Heart Pioneers|color=white}}"|SHU!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 16 || 11
+|-
+| Plays–yards || 67–303 || 40–315
+|-
+| Rushes–yards || 42–143 || 26–152
+|-
+| Passing yards || 160 || 163
+|-
+| Passing: Comp–Att–Int || 17–25–1 || 11–14–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 35:01 || 24:59
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Sacred Heart Pioneers|color=white}}; text-align:center;"|'''Sacred Heart''' || Passing || Poochie Snyder || 11/16, 77 yards, INT
+|-
+| Rushing || Nicholas Yanchuk || 6 carries, 28 yards
+|-
+| Receiving || Jason Palmieri || 5 receptions, 46 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Pop Watson || 9/10, 152 yards, TD
+|-
+| Rushing || Elijah Faulkner || 11 carries, 72 yards
+|-
+| Receiving || Joseph Griffin Jr. || 3 receptions, 59 yards
+|}
+{{Clear}}
+
+===Stonehill (FCS)===
+{{see also|2026 Stonehill Skyhawks football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Stonehill Skyhawks (FCS) (1–2) at UMass Minutemen (2–0) – Game summary
+|date=September 19
+|time=3:30 p.m. EDT
+|road=Skyhawks {{small|(FCS)}}
+|R1=7|R2=0|R3=0|R4=7
+|home='''Minutemen'''
+|H1=13|H2=0|H3=9|H4=14
+|stadium=Warren McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=12,233
+|weather=Sunny • '''Temperature''': {{convert|69|F|C}} • '''Wind''': NW 2 MPH
+|referee=Marcel Kerr
+|TV=ESPN+
+|TVAnnouncers=Shawn Kenney and [[Charlie Strong]]
+|reference=[https://umassathletics.com/sports/football/stats/2026/stonehill/boxscore/16716 Box score], [https://umassathletics.com/news/2026/9/19/football-umass-improves-to-3-0-behind-36-14-win-over-stonehill Recap]
+|scoring=
+'''First quarter'''
+*MASS – Derek Morris 30-yard field goal, 12:09. ''Minutemen 3–0. '''Drive: 4 plays, 5 yards, 1:58.'''''
+*STO – Alijah Turner 13-yard pass from Jack O'Connell (Langdon Laws kick), 9:15. ''Skyhawks 7–3. '''Drive: 6 plays, 75 yards, 2:54.'''''
+*MASS – T. Y. Harding 56-yard run (Derek Morris kick), 7:33. ''Minutemen 10–7. '''Drive: 5 plays, 72 yards, 1:33.'''''
+*MASS – Derek Morris 55-yard field goal, 1:38. ''Minutemen 13–7. '''Drive: 6 plays, 29 yards, 3:50.'''''
+'''Second quarter'''
+*''No scoring plays''
+'''Third quarter'''
+*MASS – Curtis Kimmons IV 1-yard run (pass failed), 9:31. ''Minutemen 19–7. '''Drive: 10 plays, 59 yards, 5:26.'''''
+*MASS – Derek Morris 33-yard field goal, 2:15. ''Minutemen 22–7. '''Drive: 7 plays, 17 yards, 3:04.'''''
+'''Fourth quarter'''
+*MASS – William Watson III 1-yard run (Derek Morris kick), 13:37. ''Minutemen 29–7. '''Drive: 5 plays, 40 yards, 2:21.'''''
+*MASS – T. Y. Harding 51-yard pass from Pop Watson (Derek Morris kick), 10:54. ''Minutemen 36–7. '''Drive: 3 plays, 66 yards, 1:37.'''''
+*STO – Derek Varley 2-yard pass from Drew Eason (Langdon Laws kick), 3:32. ''Minutemen 36–14. '''Drive: 15 plays, 75 yards, 7:22.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Stonehill Skyhawks|color=white}}"|STO!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 10 || 15
+|-
+| Plays–yards || 59–161 || 60–355
+|-
+| Rushes–yards || 28–27 || 35–195
+|-
+| Passing yards || 134 || 160
+|-
+| Passing: Comp–Att–Int || 16–31–1 || 15–25–1
+|-
+| Turnovers || 3 || 1
+|-
+| Time of possession || 29:52 || 30:08
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Stonehill Skyhawks|color=white}}; text-align:center;"|'''Stonehill''' || Passing || Jack O'Connell || 10/21, 69 yards, TD, INT
+|-
+| Rushing || Shane Eason || 9 carries, 20 yards
+|-
+| Receiving || Shawn Corchado || 3 receptions, 41 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Pop Watson || 15/25, 160 yards, TD, INT
+|-
+| Rushing || Elijah Faulkner || 11 carries, 69 yards
+|-
+| Receiving || T. Y. Harding || 4 receptions, 73 yards, TD
+|}
+{{Clear}}
+
+===at Sacramento State===
+{{see also|2026 Sacramento State Hornets football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (3–0) at Sacramento State Hornets (1–3) – Game summary
+|date=September 26
+|time=9:00 p.m. EDT / 6:00 p.m. [[Pacific Time Zone|PDT]]
+|road='''Minutemen'''
+|R1=7|R2=14|R3=14|R4=0
+|home=Hornets
+|H1=0|H2=6|H3=0|H4=0
+|stadium=[[Hornet Stadium (Sacramento)|Hornet Stadium]] • [[Sacramento, California]]
+|attendance=11,007
+|weather=Sunny • '''Temperature''': {{convert|80|F|C}} • '''Wind''': SW 4 MPH
+|referee=Billy Williams
+|TV=ESPN+
+|TVAnnouncers=Will Iger and Mo Hasan
+|reference=[https://umassathletics.com/sports/football/stats/2026/sacramento-state/boxscore/16718 Box score], [https://umassathletics.com/news/2026/9/27/massachusetts-football-improves-to-4-0-with-35-6win-at-sacramento-state Recap]
+|scoring=
+'''First quarter'''
+*MASS – Pop Watson 13-yard run (Derek Morris kick), 11:48. ''Minutemen 7–0. '''Drive: 6 plays, 75 yards, 3:12.'''''
+'''Second quarter'''
+*SAC – Grant Meadors 20-yard field goal, 14:48. ''Minutemen 7–3. '''Drive: 16 plays, 76 yards, 7:23.'''''
+*MASS – Pop Watson 32-yard run (Derek Morris kick), 10:27. ''Minutemen 14–3. '''Drive: 8 plays, 75 yards, 4:21.'''''
+*SAC – Grant Meadors 29-yard field goal, 3:46. ''Minutemen 14–6. '''Drive: 4 plays, 2 yards, 0:55.'''''
+*MASS – Max Dowling 7-yard pass from Pop Watson (Derek Morris kick), 1:45. ''Minutemen 21–6. '''Drive: 6 plays, 75 yards, 2:01.'''''
+'''Third quarter'''
+*MASS – Timmy Hinspeter 49-yard interception return (Derek Morris kick), 13:31. ''Minutemen 28–6.''
+'''Fourth quarter'''
+*MASS – Kezion Dia-Johnson 3-yard run (Derek Morris kick), 2:27. ''Minutemen 35–6. '''Drive: 8 plays, 43 yards, 4:25.'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Sacramento State Hornets}}"|SAC
+|-
+| First downs || 16 || 23
+|-
+| Plays–yards || 53–333 || 77–323
+|-
+| Rushes–yards || 37–232 || 34–102
+|-
+| Passing yards || 101 || 221
+|-
+| Passing: Comp–Att–Int || 11–16–0 || 24–43–1
+|-
+| Turnovers || 0 || 3
+|-
+| Time of possession || 28:08 || 31:52
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Pop Watson || 11/16, 101 yards, TD
+|-
+| Rushing || Pop Watson || 7 carries, 72 yards, 2 TD
+|-
+| Receiving || T. Y. Harding || 3 receptions, 44 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Sacramento State Hornets}}; text-align:center;"|'''Sacramento State''' || Passing || Jackson Sharman || 24/43, 221 yards, INT
+|-
+| Rushing || Daniel Swinney || 9 carries, 35 yards
+|-
+| Receiving || Raiden Brown || 6 receptions, 61 yards
+|}
+{{Clear}}
+
+===Eastern Michigan===
+{{see also|2026 Eastern Michigan Eagles football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Eastern Michigan Eagles (2–3) at UMass Minutemen (4–0) – Game summary
+|date=October 3
+|time=3:30 p.m. EDT
+|road='''Eagles'''
+|R1=7|R2=7|R3=14|R4=10
+|home=Minutemen
+|H1=0|H2=7|H3=0|H4=7
+|stadium=Warren McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=17,119
+|weather=
+|referee=
+|TV=ESPN+
+|TVAnnouncers=
+|reference=[https://umassathletics.com/sports/football/stats/2026/eastern-michigan/boxscore/16719 Box score], [https://umassathletics.com/news/2026/10/3/football-minutemen-fall-short-to-eastern-michigan Recap]
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Eastern Michigan Eagles}}"|EMU!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Eastern Michigan Eagles}}; text-align:center;"|'''Eastern Michigan''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+===Miami (OH)===
+{{see also|2026 Miami RedHawks football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Miami RedHawks (2–3) at UMass Minutemen (4–1) – Game summary
+|date=October 10
+|time=2:00 p.m. EDT
+|road='''RedHawks'''
+|R1=14|R2=0|R3=3|R4=3
+|home=Minutemen
+|H1=7|H2=3|H3=0|H4=9
+|stadium=Warren McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=13,887
+|weather=
+|referee=
+|TV=ESPN+
+|TVAnnouncers=
+|reference=[https://umassathletics.com/sports/football/stats/2026/miami-oh-/boxscore/16720 Box score], [https://umassathletics.com/news/2026/10/10/football-minutemen-comeback-falls-one-point-short-to-miami-oh-20-19 Recap]
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami RedHawks|color=white}}"|M-OH!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami RedHawks|color=white}}; text-align:center;"|'''Miami (OH)''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+===at Buffalo===
+{{see also|2026 Buffalo Bulls football team|Buffalo–UMass rivalry#Football}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (4–2) at Buffalo Bulls (3–3) – Game summary
+|date=October 17
+|time=1:00 p.m. EDT
+|road=Minutemen
+|R1=7|R2=8|R3=0|R4=3|R5=0
+|home='''Bulls'''
+|H1=3|H2=5|H3=7|H4=3|H5=7
+|stadium=[[Broadview Stadium]] • [[Amherst, New York]]
+|attendance=6,037
+|weather=
+|referee=
+|TV=ESPN+
+|TVAnnouncers=
+|reference=[https://umassathletics.com/sports/football/stats/2026/buffalo/boxscore/16721 Box score], [https://umassathletics.com/news/2026/10/17/massachusetts-football-drops-25-18-contest-to-buffalo-in-overtime Recap]
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{NCAA color cell|Buffalo Bulls}}"|BUFF
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{NCAA color cell|Buffalo Bulls}}; text-align:center;"|'''Buffalo''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+===at UConn (rivalry)===
+{{see also|2026 UConn Huskies football team|UConn–UMass rivalry#Football}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (4–3) at UConn Huskies (3–3) – Game summary
+|date={{dow tooltip|October 23, 2026}}
+|time=7:00 p.m. EDT
+|road=Minutemen
+|R1=3|R2=0|R3=0|R4=13
+|home='''Huskies'''
+|H1=7|H2=14|H3=7|H4=7
+|stadium=[[Pratt & Whitney Stadium at Rentschler Field]] • [[East Hartford, Connecticut]]
+|attendance= 32,106
+|weather= Clear • '''Temperature''': {{convert|50|F|C}} • '''Wind''': N at {{convert|4|mph}}
+|referee= Nolan Dumas
+|TV=[[CBS Sports Network|CBSSN]]
+|TVAnnouncers=Jack Gordon, Taylor McHargue & Hailey Sutton
+|reference=[https://umassathletics.com/sports/football/stats/2026/uconn/boxscore/16717 Box score], [https://umassathletics.com/news/2026/10/23/football-falls-to-uconn-on-friday-night Recap]
+|scoring=
+;First quarter 
+*MASS - Morris, Derek 24 yd field goal, 7:03. ''Minutemen 3–0. '''Drive: 13 plays, 69 yards, TOP 07:57'''''
+*CONN - Porter, Shamar 5 yd pass from [[Kalieb Osborne|Osborne, Kalieb]] (O'Connor, Jack kick), 1:13. ''Huskies 7–3. '''Drive: 13 plays, 75 yards, TOP 05:50'''''
+;Second quarter 
+*CONN - Willoughby, JD 20 yd pass from Osborne, Kalieb (O'Connor, Jack kick), 1:36. ''Huskies 14–3. '''Drive: 4 plays, 45 yards, TOP 01:07'''''
+*CONN - [[Cyncir Bowers|Bowers, Cyncir]] 70 yd run (O'Connor, Jack kick), 1:04. ''Huskies 21–3. '''Drive: 1 plays, 70 yards, TOP 00:12'''''
+;Third quarter 
+*CONN - Porter, Shamar 0 yd punt return (O'Connor, Jack kick), 6:44. ''Huskies 28–3. '''Drive: 1 play, 0 yards'''''
+;Fourth quarter 
+*MASS - Kimmons IV, Curtis 7 yd pass from Watson III, William (Pass no good), 14:17. ''Huskies 28–9. '''Drive: 6 plays, 71 yards, TOP 02:41'''''
+*CONN - Osborne, Kalieb 13 yd run (O'Connor, Jack kick), 3:04. ''Huskies 35–9. '''Drive: 9 plays, 41 yards, TOP 05:05'''''
+*MASS - Williams-Thomas, Justin 6 yd run (Morris, Derek kick), 1:09. ''Huskies 35–16. '''Drive: 9 plays, 57 yards, TOP 01:48'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|UConn Huskies|color=white}}"|CONN
+|-
+| First downs || 14 || 21
+|-
+| Plays–yards || 66–303 || 65–438
+|-
+| Rushes–yards || 22–53 || 46–265
+|-
+| Passing yards || 250 || 173
+|-
+| Passing: Comp–Att–Int || 26–44–0 || 14–19–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 25:45 || 34:15
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || William Watson III || 22/38, 205 yards, TD
+|-
+| Rushing || Elijah Faulkner || 6 carries, 15 yards
+|-
+| Receiving || Joseph Griffin Jr. || 4 receptions, 77 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UConn Huskies|color=white}}; text-align:center;"|'''UConn''' || Passing || [[Kalieb Osborne]] || 14/19, 173 yards, 2 TD
+|-
+| Rushing || [[Cyncir Bowers]] || 15 carries, 131 yards, TD
+|-
+| Receiving || JD Willoughby || 3 receptions, 65 yards, TD
+|}
+{{Clear}}
+
+===Ball State===
+{{see also|2026 Ball State Cardinals football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Ball State Cardinals (3–5) at UMass Minutemen (4–4) – Game summary
+|date={{tooltip|November 4|Wednesday}}
+|time=7:00 p.m. EDT
+|road=Cardinals
+|R1=7|R2=3|R3=7|R4=7|R5=6
+|home='''Minutemen'''
+|H1=0|H2=14|H3=7|H4=3|H5=7
+|stadium=Warren McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=8,881
+|weather=
+|referee=
+|TV=[[ESPNU]]
+|TVAnnouncers=Matt Schick (play-by-play) and Craig Haubert (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2026/ball-state/boxscore/16722 Box score], [https://umassathletics.com/news/2026/11/4/football-minutemen-outlast-ball-state-in-overtime-thriller-31-30 Recap]
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Ball State Cardinals|color=white}}"|BALL!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Ball State Cardinals|color=white}}; text-align:center;"|'''Ball State''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+===at Toledo===
+{{see also|2026 Toledo Rockets football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (5–4) at Toledo Rockets (7–2) – Game summary
+|date={{tooltip|November 11|Wednesday}}
+|time=7:30 p.m. EDT
+|road=Minutemen
+|R1=0|R2=0|R3=0|R4=0
+|home='''Rockets'''
+|H1=7|H2=17|H3=0|H4=0
+|stadium=[[Glass Bowl]] • [[Toledo, Ohio]]
+|attendance=19,137
+|weather=Cloudy • '''Temperature''': {{convert|49|F|C}} • '''Wind''': NE at {{convert|6|mph|km/h}}
+|referee=Andrew Speciale
+|TV=CBSSN
+|TVAnnouncers=[[John Sadak]] (play-by-play) and [[Randy Cross]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2026/toledo/boxscore/16723 Box score], [https://umassathletics.com/news/2026/11/11/umass-football-falls-at-toledo-on-wednesday-night Recap]
+|scoring=
+;First quarter 
+*TOL – Connor Walendzak 69-yard run (Reice Griffith kick), 4:20. ''Rockets 7–0. '''Drive: 5 plays, 90 yards, 2:17.'''''
+;Second quarter
+*TOL – Reice Griffith 27-yard field goal, 12:59. ''Rockets 10–0. '''Drive: 11 plays, 68 yards, 4:52.'''''
+*TOL – Nicholas Thompson 62-yard interception touchdown (Reice Griffith kick), 10:32. ''Rockets 17–0''
+*TOL – Connor Walendzak 17-yard pass from [[John Alan Richter]] (Reice Griffith kick), 1:51. ''Rockets 24–0. '''Drive: 4 plays, 57 yards, 1:18.'''''
+;Third quarter
+*No Scoring plays
+;Fourth quarter
+*No Scoring plays
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Toledo Rockets}}"|TOL
+|-
+| First downs || 10 || 17
+|-
+| Plays–yards || 59–188 || 67–436
+|-
+| Rushes–yards || 28–67 || 45–239
+|-
+| Passing yards || 188 || 436
+|-
+| Passing: Comp–Att–Int || 12–31–1 || 13–22–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 25:27 || 34:33
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Logan Inagawa || 10/27, 99 yards, INT
+|-
+| Rushing || Logan Inagawa || 10 carries, 40 yards
+|-
+| Receiving || Drew Alsup || 2 receptions, 35 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Toledo Rockets}}; text-align:center;"|'''Toledo''' || Passing || [[John Alan Richter]] || 13/22, 197 yards, TD
+|-
+| Rushing || Connor Walendzak || 14 carries, 117 yards, TD
+|-
+| Receiving || Adjatay Dabbs || 7 receptions, 144 yards
+|}
+{{Clear}}
+
+===Akron===
+{{see also|2026 Akron Zips football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Akron Zips (1–9) at UMass Minutemen (5–5) – Game summary
+|date={{tooltip|November 18|Wednesday}}
+|time=7:00 p.m. EDT
+|road='''Zips'''
+|R1=7|R2=10|R3=14|R4=3
+|home=Minutemen
+|H1=17|H2=9|H3=7|H4=0
+|stadium=Warren McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=6,698
+|weather=
+|referee=
+|TV=CBSSN
+|TVAnnouncers=
+|reference=[https://umassathletics.com/sports/football/stats/2026/akron/boxscore/16724 Box score], [https://umassathletics.com/news/2026/11/18/football-akron-comes-back-to-edge-minutemen-34-33 Recap]
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Akron Zips}}"|AKR!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Akron Zips}}; text-align:center;"|'''Akron''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+===at Bowling Green===
+{{see also|2026 Bowling Green Falcons football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=UMass Minutemen (5–6) at Bowling Green Falcons (3–8) – Game summary
+|date=November 28
+|time=3:30 p.m. EDT
+|road=Minutemen
+|R1=0|R2=0|R3=0|R4=0
+|home=Falcons
+|H1=0|H2=0|H3=0|H4=0
+|stadium=[[Doyt Perry Stadium]] • [[Bowling Green, Ohio]]
+|attendance=
+|weather=
+|referee=
+|TV=ESPN+
+|TVAnnouncers=
+|reference=
+|scoring=
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Bowling Green Falcons}}"|BGSU
+|-
+| First downs ||  || 
+|-
+| Total yards ||  || 
+|-
+| Rushing yards ||  || 
+|-
+| Passing yards ||  || 
+|-
+| Passing: Comp–Att–Int ||  || 
+|-
+| Turnovers ||  || 
+|-
+| Time of possession ||  || 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Bowling Green Falcons}}; text-align:center;"|'''Bowling Green''' || Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Receiving ||  || 
+|}
+{{Clear}}
+
+==Personnel==
+===Coaching staff===
+{| class="wikitable"
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Name
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Position
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Seasons at UMass
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Alma mater
+|-
+|[[Joe Harasymiak]]
+|Head Coach
+|align=center|2
+|[[Springfield College]] (2007)
+|-
+|[[Max Warner]]
+|Offensive coordinator/Quarterbacks
+|align=center|1
+|[[Millikin University]]
+|-
+|[[Jared Keyte]]
+|Defensive coordinator
+|align=center|2
+|[[Utica University]] (2012)
+|-
+|Brian White
+|Offensive line
+|align=center|2
+|
+|-
+|Jeremy Larkin
+|Running backs
+|align=center|2
+|[[Northwestern University|Northwestern]] (2018)
+|-
+|Jordan Hogan
+|Wide receivers
+|align=center|2
+|[[SUNY Brockport]]
+|-
+|Matt Layman
+|Tight Ends
+|align=center|8
+|[[Mars Hill University]]
+|-
+|Nyeem Wartman-White
+|Defensive line 
+|align=center|2
+|[[Penn State]] (2016)
+|-
+|Garrett Gillick
+|Linebackers
+|align=center|2
+|[[University of Maine|UMaine]] (2000)
+|-
+|Donald Celiscar
+|Defensive backs
+|align=center|2
+|[[Western Michigan University|WMU]] (2015)
+|-
+|Joe Castellitto
+|Special teams coordinator
+|align=center|2
+|[[Utica University]] (2017)
+|-
+|Kevin Coyle
+|Senior Defensive Assistant Coach
+|align=center|1
+|
+|-
+|Kayon Whitaker 
+|Assistant Defensive Ends Coach
+|align=center|2
+|[[University of Maine|UMaine]] (2019)
+|-
+|Jake Fire
+|Assistant Nickels Coach 
+|align=center|2
+|[[University of Rhode Island|URI]] (2022)
+|-
+|}
+
+===Roster===
+{{American football roster/Header|year=2026|team=UMass Minutemen|teamcolors=y
+| offensive_players = 
+{{American football roster/Player|first=Jordan|last=Washington|num=0|pos=RB|class=JR}}
+{{American football roster/Player|first=Joseph|last=Griffin Jr.|num=1|pos=WR|class=GS}}
+{{American football roster/Player|first=T. Y.|last=Harding|num=2|pos=WR|class=SR}}
+{{American football roster/Player|first=Elijah|last=Pedro|num=3|pos=WR|class=SO}}
+{{American football roster/Player|first=Da'Marion|last=Alberic|num=4|pos=RB|class=JR}}
+{{American football roster/Player|first=Pop|last=Watson|num=5|pos=QB|class=SR|link=y}}
+{{American football roster/Player|first=Justin|last=Williams-Thomas|num=6|pos=RB|class=SR}}
+{{American football roster/Player|first=Will|last=Perry|num=7|pos=QB|class=JR}}
+{{American football roster/Player|first=Kezion|last=Dia-Johnson|num=8|pos=WR|class=JR}}
+{{American football roster/Player|first=Devin|last=Matthews|num=9|pos=WR|class=SR}}
+{{American football roster/Player|first=Ty|last=McCutcheon|num=10|pos=QB|class=JR}}
+{{American football roster/Player|first=Max|last=Dowling|num=11|pos=TE|class=GS}}
+{{American football roster/Player|first=David|last=Moore Jr.|num=12|pos=WR|class=FR}}
+{{American football roster/Player|first=Aedan|last=McCarthy|num=13|pos=QB|class=FR}}
+{{American football roster/Player|first=Curtis|last=Kimmons IV|num=14|pos=RB|class=GS}}
+{{American football roster/Player|first=Tavian|last=Dashiell|num=15|pos=WR|class=FR}}
+{{American football roster/Player|first=Logan|last=Inagawa|num=16|pos=QB|class=SO}}
+{{American football roster/Player|first=Dallas|last=Elliott|num=17|pos=WR|class=GS}}
+{{American football roster/Player|first=Matt|last=Ogunniyi|num=18|pos=TE|class=JR}}
+{{American football roster/Player|first=Jabari|last=Lewis|num=19|pos=WR|class=SR}}
+{{American football roster/Player|first=Kai|last=Owens|num=21|pos=WR|class=FR}}
+{{American football roster/Player|first=TK|last=Davis|num=22|pos=RB|class=FR}}
+{{American football roster/Player|first=Elijah|last=Faulkner|num=23|pos=RB|class=SO}}
+{{American football roster/Player|first=Justin|last=Lewis|num=33|pos=RB|class=FR}}
+{{American football roster/Player|first=Magnus|last=Von Saldern|num=35|pos=OL|class=GS}}
+{{American football roster/Player|first=Gavin|last=Wilson|num=50|pos=OL|class=SO}}
+{{American football roster/Player|first=Ben|last=Noome|num=55|pos=OL|class=FR}}
+{{American football roster/Player|first=Garrett|last=Cooper|num=57|pos=OL|class=SO}}
+{{American football roster/Player|first=Nick|last=Dalessandro|num=59|pos=OL|class=GS}}
+{{American football roster/Player|first=Aidan|last=Canty-Whitt|num=63|pos=OL|class=FR}}
+{{American football roster/Player|first=Peyton|last=Miller|num=64|pos=OL|class=SR}}
+{{American football roster/Player|first=Samu|last=Suominen|num=65|pos=OL|class=SO}}
+{{American football roster/Player|first=Greg|last=Knox III|num=66|pos=OL|class=GS}}
+{{American football roster/Player|first=Will|last=McNamara|num=67|pos=OL|class=FR}}
+{{American football roster/Player|first=Brock|last=Taylor|num=69|pos=OL|class=JR}}
+{{American football roster/Player|first=Zachary|last=Franks|num=73|pos=OL|class=GS}}
+{{American football roster/Player|first=Jake|last=McGrath|num=74|pos=OL|class=FR}}
+{{American football roster/Player|first=Tanner|last=Burlingame|num=75|pos=OL|class=JR}}
+{{American football roster/Player|first=Riley|last=Bloch|num=76|pos=OL|class=JR}}
+{{American football roster/Player|first=Jaxon|last=King|num=77|pos=OL|class=GS}}
+{{American football roster/Player|first=Greg|last=Klingensmith|num=78|pos=OL|class=GS}}
+{{American football roster/Player|first=Aitor|last=Urionabarrenechea|num=79|pos=OL|class=SR}}
+{{American football roster/Player|first=Isaiah|last=Simmons|num=80|pos=WR|class=FR}}
+{{American football roster/Player|first=Reece|last=Adkins|num=83|pos=TE|class=GS}}
+{{American football roster/Player|first=Drew|last=Alsup|num=85|pos=WR|class=FR}}
+{{American football roster/Player|first=Jax|last=Markovich|num=86|pos=TE|class=SO}}
+{{American football roster/Player|first=Owen|last=Anderson|num=87|pos=TE|class=GS}}
+{{American football roster/Player|first=John|last=Condakes|num=88|pos=TE|class=JR}}
+{{American football roster/Player|first=Matthew|last=Tybor|num=89|pos=TE|class=FR}}
+
+| defensive_players= 
+
+{{American football roster/Player|first=Isaiah|last=Reed|num=0|pos=CB|class=GS}}
+{{American football roster/Player|first=DD|last=Snyder|num=1|pos=S|class=GS}}
+{{American football roster/Player|first=Joshua|last=Nobles|num=2|pos=DL|class=GS}}
+{{American football roster/Player|first=Kendall|last=Bournes|num=3|pos=S|class=SR}}
+{{American football roster/Player|first=Chris|last=Stanley|num=4|pos=CB|class=JR}}
+{{American football roster/Player|first=Tyler|last=Martin|num=5|pos=LB|class=GS}}
+{{American football roster/Player|first=Joshua|last=Iseah|num=6|pos=LB|class=SR}}
+{{American football roster/Player|first=TJ|last=Magee|num=7|pos=CB|class=SR}}
+{{American football roster/Player|first=Justin|last=Krueger|num=9|pos=DL|class=JR}}
+{{American football roster/Player|first=Aubrey|last=Melvin|num=10|pos=DL|class=SO}}
+{{American football roster/Player|first=Jerry|last=Washington|num=11|pos=DL|class=SO}}
+{{American football roster/Player|first=Corey|last=Warner|num=12|pos=CB|class=FR}}
+{{American football roster/Player|first=Raheim|last=Sexil|num=13|pos=CB|class=JR}}
+{{American football roster/Player|first=Jose|last=Touron|num=14|pos=S|class=JR}}
+{{American football roster/Player|first=Khari|last=Bendolph|num=15|pos=LB|class=SO}}
+{{American football roster/Player|first=Kendrick|last=Council|num=16|pos=LB|class=JR}}
+{{American football roster/Player|first=Zachary|last=Betts|num=17|pos=DL|class=JR}}
+{{American football roster/Player|first=Dinos|last=Drossos|num=18|pos=LB|class=SO}}
+{{American football roster/Player|first=David|last=Chiavegato|num=19|pos=S|class=FR}}
+{{American football roster/Player|first=Keith|last=Sarkodieh|num=20|pos=S|class=JR}}
+{{American football roster/Player|first=Terron|last=Johnson|num=21|pos=CB|class=FR}}
+{{American football roster/Player|first=Jahmad|last=Harmon|num=22|pos=S|class=SR}}
+{{American football roster/Player|first=JC|last=Clark|num=23|pos=CB|class=SO}}
+{{American football roster/Player|first=Ted|last=Mondesir|num=24|pos=S|class=FR}}
+{{American football roster/Player|first=Anochie|last=Azuakolam Jr.|num=25|pos=S|class=SO}}
+{{American football roster/Player|first=CJ|last=Amobi|num=26|pos=DL|class=FR}}
+{{American football roster/Player|first=Michael|last=Pangaro|num=27|pos=S|class=JR}}
+{{American football roster/Player|first=Ahkir|last=Morgan|num=28|pos=CB|class=FR}}
+{{American football roster/Player|first=Kareem|last=Pruitt|num=29|pos=S|class=FR}}
+{{American football roster/Player|first=Payton|last=Andrade|num=34|pos=DL|class=SR}}
+{{American football roster/Player|first=David|last=Timson|num=36|pos=LB|class=SO}}
+{{American football roster/Player|first=Zeraun|last=Daniel|num=38|pos=S|class=SR}}
+{{American football roster/Player|first=Mortiz|last=Strempel|num=40|pos=LB|class=FR}}
+{{American football roster/Player|first=Andrew|last=DePaepe|num=42|pos=DL|class=JR}}
+{{American football roster/Player|first=Timmy|last=Hanspeter|num=44|pos=LB|class=GS}}
+{{American football roster/Player|first=Zakar|last=Morris|num=55|pos=DL|class=JR}}
+{{American football roster/Player|first=Donovan|last=Murphy|num=58|pos=DL|class=FR}}
+{{American football roster/Player|first=Samuel|last=Mulbah|num=88|pos=DL|class=FR}}
+{{American football roster/Player|first=Tim|last=Passmore Jr.|num=90|pos=DL|class=SR}}
+{{American football roster/Player|first=Romando|last=Johnson|num=92|pos=DL|class=SO}}
+{{American football roster/Player|first=Colin|last=Reynolds|num=94|pos=DL|class=GS}}
+{{American football roster/Player|first=Hollis|last=Dirstine|num=95|pos=DL|class=GS}}
+{{American football roster/Player|first=Robert|last=Ekins|num=97|pos=DL|class=FR}}
+{{American football roster/Player|first=William|last=DePaepe|num=98|pos=DL|class=JR}}
+{{American football roster/Player|first=Kamarion|last=Thomas|num=99|pos=DL|class=SO}}
+
+| special_teams_players=
+
+{{American football roster/Player|first=Michael|last=Robinson|num=8|pos=ST|class=GS}}
+{{American football roster/Player|first=Seamus|last=McIntyre|num=33|pos=K|class=FR}}
+{{American football roster/Player|first=Edward|last=Phillipson|num=43|pos=P|class=SO}}
+{{American football roster/Player|first=Michael|last=Streeter|num=46|pos=P|class=SO}}
+{{American football roster/Player|first=Grant|last=Mills|num=51|pos=LS|class=JR}}
+{{American football roster/Player|first=James|last=Horton|num=56|pos=LS|class=JR}}
+{{American football roster/Player|first=Derek|last=Morris|num=99|pos=K|class=JR}}
+}}
+
+{{American football roster/Footer|roster_url= https://umassathletics.com/sports/football/roster/2026
+|accessdate= September 26, 2026
+|head_coach=
+* [[Joe Harasymiak]] (2nd season)
+|asst_coach=
+* [[Max Warner]] (offensive coordinator)
+* [[Jared Keyte]] (defensive coordinator)
+* Joe Castellitto (special teams coordinator)
+* Donald Celiscar (cornerbacks)
+* Garrett Gillick (linebackers)
+* Jordan Hogan (wide receivers/passing game)
+* Jeremy Larkin (running backs)
+* Matt Layman (tight ends)
+* Brian White (offensive line)
+* Nyeem Wartman (defensive line)
+}}
+
+===Depth chart===
+(Source - [https://www.ourlads.com/ncaa-football-depth-charts/depth-chart/umass/92706 Ourlads])
+{{CFB Team Depth Chart
+| OScheme         = Spread Option
+| DScheme         = 4–2
+| SpecialTeams    = Yes
+| KeyReserves     = No
+| 3Deep           = Yes
+| QB_Starter      = [[Pop Watson]]
+| QB_Backup       = Logan Inagawa
+| QB_Third        = Aedan McCarthy
+| RB1_Starter     = Elijah Faulkner
+| RB1_Backup      = Curtis Kimmons IV
+| RB1_Third       = 
+| RB2_Starter     =
+| RB2_Backup      =
+| RB2_Third       =
+| FB_Starter      = 
+| FB_Backup       = 
+| FB_Third        =
+| SB1_Starter     =
+| SB1_Backup      =
+| SB1_Third       =
+| SB2_Starter     =
+| SB2_Backup      =
+| SB2_Third       =
+| WR1_Starter     = Joseph Griffin Jr.
+| WR1_Backup      = Jabari Lewis
+| WR1_Third       = 
+| WR1_SchoolName  = WR (H)
+| WR2_Starter     = T.Y. Harding
+| WR2_Backup      = Drew Alsup
+| WR2_Third       = 
+| WR2_SchoolName  = WR (Y)
+| WR3_Starter     = Dallas Elliot
+| WR3_Backup      = Kezion Dia-Johnson
+| WR3_Third       = 
+| WR3_SchoolName  = WR (X)
+| WR4_Starter     =
+| WR4_Backup      =
+| WR4_Third       =
+| WR4_SchoolName  =
+| TE1_Starter     = Reece Adkins
+| TE1_Backup      = Max Dowling
+| TE1_Third       = 
+| TE2_Starter     = 
+| TE2_Backup      =
+| TE2_Third       =
+| LT_Starter      = Greg Knox III
+| LT_Backup       = Gavin Wilson
+| LT_Third        = 
+| LG_Starter      = Aitor Urionabarrenechea Sr.
+| LG_Backup       = Samu Suominen
+| LG_Third        = 
+| C_Starter       = Peyton Miller
+| C_Backup        = Riley Bloch
+| C_Third         = 
+| RG_Starter      = Brock Taylor
+| RG_Backup       = Garrett Cooper
+| RG_Third        = 
+| RT_Starter      = Zachary Franks
+| RT_Backup       = Jaxon King
+| RT_Third        = 
+| WLB_Starter     = Timmy Hinspeter
+| WLB_Backup      = Khari Bendolph
+| WLB_Third       = 
+| WLB_SchoolName  = WILL
+| RILB_Starter    = 
+| RILB_Backup     = 
+| RILB_Third      =
+| RILB_SchoolName = 
+| MLB_Starter     = 
+| MLB_Backup      = 
+| MLB_Third       =
+| MLB_SchoolName  = 
+| LILB_Starter    = 
+| LILB_Backup     =
+| LILB_Third      =
+| LILB_SchoolName = 
+| SLB_Starter     = Tyler Martin
+| SLB_Backup      = Joshua Iseah
+| SLB_Third       = 
+| SLB_SchoolName  = MIKE
+| FS_Starter      = Kendall Bournes
+| FS_Backup       = Jahmad Harmon
+| FS_Third        = 
+| SS_Starter      = Zeraun Daniel
+| SS_Backup       = David Chiavegato
+| SS_Third        = 
+| SS_SchoolName   = 
+| S_Starter       = DD Snyder
+| S_Backup        = Michael Robinson
+| S_Third         = 
+| S_SchoolName    = STAR
+| DB1_Starter     = TJ Magee
+| DB1_Backup      = Raheim Sexil
+| DB1_Third       = 
+| DB2_Starter     = Isaiah Reed
+| DB2_Backup      = Chris Stanley
+| DB2_Third       = 
+| RDE_Starter     = Andrew Depaepe
+| RDE_Backup      = Justin Krueger
+| RDE_Third       = 
+| RDT_Starter     = Tim Passmore Jr.
+| RDT_Backup      = Aubrey Melvin
+| RDT_Third       = 
+| NT_Starter      = 
+| NT_Backup       = 
+| NT_Third        = 
+| LDT_Starter     = Zakar Morris
+| LDT_Backup      = Joshua Nobles
+| LDT_Third       = 
+| LDE_Starter     = William Depaepe
+| LDE_Backup      = Romando Johnson
+| LDE_Third       = 
+| DE_SchoolName   = Edge
+| PK_Starter      = Derek Morris
+| PK_Backup       = Seamus Mcintyre
+| P_Starter       = Edward Phillipson
+| P_Backup        = Michael Streeter
+| Kick_Returner   = TJ Magee
+| Punt_Returner   = T.Y. Harding
+| Long_Snapper    = Grant Mills
+| Holder          = Edward Phillipson
+| OffenseRef      = 
+| DefenseRef      = 
+| ColWidth        = 90
+| FontSize        = 80
+| Debug           = No
+}}
+
+==Awards and honors==
+===MAC honors===
+{| class="wikitable" style="text-align: center;"
+|+ style="{{CollegePrimaryStyle|UMass Minutemen}}" | Weekly MAC honors
+{{CollegeSecondaryHeader|team=Texas Longhorns| Honors| Player| Position| Date Awarded (Week)| Ref.}}
+|-
+| Offensive Player of the Week
+| [[Pop Watson]] 
+| QB
+| rowspan=3 |  September 7, 2026 (W1)
+|
+|-
+| Defensive Player of the Week
+| Jahmad Harmon
+| S
+|
+|-
+| Special Teams Player of the Week
+| Derek Morris
+| K
+|
+|-
+| Special Teams Player of the Week
+| T.Y. Harding
+| KR/PR
+| rowspan=2 | September 14, 2026 (W2)
+|
+|-
+| Coordinator of the Week
+| Jared Keyte
+| Def. Cord.
+|
+|-
+| Defensive Player of the Week
+| William Depaepe
+| DL
+| rowspan=2 | September 21, 2026 (W3)
+|
+|-
+| Special Teams Player of the Week
+| Derek Morris (2)
+| K
+|
+|}
+
+===National honors===
+{| class="wikitable" style="text-align: center;"
+|+ style="{{CollegePrimaryStyle|UMass Minutemen}}" | Weekly national honors
+{{CollegeSecondaryHeader|team=Texas Longhorns| Honors| Player| Position| Date Awarded| Ref.}}
+|-
+| [[Davey O'Brien Award]] - Great 8
+| [[Pop Watson]] 
+| QB
+| September 8, 2026
+| <ref>{{Cite web | title=Watson III Placed On Davey O’Brien Great 8 Quarterback List - University of Massachusetts Athletics | url=https://umassathletics.com/news/2026/9/8/football-watson-iii-placed-on-davey-o-brien-great-8-quarterback-list | access-date=2026-09-28 | website=umassathletics.com}}</ref>
+|-
+| [[Pop-Tarts Bowl]] - Crazy Good Team Of The Week
+| Team
+| 
+| September 8, 2026
+| <ref>{{Cite web | title=Football Earns Season’s First Pop-Tarts Bowl Crazy Good Team Of The Week Honor - University of Massachusetts Athletics | url=https://umassathletics.com/news/2026/9/8/football-earns-seasons-first-pop-tarts-bowl-crazy-good-team-of-the-week-honors | access-date=2026-09-28 | website=umassathletics.com}}</ref>
+|-
+| [[Bobby Dodd Coach of the Year Award|Dodd Trophy]] - Coach of the Week
+| Joe Harsymiak
+| HC
+| September 9, 2026
+| <ref>{{Cite web | title=Head Coach Joe Harasymiak Earns Dodd Trophy Coach Of The Week - University of Massachusetts Athletics | url=https://umassathletics.com/news/2026/9/9/football-head-coch-joe-harasymiak-earns-dodd-trophy-coach-of-the-week | access-date=2026-09-28 | website=umassathletics.com}}</ref>
+|-
+| [[Lou Groza Award]] - Star of the Week
+| Derek Morris
+| K
+| September 9, 2026
+| <ref>{{Cite web | title=Morris Tabbed A Lou Groza Star Of The Week - University of Massachusetts Athletics | url=https://umassathletics.com/news/2026/9/9/football-morris-tabbed-a-lou-groza-star-of-the-week | access-date=2026-09-28 | website=umassathletics.com}}</ref>
+|-
+|[[Ray Guy Award]] - Ray's 8
+|Edward Phillipson
+| P
+|September 21, 2026
+|<ref>{{Cite web | title=Phillipson Named To Ray Guy Award, Ray’s 8 - University of Massachusetts Athletics | url=https://umassathletics.com/news/2026/9/21/football-phillipson-named-to-ray-guy-award-rays-8 | access-date=2026-09-28 | website=umassathletics.com}}</ref>
+|-
+|}
+
+==References==
+{{Reflist}}
+
+{{UMass Minutemen football navbox}}
+
+[[Category:UMass Minutemen football seasons]]
+[[Category:2026 Mid-American Conference football season|Umass]]
+[[Category:2026 in sports in Massachusetts]]

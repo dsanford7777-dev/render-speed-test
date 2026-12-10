@@ -1,0 +1,1830 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=January 2026}}
+{{Infobox college sports team season
+| year = 2025
+| team = Iowa Hawkeyes
+| image = Iowa Hawkeyes wordmark.svg
+| image_size = 
+| sport = football
+| conference = [[Big Ten Conference]]
+| short_conf = Big Ten
+| CoachRank = 17
+| CFPRank = 
+| APRank = 17
+| record = 9–4
+| conf_record = 6–3
+| head_coach = [[Kirk Ferentz]]
+| hc_year = 27th
+| off_coach = [[Tim Lester (American football coach)|Tim Lester]] 
+| oc_year = 2nd
+| off_scheme = [[West Coast offense|West Coast]]
+| def_coach = [[Phil Parker]]
+| dc_year = 14th
+| def_scheme = [[Nickel defense|4–2–5]]
+| captain = 
+| stadium = [[Kinnick Stadium]]
+| champion = ReliaQuest Bowl champion
+| bowl = [[2025 ReliaQuest Bowl|ReliaQuest Bowl]]
+| bowl_result = W 34–27 vs. [[2025 Vanderbilt Commodores football team|Vanderbilt]]
+}}
+{{2025 Big Ten Conference football standings}}
+The '''2025 Iowa Hawkeyes football team''' represented the [[University of Iowa]] as a member of the [[Big Ten Conference]] during the [[2025 NCAA Division I FBS football season]]. The Hawkeyes were led by twenty seventh-year head coach [[Kirk Ferentz]]. Iowa played their home games at [[Kinnick Stadium]] located in [[Iowa City, Iowa]], and sold out all seven home contests for the fourth consecutive season.
+
+The Hawkeyes ended the 2025 season with a 34{{ndash}}27 win<ref name="bowl">{{cite web |title=Iowa holds off Vanderbilt’s comeback bid for 34-27 victory in the ReliaQuest Bowl |url=https://apnews.com/article/reliaquest-bowl-iowa-vanderbilt-score-2620815680d4107fe7f5bb1ebc0666c3 |publisher=[[Associated Press]] |date=December 31, 2025 |access-date=December 31, 2025}}</ref> over the No. 14 [[2025 Vanderbilt Commodores football team|Vanderbilt Commodores]] in the [[2025 ReliaQuest Bowl|ReliaQuest Bowl]] to finish with a 9–4 record (6–3 Big Ten). During the regular season, Iowa lost four games by a total of 15 points to opponents all ranked in the top 20.
+
+Graduate student [[Center (gridiron football)|center]] [[Logan Jones]] was named [[2025 All-Big Ten Conference football team|First-team All-Big Ten]], [[2025 College Football All-America Team|Unanimous First-team All-American]],<ref>{{cite news |title=Logan Jones reaches unanimous All-American status with FWAA honor |url=https://www.thegazette.com/iowa-football/logan-jones-reaches-unanimous-all-american-status-with-fwaa-honor/ |newspaper=[[The Gazette (Cedar Rapids)|The Gazette]] |date=December 18, 2025 |access-date=December 19, 2025}}</ref> and awarded the [[Rimington Trophy]]. Fellow graduate student [[Kaden Wetjen]], [[return specialist]], was named First-team All-Big Ten and [[Big Ten Conference football individual awards#Rodgers–Dwight_Return_Specialist_of_the_Year|Rodgers–Dwight Return Specialist of the Year]] for the second time, and [[2025 College Football All-America Team|Consensus First-team All-American]].<ref>{{cite web |title=Kaden Wetjen joins Iowa football fraternity of Consensus All-Americans |url=https://sports.yahoo.com/articles/kaden-wetjen-joins-iowa-football-154510363.html |publisher=[[Yahoo Sports]] |date=December 19, 2025 |access-date=December 19, 2025}}</ref> Senior quarterback [[Mark Gronowski]] tied the single-season Big Ten record for rushing touchdowns by a QB (16) and ended his career with an NCAA record 58 wins as a starter.
+
+==Offseason==
+===2025 NFL draft===
+{{See also|2025 NFL draft}}
+{| class="wikitable" 
+{{CollegePrimaryHeader|team=Iowa Hawkeyes|border=2|Round|Pick|Player|Position|Team}} 
+|-
+| 3
+| 83
+| [[Kaleb Johnson (running back)|Kaleb Johnson]]
+| RB
+| [[Pittsburgh Steelers]]
+|-
+| 5
+| 164
+| [[Yahya Black]]
+| DT
+| Pittsburgh Steelers
+|-
+| 7
+| 234
+| [[Mason Richman]]
+| OT
+| [[Seattle Seahawks]]
+|-
+| 7*
+| 249
+| [[Connor Colby]]
+| G
+| [[San Francisco 49ers]]
+|-
+| 7*
+| 255
+| [[Luke Lachey]]
+| TE
+| [[Houston Texans]]
+|-
+|}
+
+===Transfers===
+====Outgoing====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Destination|team=Iowa Hawkeyes|border=2}}
+|-
+|-
+|Kahlil Tate
+|DB
+|[[2025 Austin Peay Governors football team|Austin Peay]]
+|-
+|Trent Cakerice
+|DT
+|[[Central Dutch football|Central (IA)]]
+|-
+|Rusty VanWetzinga IV
+|LB
+|[[2025 Central Michigan Chippewas football team|Central Michigan]]
+|-
+|Joey VanWetzinga
+|DL
+|[[2025 Central Michigan Chippewas football team|Central Michigan]]
+|-
+|Judah Mallette
+|WR
+|[[2025 Drake Bulldogs football team|Drake]]
+|-
+|[[Cade McNamara]]
+|QB
+|[[2025 East Tennessee State Buccaneers football team|East Tennessee State]]
+|-
+|Marco Lainez
+|QB
+|[[2025 Elon Phoenix football team|Elon]]
+|-
+|Kyson Van Vugt
+|OL
+|[[2025 Fresno State Bulldogs football team|Fresno State]]
+|-
+|Mason Knipp
+|OL
+|[[2025 Indiana State Sycamores football team|Indiana State]]
+|-
+|Leshon Williams
+|RB
+|[[2025 Kansas Jayhawks football team|Kansas]]
+|-
+|Grant Leeper
+|TE
+|[[2025 Miami RedHawks football team|Miami (OH)]]
+|-
+|[[John Nestor (American football)|John Nestor]]
+|DB
+|[[2025 Minnesota Golden Gophers football team|Minnesota]]
+|-
+|Gavin Hoffman
+|TE
+|[[2025 Missouri Tigers football team|Missouri]]
+|-
+|Ethan Aghakhan
+|DE
+|[[2025 New Hampshire Wildcats football team|New Hampshire]]
+|-
+|Graham Friedrichsen
+|WR
+|[[2025 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Grant Glausser
+|RB
+|[[2025 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Ryan Kuennen
+|DL
+|[[2025 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Cole Marsh
+|TE
+|[[2025 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Ayden Price
+|WR
+|[[2025 Northern Iowa Panthers football team|Northern Iowa]]
+|-
+|Chase Brackney
+|DE
+|[[2025 Sacramento State Hornets football team|Sacramento State]]
+|-
+|Jeff Bowie
+|DL
+|[[2025 South Dakota Coyotes football team|South Dakota]]
+|-
+|Caden Crawford
+|DL
+|[[2025 South Dakota Coyotes football team|South Dakota]]
+|-
+|Graham Eben
+|LB
+|[[2025 South Dakota State Jackrabbits football team|South Dakota State]]
+|-
+|Reese Osgood
+|WR
+|[[2025 South Dakota State Jackrabbits football team|South Dakota State]]
+|-
+|Jalyn Thompson
+|LB
+|[[2025 South Dakota State Jackrabbits football team|South Dakota State]]
+|-
+|Tripp Woody
+|K
+|[[2025 Syracuse Orange football team|Syracuse]]
+|-
+|Brendan Sullivan
+|QB
+|[[2025 Tulane Green Wave football team|Tulane]]
+|-
+|[[Kaleb Brown]]
+|WR
+|[[2025 UAB Blazers football team|UAB]]
+|-
+|James Resar
+|QB
+|[[UNC Pembroke Braves football|UNC Pembroke]]
+|-
+|Johnny Pascuzzi
+|TE
+|[[2025 West Virginia Mountaineers football team|West Virginia]]
+|-
+|Amare Bickham
+|DB
+|[[2025 Western Illinois Leathernecks football team|Western Illinois]]
+|-
+|Max White
+|RB
+|[[2025 Wyoming Cowboys football team|Wyoming]]
+|-
+|CJ Leonard
+|WR
+|Unknown
+|-
+|Devan Van Ness
+|LB
+|Unknown
+|-
+|}
+
+====Incoming====
+{| class="wikitable sortable"
+{{CollegePrimaryHeader|Player|Position|Previous school|team=Iowa Hawkeyes|border=2}}
+|-
+|-
+|[[Hank Brown (American football)|Hank Brown]]
+|QB
+|[[2024 Auburn Tigers football team|Auburn]]
+|-
+|Bryant Worrell
+|LS
+|[[2024 Boston College Eagles football team|Boston College]]
+|-
+|Jonah Pace
+|DL
+|[[2024 Central Michigan Chippewas football team|Central Michigan]]
+|-
+|Sam Phillips
+|WR
+|[[2024 Chattanooga Mocs football team|Chattanooga]]
+|-
+|Bryce George
+|OL
+|[[2024 Ferris State Bulldogs football team|Ferris State]]
+|-
+|George Nahas
+|IOL
+|[[2024 Iowa State Cyclones football team|Iowa State]]
+|-
+|Ty Hudkins
+|DB
+|[[2024 Purdue Boilermakers football team|Purdue]]
+|-
+|Shahid Barros
+|DB
+|[[2024 South Dakota Coyotes football team|South Dakota]]
+|-
+|[[Mark Gronowski]]
+|QB
+|[[2024 South Dakota State Jackrabbits football team|South Dakota State]]
+|-
+|[[Bryce Hawthorne]]
+|DL
+|[[2024 South Dakota State Jackrabbits football team|South Dakota State]]
+|-
+|Jeremy Hecklinski
+|QB
+|[[2024 Wake Forest Demon Deacons football team|Wake Forest]]
+|-
+|}
+
+<ref>{{Cite web |title=Iowa Football Transfer Portal|url=https://www.on3.com/college/iowa-hawkeyes/transfer-portal/wire/football/|website=ON3|language=en}}</ref><ref>{{Cite web |title=Iowa Hawkeyes 2025 College Football Transfer Portal|url=https://247sports.com/college/iowa/season/2025-football/transferportal/?institutionkey=24041|website=247Sports|language=en}}</ref><ref>{{Cite web |title=2025 FBS-to-FCS Transfers |url=https://herosports.com/2025-fbs-to-fcs-transfers-bzbz/ |website=herosports |language=en}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 4) - Released prior to game
+| timezone = Central
+| seasonsource = <ref>{{cite web |last1=Donald |first1=Riley |title=Iowa Hawkeyes 2025 football schedule released |url=https://hawkeyeswire.usatoday.com/lists/iowa-football-2025-schedule-released/ |website=Hawkeye Wire |date=11 December 2024 |access-date=20 December 2024}}</ref><ref>{{cite web |title=2025 Iowa Football Schedule |url=https://fbschedules.com/2025-iowa-football-schedule/ |website=FBSchedules.com |access-date=20 December 2024}}</ref>
+
+|{{CFB schedule entry
+| date = August 30
+| time = 5:00 p.m.
+| w/l = w
+| nonconf = y
+| opponent = [[2025 Albany Great Danes football team|Albany]]
+| opprank = 
+| site_stadium = [[Kinnick Stadium]]
+| site_cityst = [[Iowa City, Iowa|Iowa City, IA]]
+| tv = [[Fox Sports 1|FS1]]
+| score = 34–7
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = September 6
+| time = 11:00 a.m.
+| w/l = l
+| nonconf = y
+| away = y
+| opponent = [[2025 Iowa State Cyclones football team|Iowa State]]
+| opprank = 16
+| site_stadium = [[Jack Trice Stadium]]
+| site_cityst = [[Ames, Iowa|Ames, IA]]
+| gamename = [[Iowa–Iowa State football rivalry|Cy-Hawk Trophy]], ''[[Big Noon Kickoff]]''
+| tv = [[Fox College Football|FOX]]
+| score = 13–16
+| attend = 61,500
+}}
+
+|{{CFB schedule entry
+| date = September 13
+| time = 6:30 p.m.
+| w/l = w
+| nonconf = y
+| away =
+| rank = 
+| opponent = [[2025 UMass Minutemen football team|UMass]]
+| opprank = 
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA
+| tv = [[Big Ten Network|BTN]]
+| score = 47–7
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|September 19|Friday}}
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 
+| opponent = [[2025 Rutgers Scarlet Knights football team|Rutgers]]
+| opprank = 
+| site_stadium = [[SHI Stadium]]
+| site_cityst = [[Piscataway, New Jersey|Piscataway, NJ]]
+| gamename = 
+| tv = FOX
+| score = 38–28
+| attend = 55,942
+}}
+
+|{{CFB schedule entry
+| date = September 27
+| time = 2:30 p.m.
+| w/l = l
+| homecoming = y
+| opponent = [[2025 Indiana Hoosiers football team|Indiana]]
+| opprank = 11
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA
+| tv = [[Peacock (streaming service)|Peacock]]
+| score = 15–20
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = October 11
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| opponent = [[2025 Wisconsin Badgers football team|Wisconsin]]
+| site_stadium = [[Camp Randall Stadium]]
+| site_cityst = [[Madison, Wisconsin|Madison, WI]]
+| gamename = [[Iowa–Wisconsin football rivalry|Heartland Trophy]]
+| tv = FS1
+| score = 37–0
+| attend = 76,064
+}}
+
+|{{CFB schedule entry
+| date = October 18
+| time = 6:00 p.m.
+| w/l = w
+| opponent = [[2025 Penn State Nittany Lions football team|Penn State]] 
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA
+| tv = Peacock
+| score = 25–24
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = October 25
+| time = 2:30 p.m.
+| w/l = w
+| opponent = [[2025 Minnesota Golden Gophers football team|Minnesota]]
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA
+| gamename = [[Iowa–Minnesota football rivalry|Floyd of Rosedale]]
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 41–3
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = November 8
+| time = 2:30 p.m. 
+| w/l = l
+| nonconf = 
+| away =
+| rank = 20
+| opponent = [[2025 Oregon Ducks football team|Oregon]]
+| opprank = 9
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA  (''[[Big Noon Kickoff]]'')
+| tv = CBS
+| score = 16–18
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = November 15
+| time = 2:30 p.m.
+| w/l = l
+| nonconf = 
+| away = y
+| rank = 21
+| opponent = [[2025 USC Trojans football team|USC]]
+| opprank = 17
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles, California|Los Angeles, CA]]
+| gamename = 
+| tv = BTN
+| score = 21–26
+| attend = 65,216
+}}
+
+|{{CFB schedule entry
+| date = November 22
+| time = 2:30 p.m.
+| w/l = w
+| opponent = [[2025 Michigan State Spartans football team|Michigan State]]
+| opprank = 
+| site_stadium = Kinnick Stadium
+| site_cityst = Iowa City, IA
+| tv = FS1
+| score = 20–17
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 28|Friday}}
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 
+| opponent = [[2025 Nebraska Cornhuskers football team|Nebraska]]
+| opprank = 
+| site_stadium = [[Memorial Stadium (Lincoln)|Memorial Stadium]]
+| site_cityst = [[Lincoln, Nebraska|Lincoln, NE]]
+| gamename = [[Iowa–Nebraska football rivalry|Heroes Game]]
+| tv = CBS
+| score = 40–16
+| attend = 86,410
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|December 31|Wednesday}}
+| time = 11:00 a.m.
+| w/l = w
+| rank = 23
+| neutral = yes
+| nonconf = yes
+| opprank = 14
+| opponent = [[2025 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = [[Raymond James Stadium]]
+| site_cityst = [[Tampa, Florida|Tampa, FL]]
+| gamename = [[2025 ReliaQuest Bowl|ReliaQuest Bowl]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 34–27
+| attend = 35,382
+| source =
+}}
+}}
+
+==Rankings==
+{{Further|2025 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2025
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = RV
+| coaches_pre     = RV
+| AP_1            = NR
+| coaches_1       = RV
+| AP_2            = NR
+| coaches_2       = RV
+| AP_3            = NR
+| coaches_3       = NR
+| AP_4            = NR
+| coaches_4       = RV
+| AP_5            = NR
+| coaches_5       = RV
+| AP_6            = NR
+| coaches_6       = RV
+| AP_7            = NR
+| coaches_7       = RV
+| AP_8            = NR
+| coaches_8       = RV
+| AP_9            = RV 
+| coaches_9       = RV
+| AP_10           = RV
+| coaches_10      = 24 
+| cfp_10          = 20 
+| AP_11           = RV
+| coaches_11      = RV
+| cfp_11          = 21
+| AP_12           = RV
+| coaches_12      = RV
+| cfp_12          = NR
+| AP_13           = RV
+| coaches_13      = RV
+| cfp_13          = NR
+| AP_14           = RV
+| coaches_14      = RV
+| cfp_14          = 23
+| AP_15           = RV
+| coaches_15      = RV
+| cfp_15          = 23
+| AP_16           = 17
+| coaches_16      = 17
+}}
+
+==Game summaries==
+===Albany (FCS)===
+{{see also|2025 Albany Great Danes football team}}
+After a sluggish first 20 minutes of play, the Hawkeyes running game came alive and the defense settled in. The 34{{ndash}}7 victory tied [[Kirk Ferentz]] with [[Woody Hayes]] in overall wins as a Big Ten coach (205).<ref>{{cite web |title=Kirk Ferentz moves into tie as Big Ten's all-time winningest coach as Iowa defeats Albany 34-7 |url=https://apnews.com/article/iowa-hawkeyes-albany-great-danes-score-ef08736866c4212464013b9a3927de04 |publisher=[[Associated Press]] |date=August 30, 2025 |access-date=September 1, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Albany Great Danes (FCS) (0–0) at Iowa Hawkeyes (0–0) – Game summary
+|date={{tooltip|August 30|Saturday}}
+|time=5:15 p.m. [[Central Time Zone (North America)|CDT]]
+|road=Great Danes <small>(FCS)</small>
+|R1=0 |R2=7 |R3=0 |R4=0
+|home='''Hawkeyes'''
+|H1=3 |H2=14 |H3=7 |H4=10
+|stadium=[[Kinnick Stadium]] • [[Iowa City, Iowa]]
+|attendance=69,250
+|weather={{convert|78|F|C}}, Sunny, Wind E {{convert|8|mph|abbr=on}}
+|referee=Jim Wharrie
+|TV=[[Fox Sports 1|FS1]]
+|TVAnnouncers=[[Eric Collins]] (play-by-play) and [[Spencer Tillman]] (analyst)
+|reference=[https://hawkeyesports.com/boxscore/2662 Box score] <ref>{{cite web |title=FB vs. UAlbany 8/30/2025 |url=https://hawkeyesports.com/boxscore/2662 |publisher=[[Iowa Hawkeyes|University of Iowa Athletics]] |date=August 30, 2025 |access-date=September 1, 2025}}</ref>
+|scoring=
+;First quarter
+* 8:51 IOWA – [[Drew Stevens]] 28-yard field goal (''Drive: 13 plays, 55 yards, 6:09; '''Iowa 3–0''''')
+;Second quarter
+* 11:33 ALB – Lasalle Rose Jr. 9-yard pass from Jack Shields (James Bozek kick) (''Drive: 13 plays, 55 yards, 6:09; '''Albany 7–3''''')
+* 7:28 IOWA – Xavier Williams 3-yard run (Drew Stevens kick) (''Drive: 7 plays, 65 yards, 4:05; '''Iowa 10–7''''')
+* 1:51 IOWA – [[Kaden Wetjen]] 2-yard pass from Mark Gronowski (Drew Stevens kick) (''Drive: 7 plays, 61 yards, 2:49; '''Iowa 17–7''''')
+;Third quarter
+* 5:27 IOWA – Mark Gronowski 1-yard run (Drew Stevens kick) (''Drive: 14 plays, 60 yards, 8:28; '''Iowa 24–7''''')
+;Fourth quarter
+* 14:18 IOWA – Drew Stevens 55-yard field goal (''Drive: 10 plays, 49 yards, 4:58; '''Iowa 27–7''''')
+* 3:42 IOWA – [[Hank Brown (American football)|Hank Brown]] 1-yard run (Drew Stevens kick) (''Drive: 12 plays, 66 yards, 6:54; '''Iowa 34–7''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Albany Great Danes}}"|ALB!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 9 || 20
+|-
+| Plays–yards || 47–177 || 69–358
+|-
+| Rushes–yards || 21–43 || 53–310
+|-
+| Passing yards || 134 || 48
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–26–0 || 9–16–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 23:23 || 36:37
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Albany Great Danes}}| Albany
+| Passing
+| Jack Shields
+| 13/26, 134 yards, TD
+|-
+| Rushing
+| Jack Shields
+| 12 carries, 30 yards
+|-
+| Receiving
+| Caden Burti
+| 3 receptions, 56 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| [[Mark Gronowski]]
+| 8/15, 44 yards, TD
+|-
+| Rushing
+| Xavier Williams
+| 11 carries, 122 yards, TD
+|-
+| Receiving
+| Jacob Gill
+| 1 reception, 13 yards
+|}
+{{Clear}}
+
+===at No. 16 Iowa State (Cy–Hawk Trophy)===
+{{see also|2025 Iowa State Cyclones football team|Iowa–Iowa State football rivalry|Big Noon Kickoff|label2=Cy–Hawk Trophy}}
+The Hawkeyes never led in this game and lost for the first time in seven tries at [[Jack Trice Stadium]]. Iowa is now 1–5 when [[Fox Big Noon Kickoff]] is on site.<ref>{{cite web |title=Kyle Konrardy's late 54-yard field goal gives No. 16 Iowa State 16-13 win over Hawkeyes |url=https://apnews.com/article/score-iowa-hawkeyes-cyclones-3b08bf8eb31d3e84f8379833c8c16e08 |publisher=[[Associated Press]] |date=September 6, 2025 |access-date=September 11, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Iowa Hawkeyes (1–0) at No. 16 Iowa State Cyclones (2–0) – Game summary
+|date={{tooltip|September 6|Saturday}}
+|time=11:10 a.m.
+|road=Hawkeyes
+|R1=0 |R2=10 |R3=3 |R4=0
+|home='''No. 16 Cyclones'''
+|H1=6 |H2=7 |H3=0 |H4=3
+|stadium=[[Jack Trice Stadium]] • [[Ames, Iowa]]
+|attendance=61,500
+|weather=Sunny • '''Temperature''': {{convert|60|F|C}} • '''Wind''': NW at {{convert|8|mph|km/h}}
+|referee=Kole Knueppel
+|TV=[[Fox College Football|FOX]]
+|TVAnnouncers=[[Gus Johnson (sportscaster)|Gus Johnson]] (play-by-play), [[Joel Klatt]] (analyst), and [[Jenny Taft]] (sideline)
+|reference=[https://hawkeyesports.com/boxscore/2663 Box score]
+|scoring=
+;First quarter
+*ISU - Kyle Konrardy 44-yard field goal, 8:42. ''Cyclones 3–0. '''Drive: 8 plays, 29 yards, 3:59.'''''
+*ISU - Kyle Konrardy 27-yard field goal, 3:18. ''Cyclones 6–0. '''Drive: 10 plays, 67 yards, 3:51.'''''
+;Second quarter
+*IOWA - Drew Stevens 31-yard field goal, 12:53. ''Cyclones 6–3. '''Drive: 5 plays, 21 yards, 2:10.'''''
+*ISU - [[Benjamin Brahmer]] 2-yard pass from [[Rocco Becht]] (Kyle Konrardy kick), 4:50. ''Cyclones 13–3. '''Drive: 5 plays, 18 yards, 2:45.'''''
+*IOWA – Mark Gronowski 2-yard run (Drew Stevens kick), 0:27. ''Cyclones 13–10. '''Drive: 16 plays, 85 yards, 4:16.'''''
+;Third quarter
+*IOWA – Drew Stevens 36-yard field goal, 4:28. ''Tied 13–13. '''Drive: 16 plays, 77 yards, 9:28.'''''
+;Fourth quarter
+*ISU – Kyle Konrardy 54-yard field goal, 1:54. ''Cyclones 16–13. '''Drive: 13 plays, 55 yards, 6:29.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Iowa State Cyclones}}"|ISU
+|-
+| First downs || 16 || 14
+|-
+| Plays–yards || 63–214 || 57–238
+|-
+| Rushes–yards || 39–131 || 30–104
+|-
+| Passing yards || 83 || 134
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–24–1 || 18–27–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 31:08 || 28:52
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 13/24, 83 yards, INT
+|-
+| Rushing
+| Jaziun Patterson
+| 11 carries, 60 yards
+|-
+| Receiving
+| Jacob Gill
+| 5 receptions, 52 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa State Cyclones}}| Iowa State
+| Passing
+| [[Rocco Becht]]
+| 18/27, 134 yards, TD
+|-
+| Rushing
+| [[Abu Sama|Abu Sama III]]
+| 12 carries, 47 yards
+|-
+| Receiving
+| [[Brett Eskildsen]]
+| 2 receptions, 39 yards
+|}
+{{Clear}}
+
+===UMass===
+{{see also|2025 UMass Minutemen football team}}
+This was Iowa's last game before the conference schedule and their first-ever meeting with UMass. The victory moved [[Kirk Ferentz]] into first place in overall wins as a Big Ten football coach. The Hawkeyes came out inspired, scoring touchdowns on their first three possessions. [[Kaden Wetjen]] returned a punt 95 yards at the beginning of the third quarter, effectively putting the game out of reach for the Minutemen in a 47–7 rout.<ref>{{cite web |title=Iowa's Kirk Ferentz becomes Big Ten's winningest coach as Hawkeyes beat Massachusetts, 47-7 |url=https://apnews.com/article/iowa-hawkeyes-score-massachusetts-minutemen-22ef42ce6e06966a083c798d56b189f5 |publisher=[[Associated Press]] |date=September 13, 2025 |access-date=September 14, 2025}}</ref> Wetjen earned Big Ten Special Teams Player of the Week for his performance.<ref>{{cite web |title=Indiana, Iowa, Michigan and Oregon Earn Weekly Football Honors |url=https://bigten.org/fb/article/38056/ |publisher=[[Big Ten Conference]] |date=September 15, 2025 |access-date=October 26, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=UMass Minutemen (0–2) at Iowa Hawkeyes (1–1) – Game summary
+|date={{tooltip|September 13|Saturday}}
+|time=6:40 p.m.
+|road=Minutemen
+|R1=0 |R2=7 |R3=0 |R4=0
+|home='''Hawkeyes'''
+|H1=20 |H2=10 |H3=10 |H4=7
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather={{convert|93|F|C}}, Sunny, Wind SW {{convert|6|mph|abbr=on}}
+|referee=Jeff Servinski
+|TV=[[Big Ten Network|BTN]]
+|TVAnnouncers=[[Mark Followill]] (play-by-play), [[Anthony Herron]] (analyst), and Dannie Rogers (sideline)
+|reference=[https://hawkeyesports.com/boxscore/2664 Box score]
+|scoring=
+;First quarter
+*IOWA - Seth Anderson 20-yard pass from Mark Gronowski (Drew Stevens kick), 13:29. ''Hawkeyes 7–0. '''Drive: 3 plays, 68 yards, 1:25.'''''
+*IOWA - Seth Anderson 3-yard pass from Mark Gronowski (Drew Stevens kick missed), 7:41. ''Hawkeyes 13–0. '''Drive: 7 plays, 39 yards, 3:32.'''''
+*IOWA - Kaden Wetjen 20-yard run (Drew Stevens kick), 2:08. ''Hawkeyes 20–0. '''Drive: 7 plays, 52 yards, 3:25.'''''
+;Second quarter
+*MASS - Grant Jordan 6-yard run (Derek Morris kick), 11:50. ''Hawkeyes 20–7. '''Drive: 4 plays, 21 yards, 2:20.'''''
+*IOWA - Drew Stevens 54-yard field goal, 9:50. ''Hawkeyes 23–7. '''Drive: 6 plays, 30 yards, 1:53.'''''
+*IOWA - Mark Gronowski 13-yard run (Drew Stevens kick), 0:26. ''Hawkeyes 30–7. '''Drive: 7 plays, 49 yards, 1:02.'''''
+;Third quarter
+*IOWA - Kaden Wetjen 95-yard punt return (Drew Stevens kick), 2:21. ''Hawkeyes 37–7.''
+*IOWA - Drew Stevens 27-yard field goal, 2:58. ''Hawkeyes 40–7. '''Drive: 16 plays, 61 yards, 8:11.'''''
+;Fourth quarter
+*IOWA - KJ Parker 2-yard pass from Hank Brown (Drew Stevens kick), 11:04. ''Hawkeyes 47–7. '''Drive: 10 plays, 57 yards, 4:05.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 8 || 22
+|-
+| Plays–yards || 49–119 || 71–435
+|-
+| Rushes–yards || 27–26 || 40–201
+|-
+| Passing yards || 93 || 234
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–22–0 || 21–31–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 27:56 || 32:04
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}| UMass
+| Passing
+| AJ Hairston
+| 4/8, 56 yards
+|-
+| Rushing
+| Rocko Griffin
+| 10 carries, 28 yards
+|-
+| Receiving
+| Jacquon Gibson
+| 5 receptions, 37 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 16/24, 179 yards, 2 TD
+|-
+| Rushing
+| Nathan McNeil
+| 10 carries, 56 yards
+|-
+| Receiving
+| Sam Phillips
+| 3 receptions, 75 yards
+|}
+{{Clear}}
+
+===at Rutgers===
+{{see also|2025 Rutgers Scarlet Knights football team}}
+The Hawkeyes opened Big Ten play under the lights on a Friday night in Piscataway. The teams raced out to a 21-point tie in the first 22 minutes. The game pace slowed, and Iowa blocked a crucial field goal as they pulled away in the fourth quarter. [[Kirk Ferentz]] maintained his unblemished record when facing the Scarlet Knights (5{{ndash}}0).<ref>{{cite web |title=Gronowski runs for 3 TDs in Iowa's 38-28 win over Rutgers in Big Ten opening game |url=https://apnews.com/article/iowa-rutgetrs-score-e7f3dae38a50955fc2b4fd7e6c34739e |publisher=[[Associated Press]] |date=September 19, 2025 |access-date=September 20, 2025}}</ref> [[Kaden Wetjen]], who opened the game with a 100-yard kickoff return for a touchdown, earned Big Ten Special Teams recognition for the second consecutive week.<ref>{{cite web |title=Indiana, Iowa, Maryland, Michigan and Washington Earn Weekly Football Honors |url=https://bigten.org/fb/article/58509/ |publisher=[[Big Ten Conference]] |date=September 22, 2025 |access-date=October 26, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Iowa Hawkeyes (2–1) at Rutgers Scarlet Knights (3–0) – Game summary
+|date={{tooltip|September 19|Friday}}
+|time=7:05 p.m.
+|road='''Hawkeyes'''
+|R1=14 |R2=7 |R3=0 |R4=17
+|home=Scarlet Knights
+|H1=14 |H2=7 |H3=0 |H4=7
+|stadium=[[SHI Stadium]] • [[Piscataway, New Jersey]]
+|attendance=55,942
+|weather=Clear • '''Temperature''': {{convert|75|F|C}} • '''Wind''': NW at {{convert|5|mph|km/h}}
+|referee=Jason Nickleby
+|TV=FOX
+|TVAnnouncers=Connor Onion (play-by-play), [[Mark Helfrich (American football)|Mark Helfrich]] (analyst), and [[Jen Hale]] (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17389 Box score]
+|scoring=
+;First quarter
+*IOWA - Kaden Wetjen 100-yard kickoff return (Drew Stevens kick), 14:48. ''Hawkeyes 7–0.''
+*RUTG - [[Antwan Raymond]] 5-yard run (Jai Patel kick), 12:39. ''Tied 7–7. '''Drive: 6 plays, 75 yards, 2:09.'''''
+*RUTG - [[Athan Kaliakmanis]] 4-yard run (Jai Patel kick), 6:03. ''Rutgers 14–7. '''Drive: 12 plays, 63 yards, 5:31.'''''
+*IOWA - Kamari Moulton 6-yard run (Drew Stevens kick), 2:24. ''Tied 14–14. '''Drive: 6 plays, 75 yards, 3:39.'''''
+;Second quarter
+*RUTG - Athan Kaliakmanis 1-yard run (Jai Patel kick), 12:07. ''Rutgers 21–14. '''Drive: 9 plays, 75 yards, 5:17.'''''
+*RUTG - Mark Gronowski 2-yard run (Drew Stevens kick), 8:00. ''Tied 21–21. '''Drive: 7 plays, 73 yards, 4:08.'''''
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*IOWA - Drew Stevens 26-yard field goal, 14:02. ''Hawkeyes 24–21. '''Drive: 10 plays, 69 yards, 4:44.'''''
+*RUTG - Antwan Raymond 1-yard run (Jai Patel kick), 9:44. ''Rutgers 28–24. '''Drive: 9 plays, 75 yards, 4:18.'''''
+*IOWA - Mark Gronowski 2-yard run (Drew Stevens kick), 5:39. ''Hawkeyes 31–28. '''Drive: 7 plays, 80 yards, 3:55.'''''
+*IOWA - Mark Gronowski 1-yard run (Drew Stevens kick), 2:14. ''Hawkeyes 38–28. '''Drive: 6 plays, 35 yards, 2:04.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Rutgers Scarlet Knights|color=white}}"|RUTG
+|-
+| First downs || 22 || 20
+|-
+| Plays–yards || 56–346 || 70–400
+|-
+| Rushes–yards || 38–160 || 30–70
+|-
+| Passing yards || 186 || 330
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 12–18–0 || 24–40–1
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 28:54 || 31:06
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 12/18, 186 yards
+|-
+| Rushing
+| [[Kamari Moulton]]
+| 14 carries, 68 yards, TD
+|-
+| Receiving
+| Dayton Howard
+| 1 reception, 42 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Rutgers Scarlet Knights|color=white}}| Rutgers
+| Passing
+| [[Athan Kaliakmanis]]
+| 24/40, 330 yards, INT
+|-
+| Rushing
+| [[Antwan Raymond]]
+| 18 carries, 62 yards, 2 TD
+|-
+| Receiving
+| [[Ian Strong]]
+| 8 receptions, 151 yards
+|}
+{{Clear}}
+
+===No. 11 Indiana===
+{{see also|2025 Indiana Hoosiers football team}}
+Indiana, boasting the #3 scoring offense (54.8) and #5 scoring defense (8.3) in the country, defeated Iowa for the first time since 2012. The Hawkeyes faltered in the fourth quarter and Indiana took advantage with a 49-yard touchdown pass with 1:28 remaining. Iowa had won nine of the last ten games in this series.<ref>{{cite web |title=No. 11 Indiana gets late touchdown to beat Iowa, 20-15 |url=https://apnews.com/article/indiana-iowa-score-3537433d0269219d00b316219d53236d |publisher=[[Associated Press]] |date=September 27, 2025 |access-date=October 11, 2025}}</ref><!-- The Hawkeyes will be looking to overcome slow starts in homecoming games, including a 2007 loss to the Hoosiers.-->
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=No. 11 Indiana Hoosiers (4–0) at Iowa Hawkeyes (3–1) – Game summary
+|date={{tooltip|September 27|Saturday}}
+|time=2:35 p.m.
+|road='''No. 11 Hoosiers'''
+|R1=7 |R2=3 |R3=0 |R4=10
+|home=Hawkeyes
+|H1=3 |H2=7 |H3=0 |H4=5
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather=Sunny • '''Temperature''': {{convert|85|F|C}} • '''Wind''': SW at {{convert|10|mph}}
+|referee=Greg Blum
+|TV=[[Peacock (streaming service)|Peacock]]
+|TVAnnouncers=[[Paul Burmeister]] (play-by-play), [[Phil Simms]] (analyst), and Caroline Pineda (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17392 Box score]
+|scoring=
+; First quarter
+*IU – [[Omar Cooper Jr.]] 14-yard pass from [[Fernando Mendoza]] ([[Nico Radicic]] kick), 13:33. ''Hoosiers 7–0. '''2 plays, 24 yards, 0:43.'''''
+*IOWA – Drew Stevens 40-yard field goal, 6:25. ''Hoosiers 7–3. '''5 plays, 23 yards, 2:17.'''''
+; Second quarter
+*IOWA – Mark Gronowski 3-yard run (Drew Stevens kick), 0:22. ''Hawkeyes 10–7. '''11 plays, 73 yards, 5:31.'''''
+*IU – Nico Radicic 46-yard field goal, 0:03. ''Tied 10–10. '''3 plays, 47 yards, 0:19.'''''
+; Third quarter
+*''No scoring plays.''
+; Fourth quarter
+*IOWA – Drew Stevens 54-yard field goal, 12:43. ''Hawkeyes 13–10. '''5 plays, 11 yards, 2:13.'''''
+*IU – Nico Radicic 44-yard field goal, 9:47. ''Tied 13–13. '''8 plays, 49 yards, 2:56.'''''
+*IU – [[Elijah Sarratt]] 49-yard pass from Fernando Mendoza (Nico Radicic kick), 1:28. ''Hoosiers 20–13. '''5 plays, 76 yards, 0:33.'''''
+*IOWA – Fernando Mendoza tackled in the end zone for a safety, 0:00. ''Hoosiers 20–15.''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Indiana Hoosiers}}"|IU!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 18 || 17
+|-
+| Plays–yards || 62–337 || 69–284
+|-
+| Rushes–yards || 39–104 || 31–92
+|-
+| Passing yards || 233 || 192
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–23–1 || 24–38–2
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 27:18 || 32:42
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Indiana Hoosiers}}| Indiana
+| Passing
+| [[Fernando Mendoza]]
+| 13/23, 233 yards, 2 TD, INT
+|-
+| Rushing
+| [[Roman Hemby]]
+| 15 carries, 86 yards
+|-
+| Receiving
+| [[Elijah Sarratt]]
+| 6 receptions, 132 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 19/25, 144 yards, INT
+|-
+| Rushing
+| Kamari Moulton
+| 18 carries, 75 yards
+|-
+| Receiving
+| Sam Phillips
+| 5 receptions, 64 yards
+|}
+{{Clear}}
+
+===at Wisconsin (rivalry)===
+{{see also|2025 Wisconsin Badgers football team|Iowa–Wisconsin football rivalry}}
+Iowa won its fourth consecutive games in this series for the first time in two decades (2002–2005), and blanked Wisconsin at [[Camp Randall Stadium]] for the first time in 96 years. The Hawkeyes capitalized on three Badger turnovers in the first half. Iowa was able to run at will as this was the most lopsided win for the Hawkeyes since [[1968 Iowa Hawkeyes football team|1968]] against the Badgers. The Hawkeyes have outscored Wisconsin 79–10 in the last two matchups.<ref>{{cite web |title=Williams, Gronowski and Moulton help Iowa run over Wisconsin 37-0 to keep Heartland Trophy |url=https://apnews.com/article/iowa-wisconsin-score-b7cf55777257a47208816dc58f6894d3 |publisher=[[Associated Press]] |date=October 11, 2025 |access-date=October 11, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Iowa Hawkeyes (3–2) at Wisconsin Badgers (2–3) – Game summary
+|date={{tooltip|October 11|Saturday}}
+|time=6:05 p.m.
+|road='''Hawkeyes'''
+|R1=17 |R2=6 |R3=7 |R4=7
+|home=Badgers
+|H1=0 |H2=0 |H3=0 |H4=0
+|stadium=[[Camp Randall Stadium]] • [[Madison, Wisconsin]]
+|attendance=76,064
+|weather={{convert|65|F|C}}, Sunny, Wind E {{convert|6|mph|abbr=on}}
+|referee=Chris Coyte
+|TV=FS1
+|TVAnnouncers=Eric Collins (play-by-play) and Spencer Tillman (analyst)
+|reference=[https://hawkeyesports.com/boxscore/17391 Box score]
+|scoring=
+;First quarter
+*IOWA – Drew Stevens 32-yard field goal, 4:33. ''Hawkeyes 3–0. '''11 plays, 66 yards, 5:29.'''''
+*IOWA – Kamari Moulton 6-yard run (Drew Stevens kick), 2:33. ''Hawkeyes 10–0. '''3 plays, 24 yards, 1:19.'''''
+*IOWA – Mark Gronowski 1-yard run (Drew Stevens kick), 1:30. ''Hawkeyes 17–0. '''1 play, 1 yard, 0:15.'''''
+;Second quarter
+*IOWA – Drew Stevens 25-yard field goal, 8:44. ''Hawkeyes 20–0. '''9 plays, 22 yards, 5:26.'''''
+*IOWA – Drew Stevens 49-yard field goal, 0:00. ''Hawkeyes 23–0. '''9 plays, 63 yards, 1:40.'''''
+;Third quarter
+*IOWA – Xavier Williams 29-yard run (Drew Stevens kick), 10:34. ''Hawkeyes 30–0. '''5 plays, 59 yards, 2:25.'''''
+;Fourth quarter
+*IOWA – Xavier Williams 19-yard run (Drew Stevens kick), 7:25. ''Hawkeyes 37–0. '''10 plays, 46 yards, 4:38.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Wisconsin Badgers|color=white}}"|WIS
+|-
+| First downs || 18 || 12
+|-
+| Plays–yards || 61–319 || 57–209
+|-
+| Rushes–yards || 36–210 || 36–127
+|-
+| Passing yards || 109 || 82
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–25–1 || 8–21–2
+|-
+| Turnovers || 1 || 3
+|-
+| Time of possession || 31:15 || 28:45
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 17/24, 107 yards, INT
+|-
+| Rushing
+| Kamari Moulton
+| 15 carries, 96 yards, TD
+|-
+| Receiving
+| Kamari Moulton
+| 3 receptions, 29 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Wisconsin Badgers|color=white}}| Wisconsin
+| Passing
+| Hunter Simmons
+| 8/21, 82 yards, 2 INT
+|-
+| Rushing
+| [[Dilin Jones]]
+| 16 carries, 69 yards
+|-
+| Receiving
+| [[Lance Mason (American football)|Lance Mason]]
+| 1 reception, 29 yards
+|}
+{{Clear}}
+
+===Penn State===
+{{see also|2025 Penn State Nittany Lions football team}}
+The Hawkeyes battled an emotional Penn State team who was playing their first game just days after the firing of head coach [[James Franklin (American football coach)|James Franklin]].<!--are seeking redemption after the most recent matchup in the series, a humbling 31–0 loss at Beaver Stadium in 2023.--> Both teams had success running the football, but Iowa popped a few more big plays and outlasted the Nittany Lions. The Hawkeyes' third win in the last four games in the series sent Penn State to 0–4 in Big Ten play.<ref>{{cite web |title=Mark Gronowski leads Iowa rally past Penn State, 25-24 |url=https://apnews.com/article/iowa-hawkeyes-score-penn-state-nittany-lions-50590995d0a3f828ddeb4cc481f0b968 |publisher=[[Associated Press]] |date=October 18, 2025 |access-date=October 18, 2025}}</ref> Senior defensive back [[Xavier Nwankpa]] earned Big Ten Defensive Player of the Week for his performance against Penn State.<ref>{{cite web |title=Iowa, Ohio State and UCLA Earn Weekly Football Honors |url=https://bigten.org/fb/article/58690/ |publisher=[[Big Ten Conference]] |date=October 20, 2025 |access-date=October 26, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Penn State Nittany Lions (3–3) at Iowa Hawkeyes (4–2) – Game summary
+|date={{tooltip|October 18|Saturday}}
+|time=6:08 p.m.
+|road=Nittany Lions
+|R1=7 |R2=7 |R3=7 |R4=3
+|home='''Hawkeyes'''
+|H1=3 |H2=7 |H3=6 |H4=9
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather={{convert|70|F|C}}, Cloudy, Wind NW {{convert|9|mph|abbr=on}}
+|referee=Francisco Villar
+|TV=Peacock 
+|TVAnnouncers=Paul Burmeister (play-by-play), [[Michael Robinson (fullback)|Michael Robinson]] (analyst), and Caroline Pineda (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17387 Box score]
+|scoring=
+;First quarter
+*PSU – Kaytron Allen 1-yard run (Ryan Barker kick), 8:45. ''Nittany Lions 7–0. '''10 plays, 35 yards, 5:26.'''''
+*IOWA – Drew Stevens 39-yard field goal, 4:24. ''Nittany Lions 7–3. '''9 plays, 54 yards, 4:21.'''''
+;Second quarter
+*IOWA – Mark Gronowski 1-yard run (Drew Stevens kick), 1:14. ''Hawkeyes 10–7. '''2 plays, 1 yard, 0:14.'''''
+*PSU – [[Elliot Washington II]] 35-yard blocked field goal return (Ryan Barker kick), 0:00. ''Nittany Lions 14–10. '''0:06.'''''
+;Third quarter
+*PSU – Kaytron Allen 8-yard run (Ryan Barker kick), 9:25. ''Nittany Lions 21–10. '''10 plays, 75 yards, 5:35.'''''
+*IOWA – Mark Gronowski 4-yard run (pass failed), 4:19. ''Nittany Lions 21–16. '''8 plays, 74 yards, 4:59.'''''
+;Fourth quarter
+*IOWA – Drew Stevens 31-yard field goal, 13:17. ''Nittany Lions 21–19. '''5 plays, 27 yards, 1:55.'''''
+*PSU – Ryan Barker 32-yard field goal, 4:56. ''Nittany Lions 24–19. '''16 plays, 61 yards, 8:21.'''''
+*IOWA – Kaden Wetjen 8-yard run (pass failed), 3:54. ''Hawkeyes 25–24. '''2 plays, 75 yards, 1:02.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Penn State Nittany Lions}}"|PSU!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 19 || 11
+|-
+| Plays–yards || 74–266 || 49–313
+|-
+| Rushes–yards || 46–173 || 33–245
+|-
+| Passing yards || 93 || 68
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 15–28–2 || 10–16–1
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 36:12 || 23:48
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Penn State Nittany Lions}}| Penn State
+| Passing
+| [[Ethan Grunkemeyer]]
+| 15/28, 93 yards, 2 INT
+|-
+| Rushing
+| [[Kaytron Allen]]
+| 28 carries, 145 yards, 2 TD
+|-
+| Receiving
+| [[Trebor Peña]]
+| 3 receptions, 19 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 10/16, 68 yards, INT
+|-
+| Rushing
+| Mark Gronowski
+| 9 carries, 130 yards, 2 TD
+|-
+| Receiving
+| Kaden Wetjen
+| 2 receptions, 21 yards
+|}
+{{Clear}}
+
+===Minnesota (Floyd of Rosedale)===
+{{see also|2025 Minnesota Golden Gophers football team|Iowa–Minnesota football rivalry|label2=Floyd of Rosedale}}
+Minnesota has not won consecutive games at [[Kinnick Stadium]] in nearly 45 years (1981). Iowa dominated the first half, scoring in all three phases of the game. This was the most lopsided game in the series since 2008 as the Gophers never had momentum. The victory once again brought the Hawkeyes to bowl eligibility.<ref>{{cite web |title=Mark Gronowski helps Iowa extend winning streak with 41-3 victory over Minnesota |url=https://apnews.com/article/minnesota-golden-gophers-iowa-hawkeyes-score-686a57e91ea65f201fe23451ae74be24 |publisher=[[Associated Press]] |date=October 25, 2025 |access-date=October 26, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Minnesota Golden Gophers (5–2) at Iowa Hawkeyes (5–2) – Game summary
+|date={{tooltip|October 25|Saturday}}
+|time=2:40 p.m.
+|road=Golden Gophers
+|R1=0 |R2=0 |R3=3 |R4=0
+|home='''Hawkeyes'''
+|H1=17 |H2=14 |H3=3 |H4=7
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather={{convert|55|F|C}}, Cloudy, Wind SE {{convert|10|mph|abbr=on}}
+|referee=Kole Knueppel
+|TV=[[College Football on CBS Sports|CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (analyst), and [[Jenny Dell]] (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17394 Box score]
+|scoring=
+;First quarter
+*IOWA – Mark Gronowski 2-yard run (Drew Stevens kick), 10:06. ''Hawkeyes 7–0. '''9 plays, 75 yards, 4:54.'''''
+*IOWA – Drew Stevens 34-yard field goal, 3:19. ''Hawkeyes 10–0. '''10 plays, 46 yards, 5:04.'''''
+*IOWA – Zach Lutmer 34-yard interception return (Drew Stevens kick), 2:57. ''Hawkeyes 17–0. '''1 play, 0:17.'''''
+;Second quarter
+*IOWA – [[Reece Vander Zee]] 29-yard pass from Mark Gronowski (Drew Stevens kick), 13:33. ''Hawkeyes 24–0. '''5 plays, 45 yards, 2:55.'''''
+*IOWA – Kaden Wetjen 50-yard punt return (Drew Stevens kick), 11:23. ''Hawkeyes 31–0.''
+;Third quarter
+*IOWA – Drew Stevens 46-yard field goal, 4:06. ''Hawkeyes 34–0. '''6 plays, 20 yards, 3:40.'''''
+*MINN – Brady Denaburg 34-yard field goal, 0:03. ''Hawkeyes 34–3. '''10 plays, 59 yards, 4:03.'''''
+;Fourth quarter
+*IOWA – Jeremy Hecklinski 6-yard run (Drew Stevens kick), 5:30. ''Hawkeyes 41–3. '''5 plays, 21 yards, 2:39.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Minnesota Golden Gophers}}"|MINN!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 10 || 13
+|-
+| Plays–yards || 53–133 || 56–274
+|-
+| Rushes–yards || 25–24 || 36–133
+|-
+| Passing yards || 109 || 141
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–28–3 || 13–20–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 26:50 || 33:10
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Minnesota Golden Gophers}}| Minnesota
+| Passing
+| [[Drake Lindsey]]
+| 16/28, 109 yards, 3 INT
+|-
+| Rushing
+| Xavier Ford
+| 8 carries, 25 yards
+|-
+| Receiving
+| Le'Meke Brockington
+| 6 receptions, 54 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 12/19, 135 yards, TD
+|-
+| Rushing
+| Kamari Moulton
+| 15 carries, 75 yards
+|-
+| Receiving
+| Kaden Wetjen
+| 3 receptions, 49 yards
+|}
+{{Clear}}
+
+===No. 9 Oregon===
+{{see also|2025 Oregon Ducks football team|Big Noon Kickoff}}
+[[Fox Big Noon Kickoff]] was on hand for this top 20 showdown. These teams had only played each other three times prior and this was their first meeting in over 30 years. Rain was a factor as both teams struggled passing. Iowa took their first lead of the game at 16{{ndash}}15 with 1:51 remaining. But, in their first visit to Iowa City since 1989, Oregon prevailed with a field goal, 18{{ndash}}16.<ref>{{cite web |title=AP Top 25 poll preview: Hawkeyes hankering for an upset of No. 6 Oregon to shake up AP, CFP rankings |url=https://apnews.com/article/ap-top-25-poll-preview-aaa67c1b1f278154d80825bcdc96bc42 |publisher=[[Associated Press]] |date=November 8, 2025 |access-date=November 8, 2025}}</ref><ref>{{cite web |title=No. 6 Oregon escapes with 18-16 win over Iowa on Sappington’s field goal with 3 seconds left |url=https://apnews.com/article/oregon-iowa-football-score-a3118f3c567607cb07448f339264b7e5 |publisher=[[Associated Press]] |date=November 8, 2025 |access-date=November 9, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=No. 9 Oregon Ducks (7–1) at No. 20 Iowa Hawkeyes (6–2) – Game summary
+|date={{tooltip|November 8|Saturday}}
+|time=2:42 p.m. [[Central Time Zone (North America)|CST]]
+|road='''No. 9 Ducks'''
+|R1=2 |R2=10 |R3=3 |R4=3
+|home=No. 20 Hawkeyes
+|H1=0 |H2=7 |H3=0 |H4=9
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather={{convert|42|F|C}}, Rain, Wind N {{convert|7|mph|abbr=on}}
+|referee=Jeff Servinski
+|TV=CBS
+|TVAnnouncers=Brad Nessler (play-by-play), Gary Danielson (analyst), and Jenny Dell (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17390 Box score]
+|scoring=
+;First quarter
+*ORE – Safety, 9:55. ''Ducks 2–0.''
+;Second quarter
+*ORE – [[Dierre Hill|Dierre Hill Jr]] 19-yard run (Atticus Sappington kick), 11:46. ''Ducks 9–0. '''8 plays, 82 yards, 4:00.'''''
+*IOWA – DJ Vonnahme 3-yard pass from Mark Gronowski (Drew Stevens kick), 5:43. ''Ducks 9–7. '''10 plays, 75 yards, 6:03.'''''
+*ORE – Atticus Sappington 46-yard field goal, 0:00. ''Ducks 12–7. '''8 plays, 52 yards, 1:43.'''''
+;Third quarter
+*ORE – Atticus Sappington 40-yard field goal, 0:44. ''Ducks 15–7. '''9 plays, 65 yards, 6:02.'''''
+;Fourth quarter
+*IOWA – Drew Stevens 58-yard field goal, 12:39. ''Ducks 15–10. '''7 plays, 35 yards, 3:05.'''''
+*IOWA – Mark Gronowski 3-yard run (Wetjen pass from Gronowski failed), 1:51. ''Hawkeyes 16–15. '''12 plays, 93 yards, 6:45.'''''
+*ORE – Atticus Sappington 39-yard field goal, 0:03. ''Ducks 18–16. '''10 plays, 54 yards, 1:48.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Oregon Ducks}}"|ORE!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 19 || 18
+|-
+| Plays–yards || 57–373 || 61–239
+|-
+| Rushes–yards || 36–261 || 43–101
+|-
+| Passing yards || 112 || 138
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–21–1 || 10–18–0
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 26:40 || 33:20
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oregon Ducks}}| Oregon
+| Passing
+| [[Dante Moore]]
+| 13/21, 112 yards, INT
+|-
+| Rushing
+| [[Noah Whittington]]
+| 17 carries, 118 yards
+|-
+| Receiving
+| [[Jamari Johnson]]
+| 4 receptions, 36 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 10/18, 138 yards, TD
+|-
+| Rushing
+| Kamari Moulton
+| 23 carries, 87 yards
+|-
+| Receiving
+| [[DJ Vonnahme]]
+| 2 receptions, 43 yards, TD
+|}
+{{Clear}}
+
+===at No. 17 USC===
+{{see also|2025 USC Trojans football team}}
+Playing at [[Los Angeles Memorial Coliseum]] for the first time since 1976, the Hawkeyes took control early before stalling out down the stretch. For the second consecutive week rain was a factor but Iowa drove the ball effectively in the first half, leading 21–10 at intermission. USC outscored Iowa 16{{ndash}}0 in the second half to keep their College Football Playoff hopes alive. Senior [[Mark Gronowski]] became the first Hawkeye to have rushing, receiving, and passing touchdowns in the same game in over 30 years. This was the first meeting of the schools since the [[2019 Holiday Bowl]]. Iowa's last win at the Coliseum remains 1961, and The Trojans have an 8{{ndash}}3 advantage in the overall series.<ref>{{cite web |title=No. 17 USC tries to keep playoff hopes alive against Iowa in Big Ten’s spotlight game this week |url=https://apnews.com/article/big-ten-1294d4f6032c661047841159eb7b4046 |publisher=[[Associated Press]] |date=November 13, 2025 |access-date=November 14, 2025}}</ref><ref>{{cite web |title=No. 17 Southern California scores final 19 points, keeps CFP hopes alive with 26-21 win over Iowa |url=https://apnews.com/article/usc-iowa-score-688e03f18e0871eefc5b4d773c5b9624 |publisher=[[Associated Press]] |date=November 15, 2025 |access-date=November 16, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=No. 21 Iowa Hawkeyes (6–3) at No. 17 USC Trojans (7–2) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time=2:41 p.m. [[Central Time Zone (North America)|CST]]
+|road=No. 21 Hawkeyes
+|R1=7 |R2=14 |R3=0 |R4=0
+|home='''No. 17 Trojans'''
+|H1=0 |H2=10 |H3=9 |H4=7
+|stadium=[[Los Angeles Memorial Coliseum]] • [[Los Angeles|Los Angeles, California]]
+|attendance=65,216
+|weather={{convert|61|F|C}}, Rain, Wind SE {{convert|8|mph|abbr=on}}
+|referee=Chris Coyte
+|TV=BTN
+|TVAnnouncers=[[Rhett Lewis]] (play-by-play), [[Yogi Roth]] (analyst), and Dannie Rogers (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17386 Box score]
+|scoring=
+;First quarter
+*(11:26) IOWA - Dayton Howard 2-yard pass from [[Mark Gronowski]] ([[Drew Stevens]] kick), ('''Drive: 7 plays, 69 yards, 3:29; Iowa 7-0''')
+;Second quarter
+*(14:12) IOWA - Mark Gronowski 1-yard run (Drew Stevens kick), ('''Drive: 9 plays, 45 yards, 5:47; Iowa 14-0''')
+*(9:15) USC - Bryan Jackson 1-yard run (Ryon Sayeri kick), ('''Drive: 11 plays, 75 yards, 4:57; Iowa 14-7''')
+*(3:24) IOWA - Mark Gronowski 5-yard pass from Reece Vander Zee (Drew Stevens kick), ('''Drive: 9 plays, 75 yards, 5:51; Iowa 21-7''')
+*(0:39) USC - Ryon Sayeri 40-yard field goal, ('''Drive: 8 plays, 52 yards, 2:45; Iowa 21-10''')
+;Third quarter
+*(11:11) USC - Ryon Sayeri 28-yard field goal, ('''Drive: 9 plays, 70 yards, 3:46; Iowa 21-13''')
+*(3:33) USC - [[Makai Lemon]] 12-yard pass from [[Jayden Maiava]] (Two-Point Conversion pass to Makai Lemon from Jayden Maiava is no good), ('''Drive: 9 plays, 82 yards, 4:16; Iowa 21-19''')
+;Fourth quarter
+*(13:36) USC - Bryan Jackson 1-yard run (Ryon Sayeri kick), ('''Drive: 6 plays, 40 yards, 3:18; USC 26-21''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|USC Trojans}}"|USC
+|-
+| First downs || 17 || 21
+|-
+| Plays–yards || 53–320 || 63–360
+|-
+| Rushes–yards || 33–183 || 31–106
+|-
+| Passing yards || 137 || 254
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–20–1 || 23–32–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 30:44 || 29:16
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 12/19, 132 yards, TD, INT
+|-
+| Rushing
+| Kamari Moulton
+| 15 carries, 90 yards
+|-
+| Receiving
+| DJ Vonnahme
+| 4 receptions, 59 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|USC Trojans}}| USC
+| Passing
+| [[Jayden Maiava]]
+| 23/32, 254 yards, TD
+|-
+| Rushing
+| [[King Miller]]
+| 19 carries, 83 yards
+|-
+| Receiving
+| [[Makai Lemon]]
+| 10 receptions, 153 yards, TD
+|}
+{{Clear}}
+
+===Michigan State===
+{{see also|2025 Michigan State Spartans football team}}
+With a first quarter 62-yard punt return for a touchdown, [[Kaden Wetjen]] broke a [[Tim Dwight]] return touchdown record from almost three decades prior. The Hawkeyes offense stalled for most of the first three quarters, but woke up in the fourth. Senior [[Drew Stevens]] kicked a 44-yard field goal in his final home game for the nail-biting win. Michigan State has only won at [[Kinnick Stadium]] twice in the last 30 years (2011, 2013).<ref>{{cite web |title=Drew Stevens’ field goal caps Iowa’s comeback in 20-17 win over Michigan State |url=https://apnews.com/article/iowa-hawkeyes-score-michigan-state-spartans-97926078ff8da37c1cb0e6bc04ed4ea5 |publisher=[[Associated Press]] |date=November 22, 2025 |access-date=November 22, 2025}}</ref> Wetjen was named Big Ten Special Teams Player of the Week for a third time.<ref>{{cite web |title=Iowa, Northwestern, Ohio State, Penn State and Wisconsin Earn Weekly Football Honors |url=https://bigten.org/fb/article/58978/ |publisher=[[Big Ten Conference]] |date=November 24, 2025 |access-date=December 19, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Michigan State Spartans (3–7) at Iowa Hawkeyes (6–4) – Game summary
+|date={{tooltip|November 22|Saturday}}
+|time=2:35 p.m. [[Central Time Zone (North America)|CST]]
+|road=Spartans
+|R1=0 |R2=3 |R3=14 |R4=0
+|home='''Hawkeyes'''
+|H1=7 |H2=0 |H3=0 |H4=13
+|stadium= Kinnick Stadium • Iowa City, Iowa
+|attendance=69,250
+|weather={{convert|54|F|C}}, Sunny, Wind SW {{convert|13|mph|abbr=on}}
+|referee=Mark Kluczynski
+|TV=FS1
+|TVAnnouncers=Connor Onion (play-by-play) and Mark Helfrich (analyst)
+|reference=[https://hawkeyesports.com/boxscore/17388 Box score]
+|scoring=
+;First quarter
+*IOWA – Kaden Wetjen 62-yard punt return (Drew Stevens kick), 3:38. ''Hawkeyes 7–0.''
+;Second quarter
+*MSU – Martin Connington 27-yard field goal, 2:54. ''Hawkeyes 7–3. '''14 plays, 78 yards, 6:19.'''''
+;Third quarter
+*MSU – Chrishon McCray 45-yard pass from [[Alessio Milivojevic]] (Martin Connington kick), 8:58. ''Spartans 10–7. '''2 plays, 38 yards, 1:13.'''''
+*MSU – Chrishon McCray 5-yard pass from Alessio Milivojevic (Martin Connington kick), 1:13. ''Spartans 17–7. '''11 plays, 80 yards, 5:35.'''''
+;Fourth quarter
+*IOWA – Drew Stevens 26-yard field goal, 11:27. ''Spartans 17–10. '''14 plays, 78 yards, 6:19.'''''
+*IOWA – Jacob Gill 13-yard pass from Mark Gronowski (Drew Stevens kick), 1:29. ''Tied 17–17. '''5 plays, 42 yards, 1:08.'''''
+*IOWA – Drew Stevens 44-yard field goal, 0:00. ''Hawkeyes 20–17. '''5 plays, 53 yards, 0:41.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Michigan State Spartans}}"|MSU!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 19 || 16
+|-
+| Plays–yards || 69–335 || 61–301
+|-
+| Rushes–yards || 27–80 || 39–154
+|-
+| Passing yards || 255 || 147
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 25–42–1 || 12–22–1
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 29:31 || 28:41
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Michigan State Spartans}}| Michigan State
+| Passing
+| [[Alessio Milivojevic]]
+| 25/42, 255 yards, 2 TD, INT
+|-
+| Rushing
+| Brandon Tullis
+| 8 carries, 56 yards
+|-
+| Receiving
+| [[Jack Velling]]
+| 8 receptions, 88 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 12/22, 147 yards, TD, INT
+|-
+| Rushing
+| Kamari Moulton
+| 18 carries, 78 yards
+|-
+| Receiving
+| [[Reece Vander Zee]]
+| 2 receptions, 46 yards
+|}
+{{Clear}}
+
+===at Nebraska (rivalry)===
+{{see also|2025 Nebraska Cornhuskers football team|Iowa–Nebraska football rivalry}}
+The Hawkeyes have won 10 of the last 11 in this trophy series. The Cornhuskers were also out for revenge as they gave away the last two match-ups on last-minute turnovers. This marked the 15th Heroes Game with Iowa holding an 11–4 advantage as well as earning their seventh consecutive victory in Lincoln. After a back-and-forth first half, the Hawkeyes shut out the Cornhuskers in the second to get the most lopsided win in the series since 2017. [[Mark Gronowski]] also broke the Iowa single-season quarterback rushing record (491).<ref>{{cite web |title=Iowa beats Huskers for 10th time in 11 meetings, shutting them down in 2nd half on way to 40-16 rout |url=https://apnews.com/article/college-football-score-iowa-nebraska-77816778f320acf93409e9d66d469981 |publisher=[[Associated Press]] |date=November 28, 2025 |access-date=November 28, 2025}}</ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=Iowa Hawkeyes (7–4) at Nebraska Cornhuskers (7–4) – Game summary
+|date={{tooltip|November 28|Friday}}
+|time=11:08 a.m. [[Central Time Zone (North America)|CST]]
+|road='''Hawkeyes'''
+|R1=10 |R2=14 |R3=9 |R4=7
+|home=Cornhuskers
+|H1=10 |H2=6 |H3=0 |H4=0
+|stadium=[[Memorial Stadium (Lincoln)|Memorial Stadium]] • [[Lincoln, Nebraska]]
+|attendance=86,410
+|weather={{convert|26|F|C}}, Cloudy, Wind E {{convert|10|mph|abbr=on}}
+|referee=Jeff Servinski
+|TV=CBS
+|TVAnnouncers=[[Rich Waltz]] (play-by-play), [[Ross Tucker]] (analyst) and [[Tiffany Blackmon]] (sideline)
+|reference=[https://hawkeyesports.com/boxscore/17393 Box score]
+|scoring=
+;First quarter
+*NEB – Emmett Johnson 1-yard run (Kyle Cunanan kick), 10:40. ''Cornhuskers 7–0. '''4 plays, 90 yards, 1:47.'''''
+*IOWA – Drew Stevens 41-yard field goal, 8:49. ''Cornhuskers 7–3. '''4 plays, 6 yards, 1:41.'''''
+*IOWA – DJ Vonnahme 35-yard pass from Mark Gronowski (Drew Stevens kick), 5:35. ''Hawkeyes 10–7. '''3 plays, 51 yards, 1:37.'''''
+*NEB – Kyle Cunanan 31-yard field goal, 1:13. ''Tied 10–10. '''11 plays, 62 yards, 4:22.'''''
+;Second quarter
+*NEB – Kyle Cunanan 29-yard field goal, 13:53. ''Huskers 13–10. '''6 plays, 15 yards, 2:20.'''''
+*IOWA – Kamari Moulton 3-yard run (Drew Stevens kick), 8:13. ''Hawkeyes 17–13. '''10 plays, 75 yards, 5:40.'''''
+*NEB – Kyle Cunanan 35-yard field goal, 2:53. ''Hawkeyes 17–16. '''10 plays, 56 yards, 5:14.'''''
+*IOWA – Mark Gronowski 1-yard run (Drew Stevens kick), 0:37. ''Hawkeyes 24–16. '''9 plays, 75 yards, 2:16.'''''
+;Third quarter
+*IOWA – Safety, 11:16. ''Hawkeyes 26–16. '''5 plays, 12 yards, 3:44.'''''
+*IOWA – Mark Gronowski 6-yard run (Drew Stevens kick), 4:47. ''Hawkeyes 33–16. '''7 plays, 71 yards, 3:51.'''''
+;Fourth quarter
+*IOWA – Kamari Moulton 1-yard run (Drew Stevens kick), 13:40. ''Hawkeyes 40–16. '''9 plays, 63 yards, 4:34.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Nebraska Cornhuskers}}"|NEB
+|-
+| First downs || 18 || 14
+|-
+| Plays–yards || 62–379 || 60–300
+|-
+| Rushes–yards || 46–213 || 36–231
+|-
+| Passing yards || 166 || 69
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 9–16–0 || 9–24–0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 33:20 || 26:40
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 9/16, 166 yards, TD
+|-
+| Rushing
+| Kamari Moulton
+| 18 carries, 93 yards, 2 TD
+|-
+| Receiving
+| DJ Vonnahme
+| 3 receptions, 91 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Nebraska Cornhuskers}}| Nebraska
+| Passing
+| [[TJ Lateef]]
+| 9/24, 69 yards
+|-
+| Rushing
+| [[Emmett Johnson]]
+| 29 carries, 217 yards, TD
+|-
+| Receiving
+| Emmett Johnson
+| 2 receptions, 22 yards
+|}
+{{Clear}}
+
+=== vs No. 14 Vanderbilt (ReliaQuest Bowl) ===
+{{see also|2025 Vanderbilt Commodores football team|2025 ReliaQuest Bowl}}
+
+In this first-ever meeting of the two schools, the Hawkeyes' victory gave [[Kirk Ferentz]] the record for most bowl game wins as a Big Ten coach (11). Iowa started fast, scoring a touchdown on a two-minute opening drive and benefitted from an illegal punt by Vandy right before halftime. The Commodores rallied in the second half behind Heisman runner-up [[Diego Pavia]], but [[Mark Gronowski]] threw for two touchdowns and ran for another to earn his 58th victory as a college quarterback. [[Drew Stevens]] capped his Hawkeye career with two field goals, providing some margin while adding to his school record for made field goals.<ref name="bowl"></ref>
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Iowa Hawkeyes}};text-align:center;
+|state=autocollapse
+|title=2025 ReliaQuest Bowl<br>No. 23 Iowa Hawkeyes (8–4) vs. No. 14 Vanderbilt Commodores (10–2) – Game summary
+|date={{tooltip|December 31|Wednesday}}
+|time=11:00 a.m. CST
+|road='''No. 23 Hawkeyes'''
+|R1=7 |R2=7 |R3=10 |R4=10
+|home=No. 14 Commodores
+|H1=0 |H2=3 |H3=14 |H4=10
+|stadium=[[Raymond James Stadium]] • [[Tampa, Florida|Tampa, FL]]
+|attendance=35,382
+|weather={{convert|53|F|C}}, Sunny, Wind NW {{convert|6|mph|abbr=on}}
+|referee=Nate Black (ACC)
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=Roy Philpott (play-by-play), [[Sam Acho]] (analyst) and Taylor Davis (sideline)
+|reference=
+|scoring=
+;First quarter
+*IOWA – Kamari Moulton 4-yard run (Drew Stevens kick), 12:55. ''Hawkeyes 7–0. '''5 plays, 72 yards, 2:00.'''''
+;Second quarter
+*VAN – Brock Taylor 41-yard field goal, 7:49. ''Hawkeyes 7–3. '''13 plays, 59 yards, 7:05.'''''
+*IOWA – Reece Vander Zee 10-yard pass from Mark Gronowski (Drew Stevens kick), 0:41. ''Hawkeyes 14–3. '''1 play, 10 yards, 0:04.'''''
+;Third quarter
+*IOWA – DJ Vonnahme 21-yard pass from Mark Gronowski (Drew Stevens kick), 8:50. ''Hawkeyes 21–3. '''6 plays, 58 yards, 3:18.'''''
+*VAN – [[Tre Richardson]] 75-yard pass from [[Diego Pavia]] (Brock Taylor kick), 8:37. ''Hawkeyes 21–10. '''1 play, 75 yards, 0:09.'''''
+*IOWA – Drew Stevens 47-yard field goal, 3:54. ''Hawkeyes 24–10. '''4 plays, 9 yards, 1:29.'''''
+*VAN – Joseph McVay 16-yard pass from Diego Pavia (Brock Taylor kick), 1:41. ''Hawkeyes 24–17. '''8 plays, 70 yards, 2:06.'''''
+;Fourth quarter
+*IOWA – Mark Gronowski 1-yard run (Drew Stevens kick), 13:35. ''Hawkeyes 31–17. '''5 plays, 72 yards, 2:00.'''''
+*VAN – Diego Pavia 11-yard run (Brock Taylor kick), 11:19. ''Hawkeyes 31–24. '''5 plays, 72 yards, 2:00.'''''
+*IOWA – Drew Stevens 44-yard field goal, 4:13. ''Hawkeyes 34–24. '''13 plays, 41 yards, 7:06.'''''
+*VAN – Brock Taylor 37-yard field goal, 2:58. ''Hawkeyes 34–27. '''7 plays, 60 yards, 1:10.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}"|IOWA!!style="{{CollegePrimaryStyle|Vanderbilt Commodores}}"|VAN
+|-
+| First downs || 19 || 21
+|-
+| Plays–yards || 59–379 || 60–398
+|-
+| Rushes–yards || 37–167 || 22–51
+|-
+| Passing yards || 212 || 347
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–22–1 || 25–38–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 32:13 || 27:37
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Iowa Hawkeyes}}| Iowa
+| Passing
+| Mark Gronowski
+| 16/22, 212 yards, 2 TD, INT
+|-
+| Rushing
+| Kamari Moulton
+| 14 carries, 95 yards, TD
+|-
+| Receiving
+| DJ Vonnahme
+| 7 receptions, 146 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Vanderbilt Commodores}}| Vanderbilt
+| Passing
+| [[Diego Pavia]]
+| 25/38, 347 yards, 2 TD
+|-
+| Rushing
+| Diego Pavia
+| 15 carries, 36 yards, TD
+|-
+| Receiving
+| [[Tre Richardson]]
+| 6 receptions, 127 yards, TD
+|}
+{{Clear}}
+
+==Roster==
+{{American football roster/Header|year=2025|team=Iowa Hawkeyes|teamcolors=y
+
+|offensive_players=
+{{American football roster/Player|num=0|class=SO|first=Jarriett|last=Buie|pos=WR|rs=y}}
+{{American football roster/Player|num=1|class=FR|first=K. J.|last=Parker|pos=WR|rs=y}}
+{{American football roster/Player|num=2|class=SR|first=Sam|last=Phillips|pos=WR}}
+{{American football roster/Player|num=3|class=FR|first=Jimmy|last=Sullivan|pos=QB}}
+{{American football roster/Player|num=4|class=JR|first=Jaziun|last=Patterson|pos=RB}}
+{{American football roster/Player|num=5|class=GS|first=Jacob|last=Gill|pos=WR}}
+{{American football roster/Player|num=6|class=SR|first=Seth|last=Anderson|pos=WR}}
+{{American football roster/Player|num=7|class=SO|first=Dayton|last=Howard|pos=WR|rs=y}}
+{{American football roster/Player|num=9|class=SO|first=Hank|last=Brown|pos=QB|link=y|dab=Hank Brown (American football)}}
+{{American football roster/Player|num=10|class=FR|first=Jeremy|last=Hecklinski|pos=QB|rs=y}}
+{{American football roster/Player|num=11|class=SR|first=Mark|last=Gronowski|pos=QB|link=y}}
+{{American football roster/Player|num=13|class=FR|first=Terrence|last=Smith|pos=WR}}
+{{American football roster/Player|num=14|class=FR|first=Mason|last=Woods|pos=TE}}
+{{American football roster/Player|num=15|class=SO|first=Reece|last=Vander Zee|pos=WR|link=y}}
+{{American football roster/Player|num=16|class=FR|first=Ryan|last=Fitzgerald|pos=QB}}
+{{American football roster/Player|num=17|class=JR|first=Alex|last=Eichmann|pos=WR}}
+{{American football roster/Player|num=21|class=GS|first=Kaden|last=Wetjen|pos=WR|link=y}}
+{{American football roster/Player|num=22|class=FR|first=Braeden|last=Jackson|pos=RB}}
+{{American football roster/Player|num=23|class=FR|first=Brevin|last=Doll|pos=RB|rs=y}}
+{{American football roster/Player|num=25|class=FR|first=Nathan|last=McNeil|pos=RB}}
+{{American football roster/Player|num=26|class=SR|first=Xavier|last=Williams|pos=RB|rs=y}}
+{{American football roster/Player|num=28|class=SO|first=Kamari|last=Moulton|pos=RB|rs=y|link=y}}
+{{American football roster/Player|num=48|class=JR|first=Zach|last=Ortwerth|pos=TE}}
+{{American football roster/Player|num=52|class=FR|first=Will|last=Hahn|pos=OL}}
+{{American football roster/Player|num=53|class=SR|first=Michael|last=Myslinski|pos=OL}}
+{{American football roster/Player|num=58|class=SO|first=Kade|last=Pieper|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=59|class=SO|first=Trevor|last=Lauck|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=60|class=FR|first=Lucas|last=Allgeyer|pos=OL}}
+{{American football roster/Player|num=61|class=SO|first=Cael|last=Winter|pos=OL|rs=y}}
+{{American football roster/Player|num=63|class=FR|first=Josh|last=Janowski|pos=OL|rs=y}}
+{{American football roster/Player|num=64|class=SO|first=Leighton|last=Jones|pos=OL|rs=y}}
+{{American football roster/Player|num=65|class=GS|first=Logan|last=Jones|pos=OL|link=y}}
+{{American football roster/Player|num=67|class=SR|first=Gennings|last=Dunker|pos=OL|link=y}}
+{{American football roster/Player|num=68|class=FR|first=Will|last=Nolan|pos=OL|rs=y}}
+{{American football roster/Player|num=70|class=SR|first=Beau|last=Stephens|pos=OL|link=y}}
+{{American football roster/Player|num=71|class=JR|first=Jack|last=Dotzler|pos=OL}}
+{{American football roster/Player|num=72|class=JR|first=Kale|last=Krogh|pos=OL}}
+{{American football roster/Player|num=74|class=FR|first=Bodey|last=McCaslin|pos=OL|rs=y}}
+{{American football roster/Player|num=75|class=SO|first=Cannon|last=Leonard|pos=OL|rs=y}}
+{{American football roster/Player|num=77|class=SO|first=George|last=Nahas|pos=OL|rs=y}}
+{{American football roster/Player|num=79|class=GS|first=Bryce|last=George|pos=OL}}
+{{American football roster/Player|num=80|class=FR|first=Michael|last=Burt|pos=TE|rs=y}}
+{{American football roster/Player|num=81|class=FR|first=DJ|last=Vonnahme|pos=TE|rs=y|link=y}}
+{{American football roster/Player|num=82|class=FR|first=Dylan|last=Stecker|pos=WR}}
+{{American football roster/Player|num=83|class=SO|first=Jackson|last=Naeve|pos=WR}}
+{{American football roster/Player|num=84|class=FR|first=Apollo|last=Payne|pos=WR}}
+{{American football roster/Player|num=85|class=FR|first=Thomas|last=Meyer|pos=TE}}
+{{American football roster/Player|num=86|class=FR|first=Eli|last=Johnson|pos=TE}}
+{{American football roster/Player|num=87|class=SR|first=Addison|last=Ostrenga|pos=TE}}
+{{American football roster/Player|num=88|class=GS|first=Hayden|last=Large|pos=TE|link=y}}
+
+|defensive_players=
+{{American football roster/Player|num=1|class=SR|first=Xavier|last=Nwankpa|pos=DB|link=y}}
+{{American football roster/Player|num=2|class=SR|first=TJ|last=Hall|pos=DB|link=y}}
+{{American football roster/Player|num=3|class=SO|first=Jaylen|last=Watson|pos=DB}}
+{{American football roster/Player|num=4|class=JR|first=Koen|last=Entringer|pos=DB}}
+{{American football roster/Player|num=5|class=GS|first=Shahid|last=Barros|pos=DB}}
+{{American football roster/Player|num=6|class=SO|first=Zach|last=Lutmer|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=7|class=FR|first=Rashad|last=Godfrey Jr.|pos=DB|rs=y}}
+{{American football roster/Player|num=8|class=JR|first=Deshaun|last=Lee|pos=DB}}
+{{American football roster/Player|num=10|class=FR|first=Burke|last=Gautcher|pos=LB}}
+{{American football roster/Player|num=11|class=FR|first=Jacob|last=Wallace|pos=DB}}
+{{American football roster/Player|num=12|class=GS|first=Jaxon|last=Rexroth|pos=LB}}
+{{American football roster/Player|num=13|class=FR|first=Drew|last=Campbell|pos=DE|rs=y}}
+{{American football roster/Player|num=14|class=SO|first=Alex|last=Mota|pos=DB|rs=y}}
+{{American football roster/Player|num=15|class=FR|first=Carson|last=Cooney|pos=LB}}
+{{American football roster/Player|num=16|class=FR|first=O'Lontae|last=Dean|pos=DB}}
+{{American football roster/Player|num=17|class=SO|first=Teegan|last=Davis|pos=DB|rs=y}}
+{{American football roster/Player|num=18|class=FR|first=C. J.|last=Bell Jr.|pos=DB}}
+{{American football roster/Player|num=19|class=FR|first=Kyler|last=Gerardy|pos=DB|rs=y}}
+{{American football roster/Player|num=20|class=S0|first=Ty|last=Hudkins|pos=DB}}
+{{American football roster/Player|num=21|class=SO|first=Watts|last=McBride|pos=DB|rs=y}}
+{{American football roster/Player|num=22|class=FR|first=Derek|last=Weisskopf|pos=LB|rs=y}}
+{{American football roster/Player|num=23|class=JR|first=Landyn|last=Van Kekerix|pos=LB}}
+{{American football roster/Player|num=25|class=SR|first=Kelby|last=Telander|pos=LB}}
+{{American football roster/Player|num=26|class=JR|first=Kael|last=Kolarik|pos=DB}}
+{{American football roster/Player|num=30|class=FR|first=Rayce|last=Heitman|pos=DB}}
+{{American football roster/Player|num=31|class=SO|first=Nolan|last=DeLong|pos=LB|rs=y}}
+{{American football roster/Player|num=33|class=FR|first=Cam|last=Buffington|pos=LB|rs=y|link=y}}
+{{American football roster/Player|num=34|class=FR|first=Drew|last=MacPherson|pos=DB}}
+{{American football roster/Player|num=36|class=JR|first=Jayden|last=Montgomery|pos=LB|link=y}}
+{{American football roster/Player|num=40|class=FR|first=Chima|last=Chineke|pos=DE|rs=y}}
+{{American football roster/Player|num=41|class=GS|first=Jaden|last=Harrell|pos=LB}}
+{{American football roster/Player|num=42|class=GS|first=Zach|last=Twedt|pos=LB}}
+{{American football roster/Player|num=43|class=SR|first=Karson|last=Sharar|pos=LB|rs=y|link=y}}
+{{American football roster/Player|num=44|class=SO|first=Kenneth|last=Merrieweather|pos=DL|rs=y}}
+{{American football roster/Player|num=46|class=FR|first=Preston|last=Ries|pos=LB|rs=y}}
+{{American football roster/Player|num=47|class=SO|first=Jack|last=Laughlin|pos=LB|rs=y}}
+{{American football roster/Player|num=48|class=SR|first=Max|last=Llewellyn|pos=DL|link=y|dab=Max Llewellyn (American football)}}
+{{American football roster/Player|num=49|class=GS|first=Ethan|last=Hurkett|pos=DL|link=y}}
+{{American football roster/Player|num=50|class=FR|first=Will|last=Lockhart|pos=DL}}
+{{American football roster/Player|num=51|class=JR|first=Luke|last=Gaffney|pos=DL}}
+{{American football roster/Player|num=55|class=GS|first=Jeremiah|last=Pittman|pos=DL}}
+{{American football roster/Player|num=56|class=SO|first=Maddux|last=Borcherding-Johnson|pos=DL|rs=y}}
+{{American football roster/Player|num=57|class=JR|first=Will|last=Hubert|pos=DL|rs=y}}
+{{American football roster/Player|num=84|class=FR|first=Joseph|last=Anderson|pos=DE|rs=y}}
+{{American football roster/Player|num=90|class=JR|first=Brian|last=Allen|pos=DE}}
+{{American football roster/Player|num=91|class=SR|first=Jonah|last=Pace|pos=DL}}
+{{American football roster/Player|num=94|class=FR|first=Brad|last=Fitzgibbon|pos=DL}}
+{{American football roster/Player|num=95|class=SR|first=Aaron|last=Graves|pos=DL|link=y}}
+{{American football roster/Player|num=96|class=SO|first=Bryce|last=Hawthorne|pos=DL|link=y}}
+{{American football roster/Player|num=97|class=FR|first=Iose|last=Epenesa|pos=DL|link=y}}
+{{American football roster/Player|num=99|class=FR|first=Devan|last=Kennedy|pos=DL|rs=y}}
+
+|special_teams_players=
+{{American football roster/Player|num=9|class=SO|first=Rhys|last=Dakin|pos=P|link=y}}
+{{American football roster/Player|num=18|class=SR|first=Drew|last=Stevens|pos=K|link=y}}
+{{American football roster/Player|num=45|class=GS|first=Bryant|last=Worrell|pos=LS}}
+{{American football roster/Player|num=92|class=FR|first=Caden|last=Buhr|pos=K}}
+{{American football roster/Player|num=97|class=FR|first=Ike|last=Speltz|pos=LS|rs=y}}
+{{American football roster/Player|num=99|class=SR|first=Ty|last=Nissen|pos=P}}
+}}
+{{American football roster/Footer|roster_url=https://hawkeyesports.com/sports/football/roster/season/2025-26/|accessdate=09/01/2025
+|head_coach=
+*[[Kirk Ferentz]]
+|asst_coach=
+*[[Seth Wallace]] – ''Assistant head coach/Assistant defensive coordinator/linebackers''
+*[[Tim Lester (American football coach)|Tim Lester]] – ''Offensive coordinator/quarterbacks''
+*[[Phil Parker]] – ''Defensive coordinator/secondary''
+*[[LeVar Woods]] – ''Special teams coordinator''
+*George Barnett ''Offensive line''
+*Kelvin Bell – ''Defensive line''
+*Omar Young – ''Running backs''
+*[[Jon Budmayr]] – ''Wide receivers''
+*[[Abdul Hodge]] – ''Tight ends/fullbacks''
+*[[Jay Niemann]] – ''Assistant defensive line/defensive recruiting coordinator''
+*[[Warren Ruggiero]] - ''Senior offensive analyst''
+*Raimond Braithwaite – ''Director, strength and conditioning''
+*Drew Heitland – ''Assistant, strength and conditioning''
+*Kohle Helle – ''Assistant, strength and conditioning''
+*Cody Myers – ''Assistant, strength and conditioning''
+*Allan Reyes – ''Strength and conditioning specialist''
+*Tyler Barnes – ''Chief of Staff/General Manager''
+*Paul Federici – ''Director, Football Operations''
+}}
+
+==Awards and honors==
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Iowa Hawkeyes}}" | '''Individual Awards'''
+|- align=center
+{{CollegeSecondaryHeader|team=Iowa Hawkeyes|Player/Coach|Award|class3=unsortable|Ref.|border=2}}
+|-
+| [[Logan Jones]]
+| [[Rimington Trophy]]<br>[[2025 College Football All-America Team|Unanimous All-American]]
+| <ref>{{cite web|url=https://hawkeyesports.com/news/2025/12/12/logan-jones-named-rimington-trophy-recipient |title=Logan Jones Named Rimington Trophy Recipient|website=HawkeyeSports.com|publisher=[[Iowa Hawkeyes|University of Iowa Athletics]]|date=December 12, 2025|access-date=December 13, 2025}}</ref>
+|-
+| [[Kaden Wetjen]]
+| [[Big Ten Conference football individual awards#Rodgers–Dwight_Return_Specialist_of_the_Year|Rodgers–Dwight Return Specialist of the Year]]<!--<br>[[Jet Award]]--><br>[[2025 College Football All-America Team|Consensus All-American]]
+| <ref name="b1g-awards">{{cite web|url=https://bigten.org/fb/article/59043/ |title=Big Ten Announces Football All-Conference Teams and Individual Awards|website=BigTen.org|publisher=Big Ten Conference|date=December 4, 2025|access-date=December 7, 2025}}</ref>
+|-
+| Offensive line
+| [[Joe Moore Award]]
+| <ref>{{cite web|url=https://www.si.com/college/iowa/football/iowa-hawkeyes-offensive-line-receives-prestigious-joe-moore-award |title=Iowa OL Receives Prestigious Joe Moore Award |publisher=[[Sports Illustrated]]|date=December 22, 2025|access-date=December 23, 2025}}</ref>
+|}
+{{see also|2025 College Football All-America Team|2025 All-Big Ten Conference football team}}
+
+==Players drafted into the NFL==
+{{see also|2026 NFL draft}}
+{| class="wikitable" style="text-align:center"
+{{CollegePrimaryHeader|team=Iowa Hawkeyes|Round |Pick |Player |Position |NFL Club|border=2}}
+|-
+| 2 || 57 || [[Logan Jones]] || C || [[2026 Chicago Bears season|Chicago Bears]]
+|-
+| 3 || 96 || [[Gennings Dunker]] || T || [[2026 Pittsburgh Steelers season|Pittsburgh Steelers]]
+|-
+| 4 || 121 || [[Kaden Wetjen]] || WR || Pittsburgh Steelers
+|-
+| 5 || 148 || [[Beau Stephens]] || OG || [[2026 Seattle Seahawks season|Seattle Seahawks]]
+|-
+| 6 || 183 || [[Karson Sharar]] || LB || [[2026 Arizona Cardinals season|Arizona Cardinals]]
+|-
+| 7 || 219 || [[TJ Hall]] || CB || [[2026 New Orleans Saints season|New Orleans Saints]]
+|-
+| 7 || 238 || [[Max Llewellyn (American football)|Max Llewellyn]] || DE || [[2026 Miami Dolphins season|Miami Dolphins]]
+|}
+
+==References==
+{{Reflist|2}}
+
+{{Iowa Hawkeyes football navbox}}
+
+[[Category:2025 Big Ten Conference football season|Iowa]]
+[[Category:Iowa Hawkeyes football seasons]]
+[[Category:2025 in sports in Iowa|Iowa Hawkeyes football]]
+[[Category:ReliaQuest Bowl champion seasons]]

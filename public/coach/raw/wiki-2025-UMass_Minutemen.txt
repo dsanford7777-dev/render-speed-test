@@ -1,0 +1,1701 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=July 2024}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2025
+| team = UMass Minutemen
+| sport = football
+| image = UMass Amherst Athletics logo.svg
+| image_size = 150
+| conference = [[Mid-American Conference]]
+| short_conf = MAC
+| record = 0–12
+| conf_record = 0–8
+| head_coach = [[Joe Harasymiak]]
+| hc_year = 1st
+| off_coach = [[Mike Bajakian]]
+| oc_year = 1st
+| off_scheme = [[Spread offense|Spread]]
+| def_coach = [[Jared Keyte]]
+| dc_year = 1st
+| def_scheme = [[Nickel defense|Multiple 4–2–5]]
+| captain = 
+| stadium = [[Warren McGuirk Alumni Stadium]]
+| uniform = [[File:Umass minutemen football unif.png|200px]]
+}}
+{{2025 Mid-American Conference football standings}}
+The '''2025 UMass Minutemen football team''' represented the [[University of Massachusetts Amherst]] during the [[2025 NCAA Division I FBS football season]]. They played their home games at [[Warren McGuirk Alumni Stadium]] located in [[Hadley, Massachusetts]], and competed as a member of the [[Mid-American Conference]] (MAC). They were led by first-year head coach [[Joe Harasymiak]]. 
+
+They failed to improve upon their 2–10 record from [[2024 UMass Minutemen football season|last season]] and instead continued their 16-game losing streak en route to suffering their first full winless campaign, becoming the 8th team in the MAC since 2009 to do so, as well as the second straight after [[2024 Kent State Golden Flashes football team|Kent State did so the previous year]]. Some lowlights of the season included a 27–26 loss to FCS [[2025 Bryant Bulldogs football team|Bryant]] on a game-winning field goal in Week 2, a 47–7 blowout loss to the [[2025 Iowa Hawkeyes football team|Iowa Hawkeyes]] in Week 3, and a Week 7 loss to the [[2025 Buffalo Bulls football team|Buffalo Bulls]] by a score of 28–21 after holding a 1 point lead in the final minute prior to the touchdown.
+
+==Offseason==
+{{AmFootball position key modern}}
+===Team departures===
+{| class="wikitable sortable mw-collapsible mw-collapsed"
+{{CollegePrimaryHeader|Name|Position|Notes|team=UMass Minutemen}}
+|-
+|+ class="nowrap"| 2024 UMass graduates
+|-
+|-
+| [[Jakobie Keeney-James]] || WR || Graduated/Declared for [[2025 NFL draft]]
+|-
+| Arsheen Jiles || DB || Graduated/Declared for [[2025 NFL draft]]
+|-
+| Jaelyn Lay || TE || Graduated/Declared for [[2025 NFL draft]]
+|-
+| Dominick Mazotti || TE || Graduated/Declared for [[2025 NFL draft]]
+|-
+| Te'Rai Powell || DB || Graduated/Declared for [[2025 NFL draft]]
+|-
+| Jashon Watkins || DB || Graduated/Returning to UMass. 
+|-
+| Kamren Watkins-Hunter || DB || Graduated/Returning to UMass.
+|-
+| Riley Moore || K || Graduated/Transferred to 
+|-
+| Matt Smith || TE || Graduated/Transferred to [[University of Rhode Island|URI]]
+|-
+| Jalen Stewart || LB || Graduated/Transferred to
+|-
+| Josh Atwood || OL || Graduated
+|-
+| Macklin Ayers || LB || Graduated
+|-
+| John Burton || LB || Graduated
+|-
+| Lake Ellis || DB || Graduated
+|-
+| Sterling Galban || WR || Graduated
+|-
+| Tim Grant-Randall || DL || Graduated
+|-
+| Leonard St. Gourdin || DB || Graduated
+|-
+| Alessandro Houghton || OL || Graduated
+|-
+| Jaylen Hudson || DL || Graduated
+|-
+| Zukudo Igwenagu || DL || Graduated
+|-
+| Gerrell Johnson || LB || Graduated
+|-
+| CJ Kolodziey || K/P || Graduated
+|-
+| Frank Ladson Jr. || WR || Graduated
+|-
+| Jacob Lurie || K || Graduated
+|-
+| Jackson Marx || LS || Graduated
+|-
+| Ethan Mottinger || OL || Graduated
+|-
+| Luke Painton || OL || Graduated
+|-
+| Taisun Phommachanh || QB || Graduated
+|-
+| Etinosa Reuben || DL || Graduated
+|-
+| Brayden Rohme || OL || Graduated
+|-
+| Tyler Rudolph || DB || Graduated
+|-
+| Isaiah Rutherford || DB || Graduated
+|-
+| Myles Turner || LB || Graduated/transferred to Towson
+|}
+
+===Transfer portal===
+14 Massachusetts players elected to enter the NCAA Transfer Portal during or after the 2024 season.<ref>{{cite web|url=https://www.on3.com/college/massachusetts-minutemen/transfer-portal/wire/football/|title=Massachusetts Football Transfer Portal|website=on3.com|access-date=January 10, 2025}}</ref><ref>{{cite web|url=https://247sports.com/college/massachusetts/season/2025-football/transferportal/|title=2025 UMass College Football Transfer Portal|website=247sports.com|access-date=January 10, 2025}}</ref>
+
+{| class="wikitable sortable mw-collapsible mw-collapsed"
+|+ class="nowrap" | Departing transfers
+! Name !! No.!! Pos. !! Height/weight !! Hometown !! New school 
+|-
+| Jalen John || #21 || RB || 5'11", 220 || [[Portland, OR]] || [[Coastal Carolina Chanticleers football|Coastal Carolina]]
+|- 
+| Aaron Beckwith || #44 || DT || 6'4", 300 || [[Germantown, MD]] || [[Temple Owls football|Temple]]
+|-
+| Tyson Watson || #55 || DL || 6'5", 290 || [[Warren, MI]] || [[Campbell Fighting Camels football|Campbell]]  
+|-
+| Matt Smith || #80 || TE || 6'5", 245 || [[Needham, MA]] || [[Rhode Island Rams football|Rhode Island]]
+|-
+| Anthony Simpson || #8 || WR || 5'11", 180 || [[Hartford, CT]] || [[2025 Michigan Wolverines football team|Michigan]]
+|-
+| Ahmad Haston || #5 || QB || 6'0", 200 || [[Palm Beach, FL]] || [[Tennessee Tech Golden Eagles football|Tennessee Tech]]
+|-
+| Ott Eric Ottender || #83 || WR || 5'11", 185 || [[Tallinn|Tallinn, Estonia]] ||  
+|-
+| Kofi Asare || #94 || DE || 6'5", 250 || [[Worcester, MA]] || [[2025 Florida Gators football team|Florida]] 
+|-
+| Jyree Roberts || #36 || LB || 6'1", 230 || [[Erie, PA]] || [[Robert Morris Colonials football|RMU]]
+|-
+| Donta Whack || #25 || RB || 5'11", 205 || [[Sanford, FL]] || Robert Morris 
+|-
+| Riley Moore || #98 || P || 5'10", 190 || [[Goodrich, MI]] || 
+|-
+| Louce Julien || #18 || DL || 6'2", 225 || [[Orange, NJ]] || [[2025 Toledo Rockets football team|Toledo]] 
+|-
+| Jerrod Cameron || #28 || DB || 5'8", 175 || [[Miami, FL]] || 
+|-
+| Brandon McElroy || #88 || DL || 6'5", 301 || [[Pasadena, CA]] ||
+|-
+| Sahnai Swain-Price || #53 || DL || 6'1", 290 || [[Boston, MA]] || [[Rhode Island Rams football|Rhode Island]]
+|-
+|}
+
+{| class="wikitable sortable mw-collapsible mw-collapsed"
+|+ class="nowrap" | Incoming transfers
+! Name !! No.!! Pos. !! Height/weight !! Hometown !! class="unsortable" | Prev. school 
+|-
+| Reece Adkins || #83 || TE || 6'6", 250 || [[Lake Mary, FL]] || [[University of Central Florida|UCF]] 
+|-
+| TJ Magee || #5 || DB || 5'10", 190 || [[Denham Springs, LA]] || [[Davidson College|Davidson]]  
+|-
+| Kendall Bournes || #5 || DB || 6'0", 195 || [[Union Township, Union County, New Jersey|Union, NJ]] || [[Concord University|Concord]]  
+|-
+| Michael Entwistle || #70 || OL || 6'2", 295 || [[Paramus, NJ]] || [[Harvard University|Harvard]]  
+|-
+| Timmy Hinspeter || #44 || LB || 6'1", 230 || [[Ramsey, NJ]] || [[Rutgers University|Rutgers]]  
+|-
+| Malachi Madison || #54 || DL || 6'3", 290 ||  [[Chester, VA]] || [[Virginia Tech]]  
+|-
+| Max Dowling || #87 || TE || 6'6", 240 || [[Buffalo, NY]] || [[UT Martin Skyhawks|UT Martin]]  
+|-
+| Keegan Andrews || #33 || P || 6'3", 250 ||  [[Melbourne, Australia]] || [[Texas A&M]]  
+|-
+| Marcus Lye || #49  || K || 6'1", 210 ||  [[Parkes, New South Wales|Parkes, Australia]] || [[Northern Arizona University|NAU]]  
+|-
+| Shymell Davis || #33 || DT || 6'2", 295 || [[Woolwich, NJ]] || [[University of Maine|Maine]]  
+|-
+| Tyree Kelly || #15 || WR || 6'3", 208 || [[Cairo, GA]] || [[University of South Florida|USF]] 
+|-
+| Alex Geraci || #10 || TE || 6'4", 240 || [[Cornwall-on-Hudson, NY]] || [[Dartmouth College|Dartmouth]] 
+|-
+| Zeraun Daniel || #38 || DB || 6'2", 205 || [[Brooklyn, NY]] || [[Georgetown University|Georgetown]] 
+|-
+| Jovoni Borbon || #47 || LS || 6'0", 190 || [[Sierra Vista, AZ]] || [[McNeese State University|McNeese State]] 
+|-
+| Joshua Nobles || #2 || EDGE || 6'4", 250 || [[Camden, NJ]] || [[Jackson State University|Jackson State]] 
+|-
+| Kyle Brown || #63 || OL || 6'4", 295 || [[Cairo, GA]] || [[Dartmouth College|Dartmouth]] 
+|-
+| Malcolm Greene || #8 || DB || 5'10", 208 || [[Richmond, VA]] || [[University of Virginia|Virginia]] 
+|-
+| Sullivan Weidman || #57 || OL || 6'5", 318 || [[Brookline, MA]] || [[University of West Virginia|West Virginia]] 
+|-
+| David Onuoha || #35 || DE || 6'1", 237 || [[Aberdeen, NJ]] || [[Rutgers University|Rutgers]] 
+|-
+| DD Snyder || #3 || CB || 6'0", 175 || [[Tampa, FL]] || [[Ball State University|Ball State]]
+|-
+| Nick Hawthorne || #5 || EDGE || 6'3", 217 || [[Fort Worth, TX]] || [[Boise State University|Boise State]]
+|-
+| [[Brandon Rose]] || #8 || QB || 6'2", 195 || [[Murrieta, CA]] || [[University of Utah|Utah]]
+|-
+| Grant Jordan || #9 || QB || 6'2", 210 || [[New Orleans, LA]] || [[Yale University|Yale]]
+|-
+| Dean Shaffer || #52 || LB || 6'1", 230 || [[Smithtown, NY]] || [[Yale University|Yale]]
+|-
+| Rocko Griffin || #8 || RB || 5'9", 200 || [[Rincon, GA]] || [[University of Texas at San Antonio|UTSA]]
+|-
+| Timothy Passmore Jr. || #56 || DL || 6'2", 295 || [[Cocoa, FL]] || [[University of Connecticut|UConn]] 
+|-
+| Derek Morris || #99 || K || 6'2", 200 || [[Dayton, OH]] || [[University of California|California]] 
+|-
+| Jake McConnachie || #84 || WR || 6'5", 215 || [[Verona, NJ]] || [[University of Pittsburgh|Pitt]] 
+|-
+| Matthew Ogunniyi || #18 || TE || 6'5", 236 || [[Springdale, MD]] || [[Rutgers University|Rutgers]]
+|-
+|}
+Note: Players with a dash in the new school column have not joined a new team for the 2025 season.
+
+===2025 recruiting class===
+{{College athlete recruit start|9=No|collapse=yes|year=2025}}
+{{College athlete recruit entry
+| recruit      = Jax Markovich
+| position     = TE
+| hometown     = [[Scottsdale, Arizona]]
+| highschool   = [[Horizon High School (Scottsdale, Arizona)|Horizon High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 220
+| 40           = 
+| commitdate   = 7/02/2024
+| On3 stars    = 3
+| 247 stars    = 3
+| espn stars   = 3
+| espn grade   = 73
+| rivals stars = 2
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Zachary Lawrence
+| position     = QB
+| hometown     = [[Matthews, North Carolina]]
+| highschool   = [[David W. Butler High School|Butler High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 200
+| 40           = 
+| commitdate   = 6/25/2024
+| On3 stars    = 3
+| 247 stars    = 
+| espn stars   = 3
+| espn grade   = 73
+| rivals stars = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Anochie Azuakolam
+| position     = S
+| hometown     = [[Cambridge, Massachusetts]]
+| highschool   = [[Buckingham Browne & Nichols School]]
+| feet         = 6
+| inches       = 2
+| weight       = 175
+| 40           = 
+| commitdate   = 6/25/2024
+| On3 stars    = 3
+| 247 stars    = 
+| espn stars   = 
+| espn grade   = NR
+| rivals stars = 2
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jahmale Clark
+| position     = CB
+| hometown     = [[Dayton, Ohio]]
+| highschool   = [[Trotwood-Madison High School]]
+| feet         = 5
+| inches       = 10
+| weight       = 140
+| 40           = 
+| commitdate   = 6/27/2024
+| On3 stars    = 3
+| 247 stars    = 2
+| espn stars   = 
+| espn grade   = NR
+| rivals stars = 2
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Elijah Faulkner
+| position     = RB
+| hometown     = [[Pittsburgh, Pennsylvania]]
+| highschool   = [[Central Catholic High School (Pittsburgh)|Central Catholic High School]]
+| feet         = 5
+| inches       = 10
+| weight       = 190
+| 40           = 
+| commitdate   = 1/28/2025
+| On3 stars    = 
+| 247 stars    = 
+| espn stars   = 
+| espn grade   = NR
+| rivals stars = 
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Gavin Wilson
+| position     = OT
+| hometown     = [[Greenville, South Carolina]]
+| highschool   = [[Greenville Senior High School (Greenville, South Carolina)|Greenville High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 275
+| 40           = 
+| commitdate   = 1/28/2025
+| On3 stars    = 
+| 247 stars    = 
+| espn stars   = 
+| espn grade   = NR
+| rivals stars = 
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Garrett Cooper
+| position     = OT
+| hometown     = [[Delmar, Delaware]]
+| highschool   = [[Delmar High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 280
+| 40           = 
+| commitdate   = 1/28/2025
+| On3 stars    = 
+| 247 stars    = 
+| espn stars   = 
+| espn grade   = NR
+| rivals stars = 
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Elijah Pedro
+| position     = ATH
+| hometown     = [[Olney, Maryland]]
+| highschool   = [[Dr. Henry A. Wise Jr. High School]]
+| feet         = 5
+| inches       = 11
+| weight       = 165
+| 40           = 
+| commitdate   = 1/28/2025
+| On3 stars    = 
+| 247 stars    = 
+| espn stars   = 3
+| espn grade   = 74
+| rivals stars = 2
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Dinos Drossos
+| position     = LB
+| hometown     = [[Tucson, Arizona]]
+| highschool   = [[Salpointe Catholic High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 210
+| 40           = 
+| commitdate   = 2/5/2025
+| On3 stars    = 
+| 247 stars    = 3
+| espn stars   = 
+| espn grade   = 
+| rivals stars = 
+| grayshirt    = 
+}}
+{{College athlete recruit end|9=No|collapse=no|year=2025}}
+
+==Preseason==
+
+The MAC Football Kickoff was held on Thursday, July 24, 2025, at the [[Ford Field]] in [[Detroit, Michigan]] from 9:00 am [[Eastern Time Zone|EDT]] to 1:30 pm EDT.<ref>{{cite web|url=https://www.sportswriters.net/fwaa/2025-media-days|title=2025 Division I FBS Media Days|accessdate=June 28, 2025|website=www.sportswriters.net|publisher=FWAA}}</ref>  
+
+=== Preseason polls ===
+
+====Coaches Poll====
+On July 24 the [[2025 Mid-American Conference football season|MAC]] announced the preseason coaches' poll.<ref>{{cite web|url=https://getsomemaction.com/news/2025/7/21/toledo-selected-as-favorite-in-head-coaches-preseason-football-poll.aspx|title=Toledo Selected as Favorite in Head Coaches Preseason Football Poll|date=July 24, 2025|access-date=July 24, 2025|website=getsomemaction.com|publisher=Mid-American Conference}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]] released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = August 30
+| time = 3:30 p.m.
+| w/l = l
+| opponent = [[2025 Temple Owls football team|Temple]]
+| nonconf = y
+| site_stadium = [[Warren McGuirk Alumni Stadium]]
+| site_cityst = [[Hadley, Massachusetts|Hadley, MA]]
+| tv = [[ESPN+]]
+| score = 10–42
+| attend = 11,565
+}}
+
+|{{CFB schedule entry
+| date = September 6 
+| time = 3:30 p.m.
+| w/l = l
+| opponent = [[2025 Bryant Bulldogs football team|Bryant]]
+| nonconf = y
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 26–27 
+| attend = 3,714
+}}
+
+|{{CFB schedule entry
+| date = September 13
+| time = 7:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Iowa Hawkeyes football team|Iowa]]
+| nonconf = y
+| site_stadium = [[Kinnick Stadium]]
+| site_cityst = [[Iowa City, Iowa|Iowa City, IA]]
+| tv = [[Big Ten Network|BTN]]
+| score = 7–47
+| attend = 69,250
+}}
+
+|{{CFB schedule entry
+| date = September 27
+| time = 7:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Missouri Tigers football team|Missouri]]
+| opprank = 20
+| nonconf = y
+| site_stadium = [[Faurot Field]]
+| site_cityst = [[Columbia, Missouri|Columbia, MO]]
+| tv = [[ESPNU College Football|ESPNU]]
+| score = 6–42
+| attend = 57,321
+}}
+
+|{{CFB schedule entry
+| date = October 4
+| time = 2:30 p.m.
+| w/l = l
+| opponent = [[2025 Western Michigan Broncos football team|Western Michigan]]
+| homecoming = y
+| nonconf = n
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 3–21
+| attend = 10,014
+}}
+
+|{{CFB schedule entry
+| date = October 11
+| time = 2:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Kent State Golden Flashes football team|Kent State]]
+| nonconf = n
+| site_stadium = [[Dix Stadium]]
+| site_cityst = [[Kent, Ohio|Kent, OH]]
+| tv = ESPN+
+| score = 6–42
+| attend = 11,523
+}}
+
+|{{CFB schedule entry
+| date = October 18
+| time = 2:30 p.m.
+| w/l = l
+| opponent = [[2025 Buffalo Bulls football team|Buffalo]]
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPN+
+| score = 21–28
+| attend = 15,242
+}}
+
+|{{CFB schedule entry
+| date = October 25
+| time = 3:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Central Michigan Chippewas football team|Central Michigan]]
+| nonconf = n
+| site_stadium = [[Kelly/Shorts Stadium]]
+| site_cityst = [[Mount Pleasant, Michigan|Mount Pleasant, MI]]
+| tv = ESPN+
+| score = 13–38
+| attend = 20,489
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 4|Tuesday}}
+| time = 7:00 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Akron Zips football team|Akron]]
+| nonconf = n
+| site_stadium = [[InfoCision Stadium–Summa Field]]
+| site_cityst = [[Akron, Ohio|Akron, OH]]
+| tv = [[CBSSN]]
+| score = 10–44
+| attend = 5,046
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 12|Wednesday}}
+| time = 7:00 p.m.
+| w/l = l
+| opponent = [[2025 Northern Illinois Huskies football team|Northern Illinois]]
+| nonconf = n
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPNU
+| score = 3–45
+| attend = 6,155
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 18|Tuesday}}
+| time = 7:00 p.m.
+| w/l = l
+| away = y
+| opponent = [[2025 Ohio Bobcats football team|Ohio]]
+| nonconf = n
+| site_stadium = [[Peden Stadium]]
+| site_cityst = [[Athens, Ohio|Athens, OH]]
+| tv = CBSSN
+| score = 14–42
+| attend = 12,438
+}}
+
+|{{CFB schedule entry
+| date = {{tooltip|November 25|Tuesday}}
+| time = 4:30 p.m.
+| w/l = l
+| opponent = [[2025 Bowling Green Falcons football team|Bowling Green]]
+| nonconf = n
+| site_stadium = Warren McGuirk Alumni Stadium
+| site_cityst = Hadley, MA
+| tv = ESPNU
+| score = 14–45
+| attend = 6,043
+}}
+
+}}
+
+==Game summaries==
+===Temple===
+{{See also|2025 Temple Owls football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center;
+|state=autocollapse
+|title=Game One – Temple Owls (0–0) at UMass Minutemen (0–0) – Game summary
+|date=August 30
+|time=3:30 p.m. [[Eastern Time Zone|EDT]]
+|road='''Owls'''
+|R1=7 |R2=21 |R3=0 |R4=14
+|home=Minutemen
+|H1=10 |H2=0 |H3=0 |H4=0
+|stadium=[[Warren McGuirk Alumni Stadium]] • [[Amherst, Massachusetts]]
+|attendance=11,565
+|weather=Sunny, {{convert|72|F|C}}
+|referee=Matt Packowski
+|TV=[[ESPN+]]
+|TVAnnouncers=Robert Lee, Patrick Murray
+|reference=[https://umassathletics.com/sports/football/stats/2025/temple/boxscore/16141 Box score], [https://umassathletics.com/news/2025/8/30/massachusetts-football-drops-season-opener-to-temple Recap]
+|scoring=
+;First quarter
+*MASS – Rocko Griffin 18-yard run (Derek Morris kick), 11:25. ''Minutemen 7–0. '''Drive: 9 plays, 75 yards, 3:35.'''''
+*TEM – Peter Clarke 21-yard pass from Evan Simon (Carl Hardin kick), 5:02. ''Tied 7–7. '''Drive: 12 plays, 90 yards, 6:18.'''''
+*MASS – Derek Morris 40-yard field goal, 1:11. ''Minutemen 10–7. '''Drive: 9 plays, 53 yards, 3:51.'''''
+;Second quarter
+*TEM – Kajiya Hollawayne 24-yard pass from Evan Simon (Carl Hardin kick), 11:48. ''Owls 14–10. '''Drive: 3 plays, 41 yards, 0:40.'''''
+*TEM – Peter Clarke 29-yard pass from Evan Simon (Carl Hardin kick), 5:40. ''Owls 21–10. '''Drive: 5 plays, 99 yards, 2:08.'''''
+*TEM – Terrez Worthy 13-yard pass from Evan Simon (Carl Hardin kick), 0:59. ''Owls 28–10. '''Drive: 5 plays, 48 yards, 0:35.'''''
+;Third quarter
+*''No scoring plays.''
+;Fourth quarter
+*TEM – Ryder Kusch 3-yard pass from Evan Simon (Carl Hardin kick), 12:39. ''Owls 35–10. '''Drive: 13 plays, 80 yards, 7:09.'''''
+*TEM – Ryder Kusch 2-yard pass from Evan Simon (Carl Hardin kick), 6:26. ''Owls 42–10. '''Drive: 8 plays, 35 yards, 3:57.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Temple Owls|color=white}}"|TEM!!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 24 || 18 
+|-
+| Plays–yards || 65–468 || 62–302 
+|-
+| Rushes–yards || 36–192 || 22–103 
+|-
+| Passing yards || 276 || 199 
+|-
+| Passing: comp–att–int || 22–29–0 || 25–40–1 
+|-
+| Turnovers || 0 || 2 
+|-
+| Time of possession || 33:46 || 26:14
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Temple Owls|color=white}}| Temple
+| Passing
+| [[Evan Simon]]
+| 19/25, 248 yards, 6 TD
+|-
+| Rushing
+| Jay Ducker
+| 19 carries, 128 yards
+|-
+| Receiving
+| Jojo Bermudez
+| 7 receptions, 87 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}| UMass
+| Passing
+| [[Brandon Rose]]
+| 23/38, 193 yards, INT
+|-
+| Rushing
+| Rocko Griffin
+| 10 carries, 94 yards, TD
+|-
+| Receiving
+| Jacquon Gibson
+| 12 receptions, 132 yards
+|}
+{{Clear}}
+
+===Bryant (FCS)===
+{{See also|2025 Bryant Bulldogs football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Two – Bryant Bulldogs (FCS) (0–1) at UMass Minutemen (0–1) – Game summary
+|date=September 6
+|time=3:30 p.m. EDT
+|road='''Bulldogs {{small|(FCS)}}'''
+|R1=0|R2=10|R3=14|R4=3
+|home=Minutemen
+|H1=6|H2=14|H3=3|H4=3
+|stadium=McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance= 3,714
+|weather=Cloudy, {{convert|81|F|C}}
+|referee=David Hergert
+|TV=ESPN+
+|TVAnnouncers=Cooper Boardman (play-by-play) and Tre Watson (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/bryant/boxscore/16142 Box score], [https://umassathletics.com/news/2025/9/6/massachusetts-football-falls-to-bryant-27-26 Recap]
+|scoring=
+;First quarter
+*MASS - Brennan Myer pass intercepted Tyler Martin return for 23 yds for a TD (Derek Morris PAT MISSED), 4:04, ''Minutemen 6–0''.
+;Second quarter
+*MASS – Brandon Hood 13-yard run, 13:06. ''Minutemen 13–0''. '''Drive: 8 plays, 61 yards, 4:30.'''
+*BRY – Bryce Soli 37-yard field goal, 9:18. ''Minutemen 13–3''. '''Drive: 9 plays, 50 yards, 3:41.'''
+*MASS – Grant Jordan 5-yard run, 3:32. ''Minutemen 20–3''. '''Drive: 7 plays, 70 yards, 3:54.'''
+*BRY – Zyheem Collick 9-yard pass from Brennan Myer, 0:48. ''Minutemen 20–10''. '''Drive: 11 plays, 69 yards, 2:37.'''
+;Third quarter
+*BRY – Elijah Elliot 43-yard pass from Brennan Myer, 8:38. ''Minutemen 20–17''. '''Drive: 5 plays, 80 yards, 2:12.'''
+*MASS – Derek Morris 25-yard field goal, 1:34. ''Minutemen 23–17''. '''Drive: 7 plays, 44 yards, 2:08.'''
+*BRY – Zyheem Collick 72-yard pass from Brennan Myer, 0:42. ''Bulldogs 24–23''. '''Drive: 2 plays, 76 yards, 0:45.'''
+;Fourth quarter
+*MASS – Derek Morris 53-yard field goal, 4:11. ''Minutemen 26–24''. '''Drive: 13 plays, 53 yards, 5:13.'''
+*BRY – Bryce Soli 25-yard field goal, 0:00. ''Bulldogs 27–26''. '''Drive: 13 plays, 78 yards, 1:45.'''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Bryant Bulldogs}}"|BRY !!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 25 || 21 
+|-
+| Plays–yards || 70–399 || 67–358
+|-
+| Rushes–yards || 25–81 || 35–101 
+|-
+| Passing yards || 318 || 257
+|-
+| Passing: Comp–Att–Int || 22–45–2 || 20–32–1
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 23:55 || 36:05 
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Bryant Bulldogs}}; text-align:center;"|'''Bryant''' || Passing || Brennan Myer || 22/44, 318 yards, 3 TD, 2 INT 
+|-
+| Rushing || Elijah Elliot  || 11 carries, 47 yards
+|-
+| Receiving || Zyheem Collick || 3 receptions, 94 yards, 2 TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Grant Jordan || 13/22, 205 yards, INT
+|-
+| Rushing || Brand Hood || 11 carries, 39 yards,  TD
+|-
+| Receiving || Jacquon Gibson || 7 receptions, 89 yards
+|}
+{{Clear}}
+
+===at Iowa===
+{{See also|2025 Iowa Hawkeyes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Three – UMass Minutemen (0–2) at Iowa Hawkeyes (1–1) – Game summary
+|date=September 13
+|time=7:30 p.m. EDT / 6:30 p.m. [[Central Time Zone|CDT]]
+|road=Minutemen
+|R1=0|R2=7|R3=0|R4=0
+|home='''Hawkeyes'''
+|H1=20|H2=10|H3=10|H4=7
+|stadium=[[Kinnick Stadium]] • [[Iowa City, Iowa]]
+|attendance=69,250
+|weather=Sunny, {{convert|93|F|C}}
+|referee=Jeff Servinski
+|TV=[[Big Ten Network|BTN]]
+|TVAnnouncers=[[Mark Followill]] (play-by-play), [[Anthony Herron]] (analyst), and Dannie Rogers (sideline)
+|reference=[https://umassathletics.com/sports/football/stats/2025/iowa/boxscore/16143 Box score], [https://umassathletics.com/news/2025/9/13/massachusetts-football-falters-at-iowa Recap]
+|scoring=
+;First quarter
+*IOWA - Seth Anderson 20-yard pass from Mark Gronowski (Drew Stevens kick), 13:29. ''Hawkeyes 7–0. '''Drive: 3 plays, 68 yards, 1:25.'''''
+*IOWA - Seth Anderson 3-yard pass from Mark Gronowski (Drew Stevens kick missed), 7:41. ''Hawkeyes 13–0. '''Drive: 7 plays, 39 yards, 3:32.'''''
+*IOWA - Kaden Wetjen 20-yard run (Drew Stevens kick), 2:08. ''Hawkeyes 20–0. '''Drive: 7 plays, 52 yards, 3:25.'''''
+;Second quarter
+*MASS - Grant Jordan 6-yard run (Derek Morris kick), 11:50. ''Hawkeyes 20–7. '''Drive: 4 plays, 21 yards, 2:20.'''''
+*IOWA - Drew Stevens 54-yard field goal, 9:50. ''Hawkeyes 23–7. '''Drive: 6 plays, 30 yards, 1:53.'''''
+*IOWA - Mark Gronowski 13-yard run (Drew Stevens kick), 0:26. ''Hawkeyes 30–7. '''Drive: 7 plays, 49 yards, 1:02.'''''
+;Third quarter
+*IOWA - Kaden Wetjen 95-yard punt return (Drew Stevens kick), 2:21. ''Hawkeyes 37–7.''
+*IOWA - Drew Stevens 27-yard field goal, 2:58. ''Hawkeyes 40–7. '''Drive: 16 plays, 61 yards, 8:11.'''''
+;Fourth quarter
+*IOWA - KJ Parker 2-yard pass from Hank Brown (Drew Stevens kick), 11:04. ''Hawkeyes 47–7. '''Drive: 10 plays, 57 yards, 4:05.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS!!style="{{CollegePrimaryStyle|Iowa Hawkeyes}}"|IOWA
+|-
+| First downs || 8 || 22
+|-
+| Plays–yards || 49–119 || 71–435
+|-
+| Rushes–yards || 27–26 || 40–201
+|-
+| Passing yards || 93 || 234
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 13–22–0 || 21–31–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 27:56 || 32:04
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 4/8, 56 yards
+|-
+| Rushing || Rocko Griffin || 10 carries, 28 yards
+|-
+| Receiving || Jacquon Gibson || 5 receptions, 37 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Iowa Hawkeyes}}; text-align:center;"|'''Iowa''' || Passing || [[Mark Gronowski]] || 16/24, 179 yards, 2 TD
+|-
+| Rushing || Nathan McNeil || 10 carries, 56 yards
+|-
+| Receiving || Sam Phillips || 3 receptions, 75 yards
+|}
+{{Clear}}
+
+===at No. 20 Missouri===
+{{See also|2025 Missouri Tigers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Four – UMass Minutemen (0–3) at No. 20 Missouri Tigers (4–0) – Game summary
+|date=September 27
+|time=7:30 p.m. EDT / 6:30 p.m. CDT
+|road=Minutemen
+|R1=6|R2=0|R3=0|R4=0
+|home='''No. 20 Tigers'''
+|H1=14|H2=7|H3=14|H4=7
+|stadium=[[Faurot Field]] • [[Columbia, Missouri]]
+|attendance=57,321
+|weather=Sunny, {{convert|81|F|C}}
+|referee=Steve Marlowe
+|TV=[[ESPNU College Football|ESPNU]]
+|TVAnnouncers=Courtney Lyle (play-by-play) and [[Rene Ingoglia]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/missouri/boxscore/16144 Box score], [https://umassathletics.com/news/2025/9/27/football-falls-to-no-20-19-missouri-on-the-road Recap]
+|scoring=
+;First quarter
+*(10:12) MIZ: Jamal Roberts 9-yard run (Robert Meyer Kick). (''Drive: 7 plays, 68 yards, 3:24; '''Missouri 7–0''''')
+*(4:31) MASS: Max Dowling 2-yard pass from AJ Hairston (Derek Morris kick BLOCKED). (''Drive: 6 plays, 21 yards, 1:53; '''Missouri 7–6''''')
+*(0:35) MIZ: Ahmad Hardy 5-yard run (Robert Meyer Kick). (''Drive: 8 plays, 56 yards, 3:47; '''Missouri 14–6''''')
+;Second quarter
+*(4:45) MIZ: Ahmad Hardy 1-yard run (Robert Meyer Kick). (''Drive: 14 plays, 89 yards, 7:31; '''Missouri 21–6''''')
+;Third quarter
+*(11:33) MIZ: Ahmad Hardy 16-yard run (Robert Meyer Kick). (''Drive: 7 plays, 66 yards, 3:27; '''Missouri 28–6''''')
+*(0:56) MIZ: Brett Norfleet 9-yard pass from Beau Pribula (Robert Meyer Kick). (''Drive: 2 plays, 8 yards, 0:38; '''Missouri 35–6''''')
+;Fourth quarter
+*(13:09) MIZ: Tavorus Jones 3-yard run (Robert Meyer Kick). (''Drive: 5 plays, 37 yards, 2:11; '''Missouri 42–6''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS!!style="{{CollegePrimaryStyle|Missouri Tigers}}"|MIZ
+|-
+| First downs || 9 || 31 
+|-
+| Plays–yards || 55–124 || 84–521
+|-
+| Rushes–yards || 16–19 || 52–268
+|-
+| Passing yards || 105 || 253 
+|-
+| Passing: comp–att–int || 14–39–1 || 27–32–1
+|-
+| Turnovers || 1 || 1 
+|-
+| Time of possession || 21:17 || 38:43 
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}| Massachusetts 
+| Passing
+| AJ Hairston
+| 11/31, 75 yards, TD, INT
+|-
+| Rushing
+| Rocko Griffin
+| 5 carries, 23 yards
+|-
+| Receiving
+| Jacquon Gibson
+| 6 receptions, 30 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Missouri Tigers}}| Missouri
+| Passing
+| [[Beau Pribula]]
+| 26/29, 241 yards, TD, INT
+|-
+| Rushing
+| [[Ahmad Hardy]]
+| 24 carries, 130 yards, 3 TD
+|-
+| Receiving
+| [[Kevin Coleman Jr.]]
+| 12 receptions, 108 yards
+|}
+{{Clear}}
+
+===Western Michigan===
+{{See also|2025 Western Michigan Broncos football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Five – Western Michigan Broncos (2–3) at UMass Minutemen (0–4) – Game summary
+|date=October 4
+|time=2:30 p.m. EDT
+|road='''Broncos'''
+|R1=0 |R2=7 |R3=7 |R4=7
+|home=Minutemen
+|H1=3 |H2=0 |H3=0 |H4=0
+|stadium=McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=10,014
+|weather= Sunny, {{convert|77|F|C}}
+|referee=Matt Packowski
+|TV=ESPN+
+|TVAnnouncers=Cooper Boardman (play-by-play) and Craig Haubert (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/western-michigan/boxscore/16157 Box score], [https://umassathletics.com/news/2025/10/4/umass-football-drops-mac-opener-21-3-to-western-michigan Recap]
+|scoring=
+;First quarter
+*(9:42) MASS – Derek Morris 36-yard field goal (''Drive: 11 plays, 57 yards, 5:18; '''UMass 3-0''''')
+;Second quarter
+*(9:23) WMU – Michael Brescia 8-yard pass from [[Broc Lowry]], Palmer Domschke kick (''Drive: 5 plays, 72 yards, 2:38; '''Western Michigan 7-3''''')
+;Third quarter
+*(1:26) WMU – Broc Lowry 4-yard run, Palmer Domschke kick (''Drive: 10 plays, 50 yards, 4:24; '''Western Michigan 14-3''''')
+;Fourth quarter
+*(8:04) WMU – Devin Miles 25-yard run, Palmer Domschke kick (''Drive: 11 plays, 87 yards, 5:58; '''Western Michigan 21-3''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Western Michigan Broncos}}"|WMU !!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 23 || 14
+|-
+| Plays–yards || 67–380 || 64–260
+|-
+| Rushes–yards || 42–217 || 29–57
+|-
+| Passing yards || 163 || 203
+|-
+| Passing: Comp–Att–Int || 18–25–0 || 20–35–1
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 32:26 || 27:34
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Western Michigan Broncos}}; text-align:center;"|'''Western Michigan''' || Passing || [[Broc Lowry]] || 18/25, 163 yards, TD
+|-
+| Rushing || Broc Lowry || 15 carries, 92 yards, TD
+|-
+| Receiving || Aveion Chenault || 2 receptions, 51 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 11/18, 131 yards, INT
+|-
+| Rushing || Juwaun Price || 6 carries, 54 yards
+|-
+| Receiving || Jacquon Gibson || 6 receptions, 70 yards
+|}
+{{Clear}}
+
+===at Kent State===
+{{See also|2025 Kent State Golden Flashes football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Six – UMass Minutemen (0–5) at Kent State Golden Flashes (1–4) – Game summary
+|date=October 11
+|time=2:30 p.m. EDT
+|road=Minutemen
+|R1=0 |R2=6 |R3=0 |R4=0
+|home='''Golden Flashes'''
+|H1=14 |H2=7 |H3=21 |H4=0
+|stadium=[[Dix Stadium]] • [[Kent, Ohio]]
+|attendance=11,523
+|weather=Sunny, {{convert|64|F|C}}
+|referee=Rick Warne
+|TV=ESPN+
+|TVAnnouncers=Anthony Lima (play-by-play) and [[Doc Holliday (American football)|Doc Holliday]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/kent-state/boxscore/16158 Box score], [https://umassathletics.com/news/2025/10/11/football-falters-at-kent-state-42-6 Recap]
+|scoring=
+;First quarter
+*KENT – Da'Realyst Clark 91-yard kickoff return (Will Hryszko kick), 14:49. ''Golden Flashes 7–0.''
+*KENT – Sebastian Brown 36-yard pass from [[Dru DeShields]] (Will Hryszko kick), 5:47. ''Golden Flashes 14–0. '''Drive: 6 plays, 84 yards, 2:35.'''''
+;Second quarter
+*MASS – Derek Morris 39-yard field goal, 10:18. ''Golden Flashes 14–3. '''Drive: 22 plays, 54 yards, 7:23.'''''
+*KENT – Dashawn Martin 25-yard pass from Dru DeShields (Will Hryszko kick), 5:41. ''Golden Flashes 21–3. '''Drive: 10 plays, 75 yards, 4:33.'''''
+*MASS – Derek Morris 33-yard field goal, 0:00. ''Golden Flashes 21–6. '''Drive: 9 plays, 84 yards, 1:00.'''''
+;Third quarter
+*KENT – Terik Mulder 10-yard pass from Dru DeShields (Will Hryszko kick), 5:23. ''Golden Flashes 28–6. '''Drive: 16 plays, 80 yards, 6:18.'''''
+*KENT – Ardell Banks 34-yard pass from Dru DeShields (Will Hryszko kick), 4:07. ''Golden Flashes 35–6. '''Drive: 1 play, 34 yards, 0:06.'''''
+*KENT – Jordan Nubin 25-yard run (Will Hryszko kick), 3:22. ''Golden Flashes 42–6. '''Drive: 2 plays, 30 yards, 0:31.'''''
+;Fourth quarter
+*''No scoring plays.''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Kent State Golden Flashes}}"|KENT
+|-
+| First downs || 21 || 17
+|-
+| Plays–yards || 82–271 || 62–330
+|-
+| Rushes–yards || 33–44 || 42–151
+|-
+| Passing yards || 227 || 179
+|-
+| Passing: Comp–Att–Int || 26–49–2 || 12–20–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 30:31 || 29:29
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 26/48, 227 yards, INT
+|-
+| Rushing || Brandon Hood || 10 carries, 36 yards
+|-
+| Receiving || Jake McConnachie || 7 receptions, 67 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Kent State Golden Flashes}}; text-align:center;"|'''Kent State''' || Passing || [[Dru DeShields]] || 10/18, 148 yards, 4 TD
+|-
+| Rushing || Jordan Nubin || 15 carries, 80 yards, TD
+|-
+| Receiving || Dashawn Martin || 3 receptions, 42 yards, TD
+|}
+{{Clear}}
+
+===Buffalo===
+{{See also|2025 Buffalo Bulls football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Seven – Buffalo Bulls (3–3) at UMass Minutemen (0–6) – Game summary
+|date=October 18
+|time=2:30 p.m. EDT
+|road='''Bulls'''
+|R1=3|R2=7|R3=10|R4=8
+|home=Minutemen
+|H1=0|H2=14|H3=7|H4=0
+|stadium=McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=15,242
+|weather=Sunny, {{convert|62|F|C}}
+|referee=Marcel Kerr
+|TV=ESPN+
+|TVAnnouncers=Cooper Boardman (play-by-play) and Forrest Conoly (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/buffalo/boxscore/16159 Box score], [https://umassathletics.com/news/2025/10/18/football-edged-out-by-buffalo Recap]
+|scoring=
+;First quarter
+*BUFF – Jack Howes 23-yard field goal, 4:39. ''Bulls 3–0. '''Drive: 10 plays, 85 yards, 3:52.'''''
+;Second quarter
+*MASS – Kezion Dia-Johnson 27-yard pass from AJ Hairston (Derek Morris kick), 9:44. ''Minutemen 7–3. '''Drive: 7 plays, 87 yards, 3:14.'''''
+*MASS – Brandon Hood 90-yard run (Derek Morris kick), 4:12. ''Minutemen 14–3. '''Drive: 1 play, 90 yards, 0:13.'''''
+*BUFF – Victor Snow 23-yard pass from Ta'Quan Roberson (Jack Howes kick), 2:55. ''Minutemen 14–10. '''Drive: 5 plays, 75 yards, 1:17.'''''
+;Third quarter
+*BUFF – Terrance Shelton Jr. 1-yard run (Jack Howes kick), 7:02. ''Bulls 17–14. '''Drive: 14 plays, 76 yards, 5:53.'''''
+*MASS – Max Dowling 77-yard pass from AJ Hairston (Derek Morris kick), 5:37. ''Minutemen 21–17. '''Drive: 3 plays, 75 yards, 1:25.'''''
+*BUFF – Jack Howes 47-yard field goal, 0:18. ''Minutemen 21–20. '''Drive: 9 plays, 28 yards, 3:12.'''''
+;Fourth quarter
+*BUFF – Victor Snow 16-yard pass from Ta'Quan Roberson (Ta'Quan Roberson pass to Nik McMillan), 0:19. ''Bulls 28–21. '''Drive: 4 plays, 50 yards, 0:22.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Buffalo Bulls}}"|BUFF !!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 29 || 11
+|-
+| Plays–yards || 85–475 || 58–306
+|-
+| Rushes–yards || 30–72 || 44–187
+|-
+| Passing yards || 403 || 119
+|-
+| Passing: Comp–Att–Int || 36–55–1 || 6–14–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 34:20 || 25:40
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Buffalo Bulls}}; text-align:center;"|'''Buffalo''' || Passing || [[Ta'Quan Roberson]] || 36/55, 403 yards, 2 TD, INT
+|-
+| Rushing || Al-Jay Henderson || 20 carries, 59 yards
+|-
+| Receiving || Nick McMillan || 10 receptions, 119 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 6/14, 119 yards, 2 TD
+|-
+| Rushing || Brandon Hood || 24 carries, 174 yards, TD
+|-
+| Receiving || Max Dowling || 1 reception, 77 yards, TD
+|}
+{{Clear}}
+
+===at Central Michigan===
+{{See also|2025 Central Michigan Chippewas football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Eight – UMass Minutemen (0–7) at Central Michigan Chippewas (4–3) – Game summary
+|date=October 25
+|time=3:30 p.m. EDT
+|road=Minutemen
+|R1=7|R2=3|R3=3|R4=0
+|home='''Chippewas'''
+|H1=21|H2=3|H3=14|H4=0
+|stadium=[[Kelly/Shorts Stadium]] • [[Mount Pleasant, Michigan]]
+|attendance=20,489
+|weather=Cloudy, {{convert|52|F|C}}
+|referee=Andrew Speciale
+|TV=ESPN+
+|TVAnnouncers=Evan Stockton (play-by-play) and [[Reggie Walker (linebacker, born 1986)|Reggie Walker]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/central-michigan/boxscore/16160 Box score], [https://umassathletics.com/news/2025/10/25/football-falls-to-central-michigan-on-the-road Recap]
+|scoring=
+;First quarter
+*(9:48) CMU – Brock Townsend 1-yard run, Cade Graham kick (''Drive: 7 plays, 78 yards, 4:05; '''Central Michigan 7-0''''')
+*(8:05) MASS – Rocko Griffin 43-yard run, Derek Morris kick (''Drive: 5 plays, 75 yards, 1:43; '''7-7''''')
+*(3:59) CMU – Brock Townsend 5-yard run, Cade Graham kick (''Drive: 7 plays, 80 yards, 3:59; '''Central Michigan 14-7''''')
+*(1:19) CMU – Brock Townsend 9-yard run, Cade Graham kick (''Drive: 3 plays, 61 yards, 1:25; '''Central Michigan 21-7''''')
+;Second quarter
+*(10:44) CMU – Cade Graham 29-yard field goal (''Drive: 8 plays, 53 yards, 3:53; '''Central Michigan 24-7''''')
+*(0:00) MASS – Derek Morris 29-yard field goal (''Drive: 14 plays, 69 yards, 1:51; '''Central Michigan 24-10''''')
+;Third quarter
+*(13:07) CMU – Brock Townsend 51-yard pass from Joe Labas, Cade Graham kick (''Drive: 3 plays, 75 yards, 1:53; '''Central Michigan 31-10''''')
+*(7:50) CMU – Nasir Williams 19-yard pass from Joe Labas, Cade Graham kick (''Drive: 7 plays, 58 yards, 4:14; '''Central Michigan 38-10''''')
+*(4:06) MASS – Derek Morris 50-yard field goal (''Drive: 12 plays, 50 yards, 3:44; '''Central Michigan 38-13''''')
+;Fourth quarter
+*''No scoring plays.''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Central Michigan Chippewas}}"|CMU
+|-
+| First downs || 20 || 23
+|-
+| Plays–yards || 77–292 || 66–502
+|-
+| Rushes–yards || 26–116 || 53–279
+|-
+| Passing yards || 176 || 223
+|-
+| Passing: Comp–Att–Int || 21-51-1 || 12-13-0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 22:07 || 37:53
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 21/51, 176 yards, INT
+|-
+| Rushing || Rocko Griffin || 7 carries, 56 yards, TD
+|-
+| Receiving || Kezion Dia-Johnson || 3 receptions, 41 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Central Michigan Chippewas}}; text-align:center;"|'''Central Michigan''' || Passing || Joe Labas || 10/11, 148 yards, 2 TD
+|-
+| Rushing || [[Nahree Biggins]]|| 10 carries, 94 yards
+|-
+| Receiving || Brock Townsend || 2 receptions, 78 yards, TD
+|}
+{{Clear}}
+
+===at Akron===
+{{See also|2025 Akron Zips football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Nine – UMass Minutemen (0–8) at Akron Zips (3–6) – Game summary
+|date={{dow tooltip|November 4, 2025}}
+|time=7:00 p.m. EDT
+|road=Minutemen
+|R1=10|R2=0|R3=0|R4=0
+|home='''Zips'''
+|H1=14|H2=13|H3=10|H4=7
+|stadium=[[InfoCision Stadium–Summa Field]] • [[Akron, Ohio]]
+|attendance=5,046
+|weather=Sunny
+|referee=Billy Williams
+|TV=[[College Football on CBS Sports|CBSSN]]
+|TVAnnouncers=[[Jordan Kent]] (play-by-play) and [[Logan Ryan]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/akron/boxscore/16161 Box score], [https://umassathletics.com/news/2025/11/4/football-drops-midweek-contest-at-akron Recap]
+|scoring=
+;First quarter
+*(14:11) AKR – Kyan Mason 15-yard pass from [[Ben Finley (American football)|Ben Finley]], Matthew Schramm kick (''Drive: 3 plays, 19 yards, 0:42; '''Akron 7–0''''')
+*(8:32) AKR – Israel Polk 13-yard pass from Ben Finley, Matthew Schramm kick (''Drive: 9 plays, 71 yards, 4:42; '''Akron 14–0''''')
+*(5:39) MASS – Magnus von Saldern 1-yard pass from AJ Hairston, Derek Morris kick (''Drive: 6 plays, 70 yards, 2:53; '''Akron 14–7''''')
+*(0:09) MASS – Derek Morris 55-yard field goal (''Drive: 10 plays, 25 yards, 4:16; '''Akron 14–10''''')
+;Second quarter
+*(11:48) AKR – Ben Finley 2-yard run, Matthew Schramm kick (''Drive: 7 plays, 78 yards, 3:13; '''Akron 21–10''''')
+*(2:14) AKR – Jordan Gant 1-yard run (''Drive: 3 plays, 53 yards, 1:02; '''Akron 27–10''''')
+;Third quarter
+*(6:33) AKR – Gage Summers 25-yard fumble recovery, Matthew Schramm kick ('''''Akron 34–10''''')
+*(2:23) AKR – Matthew Schramm 42-yard field goal (''Drive: 8 plays, 36 yards, 2:49; '''Akron 37–10''''')
+;Fourth quarter
+*(12:18) AKR – Jordan Gant 9-yard run, Matthew Schramm kick (''Drive: 2 plays, 13 yards, 0:00; '''Akron 44–10''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS !!style="{{CollegePrimaryStyle|Akron Zips}}"|AKR
+|-
+| First downs || 14 || 25
+|-
+| Plays–yards || 55–169 || 68–467
+|-
+| Rushes–yards || 27–77 || 46–237
+|-
+| Passing yards || 92 || 230
+|-
+| Passing: Comp–Att–Int || 16–28–0 || 14–22–0
+|-
+| Turnovers || 3 || 1
+|-
+| Time of possession || 24:47 || 35:13
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || AJ Hairston || 12/20, 54 yards, TD
+|-
+| Rushing || Grant Jordan || 7 carries, 51 yards
+|-
+| Receiving || Jacquon Gibson || 6 receptions, 35 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Akron Zips}}; text-align:center;"|'''Akron''' || Passing || [[Ben Finley (American football)|Ben Finley]] || 12/20, 197 yards, 2 TD
+|-
+| Rushing || Jordan Gant || 28 carries, 153 yards, 2 TD
+|-
+| Receiving || Marcel Williams || 4 receptions, 104 yards
+|}
+{{Clear}}
+
+===Northern Illinois===
+{{See also|2025 Northern Illinois Huskies football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Ten –  Northern Illinois Huskies (2–7) at UMass Minutemen (0–9) – Game summary
+|date={{dow tooltip|November 12, 2025}}
+|time=7:00 p.m. EST
+|road='''Huskies'''
+|R1=10 |R2=21 |R3=14 |R4=0
+|home=Minutemen
+|H1=0 |H2=0 |H3=0 |H4=3
+|stadium=McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=6,155
+|weather=Sunny, {{convert|38|F|C}}
+|referee=Rich Edwards
+|TV=ESPNU
+|TVAnnouncers=Cooper Boardman (play-by-play) and Craig Haubert (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/northern-illinois/boxscore/16162 Box score], [https://umassathletics.com/news/2025/11/12/massachusetts-football-drops-wednesday-night-matchup-to-northern-illinois Recap]
+|scoring=
+;First quarter
+*(10:41) NIU – Andrew Glass 37-yard field goal (''Drive: 4 plays, 6 yards, 1:36; '''Northern Illinois 3–0''''')
+*(4:53) NIU – Jalen Macon 13-yard run, Andrew Glass kick (''Drive: 11 plays, 66 yards, 5:06; '''Northern Illinois 10–0''''')
+;Second quarter
+*(11:42) NIU – Elijah Porter 67-yard pass from Jalen Macon, Andrew Glass kick (''Drive: 6 plays, 79 yards, 3:14; '''Northern Illinois 17–0''''')
+*(2:29) NIU – Chavon Wright 1-yard run, Andrew Glass kick (''Drive: 11 plays, 68 yards, 5:53; '''Northern Illinois 24–0''''')
+*(1:20) NIU – Jalen Macon 1-yard run, Andrew Glass kick (''Drive: 2 plays, 13 yards, 0:40; '''Northern Illinois 31–0''''')
+;Third quarter
+*(12:05) NIU – Jalen Macon 36-yard run, Andrew Glass kick (''Drive: 6 plays, 73 yards, 2:51; '''Northern Illinois 38–0''''')
+*(8:16) NIU – Gary Givens III 31-yard pass from Brady Davidson, Andrew Glass kick (''Drive: 2 plays, 52 yards, 0:23; '''Northern Illinois 45–0''''')
+;Fourth quarter
+*(6:13) MASS – Derek Morris 44-yard field goal (''Drive: 12 plays, 73 yards, 4:40; '''Northern Illinois 45–3''''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Northern Illinois Huskies|color=white}}"|NIU !!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 22 || 17
+|-
+| Plays–yards || 63–433 || 67–262
+|-
+| Rushes–yards || 55–318 || 25–65
+|-
+| Passing yards || 115 || 197
+|-
+| Passing: Comp–Att–Int || 6–8–0 || 25–42–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 33:41 || 26:19
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Northern Illinois Huskies|color=white}}; text-align:center;"|'''Northern Illinois''' || Passing || Jalen Macon || 3/4, 73 yards, TD
+|-
+| Rushing || Jalen Macon || 12 carries, 98 yards, 3 TD
+|-
+| Receiving || Elijah Porter || 1 reception, 67 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Brandon Rose || 11/20, 101 yards
+|-
+| Rushing || AJ Hairston || 3 carries, 23 yards
+|-
+| Receiving || Jacquon Gibson || 6 receptions, 64 yards
+|}
+{{Clear}}
+
+===at Ohio===
+{{See also|2025 Ohio Bobcats football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Eleven – UMass Minutemen (0–10) at Ohio Bobcats (6–4) – Game summary
+|date={{dow tooltip|November 18, 2025}}
+|time=7:00 p.m. EST
+|road=Minutemen
+|R1=7|R2=0|R3=7|R4=0
+|home='''Bobcats'''
+|H1=7|H2=14|H3=7|H4=14
+|stadium=[[Peden Stadium]] • [[Athens, Ohio]]
+|attendance=12,438
+|weather=Rain
+|referee=Rick Warne
+|TV=CBSSN
+|TVAnnouncers=[[Fran Charles]] (play-by-play) and [[Taylor McHargue]] (analyst)
+|reference=[https://umassathletics.com/sports/football/stats/2025/ohio/boxscore/16163 Box score], [https://umassathletics.com/news/2025/11/18/footballs-falls-at-ohio Recap]
+|scoring=
+;First quarter
+*(12:05) MASS – '''Owen Anderson 10-yard pass from Brandon Rose (Derek Morris Kick)''', ''7 plays, 75 yards, 2:55; '''MASS 7–0'''''
+*(06:03) OHIO – '''Parker Navarro 2-yard run (David Dellenbach kick)''', ''11 plays, 70 yards, 6:00; '''Tied 7–7'''''
+;Second quarter
+*(07:12) OHIO – '''Duncan Brune 13-yard run (David Dellenbach kick)''', ''7 plays, 64 yards, 4:23; '''OHIO 14–7'''''
+*(03:44) OHIO – '''Sieh Bangura 3-yard run (David Dellenbach kick)''', ''5 plays, 27 yards, 2:10; '''OHIO 21–7'''''
+;Third quarter
+*(08:56) MASS – '''Elijah Pedro 9-yard pass from Grant Jordan (Derek Morris Kick)''', ''10 plays, 48 yards, 4:27; '''OHIO 21–14'''''
+*(03:57) OHIO – '''Sieh Bangura 2-yard run (David Dellenbach kick)''', ''10 plays, 73 yards, 4:59; '''OHIO 28–7'''''
+;Fourth quarter
+*(06:03) OHIO – '''Parker Navarro 4-yard run (David Dellenbach kick)''', ''7 plays, 55 yards, 3:39; '''OHIO 35–7'''''
+*(07:12) OHIO – '''Duncan Brune 1-yard run (David Dellenbach kick)''', ''7 plays, 31 yards, 3:56; '''OHIO 42–7'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}"|MASS!!style="{{NCAA color cell|Ohio Bobcats}}"|OHIO
+|-
+| First downs || 17 || 17
+|-
+| Plays–yards || 67–215 || 65–391
+|-
+| Rushes–yards || 39–125 || 57–363
+|-
+| Passing yards || 90 || 28 
+|-
+| Passing: Comp–Att–Int || 15–28–2 || 3–8–0
+|-
+| Turnovers || 3 || 1
+|-
+| Time of possession || 27:17 || 32:43
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing
+| Grant Jordan
+| 10/21, 56 yards, TD, INT
+|-
+| Rushing
+| Brandon Hood
+| 10 carries, 39 yards
+|-
+| Receiving
+| Jacquon Gibson
+| 5 receptions, 21 yards
+|-
+|rowspan=3 style="{{NCAA color cell|Ohio Bobcats}}; text-align:center;"|'''Ohio''' || Passing
+| [[Parker Navarro]]
+| 3/8, 28 yards
+|-
+| Rushing
+| Sieh Bangura
+| 27 carries, 196 yards, 2 TD
+|-
+| Receiving
+| Eian Pugh
+| 1 reception, 19 yards
+|}
+{{Clear}}
+
+===Bowling Green===
+{{See also|2025 Bowling Green Falcons football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|UMass Minutemen|color=white}};text-align:center
+|state=autocollapse
+|title=Game Twelve – Bowling Green Falcons (3–8) at UMass Minutemen (0–11) – Game summary
+|date={{dow tooltip|November 25, 2025}}
+|time=4:30 p.m. EST
+|road='''Falcons'''
+|R1=14|R2=14|R3=7|R4=10
+|home=Minutemen
+|H1=0|H2=14|H3=0|H4=0
+|stadium=McGuirk Alumni Stadium • Hadley, Massachusetts
+|attendance=6,043
+|weather=Cloudy, {{convert|46|F|C}}
+|referee=Andrew Speciale
+|TV=ESPNU
+|TVAnnouncers=[[Bill Spaulding (sportscaster)|Bill Spaulding]] (play-by-play) and Craig Haubert (analyst)
+|reference=
+|scoring=
+;First quarter
+*BGSU – Austyn Dendy 11-yard pass from Hunter Najm (Jackson Kleather kick), 10:18. ''Falcons 7–0. '''Drive: 8 plays, 69 yards, 4:36.'''''
+*BGSU – Brennan Ridley 87-yard pass from Hunter Najm (Jackson Kleather kick), 8:18. ''Falcons 14–0. '''Drive: 2 plays, 90 yards, 0:42.'''''
+;Second quarter
+*BGSU – Austyn Dendy 8-yard run (Jackson Kleather kick), 13:43. ''Falcons 21–0. '''Drive: 2 plays, 11 yards, 0:37.'''''
+*BGSU – Blane Cleaver 4-yard pass from Hunter Najm (Jackson Kleather kick), 9:44. ''Falcons 28–0. '''Drive: 5 plays, 32 yards, 2:27.'''''
+*MASS – Reece Adkins 20-yard pass from Grant Jordan (Derek Morris kick), 3:30. ''Falcons 28–7. '''Drive: 13 plays, 73 yards, 6:08.'''''
+*MASS – Max Dowling 2-yard pass from Grant Jordan (Derek Morris kick), 0:29. ''Falcons 28–14. '''Drive: 8 plays, 80 yards, 1:11.'''''
+;Third quarter
+*BGSU – Austyn Dendy 24-yard run (Jackson Kleather kick), 0:41. ''Falcons 35–14. '''Drive: 4 plays, 33 yards, 2:08.'''''
+;Fourth quarter
+*BGSU – Jackson Kleather 42-yard field goal, 7:38. ''Falcons 38–14. '''Drive: 8 plays, 33 yards, 5:11.'''''
+*BGSU – PaSean Wimberly 1-yard run (Jackson Kleather kick), 1:56. ''Falcons 45–14. '''Drive: 7 plays, 55 yards, 4:38.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Bowling Green Falcons}}"|BGSU !!style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"|MASS
+|-
+| First downs || 19 || 16
+|-
+| Plays–yards || 57–406 || 64–292
+|-
+| Rushes–yards || 48–278 || 29–69
+|-
+| Passing yards || 128 || 223
+|-
+| Passing: Comp–Att–Int || 7–9–0 || 22–35–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 32:35 || 27:25
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Bowling Green Falcons}}; text-align:center;"|'''Bowling Green''' || Passing || [[Hunter Najm]] || 7/9, 128 yards, 3 TD
+|-
+| Rushing || Austyn Dendy || 22 carries, 115 yards, 2 TD
+|-
+| Receiving || Brennan Ridley || 1 reception, 87 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}; text-align:center;"|'''UMass''' || Passing || Grant Jordan || 22/35, 223 yards, 2 TD
+|-
+| Rushing || Elijah Faulkner || 8 carries, 36 yards
+|-
+| Receiving || Jacquon Wilson || 10 receptions, 138 yards
+|}
+{{Clear}}
+
+==Personnel==
+===Roster===  
+{{American football roster/Header|year=2025|team=UMass Minutemen|teamcolors=y
+|offensive_players=
+{{American football roster/Player|first=Kenyon |last=Massey|num=0|pos=WR|class=Fr|rs=y}}
+{{American football roster/Player|first=Brandon|last=Rose|num=1|pos=QB|class=Jr|rs=y|link=y}}
+{{American football roster/Player|first=Jacquon|last=Gibson|num=2|pos=WR|class=Jr|rs=y|note=C}}
+{{American football roster/Player|first=Elijah|last=Pedro|num=3|pos=WR|class=Fr}}
+{{American football roster/Player|first=Da'Marion|last=Alberic|num=4|pos=RB|class=Fr|rs=y}}
+{{American football roster/Player|first=Tyree|last=Kelly|num=5|pos=WR|class=Jr}}
+{{American football roster/Player|first=Savion|last=Robinson|num=6|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|first=Jake|last=McConnachie|num=7|pos=WR|class=Sr|rs=y}}
+{{American football roster/Player|first=AJ|last=Hairston|num=8|pos=QB|class=Fr|rs=y}}
+{{American football roster/Player|first=Grant|last=Jordan|num=9|pos=QB|class=Gr}}
+{{American football roster/Player|first=T.Y.|last=Harding|num=10|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|first=Max|last=Dowling|num=11|pos=TE|class=Jr|rs=y}}
+{{American football roster/Player|first=Donnie|last=Gray|num=12|pos=WR|class=Gr}}
+{{American football roster/Player|first=Will|last=Perry|num=13|pos=QB|class=Fr|rs=y}}
+{{American football roster/Player|first=Kezion|last=Dia-Johnson|num=14|pos=WR|class=Fr|rs=y}}
+{{American football roster/Player|first=Jenoa|last=Alford|num=15|pos=WR|class=Fr}}
+{{American football roster/Player|first=Dallas|last=Elliott|num=17|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|first=Matt|last=Ogunniyi|num=18|pos=TE|class=Fr|rs=y}}
+{{American football roster/Player|first=Zachary|last=Lawrence|num=19|pos=QB|class=Fr}}
+{{American football roster/Player|first=Godson|last=Ofonagoro|num=20|pos=RB|class=Fr|rs=y}}
+{{American football roster/Player|first=Cookie|last=Desiderio|num=22|pos=RB|class=So|rs=y}}
+{{American football roster/Player|first=Elijah|last=Faulkner|num=23|pos=RB|class=Fr}}
+{{American football roster/Player|first=Rocko|last=Griffin|num=24|pos=RB|class=Jr|rs=y|note=C}}
+{{American football roster/Player|first=Brandon|last=Hood|num=26|pos=RB|class=Fr|rs=y}}
+{{American football roster/Player|first=Juwaun|last=Price|num=28|pos=RB|class=Gr}}
+{{American football roster/Player|first=Gavin|last=Wilson|num=50|pos=OL|class=Fr}}
+{{American football roster/Player|first=Mao|last=Glynn II|num=54|pos=OL|class=Sr|rs=y}}
+{{American football roster/Player|first=Benjamin|last=Roy Jr.|num=55|pos=OL|class=Sr|rs=y}}
+{{American football roster/Player|first=Sullivan|last=Weidman|num=56|pos=OL|class=Jr|rs=y}}
+{{American football roster/Player|first=Garrett|last=Cooper|num=57|pos=OL|class=Fr}}
+{{American football roster/Player|first=Bradley|last=Kamga|num=62|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Kyle|last=Brown|num=63|pos=OL|class=Gr}}
+{{American football roster/Player|first=Peyton|last=Miller|num=64|pos=OL|class=So|rs=y}}
+{{American football roster/Player|first=Brock |last=Taylor|num=69|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Michael|last=Entwistle|num=70|pos=OL|class=Gr}}
+{{American football roster/Player|first=Luke|last=Painton|num=72|pos=OL|class=Gr}}
+{{American football roster/Player|first=Zachary|last=Franks|num=73|pos=OL|class=Gr}}
+{{American football roster/Player|first=Tanner |last=Burlingame|num=75|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Riley |last=Bloch|num=76|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|first=Jaxon|last=King|num=77|pos=OL|class=Jr|rs=y}}
+{{American football roster/Player|first=Ryan|last=Mosesso|num=79|pos=OL|class=Sr|rs=y}}
+{{American football roster/Player|first=Reece|last=Adkins|num=83|pos=TE|class=Gr}}
+{{American football roster/Player|first=Magnus|last=Von Saldern|num=85|pos=TE|class=Jr|rs=y}}
+{{American football roster/Player|first=Jax|last=Markovich|num=86|pos=TE|class=Fr}}
+{{American football roster/Player|first=Owen|last=Anderson|num=87|pos=TE|class=Jr|rs=y}}
+{{American football roster/Player|first=John|last=Condakes|num=88|pos=TE|class=Fr|rs=y}}
+
+
+|defensive_players=
+{{American football roster/Player|first=Derrieon|last=Craig|num=0|pos=LB|class=Sr|note=C}}
+{{American football roster/Player|first=Malcom|last=Greene|num=1|pos=DB|class=Gr}}
+{{American football roster/Player|first=Joshua|last=Nobles|num=2|pos=DL|class=Sr}}
+{{American football roster/Player|first=Kendall|last=Bournes|num=3|pos=S|class=Jr}}
+{{American football roster/Player|first=DD|last=Synder|num=4|pos=S|class=Sr|rs=y}}
+{{American football roster/Player|first=Tyler|last=Martin|num=5|pos=LB|class=Jr|rs=y}}
+{{American football roster/Player|first=Jeremiah|last=McGill|num=6|pos=S|class=Jr|rs=y}}
+{{American football roster/Player|first=TJ|last=Magee|num=7|pos=CB|class=Jr|rs=y}}
+{{American football roster/Player|first=David|last=Onouha|num=9|pos=DL|class=Jr|rs=y}}
+{{American football roster/Player|first=Zakudo|last=Igwenagu|num=10|pos=DL|class=Sr|rs=y}}
+{{American football roster/Player|first=Tim|last=Grant-Randall|num=11|pos=DL|class=Gr}}
+{{American football roster/Player|first=Brennen|last=Bailey|num=12|pos=CB|class=So|rs=y}}
+{{American football roster/Player|first=Raheim|last=Sexil|num=13|pos=CB|class=Fr|rs=y}}
+{{American football roster/Player|first=Ryan|last=Barnes|num=14|pos=DB|class=Sr|rs=y}}
+{{American football roster/Player|first=Aquan|last=Robinson|num=15|pos=DE|class=Sr|rs=y}}
+{{American football roster/Player|first=Marques|last=White|num=16|pos=DL|class=Gr}}
+{{American football roster/Player|first=Jerry|last=Washington|num=17|pos=DL|class=Fr}}
+{{American football roster/Player|first=Drossos|last=Dinos|num=18|pos=LB|class=Fr}}
+{{American football roster/Player|first=Rashad|last=Henry|num=19|pos=LB|class=So|rs=y}}
+{{American football roster/Player|first=Keith|last=Sarkodieh|num=20|pos=S|class=Fr|rs=y}}
+{{American football roster/Player|first=Nick|last=Hawthorne|num=22|pos=LB|class=Fr|rs=y}}
+{{American football roster/Player|first=Jahmale|last=Clark|num=23|pos=CB|class=Fr}}
+{{American football roster/Player|first=Kamren|last=Watkins-Hunter|num=24|pos=CB|class=Sr|rs=y}}
+{{American football roster/Player|first=Anochie|last=Azuakolam Jr.|num=25|pos=S|class=Fr}}
+{{American football roster/Player|first=Michael|last=Pangaro|num=27|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|first=Zachary|last=Ferris|num=29|pos=LB|class=Gr}}
+{{American football roster/Player|first=Donovan|last=Dyson|num=30|pos=LB|class=So|rs=y}}
+{{American football roster/Player|first=Jose|last=Touron|num=32|pos=CB|class=Fr|rs=y}}
+{{American football roster/Player|first=Erik|last=Hehl|num=33|pos=DL|class=Jr|rs=y}}
+{{American football roster/Player|first=Payton|last=Andrade|num=34|pos=LB|class=So|rs=y}}
+{{American football roster/Player|first=David|last=Timson|num=36|pos=LB|class=Fr}}
+{{American football roster/Player|first=Zeraun|last=Daniel|num=38|pos=S|class=Jr}}
+{{American football roster/Player|first=Timmy|last=Hinspeter|num=44|pos=LB|class=Jr|rs=y}}
+{{American football roster/Player|first=Kyle|last=Ott|num=45|pos=LB|class=Jr|rs=y}}
+{{American football roster/Player|first=Shambre|last=Jackson|num=49|pos=DL|class=Sr|rs=y}}
+{{American football roster/Player|first=Dean|last=Shaffer|num=52|pos=LB|class=Gr}}
+{{American football roster/Player|first=Malachi|last=Madison|num=54|pos=DL|class=Jr|rs=y}}
+{{American football roster/Player|first=Jaden|last=Wiggins|num=55|pos=DL|class=So|rs=y}}
+{{American football roster/Player|first=Tim|last=Passmore Jr.|num=90|pos=DL|class=Jr|rs=y}}
+{{American football roster/Player|first=Shymell|last=Davis|num=91|pos=DT|class=Sr|rs=y|note=C}}
+{{American football roster/Player|first=Romando|last=Johnson|num=92|pos=DL|class=Fr}}
+{{American football roster/Player|first=Jermaine|last=Wiggins Jr.|num=97|pos=DL|class=Jr|rs=y}}
+
+
+|special_teams_players=
+{{American football roster/Player|first=James|last=Horton|num=39|pos=LS|class=Fr|rs=y}}
+{{American football roster/Player|first=Edward|last=Phillipson|num=43|pos=P|class=Fr}}
+{{American football roster/Player|first=Marcus|last=Lye|num=46|pos=PK|class=Sr}}
+{{American football roster/Player|first=Jovoni|last=Borbon|num=47|pos=LS|class=Gr|note=C}}
+{{American football roster/Player|first=Bennett|last=Abbe|num=94|pos=PK|class=Sr|rs=y}}
+{{American football roster/Player|first=Keegan|last=Andrews|num=98|pos=P|class=Sr|note=C}}
+{{American football roster/Player|first=Derek|last=Morris|num=99|pos=PK|class=So}}
+}}
+
+{{American football roster/Footer|roster_url=https://umassathletics.com/sports/football/roster/2025|accessdate=August 17, 2025
+|head_coach=
+*[[Joe Harasymiak]]
+|asst_coach=
+*[[Mike Bajakian]]<br>{{small|Offensive coordinator}}
+*Jared Keyte<br>{{small|Defensive coordinator}}
+*Joe Castellitto<br>{{small|Special teams coordinator}}
+*[[Kurt Anderson (American football)|Kurt Anderson]]<br>{{small|Offensive line}}
+*Nyeem Wartman-White<br>{{small|Defensive line}}
+*Jeremy Larkin<br>{{small|Running backs}}
+*Jordan Hogan<br>{{small|Wide receivers}}
+*Matt Layman<br>{{small|Tight ends}}
+*Garrett Gillick<br>{{small|Linebackers}}
+*Donald Celiscar<br>{{small|Defensive backs}}
+*[[Jim Reid (American football)|Jim Reid]]<br>{{small|Senior Offensive Analyst}}
+
+}}
+
+===Coaching staff===
+Since December 4, 2024, the head coach of the UMass Minutemen has been Joe Harasymiak. He heads a staff of eleven assistant coaches, two graduate assistants, and numerous other support staff.<ref>{{cite web |publisher=[[ESPN]] |last=Thamel |first=Pete |url=https://www.espn.com/college-football/story/_/id/42773277/sources-umass-hire-joe-harasymiak-football-coach |title=UMass hires Rutgers DC Joe Harasymiak as football coach |date=December 4, 2024}}</ref>
+
+{| class="wikitable"
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Name
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Position
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Seasons at UMass
+! style="{{CollegePrimaryStyle|UMass Minutemen|color=white}}"| Alma mater
+|-
+|[[Joe Harasymiak]]
+|Head Coach
+|align=center|1
+|[[Springfield College]] (2007)
+|-
+|[[Mike Bajakian]]
+|Offensive coordinator/Quarterbacks
+|align=center|1
+|[[Williams College]]
+|-
+|[[Jared Keyte]]
+|Defensive coordinator
+|align=center|1 
+|[[Utica University]] (2012)
+|-
+|[[Kurt Anderson (American football)|Kurt Anderson]]
+|Offensive line
+|align=center|1
+|[[University of Michigan|Michigan]] (2001)
+|-
+|Jeremy Larkin
+|Running backs
+|align=center|1
+|[[Northwestern University|Northwestern]] (2018)
+|-
+|Jordan Hogan
+|Wide receivers
+|align=center|1
+|[[SUNY Brockport]]
+|-
+|Matt Layman
+|Tight Ends
+|align=center|7
+|[[Mars Hill University]]
+|-
+|Nyeem Wartman-White
+|Defensive line 
+|align=center|1
+|[[Penn State]] (2016)
+|-
+|Garrett Gillick
+|Linebackers
+|align=center|1
+|[[University of Maine|UMaine]] (2000)
+|-
+|Tre' Bell
+|Defensive backs
+|align=center|1
+|[[University of Connecticut|UConn]] (2018)
+|-
+|Joe Castellitto
+|Special teams coordinator
+|align=center|1
+|[[Utica University]] (2017)
+|-
+|[[Jim Reid (American football)|Jim Reid]]
+|Analyst
+|align=center|20
+|[[University of Maine|UMaine]] (1972)
+|-
+|Drew Belcher 
+|Offensive Analyst / QBs
+|align=center|1
+|[[University of Maine|UMaine]] (2019)
+|-
+|Jake Lane
+|Defensive Analyst
+|align=center|1
+|[[University of Massachusetts Amherst|UMass]] (2022)
+|-
+|Kayon Whitaker 
+|Defensive Analyst
+|align=center|1
+|[[University of Maine|UMaine]] (2019)
+|-
+|Jake Fire
+|Defensive Grad. Assistant
+|align=center|1
+|[[University of Rhode Island|URI]] (2022)
+|-
+|Joey Rahal
+|Special teams Grad. Assistant
+|align=center|1
+|[[University of Central Florida|UCF]]
+|-
+|}
+
+===Support Staff===
+{| class="wikitable" style="font-size: 95%;"
+|-
+{{CollegePrimaryHeader|team=UMass Minutemen|Name|Position|Years at UMass|Alma mater}}
+|-
+| Tim Silvernail || Assistant AD of Football Administration || 2024 || University of Massachusetts (2014)
+|-
+| Rory Pommerening || General Manager || - || [[University of North Carolina]] (2008)
+|-
+| George Green || Head Performance Coach || 2025 || [[Springfield College]] (2008)
+|-
+| Thomas Bacchia || Sports Performance Coach || - || 
+|-
+| Ed Sykes || Sports Performance Coach || - || 
+|-
+| Bill Sisler || Video Coordinator  || 18th || [[James Madison University]] (1995)
+|-
+| Michaela Day || Head Athletic Trainer || 2023 || [[Merrimack College]] (2020)
+|-
+| Elizabeth Fuller || Assistant Athletic Trainer || 2023 || [[University of New England (United States)|University of New England]]
+|-
+| Patrick Griffin || Assistant Athletic Trainer ||  2023  || [[Plymouth State]] (2019)
+|-
+| Kevin Juszynski  || Director of Football Operations || 2025 || [[Penn State]]
+|-
+| Ben Hodges || Director Of Football Team Services  || -  || 
+|-
+| Tess Abbott || Director of On-Campus Recruiting & Administrative Operations ||  - || 
+|-
+| Spencer Wright || Equipment Assistant || - ||
+|-
+|}
+
+==References==
+{{Reflist}}
+
+{{UMass Minutemen football navbox}}
+
+[[Category:2025 Mid-American Conference football season|UMass]]
+[[Category:UMass Minutemen football seasons]]
+[[Category:2025 in sports in Massachusetts|UMass Minutemen football]]
+[[Category:College football winless seasons]]

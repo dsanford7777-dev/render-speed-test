@@ -1,0 +1,2675 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=December 2025}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2026
+| team = Georgia Bulldogs
+| sport = football
+| image = Georgia Athletics logo.svg
+| image_size = 150
+| conference = [[Southeastern Conference]]
+| short_conf = SEC
+| CoachRank = 1
+| APRank = 1
+| CFPRank = 1
+| record = 12–1
+| conf_record = 8–1
+| head_coach = [[Kirby Smart]]
+| hc_year = 11th
+| off_coach = [[Mike Bobo]]
+| oc_year = 12th
+| off_scheme = [[Spread offense|Pro spread]]
+| def_coach = [[Glenn Schumann]]
+| dc_year = 8th
+| codef_coach1 = [[Travaris Robinson]]
+| codc1_year = 3rd
+| def_scheme = [[3–4 defense|3–4]]
+| captain = 
+| stadium = [[Sanford Stadium]]
+| champion = SEC champion
+| conf_champ = [[2026 SEC Championship Game|SEC Championship Game]]
+| conf_champ_result = W 34–17 vs. [[2026 Texas Longhorns football team|Texas]]
+| bowl = [[2027 Peach Bowl|Peach Bowl (CFP Quarterfinal)]] 
+| bowl_result = vs. [[2026 BYU Cougars football team|BYU]]/[[2026 Indiana Hoosiers football team|Indiana]]
+| uniform = [[File:Georgia bulldogs football unif.png|200px]]
+}}
+{{2026 Southeastern Conference football standings}}
+The '''2026 Georgia Bulldogs football team''' represents the [[University of Georgia]] as a member of the [[Southeastern Conference]] (SEC) during the [[2026 NCAA Division&nbsp;I FBS football season]]. The team is led by eleventh-year head coach [[Kirby Smart]] and plays home games at [[Sanford Stadium]].
+
+Georgia entered the season ranked No.{{nbsp}}3 in both the [[2026 NCAA Division I FBS football rankings|AP]] and Coaches polls.<ref>{{Cite web |last=Kule |first=Ben |date=2026-08-17 |title=Georgia football enters at No. 3 in Preseason AP Poll, topping SEC |url=https://www.redandblack.com/sports/georgia-football-enters-at-no-3-in-preseason-ap-poll-topping-sec/article_d6952853-33f1-4668-948f-1b0ddf2f0869.html |access-date=2026-09-10 |website=The Red & Black |language=en}}</ref> The Bulldogs opened the season with two non-conference games, defeating [[2026 Tennessee State Tigers football team|Tennessee State]] 63–3 and [[2026 Western Kentucky Hilltoppers football team|Western Kentucky]] 70–20.<ref>{{Cite web |title=Georgia handles business in season-opening win over Tennessee State |url=https://www.ajc.com/sports/2026/09/georgia-football-handles-business-record-heat-in-win-season-opening-victory/ |access-date=2026-09-10 |website=ajc |language=en}}</ref> Following the win over Tennessee State, Georgia rose to No.{{nbsp}}2 in the AP Poll. In their SEC opener, the Bulldogs defeated [[2026 Arkansas Razorbacks football team|Arkansas]] 45–17 on the road, then beat [[2026 Oklahoma Sooners football team|Oklahoma]] 41–13 in their first meeting as conference opponents and [[2026 Vanderbilt Commodores football team|Vanderbilt]] 38–14.<ref>{{Cite web |title=In SEC opener, Georgia skewers Arkansas 45-17 at Razorback Stadium |url=https://www.ajc.com/sports/2026/09/georgia-skewers-arkansas-45-17-at-razorback-stadium/ |access-date=2026-09-19 |website=ajc |language=en}}</ref><ref>{{Cite web |date=2026-09-26 |title=OU football trounced by Georgia as John Mateer turnovers doom Sooners |url=https://www.oklahoman.com/story/sports/college/sooners/2026/09/26/oklahoma-georgia-game-score-live-updates-highlights-college-football-week-4--live/91953332007/ |access-date=2026-09-27 |website=The Oklahoman |language=en-US}}</ref> Georgia remained ranked No.{{nbsp}}2 through Week{{nbsp}}5. The Bulldogs' game against No.{{nbsp}}6 [[2026 Alabama Crimson Tide football team|Alabama]] was their first against a ranked opponent, and Georgia won 20–17, rising to No.{{nbsp}}1 the next day. Georgia's undefeated season came to an end the following week with a 27–24 loss to [[2026 Auburn Tigers football team|Auburn]] in the [[Deep South's Oldest Rivalry]], marking the Bulldogs' first defeat to the Tigers since 2017.<ref>{{Cite web |last=Schlabach |first=Mark |date=2026-10-17 |title=Auburn stuns No. 1 Georgia after QB Gunner Stockton's fumble leads to winning FG |url=https://www.espn.com/college-football/story/_/id/50205292/auburn-stuns-georgia-stockton-fumble-dooms-bulldogs |access-date=2026-11-01 |website=ESPN |language=en}}</ref> 
+
+Following a bye week, Georgia bounced back with a 27–8 victory over No. 17 [[2026 Florida Gators football team|Florida]] in Atlanta.<ref>{{Cite web |date=2026-10-31 |title=Georgia defeats Florida in Atlanta edition of rivalry matchup |url=https://www.ajc.com/sports/2026/10/georgia-florida-football-game-score/ |access-date=2026-11-01 |website=ajc |language=en}}</ref> The Bulldogs then traveled to Oxford and routed No. 10 [[2026 Ole Miss Rebels football team|Ole Miss]] 42–7 before returning home to defeat No. 22 [[2026 Missouri Tigers football team|Missouri]] 48–21.<ref>{{Cite web |last=Journal |first=MICHAEL KATZ Daily |date=2026-11-07 |title=No. 2 Georgia crushes No. 10 Ole Miss |url=https://www.djournal.com/sports/college/ole-miss/no-2-georgia-crushes-no-10-ole-miss/article_81d58a65-8aee-482b-85bb-4f0254625028.html |access-date=2026-11-08 |website=Northeast Mississippi Daily Journal |language=en}}</ref><ref>{{Cite web |date=2026-11-14 |title=Top-ranked Georgia football thumps Missouri after jumping to early lead |url=https://www.ajc.com/sports/2026/11/georgia-football-defeats-missouri/ |access-date=2026-11-15 |website=ajc |language=en}}</ref> Georgia clinched a spot in the [[2026 SEC Championship Game|SEC Championship Game]] with a 34–6 drubbing of [[Georgia–South Carolina football rivalry|rival]] [[2026 South Carolina Gamecocks football team|South Carolina]].<ref>{{Cite news |title=Georgia pulls away from South Carolina, clinches spot in SEC title game |url=https://www.onlineathens.com/story/sports/college/bulldogs-extra/2026/11/21/georgia-football-south-carolina-time-tv-channel-score-live-updates--live/92750932007/ |access-date=2026-11-22 |work=Online Athens |language=en-US}}</ref> The Bulldogs closed out the regular season with a 63–0 demolition of [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]], the largest margin of victory in the history of the rivalry, extending their winning streak in [[Clean, Old-Fashioned Hate]] to a series-record nine consecutive victories.<ref>{{Cite web |title=Georgia Tech football’s rivalry drought continues as gap with UGA grows |url=https://www.ajc.com/sports/2026/11/georgia-tech-footballs-rivalry-drought-continues-as-gap-with-uga-grows/ |access-date=2026-11-29 |website=AJC}}</ref> Georgia defeated No. 3 [[2026 Texas Longhorns football team|Texas]] 34–17 in the final SEC Championship Game to win its third consecutive SEC title and clinch a spot in the [[2026–27 College Football Playoff|College Football Playoff]].<ref>{{Cite news |last=Emerson |first=Seth |date=2026-12-06 |title=The SEC Championship Game is ending, but Georgia win over Texas still felt as big as ever |url=https://www.nytimes.com/athletic/7839242/2026/12/05/georgia-texas-sec-championship-score-stockton-manning/ |access-date=2026-12-06 |work=The New York Times |language=en-US |issn=0362-4331}}</ref> The Bulldogs will face either [[2026 BYU Cougars football team|BYU]] or [[2026 Indiana Hoosiers football team|Indiana]] in the [[2027 Peach Bowl|Peach Bowl]] on New Year's Day.
+
+== Offseason ==
+{{AmFootball position key modern}}
+
+===Offseason departures===
+
+====NFL draftees====
+
+{| class="wikitable" style="text-align: center;"
+! style="{{CollegePrimaryStyle|Georgia Bulldogs|color=#FFFFFF}}" | Player !! style="{{CollegePrimaryStyle|Georgia Bulldogs|color=#FFFFFF}}" | Round !! style="{{CollegePrimaryStyle|Georgia Bulldogs|color=#FFFFFF}}" | Pick !! style="{{CollegePrimaryStyle|Georgia Bulldogs|color=#FFFFFF}}" | Team !! style="{{CollegePrimaryStyle|Georgia Bulldogs|color=#FFFFFF}}" | Position 
+|-
+| [[Monroe Freeling]] || 1 || 19 || [[Carolina Panthers]] || [[Tackle (gridiron football position)|T]]
+|-
+| [[Christen Miller]] || 2 || 42 || [[New Orleans Saints]] || [[Defensive tackle|DT]]
+|-
+| [[CJ Allen (American football)|CJ Allen]] || 2 || 53 || [[Indianapolis Colts]] || [[Linebacker|LB]]
+|-
+| [[Oscar Delp]] || 3 || 73 || [[New Orleans Saints]] || [[Tight end|TE]]
+|-
+| [[Zachariah Branch]] || 3 || 79 || [[Atlanta Falcons]] || [[Wide receiver|WR]]
+|-
+| [[Daylen Everette]] || 3 || 85 || [[Pittsburgh Steelers]] || [[Cornerback|CB]]
+|-
+| [[Colbie Young]] || 4 || 140 || [[Cincinnati Bengals]] || [[Wide receiver|WR]]
+|-
+| [[Micah Morris]] || 6 || 207 || [[Philadelphia Eagles]] || [[Guard (gridiron football)|G]]
+|-
+| [[Dillon Bell (American football)|Dillon Bell]]|| colspan="2" | Undrafted || [[Minnesota Vikings]] || [[Wide receiver|WR]]
+|-
+| [[Brett Thorson]] || colspan=2 | Undrafted || [[Minnesota Vikings]] || [[Punter (gridiron football)|P]]
+|-
+| [[Noah Thomas (American football)|Noah Thomas]] || colspan=2 | Undrafted || [[Cincinnati Bengals]] || [[Wide receiver|WR]]
+|-
+| [[Beau Gardner]] || colspan=2 | Undrafted || [[Chicago Bears]] || [[Long snapper|LS]]
+|-
+| [[Cash Jones (American football)|Cash Jones]] || colspan=2 | Undrafted || [[Atlanta Falcons]] || [[Running back|RB]]
+|}
+
+=== Transfer portal ===
+Thirteen Georgia Bulldogs players entered the [[NCAA transfer portal]] during or after the 2025 season. During the offseason, Georgia added eleven players from the transfer portal.
+
+====Departures====
+{| class="wikitable sortable mw-collapsible"
+|+ class="nowrap" | Departing transfers
+! Name !! No.!! Pos. !! Height/weight !! Class !! Hometown !! New school !! Sources
+|- 
+| {{sortname|Roderick |Robinson II}} || #0 || RB || 6'1", 235 lbs || {{sort|2|[[File:Redshirt.svg|10px|Redshirt]] Sophomore}} || [[San Diego|San Diego, CA]]|| [[UAB Blazers football|UAB]] ||
+|- 
+| {{sortname|Daniel|Harris|nolink=1}} || #7 || CB || 6'3", 195 lbs || {{sort|3|Junior}} || [[Miami|Miami, FL]]|| [[California Golden Bears football|California]] ||
+|- 
+| {{sortname|Joenel|Aguero|nolink=1}} || #8 || CB || 5'11", 205 lbs || {{sort|3|Junior}} || [[Lynn, Massachusetts|Lynn, MA]]|| [[Ole Miss Rebels football|Ole Miss]] ||
+|- 
+| {{sortname|Jaden|Harris|nolink=1}} || #12 || S || 6'0", 200 lbs || {{sort|3|[[File:Redshirt.svg|10px|Redshirt]] Junior}} || [[Atlanta|Atlanta, GA]]|| [[Kansas Jayhawks football|Kansas]] ||
+|- 
+| {{sortname|Adrian |Maddox|nolink=1}} || #14 || S || 6'1", 200 lbs || {{sort|4|Senior}} || [[Conyers, Georgia|Conyers, GA]]|| [[Kansas State Wildcats football|Kansas State]] ||
+|- 
+| {{sortname|Elo|Modozie}} || #18 || OLB || 6'4", 248 lbs || {{sort|3|Junior}} || [[Jacksonville|Jacksonville, FL]]|| [[Purdue Boilermakers football|Purdue]] ||
+|- 
+| {{sortname|Ondre |Evans|nolink=1}} || #23 || CB || 6'0", 195 lbs || {{sort|1|[[File:Redshirt.svg|10px|Redshirt]] Freshman}} || [[Nashville|Nashville, TN]]|| [[NC State Wolfpack football|NC State]] ||
+|- 
+| {{sortname|Dominick |Kelly|nolink=1}} || #24 || CB || 6'1", 190 lbs || {{sort|1|Freshman}} || [[Bradenton, Florida|Bradenton, FL]]|| [[Ohio State Buckeyes football|Ohio State]] ||
+|- 
+| {{sortname|Kris| Jones|nolink=1}} || #28 || LB || 6'2", 230 lbs || {{sort|1|[[File:Redshirt.svg|10px|Redshirt]] Freshman}} || [[Fairfax, Virginia|Fairfax, VA]]|| [[Boston College Eagles football|Boston College]] || 
+|- 
+| {{sortname|Bo |Hughley|nolink=1}} || #55 || OT || 6'7", 295 lbs || {{sort|2|[[File:Redshirt.svg|10px|Redshirt]] Sophomore}} || [[Fairburn, Georgia|Fairburn, GA]]|| [[Colorado Buffaloes football|Colorado]] ||
+|- 
+| {{sortname|Jamal |Meriweather|nolink=1}} || #72 || OT || 6'7", 305 lbs || {{sort|2|[[File:Redshirt.svg|10px|Redshirt]] Sophomore}} || [[Brunswick, Georgia|Brunswick, GA]]|| [[Miami Hurricanes football|Miami (FL)]] ||
+|- 
+| {{sortname|Nyier| Daniels|nolink=1}} || #79 || OT || 6'8", 345 lbs || {{sort|1|[[File:Redshirt.svg|10px|Redshirt]] Freshman}} || [[Oradell, New Jersey|Oradell, NJ]]|| [[Tarleton State Texans football|Tarleton State]] ||
+|- 
+| {{sortname|Jordan |Thomas|nolink=1}} || #92 || DL || 6'5", 315 lbs || {{sort|1|[[File:Redshirt.svg|10px|Redshirt]] Freshman}} || [[Ramsey, New Jersey|Ramsey, NJ]]|| [[South Carolina Gamecocks football|South Carolina]] ||
+|- 
+|}
+
+==== Incoming ====
+{| class="wikitable sortable mw-collapsible"
+|+ class="nowrap" | Incoming transfers
+! Name !! No.!! Pos. !! Height/weight !! Year !! Hometown !! class="unsortable" | Prev. school !! Sources
+|- 
+| [[Isiah Canion]] || #6 || WR || 6'4", 215 || Junior || [[Warner Robins, Georgia|Warner Robins, GA]]|| [[Georgia Tech Yellow Jackets football|Georgia Tech]]||
+|- 
+| [[Khalil Barnes]]|| #7 || S || 6'0", 200 || Senior || [[Athens, Georgia|Athens, GA]]|| [[Clemson Tigers football|Clemson]]||
+|-
+| Ja'Marley Riddle || #12 || S || 6'0", 182 || Junior || [[Kingsland, Georgia|Kingsland, GA]]|| [[East Carolina Pirates football|East Carolina]]||
+|- 
+| [[Amaris Williams]]|| #17 || OLB || 6'2", 260 || Junior || [[Clinton, North Carolina|Clinton, NC]]|| [[Auburn Tigers football|Auburn]]||
+|-
+| [[Bryson Beaver]] || #18 || QB || 6'2", 200 || Freshman || [[Murrieta, California|Murrieta, CA]]|| [[Oregon Ducks football|Oregon]]||
+|-
+| [[Dante Dowdell]] || #22 || RB || 6'2", 225 || Senior || [[Picayune, Mississippi|Picayune, MS]]|| [[Kentucky Wildcats football|Kentucky]]||
+|- 
+| Braylon Conley || #24 || DB || 6'0", 190 || Junior || [[Humble, Texas|Humble, TX]]|| [[USC Trojans football|USC]]||
+|-
+| Jake Bobo || #25 || QB || 6'0", 200 || Sophomore || [[Athens, Georgia|Athens, GA]] || [[Samford Bulldogs football|Samford]]||
+|- 
+| [[Gentry Williams]]|| #26 || DB || 5'11", 187 || Fifth Year || [[Tulsa, Oklahoma|Tulsa, OK]]|| [[Oklahoma Sooners football|Oklahoma]]||
+|- 
+| TyQuez Richardson || #79 || OL || 6'5", 330 || Junior || [[Atlanta|Atlanta, GA]]|| [[Alabama A&M Bulldogs football|Alabama A&M]]||
+|- 
+| Brody Tolbert || #83 || WR || 6'1", 180 || Sophomore || [[Bogart, Georgia|Bogart, GA]]|| [[Samford Bulldogs football|Samford]]||
+|- 
+|}
+
+===Returning starters===
+
+{| class="wikitable sortable" border="1"
+! Name !! No. !! Pos. !! Hometown || Source
+|-
+| sortname| [[Gunner Stockton]] || #14 || [[Quarterback|QB]] || Tiger, GA || <ref name="returning">{{cite web|url=https://ugawire.usatoday.com/story/sports/college/bulldogs/football/2026/03/15/georgia-football-ranked-second-nation-returning-starters/89163345007/|title=Georgia football ranked No. 2 in nation in returning starters|publisher=UGA Wire|access-date=September 20, 2026}}</ref>
+|-
+| sortname| [[Nate Frazier]] || #3 || [[Running back|RB]] || Compton, CA || <ref name="returning"/>
+|-
+| sortname| [[Lawson Luckie]] || #7 || [[Tight end|TE]] || Norcross, GA || <ref name="returning"/>
+|-
+| sortname| [[Dontrell Glover]] || #63 || [[Guard (gridiron football)|RG]] || Fairburn, GA || <ref name="returning"/>
+|-
+| sortname| [[Earnest Greene]] || #71 || [[Tackle (gridiron football position)|T]] || Los Angeles, CA || <ref name="returning"/>
+|-
+| sortname| [[Drew Bobo]] || #74 || [[Center (gridiron football)|C]] || Athens, GA || <ref name="returning"/>
+|-
+| sortname| [[Jordan Hall (defensive tackle)|Jordan Hall]] || #44 || [[Defensive tackle|DT]] || Jacksonville, FL || <ref name="returning"/>
+|-
+| sortname| [[Raylen Wilson]] || #5 || [[Linebacker|LB]] || Tallahassee, FL || <ref name="returning"/>
+|-
+| sortname| Quintavius Johnson || #3 || [[Linebacker|LB]] || Atlanta, GA || <ref name="returning"/>
+|-
+| sortname| [[Gabe Harris Jr.]] || #0 || [[Edge rusher|EDGE]] || Thomasville, GA || <ref name="returning"/>
+|-
+| sortname| [[KJ Bolden]] || #4 || [[Safety (gridiron football position)|S]] || Buford, GA || <ref name="returning"/>
+|-
+| sortname| Kyron Jones || #31 || [[Safety (gridiron football position)|S]] || Charlotte, NC || <ref name="returning"/>
+|-
+| sortname| [[Ellis Robinson IV]] || #1 || [[Cornerback|CB]] || New Haven, CT || <ref name="returning"/>
+|}
+
+===Recruiting===
+{{See also|2026 college football recruiting class}}
+Georgia's 2026 class consisted of 32 signees.<ref>{{cite web|url=https://247sports.com/college/georgia/season/2026-football/commits/|title=Georgia 2026 Football Commits|website=247Sports.com|access-date=November 30, 2026}}</ref> The class was ranked seventh nationally by the [[247Sports]] Composite.<ref>{{cite web|url=https://247sports.com/Season/2026-Football/CompositeTeamRankings/|title=2026 Football Team Rankings [Composite]|website=247Sports.com|access-date=November 30, 2026}}</ref>
+
+{{see also|American football positions|Glossary of American football}}
+{{College athlete recruit start|40=no|collapse=yes|year=2026}}
+{{College athlete recruit entry
+| recruit      = Lincoln Keyes
+| position     = TE
+| hometown     = [[Saline, Michigan|Saline, MI]]
+| highschool   = [[Saline High School (Michigan)|Saline High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 245
+| 40           = 
+| commitdate   = 11/17/24
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Zech Fort
+| position     = S
+| hometown     = [[Long Beach, California|Long Beach, CA]]
+| highschool   = [[IMG Academy]]
+| feet         = 5
+| inches       = 10
+| weight       = 195
+| 40           = 
+| commitdate   = 1/30/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Graham Houston
+| position     = IOL
+| hometown     = [[Buford, Georgia|Buford, GA]]
+| highschool   = [[Buford High School (Georgia)|Buford High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 305
+| 40           = 
+| commitdate   = 5/1/25
+| On3 stars    = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jordan Smith
+| position     = S
+| hometown     = [[Warner Robins, Georgia|Warner Robins, GA]]
+| highschool   = [[Houston County High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 185
+| 40           = 
+| commitdate   = 5/11/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Ryan Mosley
+| position     = WR
+| hometown     = [[Carrollton, Georgia|Carrollton, GA]]
+| highschool   = [[Carrollton High School (Carrollton, Georgia)|Carrollton High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 206
+| 40           = 
+| commitdate   = 5/28/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Carter Luckie
+| position     = DL
+| hometown     = [[Norcross, Georgia|Norcross, GA]]
+| highschool   = [[Norcross High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 265
+| 40           = 
+| commitdate   = 5/31/25
+| On3 stars    = 4
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Justice Fitzpatrick
+| position     = CB
+| hometown     = [[Fort Lauderdale, Florida|Fort Lauderdale, FL]]
+| highschool   = [[St. Thomas Aquinas High School (Florida)|St. Thomas Aquinas High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 185
+| 40           = 
+| commitdate   = 6/3/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 85
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Zach Lewis
+| position     = IOL
+| hometown     = [[Suwanee, Georgia|Suwanee, GA]]
+| highschool   = [[North Gwinnett High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 270
+| 40           = 
+| commitdate   = 6/9/25
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Zykie Helton]]
+| position     = IOL
+| hometown     = [[Carrollton, Georgia|Carrollton, GA]]
+| highschool   = [[Carrollton High School (Carrollton, Georgia)|Carrollton High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 290
+| 40           = 
+| commitdate   = 6/11/25
+| On3 stars    = 3
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Wade Register
+| position     = P
+| hometown     = [[Dublin, Georgia|Dublin, GA]]
+| highschool   = Trinity Christian School
+| feet         = 6
+| inches       = 2
+| weight       = 218
+| 40           = 
+| commitdate   = 6/11/25
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 76
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Harran Zureikat]]
+| position     = K
+| hometown     = [[Pittsburgh|Pittsburgh, PA]]
+| highschool   = [[Fox Chapel Area High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 180
+| 40           = 
+| commitdate   = 6/12/25
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 76
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Caden Harris
+| position     = CB
+| hometown     = [[Brownsville, Tennessee|Brownsville, TN]]
+| highschool   = [[Haywood High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 160
+| 40           = 
+| commitdate   = 6/14/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Ekene Ogboko
+| position     = OT
+| hometown     = [[Durham, North Carolina|Durham, NC]]
+| highschool   = [[South Garner High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 312
+| 40           = 
+| commitdate   = 6/18/25
+| On3 stars    = 5
+| 247 stars    = 4
+| espn grade   = 84
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Khamari Brooks]]
+| position     = Edge
+| hometown     = [[Bogart, Georgia|Bogart, GA]]
+| highschool   = [[North Oconee High School]]
+| feet         = 6
+| inches       = 4
+| weight       = 220
+| 40           = 
+| commitdate   = 6/23/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jae Lamar
+| position     = RB
+| hometown     = [[Moultrie, Georgia|Moultrie, GA]]
+| highschool   = [[Colquitt County High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 205
+| 40           = 
+| commitdate   = 6/25/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Craig Dandridge]]
+| position     = WR
+| hometown     = [[Memphis, Tennessee|Memphis, TN]]
+| highschool   = [[Cambridge High School (Georgia)|Cambridge High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 172
+| 40           = 
+| commitdate   = 6/26/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = PJ Dean
+| position     = Edge
+| hometown     = [[Winston-Salem, North Carolina|Winston-Salem, NC]]
+| highschool   = [[West Forsyth High School (North Carolina)|West Forsyth High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 255
+| 40           = 
+| commitdate   = 6/30/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 83
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Preston Carey
+| position     = DL
+| hometown     = [[Bradenton, Florida|Bradenton, FL]]
+| highschool   = [[IMG Academy]]
+| feet         = 6
+| inches       = 4
+| weight       = 300
+| 40           = 
+| commitdate   = 6/30/25
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Brayden Fogle
+| position     = TE
+| hometown     = [[Lexington, Ohio|Lexington, OH]]
+| highschool   = [[Lexington High School (Ohio)|Lexington High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 230
+| 40           = 
+| commitdate   = 7/4/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Kaiden Prothro
+| position     = TE
+| hometown     = [[Bowdon, Georgia|Bowdon, GA]]
+| highschool   = [[Bowdon High School]]
+| feet         = 6
+| inches       = 6
+| weight       = 210
+| 40           = 
+| commitdate   = 7/12/25
+| On3 stars    = 5
+| 247 stars    = 4
+| espn grade   = 90
+| espn stars   = 5
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Tyriq Green
+| position     = ATH
+| hometown     = [[Atlanta|Atlanta, GA]]
+| highschool   = [[Buford High School (Georgia)|Buford High School]]
+| feet         = 5
+| inches       = 11
+| weight       = 195
+| 40           = 
+| commitdate   = 7/12/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Nick Abrams II
+| position     = LB
+| hometown     = [[Baltimore|Baltimore, MD]]
+| highschool   = [[McDonogh School]]
+| feet         = 6
+| inches       = 2
+| weight       = 220
+| 40           = 
+| commitdate   = 7/16/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Valdin Sone
+| position     = DL
+| hometown     = [[Malmö|Malmö, Sweden]]
+| highschool   = [[Blue Ridge School]]
+| feet         = 6
+| inches       = 3
+| weight       = 316
+| 40           = 
+| commitdate   = 7/18/25
+| On3 stars    = 4
+| 247 stars    = 5
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = AJ Lonon Jr.
+| position     = DL
+| hometown     = [[Athens, Georgia|Athens, GA]]
+| highschool   = [[Clarke Central High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 265
+| 40           = 
+| commitdate   = 8/2/25
+| On3 stars    = 4
+| 247 stars    = 3
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Elijah Littlejohn
+| position     = LB
+| hometown     = [[Charlotte, North Carolina|Charlotte, NC]]
+| highschool   = [[West Charlotte High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 205
+| 40           = 
+| commitdate   = 11/23/25
+| On3 stars    = 3
+| 247 stars    = 4
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Tyreek Jemison
+| position     = IOL
+| hometown     = [[Dallas, Georgia|Dallas, GA]]
+| highschool   = [[Paulding County High School]]
+| feet         = 6
+| inches       = 5
+| weight       = 325
+| 40           = 
+| commitdate   = 12/3/25
+| On3 stars    = 4
+| 247 stars    = 4
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Terrence Penick Jr.
+| position     = LB
+| hometown     = [[Snellville, Georgia|Snellville, GA]]
+| highschool   = [[South Gwinnett High School]]
+| feet         = 6
+| inches       = 3
+| weight       = 200
+| 40           = 
+| commitdate   = 12/3/25
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 75
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Blake Stewart
+| position     = S
+| hometown     = [[Atlanta|Atlanta, GA]]
+| highschool   = [[Woodward Academy]]
+| feet         = 6
+| inches       = 0
+| weight       = 175
+| 40           = 
+| commitdate   = 12/3/25
+| On3 stars    = 3
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Colton Dermer
+| position     = LS
+| hometown     = [[Phoenix, Arizona|Phoenix, AZ]]
+| highschool   = [[Sandra Day O'Connor High School (Arizona)|Sandra Day O'Connor High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 230
+| 40           = 
+| commitdate   = 1/9/26
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 68
+| espn stars   = 2
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Dallas Dickerson
+| position     = WR
+| hometown     = [[Athens, Georgia|Athens, GA]]
+| highschool   = [[North Oconee High School]]
+| feet         = 6
+| inches       = 1
+| weight       = 180
+| 40           = 
+| commitdate   = 1/10/26
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 79
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Nick Peal
+| position     = RB
+| hometown     = [[Roswell, Georgia|Roswell, GA]]
+| highschool   = [[Roswell High School (Georgia)|Roswell High School]]
+| feet         = 6
+| inches       = 0
+| weight       = 210
+| 40           = 
+| commitdate   = 4/24/26
+| On3 stars    = 
+| 247 stars    = 3
+| espn grade   = 
+| espn stars   = 
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Tre Shields
+| position     = WR
+| hometown     = [[Flowery Branch, Georgia|Flowery Branch, GA]]
+| highschool   = [[Flowery Branch High School]]
+| feet         = 6
+| inches       = 2
+| weight       = 190
+| 40           = 
+| commitdate   = 5/31/26
+| On3 stars    = 3
+| 247 stars    = 3
+| espn grade   = 
+| espn stars   = 
+| grayshirt    = 
+}}
+{{College Athlete Recruit End
+| 40 = no
+| year = 2026
+| On3 ref title = 2026 Georgia football recruits
+| On3 school    = Georgia
+| 247 ref title    = Georgia Football 2026 commits
+| 247 school       = Georgia
+| espn ref title   = 2026 Player commitments - Georgia
+| espn schoolid    = 61
+| access-date = November 30, 2026
+| On3 overall = 3
+| 247 overall = 7
+| espn overall = 6
+| collapse = yes
+}}
+
+{{clear}}
+
+===SEC media days===  
+
+==== Preseason media poll ====
+Preseason polls were released on July 24, 2026.<ref>{{cite web |title= 2026 SEC Football Preseason Media Poll, All-SEC Team announced|url=https://www.secsports.com/news/2026/07/2026-sec-football-preseason-media-poll-all-sec-team-announced}}</ref>
+
+{{col-begin}}
+{{col-2}}
+
+{| class="wikitable" style="display: inline-table;"
+|+ SEC
+|- align="center"
+{{CollegePrimaryHeader|team=Southeastern Conference|Predicted finish|Team|Votes (1st place)|border=2}}
+|- align="center" 
+!style={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| 1 
+!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|Georgia 
+!style={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| 2,519 
+|- align="center" 
+| 2 
+!Texas
+| 2,449
+|- align="center" 
+| 3 
+!Ole Miss
+| 2,004
+|- align="center" 
+| 4
+!Texas A&M
+| 1,967
+|- align="center" 
+| 5 
+!LSU
+| 1,961
+|- align="center"
+| 6
+!Alabama
+| 1,930 
+|- align="center" 
+| 7 
+!Oklahoma 
+| 1,914
+|- align="center"
+| 8 
+!Tennessee
+| 1,320
+|- align="center" 
+| 9 
+!Florida
+| 1,217 
+|- align="center"
+| 10 
+!Missouri
+| 1,105
+|- align="center"
+| 11
+!South Carolina  
+| 956
+|- align="center"
+| 12 
+!Auburn 
+| 936
+|- align="center"
+| 13 
+!Vanderbilt
+| 751
+|- align="center"
+| 14 
+!Kentucky 
+| 546
+|- align="center"
+| 15 
+!Mississippi State
+| 467
+|- align="center"
+| 16 
+!Arkansas 
+| 262
+|}
+
+{{col-3-of-3}}
+{| class="wikitable"
+|- align="center"
+|align="center" Colspan="3" |'''Media poll (SEC Championship)'''
+|- align="center"
+{{CollegePrimaryHeader|team=Southeastern Conference|Rank|Team|Votes|border=2}} 
+|- align="center" 
+!style={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| 1 
+!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|Georgia 
+!style={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| 88 
+|- align="center" 
+| 2 
+!Texas
+| 57
+|- align="center" 
+| 3 
+!Ole Miss
+| 6
+|- align="center" 
+| 4 
+!Texas A&M
+| 5
+|- align="center" 
+| 5 
+!Alabama
+| 3
+|- align="center" 
+| 6
+!Oklahoma 
+| 2
+|- align="center" 
+| 7
+!LSU
+| 2 
+|- align="center" 
+| 8
+!Kentucky 
+| 1 
+|}
+
+{{col-end}}
+
+===G-Day===
+[[File:2026 G-Day at Sanford Stadium.jpg|thumb|The Bulldogs' annual practice game known as "G-Day", April 2026]]
+Georgia's final spring practice, annually open to the public and known as "G-Day", took place at 1:00{{nbsp}}p.m. on April{{nbsp}}18, 2026. The scrimmage was broadcast on [[ESPN+]] and [[SEC Network|SECN+]], with the Red team defeating the Black team by a score of 27–17.
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}}; ;text-align:center;
+|state=collapsed
+ 
+|title= 2026 G-Day Spring Game
+|date=April 18, 2026
+|time= 1:00 p.m. [[Eastern Daylight Time|EDT]]
+ 
+|road='''UGA Red'''
+|R1=3|R2=14|R3=3|R4=7
+|home=UGA Black
+|H1=0|H2=0|H3=7|H4=10
+ 
+|stadium=[[Sanford Stadium]], [[Athens, Georgia|Athens, GA]]
+|TV=[[ESPN+]], [[SEC Network|SECN+]]
+|attendance=
+}}
+
+==Schedule==
+[[File:Mercedes-Benz Stadium, December 2024.jpg|thumb|The Florida–Georgia game was held at [[Mercedes-Benz Stadium]] in Atlanta]]
+On September{{nbsp}}5, the Bulldogs played the [[2026 Tennessee State Tigers football team|Tennessee State Tigers]] for the first time in program history, winning 63–3.<ref>{{cite web |title=SEC Announces Georgia’s 2026 Football Schedule|url=https://georgiadogs.com/news/2025/12/11/sec-announces-georgias-2026-football-schedule |publisher=University of Georgia Athletics |date=2025-12-11 }}</ref><ref>{{cite web|title=2026 Georgia Football Schedule|url=https://fbschedules.com/2026-georgia-football-schedule/|website=FBSchedules.com|access-date=11 December 2025}}</ref>
+
+On September{{nbsp}}12, they played the [[2026 Western Kentucky Hilltoppers football team|Western Kentucky Hilltoppers]] for the second time, the first being a 48–12 victory in [[2006 Georgia Bulldogs football team#Western_Kentucky|2006]]; Georgia won 70{{endash}}20. On September{{nbsp}}26, the Bulldogs played [[2026 Oklahoma Sooners football team|Oklahoma]] for the second time in program history, the first time being the [[2018 Rose Bowl]] where the Bulldogs prevailed 54–48 in double-overtime. 
+
+Due to renovations at [[EverBank Stadium]], the [[Florida–Georgia football rivalry|rivalry]] game against [[2026 Florida Gators football team|Florida]] was not held in [[Jacksonville, Florida|Jacksonville]] for the first time since [[Florida–Georgia_football_rivalry#1995|1995]], instead being held at [[Mercedes-Benz Stadium]] in [[Atlanta]].<ref>{{Cite news |last=Thompson |first=Edgar |date=May 24, 2023 |title=Florida and Georgia exercise option to play 2024, 2025 games in Jacksonville |url=https://www.orlandosentinel.com/2023/05/24/florida-georgia-to-play-2024-2025-jacksonville/ |work=Orlando Sentinel |language=en}}</ref><ref>{{Cite web |title=Georgia, Florida Iron Out Future Matchup Locations |url=https://georgiadogs.com/news/2024/11/1/football-georgia-florida-iron-out-future-matchup-locations |access-date=2024-11-04 |website=georgiadogs.com}}</ref><ref>{{Cite web |last=Curtright |first=Austin |title=Florida-Georgia football rivalry to remain in Jacksonville for 2028-31 with payout raise |url=https://www.usatoday.com/story/sports/ncaaf/2024/11/01/florida-georgia-football-rivalry-jacksonville-contract-payout-2028/75995840007/ |access-date=2024-11-04 |website=USA TODAY |language=en-US}}</ref>
+
+{{clear}}
+{{CFB schedule
+| rankyear = 2026
+| rankdivision = NCAA Division I FBS
+| poll = [[2026 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 3) - Released prior to game 
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 5
+| time = 3:00 p.m.
+| w/l  = w
+| nonconf = y
+| rank = 3
+| opponent = [[2026 Tennessee State Tigers football team|Tennessee State]]
+| site_stadium = [[Sanford Stadium]]
+| site_cityst = [[Athens, Georgia|Athens, GA]]
+| tv = [[SEC Network|SECN+]]
+| score = 63–3
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 12:45 p.m.
+| w/l  = w
+| nonconf = y
+| rank = 2
+| opponent = [[2026 Western Kentucky Hilltoppers football team|Western Kentucky]]
+| site_stadium = Sanford Stadium
+| cityst = Athens, GA
+| tv = SECN
+| score = 70–20
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = September 19
+| time = 12:00 p.m.
+| w/l  = w
+| rank = 2
+| away = y
+| opponent = [[2026 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = [[Donald W. Reynolds Razorback Stadium]]
+| site_cityst = [[Fayetteville, Arkansas|Fayetteville, AR]]
+| tv = [[SEC on ABC|ABC]]
+| score = 45–17
+| attend = 66,123
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 3:30 p.m.
+| w/l  = w
+| rank = 2
+| opponent = [[2026 Oklahoma Sooners football team|Oklahoma]]
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| tv = [[ESPN College Football|ESPN]]
+| score = 41–13
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 12:45 p.m.
+| w/l  = w
+| rank = 2
+| opponent = [[2026 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = [[Georgia–Vanderbilt football rivalry|rivalry]]
+| tv = SECN
+| score = 38–14
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 7:30 p.m.
+| w/l  = w
+| rank = 2
+| away = y
+| opponent =[[2026 Alabama Crimson Tide football team|Alabama]]
+| opprank = 6
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| gamename =  [[Alabama–Georgia football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[Saturday Night Football|ABC]]
+| score = 20–17
+| attend = 100,077
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 3:30 p.m.
+| w/l  = l
+| rank = 1
+| opponent = [[2026 Auburn Tigers football team|Auburn]]
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = [[Deep South's Oldest Rivalry]]
+| tv = ESPN
+| score =  24–27
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = October 31
+| time = 3:30 p.m.
+| w/l = w
+| rank = 3
+| neutral = y
+| opponent = [[2026 Florida Gators football team|Florida]]
+| opprank = 17
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[Florida–Georgia football rivalry|rivalry]], ''[[SEC Nation]]''
+| tv = ABC
+| score = 27–8
+| attend = 72,541
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 7:30 p.m.
+| w/l = w
+| rank = 2
+| away = y
+| opprank = 10
+| opponent = [[2026 Ole Miss Rebels football team|Ole Miss]]
+| site_stadium = [[Vaught–Hemingway Stadium]]
+| site_cityst = [[Oxford, Mississippi|Oxford, MS]]
+| gamename = ''SEC Nation''
+| tv = ABC
+| score = 42–7
+| attend = 68,814
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 3:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2026 Missouri Tigers football team|Missouri]]
+| opprank = 22
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = ''SEC Nation''
+| tv = ABC
+| score = 48–21
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 7:30 p.m.
+| w/l = w
+| nonconf =
+| away = y
+| rank = 1
+| opponent = [[2026 South Carolina Gamecocks football team|South Carolina]]
+| opprank = 21
+| site_stadium = [[Williams–Brice Stadium]]
+| site_cityst = [[Columbia, South Carolina|Columbia, SC]]
+| gamename = [[Georgia–South Carolina football rivalry|rivalry]], ''SEC Nation''
+| tv = ABC
+| score = 34–6
+| attend = 79,105
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = y
+| neutral =
+| rank = 1
+| opponent = [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| opprank = 
+| site_stadium = Sanford Stadium
+| site_cityst = Athens, GA
+| gamename = [[Clean, Old-Fashioned Hate]]
+| tv = ABC
+| score = 63–0
+| attend = 93,033
+}}
+|{{CFB schedule entry
+| date = December 5
+| time = 4:00 p.m.
+| w/l = w 
+| neutral = y
+| rank = 1
+| opponent = [[2026 Texas Longhorns football team|Texas]]
+| opprank = 3
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = {{nowrap|[[2026 SEC Championship Game|SEC Championship Game]], ''College Gameday'', ''SEC Nation''}}
+| tv = ABC
+| score = 34–17
+| overtime = 
+| attend = 78,443
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 1, 2027|Friday}}
+| time = 4:00 p.m.
+| w/l = 
+| score = 
+| neutral = y
+| nonconf = y
+| seed = 1
+| rank = 1
+| opponent = [[2026 BYU Cougars football team|BYU]]/[[2026 Indiana Hoosiers football team|(9) No. 9 Indiana]]
+| oppseed = 8
+| opprank = 8
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = {{nowrap|[[2027 Peach Bowl|Peach Bowl–CFP Quarterfinal]]}}
+| tv = ABC 
+| attend =
+}}
+}}
+
+==Rankings==
+{{Further|2026 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2026
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = 3 
+| coaches_pre     = 3 <small>(7)</small>
+| AP_1            = 2
+| coaches_1       = 2 <small>(7)</small>
+| AP_2            = 2 <small>(3)</small>
+| coaches_2       = 2 <small>(15)</small>
+| AP_3            = 2 <small>(3)</small>
+| coaches_3       = 2 <small>(16)</small>
+| AP_4            = 2 <small>(6)</small>
+| coaches_4       = 2 <small>(17)</small>
+| AP_5            = 2 <small>(6)</small>
+| coaches_5       = 2 <small>(20)</small>
+| AP_6            = 1 <small>(66)</small>
+| coaches_6       = 1 <small>(60)</small>
+| AP_7            = 5
+| coaches_7       = 4
+| AP_8            = 3
+| coaches_8       = 3
+| AP_9            = 2 <small>(7)</small>
+| coaches_9       = 2 <small>(4)</small>
+| cfp_9           = 2
+| AP_10           = 1 <small>(53)</small>
+| coaches_10      = 1 <small>(54)</small>
+| cfp_10          = 1
+| AP_11           = 1 <small>(58)</small>
+| coaches_11      = 1 <small>(58)</small>
+| cfp_11          = 1
+| AP_12           = 1 <small>(56)</small>
+| coaches_12      = 1 <small>(60)</small>
+| cfp_12          = 1
+| AP_13           = 1 <small>(58)</small>
+| coaches_13      = 1 <small>(61)</small>
+| cfp_13          = 1
+| AP_14           = 1 <small>(57)</small>
+| coaches_14      = 1 <small>(61)</small>
+| cfp_14          = 1
+| AP_15           = 
+| coaches_15      = 
+}}
+
+== Game summaries ==
+===Tennessee State (FCS)===
+{{see also|2026 Tennessee State Tigers football team}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Georgia's first game of the season was against [[NCAA Division I Football Championship Subdivision|FCS]] opponent [[2026 Tennessee State Tigers football team|Tennessee State]]. Tennessee State had played its first game of the season the previous week in the John Merritt Classic against [[2026 Jackson State Tigers football team|Jackson State]], losing 26–24. Georgia paid Tennessee State $600,000 to play the game.<ref name="fbs-25-wku">{{cite web |last1=Kelley |first1=Kevin |title=Georgia to open 2026 season against Tennessee State |url=https://fbschedules.com/georgia-to-open-2026-season-against-tennessee-state/ |publisher=FB Schedules |access-date=13 September 2026 |date=November 12, 2025}}</ref> Georgia won decisively 63–3.
+
+Georgia received the opening kickoff and scored on its first drive when [[Nate Frazier]] ran 48 yards for a touchdown, the first of the season. Tennessee State went three-and-out on its opening possession before Frazier scored his second touchdown on a 14-yard run, giving Georgia a 14–0 lead. After another Tennessee State punt, [[Gunner Stockton]] threw a three-yard touchdown pass to [[Elyiss Williams]] to extend the lead to 21–0. On Georgia's next possession, Stockton connected with [[Talyn Taylor]] for an 11-yard touchdown, giving the Bulldogs a 28–0 lead at the end of the first quarter. Stockton opened the second quarter with a 14-yard touchdown pass to [[Jaden Reddell]], his third touchdown pass of the game. After another Tiger punt, Tennessee State stopped Georgia's offense for the first time by forcing a turnover on downs. From there, the Tigers steadily moved the ball against the Georgia defense and scored their first points of the afternoon, on a 37-yard field goal by Preston Hurless. Georgia entered halftime leading 35–3.
+
+The Tigers received the opening kickoff of the second half but were forced to punt after a three-play drive. Georgia responded with Frazier's third rushing touchdown of the game, a three-yard run that extended the lead to 42–3. On the Bulldogs' next possession, backup quarterback [[Ryan Puglisi]] threw a 16-yard touchdown pass to [[Kaiden Prothro]], giving Georgia a 49–3 lead entering the fourth quarter. Georgia scored two more touchdowns in the fourth quarter, including a 54-yard touchdown pass from Ryan Montgomery to Jeremy Bell and an 11-yard touchdown run by Jae Lamar, to finish with a 63–3 victory.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Tennessee State Tigers (FCS) (0–1) at No. 3 Georgia Bulldogs (0–0) – Game summary
+|date={{tooltip|September 5|Saturday}}
+|time=3:00 p.m.
+|road=Tigers {{small|([[2026 NCAA Division I FCS football season|FCS]])}}
+|R1=0|R2=3|R3=0|R4=0
+|home='''No. 3 Bulldogs'''
+|H1=28|H2=7|H3=14|H4=14
+|stadium=[[Sanford Stadium]] • [[Athens, Georgia]]
+|attendance= 93,033
+|weather= Sunny • '''Temperature''': {{convert|101|°F|°C}} • '''Wind''': SE {{convert|2|mph|kph|abbr=on}}
+|referee= Adam Savoie
+|TV=[[SEC Network|SECN+]]
+|TVAnnouncers=[[Clay Matvick]], [[Rocky Boiman]] and Laura Stickells 
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20260906022424-47929.pdf Official report]
+|scoring=
+;First quarter 
+*(13:36) UGA – [[Nate Frazier]] 48-yard run, [[Peyton Woodring]] kick (''Drive: 3 plays, 59 yards, 1:20; '''Georgia 7–0''''')
+*(10:08) UGA – Nate Frazier 14-yard run, Peyton Woodring kick (''Drive: 5 plays, 54 yards, 2:07; '''Georgia 14–0''''')
+*(6:30) UGA – [[Elyiss Williams]] 17-yard pass from [[Gunner Stockton]], Peyton Woodring kick (''Drive: 3 plays, 63 yards, 1:31; '''Georgia 21–0''''')
+*(2:08) UGA – [[Talyn Taylor]] 11-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 6 plays, 52 yards, 3:20; '''Georgia 28–0''''')
+;Second quarter 
+*(10:36) UGA – [[Jaden Reddell]] 14-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 7 plays, 82 yards, 4:15; '''Georgia 35–0''''')
+*(2:08) TNST – Preston Hurless 37-yard field goal (''Drive: 14 plays, 55 yards, 5:29; '''Georgia 35–3''''')
+;Third quarter 
+*(10:56) UGA – Nate Frazier 3-yard run, Peyton Woodring kick (''Drive: 6 plays, 65 yards, 2:45; '''Georgia 42–3''''')
+*(5:01) UGA – [[Kaiden Prothro]] 16-yard pass from [[Ryan Puglisi]], Peyton Woodring kick (''Drive: 9 plays, 85 yards, 3:39; '''Georgia 49–3''''')
+;Fourth quarter 
+*(13:38) UGA – Jeremy Bell 54-yard pass from Ryan Montgomery, [[Harran Zureikat]] kick (''Drive: 4 plays, 71 yards, 2:12; '''Georgia 56–3''''')
+*(8:57) UGA – Jae Lamar 11-yard run, Harran Zureikat kick (''Drive: 7 plays, 59 yards, 3:47; '''Georgia 63–3''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Tennessee State Tigers|color=black}}"|TNST!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 10 || 31
+|-
+| Plays–yards || 58–109 || 60–660
+|-
+| Rushes–yards || 32–10 || 27–272
+|-
+| Passing yards || 99 || 388
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 15–26–0 || 25–33–0
+|-
+| Turnovers || 0 || 0
+|-
+| Time of possession || 31:33 || 28:27
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Tennessee State Tigers|color=black}}| Tennessee State
+| Passing
+| Daylin Lee
+| 11/19, 62 yards
+|-
+| Rushing
+| Trevor Pearson
+| 5 carries, 14 yards
+|-
+| Receiving
+| Cam Bulluck
+| 4 receptions, 28 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| [[Gunner Stockton]]
+| 15/16, 202 yards, 3 TD
+|-
+| Rushing
+| [[Nate Frazier]]
+| 4 carries, 72 yards, 3 TD
+|-
+| Receiving
+| Jeremy Bell
+| 1 reception, 54 yards, TD
+|}
+{{Clear}}
+
+===Western Kentucky===
+{{see also|2026 Western Kentucky Hilltoppers football team}}
+[[File:Sanford Stadium Whiteout 2.jpg|thumb|Sanford Stadium during Georgia's 2026 whiteout game]]
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="background:white; color:#AB0520" |Helmet
+| style="background:white; color:#AB0520" |Jersey
+| style="background:white; color:#AB0520" |Pants
+|}
+Georgia, ranked No. 2 going into the game, wore white helmets, jerseys, and pants for the first time in program history, accompanied by a "whiteout" in the crowd. The Bulldogs paid [[2026 Western Kentucky Hilltoppers football team|Western Kentucky]] (WKU) $1.9{{nbsp}}million for the matchup. Georgia defeated WKU  70{{endash}}20.<ref name="wku-payment-26">{{cite news |last1=Morgan |first1=James |title=How much is Georgia football paying Western Kentucky? |url=https://ugawire.usatoday.com/story/sports/college/bulldogs/football/2026/09/11/how-much-georgia-bulldogs-football-paying-western-kentucky/91679263007/ |work=UGA Wire |agency=USA Today |date=11 September 2026}}</ref>
+
+On the opening kickoff, AJ Kruah forced a fumble that was recovered by [[Demello Jones]], giving Georgia possession inside the WKU red zone. The Bulldogs converted the turnover into a touchdown when [[Gunner Stockton]] connected with Ethan Barbour for a 7-yard score. After a three-and-out by WKU, [[Nate Frazier]] rushed for a 7-yard touchdown to extend Georgia's lead to 14–0. Following another Hilltopper punt, Stockton found [[Chauncey Bowens]] for a 21-yard touchdown, with Bowens hurdling a defender on his way into the end zone to give Georgia a 21–0 lead with 7:37 remaining in the first quarter. WKU then advanced into Georgia territory, but [[Gabe Harris Jr.]] sacked quarterback Rodney Tisdale Jr. for a 9-yard loss, forcing the Hilltoppers to punt. Georgia responded with an 80-yard drive that ended with a touchdown reception by [[London Humphreys]]. After another WKU punt, Stockton found [[Sacovie White-Helton]] for a 70-yard touchdown. WKU then threw an interception, giving Georgia possession in Hilltopper territory, and Stockton threw his fifth touchdown pass of the game to [[Talyn Taylor]]. After another WKU fumble, Landon Roldan scored on a 9-yard run to give Georgia a 49–0 lead. WKU replaced Tisdale with [[Brock Glenn]], who led the Hilltoppers to a first down before they were forced to punt. Georgia backup quarterback [[Ryan Puglisi]] then fumbled, and Glenn scored on a 15-yard run for WKU's first touchdown. Georgia led 49–6 at halftime.
+
+Puglisi opened the second half with a 70-yard run, extending Georgia's lead to 56–6. Later in the quarter, a deflected pass was recovered by Georgia defender Blake Stewart, who returned it toward the end zone before fumbling. The ball was recovered by Tyriq Green in the endzone for a Georgia touchdown. After a series of punts, WKU put together a four-play, 64-yard drive that ended with another touchdown run by Glenn. On the ensuing kickoff, Green returned the ball 91 yards for a touchdown, Georgia's first kickoff return touchdown since 2016. WKU scored one more touchdown before the game ended with Georgia winning 70–20. Georgia's 70 points were its most in a game since 1994.
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Western Kentucky Hilltoppers (0–1) at No.{{nbsp}}2 Georgia Bulldogs (1–0) – Game summary
+|date={{tooltip|September 12|Saturday}}
+|time=12:45{{nbsp}}p.m.
+|road=Hilltoppers
+|R1=0|R2=6|R3=0|R4=14
+|home='''No.{{nbsp}}2 Bulldogs'''
+|H1=21|H2=28|H3=14|H4=7
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance= 93,033
+|weather= Rain • '''Temperature''': {{convert|81|°F|°C}} • '''Wind''': SW {{convert|8|mph|kph|abbr=on}}
+|referee= David Smith
+|TV=SECN
+|TVAnnouncers=Taylor Zarzour, [[Matt Stinchcomb]] and Michella Chester 
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20260912033432-46790.pdf Official report]
+|scoring=
+;First quarter 
+*(13:59) UGA – Ethan Barbour 7-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 2 plays, 18 yards, 0:55; '''Georgia 7–0''''')
+*(11:28) UGA – Nate Frazier 7-yard run, Peyton Woodring kick (''Drive: 2 plays, 50 yards, 0:51; '''Georgia 14–0''''')
+*(7:37) UGA – [[Chauncey Bowens]] 21-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 7 plays, 64 yards, 3:21; '''Georgia 21–0''''')
+;Second quarter 
+*(13:28) UGA – [[London Humphreys]] 3-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 9 plays, 80 yards, 3:45; '''Georgia 28–0''''')
+*(9:22) UGA – [[Sacovie White-Helton]] 70-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 3 plays, 78 yards, 1:26; '''Georgia 35–0''''')
+*(7:44) UGA – Talyn Taylor 5-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 2 plays, 16 yards, 0:33; '''Georgia 42–0''''')
+*(5:51) UGA – Landon Roldan 9-yard run, Peyton Woodring kick (''Drive: 3 plays, 16 yards, 1:20; '''Georgia 49–0''''')
+*(1:14) WKU – [[Brock Glenn]] 15-yard run, Michael Smith PAT failed (''Drive: 3 plays, 16 yards, 1:20; '''Georgia 49–6''''')
+;Third quarter 
+*(14:04) UGA – Ryan Puglisi 70-yard run, Peyton Woodring kick (''Drive: 3 plays, 84 yards, 0:52; '''Georgia 56–6''''')
+*(4:17) UGA – Tyriq Green 0-yard fumble recovery, Peyton Woodring kick (''Drive: 2 plays, 0 yards, 0:38; '''Georgia 63–6''''')
+;Fourth quarter 
+*(5:10) WKU – Brock Glenn 10-yard run, Karl Campbell kick (''Drive: 4 plays, 64 yards, 1:46; '''Georgia 63–13''''')
+*(4:57) UGA – Tyriq Green 91-yard kickoff return, Peyton Woodring kick (''Drive: 1 play, 91 yards, 0:00; '''Georgia 70–13''''')
+*(1:17) WKU – Coleson Arends 7-yard pass from Brock Glenn, Karl Campbell kick (''Drive: 4 plays, 23 yards, 1:03; '''Georgia 70–20''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Western Kentucky Hilltoppers|color=white}}"|WKU!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 17 || 18
+|-
+| Plays–yards || 74–225 || 60–493
+|-
+| Rushes–yards || 37–110 || 35–234
+|-
+| Passing yards || 115 || 259
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18–37–2 || 16–25–0
+|-
+| Turnovers || 4 || 2
+|-
+| Time of possession || 31:06 || 28:54
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Western Kentucky Hilltoppers|color=white}}| Western Kentucky
+| Passing
+| [[Brock Glenn]]
+| 12/23, 84 yards, TD, INT
+|-
+| Rushing
+| Brock Glenn
+| 13 carries, 70 yards, 2 TD
+|-
+| Receiving
+| Quincy Burroughs
+| 2 receptions, 29 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 13/16, 234 yards, 5 TD
+|-
+| Rushing
+| [[Ryan Puglisi]]
+| 2 carries, 79 yards, TD
+|-
+| Receiving
+| [[Sacovie White-Helton]]
+| 1 reception, 70 yards, TD
+|}
+{{Clear}}
+
+===at Arkansas===
+{{see also|2026 Arkansas Razorbacks football team}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="background:white; color:#AB0520" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+This was the 17th{{nbsp}}matchup between Arkansas and Georgia, with UGA leading 12{{endash}}4 going into the game.<ref name=medguide/> Arkansas head coach [[Ryan Silverfield]] is in his first year with the Razorbacks.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 2 Georgia Bulldogs (2–0) at Arkansas Razorbacks (1–1) – Game summary
+|date={{tooltip|September 19|Saturday}}
+|time=12:00 p.m.
+|road='''No. 2 Bulldogs'''
+|R1=7|R2=14|R3=10|R4=14
+|home=Razorbacks
+|H1=0|H2=3|H3=0|H4=14
+|stadium=[[Donald W. Reynolds Razorback Stadium]] • [[Fayetteville, Arkansas]]
+|attendance= 66,123
+|weather= Sunny • '''Temperature''': {{convert|88|°F|°C}} • '''Wind''': NE {{convert|8|mph|kph|abbr=on}}
+|referee= Steve Marlowe
+|TV=[[SEC on ABC|ABC]]
+|TVAnnouncers=[[Dave Pasch]], [[Dusty Dvoracek]] and Taylor McGregor
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20260919023852-45151.pdf Official report]
+|scoring=
+;First quarter 
+*(6:53) UGA – Nate Frazier 5-yard run, Peyton Woodring kick (''Drive: 6 plays, 62 yards, 3:43; '''Georgia 7–0''''')
+;Second quarter 
+*(8:45) UGA – Chauncey Bowens 2-yard run, Peyton Woodring kick (''Drive: 10 plays, 75 yards, 6:08; '''Georgia 14–0''''')
+*(0:36) UGA – Chauncey Bowens 5-yard run, Peyton Woodring kick (''Drive: 8 plays, 93 yards, 3:52; '''Georgia 21–0''''')
+*(0:02) ARK – Max Gilbert 41-yard field goal (''Drive: 6 plays, 61 yards, 0:34; '''Georgia 21–3''''')
+;Third quarter 
+*(9:02) UGA – Peyton Woodring 38-yard field goal (''Drive: 10 plays, 55 yards, 5:58; '''Georgia 24–3''''')
+*(3:35) UGA – Chauncey Bowens 1-yard run, Peyton Woodring kick (''Drive: 8 plays, 32 yards, 4:23; '''Georgia 31–3''''')
+;Fourth quarter 
+*(12:42) UGA – [[Craig Dandridge]] 61-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 1 play, 61 yards, 0:10; '''Georgia 38–3''''')
+*(8:30) ARK – Sutton Smith 5-yard run, Max Gilbert kick (''Drive: 12 plays, 75 yards, 4:12; '''Georgia 38–10''''')
+*(2:31) UGA – [[Lawson Luckie]] 2-yard pass from Ryan Puglisi, Peyton Woodring kick (''Drive: 11 plays, 75 yards, 5:59; '''Georgia 45–10''''')
+*(0:40) ARK – Ty Lockwood 2-yard pass from [[KJ Jackson]], Max Gilbert kick (''Drive: 9 plays, 75 yards, 1:51; '''Georgia 45–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|UGA!!style="{{NCAA color cell|Arkansas Razorbacks}}"|ARK
+|-
+| First downs || 23 || 18
+|-
+| Plays–yards || 63–464 || 62–300
+|-
+| Rushes–yards || 42–254 || 20–17
+|-
+| Passing yards || 210 || 283
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 17–21–0 || 29–42–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 35:40 || 24:20
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 10/13, 147 yards, TD
+|-
+| Rushing
+| Gunner Stockton
+| 7 carries, 97 yards
+|-
+| Receiving
+| [[Craig Dandridge]]
+| 3 receptions, 74 yards, TD
+|-
+! rowspan=3 style="{{NCAA color cell|Arkansas Razorbacks}}| Arkansas
+| Passing
+| [[KJ Jackson]]
+| 20/27, 212 yards, TD
+|-
+| Rushing
+| Sutton Smith
+| 6 carries, 17 yards, TD
+|-
+| Receiving
+| [[Chris Marshall (American football)|Chris Marshall]]
+| 7 receptions, 104 yards
+|}
+{{Clear}}
+
+===Oklahoma===
+{{see also|2026 Oklahoma Sooners football team}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Coming into the game, the Bulldogs had faced the Sooners only once, at the [[2018 Rose Bowl]]; [[2017 Georgia Bulldogs football team|Georgia]] won that matchup 54–48.<ref name=medguide/>
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Oklahoma Sooners (2–1) at No. 2 Georgia Bulldogs (3–0) – Game summary
+|date={{tooltip|September 26|Saturday}}
+|time=3:30 p.m.
+|road=Sooners
+|R1=0|R2=0|R3=6|R4=7
+|home='''No. 2 Bulldogs'''
+|H1=7|H2=21|H3=3|H4=10
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance=93,033
+|weather=Sunny • '''Temperature''': {{convert|81|F|C}} • '''Wind''': W at {{convert|4|mph|km/h}}
+|referee=Adam Savoie
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers= [[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), and [[Stormy Buonantony]] (sideline)
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20260928040009-46984.pdf Official report]
+|scoring=
+;First quarter 
+*(3:16) UGA – Chauncey Bowens 2-yard run, Peyton Woodring kick (''Drive: 11 plays, 79 yards, 6:56; '''Georgia 7–0''''')
+;Second quarter 
+*(14:20) UGA – Talyn Taylor 35-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 5 plays, 54 yards, 2:11; '''Georgia 14–0''''')
+*(9:14) UGA – [[Chris Cole (linebacker)|Chris Cole]] 85-yard fumble recovery, Peyton Woodring kick ('''''Georgia 21–0''''')
+*(0:57) UGA – Chauncey Bowens 6-yard run, Peyton Woodring kick (''Drive: 2 plays, 11 yards, 0:51; '''Georgia 28–0''''')
+;Third quarter 
+*(10:26) OU – [[Rocky Beers]] 17-yard pass from [[John Mateer]], Two-point conversion try failed (''Drive: 5 plays, 34 yards, 2:13; '''Georgia 28–6''''')
+*(7:58) UGA – Peyton Woodring 45-yard field goal (''Drive: 4 plays, 1 yard, 0:52; '''Georgia 31–6''''')
+;Fourth quarter 
+*(12:33) UGA – [[Dwight Phillips Jr.]] 54-yard run, Peyton Woodring kick (''Drive: 4 plays, 81 yards, 1:38; '''Georgia 38–6''''')
+*(8:13) UGA – Peyton Woodring 49-yard field goal (''Drive: 5 plays, 36 yards, 1:59; '''Georgia 41–6''''')
+*(3:23) OU – Manny Choice 14-yard pass from John Mateer, Tate Sandell kick (''Drive: 9 plays, 75 yards, 4:50; '''Georgia 41–13''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Oklahoma Sooners}}"|OU!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 16 || 12
+|-
+| Plays–yards || 69−296 || 53−307
+|-
+| Rushes–yards || 35−65 || 26−130
+|-
+| Passing yards || 231 || 177
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 25−34−1 || 15−27−1
+|-
+| Turnovers || 4 || 2
+|-
+| Time of possession || 35:27 || 24:33
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Oklahoma Sooners}}| Oklahoma
+| Passing
+| [[John Mateer]]
+| 25/34, 231 yards, 2 TD, INT
+|-
+| Rushing
+| [[Lloyd Avant]]
+| 10 carries, 23 yards
+|-
+| Receiving
+| [[Rocky Beers]]
+| 8 receptions, 84 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 14/25, 171 yards, TD, INT
+|-
+| Rushing
+| [[Dwight Phillips Jr.]]
+| 8 carries, 84 yards, TD
+|-
+| Receiving
+| [[Talyn Taylor]]
+| 4 receptions, 110 yards, TD
+|}
+{{Clear}}
+
+===Vanderbilt (rivalry)===
+{{see also|2026 Vanderbilt Commodores football team|Georgia–Vanderbilt football rivalry}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Georgia and [[2026 Vanderbilt Commodores football team|Vanderbilt]] have a long history and an [[Georgia–Vanderbilt football rivalry|ongoing rivalry]]. The teams had met 83{{nbsp}}times since 1893, with the Bulldogs leading 61{{endash}}20{{endash}}2.
+
+The week before the game, Georgia coach Kirby Smart said Vanderbilt coach [[Clark Lea]] is "super intelligent," and credited him with building "a great program, a great team."<ref name="ajc-uga-vandy-26">{{cite news |last1=Riley |first1=Conner |title=How to watch Georgia football vs. Vanderbilt: TV channel, streaming info |url=https://www.ajc.com/sports/2026/10/how-to-watch-georgia-football-vs-vanderbilt/ |work=The Atlanta Journal-Constitution |date=October 1, 2026}}</ref>
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Vanderbilt Commodores (3–1) at No. 2 Georgia Bulldogs (4–0) – Game summary
+|date={{tooltip|October 3|Saturday}}
+|time=12:45 p.m.
+|road=Commodores
+|R1=7|R2=7|R3=0|R4=0
+|home='''No. 2 Bulldogs'''
+|H1=7|H2=14|H3=7|H4=10
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance=93,033
+|weather=Cloudy • '''Temperature''': {{convert|79|F|C}} • '''Wind''': SW at {{convert|3|mph|km/h}}
+|referee=Jeff Heaser
+|TV=SECN
+|TVAnnouncers=Matt Schumacker, [[Aaron Murray]], and Taylor Davis
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261006040003-48071.pdf Official report]
+|scoring=
+;First quarter 
+*(6:57) UGA – Landon Roldan 2-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 10 plays, 80 yards, 5:30; '''Georgia 7–0''''')
+*(0:12) VAN – [[Junior Sherrill]] 60-yard pass from [[Blaze Berlowitz]], Brock Taylor kick (''Drive: 7 plays, 95 yards, 4:23; '''Tied 7–7''''')
+;Second quarter 
+*(14:29) UGA – Chauncey Bowens 1-yard run, Peyton Woodring kick (''Drive: 3 plays, 75 yards, 0:43; '''Georgia 14–7''''')
+*(3:58) UGA – Jaden Reddell 1-yard run, Peyton Woodring kick (''Drive: 8 plays, 60 yards, 3:35; '''Georgia 21–7''''')
+*(0:31) VAN – Sedrick Alexander 2-yard run, Brock Taylor kick (''Drive: 10 plays, 73 yards, 3:27; '''Georgia 21–14''''')
+;Third quarter 
+*(8:21) UGA – Elyiss Williams 1-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 11 plays, 75 yards, 6:39; '''Georgia 28–14''''')
+;Fourth quarter 
+*(12:27) UGA – Peyton Woodring 39-yard field goal (''Drive: 9 plays, 38 yards, 3:54; '''Georgia 31–14''''')
+*(6:02) UGA – Dwight Phillips Jr. 12-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 12 plays, 70 yards, 6:14; '''Georgia 38–14''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Vanderbilt Commodores}}"|VAN!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 13 || 26
+|-
+| Plays–yards || 51−293 || 66−471
+|-
+| Rushes–yards || 26−85 || 34−176
+|-
+| Passing yards || 208 || 295
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 14−25−1 || 25−32−0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 27:12 || 32:48
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Vanderbilt Commodores}}| Vanderbilt
+| Passing
+| [[Blaze Berlowitz]]
+| 12/23, 190 yards, TD, INT
+|-
+| Rushing
+| Blaze Berlowitz
+| 8 carries, 37 yards
+|-
+| Receiving
+| [[Junior Sherrill]]
+| 7 receptions, 107 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 25/32, 295 yards, 3 TD
+|-
+| Rushing
+| [[Bo Walker]]
+| 5 carries, 71 yards
+|-
+| Receiving
+| Dwight Phillips Jr.
+| 5 receptions, 75 yards, TD
+|}
+{{Clear}}
+
+===at No. 6 Alabama (rivalry)===
+{{see also|2026 Alabama Crimson Tide football team|Alabama–Georgia football rivalry}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="background:white; color:#AB0520" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Both Alabama and Georgia were undefeated this season going into the weekend. Due to expected severe weather from [[Hurricane Isaias (2026)|Hurricane Isaias]], several pregame events were postponed or cancelled, including the planned attendance of President [[Donald Trump]].<ref name="isaias-26">{{cite web |last1=Spencer |first1=Sarah |title=Alabama announces adjusted game day operations for Georgia game |url=https://www.dawgnation.com/football/alabama-announces-adjusted-gameday-operations-georgia-game/6CGK7WPMBZDBBMN3SK2XJF2JOQ/ |publisher=Dawg Nation |date=October 8, 2026}}</ref><ref name="reuters-uga-bama-trump">{{cite news |title=Donald Trump says he will attend Georgia-Alabama game |url=https://www.reuters.com/sports/donald-trump-says-he-will-attend-georgia-alabama-game--flm-2026-10-03/ |access-date=5 October 2026 |agency=Reuters |date=October 3, 2026}}</ref><ref name="ajc-bluestein-26-trump">{{cite news |last1=Bluestein |first1=Greg |title=Trump cancels plans to attend UGA-Alabama game, citing hurricane |url=https://www.ajc.com/politics/2026/10/trump-cancels-plans-to-attend-uga-alabama-game-citing-hurricane/ |work=The Atlanta Journal-Constitution |date=October 9, 2026}}</ref> Georgia won 20–17, defeating Alabama in the regular season for the first time since 2007. It was also Georgia's first win in Tuscaloosa since 2007 and the first time the Bulldogs had defeated Alabama in consecutive meetings since 2003 and 2007.
+
+On the opening drive, Alabama advanced into Georgia territory before [[Keelon Russell]] was sacked by [[Joseph Jonah-Ajonye]] and fumbled. Quintavius Johnson recovered the ball for Georgia, which capitalized on the turnover with a 43-yard field goal by [[Peyton Woodring]] to take a 3–0 lead. Alabama advanced into Georgia territory on its next drive but was forced to punt. The teams then traded three-play drives that ended in punts. Starting at its own 7-yard line, Georgia drove 93 yards for a touchdown, aided by a 53-yard pass to [[Jaden Reddell]] and capped by a 20-yard touchdown pass from [[Gunner Stockton]] to [[London Humphreys]]. Alabama responded with an 89-yard drive in three plays, ending with Russell's 22-yard touchdown pass to [[Marshall Pritchett]]. Stockton threw an interception on the first play of Georgia's next drive, but the Bulldogs' defense forced a stop. After another Georgia punt, Alabama drove to the goal line in the final seconds of the first half and scored on a run by [[Ezavier Crowell|EJ Crowell]] to take a 14–10 lead into halftime.
+
+Georgia received the second-half kickoff and regained the lead when Stockton ran for his first rushing touchdown of the season. Alabama tied the game at 17–17 with a 39-yard field goal by Connor Talty, capping a 54-yard drive that took 5 minutes and 31 seconds. Georgia moved into scoring position on a 31-yard run by [[Dwight Phillips Jr.]] and a pass-interference penalty on third-and-21, but Woodring missed a 39-yard field goal, his first miss of the season. On Alabama's next drive, Russell scrambled for 22 yards to move the Crimson Tide into Georgia territory, but the drive stalled. Georgia then drove 84 yards, highlighted by a 22-yard run by Phillips and a 37-yard run by [[Bo Walker]]. Woodring made a 23-yard field goal to give the Bulldogs a 20–17 lead. Alabama attempted to respond, but Russell was sacked by [[KJ Bolden]] and Valdin Sone, pushing the Crimson Tide out of field-goal range. Alabama punted with three timeouts remaining. On third-and-seven, Stockton completed a 17-yard pass to [[Elyiss Williams]] to extend Georgia's drive. Alabama's [[Dijon Lee|Dijon Lee Jr.]] was then penalized for a personal foul after making contact with [[Craig Dandridge]]'s face. The penalty gave Georgia a first down, and the Bulldogs ran out the clock to secure the 20–17 victory.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 2 Georgia Bulldogs (5–0) at No. 6 Alabama Crimson Tide (5–0) – Game summary
+|date={{tooltip|October 10|Saturday}}
+|time=7:30 p.m.
+|road='''No. 2 Bulldogs'''
+|R1=3|R2=7|R3=7|R4=3
+|home=No. 6 Crimson Tide
+|H1=0|H2=14|H3=3|H4=0
+|stadium=[[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama]]
+|attendance= 100,077
+|weather= Cloudy • '''Temperature''': {{convert|61|F|C}} • '''Wind''': E at {{convert|6|mph|km/h}}
+|referee= Kyle Olson
+|TV=[[Saturday Night Football|ABC]], ''[[College GameDay (football TV program)|College GameDay]]''
+|TVAnnouncers=[[Chris Fowler]], [[Kirk Herbstreit]], [[Holly Rowe]], and [[Laura Rutledge]]
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261010102726-48073.pdf Official report]
+|scoring=
+;First quarter 
+*(3:25) UGA – Peyton Woodring 43-yard field goal (''Drive: 7 plays, 36 yards, 4:15; '''Georgia 3–0''''')
+;Second quarter 
+*(7:09) UGA – London Humphreys 20-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 9 plays, 93 yards, 5:08; '''Georgia 10–0''''')
+*(5:49) ALA – [[Marshall Pritchett]] 22-yard pass from [[Keelon Russell]], Connor Talty kick (''Drive: 3 plays, 89 yards, 1:12; '''Georgia 10–7''''')
+*(0:03) ALA – [[EJ Crowell]] 1-yard run, Connor Talty kick (''Drive: 12 plays, 80 yards, 1:42; '''Alabama 14–10''''')
+;Third quarter 
+*(10:38) UGA – Gunner Stockton 14-yard run, Peyton Woodring kick (''Drive: 8 plays, 75 yards, 4:22; '''Georgia 17–14''''')
+*(5:07) ALA – Connor Talty 39-yard field goal (''Drive: 10 plays, 54 yards, 5:31; '''Tied 17–17''''')
+;Fourth quarter 
+*(5:25) UGA – Peyton Woodring 23-yard field goal (''Drive: 10 plays, 84 yards, 5:19; '''Georgia 20–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|UGA!!style="{{NCAA color cell|Alabama Crimson Tide}}"|ALA
+|-
+| First downs || 21 || 17
+|-
+| Plays–yards || 61−455 || 60−346
+|-
+| Rushes–yards || 39−206 || 29−161
+|-
+| Passing yards || 249 || 185
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18−22−1 || 16−31−0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 33:28 || 26:32
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 18/22, 249 yards, TD, INT
+|-
+| Rushing
+| Dwight Phillips Jr.
+| 17 carries, 120 yards
+|-
+| Receiving
+| [[Jaden Reddell]]
+| 1 reception, 53 yards
+|-
+! rowspan=3 style="{{NCAA color cell|Alabama Crimson Tide}}| Alabama
+| Passing
+| [[Keelon Russell]]
+| 16/31, 185 yards, TD
+|-
+| Rushing
+| [[Trae'shawn Brown]]
+| 9 carries, 90 yards
+|-
+| Receiving
+| [[Ryan Coleman-Williams]]
+| 3 receptions, 39 yards
+|}
+{{Clear}}
+
+===Auburn (Deep South's Oldest Rivalry)===
+{{see also|2026 Auburn Tigers football team|Deep South's Oldest Rivalry}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Auburn Tigers (3–2) at No. 1 Georgia Bulldogs (6–0) – Game summary
+|date={{tooltip|October 17|Saturday}}
+|time=3:30 p.m.
+|road='''Tigers'''
+|R1=7|R2=10|R3=7|R4=3
+|home=No. 1 Bulldogs
+|H1=14|H2=0|H3=0|H4=10
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance=93,033
+|weather=Sunny • '''Temperature''': {{convert|70|F|C}} • '''Wind''': NE at {{convert|13|mph|km/h}}
+|referee=Daniel Gautreaux
+|TV=ESPN
+|TVAnnouncers=Dave Pasch, Dusty Dvoracek, and Taylor McGregor
+|reference='''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261017061854-48075.pdf Official report]
+|scoring=
+;First quarter 
+*(12:03) UGA – Dwight Phillips Jr. 54-yard run, Peyton Woodring kick (''Drive: 4 plays, 75 yards, 2:57; '''Georgia 7–0''''')
+*(6:49) UGA – Lawson Luckie 24-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 7 plays, 89 yards, 3:25; '''Georgia 14–0''''')
+*(3:07) AUB – [[Keshaun Singleton]] 24-yard pass from Christian Neptune, Alex McPherson kick (''Drive: 9 plays, 75 yards, 3:42; '''Georgia 14–7''''')
+;Second quarter 
+*(6:32) AUB – [[Chas Nimrod]] 9-yard pass from [[Byrum Brown]], Alex McPherson kick (''Drive: 11 plays, 64 yards, 4:06; '''Tied 14–14''''')
+*(1:20) AUB – Alex McPherson 49-yard field goal (''Drive: 10 plays, 33 yards, 3:10; '''Auburn 17–14''''')
+;Third quarter 
+*(11:28) AUB – Byrum Brown 5-yard run, Alex McPherson kick (''Drive: 9 plays, 76 yards, 3:27; '''Auburn 24–14''''')
+;Fourth quarter 
+*(14:15) UGA – Peyton Woodring 42-yard field goal (''Drive: 14 plays, 49 yards, 7:02; '''Auburn 24–17''''')
+*(2:58) UGA – London Humphreys 4-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 13 plays, 94 yards, 5:16; '''Tied 24–24''''')
+*(0:00) AUB – Alex McPherson 34-yard field goal (''Drive: 5 plays, 40 yards, 0:58; '''Auburn 27–24''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Auburn Tigers}}"|AUB!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 23 || 24
+|-
+| Plays–yards || 74–366 || 65–440
+|-
+| Rushes–yards || 46–192 || 28–113
+|-
+| Passing yards || 174 || 327
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 16–28–0 || 25–37–2
+|-
+| Turnovers || 0 || 3
+|-
+| Time of possession || 29:33 || 30:27
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Auburn Tigers}}| Auburn
+| Passing
+| [[Byrum Brown]]
+| 15/26, 150 yards, TD
+|-
+| Rushing
+| Byrum Brown
+| 26 rushes, 115 yards, TD
+|-
+| Receiving
+| [[Chas Nimrod]]
+| 6 receptions, 60 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 22/34, 272 yards, 2 TD, 2 INT
+|-
+| Rushing
+| Dwight Phillips Jr.
+| 10 rushes, 68 yards, TD
+|-
+| Receiving
+| Craig Dandridge
+| 4 receptions, 88 yards
+|}
+{{Clear}}
+
+===vs. No. 17 Florida (rivalry)===
+{{see also|2026 Florida Gators football team|Florida–Georgia football rivalry}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 17 Florida Gators (5–2) vs. No. 3 Georgia Bulldogs (6–1) – Game summary
+|date={{tooltip|October 31|Saturday}}
+|time=3:30 p.m.
+|road=No. 17 Gators
+|R1=0|R2=0|R3=0|R4=8
+|home='''No. 3 Bulldogs'''
+|H1=7|H2=17|H3=0|H4=3
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta|Atlanta, Georgia]]
+|attendance=72,541
+|weather=Indoors • '''Temperature''': {{convert|71|F|C}} • '''Wind''': E at {{convert|13|mph|km/h}}
+|referee=Steve Marlowe
+|TV=ABC
+|TVAnnouncers=Chris Fowler, Kirk Herbstreit, and Holly Rowe
+|reference='''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261103025638-44510.pdf Official report]
+|scoring=
+;First quarter 
+*(1:50) UGA – Nate Frazier 1-yard run, Peyton Woodring kick (''Drive: 8 plays, 41 yards, 4:12; '''Georgia 7–0''''')
+;Second quarter 
+*(8:55) UGA – Peyton Woodring 28-yard field goal (''Drive: 4 plays, 7 yards, 2:04; '''Georgia 10–0''''')
+*(1:55) UGA – [[Bo Walker]] 1-yard run, Peyton Woodring kick (''Drive: 10 plays, 81 yards, 4:17; '''Georgia 17–0''''')
+*(0:29) UGA – Chris Cole 66-yard fumble recovery, Peyton Woodring kick ('''''Georgia 24–0''''')
+;Third quarter 
+''No scoring plays''
+;Fourth quarter 
+*(6:59) FLA – [[Tramell Jones|Tramell Jones Jr.]] 2-yard run, [[Jadan Baugh]] pass to [[Dallas Wilson]] (''Drive: 9 plays, 48 yards, 4:12; '''Georgia 24–8''''')
+*(3:34) UGA – Peyton Woodring 21-yard field goal (''Drive: 9 plays, 61 yards, 3:26; '''Georgia 27–8''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Florida Gators|color=black}}"|FLA!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 15 || 19
+|-
+| Plays–yards || 60–246 || 65–318
+|-
+| Rushes–yards || 28–48 || 42–217
+|-
+| Passing yards || 198 || 101
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 23−32−3 || 13−23−0
+|-
+| Turnovers || 4 || 1
+|-
+| Time of possession || 27:50 || 32:11
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Florida Gators|color=black}}| Florida
+| Passing
+| [[Tramell Jones|Tramell Jones Jr.]]
+| 18/25, 172 yards, INT
+|-
+| Rushing
+| [[Jadan Baugh]]
+| 17 rushes, 38 yards
+|-
+| Receiving
+| Bailey Stockton
+| 8 receptions, 76 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 13/23, 101 yards
+|-
+| Rushing
+| Nate Frazier<br>Dwight Phillips Jr.
+| 12 rushes, 67 yards, TD<br>8 rushes, 67 yards
+|-
+| Receiving
+| Craig Dandridge
+| 3 receptions, 39 yards
+|}
+{{Clear}}
+
+===at No. 10 Ole Miss===
+{{see also|2026 Ole Miss Rebels football team}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="background:white; color:#AB0520" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 2 Georgia Bulldogs (7–1) at No. 10 Ole Miss Rebels (6–2) – Game summary
+|date={{tooltip|November 7|Saturday}}
+|time= 7:30 p.m.
+|road='''No. 2 Bulldogs'''
+|R1=14|R2=14|R3=7|R4=7
+|home=No. 10 Rebels
+|H1=0|H2=0|H3=0|H4=7
+|stadium=[[Vaught–Hemingway Stadium]] • [[Oxford, Mississippi]]
+|attendance=68,814
+|weather=Cloudy • '''Temperature''': {{convert|47|F|C}} • '''Wind''': N {{convert|2|mph|km/h}}
+|referee=James Carter
+|TV=ABC
+|TVAnnouncers=[[Sean McDonough]], [[Greg McElroy]], and [[Katie George (sportscaster)|Katie George]]
+|reference='''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261109035738-48027(1).pdf Official report]
+|scoring=
+;First quarter 
+*(10:16) UGA – Craig Dandridge 4-yard run, Peyton Woodring kick (''Drive: 7 plays, 72 yards, 4:00; '''Georgia 7–0''''')
+*(6:18) UGA – Talyn Taylor 58-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 4 plays, 96 yards, 2:11; '''Georgia 14–0''''')
+;Second quarter 
+*(14:16) UGA – Ethan Barbour 3-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 9 plays, 61 yards, 4:43; '''Georgia 21–0''''')
+*(2:42) UGA – Gunner Stockton 15-yard run, Peyton Woodring kick (''Drive: 7 plays, 50 yards, 3:47; '''Georgia 28–0''''')
+;Third quarter 
+*(1:37) UGA – Talyn Taylor 6-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 5 plays, 22 yards, 2:58; '''Georgia 35–0''''')
+;Fourth quarter 
+*(10:43) MISS – [[Shekai Mills-Knight]] 8-yard run, [[Lucas Carneiro]] kick (''Drive: 16 plays, 75 yards, 5:54; '''Georgia 35–7''''')
+*(9:06) UGA – Talyn Taylor 65-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 3 plays, 75 yards, 1:37; '''Georgia 42–7''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|UGA!!style="{{CollegePrimaryStyle|Ole Miss Rebels|color=white}}"|MISS
+|-
+| First downs || 23 || 19
+|-
+| Plays–yards || 63–481 || 69–252
+|-
+| Rushes–yards || 48–295 || 31–66
+|-
+| Passing yards || 186 || 186
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 9−15−0 || 21−38−1
+|-
+| Turnovers || 0 || 2
+|-
+| Time of possession || 34:41 || 25:19
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 9/15, 186 yards, 4 TD
+|-
+| Rushing
+| Nate Frazier
+| 16 rushes, 107 yards
+|-
+| Receiving
+| Talyn Taylor
+| 4 receptions, 140 yards, 3 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Ole Miss Rebels|color=white}}| Ole Miss
+| Passing
+| [[Trinidad Chambliss]]
+| 18/34, 170 yards, INT
+|-
+| Rushing
+| [[Shekai Mills-Knight]]
+| 13 rushes, 52 yards, TD
+|-
+| Receiving
+| [[Horatio Fields]]
+| 8 receptions, 96 yards
+|}
+{{Clear}}
+
+===No. 22 Missouri===
+{{see also|2026 Missouri Tigers football team}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Georgia and Missouri met for the first time since 2023. Before the series hiatus, the teams had played annually since Missouri joined the SEC in 2012. With the 48–21 victory, Georgia improved its all-time record against Missouri to 13–1 and extended its winning streak in the series to 11 games. Missouri has defeated Georgia just once since joining the SEC.
+
+Missouri received the opening kickoff after Georgia won the coin toss and elected to defer to the second half. On the first play from scrimmage, [[Austin Simmons]] threw an interception to [[Raylen Wilson]], who returned it to the Missouri 7-yard line. The Bulldogs capitalized on the turnover two plays later with a 4-yard touchdown run by [[Nate Frazier]]. Following a Missouri punt, a 15-yard run by Frazier and a 33-yard completion from [[Gunner Stockton]] to [[Isiah Canion]] moved Georgia into the red zone. Stockton then scored on an 8-yard touchdown run to give the Bulldogs a 14–0 lead. Missouri picked up its first first down of the game on the ensuing possession but was forced to punt. Georgia then drove 87 yards, capped by Frazier's 3-yard touchdown run. After another Missouri punt, the Bulldogs extended their lead with a 41-yard field goal by [[Peyton Woodring]]. Georgia added another touchdown when Stockton connected with Canion for a 12-yard score, the receiver's first of the season and his first as a Bulldog. Missouri responded with its first score of the game as Simmons found Naeshaun Montgomery for a touchdown. Georgia took a commanding 31–7 lead into halftime.
+
+[[Sacovie White-Helton]] opened the second half with a 58-yard kickoff return, setting up a 40-yard field goal by Woodring. Following another Missouri punt, Georgia put together an 85-yard drive that ended with Frazier's third rushing touchdown of the afternoon. The Tigers responded with a 74-yard drive, capped by a touchdown reception from [[Donovan Olugbode]]. Georgia answered on its next possession as [[Chauncey Bowens]] scored on a 5-yard toss sweep, his only carry of the game. Missouri then mounted an 81-yard drive that took 7:32 off the clock, with Simmons throwing his third touchdown pass of the game to cut the deficit to 48–21. After the teams exchanged punts, Georgia muffed a punt and Missouri recovered the ball. However, the Tigers failed to capitalize on the turnover, as Blake Craig missed a 29-yard field goal. Georgia then ran out the remaining clock to secure the 48–21 victory.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 22 Missouri Tigers (6–3) at No. 1 Georgia Bulldogs (8–1) – Game summary
+|date={{tooltip|November 14|Saturday}}
+|time=3:30 p.m.
+|road=No. 22 Tigers
+|R1=0|R2=7|R3=7|R4=7
+|home='''No. 1 Bulldogs'''
+|H1=21|H2=10|H3=10|H4=7
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance= 93,033
+|weather=Sunny • '''Temperature''': {{convert|57|F|C}} • '''Wind''': NW {{convert|9|mph|km/h}}
+|referee=Ted Pitts
+|TV=ABC
+|TVAnnouncers=Sean McDonough, Greg McElroy, and Katie George
+|reference='''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261116123859-47914.pdf Official report]
+|scoring=
+;First quarter 
+*(13:59) UGA – Nate Frazier 4-yard run, Peyton Woodring kick (''Drive: 2 plays, 7 yards, 0:45; '''Georgia 7–0''''')
+*(10:33) UGA – Gunner Stockton 8-yard run, Peyton Woodring kick (''Drive: 4 plays, 60 yards, 2:00; '''Georgia 14–0''''')
+*(2:03) UGA – Nate Frazier 3-yard run, Peyton Woodring kick (''Drive: 11 plays, 87 yards, 5:58; '''Georgia 21–0''''')
+;Second quarter
+*(10:43) UGA – Peyton Woodring 41-yard field goal (''Drive: 10 plays, 51 yards, 5:31; '''Georgia 24–0''''')
+*(6:52) UGA – [[Isiah Canion]] 12-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 5 plays, 61 yards, 2:21; '''Georgia 31–0''''')
+*(3:05) MIZ – Naeshaun Montgomery 15-yard pass from [[Austin Simmons]], Blake Craig kick (''Drive: 8 plays, 75 yards, 3:42; '''Georgia 31–7''''')
+;Third quarter 
+*(10:42) UGA – Peyton Woodring 40-yard field goal (''Drive: 7 plays, 15 yards, 4:11; '''Georgia 34–7''''')
+*(6:15) UGA – Nate Frazier 3-yard run, Peyton Woodring kick (''Drive: 6 plays, 85 yards, 3:29; '''Georgia 41–7''''')
+*(0:45) MIZ – [[Donovan Olugbode]] 11-yard pass from Austin Simmons, Blake Craig kick (''Drive: 11 plays, 74 yards, 5:23; '''Georgia 41–14''''')
+;Fourth quarter 
+*(12:53) UGA – Chauncey Bowens 5-yard run, Peyton Woodring kick (''Drive: 6 plays, 75 yards, 2:52; '''Georgia 48–14''''')
+*(5:15) MIZ – Kenric Lanier 2-yard pass from Austin Simmons, Blake Craig kick (''Drive: 13 plays, 81 yards, 7:32; '''Georgia 48–21''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Missouri Tigers}}"|MIZ!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 15 || 23
+|-
+| Plays–yards || 61–286 || 60–468
+|-
+| Rushes–yards || 32–102 || 34–182
+|-
+| Passing yards || 184 || 286
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 18−29−1 || 20−26−0
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 27:58 || 32:02
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Missouri Tigers}}| Missouri
+| Passing
+| [[Austin Simmons]]
+| 17/25, 175 yards, 3 TD, INT
+|-
+| Rushing
+| [[Jamal Roberts (American football)|Jamal Roberts]]
+| 19 rushes, 62 yards
+|-
+| Receiving
+| [[Donovan Olugbode]]
+| 4 receptions, 67 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 18/24, 252 yards, TD
+|-
+| Rushing
+| Nate Frazier
+| 14 rushes, 72 yards, 3 TD
+|-
+| Receiving
+| Craig Dandridge
+| 6 receptions, 85 yards
+|}
+{{Clear}}
+
+===at No. 21 South Carolina (rivalry)===
+{{see also|2026 South Carolina Gamecocks football team|Georgia–South Carolina football rivalry}}
+{| class="wikitable"
+|-
+| colspan="3" align="center"|'''Uniform combination'''
+|- align="center"
+| style="{{CollegePrimaryStyle|Georgia Bulldogs|border=0|color=white}}" |Helmet
+| style="background:white; color:#AB0520" |Jersey
+| style="background:#9EA2A2; color:#AB0520" |Pants
+|}
+Georgia and South Carolina resumed their annual series for the first time since 2023, as the Bulldogs returned to Columbia for the first time since 2022. Georgia's 34–6 win moved its all-time record against the Gamecocks to 56–19–2 and marked its fifth consecutive victory in the rivalry. [[Peyton Woodring]] surpassed [[Rodrigo Blankenship]] to become Georgia's all-time leading scorer.<ref>{{Cite web |date=2026-11-22 |title=Peyton Woodring: He called his shot on setting records for Georgia football |url=https://www.dawgnation.com/football/peyton-woodring-he-called-his-shot-setting-records-georgia-football/AKCJNFCLYZFBRAFE72MDU426F4/ |access-date=2026-11-23 |website=DawgNation |language=English}}</ref>
+
+South Carolina opened the game with the ball and took a 3–0 lead on a 31-yard field goal by Malik Orsan. It marked the first time Georgia had trailed in the first quarter all season. The Bulldogs answered with a 13-play drive that ended in a 25-yard Peyton Woodring field goal to tie the score. South Carolina regained the lead on its next possession, with a 34-yard reception by DJ Black and an 18-yard scramble by [[LaNorris Sellers]] setting up a 32-yard field goal. After the teams exchanged punts, Georgia converted a fourth down near midfield to extend its next drive. [[Gunner Stockton]] connected with [[Talyn Taylor]] for 37 yards, setting up [[Nate Frazier]]'s touchdown run that gave the Bulldogs a 10–6 lead. On South Carolina's ensuing possession, Sellers overthrew a wide-open Black on the first play, and the drive ultimately stalled. Georgia carried its 10–6 lead into halftime.
+
+Georgia opened the second half with a scoring drive, highlighted by a 66-yard pass to [[Jaden Reddell]] and capped by a touchdown run from Frazier. The Bulldogs then recovered a surprise onside kick to regain possession but were unable to capitalize and punted after a three-and-out. South Carolina also punted on its first possession of the half, with [[Sacovie White-Helton]] returning the kick 35 yards to give Georgia favorable field position. The Bulldogs were unable to reach the end zone, but Woodring converted a 40-yard field goal to extend the lead to 20–6. The Gamecocks subsequently drove near the red zone before Sellers was intercepted by [[Khalil Barnes]]. Georgia then put together a 91-yard drive that lasted 6:13 and ended with a 14-yard touchdown pass from Stockton to [[Craig Dandridge]]. Following another South Carolina punt, the Bulldogs mounted a 7:08 drive that culminated in a touchdown run by Nick Peal, the first of his career. South Carolina ran out the clock on its final possession as Georgia secured a 34–6 victory.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 1 Georgia Bulldogs (9–1) at No. 21 South Carolina Gamecocks (6–4) – Game summary
+|date={{tooltip|November 21|Saturday}}
+|time=7:30 p.m.
+|road='''No. 1 Bulldogs'''
+|R1=3|R2=7|R3=10|R4=14
+|home=No. 21 Gamecocks
+|H1=3|H2=3|H3=0|H4=0
+|stadium=[[Williams–Brice Stadium]] • [[Columbia, South Carolina]]
+|attendance=79,105
+|weather=Rain • '''Temperature''': {{convert|61|F|C}} • '''Wind''': NE {{convert|9|mph|km/h}}
+|referee=Daniel Gautreaux 
+|TV=ABC
+|TVAnnouncers=Chris Fowler, Kirk Herbstreit and Laura Rutledge
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261121100235-45678.pdf Official report]
+|scoring=
+;First quarter 
+*(9:23) SC – Malik Orsan 31-yard field goal (''Drive: 12 plays, 62 yards, 5:37; '''South Carolina 3–0''''')
+*(2:34) UGA – Peyton Woodring 25-yard field goal (''Drive: 13 plays, 69 yards, 6:44; '''Tied 3–3''''')
+;Second quarter 
+*(14:51) SC – Malik Orsan 32-yard field goal (''Drive: 7 plays, 61 yards, 2:43; '''South Carolina 6–3''''')
+*(1:56) UGA – Nate Frazier 1-yard run, Peyton Woodring kick (''Drive: 10 plays, 88 yards, 4:52; '''Georgia 10–6''''')
+;Third quarter 
+*(11:07) UGA – Nate Frazier 2-yard run, Peyton Woodring kick (''Drive: 6 plays, 75 yards, 3:53; '''Georgia 17–6''''')
+*(5:33) UGA – Peyton Woodring 40-yard field goal (''Drive: 4 plays, -1 yard, 1:23; '''Georgia 20–6''''')
+;Fourth quarter 
+*(9:11) UGA – Craig Dandridge 14-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 11 plays, 91 yards, 6:13; '''Georgia 27–6''''')
+*(1:03) UGA – Nick Peal 1-yard run, Peyton Woodring kick (''Drive: 12 plays, 69 yards, 7:08; '''Georgia 34–6''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|UGA!!style="{{CollegePrimaryStyle|South Carolina Gamecocks|color=white}}"|SC
+|-
+| First downs || 24 || 15
+|-
+| Plays–yards || 65–421 || 49–218
+|-
+| Rushes–yards || 42–140 || 31–131
+|-
+| Passing yards || 281 || 87
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19−23−0 || 10−18−1
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 37:17 || 22:43
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 19/23, 281 yards, TD
+|-
+| Rushing
+| Nate Frazier
+| 23 rushes, 94 yards, 2 TD
+|-
+| Receiving
+| Jaden Reddell
+| 3 receptions, 85 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|South Carolina Gamecocks|color=white}}| South Carolina
+| Passing
+| [[LaNorris Sellers]]
+| 10/18, 87 yards, INT
+|-
+| Rushing
+| Jabree Coleman
+| 10 rushes, 44 yards
+|-
+| Receiving
+| DJ Black
+| 1 reception, 34 yards
+|}
+{{Clear}}
+
+===Georgia Tech (Clean, Old-Fashioned Hate)===
+{{see also|2026 Georgia Tech Yellow Jackets football team|Clean, Old-Fashioned Hate}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=Georgia Tech Yellow Jackets (3–8) at No. 1 Georgia Bulldogs (10–1) – Game summary
+|date={{tooltip|November 28|Saturday}}
+|time=3:30 p.m.
+|road=Yellow Jackets
+|R1=0|R2=0|R3=0|R4=0
+|home='''No. 1 Bulldogs'''
+|H1=14|H2=21|H3=14|H4=14
+|stadium=Sanford Stadium • Athens, Georgia
+|attendance=93,033
+|weather=Sunny • '''Temperature''': {{convert|59|F|C}} • '''Wind''': W {{convert|10|mph|km/h}}
+|referee=Jason Autrey 
+|TV=ABC
+|TVAnnouncers=[[Tom Hart (sportscaster)|Tom Hart]], Dusty Dvoracek, and Taylor McGregor
+|reference= '''Report''': [https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/georgiadogs.com/stats/football/2026/pdf/20261201090907-48063.pdf Official report]
+|scoring=
+;First quarter 
+*(6:58) UGA – Lawson Luckie 2-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 10 plays, 81 yards, 5:00; '''Georgia 7–0''''')
+*(0:45) UGA – Gunner Stockton 22-yard run, Peyton Woodring kick (''Drive: 9 plays, 59 yards, 4:07; '''Georgia 14–0''''')
+;Second quarter 
+*(9:58) UGA – Craig Dandridge 10-yard run, Peyton Woodring kick (''Drive: 8 plays, 77 yards, 4:40; '''Georgia 21–0''''')
+*(5:32) UGA – London Humphreys 9-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 5 plays, 29 yards, 2:51; '''Georgia 28–0''''')
+*(0:05) UGA – Craig Dandridge 22-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 2 plays, 46 yards, 0:09; '''Georgia 35–0''''')
+;Third quarter 
+*(12:25) UGA – Talyn Taylor 28-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 5 plays, 75 yards, 2:35; '''Georgia 42–0''''')
+*(2:44) UGA – Nick Peal 16-yard pass from Ryan Puglisi, Peyton Woodring kick (''Drive: 9 plays, 76 yards, 4:47; '''Georgia 49–0''''')
+;Fourth quarter 
+*(11:36) UGA – Bo Walker 18-yard run, Peyton Woodring kick (''Drive: 10 plays, 67 yards, 5:02; '''Georgia 56–0''''')
+*(1:09) UGA – Jae Lamar 4-yard run, Harran Zureikat kick (''Drive: 13 plays, 87 yards, 7:54; '''Georgia 63–0''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Georgia Tech Yellow Jackets}}"|GT!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 8 || 36
+|-
+| Plays–yards || 41–162 || 79–600
+|-
+| Rushes–yards || 29–139 || 42–273
+|-
+| Passing yards || 23 || 327
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 3−12−0 || 30−37−0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 20:41 || 39:05
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Georgia Tech Yellow Jackets}}| Georgia Tech
+| Passing
+| Graham Knowles
+| 3/12, 23 yards
+|-
+| Rushing
+| [[Justice Haynes]]
+| 14 rushes, 88 yards
+|-
+| Receiving
+| Isaiah Fuhrmann
+| 2 receptions, 23 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 20/26, 233 yards, 4 TD
+|-
+| Rushing
+| Bo Walker
+| 12 rushes, 76 yards, TD
+|-
+| Receiving
+| Talyn Taylor
+| 4 receptions, 66 yards, TD
+|}
+{{Clear}}
+
+===vs. No. 3 Texas (SEC Championship Game)===
+{{see also|2026 Texas Longhorns football team|2026 SEC Championship Game}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Georgia Bulldogs|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 3 Texas Longhorns (10–2) vs. No. 1 Georgia Bulldogs (11–1) – Game summary
+|date={{tooltip|December 5|Saturday}}
+|time=4:00 p.m.
+|road=No. 3 Longhorns
+|R1=3|R2=7|R3=0|R4=7
+|home='''No. 1 Bulldogs'''
+|H1=10|H2=14|H3=0|H4=10
+|stadium=Mercedes-Benz Stadium • Atlanta, Georgia
+|attendance= 78,443
+|weather= 
+|referee=Kyle Olson 
+|TV=ABC
+|TVAnnouncers=Chris Fowler, Kirk Herbstreit, Holly Rowe, and Laura Rutledge
+|reference= 
+|scoring=
+;First quarter 
+*(8:52) UGA – Sacovie White-Helton 56-yard punt return, Peyton Woodring kick (''Drive: 1 play, 56 yards, 0:00; '''Georgia 7–0''''')
+*(4:13) UGA – Peyton Woodring 47-yard field goal (''Drive: 9 plays, 24 yards, 3:51; '''Georgia 10–0''''')
+*(1:55) TEX – [[Gianni Spetic]] 40-yard field goal (''Drive: 8 plays, 53 yards, 2:18; '''Georgia 10–3''''')
+;Second quarter 
+*(11:37) UGA – Gunner Stockton 4-yard run, Peyton Woodring kick (''Drive: 9 plays, 75 yards, 5:18; '''Georgia 17–3''''')
+*(10:51) UGA – Ethan Barbour 6-yard pass from Gunner Stockton, Peyton Woodring kick (''Drive: 1 play, 6 yards, 0:03; '''Georgia 24–3''''')
+*(0:08) TEX – [[Arch Manning]] 20-yard run, Gianni Spetic kick (''Drive: 13 plays, 98 yards, 3:26; '''Georgia 24–10''''')
+;Third quarter 
+''No scoring plays''
+;Fourth quarter 
+*(10:49) TEX – [[Ryan Wingo]] 20-yard pass from Arch Manning, Gianni Spetic kick (''Drive: 3 plays, 22 yards, 1:17; '''Georgia 24–17''''')
+*(5:02) UGA – Peyton Woodring 29-yard field goal (''Drive: 11 plays, 65 yards, 5:47; '''Georgia 27–17''''')
+*(1:45) UGA – Dwight Phillips Jr. 9-yard run, Peyton Woodring kick (''Drive: 7 plays, 32 yards, 1:53; '''Georgia 34–17''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Texas Longhorns}}"|TEX!!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 16 || 20
+|-
+| Plays–yards || 64–289 || 69–397
+|-
+| Rushes–yards || 27–95 || 44–142
+|-
+| Passing yards || 194 || 255
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 20–37–1 || 20–25–0
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 21:47 || 38:13
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Texas Longhorns}}| Texas
+| Passing
+| [[Arch Manning]]
+| 20/36, 194 yards, TD, INT
+|-
+| Rushing
+| [[Derrek Cooper]]
+| 14 rushes, 62 yards
+|-
+| Receiving
+| [[Ryan Wingo]]
+| 8 receptions, 93 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}| Georgia
+| Passing
+| Gunner Stockton
+| 20/25, 255 yards, TD
+|-
+| Rushing
+| Dwight Phillips Jr.
+| 12 rushes, 58 yards, TD
+|-
+| Receiving
+| Talyn Taylor
+| 5 receptions, 68 yards
+|}
+{{Clear}}
+
+== Personnel ==
+=== Roster ===
+{{American football roster/Header|year=2026|team=Georgia Bulldogs|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=0|class=SO|rs=y|first=Sacovie|last=White-Helton|pos=WR|link=y}}
+{{American football roster/Player|num=1|class=FR|rs=y|first=Talyn|last=Taylor|pos=WR|link=y}}
+{{American football roster/Player|num=2|class=FR|rs=y|first=Thomas|last=Blackshear|pos=WR}}
+{{American football roster/Player|num=3|class=JR|first=Nate|last=Frazier|pos=RB|link=y}}
+{{American football roster/Player|num=4|class=SO|first=CJ|last=Wiley|pos=WR}}
+{{American football roster/Player|num=5|class=SO|rs=y|first=Chauncey|last=Bowens|pos=RB|link=y}}
+{{American football roster/Player|num=6|class=JR|first=Isiah|last=Canion|pos=WR|link=y}}
+{{American football roster/Player|num=7|class=SR|first=Lawson|last=Luckie|pos=TE|link=y}}
+{{American football roster/Player|num=8|class=SO|first=Landon|last=Roldan|pos=WR}}
+{{American football roster/Player|num=9|class=FR|rs=y|first=Ethan|last=Barbour|pos=TE}}
+{{American football roster/Player|num=10|class=SO|first=Elyiss|last=Williams|pos=TE|link=y}}
+{{American football roster/Player|num=11|class=SO|rs=y|first=Jeremy|last=Bell|pos=WR}}
+{{American football roster/Player|num=12|class=SO|rs=y|first=Ryan|last=Puglisi|pos=QB|link=y}}
+{{American football roster/Player|num=13|class=FR|rs=y|first=Tyler J.|last=Williams|pos=WR}}
+{{American football roster/Player|num=14|class=SR|rs=y|first=Gunner|last=Stockton|pos=QB|link=y}}
+{{American football roster/Player|num=15|class=FR|rs=y|first=Ryan|last=Montgomery|pos=QB}}
+{{American football roster/Player|num=16|class=SR|first=London|last=Humphreys|pos=WR|link=y}}
+{{American football roster/Player|num=17|class=SO|rs=y|first=Colter|last=Ginn|pos=QB}}
+{{American football roster/Player|num=18|class=FR|first=Bryson|last=Beaver|pos=QB|link=y}}
+{{American football roster/Player|num=19|class=FR|rs=y|first=Hezekiah|last=Millender|pos=QB}}
+{{American football roster/Player|num=20|class=JR|first=Dwight|last=Phillips Jr.|pos=RB|link=y}}
+{{American football roster/Player|num=22|class=SR|first=Dante|last=Dowdell|pos=RB|link=y}}
+{{American football roster/Player|num=23|class=SO|rs=y|first=Jaden|last=Reddell|pos=TE|link=y}}
+{{American football roster/Player|num=24|class=FR|rs=y|first=Bo|last=Walker|pos=RB|link=y}}
+{{American football roster/Player|num=25|class=FR|rs=y|first=Jake|last=Bobo|pos=QB}}
+{{American football roster/Player|num=26|class=JR|rs=y|first=Micah|last=Bell|pos=RB}}
+{{American football roster/Player|num=27|class=FR|first=Jae|last=Lamar|pos=RB}}
+{{American football roster/Player|num=28|class=JR|rs=y|first=Walter|last=Blanchard|pos=WR}}
+{{American football roster/Player|num=30|class=FR|first=Nick|last=Peal|pos=RB}}
+{{American football roster/Player|num=31|class=SO|rs=y|first=Wade|last=Penn|pos=RB}}
+{{American football roster/Player|num=36|class=FR|rs=y|first=Jackson|last=St. Clair|pos=WR}}
+{{American football roster/Player|num=37|class=FR|rs=y|first=Ben|last=McElreath|pos=WR}}
+{{American football roster/Player|num=41|class=JR|rs=y|first=David|last=Lalaian|pos=TE}}
+{{American football roster/Player|num=46|class=SR|rs=y|first=Danny|last=Curran|pos=WR}}
+{{American football roster/Player|num=47|class=JR|rs=y|first=Will|last=Taylor|pos=WR}}
+{{American football roster/Player|num=50|class=FR|rs=y|first=Cortez|last=Smith|pos=OL}}
+{{American football roster/Player|num=51|class=SO|rs=y|first=Malachi|last=Toliver|pos=OL}}
+{{American football roster/Player|num=52|class=SO|rs=y|first=Michael|last=Uini|pos=OL}}
+{{American football roster/Player|num=53|class=FR|first=Zach|last=Lewis|pos=OL}}
+{{American football roster/Player|num=54|class=SO|rs=y|first=Waltclaire|last=Flynn Jr.|pos=OL}}
+{{American football roster/Player|num=55|class=FR|first=Zykie|last=Helton|pos=C|link=y}}
+{{American football roster/Player|num=60|class=JR|rs=y|first=Henry|last=Peagler|pos=OL}}
+{{American football roster/Player|num=63|class=SO|first=Dontrell|last=Glover|pos=OL|link=y}}
+{{American football roster/Player|num=64|class=JR|first=Jahzare|last=Jackson|pos=OL|link=y}}
+{{American football roster/Player|num=65|class=FR|rs=y|first=Dennis|last=Uzochukwu|pos=OL}}
+{{American football roster/Player|num=66|class=FR|first=Tyreek|last=Jemison|pos=OL}}
+{{American football roster/Player|num=69|class=FR|first=Graham|last=Houston|pos=OL}}
+{{American football roster/Player|num=70|class=SO|rs=y|first=Daniel|last=Calhoun|pos=OL}}
+{{American football roster/Player|num=71|class=SR|rs=y|first=Earnest|last=Greene III|dab=Earnest Greene|pos=OL|link=y}}
+{{American football roster/Player|num=72|class=FR|first=Ekene|last=Ogboko|pos=OL}}
+{{American football roster/Player|num=73|class=SO|first=Juan|last=Gaston|pos=OL|link=y}}
+{{American football roster/Player|num=74|class=SR|rs=y|first=Drew|last=Bobo|pos=OL|link=y}}
+{{American football roster/Player|num=75|class=FR|rs=y|first=Mason|last=Short|pos=OL}}
+{{American football roster/Player|num=76|class=SO|rs=y|first=Marcus|last=Harrison|pos=OL}}
+{{American football roster/Player|num=78|class=SO|rs=y|first=Tate|last=Nelms|pos=OL}}
+{{American football roster/Player|num=79|class=SO|rs=y|first=TyQuez|last=Richardson|pos=OL}}
+{{American football roster/Player|num=80|class=FR|first=Kaiden|last=Prothro|pos=TE}}
+{{American football roster/Player|num=81|class=FR|first=Craig|last=Dandridge|pos=WR|link=y}}
+{{American football roster/Player|num=82|class=SO|rs=y|first=Colton|last=Heinrich|pos=TE}}
+{{American football roster/Player|num=83|class=FR|rs=y|first=Brody|last=Tolbert|pos=WR}}
+{{American football roster/Player|num=84|class=FR|first=Dallas|last=Dickerson|pos=WR}}
+{{American football roster/Player|num=85|class=FR|first=Ryan|last=Mosley|pos=WR}}
+{{American football roster/Player|num=86|class=FR|first=Tre|last=Shields|pos=WR}}
+{{American football roster/Player|num=87|class=FR|first=Lincoln|last=Keyes|pos=TE}}
+{{American football roster/Player|num=88|class=FR|first=Brayden|last=Fogle|pos=TE}}
+
+|defensive_players=
+{{American football roster/Player|num=0|class=SR|first=Gabe|last=Harris Jr.|pos=OLB|link=y}}
+{{American football roster/Player|num=1|class=SO|rs=y|first=Ellis|last=Robinson IV|pos=DB|link=y}}
+{{American football roster/Player|num=2|class=SR|rs=y|first=Zion|last=Branch|pos=S}}
+{{American football roster/Player|num=3|class=JR|first=Quintavius|last=Johnson|pos=OLB}}
+{{American football roster/Player|num=4|class=JR|first=KJ|last=Bolden|pos=DB|link=y}}
+{{American football roster/Player|num=5|class=SR|first=Raylen|last=Wilson|pos=ILB|link=y}}
+{{American football roster/Player|num=6|class=FR|first=Justice|last=Fitzpatrick|pos=DB}}
+{{American football roster/Player|num=7|class=SR|first=Khalil|last=Barnes|pos=S|link=y}}
+{{American football roster/Player|num=8|class=SO|rs=y|first=Demello|last=Jones|pos=DB|link=y}}
+{{American football roster/Player|num=9|class=JR|first=Chris|last=Cole|dab=Chris Cole (linebacker)|pos=ILB|link=y}}
+{{American football roster/Player|num=10|class=SO|first=Zayden|last=Walker|pos=ILB|link=y}}
+{{American football roster/Player|num=11|class=SO|first=Darren|last=Ikinnagbon|pos=OLB}}
+{{American football roster/Player|num=12|class=JR|first=Ja'Marley|last=Riddle|pos=S}}
+{{American football roster/Player|num=13|class=FR|rs=y|first=AJ|last=Kruah|pos=ILB}}
+{{American football roster/Player|num=14|class=SO|first=Rasean|last=Dinkins|pos=S|link=y}}
+{{American football roster/Player|num=15|class=FR|first=Khamari|last=Brooks|pos=OLB|link=y}}
+{{American football roster/Player|num=16|class=SO|rs=y|first=Maurice|last=Hayes|pos=CB}}
+{{American football roster/Player|num=17|class=JR|first=Amaris|last=Williams|pos=OLB|link=y}}
+{{American football roster/Player|num=18|class=FR|first=Caden|last=Harris|pos=DB}}
+{{American football roster/Player|num=19|class=JR|first=Justin|last=Williams|dab=Justin Williams (American football)|pos=ILB|link=y}}
+{{American football roster/Player|num=20|class=FR|first=Zech|last=Fort|pos=S}}
+{{American football roster/Player|num=22|class=FR|rs=y|first=Todd|last=Robinson|pos=S}}
+{{American football roster/Player|num=23|class=FR|first=Tyriq|last=Green|pos=S}}
+{{American football roster/Player|num=24|class=SO|rs=y|first=Braylon|last=Conley|pos=DB}}
+{{American football roster/Player|num=25|class=FR|rs=y|first=Jontae|last=Gilbert|pos=DB}}
+{{American football roster/Player|num=26|class=SR|rs=y|first=Gentry|last=Williams|pos=DB|link=y}}
+{{American football roster/Player|num=27|class=FR|first=Blake|last=Stewart|pos=S}}
+{{American football roster/Player|num=28|class=FR|first=Jordan|last=Smith|pos=DB}}
+{{American football roster/Player|num=29|class=FR|rs=y|first=Isaiah|last=Gibson|pos=DE}}
+{{American football roster/Player|num=30|class=SR|rs=y|first=Terrell|last=Foster|pos=ILB}}
+{{American football roster/Player|num=31|class=JR|rs=y|first=Kyron|last=Jones|pos=DB}}
+{{American football roster/Player|num=32|class=FR|rs=y|first=Jaylan|last=Morgan|pos=DB}}
+{{American football roster/Player|num=33|class=FR|first=PJ|last=Dean|pos=DL}}
+{{American football roster/Player|num=35|class=FR|first=Elijah|last=Littlejohn|pos=ILB}}
+{{American football roster/Player|num=36|class=FR|rs=y|first=Daniel|last=Okonkwo|pos=S}}
+{{American football roster/Player|num=38|class=FR|first=AJ|last=Lonon Jr.|pos=DL}}
+{{American football roster/Player|num=41|class=FR|first=Carter|last=Luckie|pos=DL}}
+{{American football roster/Player|num=42|class=FR|first=Nick|last=Abrams II|pos=ILB}}
+{{American football roster/Player|num=44|class=JR|rs=y|first=Jordan|last=Hall|pos=DL|dab=Jordan Hall (defensive tackle)|link=y}}
+{{American football roster/Player|num=45|class=FR|first=Terrence|last=Penick Jr.|pos=ILB}}
+{{American football roster/Player|num=46|class=JR|rs=y|first=Eli|last=Barrow|pos=ILB}}
+{{American football roster/Player|num=48|class=FR|rs=y|first=Duncan|last=Carpenter|pos=OLB}}
+{{American football roster/Player|num=52|class=FR|first=Valdin|last=Sone|pos=DL}}
+{{American football roster/Player|num=55|class=FR|rs=y|first=London|last=Seymour|pos=DL}}
+{{American football roster/Player|num=56|class=SO|rs=y|first=Nasir|last=Johnson|pos=DL}}
+{{American football roster/Player|num=67|class=JR|rs=y|first=Clinton|last=Barlow|pos=DL}}
+{{American football roster/Player|num=81|class=JR|rs=y|first=Josh|last=Horton|pos=DT}}
+{{American football roster/Player|num=85|class=FR|rs=y|first=Chase|last=Linton|pos=OLB}}
+{{American football roster/Player|num=90|class=SO|first=Elijah|last=Griffin|pos=DL|link=y}}
+{{American football roster/Player|num=91|class=SO|rs=y|first=Justin|last=Greene|pos=DE}}
+{{American football roster/Player|num=92|class=FR|first=Preston|last=Carey|pos=DL}}
+{{American football roster/Player|num=95|class=SO|rs=y|first=Nnamdi|last=Ogboko|pos=DL}}
+{{American football roster/Player|num=96|class=SO|first=JJ|last=Hanne|pos=DL}}
+{{American football roster/Player|num=99|class=SO|rs=y|first=Joseph|last=Jonah-Ajonye|pos=DL|link=y}}
+
+|special_teams_players=
+{{American football roster/Player|num=50|class=FR|first=Colton|last=Dermer|pos=LS}}
+{{American football roster/Player|num=51|class=JR|rs=y|first=Will|last=Snellings|pos=LS}}
+{{American football roster/Player|num=90|class=SO|rs=y|first=Drew|last=Miller|pos=P}}
+{{American football roster/Player|num=91|class=SR|first=Peyton|last=Woodring|pos=K|link=y}}
+{{American football roster/Player|num=93|class=JR|rs=y|first=Carter|last=Horton|pos=P}}
+{{American football roster/Player|num=94|class=SR|rs=y|first=Henry|last=Bates|pos=K}}
+{{American football roster/Player|num=97|class=FR|first=Wade|last=Register|pos=P}}
+{{American football roster/Player|num=98|class=FR|rs=y|first=Connor|last=Ferguson|pos=K}}
+{{American football roster/Player|num=99|class=FR|first=Harran|last=Zureikat|pos=K|link=y}}
+}}
+
+{{American football roster/Footer|roster_url=https://georgiadogs.com/sports/football/roster/2026|accessdate=2026-11-30
+|head_coach=
+*[[Kirby Smart]]
+|asst_coach=
+*[[Mike Bobo]] – ''Offensive coordinator/quarterbacks''
+*[[Glenn Schumann]] – ''Defensive coordinator/inside linebackers''
+*[[Travaris Robinson]] – ''Co-defensive coordinator/safeties''
+*Kirk Benedict – ''Special teams coordinator''
+*Josh Crawford – ''Running backs''
+*[[James Coley (American football coach)|James Coley]] – ''Wide receivers''
+*[[Todd Hartley]] – ''Assistant head coach/tight ends''
+*[[Phil Rauscher]] – ''Offensive line''
+*[[Tray Scott]] – ''Defensive line''
+*Larry Knight – ''Outside linebackers''
+*[[Donte Williams]] – ''Associate head coach/defensive backs''
+*[[Andrew Thacker]] – ''Nickels/stars''
+}}
+
+===Depth chart===
+* Depth chart is a projection and is subject to change.
+{{CFB Team Depth Chart
+| OScheme       = Single Set Back
+| DScheme       = 3-3
+| SpecialTeams  = Yes
+| KeyReserves   = Yes
+| 3Deep         = Yes
+| QB_Starter    = [[Gunner Stockton]]
+| QB_Backup     = [[Ryan Puglisi]]
+| QB_Third      = Ryan Montgomery
+| RB1_Starter   = [[Dwight Phillips Jr.]]
+| RB1_Backup    = [[Bo Walker]]
+| RB1_Third     = [[Chauncey Bowens]]
+| RB2_Starter   = 
+| RB2_Backup    = 
+| RB2_Third     =
+| FB_Starter    = 
+| FB_Backup     = 
+| FB_Third      = 
+| SB1_Starter   = 
+| SB1_Backup    = 
+| SB1_Third     = 
+| SB2_Starter   =
+| SB2_Backup    =
+| SB2_Third     =
+| WR1_Starter   = [[Isiah Canion]]
+| WR1_Backup    = [[Talyn Taylor]]
+| WR1_Third     = Will Taylor
+| WR1_SchoolName = WR-X
+| WR2_Starter   = [[London Humphreys]]
+| WR2_Backup    = Thomas Blackshear
+| WR2_Third     = CJ Wiley
+| WR2_SchoolName = WR-Z
+| WR3_Starter   = [[Sacovie White-Helton]]
+| WR3_Backup    = [[Craig Dandridge]]
+| WR3_Third     = Jeremy Bell
+| WR3_SchoolName = WR-Y
+| WR4_Starter   = 
+| WR4_Backup    = 
+| WR4_Third     = 
+| TE1_Starter   = [[Lawson Luckie]]
+| TE1_Backup    = [[Elyiss Williams]]
+| TE1_Third     = Ethan Barbour
+| TE2_Starter   = 
+| TE2_Backup    = 
+| TE2_Third     = 
+| LT_Starter    = [[Earnest Greene|Earnest Greene III]]
+| LT_Backup     = [[Jahzare Jackson]]
+| LT_Third      = Tyreek Jemison
+| LG_Starter    = [[Dontrell Glover]]
+| LG_Backup     = Michael Uini
+| LG_Third      = Marcus Harrison
+| C_Starter     = Cortez Smith
+| C_Backup      = Henry Peagler
+| C_Third       = Waltclaire Flynn Jr.
+| RG_Starter    = [[Zykie Helton]]
+| RG_Backup     = Daniel Calhoun
+| RG_Third      = Malachi Toliver
+| RT_Starter    = [[Juan Gaston]]
+| RT_Backup     = Ekene Ogboko
+| RT_Third      = TyQuez Richardson
+| WLB_Starter   = Quintavius Johnson
+| WLB_Backup    = 
+| WLB_Third     = 
+| WLB_SchoolName = JACK
+| ROLB_Starter   = 
+| ROLB_Backup    = Khamari Brooks
+| ROLB_Third     = PJ Dean
+| RILB_Starter  = 
+| RILB_Backup   = 
+| RILB_Third    = 
+| MLB_Starter   = [[Raylen Wilson]]
+| MLB_Backup    = [[Justin Williams (American football)|Justin Williams]]
+| MLB_Third     = Terrence Penick Jr.
+| MLB_SchoolName = MAC
+| LILB_Starter  = 
+| LILB_Backup   = 
+| LILB_Third    = 
+| LOLB_Starter  = 
+| LOLB_Backup   = 
+| LOLB_Third    = 
+| SLB_Starter   = [[Chris Cole (linebacker)|Chris Cole]]
+| SLB_Backup    = [[Zayden Walker]]
+| SLB_Third     = Terrell Foster
+| SLB_SchoolName = MONEY
+| FS_Starter    = Rasean Dinkins
+| FS_Backup     = Ja'Marley Riddle
+| FS_Third      = Todd Robinson
+| SS_Starter    = [[KJ Bolden]]
+| SS_Backup     = Zion Branch
+| SS_Third      = Tyriq Green
+| S_Starter     = [[Khalil Barnes]]
+| S_Backup      = Blake Stewart
+| S_Third       = Zech Fort
+| S_SchoolName = NB
+| DB1_Starter   = [[Demello Jones]]
+| DB1_Backup    = [[Gentry Williams]]
+| DB1_Third     = Jontae Gilbert
+| DB2_Starter   = [[Ellis Robinson IV]]
+| DB2_Backup    = Braylon Conley
+| DB2_Third     = Caden Harris
+| RDE_Starter   = [[Gabe Harris Jr.]]
+| RDE_Backup    = [[Joseph Jonah-Ajonye]]
+| RDE_Third     = Carter Luckie
+| RDT_Starter   = 
+| RDT_Backup    = 
+| RDT_Third     = 
+| NT_Starter    = Jordan Hall
+| NT_Backup     = Nnamdi Ogboko
+| NT_Third      = Valdin Sone
+| LDT_Starter   = 
+| LDT_Backup    = 
+| LDT_Third     = 
+| LDE_Starter   = [[Elijah Griffin]]
+| LDE_Backup    = JJ Hanne
+| LDE_Third     = Josh Horton
+| PK_Starter    = [[Peyton Woodring]]
+| P_Starter     = Drew Miller
+| Kick_Returner = Tyriq Green
+| Punt_Returner = [[Sacovie White-Helton]]
+| Long_Snapper  = Will Snellings
+| Holder        = [[Gunner Stockton]]
+
+| ColWidth      = 170
+| Autosize      = Yes
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+===Coaching staff===
+[[File:2023-0109-CFPtitlegame-Kirby Smart.jpg|thumb|[[Kirby Smart]] in 2023]]
+This is coach [[Kirby Smart]]'s eleventh year at Georgia. He is under contract with Georgia through 2033, receiving $13{{nbsp}}million annually.<ref name="low-espn-24">{{cite news |last1=Low |first1=Chris |title=Georgia makes Kirby Smart college football's first $13M coach |url=https://www.espn.com/college-football/story/_/id/40071394/georgia-makes-kirby-smart-cfb-first-13-million-coach |access-date=31 December 2024 |work=[[ESPN]] |date=2024-05-02}}</ref>
+
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|border=2|team=Georgia Bulldogs|Name|Position|Consecutive season at<br/>Georgia in current position}}
+|-
+| [[Kirby Smart]] || [[Head coach]] || align=center | 11th
+|-
+| [[Mike Bobo]] || [[Offensive coordinator]]/[[Quarterback]]s coach || align=center | 4th
+|-
+| [[Glenn Schumann]] || [[Defensive coordinator]]/[[Inside linebacker]]s coach || align=center | 8th
+|-
+| [[Travaris Robinson]] || Co-[[Defensive coordinator]]/[[Safety (gridiron football position)|Safeties]] coach || align=center | 3rd
+|-
+| Kirk Benedict || [[Special teams coordinator]] || align=center | 3rd
+|-
+| Josh Crawford || [[Running back]]s coach || align=center | 3rd
+|-
+| [[James Coley (American football coach)|James Coley]] || [[Wide receiver]]s coach || align=center | 3rd
+|-
+| [[Todd Hartley]]|| [[Tight end]]s coach || align=center | 7th
+|-
+| [[Phil Rauscher]] || [[Offensive line]] coach || align=center | 2nd
+|-
+| [[Tray Scott]] || [[Defensive line]] coach || align=center | 9th
+|-
+| Larry Knight || [[Outside linebacker]]s coach || align=center | 1st
+|-
+| [[Donte Williams]] || [[Defensive back]]s coach || align=center | 3rd
+|-
+| [[Andrew Thacker]] || [[Nickelback (American football)|Nickelback]]s coach || align=center | 2nd
+|-
+| [[Stacy Searels]] || Offensive analyst || align=center | 5th
+|-
+| colspan="4" style="font-size:8pt; text-align:center;"|'''Reference:'''<ref name=medguide>{{cite web |title=2026 Georgia Bulldogs Media Guide |url=https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/georgiadogs.com/documents/2026/8/11/26FB_MediaGuide.pdf |publisher=University of Georgia |access-date=16 September 2026 |date=2026}}</ref>
+|}
+
+==References==
+{{reflist}}
+
+==External links==
+* [https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/georgiadogs.com/documents/2026/8/11/26FB_MediaGuide.pdf 2026 Georgia Bulldogs Media Guide]
+
+{{Georgia Bulldogs football navbox}}
+{{Southeastern Conference football champions}}
+
+[[Category:2026 Southeastern Conference football season|Georgia]]
+[[Category:Georgia Bulldogs football seasons]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:2026–27 College Football Playoff participants|Georgia]]
+[[Category:2026 in sports in Georgia (U.S. state)|Georgia Bulldogs football]]
