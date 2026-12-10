@@ -25,7 +25,8 @@ export const TOWN = { x: -250, z: 6 };
 /** the hotel: three storeys, its front wall facing -z */
 export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
 /** the town sign on two posts, beside the road at the town's edge */
-export const TSIGN = { x: TOWN.x + 16, z: -7.5, w: 4.4, h: 1.1, y: 2.3 };
+/** (Crater review 2: moved out from in front of the general store, which it hid, to the town's east edge) */
+export const TSIGN = { x: TOWN.x + 31, z: -7.0, w: 4.4, h: 1.1, y: 2.3 };
 /** the two rival washing plants: the front wall's middle (x, z), half-width, depth, wall height; yaw (radians) */
 export const PLANT1 = { x: 190, z: 20, hw: 8, d: 10, h: 7.5, yaw: 0 };
 export const PLANT2 = { x: 222, z: 78, hw: 7, d: 9, h: 7, yaw: -0.2 };

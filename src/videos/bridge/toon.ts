@@ -269,7 +269,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -294,6 +294,9 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   pray: { eye: ["dash", "dash"], brow: [-3, 2], mouth: "dash" },
   // calm and resolved: eyes wide open, brows level (no V: `set` read cross on calm people), a level mouth (Colvin, Dec 8)
   resolve: { eye: ["dot", "dot"], brow: [0, 0], mouth: "dash" },
+  // serious and alert, not bored: eyes wide open, brows level, the mouth turned down (Crater review 2: every flat dash mouth,
+  // `set` and `resolve` included, read as bored on a banker, an investigator and a worker)
+  firm: { eye: ["dot", "dot"], brow: [0, 0], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -984,6 +987,8 @@ export type SideOpts = {
   hand?: [number, number];
   /** both arms held out in front, hands at this point (final canvas units): carrying something */
   carry?: [number, number];
+  /** with carry: the far hand at its own point (two hands on a shovel's shaft, say) */
+  carry2?: [number, number];
   /** stand or march with the near arm pointing at this point (final canvas units), the far arm hanging */
   point?: [number, number];
 };
@@ -1133,7 +1138,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   } else if (opts.carry) { const hN: P2 = opts.carry;
     near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.16 * HH], hN];
     // the far hand lands a clear hand's width beside the near one (Crater review 2: 10 units off it was hidden by the near hand)
-    const fH: P2 = [hN[0] - 16 * u, hN[1] + 0.04 * HH];
+    const fH: P2 = opts.carry2 ? [opts.carry2[0], opts.carry2[1]] : [hN[0] - 16 * u, hN[1] + 0.04 * HH];
     far = [S, [(S[0] + fH[0]) / 2 - 6 * u, (S[1] + fH[1]) / 2 + 0.12 * HH], fH];
   } else if (mode === "sit") { const hN: P2 = [300 + 0.6 * l1, hipY - 0.05 * HH];   // hands resting on the thighs
     near = [S, [S[0] + 2 * u, (S[1] + hN[1]) / 2 + 0.02 * HH], hN]; far = [S, [S[0] - 2 * u, (S[1] + hN[1]) / 2], [hN[0] - 8 * u, hN[1] - 0.02 * HH]];

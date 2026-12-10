@@ -28,9 +28,22 @@ float sgN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p = R * p * 2.3 + 7.1; n += 0.3 * sgN(p); p = R * p * 2.3 + 3.7; n += 0.2 * sgN(p); return n; }`)
       .replace("#include <color_fragment>", `#include <color_fragment>
   { float n = sgF(vSgP.xz * ${k.toFixed(4)}); float n2 = sgF(vSgP.xz * ${(k * 7.3).toFixed(4)} + 3.1);
-    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0; }`); };
+    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0; }
+  ${ROADGLSL}`); };
   m.customProgramCacheKey = () => key; return m; };
 
+/** the dirt road and its two ruts, per pixel (farm set at the origin, so world x/z = set-local x/z): soft edges that wander a
+ *  little, never a hard or stepped line (Crater review 2: the ruts were chains of boxes and the road a vertex-colour band on a
+ *  13 m sheet, both drawn as sawtooth bands) */
+const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.4 * sin(rx * 0.02);
+    float wob = 0.25 * (sgF(vec2(rx * 0.35, 1.7)) - 0.5) + 0.12 * (sgF(vec2(rx * 1.3, 5.2)) - 0.5);
+    float rk = (1.0 - smoothstep(${(ROAD.hw - 0.6).toFixed(2)}, ${(ROAD.hw + 0.9).toFixed(2)}, abs(rz) + wob)) * step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)});
+    vec3 dirt = ${lin("#a88a62")} * (1.0 + 0.08 * (sgF(vSgP.xz * 0.9) - 0.5));
+    float ru = 0.0; for (int i = 0; i < 2; i++) { float c = (i == 0 ? -0.9 : 0.9) + 0.06 * sin(rx * 0.7) + 0.08 * (sgF(vec2(rx * 0.5, float(i) * 9.0)) - 0.5);
+      ru = max(ru, 1.0 - smoothstep(0.08, 0.26, abs(rz - c))); }
+    dirt = mix(dirt, ${lin("#957a56")}, 0.75 * ru);
+    diffuseColor.rgb = mix(diffuseColor.rgb, dirt, rk); }`;
 /** the ground's colour (set-local x, z): grass, the field's grey-olive soil (the old volcanic pipe's "yellow ground" weathered
  *  grey), the road and the pads of packed dirt, all blended over metres */
 const GRASS = new THREE.Color("#5f8a3c"), SOIL = new THREE.Color("#8e7e66"), SOIL2 = new THREE.Color("#7a6e5c"), DIRT = new THREE.Color("#a88a62"), GRAVEL = new THREE.Color("#9a9080");
@@ -40,9 +53,8 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   // the field: soil with a soft margin
   const fx = Math.min(x - FIELD.x0, FIELD.x1 - x), fz = Math.min(z - FIELD.z0, FIELD.z1 - z), fk = sstep(-1.5, 1.5, Math.min(fx, fz));
   if (fk > 0) { const s = SOIL.clone().lerp(SOIL2, 0.5 + 0.5 * Math.sin(x * 0.21 + z * 0.17) * Math.sin(z * 0.13 - x * 0.09)); out.lerp(s, fk); }
-  // the road
-  const rk = 1 - sstep(ROAD.hw - 0.6, ROAD.hw + 0.9, Math.abs(z - ROAD.z - 0.4 * Math.sin(x * 0.02)));
-  if (rk > 0 && x > ROAD.x0 && x < ROAD.x1) out.lerp(DIRT, rk);
+  // (the road and its ruts are drawn per pixel in the ground's shader, `roadShade`: as vertex colour on the coarse sheet its edges
+  // stepped into a sawtooth; Crater review 2)
   // pads: the town street, the plants' yards
   const pad = (cx: number, cz: number, rx: number, rz: number, c: THREE.Color) => { const d = Math.max(Math.abs(x - cx) / rx, Math.abs(z - cz) / rz); const k = 1 - sstep(0.85, 1.15, d); if (k > 0) out.lerp(c, k); };
   pad(TOWN.x, TOWN.z - 4, 26, 12, DIRT); pad(PLANT1.x - 4, PLANT1.z - 2, 24, 15, GRAVEL); pad(PLANT2.x, PLANT2.z, 16, 14, GRAVEL);
@@ -73,7 +85,7 @@ const gableEndX = (b: Batch, x: number, z0: number, z1: number, h: number, rise:
 export const BLOCKS: [number, number, number, number][] = [];
 
 export type PlantSet = { g: THREE.Group; win: THREE.MeshBasicMaterial; fire: THREE.Vector3[]; closed?: THREE.Group; burnt: THREE.Group; whole: THREE.Group };
-export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[] };
+export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group };
 
 // =====================================================================================================================
 export function buildFarm(): FarmSet {
@@ -88,11 +100,17 @@ export function buildFarm(): FarmSet {
   { const peb = [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c"), M("crClod", "#7e705c")];
     for (let i = 0; i < 5200; i++) { const x = FIELD.x0 + 0.5 + rr(i * 1.7) * (FIELD.x1 - FIELD.x0 - 1), z = FIELD.z0 + 0.5 + rr(i * 2.9 + 4) * (FIELD.z1 - FIELD.z0 - 1);
       const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.02 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 1.2) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
-  // ---- the road's ruts: soft darker strips (no ruled edge: each is a chain of short, slightly wandering pieces) ----
-  { const rut = M("crRut", "#957a56");
-    for (const dz of [-0.9, 0.9]) for (let x = ROAD.x0 + 2; x < ROAD.x1 - 2; x += 0.9) { const z = ROAD.z + dz + 0.4 * Math.sin(x * 0.02) + 0.06 * Math.sin(x * 0.7), g = new THREE.BoxGeometry(0.95, 0.01, 0.32 + 0.06 * Math.sin(x * 1.3)); g.rotateY(0.04 * Math.sin(x * 0.9)); g.translate(x + 0.45, groundY(x, z) + 0.012, z); b.add(g, rut); } }
+  // (the road's ruts are drawn in the ground's shader: ROADGLSL)
   const wood = lam("crWood", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7a58" })), white = lam("crClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#efe8da" })), roofM = M("crRoof", "#5a4a44"), trim = M("crTrim", "#efe8d8"), stone = M("crStone", "#b8b0a0"), dark = lam("crPaneW", () => ({ map: windowTex() })), post = M("crPost", "#6a5038");
   const old = new THREE.Group(); G.add(old); const ob = new Batch();
+  // ---- 1906: plough ridges in the field round the hook's diamond, running toward the farmhouse (the diamond lies in a furrow):
+  // the hook's lower frame is the field's ridged soil, not bare flat ground (Crater review 2) ----
+  { const ridge = lam("crRidge", () => ({ color: "#8a7a62" }));
+    for (let k = -8; k <= 8; k++) { const x = HOOKGEM.x + 0.375 + k * 0.75 + 0.05 * Math.sin(k * 2.1), z0 = 16 + 1.5 * rr(k + 40), z1 = 33 - 1.5 * rr(k + 60), L = z1 - z0;
+      const g = new THREE.CylinderGeometry(0.2, 0.2, L, 10, 24, false); g.rotateX(Math.PI / 2); g.scale(1, 0.42, 1);
+      const pa = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pa.count; i++) { const zz = (z0 + z1) / 2 + pa.getZ(i), xx = x + pa.getX(i) + 0.04 * Math.sin(zz * 0.9 + k);
+        const taper = Math.min(1, (zz - z0) / 0.8, (z1 - zz) / 0.8); pa.setXYZ(i, xx, groundY(xx, zz) - 0.03 + Math.max(0, pa.getY(i)) * Math.max(0.15, taper) * (0.9 + 0.2 * Math.sin(zz * 1.7 + k)), zz); }
+      g.computeVertexNormals(); ob.add(g, ridge); } }
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   { const { x, z, hw, d, h } = HOUSE;
     b.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.45, z + d + 0.1), stone); b.add(B(x - hw, 0.45, z, x + hw, h, z + d, 2), white);
@@ -157,6 +175,8 @@ export function buildFarm(): FarmSet {
   // gable, a brick stack, heaps of washed gravel (round mounds), its company's sign; plant 1 has a sorting table in front
   // and the boiler house beside it (boiler, engine, flywheel under an open shed). Each has a whole and a burnt version ----
   const plants: PlantSet[] = [];
+  // plant 1's sorting table: shown only where a shot asks for it (Crater review 2: at night it read as a ghostly see-through table)
+  const table = new THREE.Group(); old.add(table); table.visible = false;
   const engineFire: THREE.Vector3[] = [];
   for (const [P, name, k] of [[PLANT1, "DIAMOND MINING CO.", 0], [PLANT2, "OZARK DIAMOND MINES", 1]] as [typeof PLANT1, string, number][]) {
     const g = new THREE.Group(), whole = new THREE.Group(), burnt = new THREE.Group(); g.add(whole, burnt); old.add(g);
@@ -172,13 +192,17 @@ export function buildFarm(): FarmSet {
     // whole: plank walls, gable roof of grey tin, windows (their glass glows in the fire), the conveyor gallery, the sign
     wb.add(B(-hw, 0.4, 0, hw, h, d, 2), plank); gableX(wb, -hw, hw, 0, d, h, 2.8, 0.4, tin); for (const sx of [-1, 1]) gableEndX(wb, sx * hw, 0, d, h, 2.8, plank);
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { wb.add(B(wx - 0.7, wy - 0.06 - 0.75, -0.1, wx + 0.7, wy - 0.75, 0), trim); }
-    wb.add(B(-1.4, 0.4, -0.06, 1.4, 3.4, -0.02), M("crPDoor", "#5a4030"));
+    wb.add(B(-1.4, 0.4, -0.06, 1.4, 2.8, -0.02), M("crPDoor", "#5a4030"));
     const win = new THREE.MeshBasicMaterial({ map: windowTex(), color: new THREE.Color("#ffffff") });
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = Math.PI; pm.position.set(wx, wy, -0.04); pm.layers.set(NOINK); whole.add(pm); }
     // windows on both gable ends too (the boiler house stands in front of plant 1's end wall)
     for (const sx of [-1, 1]) for (const wz of [2.5, d - 2.5]) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = sx * Math.PI / 2; pm.position.set(sx * (hw + 0.04), wy, wz); pm.layers.set(NOINK); whole.add(pm);
       wb.add(B(sx * hw - 0.02, wy - 0.85, wz - 0.75, sx * hw + sx * 0.1, wy - 0.75, wz + 0.75), trim); }
-    { const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.95), new THREE.MeshLambertMaterial({ map: k === 0 ? signTex(name, "", "#efe2c2", "#2a1f16", 1536, 236) : signTex(name, "", "#2f4a3a", "#f4ecd6", 1536, 236) })); sg.rotation.y = Math.PI; sg.position.set(0, 3.95, -0.05); whole.add(sg); }
+    // the company's sign, big enough to read across the field at night (Crater review 2: the two signs could not be read in the
+    // fire): a little self-lit so the moonlight and the fire do not wash it out
+    { const tx = k === 0 ? signTex(name, "", "#efe2c2", "#2a1f16", 1536, 220) : signTex(name, "", "#2f4a3a", "#f4ecd6", 1536, 220);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#5a5a5a") })); sg.rotation.y = Math.PI; sg.position.set(0, 3.6, -0.05); whole.add(sg);
+      wb.add(B(-4.75, 2.86, -0.05, 4.75, 4.34, -0.02), M("crSignBk", "#2a1f16")); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
     for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
@@ -205,7 +229,7 @@ export function buildFarm(): FarmSet {
       // a low pile of washed gravel on the table (small irregular stones)
       for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx - 0.2 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
       // the block stops short of the back rail: the sorter stands at the back, his card plane over the gravel so his hands show on it
-      tb.build(old, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.2]);
+      tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.2]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
@@ -237,18 +261,22 @@ export function buildFarm(): FarmSet {
     pb.add(B(bx - 1.15, groundY(bx, bz) - 0.2, bz - 0.5, bx + 1.15, 0.95, bz - 0.44), white);
     gableX(pb, bx - bw, bx + bw, bz, bz + 2 * bd, 2.5, 0.9, 0.25, M("crBoothRoof", "#3e5a44"));
     for (const sx of [-1, 1]) gableEndX(pb, bx + sx * bw, bz, bz + 2 * bd, 2.5, 0.9, white);
+    // the booth says what it is (Crater review 2): a sign over its window
+    { const bs = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.36), new THREE.MeshLambertMaterial({ map: signTex("PARK ADMISSION", "", "#3e5a44", "#f2e8c8", 1536, 280) })); bs.rotation.y = Math.PI; bs.position.set(bx, 2.29, bz - 0.04); park.add(bs); }
     pb.build(park, true); BLOCKS.push([bx - bw - 0.3, bx + bw + 0.3, bz - 0.02, bz + 2 * bd + 0.3]); }
   const skies = { day: skyCyl(G, daySkyTex(), "#3d7ac2", 50, 60, 1600, 1100, -260), night: skyCyl(G, nightSkyTex(), "#1c2a52", 50, 60, 1599, 1100, -260) };
   b.build(G, true); ob.build(old, true); noInk(G);
   // grass everywhere but the field, the road, the pads and the buildings
-  const turf = (x: number, z: number) => { if (inField(x, z) || (x > FIELD.x0 - 1.2 && x < FIELD.x1 + 1.2 && z > FIELD.z0 - 1.2 && z < FIELD.z1 + 1.2)) return null;
-    if (Math.abs(z - ROAD.z - 0.4 * Math.sin(x * 0.02)) < ROAD.hw + 0.5) return null;
+  // every edge of the grass is ragged (a per-blade jitter of up to 0.9 m): a straight cut edge reads as a carpet (Crater review 2)
+  const turf = (x: number, z: number) => { const j = 0.9 * rr(Math.floor(x * 7.3) * 31.7 + Math.floor(z * 7.9) * 3.1);
+    if (inField(x, z) || (x > FIELD.x0 - 1.2 + j && x < FIELD.x1 + 1.2 - j && z > FIELD.z0 - 1.2 + j && z < FIELD.z1 + 1.2 - j)) return null;
+    if (Math.abs(z - ROAD.z - 0.4 * Math.sin(x * 0.02)) < ROAD.hw + 0.2 + j) return null;
     if (Math.abs(x - TOWN.x) < 27 && Math.abs(z - TOWN.z + 4) < 13) return null;
     if (Math.abs(x - PLANT1.x + 4) < 25 && Math.abs(z - PLANT1.z + 2) < 16) return null;
     if (Math.abs(x - PLANT2.x) < 17 && Math.abs(z - PLANT2.z) < 15) return null;
     if (Math.abs(x - HOUSE.x) < 9 && Math.abs(z - HOUSE.z + 4) < 6) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return groundY(x, z) + 0.01; };
-  return { group: G, turf, skies, park, old, plants, engineFire };
+  return { group: G, turf, skies, park, old, plants, engineFire, table };
 }
 
 // =====================================================================================================================
@@ -264,7 +292,9 @@ export function buildRoom(): RoomSet {
   // ---- the office: pale green walls, a tall window (screen left), a bookcase (screen right), the desk with papers and a lamp ----
   { const R = dress.office, rb = new Batch(); walls(rb, M("crOfWall", "#b4bca2"), M("crOfCeil", "#e8e0cc"));
     const wx = 2.7, wd = 1.5, ht = 1.9, wy = 1.95, trim = M("crOfTrim", "#efe8d8");
-    const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.38, 1.4) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
+    // glass, not a glowing blank panel (Crater review 2): the painted pane, lit a little brighter than the wall
+    const wt = windowTex().clone(); wt.repeat.set(1, 1); wt.needsUpdate = true;
+    const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     for (let k = 1; k < 3; k++) rb.add(B(ox + wx - wd / 2 + (k * wd) / 3 - 0.03, wy - ht / 2, z1 - 0.07, ox + wx - wd / 2 + (k * wd) / 3 + 0.03, wy + ht / 2, z1 - 0.045), trim);
     rb.add(B(ox + wx - wd / 2, wy - 0.03, z1 - 0.07, ox + wx + wd / 2, wy + 0.03, z1 - 0.045), trim); rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim);
     // bookcase

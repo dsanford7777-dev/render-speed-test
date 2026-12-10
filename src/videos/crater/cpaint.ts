@@ -154,3 +154,13 @@ export const ticketTex = () => ctex("crTicket", 256, 128, (g) => {
   g.fillStyle = "#f2c84a"; g.fillRect(0, 0, 256, 128); g.strokeStyle = "#7a5a1a"; g.lineWidth = 8; g.strokeRect(6, 6, 244, 116);
   fitText(g, "ADMIT ONE", 128, 66, 40, 220, "#3a2a10", "Georgia, 'DejaVu Serif', serif", "900");
 });
+/** a bundle of banknotes, face on: green paper, a dark border, a big "$" and a paper band round the middle (a thing paid is
+ *  seen being paid: Crater review 2) */
+export const cashTex = () => ctex("crCash", 512, 256, (g) => {
+  for (let k = 3; k >= 0; k--) { g.fillStyle = k ? "#7a9a6a" : "#a8c48e"; g.fillRect(8 + k * 4, 8 + k * 5, 480, 222); }
+  g.strokeStyle = "#2f4a2a"; g.lineWidth = 10; g.strokeRect(20, 18, 468, 214);
+  g.beginPath(); g.ellipse(256, 125, 70, 80, 0, 0, Math.PI * 2); g.fillStyle = "#cfe0b8"; g.fill(); g.lineWidth = 6; g.stroke();
+  g.fillStyle = "#1e3a1e"; g.font = "900 130px Georgia, 'DejaVu Serif', serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("$", 256, 132);
+  g.fillStyle = "#efe4c4"; g.fillRect(110, 18, 46, 214); g.fillRect(356, 18, 46, 214);
+  g.fillStyle = "#2f4a2a"; g.font = "900 54px Georgia, serif"; g.fillText("100", 70, 70); g.fillText("100", 442, 190);
+});

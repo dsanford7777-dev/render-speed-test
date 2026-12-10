@@ -50,8 +50,8 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** in profile: walking (phase) or standing (stand); mirror = facing -x; carry = both hands out to a point; point = the near
    *  arm pointing at a point */
-  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; stand?: boolean; point?: V3; sit?: boolean } };
-export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed";
+  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
+export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed" | "cash";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
   light: "day" | "today" | "night" | "office" | "board";
@@ -60,6 +60,8 @@ export type St3 = {
   cards?: Card[];
   /** diamonds: where (the stone's middle), its size (m), how much it sparkles (0..1) */
   gems?: { p: V3; s: number; spark?: number }[];
+  /** a soft shadow on the ground beside a stone lying there (its ground point, the stone's size) */
+  gemShadow?: { p: V3; s: number };
   /** shovels from grip (a) to blade tip (b); load = a shovelful of soil on the blade */
   shovels?: { a: V3; b: V3; roll?: number; load?: boolean }[];
   /** hands on a held card: ink dots at these points (the holder's hands end there too) */
@@ -72,9 +74,13 @@ export type St3 = {
   wagon?: { p: V3; yaw: number; phase: number };
   sieve?: { p: V3; tilt?: number; tiltZ?: number }; bucket?: V3;
   /** flames (base point, height), smoke puffs, the fire's lights [where, strength], the windows' glow 0..1 */
-  fire?: { p: V3; s: number }[]; smoke?: { p: V3; s: number; a: number }[]; fireLight?: [V3, number][]; glow?: number;
+  fire?: { p: V3; s: number; toCam?: number }[]; smoke?: { p: V3; s: number; a: number }[]; fireLight?: [V3, number][]; glow?: number;
   /** each plant: whole or burnt; plant 1's door boarded up */
   plants?: ("whole" | "burnt")[]; closed?: boolean;
+  /** plant 1's sorting table is there */
+  table?: boolean;
+  /** a sign on the room's back wall (its middle, its width) that says where the room is */
+  roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
 };
 
 // ---------------- helpers (the house kit) ----------------
@@ -106,7 +112,7 @@ const smokeFrom = (pts: V3[], f: number, k = 1, n = 5): { p: V3; s: number; a: n
 // ---------------- where things stand ----------------
 /** the hook's diamond, lying on the soil near the field's back fence (the farmhouse behind it); its middle sits a little
  *  into the soil so it rests on it (Crater review 1: it hung 2 cm over the ground) */
-const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.021, 0);
+const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.01, 0);
 /** where Huddleston kneels and finds them */
 const K = gF(6, 12);
 /** the deal: by the field's back fence, the farmhouse behind */
@@ -145,9 +151,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // beside it; behind it the rest of the field, the grass beyond its back edge, the rail fence and Huddleston's farmhouse. The
   // camera eases back and a little up
   hook: (s, f) => { const u = smooth(u01(s, f) * 1.1), hx = HOUSE.x - HOOKGEM.x, hz = HOUSE.z - HOOKGEM.z, hl = Math.hypot(hx, hz), dx = hx / hl, dz = hz / hl;
-    const D = 1.0 + 0.35 * u, h = 0.16 + 0.055 * u, pos = add(GEM0, -dx * D, h, -dz * D), look = add(pos, dx * 10, -10 * Math.tan(((Math.atan2(h, D) * 180) / PI - 2.2) * PI / 180), dz * 10);
-    return { light: "day", dof: 0.12, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.055, spark: 0.9 }],
-      cam: { pos, look, fov: 40, roll: 0.01 - 0.02 * u },
+    // (Crater review 2: the stone sits in the soil in a furrow with its shadow beside it, framed at about half height, the plough
+    // ridges filling the frame below it and leading to the farmhouse)
+    const D = 1.55 + 0.25 * u, h = 0.3 + 0.04 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
+    return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.07, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.065 },
+      cam: { pos, look, fov: 58, roll: 0.01 - 0.02 * u },
       subjects: [["the diamond", GEM0, 0.03], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it
