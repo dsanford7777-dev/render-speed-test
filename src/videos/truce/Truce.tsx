@@ -34,6 +34,6 @@ const make = (film: Film, folder: string, host: keyof typeof OUT): React.FC => (
     </AbsoluteFill>
   );
 };
-export const Truce = make(FILM, "truce", "webb"), TRUCE_FRAMES = FILM.total;
-export const TruceWebb = make(WEBB, "trucewebb", "webb"), TRUCEWEBB_FRAMES = WEBB.total;
-export const TruceHale = make(HALE, "trucehale", "hale"), TRUCEHALE_FRAMES = HALE.total;
+export const Truce = make(FILM, "truce", "pike"), TRUCE_FRAMES = FILM.total;
+export const TruceWebb = make(WEBB, "trucewebb", "pike"), TRUCEWEBB_FRAMES = WEBB.total;
+export const TruceHale = make(HALE, "trucehale", "pike"), TRUCEHALE_FRAMES = HALE.total;

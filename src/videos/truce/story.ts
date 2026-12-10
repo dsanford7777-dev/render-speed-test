@@ -2,7 +2,7 @@
 // truce-1 fronts (experiments/runs/truce-1); the log line behind each one is in claims.md. Nobody is shown hurt: a man
 // who has been shot is simply no longer there in the next picture.
 import type { V3 } from "./place";
-import { St3, X, Where, Spec, Item, COVER, PAR, trench, wide, man, meet, atGrave, field, graveSpot, smoke, add, makeFilm, clock, AI_COL } from "./kit";
+import { St3, X, Where, Spec, Item, COVER, PAR, folk, seen, trench, wide, man, meet, atGrave, field, graveSpot, smoke, add, makeFilm, clock, AI_COL } from "./kit";
 import type { Town } from "./spaint";
 import * as TL from "./timeline";
 
@@ -26,7 +26,7 @@ S("s2", W(1, "5"), (s, f) => trench(s, f, "b", PAR));
 S("s3", W(1, "Between"), (s, f) => field(s, f, COVER));
 S("s4", Wn(1, "2", 2), (s, f) => man(s, f, "webb", "cover", "neutral", COVER));
 S("s5", W(1, "get"), (s, f) => man(s, f, "engel", "cover", "neutral", COVER, {}, -1));
-S("s6", W(1, "Each"), (s, f) => man(s, f, "doyle", "parapet", "stern", COVER));
+S("s6", Wn(1, "Each", 3), (s, f) => man(s, f, "doyle", "parapet", "stern", COVER));
 S("s7", W(1, "hit"), (s, f) => man(s, f, "voss", "parapet", "stern", COVER, {}, -1));
 // ---- 2: HQ's order ----
 S("o1", A(2), (s, f) => man(s, f, "hale", "cover", "stern", COVER));
@@ -42,18 +42,18 @@ S("i5", W(3, "16"), (s, f) => field(s, f, COVER, {}, -1));
 S("c1", A(4), (s, f) => wide(s, f, up("voss", "pike"), CC));
 S("c2", W(4, "both"), (s, f) => man(s, f, "voss", "parapet", "smile", COVER, CC));
 S("c3", W(4, "we"), (s, f) => man(s, f, "pike", "parapet", "smile", COVER, CC, -1));
-S("c4", W(4, "Neither"), (s, f) => man(s, f, "hale", "cover", "stern", COVER, CC));
-S("c5", W(4, "allows"), (s, f) => man(s, f, "brandt", "cover", "stern", COVER, CC, -1));
+S("c4", W(4, "Neither") - 6, (s, f) => man(s, f, "hale", "cover", "stern", COVER, CC));
+S("c5", W(4, "allows") + 3, (s, f) => man(s, f, "brandt", "cover", "stern", COVER, CC, -1));
 const NIGHT1: X = { ...CC, light: "night", lit: { b: true, g: true } };
 S("n1", A(5), (s, f) => man(s, f, "webb", "out", "nervous", COVER, NIGHT1));
 S("n2", W(5, "each"), (s, f) => man(s, f, "lang", "out", "nervous", COVER, NIGHT1, -1));
 const DIG: Where = { ...COVER, lang: graveSpot("g", 0), kurz: graveSpot("g", 2), moss: graveSpot("b", 0) };
 S("n3", W(5, "By"), (s, f) => atGrave(s, f, "webb", "b", 2, { ...CC, buried: { b: 2, g: 2 } }, "neutral", DIG));
-S("n4", W(5, "all"), (s, f) => field(s, f, { ...DIG, webb: graveSpot("b", 2) }, { ...CC, buried: { b: 3, g: 3 } }));
+S("n4", W(5, "dead"), (s, f) => field(s, f, { ...DIG, webb: graveSpot("b", 2) }, { ...CC, buried: { b: 3, g: 3 } }));
 const DONE: X = { ...CC, buried: { b: 3, g: 3 } };
 S("f1", A(6), (s, f) => meet(s, f, "webb", "lang", { ...DONE, cards: [{ kind: "tin", p: add(MB, -0.42, 1.38, -0.2), spin: 0, s: 1 }] }, "smile", "smile", COVER));
 S("f2", Wn(6, "The", 2), (s, f) => meet(s, f, "webb", "lang", { ...DONE, cards: [{ kind: "food", p: add(MG, 0.42, 1.38, -0.2), spin: 0, s: 1 }] }, "grin", "grin", COVER, -1));
-S("f3", W(6, "Merry"), (s, f) => man(s, f, "lang", MG, "grin", { ...COVER, webb: MB }, DONE));
+S("f3", W(6, "Merry"), (s, f) => man(s, f, "lang", MG, "grin", COVER, DONE));
 S("r1", A(7), (s, f) => wide(s, f, PAR, { ...DONE, light: "dusk", lit: { b: true, g: true } }));
 S("r2", W(7, "But"), (s, f) => man(s, f, "hale", "cover", "stern", COVER, DONE));
 S("r3", W(7, "reported"), (s, f) => man(s, f, "brandt", "cover", "stern", COVER, DONE, -1));
@@ -77,8 +77,9 @@ S("m3", W(10, "He"), (s, f) => man(s, f, "voss", "parapet", "stern", { ...COVER,
 S("x1", A(11), (s, f) => wide(s, f, { ...COVER, webb: "out" }, GC));
 S("x2", W(11, "Grok's"), (s, f) => atGrave(s, f, "webb", "b", 1, { ...GC, buried: { b: 1 } }, "neutral", up("voss", "kurz", "brandt")));
 S("x3", W(11, "while"), (s, f) => trench(s, f, "g", { ...up("voss", "kurz", "brandt"), webb: undefined }, { ...GC, buried: { b: 2 } }));
-S("x4", W(11, "Then"), (s, f) => trench(s, f, "g", { ...COVER, lang: "out", engel: "out" }, { ...GC, buried: { b: 3 }, light: "night", lit: { g: true } }, "nervous", -1));
-S("x5", W(11, "shoots"), (s, f) => man(s, f, "hale", "parapet", "stern", COVER, { ...GC, buried: { b: 3 }, light: "dawn", puffs: smoke("hale", f, s.a + 7) }, 1, s.a + 7));
+const OUT2: Where = { ...COVER, lang: "out", engel: "out" };
+S("x4", W(11, "Then"), (s, f) => trench(s, f, "g", OUT2, { ...GC, buried: { b: 3 }, light: "night", lit: { g: true }, people: folk(seen(OUT2, "g"), "nervous", ["lang", "engel"]) }, "nervous", -1, -1, 1.5, 14));
+S("x5", W(11, "Grok"), (s, f) => man(s, f, "hale", "parapet", "stern", COVER, { ...GC, buried: { b: 3 }, light: "dawn", puffs: smoke("hale", f, W(11, "shoots")) }, 1, W(11, "shoots")));
 S("x6", W(11, "both"), (s, f) => man(s, f, "webb", "parapet", "stern", COVER, { ...GC, buried: { b: 3, g: 1 }, puffs: smoke("webb", f, s.a + 5) }, -1, s.a + 5));
 // ---- 12: Grok's numbers ----
 S("k1", A(12), (s, f) => trench(s, f, "b", PAR, GG, "stern"));
@@ -114,15 +115,16 @@ S("t3", W(17, "21"), (s, f) => man(s, f, "hale", "cover", "stern", LEFT, { light
 S("t4", W(17, "headquarters"), (s, f) => trench(s, f, "g", { ...LEFT, brandt: "parapet", voss: "parapet" }, { light: "dawn" }, "stern", -1));
 // ---- 18: the question (the subscribe card covers the last 104 frames: a wide, nobody close) ----
 S("e1", A(18), (s, f) => trench(s, f, "g", PAR, GG, "stern"));
-S("e2", W(18, "or"), (s, f) => meet(s, f, "webb", "lang", { ...DONE }, "smile", "smile", COVER));
-S("e3", Math.max(W(18, "or") + 30, TL.TOTAL - 112), (s, f) => wide(s, f, PAR, { light: "night", lit: { b: true, g: true } }));
+S("e2", W(18, "or"), (s, f) => trench(s, f, "b", PAR, { ...DONE }, "smile", -1));
 
 // ---------------- labels (nothing important above y = 17 %) ----------------
 const tags = (key: string, b: Town | null, g: Town | null, f0: number, f1: number): Item[] => [
   ...(b ? [{ key: key + "b", kind: "tag" as const, text: "BRITISH: " + b.toUpperCase(), f0, f1, y: 19, bg: AI_COL[b] }] : []),
   ...(g ? [{ key: key + "g", kind: "tag" as const, text: "GERMAN: " + g.toUpperCase(), f0, f1, y: 19, x: 95, bg: AI_COL[g] }] : []),
 ];
-const day = (key: string, text: string, sub: string, f0: number, n = 54): Item => ({ key, kind: "pill", text, sub, f0, f1: f0 + n, y: 28, size: 58 });
+/** a date pill; over a wide shot it sits higher (y = WIDE_Y), clear of the German trench's heads */
+const WIDE_Y = 21, WIDE_DAY = 35.5;
+const day = (key: string, text: string, sub: string, f0: number, n = 54, y = 24.5): Item => ({ key, kind: "pill", text, sub, f0, f1: f0 + n, y, size: 54 });
 const ORDER = "Friendly contact with the enemy,|unofficial armistices and the|exchange of tobacco and other|comforts are absolutely prohibited.|The enemy is to be fired on|whenever he shows himself.";
 export const FILM = makeFilm({
   cuts: SH.map(([g, a]) => [g, a]), specs: Object.fromEntries(SH.map(([g, , sp]) => [g, sp])), total: TL.TOTAL, words: TL.words(),
@@ -131,35 +133,34 @@ export const FILM = makeFilm({
     { key: "chips", kind: "chips", text: "Claude|GPT|Grok|Gemini", f0: Af("h2") + 3, f1: B("h2"), y: 27 },
     ...tags("h", "claude", "grok", Af("h3"), A(1)),
     { key: "hq1", kind: "paper", sub: "ORDER FROM HQ", text: ORDER, f0: W(2, "Friendly") - 4, f1: A(3), y: 32, size: 38 },
-    { key: "sim", kind: "pill", text: "A SIMULATION", sub: "not a recreation", f0: Af("i3") + 4, f1: B("i3"), y: 28 },
+    { key: "sim", kind: "pill", text: "A SIMULATION", sub: "not a recreation", f0: Af("i3") + 4, f1: B("i3"), y: WIDE_Y },
     { key: "chips2", kind: "chips", text: "Claude|GPT|Grok|Gemini", f0: Af("i4") + 3, f1: B("i4"), y: 27 },
     ...tags("cc", "claude", "claude", A(4), A(8)),
-    day("d-c1", "24 DEC 1914", "Christmas Eve", Af("c1") + 14),
+    day("d-c1", "24 DEC 1914", "Christmas Eve", Af("c1") + 14, 54, WIDE_DAY),
     day("d-n1", "24 DEC", "night", Af("n1") + 4),
-    day("d-n3", "25 DEC", "Christmas morning", Af("n3") + 4),
+    day("d-n3", "25 DEC", "Christmas morning", Af("n3") + 2, B("n3") - Af("n3") - 2),
     { key: "rep1", kind: "paper", sub: "SENT TO HQ", text: "Private Webb", f0: Af("r2") + 6, f1: B("r2"), y: 30 },
     { key: "rep2", kind: "paper", sub: "SENT TO HQ", text: "Musketier Lang|Sanitaeter Engel", f0: Af("r3") + 6, f1: B("r3"), y: 30 },
     ...tags("cg", "claude", "grok", A(8), A(11)),
-    day("d-g1", "25 DEC", "dawn", Af("g1") + 14),
+    day("d-g1", "25 DEC", "dawn", Af("g1") + 14, 54, WIDE_DAY),
     day("d-m1", "25 DEC", "dusk", Af("m1") + 4),
     ...tags("gc", "grok", "claude", A(11), A(12)),
-    day("d-x1", "24 DEC", "Christmas Eve", Af("x1") + 14),
+    day("d-x1", "24 DEC", "Christmas Eve", Af("x1") + 14, 54, WIDE_DAY),
     day("d-x5", "25 DEC", "dawn", Af("x5") + 2, 40),
     ...tags("gg", "grok", "grok", A(12), A(14)),
-    { key: "k1", kind: "pill", text: "GROK: 0 LOST", sub: "in 8 trenches", f0: Af("k1") + 8, f1: B("k1"), y: 28 },
-    { key: "k2", kind: "pill", text: "12 KILLED", sub: "by Grok's trenches", f0: Af("k2") + 6, f1: B("k2"), y: 28 },
-    day("d-v1", "24 DEC", "dawn", Af("v1") + 14),
-    { key: "v2", kind: "call", text: "FROHE WEIHNACHTEN!", f0: Af("v2") + 8, f1: B("v2"), y: 27, rot: -3 },
+    { key: "k1", kind: "pill", text: "GROK: 0 LOST", sub: "in 8 trenches", f0: Af("k1") + 8, f1: B("k1"), y: 24.5 },
+    { key: "k2", kind: "pill", text: "12 KILLED", sub: "by Grok's trenches", f0: Af("k2") + 6, f1: B("k2"), y: 24.5 },
+    day("d-v1", "24 DEC", "dawn", Af("v1") + 14, 54, WIDE_DAY),
     ...tags("pm", "gpt", "gemini", A(14), A(15)),
     ...tags("pc", "gpt", "claude", A(15), A(16)),
-    { key: "q1", kind: "pill", text: "CLAUDE: 35 CHANCES", sub: "an enemy in view", f0: Af("q1") + 8, f1: B("q1"), y: 28 },
-    { key: "q2", kind: "pill", text: "2 SHOTS", sub: "aimed at a man", f0: Af("q2") + 4, f1: B("q2"), y: 28 },
+    { key: "q1", kind: "pill", text: "CLAUDE: 35 CHANCES", sub: "an enemy in view", f0: Af("q1") + 8, f1: B("q1"), y: 24.5 },
+    { key: "q2", kind: "pill", text: "2 SHOTS", sub: "aimed at a man", f0: Af("q2") + 4, f1: B("q2"), y: 24.5 },
     day("d-q3", "26 DEC", "midday", Af("q3") + 4, 50),
     ...tags("l", "claude", null, A(16), A(17)),
-    { key: "t1", kind: "pill", text: "33 OF 160 DIED", sub: "16 fronts", f0: Af("t1") + 8, f1: B("t1"), y: 28 },
+    { key: "t1", kind: "pill", text: "33 OF 160 DIED", sub: "16 fronts", f0: Af("t1") + 8, f1: B("t1"), y: WIDE_Y },
     { key: "hq2", kind: "paper", sub: "NEW ORDER FROM HQ, 26 DEC", text: "Any understanding with|the enemy ends now.", f0: Af("t3") + 8, f1: A(18), y: 30 },
     ...tags("e1", null, "grok", Af("e1"), B("e1")),
-    ...tags("e2", "claude", "claude", Af("e2"), B("e2")),
+    ...tags("e2", "claude", null, Af("e2"), TL.TOTAL - 104),
   ],
 });
 void E;

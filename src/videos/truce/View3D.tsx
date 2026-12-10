@@ -18,7 +18,7 @@ import type { ShotDef, Film } from "./kit";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const GR: Record<string, GradeParams> = {
-  frost: { ...GRADES.day, sat: sat(0.9), vig: [0.24, 0.34] }, dusk: { ...GRADES.golden, vig: [0.38, 0.32] },
+  frost: { ...GRADES.day, sat: sat(0.9), vig: [0.24, 0.34] }, dusk: { ...GRADES.day, sat: sat(0.92), vig: [0.36, 0.32] },
   night: { ...GRADES.day, sat: sat(0.85), vig: [0.5, 0.3] }, dawn: { ...GRADES.day, sat: sat(0.8), vig: [0.34, 0.32] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 

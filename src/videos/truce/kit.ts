@@ -82,36 +82,41 @@ export const ALLMEN = [...MEN.b, ...MEN.g];
 export const COVER: Where = Object.fromEntries(ALLMEN.map((m) => [m, "cover"]));
 /** the men a camera looking at side `only`'s trench can see: that side's, and anyone out in the open */
 export const seen = (w: Where, only?: Side): Where => (only ? Object.fromEntries(ALLMEN.filter((m) => w[m] && (SIDE_OF[m] === only || (w[m] !== "cover" && w[m] !== "parapet"))).map((m) => [m, w[m]])) : w);
+/** who else is in a close-up of `who`: in a close-up of a man in his trench, the men beside him are left out (at 1.2 m
+ *  they would be half heads at the frame edge); a man out in the open keeps his trench behind him */
+export const mates = (w: Where, who: string, inTrench: boolean): Where => { const sd = SIDE_OF[who], s = seen({ ...w, [who]: undefined }, sd);
+  return inTrench ? Object.fromEntries(Object.entries(s).filter(([m, v]) => SIDE_OF[m] !== sd || (v !== "cover" && v !== "parapet"))) : s; };
 export const folk = (w: Where, expr: Expr | Partial<Record<string, Expr>> = "neutral", main: string[] = ALLMEN): Person3[] => ALLMEN.filter((m) => w[m]).map((m) => { const p = at(m, w[m]!), sd = SIDE_OF[m];
   return P(m, p, typeof expr === "string" ? expr : expr[m] ?? "neutral", 0, { extra: !main.includes(m), heading: sd === "b" ? 0 : Math.PI, ...(w[m] === "cover" ? { low: true } : {}) }); });
 /** one trench from no man's land: the camera stands in front of the enemy's wire and looks across */
-export const trenchCam = (s: ShotDef, f: number, sd: Side, x = 0, side = 1, dist = 11.5, h = 2.0): Cam => mv(s, f, { pos: [x + 0.5 * side, h, zAt(sd, dist)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.03 * side }, { pos: [x - 0.15 * side, h - 0.1, zAt(sd, dist - 0.7)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.01 * side });
-export const trench = (s: ShotDef, f: number, sd: Side, w: Where, x: X = {}, expr: Expr | Partial<Record<string, Expr>> = "neutral", side = 1, k = -1, cx = 0, dist = 11.5): St3 => ({ light: "frost", dof: 0, focus: [cx, 0.5, zAt(sd, 0.6)], people: folk(seen(w, sd), expr, MEN[sd]),
+export const trenchCam = (s: ShotDef, f: number, sd: Side, x = 0, side = 1, dist = 13.2, h = 2.0): Cam => mv(s, f, { pos: [x + 0.3 * side, h, zAt(sd, dist)], look: [x, 0.2, zAt(sd, 0.4)], fov: 46, roll: 0.02 * side }, { pos: [x - 0.1 * side, h - 0.1, zAt(sd, dist - 0.6)], look: [x, 0.2, zAt(sd, 0.4)], fov: 46, roll: 0.008 * side });
+export const trench = (s: ShotDef, f: number, sd: Side, w: Where, x: X = {}, expr: Expr | Partial<Record<string, Expr>> = "neutral", side = 1, k = -1, cx = 0, dist = 13.2): St3 => ({ light: "frost", dof: 0, focus: [cx, 0.5, zAt(sd, 0.6)], people: folk(seen(w, sd), expr, MEN[sd]),
   cam: k >= 0 ? kick(trenchCam(s, f, sd, cx, side, dist), f, k, 0.9) : trenchCam(s, f, sd, cx, side, dist), ...x });
-/** both trenches from one end of no man's land: British on the left, German on the right */
-export const wideCam = (s: ShotDef, f: number, h = 6.5): Cam => mv(s, f, { pos: [-25, h, 0], look: [0, -2.2, 0], fov: 54, roll: 0.02 }, { pos: [-23, h - 0.5, 0], look: [0, -2.2, 0], fov: 54, roll: -0.01 });
-export const wide = (s: ShotDef, f: number, w: Where, x: X = {}, expr: Expr = "neutral"): St3 => ({ light: "frost", dof: 0, focus: MID, shadowR: 60, people: folk(w, expr, []), cam: wideCam(s, f), ...x });
+/** both trenches from high behind the British one: the British men from behind at the bottom, no man's land and its
+ *  dead in the middle, the German trench at the top */
+export const wideCam = (s: ShotDef, f: number, side = 1): Cam => mv(s, f, { pos: [1.2 * side, 10.4, -17.6], look: [0, -1.5, 1], fov: 52, roll: 0.02 * side }, { pos: [0.5 * side, 10, -17], look: [0, -1.5, 1], fov: 52, roll: -0.01 * side });
+export const wide = (s: ShotDef, f: number, w: Where, x: X = {}, expr: Expr = "neutral", side = 1): St3 => ({ light: "frost", dof: 0, focus: MID, shadowR: 60, people: folk(w, expr, []), cam: wideCam(s, f, side), ...x });
 /** one man, close: on the fire step (seen over the sandbags), under cover (the camera looks down into the trench) or out in the open */
 export const manCam = (s: ShotDef, f: number, p: V3, sd: Side, side = 1, dist = 4.6, up = 0.5): Cam => snap([p[0] + 0.4 * side, p[1] + 1.5 + up, p[2] + dist * TOWARD[sd]], add(p, 0, 1.36, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6);
 export const man = (s: ShotDef, f: number, who: string, pos: Pos | V3, expr: Expr, w: Where = {}, x: X = {}, side = 1, k = -1): St3 => { const p = at(who, pos), sd = SIDE_OF[who], cover = pos === "cover", c = manCam(s, f, p, sd, side, cover ? 3.6 : 4.6, cover ? 2.3 : 0.5);
-  return { light: "frost", dof: 0.3, focus: head(p), people: [...folk(seen({ ...w, [who]: undefined }, sd), "neutral", []), P(who, p, expr, 0, { heading: sd === "b" ? 0 : Math.PI })], cam: k >= 0 ? kick(c, f, k) : c, subjects: [[who, head(p), 0.6]], ...x }; };
+  return { light: "frost", dof: 0.3, focus: head(p), people: [...folk(mates(w, who, typeof pos === "string" && pos !== "out"), "neutral", []), P(who, p, expr, 0, { heading: sd === "b" ? 0 : Math.PI })], cam: k >= 0 ? kick(c, f, k) : c, subjects: [[who, head(p), 0.6]], ...x }; };
 /** two men face to face in the middle of no man's land (the British one on screen left), seen from the British side */
 export const meet = (s: ShotDef, f: number, brit: string, ger: string, x: X = {}, eb: Expr = "grin", eg: Expr = "grin", w: Where = {}, side = 1): St3 => { const pb: V3 = [0.62, 0, 0], pg: V3 = [-0.62, 0, 0];
-  return { light: "frost", dof: 0.3, focus: [0, 1.4, 0], people: [...folk({ ...w, [brit]: undefined, [ger]: undefined }, "neutral", []), P(brit, pb, eb, -1), P(ger, pg, eg, 1)],
+  return { light: "frost", dof: 0.3, focus: [0, 1.4, 0], people: [...folk(seen({ ...w, [brit]: undefined, [ger]: undefined }, "g"), "neutral", []), P(brit, pb, eb, -1), P(ger, pg, eg, 1)],
     cam: mv(s, f, { pos: [0.5 * side, 1.7, -6.2], look: [0, 1.22, 0], fov: 44, roll: 0.04 * side }, { pos: [0.1 * side, 1.65, -5.6], look: [0, 1.22, 0], fov: 44, roll: 0.01 * side }), subjects: [[brit, head(pb), 0.6], [ger, head(pg), 0.6]], ...x }; };
-/** a man at a grave or a blanket of side `of`, number i (kneeling beside it), seen from his own side's enemy */
-export const atGrave = (s: ShotDef, f: number, who: string, of: Side, i: number, x: X = {}, expr: Expr = "neutral", w: Where = {}, side = 1): St3 => { const g = DEAD[of][i], p: V3 = [g[0] - 0.25, 0, g[2] + 0.8], c: V3 = [g[0], 0.4, g[2]];
-  return { light: "frost", dof: 0.2, focus: c, people: [...folk({ ...w, [who]: undefined }, "neutral", []), P(who, p, expr, 0, { mode: "kneel2" })],
-    cam: mv(s, f, { pos: [g[0] + 0.6 * side, 2.1, g[2] - 5.6], look: [g[0], 0.75, g[2] + 0.3], fov: 46, roll: 0.03 * side }, { pos: [g[0] + 0.2 * side, 2.0, g[2] - 5.0], look: [g[0], 0.75, g[2] + 0.3], fov: 46, roll: 0.01 * side }), subjects: [[who, head(p, 1.1), 0.6]], ...x }; };
+/** a place beside one of the dead (side `of`, number i): at the end of his blanket nearer the middle of the line */
+export const graveSpot = (of: Side, i: number): V3 => { const g = DEAD[of][i]; return [g[0] + (of === "b" ? 1.3 : -1.3), 0, g[2] + 0.15]; };
+/** a man beside a grave or a blanket of side `of`, number i, seen from the British side */
+export const atGrave = (s: ShotDef, f: number, who: string, of: Side, i: number, x: X = {}, expr: Expr = "neutral", w: Where = {}, side = 1): St3 => { const g = DEAD[of][i], p = graveSpot(of, i), cx = (g[0] + p[0]) / 2, c: V3 = [cx, 0.4, g[2]];
+  return { light: "frost", dof: 0.2, focus: c, people: [...folk(seen({ ...w, [who]: undefined }, "g"), "neutral", []), P(who, p, expr, of === "b" ? 1 : -1, { headTilt: -8 })],
+    cam: mv(s, f, { pos: [cx + 0.6 * side, 2.3, g[2] - 5.9], look: [cx, 0.8, g[2] + 0.3], fov: 46, roll: 0.03 * side }, { pos: [cx + 0.2 * side, 2.2, g[2] - 5.3], look: [cx, 0.8, g[2] + 0.3], fov: 46, roll: 0.01 * side }), subjects: [[who, head(p), 0.6]], ...x }; };
 /** everyone up on the fire step */
 export const PAR: Where = Object.fromEntries(ALLMEN.map((m) => [m, "parapet"]));
-/** no man's land and its dead from over the British parapet, looking toward the German line (only men out in the open,
- *  and the Germans in their trench, are in the picture) */
+/** no man's land and its six dead from high over the British parapet, the German line beyond (only men out in the
+ *  open, and the Germans in their trench, are in the picture) */
 export const field = (s: ShotDef, f: number, w: Where = {}, x: X = {}, side = 1, cx = 0): St3 => ({ light: "frost", dof: 0, focus: [cx, 0, 0.5], shadowR: 40,
   people: folk(Object.fromEntries(ALLMEN.filter((m) => w[m] && (SIDE_OF[m] === "g" || (w[m] !== "cover" && w[m] !== "parapet"))).map((m) => [m, w[m]])), "neutral", []),
-  cam: mv(s, f, { pos: [cx + 1.6 * side, 4.2, -7.4], look: [cx, -0.6, 1.2], fov: 54, roll: 0.03 * side }, { pos: [cx + 0.9 * side, 4.0, -6.8], look: [cx, -0.6, 1.2], fov: 54, roll: 0.01 * side }), ...x });
-/** a place beside one of the dead (side `of`, number i), where a man kneels or stands to bury him */
-export const graveSpot = (of: Side, i: number): V3 => { const g = DEAD[of][i]; return [g[0] - 0.25, 0, g[2] + 0.8]; };
+  cam: mv(s, f, { pos: [cx + 1.1 * side, 10.3, -14.4], look: [cx, -1, -0.5], fov: 52, roll: 0.025 * side }, { pos: [cx + 0.4 * side, 10, -14], look: [cx, -1, -0.5], fov: 52, roll: 0.008 * side }), ...x });
 /** rifle smoke at a man's shoulder on the fire step: a puff that swells and thins over 18 frames from f0 */
 export const smoke = (who: string, f: number, f0: number): Puff[] => { const e = f - f0; if (e < 0 || e > 18) return []; const p = stand(who, "parapet"), sd = SIDE_OF[who], u = e / 18;
   return [0, 1, 2].map((k) => ({ p: [p[0] + 0.35 + 0.12 * k, PARAPET - p[1] + p[1] + 0.35 + 0.25 * u + 0.08 * k, p[2] + (0.9 + 0.5 * u + 0.2 * k) * TOWARD[sd]] as V3, s: 0.5 + 0.9 * u + 0.15 * k, c: [0.9, 0.9, 0.92] as [number, number, number], a: 0.75 * (1 - u) })); };
@@ -144,7 +149,7 @@ export const clock = (tl: { SEG_TIMES: [number, number][]; words: () => Word[] }
 // shot before it ended to this shot's own move. A section's first shot opens with a dive from high over no man's land;
 // a hard shot simply cuts.
 const TRAVEL = 9, DIVE = 26;
-const AERIAL: Cam = { pos: [-30, 16, 0], look: [0, 0, 0], fov: 46, roll: 0.03 };
+const AERIAL: Cam = { pos: [0, 24, -30], look: [0, -1, 2], fov: 50, roll: 0.03 };
 export const makeFilm = (d: { cuts: [string, number][]; specs: Record<string, Spec>; items: (B: (g: string) => number, Af: (g: string) => number) => Item[];
   total: number; words: Word[]; hard?: string[]; section?: string[]; mute?: [number, number][] }): Film => {
   const SECTION = new Set(d.section ?? []), HARD = new Set(d.hard ?? []), TOTAL = d.total;

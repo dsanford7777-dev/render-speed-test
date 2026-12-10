@@ -224,7 +224,9 @@ export class SdWorld {
     for (const q of this.lastPeople) {
       const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
       if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
-      else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
+      // (a small background figure, such as a helmet behind the far parapet, may be cut by the frame edge: with ten men
+      // in a line no portrait frame holds them all. Anyone the shot is about, and anyone near the lens, may not.)
+      else if (head.frac > 0.02 && head.frac < 0.97 && !(q.extra && head.h < 0.18)) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
       else if (head.frac <= 0.02 && body.frac > 0.12) out.push(`${q.name}: body in shot without the head`);
       if (head.frac > 0.02 && head.h > 1.6 && !st.closeup) out.push(`${q.name}: face fills the screen`);
       if (!q.extra && head.frac >= 0 && head.frac <= 0.02 && body.frac <= 0.12) out.push(`${q.name}: not in shot at all`);

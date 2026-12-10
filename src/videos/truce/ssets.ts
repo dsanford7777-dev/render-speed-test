@@ -92,7 +92,7 @@ export function buildTrenches(): TrenchSet {
       lb.build(L, true); noInk(L); L.visible = false; lights[s] = L; G.add(L); }
     // the dead between the lines: a blanket over each; once buried, a mound of earth and a wooden cross
     DEAD[s].forEach((p, i) => { const yaw = (rr(i + (s === "b" ? 3 : 9)) - 0.5) * 0.9;
-      const bl = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.95, 0.27, 0.36), pic(blanketTex(s))); bl.rotation.y = yaw; bl.position.set(p[0], groundY(p[0], p[2]) - 0.02, p[2]); bl.castShadow = bl.receiveShadow = true; G.add(bl); blanket[s].push(bl);
+      const bl = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.95, 0.27, 0.36), new THREE.MeshLambertMaterial({ map: blanketTex(s), emissive: 0xffffff, emissiveMap: blanketTex(s), emissiveIntensity: 0.34 })); bl.rotation.y = yaw; bl.position.set(p[0], groundY(p[0], p[2]) - 0.02, p[2]); bl.castShadow = bl.receiveShadow = true; G.add(bl); blanket[s].push(bl);
       const gr = new THREE.Group(), gb = new Batch(); gb.add(new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.0, 0.24, 0.46), earth);
       gb.add(B(1.0, 0, -0.04, 1.09, 1.05, 0.04), wood); gb.add(B(0.74, 0.68, -0.035, 1.35, 0.78, 0.035), wood); gb.build(gr, true);
       gr.rotation.y = yaw; gr.position.copy(bl.position); gr.visible = false; G.add(gr); grave[s].push(gr); }); }

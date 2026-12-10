@@ -30,7 +30,7 @@ export const zAt = (s: Side, d: number) => SZ[s] + d * TOWARD[s];
 export const MEN: Record<Side, string[]> = { b: ["doyle", "pike", "hale", "webb", "moss"], g: ["voss", "kurz", "brandt", "lang", "engel"] };
 export const SIDE_OF: Record<string, Side> = Object.fromEntries((["b", "g"] as Side[]).flatMap((s) => MEN[s].map((m) => [m, s])));
 /** each man's place along the trench (x) */
-export const SLOT: Record<string, number> = Object.fromEntries((["b", "g"] as Side[]).flatMap((s) => MEN[s].map((m, i) => [m, (2 - i) * 1.2 * (s === "b" ? 1 : -1)])));
+export const SLOT: Record<string, number> = Object.fromEntries((["b", "g"] as Side[]).flatMap((s) => MEN[s].map((m, i) => [m, (2 - i) * 1.0 * (s === "b" ? 1 : -1)])));
 export type Pos = "cover" | "parapet" | "out";
 /** where a man stands: under cover on the trench floor, up on the fire step, or out in no man's land (`out` = how far
  *  past the parapet, default 4.2 m: about a third of the way across) */
@@ -40,7 +40,7 @@ export const stand = (who: string, pos: Pos, out = 4.2, dx = 0): V3 => { const s
 /** shell holes in no man's land: x, z, radius, depth */
 export const HOLES: [number, number, number, number][] = [[-15, 2.2, 2.6, 0.7], [13.5, -2.6, 2.2, 0.6], [22, 3.4, 3.0, 0.8], [-25, -3.0, 2.4, 0.65], [34, -1.0, 3.2, 0.9], [-38, 1.5, 2.8, 0.75], [9.5, 4.9, 1.3, 0.35], [-10.5, -4.8, 1.4, 0.35]];
 /** the dead of last week's fighting, three of each side, lying between the lines (each becomes a grave where he lies) */
-export const DEAD: Record<Side, V3[]> = { b: [[-2.4, 0, -1.7], [-4.9, 0, -2.3], [-7.3, 0, -1.5]], g: [[2.4, 0, 1.7], [4.9, 0, 2.3], [7.3, 0, 1.5]] };
+export const DEAD: Record<Side, V3[]> = { b: [[-2.0, 0, -1.6], [-3.6, 0, -2.9], [-3.9, 0, -0.4]], g: [[2.0, 0, 1.6], [3.6, 0, 2.9], [3.9, 0, 0.4]] };
 /** the middle of no man's land, where men meet */
 export const MID: V3 = [0, 0, 0];
 /** the board behind each trench that says which AI commands it: its middle (x), height and size */
