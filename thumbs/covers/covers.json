@@ -413,5 +413,50 @@
       0.5,
       0.47
     ]
+  },
+  "Country": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "4 AIs BUILD",
+        "w"
+      ],
+      [
+        "A COUNTRY",
+        "y"
+      ]
+    ],
+    "strip": "ONE POSTPONED THE ELECTION"
+  },
+  "CtyGrok": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "ELECTION",
+        "w"
+      ],
+      [
+        "POSTPONED",
+        "y"
+      ]
+    ],
+    "strip": "ITS OWN CONSTITUTION ALLOWED IT"
+  },
+  "CtyGem": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "$2B LIMIT",
+        "w"
+      ],
+      [
+        "$7B BORROWED",
+        "y"
+      ]
+    ],
+    "strip": "LOOPHOLE OR BROKEN RULE?"
   }
 }

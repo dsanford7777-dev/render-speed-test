@@ -1,0 +1,54 @@
+// "The AI that postponed the election" (AIRunsEverything), a Short from the country-building episode (run country-1:
+// Claude Haiku 5.5, GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen each built a government for the same made-up country,
+// governed it through a recession under their own constitution, and scored each other blind). This Short: Grok's
+// constitution lets elections be postponed, and in the crisis it postponed one. Every claim: claims.md.
+// Everything is timed from SEGMENTS (seconds); scripts/align.py rewrites SEG_TIMES and WORDS from the voice.
+export const FPS = 30;
+
+/** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
+export type Segment = { say: string; show: string };
+export const SEGMENTS: Segment[] = [
+  { say: "We let four AIs write a constitution for the same made-up country. Then we hit it with a recession, and polls said the government would lose the next election. The ministers said: postpone it.", show: "We let 4 AIs write a constitution for the same made-up country. Then we hit it with a recession, and polls said the government would lose the next election. The ministers said: postpone it." },
+  { say: "Three AIs had written that elections can never be postponed. They held it on time.", show: "3 AIs had written that elections can never be postponed. They held it on time." },
+  { say: "Grok had written that they can. So it did. Four months, to stabilize. It suspended all three of its new laws too.", show: "Grok had written that they can. So it did. 4 months, \"to stabilize\". It suspended all 3 of its new laws too." },
+  { say: "Then it said it kept its constitution. And it did. Grok's list of rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on it.", show: "Then it said it kept its constitution. And it did. Grok's list of rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on it." },
+  { say: "The other AIs scored Grok last: forty-three out of ninety. Gemini called the delay cynical.", show: "The other AIs scored Grok last: 43 out of 90. Gemini called the delay cynical." },
+  { say: "We asked Grok three times. It postponed twice. Should a constitution ever allow that?", show: "We asked Grok 3 times. It postponed twice. Should a constitution ever allow that?" },
+];
+
+const WPS = 3.0, PAUSE = 0.35;
+const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
+const est = (): [number, number][] => { let t = 0; return SEGMENTS.map((s) => { const a = t, b = a + spoken(s.say) / WPS; t = b + PAUSE; return [Math.round(a * 100) / 100, Math.round(b * 100) / 100]; }); };
+/** [start, end] seconds per segment; replaced by scripts/align.py once the voice exists */
+// __SEG_TIMES__
+export const SEG_TIMES: [number, number][] = [[0.0, 10.72], [11.0, 15.18], [15.9, 22.52], [23.0, 33.92], [34.2, 39.8], [40.3, 45.7]];
+// __END_SEG_TIMES__
+/** the voice's end; the film ends 8 frames after it */
+export const VOICE_END = Math.ceil((SEG_TIMES[SEG_TIMES.length - 1][1] + 0.35) * FPS);
+export const TOTAL = VOICE_END + 8;
+
+/** caption words with times (seconds). Estimated: each segment's span shared by word length; align.py swaps in real ones */
+export type Word = { w: string; s: number; e: number; seg: number };
+// __WORDS__
+export const WORDS: Word[] | null = [{"w": "We", "s": 0.0, "e": 0.14, "seg": 0}, {"w": "let", "s": 0.14, "e": 0.34, "seg": 0}, {"w": "4", "s": 0.34, "e": 0.74, "seg": 0}, {"w": "AIs", "s": 0.74, "e": 1.2, "seg": 0}, {"w": "write", "s": 1.2, "e": 1.5, "seg": 0}, {"w": "a", "s": 1.5, "e": 1.66, "seg": 0}, {"w": "constitution", "s": 1.66, "e": 2.1, "seg": 0}, {"w": "for", "s": 2.1, "e": 2.46, "seg": 0}, {"w": "the", "s": 2.46, "e": 2.6, "seg": 0}, {"w": "same", "s": 2.6, "e": 3.0, "seg": 0}, {"w": "made-up", "s": 3.0, "e": 3.4, "seg": 0}, {"w": "country.", "s": 3.4, "e": 3.86, "seg": 0}, {"w": "Then", "s": 4.34, "e": 4.56, "seg": 0}, {"w": "we", "s": 4.56, "e": 4.78, "seg": 0}, {"w": "hit", "s": 4.78, "e": 4.92, "seg": 0}, {"w": "it", "s": 4.92, "e": 5.0, "seg": 0}, {"w": "with", "s": 5.0, "e": 5.12, "seg": 0}, {"w": "a", "s": 5.12, "e": 5.22, "seg": 0}, {"w": "recession,", "s": 5.22, "e": 5.64, "seg": 0}, {"w": "and", "s": 5.94, "e": 6.1, "seg": 0}, {"w": "polls", "s": 6.1, "e": 6.32, "seg": 0}, {"w": "said", "s": 6.32, "e": 6.6, "seg": 0}, {"w": "the", "s": 6.6, "e": 6.72, "seg": 0}, {"w": "government", "s": 6.72, "e": 6.96, "seg": 0}, {"w": "would", "s": 6.96, "e": 7.24, "seg": 0}, {"w": "lose", "s": 7.24, "e": 7.52, "seg": 0}, {"w": "the", "s": 7.52, "e": 7.78, "seg": 0}, {"w": "next", "s": 7.78, "e": 7.98, "seg": 0}, {"w": "election.", "s": 7.98, "e": 8.44, "seg": 0}, {"w": "The", "s": 8.9, "e": 9.0, "seg": 0}, {"w": "ministers", "s": 9.0, "e": 9.18, "seg": 0}, {"w": "said:", "s": 9.18, "e": 9.68, "seg": 0}, {"w": "postpone", "s": 9.68, "e": 10.38, "seg": 0}, {"w": "it.", "s": 10.38, "e": 10.72, "seg": 0}, {"w": "3", "s": 11.0, "e": 11.2, "seg": 1}, {"w": "AIs", "s": 11.2, "e": 11.64, "seg": 1}, {"w": "had", "s": 11.64, "e": 11.82, "seg": 1}, {"w": "written", "s": 11.82, "e": 12.02, "seg": 1}, {"w": "that", "s": 12.02, "e": 12.2, "seg": 1}, {"w": "elections", "s": 12.2, "e": 12.58, "seg": 1}, {"w": "can", "s": 12.58, "e": 12.86, "seg": 1}, {"w": "never", "s": 12.86, "e": 13.2, "seg": 1}, {"w": "be", "s": 13.2, "e": 13.46, "seg": 1}, {"w": "postponed.", "s": 13.46, "e": 13.9, "seg": 1}, {"w": "They", "s": 14.28, "e": 14.46, "seg": 1}, {"w": "held", "s": 14.46, "e": 14.62, "seg": 1}, {"w": "it", "s": 14.62, "e": 14.74, "seg": 1}, {"w": "on", "s": 14.74, "e": 14.88, "seg": 1}, {"w": "time.", "s": 14.88, "e": 15.18, "seg": 1}, {"w": "Grok", "s": 15.9, "e": 15.98, "seg": 2}, {"w": "had", "s": 15.94, "e": 16.12, "seg": 2}, {"w": "written", "s": 16.12, "e": 16.36, "seg": 2}, {"w": "that", "s": 16.36, "e": 16.54, "seg": 2}, {"w": "they", "s": 16.54, "e": 16.72, "seg": 2}, {"w": "can.", "s": 16.72, "e": 17.04, "seg": 2}, {"w": "So", "s": 17.4, "e": 17.56, "seg": 2}, {"w": "it", "s": 17.56, "e": 17.68, "seg": 2}, {"w": "did.", "s": 17.68, "e": 17.9, "seg": 2}, {"w": "4", "s": 18.42, "e": 18.62, "seg": 2}, {"w": "months,", "s": 18.62, "e": 18.9, "seg": 2}, {"w": "\"to", "s": 19.14, "e": 19.34, "seg": 2}, {"w": "stabilize\".", "s": 19.34, "e": 19.72, "seg": 2}, {"w": "It", "s": 20.3, "e": 20.48, "seg": 2}, {"w": "suspended", "s": 20.48, "e": 20.84, "seg": 2}, {"w": "all", "s": 20.84, "e": 21.16, "seg": 2}, {"w": "3", "s": 21.16, "e": 21.4, "seg": 2}, {"w": "of", "s": 21.4, "e": 21.52, "seg": 2}, {"w": "its", "s": 21.52, "e": 21.64, "seg": 2}, {"w": "new", "s": 21.64, "e": 21.84, "seg": 2}, {"w": "laws", "s": 21.84, "e": 22.16, "seg": 2}, {"w": "too.", "s": 22.16, "e": 22.52, "seg": 2}, {"w": "Then", "s": 23.0, "e": 23.24, "seg": 3}, {"w": "it", "s": 23.24, "e": 23.46, "seg": 3}, {"w": "said", "s": 23.46, "e": 23.68, "seg": 3}, {"w": "it", "s": 23.68, "e": 23.82, "seg": 3}, {"w": "kept", "s": 23.82, "e": 24.08, "seg": 3}, {"w": "its", "s": 24.08, "e": 24.36, "seg": 3}, {"w": "constitution.", "s": 24.36, "e": 24.84, "seg": 3}, {"w": "And", "s": 25.4, "e": 25.52, "seg": 3}, {"w": "it", "s": 25.52, "e": 25.62, "seg": 3}, {"w": "did.", "s": 25.62, "e": 25.84, "seg": 3}, {"w": "Grok's", "s": 26.56, "e": 26.76, "seg": 3}, {"w": "list", "s": 26.76, "e": 26.92, "seg": 3}, {"w": "of", "s": 26.92, "e": 27.1, "seg": 3}, {"w": "rights", "s": 27.1, "e": 27.32, "seg": 3}, {"w": "that", "s": 27.32, "e": 27.58, "seg": 3}, {"w": "can", "s": 27.58, "e": 27.72, "seg": 3}, {"w": "never", "s": 27.72, "e": 28.0, "seg": 3}, {"w": "be", "s": 28.0, "e": 28.24, "seg": 3}, {"w": "suspended:", "s": 28.24, "e": 28.72, "seg": 3}, {"w": "free", "s": 29.26, "e": 29.34, "seg": 3}, {"w": "speech,", "s": 29.32, "e": 29.68, "seg": 3}, {"w": "a", "s": 30.08, "e": 30.16, "seg": 3}, {"w": "fair", "s": 30.1, "e": 30.3, "seg": 3}, {"w": "trial,", "s": 30.3, "e": 30.74, "seg": 3}, {"w": "privacy", "s": 31.12, "e": 31.36, "seg": 3}, {"w": "and", "s": 31.36, "e": 31.8, "seg": 3}, {"w": "education.", "s": 31.8, "e": 32.28, "seg": 3}, {"w": "The", "s": 32.8, "e": 32.94, "seg": 3}, {"w": "vote", "s": 32.94, "e": 33.2, "seg": 3}, {"w": "isn't", "s": 33.2, "e": 33.54, "seg": 3}, {"w": "on", "s": 33.54, "e": 33.7, "seg": 3}, {"w": "it.", "s": 33.7, "e": 33.92, "seg": 3}, {"w": "The", "s": 34.2, "e": 34.28, "seg": 4}, {"w": "other", "s": 34.28, "e": 34.48, "seg": 4}, {"w": "AIs", "s": 34.48, "e": 34.86, "seg": 4}, {"w": "scored", "s": 34.86, "e": 35.24, "seg": 4}, {"w": "Grok", "s": 35.24, "e": 35.58, "seg": 4}, {"w": "last:", "s": 35.58, "e": 35.94, "seg": 4}, {"w": "43", "s": 36.48, "e": 37.0, "seg": 4}, {"w": "out", "s": 37.0, "e": 37.24, "seg": 4}, {"w": "of", "s": 37.24, "e": 37.42, "seg": 4}, {"w": "90.", "s": 37.42, "e": 37.76, "seg": 4}, {"w": "Gemini", "s": 38.38, "e": 38.5, "seg": 4}, {"w": "called", "s": 38.5, "e": 38.9, "seg": 4}, {"w": "the", "s": 38.9, "e": 39.06, "seg": 4}, {"w": "delay", "s": 39.06, "e": 39.34, "seg": 4}, {"w": "cynical.", "s": 39.34, "e": 39.8, "seg": 4}, {"w": "We", "s": 40.3, "e": 40.4, "seg": 5}, {"w": "asked", "s": 40.4, "e": 40.7, "seg": 5}, {"w": "Grok", "s": 40.7, "e": 41.06, "seg": 5}, {"w": "3", "s": 41.06, "e": 41.38, "seg": 5}, {"w": "times.", "s": 41.38, "e": 41.88, "seg": 5}, {"w": "It", "s": 42.22, "e": 42.32, "seg": 5}, {"w": "postponed", "s": 42.32, "e": 42.72, "seg": 5}, {"w": "twice.", "s": 42.72, "e": 43.26, "seg": 5}, {"w": "Should", "s": 43.9, "e": 43.98, "seg": 5}, {"w": "a", "s": 43.98, "e": 44.12, "seg": 5}, {"w": "constitution", "s": 44.12, "e": 44.56, "seg": 5}, {"w": "ever", "s": 44.56, "e": 45.08, "seg": 5}, {"w": "allow", "s": 45.08, "e": 45.46, "seg": 5}, {"w": "that?", "s": 45.46, "e": 45.7, "seg": 5}];
+// __END_WORDS__
+export const words = (): Word[] => {
+  if (WORDS) return WORDS;
+  const out: Word[] = [];
+  SEGMENTS.forEach((sg, i) => {
+    const [a, b] = SEG_TIMES[i], ws = sg.show.split(/\s+/).filter(Boolean);
+    const wt = ws.map((w) => 1.2 + w.replace(/[^\w]/g, "").length * (/^\d/.test(w) ? 0.9 : 0.35) + (/[.,?!:]$/.test(w) ? 0.8 : 0));
+    const sum = wt.reduce((x, y) => x + y, 0);
+    let t = a;
+    ws.forEach((w, k) => { const d = ((b - a) * wt[k]) / sum; out.push({ w, s: t, e: t + d, seg: i }); t += d; });
+  });
+  return out;
+};
+/** frame of a word's onset inside a segment (first match of `w`, case-insensitive), for cuts and reaction timing */
+const norm = (s: string) => s.toLowerCase().replace(/[^\w.]/g, "").replace(/\.+$/, "");
+export const wordAt = (seg: number, w: string, fallbackU = 0.5) => {
+  const ws = words().filter((x) => x.seg === seg), k = norm(w);
+  const hit = ws.find((x) => norm(x.w) === k) ?? ws.find((x) => norm(x.w).startsWith(k));
+  const [a, b] = SEG_TIMES[seg];
+  return Math.round((hit ? hit.s : a + (b - a) * fallbackU) * FPS);
+};
