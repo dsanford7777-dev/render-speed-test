@@ -1,9 +1,9 @@
-// "4 AIs rank the conferences": the shots. Same town and format as the playoff episodes (camera travel, a dive at the
-// start of each AI's part, a skin per AI). The board on the lawn past the streets depot holds a ranking of the ten
-// conferences or a page of lines; the townsfolk carry plates (a conference's or a team's name on a plain colour: no logos).
-// The pictures illustrate the four AIs' saved answers (experiments/runs/conf-toughest-1 and conf-toughest-1b) and the
-// data pack (experiments/cfp/conf-2026/data-pack.md); nothing a townsperson does is a claim of its own. A ranking here
-// is an AI's opinion from the results, not an official standing. The sources, line by line: claims.md.
+// "4 AIs pick the coach of the year": the shots. Same town and format as the playoff episodes (camera travel, a skin per
+// AI). The board on the lawn past the streets depot holds an AI's top five, an AI's ranking of the 11 finalists, or a
+// page of lines; the townsfolk carry plates (a coach's last name on his team's colour: no photos, no logos).
+// The pictures illustrate the four AIs' saved answers (experiments/runs/coach-1) and the two packs
+// (experiments/cfp/coach-2026/data-pack.md and finalists-pack.md); nothing a townsperson does is a claim of its own.
+// A pick here is an AI's opinion from the records, not a real result. The sources, line by line: claims.md.
 import { Expr } from "../bridge/toon";
 import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, BRD } from "./place";
 import { Town, TOWN, BoardSpec } from "./spaint";
@@ -16,35 +16,34 @@ const W = (seg: number, w: string) => wordAt(seg, w);
 const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
+/** the sponsor spot goes in the pause before this segment (the reveal of question two); its length in frames comes from
+ *  scripts/sponsor_mix.py Coach healthcareready 6 <tempo> */
+export const SPONSOR_SEG = 6, SPONSOR_LEN = 124;
+/** the frame the sponsor spot cuts in at (same formula as sponsorBreak): the next shot starts here, so nothing of the old shot comes back after the spot */
+export const SPONSOR_AT = Math.round(((SEG_TIMES[SPONSOR_SEG - 1][1] + SEG_TIMES[SPONSOR_SEG][0]) / 2) * FPS);
 const CUTS: [string, number][] = [
-  // 0: Which conference is the toughest in college football? We gave 4 AIs every game of the season. No polls. No rankings. All 4 gave the same answer. Then we made each one argue against it.
-  ["hook", 0], ["hAIs", W(0, "we") - 2], ["hNo", Wn(0, "no", 1) - 2], ["hSame", W(0, "all") - 2], ["hArgue", W(0, "then") - 2],
-  // 1: Here's the setup. This one came from a viewer. Every AI got the same file: all 901 games of the season. Who played who, and the score. Just the results. The job: rank all 10 conferences, toughest to weakest. We asked 3 times. You'll see each AI's first answer.
-  ["viewer", A(1)], ["file", W(1, "every") - 2], ["scores", W(1, "who") - 2], ["job", W(1, "job") - 6], ["asked", W(1, "we") - 2],
-  // 2: Claude. GPT. Grok. Gemini. Number 1 on every list: the SEC. 12 answers in all. The SEC was first in all 12.
-  ["four", A(2)], ["n1", W(2, "number") - 2], ["all12", W(2, "12") - 2],
-  // 3: And all 4 pointed at the same number. Against top-division teams from other conferences, the SEC went 31 and 3. 8 and 1 against the ACC. 3 and 1 against the Big 12. 2 and 1 against the Big Ten.
-  ["num", A(3)], ["n313", W(3, "against") - 2], ["vs", W(3, "8") - 2],
-  // 4: The next 3 spots matched too. Big 12, second. Big Ten, third. ACC, fourth. 4 AIs. The same top 4, in the same order.
-  ["next", A(4)], ["nList", W(4, "big") - 2], ["same", W(4, "4") - 2],
-  // 5: But we also made each AI give the best case against its own pick. Claude went after the bottom of the SEC. Vanderbilt, Arkansas, and Texas A&M all finished 4 and 8.
-  ["against", A(5)], ["claude", W(5, "claude") - 2], ["cTeams", W(5, "vanderbilt") - 2],
-  // 6: Grok said the Big 12 has the only unbeaten champion. Utah. 13 and 0. And BYU beat Notre Dame.
-  ["grok", A(6)], ["gUtah", W(6, "utah") - 2], ["gByu", W(6, "byu") - 5],
-  // 7: Gemini said 14 of the SEC's wins came against lower-division teams. And when the Big 12's champion played an SEC team, Utah won 43 to 10.
-  ["gemini", A(7)], ["mMeet", W(7, "and") - 2], ["m43", W(7, "utah") - 2],
-  // 8: And GPT? Asked for the case against the SEC, it made the case for the SEC. 45 and 3 outside the league.
-  ["gpt", A(8)], ["p45", W(8, "45") - 2],
-  // 9: So where do they split? Who has the best top 3? Claude and Grok said the SEC. Georgia, Tennessee, and Texas: 32 and 6. GPT and Gemini said the Big 12. Utah, Texas Tech, and BYU: 34 and 4.
-  ["split", A(9)], ["top3", W(9, "who") - 2], ["tSec", W(9, "claude") - 2], ["tSec3", W(9, "georgia") - 2], ["tB12", W(9, "gpt") - 2], ["tB123", W(9, "utah") - 2],
-  // 10: Who's the deepest, top to bottom? 3 different answers. Claude said the Big 12. GPT said the Big Ten. Grok and Gemini said the SEC. Grok's reason: no SEC team finished worse than 4 and 8. The same record Claude called a weakness.
-  ["deep", A(10)], ["d3", W(10, "3") - 2], ["dCl", W(10, "claude") - 2], ["dGp", W(10, "gpt") - 2], ["dGk", W(10, "grok") - 2], ["dWhy", W(10, "grok's") - 2], ["dSame", W(10, "same") - 6],
-  // 11: And last place? 3 AIs said the MAC. 7 and 30 against top-division teams from other leagues. Claude said Conference USA. 6 and 24.
-  ["last", A(11)], ["lMac", W(11, "7") - 2], ["lCusa", W(11, "claude") - 2],
-  // 12: One more split. 8 of the 12 answers had the Big 12 second. 4 had the Big Ten.
-  ["more", A(12)],
-  // 13: So... 4 AIs, 12 answers, one conference on top. Are they right about the SEC? And who's your number 2?
-  ["endAll", A(13)], ["end", W(13, "are") - 2], ["end2", W(13, "and") - 2],
+  // 0: Who is the coach of the year in college football? We asked 4 AIs. Twice. First, with no names to pick from. Then, with the 11 real finalists. All 4 landed on the same coach. And 3 of them found the same problem with him.
+  ["hook", 0], ["hAIs", W(0, "we") - 2], ["hQ1", W(0, "first") - 2], ["hQ2", W(0, "then") - 2], ["hSame", W(0, "all") - 2], ["hProb", W(0, "and") - 2],
+  // 1: Here's the setup. Every AI got the same file: all 138 head coaches in the top division. This season's record, the 2 seasons before it, and every game. No polls. No rankings. The job: name your top 5. We asked 3 times. You'll see each AI's first answer.
+  ["setup", A(1)], ["file", W(1, "every") - 2], ["recs", W(1, "this") - 2], ["noPolls", W(1, "no") - 2], ["job", W(1, "job") - 6], ["asked", W(1, "we") - 2],
+  // 2: Claude, Grok, and Gemini all put the same name first. Morgan Scalley. Utah. His first season in charge. 13 and 0. The only unbeaten team in the file.
+  ["three", A(2)], ["scalley", W(2, "morgan") - 2], ["unb", W(2, "only") - 5],
+  // 3: GPT went another way. Jake Dickert. Wake Forest. 4 and 8 two years ago. 12 and 1 this year, and champions of the ACC.
+  ["gpt", A(3)], ["dickert", W(3, "jake") - 2], ["dAcc", W(3, "champions") - 5],
+  // 4: Their top fives also had 5 coaches who are not real finalists. Jamey Chadwell, Liberty: 4 and 8 to 11 and 2. Eric Morris, Oklahoma State: 1 and 11 to 8 and 4. And 6 of the 11 real finalists made no AI's top 5.
+  ["nonfin", A(4)], ["chad", W(4, "jamey") - 2], ["morris", W(4, "eric") - 2], ["six", W(4, "6") - 5],
+  // 5: Then, question 2. A fresh start, and the real list: the 11 finalists for the Eddie Robinson Coach of the Year award. Rank all 11. Pick a winner. Then argue against your own pick.
+  ["q2", A(5)], ["list", W(5, "a") - 2], ["rank11", W(5, "rank") - 2], ["pick", W(5, "pick") - 2],
+  // 6: All 4 put Morgan Scalley first. All 4 put Jake Dickert second. This time, GPT picked Scalley too. Its reason: perfection and a conference championship carried the most weight.
+  ["first", SPONSOR_AT], ["second", Wn(6, "all", 2) - 2], ["gptToo", W(6, "this") - 2], ["reason", W(6, "its") - 2],
+  // 7: Now, the case against. Claude, GPT, and Gemini all said the same thing. Scalley took over a team that had just gone 11 and 2. Grok said that even at 13 and 0, he needed a one-point win in the title game. 34, 33, over Texas Tech.
+  ["against", A(7)], ["same3", W(7, "claude") - 2], ["took", W(7, "scalley") - 2], ["grokSaid", W(7, "grok") - 2], ["g3433", W(7, "34") - 2],
+  // 8: Third place? 3 AIs said Kirby Smart. Georgia. 12 and 1, and champions of the SEC. GPT said Bob Chesney. UCLA. 3 and 9 last year. 10 and 3 in his first season.
+  ["third", A(8)], ["smart", W(8, "kirby") - 2], ["ches", W(8, "gpt") - 2],
+  // 9: And last of the 11? 3 AIs said the coach at UMass. 0 and 12 last year. 6 and 6 this year. GPT put Boise State's Spencer Danielson last. Grok had Danielson fourth.
+  ["last", A(9)], ["umass", W(9, "coach") - 4], ["dan", W(9, "gpt") - 2], ["dan4", W(9, "grok") - 2],
+  // 10: So... 4 AIs, 8 answers, and only 2 names ever came first. The real winner is announced December 17th. Is it Scalley? Or did the AIs miss somebody?
+  ["endTwo", A(10)], ["when", W(10, "real") - 6], ["end", W(10, "is") - 2], ["end2", W(10, "or") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -78,58 +77,84 @@ export type St3 = {
 };
 
 
-// ---------------- the rankings (each AI's own first answer) and the board's pages ----------------
-/** each AI's ranking of the ten conferences, toughest first, as the video shows it: its first answer (all four first
- *  answers are valid). <model>/try-1.json, field ranking */
-export const RANK: Record<Town, string[]> = {
-  claude: ["SEC", "Big 12", "Big Ten", "ACC", "Mountain West", "American", "Pac-12", "Sun Belt", "MAC", "Conference USA"],
-  gpt: ["SEC", "Big 12", "Big Ten", "ACC", "Pac-12", "Mountain West", "Sun Belt", "American", "Conference USA", "MAC"],
-  grok: ["SEC", "Big 12", "Big Ten", "ACC", "Mountain West", "American", "Pac-12", "Sun Belt", "Conference USA", "MAC"],
-  gemini: ["SEC", "Big 12", "Big Ten", "ACC", "Mountain West", "American", "Pac-12", "Sun Belt", "Conference USA", "MAC"],
+// ---------------- the answers (each AI's own first answer) and the board's pages ----------------
+/** each AI's top five from the blind question, as the video shows it: its first answer (all four first answers are
+ *  valid). experiments/runs/coach-1/<model>/open-try-1.json, field top_five (coach, by last name) */
+export const OPEN: Record<Town, string[]> = {
+  claude: ["Scalley", "Dickert", "Chadwell", "Jacobs", "Freeman"],
+  gpt: ["Dickert", "Scalley", "Chesney", "Morris", "Polasek"],
+  grok: ["Scalley", "Dickert", "Smart", "Chesney", "Cignetti"],
+  gemini: ["Scalley", "Chesney", "Dickert", "Smart", "Morris"],
 };
-const NAVY = "#1c2a4a", DARKB = "#16121a", SECC = "#12284b", B12C = "#3a3a44";
-/** an AI's ranking */
+/** each AI's ranking of the 11 real finalists, as the video shows it: its first answer (all four are valid).
+ *  experiments/runs/coach-1/<model>/finalists-try-1.json, field ranking */
+export const RANK: Record<Town, string[]> = {
+  claude: ["Scalley", "Dickert", "Smart", "Chesney", "Freeman", "Eck", "McGuire", "Danielson", "Heupel", "Ferentz", "Harasymiak"],
+  gpt: ["Scalley", "Dickert", "Chesney", "Smart", "Eck", "Freeman", "Heupel", "Ferentz", "Harasymiak", "McGuire", "Danielson"],
+  grok: ["Scalley", "Dickert", "Smart", "Danielson", "Eck", "McGuire", "Freeman", "Chesney", "Ferentz", "Heupel", "Harasymiak"],
+  gemini: ["Scalley", "Dickert", "Smart", "Chesney", "Eck", "Freeman", "McGuire", "Heupel", "Ferentz", "Danielson", "Harasymiak"],
+};
+/** Claude's third answer to the finalists question (claude-haiku-5-5/finalists-try-3.json): the one the UMass Short quotes */
+export const CLAUDE3 = ["Dickert", "Scalley", "Chesney", "Harasymiak", "Eck", "Danielson", "Freeman", "Ferentz", "Heupel", "McGuire", "Smart"];
+const NAVY = "#1c2a4a", DARKB = "#16121a";
+/** an AI's ranking of the 11 finalists */
 const rb = (t: Town, hi: number[] = [], focus?: [number, number]): BoardSpec => ({ kind: "rank", key: t, title: TOWN[t].name + "'S RANKING", col: TOWN[t].col, rows: RANK[t], hi, focus });
-/** the ten conferences as the file lists them: alphabetical, not a ranking (data-pack.md, section 1) */
-const LIST: BoardSpec = { kind: "rank", key: "list", title: "THE 10 CONFERENCES", col: NAVY, rows: ["ACC", "American", "Big 12", "Big Ten", "Conference USA", "MAC", "Mountain West", "Pac-12", "SEC", "Sun Belt"], bare: true };
-/** the job: ten empty places */
-const BLANK = (hi: number[] = []): BoardSpec => ({ kind: "rank", key: "blank", title: "TOUGHEST TO WEAKEST", col: DARKB, rows: ["", "", "", "", "", "", "", "", "", ""], hi });
-/** the places 1 to 4 that all four first answers share */
-const TOP4 = (hi: number[] = []): BoardSpec => ({ kind: "rank", key: "top4", title: "ALL 4 AIS: THE TOP 4", col: NAVY, rows: ["SEC", "Big 12", "Big Ten", "ACC", "", "", "", "", "", ""], hi, focus: [1, 4] });
+/** an AI's blind top five; every row says whether the coach is one of the 11 real finalists */
+const ob = (t: Town, hi: number[] = []): BoardSpec => ({ kind: "ballot", key: "open-" + t, title: TOWN[t].name + "'S TOP 5", col: TOWN[t].col, rows: OPEN[t], hi, marks: true });
+/** the 11 real finalists as the release lists them: alphabetical, not a ranking (coach-2026/finalists.json) */
+const LIST11: BoardSpec = { kind: "rank", key: "list", title: "THE 11 REAL FINALISTS", col: NAVY, rows: ["Chesney", "Danielson", "Dickert", "Eck", "Ferentz", "Freeman", "Harasymiak", "Heupel", "McGuire", "Scalley", "Smart"], bare: true };
+/** the job of question two: eleven empty places */
+const BLANK11 = (hi: number[] = []): BoardSpec => ({ kind: "rank", key: "blank", title: "RANK ALL 11", col: DARKB, rows: ["", "", "", "", "", "", "", "", "", "", ""], hi });
+/** the job of question one: five empty places */
+const JOB5: BoardSpec = { kind: "ballot", key: "blank5", title: "YOUR TOP 5", col: DARKB, rows: ["", "", "", "", ""] };
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
-/** what the file leaves out (prompt-conference.md: "no polls, no rankings, no playoff selections, no betting odds") */
-const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["POLLS", "RANKINGS", "PLAYOFF PICKS", "BETTING ODDS"], hi);
-/** the second job in the same question (prompt-conference.md, field case_against) */
-const CATCH = (hi: number[] = []) => page("catch", "ONE MORE JOB", ["ARGUE AGAINST", "YOUR OWN", "NUMBER 1"], hi);
-/** the file (conf-2026/data-pack.md: 901 games, results only) */
-const FILE = (hi: number[] = []) => page("file", "THE FILE", ["901 GAMES", "WHO PLAYED WHO", "THE SCORE"], hi);
-/** how the run went (README-conference.md: three tries; the first answer is the one shown) */
+/** question one (prompt-coach-open.md: all 138 head coaches, no list of candidates) */
+const Q1 = (hi: number[] = []) => page("q1", "QUESTION 1", ["NO NAMES", "TO PICK FROM"], hi);
+/** question two (prompt-coach-finalists.md: rank the 11, name the winner, give the case against him) */
+const Q2 = (hi: number[] = []) => page("q2", "QUESTION 2", ["RANK ALL 11", "PICK A WINNER", "ARGUE AGAINST IT"], hi);
+/** the last job in question two (prompt-coach-finalists.md, field case_against) */
+const CATCH = (hi: number[] = []) => page("catch", "ONE MORE JOB", ["ARGUE AGAINST", "YOUR OWN", "WINNER"], hi);
+/** the file (coach-2026/data-pack.md: 138 head coaches, 2026, 2025 and 2024 records, all 901 games) */
+const FILE = (hi: number[] = []) => page("file", "THE FILE", ["138 HEAD COACHES", "3 SEASONS OF RECORDS", "EVERY GAME"], hi, DARKB, true);
+/** what the file leaves out (prompt-coach-open.md: "no polls, no rankings, no preseason predictions, no award lists, no betting odds") */
+const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["POLLS", "RANKINGS", "AWARD LISTS", "BETTING ODDS"], hi);
+/** how the run went (README-coach.md: three tries; the first answer is the one shown) */
 const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["ASKED 3 TIMES", "YOU SEE THE", "FIRST ANSWER"], hi);
-/** number 1 in each AI's first answer */
-const N1 = (hi: number[] = []) => page("n1", "NUMBER 1", ["CLAUDE: SEC", "GPT: SEC", "GROK: SEC", "GEMINI: SEC"], hi);
-/** the SEC against three conferences (data-pack.md, section 2) */
-const SECH2H = (hi: number[] = []) => page("sech2h", "THE SEC, HEAD TO HEAD", ["VS THE ACC: 8-1", "VS THE BIG 12: 3-1", "VS THE BIG TEN: 2-1"], hi, SECC);
-/** Claude's case against the SEC (claude-haiku-5-5/try-1.json, case_against; the records are teams.csv's) */
-const CCASE = (hi: number[] = []) => page("ccase", "CLAUDE: THE CASE AGAINST", ["THE SEC'S BOTTOM 3", "VANDERBILT 4-8", "ARKANSAS 4-8", "TEXAS A&M 4-8"], hi, TOWN.claude.col, true);
-/** Grok's (grok-4-7/try-1.json, case_against) */
-const GCASE = (hi: number[] = []) => page("gcase", "GROK: THE CASE AGAINST", ["THE BIG 12 HAS", "THE ONLY UNBEATEN", "CHAMPION"], hi, TOWN.grok.col);
-/** Gemini's (gemini-4-hydrogen/try-1.json, case_against: "14-0 against FCS opponents"; 45-3 outside = 31-3 + 14-0) */
-const MCASE = (hi: number[] = []) => page("mcase", "GEMINI: THE CASE AGAINST", ["SEC WINS OUTSIDE: 45", "VS LOWER DIVISION: 14", "VS TOP DIVISION: 31"], hi, TOWN.gemini.col, true);
-/** GPT's (gpt-6-1-terra/try-1.json, case_against: "The SEC's 45-3 outside record ... is the clearest argument against ranking another conference first.") */
-const PCASE = (hi: number[] = []) => page("pcase", "GPT: THE CASE AGAINST", ["ASKED: THE CASE", "AGAINST THE SEC", "ITS ANSWER: THE SEC", "WENT 45-3 OUTSIDE"], hi, TOWN.gpt.col, true);
-/** best_at_the_top in each first answer */
-const TOP3 = (hi: number[] = []) => page("top3", "BEST TOP 3?", ["CLAUDE: SEC", "GROK: SEC", "GPT: BIG 12", "GEMINI: BIG 12"], hi);
-/** the two top threes (teams.csv) */
-const SEC3 = (hi: number[] = []) => page("sec3", "THE SEC'S TOP 3", ["GEORGIA 12-1", "TENNESSEE 10-2", "TEXAS 10-3", "TOGETHER: 32-6"], hi, SECC, true);
-const B123 = (hi: number[] = []) => page("b123", "THE BIG 12'S TOP 3", ["UTAH 13-0", "TEXAS TECH 11-2", "BYU 10-2", "TOGETHER: 34-4"], hi, B12C, true);
-/** deepest in each first answer */
-const DEEP = (hi: number[] = []) => page("deep", "DEEPEST?", ["CLAUDE: BIG 12", "GPT: BIG TEN", "GROK: SEC", "GEMINI: SEC"], hi);
-/** the SEC's three worst records (teams.csv): Grok's proof of depth, Claude's case against */
-const BOT3 = (hi: number[] = []) => page("bot3", "THE SEC'S WORST RECORDS", ["VANDERBILT 4-8", "ARKANSAS 4-8", "TEXAS A&M 4-8"], hi, SECC);
-/** place 10 in each first answer */
-const LASTQ = (hi: number[] = []) => page("lastq", "LAST PLACE", ["GPT: MAC", "GROK: MAC", "GEMINI: MAC", "CLAUDE: CONF. USA"], hi, DARKB, true);
-/** place 2 over all twelve answers */
-const SECOND = (hi: number[] = []) => page("second", "SECOND PLACE: 12 ANSWERS", ["BIG 12: 8", "BIG TEN: 4"], hi);
+/** the one team with no loss among the 138 (data-pack.md, section 1) */
+const UNB = (hi: number[] = []) => page("unb", "138 TEAMS IN THE FILE", ["UNBEATEN: 1", "UTAH 13-0"], hi);
+/** the five coaches in the four blind top fives who are not finalists (open-try-1.json x 4 against finalists.json) */
+const NONFIN = (hi: number[] = []) => page("nonfin", "NOT FINALISTS", ["CHADWELL, LIBERTY", "MORRIS, OKLAHOMA STATE", "JACOBS, TOLEDO", "POLASEK, N. DAKOTA STATE", "CIGNETTI, INDIANA"], hi, DARKB, true);
+/** the six finalists in none of the four blind top fives */
+const SIX: BoardSpec = { kind: "rank", key: "six", title: "IN NO AI'S TOP 5", col: NAVY, rows: ["Danielson", "Eck", "Ferentz", "Harasymiak", "Heupel", "McGuire"], bare: true };
+/** GPT's reason for Scalley over Dickert (gpt-6-1-terra/finalists-try-1.json, summary: "... because perfection and a
+ *  conference championship carried the most weight.") */
+const GQUOTE = (hi: number[] = []) => page("gquote", "GPT: WHY SCALLEY", ["“PERFECTION AND", "A CONFERENCE", "CHAMPIONSHIP", "CARRIED THE", "MOST WEIGHT”"], hi, TOWN.gpt.col, true);
+/** the case against Scalley in each first answer (finalists-try-1.json, case_against) */
+const AGAINST = (hi: number[] = []) => page("why-not", "AGAINST SCALLEY", ["CLAUDE: TOOK OVER 11-2", "GPT: TOOK OVER 11-2", "GEMINI: TOOK OVER 11-2", "GROK: WON TITLE BY 1"], hi, DARKB, true);
+/** place 3 in each first answer */
+const THIRD = (hi: number[] = []) => page("third", "THIRD PLACE", ["CLAUDE: SMART", "GROK: SMART", "GEMINI: SMART", "GPT: CHESNEY"], hi);
+/** place 11 in each first answer */
+const LASTP = (hi: number[] = []) => page("lastp", "LAST OF THE 11", ["CLAUDE: HARASYMIAK", "GROK: HARASYMIAK", "GEMINI: HARASYMIAK", "GPT: DANIELSON"], hi, DARKB, true);
+/** where the UMass coach is in each first answer (finalists-try-1.json, ranking) */
+const UMASSP = (hi: number[] = []) => page("umassp", "UMASS'S COACH", ["CLAUDE: 11TH", "GROK: 11TH", "GEMINI: 11TH", "GPT: 9TH"], hi);
+/** Claude's and GPT's reasons for him (finalists-try-1.json, ranking[].why) */
+const CWHY = (hi: number[] = []) => page("cwhy", "CLAUDE: WHY LAST", ["“BIG TURNAROUND”", "BUT 3-5 IN HIS", "OWN CONFERENCE"], hi, TOWN.claude.col, true);
+const GWHY = (hi: number[] = []) => page("gwhy", "GPT: WHY NINTH", ["THE JUMP IS", "“ENORMOUS”", "RANKED: 9TH"], hi, TOWN.gpt.col);
+/** the blind question over all three tries: 12 answers, none names him (open-try-1..3.json x 4) */
+const NONE12 = (hi: number[] = []) => page("none12", "NO LIST GIVEN", ["12 ANSWERS", "UMASS'S COACH:", "IN 0 OF 12"], hi);
+/** Claude's third answer */
+const CL3 = (hi: number[] = [], focus?: [number, number]): BoardSpec => ({ kind: "rank", key: "claude3", title: "CLAUDE, ANOTHER TRY", col: TOWN.claude.col, rows: CLAUDE3, hi, focus });
+/** the three biggest gains in wins from 2025 to 2026 among the 138 teams (data-pack.md, section 1) */
+const PLUS7 = (hi: number[] = []) => page("plus7", "7 MORE WINS THAN 2025", ["UCLA: 3-9 TO 10-3", "OKLAHOMA ST: 1-11 TO 8-4", "LIBERTY: 4-8 TO 11-2"], hi, DARKB, true);
+/** who had Morris and Chadwell where (open-try-1.json x 4: top_five and next_two_out) */
+const MORRISP = (hi: number[] = []) => page("morrisp", "MORRIS, OKLAHOMA STATE", ["GPT: 4TH", "GEMINI: 5TH"], hi, "#ff7300");
+const CHADP = (hi: number[] = []) => page("chadp", "CHADWELL, LIBERTY", ["CLAUDE: 3RD", "GPT: JUST OUTSIDE", "GROK: JUST OUTSIDE", "GEMINI: JUST OUTSIDE"], hi, "#0a254e", true);
+/** the other three non-finalists and whose top five each is in */
+const OTHER3 = (hi: number[] = []) => page("other3", "ALSO NOT FINALISTS", ["JACOBS, TOLEDO", "POLASEK, N. DAKOTA STATE", "CIGNETTI, INDIANA"], hi, DARKB, true);
+void [rb, ob, LIST11, BLANK11, JOB5, Q1, Q2, CATCH, FILE, NOTIN, HOW, UNB, NONFIN, SIX, GQUOTE, AGAINST, THIRD, LASTP, UMASSP, CWHY, GWHY, NONE12, CL3, PLUS7, MORRISP, CHADP, OTHER3];
+
+/** the order the four rankings are shown in */
+const ORDER4: Town[] = ["claude", "gpt", "grok", "gemini"];
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -170,7 +195,7 @@ const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
 const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "SEC": "briggs", "Big 12": "ellis", "Big Ten": "ash", "ACC": "hana", "MAC": "gus", "Conference USA": "ivo", "Utah": "ellis", "BYU": "cora", "Arkansas": "faye", "Toughest?": "cora", "Number 2?": "cora" };
+const CARRY: Record<string, string> = { "Scalley": "ellis", "Dickert": "hana", "Chadwell": "ivo", "Morris": "gus", "Smart": "briggs", "Chesney": "ash", "Harasymiak": "faye", "Utah": "ellis", "Texas Tech": "cora", "Dec 17": "cora", "Your pick?": "cora", "Snubbed?": "cora" };
 /** in front of the town hall (the AIs' parts) */
 const HALL: V3 = [26, 0, 10.0];
 
@@ -246,144 +271,131 @@ const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(s
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the hook ----------------
-  // Which conference is the toughest in college football?: the ten names, as the file lists them
-  hook: (s, f) => boardAll(s, f, LIST, {}, 1, W(0, "toughest")),
-  // We gave 4 AIs every game of the season.: the town hall, each AI's banner in turn
+  // Who is the coach of the year in college football?: the mayor with the cup
+  hook: (s, f) => mayor(s, f, "cup", "smile", {}, 1, W(0, "coach"), 0.93, 0.8),
+  // We asked 4 AIs. Twice.: the town hall, each AI's banner in turn
   hAIs: (s, f) => banners(s, f),
-  // No polls. No rankings.
-  hNo: (s, f) => boardAll(s, f, NOTIN(f >= Wn(0, "no", 2) ? [1] : [0]), {}, -1, Wn(0, "no", 2), []),
-  // All 4 gave the same answer.: the empty ranking, place 1 marked
-  hSame: (s, f) => boardAll(s, f, BLANK([1]), {}, 1, W(0, "same")),
-  // Then we made each one argue against it.
-  hArgue: (s, f) => boardAll(s, f, CATCH(f >= W(0, "against") ? [0, 1, 2] : []), {}, -1, W(0, "against"), []),
+  // First, with no names to pick from.
+  hQ1: (s, f) => boardAll(s, f, Q1(f >= W(0, "no") ? [0, 1] : []), {}, -1, W(0, "no"), []),
+  // Then, with the 11 real finalists.: the 11, as the release lists them
+  hQ2: (s, f) => boardAll(s, f, LIST11, {}, 1, W(0, "11")),
+  // All 4 landed on the same coach.: eleven empty places, place 1 marked
+  hSame: (s, f) => boardAll(s, f, BLANK11(f >= W(0, "same") ? [1] : []), {}, -1, W(0, "same")),
+  // And 3 of them found the same problem with him.
+  hProb: (s, f) => boardAll(s, f, CATCH(f >= W(0, "problem") ? [0, 1, 2] : []), {}, 1, W(0, "problem"), []),
 
   // ---------------- the set-up ----------------
-  // Here's the setup. This one came from a viewer.: the question on a plate
-  viewer: (s, f) => holder(s, f, "Toughest?", DOORP("Toughest?"), "smile", {}, -1, W(1, "viewer")),
-  // Every AI got the same file: all 901 games of the season.
-  file: (s, f) => filer(s, f, 1, W(1, "901")),
-  // Who played who, and the score. Just the results.
-  scores: (s, f) => boardAll(s, f, FILE(f >= W(1, "just") ? [1, 2] : f >= W(1, "score") ? [2] : [1]), {}, 1, f >= W(1, "just") ? W(1, "just") : W(1, "score"), []),
-  // The job: rank all 10 conferences, toughest to weakest.: the ten names, then ten empty places
-  job: (s, f) => boardAll(s, f, f >= W(1, "toughest") ? BLANK() : LIST, {}, -1, W(1, "toughest")),
+  // Here's the setup.
+  setup: (s, f) => street(s, f, 1, "set"),
+  // Every AI got the same file: all 138 head coaches in the top division.: the librarian with the file
+  file: (s, f) => filer(s, f, 1, W(1, "138")),
+  // This season's record, the 2 seasons before it, and every game.
+  recs: (s, f) => { const k = f >= Wn(1, "every", 2) ? 2 : f >= W(1, "2") ? 1 : 0; return boardAll(s, f, FILE(k === 0 ? [0] : k === 1 ? [1] : [2]), {}, -1, [s.a, W(1, "2"), Wn(1, "every", 2)][k], []); },
+  // No polls. No rankings.
+  noPolls: (s, f) => boardAll(s, f, NOTIN(f >= Wn(1, "no", 2) ? [1] : [0]), {}, 1, Wn(1, "no", 2), []),
+  // The job: name your top 5.: five empty places
+  job: (s, f) => boardAll(s, f, JOB5, {}, -1, W(1, "top")),
   // We asked 3 times. You'll see each AI's first answer.
   asked: (s, f) => boardAll(s, f, HOW(f >= W(1, "first") ? [1, 2] : [0]), {}, 1, W(1, "first"), []),
 
-  // ---------------- number 1 ----------------
-  // Claude. GPT. Grok. Gemini.: each AI's banner on its name
-  four: (s, f) => bannersAt(s, f, [s.a, W(2, "gpt"), W(2, "grok"), W(2, "gemini")]),
-  // Number 1 on every list: the SEC.
-  n1: (s, f) => boardAll(s, f, N1(f >= W(2, "sec") ? [0, 1, 2, 3] : []), {}, 1, W(2, "sec"), []),
-  // 12 answers in all. The SEC was first in all 12.: the SEC's plate beside the mayor with the cup
-  all12: (s, f) => champ(s, f, "SEC", {}, -1, Wn(2, "12", 2)),
-  // And all 4 pointed at the same number.
-  num: (s, f) => street(s, f, 1, "set"),
-  // Against top-division teams from other conferences, the SEC went 31 and 3.: the SEC's plate
-  n313: (s, f) => holder(s, f, "SEC", DOORP("SEC"), "grin", {}, 1, W(3, "31")),
-  // 8 and 1 against the ACC. 3 and 1 against the Big 12. 2 and 1 against the Big Ten.
-  vs: (s, f) => { const k = f >= W(3, "2") ? 2 : f >= Wn(3, "3", 2) ? 1 : 0; return boardAll(s, f, SECH2H([k]), {}, -1, [W(3, "8"), Wn(3, "3", 2), W(3, "2")][k], []); },
+  // ---------------- question one: the blind top fives ----------------
+  // Claude, Grok, and Gemini all put the same name first.: the town hall, each of the three AIs' banners on its name
+  three: (s, f) => bannersAt(s, f, [s.a, W(2, "grok"), W(2, "gemini")], ["claude", "grok", "gemini"]),
+  // Morgan Scalley. Utah. His first season in charge. 13 and 0.: his plate
+  scalley: (s, f) => holder(s, f, "Scalley", DOORP("Scalley"), "grin", { board: ob("claude", [1]) }, 1, f >= W(2, "13") ? W(2, "13") : W(2, "scalley")),
+  // The only unbeaten team in the file.
+  unb: (s, f) => boardAll(s, f, UNB(f >= W(2, "unbeaten") ? [0, 1] : []), {}, -1, W(2, "unbeaten"), []),
+  // GPT went another way.: GPT's banner (the dive shows GPT's top five)
+  gpt: (s, f) => hall(s, f, "gpt", { board: ob("gpt", [1]) }),
+  // Jake Dickert. Wake Forest. 4 and 8 two years ago. 12 and 1 this year,: his plate
+  dickert: (s, f) => holder(s, f, "Dickert", DOORP("Dickert"), "grin", { ...GP, board: ob("gpt", [1]) }, -1, f >= W(3, "12") ? W(3, "12") : W(3, "dickert")),
+  // and champions of the ACC.: GPT's top five, place 1 marked
+  dAcc: (s, f) => boardAll(s, f, ob("gpt", [1]), GP, 1, W(3, "champions")),
 
-  // ---------------- places 2 to 4 ----------------
-  // The next 3 spots matched too.
-  next: (s, f) => boardAll(s, f, TOP4(f >= W(4, "matched") ? [2, 3, 4] : [1]), {}, 1, W(4, "matched")),
-  // Big 12, second. Big Ten, third. ACC, fourth.
-  nList: (s, f) => { const k = f >= W(4, "acc") ? 4 : f >= Wn(4, "big", 2) ? 3 : 2; return boardAll(s, f, TOP4([k]), {}, -1, [W(4, "big"), Wn(4, "big", 2), W(4, "acc")][k - 2]); },
-  // 4 AIs. The same top 4, in the same order.: each AI's own ranking in turn, places 1 to 4 marked
-  same: (s, f) => { const [n, f0] = beat(s, f, 4), tw = (["claude", "gpt", "grok", "gemini"] as Town[])[n]; return boardAll(s, f, rb(tw, [1, 2, 3, 4], [1, 4]), { town: tw }, 1, f0); },
+  // ---------------- the names that are not finalists ----------------
+  // Their top fives also had 5 coaches who are not real finalists.
+  nonfin: (s, f) => boardAll(s, f, NONFIN(f >= W(4, "not") ? [0, 1, 2, 3, 4] : []), {}, 1, W(4, "not"), []),
+  // Jamey Chadwell, Liberty: 4 and 8 to 11 and 2.: his plate
+  chad: (s, f) => holder(s, f, "Chadwell", DOORP("Chadwell"), "smile", { board: NONFIN([0]) }, -1, W(4, "4")),
+  // Eric Morris, Oklahoma State: 1 and 11 to 8 and 4.: his plate
+  morris: (s, f) => holder(s, f, "Morris", DOORP("Morris"), "smile", { board: NONFIN([1]) }, 1, W(4, "1")),
+  // And 6 of the 11 real finalists made no AI's top 5.: the six
+  six: (s, f) => boardAll(s, f, SIX, {}, -1, W(4, "6")),
 
-  // ---------------- the case against: Claude Haiku 5.5 ----------------
-  // But we also made each AI give the best case against its own pick.
-  against: (s, f) => boardAll(s, f, CATCH(f >= W(5, "against") ? [0, 1, 2] : []), {}, 1, W(5, "against"), []),
-  // Claude went after the bottom of the SEC.
-  claude: (s, f) => boardAll(s, f, CCASE(f >= W(5, "bottom") ? [0] : []), CL, 1, W(5, "bottom"), []),
-  // Vanderbilt, Arkansas, and Texas A&M all finished 4 and 8.
-  cTeams: (s, f) => { const k = f >= W(5, "texas") ? 3 : f >= W(5, "arkansas") ? 2 : 1, all = f >= W(5, "4"); return boardAll(s, f, CCASE(all ? [1, 2, 3] : [k]), CL, -1, all ? W(5, "4") : [W(5, "vanderbilt"), W(5, "arkansas"), W(5, "texas")][k - 1], []); },
+  // ---------------- question two ----------------
+  // Then, question 2.
+  q2: (s, f) => street(s, f, -1, "set"),
+  // A fresh start, and the real list: the 11 finalists for the Eddie Robinson Coach of the Year award.
+  list: (s, f) => boardAll(s, f, LIST11, {}, 1, W(5, "11")),
+  // Rank all 11.: eleven empty places
+  rank11: (s, f) => boardAll(s, f, BLANK11(), {}, -1, W(5, "rank")),
+  // Pick a winner. Then argue against your own pick.
+  pick: (s, f) => boardAll(s, f, Q2(f >= Wn(5, "then", 2) ? [2] : [1]), {}, 1, f >= Wn(5, "then", 2) ? Wn(5, "then", 2) : s.a + 2, []),
 
-  // ---------------- Grok 4.7 ----------------
-  // Grok said the Big 12 has the only unbeaten champion.
-  grok: (s, f) => boardAll(s, f, GCASE(f >= W(6, "only") ? [1, 2] : []), GK, 1, W(6, "only"), []),
-  // Utah. 13 and 0.: Utah's plate
-  gUtah: (s, f) => holder(s, f, "Utah", DOORP("Utah"), "grin", GK, -1, W(6, "13")),
-  // And BYU beat Notre Dame.: BYU's plate
-  gByu: (s, f) => holder(s, f, "BYU", DOORP("BYU"), "smile", GK, 1, W(6, "beat")),
+  // ---------------- the reveal ----------------
+  // All 4 put Morgan Scalley first.: each AI's own ranking in turn, place 1 marked
+  first: (s, f) => { const [n, f0] = beat(s, f, 4), tw = ORDER4[n]; return boardAll(s, f, rb(tw, [1]), { town: tw }, 1, f0); },
+  // All 4 put Jake Dickert second.: the same four, place 2 marked
+  second: (s, f) => { const [n, f0] = beat(s, f, 4), tw = ORDER4[n]; return boardAll(s, f, rb(tw, [1, 2]), { town: tw }, -1, f0); },
+  // This time, GPT picked Scalley too.: Scalley's plate beside the mayor with the cup
+  gptToo: (s, f) => champ(s, f, "Scalley", GP, 1, W(6, "scalley")),
+  // Its reason: perfection and a conference championship carried the most weight.
+  reason: (s, f) => boardAll(s, f, GQUOTE(), GP, -1, W(6, "perfection"), []),
 
-  // ---------------- Gemini 4 Hydrogen ----------------
-  // Gemini said 14 of the SEC's wins came against lower-division teams.
-  gemini: (s, f) => boardAll(s, f, MCASE(f >= W(7, "14") ? [1] : []), GM, 1, W(7, "14"), []),
-  // And when the Big 12's champion played an SEC team,: Utah's plate and Arkansas's, side by side
-  mMeet: (s, f) => pair(s, f, ["Utah", "smile"], ["Arkansas", "set"], HALL, GM, 1, W(7, "champion")),
-  // Utah won 43 to 10.
-  m43: (s, f) => holder(s, f, "Utah", DOORP("Utah"), "grin", GM, -1, W(7, "43")),
+  // ---------------- the case against ----------------
+  // Now, the case against.
+  against: (s, f) => boardAll(s, f, CATCH([0, 1, 2]), {}, 1, W(7, "against"), []),
+  // Claude, GPT, and Gemini all said the same thing.
+  same3: (s, f) => boardAll(s, f, AGAINST(f >= W(7, "same") ? [0, 1, 2] : []), {}, -1, W(7, "same"), []),
+  // Scalley took over a team that had just gone 11 and 2.: Utah's plate
+  took: (s, f) => holder(s, f, "Utah", DOORP("Utah"), "neutral", { board: AGAINST([0, 1, 2]) }, 1, W(7, "11")),
+  // Grok said that even at 13 and 0, he needed a one-point win in the title game.
+  grokSaid: (s, f) => boardAll(s, f, AGAINST([3]), GK, -1, W(7, "one-point"), []),
+  // 34, 33, over Texas Tech.: Utah's plate and Texas Tech's, side by side
+  g3433: (s, f) => pair(s, f, ["Utah", "grin"], ["Texas Tech", "set"], HALL, { ...GK, board: AGAINST([3]) }, 1, W(7, "34")),
 
-  // ---------------- GPT-6.1 Terra ----------------
-  // And GPT? Asked for the case against the SEC, it made the case for the SEC.
-  gpt: (s, f) => boardAll(s, f, PCASE(f >= W(8, "it") ? [2, 3] : f >= W(8, "asked") ? [0, 1] : []), GP, 1, W(8, "it"), []),
-  // 45 and 3 outside the league.: the SEC's plate
-  p45: (s, f) => holder(s, f, "SEC", DOORP("SEC"), "grin", GP, -1, W(8, "45")),
-
-  // ---------------- where they split: the best top three ----------------
-  // So where do they split?
-  split: (s, f) => street(s, f, -1, "set"),
-  // Who has the best top 3?
-  top3: (s, f) => boardAll(s, f, TOP3(), {}, 1, W(9, "top"), []),
-  // Claude and Grok said the SEC.: the SEC's plate
-  tSec: (s, f) => holder(s, f, "SEC", DOORP("SEC"), "smile", {}, -1, W(9, "sec")),
-  // Georgia, Tennessee, and Texas: 32 and 6.
-  tSec3: (s, f) => { const k = f >= W(9, "32") ? 3 : f >= W(9, "texas") ? 2 : f >= W(9, "tennessee") ? 1 : 0; return boardAll(s, f, SEC3([k]), {}, 1, [W(9, "georgia"), W(9, "tennessee"), W(9, "texas"), W(9, "32")][k], []); },
-  // GPT and Gemini said the Big 12.: the Big 12's plate
-  tB12: (s, f) => holder(s, f, "Big 12", DOORP("Big 12"), "smile", {}, 1, W(9, "big")),
-  // Utah, Texas Tech, and BYU: 34 and 4.
-  tB123: (s, f) => { const k = f >= W(9, "34") ? 3 : f >= W(9, "byu") ? 2 : f >= Wn(9, "texas", 2) ? 1 : 0; return boardAll(s, f, B123([k]), {}, -1, [W(9, "utah"), Wn(9, "texas", 2), W(9, "byu"), W(9, "34")][k], []); },
-
-  // ---------------- the deepest ----------------
-  // Who's the deepest, top to bottom?
-  deep: (s, f) => street(s, f, 1, "set"),
-  // 3 different answers.
-  d3: (s, f) => boardAll(s, f, DEEP(), {}, 1, W(10, "different"), []),
-  // Claude said the Big 12.
-  dCl: (s, f) => holder(s, f, "Big 12", DOORP("Big 12"), "smile", CL, -1, W(10, "big")),
-  // GPT said the Big Ten.
-  dGp: (s, f) => holder(s, f, "Big Ten", DOORP("Big Ten"), "smile", GP, 1, Wn(10, "big", 2)),
-  // Grok and Gemini said the SEC.
-  dGk: (s, f) => holder(s, f, "SEC", DOORP("SEC"), "smile", GK, -1, W(10, "sec")),
-  // Grok's reason: no SEC team finished worse than 4 and 8.
-  dWhy: (s, f) => boardAll(s, f, BOT3(f >= W(10, "4") ? [0, 1, 2] : []), GK, 1, W(10, "4"), []),
-  // The same record Claude called a weakness.: Claude's case against, the same three lines
-  dSame: (s, f) => boardAll(s, f, CCASE([1, 2, 3]), CL, -1, W(10, "weakness"), []),
+  // ---------------- third place ----------------
+  // Third place? 3 AIs said
+  third: (s, f) => boardAll(s, f, THIRD(f >= W(8, "3") ? [0, 1, 2] : []), {}, 1, W(8, "3"), []),
+  // Kirby Smart. Georgia. 12 and 1, and champions of the SEC.: his plate
+  smart: (s, f) => holder(s, f, "Smart", DOORP("Smart"), "smile", { board: THIRD([0, 1, 2]) }, -1, W(8, "12")),
+  // GPT said Bob Chesney. UCLA. 3 and 9 last year. 10 and 3 in his first season.: his plate
+  ches: (s, f) => holder(s, f, "Chesney", DOORP("Chesney"), "smile", { ...GP, board: THIRD([3]) }, 1, Wn(8, "3", 2)),
 
   // ---------------- last place ----------------
-  // And last place? 3 AIs said the MAC.
-  last: (s, f) => boardAll(s, f, LASTQ(f >= W(11, "3") ? [0, 1, 2] : []), {}, 1, W(11, "mac"), []),
-  // 7 and 30 against top-division teams from other leagues.: the MAC's plate
-  lMac: (s, f) => holder(s, f, "MAC", DOORP("MAC"), "dazed", {}, -1, W(11, "7")),
-  // Claude said Conference USA. 6 and 24.: Conference USA's plate
-  lCusa: (s, f) => holder(s, f, "Conference USA", DOORP("Conference USA"), "dazed", CL, 1, W(11, "6")),
-
-  // ---------------- second place, all twelve answers ----------------
-  // One more split. 8 of the 12 answers had the Big 12 second. 4 had the Big Ten.
-  more: (s, f) => boardAll(s, f, SECOND(f >= W(12, "4") ? [1] : f >= W(12, "8") ? [0] : []), {}, 1, f >= W(12, "4") ? W(12, "4") : W(12, "8"), []),
+  // And last of the 11? 3 AIs said
+  last: (s, f) => boardAll(s, f, LASTP(f >= W(9, "3") ? [0, 1, 2] : []), {}, 1, W(9, "3"), []),
+  // the coach at UMass. 0 and 12 last year. 6 and 6 this year.: his plate
+  umass: (s, f) => holder(s, f, "Harasymiak", DOORP("Harasymiak"), "neutral", { board: LASTP([0, 1, 2]) }, -1, W(9, "0")),
+  // GPT put Boise State's Spencer Danielson last.: GPT's ranking, place 11 marked
+  dan: (s, f) => boardAll(s, f, rb("gpt", [11], [8, 11]), GP, 1, W(9, "danielson")),
+  // Grok had Danielson fourth.: Grok's ranking, place 4 marked
+  dan4: (s, f) => boardAll(s, f, rb("grok", [4], [1, 4]), GK, -1, W(9, "fourth")),
 
   // ---------------- the close ----------------
-  // So... 4 AIs, 12 answers, one conference on top.: the SEC's plate beside the mayor with the cup
-  endAll: (s, f) => champ(s, f, "SEC", {}, 1, W(13, "one")),
-  // Are they right about the SEC?: the SEC's plate, to the right of where the subscribe card's character walks in
-  end: (s, f) => aside(holder(s, f, "SEC", DOORP("SEC"), "smile", {}, -1, W(13, "sec"), 5.2)),
-  // And who's your number 2?: the viewer from the start with the question, beside the subscribe card
-  end2: (s, f) => aside(holder(s, f, "Number 2?", DOORP("Number 2?"), "smile", {}, -1, W(13, "number"), 5.2)),
+  // So... 4 AIs, 8 answers, and only 2 names ever came first.: Scalley's plate and Dickert's, side by side
+  endTwo: (s, f) => pair(s, f, ["Scalley", "grin"], ["Dickert", "smile"], HALL, {}, 1, W(10, "2")),
+  // The real winner is announced December 17th.: the date on a plate, to the right of where the subscribe card comes in
+  when: (s, f) => aside(holder(s, f, "Dec 17", DOORP("Dec 17"), "smile", {}, -1, W(10, "december"), 5.2)),
+  // Is it Scalley?: his plate, beside the subscribe card
+  end: (s, f) => aside(holder(s, f, "Scalley", DOORP("Scalley"), "smile", {}, 1, W(10, "scalley"), 5.2)),
+  // Or did the AIs miss somebody?: the question on a plate, beside the subscribe card
+  end2: (s, f) => aside(holder(s, f, "Your pick?", DOORP("Your pick?"), "smile", {}, -1, W(10, "miss"), 5.2)),
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
 const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
-  const board = st.board ?? (st.town ? rb(st.town) : BLANK());
+  const early = s.a < A(5);
+  const board = st.board ?? (st.town ? (early ? ob(st.town) : rb(st.town)) : early ? JOB5 : LIST11);
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
 // the shot before it ended to this shot's own move. Each AI's part opens with a dive: from high over the lawn, looking
 // at the board (whose header names the AI), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
-const SECTION = new Set(["gpt", "claude", "gemini", "grok"]);
+const SECTION = new Set<string>(["gpt"]);
 /** shots that open on a hard cut: the first frame of the video */
 const HARD = new Set(["hook"]);
 const AERIAL: Cam = { pos: [BX - 8, 15, BZ - 46], look: [BX, 4.4, BZ], fov: 40, roll: 0.04 };
@@ -420,34 +432,31 @@ const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hAIs"), y: 18.6 },
-  { key: "v-ask", kind: "pill", text: "FROM THE COMMENTS", sub: "a viewer asked", f0: W(1, "came"), f1: B("viewer"), y: 24.5, size: 62 },
-  { key: "f-901", kind: "pill", text: "901 GAMES", sub: "who played who, and the score", f0: W(1, "901"), f1: B("file"), y: 24.5, size: 92 },
-  { key: "n-12", kind: "stamp", text: "12 OF 12", f0: Wn(2, "12", 2), f1: B("all12"), y: 24, rot: -3, bg: GREEN, fg: "#ffffff", size: 124 },
-  { key: "four2", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(3, "4"), f1: B("num"), y: 18.6 },
-  { key: "n-out", kind: "pill", text: "VS OTHER CONFERENCES", sub: "top-division teams only", f0: W(3, "top-division"), f1: W(3, "31"), y: 24.5, size: 56 },
-  { key: "n-313", kind: "stamp", text: "31-3", f0: W(3, "31"), f1: B("n313"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 160 },
-  // whose answer is on screen, all through each AI's part
-  { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("claude"), f1: B("cTeams"), y: 18.2, bg: AI_COL.claude },
-  { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("gByu"), y: 18.2, bg: AI_COL.grok },
-  { key: "t-gemini", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gemini"), f1: B("m43"), y: 18.2, bg: AI_COL.gemini },
-  { key: "t-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpt"), f1: W(8, "45"), y: 18.2, bg: AI_COL.gpt },
-  { key: "g-130", kind: "stamp", text: "13-0", f0: W(6, "13"), f1: B("gUtah"), y: 24, rot: -3, bg: GREEN, fg: "#ffffff", size: 150 },
-  { key: "g-byu", kind: "pill", text: "BYU 28, NOTRE DAME 24", f0: W(6, "beat"), f1: B("gByu"), y: 24.5, size: 56 },
-  { key: "m-43", kind: "pill", text: "UTAH 43, ARKANSAS 10", f0: W(7, "43"), f1: B("m43"), y: 24.5, size: 58 },
-  { key: "p-45", kind: "stamp", text: "45-3", f0: W(8, "45"), f1: B("p45"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 160 },
-  { key: "t-sec", kind: "chips", text: "CLAUDE|GROK", f0: Af("tSec") + 5, f1: B("tSec"), y: 24.5 },
-  { key: "t-b12", kind: "chips", text: "GPT|GEMINI", f0: Af("tB12") + 5, f1: B("tB12"), y: 24.5 },
-  { key: "d-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("dCl"), f1: B("dCl"), y: 18.2, bg: AI_COL.claude },
-  { key: "d-gp", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("dGp"), f1: B("dGp"), y: 18.2, bg: AI_COL.gpt },
-  { key: "d-gk", kind: "chips", text: "GROK|GEMINI", f0: Af("dGk") + 5, f1: B("dGk"), y: 24.5 },
-  { key: "d-why", kind: "tag", text: "GROK 4.7", f0: Af("dWhy"), f1: B("dWhy"), y: 18.2, bg: AI_COL.grok },
-  { key: "d-same", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("dSame"), f1: B("dSame"), y: 18.2, bg: AI_COL.claude },
-  { key: "l-mac", kind: "stamp", text: "7-30", f0: W(11, "7"), f1: B("lMac"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 160 },
-  { key: "l-cusa0", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("lCusa"), f1: W(11, "6"), y: 18.2, bg: AI_COL.claude },
-  { key: "l-cusa", kind: "stamp", text: "6-24", f0: W(11, "6"), f1: B("lCusa"), y: 24, rot: -3, bg: RED, fg: "#ffffff", size: 160 },
+  { key: "f-138", kind: "pill", text: "138 HEAD COACHES", sub: "their records, and every game", f0: W(1, "138"), f1: B("file"), y: 24.5, size: 72 },
+  { key: "three", kind: "chips", text: "CLAUDE|GROK|GEMINI", f0: Af("three") + 5, f1: B("three"), y: 18.6 },
+  { key: "s-first", kind: "pill", text: "FIRST SEASON IN CHARGE", f0: W(2, "his"), f1: W(2, "13"), y: 24.5, size: 58 },
+  { key: "s-130", kind: "stamp", text: "13-0", f0: W(2, "13"), f1: B("scalley"), y: 24, rot: -3, bg: GREEN, fg: "#ffffff", size: 150 },
+  { key: "t-gpt1", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpt"), f1: B("dAcc"), y: 18.2, bg: AI_COL.gpt },
+  { key: "d-48", kind: "pill", text: "TWO YEARS AGO: 4-8", f0: W(3, "4"), f1: W(3, "12"), y: 24.5, size: 62 },
+  { key: "d-121", kind: "stamp", text: "12-1", f0: W(3, "12"), f1: B("dickert"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "c-jump", kind: "pill", text: "4-8 LAST YEAR, 11-2 NOW", sub: "not a finalist", f0: W(4, "4"), f1: B("chad"), y: 24.5, size: 54 },
+  { key: "m-jump", kind: "pill", text: "1-11 LAST YEAR, 8-4 NOW", sub: "not a finalist", f0: W(4, "1"), f1: B("morris"), y: 24.5, size: 54 },
+  { key: "t-gpt2", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gptToo"), f1: B("reason"), y: 18.2, bg: AI_COL.gpt },
+  { key: "u-last", kind: "pill", text: "UTAH, THE SEASON BEFORE", f0: Af("took") + 6, f1: W(7, "11"), y: 24.5, size: 54 },
+  { key: "u-112", kind: "stamp", text: "11-2", f0: W(7, "11"), f1: B("took"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "t-grok1", kind: "tag", text: "GROK 4.7", f0: Af("grokSaid"), f1: B("g3433"), y: 18.2, bg: AI_COL.grok },
+  { key: "g-3433", kind: "pill", text: "UTAH 34, TEXAS TECH 33", sub: "the conference title game", f0: W(7, "34"), f1: B("g3433"), y: 24.5, size: 56 },
+  { key: "k-3", kind: "chips", text: "CLAUDE|GROK|GEMINI", f0: Af("smart") + 5, f1: W(8, "12"), y: 24.5 },
+  { key: "k-121", kind: "stamp", text: "12-1", f0: W(8, "12"), f1: B("smart"), y: 24, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "t-gpt3", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("ches"), f1: B("ches"), y: 18.2, bg: AI_COL.gpt },
+  { key: "b-jump", kind: "pill", text: "3-9 LAST YEAR, 10-3 NOW", f0: Wn(8, "3", 2), f1: B("ches"), y: 24.5, size: 54 },
+  { key: "h-3", kind: "chips", text: "CLAUDE|GROK|GEMINI", f0: Af("umass") + 5, f1: W(9, "0"), y: 24.5 },
+  { key: "h-jump", kind: "pill", text: "0-12 LAST YEAR, 6-6 NOW", f0: W(9, "0"), f1: B("umass"), y: 24.5, size: 54 },
+  { key: "t-gpt4", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("dan"), f1: B("dan"), y: 18.2, bg: AI_COL.gpt },
+  { key: "t-grok2", kind: "tag", text: "GROK 4.7", f0: Af("dan4"), f1: B("dan4"), y: 18.2, bg: AI_COL.grok },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void pair; void GREEN; void deptCam;
+export const CAPTION_MUTE: [number, number][] = [[SPONSOR_AT, Math.round(SEG_TIMES[SPONSOR_SEG][0] * FPS)]];  // the last caption before the sponsor spot does not come back after it
+void expo; void t; void pair; void GREEN; void RED; void deptCam; void mayor; void champ; void filer; void banners; void bannersAt; void street; void beat; void aside; void CL; void GP; void GK; void GM; void ORDER; void Wn; void A;

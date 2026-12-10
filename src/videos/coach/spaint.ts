@@ -1,4 +1,4 @@
-// (AI Heisman pick episode: the board with its ballots and pages, the players' plates, the file and the cup are at the end.)
+// (AI coach of the year episode: the board with its rankings, ballots and pages, the coaches' plates, the file and the cup are at the end.)
 // Painted textures for the showdown town: department signs, the supermarket's price board, the welcome sign with its
 // population count, the notice pages (the final count is on the welcome sign; the fine print is a notice), the town-hall
 // banner, CLOSED boards, the meal box, credit notes, the pavement, the road, the lawn and the skies.
@@ -115,18 +115,28 @@ export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
   "Washington": { rec: "8-4", col: "#33006f", fg: "#e8d3a2" }, "Auburn": { rec: "8-4", col: "#0c2340", fg: "#f26522" },
   "Kentucky": { rec: "8-4", col: "#0033a0", fg: "#ffffff" }, "Duke": { rec: "7-5", col: "#003087", fg: "#ffffff" },
   "Arkansas": { rec: "4-8", col: "#9d2235", fg: "#ffffff" }, "Purdue": { rec: "3-9", col: "#16121a", fg: "#cfb991" },
+  // the coach of the year episode (experiments/cfp/coach-2026/data-pack.md, section 1: 2026 record). "UMass" is the
+  // pack's "Massachusetts".
+  "New Mexico": { rec: "11-2", col: "#ba0c2f", fg: "#ffffff" }, "UMass": { rec: "6-6", col: "#881c1c", fg: "#ffffff" },
+  "Liberty": { rec: "11-2", col: "#0a254e", fg: "#ffffff" }, "Toledo": { rec: "11-2", col: "#15397f", fg: "#ffd200" },
+  "Oklahoma State": { rec: "8-4", col: "#ff7300", fg: "#16121a" }, "North Dakota State": { rec: "10-3", col: "#0a5640", fg: "#ffc82e" },
 };
-/** the seven players the ballots name (experiments/cfp/heisman-2026/players.csv: position and team; the team's record is
- *  TEAMS[team].rec, the same as that file's team_wins and team_losses). A player is a last name in plain type on the
- *  team's colour: no photos, no likenesses, no logos. */
-export const PLAYERS: Record<string, { full: string; pos: string; team: string }> = {
-  "Smith": { full: "Jeremiah Smith", pos: "WR", team: "Ohio State" }, "Dampier": { full: "Devon Dampier", pos: "QB", team: "Utah" },
-  "Mensah": { full: "Darian Mensah", pos: "QB", team: "Miami" }, "Lopez": { full: "Gio Lopez", pos: "QB", team: "Wake Forest" },
-  "Stockton": { full: "Gunner Stockton", pos: "QB", team: "Georgia" }, "Sheppard": { full: "Nate Sheppard", pos: "RB", team: "Duke" },
-  "Fifita": { full: "Noah Fifita", pos: "QB", team: "Arizona" },
+/** the 16 head coaches the answers name (experiments/cfp/coach-2026/coaches.csv: coach and team; the team's 2026 record
+ *  is TEAMS[team].rec). `was`: the team's 2025 record (the same file, record_2025). A coach is a last name in plain type
+ *  on his team's colour: no photos, no likenesses, no logos. `pos` is unused here (kept for the shared plate code). */
+export const PLAYERS: Record<string, { full: string; pos: string; team: string; was?: string }> = {
+  "Scalley": { full: "Morgan Scalley", pos: "", team: "Utah", was: "11-2" }, "Dickert": { full: "Jake Dickert", pos: "", team: "Wake Forest", was: "9-4" },
+  "Chesney": { full: "Bob Chesney", pos: "", team: "UCLA", was: "3-9" }, "Smart": { full: "Kirby Smart", pos: "", team: "Georgia", was: "12-2" },
+  "Freeman": { full: "Marcus Freeman", pos: "", team: "Notre Dame", was: "10-2" }, "Eck": { full: "Jason Eck", pos: "", team: "New Mexico", was: "9-4" },
+  "McGuire": { full: "Joey McGuire", pos: "", team: "Texas Tech", was: "12-2" }, "Danielson": { full: "Spencer Danielson", pos: "", team: "Boise State", was: "9-5" },
+  "Heupel": { full: "Josh Heupel", pos: "", team: "Tennessee", was: "8-5" }, "Ferentz": { full: "Kirk Ferentz", pos: "", team: "Iowa", was: "9-4" },
+  "Harasymiak": { full: "Joe Harasymiak", pos: "", team: "UMass", was: "0-12" },
+  "Chadwell": { full: "Jamey Chadwell", pos: "", team: "Liberty", was: "4-8" }, "Jacobs": { full: "Mike Jacobs", pos: "", team: "Toledo", was: "8-5" },
+  "Morris": { full: "Eric Morris", pos: "", team: "Oklahoma State", was: "1-11" }, "Polasek": { full: "Tim Polasek", pos: "", team: "North Dakota State" },
+  "Cignetti": { full: "Curt Cignetti", pos: "", team: "Indiana", was: "16-0" },
 };
-/** the four real finalists (experiments/cfp/heisman-2026/finalists.json) */
-export const FINALISTS = ["Smith", "Dampier", "Mensah", "Lopez"];
+/** the 11 real finalists for the 2026 Eddie Robinson Coach of the Year Award (experiments/cfp/coach-2026/finalists.json) */
+export const FINALISTS = ["Chesney", "Danielson", "Dickert", "Eck", "Ferentz", "Freeman", "Harasymiak", "Heupel", "McGuire", "Scalley", "Smart"];
 /** the real committee's seeds 1 to 12 (data-pack.md, section 3) */
 export const COMMITTEE = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"];
 /** `focus` [a, z]: the camera is on seeds a to z, so the other rows are drawn faint (captions and labels can lie over them).
@@ -173,7 +183,7 @@ export const boardTex = (b: BoardSpec) => ctex("coachBoard_" + b.kind + "_" + b.
   } else if (b.kind === "rank") {
     const hi = new Set(b.hi ?? []), n = b.rows.length, y0 = B_HEAD + 12, dy = (BH - y0 - 20) / n;
     b.rows.forEach((name, i) => {
-      const rank = i + 1, y = y0 + i * dy, mid = y + dy / 2, cf = CONFS[name], tag = b.tags?.[i];
+      const rank = i + 1, y = y0 + i * dy, mid = y + dy / 2, co = PLAYERS[name], cf = co ? TEAMS[co.team] : CONFS[name] ?? TEAMS[name], tag = b.tags?.[i] ?? (co ? co.team.toUpperCase() : undefined);
       g.globalAlpha = b.focus && (rank < b.focus[0] || rank > b.focus[1]) ? 0.3 : 1;
       if (hi.has(rank)) { g.fillStyle = "#ffd84a"; g.fillRect(14, y + 3, BW - 28, dy - 6); }
       let nx = 30;
@@ -181,12 +191,16 @@ export const boardTex = (b: BoardSpec) => ctex("coachBoard_" + b.kind + "_" + b.
       if (!b.bare) { g.fillStyle = INK; g.fillRect(24, y + 8, 100, dy - 16); g.fillStyle = rank === 1 ? "#f2c230" : "#ffffff"; g.fillRect(30, y + 14, 88, dy - 28); T(g, String(rank), 74, mid + 3, 64, 78, INK, "800"); nx = 140; }
       if (!name || (b.shown !== undefined && rank > b.shown)) return;
       g.fillStyle = cf?.col ?? "#888888"; g.fillRect(nx, y + 13, 24, dy - 26);
+      // a coach: his last name, his team small at the right (11 rows: one size for every name); else the name and its tag
+      if (co) { const big = n <= 6; TL(g, name.toUpperCase(), nx + 42, mid + 3, big ? 84 : 58, BW - (nx + 42) - 30 - (big ? 300 : 330), INK, "800");
+        g.textAlign = "right"; g.textBaseline = "middle"; let z = big ? 44 : 38; g.font = `800 ${z}px ${SANS}`; while (g.measureText(tag!).width > (big ? 290 : 320) && z > 8) { z -= 2; g.font = `800 ${z}px ${SANS}`; }
+        g.fillStyle = "#3a3440"; g.fillText(tag!, BW - 34, mid + 3); return; }
       TL(g, name.toUpperCase(), nx + 42, mid + 3, 74, BW - (nx + 42) - 30 - (tag ? 190 : 0), INK, "800");
       if (tag) { g.textAlign = "right"; g.font = `800 50px ${SANS}`; g.fillStyle = "#3a3440"; g.textBaseline = "middle"; g.fillText(tag, BW - 34, mid + 3); }
     });
     g.globalAlpha = 1;
   } else if (b.kind === "ballot") {
-    const hi = new Set(b.hi ?? []), y0 = B_HEAD + 14, dy = (BH - y0 - 22) / 4;
+    const hi = new Set(b.hi ?? []), y0 = B_HEAD + 14, dy = (BH - y0 - 22) / Math.max(4, b.rows.length);
     b.rows.forEach((name, i) => {
       const rank = i + 1, y = y0 + i * dy, mid = y + dy / 2, pl = PLAYERS[name], tm = pl ? TEAMS[pl.team] : undefined;
       if (i > 0) { g.fillStyle = "rgba(22,18,26,0.22)"; g.fillRect(30, y - 2, BW - 60, 4); }
@@ -198,7 +212,7 @@ export const boardTex = (b: BoardSpec) => ctex("coachBoard_" + b.kind + "_" + b.
       g.fillStyle = tm?.col ?? "#888888"; g.fillRect(nx, mid - 70, 26, 140);
       const tagW = b.marks ? 214 : 0, w = BW - (nx + 44) - 30 - tagW;
       TL(g, name.toUpperCase(), nx + 44, mid - 30, 92, w, INK, "800");
-      TL(g, pl.pos + ", " + pl.team.toUpperCase() + " " + (tm?.rec ?? ""), nx + 46, mid + 46, 42, w + (b.marks ? 6 : 0), "#3a3440", "800");
+      TL(g, (pl.pos ? pl.pos + ", " : "") + pl.team.toUpperCase() + " " + (tm?.rec ?? ""), nx + 46, mid + 46, 42, w + (b.marks ? 6 : 0), "#3a3440", "800");
       if (b.marks) { const real = FINALISTS.includes(name), x = BW - 30 - tagW + 8, bw = tagW - 8;
         g.fillStyle = INK; g.fillRect(x, mid - 62, bw, 124); g.fillStyle = real ? "#1e8a46" : "#d2262a"; g.fillRect(x + 7, mid - 55, bw - 14, 110);
         if (real) T(g, "FINALIST", x + bw / 2, mid + 3, 42, bw - 30, "#ffffff", "800");
@@ -251,14 +265,14 @@ export const boardTex = (b: BoardSpec) => ctex("coachBoard_" + b.kind + "_" + b.
  *  (a team's name alone gives the team's plate) */
 export const plateTex = (key: string) => ctex("coachPlate_" + key, 640, 220, (g) => { const pl = PLAYERS[key], tm = TEAMS[pl ? pl.team : key] ?? CONFS[key] ?? { col: "#444444", fg: "#ffffff" };
   g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168);
-  if (pl) { T(g, key.toUpperCase(), 320, 92, 100, 540, tm.fg, "800"); T(g, pl.pos + ", " + pl.team.toUpperCase(), 320, 160, 40, 540, tm.fg, "700"); }
+  if (pl) { T(g, key.toUpperCase(), 320, 92, 100, 540, tm.fg, "800"); T(g, pl.team.toUpperCase() + " " + (TEAMS[pl.team]?.rec ?? ""), 320, 160, 40, 540, tm.fg, "700"); }
   else T(g, key.toUpperCase(), 320, 114, 110, 540, tm.fg, "800"); });
 /** the automatic bid: a golden ticket */
 export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 512, 260); g.fillStyle = "#f2c230"; g.fillRect(10, 10, 492, 240); g.strokeStyle = "#7a5a10"; g.lineWidth = 6; g.setLineDash([16, 10]); g.strokeRect(26, 26, 460, 208); g.setLineDash([]);
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });
 /** the file every AI was given: a folder */
 export const fileTex = () => ctex("coachFile", 420, 520, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 420, 520); g.fillStyle = "#d9b45c"; g.fillRect(10, 10, 400, 500); g.fillStyle = "#c59a3e"; g.fillRect(10, 10, 170, 60);
-  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "2026", 210, 190, 96, 290, INK, "800"); T(g, "GAMES", 210, 280, 70, 290, INK, "800"); });
+  g.fillStyle = "#fdf6e0"; g.fillRect(48, 120, 324, 250); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(48, 120, 324, 250); T(g, "138", 210, 190, 96, 290, INK, "800"); T(g, "COACHES", 210, 280, 62, 290, INK, "800"); });
 /** the cup: a plain gold trophy, no event's name on it */
 export const cupTex = () => ctex("cfpCup", 300, 420, (g) => { g.clearRect(0, 0, 300, 420); const gold = "#f2c230", dk = "#7a5a10";
   const shape = (c: string, k: number) => { g.fillStyle = c; g.beginPath(); g.moveTo(70 - k, 40 - k); g.lineTo(230 + k, 40 - k); g.quadraticCurveTo(232 + k, 200 + k, 150, 232 + k); g.quadraticCurveTo(68 - k, 200 + k, 70 - k, 40 - k); g.closePath(); g.fill();
