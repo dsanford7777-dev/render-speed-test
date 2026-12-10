@@ -188,7 +188,8 @@ type X = Partial<St3>;
 const LAWN_Y = -0.04, CROWD_Z = BZ - 13;
 /** fans watching the board, seen from behind (they stand well in front of it, low in the frame) */
 const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, LAWN_Y, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = [`fan@${MAIN}:1`, `fan@${MAIN}:2`, `fan@${MAIN}:5`];
+/** "*" = the home school of the shot they stand in (filled in by swayed) */
+const WATCH = ["fan@*:1", "fan@*:2", "fan@*:5"];
 /** the whole board */
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
   cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
@@ -295,7 +296,8 @@ const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
   const board = st.board ?? gr4("Rivers", "RIVERS AT NC STATE");
-  return { ...st, board, teams: st.teams ?? carried(s), focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
+  const teams = st.teams ?? carried(s), people = st.people?.map((q) => (q.who.startsWith("fan@*:") ? { ...q, who: q.who.replace("*", teams[0]) } : q));
+  return { ...st, people, board, teams, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
 // the shot before it ended to this shot's own move. Each part opens with a dive: from high over the lawn, looking at the
