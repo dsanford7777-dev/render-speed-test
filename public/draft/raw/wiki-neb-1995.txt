@@ -1,0 +1,952 @@
+{{short description|American college football season}}
+{{Use American English|date=February 2026}}
+{{Use mdy dates|date=November 2023}}
+{{Infobox college sports team season
+| year = 1995
+| team = Nebraska Cornhuskers
+| sport = football
+| logo = Nebraska Cornhuskers logo, 1992–2003.svg
+| logo_size = 150
+| conference = Big Eight Conference
+| short_conf = Big 8
+| CoachRank = 1
+| APRank = 1
+| record = 12–0
+| conf_record = 7–0
+| head_coach = [[Tom Osborne]]
+| hc_year = 23rd
+| def_coach = [[Charlie McBride (American football coach)|Charlie McBride]]
+| dc_year = 15th
+| off_scheme = [[I formation]]
+| def_scheme = [[4–3 defense|4–3]]
+| stadium = [[Memorial Stadium (Lincoln)|Memorial Stadium]]
+| champion = Consensus national champion<br>Big Eight champion<br>Fiesta Bowl champion
+| bowl = [[1996 Fiesta Bowl|Fiesta Bowl]] ([[Bowl Alliance|BA NCG]])
+| bowl_result = W 62–24 vs. [[1995 Florida Gators football team|Florida]]
+}}
+{{1995 Big 8 football standings}}
+The '''1995 Nebraska Cornhuskers football team''' represented the [[University of Nebraska–Lincoln]] and was the national champion of the [[1995 NCAA Division I-A football season]]. The team was coached by [[Tom Osborne]] and played their home games in [[Memorial Stadium (Lincoln)|Memorial Stadium]] in [[Lincoln, Nebraska]]. The Cornhuskers scored 638 points (53.2 per game) while only allowing 174 (14.5 per game). Their average margin of victory was 38.7 points, and their lowest margin of victory, against Washington State, was 14 points.  The Cornhuskers successfully defended their 1994 national championship by [[1996 Fiesta Bowl|defeating 2nd ranked Florida 62–24 in the Fiesta Bowl]], at the time the second largest margin of victory ever between a No. 1 and No. 2 school (behind 1945 Army 48–0 over Notre Dame).<ref>{{Cite web|url=https://www.huskermax.com/game/1995-florida-football/|title = 1995 Florida Football}}</ref> The team is regarded by many to be the greatest college football team of all time.<ref>{{cite web|url=https://btn.com/2014/06/16/nfl-com-lists-1995-huskers-as-greatest-of-all-time/|title=NFL.Ccom lists 1995 Huskers as Greatest of All Time|publisher=Big Ten Network|date=June 16, 2014|first=Sean|last=Merriman}}</ref><ref>{{cite web|url=https://www.si.com/more-sports/2011/07/20/layden-nebraska|title=1995 Nebraska Cornhuskers crushed all comers en route to title|date=July 20, 2011|publisher=Sports Illustrated}}</ref><ref>{{cite web|url=https://bleacherreport.com/articles/526803-the-10-best-college-football-teams-of-all-time|title=The 10 Best College Football Teams of All Time|publisher=Bleacher Report|date=November 24, 2021|first=Rick|last=Bause}}</ref><ref>{{cite web|url=https://247sports.com/college/nebraska/article/espn-says-the-1995-huskers-are-still-college-footballs-all-time-best-team49598969/|title= espn says the 1995 huskers are still the gold standard|publisher=247sports}}</ref>
+
+==Before the season==
+Following the success of the [[1994 Nebraska Cornhuskers football team|1994 season]], in which [[Tommie Frazier]] and [[Brook Berringer]] led Nebraska to its first national championship in over 20 years, the 1995 team was an improvement in nearly every facet. With a powerful rushing offense and a dominating defense, Nebraska captured its second consecutive national title. The 1995 season was the second of a record-breaking three national championships in four years, as the Cornhuskers won Tom Osborne's third title in [[1997 Nebraska Cornhuskers football team|1997]].
+
+==Schedule==
+{{CFB schedule
+| rankyear = 1995
+| poll = AP
+| timezone = Central
+
+|{{CFB schedule entry
+| date = {{dow tooltip|August 31, 1995}}
+| time = 7:00{{nbsp}}pm
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[1995 Oklahoma State Cowboys football team|Oklahoma State]]
+| site_stadium = [[Boone Pickens Stadium|Lewis Field]]
+| site_cityst = [[Stillwater, Oklahoma|Stillwater, OK]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 64–21
+| attend = 42,100
+}}
+|{{CFB schedule entry
+| date = September 9
+| time = 11:00{{nbsp}}am
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[1995 Michigan State Spartans football team|Michigan State]]
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| tv = [[College Football on ABC|ABC]]
+| score = 50–10
+| attend = 73,891
+}}
+|{{CFB schedule entry
+| date = September 16
+| time = 1:00{{nbsp}}pm
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[1995 Arizona State Sun Devils football team|Arizona State]]
+| site_stadium = [[Memorial Stadium (Lincoln)|Memorial Stadium]]
+| site_cityst = [[Lincoln, Nebraska|Lincoln, NE]]
+| tv = 
+| score = 77–28
+| attend = 75,418
+}}
+|{{CFB schedule entry
+| date = September 23
+| time = 1:00{{nbsp}}pm
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[1995 Pacific Tigers football team|Pacific (CA)]]
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| tv = 
+| score = 49–7
+| attend = 75,630
+}}
+|{{CFB schedule entry
+| date = September 30
+| time = 1:00{{nbsp}}pm
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[1995 Washington State Cougars football team|Washington State]]
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| tv = 
+| score = 35–21
+| attend = 75,777
+}}
+|{{CFB schedule entry
+| date = October 14
+| time = 1:00{{nbsp}}pm
+| w/l = w
+| rank = 2
+| opponent = [[1995 Missouri Tigers football team|Missouri]]
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| gamename = [[Missouri–Nebraska football rivalry|rivalry]]
+| tv = 
+| score = 57–0
+| attend = 75,552
+}}
+|{{CFB schedule entry
+| date = October 21
+| time = 2:30{{nbsp}}pm
+| w/l = w
+| homecoming = y
+| rank = 2
+| opponent = [[1995 Kansas State Wildcats football team|Kansas State]]
+| opprank = 8
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| gamename = [[Kansas State–Nebraska football rivalry|rivalry]]
+| tv = ABC
+| score = 49–25
+| attend = 76,072
+}}
+|{{CFB schedule entry
+| date = October 28
+| time = 2:30{{nbsp}}pm
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[1995 Colorado Buffaloes football team|Colorado]]
+| opprank = 7
+| site_stadium = [[Folsom Field]]
+| site_cityst = [[Boulder, Colorado|Boulder, CO]]
+| gamename = [[Colorado–Nebraska football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ABC
+| score = 44–21
+| attend = 54,063
+}}
+|{{CFB schedule entry
+| date = November 4
+| time = 1:00{{nbsp}}pm
+| w/l = w
+| rank = 1
+| opponent = [[1995 Iowa State Cyclones football team|Iowa State]]
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| gamename = [[Iowa State–Nebraska football rivalry|rivalry]]
+| tv = 
+| score = 73–14
+| attend = 75,505
+}}
+|{{CFB schedule entry
+| date = November 11
+| time = 2:30{{nbsp}}pm
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[1995 Kansas Jayhawks football team|Kansas]]
+| opprank = 10
+| site_stadium = [[David Booth Kansas Memorial Stadium|Memorial Stadium]]
+| site_cityst = [[Lawrence, Kansas|Lawrence, KS]]
+| gamename = [[Kansas–Nebraska football rivalry|rivalry]]
+| tv = ABC
+| score = 41–3
+| attend = 47,880
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|November 24, 1995}}
+| time = 1:30{{nbsp}}pm
+| w/l = w
+| rank = 1
+| opponent = [[1995 Oklahoma Sooners football team|Oklahoma]]
+| site_stadium = Memorial Stadium
+| site_cityst = Lincoln, NE
+| gamename = [[Nebraska–Oklahoma football rivalry|rivalry]]
+| tv = ABC
+| score = 37–0
+| attend = 75,662
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|January 2, 1996}}, 1996
+| time = 7:00{{nbsp}}pm
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[1995 Florida Gators football team|Florida]]
+| opprank = 2
+| site_stadium = [[Mountain America Stadium|Sun Devil Stadium]]
+| site_cityst = [[Tempe, Arizona|Tempe, AZ]]
+| gamename = [[1996 Fiesta Bowl|Fiesta Bowl]], ''College GameDay''
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 62–24
+| attend = 79,864
+| source = <ref>{{cite news|url=https://www.newspapers.com/article/arizona-daily-star-no-doubt-about-it-hu/140549603/|work=Arizona Daily Star|title=No doubt about it: Huskers No. 1|date=January 3, 1996|accessdate=February 8, 2024|via=[[Newspapers.com]]}}</ref>
+}}
+}}
+
+==Rankings==
+{{see also|1995 NCAA Division I-A football rankings}}<!--convert-->
+{{Ranking movements
+| poll1lastweek = 16
+| poll1title = AP
+| poll1_0 = 2
+| poll1_1 = 2
+| poll1_2 = 2
+| poll1_3 = 2
+| poll1_4 = 2
+| poll1_5 = 2
+| poll1_6 = 2
+| poll1_7 = 2
+| poll1_8 = 2
+| poll1_9 = 2
+| poll1_10 = 1
+| poll1_11 = 1
+| poll1_12 = 1
+| poll1_13 = 1
+| poll1_14 = 1
+| poll1_15 = 1 <small>(50)</small>
+| poll1_16 = 1 <small>(62)</small>
+| poll2lastweek = 16
+| poll2title = Coaches
+| poll2_0 = 2
+| poll2_1 = &nbsp;
+| poll2_2 = 2
+| poll2_3 = 2
+| poll2_4 = 2
+| poll2_5 = 2
+| poll2_6 = 2
+| poll2_7 = 2
+| poll2_8 = 2
+| poll2_9 = 2
+| poll2_10 = 1
+| poll2_11 = 1
+| poll2_12 = 1
+| poll2_13 = 1
+| poll2_14 = 1
+| poll2_15 = 1 <small>(55)</small>
+| poll2_16 = 1 <small>(62)</small>
+}}
+
+==Game summaries==
+===Oklahoma State===
+{{AFB game box start
+| Title = '''Nebraska at Oklahoma State''' [box score]
+| Visitor = '''Nebraska'''
+| Host = [[1995 Oklahoma State Cowboys football team|Oklahoma State]]
+| V1 = 6| V2 = 30| V3 = 14| V4 = 14
+| H1 = 0| H2 = 7| H3 = 7| H4 = 7
+| Date = August 31
+| Location = [[Lewis Field]], [[Stillwater, Oklahoma]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 42,100
+| TVStation = [[ESPN]]
+|TVAnnouncers = [[Mike Patrick]] and [[Mike Gottfried]]
+}}
+{{AFB game box end}}
+<!-- ===Oklahoma State=== game comments here -->
+No. 2 Nebraska started the year with a 64–21 win at Oklahoma State in the season opener for both schools. The Cornhuskers piled up 671 total yards and 513 rushing yards while allowing 282 total yards to the Cowboys. After fumbling on its first possession, Nebraska scored on the next eight. An explosive second quarter saw Nebraska take a 16–0 lead following a 29-yard interception return for a touchdown by reserve weakside linebacker Terrell Farley, a JUCO transfer who went on to become Big 8 Defensive Newcomer of the Year. Oklahoma State, which netted −15 yards on its first three drives, responded by taking advantage of one of the young Husker defense's early mistakes, as a draw play by running back David Thompson on third and 10 went 79 yards to the Husker 2-yard line. After a 2-yard touchdown run by Oklahoma State running back Andre Richardson, Nebraska scored on its next offensive play, an 80-yard touchdown from I-back Lawrence Phillips. Phillips later scored on a 27-yard run in the second quarter as the Huskers took a 36–7 halftime lead. Phillips finished the game with 153 yards on 12 carries. Nebraska quarterback Tommie Frazier made his first regular-season start since the previous September and played sharply, carrying 10 times for 64 yards and a touchdown while also completing 6 of 10 passes for 120 yards and another score. Early in the third quarter, Frazier hit wide receiver Reggie Baul down the sideline for a 76-yard touchdown. Early in the fourth quarter, touted freshman Ahman Green scored his first career touchdown on a 14-yard run. Nebraska had seven players rush for at least 30 yards, including five who rushed for at least 50. The game marked twenty-two straight wins for the Huskers over the Cowboys.
+{{Clear}}
+
+===Michigan State===
+{{AFB game box start
+| Title = '''Nebraska at Michigan State''' [box score]
+| Visitor = '''Nebraska'''
+| Host = [[1995 Michigan State Spartans football team|Michigan State]]
+| V1 = 10| V2 = 10| V3 = 16| V4 = 14
+| H1 = 7| H2 = 0| H3 = 3| H4 = 0
+| Date = September 9
+| Location = [[Spartan Stadium (East Lansing)|Spartan Stadium]], [[East Lansing, Michigan]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 73,891
+|us_network = ABC 
+|us_announcers= [[Mark Jones (sportscaster)|Mark Jones]], [[Todd Blackledge]], and [[Dean Blevins]]
+}}
+{{AFB game box end}}
+<!-- ===Michigan State=== game comments here -->
+No. 2 Nebraska lost quarterback Tommie Frazier early in the second quarter with a bruised thigh, but still dominated Michigan State in East Lansing. The Cornhuskers outrushed the Spartans 552 to 45 and piled up 666 total yards to the Spartans' 335. Lawrence Phillips led all rushers with 206 yards and four touchdowns (three 1-yard scores and one 50-yard score off a direct snap play) on 22 carries. The Huskers also received strong rushing performances from Clinton Childs (eight carries, 83 yards), Ahman Green (four carries, 74 yards, one touchdown), and Jay Sims (one carry, 80 yards, one touchdown). Backup quarterback Brook Berringer replaced Frazier and completed 6 of 11 passes for 106 yards, including a 51-yard bomb to a diving Reggie Baul. The Nebraska defense recorded three sacks, two fumble recoveries, and one interception.
+
+The game marked Michigan State's worst margin of defeat since a 42–0 loss to Michigan in 1983. It remains the most one-sided defeat in the coaching career of [[Nick Saban]], who was in his first season at East Lansing.
+{{Clear}}
+
+===Arizona State===
+{{AFB game box start
+| Title = '''Arizona State at Nebraska''' [box score]
+| Visitor = [[1995 Arizona State Sun Devils football team|Arizona State]]
+| Host = '''Nebraska'''
+| V1 = 7| V2 = 14| V3 = 7| V4 = 0
+| H1 = 35| H2 = 28| H3 = 0| H4 = 14
+| Date = September 16
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,418
+}}
+{{AFB game box end}}
+<!-- ===Arizona State=== game comments here -->
+Nebraska set a school record with 63 first-half points en route to a 77–28 victory over Arizona State. Back-up I-back Clinton Childs, starting in place of the suspended Lawrence Phillips, ran 65 yards for a touchdown on the game's first play from scrimmage. The Huskers gained 508 yards in the first half and finished with 686 for the game – 394 rushing and 292 passing. Arizona State added to the first half offensive fireworks as quarterback [[Jake Plummer]] found wide receiver Keith Poole for three touchdown passes. For the game, Nebraska quarterback Tommie Frazier completed 7 of 10 passes for 192 yards and two touchdowns while rushing for 35 yards and two more scores. Childs ran for 143 yards and two touchdowns before leaving the game in the second quarter with a sprained knee. Back-up Husker I-back Ahman Green ran for 111 yards and two touchdowns on 13 carries. Nebraska pulled in the reins on its offense in the second half but managed to get a defensive touchdown when linebacker Terrell Farley returned an interception 21 yards. The game was a source of a minor controversy as Sun Devils coach [[Bruce Snyder]] accused Nebraska coach Tom Osborne of running up the score after third-string Husker quarterback Matt Turman threw a 39-yard touchdown pass to wide-open reserve receiver Lance Brown in the game's final moments.
+
+{{Clear}}
+
+===Pacific (CA)===
+{{AFB game box start
+| Title = '''Pacific at Nebraska''' [box score]
+| Visitor = [[1995 Pacific Tigers football team|Pacific]]
+| Host = '''Nebraska'''
+| V1 = 0| V2 = 0| V3 = 7| V4 = 0
+| H1 = 21| H2 = 14| H3 = 14| H4 = 0
+| Date = September 23
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,630
+}}
+{{AFB game box end}}
+<!-- ===Pacific=== game comments here -->
+Nebraska totaled 731 yards, the fifth-highest total in school history, on its way to a 49–7 win over Pacific. The Husker defense held the Tigers to 197 total yards and forced 11 punts. I-back Damon Benning, starting in place of the injured Clinton Childs, rushed for 173 and three touchdowns on 10 carries before leaving in the third quarter with a sprained ankle. I-back Ahman Green added 112 yards and two touchdowns on 15 carries. In all, seven Huskers rushed for at least 29 yards. Nebraska began substituting in the second quarter and eventually used 102 players. The Huskers had three drives stall inside the Pacific 30-yard line, including one that ended with Kris Brown missing a 30-yard field goal.
+{{Clear}}
+
+===Washington State===
+{{AFB game box start
+| Title = '''Washington State at Nebraska''' [box score]
+| Visitor = [[1995 Washington State Cougars football team|Washington State]]
+| Host = '''Nebraska'''
+| V1 = 7| V2 = 0| V3 = 0| V4 = 14
+| H1 = 0| H2 = 20| H3 = 8| H4 = 7
+| Date = September 30
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,777
+}}
+{{AFB game box end}}
+<!-- ===Washington State=== game comments here -->
+Nebraska overcame an early deficit – in what ultimately proved to be the only time the Huskers would trail during the entire regular season – to beat Washington State 35–21. The Huskers took the opening drive inside the Cougar 10-yard line but fumbled away the scoring threat. Moments later, Cougar tailback Frank Madu ran past a Husker blitz for an 87-yard touchdown. Nebraska fumbled on its next drive as well but took a 20–7 halftime lead with two Tommie Frazier touchdown runs and two Kris Brown field goals. A 35-yard touchdown pass from Frazier to Mark Gilman extended the Husker lead to 35–14 before Washington State quarterback Chad Davis accounted for the final margin with a 30-yard touchdown pass to Shawn Tims. As the game ended, Nebraska's offense, by this point composed of reserves, fumbled the ball away for a third time inside the Washington State 5-yard line. Despite the early touchdown run by Madu and a stout Washington State rush defense that ranked fourth nationally entering the game, the Cornhuskers outrushed the Cougars 428–72. Tommie Frazier rushed for 70 yards and threw for 99, and Nebraska ended the game with 527. Reserve I-back Ahman Green finished the game with 176 yards and a touchdown on 13 carries. Husker sophomore defensive end [[Grant Wistrom]] had a breakout game, tallying four tackles for loss to lead the Blackshirt defense.
+{{Clear}}
+
+===Missouri===
+{{AFB game box start
+| Title = '''Missouri at Nebraska''' [box score]
+| Visitor = [[1995 Missouri Tigers football team|Missouri]]
+| Host = '''Nebraska'''
+| V1 = 0| V2 = 0| V3 = 0| V4 = 0
+| H1 = 7| H2 = 21| H3 = 22| H4 = 7
+| Date = October 14
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,552
+}}
+{{AFB game box end}}
+<!-- ===Missouri=== game comments here -->
+Nebraska's Blackshirt defense forced five fumbles and recovered two of them, intercepted two passes, and held Missouri to 122 total yards in the Huskers' first shutout of the season. Missouri managed only 39 rushing yards on 39 carries. Husker linebacker Terrell Farley blocked a punt that led to a Husker safety. Meanwhile, the Husker offense tallied 475 total yards, with quarterback Tommie Frazier rushing for 71 yards and three touchdowns and passing for 133 and two touchdowns. Husker I-back Ahman Green, making his first start, rushed for 90 yards and a touchdown on 15 carries.
+{{Clear}}
+
+===Kansas State===
+{{AFB game box start
+| Title = '''Kansas State at Nebraska''' [box score]
+| Visitor = [[1995 Kansas State Wildcats football team|Kansas State]]
+| Host = '''Nebraska'''
+| V1 = 6| V2 = 0| V3 = 0| V4 = 19
+| H1 = 14| H2 = 21| H3 = 7| H4 = 7
+| Date = October 21
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 76,072
+}}
+{{AFB game box end}}
+<!-- ===Kansas State=== game comments here -->
+Using a combination of stifling defense, surprising passing, and strong special teams, no. 2 Nebraska jumped out to a 35–6 halftime lead over no. 8 Kansas State en route to a 49–25 victory. Sprung by a block by freshman defensive end [[Mike Rucker]], Husker return man Mike Fullman took a punt back 79 yards in the first quarter to open the scoring. Nebraska later scored on a fumble recovery in the end zone by Jon Vedral, an interception return by backup lineman Luther Hardin, and two touchdown passes by quarterback Tommie Frazier. Frazier threw two more touchdowns in the second half, including a 32-yarder to a wide-open Vedral in the third quarter to give the Huskers a 42–6 lead. After three quarters, Kansas State had minus-4-yards rushing and only 128 total. Nebraska began substituting reserve players shortly thereafter, and the Wildcats rallied to put 19 fourth quarter points and pull within 42–25. Nebraska's starters re-emerged and drove for another touchdown, the final score of the game. Despite the strong fourth quarter, the Wildcats finished with just 256 total yards and minus-19 rushing yards, while the Nebraska defense recorded eight sacks and two interceptions. Frazier was 10 of 16 through the air for 148 yards and four touchdowns. Ahman Green ran for 109 yards on 22 carries and caught two touchdowns.
+
+Kansas State went on to finish second nationally in scoring defense; more than a third of the 145 points that the Wildcats allowed during the regular season were scored by the Huskers.
+{{Clear}}
+
+===Colorado===
+{{AFB game box start
+| Title = '''Nebraska at Colorado''' [box score]
+| Visitor = '''Nebraska'''
+| Host = [[1995 Colorado Buffaloes football team|Colorado]]
+| V1 = 21| V2 = 10| V3 = 3| V4 = 10
+| H1 = 7| H2 = 7| H3 = 7| H4 = 0
+| Date = October 28
+| Location = [[Folsom Field]], [[Boulder, Colorado]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 54,063
+}}
+{{AFB game box end}}
+<!-- ===Colorado=== game comments here -->
+Nebraska scored on a 57-yard run by I-back Ahman Green on its first play from scrimmage, committed no turnovers or penalties, and never trailed during a 44–21 win at no. 7 Colorado. Quarterback Tommie Frazier threw for a career-high 241 yards on 14 of 23 passing with two touchdowns (a 52-yarder to Clester Johnson in the first quarter and a 7-yarder to Jon Vedral in the second) and ran for 40 yards and a touchdown on 13 carries. Colorado quarterback John Hessler was 21 of 43 for 276 yards but threw two interceptions that led to 10 Husker points, and the Buffaloes were flagged 12 times for 92 yards. After Nebraska took a 31–14 halftime lead, Colorado scored on a 49-yard pass from Hessler to James Kidd on 4th and 2 to pull within 31–21. But the Buffaloes came no closer, as two field goals by Kris Brown and Frazier's touchdown run put the game away. Green finished the game with 97 yards and two touchdowns on 18 carries. One of the game's most memorable plays came when Colorado defensive end Greg Jones hit Frazier in the backfield. Frazier, who famously was not sacked during the entire 1995 season, absorbed the blow and completed a 35-yard pass down the sideline to Ahman Green on a drive that ended in a Husker field goal. On the day, Nebraska outgained the Buffaloes 467 to 382 and outrushed them 226 to 106.
+{{Clear}}
+
+===Iowa State===
+{{AFB game box start
+| Title = '''Iowa State at Nebraska''' [box score]
+| Visitor = [[1995 Iowa State Cyclones football team|Iowa State]]
+| Host = '''Nebraska'''
+| V1 = 0| V2 = 7| V3 = 0| V4 = 7
+| H1 = 20| H2 = 18| H3 = 28| H4 = 7
+| Date = November 4
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,505
+}}
+{{AFB game box end}}
+<!-- ===Iowa State=== game comments here -->
+No. 1 Nebraska scored on its first ten possessions and posted 624 rushing yards (second-most in school history) and 776 total yards (fifth-most in school history) in a 73–14 win over the Cyclones. Freshman I-back Ahman Green led the way with 176 rushing yards and three touchdowns on 12 carries and added a touchdown reception. A 64-yard touchdown run by Green in the third quarter marked the team's sixth one-play touchdown drive of the season. The game marked the return of Lawrence Phillips, who gained 68 yards on 12 carries. Tommie Frazier rushed for 62 yards and two touchdowns on eight carries and threw for 118 yards and two more touchdowns on 10 of 15 passing. Nebraska's defense limited Iowa State to 254 total yards, which included 121 yards on 28 carries by Heisman Trophy candidate [[Troy Davis (running back)|Troy Davis]]. The Blackshirts also recorded two interceptions and forced two fumbles, recovering one.
+
+The 73 points were the most ever scored by Nebraska against Iowa State until the Cornhuskers scored 77 against the Cyclones in 1997.
+{{Clear}}
+
+===Kansas===
+{{AFB game box start
+| Title = '''Nebraska at Kansas''' [box score]
+| Visitor = '''Nebraska'''
+| Host = [[1995 Kansas Jayhawks football team|Kansas]]
+| V1 = 14| V2 = 0| V3 = 14| V4 = 13
+| H1 = 0| H2 = 3| H3 = 0| H4 = 0
+| Date = November 11
+| Location = [[University of Kansas Memorial Stadium|Memorial Stadium]], [[Lawrence, Kansas]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 53,300
+}}
+{{AFB game box end}}
+<!-- ===Kansas=== game comments here -->
+No. 10 Kansas, unbeaten at home on the season and featuring its best team since it last beat the Cornhuskers in 1968, outplayed Nebraska for much of the first half. By the end of the first half, Kansas had outgained Nebraska 199–110 in yards, had 10 more first downs, and had run 23 more plays. However, Nebraska led 14–3 at intermission after recovering a muffed punt in the end zone for one touchdown and recovering a fumble near the Jayhawks' red zone for another. Kansas repeatedly drove deep into Nebraska territory but committed five turnovers. The Jayhawks' only points came on a field goal after an 86-yard drive stalled at the 2-yard line. Nebraska took over in the second half, and an 86-yard interception return by reserve defensive back Mike Fullman closed the scoring at 41–3. Tommie Frazier led all rushers with 99 yards on 10 carries; Kansas as a team ran for 72 yards on 32 rushing attempts. The Nebraska offense had three uncharacteristic turnovers, the first of which – a fumble by backup quarterback Brook Berringer – snapped a streak of 18 straight quarters without a turnover.
+
+The game marked Nebraska's third win over a top ten team in less than a month, with an average victory margin of 45–16. With the win, Nebraska clinched the final Big 8 football championship, its fifth in a row.
+{{Clear}}
+
+===Oklahoma===
+{{AFB game box start
+| Title = '''Oklahoma at Nebraska''' [box score]
+| Visitor = [[1995 Oklahoma Sooners football team|Oklahoma]]
+| Host = '''Nebraska'''
+| V1 = 0| V2 = 0| V3 = 0| V4 = 0
+| H1 = 10| H2 = 3| H3 = 10| H4 = 14
+| Date = November 24
+| Location = [[Memorial Stadium (Lincoln)|Memorial Stadium]], [[Lincoln, Nebraska]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 75,662
+}}
+{{AFB game box end}}
+<!-- ===Oklahoma=== game comments here -->
+Nebraska entered favored by more than 30 points, one of the largest point spreads in the history of the series. But the Sooners played tough defensively, as Nebraska failed to score a first-half touchdown on offense for the first time all season. The Huskers nonetheless led 13–0 at halftime, thanks to a pair of field goals by Kris Brown and a 36-yard interception return for a score by linebacker Jamel Williams. A 57-yard fumble return by free safety Tony Veland pushed the score to 20–0 early in the third quarter. Frazier went 12 of 25 for 136 passing yards with one touchdown and one interception; the unspectacular performance likely factored into his finishing second in the Heisman Trophy voting behind Ohio State running back Eddie George. Late in the game, backup quarterback Brook Berringer scrambled to convert a long fourth down; during the same drive, reserve fullback Joel Mackovicka scored the game's final touchdown. The Husker offense finished with 271 rushing yards and 407 total. The Husker defense, meanwhile, limited the Sooners to 241 total yards and forced three turnovers. The game marked Nebraska's first shutout of Oklahoma since 1942. At the time, the game was also the second-largest victory ever by the Huskers over the Sooners (44–6, 1928).
+
+The game stretched the Huskers' conference unbeaten streak to 23 games and completed three straight undefeated regular seasons. Nebraska ended the regular season averaging 52.4 points per game, which set an all-time school record and a modern-era college football record. It was the final conference football game for the [[Big Eight Conference]], whose members would join with four members of the [[Southwest Conference]] to form the [[Big 12 Conference|Big 12]] the next season. 
+{{Clear}}
+
+===Florida===
+{{AFB game box start
+| Title = '''Florida vs Nebraska''' [box score]
+| Visitor = [[1995 Florida Gators football team|Florida]]
+| Host = '''Nebraska'''
+| V1 = 10| V2 = 0| V3 = 8| V4 = 6
+| H1 = 6| H2 = 29| H3 = 14| H4 = 13
+| Date = January 2
+| Location = [[Sun Devil Stadium]], [[Tempe, Arizona]]
+| StartTime =
+| TimeZone = CST
+| Attendance = 79,864
+}}
+{{AFB game box end}}
+Entering the [[1996 Fiesta Bowl]], [[Nebraska Cornhuskers|Nebraska]] had won 24 consecutive games, but some (including [[Sports Illustrated]] in their 12/26/1995 issue) still picked [[1995 Florida Gators football team|Florida]] to win the game due to the no. 2 Gators' overwhelming speed on both sides of the ball, even though oddsmakers had made Nebraska a substantial favorite.<ref>{{Cite web|url=http://www.goldsheet.com/historic/95cfblog.html#44|title = The Gold Sheet 1-800-798-Gold(4653)}}</ref> Florida coach Steve Spurrier's "Fun 'n' Gun" offense, led by future Heisman Trophy winner [[Danny Wuerffel]], provided a stark contrast Tom Osborne's I-form power option.
+
+Nebraska defeated Florida 62–24, marking the largest margin of victory and highest score in a [[NCAA Division I-A national football championship|national championship game]] in history until the Georgia Bulldogs broke this record in 2023. Included among several NCAA bowl records the Huskers set was a rushing total of 524 yards (out of an offensive output of 629 yards). I-back Lawrence Phillips carried 25 times for 165 yards and two touchdowns and caught a 16-yard touchdown. Quarterback Tommie Frazier finished the game with 199 yards on 16 carries. The game also included one of the most famous plays in college football history: a 75-yard touchdown run in the third quarter by Frazier in which he broke no fewer than seven tackles. Florida had won every one of their first 12 games by double digits and the Gator offense averaged over 44 points, 360 passing yards, and 534 yards of total offense per game. The Nebraska defense limited the Gators to 269 yards of offense and −28 rushing yards while registering a safety, seven quarterback sacks, and three interceptions, including one returned 42 yards for a touchdown by Michael Booker. The Huskers' 29 points in the second quarter set a Fiesta Bowl record.
+{{Clear}}
+
+==Legacy==
+Due to their performance against Florida, victories over four teams that finished in the top 10 (by an average score of 49–18), consistent dominance (smallest margin of victory was 14 points, trailed only once all season, rushed for 51 touchdowns and 400 yards per game while allowing only 6 rushing touchdowns all season and 78 rushing yards per game), their record-setting offensive performance, and their statistically impressive defense throughout the season, the 1995 Nebraska Cornhuskers are widely regarded as the greatest and most dominant team in college football history.  The team set Division I-A records by averaging 7.0 yards per rushing attempt, allowing zero holding penalties all season, allowing zero quarterback sacks, and allowing five punt returns (for 12 yards) over the entire season. The Cornhuskers average margin of victory was over 38 points, the largest of any Division I-A team since World War II, despite regularly resting starters after halftime. Analysts often make comparisons to other recent highly regarded champions, such as the [[2001 Miami Hurricanes football team|2001 Miami Hurricanes]] and the [[2004 USC Trojans football team|2004 USC Trojans]].<ref name=SI01>[https://web.archive.org/web/20051218222812/http://sportsillustrated.cnn.com/2005/football/ncaa/specials/bowls/2004/01/05/perfect.seasons/ Top 10 Perfect Seasons] SportsIllustrated</ref>  Such comparisons, as noted by the experts themselves, are nearly impossible to make, as rankings vary from evaluation to evaluation. The 1994 and 1995 Nebraska teams, which went a combined 25–0, remain the only undefeated and untied back-to-back national champions since Oklahoma in 1955 and 1956.  In 2011, the 1995 Cornhuskers were named by Playboy Magazine as the greatest college football team of the Playboy era (since 1957).<ref>{{cite web|url=http://www.playboy.com/entertainment/top-10-college-football-teams-of-the-playboy-era|title=Top 10 All-Time College Football Teams of the Playboy Era|access-date=November 21, 2011|publisher=Playboy.com|archive-url=https://web.archive.org/web/20111123161724/http://www.playboy.com/entertainment/top-10-college-football-teams-of-the-playboy-era|archive-date=2011-11-23|url-status=dead}}</ref>  Several ESPN analysts such as [[Paul Finebaum]] and [[Mark May]] have declared 1995 Huskers as the greatest college football team of all time. Nebraska won the final [[Big Eight Conference]] football championship in 1995, as the league expanded to form the [[Big 12 Conference]] the following season.
+
+==Personnel==
+===Roster and coaching staff===
+{{American football roster/Header|year=1995|team=Nebraska Cornhuskers|teamcolors=y
+|offensive_players=
+{{American football roster/Player|first=Jacques|last=Allen|num=27|pos=WB|class=S}}
+{{American football roster/Player|first=Eric|last=Anderson|num=70|pos=OT|class=SO}}
+{{American football roster/Player|first=Erick|last=Arens|num=  |pos=RB|class=F}}
+{{American football roster/Player|first=Matt|last=Baldwin|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Reggie|last=Baul|num=7 |pos=SE|class=S}}
+{{American football roster/Player|first=Damon|last=Benning|num=21|pos=IB|class=J}}
+{{American football roster/Player|first=Brook|last=Berringer|num=18|pos=QB|class=S|link=y}}
+{{American football roster/Player|first=Lance|last=Brown|num=14|pos=WB|class=SO}}
+{{American football roster/Player|first=Jerry|last=Buettner|num=74|pos=OT|class=F}}
+{{American football roster/Player|first=Tim|last=Carpenter|num=90|pos=TE|class=SO}}
+{{American football roster/Player|first=Kenny|last=Cheatham|num=6 |pos=SE|class=SO}}
+{{American football roster/Player|first=Clinton|last=Childs|num=26|pos=IB|class=S}}
+{{American football roster/Player|first=Monte|last=Christo|num=9 |pos=QB|class=SO}}
+{{American football roster/Player|first=Jeff|last=Clausen|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Josh|last=Cobb|num=49|pos=FB|class=SO}}
+{{American football roster/Player|first=Chris|last=Dishman|num=75|pos=OT|class=J|link=y}} 
+{{American football roster/Player|first=Chad|last=Eicher|num=37|pos=IB|class=SO}}
+{{American football roster/Player|first=Korey|last=Evans|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Demond|last=Finister|num=  |pos=WB|class=F}}
+{{American football roster/Player|first=Tommie|last=Frazier|num=15|pos=QB|class=S|link=y}}
+{{American football roster/Player|first=Brayden|last=Herring|num= 17|pos=RB|class=F}}
+{{American football roster/Player|first=Scott|last=Frost|num=16|pos=QB|class=SO|link=y}}
+{{American football roster/Player|first=Lonnie|last=Fulton|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Ben|last=Gessford|num=72|pos=OT|class=F}}
+{{American football roster/Player|first=Mark|last=Gilman|num=87|pos=TE|class=S}}
+{{American football roster/Player|first=Aaron|last=Graham|num=54|pos=C|class=S|link=y}}
+{{American football roster/Player|first=Ahman|last=Green|num=30|pos=IB|class=F|link=y}}
+{{American football roster/Player|first=Trent|last=Gumm|num=82|pos=TE|class=F}}
+{{American football roster/Player|first=Billy|last=Haafke|num=29|pos=SE|class=SO}}
+{{American football roster/Player|first=Aaron|last=Havlovic|num=  |pos=C|class=F}}
+{{American football roster/Player|first=Ryan|last=Held|num=10|pos=QB|class=SO|link=y|dab=Ryan Held (American football)}}
+{{American football roster/Player|first=Josh|last=Heskew|num=59|pos=C|class=SO}}
+{{American football roster/Player|first=Brendan|last=Holbein|num=5 |pos=SE|class=J}}
+{{American football roster/Player|first=Joe|last=Horst|num=85|pos=TE|class=SO}}
+{{American football roster/Player|first=Matt|last=Hoskinson|num=62|pos=OG|class=SO}}
+{{American football roster/Player|first=Sheldon|last=Jackson|num=88|dab=Sheldon Jackson (American football)|pos=TE|class=F|link=y}}
+{{American football roster/Player|first=Vershan|last=Jackson|num=34|pos=TE|class=SO}}
+{{American football roster/Player|first=Kevin|last=James|num=  |pos=OT|class=F}}
+{{American football roster/Player|first=Clester|last=Johnson|num=33|pos=WB|class=S}}
+{{American football roster/Player|first=Marcus|last=Johnson|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Adam|last=Julch|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=Ben|last=Kingston|num=  |pos=FB|class=F}}
+{{American football roster/Player|first=Jeff (Robert)|last=Lake|num=89|pos=SE|class=SO}}
+{{American football roster/Player|first=Troy|last=Langan|num=53|pos=C|class=J}}
+{{American football roster/Player|first=Billy|last=Legate|num=36|pos=FB|class=F}}
+{{American football roster/Player|first=Mike|last=Lesser|num=65|pos=OG|class=SO}}
+{{American football roster/Player|first=Gregg|last=List|num=  |pos=QB|class=F}}
+{{American football roster/Player|first=Frankie|last=London|num=1 |pos=QB|class=F}}
+{{American football roster/Player|first=Jeff|last=Makovicka|num=22|pos=FB|class=S}}
+{{American football roster/Player|first=Joel|last=Makovicka|num=45|pos=FB|class=F|link=y}}
+{{American football roster/Player|first=Alex|last=McClymont|num=  |pos=RB|class=F}}
+{{American football roster/Player|first=Corey|last=McIntyre|num=  |pos=RB|class=F}}
+{{American football roster/Player|first=Kory|last=Mikos|num=78|pos=OT|class=J}}
+{{American football roster/Player|first=Andy|last=Miller|num=12|pos=WB|class=F}}
+{{American football roster/Player|first=Chris|last=Norris|num=38|pos=FB|class=S}}
+{{American football roster/Player|first=Brian|last=Nunns|num=63|pos=OT|class=S}}
+{{American football roster/Player|first=Steve|last=Ott|num=69|pos=OG|class=S}}
+{{American football roster/Player|first=Jeff|last=Perino|num=  |pos=QB|class=F}}
+{{American football roster/Player|first=Brent|last=Petersen|num=84|pos=TE|class=F}}
+{{American football roster/Player|first=Lawrence|last=Phillips|num=1 |pos=IB|class=J|link=y}}
+{{American football roster/Player|first=Fred|last=Pollack|num=73|pos=OT|class=SO}}
+{{American football roster/Player|first=Steve|last=Raymond|num=  |pos=RB|class=F}}
+{{American football roster/Player|first=David|last=Reddick|num=32|pos=WB|class=F}}
+{{American football roster/Player|first=Dorrick|last=Roy|num=86|pos=TE|class=F}}
+{{American football roster/Player|first=Anthony|last=Schmode|num=66|pos=OG|class=F}}
+{{American football roster/Player|first=Brian|last=Schuster|num=28|pos=FB|class=J}}
+{{American football roster/Player|first=Doug|last=Seaman|num=57|pos=C|class=SO}}
+{{American football roster/Player|first=James|last=Sherman|num=  |pos=OL|class=F}}
+{{American football roster/Player|first=James|last=Sims|num=31|pos=IB|class=SO}}
+{{American football roster/Player|first=Jeff|last=Small|num=  |pos=RB|class=F}}
+{{American football roster/Player|first=Mike|last=Smith|num=35|pos=FB|class=J}}
+{{American football roster/Player|first=Jim|last=Tansey|num=  |pos=OT|class=F}}
+{{American football roster/Player|first=Aaron|last=Taylor|num=67|pos=OG|class=SO}}
+{{American football roster/Player|first=Adam|last=Treu|num=77|pos=OT|class=J|link=y}}
+{{American football roster/Player|first=Theron|last=Troxel|num=  |pos=C|class=F}}
+{{American football roster/Player|first=Kyle|last=Tully|num=76|pos=OT|class=F}}
+{{American football roster/Player|first=Matt|last=Turman|num=11|pos=QB|class=J}}
+{{American football roster/Player|first=Todd|last=Uhlir|num=24|pos=IB|class=SO}}
+{{American football roster/Player|first=Mike|last=Van Cleave|num=71|pos=OG|class=SO}}
+{{American football roster/Player|first=Jon|last=Vedral|num=25|pos=WB|class=J}}
+{{American football roster/Player|first=Steve|last=Volin|num=68|pos=OG|class=S}}
+{{American football roster/Player|first=Matt|last=Vrzal|num=51|pos=C|class=J}}
+{{American football roster/Player|first=Brandt|last=Wade|num=61|pos=OG|class=F}}
+{{American football roster/Player|first=Riley|last=Washington|num=3 |pos=WB|class=J}}
+{{American football roster/Player|first=Jeff|last=Wells|num=  |pos=WB|class=F}}
+{{American football roster/Player|first=Sean|last=Wieting|num=17|pos=WB|class=SO}}
+{{American football roster/Player|first=Shevin|last=Wiggins|num=  |pos=WB|class=SO}}
+{{American football roster/Player|first=Jon|last=Zatechka|num=64|pos=OG|class=SO}}
+|defensive_players=
+{{American football roster/Player|first=Matt|last=Aden|num=47|pos=WLB|class=SO}}
+{{American football roster/Player|first=Dave|last=Alderman|num=2|pos=FS|class=J}}
+{{American football roster/Player|first=Derek|last=Allen|num=  |pos=DL|class=F}}
+{{American football roster/Player|first=Travis|last=Antholz|num=  |pos=OLB|class=F}}
+{{American football roster/Player|first=Larry|last=Arnold|num=23|pos=SLB|class=J}}
+{{American football roster/Player|first=Dennis|last=Bailey|num=14|pos=FS|class=SO}}
+{{American football roster/Player|first=Jason|last=Benes|num=27|pos=OLB|class=SO}}
+{{American football roster/Player|first=Chad|last=Blahak|num=17|pos=RCB|class=J}}
+{{American football roster/Player|first=Michael|last=Booker|num=20|pos=LCB|class=J|link=y}}
+{{American football roster/Player|first=Ryan|last=Brauer|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Darren|last=Brummond|num=89|pos=OLB|class=F}}
+{{American football roster/Player|first=Ben|last=Buettenback|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Doug|last=Colman|num=46|pos=MLB|class=S|link=y}}
+{{American football roster/Player|first=Steve|last=Cook|num=45|pos=MLB|class=F}}
+{{American football roster/Player|first=Rance|last=Cooley|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Tray|last=Crayton|num=12|pos=FS|class=F}}
+{{American football roster/Player|first=T.J.|last=DeBates|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=John|last=DiLiberto|num=48|pos=DL|class=F}}
+{{American football roster/Player|first=Brandon|last=Drum|num=  |pos=DL|class=F}}
+{{American football roster/Player|first=Phil|last=Ellis|num=41|pos=MLB|class=S}}
+{{American football roster/Player|first=Terrell|last=Farley|num=43|pos=LB|class=J}}
+{{American football roster/Player|first=Jay|last=Foreman|num=56|pos=SLB|class=SO|link=y|dab=Jay Foreman (American football)}}
+{{American football roster/Player|first=Russell|last=Froehlich|num=40|pos=SLB|class=F}}
+{{American football roster/Player|first=Mike|last=Fullman|num=12|pos=RCB|class=J}}
+{{American football roster/Player|first=Sean|last=Gard|num=88|pos=OLB|class=SO}}
+{{American football roster/Player|first=Luther|last=Hardin|num=58|pos=OLB|class=S}}
+{{American football roster/Player|first=Chris|last=Herron|num=19|pos=ROV|class=F}}
+{{American football roster/Player|first=Jon|last=Hesse|num=44|pos=OLB|class=J|link=y}}
+{{American football roster/Player|first=Michael|last=Hoffman|num=57|pos=DT|class=SO}}
+{{American football roster/Player|first=Quint|last=Hogrefe|num=49|pos=WLB|class=F}}
+{{American football roster/Player|first=Matt|last=Hunting|num=38|pos=WLB|class=SO}}
+{{American football roster/Player|first=Jai|last=Jackson|num=24|pos=LCB|class=F}}
+{{American football roster/Player|first=Julius|last=Jackson|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Jason|last=Jenkins|num=96|pos=DT|class=S}}
+{{American football roster/Player|first=Chad|last=Kelsay|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Chad|last=Kobus|num=  |pos=DE|class=F}}
+{{American football roster/Player|first=Josh|last=Kohl|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Charlie|last=Leece|num=51|pos=WLB|class=F}}
+{{American football roster/Player|first=Casey|last=Macken|num=59|pos=WLB|class=F}}
+{{American football roster/Player|first=Karnell|last=Matthews|num=  |pos=DB|class=F}}
+{{American football roster/Player|first=Octavious|last=McFarlin|num=4 |pos=ROV|class=SO}}
+{{American football roster/Player|first=Greg|last=McGraw|num=  |pos=DB|class=F}}
+{{American football roster/Player|first=Tom|last=Milius|num=  |pos=DT|class=F}}
+{{American football roster/Player|first=Bryce|last=Miller|num=83|pos=OLB|class=J}}
+{{American football roster/Player|first=Mike|last=Minter|num=10|pos=ROV|class=J|link=y}}
+{{American football roster/Player|first=Erik|last=Nelson|num=76|pos=DT|class=F}}
+{{American football roster/Player|first=Jeff|last=Ogard|num=97|pos=DT|class=J}}
+{{American football roster/Player|first=Jason|last=Olnes|num=  |pos=DB|class=F}}
+{{American football roster/Player|first=Tony|last=Ortiz|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Aaron|last=Penland|num=52|pos=WLB|class=S}}
+{{American football roster/Player|first=Christian|last=Peter|num=55|pos=DT|class=S|link=y}}
+{{American football roster/Player|first=Jason|last=Peter|num=95|pos=DT|class=SO|link=y}}
+{{American football roster/Player|first=Jerome|last=Peterson|num=  |pos=DB|class=F}}
+{{American football roster/Player|first=Chris|last=Rainey|num=  |pos=DB|class=F}}
+{{American football roster/Player|first=Mike|last=Roberts|num=39|pos=ROV|class=J}}
+{{American football roster/Player|first=Mike|last=Rucker|num=84|pos=OLB|class=F|link=y}}
+{{American football roster/Player|first=Scott|last=Saltsman|num=74|pos=DT|class=J}}
+{{American football roster/Player|first=Nick|last=Sassaman|num=  |pos=ROV|class=J}}
+{{American football roster/Player|first=Darren|last=Schmadeke|num=37|pos=LCB|class=S}}
+{{American football roster/Player|first=Jason|last=Schwab|num=  |pos=DT|class=F}}
+{{American football roster/Player|first=Kareem|last=Sears|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Brian|last=Shaw|num=  |pos=LB|class=F}}
+{{American football roster/Player|first=Adam|last=Skoda|num=35|pos=MLB|class=F}}
+{{American football roster/Player|first=Eric|last=Stokes|num=16|pos=LCB|class=J|link=y|dab=Eric Stokes (American football executive)}}
+{{American football roster/Player|first=Chris|last=Taylor|num=  |pos=DL|class=F}}
+{{American football roster/Player|first=Ryan|last=Terwilliger|num=91|pos=WLB|class=J}}
+{{American football roster/Player|first=Ross|last=Tessendorf|num=53|pos=DT|class=F}}
+{{American football roster/Player|first=Travis|last=Toline|num=92|pos=OLB|class=F}}
+{{American football roster/Player|first=Jared|last=Tomich|num=93|pos=OLB|class=S|link=y}}
+{{American football roster/Player|first=Larry|last=Townsend|num=94|pos=DT|class=J}}
+{{American football roster/Player|first=Tony|last=Veland|num=9 |pos=FS|class=S}}
+{{American football roster/Player|first=Eric|last=Walther|num=6 |pos=RCB|class=F}}
+{{American football roster/Player|first=Eric|last=Warfield|num=  |pos=DB|class=SO|link=y}}
+{{American football roster/Player|first=Jamel|last=Williams|num=28|pos=WLB|class=J|link=y}}
+{{American football roster/Player|first=Tyrone|last=Williams|num=8 |pos=RCB|class=S|link=y|dab=Tyrone Williams (cornerback)}}
+{{American football roster/Player|first=Aaron|last=Wills|num=  |pos=OLB|class=F}}
+{{American football roster/Player|first=Jason|last=Wiltz|num=99|pos=DT|class=F}}
+{{American football roster/Player|first=Shalis|last=Winder|num=82|pos=OLB|class=J}}
+{{American football roster/Player|first=Grant|last=Wistrom|num=98|pos=OLB|class=SO|link=y}}
+{{American football roster/Player|first=Ramone|last=Worthy|num=34|pos=SLB|class=SO}}
+{{American football roster/Player|first=Chad|last=Young|num=  |pos=FS|class=S}}
+{{American football roster/Player|first=Brendan|last=Zahl|num=80|pos=OLB|class=SO}}
+|special_teams_players=
+{{American football roster/Player|first=Andy|last=Bilanzich|num=  |pos=P|class=F}}
+{{American football roster/Player|first=Kris|last=Brown|num=  |pos=PK|class=F|link=y}}
+{{American football roster/Player|first=Dan|last=Hadenfeldt|num=  |pos=P/PK|class=F}}
+{{American football roster/Player|first=Jesse|last=Kosch|num=19|pos=P|class=SO}}
+{{American football roster/Player|first=Bill|last=Lafleur|num=30|pos=P/PK|class=F|link=y}}
+{{American football roster/Player|first=Brian|last=Morro|num=10|pos=P|class=F}}
+{{American football roster/Player|first=Jeff|last=Nolting|num=9 |pos=P|class=SO}}
+{{American football roster/Player|first=Ted|last=Retzlaff|num=13|pos=PK|class=SO}}
+{{American football roster/Player|first=Tom|last=Royce|num=  |pos=PK|class=J}}
+}}
+{{American football roster/Footer|roster_url=http://www.huskers.com/SportSelect.dbml?SPSID=4&SPID=22&DB_OEM_ID=100&Q_SEASON=1995|accessdate=January 17, 2011
+|head_coach=
+*[[Tom Osborne]]{{small|<br>&nbsp;&nbsp;&nbsp;23rd season<br>&nbsp;&nbsp;&nbsp;32nd year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[Hastings College]]}}
+|asst_coach=
+*Charlie McBride{{small|<br>&nbsp;&nbsp;&nbsp;15th season as DC/DL coach<br>&nbsp;&nbsp;&nbsp;19th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Colorado at Boulder|Colorado]]}}
+*[[Turner Gill]]{{small|<br>&nbsp;&nbsp;&nbsp;4th season as QB coach<br>&nbsp;&nbsp;&nbsp;4th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Nebraska–Lincoln|Nebraska]]}}
+*[[Craig Bohl]]{{small|<br>&nbsp;&nbsp;&nbsp;1st season as LB coach<br>&nbsp;&nbsp;&nbsp;4th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Nebraska–Lincoln|Nebraska]]}}
+*[[Ron Brown (Nebraska)|Ron Brown]]{{small|<br>&nbsp;&nbsp;&nbsp;9th season as WR/TE coach<br>&nbsp;&nbsp;&nbsp;9th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[Brown University|Brown]]}}
+*Dan Young{{small|<br>&nbsp;&nbsp;&nbsp;13th season as OL/K coach<br>&nbsp;&nbsp;&nbsp;13th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[Reed College|Reed]]}}
+*Milt Tenopir{{small|<br>&nbsp;&nbsp;&nbsp;22nd season as OL coach<br>&nbsp;&nbsp;&nbsp;22nd year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[Sterling College (Kansas)|Sterling]]}}
+*[[Tony Samuel]]{{small|<br>&nbsp;&nbsp;&nbsp;10th season as OLB coach<br>&nbsp;&nbsp;&nbsp;10th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Nebraska–Lincoln|Nebraska]]}}
+*George Darlington{{small|<br>&nbsp;&nbsp;&nbsp;DB coach<br>&nbsp;&nbsp;&nbsp;23rd year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[Rutgers University|Rutgers]]}}
+*[[Frank Solich]]{{small|<br>&nbsp;&nbsp;&nbsp;13th season as RB coach<br>&nbsp;&nbsp;&nbsp;17th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Nebraska–Lincoln|Nebraska]]}}
+*Boyd Epley{{small|<br>&nbsp;&nbsp;&nbsp;27th season as S&C coach<br>&nbsp;&nbsp;&nbsp;27th year at Nebraska<br>&nbsp;&nbsp;&nbsp;Alma mater: [[University of Nebraska–Lincoln|Nebraska]]}}
+}}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Pro-Set
+| DScheme       = 4–3
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = Tommie Frazier 
+| QB_Backup     = Brook Berringer
+| QB_Third      = Matt Turman
+| RB1_Starter   = Lawrence Phillips  <br> Ahman Green
+| RB1_Backup    = Clinton Childs <br> Damon Benning 
+| RB1_Third     = James Sims
+| FB_Starter    = Jeff Makovicka
+| FB_Backup     = Brian Schuster
+| FB_Third      = Joel Makovicka
+| WR1_Starter   = Clester Johnson
+| WR1_Backup    = Jon Vedral
+| WR1_Third     = Kenny Cheatham
+| WR2_Starter   = Reggie Baul
+| WR2_Backup    = Brandon Holbein
+| WR2_Third     = Lance Brown
+| TE1_Starter   = Mark Gilman
+| TE1_Backup    = Tim Carpenter 
+| TE1_Third     = <small>Sheldon Jackson <br> Vershan Jackson</small>
+| LT_Starter    = Chris Dishman
+| LT_Backup     = Kory Mikos
+| LT_Third      = Fred Pollack
+| LG_Starter    = Aaron Taylor
+| LG_Backup     = Steve Volin
+| LG_Third      = Matt Hoskinson
+| C_Starter     = Aaron Graham
+| C_Backup      = Matt Vrzal
+| C_Third       = Josh Heskew
+| RG_Starter    = Steve Ott
+| RG_Backup     = Jon Zatechka 
+| RG_Third      = <small>Mike Van Cleave</small> 
+| RT_Starter    = Eric Anderson
+| RT_Backup     = Adam Treu
+| RT_Third      = Brian Nunns
+<!--Defense-->
+| WLB_Starter  = Terrell Farley 
+| ROLB_Backup   = Ryan Terwilliger 
+| ROLB_Third    = Aaron Penland
+| WLB_SchoolName    = WILL
+| MLB_Starter  = Phil Ellis <br> Doug Colman
+| MLB_Backup   = Jon Hesse 
+| MLB_Third    = Adam Skoda
+| MLB_SchoolName    = MIKE
+| SLB_Starter  = Jay Foreman <br> Jamel Williams 
+| SLB_Backup   = Larry Arnold 
+| SLB_Third    = Ramone Worthy
+| SLB_SchoolName    = SAM
+| FS_Starter    = Tony Veland 
+| FS_Backup     = Eric Stokes
+| FS_Third      = Eric Warfield 
+| SS_Starter    = Mike Minter
+| SS_Backup     = Octavious McFarlin
+| SS_Third      = Dave Alderman
+| SS_SchoolName     = ROVER
+| DB1_Starter   = Michael Booker
+| DB1_Backup    = Mike Fullman
+| DB1_Third     = Darren Schmadeke
+| DB2_Starter   = Tyrone Williams
+| DB2_Backup    = Leslie Dennis
+| DB2_Third     = Chad Blahak
+| RDE_Starter   = Grant Wistrom
+| RDE_Backup    = Chad Kelsay
+| RDE_Third     = Mike Rucker 
+| RDT_Starter   = Jason Peter  
+| RDT_Backup    = Scott Saltsman  
+| RDT_Third     = Jason Jenkins
+| LDT_Starter   = Christian Peter
+| LDT_Backup    = Jeff Ogard 
+| LDT_Third     = Larry Townsend
+| LDE_Starter   = Jared Tomich
+| LDE_Backup    = Luther Hardin
+| LDE_Third     = Travis Toline 
+| PK_Starter    = Kris Brown
+| PK_Backup    = Ted Retzlaff
+| P_Starter     = Jesse Kosch
+| P_Backup    = Bill Lafleur
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 90
+| Debug         = No
+}}
+
+==Awards==
+<ref>[http://www.huskermax.com/honors/honors_1995.html 1995 Husker Honors]</ref><br>
+{| class="wikitable"
+|-
+! Award
+! Name(s)
+|-
+| Sporting News Player of the Year
+| [[Tommie Frazier]]
+|-
+| [[Johnny Unitas Golden Arm Award]]
+| Tommie Frazier
+|-
+| UPI Player-of-the-Year
+| Tommie Frazier
+|-
+| [[Maxwell Award]]
+| Tommie Frazier
+|-
+| All-America 1st team
+| Tommie Frazier, [[Aaron Graham]], [[Jared Tomich]]
+|-
+| All-America 2nd team
+| Terrell Farley
+|-
+| All-America 3rd team
+| [[Grant Wistrom]], [[Aaron Taylor (American football b. 1975)|Aaron Taylor]]
+|-
+| All-America honorable mention
+| [[Chris Dishman]], Ahman Green, [[Christian Peter]]
+|-
+| Big 8 Offensive Player of the Year
+| Tommie Frazier
+|-
+| Big 8 Defensive Newcomer of the Year
+| Terrell Farley
+|-
+| Big 8 Freshman of the Year
+| Ahman Green
+|-
+| Big 8 Offensive Newcomer of the Year
+| Ahman Green
+|-
+| All-Big 8 1st team
+| Eric Anderson, Chris Dishman, Terrell Farley, Tommie Frazier, Aaron Graham, Ahman Green, Christian Peter, Aaron Taylor, Jared Tomich, [[Tyrone Williams (American football cornerback)|Tyrone Williams]], Grant Wistrom
+|-
+| All-Big 8 2nd team
+| Reggie Baul, [[Mike Minter]], [[Tony Veland]]
+|-
+| All-Big 8 honorable mention
+| [[Kris Brown]], Phil Ellis, Brendan Holbein, Clester Johnson, Jeff Makovicka, [[Jason Peter]]
+|}
+
+==NFL and pro players==
+The following Nebraska players who participated in the 1995 season later moved on to the next level and joined a professional or semi-pro team as draftees or free agents.<ref>{{cite web|title=All Time NFL Huskers |url=http://nflhuskers.com/alltime.html |archive-url=https://web.archive.org/web/20090815013540/http://nflhuskers.com/alltime.html |archive-date=August 15, 2009 |url-status=live |access-date=May 15, 2009 }}</ref><br>
+{| class="wikitable"
+|-
+! Name
+! Team
+|-
+| '''Eric Anderson'''
+| [[Amsterdam Admirals]]
+|-
+| '''[[Michael Booker]]'''
+| [[Atlanta Falcons]]
+|-
+| '''[[Kris Brown]]'''
+| [[Pittsburgh Steelers]]
+|-
+| '''[[Doug Colman]]'''
+| [[New York Giants]]
+|-
+| '''[[Chris Dishman]]'''
+| [[Arizona Cardinals]]
+|-
+| '''[[Jay Foreman (American football)|Jay Foreman]]'''
+| [[Buffalo Bills]]
+|-
+| '''[[Tommie Frazier]]'''
+| [[Montreal Alouettes]]
+|-
+| '''[[Scott Frost]]'''
+| [[New York Jets]]
+|-
+| '''[[Aaron Graham]]'''
+| [[Arizona Cardinals]]
+|-
+| '''[[Ahman Green]]'''
+| [[Seattle Seahawks]]
+|-
+| '''[[Jon Hesse]]'''
+| [[Green Bay Packers]]
+|-
+| '''[[Sheldon Jackson (American football)|Sheldon Jackson]]'''
+| [[Buffalo Bills]]
+|-
+| '''Vershan Jackson'''
+| [[Kansas City Chiefs]]
+|-
+| '''[[Chad Kelsay]]'''
+| [[Pittsburgh Steelers]]
+|-
+| '''[[Bill Lafleur]]'''
+| [[Barcelona Dragons (NFL Europe)|Barcelona Dragons]]
+|-
+| '''[[Joel Makovicka]]'''
+| [[Arizona Cardinals]]
+|-
+| '''[[Mike Minter]]'''
+| [[Carolina Panthers]]
+|-
+| '''Tony Ortiz'''
+| [[Scottish Claymores]]
+|-
+| '''[[Christian Peter]]'''
+| [[New York Giants]]
+|-
+| '''[[Jason Peter]]'''
+| [[Carolina Panthers]]
+|-
+| '''[[Lawrence Phillips]]'''
+| [[St. Louis Rams]]
+|-
+| '''[[Mike Rucker]]'''
+| [[Carolina Panthers]]
+|-
+| '''[[Eric Stokes (American football executive)|Eric Stokes]]'''
+| [[Seattle Seahawks]]
+|-
+| '''[[Jared Tomich]]'''
+| [[New Orleans Saints]]
+|-
+| '''Larry Townsend'''
+| [[Berlin Thunder (NFL Europe)|Berlin Thunder]]
+|-
+| '''[[Adam Treu]]'''
+| [[Oakland Raiders]]
+|-
+| '''[[Tony Veland]]'''
+| [[Denver Broncos]]
+|-
+| '''[[Eric Warfield]]'''
+| [[Kansas City Chiefs]]
+|-
+| '''[[Jamel Williams]]'''
+| [[Washington Redskins]]
+|-
+| '''[[Tyrone Williams (American football cornerback)|Tyrone Williams]]'''
+| [[Green Bay Packers]]
+|-
+| '''[[Jason Wiltz]]'''
+| [[New York Jets]]
+|-
+| '''[[Grant Wistrom]]'''
+| [[St. Louis Rams]]
+|-
+| '''Jon Zatechka'''
+| [[Berlin Thunder (NFL Europe)|Berlin Thunder]]
+|}
+
+==References==
+{{Reflist}}
+
+{{1995 Nebraska Cornhuskers football navbox}}
+{{Nebraska Cornhuskers football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Big Eight Conference football champions}}
+
+[[Category:1995 Big Eight Conference football season|Nebraska]]
+[[Category:Nebraska Cornhuskers football seasons]]
+[[Category:College football national champions]]
+[[Category:Big Eight Conference football champion seasons]]
+[[Category:Fiesta Bowl champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:1995 in sports in Nebraska|Nebraska Cornhuskers football]]
