@@ -124,6 +124,8 @@ def main():
     expect(not any("THIS DRIVE" in c["prompt_tail"] for c in blind), "no drive or defense question shows the other coach's call for that drive")
     names = [m.split(":")[1] for m in MODELS]
     expect(not any(n in c["prompt_tail"] or "kie" in c["prompt_tail"].lower() for c in calls + dcalls for n in names), "no prompt names a model or a provider")
+    expect(sum(summ["unusable_answers"].values()) == sum(not c["valid"] for c in calls + dcalls) > 0, f"summary.json counts the unusable answers by model: {summ['unusable_answers']}")
+    expect(draft.MAX_TOKENS >= 4000, f"the answer-length limit leaves room for a model that thinks before it answers ({draft.MAX_TOKENS} tokens; 700 cut Claude Haiku off in run draft-1)")
     problems = draft.check(out)
     expect(not problems, "run 1 replays exactly from its saved files and its draft is legal" + (": " + "; ".join(problems) if problems else ""))
     shutil.rmtree(os.path.dirname(out))

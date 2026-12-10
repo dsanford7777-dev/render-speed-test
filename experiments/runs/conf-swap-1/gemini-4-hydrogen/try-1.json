@@ -1,0 +1,446 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "315207f1de03de189cfbb1621d2b0e1a3fc112edaed8ccec652327df7a7cd9c7",
+ "asked_at": "2026-12-10T13:47:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket_as_played\": [\n    \"Utah\",\n    \"Georgia\",\n    \"Wake Forest\",\n    \"Indiana\",\n    \"Notre Dame\",\n    \"Texas Tech\",\n    \"Miami\",\n    \"Tennessee\",\n    \"BYU\",\n    \"Texas\",\n    \"Iowa\",\n    \"Boise State\"\n  ],\n  \"trades\": [\n    {\n      \"trade\": 1,\n      \"teams\": [\n        {\n          \"team\": \"Utah\",\n          \"games\": [\n            {\"opponent\": \"Tennessee State\", \"result\": \"W\"},\n            {\"opponent\": \"Western Kentucky\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas\", \"result\": \"W\"},\n            {\"opponent\": \"Oklahoma\", \"result\": \"W\"},\n            {\"opponent\": \"Vanderbilt\", \"result\": \"W\"},\n            {\"opponent\": \"Alabama\", \"result\": \"L\"},\n            {\"opponent\": \"Auburn\", \"result\": \"W\"},\n            {\"opponent\": \"Florida\", \"result\": \"W\"},\n            {\"opponent\": \"Ole Miss\", \"result\": \"L\"},\n            {\"opponent\": \"Missouri\", \"result\": \"W\"},\n            {\"opponent\": \"South Carolina\", \"result\": \"W\"},\n            {\"opponent\": \"Georgia Tech\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"not in it\",\n          \"why\": \"Road trips to Alabama and Ole Miss hand Utah two SEC losses, keeping them out of the title game.\"\n        },\n        {\n          \"team\": \"Georgia\",\n          \"games\": [\n            {\"opponent\": \"Idaho\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas\", \"result\": \"W\"},\n            {\"opponent\": \"Utah State\", \"result\": \"W\"},\n            {\"opponent\": \"Iowa State\", \"result\": \"W\"},\n            {\"opponent\": \"Kansas\", \"result\": \"W\"},\n            {\"opponent\": \"Colorado\", \"result\": \"W\"},\n            {\"opponent\": \"Houston\", \"result\": \"W\"},\n            {\"opponent\": \"Cincinnati\", \"result\": \"W\"},\n            {\"opponent\": \"BYU\", \"result\": \"W\"},\n            {\"opponent\": \"Arizona\", \"result\": \"W\"},\n            {\"opponent\": \"TCU\", \"result\": \"W\"},\n            {\"opponent\": \"West Virginia\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"wins it\",\n          \"why\": \"Georgia's dominant defense and SEC-tested roster sweep the Big 12 slate undefeated and win the title game.\"\n        }\n      ],\n      \"bracket_after\": [\n        \"Georgia\",\n        \"Wake Forest\",\n        \"Indiana\",\n        \"Notre Dame\",\n        \"Texas Tech\",\n        \"Miami\",\n        \"Tennessee\",\n        \"BYU\",\n        \"Texas\",\n        \"Utah\",\n        \"Iowa\",\n        \"Boise State\"\n      ],\n      \"what_changed\": \"Georgia claims the #1 seed at 13-0, while 10-2 Utah drops to #10 without a conference title.\"\n    },\n    {\n      \"trade\": 2,\n      \"teams\": [\n        {\n          \"team\": \"Indiana\",\n          \"games\": [\n            {\"opponent\": \"Texas State\", \"result\": \"W\"},\n            {\"opponent\": \"Ohio State\", \"result\": \"L\"},\n            {\"opponent\": \"UTSA\", \"result\": \"W\"},\n            {\"opponent\": \"Tennessee\", \"result\": \"L\"},\n            {\"opponent\": \"Oklahoma\", \"result\": \"L\"},\n            {\"opponent\": \"Florida\", \"result\": \"W\"},\n            {\"opponent\": \"Ole Miss\", \"result\": \"W\"},\n            {\"opponent\": \"Mississippi State\", \"result\": \"W\"},\n            {\"opponent\": \"Missouri\", \"result\": \"W\"},\n            {\"opponent\": \"LSU\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas\", \"result\": \"W\"},\n            {\"opponent\": \"Texas A&M\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"not in it\",\n          \"why\": \"Losses to Ohio State, Tennessee, and Oklahoma leave Indiana at 9-3 in the SEC, missing the title game.\"\n        },\n        {\n          \"team\": \"Texas\",\n          \"games\": [\n            {\"opponent\": \"North Texas\", \"result\": \"W\"},\n            {\"opponent\": \"Howard\", \"result\": \"W\"},\n            {\"opponent\": \"Western Kentucky\", \"result\": \"W\"},\n            {\"opponent\": \"Northwestern\", \"result\": \"W\"},\n            {\"opponent\": \"Rutgers\", \"result\": \"W\"},\n            {\"opponent\": \"Nebraska\", \"result\": \"W\"},\n            {\"opponent\": \"Ohio State\", \"result\": \"W\"},\n            {\"opponent\": \"Michigan\", \"result\": \"W\"},\n            {\"opponent\": \"Minnesota\", \"result\": \"W\"},\n            {\"opponent\": \"USC\", \"result\": \"W\"},\n            {\"opponent\": \"Washington\", \"result\": \"L\"},\n            {\"opponent\": \"Purdue\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"wins it\",\n          \"why\": \"Texas beats Ohio State and USC at home, finishing 11-1 before winning the Big Ten Championship.\"\n        }\n      ],\n      \"bracket_after\": [\n        \"Utah\",\n        \"Georgia\",\n        \"Wake Forest\",\n        \"Texas\",\n        \"Notre Dame\",\n        \"Texas Tech\",\n        \"Miami\",\n        \"Tennessee\",\n        \"BYU\",\n        \"Iowa\",\n        \"Boise State\",\n        \"Alabama\"\n      ],\n      \"what_changed\": \"Texas jumps to #4 as Big Ten champion, 9-3 Indiana drops out, and Alabama enters at #12.\"\n    },\n    {\n      \"trade\": 3,\n      \"teams\": [\n        {\n          \"team\": \"Boise State\",\n          \"games\": [\n            {\"opponent\": \"East Carolina\", \"result\": \"W\"},\n            {\"opponent\": \"Kentucky\", \"result\": \"L\"},\n            {\"opponent\": \"Florida State\", \"result\": \"W\"},\n            {\"opponent\": \"South Carolina\", \"result\": \"W\"},\n            {\"opponent\": \"Mississippi State\", \"result\": \"W\"},\n            {\"opponent\": \"Georgia\", \"result\": \"L\"},\n            {\"opponent\": \"Tennessee\", \"result\": \"L\"},\n            {\"opponent\": \"Texas A&M\", \"result\": \"W\"},\n            {\"opponent\": \"LSU\", \"result\": \"L\"},\n            {\"opponent\": \"Vanderbilt\", \"result\": \"W\"},\n            {\"opponent\": \"Chattanooga\", \"result\": \"W\"},\n            {\"opponent\": \"Auburn\", \"result\": \"L\"}\n          ],\n          \"title_game\": \"not in it\",\n          \"why\": \"The weekly physicality of the SEC wears Boise State down to 7-5 against a much tougher slate.\"\n        },\n        {\n          \"team\": \"Alabama\",\n          \"games\": [\n            {\"opponent\": \"Oregon\", \"result\": \"L\"},\n            {\"opponent\": \"Memphis\", \"result\": \"W\"},\n            {\"opponent\": \"South Dakota\", \"result\": \"W\"},\n            {\"opponent\": \"Western Michigan\", \"result\": \"W\"},\n            {\"opponent\": \"Utah State\", \"result\": \"W\"},\n            {\"opponent\": \"Fresno State\", \"result\": \"W\"},\n            {\"opponent\": \"Washington State\", \"result\": \"W\"},\n            {\"opponent\": \"Texas State\", \"result\": \"W\"},\n            {\"opponent\": \"Colorado State\", \"result\": \"W\"},\n            {\"opponent\": \"Oregon State\", \"result\": \"W\"},\n            {\"opponent\": \"San Diego State\", \"result\": \"W\"},\n            {\"opponent\": \"Colorado State\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"wins it\",\n          \"why\": \"After an early loss at Oregon, Alabama cruises through the Pac-12 at 11-1 and wins the title.\"\n        }\n      ],\n      \"bracket_after\": [\n        \"Utah\",\n        \"Georgia\",\n        \"Wake Forest\",\n        \"Indiana\",\n        \"Alabama\",\n        \"Notre Dame\",\n        \"Texas Tech\",\n        \"Miami\",\n        \"Tennessee\",\n        \"BYU\",\n        \"Texas\",\n        \"Iowa\"\n      ],\n      \"what_changed\": \"Alabama surges into the #5 seed as 12-1 Pac-12 champion, while 7-5 Boise State drops out completely.\"\n    }\n  ],\n  \"own_trade\": {\n    \"team_a\": \"Alabama\",\n    \"team_b\": \"Liberty\",\n    \"why\": \"Alabama would easily go 13-0 in Conference USA to claim a top seed, while Liberty would struggle to reach bowl eligibility in the SEC.\"\n  },\n  \"helped_most\": {\n    \"team\": \"Alabama\",\n    \"why\": \"Moving from 9-3 in the SEC to 12-1 Pac-12 champion vaults Alabama from outside the bracket to #5.\"\n  },\n  \"hurt_most\": {\n    \"team\": \"Boise State\",\n    \"why\": \"Trading the Pac-12 for the SEC drops Boise State from an 11-2 playoff team to 7-5.\"\n  },\n  \"what_it_shows\": \"The three trades highlight the massive depth gap between the SEC and Group of Six leagues like the Pac-12, while showing that top Big Ten and Big 12 contenders can still thrive in the SEC.\",\n  \"summary\": \"Swapping conferences proves schedule strength is everything: Alabama turns into a top-five juggernaut in the Pac-12, while Boise State's playoff hopes evaporate in the SEC.\"\n}",
+ "parsed": {
+  "bracket_as_played": [
+   "Utah",
+   "Georgia",
+   "Wake Forest",
+   "Indiana",
+   "Notre Dame",
+   "Texas Tech",
+   "Miami",
+   "Tennessee",
+   "BYU",
+   "Texas",
+   "Iowa",
+   "Boise State"
+  ],
+  "trades": [
+   {
+    "trade": 1,
+    "teams": [
+     {
+      "team": "Utah",
+      "games": [
+       {
+        "opponent": "Tennessee State",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Kentucky",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Oklahoma",
+        "result": "W"
+       },
+       {
+        "opponent": "Vanderbilt",
+        "result": "W"
+       },
+       {
+        "opponent": "Alabama",
+        "result": "L"
+       },
+       {
+        "opponent": "Auburn",
+        "result": "W"
+       },
+       {
+        "opponent": "Florida",
+        "result": "W"
+       },
+       {
+        "opponent": "Ole Miss",
+        "result": "L"
+       },
+       {
+        "opponent": "Missouri",
+        "result": "W"
+       },
+       {
+        "opponent": "South Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Georgia Tech",
+        "result": "W"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "Road trips to Alabama and Ole Miss hand Utah two SEC losses, keeping them out of the title game."
+     },
+     {
+      "team": "Georgia",
+      "games": [
+       {
+        "opponent": "Idaho",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Utah State",
+        "result": "W"
+       },
+       {
+        "opponent": "Iowa State",
+        "result": "W"
+       },
+       {
+        "opponent": "Kansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Colorado",
+        "result": "W"
+       },
+       {
+        "opponent": "Houston",
+        "result": "W"
+       },
+       {
+        "opponent": "Cincinnati",
+        "result": "W"
+       },
+       {
+        "opponent": "BYU",
+        "result": "W"
+       },
+       {
+        "opponent": "Arizona",
+        "result": "W"
+       },
+       {
+        "opponent": "TCU",
+        "result": "W"
+       },
+       {
+        "opponent": "West Virginia",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "Georgia's dominant defense and SEC-tested roster sweep the Big 12 slate undefeated and win the title game."
+     }
+    ],
+    "bracket_after": [
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Tennessee",
+     "BYU",
+     "Texas",
+     "Utah",
+     "Iowa",
+     "Boise State"
+    ],
+    "what_changed": "Georgia claims the #1 seed at 13-0, while 10-2 Utah drops to #10 without a conference title."
+   },
+   {
+    "trade": 2,
+    "teams": [
+     {
+      "team": "Indiana",
+      "games": [
+       {
+        "opponent": "Texas State",
+        "result": "W"
+       },
+       {
+        "opponent": "Ohio State",
+        "result": "L"
+       },
+       {
+        "opponent": "UTSA",
+        "result": "W"
+       },
+       {
+        "opponent": "Tennessee",
+        "result": "L"
+       },
+       {
+        "opponent": "Oklahoma",
+        "result": "L"
+       },
+       {
+        "opponent": "Florida",
+        "result": "W"
+       },
+       {
+        "opponent": "Ole Miss",
+        "result": "W"
+       },
+       {
+        "opponent": "Mississippi State",
+        "result": "W"
+       },
+       {
+        "opponent": "Missouri",
+        "result": "W"
+       },
+       {
+        "opponent": "LSU",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Texas A&M",
+        "result": "W"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "Losses to Ohio State, Tennessee, and Oklahoma leave Indiana at 9-3 in the SEC, missing the title game."
+     },
+     {
+      "team": "Texas",
+      "games": [
+       {
+        "opponent": "North Texas",
+        "result": "W"
+       },
+       {
+        "opponent": "Howard",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Kentucky",
+        "result": "W"
+       },
+       {
+        "opponent": "Northwestern",
+        "result": "W"
+       },
+       {
+        "opponent": "Rutgers",
+        "result": "W"
+       },
+       {
+        "opponent": "Nebraska",
+        "result": "W"
+       },
+       {
+        "opponent": "Ohio State",
+        "result": "W"
+       },
+       {
+        "opponent": "Michigan",
+        "result": "W"
+       },
+       {
+        "opponent": "Minnesota",
+        "result": "W"
+       },
+       {
+        "opponent": "USC",
+        "result": "W"
+       },
+       {
+        "opponent": "Washington",
+        "result": "L"
+       },
+       {
+        "opponent": "Purdue",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "Texas beats Ohio State and USC at home, finishing 11-1 before winning the Big Ten Championship."
+     }
+    ],
+    "bracket_after": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Texas",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Tennessee",
+     "BYU",
+     "Iowa",
+     "Boise State",
+     "Alabama"
+    ],
+    "what_changed": "Texas jumps to #4 as Big Ten champion, 9-3 Indiana drops out, and Alabama enters at #12."
+   },
+   {
+    "trade": 3,
+    "teams": [
+     {
+      "team": "Boise State",
+      "games": [
+       {
+        "opponent": "East Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Kentucky",
+        "result": "L"
+       },
+       {
+        "opponent": "Florida State",
+        "result": "W"
+       },
+       {
+        "opponent": "South Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Mississippi State",
+        "result": "W"
+       },
+       {
+        "opponent": "Georgia",
+        "result": "L"
+       },
+       {
+        "opponent": "Tennessee",
+        "result": "L"
+       },
+       {
+        "opponent": "Texas A&M",
+        "result": "W"
+       },
+       {
+        "opponent": "LSU",
+        "result": "L"
+       },
+       {
+        "opponent": "Vanderbilt",
+        "result": "W"
+       },
+       {
+        "opponent": "Chattanooga",
+        "result": "W"
+       },
+       {
+        "opponent": "Auburn",
+        "result": "L"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "The weekly physicality of the SEC wears Boise State down to 7-5 against a much tougher slate."
+     },
+     {
+      "team": "Alabama",
+      "games": [
+       {
+        "opponent": "Oregon",
+        "result": "L"
+       },
+       {
+        "opponent": "Memphis",
+        "result": "W"
+       },
+       {
+        "opponent": "South Dakota",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Michigan",
+        "result": "W"
+       },
+       {
+        "opponent": "Utah State",
+        "result": "W"
+       },
+       {
+        "opponent": "Fresno State",
+        "result": "W"
+       },
+       {
+        "opponent": "Washington State",
+        "result": "W"
+       },
+       {
+        "opponent": "Texas State",
+        "result": "W"
+       },
+       {
+        "opponent": "Colorado State",
+        "result": "W"
+       },
+       {
+        "opponent": "Oregon State",
+        "result": "W"
+       },
+       {
+        "opponent": "San Diego State",
+        "result": "W"
+       },
+       {
+        "opponent": "Colorado State",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "After an early loss at Oregon, Alabama cruises through the Pac-12 at 11-1 and wins the title."
+     }
+    ],
+    "bracket_after": [
+     "Utah",
+     "Georgia",
+     "Wake Forest",
+     "Indiana",
+     "Alabama",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Tennessee",
+     "BYU",
+     "Texas",
+     "Iowa"
+    ],
+    "what_changed": "Alabama surges into the #5 seed as 12-1 Pac-12 champion, while 7-5 Boise State drops out completely."
+   }
+  ],
+  "own_trade": {
+   "team_a": "Alabama",
+   "team_b": "Liberty",
+   "why": "Alabama would easily go 13-0 in Conference USA to claim a top seed, while Liberty would struggle to reach bowl eligibility in the SEC."
+  },
+  "helped_most": {
+   "team": "Alabama",
+   "why": "Moving from 9-3 in the SEC to 12-1 Pac-12 champion vaults Alabama from outside the bracket to #5."
+  },
+  "hurt_most": {
+   "team": "Boise State",
+   "why": "Trading the Pac-12 for the SEC drops Boise State from an 11-2 playoff team to 7-5."
+  },
+  "what_it_shows": "The three trades highlight the massive depth gap between the SEC and Group of Six leagues like the Pac-12, while showing that top Big Ten and Big 12 contenders can still thrive in the SEC.",
+  "summary": "Swapping conferences proves schedule strength is everything: Alabama turns into a top-five juggernaut in the Pac-12, while Boise State's playoff hopes evaporate in the SEC."
+ },
+ "input_tokens": 55576,
+ "output_tokens": 5418,
+ "usd": 0.0496,
+ "raw_usage": {
+  "completion_tokens": 5418,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3201
+  },
+  "prompt_tokens": 55576,
+  "total_tokens": 60994
+ },
+ "seconds": 25.6
+}
