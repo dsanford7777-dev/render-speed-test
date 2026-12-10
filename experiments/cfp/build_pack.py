@@ -26,6 +26,11 @@ if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas ex
     import christmas
     christmas.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "swap.json")):     # the conference-swap folder: its pack is built by swap.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import swap
+    swap.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "conference.json")):     # the toughest-conference folder: its pack is built by conference.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import conference

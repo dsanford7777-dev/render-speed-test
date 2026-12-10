@@ -28,6 +28,10 @@ results alone (see conference.py and README-conference.md).
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
+Another, "swap" (folder swap-2026): what if certain teams had played in another conference? The no-rankings pack plus
+a few "trades" of two teams' schedules; each AI replays them and builds its bracket again (see swap.py and
+README-swap.md).
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -86,7 +90,7 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
 SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
               "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -422,6 +426,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "swap":
+        sys.path.insert(0, HERE)
+        import swap
+        return swap.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
