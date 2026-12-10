@@ -1,7 +1,3 @@
 [
-  {"channel": "ai", "videoId": "JhY4M0KfdNw", "action": "thumbnail", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts", "file": "thumbs/covers/Picks.jpg"},
-  {"channel": "ai", "videoId": "JhY4M0KfdNw", "action": "paid_promotion", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts", "value": true},
-  {"channel": "ai", "videoId": "ioc8zkIot8U", "action": "replace_text", "find": "https://youtu.be/ZO3leXY_GWk", "replace": "https://youtu.be/JhY4M0KfdNw"},
-  {"channel": "ai", "videoId": "x4uNz0vzm1I", "action": "replace_text", "find": "https://youtu.be/ZO3leXY_GWk", "replace": "https://youtu.be/JhY4M0KfdNw"},
-  {"channel": "ai", "videoId": "ZO3leXY_GWk", "action": "schedule", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts", "publishAt": null}
+  {"channel": "ai", "videoId": "ZO3leXY_GWk", "action": "unschedule", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts"}
 ]

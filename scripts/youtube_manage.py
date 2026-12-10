@@ -208,6 +208,21 @@ def main():
             yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
             now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
             say(f"- {vid} ({ch}): privacy {now.get('privacyStatus')}, was due {cur.get('publishAt', 'none')}, now publishes at {now.get('publishAt', 'none')}")
+        elif act == "unschedule":
+            # a scheduled video stays private and loses its publish time (it will not go public); never touches a public video
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: NOT unscheduled, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            cur = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            if cur.get("privacyStatus") != "private":
+                say(f"- {vid}: NOT unscheduled, it is {cur.get('privacyStatus')}"); failed = True; continue
+            st = {k: cur[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in cur}
+            if "selfDeclaredMadeForKids" not in st:
+                st["selfDeclaredMadeForKids"] = cur.get("madeForKids", False)
+            st["privacyStatus"] = "private"
+            st["publishAt"] = None
+            yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
+            now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            say(f"- {vid} ({ch}): unscheduled, privacy {now.get('privacyStatus')}, was due {cur.get('publishAt', 'none')}")
         elif act == "thumbnail":
             if sn["title"] != it.get("title"):
                 say(f"- {vid}: thumbnail NOT set, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
