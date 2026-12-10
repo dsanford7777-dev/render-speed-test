@@ -90,7 +90,7 @@ const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["RANKINGS
 /** the question (prompt-bowls.md) */
 const JOB = (hi: number[] = []) => page("job", "THE JOB", ["PICK A WINNER", "AND A SCORE", "ALL 36 BOWLS", "SUREST TO SHAKIEST"], hi, NAVY, true);
 /** the rules fixed before the run (README-bowls.md): three tries; the entry is the first valid one */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["ASKED 3 TIMES", "ENTRY: FIRST ANSWER", "THAT FOLLOWED THE RULES"], hi, DARKB, true);
+const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["ASKED 3 TIMES", "ENTRY = FIRST ANSWER", "BY THE RULES"], hi, DARKB, true);
 /** claude-haiku-5-5/try-1.json: 37 picks, one under the made-up id B31X, why "Duplicate guard; ignore." */
 const C37 = (hi: number[] = []) => page("c37", "CLAUDE, ANSWER 1", ["37 GAMES", "THERE ARE 36"], hi, TOWN.claude.col);
 const CNOTE = (hi: number[] = []) => page("cnote", "THE EXTRA ONE", ["A COPY OF", "USC OVER OLE MISS", "NOTE: DUPLICATE", "GUARD; IGNORE."], hi, TOWN.claude.col, true);
@@ -252,7 +252,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // No rankings. No betting lines.
   notin: (s, f) => boardAll(s, f, NOTIN(f >= W(1, "betting") ? [0, 1] : [0]), {}, -1, W(1, "betting"), []),
   // The job: pick a winner and a score for all 36, then list them from surest to shakiest.
-  job: (s, f) => { const k = f >= W(1, "surest") ? 3 : f >= W(1, "36") ? 2 : f >= W(1, "score") ? 1 : 0; return boardAll(s, f, JOB([k]), {}, 1, [W(1, "winner"), W(1, "score"), W(1, "36"), W(1, "surest")][k], []); },
+  job: (s, f) => { const k = f >= W(1, "surest") ? 3 : f >= W(1, "36") ? 2 : f >= Wn(1, "score", 2) ? 1 : 0; return boardAll(s, f, JOB([k]), {}, 1, [W(1, "winner"), Wn(1, "score", 2), W(1, "36"), W(1, "surest")][k], []); },
   // We asked 3 times. Each AI's first answer that followed the rules is its entry.
   asked: (s, f) => boardAll(s, f, HOW(f >= W(1, "first") ? [1, 2] : [0]), {}, -1, W(1, "first"), []),
 

@@ -274,7 +274,10 @@ export const boardTex = (b: BoardSpec) => ctex("bowlsBoard_" + b.kind + "_" + b.
 export const plateTex = (key: string) => ctex("bowlsPlate_" + key, 640, 220, (g) => { const pl = PLAYERS[key], tm = TEAMS[pl ? pl.team : key] ?? CONFS[key] ?? { col: "#444444", fg: "#ffffff" };
   g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168);
   if (pl) { T(g, key.toUpperCase(), 320, 92, 100, 540, tm.fg, "800"); T(g, pl.pos + ", " + pl.team.toUpperCase(), 320, 160, 40, 540, tm.fg, "700"); }
-  else T(g, key.toUpperCase(), 320, 114, 110, 540, tm.fg, "800"); });
+  else { const up = key.toUpperCase(), sp = up.indexOf(" ");
+    if (up.length > 8 && sp > 0) { const mid = up.length / 2; let at = sp; for (let i = sp; i >= 0; i = up.indexOf(" ", i + 1)) if (Math.abs(i - mid) < Math.abs(at - mid)) at = i;
+      T(g, up.slice(0, at), 320, 84, 86, 560, tm.fg, "800"); T(g, up.slice(at + 1), 320, 160, 86, 560, tm.fg, "800"); }
+    else T(g, up, 320, 114, 110, 540, tm.fg, "800"); } });
 /** the automatic bid: a golden ticket */
 export const bidTex = () => ctex("cfpBid", 512, 260, (g) => { g.fillStyle = INK; g.fillRect(0, 0, 512, 260); g.fillStyle = "#f2c230"; g.fillRect(10, 10, 492, 240); g.strokeStyle = "#7a5a10"; g.lineWidth = 6; g.setLineDash([16, 10]); g.strokeRect(26, 26, 460, 208); g.setLineDash([]);
   T(g, "AUTOMATIC", 256, 96, 70, 420, INK, "800"); T(g, "BID", 256, 172, 84, 420, INK, "800"); });

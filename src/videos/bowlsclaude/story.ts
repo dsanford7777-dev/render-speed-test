@@ -81,7 +81,7 @@ const NOTIN = (hi: number[] = []) => page("notin", "NOT IN THE FILE", ["RANKINGS
 /** the question (prompt-bowls.md) */
 const JOB = (hi: number[] = []) => page("job", "THE JOB", ["PICK A WINNER", "AND A SCORE", "ALL 36 BOWLS", "SUREST TO SHAKIEST"], hi, NAVY, true);
 /** the rules fixed before the run (README-bowls.md): three tries; the entry is the first valid one */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["ASKED 3 TIMES", "ENTRY: FIRST ANSWER", "THAT FOLLOWED THE RULES"], hi, DARKB, true);
+const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["ASKED 3 TIMES", "ENTRY = FIRST ANSWER", "BY THE RULES"], hi, DARKB, true);
 /** claude-haiku-5-5/try-1.json: 37 picks, one under the made-up id B31X, why "Duplicate guard; ignore." */
 const C37 = (hi: number[] = []) => page("c37", "CLAUDE, ANSWER 1", ["37 GAMES", "THERE ARE 36"], hi, TOWN.claude.col);
 const CNOTE = (hi: number[] = []) => page("cnote", "THE EXTRA ONE", ["A COPY OF", "USC OVER OLE MISS", "NOTE: DUPLICATE", "GUARD; IGNORE."], hi, TOWN.claude.col, true);
