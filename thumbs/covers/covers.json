@@ -356,5 +356,43 @@
       0.5,
       0.47
     ]
+  },
+  "MtlGrocer": {
+    "theme": "town",
+    "kicker": "AI TOWN · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "GROCER",
+        "y"
+      ]
+    ],
+    "strip": "STARVED WITH 833 CREDITS",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "MtlMayor": {
+    "theme": "town",
+    "kicker": "AI TOWN · GPT",
+    "lines": [
+      [
+        "GPT'S",
+        "w"
+      ],
+      [
+        "MAYOR",
+        "y"
+      ]
+    ],
+    "strip": "12 SHIFTS. 0 MEALS.",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
