@@ -40,6 +40,9 @@ Another, "swap" (folder swap-2026): what if certain teams had played in another 
 a few "trades" of two teams' schedules; each AI replays them and builds its bracket again (see swap.py and
 README-swap.md).
 
+Another, "hires" (folder hires-2026): grade every head-coach hire of the 2026-27 cycle for fit, from one sheet of
+checked facts (see hires.py and README-hires.md).
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -102,7 +105,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -450,6 +453,10 @@ def main():
         sys.path.insert(0, HERE)
         import swap
         return swap.run(a, sys.modules[__name__])
+    if a.format == "hires":
+        sys.path.insert(0, HERE)
+        import hires
+        return hires.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
