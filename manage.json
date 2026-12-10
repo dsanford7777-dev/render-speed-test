@@ -1,9 +1,6 @@
 [
-  {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
-  }
+  {"channel": "ai", "videoId": "ZO3leXY_GWk", "action": "thumbnail", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts", "file": "thumbs/covers/Picks.jpg"},
+  {"channel": "ai", "videoId": "ioc8zkIot8U", "action": "thumbnail", "title": "3 AIs Picked the Same Score for Indiana at BYU. Not the Same Winner. #shorts", "file": "thumbs/covers/PicksByu.jpg"},
+  {"channel": "ai", "videoId": "x4uNz0vzm1I", "action": "thumbnail", "title": "Only One AI Picked Against Georgia. Its Reason Was 3 Words. #shorts", "file": "thumbs/covers/PicksGrok.jpg"},
+  {"channel": "ai", "videoId": "ZO3leXY_GWk", "action": "paid_promotion", "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts", "value": true}
 ]
