@@ -816,7 +816,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hRope = (pts: P2[]) => p.band(pts, opts.harness!, 5.5 * u, 1.5 * u, "round");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
+  if (mode === "sit" && opts.armSling) { const S = sh(-1); arms.push({ pts: [S, [tcx - 1.12 * T.a - 4 * u, S[1] + 0.5 * HH], [tcx + 0.42 * T.a, S[1] + 0.42 * HH]], front: true }); }
   if (mode === "sit") for (const side of [-1, 1]) {
+    if (side < 0 && opts.armSling) continue; // the broken arm stays in its sling when seated too (Lake Mead review 2)
     // a seated figure's hands on what it holds (a control wheel, an instrument; Lake Mead review: seated pilots' hands hung at
     // their sides); without a target the arms rest at the sides as before
     const H = side < 0 ? hands?.l : hands?.r;

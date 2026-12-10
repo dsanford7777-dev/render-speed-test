@@ -161,10 +161,12 @@ const colourSheet = (g: THREE.BufferGeometry) => { const p = g.attributes.positi
 // ---------------- small props ----------------
 /** an inflatable life raft: a fat yellow ring (oval) round a dark floor */
 const raft = () => { const g = new THREE.Group();
-  const tube = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.24, 10, 28), lam("lmRaftM", () => ({ color: "#e8b228" }))); tube.rotation.x = Math.PI / 2; tube.scale.set(1.3, 0.85, 1); tube.position.y = 0.14; g.add(tube);
-  const fl = new THREE.Mesh(new THREE.CircleGeometry(1.05, 24), lam("lmRaftFl", () => ({ color: "#6a5a2a" }))); fl.rotation.x = -Math.PI / 2; fl.scale.set(1.3, 0.85, 1); fl.position.y = 0.03; g.add(fl);
+  // a fat tube (the men sit IN it, their legs hidden behind the near side) round a floor that stands clear of the water at every
+  // bob (Lake Mead review 2: the floor sank under the opaque water, so two men stood on open water inside the ring)
+  const tube = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.3, 12, 32), lam("lmRaftM", () => ({ color: "#e8b228" }))); tube.rotation.x = Math.PI / 2; tube.scale.set(1.3, 0.85, 1); tube.position.y = 0.2; g.add(tube);
+  const fl = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.14, 28), lam("lmRaftFl", () => ({ color: "#8a7432" }))); fl.scale.set(1.3, 1, 0.85); fl.position.y = 0.06; g.add(fl);
   // a grab line round its side
-  const ln = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.022, 4, 40), lam("lmRaftLn", () => ({ color: "#3a3426" }))); ln.rotation.x = Math.PI / 2; ln.scale.set(1.53, 1.08, 1); ln.position.y = 0.2; g.add(ln);
+  const ln = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.022, 4, 40), lam("lmRaftLn", () => ({ color: "#3a3426" }))); ln.rotation.x = Math.PI / 2; ln.scale.set(1.6, 1.13, 1); ln.position.y = 0.28; g.add(ln);
   shadowAll(g); return g; };
 /** an open boat hull (side walls, a floor, a transom) from a plan outline: pointed bow at +x */
 const hull = (len: number, w: number, h: number, col: string, rim: string, key: string) => { const g = new THREE.Group();

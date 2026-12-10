@@ -158,7 +158,7 @@ const bob = (f: number, k: number) => 0.035 * Math.sin(f * 0.11 + k * 1.7);
 const raftsAt = (f: number): St3["rafts"] => [{ p: add(RAFT1, 0, bob(f, 0), 0), yaw: 0.04 }, { p: add(RAFT2, 0, bob(f, 1), 0), yaw: -0.05 }];
 /** five men seated in the two rafts, spread across each raft so no face hides another from a camera on +x; eyes to `look` */
 const crew = (f: number, expr: Expr, look = 0, waves = false): Person3[] => {
-  const r1 = add(RAFT1, 0, 0.1 + bob(f, 0), 0), r2 = add(RAFT2, 0, 0.1 + bob(f, 1), 0);
+  const r1 = add(RAFT1, 0, 0.13 + bob(f, 0), 0), r2 = add(RAFT2, 0, 0.13 + bob(f, 1), 0); // on the raft's floor
   const sit = (who: string, p: V3, k: number, e: Expr = expr): Person3 => P(who, p, e, look, { mode: "sit", seated: true, onBoard: true, wave: waves && (k === 0 || k === 3) ? 1 : undefined, noCast: true });
   // raft 1 (screen right): Hesler, Madison and Simeroth side by side across it; raft 2: Rico and Burns
   return [sit("hesler", add(r1, 0.1, 0, -0.64), 0), sit("madison", add(r1, 0.15, 0, 0.0), 1), sit("simeroth", add(r1, 0.0, 0, 0.64), 2),
@@ -172,6 +172,8 @@ const SB: V3 = SONAR;
 const sb = (x: number, y: number, z: number): V3 => add(SB, x, y, z);
 /** the launch lies along z, its bow toward -z (yaw pi/2): boat-local (x fore, z starboard) to world */
 const lw = (lp: V3, x: number, y: number, z: number): V3 => add(lp, z, y, -x);
+/** the same for any yaw */
+const lwY = (lp: V3, yaw: number, x: number, y: number, z: number): V3 => add(lp, x * Math.cos(yaw) + z * Math.sin(yaw), y, -x * Math.sin(yaw) + z * Math.cos(yaw));
 
 // ---------------- the deep ----------------
 /** the wreck's parts (world): the nose, the middle, a nacelle stub where an engine tore off, the fallen fin */
@@ -201,7 +203,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
   rafts: (s, f) => { const m = RM();
     return { light: "lake", dof: 0.2, focus: add(m, 0, 0.9, 0), rafts: raftsAt(f), people: crew(f, "smile", 0),
-      cam: mv(s, f, { pos: add(m, 10.2, 3.9, -0.45), look: add(m, 0, 0.45, -0.4), fov: 52, roll: 0.03 }, { pos: add(m, 9.8, 3.75, -0.5), look: add(m, 0, 0.45, -0.4), fov: 52, roll: -0.02 }),
+      cam: mv(s, f, { pos: add(m, 9.9, 2.6, -0.45), look: add(m, 0, -0.35, -0.4), fov: 56, roll: 0.03 }, { pos: add(m, 9.6, 2.5, -0.5), look: add(m, 0, -0.35, -0.4), fov: 56, roll: -0.02 }),
       subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the second raft", add(RAFT2, 0, 0.8, 0), 0.5]] }; },
   // You see, on July 21, 1948, this Superfortress...: the B-29 high over the lake and the desert, the camera flying with it
   fly: (s, f) => { const z = -1500 + V_PLANE * t(f - s.a), q = fly(z, 160, 0.02, -0.05), u = u01(s, f), c = planeAt(q);
@@ -271,27 +273,35 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le,
       hull: u > 0.6 ? { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.6, s: 0.8 * (u - 0.6) / 0.4 } : undefined,
       cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 72, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 1.6] as [string, V3, number])] }; },
-  // All 5 men got into 2 life rafts and watched their plane sink.: the two rafts in front, the five men; behind them the plane
-  // going down nose first, its tail and tall fin standing up out of the water
-  rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.2 * u, -0.36 - 0.04 * u, 0.04, { engines: TORN, prop: 0 }), m = RM(), T = Lk(PX, 3.5, STOP_Z - 14.5);
-    return { light: "lake", dof: 0, focus: add(m, 0, 0.8, 0), plane: q, rafts: raftsAt(f), people: crew(f, "nervous", -1),
+  // All 5 men got into 2 life rafts and watched their plane sink.: low on the water, the five men seated side-on in the two
+  // rafts, all turned to the right where, further off, the bomber goes down nose first, its tail and tall fin standing up out of
+  // the water (Lake Mead review 2: facing the camera with their backs to the fin, nobody was watching it)
+  rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.2 * u, -0.36 - 0.04 * u, 0.04, { engines: TORN, prop: 0 }), T = Lk(PX, 3.5, STOP_Z - 14.5);
+    const cam = mv(s, f, { pos: Lk(PX + 17, 1.35, STOP_Z - 31), look: Lk(PX + 6, 0.2, STOP_Z - 17), fov: 62, roll: 0.02 }, { pos: Lk(PX + 16.8, 1.34, STOP_Z - 30.6), look: Lk(PX + 6, 0.2, STOP_Z - 17), fov: 62, roll: -0.01 });
+    const C0 = Lk(PX + 17, 0, STOP_Z - 31), fw = [(PX + 6) - (PX + 17), 0, 14], fl = Math.hypot(fw[0], fw[2]), fx = fw[0] / fl, fz = fw[2] / fl, rx = -fz, rz = fx;
+    /** a point at this bearing (degrees, + = screen right) and distance from the camera, on the water */
+    const rp = (deg: number, d: number): V3 => { const a = deg * Math.PI / 180, c = Math.cos(a) * d, sn = Math.sin(a) * d; return [C0[0] + fx * c + rx * sn, 0, C0[2] + fz * c + rz * sn]; };
+    const yaw = Math.atan2(rz, rx) * -1, R2 = add(rp(-5.5, 8.8), 0, bob(f, 1), 0), R1 = add(rp(1.5, 11.5), 0, bob(f, 0), 0);
+    const mir = rx < 0; // drawn facing screen right (toward the plane)
+    const seat = (who: string, r: V3, k: number): Person3 => P(who, add(r, rx * k, 0.13, rz * k), "nervous", 0, { seated: true, onBoard: true, noCast: true, side: { phase: 0, mirror: mir, sit: true } });
+    return { light: "lake", dof: 0, focus: add(R1, 0, 0.8, 0), plane: q, rafts: [{ p: R1, yaw }, { p: R2, yaw: yaw + 0.05 }],
+      people: [seat("hesler", R1, -0.95), seat("madison", R1, 0.0), seat("simeroth", R1, 0.95), seat("rico", R2, -0.6), seat("burns", R2, 0.6)],
       hull: { a: [PX, STOP_Z - 14.5], b: [PX, STOP_Z - 5], r: 1.5, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.35, fresh: 0 },
-      cam: mv(s, f, { pos: add(m, 7.0, 1.35, -0.9), look: add(m, -9, 1.05, -0.12), fov: 76, roll: 0.02 }, { pos: add(m, 6.85, 1.34, -0.9), look: add(m, -9, 1.05, -0.12), fov: 76, roll: -0.02 }),
-      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the tail", T, 3]] }; },
-  // They were rescued hours later.: late light, the Park Service launch coming up behind the rafts, its boatman at the wheel,
-  // the men waving
-  rescue: (s, f) => { const u = u01(s, f), m = RM(), lp = add(m, -7.4, 0.02, 0.9 - 0.9 * smooth(u)), wh = lw(lp, 0.85, 1.05, 0.45);
-    return { light: "late", dof: 0, focus: add(m, 0, 0.8, 0), rafts: raftsAt(f), people: [...crew(f, "smile", 0, true), P("boatman", lw(lp, 0.3, 0.06, 0.45), "smile", 0, { onBoard: true, hw: [add(wh, 0, 0, 0.16), add(wh, 0, 0, -0.16)] })],
-      launch: { p: lp, yaw: Math.PI / 2 }, ring: { c: [PX, STOP_Z - 8], r: 20, s: 0.2 },
-      cam: mv(s, f, { pos: add(m, 9.5, 3.7, -0.15), look: add(m, -1.4, -0.4, -0.15), fov: 56, roll: -0.03 }, { pos: add(m, 9.3, 3.65, -0.2), look: add(m, -1.4, -0.4, -0.15), fov: 56, roll: 0.02 }),
-      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the boatman", head(lw(lp, 0.3, 0.06, 0.45)), 0.25]] }; },
-  // The worst injury? One broken arm.: aboard the launch, Rico with his left arm in a white sling, Burns beside him, a hand on
-  // his shoulder
-  arm: (s, f) => { const lp: V3 = Lk(PX + 22, 0.02, STOP_Z - 34), R = lw(lp, -1.6, 0.06, 0.4), B1 = lw(lp, -2.35, 0.06, 0.02);
-    return { light: "late", dof: 0.4, focus: head(R), launch: { p: lp, yaw: Math.PI / 2 },
-      people: [P("rico", R, "smile", 0, { onBoard: true, sling: "#f4f1ea" }), P("burns", B1, "smile", 0, { onBoard: true, hw: [add(R, 0, 1.3, 0.2)] })],
-      cam: mv(s, f, { pos: add(R, 4.4, 1.35, 0.55), look: add(R, 0, 0.98, 0.22), fov: 46, roll: 0.03 }, { pos: add(R, 4.3, 1.34, 0.52), look: add(R, 0, 0.98, 0.22), fov: 46, roll: -0.02 }),
-      subjects: [["Rico", head(R), 0.25]] }; },
+      cam, subjects: [["the crew", add(R1, 0, 0.9, 0), 0.5], ["the second raft", add(R2, 0, 0.9, 0), 0.5], ["the tail", T, 3]] }; },
+  // They were rescued hours later.: late light, from high beyond the launch (the other side from the rafts' first shot, higher
+  // and further): the Park Service launch coming in beside the rafts, its boatman at the wheel, the men waving to it
+  rescue: (s, f) => { const u = u01(s, f), m = RM(), lp = add(m, -6.6, 0.02, 2.4 - 1.6 * smooth(u)), LY = Math.PI / 2 - 0.7, wh = lwY(lp, LY, 0.85, 1.05, 0.45);
+    return { light: "late", dof: 0, focus: add(m, 0, 0.8, 0), rafts: raftsAt(f), people: [...crew(f, "smile", 0, true), P("boatman", lwY(lp, LY, 0.3, 0.06, 0.45), "smile", 0, { onBoard: true, hw: [lwY(wh, LY, 0, 0, 0.16), lwY(wh, LY, 0, 0, -0.16)] })],
+      launch: { p: lp, yaw: LY }, ring: { c: [PX, STOP_Z - 8], r: 20, s: 0.2 },
+      cam: mv(s, f, { pos: add(m, -17.5, 7.2, 1.2), look: add(m, -3.4, -0.4, 0.9), fov: 54, roll: -0.03 }, { pos: add(m, -15.6, 6.6, 1.15), look: add(m, -3.4, -0.4, 0.9), fov: 52, roll: 0.02 }),
+      subjects: [["the crew", add(RAFT1, 0, 0.8, 0), 0.5], ["the boatman", head(lwY(lp, LY, 0.3, 0.06, 0.45)), 0.25]] }; },
+  // The worst injury? One broken arm.: aboard the launch, from above its side, Sgt. Rico sitting on the deck, his left arm in a
+  // white sling, alone and centred under his name tag (Lake Mead review 2: two men stood on the rail; the tag sat over both)
+  arm: (s, f) => { const lp: V3 = Lk(PX + 22, 0.02, STOP_Z - 34), R = lw(lp, -1.7, 0.08, 0.1);
+    return { light: "late", dof: 0.3, focus: add(R, 0, 0.6, 0), launch: { p: lp, yaw: Math.PI / 2 },
+      people: [P("rico", R, "smile", 0, { mode: "sit", seated: true, onBoard: true, noCast: true, sling: "#f4f1ea" })],
+      cam: mv(s, f, { pos: add(R, 1.15, 2.55, 1.2), look: add(R, 0, 0.36, -0.2), fov: 52, roll: 0.02 }, { pos: add(R, 1.1, 2.5, 1.15), look: add(R, 0, 0.36, -0.2), fov: 52, roll: -0.01 }),
+      subjects: [["Rico", add(R, 0, 0.72, 0), 0.25]] }; },
   // Then it was gone for over 50 years.: the fin's tip slipping under, rings spreading on the calm water
   gone: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -6.5 - 8 * u, -0.45, 0.05, { engines: TORN, prop: 0 });
     return { light: "lake", dof: 0, focus: Lk(PX, 0, STOP_Z - 12), plane: q, ring: { c: [PX, STOP_Z - 10], r: 14 + 18 * u, s: 0.9 }, rip: 0.6,
@@ -361,7 +371,7 @@ const WHIP = new Set(["fly", "drop", "speed", "sonar", "today", "town"]);
 export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { /** a pill's pointer down at the person it names (centred under it) */ tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const DARK = "#2f2a3a", RED = "#e0332e", BLUE = "#2f6fb0";
 export const ITEMS = (): Item[] => ([
@@ -370,7 +380,7 @@ export const ITEMS = (): Item[] => ([
   { key: "madison", kind: "pill", text: "CAPT. ROBERT MADISON", sub: "pilot", f0: W(4, "verdict"), f1: B("verdict"), y: 21, size: 70 },
   { key: "230", kind: "stamp", text: "230 MPH", f0: W(5, "230"), f1: B("speed"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "five", kind: "pill", text: "5 MEN", sub: "2 rafts", f0: W(7, "5"), f1: B("rafts2"), y: 12, size: 90 },
-  { key: "rico", kind: "pill", text: "SGT. FRANK RICO", sub: "broken arm", f0: W(7, "one"), f1: B("arm"), y: 21, size: 76 },
+  { key: "rico", kind: "pill", text: "SGT. FRANK RICO", sub: "broken arm", f0: W(7, "one"), f1: B("arm"), y: 21, size: 76, tail: true },
   { key: "50", kind: "stamp", text: "50+ YEARS", f0: W(8, "50"), f1: B("gone"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "2001", kind: "stamp", text: "2001", f0: W(9, "2001"), f1: B("sonar"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "280", kind: "stamp", text: "280 FT DOWN", f0: W(9, "280"), f1: B("found"), y: 21.5, rot: -3, bg: BLUE, fg: "#ffffff", size: 120 },
