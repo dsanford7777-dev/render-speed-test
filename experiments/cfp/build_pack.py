@@ -21,6 +21,11 @@ if os.path.isfile(os.path.join(folder, "coaches.csv")):     # the coach-of-the-y
     import coach
     coach.write_packs(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "full.json")):     # the full-data pack (no rankings, more data): build_pack_full.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pack_full
+    build_pack_full.write(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "norank.json")):     # the no-rankings pack: build_pack_norank.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_pack_norank
@@ -30,6 +35,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import hires
     hires.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import story
+    story.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas experiment: its evidence sheet is built by christmas.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
