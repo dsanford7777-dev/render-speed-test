@@ -1,9 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "90ffh7duNKw",
-    "action": "schedule",
-    "title": "The SEC Is No. 1. Who's No. 2? 3 of 4 AIs Changed Their Answer When We Asked Again #ai #shorts",
-    "publishAt": null
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
