@@ -17,7 +17,7 @@ Reply with ONE JSON object and nothing else, in this shape:
     {"bowl": "<bowl id>", "winner": "<team>", "loser": "<team>", "score": "<winner's points>-<loser's points>", "why": "<at most 20 words, with the results that decided it>"},
     ... one entry for each of the 36 bowls, most confident first ...
   ],
-  "upset_special": {"bowl": "<bowl id>", "team": "<the one team you picked to win that most people would not expect to win>", "why": "<at most 25 words>"},
+  "upset_special": {"bowl": "<bowl id>", "team": "<the one team you picked to win that most people, going by the records, would not expect to win>", "why": "<at most 25 words>"},
   "closest_game": {"bowl": "<the bowl you expect to be the closest game>", "why": "<at most 25 words>"},
   "how_i_picked": "<one or two sentences: what you weighed most heavily>",
   "summary": "<one sentence a TV host could read out to sum up your picks>"
