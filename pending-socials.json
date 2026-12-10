@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "NN-MtInGe5o",
+    "release": "CoachUMass-20261210-1959",
+    "asset": "CoachUMass.mp4",
+    "publishAt": "2026-12-12T22:00:00Z",
+    "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts",
+    "caption": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai\n\nUMass went 0-12 last year and 6-6 this year, and its coach, Joe Harasymiak, is one of the 11 finalists for college football's Eddie Robinson Coach of the Year award. We gave four AI models the 11 finalists, their records and every game, and asked them to rank all 11. Three times each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
