@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "ayNOJ-HJEag",
+    "action": "thumbnail",
+    "title": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai #shorts",
+    "file": "thumbs/covers/Bowls.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "l8ONQiPi26c",
+    "action": "thumbnail",
+    "title": "Grok Picked Every Bowl Game With Just 2 Scores #ai #shorts",
+    "file": "thumbs/covers/BowlsGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "a_pBxWJU_aQ",
+    "action": "thumbnail",
+    "title": "Claude Went Against 3 AIs on 5 Bowl Games #ai #shorts",
+    "file": "thumbs/covers/BowlsClaude.jpg"
   }
 ]
