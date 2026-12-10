@@ -48,11 +48,22 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the two scientists of 1983: a field hand in a plaid work shirt and a green cap; a geologist in a white lab coat, tie, beard, glasses
   // both scientists in white lab coats (they read as scientists); this one fair-haired with a moustache, a green tie
-  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a" }, 901, "sci1"),
-  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
-  // a visitor today (yellow visor, bright teal shirt: nothing like the channel mascot or the scientists), and a local in a work jacket and hat
-  tourist: who({ jacket: "#2ab0c8", pants: "#c8b48a", boots: "#e8e4dc", hat: "visor", cap: "#f2d23a", buttons: "#2ab0c8", skin: "#f0d2b0", shirt: "#f2f2f2" }, 903, "tourist"),
-  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4" }, 904, "local"),
+  // (both with a high hairline and the brows a little nearer the eyes: with the default the brows sat up on the hair and the
+  // fringe cut the tops of the eyes, the hair a cap with brows painted on it, Sinks review 6)
+  // (Sinks review 7: on his blond hair the default brows were near-black ink wedges slanting down to his nose over a grin, a
+  // smug or cross look: brows in his moustache's sandy brown, level, never a V)
+  sci1: who({ jacket: "#f2f2ec", pants: "#3a4a6a", boots: "#5a3a24", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a5a", buttons: "#c8c8c0", skin: "#f0d2b0", moustache: "#a87a44", shirt: "#e8dcc4", tie: "#2f6a3a", browCol: "#a87a44", browLevel: true }, 901, "sci1"),
+  sci2: who({ jacket: "#f2f2ec", pants: "#4a4a40", boots: "#4a3220", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4a30", beard: "#6a4a30", buttons: "#c8c8c0", skin: "#eec6a2", glasses: true, shirt: "#8ab0d0", tie: "#3a5a7a" }, 902, "sci2"),
+  // a visitor today: a straw sun hat and an orange holiday shirt (nothing like the channel mascot's red cap and blue jacket,
+  // nor the scientists' white coats, nor the local's brown); and a local in a work jacket and hat
+  // (brows kept under the straw brim: his grin raised them onto it, where they read as black bars on the hat)
+  tourist: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true }, 903, "tourist"),
+  local: who({ jacket: "#8a5a3a", pants: "#3a4a6a", boots: "#4a3020", hat: "cowboy", cap: "#5a4030", buttons: "#8a5a3a", skin: "#e8c4a0", moustache: "#7a6a5a", shirt: "#e8dcc4", hatLevel: true, browUnderBrim: true }, 904, "local"),
+  // an anonymous visitor at the Rise (shot 11 only, the trout's size cue): a purple jacket over grey trousers (a long purple
+  // dress read as a robe), dark hair; drawn in profile, turned to the fish and pointing down at them
+  // (Sinks review 6: in profile his one eye sat on the fringe's edge and the ">" nose in front of it read as a second,
+  // squinting eye, a wink; now a high hairline, the brow on his forehead and the nose a bump past his outline)
+  visitor: who({ jacket: "#7a4aa0", pants: "#5a5a66", boots: "#3a2a20", hat: "hair", hair: "#4a3020", buttons: "#d8c8e8", skin: "#f2d0ae", noParting: true, hairTop: 0.15, browY: 15, noseOut: true }, 905, "visitor"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -72,6 +83,8 @@ export class SkWorld {
   private canyon: CanyonSet; private room: RoomSet;
   private grass: Grass;
   private puffs: THREE.Sprite[] = [];
+  /** where the shot's people stand (the grass is cut low round their feet) */
+  private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -85,7 +98,12 @@ export class SkWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.canyon = buildCanyon(); this.room = buildRoom();
     R.add(this.canyon.group, this.room.group);
-    this.grass = new Grass(this.canyon.group, this.canyon.turf, 0.8);
+    // the grass is sunk into the ground round everyone's feet (the shot's people), shortest under their soles and back to
+    // full height a metre out: tall blades in front of a figure cut his legs off above the feet (Sinks review 6)
+    const turf = this.canyon.turf;
+    this.grass = new Grass(this.canyon.group, (x, z) => { const y = turf(x, z); if (y === null) return null; let sink = 0;
+      for (const p of this.feet) { const d = Math.hypot(x - p[0], z - p[2]); if (d < 1.4) sink = Math.max(sink, 0.6 * (1 - Math.min(1, Math.max(0, (d - 0.55) / 0.85))) ** 2); }
+      return y - sink; }, 0.8);
     const puffT = puffTex();
     for (let i = 0; i < 60; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
   }
@@ -119,25 +137,34 @@ export class SkWorld {
     // ---------------- the sets ----------------
     const C = this.canyon;
     C.group.visible = set === "canyon"; this.room.group.visible = set === "room";
-    if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.grass.update(cam);
+    if (set === "canyon") { C.skies.day.visible = light !== "canyonlate"; C.skies.dusk.visible = light === "canyonlate"; this.feet = (st.people ?? []).map((q) => q.p); this.grass.update(cam);
       const flood = !!st.flood, ox = SET.canyon[0];
       // the river: its flow, its level, the dye in it; the Rise: its dye bloom
-      C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.8 : 1;
-      C.river.position.y = flood ? FLOOD_Y : WATER_Y;
-      const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0);
+      C.water.U.uTime.value = t; C.water.U.uSun.value.copy(sunDir); C.water.U.uMud.value = flood ? 1 : 0; C.water.U.uFlow.value = flood ? 3.2 : 1.6; C.water.U.uAmp.value = flood ? 1.0 : 1; // (Sinks review 7: at 1.8 the flood's crests stood up as stacked steps)
+      C.river.position.y = WATER_Y; C.river.visible = !flood; void FLOOD_Y;
+      const dy = st.dye; C.water.U.uDye.value.set(dy ? dy.z0 : 0, dy ? dy.front : 0, dy ? dy.a : 0, 0); C.water.U.uDyeP.value.set(dy?.from ? ox + dy.from[0] : 0, dy?.from ? dy.from[1] : 0, dy?.from ? 1 : 0, 0);
       C.rise.U.uTime.value = t; C.rise.U.uSun.value.copy(sunDir); const dr = st.dyeR; C.rise.U.uDyeR.value.set(ox + RISE[0] + (dr?.dx ?? 0), RISE[2] + (dr?.dz ?? 0), dr ? dr.r : 1, dr ? dr.a : 0);
       C.flowT[0].offset.y = -t * 1.4; C.flowT[1].offset.y = -t * 1.1; C.over.visible = flood; (C.spill.material as THREE.MeshBasicMaterial).opacity = flood ? 0.98 : 0.9;
       // the water dropping into the cave carries the dye too, once the dye has reached the mouth (one body of water, one colour)
-      { const dIn = dy && dy.a > 0 && dy.front > CAVE.z - 2 ? dy.a : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
+      { const dIn = dy && dy.a > 0 ? dy.a * Math.max(0, Math.min(1, (dy.front - (CAVE.z - 6)) / 4)) : 0; (C.spill.material as THREE.MeshBasicMaterial).color.setRGB(1, 1 - 0.62 * dIn, 1 - 0.5 * dIn); }
       (C.outlet.material as THREE.MeshBasicMaterial).color.setRGB(...((dr && dr.a > 0.2 ? [1, 0.55 + 0.45 * (1 - dr.a), 0.6 + 0.4 * (1 - dr.a)] : [1, 1, 1]) as [number, number, number]));
-      // the trout: slow circles at different depths in the Rise, each its own pace
-      C.trout.forEach((m, i) => { const a = t * (0.12 + 0.05 * (i % 4)) * (i % 2 ? 1 : -1) + i * 2.1, r = 2.5 + (i * 1.37) % (RISE_R - 4), x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
-        m.position.set(x, RISE_Y - 0.3 - 0.25 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, -(a + (i % 2 ? Math.PI / 2 : -Math.PI / 2)) + 0.12 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
-      // a close look at the trout: three of them swim slowly through the middle of the shot, side by side
-      // (a close look: five big trout together under the deck's rail, none at the frame's edges; the rest of the pool's fish are left out)
-      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 5) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, hd = 0.5 + 0.25 * i, x = tx + (i - 2) * 0.38 + 0.15 * Math.sin(t * 0.35 + i), z = tz + ((i * 0.618) % 1 - 0.5) * 0.55 + 0.12 * Math.sin(t * 0.9 + i);
-        m.position.set(x, ty - 0.05 - 0.04 * (i % 3), z); m.rotation.set(-Math.PI / 2, 0, Math.PI - hd * 0.25 + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(1.3 + 0.12 * (i % 3)); });
+      // the trout: slow circles in the Rise, nose first. Nothing swims through anything (Sinks review 5, shot 15): the fish
+      // keep to five rings 1.8 m apart (wider than a fish plus the sag of its length across the ring), the fish on one ring
+      // all turn together at the same pace, evenly spaced round it, and all of them swim at one depth (a deeper fish seen
+      // from a low camera slid across the others' rings on screen)
+      C.trout.forEach((m, i) => { const k = i % 5, slot = Math.floor(i / 5), nk = k === 0 ? 3 : 2, dir = k % 2 ? 1 : -1;
+        const a = dir * t * (0.1 + 0.025 * k) + (slot * 2 * Math.PI) / nk + k * 1.3, r = 3.2 + 1.8 * k, x = ox + RISE[0] + Math.cos(a) * r, z = RISE[2] + Math.sin(a) * r;
+        // the texture's head is at its -x end: the fish's -x axis points along its way round
+        m.position.set(x, RISE_Y - 0.35, z); m.rotation.set(-Math.PI / 2, 0, -(a + dir * Math.PI / 2) + Math.PI + 0.1 * Math.sin(t * 3 + i)); m.scale.setScalar(2.6 + 0.6 * ((i * 7) % 3)); });
+      // a close look at the trout: three side by side under the deck's rail, all nosing the same way, each a clear fish-width
+      // from the next (laid out across their heading, so their slow drift, all in step, never lays one over another: Sinks
+      // review 5)
+      if (st.troutAt) C.trout.forEach((m, i) => { if (i >= 3) { m.visible = false; return; } m.visible = true; const [tx, ty, tz] = st.troutAt!, th = 0.25, hx = Math.cos(th), hz = Math.sin(th), nx = -hz, nz = hx;
+        const along = [-0.12, 0.2, -0.05][i] + 0.1 * Math.sin(t * 0.35), across = (i - 1) * 0.62, x = tx + hx * along + nx * across, z = tz + hz * along + nz * across;
+        m.position.set(x, ty - 0.06, z); m.rotation.set(-Math.PI / 2, 0, Math.PI - th + 0.04 * Math.sin(t * 3 + i)); m.scale.setScalar(1.7 + 0.1 * (i % 2)); });
       else C.trout.forEach((m) => (m.visible = true));
+      // (seen through the dye, the trout take its red: Sinks review 8, fish inside the bloom, not lying on top of it)
+      { const k = dr && dr.a > 0 ? Math.min(1, dr.r / 10) * dr.a : 0; (C.trout[0].material as THREE.MeshBasicMaterial).color.setRGB(0.95 - 0.1 * k, 0.97 - 0.55 * k, 0.9 - 0.5 * k); }
       C.outlet.visible = !st.noOutlet;
       // the dye jug: held tipped over the water, a red stream from its mouth to the surface
       const jg = st.jug; C.jug.visible = !!jg; C.pour.visible = !!jg?.pour;
@@ -156,9 +183,10 @@ export class SkWorld {
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
+    // no blinks: a review still that lands on a blink reads as shut, bored eyes (Sinks review 3, shot 12)
+    const blink = (seed: number) => { void seed; return 0; };
     const riders: Person3[] = [];
-    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
@@ -177,8 +205,9 @@ export class SkWorld {
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose, expr: q.expr, blink: bl, light: lt, seed: w.seed }));
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry }));
+        const pw = q.side.point, py = pw ? onCard(V(...pw)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
@@ -193,7 +222,7 @@ export class SkWorld {
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.ride ? q.ride.tilt ?? 0 : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air && !q.ride; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      act.caster.visible = !q.air && !q.ride && !q.noCast; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, L.sunI <= 0 || LAMPLIT.has(light) ? Math.atan2(key[0] - q.p[0], key[2] - q.p[2]) : Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
@@ -242,7 +271,7 @@ export class SkWorld {
         for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
-      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true })); }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "canyon" ? canyonY(x - SET.canyon[0], z) : -1e9;
     // nobody stands in the river or the Rise
     if (set === "canyon") for (const q of this.lastPeople) { const x = q.p[0] - SET.canyon[0], z = q.p[2]; if ((z < RIB.z + 3 && Math.abs(x - riverX(z)) < RIVER_HW - 0.3) || Math.hypot(x - RISE[0], z - RISE[2]) < RISE_R - 0.5) out.push(`${q.name}: standing in the water`); }

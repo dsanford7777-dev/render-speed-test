@@ -1,0 +1,112 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "e169572e83aa708abecff165b7ca3b687bb399d8581f0ca44a9a12f1e6003c1a",
+ "asked_at": "2026-12-09T02:32:36Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Only undefeated FBS team at 13-0, Big 12 champion, 4-0 against winning FBS teams.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"SEC champion at 12-1 with 6-1 record against winning FBS teams and +379 point differential.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"ACC champion at 12-1, 6-1 against winning FBS teams, avenged only loss in title game.\"},\n    {\"seed\": 4, \"team\": \"Indiana\", \"why\": \"Big Ten champion at 11-2, 5-2 against winning FBS teams with a .575 schedule.\"},\n    {\"seed\": 5, \"team\": \"Notre Dame\", \"why\": \"11-1 with win over Miami; only loss came by four points at 10-2 BYU.\"},\n    {\"seed\": 6, \"team\": \"Miami\", \"why\": \"11-2 against a .667 schedule, beat Wake Forest, and lost close to Notre Dame and Wake.\"},\n    {\"seed\": 7, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost by one point to Utah.\"},\n    {\"seed\": 8, \"team\": \"BYU\", \"why\": \"10-2 with wins over Notre Dame and Arizona against a .598 strength of schedule.\"},\n    {\"seed\": 9, \"team\": \"Tennessee\", \"why\": \"10-2 in the SEC with a 4-1 record against winning FBS teams, including Alabama.\"},\n    {\"seed\": 10, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with a .662 schedule and 7-3 record against winning FBS teams.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 Big Ten contender, 4-1 against winning FBS teams, allowed only 141 points.\"},\n    {\"seed\": 12, \"team\": \"New Mexico\", \"why\": \"11-2 Mountain West champion, 4-2 against winning FBS teams, .556 strength of schedule.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion with 4-1 winning-FBS record, edged out by New Mexico's stronger schedule.\"},\n    {\"team\": \"UTSA\", \"why\": \"11-2 American champion with 5-2 winning-FBS record, hurt by a 60-29 loss at Florida Atlantic.\"},\n    {\"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up, 2-2 against winning FBS teams, hurt by a 45-10 loss to USC.\"},\n    {\"team\": \"USC\", \"why\": \"9-3 with five winning-FBS victories and .622 schedule, but three losses kept them just outside.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"This bracket keeps all automatic-bid rules by including the four power-conference champions, top Group of Six champion New Mexico, and top-12 independent Notre Dame.\",\n  \"what_decided_it\": \"Between similar teams, I weighed strength of schedule, record against winning FBS opponents, and conference championship results most heavily.\",\n  \"hardest_call\": \"Choosing New Mexico over Boise State and UTSA for the final spot was the closest call, settled by New Mexico's .556 schedule and competitive 14-6 road loss at Oklahoma.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia's dominant +379 point differential, 6-1 record against winning FBS teams, and SEC championship form make them the most complete team.\",\n  \"summary\": \"Undefeated Utah leads the 2026 playoff field as the top seed alongside power champions Georgia, Wake Forest, and Indiana, while 11-2 New Mexico claims the Group of Six bid.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Only undefeated FBS team at 13-0, Big 12 champion, 4-0 against winning FBS teams."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "SEC champion at 12-1 with 6-1 record against winning FBS teams and +379 point differential."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "ACC champion at 12-1, 6-1 against winning FBS teams, avenged only loss in title game."
+   },
+   {
+    "seed": 4,
+    "team": "Indiana",
+    "why": "Big Ten champion at 11-2, 5-2 against winning FBS teams with a .575 schedule."
+   },
+   {
+    "seed": 5,
+    "team": "Notre Dame",
+    "why": "11-1 with win over Miami; only loss came by four points at 10-2 BYU."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "11-2 against a .667 schedule, beat Wake Forest, and lost close to Notre Dame and Wake."
+   },
+   {
+    "seed": 7,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost by one point to Utah."
+   },
+   {
+    "seed": 8,
+    "team": "BYU",
+    "why": "10-2 with wins over Notre Dame and Arizona against a .598 strength of schedule."
+   },
+   {
+    "seed": 9,
+    "team": "Tennessee",
+    "why": "10-2 in the SEC with a 4-1 record against winning FBS teams, including Alabama."
+   },
+   {
+    "seed": 10,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with a .662 schedule and 7-3 record against winning FBS teams."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 Big Ten contender, 4-1 against winning FBS teams, allowed only 141 points."
+   },
+   {
+    "seed": 12,
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion, 4-2 against winning FBS teams, .556 strength of schedule."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion with 4-1 winning-FBS record, edged out by New Mexico's stronger schedule."
+   },
+   {
+    "team": "UTSA",
+    "why": "11-2 American champion with 5-2 winning-FBS record, hurt by a 60-29 loss at Florida Atlantic."
+   },
+   {
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up, 2-2 against winning FBS teams, hurt by a 45-10 loss to USC."
+   },
+   {
+    "team": "USC",
+    "why": "9-3 with five winning-FBS victories and .622 schedule, but three losses kept them just outside."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "This bracket keeps all automatic-bid rules by including the four power-conference champions, top Group of Six champion New Mexico, and top-12 independent Notre Dame.",
+  "what_decided_it": "Between similar teams, I weighed strength of schedule, record against winning FBS opponents, and conference championship results most heavily.",
+  "hardest_call": "Choosing New Mexico over Boise State and UTSA for the final spot was the closest call, settled by New Mexico's .556 schedule and competitive 14-6 road loss at Oklahoma.",
+  "champion": "Georgia",
+  "champion_why": "Georgia's dominant +379 point differential, 6-1 record against winning FBS teams, and SEC championship form make them the most complete team.",
+  "summary": "Undefeated Utah leads the 2026 playoff field as the top seed alongside power champions Georgia, Wake Forest, and Indiana, while 11-2 New Mexico claims the Group of Six bid."
+ },
+ "input_tokens": 52859,
+ "output_tokens": 4134,
+ "usd": 0.0441,
+ "raw_usage": {
+  "completion_tokens": 4134,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3184
+  },
+  "prompt_tokens": 52859,
+  "total_tokens": 56993
+ },
+ "seconds": 21.5
+}

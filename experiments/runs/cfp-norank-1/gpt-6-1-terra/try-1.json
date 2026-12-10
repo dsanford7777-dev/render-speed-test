@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "e169572e83aa708abecff165b7ca3b687bb399d8581f0ca44a9a12f1e6003c1a",
+ "asked_at": "2026-12-09T02:32:36Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Utah\",\"why\":\"Perfect 13-0 champion with four wins over winning teams, elite schedule, and a championship victory over Texas Tech.\"},{\"seed\":2,\"team\":\"Georgia\",\"why\":\"SEC champion at 12-1, with six wins over winning teams and the strongest opponent quality among contenders.\"},{\"seed\":3,\"team\":\"Wake Forest\",\"why\":\"ACC champion at 12-1, with six winning-team victories and a title-game win over Miami.\"},{\"seed\":4,\"team\":\"Notre Dame\",\"why\":\"11-1 independent with wins over Miami, Wisconsin, and SMU; only loss came narrowly at BYU.\"},{\"seed\":5,\"team\":\"Miami\",\"why\":\"11-2 with an undefeated conference schedule, a road win over Wake Forest, and the field's strongest opponent record.\"},{\"seed\":6,\"team\":\"Texas Tech\",\"why\":\"11-2 with six wins over winning teams, strong schedule metrics, and a one-point championship loss to Utah.\"},{\"seed\":7,\"team\":\"Indiana\",\"why\":\"Big Ten champion at 11-2, with five winning-team victories and a dominant scoring margin.\"},{\"seed\":8,\"team\":\"Texas\",\"why\":\"10-3 with the strongest schedule, seven wins over winning teams, and victories over Tennessee, Ohio State, and UTSA.\"},{\"seed\":9,\"team\":\"BYU\",\"why\":\"10-2 with a head-to-head win over Notre Dame and wins over Arizona, Kansas, Cincinnati, and Utah State.\"},{\"seed\":10,\"team\":\"Tennessee\",\"why\":\"10-2 with four wins over winning teams, including Alabama, LSU, and Kentucky, despite losses to Texas and South Carolina.\"},{\"seed\":11,\"team\":\"New Mexico\",\"why\":\"11-2 Mountain West champion with wins over Oklahoma and North Dakota State, plus a decisive championship-game victory.\"},{\"seed\":12,\"team\":\"Boise State\",\"why\":\"11-2 Pac-12 champion with wins over Oregon State, Memphis, Western Michigan, and two victories over San Diego State.\"}],\"champion\":\"Utah\",\"champion_why\":\"Utah is undefeated, owns four wins over winning teams, and defeated both BYU and Texas Tech during a perfect championship season.\",\"first_four_out\":[{\"team\":\"Iowa\",\"why\":\"10-2 with four wins over winning teams, but its schedule and overall résumé trail the selected field.\"},{\"team\":\"USC\",\"why\":\"9-3 with five winning-team victories and strong schedule strength, but three losses prevented selection.\"},{\"team\":\"Oregon\",\"why\":\"8-4 defeated Boise State, USC, Ohio State, and Washington, yet accumulated too many losses.\"},{\"team\":\"Oklahoma\",\"why\":\"8-4 owns wins over Texas and New Mexico, but its four losses outweighed its strong schedule.\"}],\"followed_automatic_bid_rules\":true,\"hardest_call\":\"Iowa versus Boise State was closest. Boise State's conference championship and stronger record outweighed Iowa's quality wins and defensive profile.\",\"rules_note\":\"The field keeps every real automatic-bid requirement: all four power-conference champions, the top Group of Six champion, and Notre Dame are included.\",\"summary\":\"Utah leads a field featuring every automatic qualifier, three unbeaten or near-perfect champions, and a deep mix of elite résumés.\" ,\"what_decided_it\":\"I weighed conference championships, record quality, strength of schedule, wins over winning teams, and head-to-head results most heavily when comparing similar teams.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Perfect 13-0 champion with four wins over winning teams, elite schedule, and a championship victory over Texas Tech."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "SEC champion at 12-1, with six wins over winning teams and the strongest opponent quality among contenders."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "ACC champion at 12-1, with six winning-team victories and a title-game win over Miami."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "11-1 independent with wins over Miami, Wisconsin, and SMU; only loss came narrowly at BYU."
+   },
+   {
+    "seed": 5,
+    "team": "Miami",
+    "why": "11-2 with an undefeated conference schedule, a road win over Wake Forest, and the field's strongest opponent record."
+   },
+   {
+    "seed": 6,
+    "team": "Texas Tech",
+    "why": "11-2 with six wins over winning teams, strong schedule metrics, and a one-point championship loss to Utah."
+   },
+   {
+    "seed": 7,
+    "team": "Indiana",
+    "why": "Big Ten champion at 11-2, with five winning-team victories and a dominant scoring margin."
+   },
+   {
+    "seed": 8,
+    "team": "Texas",
+    "why": "10-3 with the strongest schedule, seven wins over winning teams, and victories over Tennessee, Ohio State, and UTSA."
+   },
+   {
+    "seed": 9,
+    "team": "BYU",
+    "why": "10-2 with a head-to-head win over Notre Dame and wins over Arizona, Kansas, Cincinnati, and Utah State."
+   },
+   {
+    "seed": 10,
+    "team": "Tennessee",
+    "why": "10-2 with four wins over winning teams, including Alabama, LSU, and Kentucky, despite losses to Texas and South Carolina."
+   },
+   {
+    "seed": 11,
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion with wins over Oklahoma and North Dakota State, plus a decisive championship-game victory."
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion with wins over Oregon State, Memphis, Western Michigan, and two victories over San Diego State."
+   }
+  ],
+  "champion": "Utah",
+  "champion_why": "Utah is undefeated, owns four wins over winning teams, and defeated both BYU and Texas Tech during a perfect championship season.",
+  "first_four_out": [
+   {
+    "team": "Iowa",
+    "why": "10-2 with four wins over winning teams, but its schedule and overall résumé trail the selected field."
+   },
+   {
+    "team": "USC",
+    "why": "9-3 with five winning-team victories and strong schedule strength, but three losses prevented selection."
+   },
+   {
+    "team": "Oregon",
+    "why": "8-4 defeated Boise State, USC, Ohio State, and Washington, yet accumulated too many losses."
+   },
+   {
+    "team": "Oklahoma",
+    "why": "8-4 owns wins over Texas and New Mexico, but its four losses outweighed its strong schedule."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "hardest_call": "Iowa versus Boise State was closest. Boise State's conference championship and stronger record outweighed Iowa's quality wins and defensive profile.",
+  "rules_note": "The field keeps every real automatic-bid requirement: all four power-conference champions, the top Group of Six champion, and Notre Dame are included.",
+  "summary": "Utah leads a field featuring every automatic qualifier, three unbeaten or near-perfect champions, and a deep mix of elite résumés.",
+  "what_decided_it": "I weighed conference championships, record quality, strength of schedule, wins over winning teams, and head-to-head results most heavily when comparing similar teams."
+ },
+ "input_tokens": 44930,
+ "output_tokens": 1715,
+ "usd": 0.0033,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 44800
+  },
+  "total_tokens": 46645,
+  "output_tokens": 1715,
+  "input_tokens": 44930,
+  "output_tokens_details": {
+   "reasoning_tokens": 982
+  }
+ },
+ "seconds": 99.3
+}

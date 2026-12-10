@@ -1,0 +1,51 @@
+player,team,espn_game_id,date,site,opponent,opponent_record,result,team_points,opponent_points,overtime,title_game,pass_cmp,pass_att,pass_yds,pass_td,pass_int,times_sacked,rush_att,rush_yds,rush_td,rec,rec_yds,rec_td
+Devon Dampier,Utah,401856768,2026-09-03,home,Idaho,not FBS,W,66,14,,,13,18,176,3,0,0,6,31,0,,,
+Devon Dampier,Utah,401856670,2026-09-12,home,Arkansas,4-8,W,43,10,,,18,24,261,2,1,1,11,49,2,,,
+Devon Dampier,Utah,401856801,2026-09-19,home,Utah State,5-7,W,33,0,,,22,32,253,2,0,1,10,34,0,,,
+Devon Dampier,Utah,401856816,2026-09-26,away,Iowa State,6-6,W,31,17,,,18,27,206,2,0,1,7,21,0,,,
+Devon Dampier,Utah,401856827,2026-10-10,home,Kansas,4-8,W,41,24,,,23,30,238,3,1,3,17,71,1,,,
+Devon Dampier,Utah,401856833,2026-10-17,away,Colorado,5-7,W,27,24,,,24,41,278,3,2,3,8,-8,0,,,
+Devon Dampier,Utah,401856837,2026-10-24,home,Houston,9-3,W,21,13,,,18,26,204,0,2,1,15,150,2,,,
+Devon Dampier,Utah,401856848,2026-10-31,away,Cincinnati,6-6,W,49,25,,,22,29,260,3,1,0,9,45,0,,,
+Devon Dampier,Utah,401856849,2026-11-07,home,BYU,10-2,W,28,20,,,14,26,177,2,0,3,20,89,2,,,
+Devon Dampier,Utah,401856864,2026-11-14,away,Arizona,9-3,W,40,39,,,13,25,204,2,1,2,14,100,2,,,
+Devon Dampier,Utah,401856872,2026-11-21,away,TCU,5-7,W,38,17,,,18,28,278,2,0,4,21,62,2,,,
+Devon Dampier,Utah,401856880,2026-11-27,home,West Virginia,5-7,W,52,28,,,17,21,393,5,0,1,8,29,0,,,
+Devon Dampier,Utah,401869533,2026-12-04,neutral,Texas Tech,11-2,W,34,33,,Edward Jones Big 12 Championship,23,40,401,4,1,7,25,94,1,,,
+Gio Lopez,Wake Forest,401858204,2026-09-03,home,Akron,2-10,W,38,16,,,21,32,350,3,0,0,7,39,0,,,
+Gio Lopez,Wake Forest,401858224,2026-09-12,away,Purdue,3-9,W,38,36,2OT,,16,27,225,1,0,2,14,58,2,,,
+Gio Lopez,Wake Forest,401858226,2026-09-18,home,Miami,11-2,L,20,33,,,29,46,312,3,1,3,7,-8,0,,,
+Gio Lopez,Wake Forest,401858243,2026-09-26,away,Louisville,8-4,W,30,27,,,12,19,225,1,0,3,8,15,0,,,
+Gio Lopez,Wake Forest,401858251,2026-10-03,home,Stanford,7-5,W,57,3,,,20,27,265,2,0,1,12,88,3,,,
+Gio Lopez,Wake Forest,401858260,2026-10-10,away,NC State,5-7,W,38,14,,,26,33,303,3,0,1,8,10,1,,,
+Gio Lopez,Wake Forest,401858269,2026-10-17,away,California,4-8,W,41,7,,,16,23,267,4,0,0,8,51,0,,,
+Gio Lopez,Wake Forest,401858284,2026-10-31,home,Virginia,7-5,W,51,7,,,13,21,229,1,0,2,13,64,0,,,
+Gio Lopez,Wake Forest,401858301,2026-11-14,away,SMU,7-5,W,49,7,,,14,25,201,1,0,1,8,34,2,,,
+Gio Lopez,Wake Forest,401858310,2026-11-21,away,Georgia Tech,3-9,W,50,29,,,17,22,324,2,0,0,5,18,2,,,
+Gio Lopez,Wake Forest,401858312,2026-11-28,home,Duke,7-5,W,31,7,,,13,22,216,2,0,3,12,39,1,,,
+Gio Lopez,Wake Forest,401858318,2026-12-05,neutral,Miami,11-2,W,34,31,,ACC Championship,13,19,206,2,1,2,16,82,1,,,
+Darian Mensah,Miami,401858206,2026-09-04,away,Stanford,7-5,W,45,6,,,27,30,401,5,0,0,1,5,0,,,
+Darian Mensah,Miami,401858213,2026-09-10,home,Florida A&M,not FBS,W,77,7,,,14,15,252,3,0,0,2,21,0,,,
+Darian Mensah,Miami,401858226,2026-09-18,away,Wake Forest,12-1,W,33,20,,,30,34,220,3,0,1,2,5,0,,,
+Darian Mensah,Miami,401858238,2026-09-26,home,Central Michigan,6-6,W,52,3,,,23,27,338,3,0,1,4,21,1,,,
+Darian Mensah,Miami,401858249,2026-10-03,away,Clemson,8-4,W,41,13,,,18,27,227,1,0,2,3,27,1,,,
+Darian Mensah,Miami,401858263,2026-10-17,home,Florida State,5-7,W,43,35,2OT,,23,34,326,3,1,1,3,6,0,,,
+Darian Mensah,Miami,401858274,2026-10-24,home,Pittsburgh,6-6,W,52,23,,,31,37,387,4,0,3,5,-12,0,,,
+Darian Mensah,Miami,401858282,2026-10-31,away,North Carolina,6-6,W,38,35,,,22,29,274,3,0,1,4,36,0,,,
+Darian Mensah,Miami,401858291,2026-11-07,away,Notre Dame,11-1,L,24,31,,,24,43,269,3,1,2,11,28,0,,,
+Darian Mensah,Miami,401858296,2026-11-14,home,Duke,7-5,W,36,25,,,30,41,382,1,0,0,4,7,0,,,
+Darian Mensah,Miami,401858302,2026-11-21,home,Virginia Tech,6-6,W,28,20,,,25,37,241,0,2,2,7,24,0,,,
+Darian Mensah,Miami,401858311,2026-11-28,home,Boston College,5-7,W,45,11,,,29,40,431,5,0,1,2,-4,0,,,
+Darian Mensah,Miami,401858318,2026-12-05,neutral,Wake Forest,12-1,L,31,34,,ACC Championship,28,32,222,2,0,1,7,28,0,,,
+Jeremiah Smith,Ohio State,401858432,2026-09-05,home,Ball State,3-9,W,56,3,,,,,,,,,1,5,0,8,151,2
+Jeremiah Smith,Ohio State,401856682,2026-09-12,away,Texas,10-3,L,23,24,,,,,,,,,0,0,0,8,164,1
+Jeremiah Smith,Ohio State,401858454,2026-09-19,home,Kent State,3-9,W,59,3,,,,,,,,,0,0,0,5,85,0
+Jeremiah Smith,Ohio State,401858465,2026-09-26,home,Illinois,6-6,W,42,19,,,,,,,,,0,0,0,12,217,4
+Jeremiah Smith,Ohio State,401858473,2026-10-03,away,Iowa,10-2,W,31,14,,,,,,,,,0,0,0,11,206,2
+Jeremiah Smith,Ohio State,401858483,2026-10-10,home,Maryland,4-8,W,45,16,,,,,,,,,0,0,0,4,93,2
+Jeremiah Smith,Ohio State,401858488,2026-10-17,away,Indiana,11-2,W,19,15,,,,,,,,,1,2,0,4,68,1
+Jeremiah Smith,Ohio State,401858509,2026-10-31,away,USC,9-3,L,18,30,,,,,,,,,0,0,0,10,83,1
+Jeremiah Smith,Ohio State,401858514,2026-11-07,home,Oregon,8-4,L,28,41,,,,,,,,,0,0,0,7,133,1
+Jeremiah Smith,Ohio State,401858522,2026-11-14,home,Northwestern,7-5,W,28,19,,,,,,,,,0,0,0,11,117,1
+Jeremiah Smith,Ohio State,401858531,2026-11-21,away,Nebraska,7-5,L,28,31,,,,,,,,,0,0,0,6,165,2
+Jeremiah Smith,Ohio State,401858540,2026-11-28,home,Michigan,6-6,W,45,0,,,,,,,,,0,0,0,8,90,3

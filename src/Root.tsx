@@ -1,4 +1,5 @@
 import { BannerArt, AvatarArt } from "./videos/brand/Brand";
+import { SponsorPreview, SPONSOR_PREVIEW_FRAMES } from "./videos/shared/SponsorSpot";
 import React from "react";
 import { Composition, Freeze, useCurrentFrame } from "remotion";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
@@ -42,6 +43,7 @@ import { Bomber, BOMBER_FRAMES } from "./videos/bomber/Bomber";
 import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
 import { Sinks, SINKS_FRAMES } from "./videos/sinks/Sinks";
+import { LakeMead, LAKEMEAD_FRAMES } from "./videos/lakemead/LakeMead";
 import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
 import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownGpt";
 import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
@@ -51,7 +53,11 @@ import { Montreal, MONTREAL_FRAMES } from "./videos/montreal/Montreal";
 import { ShowdownGemini, SHOWDOWN_GEMINI_FRAMES } from "./videos/showdowngemini/ShowdownGemini";
 import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
 import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
+import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
+import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
+import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
+import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -122,6 +128,7 @@ const BomberPadded = padded(Bomber);
 const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
 const SinksPadded = padded(Sinks);
+const LakeMeadPadded = padded(LakeMead);
 const ShowdownPadded = padded(Showdown);
 const ShowdownGptPadded = padded(ShowdownGpt);
 const ShowdownGrokPadded = padded(ShowdownGrok);
@@ -131,7 +138,11 @@ const MontrealPadded = padded(Montreal);
 const ShowdownGeminiPadded = padded(ShowdownGemini);
 const NoonsPadded = padded(Noons);
 const BusesPadded = padded(Buses);
+const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
+const CraterPadded = padded(Crater);
+const ClarkPadded = padded(Clark);
+const CfpPadded = padded(Cfp);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -173,6 +184,8 @@ export const Root: React.FC = () => (<>
   <Composition id="BridgeShortPadded" component={BridgeShortPadded} durationInFrames={BRIDGE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Banner" component={BannerArt} durationInFrames={3} fps={30} width={2560} height={1440} />
   <Composition id="Avatar" component={AvatarArt} durationInFrames={3} fps={30} width={800} height={800} />
+  <Composition id="SponsorPreview" component={SponsorPreview} durationInFrames={SPONSOR_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SponsorPreviewPadded" component={SponsorPreview} durationInFrames={SPONSOR_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Fahrenheit" component={FahrenheitShort} durationInFrames={FAHRENHEIT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="FahrenheitPadded" component={FahrenheitPadded} durationInFrames={FAHRENHEIT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DST" component={DSTShort} durationInFrames={DST_FRAMES} fps={30} width={1080} height={1920} />
@@ -248,6 +261,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WindRiverPadded" component={WindRiverPadded} durationInFrames={WINDRIVER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Sinks" component={Sinks} durationInFrames={SINKS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="SinksPadded" component={SinksPadded} durationInFrames={SINKS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="LakeMead" component={LakeMead} durationInFrames={LAKEMEAD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LakeMeadPadded" component={LakeMeadPadded} durationInFrames={LAKEMEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownGpt" component={ShowdownGpt} durationInFrames={SHOWDOWN_GPT_FRAMES} fps={30} width={1080} height={1920} />
@@ -266,8 +281,16 @@ export const Root: React.FC = () => (<>
   <Composition id="NoonsPadded" component={NoonsPadded} durationInFrames={NOONS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Buses" component={Buses} durationInFrames={BUSES_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BusesPadded" component={BusesPadded} durationInFrames={BUSES_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Colvin" component={Colvin} durationInFrames={COLVIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ColvinPadded" component={ColvinPadded} durationInFrames={COLVIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="UncleSam" component={UncleSam} durationInFrames={UNCLESAM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="UncleSamPadded" component={UncleSamPadded} durationInFrames={UNCLESAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Crater" component={Crater} durationInFrames={CRATER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />

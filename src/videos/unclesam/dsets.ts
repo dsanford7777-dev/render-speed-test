@@ -8,8 +8,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { dirtTex } from "../bridge/scenery";
 import { M, noInk, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, yardY, SHOP, DIRT, CAMP, ROOM, EASEL, MAP, ROSTRUM } from "./place";
-import { rep, usSkyTex, meadowTex, signTex, posterTex, boardTex, PageKind, flagTex } from "./dpaint";
+import { SET, yardY, SHOP, DIRT, CAMP, ROOM, EASEL, MAP, ROSTRUM, RACK } from "./place";
+import { rep, usSkyTex, meadowTex, signTex, posterTex, boardTex, PageKind, PosterStage, flagTex } from "./dpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 /** a sky all the way round with a lid in its top colour (checklist: skies are closed) */
@@ -32,7 +32,7 @@ const pane = (G: THREE.Object3D, x: number, y: number, z: number, w: number, h: 
 export const BLOCKS: [number, number, number, number][] = [];
 
 // =====================================================================================================================
-export type YardSet = { group: THREE.Group; turf: (x: number, z: number) => number | null };
+export type YardSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; rack: THREE.Group };
 export function buildYard(): YardSet {
   const G = new THREE.Group(), b = new Batch();
   // ---- the ground: fine sheets round the packing house and the camp, a coarse one out to the horizon ----
@@ -44,6 +44,22 @@ export function buildYard(): YardSet {
   const dm = lam("usDirt", () => ({ map: rep(dirtTex("usDirtT", "#a88a62", false), 6, 6), color: "#e8dcc4" }));
   { const m = new THREE.Mesh(sheet(DIRT.x0, DIRT.x1, DIRT.z0, DIRT.z1 + 0.5, 120, 80, (x, z) => yardY(x, z) + 0.02, 1), dm); m.receiveShadow = true; G.add(m); }
   { const m = new THREE.Mesh(sheet(CAMP.x - 34, CAMP.x + 34, -20, CAMP.z + CAMP.rows * CAMP.dz + 4, 120, 80, (x, z) => yardY(x, z) + 0.02, 1), dm); m.receiveShadow = true; G.add(m); }
+  // ---- the yard's near ground is never bare (review 4): pebbles, loose straw, dropped planks and hoops, and two worn
+  // wagon ruts, all low enough never to hide anyone's feet ----
+  { let sd = 90211; const rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const peb = [M("usPeb1", "#8a7a62"), M("usPeb2", "#b8a88a"), M("usPeb3", "#6a5e4e")], straw = M("usStraw", "#e8cc78"), straw2 = M("usStraw2", "#c8a858"), plank = M("usPlank", "#8a6a44"), hoop = M("usHoop", "#3a3430"), rut = M("usRut", "#8e7452");
+    const ok = (x: number, z: number) => z < SHOP.z - 0.7 && !(x > 2.0 && x < 6.0 && z > 9.6);
+    for (let i = 0; i < 2600; i++) { const x = DIRT.x0 + 1 + rr() * (DIRT.x1 - DIRT.x0 - 2), z = DIRT.z0 + 1 + rr() * (DIRT.z1 - DIRT.z0 - 1.5); if (!ok(x, z)) continue;
+      const r = 0.025 + 0.06 * rr() * rr(), g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(), 0.45, 1 + 0.6 * rr()); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.02 + r * 0.2, z); b.add(g, peb[i % 3]); }
+    for (let i = 0; i < 3200; i++) { const cx = DIRT.x0 + 1 + rr() * (DIRT.x1 - DIRT.x0 - 2), cz = DIRT.z0 + 1 + rr() * (DIRT.z1 - DIRT.z0 - 1.5); if (!ok(cx, cz)) continue;
+      const g = new THREE.BoxGeometry(0.1 + 0.12 * rr(), 0.008, 0.012); g.rotateY(rr() * 6.3); g.rotateZ((rr() - 0.5) * 0.3); g.translate(cx, yardY(cx, cz) + 0.03, cz); b.add(g, i % 2 ? straw : straw2); }
+    for (let i = 0; i < 60; i++) { const x = DIRT.x0 + 2 + rr() * (DIRT.x1 - DIRT.x0 - 4), z = DIRT.z0 + 2 + rr() * (DIRT.z1 - DIRT.z0 - 3); if (!ok(x, z) || Math.abs(x) < 2.2) continue;
+      { const g = new THREE.BoxGeometry(0.9 + 0.6 * rr(), 0.035, 0.16); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.035, z); b.add(g, plank); }
+      void hoop; }
+    for (let i = 0; i < 2200; i++) { const x = CAMP.x - 33 + rr() * 66, z = -19 + rr() * (CAMP.z + CAMP.rows * CAMP.dz + 22);
+      if (i % 2) { const r = 0.03 + 0.06 * rr() * rr(), g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(), 0.45, 1 + 0.6 * rr()); g.translate(x, yardY(x, z) + 0.02 + r * 0.2, z); b.add(g, peb[i % 3]); }
+      else { const g = new THREE.BoxGeometry(0.12 + 0.14 * rr(), 0.008, 0.014); g.rotateY(rr() * 6.3); g.translate(x, yardY(x, z) + 0.03, z); b.add(g, i % 4 ? straw : straw2); } }
+    for (const z0 of [1.6, 3.1]) for (let x = DIRT.x0 + 1; x < DIRT.x1 - 1; x += 0.8) { const z = z0 + 0.08 * Math.sin(x * 0.4), g = new THREE.BoxGeometry(0.84, 0.006, 0.2 + 0.05 * Math.sin(x * 1.7)); g.translate(x + 0.4, yardY(x, z) + 0.025, z); b.add(g, rut); } }
   const brk = lam("usBrick", () => ({ map: rep(brick(), 6, 3), color: "#c88a70" })), stone = M("usStone", "#c8c0ac"), roofM = M("usRoof", "#4a4048"), trim = M("usTrim", "#efe8d8");
   const wood = lam("usDoor", () => ({ map: rep(planksHD(), 1, 1), color: "#8a6440" })), dark = new THREE.Color(0.14, 0.15, 0.18);
   // ---- the packing house: two storeys of brick on a stone footing, a gable roof along the street, double wooden doors
@@ -84,16 +100,27 @@ export function buildYard(): YardSet {
       BLOCKS.push([tx - w / 2 - 0.2, tx + w / 2 + 0.2, tz - 0.3, tz + dd + 0.2]); } }
   skyPl(G, "#3f7cc4", 100, 60, 1700, 1100, -300);
   b.build(G, true); noInk(G);
+  // ---- the meat rack (shown only where a shot asks for it): two posts and a rail in front of the barrel wall, iron
+  // hooks on cords; the shot hangs ham cards from them ----
+  const rack = new THREE.Group(); G.add(rack); rack.visible = false;
+  { const rb = new Batch(), post = lam("usRackWood", () => ({ map: planksHD(), color: "#7a5434" })), iron = M("usHook", "#2a2622"), cord = M("usCord", "#c8b48a");
+    const { x0, x1, z, h } = RACK;
+    for (const x of [x0, x1]) rb.add(B(x - 0.06, 0, z - 0.06, x + 0.06, h + 0.08, z + 0.06), post);
+    rb.add(B(x0 - 0.12, h, z - 0.07, x1 + 0.12, h + 0.12, z + 0.07), post);
+    // the hams themselves are drawn cards hung from these hooks by the shot (review 4: 3D ovals read as balloons)
+    RACK.hams.forEach((hx) => { const top = h - 0.12;
+      rb.add(B(hx - 0.008, top, z - 0.008, hx + 0.008, h, z + 0.008), cord); rb.add(B(hx - 0.02, top - 0.06, z - 0.02, hx + 0.02, top, z + 0.02), iron); });
+    rb.build(rack, true); }
   // grass everywhere but the dirt and the buildings
   const turf = (x: number, z: number) => { if (x > DIRT.x0 - 0.3 && x < DIRT.x1 + 0.3 && z > DIRT.z0 - 0.3 && z < DIRT.z1 + 0.8) return null;
     if (Math.abs(x - CAMP.x) < 34.3 && z > -20.3 && z < CAMP.z + CAMP.rows * CAMP.dz + 4.3) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return yardY(x, z) + 0.02; };
-  return { group: G, turf };
+  return { group: G, turf, rack };
 }
 
 // =====================================================================================================================
 export type RoomKind = "studio" | "congress" | "board";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight; map: THREE.MeshLambertMaterial; pages: Record<PageKind, THREE.Texture>; canvas: THREE.MeshLambertMaterial; posters: Record<"sketch" | "done", THREE.Texture> };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; lamp: THREE.PointLight; win: THREE.PointLight; map: THREE.MeshLambertMaterial; pages: Record<PageKind, THREE.Texture>; canvas: THREE.MeshLambertMaterial; posters: Record<PosterStage, THREE.Texture> };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
   const dress = { studio: new THREE.Group(), congress: new THREE.Group(), board: new THREE.Group() } as Record<RoomKind, THREE.Group>;
@@ -105,13 +132,13 @@ export function buildRoom(): RoomSet {
     for (let k = 1; k < 3; k++) bb.add(B(ox + x - wd / 2 + (k * wd) / 3 - 0.03, y - ht / 2, z1 - 0.07, ox + x - wd / 2 + (k * wd) / 3 + 0.03, y + ht / 2, z1 - 0.045), trim);
     bb.add(B(ox + x - wd / 2, y - 0.03, z1 - 0.07, ox + x + wd / 2, y + 0.03, z1 - 0.045), trim); bb.add(B(ox + x - wd / 2 - 0.06, y - ht / 2 - 0.06, z1 - 0.06, ox + x + wd / 2 + 0.06, y - ht / 2, z1 - 0.02), trim); };
   // ---- the artist's studio, 1917: grey-green walls, a tall window, the easel with the poster on it, a paint table ----
-  const canvas = new THREE.MeshLambertMaterial({ map: posterTex("done"), emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.4 }), posters = { sketch: posterTex("sketch"), done: canvas.map! }; canvas.emissiveMap = canvas.map;
+  const canvas = new THREE.MeshLambertMaterial({ map: posterTex("done"), emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.4 }), posters = { sketch: posterTex("sketch"), half: posterTex("half"), done: canvas.map! }; canvas.emissiveMap = canvas.map;
   { const R = dress.studio, rb = new Batch(); walls(rb, M("usStWall", "#a8ae9c"), M("usStCeil", "#e8e0cc"));
     rb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.9, z1), darkOak);
     window(R, rb, 2.6, M("usStTrim", "#efe8d8"), 1.8, 2.2, 2.05);
     // the easel: a canvas on a ledge, an upright behind it, two splayed front legs and a back leg, all to the floor
     const { x, y, z, w: cw, h: ch } = EASEL, ex = ox + x, wd = lam("usEasel", () => ({ color: "#7a5434" }));
-    const cv = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), canvas); cv.rotation.y = Math.PI; cv.position.set(ex, y, z - 0.03); cv.rotation.x = -0.06; R.add(cv);
+    const cv = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), canvas); cv.rotation.y = Math.PI; cv.position.set(ex, y, z - 0.07); cv.rotation.x = -0.06; R.add(cv);
     rb.add(B(ex - cw / 2 - 0.02, y - ch / 2 - 0.02, z - 0.01, ex + cw / 2 + 0.02, y + ch / 2 + 0.02, z + 0.03), M("usStretch", "#d8cdb2"));
     rb.add(B(ex - cw / 2 - 0.08, y - ch / 2 - 0.08, z - 0.12, ex + cw / 2 + 0.08, y - ch / 2 - 0.02, z + 0.04), wd);
     rb.add(B(ex - 0.04, 0, z + 0.04, ex + 0.04, y + ch / 2 + 0.25, z + 0.12), wd);
@@ -132,8 +159,8 @@ export function buildRoom(): RoomSet {
     // a gilt name board over the rostrum, and a flag on a pole each side of the dais (1961: fifty stars)
     { const nb = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.38), new THREE.MeshBasicMaterial({ map: signTex("CONGRESS OF THE UNITED STATES"), color: new THREE.Color("#d8ceb8") })); nb.rotation.y = Math.PI; nb.position.set(ox, 2.75, z1 - 0.09); R.add(nb);
       rb.add(B(ox - 1.23, 2.52, z1 - 0.08, ox + 1.23, 2.98, z1 - 0.04), M("usPlaque", "#c8a050"));
-      for (const s of [-1, 1]) { const px = ox + s * 1.6, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
-        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.15, pz); if (s < 0) fl.scale.x = -1; R.add(fl); } }
+      for (const s of [-1, 1]) { const px = ox + s * 1.72, pz = z1 - 0.45; rb.add(B(px - 0.025, 0, pz - 0.025, px + 0.025, 2.5, pz + 0.025), M("usPoleG", "#c8a050"));
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.48), new THREE.MeshLambertMaterial({ map: flagTex(), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(px - s * 0.47, 2.15, pz); /* both flags show the stars top left (review 4: a mirrored flag reads wrong) */ R.add(fl); } }
     // the rostrum: a raised dais, a long desk front in panels
     const rz = ROSTRUM.z; rb.add(B(ox - 2.0, 0, rz - 0.2, ox + 2.0, 0.3, z1 - 0.06), oak); rb.add(B(ox - 1.6, 0.3, rz - 0.15, ox + 1.6, ROSTRUM.h + 0.3, rz + 0.05), darkOak);
     for (let k = 0; k < 4; k++) rb.add(B(ox - 1.5 + k * 0.8, 0.45, rz - 0.18, ox - 0.9 + k * 0.8, ROSTRUM.h + 0.15, rz - 0.15), oak);

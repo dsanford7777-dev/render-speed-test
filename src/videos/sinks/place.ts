@@ -27,7 +27,8 @@ export const CAVE = { x: 0, z: RIB.z, w: 9, h: 5.2 };
 /** the river above the Sinks: its middle line (x at z), half width; the water's surface height (normal and in flood) */
 export const RIVER_HW = 4.6;
 export const riverX = (z: number) => 2.2 * Math.sin(z * 0.028) * sstep(-10, -60, z) + 1.2 * Math.sin(z * 0.011) * sstep(0, -40, z);
-export const WATER_Y = 0, FLOOD_Y = 0.75;
+// (in flood the river stands just under the floor's height (0.45): risen to the brim of its banks, not one sheet over the floor)
+export const WATER_Y = 0, FLOOD_Y = 0.27;
 /** the Rise: the pool's middle, its radius; the deck on its near (-z) side */
 export const RISE: V3 = [-4, 0, 430];
 export const RISE_R = 13;

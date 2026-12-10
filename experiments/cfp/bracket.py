@@ -7,6 +7,27 @@ Runs on GitHub Actions: push bracket.json to main (see .github/workflows/bracket
    "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
 By hand:   python3 experiments/cfp/bracket.py --dry-run --out /tmp/x          (no API call, costs nothing)
 
+A "format" "cfp12nr" (season folder season-2026-norank, prompt-norank.md) is the 12-team question again with every
+ranking taken out of the data: see "The no-rankings question" in README.md.
+
+Two more for the SEC bias episode (README-secbias.md), both with no rankings: "cfp12sec" (season-2026-norank,
+prompt-secbias.md: the same question with one binding rule, a loss by an SEC team counts as 60% of a normal loss) and
+"cfp12blind" (season-2026-blind, prompt-blind.md: the same pack with every team and conference name replaced by a
+code; the key, blind-key.json, is never part of the prompt; summary.json also gives each bracket in real names).
+
+Two questions ("format"): "cfp12" (the default: build a 12-team bracket, prompt.md) and "cfp24" (pick and seed 24 teams
+under the format that starts with the 2027 season and play all 23 games to a champion, prompt-24.md). The workflow
+passes no format, so without --format the runner reads "format" from bracket.json at the repo root.
+
+A third "format", "heisman" (season folder heisman-2026), is not a bracket at all: two questions about the 2026
+Heisman Trophy, each asked in its own fresh call (see heisman.py and README-heisman.md).
+
+A fourth, "conference" (season folder conf-2026): rank the ten conferences from toughest to least tough, from game
+results alone (see conference.py and README-conference.md).
+
+A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
+exhibits from one evidence sheet (see christmas.py and README-christmas.md).
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -37,7 +58,9 @@ KIE_MODELS = {  # same table as town_v3.py
     "grok-4-7": ("responses", "/grok/v1/responses"),
     "grok-4-3": ("responses", "/grok/v1/responses"),
 }
-MAX_TOKENS = 6000   # room for the whole answer; only the Anthropic wire format needs the number
+MAX_TOKENS = 6000   # room for the whole answer; only the Anthropic wire format needs the number (cfp24: MAX_TOKENS_24)
+MAX_TOKENS_HEISMAN = 8000   # the Heisman answers are short; the room is there so no reply is cut off
+MAX_TOKENS_24 = 16000   # 24 seeds and 23 games; cfp-bracket-1 showed 6,000 can cut a 12-team answer short
 _pick = {"type": "object", "additionalProperties": False, "required": ["team", "why"],
          "properties": {"team": {"type": "string"}, "why": {"type": "string"}}}
 SCHEMA = {"type": "object", "additionalProperties": False,
@@ -52,6 +75,39 @@ SCHEMA = {"type": "object", "additionalProperties": False,
               "summary": {"type": "string"}}}
 
 
+# cfp12nr: the same bracket; "biggest_disagreement" (with a committee the model is not shown) gives way to two questions
+SCHEMA_NR = {"type": "object", "additionalProperties": False,
+             "required": [k if k != "biggest_disagreement" else "what_decided_it" for k in SCHEMA["required"]] + ["hardest_call"],
+             "properties": {**{k: v for k, v in SCHEMA["properties"].items() if k != "biggest_disagreement"},
+                            "what_decided_it": {"type": "string"}, "hardest_call": {"type": "string"}}}
+
+
+# cfp12sec: the same, plus what the SEC rule changed
+SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
+              "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
+NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas")
+
+
+SCHEMA24 = {"type": "object", "additionalProperties": False,
+            "required": ["field", "first_four_out", "followed_automatic_bid_rules", "rules_note", "games", "champion", "champion_why",
+                         "biggest_upset", "summary"],
+            "properties": {
+                "field": SCHEMA["properties"]["bracket"], "first_four_out": {"type": "array", "items": _pick},
+                "followed_automatic_bid_rules": {"type": "boolean"}, "rules_note": {"type": "string"},
+                "games": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                                     "required": ["game", "winner", "loser", "score", "why"],
+                                                     "properties": {k: {"type": "string"} for k in ("game", "winner", "loser", "score", "why")}}},
+                "champion": {"type": "string"}, "champion_why": {"type": "string"}, "biggest_upset": {"type": "string"},
+                "summary": {"type": "string"}}}
+# The 24-team bracket (collegefootballplayoff.com, "About the 24-Team CFP Format", Nov 9 2026): game id -> its two sides.
+# A side is a seed number or the id of the game whose winner plays here.
+GAMES24 = ([(f"R1-{a}v{33 - a}", a, 33 - a) for a in range(9, 17)]
+           + [(f"R2-{k}", k, f"R1-{17 - k}v{16 + k}") for k in range(1, 9)]
+           + [("QF-1v8", "R2-1", "R2-8"), ("QF-4v5", "R2-4", "R2-5"), ("QF-3v6", "R2-3", "R2-6"), ("QF-2v7", "R2-2", "R2-7"),
+              ("SF-A", "QF-1v8", "QF-4v5"), ("SF-B", "QF-3v6", "QF-2v7"), ("FINAL", "SF-A", "SF-B")])
+
+
 class ProviderError(Exception):
     pass
 
@@ -62,9 +118,9 @@ def post(url, headers, body, timeout=600):
         return json.load(r)
 
 
-def call_anthropic(model, prompt, key):
+def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS):
     """Returns (text, input_tokens, output_tokens, usd, raw usage)."""
-    body = {"model": model, "max_tokens": MAX_TOKENS, "messages": [{"role": "user", "content": prompt}]}
+    body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}
     last = ""
     for attempt in range(7):
         try:
@@ -86,17 +142,17 @@ def call_anthropic(model, prompt, key):
     raise ProviderError(f"Anthropic kept failing for {model}: {last}")
 
 
-def call_kie(model, prompt, key, wait_minutes):
+def call_kie(model, prompt, key, wait_minutes, max_tokens=MAX_TOKENS, schema=SCHEMA):
     """Returns (text, input_tokens, output_tokens, usd, raw usage). Same wire handling as town_v3.py: one user
     message, reasoning at its lowest documented level. Kie.ai reports many errors inside an HTTP 200 body."""
     fmt, path = KIE_MODELS[model]
     if fmt == "anthropic":
-        body = {"model": model, "max_tokens": MAX_TOKENS, "stream": False, "thinkingFlag": False,
+        body = {"model": model, "max_tokens": max_tokens, "stream": False, "thinkingFlag": False,
                 "messages": [{"role": "user", "content": prompt}]}
     elif fmt == "responses":
         body = {"model": model, "stream": False, "reasoning": {"effort": "low"},
                 "input": [{"role": "user", "content": [{"type": "input_text", "text": prompt}]}],
-                "text": {"format": {"type": "json_schema", "name": "bracket", "strict": True, "schema": SCHEMA}}}
+                "text": {"format": {"type": "json_schema", "name": "bracket", "strict": True, "schema": schema}}}
     else:
         body = {"stream": False, "reasoning_effort": "low",
                 "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}]}]}
@@ -181,6 +237,60 @@ def check(d, teams):
     return bad
 
 
+def check24(d, teams):
+    """Why a reply is not a usable 24-team playoff (empty list = it is one): 24 seeded teams from the data, and 23
+    games in the bracket's order, each between the two teams the bracket and the earlier results put there."""
+    if d is None:
+        return ["the reply holds no JSON object"]
+    bad = []
+    f = d.get("field")
+    if not isinstance(f, list) or not all(isinstance(x, dict) for x in f):
+        return ["no field list"]
+    if [x.get("seed") for x in f] != list(range(1, 25)):
+        return ["seeds are not 1 to 24 in order"]
+    names = [x.get("team") for x in f]
+    bad += [f"unknown team: {n}" for n in names if n not in teams]
+    if len(set(names)) != len(names):
+        bad.append("a team is in the field twice")
+    out = d.get("first_four_out")
+    if not isinstance(out, list) or not all(isinstance(x, dict) for x in out):
+        bad.append("no first_four_out list")
+    else:
+        bad += [f"unknown team left out: {x.get('team')}" for x in out if x.get("team") not in teams]
+        bad += [f"left out but also in the field: {x.get('team')}" for x in out if x.get("team") in names]
+    g = d.get("games")
+    if not isinstance(g, list) or not all(isinstance(x, dict) for x in g):
+        return bad + ["no games list"]
+    if [x.get("game") for x in g] != [gid for gid, _, _ in GAMES24]:
+        return bad + ["the games are not the 23 games of the bracket, in order"]
+    won = {}
+    for x, (gid, a, b) in zip(g, GAMES24):
+        sides = {names[s - 1] if isinstance(s, int) else won.get(s) for s in (a, b)}
+        if {x.get("winner"), x.get("loser")} != sides or x.get("winner") == x.get("loser"):
+            bad.append(f"{gid}: should be {' v '.join(sorted(str(t) for t in sides))}, the reply has {x.get('winner')} over {x.get('loser')}")
+        m = re.fullmatch(r"\s*(\d{1,3})\s*-\s*(\d{1,3})\s*", str(x.get("score", "")))
+        if not m or int(m.group(1)) <= int(m.group(2)):
+            bad.append(f"{gid}: the score {x.get('score')!r} is not <winner's points>-<loser's points>")
+        won[gid] = x.get("winner")
+    if d.get("champion") != won.get("FINAL"):
+        bad.append("the champion is not the winner of the FINAL")
+    return bad
+
+
+def fake_reply24(teams, rng):
+    """--dry-run: a made-up 24-team playoff (the committee's top 24, shuffled a little, coin-flip games)."""
+    pool = teams[:25]; rng.shuffle(pool)
+    names, won, games = pool[:24], {}, []
+    for gid, a, b in GAMES24:
+        t = [names[s - 1] if isinstance(s, int) else won[s] for s in (a, b)]; rng.shuffle(t)
+        won[gid] = t[0]; lose = rng.randint(3, 30)
+        games.append({"game": gid, "winner": t[0], "loser": t[1], "score": f"{lose + rng.randint(1, 21)}-{lose}", "why": "dry run"})
+    return json.dumps({"field": [{"seed": i + 1, "team": t, "why": "dry run"} for i, t in enumerate(names)],
+                       "first_four_out": [{"team": t, "why": "dry run"} for t in pool[24:25]],
+                       "followed_automatic_bid_rules": False, "rules_note": "dry run", "games": games, "champion": won["FINAL"],
+                       "champion_why": "dry run", "biggest_upset": "dry run", "summary": "dry run"})
+
+
 def fake_reply(teams, rng):
     """--dry-run: a made-up bracket from the committee's own order, shuffled a little. Exercises the plumbing only."""
     pool = teams[:16]; rng.shuffle(pool)
@@ -188,6 +298,102 @@ def fake_reply(teams, rng):
                        "first_four_out": [{"team": t, "why": "dry run"} for t in pool[12:16]],
                        "followed_automatic_bid_rules": False, "rules_note": "dry run", "biggest_disagreement": "dry run",
                        "champion": pool[0], "champion_why": "dry run", "summary": "dry run"})
+
+
+def run_heisman(a):
+    """Two questions per model per try, each a fresh call: "open" (the whole player pool, never told the finalists)
+    and "finalists" (the four real finalists). Saved as <model>/open-try-N.json and <model>/finalists-try-N.json."""
+    sys.path.insert(0, HERE)
+    import heisman
+    folder = os.path.join(HERE, a.season)
+    d = heisman.load(folder)
+    players = {r["player"]: r["team"] for r in d["players"]}
+    four = [f["player"] for f in d["finalists"]["finalists"]]
+    rd = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
+    packs = {"open": rd(folder, "data-pack.md"), "finalists": rd(folder, "finalists-pack.md")}
+    if packs["open"] != heisman.build_open_pack(folder) or packs["finalists"] != heisman.build_finalists_pack(folder):
+        sys.exit("a pack on disk is not the one the season files give: run build_pack.py on the folder")
+    Q = {"open": (rd(HERE, "prompt-heisman-open.md") + packs["open"], heisman.SCHEMA_OPEN, lambda x: heisman.check_open(x, players),
+                  lambda rng: heisman.fake_open(d["players"], rng), "top_four"),
+         "finalists": (rd(HERE, "prompt-heisman-finalists.md") + packs["finalists"], heisman.SCHEMA_FINALISTS, lambda x: heisman.check_finalists(x, four),
+                       lambda rng: heisman.fake_finalists(four, rng), "ranking")}
+    sha = {q: hashlib.sha256(Q[q][0].encode()).hexdigest() for q in Q}
+    os.makedirs(a.out, exist_ok=True)
+    for q in Q:
+        open(os.path.join(a.out, f"prompt-{q}.txt"), "w", encoding="utf-8").write(Q[q][0])
+        print(f"heisman, question {q}: {len(Q[q][0]):,} characters, sha256 {sha[q][:16]}", flush=True)
+    keys = {"anthropic": os.environ.get("ANTHROPIC_API_KEY"), "kie": os.environ.get("KIE_API_KEY")}
+    specs = []
+    for m in a.models:
+        provider, _, model = m.partition(":")
+        if provider not in ("anthropic", "kie") or model not in (PRICES if provider == "anthropic" else KIE_MODELS):
+            sys.exit(f'unknown model "{m}": write it as anthropic:<model> or kie:<model>')
+        if not a.dry_run and not keys[provider]:
+            sys.exit(f"Set {'ANTHROPIC_API_KEY' if provider == 'anthropic' else 'KIE_API_KEY'} first.")
+        specs.append((provider, model))
+    if len({m for _, m in specs}) != len(specs):
+        sys.exit("the same model is listed twice")
+
+    def run_model(spec):
+        provider, model = spec
+        rows = []
+        os.makedirs(os.path.join(a.out, model), exist_ok=True)
+        for n in range(1, a.tries + 1):
+            for q, (prompt, schema, checker, faker, listkey) in Q.items():
+                t0 = time.time()
+                row = {"model": model, "provider": provider, "question": q, "try": n, "prompt_sha256": sha[q],
+                       "asked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                try:
+                    if a.dry_run:
+                        text, tin, tout, usd, usage = faker(random.Random(f"{model}{q}{n}")), 0, 0, 0.0, {}
+                    elif provider == "anthropic":
+                        text, tin, tout, usd, usage = call_anthropic(model, prompt, keys["anthropic"], MAX_TOKENS_HEISMAN)
+                    else:
+                        text, tin, tout, usd, usage = call_kie(model, prompt, keys["kie"], a.kie_wait_minutes, MAX_TOKENS_HEISMAN, schema)
+                    p = parse(text)
+                    problems = checker(p)
+                    row.update({"answered": True, "valid": not problems, "problems": problems, "reply": text, "parsed": p,
+                                "input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5), "raw_usage": usage})
+                except ProviderError as e:
+                    row.update({"answered": False, "valid": False, "problems": [str(e)[:300]], "usd": 0.0})
+                row["seconds"] = round(time.time() - t0, 1)
+                json.dump(row, open(os.path.join(a.out, model, f"{q}-try-{n}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+                row["picks"] = [x.get("player") for x in row["parsed"][listkey]] if row["valid"] else None
+                print(f"{model} {q} try {n}: {'valid' if row['valid'] else 'NOT VALID'} in {row['seconds']} s, ${row['usd']:.4f}: "
+                      f"{', '.join(row['picks']) if row['valid'] else '; '.join(row['problems'])}", flush=True)
+                rows.append(row)
+        return rows
+
+    with ThreadPoolExecutor(max_workers=len(specs)) as pool:
+        results = [r for rows in pool.map(run_model, specs) for r in rows]
+    summary = {"experiment": "heisman", "format": "heisman", "max_tokens": MAX_TOKENS_HEISMAN, "season": a.season, "prompt_sha256": sha,
+               "prompt_characters": {q: len(Q[q][0]) for q in Q}, "tries_per_model": a.tries, "dry_run": a.dry_run,
+               "kie_wait_minutes": a.kie_wait_minutes, "finalists": four, "usd_total": round(sum(r["usd"] for r in results), 4),
+               "tries": [{k: r.get(k) for k in ("model", "provider", "question", "try", "answered", "valid", "problems", "usd", "seconds",
+                                                 "input_tokens", "output_tokens", "picks")} for r in results]}
+    json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    good = sum(r["valid"] for r in results)
+    print(f"{good} of {len(results)} answers are valid; total ${summary['usd_total']:.2f}")
+    sys.exit(0 if good == len(results) else 1)
+
+
+def kie_reachable(a):
+    """Stop before anything is asked or saved if a Kie.ai model is listed and Kie.ai's address does not resolve. Run
+    conf-toughest-1 (Dec 8 2026) met this: the domain was gone from DNS, every Kie.ai call waited its full 20 minutes,
+    and the run took an hour to return Claude's answers alone. Stopping here leaves the run name unused."""
+    if a.dry_run or not any(str(m).startswith("kie:") for m in a.models):
+        return
+    import socket
+    host = KIE.split("//", 1)[1]
+    for attempt in range(4):
+        try:
+            socket.getaddrinfo(host, 443)
+            return
+        except socket.gaierror as e:
+            last = e
+            time.sleep(5 * (attempt + 1))
+    sys.exit(f"{host} does not resolve ({last}): Kie.ai cannot be reached. Nothing was asked and nothing was saved; "
+             "run again under the same name when it is back.")
 
 
 def main():
@@ -198,16 +404,53 @@ def main():
     ap.add_argument("--kie-wait-minutes", type=float, default=20)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--format", choices=FORMATS, help='default: "format" in bracket.json at the repo root, else cfp12')
     a = ap.parse_args()
+    if not a.format:
+        cfg = os.path.join(HERE, "..", "..", "bracket.json")
+        a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
+        if a.format not in FORMATS:
+            sys.exit('bracket.json "format" must be one of ' + ", ".join(f'"{f}"' for f in FORMATS))
+    kie_reachable(a)
+    if a.format == "heisman":
+        return run_heisman(a)
+    if a.format == "conference":
+        sys.path.insert(0, HERE)
+        import conference
+        return conference.run(a, sys.modules[__name__])
+    if a.format == "christmas":
+        sys.path.insert(0, HERE)
+        import christmas
+        return christmas.run(a, sys.modules[__name__])
+    big = a.format == "cfp24"
+    max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
     folder = os.path.join(HERE, a.season)
-    prompt = open(os.path.join(HERE, "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
-    teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
-    ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
+    norank = os.path.isfile(os.path.join(folder, "norank.json"))
+    if norank != (a.format in NR_FORMATS):
+        sys.exit('"format": "cfp12nr", "cfp12sec" or "cfp12blind" goes with a no-rankings season folder (one that holds norank.json), and only with one')
+    blind = norank and bool(json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8")).get("blind"))
+    if blind != (a.format == "cfp12blind"):
+        sys.exit('"format": "cfp12blind" goes with a blind season folder (season-2026-blind), and only with one')
+    real = None     # blind runs: code -> real team name (never part of the prompt)
+    if norank:      # the pack was built without the rankings file; this run never opens it either
+        max_tokens, schema = MAX_TOKENS_24, (SCHEMA_SEC if a.format == "cfp12sec" else SCHEMA_NR)
+        source = os.path.join(HERE, json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8"))["source"])
+        rows = list(csv.DictReader(open(os.path.join(source, "teams.csv"), encoding="utf-8")))
+        teams = [t["team"] for t in rows]
+        ranked = [t["team"] for t in sorted(rows, key=lambda t: (-int(t["wins"]), int(t["losses"]), t["team"]))]   # --dry-run only
+        if blind:
+            real = json.load(open(os.path.join(folder, "blind-key.json"), encoding="utf-8"))["teams"]
+            code = {v: k for k, v in real.items()}
+            teams, ranked = [code[t] for t in teams], [code[t] for t in ranked]
+    else:
+        teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
+        ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
+    prompt = open(os.path.join(HERE, NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
     sha = hashlib.sha256(prompt.encode()).hexdigest()
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompt.txt"), "w", encoding="utf-8").write(prompt)
-    print(f"prompt: {len(prompt):,} characters, sha256 {sha[:16]}", flush=True)
+    print(f"format {a.format}; prompt: {len(prompt):,} characters, sha256 {sha[:16]}", flush=True)
 
     keys = {"anthropic": os.environ.get("ANTHROPIC_API_KEY"), "kie": os.environ.get("KIE_API_KEY")}
     specs = []
@@ -231,20 +474,22 @@ def main():
                    "asked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
             try:
                 if a.dry_run:
-                    text, tin, tout, usd, usage = fake_reply(list(ranked), random.Random(f"{model}{n}")), 0, 0, 0.0, {}
+                    text, tin, tout, usd, usage = faker(list(ranked), random.Random(f"{model}{n}")), 0, 0, 0.0, {}
                 elif provider == "anthropic":
-                    text, tin, tout, usd, usage = call_anthropic(model, prompt, keys["anthropic"])
+                    text, tin, tout, usd, usage = call_anthropic(model, prompt, keys["anthropic"], max_tokens)
                 else:
-                    text, tin, tout, usd, usage = call_kie(model, prompt, keys["kie"], a.kie_wait_minutes)
+                    text, tin, tout, usd, usage = call_kie(model, prompt, keys["kie"], a.kie_wait_minutes, max_tokens, schema)
                 d = parse(text)
-                problems = check(d, set(teams))
+                problems = checker(d, set(teams))
                 row.update({"answered": True, "valid": not problems, "problems": problems, "reply": text, "parsed": d,
                             "input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5), "raw_usage": usage})
             except ProviderError as e:
                 row.update({"answered": False, "valid": False, "problems": [str(e)[:300]], "usd": 0.0})
             row["seconds"] = round(time.time() - t0, 1)
             json.dump(row, open(os.path.join(a.out, model, f"try-{n}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-            field = ", ".join(x.get("team", "?") for x in (row.get("parsed") or {}).get("bracket", [])) if row["valid"] else "; ".join(row["problems"])
+            field = ", ".join(x.get("team", "?") for x in (row.get("parsed") or {}).get(listkey, [])) if row["valid"] else "; ".join(row["problems"])
+            if big and row["valid"]:
+                field += f" | champion {row['parsed']['champion']}"
             print(f"{model} try {n}: {'valid' if row['valid'] else 'NOT VALID'} in {row['seconds']} s, ${row['usd']:.4f}: {field}", flush=True)
             rows.append(row)
         return rows
@@ -252,15 +497,23 @@ def main():
     with ThreadPoolExecutor(max_workers=len(specs)) as pool:
         results = [r for rows in pool.map(run_model, specs) for r in rows]
 
-    summary = {"experiment": "cfp-bracket", "season": a.season, "prompt_sha256": sha, "prompt_characters": len(prompt),
+    summary = {"experiment": "cfp-bracket", "format": a.format, "max_tokens": max_tokens, "season": a.season, "prompt_sha256": sha, "prompt_characters": len(prompt),
                "tries_per_model": a.tries, "dry_run": a.dry_run, "kie_wait_minutes": a.kie_wait_minutes,
                "usd_total": round(sum(r["usd"] for r in results), 4),
                "tries": [{"model": r["model"], "provider": r["provider"], "try": r["try"], "answered": r["answered"], "valid": r["valid"],
                           "problems": r["problems"], "usd": r["usd"], "seconds": r["seconds"],
                           "input_tokens": r.get("input_tokens"), "output_tokens": r.get("output_tokens"),
-                          "bracket": [x.get("team") for x in (r.get("parsed") or {}).get("bracket", [])] if r["valid"] else None,
+                          "bracket": [x.get("team") for x in (r.get("parsed") or {}).get(listkey, [])] if r["valid"] else None,
+                          "games": [[x["game"], x["winner"], x["loser"], x["score"]] for x in r["parsed"]["games"]] if big and r["valid"] else None,
                           "first_four_out": [x.get("team") for x in (r.get("parsed") or {}).get("first_four_out", [])] if r["valid"] else None,
                           "champion": (r.get("parsed") or {}).get("champion") if r["valid"] else None} for r in results]}
+    if real:        # blind: the same answers in real names, for reading (the models only ever saw the codes)
+        for t in summary["tries"]:
+            for k in ("bracket", "first_four_out"):
+                if t[k]:
+                    t[k + "_real"] = [real.get(x, x) for x in t[k]]
+            if t["champion"]:
+                t["champion_real"] = real.get(t["champion"], t["champion"])
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     good = sum(r["valid"] for r in results)
     print(f"{good} of {len(results)} tries gave a valid bracket; total ${summary['usd_total']:.2f}")

@@ -1,0 +1,122 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "e169572e83aa708abecff165b7ca3b687bb399d8581f0ca44a9a12f1e6003c1a",
+ "asked_at": "2026-12-09T02:33:15Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Utah\",\"why\":\"Only unbeaten team; Big 12 champion with a clean slate.\"},{\"seed\":2,\"team\":\"Georgia\",\"why\":\"SEC champion, best league, one loss, elite scoring margin.\"},{\"seed\":3,\"team\":\"Wake Forest\",\"why\":\"ACC champion at 12-1; avenged its only loss.\"},{\"seed\":4,\"team\":\"Notre Dame\",\"why\":\"11-1, one road loss, beat Miami, huge margin.\"},{\"seed\":5,\"team\":\"Indiana\",\"why\":\"Big Ten champion; two losses, both close, strong defense.\"},{\"seed\":6,\"team\":\"Texas Tech\",\"why\":\"11-2; title-game loss to Utah by one point.\"},{\"seed\":7,\"team\":\"Miami\",\"why\":\"11-2, toughest schedule, perfect ACC regular season.\"},{\"seed\":8,\"team\":\"Texas\",\"why\":\"10-3 with the best wins; runner-up in the strongest league.\"},{\"seed\":9,\"team\":\"Tennessee\",\"why\":\"10-2 in the SEC; losses only to Texas and a .500 team.\"},{\"seed\":10,\"team\":\"BYU\",\"why\":\"10-2 and the only team to beat Notre Dame.\"},{\"seed\":11,\"team\":\"UCLA\",\"why\":\"10-3 Big Ten runner-up with a deep opponent pool.\"},{\"seed\":12,\"team\":\"Iowa\",\"why\":\"10-2, stingy defense, ahead of nine-win power teams.\"}],\"first_four_out\":[{\"team\":\"USC\",\"why\":\"9-3 and a hard schedule, but three losses and no title.\"},{\"team\":\"Alabama\",\"why\":\"9-3 in the SEC, yet lost the three biggest tests.\"},{\"team\":\"Boise State\",\"why\":\"11-2 Pac-12 champion, but that league went 0-12 versus power teams.\"},{\"team\":\"Houston\",\"why\":\"9-3 with a strong slate, undone by a loss to a losing team.\"}],\"followed_automatic_bid_rules\":false,\"rules_note\":\"All four power champions are in, but no Group of Six team is, because their leagues rarely beat power opponents.\",\"what_decided_it\":\"I weighed championships, losses, and who those losses came against, then opponent win totals when records were close. Conference strength broke remaining ties toward the SEC and Big 12.\",\"hardest_call\":\"Iowa over USC for the last spot: two fewer losses and a top-tier defense beat USC’s better schedule and three losses.\",\"champion\":\"Georgia\",\"champion_why\":\"Best league, one loss, and the widest gap between points scored and allowed among contenders.\",\"summary\":\"Utah and Georgia headline a field of power champions and 10-win teams, with no Group of Six side in.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Only unbeaten team; Big 12 champion with a clean slate."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "SEC champion, best league, one loss, elite scoring margin."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "ACC champion at 12-1; avenged its only loss."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "11-1, one road loss, beat Miami, huge margin."
+   },
+   {
+    "seed": 5,
+    "team": "Indiana",
+    "why": "Big Ten champion; two losses, both close, strong defense."
+   },
+   {
+    "seed": 6,
+    "team": "Texas Tech",
+    "why": "11-2; title-game loss to Utah by one point."
+   },
+   {
+    "seed": 7,
+    "team": "Miami",
+    "why": "11-2, toughest schedule, perfect ACC regular season."
+   },
+   {
+    "seed": 8,
+    "team": "Texas",
+    "why": "10-3 with the best wins; runner-up in the strongest league."
+   },
+   {
+    "seed": 9,
+    "team": "Tennessee",
+    "why": "10-2 in the SEC; losses only to Texas and a .500 team."
+   },
+   {
+    "seed": 10,
+    "team": "BYU",
+    "why": "10-2 and the only team to beat Notre Dame."
+   },
+   {
+    "seed": 11,
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up with a deep opponent pool."
+   },
+   {
+    "seed": 12,
+    "team": "Iowa",
+    "why": "10-2, stingy defense, ahead of nine-win power teams."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "USC",
+    "why": "9-3 and a hard schedule, but three losses and no title."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 in the SEC, yet lost the three biggest tests."
+   },
+   {
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion, but that league went 0-12 versus power teams."
+   },
+   {
+    "team": "Houston",
+    "why": "9-3 with a strong slate, undone by a loss to a losing team."
+   }
+  ],
+  "followed_automatic_bid_rules": false,
+  "rules_note": "All four power champions are in, but no Group of Six team is, because their leagues rarely beat power opponents.",
+  "what_decided_it": "I weighed championships, losses, and who those losses came against, then opponent win totals when records were close. Conference strength broke remaining ties toward the SEC and Big 12.",
+  "hardest_call": "Iowa over USC for the last spot: two fewer losses and a top-tier defense beat USC’s better schedule and three losses.",
+  "champion": "Georgia",
+  "champion_why": "Best league, one loss, and the widest gap between points scored and allowed among contenders.",
+  "summary": "Utah and Georgia headline a field of power champions and 10-win teams, with no Group of Six side in."
+ },
+ "input_tokens": 45951,
+ "output_tokens": 2782,
+ "usd": 0.04275,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2789,
+   "input_tokens": 45951
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 48733,
+  "output_tokens": 2782,
+  "cost_in_usd_ticks": 1068660000,
+  "input_tokens": 45951,
+  "output_tokens_details": {
+   "reasoning_tokens": 2144
+  }
+ },
+ "seconds": 35.1
+}

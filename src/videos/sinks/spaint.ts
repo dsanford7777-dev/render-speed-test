@@ -13,6 +13,13 @@ export const caveTex = () => ctex("skCave", 512, 512, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
 });
 
+/** the ground's detail: fine grit and pebbles only (Sinks review 6). The Lake Peigneur ground texture this set used to share
+ *  carries 40 wandering dark strokes; on the dirt banks and the Rise's bed they read as scratched letters, graffiti or cracks */
+export const gritTex = () => ctex("skGrit", 1024, 1024, (g, r) => {
+  g.fillStyle = "#d8d4cc"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 5200; i++) { const v = 150 + r() * 105 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 14},${(0.25 + 0.5 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 7, 2 + r() * 5); }
+});
+
 /** a trout's side, seen from above: olive back, speckles, a pink stripe (alpha outside the fish) */
 export const troutTex = () => ctex("skTrout", 512, 128, (g, r) => {
   g.clearRect(0, 0, 512, 128);
@@ -25,7 +32,7 @@ export const troutTex = () => ctex("skTrout", 512, 128, (g, r) => {
 export type PageKind = "map" | "inout" | "rock";
 const BLUE = "#3f74b8", RED = "#c23a2e", INKC = "#2a1f16";
 /** the map board's pages: "map" the canyon from above (the Sinks, the Rise, a quarter mile between, the route unknown);
- *  "inout" water in against water out, and a thermometer; "rock" the canyon cut open: layers of limestone, cracks, a "?" */
+ *  "inout" water in against water out, and two thermometers (in and out); "rock" the canyon cut open: layers of limestone, cracks, a "?" */
 export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (g, r) => {
   oldPaper(g, r, 1300, 880);
   g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(24, 24, 1252, 832);
@@ -49,17 +56,27 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
     return;
   }
   if (kind === "inout") {
-    fitText(g, "WATER IN / WATER OUT", 650, 96, 64, 1100, INKC);
-    // two arrows: the one out of the Rise is the bigger
+    fitText(g, "WATER IN / WATER OUT", 560, 96, 64, 900, INKC);
+    // two arrows: the one out of the Rise is the bigger; their labels sit above them, under the title
     // water going into the Sinks points down (into the ground); water out of the Rise points up (out of the ground)
-    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); const [l1, l2] = lab.split("|"); fitText(g, l1, x, 690, 104, 480, INKC); fitText(g, l2, x, 790, 104, 480, INKC); };
+    const arrow = (x: number, w: number, lab: string, up: boolean) => { const Y = (y: number) => 140 + (up ? 820 - y : y); g.fillStyle = BLUE; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.moveTo(x - w / 2, Y(200)); g.lineTo(x + w / 2, Y(200)); g.lineTo(x + w / 2, Y(460)); g.lineTo(x + w, Y(460)); g.lineTo(x, Y(620)); g.lineTo(x - w, Y(460)); g.lineTo(x - w / 2, Y(460)); g.closePath(); g.fill(); g.stroke(); const [l1, l2] = lab.split("|"); fitText(g, l1, x, 200, 100, 420, INKC); fitText(g, l2, x, 290, 100, 420, INKC); };
     // the ground line both arrows cross
-    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(70, 410); g.lineTo(1010, 410); g.stroke();
-    arrow(265, 70, "INTO|THE SINKS", false); arrow(790, 150, "OUT OF|THE RISE", true);
-    // a thermometer: warmer
-    const tx = 1120; g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 26, 190, 52, 400, 26); g.fill(); g.stroke(); g.beginPath(); g.arc(tx, 620, 50, 0, 6.3); g.fillStyle = RED; g.fill(); g.stroke();
-    g.fillStyle = RED; g.fillRect(tx - 12, 330, 24, 260);
-    for (let k = 0; k < 8; k++) { g.fillStyle = INKC; g.fillRect(tx + 26, 220 + k * 44, 22, 5); }
+    g.strokeStyle = "#5a7a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(70, 550); g.lineTo(900, 550); g.stroke();
+    arrow(280, 70, "INTO|THE SINKS", false); arrow(740, 150, "OUT OF|THE RISE", true);
+    // a thermometer: warmer. It stands low in its own clear column at the right (no word above, beside or below it), so the
+    // push-in on it (shot 21) holds only the thermometer: a frame that also took in the words cut them at its edges
+    // (short and stout, low in the column: in shot 19 the presenter stands in front of this column, and a tall thermometer's top
+    // stuck up out of his head like an antenna, Sinks review 7; now his head hides all of it there)
+    // (Sinks review 8: one thermometer had nothing to compare with and "warmer" did not show. Now two side by side, labelled:
+    // IN (the river going into the Sinks, a cool low blue column) and OUT (the Rise, a red column far higher))
+    const thermo = (tx: number, top: number, col: string, lab: string) => {
+      // (low in the column, labels and all, so the presenter in front of it in shot 19 hides the whole of both)
+      fitText(g, lab, tx, 638, 54, 130, INKC);
+      g.fillStyle = "#f4f0e6"; g.strokeStyle = INKC; g.lineWidth = 6; g.beginPath(); g.roundRect(tx - 22, 676, 44, 90, 22); g.fill(); g.stroke();
+      g.beginPath(); g.arc(tx, 766, 30, 0, 6.3); g.fillStyle = col; g.fill(); g.stroke();
+      g.fillStyle = col; g.fillRect(tx - 10, top, 20, 766 - top);
+      for (let k = 0; k < 4; k++) { g.fillStyle = INKC; g.fillRect(tx + 22, 690 + k * 17, 13, 5); } };
+    thermo(1076, 748, BLUE, "IN"); thermo(1190, 690, RED, "OUT");
     return;
   }
   fitText(g, "MADISON LIMESTONE", 650, 96, 64, 1100, INKC);
@@ -67,12 +84,22 @@ export const boardTex = (kind: PageKind) => ctex("skBoard_" + kind, 1300, 880, (
   const sy = 260; g.fillStyle = "#7a9a5a"; g.fillRect(60, sy - 24, 1180, 24);
   // the layers
   for (let k = 0; k < 6; k++) { g.fillStyle = ["#d8ccb0", "#c8b896", "#d2c4a6", "#bcab8a", "#cdbf9f", "#b8a684"][k]; g.fillRect(60, sy + k * 90, 1180, 90); g.fillStyle = "rgba(60,44,30,0.4)"; g.fillRect(60, sy + k * 90, 1180, 4); }
-  // cracks all through it
-  g.strokeStyle = "rgba(40,30,24,0.85)"; g.lineWidth = 5; for (let i = 0; i < 26; i++) { let x = 120 + r() * 1060, y = sy + 20 + r() * 500; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 6; q++) { x += (r() - 0.5) * 120; y += (r() - 0.5) * 70; g.lineTo(x, Math.max(sy + 10, Math.min(sy + 530, y))); } g.stroke(); }
+  // the cracks: one connected, winding crack from the Sinks down through the beds and up again to the Rise, a few side cracks
+  // branching off it, the water (blue) running along it. (Sinks review 7: scattered unconnected scribbles showed nothing
+  // "winding" from one to the other and read as doodles in the close-up)
+  const PATH: [number, number][] = [[220, 330], [252, 398], [204, 456], [246, 526], [332, 566], [398, 642], [470, 700], [562, 742], [662, 752], [760, 734], [850, 700], [930, 722], [1010, 692], [1098, 660], [1122, 590], [1082, 522], [1102, 452], [1064, 396], [1060, 350]];
+  const BR: [number, number][][] = [[[332, 566], [362, 492], [338, 428]], [[204, 456], [138, 474], [104, 520]], [[562, 742], [598, 790]], [[850, 700], [882, 622], [862, 560]], [[1122, 590], [1182, 612]], [[470, 700], [432, 772]]];
+  const curve = (pts: [number, number][]) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } const e = pts[pts.length - 1]; g.lineTo(e[0], e[1]); g.stroke(); };
+  g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "rgba(40,30,24,0.9)";
+  g.lineWidth = 8; for (const b of BR) curve(b);
+  g.lineWidth = 18; curve(PATH);
+  g.strokeStyle = BLUE; g.lineWidth = 7; curve(PATH);
   // the river going in, the pool coming up
   g.fillStyle = BLUE; g.beginPath(); g.moveTo(180, sy - 24); g.lineTo(260, sy - 24); g.lineTo(236, sy + 70); g.lineTo(204, sy + 70); g.closePath(); g.fill();
   g.beginPath(); g.ellipse(1060, sy - 12, 90, 22, 0, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(1040, sy); g.lineTo(1080, sy); g.lineTo(1074, sy + 90); g.lineTo(1046, sy + 90); g.closePath(); g.fill();
-  fitText(g, "?", 650, sy + 270, 300, 300, RED);
+  // (a little lower and smaller, just over the crack's lowest bend: the close-up then holds the "?" and the whole crack
+  // between the pill and the captions, Sinks review 9)
+  fitText(g, "?", 650, sy + 340, 190, 190, RED);
 });
 
 /** limestone face in layers: warm cream-grey beds, dark seams between them, pits and streaks (tile it on a cliff face) */

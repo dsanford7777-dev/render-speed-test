@@ -60,12 +60,14 @@ export const signTex = (text: string, bg = "#efe2c2", fg = "#2a1f16") => ctex("u
 /** the 1917 recruiting poster on the easel (our own drawing): Uncle Sam in a white top hat with a star band, white hair
  *  and goatee, a blue coat, pointing straight out; "I WANT YOU" under him. `done` 0..1: how much of it is painted
  *  (the face goes in last) */
-export const posterTex = (stage: "sketch" | "done") => ctex("usPoster_" + stage, 900, 1200, (g, r) => {
+export type PosterStage = "sketch" | "half" | "done";
+export const posterTex = (stage: PosterStage) => ctex("usPoster_" + stage, 900, 1200, (g, r) => {
   const W = 900, H = 1200;
   g.fillStyle = "#f2ead6"; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 200; i++) { g.fillStyle = "rgba(140,110,60,0.05)"; g.fillRect(r() * W, r() * H, 20 + r() * 60, 4 + r() * 10); }
   const ink = "#1c1820", red = "#c8302a", blue = "#2a4a8a", skin = "#f0c8a4", white = "#fbfaf4";
-  const sk = stage === "sketch";
+  // sketch: pencil only; half: the coat, shirt and arm painted, the head, hat and words still pencil; done: all painted
+  const sk = stage === "sketch", hs = stage !== "done";
   const line = (w: number) => { g.strokeStyle = ink; g.lineWidth = w; g.lineJoin = "round"; g.lineCap = "round"; };
   // coat and shoulders
   g.beginPath(); g.moveTo(130, 900); g.quadraticCurveTo(200, 640, 450, 620); g.quadraticCurveTo(700, 640, 770, 900); g.closePath();
@@ -73,34 +75,38 @@ export const posterTex = (stage: "sketch" | "done") => ctex("usPoster_" + stage,
   // white shirt front and the bow tie
   g.beginPath(); g.moveTo(400, 630); g.lineTo(450, 760); g.lineTo(500, 630); g.closePath(); g.fillStyle = white; g.fill(); line(6); g.stroke();
   g.fillStyle = sk ? "rgba(28,24,32,0.2)" : ink; g.beginPath(); g.moveTo(420, 640); g.lineTo(450, 655); g.lineTo(480, 640); g.lineTo(480, 672); g.lineTo(450, 658); g.lineTo(420, 672); g.closePath(); g.fill();
-  // the pointing arm, foreshortened straight at the viewer: the sleeve narrows to a cuff, a big fist in front of the
-  // chest (right of the bow tie), the index finger end-on toward us: a round fingertip with its nail
-  { const sl = sk ? "rgba(42,74,138,0.15)" : blue, sn = sk ? "rgba(240,200,164,0.35)" : skin;
-    g.beginPath(); g.moveTo(700, 860); g.quadraticCurveTo(720, 700, 640, 640); g.quadraticCurveTo(560, 610, 520, 660); g.quadraticCurveTo(560, 760, 600, 880); g.closePath(); g.fillStyle = sl; g.fill(); line(7); g.stroke();
-    g.beginPath(); g.ellipse(560, 650, 62, 40, -0.5, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
-    g.beginPath(); g.ellipse(540, 620, 78, 66, 0, 0, 6.3); g.fillStyle = sn; g.fill(); line(7); g.stroke();
-    line(5); for (const k of [0, 1, 2]) { g.beginPath(); g.arc(510 + k * 30, 668, 16, 0.2, Math.PI - 0.2); g.stroke(); }
-    g.beginPath(); g.arc(520, 600, 40, 0, 6.3); g.fillStyle = sn; g.fill(); line(7); g.stroke();
-    g.beginPath(); g.ellipse(520, 588, 20, 15, 0, 0, 6.3); g.fillStyle = sk ? "rgba(246,214,182,0.4)" : "#f8dcc4"; g.fill(); line(4); g.stroke();
-    if (!sk) { g.strokeStyle = "rgba(28,24,32,0.5)"; g.lineWidth = 4; for (const a of [-2.4, -1.9, -1.2, -0.7]) { g.beginPath(); g.moveTo(520 + 52 * Math.cos(a), 600 + 52 * Math.sin(a)); g.lineTo(520 + 70 * Math.cos(a), 600 + 70 * Math.sin(a)); g.stroke(); } } }
+  // the pointing arm (review 3: an end-on finger reads as a fist): the sleeve comes forward to an end-on cuff, the fist
+  // sits over it, and the index finger sticks out of the fist toward us and down, swelling toward its tip (nearest to
+  // us), its nail on top: a finger that clearly leaves the fist's outline, aimed out of the poster
+  { const sl = sk ? "rgba(42,74,138,0.15)" : blue, sn = sk ? "rgba(240,200,164,0.35)" : skin, sd = sk ? "rgba(216,168,130,0.3)" : "#d8a882";
+    g.beginPath(); g.moveTo(720, 880); g.quadraticCurveTo(740, 700, 650, 650); g.quadraticCurveTo(560, 620, 500, 690); g.quadraticCurveTo(560, 790, 600, 890); g.closePath(); g.fillStyle = sl; g.fill(); line(7); g.stroke();
+    g.beginPath(); g.ellipse(540, 660, 82, 62, -0.35, 0, 6.3); g.fillStyle = white; g.fill(); line(6); g.stroke();
+    g.beginPath(); g.ellipse(515, 625, 80, 70, -0.2, 0, 6.3); g.fillStyle = sn; g.fill(); line(7); g.stroke();
+    line(5); for (const k of [0, 1, 2]) { g.beginPath(); g.arc(500 + k * 32, 680 - k * 6, 17, 0.25, Math.PI - 0.25); g.stroke(); }
+    const kx = 470, ky = 600, tx = 415, ty = 700, ang = Math.atan2(ty - ky, tx - kx), nx = -Math.sin(ang), ny = Math.cos(ang), r0 = 27, r1 = 46;
+    const finger = () => { g.beginPath(); g.moveTo(kx + nx * r0, ky + ny * r0); g.lineTo(tx + nx * r1, ty + ny * r1); g.arc(tx, ty, r1, ang + Math.PI / 2, ang - Math.PI / 2, true); g.lineTo(kx - nx * r0, ky - ny * r0); g.closePath(); };
+    finger(); g.fillStyle = sn; g.fill(); g.save(); finger(); g.clip(); g.fillStyle = sd; g.beginPath(); g.arc(kx, ky, r0 + 22, 0, 6.3); g.fill(); g.restore(); finger(); line(7); g.stroke();
+    line(4); g.beginPath(); g.arc(kx + (tx - kx) * 0.45, ky + (ty - ky) * 0.45, r0 + (r1 - r0) * 0.45, ang + Math.PI / 2 - 0.6, ang + Math.PI / 2 + 0.6); g.stroke();
+    g.beginPath(); g.ellipse(tx + Math.cos(ang) * r1 * 0.25, ty + Math.sin(ang) * r1 * 0.25 - r1 * 0.15, r1 * 0.5, r1 * 0.38, ang, 0, 6.3); g.fillStyle = sk ? "rgba(246,214,182,0.4)" : "#fbe4d0"; g.fill(); line(4); g.stroke(); }
   // the head: face, white hair at the sides, eyebrows, eyes looking straight out, the goatee
-  if (!sk) {
-    g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
-    g.fillStyle = white; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 92, 380, 26, 46, s * 0.2, 0, 6.3); g.fill(); line(5); g.stroke(); }
-    line(8); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(450 + s * 20, 352); g.lineTo(450 + s * 62, 342 - 8); g.stroke(); }
-    g.fillStyle = ink; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 40, 375, 10, 12, 0, 0, 6.3); g.fill(); }
-    line(5); g.beginPath(); g.moveTo(450, 382); g.lineTo(440, 425); g.lineTo(455, 428); g.stroke();
-    g.beginPath(); g.moveTo(412, 452); g.quadraticCurveTo(450, 442, 488, 452); g.stroke();
-    g.fillStyle = white; g.beginPath(); g.moveTo(420, 470); g.quadraticCurveTo(450, 560, 480, 470); g.closePath(); g.fill(); line(5); g.stroke();
+  if (!hs) {
+    // drawn as the artist's own face (review 4: the poster face must read as his): his round head, his dot eyes and short
+    // dark brows, no nose, set stern; only the white sideburns and goatee age him into Uncle Sam
+    g.beginPath(); g.ellipse(450, 400, 108, 112, 0, 0, 6.3); g.fillStyle = skin; g.fill(); line(7); g.stroke();
+    g.fillStyle = white; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 102, 395, 24, 52, s * 0.15, 0, 6.3); g.fill(); line(5); g.stroke(); }
+    line(11); g.lineCap = "round"; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(450 + s * 24, 360); g.lineTo(450 + s * 58, 350); g.stroke(); }
+    g.fillStyle = ink; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(450 + s * 40, 392, 12, 15, 0, 0, 6.3); g.fill(); }
+    line(7); g.beginPath(); g.moveTo(425, 448); g.lineTo(475, 448); g.stroke();
+    g.fillStyle = white; g.beginPath(); g.moveTo(418, 470); g.quadraticCurveTo(450, 565, 482, 470); g.closePath(); g.fill(); line(5); g.stroke();
   } else { line(4); g.setLineDash([14, 10]); g.beginPath(); g.ellipse(450, 400, 95, 118, 0, 0, 6.3); g.stroke(); g.setLineDash([]); }
   // the top hat: white crown, a blue band with white stars, a dark brim
-  g.beginPath(); g.moveTo(370, 300); g.lineTo(378, 120); g.quadraticCurveTo(450, 104, 522, 120); g.lineTo(530, 300); g.closePath(); g.fillStyle = sk ? "rgba(255,255,255,0.4)" : white; g.fill(); line(7); g.stroke();
-  g.fillStyle = sk ? "rgba(42,74,138,0.2)" : blue; g.fillRect(372, 252, 156, 44); line(5); g.strokeRect(372, 252, 156, 44);
-  if (!sk) { g.fillStyle = white; for (let k = 0; k < 4; k++) { const cx = 392 + k * 38, cy = 274; g.beginPath(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + (q * Math.PI) / 5, rr = q % 2 ? 6 : 14; g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } g.closePath(); g.fill(); } }
-  g.beginPath(); g.ellipse(450, 302, 128, 20, 0, 0, 6.3); g.fillStyle = sk ? "rgba(28,24,32,0.25)" : "#2a2430"; g.fill(); line(5); g.stroke();
+  g.beginPath(); g.moveTo(370, 300); g.lineTo(378, 120); g.quadraticCurveTo(450, 104, 522, 120); g.lineTo(530, 300); g.closePath(); g.fillStyle = hs ? "rgba(255,255,255,0.4)" : white; g.fill(); line(7); g.stroke();
+  g.fillStyle = hs ? "rgba(42,74,138,0.2)" : blue; g.fillRect(372, 252, 156, 44); line(5); g.strokeRect(372, 252, 156, 44);
+  if (!hs) { g.fillStyle = white; for (let k = 0; k < 4; k++) { const cx = 392 + k * 38, cy = 274; g.beginPath(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + (q * Math.PI) / 5, rr = q % 2 ? 6 : 14; g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } g.closePath(); g.fill(); } }
+  g.beginPath(); g.ellipse(450, 302, 128, 20, 0, 0, 6.3); g.fillStyle = hs ? "rgba(28,24,32,0.25)" : "#2a2430"; g.fill(); line(5); g.stroke();
   // the words
-  fitText(g, "I WANT YOU", W / 2, 1000, 150, 800, sk ? "rgba(200,48,42,0.35)" : red, "Arial Black, Arial, sans-serif", "900");
-  fitText(g, "FOR U.S. ARMY", W / 2, 1110, 70, 600, sk ? "rgba(28,24,32,0.3)" : ink, "Arial Black, Arial, sans-serif", "900");
+  fitText(g, "I WANT YOU", W / 2, 1000, 150, 800, hs ? "rgba(200,48,42,0.35)" : red, "Arial Black, Arial, sans-serif", "900");
+  fitText(g, "FOR U.S. ARMY", W / 2, 1110, 70, 600, hs ? "rgba(28,24,32,0.3)" : ink, "Arial Black, Arial, sans-serif", "900");
   // canvas edge
   g.strokeStyle = "#cbbd9c"; g.lineWidth = 16; g.strokeRect(8, 8, W - 16, H - 16);
 });
@@ -207,4 +213,53 @@ export const flagTex = () => ctex("usFlag", 380, 200, (g) => {
   for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f6f2ea" : "#b8303a"; g.fillRect(0, (k * 200) / 13, 380, 200 / 13 + 1); }
   g.fillStyle = "#26386a"; g.fillRect(0, 0, 160, 108);
   g.fillStyle = "#f6f2ea"; for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) { g.beginPath(); g.arc(14 + c * 26 + (r % 2 ? 13 : 0), 9 + r * 11.2, 3.2, 0, 6.3); g.fill(); }
+});
+
+/** an open meat barrel seen from above: salt pork and beef packed in brine (pink-red chunks with white fat rims, salt) */
+export const porkTex = () => ctex("usPork", 512, 512, (g, r) => {
+  g.fillStyle = "#6a3a2e"; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 26; k++) { const x = 40 + r() * 432, y = 40 + r() * 432, w = 60 + r() * 50, h = 44 + r() * 36, a = r() * 3;
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = "#f4ece0"; g.beginPath(); g.ellipse(0, 0, w * 0.55, h * 0.55, 0, 0, 6.3); g.fill();
+    g.fillStyle = r() < 0.5 ? "#d0645a" : "#b8463e"; g.beginPath(); g.ellipse(-4, 3, w * 0.45, h * 0.42, 0, 0, 6.3); g.fill();
+    g.fillStyle = "rgba(255,240,230,0.5)"; g.beginPath(); g.ellipse(-w * 0.12, -h * 0.1, w * 0.12, h * 0.06, 0, 0, 6.3); g.fill();
+    g.strokeStyle = "#3a1e18"; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, w * 0.55, h * 0.55, 0, 0, 6.3); g.stroke(); g.restore(); }
+  g.fillStyle = "rgba(255,255,255,0.7)"; for (let k = 0; k < 400; k++) g.fillRect(r() * 512, r() * 512, 3, 3);
+});
+/** a cured ham, held or hung by its shank: brown skin, a pink cut face with a white fat rim, the bone end */
+export const hamTex = () => ctex("usHam", 256, 384, (g) => {
+  g.clearRect(0, 0, 256, 384);
+  const ink = "#2a1810";
+  // the shank bone at the top
+  g.fillStyle = "#f2ead6"; g.strokeStyle = ink; g.lineWidth = 6; g.beginPath(); g.roundRect(108, 14, 40, 70, 14); g.fill(); g.stroke();
+  // the ham: a teardrop, narrow at the shank, round at the bottom
+  g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath();
+  g.fillStyle = "#a8603a"; g.fill(); g.lineWidth = 7; g.stroke();
+  // a whole cured ham, skin side out, in its string net (review: a row of pink cut faces read as eyeballs)
+  g.save(); g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath(); g.clip();
+  g.fillStyle = "#c8784a"; g.beginPath(); g.ellipse(150, 260, 60, 90, 0.2, 0, 6.3); g.fill();
+  g.strokeStyle = "rgba(240,220,180,0.85)"; g.lineWidth = 4; for (let k = -6; k < 8; k++) { g.beginPath(); g.moveTo(k * 40, 60); g.lineTo(k * 40 + 260, 400); g.stroke(); g.beginPath(); g.moveTo(k * 40 + 260, 60); g.lineTo(k * 40, 400); g.stroke(); }
+  g.restore(); g.strokeStyle = ink; g.lineWidth = 7; g.beginPath(); g.moveTo(112, 74); g.bezierCurveTo(40, 150, 20, 330, 128, 370); g.bezierCurveTo(236, 330, 216, 150, 144, 74); g.closePath(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.ellipse(84, 170, 14, 40, 0.3, 0, 6.3); g.fill();
+});
+
+/** the midshipman's journal, open: a leather cover round two cream pages and the gutter. Left page: whose journal it
+ *  is; right page: the 1810 entry, "uncle Sam" underlined in red. Big hand so it reads held up at arm's length. */
+export const diaryTex = () => ctex("usDiary", 1300, 880, (g, r) => {
+  g.fillStyle = "#5a3020"; g.beginPath(); g.roundRect(0, 0, 1300, 880, 40); g.fill();
+  g.strokeStyle = "#2a160e"; g.lineWidth = 10; g.stroke();
+  for (const [x0, x1] of [[50, 645], [655, 1250]]) { g.fillStyle = "#f2e6c8"; g.fillRect(x0, 40, x1 - x0, 800);
+    for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(140,110,60,0.05)"; g.fillRect(x0 + r() * (x1 - x0 - 60), 40 + r() * 760, 40 + r() * 60, 6 + r() * 8); } }
+  const gg = g.createLinearGradient(590, 0, 710, 0); gg.addColorStop(0, "rgba(60,40,20,0)"); gg.addColorStop(0.5, "rgba(60,40,20,0.45)"); gg.addColorStop(1, "rgba(60,40,20,0)"); g.fillStyle = gg; g.fillRect(590, 40, 120, 800);
+  const ink = "#2a2440", hand = (px: number) => `italic 400 ${px}px 'URW Chancery L', 'Z003', 'Brush Script MT', Georgia, cursive`;
+  g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.font = hand(92); g.fillText("Journal", 348, 250);
+  g.font = hand(56); g.fillText("of a Midshipman", 348, 340); g.fillText("U.S. Navy", 348, 420);
+  g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); g.moveTo(200, 470); g.lineTo(496, 470); g.stroke();
+  g.font = hand(60); g.fillText("1810", 348, 560);
+  g.textAlign = "left"; g.font = hand(64); g.fillText("March 24th, 1810", 700, 150);
+  const scrib = (x: number, y: number, w: number) => { g.strokeStyle = "rgba(42,36,64,0.75)"; g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < w; k += 16) g.lineTo(x + k, y - 9 - 11 * Math.abs(Math.sin(k * 0.21 + y))); g.stroke(); };
+  scrib(700, 240, 500); scrib(700, 320, 460); g.font = hand(70); g.fillStyle = ink; g.fillText("...uncle Sam,", 700, 430); g.fillText("as they call him...", 700, 510);
+  g.strokeStyle = "#b8472e"; g.lineWidth = 10; g.beginPath(); g.moveTo(760, 452); g.lineTo(1100, 452); g.stroke();
+  scrib(700, 600, 480); scrib(700, 680, 520); scrib(700, 760, 300);
 });

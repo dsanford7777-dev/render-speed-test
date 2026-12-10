@@ -1,0 +1,115 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "e169572e83aa708abecff165b7ca3b687bb399d8581f0ca44a9a12f1e6003c1a",
+ "asked_at": "2026-12-09T02:33:14Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Only undefeated FBS team at 13-0, Big 12 champion, 4-0 against winning FBS teams.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"12-1 SEC champion with 6-1 record against winning FBS teams and dominant title-game win.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion, avenged sole loss by beating Miami, 6-1 against winning FBS teams.\"},\n    {\"seed\": 4, \"team\": \"Indiana\", \"why\": \"11-2 Big Ten champion with 5-2 record against winning FBS teams and .575 schedule.\"},\n    {\"seed\": 5, \"team\": \"Notre Dame\", \"why\": \"11-1 independent with 4-1 record against winning FBS teams, including a win over Miami.\"},\n    {\"seed\": 6, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up with .667 schedule strength, road win at Wake Forest.\"},\n    {\"seed\": 7, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost title game by one point.\"},\n    {\"seed\": 8, \"team\": \"Tennessee\", \"why\": \"10-2 SEC contender, 4-1 against winning FBS teams including a decisive win over Alabama.\"},\n    {\"seed\": 9, \"team\": \"BYU\", \"why\": \"10-2 Big 12 team with .598 schedule strength and head-to-head win over Notre Dame.\"},\n    {\"seed\": 10, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with .662 schedule strength and seven wins over winning FBS teams.\"},\n    {\"seed\": 11, \"team\": \"Iowa\", \"why\": \"10-2 Big Ten team with 4-1 record against winning FBS teams and strong defense.\"},\n    {\"seed\": 12, \"team\": \"New Mexico\", \"why\": \"11-2 Mountain West champion, 4-2 against winning FBS teams, best Group of Six resume.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion, but .515 schedule and loss to 6-7 San Diego State trailed New Mexico.\"},\n    {\"team\": \"UTSA\", \"why\": \"11-2 American champion with five winning-team victories, but lopsided losses to Texas and FAU hurt.\"},\n    {\"team\": \"UCLA\", \"why\": \"10-3 Big Ten runner-up, but 45-10 loss to USC and 2-2 mark vs winning teams fell short.\"},\n    {\"team\": \"Alabama\", \"why\": \"9-3 SEC team with .598 schedule, but three losses including home defeat to Auburn.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field naturally includes all four power-conference champions, top Group of Six champion New Mexico, and top-12 independent Notre Dame.\",\n  \"what_decided_it\": \"Conference championships, record against winning FBS opponents, and overall strength of schedule separated teams with similar win totals.\",\n  \"hardest_call\": \"Choosing New Mexico over Boise State and UTSA for the final spot; New Mexico's .556 schedule and two wins over 10-3 North Dakota State edged Boise State's .515 schedule and UTSA's blowout losses.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"At 12-1 with a 6-1 mark against winning FBS teams and a 549-170 scoring margin, Georgia has the most complete resume.\",\n  \"summary\": \"Unbeaten Utah leads a 12-team field featuring all four power-conference champions, 11-1 Notre Dame, and Mountain West champion New Mexico.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Only undefeated FBS team at 13-0, Big 12 champion, 4-0 against winning FBS teams."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "12-1 SEC champion with 6-1 record against winning FBS teams and dominant title-game win."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion, avenged sole loss by beating Miami, 6-1 against winning FBS teams."
+   },
+   {
+    "seed": 4,
+    "team": "Indiana",
+    "why": "11-2 Big Ten champion with 5-2 record against winning FBS teams and .575 schedule."
+   },
+   {
+    "seed": 5,
+    "team": "Notre Dame",
+    "why": "11-1 independent with 4-1 record against winning FBS teams, including a win over Miami."
+   },
+   {
+    "seed": 6,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up with .667 schedule strength, road win at Wake Forest."
+   },
+   {
+    "seed": 7,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up, 4-1 against winning FBS teams, lost title game by one point."
+   },
+   {
+    "seed": 8,
+    "team": "Tennessee",
+    "why": "10-2 SEC contender, 4-1 against winning FBS teams including a decisive win over Alabama."
+   },
+   {
+    "seed": 9,
+    "team": "BYU",
+    "why": "10-2 Big 12 team with .598 schedule strength and head-to-head win over Notre Dame."
+   },
+   {
+    "seed": 10,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with .662 schedule strength and seven wins over winning FBS teams."
+   },
+   {
+    "seed": 11,
+    "team": "Iowa",
+    "why": "10-2 Big Ten team with 4-1 record against winning FBS teams and strong defense."
+   },
+   {
+    "seed": 12,
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion, 4-2 against winning FBS teams, best Group of Six resume."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion, but .515 schedule and loss to 6-7 San Diego State trailed New Mexico."
+   },
+   {
+    "team": "UTSA",
+    "why": "11-2 American champion with five winning-team victories, but lopsided losses to Texas and FAU hurt."
+   },
+   {
+    "team": "UCLA",
+    "why": "10-3 Big Ten runner-up, but 45-10 loss to USC and 2-2 mark vs winning teams fell short."
+   },
+   {
+    "team": "Alabama",
+    "why": "9-3 SEC team with .598 schedule, but three losses including home defeat to Auburn."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field naturally includes all four power-conference champions, top Group of Six champion New Mexico, and top-12 independent Notre Dame.",
+  "what_decided_it": "Conference championships, record against winning FBS opponents, and overall strength of schedule separated teams with similar win totals.",
+  "hardest_call": "Choosing New Mexico over Boise State and UTSA for the final spot; New Mexico's .556 schedule and two wins over 10-3 North Dakota State edged Boise State's .515 schedule and UTSA's blowout losses.",
+  "champion": "Georgia",
+  "champion_why": "At 12-1 with a 6-1 mark against winning FBS teams and a 549-170 scoring margin, Georgia has the most complete resume.",
+  "summary": "Unbeaten Utah leads a 12-team field featuring all four power-conference champions, 11-1 Notre Dame, and Mountain West champion New Mexico."
+ },
+ "input_tokens": 52859,
+ "output_tokens": 3028,
+ "usd": 0.0128,
+ "raw_usage": {
+  "completion_tokens": 3028,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2097
+  },
+  "prompt_tokens": 52859,
+  "prompt_tokens_details": {
+   "cached_tokens": 49152
+  },
+  "total_tokens": 55887
+ },
+ "seconds": 15.0
+}

@@ -1,0 +1,70 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "question": "open",
+ "try": 2,
+ "prompt_sha256": "ec03b70595815f082c1caa553ed565c21e2b96125277d25919ed4444a299de0c",
+ "asked_at": "2026-12-08T07:48:14Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"next_two_out\": [\n    {\n      \"player\": \"Nate Sheppard\",\n      \"team\": \"Duke\",\n      \"why\": \"His 1,985 rushing and receiving yards and 25 touchdowns were exceptional, but Duke finished 7-5.\"\n    },\n    {\n      \"player\": \"Andrew Zock\",\n      \"team\": \"Toledo\",\n      \"why\": \"His 14.5 sacks and five forced fumbles powered an 11-2 team, just short of the offensive finalists.\"\n    }\n  ],\n  \"summary\": \"Devon Dampier wins my ballot with 45 touchdowns and an unbeaten season, ahead of Darian Mensah, Jeremiah Smith and Gio Lopez.\",\n  \"top_four\": [\n    {\n      \"player\": \"Devon Dampier\",\n      \"rank\": 1,\n      \"team\": \"Utah\",\n      \"why\": \"He produced 4,096 passing and rushing yards and 45 touchdowns for the 13-0 team, averaging 9.1 yards per pass attempt.\"\n    },\n    {\n      \"player\": \"Darian Mensah\",\n      \"rank\": 2,\n      \"team\": \"Miami\",\n      \"why\": \"He completed 76.1% of his passes for 3,970 yards and 36 touchdowns, with four interceptions, for an 11-2 team.\"\n    },\n    {\n      \"player\": \"Jeremiah Smith\",\n      \"rank\": 3,\n      \"team\": \"Ohio State\",\n      \"why\": \"His 94 catches, 1,572 receiving yards and 20 receiving touchdowns make him the standout receiver in the data.\"\n    },\n    {\n      \"player\": \"Gio Lopez\",\n      \"rank\": 4,\n      \"team\": \"Wake Forest\",\n      \"why\": \"In 12 games, he accounted for 3,613 passing and rushing yards and 37 touchdowns, with two interceptions, on a 12-1 team.\"\n    }\n  ],\n  \"what_mattered_most\": \"I weighed individual production and efficiency most heavily, with team record helping distinguish close cases.\",\n  \"winner_case\": \"Dampier's 767 rushing yards and 12 rushing touchdowns give him 45 combined passing and rushing touchdowns, compared with Mensah's 38. Mensah was the more efficient passer, but Dampier's two-way production and Utah's 13-0 record give him the edge.\"\n}",
+ "parsed": {
+  "next_two_out": [
+   {
+    "player": "Nate Sheppard",
+    "team": "Duke",
+    "why": "His 1,985 rushing and receiving yards and 25 touchdowns were exceptional, but Duke finished 7-5."
+   },
+   {
+    "player": "Andrew Zock",
+    "team": "Toledo",
+    "why": "His 14.5 sacks and five forced fumbles powered an 11-2 team, just short of the offensive finalists."
+   }
+  ],
+  "summary": "Devon Dampier wins my ballot with 45 touchdowns and an unbeaten season, ahead of Darian Mensah, Jeremiah Smith and Gio Lopez.",
+  "top_four": [
+   {
+    "player": "Devon Dampier",
+    "rank": 1,
+    "team": "Utah",
+    "why": "He produced 4,096 passing and rushing yards and 45 touchdowns for the 13-0 team, averaging 9.1 yards per pass attempt."
+   },
+   {
+    "player": "Darian Mensah",
+    "rank": 2,
+    "team": "Miami",
+    "why": "He completed 76.1% of his passes for 3,970 yards and 36 touchdowns, with four interceptions, for an 11-2 team."
+   },
+   {
+    "player": "Jeremiah Smith",
+    "rank": 3,
+    "team": "Ohio State",
+    "why": "His 94 catches, 1,572 receiving yards and 20 receiving touchdowns make him the standout receiver in the data."
+   },
+   {
+    "player": "Gio Lopez",
+    "rank": 4,
+    "team": "Wake Forest",
+    "why": "In 12 games, he accounted for 3,613 passing and rushing yards and 37 touchdowns, with two interceptions, on a 12-1 team."
+   }
+  ],
+  "what_mattered_most": "I weighed individual production and efficiency most heavily, with team record helping distinguish close cases.",
+  "winner_case": "Dampier's 767 rushing yards and 12 rushing touchdowns give him 45 combined passing and rushing touchdowns, compared with Mensah's 38. Mensah was the more efficient passer, but Dampier's two-way production and Utah's 13-0 record give him the edge."
+ },
+ "input_tokens": 14877,
+ "output_tokens": 513,
+ "usd": 0.00105,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 14733
+  },
+  "total_tokens": 15390,
+  "output_tokens": 513,
+  "input_tokens": 14877,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 12.1
+}
