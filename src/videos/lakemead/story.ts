@@ -310,7 +310,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 2001, a private team searching with sonar found it...: the team's boat, two of them at the screen, the plane's shape on it
   sonar: (s, f) => { const OP = sb(-0.4, 0.06, 0.74), O2 = sb(-0.4, 0.06, -0.74), SC = sb(0.11, 1.36, 0);
     return { light: "lake", level: -3, dof: 0.3, focus: SC, sonar: { p: SB, yaw: 0 },
-      people: [P("sonar1", OP, "smile", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, point: add(SC, -0.05, -0.05, 0.4) } }), P("sonar2", O2, "smile", 1, { onBoard: true })],
+      people: [P("sonar1", OP, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, point: add(SC, -0.05, -0.05, 0.4) } }), P("sonar2", O2, "smile", 1, { onBoard: true, noCast: true /* its shadow read as a third person (Lake Mead review 2) */ })],
       cam: mv(s, f, { pos: sb(-4.7, 2.0, 0.0), look: sb(-0.2, 1.2, 0.0), fov: 54, roll: 0.03 }, { pos: sb(-4.58, 1.98, 0.0), look: sb(-0.2, 1.2, 0.0), fov: 54, roll: -0.02 }),
       subjects: [["the sonar screen", SC, 0.2], ["the searcher", head(OP), 0.25], ["the second searcher", head(O2), 0.25]] }; },
   // ...almost in one piece, about 280 feet down.: 2001, in the dark water, from high off its nose: the whole plane on the bed,

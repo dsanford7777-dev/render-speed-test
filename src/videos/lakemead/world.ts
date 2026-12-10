@@ -61,7 +61,8 @@ const OUT: Record<string, Who> = {
   simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
   // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
   sonar1: who({ jacket: "#2a7a7a", pants: "#4a4a50", boots: "#2a2a2a", hat: "hair", hair: "#5a4030", noParting: true, hairTop: 0.15, browY: 15, buttons: "#2a7a7a", skin: "#f0d2b0", noseOut: true }, 806, "sonar1"),
-  sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "cap", cap: "#f2f2ea", buttons: "#e8c030", skin: "#e8c09c", hair: "#2a1e16" }, 807, "sonar2"),
+  // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
+  sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#2a1e16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8c030", skin: "#e8c09c" }, 807, "sonar2"),
   // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
   ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
   // the Park Service boatman of 1948 who brought the launch out: a ranger's flat hat, a grey-green shirt
