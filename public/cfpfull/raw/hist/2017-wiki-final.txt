@@ -1,0 +1,391 @@
+{{Use mdy dates|date=January 2019}}
+{{Use American English|date=March 2026}}
+{{Infobox NCAA football yearly game
+| game_name          = College Football Playoff National Championship
+| subheader = 4th College Football Playoff National Championship
+| title_sponsor      =
+| title_sponsor_suffix = presented by AT&T
+| image              = CFP Atlanta 2018 logo.svg
+| image_size         = 175
+| image_upright      =
+| alt                =
+| caption            =
+| date_game_played   = January 8
+| year_game_played   = 2018
+| football_season    = 2017
+| stadium            = [[Mercedes-Benz Stadium]]
+| city               = [[Atlanta|Atlanta, Georgia]]
+| visitor_school     = University of Alabama
+| visitor_name_short = Alabama
+| visitor_nickname   = Crimson Tide
+| visitor_record     = 12–1
+| visitor_conference = [[Southeastern Conference|SEC]]
+| visitor_rank_AP         = 4
+| visitor_rank_coaches    = 4
+| visitor_rank_CFP        = 4
+| visitor_coach      = [[Nick Saban]]
+| visitor_1q           = 0
+| visitor_2q           = 0
+| visitor_3q           = 10
+| visitor_4q           = 10
+| visitor_ot           = 6
+| home_school        = University of Georgia
+| home_name_short    = Georgia
+| home_nickname      = Bulldogs
+| home_record        = 13–1
+| home_conference    = SEC
+| home_rank_AP            = 3
+| home_rank_coaches       = 3
+| home_rank_CFP           = 3
+| home_coach         = [[Kirby Smart]]
+| home_1q              = 0
+| home_2q              = 13
+| home_3q              = 7
+| home_4q              = 0
+| home_ot              = 3
+| MVP                = [[Tua Tagovailoa]] (Alabama, [[Quarterback|QB]])<br>[[Daron Payne]] (Alabama, [[Defensive tackle|DT]])
+| odds               = Alabama by 3½
+| anthem             = [[Zac Brown Band]]
+| referee            = Dan Capron ([[Big Ten Conference|Big Ten]])<ref>{{cite news|last=Kirshner|first=Alex|title=A Big Ten officiating crew is working the all-SEC National Championship|url=https://www.sbnation.com/college-football/2018/1/8/16860896/national-championship-referees-officials-alabama-georgia-2018|publisher=[[SB Nation]]|website=SBNation.com|date=January 8, 2018|access-date=January 8, 2018}}</ref>
+| halftime           = [[Georgia Redcoat Marching Band]]<br>[[Million Dollar Band (marching band)|Million Dollar Band]]<!-- Do not add Kendrick Lamar. This halftime show is an invention of the broadcast rightsholder and is not the official on-field event. -->
+| attendance         = 77,430
+| payout             = 
+| us_network         = [[ESPN College Football|ESPN]] and [[ESPN Radio]]
+| us_announcers      = [[Chris Fowler]] (play-by-play)<br>[[Kirk Herbstreit]] (analyst)<br>[[Maria Taylor (sportscaster)|Maria Taylor]] and [[Tom Rinaldi]] (sideline) (ESPN)<br>[[Sean McDonough]], [[Todd Blackledge]], [[Holly Rowe]] and Ian Fitzsimmons (ESPN Radio)
+| ratings            = 16.7 (28.44 million viewers)<ref>{{cite web |url=https://espnpressroom.com/press-release/epic-college-football-playoff-national-championship-delivers-massive-16-7-overnight-9-year-year/ |title=Epic College Football Playoff National Championship Delivers Massive 16.7 Overnight, Up 9% Year-Over-Year |last=Volner |first=Derek |date=January 9, 2018 |website=www.espnmediazone.com |publisher=ESPN MediaZone |access-date=December 4, 2018}}</ref>
+| intl_network       = [[ESPN Deportes]]<br>[[ESPN Deportes Radio]]
+| intl_announcers    = [[Eduardo Varela|Lalo Varela]] and Pablo Viruega (ESPN Deportes)<br>[[Kenneth Garay]] and Sebastian Martinez (ESPN Deportes Radio)
+}}
+
+The '''2018 College Football Playoff National Championship''' was a [[college football]] [[bowl game]] played on January 8, 2018, at [[Mercedes-Benz Stadium]] in [[Atlanta|Atlanta, Georgia]], and was televised nationally by [[ESPN]]. The fourth [[College Football Playoff National Championship]], the game determined a [[College football national championships in NCAA Division I FBS|national champion]] in the [[NCAA Division I Football Bowl Subdivision]] for the [[2017 NCAA Division I FBS football season|2017 season]]. It was the final game of the [[2017-18 College Football Playoff]] (CFP) and, aside from the all star games following this, was the culminating game of the [[2017–18 NCAA football bowl games|2017-18 bowl season]]. Sponsored by telecommunications company [[AT&T]], the game was officially known as the '''2018 College Football Playoff National Championship presented by AT&T'''.
+
+The [[2017 Alabama Crimson Tide football team|Alabama Crimson Tide]] came back from a 13–0 deficit at [[halftime]] to defeat the [[2017 Georgia Bulldogs football team|Georgia Bulldogs]] 26–23. This was the first CFP National Championship game to be decided in overtime, and the first overtime National Championship game since the [[2003 Fiesta Bowl]]. True freshman quarterback [[Tua Tagovailoa]] and defensive tackle [[Daron Payne]] were respectively named the offensive and defensive players of the game.
+
+The College Football Playoff selection committee chose the semifinalists following the conclusion of the 2017 regular season. Alabama and Georgia advanced to the national championship after winning the semifinal games hosted by the [[Sugar Bowl]] and [[Rose Bowl Game]], respectively, on January 1, 2018.
+
+==Background==
+[[File:Mercedes-Benz Stadium, Jan 2018.jpg|thumb|The 2018 College Football Playoff National Championship took place at [[Mercedes-Benz Stadium]]]]
+The [[Mercedes-Benz Stadium]] in [[Atlanta]], [[Georgia (U.S. state)|Georgia]] was announced as the host site for the fourth College Football National Championship on November 4, 2015.<ref name="future sites">{{cite web|title=Atlanta, Santa Clara and New Orleans land CFP title games for 2018–20|author=Alex Scarbrough|work=ESPN.com|date=November 4, 2015|access-date=November 4, 2015|url=http://www.espn.com/college-football/story/_/id/14052099/atlanta-santa-clara-new-orleans-land-cfp-title-games-2018-20}}</ref>
+
+==Teams==
+{{Further|College football national championships in NCAA Division I FBS|College Football Playoff National Championship#Game results|Alabama–Georgia football rivalry}}
+
+The 2018 College Football Playoff National Championship featured the No. 4 [[Alabama Crimson Tide football|Alabama Crimson Tide]] and the No. 3 [[Georgia Bulldogs football|Georgia Bulldogs]]. It was the teams' 68th meeting, with Alabama leading the series 37–25–4.
+
+===Alabama===
+{{See also|2017 Alabama Crimson Tide football team}}
+The [[Alabama Crimson Tide football|Alabama Crimson Tide]] defeated the [[Clemson Tigers football|Clemson Tigers]] in the [[2018 Sugar Bowl]] by a score of 24–6 to reach the championship game. The Tide had a 12–1 season, becoming the SEC West Division co-champions with the [[2017 Auburn Tigers football team|Auburn Tigers]]. The Crimson Tide were coached by [[Nick Saban]].<ref>{{cite web|title=Alabama's Sugar Bowl win against Clemson sets up all-SEC final: Final score, stats, analysis|url=https://www.nola.com/archive/alabamas-sugar-bowl-win-against-clemson-sets-up-all-sec-final-final-score-stats-analysis/article_b9925d9a-4f65-5e6d-aa52-75c04892880a.html|publisher=nola.com|date=January 1, 2018|archive-date=2018-01-02|archive-url=https://web.archive.org/web/20180102073525/http://www.nola.com/lsu/index.ssf/2018/01/alabama_clemson_sugar_bowl_201.html|url-access=subscription|url-status=live|access-date=January 2, 2018}}</ref>
+
+===Georgia===
+{{See also|2017 Georgia Bulldogs football team}}
+The [[Georgia Bulldogs football|Georgia Bulldogs]] defeated the [[Oklahoma Sooners football|Oklahoma Sooners]] in the [[2018 Rose Bowl]] by a score of 54–48 in double [[overtime (sports)|overtime]] to reach the championship game. The Bulldogs had a 13–1 season claiming their 13th [[Southeastern Conference]] (SEC) championship with a rematch victory over the [[Auburn Tigers football|Auburn Tigers]], 28–7. The Bulldogs were coached by [[Kirby Smart]].<ref>{{cite web|last1=Emerson|first1=Seth|title=Georgia to play for national championship after Rose Bowl win in 2 OT|url=http://www.ajc.com/sports/college-football/georgia-wins-bulldogs-play-for-national-championship-rose-bowl-victory-2ot/0KS2iwglhAtfBE2XXsSQ3N/|publisher=ajc.com|date=January 1, 2018|access-date=January 2, 2018}}</ref> This was Georgia’s first appearance in a designated national championship game since the [[1983 Sugar Bowl]].
+
+==Starting lineups==
+[[File:Nick Saban, who is the Alabama team coach, gives interviews and watches all the plays during this important spring scrimmage at University of Alabama, Tuscaloosa, Alabama LCCN2010638313 (cropped).jpg|thumb|left|upright|Alabama head coach [[Nick Saban]]]]
+[[File:Kirby Smart Jan 2018.jpg|thumb|right|upright|Georgia head coach [[Kirby Smart]]]]
+{| class="wikitable" style="margin:1em auto; text-align:center; font-size: 95%;"
+|-
+! style="width:200px;" style="{{CollegePrimaryStyle|Alabama Crimson Tide}};" | Alabama !! Position !! Position !! style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}};"|Georgia
+|-
+| colspan="4" style="text-align:center"|'''Offense'''
+|-
+| bgcolor="#FFCC00" | [[Calvin Ridley]] 1 || colspan="2" style="text-align:center"| [[wide receiver|WR]] || bgcolor="#FFCC00" | [[Javon Wims]] 7
+|-
+| [[Cam Sims]] || colspan="2" style="text-align:center"| [[wide receiver|WR]] || bgcolor="#FFCC00" | [[Riley Ridley]] 4
+|-
+| bgcolor="#FFCC00" | [[Jonah Williams (offensive lineman)|Jonah Williams]] 1 || colspan="2" style="text-align:center"| [[left tackle|LT]] || bgcolor="#FFCC00" | [[Isaiah Wynn]] 1
+|-
+| bgcolor="#FFCC00" | [[Ross Pierschbacher]] 5 || colspan="2" style="text-align:center"| [[left guard|LG]] || Kendall Baker
+|-
+| bgcolor="#FFCC00" | [[Bradley Bozeman]] 6 || colspan="2" style="text-align:center"| [[center (American football)|C]] || bgcolor="#FFCC00" |  [[Lamont Gaillard]] 6
+|-
+| [[J. C. Hassenauer]] || colspan="2" style="text-align:center"| [[right guard|RG]] || bgcolor="#FFCC00" | [[Ben Cleveland]] 3
+|-
+| Matt Womack || colspan="2" style="text-align:center"| [[right tackle|RT]] || bgcolor="#FFCC00" | [[Andrew Thomas (American football)|Andrew Thomas]] 1
+|-
+| [[Hale Hentges]] || style="text-align:center"| [[tight end|TE]] || style="text-align:center"| [[Halfback (American football)|TB]] || bgcolor="#FFCC00" | [[Nick Chubb]] 2
+|-
+| [[Robert Foster (American football)|Robert Foster]] || colspan="2" style="text-align:center"| WR || bgcolor="#FFCC00" | [[Terry Godwin]] 7
+|-
+| bgcolor="#FFCC00" | [[Jalen Hurts]] 2 || colspan="2" style="text-align:center"| [[quarterback|QB]] || bgcolor="#FFCC00" | [[Jake Fromm]] 5
+|-
+| bgcolor="#FFCC00" | [[Damien Harris]] 3 || colspan="2" style="text-align:center"| [[running back|RB]] || bgcolor="#FFCC00" | [[Sony Michel]] 1
+|-
+| colspan="4" style="text-align:center"|'''Defense''' 
+|-
+| bgcolor="#FFCC00" | [[Da'Shawn Hand]] 4 || colspan="2" style="text-align:center"| [[defensive end|DE]] || David Marshall
+|-
+| bgcolor="#FFCC00" | [[Daron Payne]] 1 || colspan="2" style="text-align:center"| [[nose guard|NG]] || [[John Atkins (American football)|John Atkins]]
+|-
+| bgcolor="#FFCC00" | [[Isaiah Buggs]] 6 || style="text-align:center"| [[Defensive line|DL]] || style="text-align:center"| [[defensive tackle|DT]] || Tyler Clark
+|-
+| bgcolor="#FFCC00" | [[Terrell Lewis (American football)|Terrell Lewis]] 3 || style="text-align:center"| [[strongside linebacker|SLB]] || style="text-align:center"| [[Linebacker|LB]] || [[Davin Bellamy]]
+|-
+| bgcolor="#FFCC00" | [[Mack Wilson]] 5 || style="text-align:center"| [[middle linebacker|MLB]] || style="text-align:center"| LB || Reggie Carter 
+|-
+| bgcolor="#FFCC00" | [[Rashaan Evans]] 1 || style="text-align:center"| [[weakside linebacker|WLB]] || style="text-align:center"| LB || bgcolor="#FFCC00" | † [[Roquan Smith]] 1
+|-
+| bgcolor="#FFCC00" | [[Deionte Thompson]] 5 || colspan="2" style="text-align:center"| [[Defensive back|DB]] || Malkom Parrish
+|-
+| bgcolor="#FFCC00" | [[Anthony Averett]] 4 || colspan="2" style="text-align:center"| [[Cornerback|CB]] || bgcolor="#FFCC00" | [[Deandre Baker]] 1
+|-
+| [[Levi Wallace]] || colspan="2" style="text-align:center"| CB || Aaron Davis
+|-
+| bgcolor="#FFCC00" | † [[Minkah Fitzpatrick]] 1 || style="text-align:center"| [[strong safety|SS]] || style="text-align:center"| [[Safety (gridiron football position)|S]] || [[Dominick Sanders]]
+|-
+| bgcolor="#FFCC00" | [[Ronnie Harrison]] 3 || style="text-align:center"| [[free safety|FS]] || style="text-align:center"| CB || [[J. R. Reed (American football, born 1996)|J. R. Reed]]
+|-
+| colspan=4 align=center | † = 2017 All-American
+|-
+| colspan=4 align=center | {{hilite|Selected in an NFL Draft|#FFCC00}}<br>(number corresponds to draft round) 
+|}
+Source:<ref>{{cite web |url=https://rolltide.com/documents/2018/1/8//2018CFP_GameBook.pdf |title=CFP National Championship Game Book |page=5 |via=rolltide.com |date=January 8, 2018 |access-date=January 20, 2019}}</ref>
+
+==Game summary==
+
+===First half===
+After winning the [[coin toss]], Alabama deferred to the second half and Georgia received the ball to begin the game. After two plays, quarterback [[Jake Fromm]] attempted a pass downfield and was intercepted by Tony Brown. Alabama began their first drive of the game, and, after eleven plays, that drive ended with kicker Andy Pappanastos missing a 40-yard [[field goal]]. The teams each had [[three-and-out]]s for the game's first two [[Punt (gridiron football)|punts]]. During Georgia's ensuing drive, the quarter ended, with no score.<ref name=nytlive>{{cite news|last1=Hoffman|first1=Benjamin|last2=Drape|first2=Joe|last3=Tracy|first3=Marc|title=National Championship Game: Georgia vs. Alabama Live Score|url=https://www.nytimes.com/2018/01/08/sports/national-championship-game-alabama-georgia.html|newspaper=[[The New York Times]]|date=January 8, 2018|access-date=January 8, 2018}}</ref>
+
+After a failed third down conversion, on the second play of the second quarter, Georgia kicker [[Rodrigo Blankenship]] hit a 41-yard field goal to open the scoring and put Georgia in the lead by three. Alabama's ensuing drive went nowhere, as they gained four yards on three plays and punted. Georgia took the ball and drove down the field, and found themselves with a first and goal at the Alabama 10-yard-line; the Tide defense held, however, and the Bulldogs settled for a second field goal and took a 6–0 lead with just over seven and a half minutes until half. On Alabama's next drive, the Georgia defense held yet again and Alabama's [[J. K. Scott]] punted for the third time. Just prior to the punt, Georgia wide receiver Javon Wims was shown walking to the locker room, reportedly with a left shoulder injury. Both defenses then forced punts, and Georgia took back over with 1:19 remaining in the half on their own 31-yard-line. Nine plays later, on Alabama's 1-yard-line, [[Mecole Hardman]] took a direct snap, faked a handoff, and ran into the end zone for the game's first touchdown, putting Georgia up 13–0 going into [[halftime]].<ref name=nytlive/>
+
+===Second half===
+Because they deferred the coin toss, Alabama received the ball first in the second half. They started their drive on their own 22-yard-line. [[Tua Tagovailoa]], Alabama's backup quarterback, started the second half for the Tide; that drive quickly resulted in a three-and-out. The initial punt was blocked, but an offside call gave the Tide another chance to punt. Georgia started their drive on their own 36-yard-line, but punted on 4th & 17. Alabama took over on their own 44-yard-line.<ref name=nytlive/> The teams then traded touchdowns on consecutive drives; Alabama scored their first points of the game on a 6-yard pass from Tagovailoa to Ruggs, but Georgia immediately responded with an 80-yard touchdown connection from Fromm to Mecole Hardman, putting Georgia up 20–7. On the second play of Alabama's ensuing drive, Tagovailoa, while scrambling to the left, threw into traffic and was intercepted by Georgia's Deandre Baker. Up 13, the Bulldogs took over possession of the ball on Alabama's 39-yard-line. The Tide defense responded immediately, however, as [[Raekwon Davis]] intercepted a Jake Fromm pass on the first play of Georgia's drive, returning the pick to the UGA 40-yard-line. The Tide gained fifteen yards on six plays and kicker Andy Pappanastos avenged his earlier miss with a 43-yard field goal that put Bama within ten. The teams then traded punts. Just prior to Alabama's punt, it was announced that an Alabama defensive back, Kyriq McDonald, had collapsed on the sideline; the situation was described as a "serious medical emergency". He was loaded onto a medical stretcher awake and conscious. Georgia could not muster anything on offense that drive, and punted. The fourth quarter saw Tagovailoa lead the Tide to come back and tie the game at 20 with 3:49. Alabama regained possession, and with three seconds remaining in the game, Andy Pappanastos missed a potential game-winning 36-yard field goal wide left, sending the CFP Championship to overtime, the first in the era.<ref name=nytlive/>
+
+===Overtime===
+In overtime, Georgia had an unsuccessful drive that resulted in both a three-and-out, and a 13-yard loss sack to Fromm.  Georgia opted to attempt a 51-yard field goal, which they made. On Alabama's first offensive play in overtime, Tagovailoa was sacked for a 16-yard loss but immediately followed that with a game-winning 41-yard touchdown pass to [[DeVonta Smith]], in a play that has since been called '''2nd and 26''' by fans.<ref name=nytlive/> Tagovailoa was named the offensive player of the game, and [[Daron Payne]] was named the defensive player of the game.<ref>{{cite web|url=https://www.usatoday.com/story/sports/ncaaf/2018/01/09/cfp-players-game-alabamas-tua-tagovailoa-and-daron-payne/1015832001/|title=CFP players of the game: Alabama's Tua Tagovailoa and Daron Payne|first=A.J.|last=Perez|work=USA Today|date=January 9, 2018|access-date=January 9, 2018}}</ref>
+
+===Scoring summary===
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|College Football Playoff}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=2018 College Football Playoff National Championship
+|date=Monday, January 8, 2018
+|time=8:00 p.m. [[Eastern Standard Time|EST]]
+|road= No. 4 Alabama
+|R1=0|R2=0|R3=10|R4=10|R5=6
+|home= No. 3 Georgia 
+|H1=0|H2=13|H3=7|H4=0|H5=3
+|stadium= [[Mercedes-Benz Stadium]] • [[Atlanta, Georgia]]
+|attendance=77,430
+|weather=Indoors
+|referee=Dan Capron ([[Big Ten Conference|Big Ten]])
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), [[Maria Taylor (sportscaster)|Maria Taylor]] and [[Tom Rinaldi]] (sidelines)
+|reference= [https://www.espn.com/college-football/boxscore/_/gameId/400953415 Box score]
+}}
+
+{{AmFootballScoreSummaryStart|VisitorName=Alabama|HomeName=Georgia|state=}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=14:14
+| Team=Georgia
+| DrivePlays=14
+| DriveLength=55
+| DriveTime=7:40
+| Type=FG
+| yards=41
+| Kicker=[[Rodrigo Blankenship]]
+| Visitor=0
+| Home=3
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=7:33
+| Team=Georgia
+| DrivePlays=13
+| DriveLength=70
+| DriveTime=5:19
+| Type=FG
+| yards=27
+| Kicker=Rodrigo Blankenship
+| Visitor=0
+| Home=6
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=0:07
+| Team=Georgia
+| DrivePlays=9
+| DriveLength=69
+| DriveTime=1:12
+| Type=RushTD
+| Runner=Mecole Hardman
+| yards=1
+| kickresult=good
+| Kicker=Rodrigo Blankenship
+| Visitor=0
+| Home=13
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=8:52
+| Team=Alabama
+| DrivePlays=7
+| DriveLength=56
+| DriveTime=1:59
+| Type=RecTD
+| Receiver=[[Henry Ruggs|Henry Ruggs III]]
+| QB=[[Tua Tagovailoa]]
+| yards=6
+| kickresult=good
+| Kicker=Andy Pappanastos
+| Visitor=7
+| Home=13
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=6:52
+| Team=Georgia
+| DrivePlays=4
+| DriveLength=93
+| DriveTime=1:55
+| Type=RecTD
+| Receiver=Mecole Hardman
+| QB=[[Jake Fromm]]
+| yards=80
+| kickresult=good
+| Kicker=Rodrigo Blankenship
+| Visitor=7
+| Home=20
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=5:20
+| Team=Alabama
+| DrivePlays=6
+| DriveLength=15
+| DriveTime=1:06
+| Type=FG
+| yards=43
+| Kicker=Andy Pappanastos
+| Visitor=10
+| Home=20
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=9:24
+| Team=Alabama
+| DrivePlays=8
+| DriveLength=71
+| DriveTime=2:15
+| Type=FG
+| yards=30
+| Kicker=Andy Pappanastos
+| Visitor=13
+| Home=20
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=3:49
+| Team=Alabama
+| DrivePlays=8
+| DriveLength=66
+| DriveTime=3:21
+| Type=RecTD
+| Receiver=[[Calvin Ridley]]
+| QB=Tua Tagovailoa
+| yards=7
+| kickresult=good
+| Kicker=Andy Pappanastos
+| Visitor=20
+| Home=20
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=OT
+| Time=
+| Team=Georgia
+| DrivePlays=4
+| DriveLength=-9
+| DriveTime=
+| Type=FG
+| yards=51
+| Kicker=Rodrigo Blankenship
+| Visitor=20
+| Home=23
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=OT
+| Time=
+| Team=Alabama
+| DrivePlays=2
+| DriveLength=25
+| DriveTime=
+| Type=Other
+| Other=DeVonta Smith 41-yard touchdown reception from Tua Tagovailoa
+| Visitor=26
+| Home=23
+}}
+{{AmFootballScoreSummaryEnd|Visitor=26|Home=23}}
+
+===Statistics===
+{| class="wikitable"
+! Statistics !! style="{{CollegePrimaryStyle|Alabama Crimson Tide}}"|Alabama !!style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}"|Georgia
+|-
+| First downs || 20 || 22
+|-
+| Plays–yards || 71–371 || 77–365
+|-
+| Rushes–yards || 39–184 || 45–133
+|-
+| Passing yards || 187 || 232
+|-
+| Passing: Comp–Att–Int || 17–32–1 || 16–32–2
+|-
+| Time of possession || 26:17 || 33:43
+|-
+| colspan=3 style="text-align:center"| ''Sources'': ''[http://www.espn.com/college-football/matchup?gameId=400953415 ESPN], [http://stats.statbroadcast.com/statmonitr/?id=200140 StatBroadcast]''
+|}
+
+{| class="wikitable"
+|-
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Alabama Crimson Tide}}; text-align:center;"|'''Alabama''' || Passing || [[Tua Tagovailoa]] || 14/24, 166 yds, 3 TD, 1 INT
+|-
+| Rushing || [[Najee Harris]] || 6 car, 64 yds
+|-
+| Receiving || [[Calvin Ridley]] || 4 rec, 32 yds, 1 TD
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Georgia Bulldogs|color=white}}; text-align:center;"|'''Georgia''' || Passing || [[Jake Fromm]] || 16/32, 232 yds, 1 TD, 2 INT
+|-
+| Rushing || [[Sony Michel]] || 14 car, 98 yds
+|-
+| Receiving || [[Riley Ridley]] || 6 rec, 82 yds
+|-
+| colspan=4 style="text-align:center"| ''Sources'': ''[http://www.espn.com/college-football/matchup?gameId=400953415 ESPN], [http://stats.statbroadcast.com/statmonitr/?id=200140 StatBroadcast]''
+|}
+
+==Broadcasting==
+The game was televised nationally by [[ESPN]] and [[ESPN Radio]]. On January 8, 2018, the network announced that its broadcast would feature a live performance by [[Kendrick Lamar]] during halftime. This performance was separate from the event proper at Mercedes-Benz Stadium (which featured a traditional [[halftime show]] with the marching bands of the participating teams), and originated from [[Centennial Olympic Park]].<ref>{{Cite magazine|title=Kendrick Lamar to Perform at College Football Playoff Title Game|url=https://www.billboard.com/music/rb-hip-hop/kendrick-lamar-college-football-playoff-title-game-8071128/|magazine=Billboard|access-date=December 20, 2017}}</ref>
+
+==See also==
+* [[Alabama–Georgia football rivalry]]
+* [[College football national championships in NCAA Division I FBS]]
+* [[List of nicknamed college football games and plays]]
+* [[Super Bowl LIII]], the [[National Football League|NFL]] championship game contested at the same venue on February 3, 2019
+
+==References==
+{{Reflist}}
+
+==External links==
+* {{commons category-inline}}
+
+{{NCAA football national championship finals}}
+{{2017 bowl game navbox}}
+{{College Football Playoff navbox}}
+{{Alabama Crimson Tide bowl game navbox}}
+{{Georgia Bulldogs bowl game navbox}}
+{{2017–18 NCAA Division I championships navbox}}
+
+{{DEFAULTSORT:College Football Playoff National Championship}}
+[[Category:2017–18 NCAA football bowl games]]
+[[Category:2017–18 College Football Playoff|National Championship]]
+[[Category:2018 in sports in Georgia (U.S. state)]]
+[[Category:American football competitions in Atlanta|2018 College Football Playoff National Championship]]
+[[Category:2018 in Atlanta]]
+[[Category:Alabama Crimson Tide football bowl games|2018]]
+[[Category:Georgia Bulldogs football bowl games|2018]]
+[[Category:January 2018 sports events in the United States]]
+[[Category:College Football Playoff National Championship|2018]]

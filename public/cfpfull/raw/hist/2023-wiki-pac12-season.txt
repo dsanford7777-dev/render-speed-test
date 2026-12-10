@@ -1,0 +1,6032 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=February 2026}}
+{{Infobox sports season
+| title              = 2023 Pac-12 Conference football season
+| color              = #004B91
+| color text         = white
+| league             = [[NCAA Division I Football Bowl Subdivision]]
+| sport              = [[College football|Football]]
+| logo               = Pac-12 wordmark.svg
+| logo_size          = 125px
+| caption            =
+| duration           = August 26, 2023<br>January 8, 2024
+| no_of_teams        = 12
+| attendance         = 3,844,171
+| TV                 = [[Fox Sports|Fox Sports Media Group]], ([[Fox College Football|Fox]], [[Fox Sports 1|FS1]]), [[ESPN|ESPN Family]], ([[ESPN College Football on ABC|ABC]], [[ESPN College Football|ESPN]], [[ESPN2]], [[ESPNU College Football|ESPNU]]), and [[Pac-12 Network]]s
+| draft              = 2024 NFL draft
+| draft_link         = 2024 NFL draft
+| top_pick           = [[Caleb Williams]], QB, USC
+| picked_by          = [[Chicago Bears]], 1st overall 
+| season             = Regular season
+| MVP_link           = 
+| conf1              = Regular season
+| conf1_champ        = 
+| conf1_runner-up    = 
+| conf2              = 
+| conf2_champ        =  
+| conf2_runner-up    =  
+| season_champs      = [[2023 Washington Huskies football team|Washington]]
+| MVP                =
+| top_scorer         = Tyler Loop, [[Placekicker|K]], [[2023 Arizona Wildcats football team|Arizona]] (110 points)
+| top_scorer_link    =
+| promote            =
+| promoted_from      =
+| relegate           =
+| relegate_to        =
+| playoffs           =
+| playoffs_link      =
+| finals             = Pac-12 Championship
+| finals_link        = 2023 Pac-12 Football Championship Game
+| finals_champ       = Washington
+| finals_runner-up   = [[2023 Oregon Ducks football team|Oregon]]
+| finals_MVP         = [[Michael Penix Jr.]], [[Quarterback|QB]], Washington
+| finals_MVP_link    = 
+| seasonslist        = College football
+| seasonslistnames   = Football
+| prevseason_year    = [[2022 Pac-12 Conference football season|2022]]
+| nextseason_year    = [[2024 Pac-12 Conference football season|2024]]
+}}
+{{2023 Pac-12 Conference football standings}}
+
+The '''2023 Pac-12 Conference football season''' was the 45th season of [[Pac-12]] football taking place during the [[2023 NCAA Division I FBS football season]]. The season began on  August 26, 2023, and ended with the 2023 Pac-12 Championship Game on December 1, 2023, at [[Allegiant Stadium]] in [[Paradise, Nevada]].
+
+The Pac-12 was a [[Power Five conferences|Power Five conference]] under the [[College Football Playoff]] format along with the [[Atlantic Coast Conference]], the [[Big 12 Conference]], [[Big Ten Conference]], and the [[Southeastern Conference]].
+
+The 2023 season was the second since the conference expanded to 12 teams in [[2011 Pac-12 Conference football season|2011]] in which Pac-12 teams were not split into divisions. It was the final season with [[2023 Arizona Wildcats football team|Arizona]], [[2023 Arizona State Sun Devils football team|Arizona State]], [[2023 California Golden Bears football team|California]], [[2023 Colorado Buffaloes football team|Colorado]], [[2023 Oregon Ducks football team|Oregon]], [[2023 Stanford Cardinal football team|Stanford]], [[2023 UCLA Bruins football team|UCLA]], [[2023 USC Trojans football team|USC]], [[2023 Utah Utes football team|Utah]], and [[2023 Washington Huskies football team|Washington]] who all left to join the [[Big 12 Conference|Big 12]] (Arizona, Arizona State, Colorado & Utah), [[Atlantic Coast Conference|ACC]] (California and Stanford) and [[Big Ten Conference|Big Ten]] (Oregon, UCLA, USC & Washington) following the 2023–24 academic year.<ref>{{cite web|title=Full coverage: USC, UCLA leaving Pac-12 to join Big Ten|url=https://www.latimes.com/sports/story/2022-06-30/full-coverage-usc-ucla-leaving-pac-12-to-join-big-ten}}</ref><ref>{{Cite web|title=Colorado To Join Big 12 Conference In 2024-25|url=https://cubuffs.com/news/2023/7/27/general-colorado-to-join-big-12-conference-in-2024-25.aspx}}</ref><ref>{{Cite web|date=2023-08-05|title=Arizona, Arizona State, Utah join Big 12: Programs follow Colorado departing Pac-12 before 2024 season |url=https://www.cbssports.com/college-football/news/arizona-arizona-state-utah-join-big-12-programs-follow-colorado-departing-pac-12-before-2024-season/|access-date=2023-08-05|website=CBSSports.com|language=en|author=Cobb, David}}</ref><ref>{{Cite web |title= Oregon, Washington join Big Ten: Programs depart Pac-12 in 2024 after serving as charter members since 1915 |url= https://www.cbssports.com/college-football/news/oregon-washington-join-big-ten-programs-depart-pac-12-in-2024-after-serving-as-charter-members-since-1915/|work=CBS Sports|author=Cobb, David|date=August 4, 2023}}</ref>
+
+On August 27, Arizona State announced a self-imposed 2023 bowl game ban due to recruiting violations from the 2020 season.<ref>{{Cite web|date=2023-08-05|title= Arizona State football self-imposes bowl ban this season for alleged recruiting violations |url= https://www.azcentral.com/story/sports/college/asu/2023/08/27/arizona-state-football-self-imposes-bowl-ban-this-season-for-alleged-recruiting-violations/70695008007/# |access-date=2023-08-27|website=Az Central|language=en}}</ref>
+
+==Preseason==
+2023 Pac-12 Spring Football and number of signees on signing day:
+
+*Arizona – 22
+*Arizona State – 17
+*California – 10
+*Colorado – 18
+*Oregon – 27
+*Oregon State – 18
+*Stanford – 16
+*UCLA – 14
+*USC – 20
+*Utah – 20
+*Washington – 20
+*Washington State – 22
+
+===Recruiting classes===
+{| class="wikitable"
+|+ Rankings
+! Team
+! ESPN<ref>{{Cite web|url=https://www.espn.com/college-football/insider/story/_/id/35122740/2023-football-recruiting-class-rankings-top-college-teams|title=2023 Football Class Rankings|accessdate=January 3, 2023}}</ref>
+! Rivals<ref>{{Cite web|url= https://n.rivals.com/team_rankings/2023/all-teams/football |title=2023 Class Rankings|accessdate=January 3, 2023}}</ref>
+! 24/7<ref>{{Cite web|url= https://247sports.com/Season/2023-Football/CompositeTeamRankings/?Conference=Pac-12 |title=2023 Football Recruiting Team Rankings|accessdate=January 3, 2023}}</ref>
+! On3 Recruits <ref>{{Cite web|url= https://www.on3.com/db/rankings/consensus-team/football/2023/ |title=2023 Football Recruiting Team Rankings|accessdate=January 3, 2023}}</ref>
+!Signees
+|- style="text-align:center;" 
+| |'''Arizona'''
+| style="text-align:center; background:white" | 36
+| style="text-align:center; background:white" |40
+| style="text-align:center; background:white" |39
+| style="text-align:center; background:white" |46
+| style="text-align:center; background:white" | 25
+|- style="text-align:center;" 
+| |'''Arizona State'''
+| style="text-align:center; background:white" | 46
+| style="text-align:center; background:white" |52
+| style="text-align:center; background:white" |44
+| style="text-align:center; background:white" |49
+| style="text-align:center; background:white" | 20
+|- style="text-align:center;" 
+| |'''California'''
+| style="text-align:center; background:white" | 75
+| style="text-align:center; background:white" |94
+| style="text-align:center; background:white" |87
+| style="text-align:center; background:white" |70
+| style="text-align:center; background:white" | 12
+|- style="text-align:center;" 
+| |'''Colorado'''
+| style="text-align:center; background:white" | 23
+| style="text-align:center; background:white" |30
+| style="text-align:center; background:white" |30
+| style="text-align:center; background:white" |33
+| style="text-align:center; background:white" | 19
+|- style="text-align:center;" 
+| |'''Oregon'''
+| style="text-align:center; background:white" | 8
+| style="text-align:center; background:white" |9
+| style="text-align:center; background:white" |9
+| style="text-align:center; background:white" |8
+| style="text-align:center; background:white" | 29
+|- style="text-align:center;" 
+| |'''Oregon State'''
+| style="text-align:center; background:white" | 58 
+| style="text-align:center; background:white" |56
+| style="text-align:center; background:white" |49
+| style="text-align:center; background:white" |49
+| style="text-align:center; background:white" | 20
+|- style="text-align:center;" 
+| |'''Stanford'''
+| style="text-align:center; background:white" | 39
+| style="text-align:center; background:white" |42
+| style="text-align:center; background:white" |46
+| style="text-align:center; background:white" |42
+| style="text-align:center; background:white" | 19
+|- style="text-align:center;" 
+| |'''UCLA'''
+| style="text-align:center; background:white" | 31
+| style="text-align:center; background:white" |46
+| style="text-align:center; background:white" |37
+| style="text-align:center; background:white" |32
+| style="text-align:center; background:white" | 16
+|- style="text-align:center;" 
+| |'''USC'''
+| style="text-align:center; background:white" | 13
+| style="text-align:center; background:white" |8
+| style="text-align:center; background:white" |8
+| style="text-align:center; background:white" |9
+| style="text-align:center; background:white" | 22
+|- style="text-align:center;" 
+| |'''Utah'''
+| style="text-align:center; background:white" | 20
+| style="text-align:center; background:white" |19
+| style="text-align:center; background:white" |21
+| style="text-align:center; background:white" |21
+| style="text-align:center; background:white" | 20
+|- style="text-align:center;" 
+| |'''Washington'''
+| style="text-align:center; background:white" | 28
+| style="text-align:center; background:white" |24
+| style="text-align:center; background:white" |25
+| style="text-align:center; background:white" |26
+| style="text-align:center; background:white" | 21
+|- style="text-align:center;" 
+| |'''Washington State'''
+| style="text-align:center; background:white" | 66
+| style="text-align:center; background:white" |61
+| style="text-align:center; background:white" |63
+| style="text-align:center; background:white" |65
+| style="text-align:center; background:white" | 25
+|}
+
+===Pac-12 Media Days===
+The Pac-12 conducted its 2023 Pac-12 media day on July 21, 2023, at [[Resorts World Las Vegas]] in [[Las Vegas, Nevada|Las Vegas, NV]].<ref>{{cite web |title=Pac-12 announces all 24 student-athletes heading to 2023 Football Media Day |url=https://pac-12.com/news/2023/7/13/pac-12-announces-all-24-student-athletes-heading-2023-football-media-day.aspx|date=July 13, 2023|website=pac-12.com}}</ref>
+
+The teams, representatives and times(''[[Pacific Time Zone|PST]]'') in respective order were as follows:
+
+* Pac-12 Commissioner – [[George Kliavkoff]] 8 a.m.
+* Executive Associate Commissioner of Football Operations – [[Merton Hanks]] 8:20&nbsp;a.m.
+* Utah Athletic Director and Chair of the Pac-12 Athletics Directors Committee – [[Mark Harlan]] 8:20&nbsp;a.m.
+
+{| class="wikitable"
+|+ Media Day Schedule
+! Team
+! Head coach
+! Time
+! Players
+! Time
+|- style="text-align:center;" 
+| |'''Utah'''
+| style="text-align:center; background:white" | [[Kyle Whittingham]]
+| style="text-align:center; background:white" |8:45&nbsp;a.m.
+| style="text-align:center; background:white" |[[Cameron Rising]] (QB), [[Cole Bishop]] (S)
+| style="text-align:center; background:white" |9:10&nbsp;a.m.
+|- style="text-align:center;" 
+| |'''USC'''
+| style="text-align:center; background:white" | [[Lincoln Riley]]
+| style="text-align:center; background:white" |9:20&nbsp;a.m.
+| style="text-align:center; background:white" |[[Caleb Williams]] (QB), [[Mason Cobb]] (LB)
+| style="text-align:center; background:white" |9:45&nbsp;a.m.
+|- style="text-align:center;" 
+| |'''Stanford'''
+| style="text-align:center; background:white" | [[Troy Taylor (American football)|Troy Taylor]]
+| style="text-align:center; background:white" |9:55&nbsp;a.m.
+| style="text-align:center; background:white" |John Humphreys (WR), Tristan Sinclair (LB)
+| style="text-align:center; background:white" |10:20&nbsp;a.m.
+|- style="text-align:center;" 
+| |'''Arizona'''
+| style="text-align:center; background:white" | [[Jedd Fisch]]
+| style="text-align:center; background:white" | 10:30&nbsp;a.m.
+| style="text-align:center; background:white" | [[Jayden de Laura|Jayden De Laura]] (QB), [[Treydan Stukes]] (DB)
+| style="text-align:center; background:white" | 10:55&nbsp;a.m.
+|- style="text-align:center;" 
+| |'''Washington State'''
+| style="text-align:center; background:white" | [[Jake Dickert]]
+| style="text-align:center; background:white" |11:05&nbsp;a.m.
+| style="text-align:center; background:white" |[[Cam Ward (American football)|Cam Ward]] (QB), Ron Stone Jr. (EDGE)
+| style="text-align:center; background:white" |11:30&nbsp;a.m.
+|- style="text-align:center;" 
+| |'''Oregon State'''
+| style="text-align:center; background:white" | [[Jonathan Smith (American football coach)|Jonathan Smith]]
+| style="text-align:center; background:white" |11:40&nbsp;a.m.
+| style="text-align:center; background:white" |[[Anthony Gould (American football)|Anthony Gould]] (WR), [[Kitan Oladapo]] (DB)
+| style="text-align:center; background:white" |12:05&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''Washington'''
+| style="text-align:center; background:white" | [[Kalen DeBoer]]
+| style="text-align:center; background:white" |1:00&nbsp;p.m.
+| style="text-align:center; background:white" |[[Michael Penix Jr.]] (QB), [[Edefuan Ulofoshio]] (LB)
+| style="text-align:center; background:white" |1:25&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''Oregon'''
+| style="text-align:center; background:white" | [[Dan Lanning]]
+| style="text-align:center; background:white" |1:35&nbsp;p.m.
+| style="text-align:center; background:white" |[[Bo Nix]] (QB), [[Jeffrey Bassa]] (LB)
+| style="text-align:center; background:white" |2:00&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''Arizona State'''
+| style="text-align:center; background:white" | [[Kenny Dillingham]]
+| style="text-align:center; background:white" | 2:10&nbsp;p.m.
+| style="text-align:center; background:white" | [[Jalin Conyers]] (TE), [[Jordan Clark (American football)|Jordan Clark]] (DB)
+| style="text-align:center; background:white" | 2:35&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''California'''
+| style="text-align:center; background:white" | [[Justin Wilcox (American football)|Justin Wilcox]] 
+| style="text-align:center; background:white" |2:45&nbsp;p.m.
+| style="text-align:center; background:white" |Matthew Cindric (OL), [[Jackson Sirmon]] (LB)
+| style="text-align:center; background:white" |3:10&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''Colorado'''
+| style="text-align:center; background:white" | [[Charles Kelly (American football)|Charles Kelly]] †
+| style="text-align:center; background:white" |3:20&nbsp;p.m.
+| style="text-align:center; background:white" |[[Shedeur Sanders]] (QB), [[Travis Hunter (American football)|Travis Hunter]] (DB)
+| style="text-align:center; background:white" |3:45&nbsp;p.m.
+|- style="text-align:center;" 
+| |'''UCLA'''
+| style="text-align:center; background:white" | [[Chip Kelly]]
+| style="text-align:center; background:white" |3:55&nbsp;p.m.
+| style="text-align:center; background:white" |Duke Clemens (OL), [[Laiatu Latu]] (DE)
+| style="text-align:center; background:white" |4:20&nbsp;p.m.
+|}
+''Notes:''
+
+† Coach [[Deion Sanders]] was not in attendance due to a medical issue, Colorado Defensive Coordinator Charles Kelly attended instead.<ref>{{Cite web |title=Deion Sanders won't attend Pac-12 Media Days due to follow-up surgery |url=https://www.on3.com/college/colorado-buffaloes/news/deion-sanders-miss-pac-12-media-days-foot-surgery-follow-up-blood-clots-colorado/}}</ref>
+
+====Preseason Media polls====
+The preseason polls was released on July 20, 2023. Since 1992, the credentialed media has gotten the preseason champion correct just five times. Only nine times has the preseason pick even made it to the Pac-12 title game. Below are the results of the media poll with total points received next to each school and first-place votes in parentheses.<ref>{{cite web |title=Media predicts USC to win 2023 Pac-12 Football Championship |url=https://pac-12.com/news/2023/7/20/media-predicts-usc-win-2023-pac-12-football-championship.aspx}}</ref>
+
+{| class="wikitable" style="display: inline-table;" 
+|- align="center"
+{{CollegePrimaryHeader|team=Pac-12 Conference|Predicted finish|Team|Votes (1st place)}}
+|- align="center"
+| 1
+| |'''USC'''
+| 413 (25)
+|- align="center"
+| 2
+| |'''Washington'''
+| 367 (4)
+|- align="center"
+| 3
+| |'''Utah'''
+| 359 (6)
+|- align="center"
+| 4
+| |'''Oregon'''
+| 344 (1)
+|- align="center"
+| 5
+| |'''Oregon State'''
+| 309
+|- align="center"
+| 6
+| |'''UCLA'''
+| 248
+|- align="center"
+| 7
+| |'''Washington State'''
+| 186
+|- align="center"  
+| 8
+| |'''Arizona'''
+| 176
+|- align="center"
+| 9
+| |'''California'''
+| 132
+|- align="center"
+| 10
+| |'''Arizona State'''
+| 122
+|- align="center"
+| 11
+| |'''Colorado'''
+| 98
+|- align="center"
+| 12
+| |'''Stanford'''
+| 54
+|}
+
+===Preseason awards===
+
+====All−American Teams====
+''Sources:''
+<ref>{{Cite web|title=USC’s Caleb Williams, Ohio State’s Harrison Jr. and Michigan’s Corum top AP preseason All-Americans|url=https://apnews.com/article/ap-preseason-all-american-caleb-georgia-ohio-state-harrison-bed643187c3ee44714a8cffc2aae5f99}}</ref><ref>{{cite web|title=2023 College Football Preseason All-America Team|url=https://athlonsports.com/college-football/college-football-2023-all-america-team|author=Lassan, Steven|date=May 18, 2023|work=Athlon Sports}}</ref><ref>{{Cite web|title=2023 Walter Camp Preseason FBS All-America Teams, presented by 777 Partners |url=https://waltercamp.org/2023-walter-camp-preseason-fbs-all-america-teams-presented-by-777-partners/}}</ref><ref>{{Cite web|title=College Football News Preseason All-America Team 2023 Offense|url=https://collegefootballnews.com/news/college-football-news-preseason-all-america-team-2023-offense}}</ref><ref>{{Cite web|title=Caleb Williams leads the preseason All-America college football team|url=https://www.espn.com/college-football/story/_/id/38127279/espn-2023-college-football-preseason-all-america-team}}</ref><ref>{{cite web|title=2023 CBS Sports Preseason All-America team: Georgia, Ohio State, Alabama, Michigan lead with most honorees|url=https://www.cbssports.com/college-football/news/2023-cbs-sports-preseason-all-america-team-georgia-ohio-state-alabama-michigan-lead-with-most-honorees/|author=Silverstein, Adam|date=August 16, 2023|website=cbssports.com}}</ref><ref>{{Cite web|title=2023 PFF College Preseason All-America Team: USC QB Caleb Williams, Ohio State WR Marvin Harrison Jr. and more|url=https://www.pff.com/news/college-football-2023-preseason-all-america-team-caleb-williams-marvin-harrison-jr|date=August 21, 2023|author=Chadwick, Max|website=pff.com}}</ref><ref>{{Cite web|title=Sports Illustrated’s 2023 Preseason College Football All-American Teams|url=https://www.si.com/college/2023/08/16/sports-illustrated-2023-preseason-college-football-all-americans}}</ref><ref>{{Cite web|title=Sporting News 2023 college football Preseason All-American team: Caleb Williams, Marvin Harrison Jr. lead shining stars|url=https://www.sportingnews.com/us/ncaa-football/news/sporting-news-2023-college-football-preseason-all-american-team/jnqxftq9akmie7coxyl3cxeo|author=Bender, Bill|date=August 22, 2023|work=The Sporting News}}</ref>
+{| class="wikitable" style="white-space:nowrap; font-size:90%;"
+|
+|'''School'''
+|'''Position'''
+|'''AP 1st Team'''
+|'''AP 2nd Team'''
+|'''AS 1st Team'''
+|'''AS 2nd Team'''
+|'''AS 3rd Team'''
+|'''AS 4th Team'''
+|'''WCFF 1st Team'''
+|'''WCFF 2nd Team''' 
+|'''ESPN'''
+|'''CBS 1st Team'''
+|'''CBS 2nd Team'''
+|'''CFN 1st Team'''
+|'''CFN 2nd Team''' 
+|'''PFF 1st Team'''
+|'''PFF 2nd Team'''   
+|'''PFF 3rdTeam'''
+|'''SN 1st Team'''
+|'''SN 2nd Team'''   
+|-
+![[Cole Bishop]]
+|rowspan=3 |'''Utah'''
+|S
+|
+|
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Brant Kuithe]]
+|TE
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Junior Tafuna]]
+|DL
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Jonah Monheim]]
+| rowspan="5" |'''USC'''
+| rowspan="2" |OL
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|-
+![[Justin Dedich]]
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|- 
+![[Calen Bullock]]
+|S
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|-
+! [[Caleb Williams]]
+|QB
+|{{y}}
+|
+| {{y}}
+|
+|
+|
+|{{y}}
+|
+|{{y}}
+|{{y}}
+|
+|{{y}}
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|-
+![[Dorian Singer]]
+| rowspan="2" |WR
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|{{y}}
+|- 
+![[Jacob Cowing]]
+| |'''Arizona'''
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Brandon Dorlus]]
+| rowspan="2" |'''Oregon'''
+|DE
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Bucky Irving]]
+|RB
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|-
+![[Taliese Fuaga]]
+| rowspan="3" |'''Oregon State'''
+|OL
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Anthony Gould (American football)|Anthony Gould]]
+|PR
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|{{y}}
+|
+|-
+!Jake Levengood
+|C
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Travis Hunter (American football)|Travis Hunter]]
+| |'''Colorado'''
+|DB
+|{{y}}
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|-
+![[Joshua Karty]]
+| |'''Stanford'''
+|K
+|{{y}}
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|{{y}}
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|-
+![[Laiatu Latu]]
+| |'''UCLA'''
+|DE
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|-
+![[Jalen McMillan]]
+| rowspan="5" |'''Washington'''
+| rowspan="2" | WR
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|-
+![[Rome Odunze]]
+|{{y}}
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|{{y}}
+|{{y}}
+|
+|
+|{{y}}
+|{{y}}
+|
+|
+|{{y}}
+|
+|-
+![[Michael Penix Jr.]]
+|QB
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|-
+![[Troy Fautanu]]
+|OL
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+![[Bralen Trice]]
+|DL
+|{{y}}
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|
+|
+|{{y}}
+|
+|
+|
+|{{y}}
+|-
+![[Jackson Sirmon]]
+| |'''California'''
+|LB
+|
+|
+|
+|
+|
+|{{y}}
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|}
+
+====Individual awards====
+
+{{col-begin}}
+{{col-1-of-2}}
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Pac-12 Conference|Award|Head Coach/Player|School|Position|Year|Ref}}
+|-
+|rowspan=8|[[Lott Trophy]]
+|[[Travis Hunter (American football)|Travis Hunter]]
+| |'''Colorado'''
+|rowspan=2|DB
+|So.
+|rowspan=8|<ref>{{cite web|url= https://lottimpacttrophy.org/impact-news/the-42-candidates-for-the-2023-lott-impact-trophy-announced/ |title= Lott Impact® Trophy Announces 2023 Watch List|date=May 4, 2023|access-date=May 4, 2023}}</ref> 
+|-
+|[[Calen Bullock]]
+|rowspan=2|'''USC'''
+|Jr.
+|-
+|[[Mason Cobb]]
+|rowspan=3|LB
+|Sr. 
+|-
+|[[Justin Flowe]]
+||'''Arizona'''
+|rowspan=4|Jr.
+|-
+|[[Karene Reid]]
+||'''Utah'''
+|-
+|[[Bralen Trice]]
+||'''Washington'''
+|rowspan=3|DL
+|-
+|[[Jordan Burch]]
+||'''Oregon'''
+|-
+|[[Laiatu Latu]]
+||'''UCLA'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr. 
+|-
+|[[Bobby Dodd Coach of the Year Award|Dodd Trophy]]
+| [[Kyle Whittingham]]
+|rowspan=2 |'''Utah'''
+| Head coach
+| —
+|<ref>{{cite web|title=Most coveted national coaching award honors scholarship, leadership and integrity. Watch list includes 21 coaches representing all Power Five conferences, as well as the AAC, Mountain West and an independent. |url=https://chick-fil-apeachbowl.com/news/2023/7/13/the-dodd-trophy-presented-by-pnc-dodd-trophy-releases-2023-preseason-watch-list.aspx|website=chick-fil-apeachbowl.com|date=July 13, 2023}}</ref>
+|-
+|rowspan=11|[[Maxwell Award]]
+| [[Cam Rising]]
+|rowspan=4|QB
+|rowspan=2|Sr.
+|rowspan=11|<ref>{{cite web |title=2023 Maxwell Award Watch List |url=https://maxwellfootballclub.org/}}</ref>
+|-
+| [[Bo Nix]]
+||'''Oregon'''
+|-
+| [[Shedeur Sanders]]
+||'''Colorado'''
+|rowspan=2|Jr.
+|-
+| [[Jayden de Laura]]
+|rowspan=2 |'''Arizona'''
+|-
+| [[Jacob Cowing]]
+| WR
+| Sr. 
+|-
+| [[Jaydn Ott]]
+||'''California'''
+|rowspan=2|RB
+|rowspan=2|So.
+|-
+| [[Damien Martinez]]
+||'''Oregon State'''
+|-
+| [[Caleb Williams]]
+||'''USC'''
+|rowspan=3|QB
+|rowspan=2|Jr.
+|-
+| [[Cam Ward (American football)|Cam Ward]]
+||'''Washington State'''
+|-
+| [[Michael Penix Jr.]]
+|rowspan=3 |'''Washington'''
+| Sr.
+|-
+|[[Rome Odunze]]
+|WR
+|Jr.
+|-
+|rowspan=4|[[Davey O'Brien Award]]
+|[[Michael Penix Jr.]]
+|rowspan=4|QB
+|Sr.
+|rowspan=4|<ref>{{cite web|url= https://www.daveyobrienaward.com/latest-news/jganfyi8ctk4p977klvdcl5cmuu1m4|title= Davey O’Brien Award Announces 2023 Preseason Watch List|date=August 8, 2023|access-date=August 8, 2023}}</ref>
+|-
+|[[Caleb Williams]]
+||'''USC'''
+|Jr.
+|-
+|[[Cameron Rising]]
+||'''Utah'''
+|rowspan=2|Sr.
+|-
+|[[Bo Nix]]
+|rowspan=3 |'''Oregon'''
+|-
+|rowspan=13|[[Doak Walker Award]]
+|[[Bucky Irving]]
+|rowspan=13|RB
+|rowspan=2| Jr.
+|rowspan=13|<ref>{{cite web|url= http://twitdoc.com/upload/doakwalkeraward/2023-doak-walker-candidate-list-release.pdf |title= 2023 Doak Walker Award Candidates Announced |date=August 9, 2023|access-date=August 9, 2023}}</ref> 
+|-
+|[[Noah Whittington]]
+|-
+|[[Austin Jones (running back)|Austin Jones]]
+||'''USC'''
+|rowspan=2|Sr.
+|-
+|[[E. J. Smith (American football)|E. J. Smith]]
+||'''Stanford'''
+|-
+|[[Damien Martinez]]
+||'''Oregon State'''
+|rowspan=4|So.
+|-
+|[[Jaydn Ott]]
+||'''California'''
+|-
+|[[Alton McCaskill]]
+|rowspan=3 |'''Colorado'''
+|-
+|Sy'veon Wilkerson
+|-
+|Kavosiey Smoke
+|GS
+|-
+|Nakia Watson
+||'''Washington State'''
+|rowspan=2|Sr.
+|-
+|[[Michael Wiley (running back, born 2000)|Michael Wiley]]
+||'''Arizona'''
+|-
+|[[Carson Steele]]
+||'''UCLA'''
+|rowspan=2|Jr.
+|-
+|[[Cam Skattebo]]
+|rowspan=2 |'''Arizona State'''
+|-
+|rowspan=9|[[Biletnikoff Award]]
+|[[Elijhah Badger]]
+|rowspan=9|WR
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|rowspan=9|<ref>{{cite web|url= https://biletnikoffaward.com/2023-watch-list/ |title= 2023 Biletnikoff Award Watch List|date=August 7, 2023|access-date=August 7, 2023}}</ref> 
+|-
+|[[Jacob Cowing]]
+||'''Arizona'''
+|Sr.
+|-
+|[[Troy Franklin]]
+|rowspan=2 |'''Oregon'''
+|So.
+|-
+|[[Tez Johnson]]
+|Jr.
+|-
+|[[Jeremiah Hunter]]
+||'''California'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|-
+|[[Rome Odunze]]
+||'''Washington'''
+|rowspan=2|Jr. 
+|-
+|[[Dorian Singer]]
+|rowspan=2 |'''USC'''
+|-
+|[[Tahj Washington]]
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[J. Michael Sturdivant]]
+|rowspan=2 |'''UCLA'''
+|[[File:Redshirt.svg|10px|Redshirt]] So.
+|-
+|rowspan=7|[[John Mackey Award]]
+|[[Carsen Ryan]]
+|rowspan=7|TE
+|rowspan=2|So.
+|rowspan=7|<ref>{{cite web|url=https://johnmackeyaward.com/uploads/3/4/7/9/34791900/2023_watchlist.pdf|title= John Mackey Award Announces 2023 Watch List|date=August 4, 2023|access-date=August 4, 2023}}</ref> 
+|-
+|[[Terrance Ferguson (American football)|Terrance Ferguson]]
+||'''Oregon'''
+|-
+|[[Jalin Conyers]]
+||'''Arizona State'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|-
+|[[Benjamin Yurosek]]
+||'''Stanford'''
+|Sr.
+|- 
+|[[Brant Kuithe]]
+|rowspan=2 |'''Utah'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|- 
+|[[Thomas Yassmin]]
+|rowspan=3|Sr.
+|- 
+|[[Devin Culp]]
+|rowspan=2 |'''Washington'''
+|-
+|rowspan=6|[[Rimington Trophy]]
+|Matteo Mele
+|rowspan=6|OL
+|rowspan=6|<ref>{{cite web|url=https://rimingtontrophy.com/watchlist/|title=Rimington Trophy Announces 2023 Watch List|date=August 4, 2023|access-date=August 4, 2023|archive-url=https://web.archive.org/web/20230804173546/https://rimingtontrophy.com/watchlist/|archive-date=August 4, 2023|url-status=dead}}</ref> 
+|-
+|Matthew Cindric
+||'''California'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Jackson Powers-Johnson]]
+||'''Oregon'''
+|rowspan=2|Jr.
+|-
+|Jake Levengood
+||'''Oregon State'''
+|- 
+|Duke Clemens
+||'''UCLA'''
+|rowspan=2|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Justin Dedich]]
+|rowspan=2 |'''USC'''
+|-
+|rowspan=6|[[Butkus Award]]
+|[[Mason Cobb]]
+|rowspan=6|LB
+|Sr.
+|rowspan=6|<ref>{{cite web|url= https://ncfaa.org/awards/butkus-award |title= 2023 WATCH LIST|date=August 10, 2023|access-date=August 10, 2023}}</ref> 
+|-
+|[[Justin Flowe]]
+||'''Arizona'''
+|Jr.
+|-
+|[[Jestin Jacobs]]
+||'''Oregon'''
+|So.
+|-
+|[[Darius Muasau]]
+||'''UCLA'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Jackson Sirmon]]
+||'''California'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Karene Reid]]
+|rowspan=2 |'''Utah'''
+|rowspan=5|Jr.
+|-
+|rowspan=2|[[Jim Thorpe Award]]
+| [[Cole Bishop]]
+|rowspan=4|DB
+|rowspan=2|<ref>{{cite web|url= https://ncfaa.org/awards/paycom-jim-thorpe-award |title= 2023 PRESEASON WATCH LIST|date=August 10, 2023|access-date=August 10, 2023}}</ref>
+|-
+| [[Calen Bullock]]
+||'''USC'''
+|- 
+|rowspan=9|[[Bronko Nagurski Trophy]] 
+| [[Cole Bishop]]
+||'''Utah''' 
+|rowspan=9|<ref>{{cite web |title=2023 Bronko Nagurski Trophy Watch List unveiled|url=https://www.sportswriters.net/fwaa/news/2023/08/01/2023-bronko-nagurski-trophy-watch-list-unveiled}}</ref>
+|-
+|[[Calen Bullock]]
+||'''USC'''
+|-
+|[[Brandon Dorlus]]
+||'''Oregon'''
+|rowspan=4|DL
+|rowspan=2|Sr.
+|-
+|[[Laiatu Latu]]
+||'''UCLA'''
+|-
+|[[Brennan Jackson]]
+||'''Washington State'''
+|rowspan=2|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|-
+|[[Kitan Oladapo]]
+||'''Oregon State'''
+|-
+|[[Jackson Sirmon]]
+||'''California'''
+|LB
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Bralen Trice]]
+||'''Washington'''
+|rowspan=2|DL
+|rowspan=2|Jr.
+|-
+|[[Junior Tafuna]]
+||'''Utah'''
+|-
+|rowspan=12|[[Outland Trophy]]
+| [[Keaton Bills]]
+||'''Utah'''
+|rowspan=8|OL
+|Jr.
+|rowspan=12|<ref>{{cite web|title=2023 Outland Trophy Watch List unveiled|url=https://www.sportswriters.net/fwaa/news/2023/08/01/2023-outland-trophy-watch-list-unveiled}}</ref>
+|-
+|[[Jarrett Kingston]]
+|rowspan=2 |'''USC'''
+|rowspan=3|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Justin Dedich]]
+|-
+|Duke Clemens
+||'''UCLA'''
+|-
+|[[Josh Conerly Jr.]]
+||'''Oregon''' 
+|rowspan=2|So.
+|-
+| [[Taliese Fuaga]]
+|rowspan=2 |'''Oregon State'''
+|-
+| [[Joshua Gray]]
+|[[File:Redshirt.svg|10px|Redshirt]] So.
+|-
+| [[Troy Fautanu]]
+||'''Washington'''
+|rowspan=3|Jr.
+|-
+|[[Junior Tafuna]]
+|rowspan=2 |'''Utah'''
+| DL
+|-
+|[[Sataoa Laumea]]
+|rowspan=3|OL
+|-
+|[[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+|rowspan=3 |'''Arizona'''
+| Sr.
+|-
+|[[Jonah Savaiinaea]]
+| So.
+|-
+|rowspan=2|[[Lou Groza Award]]
+|[[Tyler Loop]]
+|rowspan=2|PK
+|Jr.
+|rowspan=2|<ref>{{cite web|url= https://www.lougrozaaward.com/Current_Watch_List |title= 2023 Preseason Watch List|date=August 2, 2023|access-date=August 2, 2023}}</ref>
+|-
+|[[Joshua Karty]]
+||'''Stanford'''
+|Sr.
+|-
+|-
+|rowspan=5|[[Ray Guy Award]]
+|[[Eddie Czaplicki]]
+||'''USC'''
+|rowspan=5|P
+|Jr.
+|rowspan=5|<ref>{{cite web |title=2023 Watchlist|url=https://www.rayguyaward.com/watchlist}}</ref>
+|-
+|Lachlan Wilson
+||'''California'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|-
+|[[Mark Vassett]]
+||'''Colorado'''
+|rowspan=2|Jr.
+|-
+|Nick Haberer
+||'''Washington State'''
+|-
+|Kyle Ostendorp
+|rowspan=2 |'''Arizona'''
+|rowspan=2|Sr.
+|-
+|rowspan=7|[[Paul Hornung Award]] 
+|[[Jacob Cowing]]
+|rowspan=6|WR 
+|rowspan=7|<ref>{{cite web|url= https://www.louisvillesports.org/paul-hornung/watch-list-3/|title=Paul Hornug Watch List|date=August 3, 2023|access-date=August 3, 2023}}</ref>
+|-
+|[[Anthony Gould (American football)|Anthony Gould]]
+||'''Oregon State'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|-
+|[[Travis Hunter]]
+||'''Colorado'''
+|So.
+|-
+|[[Kris Hutson]]
+||'''Oregon'''
+|Jr.
+|-
+|[[Cameron Skattebo]]
+||'''Arizona State'''
+|Sr.
+|-
+|[[Tahj Washington]]
+||'''USC'''
+|rowspan=2|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Brant Kuithe]]
+||'''Utah'''
+|TE 
+|-
+|rowspan=11|[[Wuerffel Trophy]]
+|Akili Arnold
+||'''Oregon State'''
+|rowspan=2|DB
+|rowspan=2|Jr.
+|rowspan=11|<ref>{{cite web|url= https://wuerffeltrophy.org/watch-list/|title=Wuerffel Trophy Watch List|date=August 3, 2023|access-date=August 3, 2023}}</ref>
+|-
+|[[Trikweze Bridges]]
+||'''Oregon'''
+|-
+|[[Chase Griffin]]
+||'''UCLA'''
+|QB
+|Sr.
+|-
+|Dean Janikowski
+||'''Washington State'''
+|PK
+|Jr.
+|-
+|[[Edefuan Ulofoshio]]
+||'''Washington'''
+|rowspan=3|LB
+|rowspan=6|Sr.
+|-
+|Joshka Gustav
+||'''Colorado'''
+|-
+|Traivion Brown
+||'''Arizona State'''
+|-
+|John Humphreys
+||'''Stanford'''
+|WR
+|-
+|[[Justin Dedich]]
+||'''USC'''
+|rowspan=3|OL
+|-
+|[[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+||'''Arizona'''
+|-
+|Matthew Cindric
+||'''California'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|}
+
+{{col-2-of-2}}
+
+{| class="wikitable" style="text-align:center;"
+{{CollegePrimaryHeader|team=Pac-12 Conference|Award|Head Coach/Player|School|Position|Year|Ref}}
+|-
+|rowspan=6|[[Walter Camp Award]]
+|[[Bucky Irving]]
+|rowspan=2 |'''Oregon'''
+|RB
+|Jr.
+|rowspan=6|<ref>{{cite web|url=https://waltercamp.org/forty-five-players-named-to-walter-camp-2023-player-of-year-preseason-watch-list/|title=Forty Five Players Named to Walter Camp 2023 Player of Year Preseason Watch List|date=August 11, 2023|access-date=August 11, 2023}}</ref>
+|-
+|[[Bo Nix]]
+|QB
+|Sr.
+|-
+|[[Rome Odunze]]
+|rowspan=2 |'''Washington'''
+|WR
+|Jr.
+|-
+|[[Michael Penix Jr.]]
+|rowspan=2|QB
+|Sr.
+|-
+|[[Caleb Williams]]
+||'''USC'''
+|Jr.
+|-
+|[[Jaydn Ott]]
+||'''California'''
+|RB
+|So.
+|-
+|rowspan=7|[[Bednarik Award]]
+|[[Jackson Sirmon]]
+||'''California'''
+|LB
+|rowspan=4|Sr.
+|rowspan=7|<ref>{{cite web|title=2023 Bednarik Award Watch List|url=https://pbs.twimg.com/media/F3f0Qu_WcAI_N1L?format=jpg&name=medium|date=August 14, 2023|access-date=August 14, 2023}}</ref>
+|-
+|[[Brandon Dorlus]]
+||'''Oregon'''
+|DL
+|-
+|[[Kitan Oladapo]]
+||'''Oregon State'''
+|DB
+|-
+|[[Laiatu Latu]]
+||'''UCLA'''
+|rowspan=2|LB
+|-
+|[[David Bailey (American football)|David Bailey]]
+||'''Stanford'''
+|So.
+|-
+|[[Calen Bullock]]
+||'''USC'''
+|DB
+|rowspan=2|Jr.
+|-
+|[[Bralen Trice]]
+||'''Washington'''
+|DL
+|-
+|rowspan=11|[[Lombardi Award|Rotary Lombardi Award]]
+|[[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+||'''Arizona'''
+| OL
+|rowspan=2|Sr.
+|rowspan=11|<ref>{{cite web|url=https://www.lombardiaward.org/watchlist|title= 2023 Watch List|date=August 15, 2023|access-date=August 15, 2023}}</ref>
+|-
+|[[Jackson Sirmon]]
+||'''California'''
+|LB 
+|-
+|[[Brandon Dorlus]]
+||'''Oregon'''
+|DL
+|Sr.
+|-
+|[[Taliese Fuaga]]
+||'''Oregon State'''
+|OL
+|Jr.
+|-
+|[[Gabriel Murphy (American football)|Gabriel Murphy]]
+|rowspan=2 |'''UCLA''' 
+|rowspan=3|DL
+|RSJr.
+|-
+|[[Laiatu Latu]]
+|Sr.
+|-
+|[[Jonah Monheim]]
+|rowspan=2 |'''USC'''
+|RSJr.
+|- 
+|[[Justin Dedich]]
+|OL
+|RSSr.
+|-
+|[[Junior Tafuna]]
+||'''Utah''' 
+|DL
+|rowspan=2|Jr.
+|-
+|[[Troy Fautanu]]
+|rowspan=2 |'''Washington'''
+|OL 
+|-
+|[[Bralen Trice]]
+|DL
+|Sr.
+|-
+|rowspan=3|[[Patrick Mannelly Award]] 
+|Slater Zellers
+||'''Arizona State'''
+|rowspan=3|LS
+|GS
+|rowspan=3|<ref>{{cite web|title=2023 Award Watch List|url= https://patrickmannellyaward.com/2022-nominees/|date=August 1, 2023|access-date=August 1, 2023}}</ref>
+|-
+|Bailey Parsons
+||'''Stanford'''
+|rowspan=2|Sr.
+|-
+|Simon Samarzich
+|rowspan=2|'''Washington'''
+|-
+|rowspan=11|[[Earl Campbell Tyler Rose Award]]
+|[[Ja'Lynn Polk]]
+|rowspan=2|WR
+|So.
+|rowspan=11|<ref>{{cite web|title=2023 EARL CAMPBELL TYLER ROSE AWARD WATCH LIST |url=https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/utsa.sidearmsports.com/documents/2023/8/17/23_ectr_watch_list.pdf}}</ref>
+|-
+|Kam Brown
+||'''UCLA''' 
+|rowspan=2|Sr.
+|-
+|[[Jalin Conyers]]
+||'''Arizona State'''
+|rowspan=2|TE
+|-
+|[[Brant Kuithe]]
+||'''Utah'''
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|[[Alton McCaskill]]
+|rowspan=2 |'''Colorado'''
+|RB
+|So.
+|-
+|[[Shedeur Sanders]]
+|QB
+|rowspan=2|Jr.
+|-
+|Matthew Wykoff
+||'''California'''
+|OL
+|-
+|[[Cam Ward (American football)|Cameron Ward]]
+|rowspan=2 |'''Washington State'''
+|QB
+|rowspan=5|Sr.
+|-
+|Nakia Watson
+|rowspan=3|RB
+|-
+|[[E. J. Smith (American football)|E. J. Smith]]
+||'''Stanford'''
+|-
+|[[Michael Wiley (running back, born 2000)|Michael Wiley]]
+|rowspan=6 |'''Arizona'''
+|-
+|rowspan=40|Polynesian College Football Player Of The Year Award
+|Sio Nofoagatoto’a
+|rowspan=2|DL
+|rowspan=40|<ref>{{cite web|title=2023 Polynesian College Football Player of the Year Watch List |url=https://www.polynesianfootballhof.org/releases/2023-polynesian-college-football-player-of-the-year-award-watch-list|website=polynesianfootballhof.org|date=August 17, 2023}}</ref>
+|- 
+|Tiaoalii Savea
+|Jr.
+|- 
+|[[Jacob Manu]]
+|LB
+|rowspan=3|So.
+|-
+|[[Tetairoa McMillan]]
+|WR
+|-
+|[[Jonah Savaiinaea]]
+|rowspan=4|OL
+|- 
+|Leif Fautanu
+|rowspan=2 |'''Arizona State'''
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|- 
+|Sione Finau
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|Sioape Vatikani
+|rowspan=3 |'''California'''
+|So.
+|-
+|Muelu Iosefa
+|LB
+|Jr.
+|- 
+|[[Jaydn Ott]]
+|RB
+|So.
+|- 
+|[[Popo Aumavae]]
+|rowspan=3 |'''Oregon'''
+|rowspan=2|DL
+|rowspan=3|Sr.
+|-
+|[[Taki Taimani]]
+|- 
+|Mase Funa
+|LB
+|-
+|[[Taliese Fuaga]]
+|rowspan=3 |'''Oregon State'''
+|OL
+|So.
+|- 
+|Sione Lolohea
+|DL
+|rowspan=3|Jr.
+|- 
+|[[DJ Uiagalelei|D. J. Uiagalelei]]
+|rowspan=2|QB
+|-
+|Ari Patu
+|rowspan=3 |'''Stanford'''
+|-
+|Alaka'i Gilman
+|DB
+|Sr.
+|- 
+|Jaxson Moi
+|DL
+|So.
+|-
+|[[Darius Muasau]]
+|rowspan=5 |'''UCLA'''
+|LB
+|rowspan=2|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|-
+|Duke Clemens
+|rowspan=2|OL
+|- 
+|Siale Taupki
+|rowspan=2|Sr.
+|- 
+|[[Laiatu Latu]]
+|rowspan=4|DL
+|- 
+|[[Jay Toia]]
+|Jr.
+|-
+|Stanley Ta'ufo'ou
+|rowspan=2 |'''USC'''
+|rowspan=2|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|- 
+|Tyrone Taleni
+|-
+|[[Devaughn Vele]]
+|rowspan=7 |'''Utah'''
+|WR
+|rowspan=5|Jr.
+|-
+|Levani Damuni
+|LB
+|- 
+|Falcon Kaumatule
+|rowspan=2|OL
+|- 
+|[[Sataoa Laumea]]
+|-
+|[[Junior Tafuna]]
+|rowspan=2|DL
+|- 
+|Simote Pepa
+|rowspan=2|So.
+|- 
+|[[Sione Vaki]]
+|DB
+|- 
+|[[Troy Fautanu]]
+|rowspan=4 |'''Washington'''
+|OL
+|rowspan=2|Jr.
+|- 
+|Alphonzo Tuputala
+|LB
+|- 
+|[[Tuli Letuligasenoa]]
+|rowspan=2|DL
+|rowspan=2|Sr.
+|- 
+|[[Zion Tupuola-Fetui]]
+|-
+|[[Fa'alili Fa'amoe]]
+|rowspan=3 |'''Washington State'''
+|rowspan=3|OL
+|[[File:Redshirt.svg|10px|Redshirt]] So.
+|- 
+|Ma'ake Fifita
+|[[File:Redshirt.svg|10px|Redshirt]] Jr.
+|- 
+|[[Esa Pole]]
+|rowspan=4|Jr.
+|-
+|rowspan=6|[[Manning Award]]
+|[[Jayden de Laura]]
+||'''Arizona'''
+|rowspan=13|QB 
+|rowspan=6|<ref>{{cite web|title=Allstate Sugar Bowl Announces Manning Award Watch List|url= https://allstatesugarbowl.org/news/2023/8/15/manning-award-watch-list.aspx|date=August 15, 2023|access-date=August 15, 2023}}</ref>
+|-
+|[[Cameron Rising]]
+||'''Utah'''
+|-
+|[[Caleb Williams]]
+||'''USC'''
+|-
+|[[Bo Nix]]
+||'''Oregon'''
+|rowspan=3|Sr.
+|-
+|[[Michael Penix Jr.]]
+||'''Washington'''
+|-
+|[[Cam Ward (American football)|Cameron Ward]]
+||'''Washington State'''
+|-
+|rowspan=7|[[Johnny Unitas Golden Arm Award]]
+|[[Drew Pyne]]
+||'''Arizona State'''
+|So.
+|rowspan=7|<ref>{{cite web|title=The Johnny Unitas Golden Arm Award Unveils 2023 Watch List|url=https://goldenarmfoundation.com/2023/08/the-johnny-unitas-golden-arm-award-unveils-2023-watch-list/|date=August 22, 2023|access-date=August 22, 2023}}</ref>
+|- 
+|[[DJ Uiagalelei|D. J. Uiagalelei]]
+||'''Oregon State'''
+|rowspan=3|Jr.
+|-
+|[[Cameron Rising]]
+||'''Utah''' 
+|-
+|[[Caleb Williams]]
+||'''USC'''
+|-
+|[[Bo Nix]]
+||'''Oregon'''
+|rowspan=3|Sr.
+|-
+|[[Michael Penix Jr.]]
+||'''Washington'''
+|-
+|[[Cam Ward (American football)|Cameron Ward]]
+||'''Washington State'''
+|-
+|}
+
+{{col-end}}
+
+====Preseason All Pac-12====
+Sources:<ref>{{cite web |title=Media selects preseason 2023 Pac-12 All-Conference Football Team |url=https://pac-12.com/news/2023/7/18/media-selects-preseason-2023-pac-12-all-conference-football-team.aspx}}</ref>
+{{col-begin}}
+{{col-1-of-2}}
+
+'''First Team'''
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team Offense'''
+|- style="text-align:center;"
+! rowspan="1" | [[Quarterback|QB]]
+|[[Caleb Williams]]
+| Jr.
+| |'''USC'''
+|- style="text-align:center;"
+! rowspan="2" | [[Halfback (American football)|RB]]
+| [[Damien Martinez]]
+| So.
+| |'''Oregon State'''
+|- style="text-align:center;"
+| [[Bucky Irving]]
+| rowspan="3| Jr.
+| |'''Oregon'''
+|- style="text-align:center;"
+! rowspan="2" | [[Wide receiver|WR]]
+| [[Rome Odunze]]
+| |'''Washington'''
+|- style="text-align:center;"
+| [[Dorian Singer]]
+| |'''USC'''
+|- style="text-align:center;"
+! rowspan="1" | [[Tight end|TE]]
+| [[Brant Kuithe]]
+| Sr.
+! rowspan="3" |'''Utah'''
+|- style="text-align:center;"
+! rowspan="5" | [[Offensive tackle|OL]]
+| [[Keaton Bills]]
+|rowspan="2| Jr.
+|- style="text-align:center;"
+| [[Sataoa Laumea]]
+|- style="text-align:center;"
+| [[Joshua Gray]]
+|[[File:Redshirt.svg|10px|Redshirt]] So. 
+! rowspan="2" |'''Oregon State'''
+|- style="text-align:center;"
+| [[Taliese Fuaga]]
+| So.
+|- style="text-align:center;"
+| [[Troy Fautanu]]
+| Jr.
+| |'''Washington'''
+|- style="text-align:center;"
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team Defense'''
+|- style="text-align:center;"
+! rowspan="4" | [[Defensive end|DL]]
+| [[Bralen Trice]]
+| Jr.
+| |'''Washington'''
+|- style="text-align:center;"
+| [[Laiatu Latu]]
+|[[File:Redshirt.svg|10px|Redshirt]] Jr. 
+| |'''UCLA'''
+|- style="text-align:center;"
+| [[Brandon Dorlus]]
+| Sr.
+| |'''Oregon'''
+|- style="text-align:center;"
+| [[Junior Tafuna]]
+| rowspan="2"| Jr.
+! rowspan="2" |'''Utah'''
+|- style="text-align:center;"
+! rowspan="3"| [[Linebacker|LB]]
+| [[Karene Reid]]
+|- style="text-align:center;"
+| [[Jackson Sirmon]]
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+| |'''California'''
+|- style="text-align:center;"
+| [[Darius Muasau]]
+| Sr.
+| |'''UCLA'''
+|- style="text-align:center;"
+! rowspan="4" | [[Cornerback|DB]]
+| [[Cole Bishop]]
+| rowspan="2"| Jr.
+| |'''Utah'''
+|- style="text-align:center;"
+| [[Calen Bullock]]
+| |'''USC'''
+|- style="text-align:center;"
+| [[Kitan Oladapo]]
+|[[File:Redshirt.svg|10px|Redshirt]] Jr. 
+| |'''Oregon State'''
+|- style="text-align:center;"
+| [[Travis Hunter (American football)|Travis Hunter]]
+| So.
+| |'''Colorado'''
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team special teams'''
+|- style="text-align:center;"
+! rowspan="1" | [[Placekicker|PK]]
+| [[Joshua Karty]]
+| Sr.
+| |'''Stanford'''
+|- style="text-align:center;"
+! rowspan="1" | [[Punter (American football)|P]]
+| [[Eddie Czaplicki]]
+| Jr.
+| rowspan="2"  |'''USC'''
+|- style="text-align:center;"
+! rowspan="2" | AP
+| [[Raleek Brown]]
+| rowspan="2" | So.
+|- style="text-align:center;"
+| [[Travis Hunter]]
+| |'''Colorado'''
+|- style="text-align:center;"
+! rowspan="1" | [[Return specialist|RS]]
+| [[Anthony Gould (American football)|Anthony Gould]]
+|[[File:Redshirt.svg|10px|Redshirt]] So.
+| |'''Oregon State'''
+|- 
+|}
+
+{{col-2-of-2}}
+'''Second Team'''
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team Offense'''
+|- style="text-align:center;"
+! rowspan="1" | [[Quarterback|QB]]
+| [[Michael Penix Jr.]]
+| GS
+| |'''Washington'''
+|- style="text-align:center;"
+! rowspan="2" | [[Running back|RB]]
+| [[Jaydn Ott]]
+| So.
+| |'''California'''
+|- style="text-align:center;"
+| [[Carson Steele]]
+| rowspan="2"| Jr.
+| |'''UCLA'''
+|- style="text-align:center;"
+! rowspan="2" | [[Wide receiver|WR]]
+| [[Jalen McMillan]]
+| |'''Washington'''
+|- style="text-align:center;"
+| [[Jacob Cowing]]
+| rowspan="2"| Sr.
+| |'''Arizona'''
+|- style="text-align:center;"
+! rowspan="1" | [[Tight end|TE]]
+| [[Benjamin Yurosek]]
+| |'''Stanford'''
+|- style="text-align:center;"
+! rowspan="5" | [[Offensive tackle|OL]]
+| Jake Levengood
+| rowspan="3"| [[File:Redshirt.svg|10px|Redshirt]] Jr.
+| |'''Oregon State'''
+|- style="text-align:center;"
+| [[Jonah Monheim]]
+| rowspan="3" |'''USC'''
+|- style="text-align:center;"
+| [[Jarrett Kingston]]
+|- style="text-align:center;"
+| [[Justin Dedich]]
+|[[File:Redshirt.svg|10px|Redshirt]] Sr.
+|- style="text-align:center;"
+| [[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+| Sr.
+| |'''Arizona'''
+|- style="text-align:center;"
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team Defense'''
+|- style="text-align:center;"
+! rowspan="4" | [[Defensive end|DL]]
+| [[Brennan Jackson]]
+| rowspan="3"| [[File:Redshirt.svg|10px|Redshirt]] Sr. 
+| rowspan="2" |'''Washington State'''
+|- style="text-align:center;"
+| Ron Stone Jr.
+|- style="text-align:center;"
+| [[Zion Tupuola-Fetui]]
+| |'''Washington'''
+|- style="text-align:center;"
+| [[Van Fillinger]]
+| Jr.
+| rowspan="2" |'''Utah'''
+|- style="text-align:center;"
+! rowspan="3" | [[Linebacker|LB]]
+| [[Lander Barton]]
+| rowspan="2"| So.
+|- style="text-align:center;"
+| [[Mason Cobb]]
+| rowspan="2" |'''USC'''
+|- style="text-align:center;"
+| [[Eric Gentry]]
+| rowspan="3" | Jr.
+|- style="text-align:center;"
+! rowspan="4" | [[Cornerback|DB]]
+| [[Chau Smith-Wade]]
+| |'''Washington State'''
+|- style="text-align:center;"
+| [[Jabbar Muhammad]]
+| |'''Washington'''
+|- style="text-align:center;"
+| [[Craig Woodson]]
+| [[File:Redshirt.svg|10px|Redshirt]] Jr. 
+| |'''California'''
+|- style="text-align:center;"
+| [[Evan Williams (safety)|Evan Williams]]
+| Sr.
+| |'''Oregon'''
+|- style="text-align:center;"
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team special teams'''
+|- style="text-align:center;"
+! rowspan="1" | [[Placekicker|PK]]
+| Camden Lewis
+| Sr.
+| |'''Oregon'''
+|- style="text-align:center;"
+! rowspan="1" | [[Punter (American football)|P]]
+| Nick Haberer
+| Jr.
+| |'''Washington State'''
+|- style="text-align:center;"
+! rowspan="1" | AP
+| [[Jacob Cowing]]
+| Sr.
+| |'''Arizona'''
+|- style="text-align:center;"
+! rowspan="1" | [[Return specialist|RS]]
+| [[Silas Bolden]]
+| So.
+| |'''Oregon State'''
+|-
+|}
+
+{{col-end}}
+'''All Pac–12 Honorable Mention''' (received votes from four or more members of the media): 
+*'''Arizona''': [[Justin Flowe]] (LB), [[Tyler Loop]] (PK), [[Tetairoa McMillan]] (WR), Kyle Ostendorp (P) [[Jonah Savaiinaea]] (OL), [[Michael Wiley (running back, born 2000)|Michael Wiley]] (RB)
+*'''Arizona State''': [[Jalin Conyers]] (TE), [[Cameron Skattebo]] (RB), Ro Torrence (DB), Slater Zellers (AP)
+*'''California''': Matthew Cindric (OL), Jeremiah Earby (DB), [[Jeremiah Hunter]] (WR), Brett Johnson (DL), Patrick McMorris (DB), Sioape Vatikani (OL), Lachlan Wilson (P)
+*'''Colorado''': [[Jimmy Horn Jr.]] (RS), [[Travis Hunter (American football)|Travis Hunter]] (WR), [[Mark Vassett]] (P)
+*'''Oregon''': [[Jeffrey Bassa]] (LB), [[Trikweze Bridges]] (DB), [[Jordan Burch]] (DL), [[Josh Conerly Jr.]] (OL), [[Ajani Cornelius]] (OL), [[Terrance Ferguson (American football)|Terrance Ferguson]] (TE), [[Troy Franklin]] (WR), [[Jackson Powers-Johnson]] (OL), [[Bo Nix]] (QB), [[Nikko Reed]] (DB)
+*'''Oregon State''': [[Easton Mascarenas-Arnold]] (LB), Heneli Bloomfield (OL), Ryan Cooper (DB), Jesiah Irish (AP), James Rawls (DL)
+*'''Stanford''': [[David Bailey (American football)|David Bailey]] (LB)
+*'''UCLA''': Duke Clemens (OL), Garrett DiGiorgio (OL)
+*'''USC''': [[Bear Alexander]] (DL), Kyon Barrs (DL), [[Raleek Brown]] (RS), [[Austin Jones (running back)|Austin Jones]] (RB), [[Shane Lee (American football)|Shane Lee]] (LB), [[Christian Roland-Wallace]] (DB)
+*'''Utah''': JaTravis Broughton (DB), [[Jonah Elliss]] (DL), Michael Mokofisi (OL), [[Zemaiah Vaughn]] (DB)
+*'''Washington''': Jaden Green (AP), [[Roger Rosengarten]] (OL), Alphonzo Tuputala (LB), [[Asa Turner (American football)|Asa Turner]] (DB), [[Edefuan Ulofoshio]] (LB)
+*'''Washington State''': [[Jaden Hicks]] (DB), Dean Janikowski (PK), Nakia Watson (RB)
+
+==Head coaches==
+
+===Coaching changes===
+There was three coaching changes before the 2023 season.  On November 27, 2022, Arizona State hired [[Kenny Dillingham]] as the 26th head coach in team history.<ref>{{cite web |title=Kenny Dillingham as the 26th head coach of the program |url=https://thesundevils.com/sports/football/roster/coaches/kenny-dillingham/4889}}</ref>  On December 3, 2022, Colorado hired [[Deion Sanders]] as the 28th head coach in team history<ref>{{cite web |title=Deion "Coach Prime" Sanders was named the 28th full-time head football coach at the University of Colorado |url=https://cubuffs.com/sports/football/roster/coaches/deion-coach-prime-sanders/4042|website=cubuffs.com}}</ref>  On December 11, 2022, Stanford hired [[Troy Taylor (American football)|Troy Taylor]] as the 35th head coach in program history.<ref>{{cite web |title=Troy Taylor has been named Stanford's Bradford M. Freeman Director of Football |url=https://gostanford.com/signingday/football/football/23/}}</ref>
+On November 25, following a loss to in-state rival Oregon and before their bowl game appearance, Johnathan Smith accepted the head coaching position at [[Michigan State Spartans football|Michigan State]], he finished his career at Oregon State with a record of 34–35.
+
+===Coaches===
+''Note: All stats current through the completion of the 2023 season''
+
+{| class="wikitable sortable" style="text-align: center;"
+|-
+! style="width:110px;"| Team
+! Head coach
+! Years at school
+! Overall record
+! Record at school
+! Pac–12 record
+!Conference Championships
+|-
+!|Arizona
+| [[Jedd Fisch]]
+| 3
+| 7–19
+| 6–18
+| 4–14
+|0
+|-
+!|Arizona State
+| [[Kenny Dillingham]]
+| 1
+| 0–0
+| 0–0
+| 0–0
+|0
+|-
+!|California
+| [[Justin Wilcox (American football)|Justin Wilcox]]
+| 7
+| 30–36
+| 30–36
+| 17–32
+|0
+|-
+!|Colorado
+| [[Deion Sanders]]
+| 1
+| 27–6
+| 0–0
+| 0–0
+|0
+|-
+!|Oregon
+| [[Dan Lanning]]
+| 2
+| 10–3
+| 10–3
+| 7–2
+|0
+|-
+!|Oregon State
+| [[Trent Bray (American football)|Trent Bray†]]
+| 1
+| 0–0
+| 0–0
+| 0–0
+|0
+|-
+!|Stanford
+| [[Troy Taylor (American football)|Troy Taylor]]
+| 1
+| 30–8
+| 0–0
+| 0–0
+|0
+|-
+!|UCLA
+| [[Chip Kelly]]
+| 6
+| 73–36
+| 27–29
+| 22–21
+|3
+|-
+!|USC
+| [[Lincoln Riley]]
+| 2
+| 66–13
+| 11–3
+| 8–1
+|0
+|-
+!|Utah
+| [[Kyle Whittingham]]
+| 19
+| 154–74
+| 154–74
+| 95–57
+|2
+|-
+!|Washington
+| [[Kalen DeBoer]]
+| 2
+| 90–11
+| 11–2
+| 7–2
+|0
+|-
+!|Washington State
+| [[Jake Dickert]]
+| 3
+| 10–9
+| 10–9
+| 7–6
+|0
+|}
+
+''Note:''
+* ''† [[Jonathan Smith (American football coach)|Jonathan Smith]] coached the first twelve games as head coach at Oregon State in 2023, going 8–4.  He finished his career at Oregon State with a 34–35 record.''
+
+==Rankings==
+{{main|2023 NCAA Division I FBS football rankings}}
+
+{| class="wikitable" style="white-space:nowrap;font-size:85%;"
+|-
+! colspan=2 style="background:white; border-top-style:hidden; border-left-style:hidden;" |&nbsp; !! Pre !! Wk<br>1 !!Wk<br>2 !! Wk<br>3 !! Wk<br>4 !! Wk<br>5 !! Wk<br>6 !! Wk<br>7 !! Wk<br>8 !! Wk<br>9 !! Wk<br>10 !! Wk<br>11 !! Wk<br>12 !! Wk<br>13 !! Wk<br>14 !! Final
+|- style="text-align:center;"
+! rowspan="3" |'''Arizona'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" |
+| style="background:#D8FFEB;" | RV
+| style="background:#ffffe6;" | 23
+| style="background:#D8FFEB;" | 19
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEB;" | 14
+| style="background:#FFF;" | 14
+| style="background:#D8FFEB;" | 11
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffe6e6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#D8FFEB;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 24
+| style="background:#D8FFEB;" | 22
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEB;" | 15
+| style="background:#D8FFEB;" | 14
+| style="background:#D8FFEB;" | 11
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#ffffe6;" | 21
+| style="background:#D8FFEB;" | 17
+| style="background:#D8FFEB;" | 15
+| style="background:#FFF;" | 15
+| style="background:#D8FFEB;" | 14
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Arizona State'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''California'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Colorado'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#ffffe6;" | 22
+| style="background:#D8FFEB;" | 18
+| style="background:#FFE6E6;" | 19
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffe6e6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 
+| style="background:#ffffe6;" | 25
+| style="background:#D8FFEB;" | 21
+| style="background:#D8FFEB;" | 19
+| style="background:#FFE6E6;" | RV
+| style="background:#ffe6e6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Oregon'''
+! AP
+| style="background:#FFF;" | 15
+| style="background:#D8FFEB;" | 13
+| style="background:#FFF;" | 13
+| style="background:#D8FFEB;" | 10
+| style="background:#D8FFEB;" | 9
+| style="background:#D8FFEB;" | 8
+| style="background:#FFF;" | 8
+| style="background:#FFE6E6;" | 9
+| style="background:#D8FFEB;" | 8
+| style="background:#D8FFEB;" | 6
+| style="background:#FFF;" | 6
+| style="background:#FFF;" | 6
+| style="background:#FFF;" | 6
+| style="background:#D8FFEB;" | 5
+| style="background:#FFE6E6;" | 8
+| style="background:#D8FFEB;" | 6т
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 15
+| style="background:#D8FFEB;" | 13
+| style="background:#FFF;" | 13
+| style="background:#D8FFEB;" | 11
+| style="background:#D8FFEB;" | 9
+| style="background:#FFF;" | 9
+| style="background:#D8FFEB;" | 8
+| style="background:#FFE6E6;" | 11
+| style="background:#D8FFEB;" | 9
+| style="background:#D8FFEB;" | 7
+| style="background:#D8FFEB;" | 6
+| style="background:#FFF;" | 6
+| style="background:#FFF;" |6
+| style="background:#D8FFEB;" | 5
+| style="background:#FFE6E6;" | 8
+| style="background:#D8FFEB;" | 7
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" |6
+| style="background:#FFF;" |6
+| style="background:#FFF;" |6
+| style="background:#FFF;" |6
+| style="background:#D8FFEB;" |5
+| style="background:#FFE6E6;" |8
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Oregon State'''
+! AP
+| style="background:#FFF;" | 18
+| style="background:#D8FFEB;" | 16
+| style="background:#FFF;" | 16
+| style="background:#D8FFEB;" | 14
+| style="background:#FFE6E6;" | 19
+| style="background:#D8FFEB;" | 15
+| style="background:#FFF;" | 15
+| style="background:#D8FFEB;" | 12
+| style="background:#D8FFEB;" | 11
+| style="background:#FFE6E6;" | 16
+| style="background:#D8FFEB;" | 12
+| style="background:#D8FFEB;" | 10
+| style="background:#FFE6E6;" | 15
+| style="background:#FFE6E6;" | 21т
+| style="background:#FFF;" | 21
+| style="background:#FFE6E6;" | RV
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 18
+| style="background:#FFF;" | 18
+| style="background:#D8FFEB;" | 17
+| style="background:#D8FFEB;" | 15
+| style="background:#FFE6E6;" | 21
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEB;" | 14
+| style="background:#D8FFEB;" | 13
+| style="background:#D8FFEB;" | 12
+| style="background:#FFE6E6;" | 19
+| style="background:#D8FFEB;" | 13
+| style="background:#D8FFEB;" | 10
+| style="background:#FFE6E6;" | 15
+| style="background:#FFE6E6;" | 21
+| style="background:#FFE6E6;" | 22
+| style="background:#FFE6E6;" | RV
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 16
+| style="background:#D8FFEB;" |12
+| style="background:#D8FFEB;" |11
+| style="background:#FFE6E6;" |16
+| style="background:#FFE6E6;" |20
+| style="background:#D8FFEB;" |19
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Stanford'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''UCLA'''
+! AP
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 24
+| style="background:#D8FFEB;" | 22
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 18
+| style="background:#FFE6E6;" | 25
+| style="background:#D8FFEB;" | 24
+| style="background:#D8FFEB;" | 20
+| style="background:#FFE6E6;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#D8FFEb;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#D8FFEB;" | RV
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 25
+| style="background:#FFF;" | 25
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 22
+| style="background:#FFE6E6;" | 25
+| style="background:#D8FFEB;" | 24
+| style="background:#D8FFEB;" | 20
+| style="background:#FFE6E6;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#D8FFEB;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 19
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''USC'''
+! AP
+| style="background:#FFF;" | 6
+| style="background:#FFF;" | 6
+| style="background:#D8FFEB;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFE6E6;" | 8
+| style="background:#FFE6E6;" | 9
+| style="background:#ffe6e6;" | 10
+| style="background:#FFe6e6;" | 18
+| style="background:#FFe6e6;" | 24
+| style="background:#FFF;" | 24
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#D8FFEB;" | RV
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 6
+| style="background:#FFF;" | 6
+| style="background:#D8FFEB;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFE6E6;" | 6
+| style="background:#FFE6E6;" | 7
+| style="background:#FFE6E6;" | 9
+| style="background:#FFE6E6;" | 16
+| style="background:#FFE6E6;" | 22
+| style="background:#FFF;" | 22
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#D8FFEB;" | RV
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 20
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Utah'''
+! AP
+| style="background:#FFF;" | 14
+| style="background:#D8FFEB;" | 12
+| style="background:#FFF;" | 12
+| style="background:#D8FFEB;" | 11
+| style="background:#D8FFEB;" | 10
+| style="background:#FFE6E6;" | 18
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEb;" | 14
+| style="background:#D8FFEB;" | 13
+| style="background:#FFE6E6;" | 18
+| style="background:#D8FFEB;" | 13
+| style="background:#FFE6E6;" | 16
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 14
+| style="background:#D8FFEB;" | 12
+| style="background:#FFF;" | 12
+| style="background:#D8FFEB;" | 10
+| style="background:#FFF;" | 10
+| style="background:#FFE6E6;" | 19
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEB;" | 14
+| style="background:#D8FFEB;" | 13
+| style="background:#FFE6E6;" | 18
+| style="background:#D8FFEB;" | 14
+| style="background:#FFE6E6;" | 16
+| style="background:#FFE6E6;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFE6E6;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 18
+| style="background:#FFF;" | 18
+| style="background:#FFE6E6;" | 22
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Washington'''
+! AP
+| style="background:#FFF;" | 10
+| style="background:#D8FFEB;" | 8
+| style="background:#FFF;" | 8
+| style="background:#FFF;" | 8
+| style="background:#D8FFEB;" | 7
+| style="background:#FFF;" | 7
+| style="background:#FFF;" | 7
+| style="background:#D8FFEb;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#D8FFEB;" | 4
+| style="background:#D8FFEB;" | 3
+| style="background:#D8FFEB;" | 2
+| style="background:#FFF;" | 2
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | 11
+| style="background:#D8FFEB;" | 8
+| style="background:#FFF;" | 8
+| style="background:#FFF;" | 8
+| style="background:#FFF;" | 8
+| style="background:#FFF;" | 8
+| style="background:#D8FFEB;" | 6
+| style="background:#D8FFEB;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#D8FFEB;" | 3
+| style="background:#D8FFEB;" | 2
+| style="background:#FFF;" | 2
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#FFF;" | 5
+| style="background:#D8FFEB;" | 4
+| style="background:#D8FFEB;" | 3
+| style="background:#D8FFEb;" | 2
+| style="background:#999;" | 
+|- style="text-align:center;"
+! rowspan="3" |'''Washington State'''
+! AP
+| style="background:#FFF;" | 
+| style="background:#D8FFEB;" | RV
+| style="background:#ffffe6;" | 23
+| style="background:#D8FFEB;" | 21
+| style="background:#D8FFEB;" | 16
+| style="background:#D8FFEB;" | 13
+| style="background:#ffe6e6;" | 19
+| style="background:#FFe6e6;" | RV
+| style="background:#FFE6e6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+!C
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#FFF;" | RV
+| style="background:#ffffe6;" | 24
+| style="background:#D8FFEB;" | 17
+| style="background:#D8FFEB;" | 14
+| style="background:#FFE6E6;" | 19
+| style="background:#FFE6E6;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+|- style="text-align:center;"
+! CFP
+| colspan="9" style="text-align:center;"| Not released
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" | 
+| style="background:#FFF;" |
+| style="background:#FFF;" |
+| style="background:#FFF;" | 
+| style="background:#999;" | 
+|- style="text-align:center;"
+|}
+
+{| style="font-size:90%; border:1px solid #aaa; white-space:nowrap; background:#eee;"
+|+ '''Legend'''
+|-
+| style="background:#d8ffeb; width:20px; border:1px solid #aaa;"| &nbsp;
+| rowspan=6 | &nbsp;
+| Improvement in ranking
+|-
+| style="background:#ffe6e6; width:20px; border:1px solid #aaa;"| &nbsp;
+| Drop in ranking
+|-
+| style="background:#ffffe6; width:20px; border:1px solid #aaa;"| &nbsp;
+| Not ranked previous week
+|-
+| style="background:#fff; width:20px; border:1px solid #aaa;"| &nbsp;
+| No change in ranking from previous week
+|-
+|  style="text-align:center; width:20px; border:1px solid #aaa; background:white;"| RV
+| Received votes but were not ranked in Top 25 of poll
+|-
+| т
+| Tied for listed ranking with another team
+|-
+|}
+
+==Schedules==
+{| class="wikitable"
+|-
+!Index to colors and formatting
+|- style="background:#cfc;"
+|Pac-12 member won
+|- style="background:#fcc;"
+|Pac-12 member lost
+|-
+|Pac-12 teams in '''bold'''
+|}
+All times Pacific time.
+
+† denotes Homecoming game
+
+Rankings reflect those of the AP poll for weeks 1 through 9.  Rankings from Week 10 until the end of the Season reflect those of the College Football Playoff Rankings.
+
+===Regular season===
+The regular season began on August 26, 2023, and ended on December 1, 2023.<ref>{{cite web |title=Pac-12 announces 2023 football early season & special date television schedule |url=https://pac-12.com/news/2023/5/31/pac-12-announces-2023-football-early-season-special-date-television-schedule.aspx|date=May 31, 2023|website=pac-12.com}}</ref>
+
+====Week 0====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = August 26
+| time          = 5:00 p.m.
+| visiting_team = [[2023 San Jose State Spartans football team|San Jose State]]
+| home_team     = No. 6 '''USC'''
+| site_stadium  = [[Los Angeles Memorial Coliseum|LA Memorial Coliseum]]
+| site_cityst   = [[Los Angeles|Los Angeles, CA]]
+| tv            = [[Pac-12 Network|P12N]]
+| score         = 56–28
+| attend        = 63,411
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 1====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = {{tooltip|August 31|Thursday}}
+| time          = 5:00 p.m.
+| visiting_team = [[2023 Florida Gators football team|Florida]]
+| home_team     = No. 14 '''Utah'''
+| site_stadium  = [[Rice–Eccles Stadium]]
+| site_cityst   = [[Salt Lake City|Salt Lake City, UT]]
+| tv            = [[ESPN College Football Thursday Primetime|ESPN]]
+| score         = 24–11
+| attend        = 53,644
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = {{tooltip|August 31|Thursday}}
+| time          = 7:00 p.m.
+| visiting_team = [[2023 Southern Utah Thunderbirds football team|Southern Utah]]
+| home_team     = '''Arizona State'''
+| site_stadium  = [[Mountain America Stadium]]
+| site_cityst   = [[Tempe, Arizona|Tempe, AZ]]
+| tv            = P12N
+| score         = 24–21
+| attend        = 47,773
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 1
+| time          = 8:00 p.m.
+| visiting_team = '''Stanford'''
+| home_team     = [[2023 Hawaii Rainbow Warriors football team|Hawaii]]
+| site_stadium  = [[Clarence T. C. Ching Athletics Complex]]
+| site_cityst   = [[Honolulu|Honolulu, HI]]
+| tv            = [[CBS Sports Network|CBSSN]]
+| score         = 37–24
+| attend        = 13,739
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 9:00 a.m.
+| visiting_team = '''Colorado'''
+| home_team     = No. 17 [[2023 TCU Horned Frogs football team|TCU]]
+| site_stadium  = [[Amon G. Carter Stadium]]
+| site_cityst   = [[Fort Worth, Texas|Fort Worth, TX]]
+| gamename      =  [[Big Noon Kickoff]]
+| tv            = [[Fox College Football|FOX]]
+| score         = 45–42
+| attend        = 53,294
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 12:00 p.m.
+| visiting_team = [[2023 Portland State Vikings football team|Portland State]]
+| home_team     = No. 15 '''Oregon'''
+| site_stadium  = [[Autzen Stadium]]
+| site_cityst   = [[Eugene, Oregon|Eugene, OR]]
+| tv            = P12N
+| score         = 81–7
+| attend        = 45,723
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 12:30 p.m.
+| visiting_team = [[2023 Boise State Broncos football team|Boise State]]
+| home_team     = No. 10 '''Washington'''
+| site_stadium  = [[Husky Stadium]]
+| site_cityst   = [[Seattle|Seattle, WA]]
+| tv            = [[ESPN College Football on ABC|ABC]]
+| score         = 56–19
+| attend        = 67,475
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 1:00 p.m.
+| visiting_team = '''California'''
+| home_team     = [[2023 North Texas Mean Green football team|North Texas]]
+| site_stadium  = [[DATCU Stadium]]
+| site_cityst   = [[Denton, Texas|Denton, TX]]
+| tv            = [[ESPNU]]
+| score         = 58–21
+| attend        = 21,350
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 3:30 p.m.
+| visiting_team = [[2023 Nevada Wolf Pack football team|Nevada]]
+| home_team     = No. 6 '''USC'''
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| tv            = P12N
+| score         = 66–14
+| attend        = 62,916
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 4:00 p.m.
+| visiting_team = '''Washington State'''
+| home_team     = [[2023 Colorado State Rams football team|Colorado State]]
+| site_stadium  = [[Canvas Stadium]]
+| site_cityst   = [[Fort Collins, Colorado|Fort Collins, CO]]
+| tv            = CBSSN
+| score         = 50-24
+| attend        = 31,497
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 7:00 p.m.
+| visiting_team = [[2023 Northern Arizona Lumberjacks football team|Northern Arizona]]
+| home_team     = '''Arizona'''
+| site_stadium  = [[Arizona Stadium]]
+| site_cityst   = [[Tucson, Arizona|Tucson, AZ]]
+| tv            = P12N
+| score         = 38–3
+| attend        = 48,159
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 2
+| time          = 7:30 p.m.
+| visiting_team = [[2023 Coastal Carolina Chanticleers football team|Coastal Carolina]]
+| home_team     = '''UCLA'''
+| site_stadium  = [[Rose Bowl Stadium]]
+| site_cityst   = [[Pasadena, California|Pasadena, CA]]
+| tv            = ESPN
+| score         = 27–13
+| attend        = 43,705
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = {{tooltip|September 3|Sunday}}
+| time          = 12:30 p.m.
+| visiting_team = No. 18 '''Oregon State'''
+| home_team     = [[2023 San Jose State Spartans football team|San Jose State]]
+| site_stadium  = [[CEFCU Stadium]]
+| site_cityst   = [[San Jose, California|San Jose, CA]]
+| tv            = [[College Football on CBS Sports|CBS]]
+| score         = 42–17
+| attend        = 20,337
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 2====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 9:00 a.m.
+| visiting_team = [[2023 Nebraska Cornhuskers football team|Nebraska]]
+| home_team     = No. 22 '''Colorado'''
+| site_stadium  = [[Folsom Field]]
+| site_cityst   = [[Boulder, Colorado|Boulder, CO]]
+| gamename      = Big Noon Kickoff/[[Colorado–Nebraska football rivalry|rivalry]]
+| tv            = FOX
+| score         = 36–14
+| attend        = 53,241
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 9:00 a.m.
+| visiting_team = No. 12 '''Utah'''
+| home_team     = [[2023 Baylor Bears football team|Baylor]]
+| site_stadium  = [[McLane Stadium]]
+| site_cityst   = [[Waco, Texas|Waco, TX]]
+| tv            = ESPN
+| score         = 20–13
+| attend        = 43,732
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 2:00 p.m.
+| visiting_team = [[2023 Tulsa Golden Hurricane football team|Tulsa]]
+| home_team     = No. 8 '''Washington'''
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| tv            = P12N
+| score         = 43-10
+| attend        = 63,128
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 4:00 p.m.
+| visiting_team = No. 13 '''Oregon'''
+| home_team     = [[2023 Texas Tech Red Raiders football team|Texas Tech]]
+| site_stadium  = [[Jones AT&T Stadium]]
+| site_cityst   = [[Lubbock, Texas|Lubbock, TX]]
+| tv            = FOX
+| score         = 38–30
+| attend        = 56,200
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 4:30 p.m.
+| visiting_team = No. 19 [[2023 Wisconsin Badgers football team|Wisconsin]]
+| home_team     = '''Washington State'''
+| site_stadium  = [[Martin Stadium (Pullman, Washington)|Martin Stadium]]
+| site_cityst   = [[Pullman, Washington|Pullman, WA]]
+| tv            = ABC
+| score         = 31–22
+| attend        = 33,024
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 4:30 p.m.
+| visiting_team = '''UCLA'''
+| home_team     = [[2023 San Diego State Aztecs football team|San Diego State]]
+| site_stadium  = [[Snapdragon Stadium]]
+| site_cityst   = [[San Diego|San Diego, CA]]
+| tv            = CBS
+| score         = 35–10
+| attend        = 32,017
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = September 9
+| time          = 4:30 p.m.
+| visiting_team = '''Arizona'''
+| home_team     = [[2023 Mississippi State Bulldogs football team|Mississippi State]]
+| site_stadium  = [[Davis Wade Stadium]]
+| site_cityst   = [[Starkville, Mississippi|Starkville, MS]]
+| tv            = [[SEC Network|SECN]]
+| score         = 24–31
+| overtime      = OT
+| attend        = 51,648
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 9
+| time          = 6:00 p.m.
+| visiting_team = [[2023 UC Davis Aggies football team|UC Davis]]
+| visiting_rank = 15 <small>([[2023 NCAA Division I FCS football season|FCS]])</small>
+| home_team     = No. 16 '''Oregon State'''
+| site_stadium  = [[Reser Stadium]]
+| site_cityst   = [[Corvallis, Oregon|Corvallis, OR]]
+| tv            = P12N
+| score         = 55–7
+| attend        = 35,728
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = September 9
+| time          = 7:30 p.m.
+| visiting_team = [[2023 Oklahoma State Cowboys football team|Oklahoma State]]
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = [[Fox Sports 1|FS1]]
+| score         = 15–27
+| attend        = 42,569
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = September 9
+| time          = 7:30 p.m.
+| visiting_team = [[2023 Auburn Tigers football team|Auburn]]
+| home_team     = '''California'''
+| site_stadium  = [[California Memorial Stadium]]
+| site_cityst   = [[Berkeley, California|Berkeley, CA]]
+| tv            = ESPN
+| score         = 10–14
+| attend        = 44,141
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 9
+| time          = 7:30 p.m.
+| visiting_team = '''Stanford'''
+| home_team     = No. 6 '''USC'''
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| gamename      = [[Stanford–USC football rivalry|rivalry]]
+| tv            = FOX
+| score         = '''USC''' 56–10
+| attend        = 67,213
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 3====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 11:00 a.m.
+| visiting_team = [[2023 Weber State Wildcats football team|Weber State]]
+| visiting_rank = 9 <small>([[2023 NCAA Division I FCS football season|FCS]])</small>
+| home_team     = No. 12 '''Utah'''
+| site_stadium  = Rice–Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| tv            = P12N
+| score         = 31–7
+| attend        = 51,532
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 12:30 p.m.
+| visiting_team = San Diego State
+| home_team     = No. 16 '''Oregon State'''
+| site_stadium  = Reser Stadium
+| site_cityst   = Corvallis, OR
+| tv            = FS1
+| score         = 26–9
+| attend        = 35,591
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 1:00 p.m.
+| visiting_team = [[2023 Idaho Vandals football team|Idaho]]
+| visiting_rank = 5 <small>([[2023 NCAA Division I FCS football season|FCS]])</small>
+| home_team     = '''California'''
+| site_stadium  = California Memorial Stadium
+| site_cityst   = Berkeley, CA
+| tv            = P12N
+| score         = 31–17
+| attend        = 36,810
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 2:00 p.m.
+| visiting_team = No. 8 '''Washington'''
+| home_team     = [[2023 Michigan State Spartans football team|Michigan State]]
+| site_stadium  = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst   = [[East Lansing, Michigan|East Lansing, MI]]
+| tv            = [[Peacock (streaming service)|Peacock]]
+| score         = 41–7
+| attend        = 70,528
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 2:00 p.m.
+| visiting_team = [[2022 North Carolina Central Eagles football team|North Carolina Central]]
+| visiting_rank = 17 <small>([[2023 NCAA Division I FCS football season|FCS]])</small>
+| home_team     = No. 24 '''UCLA'''
+| site_stadium  = Rose Bowl Stadium
+| site_cityst   = Pasadena, CA
+| tv            = P12N
+| score         = 59–7
+| attend        = 38,343
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 2:00 p.m.
+| visiting_team = [[2023 Northern Colorado Bears football team|Northern Colorado]]
+| home_team     = No. 23 '''Washington State'''
+| site_stadium  = Martin Stadium
+| site_cityst   = Pullman, WA
+| tv            = P12N
+| score         = 64–21
+| attend        = 23,595
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = September 16
+| time          = 5:00 p.m.
+| visiting_team = [[2022 Sacramento State Hornets football team|Sacramento State]]
+| visiting_rank = 8 <small>([[2023 NCAA Division I FCS football season|FCS]])</small>
+| home_team     = '''Stanford'''
+| site_stadium  = [[Stanford Stadium]]
+| site_cityst   = [[Stanford, California|Stanford, CA]]
+| tv            = P12N
+| score         = 23–30
+| attend        = 23,848
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 5:00 p.m.
+| visiting_team = Hawaii
+| home_team     = No. 13 '''Oregon'''
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| tv            = P12N
+| score         = 55–10
+| attend        = 52,779
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 7:00 p.m.
+| visiting_team = [[2023 Colorado State Rams football team|Colorado State]]
+| home_team     = No. 18 '''Colorado'''
+| site_stadium  = Folsom Field
+| site_cityst   = Boulder, CO
+| gamename      = [[Rocky Mountain Showdown]]/[[College GameDay (football TV program)|College GameDay]]/Big Noon Kickoff
+| tv            = ESPN
+| score         = 43–35
+| overtime      = 2OT
+| attend        = 53,141
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = September 16
+| time          = 7:30 p.m.
+| visiting_team = [[2023 Fresno State Bulldogs football team|Fresno State]]
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = FS1
+| score         = 0–29
+| attend        = 46,723
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = w
+| date          = September 16
+| time          = 8:00 p.m.
+| visiting_team = [[2023 UTEP Miners football team|UTEP]]
+| home_team     = '''Arizona'''
+| site_stadium  = Arizona Stadium
+| site_cityst   = Tucson, AZ
+| tv            = P12N
+| score         = 31–10
+| attend        = 44,182
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="2"|Bye Week
+|-
+| September 16 || No. 5 '''USC'''
+|}
+
+====Week 4====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 12:30 p.m.
+| visiting_team = No. 19 '''Colorado'''
+| home_team     = No. 10 '''Oregon'''
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| tv            = ABC
+| score         = '''ORE''' 42–6
+| attend        = 59,889
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 12:30 p.m.
+| visiting_team = No. 22 '''UCLA'''
+| home_team     = No. 11 '''Utah''' †
+| site_stadium  = Rice–Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| tv            = FOX
+| score         = '''UTAH''' 14–7
+| attend        = 52,919
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 4:00 p.m.
+| visiting_team = No. 14 '''Oregon State'''
+| home_team     = No. 21 '''Washington State'''
+| site_stadium  = Martin Stadium
+| site_cityst   = Pullman, WA
+| tv            = FOX
+| score         = '''WSU''' 38–35
+| attend        = 33,024
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 4:00 p.m.
+| visiting_team = '''Arizona'''
+| home_team     = '''Stanford'''
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| tv            = P12N
+| score         = '''ARIZ''' 21–20
+| attend        = 38,046
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 7:30 p.m.
+| visiting_team = No. 5 '''USC'''
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = FOX
+| score         = '''USC''' 42–28
+| attend        = 54,166
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 23
+| time          = 7:30 p.m.
+| visiting_team = '''California'''
+| home_team     = No. 8 '''Washington'''
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| tv            = ESPN
+| score         = '''WASH''' 59–32
+| attend        = 69,107
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 5====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = September 29
+| time          = 6:00 p.m.
+| visiting_team = No. 10 '''Utah'''
+| home_team     = No. 19 '''Oregon State'''
+| site_stadium  = Reser Stadium
+| site_cityst   = Corvallis, OR
+| tv            = FS1
+| score         = '''OSU''' 21–7
+| attend        = 37,372
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 30
+| time          = 9:00 a.m.
+| visiting_team = No. 8 '''USC'''
+| home_team     = '''Colorado'''
+| site_stadium  = Folsom Field
+| site_cityst   = Boulder, CO
+| gamename      = Big Noon Kickoff
+| tv            = FOX
+| score         = '''USC''' 48–41
+| attend        = 54,032
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 30
+| time          = 12:00 p.m.
+| visiting_team = '''Arizona State'''
+| home_team     = '''California'''
+| site_stadium  = California Memorial Stadium
+| site_cityst   = Berkeley, CA
+| tv            = P12N
+| score         = '''CAL''' 24–21
+| attend        = 34,353
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 30
+| time          = 3:30 p.m.
+| visiting_team = No. 9 '''Oregon'''
+| home_team     = '''Stanford'''
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| tv            = P12N
+| score         = '''ORE''' 42–6
+| attend        = 32,160
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = September 30
+| time          = 7:00 p.m.
+| visiting_team = No. 7 '''Washington'''
+| home_team     = '''Arizona'''
+| site_stadium  = Arizona Stadium
+| site_cityst   = Tucson, AZ
+| tv            = P12N
+| score         = '''WASH''' 31–24
+| attend        = 50,800
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="2"|Bye Week
+|-
+| September 30 || '''UCLA''' || No. 16 '''Washington State'''
+|}
+
+====Week 6====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = October 7
+| time          = 12:00 p.m.
+| visiting_team = No. 13 '''Washington State'''
+| home_team     = '''UCLA'''
+| site_stadium  = Rose Bowl
+| site_cityst   = Pasadena, CA
+| tv            = P12N
+| score         = '''UCLA''' 25–17
+| attend        = 35,437
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 7
+| time          = 3:30 p.m.
+| visiting_team = '''Colorado'''
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = P12N
+| score         = '''COL''' 27–24
+| attend        = 54,086
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 7
+| time          = 7:00 p.m.
+| visiting_team = No. 15 '''Oregon State'''
+| home_team     = '''California''' †
+| site_stadium  = California Memorial Stadium
+| site_cityst   = Berkeley, CA
+| tv            = P12N
+| score         = '''OSU''' 52–40
+| attend        = 34,930
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 7
+| time          = 7:30 p.m.
+| visiting_team = '''Arizona'''
+| home_team     = No. 9 '''USC'''
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| tv            = ESPN
+| score         = '''USC''' 43–41<sup>3OT</sup>
+| attend        = 62,916
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="4"|Bye Week
+|-
+| October 7 || No. 8 '''Oregon''' || '''Stanford''' || No. 18 '''Utah''' || No. 7 '''Washington'''
+|}
+
+====Week 7====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = {{tooltip|October 13|Friday}}
+| time          = 7:00 p.m.
+| visiting_team = '''Stanford'''
+| home_team     = '''Colorado'''
+| site_stadium  = Folsom Field
+| site_cityst   = Boulder, CO
+| tv            = ESPN
+| score         = '''STAN''' 46–43
+| overtime      = 2OT
+| attend        = 53,154
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 14
+| time          = 12:00 p.m.
+| visiting_team = '''California'''
+| home_rank     = 16
+| home_team     = '''Utah'''
+| site_stadium  = Rice–Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| tv            = P12N
+| score         = '''UTAH''' 34–14
+| attend        = 52,115
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 14
+| time          = 12:30 p.m.
+| visiting_rank = 8
+| visiting_team = '''Oregon'''
+| home_rank     = 7
+| home_team     = '''Washington'''
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| gamename      = [[Oregon–Washington football rivalry]]/College Gameday
+| tv            = ABC
+| score         = '''WASH''' 36–33
+| attend        = 71,321
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 14
+| time          = 4:00 p.m.
+| visiting_team = '''Arizona'''
+| home_rank     = 19
+| home_team     = '''Washington State''' †
+| site_stadium  = Martin Stadium
+| site_cityst   = Pullman, WA
+| tv            = P12N
+| score         = '''ARIZ''' 44–6
+| attend        = 26,155
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = October 14
+| time          = 4:30 p.m.
+| visiting_rank = 10
+| visiting_team = '''USC'''
+| home_rank     = 21
+| home_team     = [[2023 Notre Dame Fighting Irish football team|Notre Dame]]
+| site_stadium  = [[Notre Dame Stadium]]
+| site_cityst   =[[South Bend, Indiana|South Bend, IN]]
+| gamename      = [[Notre Dame–USC football rivalry]]/ Big Noon Kickoff
+| tv            = [[Notre Dame Football on NBC|NBC]]
+| score         = 20–48
+| attend        = 77,622
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 14
+| time          = 5:00 p.m.
+| visiting_rank = 18
+| visiting_team = '''UCLA'''
+| home_rank     = 15
+| home_team     = '''Oregon State''' †
+| site_stadium  = Reser Stadium
+| site_cityst   = Corvallis, OR
+| tv            = FOX
+| score         = '''OSU''' 36–24
+| attend        = 37,600
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="2"|Bye Week
+|-
+| October 14 || '''Arizona State'''
+|}
+
+====Week 8====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = October 21
+| time          = 12:30 p.m.
+| visiting_team = '''Washington State'''
+| home_team     = No. 9 '''Oregon''' †
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| tv            = ABC
+| score         = '''ORE''' 38–24
+| attend        = 58,886
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 21
+| time          = 5:00 p.m.
+| visiting_team = No. 14 '''Utah'''
+| home_team     = No. 18 '''USC'''
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| tv            = FOX
+| score         = '''UTAH''' 34–32
+| attend        = 61,551
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 21
+| time          = 7:30 p.m.
+| visiting_team = '''Arizona State'''
+| home_team     = No. 5 '''Washington''' †
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| tv            = FS1
+| score         = '''WASH''' 15–7
+| attend        = 68,379
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 21
+| time          = 7:30 p.m.
+| visiting_team = No. 25 '''UCLA'''
+| home_team     = '''Stanford''' †
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| tv            = ESPN
+| score         = '''UCLA''' 42–7
+| attend        = 30,225
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="4"|Bye Week
+|-
+| October 21 || '''Arizona''' ||| '''California''' || '''Colorado''' || No. 12 '''Oregon State'''
+|}
+
+====Week 9====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 12:30 p.m.
+| visiting_team = No. 8 '''Oregon'''
+| home_team     = No. 13 '''Utah'''
+| site_stadium  = Rice–Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| gamename      = College GameDay
+| tv            = FOX
+| score         = '''ORE''' 35–6
+| attend        = 53,586
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 1:00 p.m.
+| visiting_team = No. 24 '''USC'''
+| home_team     = '''California'''
+| site_stadium  = California Memorial Stadium
+| site_cityst   = Berkeley, CA
+| tv            = P12N
+| score         = '''USC''' 50–49
+| attend        = 43,716
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 4:00 p.m.
+| visiting_team = No. 5 '''Washington'''
+| home_team     = '''Stanford'''
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| tv            = FS1
+| score         = '''WASH''' 42–33
+| attend        = 24,381
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 4:30 p.m.
+| visiting_team = '''Colorado'''
+| home_team     = No. 23 '''UCLA''' †
+| site_stadium  = Rose Bowl
+| site_cityst   = Pasadena, CA
+| tv            = ABC
+| score         = '''UCLA''' 28–16
+| attend        = 71,343
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 5:00 p.m.
+| visiting_team = '''Washington State'''
+| home_team     = '''Arizona State''' †
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = P12N
+| score         = '''ASU''' 38–27
+| attend        = 47,284
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = October 28
+| time          = 7:30 p.m.
+| visiting_team = No. 11 '''Oregon State'''
+| home_team     = '''Arizona'''
+| site_stadium  = Arizona Stadium
+| site_cityst   = Tucson, AZ
+| tv            = ESPN
+| score         = '''ARIZ''' 27–24
+| attend        = 45,023
+| source        =
+}}
+{{CFB Conference Schedule End|timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 10====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 11:00 a.m.
+| visiting_team = '''Arizona State'''
+| home_team     = No. 18 '''Utah'''
+| site_stadium  = Rice–Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| tv            = P12N
+| score         = '''UTAH''' 55–3
+| attend        = 52,104
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 2:30 p.m.
+| visiting_team = '''California'''
+| home_team     = No. 6 '''Oregon'''
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| tv            = P12N
+| score         = '''ORE''' 63–19
+| attend        = 54,046
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 4:30 p.m.
+| visiting_team = No. 5 '''Washington'''
+| home_team     = No. 20 '''USC''' †
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| tv            = ABC
+| score         = '''WASH''' 52–42
+| attend        = 77,500
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 6:00 p.m.
+| visiting_team = '''Stanford'''
+| home_team     = '''Washington State'''
+| site_stadium  = Martin Stadium
+| site_cityst   = Pullman, WA
+| tv            = P12N
+| score         = '''STAN''' 10–7
+| attend        = 24,385
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 7:00 p.m.
+| visiting_team = No. 16 '''Oregon State'''
+| home_team     = '''Colorado''' †
+| site_stadium  = Folsom Field
+| site_cityst   = Boulder, CO
+| tv            = ESPN
+| score         = '''OSU''' 26–19
+| attend        = 52,725
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 4
+| time          = 7:30 p.m.
+| visiting_team = No. 19 '''UCLA'''
+| home_team     = '''Arizona''' †
+| site_stadium  = Arizona Stadium
+| site_cityst   = Tucson, AZ
+| tv            = FS1
+| score         = '''ARIZ''' 27–10
+| attend        = 44,956
+| source        =
+}}
+{{CFB Conference Schedule End|poll=[[2023 NCAA Division I FBS football rankings|College Football Playoff]]| timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 11====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 11:00 a.m.
+| visiting_team = No. 21 '''Arizona'''
+| home_team     = '''Colorado'''
+| site_stadium  = Folsom Field
+| site_cityst   = Boulder, CO
+| tv            = P12N
+| score         = '''ARIZ''' 34–31
+| attend        = 52,788
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 12:30 p.m.
+| visiting_team = No. 18 '''Utah'''
+| home_team     = No. 5 '''Washington'''
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| tv            = ESPN
+| score         = '''WASH''' 35–28
+| attend        = 70,976
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 1:00 p.m.
+| visiting_team = '''Washington State'''
+| home_team     = '''California'''
+| site_stadium  = California Memorial Stadium
+| site_cityst   = Berkeley, CA
+| tv            = [[ESPN2]]
+| score         = '''CAL''' 42–39
+| attend        = 38,155
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 2:30 p.m.
+| visiting_team = '''Stanford'''
+| home_team     = No. 12 '''Oregon State'''
+| site_stadium  = Reser Stadium
+| site_cityst   = Corvallis, OR
+| tv            = P12N
+| score         = '''OSU''' 62–17
+| attend        = 37,107
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 6:00 p.m.
+| visiting_team = '''Arizona State'''
+| home_team     = '''UCLA'''
+| site_stadium  = Rose Bowl
+| site_cityst   = Pasadena, CA
+| tv            = P12N
+| score         = '''ASU''' 17–7
+| attend        = 56,436
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 11
+| time          = 7:30 p.m.
+| visiting_team = '''USC'''
+| home_team     = No. 6 '''Oregon'''
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| tv            =  FOX
+| score         =  '''ORE''' 36–27
+| attend        = 59,957
+| source        =
+}}
+{{CFB Conference Schedule End|poll=[[2023 NCAA Division I FBS football rankings|College Football Playoff]]| timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 12====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = {{tooltip|November 17|Friday}}
+| time          = 7:30 p.m.
+| visiting_team = '''Colorado'''
+| home_team     = '''Washington State'''
+| site_stadium  = Martin Stadium
+| site_cityst   = Pullman, WA
+| tv            = FS1
+| score         = '''WSU''' 56–14
+| attend        = 27,868
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 18
+| time          = 11:30 a.m.
+| visiting_team = No. 22 '''Utah'''
+| home_team     = No. 17 '''Arizona'''
+| site_stadium  = Arizona Stadium
+| site_cityst   = Tucson, AZ
+| tv            = P12N
+| score         = '''ARIZ''' 42–18
+| attend        = 50,800
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 18
+| time          = 12:30 p.m.
+| visiting_team = '''UCLA'''
+| home_team     = '''USC'''
+| site_stadium  = LA Memorial Coliseum
+| site_cityst   = Los Angeles, CA
+| gamename      = [[Victory Bell (UCLA–USC)|Victory Bell]]
+| tv            = ABC
+| score         = '''UCLA''' 38–20
+| attend        = 72,243
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 18
+| time          = 1:00 p.m.
+| visiting_team = No. 6 '''Oregon'''
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| tv            = FOX
+| score         = '''ORE''' 49–13
+| attend        = 44,741
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 18
+| time          = 3:30 p.m.
+| visiting_team = '''California'''
+| home_team     = '''Stanford'''
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| gamename      = [[Big Game (American football)|126th Big Game]]/[[Stanford Axe]]
+| tv            = P12N
+| score         = '''CAL''' 27–15
+| attend        = 52,971
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 18
+| time          = 4:30 p.m.
+| visiting_team = No. 5 '''Washington'''
+| home_team     = No. 11 '''Oregon State'''
+| site_stadium  = Reser Stadium
+| site_cityst   = Corvallis, OR
+| tv            = ABC
+| score         = '''WASH''' 22–20
+| attend        = 38,415
+| source        =
+}}
+{{CFB Conference Schedule End|poll=[[2023 NCAA Division I FBS football rankings|College Football Playoff]]| timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+====Week 13====
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = {{tooltip|November 24|Friday}}
+| time          = 5:30 p.m.
+| visiting_team = No. 16 '''Oregon State'''
+| home_team     = No. 6 '''Oregon'''
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| gamename      = [[Oregon–Oregon State football rivalry|rivalry]]
+| tv            = FOX
+| score         = '''ORE''' 31–7
+| attend        = 59,987
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 25
+| time          = 12:00 p.m.
+| visiting_team = '''Colorado'''
+| home_team     = '''Utah'''
+| site_stadium  = Rice-Eccles Stadium
+| site_cityst   = Salt Lake City, UT
+| gamename      = [[Rumble in the Rockies]]
+| tv            = P12N
+| score         = '''UTAH''' 23–17
+| attend        = 51,595
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 25
+| time          = 12:30 p.m.
+| visiting_team = No. 15 '''Arizona'''
+| home_team     = '''Arizona State'''
+| site_stadium  = Mountain America Stadium
+| site_cityst   = Tempe, AZ
+| gamename      = [[Arizona–Arizona State football rivalry|Territorial Cup]]
+| tv            = ESPN
+| score         = '''ARIZ''' 59–23
+| attend        = 53,414
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 25
+| time          = 1:00 p.m.
+| visiting_team = '''Washington State'''
+| home_team     = No. 4 '''Washington'''
+| site_stadium  = Husky Stadium
+| site_cityst   = Seattle, WA
+| gamename      = [[Apple Cup]]
+| tv            = FOX
+| score         = '''WASH''' 24–21
+| attend        = 71,312
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = l
+| date          = November 25
+| time          = 4:00 p.m.
+| visiting_team = No. 18 Notre Dame
+| home_team     = '''Stanford'''
+| site_stadium  = Stanford Stadium
+| site_cityst   = Stanford, CA
+| gamename      = [[Notre Dame–Stanford football rivalry|rivalry]]
+| tv            = P12N
+| score         = 23–56
+| attend        = 30,901
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| date          = November 25
+| time          = 7:30 p.m.
+| visiting_team = '''California'''
+| home_team     = '''UCLA'''
+| site_stadium  = Rose Bowl
+| site_cityst   = Pasadena, CA
+| gamename      = [[California–UCLA football rivalry|rivalry]]
+| tv            = ESPN
+| score         = '''CAL''' 33–7
+| attend        = 42,439
+| source        =
+}}
+{{CFB Conference Schedule End|poll=[[2023 NCAA Division I FBS football rankings|College Football Playoff]]| timezone=[[Pacific Time Zone|Pacific Time]]}}
+{| class="wikitable" style="font-size:95%;"
+|-
+! Date !! colspan="2"|Bye Week
+|-
+| November 25 || '''USC'''
+|}
+
+===Pac-12 Championship Game===
+{{further|2023 Pac-12 Football Championship Game}}
+
+The Pac-12 Championship Game, its thirteenth and final championship game, was played on December 1, 2023, at [[Allegiant Stadium]] in [[Paradise, Nevada]]. Starting in 2022, the conference had no divisions, and the two teams with the highest conference winning percentage faced off in the championship game.
+
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| date          = December 1, 2023
+| time          = 5:00 p.m.
+| visiting_rank = 5
+| visiting_team = '''[[2023 Oregon Ducks football team|Oregon]]'''
+| home_rank     = 3
+| home_team     = '''[[2023 Washington Huskies football team|Washington]]'''
+| site_stadium  = [[Allegiant Stadium]]
+| site_cityst   = [[Paradise, Nevada|Paradise, NV]]
+| tv            = ABC
+| score         = '''WASH''' 34–31
+| attend        = 61,195
+| source        =
+}}
+{{CFB Conference Schedule End|poll=[[2023 NCAA Division I FBS football rankings|College Football Playoff]]| timezone=[[Pacific Time Zone|Pacific Time]]}}
+
+==Postseason==
+
+===Bowl games===
+{{see also|2023–24 NCAA football bowl games}}
+
+For the 2020–2025 bowl cycle, The Pac-12 will have annually seven appearances in the following bowls: [[Rose Bowl Game|Rose Bowl]] (unless they are selected for playoffs filled by a Pac-12 team if champion is in the playoffs), [[LA Bowl]], [[Las Vegas Bowl]], [[Alamo Bowl]], [[Holiday Bowl]], and [[Sun Bowl]]. The Pac-12 teams will go to a [[New Year's Six|New Year's Six bowl]] if a team finishes higher than the champions of [[Power Five conferences]] in the final College Football Playoff rankings. The Pac-12 champion are also eligible for the [[College Football Playoff]] if they're among the top four teams in the final CFP ranking.  On August 27, Arizona State announced a self imposed 2023 bowl game ban due to recruiting violations from the 2020 season, making them ineligible for post season play.<ref>{{Cite web|date=2023-08-05|title= Arizona State football self-imposes bowl ban this season for alleged recruiting violations |url= https://www.azcentral.com/story/sports/college/asu/2023/08/27/arizona-state-football-self-imposes-bowl-ban-this-season-for-alleged-recruiting-violations/70695008007/# |access-date=2023-08-27|website=Az Central|language=en|author=Gardner, Michelle}}</ref>
+
+{| class="wikitable" style="font-size:100%"
+|-
+!colspan="2"|Legend
+|-
+| style="background:#bfb;"|&nbsp;||Pac-12 win
+|-
+| style="background:#fbb;"|&nbsp;||Pac-12 loss
+|}
+ 
+{| class="wikitable"
+|-'''Bowl games'''
+!Bowl game
+!Date
+!Site
+!Television
+!Time ([[Pacific Time Zone|PST]])
+!Pac-12 team
+!Opponent
+!Score
+!Attendance 
+!Game MVP
+|- style="background:#bfb;"
+|[[2023 LA Bowl|LA Bowl]]
+|December 16, 2023
+|[[SoFi Stadium]] • [[Inglewood, California|Inglewood]], [[California|CA]]
+||[[ESPN College Football on ABC|ABC]]
+| 4:30&nbsp;p.m.
+| [[2023 UCLA Bruins football team|UCLA]]
+| [[2023 Boise State Broncos football team|Boise State]]
+| 35–22
+| 32,780
+| [[Ethan Garbers]], QB<br>[[Darius Muasau]], LB
+|- style="background:#fbb;"
+|[[2023 Independence Bowl|Independence Bowl]]
+|December 16, 2023
+|[[Independence Stadium (Shreveport)|Independence Stadium]] • [[Shreveport, Louisiana|Shreveport]], [[Louisiana|LA]]
+|[[ESPN College Football|ESPN]]
+|6:15&nbsp;p.m.
+| [[2023 California Golden Bears football team|California]]
+| [[2023 Texas Tech Red Raiders football team|Texas Tech]]
+| 14–34
+| 33,071
+|[[Behren Morton]], QB<br>[[Jacob Rodriguez]], LB
+|- style="background:#fbb;"
+|[[2023 Las Vegas Bowl|SRS Distribution Las Vegas Bowl]]
+|December 23, 2023
+|[[Allegiant Stadium]] • [[Paradise, Nevada|Paradise, NV]]
+|ESPN
+| 4:30&nbsp;p.m.
+| [[2023 Utah Utes football team|Utah]]
+| [[2023 Northwestern Wildcats football team|Northwestern]]
+| 7–14
+| 20,897
+| [[Ben Bryant (American football)|Ben Bryant]], QB
+|- style="background:#bfb;"
+|[[2023 Holiday Bowl|Holiday Bowl]]
+|December 27, 2023
+|[[Petco Park]] • [[San Diego|San Diego, CA]]
+|[[Fox College Football|FOX]]
+| 5:00&nbsp;p.m.
+| [[2023 USC Trojans football team|USC]]
+| No. 15 [[2023 Louisville Cardinals football team|Louisville]]
+| 42–28
+| 35,317
+| [[Miller Moss]], QB<br>[[Jaylin Smith]], S
+|- style="background:#bfb;"
+|[[2023 Alamo Bowl|Alamo Bowl]]
+|December 28, 2023
+|[[Alamodome]] • [[San Antonio|San Antonio, TX]]
+|ESPN
+| 6:15&nbsp;p.m.
+| No. 14 [[2023 Arizona Wildcats football team|Arizona]]
+| No. 12 [[2023 Oklahoma Sooners football team|Oklahoma]]
+| 38–24
+| 55,853
+| [[Jacob Cowing]], WR<br>[[Gunner Maldonado]], S
+|- style="background:#fbb;"
+|[[2023 Sun Bowl|Tony the Tiger Sun Bowl]]
+|December 29, 2023
+|[[Sun Bowl (stadium)|Sun Bowl]] • [[El Paso, Texas|El Paso, TX]]
+|[[CBS Sports|CBS]]
+| 11:00&nbsp;a.m.
+| No. 19 [[2023 Oregon State Beavers football team|Oregon State]]
+| No. 16 [[2023 Notre Dame Fighting Irish football team|Notre Dame]]
+| 8–40
+| 48,223
+|[[Jordan Faison (American football)|Jordan Faison]] WR
+|-
+|colspan="10" style="text-align:center;"|'''New Year's Six Bowl'''
+|- style="background:#bfb;"
+|[[2024 Fiesta Bowl (January)|Fiesta Bowl]] 
+|January 1, 2024
+|[[State Farm Stadium]] • [[Phoenix, Arizona|Phoenix, AZ]]
+|ESPN
+|10:00&nbsp;a.m. PT
+| No. 8 [[2023 Oregon Ducks football team|Oregon]]
+| No. 23 [[2023 Liberty Flames football team|Liberty]]
+|45–6
+|47,769
+|[[Bo Nix]], QB
+|- 
+|- style="background:#bfb;"
+|[[2024 Sugar Bowl|Sugar Bowl]] (CFB Playoff semifinal)†
+|January 1, 2024
+|[[Caesars Superdome]] • [[New Orleans|New Orleans, LA]]
+|ESPN
+|5:45&nbsp;p.m. PT
+| No. 2 [[2023 Washington Huskies football team|Washington]]
+| No. 3 [[2023 Texas Longhorns football team|Texas]]
+|37–31
+|68,791
+|[[Michael Penix Jr.]], QB<br>[[Bralen Trice]], DE
+|- 
+|colspan="10" style="text-align:center;"|'''College Football Playoff National Championship'''
+|- style="background:#fbb;"
+|[[2024 College Football Playoff National Championship|CFP National Championship Game]]‡
+|January 8, 2024
+|[[NRG Stadium]] • [[Houston, Texas|Houston, TX]]
+|[[ESPN College Football|ESPN]]
+|5:30 PM
+| No. 2 [[2023 Washington Huskies football team|Washington]]
+| No. 1 [[2023 Michigan Wolverines football team|Michigan]] 
+|13–34
+|72,808
+| [[Blake Corum]], [[Running back|RB]]<br> [[Will Johnson (cornerback)|Will Johnson]], [[Safety (gridiron football position)|S]]
+|}
+<small>Rankings are from [[2023 NCAA Division I FBS football rankings|CFB Rankings]]. All times [[Pacific Time Zone]]. Pac-12 teams shown in bold.</small><br>†CFP semifinal game<br>‡CFP National Championship Game
+
+===Selection of teams===
+*'''Bowl eligible (8): Arizona, California, Oregon, Oregon State, UCLA, USC, Utah, Washington'''
+*'''Bowl-ineligible (4): Arizona State, Colorado, Stanford, Washington State'''
+
+==Head to head matchups==
+
+This table summarizes the head-to-head results between teams in conference play.<ref>{{Cite web|url=http://pac-12.com/football/standings|archive-url=https://web.archive.org/web/20150801074618/http://pac-12.com/football/standings|url-status=dead|archive-date=August 1, 2015|title=Pac 12 Standings}}</ref>
+
+{| class="wikitable" style="white-space:nowrap;font-size:90%;"  
+|- 
+! colspan=1 style="background:white; border-top-style:hidden; border-left-style:hidden;"   width=110|&nbsp; 
+! |'''Arizona'''
+! width=100|'''Arizona State'''
+! width=75|'''California'''
+! width=75|'''Colorado'''
+! width=75|'''Oregon'''
+! width=75|'''Oregon State'''
+! width=75|'''Stanford'''
+! width=75|'''UCLA'''
+! width=75|'''USC'''
+! width=75|'''Utah'''
+! width=75|'''Washington'''
+! width=110|'''Washington State'''
+
+|- style="text-align:center;"
+<!--ARIZ || ASU || CAL || COL || ORE || OSU || STAN || UCLA || USC || UTAH || WASH || WSU  -->
+!vs. Arizona
+| – || 0–1 || 0–0 || 0–1 || 0–0 || 0–1 || 0–1 || 0–1 || 1–0 || 0–1 || 1–0 || 0–1
+|-style="text-align:center;"
+
+!vs. Arizona State
+| 1–0 || – || 1–0 || 1–0 || 1–0 || 0–0 || 0–0 || 0–1 || 1–0 || 1–0 || 1–0 || 0–1
+|-style="text-align:center;"
+
+!vs. California
+| 0–0 || 0–1 || – || 0–0 || 1–0 || 1–0 || 0–1 || 0–1 || 1–0 || 1–0 || 1–0 || 0–1
+|-style="text-align:center;"
+
+!vs. Colorado
+| 1–0 || 0–1 || 0–0 || – || 1–0 || 1–0 || 1–0 || 1–0 || 1–0 || 1–0 || 0–0 || 1–0
+|-style="text-align:center;"
+
+!vs. Oregon
+| 0–0 || 0–1 || 0–1 || 0–1 || – || 0–1 || 0–1 || 0–0 || 0–1 || 0–1 || 1–0 || 0–1
+|-style="text-align:center;"
+
+!vs. Oregon State
+| 1–0 || 0–0 || 0–1 || 0–1 || 1–0 || – || 0–1 || 0–1 || 0–0 || 0–1 || 1–0 || 1–0
+|-style="text-align:center;"
+
+!vs. Stanford
+| 1–0 || 0–0 || 1–0 || 0–1 || 1–0 || 1–0 || – || 1–0 || 1–0 || 0–0 || 1–0 || 0–1
+|-style="text-align:center;"
+
+!vs. UCLA
+| 1–0 || 1–0 || 1–0 || 0–1 || 0–0 || 1–0 || 0–1 || – || 0–1 || 1–0 || 0–0 || 0–1
+|-style="text-align:center;"
+
+!vs. USC
+| 0–1 || 0–1 || 0–1 || 0–1 || 1–0 || 0–0 || 0–1 || 1–0 || – || 1–0 || 1–0 || 0–0
+|-style="text-align:center;"
+
+!vs. Utah
+| 1–0 || 0–1 || 0–1 || 0–1 || 1–0 || 1–0 || 0–0 || 0–1 || 0–1 || – || 1–0 || 0–0
+|-style="text-align:center;"
+
+!vs. Washington
+| 0–1 || 0–1 || 0–1 || 0–0 || 0–1 || 0–1 || 0–1 || 0–0 || 0–1 || 0–1 || – ||0–1
+|-style="text-align:center;"
+
+!vs. Washington State
+| 1–0 || 1–0 || 1–0 || 0–1 || 1–0 || 0–1 || 1–0 || 1–0 || 0–0 || 0–0 || 1–0 || – 
+|-style="text-align:center;"
+
+<!-- ARIZ || ASU || CAL || COL || ORE || OSU || STAN || UCLA || USC || UTAH || WASH || WSU -->
+|-style="text-align:center;"
+!Total
+! 7–2 !! 2–7 !! 4–5 !! 1–8 !! 8–1 !! 5–4 !! 2–7 !! 4–5 !! 5–4 !! 5–4 !! 9–0 !! 2–7
+|}
+
+''Updated with the results of all games through the 2023 season.''
+
+===Pac-12 records vs Other Conferences===
+2023–2024 records against non-conference foes:
+
+{{col-begin}}
+{{col-2}}
+
+'''Regular season'''
+
+{| class="wikitable"
+|-
+!Power 5 Conferences
+!Record
+|-
+|[[2023 Big Ten Conference football season|Big Ten]]
+|align=center|3–0
+|-
+|[[2023 Big 12 Conference football season|Big 12]]
+|align=center|3–1
+|-
+|[[2023 Notre Dame Fighting Irish football team|Notre Dame]]
+|align=center|0–2
+|-
+|[[2023 Southeastern Conference football season|SEC]]
+|align=center|1–2
+|-
+!Power 5 Total
+!7–5
+|-
+! colspan="2" style="background:lightgrey;"|
+|-
+!Other FBS Conferences
+!Record
+|-
+|[[2023 American Athletic Conference football season|American]]
+|align=center|2–0
+|-
+|[[2023 Conference USA football season|C–USA]]
+|align=center|1–0
+|- 
+|[[2023 Mountain West Conference football season|Mountain West]]
+|align=center|10–1
+|-
+|[[2023 Sun Belt Conference football season|Sun Belt]]
+|align=center|1–0
+|-
+!Other FBS Total
+!14–1
+|-
+! colspan="2" style="background:lightgrey;"|
+|-
+!FCS Opponents
+!Record
+|-
+|[[2023 NCAA Division I FCS football season|Football Championship Subdivision]]
+|align=center|8–1
+|-
+! colspan="2" style="background:lightgrey;"|
+|-
+!Total Non-Conference Record
+!29–7
+|}
+
+{{col-2}}
+
+'''Post Season'''
+{| class="wikitable"
+|-
+!Power Conferences 5
+!Record
+|-
+| [[2023 Atlantic Coast Conference football season|ACC]]
+|align=center|1–0
+|-
+| [[2023 Big Ten Conference football season|Big Ten]]
+|align=center|0–2
+|-
+| [[2023 Big 12 Conference football season|Big 12]]
+|align=center|2–1
+|-
+| [[2023 Notre Dame Fighting Irish football team|Notre Dame]]
+|align=center| 0–1
+|-
+!Power 5 Total
+!3–4
+|-
+! colspan="2" style="background:lightgrey;"|
+|-
+!Other FBS Conferences
+!Record
+|-
+| [[2023 Conference USA football season|C–USA]]
+|align=center| 1–0
+|-
+| [[2023 Mountain West Conference football season|Mountain West]]
+|align=center|1–0
+|-
+! colspan="2" style="background:lightgrey;"|
+|-
+!Other FBS Total
+!2–0
+|-
+!Total Bowl Record
+!5–3
+|}
+
+{{col-end}}
+
+===Pac-12 vs Power Five matchups===
+The following games include [[Pac-12 Conference|Pac-12]] teams competing against [[Power Five conferences|Power Five conference]] teams from the [[Atlantic Coast Conference|ACC]], [[Big Ten Conference|Big Ten]], [[Big 12 Conference|Big 12]],  and [[Southeastern Conference|SEC]], plus [[NCAA Division I FBS independent schools|independent]] [[2022 Notre Dame Fighting Irish football team|Notre Dame]] (an ACC member in non-football sports). All rankings are from the AP Poll at the time of the game.
+
+{| class="wikitable" style="text-align:center"
+! Date !! Conference !! Visitor !! Home !! Site !! Score
+|- style="background:#bfb;"
+| August 31  || SEC || Florida || '''No. 14 Utah''' || Rice–Eccles Stadium • Salt Lake City, UT || '''W''' 24–11
+|- style="background:#bfb;"
+| September 2 || Big 12 || '''Colorado''' || No. 17 TCU || Amon G. Carter Stadium • Fort Worth, TX || '''W''' 45–42
+|- style="background:#fbb;"
+| September 9 || SEC || Arizona || '''Mississippi State''' || Davis Wade Stadium • Starkville, MS || '''L''' 24–31<sup>OT</sup>
+|- style="background:#fbb;"
+| September 9 || Big 12 || '''Oklahoma State''' || Arizona State || Mountain America Stadium • Tempe, AZ || '''L''' 15–27
+|- style="background:#fbb;"
+| September 9 || SEC || '''Auburn''' || California || California Memorial Stadium • Berkeley, CA || '''L''' 10–14
+|- style="background:#bfb;"
+| September 9 || Big Ten || Nebraska || '''No. 22 Colorado''' || Folsom Field • Boulder, CO || '''W''' 36–14
+|- style="background:#bfb;"
+| September 9 || Big 12 || '''No. 13 Oregon''' || Texas Tech || Jones AT&T Stadium • Lubbock, TX || '''W''' 38–30
+|- style="background:#bfb;"
+| September 9 || Big 12 || '''No. 12 Utah''' || Baylor || McLane Stadium • Waco, TX || '''W''' 20–13
+|- style="background:#bfb;"
+| September 9 || Big Ten || No. 19 Wisconsin || '''Washington State''' || Martin Stadium • Pullman, WA || '''W''' 31–22
+|- style="background:#bfb;"
+| September 16 || Big Ten || '''No. 8 Washington''' || Michigan State || Spartan Stadium • East Lansing, MI || '''W''' 41–7
+|- style="background:#fbb;"
+| October 14 || Independent || No. 10 USC || '''No. 21 Notre Dame''' || Notre Dame Stadium • South Bend, IN || '''L''' 20–41
+|- style="background:#fbb;"
+| November 25 || Independent || '''No. 20 Notre Dame''' || Stanford || Stanford Stadium • Stanford, CA ||  '''L''' 23–56
+|- 
+|}
+
+===Pac-12 vs Group of Five matchups===
+The following games include Pac-12 teams competing against teams from the [[American Athletic Conference|American]], [[Conference USA|C-USA]], [[Mid-American Conference|MAC]], [[Mountain West Conference|Mountain West]] or [[Sun Belt Conference|Sun Belt]]. 
+<!--
+| style="background:#ccffcc;" Pac-12 win
+| style="background:#ffcccc;" Pac-12 loss
+-->
+
+{| class="wikitable" style="text-align:center"
+|-
+! Date !! Conference !! Visitor !! Home !! Site !! Score
+|- style="background:#ccffcc;"
+| August 26 || Mountain West || San Jose State || '''No. 6 USC''' || LA Memorial Coliseum • Los Angeles, CA || '''W''' 56–28
+|- style="background:#ccffcc;"
+| September 1 || Mountain West || '''Stanford''' || Hawaii || Clarence T. C. Ching Athletics Complex • Honolulu, HI || '''W''' 37–24
+|- style="background:#ccffcc;"
+| September 2 || American || '''California''' || North Texas || DATCU Stadium • Denton, TX || '''W''' 58–21
+|-style="background:#ccffcc;"
+|September 2 || Sun Belt || Coastal Carolina || '''UCLA''' || Rose Bowl Stadium • Pasadena, CA || '''W''' 27–13
+|-style="background:#ccffcc;"
+|September 2 || Mountain West || Nevada || '''No. 6 USC''' || LA Memorial Coliseum • Los Angeles, CA || '''W''' 66–14
+|-style="background:#ccffcc;"
+|September 2 || Mountain West || Boise State || '''No. 10 Washington''' || Husky Stadium • Seattle, WA || '''W''' 56–19
+|-style="background:#ccffcc;"
+|September 2 || Mountain West || '''Washington State''' || Colorado State || Canvas Stadium • Fort Collins, CO || '''W''' 50–24
+|-style="background:#ccffcc;"
+| September 3 || Mountain West || '''No. 18 Oregon State''' || San Jose State || CEFCU Stadium • San Jose, CA || '''W''' 42–17
+|-style="background:#ccffcc;"
+|September 9 || Mountain West || '''UCLA''' || San Diego State || Snapdragon Stadium • San Diego, CA || '''W''' 45–10
+|-style="background:#ccffcc;"
+|September 9 || American || Tulsa || '''No. 8 Washington''' || Husky Stadium • Seattle, WA || '''W''' 43–10
+|-style="background:#ccffcc;"
+|September 16 || Conference USA || UTEP || Arizona || Arizona Stadium • Tucson, AZ || '''W''' 35–10
+|-style="background:#ffcccc;"
+|September 16 || Mountain West || '''Fresno State''' || Arizona State || Mountain America Stadium • Tempe, AZ || '''L''' 0–20
+|-style="background:#ccffcc;"
+|September 16 || Mountain West || Colorado State || '''No. 18 Colorado''' || Folsom • Boulder, CO || '''W''' 43–35<sup>2OT</sup>
+|-style="background:#ccffcc;"
+|September 16 || Mountain West || Hawaii || '''No. 13 Oregon''' || Autzen Stadium • Eugene, OR || '''W''' 55–7
+|-style="background:#ccffcc;"
+|September 16 || Mountain West || San Diego State || '''No. 16 Oregon State''' || Reser Stadium • Corvallis, OR || '''W''' 26–9
+|- 
+|}
+
+===Pac-12 vs FCS matchups===
+The [[Football Championship Subdivision]] comprises 13 conferences and two independent programs.
+
+{| class="wikitable" style="text-align:center"
+|-
+! Date !!  Visitor !! Home !! Site !! Score
+|- style="background:#ccffcc;"
+| August 31 || Southern Utah || '''Arizona State''' || Mountain America Stadium • Tempe, AZ ||'''W''' 24–21
+|- style="background:#ccffcc;"
+| September 2 || Northern Arizona || '''Arizona''' || Arizona Stadium • Tucson, AZ || '''W''' 38–3
+|- style="background:#ccffcc;"
+| September 2 || Portland State || '''No. 15 Oregon''' || Autzen Stadium • Eugene, OR || '''W''' 81–7
+|-style="background:#ccffcc;"
+| September 9 || UC Davis || '''No. 16 Oregon State''' || Reser Stadium • Corvallis, OR || '''W''' 55–7
+|-style="background:#ccffcc;"
+| September 16 || Idaho || California || California Memorial Stadium • Berkeley, CA || '''W''' 31–17
+|-style="background:#fbb;"
+| September 16 || '''Sacramento State''' || Stanford || Stanford Stadium • Stanford, CA || '''L''' 22–30
+|-style="background:#ccffcc;"
+|September 16 || North Carolina Central || '''No. 24 UCLA''' || Rose Bowl Stadium • Pasadena, CA || '''W''' 59–7
+|-style="background:#ccffcc;"
+| September 16 || Weber State || '''No. 12 Utah''' || Rice–Eccles Stadium • Salt Lake City, UT || '''W''' 31–7
+|-style="background:#ccffcc;"
+|September 16 || Northern Colorado || '''No. 23 Washington State''' || Martin Stadium • Pullman, WA || '''W''' 64–21
+|-
+|}
+''Note:† Denotes Neutral Site Game''
+
+==Awards and honors==
+
+===Player of the week honors===
+
+{| class="wikitable"
+|-
+! rowspan="2"| Date
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Offensive 
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Defensive 
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Special Teams
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Offensive line
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Defensive line
+! rowspan="15" style="background-color:lightgrey;" |
+! colspan="3"| Freshman
+! rowspan="15" style="background-color:lightgrey;" |
+|-
+! Player
+! Team
+! Position
+! Player
+! Team
+! Position
+! Player
+! Team
+! Position
+! Player
+! Team
+! Position
+! Player
+! Team
+! Position
+! Player
+! Team
+! Position
+|- 
+|Week 1<ref>{{Cite web|title=Pac-12 Performance Awards, presented by Nextiva - Football Week 1|url=https://pac-12.com/article/2023/09/05/pac-12-performance-awards-presented-nextiva-football-week-1|archive-url=https://web.archive.org/web/20230905193652/https://pac-12.com/article/2023/09/05/pac-12-performance-awards-presented-nextiva-football-week-1|url-status=dead|archive-date=September 5, 2023|publisher=Pac-12 Conference|date=September 5, 2023|access-date=September 5, 2023}}</ref>
+| [[Shedeur Sanders]]
+! Colorado
+| QB
+| [[Travis Hunter (American football)|Travis Hunter]]
+! Colorado
+| DB
+| [[Jack Bouwmeester]]
+! Utah
+| P
+| Brian Driscoll
+! California
+| LG/C
+| [[David Bailey (American football)|David Bailey]]
+! Stanford
+| OLB
+| [[Dylan Edwards (American football)|Dylan Edwards]]
+! Colorado
+| RB
+|-
+|Week 2<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Two |url=https://pac-12.com/news/2023/9/11/pac-12-performance-awards-presented-nextiva-football-week-two.aspx}}</ref>
+| [[Bo Nix]]
+! Oregon
+| QB
+| Ron Stone Jr.
+! Washington State
+| EDGE
+| [[Zachariah Branch]]
+! USC
+| WR/KR
+| [[Gerad Christian-Lichtenhan]]
+! Colorado
+| LT
+| Ron Stone Jr.
+! Washington State
+| EDGE
+| [[Dante Moore]]
+! UCLA
+| QB
+|-
+|Week 3 <ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Three |url=https://pac-12.com/news/2023/9/18/pac-12-performance-awards-presented-nextiva-football-week-three.aspx}}</ref>
+| [[Michael Penix Jr.]]
+! Washington
+| QB
+| [[Shilo Sanders]]
+! Colorado
+| S
+| Jack Bouwmeester (2)
+! Utah
+| P
+| Joshua Gray
+! Oregon State
+| LT
+| [[Zion Tupuola-Fetui]]
+! Washington
+| EDGE
+| [[Parker Brailsford]]
+! Washington
+| C
+|-
+|Week 4<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Four |url=https://pac-12.com/news/2023/9/25/pac-12-performance-awards-presented-nextiva-football-week-four.aspx}}</ref>
+| [[Cam Ward (American football)|Cam Ward]]
+! Washington State
+| QB
+| [[Karene Reid]]
+! Utah
+| LB
+| [[Rome Odunze]]
+! Washington
+| WR/KR
+| [[Jackson Powers-Johnson]]
+! Oregon
+| C
+| [[Jonah Elliss]]
+! Utah
+| DE
+| [[Tackett Curtis]]
+! USC
+| ILB
+|-
+|Week 5<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Five |url=https://pac-12.com/news/2023/10/2/pac-12-performance-awards-presented-nextiva-football-week-five.aspx}}</ref>
+| [[Caleb Williams]]
+! USC
+| QB
+| [[Easton Mascarenas-Arnold]]
+! Oregon State
+| LB
+| Lachlan Wilson
+! Cal
+| P
+| Tanner Miller
+! Oregon State
+| C
+| Jonah Elliss (2)
+! Utah
+| DE
+| [[Omarion Miller]]
+! Colorado
+| WR
+|-
+|Week 6<ref>{{Cite web|title=Pac-12 Performance Awards, presented by Nextiva - Football Week 6|url=https://pac-12.com/news/2023/10/9/pac-12-performance-awards-presented-nextiva-football-week-six.aspx|publisher=Pac-12 Conference|date=October 9, 2023|access-date=October 9, 2023}}</ref>
+| [[DJ Uiagalelei]]
+! Oregon State
+| QB
+| [[Laiatu Latu]]
+! UCLA
+| DE
+| Alejandro Mata
+! Colorado
+| PK
+| Joshua Gray (2)
+! Oregon State
+| LT
+| [[Laiatu Latu]]
+! UCLA
+| DE
+| [[Noah Fifita]]
+! Arizona
+| QB
+|-
+|Week 7<ref>{{cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Seven |url=https://pac-12.com/news/2023/10/16/pac-12-performance-awards-presented-nextiva-football-week-seven.aspx}}</ref>
+| [[Elic Ayomanor]]
+! Stanford
+| WR
+| Ryan Cooper
+! Oregon State
+| DB
+| [[Joshua Karty]]
+! Stanford
+| PK
+| [[Taliese Fuaga]]
+! Oregon State
+| LT
+| Sione Lolohea
+! UCLA
+| DL
+| Noah Fifita (2)
+! Arizona
+| QB
+|-
+|Week 8<ref>{{cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Eight |url=https://pac-12.com/article/2023/10/23/pac-12-performance-awards-presented-nextiva-football-week-eight|archive-url=https://web.archive.org/web/20231023201839/https://pac-12.com/article/2023/10/23/pac-12-performance-awards-presented-nextiva-football-week-eight|url-status=dead|archive-date=October 23, 2023}}</ref>
+| [[Bryson Barnes]]
+! Utah
+| QB
+| [[Mishael Powell]]
+! Washington
+| CB
+| Cole Becker
+! Utah
+| PK
+| Sataoa Laumea
+! Utah
+| RT
+| [[Van Fillinger]]
+! Utah
+| DE
+| [[Matayo Uiagalelei]]
+! Oregon
+| DE
+|-
+|Week 9<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week Nine |url=https://pac-12.com/article/2023/10/30/pac-12-performance-awards-presented-nextiva-football-week-nine|archive-url=https://web.archive.org/web/20231030200444/https://pac-12.com/article/2023/10/30/pac-12-performance-awards-presented-nextiva-football-week-nine|url-status=dead|archive-date=October 30, 2023}}</ref>
+| Bo Nix (2)
+! Oregon
+| QB
+| Tysheem Johnson
+! Oregon
+| DB
+| Dario Longhetto
+! Arizona State
+| PK
+| Leif Fautanu
+! Arizona State
+| RT
+| B.J. Green
+! Arizona State
+| DE
+| Noah Fifita (3)
+! Arizona
+| QB
+|-
+|Week 10<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week 10 |url=https://pac-12.com/article/2023/11/06/pac-12-performance-awards-presented-nextiva-football-week-10|archive-url=https://web.archive.org/web/20231106210259/https://pac-12.com/article/2023/11/06/pac-12-performance-awards-presented-nextiva-football-week-10|url-status=dead|archive-date=November 6, 2023}}</ref>
+| [[Dillon Johnson]]
+! Washington
+| RB
+| Andrew Chatfield
+! Oregon State
+| OLB
+| Joshua Karty (2)
+! Stanford
+| PK
+| [[Parker Brailsford]]
+! Washington
+| C
+| Andrew Chatfield
+! Oregon State
+| OLB
+| Noah Fifita (4)
+! Arizona
+| QB
+|-
+|Week 11<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week 11 |url=https://pac-12.com/article/2023/11/13/pac-12-performance-awards-presented-nextiva-football-week-11|archive-url=https://web.archive.org/web/20231113210449/https://pac-12.com/article/2023/11/13/pac-12-performance-awards-presented-nextiva-football-week-11|url-status=dead|archive-date=November 13, 2023}}</ref>
+| Bo Nix (3)
+! Oregon
+| QB
+| [[Cade Uluave]]
+! California
+| ILB
+| Tyler Loop
+! Arizona
+| PK
+| Brian Driscoll (2)
+! California
+| C
+| [[Dashaun Mallory]]
+! Arizona State
+| DL
+| [[Cade Uluave]]
+! California
+| ILB
+|-
+|Week 12<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week 12 |url=https://pac-12.com/article/2023/11/20/pac-12-performance-awards-presented-nextiva-football-week-12|archive-url=https://web.archive.org/web/20231120211237/https://pac-12.com/article/2023/11/20/pac-12-performance-awards-presented-nextiva-football-week-12|url-status=dead|archive-date=November 20, 2023}}</ref>
+| Bo Nix (4)
+! Oregon
+| QB
+| [[Jabbar Muhammad]]
+! Washington
+| CB
+| Joshua Karty (3)
+! Stanford
+| PK
+| Barrett Miller
+! California
+| LT
+| Laiatu Latu (2)
+! UCLA
+| DE
+| [[Fernando Mendoza]]
+! California
+| QB
+|-
+|Week 13<ref>{{Cite web |title=Pac-12 Performance Awards, presented by Nextiva - Football Week 13 |url=https://pac-12.com/article/2023/11/27/pac-12-performance-awards-presented-nextiva-football-week-13|archive-url=https://web.archive.org/web/20231129212337/https://pac-12.com/article/2023/11/27/pac-12-performance-awards-presented-nextiva-football-week-13|url-status=dead|archive-date=November 29, 2023}}</ref>
+| [[Tetairoa McMillan]]
+! Arizona
+| WR
+| Cade Uluave (2)
+! California
+| ILB
+| [[Jaydn Ott]]
+! California
+| KR
+| Jackson Powers-Johnson (2)
+! Oregon
+| C
+| David Reese
+! California
+| OLD
+| Noah Fifita (5)
+! Arizona
+| QB
+|-
+|}
+
+==== Totals per school ====
+{| class=wikitable style="text-align:center"
+|-
+!School 
+!Total
+|-
+! width="125" |'''California'''
+| 10
+|-
+! width="125" |'''Oregon State'''
+| 9
+|-
+! width="125" |'''Utah'''
+| 9
+|-
+! width="125" |'''Oregon'''
+| 8
+|-
+! width="125" |'''Washington'''
+| 8
+|-
+! width="125" |'''Arizona'''
+| 7
+|-
+! width="125" |'''Colorado'''
+| 7
+|-
+! width="125" |'''UCLA'''
+| 5
+|-
+! width="125" |'''Arizona State'''
+| 4
+|-
+! width="125" |'''Stanford'''
+| 4
+|-
+! width="125" |'''USC'''
+| 3
+|-
+! width="125" |'''Washington State'''
+| 3
+|-
+|}
+
+===Pac-12 individual awards===
+
+In November 2023, the Pac-12 Conference released their [[Pac-12 Conference football individual awards]] and All-Conference Honors at the end of their final season.<ref>{{Cite web |title=2023 Pac-12 Football Performance Awards, presented by Nextiva, and All-Conference honors announced |url=https://pac-12.com/news/2023/12/4/2023-pac-12-football-performance-awards-presented-nextiva-and-all-conference.aspx}}</ref>
+ 
+{| class="wikitable" border="0" 
+|-
+!Award
+!Player/Coaches
+!School
+|-
+|Offensive Player of the Year
+| [[Bo Nix]]
+! | Oregon
+|-
+|Defensive Player of the Year
+| [[Laiatu Latu]]
+! | UCLA
+|-
+|Offensive Freshman of the Year
+| [[Noah Fifita]]
+! | Arizona
+|-
+|Defensive Freshman of the Year
+| [[Cade Uluave]]
+! | California
+|-
+|Scholar Athlete of the Year
+| Bo Nix
+! | Oregon
+|-
+|Coach of the Year
+| [[Kalen DeBoer]]
+! | Washington
+|-
+|}
+
+===All-conference teams===
+The following players earned [[List of All-Pac-12 Conference football teams|All-Pac-12]] honors. Any teams showing (_) following their name are indicating the number of All-Pac-12 Conference Honors awarded to that university for 1st team and 2nd team respectively.
+
+''Source:''<ref>{{cite web |title=2023 ALL-PAC-12 CONFERENCE FOOTBALL TEAM |url=https://pac-12.com/news/2023/12/4/2023-pac-12-football-performance-awards-presented-nextiva-and-all-conference.aspx}}</ref>
+
+{{col-begin}}
+{{col-1-of-2}}
+'''First Team'''
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team Offense'''
+|- style="text-align:center;"
+! rowspan="1" | [[Quarterback|QB]]
+| [[Bo Nix]]
+|Sr.
+! width=125|Oregon (1)
+|- style="text-align:center;"
+! rowspan="2" | [[Running back|RB]]
+| [[Jaydn Ott]]
+|So.
+! width=125|California (1)
+|- style="text-align:center;"
+| [[Damien Martinez]]†
+|So.
+! width=125|Oregon State (1)
+|- style="text-align:center;"
+! rowspan="2" | [[Wide receiver|WR]]
+| [[Rome Odunze]]
+|Jr.
+! width=125|Washington (1)
+|- style="text-align:center;"
+| [[Troy Franklin]]
+|Jr.
+! width=125|Oregon (2)
+|- style="text-align:center;"
+! rowspan="1" | [[Tight end|TE]]
+| [[Terrance Ferguson (American football)|Terrance Ferguson]]
+|Jr.
+! width=125|Oregon (3)
+|- style="text-align:center;"
+! rowspan="5" | [[Offensive tackle|OL]]
+| [[Taliese Fuaga]]
+| Jr.
+! width=125|Oregon State (2)
+|- style="text-align:center;"
+| [[Jackson Powers-Johnson]]
+|Jr.
+! width=125|Oregon (4)
+|- style="text-align:center;"
+| [[Troy Fautanu]]
+|Jr.
+! width=125|Washington (2)
+|- style="text-align:center;"
+| [[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+|Sr.
+! width=125|Arizona (1)
+|- style="text-align:center;"
+| Jake Levengood
+|R-Sr.
+! width=125|Oregon State (3)
+|- style="text-align:center;"
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team Defense'''
+|- style="text-align:center;"
+! rowspan="4" | [[Defensive end|DL]]
+| [[Laiatu Latu]]†
+|Sr.
+! width=125|UCLA (1)
+|- style="text-align:center;"
+| [[Jonah Elliss]]
+|Jr.
+! width=125|Utah (1)
+|- style="text-align:center;"
+| [[Bralen Trice]]†
+|Jr.
+! width=125|Washington (3)
+|- style="text-align:center;"
+| [[Brandon Dorlus]]
+|Sr.
+! width=125|Oregon (5)
+|- style="text-align:center;"
+! rowspan="3" | [[Linebacker|LB]]
+| [[Jacob Manu]]
+|So.
+! width=125|Arizona (2)
+|- style="text-align:center;"
+| [[Easton Mascarenas-Arnold]]
+|Jr.
+! width=125|Oregon State (4)
+|- style="text-align:center;"
+| [[Edefuan Ulofoshio]]
+|Sr.
+! width=125|Washington (4)
+|- style="text-align:center;"
+! rowspan="4" | [[Cornerback|DB]]
+| [[Travis Hunter (American football)|Travis Hunter]]
+|So.
+! width=125|Colorado (1)
+|- style="text-align:center;"
+| [[Khyree Jackson]]
+|Sr.
+! width=125|Oregon (7)
+|- style="text-align:center;"
+| [[Sione Vaki]]
+|So.
+! width=125|Utah (2)
+|- style="text-align:center;"
+| [[Calen Bullock]]
+|Jr.
+! width=125|USC (1)
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''First Team special teams'''
+|- style="text-align:center;"
+! rowspan="1" | [[Placekicker|PK]]
+| [[Joshua Karty]]†
+|Sr.
+! width=125|Stanford (1)
+|- style="text-align:center;"
+! rowspan="1" | [[Punter (American football)|P]]
+| [[Jack Bouwmeester]]
+|So.
+! width=125|Utah (3)
+|- style="text-align:center;"
+! rowspan="1" | [[Return specialist|RS]]
+| [[Zachariah Branch]]
+|Fr.
+! width=125|USC (2)
+|- style="text-align:center;"
+! rowspan="2" | AP/ST
+| [[Sione Vaki]]
+|So.
+! width=125|Utah (4)
+|}
+
+{{col-2-of-2}}
+'''Second Team'''
+{| class="wikitable"
+|-
+! Position
+! Player
+! Class
+! Team
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team Offense'''
+|- style="text-align:center;"
+! rowspan="1" | [[Quarterback|QB]]
+| [[Michael Penix Jr.]]
+|Sr.
+! width=125|Washington (5)
+|- style="text-align:center;"
+! rowspan="2" | [[Running back|RB]]
+| [[Bucky Irving]]
+|Jr.
+! width=125|Oregon (8)
+|- style="text-align:center;"
+| [[Dillon Johnson]]
+|Jr.
+! width=125|Washington (6)
+|- style="text-align:center;"
+! rowspan="2" | [[Wide receiver|WR]]
+| [[Tetairoa McMillan]]
+|So.
+! width=125|Arizona (3)
+|- style="text-align:center;"
+| [[Brenden Rice]]
+|Sr.
+! width=125|USC (3)
+|- style="text-align:center;"
+! rowspan="1" | [[Tight end|TE]]
+| [[Jack Velling]]
+|So.
+! width=125|Oregon State (4)
+|- style="text-align:center;"
+! rowspan="5" | [[Offensive tackle|OL]]
+| [[Tanner Miller]]
+|R-Jr.
+! width=125|Oregon State (5)
+|- style="text-align:center;"
+| [[Parker Brailsford]]
+|R-Fr.
+! width=125|Washington (7)
+|- style="text-align:center;"
+| [[Sataoa Laumea]]
+|Jr.
+! width=125|Utah (5)
+|- style="text-align:center;"
+| Duke Clemens
+|R-Sr.
+! width=125|UCLA (2)
+|- style="text-align:center;"
+| [[Joshua Gray]]
+|R-Jr.
+! width=125|Oregon State (6)
+|- style="text-align:center;"
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team Defense'''
+|- style="text-align:center;"
+! rowspan="4" | [[Defensive end|DL]]
+| [[Brennan Jackson]]
+|Gr.
+! width=125|Washington State (1)
+|- style="text-align:center;"
+| [[Junior Tafuna]]
+|Jr.
+! width=125|Utah (6)
+|- style="text-align:center;"
+| [[B.J. Green]]
+|Jr.
+! width=125|Arizona State (1)
+|- style="text-align:center;"
+| Sione Lolohea
+|Jr.
+! width=125|Oregon State (7)
+|- style="text-align:center;"
+! rowspan="3" | [[Linebacker|LB]]
+| [[Darius Muasau]]
+|R-Sr.
+! width=125|UCLA (3)
+|- style="text-align:center;"
+| [[Jeffrey Bassa]]
+|Jr.
+! width=125|Oregon (9)
+|- style="text-align:center;"
+| [[Karene Reid]]
+|Jr.
+! width=125|Utah (7)
+|- style="text-align:center;"
+! rowspan="4" | [[Cornerback|DB]]
+| [[Jabbar Muhammad]]
+|Jr.
+! width=125|Washington (8)
+|- style="text-align:center;"
+| [[Cole Bishop]]
+| Jr.
+! width=125|Utah (8)
+|- style="text-align:center;"
+| [[Kitan Oladapo]]
+|R-Sr.
+! width=125|Oregon State (8)
+|- style="text-align:center;"
+| [[Evan Williams (safety)|Evan Williams]]
+|Sr.
+! width=125|Oregon (10)
+|-
+| colspan="4" style="text-align:center; background:#ddd;"| '''Second Team special teams'''
+|- style="text-align:center;"
+! rowspan="1" | [[Placekicker|PK]]
+| [[Tyler Loop]]
+|Jr.
+! width=125|Arizona (4)
+|- style="text-align:center;"
+! rowspan="1" | [[Punter (American football)|P]]
+| Lachlan Wilson
+|R-Jr.
+! width=125|California (2)
+|- style="text-align:center;"
+! rowspan="1" | [[Return specialist|RS]]
+| [[Silas Bolden]]
+|Jr.
+! width=125|Oregon State (9)
+|- style="text-align:center;"
+! rowspan="1" | AP/ST
+| Travis Hunter
+|So.
+! width=125|Colorado (2)
+|}
+{{col-end}}
+''Notes:''
+* RS = Return specialist
+* AP/ST = All-purpose/special teams player (not a kicker or returner)
+* † Two-time first team selection;
+* ‡ Three-time first team selection
+
+'''Honorable mentions'''
+*'''ARIZONA''': RB [[Jonah Coleman]], So.; WR [[Jacob Cowing]], Sr.; DB [[Tacario Davis]], So.; TE [[Tanner McLachlan]], R-Sr.; DB [[Ephesians Prysock]], So.; OL [[Jonah Savaiinaea]], So.; DB Treydan Stukes Jr.; DL Taylor Upshaw, Gr.
+*'''ARIZONA STATE''': RS [[Elijhah Badger]], R-Jr.; OL Leif Fautanu, R-Jr.; DL [[Dashaun Mallory]], Gr.; RB [[Cam Skattebo]] Jr.
+*'''CALIFORNIA''': LB David Reese, R-Sr.; DB [[Craig Woodson]], R-Jr.
+*'''Colorado''': QB [[Shedeur Sanders]], Jr.; DB [[Shilo Sanders]], Gr.; P Mark Vassett Jr.
+*'''OREGON''': DL [[Jordan Burch]], Jr.; OL [[Josh Conerly Jr.]], So.; OL [[Ajani Cornelius]], Jr.; DB [[Tysheem Johnson]], Jr.; WR [[Tez Johnson]], Jr.; OL Steven Jones Sr.; 
+*'''OREGON STATE''': DB Akili Arnold, R-Jr.; DB Ryan Cooper Jr. Sr.; WR [[Anthony Gould (American football)|Anthony Gould]], R-Jr.; AP/ST Jesiah Irish, R-Sr.; K Atticus Sappington, R-So.
+*'''STANFORD''': WR [[Elic Ayomanor]], So.; DB Alaka'i Gilman Sr.; LB Tristan Sinclair, 5th; TE [[Benjamin Yurosek]], Sr.
+*'''UCLA''': DB Kenny Churchwell III, R-Sr.; DB Alex Johnson, R-Sr.; TE [[Moliki Matavao]] Jr.; LB Kain Medrano Sr.; DL [[Gabriel Murphy (American football)|Gabriel Murphy]], R-Jr.; DL [[Grayson Murphy (American football)|Grayson Murphy]], R-Jr.
+*'''USC''': DL [[Bear Alexander]], So.; AP/ST [[Zachariah Branch]], Fr.; DL [[Solomon Byrd]], R-Sr.; OL [[Justin Dedich]], R-Sr.; RB [[MarShawn Lloyd]], R-Jr.; OL [[Jonah Monheim]], R-Jr.; TE [[Lake McRee]], R-So.; WR [[Tahj Washington]], R-Sr.
+*'''UTAH''': OL [[Keaton Bills]] Jr.; OL Michael Mokofisi, So.; DB [[Zemaiah Vaughn]] Jr.
+*'''WASHINGTON''': LB [[Carson Bruener]] Jr.; TE [[Devin Culp]] Sr.; DB [[Dominique Hampton]] Sr.; OL [[Roger Rosengarten]], So.; DL [[Zion Tupuola-Fetui]], Sr.; TE [[Jack Westover]] Sr.
+*'''WASHINGTON STATE''': DB [[Jaden Hicks]], R-So.; DL Ron Stone Jr., R-Sr.; WR [[Lincoln Victor]], Sr.; QB [[Cam Ward (American football)|Cam Ward]], Jr.
+
+===All-Americans===
+{{For|the complete All-America selections|2023 College Football All-America Team}}
+
+Currently, the NCAA compiles consensus all-America teams in the sports of [[NCAA Division I#Football Bowl Subdivision|Division I-FBS]] football and Division I men's basketball using a point system computed from All-America teams named by coaches associations or media sources.  The system consists of three points for a first-team honor, two points for second-team honor, and one point for third-team honor.  Honorable mention and fourth team or lower recognitions are not accorded any points.  [[College Football All-America Team|College Football All-American]] consensus teams are compiled by position and the player accumulating the most points at each position is named first team consensus all-American.  Currently, the NCAA recognizes All-Americans selected by the '''AP, AFCA, FWAA, ''TSN'', and the WCFF''' to determine Consensus and Unanimous All-Americans. Any player named to the First Team by all five of the NCAA-recognized selectors is deemed a Unanimous All-American.<ref>{{cite web |url=https://www.ncaa.org/wps/wcm/connect/public/ncaa/resources/stats/statistics+policies |title=2010-11 NCAA Statistics Policies(updated 9/15/2010) |accessdate=December 10, 2011 |archivedate=August 2, 2010 |date=September 15, 2010 |archiveurl=https://archive.today/20100802122407/http://www.ncaa.org/wps/wcm/connect/public/ncaa/resources/stats/statistics+policies |publisher=[[National Collegiate Athletic Association]] |url-status=dead }}</ref><ref>{{cite web|url=http://www.sportingnews.com/ca/ncaa-football/news/alabamas-tua-tagovailoa-2018-consensus-all-american-team/u4gei2bnxvig1jmptsbwhsj97|title=2018 Consensus All-America Team|author=Bender, Bill|date=December 13, 2018|work=Sporting News}}</ref>
+
+{| class="wikitable" border="0" 
+|-
+! Position
+! Player
+! School
+! Selector
+! Unanimous
+! Consensus
+|-
+| colspan="6" style="text-align:center; background:#ddd;"| '''First Team All-Americans'''
+|- style="text-align:center;"
+| style="background:white" |AP/RS
+| style="background:white" |[[Zachariah Branch]]
+! width=125|USC
+|'''TSN''', ''USAT''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |DL
+| style="background:white" |[[Jonah Elliss]]
+! width="125" |Utah
+|'''FWAA''', '''TSN''', '''WCFF''', ''Fox, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |OL
+| style="background:white" |[[Taliese Fuaga]]
+! width=125|Oregon State
+|'''FWAA''', ''CBS, Phil Steele''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |AP/RS
+| style="background:white" |[[Travis Hunter (American football)|Travis Hunter]]
+! width=125|Colorado
+|'''AFCA, AP''', '''FWAA''', '''TSN''', ''SI, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |C
+| style="background:white" |[[Jackson Powers-Johnson]]
+! width=125|Oregon
+|'''AFCA, AP''', '''FWAA''', '''TSN''', '''WCFF''', ''CBS, The Athletic, Fox, USAT, Phil Steele''
+|{{y}}
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |DL
+| style="background:white" |[[Laiatu Latu]]
+! width=125|UCLA
+|'''AFCA, AP''', '''FWAA''', '''TSN''', '''WCFF''', ''CBS, The Athletic, Fox, USAT, SI, Phil Steele''
+|{{y}}
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |WR
+| style="background:white" |[[Rome Odunze]]
+! width=125|Washington
+|'''AP''', '''FWAA''', '''TSN''', ''The Athletic, CBS, Fox, SI, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |AP
+| style="background:white" |[[Sione Vaki]]
+! width="125" |Utah
+|''Fox''
+|
+|
+|}
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! School
+! Selector
+! Unanimous
+! Consensus
+|-
+| colspan="6" style="text-align:center; background:#ddd;"| '''Second Team All-Americans'''
+|- style="text-align:center;"
+| style="background:white" |RS
+| style="background:white" |Zachariah Branch
+! width=125|USC
+|'''FWAA''', '''WCFF''', ''Fox,'' ''SI, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |DL
+| style="background:white" |Jonah Elliss
+! width="125" |Utah
+|'''''AFCA, AP,''''' ''CBS, USAT''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |OL
+| style="background:white" |[[Troy Fautanu]]
+! width=125|Washington
+|'''AFCA, FWAA'''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |WR
+| style="background:white" |[[Troy Franklin]]
+! width="125" |Oregon
+|'''AP''', '''FWAA''', '''TSN''', ''CBS, Fox, USAT, SI, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |OL
+| style="background:white" |[[Taliese Fuaga]]
+! width=125|Oregon State
+|'''AFCA, AP''', '''TSN, WCFF''', ''Fox,'' ''USAT, SI''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |AP
+| style="background:white" |Travis Hunter
+! width=125|Colorado
+|''CBS, Fox''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |C
+| style="background:white" |Jackson Powers-Johnson
+! width=125|Oregon
+|''SI''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |WR
+| style="background:white" |[[Tetairoa McMillan]]
+! width=125|Arizona
+|'''TSN'''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |OL
+| style="background:white" |[[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+! width=125|Arizona
+|''CBS, Fox''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |QB
+| style="background:white" |[[Bo Nix]]
+! width=125|Oregon
+|''USAT, SI''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |WR
+| style="background:white" |Rome Odunze
+! width=125|Washington
+|'''AFCA, WCFF''', ''USAT''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |QB
+| style="background:white" |[[Michael Penix Jr.]]
+! width=125|Washington
+|'''AFCA, AP''', '''FWAA''', '''TSN''', ''CBS, Fox, Phil Steele''
+|
+|{{y}}
+|- style="text-align:center;"
+| style="background:white" |AP
+| style="background:white" |Sione Vaki
+! width="125" |Utah
+| '''''TSN''''', ''SI''
+|
+|
+|}
+
+{| class="wikitable"
+|-
+! Position
+! Player
+! School
+! Selector
+! Unanimous
+! Consensus
+|-
+| colspan="6" style="text-align:center; background:#ddd;"| '''Third Team All-Americans'''
+|- style="text-align:center;"
+| style="background:white" |OL
+| style="background:white" |Troy Fautanu
+! width=125|Washington
+|'''AP''''', Phil Steele''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |WR
+| style="background:white" |Tetairoa McMillan
+! width=125|Arizona
+|'''AP''''', Phil Steele''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |QB
+| style="background:white" |Bo Nix
+! width=125|Oregon
+| style="background:white" |'''AP''''', Phil Steele''
+| style="background:white" |
+| style="background:white" |
+|- style="text-align:center;"
+| style="background:white" |DL
+| style="background:white" |[[Bralen Trice]]
+! width=125|Washington
+|'''AP'''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |LB
+| style="background:white" |Edefuan Ulofoshio
+! width=125|Washington
+|'''AP''''', Phil Steele''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |AP
+| style="background:white" |[[Sione Vaki]]
+! width="125" |Utah
+|''Phil Steele''
+|
+|
+|- style="text-align:center;"
+| style="background:white" |LS
+| style="background:white" |Simon Samarzich
+! width=125|Washington State
+|''Phil Steele''
+|
+|
+|}
+'''Fourth Team''':
+*
+
+====List of All American Teams====
+*[https://www.afca.com/lsus-jayden-daniels-and-notre-dames-xavier-watts-headline-the-2023-afca-fbs-coaches-all-america-teams/ American Football Coaches Association All-America Team] 
+*[https://apnews.com/article/ap-allamerica-team-45e5dac6434336de5712779fbc0e7e6f/ Associated Press All-America Team]
+*[https://www.cbssports.com/college-football/news/2023-cbs-sports-all-america-team-sec-leads-all-conferences-with-alabama-holding-most-selections/ CBS Sports All-America Team]
+*[https://www.nytimes.com/athletic/5114962/2023/12/06/college-football-all-america-teams-2023/ The Athletic All-America Team]
+*{{cite web |title=FOX All-America Team |date=December 11, 2023 |website=foxsports.com |archive-date=December 11, 2023 |archive-url=https://web.archive.org/web/20231211211245/https://www.foxsports.com/stories/college-football/college-football-fox-sports-2023-all-america-team/ |url-status=live |url=https://www.foxsports.com/stories/college-football/college-football-fox-sports-2023-all-america-team}}
+*[https://www.si.com/college/2023/12/06/sports-illustrateds-2023-college-football-all-americans/ Sports Illustrated All-America Team]
+*[https://www.usatoday.com/story/sports/ncaaf/2023/12/06/college-football-all-america-team-jayden-daniels/71823653007/ USA Today All-America Team]
+*[https://waltercamp.org/the-134th-walter-camp-all-america-teams-1st-and-2nd-teams/ Walter Camp All-America Team]
+*[https://www.sportswriters.net/fwaa/news/2023/12/11/seven-repeat-honorees-highlight-2023-fwaa-all-america-team-presented-by-the-goodyear-cotton-bowl-classic/Football Writers Association of America All-America Team]
+*[https://www.sportingnews.com/us/ncaa-football/news/college-football-all-america-team-2023-sporting-news/1d9927b44bf0d5390a6d4f34/ The Sporting News College Football All-America Team]
+*[https://www.espn.com/college-football/story/_/id/39083782/espn-2023-college-football-all-america-team/ ESPN All-America Team]
+*[https://www.pff.com/news/college-football-2023-pff-college-all-america-team-lsu-qb-jayden-daniels-ohio-state-wr-marvin-harrison-jr-and-more/ PFF College All-America Team]
+*[https://athlonsports.com/college-football/college-footballs-2023-postseason-all-america-team/ Athlon Sports College Football's Postseason All-America Team] 
+*[https://philsteele.com/2023-phil-steeles-2023-fbs-post-season-all-conf-teams/ Phil Steele's Postseason All-American Team]
+*[https://collegefootballnetwork.com/2023-all-american-college-football-team-individual-honors/ All-American College Football Team and Individual Honors]
+
+===National Awards===
+
+''2023 College Football Award Winners''
+{| class="wikitable" border="0" 
+|-
+!Award
+!Player
+!School
+|- style="text-align:center;"
+|[[Lombardi Award]]
+| rowspan="2" | [[Laiatu Latu]]
+|rowspan=2 width=125| '''UCLA'''
+|- style="text-align:center;"
+|[[Ted Hendricks Award]]
+|- style="text-align:center;"
+|[[Maxwell Award]]
+|[[Michael Penix Jr.]]
+| rowspan="7"  width=125| '''Washington'''
+|- style="text-align:center;"
+|[[Associated Press College Football Coach of the Year Award|Associated Press Coach of the Year]]
+| rowspan="5" |[[Kalen DeBoer]]
+|- style="text-align:center;"
+|[[Eddie Robinson Coach of the Year|Eddie Robinson Coach of the Year Award]]
+|- style="text-align:center;"
+|[[Home Depot Coach of the Year]]
+|- style="text-align:center;"
+|[[Sporting News College Football Coach of the Year|''Sporting News'' Coach of the Year]]
+|- style="text-align:center;"
+|[[Walter Camp Coach of the Year Award|Walter Camp Coach of the Year]]
+|- style="text-align:center;"
+|[[Joe Moore Award]]
+|
+|- style="text-align:center;"
+|[[Paul Hornung Award]]
+|[[Travis Hunter (American football)|Travis Hunter]]
+! width=125|'''Colorado'''
+|- style="text-align:center;"
+|[[Jon Cornish Trophy]]
+|[[Elic Ayomanor]]
+! width=125|'''Stanford'''
+|- style="text-align:center;"
+|[[William V. Campbell Trophy|Campbell Trophy]]
+|[[Bo Nix]]
+|rowspan=2 width=125|'''Oregon'''
+|- style="text-align:center;"
+|[[Rimington Trophy]]
+|[[Jackson Powers-Johnson]]
+|}
+
+==Home game attendance==
+{| class="wikitable"
+|-'''Attendance'''
+!Team
+!Stadium
+!Capacity
+!Game 1
+!Game 2
+!Game 3
+!Game 4
+!Game 5
+!Game 6
+!Game 7
+!Game 8
+!Total 
+!Average
+!% of Capacity
+|-
+! width=125|'''Arizona'''
+|[[Arizona Stadium]]
+|50,782<ref>{{cite web |title=Facility- Arizona Stadium |url=https://arizonawildcats.com/sports/2019/2/21/facility-arizona-stadium.aspx}}</ref>
+|48,159
+|44,182
+|'''50,800'''†
+|45,023
+|44,956
+|'''50,800'''†
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+|283,920
+|47,320
+|93.18%
+|-
+! width=125|'''Arizona State'''
+|[[Mountain America Stadium]]
+|53,599<ref>{{cite web |title=Frank Kush Field/Sun Devil Stadium |url=https://thesundevils.com/facilities/frank-kush-field-sun-devil-stadium/12}}</ref>
+| 47,773†
+| 42,569
+| 46,723
+|'''54,166'''†
+| '''54,086'''
+| 47,284
+| 44,741
+| 53,414
+| 390,756
+| 48,845
+|91.12%
+|-
+! width=125|'''California'''
+|[[California Memorial Stadium]]
+|63,000<ref>{{cite web |title=California Memorial Stadium |url=https://calbears.com/sports/2020/6/18/california-memorial-stadium.aspx}}</ref>
+| 44,141†
+| 36,810
+| 34,353
+| 34,930
+| 43,716
+|38,155
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+| 232,105
+| 38,684
+|61.40%
+|-
+! width=125|'''Colorado'''
+|[[Folsom Field]]
+|50,183<ref>{{cite web |title=Folsom Field |url=https://cubuffs.com/facilities/folsom-field/1}}</ref>
+| '''53,241'''
+| '''53,141'''
+|'''54,032'''†
+|'''53,154'''
+|'''52,725'''
+|'''52,788'''
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+| 319,081
+| '''53,180'''
+|105.97%
+|-
+! width=125|'''Oregon'''
+|[[Autzen Stadium]]
+|54,000<ref>{{cite web |title=Oregon's Autzen Stadium |url=https://goducks.com/sports/2011/6/21/205174790}}</ref>
+|45,723
+|52,779
+|'''59,889'''
+|'''58,886'''
+|'''54,046'''
+|'''59,957'''
+|'''59,987'''†
+|style="text-align:center;"| —
+|391,267
+|'''55,895'''
+|103.51%
+|-
+! width=125|'''Oregon State'''
+|[[Reser Stadium]]
+|35,548<ref>{{cite web |title=Reser Stadium |url=https://osubeavers.com/facilities/reser-stadium/3}}</ref>
+|'''35,728'''
+|'''35,591'''
+|'''37,372'''
+|'''37,600'''
+|'''37,107'''
+|'''38,415'''†
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+|221,813
+|'''36,969'''
+|104.00%
+|-
+! width=125|'''Stanford'''
+|[[Stanford Stadium]]
+|50,424<ref>{{cite web |title=Stanford Stadium |url=https://gostanford.com/facilities/stanford-stadium/16}}</ref>
+|23,848
+|38,046†
+|32,160
+|30,225
+|24,380
+|'''52,971'''†
+|30,901
+|style="text-align:center;"| —
+| 232,531
+| 33,219
+|65.87%
+|-
+! width=125|'''UCLA'''
+|[[Rose Bowl (stadium)|Rose Bowl]]
+|88,565<ref>{{cite web |title=The Rose Bowl Facility |url=https://uclabruins.com/facilities/the-rose-bowl/1#:~:text=The%20nation's%20most%20famous%20college,site%20for%20the%201984%20Olympics.}}</ref>
+|43,705
+|38,343
+|35,437
+|71,343†
+|56,436
+| 42,439
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+|287,703
+|47,951
+|54.14%
+|-
+! width=125|'''USC'''
+|[[Los Angeles Memorial Coliseum]]
+|77,500<ref>{{cite web |title=United Airlines Field at Los Angeles Memorial Coliseum |url=https://usctrojans.com/facilities/united-airlines-field-at-los-angeles-memorial-coliseum/2}}</ref>
+|63,411
+|62,916
+|67,213
+|62,916
+|61,551
+|'''77,500†'''
+|72,243†
+|style="text-align:center;"| —
+|467,750
+|66,821
+|82.22%
+|-
+! width=125|'''Utah'''
+|[[Rice–Eccles Stadium]]
+|51,444<ref>{{cite web |title=Rice-Eccles Stadium |url=https://stadium.utah.edu/}}</ref>
+|'''53,644'''
+|'''51,532'''
+|'''52,919'''
+|'''52,115'''
+|'''53,586'''†
+|'''52,104'''
+|'''51,595'''
+|style="text-align:center;"| —
+|367,495
+|'''52,499'''
+|102.05%
+|-
+! width=125|'''Washington'''
+|[[Husky Stadium]]
+|70,138<ref>{{cite web |title=Alaska Airlines Field at Husky Stadium |url=https://gohuskies.com/sports/2013/7/2/208568068.aspx}}</ref>
+|67,475
+|63,128
+|69,107
+|'''71,321'''†
+|68,379
+|'''70,976'''
+|'''71,312'''
+|style="text-align:center;"| —
+|481,698
+|68,814
+|98.11%
+|-
+! width=125|'''Washington State'''
+|[[Martin Stadium (Pullman, Washington)|Martin Stadium]]
+|32,952<ref>{{cite web |title=Gesa Field at Martin Stadium |url=https://wsucougars.com/sports/2013/4/18/208264711.aspx}}</ref>
+|'''33,024'''†
+|23,595
+|'''33,024'''†
+|26,155
+|24,385
+|27,869
+|style="text-align:center;"| —
+|style="text-align:center;"| —
+|168,052
+|28,009
+|85.00%
+|-
+|'''Total'''
+| style="background:#666666;" |
+| 56,511
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| style="background:#666666;" |
+| 3,844,171<!--79 games -->
+| 48,660
+| 86.11%
+|-
+|}
+
+'''Bold''' – At or Exceed capacity<br>
+†Season High
+
+{{notelist|group=hga}}
+
+==NFL draft==
+{{See also|2024 NFL draft}}
+
+The [[NFL draft]] will be held at [[Campus Martius Park]] in [[Detroit, Michigan|Detroit, MI]]. The Following list includes all Pac–12 Players in the draft.
+
+===List of selections===
+{| class="wikitable sortable" border="1" style="text-align: center;"
+|-
+! Player
+! Position
+! School
+! Draft<br>Round
+! Round<br>Pick
+! Overall<br>Pick
+! Team
+|-
+| [[Caleb Williams]]
+| [[Quarterback|QB]]
+! width=125|USC
+| rowspan="8" | 1
+| 1
+| [[List of first overall NFL draft picks|1]]
+| [[Chicago Bears]]
+|-
+| [[Michael Penix Jr.]]
+| QB
+! width=125|Washington
+| 8
+| 8
+| [[Atlanta Falcons]]
+|-
+| [[Rome Odunze]]
+| [[Wide receiver|WR]]
+! width=125|Washington
+| 9
+| 9
+| Chicago Bears
+|-
+| [[Bo Nix]]
+| QB
+! width=125|Oregon
+| 12
+| 12
+| [[Denver Broncos]]
+|-
+| [[Taliese Fuaga]]
+| [[Tackle (gridiron football position)|OT]]
+! width=125|Oregon State
+| 14
+| 14
+| [[New Orleans Saints]]
+|-
+| [[Laiatu Latu]]
+| [[Edge rusher|EDGE]]
+! width=125|UCLA
+| 15
+| 15
+| [[Indianapolis Colts]]
+|-
+| [[Troy Fautanu]]
+| OT
+! width=125|Washington
+| 20
+| 20
+| [[Pittsburgh Steelers]]
+|-
+| [[Jordan Morgan (American football, born 2001)|Jordan Morgan]]
+| OT
+! width=125|Arizona
+| 25
+| 25
+| [[Green Bay Packers]]
+|-
+| [[Ja'Lynn Polk]]
+| [[Running back|RB]]
+! width=125|Washington
+| rowspan="4" | 2
+| 5
+| 37
+| [[New England Patriots]]
+|-
+| [[Jackson Powers-Johnson]]
+| [[Center (gridiron football)|C]]
+! width=125|Oregon
+| 12
+| 44
+| [[Las Vegas Raiders]]
+|-
+| [[Cole Bishop]]
+| [[Safety (gridiron football position)|S]]
+! width=125|Utah
+| 28
+| 60
+| [[Las Vegas Raiders]]
+|-
+| [[Roger Rosengarten]]
+| OT
+! width=125|Washington
+| 30
+| 62
+| [[Baltimore Ravens]]
+|-
+| [[Bralen Trice]]
+| [[Defensive end|DE]]
+! width=125|Washington
+| rowspan="5" | 3
+| 10
+| 75
+| [[Atlanta Falcons]]
+|-
+| [[Jonah Elliss]]
+| DE
+! width=125|Utah
+| 12
+| 76
+| [[Denver Broncos]]
+|-
+| [[Calen Bullock]]
+| S
+! width=125|USC
+| 14
+| 78
+| [[Houston Texans]]
+|-
+| [[MarShawn Lloyd]]
+| RB
+! width=125|USC
+| 24
+| 88
+| [[Green Bay Packers]]
+|-
+| [[Jalen McMillan]]
+| WR
+! width=125|Washington
+| 28
+| 92
+| [[Tampa Bay Buccaneers]]
+|-
+| [[Troy Franklin]]
+| WR
+! width=125|Oregon
+| rowspan="8" | 4
+| 2
+| 102
+| [[Denver Broncos]]
+|-
+| [[Khyree Jackson]]
+| [[Cornerback|CB]]
+! width=125|Oregon
+| 8
+| 108
+| [[Minnesota Vikings]]
+|-
+| [[Brandon Dorlus]]
+| [[Defensive tackle|DT]]
+! width=125|Oregon
+| 9
+| 109
+| [[Atlanta Falcons]]
+|-
+| [[Evan Williams (safety)|Evan Williams]]
+| S
+! width=125|Oregon
+| 11
+| 111
+| [[Green Bay Packers]]
+|-
+| [[Bucky Irving]]
+| RB
+! width=125|Oregon
+| 25
+| 125
+| [[Tampa Bay Buccaneers]]
+|-
+| [[Sione Vaki]]
+| S
+! width=125|Oregon
+| 32
+| 132
+| [[Detroit Lions]]
+|-
+| [[Jaden Hicks]]
+| S
+! width=125|Washington State
+| 26
+| 126
+| [[Kansas City Chiefs]]
+|-
+| [[Jacob Cowing]]
+| WR
+! width=125|Arizona
+| 35
+| 135
+| [[San Francisco 49ers]]
+|-
+| [[Anthony Gould (American football)|Anthony Gould]]
+| WR
+! width=125|Oregon State
+| rowspan="6" | 5
+| 7
+| 142
+| [[Indianapolis Colts]]
+|-
+| [[Brennan Jackson]]
+| DE
+! width=125|Washington State
+| 19
+| 154
+| [[Los Angeles Rams]]
+|-
+| [[Chau Smith-Wade]]
+| CB
+! width=125|Washington State
+| 22
+| 157
+| [[Carolina Panthers]]
+|-
+| [[Edefuan Ulofoshio]]
+| [[Linebacker|LB]]
+! width=125|Washington 
+| 25
+| 160
+| [[Buffalo Bills]]
+|-
+| [[Dominique Hampton]]
+| S
+! width=125|Washington 
+| 26
+| 161
+| [[Carolina Panthers]]
+|-
+| [[Kitan Oladapo]]
+| S
+! width=125|Oregon State
+| 34
+| 169
+| [[Carolina Panthers]]
+|-
+| [[Sataoa Laumea]]
+| [[Guard (gridiron football)|OG]]
+! width=125|Utah
+| rowspan="7" | 6
+| 3
+| 179
+| [[Seattle Seahawks]]
+|-
+| [[Darius Muasau]]
+| LB
+! width=125|UCLA
+| 7
+| 183
+| [[New York Giants]]
+|-
+| [[Jamal Hill (American football)|Jamal Hill]]
+| LB
+! width=125|Oregon
+| 12
+| 188
+| [[Houston Texans]]
+|-
+| [[Tanner McLachlan]]
+| [[Tight end|TE]]
+! width=125|Arizona
+| 18
+| 194
+| [[Cincinnati Bengals]]
+|-
+| [[Patrick McMorris]]
+| S
+! width=125|California
+| 22
+| 198
+| [[Miami Dolphins]]
+|-
+| [[Joshua Karty]]
+| [[Placekicker|K]]
+! width=125|Stanford
+| 33
+| 209
+| [[Los Angeles Rams]]
+|-
+| [[Jarrett Kingston]]
+| OG
+! width=125|USC
+| 39
+| 215
+| [[San Francisco 49ers]]
+|-
+| [[Brenden Rice]]
+| WR
+! width=125|USC
+| rowspan="5" | 7
+| 5
+| 225
+| [[Los Angeles Chargers]]
+|-
+| [[Devaughn Vele]]
+| WR
+! width=125|Utah
+| 15
+| 235
+| [[Denver Broncos]]
+|-
+| [[Solomon Byrd]]
+| DE
+! width=125|USC
+| 18
+| 238
+| [[Houston Texans]]
+|-
+| [[Tahj Washington]]
+| WR
+! width=125|USC
+| 21
+| 241
+| [[Miami Dolphins]]
+|-
+| [[Devin Culp]]
+| WR
+! width=125|Washington
+| 26
+| 246
+| [[Tampa Bay Buccaneers]]
+|-
+|}
+
+===Total picks by school===
+{| class="wikitable sortable" style="text-align: center;"
+|-
+!Team
+!Round 1
+!Round 2
+!Round 3
+!Round 4
+!Round 5
+!Round 6
+!Round 7
+!Total
+|-
+! width=125|'''Arizona'''
+| 1
+| 0
+| 0
+| 1
+| 0
+| 1
+| 0
+| 3
+|-
+! width=125|'''Arizona State'''
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+|-
+! width=125|'''California'''
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 1
+|-
+! width=125|'''Colorado'''
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 0
+|-
+! width=125|'''Oregon'''
+| 1
+| 1
+| 0
+| 5
+| 0
+| 1
+| 0
+| 8
+|-
+! width=125|'''Oregon State'''
+| 1
+| 0
+| 0
+| 0
+| 2
+| 0
+| 0
+| 3
+|-
+! width=125|'''Stanford'''
+| 0
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 1
+|-
+! width=125|'''UCLA'''
+| 1
+| 0
+| 0
+| 0
+| 0
+| 1
+| 0
+| 2
+|-
+! width=125|'''USC'''
+| 1
+| 0
+| 2
+| 0
+| 0
+| 1
+| 3
+| 7
+|-
+! width=125|'''Utah'''
+| 0
+| 1
+| 1
+| 1
+| 0
+| 1
+| 1
+| 5
+|-
+! width=125|'''Washington'''
+| 3
+| 2
+| 2
+| 0
+| 2
+| 0
+| 1
+| 10
+|-
+! width=125|'''Washington State'''
+| 0
+| 0
+| 0
+| 1
+| 2
+| 0
+| 0
+| 3
+|-
+! Total
+| 8
+| 4
+| 5
+| 8
+| 6
+| 7
+| 5
+| 43
+|-
+|}
+
+==References==
+{{Reflist}}
+
+{{Pac-12 Conference football navbox}}
+{{2023 NCAA Division I FBS football season navbox}}
+{{Authority control}}
+
+[[Category:2023 Pac-12 Conference football season| ]]
