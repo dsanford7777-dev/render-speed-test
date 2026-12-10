@@ -5,7 +5,7 @@
 // or tied to the tailboard), the reins and the tie rope, held papers with ink-dot hands, the room's sign, the road's look.
 import * as THREE from "three";
 import { V, Kit, lam } from "../bridge/build";
-import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp, rideUp, RIDE_DX } from "../bridge/toon";
 import { Horse, COATS } from "../hayes/horse";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
@@ -33,15 +33,17 @@ const LP: Record<Light, LightPreset> = {
   // today: the same valley, a touch cooler and clearer
   today: { ...D, fogNear: 420, fogFar: 3400, lit: [1.38, 1.32, 1.18], shade: [0.54, 0.5, 0.52], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#b88a68", fog: "#e2dcd2" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
+  discharge: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#d0d2c0", ground: "#6a5a48", fog: "#2a2420" },
+  farm: { ...D, fogNear: 30, fogFar: 200, lit: [1.14, 1.04, 0.92], shade: [0.4, 0.36, 0.34], lift: [0.06, 0.05, 0.05], charTint: [1.03, 0.98, 0.92], sideTint: [0.92, 0.9, 0.9], hemiI: 0.78, sunI: 0, sunCol: "#ffffff", sky: "#e0d0b8", ground: "#6a5040", fog: "#2a2420" },
   ward: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.02], shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.95], sideTint: [0.92, 0.9, 0.9], hemiI: 0.76, sunI: 0, sunCol: "#ffffff", sky: "#dcd6c8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420" };
-const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, today: SUN, office: [0, 1, 0], ward: [0, 1, 0] };
+const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420", discharge: "#2a2420", farm: "#2a2420" };
+const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, today: SUN, office: [0, 1, 0], ward: [0, 1, 0], discharge: [0, 1, 0], farm: [0, 1, 0] };
 type SetKey = "desert" | "room";
-const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", today: "desert", office: "room", ward: "room" };
-const ROOMOF: Partial<Record<Light, RoomKind>> = { office: "office", ward: "ward" };
-const LAMPLIT = new Set<Light>(["office", "ward"]);
+const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", today: "desert", office: "room", ward: "room", discharge: "room", farm: "room" };
+const ROOMOF: Partial<Record<Light, RoomKind>> = { office: "office", ward: "ward", discharge: "discharge", farm: "farm" };
+const LAMPLIT = new Set<Light>(["office", "ward", "discharge", "farm"]);
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -52,15 +54,24 @@ export const OUT: Record<string, Who> = {
   // hair and a short grey beard (white read as a cap; a mid grey reads as hair)
   clark: who({ jacket: "#7a5a3e", pants: "#5a5a5e", boots: "#3a2a1e", hat: "cowboy", cap: "#b89a6a", hatLevel: true, browUnderBrim: true, buttons: "#7a5a3e", skin: "#e8bc96", hair: "#8e8a86", beard: "#8e8a86", beardNoPatch: true, shirt: "#ece4d2" } as Outfit, 4301, "clark"),
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
-  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3424", buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
+  // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare mid-brown hair, clean-shaven. The hair
+  // comes well down the head and is a mid brown with no parting (Clark review 1: a thin dark band read as a skull cap)
+  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
   // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap
-  soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#4a3424", belt: "#2a2018" } as Outfit, 4302, "soldier"),
+  soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018" } as Outfit, 4302, "soldier"),
+  // the same soldier discharged a sergeant (1863): three infantry-blue chevrons on each sleeve
+  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#a8c8f0" } as Outfit, 4302, "sergeant"),
   // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
   recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
-  // the army nurse: a grey dress, a white apron front, dark hair up
-  nurse: who({ jacket: "#8a8a92", pants: "#6a6a72", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3020", dress: "#7e7e88", buttons: "#f2f0ea", shirt: "#f4f2ea", skin: "#f0d2b0" } as Outfit, 4321, "nurse"),
-  // a park ranger today: khaki shirt, green trousers, a flat-brimmed ranger hat
-  ranger: who({ jacket: "#c2a56a", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#6a5034", hatLevel: true, browUnderBrim: true, buttons: "#c2a56a", skin: "#c89068", hair: "#2a1e18" } as Outfit, 4331, "ranger"),
+  // Clark's mother at the cradle (1844): a red shawl over a blue dress, dark hair
+  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "bonnet", hair: "#4a2e1e", browCol: "#3a2618", browLevel: true, dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
+  // a park ranger today: a pale khaki shirt and green trousers, a dark flat-brimmed hat (Clark review 1: he read orange on orange)
+  ranger: who({ jacket: "#d8d0a8", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#8a7a50", skin: "#f0c8a4", hair: "#2a1e18", belt: "#3a2a1e" } as Outfit, 4331, "ranger"),
+  // a visitor at the memorial today: a blue shirt, grey trousers, his dark hat in his hand (bare head: brown hair)
+  visitor: who({ jacket: "#3e6a9a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#6a4a32", browCol: "#4a3222", browLevel: true, buttons: "#3e6a9a", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
+  // the two men who found him (1915): a grey coat and a dark hat; a rust coat and a pale hat
+  finder1: who({ jacket: "#5a6470", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#5a6470", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
+  finder2: who({ jacket: "#8a4a30", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#d0bc90", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -90,6 +101,7 @@ export class ClWorld {
   private desert: DesertSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh;
+  private mounts: Horse[] = []; private hats: THREE.Group[] = [];
   private rig = new Buckboard(); private horse: Horse; private collar: THREE.Mesh; private reins: THREE.Mesh[] = []; private tieRope: THREE.Mesh; private knot: THREE.Mesh;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -106,6 +118,13 @@ export class ClWorld {
     R.add(this.desert.group, this.room.group);
     R.add(this.rig.g);
     this.horse = new Horse(COATS.bay, 0, "cl0", "#5a3a26"); this.horse.rider(false, false); this.horse.g.visible = false; R.add(this.horse.g);
+    // the search party's horses (stock saddles), and hats as props (one lying in the wagon's shade, one held by a visitor)
+    for (const [k, c] of [["cl1", COATS.grey], ["cl2", COATS.chestnut]] as const) { const h = new Horse(c, 0, k, "#6a4a30"); h.western(); h.g.visible = false; R.add(h.g); this.mounts.push(h); }
+    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#7a5636" : "#b89a6a", m = lam("clHat" + i, () => ({ color: col })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.015, 24), m); brim.position.y = 0.008; g.add(brim);
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.12, 20), m); crown.position.y = 0.075; g.add(crown);
+      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.025, 20), band); bd.position.y = 0.03; g.add(bd);
+      g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); g.visible = false; R.add(g); this.hats.push(g); }
     // the harness collar round the horse's neck (shown when hitched), a halter-rope knot at the tailboard ring
     { const tack = lam("clTack", () => ({ color: "#3a2618" })), t = new THREE.TorusGeometry(0.27, 0.06, 8, 20);
       t.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), V(Math.sin(0.62), Math.cos(0.62), 0))); t.scale(1, 1, 0.85);
@@ -114,7 +133,7 @@ export class ClWorld {
     this.tieRope = new THREE.Mesh(new THREE.BufferGeometry(), lam("clRope", () => ({ color: "#b89a6a" }))); this.tieRope.visible = false; this.tieRope.castShadow = true; R.add(this.tieRope);
     this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.5, 0.39, NOINK) };
+    this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.62, 0.484, NOINK) };
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
   }
 
@@ -130,7 +149,7 @@ export class ClWorld {
     this.collar.visible = !r.tied;
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
-    else { const back = -1.28 - 1.75, x = r.p[0] + fx * back, z = r.p[2] + fz * back;
+    else { const back = -1.28 - (r.tieBack ?? 1.75), x = r.p[0] + fx * back, z = r.p[2] + fz * back;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: "stand", phase: 0, head: -0.5 }); }
     H.g.updateMatrixWorld(true);
     const bit = H.bit.getWorldPosition(new THREE.Vector3());
@@ -181,12 +200,25 @@ export class ClWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.poseRig(st);
+    // ---- hats (props) ----
+    this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0); });
+    // ---- the search party: horses standing or walking, each with its rider as a side-view card on the stock saddle ----
+    const riders: Person3[] = [];
+    { const rightV = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+      this.mounts.forEach((h, i) => { const q = st.mounts?.[i]; h.g.visible = !!q; if (!q) return;
+        h.g.position.set(...q.p); h.g.rotation.set(0, q.yaw, 0); h.rider(!!q.who, true); h.pose({ gait: q.walk ? "walk" : "stand", phase: q.phase ?? 0, head: q.head ?? 0 }); h.g.updateMatrixWorld(true);
+        if (!q.who) return;
+        const fwd = V(Math.cos(q.yaw), 0, -Math.sin(q.yaw)), lz = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), toCam = cam.position.clone().sub(h.g.position).setY(0).normalize();
+        const side = Math.sign(lz.dot(toCam)) || 1, screenR = fwd.dot(rightV) >= 0;
+        const seat = h.saddle.getWorldPosition(new THREE.Vector3()), ow = OUT[q.who] ?? OUT.man, up = rideUp(ow.o, "upright") * SUc;
+        const base = seat.clone().addScaledVector(lz, side * 0.4).addScaledVector(fwd, RIDE_DX * SUc); base.y -= up;
+        riders.push({ who: q.who, p: [base.x, base.y, base.z], expr: q.expr ?? "firm", ride: { mirror: !screenR } }); }); }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
@@ -195,9 +227,12 @@ export class ClWorld {
       const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
       const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
       const back = backTo(q, cam);
-      const mirror = !!q.side && (q.side.mirror !== (right.x < 0));
+      const mirror = q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;
-      if (q.side) {
+      if (q.ride) {
+        const kkey = `RU|${w.key}|${q.expr}|${lt.toFixed(2)}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose: 0, expr: q.expr, blink: 0, light: lt, seed: w.seed }));
+      } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
@@ -209,9 +244,9 @@ export class ClWorld {
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}|${q.sling ?? ""}`;
+        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}|${q.sling ?? ""}|${q.bandage ?? ""}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, bandage: q.bandage }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
@@ -227,7 +262,7 @@ export class ClWorld {
     const cc = set === "room" ? "#2a2420" : "#6a4430";
     let fi = 0;
     for (const { q } of people) {
-      if (q.low || q.air || q.seated || q.side?.sit) continue;
+      if (q.low || q.air || q.seated || q.side?.sit || q.ride) continue;
       const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
