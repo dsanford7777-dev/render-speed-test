@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "IrOZP7ZE2mY",
+    "release": "HiresFsu-20261210-2040",
+    "asset": "HiresFsu.mp4",
+    "publishAt": "2026-12-15T01:00:00Z",
+    "title": "Florida State Hired a 36-Year-Old. Best Hire or Biggest Gamble? 4 AIs Split. #ai #shorts",
+    "caption": "Florida State Hired a 36-Year-Old. Best Hire or Biggest Gamble? 4 AIs Split. #ai\n\nFlorida State's new head coach, Glenn Schumann, is 36, runs the defense at No. 1 Georgia and has never been a head coach. We gave four AI models the same fact sheet on this cycle's 14 head-coach hires and asked for a letter grade on each one's fit, plus the best hire and the biggest gamble.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
