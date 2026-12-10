@@ -434,16 +434,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
   // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
   // held at the ears like phones, tools that read as rings)
-  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.15, 3.2), 0, 1.75, 0), look: add(gF(-3.15, 10.2), 0, 0.72, 0), fov: 46, roll: 0.02 }, { pos: add(gF(-3.1, 3.4), 0, 1.72, 0), look: add(gF(-3.1, 10.2), 0, 0.72, 0), fov: 46, roll: -0.01 });
-    const A5 = gF(-1.85, 10.4), A2 = gF(-2.7, 10.0), A4 = gF(-3.55, 10.1), A1 = gF(-4.5, 10.5);
-    const d1 = digSide(A1, (u * 1.4) % 1, cam, false), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.6, -0.32), h2 = add(A2, -0.22, 0.62, -0.24), h5 = add(A5, -0.26, 0.92, -0.22);
-    const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }), P("mom", A2, "smile", 0.5, { mode: "kneel2", hw: [h2], heading: PI }),
-      P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.25, 0.03, 0), add(sv, 0.25, 0.03, 0)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
-    const glints: V3[] = [[-0.2, 8.2], [1.6, 8.8], [-1.2, 8.0], [0.6, 7.6], [2.0, 9.6]].map(([x, z]) => add(gF(x - 2.55, z), 0, 0.012, 0));
-    return { light: "today", dof: 0, focus: gF(0, 10), people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: 0.2 }, cam,
-      heaps: [{ p: add(d1.g, camRight(cam)[0] * 1.1, -0.02, 0.4), r: 0.34 }],
-      gems: [{ p: add(h2, 0, 0.022, -0.04), s: 0.04, spark: 1.3 }, { p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.03, 0), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.03, 0.05), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
-      subjects: ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, q.mode ? 0.9 : 1.5), 0.25] as [string, V3, number]) }; },
+  // (Crater review 3: four across ran off both edges, the digger stood in the Like column and leaned on his spade like a cane,
+  // the spade turned edge-on, the sieve read as a plank): three visitors, all inside the frame: one standing left with his
+  // stone on his palm, the girl right of centre with her sieve tipped toward the lens so it reads round, and behind them
+  // between the two a man in profile digging once (blade in, levered, lifted with a load), his spade in his own card plane
+  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.2, 3.4), 0, 1.75, 0), look: add(gF(-3.2, 10.2), 0, 0.3, 0), fov: 50, roll: 0.02 }, { pos: add(gF(-3.17, 3.6), 0, 1.72, 0), look: add(gF(-3.17, 10.2), 0, 0.3, 0), fov: 50, roll: -0.01 });
+    const A5 = gF(-2.15, 10.0), A4 = gF(-3.75, 9.8), A1 = gF(-2.75, 12.6);
+    const d1 = digSide(A1, Math.min(1, u * 1.15), cam, true), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.46, -0.42), h5 = add(A5, -0.26, 0.92, -0.22);
+    const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }),
+      P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.26, 0.03, 0), add(sv, 0.26, 0.03, 0)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
+    const glints: V3[] = [[-0.5, 8.4], [0.6, 8.0], [-1.4, 7.8], [1.3, 8.9]].map(([x, z]) => add(gF(x - 2.95, z), 0, 0.012, 0));
+    return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: -0.5 }, cam, bucket: gF(-2.6, 9.7),
+      heaps: [{ p: add(d1.g, -camRight(cam)[0] * 0.9, -0.02, 0.4), r: 0.34 }],
+      gems: [{ p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.05, -0.05), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.04, 0.0), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
+      subjects: [...ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, 1.5), 0.25] as [string, V3, number]), ["the sieve", sv, 0.28], ["the blade", d1.sh.b, 0.1]] }; },
   // So... was it bad luck... or sabotage?: Huddleston on his field again (1906), friendly, right of centre (his brim left of the
   // Like column); the subscribe card over the open ground left of him, held to the last frame
   // (Crater review 2: the mascot's feet at about 57 % on the ground with open sky behind his head and shoulders: the camera is

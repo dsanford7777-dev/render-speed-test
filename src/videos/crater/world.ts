@@ -115,7 +115,7 @@ export const OUT: Record<string, Who> = {
   fs8: who(HAND("#a8946a", { cap: "#5a2a2a" }), 938, "fs8"),
   driver: who(HAND("#8a6a8a", { hat: "fedora", cap: "#3a3028", hatLevel: true, browUnderBrim: true, hair: "#3a2a1e", moustache: "#3a2a1e" }), 939, "driver"),
   // more visitors today
-  vis3: who({ jacket: "#3a7ab8", pants: "#4a4a5a", boots: "#4a3a2a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a4a", buttons: "#3a7ab8", skin: "#f0d2b0" } as Outfit, 1005, "vis3"),
+  vis3: who({ jacket: "#b8503a", pants: "#4a4a5a", boots: "#4a3a2a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a4a", buttons: "#b8503a", skin: "#f0d2b0" } as Outfit, 1005, "vis3"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap") { w.o.browLow = true; w.o.browUnderBrim = true; } }
 /** how far below a standing figure a kneeling one carries its head (metres) */
