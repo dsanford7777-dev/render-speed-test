@@ -204,7 +204,8 @@ export function buildFarm(): FarmSet {
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.add(B(tx + sx * 1.0 - 0.05, -0.1, tz + sz * 0.4 - 0.05, tx + sx * 1.0 + 0.05, 0.86, tz + sz * 0.4 + 0.05), wood);
       // a low pile of washed gravel on the table (small irregular stones)
       for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx - 0.2 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
-      tb.build(old, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.6]);
+      // the block stops short of the back rail: the sorter stands at the back, his card plane over the gravel so his hands show on it
+      tb.build(old, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.2]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
