@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "a_pBxWJU_aQ",
+    "release": "BowlsClaude-20261210-1522",
+    "asset": "BowlsClaude.mp4",
+    "publishAt": "2026-12-14T01:00:00Z",
+    "title": "Claude Went Against 3 AIs on 5 Bowl Games #ai #shorts",
+    "caption": "Claude Went Against 3 AIs on 5 Bowl Games #ai\n\nWe gave four AI models both teams' full seasons for all 36 bowl games, with no rankings or betting lines, and asked each for a winner and a score for every bowl. Claude Haiku 5.5's entry (its second answer; the first listed 37 games, the extra a copy with the note \"Duplicate guard; ignore.\"):\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
