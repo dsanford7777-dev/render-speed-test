@@ -1,0 +1,16 @@
+{
+ "files": {
+  "public/cfpfull/raw/hist/2017-w03.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=2&week=3&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2017-w10.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=2&week=10&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2017-w12.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=2&week=12&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2017-w13.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=2&week=13&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2017-w14.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2017&seasontype=2&week=14&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w05.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=5&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w08.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=8&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w09.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=9&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w10.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=10&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w11.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=11&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w12.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=12&groups=80&limit=400",
+  "public/cfpfull/raw/hist/2018-w14.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2018&seasontype=2&week=14&groups=80&limit=400"
+ }
+}
