@@ -7,7 +7,7 @@ import { planksHD, brick } from "../bridge/paint";
 import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
+import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
 import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -176,6 +176,14 @@ export function buildFarm(): FarmSet {
     ob.add(B(x - w / 2 - 0.08, y - h / 2 - 0.08, z + 0.03, x + w / 2 + 0.08, y + h / 2 + 0.08, z + 0.1), post);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.11); old.add(sg); }
 
+  // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
+  { const { x, z, w, h, y } = MSIGN, gy = groundY(x, z); ob.add(B(x + w / 2 - 0.3 - 0.07, gy - 0.3, z - 0.07, x + w / 2 - 0.3 + 0.07, y + h / 2 + 0.08, z + 0.07), post);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.09); old.add(sg);
+    // lettered on both faces (it is read from the field side too)
+    { const sb = sg.clone(); sb.rotation.y = 0; sb.position.set(x, y, z + 0.03); old.add(sb); }
+    ob.add(B(x - w / 2, y - h / 2 - 0.04, z - 0.06, x + w / 2 + 0.04, y + h / 2 + 0.04, z), post);
+    // the arrow's point, to screen right (world -x) as seen from the road
+    { const sh = new THREE.Shape([new THREE.Vector2(0, -h / 2 - 0.04), new THREE.Vector2(-0.34, 0), new THREE.Vector2(0, h / 2 + 0.04)]), g = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); g.translate(x - w / 2, y, z - 0.06); ob.add(g, post); } }
   // ---- the two rival washing plants: a two-storey plank mill with a gable roof, an inclined conveyor gallery up to its
   // gable, a brick stack, heaps of washed gravel (round mounds), its company's sign; plant 1 has a sorting table in front
   // and the boiler house beside it (boiler, engine, flywheel under an open shed). Each has a whole and a burnt version ----
@@ -269,7 +277,7 @@ export function buildFarm(): FarmSet {
     // the booth says what it is (Crater review 2): a sign over its window
     { const bs = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.36), new THREE.MeshLambertMaterial({ map: signTex("PARK ADMISSION", "", "#3e5a44", "#f2e8c8", 1536, 280) })); bs.rotation.y = Math.PI; bs.position.set(bx, 2.29, bz - 0.04); park.add(bs); }
     pb.build(park, true); BLOCKS.push([bx - bw - 0.3, bx + bw + 0.3, bz - 0.02, bz + 2 * bd + 0.3]); }
-  const skies = { day: skyCyl(G, daySkyTex(), "#3d7ac2", 50, 60, 1600, 1100, -260), night: skyCyl(G, nightSkyTex(), "#1c2a52", 50, 60, 1599, 1100, -260) };
+  const skies = { day: skyCyl(G, daySkyTex(), "#3d7ac2", 50, 60, 1600, 1100, -260), night: skyCyl(G, nightSkyTex(), "#2c3c70", 50, 60, 1599, 1100, -260) };
   b.build(G, true); ob.build(old, true); noInk(G);
   // grass everywhere but the field, the road, the pads and the buildings
   // every edge of the grass is ragged (a per-blade jitter of up to 0.9 m): a straight cut edge reads as a carpet (Crater review 2)

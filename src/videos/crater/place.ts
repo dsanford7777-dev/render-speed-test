@@ -36,6 +36,9 @@ export const ENGINE = { x: PLANT1.x - PLANT1.hw - 6.5, z: PLANT1.z - 4.5 };
 /** today's park: the sign at the field's edge, the fee booth by the road */
 export const PSIGN = { x: 6, z: -8.5, w: 4.6, h: 1.5, y: 2.2 };
 export const BOOTH = { x: -9, z: -8 };
+/** 1906: a road sign on a post at the field's front edge, pointing the way to Murfreesboro (Crater review 3: "near Murfreesboro"
+ *  is shown by the sign, which stands in for that caption) */
+export const MSIGN = { x: -4.4, z: -9.4, w: 2.3, h: 0.5, y: 1.75 };
 export const SUN: V3 = [-0.42, 0.66, -0.62];
 
 /** ground height (set-local): flat where the story plays, long low swells further out, a rise behind the farm */
@@ -91,6 +94,7 @@ export const BUILDINGS: Building[] = [
   { name: "plant 1", x0: PLANT1.x - PLANT1.hw - 0.15, x1: PLANT1.x + PLANT1.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT1.z - 0.2, z1: PLANT1.z + PLANT1.d + 0.2, era: "old", plant: 0 },
   { name: "plant 2", x0: PLANT2.x - PLANT2.hw - 0.15, x1: PLANT2.x + PLANT2.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT2.z - 0.2, z1: PLANT2.z + PLANT2.d + 0.2, era: "old", plant: 1 },
   { name: "the boiler house", x0: ENGINE.x - 3.35, x1: ENGINE.x + 3.35, y0: 0, y1: 4.4, z0: ENGINE.z - 2.35, z1: ENGINE.z + 2.8, era: "old" },
+  { name: "the Murfreesboro sign", x0: MSIGN.x - MSIGN.w / 2 - 0.35, x1: MSIGN.x + MSIGN.w / 2 + 0.05, y0: 0, y1: MSIGN.y + MSIGN.h / 2 + 0.1, z0: MSIGN.z - 0.12, z1: MSIGN.z + 0.12, era: "old" },
   { name: "the park sign", x0: PSIGN.x - PSIGN.w / 2 - 0.1, x1: PSIGN.x + PSIGN.w / 2 + 0.1, y0: 0, y1: PSIGN.y + PSIGN.h / 2 + 0.2, z0: PSIGN.z - 0.14, z1: PSIGN.z + 0.14, era: "park" },
   { name: "the fee booth", x0: BOOTH.x - 1.4, x1: BOOTH.x + 1.4, y0: 0, y1: 3.4, z0: BOOTH.z - 0.5, z1: BOOTH.z + 2.6, era: "park" },
 ];

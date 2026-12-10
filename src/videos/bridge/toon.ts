@@ -1103,7 +1103,7 @@ const SLING_KNOT = 0.34;
 export const slingKnotUp = (o: Outfit, seed = 1) => { const H = headBlob(seed, BUILD[o.build ?? "adult"].a, 0), HH = 2 * H.b; return (0.62 + BUILD[o.build ?? "adult"].torso + 1 + SLING_KNOT) * HH; };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit" | "kneel"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** ride mode: "race" = a jockey on short stirrups (Hayes); "upright" = a stock / cavalry seat (Dubois, Nov 28): sitting up
@@ -1189,6 +1189,11 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     // the soles on the card's foot line, so the figure's point is the floor under the seat
     hipY = ankY - l2 - 6 * u;
     for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 1.02 + dx * u, ankY], pitch: 0, near });
+  } else if (mode === "kneel") {
+    // down on one knee in profile (Crater review 3: a front-on kneel read as a short man standing): the near knee on the ground
+    // under the hip with its shin and boot lying back along the ground, the far foot planted ahead with its knee up
+    hipY = ankY - 0.97 * l1;
+    legs.push({ ank: [300 + 0.95 * l1, ankY], pitch: 0, near: false }, { ank: [300 - 0.92 * l2, ankY - 2 * u], pitch: rad(168), near: true });
   } else {
     // standing in profile: the feet a short step apart (Crater review 1: 8 units apart the two legs drew over each other and
     // read as one stick leg)

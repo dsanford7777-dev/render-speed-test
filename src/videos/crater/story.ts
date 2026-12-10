@@ -2,7 +2,7 @@
 // Cuts come from the narration (timeline.ts), so re-timing the voice re-times the shots. Sets are in place.ts; in each,
 // cameras mostly sit on the -z side looking toward +z (world +x is screen LEFT).
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Fm, Rm, groundY, FIELD, HOUSE, ROAD, HOTEL, TSIGN, TOWN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, DESK, BOARD, ROOM, HOOKGEM } from "./place";
+import { V3, FPS, Fm, Rm, groundY, FIELD, HOUSE, ROAD, HOTEL, TSIGN, TOWN, PLANT1, PLANT2, ENGINE, PSIGN, MSIGN, BOOTH, DESK, BOARD, ROOM, HOOKGEM } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -45,12 +45,12 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
   march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
-  lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean;
+  lean?: number; eyes?: number; lift?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean;
   /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
   heading?: number;
   /** in profile: walking (phase) or standing (stand); mirror = facing -x; carry = both hands out to a point; point = the near
    *  arm pointing at a point */
-  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
+  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean; kneel?: boolean } };
 export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed" | "cash";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
@@ -116,7 +116,7 @@ const smokeFrom = (pts: V3[], f: number, k = 1, n = 5): { p: V3; s: number; a: n
  *  into the soil so it rests on it (Crater review 1: it hung 2 cm over the ground) */
 const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.01, 0);
 /** where Huddleston kneels and finds them */
-const K = gF(6, 12);
+const K = gF(-6.5, -1.2);
 /** the deal: by the field's back fence, the farmhouse behind */
 const DH = gF(12.4, 37.2), DB = gF(11.3, 37.0);
 /** plant 1's front, the sorting table */
@@ -162,11 +162,14 @@ const swap = (c: Cam, a: V3, b: V3, kind: CardKind, y: number, s = 1): { card: C
  *  h1 the near hand low on the shaft, h2 the far hand on the grip (Crater review 2: "dug up" shows the blade going in) */
 const digSide = (p: V3, u: number, c: Cam, faceRight: boolean) => {
   const r = camRight(c), dx = faceRight ? r[0] : -r[0], dz = faceRight ? r[2] : -r[2], at = (k: number, y: number): V3 => add(p, dx * k, y, dz * k);
-  const k1 = smooth(u / 0.4), k2 = smooth((u - 0.4) / 0.2), k3 = smooth((u - 0.6) / 0.4);
-  const tipY = 0.14 - 0.36 * k1 + 0.1 * k2 + 0.42 * k3, tipX = 0.58 - 0.04 * k2 - 0.06 * k3;
-  const gX = 0.2 - 0.14 * k2 + 0.04 * k3, gY = 1.04 - 0.1 * k1 - 0.1 * k2 + 0.16 * k3;
+  // (Crater review 3: with the grip close to the hip both arms ran along the shaft from the one shoulder and read as one arm: the
+  // far hand is now high on the T grip at chest height in front of him, the near hand a third of the way down, so the two arms
+  // leave the shoulder at clearly different angles)
+  const k1 = smooth(u / 0.35), k2 = smooth((u - 0.35) / 0.2), k3 = smooth((u - 0.55) / 0.45);
+  const tipX = 0.56 + 0.1 * k2 + 0.12 * k3, tipY = 0.1 - 0.28 * k1 + 0.06 * k2 + 0.57 * k3;
+  const gX = 0.26 - 0.14 * k2 + 0.08 * k3, gY = 1.24 - 0.16 * k1 - 0.06 * k2 + 0.1 * k3;
   const tip = at(tipX, tipY), grip = at(gX, gY);
-  return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.36), h2: add(grip, 0, -0.01, 0), g: at(0.58, 0), mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
+  return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.33), h2: add(grip, 0, -0.01, 0), g: at(0.62, 0), mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Diamonds were lying in this Arkansas field... : one rough diamond lying on the soil of the field, low and close, its shadow
@@ -182,32 +185,40 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it (Crater review 2: the ledger held higher and the camera aimed
   // lower, so the LOSS stamp sits well above the captions)
-  company: (s, f) => { const cam = mv(s, f, { pos: add(MGR, 0.35, 1.55, -3.5), look: add(MGR, 0.1, 0.72, 0.6), fov: 50, roll: 0.02 }, { pos: add(MGR, 0.3, 1.53, -3.2), look: add(MGR, 0.1, 0.72, 0.6), fov: 50, roll: -0.01 });
-    const H = held(cam, MGR, "ledger", 1.0);
-    return { light: "day", dof: 0.25, focus: head(MGR), cam, people: [P("manager", MGR, "nervous", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
-      subjects: [["the ledger", add(H.card.p, 0, -0.12, 0), 0.05], ["the manager", head(MGR), 0.25], ["the plant", Fm(PLANT1.x - 3, 1.6, PLANT1.z), 1.5]] }; },
+  company: (s, f) => { const u = u01(s, f), M2 = gF(PLANT1.x + 0.75, PLANT1.z - 37.5), PT = gF(PLANT1.x + 1.85, PLANT1.z - 37.7);
+    // (Crater review 3: one man and a ledger against a blank plank wall showed no company): the company is its plant, whole, with
+    // its DIAMOND MINING CO. sign under the eaves, and two of its men on the road in front: the manager holding up the ledger with
+    // LOSS on it, his partner side-on pointing at it, both worried; the camera slides sideways, never creeps in
+    const cam: Cam = { pos: Fm(PLANT1.x + 1.55 - 0.3 * u, 1.85, PLANT1.z - 44), look: Fm(PLANT1.x + 1.45 - 0.3 * u, -2.6, PLANT1.z), fov: 50, roll: 0.012 - 0.02 * u };
+    const H = held(cam, M2, "ledger", 1.08);
+    return { light: "day", dof: 0.12, focus: head(M2), cam,
+      people: [P("manager", M2, "nervous", 0, { hw: H.hw, heading: PI }), P("partner", PT, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, point: add(H.card.p, 0, 0.02, 0) } })],
+      cards: [H.card], grips: H.grips,
+      subjects: [["the ledger", add(H.card.p, 0, -0.12, 0), 0.05], ["the manager", head(M2), 0.25], ["the partner", head(PT), 0.25], ["the plant sign", Fm(PLANT1.x, PLANT1.h - 0.8, PLANT1.z - 0.1), 0.6]] }; },
   // In August 1906, a farmer named...: Huddleston walking across his field in profile (screen left), the house behind; both
   // arms and both legs show (shared side figure), the camera aimed so his hat sits a clear gap under the AUGUST 1906 stamp
-  walk: (s, f) => { const q = walkOn("hud", -1.2, 12.6, 1.15, t(f - s.a), "smile"), hx = q.p[0];
+  walk: (s, f) => { const q = walkOn("hud", -17, 12.6, 1.15, t(f - s.a), "smile"), hx = q.p[0];
     return { light: "day", dof: 0.15, focus: head(q.p), people: [q],
       cam: { pos: add(q.p, -0.6, 1.3, -4.6), look: add(q.p, 0.45, 1.16, 0.6), fov: 44, roll: 0.02 * Math.sin(hx) },
       subjects: [["Huddleston", head(q.p), 0.25]] }; },
   // ...John Wesley Huddleston found two glittering...: kneeling in his field, the two stones he has just picked up glinting in
   // his open palm at his chest, seen frontally and whole (shot 5 is the close, high look over his shoulder at them) (Crater review 2: a half-crouch read as neither standing nor kneeling)
-  kneel: (s, f) => { const u = u01(s, f), hand = add(K, -0.22, 0.56 + 0.06 * smooth(u / 0.5), -0.24);
-    return { light: "day", dof: 0.2, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0.4, { mode: "kneel2", hw: [hand], heading: PI })],
-      gems: [{ p: add(hand, -0.035, 0.012, -0.04), s: 0.036, spark: 1.2 }, { p: add(hand, 0.035, 0.01, -0.045), s: 0.032, spark: 1.2 }],
-      cam: mv(s, f, { pos: add(K, 0.35, 0.95, -3.4), look: add(K, -0.2, 0.84, 0), fov: 46, roll: 0.02 }, { pos: add(K, 0.28, 0.95, -3.25), look: add(K, -0.2, 0.84, 0), fov: 46, roll: -0.01 }),
-      subjects: [["Huddleston", add(K, 0, 0.9, 0), 0.25], ["the stones", add(hand, 0, 0.012, -0.04), 0.02]] }; },
-  // ...stones on his land near Murfreesboro.: close on his open palm at his chest, the two stones lying in it, his smile above
-  // (Crater review 2: the same frontal view again read as no cut; the stones floated at eye level)
-
-
-  stones: (s, f) => { const hd = add(K, -0.22, 0.6, -0.26);
-    return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("hud", K, "smile", 0.5, { mode: "kneel2", hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, -0.03, 0.02, -0.04), s: 0.045, spark: 0.45 }, { p: add(hd, 0.035, 0.018, -0.045), s: 0.04, spark: 0.45 }],
-      cam: mv(s, f, { pos: add(hd, -1.5, 0.95, -2.15), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: -0.03 }, { pos: add(hd, -1.43, 0.93, -2.06), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: 0.01 }),
-      subjects: [["the stones", add(hd, 0, 0.02, -0.04), 0.02], ["Huddleston", add(K, 0, 0.9, 0), 0.25]] }; },
+  kneel: (s, f) => { const u = u01(s, f), hand = add(K, 0.36, 0.82 + 0.05 * smooth(u / 0.4), 0), h2 = add(hand, -0.07, -0.06, 0);
+    // (Crater review 3: front-on he read as standing, and the name pill's tail pointed at sky beside him): down on one knee in
+    // profile in his field, the two stones he has just picked up held out in front of him at chest height, looking at them;
+    // centred under the pill so its tail points at him; the camera drifts sideways
+    return { light: "day", dof: 0.2, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: hand, carry2: h2 } })],
+      gems: [{ p: add(hand, -0.02, 0.045, -0.03), s: 0.034, spark: 1.2 }, { p: add(hand, 0.035, 0.04, -0.03), s: 0.03, spark: 1.2 }],
+      cam: mv(s, f, { pos: add(K, -0.02, 1.05, -4.3), look: add(K, -0.02, 0.92, 0), fov: 46, roll: 0.015 }, { pos: add(K, -0.2, 1.05, -4.3), look: add(K, -0.12, 0.92, 0), fov: 46, roll: -0.01 }),
+      subjects: [["Huddleston", add(K, 0, 0.95, 0), 0.25], ["the stones", add(hand, 0, 0.04, -0.03), 0.02]] }; },
+  // ...stones on his land near Murfreesboro.: a new picture (Crater review 3: the same front-on view, only closer, was no cut):
+  // the reverse angle from the field behind him: Huddleston kneeling near the lens with the stones in his hand, and beyond him
+  // at the field's edge the TO MURFREESBORO road sign (it stands in for that caption), the road and the woods behind it
+  stones: (s, f) => { const u = u01(s, f), hand = add(K, 0.36, 0.87, 0), h2 = add(hand, -0.07, -0.06, 0), MS = Fm(MSIGN.x, groundY(MSIGN.x, MSIGN.z), MSIGN.z);
+    return { light: "day", dof: 0, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: hand, carry2: h2 } })],
+      gems: [{ p: add(hand, -0.02, 0.045, -0.03), s: 0.034, spark: 1.2 }, { p: add(hand, 0.035, 0.04, -0.03), s: 0.03, spark: 1.2 }],
+      cam: mv(s, f, { pos: add(K, 0.9, 1.75, 6.6), look: add(L3(K, MS, 0.5), -0.1, 0.45, 0), fov: 46, roll: -0.015 }, { pos: add(K, 1.05, 1.75, 6.6), look: add(L3(K, MS, 0.5), -0.05, 0.45, 0), fov: 46, roll: 0.01 }),
+      subjects: [["the sign", add(MS, 0, MSIGN.y, -0.1), 0.3], ["Huddleston", add(K, 0, 0.95, 0), 0.25]] }; },
   // Experts confirmed it. They were real diamonds.: the assay office (its sign on the wall): the jeweller and the geologist side
   // by side, each with one of the two stones lying in his open palm at his chest, both looking at them (Crater review 2: one
   // stone floating between two hands; a bare wall)
@@ -429,7 +440,7 @@ const WHIP = new Set(["walk", "deal", "town", "sorting", "night", "dig", "probe"
 export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { tail?: boolean; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2f2a3a", RED = "#e0332e", GREEN = "#2f7a4a";
@@ -451,5 +462,5 @@ export const ITEMS = (): Item[] => ([
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
 /** caption words that something on screen already says are left out of the captions: the town sign says KIMBERLEY while
  *  "Kimberley," is spoken; the park sign says STATE PARK while "a state park." is spoken */
-export const CAPTION_MUTE: [number, number][] = [[Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
+export const CAPTION_MUTE: [number, number][] = [[Wc(1, "murfreesboro."), B("stones")], [Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
 void FIELD; void HOUSE; void DESK; void PLANT1;
