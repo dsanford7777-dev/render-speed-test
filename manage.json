@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "zqKUdp8_cOc",
+    "action": "thumbnail",
+    "title": "4 AIs Graded Every New College Football Coach. 3 Famous Names Landed at the Bottom. #ai #shorts",
+    "file": "thumbs/covers/Hires.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "hwufciSFSJM",
+    "action": "thumbnail",
+    "title": "Philip Rivers Is NC State's Head Coach. 4 AIs Graded the Hire. #ai #shorts",
+    "file": "thumbs/covers/HiresRivers.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "IrOZP7ZE2mY",
+    "action": "thumbnail",
+    "title": "Florida State Hired a 36-Year-Old. Best Hire or Biggest Gamble? 4 AIs Split. #ai #shorts",
+    "file": "thumbs/covers/HiresFsu.jpg"
   }
 ]
