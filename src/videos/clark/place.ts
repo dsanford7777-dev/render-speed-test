@@ -18,13 +18,15 @@ const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.
 // ---- the desert ----
 /** the road through the valley, running along x (z = ROAD.z), half-width hw */
 export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
+/** the road's centre line wanders gently (the road shader draws it there): z at x. Wheels run in its ruts, 0.8 m either side */
+export const roadZ = (x: number) => ROAD.z + 0.6 * Math.sin(x * 0.013);
 /** where Clark stopped: the buckboard's middle (on the +z side of the road, a few metres off it) */
 export const WAG = { x: 0, z: 4.6 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
 export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
 /** the park's entrance sign, far along the road */
-export const PSIGN = { x: -260, z: 6.5, w: 3.6, h: 1.0, y: 1.3 };
+export const PSIGN = { x: -260, z: 9.5, w: 3.6, h: 1.0, y: 1.3 };
 /** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
 export const DOMES: [number, number, number, number][] = [
   // behind the spot (+z), the backdrop of most shots

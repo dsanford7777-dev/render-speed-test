@@ -53,6 +53,10 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   lean?: number; eyes?: number; seated?: boolean; air?: boolean; noCast?: boolean; onBoard?: boolean;
   /** an arm in a cloth sling of this colour (front view) */
   sling?: string;
+  /** a bandaged hand (front view) */
+  bandage?: "l" | "r";
+  /** a rider on a horse (filled in by the world from `mounts`) */
+  ride?: { mirror: boolean };
   /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
   heading?: number;
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
@@ -60,7 +64,11 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
 export type CardKind = "enlist" | "discharge" | "chart" | "map";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
-  light: "day" | "late" | "today" | "office" | "ward";
+  light: "day" | "late" | "today" | "office" | "ward" | "discharge" | "farm";
+  /** hats as props: lying on the ground, or held (its middle, its yaw, tilt about x, roll about z) */
+  hats?: { p: V3; yaw?: number; tilt?: number; roll?: number }[];
+  /** the search party's horses (up to two): where they stand, their yaw (0 = facing +x), their rider (none = led, saddled) */
+  mounts?: { p: V3; yaw: number; who?: string; expr?: Expr; walk?: boolean; phase?: number; head?: number }[];
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
