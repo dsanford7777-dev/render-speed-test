@@ -199,7 +199,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // There's a B-29 bomber at the bottom of Lake Mead...: today, from high off its nose on the left, the whole crusted plane on
   // the silt above the captions: the glazed nose, the long fuselage, the long straight wings, the fallen fin by the tail
   hook: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-    cam: move({ pos: Dp(-31.5, 26, 34.5), look: Dp(-1.5, 0.5, 1.5), fov: 64, roll: 0.02 }, { pos: Dp(-30.8, 25.5, 33.8), look: Dp(-1.5, 0.5, 1.5), fov: 64, roll: -0.01 }, f, 0, s.b),
+    cam: move({ pos: Dp(-36, 30, 38), look: Dp(1.5, -3, 0), fov: 64, roll: 0.02 }, { pos: Dp(-35.3, 29.5, 37.3), look: Dp(1.5, -3, 0), fov: 64, roll: -0.01 }, f, 0, s.b),
     subjects: [["the bomber", WR_MID, 4]] }),
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
   rafts: (s, f) => { const m = RM();
@@ -338,9 +338,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   mussels: (s, f) => ({ light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
     cam: mv(s, f, { pos: add(WR_ENG3, -4.4, 2.9, 7.0), look: add(WR_ENG3, 0.6, -0.9, 0.2), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -4.2, 2.8, 6.7), look: add(WR_ENG3, 0.6, -0.9, 0.2), fov: 50, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
-  // ...and its tail fin has already broken off.: from above, the tall fin lying flat on the silt beside the bare tail
-  fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL,
-    cam: mv(s, f, { pos: Dp(-10, 16, -12.5), look: Dp(4.2, 0, -12.8), fov: 54, roll: 0.0 }, { pos: Dp(-9.5, 15.4, -12.5), look: Dp(4.2, 0, -12.8), fov: 54, roll: 0.0 }),
+  // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
+  // silt beside it, both above the captions, close enough for the shells to read
+  fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL, planeCrop: true,
+    cam: mv(s, f, { pos: Dp(5.4, 17.5, -31.5), look: Dp(5.0, -3.2, -11.0), fov: 70, roll: 0.0 }, { pos: Dp(5.4, 17.0, -30.8), look: Dp(5.0, -3.2, -11.0), fov: 70, roll: 0.0 }),
     subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160,
@@ -350,10 +351,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   thomas: (s, f) => ({ light: "today", dof: 0.3, focus: SIGN, shadowR: 60,
     cam: mv(s, f, { pos: add(SIGN, -7.6, -0.45, -1.6), look: add(SIGN, 0, -0.55, 0.15), fov: 46, roll: -0.02 }, { pos: add(SIGN, -7.0, -0.45, -1.4), look: add(SIGN, 0, -0.55, 0.15), fov: 46, roll: 0.02 }),
     subjects: [["the sign", SIGN, 0.8]] }),
-  // So... should they raise the bomber...: from off its left rear quarter, low on the bed, rising up toward the bright surface
+  // So... should they raise the bomber...: head-on to the crusted nose, low on the bed and rising toward the bright surface, the
+  // wreck big across the frame, its wings running out past the edges (Lake Mead review 2: a small, thin wreck far off over an
+  // empty lower half, and the fourth wide shot of it on the bed)
   raise: (s, f) => { const u = u01(s, f);
-    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-      cam: { pos: Dp(-39 + 3 * u, 15 + 7 * smooth(u), -47 + 3 * u), look: Dp(-2, 0, -4), fov: 72, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", WR_MID, 4]] }; },
+    return { light: "shallow", dof: 0, focus: WR_NOSE, wreck: MUSSEL, planeCrop: true,
+      cam: { pos: Dp(2.4 - 0.8 * u, 2.6 + 4.6 * smooth(u), 25.5 - 2.5 * u), look: Dp(0.6, 0.4 - 4.4 * smooth(u), 4), fov: 64, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", WR_NOSE, 2]] }; },
   // ...or leave it where it fell?: Capt. Madison on the 1948 shore in the late light, the lake where it sank behind him; the
   // subscribe card over the open ground left of him, held to the last frame
   end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 5.6, 1.5, 0.48), look: add(MAD_END, 0, 1.15, 0.48), fov: 46, roll: 0.02 };

@@ -89,7 +89,7 @@ const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { co
 };
 const U_MUS = { value: 0 };
 /** the crust on the small engine parts (no vertex colours): the same shells, the same triplanar mapping */
-const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex() })) as THREE.MeshLambertMaterial, 2.2, "lmCrustTri");
+const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 2.2, "lmCrustTri");
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
@@ -117,7 +117,7 @@ export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: numb
 
 export class B29 {
   g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group();
-  private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = [];
+  private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = []; private glass: THREE.Mesh[] = [];
   private mat: THREE.MeshLambertMaterial;
   constructor() {
     this.g.add(this.body);
@@ -128,9 +128,9 @@ export class B29 {
     // the bullet nose: glazed all round, the frame painted on
     { const g = loft(NOSE, 24, false, true), p = g.attributes.position as THREE.BufferAttribute, uv = new Float32Array(p.count * 2);
       for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv[i * 2] = (Math.atan2(z, y) / Math.PI + 1) * 2; uv[i * 2 + 1] = (x - 11) / 4.2; }
-      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); this.glass.push(n); }
     // the tail gunner's glazing, small dark side windows, the blisters
-    { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg);
+    { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg); this.glass.push(tg);
       for (const s of [-1, 1]) for (const x of [-4.5, 5.5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.04), DARK_M()); w.position.set(x, 0.55, s * 1.39); this.body.add(w); } }
     // wings: long and slender, the tips rounded off by a last narrow section
     for (const s of [-1, 1]) {
@@ -187,6 +187,8 @@ export class B29 {
     for (const d of this.decals) { const onFin = d.parent === this.fin && d.position.z > 0; d.visible = k !== "mussel" || onFin; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : k === "mussel" ? 0.7 : 1); }
     U_MUS.value = k === "mussel" ? 1 : 0;
     // the props, hubs and engine faces crusted too (Lake Mead review 2: clean black blades with yellow tips on a 70-year wreck)
+    // the glazing crusted over like the rest (Lake Mead review 2: its pale panes showed through the crust as a see-through hole)
+    for (const m of this.glass) { if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; }
     for (const E of this.engs) E.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.material === this.mat || (m.material as THREE.Material).transparent) return;
       if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; });
     // the glazing: clear in 1948, murky under silt in 2001, crusted over today
