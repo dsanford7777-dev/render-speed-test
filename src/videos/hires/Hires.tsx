@@ -18,7 +18,7 @@ import { OUT } from "./world";
 // Sponsor spot (every new main episode gets one; rotation: Axon follows Four Pines), in the pause before segment 5
 // ("So who got the top grades?"). len from `python3 scripts/sponsor_mix.py Hires axon 5 <tempo>` (also writes mix.m4a;
 // tempo 1.1829427636363636 from the align run). Run it again whenever align rewrites SEG_TIMES.
-const SP = sponsorBreak("axon", SEG_TIMES, 5, 127);
+const SP = sponsorBreak("axon", SEG_TIMES, 5, 217, 1.1829427636363636);
 export const HIRES_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
@@ -31,7 +31,7 @@ export const Hires: React.FC = () => {
   if (!kit) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
-      <SponsorBreak {...SP} host={OUT.june}>
+      <SponsorBreak {...SP}>
         <Body kit={kit} />
         <Overlays />
         <Captions />
