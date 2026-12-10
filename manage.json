@@ -1,23 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "93GEd4rdfSk",
-    "action": "thumbnail",
-    "title": "We Gave 4 AIs the Same Country to Build. One Postponed the Election. #ai #shorts",
-    "file": "thumbs/covers/Country.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "YZQZKPZetHA",
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
     "action": "replace_text",
-    "find": "https://youtu.be/BHpjpKseoSY",
-    "replace": "https://youtu.be/93GEd4rdfSk"
-  },
-  {
-    "channel": "ai",
-    "videoId": "OcoJfVNxLxs",
-    "action": "replace_text",
-    "find": "https://youtu.be/BHpjpKseoSY",
-    "replace": "https://youtu.be/93GEd4rdfSk"
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
