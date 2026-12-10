@@ -175,7 +175,7 @@ class Game:
         self.drives, self.decisions, self.notes = [], [], []
         toss = self.rng.randrange(2)                      # always drawn, so a replay with receive_first given stays in step
         self.receive_first = toss if receive_first is None else receive_first
-        self.ot_need = None
+        self.ot_need, self.kick_note = None, None
 
     # ---- helpers
     def left_in_game(self):
@@ -251,10 +251,13 @@ class Game:
         if not self.ot and self.half == 2 and lead < 0 and self.left_in_game() <= 300:
             onside = self.ask(k, "kickoff")["call"] == "onside"
         self.clock -= 5
+        self.kick_note = None
         if onside:
             if self.rng.random() < P["onside_recover"]:
                 self.notes.append({"at": self.clock_text(), "note": f"{self.teams[k]['name']} recovers its onside kick"})
+                self.kick_note = "onside kick, recovered by the kicking team"
                 return k, 53
+            self.kick_note = "onside kick, recovered by the receiving team"
             return r, 47
         if self.rng.random() < P["kick_touchback"]:
             return r, 75
@@ -307,6 +310,9 @@ class Game:
         drive = {"n": len(self.drives) + 1, "offense": o, "clock": self.clock_text(), "start": y,
                  "calls": {"approach": approach, "tempo": tempo, "defense": focus}, "edge": round(e, 2), "edge_parts": parts,
                  "series": [], "result": None, "points": 0}
+        if self.kick_note and timed:             # this drive began with an onside kick: say so on its record
+            drive["kick"] = self.kick_note
+        self.kick_note = None
         self.drives.append(drive)
         rng = self.rng
 
@@ -352,7 +358,7 @@ class Game:
                     touchdown("touchdown on the last play")
                     return None, None, None
                 drive["series"].append({"type": "heave to the end zone", "good": False})
-            return done("end of half", None, None)
+            return done("end of half" if self.half == 1 else "end of game", None, None)
 
         while True:
             if timed and self.clock <= 5:
