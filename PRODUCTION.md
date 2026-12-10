@@ -336,6 +336,15 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
 - (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
 
+**Lake Mead review 3 (Dec 10: 32 faults)**
+- (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
+- (new) Reflections match what stands above the water: calm water mirrors the banks (the water shader raymarches the reflected ray over the ground), a flying plane over glassy water gets a mirrored copy, and no painted backdrop or floating blob shows in the mirror.
+- (new) No grey haze over a cabin shot: the camera is inside the glazing from the first frame (a camera just outside the dome puts the glass tint over the whole picture).
+- (new) A sinking plane leaves broken, noisy rings and a bubble patch, never a regular target of perfect circles; a rough splash collar round anything that lands in the water.
+- (new) The same people are staged the same way every time they reappear (one helper, `stageRafts`): side-on seated crew, one raft near and low, one far and high, never overlapping, heads clear of the captions.
+- (new) What the line names must be in the picture: "one broken arm" shows the sling above the captions, not a head over a gunwale; check the prop or wound itself at full size, not only the face.
+- (new) Fact check file: a Short voiced before Dec 9 still needs `factcheck.md` before its next render (plancheck fails without it).
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
@@ -813,7 +822,8 @@ composition `SponsorPreview`.
   here when the episode is uploaded:
   - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
-  - next: fourpines
+  - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
+  - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
@@ -854,7 +864,11 @@ optional fields, so older videos draw exactly as before.
 painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
 desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
 zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
-screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Every
+shot is drawn from its own `st` alone: a shot with no `board` shows an EMPTY board and big screen, one with no `teams`
+shows Utah against Georgia (`FB_START_TEAMS`), whatever the shot before it had. So name the teams and the board in every
+shot where they can be seen. (Until Dec 10 the world kept the last shot's board, so a full render and a still of the same
+frame could differ; a kit that copied `football/world.ts` before then should take the fix.) Places:
 `FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
 `ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
 them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a

@@ -60,6 +60,9 @@ import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
+import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
+import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -157,6 +160,9 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const DreamPadded = padded(Dream);
+const DreamLeadPadded = padded(DreamLead);
+const DreamWallPadded = padded(DreamWall);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -312,6 +318,12 @@ export const Root: React.FC = () => (<>
   <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="FootballPreviewPadded" component={FootballPreviewPadded} durationInFrames={FOOTBALL_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="Dream" component={Dream} durationInFrames={DREAM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamPadded" component={DreamPadded} durationInFrames={DREAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="DreamLead" component={DreamLead} durationInFrames={DREAMLEAD_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamLeadPadded" component={DreamLeadPadded} durationInFrames={DREAMLEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="DreamWall" component={DreamWall} durationInFrames={DREAMWALL_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamWallPadded" component={DreamWallPadded} durationInFrames={DREAMWALL_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />

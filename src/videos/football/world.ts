@@ -12,7 +12,7 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import type { Person3 } from "../cfp/story";
-import { buildFootballSet, FootballSet, teamPlateTex, V3 } from "../shared/footballSet";
+import { buildFootballSet, FB_START_TEAMS, FootballSet, teamPlateTex, V3 } from "../shared/footballSet";
 import { cast } from "../shared/looks";
 
 export type Light = "day" | "storm" | "dusk";
@@ -77,13 +77,15 @@ export class FbWorld {
   private grass: Grass; private cards: Record<string, CardPool> = {};
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
   private faceKey = { board: "", desk: "" };
+  /** the faces the set was built with (the board's is empty, the desk's says THE AI DESK): what a shot that gives none shows */
+  private first: { board: THREE.Texture | null; desk: THREE.Texture | null } = { board: null, desk: null };
 
   constructor() {
     const R = this.root;
     this.hemi = new THREE.HemisphereLight("#ffe9d0", "#5c4a44", 0.6);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4); this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.set = buildFootballSet(); R.add(this.set.group);
+    this.set = buildFootballSet(); R.add(this.set.group); this.first = { board: this.set.board.map, desk: this.set.deskSign.map };
     this.grass = new Grass(this.set.group, this.set.turf, 0.4);
   }
   private card(kind: string): CardPool { let c = this.cards[kind]; if (!c) c = this.cards[kind] = new CardPool(this.root, teamPlateTex(kind.replace(/^p:/, "")), 6, 0.84, 0.29); return c; }
@@ -113,10 +115,14 @@ export class FbWorld {
     // ---- the set's dressing ----
     const S = this.set;
     S.skies.day.visible = light === "day"; S.skies.storm.visible = light === "storm"; S.skies.dusk.visible = light === "dusk"; this.grass.update(cam);
-    if (st.teams) S.dress(st.teams[0], st.teams[1]);
+    // Every shot is drawn from its own `st` alone: a shot that names no teams, board or desk plate gets the set's starting
+    // ones, never what the shot before it left behind. (A render is cut into chunks, and a still is drawn on its own, so a
+    // left-over face would show in some frames of a shot and not in others.)
+    const tm = st.teams ?? FB_START_TEAMS; S.dress(tm[0], tm[1]);
     S.brands(st.brandsFor ?? "", st.brandsFor ? st.brandCount ?? 3 : 0);
-    if (st.board && this.faceKey.board !== st.board.key) { this.faceKey.board = st.board.key; S.board.map = st.board.tex(); S.board.needsUpdate = true; }
-    if (st.desk && this.faceKey.desk !== st.desk.key) { this.faceKey.desk = st.desk.key; S.deskSign.map = st.desk.tex(); S.deskSign.needsUpdate = true; }
+    const bk = st.board?.key ?? "", dk = st.desk?.key ?? "";
+    if (this.faceKey.board !== bk) { this.faceKey.board = bk; S.board.map = st.board ? st.board.tex() : this.first.board; S.board.needsUpdate = true; }
+    if (this.faceKey.desk !== dk) { this.faceKey.desk = dk; S.deskSign.map = st.desk ? st.desk.tex() : this.first.desk; S.deskSign.needsUpdate = true; }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.card(cd.kind).put(k, cd.p, cam, cd.spin ?? 0, cd.s, !!cd.flat); }

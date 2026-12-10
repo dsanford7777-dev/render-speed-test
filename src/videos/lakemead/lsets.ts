@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
+import { SET, SHORE, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
 import { desertSkyTex, sonarTex, altTex, panelTex, secretTex, signTex, planformTex } from "./lpaint";
 import { loft } from "../bomber/b17";
 
@@ -65,13 +65,14 @@ export const lakeWater = (skyT: THREE.Texture, key: string) => {
     uSky: { value: skyT }, uRip: { value: 1 }, uLevel: { value: 0 }, uGlare: { value: 1 }, uCamY: { value: 0 },
     uWake: { value: new THREE.Vector4(0, 0, 0, 1) }, uWakeP: { value: new THREE.Vector4(4, 0, 0, 0) },
     uHull: { value: new THREE.Vector4(0, 0, 0, 1) }, uHullP: { value: new THREE.Vector4(1.5, 0, 0, 0) }, uRing: { value: new THREE.Vector4(0, 0, 1, 0) },
-    uGhost: { value: new THREE.Vector4(0, 0, 0, 0) }, uGhostT: { value: planformTex() } };
+    uGhost: { value: new THREE.Vector4(0, 0, 0, 0) }, uGhostT: { value: planformTex() },
+    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; varying vec3 vWP;
+uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[3]; uniform float uBank; varying vec3 vWP;
 float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }
 float segD(vec2 p, vec2 a, vec2 b, out float u){ vec2 v = b - a; u = clamp(dot(p - a, v) / max(dot(v, v), 1e-4), 0.0, 1.0); return length(p - a - u * v); }
@@ -93,14 +94,33 @@ vec2 grad(vec2 p, float t, float px){
   vec2 fw = fwidth(p); vec2 gr = grad(p, t, max(fw.x, fw.y)) * uRip;
   // spreading rings where the plane went down
   float rgD = length(p - uRing.xy), ring = 0.0;
-  if (uRing.w > 0.0) { float env = (1.0 - smoothstep(uRing.z * 0.6, uRing.z, rgD)) * uRing.w; ring = env * sin(rgD * 2.2 - t * 3.0); gr += env * 0.12 * normalize(p - uRing.xy + 1e-3) * cos(rgD * 2.2 - t * 3.0); }
+  // (Lake Mead review 3: evenly spaced sine rings filling the water read as a printed target) three ripples only, spreading at
+  // different speeds, each broken round its circle by noise and fainter the further out; a patch of churned bubbles at the middle
+  float ang = atan(p.y - uRing.y, p.x - uRing.x);
+  if (uRing.w > 0.0) { for (int k = 0; k < 3; k++) { float fk = float(k), rk = uRing.z * (0.38 + 0.31 * fk) + 0.6 * sin(ang * 3.0 + fk * 1.7);
+      float cr = exp(-pow((rgD - rk) / (0.55 + 0.25 * fk), 2.0)) * smoothstep(0.35, 0.7, vn(vec2(ang * (3.0 + fk) + fk * 5.1, fk * 2.3))) * (1.0 - 0.28 * fk);
+      ring += cr * uRing.w; gr += cr * uRing.w * 0.08 * normalize(p - uRing.xy + 1e-3); }
+    float bub = (1.0 - smoothstep(1.2, 3.2, rgD + 1.2 * vn(p * 0.9))) * smoothstep(0.45, 0.65, vn(p * 1.7 + t * 0.4)) * uRing.w; ring += 0.9 * bub; }
   vec3 N = normalize(vec3(-gr.x, 1.0, -gr.y));
   vec3 R = reflect(-Vd, N); R.y = max(R.y, 0.002);
   // the painted sky, looked up along the reflected ray (the cylinder's horizon sits at the water's height)
   float yHit = ${SKY_R.toFixed(1)} * R.y / max(length(R.xz), 1e-3);
   float sv = clamp((yHit - (${SKY_Y0.toFixed(1)})) / ${SKY_H.toFixed(1)}, 0.0, 1.0);
   float su = atan(R.x, R.z) / 6.2831853 * 4.0;
-  vec3 skyC = texture2D(uSky, vec2(su, sv), 3.5).rgb; // a soft mirror: a sharp one showed the clouds in blocky stripes
+  // the mirror shows only the sky above the painted far ranges (Lake Mead review 3: the cylinder's ranges, mirrored from its own
+  // centre and not from the camera, floated on open water as purple blobs with nothing above them) ...
+  vec3 skyC = texture2D(uSky, vec2(su, max(sv, 0.25)), 3.5).rgb; // a soft mirror: a sharp one showed the clouds in blocky stripes
+  // ... and the real banks and hills: the reflected ray is marched over the ground (the same lakeY), so the sand bank above the
+  // water is mirrored under it in its own colour, hazing with distance like the bank itself (Lake Mead review 3: the water
+  // mirrored the far ranges but not the orange bank in front of them)
+  if (uBank > 0.0) { vec3 P0 = vec3(vWP.x, uLevel, vWP.z); vec3 Rr = normalize(vec3(R.x, max(R.y, 0.004), R.z)); float tt = 2.0; float hitT = -1.0; float hy = 0.0;
+    for (int i = 0; i < 80; i++) { vec3 q = P0 + Rr * tt; float gy = lakeY(q.x, q.z); if (q.y < gy) { hitT = tt; hy = gy; break; } tt *= 1.09; if (tt > 4000.0) break; }
+    if (hitT > 0.0) { vec3 q = P0 + Rr * hitT; float nn = vn(q.xz * 0.02) * 0.6 + vn(q.xz * 0.07) * 0.4;
+      vec3 sand = mix(vec3(0.52, 0.33, 0.19), vec3(0.45, 0.25, 0.13), nn);
+      // today's pale bathtub ring and wet mud under the old waterline
+      sand = mix(sand, vec3(0.66, 0.6, 0.48), (1.0 - smoothstep(-1.0, -0.2, hy)) * step(uLevel + 0.5, hy) * step(uLevel, -1.0));
+      sand = mix(sand, vec3(0.6, 0.62, 0.62) * 0.9, smoothstep(250.0, 3200.0, hitT) * 0.85); // the haze over far hills
+      skyC = mix(skyC, sand * 0.8, uBank); } }
   float fr = 0.08 + 0.92 * pow(1.0 - max(dot(N, Vd), 0.0), 4.0);
   // today's high view down on the wreck's shape: a faint mirror only (Lake Mead review 2: the mirrored clouds and ranges drew a
   // pale blotch and a jagged dark band across the water)
@@ -119,15 +139,24 @@ vec2 grad(vec2 p, float t, float px){
     vec2 fq = vec2(al * 0.09, d * 1.3 + 3.0); mat2 fr = mat2(0.97, -0.26, 0.26, 0.97);
     float fn = 0.5 * vn(fq) + 0.3 * vn(fr * fq * 2.7 + 5.3) + 0.2 * vn(fr * fr * fq * 6.1 + 1.7);
     float st = smoothstep(0.5, 0.68, fn) * (1.0 - smoothstep(0.6, 1.2, length(fwidth(fq * 6.1))));
-    wc = mix(wc, vec3(0.5, 0.68, 0.68), mk * 0.7); wc = mix(wc, vec3(0.94, 0.96, 0.96), mk * st * 0.85); }
+    // (Lake Mead review 3: an even translucent pale band read as a searchlight beam) the churn is patchy and its edges ragged,
+    // the white is only in the streaks
+    float rag = smoothstep(0.25, 0.65, 0.65 * vn(vec2(al * 0.06, d * 0.25 + 1.7)) + 0.35 * vn(vec2(al * 0.21, d * 0.6)));
+    mk *= rag; wc = mix(wc, vec3(0.36, 0.56, 0.58), mk * 0.4);
+    float st2 = smoothstep(0.62, 0.74, 0.6 * vn(vec2(al * 0.05, d * 2.4 + 9.0)) + 0.4 * vn(vec2(al * 0.13, d * 4.1)));
+    wc = mix(wc, vec3(0.94, 0.96, 0.96), mk * max(st, st2) * 0.9); }
   // foam round a floating hull: a broken collar of white just outside the fuselage
   if (uHullP.y > 0.0) { float u; float d = segD(p, uHull.xy, uHull.zw, u) - uHullP.x; float c = (1.0 - smoothstep(0.0, 1.4, abs(d - 0.3))) * step(-0.2, d);
     float br = smoothstep(0.4, 0.7, vn(vec2(u * 30.0, d * 2.0) + t * 0.6)); wc = mix(wc, vec3(0.93, 0.95, 0.95), c * br * uHullP.y * 0.85); }
   // today: the wreck's dark shape under the surface where it lies (the lake giving it back)
-  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 34.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
+  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 40.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
     wc = mix(wc, vec3(0.015, 0.045, 0.06), min(1.0, gm * uGhost.z * 1.15)); }
-  // rings: lit and shaded bands
-  wc *= 1.0 + 0.12 * ring;
+  // the ripples: a lighter crest (no dark troughs), the bubbles white
+  wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
+  // foam where the torn-off engines came down and lie half sunk: a broken white collar round each
+  for (int k = 0; k < 3; k++) { vec4 sp = uSpl[k]; if (sp.w <= 0.0) continue; float ds = length(p - sp.xy);
+    float c = (1.0 - smoothstep(sp.z * 0.55, sp.z, ds + 0.6 * sp.z * (vn(p * 0.45 + float(k) * 7.0) - 0.5))) * smoothstep(0.35, 0.6, vn(p * 0.55 + float(k) * 3.0 + t * 0.3)) * (1.0 - smoothstep(0.8, 1.6, length(fwidth(p * 0.55))));
+    wc = mix(wc, vec3(0.93, 0.95, 0.95), c * sp.w * 0.9); }
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
   wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 60.0) * 0.4 + pow(sp, 10.0) * 0.06) * uGlare; // a soft glare only (calm water: no glinting flecks)
@@ -167,7 +196,7 @@ const raft = () => { const g = new THREE.Group();
   // a fat tube (the men sit IN it, their legs hidden behind the near side) round a floor that stands clear of the water at every
   // bob (Lake Mead review 2: the floor sank under the opaque water, so two men stood on open water inside the ring)
   const tube = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.3, 12, 32), lam("lmRaftM", () => ({ color: "#e8b228" }))); tube.rotation.x = Math.PI / 2; tube.scale.set(1.3, 0.85, 1); tube.position.y = 0.2; g.add(tube);
-  const fl = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.14, 28), lam("lmRaftFl", () => ({ color: "#8a7432" }))); fl.scale.set(1.3, 1, 0.85); fl.position.y = 0.06; g.add(fl);
+  const fl = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.14, 28), lam("lmRaftFl", () => ({ color: "#a08438" }))); fl.scale.set(1.3, 1, 0.85); fl.position.y = 0.06; g.add(fl);
   // a grab line round its side
   const ln = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.022, 4, 40), lam("lmRaftLn", () => ({ color: "#3a3426" }))); ln.rotation.x = Math.PI / 2; ln.scale.set(1.6, 1.13, 1); ln.position.y = 0.28; g.add(ln);
   shadowAll(g); return g; };
@@ -192,6 +221,12 @@ const launch = () => { const g = hull(8.5, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
   const fw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); fw.position.set(0.99, 1.35, 0); fw.rotation.y = -Math.PI / 2; cab.add(fw);
   { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), rf); wh.rotation.y = Math.PI / 2; wh.position.set(0.85, 1.05, 0.45); cab.add(wh);
     const ax = new THREE.Mesh(boxGeo(V(0.85, 1.02, 0.42), V(1.0, 1.08, 0.48)), rf); cab.add(ax); }
+  // a bench along the starboard side and a life ring hung on the cabin's side: it reads as a boat from on board (Lake Mead
+  // review 3: the arm shot's background was blank brown planes)
+  g.add(new THREE.Mesh(boxGeo(V(-3.3, 0.06, 0.78), V(0.6, 0.44, 1.22)), lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true }))));
+  { const lr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.085, 10, 24), lam("lmLifeR", () => ({ color: "#f2efe6" }))); lr.add(ring);
+    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
+    lr.position.set(1.8, 1.15, -0.99); cab.add(lr); }
   shadowAll(cab); g.add(cab); return g; };
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
 const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "lmSonarB");
@@ -231,6 +266,11 @@ export function buildLake(): LakeSet {
       { const sc = 1.1 + 1.1 * rr(i * 3.2); bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 6), m: M4(x, y - 0.55 * sc, z, rr(i * 1.7) * 6, sc, sc * 1.9), tint: 0.9 + 0.15 * rr(i * 6) }); } }
     for (let i = 0; i < 160; i++) { const x = ST.x - 90 + rr(i * 2.9) * 180, z = ST.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (y < WATER_NOW + 0.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 28) continue;
       const s = 0.25 + 0.6 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
+    // boulders and rock ledges along the 1948 waterline, in clusters, half in the water (Lake Mead review 3: flat sand meeting
+    // flat water drew one ruled straight shoreline): they break the line into an uneven edge, each with its mirror below it
+    { let n = 0; for (let i = 0; i < 60000 && n < 1400; i++) { const x = -900 + rr(i * 5.7 + 3) * 1900, z = -1400 + rr(i * 9.1 + 7) * 3800, y = lakeY(x, z);
+        if (y < -0.9 || y > 1.8 || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
+        const sc = 0.8 + 3.2 * Math.pow(rr(i * 1.9), 2); rl.push({ g: rockGeo(sc, i + 5000, 1, 0.6), m: M4(x, y - sc * 0.3, z, rr(i * 2.3) * 6, 1, 0.75) }); n++; } }
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); }
   // ---- St. Thomas: concrete foundations and low broken walls on the dry flat, the Park Service sign ----
   const town = new THREE.Group(); G.add(town);

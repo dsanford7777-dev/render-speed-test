@@ -25,6 +25,8 @@ export const midX = (z: number) => 60 * Math.sin(z * 0.0021) + 30 * Math.sin(z *
 export const ST = { x: 245, z: 300, r: 70, y: -27 };
 /** the shoreline's distance from the middle line wanders, so no bank runs straight */
 const shoreD = (z: number) => 40 * Math.sin(z * 0.007) + 25 * Math.sin(z * 0.017 + 2);
+/** the 1948 shore's headlands and coves (metres up or down) */
+const shoreBump = (x: number, z: number) => 4.2 * Math.sin(z * 0.021 + x * 0.006 + 0.5) * Math.sin(z * 0.0093 - x * 0.011 + 1.1) + 2.4 * Math.sin(z * 0.053 - x * 0.017 + 1.9) + 1.1 * Math.sin(z * 0.13 + x * 0.07);
 /** ground height (set-local x, z). The same function is written in GLSL for the water's shallows (lakeGLSL below) */
 export const lakeY = (x: number, z: number) => {
   const d = Math.abs(x - midX(z)) + shoreD(z);
@@ -35,6 +37,9 @@ export const lakeY = (x: number, z: number) => {
   // the drowned banks: spurs and gullies down the slope, so today's shoreline wanders in and out (Lake Mead review 2: one
   // smooth slope cut a dead-straight shoreline on a flat tilted sheet). None in the channel or at the 1948 shore
   y += (6 * Math.sin(z * 0.043 + x * 0.011) * Math.sin(x * 0.029 + 1.3) + 3.5 * Math.sin(z * 0.071 - x * 0.023 + 0.7)) * sstep(80, 150, d) * (1 - sstep(260, 320, d));
+  // the 1948 shore: headlands and coves (Lake Mead review 3: flat sand meeting flat water drew one ruled straight shoreline in
+  // every water shot), so the waterline wanders in and out and the near bank rises from it in uneven humps
+  y += shoreBump(x, z) * sstep(250, 320, d) * (1 - sstep(430, 520, d));
   // the St. Thomas flat: levelled, a gentle slope down toward today's water
   const sd = Math.hypot(x - ST.x, z - ST.z), k = 1 - sstep(ST.r * 0.6, ST.r * 1.4, sd);
   y = y * (1 - k) + (ST.y - 0.02 * (ST.x - x)) * k;
@@ -49,6 +54,7 @@ float lakeY(float x, float z){
   float y = -62.0 + 62.0 * sst(60.0, 340.0, d);
   y += 22.0 * sst(330.0, 430.0, d) + 95.0 * sst(420.0, 950.0, d) * (0.65 + 0.35 * sin(z * 0.004 + x * 0.002)) + 14.0 * sin(z * 0.011 + x * 0.007) * sin(x * 0.013 - z * 0.005) * sst(340.0, 520.0, d);
   y += (6.0 * sin(z * 0.043 + x * 0.011) * sin(x * 0.029 + 1.3) + 3.5 * sin(z * 0.071 - x * 0.023 + 0.7)) * sst(80.0, 150.0, d) * (1.0 - sst(260.0, 320.0, d));
+  y += (4.2 * sin(z * 0.021 + x * 0.006 + 0.5) * sin(z * 0.0093 - x * 0.011 + 1.1) + 2.4 * sin(z * 0.053 - x * 0.017 + 1.9) + 1.1 * sin(z * 0.13 + x * 0.07)) * sst(250.0, 320.0, d) * (1.0 - sst(430.0, 520.0, d));
   float sd = length(vec2(x - ${ST.x.toFixed(1)}, z - ${ST.z.toFixed(1)})), k = 1.0 - sst(${(ST.r * 0.6).toFixed(1)}, ${(ST.r * 1.4).toFixed(1)}, sd);
   y = y * (1.0 - k) + (${ST.y.toFixed(1)} - 0.02 * (${ST.x.toFixed(1)} - x)) * k;
   return y;
