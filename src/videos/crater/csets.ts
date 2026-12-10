@@ -234,7 +234,7 @@ export function buildFarm(): FarmSet {
     pb.add(B(bx - 1.15, groundY(bx, bz) - 0.2, bz - 0.5, bx + 1.15, 0.95, bz - 0.44), white);
     gableX(pb, bx - bw, bx + bw, bz, bz + 2 * bd, 2.5, 0.9, 0.25, M("crBoothRoof", "#3e5a44"));
     for (const sx of [-1, 1]) gableEndX(pb, bx + sx * bw, bz, bz + 2 * bd, 2.5, 0.9, white);
-    pb.build(park, true); BLOCKS.push([bx - bw - 0.3, bx + bw + 0.3, bz - 0.55, bz + 2 * bd + 0.3]); }
+    pb.build(park, true); BLOCKS.push([bx - bw - 0.3, bx + bw + 0.3, bz - 0.02, bz + 2 * bd + 0.3]); }
   const skies = { day: skyCyl(G, daySkyTex(), "#3d7ac2", 50, 60, 1600, 1100, -260), night: skyCyl(G, nightSkyTex(), "#1c2a52", 50, 60, 1599, 1100, -260) };
   b.build(G, true); ob.build(old, true); noInk(G);
   // grass everywhere but the field, the road, the pads and the buildings

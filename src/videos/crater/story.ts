@@ -136,10 +136,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: add(q.p, -0.6, 1.25, -4.6), look: add(q.p, 0.45, 1.0, 0.6), fov: 44, roll: 0.02 * Math.sin(hx) },
       subjects: [["Huddleston", head(q.p), 0.25]] }; },
   // ...John Wesley Huddleston found...: kneeling, his hand on a stone glinting on the soil
-  kneel: (s, f) => { const u = u01(s, f), hand = add(K, -0.3, 0.2, -0.3);
-    return { light: "day", dof: 0.2, focus: add(K, 0, 0.9, 0), people: [P("hud", K, "smile", 0, { mode: "kneel", hw: [hand], heading: PI })], gems: [{ p: add(hand, 0, -0.03, -0.02), s: 0.03, spark: 1.2 }, { p: add(K, -0.5, 0.03, -0.42), s: 0.026, spark: 1.0 }],
+  kneel: (s, f) => { const u = u01(s, f), hand = add(K, -0.32, 0.78, -0.3);
+    return { light: "day", dof: 0.2, focus: add(K, 0, 0.9, 0), people: [P("hud", K, "smile", 0, { mode: "kneel", hw: [hand], heading: PI })], gems: [{ p: add(hand, 0, 0.04, -0.04), s: 0.034, spark: 1.2 }],
       cam: mv(s, f, { pos: add(K, 0.9, 2.1, -3.2), look: add(K, -0.1, 1.0, 0), fov: 44, roll: 0.02 }, { pos: add(K, 0.8, 2.05, -3.05), look: add(K, -0.1, 1.0, 0), fov: 44, roll: -0.02 }),
-      subjects: [["Huddleston", add(K, 0, 1.0, 0), 0.25], ["the stone", hand, 0.02]] }; },
+      subjects: [["Huddleston", add(K, 0, 1.0, 0), 0.25], ["the stone", add(hand, 0, 0.04, -0.04), 0.02]] }; },
   // ...two glittering stones on his land near Murfreesboro.: standing, the two stones in his open hand at his chest, glinting
   stones: (s, f) => { const hd = add(K, -0.32, 1.36, -0.22);
     return { light: "day", dof: 0.35, focus: head(K), closeup: true, people: [P("hud", K, "smile", 0, { hw: [hd], heading: PI })],
@@ -148,7 +148,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the stones", add(hd, 0.02, 0.04, -0.03), 0.02], ["Huddleston", head(K), 0.25]] }; },
   // Experts confirmed it. They were real diamonds.: the office: a jeweller holding a stone up to his eye, a geologist pointing
   // at it, Huddleston beside them grinning
-  experts: (s, f) => { const E1 = Rm(0.0, 0, 0.3), E2 = Rm(0.85, 0, 0.45), H = Rm(-0.7, 0, 0.9), st = Rm(0.25, 1.45, 0.1);
+  experts: (s, f) => { const E1 = Rm(0.0, 0, 0.3), E2 = Rm(0.85, 0, 0.45), H = Rm(-0.5, 0, 0.9), st = Rm(0.25, 1.45, 0.1);
     return { light: "office", dof: 0.2, focus: head(E1), key: Rm(1.6, 2.6, 0.5),
       people: [P("exp1", E1, "smile", 0, { hw: [st] }), P("exp2", E2, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(st, 0.06, 0, 0) } }), P("hud", H, "smile", 0, { heading: PI })],
       gems: [{ p: add(st, 0, 0.05, -0.04), s: 0.045, spark: 1.2 }],
@@ -210,7 +210,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(gF(PLANT2.x, PLANT2.z), 0, 5, 3), 4]] }; },
   // Buildings and machines burned, and many suspected arson.: the boiler house burning, its flywheel and boiler in the flames;
   // the two owners in front, side on, watching it, one pointing at it
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 0.8, ENGINE.z - 5.6), O2 = gF(ENGINE.x - 0.8, ENGINE.z - 5.9);
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 0.75, ENGINE.z - 5.6), O2 = gF(ENGINE.x - 0.55, ENGINE.z - 5.9);
     return { light: "night", dof: 0.1, focus: head(O1), glow: 1, key: add(EN, 0, 3, 0),
       people: [P("own1", O1, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(EN, -0.8, 2.2, 0) } }), P("own2", O2, "nervous", 0, { noCast: true, heading: PI })],
       fire: flames(ENG_FIRE, 2.6, f, 7), smoke: smokeFrom([add(EN, 0, 4.5, 0.5)], f, 0.7, 6),
@@ -226,9 +226,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone up beside his face, grinning
   bigstone: (s, f) => { const hd = add(DG, -0.3, 1.38, -0.2);
     return { light: "day", dof: 0.35, focus: head(DG), closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, 0, 0.07, -0.05), s: 0.11, spark: 0.6 }],
+      gems: [{ p: add(hd, 0.06, 0.06, -0.38), s: 0.1, spark: 0.6 }],
       cam: mv(s, f, { pos: add(DG, 0.3, 1.55, -3.9), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: 0.02 }, { pos: add(DG, 0.26, 1.55, -3.75), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: -0.01 }),
-      subjects: [["the big diamond", add(hd, 0, 0.05, -0.03), 0.03], ["the worker", head(DG), 0.25]] }; },
+      subjects: [["the big diamond", add(hd, 0.075, 0.065, -0.45), 0.03], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, idle, its door boarded up with a CLOSED sign, from off its left side
   closed: (s, f) => ({ light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true,
     cam: mv(s, f, { pos: add(P1F, 2.4, 2.2, -13), look: add(P1F, 0, 2.0, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, 2.2, 2.15, -12.3), look: add(P1F, 0, 2.0, 0), fov: 46, roll: 0.02 }),
@@ -256,7 +256,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // rises over it to the field beyond
   park: (s, f) => { const RG = gF(PSIGN.x + 1.3, PSIGN.z - 4.0), u = u01(s, f), SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z);
     return { light: "today", dof: 0, focus: SG, people: [P("ranger", RG, "smile", 0, { heading: PI })],
-      cam: move({ pos: add(SG, 0.6, 1.4, -12.0), look: add(SG, 0.6, -1.3, 0), fov: 46, roll: 0.02 }, { pos: add(SG, 0.6, 3.6, -14.0), look: add(SG, 0.6, -1.0, 6), fov: 48, roll: -0.01 }, f, s.a + 30, s.b),
+      cam: move({ pos: add(SG, 0.6, 1.4, -12.0), look: add(SG, 0.6, -1.3, 0), fov: 46, roll: 0.02 }, { pos: add(SG, 0.75, 1.35, -12.6), look: add(SG, 0.7, -1.3, 0.5), fov: 47, roll: -0.01 }, f, s.a + 30, s.b),
       subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25]] }; },
   // Today, anyone can pay a small fee...: a visitor at the fee booth handing his fee to the ranger, who gives him a ticket
   fee: (s, f) => { const RG = gF(BOOTH.x + 0.1, BOOTH.z - 0.25), DD = gF(BOOTH.x - 0.85, BOOTH.z - 0.85), mid = add(gF(BOOTH.x - 0.38, BOOTH.z - 0.6), 0, 1.08, 0);
