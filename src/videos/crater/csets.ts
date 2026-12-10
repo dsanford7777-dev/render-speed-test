@@ -114,7 +114,7 @@ export function buildFarm(): FarmSet {
   // clods and pebbles in the furrows between the hook's lens and its diamond, so its lower frame reads as turned soil (Crater review 2)
   { const clod = [lam("crClod1", () => ({ color: "#7e6a50" })), lam("crClod2", () => ({ color: "#94805f" })), lam("crClod3", () => ({ color: "#6a5844" }))];
     for (let i = 0; i < 70; i++) { const x = HOOKGEM.x - 1.1 + 2.2 * rr(i * 1.7 + 500), z = HOOKGEM.z - 2.2 + 1.95 * rr(i * 2.9 + 600), r = 0.02 + 0.045 * rr(i * 4.1 + 700);
-      if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.22) continue;
+      if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.5) continue;
       const g = new THREE.IcosahedronGeometry(r, 1); g.scale(1 + 0.5 * rr(i + 3), 0.55, 1 + 0.5 * rr(i + 9)); g.rotateY(rr(i * 9.1) * 6.3); g.translate(x, groundY(x, z) + r * 0.12, z); ob.add(g, clod[i % 3]); } }
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   { const { x, z, hw, d, h } = HOUSE;
