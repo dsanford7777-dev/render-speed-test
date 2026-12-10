@@ -1069,10 +1069,13 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   if (upright) { const A = legs[0].ank; p.stroke([[300 - 4 * u, hipY + 6 * u], [A[0] + 5 * u, A[1] - 6 * u]], 4.5 * u, "#3a2618"); }   // the stirrup leather, behind the leg
   for (const L of legs) {
     const knee = mode === "swing" || mode === "sit" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
-    const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
-    p.stroke([hp0, knee, L.ank], 5.8 * u * LOOK.limb, L.near ? nearCol : farCol);
+    // the far leg sits a little behind the near one along the whole leg (Crater review 2: at the passing phase of a walk the
+    // two legs drew over each other and read as one stick leg), so both legs always show
+    const fo = L.near || mode === "ride" || mode === "swing" || mode === "sit" ? 0 : -9 * u;
+    const hp0: P2 = [300 + (L.near ? 0 : -5 * u) + fo, hipY], kn2: P2 = [knee[0] + fo, knee[1]], an2: P2 = [L.ank[0] + fo, L.ank[1]];
+    p.stroke([hp0, kn2, an2], 5.8 * u * LOOK.limb, L.near ? nearCol : farCol);
     const c = Math.cos(L.pitch), s = Math.sin(L.pitch);
-    footStroke(p, [L.ank[0] - 3 * u * c, L.ank[1] - 3 * u * s], [L.ank[0] + 13 * u * c, L.ank[1] + 13 * u * s + 0.5 * u],
+    footStroke(p, [an2[0] - 3 * u * c, an2[1] - 3 * u * s], [an2[0] + 13 * u * c, an2[1] + 13 * u * s + 0.5 * u],
       7.5 * u, L.near ? footCol : footCol === INK ? INK : shade(footCol, 0.82));
   }
   if (upright) { // the stirrup leather down from the seat and the iron under the ball of the foot
@@ -1090,6 +1093,16 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     const e: P2 = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16) * Math.sign(ang || 1);
     return [S, e, [e[0] + Math.sin(a2) * aLen * 0.5, e[1] + Math.cos(a2) * aLen * 0.5]];
   };
+  const front = tcx + 1.0 * T.a + 7 * u, backE = tcx - 1.0 * T.a - 6 * u;
+  /** an arm hanging a little forward, its hand past the torso's front edge (k lifts it: 0 = at the hip, 1 = at the waist) */
+  const frontArm = (k: number): [P2, P2, P2] => { const h: P2 = [front + 2 * u, S[1] + (0.86 - 0.2 * k) * aLen]; return [S, [S[0] + 0.25 * T.a, S[1] + 0.47 * aLen], h]; };
+  /** an arm hanging a little back, its hand past the torso's back edge */
+  const backArm = (): [P2, P2, P2] => { const h: P2 = [backE - 2 * u, S[1] + 0.84 * aLen]; return [S, [S[0] - 0.45 * T.a, S[1] + 0.47 * aLen], h]; };
+  /** a walking arm: s = -1 swung back .. 1 swung forward. The near arm swings in front of the torso and the far arm behind it,
+   *  each hand always clear of the torso's outline (at the passing phase real arms pass the body and vanish into it) */
+  const walkArm = (s0: number, isNear: boolean): [P2, P2, P2] => { const s1 = Math.max(-1, Math.min(1, s0)), A = 0.2 * aLen;
+    const hx = isNear ? front + 2 * u + A * (s1 + 1) / 2 : backE - 2 * u - A * (1 - s1) / 2, hy = S[1] + (0.86 - 0.1 * Math.abs(s1)) * aLen;
+    return [S, [S[0] + (hx - S[0]) * 0.35, S[1] + 0.47 * aLen], [hx, hy]]; };
   const rifle = (!!o.rifle || !!o.spear) && (mode === "march" || mode === "stand");
   const B0: P2 = [tcx + 0.72 * T.a, chin + (o.spear ? 1.0 : 0.58) * HH], B1: P2 = o.spear ? [tcx + 0.2 * T.a, crown - 1.0 * HH] : [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near: [P2, P2, P2], far: [P2, P2, P2] | null;
@@ -1115,15 +1128,23 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     near = [S, [(S[0] + hN[0]) / 2 + 0.03 * HH * (dy / d), (S[1] + hN[1]) / 2 - 0.03 * HH * (dx / d)], hN];
     // the far arm hangs a little forward of the body, so it shows past the torso's front edge (Crater review 1: with no far
     // arm a pointing figure read as armless)
-    far = [S, [S[0] + 0.2 * T.a, S[1] + 0.46 * aLen], [S[0] + 0.55 * T.a + 6 * u, S[1] + 0.9 * aLen]];
+    // (Crater review 2: hung inside the torso's outline it still did not show: it now hangs clear of the back edge)
+    far = backArm();
   } else if (opts.carry) { const hN: P2 = opts.carry;
     near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.16 * HH], hN];
-    far = [S, [(S[0] + hN[0]) / 2 + 4 * u, (S[1] + hN[1]) / 2 + 0.05 * HH], [hN[0] + 10 * u, hN[1] - 0.2 * HH]];
+    // the far hand lands a clear hand's width beside the near one (Crater review 2: 10 units off it was hidden by the near hand)
+    const fH: P2 = [hN[0] - 16 * u, hN[1] + 0.04 * HH];
+    far = [S, [(S[0] + fH[0]) / 2 - 6 * u, (S[1] + fH[1]) / 2 + 0.12 * HH], fH];
   } else if (mode === "sit") { const hN: P2 = [300 + 0.6 * l1, hipY - 0.05 * HH];   // hands resting on the thighs
     near = [S, [S[0] + 2 * u, (S[1] + hN[1]) / 2 + 0.02 * HH], hN]; far = [S, [S[0] - 2 * u, (S[1] + hN[1]) / 2], [hN[0] - 8 * u, hN[1] - 0.02 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
-  else if (mode === "stand") { near = swingArm(rad(-12)); far = [S, [S[0] + 0.2 * T.a, S[1] + 0.46 * aLen], [S[0] + 0.55 * T.a + 6 * u, S[1] + 0.9 * aLen]]; }
-  else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
+  // standing: the near arm hangs a little forward, its hand clear of the torso's front edge; the far arm a little back, clear of
+  // its back edge, so both arms always show (Crater review 2: two arms hanging inside the torso's outline read as no arms)
+  else if (mode === "stand") { near = frontArm(0); far = backArm(); }
+  // walking: the arms swing with the legs, elbows bent so each forearm comes out past the torso (Crater review 2: straight arms
+  // swinging ±30 deg stayed inside the torso at the passing phase and the walker read as armless)
+  else if (mode === "march") { near = walkArm(-nearFwd, true); far = walkArm(nearFwd, false); }
+  else { near = swingArm(rad(-30) * nearFwd); far = null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u * LOOK.limb, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
