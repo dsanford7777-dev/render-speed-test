@@ -18,7 +18,9 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 /** the sponsor spot goes in the pause before this segment (the reveal of question two); its length in frames comes from
  *  scripts/sponsor_mix.py Coach healthcareready 6 <tempo> */
-export const SPONSOR_SEG = 6, SPONSOR_LEN = 124;
+export const SPONSOR_SEG = 6, SPONSOR_LEN = 260;
+/** the voice's tempo from the Align log (align run of Dec 10, 2026): sponsor_mix.py reads the line at this speed */
+export const SPONSOR_TEMPO = 1.1222073909774435;
 /** the frame the sponsor spot cuts in at (same formula as sponsorBreak): the next shot starts here, so nothing of the old shot comes back after the spot */
 export const SPONSOR_AT = Math.round(((SEG_TIMES[SPONSOR_SEG - 1][1] + SEG_TIMES[SPONSOR_SEG][0]) / 2) * FPS);
 const CUTS: [string, number][] = [

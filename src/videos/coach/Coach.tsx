@@ -16,11 +16,11 @@ import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
 import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
-import { SPONSOR_SEG, SPONSOR_LEN } from "./story";
+import { SPONSOR_SEG, SPONSOR_LEN, SPONSOR_TEMPO } from "./story";
 
 // Sponsor spot (every new main episode gets one; rotation: Healthcare Ready follows Axon), right before the reveal.
-// at/len from scripts/sponsor_mix.py Coach healthcareready <k> <tempo> (also writes mix.m4a).
-const SP = sponsorBreak("healthcareready", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN);
+// len from scripts/sponsor_mix.py Coach healthcareready <k> <tempo> (also writes mix.m4a); the tempo times the line's captions.
+const SP = sponsorBreak("healthcareready", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN, SPONSOR_TEMPO);
 export const COACH_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
@@ -30,13 +30,17 @@ const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }
 export const Coach: React.FC = () => {
   const kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
+  // the episode's own captions step aside for the sponsor line's captions: the scene replays its last frames in
+  // slow motion under the flyer, and the last caption before the spot ("pick.") would hang there for the whole line
+  const f = useCurrentFrame();
+  const inSpot = f >= SP.at && f < SP.at + SP.len;
   if (!kit) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
-      <SponsorBreak {...SP} host={OUT.june}>
+      <SponsorBreak {...SP}>
         <Body kit={kit} />
         <Overlays />
-        <Captions />
+        {inSpot ? null : <Captions />}
       </SponsorBreak>
       <SubscribeTag total={COACH_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
       {voice ? <Audio src={staticFile("coach/mix.m4a")} /> : null}
