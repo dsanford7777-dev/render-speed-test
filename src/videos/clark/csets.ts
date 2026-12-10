@@ -216,7 +216,7 @@ export function buildRoom(): RoomSet {
     walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
     windowAt(R, rb, 2.6);
     onWall(R, samplerTex(), -0.4, 1.28, 0.96, 0.6, "clSamplerM");
-    rb.add(B(ox - 0.4 - 0.54, 0.94, z1 - 0.06, ox - 0.4 + 0.54, 1.62, z1 - 0.04), M("clSampFr", "#4a2e1c"));
+    rb.add(B(ox - 0.4 - 0.54, 0.94, z1 - 0.02, ox - 0.4 + 0.54, 1.62, z1), M("clSampFr", "#4a2e1c"));
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
     // the cradle: a wooden box on two curved rockers, a patchwork quilt, the baby asleep in it
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);

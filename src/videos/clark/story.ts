@@ -153,7 +153,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // man, his left hand bandaged in all three): A his bandaged hand held up, B on his fever cot under the TYPHOID FEVER chart,
   // C in Union blue under the flag. Whips at 37 and 58 (caption-group starts)
   hook: (s, f) => {
-    if (f < 37) { const C = Rm(-0.9, 0, 1.2), hl = add(C, 0.3, 1.02, -0.25);
+    if (f < 37) { const C = Rm(-1.7, 0, 1.4), hl = add(C, 0.3, 1.02, -0.25);
       const cam = move({ pos: add(C, 0.3, 0.95, -5.3), look: add(C, 0.05, 0.5, 0), fov: 42, roll: 0.01 }, { pos: add(C, 0.2, 0.95, -5.0), look: add(C, 0.05, 0.5, 0), fov: 42, roll: -0.01 }, f, 0, 36);
       return { light: "ward", dof: 0.25, focus: head(C), cam, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "firm", 0, { hw: [hl], bandage: "l", heading: PI })],
         subjects: [["the soldier", head(C), 0.25], ["his bandaged hand", hl, 0.06]] }; }
@@ -179,7 +179,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Born in Canada in 1844,: a farmhouse in Canada West: his mother kneeling at the cradle, the baby asleep in it, the HOME /
   // CANADA WEST sampler on the plank wall, a window
   born: (s, f) => { const M0 = Rm(CRADLE.x + 0.85, 0, CRADLE.z - 0.15), rim = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z - 0.1), rim2 = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z + 0.12);
-    const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.45, 1.6, CRADLE.z - 3.6), look: Rm(CRADLE.x + 0.3, 0.85, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.2, 1.55, CRADLE.z - 3.3), look: Rm(CRADLE.x + 0.3, 0.85, CRADLE.z), fov: 46, roll: -0.01 });
+    const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.75, 1.55, CRADLE.z - 3.9), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.6, 1.5, CRADLE.z - 3.6), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: -0.01 });
     return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
       subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(-0.4, 1.28, 3.97), 0.2]] }; },
   // ...he enlisted in a New York infantry regiment in 1862.: the recruiting office (its sign and the flag): the recruiting
@@ -247,14 +247,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // both hands on the rope, his horse behind him
   tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.62, WAG.z - 0.5), u = u01(s, f);
     const h1 = add(ring, 0.05, 0.03 + 0.04 * Math.sin(u * 9), -0.03), h2 = add(ring, 0.2, 0.06 - 0.03 * Math.sin(u * 9), -0.02);
-    const cam = mv(s, f, { pos: add(w, 1.6, 1.6, -7.6), look: add(w, 2.0, 1.0, 0), fov: 40, roll: 0.01 }, { pos: add(w, 1.4, 1.6, -7.2), look: add(w, 2.0, 1.0, 0), fov: 40, roll: -0.01 });
+    const cam = mv(s, f, { pos: add(w, 2.4, 1.7, -9.6), look: add(w, 2.6, 1.0, 0), fov: 42, roll: 0.01 }, { pos: add(w, 2.2, 1.7, -9.2), look: add(w, 2.6, 1.0, 0), fov: 42, roll: -0.01 });
     return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], rig: { ...PARKED()!, tieBack: 3.2 }, rigCrop: true,
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
   // ...wandered off, possibly looking for water.: Clark walking away from the wagon across the sand in profile, the way he
   // faces; the wagon and the tied horse left behind him
   wander: (s, f) => { const tt = t(f - s.a), v = 0.9, w = WP(), p = gD(WAG.x - 3.2 - v * tt, WAG.z - 2.4 - 0.1 * tt);
     const q = P("clark", p, "nervous", 0, { side: { phase: ((tt * v) / 1.4) % 1, mirror: true } });
-    const cam: Cam = { pos: add(p, -0.1, 1.7, -8.5), look: add(p, -0.7, 1.0, 0), fov: 40, roll: 0 };
+    const cam: Cam = { pos: add(p, 0.6, 1.8, -9.5), look: add(p, 0.3, 1.0, 0), fov: 46, roll: 0 };
     return { light: "day", dof: 0.05, focus: head(p), cam, people: [q], rig: PARKED(), rigCrop: true, subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under the buckboard, into its shade,: his way in, at ground level: the camera goes in under the wagon's
   // bed, into its shade, and looks out from it at the glare (never him)
@@ -278,7 +278,6 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = mv(s, f, { pos: add(w, -3.6, 1.5, -8.4), look: add(w, -2.9, 1.1, 0), fov: 44, roll: 0 }, { pos: add(w, -3.9, 1.5, -8.1), look: add(w, -3.0, 1.1, 0), fov: 44, roll: 0 });
     return { light: "day", dof: 0.05, focus: head(A1), cam, rig: PARKED(), rigCrop: true,
       people: [P("finder1", A1, "firm", 0, { side: { phase: 0, mirror: false, stand: true } }), P("finder2", A2, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
-      mounts: [{ p: gD(WAG.x - 6.0, WAG.z + 1.4), yaw: 0.25 }, { p: gD(WAG.x - 6.8, WAG.z + 3.0), yaw: -0.2 }],
       subjects: [["the first man", head(A1), 0.25], ["the second man", head(A2), 0.25]] }; },
   // There was no park here then.: high over the empty valley, the rough road running through the domes, no one in sight
   nopark: (s, f) => { const u = u01(s, f);
@@ -286,8 +285,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(-20, 0), 2]] }; },
   // Decades later, it became Nevada's first state park.: today, the park's entrance sign set back from the paved road, a ranger
   // standing whole beside it, his hand on its corner
-  statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x - PSIGN.w / 2 - 0.75, PSIGN.z - 0.75), corner = Ds(PSIGN.x - PSIGN.w / 2 - 0.25, y0 + PSIGN.y + 0.25, PSIGN.z - 0.2);
-    const cam = mv(s, f, { pos: Ds(PSIGN.x - 2.6, 1.7, PSIGN.z - 11), look: Ds(PSIGN.x - 0.9, 1.25, PSIGN.z), fov: 34, roll: 0.01 }, { pos: Ds(PSIGN.x - 1.4, 1.7, PSIGN.z - 10.2), look: Ds(PSIGN.x - 0.9, 1.25, PSIGN.z), fov: 34, roll: -0.01 });
+  statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x + PSIGN.w / 2 + 0.7, PSIGN.z - 0.75), corner = Ds(PSIGN.x + PSIGN.w / 2 + 0.22, y0 + PSIGN.y + 0.25, PSIGN.z - 0.2);
+    const cam = mv(s, f, { pos: Ds(PSIGN.x + 5.4, 1.55, PSIGN.z - 10.4), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: 0.01 }, { pos: Ds(PSIGN.x + 5.3, 1.55, PSIGN.z - 9.9), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: -0.01 });
     return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.3, { hw: [corner], heading: PI })],
       subjects: [["the sign", Ds(PSIGN.x, y0 + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
   // Today, the park road runs right past the spot,: today, low beside the paved road, the memorial and the marker at the
