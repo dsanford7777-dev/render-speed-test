@@ -1,0 +1,1575 @@
+{{Short description|American college football season}}
+{{Use American English|date=November 2025}}
+{{Use mdy dates|date=November 2025}}
+{{Infobox college sports team season
+| year = 2019
+| team = LSU Tigers
+| sport = football
+| logo = Louisiana State University (block logo).svg
+| logo_size = 150
+| logo_alt = 
+| image = 
+| image_size = 250px
+| image_alt = 
+| conference = Southeastern Conference
+| division = West Division
+| short_conf = SEC
+| CFPRank = 
+| CoachRank = 1
+| APRank = 1
+| record = 15–0
+| conf_record = 8–0
+| head_coach = [[Ed Orgeron]]
+| hc_year = 3rd
+| off_coach = [[Steve Ensminger]]
+| oc_year = 2nd
+| def_coach = [[Dave Aranda]]
+| dc_year = 4th
+| off_scheme = [[Spread offense|Pro Spread]]
+| def_scheme = [[3–4 defense|3–4]]
+| stadium = [[Tiger Stadium (LSU)|Tiger Stadium]]
+| champion = Consensus national champion<br>SEC champion<br>SEC Western Division champion<br>Peach Bowl champion
+| bowl = [[2019 Peach Bowl|Peach Bowl]] (CFP Semifinal),<br>{{Tooltip|W|Won}} 63–28 vs. [[2019 Oklahoma Sooners football team|Oklahoma]]<br>[[2020 College Football Playoff National Championship|CFP National Championship]]
+| bowl_result = <br>{{Tooltip|W|Won}} 42–25 vs. [[2019 Clemson Tigers football team|Clemson]]
+| conf_champ = [[2019 SEC Championship Game|SEC Championship Game]]
+| conf_champ_result = {{Tooltip|W|Won}} 37–10 vs. [[2019 Georgia Bulldogs football team|Georgia]]
+| uniform = [[File:Lsu tigers football unif.png|200px]]
+}}
+{{2019 SEC football standings}}
+
+The '''2019 LSU Tigers football team''' represented [[Louisiana State University]] in the [[2019 NCAA Division I FBS football season]]. The Tigers played their home games at [[Tiger Stadium (LSU)|Tiger Stadium]] (nicknamed Death Valley) in [[Baton Rouge, Louisiana]], and competed in the West Division of the [[Southeastern Conference]] (SEC) where they were led by their third-year head coach [[Ed Orgeron]]. Many experts and fans have claimed that the 2019 LSU Tigers were the greatest college football team of the modern era. The team recorded seven wins over top-10 opponents (with an average margin of victory of 20 points against four top-5 teams) and benefited from the later NFL success of [[Joe Burrow]], [[Justin Jefferson]], and [[Ja'Marr Chase]] (Burrow finished 1st in NFL passing yards in 2024, and Chase finished 1st in WR reception yards while Jefferson finished 2nd in WR reception yards).<ref name="v410">{{cite web | last=Fiutak | first=Pete | title=College Football 150 National Championship All-Time Season Rankings. Where Does 2022 Georgia Rank? | website=College Football News | date=2023-02-07 | url=https://collegefootballnews.com/rankings/college-football-150-national-championship-all-time-season-rankings-2022-georgia-rank | access-date=2024-11-11}}</ref><ref>{{cite web|url=https://bleacherreport.com/articles/2871563-2019-20-lsu-tigers-put-together-the-greatest-season-in-college-football-history|title=2019 LSU Tigers Put Together the Greatest Season in College Football History|first=Kerry|last=Miller|website=Bleacher Report|date=January 17, 2020}}</ref><ref name="Olson">{{cite web|url=https://www.saturdaydownsouth.com/lsu-football/espns-mike-greenberg-explains-why-lsu-had-the-greatest-season-ever-in-cfb-history/|title=ESPN's Mike Greenberg explains why LSU had the greatest season ever in CFB history|first=Andrew|last=Olson|website=Saturday Down South|date=January 15, 2020}}</ref><ref>{{cite web|url=https://www.bannersociety.com/2020/1/14/21065005/2019-lsu-best-college-football-team-ever|title=How 2019 LSU fits into 11 different Best Team Ever debates|first=Jason|last=Kirk|website=Banner Society|date=January 14, 2020}}</ref>
+
+LSU began the year ranked sixth in the preseason [[AP Poll]], and were projected to finish second in the SEC West behind [[2019 Alabama Crimson Tide football team|Alabama]]. The Tigers secured an undefeated regular season that included wins over top-ten-ranked teams [[2019 Texas Longhorns football team|Texas]], [[2019 Florida Gators football team|Florida]], [[2019 Auburn Tigers football team|Auburn]], and Alabama. In the [[2019 SEC Championship Game|SEC Championship Game]], LSU defeated [[2019 Georgia Bulldogs football team|Georgia]] to win their first conference title since [[2011 LSU Tigers football team|2011]]. LSU was ranked No. 1 in the final [[2019 NCAA Division I FBS football rankings|College Football Playoff rankings]] of the season, earning them a spot in the national semi-final game to be played at the [[2019 Peach Bowl|Peach Bowl]]. They dominated fourth-ranked [[2019 Oklahoma Sooners football team|Oklahoma]] in that game, 63–28, to advance to the [[2020 College Football Playoff National Championship|CFP Championship Game]]. There, they defeated the defending national champions [[2019 Clemson Tigers football team|Clemson]], 42–25, to secure LSU's fourth national title in school history, the second undefeated champion in the CFP era, and the second 15–0 season among any team in the modern era.
+
+LSU's record-setting offense was led by senior [[quarterback]] [[Joe Burrow]], who won the [[Heisman Trophy]] by the largest margin in the history of the award, and broke several NCAA FBS records, including most touchdown passes (60), and highest quarterback rating (202.0). He was accompanied on offense by 1,400-yard [[running back]] [[Clyde Edwards-Helaire]], and two 1,500-yard [[Wide receiver|receivers]] and future multi-time NFL [[Pro Bowl]]ers, [[Ja'Marr Chase]] and [[Justin Jefferson]], with the former winning the [[Biletnikoff Award]] as the best wide receiver in the country. The Tigers' [[offensive line]] won the [[Joe Moore Award]] as the nation's best offensive line unit. LSU's defense was anchored by two All-American [[defensive back]]s in [[Jim Thorpe Award]] winner [[Grant Delpit]] and true freshman [[Derek Stingley Jr.]] [[Linebacker]] [[Jacob Phillips]] led the SEC in tackles. Head coach Ed Orgeron was awarded several national Coach of the Year honors.
+
+On the season, the Tigers outscored their opponents by a combined total of 726 to 328. Owing to their dominant performance against a historically difficult schedule, several pundits have called the team one of the greatest in college football history.<ref name="v410">{{cite web | last=Fiutak | first=Pete | title=College Football 150 National Championship All-Time Season Rankings. Where Does 2022 Georgia Rank? | website=College Football News | date=2023-02-07 | url=https://collegefootballnews.com/rankings/college-football-150-national-championship-all-time-season-rankings-2022-georgia-rank | access-date=2024-11-11}}</ref><ref>{{cite web|url=https://bleacherreport.com/articles/2871563-2019-20-lsu-tigers-put-together-the-greatest-season-in-college-football-history|title=2019 LSU Tigers Put Together the Greatest Season in College Football History|first=Kerry|last=Miller|website=Bleacher Report|date=January 17, 2020}}</ref><ref name="Olson"/><ref>{{cite web|url=https://www.bannersociety.com/2020/1/14/21065005/2019-lsu-best-college-football-team-ever|title=How 2019 LSU fits into 11 different Best Team Ever debates|first=Jason|last=Kirk|website=Banner Society|date=January 14, 2020}}</ref>
+
+==Preseason==
+
+===SEC media poll===
+The SEC media poll was released on July 19, 2019, with the Tigers predicted to finish in second place in the West Division.<ref>{{cite web | url=https://www.thestate.com/sports/college/university-of-south-carolina/usc-football/article232869247.html | title=Where South Carolina was picked by the media to finish in the SEC | first=Ben | last=Breiner | date=July 19, 2019 | work=[[The State (newspaper)|The State]] | location=[[Columbia, South Carolina]] | access-date=November 9, 2019}}</ref>
+
+==Schedule==
+LSU announced its 2019 football schedule on September 18, 2018.<ref name="2019sched">{{cite web|url=http://www.lsusports.net/ViewArticle.dbml?DB_OEM_ID=5200&ATCLID=211772440|title=LSU Announces 2019 Football Schedule|publisher=Louisiana State University Department of Athletics|date=September 18, 2018|access-date=January 4, 2018|archive-date=September 19, 2018|archive-url=https://web.archive.org/web/20180919133917/http://www.lsusports.net/ViewArticle.dbml?DB_OEM_ID=5200&ATCLID=211772440|url-status=dead}}</ref> The 2019 schedule consisted of 7 home and 5 away games in the regular season.
+{{CFB schedule
+| opprank = y
+| rankyear = 2019
+| rankdivision = NCAA Division I FBS
+| poll = [[2019 NCAA Division I FBS football rankings#AP Poll|AP Poll]] and [[2019 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] (after November 5) released prior to game
+| timezone = Central
+
+|{{CFB schedule entry
+| date = August 31
+| time = 6:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 6
+| opponent = [[2019 Georgia Southern Eagles football team|Georgia Southern]]
+| site_stadium = [[Tiger Stadium (LSU)|Tiger Stadium]]
+| site_cityst = [[Baton Rouge, Louisiana|Baton Rouge, LA]]
+| tv = [[SEC Network|SECN]]
+| score = 55–3
+| attend = 97,420
+}}
+|{{CFB schedule entry
+| date = September 7
+| time = 6:30 p.m.
+| w/l = w
+| away = y
+| nonconf = y
+| rank = 6
+| opponent = [[2019 Texas Longhorns football team|Texas]]
+| opprank = 9
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| site_stadium = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst = [[Austin, Texas|Austin, TX]]
+| tv = [[Saturday Night Football|ABC]]
+| score = 45–38
+| attend = 98,763
+}}
+|{{CFB schedule entry
+| date = September 14
+| time = 6:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 4
+| opponent = [[2019 Northwestern State Demons football team|Northwestern State]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = SECN
+| score = 65–14
+| attend = 100,334
+}}
+|{{CFB schedule entry
+| date = September 21
+| time = 11:00 a.m.
+| w/l = w
+| away = y
+| rank = 4
+| opponent = [[2019 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium = [[Vanderbilt Stadium]]
+| site_cityst = [[Nashville, Tennessee|Nashville, TN]]
+| tv = SECN
+| score = 66–38
+| attend = 32,048
+}}
+|{{CFB schedule entry
+| date = October 5
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 5
+| opponent = [[2019 Utah State Aggies football team|Utah State]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = SECN
+| score = 42–6
+| attend = 100,266
+}}
+|{{CFB schedule entry
+| date = October 12
+| time = 7:00 p.m.
+| w/l = w
+| rank = 5
+| homecoming = y
+| opponent = [[2019 Florida Gators football team|Florida]]
+| opprank = 7
+| gamename = [[Florida–LSU football rivalry|rivalry]] / ''College GameDay''
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = [[ESPN College Football Saturday Primetime|ESPN]]
+| score = 42–28
+| attend = 102,321
+}}
+|{{CFB schedule entry
+| date = October 19
+| time = 2:30 p.m.
+| w/l = w
+| rank = 2
+| away = y
+| opponent = [[2019 Mississippi State Bulldogs football team|Mississippi State]]
+| gamename = [[LSU–Mississippi State football rivalry|rivalry]] / ''[[SEC Nation]]''
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| tv = [[SEC on CBS|CBS]]
+| score = 36–13
+| attend = 59,282
+}}
+|{{CFB schedule entry
+| date = October 26
+| time = 2:30 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2019 Auburn Tigers football team|Auburn]]
+| opprank = 9
+| gamename = [[Auburn–LSU football rivalry|Tiger Bowl]] / ''SEC Nation''
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = CBS
+| score = 23–20
+| attend = 102,160
+}}
+|{{CFB schedule entry
+| date = November 9
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2019 Alabama Crimson Tide football team|Alabama]]
+| opprank  = 3
+| gamename = [[Alabama–LSU football rivalry|rivalry]] / ''College GameDay'' / ''SEC Nation''
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = CBS
+| score = [[2019 LSU vs. Alabama football game|46–41]]
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 16
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2019 Ole Miss Rebels football team|Ole Miss]]
+| gamename = [[Magnolia Bowl]] / ''SEC Nation''
+| site_stadium = [[Vaught–Hemingway Stadium]]
+| site_cityst = [[Oxford, Mississippi|Oxford, MS]]
+| tv = ESPN
+| score = 58–37
+| attend = 53,797
+}}
+|{{CFB schedule entry
+| date = November 23
+| time = 6:00 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2019 Arkansas Razorbacks football team|Arkansas]]
+| gamename = [[Arkansas–LSU football rivalry|Battle for the Golden Boot]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = ESPN
+| score = 56–20
+| attend = 101,173
+}}
+|{{CFB schedule entry
+| date = November 30
+| time = 6:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2019 Texas A&M Aggies football team|Texas A&M]]
+| gamename = [[LSU–Texas A&M football rivalry|rivalry]]
+| site_stadium = Tiger Stadium
+| site_cityst = Baton Rouge, LA
+| tv = ESPN
+| score = 50–7
+| attend = 102,218
+}}
+|{{CFB schedule entry
+| date = December 7
+| time = 3:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 2
+| opponent = [[2019 Georgia Bulldogs football team|Georgia]]
+| opprank = 4
+| gamename = [[2019 SEC Championship Game|SEC Championship Game]] / ''College GameDay'' / ''SEC Nation''
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| tv = CBS
+| score = 37–10
+| attend = 74,150
+}}
+|{{CFB schedule entry
+| date = December 28
+| time = 3:00 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2019 Oklahoma Sooners football team|Oklahoma]]
+| opprank  = 4
+| gamename = [[2019 Peach Bowl|Peach Bowl – CFP Semifinal]] / ''SEC Nation''
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| tv = ESPN
+| score = 63–28
+| attend = 78,347
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 13, 2020|Monday}}
+| time = 7:00 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2019 Clemson Tigers football team|Clemson]]
+| opprank  = 3
+| gamename = [[2020 College Football Playoff National Championship|CFP National Championship]] / ''College GameDay'' / ''SEC Nation''
+| site_stadium = [[Mercedes-Benz Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| tv = ESPN
+| score = 42–25
+| attend = 76,885
+}}
+}}
+:'''Schedule source:'''<ref>{{cite web |title=2019 LSU Tigers Football Schedule|url=https://fbschedules.com/ncaa-2019/team/lsu|publisher=FB Schedules|access-date=January 4, 2019}}</ref>
+
+==Roster==
+{{American football roster/Header
+| year = 	2019
+| team = LSU Tigers
+| teamcolors = f
+| offensive_players =
+{{American football roster/Player|num=1|class=SO|first=Ja'Marr|last=Chase|pos=WR|link=y}}
+{{American football roster/Player|num=2|class=JR|first=Justin|last=Jefferson|pos=WR|link=y}}
+{{American football roster/Player|num=3|class=FR|first=AJ|last=Aycock|pos=QB|rs=y}}
+{{American football roster/Player|num=3|class=FR|first=Tyrion|last=Davis-Price|pos=RB|link=y}}
+{{American football roster/Player|num=4|class=FR|first=John|last=Emery Jr.|pos=RB}}
+{{American football roster/Player|num=5|class=FR|first=[[Devonta]]|last=Lee|pos=WR}}
+{{American football roster/Player|num=6|class=JR|first=Terrace|last=Marshall Jr.|pos=WR|link=y}}
+{{American football roster/Player|num=8|class=FR|first=Peter|last=Parrish|pos=QB}}
+{{American football roster/Player|num=9|class=SR|first=Joe|last=Burrow|pos=QB|link=y|rs=y}}
+{{American football roster/Player|num=10|class=SR|first=Stephen|last=Sullivan|pos=TE|link=y|dab=Stephen Sullivan (American football)}}
+{{American football roster/Player|num=12|class=FR|first=Walker|last=Kinney|pos=QB}}
+{{American football roster/Player|num=13|class=JR|first=Jontre|last=Kirklin|pos=WR|link=y}}
+{{American football roster/Player|num=14|class=FR|first=John Gordon|last=McKernan|pos=QB}}
+{{American football roster/Player|num=15|class=SO|first=Myles|last=Brennan|pos=QB|link=y}}
+{{American football roster/Player|num=17|class=JR|first=Racey|last=McMath|pos=WR|link=y}}
+{{American football roster/Player|num=19|class=SR|first=Derrick|last=Dillon|pos=WR|link=y|rs=y}}
+{{American football roster/Player|num=22|class=JR|first=Clyde|last=Edwards-Helaire|pos=RB|link=y}}
+{{American football roster/Player|num=23|class=FR|first=Corren|last=Norman|pos=RB}}
+{{American football roster/Player|num=24|class=FR|first=Chris|last=Curry|pos=RB|rs=y}}
+{{American football roster/Player|num=25|class=FR|first=Josh|last=Williams|pos=RB|link=y|dab=Josh Williams (running back)}}
+{{American football roster/Player|num=26|class=SO|first=Keenen|last=Dunn|pos=RB}}
+{{American football roster/Player|num=30|class=FR|first=Jack|last=Mashburn|pos=TE}}
+{{American football roster/Player|num=31|class=FR|first=Thomas|last=McGoey|pos=WR}}
+{{American football roster/Player|num=33|class=FR|first=Trey|last=Palmer|pos=WR|link=y}}
+{{American football roster/Player|num=42|class=SO|first=Aaron|last=Moffitt|pos=TE}}
+{{American football roster/Player|num=44|class=JR|first=Tory|last=Carter|pos=FB|link=y}}
+{{American football roster/Player|num=45|class=FR|first=Stephen|last=King|pos=TE}}
+{{American football roster/Player|num=49|class=FR|first=Jansen|last=Mayea|pos=TE}}
+{{American football roster/Player|num=51|class=FR|first=Dare|last=Rosenthal|pos=OT}}
+{{American football roster/Player|num=57|class=SO|first=Chasen|last=Hines|pos=OG|link=y}}
+{{American football roster/Player|num=58|class=FR|first=Kardell|last=Thomas|pos=OL}}
+{{American football roster/Player|num=61|class=FR|first=Cameron|last=Wire|pos=OT}}
+{{American football roster/Player|num=63|class=JR|first=Michael|last=Smith|pos=OL|rs=y}}
+{{American football roster/Player|num=64|class=FR|first=Austin|last=Harden|pos=OL}}
+{{American football roster/Player|num=65|class=JR|first=Jakori|last=Savage|pos=OL}}
+{{American football roster/Player|num=68|class=SR|first=Damien|last=Lewis|pos=OG|link=y|dab=Damien Lewis (American football)}}
+{{American football roster/Player|num=69|class=FR|first=Charles|last=Turner|pos=OL|link=y|dab=Charles Turner III}}
+{{American football roster/Player|num=70|class=SO|first=Ed|last=Ingram|pos=OG|link=y}}
+{{American football roster/Player|num=71|class=JR|first=Donavaughn|last=Campbell|pos=OL}}
+{{American football roster/Player|num=73|class=SR|first=Adrian|last=Magee|pos=OL|link=y|rs=y}}
+{{American football roster/Player|num=74|class=SR|first=Badara|last=Traore|pos=OT|link=y}}
+{{American football roster/Player|num=75|class=FR|first=Anthony|last=Bradford|pos=OL|link=y}}
+{{American football roster/Player|num=76|class=JR|first=Austin|last=Deculus|pos=OL|link=y}}
+{{American football roster/Player|num=77|class=JR|first=Saahdiq|last=Charles|pos=OT|link=y}}
+{{American football roster/Player|num=78|class=FR|first=Thomas|last=Perry|pos=OL}}
+{{American football roster/Player|num=79|class=JR|first=Lloyd|last=Cushenberry|pos=C|rs=y|link=y}}
+{{American football roster/Player|num=80|class=JR|first=Jamal|last=Pettigrew|pos=TE|rs=y}}
+{{American football roster/Player|num=81|class=JR|first=Thaddeus|last=Moss|pos=TE|link=y}}
+{{American football roster/Player|num=82|class=FR|first=Brandon|last=Hubicz|pos=TE}}
+{{American football roster/Player|num=83|class=FR|first=Jaray|last=Jenkins|pos=WR|link=y}}
+{{American football roster/Player|num=85|class=FR|first=Michael|last=Martin|pos=WR}}
+{{American football roster/Player|num=87|class=FR|first=Evan|last=Francioni|pos=WR}}
+{{American football roster/Player|num=88|class=FR|first=Alex|last=Aucoin|pos=WR}}
+{{American football roster/Player|num=89|class=JR|first=Colby|last=Brunet|pos=WR}}
+| defensive_players=
+{{American football roster/Player|num=1|class=SR|first=Kristian|last=Fulton|pos=CB|link=y}}
+{{American football roster/Player|num=3|class=JR|first=JaCoby|last=Stevens|pos=S|link=y}}
+{{American football roster/Player|num=4|class=JR|first=Todd|last=Harris Jr.|pos=S}}
+{{American football roster/Player|num=5|class=JR|first=Kary|last=Vincent Jr.|pos=S|link=y}}
+{{American football roster/Player|num=6|class=JR|first=Jacob|last=Phillips|pos=LB|link=y}}
+{{American football roster/Player|num=7|class=JR|first=Grant|last=Delpit|pos=S|link=y}}
+{{American football roster/Player|num=8|class=JR|first=Patrick|last=Queen|pos=LB|link=y}}
+{{American football roster/Player|num=9|class=FR|first=Marcel|last=Brooks|pos=S}}
+{{American football roster/Player|num=11|class=JR|first=Eric|last=Monroe|pos=S|rs=y}}
+{{American football roster/Player|num=12|class=FR|first=Donte|last=Starks|pos=LB}}
+{{American football roster/Player|num=14|class=FR|first=Maurice|last=Hampton Jr.|pos=S}}
+{{American football roster/Player|num=16|class=FR|first=Jay|last=Ward|pos=CB|link=y|dab=Jay Ward (American football)}}
+{{American football roster/Player|num=18|class=SO|first=K'Lavon|last=Chaisson|pos=LB|link=y}}
+{{American football roster/Player|num=22|class=FR|first=Zaven|last=Fountain|pos=S}}
+{{American football roster/Player|num=23|class=SO|first=Micah|last=Baskerville|pos=LB|link=y}}
+{{American football roster/Player|num=24|class=FR|first=Derek|last=Stingley Jr.|pos=CB|link=y}}
+{{American football roster/Player|num=25|class=FR|first=Cordale|last=Flott|pos=CB|link=y}}
+{{American football roster/Player|num=29|class=FR|first=Raydarious|last=Jones|pos=CB}}
+{{American football roster/Player|num=30|class=FR|first=Cade|last=Comeaux|pos=DB}}
+{{American football roster/Player|num=31|class=JR|first=Cameron|last=Lewis|pos=S|rs=y}}
+{{American football roster/Player|num=34|class=JR|first=Lloyd|last=Cole|pos=CB|rs=y}}
+{{American football roster/Player|num=35|class=SO|first=Damone|last=Clark|pos=LB|link=y}}
+{{American football roster/Player|num=41|class=SO|first=Carlton|last=Smith|pos=LB}}
+{{American football roster/Player|num=42|class=FR|first=Hunter|last=Faust|pos=LB}}
+{{American football roster/Player|num=43|class=JR|first=Ray|last=Thornton|pos=LB|rs=y}}
+{{American football roster/Player|num=44|class=FR|first=Dylan|last=Thompson|pos=LB}}
+{{American football roster/Player|num=45|class=SR|first=Michael|last=Divinity|pos=LB|link=y}}
+{{American football roster/Player|num=46|class=JR|first=Andre|last=Anthony|pos=LB|link=y}}
+{{American football roster/Player|num=47|class=FR|first=Nelson|last=Jenkins III|pos=DL}}
+{{American football roster/Player|num=49|class=JR|first=Travez|last=Moore|pos=DE|rs=y}}
+{{American football roster/Player|num=52|class=FR|first=Tayte|last=Langley|pos=LB}}
+{{American football roster/Player|num=53|class=JR|first=Soni|last=Fonua|pos=LB}}
+{{American football roster/Player|num=54|class=FR|first=Aaron|last=Benfield|pos=LB}}
+{{American football roster/Player|num=55|class=FR|first=Jarell|last=Cherry|pos=DE}}
+{{American football roster/Player|num=58|class=SO|first=Jared|last=Small|pos=LB}}
+{{American football roster/Player|num=59|class=FR|first=Desmond|last=Little|pos=LB}}
+{{American football roster/Player|num=62|class=FR|first=Siaki|last=Ika|pos=DT|link=y}}
+{{American football roster/Player|num=72|class=SO|first=Tyler|last=Shelvin|pos=DT|link=y}}
+{{American football roster/Player|num=84|class=JR|first=T. K.|last=McLendon|pos=DE|link=y|dab=T. K. McLendon Jr.}}
+{{American football roster/Player|num=85|class=FR|first=Ray|last=Parker|pos=LB}}
+{{American football roster/Player|num=90|class=SR|first=Rashard|last=Lawrence|pos=DL|link=y}}
+{{American football roster/Player|num=91|class=SR|first=Breiden|last=Fehoko|pos=DL|link=y}}
+{{American football roster/Player|num=92|class=JR|first=Neil|last=Farrell Jr.|pos=DL|link=y}}
+{{American football roster/Player|num=93|class=JR|first=Justin|last=Thomas|pos=DE}}
+{{American football roster/Player|num=94|class=FR|first=Joseph|last=Evans|pos=DL}}
+{{American football roster/Player|num=97|class=JR|first=Glen|last=Logan|pos=DE|link=y|rs=y}}
+
+| special_teams_players=
+{{American football roster/Player|num=32|class=SO|first=Avery|last=Atkins|pos=K|dab=Avery Atkins (placekicker)|link=y}}
+{{American football roster/Player|num=36|class=FR|first=Cade|last=York|pos=K|link=y}}
+{{American football roster/Player|num=38|class=JR|first=Zach|last=Von Rosenberg|pos=P|link=y}}
+{{American football roster/Player|num=39|class=FR|first=Mason|last=Burns|pos=K}}
+{{American football roster/Player|num=43|class=JR|first=Connor|last=Culp|pos=K}}
+{{American football roster/Player|num=43|class=FR|first=Preston|last=Stafford|pos=K}}
+{{American football roster/Player|num=47|class=FR|first=Quentin|last=Skinner|pos=LS}}
+{{American football roster/Player|num=48|class=SR|first=Blake|last=Ferguson|dab=Blake Ferguson (American football)|pos=LS|link=y}}
+
+}}
+{{American football roster/Footer|roster_url=https://lsusports.net/sports/fb/roster/season/2019/
+| head_coach = *[[Ed Orgeron]]
+| asst_coach = 
+*[[Dave Aranda]] – ''Associate head coach/defensive coordinator/linebackers''
+*[[Joe Brady (American football coach)|Joe Brady]] – ''Passing game coordinator/receivers coach''
+*[[Bill Busch]] – ''Safeties''
+*[[James Cregg]] – ''Offensive line''
+*[[Steve Ensminger]] – ''Offensive coordinator/quarterbacks''
+*[[Bill Johnson (American football coach)|Bill Johnson]] – ''Defensive line''
+*[[Mickey Joseph]] – ''Wide receivers''
+*[[Greg McMahon]] – ''Special teams coordinator''
+*[[Corey Raymond]] – ''Cornerbacks''
+*[[Kevin Cosgrove (American football)|Kevin Cosgrove]] – ''Lead defensive analyst''
+*[[Dennis Johnson (coach)|Dennis Johnson]] – ''Analyst''
+*[[Tommie Robinson]] – ''Assistant head coach/recruiting coordinator/running backs''
+*Tommy Moffitt – ''Assistant athletic director/strength and conditioning''
+*Dr. Sam Nader – ''Assistant Athletic Director – Football''
+*Sharon Lewis – ''Assistant athletic director/football recruiting and alumni relations''
+*[[Kevin Faulk]] – ''Director, player development''
+*Derek Ponamsky – ''Special assistant to the head coach''
+*[[John Robinson (American football coach)|John Robinson]] – ''Senior Consultant''
+}}
+
+=== Depth chart ===
+{{CFB Team Depth Chart
+| OScheme       = Single Set Back
+| DScheme       = 3-4
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = [[Joe Burrow]]
+| QB_Backup     = [[Myles Brennan]]
+| RB1_Starter   = [[Clyde Edwards-Helaire]]
+| RB1_Backup    = [[Tyrion Davis-Price]]
+| RB1_Third     = Chris Curry <br> John Emery
+| WR1_Starter   = [[Ja'Marr Chase]]
+| WR1_Backup    = [[Racey McMath]]
+| WR2_Starter   = [[Justin Jefferson]]
+| WR2_Backup    = [[Jaray Jenkins]]
+| WR2_Third     = [[Jontre Kirklin]]
+| WR3_Starter   = [[Terrace Marshall Jr.]]
+| WR3_Backup    = [[Derrick Dillon]]
+| WR3_Third     = [[Trey Palmer]]
+| TE1_Starter   = [[Thaddeus Moss]]
+| TE1_Backup    = [[Stephen Sullivan (American football)|Stephen Sullivan]]
+| TE1_Third     = [[Tory Carter]]
+| LT_Starter    = [[Saahdiq Charles]]
+| LT_Backup     = Dare Rosenthal
+| LG_Starter    = [[Adrian Magee]]
+| LG_Backup     = [[Chasen Hines]]
+| C_Starter     = [[Lloyd Cushenberry]]
+| C_Backup      = [[Charles Turner III|Charles Turner]]
+| RG_Starter    = [[Damien Lewis (American football)|Damien Lewis]]
+| RG_Backup     = Donavaughn Campbell
+| RT_Starter    = [[Austin Deculus]]
+| RT_Backup     = [[Badara Traore]]
+<!--Defense-->
+| ROLB_Starter  = [[Patrick Queen]]
+| ROLB_Backup   = Ray Thornton
+| ROLB_SchoolName = OUTSIDE
+| RILB_Starter  = [[Jacob Phillips]]
+| RILB_Backup   = [[Micah Baskerville]]
+| RILB_SchoolName = INSIDE
+| LILB_Starter  =  [[Damone Clark]]
+| LILB_Backup   =  [[Michael Divinity]]
+| LILB_SchoolName = INSIDE
+| SLB_Starter  = [[K'Lavon Chaisson]]
+| SLB_Backup   = Andre Anthony 
+| SLB_SchoolName = OUTSIDE
+| FS_Starter    = [[Grant Delpit]]
+| FS_Backup     = Cameron Lewis
+| SS_Starter    = [[JaCoby Stevens]]
+| SS_Backup     = [[Kary Vincent Jr.]]
+| DB1_Starter   = [[Kristian Fulton]]
+| DB1_Backup    = [[Cordale Flott]]
+| DB2_Starter   = [[Derek Stingley Jr.]]
+| DB2_Backup    = [[Jay Ward (American football)|Jay Ward]]
+| RDE_Starter   = [[Neil Farrell Jr.]]
+| RDE_Backup    = [[Glen Logan]]
+| NT_Starter    = [[Tyler Shelvin]]
+| NT_Backup     = [[Siaki Ika]]
+| LDE_Starter   = [[Rashard Lawrence]]
+| LDE_Backup    = [[Breiden Fehoko]]
+| PK_Starter    = 
+| P_Starter     = 
+| Kick_Returner = 
+| Punt_Returner = 
+| Long_Snapper  = 
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+==Coaching staff==
+Current staff as of August 17, 2019<ref>{{cite web|url=http://www.lsusports.net/SportSelect.dbml?&DB_OEM_ID=5200&SPID=2164&SPSID=28715|title=Football Coaches|publisher=lsusports.net|access-date=September 26, 2016|archive-date=April 7, 2013|archive-url=https://web.archive.org/web/20130407035756/http://www.lsusports.net/SportSelect.dbml?&DB_OEM_ID=5200&SPID=2164&SPSID=28715|url-status=dead}}</ref><ref name="a687">{{cite web | last=Kubena | first=Brooks | title=Source: LSU offers 1-year deal to former long-time Saints defensive line coach Bill Johnson | website=The Advocate | date=2019-08-15 | url=https://www.theadvocate.com/baton_rouge/sports/lsu/article_54db4eba-bf76-11e9-a927-ff5af3fa294e.html | access-date=2025-01-11}}</ref><ref>{{cite web|url=http://www.lsusports.net/ViewArticle.dbml?DB_OEM_ID=5200&ATCLID=211788229|title=Joe Brady bio|publisher=lsu sports.net|access-date=August 17, 2019|archive-date=August 17, 2019|archive-url=https://web.archive.org/web/20190817005120/http://www.lsusports.net/ViewArticle.dbml?DB_OEM_ID=5200&ATCLID=211788229|url-status=dead}}</ref>
+
+[[File:Ed Orgeron SELU LSU.jpg|thumb|right|185px|Head coach [[Ed Orgeron]]]]
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|team=LSU Tigers|Name|Position}}
+|-
+| [[Ed Orgeron]] || Head coach
+|-
+| [[Steve Ensminger]] || Offensive coordinator/quarterbacks coach
+|-
+| [[Dave Aranda]] || Defensive coordinator/linebackers coach/associate head coach
+|-
+| [[Joe Brady (American football coach)|Joe Brady]] || Passing game coordinator/wide receivers coach
+|-
+| [[James Cregg]] || Offensive line coach/running game coordinator
+|-
+| [[Mickey Joseph]] || Wide receivers coach
+|-
+| [[Tommie Robinson]] || Running backs coach/assistant head coach/recruiting coordinator
+|-
+| [[Bill Johnson (American football coach)|Bill Johnson]] || Defensive line coach
+|-
+| [[Corey Raymond]] || Cornerbacks coach
+|-
+| [[Bill Busch]] || Safeties coach
+|-
+| [[Greg McMahon]] || Special teams coordinator
+|-
+| Tommy Moffitt || Strength and conditioning coordinator
+|-
+| [[John Robinson (American football coach)|John Robinson]] || Senior consultant
+|}
+
+==Game summaries==
+
+===Georgia Southern===
+{{see also|2019 Georgia Southern Eagles football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=Georgia Southern Eagles at No. 6 LSU Tigers – Game summary
+|date=August 31
+|time=6:30 p.m. [[Central Time Zone|CDT]]
+|Road=Eagles
+|R1=0|R2=3|R3=0|R4=0
+|Home='''No. 6 Tigers'''
+|H1=21|H2=21|H3=10|H4=3
+|stadium=[[Tiger Stadium (LSU)|Tiger Stadium]], [[Baton Rouge, Louisiana]]
+|attendance=97,420
+|weather=
+|referee=
+|TV=[[SEC Network|SECN]]
+|TVAnnouncers=[[Mike Couzens]], [[Kirk Morrison]] and [[Edward Aschoff]]
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Ja'Marr Chase 13-yard pass from Joe Burrow (Cade York kick), 12:36. ''Tigers 7–0. '''Drive: 6 plays, 75 yards, 2:24.'''''
+*LSU – Clyde Edwards-Helaire 1-yard run (Cade York kick), 8:10. ''Tigers 14–0. '''Drive: 6 plays, 34 yards, 2:13.'''''
+*LSU – Justin Jefferson 9-yard pass from Joe Burrow (Cade York kick), 3:09. ''Tigers 21–0. '''Drive: 10 plays, 52 yards, 3:50.'''''
+'''Second quarter'''
+*LSU – [[Terrace Marshall Jr.]] 8-yard pass from Joe Burrow (Cade York kick), 13:10. ''Tigers 28–0. '''Drive: 5 plays, 26 yards, 2:02.'''''
+*LSU – Terrace Marshall Jr. 3-yard pass from Joe Burrow (Cade York kick), 9:58. ''Tigers 35–0. '''Drive: 4 plays, 25 yards, 1:19.'''''
+*GASO – [[Tyler Bass]] 47-yard field goal, 5:13. ''Tigers 35–3. '''Drive: 10 plays, 45 yards, 4:45.'''''
+*LSU – Terrace Marshall Jr. 11-yard pass from Joe Burrow (Cade York kick), 0:58. ''Tigers 42–3. '''Drive: 5 plays, 80 yards, 1:24.'''''
+'''Third quarter'''
+*LSU – [[Cade York]] 39-yard field goal, 10:48. ''Tigers 45–3. '''Drive: 7 plays, 44 yards, 2:36.'''''
+*LSU – Lanard Fournette 2-yard run (Cade York kick), 5:47. ''Tigers 52–3. '''Drive: 9 plays, 59 yards, 3:47.'''''
+'''Fourth quarter'''
+*LSU – Cade York 48-yard field goal, 10:58. ''Tigers 55–3. '''Drive: 7 plays, 16 yards, 4:02.'''''
+|stats=
+'''Top passers'''
+*GASO – Justin Tomlin – 3/8, 24 yards
+*LSU – [[Joe Burrow]] – 23/27, 278 yards, 5 TD
+'''Top rushers'''
+*GASO – Logan Wright – 13 rushes, 37 yards
+*LSU – [[Clyde Edwards-Helaire]] – 9 rushes, 45 yards, TD
+'''Top receivers'''
+*GASO – Khaleb Hood – 1 reception, 12 yards
+*LSU – [[Justin Jefferson]] – 5 receptions, 87 yards, TD
+}}
+LSU opened the 2019 season with a home non-conference game against [[2019 Georgia Southern Eagles football team|Georgia Southern]] of the [[Sun Belt Conference]]. LSU won in a rout, 55–3.
+
+LSU received the opening kick-off, and scored touchdowns on each of their first five possessions. In the first quarter, the Tigers scored via a 13-yard pass from [[Joe Burrow]] to [[Ja'Marr Chase]], a one-yard run by [[Clyde Edwards-Helaire]], and a nine-yard pass from Burrow to [[Justin Jefferson]]. To start the second quarter, they scored with two touchdown passes from Burrow to [[Terrace Marshall Jr.]], first from eight yards out and then from three yards out. Georgia Southern converted a 47-yard field goal with 5:13 left in the second quarter for their only points of the day. In the final minute of the first half, Burrow threw his fifth touchdown pass of the day, and third to Marshall Jr., from 11 yards out. This tied the LSU school record for single-game touchdown passes. Burrow was given one possession at the start of the second half to try and break the record, but the drive ended in a 39-yard field goal, and Burrow sat the remainder of the game. Backup quarterback [[Myles Brennan]] led another touchdown drive in the third quarter, ending in a two-yard touchdown run by Lanard Fournette. In the fourth quarter, kicker [[Cade York]] converted a 48-yard field goal to end the scoring for the day.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110725|title=Georgia Southern vs. LSU – Play-By-Play|website=ESPN|date=August 31, 2019}}</ref><ref name="Ga Southern AP">{{cite web |title=Burrow throws for 5 TDs, No. 6 LSU beats Ga. Southern 55–3 |url=https://apnews.com/e57c58ca6b98428a81f31e7317ffdff8 |website=[[Associated Press]] |date=September 1, 2019 |access-date=December 14, 2019 }}</ref>
+
+Joe Burrow, who completed 23 of 27 passes for 278 yards and five touchdowns in just over one half of play, was later named SEC Co-offensive Player of the Week (with Alabama's [[Tua Tagovailoa]]).<ref>{{Cite web |url=https://247sports.com/college/lsu/Article/LSU-Tigers-quarterback-Joe-Burrow-week-one-Georgia-Southern-SEC-Offensive-Player-of-the-Week-135186050/ |title=Joe Burrow grabs SEC Offensive Player of the Week |last=Dixon |first=Shea |date=September 4, 2019 |website=247Sports.com |access-date=October 1, 2019}}</ref> Regarding LSU's upgraded offense, Burrow said after the game, "I wanted 60 tonight. We’ve definitely come out of the stone age."<ref name="Ga Southern AP" />
+
+===At No. 9 Texas===
+{{see also|2019 Texas Longhorns football team}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|LSU Tigers|color=#461D7C}}; ;text-align:center;
+|state=collapsed
+|title=No. 6 LSU Tigers at No. 9 Texas Longhorns – Game summary
+|date=September 7, 2019
+|time=6:30 p.m. CDT
+|road='''No. 6 Tigers'''
+|R1=3|R2=17|R3=3|R4=22
+|home=No. 9 Longhorns
+|H1=0|H2=7|H3=14|H4=17
+|stadium=[[Darrell K Royal–Texas Memorial Stadium]], [[Austin, Texas]]
+|attendance=98,763
+|weather=Sunny, {{convert|100|F|C}}
+|referee=John McDaid
+|TV=[[Saturday Night Football|ABC]]
+|TVAnnouncers= [[Rece Davis]], [[Kirk Herbstreit]] and [[Maria Taylor (sportscaster)|Maria Taylor]]
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Cade York 36-yard field goal, 8:04. ''Tigers 3–0. '''Drive: 11 plays, 71 yards, 4:58.'''''
+'''Second quarter'''
+*TEX – [[Brennan Eagles]] 55-yard pass from Sam Ehlinger (Cameron Dicker kick), 10:29. ''Longhorns 7–3. '''Drive: 8 plays, 78 yards, 2:21.'''''
+*LSU – Justin Jefferson 6-yard pass from Joe Burrow (Cade York kick), 7:30. ''Tigers 10–7. '''Drive: 8 plays, 75 yards, 2:59.'''''
+*LSU – Cade York 33-yard field goal, 1:41. ''Tigers 13–7. '''Drive: 10 plays, 65 yards, 2:54.'''''
+*LSU – Justin Jefferson 21-yard pass from Joe Burrow (Cade York kick), 0:47. ''Tigers 20–7. '''Drive: 3 plays, 58 yards, 0:26.'''''
+'''Third quarter'''
+*TEX – Sam Ehlinger 2-yard run (Cameron Dicker kick), 6:51. ''Tigers 20–14. '''Drive: 19 plays, 86 yards, 7:17.'''''
+*LSU – Cade York 40-yard field goal, 5:10. ''Tigers 23–14. '''Drive: 6 plays, 53 yards, 1:41.'''''
+*TEX – [[Jake Smith (American football)|Jack Smith]] 20-yard pass from Sam Ehlinger (Cameron Dicker kick), 2:36. ''Tigers 23–21. '''Drive: 7 plays, 75 yards, 2:34.'''''
+'''Fourth quarter'''
+*LSU – Terrace Marshall Jr. 26-yard pass from Joe Burrow (Cade York kick), 14:52. ''Tigers 30–21. '''Drive: 6 plays, 75 yards, 2:44.'''''
+*TEX – Devin Duvernay 44-yard pass from Sam Ehlinger (Cameron Dicker kick), 12:09. ''Tigers 30–28. '''Drive: 7 plays, 75 yards, 2:43.'''''
+*LSU – Clyde Edwards-Helaire 12-yard run (Cade York kick), 9:58. ''Tigers 37–28. '''Drive: 6 plays, 75 yards, 2:11.'''''
+*TEX – [[Cameron Dicker]] 47-yard field goal, 3:59. ''Tigers 37–31. '''Drive: 10 plays, 46 yards, 5:59.'''''
+*LSU – Justin Jefferson 61-yard pass from Joe Burrow (Joe Burrow pass to Ja'Marr Chase), 2:27. ''Tigers 45–31. '''Drive: 6 plays, 75 yards, 1:32.'''''
+*TEX – Devin Duvernay 15-yard pass from Sam Ehlinger (Cameron Dicker kick), 0:22. ''Tigers 45–38. '''Drive: 8 plays, 75 yards, 2:05.'''''
+|stats=
+'''Top passers'''
+*LSU – Joe Burrow – 31/39, 471 yards, 4 TD, INT
+*TEX – [[Sam Ehlinger]] – 31/47, 401 yards, 4 TD
+'''Top rushers'''
+*LSU – Clyde Edwards-Helaire – 15 rushes, 87 yards, TD
+*TEX – Sam Ehlinger – 19 rushers, 60 yards, TD
+'''Top receivers'''
+*LSU – Justin Jefferson – 9 receptions, 163 yards, 3 TD
+*TEX – [[Devin Duvernay]] – 12 receptions, 154 yards, 2 TD
+}}
+LSU's next game was a non-conference road game against ninth-ranked [[2019 Texas Longhorns football team|Texas]] of the [[Big 12 Conference]]. The Tigers won in a shootout, 45–38.
+
+After forcing a Texas three-and-out to open the game, LSU scored on its first offensive possession via a 36-yard field goal by [[Cade York]]. In the second quarter, Texas took the lead with a 55-yard touchdown pass from [[Sam Ehlinger]] to Brennan Eagles. LSU responded with a six-yard touchdown pass from [[Joe Burrow]] to [[Justin Jefferson]]. With 1:41 left in the half, LSU added three points with a 33-yard field goal. Texas was forced to punt on its next possession, and LSU scored another touchdown in the final minute of the half with a 21-yard pass from Burrow to Jefferson. The score was 20–7 LSU at half-time.
+
+On Texas's first drive of the second half, they scored on a 19-play, 86-yard drive that ended with a two-yard run by Sam Ehlinger. This was the first of nine consecutive scoring possessions by the two teams. LSU scored next with a 40-yard field goal by York. Texas responded with a 20-yard touchdown pass from Ehlinger to Jake Smith to bring the score to 23–21 LSU. On the first play of the fourth quarter, LSU's Joe Burrow completed a 26-yard touchdown pass to [[Terrace Marshall Jr.]] Texas pulled within two points again when Ehlinger completed a 44-yard touchdown pass to [[Devin Duvernay]]. LSU extended the lead with a 12-yard touchdown run by [[Clyde Edwards-Helaire]], and then held Texas to a field goal on their next possession. With 2:27 remaining in the game, LSU scored the game-sealing touchdown on 3rd and 17 from their own 39 yard line with a 61-yard pass from Burrow to Justin Jefferson, and converted a two-point try with a pass from Burrow to [[Ja'Marr Chase]] to make the score 45–31. Texas drove 75 yards in just over two minutes and pulled within a touchdown with a 15-yard pass from Ehlinger to Duvernay with 22 seconds remaining. Their ensuing onside kick attempt failed, and LSU kneeled out the remainder of the clock to win the game.<ref>{{cite web |title=Burrow's 4 TD passes lead LSU over Texas 45–38 |url=https://apnews.com/91da0000dc004ff1901621bc9683ae8b |website=[[Associated Press]] |date=September 8, 2019 |access-date=December 14, 2019 }}</ref><ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110778|title=LSU vs. Texas – Play-By-Play|website=ESPN|date=September 7, 2019}}</ref>
+
+Joe Burrow completed 471 passing yards and four touchdowns in the game, and was named Walter Camp National Offensive Player of the Week and SEC Offensive Player of the Week.<ref name="tigerdroppings.com">{{Cite web |url=https://www.tigerdroppings.com/lsu-football/joe-burrow-named-walter-camp-offensive-player-of-the-week/85257656/ |title=Joe Burrow Named Walter Camp Offensive Player Of The Week |date=September 8, 2019 |website=tigerdroppings.com |access-date=October 1, 2019}}</ref><ref name="Sep 9 SEC">{{cite web|url=https://www.secsports.com/article/27577442/football-players-week|title=Week 2: Football Players of the Week|publisher=secsports.com|author=SEC Staff|date=September 9, 2019|access-date=September 9, 2019}}</ref> His 471 yards were the second most in school history and most since [[Rohan Davey]] threw for 528 against Alabama in 2001. Three Tiger players finished with more than 100 yards receiving, a school first: Justin Jefferson, Ja'Marr Chase, and Terrace Marshall Jr.<ref>{{Cite web |url=http://www.lsusports.net/ViewArticle.dbml?DB_OEM_ID=5200&ATCLID=211811103 |title=Burrow, LSU Make History in Victory Over Texas |date=September 7, 2019 |website=LSUSports.net |publisher=LSU Athletics |access-date=October 1, 2019 }}{{Dead link|date=January 2022 |bot=InternetArchiveBot |fix-attempted=yes }}</ref> Kicker Cade York, who was 3/3 on field goal attempts, was named SEC Special Teams Player of the Week.<ref name="Sep 9 SEC" />
+
+===Northwestern State===
+{{see also|2019 Northwestern State Demons football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center; 
+|state=autocollapse
+|title=Northwestern State Demons at No. 4 LSU Tigers – Game summary
+|date=September 14
+|time=6:30 p.m. CDT
+|Road=Demons
+|R1= 7|R2= 7|R3= 0|R4=0
+|Home='''No. 4 Tigers'''
+|H1= 3|H2= 21|H3= 27|H4=14
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance= 100,334
+|weather=Clear, {{convert|98|°F|°C}}
+|TV=SECN
+|TVAnnouncers=[[Tom Hart (sportscaster)|Tom Hart]], [[Jordan Rodgers]] and [[Cole Cubelic]]
+|reference=[https://www.espn.com/college-football/matchup?gameId=401110790]
+|scoring=
+'''First quarter'''
+*LSU – Cade York 26-yard field goal, 5:30. ''Tigers 3–0. '''Drive: 10 plays, 57 yards, 4:19.'''''
+*NWST – Quan Shorts 17-yard pass from Shelton Eppler (Scotty Roblow kick), 0:16. ''Demons 7–3. '''Drive: 8 plays, 75 yards, 5:14.'''''
+'''Second quarter'''
+*LSU – Clyde Edwards-Helaire 4-yard run (Cade York kick), 12:38. ''Tigers 10–7. '''Drive: 8 plays, 69 yards, 2:38.'''''
+*LSU – Terrace Marshall Jr. 14-yard pass from Joe Burrow (Cade York kick), 8:50. ''Tigers 17–7. '''Drive: 7 plays, 77 yards, 2:44.'''''
+*NWST – David Fitzwater 26-yard pass from Shelton Eppler (Scotty Roblow kick), 5:38. ''Tigers 17–14. '''Drive: 6 plays, 75 yards, 3:12.'''''
+*LSU – Clyde Edwards-Helaire 3-yard run (Cade York kick), 3:27. ''Tigers 24–14. '''Drive: 6 plays, 70 yards, 2:11.'''''
+'''Third quarter'''
+*LSU – Joe Burrow 5-yard run (kick failed), 13:19. ''Tigers 30–14. '''Drive: 4 plays, 74 yards, 1:41.'''''
+*LSU – Terrace Marshall Jr. 6-yard pass from Joe Burrow (Cade York kick), 9:36. ''Tigers 37–14. '''Drive: 7 plays, 33 yards, 2:28.'''''
+*LSU – John Emery Jr. 4-yard run (Cade York kick), 6:26. ''Tigers 44–14. '''Drive: 4 plays, 78 yards, 1:32.'''''
+*LSU – [[Tyrion Davis-Price]] 1-yard run (Cade York kick), 2:16. ''Tigers 51–14. '''Drive: 7 plays, 56 yards, 2:34.'''''
+'''Fourth quarter'''
+*LSU – [[Trey Palmer]] 54-yard punt return (Cade York kick), 7:22. ''Tigers 58–14.''
+*LSU – Tyrion Davis-Price 2-yard run (Cade York kick), 2:12. ''Tigers 65–14. '''Drive: 7 plays, 62 yards, 3:23.'''''
+|stats=
+'''Top passers'''
+*LSU – Joe Burrow – 21/24, 373 yards, 2 TD, INT
+*NWST – [[Shelton Eppler]] – 21/38, 225 yards, 2 TD
+'''Top rushers'''
+*LSU – Clyde Edwards-Helaire – 13 rushes, 50 yards, 2 TD
+*NWST – Stadford Anderson – 9 carries, 30 yards
+'''Top receivers'''
+*LSU – Justin Jefferson – 5 receptions, 124 yards
+*NWST – David Fitzwater – 3 receptions, 68 yards, TD
+}}
+For its third non-conference game of the season, LSU returned home to play in-state [[NCAA Division I Football Championship Subdivision|FCS]] foe [[2019 Northwestern State Demons football team|Northwestern State]] of the [[Southland Conference]]. After a closer-than-expected first half, LSU pulled away for a decisive 65–14 victory. It was the 800th win in LSU program history.
+
+Northwestern State received the opening kickoff, and their first drive ended with a failed fourth-and-seven attempt from the LSU 35 yard line. LSU's opening drive advanced to the Northwestern State eight yard line, but they settled for a 26-yard Cade York field goal. Northwestern State took the lead on the next drive with a 17-yard touchdown pass from [[Shelton Eppler]] to Quan Shorts. LSU responded with their own touchdown drive to reclaim the lead early in the second quarter via a four-yard run from [[Clyde Edwards-Helaire]]. LSU scored again shortly thereafter with a 14-yard touchdown pass from [[Joe Burrow]] to [[Terrace Marshall Jr.]] Northwestern State responded with another touchdown drive, ending with a 26-yard pass from Eppler to David Fitzwater to bring the score to 17–14 LSU. LSU's Edwards-Helaire scored again, this time from three yards out, with 3:27 remaining in the half. LSU's first play of its next possession ended with a Joe Burrow interception that was returned to their own 17 yard line, but Northwestern State missed a 35-yard field goal attempt to end the half. Some boos were heard as the home team headed to the locker room, with the score 24–14 at the half.<ref name="NWST recap" />
+
+In the second half, LSU removed all doubt by scoring touchdowns on each of their first four possessions and holding Northwestern State scoreless for the remainder of the game. The Tigers scored first with a five-yard touchdown run from Joe Burrow, then a six-yard touchdown pass from Burrow to Marshall Jr., then a four-yard touchdown run from John Emery Jr., after which Burrow was pulled from the game. Backup Myles Brennan led another touchdown drive, ending with a one-yard score by [[Tyrion Davis-Price]], making the score 51–14 at the end of the third quarter. In the fourth quarter, the Tigers scored on a 54-yard punt return touchdown by Trey Palmer, and a two-yard touchdown run by Davis-Price.
+
+Joe Burrow completed 21 of 24 passes for 373 yards, two passing touchdowns, one interception, and a rushing touchdown. He became the sixth LSU quarterback to ever throw for 300-plus yards in consecutive games.<ref name="NWST recap">{{cite web |title=Burrow clinical, No. 4 LSU downs Northwestern State, 65–14 |url=https://apnews.com/a3a6535c35544b2eb8ff6b3459a6d596 |website=[[Associated Press]] |date=September 14, 2019 |access-date=December 14, 2019}}</ref><ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110790|title=Northwestern State vs. LSU – Play-By-Play|website=ESPN|date=September 14, 2019}}</ref>
+
+===At Vanderbilt===
+{{see also|2019 Vanderbilt Commodores football team}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 4 LSU Tigers at Vanderbilt Commodores – Game summary
+|date=September 21
+|time=11:00 a.m. CDT
+|Road='''No. 4 Tigers'''
+|R1=28|R2=10|R3=21|R4=7
+|Home=Commodores
+|H1=7|H2=10|H3=14|H4=7
+|stadium=[[Vanderbilt Stadium]], [[Nashville, Tennessee]]
+|attendance=32,048
+|weather=
+|referee=
+|TV=SECN
+|TVAnnouncers=Tom Hart, Jordan Rodgers and Cole Cubelic
+|reference=
+|scoring=
+|stats=
+}}
+To open the conference schedule, LSU traveled to face cross-divisional foe [[2019 Vanderbilt Commodores football team|Vanderbilt]] for the first time since [[2010 LSU Tigers football team|2010]]. LSU won comfortably, 66–38, scoring the most points in regulation against an SEC opponent in school history.<ref name="vandy recap" />
+
+Vanderbilt received the opening kickoff and capitalized with a five-yard touchdown run by [[Ke'Shawn Vaughn]] to open the scoring. LSU responded with their own touchdown drive, ending with a four-yard pass from [[Joe Burrow]] to [[Justin Jefferson]]. On their next drive, LSU needed just one play, which was a 64-yard touchdown pass from Burrow to [[Ja'Marr Chase]]. The Tigers scored twice more in the first quarter to make the score 28–7, first with a nine-yard run by [[Clyde Edwards-Helaire]], and then with a 25-yard pass from Burrow to Chase. In the second quarter, the teams traded field goals, first with a 41-yarder by Vanderbilt's Ryley Guay, and then with a 25-yarder by LSU's [[Cade York]]. With 1:56 left in the half, Burrow and Chase connected for a touchdown once again, this time from 51 yards out. In the final minute of the half, LSU received the ball pinned at their own five yard line, and Vanderbilt's Elijah McAllister recovered a Clyde Edwards-Halaire fumble in the endzone for a score, making the score 38–17 at the half. Joe Burrow had 357 passing yards at half-time, a school record.<ref name="vandy recap" />
+
+To open the second half, LSU's [[Micah Baskerville]] returned a Vanderbilt onside kick attempt 46 yards to the one yard line, after which Burrow threw his fifth touchdown pass to [[Racey McMath]]. Vanderbilt responded with a 52-yard touchdown run by Ke'Shawn Vaughn. LSU then scored again with a 16-yard touchdown pass from Burrow to Ja'Marr Chase, Burrow's sixth of the day. Baskerville then blocked a Vanderbilt punt attempt and recovered the ball for a touchdown to make the score 59–24 midway through the third quarter. Later in the third quarter, Vanderbilt scored again with an 18-yard pass from Riley Neal to Kalija Lipscomb. In the fourth quarter, LSU scored with a six-yard touchdown run by John Emery Jr., and Vanderbilt scored in the final minutes via a 47-yard pick-six thrown by Myles Brennan.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110805|title=LSU vs. Vanderbilt – Play-By-Play|website=ESPN|date=September 21, 2019}}</ref>
+
+Joe Burrow's six touchdown passes set a school record. He completed 25 of 34 passes for 398 yards, becoming the first player in school history to throw for 350 or more yards in three consecutive games. He was named SEC Offensive Player of the Week for the third time of the season.<ref>{{cite web|url=https://www.secsports.com/article/27684582/football-players-week|title=Week 4: Football Players of the Week|date=September 23, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref> Ja'Marr Chase had 10 receptions for 229 yards and four touchdowns.<ref name="vandy recap">{{cite web |title=School-record 6 TDs for Burrow, No. 4 LSU routs Vandy 66–38 |url=https://apnews.com/c3ffdac9d22b497a934661bc71c00a9e |website=[[Associated Press]] |date=September 21, 2019 |access-date=December 14, 2019 }}</ref>
+
+===Utah State===
+{{see also|2019 Utah State Aggies football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=Utah State Aggies at No. 5 LSU Tigers – Game summary
+|date=October 5
+|time=11:00 a.m. CST
+|Road=Aggies
+|R1=6|R2=0|R3=0|R4=0
+|Home='''No. 5 Tigers'''
+|H1=7|H2=14|H3=14|H4=7
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance=100,266
+|weather=
+|referee=
+|TV=SECN
+|TVAnnouncers=[[Dave Neal]], [[D. J. Shockley]] and [[Dawn Davenport]]
+|reference=
+|scoring=
+|stats=
+}}
+After a [[bye week]], LSU played its fourth and final non-conference game at home against [[2019 Utah State Aggies football team|Utah State]] of the [[Mountain West Conference]]. LSU won in a blowout, 42–6.
+
+LSU received the opening kickoff and scored on the opening drive with a seven-yard pass from [[Joe Burrow]] to Derrick Dillon. On the next drive, a Burrow pass was tipped and intercepted by Utah State's Cameron Haney and returned to the LSU 7 yard line. The Aggies settled for a 30-yard field goal three plays later. LSU turned the ball over on downs on their next drive, and Utah State once again kicked a field goal, this time from 47 yards out to bring the score to 7–6 at the end of the first quarter. Early in the second quarter, Burrow scored a one-yard touchdown run. Burrow threw a 25-yard touchdown pass to [[Ja'Marr Chase]] with 4:55 left in the quarter, which brought the score to 21–6 at half-time. In the third quarter, Joe Burrow threw a four-yard touchdown pass to [[Justin Jefferson]], and then a 39-yard touchdown pass later in the quarter, again to Jefferson. On Burrow's last drive of the game before being benched, he threw an eight-yard touchdown pass to [[Thaddeus Moss]] to make the score 42–6 early in the fourth quarter. Both teams failed to score for the remainder of the game, with LSU missing a 53-yard field goal attempt.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110813|title=Utah State vs. LSU – Play-By-Play|website=ESPN|date=October 5, 2019}}</ref>
+
+Joe Burrow completed 27 of 38 passes for 344 yards and five touchdowns to along with 42 yards and another touchdown on the ground. He became the first LSU quarterback to ever throw for 300-plus yards in four consecutive games.<ref>{{cite web |title=Burrow makes history as No. 5 LSU beats Utah State, 42–6 |url=https://apnews.com/44a062460d17448ebf37f1cf7b14ff88 |website=[[Associated Press]] |date=October 5, 2019 |access-date=December 14, 2019 }}</ref>
+
+===No. 7 Florida===
+{{see also|2019 Florida Gators football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 7 Florida Gators at No. 5 LSU Tigers – Game summary
+|date=October 12
+|time=7:00 p.m. CST
+|Road=No. 7 Gators
+|R1=7|R2=14|R3=7|R4=0
+|Home='''No. 5 Tigers'''
+|H1=7|H2=14|H3=14|H4=7
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance=102,321
+|weather=
+|referee=
+|TV=[[ESPN College Football Saturday Primetime|ESPN]]
+|TVAnnouncers=[[Chris Fowler]], Kirk Herbstreit and Maria Taylor
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Ja'Marr Chase 9-yard pass from Joe Burrow (Cade York kick), 9:55. ''Tigers 7–0. '''Drive: 2 plays, 66 yards, 0:32.'''''
+*FLA – [[Trevon Grimes]] 5-yard pass from Kyle Trask ([[Evan McPherson]] kick), 3:34. ''Tied 7–7. '''Drive: 12 plays, 75 yards, 6:21.'''''
+'''Second quarter'''
+*LSU – Justin Jefferson 7-yard pass from Joe Burrow (Cade York kick), 12:55. ''Tigers 14–7. '''Drive: 5 plays, 82 yards, 2:09.'''''
+*FLA – La'Mical Perine 1-yard pass from Kyle Trask (Evan McPherson kick), 5:48. ''Tied 14–14. '''Drive: 13 plays, 75 yards, 6:56.'''''
+*LSU – Clyde Edwards-Helaire 39-yard run (Cade York kick), 3:55. ''Tigers 21–14. '''Drive: 4 plays, 75 yards, 1:53.'''''
+*FLA – [[Van Jefferson]] 6-yard pass from Kyle Trask (Evan McPherson kick), 0:04. ''Tied 21–21. '''Drive: 11 plays, 75 yards, 3:51.'''''
+'''Third quarter'''
+*FLA – Van Jefferson 2-yard pass from Kyle Trask (Evan McPherson kick), 10:54. ''Gators 28–21. '''Drive: 8 plays, 76 yards, 4:06.'''''
+*LSU – Clyde Edwards-Helaire 5-yard run (Cade York kick), 7:12. ''Tied 28–28. '''Drive: 8 plays, 75 yards, 3:42.'''''
+*LSU – Tyrion Davis-Price 33-yard run (Cade York kick), 3:15. ''Tigers 35–28. '''Drive: 4 plays, 52 yards, 1:41.'''''
+'''Fourth quarter'''
+*LSU – Ja'Marr Chase 54-yard pass from Joe Burrow (Cade York kick), 5:43. ''Tigers 42–28. '''Drive: 4 plays, 80 yards, 1:43.'''''
+|stats=
+'''Top passers'''
+*FLA – [[Kyle Trask]] – 23/39, 310 yards, 3 TD, INT
+*LSU – Joe Burrow – 21/24, 293 yards, 3 TD
+'''Top rushers'''
+*FLA – [[La'Mical Perine]] – 17 rushes, 65 yards
+*LSU – Clyde Edwards-Helaire – 13 rushes, 134 yards, 2 TD
+'''Top receivers'''
+*FLA – [[Kyle Pitts]] – 5 receptions, 108 yards
+*LSU – [[Ja'Marr Chase]] – 7 receptions, 127 yards, 2 TD
+}}
+On October 12, LSU played cross-division [[Florida–LSU football rivalry|rival]] and seventh-ranked [[2019 Florida Gators football team|Florida]] at home, pulling away in the second half for a 42–28 win.
+
+LSU received the opening kickoff and advanced to the Florida 26 yard-line, but Cade York's 44-yard field goal attempt was no good. LSU's next drive started with a 57-yard run by [[Clyde Edwards-Helaire]], and ended with a nine-yard touchdown pass from [[Joe Burrow]] to [[Ja'Marr Chase]] to open the scoring of the game. Florida responded with their own scoring drive, ending with a five-yard touchdown pass from [[Kyle Trask]] to [[Trevon Grimes]]. In the second quarter, LSU and Florida each traded two touchdown drives. LSU scored with a seven-yard pass from Burrow to [[Justin Jefferson]], and Florida responded with a one-yard touchdown pass from [[Emory Jones]] to [[La'Mical Perine]]. LSU then scored via a 39-yard run by Edwards-Helaire, and Florida closed out the half with a six-yard touchdown pass from Trask to Van Jefferson with four seconds remaining, bringing the score to 21–21.
+
+Florida took a 28–21 lead on the opening possession of the second half with a two-yard pass from Kyle Trask to [[Van Jefferson]]. LSU tied the game up again with a five-yard touchdown run by Edwards-Helaire. A 33-yard touchdown run by [[Tyrion Davis-Price]] on LSU's next possession regained them the lead. Midway through the fourth quarter, Florida threatened to tie the game again, advancing to the LSU 16 yard-line, but Trask threw an interception in LSU's endzone. The Tigers put the game out of reach on the next possession with a 54-yard touchdown pass from Burrow to Ja'Marr Chase to bring the score to 42–28 with 5:43 remaining. Florida advanced to the LSU two-yard line in the final minute, but turned the ball over on downs, after which LSU kneeled out the remainder of the clock.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110819|title=Florida vs. LSU – Play-By-Play|website=ESPN|date=October 12, 2019}}</ref>
+
+Joe Burrow failed to throw for 300 or more yards for the first time in five games, finishing with 293 yards and three touchdowns on 21-of-24 attempts. Clyde Edwards-Helaire had 134 yards and two touchdowns. Ja-Marr Chase had seven receptions for 127 yards and two touchdowns, and Justin Jefferson had 10 receptions for 123 yards and a touchdown.<ref>{{cite web |title=Burrow's 3 TDs lift No. 5 LSU over No. 7 Florida, 42–28. |url=https://apnews.com/d50c8932d40f4cf7a2527408c61f2f50 |website=[[Associated Press]] |date=October 13, 2019 |access-date=December 14, 2019 }}</ref>
+
+===At Mississippi State===
+{{see also|2019 Mississippi State Bulldogs football team|LSU–Mississippi State football rivalry}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 2 LSU Tigers at Mississippi State Bulldogs – Game summary
+|date=October 19
+|time=2:30 p.m. CDT
+|Road='''No. 2 Tigers'''
+|R1=3|R2=19|R3=14|R4=0
+|Home=Bulldogs
+|H1=0|H2=7|H3=0|H4=6
+|stadium=[[Davis Wade Stadium]], [[Starkville, Mississippi]]
+|attendance=59,282
+|weather=
+|referee=
+|TV=[[SEC on CBS|CBS]]
+|TVAnnouncers=[[Brad Nessler]], [[Gary Danielson]] and [[Jamie Erdahl]]
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Cade York 20-yard field goal, 7:52. ''Tigers 3–0. '''Drive: 12 plays, 42 yards, 4:17.'''''
+'''Second quarter'''
+*LSU – Cade York 23-yard field goal, 12:27. ''Tigers 6–0. '''Drive: 10 plays, 84 yards, 3:35.'''''
+*LSU – Cade York 25-yard field goal, 8:33. ''Tigers 9–0. '''Drive: 6 plays, 37 yards, 3:04.'''''
+*MSST – [[Garrett Shrader]] 12-yard run (Jace Christmann kick), 5:24. ''Tigers 9–7. '''Drive: 7 plays, 75 yards, 3:09.'''''
+*LSU – [[Racey McMath]] 60-yard pass from Joe Burrow (kick failed), 5:07. ''Tigers 15–7. '''Drive: 1 play, 60 yards, 0:17.'''''
+*LSU – Ja'Marr Chase 8-yard pass from Joe Burrow (Cade York kick), 0:50. ''Tigers 22–7. '''Drive: 5 plays, 55 yards, 1:03.'''''
+'''Third quarter'''
+*LSU – [[Derrick Dillon]] 37-yard pass from Joe Burrow (Cade York kick), 10:36. ''Tigers 29–7. '''Drive: 4 plays, 66 yards, 1:27.'''''
+*LSU – Justin Jefferson 18-yard pass from Joe Burrow (Cade York kick), 5:36. ''Tigers 36–7. '''Drive: 7 plays, 80 yards, 2:52.'''''
+'''Fourth quarter'''
+*MSST – Stephen Guidry 24-yard pass from Garrett Shrader (pass failed), 0:59. ''Tigers 36–13. '''Drive: 7 plays, 90 yards, 2:42.'''''
+|stats=
+'''Top passers'''
+*LSU – Joe Burrow – 25/32, 327 yards, 4 TD
+*MSST – [[Garrett Shrader]] – 17/28, 238 yards, TD, 2 INT
+'''Top rushers'''
+*LSU – Clyde Edwards-Helaire – 11 rushes, 53 yards
+*MSST – Garrett Shrader – 19 rushes, 66 yards, TD
+'''Top receivers'''
+*LSU – Justin Jefferson – 8 receptions, 89 yards, TD
+*MSST – [[Stephen Guidry (American football)|Stephen Guidry]] – 6 receptions, 98 yards, TD
+}}
+Next, LSU traveled to [[Starkville, Mississippi]] to play divisional foe [[2019 Mississippi State Bulldogs football team|Mississippi State]]. LSU won in another rout, 36–13.
+
+LSU advanced to within the Mississippi State 10 yard-line on each of their first three drives, but had to settle for field goals each time. [[Cade York]] converted from 20, 23, and 25 yards to make the score 9–0 midway through the second quarter. Mississippi State made the score 9–7 with a 12-yard touchdown run by Garrett Shrader. LSU quickly re-asserted itself with a 60-yard touchdown pass from [[Joe Burrow]] to [[Racey McMath]], then an interception of Mississippi State's Garrett Shrader by [[JaCoby Stevens]], and another touchdown pass from Burrow, to [[Ja'Marr Chase]] from eight yards out. The score was 22–7 at half-time. In the third quarter, LSU scored twice more, with a 37-yard touchdown pass from Burrow to Derrick Dillon, and then an 18-yard touchdown pass from Burrow to [[Justin Jefferson]], after which the score was 36–7. Neither team scored again until Mississippi State scored a touchdown in the final minute of the game, a 24-yard pass from Shrader to Stephen Guidry, to make the score 36–13.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110828|title=LSU vs. Mississippi State – Play-By-Play|website=ESPN|date=October 19, 2019}}</ref>
+
+Joe Burrow completed 25 of 32 attempts for 327 yards and four touchdowns. He passed LSU's single season passing touchdowns record (29) during the game.<ref>{{cite web |title=Joe Burrow throws 4 TDs passes, No. 2 LSU routs MSU 36–13 |url=https://apnews.com/35a0b9122e6a4471b225dfcd9bf2ac60 |website=[[Associated Press]] |date=October 19, 2019 |access-date=December 14, 2019 }}</ref>
+
+===No. 9 Auburn===
+{{see also|2019 Auburn Tigers football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 9 Auburn Tigers at No. 2 LSU Tigers – Game summary
+|date=October 26
+|time=2:30 p.m. CDT
+|Road=No. 9 Auburn Tigers
+|R1=3|R2=7|R3=3|R4=7
+|Home='''No. 2 LSU Tigers'''
+|H1=0|H2=10|H3=6|H4=7
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance=102,160
+|weather=Cloudy, {{convert|61|F|C}}
+|referee=Ken Williamson
+|TV=CBS
+|TVAnnouncers=Brad Nessler, Gary Danielson and Jamie Erdahl
+|reference=
+|scoring=
+'''First quarter'''
+*AUB – [[Anders Carlson (American football)|Anders Carlson]] 30-yard field goal, 8:39. ''Auburn 3–0. '''Drive: 14 plays, 42 yards, 4:07.'''''
+'''Second quarter'''
+*LSU – Terrace Marshall Jr. 20-yard pass from Joe Burrow (Cade York kick), 12:28. ''LSU 7–3. '''Drive: 10 plays, 89 yards, 3:34.'''''
+*AUB – Bo Nix 1-yard run (Anders Carlson kick), 3:06. ''Auburn 10–7. '''Drive: 7 plays, 22 yards, 3:18.'''''
+*LSU – Cade York 20-yard field goal, 0:33. ''Tied 10–10. '''Drive: 10 plays, 73 yards, 2:33.'''''
+'''Third quarter'''
+*AUB – Anders Carlson 23-yard field goal, 11:42. ''Auburn 13–10. '''Drive: 5 plays, 73 yards, 2:08.'''''
+*LSU – Clyde Edwards-Helaire 6-yard run (kick failed), 4:58. ''LSU 16–13. '''Drive: 4 plays, 45 yards, 0:55.'''''
+'''Fourth quarter'''
+*LSU – Joe Burrow 7-yard run (Cade York kick), 13:29. ''LSU 23–13. '''Drive: 11 plays, 67 yards, 4:23.'''''
+*AUB – Seth Williams 5-yard pass from Bo Nix (Anders Carlson kick), 2:32. ''LSU 23–20. '''Drive: 4 plays, 49 yards, 0:54.'''''
+|stats=
+'''Top passers'''
+*AUB – [[Bo Nix]] – 15/35, 157 yards, TD, INT
+*LSU – Joe Burrow – 32/42, 321 yards, TD, INT
+'''Top rushers'''
+*AUB – D. J. Williams – 13 rushes, 130 yards
+*LSU – Clyde Edwards-Helaire – 26 rushes, 136 yards, TD
+'''Top receivers'''
+*AUB – [[Seth Williams (wide receiver)|Seth Williams]] – 4 receptions, 65 yards, TD
+*LSU – Ja'Marr Chase – 8 receptions, 123 yards
+}}
+LSU returned home on October 26 for a top-ten showdown against ninth-ranked [[2019 Auburn Tigers football team|Auburn]]. LSU's offense struggled against Auburn's defense, putting up a season-low 23 points, but pulled out the win, 23–20.
+
+Auburn struck first with a 30-yard field goal by [[Anders Carlson (American football)|Anders Carlson]]. Early in the second quarter, LSU took the lead with a 20-yard touchdown pass from [[Joe Burrow]] to [[Terrace Marshall Jr.]] Later in the quarter, Auburn's punt to LSU's [[Derek Stingley Jr.]] was fumbled by Stingley and recovered by Auburn on the LSU 22 yard-line. Auburn took advantage of the turnover by scoring via a one-yard touchdown run by [[Bo Nix]]. LSU tied the game at 10–10 with a 20-yard field goal by Cade York with 33 seconds remaining in the half.
+
+In the third quarter, Auburn took a 13–10 lead with a 23-yard field goal by Carlson. LSU's next two possessions ended with a failed fourth down attempt on the Auburn 2 yard-line, and a Burrow interception. LSU regained the lead late in the third quarter with a six-yard touchdown run by [[Clyde Edwards-Helaire]], and then in the early fourth quarter, a seven-yard touchdown run by Burrow. Most of the fourth quarter was a defensive struggle between the two teams, with the teams trading six consecutive punts. With 2:32 remaining, Auburn pulled within three points with a five-yard touchdown pass from Nix to [[Seth Williams (wide receiver)|Seth Williams]]. Their onside kick attempt was recovered by LSU's [[Derrick Dillon]], and LSU was able to wind down the remainder of the clock to win the game.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110833|title=Auburn vs. LSU – Play-By-Play|website=ESPN|date=October 26, 2019}}</ref>
+
+Joe Burrow finished the game with 32-of-42 attempts for 321 yards, one touchdown pass, one rushing touchdown, and an interception. This was his eighth career 300-yard game, a school record. Clyde Edwards-Helaire ran for 136 yards and a touchdown on 26 attempts. [[Ja'Marr Chase]] led the team with eight receptions for 123 yards.<ref>{{cite web |title=Burrow's 321 yards helps No. 2 LSU down No. 9 Auburn, 23–20 |url=https://apnews.com/0e4cb28877854374afe6219e4a14a235 |website=[[Associated Press]] |date=October 26, 2019 |access-date=December 14, 2019 }}</ref>
+
+===At No. 3 Alabama===
+{{Main|2019 LSU vs. Alabama football game}}
+
+{{see also|2019 Alabama Crimson Tide football team|Alabama–LSU football rivalry}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 2 LSU Tigers at No. 3 Alabama Crimson Tide – Game summary
+|date=November 9
+|time=2:30 p.m. CST
+|Road='''No. 2 Tigers'''
+|R1=10|R2=23|R3=0|R4=13
+|Home=No. 3 Crimson Tide
+|H1=7|H2=6|H3=7|H4=21
+|stadium=[[Bryant–Denny Stadium]], [[Tuscaloosa, Alabama]]
+|attendance=101,821
+|weather=Sunny, {{convert|57|F|C}}
+|referee=John McDaid
+|TV=CBS
+|TVAnnouncers=Brad Nessler, Gary Danielson and Jamie Erdahl
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Ja'Marr Chase 33-yard pass from Joe Burrow (Cade York kick), 9:15. ''Tigers 7–0. '''Drive: 6 plays, 92 yards, 2:46.'''''
+*LSU – Cade York 40-yard field goal, 4:54. ''Tigers 10–0. '''Drive: 5 plays, 18 yards, 3:11.'''''
+*ALA – [[Jaylen Waddle]] 77-yard punt return ([[Joseph Bulovas]] kick), 1:14. ''Tigers 10–7.''
+'''Second quarter'''
+*LSU – Terrace Marshall Jr. 29-yard pass from Joe Burrow (kick blocked), 13:03. ''Tigers 16–7. '''Drive: 8 plays, 75 yards, 3:11.'''''
+*ALA – DeVonta Smith 64-yard pass from Tua Tagovailoa (kick failed), 6:43. ''Tigers 16–13. '''Drive: 4 plays, 90 yards, 1:20.'''''
+*LSU – Cade York 45-yard field goal, 4:20. ''Tigers 19–13. '''Drive: 7 plays, 48 yards, 2:23.'''''
+*LSU – Clyde Edwards-Helaire 1-yard run (Cade York kick), 0:26. ''Tigers 26–13. '''Drive: 8 plays, 61 yards, 2:13.'''''
+*LSU – Clyde Edwards-Helaire 13-yard pass from Joe Burrow (Cade York kick), 0:06. ''Tigers 33–13. '''Drive: 1 play, 26 yards, 0:05.'''''
+'''Third quarter'''
+*ALA – Najee Harris 15-yard pass from Tua Tagovailoa (Joseph Bulovas kick), 4:51. ''Tigers 33–20. '''Drive: 10 plays, 95 yards, 3:30.'''''
+'''Fourth quarter'''
+*ALA – Najee Harris 1-yard run (Joseph Bulovas kick), 14:33. ''Tigers 33–27. '''Drive: 9 plays, 78 yards, 3:37.'''''
+*LSU – Clyde Edwards-Helaire 5-yard run (pass failed), 10:07. ''Tigers 39–27. '''Drive: 12 plays, 75 yards, 4:26.'''''
+*ALA – [[Jerry Jeudy]] 5-yard pass from Tua Tagovailoa (Joseph Bulovas kick), 5:32. ''Tigers 39–34. '''Drive: 14 plays, 75 yards, 4:35.'''''
+*LSU – Clyde Edwards-Helaire 7-yard run (Cade York kick), 1:37. ''Tigers 46–34. '''Drive: 7 plays, 75 yards, 3:55.'''''
+*ALA – DeVonta Smith 85-yard pass from Tua Tagovailoa (Joseph Bulovas kick), 1:21. ''Tigers 46–41. '''Drive: 1 play, 85 yards, 0:16.'''''
+|stats=
+'''Top passers'''
+*LSU – Joe Burrow – 31/39, 393 yards, 3 TD
+*ALA – [[Tua Tagovailoa]] – 21/40, 418 yards, 4 TD, INT
+'''Top rushers'''
+*LSU – Clyde Edwards-Helaire – 20 rushes, 103 yards, 3 TD
+*ALA – [[Najee Harris]] – 19 rushes, 146 yards, TD
+'''Top receivers'''
+*LSU – Ja'Marr Chase – 6 receptions, 140 yards, TD
+*ALA – [[DeVonta Smith]] – 7 receptions, 213 yards, 2 TD
+}}
+After a second [[bye week]], LSU traveled to [[Tuscaloosa, Alabama|Tuscaloosa]] to play [[Alabama–LSU football rivalry|rival]] [[2019 Alabama Crimson Tide football team|Alabama]]. Heading into the game, LSU was ranked No. 1 and Alabama No. 2 in the [[AP Poll]]. The season's first [[2019 NCAA Division I FBS football rankings#CFP Rankings|College Football Playoff rankings]] were released on the Tuesday prior to the game, with LSU ranked No. 2 and Alabama ranked No. 3. Alabama quarterback [[Tua Tagovailoa]], who was only 20 days removed from a minor ankle surgery, was making his return, and the battle between him and [[Joe Burrow]] was expected to play a major role in the [[Heisman Trophy]] race.<ref>{{cite web|url=https://athlonsports.com/college-football/lsu-tigers-vs-alabama-crimson-tide-prediction-preview-2019|title=LSU vs. Alabama Football Prediction and Preview|first=Steven|last=Lassan|website=Athlon Sports|date=November 8, 2019}}</ref> Adding even more aura of spectacle to the game was the attendance of President [[Donald Trump]].<ref>{{cite web|url=https://www.theadvocate.com/baton_rouge/news/politics/article_8880856a-ff3f-11e9-b8ac-179c7523761e.html|title=President Donald Trump planning to attend LSU-Alabama game on Saturday, report says|first=Elizabeth|last=Crisp|date=November 4, 2019|newspaper=The Advocate|location=Baton Rouge, LA}}</ref> Alabama was a six-point betting favorite heading into the game.<ref>{{cite web|url=https://www.nbcsports.com/college-football/news/preview-alabama-and-lsu-meet-in-the-latest-game-of-the-century|title=Preview: Alabama and LSU meet in the latest 'Game of the Century'|first=Bryan|last=Fischer|website=NBC Sports|date=November 8, 2019}}</ref> LSU won the game in a shootout, 46–41.
+
+On Alabama's opening possession, the Crimson Tide advanced to the LSU 8-yard line, but the ball slipped out of Tua Tagovailoa's hand for a fumble, recovered by LSU's Ray Thornton. LSU responded with a touchdown drive ending with a 33-yard pass from Joe Burrow to [[Ja'Marr Chase]]. Alabama gave LSU a short field again when they fumbled a punt snap on their next drive, after which LSU scored via a 40-yard field goal by Cade York. Alabama got on the board late in the first quarter with a 77-yard punt return touchdown by [[Jaylen Waddle]]. Early in the second quarter, LSU scored with a 29-yard pass from Burrow to [[Terrace Marshall Jr.]] Alabama pulled within three with a 64-yard touchdown pass from Tagovailoa to [[DeVonta Smith]]. After a 45-yard field goal by York with 4:20 remaining in the first half, LSU scored again with a one-yard touchdown run by [[Clyde Edwards-Helaire]] with 26 seconds remaining. Alabama's Tua Tagovailoa threw an interception on their next play, returned by LSU's Patrick Queen to the Alabama 26-yard line. LSU was able to score after a 15-yard penalty on Alabama and then a 13-yard pass from Burrow to Edwards-Helaire to make the score 33–13 at half-time.
+
+In the third quarter, Alabama scored with a 15-yard touchdown pass from Tagovailoa to [[Najee Harris]]. Early in the fourth quarter, Harris scored again on a one-yard run, to make the score 33–27 LSU. LSU then scored with a five-yard run by Edwards-Helaire, but Alabama pulled within a score again with a five-yard touchdown pass from Tagovailoa to [[Jerry Jeudy]] with 5:32 remaining. LSU went up 46–34 with 1:37 remaining with a seven-yard touchdown run by Edwards-Helaire, but Alabama scored on their next play with an 85-yard touchdown pass from Tagovailoa to DeVonta Smith with 1:21 remaining. Alabama's onside kick attempt was recovered by LSU's [[Justin Jefferson]], and, after a first down run by Edwards-Helaire, LSU kneeled out the rest of the clock to win the game, 46–41.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110842|title=LSU vs. Alabama – Play-By-Play|website=ESPN|date=November 9, 2019}}</ref>
+
+LSU's 46 points were the most ever scored on Alabama in [[Bryant–Denny Stadium]] in regulation. The win also snapped an eight-game losing streak to Alabama by LSU. Joe Burrow finished with 31-of-39 attempts for 393 yards and three touchdowns. He earned his second Walter Camp National Offensive Player of the Week honors for the performance.<ref name="Nov 10 Walter Camp" /> Burrow was named SEC Co-offensive Player of the Week, sharing the award with teammate Clyde Edwards-Helaire, who had 180 total yards and four total touchdowns (three rushing, one receiving).<ref name="Nov 11 SEC" /> Ja'Marr Chase had 140 receiving yards and a touchdown in the game.<ref>{{cite web |title=Burrow, No. 1 LSU hold on for 46–41 win over No. 2 Alabama |url=https://apnews.com/1620a546c7a148bab669c17a63b8e7fa |website=[[Associated Press]] |date=November 9, 2019 |access-date=December 14, 2019 }}</ref>
+
+===At Ole Miss===
+{{see also|2019 Ole Miss Rebels football team|Magnolia Bowl}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 1 LSU Tigers at Ole Miss Rebels – Game summary
+|date=November 16
+|time=6:00 p.m. CST
+|Road='''No. 1 Tigers'''
+|R1=14|R2=17|R3=13|R4=14
+|Home=Rebels
+|H1=0|H2=7|H3=16|H4=14
+|stadium=[[Vaught–Hemingway Stadium]], [[Oxford, Mississippi]]
+|attendance=53,797
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=[[Sean McDonough]], [[Todd Blackledge]] and [[Holly Rowe]]
+|reference=
+|scoring=
+|stats=
+}}
+LSU next traveled to [[Oxford, Mississippi]] to play [[2019 Ole Miss Rebels football team|Ole Miss]] in the [[Magnolia Bowl]]. LSU won by a score of 58–37.
+
+LSU opened the scoring on their opening drive with a 34-yard touchdown pass from [[Joe Burrow]] to [[Ja'Marr Chase]]. After each team traded missed field goal attempts, LSU scored again with a four-yard run by [[Tyrion Davis-Price]]. Two more second quarter scores by LSU, the first a 51-yard pass from Burrow to Chase, and the second a 12-yard pass from Burrow to [[Justin Jefferson]], made the score 28–0. Ole Miss got on the board in the second quarter with a five-yard touchdown run by [[John Rhys Plumlee]], and LSU converted a 33-yard field goal in the final seconds of the half to make the score 31–7 at half-time.
+
+Ole Miss scored on the opening possession of the third quarter with a 46-yard touchdown run by Plumlee. After a 27-yard LSU field goal, Ole Miss scored again with a 60-yard run by Plumlee to make the score 34–23. LSU responded with a seven-yard touchdown pass from Burrow to Jefferson, and then converted a 52-yard field goal after an Ole Miss interception to make the score 44–23 heading into the fourth quarter. Early in the final quarter, Joe Burrow threw an interception, and Ole Miss scored on the next play with a 35-yard run by Plumlee. Burrow threw another interception on the next drive, but the LSU defense forced a turnover on downs. LSU scored with a 61-yard touchdown pass from Burrow to Chase on the next drive. Ole Miss scored its last points with 3:19 to go with a 55-yard pass from [[Matt Corral]] to [[Elijah Moore]], but LSU scored once again on the next play with a 49-yard touchdown run by [[Clyde Edwards-Helaire]], which ended the scoring at 58–37.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110850|title=LSU vs. Ole Miss – Play-By-Play|website=ESPN|date=November 16, 2019}}</ref>
+
+Joe Burrow set a career high with 489 yards to go along with five touchdown passes. He passed [[Rohan Davey]]'s LSU single season passing yards record during the game. Burrow also completed 17 consecutive passes at one point, setting a school record. Ja'Marr Chase had 227 receiving yards and three touchdowns, and was later named SEC Offensive Player of the Week.<ref name="Nov 18 SEC" /> Clyde Edwards-Helaire had 172 rushing yards and a touchdown.<ref>{{cite web |title=Burrow throws 5 TDs, No. 1 LSU beats Mississippi 58–37 |url=https://apnews.com/2aac16b074b4433a9dc4f12ec1fa91d8 |website=[[Associated Press]] |date=November 16, 2019 |access-date=December 14, 2019 }}</ref>
+
+===Arkansas===
+{{see also|2019 Arkansas Razorbacks football team|Arkansas–LSU football rivalry}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=Arkansas Razorbacks at No. 1 LSU Tigers – Game summary
+|date=November 23
+|time=6:00 p.m. CST
+|Road=Razorbacks
+|R1=3|R2=3|R3=0|R4=14
+|Home='''No. 1 Tigers'''
+|H1=7|H2=21|H3=21|H4=7
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance=101,173
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=[[Dave Pasch]], [[Greg McElroy]] and [[Tom Luginbill]]
+|reference=
+|scoring=
+|stats=
+}}
+For the second-to-last game of the regular season, LSU faced [[Arkansas–LSU football rivalry|rival]] [[2019 Arkansas Razorbacks football team|Arkansas]] in a battle for the Golden Boot, and with an opportunity to secure LSU's spot in the SEC Championship Game with a win. LSU did just that with a 56–20 victory.
+
+LSU scored on the game's opening drive with a 37-yard touchdown pass from [[Joe Burrow]] to [[Ja'Marr Chase]]. Arkansas converted two field goals, from 24 yards and 47 yards, to make the score 7–6 midway through the second quarter. LSU scored touchdowns on their final three possessions of the first half via a two-yard run by [[Tyrion Davis-Price]], a 27-yard run by [[Clyde Edwards-Helaire]], and a 10-yard pass from Burrow to [[Justin Jefferson]], to make the score 28–6 at half-time.
+
+Arkansas opened the second-half with a missed 45-yard field goal attempt. LSU fumbled on its first possession, but then the Tigers scored on four consecutive possessions, with a 50-yard pass from Burrow to Chase, a 26-yard run by Edwards-Helaire, an 89-yard run by Edwards-Helaire, and a 39-yard run by John Emery Jr. The score was then 56–6 early in the fourth quarter. Arkansas then scored with a 24-yard pass from [[Michael Woods II]] to Jack Lindsey, then recovered an onside kick attempt and scored with a two-yard run by Devwah Whaley to end the scoring on the day at 56–20.
+
+Clyde Edwards-Helaire had his fourth consecutive 100-yard game by running for a career-high 188 yards and three touchdowns. Joe Burrow passed for 327 yards and three touchdowns. Ja'Marr Chase added 144 receiving yards and two touchdowns. Linebacker [[JaCoby Stevens]], who had a career high three sacks and four tackles for loss, was named SEC Defensive Player of the Week. Safety Maurice Hampton, who was making his first career start in place of the injured [[Grant Delpit]], had six tackles and was named SEC Freshman of the Week.<ref>{{cite web |title=No. 1 LSU down Arkansas 56–20, books SEC title game berth |url=https://apnews.com/006d1f6d77bb49a9986e0289a7f0f6f7 |website=[[Associated Press]] |date=November 23, 2019 |access-date=December 14, 2019 }}</ref><ref name="Nov 18 SEC" />
+
+===Texas A&M===
+{{see also|2019 Texas A&M Aggies football team|LSU–Texas A&M football rivalry}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=Texas A&M Aggies at No. 1 LSU Tigers – Game summary
+|date=November 30
+|time=6:00 p.m. CST
+|Road=Aggies
+|R1=0|R2=0|R3=7|R4=0
+|Home='''No. 1 Tigers'''
+|H1=21|H2=10|H3=10|H4=9
+|stadium=Tiger Stadium, Baton Rouge, Louisiana
+|attendance=102,218
+|weather=
+|referee=
+|TV=ESPN
+|TVAnnouncers=Sean McDonough, Todd Blackledge and Holly Rowe
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Clyde Edwards-Helaire 5-yard run (Cade York kick), 12:50. ''Tigers 7–0. '''Drive: 6 plays, 75 yards, 2:10.'''''
+*LSU – Justin Jefferson 12-yard pass from Joe Burrow (Cade York kick), 7:00. ''Tigers 14–0. '''Drive: 11 plays, 80 yards, 4:06.'''''
+*LSU – Ja'Marr Chase 78-yard pass from Joe Burrow (Cade York kick), 1:47. ''Tigers 21–0. '''Drive: 3 plays, 91 yards, 1:20.'''''
+'''Second quarter'''
+*LSU – Tyrion Davis-Price 4-yard run (Cade York kick), 10:46. ''Tigers 28–0. '''Drive: 11 plays, 55 yards, 4:15.'''''
+*LSU – Cade York 51-yard field goal, 5:58. ''Tigers 31–0. '''Drive: 9 plays, 53 yards, 3:08.'''''
+'''Third quarter'''
+*LSU – Cade York 50-yard field goal, 7:25. ''Tigers 34–0. '''Drive: 5 plays, 8 yards, 2:03.'''''
+*TAMU – Isaiah Spiller 1-yard run ([[Seth Small]] kick), 4:13. ''Tigers 34–7. '''Drive: 6 plays, 75 yards, 3:12.'''''
+*LSU – Ja'Marr Chase 18-yard pass from Joe Burrow (Cade York kick), 1:31. ''Tigers 41–7. '''Drive: 7 plays, 85 yards, 2:42.'''''
+'''Fourth quarter'''
+*LSU – Racey McMath 58-yard pass from [[Myles Brennan]] (Cade York kick), 10:36. ''Tigers 48–7. '''Drive: 5 plays, 80 yards, 2:06.'''''
+*LSU – James Foster sacked in end zone, 3:32. ''Tigers 50–7.''
+|stats=
+'''Top passers'''
+*TAMU – [[Kellen Mond]] – 10/30, 92 yards, 3 INT
+*LSU – Joe Burrow – 23/32, 352 yards, 3 TD
+'''Top rushers'''
+*TAMU – [[Isaiah Spiller]] – 11 rushes, 66 yards, TD
+*LSU – Clyde Edwards-Helaire – 18 rushes, 87 yards, TD
+'''Top receivers'''
+*TAMU – Isaiah Spiller – 3 receptions, 45 yards
+*LSU – Ja'Marr Chase – 7 receptions, 197 yards, 2 TD
+}}
+LSU's regular season finale was against [[2019 Texas A&M Aggies football team|Texas A&M]]. The [[2018 LSU vs. Texas A&M football game|previous meeting]] between the two schools tied the NCAA record for most overtimes (seven) and set the FBS record for most combined points in a game (146), in which the Tigers lost to the Aggies, 74–72. The 2019 game was not nearly as close, as LSU secured an undefeated regular season with a 50–7 blowout win. Quarterback [[Joe Burrow]], in his final home game as a Tiger, made a pregame introduction to great fanfare wearing a jersey with the name "Burreaux" on the back, paying tribute to the French heritage of the state and university.<ref name="TAMU recap">{{cite web |title=Burrow, No. 1 LSU dominate Texas A&M, 50–7 |url=https://www.usatoday.com/story/sports/ncaaf/2019/11/30/burrow-no-1-lsu-dominate-texas-am-50-7/40733879/ |website=[[USA Today]] |date=November 30, 2019 |access-date=December 14, 2019 |agency=Associated Press}}</ref>
+
+LSU jumped out to a 31–0 lead by scoring on each of their first five possessions. The Tigers received the opening kickoff and scored in six plays with a five-yard touchdown run by [[Clyde Edwards-Helaire]]. Their next drive ended with a 12-yard touchdown pass from Joe Burrow to [[Justin Jefferson]]. Late in the first quarter, they scored again with a 78-yard pass from Burrow to [[Ja'Marr Chase]]. In the second quarter, LSU scored with a four-yard touchdown run by [[Tyrion Davis-Price]], and a 51-yard field goal by Cade York. The score was 31–0 at half-time. In the third quarter, LSU's [[Cade York]] converted a 50-yard field goal, and then Texas A&M scored their only points of the day with a one-yard run by Isaiah Spiller. LSU responded with an 18-yard touchdown pass from Burrow to Chase, then intercepting a pass from Texas A&M's [[Kellen Mond]], and scoring another touchdown, a 58-yard pass from backup quarterback [[Myles Brennan]] to [[Racey McMath]]. Late in the fourth quarter, the Tigers pinned the Aggies at their own 1-yard line with a punt, and then Neil Farrell Jr. sacked James Foster in the endzone for a safety to end the scoring on the day at 50–7.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401110869|title=Texas A&M vs. LSU – Play-By-Play|website=ESPN|date=November 30, 2019}}</ref>
+
+Joe Burrow had 352 passing yards and three touchdowns in the game, and in the process set the SEC record for single-season passing yards previously held by Kentucky's [[Tim Couch]], and tied the SEC record for single-season passing touchdowns, shared with Missouri's [[Drew Lock]].<ref name="TAMU recap" />
+
+=== Vs. No. 4 Georgia (SEC Championship)===
+{{main|2019 SEC Championship Game}}
+
+{{See also|2019 Georgia Bulldogs football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 4 Georgia Bulldogs vs. No. 2 LSU Tigers (SEC Championship Game) – Game summary
+|date=December 7
+|time=3:30 p.m. CST/4:30 p.m. EST
+|Road=No. 4 Bulldogs
+|R1=0|R2=3|R3=0|R4=7
+|Home='''No. 2 Tigers'''
+|H1=14|H2=3|H3=17|H4=3
+|stadium=[[Mercedes-Benz Stadium]], [[Atlanta, Georgia]]
+|attendance=74,150
+|weather=None ([[retractable roof]] closed)
+|referee=James Carter
+|TV=CBS
+|TVAnnouncers=Brad Nessler, Gary Danielson and Jamie Erdahl
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Ja'Marr Chase 23-yard pass from Joe Burrow (Cade York kick), 9:09. ''Tigers 7–0. '''Drive: 8 plays, 75 yards, 3:38.'''''
+*LSU – Terrace Marshall Jr. 7-yard pass from Joe Burrow (Cade York kick), 0:12. ''Tigers 14–0. '''Drive: 5 plays, 65 yards, 1:44.'''''
+'''Second quarter'''
+*UGA – [[Rodrigo Blankenship]] 39-yard field goal, 11:28. ''Tigers 14–3. '''Drive: 10 plays, 53 yards, 3:44.'''''
+*LSU – Cade York 41-yard field goal, 2:22. ''Tigers 17–3. '''Drive: 11 plays, 57 yards, 4:22.'''''
+'''Third quarter'''
+*LSU – Cade York 28-yard field goal, 8:20. ''Tigers 20–3. '''Drive: 16 plays, 65 yards, 6:40.'''''
+*LSU – Terrace Marshall Jr. 4-yard pass from Joe Burrow (Cade York kick), 2:18. ''Tigers 27–3. '''Drive: 4 plays, 80 yards, 1:59.'''''
+*LSU – Justin Jefferson 8-yard pass from Joe Burrow (Cade York kick), 0:45. ''Tigers 34–3. '''Drive: 3 plays, 13 yards, 1:25.'''''
+'''Fourth quarter'''
+*UGA – George Pickens 2-yard pass from Jake Fromm (Rodrigo Blankenship kick), 11:41. ''Tigers 34–10. '''Drive: 13 plays, 75 yards, 4:04.'''''
+*LSU – Cade York 50-yard field goal, 7:41. ''Tigers 37–10. '''Drive: 7 plays, 33 yards, 4:00.'''''
+|stats=
+'''Top passers'''
+*UGA – [[Jake Fromm]] – 20/42, 225 yards, TD, 2 INT
+*LSU – Joe Burrow – 28/38, 349 yards, 4 TD
+'''Top rushers'''
+*UGA – Brian Herrien – 8 rushes, 24 yards
+*LSU – Clyde Edwards-Helaire – 15 rushes, 57 yards
+'''Top receivers'''
+*UGA – [[George Pickens]] – 4 receptions, 54 yards, TD
+*LSU – Justin Jefferson – 7 receptions, 115 yards, TD
+}}
+LSU, as undefeated champions of the SEC West Division, faced off against 11–1 East Division champion [[2019 Georgia Bulldogs football team|Georgia]] in the [[2019 SEC Championship Game|SEC Championship Game]] in Atlanta. Heading into the game, LSU was ranked second and Georgia fourth in the College Football Playoff rankings. There was widespread speculation that both teams could possibly make it into the playoff, depending on the outcome of the game.<ref>{{cite web|url=https://fansided.com/2019/12/04/sec-championship-game-lsu-college-football-playoff-loss/|title=SEC Championship Game: Can LSU lose to Georgia and still make College Football Playoff?|first=Cody|last=Williams|website=Fansided|date=December 4, 2019}}</ref> LSU was considered a 7.5-point betting favorite.<ref>{{cite web|url=https://www.theadvertiser.com/story/sports/2019/12/03/lsu-football-georgia-uga-sec-championship-betting-odds-spread-over-under-line/2599983001/|title=LSU football vs. Georgia in the SEC Championship game: Betting odds, line, over/under|first=Adam|last=Hensley|newspaper=The Daily Advertiser|location=Lafayette, LA|date=December 3, 2019}}</ref> LSU removed all doubt about its resume by winning comfortably, 37–10. This was LSU's 16th conference championship in school history, its 12th in the Southeastern Conference, and first since [[2011 LSU Tigers football team|2011]].
+
+After a Georgia punt on the game's opening possession, LSU opened the scoring with a 23-yard touchdown pass from [[Joe Burrow]] to [[Ja'Marr Chase]]. LSU scored again late in the first quarter after a Georgia missed field goal attempt with a seven-yard pass from Burrow to [[Terrace Marshall Jr.]] Georgia got on the board early in the second quarter with a 39-yard field goal by [[Rodrigo Blankenship]]. LSU's [[Cade York]] converted his own field goal, from 41 yards out, with 2:22 remaining in the half. Georgia's next possession ended in a [[Jake Fromm]] interception to [[Derek Stingley Jr.]], but LSU's 48-yard field goal attempt missed with 14 seconds to go kept the score at 17–3 LSU at half-time.
+
+LSU's opening possession of the second half ended with a 28-yard field goal by York, and Georgia's ensuing possession resulted in a 37-yard miss by Blankenship. LSU then quickly widened its lead with an 80-yard drive that included a 71-yard pass from Burrow to [[Justin Jefferson]] and ended with a four-yard touchdown pass from Burrow to Marshall Jr., followed by another interception of Fromm by Stingley Jr., and then an eight-yard touchdown pass from Burrow to Jefferson to make the score 34–3 at the end of the third quarter. In the fourth quarter, Georgia scored its only touchdown via a two-yard pass from Fromm to [[George Pickens]], and LSU scored with a 50-yard field goal by York to end the scoring at 37–10.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401132981|title=Georgia vs. LSU – Play-By-Play|website=ESPN|date=December 7, 2019}}</ref>
+
+Joe Burrow's performance, with 349 passing yards, four touchdowns, 41 rushing yards, and a 16-yard reception, was described by the Associated Press as "completing his Heisman Trophy coronation". He was named MVP of the game. Justin Jefferson had seven receptions for 115 yards and a touchdown.<ref>{{cite web |title=Heisman coronation? Burrow leads LSU past Georgia 37–10 |url=https://apnews.com/390b77276fa2b5415b5cbb3ab19039aa |website=[[Associated Press]] |date=December 7, 2019 |access-date=December 14, 2019 }}</ref>
+
+===Vs. No. 4 Oklahoma (Peach Bowl)===
+{{main|2019 Peach Bowl}}
+
+{{see also|2019 Oklahoma Sooners football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 4 Oklahoma Sooners vs. No. 1 LSU Tigers (Peach Bowl) – Game summary
+|date=December 28
+|time=3:00 p.m. CST/4:00 p.m. EST
+|Road=No. 4 Sooners
+|R1=7|R2=7|R3=7|R4=7
+|Home='''No. 1 Tigers'''
+|H1=21|H2=28|H3=7|H4=7
+|stadium=Mercedes-Benz Stadium, Atlanta, Georgia
+|attendance=78,347
+|weather=None (retractable roof closed)
+|referee=Stuart Mullins
+|TV=ESPN
+|TVAnnouncers=Sean McDonough, Todd Blackledge, Holly Rowe and Laura Rutledge
+|reference=
+|scoring=
+'''First quarter'''
+*LSU – Justin Jefferson 19-yard pass from Joe Burrow (Cade York kick), 12:03. ''Tigers 7–0. '''Drive: 3 plays, 42 yards, 0:52.'''''
+*OKLA – [[Kennedy Brooks]] 3-yard run (Gabe Brkic kick), 7:34. ''Tied 7–7. '''Drive: 5 plays, 69 yards, 2:21.'''''
+*LSU – Terrace Marshall Jr. 8-yard pass from Joe Burrow (Cade York kick), 4:24. ''Tigers 14–7. '''Drive: 9 plays, 75 yards, 3:10.'''''
+*LSU – Justin Jefferson 35-yard pass from Joe Burrow (Cade York kick), 1:16. ''Tigers 21–7. '''Drive: 6 plays, 86 yards, 2:31.'''''
+'''Second quarter'''
+*LSU – Justin Jefferson 42-yard pass from Joe Burrow (Cade York kick), 12:13. ''Tigers 28–7. '''Drive: 6 plays, 80 yards, 2:02.'''''
+*LSU – Justin Jefferson 30-yard pass from Joe Burrow (Cade York kick), 9:17. ''Tigers 35–7. '''Drive: 6 plays, 55 yards, 2:46.'''''
+*OKLA – Jalen Hurts 2-yard run (Gabe Brkic kick), 4:45. ''Tigers 35–14. '''Drive: 10 plays, 75 yards, 4:32.'''''
+*LSU – [[Thaddeus Moss]] 62-yard pass from Joe Burrow (Cade York kick), 4:18. ''Tigers 42–14. '''Drive: 2 plays, 75 yards, 0:27.'''''
+*LSU – Terrace Marshall Jr. 2-yard pass from Joe Burrow (Cade York kick), 0:50. ''Tigers 49–14. '''Drive: 5 plays, 63 yards, 2:04.'''''
+'''Third quarter'''
+*LSU – Joe Burrow 2-yard run (Cade York kick), 10:11. ''Tigers 56–14. '''Drive: 13 plays, 74 yards, 4:49.'''''
+*OKLA – Jalen Hurts 12-yard run (Gabe Brkic kick), 4:19. ''Tigers 56–21. '''Drive: 13 plays, 75 yards, 5:52.'''''
+'''Fourth quarter'''
+*OKLA – T. J. Pledger 1-yard run (Gabe Brkic kick), 9:39. ''Tigers 56–28. '''Drive: 9 plays, 71 yards, 4:27.'''''
+*LSU – John Emery Jr. 6-yard run (Cade York kick), 3:59. ''Tigers 63–28. '''Drive: 9 plays, 75 yards, 5:40.'''''
+|stats=
+'''Top passers'''
+*OKLA – [[Jalen Hurts]] – 15/31, 217 yards, INT
+*LSU – Joe Burrow – 29/39, 493 yards, 7 TD
+'''Top rushers'''
+*OKLA – Jalen Hurts – 14 rushes, 43 yards, 2 TD
+*LSU – Chris Curry – 16 rushes, 90 yards
+'''Top receivers'''
+*OKLA – [[CeeDee Lamb]] – 4 receptions, 119 yards
+*LSU – Justin Jefferson – 14 receptions, 227 yards, 4 TD
+}}
+
+In the final [[College Football Playoff]] rankings of the year, LSU moved from second to first, passing [[2019 Ohio State Buckeyes football team|Ohio State]], who had beaten [[2019 Wisconsin Badgers football team|Wisconsin]] in the [[2019 Big Ten Football Championship Game|Big Ten Championship Game]], 34–21. LSU's opponent in the CFP semi-final, the [[2019 Peach Bowl|Peach Bowl]], was fourth-ranked [[2019 Oklahoma Sooners football team|Oklahoma]], champions of the [[Big 12 Conference]] at 12–1. LSU entered the game as 13.5-point betting favorites.<ref>{{cite web|url=https://www.cbssports.com/college-football/news/oklahoma-vs-lsu-odds-spread-college-football-playoff-picks-predictions-from-dialed-in-model-on-8-2-roll/|title=Oklahoma vs. LSU odds, spread: College Football Playoff picks, predictions from dialed-in model on 8–2 roll|website=CBS Sports|date=December 28, 2019}}</ref> LSU exceeded those high expectations by beating the Sooners 63–28.
+
+After an Oklahoma three-and-out to open the game, LSU scored in three plays with a 19-yard touchdown pass from [[Joe Burrow]] to [[Justin Jefferson]]. After trading three-and-outs, Oklahoma responded with a three-yard touchdown run by [[Kennedy Brooks]]. The score was tied at 7–7, but LSU put the game out of reach by scoring touchdowns on each of their next seven possessions. Before the end of the first quarter, they scored via an eight-yard pass from Burrow to [[Terrace Marshall Jr.]], and a 35-yard pass from Burrow to Jefferson. In the second quarter, LSU scored with a 42-yard pass from Burrow to Jefferson, then a 30-yard pass from Burrow to Jefferson. Oklahoma temporarily stopped the bleeding with a two-yard touchdown run by [[Jalen Hurts]], but LSU responded with a 62-yard touchdown pass from Burrow to [[Thaddeus Moss]] and a two-yard pass from Burrow to Marshall Jr. before the half. The score at half-time was 49–14. Joe Burrow had seven touchdown passes in the first half, which tied the all-time NCAA full-game bowl record, and Justin Jefferson's four touchdown receptions also tied the all-time full-game bowl record.<ref>{{cite web|url=https://www.espn.com/college-football/recap?gameId=401135278|title=Burrow throws 7 TDs, No. 1 LSU routs No. Oklahoma 63–28|website=ESPN|agency=Associated Press|date=December 28, 2019}}</ref>
+
+LSU opened the second half with a touchdown drive that ended with a two-yard run by Burrow, his eighth touchdown of the day, after which he and most other offensive starters were benched. Oklahoma's next possession ended with a 12-yard touchdown run by Hurts. After a missed 46-yard field goal attempt by LSU's [[Cade York]] early in the fourth quarter, Oklahoma scored again with a one-yard touchdown run by T.J. Pledger. LSU scored once more with a six-yard touchdown run by John Emery Jr. with 3:59 remaining to end the scoring at 63–28.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401135278|title=Oklahoma vs. LSU – Play-By-Play|website=ESPN|date=December 28, 2019}}</ref>
+
+Joe Burrow had 493 passing yards, seven passing touchdowns, and a rushing touchdown in just over one half of play; he was named Offensive MVP of the game. Linebacker [[K'Lavon Chaisson]] was named Defensive MVP after finishing with two sacks and six tackles.<ref>{{cite web|url=https://www.lsureveille.com/sports/lsu-crushes-oklahoma---in-peach-bowl-tigers-will/article_cb60e1dc-29d7-11ea-88a1-a36ac6751043.html|title=LSU crushes Oklahoma 63–28 in Peach Bowl; Tigers will play in New Orleans for National Championship|first=Brandon|last=Adam|website=LSU Reveille|date=December 28, 2019}}</ref> Justin Jefferson finished with 14 receptions for 227 yards and four touchdowns in the game.
+
+===Vs. No. 3 Clemson (National Championship)===
+{{main|2020 College Football Playoff National Championship}}
+
+{{see also|2019 Clemson Tigers football team}}
+{{Americanfootballbox
+|titlestyle={{CollegePrimaryStyle|LSU Tigers}};text-align:center;
+|state=autocollapse
+|title=No. 3 Clemson Tigers vs. No. 1 LSU Tigers (2020 CFP National Championship) – Game summary
+|date={{tooltip|January 13, 2020|Monday}}
+|time=7:00 p.m. CST
+|Road=No. 3 Clemson Tigers
+|R1=7|R2=10|R3=8|R4=0
+|Home='''No. 1 LSU Tigers'''
+|H1=7|H2=21|H3=7|H4=7
+|stadium=[[Mercedes-Benz Superdome]], [[New Orleans, Louisiana]]
+|attendance=76,885
+|weather=None (played indoors)
+|referee=Chris Coyte
+|TV=ESPN
+|TVAnnouncers=Chris Fowler, Kirk Herbstreit, Maria Taylor and [[Tom Rinaldi]]
+|reference=
+|scoring=
+'''First quarter'''
+*CLEM – Trevor Lawrence 1-yard run (B. T. Potter kick), 6:34. ''Clemson 7–0. '''Drive: 5 plays, 67 yards, 2:05.'''''
+*LSU – Ja'Marr Chase 52-yard pass from Joe Burrow (Cade York kick), 2:20. ''Tied 7–7. '''Drive: 4 plays, 70 yards, 1:36.'''''
+'''Second quarter'''
+*CLEM – [[B. T. Potter]] 52-yard field goal, 13:43. ''Clemson 10–7. '''Drive: 9 plays, 40 yards, 3:37.'''''
+*CLEM – [[Tee Higgins]] 36-yard run (B. T. Potter kick), 10:38. ''Clemson 17–7. '''Drive: 4 plays, 96 yards, 1:32.'''''
+*LSU – Joe Burrow 3-yard run (Cade York kick), 9:17. ''Clemson 17–14. '''Drive: 5 plays, 75 yards, 1:21.'''''
+*LSU – Ja'Marr Chase 14-yard pass from Joe Burrow (Cade York kick), 5:19. ''LSU 21–17. '''Drive: 6 plays, 87 yards, 2:03.'''''
+*LSU – Thaddeus Moss 6-yard pass from Joe Burrow (Cade York kick), 0:10. ''LSU 28–17. '''Drive: 11 plays, 95 yards, 3:28.'''''
+'''Third quarter'''
+*CLEM – Travis Etienne 3-yard run (Trevor Lawrence pass to [[Amari Rodgers]]), 10:49. ''LSU 28–25. '''Drive: 6 plays, 50 yards, 2:37.'''''
+*LSU – Thaddeus Moss 4-yard pass from Joe Burrow (Cade York kick), 5:13. ''LSU 35–25. '''Drive: 6 plays, 68 yards, 2:26.'''''
+'''Fourth quarter'''
+*LSU – Terrace Marshall Jr. 24-yard pass from Joe Burrow (Cade York kick), 12:08. ''LSU 42–25. '''Drive: 8 plays, 57 yards, 3:42.'''''
+|stats=
+'''Top passers'''
+*CLEM – [[Trevor Lawrence]] – 18/37, 234 yards
+*LSU – Joe Burrow – 31/49, 463 yards, 5 TD
+'''Top rushers'''
+*CLEM – [[Travis Etienne]] – 15 rushes, 78 yards, TD
+*LSU – Clyde Edwards-Helaire – 16 rushes, 110 yards
+'''Top receivers'''
+*CLEM – [[Justyn Ross]] – 5 receptions, 76 yards
+*LSU – Ja'Marr Chase – 9 receptions, 221 yards, 2 TD
+}}
+
+By winning the Peach Bowl, LSU advanced to the [[2020 College Football Playoff National Championship|College Football Playoff National Championship]] to play the winner of the [[2019 Fiesta Bowl (December)|Fiesta Bowl]], third-seeded [[2019 Clemson Tigers football team|Clemson]]. The game was played at the [[Mercedes-Benz Superdome]] in [[New Orleans]], mirroring LSU's previous appearances in national championship games in [[2012 BCS National Championship Game|2012]], [[2008 BCS National Championship Game|2008]], and [[2004 Sugar Bowl|2004]]. Clemson was the defending national champion and on a 29-game winning streak, but LSU was considered a 5.5-point betting favorite heading into the game.<ref>{{cite web|url=https://www.cbssports.com/college-football/news/lsu-vs-clemson-odds-line-2020-national-championship-game-picks-optimal-predictions-from-model-on-8-2-roll/|title=LSU vs. Clemson odds, line: 2020 National Championship Game picks, optimal predictions from model on 8–2 roll|website=CBS Sports|date=January 13, 2020}}</ref>
+
+To open the game, both teams were forced to punt on each of their first two possessions. Clemson opened the scoring with a one-yard touchdown run by quarterback [[Trevor Lawrence]]. LSU evened the score with a 52-yard touchdown pass from [[Joe Burrow]] to [[Ja'Marr Chase]]. Early in the second quarter, Clemson regained the lead with a 52-yard field goal by B.T. Potter, and then extended the lead on their next possession with a 36-yard touchdown run by [[Tee Higgins]]. LSU scored touchdowns on their next three possessions to close out the first half: first on a three-yard run by Burrow, then a 14-yard pass from Burrow to Chase, and then a six-yard pass from Burrow to [[Thaddeus Moss]] with 10 seconds remaining in the half. The score was 28–17 LSU at half-time.
+
+In the third quarter, Clemson pulled within three with a three-yard touchdown run by [[Travis Etienne]] and a successful two-point conversion via a pass from Lawrence to [[Amari Rodgers]]. LSU extended the lead with a four-yard touchdown pass from Burrow to Moss late in the quarter. Early in the fourth quarter, LSU scored again, with a 24-yard touchdown pass from Burrow to [[Terrace Marshall Jr.]] to make the score 42–25. LSU's defense held Clemson scoreless throughout the fourth quarter to help seal the victory.<ref>{{cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401135295|title=Clemson vs. LSU – Play-By-Play|website=ESPN|date=January 13, 2020}}</ref>
+
+With the win, LSU finished as undefeated College Football Playoff champions, and were later crowned unanimous national champions by the polls. This was LSU's fourth national title in school history, and first since the [[2007 LSU Tigers football team|2007 season]]. It was their first undefeated season since [[1958 LSU Tigers football team|1958]], and the second ever 15–0 season by any FBS team in the modern era (after Clemson the previous season). Joe Burrow had 463 passing yards and five touchdowns in the game, and was named Offensive MVP. Linebacker [[Patrick Queen]] had eight total tackles, including 0.5 sacks and 2.5 tackles for loss and was named Defensive MVP.<ref>{{cite news |url=https://bleacherreport.com/articles/2871255-joe-burrow-patrick-queen-win-2020-college-football-national-championship-mvps |title=Joe Burrow, Patrick Queen Win 2020 College Football National Championship MVPs |first=Joseph |last=Zucker |website=[[Bleacher Report]] |date=January 14, 2020 |access-date=January 14, 2020 |archive-url=https://web.archive.org/web/20200114060742/https://bleacherreport.com/articles/2871255-joe-burrow-patrick-queen-win-2020-college-football-national-championship-mvps |archive-date=January 14, 2020 |url-status=live }}</ref>
+
+==Rankings==
+{{Further|2019 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2018}}
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 6
+| coaches_pre     = 6
+| AP_1            = 6
+| coaches_1       = 6
+| AP_2            = 4
+| coaches_2       = 5
+| AP_3            = 4
+| coaches_3       = 5
+| AP_4            = 4
+| coaches_4       = 5
+| AP_5            = 5
+| coaches_5       = 6
+| AP_6            = 5
+| coaches_6       = 6
+| AP_7            = 2 <small>(12)</small>
+| coaches_7       = 3 <small>(3)</small>
+| AP_8            = 2 <small>(16)</small>
+| coaches_8       = 3 <small>(3)</small>
+| AP_9            = 1 <small>(17)</small>
+| coaches_9       = 2 <small>(7)</small>
+| AP_10           = 1 <small>(17)</small>
+| coaches_10      = 2 <small>(11)</small>
+| cfp_10          = 2
+| AP_11           = 1 <small>(54)</small>
+| coaches_11      = 1 <small>(55)</small>
+| cfp_11          = 1
+| AP_12           = 1 <small>(54)</small>
+| coaches_12      = 1 <small>(55)</small>
+| cfp_12          = 1
+| AP_13           = 1 <small>(50)</small>
+| coaches_13      = 1 <small>(52)</small>
+| cfp_13          = 2
+| AP_14           = 1 <small>(40)</small>
+| coaches_14      = 1 <small>(43)</small>
+| cfp_14          =2
+| AP_15           =1 <small>(47)</small>
+| coaches_15      =1 <small>(46)</small>
+| cfp_15          =1
+| AP_16           = 1 <small>(62)</small>
+| coaches_16      = 1 <small>(65)</small>
+}}
+
+==Awards and honors==
+{{col-begin}}
+{{col-2}}
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|LSU Tigers}}" | Individual awards
+|- align=center
+{{CollegeSecondaryHeader|team=LSU Tigers|Player / coach|Award|class3=unsortable|Ref.}}
+|-
+| [[Joe Burrow]]
+| [[Heisman Trophy]] <br /> [[Maxwell Award]] <br /> [[Walter Camp Award]] <br /> [[Associated Press College Football Player of the Year|AP Player of the Year]] <br /> [[Sporting News College Football Player of the Year|Sporting News Player of the Year]] <br /> [[Davey O'Brien Award]] <br /> [[Johnny Unitas Golden Arm Award]] <br /> [[Manning Award]] <br /> [[SEC Offensive Player of the Year]]
+| <ref>{{cite web|url=https://www.washingtonpost.com/sports/2019/12/14/joe-burrow-heisman-trophy/|title=LSU quarterback Joe Burrow wins Heisman Trophy by historic voting margin|date=December 16, 2019|first=Chuck|last=Culpepper|newspaper=The Washington Post}}</ref><br /><ref>{{cite web|url=https://247sports.com/college/lsu/Article/Joe-Burrow-takes-home-Maxwell-Award-140377907/|title=Joe Burrow takes home Maxwell Award|first=Sonny|last=Shipp|website=247Sports.com|date=December 12, 2019}}</ref><br /><ref>{{cite web|url=https://bleacherreport.com/articles/2866769-lsu-qb-joe-burrow-wins-2019-walter-camp-award-as-player-of-the-year|title=LSU QB Joe Burrow Wins 2019 Walter Camp Award as Player of the Year|date=December 12, 2019|website=Bleacher Report|first=Paul|last=Kasabian}}</ref><br /><ref>{{cite web|url=https://www.theadvocate.com/baton_rouge/sports/lsu/article_d336235a-1d01-11ea-8863-4f5713089317.html|title=Joe Burrow named AP Player of the Year in landslide, LSU's first-ever winner|first=Ralph D.|last=Russo|agency=Associated Press|newspaper=The Advocate|location=Baton Rouge, LA|date=December 12, 2019}}</ref><br /><ref>{{cite web|url=https://www.sportingnews.com/us/ncaa-football/news/lsu-joe-burrow-sporting-news-2019-player-of-the-year/1ta0vqqxb5spz14ylhks7lexsm|title=LSU's Joe Burrow is Sporting News' 2019 Player of the Year|first=Bill|last=Bender|website=Sporting News|date=December 28, 2019}}</ref><br /><ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/28287145/lsu-qb-joe-burrow-wins-maxwell-davey-obrien-awards|title=LSU QB Joe Burrow wins Maxwell and Davey O'Brien awards|date=December 12, 2019|website=ESPN|first=Kyle|last=Bonagura}}</ref><br /><ref>{{cite web|url=https://www.wafb.com/2019/12/04/joe-burrow-wins-golden-arm-award/|title=Joe Burrow wins 2019 Golden Arm Award|website=WAFB.com|date=December 4, 2019|first1=Amanda|last1=Lindsley|first2=Josh|last2=Auzenne}}</ref><br /><ref>{{cite web|url=https://www.wafb.com/2020/01/29/joe-burrow-wins-manning-award/|title=Joe Burrow wins the Manning Award|first=Garland|last=Gillen|website=WAFB.com|date=January 29, 2020}}</ref><br /><ref name="SEC Awards">{{cite web|url=https://www.secsports.com/article/28268197/2019-sec-football-awards-announced|title=2019 SEC Football Awards announced|date=December 11, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| [[Ja'Marr Chase]]
+| [[Fred Biletnikoff Award]]
+| <ref>{{cite web|url=https://247sports.com/college/lsu/Article/LSU-Tigers-wide-receiver-JaMarr-Chase-wins-the-Biletnikoff-Award-2019-best-receiver-college-football-140373496/|title=Ja'Marr Chase wins the Biletnikoff Award|website=247Sports.com|first=Shea|last=Dixon|date=December 12, 2019}}</ref>
+|-
+| [[Grant Delpit]]
+| [[Jim Thorpe Award]]
+| <ref>{{cite web|url=https://oklahoman.com/article/5649747/lsus-grant-delpit-wins-jim-thorpe-award|title=LSU's Grant Delpit wins Jim Thorpe Award|website=The Oklahoman|first=Abby|last=Bitterman|date=December 12, 2019}}</ref>
+|-
+| [[Derek Stingley Jr.]]
+| SEC Newcomer of the Year
+| <ref>{{cite web|url=https://lsusports.net/news/2019/12/9/football-ten-named-to-ap-all-sec-teams.aspx|title=Ten Named to AP All-SEC Teams|website=LSUSports.net|publisher=LSU Tigers Athletics|date=December 9, 2019|first=Brandon|last=Berrio}}</ref>
+|-
+| [[Ed Orgeron]]
+| [[AFCA Coach of the Year Award]] <br /> [[Associated Press College Football Coach of the Year Award|AP Coach of the Year]] <br /> [[Eddie Robinson Coach of the Year Award]] <br /> [[Home Depot Coach of the Year]] <br /> [[Walter Camp Coach of the Year Award]] <br /> [[SEC Coach of the Year]]
+| <ref>{{cite web|url=https://www.afca.com/lsus-ed-orgeron-named-2019-werner-ladder-afca-fbs-national-coach-of-the-year/|title=LSU's Ed Orgeron Named 2019 Werner Ladder AFCA FBS National Coach Of The Year|website=AFCA.com|publisher=American Football Coaches Association|access-date=January 30, 2020}}</ref><br /><ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/28319282/lsu-ed-orgeron-named-ap-coach-year|title=LSU's Ed Orgeron named AP Coach of the Year|date=December 17, 2019|website=ESPN|agency=Associated Press}}</ref><br /><ref>{{cite web|url=https://www.wbrz.com/news/lsu-coach-ed-orgeron-earns-eddie-robinson-coach-of-the-year-award/|title=LSU coach Ed Orgeron earns Eddie Robinson Coach of the Year Award|website=WBRZ.com|date=January 11, 2020|first=Zandria|last=Thomas}}</ref><br /><ref>{{cite web|url=https://www.fox8live.com/2019/12/12/coach-o-wins-home-depot-coach-year/|title=Coach O wins Home Depot Coach of the Year|website=Fox8Live.com|date=December 11, 2019|first=Amanda|last=Lindsley}}</ref><br /><ref>{{cite web|url=https://www.theadvocate.com/baton_rouge/sports/lsu/article_3a1494e0-2670-11ea-9ba9-f744f5cf325f.html|title=Ed Orgeron named Walter Camp Coach of the Year; third LSU coach to win the award|first=Brooks|last=Kubena|newspaper=The Advocate|location=Baton Rouge, LA|date=December 24, 2019}}</ref><br /><ref name="SEC Awards" />
+|-
+| [[Joe Brady (American football coach)|Joe Brady]]
+| [[Broyles Award]]
+| <ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/28273497/lsu-joe-brady-wins-broyles-award-given-college-football-top-assistant-coach|title=LSU's Joe Brady wins Broyles Award, given to college football's top assistant coach|website=ESPN|date=December 11, 2019}}</ref>
+|}
+
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|LSU Tigers}}" | Weekly awards
+|- align=center
+{{CollegeSecondaryHeader|team=LSU Tigers|Player|Award|Date Awarded|class4=unsortable|Ref.}}
+|-
+| [[Joe Burrow]]
+| SEC Co-offensive Player of the Week
+| September 2
+| <ref>{{cite web|url=https://www.secsports.com/article/27521754/football-players-week|title=Week 1: Football Players of the Week|publisher=secsports.com|author=SEC Staff|date=September 2, 2019|access-date=September 2, 2019}}</ref>
+|-
+| Joe Burrow
+| Walter Camp National Offensive Player of the Week <br /> SEC Offensive Player of the Week
+| September 9
+| <ref name="tigerdroppings.com"/><br /><ref name="Sep 9 SEC"/>
+|-
+| Cade York
+| SEC Special Teams Player of the Week
+| September 9
+| <ref name="Sep 9 SEC" />
+|-
+| Joe Burrow
+| SEC Offensive Player of the Week
+| September 23
+| <ref>{{cite web|url= https://www.secsports.com/article/27684582/football-players-week|title= Week 4: Football Players of the Week |publisher=secsports.com|author=SEC Staff|date=September 23, 2019|access-date=September 23, 2019}}</ref>
+|-
+| Joe Burrow
+| SEC Co-offensive Player of the Week
+| October 14
+| <ref name="Oct 14 SEC">{{cite web|url=https://www.secsports.com/article/27844481/football-players-week|title=Week 7: Football Players of the Week|date=October 14, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| [[Derek Stingley Jr.]]
+| SEC Freshman of the Week
+| October 14
+| <ref name="Oct 14 SEC" />
+|-
+| [[JaCoby Stevens]]
+| SEC Co-defensive Player of the Week
+| October 21
+| <ref>{{cite web|url=https://www.secsports.com/article/27895086/football-players-week|title=Week 8: Football Players of the Week|date=October 21, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| JaCoby Stevens
+| SEC Co-defensive Player of the Week
+| October 28
+| <ref>{{cite web|url= https://www.secsports.com/article/27949623/football-players-week|title=Week 9: Football Players of the Week|date=October 28, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| Joe Burrow
+| Walter Camp National Offensive Player of the Week <br /> SEC Co-offensive Player of the Week
+| November 11
+| <ref name="Nov 10 Walter Camp">{{Cite web |url=https://www.theadvocate.com/baton_rouge/sports/lsu/article_98c5e424-0426-11ea-81b0-5b10caea9825.html |title=LSU's Joe Burrow named Walter Camp National Offensive Player of the Week |last=Kubena |first=Brooks |date=November 10, 2019 |location=Baton Rouge, LA |newspaper=The Advocate}}</ref><br /><ref name="Nov 11 SEC">{{cite web|url= https://www.secsports.com/article/28058409/football-players-week |title=Week 11: Football Players of the Week|date=November 11, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| [[Clyde Edwards-Helaire]]
+| SEC Co-offensive Player of the Week
+| November 11
+| <ref name="Nov 11 SEC" />
+|-
+| [[Ja'Marr Chase]]
+| SEC Offensive Player of the Week
+| November 18
+| <ref name="Nov 18 SEC">{{cite web|url= https://www.secsports.com/article/28108016/football-players-week |title=Week 12: Football Players of the Week|date=November 18, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| JaCoby Stevens
+| SEC Defensive Player of the Week
+| November 25
+| <ref name="Nov 25 SEC">{{cite web|url= https://www.secsports.com/article/28161274/football-players-week |title=Week 13: Football Players of the Week|date=November 25, 2019|website=SECSports.com|publisher=Southeastern Conference}}</ref>
+|-
+| Maurice Hampton
+| SEC Freshman of the Week
+| November 25
+| <ref name="Nov 25 SEC" />
+|-
+|}
+
+{{col-2}}
+{| class="wikitable" style="width: 90%;text-align: center;"
+|+ style="{{CollegePrimaryStyle|LSU Tigers}}" | All-American
+!style="background: #FDD023;color:#461D7C;"| Player
+!style="background: #FDD023; color: #00274C"| [[College Football All-America Team#Associated Press|<span
+style="color:#461D7C;">''AP''</span>]]
+!style="background: #FDD023; color: #00274C"| [[College Football All-America Team#AFCA|<span style="color:#461D7C;">''AFCA''</span>]]
+!style="background: #FDD023; color: #00274C"| [[College Football All-America Team#FWAA|<span style="color:#461D7C;">''FWAA''</span>]]
+!style="background: #FDD023; color: #00274C"| [[College Football All-America Team#Sporting News|<span style="color:#461D7C;">''TSN''</span>]]
+!style="background: #FDD023; color: #00274C"| [[College Football All-America Team#WCFF|<span style="color:#461D7C;">''WCFF''</span>]]
+!style="background: #FDD023;color:#000033;"| Designation
+|- align="center"
+| [[Joe Burrow]] || 1 || 1 || 1 || 1 || 1 || Unanimous
+|- align="center"
+| [[Ja'Marr Chase]] || 1 || 1 || 1 || 1 || 1 || Unanimous
+|- align="center"
+| [[Grant Delpit]] || 2 || 1 || || 1 || 1 || Consensus
+|- align="center"
+| [[Derek Stingley Jr.]] || 1 || 1 || 2 || 1 || 2 || Consensus
+|- align="center"
+| [[Lloyd Cushenberry]] || || 2 || 2 || || ||
+|-
+| colspan=7style="{{CollegeSecondaryStyle|LSU Tigers}}" | <small>The NCAA recognizes a selection to all five of the AP, AFCA, FWAA, TSN and WCFF first teams for unanimous selections and three of five for consensus selections.</small>
+|}
+
+{| class="wikitable sortable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|LSU Tigers}}" | All-SEC
+|- align=center
+{{CollegeSecondaryHeader|team=LSU Tigers|Player|Position|Coaches|Media}}
+|-
+| {{sortname|Joe|Burrow}}
+| QB
+| 1
+| 1
+|-
+| {{sortname|Lloyd|Cushenberry}}
+| C
+| 1
+| data-sort-value="3" |–
+|-
+| {{sortname|Ja'Marr|Chase}}
+| WR
+| 1
+| 1
+|-
+| {{sortname|Clyde|Edwards-Helaire}}
+| RB
+| 1
+| 1
+|-
+| {{sortname|K'Lavon|Chaisson}}
+| LB
+| 1
+| 2
+|-
+| {{sortname|Grant|Delpit}}
+| DB
+| 1
+| 2
+|-
+| {{sortname|Adrian|Magee}}
+| OL
+| 2
+| data-sort-value="3" |–
+|-
+| {{sortname|Damien|Lewis|dab=American football}}
+| OL
+| 2
+| 2
+|-
+| {{sortname|Rashard|Lawrence}}
+| DL
+| 2
+| data-sort-value="3" |–
+|-
+| {{sortname|Derek|Stingley Jr.}}
+| DB
+| 2
+| 1
+|-
+| {{sortname|JaCoby|Stevens}}
+| DB
+| 2
+| data-sort-value="3" |–
+|-
+| {{sortname|Clyde|Edwards-Helaire}}
+| PR
+| 2
+| data-sort-value="3" |–
+|-
+| {{sortname|Justin|Jefferson}}
+| WR
+| data-sort-value="3" |–
+| 2
+|-
+| {{sortname|Cade|York|}}
+| K
+| data-sort-value="3" |–
+| 2
+|-
+| {{sortname|Kristian|Fulton}}
+| DB
+| data-sort-value="3" |–
+| 2
+|- class="sortbottom"
+| colspan="4" style="font-size:8pt; text-align:center;"|'''References:<ref>{{cite web|url=https://www.secsports.com/article/28262132/2019-all-sec-football-team-announced |title=2019 All-SEC Football Team announced |website=[[Southeastern Conference]] |date=December 10, 2019 |access-date=December 14, 2019}}</ref><ref>{{cite web|url=https://collegefootball.ap.org/article/lsus-burrow-auburns-brown-named-ap-sec-players-year |title=LSU's Burrow, Auburn's Brown Named AP SEC Players Of Year |first=Steve|last=Megargee|date=December 9, 2019|website=[[Associated Press]] |access-date=December 14, 2019}}</ref>'''
+|}
+{{col-end}}
+
+==Players drafted into the NFL==
+{{see also|2020 NFL draft}}
+
+The [[2020 NFL draft]] was held remotely (due to the ongoing [[COVID-19 pandemic|coronavirus pandemic]]) from April 23–25. LSU had the most players selected in the draft with 14. This tied the [[2003 Ohio State Buckeyes football team|2003 Ohio State]] NFL Draft record for a single school during a seven-round draft.<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/29099447/lsu-sees-14-players-selected-nfl-draft-tying-7-round-record|title=LSU sees 14 players selected in NFL draft, tying 7-round record|first=Mike|last=Triplett|date=April 26, 2020|website=ESPN}}</ref> LSU also had the most first-round selections of the draft with five, including [[List of first overall National Football League draft picks|first overall pick]] [[Joe Burrow]]. LSU also tied the [[2016 Ohio State Buckeyes football team|2016 Ohio State Buckeyes]] with ten draft picks taken within the first three rounds.
+{| class="wikitable" style="text-align:center"
+{{CollegePrimaryHeader|border=2|team=LSU Tigers|Round |Pick |Player |Position |NFL club}}
+|-
+| 1 || 1 || [[Joe Burrow]] || QB || [[Cincinnati Bengals]]
+|-
+| 1 || {{abbr|20|Traded from the Los Angeles Rams}} || [[K'Lavon Chaisson]] || OLB || [[Jacksonville Jaguars]]
+|-
+| 1 || {{abbr|22|Traded from the Buffalo Bills}} || [[Justin Jefferson]] || WR || [[Minnesota Vikings]]
+|-
+| 1 || 28 || [[Patrick Queen]] || LB || [[Baltimore Ravens]]
+|-
+| 1 || 32 || [[Clyde Edwards-Helaire]] || RB || [[Kansas City Chiefs]]
+|-
+| 2 || 44 || [[Grant Delpit]] || S || [[Cleveland Browns]]
+|-
+| 2 || 61 || [[Kristian Fulton]] || CB || [[Tennessee Titans]]
+|-
+| 3 || 69 || [[Damien Lewis (American football)|Damien Lewis]] || G || [[Seattle Seahawks]]
+|-
+| 3 || 83 || [[Lloyd Cushenberry]] || C || [[Denver Broncos]]
+|-
+| 3 || 97 || [[Jacob Phillips]] || ILB || [[Cleveland Browns]]
+|-
+| 4 || 108 || [[Saahdiq Charles]] || OT || [[Washington Redskins]]
+|-
+| 4 || 131 || [[Rashard Lawrence]] || DT || [[Arizona Cardinals]]
+|-
+| 6 || 185 || [[Blake Ferguson (American football)|Blake Ferguson]] || LS || [[Miami Dolphins]]
+|-
+| 7 || 251 || [[Stephen Sullivan (American football)|Stephen Sullivan]] || TE || [[Seattle Seahawks]]
+|-
+|Undrafted||free agent || [[Derrick Dillon]] ||WR|| [[New York Giants]]
+|-
+|Undrafted||free agent || [[Michael Divinity]] ||LB|| [[Tampa Bay Buccaneers]]
+|-
+|Undrafted||free agent || [[Breiden Fehoko]]||DL|| [[Los Angeles Chargers]]
+|-
+|Undrafted||free agent || [[Adrian Magee]] ||OT|| [[New Orleans Saints]]
+|-
+|Undrafted||free agent || [[Thaddeus Moss]] ||TE|| [[Washington Redskins]]
+|-
+|Undrafted||free agent || [[Badara Traore]] ||OT|| [[Chicago Bears]]
+|}
+
+An additional 18 players from the 2019 LSU team were drafted by the NFL in [[2021 NFL draft|2021]], [[2022 NFL draft|2022]], and [[2023 NFL draft|2023]].
+
+Players drafted in 2021 were [[Ja'Marr Chase]] (round 1, pick 5 overall), [[Terrace Marshall Jr.]] (2, 59), [[Tyler Shelvin]] (4, 122), [[Racey McMath]] (6, 205), [[JaCoby Stevens]] (6, 224), and [[Kary Vincent Jr.]] (7, 237).
+
+In 2022, players drafted were [[Derek Stingley Jr.]] (round 1, pick 3 overall), [[Ed Ingram]] (2, 59), [[Cor'Dale Flott]] (3, 81), [[Tyrion Davis-Price]] (3, 93), [[Cade York]] (4, 124), [[Neil Farrell Jr.]] (4, 126), [[Damone Clark]] (5, 176), [[Austin Deculus]] (6, 205), [[Chasen Hines]] (6, 210), and [[Andre Anthony]] (7, 248).
+
+The two players on the 2019 LSU team drafted in 2023 were [[Anthony Bradford]] (round 4, pick 108 overall) and [[Jay Ward (American football)|Jay Ward]] (4, 134).
+
+==References==
+{{Reflist}}
+
+{{2019 LSU Tigers football navbox}}
+{{LSU Tigers football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Southeastern Conference football champions}}
+
+[[Category:2019 Southeastern Conference football season|LSU]]
+[[Category:LSU Tigers football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:2019–20 College Football Playoff participants|Lsu]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:Peach Bowl champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2019 in sports in Louisiana|LSU Tigers football]]
