@@ -1,0 +1,129 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:30:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"This hiring cycle mixes proven winners like Traylor and Eck with high-school gambles like Tyrrell and Rivers in programs from Akron to Baylor.\",\n  \"worst_why\": \"Only high school experience, no college head coaching.\",\n  \"gamble_why\": \"High school coach to struggling FBS with zero college experience.\",\n  \"biggest_gamble\": \"akron\",\n  \"best_why\": \"Young coach with Georgia national title ties and family link.\",\n  \"worst_hire\": \"nc_state\",\n  \"beyond_the_sheet\": [],\n  \"grades\": [\n    {\n      \"school\": \"akron\",\n      \"biggest_risk\": \"Zero FBS head coaching experience.\",\n      \"grade\": \"D+\",\n      \"why\": \"High school coach with no college experience at 2-10 school.\"\n    },\n    {\n      \"school\": \"arkansas_state\",\n      \"biggest_risk\": \"Losing Sun Belt momentum.\",\n      \"grade\": \"B\",\n      \"why\": \"Strong FCS record and prior DII title at 5-7 school.\"\n    },\n    {\n      \"school\": \"baylor\",\n      \"biggest_risk\": \"Big 12 pressure on 6-6 team.\",\n      \"grade\": \"A-\",\n      \"why\": \"7-year winning record including 11-2 season at lower level.\"\n    },\n    {\n      \"school\": \"california\",\n      \"biggest_risk\": \"No college head coaching experience.\",\n      \"grade\": \"B-\",\n      \"why\": \"NFL head coaching pedigree and Cal playing tie at 4-8.\"\n    },\n    {\n      \"school\": \"cincinnati\",\n      \"biggest_risk\": \"Big 12 adjustment challenges.\",\n      \"grade\": \"B+\",\n      \"why\": \"Strong defensive coordinator background at 6-6 program.\"\n    },\n    {\n      \"school\": \"eastern_michigan\",\n      \"biggest_risk\": \"MAC mediocrity and no full HC experience.\",\n      \"grade\": \"C+\",\n      \"why\": \"Georgia staff role but limited head coaching at 5-7.\"\n    },\n    {\n      \"school\": \"florida_state\",\n      \"biggest_risk\": \"ACC rebuild expectations.\",\n      \"grade\": \"A-\",\n      \"why\": \"Georgia national title coordinator with family tie at 5-7.\"\n    },\n    {\n      \"school\": \"maryland\",\n      \"biggest_risk\": \"Big Ten jump after 8-4 season.\",\n      \"grade\": \"B-\",\n      \"why\": \"MAC coach of year but poor prior record at 4-8.\"\n    },\n    {\n      \"school\": \"nc_state\",\n      \"biggest_risk\": \"Only high school experience.\",\n      \"grade\": \"C-\",\n      \"why\": \"High school coach and retired NFL QB at 5-7.\"\n    },\n    {\n      \"school\": \"new_mexico_state\",\n      \"biggest_risk\": \"C-USA struggles.\",\n      \"grade\": \"C\",\n      \"why\": \"DII success but 3-9 record at new school.\"\n    },\n    {\n      \"school\": \"northern_illinois\",\n      \"biggest_risk\": \"MWC transition issues.\",\n      \"grade\": \"B\",\n      \"why\": \"FCS success and prior FBS assistant at 1-11.\"\n    },\n    {\n      \"school\": \"tcu\",\n      \"biggest_risk\": \"Big 12 competition.\",\n      \"grade\": \"A-\",\n      \"why\": \"Two MWC titles including 11-2 season at 5-7.\"\n    },\n    {\n      \"school\": \"utep\",\n      \"biggest_risk\": \"Age and past firing.\",\n      \"grade\": \"D+\",\n      \"why\": \"OC role and past scandal at 1-11 program.\"\n    },\n    {\n      \"school\": \"utsa\",\n      \"biggest_risk\": \"Young age in tough conference.\",\n      \"grade\": \"B+\",\n      \"why\": \"Youngest FBS coach with 8-4 season at 11-2.\"\n    }\n  ],\n  \"best_hire\": \"florida_state\"\n}",
+ "parsed": {
+  "summary": "This hiring cycle mixes proven winners like Traylor and Eck with high-school gambles like Tyrrell and Rivers in programs from Akron to Baylor.",
+  "worst_why": "Only high school experience, no college head coaching.",
+  "gamble_why": "High school coach to struggling FBS with zero college experience.",
+  "biggest_gamble": "akron",
+  "best_why": "Young coach with Georgia national title ties and family link.",
+  "worst_hire": "nc_state",
+  "beyond_the_sheet": [],
+  "grades": [
+   {
+    "school": "akron",
+    "biggest_risk": "Zero FBS head coaching experience.",
+    "grade": "D+",
+    "why": "High school coach with no college experience at 2-10 school."
+   },
+   {
+    "school": "arkansas_state",
+    "biggest_risk": "Losing Sun Belt momentum.",
+    "grade": "B",
+    "why": "Strong FCS record and prior DII title at 5-7 school."
+   },
+   {
+    "school": "baylor",
+    "biggest_risk": "Big 12 pressure on 6-6 team.",
+    "grade": "A-",
+    "why": "7-year winning record including 11-2 season at lower level."
+   },
+   {
+    "school": "california",
+    "biggest_risk": "No college head coaching experience.",
+    "grade": "B-",
+    "why": "NFL head coaching pedigree and Cal playing tie at 4-8."
+   },
+   {
+    "school": "cincinnati",
+    "biggest_risk": "Big 12 adjustment challenges.",
+    "grade": "B+",
+    "why": "Strong defensive coordinator background at 6-6 program."
+   },
+   {
+    "school": "eastern_michigan",
+    "biggest_risk": "MAC mediocrity and no full HC experience.",
+    "grade": "C+",
+    "why": "Georgia staff role but limited head coaching at 5-7."
+   },
+   {
+    "school": "florida_state",
+    "biggest_risk": "ACC rebuild expectations.",
+    "grade": "A-",
+    "why": "Georgia national title coordinator with family tie at 5-7."
+   },
+   {
+    "school": "maryland",
+    "biggest_risk": "Big Ten jump after 8-4 season.",
+    "grade": "B-",
+    "why": "MAC coach of year but poor prior record at 4-8."
+   },
+   {
+    "school": "nc_state",
+    "biggest_risk": "Only high school experience.",
+    "grade": "C-",
+    "why": "High school coach and retired NFL QB at 5-7."
+   },
+   {
+    "school": "new_mexico_state",
+    "biggest_risk": "C-USA struggles.",
+    "grade": "C",
+    "why": "DII success but 3-9 record at new school."
+   },
+   {
+    "school": "northern_illinois",
+    "biggest_risk": "MWC transition issues.",
+    "grade": "B",
+    "why": "FCS success and prior FBS assistant at 1-11."
+   },
+   {
+    "school": "tcu",
+    "biggest_risk": "Big 12 competition.",
+    "grade": "A-",
+    "why": "Two MWC titles including 11-2 season at 5-7."
+   },
+   {
+    "school": "utep",
+    "biggest_risk": "Age and past firing.",
+    "grade": "D+",
+    "why": "OC role and past scandal at 1-11 program."
+   },
+   {
+    "school": "utsa",
+    "biggest_risk": "Young age in tough conference.",
+    "grade": "B+",
+    "why": "Youngest FBS coach with 8-4 season at 11-2."
+   }
+  ],
+  "best_hire": "florida_state"
+ },
+ "input_tokens": 4737,
+ "output_tokens": 2384,
+ "usd": 0.00665,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2391,
+   "input_tokens": 4737
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 4736
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 7121,
+  "output_tokens": 2384,
+  "cost_in_usd_ticks": 166740000,
+  "input_tokens": 4737,
+  "output_tokens_details": {
+   "reasoning_tokens": 1499
+  }
+ },
+ "seconds": 34.9
+}

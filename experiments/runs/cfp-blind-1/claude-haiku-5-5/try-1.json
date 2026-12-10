@@ -1,0 +1,120 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:13:34Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket\":[{\"seed\":1,\"team\":\"Team 236\",\"why\":\"Only undefeated team (13-0), won Conference C, 4-0 vs winning FBS teams, strongest schedule (.594).\"},{\"seed\":2,\"team\":\"Team 173\",\"why\":\"Conference J champion at 12-1, lone loss to 131, 6-1 vs winning FBS teams.\"},{\"seed\":3,\"team\":\"Team 120\",\"why\":\"Conference E champion at 12-1, one loss, toughest schedule in the data (.610 opponents' opponents).\"},{\"seed\":4,\"team\":\"Team 157\",\"why\":\"Independent at 11-1, lone loss to 107, 4-1 vs winning teams, 7-0 vs other FBS opponents.\"},{\"seed\":5,\"team\":\"Team 217\",\"why\":\"Conference I champion at 11-2, 5-2 vs winning teams, strong schedule (.575).\"},{\"seed\":6,\"team\":\"Team 189\",\"why\":\"Best Group of Six résumé: 11-2, Conference G champion, 4-2 vs winning teams, 6-0 vs other FBS.\"},{\"seed\":7,\"team\":\"Team 131\",\"why\":\"11-2, 4-2 vs winning teams, 6-0 vs other FBS, schedule ranks near the top (.667 opponents).\"},{\"seed\":8,\"team\":\"Team 185\",\"why\":\"Conference D champion at 11-2, 5-2 vs winning FBS teams, solid schedule (.568).\"},{\"seed\":9,\"team\":\"Team 109\",\"why\":\"11-2 with 4-1 vs winning teams and a strong schedule (.586); losses only to 236 and 125.\"},{\"seed\":10,\"team\":\"Team 107\",\"why\":\"10-2 with a top schedule (.598), beat 157 and 191; losses to 236 and 174 only.\"},{\"seed\":11,\"team\":\"Team 140\",\"why\":\"Conference B champion at 11-2 but losses to 153 (6-7) and 115 weigh it down.\"},{\"seed\":12,\"team\":\"Team 225\",\"why\":\"Conference A champion at 10-3, 3-2 vs winning teams, good schedule (.526); narrow edge over 184.\"}],\"first_four_out\":[{\"team\":\"Team 184\",\"why\":\"Conference H champion at 11-2, but weakest schedule (.474) and few wins over winning teams.\"},{\"team\":\"Team 146\",\"why\":\"Conference F champion at 9-4 with four losses, including to 127 and 183.\"},{\"team\":\"Team 219\",\"why\":\"11-2 but weak schedule (.451 opponents) and losses to 216 and Conference A champion 225.\"},{\"team\":\"Team 199\",\"why\":\"10-3 with three losses, including the Conference I final, and only two wins over winning teams.\"}],\"followed_automatic_bid_rules\":true,\"rules_note\":\"Keeps all four power-conference champions, the Group of Six pick (189), and independent 157, while the other Group of Six champion 225 comes in at-large and 184 and 146 are left out.\",\"what_decided_it\":\"Win-loss quality against winning FBS teams, strength of schedule, and conference titles, in that order, decided the close calls.\",\"hardest_call\":\"Seeds 11 and 12 were close: Team 225 beat Team 184 on quality wins (3-2 vs winning teams) and a stronger schedule (.526 vs .474), even though both won conference titles.\",\"champion\":\"Team 236\",\"champion_why\":\"Undefeated, Conference C champion, 4-0 against winning teams, and the toughest schedule of any top team.\",\"summary\":\"An undefeated Conference C champion leads a bracket of four power-conference winners, the independent 157, and a Group of Six champion, with the rest chosen on wins over winning teams and schedule strength.\"}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Team 236",
+    "why": "Only undefeated team (13-0), won Conference C, 4-0 vs winning FBS teams, strongest schedule (.594)."
+   },
+   {
+    "seed": 2,
+    "team": "Team 173",
+    "why": "Conference J champion at 12-1, lone loss to 131, 6-1 vs winning FBS teams."
+   },
+   {
+    "seed": 3,
+    "team": "Team 120",
+    "why": "Conference E champion at 12-1, one loss, toughest schedule in the data (.610 opponents' opponents)."
+   },
+   {
+    "seed": 4,
+    "team": "Team 157",
+    "why": "Independent at 11-1, lone loss to 107, 4-1 vs winning teams, 7-0 vs other FBS opponents."
+   },
+   {
+    "seed": 5,
+    "team": "Team 217",
+    "why": "Conference I champion at 11-2, 5-2 vs winning teams, strong schedule (.575)."
+   },
+   {
+    "seed": 6,
+    "team": "Team 189",
+    "why": "Best Group of Six résumé: 11-2, Conference G champion, 4-2 vs winning teams, 6-0 vs other FBS."
+   },
+   {
+    "seed": 7,
+    "team": "Team 131",
+    "why": "11-2, 4-2 vs winning teams, 6-0 vs other FBS, schedule ranks near the top (.667 opponents)."
+   },
+   {
+    "seed": 8,
+    "team": "Team 185",
+    "why": "Conference D champion at 11-2, 5-2 vs winning FBS teams, solid schedule (.568)."
+   },
+   {
+    "seed": 9,
+    "team": "Team 109",
+    "why": "11-2 with 4-1 vs winning teams and a strong schedule (.586); losses only to 236 and 125."
+   },
+   {
+    "seed": 10,
+    "team": "Team 107",
+    "why": "10-2 with a top schedule (.598), beat 157 and 191; losses to 236 and 174 only."
+   },
+   {
+    "seed": 11,
+    "team": "Team 140",
+    "why": "Conference B champion at 11-2 but losses to 153 (6-7) and 115 weigh it down."
+   },
+   {
+    "seed": 12,
+    "team": "Team 225",
+    "why": "Conference A champion at 10-3, 3-2 vs winning teams, good schedule (.526); narrow edge over 184."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Team 184",
+    "why": "Conference H champion at 11-2, but weakest schedule (.474) and few wins over winning teams."
+   },
+   {
+    "team": "Team 146",
+    "why": "Conference F champion at 9-4 with four losses, including to 127 and 183."
+   },
+   {
+    "team": "Team 219",
+    "why": "11-2 but weak schedule (.451 opponents) and losses to 216 and Conference A champion 225."
+   },
+   {
+    "team": "Team 199",
+    "why": "10-3 with three losses, including the Conference I final, and only two wins over winning teams."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "Keeps all four power-conference champions, the Group of Six pick (189), and independent 157, while the other Group of Six champion 225 comes in at-large and 184 and 146 are left out.",
+  "what_decided_it": "Win-loss quality against winning FBS teams, strength of schedule, and conference titles, in that order, decided the close calls.",
+  "hardest_call": "Seeds 11 and 12 were close: Team 225 beat Team 184 on quality wins (3-2 vs winning teams) and a stronger schedule (.526 vs .474), even though both won conference titles.",
+  "champion": "Team 236",
+  "champion_why": "Undefeated, Conference C champion, 4-0 against winning teams, and the toughest schedule of any top team.",
+  "summary": "An undefeated Conference C champion leads a bracket of four power-conference winners, the independent 157, and a Group of Six champion, with the rest chosen on wins over winning teams and schedule strength."
+ },
+ "input_tokens": 61332,
+ "output_tokens": 8371,
+ "usd": 0.01032,
+ "raw_usage": {
+  "input_tokens": 61332,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 8371,
+  "output_tokens_details": {
+   "thinking_tokens": 7128
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 39.4
+}

@@ -1,0 +1,21 @@
+INFOBOX
+year = 2026
+type = Midterm elections
+incumbent_president = Donald Trump (R)
+election_day = November 3
+next_congress = 120th
+senate_seats_contested = 35 of 100 seats (33 seats of Class II + 2 special elections)
+senate_control = Democratic gain
+senate_net_change = Democratic +9
+house_seats_contested = All 435 voting members 5 of 6 non-voting delegates
+house_control = Democratic gain
+house_pv_margin = Democratic +14.1%
+house_net_change = Democratic +45–47
+governor_seats_contested = 39 (36 states, 3 territories)
+governor_net_change = Democratic +6
+
+LEAD
+Elections in the United States were held on November 3, 2026. In these midterm elections, which occurred during the non-consecutive second term of incumbent Republican president Donald Trump, all 435 seats in the U.S. House of Representatives and 35 of the 100 seats in the U.S. Senate were contested to determine the 120th United States Congress. Thirty-nine state and territorial U.S. gubernatorial elections, attorney general elections, and numerous state and local elections were also contested. The Democratic Party obtained a majority in the Senate and House of Representatives, and among state governorships across the United States for the first time since 2010.
+The lead-up to the elections was marked by an inflation surge amidst affordability concerns, particularly on gas, healthcare, and food prices, exacerbated by the Trump administration's tariffs and the Strait of Hormuz crisis caused by the 2026 Iran war. Democratic backsliding, corruption, income inequality, and foreign policy were also commonly cited in exit polling. 
+The results were labeled a "blue tsunami", as well as a rebuke of incumbent president Donald Trump, tariffs, and the Iran war. The AI boom also led to backlash against AI development, which contributed to the election results. Political analysts called the election results "a fundamental realignment" in American politics. The Democratic Party won the largest popular-vote victory in the House of Representatives since 1974, which took place in the wake of the Watergate scandal. Democrats flipped nine Senate seats, including in traditional Republican strongholds such as Alaska, Kansas, Mississippi, South Carolina, and Texas. They also flipped six governorships, giving Democrats a majority of governorships (approximately 60%) for the first time since 2010. It was the third consecutive midterm election in which the incumbent president's party lost its majority in the House of Representatives (2018, 2022, and 2026). It was the first election since the 2006 midterm in which both chambers of Congress flipped.
+The 2026 elections saw the Democrats' biggest election gains since the 2008 elections, which took place during the Great Recession, and they were also described as the biggest blue wave election in 52 years. Republican losses were blunted by gerrymandering efforts in several states.
