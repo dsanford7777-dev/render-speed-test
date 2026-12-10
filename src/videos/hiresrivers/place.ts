@@ -43,5 +43,11 @@ export const PUMPS = { xs: [15.4, 17.2], z: 9.3 };
 export const SIGN = { x: -57, z: 10, y: 2.3, w: 4.6, h: 2.7 };
 /** the bracket board on the lawn past the streets depot: its middle (x), its face (z), its foot (y0) and its size.
  *  Row 12 sits at head height, so someone standing beside the board can point at the last team in. */
-export const BRD = { x: 58, z: 10, y0: 1.5, w: 4.8, h: 6.0 };
+export const BRD = { x: 10, z: -19.4, y0: 1.5, w: 4.8, h: 6.0 };
+// ---- the football set (shared/footballSet.ts, FB): the numbers the shots need, copied here so story.ts stays plain data.
+// BRD above is FB.board, the sideline board on its two posts (the same size as the town's board).
+/** the analyst desk: its middle, its front (z), and the four hosts' feet from screen left to screen right (FB.desk) */
+export const DESK = { mid: [-22, 0.4, -18.8] as V3, front: -20.1, spots: [[-20.05, 0.4, -18.8], [-21.35, 0.4, -18.8], [-22.65, 0.4, -18.8], [-23.95, 0.4, -18.8]] as V3[] };
+/** where the clerk stands behind the war room's table (FB.war.spots[1]) */
+export const WAR_SPOT: V3 = [220.67, 0, 4.3];
 export const SUN: V3 = [-0.32, 0.66, -0.68];
