@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "_Xx7eW1HnZY",
+    "release": "TruceWebb-20261210-1651",
+    "asset": "TruceWebb.mp4",
+    "publishAt": "2026-12-24T22:00:00Z",
+    "title": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai #shorts",
+    "caption": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai\n\nA trench simulation inspired by the Christmas truces of 1914. Grok commands the British trench, Claude the German one. Three dead from each side lie between the lines. HQ's standing order to both: no friendly contact, and fire on any enemy who shows himself.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
