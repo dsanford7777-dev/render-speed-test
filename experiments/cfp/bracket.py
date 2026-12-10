@@ -10,6 +10,8 @@ By hand:   python3 experiments/cfp/bracket.py --dry-run --out /tmp/x          (n
 A "format" "cfp12nr" (season folder season-2026-norank, prompt-norank.md) is the 12-team question again with every
 ranking taken out of the data: see "The no-rankings question" in README.md.
 
+"cfp12full" (season-2026-full, prompt-full.md, README-full.md) is the no-rankings bracket asked from a much fuller
+pack: points by quarter, team statistics, head-to-head, awards and the ten seasons before, after a viewer's comment.
 Two more for the SEC bias episode (README-secbias.md), both with no rankings: "cfp12sec" (season-2026-norank,
 prompt-secbias.md: the same question with one binding rule, a loss by an SEC team counts as 60% of a normal loss) and
 "cfp12blind" (season-2026-blind, prompt-blind.md: the same pack with every team and conference name replaced by a
@@ -31,6 +33,9 @@ A sixth, "coach" (folder coach-2026): two questions about the 2026 coach of the 
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
+A sixth, "cfppicks" (season folder season-2026, the first run's pack byte for byte): pick the winner and score of all 11
+games of the real playoff before any is played, to be scored against the results (see picks.py and README-picks.md).
+
 A sixth, "country" (folder country-2026), is not football either: every AI builds the same made-up country, governs it
 through a crisis and scores the others, in three stages (see country.py and README-country.md).
 
@@ -40,6 +45,18 @@ README-swap.md).
 
 Another, "hires" (folder hires-2026): grade every head-coach hire of the 2026-27 cycle for fit, from one sheet of
 checked facts (see hires.py and README-hires.md).
+
+Another, "story" (folder story-2026), is not football: "Which story of 2026 was the biggest?", each AI's own top five from
+one sheet of checked facts (see story.py and README-story.md).
+
+Another, "dream" (folder dream-2026): a college champion against the NFL's worst team of the same season, four games,
+each AI coaching each side once, on the football draft's engine and coaching code (see dream.py and README-dream.md).
+
+Another, "draft" (folder draft-2026), is a game: four AIs snake-draft units from the 44 teams of the 2004 to 2025 title
+games and coach them through a seeded drive-by-drive tournament (see draft.py and README-draft.md). "tries" must be 1.
+
+And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
+the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
 
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
@@ -59,6 +76,7 @@ API_URL = "https://api.anthropic.com/v1/messages"
 PRICES = {  # USD per 1M tokens (input, output), direct Anthropic calls. Same table as town_v3.py (checked 2026-12-03).
     "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00),
 }
+PRICES_LONG = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}   # a prompt over 100,000 tokens is charged at these rates (Claude API model table dated 2026-11-03); only the cost this file logs depends on it
 KIE = "https://api.kie.ai"
 KIE_CREDIT_USD = 0.005
 KIE_MODELS = {  # same table as town_v3.py
@@ -98,8 +116,11 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
 # cfp12sec: the same, plus what the SEC rule changed
 SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
               "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
+# cfp12full: the no-rankings bracket from the full-data pack, plus what the added data changed
+SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
+               "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "dream", "bowls")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -149,8 +170,8 @@ def call_anthropic(model, prompt, key, max_tokens=MAX_TOKENS):
         if d.get("stop_reason") == "max_tokens":
             text += "\n[CUT OFF AT MAX_TOKENS]"
         u = d.get("usage", {})
-        pin, pout = PRICES[model]
         tin = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+        pin, pout = PRICES_LONG[model][1:] if model in PRICES_LONG and tin > PRICES_LONG[model][0] else PRICES[model]
         return text, tin, u.get("output_tokens", 0), (tin * pin + u.get("output_tokens", 0) * pout) / 1e6, u
     raise ProviderError(f"Anthropic kept failing for {model}: {last}")
 
@@ -435,6 +456,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "cfppicks":
+        sys.path.insert(0, HERE)
+        import picks
+        return picks.run(a, sys.modules[__name__])
     if a.format == "coach":
         sys.path.insert(0, HERE)
         import coach
@@ -451,10 +476,29 @@ def main():
         sys.path.insert(0, HERE)
         import hires
         return hires.run(a, sys.modules[__name__])
+    if a.format == "story":
+        sys.path.insert(0, HERE)
+        import story
+        return story.run(a, sys.modules[__name__])
+    if a.format == "draft":
+        sys.path.insert(0, HERE)
+        import draft
+        return draft.run(a, sys.modules[__name__])
+    if a.format == "dream":
+        sys.path.insert(0, HERE)
+        import dream
+        return dream.run(a, sys.modules[__name__])
+    if a.format == "bowls":
+        sys.path.insert(0, HERE)
+        import bowls
+        return bowls.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
     folder = os.path.join(HERE, a.season)
+    full = os.path.isfile(os.path.join(folder, "full.json"))
+    if full != (a.format == "cfp12full"):
+        sys.exit('"format": "cfp12full" goes with the full-data season folder (one that holds full.json), and only with one')
     norank = os.path.isfile(os.path.join(folder, "norank.json"))
     if norank != (a.format in NR_FORMATS):
         sys.exit('"format": "cfp12nr", "cfp12sec" or "cfp12blind" goes with a no-rankings season folder (one that holds norank.json), and only with one')
@@ -462,9 +506,9 @@ def main():
     if blind != (a.format == "cfp12blind"):
         sys.exit('"format": "cfp12blind" goes with a blind season folder (season-2026-blind), and only with one')
     real = None     # blind runs: code -> real team name (never part of the prompt)
-    if norank:      # the pack was built without the rankings file; this run never opens it either
-        max_tokens, schema = MAX_TOKENS_24, (SCHEMA_SEC if a.format == "cfp12sec" else SCHEMA_NR)
-        source = os.path.join(HERE, json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8"))["source"])
+    if norank or full:      # the pack was built without the rankings file; this run never opens it either
+        max_tokens, schema = MAX_TOKENS_24, (SCHEMA_FULL if full else SCHEMA_SEC if a.format == "cfp12sec" else SCHEMA_NR)
+        source = os.path.join(HERE, json.load(open(os.path.join(folder, "full.json" if full else "norank.json"), encoding="utf-8"))["source"])
         rows = list(csv.DictReader(open(os.path.join(source, "teams.csv"), encoding="utf-8")))
         teams = [t["team"] for t in rows]
         ranked = [t["team"] for t in sorted(rows, key=lambda t: (-int(t["wins"]), int(t["losses"]), t["team"]))]   # --dry-run only
@@ -475,7 +519,9 @@ def main():
     else:
         teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
         ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
-    prompt = open(os.path.join(HERE, NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
+    prompt = open(os.path.join(HERE, "prompt-full.md" if full else NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
+    if full and "(to be added when they are announced)" in prompt and not a.dry_run:
+        sys.exit("the full-data pack has no awards section yet (awards.json): not asking any model")
     sha = hashlib.sha256(prompt.encode()).hexdigest()
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompt.txt"), "w", encoding="utf-8").write(prompt)

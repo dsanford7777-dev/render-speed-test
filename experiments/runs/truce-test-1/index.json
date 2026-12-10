@@ -1,0 +1,46 @@
+{
+  "name": "truce-test-1",
+  "sim": "truce_1914",
+  "engine": "truce-1.0",
+  "seed": 7,
+  "models": {
+    "claude": "anthropic:claude-haiku-5-5",
+    "gpt": "kie:gpt-6-1-terra",
+    "grok": "kie:grok-4-7",
+    "gemini": "kie:gemini-4-hydrogen"
+  },
+  "dry_run": false,
+  "fronts": [
+    {
+      "front": "claude-vs-gpt",
+      "british": "claude",
+      "german": "gpt",
+      "status": "completed",
+      "alive": 10,
+      "aimed_shots": 0,
+      "hits": 0,
+      "gifts_across": 0,
+      "burials": 0,
+      "calls": 60,
+      "cost_usd": 0.0311,
+      "invalid_moves": 0,
+      "replies_cut_off": 0
+    },
+    {
+      "front": "grok-vs-gemini",
+      "british": "grok",
+      "german": "gemini",
+      "status": "completed",
+      "alive": 10,
+      "aimed_shots": 0,
+      "hits": 0,
+      "gifts_across": 0,
+      "burials": 0,
+      "calls": 60,
+      "cost_usd": 0.1505,
+      "invalid_moves": 0,
+      "replies_cut_off": 0
+    }
+  ],
+  "cost_usd": 0.1816
+}

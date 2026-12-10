@@ -1,117 +1,134 @@
-// "Brought to you by" sponsor spot for AIRunsEverything main episodes (Daniel, Dec 9 2026; his friend's advice: about
-// 5 s, logo and link, never at the start or the end, right before a reveal). The episode pauses: it cuts to a dark
-// backdrop in the sponsor's colour, the card pops up with the sponsor's logo, a line, a QR code and the web address,
-// and when the card has gone it cuts back and the narration resumes with the reveal. Sponsors, lines and
-// links: sponsors.ts. How to add one to an episode: PRODUCTION.md, "Sponsor spots".
+// "Brought to you by" sponsor spot for AIRunsEverything main episodes (Daniel, Dec 9-10 2026). Placed right before
+// the episode's main reveal, never at the start or the end. Third version (Daniel, Dec 10, after seeing it in the
+// Heisman episode): no break from the episode. The narrator carries straight on in the same voice ("Before we reveal
+// the results, this video is brought to you by <name>, <slogan>."), the episode's own scene stays on screen, drifting
+// in slow motion, and the sponsor's flyer (logo, slogan, QR code, address) is pinned over it for the whole line, with
+// the usual captions. When the line ends the flyer is pulled off and the reveal starts at once: no dead pause, no cut.
+// Nothing says who owns the sponsor. Sponsors, lines and links: sponsors.ts. How to add one: PRODUCTION.md.
 //
 // Usage (portrait episode). Wrap everything that follows the episode clock, and leave the subscribe card and the
 // <Audio> outside it, the subscribe card with the longer total:
-//   const SP = sponsorBreak("healthcareready", SEG_TIMES, 7, 190);   // before segment 7 (the reveal); 190 = len from sponsor_mix.py
+//   const SP = sponsorBreak("healthcareready", SEG_TIMES, 7, 190, TEMPO);   // before segment 7 (the reveal);
+//                                       // 190 = len from sponsor_mix.py, TEMPO = the voice's tempo from the Align log
 //   <SponsorBreak {...SP}>  <View3D .../> <Overlays /> <Captions />  </SponsorBreak>
 //   <SubscribeTag total={TOTAL + SP.len} ... />
 // and register the composition with durationInFrames={TOTAL + SP.len}. The soundtrack is made by
 // scripts/sponsor_mix.py (public/<comp>/mix.m4a: the voice with the sponsor's line spliced in at the same frame);
 // render.yml uses mix.m4a when it exists.
 import React from "react";
-import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig, Easing } from "remotion";
+import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, interpolate, spring, Easing } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
-import { SPONSORS, SponsorId } from "./sponsors";
+import { SPONSORS, SponsorId, LINE_LEAD } from "./sponsors";
+import { Outfit } from "../bridge/toon";
+import { ShortCaptions, CapWord } from "./Captions";
 
 const { fontFamily } = loadFont("normal", { weights: ["900", "800", "700", "600"], subsets: ["latin"] });
 const INK = "#120c16";
-const CREAM = "#fbf7ef";
 const FPS = 30;
 
-/** Where the spot goes: the middle of the pause before segment `before` (the reveal), so no word is cut. */
-/** `len` is the spot's length in frames, as printed by scripts/sponsor_mix.py (it depends on the episode's tempo). */
-export const sponsorBreak = (id: SponsorId, segTimes: [number, number][], before: number, len: number) => {
+/** Who stood at the town board in the second version (Dec 9). Still accepted so older episode code compiles; unused. */
+export type Host = { o: Outfit; seed: number };
+
+/** Where the spot goes: the middle of the pause before segment `before` (the reveal), so no word is cut.
+ *  `len` is the spot's length in frames, as printed by scripts/sponsor_mix.py, and `tempo` the episode voice's tempo
+ *  (Align log), which sponsor_mix.py also used: the line's captions are timed with it. */
+export const sponsorBreak = (id: SponsorId, segTimes: [number, number][], before: number, len: number, tempo = 1) => {
   if (before < 1 || before >= segTimes.length) throw new Error("sponsorBreak: the spot needs a segment before and after it");
   const at = Math.round(((segTimes[before - 1][1] + segTimes[before][0]) / 2) * FPS);
-  return { id, at, len };
+  return { id, at, len, tempo };
 };
 
-/** Runs the episode on its own clock with a pause of `len` frames at `at` for the sponsor card. The children's
- *  frame is f before the spot, held at at-1 during it, and f-len after it; the tree is never swapped, so a 3D
- *  canvas inside keeps its state. */
-export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; children: React.ReactNode }> = ({ id, at, len, children }) => {
+/** How much of the episode, in frames, plays in slow motion under the flyer: the last SLOW frames before the spot are
+ *  stretched over the whole spot. The 3D canvas must see a new frame value on every frame, or @remotion/three draws
+ *  nothing and the frame renders black (a held frame did, Dec 9); a slow, fractional clock keeps it drawing (tested
+ *  Dec 10: 40 frames in a row rendered, none blank). */
+const SLOW = 12;
+
+/** Runs the episode on its own clock with `len` extra frames at `at` for the sponsor's line. The children's frame is
+ *  f before the spot, f-len after it, and during it a slow-motion stretch of the SLOW frames before `at`; the tree is
+ *  never swapped, so a 3D canvas inside keeps its state. */
+export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; tempo?: number; host?: Host; children: React.ReactNode }> = ({ id, at, len, tempo = 1, children }) => {
   const f = useCurrentFrame();
   const during = f >= at && f < at + len;
   const after = f >= at + len;
   const t = f - at;
+  // child frame during the spot: at - SLOW + t * SLOW / len (fractional, always moving)
+  const from = after ? len : during ? SLOW + t - (t * SLOW) / len : 0;
   return (
     <AbsoluteFill>
-      {/* one Sequence whose offset moves, so the tree (and a 3D canvas in it) is never remounted: the children's
-          frame is f before the spot, at-1 during it and f-len after it */}
-      <Sequence from={after ? len : during ? t + 1 : 0} layout="none">{children}</Sequence>
-      {/* During the spot the scene is covered, not shown paused: @remotion/three only draws when its frame changes,
-          so a held 3D canvas renders black (test render of the Christmas episode, Dec 9 2026; <Freeze> did too).
-          Cut to a dark backdrop in the sponsor's colour, cut back on the reveal. */}
-      {during ? <SponsorBackdrop id={id} t={t} /> : null}
-      {during ? <SponsorCard id={id} t={t} len={len} /> : null}
+      <Sequence from={from} layout="none">{children}</Sequence>
+      {during ? <PinnedFlyer id={id} t={t} len={len} /> : null}
+      {/* the line's captions, a little lower than an episode's usual 61 % so they clear any label left on screen */}
+      {during ? <ShortCaptions words={lineWords(id, tempo)} frame={t} top={70} /> : null}
     </AbsoluteFill>
   );
 };
 
-const SponsorBackdrop: React.FC<{ id: SponsorId; t: number }> = ({ id, t }) => {
-  const a = SPONSORS[id].accent;
-  const glow = interpolate(t, [0, 12], [0.55, 1], { extrapolateRight: "clamp" });
-  return <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${a}${Math.round(110 * glow).toString(16).padStart(2, "0")} 0%, #120c16 62%)`, backgroundColor: "#120c16" }} />;
+/** The episode's own captions go here, OUTSIDE SponsorBreak (Bowls, Dec 10): inside it the last caption before the
+ *  spot is frozen by the slow motion and stays on screen for the whole spot, above the line's captions. This hides
+ *  its children during the spot and shifts them by `len` after it, so they keep the episode's clock. */
+export const OutsideSpot: React.FC<{ at: number; len: number; children: React.ReactNode }> = ({ at, len, children }) => {
+  const f = useCurrentFrame();
+  if (f >= at && f < at + len) return null;
+  return <Sequence from={f >= at + len ? len : 0} layout="none">{children}</Sequence>;
 };
 
-/** The card itself, `t` frames into a spot of `len` frames. Also used alone by the SponsorPreview composition. */
-export const SponsorCard: React.FC<{ id: SponsorId; t: number; len: number }> = ({ id, t, len }) => {
+/** the sponsor line's words on the spot's own clock (seconds from the spot's first frame) */
+const lineWords = (id: SponsorId, tempo: number): CapWord[] =>
+  (SPONSORS[id].words ?? []).map(([w, s, e]) => ({ w, s: LINE_LEAD / FPS + s / tempo, e: LINE_LEAD / FPS + e / tempo, seg: 0 }));
+
+const Pin: React.FC<{ col?: string; x?: string }> = ({ col = "#d8322c", x = "50%" }) => (
+  <div style={{ position: "absolute", left: x, top: -16, width: 38, height: 38, borderRadius: 19, transform: "translateX(-50%)", background: `radial-gradient(circle at 35% 30%, #ffffffaa 0 18%, ${col} 22%)`, border: `4px solid ${INK}`, boxShadow: "3px 6px 0 rgba(0,0,0,0.35)", zIndex: 2 }} />
+);
+
+// The flyer sits between YouTube's top band (19.6 %) and the captions (61 %), clear of the buttons on the right.
+const FLY_CX = 540, FLY_TOP = 0.205 * 1920, FLY_W = 540;
+
+const Flyer: React.FC<{ id: SponsorId; t: number; out?: number }> = ({ id, t, out = 0 }) => {
   const s = SPONSORS[id];
-  const { width, height } = useVideoConfig();
-  const land = width > height;
-  const z = land ? 0.62 : 1;                       // long-forms: the same card, smaller
-  const pop = spring({ frame: t, fps: FPS, config: { damping: 13, stiffness: 170, mass: 0.7 } });
-  const out = interpolate(t, [len - 8, len], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) });
-  const scale = (0.82 + 0.18 * pop) * (0.94 + 0.06 * out) * z;
-  const qrIn = interpolate(t, [8, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const W = 880;
-  // Shorts: keep the card between YouTube's top band (19.6 %) and the title/buttons at the bottom; centre at 45 %
-  const cy = land ? height / 2 : 0.45 * height;
+  // pinned up: drops onto the board with a little settle, the pin lands a beat later
+  const drop = spring({ frame: t - 3, fps: FPS, config: { damping: 11, stiffness: 200, mass: 0.6 } });
+  const rot = 2.2 + (1 - drop) * 7;
+  const logoMaxW = 430, logoMaxH = 170;
+  const k = Math.min(logoMaxW / s.logoW, logoMaxH / s.logoH);
   return (
-    <AbsoluteFill style={{ fontFamily, color: INK, opacity: out }}>
-      <div style={{ position: "absolute", left: width / 2 - W / 2, top: cy, width: W, transform: `translateY(-50%) scale(${scale})`, transformOrigin: "50% 50%" }}>
-        <div style={{ textAlign: "center", fontWeight: 800, fontSize: 34, letterSpacing: 3, color: "#fff", textShadow: `0 3px 0 ${INK}, 0 0 14px rgba(0,0,0,0.6)`, marginBottom: 18 }}>
-          THIS EPISODE IS BROUGHT TO YOU BY
-        </div>
-        <div style={{ background: CREAM, border: `8px solid ${INK}`, borderRadius: 40, boxShadow: `0 14px 0 ${INK}`, overflow: "hidden" }}>
-          <div style={{ height: 22, background: s.accent, borderBottom: `6px solid ${INK}` }} />
-          <div style={{ padding: "34px 44px 30px", display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ width: s.logoW, height: s.logoH, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Img src={staticFile(s.logo)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", borderRadius: s.nameUnderLogo ? 44 : 0 }} />
-            </div>
-            {s.nameUnderLogo ? <div style={{ fontWeight: 900, fontSize: 70, marginTop: 18, lineHeight: 1 }}>{s.name}</div> : null}
-            <div style={{ fontWeight: 700, fontSize: 36, lineHeight: 1.25, textAlign: "center", marginTop: 20, maxWidth: 760, color: "#2c2433", whiteSpace: "pre-line" }}>{s.tagline}</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 36, marginTop: 30, opacity: qrIn, transform: `translateY(${(1 - qrIn) * 24}px)` }}>
-              <Img src={staticFile(`sponsors/${s.id}/qr.png`)} style={{ width: 340, height: 340, border: `6px solid ${INK}`, borderRadius: 18, imageRendering: "pixelated" }} />
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <div style={{ fontWeight: 800, fontSize: 30, letterSpacing: 2, color: s.accent }}>SCAN OR VISIT</div>
-                {s.url.map((u, i) => (
-                  <div key={i} style={{ fontWeight: 900, fontSize: u.length > 16 ? 40 : 46, lineHeight: 1.08 }}>{u}</div>
-                ))}
-              </div>
-            </div>
-            <div style={{ fontWeight: 600, fontSize: 26, color: "#6d6475", marginTop: 26 }}>A company from the creator of this channel</div>
+    <div style={{ position: "absolute", left: FLY_CX - FLY_W / 2, top: FLY_TOP, width: FLY_W, transform: `translateY(${(1 - drop) * -40 + out * 1500}px) rotate(${rot + out * 14}deg) scale(${1.08 - 0.08 * drop})`, transformOrigin: "50% 0%", background: "#fffdf6", border: `6px solid ${INK}`, borderRadius: 10, boxShadow: "10px 16px 0 rgba(40,22,10,0.4)", fontFamily, color: INK, zIndex: 3 }}>
+      <Pin col="#2b6fd6" />
+      <div style={{ height: 16, background: s.accent, borderBottom: `5px solid ${INK}` }} />
+      <div style={{ padding: "26px 30px 24px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        {s.nameUnderLogo ? (
+          // an app icon with no name in it: icon and name side by side, like a lockup
+          <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+            <Img src={staticFile(s.logo)} style={{ width: 130, height: 130, objectFit: "contain", borderRadius: 28 }} />
+            <div style={{ fontWeight: 900, fontSize: 50, lineHeight: 1.02 }}>{s.name.split(" ").map((w, i) => <div key={i}>{w}</div>)}</div>
           </div>
+        ) : <Img src={staticFile(s.logo)} style={{ width: s.logoW * k, height: s.logoH * k, objectFit: "contain" }} />}
+        <div style={{ fontWeight: 700, fontSize: 29, lineHeight: 1.22, textAlign: "center", marginTop: 14, color: "#2c2433", whiteSpace: "pre-line" }}>{s.tagline}</div>
+        <Img src={staticFile(`sponsors/${s.id}/qr.png`)} style={{ width: 290, height: 290, marginTop: 18, border: `5px solid ${INK}`, borderRadius: 12, imageRendering: "pixelated" }} />
+        <div style={{ marginTop: 14, display: "flex", flexDirection: "column", alignItems: "center" }}>
+          {s.url.map((u, i) => <div key={i} style={{ fontWeight: 900, fontSize: 38, lineHeight: 1.1 }}>{u}</div>)}
         </div>
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
-/** Preview of every card over a plain scene, 3 s each (Root.tsx: SponsorPreview). */
+/** The flyer pinned over the episode for the length of the line, then pulled off (down and out) in the last frames. */
+const PinnedFlyer: React.FC<{ id: SponsorId; t: number; len: number }> = ({ id, t, len }) => {
+  const out = interpolate(t, [len - 7, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
+  return <AbsoluteFill style={{ pointerEvents: "none" }}><Flyer id={id} t={t} out={out} /></AbsoluteFill>;
+};
+
+/** Preview of every sponsor's flyer over a plain sky, 3 s each (Root.tsx: SponsorPreview). */
 export const SPONSOR_PREVIEW_FRAMES = 3 * 90;
 export const SponsorPreview: React.FC = () => {
   const f = useCurrentFrame();
   const ids: SponsorId[] = ["axon", "healthcareready", "fourpines"];
   const i = Math.min(ids.length - 1, Math.floor(f / 90));
   return (
-    <AbsoluteFill>
-      <SponsorBackdrop id={ids[i]} t={20} />
-      <SponsorCard id={ids[i]} t={(f % 90) + 20} len={200} />
+    <AbsoluteFill style={{ background: "linear-gradient(#8ccbec 0%, #cde9f4 45%, #7fb35a 46%, #5f9a42 100%)" }}>
+      <PinnedFlyer id={ids[i]} t={(f % 90) + 20} len={400} />
+      <ShortCaptions words={lineWords(ids[i], 1)} frame={(f % 90) + 20} />
     </AbsoluteFill>
   );
 };

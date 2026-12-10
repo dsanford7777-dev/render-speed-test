@@ -1,0 +1,977 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2019}}
+{{Use American English|date=February 2026}}
+{{Infobox NCAA team season
+  |mode = football
+  |year=2010
+  |team=Auburn Tigers
+  |image=Auburn Tigers logo.svg
+  |image_size=125
+  |conference=Southeastern Conference
+  |division=Western Division
+  |APRank=1
+  |CoachRank=1
+  |record=14–0
+  |conf_record=8–0
+  |short_conf=SEC
+  |head_coach=[[Gene Chizik]]
+  |hc_year=2nd
+  |off_coach=[[Gus Malzahn]]
+  |oc_year=2nd
+  |off_scheme=[[Spread offense|Spread option]], [[Play-action pass|Play Action / Read]]
+  |def_coach=[[Ted Roof]]
+  |dc_year=2nd
+  |def_scheme=[[4–3 defense|4–3]], [[Tampa 2]]
+  |captain=[[Kodi Burns]]
+  |captain2=[[Josh Bynes]]
+  |captain3=[[Zac Etheridge]]
+  |captain4=[[Lee Ziemba]]
+  |stadium=[[Jordan–Hare Stadium]]
+  |champion=Consensus national champion<br />SEC champion<br />SEC Western Division champion
+  |conf_champ=[[2010 SEC Championship Game|SEC Championship Game]]
+  |conf_champ_result=<br />{{Tooltip|W|Won}} 56–17  vs. [[2010 South Carolina Gamecocks football team|South Carolina]]
+  |bowl=[[2011 BCS National Championship Game|BCS National Championship Game]]
+  |bowl_result=<br />{{Tooltip|W|Won}} 22–19 vs. [[2010 Oregon Ducks football team|Oregon]]
+}}
+{{2010 SEC football standings}}
+The '''2010 Auburn Tigers football team''' represented [[Auburn University]] in the [[2010 NCAA Division I FBS football season]]. The Tigers, led by second-year head coach [[Gene Chizik]] were members of the Western Division of the [[Southeastern Conference]] and played their home games at [[Jordan–Hare Stadium]]. The Tigers completed a 12–0 regular season record and defeated [[South Carolina Gamecocks football|South Carolina]] in the [[2010 SEC Championship Game]].
+
+On January 10, 2011, Auburn defeated [[2010 Oregon Ducks football team|Oregon]] in the [[2011 BCS National Championship Game|BCS National Championship Game]] in Glendale, Arizona, 22–19, to win the 9th national championship in school history and first since 2004.<ref name="2018ncaabook">{{cite book | url=http://fs.ncaa.org/Docs/stats/football_records/2018/FBS.pdf  | title=2018 NCAA Football Bowl Subdivision Records | publisher=National Collegiate Athletic Association | date=August 2018 | access-date=January 4, 2019 | pages=115, 120}}</ref>
+
+The Tigers were led on offense by junior quarterback [[Cam Newton]], who became the third Auburn player to win the [[Heisman Trophy]], distinguishing him as the best player in college football. Newton led the nation in touchdowns responsible for, finishing with 30 passing touchdowns, 20 rushing touchdowns, and one receiving touchdown for a total of 51. He also led the Southeastern Conference in total yards and passing efficiency rating.<ref>{{cite web|url=https://www.sports-reference.com/cfb/years/2010.html|title=2010 Year Summary|website=Sports-Reference.com|access-date=June 11, 2019}}</ref> Newton declared for the NFL draft following the season, and was drafted 1st overall in 2011.
+
+==Defensive and offensive strategies==
+In the second year of the Chizik era of Auburn football, offensive coordinator Gus Malzahn continued use of his [[Hurry-up offense|hurry-up no-huddle]] schemes. This offense relies on an attacking ground game from different spread sets, using fakes and misdirection, to set up a play action passing attack through the air, while snapping the ball almost as soon as it is placed to give the defense less time to react to different looks.  Defensive coordinator Ted Roof's efforts were aided by replenished depth at the linebacker and secondary positions, utilizing a collection of the 3–4 and 4–3 defensive formations, also known as Multiple D strategy.
+
+Eventual [[Heisman Trophy]] winning quarterback [[Cam Newton]] led the Tiger offense to a 13–0 record, SEC Championship, and a berth in the [[BCS Championship]] game, which was played on January 10, 2011.  Auburn led the SEC in scoring offense, total offense, rushing offense, pass efficiency, first downs and first down conversions.  Defensively the Tigers were improved from 2009 but less impressive than on offense, ranking in the lower half of the SEC for most defensive categories.  However, the Tiger defense was notably improved in the second halves of its 2010 games, allowing an average of only 3.7 fourth-quarter points and shutting out five opponents (Mississippi State, South Carolina, Louisiana-Monroe, Georgia and Alabama) in the final period.
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2010
+| poll = AP
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 4
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 23
+| opponent = [[2010 Arkansas State Red Wolves football team|Arkansas State]]
+| site_stadium = [[Jordan–Hare Stadium]]
+| site_cityst = [[Auburn, Alabama|Auburn, AL]]
+| tv = [[Fox Sports South|SECRN]]
+| score = 52–26
+| attend = 83,441<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302470002|title=Arkansas State Red Wolves vs. Auburn Tigers Box Score|work=ESPN.com|access-date=September 12, 2010|archive-url=https://web.archive.org/web/20100911022821/http://espn.go.com/ncf/boxscore?gameId=302470002|archive-date=September 11, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 9
+| time = 6:30 p.m.
+| w/l = w
+| away = y
+| rank = 21
+| opponent = [[2010 Mississippi State Bulldogs football team|Mississippi State]]
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| tv = [[ESPN College Football Thursday Primetime|ESPN]]
+| score = 17–14
+| attend = 54,806<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302520344 |title=Auburn Tigers vs. Mississippi State Bulldogs Box Score |work=ESPN.com |access-date=November 15, 2012 |archive-url=https://web.archive.org/web/20100913040432/http://scores.espn.go.com/ncf/boxscore?gameId=302520344 |archive-date=September 13, 2010 |url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 18
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 16
+| opponent = [[2010 Clemson Tigers football team|Clemson]]
+| gamename = [[Auburn–Clemson football rivalry|rivalry)]] [[College GameDay (football)|(College GameDay]]
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = ESPN
+| score = 27–24
+| overtime = OT
+| attend = 87,451<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302610002|title=Auburn Tigers vs. Clemson Tigers Box Score|work=ESPN.com|access-date=September 18, 2010|archive-url=https://web.archive.org/web/20100921140523/http://scores.espn.go.com/ncf/boxscore?gameId=302610002|archive-date=September 21, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 25
+| time = 6:30 p.m.
+| w/l = w
+| rank = 17
+| opponent = [[2010 South Carolina Gamecocks football team|South Carolina]]
+| opprank = 12
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = ESPN
+| score = 35–27
+| attend = 87,451<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302680002|title=Auburn Tigers vs. South Carolina Gamecocks Box Score|work=ESPN.com|access-date=September 26, 2010|archive-url=https://web.archive.org/web/20100928011015/http://scores.espn.go.com/ncf/boxscore?gameId=302680002|archive-date=September 28, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 2
+| time = 11:00 a.m.
+| w/l = w
+| nonconf = y
+| rank = 10
+| opponent = [[2010 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]]
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = [[ESPNU College Football|ESPNU]]
+| score = 52–3
+| attend = 80,759<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302750002|title=Auburn Tigers vs. Louisiana-Monroe Warhawks Box Score|work=ESPN.com|access-date=October 2, 2010|archive-url=https://web.archive.org/web/20101005023431/http://scores.espn.go.com/ncf/boxscore?gameId=302750002|archive-date=October 5, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 9
+| time = 6:30 p.m.
+| w/l = w
+| away = y
+| rank = 8
+| opponent = [[2010 Kentucky Wildcats football team|Kentucky]]
+| site_stadium = [[Commonwealth Stadium (Kentucky)|Commonwealth Stadium]]
+| site_cityst = [[Lexington, Kentucky|Lexington, KY]]
+| tv = [[ESPN2]]
+| score = 37–34
+| attend = 70,776<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=302820096|title=Auburn Tigers vs. Kentucky Wildcats Box Score|work=ESPN.com|access-date=October 10, 2010|archive-url=https://web.archive.org/web/20101012235138/http://espn.go.com/ncf/boxscore?gameId=302820096|archive-date=October 12, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = October 16
+| time = 2:30 p.m.
+| w/l = w
+| rank = 7
+| opponent = [[2010 Arkansas Razorbacks football team|Arkansas]]
+| opprank = 12
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = [[SEC on CBS|CBS]]
+| score = 65–43
+| attend = 87,451
+}}
+|{{CFB schedule entry
+| date = October 23
+| time = 2:30 p.m.
+| w/l = w
+| rank = 5
+| opponent = [[2010 LSU Tigers football team|LSU]]
+| opprank = 6
+| gamename = [[Auburn–LSU football rivalry|Tiger Bowl]]
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = CBS
+| score = 24–17
+| attend = 87,451
+}}
+|{{CFB schedule entry
+| date = October 30
+| time = 5:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2010 Ole Miss Rebels football team|Ole Miss]]
+| gamename = [[Auburn–Ole Miss football rivalry|rivalry]]
+| site_stadium = [[Vaught–Hemingway Stadium]]
+| site_cityst = [[Oxford, Mississippi|Oxford, MS]]
+| tv = ESPN2
+| score = 51–31
+| attend = 61,474<ref>{{cite web |url=https://www.espn.com/college-football/boxscore?gameId=303030145|title=Auburn Tigers vs. Mississippi Rebels Box Score|work=ESPN.com|access-date=October 30, 2010|archive-url=https://web.archive.org/web/20101102001549/http://scores.espn.go.com/ncf/boxscore?gameId=303030145|archive-date=November 2, 2010|url-status=live}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 6
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| homecoming = y
+| rank = 3
+| opponent = [[2010 Chattanooga Mocs football team|Chattanooga]]
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = [[Pay-per-view|PPV]]
+| score = 62–24
+| attend = 87,451<ref>http://auburntigers.cstv.com/sports/m-footbl/recaps/110610aaf.html {{Dead link|date=March 2022}}</ref>
+}}
+|{{CFB schedule entry
+| date = November 13
+| time = 2:30 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2010 Georgia Bulldogs football team|Georgia]]
+| gamename = [[Deep South's Oldest Rivalry]]
+| site_stadium = Jordan–Hare Stadium
+| site_cityst = Auburn, AL
+| tv = CBS
+| score = 49–31
+| attend = 87,451
+}}
+|{{CFB schedule entry
+| date = November 26
+| time = 1:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2010 Alabama Crimson Tide football team|Alabama]]
+| opprank = 11
+| gamename = [[Iron Bowl]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = CBS
+| score = 28–27
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = December 4
+| time = 3:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 2
+| opponent = South Carolina
+| opprank = 19
+| gamename = [[2010 SEC Championship Game|SEC Championship Game]]
+| site_stadium = [[Georgia Dome]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| tv = CBS
+| score = 56–17
+| attend = 75,802
+}}
+|{{CFB schedule entry
+| date = January 10, 2011
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2010 Oregon Ducks football team|Oregon]]
+| opprank = 2
+| gamename = [[2011 BCS National Championship Game|BCS National Championship Game]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = [[University of Phoenix Stadium]]
+| site_cityst = [[Glendale, Arizona|Glendale, AZ]]
+| tv = ESPN
+| score = 22–19
+| attend = 78,603
+}}
+}}
+:'''Schedule source:''' [http://auburntigers.cstv.com/sports/m-footbl/archive/aub-m-footbl-sched-2010.html 2010 Auburn Tigers football schedule] {{Webarchive|url=https://web.archive.org/web/20110708212155/http://auburntigers.cstv.com/sports/m-footbl/archive/aub-m-footbl-sched-2010.html |date=July 8, 2011 }}
+
+==Personnel==
+
+===Coaching staff===
+[[File:Gene Chizik and Gus Malzahn - 2018 SEC Summerfest.jpg|thumb|right|Two members of the 2010 Auburn coaching staff: [[Gene Chizik]] (left) and [[Gus Malzahn]] (right) (pictured in 2018)]]
+
+{| class="toccolours" style="text-align: left"
+|-
+| colspan="8" style="background-color: #0C2340; color: white; text-align: center; ;border:2px solid #E87722;"|'''2010 Auburn Tigers coaching staff'''
+|-
+| valign = "top"|
+| style="font-size: 95%;" valign="top" |
+'''Head coaches'''
+* Head coach – [[Gene Chizik]] 
+* Ass. HC for Offense/OC/QB – [[Gus Malzahn]]
+* Ass. HC/WR – [[Trooper Taylor]]
+
+'''Offensive coaches'''
+* Offensive line: [[Jeff Grimes]]
+* Running backs/Recruiting Coordinator: [[Curtis Luper]]
+* Quality Control: [[Casey Woods]]
+
+'''Defensive coaches'''
+* Defensive coordinator/Linebackers: [[Ted Roof]]
+* Defensive Line: [[Tracy Rocker]]
+* Cornerbacks: [[Phillip Lolley]]
+* Safeties: [[Tommy Thigpen]]
+
+| width = "35"|&nbsp;
+| valign = "top"|
+| style="font-size: 95%;" valign="top" |
+'''Special teams'''
+* Special teams coordinator/tight ends – [[Jay Boulware]]
+
+'''Supporting Strength and Conditioning coach'''
+* S&C Support – Kevin Yoxall
+|}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme         = Spread Option
+| DScheme         = 4–3
+| SpecialTeams    = Yes
+| KeyReserves     = No
+| 3Deep           = Yes
+| QB_Starter      = [[Cam Newton]]
+| QB_Backup       = Neil Caudle
+| QB_Third        = [[Barrett Trotter]]
+| RB1_Starter     = [[Michael Dyer]]
+| RB1_Backup      = [[Onterio McCalebb]]
+| RB1_Third       = [[Mario Fannin]]
+| RB2_Starter     = 
+| RB2_Backup      = 
+| RB2_Third       = 
+| FB_Starter      = LaDarius Philips
+| FB_Backup       = 
+| FB_Third        = 
+| SB1_Starter     = 
+| SB1_Backup      = 
+| SB1_Third       = 
+| SB2_Starter     = 
+| SB2_Backup      = 
+| SB2_Third       = 
+| WR1_Starter     = Terrell Zachary
+| WR1_Backup      = Quindarius Carr
+| WR1_Third       = Jay Wisner
+| WR1_SchoolName  = 
+| WR2_Starter     = [[Darvin Adams]]
+| WR2_Backup      = DeAngelo Benton
+| WR2_Third       = [[Trovon Reed]]
+| WR2_SchoolName  = 
+| WR3_Starter     = [[Kodi Burns]]
+| WR3_Backup      = Emory Blake
+| WR3_Third       = Jay Wisner
+| WR3_SchoolName  = 
+| WR4_Starter     = 
+| WR4_Backup      = 
+| WR4_Third       = 
+| WR4_SchoolName  = 
+| TE1_Starter     = [[Philip Lutzenkirchen]]
+| TE1_Backup      = Eric Smith
+| TE1_Third       = Blake Burgess
+| TE2_Starter     = 
+| TE2_Backup      = 
+| TE2_Third       = 
+| LT_Starter      = [[Lee Ziemba]]
+| LT_Backup       = [[Brandon Mosley]]
+| LT_Third        = AJ Greene
+| LG_Starter      = Mike Berry
+| LG_Backup       = Bart Eddins
+| LG_Third        = Jared Cooper
+| C_Starter       = [[Ryan Pugh]]
+| C_Backup        = Blake Burgess
+| C_Third         = Jared Cooper
+| RG_Starter      = Byron Isom
+| RG_Backup       = Jorell Bostrom
+| RG_Third        = Jared Cooper
+| RT_Starter      = [[Brandon Mosley]]
+| RT_Backup       = John Sullen
+| RT_Third        = 
+| ROLB_Starter    = [[Daren Bates]]
+| ROLB_Backup     = Jessel Curry
+| ROLB_Third      = Jawara White
+| ROLB_SchoolName = 
+| RILB_Starter    = [[Daren Bates]]
+| RILB_Backup     = 
+| RILB_Third      = 
+| RILB_SchoolName = 
+| MLB_Starter     = [[Josh Bynes]]
+| MLB_Backup      = Jake Holland
+| MLB_Third       = Harris Gaston
+| MLB_SchoolName  = 
+| LILB_Starter    = Daren Bates
+| LILB_Backup     = 
+| LILB_Third      = 
+| LILB_SchoolName = 
+| LOLB_Starter    = Craig Stevens
+| LOLB_Backup     = [[Eltoro Freeman]]
+| LOLB_Third      = Jonathan Evans
+| LOLB_SchoolName = 
+| FS_Starter      = [[Zac Etheridge]]
+| FS_Backup       = Aairon Savage
+| FS_Third        = Drew Cole
+| SS_Starter      = Mike McNeil
+| SS_Backup       = Aairon Savage
+| SS_Third        = Ryan Smith
+| SS_SchoolName   = 
+| S_Starter       = 
+| S_Backup        = 
+| S_Third         = 
+| DB1_Starter     = [[Demond Washington]]
+| DB1_Backup      = T'Sharvan Bell
+| DB1_Third       = Ryan White
+| DB2_Starter     = [[Neiko Thorpe]]
+| DB2_Backup      = [[Chris Davis (cornerback)|Chris Davis]]
+| DB2_Third       = Ryan White
+| RDE_Starter     = Nosa Eguae
+| RDE_Backup      = Michael Goggans
+| RDE_Third       = Craig Sanders
+| RDT_Starter     = [[Zach Clayton]]
+| RDT_Backup      = Jeffery Whitaker
+| RDT_Third       = Derrick Lykes
+| NT_Starter      = 
+| NT_Backup       = 
+| NT_Third        = 
+| LDT_Starter     = [[Nick Fairley]]
+| LDT_Backup      = Mike Blanc
+| LDT_Third       = Derrick Lykes
+| LDE_Starter     = Antoine Carter
+| LDE_Backup      = [[Corey Lemonier]]
+| LDE_Third       = [[Dee Ford]]
+| DE_SchoolName   = 
+| PK_Starter      = Wes Byrum
+| PK_Backup       = [[Cody Parkey]]
+| P_Starter       = Ryan Shoemaker
+| P_Backup        = Steven Clarke
+| Kick_Returner   = [[Onterio McCalebb]]
+| Punt_Returner   = Demond Washington
+| Long_Snapper    = [[Josh Harris (long snapper)|Josh Harris]]
+| Holder          = Neil Caudle
+| Key_Reserve_1   = 
+| Key_Reserve_2   = 
+| Key_Reserve_3   = 
+| Key_Reserve_4   = 
+| Key_Reserve_5   = 
+| Key_Reserve_6   = 
+| Key_Reserve_7   = 
+| Key_Reserve_8   = 
+| ColWidth        = 100
+| FontSize        = 100
+| Debug           = No
+}}
+
+'''References'''<ref>{{cite news|date=July 20, 2010|title=Auburn Tigers Preview 2010 – Depth Chart|url=http://cfn.scout.com/2/985032.html|access-date=July 31, 2011|archive-url=https://web.archive.org/web/20110216061234/http://cfn.scout.com/2/985032.html|archive-date=February 16, 2011|url-status=dead}}</ref>
+
+===Game summaries===
+
+====Arkansas State====
+{{See also|2010 Arkansas State Red Wolves football team}}
+{{AFB game box start
+|Title= '''Arkansas State at Auburn'''
+|Visitor= Arkansas State
+|V1= 6
+|V2= 10
+|V3= 7
+|V4= 3
+|Host='''#22 Auburn'''
+|H1= 14
+|H2= 21
+|H3= 10
+|H4= 7
+|Location= Auburn, Alabama
+|StartTime= 6:08 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:30
+|Attendance= 83,441
+|Weather= 84°, Clear
+|Referee= Ken Williamson
+|TVAnnouncers= [[Bob Rathbun]] (play-by-play), [[Tim Couch]] (color), Jenn Hildreth (sidelines)
+|TVStation= [[Fox Sports Networks|SECRN]]
+}}
+{{AFB game box end}}
+Auburn came into the season against an Arkansas State team ready to show off their new spread offense. Although Auburn only surrendered 43 yards on the ground, a total of 366 yards offensively were given up by a soft Auburn defense. Arkansas State quarterback Ryan Aplin threw for 278 yards while completing 28 of 42 passes. However, Auburn's offense shined despite very basic playcalling. New quarterback Cam Newton set a school record for quarterbacks running the ball with 171 yards on the ground, as well as 186 yards passing, while completing 9 of 14 passes. Also, true freshman running back Michael Dyer ran 14 times for 95 yards in an impressive college debut.
+{{Clear}}
+
+====Mississippi State====
+{{See also|2010 Mississippi State Bulldogs football team}}
+{{AFB game box start
+|Title= '''Auburn at Mississippi State'''
+|Visitor= '''#21 Auburn'''
+|V1= 7
+|V2=10 
+|V3= 0
+|V4= 0
+|Host= Mississippi State 
+|H1= 7
+|H2= 0
+|H3= 7
+|H4= 0
+|Location= Starkville, Mississippi
+|StartTime= 6:45 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:10
+|Attendance= 54,806
+|Weather= 89°, partly cloudy skies
+|Referee= Matt Austin
+|TVAnnouncers= [[Rece Davis]] (play-by-play), [[Craig James (running back)|Craig James]] & [[Jesse Palmer]] (color), [[Jenn Brown]] (sidelines)
+|TVStation=[[ESPN College Football Thursday Primetime|ESPN]]
+}}
+{{AFB game box end}}
+Auburn traveled to Starkville to kick off the SEC season with a Thursday night tilt with the Bulldogs. In a back-and-forth game, the Tigers pulled out a 17–14 victory when State's late attempt to tie or perhaps win the game failed. Cam Newton followed up his debut by going 11/19 for 138 yards and two passing TDs. He also showed off his running ability once again by gaining 70 yards on the ground on 18 carries. Newton was Auburn's leading rusher for the second straight week. Sophomore Onterio McCalebb added 68 yards for the Tigers. The Auburn defense looked much improved from their week one game with Arkansas State and kept the Bulldogs in check most of the night. DT Nick Fairley led the charge on defense. He recovered a fumble, intercepted a pass, and had 1{{frac|1|2}} sacks. Fairley was rewarded for his performance by being named SEC Defensive Player of the Week.
+{{Clear}}
+
+====Clemson====
+{{See also|2010 Clemson Tigers football team|Auburn–Clemson football rivalry}}
+{{AFB game box start
+|Title= '''Clemson at Auburn'''
+|Visitor= Clemson
+|V1= 7
+|V2= 10
+|V3= 0
+|V4= 7
+|VOT= 0
+|Host=''' #16 Auburn'''
+|H1= 0
+|H2= 3
+|H3= 21
+|H4= 0
+|HOT= 3
+|Location= Auburn, Alabama
+|StartTime= 6:06 p.m.
+|TimeZone= Central
+|ElapsedTime= 3:52
+|Attendance= 87,451
+|Weather= 93°, Fair
+|Referee= Tom Zimorski
+|TVAnnouncers= [[Brent Musburger]] (play-by-play), [[Kirk Herbstreit]] (color), [[Erin Andrews]] (sidelines)
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+It was a battle of the Tigers at Jordan–Hare Stadium as Auburn hosted Clemson. This game was the site of ESPN's [[College GameDay (football)|College GameDay]] and lived up to the hype. Early it looked as if Clemson was going to blow Auburn out of its own building as the visiting Tigers stormed out to a 17–0 lead. Auburn rallied to get a FG before half time and then showed no ill effects of the 1st half in scoring three 3rd-quarter touchdowns to take a 24–17 lead. Clemson rallied for a TD of their own and this game ended up going to overtime. Auburn managed only a FG on their OT possession and it looked as if Clemson had tied the game with a FG of their own, but a procedure penalty ended up costing the visiting Tigers big time. Clemson missed the second FG attempt and Auburn had survived another heart stopping game, 27–24. Cam Newton bounced back after a horrible first half and finished the night 7/14 for 203 yards with 2 TD's and 2 INT's. Onterio McCalebb was big in the running game again for Auburn, gaining 81 yards on 10 carries. Freshman Michael Dyer added 69 yards on 16 carries. Darvin Adams finally had a breakout game, catching 5 balls for 118 yards and a TD. Philip Lutzenkirchen and Terrell Zachery caught the other TDs, with Zachery's on a long 78-yard pass play.
+{{Clear}}
+
+====South Carolina====
+{{See also|2010 South Carolina Gamecocks football team}}
+{{AFB game box start
+|Title= '''South Carolina at Auburn'''
+|Visitor= #15 South Carolina
+|V1= 14
+|V2= 6
+|V3= 7
+|V4= 0
+|Host=''' #17 Auburn'''
+|H1= 7
+|H2= 7
+|H3= 7
+|H4= 14
+|Location= Auburn, Alabama
+|StartTime= 6:47 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:21
+|Attendance= 87,451
+|Weather= 86°, Partly Cloudy
+|Referee= Tom Ritter
+|TVAnnouncers= [[Brad Nessler]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sidelines)
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+For the third straight week, the Auburn Tigers had a game go down to the wire; and for the third straight week, the Tigers came out on the right side of a close battle. The Tigers improved to 4–0, notching their 700th win all-time, after defeating the South Carolina Gamecocks. Cam Newton proved once again just how special a player he is by accounting for all five Auburn TD's. Newton threw for 2 and ran for the other 3 while accounting for 334 yards of total offense. Freshman Michael Dyer gained 100 yards on 23 carries. Stephen Garcia played well but two fumbles led to [[Steve Spurrier]] pulling Garcia in favor of freshman [[Connor Shaw]]. Shaw threw INT's on each of his possessions and the Tigers once again survived. The Auburn defense played better against the run, but South Carolina still threw the ball pretty much at will. [[Alshon Jeffery]] had 8 catches for 192 yards and 2 TD's.
+{{Clear}}
+
+====Louisiana–Monroe====
+{{See also|2010 Louisiana–Monroe Warhawks football team}}
+{{AFB game box start
+|Title= '''Louisiana–Monroe at Auburn'''
+|Visitor= Louisiana–Monroe
+|V1= 3
+|V2= 0
+|V3= 0
+|V4= 0
+|Host=''' #10 Auburn'''
+|H1= 17
+|H2= 14
+|H3= 7
+|H4= 14
+|Location= Auburn, Alabama
+|StartTime= 11:01 a.m.
+|TimeZone= CT
+|ElapsedTime= 2:56 
+|Attendance= 80,759
+|Weather= 70°, Sunny
+|Referee= Matt Austin
+|TVAnnouncers= [[Clay Matvick]] (play-by-play), [[Herm Edwards]] (color), [[Elizabeth Moreau]] (sidelines)
+|TVStation= [[ESPNU College Football|ESPNU]]
+}}
+{{AFB game box end}}
+
+Auburn scored 31 points on their first five possessions of the game en route to an easy victory over the Warhawks of Louisiana–Monroe.  The Tigers went ahead 7–0 on their second play from scrimmage on a 50-yard touchdown run by sophomore tailback Onterrio McCalebb and the ensuing PAT by Wes Byrum.  Junior quarterback Cam Newton connected on 94-yard pass touchdown pass completion to wide receiver Emory Blake on the Tigers' fourth play from scrimmage, making the score 14–0 with 10:22 remaining in the opening period, and the rout was on.  Unlike the previous four games, Newton had no rushing attempts except for a 4-yard loss on a quarterback sack, but he completed 14 of 19 passes for 249 yards.  Mario Fannin led the Tigers' rushing attack with 89 yards on 10 attempts.  The Tigers offense totalled 505 yards as they improved their record to 5–0.
+{{Clear}}
+
+====Kentucky====
+{{See also|2010 Kentucky Wildcats football team}}
+{{AFB game box start
+|Title= '''Auburn at Kentucky'''
+|Visitor= '''#8 Auburn'''
+|V1= 14
+|V2= 17
+|V3= 0
+|V4= 6
+|Host= Kentucky
+|H1= 7
+|H2= 10
+|H3= 14
+|H4= 3
+|Location= Lexington, Kentucky
+|StartTime= 6:37 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:12
+|Attendance= 70,776
+|Weather= 79°, Fair
+|Referee= Marc Curles
+|TVAnnouncers= [[Mark Jones (sportscaster)|Mark Jones]] (play-by-play), [[Bob Davie (American football)|Bob Davie]] (color), [[Quint Kessenich]] (sidelines)
+|TVStation= [[ESPN2 College Football Saturday Primetime|ESPN2]]
+}}
+{{AFB game box end}}
+
+Senior kicker Wes Byrum connected on a 24-yard field goal as time expired to cap a 37–34 victory over the homestanding Kentucky Wildcats.  The Tigers offensive attack was once again led by quarterback Cam Newton, who scored four touchdowns in the first half to lead Auburn to a 31–17 halftime lead.  Newton contributed 408 yards of offense to the Tigers' attack.  He rushed for 198 yards on 28 carries, and completed 13 of 21 passing attempts for 210 yards.
+
+The Wildcats' attacks was led by quarterback Mike Hartline, who completed 23 out of 28 passing attempts for 220 yards, and senior [[wide receiver]] [[Randall Cobb (American football)|Randall Cobb]], who rushed for 47 yards, caught seven passes for 68 yards, and threw a 6-yard touchdown pass of his own to freshman tight end Jordan Autmiller.  The Tigers' victory avenged a 21–14 defeat they suffered against the Wildcats in 2009—the Wildcats' first victory over Auburn since 1966.  With the victory, the Tigers improved their record to 6–0 overall, and 3–0 in the Southeastern Conference, where they moved to a half-game behind Western Division leader LSU.  Kentucky fell to 3–3 overall, and 0–3 in the SEC Eastern division.
+{{Clear}}
+
+====Arkansas====
+{{See also|2010 Arkansas Razorbacks football team}}
+{{AFB game box start
+|Title= '''Arkansas at Auburn'''
+|Visitor= #12 Arkansas
+|V1= 7
+|V2= 14
+|V3= 14
+|V4= 8
+|Host=''' #7 Auburn'''
+|H1= 7
+|H2= 20
+|H3= 10
+|H4= 28
+|Location= Auburn, Alabama
+|StartTime= 2:38 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:45
+|Attendance=87,451
+|Weather= 72°; Sunny
+|Referee=Penn Wagers 
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Tracy Wolfson]] (sidelines)
+|TVStation= [[SEC on CBS|CBS]]
+}}
+{{AFB game box end}}
+
+Arkansas and Auburn combined for 1036 yards of total offense and 108 points in the highest scoring non-overtime game between two conference opponents in SEC history as the Tigers defeated the Razorbacks.  The Tigers were once again led on offense by quarterback Cam Newton, who rushed for 188 yards and completed 10 of 14 passes for 140 yards.  The much-anticipated duel between Newton and Razorbacks' quarterback [[Ryan Mallett]] failed to materialize when Mallett left the game in the 2nd quarter because of a [[concussion]].  Mallett was replaced by sophomore backup Tyler Wilson, who completed 25 of 34 passes for 332 yards and four touchdowns.  Before Mallett left the game he completed 10 of 15 passes for 95 yards and one touchdown.
+
+The Razorbacks took an early 7–0 lead on 7-yard touchdown pass from Mallett to Van Stumon, but barely two minutes later the Tigers tied the game on 5-yard rushing touchdown by Newton.  The two teams combined for 34 points in the second quarter.  Auburn scored two touchdowns, one on a 4-yard run by Mario Fannin and the other on 13-yard run by Onterrio McCalebb.  Wes Byrum kicked two field goals in the period, including a 26-yarder on the first half's final play to give the Tigers a 27–21 lead.
+
+Wilson, the Razorbacks' back-up quarterback, connected on touchdown passes of 37 and 24 yards in the third quarter, while Byrum kicked a 28-yard field goal and Newton rushed for a 1-yard touchdown, making the score 37–35 in favor of Auburn at the end of the 3rd quarter.  Newton's touchdown was set up by a 99-yard kick-off return by McCalebb.
+
+Arkansas went ahead 43–37 less than a minute into the fourth quarter, but Auburn went ahead for good when Newton completed a 15-yard touchdown pass to wide receiver Emory Blake with 11:44 left in the game, making the score 44–43.  The Tigers' defense was responsible for their final three touchdowns.  Zac Ethridge returned an Arkansas fumble 47 yards for a touchdown.  On Arkansas' next possession, linebacker Josh Bynes intercepted a Tyler Wilson pass and returned it to the Arkansas 7-yard line.  Two plays later, Newton scored on a three-yard rush, making the score 58–43.  Three plays later, Bynes intercepted another pass by Wilson.  The Tigers wrapped up the scoring on a 38-yard run by freshman running back Michael Dyer.
+{{Clear}}
+
+====LSU====
+{{See also|2010 LSU Tigers football team|Tiger Bowl}}
+{{AFB game box start
+|Title= '''LSU at Auburn'''
+|Visitor= #6 LSU
+|V1= 3
+|V2= 7
+|V3= 0
+|V4= 7
+|Host=''' #4 Auburn'''
+|H1= 7
+|H2= 3
+|H3= 7
+|H4= 7
+|Location= Auburn, Alabama
+|StartTime= 2:40 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:25
+|Attendance= 87,451
+|Weather= 77°, Sunny
+|Referee= Tom Ritter
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sidelines)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+Onterrio McCalebb scored a touchdown on a 70-yard run with 5:05 remaining in the game to give Auburn a 24–17 victory over LSU.  The Tigers gained 526 yards on offense against the vaunted LSU defense, including 440 yards rushing.  Cam Newton scored two touchdowns and rushed for 217 yards and two touchdowns, while Michael Dyer rushed for 100 yards.  The Auburn defense, who gave up 566 yards against Arkansas the previous week, held the Bayou Bengals to just 243 yards on offense.
+
+Newton's 217 rushing yards enabled him to eclipse the SEC record for most rushing yards by a quarterback, set by Auburn's [[Jimmy Sidle]] in 1963.
+{{Clear}}
+
+====Ole Miss====
+{{See also|2010 Ole Miss Rebels football team|Auburn–Ole Miss football rivalry}}
+{{AFB game box start
+|Title= '''Auburn at Ole Miss'''
+|Visitor= '''#1 Auburn'''
+|V1= 14
+|V2= 20
+|V3= 10
+|V4= 7
+|Host= Ole Miss
+|H1= 14
+|H2= 3
+|H3= 0
+|H4= 14
+|Location= Oxford, Mississippi
+|StartTime= 5:00 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:20
+|Attendance= 61,474
+|Weather= 68°; Fair
+|Referee= Matt Moore
+|TVAnnouncers= Mark Jones (play-by-play), Bob Davie (color), Quint Kessenich (sidelines)
+|TVStation= ESPN2
+}}
+{{AFB game box end}}
+
+Cam Newton was held to only 45 rushing yards on 11 attempts, but he threw for 209 yards and caught a 20-yard touchdown pass from Kodi Burns as Auburn easily defeated Ole Miss 51–31.  Freshman tailback Mike Dyer ran for 180 yards and one touchdown and Onterrio McCalebb ran for another 99 yards, including a 68-yard touchdown run as the Tigers improved their record to 9–0 overall and 6–0 in [[Southeastern Conference|SEC]] play.
+
+The Tigers, ranked #1 in the [[Bowl Championship Series|BCS]] standings for the first time ever and carrying their first #1 ranking in a major poll since 1985, scored more points against the Rebels than they had in any of their 34 previous meetings.  The win also ended a three-week streak that saw the #1 ranked team in either the wire service polls or the BCS standings lose on the road.
+{{Clear}}
+
+====Chattanooga====
+{{See also|2010 Chattanooga Mocs football team}}
+{{AFB game box start
+|Title= '''Chattanooga at Auburn'''<br />([[Homecoming game]])
+|Visitor= Chattanooga
+|V1=0 
+|V2= 14
+|V3= 7
+|V4= 3
+|Host= '''#2 Auburn'''
+|H1= 27
+|H2= 21
+|H3= 7
+|H4= 7
+|Location= Auburn, Alabama
+|StartTime= 12:05 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:05
+|Attendance= 87,451
+|Weather= 48°; Sunny
+|Referee= Ken Williamson
+|TVAnnouncers= [[Andy Burcham]] (play-by-play), [[Reggie Slack]] (color)
+|TVStation=[[Pay-Per-View|PPV]]
+}}
+{{AFB game box end}}
+
+Auburn scored 48 points in the first half—one point short of the school record—to coast to an easy Homecoming victory over Chattanooga.  Quarterback Cam Newton passed for a career-best 317 yards and threw four touchdown passes, all before halftime as the Tigers improved their record to 10–0.
+
+Auburn totaled 624 yards on offense in defeating the [[Football Championship Subdivision|FCS]] Mocs for the 21st time in as many meetings between the two schools in a series that was first contested in 1925.  The Tigers' rushing attack was led by Mario Fannin, who gained 96 yards on 12 carries, and Michael Dyer, who gained 76 yards on just four carries.
+{{Clear}}
+
+====Georgia====
+{{See also|2010 Georgia Bulldogs football team|Deep South's Oldest Rivalry}}
+{{AFB game box start
+|Title= '''Georgia at Auburn'''
+|Visitor= Georgia
+|V1= 21
+|V2= 0
+|V3= 10
+|V4= 0
+|Host= '''#2 Auburn'''
+|H1= 7
+|H2= 14
+|H3= 14
+|H4= 14
+|Location= Auburn, Alabama
+|StartTime= 2:46 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:39
+|Attendance= 87,451
+|Weather= 68°, Sunny
+|Referee= Hubert Owens
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sidelines)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+In the 114th renewal of the Deep South's Oldest Rivalry, Auburn defeated Georgia 49–31.  The Bulldogs led 21–7 at the end of the first quarter thanks to three [[touchdown]] passes by [[Redshirt (college sports)|redshirt]] [[freshman]] [[quarterback]] [[Aaron Murray]], but Auburn fought back to tie the game at 21–21 on an 18-yard touchdown pass from [[Cameron Newton|Cam Newton]] to [[tight end]] Philip Lutzenkirchen with 51 seconds remaining in the first half.
+
+The Tigers began the third quarter by recovering an onsides kick.  Senior kicker Wes Byrum recovered his own kick at the Auburn 41-yard line.  Nine plays later, Onterrio McCalebb rushed two yards for a touchdown, and Auburn went ahead 28–21.  It was the first time Auburn had led in the game since the Bulldogs tied the game near the midway point of the first quarter.  Auburn's lead was short-lived, as the Bulldogs tied the game at 28–28 six plays later on seven-yard run by Washaun Ealey.
+
+The Tigers went ahead for good on the ensuing drive.  The Tigers began at their own 19-yard line, and on the first play from scrimmage, McCalebb rushed for 48 yards to the Georgia 33-yard line.  Four successive runs by freshman tailback Michael Dyer and a one-yard run by Newton gave the Tigers a first and goal opportunity at the Bulldogs 4-yard line.  McCalebb scored his third touchdown of the day, and the Tigers went ahead 35–31.  The Bulldogs finished their scoring for the day on 28-yard [[Field goal (American and Canadian football)|field goal]] on the final play of the third quarter, but the Tigers added two more touchdowns in the fourth quarter.
+
+As it had been throughout much of the season, the Auburn offense was led by quarterback Cam Newton.  He passed for 148 yards and rushed for 151 yards.  The Tigers' victory ended a four-game losing streak against the Bulldogs.
+{{Clear}}
+
+====Alabama====
+{{See also|2010 Alabama Crimson Tide football team|Iron Bowl}}
+{{AFB game box start
+|Title= '''Auburn at Alabama'''
+|Visitor= '''#2 Auburn'''
+|V1= 0
+|V2= 7
+|V3= 14
+|V4= 7
+|Host= #9 Alabama
+|H1= 21
+|H2= 3
+|H3= 3
+|H4= 0
+|Location= Tuscaloosa, Alabama
+|StartTime= 1:41 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:29
+|Attendance= 101,821
+|Weather= 44°; Cloudy
+|Referee= Tom Ritter
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sidelines)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+Down 0–24 in the second quarter, Auburn rallied to defeat Alabama 28–27 in the 75th edition of the [[Iron Bowl]] at [[Bryant–Denny Stadium]].  Quarterback [[Cameron Newton|Cam Newton]] threw for three touchdown passes and rushed for another touchdown in the biggest comeback in Auburn football history.
+
+Alabama, the 2009 [[Bowl Championship Series|BCS]] National Champion, came into the game with a 9–2 record.  The [[Alabama Crimson Tide|Crimson Tide]] went ahead 7–0 with 11:34 to go in the first quarter on a 9-yard touchdown rush by [[Mark Ingram II]], the 2009 [[Heisman Trophy]] winner.  Auburn was forced to punt the ball back to Alabama after three plays, and the host team took possession at their own 19-yard line.  Two plays later, senior [[quarterback]] [[Greg McElroy]] completed a 68-yard touchdown pass to [[wide receiver]] [[Julio Jones]], and the Crimson Tide led 14–0 less than seven minutes into the game.  Alabama added to their lead when McElroy completed his second touchdown pass of the first quarter, this time a 12-yard pass to Darius Hanks, and they led 21–0 with 1:53 remaining in the first quarter.
+
+Early in the second quarter, the Crimson Tide threatened to score again, but Auburn's Antione Carter forced Mark Ingram II to fumble the ball away as Ingram was running towards an apparent touchdown.  The ball rolled towards the Auburn endzone, and the Tigers' Demond Washington recovered it in the endzone for a [[touchback]], but the Tigers' offense could not move the ball.  Alabama went back on offense, but their drive stalled out at the Auburn 3-yard line.  After Jeremy Shelley's 20-yard field goal, the Crimson Tide lead 24–0 midway through the second quarter.  The Tigers' offense finally got on track, and Cam Newton completed a 36-yard touchdown pass to Emory Blake, cutting the Tide's lead to 24–7 at halftime.
+
+On Auburn's second play from scrimmage to begin the third quarter, Newton completed a 70-yard touchdown pass to Terrell Zachery, making the score 24–14 just 56 seconds into the second half.  The Tigers pulled to within three points with 4:25 remaining in the third quarter when Newton rushed for a 1-yard touchdown.  Alabama's final scoring play of the day was a 32-yard field goal by Shelley, making the score 27–21.
+
+The Tigers went ahead with 11:48 remaining in the game.  Newton threw a 7-yard touchdown pass to [[tight end]] Philip Lutzenkirchen.  Never in Auburn's football history had the Tigers come back from a 24-point deficit to win a game, and never had Alabama led in a game by 24 points and lost a game.
+
+The CBS telecast of this game earned a 7.5 [[Nielsen ratings|rating]], the highest for any game of the 2010 college football season through week 13.<ref name="Rating">{{Cite news |date=November 27, 2010 |title=Auburn-Alabama pulls biggest college football TV rating of year |url=http://content.usatoday.com/communities/gameon/post/2010/11/auburn-alabama-iron-bowl-tv-ratings/1 |access-date=December 3, 2010 |work=[[USA Today]]}}</ref>
+{{Clear}}
+
+====South Carolina (SEC Championship Game)====
+{{AFB game box start
+|Title= '''Auburn vs. South Carolina'''<br />([[SEC Championship Game]])
+|Visitor= '''#1 Auburn'''
+|V1= 21
+|V2= 7
+|V3= 14
+|V4= 14
+|Host= #18 South Carolina
+|H1= 7
+|H2= 7
+|H3= 0
+|H4= 3
+|Location= Atlanta, Georgia
+|StartTime= 3:11 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:35
+|Attendance= 75,802
+|Weather= Indoors
+|Referee= Matt Moore
+|TVAnnouncers= Verne Lundquist (play-by-play), Gary Danielson (color), Tracy Wolfson (sidelines)
+|TVStation= CBS
+}}
+{{AFB game box end}}
+
+{{See also|2010 South Carolina Gamecocks football team|2010 SEC Championship Game}}
+
+Auburn defeated South Carolina in the SEC Championship game by a score of 56 to 17.  This was the most points scored in the history of the championship game and the largest margin of victory.
+
+As it had been through the previous twelve games of the season, the Auburn offense was led by quarterback Cam Newton, who threw for a career-best 335 yards.  Newton threw four touchdown passes and ran for two more touchdowns as the Tigers tied the school record for most wins in a season with their 13th victory.  The Tigers went ahead on just their fourth play from scrimmage, a 12-yard pass from Newton to Onterrio McCalebb.  The highlight of the opening drive was a 62-yard pass from Newton to Darvin Adams.  The Gamecocks came back to tie the game on a 25-yard touchdown pass from [[Stephen Garcia]] to Patrick DiMarco.  However, Auburn scored on their next two possessions to lead 21–7 at the end of the first quarter.
+
+There was no scoring in the second quarter until South Carolina cut the Auburn lead to 21–14 with 16 seconds remaining in the period.  Garcia threw a 1-yard touchdown pass to wide receiver Alshon Jeffery.  The Tigers returned the ensuing kickoff to their own 41-yard line.  On their first play Newton threw an 8-yard pass to Emory Blake, then Newton threw a [[Hail Mary pass]] towards the Gamecocks end zone that was deflected by a Carolina defender and caught by Adams for an improbable 51-yard touchdown pass on the last play of the first half, making the score 28–14.
+
+The Tigers scored two touchdowns in the third quarter.  The first was on a 1-yard run by Newton with 7:56 remaining in the period.  On the Gamecocks' next possession, Auburn's T'Sharvan Bell intercepted a Garcia pass and returned it 10 yards for a touchdown, making the score 42–14 in Auburn's favor and essentially putting the game out of reach.
+
+The Tigers set several SEC Championship game offensive records in the victory.  The 56 points easily eclipsed the previous mark held by the 1996 Florida team, who scored 45 points.  Newton's 408 total yards (335 passing, 73 rushing) was the most total yards gained by an individual, and Darvin Adams' 217 receiving yards was also a record.
+{{Clear}}
+
+====Oregon (BCS National Championship Game)====
+{{AFB game box start
+|Title= '''Oregon vs. Auburn'''<br />([[BCS National Championship Game]])
+|Visitor= #2 Oregon
+|V1= 0
+|V2= 11
+|V3= 0
+|V4= 8
+|Host='''#1 Auburn'''
+|H1= 0
+|H2= 16
+|H3= 3
+|H4= 3
+|Location= [[Glendale, Arizona]]
+|StartTime= 7:38 p.m.
+|TimeZone= CT
+|ElapsedTime= 3:34
+|Attendance= 78,603
+|Weather= Indoors
+|Referee= Bill LeMonnier
+|TVAnnouncers= Brent Musburger (play-by-play), Kirk Herbstreit (color), Erin Andrews & [[Tom Rinaldi]] (sidelines)
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+
+{{See also|2010 Oregon Ducks football team|2011 BCS National Championship Game}}
+
+This was the first meeting between the two schools.  Coming into the game, Auburn had a 5–3 record against Pac-10 teams while Oregon was 4–4 against the SEC.  The game was expected be a high-scoring shootout between two high-powered offenses, and while the teams combined for nearly 1,000 yards of total offense, both teams amassed their second-lowest point totals for the 2010 season.
+
+After a scoreless first quarter, Oregon went ahead 3–0 early in the second quarter on a 26-yard [[Field goal (American and Canadian football)|field goal]] by Rob Beard.  On their next offensive possession, Auburn went ahead 7–3. [[Heisman Trophy]] winner [[Cam Newton]] completed a 35-yard [[touchdown]] [[Forward pass|pass]] to former [[quarterback]] [[Kodi Burns]] and a successful [[Point after touchdown|PAT]] kick by Wes Byrum with 12:00 remaining in the first half.  Oregon quickly retook the lead, scoring on 8-yard touchdown pass from [[Darron Thomas]] to [[LaMichael James]] and a [[two-point conversion]] run by Beard, the kicker, making the score 11–7 in favor of the Ducks with 10:58 remaining in the first half.
+
+The Tigers cut the deficit to two points when Mike Blanc tackled James in the end zone for a [[Safety (gridiron football score)|safety]] with 3:26 remaining in the half, making the score 11–9.  They took the lead on a 30-yard touchdown pass from Newton to Emory Blake with 1:47 left in the first half.  Byrum's successful PAT made the score 16–11.
+
+The only score in the third quarter came on a 28-yard field goal by Byrum.  Auburn held onto its eight-point lead until Oregon's LaMichael James caught a two-yard touchdown pass from Darron Thomas with 2:33 remaining in the fourth quarter and another successful two-point conversion tied the score at 19–19.  Senior kicker Wes Byrum kicked a 19-yard field goal as time expired to give Auburn its first [[BCS National Championship]], its second [[College football national championships in NCAA Division I FBS|national championship]] officially recognized by Auburn.
+
+RB [[Michael Dyer]] and DT [[Nick Fairley]] were voted offensive and defensive most-valuable-player respectively. 
+{{Clear}}
+
+==Rankings==
+{{See also|2010 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS football rankings
+| finalpollweek = 15
+| AP_pre = 22
+| AP_1 = 21
+| AP_2 = 16
+| AP_3 = 17
+| AP_4 = 10
+| AP_5 = 8
+| AP_6 = 7
+| AP_7 = 5
+| AP_8 = 3 <small>(3)</small>
+| AP_9 = 3 <small>(2)</small>
+| AP_10 = 2 <small>(2)</small>
+| AP_11 = 2 <small>(12)</small>
+| AP_12 = 2 <small>(13)</small>
+| AP_13 = 2 <small>(23)</small>
+| AP_14 = 1 <small>(36)</small>
+| AP_15 = 1 <small>(56)</small>
+| coaches_pre = 23
+| coaches_1 = 20
+| coaches_2 = 15
+| coaches_3 = 14
+| coaches_4 = 11
+| coaches_5 = 8
+| coaches_6 = 7
+| coaches_7 = 5 <small>(1)</small>
+| coaches_8 = 3 <small>(3)</small>
+| coaches_9 = 2 <small>(4)</small>
+| coaches_10 = 2 <small>(4)</small>
+| coaches_11 = 2 <small>(6)</small>
+| coaches_12 = 2 <small>(4)</small>
+| coaches_13 = 2 <small>(10)</small>
+| coaches_14 = 2 <small>(24)</small>
+| coaches_15 = 1 <small>(56)</small>
+| harrisfirstweek = 6
+| harris_6 = 7
+| harris_7 = 5
+| harris_8 = 3 <small>(6)</small>
+| harris_9 = 2 <small>(10)</small>
+| harris_10 = 2 <small>(7)</small>
+| harris_11 = 2 <small>(35)</small>
+| harris_12 = 2 <small>(31)</small>
+| harris_13 = 2 <small>(42)</small>
+| harris_14 = 1 <small>(75)</small>
+| bcsfirstweek = 7
+| bcs_7 = 4
+| bcs_8 = 1
+| bcs_9 = 2
+| bcs_10 = 2
+| bcs_11 = 2
+| bcs_12 = 2
+| bcs_13 = 1
+| bcs_14 = 1
+}}
+
+==NFL draft==
+'''1st Round, 1st Overall Pick''' by the [[Carolina Panthers]]—Jr. QB [[Cam Newton]]
+
+'''1st Round, 13th Overall Pick''' by the [[Detroit Lions]]—Jr. DT [[Nick Fairley]]
+
+'''7th Round, 212th Overall Pick''' by the [[Tennessee Titans]]—Sr. DT [[Zach Clayton]]
+
+'''7th Round, 244th Overall Pick''' by the [[Carolina Panthers]]—Sr. OT [[Lee Ziemba]]
+
+<ref>{{Cite web |title=2011 NFL Draft Listing |url=https://www.pro-football-reference.com/years/2011/draft.htm |access-date=2024-11-22 |website=Pro-Football-Reference.com |language=en}}</ref>
+
+Undrafted Free Agents:
+*[[Darvin Adams]], WR, [[Carolina Panthers]]
+*Mike Berry, OL  [[New England Patriots]]
+*Mike Blanc, DL, [[San Diego Chargers]]
+*[[Josh Bynes]], LB, [[Baltimore Ravens]]
+*Wes Byrum, K, [[Seattle Seahawks]]
+*[[Zac Etheridge]], S, [[Oakland Raiders]]
+*[[Mario Fannin]], RB, [[Denver Broncos]]
+*[[Ryan Pugh]], OL, [[Carolina Panthers]]
+<ref name="i701">{{cite web | title=Team-by-team undrafted free-agent signings | website=NFL.com | date=2011-07-26 | url=https://www.nfl.com/news/team-by-team-undrafted-free-agent-signings-09000d5d820fa765 | access-date=2024-12-29}}</ref>
+
+==Notes==
+* The Tigers finished the season on top of the conference in scoring offense (42.7 points per game), rushing offense (287.2 yards per game) and total offense (497.7 yards per game). Auburn also led the conference in pass efficiency (174 of 261 passes, 6 interceptions, 66.7%, 29 touchdowns), third-down conversions (77 of 145, 53.1%) and first downs (316 or 24.3 per game).
+
+==References==
+{{Reflist}}
+
+==Further reading==
+* {{cite web|first=Lars|last=Anderson|title=Alabama: State Of The Rivalry: Auburn's national title stirred no Crimson pride in neighboring Tuscaloosa|date=January 24, 2011|publisher=Sports Illustrated|url=http://sportsillustrated.cnn.com/vault/article/magazine/MAG1180929/index.htm|archive-url=https://web.archive.org/web/20110122043038/http://sportsillustrated.cnn.com/vault/article/magazine/MAG1180929/index.htm|url-status=dead|archive-date=January 22, 2011|access-date=January 19, 2011}}
+
+{{2010 Auburn Tigers football navbox}}
+{{Auburn Tigers football navbox}}
+{{Southeastern Conference football champions}}
+{{College football national champion (championship game era) navbox}}
+
+[[Category:2010 Southeastern Conference football season|Auburn]]
+[[Category:Auburn Tigers football seasons]]
+[[Category:BCS National Champions]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2010 in sports in Alabama|Auburn Tigers football]]

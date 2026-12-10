@@ -1,0 +1,1311 @@
+season,espn_id,team,conference,wins,losses,conf_wins,conf_losses
+2016,2005,Air Force,Mountain West Conference,10,3,5,3
+2016,2006,Akron,Mid-American Conference,5,7,3,5
+2016,333,Alabama,Southeastern Conference,14,1,8,0
+2016,2026,Appalachian State,Sun Belt Conference,10,3,7,1
+2016,12,Arizona,Pac-12 Conference,3,9,1,8
+2016,9,Arizona State,Pac-12 Conference,5,7,2,7
+2016,8,Arkansas,Southeastern Conference,7,6,3,5
+2016,2032,Arkansas State,Sun Belt Conference,8,5,7,1
+2016,349,Army,FBS Independents,8,5,0,0
+2016,2,Auburn,Southeastern Conference,8,5,5,3
+2016,252,BYU,FBS Independents,9,4,1,0
+2016,2050,Ball State,Mid-American Conference,4,8,1,7
+2016,239,Baylor,Big 12 Conference,7,6,3,6
+2016,68,Boise State,Mountain West Conference,10,3,6,2
+2016,103,Boston College,Atlantic Coast Conference,7,6,2,6
+2016,189,Bowling Green,Mid-American Conference,4,8,3,5
+2016,2084,Buffalo,Mid-American Conference,2,10,1,7
+2016,25,California,Pac-12 Conference,5,7,3,6
+2016,2117,Central Michigan,Mid-American Conference,6,7,3,5
+2016,2429,Charlotte,Conference USA,4,8,3,5
+2016,2132,Cincinnati,American Conference,4,8,1,7
+2016,228,Clemson,Atlantic Coast Conference,14,1,7,1
+2016,38,Colorado,Pac-12 Conference,10,4,8,1
+2016,36,Colorado State,Mountain West Conference,7,6,5,3
+2016,41,Connecticut,American Conference,3,9,1,7
+2016,150,Duke,Atlantic Coast Conference,4,8,1,7
+2016,151,East Carolina,American Conference,3,9,1,7
+2016,2199,Eastern Michigan,Mid-American Conference,7,6,4,4
+2016,57,Florida,Southeastern Conference,9,4,6,2
+2016,2226,Florida Atlantic,Conference USA,3,9,2,6
+2016,2229,Florida Intl,Conference USA,4,8,4,4
+2016,52,Florida State,Atlantic Coast Conference,10,3,5,3
+2016,278,Fresno State,Mountain West Conference,1,11,0,8
+2016,61,Georgia,Southeastern Conference,8,5,4,4
+2016,290,Georgia Southern,Sun Belt Conference,5,7,4,4
+2016,2247,Georgia State,Sun Belt Conference,3,9,2,6
+2016,59,Georgia Tech,Atlantic Coast Conference,9,4,4,4
+2016,62,Hawai'i,Mountain West Conference,7,7,4,4
+2016,248,Houston,American Conference,9,4,5,3
+2016,70,Idaho,Sun Belt Conference,9,4,6,2
+2016,356,Illinois,Big Ten Conference,3,9,2,7
+2016,84,Indiana,Big Ten Conference,6,7,4,5
+2016,2294,Iowa,Big Ten Conference,8,5,6,3
+2016,66,Iowa State,Big 12 Conference,3,9,2,7
+2016,2305,Kansas,Big 12 Conference,2,10,1,8
+2016,2306,Kansas State,Big 12 Conference,9,4,6,3
+2016,2309,Kent State,Mid-American Conference,3,9,2,6
+2016,96,Kentucky,Southeastern Conference,7,6,4,4
+2016,99,LSU,Southeastern Conference,8,4,5,3
+2016,309,Louisiana,Sun Belt Conference,6,7,5,3
+2016,2433,Louisiana Monroe,Sun Belt Conference,4,8,3,5
+2016,2348,Louisiana Tech,Conference USA,9,5,6,2
+2016,97,Louisville,Atlantic Coast Conference,9,4,7,1
+2016,276,Marshall,Conference USA,3,9,2,6
+2016,120,Maryland,Big Ten Conference,6,7,3,6
+2016,113,Massachusetts,FBS Independents,2,10,0,1
+2016,235,Memphis,American Conference,8,5,5,3
+2016,2390,Miami,Atlantic Coast Conference,9,4,5,3
+2016,193,Miami (OH),Mid-American Conference,6,7,6,2
+2016,130,Michigan,Big Ten Conference,10,3,7,2
+2016,127,Michigan State,Big Ten Conference,3,9,1,8
+2016,2393,Middle Tennessee,Conference USA,8,5,5,3
+2016,135,Minnesota,Big Ten Conference,9,4,5,4
+2016,344,Mississippi State,Southeastern Conference,6,7,3,5
+2016,142,Missouri,Southeastern Conference,4,8,2,6
+2016,152,NC State,Atlantic Coast Conference,7,6,3,5
+2016,2426,Navy,American Conference,9,5,7,1
+2016,158,Nebraska,Big Ten Conference,9,4,6,3
+2016,2440,Nevada,Mountain West Conference,5,7,3,5
+2016,167,New Mexico,Mountain West Conference,9,4,6,2
+2016,166,New Mexico State,Sun Belt Conference,3,9,2,6
+2016,153,North Carolina,Atlantic Coast Conference,8,5,5,3
+2016,249,North Texas,Conference USA,5,8,3,5
+2016,2459,Northern Illinois,Mid-American Conference,5,7,5,3
+2016,77,Northwestern,Big Ten Conference,7,6,5,4
+2016,87,Notre Dame,FBS Independents,4,8,0,0
+2016,195,Ohio,Mid-American Conference,8,6,6,2
+2016,194,Ohio State,Big Ten Conference,11,2,8,1
+2016,201,Oklahoma,Big 12 Conference,11,2,9,0
+2016,197,Oklahoma State,Big 12 Conference,10,3,7,2
+2016,295,Old Dominion,Conference USA,10,3,7,1
+2016,145,Ole Miss,Southeastern Conference,5,7,2,6
+2016,2483,Oregon,Pac-12 Conference,4,8,2,7
+2016,204,Oregon State,Pac-12 Conference,4,8,3,6
+2016,213,Penn State,Big Ten Conference,11,3,8,1
+2016,221,Pittsburgh,Atlantic Coast Conference,8,5,5,3
+2016,2509,Purdue,Big Ten Conference,3,9,1,8
+2016,242,Rice,Conference USA,3,9,2,6
+2016,164,Rutgers,Big Ten Conference,2,10,0,9
+2016,2567,SMU,American Conference,5,7,3,5
+2016,21,San Diego State,Mountain West Conference,11,3,6,2
+2016,23,San Jose State,Mountain West Conference,4,8,3,5
+2016,6,South Alabama,Sun Belt Conference,6,7,2,6
+2016,2579,South Carolina,Southeastern Conference,6,7,3,5
+2016,58,South Florida,American Conference,11,2,7,1
+2016,2572,Southern Mississippi,Conference USA,7,6,4,4
+2016,24,Stanford,Pac-12 Conference,10,3,6,3
+2016,183,Syracuse,Atlantic Coast Conference,4,8,2,6
+2016,2628,TCU,Big 12 Conference,6,7,4,5
+2016,218,Temple,American Conference,10,4,7,1
+2016,2633,Tennessee,Southeastern Conference,9,4,4,4
+2016,251,Texas,Big 12 Conference,5,7,3,6
+2016,245,Texas A&M,Southeastern Conference,8,5,4,4
+2016,326,Texas State,Sun Belt Conference,2,10,0,8
+2016,2641,Texas Tech,Big 12 Conference,5,7,3,6
+2016,2649,Toledo,Mid-American Conference,9,4,6,2
+2016,2653,Troy,Sun Belt Conference,10,3,6,2
+2016,2655,Tulane,American Conference,4,8,1,7
+2016,202,Tulsa,American Conference,10,3,6,2
+2016,2116,UCF,American Conference,6,7,4,4
+2016,26,UCLA,Pac-12 Conference,4,8,2,7
+2016,2439,UNLV,Mountain West Conference,4,8,3,5
+2016,30,USC,Pac-12 Conference,10,3,7,2
+2016,2636,UT San Antonio,Conference USA,6,7,5,3
+2016,2638,UTEP,Conference USA,4,8,2,6
+2016,254,Utah,Pac-12 Conference,9,4,5,4
+2016,328,Utah State,Mountain West Conference,3,9,1,7
+2016,238,Vanderbilt,Southeastern Conference,6,7,3,5
+2016,258,Virginia,Atlantic Coast Conference,2,10,1,7
+2016,259,Virginia Tech,Atlantic Coast Conference,10,4,6,2
+2016,154,Wake Forest,Atlantic Coast Conference,7,6,3,5
+2016,264,Washington,Pac-12 Conference,12,2,8,1
+2016,265,Washington State,Pac-12 Conference,8,5,7,2
+2016,277,West Virginia,Big 12 Conference,10,3,7,2
+2016,98,Western Kentucky,Conference USA,11,3,7,1
+2016,2711,Western Michigan,Mid-American Conference,13,1,8,0
+2016,275,Wisconsin,Big Ten Conference,11,3,7,2
+2016,2751,Wyoming,Mountain West Conference,8,6,6,2
+2017,2005,Air Force,Mountain West Conference,5,7,4,4
+2017,2006,Akron,Mid-American Conference,7,7,6,2
+2017,333,Alabama,Southeastern Conference,13,1,7,1
+2017,2026,Appalachian State,Sun Belt Conference,9,4,7,1
+2017,12,Arizona,Pac-12 Conference,7,6,5,4
+2017,9,Arizona State,Pac-12 Conference,7,6,6,3
+2017,8,Arkansas,Southeastern Conference,4,8,1,7
+2017,2032,Arkansas State,Sun Belt Conference,7,5,6,2
+2017,349,Army,FBS Independents,10,3,0,0
+2017,2,Auburn,Southeastern Conference,10,4,7,1
+2017,252,BYU,FBS Independents,4,9,0,0
+2017,2050,Ball State,Mid-American Conference,2,10,0,8
+2017,239,Baylor,Big 12 Conference,1,11,1,8
+2017,68,Boise State,Mountain West Conference,11,3,7,1
+2017,103,Boston College,Atlantic Coast Conference,7,6,4,4
+2017,189,Bowling Green,Mid-American Conference,2,10,2,6
+2017,2084,Buffalo,Mid-American Conference,6,6,4,4
+2017,25,California,Pac-12 Conference,5,7,2,7
+2017,2117,Central Michigan,Mid-American Conference,8,5,6,2
+2017,2429,Charlotte,Conference USA,1,11,1,7
+2017,2132,Cincinnati,American Conference,4,8,2,6
+2017,228,Clemson,Atlantic Coast Conference,12,2,7,1
+2017,324,Coastal Carolina,Sun Belt Conference,3,9,2,6
+2017,38,Colorado,Pac-12 Conference,5,7,2,7
+2017,36,Colorado State,Mountain West Conference,7,6,5,3
+2017,150,Duke,Atlantic Coast Conference,7,6,3,5
+2017,151,East Carolina,American Conference,3,9,2,6
+2017,2199,Eastern Michigan,Mid-American Conference,5,7,3,5
+2017,57,Florida,Southeastern Conference,4,7,3,5
+2017,2226,Florida Atlantic,Conference USA,11,3,8,0
+2017,2229,Florida Intl,Conference USA,8,5,5,3
+2017,52,Florida State,Atlantic Coast Conference,7,6,3,5
+2017,278,Fresno State,Mountain West Conference,10,4,7,1
+2017,61,Georgia,Southeastern Conference,13,2,7,1
+2017,290,Georgia Southern,Sun Belt Conference,2,10,2,6
+2017,2247,Georgia State,Sun Belt Conference,7,5,5,3
+2017,59,Georgia Tech,Atlantic Coast Conference,5,6,4,4
+2017,62,Hawai'i,Mountain West Conference,3,9,1,7
+2017,248,Houston,American Conference,7,5,5,3
+2017,70,Idaho,Sun Belt Conference,4,8,3,5
+2017,356,Illinois,Big Ten Conference,2,10,0,9
+2017,84,Indiana,Big Ten Conference,5,7,2,7
+2017,2294,Iowa,Big Ten Conference,8,5,4,5
+2017,66,Iowa State,Big 12 Conference,8,5,5,4
+2017,2305,Kansas,Big 12 Conference,1,11,0,9
+2017,2306,Kansas State,Big 12 Conference,8,5,5,4
+2017,2309,Kent State,Mid-American Conference,2,10,1,7
+2017,96,Kentucky,Southeastern Conference,7,6,4,4
+2017,99,LSU,Southeastern Conference,9,4,6,2
+2017,309,Louisiana,Sun Belt Conference,5,7,4,4
+2017,2433,Louisiana Monroe,Sun Belt Conference,4,8,4,4
+2017,2348,Louisiana Tech,Conference USA,7,6,4,4
+2017,97,Louisville,Atlantic Coast Conference,8,5,4,4
+2017,276,Marshall,Conference USA,8,5,4,4
+2017,120,Maryland,Big Ten Conference,4,8,2,7
+2017,113,Massachusetts,FBS Independents,4,8,0,0
+2017,235,Memphis,American Conference,10,3,7,1
+2017,2390,Miami,Atlantic Coast Conference,10,3,7,1
+2017,193,Miami (OH),Mid-American Conference,5,7,4,4
+2017,130,Michigan,Big Ten Conference,8,5,5,4
+2017,127,Michigan State,Big Ten Conference,10,3,7,2
+2017,2393,Middle Tennessee,Conference USA,7,6,4,4
+2017,135,Minnesota,Big Ten Conference,5,7,2,7
+2017,344,Mississippi State,Southeastern Conference,9,4,4,4
+2017,142,Missouri,Southeastern Conference,7,6,4,4
+2017,152,NC State,Atlantic Coast Conference,9,4,6,2
+2017,2426,Navy,American Conference,7,6,4,4
+2017,158,Nebraska,Big Ten Conference,4,8,3,6
+2017,2440,Nevada,Mountain West Conference,3,9,3,5
+2017,167,New Mexico,Mountain West Conference,3,9,1,7
+2017,166,New Mexico State,Sun Belt Conference,7,6,4,4
+2017,153,North Carolina,Atlantic Coast Conference,3,9,1,7
+2017,249,North Texas,Conference USA,9,5,7,1
+2017,2459,Northern Illinois,Mid-American Conference,8,5,6,2
+2017,77,Northwestern,Big Ten Conference,10,3,7,2
+2017,87,Notre Dame,FBS Independents,10,3,0,0
+2017,195,Ohio,Mid-American Conference,9,4,5,3
+2017,194,Ohio State,Big Ten Conference,12,2,8,1
+2017,201,Oklahoma,Big 12 Conference,12,2,8,1
+2017,197,Oklahoma State,Big 12 Conference,10,3,6,3
+2017,295,Old Dominion,Conference USA,5,7,3,5
+2017,145,Ole Miss,Southeastern Conference,6,6,3,5
+2017,2483,Oregon,Pac-12 Conference,7,6,4,5
+2017,204,Oregon State,Pac-12 Conference,1,11,0,9
+2017,213,Penn State,Big Ten Conference,11,2,7,2
+2017,221,Pittsburgh,Atlantic Coast Conference,5,7,3,5
+2017,2509,Purdue,Big Ten Conference,7,6,4,5
+2017,242,Rice,Conference USA,1,11,1,7
+2017,164,Rutgers,Big Ten Conference,4,8,3,6
+2017,2567,SMU,American Conference,7,6,4,4
+2017,21,San Diego State,Mountain West Conference,10,3,6,2
+2017,23,San Jose State,Mountain West Conference,2,11,1,7
+2017,6,South Alabama,Sun Belt Conference,4,8,3,5
+2017,2579,South Carolina,Southeastern Conference,9,4,5,3
+2017,58,South Florida,American Conference,10,2,6,2
+2017,2572,Southern Mississippi,Conference USA,8,5,6,2
+2017,24,Stanford,Pac-12 Conference,9,5,7,2
+2017,183,Syracuse,Atlantic Coast Conference,4,8,2,6
+2017,2628,TCU,Big 12 Conference,11,3,7,2
+2017,218,Temple,American Conference,7,6,4,4
+2017,2633,Tennessee,Southeastern Conference,4,8,0,8
+2017,251,Texas,Big 12 Conference,7,6,5,4
+2017,245,Texas A&M,Southeastern Conference,7,6,4,4
+2017,326,Texas State,Sun Belt Conference,2,10,1,7
+2017,2641,Texas Tech,Big 12 Conference,6,7,3,6
+2017,2649,Toledo,Mid-American Conference,11,3,7,1
+2017,2653,Troy,Sun Belt Conference,11,2,7,1
+2017,2655,Tulane,American Conference,5,7,3,5
+2017,202,Tulsa,American Conference,2,10,1,7
+2017,5,UAB,Conference USA,8,5,6,2
+2017,2116,UCF,American Conference,13,0,8,0
+2017,26,UCLA,Pac-12 Conference,6,7,4,5
+2017,41,UConn,American Conference,3,9,2,6
+2017,2439,UNLV,Mountain West Conference,5,7,4,4
+2017,30,USC,Pac-12 Conference,11,3,8,1
+2017,2636,UT San Antonio,Conference USA,6,5,3,5
+2017,2638,UTEP,Conference USA,0,12,0,8
+2017,254,Utah,Pac-12 Conference,7,6,3,6
+2017,328,Utah State,Mountain West Conference,6,7,4,4
+2017,238,Vanderbilt,Southeastern Conference,5,7,1,7
+2017,258,Virginia,Atlantic Coast Conference,6,7,3,5
+2017,259,Virginia Tech,Atlantic Coast Conference,9,4,5,3
+2017,154,Wake Forest,Atlantic Coast Conference,8,5,4,4
+2017,264,Washington,Pac-12 Conference,10,3,7,2
+2017,265,Washington State,Pac-12 Conference,9,4,6,3
+2017,277,West Virginia,Big 12 Conference,7,6,5,4
+2017,98,Western Kentucky,Conference USA,6,7,4,4
+2017,2711,Western Michigan,Mid-American Conference,6,6,4,4
+2017,275,Wisconsin,Big Ten Conference,13,1,9,0
+2017,2751,Wyoming,Mountain West Conference,8,5,5,3
+2018,2005,Air Force,Mountain West Conference,5,7,3,5
+2018,2006,Akron,Mid-American Conference,4,8,2,6
+2018,333,Alabama,Southeastern Conference,14,1,8,0
+2018,2026,Appalachian State,Sun Belt Conference,11,2,7,1
+2018,12,Arizona,Pac-12 Conference,5,7,4,5
+2018,9,Arizona State,Pac-12 Conference,7,6,5,4
+2018,8,Arkansas,Southeastern Conference,2,10,0,8
+2018,2032,Arkansas State,Sun Belt Conference,8,5,5,3
+2018,349,Army,FBS Independents,11,2,0,0
+2018,2,Auburn,Southeastern Conference,8,5,3,5
+2018,252,BYU,FBS Independents,7,6,1,0
+2018,2050,Ball State,Mid-American Conference,4,8,3,5
+2018,239,Baylor,Big 12 Conference,7,6,4,5
+2018,68,Boise State,Mountain West Conference,10,3,7,1
+2018,103,Boston College,Atlantic Coast Conference,7,5,4,4
+2018,189,Bowling Green,Mid-American Conference,3,9,2,6
+2018,2084,Buffalo,Mid-American Conference,10,4,7,1
+2018,25,California,Pac-12 Conference,7,6,4,5
+2018,2117,Central Michigan,Mid-American Conference,1,11,0,8
+2018,2429,Charlotte,Conference USA,5,7,4,4
+2018,2132,Cincinnati,American Conference,11,2,6,2
+2018,228,Clemson,Atlantic Coast Conference,15,0,8,0
+2018,324,Coastal Carolina,Sun Belt Conference,5,7,2,6
+2018,38,Colorado,Pac-12 Conference,5,7,2,7
+2018,36,Colorado State,Mountain West Conference,3,9,2,6
+2018,150,Duke,Atlantic Coast Conference,8,5,3,5
+2018,151,East Carolina,American Conference,3,9,1,7
+2018,2199,Eastern Michigan,Mid-American Conference,7,6,5,3
+2018,57,Florida,Southeastern Conference,10,3,5,3
+2018,2226,Florida Atlantic,Conference USA,5,7,3,5
+2018,2229,Florida International,Conference USA,9,4,6,2
+2018,52,Florida State,Atlantic Coast Conference,5,7,3,5
+2018,278,Fresno State,Mountain West Conference,12,2,7,1
+2018,61,Georgia,Southeastern Conference,11,3,7,1
+2018,290,Georgia Southern,Sun Belt Conference,10,3,6,2
+2018,2247,Georgia State,Sun Belt Conference,2,10,1,7
+2018,59,Georgia Tech,Atlantic Coast Conference,7,6,5,3
+2018,62,Hawai'i,Mountain West Conference,8,6,5,3
+2018,248,Houston,American Conference,8,5,5,3
+2018,356,Illinois,Big Ten Conference,4,8,2,7
+2018,84,Indiana,Big Ten Conference,5,7,2,7
+2018,2294,Iowa,Big Ten Conference,9,4,5,4
+2018,66,Iowa State,Big 12 Conference,8,5,6,3
+2018,2305,Kansas,Big 12 Conference,3,9,1,8
+2018,2306,Kansas State,Big 12 Conference,5,7,3,6
+2018,2309,Kent State,Mid-American Conference,2,10,1,7
+2018,96,Kentucky,Southeastern Conference,10,3,5,3
+2018,99,LSU,Southeastern Conference,10,3,5,3
+2018,2335,Liberty,FBS Independents,6,6,0,0
+2018,309,Louisiana,Sun Belt Conference,7,7,5,3
+2018,2348,Louisiana Tech,Conference USA,8,5,5,3
+2018,97,Louisville,Atlantic Coast Conference,2,10,0,8
+2018,276,Marshall,Conference USA,9,4,6,2
+2018,120,Maryland,Big Ten Conference,5,7,3,6
+2018,113,Massachusetts,FBS Independents,4,8,0,1
+2018,235,Memphis,American Conference,8,6,5,3
+2018,2390,Miami,Atlantic Coast Conference,7,6,4,4
+2018,193,Miami (OH),Mid-American Conference,6,6,6,2
+2018,130,Michigan,Big Ten Conference,10,3,8,1
+2018,127,Michigan State,Big Ten Conference,7,6,5,4
+2018,2393,Middle Tennessee,Conference USA,8,6,7,1
+2018,135,Minnesota,Big Ten Conference,7,6,3,6
+2018,344,Mississippi State,Southeastern Conference,8,5,4,4
+2018,142,Missouri,Southeastern Conference,8,5,4,4
+2018,152,NC State,Atlantic Coast Conference,9,4,5,3
+2018,2426,Navy,American Conference,3,10,2,6
+2018,158,Nebraska,Big Ten Conference,4,8,3,6
+2018,2440,Nevada,Mountain West Conference,8,5,5,3
+2018,167,New Mexico,Mountain West Conference,3,9,1,7
+2018,166,New Mexico State,FBS Independents,3,9,0,0
+2018,153,North Carolina,Atlantic Coast Conference,2,9,1,7
+2018,249,North Texas,Conference USA,9,4,5,3
+2018,2459,Northern Illinois,Mid-American Conference,8,6,6,2
+2018,77,Northwestern,Big Ten Conference,9,5,8,1
+2018,87,Notre Dame,FBS Independents,12,1,0,0
+2018,195,Ohio,Mid-American Conference,9,4,6,2
+2018,194,Ohio State,Big Ten Conference,13,1,8,1
+2018,201,Oklahoma,Big 12 Conference,12,2,8,1
+2018,197,Oklahoma State,Big 12 Conference,7,6,3,6
+2018,295,Old Dominion,Conference USA,4,8,2,6
+2018,145,Ole Miss,Southeastern Conference,5,7,1,7
+2018,2483,Oregon,Pac-12 Conference,9,4,5,4
+2018,204,Oregon State,Pac-12 Conference,2,10,1,8
+2018,213,Penn State,Big Ten Conference,9,4,6,3
+2018,221,Pittsburgh,Atlantic Coast Conference,7,7,6,2
+2018,2509,Purdue,Big Ten Conference,6,7,5,4
+2018,242,Rice,Conference USA,2,11,1,7
+2018,164,Rutgers,Big Ten Conference,1,11,0,9
+2018,2567,SMU,American Conference,5,7,4,4
+2018,21,San Diego State,Mountain West Conference,7,6,4,4
+2018,23,San Jose State,Mountain West Conference,1,11,1,7
+2018,6,South Alabama,Sun Belt Conference,3,9,2,6
+2018,2579,South Carolina,Southeastern Conference,7,6,4,4
+2018,58,South Florida,American Conference,7,6,3,5
+2018,2572,Southern Mississippi,Conference USA,6,5,5,3
+2018,24,Stanford,Pac-12 Conference,9,4,6,3
+2018,183,Syracuse,Atlantic Coast Conference,10,3,6,2
+2018,2628,TCU,Big 12 Conference,7,6,4,5
+2018,218,Temple,American Conference,8,5,7,1
+2018,2633,Tennessee,Southeastern Conference,5,7,2,6
+2018,251,Texas,Big 12 Conference,10,4,7,2
+2018,245,Texas A&M,Southeastern Conference,9,4,5,3
+2018,326,Texas State,Sun Belt Conference,3,9,1,7
+2018,2641,Texas Tech,Big 12 Conference,5,7,3,6
+2018,2649,Toledo,Mid-American Conference,7,6,5,3
+2018,2653,Troy,Sun Belt Conference,10,3,7,1
+2018,2655,Tulane,American Conference,7,6,5,3
+2018,202,Tulsa,American Conference,3,9,2,6
+2018,5,UAB,Conference USA,11,3,7,1
+2018,2116,UCF,American Conference,12,1,8,0
+2018,26,UCLA,Pac-12 Conference,3,9,3,6
+2018,41,UConn,American Conference,1,11,0,8
+2018,2433,UL Monroe,Sun Belt Conference,6,6,4,4
+2018,2439,UNLV,Mountain West Conference,4,8,2,6
+2018,30,USC,Pac-12 Conference,5,7,4,5
+2018,2638,UTEP,Conference USA,1,11,1,7
+2018,2636,UTSA,Conference USA,3,9,2,6
+2018,254,Utah,Pac-12 Conference,9,5,6,3
+2018,328,Utah State,Mountain West Conference,11,2,7,1
+2018,238,Vanderbilt,Southeastern Conference,6,7,3,5
+2018,258,Virginia,Atlantic Coast Conference,8,5,4,4
+2018,259,Virginia Tech,Atlantic Coast Conference,6,7,4,4
+2018,154,Wake Forest,Atlantic Coast Conference,7,6,3,5
+2018,264,Washington,Pac-12 Conference,10,4,7,2
+2018,265,Washington State,Pac-12 Conference,11,2,7,2
+2018,277,West Virginia,Big 12 Conference,8,4,6,3
+2018,98,Western Kentucky,Conference USA,3,9,2,6
+2018,2711,Western Michigan,Mid-American Conference,7,6,5,3
+2018,275,Wisconsin,Big Ten Conference,8,5,5,4
+2018,2751,Wyoming,Mountain West Conference,6,6,4,4
+2019,2005,Air Force,Mountain West Conference,11,2,7,1
+2019,2006,Akron,Mid-American Conference,0,12,0,8
+2019,333,Alabama,Southeastern Conference,11,2,6,2
+2019,2026,Appalachian State,Sun Belt Conference,13,1,7,1
+2019,12,Arizona,Pac-12 Conference,4,8,2,7
+2019,9,Arizona State,Pac-12 Conference,8,5,4,5
+2019,8,Arkansas,Southeastern Conference,2,10,0,8
+2019,2032,Arkansas State,Sun Belt Conference,8,5,5,3
+2019,349,Army,FBS Independents,5,8,0,0
+2019,2,Auburn,Southeastern Conference,9,4,5,3
+2019,252,BYU,FBS Independents,7,6,0,0
+2019,2050,Ball State,Mid-American Conference,5,7,4,4
+2019,239,Baylor,Big 12 Conference,11,3,8,1
+2019,68,Boise State,Mountain West Conference,12,2,8,0
+2019,103,Boston College,Atlantic Coast Conference,6,7,4,4
+2019,189,Bowling Green,Mid-American Conference,3,9,2,6
+2019,2084,Buffalo,Mid-American Conference,8,5,5,3
+2019,25,California,Pac-12 Conference,8,5,4,5
+2019,2117,Central Michigan,Mid-American Conference,8,6,6,2
+2019,2429,Charlotte,Conference USA,7,6,5,3
+2019,2132,Cincinnati,American Conference,11,3,7,1
+2019,228,Clemson,Atlantic Coast Conference,14,1,8,0
+2019,324,Coastal Carolina,Sun Belt Conference,5,7,2,6
+2019,38,Colorado,Pac-12 Conference,5,7,3,6
+2019,36,Colorado State,Mountain West Conference,4,8,3,5
+2019,150,Duke,Atlantic Coast Conference,5,7,3,5
+2019,151,East Carolina,American Conference,4,8,1,7
+2019,2199,Eastern Michigan,Mid-American Conference,6,7,3,5
+2019,57,Florida,Southeastern Conference,11,2,6,2
+2019,2226,Florida Atlantic,Conference USA,11,3,7,1
+2019,2229,Florida International,Conference USA,6,7,3,5
+2019,52,Florida State,Atlantic Coast Conference,6,7,4,4
+2019,278,Fresno State,Mountain West Conference,4,8,2,6
+2019,61,Georgia,Southeastern Conference,12,2,7,1
+2019,290,Georgia Southern,Sun Belt Conference,7,6,5,3
+2019,2247,Georgia State,Sun Belt Conference,7,6,4,4
+2019,59,Georgia Tech,Atlantic Coast Conference,3,9,2,6
+2019,62,Hawai'i,Mountain West Conference,10,5,5,3
+2019,248,Houston,American Conference,4,8,2,6
+2019,356,Illinois,Big Ten Conference,6,7,4,5
+2019,84,Indiana,Big Ten Conference,8,5,5,4
+2019,2294,Iowa,Big Ten Conference,10,3,6,3
+2019,66,Iowa State,Big 12 Conference,7,6,5,4
+2019,2305,Kansas,Big 12 Conference,3,9,1,8
+2019,2306,Kansas State,Big 12 Conference,8,5,5,4
+2019,2309,Kent State,Mid-American Conference,7,6,5,3
+2019,96,Kentucky,Southeastern Conference,8,5,3,5
+2019,99,LSU,Southeastern Conference,15,0,8,0
+2019,2335,Liberty,FBS Independents,8,5,0,0
+2019,309,Louisiana,Sun Belt Conference,11,3,7,1
+2019,2348,Louisiana Tech,Conference USA,10,3,6,2
+2019,97,Louisville,Atlantic Coast Conference,8,5,5,3
+2019,276,Marshall,Conference USA,8,5,6,2
+2019,120,Maryland,Big Ten Conference,3,9,1,8
+2019,113,Massachusetts,FBS Independents,1,11,0,0
+2019,235,Memphis,American Conference,12,2,7,1
+2019,2390,Miami,Atlantic Coast Conference,6,7,4,4
+2019,193,Miami (OH),Mid-American Conference,8,6,6,2
+2019,130,Michigan,Big Ten Conference,9,4,6,3
+2019,127,Michigan State,Big Ten Conference,7,6,4,5
+2019,2393,Middle Tennessee,Conference USA,4,8,3,5
+2019,135,Minnesota,Big Ten Conference,11,2,7,2
+2019,344,Mississippi State,Southeastern Conference,6,7,3,5
+2019,142,Missouri,Southeastern Conference,6,6,3,5
+2019,152,NC State,Atlantic Coast Conference,4,8,1,7
+2019,2426,Navy,American Conference,11,2,7,1
+2019,158,Nebraska,Big Ten Conference,5,7,3,6
+2019,2440,Nevada,Mountain West Conference,7,6,4,4
+2019,167,New Mexico,Mountain West Conference,2,10,0,8
+2019,166,New Mexico State,FBS Independents,2,10,0,0
+2019,153,North Carolina,Atlantic Coast Conference,7,6,4,4
+2019,249,North Texas,Conference USA,4,8,3,5
+2019,2459,Northern Illinois,Mid-American Conference,5,7,4,4
+2019,77,Northwestern,Big Ten Conference,3,9,1,8
+2019,87,Notre Dame,FBS Independents,11,2,0,0
+2019,195,Ohio,Mid-American Conference,7,6,5,3
+2019,194,Ohio State,Big Ten Conference,13,1,9,0
+2019,201,Oklahoma,Big 12 Conference,12,2,8,1
+2019,197,Oklahoma State,Big 12 Conference,8,5,5,4
+2019,295,Old Dominion,Conference USA,1,11,0,8
+2019,145,Ole Miss,Southeastern Conference,4,8,2,6
+2019,2483,Oregon,Pac-12 Conference,12,2,8,1
+2019,204,Oregon State,Pac-12 Conference,5,7,4,5
+2019,213,Penn State,Big Ten Conference,11,2,7,2
+2019,221,Pittsburgh,Atlantic Coast Conference,8,5,4,4
+2019,2509,Purdue,Big Ten Conference,4,8,3,6
+2019,242,Rice,Conference USA,3,9,3,5
+2019,164,Rutgers,Big Ten Conference,2,10,0,9
+2019,2567,SMU,American Conference,10,3,6,2
+2019,21,San Diego State,Mountain West Conference,10,3,5,3
+2019,23,San José St,Mountain West Conference,5,7,2,6
+2019,6,South Alabama,Sun Belt Conference,2,10,1,7
+2019,2579,South Carolina,Southeastern Conference,4,8,3,5
+2019,58,South Florida,American Conference,4,8,2,6
+2019,2572,Southern Mississippi,Conference USA,7,6,5,3
+2019,24,Stanford,Pac-12 Conference,4,8,3,6
+2019,183,Syracuse,Atlantic Coast Conference,5,7,2,6
+2019,2628,TCU,Big 12 Conference,5,7,3,6
+2019,218,Temple,American Conference,8,5,5,3
+2019,2633,Tennessee,Southeastern Conference,8,5,5,3
+2019,251,Texas,Big 12 Conference,8,5,5,4
+2019,245,Texas A&M,Southeastern Conference,8,5,4,4
+2019,326,Texas State,Sun Belt Conference,3,9,2,6
+2019,2641,Texas Tech,Big 12 Conference,4,8,2,7
+2019,2649,Toledo,Mid-American Conference,6,6,3,5
+2019,2653,Troy,Sun Belt Conference,5,7,3,5
+2019,2655,Tulane,American Conference,7,6,3,5
+2019,202,Tulsa,American Conference,4,8,2,6
+2019,5,UAB,Conference USA,9,5,6,2
+2019,2116,UCF,American Conference,10,3,6,2
+2019,26,UCLA,Pac-12 Conference,4,8,4,5
+2019,41,UConn,American Conference,2,10,0,8
+2019,2433,UL Monroe,Sun Belt Conference,5,7,4,4
+2019,2439,UNLV,Mountain West Conference,4,8,2,6
+2019,30,USC,Pac-12 Conference,8,5,7,2
+2019,2638,UTEP,Conference USA,1,11,0,8
+2019,2636,UTSA,Conference USA,4,8,3,5
+2019,254,Utah,Pac-12 Conference,11,3,8,1
+2019,328,Utah State,Mountain West Conference,7,6,6,2
+2019,238,Vanderbilt,Southeastern Conference,3,9,1,7
+2019,258,Virginia,Atlantic Coast Conference,9,5,6,2
+2019,259,Virginia Tech,Atlantic Coast Conference,8,5,5,3
+2019,154,Wake Forest,Atlantic Coast Conference,8,5,4,4
+2019,264,Washington,Pac-12 Conference,8,5,4,5
+2019,265,Washington State,Pac-12 Conference,6,7,3,6
+2019,277,West Virginia,Big 12 Conference,5,7,3,6
+2019,98,Western Kentucky,Conference USA,9,4,6,2
+2019,2711,Western Michigan,Mid-American Conference,7,6,5,3
+2019,275,Wisconsin,Big Ten Conference,10,4,7,2
+2019,2751,Wyoming,Mountain West Conference,8,5,4,4
+2020,2005,Air Force,Mountain West Conference,3,3,2,2
+2020,2006,Akron,Mid-American Conference,1,5,1,5
+2020,333,Alabama,Southeastern Conference,13,0,10,0
+2020,2026,Appalachian State,Sun Belt Conference,9,3,6,2
+2020,12,Arizona,Pac-12 Conference,0,5,0,5
+2020,9,Arizona State,Pac-12 Conference,2,2,2,2
+2020,8,Arkansas,Southeastern Conference,3,7,3,7
+2020,2032,Arkansas State,Sun Belt Conference,4,7,2,6
+2020,349,Army,FBS Independents,9,3,0,0
+2020,2,Auburn,Southeastern Conference,6,5,6,4
+2020,252,BYU,FBS Independents,11,1,0,0
+2020,2050,Ball State,Mid-American Conference,7,1,5,1
+2020,239,Baylor,Big 12 Conference,2,7,2,7
+2020,68,Boise State,Mountain West Conference,5,2,5,0
+2020,103,Boston College,Atlantic Coast Conference,6,5,5,5
+2020,189,Bowling Green,Mid-American Conference,0,5,0,5
+2020,2084,Buffalo,Mid-American Conference,6,1,5,0
+2020,25,California,Pac-12 Conference,1,3,1,3
+2020,2117,Central Michigan,Mid-American Conference,3,3,3,3
+2020,2429,Charlotte,Conference USA,2,4,2,2
+2020,2132,Cincinnati,American Conference,9,1,6,0
+2020,228,Clemson,Atlantic Coast Conference,10,2,8,1
+2020,324,Coastal Carolina,Sun Belt Conference,11,1,8,0
+2020,38,Colorado,Pac-12 Conference,4,2,3,1
+2020,36,Colorado State,Mountain West Conference,1,3,1,3
+2020,150,Duke,Atlantic Coast Conference,2,9,1,9
+2020,151,East Carolina,American Conference,3,6,3,5
+2020,2199,Eastern Michigan,Mid-American Conference,2,4,2,4
+2020,57,Florida,Southeastern Conference,8,4,8,2
+2020,2226,Florida Atlantic,Conference USA,5,4,4,2
+2020,2229,Florida International,Conference USA,0,5,0,3
+2020,52,Florida State,Atlantic Coast Conference,3,6,2,6
+2020,278,Fresno State,Mountain West Conference,3,3,3,3
+2020,61,Georgia,Southeastern Conference,8,2,7,2
+2020,290,Georgia Southern,Sun Belt Conference,8,5,4,4
+2020,2247,Georgia State,Sun Belt Conference,6,4,4,4
+2020,59,Georgia Tech,Atlantic Coast Conference,3,7,3,6
+2020,62,Hawai'i,Mountain West Conference,5,4,4,4
+2020,248,Houston,American Conference,3,5,3,3
+2020,356,Illinois,Big Ten Conference,2,6,2,6
+2020,84,Indiana,Big Ten Conference,6,2,6,1
+2020,2294,Iowa,Big Ten Conference,6,2,6,2
+2020,66,Iowa State,Big 12 Conference,9,3,8,1
+2020,2305,Kansas,Big 12 Conference,0,9,0,8
+2020,2306,Kansas State,Big 12 Conference,4,6,4,5
+2020,2309,Kent State,Mid-American Conference,3,1,3,1
+2020,96,Kentucky,Southeastern Conference,5,6,4,6
+2020,99,LSU,Southeastern Conference,5,5,5,5
+2020,2335,Liberty,FBS Independents,10,1,0,0
+2020,309,Louisiana,Sun Belt Conference,10,1,7,1
+2020,2348,Louisiana Tech,Conference USA,5,5,4,2
+2020,97,Louisville,Atlantic Coast Conference,4,7,3,7
+2020,276,Marshall,Conference USA,7,3,4,1
+2020,120,Maryland,Big Ten Conference,2,3,2,3
+2020,113,Massachusetts,FBS Independents,0,4,0,0
+2020,235,Memphis,American Conference,8,3,5,3
+2020,2390,Miami,Atlantic Coast Conference,8,3,7,2
+2020,193,Miami (OH),Mid-American Conference,2,1,2,1
+2020,130,Michigan,Big Ten Conference,2,4,2,4
+2020,127,Michigan State,Big Ten Conference,2,5,2,5
+2020,2393,Middle Tennessee,Conference USA,3,6,2,4
+2020,135,Minnesota,Big Ten Conference,3,4,3,4
+2020,344,Mississippi State,Southeastern Conference,4,7,3,7
+2020,142,Missouri,Southeastern Conference,5,5,5,5
+2020,152,NC State,Atlantic Coast Conference,8,4,7,3
+2020,2426,Navy,American Conference,3,7,3,4
+2020,158,Nebraska,Big Ten Conference,3,5,3,5
+2020,2440,Nevada,Mountain West Conference,7,2,6,2
+2020,167,New Mexico,Mountain West Conference,2,5,2,5
+2020,166,New Mexico State,FBS Independents,0,0,0,0
+2020,153,North Carolina,Atlantic Coast Conference,8,4,7,3
+2020,249,North Texas,Conference USA,4,6,3,4
+2020,2459,Northern Illinois,Mid-American Conference,0,6,0,6
+2020,77,Northwestern,Big Ten Conference,7,2,6,1
+2020,87,Notre Dame,Atlantic Coast Conference,10,2,9,0
+2020,195,Ohio,Mid-American Conference,2,1,2,1
+2020,194,Ohio State,Big Ten Conference,7,1,5,0
+2020,201,Oklahoma,Big 12 Conference,9,2,6,2
+2020,197,Oklahoma State,Big 12 Conference,8,3,6,3
+2020,145,Ole Miss,Southeastern Conference,5,5,4,5
+2020,2483,Oregon,Pac-12 Conference,4,3,3,2
+2020,204,Oregon State,Pac-12 Conference,2,5,2,5
+2020,213,Penn State,Big Ten Conference,4,5,4,5
+2020,221,Pittsburgh,Atlantic Coast Conference,6,5,5,5
+2020,2509,Purdue,Big Ten Conference,2,4,2,4
+2020,242,Rice,Conference USA,2,3,2,3
+2020,164,Rutgers,Big Ten Conference,3,6,3,6
+2020,2567,SMU,American Conference,7,3,4,3
+2020,21,San Diego State,Mountain West Conference,4,4,4,2
+2020,23,San José State,Mountain West Conference,7,1,6,0
+2020,6,South Alabama,Sun Belt Conference,4,7,3,5
+2020,2579,South Carolina,Southeastern Conference,2,8,2,8
+2020,58,South Florida,American Conference,1,8,0,7
+2020,2572,Southern Mississippi,Conference USA,3,7,2,4
+2020,24,Stanford,Pac-12 Conference,4,2,4,2
+2020,183,Syracuse,Atlantic Coast Conference,1,10,1,9
+2020,2628,TCU,Big 12 Conference,6,4,5,4
+2020,218,Temple,American Conference,1,6,1,6
+2020,2633,Tennessee,Southeastern Conference,3,7,3,7
+2020,251,Texas,Big 12 Conference,7,3,5,3
+2020,245,Texas A&M,Southeastern Conference,9,1,8,1
+2020,326,Texas State,Sun Belt Conference,2,10,2,6
+2020,2641,Texas Tech,Big 12 Conference,4,6,3,6
+2020,2649,Toledo,Mid-American Conference,4,2,4,2
+2020,2653,Troy,Sun Belt Conference,5,6,3,4
+2020,2655,Tulane,American Conference,6,6,3,5
+2020,202,Tulsa,American Conference,6,3,6,0
+2020,5,UAB,Conference USA,6,3,3,1
+2020,2116,UCF,American Conference,6,4,5,3
+2020,26,UCLA,Pac-12 Conference,3,4,3,4
+2020,2433,UL Monroe,Sun Belt Conference,0,10,0,7
+2020,2439,UNLV,Mountain West Conference,0,6,0,6
+2020,30,USC,Pac-12 Conference,5,1,5,0
+2020,2638,UTEP,Conference USA,3,5,0,4
+2020,2636,UTSA,Conference USA,7,5,5,2
+2020,254,Utah,Pac-12 Conference,3,2,3,2
+2020,328,Utah State,Mountain West Conference,1,5,1,5
+2020,238,Vanderbilt,Southeastern Conference,0,9,0,9
+2020,258,Virginia,Atlantic Coast Conference,5,5,4,5
+2020,259,Virginia Tech,Atlantic Coast Conference,5,6,5,5
+2020,154,Wake Forest,Atlantic Coast Conference,4,5,3,4
+2020,264,Washington,Pac-12 Conference,3,1,3,1
+2020,265,Washington State,Pac-12 Conference,1,3,1,3
+2020,277,West Virginia,Big 12 Conference,6,4,4,4
+2020,98,Western Kentucky,Conference USA,5,7,4,3
+2020,2711,Western Michigan,Mid-American Conference,4,2,4,2
+2020,275,Wisconsin,Big Ten Conference,4,3,3,3
+2020,2751,Wyoming,Mountain West Conference,2,4,2,4
+2021,2005,Air Force,Mountain West Conference,10,3,6,2
+2021,2006,Akron,Mid-American Conference,2,10,1,7
+2021,333,Alabama,Southeastern Conference,13,2,7,1
+2021,2026,Appalachian State,Sun Belt Conference,10,4,7,1
+2021,12,Arizona,Pac-12 Conference,1,11,1,8
+2021,9,Arizona State,Pac-12 Conference,8,5,6,3
+2021,8,Arkansas,Southeastern Conference,9,4,4,4
+2021,2032,Arkansas State,Sun Belt Conference,2,10,1,7
+2021,349,Army,FBS Independents,9,4,0,0
+2021,2,Auburn,Southeastern Conference,6,7,3,5
+2021,252,BYU,FBS Independents,10,3,0,0
+2021,2050,Ball State,Mid-American Conference,6,7,4,4
+2021,239,Baylor,Big 12 Conference,12,2,7,2
+2021,68,Boise State,Mountain West Conference,7,5,5,3
+2021,103,Boston College,Atlantic Coast Conference,6,6,2,6
+2021,189,Bowling Green,Mid-American Conference,4,8,2,6
+2021,2084,Buffalo,Mid-American Conference,4,8,2,6
+2021,25,California,Pac-12 Conference,5,7,4,5
+2021,2117,Central Michigan,Mid-American Conference,9,4,6,2
+2021,2429,Charlotte,Conference USA,5,7,3,5
+2021,2132,Cincinnati,American Conference,13,1,8,0
+2021,228,Clemson,Atlantic Coast Conference,10,3,6,2
+2021,324,Coastal Carolina,Sun Belt Conference,11,2,6,2
+2021,38,Colorado,Pac-12 Conference,4,8,3,6
+2021,36,Colorado State,Mountain West Conference,3,9,2,6
+2021,150,Duke,Atlantic Coast Conference,3,9,0,8
+2021,151,East Carolina,American Conference,7,5,5,3
+2021,2199,Eastern Michigan,Mid-American Conference,7,6,4,4
+2021,57,Florida,Southeastern Conference,6,7,2,6
+2021,2226,Florida Atlantic,Conference USA,5,7,3,5
+2021,2229,Florida International,Conference USA,1,11,0,8
+2021,52,Florida State,Atlantic Coast Conference,5,7,4,4
+2021,278,Fresno State,Mountain West Conference,10,3,6,2
+2021,61,Georgia,Southeastern Conference,14,1,8,0
+2021,290,Georgia Southern,Sun Belt Conference,3,9,2,6
+2021,2247,Georgia State,Sun Belt Conference,8,5,6,2
+2021,59,Georgia Tech,Atlantic Coast Conference,3,9,2,6
+2021,62,Hawai'i,Mountain West Conference,6,7,3,5
+2021,248,Houston,American Conference,12,2,8,0
+2021,356,Illinois,Big Ten Conference,5,7,4,5
+2021,84,Indiana,Big Ten Conference,2,10,0,9
+2021,2294,Iowa,Big Ten Conference,10,4,7,2
+2021,66,Iowa State,Big 12 Conference,7,6,5,4
+2021,2305,Kansas,Big 12 Conference,2,10,1,8
+2021,2306,Kansas State,Big 12 Conference,8,5,4,5
+2021,2309,Kent State,Mid-American Conference,7,7,6,2
+2021,96,Kentucky,Southeastern Conference,10,3,5,3
+2021,99,LSU,Southeastern Conference,6,7,3,5
+2021,2335,Liberty,FBS Independents,8,5,0,0
+2021,309,Louisiana,Sun Belt Conference,13,1,8,0
+2021,2348,Louisiana Tech,Conference USA,3,9,2,6
+2021,97,Louisville,Atlantic Coast Conference,6,7,4,4
+2021,276,Marshall,Conference USA,7,6,5,3
+2021,120,Maryland,Big Ten Conference,7,6,3,6
+2021,113,Massachusetts,FBS Independents,1,11,0,0
+2021,235,Memphis,American Conference,6,6,3,5
+2021,2390,Miami,Atlantic Coast Conference,7,5,5,3
+2021,193,Miami (OH),Mid-American Conference,7,6,5,3
+2021,130,Michigan,Big Ten Conference,12,2,8,1
+2021,127,Michigan State,Big Ten Conference,11,2,7,2
+2021,2393,Middle Tennessee,Conference USA,7,6,4,4
+2021,135,Minnesota,Big Ten Conference,9,4,6,3
+2021,344,Mississippi State,Southeastern Conference,7,6,4,4
+2021,142,Missouri,Southeastern Conference,6,7,3,5
+2021,152,NC State,Atlantic Coast Conference,9,3,6,2
+2021,2426,Navy,American Conference,4,8,3,5
+2021,158,Nebraska,Big Ten Conference,3,9,1,8
+2021,2440,Nevada,Mountain West Conference,8,5,5,3
+2021,167,New Mexico,Mountain West Conference,3,9,1,7
+2021,166,New Mexico State,FBS Independents,2,10,0,0
+2021,153,North Carolina,Atlantic Coast Conference,6,7,3,5
+2021,249,North Texas,Conference USA,6,7,5,3
+2021,2459,Northern Illinois,Mid-American Conference,9,5,6,2
+2021,77,Northwestern,Big Ten Conference,3,9,1,8
+2021,87,Notre Dame,FBS Independents,11,2,0,0
+2021,195,Ohio,Mid-American Conference,3,9,3,5
+2021,194,Ohio State,Big Ten Conference,11,2,8,1
+2021,201,Oklahoma,Big 12 Conference,11,2,7,2
+2021,197,Oklahoma State,Big 12 Conference,12,2,8,1
+2021,295,Old Dominion,Conference USA,6,7,5,3
+2021,145,Ole Miss,Southeastern Conference,10,3,6,2
+2021,2483,Oregon,Pac-12 Conference,10,4,7,2
+2021,204,Oregon State,Pac-12 Conference,7,6,5,4
+2021,213,Penn State,Big Ten Conference,7,6,4,5
+2021,221,Pittsburgh,Atlantic Coast Conference,11,3,7,1
+2021,2509,Purdue,Big Ten Conference,9,4,6,3
+2021,242,Rice,Conference USA,4,8,3,5
+2021,164,Rutgers,Big Ten Conference,5,8,2,7
+2021,2567,SMU,American Conference,8,4,4,4
+2021,21,San Diego State,Mountain West Conference,12,2,7,1
+2021,23,San José State,Mountain West Conference,5,7,3,5
+2021,6,South Alabama,Sun Belt Conference,5,7,2,6
+2021,2579,South Carolina,Southeastern Conference,7,6,3,5
+2021,58,South Florida,American Conference,2,10,1,7
+2021,2572,Southern Miss,Conference USA,3,9,2,6
+2021,24,Stanford,Pac-12 Conference,3,9,2,7
+2021,183,Syracuse,Atlantic Coast Conference,5,7,2,6
+2021,2628,TCU,Big 12 Conference,5,7,3,6
+2021,218,Temple,American Conference,3,9,1,7
+2021,2633,Tennessee,Southeastern Conference,7,6,4,4
+2021,251,Texas,Big 12 Conference,5,7,3,6
+2021,245,Texas A&M,Southeastern Conference,8,4,4,4
+2021,326,Texas State,Sun Belt Conference,4,8,3,5
+2021,2641,Texas Tech,Big 12 Conference,7,6,3,6
+2021,2649,Toledo,Mid-American Conference,7,6,5,3
+2021,2653,Troy,Sun Belt Conference,5,7,3,5
+2021,2655,Tulane,American Conference,2,10,1,7
+2021,202,Tulsa,American Conference,7,6,5,3
+2021,5,UAB,Conference USA,9,4,6,2
+2021,2116,UCF,American Conference,9,4,5,3
+2021,26,UCLA,Pac-12 Conference,8,4,6,3
+2021,41,UConn,FBS Independents,1,11,0,0
+2021,2433,UL Monroe,Sun Belt Conference,4,8,2,6
+2021,2439,UNLV,Mountain West Conference,2,10,2,6
+2021,30,USC,Pac-12 Conference,4,8,3,6
+2021,2638,UTEP,Conference USA,7,6,4,4
+2021,2636,UTSA,Conference USA,12,2,7,1
+2021,254,Utah,Pac-12 Conference,10,4,8,1
+2021,328,Utah State,Mountain West Conference,11,3,6,2
+2021,238,Vanderbilt,Southeastern Conference,2,10,0,8
+2021,258,Virginia,Atlantic Coast Conference,6,6,4,4
+2021,259,Virginia Tech,Atlantic Coast Conference,6,7,4,4
+2021,154,Wake Forest,Atlantic Coast Conference,11,3,7,1
+2021,264,Washington,Pac-12 Conference,4,8,3,6
+2021,265,Washington State,Pac-12 Conference,7,6,6,3
+2021,277,West Virginia,Big 12 Conference,6,7,4,5
+2021,98,Western Kentucky,Conference USA,9,5,7,1
+2021,2711,Western Michigan,Mid-American Conference,8,5,4,4
+2021,275,Wisconsin,Big Ten Conference,9,4,6,3
+2021,2751,Wyoming,Mountain West Conference,7,6,2,6
+2022,2005,Air Force,Mountain West Conference,10,3,5,3
+2022,2006,Akron,Mid-American Conference,2,10,1,7
+2022,333,Alabama,Southeastern Conference,11,2,6,2
+2022,2026,Appalachian State,Sun Belt Conference,6,6,3,5
+2022,12,Arizona,Pac-12 Conference,5,7,3,6
+2022,9,Arizona State,Pac-12 Conference,3,9,2,7
+2022,8,Arkansas,Southeastern Conference,7,6,3,5
+2022,2032,Arkansas State,Sun Belt Conference,3,9,1,7
+2022,349,Army,FBS Independents,6,6,0,0
+2022,2,Auburn,Southeastern Conference,5,7,2,6
+2022,252,BYU,FBS Independents,8,5,0,0
+2022,2050,Ball State,Mid-American Conference,5,7,3,5
+2022,239,Baylor,Big 12 Conference,6,7,4,5
+2022,68,Boise State,Mountain West Conference,10,4,8,0
+2022,103,Boston College,Atlantic Coast Conference,3,9,2,6
+2022,189,Bowling Green,Mid-American Conference,6,7,5,3
+2022,2084,Buffalo,Mid-American Conference,7,6,5,3
+2022,25,California,Pac-12 Conference,4,8,2,7
+2022,2117,Central Michigan,Mid-American Conference,4,8,3,5
+2022,2429,Charlotte,Conference USA,3,9,2,6
+2022,2132,Cincinnati,American Conference,9,4,6,2
+2022,228,Clemson,Atlantic Coast Conference,11,3,8,0
+2022,324,Coastal Carolina,Sun Belt Conference,9,4,6,2
+2022,38,Colorado,Pac-12 Conference,1,11,1,8
+2022,36,Colorado State,Mountain West Conference,3,9,3,5
+2022,150,Duke,Atlantic Coast Conference,9,4,5,3
+2022,151,East Carolina,American Conference,8,5,4,4
+2022,2199,Eastern Michigan,Mid-American Conference,9,4,5,3
+2022,57,Florida,Southeastern Conference,6,7,3,5
+2022,2226,Florida Atlantic,Conference USA,5,7,4,4
+2022,2229,Florida International,Conference USA,4,8,2,6
+2022,52,Florida State,Atlantic Coast Conference,10,3,5,3
+2022,278,Fresno State,Mountain West Conference,10,4,7,1
+2022,61,Georgia,Southeastern Conference,15,0,8,0
+2022,290,Georgia Southern,Sun Belt Conference,6,7,3,5
+2022,2247,Georgia State,Sun Belt Conference,4,8,3,5
+2022,59,Georgia Tech,Atlantic Coast Conference,5,7,4,4
+2022,62,Hawai'i,Mountain West Conference,3,10,2,6
+2022,248,Houston,American Conference,8,5,5,3
+2022,356,Illinois,Big Ten Conference,8,5,5,4
+2022,84,Indiana,Big Ten Conference,4,8,2,7
+2022,2294,Iowa,Big Ten Conference,8,5,5,4
+2022,66,Iowa State,Big 12 Conference,4,8,1,8
+2022,256,James Madison,Sun Belt Conference,8,3,6,2
+2022,2305,Kansas,Big 12 Conference,6,7,3,6
+2022,2306,Kansas State,Big 12 Conference,10,4,7,2
+2022,2309,Kent State,Mid-American Conference,5,7,4,4
+2022,96,Kentucky,Southeastern Conference,7,6,3,5
+2022,99,LSU,Southeastern Conference,10,4,6,2
+2022,2335,Liberty,FBS Independents,8,5,0,0
+2022,309,Louisiana,Sun Belt Conference,6,7,4,4
+2022,2348,Louisiana Tech,Conference USA,3,9,2,6
+2022,97,Louisville,Atlantic Coast Conference,8,5,4,4
+2022,276,Marshall,Sun Belt Conference,9,4,5,3
+2022,120,Maryland,Big Ten Conference,8,5,4,5
+2022,113,Massachusetts,FBS Independents,1,11,0,0
+2022,235,Memphis,American Conference,7,6,3,5
+2022,2390,Miami,Atlantic Coast Conference,5,7,3,5
+2022,193,Miami (OH),Mid-American Conference,6,7,4,4
+2022,130,Michigan,Big Ten Conference,13,1,9,0
+2022,127,Michigan State,Big Ten Conference,5,7,3,6
+2022,2393,Middle Tennessee,Conference USA,8,5,4,4
+2022,135,Minnesota,Big Ten Conference,9,4,5,4
+2022,344,Mississippi State,Southeastern Conference,9,4,4,4
+2022,142,Missouri,Southeastern Conference,6,7,3,5
+2022,152,NC State,Atlantic Coast Conference,8,5,4,4
+2022,2426,Navy,American Conference,4,8,4,4
+2022,158,Nebraska,Big Ten Conference,4,8,3,6
+2022,2440,Nevada,Mountain West Conference,2,10,0,8
+2022,167,New Mexico,Mountain West Conference,2,10,0,8
+2022,166,New Mexico State,FBS Independents,7,6,0,0
+2022,153,North Carolina,Atlantic Coast Conference,9,5,6,2
+2022,249,North Texas,Conference USA,7,7,6,2
+2022,2459,Northern Illinois,Mid-American Conference,3,9,2,6
+2022,77,Northwestern,Big Ten Conference,1,11,1,8
+2022,87,Notre Dame,FBS Independents,9,4,0,0
+2022,195,Ohio,Mid-American Conference,10,4,7,1
+2022,194,Ohio State,Big Ten Conference,11,2,8,1
+2022,201,Oklahoma,Big 12 Conference,6,7,3,6
+2022,197,Oklahoma State,Big 12 Conference,7,6,4,5
+2022,295,Old Dominion,Sun Belt Conference,3,9,2,6
+2022,145,Ole Miss,Southeastern Conference,8,5,4,4
+2022,2483,Oregon,Pac-12 Conference,10,3,7,2
+2022,204,Oregon State,Pac-12 Conference,10,3,6,3
+2022,213,Penn State,Big Ten Conference,11,2,7,2
+2022,221,Pittsburgh,Atlantic Coast Conference,9,4,5,3
+2022,2509,Purdue,Big Ten Conference,8,6,6,3
+2022,242,Rice,Conference USA,5,8,3,5
+2022,164,Rutgers,Big Ten Conference,4,8,1,8
+2022,2567,SMU,American Conference,7,6,5,3
+2022,21,San Diego State,Mountain West Conference,7,6,5,3
+2022,23,San José State,Mountain West Conference,7,5,5,3
+2022,6,South Alabama,Sun Belt Conference,10,3,7,1
+2022,2579,South Carolina,Southeastern Conference,8,5,4,4
+2022,58,South Florida,American Conference,1,11,0,8
+2022,2572,Southern Miss,Sun Belt Conference,7,6,4,4
+2022,24,Stanford,Pac-12 Conference,3,9,1,8
+2022,183,Syracuse,Atlantic Coast Conference,7,6,4,4
+2022,2628,TCU,Big 12 Conference,13,2,9,0
+2022,218,Temple,American Conference,3,9,1,7
+2022,2633,Tennessee,Southeastern Conference,11,2,6,2
+2022,251,Texas,Big 12 Conference,8,5,6,3
+2022,245,Texas A&M,Southeastern Conference,5,7,2,6
+2022,326,Texas State,Sun Belt Conference,4,8,2,6
+2022,2641,Texas Tech,Big 12 Conference,8,5,5,4
+2022,2649,Toledo,Mid-American Conference,9,5,5,3
+2022,2653,Troy,Sun Belt Conference,12,2,7,1
+2022,2655,Tulane,American Conference,12,2,7,1
+2022,202,Tulsa,American Conference,5,7,3,5
+2022,5,UAB,Conference USA,7,6,4,4
+2022,2116,UCF,American Conference,9,5,6,2
+2022,26,UCLA,Pac-12 Conference,9,4,6,3
+2022,41,UConn,FBS Independents,6,7,0,0
+2022,2433,UL Monroe,Sun Belt Conference,4,8,3,5
+2022,2439,UNLV,Mountain West Conference,5,7,3,5
+2022,30,USC,Pac-12 Conference,11,3,8,1
+2022,2638,UTEP,Conference USA,5,7,3,5
+2022,2636,UTSA,Conference USA,11,3,8,0
+2022,254,Utah,Pac-12 Conference,10,4,7,2
+2022,328,Utah State,Mountain West Conference,6,7,5,3
+2022,238,Vanderbilt,Southeastern Conference,5,7,2,6
+2022,258,Virginia,Atlantic Coast Conference,3,7,1,6
+2022,259,Virginia Tech,Atlantic Coast Conference,3,8,1,6
+2022,154,Wake Forest,Atlantic Coast Conference,8,5,3,5
+2022,264,Washington,Pac-12 Conference,11,2,7,2
+2022,265,Washington State,Pac-12 Conference,7,6,4,5
+2022,277,West Virginia,Big 12 Conference,5,7,3,6
+2022,98,Western Kentucky,Conference USA,9,5,6,2
+2022,2711,Western Michigan,Mid-American Conference,5,7,4,4
+2022,275,Wisconsin,Big Ten Conference,7,6,4,5
+2022,2751,Wyoming,Mountain West Conference,7,6,5,3
+2023,2005,Air Force,Mountain West Conference,9,4,5,3
+2023,2006,Akron,Mid-American Conference,2,10,1,7
+2023,333,Alabama,Southeastern Conference,12,2,8,0
+2023,2026,Appalachian State,Sun Belt Conference,9,5,6,2
+2023,12,Arizona,Pac-12 Conference,10,3,7,2
+2023,9,Arizona State,Pac-12 Conference,3,9,2,7
+2023,8,Arkansas,Southeastern Conference,4,8,1,7
+2023,2032,Arkansas State,Sun Belt Conference,6,7,4,4
+2023,349,Army,FBS Independents,6,6,0,0
+2023,2,Auburn,Southeastern Conference,6,7,3,5
+2023,252,BYU,Big 12 Conference,5,7,2,7
+2023,2050,Ball State,Mid-American Conference,4,8,3,5
+2023,239,Baylor,Big 12 Conference,3,9,2,7
+2023,68,Boise State,Mountain West Conference,8,6,6,2
+2023,103,Boston College,Atlantic Coast Conference,7,6,3,5
+2023,189,Bowling Green,Mid-American Conference,7,6,5,3
+2023,2084,Buffalo,Mid-American Conference,3,9,3,5
+2023,25,California,Pac-12 Conference,6,7,4,5
+2023,2117,Central Michigan,Mid-American Conference,5,7,3,5
+2023,2429,Charlotte,American Conference,3,9,2,6
+2023,2132,Cincinnati,Big 12 Conference,3,9,1,8
+2023,228,Clemson,Atlantic Coast Conference,9,4,4,4
+2023,324,Coastal Carolina,Sun Belt Conference,8,5,5,3
+2023,38,Colorado,Pac-12 Conference,4,8,1,8
+2023,36,Colorado State,Mountain West Conference,5,7,3,5
+2023,150,Duke,Atlantic Coast Conference,8,5,4,4
+2023,151,East Carolina,American Conference,2,10,1,7
+2023,2199,Eastern Michigan,Mid-American Conference,6,7,4,4
+2023,57,Florida,Southeastern Conference,5,7,3,5
+2023,2226,Florida Atlantic,American Conference,4,8,3,5
+2023,2229,Florida International,Conference USA,4,8,1,7
+2023,52,Florida State,Atlantic Coast Conference,13,1,8,0
+2023,278,Fresno State,Mountain West Conference,9,4,4,4
+2023,61,Georgia,Southeastern Conference,13,1,8,0
+2023,290,Georgia Southern,Sun Belt Conference,6,7,3,5
+2023,2247,Georgia State,Sun Belt Conference,7,6,3,5
+2023,59,Georgia Tech,Atlantic Coast Conference,7,6,5,3
+2023,62,Hawai'i,Mountain West Conference,5,8,3,5
+2023,248,Houston,Big 12 Conference,4,8,2,7
+2023,356,Illinois,Big Ten Conference,5,7,3,6
+2023,84,Indiana,Big Ten Conference,3,9,1,8
+2023,2294,Iowa,Big Ten Conference,10,4,7,2
+2023,66,Iowa State,Big 12 Conference,7,6,6,3
+2023,55,Jacksonville State,Conference USA,9,4,6,2
+2023,256,James Madison,Sun Belt Conference,11,2,7,1
+2023,2305,Kansas,Big 12 Conference,9,4,5,4
+2023,2306,Kansas State,Big 12 Conference,9,4,6,3
+2023,2309,Kent State,Mid-American Conference,1,11,0,8
+2023,96,Kentucky,Southeastern Conference,7,6,3,5
+2023,99,LSU,Southeastern Conference,10,3,6,2
+2023,2335,Liberty,Conference USA,13,1,8,0
+2023,309,Louisiana,Sun Belt Conference,6,7,3,5
+2023,2348,Louisiana Tech,Conference USA,3,9,2,6
+2023,97,Louisville,Atlantic Coast Conference,10,4,7,1
+2023,276,Marshall,Sun Belt Conference,6,7,3,5
+2023,120,Maryland,Big Ten Conference,8,5,4,5
+2023,113,Massachusetts,FBS Independents,3,9,0,0
+2023,235,Memphis,American Conference,10,3,6,2
+2023,2390,Miami,Atlantic Coast Conference,7,6,3,5
+2023,193,Miami (OH),Mid-American Conference,11,3,7,1
+2023,130,Michigan,Big Ten Conference,15,0,9,0
+2023,127,Michigan State,Big Ten Conference,4,8,2,7
+2023,2393,Middle Tennessee,Conference USA,4,8,3,5
+2023,135,Minnesota,Big Ten Conference,6,7,3,6
+2023,344,Mississippi State,Southeastern Conference,5,7,1,7
+2023,142,Missouri,Southeastern Conference,11,2,6,2
+2023,152,NC State,Atlantic Coast Conference,9,4,6,2
+2023,2426,Navy,American Conference,5,7,4,4
+2023,158,Nebraska,Big Ten Conference,5,7,3,6
+2023,2440,Nevada,Mountain West Conference,2,10,2,6
+2023,167,New Mexico,Mountain West Conference,4,8,2,6
+2023,166,New Mexico State,Conference USA,10,5,7,1
+2023,153,North Carolina,Atlantic Coast Conference,8,5,4,4
+2023,249,North Texas,American Conference,5,7,3,5
+2023,2459,Northern Illinois,Mid-American Conference,7,6,5,3
+2023,77,Northwestern,Big Ten Conference,8,5,5,4
+2023,87,Notre Dame,FBS Independents,10,3,0,0
+2023,195,Ohio,Mid-American Conference,10,3,6,2
+2023,194,Ohio State,Big Ten Conference,11,2,8,1
+2023,201,Oklahoma,Big 12 Conference,10,3,7,2
+2023,197,Oklahoma State,Big 12 Conference,10,4,7,2
+2023,295,Old Dominion,Sun Belt Conference,6,7,5,3
+2023,145,Ole Miss,Southeastern Conference,11,2,6,2
+2023,2483,Oregon,Pac-12 Conference,12,2,8,1
+2023,204,Oregon State,Pac-12 Conference,8,5,5,4
+2023,213,Penn State,Big Ten Conference,10,3,7,2
+2023,221,Pittsburgh,Atlantic Coast Conference,3,9,2,6
+2023,2509,Purdue,Big Ten Conference,4,8,3,6
+2023,242,Rice,American Conference,6,7,4,4
+2023,164,Rutgers,Big Ten Conference,7,6,3,6
+2023,2567,SMU,American Conference,11,3,8,0
+2023,2534,Sam Houston,Conference USA,3,9,2,6
+2023,21,San Diego State,Mountain West Conference,4,8,2,6
+2023,23,San José State,Mountain West Conference,7,6,6,2
+2023,6,South Alabama,Sun Belt Conference,7,6,4,4
+2023,2579,South Carolina,Southeastern Conference,5,7,3,5
+2023,58,South Florida,American Conference,7,6,4,4
+2023,2572,Southern Miss,Sun Belt Conference,3,9,2,6
+2023,24,Stanford,Pac-12 Conference,3,9,2,7
+2023,183,Syracuse,Atlantic Coast Conference,6,7,2,6
+2023,2628,TCU,Big 12 Conference,5,7,3,6
+2023,218,Temple,American Conference,3,9,1,7
+2023,2633,Tennessee,Southeastern Conference,9,4,4,4
+2023,251,Texas,Big 12 Conference,12,2,8,1
+2023,245,Texas A&M,Southeastern Conference,7,6,4,4
+2023,326,Texas State,Sun Belt Conference,8,5,4,4
+2023,2641,Texas Tech,Big 12 Conference,7,6,5,4
+2023,2649,Toledo,Mid-American Conference,11,3,8,0
+2023,2653,Troy,Sun Belt Conference,11,3,7,1
+2023,2655,Tulane,American Conference,11,3,8,0
+2023,202,Tulsa,American Conference,4,8,2,6
+2023,5,UAB,American Conference,4,8,3,5
+2023,2116,UCF,Big 12 Conference,6,7,3,6
+2023,26,UCLA,Pac-12 Conference,8,5,4,5
+2023,41,UConn,FBS Independents,3,9,0,0
+2023,2433,UL Monroe,Sun Belt Conference,2,10,0,8
+2023,2439,UNLV,Mountain West Conference,9,5,6,2
+2023,30,USC,Pac-12 Conference,8,5,5,4
+2023,2638,UTEP,Conference USA,3,9,2,6
+2023,2636,UTSA,American Conference,9,4,7,1
+2023,254,Utah,Pac-12 Conference,8,5,5,4
+2023,328,Utah State,Mountain West Conference,6,7,4,4
+2023,238,Vanderbilt,Southeastern Conference,2,10,0,8
+2023,258,Virginia,Atlantic Coast Conference,3,9,2,6
+2023,259,Virginia Tech,Atlantic Coast Conference,7,6,5,3
+2023,154,Wake Forest,Atlantic Coast Conference,4,8,1,7
+2023,264,Washington,Pac-12 Conference,14,1,9,0
+2023,265,Washington State,Pac-12 Conference,5,7,2,7
+2023,277,West Virginia,Big 12 Conference,9,4,6,3
+2023,98,Western Kentucky,Conference USA,8,5,5,3
+2023,2711,Western Michigan,Mid-American Conference,4,8,3,5
+2023,275,Wisconsin,Big Ten Conference,7,6,5,4
+2023,2751,Wyoming,Mountain West Conference,9,4,5,3
+2024,2005,Air Force,Mountain West Conference,5,7,3,4
+2024,2006,Akron,Mid-American Conference,4,8,3,5
+2024,333,Alabama,Southeastern Conference,9,4,5,3
+2024,2026,App State,Sun Belt Conference,5,6,3,5
+2024,12,Arizona,Big 12 Conference,4,8,2,7
+2024,9,Arizona State,Big 12 Conference,11,3,7,2
+2024,8,Arkansas,Southeastern Conference,7,6,3,5
+2024,2032,Arkansas State,Sun Belt Conference,8,5,5,3
+2024,349,Army,American Conference,12,2,8,0
+2024,2,Auburn,Southeastern Conference,5,7,2,6
+2024,252,BYU,Big 12 Conference,11,2,7,2
+2024,2050,Ball State,Mid-American Conference,3,9,2,6
+2024,239,Baylor,Big 12 Conference,8,5,6,3
+2024,68,Boise State,Mountain West Conference,12,2,7,0
+2024,103,Boston College,Atlantic Coast Conference,7,6,4,4
+2024,189,Bowling Green,Mid-American Conference,7,6,6,2
+2024,2084,Buffalo,Mid-American Conference,9,4,6,2
+2024,25,California,Atlantic Coast Conference,6,7,2,6
+2024,2117,Central Michigan,Mid-American Conference,4,8,2,6
+2024,2429,Charlotte,American Conference,5,7,4,4
+2024,2132,Cincinnati,Big 12 Conference,5,7,3,6
+2024,228,Clemson,Atlantic Coast Conference,10,4,7,1
+2024,324,Coastal Carolina,Sun Belt Conference,6,7,3,5
+2024,38,Colorado,Big 12 Conference,9,4,7,2
+2024,36,Colorado State,Mountain West Conference,8,5,6,1
+2024,150,Duke,Atlantic Coast Conference,9,4,5,3
+2024,151,East Carolina,American Conference,8,5,5,3
+2024,2199,Eastern Michigan,Mid-American Conference,5,7,2,6
+2024,57,Florida,Southeastern Conference,8,5,4,4
+2024,2226,Florida Atlantic,American Conference,3,9,1,7
+2024,2229,Florida International,Conference USA,4,8,3,5
+2024,52,Florida State,Atlantic Coast Conference,2,10,1,7
+2024,278,Fresno State,Mountain West Conference,6,7,4,3
+2024,61,Georgia,Southeastern Conference,11,3,6,2
+2024,290,Georgia Southern,Sun Belt Conference,8,5,6,2
+2024,2247,Georgia State,Sun Belt Conference,3,9,1,7
+2024,59,Georgia Tech,Atlantic Coast Conference,7,6,5,3
+2024,62,Hawai'i,Mountain West Conference,5,7,3,4
+2024,248,Houston,Big 12 Conference,4,8,3,6
+2024,356,Illinois,Big Ten Conference,10,3,6,3
+2024,84,Indiana,Big Ten Conference,11,2,8,1
+2024,2294,Iowa,Big Ten Conference,8,5,6,3
+2024,66,Iowa State,Big 12 Conference,11,3,7,2
+2024,55,Jacksonville State,Conference USA,9,5,7,1
+2024,256,James Madison,Sun Belt Conference,9,4,4,4
+2024,2305,Kansas,Big 12 Conference,5,7,4,5
+2024,2306,Kansas State,Big 12 Conference,9,4,5,4
+2024,338,Kennesaw State,Conference USA,2,10,2,6
+2024,2309,Kent State,Mid-American Conference,0,12,0,8
+2024,96,Kentucky,Southeastern Conference,4,8,1,7
+2024,99,LSU,Southeastern Conference,9,4,5,3
+2024,2335,Liberty,Conference USA,8,4,5,3
+2024,309,Louisiana,Sun Belt Conference,10,4,7,1
+2024,2348,Louisiana Tech,Conference USA,5,8,4,4
+2024,97,Louisville,Atlantic Coast Conference,9,4,5,3
+2024,276,Marshall,Sun Belt Conference,10,3,7,1
+2024,120,Maryland,Big Ten Conference,4,8,1,8
+2024,113,Massachusetts,FBS Independents,2,10,0,0
+2024,235,Memphis,American Conference,11,2,6,2
+2024,2390,Miami,Atlantic Coast Conference,10,3,6,2
+2024,193,Miami (OH),Mid-American Conference,9,5,7,1
+2024,130,Michigan,Big Ten Conference,8,5,5,4
+2024,127,Michigan State,Big Ten Conference,5,7,3,6
+2024,2393,Middle Tennessee,Conference USA,3,9,2,6
+2024,135,Minnesota,Big Ten Conference,8,5,5,4
+2024,344,Mississippi State,Southeastern Conference,2,10,0,8
+2024,142,Missouri,Southeastern Conference,10,3,5,3
+2024,152,NC State,Atlantic Coast Conference,6,7,3,5
+2024,2426,Navy,American Conference,10,3,6,2
+2024,158,Nebraska,Big Ten Conference,7,6,3,6
+2024,2440,Nevada,Mountain West Conference,3,10,0,7
+2024,167,New Mexico,Mountain West Conference,5,7,3,4
+2024,166,New Mexico State,Conference USA,3,9,2,6
+2024,153,North Carolina,Atlantic Coast Conference,6,7,3,5
+2024,249,North Texas,American Conference,6,7,3,5
+2024,2459,Northern Illinois,Mid-American Conference,8,5,4,4
+2024,77,Northwestern,Big Ten Conference,4,8,2,7
+2024,87,Notre Dame,FBS Independents,14,2,0,0
+2024,195,Ohio,Mid-American Conference,11,3,7,1
+2024,194,Ohio State,Big Ten Conference,14,2,7,2
+2024,201,Oklahoma,Southeastern Conference,6,7,2,6
+2024,197,Oklahoma State,Big 12 Conference,3,9,0,9
+2024,295,Old Dominion,Sun Belt Conference,5,7,4,4
+2024,145,Ole Miss,Southeastern Conference,10,3,5,3
+2024,2483,Oregon,Big Ten Conference,13,1,9,0
+2024,204,Oregon State,Pac-12 Conference,5,7,1,0
+2024,213,Penn State,Big Ten Conference,13,3,8,1
+2024,221,Pittsburgh,Atlantic Coast Conference,7,6,3,5
+2024,2509,Purdue,Big Ten Conference,1,11,0,9
+2024,242,Rice,American Conference,4,8,3,5
+2024,164,Rutgers,Big Ten Conference,7,6,4,5
+2024,2567,SMU,Atlantic Coast Conference,11,3,8,0
+2024,2534,Sam Houston,Conference USA,10,3,6,2
+2024,21,San Diego State,Mountain West Conference,3,9,2,5
+2024,23,San José State,Mountain West Conference,7,6,3,4
+2024,6,South Alabama,Sun Belt Conference,7,6,5,3
+2024,2579,South Carolina,Southeastern Conference,9,4,5,3
+2024,58,South Florida,American Conference,7,6,4,4
+2024,2572,Southern Miss,Sun Belt Conference,1,11,0,8
+2024,24,Stanford,Atlantic Coast Conference,3,9,2,6
+2024,183,Syracuse,Atlantic Coast Conference,10,3,5,3
+2024,2628,TCU,Big 12 Conference,9,4,6,3
+2024,218,Temple,American Conference,3,9,2,6
+2024,2633,Tennessee,Southeastern Conference,10,3,6,2
+2024,251,Texas,Southeastern Conference,13,3,7,1
+2024,245,Texas A&M,Southeastern Conference,8,5,5,3
+2024,326,Texas State,Sun Belt Conference,8,5,5,3
+2024,2641,Texas Tech,Big 12 Conference,8,5,6,3
+2024,2649,Toledo,Mid-American Conference,8,5,4,4
+2024,2653,Troy,Sun Belt Conference,4,8,3,5
+2024,2655,Tulane,American Conference,9,5,7,1
+2024,202,Tulsa,American Conference,3,9,1,7
+2024,5,UAB,American Conference,3,9,2,6
+2024,2116,UCF,Big 12 Conference,4,8,2,7
+2024,26,UCLA,Big Ten Conference,5,7,3,6
+2024,41,UConn,FBS Independents,9,4,0,0
+2024,2433,UL Monroe,Sun Belt Conference,5,7,3,5
+2024,2439,UNLV,Mountain West Conference,11,3,6,1
+2024,30,USC,Big Ten Conference,7,6,4,5
+2024,2638,UTEP,Conference USA,3,9,3,5
+2024,2636,UTSA,American Conference,7,6,4,4
+2024,254,Utah,Big 12 Conference,5,7,2,7
+2024,328,Utah State,Mountain West Conference,4,8,3,4
+2024,238,Vanderbilt,Southeastern Conference,7,6,3,5
+2024,258,Virginia,Atlantic Coast Conference,5,7,3,5
+2024,259,Virginia Tech,Atlantic Coast Conference,6,7,4,4
+2024,154,Wake Forest,Atlantic Coast Conference,4,8,2,6
+2024,264,Washington,Big Ten Conference,6,7,4,5
+2024,265,Washington State,Pac-12 Conference,8,5,0,1
+2024,277,West Virginia,Big 12 Conference,6,7,5,4
+2024,98,Western Kentucky,Conference USA,8,6,6,2
+2024,2711,Western Michigan,Mid-American Conference,6,7,5,3
+2024,275,Wisconsin,Big Ten Conference,5,7,3,6
+2024,2751,Wyoming,Mountain West Conference,3,9,2,5
+2025,2005,Air Force,Mountain West Conference,4,8,3,5
+2025,2006,Akron,Mid-American Conference,5,7,4,4
+2025,333,Alabama,Southeastern Conference,11,4,7,1
+2025,2026,App State,Sun Belt Conference,5,8,2,6
+2025,12,Arizona,Big 12 Conference,9,4,6,3
+2025,9,Arizona State,Big 12 Conference,8,5,6,3
+2025,8,Arkansas,Southeastern Conference,2,10,0,8
+2025,2032,Arkansas State,Sun Belt Conference,7,6,5,3
+2025,349,Army,American Conference,7,6,4,4
+2025,2,Auburn,Southeastern Conference,5,7,1,7
+2025,252,BYU,Big 12 Conference,12,2,8,1
+2025,2050,Ball State,Mid-American Conference,4,8,3,5
+2025,239,Baylor,Big 12 Conference,5,7,3,6
+2025,68,Boise State,Mountain West Conference,9,5,6,2
+2025,103,Boston College,Atlantic Coast Conference,2,10,1,7
+2025,189,Bowling Green,Mid-American Conference,4,8,2,6
+2025,2084,Buffalo,Mid-American Conference,5,7,4,4
+2025,25,California,Atlantic Coast Conference,7,6,4,4
+2025,2117,Central Michigan,Mid-American Conference,7,6,5,3
+2025,2429,Charlotte,American Conference,1,11,0,8
+2025,2132,Cincinnati,Big 12 Conference,7,6,5,4
+2025,228,Clemson,Atlantic Coast Conference,7,6,4,4
+2025,324,Coastal Carolina,Sun Belt Conference,6,7,5,3
+2025,38,Colorado,Big 12 Conference,3,9,1,8
+2025,36,Colorado State,Mountain West Conference,2,10,1,7
+2025,48,Delaware,Conference USA,7,6,4,4
+2025,150,Duke,Atlantic Coast Conference,9,5,6,2
+2025,151,East Carolina,American Conference,9,4,6,2
+2025,2199,Eastern Michigan,Mid-American Conference,4,8,3,5
+2025,57,Florida,Southeastern Conference,4,8,2,6
+2025,2226,Florida Atlantic,American Conference,4,8,3,5
+2025,2229,Florida International,Conference USA,7,6,5,3
+2025,52,Florida State,Atlantic Coast Conference,5,7,2,6
+2025,278,Fresno State,Mountain West Conference,9,4,5,3
+2025,61,Georgia,Southeastern Conference,12,2,7,1
+2025,290,Georgia Southern,Sun Belt Conference,7,6,4,4
+2025,2247,Georgia State,Sun Belt Conference,1,11,0,8
+2025,59,Georgia Tech,Atlantic Coast Conference,9,4,6,2
+2025,62,Hawai'i,Mountain West Conference,9,4,5,3
+2025,248,Houston,Big 12 Conference,10,3,6,3
+2025,356,Illinois,Big Ten Conference,9,4,5,4
+2025,84,Indiana,Big Ten Conference,16,0,9,0
+2025,2294,Iowa,Big Ten Conference,9,4,6,3
+2025,66,Iowa State,Big 12 Conference,8,4,5,4
+2025,55,Jacksonville State,Conference USA,9,5,7,1
+2025,256,James Madison,Sun Belt Conference,12,2,8,0
+2025,2305,Kansas,Big 12 Conference,5,7,3,6
+2025,2306,Kansas State,Big 12 Conference,6,6,5,4
+2025,338,Kennesaw State,Conference USA,10,4,7,1
+2025,2309,Kent State,Mid-American Conference,5,7,4,4
+2025,96,Kentucky,Southeastern Conference,5,7,2,6
+2025,99,LSU,Southeastern Conference,7,6,3,5
+2025,2335,Liberty,Conference USA,4,8,3,5
+2025,309,Louisiana,Sun Belt Conference,6,7,5,3
+2025,2348,Louisiana Tech,Conference USA,8,5,5,3
+2025,97,Louisville,Atlantic Coast Conference,9,4,4,4
+2025,276,Marshall,Sun Belt Conference,5,7,3,5
+2025,120,Maryland,Big Ten Conference,4,8,1,8
+2025,113,Massachusetts,Mid-American Conference,0,12,0,8
+2025,235,Memphis,American Conference,8,5,4,4
+2025,2390,Miami,Atlantic Coast Conference,13,3,6,2
+2025,193,Miami (OH),Mid-American Conference,7,7,6,2
+2025,130,Michigan,Big Ten Conference,9,4,7,2
+2025,127,Michigan State,Big Ten Conference,4,8,1,8
+2025,2393,Middle Tennessee,Conference USA,3,9,2,6
+2025,135,Minnesota,Big Ten Conference,8,5,5,4
+2025,344,Mississippi State,Southeastern Conference,5,8,1,7
+2025,142,Missouri,Southeastern Conference,8,5,4,4
+2025,2623,Missouri State,Conference USA,7,6,5,3
+2025,152,NC State,Atlantic Coast Conference,8,5,4,4
+2025,2426,Navy,American Conference,11,2,7,1
+2025,158,Nebraska,Big Ten Conference,7,6,4,5
+2025,2440,Nevada,Mountain West Conference,3,9,2,6
+2025,167,New Mexico,Mountain West Conference,9,4,6,2
+2025,166,New Mexico State,Conference USA,4,8,2,6
+2025,153,North Carolina,Atlantic Coast Conference,4,8,2,6
+2025,249,North Texas,American Conference,12,2,7,1
+2025,2459,Northern Illinois,Mid-American Conference,3,9,2,6
+2025,77,Northwestern,Big Ten Conference,7,6,4,5
+2025,87,Notre Dame,FBS Independents,10,2,0,0
+2025,195,Ohio,Mid-American Conference,9,4,6,2
+2025,194,Ohio State,Big Ten Conference,12,2,9,0
+2025,201,Oklahoma,Southeastern Conference,10,3,6,2
+2025,197,Oklahoma State,Big 12 Conference,1,11,0,9
+2025,295,Old Dominion,Sun Belt Conference,10,3,6,2
+2025,145,Ole Miss,Southeastern Conference,13,2,7,1
+2025,2483,Oregon,Big Ten Conference,13,2,8,1
+2025,204,Oregon State,Pac-12 Conference,2,10,1,1
+2025,213,Penn State,Big Ten Conference,7,6,3,6
+2025,221,Pittsburgh,Atlantic Coast Conference,8,5,6,2
+2025,2509,Purdue,Big Ten Conference,2,10,0,9
+2025,242,Rice,American Conference,5,8,2,6
+2025,164,Rutgers,Big Ten Conference,5,7,2,7
+2025,2567,SMU,Atlantic Coast Conference,9,4,6,2
+2025,2534,Sam Houston,Conference USA,2,10,1,7
+2025,21,San Diego State,Mountain West Conference,9,4,6,2
+2025,23,San José State,Mountain West Conference,3,9,2,6
+2025,6,South Alabama,Sun Belt Conference,4,8,3,5
+2025,2579,South Carolina,Southeastern Conference,4,8,1,7
+2025,58,South Florida,American Conference,9,4,6,2
+2025,2572,Southern Miss,Sun Belt Conference,7,6,5,3
+2025,24,Stanford,Atlantic Coast Conference,4,8,3,5
+2025,183,Syracuse,Atlantic Coast Conference,3,9,1,7
+2025,2628,TCU,Big 12 Conference,9,4,5,4
+2025,218,Temple,American Conference,5,7,3,5
+2025,2633,Tennessee,Southeastern Conference,8,5,4,4
+2025,251,Texas,Southeastern Conference,10,3,6,2
+2025,245,Texas A&M,Southeastern Conference,11,2,7,1
+2025,326,Texas State,Sun Belt Conference,7,6,3,5
+2025,2641,Texas Tech,Big 12 Conference,12,2,8,1
+2025,2649,Toledo,Mid-American Conference,8,5,6,2
+2025,2653,Troy,Sun Belt Conference,8,6,6,2
+2025,2655,Tulane,American Conference,11,3,7,1
+2025,202,Tulsa,American Conference,4,8,1,7
+2025,5,UAB,American Conference,4,8,2,6
+2025,2116,UCF,Big 12 Conference,5,7,2,7
+2025,26,UCLA,Big Ten Conference,3,9,3,6
+2025,41,UConn,FBS Independents,9,4,0,0
+2025,2433,UL Monroe,Sun Belt Conference,3,9,1,7
+2025,2439,UNLV,Mountain West Conference,10,4,6,2
+2025,30,USC,Big Ten Conference,9,4,7,2
+2025,2638,UTEP,Conference USA,2,10,1,7
+2025,2636,UTSA,American Conference,7,6,4,4
+2025,254,Utah,Big 12 Conference,11,2,7,2
+2025,328,Utah State,Mountain West Conference,6,7,4,4
+2025,238,Vanderbilt,Southeastern Conference,10,3,6,2
+2025,258,Virginia,Atlantic Coast Conference,11,3,7,1
+2025,259,Virginia Tech,Atlantic Coast Conference,3,9,2,6
+2025,154,Wake Forest,Atlantic Coast Conference,9,4,4,4
+2025,264,Washington,Big Ten Conference,9,4,5,4
+2025,265,Washington State,Pac-12 Conference,7,6,1,1
+2025,277,West Virginia,Big 12 Conference,4,8,2,7
+2025,98,Western Kentucky,Conference USA,9,4,6,2
+2025,2711,Western Michigan,Mid-American Conference,10,4,7,1
+2025,275,Wisconsin,Big Ten Conference,4,8,2,7
+2025,2751,Wyoming,Mountain West Conference,4,8,2,6

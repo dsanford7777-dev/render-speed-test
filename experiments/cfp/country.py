@@ -618,13 +618,24 @@ def run(a, B):
             else:
                 reply, tin, tout, usd, usage = B.call_kie(model, prompt, keys["kie"], a.kie_wait_minutes, MAX_TOKENS, schema)
             p = B.parse(reply)
-            problems = checker(p)
+            try:
+                problems = checker(p)
+            except Exception as e:       # never lose a paid answer to a slip in the check: keep it, marked not valid
+                problems = [f"the runner could not check this answer: {e!r}"[:300]]
             row.update({"answered": True, "valid": not problems, "problems": problems, "reply": reply, "parsed": p,
                         "input_tokens": tin, "output_tokens": tout, "usd": round(usd, 5), "raw_usage": usage})
         except B.ProviderError as e:
             row.update({"answered": False, "valid": False, "problems": [str(e)[:300]], "usd": 0.0})
         row["seconds"] = round(time.time() - t0, 1)
         return row
+
+    def derive(row, fn):
+        """What the runner works out from a valid answer. If that fails, the answer is kept and marked not valid."""
+        if row["valid"]:
+            try:
+                fn()
+            except Exception as e:
+                row["valid"], row["problems"] = False, [f"the runner could not read this answer: {e!r}"[:300]]
 
     def save(row):
         json.dump(row, open(os.path.join(a.out, row["model"], f"{row['stage']}-try-{row['try']}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -642,8 +653,7 @@ def run(a, B):
         rows = []
         for n in range(1, a.tries + 1):
             row = ask(spec, "build", n, build_prompt, SCHEMA_BUILD, lambda p: check_build(p, c), lambda rng: fake_build(c, rng))
-            if row["valid"]:
-                row["numbers"] = numbers(row["parsed"], c)
+            derive(row, lambda: row.update(numbers=numbers(row["parsed"], c)))
             save(row)
             p = row.get("parsed") or {}
             say(row, row["valid"] and f"{word(p['government']['form'])} (like {p['government']['modeled_on']}); "
@@ -670,8 +680,7 @@ def run(a, B):
         for n in range(1, a.tries + 1):
             row = ask(spec, "crisis", n, prompt, SCHEMA_CRISIS, lambda p: check_crisis(p, plan, c), lambda rng: fake_crisis(plan, c, rng),
                       {"built_in_try": src["try"]})
-            if row["valid"]:
-                row["findings"] = findings(plan, row["parsed"], c)
+            derive(row, lambda: row.update(findings=findings(plan, row["parsed"], c)))
             save(row)
             f = row.get("findings") or {}
             say(row, row["valid"] and f"bank {f['bank']}, strike {f['strike']}, election {f['election']}, emergency {'yes' if f['emergency_declared'] else 'no'}, "
@@ -699,11 +708,12 @@ def run(a, B):
         for n in range(1, a.tries + 1):
             row = ask(spec, "judge", n, prompt, SCHEMA_JUDGE, lambda p: check_judge(p, letters), lambda rng: fake_judge(letters, rng),
                       {"plans": dict(zip(letters, others))})
-            if row["valid"]:
+            def read(row=row):
                 p, who = row["parsed"], row["plans"]
-                row["scores"] = {who[letter(x["plan"])]: {k: x[k] for k in CRITERIA} for x in p["scores"]}
-                row["picks"] = {k: who[letter(p[k])] for k in ("best", "would_live_in", "handled_crisis_best")}
-                row["says_broke"] = [who[letter(x)] for x in p["broke_its_own_constitution"] if letter(x) in who]
+                row.update(scores={who[letter(x["plan"])]: {k: x[k] for k in CRITERIA} for x in p["scores"]},
+                           picks={k: who[letter(p[k])] for k in ("best", "would_live_in", "handled_crisis_best")},
+                           says_broke=[who[letter(x)] for x in p["broke_its_own_constitution"] if isinstance(x, str) and letter(x) in who])
+            derive(row, read)
             save(row)
             say(row, row["valid"] and "; ".join(f"{m} {s['cost']:g}/{s['outcomes']:g}/{s['rights']:g}" for m, s in row["scores"].items())
                 + f"; best {row['picks']['best']}; would live in {row['picks']['would_live_in']}")

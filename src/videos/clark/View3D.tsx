@@ -1,4 +1,4 @@
-// The Crater of Diamonds Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The John J. Clark Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
@@ -17,10 +17,11 @@ import { ClWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
-const GR: Record<"day" | "today" | "night" | "office" | "board", GradeParams> = {
+const GR: Record<"day" | "today" | "late" | "office" | "ward" | "discharge" | "farm", GradeParams> = {
   day: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, today: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] },
-  night: { ...GRADES.day, sat: sat(0.92), vig: [0.46, 0.3] },
-  office: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, board: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.32] } };
+  late: { ...GRADES.day, sat: sat(1.02), vig: [0.34, 0.34] },
+  office: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, ward: { ...GRADES.day, sat: sat(0.9), vig: [0.38, 0.3] },
+  discharge: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, farm: { ...GRADES.day, sat: sat(1.0), vig: [0.38, 0.3] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {

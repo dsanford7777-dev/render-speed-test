@@ -1,0 +1,1 @@
+{"name": "truce-1", "seed": 7, "parallel": 4, "kie_wait_minutes": 20, "fronts": "all", "models": {"claude": "anthropic:claude-haiku-5-5", "gpt": "kie:gpt-6-1-terra", "grok": "kie:grok-4-7", "gemini": "kie:gemini-4-hydrogen"}}

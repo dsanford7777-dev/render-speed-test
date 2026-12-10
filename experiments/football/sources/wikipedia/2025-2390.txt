@@ -1,0 +1,1927 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=January 2025}}
+{{Use American English|date=February 2026}}
+{{More citations needed|date=January 2026}}
+{{Infobox college sports team season
+| year = 2025
+| sport = football
+| team = Miami Hurricanes
+| image = Miami Hurricanes logo.svg
+| image_size = 150
+| conference = [[Atlantic Coast Conference]]
+| short_conf = ACC
+| CoachRank = 2
+| APRank = 2
+| CFPRank =
+| record = 13–3
+| conf_record = 6–2
+| head_coach = [[Mario Cristobal]]
+| hc_year = 4th
+| off_coach = [[Shannon Dawson]]
+| oc_year = 3rd
+| off_scheme = [[Air raid offense|Air raid]]
+| def_coach = [[Corey Hetherman]]
+| dc_year = 1st
+| def_scheme = [[Nickel defense|4–2–5]]<ref>{{cite web |publisher=[[On3.com]] |last=Shodell |first=Matt |url=https://www.on3.com/teams/miami-hurricanes/news/film-study-inside-defensive-coordinator-corey-hethermans-defense-with-his-miami-hurricanes-hiring-expected-to-be-announced-sunday/ |title=Film study: Inside Miami coordinator Corey Hetherman's defense |date=January 12, 2025 |access-date=November 30, 2025}}</ref>
+| captain = [[Carson Beck]]
+| captain2 = [[Rueben Bain Jr.]]
+| captain3 = [[Francis Mauigoa]]
+| stadium = [[Hard Rock Stadium]]
+| champion = [[Florida Cup]] champion<br>Cotton Bowl Classic champion<br>Fiesta Bowl champion
+| bowl = {{ubl
+ |[[2025–26 College Football Playoff|CFP]] First Round, <br>W 10–3 at [[2025 Texas A&M Aggies football team|Texas A&M]]
+ |[[2025 Cotton Bowl Classic (December)|Cotton Bowl (CFP Quarterfinal)]], <br>W 24–14 vs. [[2025 Ohio State Buckeyes football team|Ohio State]]
+ |[[2026 Fiesta Bowl (January)|Fiesta Bowl (CFP Semifinal)]], <br>W 31–27 vs. [[2025 Ole Miss Rebels football team|Ole Miss]]
+ |[[2026 College Football Playoff National Championship|CFP National Championship]], <br>L 21–27 vs. [[2025 Indiana Hoosiers football team|Indiana]]
+ }}
+| bowl_result=<!--see above, leave this blank-->
+| uniform = [[File:Miami hurricanes football unif.png|250px]]
+}}
+{{2025 Atlantic Coast Conference football standings}}
+
+The '''2025 Miami Hurricanes football team''' represented the [[University of Miami]] in the [[Atlantic Coast Conference]] (ACC) during the [[2025 NCAA Division I FBS football season]]. The Hurricanes were led by [[Mario Cristobal]] in his fourth year as head coach. Their home games were played at [[Hard Rock Stadium]] located in [[Miami Gardens, Florida]]. 
+
+This season marked the 100th anniversary of [[Miami Hurricanes football]]. Led by former [[Georgia Bulldogs|Georgia]] quarterback [[Carson Beck]], the team started 5–0 for the second consecutive year and ranked No. 2 in the [[2025 NCAA Division I FBS football rankings|polls]] before being [[Upset (sports)|upset]] by [[2025 Louisville Cardinals football team|Louisville]]. After a 26–20 overtime loss to [[2025 SMU Mustangs football team|SMU]], which fell the Hurricanes down to No. 18 in the polls, they closed the regular season with four consecutive wins. The team finished with a 10–2 regular season record, and 6–2 in ACC play, finishing second in a five-way tie for No. 2 in the ACC, only behind the eventual ACC champion [[2025 Duke Blue Devils football team|Duke]]. They were selected for the [[2025–26 College Football Playoff]] with the tenth overall seed in the final rankings.
+
+Miami started their playoff run by defeating No. 7 [[2025 Texas A&M Aggies football team|Texas A&M]] 10–3, aided with a game-ending interception from [[Bryce Fitzgerald]].<ref>{{cite news |url=https://sports.yahoo.com/college-football/breaking-news/live/miami-takes-down-texas-am-10-3-thanks-to-a-late-td-and-an-even-later-game-sealing-interception-160814873.html |title=Miami takes down Texas A&M 10-3 thanks to a late TD and an even later game-sealing interception |website=[[Yahoo Sports]] |date=December 20, 2025 |accessdate=December 20, 2025}}</ref> Then, they upset the defending national champions, the [[2025 Ohio State Buckeyes football team|Ohio State Buckeyes]] at the [[2025 Cotton Bowl Classic (December)|Cotton Bowl]], as a 9.5-point underdog, winning 24–14.<ref>{{cite news |last=Bromberg |first=Nick |date=December 31, 2025 |title=Miami pulls biggest upset in College Football Playoff history with 24-14 win over Ohio State |url=https://sports.yahoo.com/college-football/live/miami-pulls-biggest-upset-in-college-football-playoff-history-with-24-14-win-over-ohio-state-233757097.html |accessdate=December 31, 2025 |website=[[Yahoo Sports]]}}</ref> This was Miami’s first victory in a major bowl game since the [[2004 Orange Bowl]]. They then advanced to the [[2026 Fiesta Bowl (January)|Fiesta Bowl]] against [[2025 Ole Miss Rebels football team|Ole Miss]], where they won 31–27, thanks to Carson Beck's 3-yard touchdown scramble in the waning moments of the game.<ref>{{cite news |url=https://www.ksbw.com/article/miami-defeats-ole-miss-in-fiesta-bowl/69952237 |title=Miami defeats Ole Miss in Fiesta Bowl |website=[[KSBW]] |date=January 8, 2026 |accessdate=January 8, 2026}}</ref> Miami advanced to the [[2026 College Football Playoff National Championship|College Football Playoff National Championship]] against [[2025 Indiana Hoosiers football team|Indiana]], where they lost in their first championship appearance since the [[2002 Miami Hurricanes football team|2002 season]].<ref>{{Cite news |last=Pells |first=Eddie |date=January 19, 2026 |title=Indiana completes undefeated season and wins first national title, beating Miami 27-21 in CFP final |url=https://apnews.com/article/miami-indiana-college-football-final-8b4fb15e43e10c890e16b57551b48523 |url-status=live |archive-url=https://web.archive.org/web/20260822182556/https://apnews.com/article/miami-indiana-college-football-final-8b4fb15e43e10c890e16b57551b48523 |archive-date=2026-08-22 |access-date=2026-11-11 |work=AP News |language=en}}</ref> Miami was the first team to play for the national championship in their home stadium since they themselves did it during the [[1995 Orange Bowl]], and the first since the creation of the [[College football national championships in NCAA Division I FBS#National championship games|national championship game]] as a game separated from the [[Bowl game|bowl system]].
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2025
+| rankdivision = NCAA Division I FBS
+| poll = [[2025 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2025 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 4) - Released prior to game 
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = {{tooltip|August 31|Sunday}}
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 10
+| opponent = [[2025 Notre Dame Fighting Irish football team|Notre Dame]]
+| opprank = 6
+| site_stadium = [[Hard Rock Stadium]]
+| site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| gamename = [[Notre Dame Fighting Irish football rivalries#Miami (FL)|rivalry]]
+| tv = [[College Football on ABC|ABC]]
+| score = 27–24
+| attend = 66,793
+}}
+|{{CFB schedule entry
+| date = September 6
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 5
+| opponent = [[2025 Bethune–Cookman Wildcats football team|Bethune–Cookman]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = 
+| tv = [[ACC Network|ACCNX]]/[[ESPN+]]
+| score =45–3
+| attend = 60,617
+}}
+|{{CFB schedule entry
+| date = September 13
+| time = 4:30 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 5
+| opprank = 18
+| opponent = [[2025 South Florida Bulls football team|South Florida]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = 
+| tv = [[CW Sports|The CW]]
+| score = 49–12
+| attend = 66,591
+}}
+|{{CFB schedule entry
+| date = September 20
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| away = 
+| rank = 4
+| opponent = [[2025 Florida Gators football team|Florida]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = [[Florida–Miami football rivalry|rivalry]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[Saturday Night Football|ABC]]
+| score = 26–7
+| attend = 66,713
+}}
+|{{CFB schedule entry
+| date = October 4
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 3
+| opponent = [[2025 Florida State Seminoles football team|Florida State]]
+| opprank = 18
+| site_stadium = [[Doak Campbell Stadium]]
+| site_cityst = [[Tallahassee, Florida|Tallahassee, FL]]
+| gamename = [[Florida State–Miami football rivalry|rivalry]]
+| tv = ABC/ACCN
+| score = 28–22
+| attend = 67,277
+}}
+|{{CFB schedule entry
+| date = {{tooltip|October 17|Friday}}
+| time = 7:00 p.m.
+| w/l = l
+| nonconf = 
+| away = 
+| rank = 2
+| opponent = [[2025 Louisville Cardinals football team|Louisville]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = [[Louisville–Miami football rivalry|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 21–24
+| attend = 66,573
+}}
+|{{CFB schedule entry
+| date = October 25
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| rank = 9
+| opponent = [[2025 Stanford Cardinal football team|Stanford]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = 
+| tv = ESPN
+| score = 42–7
+| attend = 63,892
+}}
+|{{CFB schedule entry
+| date = November 1
+| time = 12:00 p.m.
+| w/l = l
+| nonconf = 
+| away = y
+| rank = 10т
+| opponent = [[2025 SMU Mustangs football team|SMU]]
+| site_stadium = [[Gerald J. Ford Stadium]]
+| site_cityst = [[Dallas|Dallas, TX]]
+| gamename = 
+| tv = ESPN
+| score = 20–26
+| overtime = OT
+| attend = 35,074
+}}
+|{{CFB schedule entry
+| date = November 8
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = 
+| away = 
+| rank = 18
+| opponent = [[2025 Syracuse Orange football team|Syracuse]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = 
+| tv = ESPN
+| score = 38–10
+| attend = 60,337
+}}
+|{{CFB schedule entry
+| date = November 15
+| time = 3:30 p.m.
+| w/l = w
+| rank = 15
+| opponent = [[2025 NC State Wolfpack football team|NC State]]
+| site_stadium = Hard Rock Stadium
+| site_cityst = Miami Gardens, FL
+| gamename = 
+| tv = ESPN
+| score = 41–7
+| attend = 59,157
+}}
+|{{CFB schedule entry
+| date = November 22
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 13
+| opponent = [[2025 Virginia Tech Hokies football team|Virginia Tech]]
+| site_stadium = [[Lane Stadium]]
+| site_cityst = [[Blacksburg, Virginia|Blacksburg, VA]]
+| gamename = [[Miami–Virginia Tech football rivalry|rivalry]]
+| tv = ESPN
+| score = 34–17
+| attend = 65,632
+}}
+|{{CFB schedule entry
+| date = November 29
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = 
+| away = y
+| rank = 12
+| opponent = [[2025 Pittsburgh Panthers football team|Pittsburgh]]
+| opprank = 22
+| site_stadium = [[Acrisure Stadium]]
+| site_cityst = [[Pittsburgh|Pittsburgh, PA]]
+| gamename = 
+| tv = ABC
+| score = 38–7
+| attend = 49,845
+}}
+|seasonsource = <ref>{{cite web |last1=Rorabaugh |first1=Dan |date=December 12, 2024 |title=Who will Florida, FSU, Miami football play in 2025? See college football schedules updates |url=https://www.tallahassee.com/story/sports/college/2024/12/12/florida-football-schedules-2025-uf-fsu-um-ucf/76944022007/ |access-date=22 December 2024 |website=Tallahassee Democrat}}</ref><ref>{{cite web |title=2025 Miami (FL) Football Schedule |url=https://fbschedules.com/2025-miami-football-schedule/ |website=FBSchedules.com |access-date=22 December 2024}}</ref>
+
+|{{CFB schedule entry
+| date = December 20
+| time = 12:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| seed = 10
+| rank = 10
+| opponent = [[2025 Texas A&M Aggies football team|Texas A&M]]
+| oppseed = 7
+| opprank = 7
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| gamename = [[2025–26 College Football Playoff#Miami (FL) at Texas A&M|CFP First Round]], ''College GameDay''
+| tv = ABC/ESPN
+| score = 10–3
+| attend =104,122
+}}
+|{{CFB schedule entry
+| date = {{tooltip|December 31|Wednesday}}
+| time = 7:30 p.m.
+| w/l = w
+| rank = 10
+| seed = 10
+| opprank = 2
+| oppseed = 2
+| neutral = y
+| nonconf = y
+| opponent = [[2025 Ohio State Buckeyes football team|Ohio State]]
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, TX]]
+| gamename = [[2025 Cotton Bowl Classic (December)|Cotton Bowl Classic–CFP Quarterfinal]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 24–14
+| attend = 71,323
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 8, 2026|Thursday}}
+| time = 7:30 p.m.
+| w/l = w
+| rank = 10
+| seed = 10
+| opprank = 6
+| oppseed = 6
+| neutral = y
+| nonconf = y
+| opponent = [[2025 Ole Miss Rebels football team|Ole Miss]]
+| site_stadium = [[State Farm Stadium]]
+| site_cityst = [[Glendale, Arizona|Glendale, AZ]]
+| gamename = [[2026 Fiesta Bowl (January)|Fiesta Bowl–CFP Semifinal]], ''College GameDay''
+| tv = ESPN
+| score = 31–27
+| attend = 67,928
+}}
+|{{CFB schedule entry 
+| date = {{tooltip|January 19, 2026|Monday}}
+| time = 7:30 p.m.
+| w/l = l
+| rank = 10
+| seed = 10
+| opprank = 1
+| oppseed = 1
+| nonconf = y
+| opponent = [[2025 Indiana Hoosiers football team|Indiana]]
+| site_stadium = Hard Rock Stadium 
+| site_cityst = Miami Gardens, FL
+| gamename = [[2026 College Football Playoff National Championship|CFP National Championship]], ''College GameDay''
+| tv = ESPN
+| score = 21–27
+| attend = 67,227
+}}
+}}
+
+==Rankings==
+{{Further|2025 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = 2025
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 10
+| coaches_pre     = 10
+| AP_1            = 5
+| coaches_1       = 7
+| AP_2            = 5
+| coaches_2       = 6
+| AP_3            = 4 <small>(3)</small>
+| coaches_3       = 6
+| AP_4            = 2 <small>(7)</small>
+| coaches_4       = 6 <small>(1)</small>
+| AP_5            = 3 <small>(4)</small>
+| coaches_5       = 3 <small>(1)</small>
+| AP_6            = 2 <small>(21)</small>
+| coaches_6       = 3 <small>(3)</small>
+| AP_7            = 2 <small>(13)</small>
+| coaches_7       = 2 <small>(2)</small>
+| AP_8            = 9
+| coaches_8       = 9
+| AP_9            = 10т
+| coaches_9       = 9
+| AP_10           = 18
+| coaches_10      = 18
+| cfp_10          = 18
+| AP_11           = 16
+| coaches_11      = 16
+| cfp_11          = 15
+| AP_12           = 14
+| coaches_12      = 15
+| cfp_12          = 13
+| AP_13           = 13
+| coaches_13      = 13
+| cfp_13          = 12
+| AP_14           = 12
+| coaches_14      = 13
+| cfp_14          = 12
+| AP_15           = 10
+| coaches_15      = 10
+| cfp_15          = 10
+| AP_16           = 2
+| coaches_16      = 2
+}}
+
+==Personnel==
+===Coaching staff===
+{| class="wikitable" border="1" style="font-size:90%;"
+|-
+! Name !! Title
+|-
+| [[Mario Cristobal]] || Head coach
+|-
+| [[Shannon Dawson]]|| Offensive coordinator/quarterbacks coach
+|-
+| [[Corey Hetherman]]|| Defensive coordinator/linebackers coach
+|-
+| [[Alex Mirabal]] || Assistant head coach/offensive line coach
+|-
+| Danny Kalter|| Special Teams Coordinator
+|-
+| [[Damione Lewis]]|| Defensive line coach
+|-
+| [[Kevin Beard]]|| Wide receivers coach
+|-
+| [[Zac Etheridge]]|| Cornerbacks coach
+|-
+| [[Matt Merritt]] || Running backs coach
+|-
+| Will Harris || Safeties coach
+|-
+| [[Jason Taylor (American football)|Jason Taylor]] ||Defensive ends coach
+|-
+| Cody Woodiel || Tight ends coach
+|-
+| [[William Vlachos]] || Asst. Offensive Line
+|-
+| [[Todd Stroud]] || Senior football advisor
+|}
+
+===Roster===
+{{American football roster/Header|year=2025|team=Miami Hurricanes|teamcolors=y
+
+|offensive_players=
+{{American football roster/Player|num=0|class=SR|first=Keelan|last=Marion|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=1|class=SO|first=Joshisa|last=Trader|pos=WR|link=y}}
+{{American football roster/Player|num=2|class=SO|first=Jordan|last=Lyle|pos=RB}}
+{{American football roster/Player|num=3|class=FR|first=Joshua|last=Moore|pos=WR}}
+{{American football roster/Player|num=4|class=JR|first=Mark|last=Fletcher Jr.|pos=RB|link=y}}
+{{American football roster/Player|num=5|class=JR|first=Ray Ray|last=Joseph|pos=WR}}
+{{American football roster/Player|num=6|class=SO|first=CharMar|last=Brown|pos=RB|rs=y|link=y}}
+{{American football roster/Player|num=7|class=SR|first=CJ|last=Daniels|pos=WR|rs=y|link=y}}
+{{American football roster/Player|num=8|class=SO|first=Emory|last=Williams|pos=QB|rs=y|link=y|dab=Emory Williams (American football)}}
+{{American football roster/Player|num=9|class=SO|first=Elija|last=Lofton|pos=TE|link=y}}
+{{American football roster/Player|num=10|class=FR|first=Malachi|last=Toney|pos=WR|link=y}}
+{{American football roster/Player|num=11|class=SR|first=Carson|last=Beck|pos=QB|link=y}}
+{{American football roster/Player|num=12|class=SO|first=Ny|last=Carr|pos=WR}}
+{{American football roster/Player|num=13|class=FR|first=Daylyn|last=Upshaw|pos=WR}}
+{{American football roster/Player|num=15|class=FR|first=Judd|last=Anderson|pos=QB|rs=y}}
+{{American football roster/Player|num=16|class=FR|first=Luke|last=Nickel|pos=QB}}
+{{American football roster/Player|num=17|class=SR|first=Tony|last=Johnson|pos=WR|rs=y}}
+{{American football roster/Player|num=18|class=SO|first=Joe|last=Borchers|pos=QB|rs=y}}
+{{American football roster/Player|num=18|class=SO|first=Chance|last=Robinson|pos=WR}}
+{{American football roster/Player|num=19|class=FR|first=Brock|last=Schott|pos=TE|link=y}}
+{{American football roster/Player|num=20|class=JR|first=Terrell|last=Walden II|pos=RB|rs=y}}
+{{American football roster/Player|num=22|class=FR|first=Girard|last=Pringle Jr.|pos=RB|link=y}}
+{{American football roster/Player|num=25|class=FR|first=Chris|last=Wheatley-Humphrey|pos=RB|rs=y}}
+{{American football roster/Player|num=33|class=FR|first=Nick|last=Thomas|pos=WR|rs=y}}
+{{American football roster/Player|num=35|class=FR|first=Jack|last=Whitehouse|pos=RB|rs=y}}
+{{American football roster/Player|num=37|class=JR|first=Henry|last=Pikus|pos=WR|rs=y}}
+{{American football roster/Player|num=40|class=FR|first=Brennan|last=Burton|pos=WR|rs=y}}
+{{American football roster/Player|num=43|class=SR|first=Andrew|last=Cohen|pos=WR|rs=y}}
+{{American football roster/Player|num=44|class=SO|first=Owen|last=Ruskavich|pos=TE|rs=y}}
+{{American football roster/Player|num=46|class=FR|first=Dylan|last=Reiman|pos=TE|rs=y}}
+{{American football roster/Player|num=52|class=SR|first=James|last=Brockermeyer|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=55|class=SO|first=Nino|last=Francavilla|pos=OL}}
+{{American football roster/Player|num=61|class=JR|first=Francis|last=Mauigoa|pos=OL|link=y}}
+{{American football roster/Player|num=62|class=SO|first=Tommy|last=Kinsler IV|pos=OL|rs=y}}
+{{American football roster/Player|num=63|class=SO|first=Samson|last=Okunlola|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=64|class=FR|first=Ralph|last=Scroggins|pos=OL}}
+{{American football roster/Player|num=65|class=FR|first=Seuseu|last=Alofaituli|pos=OL}}
+{{American football roster/Player|num=66|class=FR|first=Max|last=Buchanan|pos=OL}}
+{{American football roster/Player|num=70|class=SR|first=Markel|last=Bell|pos=OL|link=y}}
+{{American football roster/Player|num=71|class=FR|first=Jaden|last=Wilkerson|pos=OL}}
+{{American football roster/Player|num=72|class=FR|first=Demetrius|last=Campbell|pos=OL}}
+{{American football roster/Player|num=73|class=SR|first=Anez|last=Cooper|pos=OL|link=y}}
+{{American football roster/Player|num=74|class=FR|first=Yerovi|last=Valdes Alfonso|pos=OL|rs=y}}
+{{American football roster/Player|num=76|class=SR|first=Ryan|last=Rodriguez|pos=OL|rs=y|link=y}}
+{{American football roster/Player|num=77|class=FR|first=Juan|last=Minaya|pos=OL|rs=y}}
+{{American football roster/Player|num=78|class=JR|first=Matthew|last=McCoy|pos=OL|rs=y}}
+{{American football roster/Player|num=79|class=FR|first=Deryc|last=Plazz|pos=OL|rs=y}}
+{{American football roster/Player|num=80|class=FR|first=Hunter|last=Carver|pos=TE|rs=y}}
+{{American football roster/Player|num=81|class=SO|first=Riply|last=Luna|pos=QB|rs=y}}
+{{American football roster/Player|num=84|class=JR|first=Jack|last=Nickel|pos=TE|rs=y}}
+{{American football roster/Player|num=85|class=SO|first=Jackson|last=Carver|pos=TE|rs=y}}
+{{American football roster/Player|num=86|class=SO|first=Kolby|last=Luna|pos=WR|rs=y}}
+{{American football roster/Player|num=87|class=SR|first=Alex|last=Bauman|pos=TE|link=y}}
+{{American football roster/Player|num=88|class=FR|first=Luka|last=Gilbert|pos=TE}}
+
+|defensive_players=
+{{American football roster/Player|num=0|class=SR|first=Keionte|last=Scott|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=1|class=GS|first=Mohamed|last=Toure|pos=LB|link=y|dab=Mohamed Toure (American football)}}
+{{American football roster/Player|num=2|class=SO|first=Damari|last=Brown|pos=DB|rs=y}}
+{{American football roster/Player|num=3|class=SR|first=Akheem|last=Mesidor|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=4|class=JR|first=Rueben|last=Bain Jr.|pos=DL|link=y}}
+{{American football roster/Player|num=5|class=SO|first=Justin|last=Scott|pos=DL|link=y|dab=Justin Scott (American football)}}
+{{American football roster/Player|num=6|class=SO|first=Xavier|last=Lucas|pos=DB|link=y}}
+{{American football roster/Player|num=7|class=SO|first=Zechariah|last=Poyser|pos=DB|rs=y}}
+{{American football roster/Player|num=8|class=SR|first=Jakobe|last=Thomas|pos=DB|rs=y|link=y}}
+{{American football roster/Player|num=9|class=JR|first=Malik|last=Bryant|pos=LB}}
+{{American football roster/Player|num=10|class=JR|first=Raul|last=Aguirre Jr.|pos=LB|link=y|dab=Popo Aguirre}}
+{{American football roster/Player|num=11|class=SR|first=David|last=Blay Jr.|pos=DL|rs=y|link=y}}
+{{American football roster/Player|num=12|class=SO|first=Marquise|last=Lightfoot|pos=DL|link=y}}
+{{American football roster/Player|num=13|class=FR|first=Bryce|last=Fitzgerald|pos=DB|link=y}}
+{{American football roster/Player|num=14|class=FR|first=Hayden|last=Lowe|pos=DL}}
+{{American football roster/Player|num=15|class=JR|first=Markeith|last=Williams|pos=DB|rs=y}}
+{{American football roster/Player|num=16|class=FR|first=Ja'Boree|last=Antoine|pos=DB}}
+{{American football roster/Player|num=17|class=SO|first=Bobby|last=Washington Jr.|pos=LB|rs=y}}
+{{American football roster/Player|num=18|class=SO|first=Armondo|last=Blount|pos=DL|link=y}}
+{{American football roster/Player|num=19|class=SR|first=Charles "Chuck"|last=Brantley|pos=DB|rs=y|link=y|dab=Charles Brantley (American football)}}
+{{American football roster/Player|num=20|class=FR|first=Chris|last=Ewald Jr.|pos=DB}}
+{{American football roster/Player|num=21|class=SR|first=Jaylin|last=Alderman|pos=LB|rs=y}}
+{{American football roster/Player|num=22|class=SO|first=Cam|last=Pruitt|pos=LB}}
+{{American football roster/Player|num=23|class=SO|first=Dylan|last=Day|pos=DB}}
+{{American football roster/Player|num=24|class=SO|first=Ethan|last=O'Connor|pos=DB|rs=y|link=y|dab=Ethan O'Connor (American football)}}
+{{American football roster/Player|num=25|class=SR|first=Jadais|last=Richard|pos=DB}}
+{{American football roster/Player|num=26|class=FR|first=Amari|last=Wallace|pos=DB}}
+{{American football roster/Player|num=27|class=FR|first=Ryan|last=Mack|pos=DB|rs=y}}
+{{American football roster/Player|num=28|class=SR|first=Isaiah|last=Taylor|pos=DB|rs=y}}
+{{American football roster/Player|num=29|class=SO|first=OJ|last=Frederique Jr.|pos=DB|link=y}}
+{{American football roster/Player|num=30|class=FR|first=Kellen|last=Wiley Jr.|pos=LB}}
+{{American football roster/Player|num=31|class=SR|first=Wesley|last=Bissainthe|pos=LB|link=y}}
+{{American football roster/Player|num=32|class=SO|first=Kamal|last=Bonner|pos=LB|rs=y}}
+{{American football roster/Player|num=33|class=FR|first=Booker|last=Pickett|pos=DL|rs=y}}
+{{American football roster/Player|num=34|class=SO|first=Adarius|last=Haynes|pos=LB}}
+{{American football roster/Player|num=35|class=FR|first=Herbert|last=Scroggins III|pos=DL}}
+{{American football roster/Player|num=36|class=JR|first=Nick|last=Kelly|pos=DB|rs=y}}
+{{American football roster/Player|num=39|class=FR|first=Casey|last=Rizzi|pos=LB|rs=y}}
+{{American football roster/Player|num=40|class=GS|first=Briton|last=Allen|pos=DB}}
+{{American football roster/Player|num=41|class=SR|first=Chase|last=Smith|pos=LB|rs=y}}
+{{American football roster/Player|num=42|class=FR|first=Artavius|last=Jones|pos=DL|rs=y}}
+{{American football roster/Player|num=43|class=JR|first=Tyler|last=Rowe|pos=DB|rs=y}}
+{{American football roster/Player|num=44|class=SO|first=Cole|last=McConathy II|pos=DL}}
+{{American football roster/Player|num=45|class=SO|first=Braylon|last=Lamar|pos=LB|rs=y}}
+{{American football roster/Player|num=47|class=FR|first=Stone|last=Stroud|pos=DB|rs=y}}
+{{American football roster/Player|num=48|class=FR|first=Andres|last=Williams|pos=DB|rs=y}}
+{{American football roster/Player|num=52|class=JR|first=Jack|last=McManus|pos=LB|rs=y}}
+{{American football roster/Player|num=54|class=FR|first=Ezekiel|last=Marcelin Jr.|pos=LB}}
+{{American football roster/Player|num=55|class=FR|first=Mykah|last=Newton|pos=DL}}
+{{American football roster/Player|num=90|class=FR|first=Daylen|last=Russell|pos=DL|rs=y}}
+{{American football roster/Player|num=92|class=SO|first=Samuel|last=Coufal|pos=DL|rs=y}}
+{{American football roster/Player|num=93|class=FR|first=Donta|last=Simpson|pos=DL|link=y}}
+{{American football roster/Player|num=95|class=SO|first=Cooper|last=Ricks|pos=DL|rs=y}}
+{{American football roster/Player|num=99|class=JR|first=Ahmad|last=Moten Sr.|pos=DL|rs=y|link=y}}
+
+|special_teams_players=
+{{American football roster/Player|num=38|class=SR|first=Carter|last=Davis|pos=K}}
+{{American football roster/Player|num=45|class=SR|first=Bert|last=Auburn|pos=K|rs=y|link=y}}
+{{American football roster/Player|num=46|class=JR|first=Adam|last=Booker|pos=LS|rs=y}}
+{{American football roster/Player|num=54|class=SR|first=Michael|last=Donovan|pos=LS|rs=y}}
+{{American football roster/Player|num=94|class=JR|first=Dylan|last=Joyce|pos=P}}
+{{American football roster/Player|num=96|class=FR|first=Tucker|last=Tevepaugh|pos=P|rs=y}}
+{{American football roster/Player|num=97|class=SO|first=Will|last=Rocha|pos=K|rs=y}}
+}}
+{{American football roster/Footer|roster_url=https://miamihurricanes.com/sports/football/roster/season/2025-26/|accessdate=August 26, 2025
+|head_coach=
+*[[Mario Cristobal]]
+|asst_coach=
+*[[Shannon Dawson]] – ''Offensive Coordinator/Quarterbacks''
+*[[Corey Hetherman]] – ''Defensive Coordinator/Linebackers''
+*[[Alex Mirabal]] – ''Assistant Head Coach/Offensive Line''
+*[[Damione Lewis]] – ''Defensive Line''
+*[[Kevin Beard]] – ''Wide Receivers''
+*[[Zac Etheridge]] – ''Cornerbacks''
+*Matt Merritt – ''Running Backs''
+*[[Jason Taylor (American football)|Jason Taylor]] – ''Defensive Line''
+*Cody Woodiel – ''Tight Ends''
+}}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Single Set Back
+| DScheme       = 4-2
+| SpecialTeams  = Yes
+| KeyReserves   = Yes
+| 3Deep         = Yes
+| QB_Starter    = 11 [[Carson Beck]]
+| QB_Backup     = 8 [[Emory Williams (American football)|Emory Williams]]
+| QB_Third      = 16 Luke Nickel
+| RB1_Starter   = 4 [[Mark Fletcher Jr.]] 
+| RB1_Backup    = 6 [[CharMar Brown]]
+| RB1_Third     = 22 [[Girard Pringle Jr.]]
+| WR1_Starter   = 0 [[Keelan Marion]] 
+| WR1_Backup    = 3 Joshua Moore 
+| WR1_Third     = 
+| WR2_Starter   = 7 [[CJ Daniels]]
+| WR2_Backup    = 1 [[Joshisa Trader]]
+| WR2_Third     = 
+| WR3_Starter   = 10 [[Malachi Toney]]
+| WR3_Backup    = 17 Tony Johnson 
+| WR3_Third     = 
+| TE1_Starter   = 87 [[Alex Bauman]]
+| TE1_Backup    = 9 [[Elija Lofton]] 
+| TE1_Third     = 88 Luka Gilbert
+| LT_Starter    = 70 [[Markel Bell]]
+| LT_Backup     = 79 Deryc Plazz 
+| LT_Third      = 
+| LG_Starter    = 78 Matthew McCoy 
+| LG_Backup     = 63 [[Samson Okunlola]] 
+| LG_Third      = 
+| C_Starter     = 52 [[James Brockermeyer]]
+| C_Backup      = 76 [[Ryan Rodriguez]] 
+| C_Third       = 
+| RG_Starter    = 73 [[Anez Cooper]]
+| RG_Backup     = 66 Max Buchanan 
+| RT_Starter    = 61 [[Francis Mauigoa]] 
+| RT_Backup     = 62 Tommy Kinsler IV 
+| RT_Third      = 
+| WLB_Starter   = 1 [[Mohamed Toure (American football)|Mohamed Toure]]
+| WLB_Backup    = 41 Chase Smith
+| WLB_Third     = 
+| ROLB_Starter   = 
+| ROLB_Backup    = 
+| ROLB_Third     = 
+| RILB_Starter  = 
+| RILB_Backup   = 
+| RILB_Third    = 
+| MLB_Starter   = 
+| MLB_Backup    = 
+| MLB_Third     = 
+| LILB_Starter  = 
+| LILB_Backup   = 
+| LILB_Third    = 
+| LOLB_Starter  = 
+| LOLB_Backup   = 
+| LOLB_Third    = 
+| SLB_Starter   = 31 [[Wesley Bissainthe]]
+| SLB_Backup    = 10 [[Popo Aguirre|Raul Aguirre Jr.]]
+| SLB_SchoolName   = MLB
+| FS_Starter    = 7 Zechariah Poyser
+| FS_Backup     = 13 [[Bryce Fitzgerald]] 
+| FS_Third      = 
+| SS_Starter    = 8 [[Jakobe Thomas]] 
+| SS_Backup     = 23 Dylan Day
+| SS_SchoolName = SS
+| S_Starter     = 0 [[Keionte Scott]]
+| S_Backup      = 28 Isaiah Taylor 
+| S_Third       = 
+| S_SchoolName  = NB
+| DB1_Starter   = 6 [[Xavier Lucas]]
+| DB1_Backup    = 29 [[OJ Frederique Jr.]]
+| DB2_Starter   = 24 [[Ethan O'Connor (American football)|Ethan O'Connor]] <br> 2 Demari Brown
+| DB2_Backup    = 16 Ja'Boree Antoine  
+| DB2_Third     = 19 [[Charles Brantley (American football)|Charles Brantley]]
+| RDE_Starter   = 3 [[Akheem Mesidor]]
+| RDE_Backup    = 35 Herbert Scroggins
+| RDT_Starter   = 99 [[Ahmad Moten Sr.]]
+| RDT_Backup    = 18 [[Armondo Blount]] 
+| LDT_Starter   = 11 [[David Blay Jr.]]
+| LDT_Backup    = 5 [[Justin Scott (American football)|Justin Scott]] 
+| LDE_Starter   = 4 [[Rueben Bain Jr.]]
+| LDE_Backup    = 12 [[Marquise Lightfoot]]
+| PK_Starter    = 38 Carter Davis 
+| PK_Backup     = 45 [[Bert Auburn]]
+| P_Starter     = 94 Dylan Joyce
+| Kick_Returner = 0 [[Keelan Marion]]
+| Punt_Returner = 10 [[Malachi Toney]]
+| Long_Snapper  = 46 Adam Booker
+| Holder        = 94 Dylan Joyce
+| ColWidth      = 170
+| Autosize      = Yes
+| RowHeight     =
+| FontSize      = 78
+| Debug         = No
+}}
+
+==Game summaries==
+===vs No. 6 Notre Dame===
+{{unreferenced section|date=September 2025}}
+{{see also|2025 Notre Dame Fighting Irish football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 6 Notre Dame Fighting Irish (0–0) at No. 10 Miami Hurricanes (0–0) – Game summary
+|date={{tooltip|August 31|Sunday}}
+|time=7:30 p.m.
+|road=No. 6 Fighting Irish
+|R1=0|R2=7|R3=0|R4=17|
+|home='''No. 10 Hurricanes'''
+|H1=0|H2=14|H3=7|H4=6|
+|stadium=[[Hard Rock Stadium]] • [[Miami Gardens, Florida]]
+|attendance= 66,793
+|weather= Rain
+|referee= Adam Savoie
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Greg McElroy]] (analyst), [[Molly McGrath]], and Taylor McGregor (sideline reporters)
+|reference=
+|scoring=
+;First quarter
+*''No scoring plays.''
+;Second quarter
+*(14:04) MIA – Malachi Toney 28-yard pass from Carson Beck, Carter Davis kick (''Drive: 8 plays, 70 yards, 2:42; '''Miami 7–0''''')
+*(5:21) ND – Micah Gilbert 7-yard pass from [[CJ Carr]], Noah Burnette kick (''Drive: 11 plays, 68 yards, 5:49; '''Tied 7–7''''')
+*(0:12) MIA – CJ Daniels 20-yard pass from Carson Beck, Carter Davis kick (''Drive: 10 plays, 75 yards, 5:09; '''Miami 14–7''''')
+;Third quarter
+*(7:23) MIA – CharMar Brown 5-yard run, Carter Davis kick (''Drive: 12 plays, 75 yards, 7:37; '''Miami 21–7''''')
+;Fourth quarter
+*(14:55) ND – [[Jordan Faison (American football)|Jordan Faison]] 2-yard pass from CJ Carr, Noah Burnette kick (''Drive: 11 plays, 64 yards, 5:16; '''Miami 21–14''''')
+*(9:42) MIA – Carter Davis 38-yard field goal (''Drive: 4 plays, 8 yards, 2:13; '''Miami 24–14''''')
+*(5:32) ND – Noah Burnette 39-yard field goal (''Drive: 10 plays, 54 yards, 4:10; '''Miami 24–17''''')
+*(3:21) ND – CJ Carr 7-yard run, Noah Burnette kick (''Drive: 3 plays, 75 yards, 1:14; '''Tied 24–24''''')
+*(1:04) MIA – Carter Davis 47-yard field goal (''Drive: 9 plays, 46 yards, 2:17; '''Miami 27–24''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 18 || 20
+|-
+| Plays–yards || 54–315 || 68–332 
+|-
+| Rushes–yards || 24–97 || 37–127 
+|-
+| Passing yards || 221 || 205 
+|-
+| Passing: comp–att–int || 19–30–1 || 20–31–0 
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 26:03 || 33:57 
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}| Notre Dame
+| Passing
+| [[CJ Carr]]
+| 19/30, 221 yards, 2 TD, INT
+|-
+| Rushing
+| [[Jadarian Price]]
+| 6 carries, 45 yards
+|-
+| Receiving
+| [[Eli Raridon]]
+| 5 receptions, 97 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 20/31, 205 yards, 2 TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 15 carries, 66 yards
+|-
+| Receiving
+| [[Malachi Toney]]
+| 6 receptions, 82 yards, TD
+|}
+{{Clear}}
+
+===vs Bethune–Cookman (FCS)===
+{{unreferenced section|date=September 2025}}
+{{see also|2025 Bethune–Cookman Wildcats football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=Bethune–Cookman Wildcats (FCS) (0–1) at No. 5 Miami Hurricanes (1–0) – Game summary
+|date={{tooltip|September 6|Saturday}}
+|time=7:00 p.m.
+|road=Wildcats <small>(FCS)</small>
+|R1=0|R2=3|R3=0|R4=0
+|home='''No. 5 Hurricanes'''
+|H1=14|H2=14|H3=7|H4=10
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=60,617
+|weather=Cloudy • '''Temperature''': {{convert|83|F|C}} • '''Wind''': SW at {{convert|2|mph}}
+|referee=Rory Bernard
+|TV=[[ACC Network|ACCNX]]/[[ESPN+]]
+|TVAnnouncers=Mike Corey (play-by-play), [[Tyoka Jackson]] (analyst), and Madison Hock (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(9:16) MIA – C.J. Daniels 40-yard pass from Carson Beck, Carter Davis kick (''Drive: 8 plays, 70 yards, 2:42; '''Miami 7–0''''')
+*(2:34) MIA – Mark Fletcher Jr. 16-yard run, Carter Davis kick (''Drive: 9 plays, 74 yards, 4:33; '''Miami 14–0''''')
+;Second quarter
+*(9:55) MIA – CharMar Brown 2-yard run, Carter Davis kick (''Drive: 8 plays, 68 yards, 4:08; '''Miami 21–0''''')
+*(3:08) MIA – Juan Dominguez 32-yard field goal (''Drive: 11 plays, 60 yards, 6:47; '''Miami 21–3''''')
+*(2:34) MIA – C.J. Daniels 5-yard pass from Carson Beck, Bert Auburn kick (''Drive: 11 plays, 71 yards, 2:24; '''Miami 28–3''''')
+;Third quarter
+*(10:39) MIA – Mark Fletcher Jr. 1-yard run, Bert Auburn kick (''Drive: 9 plays, 75 yards, 4:21; '''Miami 35–3''''')
+;Fourth quarter
+*(13:52) MIA – Girard Pringle Jr. 30-yard run, Will Rocha kick (''Drive: 5 plays, 69 yards, 1:57; '''Miami 42–3''''')
+*(1:56) MIA – Bert Auburn 31-yard field goal (''Drive: 13 plays, 67 yards, 6:11; '''Miami 45–3''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Bethune–Cookman Wildcats}}"|BCU!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 14 || 31
+|-
+| Plays–yards || 50–191 || 66–543
+|-
+| Rushes–yards || 33–92 || 30–199
+|-
+| Passing yards || 99 || 344
+|-
+| Passing: comp–att–int || 14–18–1 || 30–36–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 31:55 || 28:05
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Bethune–Cookman Wildcats}}| Bethune–Cookman
+| Passing
+| [[Timmy McClain]]
+| 13/16, 86 yards
+|-
+| Rushing
+| Camron Ransom
+| 5 carries, 39 yards
+|-
+| Receiving
+| Javon Ross
+| 4 receptions, 22 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 22/24, 267 yards, 2 TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 11 carries, 86 yards, 2 TD
+|-
+| Receiving
+| [[Malachi Toney]]
+| 6 receptions, 80 yards
+|}
+{{Clear}}
+
+===vs No. 18 South Florida===
+{{unreferenced section|date=September 2025}}
+{{see also|2025 South Florida Bulls football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 18 South Florida Bulls (2–0) at No. 5 Miami Hurricanes (2–0) – Game summary
+|date={{tooltip|September 13|Saturday}}
+|time=4:30 p.m.
+|road=No. 18 Bulls
+|R1=3|R2=3|R3=0|R4=6|
+|home='''No. 5 Hurricanes'''
+|H1=14|H2=14|H3=7|H4=14|
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=66,591
+|weather=Cloudy • '''Temperature''': {{convert|82|F|C}} • '''Wind''': NE at {{convert|3|mph|km/h}}
+|referee=Tim Hedgepeth
+|TV=[[CW Sports|The CW]]
+|TVAnnouncers=[[Thom Brennaman]] (play-by-play), [[Will Blackmon]] (analyst), and Wes Bryant (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(9:34) MIA – Joshua Moore 8-yard pass from Carson Beck, Carter Davis kick (''Drive: 9 plays, 75 yards, 5:26; '''Miami 7–0''''')
+*(2:58) MIA – Joshua Moore 39-yard pass from Carson Beck, Carter Davis kick (''Drive: 9 plays, 85 yards, 4:31; '''Miami 14–0''''')
+*(0:26) USF – Nico Gramatica 45-yard field goal (''Drive: 7 plays, 48 yards, 2:32; '''Miami 14–3''''')
+;Second quarter
+*(11:16) USF – Nico Gramatica 28-yard field goal (''Drive: 8 plays, 65 yards, 2:29; '''Miami 14–6''''')
+*(10:08) MIA – Mark Fletcher Jr. 38-yard run, Carter Davis kick (''Drive: 3 plays, 75 yards, 1:11; '''Miami 21–6''''')
+*(2:33) MIA – Carson Beck Jr. 2-yard run, Carter Davis kick (''Drive: 6 plays, 25 yards, 3:03; '''Miami 28–6''''')
+;Third quarter
+*(0:35) MIA – Mark Fletcher Jr. 13-yard run, Carter Davis kick (''Drive: 6 plays, 91 yards, 3:33; '''Miami 35–6''''')
+;Fourth quarter
+*(12:48) USF – Christian Neptune 12-yard pass from Byrum Brown, two–point conversion failed (''Drive: 3 plays, 75 yards, 1:11; '''Miami 35–12''''')
+*(7:04) MIA – CharMar Brown 1-yard pass from Carson Beck, Carter Davis kick (''Drive: 9 plays, 75 yards, 5:44; '''Miami 42–12''''')
+*(1:48) MIA – Girad Pringle Jr. 5-yard run, Bret Auburn kick (''Drive: 7 plays, 57 yards, 2:20; '''Miami 49–12''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|South Florida Bulls|color=black}}"|USF!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 15 || 17
+|-
+| Plays–yards || 68–332 || 68–576
+|-
+| Rushes–yards || 27–40 || 38–205
+|-
+| Passing yards || 292 || 371
+|-
+| Passing: comp–att–int || 24–41–1 || 25–30–2
+|-
+| Turnovers || 2 || 2
+|-
+| Time of possession || 23:59 || 36:01
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|South Florida Bulls|color=black}}| South Florida
+| Passing
+| [[Byrum Brown]]
+| 20/36, 274 yards, TD, INT
+|-
+| Rushing
+| Alvon Isaac
+| 6 carries, 20 yards
+|-
+| Receiving
+| [[Chas Nimrod]]
+| 4 receptions, 128 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 23/28, 340 yards, 3 TD, 2 INT
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 16 carries, 121 yards, 3 TD
+|-
+| Receiving
+| [[Keelan Marion]]
+| 6 receptions, 81 yards
+|}
+{{Clear}}
+
+===vs Florida (rivalry)===
+{{see also|2025 Florida Gators football team|Florida–Miami football rivalry|Florida Cup}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=Florida Gators (1–2) at No. 4 Miami Hurricanes (3–0) – Game summary
+|date={{tooltip|September 20|Saturday}}
+|time=7:30 p.m.
+|road=Gators
+|R1=0|R2=0|R3=7|R4=0
+|home='''No. 4 Hurricanes'''
+|H1=7|H2=6|H3=0|H4=13
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=66,713
+|weather=Rain • '''Temperature''': {{convert|83|F|C}} • '''Wind''': NE 6 mph
+|referee=David Smith
+|TV=[[Saturday Night Football|ABC]]
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), and [[Holly Rowe]] (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(9:25) MIA – CharMar Brown 2-yard run, Carter Davis kick (''Drive: 7 plays, 56 yards, 3:31; '''Miami 7–0''''')
+;Second quarter
+*(14:04) MIA – Carter Davis 53-yard field goal (''Drive: 16 plays, 37 yards, 8:19; '''Miami 10–0''''')
+*(1:29) MIA – Carter Davis 28-yard field goal (''Drive: 10 plays, 52 yards, 3:22; '''Miami 13–0''''')
+;Third quarter
+*(3:24) FLA – Jadan Baugh 7-yard run, Trey Smack kick (''Drive: 11 plays, 80 yards, 6:12; '''Miami 13–7''''')
+;Fourth quarter
+*(4:08) MIA – CharMar Brown 1-yard run, two-point conversion failed (''Drive: 13 plays, 80 yards, 7:12; '''Miami 19–7''''')
+*(1:56) MIA – Mark Fletcher Jr. 1-yard run, Carter Davis kick (''Drive: 4 plays, 22 yards, 1:02; '''Miami 26–7''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Florida Gators|color=black}}"|FLA!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 7 || 21
+|-
+| Plays–yards || 52–141 || 76–344
+|-
+| Rushes–yards || 29–80 || 46–184
+|-
+| Passing yards || 61 || 160
+|-
+| Passing: comp–att–int || 12–23–0 || 17–30–1
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 23:30 || 36:30
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Florida Gators|color=black}}| Florida
+| Passing
+| [[DJ Lagway]]
+| 12/23, 61 yards
+|-
+| Rushing
+| [[Jadan Baugh]]
+| 12 carries, 46 yards, TD
+|-
+| Receiving
+| [[Vernell Brown III]]
+| 2 receptions, 22 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 17/30, 160 yards, INT
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 24 carries, 124 yards, TD
+|-
+| Receiving
+| [[CharMar Brown]]
+| 4 receptions, 53 yards
+|}
+{{Clear}}
+
+===at No. 18 Florida State (rivalry)===
+{{see also|2025 Florida State Seminoles football team|Florida State–Miami football rivalry|Florida Cup}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 3 Miami Hurricanes (4–0) at No. 18 Florida State Seminoles (3–1) – Game summary
+|date={{tooltip|October 4|Saturday}}
+|time=7:30 p.m.
+|road='''No. 3 Hurricanes'''
+|R1=7 |R2=7 |R3=14 |R4=0
+|home=No. 18 Seminoles
+|H1=3 |H2=0 |H3=0 |H4=19
+|stadium=[[Doak Campbell Stadium]] • [[Tallahassee, Florida]]
+|attendance=67,277
+|weather=Cloudy • '''Temperature''': {{convert|83|F|C}} • '''Wind''': NE 10 mph
+|referee=Jerry Magallanes
+|TV=ABC
+|TVAnnouncers=Chris Fowler (play-by-play), Kirk Herbstreit (analyst), and Holly Rowe (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(10:02) FSU – Jake Weinberg 23-yard field goal (''Drive: 11 plays, 70 yards, 4:58; '''Florida State 3–0''''')
+*(0:50) MIA – CJ Daniels 4-yard pass from Carson Beck, Carter Davis kick (''Drive: 9 plays, 79 yards, 4:51; '''Miami 7–3''''')
+;Second quarter
+*(11:25) MIA – Malachi Toney 44-yard pass from Carson Beck, Carter Davis kick (''Drive: 1 play, 44 yards, 0:08; '''Miami 14–3''''')
+;Third quarter
+*(9:09) MIA – Malachi Toney 40-yard pass from Carson Beck, Carter Davis kick (''Drive: 10 plays, 75 yards, 5:51; '''Miami 21–3''''')
+*(3:53) MIA – CJ Daniels 24-yard pass from Carson Beck, Carter Davis kick (''Drive: 8 plays, 80 yards, 4:03; '''Miami 28–3''''')
+;Fourth quarter
+*(10:04) FSU – [[Lawayne McCoy]] 8-yard pass from [[Tommy Castellanos]], [[Micah Danzy]] two-point run (''Drive: 10 plays, 47 yards, 2:56; '''Miami 28–11''''')
+*(3:22) FSU – Randy Pittman Jr. 6-yard pass from Tommy Castellanos, Lawayne McCoy-Tommy Castellanos two-point pass (''Drive: 19 plays, 96 yards, 5:10; '''Miami 28–19''''')
+*(0:20) FSU – Jake Weinberg 35-yard field goal (''Drive: 7 plays, 60 yards, 0:52; '''Miami 28–22''''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{CollegePrimaryStyle|Florida State Seminoles}}"|FSU
+|-
+| First downs || 14 || 28
+|-
+| Plays–yards || 59–338 || 83–404
+|-
+| Rushes–yards || 32–98 || 38–132
+|-
+| Passing yards || 240 || 272
+|-
+| Passing: comp–att–int || 20–27–0 || 25–45–2
+|-
+| Turnovers || 0 || 3
+|-
+| Time of possession || 30:24 || 29:36
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 20/27, 240 yards, 4 TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 12 carries, 41 yards
+|-
+| Receiving
+| [[Malachi Toney]]
+| 7 receptions, 107 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Florida State Seminoles}}| Florida State
+| Passing
+| [[Tommy Castellanos]]
+| 25/45, 272 yards, 2 TD, 2 INT
+|-
+| Rushing
+| Tommy Castellanos
+| 16 carries, 57 yards
+|-
+| Receiving
+| [[Duce Robinson]]
+| 6 receptions, 87 yards
+|}
+{{Clear}}
+
+===vs Louisville (rivalry)===
+{{see also|2025 Louisville Cardinals football team|Louisville–Miami football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=Louisville Cardinals (4–1) at No. 2 Miami Hurricanes (5–0) – Game summary
+|date={{tooltip|October 17|Friday}}
+|time=7:00 p.m.
+|road='''Cardinals'''
+|R1=14 |R2=0 |R3=3 |R4=7
+|home=No. 2 Hurricanes
+|H1=7 |H2=3 |H3=3 |H4=8
+|stadium=Hard Rock Stadium • Miami Gardens, Florida
+|attendance=66,573
+|weather=Cloudy • '''Temperature''': {{convert|79|F|C}} • '''Wind''': NE at {{convert|7|mph}}
+|referee=Adam Savoie
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Dave Pasch]] (play-by-play), [[Dusty Dvoracek]] (analyst), and Taylor McGregor (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(8:55) LOU – Miller Moss 1-yard run (Cooper Ranvier kick) ''(Drive: 11 plays, 75 yards, 6:05; '''Louisville 7–0''')''
+*(5:09) LOU – Chris Bell 35-yard pass from Miller Moss (Cooper Ranvier kick) ''(Drive: 4 plays, 46 yards, 2:06; '''Louisville 14–0''')''
+*(2:19) MIA – Mark Fletcher Jr. 2-yard run (Carter Davis kick) ''(Drive: 5 plays, 75 yards, 2:50; '''Louisville 14–7''')''
+;Second quarter
+*(1:56) MIA – Carter Davis 27-yard field goal ''(Drive: 7 plays, 61 yards, 3:34; '''Louisville 14–10''')''
+;Third quarter
+*(10:58) LOU – Cooper Ranvier 48-yard field goal ''(Drive: 6 plays, 34 yards, 2:22; '''Louisville 17–10''')''
+*(1:51) MIA – Carter Davis 41-yard field goal ''(Drive: 6 plays, 32 yards, 2:52; '''Louisville 17–13''')''
+;Fourth quarter
+*(13:27) LOU – Chris Bell 36-yard pass from Miller Moss (Cooper Ranvier kick) ''(Drive: 8 plays, 75 yards, 3:24; '''Louisville 24–13''')''
+*(7:37) MIA – Malachi Toney 12-yard run (CJ Daniels pass from Malachi Toney) ''(Drive: 1 play, 12 yards, 0:05; '''Louisville 24–21''')''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegePrimaryStyle|Louisville Cardinals|color=white}}"|LOU !! style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 21 || 15
+|-
+| Plays–yards || 68–367 || 59–334
+|-
+| Rushes–yards || 31–119 || 24–63
+|-
+| Passing yards || 248 || 271
+|-
+| Passing: comp–att–int || 23–37–0 || 25–35–4
+|-
+| Turnovers || 1 || 4
+|-
+| Time of possession || 31:16 || 28:44
+|-
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Louisville Cardinals|color=white}}| Louisville
+| Passing
+| [[Miller Moss]]
+| 23/37, 248 yards, 2 TD
+|-
+| Rushing
+| [[Isaac Brown (American football)|Isaac Brown]]
+| 15 carries, 113 yards
+|-
+| Receiving
+| [[Chris Bell (wide receiver)|Chris Bell]]
+| 9 receptions, 136 yards, 2 TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 25/35, 271 yards, 4 INT
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 8 carries, 18 yards, TD
+|-
+| Receiving
+| [[Malachi Toney]]
+| 9 receptions, 135 yards
+|}
+{{Clear}}
+
+===vs Stanford===
+{{see also|2025 Stanford Cardinal football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=Stanford Cardinal (3–4) at No. 9 Miami Hurricanes (5–1) – Game summary
+|date={{tooltip|October 25|Saturday}}
+|time=7:00 p.m.
+|road=Cardinal
+|R1=7 |R2=0 |R3=0 |R4=0
+|home='''No. 9 Hurricanes'''
+|H1=0 |H2=7 |H3=21 |H4=14
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=63,892
+|weather=Cloudy
+|referee=Mike Roche
+|TV=ESPN
+|TVAnnouncers=[[Mark Jones (sportscaster)|Mark Jones]] (play-by-play), Roddy Jones (analyst), and [[Quint Kessenich]] (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*(4:35) STAN – Caden High 9-yard pass from [[Ben Gulbranson]], (Emmet Kenney kick) ''(Drive: 12 plays, 74 yards, 5:23; '''Stanford 7–0''')''
+;Second quarter
+*(1:15) MIA – CJ Daniels 5-yard pass from Carson Beck, (Carter Davis kick) ''(Drive: 15 plays, 71 yards, 7:26; '''Tied 7–7''')''
+;Third quarter
+*(9:34) MIA – Mark Fletcher Jr. 1-yard run, (Carter Davis kick) ''(Drive: 6 plays, 40 yards, 2:22; '''Miami 14–7''')''
+*(3:48) MIA – Mark Fletcher Jr. 3-yard run, (Carter Davis kick) ''(Drive: 1 play, 3 yards, 0:05; '''Miami 21–7''')''
+*(0:32) MIA – Mark Fletcher Jr. 7-yard run, (Carter Davis kick) ''(Drive: 4 plays, 45 yards, 1:59; '''Miami 28–7''')''
+;Fourth quarter
+*(9:34) MIA – Jordan Lyle 17-yard run, (Bert Auburn kick) ''(Drive: 8 plays, 76 yards, 4:32; '''Miami 35–7''')''
+*(0:26) MIA – Girard Pringle Jr. 3-yard run, (Bert Auburn kick) ''(Drive: 12 plays, 55 yards, 5:53; '''Miami 42–7''')''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Stanford Cardinal}}"|STAN!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 8 || 25
+|-
+| Plays–yards || 53–144  || 74–404
+|-
+| Rushes–yards || 27–55 || 44–199
+|-
+| Passing yards || 89 || 205
+|-
+| Passing: comp–att–int || 12–26–2 || 22–30–0
+|-
+| Turnovers || 2 || 0
+|-
+| Time of possession || 23:18 || 36:42
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Stanford Cardinal}}| Stanford
+| Passing
+| [[Ben Gulbranson]]
+| 9/21, 50 yards, TD, 2 INT
+|-
+| Rushing
+| [[Cole Tabb]]
+| 19 carries, 64 yards
+|-
+| Receiving
+| Caden High
+| 3 receptions, 36 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 21/28, 189 yards, TD
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 23 carries, 106 yards, 3 TD
+|-
+| Receiving
+| Tony Johnson
+| 3 receptions, 69 yards
+|}
+{{Clear}}
+
+===at SMU===
+{{see also|2025 SMU Mustangs football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 10т Miami Hurricanes (6–1) at SMU Mustangs (5–3) – Game summary
+|date={{tooltip|November 1|Saturday}}
+|time=12:00 p.m.
+|road=No. 10т Hurricanes
+|R1= 7|R2= 3|R3= 7|R4= 3 |R5=0
+|home='''Mustangs'''
+|H1= 0|H2= 7|H3= 10|H4= 3 |H5=6
+|stadium=[[Gerald J. Ford Stadium]] • [[Dallas|Dallas, Texas]]
+|attendance=35,074
+|weather=Cloudy, {{convert|59|F|C}}
+|referee=Jerry Magallanes
+|TV=ESPN
+|TVAnnouncers=Mark Jones (play-by-play), Roddy Jones (analyst), and Quint Kessenich (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*MIA – Joshisa Trader 36-yard pass from Carson Beck (Carter Davis kick), 4:16. ''Hurricanes 7–0. '''Drive: 8 plays, 62 yards, 4:27.'''''
+;Second quarter
+*SMU – Yamir Knight 28-yard pass from Kevin Jennings (Sam Keltner kick), 9:22. ''Tied 7–7. '''Drive: 1 play, 28 yards, 0:06.'''''
+*MIA – Carter Davis 22-yard field goal, 0:07. ''Hurricanes 10–7. '''Drive: 4 plays, 5 yards, 0:42.'''''
+;Third quarter
+*SMU – Kevin Jennings 3-yard run (Sam Keltner kick), 12:11. ''Mustangs 14–10. '''Drive: 9 plays, 79 yards, 2:43.'''''
+*MIA – Alex Bauman 4-yard pass from Carson Beck (Carter Davis kick), 9:06. ''Hurricanes 17–14. '''Drive: 7 plays, 75 yards, 2:59.'''''
+*SMU – Sam Keltner 43-yard field goal, 0:07. ''Tied 17–17. '''Drive: 10 plays, 44 yards, 3:56.'''''
+;Fourth quarter
+*MIA – Carter Davis 45-yard field goal, 9:34. ''Hurricanes 20–17. '''Drive: 10 plays, 49 yards, 5:33.'''''
+*SMU – Sam Keltner 38-yard field goal, 0:25. ''Tied 20–20. '''Drive: 11 plays, 69 yards, 1:44.'''''
+'''Overtime'''
+*SMU – T. J. Harden 1-yard run. ''Mustangs 26–20. '''Drive: 6 plays, 25 yards.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{CollegePrimaryStyle|SMU Mustangs|color=white}}"|SMU
+|-
+| First downs || 23 || 20
+|-
+| Plays–yards || 78–433 || 70–388
+|-
+| Rushes–yards || 40–159 || 25–23
+|-
+| Passing yards || 274 || 365
+|-
+| Passing: comp–att–int || 26–38–2 || 29–45–0
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 37:42 || 22:18
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 26/38, 274 yards, 2 TD, 2 INT
+|-
+| Rushing
+| [[Mark Fletcher Jr.]]
+| 16 carries, 84 yards
+|-
+| Receiving
+| [[Joshisa Trader]]
+| 5 receptions, 81 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|SMU Mustangs|color=white}}| SMU
+| Passing
+| [[Kevin Jennings (American football)|Kevin Jennings]]
+| 29/44, 365 yards, TD
+|-
+| Rushing
+| [[TJ Harden|T. J. Harden]]
+| 8 carries, 27 yards, TD
+|-
+| Receiving
+| [[Jordan Hudson]]
+| 11 receptions, 136 yards
+|}
+{{Clear}}
+
+===vs Syracuse===
+{{see also|2025 Syracuse Orange football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=Syracuse Orange (3–6) at No. 18 Miami Hurricanes (6–2) – Game summary
+|date={{tooltip|November 8|Saturday}}
+|time=3:30 p.m.
+|road=Orange
+|R1=0 |R2=0 |R3=3 |R4=7
+|home='''No. 18 Hurricanes'''
+|H1=0 |H2=14 |H3=17 |H4=7
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=60,337
+|weather=Sunny • '''Temperature''': {{convert|83|F|C}} • '''Wind''': SW at {{convert|2|mph}}
+|referee=Riley Johnson
+|TV=ESPN
+|TVAnnouncers=[[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), and [[Kris Budden]] (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*''No scoring plays.''
+;Second quarter
+*MIA – Carson Beck 14-yard pass from Malachi Toney (Carter Davis kick), 2:16. ''Hurricanes 7–0. '''Drive: 5 plays, 90 yards, 3:08.'''''
+*MIA – Keionte Scott 38-yard interception return (Carter Davis kick), 1:50. ''Hurricanes 14–0. ''
+;Third quarter
+*SYR – Tripp Woody 38-yard field goal, 11:12. ''Hurricanes 14–3. '''Drive: 8 plays, 55 yards, 3:48.'''''
+*MIA – Keelan Marion 61-yard pass from Carson Beck (Carter Davis kick), 9:57. ''Hurricanes 21–3. '''Drive: 3 plays, 78 yards, 1:09.'''''
+*MIA – [[Girard Pringle Jr.]] 19-yard run (Carter Davis kick), 2:25. ''Hurricanes 28–3. '''Drive: 9 plays, 83 yards, 4:52.'''''
+*MIA – Carter Davis 36-yard field goal, 0:00. ''Hurricanes 31–3. '''Drive: 4 plays, 5 yards, 1:28.'''''
+;Fourth quarter
+*MIA – Francis Mauigoa 3-yard run (Bert Auburn kick), 2:53. ''Hurricanes 38–3. '''Drive: 5 plays, 51 yards, 2:56.'''''
+*SYR – Elijah Washington-Baker 17-yard pass from Joseph Filardi (Tripp Woody kick), 0:21. ''Hurricanes 38–10. '''Drive: 8 plays, 75 yards, 2:32.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Syracuse Orange}}"|SYR!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 20 || 21
+|-
+| Plays–yards || 71–285 || 57–385
+|-
+| Rushes–yards || 43–161 || 32–124
+|-
+| Passing yards || 124 || 261
+|-
+| Passing: comp–att–int || 15–28–2 || 19–25–0
+|-
+| Turnovers || 3 || 0
+|-
+| Time of possession || 29:37 || 30:23
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Syracuse Orange}}| Syracuse
+| Passing
+| [[Rickie Collins]]
+| 12/25, 85 yards, 2 INT
+|-
+| Rushing
+| [[Yasin Willis]]
+| 13 carries, 63 yards
+|-
+| Receiving
+| Daunte Bacheyie
+| 2 receptions, 22 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 18/24, 247 yards, TD
+|-
+| Rushing
+| [[Girard Pringle Jr.]]
+| 7 carries, 55 yards, TD
+|-
+| Receiving
+| [[Keelan Marion]]
+| 3 receptions, 116 yards, TD
+|}
+{{Clear}}
+
+===vs NC State===
+{{see also|2025 NC State Wolfpack football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=NC State Wolfpack (5–4) at No. 15 Miami Hurricanes (7–2) – Game summary
+|date={{tooltip|November 15|Saturday}}
+|time=3:30 p.m.
+|road=Wolfpack
+|R1=0 |R2=0 |R3=0 |R4=7
+|home='''No. 15 Hurricanes'''
+|H1=10 |H2=14 |H3=10 |H4=7
+|stadium= Hard Rock Stadium • Miami Gardens, Florida
+|attendance=59,157
+|weather=Cloudy • '''Temperature''': {{convert|78|F|C}} • '''Wind''': E at {{convert|7|mph}}
+|referee=Justin Elliott
+|TV=ESPN
+|TVAnnouncers=Mark Jones (play-by-play), Roddy Jones (analyst), and Quint Kessenich (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*MIA – Carter Davis 31-yard field goal, 7:13. ''Hurricanes 3–0. '''Drive: 11 plays, 77 yards, 5:37.'''''
+*MIA – Jakobe Thomas 60-yard interception return, Carter Davis kick 3:36. ''Hurricanes 10–0. ''
+;Second quarter
+*MIA – CharMar Brown 1-yard run, Carter Davis kick 11:16. ''Hurricanes 17–0. '''Drive: 3 plays, 47 yards, 1:32.'''''
+*MIA – Malachi Toney 14-yard pass from Carson Beck, Carter Davis kick 0:33. ''Hurricanes 24–0. '''Drive: 9 plays, 66 yards, 2:43.'''''
+;Third quarter
+*MIA – Elija Lofton 29-yard pass from Carson Beck, Carter Davis kick 9:55. ''Hurricanes 31–0. '''Drive: 8 plays, 85 yards, 4:58.'''''
+*MIA – Carter Davis 38-yard field goal, 3:51. ''Hurricanes 34–0. '''Drive: 10 plays, 67 yards, 5:13.'''''
+;Fourth quarter
+*MIA – Malachi Toney 15-yard pass from Carson Beck, Bert Auburn kick 11:48. ''Hurricanes 41–0. '''Drive: 8 plays, 88 yards, 4:27.'''''
+*NCSU – CJ Bailey 10-yard run, Kanoah Vinesett kick 2:18. ''Hurricanes 41–7. '''Drive: 10 plays, 75 yards, 5:01.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|NC State Wolfpack|color=white}}"|NCSU!!style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}"|MIA
+|-
+| First downs || 9 || 28
+|-
+| Plays–yards || 50–143 || 70–581
+|-
+| Rushes–yards || 20–23 || 37–214
+|-
+| Passing yards || 120 || 367
+|-
+| Passing: comp–att–int || 17–30–2 || 24–33–0
+|-
+| Turnovers || 2 || 1
+|-
+| Time of possession || 23:17 || 36:43
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|NC State Wolfpack|color=white}}| NC State
+| Passing
+| [[CJ Bailey]]
+| 17/30, 120 yards, 2 INT
+|-
+| Rushing
+| [[Jayden Scott]]
+| 7 carries, 14 yards
+|-
+| Receiving
+| Jayden Scott
+| 3 receptions, 40 yards
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Miami Hurricanes|color=white}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 21/27, 291 yards, 3 TD
+|-
+| Rushing
+| [[Girard Pringle Jr.]]
+| 17 carries, 116 yards
+|-
+| Receiving
+| [[Keelan Marion]]
+| 7 receptions, 96 yards
+|}
+{{Clear}}
+
+===at Virginia Tech (rivalry)===
+{{see also|2025 Virginia Tech Hokies football team|Miami–Virginia Tech football rivalry}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=white}};text-align:center;
+|state=autocollapse
+|title=No. 13 Miami Hurricanes (8–2) at Virginia Tech Hokies (3–7) – game summary
+|date=November 22
+|time=12:00 p.m. EST
+|road='''No. 13 Hurricanes'''
+|R1=7 |R2=13 |R3=7 |R4=7
+|home=Hokies
+|H1=3 |H2=0 |H3=7 |H4=7
+|stadium= Lane Stadium • Blacksburg, Virginia
+|attendance=65,632
+|weather=&nbsp;
+|referee=Tim Hedgepeth
+|TV=ESPN
+|TVAnnouncers=Bob Wischusen (play-by-play), Louis Riddick (analyst), and Kris Budden (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*MIA – Elija Lofton 20-yard pass from Carson Beck (Carter Davis kick), 10:16. ''Hurricanes 7–0. '''Drive: 8 plays, 75 yards, 4:44.'''''
+*VT – John Love 30-yard field goal, 6:18. ''Hurricanes 7–3. '''Drive: 8 plays, 48 yards, 3:52.'''''
+;Second quarter
+*MIA – Mark Fletcher Jr. 3-yard pass from Carson Beck (Carter Davis kick), 12:50. ''Hurricanes 14–3. '''Drive: 14 plays, 75 yards, 8:28.'''''
+*MIA – Carter Davis 46-yard field goal, 4:16. ''Hurricanes 17–3. '''Drive: 10 plays, 50 yards, 4:42.'''''
+*MIA – Carter Davis 40-yard field goal, 0:37. ''Hurricanes 20–3. '''Drive: 5 plays, 58 yards, 0:53.'''''
+;Third quarter
+*VT – [[Jeffrey Overton Jr.]] 38-yard run (John Love kick), 11:59. ''Hurricanes 20–10. '''Drive: 5 plays, 75 yards, 3:01.'''''
+*MIA – Girard Pingle Jr. 16-yard pass from Carson Beck (Carter Davis kick), 5:32. ''Hurricanes 27–10. '''Drive: 11 plays, 75 yards, 6:27.'''''
+;Fourth quarter
+*VT – [[William Watson III]] 3-yard run (John Love kick), 3:17. ''Hurricanes 27–17. '''Drive: 8 plays, 92 yards, 4:24.'''''
+*MIA – Malachi Toney 20-yard pass from Carson Beck (Carter Davis kick), 0:20. ''Hurricanes 34–17. '''Drive: 7 plays, 40 yards, 1:46.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{CollegePrimaryStyle|Virginia Tech Hokies|color=white}}"|VT
+|-
+| First downs || 22 || 20
+|-
+| Plays–yards || 63–418 || 61–395
+|-
+| Rushes–yards || 30–83 || 37–194
+|-
+| Passing yards || 335 || 201
+|-
+| Passing: comp–att–int || 28–33–0 || 14–24–0
+|-
+| Turnovers || 0 || 1
+|-
+| Time of possession || 33:29 || 26:31
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 27/32, 320 yards, 4 TD
+|-
+| Rushing
+| [[Girard Pringle Jr.]]
+| 14 carries, 49 yards
+|-
+| Receiving
+| [[Malachi Toney]]
+| 12 receptions, 146 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Virginia Tech Hokies|color=white}}| Virginia Tech
+| Passing
+| [[Kyron Drones]]
+| 12/21, 124 yards
+|-
+| Rushing
+| Marcellous Hawkins
+| 8 carries, 72 yards
+|-
+| Receiving
+| Ayden Greene
+| 5 receptions, 95 yards
+|}
+{{Clear}}
+
+===at No. 22 Pittsburgh===
+{{see also|2025 Pittsburgh Panthers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center;
+|state=autocollapse
+|title=No. 12 Miami Hurricanes (9–2) at No. 22 Pittsburgh Panthers (8–3) – Game summary
+|date={{tooltip|November 29|Saturday}}
+|time=12:00 p.m. EST
+|road='''No. 12 Hurricanes'''
+|R1=3 |R2=14 |R3=14 |R4=7
+|home=No. 22 Panthers
+|H1=0 |H2=7 |H3=0 |H4=0
+|stadium=[[Acrisure Stadium]] • [[Pittsburgh|Pittsburgh, Pennsylvania]]
+|attendance=49,845
+|weather=Sunny • '''Temperature''': {{convert|36|F|C}} • '''Wind''': SW 4 mph
+|referee=Riley Johnson
+|TV=ABC
+|TVAnnouncers=Bob Wischusen (play-by-play), Louis Riddick (analyst), and Kris Budden (sideline reporter)
+|reference=
+|scoring=
+;First quarter
+*MIA – Carter Davis 29-yard field goal, 4:31. ''Hurricanes 3–0. '''Drive: 9 plays, 54 yards, 3:59.'''''
+;Second quarter
+*PIT – Justin Holmes 6-yard pass from [[Mason Heintschel]] (Trey Butkowski kick), 14:20. ''Panthers 7–3. '''Drive: 13 plays, 75 yards, 5:11.'''''
+*MIA – Elija Lofton 9-yard pass from Malachi Toney (Carter Davis kick), 11:07. ''Hurricanes 10–7. '''Drive: 7 plays, 56 yards, 3:07.'''''
+*MIA – Malachi Toney 22-yard pass from Carson Beck (Carter Davis kick), 1:55. ''Hurricanes 17–7. '''Drive: 9 plays, 75 yards, 4:15.'''''
+;Third quarter
+*MIA – Mark Fletcher 4-yard run (Carter Davis kick), 9:29. ''Hurricanes 24–7. '''Drive: 12 plays, 75 yards, 5:26.'''''
+*MIA – CharMar Brown 9-yard pass from Carson Beck (Carter Davis kick), 4:28. ''Hurricanes 31–7. '''Drive: 6 plays, 59 yards, 3:09.'''''
+;Fourth quarter
+*MIA – CJ Daniels 33-yard pass from Carson Beck (Bert Auburn kick), 0:41. ''Hurricanes 38–7. '''Drive: 7 plays, 65 yards, 3:17.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics
+! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA
+! style="{{CollegePrimaryStyle|Pittsburgh Panthers}}"|PITT
+|-
+| First downs || 28 || 11
+|-
+| Plays–yards || 71–416 || 54–229
+|-
+| Rushes–yards || 39–140 || 21–30
+|-
+| Passing yards || 276 || 199
+|-
+| Passing: comp–att–int || 24–32–1 || 22–33–1
+|-
+| Turnovers || 1 || 1
+|-
+| Time of possession || 35:55 || 24:05
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}| Miami (FL)
+| Passing
+| [[Carson Beck]]
+| 23/39, 267 yards, 3 TD, INT
+|-
+| Rushing
+| [[Girard Pringle Jr.]]
+| 10 carries, 82 yards
+|-
+| Receiving
+| [[Malachi Toney]]
+| 13 receptions, 126 yards, TD
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Pittsburgh Panthers}}| Pittsburgh
+| Passing
+| [[Mason Heintschel]]
+| 22/32, 199 yards, TD, INT
+|-
+| Rushing
+| [[Ja'Kyrian Turner]]
+| 10 carries, 37 yards
+|-
+| Receiving
+| Raphael Williams Jr.
+| 5 receptions, 66 yards
+|}
+{{Clear}}
+
+===at No. 7 Texas A&M (College Football Playoff – First Round)===
+{{see also|2025 Texas A&M Aggies football team|2025–26 College Football Playoff#Miami at Texas A&M|CFP First Round}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center
+|state=autocollapse
+|title= CFP First Round Game<br>No. 10 Miami Hurricanes (10–2) at No. 7 Texas A&M Aggies (11–1) — Game summary
+|date={{tooltip|December 20|Saturday}}
+|time=12:00 p.m. 
+|road='''No. 10 Hurricanes'''
+|R1=0 |R2=0 |R3=3 |R4=7
+|home=No. 7 Aggies
+|H1=0 |H2=0 |H3=0 |H4=3
+|stadium=[[Kyle Field]] • [[College Station, Texas|College Station, TX]]
+|attendance=104,122
+|weather=Sunny • '''Temperature''': {{convert|68|F|C}} • '''Wind''': SW at {{convert|14|mph}}
+|referee=Michael VanderVelde (Big 12)
+|TV=ABC/ESPN
+|TVAnnouncers=Sean McDonough (play-by-play), Greg McElroy (analyst), Molly McGrath and Taylor McGregor (sideline)
+|scoring= 
+;First quarter
+* ''No scoring plays.''
+;Second quarter
+*''No scoring plays.''
+;Third quarter
+*MIA – Carter Davis 21-yard field goal, 10:34. ''Hurricanes 3–0. '''Drive: 9 plays, 72 yards, 4:26.'''''
+;Fourth quarter
+*TA&M – Randy Bond 35-yard field goal, 8:03. ''Tied 3–3. '''Drive: 16 plays, 67 yards, 7:30.'''''
+*MIA – Malachi Toney 11-yard pass from Carson Beck (Carter Davis kick), 1:49. ''Hurricanes 10–3. '''Drive: 6 plays, 86 yards, 2:18.'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{NCAA color cell|Texas A&M Aggies}}"|TA&M
+|-
+| First downs || 12 || 21
+|-
+| Plays–yards || 49–278 || 75–326
+|-
+| Rushes–yards || 28–175 || 35–89
+|-
+| Passing yards || 103 || 237
+|-
+| Passing: Comp–Att–Int || 14–21–0 || 25–40–2
+|-
+| Turnovers || 1 || 3
+|-
+| Time of possession || 26:16 || 33:44
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=white}}; text-align:center;"|'''Miami''' || Passing || [[Carson Beck]]  || 14/20, 103 yards, TD
+|-
+| Rushing || [[Mark Fletcher Jr.]] || 17 carries, 172 yards
+|-
+| Receiving || [[Keelan Marion]] || 3 receptions, 33 yards
+|-
+|rowspan=3 style="{{NCAA color cell|Texas A&M Aggies}}; text-align:center;"|'''Texas A&M''' || Passing || [[Marcel Reed]] || 25/39, 237 yards, 2 INT
+|-
+| Rushing || Marcel Reed || 15 carries, 27 yards
+|-
+| Receiving || [[Mario Craver]] || 7 receptions, 92 yards 
+|}
+{{Clear}}
+
+===vs. No. 2 Ohio State (Cotton Bowl/CFP Quarterfinal)===
+{{see also|2025 Ohio State Buckeyes football team|2025–26 College Football Playoff#Miami vs. Ohio State|2025 Cotton Bowl Classic (December)}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center
+|state=autocollapse
+|title= CFP Quarterfinal at the Goodyear Cotton Bowl Classic<br>No. 10 Miami Hurricanes (11–2) vs. No. 2 Ohio State Buckeyes (12–1) — Game summary
+|date={{tooltip|December 31|Wednesday}}
+|time=7:30 p.m. 
+|road='''No. 10 Hurricanes'''
+|R1=0|R2=14|R3=3|R4=7
+|home=No. 2 Buckeyes
+|H1=0|H2=0|H3=7|H4=7
+|stadium=[[AT&T Stadium]] • [[Arlington, Texas]]
+|attendance=&nbsp;
+|weather=&nbsp;
+|referee=Daniel Gautreaux (SEC)
+|TV=ESPN
+|TVAnnouncers=Dave Pasch (play by play), Dusty Dvoracek (analyst), Taylor McGregor and Quint Kessenich (sideline reporters)
+|scoring= 
+;First quarter
+*''No scoring plays''
+;Second quarter
+*MIA – Mark Fletcher Jr. 9-yard pass from Carson Beck (Carter Davis kick), 13:31. ''Hurricanes 7–0. '''Drive: 13 plays, 83 yards, 8:04.'''''
+*MIA – Keionte Scott 72-yard interception return (Carter Davis kick), 11:59. ''Hurricanes 14–0.''
+;Third quarter
+*OSU – Bo Jackson 1-yard run (Jayden Fielding kick), 8:10. ''Hurricanes 14–7. '''Drive: 11 plays, 82 yards, 6:44.'''''
+*MIA – Carter Davis 49-yard field goal 3:01. ''Hurricanes 17–7. '''Drive: 9 plays, 43 yards, 5:04.'''''
+;Fourth quarter
+*OSU – Jeremiah Smith 14-yard pass from Julian Sayin (Jayden Fielding kick), 13:28. ''Hurricanes 17–14. '''Drive: 10 plays, 75 yards, 4:33.'''''
+*MIA – CharMar Brown 5-yard run (Carter Davis kick), 0:55. ''Hurricanes 24–14. '''Drive: 10 plays, 70 yards, 5:01.'''''
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=black}}"|MIA!!style="{{CollegePrimaryStyle|Ohio State Buckeyes|color=white}}"|OSU
+|-
+| First downs || 18 || 18
+|-
+| Plays–yards || 63–291 || 59–332
+|-
+| Rushes–yards || 37–153 || 24–45
+|-
+| Passing yards || 138 || 287
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 19–26–0 || 22–35–2
+|-
+| Turnovers || 1 || 2
+|-
+| Time of possession || 33:20 || 26:40
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=white}}; text-align:center;"|'''Miami''' || Passing || [[Carson Beck]] || 19/26, 138 yards, TD
+|-
+| Rushing || [[Mark Fletcher Jr.]] || 19 carries, 90 yards
+|-
+| Receiving || [[CJ Daniels]] || 5 receptions, 49 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Ohio State Buckeyes}}"|'''Ohio State''' || Passing || [[Julian Sayin]] || 22/35, 287 yards, TD, 2 INT
+|-
+| Rushing || Bo Jackson || 11 carries, 55 yards, TD
+|-
+| Receiving || [[Jeremiah Smith (American football)|Jeremiah Smith]] || 7 receptions, 157 yards, TD
+|}
+{{Clear}}
+
+===vs. No. 6 Ole Miss (Fiesta Bowl/CFP Semifinal)===
+{{see also|2025 Ole Miss Rebels football team|2025–26 College Football Playoff#Miami vs. Ole Miss|2026 Fiesta Bowl (January)}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Miami Hurricanes|color=black}};text-align:center
+|state=autocollapse
+|title= CFP Semifinal at the VRBO Fiesta Bowl<br>No. 10 Miami Hurricanes (12–2) at No. 6 Ole Miss Rebels (13–1) — Game summary
+|date={{tooltip|January 8|Thursday}}
+|time=7:30 p.m. 
+|road='''No. 10 Hurricanes'''
+|R1=3|R2=14|R3=0|R4=14
+|home=No. 6 Rebels
+|H1=0|H2=13|H3=3|H4=11
+|stadium=[[State Farm Stadium]] • [[Glendale, Arizona|Glendale, AZ]]
+|attendance=67,928
+|weather=Indoor
+|referee= Rod Snodgrass (Big Ten)
+|TV=ESPN
+|TVAnnouncers=Chris Fowler (play by play), Kirk Herbstreit (analyst), Holly Rowe and Laura Rutledge (sideline reporters)
+|scoring= 
+;First quarter
+*MIA – Carter Davis 38-yard field goal, 6:22. ''Hurricanes 3–0. '''Drive: 13 plays, 44 yards, 7:21.'''''
+;Second quarter
+*MISS – Kewan Lacy 73-yard run (Lucas Carneiro kick), 14:50. ''Rebels 7–3. '''Drive: 2 plays, 80 yards, 0:34.'''''
+*MIA – CharMar Brown 4-yard run (Carter Davis kick), 7:09. ''Hurricanes 10–7. '''Drive: 15 plays, 75 yards, 7:41.'''''
+*MISS – Lucas Carneiro 42-yard field goal, 4:38. ''Tied 10–10. '''Drive: 7 plays, 51 yards, 2:31.'''''
+*MIA – Keelan Marion 52-yard pass from Carson Beck (Carter Davis kick), 2:18. ''Hurricanes 17–10. '''Drive: 5 plays, 75 yards, 2:00.'''''
+*MISS – Lucas Carneiro 58-yard field goal, 0:11. ''Hurricanes 17–13. '''Drive: 8 plays, 29 yards, 0:44.'''''
+;Third quarter
+*MISS – Lucas Carneiro 54-yard field goal, 0:22. ''Hurricanes 17–16. '''Drive: 9 plays, 49 yards, 2:57.'''''
+;Fourth quarter
+*MISS – Lucas Carneiro 21-yard field goal, 7:00. ''Rebels 19–17. '''Drive: 14 plays, 86 yards, 5:19.'''''
+*MIA – Malachi Toney 36-yard pass from Carson Beck (Carter Davis kick), 5:04. ''Hurricanes 24–19. '''Drive: 4 plays, 75 yards, 1:56.'''''
+*MISS – Dae'Quan Wright 24-yard pass from Trinidad Chambliss (Caleb Odom–Tridad Chambliss pass), 3:13. ''Rebels 27–24. '''Drive: 6 plays, 75 yards, 1:51.'''''
+*MIA – Carson Beck 3-yard run (Carter Davis kick), 0:18. ''Hurricanes 31–27. '''Drive: 15 plays, 75 yards, 2:55.'''''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|color=white}}"|MIA!!style="{{CollegePrimaryStyle|Ole Miss Rebels|color=white}}"|MISS
+|-
+| First downs || 28 || 23
+|-
+| Plays–yards || 88–459 || 60–398
+|-
+| Rushes–yards || 51–191 || 21–121
+|-
+| Passing yards || 268 || 277
+|-
+| Passing: Comp–Att–Int || 23–37–1 || 23–39–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 41:22 || 18:38
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|color=white}}; text-align:center;"|'''Miami''' || Passing || [[Carson Beck]]  || 23/37, 268 yards, 2 TD, INT
+|-
+| Rushing || [[Mark Fletcher Jr.]] || 22 carries, 133 yards
+|-
+| Receiving || [[Keelan Marion]] || 7 receptions, 114 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Ole Miss Rebels}}"|'''Ole Miss''' || Passing || [[Trinidad Chambliss]] || 23/37, 277 yards, TD
+|-
+| Rushing || [[Kewan Lacy]] || 11 carries, 103 yards, TD
+|-
+| Receiving || [[De'Zhaun Stribling]] || 5 receptions, 77 yards
+|}
+{{Clear}}
+
+===vs. No. 1 Indiana (CFP National Championship Game)===
+{{see also|2025 Indiana Hoosiers football team|2026 College Football Playoff National Championship|2025–26 College Football Playoff#Championship}} 
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Miami Hurricanes}}; text-align:center;
+|state=autocollapse
+|title=2026 College Football Playoff National Championship<br>No. 10 Miami Hurricanes (13–2) vs. No. 1 Indiana Hoosiers (15–0) – Game summary
+|date={{tooltip|January 19, 2026|Monday}}
+|time=6:30 pm CST
+|road=No. 10 Hurricanes
+|R1=0 |R2=0 |R3=7 |R4=14
+|home= '''No. 1 Hoosiers'''
+|H1=3 |H2=7 |H3=7 |H4=10
+|stadium=[[Hard Rock Stadium]] • [[Miami Gardens, Florida|Miami Gardens, FL]]
+|attendance= 67,227
+|weather= Sunny
+|referee= Michael VanderVelde (Big 12)
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), [[Holly Rowe]], and [[Molly McGrath]] (sideline reporters)
+|scoring=
+;First quarter 
+* IU – [[Nico Radicic]] 34-yard field goal, 2:42. ''Hoosiers 3–0.'' '''''Drive: 12 plays, 55 yards, 5:56.'''''
+;Second quarter 
+* IU – [[Riley Nowakowski]] 1-yard run (Nico Radicic kick), 6:13. ''Hoosiers 10–0.'' '''''Drive: 14 plays, 85 yards, 6:28.'''''
+;Third quarter 
+* MIA – [[Mark Fletcher Jr.]] 57-yard run (Carter Davis kick), 11:06. ''Hoosiers 10–7.'' '''''Drive: 2 plays, 62 yards, 0:46.'''''
+* IU – [[Isaiah Jones (linebacker)|Isaiah Jones]] blocked punt recovery (Nico Radicic kick), 5:04. ''Hoosiers 17–7.''
+;Fourth quarter 
+* MIA – Mark Fletcher Jr. 3-yard run (Carter Davis kick), 14:57. ''Hoosiers 17–14.'' '''''Drive: 10 plays, 81 yards, 5:07.'''''
+* IU – [[Fernando Mendoza]] 12-yard run (Nico Radicic kick), 9:18. ''Hoosiers 24–14.'' '''''Drive: 12 plays, 75 yards, 5:39.'''''
+* MIA – [[Malachi Toney]] 22-yard pass from [[Carson Beck]] (Carter Davis kick), 6:37. ''Hoosiers 24–21.'' '''''Drive: 8 plays, 91 yards, 2:34.'''''
+* IU – Nico Radicic 35-yard field goal, 1:42. ''Hoosiers 27–21.'' '''''Drive: 11 plays, 57 yards, 4:55.'''''
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami Hurricanes|border=2|}}"|MIA!!style="{{CollegePrimaryStyle|Indiana Hoosiers|border=1}}"|IU
+|-
+| First downs || 15 || 20
+|-
+| Plays–yards || 53–342 || 72–317
+|-
+| Rushes–yards || 21–110 || 45–131
+|-
+| Passing yards || 232 || 186
+|-
+| Passing: Comp–Att–Int || 19–32–1 || 16–27–0
+|-
+| Turnovers || 1 || 0
+|-
+| Time of possession || 23:36 || 36:24
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami Hurricanes|border=2}}; text-align:center;"|'''Miami''' || Passing || [[Carson Beck]] || 19/32, 232 yards, TD, INT
+|-
+| Rushing || [[Mark Fletcher Jr.]] || 17 carries, 112 yards
+|-
+| Receiving || [[Malachi Toney]] || 10 receptions, 122 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Indiana Hoosiers|border=1}}; text-align:center;"|'''Indiana''' || Passing || Fernando Mendoza || 16/27, 186 yards
+|-
+| Rushing || Kaelon Black || 17 carries, 79 yards
+|-
+| Receiving || [[Omar Cooper|Omar Cooper Jr.]] || 5 receptions, 71 yards
+|}
+{{Clear}}
+
+==References==
+{{Reflist}}
+
+{{Miami Hurricanes football navbox}}
+
+[[Category:2025 Atlantic Coast Conference football season|Miami]]
+[[Category:Miami Hurricanes football seasons]]
+[[Category:Cotton Bowl Classic champion seasons]]
+[[Category:Fiesta Bowl champion seasons]]
+[[Category:2025–26 College Football Playoff participants|Miami]]
+[[Category:2025 in sports in Florida|Miami Hurricanes football]]
+[[Category:2025 in Miami-Dade County, Florida]]

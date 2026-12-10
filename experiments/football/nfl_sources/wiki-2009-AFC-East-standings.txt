@@ -1,0 +1,73 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#FFCCCC;vertical-align:middle;" | [[AFC East]]
+|-
+!width="150"| {{navbar|2009 AFC East standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="30"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="30"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|- style="background-color:#ccffcc"
+| <sup>(3)</sup> [[2009 New England Patriots season|New England Patriots]]
+| 10
+| 6
+| 0
+| .625
+| 4–2
+| 7–5
+| 427
+| 285
+| L1
+|- style="background-color:#ccffcc"
+| <sup>(5)</sup> [[2009 New York Jets season|New York Jets]]
+| 9
+| 7
+| 0
+| .563
+| 2–4
+| 7–5
+| 348
+| 236
+| W2
+|-
+| [[2009 Miami Dolphins season|Miami Dolphins]]
+| 7
+| 9
+| 0
+| .438
+| 4–2
+| 5–7
+| 360
+| 390
+| L3
+|-
+| [[2009 Buffalo Bills season|Buffalo Bills]]
+| 6
+| 10
+| 0
+| .375
+| 2–4
+| 4–8
+| 258
+| 326
+| W1
+|}<noinclude>
+
+==See also==
+*[[Template:2009 AFC North standings]]
+*[[Template:2009 AFC South standings]]
+*[[Template:2009 AFC West standings]]
+*[[Template:2009 NFC East standings]]
+*[[Template:2009 NFC North standings]]
+*[[Template:2009 NFC South standings]]
+*[[Template:2009 NFC West standings]]
+
+[[Category:AFC East standings templates]]
+[[Category:2009 NFL standings templates]]
+</noinclude>
