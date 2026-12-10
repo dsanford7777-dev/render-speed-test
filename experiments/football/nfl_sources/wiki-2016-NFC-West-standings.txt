@@ -1,0 +1,75 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#D0E7FF;vertical-align:middle;" | [[NFC West]]
+|-
+!width="160"| {{navbar|2016 NFC West standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="50"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="40"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| {{nowrap|<sup>(3)</sup> [[2016 Seattle Seahawks season|Seattle Seahawks]]
+| 10
+| 5
+| 1
+| {{winpct|10|5|1}}
+| 3–2–1
+| 6–5–1
+| 354
+| 292
+| W1
+|-
+| [[2016 Arizona Cardinals season|Arizona Cardinals]] 
+| 7
+| 8
+| 1
+| {{winpct|7|8|1}}
+| 4–1–1
+| 6–5–1
+| 418
+| 362
+| W2
+|-
+| [[2016 Los Angeles Rams season|Los Angeles Rams]] 
+| 4
+| 12
+| 0
+| {{winpct|4|12|0}}
+| 2–4
+| 3–9
+| 224
+| 394
+| L7
+|-
+| [[2016 San Francisco 49ers season|San Francisco 49ers]] 
+| 2
+| 14
+| 0
+| {{winpct|2|14|0}}
+| 2–4
+| 2–10
+| 309
+| 480
+| L1
+|}<noinclude>
+
+==See also==
+* [[Template:2016 AFC North standings]]
+* [[Template:2016 AFC South standings]]
+* [[Template:2016 AFC East standings]]
+* [[Template:2016 AFC West standings]]
+* [[Template:2016 NFC North standings]]
+* [[Template:2016 NFC South standings]]
+* [[Template:2016 NFC East standings]]
+* [[Template:2016 AFC standings]]
+* [[Template:2016 NFC standings]]
+
+[[Category:NFC West standings templates]]
+[[Category:2016 NFL standings templates]]
+</noinclude>
