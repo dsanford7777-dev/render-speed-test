@@ -232,7 +232,8 @@ def main():
                 say(f"- {vid}: paid promotion NOT changed, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
             val = bool(it.get("value", True))
             try:
-                yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": val}}).execute()
+                res = yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": val}}).execute()
+                say(f"  update answered: {res.get('paidProductPlacementDetails')}")
             except HttpError as e:
                 say(f"- {vid}: paid promotion NOT changed: {e.resp.status} {e._get_reason()} (do it in Studio)"); failed = True; continue
             got = yt.videos().list(part="paidProductPlacementDetails", id=vid).execute()["items"][0].get("paidProductPlacementDetails", {})
