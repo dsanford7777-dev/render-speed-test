@@ -92,7 +92,7 @@ const LOCK3 = (hi: number[] = []) => page("lock3", "SUREST PICK", ["CLAUDE: ALAB
 /** grok-4-7/try-3.json, first in its list */
 const GLOCK = (hi: number[] = []) => page("glock", "GROK'S SUREST PICK", ["TOLEDO", "OVER GEORGIA SOUTHERN", "THE CURE BOWL"], hi, TOWN.grok.col);
 /** upset_special of GPT (try 1) and Gemini (try 1) */
-const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT: GEORGIA SOUTHERN", "GEMINI: GEORGIA SOUTHERN"], hi, DARKB, true);
+const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT AND GEMINI", "GEORGIA SOUTHERN", "OVER TOLEDO"], hi, DARKB, true);
 /** data-pack.md, the two summary lines: opponents' combined record */
 const SCHED = (hi: number[] = []) => page("sched", "THEIR OPPONENTS' RECORDS", ["GEORGIA SOUTHERN: 80-53", "TOLEDO: 63-70"], hi, DARKB, true);
 /** the Cure Bowl (B09) in the four entries */
@@ -116,7 +116,7 @@ const FIRST = (hi: number[] = []) => page("first", "FIRST GAME", ["TUESDAY, DEC 
 /** grok-4-7/try-1.json 35 picks (B15 missing); try-2.json 38 picks (B10 missing; B12, B14, B35 twice); try-3.json valid */
 const TRIES = (hi: number[] = []) => page("tries", "GROK'S 3 ANSWERS", ["1: 35 GAMES", "2: 38 GAMES", "3: 36, EACH ONCE"], hi, TOWN.grok.col);
 /** grok-4-7/try-3.json upset_special; the records: data-pack.md */
-const GUS = (hi: number[] = []) => page("gus", "GROK'S UPSET SPECIAL", ["JACKSONVILLE STATE 10-3", "OVER LOUISIANA 9-3"], hi, TOWN.grok.col, true);
+const GUS = (hi: number[] = []) => page("gus", "GROK'S UPSET SPECIAL", ["JACKSONVILLE STATE", "10-3", "OVER LOUISIANA", "9-3"], hi, TOWN.grok.col, true);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -255,13 +255,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // an 11 and 2 record, over an 11 and 2 New Mexico.
   why: (s, f) => boardAll(s, f, WHY(f >= Wn(5, "11", 2) ? [0, 1, 2] : f >= W(5, "11") ? [0] : []), GK, 1, f >= Wn(5, "11", 2) ? Wn(5, "11", 2) : W(5, "11"), []),
   // Its upset special: Jacksonville State, 10 and 3, over 9 and 3 Louisiana.
-  us: (s, f) => boardAll(s, f, GUS(f >= W(6, "9") ? [0, 1] : f >= W(6, "jacksonville") ? [0] : []), GK, -1, f >= W(6, "9") ? W(6, "9") : W(6, "jacksonville"), []),
+  us: (s, f) => boardAll(s, f, GUS(f >= W(6, "louisiana") ? [0, 1, 2, 3] : f >= W(6, "jacksonville") ? [0, 1] : []), GK, -1, f >= W(6, "louisiana") ? W(6, "louisiana") : W(6, "jacksonville"), []),
   // The team with the better record.
   jax: (s, f) => holder(s, f, "Jacksonville State", DOORP("Jacksonville State"), "grin", GK, 1, W(6, "better")),
   // And its surest pick of all, Toledo,
   tol: (s, f) => holder(s, f, "Toledo", DOORP("Toledo"), "grin", GK, -1, W(7, "toledo")),
   // is the game GPT and Gemini picked as their upset.
-  cure: (s, f) => boardAll(s, f, UPSET(f >= W(7, "upset") ? [0, 1] : []), {}, 1, W(7, "upset"), []),
+  cure: (s, f) => boardAll(s, f, UPSET(f >= W(7, "upset") ? [1, 2] : []), {}, 1, W(7, "upset"), []),
   // Grok, or the other 3? We'll score every game.
   endA: (s, f) => street(s, f, 1, "set"),
   // Leaderboard after Christmas.: Toledo's plate beside the subscribe card

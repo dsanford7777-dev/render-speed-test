@@ -101,7 +101,7 @@ const LOCK3 = (hi: number[] = []) => page("lock3", "SUREST PICK", ["CLAUDE: ALAB
 /** grok-4-7/try-3.json, first in its list */
 const GLOCK = (hi: number[] = []) => page("glock", "GROK'S SUREST PICK", ["TOLEDO", "OVER GEORGIA SOUTHERN", "THE CURE BOWL"], hi, TOWN.grok.col);
 /** upset_special of GPT (try 1) and Gemini (try 1) */
-const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT: GEORGIA SOUTHERN", "GEMINI: GEORGIA SOUTHERN"], hi, DARKB, true);
+const UPSET = (hi: number[] = []) => page("upset", "UPSET SPECIAL", ["GPT AND GEMINI", "GEORGIA SOUTHERN", "OVER TOLEDO"], hi, DARKB, true);
 /** data-pack.md, the two summary lines: opponents' combined record */
 const SCHED = (hi: number[] = []) => page("sched", "THEIR OPPONENTS' RECORDS", ["GEORGIA SOUTHERN: 80-53", "TOLEDO: 63-70"], hi, DARKB, true);
 /** the Cure Bowl (B09) in the four entries */
@@ -286,7 +286,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // ---------------- the Cure Bowl ----------------
   // And that's the exact game GPT and Gemini picked as their upset special.
-  upset: (s, f) => boardAll(s, f, UPSET(f >= W(5, "upset") ? [0, 1] : []), {}, 1, W(5, "upset"), []),
+  upset: (s, f) => boardAll(s, f, UPSET(f >= W(5, "upset") ? [1, 2] : []), {}, 1, W(5, "upset"), []),
   // Georgia Southern is 9 and 4.
   gaso: (s, f) => holder(s, f, "Georgia Southern", DOORP("Georgia Southern"), "smile", {}, -1, W(5, "9")),
   // But both of them said it played the tougher schedule.

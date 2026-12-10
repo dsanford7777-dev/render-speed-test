@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "Bowls": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PICKS ALL",
+        "w"
+      ],
+      [
+        "36 BOWLS",
+        "y"
+      ]
+    ],
+    "strip": "THEY AGREE ON HALF"
+  },
+  "BowlsGrok": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "2 SCORES",
+        "y"
+      ]
+    ],
+    "strip": "FOR 34 OF 36 BOWLS"
+  },
+  "BowlsClaude": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "CLAUDE",
+        "w"
+      ],
+      [
+        "VS 3 AIs",
+        "y"
+      ]
+    ],
+    "strip": "ALONE ON 5 BOWLS"
   }
 }
