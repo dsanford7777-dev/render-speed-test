@@ -1,19 +1,19 @@
-// The playoff bracket episode's labels (the same layer as the pandemic episode): the picture layers over the 3D view, the same as the first episode's
-// (name chips, stamps, the storm's rain). No end card: the channel plate stands in the town (ssets.ts).
+// The SEC bias videos' labels (copied from the dream matchup's) over the picture (the house Overlays: stamps, pills, calls, the AI chips, the top-left tag),
+// shared by the episode and its Shorts; each video passes its own ITEMS.
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
-import { shotAt, ITEMS, rainAt, AI_COL } from "./story";
-import { Captions } from "./Captions";
+import type { Item } from "./kit";
+import { AI_COL } from "./paint";
 
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 const INK = "#120c16";
 const CHIP: Record<string, string> = { GROK: AI_COL.grok, GEMINI: AI_COL.gemini, GPT: AI_COL.gpt, CLAUDE: AI_COL.claude };
 
 // `at`: the frame to show instead of the composition's own (the cut-downs, Cut.tsx)
-export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
-  const cf = useCurrentFrame(), f = at ?? cf;
-  const all = useMemo(ITEMS, []);
+export const Overlays: React.FC<{ items: () => Item[] }> = ({ items }) => {
+  const f = useCurrentFrame();
+  const all = useMemo(items, [items]);
   return (
     <AbsoluteFill>
       {all.filter((i) => f >= i.f0 && f < i.f1).map((i) => {
@@ -49,19 +49,6 @@ export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
           <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg ?? "#ffffff", WebkitTextStroke: `16px ${INK}`, paintOrder: "stroke fill", textShadow: `0 10px 0 rgba(18,12,22,0.55)`, letterSpacing: 2 }}>{i.text}</div>
         );
       })}
-    </AbsoluteFill>
-  );
-};
-
-/** the storm's rain: slanted streaks falling across the whole picture */
-export const Rain: React.FC<{ at?: number }> = ({ at }) => {
-  const cf = useCurrentFrame(), f = at ?? cf, k = rainAt(f);
-  if (k <= 0) return null;
-  const drops = Array.from({ length: 150 }, (_, i) => { const r1 = (Math.sin(i * 127.1) * 43758.5453) % 1, r2 = (Math.sin(i * 311.7) * 24634.6345) % 1, a = Math.abs(r1), b = Math.abs(r2);
-    const sp = 70 + 50 * b, y = ((a * 2300 + f * sp) % 2300) - 200, x = ((b * 1500 - 0.28 * (f * sp)) % 1500 + 1500) % 1500 - 200; return { x, y, l: 70 + 60 * a, o: 0.25 + 0.4 * b }; });
-  return (
-    <AbsoluteFill style={{ opacity: k }}>
-      <svg width="1080" height="1920" viewBox="0 0 1080 1920">{drops.map((d, i) => <line key={i} x1={d.x} y1={d.y} x2={d.x - 0.28 * d.l} y2={d.y + d.l} stroke="#e4ecf4" strokeOpacity={d.o} strokeWidth={4} strokeLinecap="round" />)}</svg>
     </AbsoluteFill>
   );
 };
