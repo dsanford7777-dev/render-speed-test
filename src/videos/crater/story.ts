@@ -331,10 +331,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
   // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
   // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.36, 0, ROOM.z1 - 1.35), S2 = Rm(-1.32, 0, ROOM.z1 - 1.3), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
+  syndicate: (s, f) => { const S1 = Rm(1.3, 0, ROOM.z1 - 0.95), S2 = Rm(-1.5, 0, ROOM.z1 - 0.9), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
     return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5),
       people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: Rm(0.0, 1.5, -4.7), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(0.0, 1.5, -4.55), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: -0.01 }),
+      cam: mv(s, f, { pos: Rm(-0.38, 1.45, -3.4), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(-0.38, 1.45, -3.25), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: -0.01 }),
       subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
