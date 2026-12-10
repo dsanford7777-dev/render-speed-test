@@ -325,6 +325,19 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
 - (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
 
+**Crater review 3 (Dec 10: 39 faults)**
+- (new) Buildings are measured, not eyeballed: every building and big sign is in a `BUILDINGS` list (`crater/place.ts`) and the world's `qa()` fails one that is cut by the frame edge; a far building that cannot be framed whole in a shot is switched off for it (`noHouse`, `noEngine`), never left as a sliver. Seven of the 39 faults were cut buildings.
+- (new) No card shadows at all indoors, at night or in close-ups (`noCast` by default there): edge-on they read as grey bars sticking out of a torso or slabs behind legs.
+- (new) A cut changes the picture: the find is a profile kneel (`bodySide` kneel), the next shot front-on with the road sign MURFREESBORO standing in for the caption (`CAPTION_MUTE`); the name pill's tail ends on the head, centred over it.
+- (new) Tools carried by walkers point blade-down at the side; held up blade-up they read as placards.
+- (new) A worker at a table stands at its end in profile, both hands in the heap on it; nothing of him shows through or under the table.
+- (new) Board words stand in for the caption that says them; people beside a board act (one points at the arrow, one holds banknotes), never stand idle.
+- (new) Rooftop flames stand on a roof that is dark (burnt) and differ in size; no flame in front of a wall with nothing burning there. At night the shade lift is low, so trees and roofs do not go ghost-white.
+- (new) A stone shown off is held up beside the shoulder, the arm out to the side, palm up; a hand at chest height in front of the torso reads as a hanging arm or a trowel.
+- (new) A held sieve has the holder's hands outside its rim (`grips` ink dots), tipped toward the lens so it reads round, below the chin.
+- (new) A dig starts with the blade already in the soil (the dig cycle from about 0.4), so the first frame is never a spade standing upright beside the digger like a cane.
+- (new) A park ranger has his hand on the sign's screen-left corner, the sign whole with a margin; at the fee booth one thing crosses the counter at a time (the money, then the ticket), each with both people's hands on it.
+
 **Clark review 1 (Dec 10: 27 faults)**
 - (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
 - (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
