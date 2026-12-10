@@ -59,8 +59,9 @@ export const dischargeTex = () => paper("clDischarge", "DISCHARGE", "SGT. JOHN J
 /** the hospital's fever chart on a board: FEVER heading, a temperature line climbing across a grid */
 export const chartTex = () => ctex("clChart", 640, 820, (g, r) => {
   oldPaper(g, r, 640, 820, "#f4f0e2");
-  fitText(g, "FEVER", 320, 100, 110, 520, "#2a1f16", TIMES, "900");
-  g.strokeStyle = "rgba(60,80,120,0.45)"; g.lineWidth = 3; for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(70, 230 + k * 55); g.lineTo(570, 230 + k * 55); g.stroke(); g.beginPath(); g.moveTo(70 + k * 62.5, 230); g.lineTo(70 + k * 62.5, 670); g.stroke(); }
+  fitText(g, "TYPHOID", 320, 92, 110, 560, "#2a1f16", TIMES, "900");
+  fitText(g, "FEVER", 320, 192, 96, 520, "#c0302a", TIMES, "900");
+  g.strokeStyle = "rgba(60,80,120,0.45)"; g.lineWidth = 3; for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(70, 250 + k * 52); g.lineTo(570, 250 + k * 52); g.stroke(); g.beginPath(); g.moveTo(70 + k * 62.5, 230); g.lineTo(70 + k * 62.5, 670); g.stroke(); }
   g.strokeStyle = "#c0302a"; g.lineWidth = 10; g.lineJoin = "round"; g.beginPath(); [560, 520, 470, 430, 360, 330, 300, 280, 270].forEach((y, k) => (k ? g.lineTo(70 + k * 62.5, y) : g.moveTo(70, y))); g.stroke();
 });
 /** 1915: Clark's route on a folded map: two towns joined by a dashed red line across the desert */
@@ -68,11 +69,12 @@ export const mapTex = () => ctex("clMap", 820, 640, (g, r) => {
   oldPaper(g, r, 820, 640, "#efe6cc");
   g.fillStyle = "rgba(190,160,110,0.35)"; g.beginPath(); g.moveTo(0, 640); g.bezierCurveTo(200, 520, 300, 300, 820, 240); g.lineTo(820, 640); g.closePath(); g.fill();
   g.strokeStyle = "rgba(90,70,50,0.35)"; g.lineWidth = 4; g.beginPath(); g.moveTo(410, 0); g.lineTo(410, 640); g.stroke();
-  const A: [number, number] = [150, 470], Bp: [number, number] = [660, 150];
-  g.strokeStyle = "#c0302a"; g.lineWidth = 12; g.setLineDash([30, 22]); g.beginPath(); g.moveTo(A[0], A[1]); g.bezierCurveTo(330, 430, 520, 330, Bp[0], Bp[1]); g.stroke(); g.setLineDash([]);
+  const A: [number, number] = [130, 470], Bp: [number, number] = [700, 250];
+  g.strokeStyle = "#c0302a"; g.lineWidth = 12; g.setLineDash([30, 22]); g.beginPath(); g.moveTo(A[0], A[1]); g.bezierCurveTo(330, 440, 560, 400, Bp[0], Bp[1]); g.stroke(); g.setLineDash([]);
   for (const p of [A, Bp]) { g.fillStyle = "#2a1f16"; g.beginPath(); g.arc(p[0], p[1], 20, 0, 6.3); g.fill(); }
-  fitText(g, "BAKERSFIELD", 220, 560, 64, 400, "#2a1f16", TIMES, "900");
-  fitText(g, "SALT LAKE CITY", 560, 70, 64, 480, "#2a1f16", TIMES, "900");
+  fitText(g, "BAKERSFIELD", 260, 575, 104, 500, "#2a1f16", TIMES, "900");
+  fitText(g, "SALT LAKE", 540, 66, 100, 520, "#2a1f16", TIMES, "900");
+  fitText(g, "CITY", 540, 160, 100, 520, "#2a1f16", TIMES, "900");
 });
 /** the park's marker: a brown routed board, IN MEMORY OF / SERGEANT JOHN J. CLARK in big cream letters, the story in lines below */
 export const markerTex = () => ctex("clMarker", 1536, 980, (g, r) => {
@@ -94,4 +96,32 @@ export const parkSignTex = () => ctex("clParkSign", 1536, 384, (g) => {
 export const plaqueTex = () => ctex("clPlaque", 512, 384, (g) => {
   g.fillStyle = "#6a5430"; g.fillRect(0, 0, 512, 384); g.strokeStyle = "#c8a860"; g.lineWidth = 14; g.strokeRect(14, 14, 484, 356);
   for (let k = 0; k < 5; k++) { g.fillStyle = "rgba(220,190,120,0.7)"; g.fillRect(70, 80 + k * 52, 372 - (k % 2) * 60, 16); }
+});
+
+/** a Civil War U.S. flag: thirteen red and white stripes, a blue canton with rows of white stars */
+export const flagTex = () => ctex("clFlag", 760, 400, (g) => {
+  for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f0e6" : "#b8282e"; g.fillRect(0, (k * 400) / 13, 760, 400 / 13 + 1); }
+  g.fillStyle = "#1e2c66"; g.fillRect(0, 0, 320, (7 * 400) / 13);
+  g.fillStyle = "#f4f0e6"; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 26 + c * 44 + (r % 2) * 10, y = 24 + r * 40; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 6 : 14; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.closePath(); g.fill(); }
+});
+/** a stitched sampler on the farmhouse wall: HOME, CANADA WEST, a cross-stitch border */
+export const samplerTex = () => ctex("clSampler", 1024, 640, (g) => {
+  g.fillStyle = "#f2e8cc"; g.fillRect(0, 0, 1024, 640);
+  g.fillStyle = "#6a3a24"; for (let x = 20; x < 1004; x += 28) { g.fillRect(x, 20, 14, 14); g.fillRect(x, 606, 14, 14); } for (let y = 20; y < 620; y += 28) { g.fillRect(20, y, 14, 14); g.fillRect(990, y, 14, 14); }
+  fitText(g, "HOME", 512, 190, 190, 800, "#a8302a", SERIF, "900");
+  fitText(g, "CANADA WEST", 512, 420, 150, 900, "#2a3a6a", SERIF, "900");
+});
+/** a quilt for the cradle: warm patchwork squares */
+export const quiltTex = () => ctex("clQuilt", 256, 256, (g, r) => { const cs = ["#c0503a", "#e8d8b0", "#5a7a9a", "#d8a040"]; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = cs[Math.floor(r() * 4)]; g.fillRect(x * 64, y * 64, 64, 64); } g.strokeStyle = "rgba(40,30,20,0.4)"; g.lineWidth = 3; for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64, 256); g.stroke(); g.beginPath(); g.moveTo(0, k * 64); g.lineTo(256, k * 64); g.stroke(); } });
+/** a swaddled baby seen from above in its cradle: a cream bundle, a round sleeping face with a little bonnet */
+export const babyTex = () => ctex("clBaby", 384, 512, (g) => {
+  const INK = "#120c16";
+  g.clearRect(0, 0, 384, 512);
+  g.fillStyle = "#efe6d0"; g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.ellipse(192, 300, 150, 200, 0, 0, 6.3); g.fill(); g.stroke();
+  g.strokeStyle = "rgba(120,100,80,0.5)"; g.lineWidth = 6; for (const k of [0, 1, 2]) { g.beginPath(); g.moveTo(70, 290 + k * 60); g.quadraticCurveTo(192, 330 + k * 60, 314, 270 + k * 60); g.stroke(); }
+  g.fillStyle = "#f6f0e2"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.arc(192, 175, 104, 0, 6.3); g.fill(); g.stroke();
+  g.fillStyle = "#f2c8a4"; g.beginPath(); g.arc(192, 190, 78, 0, 6.3); g.fill(); g.lineWidth = 7; g.stroke();
+  g.lineWidth = 7; g.lineCap = "round"; for (const x of [160, 224]) { g.beginPath(); g.arc(x, 182, 14, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+  g.beginPath(); g.arc(192, 214, 18, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
+  g.fillStyle = "rgba(230,120,110,0.45)"; for (const x of [140, 244]) { g.beginPath(); g.arc(x, 210, 16, 0, 6.3); g.fill(); }
 });
