@@ -172,10 +172,11 @@ const digSide = (p: V3, u: number, c: Cam, faceRight: boolean) => {
   const r = camRight(c), dx = faceRight ? r[0] : -r[0], dz = faceRight ? r[2] : -r[2], at = (k: number, y: number): V3 => add(p, dx * k, y, dz * k);
   // (Crater review 3: with the grip close to the hip both arms ran along the shaft from the one shoulder and read as one arm: the
   // far hand is now high on the T grip at chest height in front of him, the near hand a third of the way down, so the two arms
-  // leave the shoulder at clearly different angles)
+  // leave the shoulder at clearly different angles; the grip held out a forearm in front of the chest, past the torso, so the
+  // far arm shows)
   const k1 = smooth(u / 0.35), k2 = smooth((u - 0.35) / 0.2), k3 = smooth((u - 0.55) / 0.45);
   const tipX = 0.56 + 0.1 * k2 + 0.12 * k3, tipY = 0.1 - 0.28 * k1 + 0.06 * k2 + 0.57 * k3;
-  const gX = 0.26 - 0.14 * k2 + 0.08 * k3, gY = 1.24 - 0.16 * k1 - 0.06 * k2 + 0.1 * k3;
+  const gX = 0.42 - 0.12 * k2 + 0.08 * k3, gY = 1.24 - 0.16 * k1 - 0.06 * k2 + 0.1 * k3;
   const tip = at(tipX, tipY), grip = at(gX, gY);
   return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.33), h2: add(grip, 0, -0.01, 0), g: at(0.62, 0), mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
 
@@ -342,7 +343,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(EN, 0.5, 1.6, -23), look: add(EN, 0.15, 0.95, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.35, 1.6, -23), look: add(EN, 0.02, 0.95, 0), fov: 46, roll: -0.02 }),
       subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
-  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 0.35, -7.0), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.2, 0.35, -6.8), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
+  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.35, 0.45, -8.0), look: add(DG, 0.2, 0.66, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.22, 0.45, -7.8), look: add(DG, 0.15, 0.66, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
       subjects: [["the worker", head(DG), 0.25], ["the blade", D.sh.b, 0.1]] }; },
@@ -351,13 +352,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   bigstone: (s, f) => { const hd = add(DG, -0.26, 1.05, -0.22);
     return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
       gems: [{ p: add(hd, 0.0, 0.06, -0.05), s: 0.13, spark: 0.5 }], gemShadow: undefined,
-      cam: mv(s, f, { pos: add(DG, 0.7, 1.3, -3.1), look: add(DG, -0.1, 1.22, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.64, 1.3, -2.98), look: add(DG, -0.1, 1.22, 0), fov: 46, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(DG, 0.95, 1.3, -4.7), look: add(DG, -0.1, 1.3, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.7, 1.3, -4.7), look: add(DG, -0.15, 1.3, 0), fov: 46, roll: -0.01 }),
       subjects: [["the big diamond", add(hd, 0.0, 0.06, -0.05), 0.1], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, its door boarded up with a CLOSED sign, the company's sign whole above it;
   // the manager standing by the door, worried (Crater review 2: the sign ran off both frame edges)
-  closed: (s, f) => { const MG = add(P1F, -0.75, 0, -31.6);
+  closed: (s, f) => { const MG = gF(PLANT1.x - 0.5, PLANT1.z - 30.6);
     return { light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true, people: [P("manager", MG, "nervous", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: add(P1F, -0.7, 1.2, -36.5), look: add(P1F, -0.5, 3.6, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, -0.5, 1.2, -36.0), look: add(P1F, -0.4, 3.6, 0), fov: 46, roll: 0.02 }),
+      cam: mv(s, f, { pos: add(P1F, 0.14, 1.5, -34.8), look: add(P1F, 0.0, 1.1, 0), fov: 66, roll: -0.02 }, { pos: add(P1F, 0.08, 1.5, -34.8), look: add(P1F, -0.12, 1.1, 0), fov: 66, roll: 0.02 }), noEngine: true, goods: ["yard"],
       subjects: [["the closed sign", add(P1F, 0, 1.75, -0.14), 0.3], ["the company sign", add(P1F, 0, 6.7, -0.1), 0.3], ["the manager", head(MG), 0.25]] }; },
   // Years later, a federal investigation alleged...: the Department of Justice (its name on the wall): the investigator by the
   // window, holding up his report, serious (Crater review 2: he looked frightened; the window was a blank glowing panel)
@@ -483,7 +484,7 @@ export const ITEMS = (): Item[] => ([
   { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true },
   { key: "36000", kind: "stamp", text: "$36,000", f0: W(3, "$36,000"), f1: B("deal"), y: 21.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 18.8, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
   { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 21.5, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
   { key: "1972", kind: "stamp", text: "1972", f0: W(11, "1972"), f1: W(11, "arkansas"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
