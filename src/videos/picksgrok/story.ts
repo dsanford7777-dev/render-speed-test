@@ -224,7 +224,7 @@ const fileShot = (s: ShotDef, f: number): St3 => { const p = AT.library, y = 0.9
 /** the title game in the official picks */
 const FINAL = (hi: number[] = []) => page("final", "THE TITLE GAME", ["CLAUDE: GEORGIA", "GPT: GEORGIA", "GEMINI: GEORGIA", "GROK: UTAH"], hi, NAVY, true);
 /** Grok's path to the title in its official picks (grok-4-7/try-1.json: QF-FIESTA, SF-SUGAR, FINAL) */
-const PATH = (hi: number[] = []) => page("path", "GROK'S UTAH", ["FIESTA: BEATS MIAMI", "SUGAR: BEATS NOTRE DAME", "FINAL: BEATS GEORGIA"], hi, TOWN.grok.col, true);
+const PATH = (hi: number[] = []) => page("path", "GROK: UTAH BEATS", ["FIESTA: MIAMI", "SUGAR: NOTRE DAME", "FINAL: GEORGIA"], hi, TOWN.grok.col, true);
 /** Grok's reason for its title pick (FINAL why), word for word, and its confidence (FINAL confidence) */
 const GKQ = (hi: number[] = []) => page("gkq", "GROK'S REASON", ["\"UTAH", "BEST RECORD\""], hi, TOWN.grok.col);
 const GKC = (hi: number[] = []) => page("gkc", "HOW SURE? (50-100)", ["GROK'S TITLE PICK", "55"], hi, TOWN.grok.col);

@@ -323,7 +323,7 @@ export const ITEMS = (): Item[] => ([
   { key: "w-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("wCl"), f1: B("wCl"), y: 18.2, bg: AI_COL.claude },
   { key: "w-cls", kind: "pill", text: "27-24", sub: "Claude's pick: Indiana", f0: W(1, "indiana,"), f1: B("wCl"), y: 24.5, size: 104 },
   { key: "w-gm", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("wGem"), f1: B("wGem"), y: 18.2, bg: AI_COL.gemini },
-  { key: "w-gms", kind: "pill", text: "27-23", sub: "Gemini's pick: BYU", f0: W(1, "byu,"), f1: B("wGem"), y: 24.5, size: 104 },
+  { key: "w-gms", kind: "pill", text: "27-23", sub: "Gemini's pick: BYU", f0: Wn(1, "byu,", 3), f1: B("wGem"), y: 24.5, size: 104 },
   { key: "t-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("tries"), f1: B("tries"), y: 18.6 },
   { key: "b-nd", kind: "pill", text: "28-24", sub: "BYU over Notre Dame, Oct 17", f0: W(4, "28-24"), f1: B("bND"), y: 24.5, size: 104 },
   { key: "i-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("iCl3"), f1: B("iCl3"), y: 18.2, bg: AI_COL.claude },
