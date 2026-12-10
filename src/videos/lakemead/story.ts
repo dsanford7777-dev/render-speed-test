@@ -359,7 +359,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Dp(2.4 - 0.8 * u, 2.6 + 4.6 * smooth(u), 25.5 - 2.5 * u), look: Dp(0.6, 0.4 - 4.4 * smooth(u), 4), fov: 64, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", WR_NOSE, 2]] }; },
   // ...or leave it where it fell?: Capt. Madison on the 1948 shore in the late light, the lake where it sank behind him; the
   // subscribe card over the open ground left of him, held to the last frame
-  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 5.6, 1.5, 0.48), look: add(MAD_END, 0, 1.15, 0.48), fov: 46, roll: 0.02 };
+  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 5.6, 3.0, 0.48), look: add(MAD_END, 0, 1.05, 0.48), fov: 50, roll: 0.02 }; // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.2) }, hold, f, s.a, s.a + 24);
     return { light: "late", dof: 0.3, focus: head(MAD_END), shadowR: 40, cam, people: [P("madison", MAD_END, "smile", 0, { heading: Math.PI / 2, noCast: true /* his card's shadow, cast edge-on, drew a thin ruled line across the beach */ })], subjects: [["the captain", head(MAD_END), 0.25]] }; },
 };

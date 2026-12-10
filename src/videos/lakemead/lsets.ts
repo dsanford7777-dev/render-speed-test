@@ -227,7 +227,8 @@ export function buildLake(): LakeSet {
     // the town's flat: tamarisk thickets round its edges, clear of the ruins and the cameras' spots
     for (let i = 0; i < 260; i++) { const a = rr(i * 4.7) * 6.283, r0 = ST.r * (0.55 + 0.6 * rr(i * 9.1)), x = ST.x + Math.cos(a) * r0, z = ST.z + Math.sin(a) * r0, y = lakeY(x, z);
       if (y < WATER_NOW + 1.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 26) continue;
-      bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 5), m: M4(x, y - 0.15, z, rr(i * 1.7) * 6, 1.6 + rr(i * 3.2), 1.3), tint: 0.9 + 0.15 * rr(i * 6) }); }
+      // upright clumps sunk into the ground, taller than wide (Lake Mead review 2: wide flat ones read as discs hovering on pale rings)
+      { const sc = 1.1 + 1.1 * rr(i * 3.2); bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 6), m: M4(x, y - 0.55 * sc, z, rr(i * 1.7) * 6, sc, sc * 1.9), tint: 0.9 + 0.15 * rr(i * 6) }); } }
     for (let i = 0; i < 160; i++) { const x = ST.x - 90 + rr(i * 2.9) * 180, z = ST.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (y < WATER_NOW + 0.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 28) continue;
       const s = 0.25 + 0.6 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); }
