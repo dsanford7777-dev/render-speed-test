@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "1zhr120qow8",
+    "release": "CoachSnub-20261210-1430",
+    "asset": "CoachSnub.mp4",
+    "publishAt": "2026-12-13T01:00:00Z",
+    "title": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai #shorts",
+    "caption": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai\n\nWe asked four AI models for college football's coach of the year with no list to choose from: just the records of all 138 head coaches in the top division, and every game. Their top fives held five coaches who are not among the 11 real finalists for the Eddie Robinson award.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
