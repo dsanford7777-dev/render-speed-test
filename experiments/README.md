@@ -300,8 +300,8 @@ Washington Post of Dec 31 2022): the National Weather Service warned of the stor
 79 mph in Lackawanna; residents were told no emergency services were available and at one point almost every fire
 truck in Buffalo was stranded; snowmobile clubs delivered food; police arrested 10 people for looting by December 28
 and 22 in the end; Jay Withey broke into a school in Cheektowaga and sheltered about two dozen stranded people, and
-police called it heroic and filed no charges. Sources disagree on the death toll (39 on Dec 31, 46 in Erie County in
-the NYU report, 47 elsewhere): a script says "more than 40" or avoids the number.
+police called it heroic and filed no charges. Sources disagree on the death toll (39 in Erie County on Dec 31 in ABC's count, 41 in
+Wikipedia's breakdown, 46 in Erie County in the NYU report): a script says "more than 40" or avoids the number.
 
 ## Fairness
 
