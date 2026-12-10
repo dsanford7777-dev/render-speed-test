@@ -41,10 +41,16 @@ type Props = {
   reach?: number;     // the mascot's longest arm, design units (about 280 = 0.6 m). A button further off than that is reached with a
                      // jump: he springs up as he winds up, smacks it, and lands. Default: no limit, the arm stretches to the button as
                      // in every earlier Short (Sinks review 6: with the card high and the mascot at 57 %, a stick arm as long as his body)
+  /** the mascot appears in place (a quick fade and grow) instead of walking in from the frame edge, so he is never half in
+   *  frame (Lake Mead review: half the walker at the left edge read as cut off) */
+  popIn?: boolean;
   hop?: boolean;      // with `reach`: a quick hop for the button (crouch with bent knees, spring up, smack it at the top, drop
                      // straight back down and land in a crouch), a friendly face throughout. Default false keeps every earlier
                      // Short's jump as it was (Sinks review 8: rising early and hanging at the top for 14 frames with straight
                      // legs and a frown, he read as hovering)
+  /** the card and the mascot are fully opaque from their first frame: no fade, no slide up through the picture, the mascot
+   *  there from the card's first frame (Crater review 2: a half-transparent card in mid-frame and no mascot during its fade) */
+  solid?: boolean;
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
                      // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
@@ -94,7 +100,7 @@ const palm = (g: CanvasRenderingContext2D, x: number, y: number, ang: number, sk
   g.restore();
 };
 
-const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number; hop?: boolean }> = ({ d, tap, slapAt, o, seed, op, L, reach, hop }) => {
+const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number; hop?: boolean; popIn?: boolean; solid?: boolean }> = ({ d, tap, slapAt, o, seed, op, L, reach, hop, popIn, solid }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { S, CX, FEET, mir, W } = L;
   // with a reach: how high he jumps (design units) so the button is within one arm of his shoulder, and how far up he is now
@@ -106,8 +112,9 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   const crouch = !hop || need <= 0 ? 0 : d < 24 ? 0 : d < tap - UP ? interpolate(d, [24, tap - UP], [0, 1], { extrapolateRight: "clamp" }) : d < tap + DN ? 0.45 : d < tap + DN + 5 ? 1 - (d - tap - DN) / 5 : 0;
   const lift = hop ? need * hopLift : need * (d < 24 ? 0 : d < tap - 3 ? interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : d < tap + 6 ? 1 : Math.max(0, 1 - Easing.in(Easing.quad)((d - tap - 6) / 6)));
   const walkU = interpolate(d, [4, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const x = interpolate(walkU, [0, 1], [mir ? W + 260 * L.k : -260, CX], { easing: Easing.out(Easing.quad) });
-  const walking = d < 24;
+  const x = popIn ? CX : interpolate(walkU, [0, 1], [mir ? W + 260 * L.k : -260, CX], { easing: Easing.out(Easing.quad) });
+  const walking = !popIn && d < 24;
+  const pop = solid ? 1 : popIn ? interpolate(d, [4, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
   useLayoutEffect(() => {
     const c = ref.current; if (!c) return;
     const g = c.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
@@ -119,7 +126,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
       // the wind-up: above the button, or with a reach, one arm's length from the shoulder, up and back from the button
       const ba = Math.atan2(ty - SY, tx - SX) - 0.45, up: [number, number] = reach === undefined ? [tx + 30, ty - 170] : [SX + 0.95 * reach * Math.cos(ba), SY + 0.95 * reach * Math.sin(ba)];
       let hand: [number, number];
-      if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
+      if (d < tap - 3) { const k = interpolate(d, [24, tap - 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }); hand = [420 + (up[0] - 420) * k, 640 + (up[1] - 640) * k]; }
       else if (d < tap) { const k = (d - (tap - 3)) / 3; hand = [up[0] + (tx - up[0]) * k, up[1] + (ty - up[1]) * k]; }
       else hand = [tx, ty];
       // with a reach, the arm is never longer than that at any frame: as he lands after the smack the hand comes away from the
@@ -136,10 +143,10 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
     bodyFront(p, o, { mode: "stand", facing: 0, expr: "grin", hands: { r: th }, seed, headTilt: -0.06, blink: d > tap + 26 && d < tap + 30 ? 1 : 0 });
     thumb(g, th[0], th[1], o.skin ?? SKIN);
   });
-  return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op, transform: mir ? "scaleX(-1)" : undefined, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975 + lift) * S }} />;
+  return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op * pop, transform: `${mir ? "scaleX(-1) " : ""}scale(${(0.85 + 0.15 * pop).toFixed(3)})`, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975 + lift) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop, popIn, solid }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layout(width, height, top, gap, feet, scale, cardScale, mascotX), k = L.k;
@@ -148,9 +155,9 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
 
   const inU = interpolate(d, [0, 12], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.6)) });
   const outU = hold ? 0 : interpolate(d, [len - 12, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-  const y = ((1 - inU) * 220 - outU * 160 + (d > 12 ? Math.sin(d / 9) * 5 : 0)) * k;
-  const op = Math.min(1, d / 5) * (1 - outU);
-  const sc = (0.82 + 0.18 * inU) * k * cardScale;
+  const y = solid ? 0 : ((1 - inU) * 220 - outU * 160 + (d > 12 ? Math.sin(d / 9) * 5 : 0)) * k;
+  const op = solid ? 1 : Math.min(1, d / 5) * (1 - outU);
+  const sc = (solid ? 1 : 0.82 + 0.18 * inU) * k * cardScale;
 
   const TAP = SLAP_TAP;
   const subbed = d >= TAP;
@@ -185,7 +192,7 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
           </div>
         </div>
       </div>
-      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} hop={hop} /> : null}
+      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} hop={hop} popIn={popIn} solid={solid} /> : null}
       {smack ? (
         <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k * cardScale, top: L.cardY + (L.mir ? -20 : 69 - 130) * k * cardScale, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
       ) : null}

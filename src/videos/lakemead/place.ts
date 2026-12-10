@@ -32,6 +32,9 @@ export const lakeY = (x: number, z: number) => {
   // the desert hills above the 1948 shore: rounded, uneven, rising to ranges further back
   y += 22 * sstep(330, 430, d) + 95 * sstep(420, 950, d) * (0.65 + 0.35 * Math.sin(z * 0.004 + x * 0.002))
     + 14 * Math.sin(z * 0.011 + x * 0.007) * Math.sin(x * 0.013 - z * 0.005) * sstep(340, 520, d);
+  // the drowned banks: spurs and gullies down the slope, so today's shoreline wanders in and out (Lake Mead review 2: one
+  // smooth slope cut a dead-straight shoreline on a flat tilted sheet). None in the channel or at the 1948 shore
+  y += (6 * Math.sin(z * 0.043 + x * 0.011) * Math.sin(x * 0.029 + 1.3) + 3.5 * Math.sin(z * 0.071 - x * 0.023 + 0.7)) * sstep(80, 150, d) * (1 - sstep(260, 320, d));
   // the St. Thomas flat: levelled, a gentle slope down toward today's water
   const sd = Math.hypot(x - ST.x, z - ST.z), k = 1 - sstep(ST.r * 0.6, ST.r * 1.4, sd);
   y = y * (1 - k) + (ST.y - 0.02 * (ST.x - x)) * k;
@@ -45,21 +48,33 @@ float lakeY(float x, float z){
   float d = abs(x - midX(z)) + 40.0 * sin(z * 0.007) + 25.0 * sin(z * 0.017 + 2.0);
   float y = -62.0 + 62.0 * sst(60.0, 340.0, d);
   y += 22.0 * sst(330.0, 430.0, d) + 95.0 * sst(420.0, 950.0, d) * (0.65 + 0.35 * sin(z * 0.004 + x * 0.002)) + 14.0 * sin(z * 0.011 + x * 0.007) * sin(x * 0.013 - z * 0.005) * sst(340.0, 520.0, d);
+  y += (6.0 * sin(z * 0.043 + x * 0.011) * sin(x * 0.029 + 1.3) + 3.5 * sin(z * 0.071 - x * 0.023 + 0.7)) * sst(80.0, 150.0, d) * (1.0 - sst(260.0, 320.0, d));
   float sd = length(vec2(x - ${ST.x.toFixed(1)}, z - ${ST.z.toFixed(1)})), k = 1.0 - sst(${(ST.r * 0.6).toFixed(1)}, ${(ST.r * 1.4).toFixed(1)}, sd);
   y = y * (1.0 - k) + (${ST.y.toFixed(1)} - 0.02 * (${ST.x.toFixed(1)} - x)) * k;
   return y;
 }`;
 /** the cabin (the B-29's nose seen from inside): where it hangs over the 1948 water, facing +z */
-export const CAB: V3 = [midX(-900), 28, -900];
+export const CAB: V3 = [midX(-900), 180, -900];
+/** the cockpit's instrument panel: pivot (its bottom front edge, cabin-local) and rake (about x; its face tilts up toward the
+ *  pilots). panelPt maps a point on the panel (panel-local, z = its face side) to cabin-local */
+export const PANEL_PIVOT: V3 = [0, 0, 0.42], PANEL_RAKE = 0.55;
+export const panelPt = (x: number, y: number, z: number): V3 => { const c = Math.cos(PANEL_RAKE), s = Math.sin(PANEL_RAKE);
+  return [PANEL_PIVOT[0] + x, PANEL_PIVOT[1] + y * c - z * s, PANEL_PIVOT[2] + y * s + z * c]; };
+/** the panel face's normal (toward the pilots), cabin-local */
+export const PANEL_N: V3 = [0, Math.sin(PANEL_RAKE), -Math.cos(PANEL_RAKE)];
 /** where the plane comes down onto the water and slides to a stop (z), and where it sinks */
-export const HIT_Z = 400, STOP_Z = 635;
+export const HIT_Z = 400, STOP_Z = 600;
 /** the crash runs up a straight line x = PX */
 export const PX = 45;
 export const SINK: V3 = [PX, 0, STOP_Z];
-/** the two rafts beside the sinking plane (off its left wing, toward -x... screen right from the usual cameras) */
-export const RAFT1: V3 = [SINK[0] - 34, 0, SINK[2] - 20], RAFT2: V3 = [SINK[0] - 36.8, 0, SINK[2] - 17.4];
+/** the two rafts off the sinking plane's tail, on its +x side (every crash camera is on +x, so the plane always flies screen
+ *  left); their long axes along x and side by side across z, so a camera on +x looking back toward the tail
+ *  sees both rafts whole in a tall frame and all five faces */
+export const RAFT1: V3 = [PX + 12, 0, STOP_Z - 16.4], RAFT2: V3 = [PX + 11.6, 0, STOP_Z - 14.1];
 /** the sonar boat in 2001 */
 export const SONAR: V3 = [midX(1400) - 20, 0, 1400];
+/** the end card: Capt. Madison on the 1948 shore above the crash site, the lake behind him */
+export const SHORE: V3 = [392, 0, 700];
 /** the ranger today: on the dry flat at St. Thomas, near the water's edge */
 export const SUN_DAY: V3 = [0.45, 0.62, 0.62];
 

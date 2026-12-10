@@ -1,0 +1,2258 @@
+{{short description|American college football season}}
+{{Use American English|date=February 2026}}
+{{Use mdy dates|date=February 2024}}
+{{Infobox NCAA team season
+|year = 2015
+|team = Alabama Crimson Tide
+|sport=football
+|logo = Alabama Crimson Tide logo.svg
+|logo_size = 130px
+|logo_alt = Alabama Crimson Tide logo
+|conference = Southeastern Conference
+|division = Western Division
+|short_conf = SEC
+|CoachRank = 1
+|APRank = 1
+|record = 14–1
+|conf_record = 7–1
+|head_coach = [[Nick Saban]]
+|hc_year= 9th
+|off_coach = [[Lane Kiffin]]
+|oc_year= 2nd   
+|def_coach = [[Kirby Smart]]
+|dc_year= 8th
+|off_scheme = [[Multiple offense|Multiple]]
+|def_scheme = [[3–4 defense|3–4]]
+|stadium = [[Bryant–Denny Stadium]]
+|champion = Consensus national champion<br>SEC champion<br>SEC Western Division champion<br>Cotton Bowl Classic champion
+|conf_champ = [[2015 SEC Championship Game|SEC Championship Game]]
+|conf_champ_result = {{Tooltip|W|Won}} 29–15 vs. [[2015 Florida Gators football team|Florida]]
+|bowl = [[2015 Cotton Bowl Classic (December)|Cotton Bowl Classic]] (CFP Semifinal)
+|bowl_result =<br/>{{Tooltip|W|Won}} 38–0 vs. [[2015 Michigan State Spartans football team|Michigan State]]<br/>[[2016 College Football Playoff National Championship|CFP National Championship]], <br>{{Tooltip|W|Won}} 45–40 vs. [[2015 Clemson Tigers football team|Clemson]]
+}}
+{{2015 SEC football standings}}
+The '''2015 Alabama Crimson Tide football team''' represented the [[University of Alabama]] in the [[2015 NCAA Division I FBS football season]]. It marked the Crimson Tide's 121st overall season, 82nd as a member of the [[Southeastern Conference]] (SEC) and its 24th within the SEC [[Southeastern Conference#Current members|Western Division]]. The team played its home games at [[Bryant–Denny Stadium]] in [[Tuscaloosa, Alabama]]. They were led by ninth-year head coach [[Nick Saban]]. They finished the season with a record of 14 wins and 1 loss (14–1 overall, 7–1 in the SEC), as SEC champions and as consensus national champions after they defeated Clemson in the College Football Playoff (CFP) National Championship Game.  Alabama also secured its 10th Associated Press (AP) national title. Running back [[Derrick Henry]] became Alabama's second [[Heisman Trophy]] recipient. He led the nation in both rushing yards (2,219) and rushing touchdowns (28).
+
+==Offseason==
+===Departures===
+Notable departures from the 2014 squad included juniors [[Amari Cooper]], [[T. J. Yeldon]], and [[Landon Collins]], who all forwent their final year of eligibility and declared for the [[2015 NFL draft]].
+
+{| class="wikitable sortable"
+|-
+! Name !! Number !! Position !! Height !! Weight !! Year !! Hometown !! class="unsortable" | Notes
+|-
+| sortname|[[T. J. Yeldon]] || 4 || Running back || 6'1" || 226 || Junior || [[Daphne, Alabama|Daphne, AL]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/t.j.-yeldon?id=2552471 |title=T. J. Yeldon Draft Profile |work=Nfl.com |date=March 30, 2015 |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Amari Cooper]] || 9 || Wide receiver  || 6'1" || 211 || Junior || [[Miami|Miami, FL]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/amari-cooper?id=2552487 |title=Amari Cooper Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Landon Collins]] || 26 || Defensive back || 6'0" || 228 || Junior || [[New Orleans|New Orleans, LA]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/landon-collins?id=2552454 |title=Landon Collins Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[DeAndrew White]] || 2 || Wide receiver || 5'11" || 193 || Senior || [[Houston|Houston, TX]] || Undrafted Free Agent.<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/deandrew-white?id=2552657 |title=DeAndrew White Draft Profile |work=Nfl.com |date=March 16, 2015|access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Blake Sims]] || 6 || Quarterback || 5'11" || 218 || Senior || [[Gainesville, Georgia|Gainesville, GA]] || Undrafted Free Agent<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/blake-sims?id=2552496 |title=Blake Sims Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|Jarrick Williams || 20 || Defensive back || 6'1" || 209 || Senior || [[Mobile, Alabama|Mobile, AL]] || Undrafted Free Agent<ref>{{cite web|url=http://www.rolltide.com/sports/m-footbl/mtt/jarrick_williams_713443.html |title=Jarrick Williams Bio – ROLLTIDE.COM – University of Alabama Official Athletic Site |publisher=Rolltide.Com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|Christion Jones || 22 || Wide receiver/return specialist || 5'10" || 182 || Senior || [[Adamsville, Alabama|Adamsville, AL]] || Undrafted Free Agent<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/christion-jones?id=2552655 |title=Christion Jones Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Trey DePriest]] || 33 || Linebacker || 6'0" || 254 || Senior || [[Springfield, Ohio|Springfield, OH]] || Undrafted Free Agent<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/trey-depriest?id=2552323 |title=Trey DePriest Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Jalston Fowler]] || 45 || Fullback || 6'1" || 248 || Senior || [[Mobile, Alabama|Mobile, AL]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/jalston-fowler?id=2552464 |title=Jalston Fowler Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Xzavier Dickson]] || 47 || Linebacker || 6'3" || 260 || Senior || [[Griffin, Georgia|Griffin, GA]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/xzavier-dickson?id=2552682 |title=Xzavier Dickson Draft Profile |work=Nfl.com |date=March 18, 2015|access-date=May 28, 2015}}</ref>
+|-
+| sortname|Leon Brown || 72 || Offensive tackle || 6'6" || 320 || Senior || [[Riverdale Park, Maryland|Riverdale, MD]] || Undrafted Free Agent<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/leon-brown?id=2552346 |title=Leon Brown Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Arie Kouandjio]] || 77 || Offensive guard || 6'5" || 310 || Senior || [[Hyattsville, Maryland|Hyattsville, MD]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/arie-kouandjio?id=2552333 |title=Arie Kouandjio Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Austin Shepherd]] || 79 || Offensive tackle || 6'4" || 315 || Senior || [[Buford, Georgia|Buford, GA]] || Declared for the [[2015 NFL draft]]<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/austin-shepherd?id=2552495 |title=Austin Shepherd Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|[[Brian Vogler (American football)|Brian Vogler]] || 84 || Tight end || 6'7" || 263  || Senior || [[Columbus, Georgia|Columbus, GA]] || Undrafted Free Agent<ref>{{cite web|author=Lance Zierlein |url=http://www.nfl.com/draft/2015/profiles/brian-vogler?id=2553097 |title=Brian Vogler Draft Profile |work=Nfl.com |access-date=May 28, 2015}}</ref>
+|-
+| sortname|Brandon Ivory || 99 || Defensive tackle  || 6'4" || 311 || Senior || [[Memphis, Tennessee|Memphis, TN]] || Undrafted Free Agent<ref>{{cite web|url=http://www.rolltide.com/sports/m-footbl/mtt/brandon_ivory_713414.html |title=Brandon Ivory Bio – ROLLTIDE.COM – University of Alabama Official Athletic Site |publisher=Rolltide.Com |access-date=May 28, 2015}}</ref>
+|}
+
+===Incoming transfers===
+
+===2015 recruiting class===
+{{see also|American football positions|Glossary of American football|Recruiting (college athletics)}}
+Prior to [[National Signing Day]] in February 2015, eight players enrolled for the spring semester in order to participate in spring practice and included six former high school seniors and two junior college transfers.
+On National Signing Day, Alabama signed 18 additional players out of high school that completed the 2015 recruiting class. The class was highlighted by 19 players from the "[[ESPN]] 300": . Alabama signed the No.&nbsp;1 recruiting class according to ''[[ESPN.com]]'' and ''[[247Sports.com]]'', and No. 2 according to "[[Rivals.com]]" and "[[Scout.com]]" behind USC.
+
+{{College Athlete Recruit Start|40=yes|collapse=yes|year=2015}}
+{{College Athlete Recruit Entry
+| recruit    = [[Blake Barnett]]
+| position   = #1 QB
+| hometown   = [[Corona, CA]]
+| highschool = [[Santiago High School (Corona, California)|Santiago HS]]
+| feet   = 6
+| inches = 5
+| weight = 200
+| 40     = –
+| commitdate   = June 18, 2015
+| scout stars  = 5
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 5
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Kendall Sheffield]]
+| position   = #3 CB
+| hometown   = [[Missouri City, TX]]
+| highschool = [[Thurgood Marshall High School (Missouri City, Texas)|Thurgood Marshall HS]]
+| feet   = 6
+| inches = 0
+| weight = 180
+| 40     = –
+| commitdate   = January 2, 2015
+| scout stars  = 5
+| rivals stars = 5
+| 247 stars    = 5
+| espn stars   = 5
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Calvin Ridley]]
+| position   = #1 WR
+| hometown   = [[Coconut Creek, FL]]
+| highschool = [[Monarch High School (Florida)|Monarch HS]]
+| feet   = 6
+| inches = 1
+| weight = 169
+| 40     = –
+| commitdate   = April 19, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 5
+| espn stars   = 5
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Minkah Fitzpatrick]]
+| position   = #4 CB
+| hometown   = [[Jersey City, NJ]]
+| highschool = [[St. Peter's Preparatory School|Saint Peters Prep]]
+| feet   = 6
+| inches = 1
+| weight = 194
+| 40     = –
+| commitdate   = April 19, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Damien Harris]]
+| position   = #2 RB
+| hometown   = [[Berea, KY]]
+| highschool = [[Madison Southern High School|Madison Southern HS]]
+| feet   = 5
+| inches = 10
+| weight = 208
+| 40     = –
+| commitdate   = January 9, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Adonis Thomas
+| position   = #5 OLB
+| hometown   = [[Lawrenceville, GA]]
+| highschool = [[Central Gwinnett High School|Central Gwinnett HS]]
+| feet   = 6
+| inches = 4
+| weight = 219
+| 40     = –
+| commitdate   = December 8, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Daylon Charlot
+| position   = #8 WR
+| hometown   = [[Patterson, LA]]
+| highschool = [[Patterson High School (Louisiana)|Patterson HS]]
+| feet   = 6
+| inches = 0
+| weight = 177
+| 40     = –
+| commitdate   = February 4, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Deionte Thompson]]
+| position   = #3 S
+| hometown   = [[Orange, TX]]
+| highschool = [[West Orange-Stark High School|West Orange-Stark HS]]
+| feet   = 6
+| inches = 1
+| weight = 175
+| 40     = –
+| commitdate   = February 23, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Brandon Kennedy
+| position   = #5 OG
+| hometown   = Wetumpka, AL
+| highschool = [[Wetumpka High School|Wetumpka HS]]
+| feet   = 6
+| inches = 3
+| weight = 285
+| 40     = –
+| commitdate   = July 18, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Mekhi Brown
+| position   = #10 OLB
+| hometown   = [[Columbus, GA]]
+| highschool = [[Carver High School (Columbus, Georgia)|Carver HS]]
+| feet   = 6
+| inches = 5
+| weight = 218
+| 40     = –
+| commitdate   = April 8, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Lester Cotton]]
+| position   = #7 OG
+| hometown   = [[Tuscaloosa, AL]]
+| highschool = [[Tuscaloosa Central High School|Tuscaloosa Central HS]]
+| feet   = 6
+| inches = 4
+| weight = 328
+| 40     = –
+| commitdate   = February 1, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Daron Payne]]
+| position   = #9 DT
+| hometown   = [[Birmingham, AL]]
+| highschool = [[Shades Valley High School|Shades Valley HS]]
+| feet   = 6
+| inches = 3
+| weight = 348
+| 40     = –
+| commitdate   = January 2, 2015
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = DeSherrius Flowers
+| position   = #10 RB
+| hometown   = [[Prichard, AL]]
+| highschool = [[Vigor High School|Vigor HS]]
+| feet   = 6
+| inches = 0
+| weight = 210
+| 40     = –
+| commitdate   = April 15, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Hale Hentges]]
+| position   = #3 TE-Y
+| hometown   = [[Jefferson City, MO]]
+| highschool = [[Helias High School|Helias HS]]
+| feet   = 6
+| inches = 4
+| weight = 230
+| 40     = –
+| commitdate   = May 25, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Richie Petitbon
+| position   = #10 OG
+| hometown   = [[Washington, D.C.]]
+| highschool = [[Gonzaga College High School|Gonzaga College HS]]
+| feet   = 6
+| inches = 4
+| weight = 313
+| 40     = –
+| commitdate   = April 4, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    =Shawn Burgess-Becker
+| position   = #7 S
+| hometown   = [[Coconut Creek, FL]]
+| highschool = [[Monarch High School (Florida)|Monarch HS]]
+| feet   = 6
+| inches = 0
+| weight = 200
+| 40     = –
+| commitdate   = April 19, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Joshua McMillon
+| position   = #5 ILB 
+| hometown   = [[Memphis, TN]]
+| highschool = [[Whitehaven High School|Whitehaven]]
+| feet   = 6
+| inches = 3
+| weight = 249
+| 40     = –
+| commitdate   = August 22, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Dallas Warmack
+| position   = #19 OG
+| hometown = [[Atlanta, GA]]
+| highschool   = [[Benjamin E. Mays High School|Benjamin E. Mays HS]]
+| feet   = 6
+| inches = 2
+| weight = 306
+| 40     = –
+| commitdate   = July 22, 2013
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Anfernee Jennings]]
+| position   = #28 DE
+| hometown   = [[Dadeville, AL]]
+| highschool = [[Dadeville High School|Dadeville HS]]
+| feet   = 6
+| inches = 3
+| weight = 245
+| 40     = –
+| commitdate   = March 6, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Ronnie Harrison]]
+| position   = #25 S
+| hometown   = [[Tallahassee, FL]]
+| highschool = [[Florida High School|Florida HS]]
+| feet   = 6
+| inches = 2
+| weight = 192
+| 40     = –
+| commitdate   = July 29, 2014
+| scout stars  = 4
+| rivals stars = 4
+| 247 stars    = 4
+| espn stars   = 4
+}}
+{{College Athlete Recruit Entry
+| recruit    = Keaton Anderson
+| position   = #29 OLB
+| hometown   = [[Florence, AL]]
+| highschool = [[Florence High School (Alabama)|Florence HS]]
+| feet   = 6
+| inches = 1
+| weight = 215
+| 40     = –
+| commitdate   = May 29, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College Athlete Recruit Entry
+| recruit    = Matt Womack
+| position   = #59 OT
+| hometown   = [[Senatobia, MS]]
+| highschool = [[Magnolia Heights School]]
+| feet   = 6
+| inches = 6
+| weight = 325
+| 40     = –
+| commitdate   = December 14, 2014
+| scout stars  = 3
+| rivals stars = 3
+| 247 stars    = 3
+| espn stars   = 3
+}}
+{{College athlete recruit end
+| 40               = yes
+| year             = 2015
+| rivals ref title = Alabama Signee List 2015
+| scout ref title  = Scout.com Football Recruiting: Alabama
+| espn ref title   = 2015 Player Signees – Alabama
+| rivals school    = alabama
+| scout s          = 73
+| 247 school      = alabama
+| espn schoolid    = 333
+| scout overall    = 1
+| rivals overall   = 1
+| 247 overall      = 1
+| espn overall     = 1
+| accessdate       = February 5, 2014
+| collapse         = no
+}}
+
+===Returning starters===
+Alabama had seven returning players on offense, five on defense and five on special teams that started games in 2014.
+
+====Offense====
+{{Col-begin}}
+{{Col-3}}
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Derrick Henry]]
+| Junior
+| Running back
+|-
+| [[Ryan Kelly (American football)|Ryan Kelly]]
+| [[File:Redshirt.svg|15px]] Senior
+| Center
+|-
+| [[Cam Robinson]]
+| Sophomore
+| Offensive Tackle
+|-
+| [[O. J. Howard]]
+| Junior
+| Tight End
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+
+====Defense====
+{| class="wikitable"
+|-;
+! Player
+! Class
+! Position
+|-
+| Geno Matias-Smith
+| Senior
+| Safety
+|-
+| [[Cyrus Jones]]
+| Senior
+| Cornerback
+|-
+| [[Jarran Reed]]
+| Senior
+| Defensive End
+|-
+| [[A'Shawn Robinson]]
+| Junior
+| Defensive tackle
+|-
+| [[Jonathan Allen (American football)|Jonathan Allen]]
+| Junior
+| Defensive End
+|-
+| [[Reggie Ragland]]
+| Senior
+| Linebacker
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+
+====Special teams====
+{| class="wikitable"
+|-
+! Player
+! Class
+! Position
+|-
+| [[Adam Griffith (American football)|Adam Griffith]]
+| [[File:Redshirt.svg|15px]] Junior
+| Placekicker
+|-
+| [[J. K. Scott]]
+| Sophomore
+| Punter
+|-
+| [[Cole Mazza]]
+| Junior
+| Long Snapper
+|-
+| colspan="3"  style="font-size:8pt; text-align:center;"|'''Reference:'''
+|}
+{{Col-3}}
+{{Col-end}}
+
+===Spring practice===
+{{AFB game box start
+|Title= 2015 A-Day Spring Game
+|Visitor= White
+|V1= 7
+|V2= 0
+|V3= 10
+|V4= 10
+|Host= Crimson
+|H1= 7
+|H2= 0
+|H3= 0
+|H4= 7
+|Location= Tuscaloosa, Alabama
+|StartTime= 2:00 p.m.
+|TimeZone= Central
+|ElapsedTime= 2:12
+|Attendance= 
+|Weather= 
+|Referee= 
+|TVAnnouncers= 
+|TVStation= [[ESPNU]]
+}}
+{{AFB game box end}}
+Alabama started spring practice on March 16 and concluded 15 practices later on April 18 with the annual [[A-Day (University of Alabama)|A-Day game]].
+
+==Coaching staff==
+[[List of Alabama Crimson Tide head football coaches|Alabama head coach]] Nick Saban entered his ninth year as the Crimson Tide's head coach for the 2015 season. During his previous eight years with Alabama, he led the Crimson Tide to an overall record of 86 wins and 17 losses (86–17, {{Winning percentage|86|17}}) and the [[2009 NCAA Division I FBS football season|2009]], [[2011 NCAA Division I FBS football season|2011]] and [[2012 NCAA Division I FBS football season|2012 national championships]].<ref name="CFDW">{{cite web |last=DeLassus |first=David |title=Nick L. Saban Records by Year |publisher=[[College Football Data Warehouse]] |url=http://www.cfbdatawarehouse.com/data/coaching/alltime_coach_year_by_year.php?coachid=2055 |access-date=January 12, 2014 |archive-date=December 26, 2013 |archive-url=https://web.archive.org/web/20131226145612/http://www.cfbdatawarehouse.com/data/coaching/alltime_coach_year_by_year.php?coachid=2055 |url-status=dead }}</ref>
+
+{| class="wikitable"
+{{CollegePrimaryHeader|team=Alabama Crimson Tide|Name |Position |Consecutive season at<br>Alabama in current position}}
+|-
+
+| [[Nick Saban]] || [[Head coach]] ||align=center| 9th
+|-
+| [[Burton Burns]] || Associate head coach, [[Running backs coach|running backs]] ||align=center| 9th
+|-
+| [[Lane Kiffin]] || [[Offensive coordinator]], [[Quarterbacks coach|quarterbacks]] ||align=center| 2nd
+|-
+| [[Bo Davis]] || [[Defensive line coach|Defensive line]] ||align=center| 2nd
+|-
+| [[Kirby Smart]] || [[Defensive coordinator]], inside [[linebackers]] ||align=center| 9th
+|-
+| [[Mario Cristobal]] || [[Offensive line coach|Offensive line]] ||align=center| 3rd
+|-
+| [[Billy Napier]] || [[Wide receiver]]s ||align=center| 3rd
+|-
+| [[Tosh Lupoi]] || Outside linebackers ||align=center| 1st
+|-
+| [[Bobby Williams]] || [[Tight ends coach|Tight ends]] and special teams ||align=center| 8th
+|-
+| [[Scott Cochran]] || Strength and conditioning ||align=center| 9th
+|-
+| [[Mel Tucker]] || Assistant head coach and defensive backs || align=center| 1st
+|-
+| colspan="4"  style="font-size:8pt; text-align:center;"|'''Reference:'''<ref name=a2>''2015 Alabama Crimson Tide Football Media Guide'', p. 2</ref>
+|}
+
+==Players==
+===Depth chart===
+As of September 5, 2015.<ref name="a834">{{cite web | last=Casagrande | first=Michael | title=Alabama releases 2015 depth chart as Wisconsin week begins | website=AL.com| date=2015-08-31 | url=https://www.al.com/alabamafootball/2015/08/alabama_releases_2015_depth_ch.html | access-date=2024-11-11}}</ref>
+
+{{CFB Team Depth Chart
+| OScheme       = Pro-Set
+| DScheme       = 3-4
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = [[Jake Coker]]
+| QB_Backup     = [[Cooper Bateman]]
+| QB_Third      = Alec Morris
+| RB1_Starter   = [[Derrick Henry]]
+| RB1_Backup    = [[Kenyan Drake]]
+| RB1_Third     = [[Damien Harris]]
+| FB_Starter    = Michael Nysewander
+| FB_Backup     = Dakota Ball
+| FB_Third      = 
+| WR1_Starter   = [[Calvin Ridley]]
+| WR1_Backup    = [[Robert Foster (American football)|Robert Foster]]
+| WR1_Third     = Chris Black
+| WR2_Starter   = [[ArDarius Stewart]]
+| WR2_Backup    = [[Cam Sims]]
+| WR2_Third     = [[Richard Mullaney]]
+| WR3_Starter   = Daylon Charlot
+| WR3_Backup    = [[Deionte Thompson]]
+| WR3_Third     = 
+| TE1_Starter   = [[O. J. Howard]]
+| TE1_Backup    = Ty Flournoy-Smith
+| LT_Starter    = [[Cameron Robinson (American football)|Cam Robinson]]
+| LT_Backup     = [[Lester Cotton]]
+| LT_Third      = Korren Kirven
+| LG_Starter    = [[Ross Pierschbacher]]
+| LG_Backup     = Dallas Warmack
+| LG_Third      = Isaac Luatua
+| C_Starter     = [[Ryan Kelly (American football)|Ryan Kelly]]
+| C_Backup      = [[J. C. Hassenauer]]
+| C_Third       = Brandon Kennedy
+| RG_Starter    = Alphonse Taylor
+| RG_Backup     = [[Bradley Bozeman]]
+| RG_Third      = Richie Petibon
+| RT_Starter    = Dominick Jackson
+| RT_Backup     = [[Brandon Greene]]
+| RT_Third      = Matt Womack
+| ROLB_Starter  = Dillon Lee
+| ROLB_Backup   = [[Rashaan Evans]]
+| ROLB_Third    = [[Christian Miller (American football)|Christian Miller]] 
+| ROLB_SchoolName    = WILL
+| RILB_Starter  = [[Reggie Ragland]]
+| RILB_Backup   = Keith Holcombe
+| RILB_Third    = Walker Jones
+| LILB_Starter  = [[Reuben Foster]]
+| LILB_Backup   = [[Shaun Dion Hamilton]]
+| LILB_Third    = 
+| SLB_Starter  = [[Denzel Devall]]
+| SLB_Backup   = [[Ryan Anderson (linebacker)|Ryan Anderson]]
+| SLB_Third    = [[Tim Williams (American football)|Tim Williams]]
+| SLB_SchoolName    = SAM
+| FS_Starter    = [[Eddie Jackson (safety)|Eddie Jackson]]
+| FS_Backup     = [[Ronnie Harrison]]
+| FS_Third      = Shawn Burgess-Becker
+| SS_Starter    = Geno Matias-Smith
+| SS_Backup     = [[Jabriel Washington]]
+| SS_Third      = Hootie Jones
+| DB1_Starter   = [[Marlon Humphrey]]
+| DB1_Backup    = [[Minkah Fitzpatrick]]
+| DB1_Third     = [[Tony Brown (defensive back, b. 1995)|Tony Brown]]
+| DB2_Starter   = [[Cyrus Jones]]
+| DB2_Backup    = [[Maurice Smith (cornerback)|Maurice Smith]]
+| DB2_Third     = [[Bradley Sylve]]
+| RDE_Starter   = [[A'Shawn Robinson]]
+| RDE_Backup    = [[Jonathan Allen (American football)|Jonathan Allen]]
+| RDE_Third     = D. J. Pettway
+| NT_Starter    = [[Daron Payne]]
+| NT_Backup     = [[Joshua Frazier]]
+| NT_Third      = Darren Lake
+| LDE_Starter   = [[Jarran Reed]]
+| LDE_Backup    = [[Dalvin Tomlinson]]
+| LDE_Third     = [[Da'Shawn Hand]]
+| PK_Starter    = [[Adam Griffith (American football)|Adam Griffith]]
+| P_Starter     = [[J. K. Scott]]
+| Kick_Returner = Kenyan Drake<br>ArDarius Stewart
+| Punt_Returner = Cyrus Jones
+| Long_Snapper  = [[Cole Mazza]]
+| Holder        = [[Cooper Bateman]]
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+==Schedule==
+The 2015 schedule was released on October 14, 2014.<ref name="i299">{{cite web | title=Alabama Football Announces 2015 Schedule | website=Alabama Crimson Tide Athletics| date=2014-10-14 | url=https://rolltide.com/news/2014/10/14/Alabama_Football_Announces_2015_Schedule | access-date=2024-11-22}}</ref> Alabama faced all six [[Southeastern Conference#Current members|Western Division]] opponents: [[Arkansas Razorbacks football|Arkansas]], [[Auburn Tigers football|Auburn]], [[LSU Tigers football|LSU]], [[Mississippi State Bulldogs football|Mississippi State]], [[Ole Miss Rebels football|Ole Miss]], and [[Texas A&M Aggies football|Texas A&M]]. They faced two Eastern Division opponents: [[Third Saturday in October|official SEC rival]] [[Tennessee Volunteers football|Tennessee]] and [[Georgia Bulldogs football|Georgia]]. Alabama was not scheduled to play SEC opponents [[Florida Gators football|Florida]], [[Kentucky Wildcats football|Kentucky]], [[Missouri Tigers football|Missouri]], [[South Carolina Gamecocks football|South Carolina]] or [[Vanderbilt Commodores football|Vanderbilt]] – although ultimately faced Florida in the SEC Championship Game. They were also scheduled to play four non-conference games: [[Wisconsin Badgers football|Wisconsin]] of the [[Big Ten Conference]], [[Middle Tennessee Blue Raiders football|Middle Tennessee]] of [[Conference USA]], [[Louisiana–Monroe Warhawks football|Louisiana–Monroe]] of the [[Sun Belt Conference]] and [[Charleston Southern Buccaneers football|Charleston Southern]] of the FCS' [[Big South Conference]].
+
+{{Clear}}
+{{CFB schedule
+| rankyear = 2015
+| poll = [[AP Poll]] (before 11/3) and [[College Football Playoff|CFP Rankings]] (thereafter)
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 5
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 3
+| opponent = [[2015 Wisconsin Badgers football team|Wisconsin]]
+| opprank = 20
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[Advocare Classic]], ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[Saturday Night Football|ABC]]
+| score = 35–17
+| attend = 64,279
+}}
+|{{CFB schedule entry
+| date = September 12
+| time = 3:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2015 Middle Tennessee Blue Raiders football team|Middle Tennessee]]
+| site_stadium = [[Bryant–Denny Stadium]]
+| site_cityst = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| tv = [[SEC Network|SECN]]
+| score = 37–10
+| attend = 98,568
+}}
+|{{CFB schedule entry
+| date = September 19
+| time = 8:15 p.m.
+| w/l = l
+| rank = 2
+| opponent = [[2015 Ole Miss Rebels football team|Ole Miss]]
+| opprank = 15
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Alabama–Ole Miss football rivalry|rivalry]], ''College GameDay''
+| tv = [[ESPN College Football Saturday Primetime|ESPN]]
+| score = 37–43
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 3:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 12
+| opponent = [[2015 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = SECN
+| score = 34–0
+| attend = 101,323
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 13
+| opponent = [[2015 Georgia Bulldogs football team|Georgia]]
+| opprank = 8
+| site_stadium = [[Sanford Stadium]]
+| site_cityst = [[Athens, Georgia|Athens, GA]]
+| gamename = [[Alabama–Georgia football rivalry|rivalry]], ''[[SEC Nation]]''
+| tv = [[SEC on CBS|CBS]]
+| score = 38–10
+| attend = 92,746
+}}
+|{{CFB schedule entry
+| date = October 10
+| time = 6:00 p.m.
+| w/l = w
+| homecoming = y
+| rank = 8
+| opponent = [[2015 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = ESPN
+| score = 27–14
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = October 17
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 10
+| opponent = [[2015 Texas A&M Aggies football team|Texas A&M]]
+| opprank = 9
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| gamename = ''SEC Nation''
+| tv = CBS
+| score = 41–23
+| attend = 105,733
+}}
+|{{CFB schedule entry
+| date = October 24
+| time = 2:30 p.m.
+| w/l = w
+| rank = 8
+| opponent = [[2015 Tennessee Volunteers football team|Tennessee]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Third Saturday in October]], ''SEC Nation''
+| tv = CBS
+| score = 19–14
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 7:00 p.m.
+| w/l = w
+| rank = 4
+| opponent = [[2015 LSU Tigers football team|LSU]]
+| opprank = 2
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| gamename = [[Alabama–LSU football rivalry|rivalry]], ''College GameDay''
+| tv = CBS
+| score = 30–16
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2015 Mississippi State Bulldogs football team|Mississippi State]]
+| opprank = 17
+| site_stadium = [[Davis Wade Stadium]]
+| site_cityst = [[Starkville, Mississippi|Starkville, MS]]
+| gamename = [[Alabama–Mississippi State football rivalry|rivalry]], ''SEC Nation''
+| tv = CBS
+| score = 31–6
+| attend = 62,435
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 3:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2015 Charleston Southern Buccaneers football team|Charleston Southern]]
+| site_stadium = Bryant–Denny Stadium
+| site_cityst = Tuscaloosa, AL
+| tv = SECN
+| score = 56–6
+| attend = 101,821
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2015 Auburn Tigers football team|Auburn]]
+| site_stadium = [[Jordan–Hare Stadium]]
+| site_cityst = [[Auburn, Alabama|Auburn, AL]]
+| gamename = [[Iron Bowl]], ''SEC Nation''
+| tv = CBS
+| score = 29–13
+| attend = 87,451
+}}
+|{{CFB schedule entry
+| date = December 5
+| time = 3:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 2
+| opponent = [[2015 Florida Gators football team|Florida]]
+| opprank = 18
+| site_stadium = [[Georgia Dome]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[2015 SEC Championship Game|SEC Championship Game]], [[Alabama–Florida football rivalry|rivalry]], ''SEC Nation''
+| tv = CBS
+| score = 29–15
+| attend = 75,320
+}}
+|{{CFB schedule entry
+| date = December 31
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 2
+| opponent = [[2015 Michigan State Spartans football team|Michigan State]]
+| opprank = 3
+| site_stadium = [[AT&T Stadium]]
+| site_cityst = [[Arlington, Texas|Arlington, TX]]
+| gamename = [[2015 Cotton Bowl Classic (December)|Cotton Bowl Classic–CFP Semifinal]], ''SEC Nation''
+| tv = ESPN
+| score = 38–0
+| attend = 82,812
+}}
+|{{CFB schedule entry
+| date = January 11, 2016
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 2
+| opponent = [[2015 Clemson Tigers football team|Clemson]]
+| opprank = 1
+| site_stadium = [[University of Phoenix Stadium]]
+| site_cityst = [[Glendale, Arizona|Glendale, AZ]]
+| gamename = [[2016 College Football Playoff National Championship|CFP National Championship]], [[Alabama–Clemson football rivalry|rivalry]], ''College GameDay'', ''SEC Nation''
+| tv = ESPN
+| score = 45–40
+| attend = 75,765
+}}
+}}
+<ref name="2015schedule1">{{cite web |first=Andrew |last=Gribble |url=http://www.al.com/alabamafootball/index.ssf/2014/10/alabama_2015_schedule.html |title=Alabama's 2015 football schedule revealed |publisher=AL.com |date=October 14, 2014|access-date=November 1, 2014}}</ref><ref name="2015schedule2">{{cite web |first=David |last=Ching |url=https://www.espn.com/blog/sec/post/_/id/91007/sec-releases-2015-football-schedule |title=SEC releases 2015 football schedule |work=ESPN.com |date=October 14, 2014|access-date=November 1, 2014}}</ref>
+
+==Game summaries==
+
+===vs #20 Wisconsin Badgers===
+{{See also|2015 Wisconsin Badgers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#20 Wisconsin Badgers vs #3 Alabama Crimson Tide – Game summary
+|date=September 5, 2015
+|time= 7:14 p.m.
+|road=#20 Wisconsin 
+|R1=0|R2=7|R3=3|R4=7
+|home='''#3 Alabama'''
+|H1=7|H2=7|H3=14|H4=7
+|stadium= [[AT&T Stadium]] • [[Arlington, Texas|Arlington, TX]] 
+|attendance= 64,279
+|weather=Played indoors (retractable roof closed)
+|referee= Alan Eck
+|TV= ABC
+|TVAnnouncers= [[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (color), [[Heather Cox]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''First quarter'''
+* ALA – [[Derrick Henry]], 37-yard run (Adam Griffith kick), 5:54 (ALA 7–0)
+'''Second quarter'''
+* WIS – Alex Erickson, 6-yard pass from [[Joel Stave]] ([[Rafael Gaglianone]] kick), 11:06 (TIE 7–7)
+* ALA – [[Robert Foster (American football)|Robert Foster]], 17-yard pass from [[Jake Coker]] (Adam Griffith kick), 6:39 (ALA 14–7)
+'''Third quarter'''
+* ALA – Derrick Henry, 56-yard run (Adam Griffith kick), 11:42 (ALA 21–7)
+* ALA – Derrick Henry, 2-yard run (Adam Griffith kick), 5:17 (ALA 28–7)
+* WIS – Rafael Gaglianone, 43-yard field goal, 1:05 (ALA 28–10)
+'''Fourth quarter'''
+* ALA – Kenyan Drake, 43-yard run (Adam Griffith kick), 8:02 (ALA 35–10)
+* WIS – Rob Wheelwright, 3-yard pass from Joel Stave (Rafael Gaglianone kick), 4:42 (ALA 35–17)
+ |stats=
+'''Passing'''
+*WIS – Joel Stave, 26 completions, 39 attempts, 228 yards, 2 touchdowns, 1 interception
+*ALA – Jake Coker, 15 completions, 21 attempts, 213 yards, 1 touchdown
+'''Rushing'''
+*WIS – Alex Erickson, 1 carry, 25 yards
+*ALA – Derrick Henry, 13 carries, 147 yards, 3 touchdowns
+'''Receiving'''
+*WIS – Alex Erickson, 6 catches, 73 yards, 1 touchdown
+*ALA – [[Robert Foster (American football)|Robert Foster]], 4 catches, 50 yards, 1 touchdown
+'''Defense'''
+*WIS – Joe Schobert, 13 tackles, 2 sacks, 4 tackles-for-loss
+*ALA – Reggie Ragland, 12 tackles
+<small>[https://web.archive.org/web/20150910005038/http://www.uwbadgers.com/sports/m-footbl/stats/2015-2016/wisc-01.html source]</small>
+}}
+The University of Alabama's junior running back Derrick Henry had a career day, rushing 13 times for 147 yards and three touchdowns to lead the No. 3 Crimson Tide past No. 20 Wisconsin 35–17 in the Advocare Classic inside AT&T Stadium in Arlington, Texas, on Saturday night.
+
+Henry opened up the game's scoring, breaking off a 37-yard run in the first quarter to put Alabama ahead 7–0. He put up two more scores in the third quarter, including a 56-yard touchdown rush that put him over 100 yards for the night, the sixth time in his career he has eclipsed the century mark in a game.
+
+Senior quarterback Jake Coker, making his debut as the Crimson Tide's starting quarterback, was an efficient 15-of-21 for 213 yards and one touchdown to go along with no turnovers. Sophomore Cooper Bateman also saw action in the second half, finishing 7-for-8 with 51 yards.
+
+Defensively, Alabama was dominant at the line of scrimmage, holding the Badgers to just 40 yards rushing on 21 attempts, an average of 1.9 yards per rush. Senior linebacker Reggie Ragland recorded 12 total tackles, including five solo. Additionally, Jonathan Allen had two sacks and the team broke up seven passes on the night.
+
+Overall, the Tide gained 502 yards (264 passing and 238 rushing), picked up 28 first downs, and averaged 7.6 yards per play. Wisconsin totaled 268 yards (228 passing and 40 rushing), along with converting 17 first downs and averaging 4.5 yards per play. The Tide also did not commit a turnover on the night.
+
+Alabama won its season opener for the 97th time in 121 season opening games with the victory. The Tide also moved to 6–0 in neutral-site season opening games.
+
+Alabama : 1–0,  0–0 SEC
+
+===vs Middle Tennessee Blue Raiders===
+{{See also|2015 Middle Tennessee Blue Raiders football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=Middle Tennessee Blue Raiders at #2 Alabama Crimson Tide – Game summary
+|date=September 12, 2015
+|time= 3:01 p.m.
+|road=Middle Tennessee
+|R1=0|R2=3|R3=0|R4=7
+|home= '''#2 Alabama'''
+|H1=7|H2=16|H3=14|H4=0
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance= 98,568
+|weather= 81, Partly Cloudy, Wind NNW 13 mph 
+|referee= Marc Curles 
+|TV= SEC Network 
+|TVAnnouncers= [[Tom Hart (sports announcer)|Tom Hart]] (play-by-play), [[Andre Ware]] (color), [[Laura Rutledge]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''First quarter''' 
+* ALA – [[Robert Foster (American football)|Robert Foster]], 19-yard pass from [[Jake Coker]] (Adam Griffith kick), 12:28 (ALA 7–0)
+'''Second quarter'''
+* MTU – Cody Clark, 20-yard field goal, 13:00 (ALA 7–3)
+* ALA – [[Derrick Henry]], 2-yard run (Adam Griffith kick), 9:14 (ALA 14–3)
+* ALA – Derrick Henry, 1-yard run (Adam Griffith kick), 5:54 (ALA 21–3)
+* ALA – Trevor Owens punt blocked by [[Ronnie Harrison]] for a SAFETY, 2:39 (ALA 23–3)
+'''Third quarter'''
+* ALA – Kenyan Drake, 14 yard pass from [[Cooper Bateman]], 10:54 (ALA 30–3)
+* ALA – Derrick Henry, 28-yard run (Adam Griffith kick) 1:33 (ALA 37–3)
+'''Fourth quarter'''
+* MTU – Rod Ducksworth, 15 yard pass from Brent Stockstill (Cody Clark kick), 6:11 (ALA 37–10)
+|stats=
+'''Top passers'''
+* MTU – Brent Stockstill, 42 attempts, 21 completions, 174 yards, 1 interception
+* ALA – Jake Coker, 15 attempts, 26 completions, 214 yards, 1 touchdown, 1 interception
+'''Top rushers'''
+* MTU – Brent Stockstill, 5 carries, 29 yards
+* ALA – Derrick Henry, 18 carries, 96 yards, 3 touchdowns
+;Top receiving
+* MTU – Richie James, 10 receptions, 95 yards
+* ALA – Kenyan Drake, 5 receptions, 91 yards, 1 touchdown
+}}
+The No. 2-ranked Alabama Crimson Tide (2–0) opened its 2015 home slate in impressive fashion, forcing four turnovers en route to a 37–10 victory over visiting Middle Tennessee (1–1) in front of 98,568 fans at Bryant–Denny Stadium on Saturday afternoon.
+
+After a shaky opening quarter by both teams, the Crimson Tide was able to extend a 7–3 lead to a 23–3 halftime margin. Senior quarterback Jake Coker, who had another solid game, hit [[Robert Foster (American football)|Robert Foster]] for a 19-yard touchdown to open the scoring. Derrick Henry added touchdown runs of 1 and 2 yards in the second quarter, and he reached the end zone a third time thanks to a 28-yard burst in the third quarter. Sophomore quarterback Cooper Bateman recorded his first touchdown pass of his career, connecting with Kenyan Drake on a shovel pass for a 14-yard scoring play as well.
+
+Defensively, Alabama recovered all three fumbles it forced while also getting one interception, the most turnovers an Alabama defensive has forced since September 8, 2012, against Western Kentucky. Senior linebacker Reggie Ragland led the team in tackles once again, recording a total of 7.5, including six solos. The secondary also broke up six passes.
+
+For the game, Alabama totaled 532 yards (312 passing and 220 rushing), notched 28 first downs and averaged 6.5 yards per play. Middle Tennessee gained 275 yards (189 passing and 86 rushing), along with collecting 15 first downs and averaging 3.7 yards per play. The Tide limited its penalties on the day, being flagged only five times for 40 yards.
+
+Alabama: 2–0,  0–0 SEC
+
+===vs #15 Ole Miss Rebels===
+{{See also|2015 Ole Miss Rebels football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#15 Ole Miss Rebels at #2 Alabama Crimson Tide – Game summary
+|date=September 19, 2015
+|time= 8:21 p.m.
+|road= '''#15 Ole Miss'''
+|R1=3|R2=14|R3=13|R4=13
+|home= #2 Alabama
+|H1=0|H2=10|H3=7|H4=20
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance= 101,821
+|weather= 75, Clear Skies, Wind 1 mph
+|referee= Tom Ritter
+|TV= [[ESPN]]
+|TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (color), Heather Cox (sideline)
+|reference='''Sources'''
+|scoring=
+'''First quarter'''
+*
+'''Second quarter'''
+*
+'''Third quarter'''
+*
+'''Fourth quarter'''
+|stats=
+'''Top passers'''
+* MISS – Chad Kelly 33 attempts,18 completions, 341 yards, 3 touchdowns
+* ALA – Jake Coker 45 attempts, 21 completions, 201 yards, 3 touchdowns, 2 interceptions 
+'''Top rushers'''
+* MISS – Jordan Wilkins 7 carries, 39 yards, 1 touchdown
+* ALA – Derrick Henry 23 carries, 127 yards, 1 touchdown
+;Top Receiving
+* MISS – Cody Core 4 receptions, 123 yards, 1 touchdown
+* ALA – ArDarius Stewart 8 receptios, 73 yards, 1 touchdown
+}}
+The No. 2-ranked Alabama Crimson Tide could not overcome five turnovers in its SEC opener, falling by a final score of 43–37 to the No. 15/11 Ole Miss Rebels (3–0; 1–0) in a back-and-forth contest in front of a sellout crowd of 101,821 on Saturday night at Bryant–Denny Stadium in Tuscaloosa.
+
+The opening kickoff of the game would set the tone for Alabama, as a fumble by sophomore receiver ArDarius Stewart on the return was recovered by Ole Miss. The Rebels were able to turn that into three points, the only points of the quarter. The Tide evened the score early in the second quarter, but two more turnovers in the quarter allowed the Rebels to take advantage of short fields to reach the end zone twice. Alabama was playing from behind for the rest of the game, twice getting within six points, but unable to complete the comeback.
+
+For the game, the Tide offense totaled 503 yards (288 passing and 215 rushing), picked up 29 first downs and averaged an even 5.0 yards per play. Ole Miss gained 433 yards (341 passing and 92 rushing), along with converting 16 first downs and averaging 6.7 yards per play. Alabama limited its penalties again, getting flagged just four times for 36 yards, but lost the turnover battle by a 5–0 margin.
+
+Alabama: 2–1,  0–1 SEC
+
+===vs  Louisiana–Monroe Warhawks===
+{{See also|2015  Louisiana–Monroe Warhawks football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= Louisiana–Monroe Warhawks at #12 Alabama Crimson Tide – Game summary
+|date=September 26, 2015
+|time= 3:01 p.m.
+|road= Louisiana–Monroe
+|R1=0|R2=0|R3=0|R4=0
+|home=''' #12 Alabama'''
+|H1=7|H2=7|H3=10|H4=10
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance= 101,323
+|weather= 81, Partly Cloudy, Wind ENE 6 mph 
+|referee= Matt Loeffler
+|TV= SEC Network 
+|TVAnnouncers= [[Dave Neal]] (play-by-play), [[Matt Stinchcomb]] (color), [[Kayce Smith]] (sideline)
+|reference='''Sources'''
+|scoring=
+'''First quarter'''
+*
+'''Second quarter'''
+*
+'''Third quarter'''
+*
+'''Fourth quarter'''
+|stats=
+'''Top passers'''
+* ULM – Garrett Smith (17/37, 74 yds, 0 TD)
+* ALA – [[Jake Coker]] (17/31, 158 yds, 3 TD, 1 INT)
+'''Top rushers'''
+* ULM – 
+* ALA – 
+;Top Receiving
+* ULM – Ajalen Holly (9 catches, 38 yds)
+* ALA – [[ArDarius Stewart]] (3 catches, 39 yds, 1 TD)
+}}
+The 12th-ranked Alabama Crimson Tide shut out the visiting ULM Warhawks (1–2; 0–0 in the Sun Belt Conference) by a final score of 34–0 in front of 101,323 fans at Bryant–Denny Stadium on Saturday afternoon.
+
+The Tide got off to another slow start offensively, getting on the board with 2:38 remaining in the first quarter thanks to a three-yard run by junior running back Derrick Henry. Senior quarterback Jacob Coker found freshman wide receiver Calvin Ridley for a touchdown early in the second quarter, the first of the rookie's career. In the second half, Alabama was able to put the game away. Junior placekicker Adam Griffith made field goals of 35 and 40 yards, and Coker tossed two more touchdowns.
+
+Defensively, the Tide dominated ULM. For the game, the Alabama defense allowed a total of 92 yards from scrimmage, the fewest yards given up by an Alabama defense since the 2012 BCS Championship Game against LSU, when the Tigers also gained 92 yards of offense. The defense also recorded six quarterback sacks and 12 tackles for loss.
+
+Alabama gained 303 yards total yards (166 passing and 137 rushing) and converted 17 first downs. The Warhawks picked up 83 yards through the air and nine on the ground, along with gaining 10 first downs.
+
+Alabama: 3–1,  0–1 SEC
+
+===@ #8 Georgia Bulldogs===
+{{See also|2015 Georgia Bulldogs football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=  #13 Alabama Crimson Tide at #8 Georgia Bulldogs – Game summary
+|date= October 3, 2015
+|time= 3:39 p.m.
+|road= '''#13 Alabama'''
+|R1=3|R2=21|R3=14|R4=0
+|home= #8 Georgia
+|H1=0|H2=3|H3=7|H4=0
+|stadium= [[Sanford Stadium]] • [[Athens, Georgia|Athens, GA]]
+|attendance= 92,746
+|weather= 60, Rain, Wind NE 6 mph
+|referee= Hubert Owens 
+|TV= CBS 
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources'''
+|scoring=
+'''First quarter'''
+*
+'''Second quarter'''
+*
+'''Third quarter'''
+*
+'''Fourth quarter'''
+|stats=
+'''Top passers'''
+* ALA – 
+* UGA – 
+'''Top rushers'''
+* ALA – 
+* UGA – 
+;Top Receiving
+* ALA – 
+* UGA – 
+}}
+The No. 13/13 Alabama Crimson Tide put together a dominating performance on the road to beat No. 8/6 Georgia (4–1, 2–1) 38–10 Saturday afternoon at Sanford Stadium in Athens, Ga.
+
+In a game played mostly in a steady rain, senior quarterback Jake Coker and the Alabama offense were efficient while the defense had both Bulldogs quarterbacks under duress all game long. Coker had a rushing and passing touchdown, junior running back Derrick Henry added another touchdown on the ground, and the Tide scored on a 50-yard interception return by junior defensive back Eddie Jackson and on a blocked punt by freshman defensive back Minkah Fitzpatrick.
+
+Freshman receiver Calvin Ridley caught five passes for 120 yards, his first game over the century mark, and one touchdown while Henry set a new career-high in attempts (26) and rushing yards (148). The Alabama defense was a disruptive force in the wet conditions all day, forcing a total of four turnovers, including three interceptions by three different members of the secondary. Georgia's two quarterbacks completed only 11 of 31 pass attempts and averaged 3.2 yards per pass. The Tide gained 379 yards of offense (190 passing and 189 rushing) and converted 15 first downs. The Bulldogs picked up 299 yards for the game (106 passing and 193 rushing) along with converting 12 first downs.
+
+Alabama: 4–1,  1–1 SEC
+
+===vs Arkansas Razorbacks===
+{{See also|2015 Arkansas Razorbacks football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=  Arkansas Razorbacks at #8 Alabama Crimson Tide  – Game summary
+|date= October 10, 2015
+|time= 6:05 p.m.
+|road=Arkansas
+|R1=0|R2=7|R3=0|R4=7
+|home='''#8 Alabama'''
+|H1=3|H2=0|H3=7|H4=17
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance= 101,821
+|weather= 64, Overcast, Wind NW @ 7 mph
+|referee=  Ken Williamson 
+|TV= ESPN
+|TVAnnouncers= [[Brad Nessler]] (play-by-play), [[Todd Blackledge]] (color), [[Holly Rowe]] (sideline)
+|reference='''Source'''<ref>{{Cite web|url=http://www.espn.com/college-football/boxscore?gameId=400603899|title = Arkansas vs. Alabama – Box Score – October 10, 2015 – ESPN}}</ref>
+|scoring=
+;First Quarter
+*(7:09) ALA FG: Adam Griffith 24-yard field goal.
+;Second Quarter
+*(1:29) ARK TD: Brandon Allen 4-yard pass to Drew Morgan (Cole Hedlund PAT).
+;Third Quarter
+*(1:39) ALA TD: Jake Coker 81-yard pass to Calvin Ridley (Adam Griffith PAT).
+;Fourth Quarter
+*(12:49) ALA TD: Jake Coker 3-yard pass to Richard Mullaney (Adam Griffith PAT).
+*(10:07) ALA FG: Adam Griffith 35-yard field goal.
+*(2:44) ALA TD: Derrick Henry 1-yard rush (Adam Griffith PAT).
+*(1:37) ARK TD: Brandon Allen 54-yard pass to Dominique Reed (Cole Hedlund PAT).
+|stats=
+;Top Passers
+* ARK – Brandon Allen: 15/32, 176 yds, 2 TD, 1 INT
+* ALA – Jake Coker: 24/33, 262 yds, 2 TD, 2 INT
+;Top Rushers
+* ARK – Alex Collins: 12 att, 26 yds
+* ALA – Derrick Henry: 27 att, 95 yds, 1 TD
+;Top Receiving
+* ARK – Dominique Reed: 3 rec, 77 yds, 1 TD
+* ALA – Calvin Ridley: 9 rec, 140 yds, 1 TD
+}}
+The University of Alabama Crimson Tide football team (5–1 overall; 2–1 in the Southeastern Conference) turned in a gritty performance on Saturday night to defeat the Arkansas Razorbacks (2–4 overall; 1–2 SEC), 27–14, in the 2015 Homecoming game before a capacity crowd of 101,821 at Bryant–Denny Stadium on the Alabama campus. 
+Alabama erased a 7–3 deficit late in the third quarter on an 81-yard pass from quarterback Jake Coker to wide receiver Calvin Ridley, a play that ignited an offense that had struggled to finish drives most of the game to that point. That score, with 1:39 left in the third period, turned the game in Alabama's favor as the Crimson Tide stopped an Arkansas drive at the Hogs' 43 on the ensuing possession and marched to a touchdown on a 3-yard pass from Coker to wideout Richard Mullaney for a 17–7 lead. After an Eddie Jackson interception for the Tide a few plays later, Alabama tacked on a 35-yard Adam Griffith field goal for a 20–7 edge with 10:07 left in the fourth quarter. Derrick Henry added a 1-yard touchdown run with 2:44 left, marking the 11th consecutive game in which he has scored on the ground, to give the Tide the final 27–7 victory margin.
+
+Arkansas' first touchdown came in the second quarter on a four-yard pass by quarterback Brandon Allen to wide receiver [[Drew Morgan]] after the Hogs took possession at the Tide 12 following an interception. Arkansas added a late 54-yard touchdown pass by Allen to wide receiver Dominique Reed with 1:37 left in the game.
+
+Led by linebacker Reggie Ragland's eight tackles (seven solos), Alabama's defensive was unyielding, allowing only 220 total yards to the Razorbacks (176 passing, 44 rushing) while allowing just 1.8 yards per rush. Ragland also had one quarterback sack, broke up a pass, had two quarterback hurries and forced a fumble.
+
+The Tide offense gained 396 total yards, including 134 on the ground against one of the nation's top rushing defenses. Coker completed 24 of 33 passes for 262 yards and two touchdowns with two interceptions. Ridley caught nine passes for 140 yards and a touchdown. Henry rushed for 95 yards and a touchdown on 27 carries.
+
+Alabama punter JK Scott averaged 50.0 yards per punt on four attempts, placing two inside the Arkansas 20-yard line.
+
+Alabama: 5–1,  2–1 SEC
+
+===@ #9 Texas A&M Aggies===
+{{See also|2015 Texas A&M Aggies football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= #10 Alabama Crimson Tide at #9 Texas A&M Aggies  – Game summary
+|date=October 17, 2015
+|time= 2:39 p.m.
+|road='''#10 Alabama'''
+|R1=14|R2=14|R3=3|R4=10
+|home=#9 Texas A&M
+|H1=3|H2=10|H3=7|H4=3
+|stadium= [[Kyle Field]] • [[College Station, Texas|College Station, TX]]
+|attendance= 105,733
+|weather= 82 degrees, Clear Skies, Wind 1 mph
+|referee= Matt Austin
+|TV= CBS 
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''First quarter'''
+* ALA – Minkah Fitzpatrick 33 Yd Interception Return (Adam Griffith Kick), 7:53 (ALA 7–0)
+* ALA – [[Derrick Henry]] 55 Yd Run (Adam Griffith Kick), 5:26 (ALA 14–0)
+* TAMU – [[Taylor Bertolet]] 54 Yd Field Goal, 1:14 (ALA 14–3)
+'''Second quarter'''
+* ALA – Derrick Henry 6 Yd Run (Adam Griffith Kick), 14:51 (ALA 21–3)
+* TAMU – Taylor Bertolet 52 Yd Field Goal, 11:59 (ALA 21–6)
+* ALA – Eddie Jackson 93 Yd Interception Return (Adam Griffith Kick), 6:28 (ALA 28–6)
+* TAMU – [[Christian Kirk]] 68 Yd Punt Return (Taylor Bertolet Kick), 3:03 (ALA 28–13)
+'''Third quarter'''
+* TAMU – [[Ricky Seals-Jones]] 3 Yd pass from Kyle Allen (Taylor Bertolet Kick), 10:51 (ALA 28–20)
+* ALA – Adam Griffith 32 Yd Field Goal, 3:04 (ALA 31–20)
+'''Fourth quarter'''
+* ALA – Adam Griffith 20 Yd Field Goal, 11:17 (ALA 34–20)
+* TAMU – Taylor Bertolet 36 Yd Field Goal, 7:57 (ALA 34–23)
+* ALA – Minkah Fitzpatrick 55 Yd Interception Return (Adam Griffith Kick), 5:18 (ALA 41–23)
+|stats=
+'''Top passers'''
+* ALA – [[Jake Coker]] 19–25, 138 YDS
+* TA&M – [[Kyle Allen (American football)|Kyle Allen]] 20–40, 263 YDS, 1 TD, 3 INT
+'''Top rushers'''
+* ALA – [[Derrick Henry]] 32 CAR, 236 YDS, 2 TD
+* TA&M – Tra Carson 13 CAR, 46 YDS
+;Top Receiving
+* ALA – [[Calvin Ridley]] 7 REC, 52 YDS
+* TA&M – Ricky Seals-Jones 6 REC, 107 YDS, 1 TD
+}}
+The 10th-ranked University of Alabama football team used a punishing rushing offense and big plays from its defense to defeat No. 9- Texas A&M, 41–23, on Saturday before a crowd of 105,733 at Kyle Field. Alabama (6–1 overall; 3–1 in the Southeastern Conference) intercepted four passes, returning three for touchdowns, to knock off the previously unbeaten Aggies (5–1 overall; 2–1 in the SEC).
+
+Crimson Tide running back Derrick Henry rushed for 236 yards and two touchdowns while cornerback Minkah Fitzpatrick and strong safety Eddie Jackson nabbed two interceptions each. Jackson returned one for a 93-yard touchdown as the Tide defense scored three times – a first in Alabama history. Fitzpatrick scored two touchdowns via interception returns, first on a 33-yard return in the first quarter and later on a game-clinching 55-yarder. Alabama quarterback Jake Coker passed for 138 yards while completing 19-of-25 passes.
+
+Alabama built a 28–6 lead midway through the second quarter with Henry rushing 15 times for 178 yards and three scores in the first half and the Tide defense holding the explosive A&M offense to 189 total yards. After Fitzpatrick's interception return, Henry rumbled 55 yards to pay dirt with 5:26 left in the opening stanza before tacking on a 6-yard scoring run with 14:51 left in the half. Jackson's 93-yard scoring play extended the lead to 28–6 before A&M struck back on a 68-yard punt return touchdown by Christian Kirk with 3:03 left in the first half. Alabama led, 28–13, at halftime.
+
+A&M narrowed the Alabama lead to 28–20 early in the third period on a 3-yard pass from quarterback Kyle Allen to wide receiver Ricky Seals-Jones. The Tide extended its lead to 34–20 on a pair of Adam Griffith field goals before A&M's Taylor Bertolet hit a 36-yard field goal with 7:57 left in the fourth quarter, Bertolet's third counter of the game. Fitzpatrick stopped an Aggie drive with his second interception of the day, which he returned 55 yards for his second score of the game. It set a Crimson Tide single-game record for interceptions return for a touchdown, both for the team and an individual.
+
+Alabama: 6–1,  3–1 SEC
+
+===vs Tennessee Volunteers===
+{{See also|2015 Tennessee Volunteers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=  Tennessee Volunteers at #8 Alabama Crimson Tide – Game summary
+|date=October 24, 2015
+|time= 2:40 p.m.
+|road=Tennessee
+|R1=7|R2=0|R3=0|R4=7
+|home='''#8 Alabama'''
+|H1=7|H2=0|H3=3|H4=9
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance= 101,821
+|weather= 82, Partly Cloudy, Wind SE @ 11 mph
+|referee= John McDaid
+|TV= CBS
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''First quarter'''
+*
+'''Second quarter'''
+*
+'''Third quarter'''
+*
+'''Fourth quarter'''
+|stats=
+'''Top passers'''
+* UT – 
+* ALA – 
+'''Top rushers'''
+* UT – 
+* ALA – 
+;Top Receiving
+* UT – 
+* ALA –
+}}After Tennessee tailback [[Jalen Hurd]] ran 12 yards for a touchdown with 5:49 left, the Tide offense responded with a decisive 71-yard march to the end zone. Tide quarterback Jake Coker completed key passes of 29 yards to wide receiver ArDarius Stewart and 15 yards to wide receiver Calvin Ridley on the drive that was punctuated by running back Derrick Henry's tough running. Henry carried five times for 35 yards on the winning drive, including the game-winning 14-yard touchdown run with 2:24 left.
+
+Henry rushed for 143 yards and two touchdowns, Stewart had six catches for 114 yards, and Coker passed for 247 yards while completing 21-of-27 passes. Linebacker Reggie Ragland led the Tide defense with a game-high 12 tackles (eight solos), including a tackle for loss and punter J.K. Scott averaged 49.8 yards on four punts, including a 56-yarder.
+
+Alabama broke on top early on a 20-yard touchdown run by Henry with 7:14 left in the first quarter. The score marked the 13th consecutive game in which Henry has scored a rushing touchdown. Tennessee struck back to tie it at 7–7 on an 11-yard pass from quarterback [[Joshua Dobbs]] to wide receiver Josh Smith with 3:00 left in the opening period.
+
+Tied at halftime, 7–7, Alabama broke on top on the first possession of the second half by driving 73 yards in 12 plays to a 19-yard field goal by Adam Griffith for a 10–7 lead with 9:00 left in the third period.
+
+Three Tennessee scoring opportunities ended in missed field goals, a 43-yarder in the first quarter on the game's first series, a 51-yarder on the final play of the first half, and another 51-yarder with 14:06 left in the fourth period. The first would have given the Vols a 3–0 lead, the second would have given UT a 10–7 halftime lead, and the third would have tied the game at 10–10 early in the fourth quarter.
+
+Taking the ball at the Tide 33 with 14:06 left in the fourth period, Alabama moved 56 yards in 12 plays while eating 6:58 of game time. A key sequence on the drive began with a third-and-11 play at the UT 46 with 10:19 left. Coker completed a 15-yard pass to Stewart for a first down at the UT 31. After a 10-yard penalty created a first-and-20 at the UT 41, a pass to receiver Calvin Ridley gained 26 yards to the UT 15. Ridley adjusted back to the pass after being covered on the play, grabbing the ball at the sideline and gaining several more yards after the catch. Henry gained five yards on a rush at right tackle to the Vol 10 on first down, then was dropped for a loss of a yard on second down. On third-and-six at the UT 11, Coker's fade pass to receiver Richard Mullaney was incomplete in the end zone. That set up a 28-yard field goal attempt by Griffith with 7:13 on the clock. Griffith kicked it true to give the Tide a 13–7 lead with 7:08 left in the fourth period.
+
+Tennessee stormed back with authority to take a 14–13 lead, blazing 75 yards in four plays to take the lead on a 12-yard run by tailback Jalen Hurd with 5:49 on the clock. Dobbs connected with Smith for 27 yards on a crossing patter to start the drive, reaching the Tide 48. Two plays later, Dobbs hit a slant pass to receiver [[Josh Malone]] for 34 yards to the Tide 12. Hurd raced around left end into the end zone on the next play.
+
+Alabama responded on the ensuing possession. Facing 2nd and 11 at the Tide 27, Coker completed a 27-yard pass to Stewart at the UT 44 with 4:29 left. Stewart made an acrobatic catch despite tight coverage. Henry gained two yards at left guard to the UT 42 on first down, then carried for two more to Vols 40. Facing third-and-six at the 40, Coker lobbed a pass to Ridley at the left sideline and Ridley made a leaping catch over a Tennessee defender for a 15-yard gain to the Tennessee 25. Henry gained six yards at right guard on first down to the UT 19. Tennessee called its first timeout with 3:02 left. On second-and four, Henry muscled up the middle for five yards to a first down at the UT 14. With the clock running under 2:30, Henry took a handoff at left end and ran behind good blocking for 14 yards and a touchdown with 2:24 left. Leading by five points, Alabama went for a two-point conversion. A pass to Ridley was incomplete, broken up by Tennessee cornerback Justin Martin, and the Tide held a 19–14 lead with 2:24 left.
+
+Tennessee took possession at its 25 following a touchback on the kickoff. On the third play of the possession, Alabama defensive end Jonathan Allen sacked Dobbs for a nine-yard loss at the UT 26. Facing a second-and-24 at the UT 21 following a false start penalty, Dobbs was sacked by Tide linebacker Ryan Anderson for a loss of 10 at the UT 11. Dobbs fumbled on the play and Alabama's A'Shawn Robinson recovered at the UT 13. Robinson returned the fumble nine yards to the UT 4 with 1:18 left. Coker took a knee on three consecutive snaps to end the game.
+
+Alabama: 7–1,  4–1 SEC
+
+===vs #2 LSU Tigers===
+{{See also|2015 LSU Tigers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title= #2 LSU Tigers at #4 Alabama Crimson Tide – Game summary
+|date=November 7, 2015
+|time=7:10 p.m.
+|road=#2 LSU
+|R1=0|R2=10|R3=0|R4=6
+|home='''#4 Alabama'''
+|H1=0|H2=13|H3=14|H4=3
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance=101,821 
+|weather=57, Rain, Winds at 3 mph 
+|referee=Hubert Owens 
+|TV= CBS
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''Second quarter'''
+* ALA – Adam Griffith 22 Yd Field Goal, 11:08 (ALA 3–0)
+* ALA – [[Derrick Henry]] 2 Yd Run (Adam Griffith Kick), 8:51 (ALA 10–0)
+* LSU – [[Travin Dural]] 40 Yd pass from [[Brandon Harris]](Trent Domingue Kick), 6:12 (ALA 10–7)
+* LSU – Trent Domingue 39 Yd Field Goal, (10–10)
+* ALA – Adam Griffith 55 Yd Field Goal, 0:14 (ALA 13–10)
+'''Third quarter'''
+* ALA – Derrick Henry 1 Yd Run (Adam Griffith Kick), 13:00 (ALA 20–10)
+* ALA – Derrick Henry 7 Yd Run (Adam Griffith Kick), 2:47 (ALA 27–10)
+'''Fourth quarter'''
+* ALA – Adam Griffith 30 Yd Field Goal, 12:45 (ALA 30–10)
+* LSU – [[Leonard Fournette]] 1 Yd Run (Trent Domingue PAT blocked), 9:18 (ALA 30–16)
+|stats=
+'''Top passers'''
+* LSU – [[Brandon Harris]] 6–19, 128 YDS, 1 TD, 1 INT
+* ALA – [[Jake Coker]] 18–24, 184 YDS
+'''Top rushers'''
+* LSU – [[Leonard Fournette]] 19 CAR, 31 YDS, 1 TD
+* ALA – [[Derrick Henry]] 38 CAR, 210 YDS, 3 TD
+;Top Receiving
+* LSU – [[Travin Dural]] 2 REC, 77 YDS, 1 TD
+* ALA – [[Calvin Ridley]] 7 REC, 51 YDS
+}}
+The University of Alabama defense limited Louisiana State University running back Leonard Fournette to 31 rushing yards while the Crimson Tide offense rode a 210-yard, three-touchdown rushing performance by running back Derrick Henry to a 30–16 victory before a capacity crowd of 101,821 on Saturday night at Bryant–Denny Stadium. The victory moved No. 4 Alabama (9–1 overall; 5–1 in the Southeastern Conference) into a tie with No. 2 LSU (7–2 overall; 4–1 in the SEC) for the lead in the SEC's West Division.
+
+Fournette, who entered the game as the nation's leading rusher averaging 193.1 yards rushing per game, could not get going against the Crimson Tide defense. But Henry rushed for touchdowns of two yards, one yard and seven yards while carrying the ball 38 times, the third-most carries by one player in a single game in Alabama football history. Fournette had an 18-yard run at the 11:00 mark of the fourth quarter after a Henry fumble set up the Tigers at the Tide 22. But by that time, the Tide had built a 30–10 lead and the outcome was decided.
+
+Alabama was dominant early, breaking out to a 10–0 lead in the second quarter on a 22-yard Adam Griffith field goal and Henry's two-yard scoring rush that came after a 40-yard run in which he fended off three would-be tacklers while rumbling deep into LSU territory. But the Tigers struck back to tie it at 10–10 with an explosive passing game. Quarterback Brandon Harris hit wide receiver Travin Dural for a 40-yard touchdown pass and Trent Domingue followed with a 39-yard field goal to tie it. But Alabama took a 13–10 lead at halftime on a career-long 55-yard field goal by Griffith with 14 seconds left in the half.
+
+After Tide linebacker Dillon Lee intercepted a Harris pass on the first play of the third quarter to set Alabama up at the LSU 28, Henry capped a touchdown drive with a 1-yard run to stake the Tide to a 20–10 lead with 13:00 left in the period. Henry extended the lead with a seven-yard scoring run with 2:47 left in the third quarter and Griffith added a 29-yard field goal with 12:45 left in the fourth period for a 30–10 Alabama lead.
+
+LSU showed life late after Henry lost a fumble at the Tide 22. The Tigers marched 22 yards in four plays with Fournette scoring on a one-yard run with 9:18 on the clock. The extra-point was blocked by the Tide's A'Shawn Robinson as the Tide held a 30–16 lead.
+
+The Alabama defense created seven plays of negative yardage by the LSU offense in the game, including seven tackles for loss and two quarterback sacks. LSU was limited to 182 total yards in the game (54 rushing, 128 passing). The Alabama offense gained 434 total yards, including 250 rushing, and had the ball for 39:27 of game time. Tide safety Geno Matias-Smith led the Tide defense with six tackles. Alabama punter JK Scott averaged 45.0 yards on three punts with a long of 50 yards, including one punt downed inside the LSU 20. Griffith made all three field goal attempts, running his streak of successful attempts to seven straight.
+
+Alabama: 8–1,  5–1 SEC
+
+===@ #17 Mississippi State Bulldogs===
+{{See also|2015 Mississippi State Bulldogs football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#2 Alabama Crimson Tide at #17 Mississippi State Bulldogs – Game summary
+|date=November 14, 2015
+|time=2:39 p.m.
+|road='''#2 Alabama'''
+|R1=0|R2=21|R3=3|R4=7
+|home=#17 Mississippi State
+|H1=0|H2=3|H3=3|H4=0
+|stadium= [[Davis Wade Stadium]] • [[Starkville, Mississippi|Starkville, MS]]
+|attendance=62,435 
+|weather=65, partly cloudy, winds @ 4 mph 
+|referee=Ken Williamson 
+|TV=CBS
+|TVAnnouncers=[[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline) 
+|reference='''Sources''':
+|scoring=
+'''Second quarter'''
+* ALA – Cyrus Jones 69 Yd Punt Return (Adam Griffith Kick), 10:44 (ALA 7–0)
+* ALA – [[Calvin Ridley]] 60 Yd pass from [[Jake Coker]] (Adam Griffith Kick), 8:36 (ALA 14–0)
+* MSU – Westin Graves 31 Yd Field Goal, 6:10 (ALA 14–3)
+* ALA – [[Derrick Henry]] 74 Yd Run (Adam Griffith Kick), 5:10 (ALA 21–3)
+'''Third quarter'''
+* ALA – Adam Griffith 42 Yd Field Goal, 10:43 (ALA 24–3)
+* MSU – Westin Graves 39 Yd Field Goal, 1:24 (ALA 24–6)
+'''Fourth quarter'''
+* ALA – Derrick Henry 65 Yd Run (Adam Griffith Kick), 7:53 (ALA 31–6)
+|stats=
+'''Top passers'''
+* ALA – [[Jake Coker]] 15–25, 144 YDS, 1 TD, 1 INT
+* MSU – [[Dak Prescott]] 22–43, 300 YDS, 1 INT
+'''Top rushers'''
+* ALA – [[Derrick Henry]] 22 CAR, 204 YDS, 2 TD
+* MSU – Brandon Holloway 7 CAR, 34 YDS
+;Top Receiving
+* ALA – [[Calvin Ridley]] 5 REC, 76 YDS, 1 TD
+* MSU – [[Fred Ross (American football)|Fred Ross]] 8 REC, 114 YDS 
+}}
+The University of Alabama defense sacked Mississippi State (7–3 overall; 3–3 in the SEC) quarterback Dak Prescott nine times and Crimson Tide running back Derrick Henry rushed for 204 yards and two touchdowns in a 31–6 victory over the Bulldogs before an overflow crowd of 62,435 at Davis Wade Stadium at Scott Field on Saturday.
+
+Alabama's defense produced 12 plays for losses against a high-powered State offense, limiting the explosive Prescott to 14 rushing yards on 26 attempts and holding the Bulldogs out of the end zone for the first time in 36 games dating back to MSU's 2013 season opener. It also marked the end of a 32-game streak by Prescott in which he had scored a touchdown in a game, the longest streak in the Football Bowl Subdivision. The nine quarterback sacks by the Tide defense is the most by an Alabama defense since 1998 when it also tallied nine against Vanderbilt.
+
+Henry scored on runs of 75 and 65 yards as the Crimson Tide offense overcame a slow start with a methodical ground game while the Tide defense held off several State scoring threats. Henry turned in over 200 yards rushing in a game for the third time in 2015, becoming the second Alabama back to do that three times in a single season, following Bobby Humphrey who rushed for 200+ yards in three games during the 1986 season.
+
+Tide linebacker Reuben Foster led Alabama with 10 tackles (six solo). Defensive end Jonathan Allen had three quarterback sacks among his seven tackles. Defensive end A'Shawn Robinson had 2.5 sacks among his five tackles, linebacker Ryan Anderson had two sacks among his five tackles and linebacker Tim Williams added two sacks in his five stops. Nose guard Daron Payne had 1.5 sacks in his three stops while linebacker Denzel Devall had one sack on his only tackle of the day. Alabama racked up 12 tackles for losses totaling 58 yards, forced three fumbles (recovering one), broke up seven passes and had four quarterback hurries on the day.
+
+Alabama broke on top, 7–0, early in the second quarter on a 69-yard punt return by Cyrus Jones. On Alabama's next possession, wide receiver Calvin Ridley took a pass from Coker at the Tide 49 in the middle of the field, cut back and juked a defender, then raced to the end zone to complete a 60-yard scoring play, extending the Tide lead to 14–0. State responded on the next possession with a 31-yard field goal by Westin Graves that narrowed the lead to 14–3 before Henry raced 74 yards for a touchdown to give the Tide a 21–3 lead at the half.
+
+A 42-yard field goal by Adam Griffith gave Alabama a 24–3 lead early in the third quarter. State added a 39-yard field goal by Graves late in the third quarter before Henry sealed the verdict with a 65-yard touchdown run with 7:53 left in the game.
+
+Alabama: 9–1,  6–1 SEC
+
+===vs Charleston Southern Buccaneers===
+{{See also|2015 Charleston Southern Buccaneers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=Charleston Southern Buccaneers at #2 Alabama Crimson Tide – Game summary
+|date=November 21, 2015
+|time=3:02 p.m. 
+|road=Charleston Southern
+|R1=0|R2=0|R3=0|R4=6
+|home='''#2 Alabama'''
+|H1=28|H2=21|H3=0|H4=7
+|stadium= [[Bryant–Denny Stadium]] • [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+|attendance=100,611
+|weather= 66, Partly Cloudy, Wind WSW @ 4 mph
+|referee= Brad Rogers 
+|TV= SEC Network
+|TVAnnouncers=[[Dave Neal]] (play-by-play), [[Matt Stinchcomb]] (color), [[Kayce Smith]] (sideline) 
+|reference='''Sources''':
+|scoring=
+'''First quarter'''
+* ALA – [[Derrick Henry]] 17 Yd Run (Adam Griffith Kick), 11:36 (ALA 7–0)
+* ALA – Derrick Henry 2 Yd Run (Adam Griffith Kick), 5:50 (ALA 14–0)
+* ALA – Richard Mullaney 21 Yd pass from [[Jake Coker]] (Adam Griffith Kick), 2:28 (ALA 21–0)
+* ALA – Cyrus Jones 43 Yd Punt Return (Adam Griffith Kick), 0:00 (ALA 28–0)
+'''Second quarter'''
+* ALA – [[Calvin Ridley]] 30 Yd pass from Jake Coker (Adam Griffith Kick), 7:07 (ALA 35–0)
+* ALA – Cyrus Jones 72 Yd Punt Return (Adam Griffith Kick), 4:03 (ALA 42–0)
+* ALA – Bo Scarbrough 1 Yd Run (Adam Griffith Kick), 1:53 (ALA 49–0)
+'''Fourth quarter'''
+* CSU – Kyle Copeland 3 Yd Run (Two-Point Pass Conversion Failed), 12:38 (ALA 49–6)
+* ALA – Damien Harris 6 Yd Run (JK Scott Kick), 5:52 (ALA 56–6)
+|stats=
+'''Top passers'''
+* CSU – Kyle Copeland 3–7, 46 YDS, 1 INT
+* ALA – [[Jake Coker]] 11–13, 155 YDS, 2 TD
+'''Top rushers'''
+* CSU – Kelan Fraise 7 CAR, 39 YDS
+* ALA – Bo Scarbrough 10 CAR, 69 YDS, 1 TD
+;Top Receiving
+* CSU – Saire Davis 1 REC, 35 YDS
+* ALA – [[Calvin Ridley]] 4 REC, 49 YDS, 1 TD 
+}}
+The second-ranked University of Alabama Crimson Tide in a 56–6 victory before a crowd of 100,611 at Bryant–Denny Stadium Saturday. Alabama raced to a 28–0 lead after the first quarter on the way to a 49–0 halftime advantage, scoring touchdowns on its first five offensive possessions and adding scores on a pair of punt returns.
+
+Playing only the first quarter of Saturday's game, Alabama running back Derrick Henry rushed for 68 yards and two touchdowns on only nine carries. He also caught a pass for 28 yards. Henry's two rushing touchdowns opened the scoring and Cyrus Jones' punt returns highlighted the opening half onslaught as the Tide prepared for its annual Iron Bowl clash with Auburn by dispatching the Buccaneers quickly. The Alabama defense was dominant throughout, allowing only 31 total yards and three first downs in the opening half.
+
+Due to the big lead, Alabama's starters sat out the second half. In two quarters of play, quarterback Jake Coker completed 11 of 13 pass attempts for 155 yards and two touchdowns without throwing an interception. Wide receiver Calvin Ridley had four catches for 49 yards, wide receiver ArDarius Stewart had four catches for 45 yards and wideout Richard Mullaney had one catch for a 21-yard touchdown. The offensive starters yielded to the Tide's second-team offense late in the second period. Reserve running back Bo Scarborough had a game-high 69 rushing yards and a touchdown on 10 carries.
+
+The Alabama defense limited CSU to 134 total yards (85 rushing, 49 passing) and eight first downs in the game, holding the Buccaneers to 1-of-10 on third downs while causing two turnovers (one fumble and one interception). Cornerback Bradley Sylve and defensive end Dalvin Tomlinson both had four tackles each to lead the Tide.
+
+Henry started the scoring with a 17-yard touchdown run with 11:36 left in the first quarter, capping the game's first possession. It was Henry's 16th consecutive game with a touchdown. Henry ended the Tide's next possession with a 2-yard scoring run to give Alabama a 14–0 lead with 5:50 left in the opening period. That gave him 21 rushing touchdowns in 2015, tying the school record set by [[Trent Richardson]] in 2011, and also gave Henry 35 career rushing scores to tie Richardson for fourth on the Tide's career rushing touchdowns list. After the Tide forced another CSU punt, Alabama capped its third possession with its third touchdown of the game, this one a 21-yard pass from Coker to wide receiver Richard Mullaney with 2:28 left in the opening quarter. Cyrus Jones closed the quarter with a 43-yard punt return for a touchdown on the final play of the period for a 28–0 Alabama lead, marking the second consecutive game in which Jones has taken a punt the distance.
+
+A 30-yard pass from Coker to wide receiver Calvin Ridley gave the Tide a 35–0 lead at 7:07 of the second quarter, capping an 86-yard drive and giving Alabama four touchdowns in four offensive possessions. Three minutes later, following CSU's next possession, Jones took another punt for a touchdown, this one going 72 yards for a 42–0 lead. It marked the first time in Crimson Tide history that an Alabama player has returned two punts for touchdowns in the same game. Alabama led, 49–0, at the half via Bo Scarborough's one-yard run with 1:53 left in the half. The 49 points scored by the Tide was the most in a half by an Alabama team since scoring 52 points against Vanderbilt 1990. CSU quarterback Kyle Copeland's three-yard run early in the fourth quarter prevented a shutout. Alabama running back Damien Harris scored on a six-yard run in the fourth period to end the Tide's scoring.
+
+Alabama: 10–1,  6–1 SEC
+
+===@ Auburn Tigers===
+{{See also|2015 Auburn Tigers football team}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#2 Alabama Crimson Tide at Auburn Tigers – Game summary
+|date=November 28, 2015
+|time=2:39 p.m. 
+|road='''#2 Alabama'''
+|R1=3|R2=9|R3=7|R4=10
+|home=Auburn
+|H1=6|H2=0|H3=7|H4=0
+|stadium= [[Jordan–Hare Stadium]] • [[Auburn, Alabama|Auburn, AL]]
+|attendance=87,451 
+|weather=73 degrees, winds @ 5 mph 
+|referee=Tom Ritter 
+|TV= CBS 
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources''':
+|scoring=
+'''First quarter'''
+* ALA – Adam Griffith 26 yd field goal, 11:28 (ALA 3–0)
+* AUB – Daniel Carlson 24 yd field goal, 7:35 (3–3)
+* AUB – Daniel Carlson 44 yd field goal, 1:49, (AUB 6–3)
+'''Second quarter'''
+* ALA – Adam Griffith 40 yd field goal, 11:49, (6–6)
+* ALA – Adam Griffith 26 yd field goal, 6:58 (ALA 9–6)
+* ALA – Adam Griffith 50 yd field goal, 0:24 (ALA 12–6)
+'''Third quarter'''
+* ALA – ArDarius Stewart 34 yd pass from [[Jake Coker]] (Adam Griffith Kick), 5:14 (ALA 19–6)
+* AUB – Jason Smith 77 yd pass from [[Jeremy Johnson (American football)|Jeremy Johnson]] (Daniel Carlson kick) 4:27 (ALA 19–13)
+'''Fourth quarter'''
+* ALA – Adam Griffith 47 Yd Field Goal, 10:04 (ALA 22–13)
+* ALA – [[Derrick Henry]] 25 Yd Run (Adam Griffith Kick), 0:26 (ALA 29–13)
+|stats=
+'''Top passers'''
+* ALA – [[Jake Coker]] 17–26, 179 YDS, 1 TD
+* AUB – [[Jeremy Johnson (American football)|Jeremy Johnson]] 10–23, 169 YDS, 1 TD
+'''Top rushers'''
+* ALA – [[Derrick Henry]] 46 CAR, 271 YDS, 1 TD
+* AUB – Jovon Robinson 14 CAR, 51 YDS
+;Top Receiving
+* ALA – [[Calvin Ridley]] 6 REC, 90 YDS
+* AUB – Jason Smith 2 REC, 82 YDS, 1 TD
+}}
+University of Alabama running back Derrick Henry rushed for 271 yards and a touchdown on a school-record 46 carries to lead the Crimson Tide (11–1 overall; 7–1 in the Southeastern Conference) to a 29–13 over the Auburn Tigers (6–6 overall; 2–6 in the SEC) Saturday afternoon before a capacity crowd of 87,451 at Jordan-Hare Stadium. The victory gave the Crimson Tide the SEC's Western Division title and earned Alabama a berth in the SEC Championship Game against the Florida Gators next Saturday, December 5, in Atlanta's Georgia Dome.
+
+With the game on the line in the final quarter, Henry rushed 19 times for 114 yards in the fourth quarter alone to lead the Tide out of a tense situation in which they were clinging to a 19–13 lead midway through the period. After Alabama took a 22–13 lead on Adam Griffith's fifth field goal of the game with 10:04 left, Henry carried on every Crimson Tide snap the rest of the way, carrying the ball on 14 consecutive plays to close out the game. Henry's totals stand as the third-most rushing yards in a game by any Alabama back, and his yardage is the most ever gained by an Auburn opponent.
+
+In addition to Henry's heroics, Alabama's offense was keyed by an accurate passing performance by quarterback Jake Coker, who completed 17 of 26 attempts for 179 yards and a touchdown. Wide receiver ArDarius Stewart caught a game-high eight catches for 81 yards and a score while wideout Calvin Ridley had 90 yards receiving on six catches. Griffith made good on all five field goal attempts in the game, the most by a Tide kicker in four seasons. The Alabama defense permitted only one big play in the game while limiting the explosive Tigers offense to 260 total yards (169 passing, 91 rushing).
+
+Alabama outgained Auburn, 465 to 260, while the Tide rushed for 286 yards and passed for 179. The Tide notched 24 first downs to Auburn's 12, limited the Tigers to 3-of-15 on third downs, and had the ball for 35 minutes, 23 seconds, compared to Auburn's 24:37. Safety Geno Matias-Smith led the Tide with eight tackles and a forced fumble. Linebacker Reuben Foster had six stops, a pass breakup and a quarterback hurry, while Tide cornerback Marlon Humphrey had six tackles on the night. Linebacker Reggie Ragland had five stops while directing the Tide defense on the field.
+
+Alabama broke on top early with a field goal to cap its first offensive possession of the game. The Tide marched 48 yards in eight plays to the Auburn 9 where Adam Griffith entered to kick a 26-yard field goal, giving Alabama a 3–0 lead with 11:28 on the clock. Henry carried four times for 36 yards on the march, keying the drive with a 30-yard run to the Auburn 14. Stewart caught three passes for 12 yards on the opening drive. Auburn struck right back, moving 68 yards in nine plays to a 24-yard field goal by Daniel Carlson that tied the game at 3–3 with 7:35 on the clock. Auburn took the lead on its next series, a seven-play, 22-yard drive that stalled at the Tide 27. From there, Carlson entered to kick a 44-yard field goal that gave Auburn a 6–3 lead with 1:49 on the clock. The Tide came right back with a field goal to tie it, this one a 41-yarder by Griffith with 11:47 left to knot the score at 6–6. Henry carried seven times for 51 yards on the 14-play drive that covered 67 yards.
+
+The Tide moved 55 yards in 5 plays to take the lead early in the second quarter, highlighted by a 46-yard pass from Coker to Ridley, who made an outstanding catch in double coverage at the Tiger 5. Alabama settled for a third field goal, this one a 26-yarder by Griffith, for a 9–6 lead with 6:58 left in the half. After an Auburn drive ended in a missed 48-yard field goal with 1:24 left, Alabama moved quickly. ArDarius Stewart made a spectacular leaping catch for a 17-yard gain on the first play, then Henry took a handoff around right tackle for 15 yards to the Auburn 36. After Henry gained three on a rush up the middle, two incompletions forced a 50-yard field goal try by Griffith. Griffith nailed it for his fourth of the half to give the Tide a 12–6 lead with 24 seconds left.
+
+Alabama lengthened its lead late in the third period, moving 85 yards in nine plays to a touchdown on an impressive 34-yard pass from Coker to Stewart with 5:14 on the clock. Under a heavy rush, Coker left the pocket and evaded two rushers before firing a dart on the run to Stewart in the end zone. Griffith's kick gave Alabama a 19–6 lead with 5:14 left in the third quarter. But Auburn retaliated quickly, as quarterback Jeremy Johnson hit wide receiver Jason Smith on a 77-yard touchdown pass on a third and long play in which Smith bobbled the ball twice into the air before hauling it in and racing untouched to the end zone. With the point-after kick by Carlson, Alabama's lead was trimmed to 19–13 with 4:27 left in the third period.
+
+On a first down at the Tide 35, Coker was flushed from the pocket and rushed to the sidelines for a one-yard gain. A 15-yard personal foul was called on Auburn safety Johnathan Ford for a late hit on Coker as he exited the field. Another 15-yard penalty was assessed to Auburn for unsportsmanlike conduct after that play, moving the ball to the Auburn 34. Three plays later, Griffith kicked a 47-yard field goal to give the Tide a 22–13 lead with 10:04 left in the fourth period. This drive is infamous for the commentary by the Auburn radio announcers, who showed extreme bias in complaining about the officiating, and attacking Coach Nick Saban in their deflection of Auburn's sideline penalty.
+
+After forcing an Auburn punt, Alabama took over possession with 7:49 left at its own 18. Henry and the Tide offensive line took over from there, beginning with a 16-yard gain on the first play and giving the ball to Henry 14 consecutive times. The first 10 of those plays ended when Henry was stopped on a fourth-and-one play at the Auburn 31 with 2:46 left. After Auburn was stuffed on the next possession, Alabama took over again at the Tiger 34. Henry carried the next four plays, closing it out with a 25-yard burst around right end for the clinching touchdown with 26 seconds left in the game.
+
+Alabama: 11–1,  7–1 SEC
+
+===Vs. #18 Florida Gators===
+{{See also|2015 Florida Gators football team|2015 SEC Championship Game}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#18 Florida Gators vs #2 Alabama Crimson Tide – Game summary
+|date=December 5, 2015
+|time= 4:10 p.m.
+|road= #18 Florida 
+|R1=0|R2=7|R3=0|R4=8
+|home='''#2 Alabama'''
+|H1=2|H2=10|H3=10|H4=7
+|stadium= [[Georgia Dome]] • [[Atlanta, Georgia|Atlanta, GA]]
+|attendance= 75,320
+|weather= Played indoors (dome stadium)
+|referee= Matt Austin 
+|TV= CBS 
+|TVAnnouncers= [[Verne Lundquist]] (play-by-play), [[Gary Danielson]] (color), [[Allie LaForce]] (sideline)
+|reference='''Sources''':}}
+The Alabama Crimson Tide (12–1 overall) used a dominant performance by its defense and a record-setting day by running back Derrick Henry to defeat the Florida Gators (10–3 overall), 29–15, to win the 2015 Southeastern Conference Championship Game in front of a crowd of 75,320 at the Georgia Dome (capacity: 71,500). The SEC title, the 25th in Crimson Tide history, made the Tide the first team to earn back-to-back SEC Championship Game victories since Tennessee did so in 1997–98.
+
+The Alabama defense stifled Florida's offense for much of the game, holding the Gators to 180 total yards including only 15 yards rushing. From the end of the first quarter through Florida's first possession of the fourth period (13:16 left in the game), the Alabama defense held the Gators to only three yards of total offense. During that time frame, the Tide erased an early 7–2 deficit while running off 27 unanswered points to secure the victory.
+
+Henry rushed for 189 yards and a touchdown on 44 carries, increasing his 2015 season rushing total to 1,986 yards. He broke the SEC single-season rushing yards record previously held by Herschel Walker of Georgia (1,891 yards in 1981) on a second-and-three play on which Henry ran at right tackle and gained seven yards with 4:00 left in the third period. Henry earned Most Valuable Player honors for his performance. Tide quarterback Jake Coker completed 18 of 26 passes for 204 yards and two touchdowns without throwing an interception. Wide receiver Calvin Ridley had 103 yards on a game-high eight catches and receiver ArDarius Stewart had four catches for 64 yards.
+
+The Crimson Tide defense registered five quarterback sacks, posted nine tackles for loss, intercepted a pass and forced a fumble. Florida's offense managed only seven first downs and had the ball for 16:31 of game time while Alabama dominated in time of possession with 43:29. Linebacker Ryan Anderson led Alabama with four tackles and three quarterback hurries while cornerback Marlon Humphrey had three stops and an interception.
+
+Alabama opened the scoring with a safety on a blocked punt as Tide linebacker Keith Holcombe's block of Florida punter Johnny Townsend's kick bounced through the back of the end zone for a safety to give the Tide a 2–0 lead in the first quarter. Early in the second quarter, Florida took a 7–2 lead on an 85-yard punt return by Antonio Calloway, the longest in SEC Championship Game history. Moments later, Alabama responded with a 28-yard field goal by Adam Griffith, narrowing the Gator lead to 7–5. Late in the first half, a 55-yard bomb from Coker to receiver Calvin Ridley took the ball to the Gator 3, setting up a two-yard touchdown run by Henry to put the Tide in the lead, 12–7, at halftime.
+
+Alabama extended its lead to 15–7 midway through the third period on a 30-yard field goal by Griffith. The lead moved to 22–7 later in the third on a leaping touchdown grab of a Coker pass amidst three Florida defenders by receiver ArDarius Stewart. Alabama's lead grew to 29–7 on a nine-yard pass from Coker to receiver Richard Mullaney midway in the fourth quarter. Florida's offense reached paydirt in the fourth period on a 46-yards pass from [[Treon Harris]] to receiver C.J. Worton. Harris ran for two points and the Alabama lead had narrowed to 29–15 with 5:02 on the clock. 
+Even though Alabama was forced to punt on their next possession, their defense held by sacking Harris on a fourth down attempt.
+
+Alabama: 12–1,  8–1 SEC
+
+==CFP Playoff==
+===Vs. #3 Michigan State Spartans – (Cotton Bowl Classic – CFP Semifinal)===
+{{See also|2015 Michigan State Spartans football team|2015 Cotton Bowl Classic (December)}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#3 Michigan State Spartans vs #2 Alabama Crimson Tide – Game summary
+|date=December 31, 2015
+|time= 7:21 p.m.
+|road= #3 Michigan State 
+|R1=0|R2=0|R3=0|R4=0
+|home= '''#2 Alabama'''
+|H1=0|H2=10|H3=21|H4=7
+|stadium= [[AT&T Stadium]] • [[Arlington, Texas|Arlington, TX]]
+|attendance= 82,812
+|weather= Played indoors (retractable roof closed) 
+|referee= Mike DeFee
+|TV= ESPN 
+|TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (color), Heather Cox & [[Tom Rinaldi]] (sideline)
+|reference='''Sources''':}}
+
+The Alabama Crimson Tide (13–1 overall), ranked No. 2 in the College Football Playoff (CFP) rankings, produced a dominant performance for a 38–0 victory over the No. 3 Michigan State Spartans (12–2) Thursday night in the College Football Playoff Semifinal at the Goodyear Cotton Bowl Classic in front of a crowd of 82,812 at AT&T Stadium (capacity: 71,815). With the victory, Alabama advances to the CFP National Championship Game against the No. 1 Clemson Tigers set for Monday, January 11, 2016, at University of Phoenix Stadium in Glendale, Arizona.
+
+The Alabama defense produced another excellent performance against a quality opponent, shutting down the Spartans' offense for much of the game, holding the Spartans to only 29 rushing yards and 239 total yards. Meanwhile, Tide cornerback Cyrus Jones produced game-changing plays with an interception to stop an MSU scoring threat and a punt return for a touchdown that sealed the verdict. The Tide defense registered four quarterback sacks, posted six tackles for loss, and intercepted two passes.
+
+Linebacker Reggie Ragland led Alabama with seven tackles while linebacker Dillon Lee had six stops and intercepted a pass. Linebacker Ryan Anderson had four tackles, including a sack and two tackles for losses. Linebacker Reuben Foster and safety Geno Matias-Smith also had four tackles in the game. Alabama limited MSU's outstanding quarterback, [[Connor Cook]], to 186 passing yards on 17 completions in 33 attempts with 2 interceptions and no touchdowns.
+
+Alabama's offense produced 440 total yards (286 passing, 154 rushing) led by senior quarterback Jake Coker's career-best 286 passing yards and two touchdowns. Coker was deadly accurate, completing 25 of 30 pass attempts. Freshman wide receiver Calvin Ridley had 138 receiving yards on 8 catches for 2 touchdowns, setting a new Alabama freshman record for single-season receiving yards in the process (1,031 yards). Heisman Trophy winning running back Derrick Henry rushed for 75 yards and 2 touchdowns on 20 carries, becoming only the 25th running back in NCAA history (encompassing all divisions) to rush for 2,000 yards in a season. He enters the CFP title game with 2,061 rushing yards in 2015.
+
+After a scoreless first quarter, the teams continued in a standoff well into the second quarter until the Tide moved 80 yards in six plays to a touchdown to break on top, 7–0, on a 1-yard run by Henry with 5:36 left in the first half. Clutch plays in the passing game keyed the drive that was highlighted by a 50-yard pass from Coker to Ridley that reached the MSU 1-yard line. Henry's touchdown run was his 24th, breaking the Southeastern Conference record for rushing TDs in a season (previously held by Auburn's [[Tre Mason]] in 2013 and Florida's [[Tim Tebow]] in 2006). Placekicker Adam Griffith connected on a 47-yard field goal to give the Tide a 10–0 lead with 1:25 left in the half. Tide cornerback Cyrus Jones made a huge play at the end of the first half. The Spartans had marched to the Tide 12 in the final minute of the half before Jones leaped high to intercept a Connor Cook pass at the Tide 2-yard line in the waning seconds of the half, ending a scoring threat and protecting the Tide's 10–0 lead heading into halftime.
+
+Alabama extended the lead to 17–0 on the opening drive of the second half, moving 75 yards in nine plays to pay dirt on a six-yard pass to Ridley along the sideline in the end zone. Later in the third period, Jones returned an MSU punt 57 yards for a touchdown to give the Tide a 24–0 lead with 3:24 left in the third period. Just 1:04 later, Coker and Ridley connected on a 50-yard touchdown bomb to move the Tide to a 31–0 lead with 2:20 left in the third period. Henry closed the scoring with an 11-yard run with 7:52 left in the game.
+
+Alabama: 13–1,  8–1 SEC
+
+===Vs. #1 Clemson Tigers===
+{{See also|2015 Clemson Tigers  football team|2016 College Football Playoff National Championship}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Alabama Crimson Tide}} ;text-align:center;
+|state=autocollapse
+|title=#2 Alabama Crimson Tide vs #1 Clemson Tigers  – Game summary
+|date=January 11, 2016
+|time= 6:33 p.m.
+|road= '''#2 Alabama'''
+|R1=7|R2=7|R3=7|R4=24
+|home= #1 Clemson 
+|H1=14|H2=0|H3=10|H4=16
+|stadium= [[University of Phoenix Stadium]] • [[Glendale, Arizona|Glendale, AZ]]
+|attendance= 75,765
+|weather= Played indoors (retractable roof closed) 
+|referee= Terry Leyden (Pac-12)
+|TV= ESPN 
+|TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (color), Heather Cox & Tom Rinaldi (sideline)
+|reference='''Sources''':}}
+
+Alabama came off a stellar defensive performance in the semifinal game, and was looking to contain Clemson's QB [[Deshaun Watson]], but Alabama defense was quickly forced into conceding most of the field and stopping Clemson in the redzone. Alabama's offense was stressed at the line of scrimmage by Clemson's defensive line led by Shaq Lawson. Despite being statistically outplayed by Clemson (550 Clemson offensive yards to 473 Alabama) offensively and statistically tied in other areas, Alabama was able to capitalize on three key plays: an interception of Deshaun Watson's pass early in the second quarter, a surprise Alabama onside kick early in the fourth quarter, and an Alabama kickoff return for a touchdown in the middle of the fourth quarter. These plays accounted for 21 points, and Alabama won the game 45 to 40.
+
+Having won the coin toss to start the game, Clemson elected to defer to the second half. Characteristic of Alabama, the offensive opening drive was slow and cautious but notable for utilizing Derrick Henry four times, a schematic change of pace from that of the Semifinal game against Michigan State. Alabama and Clemson would trade punting drives before, on the next Alabama possession, Derrick Henry was utilized three times. On the third run, Derrick would find an opening for a 50-yard touchdown run (7–0). However, on the next two Clemson possessions Deshaun Watson used his characteristic speed, agility, and elusiveness to sustain drives with a mixture of QB runs and fade routes against Alabama's top-ranked defense. These two drives both culminated in TD throws to [[Hunter Renfrow]] (7–14) the later of which ended the first quarter.
+
+On Alabama's next possession to start the second quarter, despite a promising start in a 29-yard pass to Richard Mullaney, Alabama's offensive line conceded a sack by Kevin Dodd and a tackle for loss on Derrick Henry. Characteristic of Alabama, facing third and long offensive coordinator Lane Kiffin enacted for extra field position on a punt with a short throw to Ridley rather than attempting a first down pass. Despite the seemingly dire situation, on the ensuing Clemson drive Deshaun Watson was intercepted by Eddie Jackson at the Clemson 42 yard line. The resulting Alabama possession culminated in a 1-yard TD run by Derrick Henry (14–14). After this flurry, both Clemson and Alabama played more cautiously as each of the three following possessions by both teams went no further than 40 yards. Clemson's last possession of the half resulted in a blocked field goal.
+
+Going into the third quarter, Clemson opted to receive the ball but was forced into a quick three and out. On Alabama's next possession, TE OJ Howard found himself open in space for a 53-yard touchdown (21–14). Clemson responded with a mixture of QB runs, pass plays by Deshaun Watson, and key run plays by RB [[Wayne Gallman]] on its next two drives to get a 37-yard field goal by Greg Hugel (21–17) and a 1-yard touchdown run by Wayne Gallman (21–24). Both teams were then stalled for three and outs or near three and outs on their next two possessions to close the Third quarter.
+
+On Alabama's first possession of the fourth quarter, Jake Coker found ArDarius Stewart in single man coverage for 38 yards. This gain, however, did not translate into a touchdown as the offense was stalled by good secondary play from Clemson. Alabama settled for a field goal from 33 yards to tie the game (24–24). On the ensuing kickoff Alabama gambled on a surprise onside kick, executed to perfection by Adam Griffith and caught by Marlon Humphrey. Alabama capitalized almost immediately with another 50+ touchdown pass to a wide open OJ Howard (31–24). Clemson pulled within 4 once again. However, Alabama's defense held in the red zone and forced a field goal from Clemson (31–27). On the ensuing kickoff, Alabama RB Kenyan Drake stunned Clemson by taking the ball 95 yards for an Alabama touchdown (38–27). Deshaun Watson quickly answered with an 8-play, 75-yard touchdown drive which culminated in a 15-yard touchdown pass to WR Artavius Scott. In attempt to pull within three points of Alabama (and thus within a field goal of tying the game), Clemson attempted a two-point conversion with what morphed into a naked bootleg QB run by Deshaun Watson which was stopped short (38–33). On Alabama's next possession QB Jake Coker passed the ball in a checkdown screen to OJ Howard who, getting good blocking, ran for 63 yards. With less than 3 minutes left in the game, Alabama ran the ball up the middle to convert downs. After a key third down scramble for a first down by Jake Coker, Derrick Henry, on third down, broke the touchdown plane with the nose of the ball over the top of the goal line pile of players for a 1-yard TD run (45–33). A stellar performance by Deshaun Watson on a 55-second drive culminated in a 24-yard touchdown pass to [[Jordan Leggett]] with 12 seconds left on the clock (45–40). Clemson attempted an onside kick but the ball was recovered by Alabama sealing the victory and the national championship for the Crimson Tide. This was the fourth Alabama national championship win in seven years, first of the CFP era, and Head Coach Nick Saban's fifth overall.
+
+Alabama: 14–1, 8–1 SEC
+
+==Rankings==
+{{Further|2015 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2015}}
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = 3
+| coaches_pre     = 3 <small>(1)</small>
+| AP_1            = 2
+| coaches_1       = 2 <small>(1)</small>
+| AP_2            = 2
+| coaches_2       = 2 <small>(1)</small>
+| AP_3            = 12
+| coaches_3       = 12
+| AP_4            = 13
+| coaches_4       = 13
+| AP_5            = 8
+| coaches_5       = 10
+| AP_6            = 10
+| coaches_6       = 9
+| AP_7            = 8
+| coaches_7       = 8
+| AP_8            = 7 <small>(1)</small>
+| coaches_8       = 7
+| AP_9            = 7 <small>(1)</small> 
+| coaches_9       = 7
+| cfp_9           = 4
+| AP_10           = 3 <small>(2)</small>
+| coaches_10      = 4 <small>(3)</small>
+| cfp_10          = 2
+| AP_11           = 3 <small> (4) </small>
+| coaches_11      = 3 <small> (4) </small>
+| cfp_11          = 2
+| AP_12           = 2 <small> (6) </small>
+| coaches_12      = 2 <small>(5)</small>
+| cfp_12          = 2
+| AP_13           = 2 <small>(8)</small>
+| coaches_13      = 2 <small>(8)</small>
+| cfp_13          = 2
+| AP_14           = 2 <small> (9)</small>
+| coaches_14      = 2 <small> (5)</small>
+| cfp_14          = 2 
+| AP_15           = 1 <small> (61) </small>
+| coaches_15      = 1 <small> (56) </small>
+}}
+
+==Statistics==
+
+===Team===
+{| class="wikitable collapsible collapsed"
+|-
+! colspan="3"| Team Statistics <!--as of 10/24/2014-->
+|-
+! &nbsp; !! Alabama !! Opponents
+|-
+| '''Points''' ||  || 
+|-
+| '''First Downs''' ||  || 
+|-
+| Rushing ||  || 
+|-
+| Passing ||  || 
+|-
+| Penalty ||  || 
+|-
+| '''Rushing Yards''' ||  || 
+|-
+| Rushing Attempts ||  || 
+|-
+| Average Per Rush ||  || 
+|-
+| Long ||  || 
+|-
+| Rushing TDs ||  || 
+|-
+| '''Passing Yards''' ||  || 
+|-
+| Comp–Att ||  || 
+|-
+| Comp % ||  || 
+|-
+| Average Per Game || || 
+|-
+| Average per Attempt ||  || 
+|-
+| Passing TDs ||  ||
+|-
+| INT's ||  || 
+|-
+| Rating ||  || 
+|-
+| '''Touchdowns''' ||  || 
+|-
+| Passing ||  || 
+|-
+| Rushing ||  || 
+|-
+| Defensive ||  ||
+|-
+| '''Interceptions''' ||  || 
+|-
+| Yards ||  || 
+|-
+| Long ||  || 
+|-
+| '''Total Offense''' ||  || 
+|-
+| Total Plays ||  || 
+|-
+| Average Per Yards/Game ||  || 
+|-
+| '''Kick Returns: # – Yards''' ||  || 
+|-
+| TDs ||  || 
+|-
+| Long ||  || 
+|-
+| '''Punts''' ||  || 
+|-
+| Yards ||  || 
+|-
+| Average ||  || 
+|-
+| '''Punt Returns: # – Yards''' || ||
+|-
+| TDs || ||
+|-
+| Long || ||
+|-
+| '''Fumbles – Fumbles Lost''' || ||
+|-
+| Opposing TD's || ||
+|-
+| '''Penalties – Yards''' || ||
+|-
+| '''3rd–Down Conversions''' || ||
+|-
+| '''4th–Down Conversions''' || ||
+|-
+| '''Takeaways''' || ||
+|-
+| '''Field Goals''' || ||
+|-
+| '''Extra Point''' || ||
+|-
+| '''Sacks''' || ||
+|-
+| Sack Against || ||
+|-
+| Yards || ||
+|}
+
+===Offense===
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="10"| Passing Statistics
+|-
+! # !! NAME !! POS !! RAT !! CMP !! ATT !! YDS !! CMP% !! TD !! INT
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Rushing Statistics
+|-
+! # !! NAME !! POS !! CAR !! YDS !! LONG !! TD
+|-
+| || '''TOTALS''' || || || || || 
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="7"| Receiving Statistics
+|-
+! # !! NAME !! POS !! REC !! YDS !! LONG !! TD
+|-
+| || '''TOTALS''' || || || || ||
+|}
+
+===Defense===
+<small>Key: POS: Position, SOLO: Solo Tackles, AST: Assisted Tackles, TOT: Total Tackles, TFL: Tackles-for-loss, SACK: Quarterback Sacks, INT: Interceptions, BU: Passes Broken Up, PD: Passes Defended, QBH: Quarterback Hits, FF: Forced Fumbles, FR: Fumbles Recovered, BLK: Kicks or Punts Blocked, SAF: Safeties</small>
+{| class="wikitable sortable collapsible collapsed"
+! colspan="16"| Defensive Statistics
+|-
+! # !! NAME !! POS !! SOLO !! AST !! TOT !! TFL-YDS !! SACKS !! INT-YDS !! BU !! PD !! QBH !! FR–YDS !! FF !! BLK !! SAF
+|-
+|
+|-
+| || '''TOTAL''' || || '''0''' || '''0''' || '''0''' || '''0 – 0''' || '''0 – 0''' || '''0 – 0''' || '''0''' || '''0''' || '''0''' || '''0 – 0''' || '''0''' || '''–''' || '''–'''
+|-
+| || OPPONENTS || || 0 || 0 || 0 || 0 – 0 || 0 – 0 || 0 – 0 || 0 || 0 || 0 || 0 – 0 || 0 || 0 || –
+|-
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="16"| Interceptions Statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| || '''TOTALS''' || || || || || || 
+|}
+
+===Special teams===
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="16"| Kicking statistics
+|-
+! # !! NAME !! POS !! XPM !! XPA !! XP% !! FGM !! FGA !! FG% !! 1–19 !! 20–29 !! 30–39 !! 40–49 !! 50+ !! LNG !! PTS
+|-
+| || '''TOTALS''' || || || || || || || || || || || || || ||
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Kick return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LNG
+|-
+| || '''TOTALS''' || || || || || ||
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="12"| Punting statistics
+|-
+! # !! NAME !! POS !! PUNTS !! YDS !! AVG !! LONG !! TB !! FC !! I–20 !! 50+ !! BLK
+|-
+| || '''TOTALS''' || || || || || || || || || || 
+|}
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! colspan="8"| Punt return statistics
+|-
+! # !! NAME !! POS !! RTNS !! YDS !! AVG !! TD !! LONG
+|-
+| || '''TOTALS''' || || || || || || 
+|}
+
+===Scores by quarter (all opponents)===
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=All opponents
+|R1=3 
+|R2=27
+|R3=23 
+|R4=27
+|Home='''Alabama'''
+|H1=24 
+|H2=61 
+|H3=59 
+|H4=37 
+}}
+|}
+
+===Scores by quarter (SEC opponents)===
+{|
+|- style="text-align:left;"
+|{{Linescore Amfootball|
+|Road=SEC opponents
+|R1=3 
+|R2=17 
+|R3=20  
+|R4=13  
+|Home='''Alabama'''
+|H1=3 
+|H2=31 
+|H3=21 
+|H4=20 
+}}
+|}
+
+==Postseason and awards==
+{{see also|List of Alabama Crimson Tide football team awards}}
+
+=== Conference awards ===
+SEC Offensive Player of the Year – Derrick Henry, RB
+
+SEC Defensive Player of the Year – Reggie Ragland, LB
+
+SEC Scholar-Athlete of the Year – Ryan Kelly, C
+
+SEC Jacobs Blocking Trophy – Ryan Kelly, C
+
+=== Preseason award watchlists ===
+
+{{Col-begin}}{{Col-3}}
+
+'''Overall awards'''
+
+{{Col-3}}
+
+'''Offensive awards'''
+
+{{Col-3}}
+
+'''Defensive awards'''
+
+{{Col-3}}
+{{Col-end}}
+
+=== Finalists ===
+''' Players '''
+
+Heisman Trophy – Derrick Henry, RB
+
+Maxwell Award – Derrick Henry, RB
+
+''' Coaches '''
+
+=== Honors ===
+; Week 1
+
+; Week 2
+
+; Week 3
+
+; Week 4
+
+; Week 5
+
+; Week 6
+
+; Week 7
+
+; Week 8
+
+; Week 9
+
+; Week 10
+
+; Week 11
+
+; Week 12
+
+; Week 13
+
+; Week 14
+* Bye
+
+'''Preseason All-SEC team'''
+;'''First-Team Offense'''
+*OL, [[Cam Robinson]], Alabama (167)                  
+*C, [[Ryan Kelly (American football)|Ryan Kelly]], Alabama (144)
+
+;'''Second-Team Offense'''                   
+*RB, [[Derrick Henry]], Alabama (151)
+
+;'''Third-Team Offense'''         
+*RB, [[Kenyan Drake]], Alabama (34)   
+*TE, [[O. J. Howard]], Alabama (87)
+
+;'''First-Team Defense'''           
+*DL, [[A'Shawn Robinson]], Alabama (160)                  
+*LB, [[Reggie Ragland]], Alabama (181)                       
+*DB, [[Cyrus Jones]], Alabama (126)
+
+;'''Second-Team Defense'''
+*DL, [[Jonathan Allen]], Alabama (99)
+
+;'''Third-Team Defense'''
+*DL, [[Jarran Reed]], Alabama (60)                  
+*DB, [[Eddie Jackson (safety)|Eddie Jackson]], Alabama (58)
+
+;'''First-Team Special Teams'''
+*P,  [[J. K. Scott]], Alabama (161)
+
+'''Preseason All-Americans'''
+
+====All-Americans====
+Each year several publications release lists of their ideal "team". The athletes on these lists are referred to as All-Americans. The NCAA recognizes five All-American lists. They are the Associated Press (AP), American Football Coaches Association (AFCA), Football Writers Association of America (FWAA), Sporting News (SN), and the Walter Camp Football Foundation (WCFF). If a player is selected to the first team of three publications he is considered a ''consensus'' All-American, if a player is selected to the first team of all five publications he is considered a ''unanimous'' All-American.
+
+<small>
+Key:<br>
+'''First team'''<br>
+''Consensus All-American''<br>
+'''''Unanimous All-American'''''
+</small>
+
+====SEC All-Conference Team====
+The Crimson Tide had TBA players honored as members of the [[2015 Southeastern Conference football season#All Conference teams|2015 SEC All-Conference team]], with five each on the first and second teams, respectively. TBA other Crimson Tide earned honorable mention honors.
+
+*'''First Team'''
+*'''Second Team'''
+*'''Honorable Mention'''
+
+===All-Academic Teams===
+
+====NCAA Academic All-Americans====
+
+====SEC Conference All-Academic Players====
+The Crimson Tide had two players selected to the Southeastern Conference All-Academic Second Team, six players granted honorable mention and no players selected to the First Team. In order to be eligible for the academic team a player must maintain a minimum 3.0 overall grade-point average and play in at least 50 percent of their team's games.
+
+*'''First team'''
+*'''Second Team'''
+*'''Honorable Mention'''
+
+===Records broken===
+1.	Alabama played the most difficult schedule of any national championship team in NCAA history. Of the 15 teams Alabama played, 14 had a winning record, 13 played in bowl games and Alabama defeated 12 of them, 8 won bowl their games, 6 won 10 or more games, 3 won 9 games, 2 won 8 games, and 2 won 7 games. Two conference champions (Big 10 and ACC) were defeated in the Playoffs by Alabama. 7 of Alabama's opponents were ranked in the final AP Poll (#2 Clemson, #6 Michigan State, #10 Ole Miss, #16 LSU, #21 Wisconsin, #22 Tennessee, #25 Florida). In the final Coaches Poll, 8 of Alabama's opponents were ranked (the same teams as in the AP plus #24 Georgia).
+
+2.	Alabama's opponents had a 134–49 combined record for a 73% combined winning percentage (not counting head-to-head games against Alabama): the highest opponent combined winning percentage of any national championship team in NCAA history.
+
+3.	Derrick Henry set an SEC rushing record in 2015: 395 rushes for 2219 yards, eclipsing Herschel Walker's 1981 SEC rushing record of 1891 yards on 381 carries.
+
+4.	Derrick Henry set an SEC rushing TD record with 28 rushing TDs, eclipsing the previous record of 23 previously held by Tim Tebow (2007) and Tre Mason (2013).
+
+5.	Derrick Henry set an SEC single season rushing carries record with 395 carries, eclipsing the previous 1981 record of 381 carries set by Georgia's Herschel Walker.<ref name="f349">{{cite web | last=Inabinett | first=Mark | title=SEC Football by the Numbers: 10 single-season records that might never be broken | website=AL.com| date=2022-08-23 | url=https://www.al.com/sports/2022/08/sec-football-by-the-numbers-10-single-season-records-that-might-never-be-broken.html | access-date=2025-01-12}}</ref>
+
+6.	O.J. Howard set a BCS/Playoff national championship game receiving yards record with 5 receptions totaling 208 yards.
+
+===Postseason games===
+
+'''Senior Bowl'''
+
+'''All Star Game'''
+
+==NFL draft==
+The following members of 2015 Alabama Crimson Tide football team were selected in the [[2016 NFL draft]].<ref name="o717">{{cite web | last=Potter | first=Charlie | title=Seven Alabama players selected in 2016 NFL Draft | website=247Sports | date=2016-04-30 | url=https://247sports.com/college/alabama/article/seven-alabama-players-selected-in-2016-nfl-draft-45109332/ | access-date=2024-12-14}}</ref><ref>{{Cite web |title=2016 NFL Draft Listing |url=https://www.pro-football-reference.com/years/2016/draft.htm |access-date=2024-11-26 |website=Pro-Football-Reference.com |language=en}}</ref>
+
+===NFL Draft and Draft Evaluations===
+{|class="wikitable" style="text-align:center;"
+|-  style="background:#C0C0C0;"
+! Player !! Round !! Pick !! Position !! NFL Club
+|-
+| [[Ryan Kelly (American football)|Ryan Kelly]] || 1 || 18 || [[Center (gridiron football)|Center]] || [[2016 Indianapolis Colts season|Indianapolis Colts]]
+|-
+|[[Reggie Ragland]]
+|2
+|41
+|[[Linebacker]]
+|[[2016 Buffalo Bills season|Buffalo Bills]]
+|-
+|[[Derrick Henry]]
+|2
+|45
+|[[Running back]]
+|[[2016 Tennessee Titans season|Tennessee Titans]]
+|-
+|[[A'Shawn Robinson]]
+|2
+|46
+|[[Defensive lineman]]
+|[[2016 Detroit Lions season|Detroit Lions]]
+|-
+|[[Jarran Reed]]
+|2
+|49
+|Defensive lineman
+|[[2016 Seattle Seahawks season|Seattle Seahawks]]
+|-
+|[[Cyrus Jones]]
+|2
+|60
+|[[Cornerback]]
+|[[2016 New England Patriots season|New England Patriots]]
+|-
+|[[Kenyan Drake]]
+|3
+|73
+|Running back
+|[[2016 Miami Dolphins season|Miami Dolphins]]
+|}
+
+===NFL Draft Combine===
+
+Seven members of the 2015 team were invited to participate in drills at the [[2016 NFL scouting Combine]].
+
+{| class="wikitable sortable" style="text-align:center;"
+|-
+! colspan="14" |2016 NFL Combine Participants
+|- 
+! Name || POS || HT || WT || Arms || Hands || 40 || Bench Press || Vert Jump || Broad Jump || 3 Cone Drill || 20-yd Shuttle || 60-yd Shuttle|| Ref
+|-
+|R. Kelly
+|C
+|6'4"
+|311
+|33.63"
+|9.63"
+|5.03
+|26 reps
+|30 inches
+|103 inches
+|7.58
+|4.59 sec
+|DNP
+|<ref>{{Cite web |title=Ryan Kelly {{!}} Combine Results {{!}} C – Alabama |url=https://nflcombineresults.com/playerpage.php?i=22052 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|R. Ragland
+|ILB
+|6'2"
+|247
+|32"
+|9.88"
+|4.72
+|DNP
+|31.5 inches
+|DNP
+|DNP
+|4.28 sec
+|DNP
+|<ref>{{Cite web |title=Reggie Ragland {{!}} Combine Results {{!}} ILB – Alabama |url=https://nflcombineresults.com/playerpage.php?f=Reggie&l=Ragland&i=22128 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|D. Henry
+|RB
+|6'3"
+|247
+|33"
+|8.75"
+|4.54
+|22 reps
+|37 inches
+|130 inches
+|7.20
+|4.38 sec
+|11.50
+|<ref>{{Cite web |title=Derrick Henry {{!}} Combine Results {{!}} RB – Alabama |url=https://nflcombineresults.com/playerpage.php?f=Derrick&l=Henry&i=22015 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|A. Robinson
+|DT
+|6'4"
+|307
+|34.5"
+|10.50"
+|5.20
+|22 reps
+|26 inches
+|106 inches
+|7.80
+|4.74 sec
+|DNP
+|<ref>{{Cite web |title=AShawn Robinson {{!}} Combine Results {{!}} DT – Alabama |url=https://nflcombineresults.com/playerpage.php?f=AShawn&l=Robinson&i=22138 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|J. Reed
+|DT
+|6'3"
+|307
+|33.38"
+|10.50"
+|5.21
+|DNP
+|31 inches
+|DNP
+|7.77
+|4.75 sec
+|DNP
+|<ref>{{Cite web |title=Jarran Reed {{!}} Combine Results {{!}} DT – Alabama |url=https://nflcombineresults.com/playerpage.php?f=Jarran&l=Reed&i=22134 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|C. Jones
+|CB
+|5'10"
+|197
+|31.38"
+|9.13"
+|4.49
+|10 reps
+|33 inches
+|116 inches
+|6.71
+|4.21 sec
+|DNP
+|<ref>{{Cite web |title=Cyrus Jones {{!}} Combine Results {{!}} CB – Alabama |url=https://nflcombineresults.com/playerpage.php?f=Cyrus&l=Jones&i=22044 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|-
+|K. Drake
+|RB
+|6'1"
+|210
+|31.75"
+|9.75"
+|4.45
+|10 reps
+|34.5 inches
+|123 inches
+|7.04
+|4.21 sec
+|DNP
+|<ref>{{Cite web |title=Kenyan Drake {{!}} Combine Results {{!}} RB – Alabama |url=https://nflcombineresults.com/playerpage.php?f=Kenyan&l=Drake&i=21977 |access-date=May 11, 2021 |website=NFL Combine Results |language=en-US}}</ref>
+|}
+† Top performer
+
+DNP = Did not participate
+
+==References==
+{{Reflist}}
+
+{{2015 Alabama Crimson Tide football navbox}}
+{{Alabama Crimson Tide football}}
+{{College football national champion (championship game era) navbox}}
+{{Southeastern Conference football champions}}
+
+[[Category:2015 Southeastern Conference football season|Alabama]]
+[[Category:Alabama Crimson Tide football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:Southeastern Conference football champion seasons]]
+[[Category:Cotton Bowl Classic champion seasons]]
+[[Category:2015–16 College Football Playoff participants|Alabama]]
+[[Category:2015 in sports in Alabama|Alabama Crimson Tide football]]

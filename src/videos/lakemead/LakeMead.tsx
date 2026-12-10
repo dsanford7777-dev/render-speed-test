@@ -35,6 +35,7 @@ const Overlays: React.FC = () => {
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `10px solid ${INK}`, borderRadius: 60, padding: "14px 44px 16px", boxShadow: `0 10px 0 rgba(18,12,22,0.55)` }}>
             <div style={{ fontSize: fit, lineHeight: 1.05, color: INK, letterSpacing: 1 }}>{i.text}</div>
             {i.sub ? <div style={{ fontSize: SUB, lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 3 }}>{i.sub}</div> : null}
+            {i.tail ? <div style={{ position: "absolute", left: "50%", bottom: -44, transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "30px solid transparent", borderRight: "30px solid transparent", borderTop: `38px solid ${INK}` }} /> : null}
           </div>
         );
         return (
@@ -56,7 +57,7 @@ export const LakeMead: React.FC = () => {
       <Captions />
       {/* card top at about 20 % (below YouTube's top band); the mascot (Sinks review 8) stands beside the card, big enough and high
           enough (feet at 47 %, on the far grass) that the button is within one normal arm's reach: no jump, nothing hovering */}
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop />
+      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn />
       {voice ? <Audio src={staticFile("lakemead/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

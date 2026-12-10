@@ -1,0 +1,10 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Glenn_Schumann&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Glenn Schumann
+REVISION: 2026-12-07T22:06:54Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date = {{Birth date and age|1990|3|29}}
+| coach_team4 = Georgia (co-DC/ILB)
+| coach_years5 = 2022–present

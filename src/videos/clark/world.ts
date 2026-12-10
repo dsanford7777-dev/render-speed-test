@@ -1,0 +1,299 @@
+// The John J. Clark world: two sets (csets.ts), only the one in shot is switched on.
+// Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every light has a source.
+// People are flat cards with contact shadows only (no card shadows: seen edge-on they read as ruled lines or ghost figures).
+// Posed per frame: people (standing, seated, walking in profile, a sling), the buckboard and its horse (hitched and walking,
+// or tied to the tailboard), the reins and the tie rope, held papers with ink-dot hands, the room's sign, the road's look.
+import * as THREE from "three";
+import { V, Kit, lam } from "../bridge/build";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridge/toon";
+import { Horse, COATS } from "../hayes/horse";
+import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
+import { TONE, CHAR, untone } from "../bridge/shade";
+import { NOINK } from "../bridge/ink";
+import { Pool, Actor, Fx } from "../bridge/cast";
+import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
+import { V3, FPS, SET, SUN, SUN_LATE, groundY } from "./place";
+import { buildDesert, buildRoom, DesertSet, RoomSet, RoomKind, ROADU } from "./csets";
+import { enlistTex, dischargeTex, chartTex, mapTex, signTex } from "./cpaint";
+import { Buckboard } from "./buckboard";
+import type { St3, CardKind, Person3 } from "./story";
+import { ITEMS, CAPTION_MUTE } from "./story";
+import { words } from "./timeline";
+type Light = St3["light"];
+/** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
+export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === undefined || q.side) return false;
+  const dx = q.p[0] - cam.position.x, dz = q.p[2] - cam.position.z, d = Math.hypot(dx, dz) || 1; return (dx * Math.sin(q.heading) + dz * Math.cos(q.heading)) / d > 0.2; };
+
+const D = LIGHTS.day;
+const LP: Record<Light, LightPreset> = {
+  // the desert at midday: hot, bright, the shade kept warm (never blue)
+  day: { ...D, fogNear: 400, fogFar: 3200, lit: [1.4, 1.3, 1.12], shade: [0.56, 0.5, 0.5], lift: [0.07, 0.065, 0.07], charTint: [1.03, 0.98, 0.92], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff0d4", sky: "#a8c8e4", ground: "#b88a68", fog: "#e8dccc" },
+  // late afternoon: the low sun warm and gold, long soft light
+  late: { ...D, fogNear: 360, fogFar: 3000, lit: [1.42, 1.2, 0.96], shade: [0.5, 0.44, 0.48], lift: [0.07, 0.06, 0.07], charTint: [1.05, 0.96, 0.86], sideTint: [0.9, 0.88, 0.92], hemiI: 0.66, sunI: 2.2, sunCol: "#ffd8a0", sky: "#b0b4cc", ground: "#b07a5a", fog: "#e8c8a8" },
+  // today: the same valley, a touch cooler and clearer
+  today: { ...D, fogNear: 420, fogFar: 3400, lit: [1.38, 1.32, 1.18], shade: [0.54, 0.5, 0.52], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#b88a68", fog: "#e2dcd2" },
+  office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
+  ward: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.02], shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.95], sideTint: [0.92, 0.9, 0.9], hemiI: 0.76, sunI: 0, sunCol: "#ffffff", sky: "#dcd6c8", ground: "#6a5a48", fog: "#2a2420" },
+};
+const LK: WorldLook = LOOK.day;
+const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420" };
+const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, today: SUN, office: [0, 1, 0], ward: [0, 1, 0] };
+type SetKey = "desert" | "room";
+const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", today: "desert", office: "room", ward: "room" };
+const ROOMOF: Partial<Record<Light, RoomKind>> = { office: "office", ward: "ward" };
+const LAMPLIT = new Set<Light>(["office", "ward"]);
+
+// ---------------- cast ----------------
+type Who = { o: Outfit; seed: number; key: string };
+const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
+const UNION = "#2c3a62", SKYBLUE = "#7e96b8";
+export const OUT: Record<string, Who> = {
+  // John J. Clark in 1915 (about seventy): a brown work coat over a pale shirt, grey trousers, a wide-brimmed tan hat, mid-grey
+  // hair and a short grey beard (white read as a cap; a mid grey reads as hair)
+  clark: who({ jacket: "#7a5a3e", pants: "#5a5a5e", boots: "#3a2a1e", hat: "cowboy", cap: "#b89a6a", hatLevel: true, browUnderBrim: true, buttons: "#7a5a3e", skin: "#e8bc96", hair: "#8e8a86", beard: "#8e8a86", beardNoPatch: true, shirt: "#ece4d2" } as Outfit, 4301, "clark"),
+  // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
+  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3424", buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
+  // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap
+  soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#4a3424", belt: "#2a2018" } as Outfit, 4302, "soldier"),
+  // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
+  recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
+  // the army nurse: a grey dress, a white apron front, dark hair up
+  nurse: who({ jacket: "#8a8a92", pants: "#6a6a72", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3020", dress: "#7e7e88", buttons: "#f2f0ea", shirt: "#f4f2ea", skin: "#f0d2b0" } as Outfit, 4321, "nurse"),
+  // a park ranger today: khaki shirt, green trousers, a flat-brimmed ranger hat
+  ranger: who({ jacket: "#c2a56a", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#6a5034", hatLevel: true, browUnderBrim: true, buttons: "#c2a56a", skin: "#c89068", hair: "#2a1e18" } as Outfit, 4331, "ranger"),
+  man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
+};
+for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
+
+const SUc = 0.00216;
+const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
+
+class CardPool {
+  list: THREE.Mesh[] = [];
+  constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
+    const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: false, alphaTest: 0.4, side: THREE.DoubleSide });
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.visible = false; m.layers.set(layer); m.renderOrder = 2; root.add(m); this.list.push(m); }
+  }
+  hide() { for (const m of this.list) m.visible = false; }
+  put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
+    if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
+}
+/** a straight rod (a rein) from a to b */
+const rod = (m: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); m.scale.set(1, d.length(), 1); m.visible = true; };
+
+export class ClWorld {
+  root = new THREE.Group();
+  private pool = new Pool();
+  private actors: Actor[] = []; private fxs: Fx[] = [];
+  private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
+  private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
+  private desert: DesertSet; private room: RoomSet;
+  private cards: Record<CardKind, CardPool>;
+  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh;
+  private rig = new Buckboard(); private horse: Horse; private collar: THREE.Mesh; private reins: THREE.Mesh[] = []; private tieRope: THREE.Mesh; private knot: THREE.Mesh;
+  private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
+  private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
+  private ray = new THREE.Raycaster();
+  private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
+
+  constructor(kit: Kit) {
+    void kit; const R = this.root;
+    this.hemi = new THREE.HemisphereLight("#ffe9d0", "#5c4a44", 0.6);
+    this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
+    this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
+    R.add(this.hemi, this.sun, this.sun.target);
+    this.desert = buildDesert(); this.room = buildRoom();
+    R.add(this.desert.group, this.room.group);
+    R.add(this.rig.g);
+    this.horse = new Horse(COATS.bay, 0, "cl0", "#5a3a26"); this.horse.rider(false, false); this.horse.g.visible = false; R.add(this.horse.g);
+    // the harness collar round the horse's neck (shown when hitched), a halter-rope knot at the tailboard ring
+    { const tack = lam("clTack", () => ({ color: "#3a2618" })), t = new THREE.TorusGeometry(0.27, 0.06, 8, 20);
+      t.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), V(Math.sin(0.62), Math.cos(0.62), 0))); t.scale(1, 1, 0.85);
+      this.collar = new THREE.Mesh(t, tack); this.collar.position.set(0.74, 0.22, 0); this.collar.castShadow = true; this.horse.body.add(this.collar); }
+    { const rm = lam("clRein", () => ({ color: "#3a2618" })); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 5), rm); m.visible = false; R.add(m); this.reins.push(m); } }
+    this.tieRope = new THREE.Mesh(new THREE.BufferGeometry(), lam("clRope", () => ({ color: "#b89a6a" }))); this.tieRope.visible = false; this.tieRope.castShadow = true; R.add(this.tieRope);
+    this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
+    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
+    this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.5, 0.39, NOINK) };
+    this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
+  }
+
+  private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
+  private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
+
+  /** the rig's horse: hitched in the shafts (walking or standing), or untied from them and tied by a rope to the tailboard */
+  private poseRig(st: St3) {
+    const r = st.rig; this.rig.g.visible = !!r; this.horse.g.visible = !!r; this.reins.forEach((m) => (m.visible = false)); this.tieRope.visible = this.knot.visible = false;
+    if (!r) return;
+    this.rig.g.position.set(...r.p); this.rig.g.rotation.set(0, r.yaw, 0); this.rig.g.updateMatrixWorld(true);
+    const fx = Math.cos(r.yaw), fz = -Math.sin(r.yaw), H = this.horse;
+    this.collar.visible = !r.tied;
+    if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
+      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
+    else { const back = -1.28 - 1.75, x = r.p[0] + fx * back, z = r.p[2] + fz * back;
+      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: "stand", phase: 0, head: -0.5 }); }
+    H.g.updateMatrixWorld(true);
+    const bit = H.bit.getWorldPosition(new THREE.Vector3());
+    // the reins: from the bit back to the driver's two hands
+    if (r.reins) r.reins.forEach((h, i) => { const side = i ? 1 : -1, b = bit.clone().add(V(-fz * side * 0.08, 0, fx * side * 0.08)); rod(this.reins[i], b, V(...h)); });
+    // the tie rope: from the halter (the bit) to the tailboard's ring, sagging, a knot at the ring
+    if (r.tied) { const ring = this.rig.tie.clone().applyMatrix4(this.rig.g.matrixWorld), mid = bit.clone().lerp(ring, 0.5); mid.y -= 0.16;
+      const curve = new THREE.QuadraticBezierCurve3(bit, mid, ring); this.tieRope.geometry.dispose(); this.tieRope.geometry = new THREE.TubeGeometry(curve, 20, 0.014, 6, false); this.tieRope.visible = true;
+      this.knot.position.copy(ring); this.knot.visible = true; }
+  }
+
+  /** pose the world for shot `id` (spec st) at frame f */
+  update(_id: number, st: St3, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
+    const light: Light = st.light, L = LP[light], set = SETOF[light];
+    const c = st.cam;
+    cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
+    cam.fov = c.fov; cam.near = set === "room" || st.closeup ? 0.02 : 0.08; cam.far = 4000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const focus = V(...(st.focus ?? c.look)), dist = cam.position.distanceTo(focus);
+    cam.layers.enable(NOINK);
+    // ---- lights ----
+    const sunDir = this.v.set(...SUNOF[light]).normalize().clone();
+    this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = L.sunI > 0;
+    const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
+    this.sun.position.copy(focus).addScaledVector(sunDir, 300); this.sun.target.position.copy(focus);
+    const sc = this.sun.shadow.camera;
+    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 700; sc.updateProjectionMatrix();
+    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
+    TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...LK.bounce); TONE.uSat.value = LK.sat;
+    CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
+    CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uLamp.value.x = LAMPLIT.has(light) ? 1 : 0;
+    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
+
+    // ---------------- the sets ----------------
+    this.desert.group.visible = set === "desert"; this.room.group.visible = set === "room";
+    if (set === "desert") { const Dd = this.desert;
+      for (const k of ["day", "late", "today"] as const) Dd.skies[k].visible = light === k;
+      Dd.today.visible = light === "today"; ROADU.uPaved.value = light === "today" ? 1 : 0; }
+    if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
+      for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
+      Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
+    { const rs = st.roomSign; this.roomSign.visible = !!rs && set === "room"; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
+        if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
+    // ---------------- props ----------------
+    for (const p of Object.values(this.cards)) p.hide();
+    const cn: Record<string, number> = {};
+    for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
+    this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
+    this.poseRig(st);
+    // ---- cast ----
+    this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+    const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
+    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    let ai = 0;
+    for (const { q, w } of people) {
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
+      const d = cam.position.distanceTo(this.v.set(q.p[0], q.p[1] + 1.2, q.p[2]));
+      const [cw, ch, kk] = tier(d), act = this.actor(ai++), bl = 0, ks = q.s ?? 1;
+      const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
+      const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
+      const back = backTo(q, cam);
+      const mirror = !!q.side && (q.side.mirror !== (right.x < 0));
+      const lt = mirror ? Math.PI - lightA : lightA;
+      if (q.side) {
+        const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
+        const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
+        const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
+        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
+      } else {
+        let hr: [number, number] | undefined, hl: [number, number] | undefined;
+        const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
+        for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
+        const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
+        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}|${q.sling ?? ""}`;
+        const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling }));
+      }
+      act.mesh.visible = true;
+      act.mesh.position.set(...q.p);
+      if (q.side?.sit) act.mesh.position.y -= sideSitUp(w.o) * SUc * ks;
+      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
+      act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
+      act.mesh.castShadow = false; act.mesh.receiveShadow = false;
+      // no card shadows (Crater review 1-3, Lake Mead review 2: seen edge-on they draw ruled lines or ghost figures)
+      act.caster.visible = false;
+    }
+    for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
+    // ---- contact shadows ----
+    const cc = set === "room" ? "#2a2420" : "#6a4430";
+    let fi = 0;
+    for (const { q } of people) {
+      if (q.low || q.air || q.seated || q.side?.sit) continue;
+      const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
+      const e2 = this.fx(fi++);
+      e2.r = this.pool.req(`blob|contact|${cc}`, 128, 128, 1, (p) => fxContact(p, cc));
+      e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(...pos); e2.mesh.rotation.set(-Math.PI / 2, 0, 0); e2.mesh.scale.set(0.55, 0.42, 1);
+    }
+    for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
+    this.pool.flush();
+    for (const a2 of this.actors) if (a2.mesh.visible) a2.bind();
+    for (const e3 of this.fxs) if (e3.mesh.visible) e3.bind();
+    return focus;
+  }
+  /** framing checks for this frame (call right after update). Pure measurement, no drawing. */
+  qa(st: St3, cam: THREE.PerspectiveCamera, f = -1): string[] {
+    const out: string[] = [], right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0), p = new THREE.Vector3();
+    const box = (c: V3, x0: number, x1: number, y0: number, y1: number) => {
+      let a = 9, b = -9, cc = 9, d = -9;
+      for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) {
+        p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx);
+        if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return { frac: -1, h: 9, vcut: true, inX: true };
+        p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y);
+      }
+      const ix = Math.max(0, Math.min(b, 1) - Math.max(a, -1)), iy = Math.max(0, Math.min(d, 1) - Math.max(cc, -1));
+      return { frac: (ix * iy) / Math.max(1e-6, (b - a) * (d - cc)), h: d - cc, vcut: cc < -1 || d > 1, inX: b > -1 && a < 1 };
+    };
+    for (const q of this.lastPeople) {
+      const k = q.s, head = box(q.p, -0.27 * k, 0.27 * k, 1.16 * k, 1.84 * k), body = box(q.p, -0.3 * k, 0.3 * k, (q.low ? 1.0 : 0.05) * k, 1.16 * k);
+      if (head.frac < 0 && body.frac !== 0) out.push(`${q.name}: too close to the camera`);
+      else if (head.frac > 0.02 && head.frac < 0.97) out.push(`${q.name}: head cut off by the frame edge (${Math.round(head.frac * 100)}% in shot)`);
+      else if (head.frac <= 0.02 && body.frac > 0.12) out.push(`${q.name}: body in shot without the head`);
+      if (head.frac > 0.02 && head.h > 1.6 && !st.closeup) out.push(`${q.name}: face fills the screen`);
+      if (!q.extra && head.frac >= 0 && head.frac <= 0.02 && body.frac <= 0.12) out.push(`${q.name}: not in shot at all`);
+      if (!st.closeup && !q.low && body.frac > 0.02 && body.frac < 0.9) out.push(`${q.name}: body cut by the frame edge (${Math.round(body.frac * 100)}% in shot)`);
+      if (q.back && !q.extra && head.frac > 0.02) out.push(`${q.name}: seen from behind`);
+    }
+    { const rect = (c: V3, x0: number, x1: number, y0: number, y1: number): Rect | null => { let a = 9, b = -9, cc = 9, d = -9;
+        for (const [dx, dy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { p.set(c[0], c[1] + dy, c[2]).addScaledVector(right, dx); if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) return null; p.project(cam); a = Math.min(a, p.x); b = Math.max(b, p.x); cc = Math.min(cc, p.y); d = Math.max(d, p.y); }
+        return [a, cc, b, d]; };
+      const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
+      out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes, strictRight: true }));
+      for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
+    }
+    const set = SETOF[st.light], ground = (x: number, z: number) => set === "desert" ? groundY(x - SET.desert[0], z - SET.desert[2]) : -1e9;
+    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    // the whole rig in frame or deliberately cropped: its wheels, its tailboard, the horse's nose and tail (Lake Mead review 2:
+    // key points measured, not just the middle)
+    if (st.rig && !st.rigCrop) { const pts: [string, THREE.Vector3][] = [["the wagon's tailboard", this.rig.tie.clone().applyMatrix4(this.rig.g.matrixWorld)], ["the horse's nose", this.horse.bit.getWorldPosition(new THREE.Vector3())], ["the horse's tail", this.horse.tail.getWorldPosition(new THREE.Vector3())], ...this.rig.wheels.flatMap(([x, r]) => [-0.78, 0.78].map((z) => [`a wheel`, V(x, r, z).applyMatrix4(this.rig.g.matrixWorld)] as [string, THREE.Vector3]))];
+      for (const [n, w] of pts) { const s = w.clone().project(cam); if (s.z > 1 || Math.abs(s.x) > 0.985 || Math.abs(s.y) > 0.985) out.push(`${n}: cut by the frame edge`); } }
+    this.root.updateMatrixWorld(true);
+    for (const [name, at, r] of st.subjects ?? []) {
+      const v3 = V(...at);
+      p.copy(v3).project(cam);
+      if (p.z > 1 || Math.abs(p.x) > 0.92 || Math.abs(p.y) > 0.9) { out.push(`${name}: not in shot`); continue; }
+      if (p.y < -0.22 && Math.abs(p.x) < 0.75) out.push(`${name}: under the captions (below 61 %)`);
+      if (p.y > 1 - 2 * 0.2) out.push(`${name}: under the top label band (above 20 %)`);
+      const dir = v3.clone().sub(cam.position), dist = dir.length();
+      this.ray.set(cam.position, dir.normalize()); this.ray.far = dist; this.ray.camera = cam; this.ray.layers.set(0); this.ray.layers.enable(NOINK);
+      const hit = this.ray.intersectObject(this.root, true).find((h) => {
+        const m = h.object as THREE.Mesh, mat = m.material as THREE.Material;
+        if (!m.isMesh) return false;
+        let o: THREE.Object3D | null = m; while (o) { if (!o.visible) return false; o = o.parent; }
+        return !(Array.isArray(mat) ? false : mat.transparent || (mat as THREE.Material & { alphaTest?: number }).alphaTest > 0 || mat.colorWrite === false);
+      });
+      if (hit && hit.distance < dist - r) out.push(`${name}: hidden behind something ${(dist - hit.distance).toFixed(2)} m in front of it at ${hit.point.x.toFixed(1)}, ${hit.point.y.toFixed(1)}, ${hit.point.z.toFixed(1)}`);
+    }
+    return out;
+  }
+}

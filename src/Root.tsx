@@ -54,10 +54,11 @@ import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
 import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
 import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
+import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
+import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
-import { Heisman, HEISMAN_FRAMES } from "./videos/heisman/Heisman";
-import { HeisSmith, HEISSMITH_FRAMES } from "./videos/heissmith/HeisSmith";
-import { HeisStock, HEISSTOCK_FRAMES } from "./videos/heisstock/HeisStock";
+import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
+import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -139,10 +140,10 @@ const NoonsPadded = padded(Noons);
 const BusesPadded = padded(Buses);
 const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
+const CraterPadded = padded(Crater);
+const ClarkPadded = padded(Clark);
 const CfpPadded = padded(Cfp);
-const HeismanPadded = padded(Heisman);
-const HeisSmithPadded = padded(HeisSmith);
-const HeisStockPadded = padded(HeisStock);
+const FootballPreviewPadded = padded(FootballPreview);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -283,14 +284,16 @@ export const Root: React.FC = () => (<>
   <Composition id="ColvinPadded" component={ColvinPadded} durationInFrames={COLVIN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="UncleSam" component={UncleSam} durationInFrames={UNCLESAM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="UncleSamPadded" component={UncleSamPadded} durationInFrames={UNCLESAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Crater" component={Crater} durationInFrames={CRATER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="FootballPreviewPadded" component={FootballPreviewPadded} durationInFrames={FOOTBALL_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
-  <Composition id="Heisman" component={Heisman} durationInFrames={HEISMAN_FRAMES} fps={30} width={1080} height={1920} />
-  <Composition id="HeismanPadded" component={HeismanPadded} durationInFrames={HEISMAN_FRAMES + PAD} fps={30} width={1080} height={1920} />
-  <Composition id="HeisSmith" component={HeisSmith} durationInFrames={HEISSMITH_FRAMES} fps={30} width={1080} height={1920} />
-  <Composition id="HeisSmithPadded" component={HeisSmithPadded} durationInFrames={HEISSMITH_FRAMES + PAD} fps={30} width={1080} height={1920} />
-  <Composition id="HeisStock" component={HeisStock} durationInFrames={HEISSTOCK_FRAMES} fps={30} width={1080} height={1920} />
-  <Composition id="HeisStockPadded" component={HeisStockPadded} durationInFrames={HEISSTOCK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />

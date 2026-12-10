@@ -1,0 +1,1124 @@
+{{short description|American college football season}}
+{{Use American English|date=February 2026}}
+{{pp-move}}
+{{Use mdy dates|date=March 2012}}
+{{Infobox college sports team season
+|year=2005
+|team=Texas Longhorns
+|sport=football
+|image=Texas Longhorns logo.svg
+|image_size=150
+|conference=Big 12 Conference
+|division=South
+|short_conf=Big 12
+|CoachRank=1
+|APRank=1
+|record=13–0
+|conf_record=8–0
+|head_coach=[[Mack Brown]]
+|hc_year=8th
+|off_coach=[[Greg Davis (American football coach)|Greg Davis]]
+|oc_year=8th
+|off_scheme= [[Spread offense|Spread]]
+|codef_coach1=[[Gene Chizik]]
+|codc1_year=1st
+|codef_coach2=[[Duane Akina]]
+|codc2_year=1st
+|def_scheme= [[4–3 defense|4–3]]
+|stadium=[[Darrell K Royal–Texas Memorial Stadium]]
+|champion=Consensus national champion<br>Big 12 champion<br>Big 12 South Division champion<br>Rose Bowl champion
+|bowl=[[2006 Rose Bowl|Rose Bowl]] ([[BCS National Championship Game|BCS NCG]])
+|bowl_result= W 41–38 vs. [[2005 USC Trojans football team|USC]]
+|conf_champ = [[2005 Big 12 Championship Game|Big 12 Championship Game]]
+|conf_champ_result = <br>W 70–3 vs. [[2005 Colorado Buffaloes football team|Colorado]]
+}}
+{{2005 Big 12 football standings}}
+[[File:UT Tower 83400355 68b7a5eeb9 o.jpg|right|thumb|[[Main Building of The University of Texas at Austin|The UT Tower]] lit in a [[Main Building of The University of Texas at Austin#Lighting|special configuration]] in honor of the 2005&nbsp;National Championship football team.<ref name="lighting configuration">{{cite news |url=http://www.utexas.edu/opa/pubs/oncampus/02oc_issues/oc020129/oc_tower.html|title=University approves new policy for lighting UT Tower|work=On Campus|publisher=Texas Student Media|date=January 29, 2002|access-date=August 29, 2007|archive-url=https://web.archive.org/web/20071012032946/http://www.utexas.edu/opa/pubs/oncampus/02oc_issues/oc020129/oc_tower.html|archive-date=October 12, 2007}}</ref>]]
+
+The '''2005 Texas Longhorns football team''' represented the [[University of Texas at Austin]] during the [[2005 NCAA Division I-A football season]], winning the [[Big 12 Conference]] championship and the [[College football national championships in NCAA Division I FBS|national championship]]. The team was coached by [[Mack Brown]], led on [[Offensive line|offense]] by [[quarterback]] [[Vince Young]], and played its home games at [[Darrell K Royal–Texas Memorial Stadium]].
+
+The team's penultimate victory of the season, the [[Big 12 Football Championship Game|Big 12 Championship Game]], featured the biggest margin of victory in the history of that contest.<ref name="most lopsided"/> They finished the season by winning the [[2006 Rose Bowl]] against the [[2005 USC Trojans football team|USC Trojans]] for the national championship. Numerous publications have cited this victory as standing among the greatest performances in [[History of American football|college football history]],<ref name="10 greatest">{{cite web |url=http://cfn.scout.com/2/564658.html|title=Tuesday Question – Ten Greatest Bowl Games|date=September 5, 2006|work=College Football News|author1=Cirminiello, Richard |author2=Harris, John|access-date=December 13, 2006|archive-url=https://web.archive.org/web/20061211140723/http://cfn.scout.com/2/564658.html|archive-date=December 11, 2006}}</ref><ref name="CCFN">{{cite news|author=Fiutak, Pete|url=http://www.collegefootballnews.com/Almanac/CFN_Formula/CFN_FormulaAllTime.htm|archive-url=https://web.archive.org/web/20060118052635/http://www.collegefootballnews.com/Almanac/CFN_Formula/CFN_FormulaAllTime.htm|archive-date=January 18, 2006 |title=Formula and Calculations for All-Time Greatest Football Teams|work=College Football News|access-date=June 27, 2006}}</ref><ref name="grand">{{cite news|url=http://www.ajc.com/blogs/content/shared-blogs/ajc/sportscolumns/entries/2006/01/06/rose_bowl_a_gra.html |title=BCS enjoys 'grand cresendo' |newspaper=[[The Atlanta Journal-Constitution]] |first=Furman |last=Bisher |date=January 6, 2006 |access-date=December 12, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070415155830/http://www.ajc.com/blogs/content/shared-blogs/ajc/sportscolumns/entries/2006/01/06/rose_bowl_a_gra.html |archive-date=April 15, 2007 }}</ref><ref name="Scouts best">{{cite web|url=http://louisianastate.scout.com/2/596414.html|title=Is the bloom off the Rose?|work=College Football News|author=Defresne, Chris|date=December 1, 2006|access-date=December 13, 2006|url-status=dead|archive-url=https://web.archive.org/web/20071202122049/http://louisianastate.scout.com/2/596414.html|archive-date=December 2, 2007|df=mdy-all}}</ref><ref name="YoungNite"/> and [[ESPN]] awarded the 2006 [[ESPY Award]] for the "Best Game" in any sport to the Longhorns and the Trojans.<ref name="TexasTrifecta">Fisher, Gerren LaQuint{{cite news |url=http://www.dailytexanonline.com/media/storage/paper410/news/2006/07/14/Sports/Texas.Snags.Espy.Trifecta-2131713.shtml?norewrite200607252146&sourcedomain=www.dailytexanonline.com|title=Texas snags ESPY trifecta – 2006 Rose Bowl voted Best Game of the year, Vince gets Best Championship Performance|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=July 14, 2006|access-date=July 25, 2006|author=Fisher, Gerren LaQuint|archive-url=https://web.archive.org/web/20070928003440/http://www.dailytexanonline.com/media/storage/paper410/news/2006/07/14/Sports/Texas.Snags.Espy.Trifecta-2131713.shtml?norewrite200607252146&sourcedomain=www.dailytexanonline.com|archive-date=September 28, 2007}}</ref> The Longhorns finished as the only unbeaten team in [[NCAA Division I-A]] football that year, with thirteen&nbsp;wins and zero&nbsp;losses.<ref name="Win/Loss">College football team records are conventionally expressed in number of wins/losses. 13–0&nbsp;means 13&nbsp;wins and zero losses.</ref><ref name="Big12_standings">{{cite web |url=http://www.mackbrown-texasfootball.com/doc_lib/06_records_3_big12.pdf|title=All Time Big-12 Standings|publisher=University of Texas at Austin Department of Athletics|access-date=June 26, 2006|archive-url=https://web.archive.org/web/20060706183656/http://www.mackbrown-texasfootball.com/doc_lib/06_records_3_big12.pdf|archive-date=July 6, 2006}}</ref> Owing to its overwhelmingly dominant margins of victory, and its perfect record, this Longhorns team is often considered among the best in college football history.<ref>{{cite web |last1=Kenyon |first1=David |title=The 10 Best College Football Teams of All Time |url=https://bleacherreport.com/articles/2885279-the-10-best-college-football-teams-of-all-time |website=Bleacher Report |access-date=29 July 2022}}</ref>
+
+Texas earned its second&nbsp;Big 12&nbsp;Conference football championship<ref name="Big12_standings"/> to make 27&nbsp;conference championships total, including 25&nbsp;in the [[Southwest Conference]].<ref name="SWC_standings">{{cite web |url=http://www.mackbrown-texasfootball.com/doc_lib/06_records_3_swc.pdf|title=All Time SWC Standings|publisher=University of Texas at Austin Department of Athletics|access-date=June 26, 2006|archive-url=https://web.archive.org/web/20060706183040/http://www.mackbrown-texasfootball.com/doc_lib/06_records_3_swc.pdf|archive-date=July 6, 2006}}</ref> It was their fourth [[College football national championships in NCAA Division I FBS#National championship claims|national championship]] in football<ref name="NCAA_Championship_list">{{cite web |url=https://www.ncaa.com/history/football/fbs|title=NCAA History – Football Bowl Subdivision|publisher=National Collegiate Athletics Association|access-date=January 4, 2012}}</ref> and the ninth [[List of undefeated Division I-A football teams|perfect season]] in the history of Longhorn football.<ref name="All time results">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2 |title=University of Texas – all time records |publisher=University of Texas at Austin Department of Athletics |access-date=December 5, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060511231552/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2 |archive-date=May 11, 2006 }}</ref>
+
+The team set numerous school and [[National Collegiate Athletic Association|NCAA]] records, including their 652&nbsp;points which set an NCAA record for points scored in a season. After the season ended, six&nbsp;Longhorns from this championship team joined professional football teams through the [[2006 NFL draft]].<ref name="NFL-draft">{{cite web |url=http://nfl.com/draft/drafttracker/school/TX|archive-url=https://web.archive.org/web/20060708171702/http://www.nfl.com/draft/drafttracker/school/TX |archive-date=July 8, 2006|title=Draft Tracker – Texas|publisher=National Football League|date=April 30, 2006|access-date=July 27, 2006}}</ref> Seven&nbsp;more Longhorns followed suit in the [[2007 NFL draft]] and they were joined by two&nbsp;free agents.<ref name="MB2007Draft"/> Another nine&nbsp;followed through the [[2008 NFL draft|2008 draft]] and free-agency to make a total of twenty-four&nbsp;players who entered into the [[National Football League]] (NFL).<ref name="Draft"/><ref name="Free"/>
+
+==Before the season==
+{{see also|American football rules|American football strategy}}
+Media and fans of college football consider the UT program one of the great powerhouses of the game because of the school's winning record as well as their previous national championships in 1963, 1969 and 1970.<ref name="Potomac">{{cite book|url=http://www.potomacbooksinc.com/Books/BookDetail.aspx?productID=167960 |title=Texas Longhorns Football History A to Z |author=Pennington, Richard |publisher=Potomac Books |access-date=August 4, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20110715110534/http://www.potomacbooksinc.com/Books/BookDetail.aspx?productID=167960 |archive-date=July 15, 2011 }}</ref><ref name="NCAA_tickets">{{cite web |url=http://www.ncaaticketsnow.com/texas-tickets.asp|title=2004–2005 NCAA football tickets|publisher=NCAA Tickets Now|access-date=June 27, 2006|url-status=usurped|archive-url=https://web.archive.org/web/20060630000548/http://www.ncaaticketsnow.com/texas-tickets.asp|archive-date=June 30, 2006}}</ref><ref name="Tarheel">{{cite news |work=The Daily Tar Heel|author=Fitt, Aaron |url=http://www.dailytarheel.com/media/storage/paper885/news/2002/09/14/Sportsaturday/Its-Not.About.Mack-1349746.shtml?norewrite200606280132&sourcedomain=www.dailytarheel.com|archive-url=https://web.archive.org/web/20070927225552/http://www.dailytarheel.com/media/storage/paper885/news/2002/09/14/Sportsaturday/Its-Not.About.Mack-1349746.shtml?norewrite200606280132&sourcedomain=www.dailytarheel.com|archive-date=September 27, 2007|title=It's not about Mack|date=September 14, 2002|access-date=August 21, 2007}}</ref><ref name="BC$">{{cite news |url=https://money.cnn.com/2006/01/04/commentary/column_sportsbiz/sportsbiz/|title=Texas is the BC$ champ, too – Even before their stunning upset of USC, the Longhorns were big winners where it matters|publisher=[[CNN]]|date=January 5, 2006|access-date=April 25, 2007|archive-url=https://web.archive.org/web/20070506150212/https://money.cnn.com/2006/01/04/commentary/column_sportsbiz/sportsbiz/|archive-date=May 6, 2007}}</ref> From 1936 to 2004, the team finished the season in the top ten team of the [[Associated Press Poll]] 23 times, or one-third of the time.<ref name="CCFN"/> At the start of the 2005 season, the Longhorns were one of the most victorious programs in college football history; they were third in total victories and fourth if measured by winning percentage.<ref name="LL PDF"/><ref name="USA_Brown">{{cite news|url=http://www.mackbrown-texasfootball.com/doc_lib/usatoday.com_%20brown_has_texas_savoring_possibilities.pdf |title=Brown has Texas savoring the possibilities |newspaper=[[USA Today]] |author=Wieberg, Steve |date=December 2, 2005 |access-date=June 27, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20051207035622/http://www.mackbrown-texasfootball.com/doc_lib/usatoday.com_%20brown_has_texas_savoring_possibilities.pdf |archive-date=December 7, 2005 }}</ref><ref name="USA_Brown2">{{cite news |url=https://www.usatoday.com/sports/college/football/big12/2005-12-02-mack-brown_x.htm|title=Brown has Texas savoring the possibilities|newspaper=[[USA Today]]|author=Wieberg, Steve|date=December 2, 2005|access-date=August 4, 2006}}</ref>
+
+In the [[2004 Texas Longhorn football team|2004 season]] [[Vince Young]] led the team to the [[2005 Rose Bowl]], the school's first [[Bowl Championship Series]] (BCS) game, and a top 5 finish in the major polls. It should also be noted that Vince Young predicted that the Longhorns would return to the Rose Bowl next season in a post game interview where he proclaimed, "We'll be back!" Young returned for the 2005–2006 season, as did most of the other key players from 2004 to 2005, with the exception of [[Cedric Benson]], [[Derrick Johnson]], and [[Bo Scaife]]. Texas was given a pre-season No. 2 ranking (behind the defending National Champions, the University of Southern California) by ''[[Sports Illustrated]]'' magazine, the [[Associated Press Poll]] and the ''[[USA Today]]'' [[Coaches Poll]].<ref name="Preseason consensus">{{cite web |url=http://preseason.stassen.com/consensus/2005.html#national|title=2005 Preseason Consensus|publisher=Stassen|access-date=July 24, 2006|archive-url=https://web.archive.org/web/20060716125850/http://preseason.stassen.com/consensus/2005.html|archive-date=July 16, 2006}}</ref>
+
+During the summer of 2005, a period free of official team practices, Young and his receivers spent extra practice time working on their timing and team-work.<ref name="Sweed redemption">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=2568&url_subchannel_id=&change_well_id=2|title=Sweed redemption|publisher=University of Texas at Austin Department of Athletics|date=November 1, 2006|access-date=December 14, 2006|archive-url=https://web.archive.org/web/20061105013328/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=2568&url_subchannel_id=&change_well_id=2|archive-date=November 5, 2006}}</ref> The fall Orange and White intra-team [[Exhibition game|scrimmage]] was held on August 21, 2005, as an event open to the public.<ref name="Orange and White">UT's colors are [[burnt orange]] and white. Normally, they wear Orange when at home and White when playing "away" games. For intra-team [[Exhibition game|scrimmages]], one team wears orange while the other team wears white, leading to the name.</ref><ref name="Horns scrimmage"/> [[Running back]] [[Ramonce Taylor]] returned the opening [[kickoff (American football)|kickoff]] 94 [[Glossary of American football#Y|yards]] for a [[Time of possession|touchdown]]. Young completed five of seven [[Forward pass|passing]] attempts for 68&nbsp;yards and one touchdown. Senior [[Richmond McGee]] made two 33-yard [[field goal (football)|field goals]] and emerged as the top candidate to handle field goals, kickoffs and [[Punt (gridiron football)|punts]]. Brown said of McGee, "We've never had one person do all three, so it's a concern, but right now, he would be the guy."<ref name="Horns scrimmage">{{cite news |last=Duarte |first=Joseph |url=http://www.mackbrown-texasfootball.com/doc_lib/HoustonTaylorscrimmage.pdf |archive-url=https://web.archive.org/web/20071011151718/http://www.mackbrown-texasfootball.com/doc_lib/HoustonTaylorscrimmage.pdf |url-status=dead |archive-date=October 11, 2007 |title=Taylor shows stuff in Horns' scrimmage |date=August 21, 2005 |newspaper=[[Houston Chronicle]] |access-date=December 14, 2006 |df=mdy-all }}</ref>
+
+The success of the 2004 team and the efforts during the off-season fueled anticipation by sports writers that Texas would play for the national championship if they could win their away game against [[Ohio State University]]<ref name="play for">{{cite web|url=https://sports.yahoo.com/ncaaf/preview?gid=200509100033 |title=(2) Texas – (4) Ohio State |work=[[Yahoo! Sports]] |date=September 10, 2005 |access-date=January 17, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20060911230439/http://sports.yahoo.com/ncaaf/preview?gid=200509100033 |archive-date=September 11, 2006 }}</ref> and end their five-game losing streak against [[University of Oklahoma|Oklahoma]].<ref name="road to Rose clear"/> The BCS system required any team competing in the championship game to be ranked either number&nbsp;one or number&nbsp;two in the [[BCS rankings|BCS Standings]] at the end of the season.<ref name="BCS process"/>
+{{further|2005 Texas Longhorn football team#Rankings}}
+
+==Schedule==
+[[File:The University of Texas college football team in the I formation.JPG|right|thumb|The Texas offense shown lined up in the [[I formation]]. The I formation is often used for short-yardage situations,<ref name="Learn the Game">{{cite news |url=http://infohost.nmt.edu/~dsandov1/OFormations.php|archive-url=https://web.archive.org/web/20071124123902/http://infohost.nmt.edu/~dsandov1/OFormations.php|archive-date=November 24, 2007|title=Learn the Game of Football|publisher=New Mexico Tech|access-date=August 4, 2007}}</ref> the case here with Texas just outside Colorado's goal line. The 2005&nbsp;UT team more commonly used the [[shotgun formation]].<ref name="Smart Football">{{cite news|url=http://www.burntorangenation.com/storyonly/2007/7/12/05023/4899|title=Smart Football, Vol. 1: Scheme Stability|work=Burnt Orange Nation|publisher=SportsBlogs, Inc.|access-date=August 4, 2007|archive-url=https://web.archive.org/web/20070929221409/http://www.burntorangenation.com/storyonly/2007/7/12/05023/4899|archive-date=September 29, 2007}}</ref>]]
+{{CFB schedule
+| rankyear = 2005
+| poll = AP
+| timezone = Central
+
+|{{CFB schedule entry
+| date = September 3
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2005 Louisiana–Lafayette Ragin' Cajuns football team|Louisiana–Lafayette]]
+| site_stadium = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst = [[Austin, Texas|Austin, TX]]
+| tv = [[Fox Sports Networks|FSN]]
+| score = 60–3
+| attend = 82,519<ref name="statistics">{{cite web|title=Cumulative Season Statistics |url=http://www.texassports.com/sports/m-footbl/archive/stats/05/teamcume.htm |publisher=University of Texas at Austin Department of Athletics |access-date=October 16, 2011 |url-status=dead |archive-url=https://web.archive.org/web/20120120025922/http://www.texassports.com/sports/m-footbl/archive/stats/05/teamcume.htm |archive-date=January 20, 2012 }}</ref>
+}}
+|{{CFB schedule entry
+| date = September 10
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[2005 Ohio State Buckeyes football team|Ohio State]]
+| opprank = 4
+| gamename = ''[[College GameDay (football)|College GameDay]]''
+| site_stadium = [[Ohio Stadium]]
+| site_cityst = [[Columbus, Ohio|Columbus, OH]]
+| tv = [[ESPN on ABC|ABC]]
+| score = [[2005 Texas vs. Ohio State football game|25–22]]
+| attend = 105,565<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = September 17
+| time = 6:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2005 Rice Owls football team|Rice]]
+| gamename = [[Rice–Texas football rivalry|rivalry]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = FSN
+| score = 51–10
+| attend = 83,055<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 1
+| time = 11:00 a.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2005 Missouri Tigers football team|Missouri]]
+| site_stadium = [[Faurot Field]]
+| site_cityst = [[Columbia, Missouri|Columbia, MO]]
+| tv = ABC
+| score = 51–20
+| attend = 57,231<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 8
+| time = 12:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 2
+| opponent = [[2005 Oklahoma Sooners football team|Oklahoma]]
+| gamename = [[Red River Rivalry]]
+| site_stadium = [[Cotton Bowl (stadium)|Cotton Bowl]]
+| site_cityst = [[Dallas|Dallas, TX]]
+| tv = ABC
+| score = 45–12
+| attend = 75,452<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 15
+| time = 2:30 p.m.
+| w/l = w
+| homecoming = y
+| rank = 2
+| opponent = [[2005 Colorado Buffaloes football team|Colorado]]
+| opprank = 24
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = ABC
+| score = 42–17
+| attend = 83,474<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 22
+| time = 2:30 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2005 Texas Tech Red Raiders football team|Texas Tech]]
+| opprank = 10
+| gamename = [[Texas–Texas Tech football rivalry|Battle for the Chancellor's Spurs]]) (''[[College GameDay (football)|College GameDay]]''
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = ABC
+| score = 52–17
+| attend = 83,919<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 29
+| time = 6:00 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2005 Oklahoma State Cowboys football team|Oklahoma State]]
+| site_stadium = [[Boone Pickens Stadium]]
+| site_cityst = [[Stillwater, Oklahoma|Stillwater, OK]]
+| tv = [[TBS (U.S. TV channel)|TBS]]
+| score = 47–28
+| attend = 48,035<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 5
+| time = 11:30 a.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2005 Baylor Bears football team|Baylor]]
+| gamename = [[Baylor–Texas football rivalry|rivalry]]
+| site_stadium = [[Floyd Casey Stadium]]
+| site_cityst = [[Waco, Texas|Waco, TX]]
+| tv = FSN
+| score = 62–0
+| attend = 44,783<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 12
+| time = 2:30 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2005 Kansas Jayhawks football team|Kansas]]
+| site_stadium = Darrell K Royal–Texas Memorial Stadium
+| site_cityst = Austin, TX
+| tv = ABC
+| score = 66–14
+| attend = 83,696<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 25
+| time = 11:00 a.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2005 Texas A&M Aggies football team|Texas A&M]]
+| gamename = [[Texas–Texas A&M football rivalry|rivalry]]
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| tv = ABC
+| score = 40–29
+| attend = 86,617<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = December 3
+| time = 12:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 2
+| opponent = Colorado
+| gamename = [[2005 Big 12 Championship Game|Big 12 Championship Game]]
+| site_stadium = [[Reliant Stadium]]
+| site_cityst = [[Houston|Houston, TX]]
+| tv = ABC
+| score = 70–3
+| attend = 71,107<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = January 4, 2006
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 2
+| opponent = [[2005 USC Trojans football team|USC]]
+| opprank = 1
+| gamename = [[2006 Rose Bowl|Rose Bowl]] - [[BCS National Championship Game]]) (''[[College GameDay (football)|College GameDay]]''
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| tv = ABC
+| score = 41–38
+| attend = 93,986<ref name="statistics"/>
+}}
+}}<ref name="College Football Rankings">{{cite web |title=College Football Rankings|publisher=[[ESPN]]|access-date=August 27, 2007|url=https://www.espn.com/college-football/rankings?pollId=null&weekNumber=16&seasonYear=2005}}</ref>
+
+==Roster==
+The final roster of the season:<ref name="2005 Roster">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=47&url_article_id=1940&change_well_id=2 |title=2005 Roster |publisher=University of Texas at Austin Department of Athletics |access-date=December 14, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20071204005648/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=47&url_article_id=1940&change_well_id=2 |archive-date=December 4, 2007 |df=mdy }}</ref>
+
+{| class="toccolours" style="text-align: left;"
+|-
+! colspan="9" style="text-align:center; background:#c50; color:#fff;"| 2005 Texas Longhorns roster
+|-
+| colspan="9" style="text-align:center;"|<small>[https://web.archive.org/web/20071204005648/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=47&url_article_id=1940&change_well_id=2%5D%3C%2F]</small>
+|-
+|  style="font-size:90%; vertical-align:top;"|
+
+'''Quarterbacks'''
+*&nbsp;7 [[Matt Nordgren]] –	''Senior''
+*10	[[Vince Young]] 	– ''Junior''
+*12	[[Colt McCoy]] 	– ''Freshman''
+*13	[[Matthew McCoy (American football)|Matthew McCoy]]* 	– ''Junior''
+*14	[[Freddy Torres]]* 	– ''Freshman''
+*16	[[Gilbert Zepeda]]* 	– ''Senior''
+*18	Will Buchanan* – 	''Freshman''
+*22	Adair Fragoso* – 	''Junior''
+
+'''Running backs'''
+*&nbsp;	3	[[Chris Ogbonnaya]] 	 – ''	Freshman	''
+*	11	[[Ramonce Taylor]] 	 – ''	Sophomore	''
+*	12	Derrick Quick* 	 – ''	Junior	''
+*	22	[[Selvin Young]] 	 – ''	Junior	''
+*	23	Jaime Carvajal* 	 – ''	Sophomore	''
+*	25	[[Jamaal Charles]] 	 – ''	Freshman	''
+*	26	Stephen Lane* 	 – ''	Freshman	''
+*	28	Antwaun Hobbs* 	 – ''	Junior	''
+*	29	Matthew Hofer* 	 – ''	Sophomore	''
+*	32	Marcus Myers 	 – ''	Junior	''
+*	37	[[Henry Melton]] 	 – ''	Freshman	''
+*	46	[[Ahmard Hall]] 	 – ''	Senior	''
+*	7	[[Andre Comfort]] 	 – ''	Senior	''
+|width="25"|&nbsp;
+|valign="top"|
+
+'''Wide receivers'''
+*&nbsp;	1	Tyrell Gatewood 	 – ''	Sophomore	''
+*&nbsp;	2	Brian Carter	 – ''	Senior	''
+*&nbsp;	4	[[Limas Sweed]]	 – ''	Sophomore	''
+*&nbsp;	5	Billy Pittman 	 – ''	Sophomore	''
+*&nbsp;	6	[[Quan Cosby]] 	 – ''	Freshman	''
+*&nbsp;	8	[[Jordan Shipley]] 	 – ''	Freshman	''
+*&nbsp;	9	Nate Jones 	 – ''	Sophomore	''
+*	17	Xang Chareunsab* 	 – ''	Senior	''
+*	23	Myron Hardy 	 – ''	Sophomore	''
+*	25	Mark McCoy* 	 – ''	Junior	''
+*	27	Clayton Tefteller* 	 – ''	Junior	''
+*	41	Matt Logan* 	 – ''	Senior	''
+*	82	Coy Aune* 	 – ''	Sophomore	''
+*	84	George Walker 	 – ''	Freshman	''
+*	85	Christoph Peters* 	 – ''	Junior	''
+*	89	Daniel Kendall* 	 – ''	Junior	''
+
+'''Tight ends'''
+*	16	[[David Thomas (American football)|David Thomas]] 	 – ''	Senior	''
+*	83	Lucas Hampton	– ''	Freshman	''
+*	86	Kirby Portley* 	 – ''	Senior	''
+*	86	[[Peter Ullman]] 	 – ''	Freshman	''
+*	87	[[Neale Tweedie]] 	 – ''	Junior	''
+*	88	Mac McWhorter* 	 – ''	Freshman	''
+
+'''Offensive guards'''
+*	51	Mike Garcia 	 – ''	Senior	''
+*	55	Cedric Dockery 	 – ''	Freshman	''
+*	64	[[Kasey Studdard]] 	 – ''	Junior	''
+*	71	Chris Hall 	 – ''	Freshman	''
+*	72	Will Allen 	 – ''	Senior	''
+|width="25"|&nbsp;
+|valign="top"|
+
+'''Offensive tackles'''
+*	63	[[Justin Blalock]] 	 – ''	Junior	''
+*	70	Greg Dolan 	 – ''	Freshman	''
+*	71	Brad Poronsky* 	 – ''	Senior	''
+*	73	[[Jonathan Scott (American football)|Jonathan Scott]] 	 – ''	Senior	''
+*	78	William Winston	 – ''	Senior	''
+*	79	[[Tony Hills (American football)|Tony Hills]] 	 – ''	Sophomore	''
+
+'''Centers'''
+*	52	Charlie Tanner 	 – ''	Freshman	''
+*	54	Michael Taylor* 	 – ''	Freshman	''
+*	62	[[Lyle Sendlein]] 	 – ''	Junior	''
+*	66	Brett Valdez 	 – ''	Junior	''
+*	67	[[Dallas Griffin]] 	 – ''	Sophomore	''
+
+'''Defensive ends'''
+*	39	[[Brian Robison]]	 – ''	Junior	''
+*	47	Steven Andrade* 	 – ''	Senior	''
+*	49	Eric Hall 	 – ''	Senior	''
+*	52	Cory Michner* 	 – ''	Freshman	''
+*	80	[[Tim Crowder (American football)|Tim Crowder]] 	 – ''	Junior	''
+*	93	Scott Hibbeler* 	 – ''	Senior	''
+*	95	Aaron Lewis 	 – ''	Freshman	''
+*	98	[[Brian Orakpo]] 	 – ''	Freshman	''
+*	99	Kaelen Jakes 	 – ''	Senior	''
+
+'''Defensive tackles'''
+*	61	Jaicus Solis* 	 – ''	Junior	''
+*	76	Thomas Marshall 	 – ''	Sophomore	''
+*	90	[[Rodrique Wright]] 	 – ''	Senior	''
+*	91	Tully Janszen 	 – ''	Junior	''
+*	92	[[Larry Dibbles]] 	 – ''	Senior	''
+*	94	Marco Martin 	 – ''	Junior	''
+*	97	[[Frank Okam]] 	 – ''	Sophomore	''
+
+'''Defensive linemen (unspecified)'''
+*	75	[[Roy Miller (American football)|Roy Miller]] 	 – ''	Freshman	''
+|width="25"|&nbsp;
+|valign="top"|
+
+'''Linebackers'''
+*&nbsp;	2	[[Aaron Harris (American football)|Aaron Harris]] 	 – ''	Senior	''
+*&nbsp;	4	Drew Kelson 	 – ''	Sophomore	''
+*	21	Eric Foreman 	 – ''	Sophomore	''
+*	30	Braden Johnson 	 – ''	Senior	''
+*	33	Scott Derry 	 – ''	Sophomore	''
+*	35	David Yi* 	 – ''	Sophomore	''
+*	38	[[Roddrick Muckelroy]] 	 – ''	Freshman	''
+*	40	[[Robert Killebrew]] 	 – ''	Sophomore	''
+*	43	Jeremy Campbell 	 – ''	Freshman	''
+*	44	[[Rashad Bobino]] 	 – ''	Freshman	''
+*	46	Julian Peterman* 	 – ''	Freshman	''
+*	48	Roberto Schuldes* 	 – ''	Freshman	''
+*	50	Luke Tiemann* 	 – ''	Sophomore	''
+*	57	Jason Perez* 	 – ''	Senior	''
+
+'''Cornerbacks'''
+*&nbsp;	5	[[Tarell Brown]]	 – ''	Junior	''
+*&nbsp;	8	[[Cedric Griffin]] 	 – ''	Senior	''
+*	13	Erick Jackson 	 – ''	Sophomore	''
+*	28	Brandon Foster 	 – ''	Sophomore	''
+*	31	[[Aaron Ross (American football)|Aaron Ross]] 	 – ''	Junior	''
+
+'''Safeties'''
+*&nbsp;	7	[[Michael Huff]] 	 – ''	Senior	''
+*	10	Ishie Oduegwu 	 – ''	Freshman	''
+*	18	Matt Melton 	 – ''	Junior	''
+*	21	Michael Flath* 	 – ''	Sophomore	''
+*	26	[[Marcus Griffin]] 	 – ''	Sophomore	''
+*	27	[[Michael Griffin (American football)|Michael Griffin]]	 – ''	Junior	''
+|width="25"|&nbsp;
+|valign="top"|
+
+'''Defensive backs (unspecified)'''
+*&nbsp;	3	Karim Meijer 	 – ''	Senior	''
+*	24	Ryan Moench* 	 – ''	Freshman	''
+*	29	Ryan Palmer 	 – ''	Freshman	''
+*	36	James Ray* 	 – ''	Senior	''
+*	42	Cody Stavig* 	 – ''	Senior	''
+*	45	Jerren Wright* 	 – ''	Senior	''
+
+'''Kickers'''
+*       15      David Pino      –  ''   Senior          ''
+*	39	Ryan Bailey* 	 – ''	Freshman	''
+*	35	[[Richmond McGee]] 	 – ''	Senior	''
+*	97	Greg Johnson 	 – ''	Junior	''
+
+'''Punters'''
+*	17	Trevor Gerland 	 – ''	Freshman	''
+*	43	Justin Moore* 	 – ''	Freshman	''
+
+'''Long snappers'''
+*	53	Nick Schroeder 	 – ''	Senior	''
+*	58	William Harvey* 	 – ''	Freshman	''
+
+'''Terms:'''
+*[[First year|Freshman]] = a first year player
+*Sophomore = a second year player
+*Junior = a player in his third year
+*Senior = a player in his fourth year
+* A player can sit out a year, in which case he has a [[redshirt (college sports)|redshirt]].
+
+An * indicates that the player is a "[[Walk-on (sport term)|walk-on]]" (a non-scholarship player).
+|}
+
+Texas had very few problems affecting the roster. Only one [[American football positions#Defense|defensive]] [[Glossary of American football#S|starter]] missed a game due to injury.<ref name="injuries pile-up">{{cite news |url=http://www.chron.com/disp/story.mpl/sports/college/4282410.html|title=Injuries mount at Texas – Lokey is latest defensive player to be sidelined|newspaper=[[Houston Chronicle]]|author=Duarte, Joseph|date=October 23, 2006|access-date=October 24, 2006}}</ref> On [[Offensive line|offense]], starting running back Selvin Young injured his ankle in the game against Louisiana-Lafayette and re-injured it the following week against Ohio State.<ref>{{cite news |url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/09/26/selvin_young_ready_to_return.html|title=Selvin Young ready to return|newspaper=[[Austin American-Statesman]]|author=Bridges, John|date=September 26, 2005|access-date=September 5, 2007|archive-url=https://web.archive.org/web/20070929122229/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/09/26/selvin_young_ready_to_return.html|archive-date=September 29, 2007}}</ref> He did not play in the games against Rice or Baylor.<ref>{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=2808&change_well_id=2|title=Selvin Young|publisher=University of Texas at Austin Department of Athletics|access-date=September 5, 2007|archive-url=https://web.archive.org/web/20070926225440/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=2808&change_well_id=2|archive-date=September 26, 2007}}</ref> Receiver Jordan Shipley missed the entire season due to a pulled [[hamstring]].<ref>{{cite news |url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/bohls/entries/2007/06/29/shipley_injured.html|title=Shipley injured in workout|newspaper=[[Austin American-Statesman]]|author=Bohls, Kirk|date=June 29, 2007|access-date=September 5, 2007|archive-url=https://web.archive.org/web/20070929122150/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/bohls/entries/2007/06/29/shipley_injured.html|archive-date=September 29, 2007}}</ref>
+
+The [[Austin Police Department]] charged UT receiver Myron Hardy with a Class A [[misdemeanor]] for carrying a prohibited weapon, a "'butterfly style knife' that operates like a [[switchblade]], making it a prohibited weapon."<ref name="Hardy charged">{{cite news |url=http://www.dallasnews.com/sharedcontent/dws/spt/colleges/texas/stories/122005dnspoutwr.26a62715.html|title=UT sophomore WR charged with misdemeanor|newspaper=[[The Dallas Morning News]]|date=December 19, 2005|author=Brown, Chip|access-date=September 5, 2007|archive-url=https://web.archive.org/web/20070930035040/http://www.dallasnews.com/sharedcontent/dws/spt/colleges/texas/stories/122005dnspoutwr.26a62715.html|archive-date=September 30, 2007|url-status=dead}}</ref> Hardy appeared in four&nbsp;games for the [[2004 Texas Longhorn football team|2004 team]], catching one&nbsp;pass for four&nbsp;yards. He redshirted in 2005<ref name="Hardy charged"/> and returned to the roster for 2006.<ref>{{cite web |url=https://www.espn.com/college-football/player/_/id/162404|title=#23 Myron Hardy|publisher=[[ESPN]]|access-date=September 5, 2007}}</ref>
+
+The police investigated assault allegations against Cedric Griffin and Ramonce Taylor but no charges were filed. The incident allegedly occurred December 10, 2005, near the [[Sixth Street (Austin)|Sixth Street]] entertainment district. The UT athletics department found no reason to discipline the players and they both played in the final game of the season.<ref>{{cite news |url=http://www.statesman.com/sports/content/sports/stories/longhorns/12/18texfoot.html|title=New details emerge in police investigation into UT players|newspaper=[[Austin American-Statesman]]|date=December 18, 2005|author=Plohetski, Tony |access-date=September 5, 2007|archive-url=https://web.archive.org/web/20051220154841/http://www.statesman.com/sports/content/sports/stories/longhorns/12/18texfoot.html |archive-date=December 20, 2005 }}</ref> Also in December, the police announced they were investigating a Longhorn player in a separate incident that occurred in September. This incident allegedly involved [[armed robbery]] with a [[handgun]]. The police did not name the target of the investigation.<ref>{{cite web |url=https://www.espn.com/college-football/news/story?id=2263160|title=Texas cornerback part of assault, robbery probe|publisher=[[ESPN]]|date=December 16, 2005|access-date=September 5, 2007}}</ref>
+
+Three Longhorns, freshman running backs Michael Houston and Jerrell Wilkerson and sophomore defensive back Bobby Tatum, elected to transfer prior to UT's [[bowl game]]. All three were reserve players.<ref>{{cite web |url=https://www.espn.com/college-football/news/story?id=2263106&campaign=rss&source=NCFHeadlines|title=Longhorns' Tatum, Houston, Wilkerson to transfer|publisher=[[ESPN]]|date=December 16, 2005|access-date=September 5, 2007}}</ref>
+
+=== Depth chart ===
+{{CFB Team Depth Chart
+| OScheme       = Pro-Set
+| DScheme       = 4-3
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = Vince Young 
+| QB_Backup     = Matt Nordgren
+| RB1_Starter   = Jamaal Charles <br> Ramonce Taylor
+| RB1_Backup    = Selvin Young <br> Henry Melton 
+| FB_Starter    = Ahmard Hall
+| FB_Backup     = Michael Houston
+| WR1_Starter   = Quan Cosby
+| WR1_Backup    = Nate Jones
+| WR1_Third     = Brian Carter
+| WR1_SchoolName   = FLANKER
+| WR2_Starter   = Limas Sweed
+| WR2_Backup    = Tyrell Gatewood 
+| WR2_Third     = <small>[[Wide receiver|HB]]</small> Billy Pittman 
+| WR2_SchoolName   = SPLIT END
+| TE1_Starter   = David Thomas
+| TE1_Backup    = Neale Tweedie
+| LT_Starter    = Jonathan Scott
+| LT_Backup     = Tony Hills
+| LG_Starter    = Kasey Studdard
+| LG_Backup     = Mike Garcia
+| C_Starter     = Lyle Sendlein 
+| C_Backup      = Dallas Griffin
+| RG_Starter    = Will Allen
+| RG_Backup     = Cedrick Dockery
+| RT_Starter    = Justin Blalock
+| RT_Backup     = William Winston
+<!--Defense-->
+| WLB_Starter  = Rashad Bobino
+| ROLB_Backup   = Drew Kelson
+| WLB_SchoolName    = WILL
+| MLB_Starter  = Aaron Harris
+| MLB_Backup   = Chris Brown
+| MLB_SchoolName    = MIKE
+| SLB_Starter  = Robert Killebrew
+| SLB_Backup   = Eric Foreman
+| SLB_SchoolName    = SAM
+| FS_Starter    = Michael Griffin 
+| FS_Backup     = Marcus Griffin
+| SS_Starter    = Michael Huff
+| SS_Backup     = Matt Melton
+| DB1_Starter   = Tarell Brown <br> Aaron Ross
+| DB1_Backup    = Erick Jackson
+| DB2_Starter   = Cedric Griffin 
+| DB2_Backup    = Brandon Foster
+| RDE_Starter   = Tim Crowder
+| RDE_Backup    = Eric Hall
+| RDT_Starter   = Frank Okam
+| RDT_Backup    = Larry Dibbles
+| LDT_Starter   = Rodrique Wright 
+| LDT_Backup    = Derek Lokey
+| LDE_Starter   = Brian Robison
+| LDE_Backup    = Brian Orakpo 
+| PK_Starter    = David Pino
+| P_Starter     = Richmond McGee
+| Kick_Returner = Ramonce Taylor
+| Punt_Returner = Aaron Ross
+| Long_Snapper  = \
+| ColWidth      = 110
+| Autosize      =
+| RowHeight     =
+| FontSize      = 90
+| Debug         = No
+}}
+
+==Game summaries==
+
+===Louisiana Lafayette===
+{{AFB game box start
+|Title=
+|Visitor=Louisiana-Lafayette
+|V1=3 |V2=0 |V3=0 |V4=0
+|Host='''Texas'''
+|H1=13 |H2=26 |H3=14 |H4=7
+|Date=September 3
+|Location=[[Darrell K Royal–Texas Memorial Stadium]], [[Austin, Texas]]
+|StartTime=7:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Joel Meyers, Dave Lapham, Jim Knox
+|TVStation=[[Fox Sports Networks|FSN]]
+}}
+{{AFB game box end}}
+
+This game marked the second meeting of the Texas Longhorns and the [[University of Louisiana at Lafayette|Louisiana Lafayette]] [[Louisiana–Lafayette Ragin' Cajuns football|Ragin' Cajuns]]. In their first meeting in 2000, UT fell behind 10–0 before quarterback [[Major Applewhite]] entered the game late in the first&nbsp;[[Quarterback controversy|quarter]] and threw for 315&nbsp;yards and 4&nbsp;touchdowns as the Longhorns scored 52&nbsp;unanswered points in a 52–10 victory.<ref name="LL PDF"/>
+
+Prior to [[Kickoff (American football)|kickoff]] of the 2005&nbsp;game, the stadium announcer made an appeal for donations to help those suffering in the aftermath of [[Hurricane Katrina]], which devastated parts of [[Louisiana]] five&nbsp;days previously.<ref>{{cite web|url=http://www.mackbrown-texasfootball.com/000_video/090205.wmv |title=Mack Brown gameday broadcast for Katrina relief |publisher=University of Texas at Austin Department of Athletics |access-date=July 30, 2006 |format=WMV |url-status=dead |archive-url=https://web.archive.org/web/20060217004520/http://www.mackbrown-texasfootball.com/000_video/090205.wmv |archive-date=February 17, 2006 }}</ref> Donations were not accepted at the game because of a policy against official fund-raising.<ref>{{cite news|title=Call to aid Hurricane Katrina Victims |first=Cedric |last=Golden |url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/08/31/call_to_aid_hurricane_katrina_victims.html |newspaper=[[Austin American-Statesman]] |date=August 31, 2005 |access-date=March 29, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929122208/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/08/31/call_to_aid_hurricane_katrina_victims.html |archive-date=September 29, 2007 }}</ref> As the Longhorns entered the field, special teams player Karim Meijer carried a United States flag that was given to the team on Thursday by former Longhorn Nathan Kaspar who flew the flag during [[2003 Invasion of Iraq|missions in southeastern Iraq]].<ref name="the colors">{{cite web|author=Little, Bill |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=41&url_article_id=1462&url_subchannel_id=&change_well_id=2 |title=Bill Little commentary: The colors |publisher=University of Texas at Austin Department of Athletics |date=September 2, 2005 |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20051215111439/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=41&url_article_id=1462&url_subchannel_id=&change_well_id=2 |archive-date=December 15, 2005 }}</ref> For this game only, the Longhorns wore [[throwback uniform]]s furnished by [[Nike, Inc.|Nike]] as a way of honoring the past. The throwback jerseys were similar to jerseys worn during their 1963&nbsp;National Championship season under Coach [[Darrell Royal|Darrell K. Royal]].<ref name="LL PDF">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/2005_ULL_notes.pdf |title=Texas Game Notes – Louisiana Lafayette |access-date=March 14, 2007 |publisher=University of Texas at Austin Department of Athletics |url-status=dead |archive-url=https://web.archive.org/web/20060216174842/http://mackbrown-texasfootball.com/doc_lib/2005_ULL_notes.pdf |archive-date=February 16, 2006 |df=mdy }}</ref><ref name="throwback">{{cite web|url=http://www.bevosports.com/2005/08/18/texas-throwback-unis/ |title=Texas' throwback unis |work=Bevo Sports |access-date=March 14, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070927174151/http://www.bevosports.com/2005/08/18/texas-throwback-unis/ |archive-date=September 27, 2007 |df=mdy }}</ref><ref>{{cite news|url=http://www.mackbrown-texasfootball.com/doc_lib/AAS--Longhorns_to_Wear_Throwbacks.pdf |title=Longhorns will have throwback look in opener – UT football team will wear helmets, jerseys with 1963 look |newspaper=[[Austin American-Statesman]] |author=Golden, Cedric |date=August 18, 2005 |access-date=March 14, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070508121610/http://www.mackbrown-texasfootball.com/doc_lib/AAS--Longhorns_to_Wear_Throwbacks.pdf |archive-date=May 8, 2007 |df=mdy }}</ref> Football's origins in the Northeastern United States have created an expectation that it is a cold-weather sport,<ref>{{cite news|url=http://sfgate.com/cgi-bin/article.cgi?file=/c/a/1995/01/27/MN69472.DTL&type=printable|title=Commence the Countdown|newspaper=[[San Francisco Chronicle]]|author=Caen, Herb|date=January 27, 1995|access-date=August 24, 2007|archive-date=December 4, 2007|archive-url=https://web.archive.org/web/20071204034558/http://www.sfgate.com/cgi-bin/article.cgi?file=/c/a/1995/01/27/MN69472.DTL&type=printable|url-status=dead}}</ref><ref>{{cite news |title=NFL's one-night stand|first=Chris|last=Isidore|url=https://money.cnn.com/2006/02/03/commentary/column_sportsbiz/sportsbiz/index.htm|archive-url=https://web.archive.org/web/20060205054248/http://money.cnn.com/2006/02/03/commentary/column_sportsbiz/sportsbiz/index.htm|url-status=dead|archive-date=February 5, 2006|publisher=[[CNN]]|date=February 3, 2006|access-date=August 24, 2007}}</ref><ref>{{cite web |url=https://www.senate.gov/~schumer/SchumerWebsite/pressroom/press_releases/PR00723.html|archive-url=https://web.archive.org/web/20070901140500/https://www.senate.gov/~schumer/SchumerWebsite/pressroom/press_releases/PR00723.html|archive-date=September 1, 2007|title=Schumer asks the NFL to move Super bowl XXXVI to New York City|author-link=Charles E. Schumer|author=Schumer, Charles E.|publisher=United States Senate|date=September 30, 2001|access-date=August 24, 2007}}</ref><ref>{{cite news |url=http://www.bsatroop17.org/Site/Library/ColdWeatherSurvivalGuide.pdf|title=Cold Weather Survival Guide|publisher=Boy Scouts of America Troop 17|access-date=August 24, 2007|archive-url=https://web.archive.org/web/20070928132337/http://www.bsatroop17.org/Site/Library/ColdWeatherSurvivalGuide.pdf|archive-date=September 28, 2007}}</ref><ref>{{cite news |url=https://www.usatoday.com/sports/football/nfl/2006-01-29-detroit-weather_x.htm|title=Bring on the snow: Detroit embraces cold weather|author=Allen, Kevin|newspaper=[[USA Today]]|date=January 29, 2006|access-date=August 24, 2007}}</ref> but the temperature at kickoff was {{convert|90|F}}<ref name="LL-box"/> which is also the average temperature in Austin for the month of September.<ref>{{cite news |url=http://www.srh.noaa.gov/ewx/html/cli/ausnorm.htm|archive-url=https://web.archive.org/web/20070313191231/http://www.srh.noaa.gov/ewx/html/cli/ausnorm.htm|archive-date=March 13, 2007|title=Austin Climate Summary|publisher=National Oceanic and Atmospheric Administration|access-date=March 14, 2007}}</ref><ref>{{cite news |url=http://www.weather.com/weather/wxclimatology/monthly/graph/USTX0057?from=search|title=Monthly Averages|publisher=Landmark Communications|access-date=March 14, 2007}}</ref>
+
+Texas scored first when [[Selvin Young]] ran the ball in for a [[touchdown]]. The [[extra point]] attempt by [[Richmond McGee]] was [[Field goal (football)#Missed and blocked field goals|no good]]. The Cajuns were able to score three&nbsp;points on a [[field goal (football)|field goal]] by Sean Comiskey making the score Texas 6, Louisiana Lafayette 3.<ref name="LL-box"/> Texas replied with 54&nbsp;unanswered points to win the game 60–3.<ref name="LL-box"/> With the win, Texas improved its record in season-opening games to 93–17–3 and 72–2–2 when they open the year at home. That figure includes 11&nbsp;straight wins and victories in 30&nbsp;of their last 31&nbsp;games at home. Their home record under Mack Brown improved to 39&nbsp;wins and 3&nbsp;losses.<ref name="LL Game Notes">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=1125801940-1275652003&change_well_id=2&url_article_id=1466 |title=Louisiana-Lafayette Game notes |publisher=University of Texas at Austin Department of Athletics |date=September 5, 2005 |access-date=March 14, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071012130506/http://www.mackbrown-texasfootball.com/index.php?s=1125801940-1275652003&change_well_id=2&url_article_id=1466 |archive-date=October 12, 2007 }}</ref>
+
+Several new Longhorn players entered the game. [[Time of possession|True freshman]] running back [[Jamaal Charles]] set the UT [[Rush (American football)|rushing]] record for a debut game with 135&nbsp;yards and a rushing touchdown alongside one&nbsp;[[Reception (American football)|reception]] for 18&nbsp;yards,<ref name="Jamaal-debut">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=1867&url_subchannel_id=&change_well_id=2 |title=Jamaal Charles: Through freshman eyes |publisher=University of Texas at Austin Department of Athletics |author=McLaughlin, Shannon |date=January 3, 2006 |access-date=August 29, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060903083123/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=1867&change_well_id=2 |archive-date=September 3, 2006 }}</ref> after taking over during the game for injured running back [[Selvin Young]].<ref name="LL-Statesman">{{cite news |title=Charles sets Longhorn mark while taking over for injured Selvin Young; 270-pound Melton flashes speed on scoring run|newspaper=[[Austin American-Statesman]]|date=September 4, 2005|author=Golden, Cedric}}</ref> True freshman running back [[Henry Melton]] also saw his first&nbsp;action and scored his first&nbsp;touchdown at the college level.<ref name="LL-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/game01.htm|title=Louisiana-Lafayette vs Texas (Sept 03, 2005)|publisher=University of Texas at Austin Department of Athletics|date=September 3, 2005|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706182206/http://www.mackbrown-texasfootball.com/000_stats/05/game01.htm|archive-date=July 6, 2006}}</ref><ref name="autogenerated9">{{cite news |title=Charles sets Longhorn mark while taking over for injured Selvin Young; 270-pound Melton flashes speed on scoring run|newspaper=[[Austin American-Statesman]]|url=http://statesman.com|date=September 4, 2005|author=Golden, Cedric|access-date=July 30, 2006}}</ref> True freshman Quan Cosby got his first&nbsp;college start, and two&nbsp;other true freshmen (Roy Miller and Aaron Lewis) saw action.<ref name="LL Game Notes"/>
+
+{{Clear}}
+
+===Ohio State===
+{{main|2005 Texas vs. Ohio State football game}}
+[[File:Guadalupe Street After the Texas Beat Ohio State 2005.jpg|right|thumb|200px|After the game, spontaneous celebrations occurred along Guadalupe Street (the "[[Drag (Austin, Texas)|Drag]]") which runs adjacent to the UT campus.]]
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1= 10|V2=3 |V3=3 |V4=9
+|Host=Ohio St
+|H1=0 |H2=16 |H3=6 |H4=0
+|Date=September 10
+|Location=[[Ohio Stadium]], [[Columbus, Ohio]]
+|StartTime=8:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Brent Musburger, Gary Danielson, Jack Arute
+|TVStation=[[ESPN on ABC|ABC]]
+}}
+    {{AFB game box scoring entry |FirstEntry=yes |Quarter=Q1 |Time=10:03 |Team= TEX|Event=David Pino 42 yard field goal |Score= TEX 3–0}}
+    {{AFB game box scoring entry |Quarter=Q1 |Time=1:37 |Team=TEX |Event=Billy Pittman 5 yard pass from [[Vince Young]] (David Pino kick) |Score= TEX 10–0}}
+    {{AFB game box scoring entry |Quarter=Q2 |Time=14:17 |Team=OHST |Event=Josh Huston 47 yard field goal |Score= TEX 10–3}}
+    {{AFB game box scoring entry |Quarter=Q2 |Time=8:11 |Team=OHST |Event=[[Santonio Holmes]] 36 yard pass from [[Troy Smith]] (Josh Huston kick) |Score= Tie 10–10}}
+    {{AFB game box scoring entry |Quarter=Q2 |Time=4:33 |Team=OHST |Event= Josh Huston 36 yard field goal |Score= OHST 13–10}}
+    {{AFB game box scoring entry |Quarter=Q2 |Time=:35 |Team=OHST |Event=Josh Huston 25 yard field goal |Score= OHST 16–10}}
+    {{AFB game box scoring entry |Quarter=Q2 |Time= :02|Team=TEX |Event=David Pino 37 yard field goal |Score= OHST 16–13}}
+    {{AFB game box scoring entry |Quarter=Q3 |Time= 11:46|Team= OHST|Event=Josh Huston 44 yard field goal |Score= OHST 19–13}}
+    {{AFB game box scoring entry |Quarter=Q3 |Time= 7:36|Team=TEX |Event=David Pino 25 yard field goal |Score= OHST 19–16}}
+    {{AFB game box scoring entry |Quarter=Q3 |Time= 5:12|Team=OHST |Event=Josh Huston 26 yard field goal |Score= OHST 22–16}}
+    {{AFB game box scoring entry |Quarter=Q4 |Time= 2:37|Team=TEX |Event=[[Limas Sweed]] 24 yard pass from Vince Young (David Pino kick) |Score=TEX 23–22}}
+    {{AFB game box scoring entry |Quarter=Q4 |Time= :19|Team=TEX |Event= Safety, Troy Smith tackled by Larry Dibbles in end zone |Score= TEX 25–22|LastEntry=yes}}
+{{AFB game box end}}
+
+According to ''[[USA Today]]'', the match-up between the Longhorns and the [[2005 Ohio State Buckeyes football team|Ohio State Buckeyes]] (OSU) was one of the most-anticipated games of the 2005&nbsp;season.<ref name="USA-OSU">{{cite news |url=https://www.usatoday.com/sports/college/football/2005-09-09-whiteside_x.htm|title=Wuerffel says Katrina will not destroy ministry|newspaper=[[USA Today]]|author=Whiteside, Kelly|date=September 9, 2005|access-date=January 17, 2007}}</ref> Teams have become increasingly conservative in scheduling highly ranked non-conference opponents, so a meeting of the number 2 and number 4 teams in the country was unusual this early in the season.<ref name="Early power">{{cite news |url=http://blogs.usatoday.com/oped/2006/09/early_power_gam.html |title=Early power games key to college polls |author=Neuharth, Al |newspaper=[[USA Today]] |access-date=December 14, 2006 |archive-url=https://web.archive.org/web/20070630173158/http://blogs.usatoday.com/oped/2006/09/early_power_gam.html |archive-date=June 30, 2007 |url-status=dead |df=mdy }}</ref> Because of the significance of the game in the national championship race, [[ESPN]] [[College GameDay (football)|College GameDay]] chose the game as the site of its weekly broadcast. The [[American Football Coaches Association]] brought the national championship trophy to the game and displayed it on the field near [[Bevo (mascot)|Bevo]], the UT [[mascot]] (photo below).<ref>{{cite web|url=http://ohiostate.scout.com/2/436826.html|title=Photo Gallery – Pregame Festivities In Pictures|work=College Football News|date=September 11, 2005|access-date=August 20, 2007|url-status=dead|archive-url=https://web.archive.org/web/20071204023524/http://ohiostate.scout.com/2/436826.html|archive-date=December 4, 2007|df=mdy-all}}</ref>
+
+Texas and Ohio State are two of the oldest and "most storied"<ref>{{cite news|url=http://www.iht.com/articles/2005/09/11/sports/college.php |title=College Football: Texas edges Ohio State in historic encounter |work=International Herald Tribune |date=September 11, 2005 |access-date=September 5, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20080605173102/http://www.iht.com/articles/2005/09/11/sports/college.php |archive-date=June 5, 2008 }}</ref><ref name="OSU recap"/> programs in college football, but this game was the first meeting between the two teams.<ref name="OSU recap">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=1485&url_subchannel_id=&change_well_id=2 |title=No. 2 Texas 25, No. 4 Ohio State 22 |author=Russo, Ralph |publisher=University of Texas at Austin Department of Athletics |access-date=December 14, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060813182327/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=1485&url_subchannel_id=&change_well_id=2 |archive-date=August 13, 2006 |df=mdy }}</ref><ref name="OSU-box">{{cite web |url=http://www.ohiostatebuckeyes.com/sports/m-footbl/spec-rel/091105aae.html|date=September 11, 2005|title=Postgame Notes From No. 4 Ohio State vs. No. 2 Texas|publisher=The Ohio State University Department of Athletics|access-date=January 4, 2012}}</ref><ref name="Swagger">{{cite web |url=http://www.mackbrown-texasfootball.com/doc_lib/APswaggerintoohio.pdf|title=Swagger into Ohio|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060903181501/http://www.mackbrown-texasfootball.com/doc_lib/APswaggerintoohio.pdf|archive-date=September 3, 2006}}</ref> For Texas, it meant playing a second [[Big Ten Conference]] "powerhouse"<ref>{{cite web |url=http://search.barnesandnoble.com/booksearch/isbnInquiry.asp?z=y&endeca=1&isbn=074325788X&itm=4|title=Buckeye Madness|publisher=Amazon.com|access-date=April 25, 2007}}</ref><ref>{{cite web |url=http://www.nbcnews.com/id/15750829|archive-url=https://web.archive.org/web/20160114093440/http://www.nbcnews.com/id/15750829/|url-status=dead|archive-date=January 14, 2016|title=Michigan vs. Ohio State: Best game in history|work=[[NBC Sports]]|author=Shuster, David|date=November 20, 2006|access-date=April 25, 2007}}</ref> less than one&nbsp;year after winning the first meeting between Texas and the [[University of Michigan]] at the end of the [[2004 Texas Longhorns football team|2004 season]].<ref name="Early power"/>
+
+The game was played in [[Ohio Stadium]], also known as "The Horseshoe"<ref name="horseshoe">{{cite web |title=Ohio Stadium|publisher=The Ohio State University Department of Athletics|url=http://ohiostatebuckeyes.cstv.com/trads/ohiostadium.html|archive-url=https://web.archive.org/web/20060619213434/http://ohiostatebuckeyes.cstv.com/trads/ohiostadium.html|archive-date=June 19, 2006|url-status=dead|access-date=March 31, 2012}}</ref> or "the Shoe".<ref name="MB-OSU">{{cite news |url=http://www.buckeyextra.com/?story=132929|title=Transcript of Mack Brown's postgame news conference|newspaper=[[The Columbus Dispatch]]|date=September 11, 2005|access-date=January 17, 2007}}</ref> This stadium is notoriously tough for visiting teams, as its large capacity and structural design focus a tremendous amount of crowd noise that can make it difficult for the visiting team to call [[Glossary of American football#A|audibles]] at the [[line of scrimmage]].<ref name="OSU-box" /><ref name="MB-OSU"/><ref name="OSU-noise">{{cite news |title=Too Much Noise|newspaper=[[The New York Times]]|page=B27|date=November 7, 1985|url=https://www.nytimes.com/1985/11/07/sports/sports-people-too-much-noise.html}}</ref>
+
+Texas scored first with a 42-yard field goal, which was a career-long for Longhorn kicker David Pino. A five-yard touchdown pass from Vince Young to Billy Pittman gave the Longhorns a 10–0 lead at the end of the first&nbsp;quarter. The Buckeyes controlled most of the second&nbsp;quarter. Their first&nbsp;score was a 45&nbsp;yd field goal by [[Josh Huston]] followed by a 36-yard touchdown pass from Troy Smith to [[Santonio Holmes]] to tie the score at 10–10. They took the lead with two&nbsp;more field goals from Josh Huston. Texas made a field goal to trim Ohio State's lead to 16–13 at the half. In the third&nbsp;quarter, Texas made one&nbsp;field goal and OSU made two, extending Ohio State's lead to 22–16. In the fourth&nbsp;quarter, Texas regained the lead with a touchdown pass from Young to Limas Sweed. UT's [[Aaron Harris (American football)|Aaron Harris]] [[Quarterback sack|sacked]] OSU's [[Troy Smith]] for a [[safety (American football score)|safety]] and Texas took a three-point lead, which they held when time expired.<ref name="TX v Ohio State"/>
+
+Texas' win, by a score of 25–22,<ref name="OSU-box"/><ref name="TX v Ohio State">{{cite web|url=http://www.mackbrown-texasfootball.com/000_stats/05/ut2.htm#GAME.QCK |title=Texas vs Ohio State (Sep 10, 2005) |publisher=University of Texas at Austin Department of Athletics |date=September 10, 2006 |access-date=March 12, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20061228100119/http://mackbrown-texasfootball.com/000_stats/05/ut2.htm |archive-date=December 28, 2006 }}</ref> was the lowest scoring game Texas would experience all season, both in terms of points scored by Texas and total points. Fourth-ranked OSU became the highest-ranked non-conference opponent the Longhorns had ever beaten at an opponent's home stadium. The previous high came in 1983 when third-ranked Texas pulled off a 20–7 upset versus fifth-ranked [[Auburn Tigers football|Auburn]]. Texas became the first non-conference opponent to beat the Buckeyes in Ohio Stadium since 1990, putting an end to a 36-game home victory string over non-conference opponents. The Longhorns also were the first team to beat the Buckeyes in a night game at The Horseshoe and it was UT's 10th&nbsp;straight victory in a night-game road contest.<ref name="OSU game notes">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=1486&change_well_id=2 |title=Ohio State Game Notes |publisher=University of Texas at Austin Department of Athletics |date=September 11, 2005 |access-date=December 14, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060219150736/http://mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=1486&change_well_id=2 |archive-date=February 19, 2006 }}</ref> [[ESPN]] and ''College Football Rivals'' each named the game one of the best football games of the season.<ref name="best of the best">{{cite web |url=https://www.espn.com/college-football/preview05/news/story?id=2145079&CMP=OTC-DT9705204233|title=The best of the best for the '05 season|date=August 28, 2005 |publisher=[[ESPN]]|access-date=December 12, 2006}}</ref><ref name="revenge games">{{cite web|url=http://collegefootball.rivals.com/content.asp?SID=1144&CID=577469 |title=Top revenge games to watch for in 2006 |author=McClellan, Bob |date=August 30, 2006 |access-date=December 12, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20061021234924/http://collegefootball.rivals.com/content.asp?SID=1144&CID=577469 |archive-date=October 21, 2006 }}</ref>
+
+{{Clear}}
+
+===Rice===
+{{AFB game box start
+|Title=
+|Visitor=Rice
+|V1=0 |V2=0 |V3=3 |V4=7
+|Host='''Texas'''
+|H1=14 |H2=28 |H3=9|H4=0
+|Date=September 17
+|Location=Darrell K Royal–Texas Memorial Stadium, Austin, Texas
+|StartTime=7:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Joel Meyers, Dave Lapham, Jim Knox
+|TVStation=FSN
+}}
+{{AFB game box end}}
+
+The [[Rice Owls]] and Texas met in 2005&nbsp;for the 88th&nbsp;time. Texas held a 65–21–1&nbsp;lead in the series, which began in 1914. For the Longhorns this series ranks fourth in number of games played, behind Texas A&M, Oklahoma, and Baylor.<ref name="Rice Game Week">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/2005_Rice_notes.pdf |title=Game Week |publisher=University of Texas at Austin Department of Athletics |date=September 2006 |access-date=January 2, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20060219135328/http://mackbrown-texasfootball.com/doc_lib/2005_Rice_notes.pdf |archive-date=February 19, 2006 |df=mdy }}</ref> The two schools were once conference foes in the [[Southwest Conference]]<ref name="Texas-Almanac">{{cite web|url=https://texasalmanac.com/topics/sports/look-back-southwest-conference|title=A Look Back at the Southwest Conference|work=Texas Almanac|access-date=July 4, 2018}}</ref><ref name="HTO-SWC">{{cite web |url=http://www.tshaonline.org/handbook/online/articles/xns02 |title=Southwest Conference |work=Handbook of Texas Online |access-date=July 30, 2006 |archive-url=https://web.archive.org/web/20091218011057/http://www.tshaonline.org/handbook/online/articles/SS/xns2.html |archive-date=December 18, 2009 |url-status=live |df=mdy }}</ref> and have maintained a rivalry despite the fact that Texas enjoys a sizable lead in the series.<ref name="All-time-vs">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |title=All-Time Records vs. Opponents |publisher=University of Texas at Austin Department of Athletics |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070426101811/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |archive-date=April 26, 2007 |df=mdy }}</ref> President [[John F. Kennedy]] alluded to the lopsidedness of the rivalry in his 1962 speech on America's space program: "But why, some say, the Moon? ... And they may well ask why climb the highest mountain. Why, 35 years ago, fly the Atlantic? Why does Rice play Texas?&nbsp;... We choose to go to the Moon&nbsp;... and do the other things, not because they are easy, but because they are hard."<ref name="moon">{{cite web |url=http://webcast.rice.edu/speeches/19620912kennedy.html|title=President John F. Kennedy – The Space Effort|publisher=Rice University|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060613002517/http://webcast.rice.edu/speeches/19620912kennedy.html|archive-date=June 13, 2006}} Read the full speech at [[s:We choose to go to the moon|WikiSource]].</ref> In addition to continuing a traditional rivalry, playing Rice in a [[Glossary of American football#H|home and away]] series allows for Texas to play games in [[Houston]], Texas, an important recruiting base for UT,<ref name="Recruiting">{{cite news |title=UT signs 25 players, including three of state's top four|url=http://www.statesman.com/horns/content/sports/stories/longhorns/02/1utsignweb.html|newspaper=[[Austin American-Statesman]]|date=February 1, 2006|access-date=September 5, 2010|archive-url=https://web.archive.org/web/20060502165028/http://www.statesman.com/horns/content/sports/stories/longhorns/02/1utsignweb.html|archive-date=May 2, 2006}}</ref> which has a significant [[Texas Exes]] alumni population.<ref name="Houston Exes">{{cite web |url=http://www.texasexes.com/Exes_are.htm|title=The Texas Exes Houston Chapter are|work=Texas Exes Houston Chapter|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20080531034003/http://www.texasexes.com/Exes_are.htm|archive-date=May 31, 2008|url-status=dead}}</ref>
+
+The Horns took [[Pancake blocks|possession]] of the ball to start the game and used less than two minutes in scoring on a 25-yard carry by Jamaal Charles. Rice advanced to the Texas&nbsp;43-yard line before punting the ball to Texas' one-yard line, forcing the Longhorns to start from inside their own [[end zone]]. UT drove the ball 99&nbsp;yards in seven&nbsp;plays for a second&nbsp;touchdown. With four&nbsp;seconds left in the first quarter, Vince Young threw a pass that was [[intercepted]] by Ja'Corey Shepherd at the UT&nbsp;20-yard line. Rice lost yardage on their possession and failed to [[Fourth down|convert on fourth down]] so they [[Time of possession|turned the ball over on downs]]. The rest of the first-half scoring was dominated by the Longhorns as they scored four more touchdowns to take a 42–0 lead. The Owls had four–more possessions in the second–quarter but never advanced the ball past their own 30-yard line.<ref name="Rice-box"/>
+
+In the second half, each team scored one&nbsp;field goal and one touchdown, although Texas missed their [[extra point]] so they won the game 51–10. UT's [[Jamaal Charles]] ran for 189&nbsp;yards and three touchdowns on 16&nbsp;carries in his first start for the Longhorns.<ref name="Rice-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut3.htm|title=RICE vs Texas (Sep 17, 2005)|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181647/http://www.mackbrown-texasfootball.com/000_stats/05/ut3.htm|archive-date=July 6, 2006}}</ref><ref name="Rice-tripped">{{cite web |url=http://riceowls.cstv.com/sports/m-footbl/recaps/091705aab.html|title=Rice Tripped Up By No. 2 Texas, 51–10 – The Owls return to action on September 24 when they host Navy|publisher=Rice University Department of Athletics|date=September 17, 2006|access-date=March 13, 2007|archive-url=https://web.archive.org/web/20070221185426/http://riceowls.cstv.com/sports/m-footbl/recaps/091705aab.html|archive-date=February 21, 2007}}</ref> After the game, Charles said that his goal was to rush for 200&nbsp;yards each game but that he was not disappointed to fall short of 200&nbsp;yards rushing because he hit his goal of rushing for three&nbsp;touchdowns.<ref name="Rice-tripped"/>
+
+{{Clear}}
+
+===Missouri===
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1= 14|V2= 10|V3=13 |V4=14
+|Host=Missouri
+|H1=13 |H2=0 |H3=0 |H4=7
+|Date=October 1
+|Location=[[Faurot Field]], [[Columbia, Missouri]]
+|StartTime=12:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Gary Thorne, Ed Cunningham, Mark Morgan
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+Sportscasters touted the contest with the [[Missouri Tigers]] as a showcase between of the two best [[Glossary of American football#D|dual-threat quarterbacks]] playing in college football, pitting Missouri quarterback [[Brad Smith (American football, born 1983)|Brad Smith]] against Vince Young of Texas.<ref name="Hot stuff">{{cite magazine |url=http://sportsillustrated.cnn.com/2005/writers/john_walters/09/30/weekend.pickoff/index.html|title=Hot Stuff|magazine=[[Sports Illustrated]]|publisher=Time Warner|date=September 30, 2006|author=Walters, John|access-date=December 14, 2006|archive-url=https://web.archive.org/web/20070102215423/http://sportsillustrated.cnn.com/2005/writers/john_walters/09/30/weekend.pickoff/index.html|archive-date=January 2, 2007}}</ref><ref name="feet up">{{cite news |title=Putting their feet up: NFL unwilling to build offenses around fleet QBs|newspaper=[[Columbia Daily Tribune]]|date=May 17, 2006|author=Matter, Dave}}</ref> The two players combined for 582&nbsp;yards total offense. Both Young and Smith led their respective team in rushing yards. Young had 108&nbsp;rushing yards while Smith had 57. Young had 236&nbsp;passing yards compared to Smith's 181.<ref name="Missouri-box"/>
+
+The Longhorns and the Tigers each scored two&nbsp;touchdowns in the first&nbsp;quarter, though Missouri missed an extra point to let Texas take a 14–13 lead. Texas scored another touchdown and a field goal to make a 24–13 lead at halftime. In the second&nbsp;half, Texas scored four&nbsp;more touchdowns, missing one&nbsp;extra point to increase their lead to 51–13. Missouri was scoreless for 40&nbsp;minutes of play until they scored a touchdown with 3:54 left to play; it was their only score of the second&nbsp;half. Texas won the game 51–20<ref name="Missouri-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut4.htm|title=Texas vs Missouri Tigers|date=October 1, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181702/http://www.mackbrown-texasfootball.com/000_stats/05/ut4.htm|archive-date=July 6, 2006}}</ref> to extend its series lead over Missouri to 15–5.<ref name="All-time-vs"/>
+
+{{Clear}}
+
+===Oklahoma===
+[[File:2005 Red River Shootout cropped.jpg|right|thumb|2005 Red River Shootout – fourth quarter]]
+{{AFB game box start
+|Title=
+|Visitor=Oklahoma
+|V1=6 |V2=0 |V3=0 |V4=6
+|Host='''Texas'''
+|H1=14 |H2=10 |H3=7 |H4=14
+|Date=October 8
+|Location=[[Cotton Bowl (stadium)|Cotton Bowl]], [[Dallas, Texas]]
+|StartTime=1:00 p.m.
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Keith Jackson, Dan Fouts, Todd Harris
+|TVStation=ABC
+}}
+*'''Source:''' [https://web.archive.org/web/20090319062825/http://espn.go.com/ncf/recap?gameId=252810251 ESPN]
+    {{AFB game box scoring entry |FirstEntry=yes |Quarter=1 |Time=9:04 |Team=TEX |Event=[[Ramonce Taylor]] 15-yard pass from [[Vince Young]] (David Pino kick) |Score= TEX 7-0}}
+    {{AFB game box scoring entry |Quarter=1 |Time=4:16 |Team=OKLA |Event=[[Garrett Hartley]] 52-yard field goal |Score= TEX 7-3}}
+    {{AFB game box scoring entry |Quarter=1 |Time=1:31 |Team=OKLA |Event=Garrett Hartley 26-yard field goal |Score= TEX 7-6}}
+    {{AFB game box scoring entry |Quarter=1 |Time=1:18 |Team=TEX |Event=[[Jamaal Charles]] 80-yard run (David Pino kick) |Score= TEX 14-6}}
+    {{AFB game box scoring entry |Quarter=2 |Time=3:46 |Team=TEX |Event=David Pino 37-yard field goal |Score= TEX 17-6}}
+    {{AFB game box scoring entry |Quarter=2 |Time=0:17 |Team=TEX |Event=[[Billy Pittman]] 64-yard pass from Vince Young (David Pino kick) |Score= TEX 24-6}}
+    {{AFB game box scoring entry |Quarter=3 |Time=5:26 |Team=TEX |Event=Billy Pittman 27-yard pass from Vince Young (David Pino kick) |Score=TEX 31-6}}
+    {{AFB game box scoring entry |Quarter=4 |Time=13:06 |Team=TEX |Event=[[Selvin Young]] 5-yard run (David Pino kick) |Score= TEX 38-6}}
+    {{AFB game box scoring entry |Quarter=4 |Time=11:35 |Team=OKLA |Event=[[Joe Jon Finley]] 15-yard pass from [[Rhett Bomar]] (pass failed) |Score= TEX 38-12}}
+    {{AFB game box scoring entry |Quarter=4 |Time=7:41 |Team=TEX |Event=[[Rodrique Wright]] 67-yard fumble return (David Pino kick) |Score=TEX 45-12 |LastEntry=yes}}
+{{AFB game box end}}
+
+Football fans consider the annual game between Texas and the [[Oklahoma Sooners football|Oklahoma Sooners]] (OU) one of the greatest rivalries games in all of college sports.<ref name="coach-rivals">{{cite news |url=http://www.dallasnews.com/sharedcontent/dws/spt/colleges/redrivershootout/texas/stories/100705dnspofbwnewrivalrylede.1c8619ce.html|title=UT-OU: Best Rivalry?|newspaper=[[The Dallas Morning News]]|author=Davis, Brian|date=October 7, 2005|access-date=July 11, 2006|archive-url=https://web.archive.org/web/20070930031446/http://www.dallasnews.com/sharedcontent/dws/spt/colleges/redrivershootout/texas/stories/100705dnspofbwnewrivalrylede.1c8619ce.html|archive-date=September 30, 2007|url-status=dead}}</ref><ref>{{cite book |last=Bradley|first=Michael|title=Big Games – College Football's Greatest Rivalries|year=2006|publisher=Potomac Books|location=Dulles, Virginia|pages=ix, 71–103 |isbn=978-1-57488-908-6 }}</ref> Though officially called the Red River Rivalry,<ref name="SBC">{{cite web |url=http://www.sbc.com/gen/press-room?pid=4800&cdvn=news&newsarticleid=21762|title=SBC Companies Extend Sponsorship with Universities of Oklahoma and Texas for the SBC Red River Rivalry|publisher=Southwestern Bell|access-date=July 11, 2006}}</ref> it remains better known by its traditional name, the [[Red River Shootout]]; the 2005 match-up was the 100th in the series.<ref name="Michigan-tradition">{{cite news |url=http://www.michigandaily.com/media/storage/paper851/news/2004/11/02/Opinioneditorials/From-The.Daily.Adhering.To.Tradition-1426377.shtml?norewrite200607111727&sourcedomain=www.michigandaily.com|archive-url=https://web.archive.org/web/20070930201144/http://www.michigandaily.com/media/storage/paper851/news/2004/11/02/Opinioneditorials/From-The.Daily.Adhering.To.Tradition-1426377.shtml?norewrite200607111727&sourcedomain=www.michigandaily.com|archive-date=September 30, 2007|title=From the Daily:Adhering to tradition – SBC Sponsor Threatened Game's Integrity|newspaper=[[The Michigan Daily]]|publisher=University of Michigan|date=July 10, 2006|access-date=July 11, 2006}}</ref><ref name="thirteen or less">{{cite news |url=http://www.chron.com/sports/college-football/article/Defense-s-goal-for-UT-is-13-points-or-less-1952396.php|title=Defense's goal is 13 points or less|author=Duarte, Joseph|newspaper=[[Houston Chronicle]]|date=August 11, 2005|access-date=July 11, 2006}}</ref>
+
+Since 1912 the teams have played the game at the [[Cotton Bowl (stadium)|Cotton Bowl]] stadium in [[Dallas]], Texas, amid the atmosphere of the adjacent [[Texas State Fair]].<ref name="football_feuds">{{cite book |last1=Rappoport|first1=Ken|last2=Wilner|first2=Barry|title=Football Feuds: The Greatest College Football Rivalries|publisher=Globe Pequot|year=2007|page=69|url=https://books.google.com/books?id=jpehWR53e7AC&pg=PA69|isbn=9781599210148}}</ref> This is unusual because most college football games alternate between the opponents home stadiums. Dallas was chosen as the neutral site because it is approximately halfway between the two schools. The stadium is divided down the 50-yard line, with half of the stadium predominantly clad in the crimson and cream colors of Oklahoma, and the other half mostly wearing the [[burnt orange]] and white of Texas.<ref name="Traditions">{{cite web|title=Traditions: Texas-Oklahoma |url=http://msn.foxsports.com/collegefootball/story/TRADITIONS%253A-Texas-Oklahoma |archive-url=https://archive.today/20130123111541/http://msn.foxsports.com/collegefootball/story/TRADITIONS%253A-Texas-Oklahoma |url-status=dead |archive-date=January 23, 2013 |work=[[Fox Sports (USA)|Fox Sports]] |access-date=April 17, 2007 }}</ref><ref name="OU game week">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/2005_Oklahoma_notes.pdf |title=Game Week |publisher=University of Texas at Austin Department of Athletics |access-date=December 14, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060219135621/http://mackbrown-texasfootball.com/doc_lib/2005_Oklahoma_notes.pdf |archive-date=February 19, 2006 }}</ref>
+
+The game frequently has implications for the conference and national championship races. Since 1945, at least one of the teams was ranked among the top 25&nbsp;teams in the nation coming into 60 out of 65&nbsp;games. Prior to the 2005&nbsp;game, Texas held an advantage in the all-time series 55–39–5, which included a 43–35–4 edge in Dallas, but Oklahoma had won the 5&nbsp;previous games, including the two worst losses ever for a Texas team in the series.<ref name="Sooner-stats">{{cite web|url=http://soonerstats.com/football/series/details.cfm?OppID=7 |title=OU-Texas Football Series |work=Sooner Stats |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20071008100231/http://soonerstats.com/football/series/details.cfm?OppID=7 |archive-date=October 8, 2007 }}</ref> Those losses had helped build a reputation that Mack Brown was not capable of winning in "Big Games".<ref name="road to Rose clear">{{cite news |url=http://media.www.michigandaily.com/media/storage/paper851/news/2005/10/13/Sports/Longhorns.Road.To.The.Rose.Bowl.Is.Clear-1432097.shtml?sourcedomain=www.michigandaily.com&MIIHost=media.collegepublisher.com|title=Longhorns' road to the Rose Bowl is clear|first1=John|last1=Geise|first2=Kia|last2=Hamadanch|newspaper=[[The Michigan Daily]]|publisher=University of Michigan|date=October 13, 2005|access-date=January 17, 2007|archive-url=https://web.archive.org/web/20070930201135/http://media.www.michigandaily.com/media/storage/paper851/news/2005/10/13/Sports/Longhorns.Road.To.The.Rose.Bowl.Is.Clear-1432097.shtml?sourcedomain=www.michigandaily.com&MIIHost=media.collegepublisher.com|archive-date=September 30, 2007|url-status=dead}}</ref><ref name="USA-OSU"/><ref name="MB-OSU"/><ref name="coaching debate">{{cite web |url=http://www.coversexperts.com/includes/article_ce.aspx?ce=20087&ur=6367|archive-url=https://archive.today/20130102075200/http://www.coversexperts.com/includes/article_ce.aspx?ce=20087&ur=6367|url-status=dead|archive-date=January 2, 2013|title=The Great Coaching Debate|author=Sevransky, Ted|work=Covers Experts|publisher=SportsDirect Inc|access-date=January 17, 2007}}</ref><ref name="TOTK">{{cite news |url=http://sportsbytes.net/article.asp?articleid=75234|title=Coach Catharsis|author=Flint, Ross|work=TOTK|date=January 5, 2006|access-date=January 17, 2007|archive-url=https://web.archive.org/web/20070927045310/http://sportsbytes.net/article.asp?articleid=75234|archive-date=September 27, 2007}}</ref> Four times during those five years, Texas' loss to Oklahoma prevented them from playing in the Big 12 Conference Championship Game.<ref name="full plate">{{cite news |url=https://www.usatoday.com/sports/college/columnist/weekendforecast/2005-10-05-column_x.htm |title=Full plate of Big 12, SEC showdowns worth feasting on|newspaper=[[USA Today]]|author=Smith, Erick|date=October 5, 2005|access-date=January 17, 2007}}</ref> One of these two teams appeared in four of the nine BCS national championship games from 1999 to 2007.<ref>{{cite web |url=http://www.bcsfootball.org/bcsfb/timeline|title=BCS, Alliance & Coalition Games Year-by-Year|publisher=The National Football Foundation & College Hall of Fame, Inc|access-date=August 29, 2007|archive-url=https://web.archive.org/web/20070815235347/http://www.bcsfootball.org/bcsfb/timeline|archive-date=August 15, 2007}}</ref>
+
+The Longhorns scored first with a touchdown pass from Vince Young to Ramonce Taylor; this was the first time for Texas to lead Oklahoma since 2002 and Texas' first passing touchdown against Oklahoma since 2000.<ref name="OU Game Notes">{{cite web |url=http://www.soonersports.com/ViewArticle.dbml?ATCLID=201725|archive-url=https://web.archive.org/web/20131109004207/http://www.soonersports.com/ViewArticle.dbml?ATCLID=201725 |archive-date=November 9, 2013 |title=Oklahoma Sooners – Game Notes|publisher=University of Oklahoma Department of Intercollegiate Athletics|date=October 8, 2005|access-date=August 29, 2007}}</ref> The Sooners' Garrett Hartley answered with a 52-yard field goal, the longest of his college career, and a 9-yard field goal. Longhorn Jamaal Charles scored next on an 80-yard touchdown run. UT then scored with a 38-yard field goal by Richmond McGee and a 64-yard long bomb from Young to Billy Pittman just before halftime, giving Texas a 24–6 lead at the half. UT made the only score of the third&nbsp;quarter: a 27-yard touchdown pass from Young to Pittman. In the fourth&nbsp;quarter UT scored two&nbsp;touchdowns while OU scored one.<ref name="OU-box"/>
+
+UT was favored by 14&nbsp;points<ref name="pass credit">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/10/07/Sports/Brown.Ready.To.Pass.Credit.Rather.Than.Take.Blame-1013647.shtml?sourcedomain=www.dailytexanonline.com&MIIHost=media.collegepublisher.com|title=Brown ready to pass credit rather than take blame – Players insist Brown shoulders too much burden for OU losses|author=Veyhl, Jack |newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=October 7, 2005|access-date=January 17, 2007|archive-url=https://web.archive.org/web/20070930201225/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/10/07/Sports/Brown.Ready.To.Pass.Credit.Rather.Than.Take.Blame-1013647.shtml?sourcedomain=www.dailytexanonline.com&MIIHost=media.collegepublisher.com|archive-date=September 30, 2007}}</ref><ref name="TX-CU">{{cite web|url=https://sports.yahoo.com/ncaaf/preview?gid=200510150083 |title=(24) Colorado – (2) Texas |work=[[Yahoo! Sports]] |date=October 15, 2005 |access-date=January 17, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20051218052712/http://sports.yahoo.com/ncaaf/preview?gid=200510150083 |archive-date=December 18, 2005 }}</ref> and won the game by 33 points,<ref name="OU-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut5.htm|title=Oklahoma vs Texas|date=October 8, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=August 29, 2007|archive-url=https://web.archive.org/web/20070926225309/http://www.mackbrown-texasfootball.com/000_stats/05/ut5.htm|archive-date=September 26, 2007}}</ref> tying the biggest margin of victory for the Longhorns in the history of the rivalry, a 40–7 victory in 1941. The game also marked the sixth time the Longhorns entered the contest ranked second nationally; they have won all six.<ref name="OU game week"/> With the win, Texas started their season 5–0 for the first time since 1983.<ref name="Colorado Game Week"/>
+
+{{Clear}}
+
+===Colorado===
+{{AFB game box start
+|Title=
+|Visitor=Colorado
+|V1=0 |V2=10 |V3= 0|V4=7
+|Host='''Texas'''
+|H1=14 |H2=21 |H3=0 |H4=7
+|Date=October 15
+|Location=Darrell K Royal-Memorial Stadium, Austin, Texas
+|StartTime=3:30
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Mike Tirico, Tim Brant, Suzy Shuster
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+Of all the teams on Texas regular season schedule, [[Colorado Buffaloes football|Colorado]] had the best historical record against Texas up to the start of the season. The all-time record was tied at 7–7, and the record since the formation of the Big 12 conference was tied at 3–3.<ref name="Colorado Game Week">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/2005_Colorado_release.pdf |title=Game Week |publisher=University of Texas at Austin Department of Athletics |date=October 8, 2005 |access-date=December 14, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20080414153137/http://www.mackbrown-texasfootball.com/doc_lib/2005_Colorado_release.pdf |archive-date=April 14, 2008 }}</ref> Texas established a lead early in the game and never lost it; they led 35–10 at halftime and defeated the [[2005 Colorado Buffaloes football team|2005 Colorado team]] by a final score of 42–17.<ref name="Colorado-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut6.htm|title=Colorado vs Texas|date=October 15, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181727/http://www.mackbrown-texasfootball.com/000_stats/05/ut6.htm|archive-date=July 6, 2006}}</ref>
+
+Texas scored touchdowns on all five of their first&nbsp;half possessions; these included three&nbsp;rushing touchdowns by Vince Young, one&nbsp;rushing touchdown by Selvin Young, and one&nbsp;touchdown pass from Vince Young to Limas Sweed. Colorado was scoreless in the first quarter. In the second&nbsp;quarter they scored with a 48-yard field goal by [[Mason Crosby]] and a touchdown pass from [[Joel Klatt]] to Evan Judge. After neither team scored in the third&nbsp;quarter, each team completed one&nbsp;touchdown pass in the final&nbsp;period.<ref name="Colorado-box"/>
+
+Vince Young had the best statistical performance of his career to date, completing 25 of 29&nbsp;passing attempts for 336&nbsp;yards and two passing touchdowns in addition to 58&nbsp;yards rushing and 3&nbsp;rushing touchdowns.<ref name="autogenerated4">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut6.htm|title=Colorado vs Texas (Oct 15, 2005)|publisher=University of Texas at Austin Department of Athletics|date=October 15, 2005|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181727/http://www.mackbrown-texasfootball.com/000_stats/05/ut6.htm|archive-date=July 6, 2006}}</ref> His 86.2%&nbsp;completion percentage set a new single-game record for UT, breaking his previous record of 85.7%&nbsp;set against Oklahoma State in 2004. After the game, Colorado Head Coach [[Gary Barnett]] said of Young's passing performance, "We can't do that in practice against air."<ref name="Barnett-air"/> meaning that his team would not have been able to complete 86.2%&nbsp;of their passes even if playing unopposed.<ref name="Barnett-air">{{cite news |url=http://www.dallasnews.com/s/dws/nwsltr/sports/ut/stories/120205dnspoutletter.2db1bd29.html|title=Promising Young delivers|date=December 14, 2005|access-date=July 30, 2006|newspaper=[[The Dallas Morning News]]|archive-url=https://web.archive.org/web/20051213012155/http://www.dallasnews.com/s/dws/nwsltr/sports/ut/stories/120205dnspoutletter.2db1bd29.html|archive-date=December 13, 2005|url-status=dead}}</ref>
+[[File:Memorial Stadium Pano.jpg|center|700px|thumb|Colorado at Texas]]
+
+{{Clear}}
+
+===Texas Tech===
+{{See also|2005 Texas Tech Red Raiders football team|Texas–Texas Tech football rivalry}}
+[[File:Hook em Horns in the 2005 Big 12 college football championship game.JPG|right|thumb|A fan gives the [[Hook 'em Horns]] sign. The 2005 season marked the 50th anniversary of the hand sign, one of the most widely recognized hand signs in college sports.<ref>{{cite news |author=Clark, Noelene|date=October 21, 2005|url=http://www.dailytexanonline.com/news/2005/10/21/TopStories/50.Years.Of.hook.em.Horns-1029452.shtml|title=50 years of 'Hook 'em Horns' – Hand-sign creator to emcee anniversary event with other cheerleading alumni|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|access-date=September 5, 2010|archive-url=https://web.archive.org/web/20060520014956/http://www.dailytexanonline.com/media/paper410/news/2005/10/21/TopStories/50.Years.Of.hook.em.Horns-1029452.shtml|archive-date=May 20, 2006}}</ref>]]
+{{AFB game box start
+|Title=
+|Visitor=Texas Tech
+|V1= 7|V2= 3|V3=7 |V4=0
+|Host='''Texas'''
+|H1= 10|H2=21 |H3=14 |H4=7
+|Date=October 22
+|Location=Darrell K Royal–Texas Memorial Stadium, Austin, Texas
+|StartTime=3:30
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Brent Musburger, Gary Danielson, Jack Arute
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+The [[Texas Tech Red Raiders]] came into the game undefeated and ranked number 10 in the nation with hopes of beating Texas, winning out the season, and playing for a national championship.<ref>{{cite web|url=http://texastech.cstv.com/sports/m-footbl/spec-rel/101705aaa.html |title=Red Raiders Face Texas In Top-10 Showdown |publisher=Texas Tech University Department of Athletics |date=October 17, 2005 |access-date=August 17, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071101045910/http://texastech.cstv.com/sports/m-footbl/spec-rel/101705aaa.html |archive-date=November 1, 2007 }}</ref>
+
+The Longhorns scored a field goal on their first&nbsp;possession and Texas Tech answered with a touchdown pass by [[Cody Hodges]]. Texas regained the lead when Henry Melton rushed for a touchdown. In the second&nbsp;quarter, the Red Raiders tied up the game with a field goal before Texas regained the lead with two&nbsp;touchdown runs by Selvin Young and a touchdown pass to Billy Pittman. In the third&nbsp;quarter, the Longhorns extended their lead with two&nbsp;touchdowns to one by Texas Tech. Texas' seventh&nbsp;touchdown came with 6:30 left in the game and it was the last points scored in the game.<ref name="Tech-box"/>
+
+Texas won the game 52–17<ref name="Tech-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut7.htm|title=Texas Tech vs Texas|date=October 22, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181739/http://www.mackbrown-texasfootball.com/000_stats/05/ut7.htm|archive-date=July 6, 2006}}</ref> and moved into first place in the [[Bowl Championship Series]] (BCS) standings for the first time since they were implemented in 1998. The BCS formula took into account [[Bowl Championship Series#Rankings|strength of schedule]] so that teams received more credit for beating stronger opponents. This allowed Texas to advance in the rankings since they beat an unbeaten team while [[University of Southern California]], who previously held the number&nbsp;one spot, beat Washington, a 1–6 team.<ref name="BCS Standings"/>
+
+The week following the Texas Tech game Vince Young said he still planned to return for his senior season in 2006. Young, a candidate for the [[Heisman Trophy]], also apologized for striking the "Heisman pose" during the win over Texas Tech; this had been viewed as an immodest indiscretion.<ref>{{cite news|url=http://www.fanblogs.com/texas/005990.php|title=Vince Young, "I plan on coming back"|newspaper=[[The Dallas Morning News]]|date=October 25, 2005|access-date=March 30, 2007|archive-date=March 19, 2006|archive-url=https://web.archive.org/web/20060319081651/http://www.fanblogs.com/texas/005990.php|url-status=dead}}</ref>
+
+{{Clear}}
+
+===Oklahoma State===
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1= 9|V2= 3|V3= 22|V4=13
+|Host=Oklahoma St
+|H1=21 |H2=7 |H3=0 |H4=0
+|Date=October 29
+|Location=[[Boone Pickens Stadium]], [[Stillwater, Oklahoma]]
+|StartTime=7:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Ron Thulin, Charles Davis, Craig Sager
+|TVStation=[[TBS (U.S. TV channel)|TBS]]
+}}
+{{AFB game box end}}
+
+Texas place at the top of the BCS rankings lasted only one week. On October 29, 2005, Texas initially trailed but rallied to beat an [[Oklahoma State Cowboys]] team that had held a losing record through the season so far.<ref name="OkSU-box"/> Texas retained the top spot in the computer rankings, but not by enough to stay ahead of USC in the overall BCS standings.<ref name="BCS Standings">{{cite web |title=2005 Bowl Championship Series Standings|url=http://www.bcsfootball.org/files/bcs-2005.pdf|archive-url=https://web.archive.org/web/20060819231914/http://www.bcsfootball.org/files/bcs-2005.pdf|archive-date=August 19, 2006|publisher=The National Football Foundation & College Hall of Fame, Inc|access-date=July 20, 2006}}</ref>
+
+Oklahoma State scored first, with a surprising 48&nbsp;yard pass from Al Pena to D'Juan Woods. The Cowboys had lined up tight on 4th and inches as if trying a short, power run, but faked that play and threw a deep pass instead, catching the Longhorn defense off-guard. Texas replied with a touchdown pass from Young to Thomas, but David Pino missed the extra point, allowing the Cowboys to retain the lead. Oklahoma State scored another touchdown and Texas completed a field goal to make the score 21–9 at the end of the first&nbsp;quarter. The Cowboys scored one touchdown in the second&nbsp;quarter off of a pass that was deflected by Texas, and Texas made a field goal near the end to cut into the lead, leaving Oklahoma State ahead 28–12 at halftime. The second&nbsp;half was dominated by Texas as they scored five&nbsp;unanswered touchdowns to win the game. The scores consisted of two&nbsp;rushing touchdowns by Vince Young, two&nbsp;rushing touchdowns by Ramonce Taylor, and a 21-yard touchdown pass to Neale Tweedie.<ref name="OkSU-box"/>
+
+Despite Oklahoma State's 0–4&nbsp;start to conference play, they led Texas the entire first half, including a lead of as much as nineteen&nbsp;points. It was the third&nbsp;straight year that Texas trailed Oklahoma State at halftime and came from behind to win by a sizable margin (47–28). Vince Young set a school record for total yards in one game with 506&nbsp;yards (239&nbsp;passing, 267&nbsp;rushing).<ref name="OkSU-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut8.htm|title=Texas vs Oklahoma State|date=October 29, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181752/http://www.mackbrown-texasfootball.com/000_stats/05/ut8.htm|archive-date=July 6, 2006}}</ref> Young also became one of only seven&nbsp;players in NCAA history to have accumulated over 200&nbsp;yards rushing and 200&nbsp;yards passing in a single&nbsp;game.<ref name="NCAA record book"/> Over the past three&nbsp;meetings between the two&nbsp;schools (2003–2005), the Longhorns outscored the Cowboys by a combined second-half score of 118–0.<ref name="all-time results">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2 |title=All-Time Results |publisher=University of Texas at Austin Department of Athletics |date=December 30, 2006 |access-date=March 30, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20060511231552/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2 |archive-date=May 11, 2006 }}</ref>
+
+[[TBS (U.S. TV channel)|TBS]] announced that the Longhorns' come-from-behind victory scored a record [[Audience measurement|viewership]] rating of 1.927&nbsp;million&nbsp;viewers. This represented a 21&nbsp;percent increase over the previous TBS network record for [[USC Trojans football|Southern California]] vs. [[Stanford Cardinal|Stanford]] in 2004.<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/01/longhorns_a_hit_on_tbs.html |title=Longhorns a hit on TBS |date=November 1, 2005 |newspaper=[[Austin American-Statesman]] |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929122051/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/01/longhorns_a_hit_on_tbs.html |archive-date=September 29, 2007 }}</ref>
+
+{{Clear}}
+
+===Baylor===
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1=6 |V2=21 |V3=21 |V4=14
+|Host=Baylor
+|H1=0 |H2=0 |H3=0 |H4=0
+|Date=November 5
+|Location=[[Floyd Casey Stadium]], [[Waco, Texas]]
+|StartTime=12:30
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Joel Meyers, Dave Lapham, John Rhadigan
+|TVStation=FSN
+}}
+{{AFB game box end}}
+
+The Longhorns first played the [[Baylor Bears]] in 1901 and have faced them annually since both were members of the [[Southwest Conference]]. In the 95&nbsp;meetings through 2005, Texas' record was 69&nbsp;wins, 22&nbsp;losses, and 4&nbsp;ties. Only Texas A&M and the University of Oklahoma had faced Texas more often on the football field.<ref name="rec-vs-opp">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |title=All-Time Records vs. Opponents |publisher=University of Texas at Austin Department of Athletics |access-date=October 7, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070426101811/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2 |archive-date=April 26, 2007 |df=mdy }}</ref>
+
+Texas was stopped on their first drive due to an unsuccessful [[fourth down conversion]]. Baylor's first possession ended when UT's [[Michael Huff]] intercepted a pass from Baylor's Terrance Park. Longhorn Jamaal Charles scored a touchdown on the drive but the kick was blocked, giving Texas the only first-quarter score and a 6–0 lead. Texas extended the lead in the second&nbsp;quarter with rushing touchdowns from Henry Melton, Jamaal Charles, and Ramonce Taylor. Taylor made two more touchdowns in the third&nbsp;quarter and Quan Cosby caught a touchdown pass from Young. In the fourth quarter, Taylor scored his fourth&nbsp;touchdown and backup quarterback Matt Nordgren scored on an odd play where he was hit and fumbled while scrambling for the goal line but the ball traveled forward at about the same speed he was running and bounced right back up into his hands. Texas won the 2005&nbsp;game 62–0<ref name="Baylor-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut9.htm|title=Texas vs Baylor|date=November 5, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181806/http://www.mackbrown-texasfootball.com/000_stats/05/ut9.htm|archive-date=July 6, 2006}}</ref> making it the only [[shutouts in baseball|shutout]] of the 2005&nbsp;season for the Longhorns.<ref name="all-time results"/>
+
+The 2005&nbsp;Baylor game was played in [[Waco, Texas]], approximately 100&nbsp;miles (161&nbsp;km) north on [[Interstate 35]] from Austin.<ref>{{cite web |url=https://maps.google.com/maps?client=firefox-a&rls=org.mozilla:en-US:official&ie=UTF-8&oe=UTF-8&hl=en&channel=s&tab=wl&q=|title=UT to Baylor driving directions|publisher=Google Maps|access-date=March 30, 2007}}</ref> Since UT home games are usually sold out and Waco is relatively close to Austin, recent games against Baylor have attracted numerous Texas fans driving to Waco to see the game.<ref>{{cite news |url=http://www.baylor.edu/lariat/news.php?action=story&story=16914|title=Students should show BU allegiance|newspaper=[[The Baylor Lariat]]|author=Cichowski, Trevor|date=November 27, 2001|access-date=March 30, 2007}}</ref> The Baylor athletic department suspended ticket sales at one&nbsp;point in an effort to limit the number of Longhorn fans who purchased tickets. The average attendance for Baylor's home games for the season was 38,899,<ref>{{cite web |url=http://web1.ncaa.org/web_files/stats/football_records/Attendance/2005.pdf|title=2005 National College Football Attendance|publisher=National Collegiate Athletic Association|access-date=September 5, 2010}}</ref> but for the UT game the attendance was 44,783<ref name="Baylor-box"/> still short of the 50,000&nbsp;official capacity for Baylor's [[Floyd Casey Stadium]].<ref>{{cite web |url=http://football.ballparks.com/NCAA/Big12/Baylor/|title=Floyd Casey Stadium|work=Ballparks.com|access-date=March 30, 2007|archive-url=https://web.archive.org/web/20070311012715/http://football.ballparks.com/NCAA/Big12/Baylor/|archive-date=March 11, 2007}}</ref>
+
+{{Clear}}
+
+===Kansas===
+{{AFB game box start
+|Title=
+|Visitor=Kansas
+|V1= 0|V2= 0|V3= 14|V4=0
+|Host='''Texas'''
+|H1=28 |H2=24 |H3=7 |H4=7
+|Date=November 12
+|Location=Darrell K Royal–Texas Memorial Stadium, Austin, Texas
+|StartTime=3:30
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+In order to win the 2004&nbsp;game against the [[Kansas Jayhawks football|Kansas Jayhawks]], Texas had to convert a 4th-and-18&nbsp;situation and complete a touchdown pass with only eleven&nbsp;seconds remaining on the clock.<ref name="2004 Kansas">{{cite web|url=http://kuathletics.cstv.com/sports/m-footbl/recaps/111304aaa.html |title=Texas Escapes with a 27–23 Win Over Kansas |publisher=University of Kansas Department of Athletics |date=November 13, 2004 |access-date=March 17, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071201072614/http://kuathletics.cstv.com/sports/m-footbl/recaps/111304aaa.html |archive-date=December 1, 2007 }}</ref> The 2005&nbsp;game provided much less on-field drama, as Texas led 52–0 by halftime and defeated Kansas 66–14.<ref name="Kansas box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut10.htm|title=Kansas vs Texas (Nov 12, 2005)|date=November 12, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=September 4, 2007|archive-url=https://web.archive.org/web/20070926225622/http://www.mackbrown-texasfootball.com/000_stats/05/ut10.htm|archive-date=September 26, 2007}}</ref>
+
+In the first&nbsp;quarter, Texas scored touchdowns on a pass to Limas Sweed, a run by Jamaal Charles, a pass to Quan Cosby, and a [[Pancake block|punt return]] by Aaron Ross. In the second&nbsp;quarter, the Longhorns had a touchdown run by Ramonce Taylor and touchdown catches from David Thomas and Peter Ullman. David Pino also kicked a field goal for the Horns. In the third&nbsp;quarter, Kansas opened the scoring with a 59-yard touchdown by [[Jon Cornish]]. Taylor scored another touchdown. UT had the only score of the fourth&nbsp;quarter, a touchdown by Selvin Young.<ref name="Kansas box"/>
+
+UT fans were unhappy with [[American Broadcasting Company|ABC]]'s television coverage of the event. The network elected to stick with the Oklahoma vs. Texas A&M game instead of switching to the Kansas vs. Texas game. ABC stayed with the Oklahoma vs. A&M game through the final down and then ran three&nbsp;full minutes of commercials while the Texas vs. Kansas game continued. By the time they switched over Texas was already leading 14–0. The ABC announcers started their coverage saying "And now, we'll join the game you've been waiting for all week, which has pretty much already been decided."<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/12/abc_leaves_ut_fans_watching_ou_and_am.html |title=ABC leaves UT fans watching OU and A&M |newspaper=[[Austin American-Statesman]] |author=Corcoran, Michael |date=November 14, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929121948/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/12/abc_leaves_ut_fans_watching_ou_and_am.html |archive-date=September 29, 2007 }}</ref> ABC then broke away from their coverage at halftime to broadcast other events. This left thousands of UT fans who assembled to watch the game in Darrell K. Royal – Texas Memorial Stadium stranded without coverage for much of the game.<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/14/kvue_says_abc_made_call_on_joining_longhorn_game_in_progress.html |title=KVUE says ABC made call on joining Longhorn game in progress |newspaper=[[Austin American-Statesman]] |author=Corcoran, Michael |date=November 14, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929121409/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/14/kvue_says_abc_made_call_on_joining_longhorn_game_in_progress.html |archive-date=September 29, 2007 }}</ref>
+
+The lopsided victory allowed Texas to play several less-experienced players. Back-up quarterback Matt Nordgren entered the game in the third&nbsp;quarter, replacing Vince Young. Third-string quarterback Matt McCoy replaced Nordgren just past the midpoint of the fourth&nbsp;quarter.<ref name="Kansas-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut10.htm|publisher=University of Texas at Austin Department of Athletics|title=Kansas vs Texas|date=November 12, 2005|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181914/http://www.mackbrown-texasfootball.com/000_stats/05/ut10.htm|archive-date=July 6, 2006}}</ref> Since [[Colt McCoy]] was listed third on the UT depth chart, television broadcasters referred to Matt McCoy (no relation) as Colt McCoy, a mistake they repeated over the season. The Longhorns did not play Colt in the 2005&nbsp;season, choosing to [[redshirt (college sports)|redshirt]] him instead.<ref name="real_mccoy">{{cite news |author=Corchan, Michael|url=http://www.statesman.com/sports/content/sports/stories/longhorns/11/14gameon.html|title=Ruining a Longhorns game on TV as easy as ABC|newspaper=[[Austin American-Statesman]]|date=November 14, 2005|access-date=February 28, 2006|archive-url=https://web.archive.org/web/20060219011058/http://www.statesman.com/sports/content/sports/stories/longhorns/11/14gameon.html|archive-date=February 19, 2006}}</ref> After viewing this game as part of a recruiting visit to UT, [[Jevan Snead]] – ranked as one of the top high school quarterbacks in the nation, elected to switch his commitment from [[University of Florida]] to Texas.<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/14/longhorns_land_top_qb_recruit.html |title=Longhorns land top QB recruit |newspaper=[[Austin American-Statesman]] |date=November 14, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929121754/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/14/longhorns_land_top_qb_recruit.html |archive-date=September 29, 2007 }}</ref>
+
+{{Clear}}
+
+===Texas A&M===
+[[File:2005 Texas Hex Rally poster.jpg|right|thumb|Poster hanging from the [[Main Building of the University of Texas at Austin|UT Tower]] during the 2005 [[Hex Rally]]]]
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1=14 |V2= 7|V3= 13|V4=6
+|Host=Texas A&M
+|H1=9 |H2=6|H3= 14|H4=0
+|Date=November 25
+|Location=[[Kyle Field]], [[College Station, Texas]]
+|StartTime=12:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Gary Thorne, Ed Cunningham, Craig James, Vince Welch
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+This game marked the 112th&nbsp;meeting between Texas and the [[Texas A&M Aggies football|Texas A&M Aggies]] and the game is part of a multi-sport rivalry called the [[Lone Star Showdown]]. It is the longest-running rivalry for both the Longhorns and the Aggies and the football series is the third most-played rivalry in college football.<ref>{{cite web |url=http://www.1122productions.com/rivalries/t.html#t2|title=College Football Rivalries|publisher=1122 Productions|access-date=August 20, 2007|archive-url=https://web.archive.org/web/20070823224636/http://www.1122productions.com/rivalries/t.html|archive-date=August 23, 2007}}</ref> Texas came into the 2005&nbsp;contest with a 72–34–5&nbsp;record.<ref name="All-Time Records vs. Opponents">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2|title=All Time Record vs. Opponents|publisher=University of Texas at Austin Department of Athletics|access-date=March 31, 2007| archive-url=https://web.archive.org/web/20070426101811/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=298&change_well_id=2|archive-date=April 26, 2007}}</ref> During the week before the game, the Longhorns conducted their traditional [[Hex Rally]].<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/17/texas_hex_rally_set_for_monday.html |title=Texas hex rally set for Monday |newspaper=[[Austin American-Statesman]] |date=November 17, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929121821/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/17/texas_hex_rally_set_for_monday.html |archive-date=September 29, 2007 }}</ref> As a result of a tragic accident in 1999, the Aggies did not host a school-sponsored version of their traditional [[Aggie Bonfire|Bonfire]]<ref>{{cite news|url=http://media.www.thebatt.com/media/storage/paper657/news/2005/11/16/MailCall/Bonfire.Needs.Support.Of.Student.Body-1058980.shtml |title=Bonfire needs support of student body |work=The Battalion |publisher=Texas A&M University |date=November 16, 2005 |author=Dugan, Patrick |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929104511/http://media.www.thebatt.com/media/storage/paper657/news/2005/11/16/MailCall/Bonfire.Needs.Support.Of.Student.Body-1058980.shtml |archive-date=September 29, 2007 }}</ref> but an unofficial version called "Student Bonfire" was held November 19, 2005<ref>{{cite web |url=http://www.studentbonfire.com/pages/about.html|archive-url=https://web.archive.org/web/20070315203742/http://www.studentbonfire.com/pages/about.html|archive-date=March 15, 2007|title=About student bonfire|publisher=Student Bonfire|access-date=March 31, 2007}}</ref> despite a county-wide ban on bonfires.<ref>{{cite news|url=http://www.kwtx.com/home/headlines/1993422.html |title=Unofficial Aggie Bonfire Burns As Scheduled |work=[[KWTX-TV|KWTX]] |date=November 20, 2004 |access-date=August 27, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071203221937/http://www.kwtx.com/home/headlines/1993422.html |archive-date=December 3, 2007 }}</ref> The game's attendance was 86,616,<ref name="aTm-box"/> which was 4,016&nbsp;more than the official stadium capacity for Kyle Field.<ref name="KF_Attendance">{{cite web |url=http://www.aggieathletics.com/facilities.php?FID=7|archive-url=https://web.archive.org/web/20060813160221/http://www.aggieathletics.com/facilities.php?FID=7|archive-date=August 13, 2006|title=Kyle Field |publisher=Texas A&M University Department of Athletics|access-date=September 27, 2006}}</ref>
+
+Like the contest against Missouri, sportswriters touted the Texas A&M game as showcasing two of the best dual-threat quarterbacks playing in college football.<ref>{{cite web |url=http://www.nationalchamps.net/2005/sub/previews/texasam.htm|title=No. 18 Texas A&M|publisher=NationalChamps.net, LLC.|access-date=March 30, 2007|archive-url=https://web.archive.org/web/20070416130019/http://www.nationalchamps.net/2005/sub/previews/texasam.htm| archive-date=April 16, 2007}}</ref><ref name="Threat of Vince Young">{{cite news |url=http://www2.kusports.com/news/2005/nov/11/threat_vince_young/|title=The threat of Vince Young – KU knows – QB burned Jayhawks last season|newspaper=[[Lawrence Journal-World]]|date=November 11, 2005|author=Wood, Ryan|access-date=September 3, 2017}}</ref><ref>{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=1424&change_well_id=2 |title=Friendly rivalry |publisher=University of Texas at Austin Department of Athletics |date=August 19, 2005 |access-date=March 30, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070926225349/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=1424&change_well_id=2 |archive-date=September 26, 2007 }}</ref><ref>{{cite news |url=https://www.usatoday.com/sports/college/football/big12/2005-08-16-aggies-season_x.htm|title=Franchione, Texas A&M set for next big step| newspaper=[[USA Today]]|date=August 16, 2005|author=Wieberg, Steve|access-date=March 30, 2007}}</ref> However, Texas A&M's starting quarterback [[Reggie McNeal]] missed the game due to an ankle injury; instead, freshman quarterback [[Stephen McGee]] made his first start.<ref>{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/25/injured_am_quarterback_reggie_mcneal_wont_play.html |title=Injured A&M quarterback Reggie McNeal won't play |newspaper=[[Austin American-Statesman]] |date=November 25, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929122028/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/25/injured_am_quarterback_reggie_mcneal_wont_play.html |archive-date=September 29, 2007 }}</ref> The game was a back-and-forth affair ultimately won by Texas, 40–29.<ref name="aTm-box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut11.htm|title=Texas vs Texas A&M (Nov 25, 2005)|date=November 25, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181933/http://www.mackbrown-texasfootball.com/000_stats/05/ut11.htm|archive-date=July 6, 2006}}</ref> The eleven&nbsp;point win was their second slimmest margin of victory of the regular season to that point,<ref name="UT all time"/> and they lost points in all three&nbsp;major polls but still remained solidly in second&nbsp;place.<ref name="lost votes">{{cite news|url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/27/horns_lose_votes_in_all_three_polls.html |title=Horns lose votes in all three polls |newspaper=[[Austin American-Statesman]] |author=Bridges, John |date=November 27, 2005 |access-date=March 31, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070929122058/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2005/11/27/horns_lose_votes_in_all_three_polls.html |archive-date=September 29, 2007 }}</ref>
+
+The game was the poorest performance of the season by the Longhorns, both offensively and defensively. On offense, Vince Young had only 162&nbsp;yards of offense, his lowest output of the season.<ref name="aTm-box"/> The Associated Press remarked on the poor performance and said that Young, considered one of the nations best quarterbacks and a [[Heisman trophy]] candidate coming into the game, was "not even the best quarterback on the field that day".<ref name="AP recap">{{cite news |url=https://www.usatoday.com/sports/college/football/games/2005-11-25-texas-am_x.htm|title=Young held in check, but Texas checkmates Aggies|author=Vertuno, Jim|newspaper=[[USA Today]]|date=November 25, 2005|access-date=June 19, 2007}}</ref> ''[[The Daily Texan]]'' predicted that the game could hurt Young's chances for the Heisman, but they also quoted UT head coach [[Mack Brown]] as saying "Looking at the numbers from what [[Reggie Bush]] did last week and Vince did today, Reggie probably leads, but next week, Vince plays at noon, and Reggie at 3, so I think voters will wait and watch to see what happens."<ref name="Texas eye's openned"/>
+
+UT running backs Henry Melton and Ramonce Taylor also received criticism.<ref name="Texas eye's openned"/><ref name="Texas focuses"/> Taylor was criticized for running backwards and sideways in an effort to gain yards, instead of moving ahead and breaking tackles. ''The Daily Texan'' observed "Five of Taylor's 15&nbsp;carries resulted in a loss or no gain for a total of minus-17&nbsp;yards. However, the other 10&nbsp;carries totaled 119&nbsp;yards for an average of 11.9&nbsp;yards per positive running play. The sophomore didn't have a positive gain of fewer than 5&nbsp;yards and accumulated three runs of 20&nbsp;yards or longer."<ref name="Texas focuses"/> [[Greg Davis (American football coach)|Greg Davis]], UT's offensive coordinator, said "Ramonce is a darter. The only time that really concerned me was a third-and-two situation. We talked to him on the sideline about a little bit more down and distance awareness."<ref name="Texas focuses">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/Sports/Texas.Focuses.On.Their.Goal-1113930.shtml|title=Texas focuses on their goal – Taylor uses speed, agility to break loose from opponents|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|author=Veyhl, Jake|date=November 28, 2005|access-date=April 26, 2007|archive-url=https://web.archive.org/web/20070930222204/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/Sports/Texas.Focuses.On.Their.Goal-1113930.shtml|archive-date=September 30, 2007|url-status=dead}}</ref> Melton was criticized for "tiptoeing indecisively".<ref name="Texas eye's openned"/> and letting himself get tackled near the [[line of scrimmage]].<ref name="Texas eye's openned">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/Sports/Texas.Eyes.Opened.In.Win.Over.The.Aggies-1113934.shtml|title=Texas' eyes opened in win over the Aggies|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|author=Orchard, Philip|date=November 28, 2005|access-date=June 19, 2007|archive-url=https://web.archive.org/web/20070930201054/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/Sports/Texas.Eyes.Opened.In.Win.Over.The.Aggies-1113934.shtml|archive-date=September 30, 2007|url-status=dead}}</ref>
+
+On defense, the Longhorns held A&M to only 118&nbsp;yards passing but gave up 277&nbsp;yards rushing; the highest allowed by the Longhorns all season. Despite the poor outing, Texas finished the regular season undefeated.<ref name="autogenerated2">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut11.htm|title=Texas vs Texas A&M|date=November 25, 2005|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181933/http://www.mackbrown-texasfootball.com/000_stats/05/ut11.htm|archive-date=July 6, 2006}}</ref> [[Gene Chizik]], UT's [[defensive coordinator]], said "This really is an eye-opening experience. Obviously, we've got to get better. But I'll tell you what, we're all going to drive home 11–0."<ref name="Longhorns stay perfect">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/TopStories/Longhorns.Stay.Perfect-1113950.shtml|title=Longhorns stay perfect – Texas improves to 11–0 on the season despite an ugly win over Texas A&M Friday|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|author=Ransom, Eric|date=November 28, 2005|access-date=June 19, 2007|archive-url=https://web.archive.org/web/20070928003514/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/28/TopStories/Longhorns.Stay.Perfect-1113950.shtml|archive-date=September 28, 2007|url-status=dead}}</ref>
+
+{{Clear}}
+
+===Vs. Colorado – Big 12 Championship===
+[[File:CUvsTexas-Big12Champ2005.jpg|thumb|Texas lining up on defense against the Buffaloes]]
+{{AFB game box start
+|Title=
+|Visitor='''Texas'''
+|V1= 14|V2= 28|V3=28 |V4=0
+|Host=Colorado
+|H1=0 |H2=3 |H3=0 |H4=0
+|Date=December 3
+|Location=[[Reliant Stadium]], [[Houston|Houston, Texas]]
+|StartTime=12:00
+|TimeZone=
+|ElapsedTime=
+|Attendance=
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+{{AFB game box end}}
+
+{{main|2005 Big 12 Championship Game}}
+The [[Big 12 Football Championship Game|Big 12 Championship Game]] is held by the Big 12 Conference each year. The championship game pits the Big 12 North Division champion against the South Division champion in a game held after the regular season has been completed.<ref>{{cite web |url=http://www.big12sports.com/sports/m-footbl/spec-rel/big12-footbl-championship-07.html|archive-url=https://web.archive.org/web/20070927231219/http://www.big12sports.com/sports/m-footbl/spec-rel/big12-footbl-championship-07.html|archive-date=September 27, 2007|title=Big 12 Conference Championship Game|publisher=Big 12 Conference|access-date=September 5, 2007}}</ref> Despite losing the last two games of the regular season, Colorado retained the best record in the North Division of the Big 12 Conference.<ref>{{cite news |url=http://media.www.iowastatedaily.com/media/storage/paper818/news/2005/11/29/Sports/David.Vs.Goliath-1114717.shtml |archive-url=https://web.archive.org/web/20070927015456/http://media.www.iowastatedaily.com/media/storage/paper818/news/2005/11/29/Sports/David.Vs.Goliath-1114717.shtml |url-status=dead |archive-date=September 27, 2007 |title=David vs. Goliath|author=Wall, Grant|work=Iowa State Daily|publisher=Iowa State University|date=November 29, 2005|access-date=September 5, 2010}}</ref><ref>{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/29/Sports/No.Time.For.WakeUp.Calls-1114801.shtml|title=No time for wake-up calls|author=Veyhl, Jake|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=November 29, 2005|access-date=September 4, 2007|archive-url=https://web.archive.org/web/20070928003624/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/11/29/Sports/No.Time.For.WakeUp.Calls-1114801.shtml|archive-date=September 28, 2007|url-status=dead}}</ref><ref name="Boulder Camera">{{cite news |title=Colorado got help, may need more|newspaper=[[Daily Camera]]|location=Boulder|publisher=Scripps newspaper group|date=December 3, 2006|page=E1}}</ref> Prior to the game, Colorado head coach [[Gary Barnett]] said, "I do not think anybody expects us to come in here and beat Texas."<ref name="Boulder Camera"/> His team lost the game 70–3, the most lopsided score in any college football conference championship to date.<ref name="most lopsided">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/12/05/Sports/Longhorns.Become.First.Texas.Team.To.Reach.6000.Yards-1120735.shtml|title=Longhorns become first Texas team to reach 6,000&nbsp;yards – Texas quarterback becomes all-time touchdown leader|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|author=Ranson, Eric|date=December 5, 2007|access-date=August 21, 2007|archive-url=https://web.archive.org/web/20070930211941/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/12/05/Sports/Longhorns.Become.First.Texas.Team.To.Reach.6000.Yards-1120735.shtml|archive-date=September 30, 2007|url-status=dead}}</ref><ref name="Big12-recap">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut12.htm|title=Texas vs Colorado (Dec 3, 2005)|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706181950/http://www.mackbrown-texasfootball.com/000_stats/05/ut12.htm|archive-date=July 6, 2006}}</ref>
+[[File:Partial stadium collapse at Big12 college football championship - 2005.JPG|thumb|A railing collapsed after the end of the Big 12 Championship Game, causing minor injuries to fans.]]
+The Longhorns scored ten&nbsp;touchdowns in their first eleven&nbsp;possessions. They started with first-quarter touchdowns by Henry Melton and Jamaal Charles. The Buffaloes got their only score of the game, a field goal, at the start of the second&nbsp;quarter. Vince Young, Limas Sweed, David Thomas, and Jamaal Charles scored touchdowns in the second&nbsp;quarter to give the Horns a 42–3 lead at halftime. In the third quarter, Selvin Young, Charles and Melton each scored rushing touchdowns. Brandon Foster scored a touchdown on defense due to [[Michael Griffin (American football)|Michael Griffin]] blocking a Colorado punt. Halfway through the third quarter, Texas already had 70 points, but went on cruise control from that point on and did not score again.<ref name="Big 12 box">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/ut12.htm|title=Texas vs Colorado (Dec 3, 2005)|publisher=University of Texas at Austin Department of Athletics|date=December 3, 2005|access-date=September 4, 2007|archive-url=https://web.archive.org/web/20070926225329/http://www.mackbrown-texasfootball.com/000_stats/05/ut12.htm|archive-date=September 26, 2007}}</ref>
+
+Following the victory, the largely UT crowd stayed in the stands to celebrate the Longhorns' return to the Rose Bowl—this time for a shot at a National Championship. As players circled the stadium giving high-fives and handshakes to fans, a section of the railing collapsed and fans spilled onto the sideline. One&nbsp;person suffered injuries and was removed from the field on a stretcher.<ref name="stretcher">{{cite news |title=Horn fans injured in postgame celebration|newspaper=[[Austin American-Statesman]]|date=December 3, 2005}}</ref>
+
+Texas earned its second&nbsp;Big 12&nbsp;football championship<ref name="Big12_standings"/> to make 27&nbsp;conference championships total, including 25&nbsp;in the [[Southwest Conference]].<ref name="SWC_standings"/> The week after the game, Barnett was fired as Colorado's head coach<ref name="Barnett-fired">{{cite news |url=https://www.highbeam.com/doc/1P2-1600299.html|archive-url=https://web.archive.org/web/20170904012904/https://www.highbeam.com/doc/1P2-1600299.html|url-status=usurped|archive-date=September 4, 2017|title=Colorado's message: Scandals are OK, but not losses|newspaper=[[Chicago Sun-Times]]|date=December 9, 2005|format=subscription required|via=[[HighBeam Research]]|url-access=subscription|access-date=September 3, 2017}}</ref> and replaced by [[Dan Hawkins (coach)|Dan Hawkins]], the former head coach of [[Boise State University|Boise State]].<ref>{{cite web |url=https://www.espn.com/college-football/news/story?id=2261324|title=Colorado introduces Hawkins as head coach|publisher=[[ESPN]]|date=December 19, 2006|access-date=March 5, 2007}}</ref>
+[[File:Vince Young scores a touchdown in the 2005 Big 12 Championship Game.JPG|left|thumb|Vince Young scores a touchdown in the 2005 Big 12 Championship Game]]
+{{Clear}}
+
+===Vs. USC – Rose Bowl===
+{{main|2006 Rose Bowl}}
+[[File:University of Texas Rose Bowl flag.JPG|right|thumb|Rose Bowl Bound – a fan at the Big 12 Championship Game celebrates UT's upcoming appearance in the Rose Bowl with a home-made flag.]]
+For the 2005&nbsp;season, the [[Rose Bowl (game)|Rose Bowl]] also served as the [[BCS National Championship Game]] as a result of the [[Bowl Championship Series]] agreement. In the weeks leading up to the [[2006 Rose Bowl]], the game was described by numerous publications as one of the most-anticipated match-ups in college football history and even as the greatest college football game of all time.<ref>{{cite news |url=https://www.usatoday.com/sports/college/columnist/weekendforecast/2005-11-30-column_x.htm|title=Title clashes add holiday-related stress for many|newspaper=[[USA Today]]|author=Smith, Erick|date=November 30, 2006|access-date=December 15, 2006}}</ref><ref>{{cite magazine|url=http://sportsillustrated.cnn.com/2005/writers/arash_markazi/12/09/hot.read/1.html |title=Wayne's World |first=Arash |last=Markazi |magazine=Sports Illustrated |publisher=Time Warner |date=December 15, 2006 |access-date=August 20, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20060209185717/http://sportsillustrated.cnn.com/2005/writers/arash_markazi/12/09/hot.read/1.html |archive-date=February 9, 2006 }}</ref><ref>{{cite news |url = http://www.businesswire.com/news/home/20051219005188/en/Rose-Bowl-Best-Selling-Bowl-Game-History-Out-of-State|publisher = Business Wire|title = Rose Bowl on Its Way to Becoming Best-Selling Bowl Game in History; Out-of-State Fans Flock to Orange, Sugar Bowls According to TicketCity.com|date = December 19, 2005|access-date = October 18, 2015}}</ref><ref name="AAS GOC">{{cite news|url=http://www.statesman.com/sports/content/sports/stories/longhorns/01/6gameon.html |title=Game of the Century |newspaper=[[Austin American-Statesman]] |date=January 5, 2006 |access-date=August 7, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071203201650/http://www.statesman.com/sports/content/sports/stories/longhorns/01/6gameon.html |archive-date=December 3, 2007 }}</ref><ref name="BON ESPY"/> This was Texas' second&nbsp;trip to the [[Rose Bowl Game|Rose Bowl]] in school history,<ref name="UT all time">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2|title=All-Time Results|publisher=University of Texas at Austin Department of Athletics|access-date=September 2, 2007|archive-url=https://web.archive.org/web/20071012130410/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=36&url_subchannel_id=&url_article_id=1349&change_well_id=2|archive-date=October 12, 2007}}</ref> alongside their trip the previous season.<ref name="Center of Big12">{{cite news |url=http://www.dailytexanonline.com/media/storage/paper410/news/2005/07/22/Sports/Texas.At.Center.Of.Big.12.Attention-963838.shtml?norewrite200612160248&sourcedomain=www.dailytexanonline.com|title=Texas at center of Big 12 attention – Young takes center stage as Longhorns talk about upcoming season of great expectations|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=July 22, 2005|access-date=December 15, 2006|archive-url=https://web.archive.org/web/20070930222029/http://www.dailytexanonline.com/media/storage/paper410/news/2005/07/22/Sports/Texas.At.Center.Of.Big.12.Attention-963838.shtml?norewrite200612160248&sourcedomain=www.dailytexanonline.com|archive-date=September 30, 2007}}</ref>
+
+Less than three&nbsp;weeks before the game, [[University of Southern California Trojans football|USC Trojan]] [[Reggie Bush]] won the [[Heisman Trophy]]—since [[Heisman Trophy#vacation|vacated]]—ahead of second&nbsp;place finisher Vince Young. Bush had the second&nbsp;highest number of first&nbsp;place votes in Heisman history (behind [[O. J. Simpson]]) and the highest percentage of first&nbsp;place votes,<ref name="Heisman-Bush">{{cite web |url=http://www.heisman.com/winners/r-bush05.html|archive-url=https://web.archive.org/web/20060903064455/http://www.heisman.com/winners/r-bush05.html|archive-date=September 3, 2006|title=2005 – 71st Award – Reggie Bush|publisher=CSTV Networks, Inc|access-date=July 30, 2006}}</ref> while Young had a record number of second&nbsp;place votes. Bush's 933-point margin of victory was the 17th&nbsp;highest in the history of the Heisman voting. The third&nbsp;finalist was USC's [[Matt Leinart]], who won the Heisman Trophy in 2004.<ref name="Heisman-Leinart">{{cite web |url=http://www.heisman.com/sports/m-footbl/spec-rel/121104aaa.html|archive-url=https://web.archive.org/web/20060905015737/http://www.heisman.com/sports/m-footbl/spec-rel/121104aaa.html|archive-date=September 5, 2006|title=Matt Leinart Of The University Of Southern California Selected As The 2004 Heisman Winner|publisher=CSTV Networks, Inc.|date=December 11, 2004|access-date=July 30, 2006}}</ref> This Rose Bowl would mark the first time two&nbsp;Heisman Trophy winners would play in the same backfield.<ref name="Finalists">{{cite web |url=http://www.sportingnews.com/yourturn/viewtopic.php?p=215834&highlight=&sid=030fd666b7aeb81e93fed24ee63f8ec2|title=Finalists for Heisman Trophy announced|work=[[Sporting News]]|date=December 7, 2005|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20071203074047/http://www.sportingnews.com/yourturn/viewtopic.php?p=215834&highlight=&sid=030fd666b7aeb81e93fed24ee63f8ec2|archive-date=December 3, 2007}}</ref>
+
+The game's outcome was in doubt until the final minute of play. With 19&nbsp;seconds left on the game clock, Vince Young ran for a touchdown and regained the lead for the Longhorns. He followed up by running the ball into the end zone for a two-point conversion. Leinart had time to attempt one pass but his pass fell out of bounds as time expired; UT beat USC by the score of 41–38.<ref name="USC-recap">{{cite web |url=http://www.mackbrown-texasfootball.com/000_stats/05/rosebowl.htm|title=Texas vs Southern California|date=January 4, 2006|publisher=University of Texas at Austin Department of Athletics|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060706004525/http://www.mackbrown-texasfootball.com/000_stats/05/rosebowl.htm|archive-date=July 6, 2006}}</ref>
+
+Young completed 30&nbsp;of 40&nbsp;passes for 267&nbsp;yards and carried the ball 19&nbsp;times for 200&nbsp;yards and 3&nbsp;rushing touchdowns. His 467&nbsp;total yards set a new Rose Bowl and BCS Championship Game record.<ref name="Rose Bowl Game Notes"/> He won the Rose Bowl "Most Valuable Player" (MVP) award for the second consecutive year, joining [[Ron Dayne]], [[Bob Schloredt]], and [[Charles White (American football)|Charles White]] as the only two-time winners but the only player from outside the [[Big Ten Conference|Big Ten]] or [[Pac-10]]. [[David Thomas (American football)|David Thomas]]' ten&nbsp;receptions set a UT record for most receptions in a game by a [[tight end]].<ref name="USC-recap"/>
+
+[[File:2006 Rose Bowl go-ahead touchdown.jpg|left|thumb|Vince Young about to score the two point conversion after the go-ahead touchdown]]
+Prior to the game, commentators had postulated that the [[2005 USC Trojans football team|2005 USC team]] was one of or even ''the'' "greatest team of all-time".<ref name="Slate USC">{{cite web |url=https://slate.com/culture/2005/12/why-usc-is-overrated.html|title=Trojan Farce – Why USC is overrated|author=Chait, Jonathan|work=Slate|date=December 30, 2005|archive-date=September 30, 2007|archive-url=https://web.archive.org/web/20070930232014/http://www.slate.com/id/2133477/?nav=mpp|url-status=live|access-date=August 3, 2007}}</ref><ref>{{cite news |url=http://usatoday30.usatoday.com/sports/college/football/pac10/2006-01-03-usc-vs-history_x.htm|title=USC not looking at history |author=Whiteside, Kelly|newspaper=[[USA Today]]|date=January 5, 2006|access-date=April 2, 2013}}</ref><ref>{{cite web|url=http://austinist.com/2006/01/05/superman.php |work=Austinist |publisher=Gothamist |title=SUPERMAN!!! |date=January 5, 2006 |access-date=August 7, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070927013042/http://austinist.com/2006/01/05/superman.php |archive-date=September 27, 2007 }}</ref> ESPN analysts were virtually unanimous in their declaration of the 2005 USC Trojans as the best offense in the history of college football,<ref name="BON ESPY">{{cite web |url=http://www.burntorangenation.com/story/2006/6/26/161335/803|title=ESPY Nominations for Texas! Yay?|work=BurntOrangeNation|publisher=SportsBlogs, Inc|date=January 26, 2006|access-date=August 7, 2007|archive-url=https://web.archive.org/web/20061205140109/http://www.burntorangenation.com/story/2006/6/26/161335/803|archive-date=December 5, 2006}}</ref><ref name="Slate USC"/> despite the fact that they were in second place behind Texas in terms of points scored during the season.<ref name="Slate USC"/> ESPN analysts [[Mark May]] and [[Kirk Herbstreit]] declared, before the 2005 Rose Bowl had even been played, that the 2005 USC Trojans were the second&nbsp;best college football team of the past 50&nbsp;years. May placed them behind only the [[1995 Nebraska Cornhuskers football team|1995 Nebraska Cornhuskers]]; Herbstreit behind only the [[2001 Miami Hurricanes football team|2001 Miami Hurricanes]]. This led to Texas fans at the Rose Bowl mockingly chanting "Best&nbsp;... Team&nbsp;... Ever" during the post-game celebration.<ref name="mocking">{{cite news |url=http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2006/01/05/chanting_like_champs.html|title=Chanting like champs|newspaper=[[Austin American-Statesman]]|date=January 5, 2006 |access-date=December 14, 2006|archive-url=https://web.archive.org/web/20070101053335/http://www.statesman.com/blogs/content/shared-gen/blogs/austin/longhorns/entries/2006/01/05/chanting_like_champs.html|archive-date=January 1, 2007}}</ref> Stewart Mandell of ''Sports Illustrated'' observed, "ESPN spent the better part of Christmas season comparing that Trojans squad to some of the most acclaimed teams of all time only to find out that they weren't even the best team that season."<ref>{{cite magazine|url=http://sportsillustrated.cnn.com/si_blogs/football/ncaa/2007/07/best-in-history-slow-down-there-jim.html |title='Best In History?' Slow Down There, Jim |magazine=Sports Illustrated |publisher=Time Warner |author=Mandell, Stewart |date=July 29, 2007 |access-date=August 6, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20090615051215/http://sportsillustrated.cnn.com/si_blogs/football/ncaa/2007/07/best-in-history-slow-down-there-jim.html |archive-date=June 15, 2009 }}</ref>
+
+Texas' Rose Bowl win was the 800th&nbsp;victory in school history<ref name="UNT notes">{{cite news|url=http://www.mackbrown-texasfootball.com/doc_lib/fb_notes_082806.pdf |title=Texas – Game 1 |publisher=University of Texas at Austin Department of Athletics |access-date=October 22, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070809094639/http://www.mackbrown-texasfootball.com/doc_lib/fb_notes_082806.pdf |archive-date=August 9, 2007 }}</ref> and it earned the Longhorns their fourth&nbsp;consensus national championship in football.<ref name="autogenerated8">{{cite web |url=https://www.ncaa.org/champadmin/ia_football_past_champs.html|title=Past Division I-A Football National Champions|publisher=National Collegiate Athletic Association|access-date=June 27, 2006|archive-url=https://web.archive.org/web/20060613014918/http://www.ncaa.org/champadmin/ia_football_past_champs.html|archive-date=June 13, 2006}}</ref> Since the game, the media, coaches, and other commentators have heaped praise upon the Texas team, Young, and the Rose Bowl performance. Both the Rose Bowl win as well as the Longhorns' overall season have both been cited as standing among the greatest performances in college football history by observers such as ''[[College Football News]]'',<ref name="10 greatest"/><ref name="CCFN"/> the ''[[Atlanta Journal-Constitution]]'',<ref name="grand"/> ''Scout.com'',<ref name="Scouts best"/> ''[[Austin American-Statesman]]'', and ''[[Sports Illustrated]]''.<ref name="YoungNite">{{cite magazine |author=Murphy, Austin|url=https://www.si.com/vault/2006/01/09/8366821/the-night-is-youngs|title=The Night is Young's|magazine=Sports Illustrated|publisher=Time Warner|date=January 9, 2006|access-date=July 30, 2006}}</ref> ESPN awarded the two teams the 2006&nbsp;[[ESPY Award]] for the "Best Game" in any sport.<ref name="TexasTrifecta"/>
+<ref name="BON ESPY"/>
+
+Texas' win over USC was their ninth&nbsp;consecutive victory when facing a ranked opponent.<ref name="Rose Bowl Game Notes"/> Texas broke USC's winning streak (then the longest in the nation) at 34 and claimed the longest running winning streak for themselves at 20&nbsp;wins in a row.<ref name="GTS">{{cite web |url=http://www.girlstalksports.com/American-Football/NFL/Texas-Longhorns-beat-USC-and-win-Rose-Bowl-20060105594/|title=Texas Longhorns beat USC and win Rose Bowl|work=Girls Talk Sports|date=January 5, 2006|access-date=December 31, 2006|archive-url=https://web.archive.org/web/20060320202036/http://www.girlstalksports.com/American-Football/NFL/Texas-Longhorns-beat-USC-and-win-Rose-Bowl-20060105594/|archive-date=March 20, 2006}}</ref><ref name="Texas stuns">{{cite news |url=http://www.chron.com/disp/story.mpl/sports/3565516.html|archive-url=https://web.archive.org/web/20060110100000/http://www.chron.com/disp/story.mpl/sports/3565516.html|archive-date=January 10, 2006|title=Texas stuns USC to win Rose Bowl and national championship|author=Robertson, Dale|newspaper=[[Houston Chronicle]]|date=January 5, 2006|access-date=December 31, 2006}}</ref> Texas' 20-game winning streak was the second-longest winning streak in school history; Texas had 30 wins in a row from 1968 to 1970.<ref name="Texas streak">{{cite news |url=http://www.dailytexanonline.com/media/storage/paper410/news/2005/12/29/RoseBowl2006/Texas.Win.Streak.Impressive.Even.If.Second.To.Usc-1282414.shtml?norewrite200612310405&sourcedomain=www.dailytexanonline.com|title=Texas win streak impressive, even if second to USC|author=Vertuno, Jim|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=December 29, 2006|access-date=December 29, 2006|archive-url=https://web.archive.org/web/20070928003712/http://www.dailytexanonline.com/media/storage/paper410/news/2005/12/29/RoseBowl2006/Texas.Win.Streak.Impressive.Even.If.Second.To.Usc-1282414.shtml?norewrite200612310405&sourcedomain=www.dailytexanonline.com|archive-date=September 28, 2007}}</ref> Texas extended the winning streak to 21 before a September 9, 2006, loss to [[Ohio State University]]. In beating USC, Texas defeated a No. 1&nbsp;ranked team for the first time since defeating Alabama in the Orange Bowl on January 1, 1965.<ref name="Orange Bowl">{{cite news |url=https://www.usatoday.com/sports/college/football/bowls/orange.htm|title=Orange Bowl|newspaper=[[USA Today]]|access-date=December 31, 2006}}</ref> The Longhorns ended the season ranked third in the all-time list of both total wins and winning percentage (.7143).<ref name="autogenerated1">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/fb_notes_082806.pdf |title=Texas – Game 1 |publisher=University of Texas at Austin Department of Athletics |access-date=October 22, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070809094639/http://www.mackbrown-texasfootball.com/doc_lib/fb_notes_082806.pdf |archive-date=August 9, 2007 }}</ref>
+
+{{Clear}}
+{{Americanfootballbox
+|titlestyle= {{CollegePrimaryStyle|Texas Longhorns}}; text-align:center;
+|state=collapsed
+|bg=#fff
+|bg2=#eee
+|title=Rose Bowl – BCS National Championship Game: Texas Longhorns (12–0) vs. USC Trojans (12–0)
+|date=Wednesday, January 4, 2006
+|time=7:00 PM [[Central Time Zone|CDT]]
+|road='''#2 Texas'''
+|R1=0|R2=16|R3=7|R4=18
+|home=#1 USC
+|H1=7|H2=3|H3=14|H4=14
+|stadium=[[Rose Bowl (stadium)|Rose Bowl]] • [[Pasadena, California|Pasadena, CA]]
+|attendance=96,986
+|weather=Hazy, {{convert|68|F}}
+|referee=David Witvoet
+|TV=[[ESPN College Football on ABC|ABC]]
+|TVAnnouncers=[[Keith Jackson]], [[Dan Fouts]], [[Todd Harris]], and [[Holly Rowe]]
+|reference=[https://stats.texassports.com/custompages/sports/m-footbl/archive/stats/05/rosebowl.htm Box Score] [https://texassports.com/news/2006/1/4/010406aaa_835.aspx Recap]
+|scoring=
+;First Quarter
+* (12:27) USC – [[LenDale White]] 4 yard run ([[Mario Danelo|Danelo]] kick), '''''USC 7–0'''; 5 plays, 46 yards, 1:12''
+;Second Quarter
+* (10:38) UT – David Pino 46 yard field goal, '''''USC 7–3'''; 9 plays, 52 yards, 4:02''
+* (4:57) UT – [[Selvin Young]] 12 yard run (Pino kick failed), '''''UT 9–7'''; 7 plays, 80 yards, 1:53''
+* (2:34) UT – [[Ramonce Taylor]] 30 yard run (Pino kick), '''''UT 16–7'''; 4 plays, 51 yards, 1:12''
+* (0:02) USC – [[Mario Danelo]] 43 yard field goal, '''''UT 16–10'''; 11 plays, 54 yards, 2:32''
+;Third Quarter
+* (10:36) USC – LenDale White 2 yard run (Danelo kick), '''''USC 17–16'''; 7 plays, 62 yards, 3:27''
+* (8:34) UT – [[Vince Young]] 14 yard run (Pino kick), '''''UT 23–17'''; 7 plays, 80 yards, 2:02''
+* (4:07) USC – LenDale White 12 yard run (Danelo kick), '''''USC 24–23'''; 9 plays, 74 yards, 4:27''
+;Fourth Quarter
+* (11:19) USC – [[Reggie Bush]] 26 yard run (Danelo kick), '''''USC 31–23'''; 9 plays, 52 yards, 2:33''
+* (8:46) UT – David Pino 34 yard field goal, '''''USC 31–26'''; 9 plays, 52 yards, 2:33''
+* (6:42) USC – [[Dwayne Jarrett]] 22 yard pass from [[Matt Leinart]] (Danelo kick), '''''USC 38–26'''; 4 plays, 80 yards, 2:04''
+* (4:03) UT – Vince Young 17 yard run (Pino kick), '''''USC 38–33'''; 8 plays, 69 yards, 2:39''
+* (0:19) UT – Vince Young 8 yard run ([[Vince Young|Young]] run), '''''UT 41–38'''; 10 plays, 56 yards, 1:50''
+}}
+{| class="wikitable" style="float: left;"
+! Statistics
+!style="{{CollegePrimaryStyle|Texas Longhorns|border=1}}"|TEX
+!style="{{CollegePrimaryStyle|USC Trojans|border=1}}"|USC
+|-
+| First downs || 30 || 30
+|-
+| Total yards || 556 || '''574'''
+|-
+| Rushing: Att/Yds || '''36/289''' || 41/209
+|-
+| Passing yards || 267 || '''365'''
+|-
+| Passing: Comp–Att–Int || '''30–40–0''' || 29–41–1
+|-
+| Time of possession || 28:00 || '''32:00'''
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Texas Longhorns|border=1}}; text-align:center;"|'''Texas'''|| Passing || [[Vince Young]] || 30–40, 267 yards
+|-
+| Rushing || Vince Young || 19 car, 200 yards, 3 TDs
+|-
+| Receiving || [[David Thomas (American football)|David Thomas]] || 10 rec, 88 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|USC Trojans|border=1}}; text-align:center;"|'''USC'''|| Passing || [[Matt Leinart]] || 29–40, 365 yards, 1 TD, 1 INT
+|-
+| Rushing || [[LenDale White]] || 20 car, 124 yards, 3 TDs
+|-
+| Receiving || [[Dwayne Jarrett]] || 10 rec, 121 yards, 1 TD
+|}
+{{Clear}}
+
+==Rankings==
+{{see also|2005 NCAA Division I-A football rankings|Mythical National Championship}}
+{{NCAA Division I FBS football ranking movements
+| finalpollweek   = 15
+| harrisfirstweek = 4
+| bcsfirstweek    = 7
+| AP_pre          = 2 <small>(4)</small>
+| coaches_pre     = 2 <small>(2)</small>
+| AP_1            = 2 <small>(4)</small>
+| coaches_1       = 2 <small>(2)</small>
+| AP_2            = 2 <small>(8)</small>
+| coaches_2       = 2 <small>(3)</small>
+| AP_3            = 2 <small>(8)</small>
+| coaches_3       = 2 <small>(2)</small>
+| AP_4            = 2 <small>(6)</small>
+| coaches_4       = 2 <small>(1)</small>
+| harris_4        = 2 <small>(3)</small>
+| AP_5            = 2 <small>(6)</small>
+| coaches_5       = 2 <small>(1)</small>
+| harris_5        = 2 <small>(4)</small>
+| AP_6            = 2 <small>(7)</small>
+| coaches_6       = 2 <small>(4)</small>
+| harris_6        = 2 <small>(13)</small>
+| AP_7            = 2 <small>(8)</small>
+| coaches_7       = 2 <small>(7)</small>
+| harris_7        = 2 <small>(17)</small>
+| bcs_7           = 2
+| AP_8            = 2 <small>(10)</small>
+| coaches_8       = 2 <small>(8)</small>
+| harris_8        = 2 <small>(18)</small>
+| bcs_8           = 1
+| AP_9            = 2 <small>(8)</small>
+| coaches_9       = 2 <small>(5)</small>
+| harris_9        = 2 <small>(16)</small>
+| bcs_9           = 2
+| AP_10           = 2 <small>(8)</small>
+| coaches_10      = 2 <small>(6)</small>
+| harris_10       = 2 <small>(16)</small>
+| bcs_10          = 2
+| AP_11           = 2 <small>(9)</small>
+| coaches_11      = 2 <small>(7)</small>
+| harris_11       = 2 <small>(19)</small>
+| bcs_11          = 2
+| AP_12           = 2 <small>(14)</small>
+| coaches_12      = 2 <small>(13)</small>
+| harris_12       = 2 <small>(25)</small>
+| bcs_12          = 2
+| AP_13           = 2 <small>(10)</small>
+| coaches_13      = 2 <small>(9)</small>
+| harris_13       = 2 <small>(14)</small>
+| bcs_13          = 2
+| AP_14           = 2 <small>(9)</small>
+| coaches_14      = 2 <small>(7)</small>
+| harris_14       = 2 <small>(14)</small>
+| bcs_14          = 2
+| AP_15           = 1 <small>(65)</small>
+| coaches_15      = 1 <small>(62)</small>
+}}
+The pre-season editions of the [[Associated Press Poll]] and ''[[USA Today]]'' [[Coaches Poll]] pre-season polls both ranked Texas number&nbsp;two in the nation behind defending National Champion [[University of Southern California]].<ref name="autogenerated5">{{cite web |url=http://preseason.stassen.com/consensus/2005.html#national|title=2005 Preseason Consensus|work=Stassen|access-date=July 24, 2006|archive-url=https://web.archive.org/web/20060716125850/http://preseason.stassen.com/consensus/2005.html|archive-date=July 16, 2006}}</ref> The two teams maintained those rankings throughout the entire 2005&nbsp;regular season. Texas was ranked second in each week of the [[Bowl Championship Series|BCS rankings]], except for one week where Texas took the top spot with USC falling to number&nbsp;two.<ref name="College Football Rankings"/><ref>{{cite web |title=2005 Bowl Championship Series Standings|url=http://www.bcsfootball.org/files/bcs-2005.pdf|publisher=The National Football Foundation & College Hall of Fame, Inc|access-date=July 20, 2006|archive-url=https://web.archive.org/web/20060515083305/http://www.bcsfootball.org/files/bcs-2005.pdf|archive-date=May 15, 2006}}</ref> The BCS rankings during 2005 were based on a formula which factored in the votes of two human polls (the USA Today coach's poll and the Harris Interactive poll), combined with a variety of computer rankings.<ref>{{cite web |url=http://www.bcsfootball.org/index2.cfm?page=standings|archive-url=https://web.archive.org/web/20060810224056/http://www.bcsfootball.org/index2.cfm?page=standings|archive-date=August 10, 2006|title=BCS Standings |work=[[Fox Sports (USA)|Fox Sports]]|access-date=July 31, 2006}}</ref> The computer rankings favored Texas as the No. 1 team throughout the entire season, due partly to Texas's wins over ranked programs such as [[Ohio State University]] and [[Texas Tech University]].<ref>{{cite news |url=https://www.usatoday.com/sports/sagarin/fbt05.htm|title=Jeff Sagarin NCAA football ratings|newspaper=[[USA Today]]|date=December 2005|access-date=September 5, 2007}}</ref><ref>{{cite web |url=http://www.fanblogs.com/bcs_poll/005984.php|title=BCS Poll 2005 – Week 2|publisher=Rivals.com|date=October 24, 2005|access-date=September 5, 2007|archive-url=https://web.archive.org/web/20070928121157/http://www.fanblogs.com/bcs_poll/005984.php|archive-date=September 28, 2007}}</ref>
+
+On October 24, 2005, Texas passed USC in the BCS rankings due to a strong showing in the computer rankings, which favored the Longhorns because of the overall strength of their opponents as well as the October 22, 2005, win over previously unbeaten Texas Tech. The first-place ranking was the first for UT in the BCS era, and the first top ranking in any major football poll since October 8, 1984, when they were atop both the Associated Press and Coaches polls.<ref>{{cite news |author=Veyhl, Jake |url=http://www.dailytexanonline.com/news/2005/10/25/TopStories/Longhorns.No.1.For.First.Time.In.Bcs.Rankings-1032632.shtml|archive-url=https://web.archive.org/web/20080531010711/http://media.www.dailytexanonline.com/media/storage/paper410/news/2005/10/25/TopStories/Longhorns.No.1.For.First.Time.In.Bcs.Rankings-1032632.shtml|url-status=dead|archive-date=May 31, 2008|title=Longhorns Number 1 for First Time in BCS Rankings|date=October 25, 2005|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|access-date=August 20, 2007}}</ref> The 0.0007% margin separating Texas from USC was the slimmest margin between the top two teams since the inception of BCS rankings.<ref>{{cite news|author=Harmonson, Todd |url=http://www.signonsandiego.com/uniontrib/20051025/news_1s25bcs.html |title=Texas ascends to No. 1 in BCS ahead of USC |date=October 25, 2005 |newspaper=[[U-T San Diego|The San Diego Union-Tribune]] |publisher=Copley Press |access-date=August 20, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070313023517/http://www.signonsandiego.com/uniontrib/20051025/news_1s25bcs.html |archive-date=March 13, 2007 }}</ref>
+
+The stay at the top was short-lived. With the October 31, 2005, BCS rankings, Texas remained first in the computer rankings, with [[Virginia Tech Hokies football|Virginia Tech]] pulling even with USC for number&nbsp;two in the computer rankings. However, USC remained atop both human polls and was able to reclaim the top overall ranking. Texas and USC won the rest of their games and faced each other in the National Championship, which Texas won&nbsp;41–38. This was only the 35th&nbsp;meeting of the two&nbsp;top-ranked teams in the history of college football, including both regular season and bowl games.<ref>{{cite news |url=http://www.chron.com/disp/story.mpl/sports/college/4165951.html|title=Poll shift means 1 will play 2 – Ohio State, Utah get ready to clash in Austin|newspaper=[[Houston Chronicle]]|author=Duarte, Joseph|date=September 6, 2006|access-date=September 7, 2006}}</ref> The BCS system now ensures that the two&nbsp;top teams in the BCS rankings face each other annually in a national championship game,<ref name="BCS process">{{cite web |url=http://www.bcsfootball.org/bcsfb/eligibility|title=BCS Selection Policies and Procedures|publisher=The National Football Foundation & College Hall of Fame, Inc|access-date=August 29, 2007|archive-url=https://web.archive.org/web/20070815235148/http://www.bcsfootball.org/bcsfb/eligibility|archive-date=August 15, 2007}}</ref> but the methodology for ranking the teams remains controversial among fans and sportswriters.<ref name="deeply flawed">{{cite web |url=https://www.espn.com/college-football/news/story?id=2245440|title=Congress to look into 'deeply flawed' BCS system|publisher=[[ESPN]]|date=December 2, 2005|access-date=August 29, 2007}}</ref>
+
+The 2005&nbsp;season marks only the eighth&nbsp;time in 50&nbsp;years that exactly two&nbsp;teams have gone into the bowl season undefeated. This has been a major criticism of the BCS format, which does not use a playoff to determine the national championship. Unless there are exactly two unbeaten teams, both from BCS conferences, the choice of the top two&nbsp;teams can generate controversy. If more than two&nbsp;undefeated teams remain, then one or more of those teams must be left out. If one or fewer undefeated teams remain, then an opponent must be chosen from among the one-loss teams, meaning that other one-loss teams will be left out.<ref name="deeply flawed"/><ref>{{cite web |url=http://www.whatifsports.com/insider/default.asp?article=20061205|title=BCS Inequities and Solutions|author=Swartz, Elliot|work=What if Sports|access-date=August 17, 2007|archive-url=https://web.archive.org/web/20070928010640/http://www.whatifsports.com/insider/default.asp?article=20061205|archive-date=September 28, 2007}}</ref><ref>{{cite web |url=http://www.bceaglesfootball.com/bcnotes2005.htm|title=Boston College Football Notes|publisher=Boston College Department of Athletics|date=January 6, 2006|access-date=August 17, 2007|archive-url=https://web.archive.org/web/20070806235942/http://www.bceaglesfootball.com/bcnotes2005.htm|archive-date=August 6, 2007}}</ref>
+
+In the eight&nbsp;National Championship games through the 2006&nbsp;Rose Bowl, the team ranked number&nbsp;one prior to the game has won five&nbsp;times, while the number&nbsp;two&nbsp;team has won three&nbsp;times. Up to the 2007 season, no school had won the BCS championship twice.<ref name="BCS-archive">{{cite web |url=http://www.bcsfootball.org/news.cfm?headline=56|archive-url=https://web.archive.org/web/20060806140933/http://www.bcsfootball.org/news.cfm?headline=56|archive-date=August 6, 2006|title=Bowl Championship Series Week-by-Week Standings|publisher=The National Football Foundation & College Hall of Fame, Inc|access-date=July 30, 2006}}</ref> In the final polls after the bowl games, Texas received all 62&nbsp;first place votes in the Coaches Poll<ref>{{cite web|title=Final December 4th Rankings from the Harris Interactive College Football Poll |publisher=Harris Interactive |url=http://www.harrisinteractive.com/news/newsletters/bcsnews/BCS_Dec_4_2005.pdf |access-date=July 20, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060810094233/http://www.harrisinteractive.com/news/newsletters/bcsnews/BCS_Dec_4_2005.pdf |archive-date=August 10, 2006 }}</ref> and all 65&nbsp;first place votes in the AP Poll.<ref>{{cite web |title=College Football Rankings|publisher=[[ESPN]]|access-date=July 20, 2006|url=https://www.espn.com/college-football/rankings?pollId=null&weekNumber=16&seasonYear=2005}}</ref>
+
+==After the season==
+[[File:George W. Bush and Mack Brown with the 2005 Texas Longhorn football team.jpg|right|thumb|[[George W. Bush]] and [[Mack Brown]] give the [[Hook 'em Horns]] at the [[White House]] with the 2005 Texas Longhorn football team]]
+Analysts labeled the team, their season, and their championship victory as the greatest or among the greatest in the history of the sport. [[College Football News]] judged the 2005 Longhorns to have played the greatest college football season ever.<ref name="CCFN"/> Sports-writers at College Football News also consider the [[Rose Bowl (game)|2006 Rose Bowl]] to be the best college football game ever played.<ref name="10 greatest"/><ref>{{cite web |author=Fiutak, Pete|url=http://www.collegefootballnews.com/2006/TQ/Rose_Best.htm|archive-url=https://web.archive.org/web/20060616201851/http://www.collegefootballnews.com/2006/TQ/Rose_Best.htm|archive-date=June 16, 2006|title=Was the 2006 Rose Bowl the best college football game ever?|work=College Football News|date=January 10, 2006|access-date=August 20, 2007}}</ref> [[Furman Bisher]] of the [[Atlanta Journal-Constitution]] said "if there ever has been a greater game, I never saw it, and I've been watching college football games since 1934."<ref name="grand"/> ''Scout.com'' called it "one of the best national title games ever",<ref name="Scouts best"/> while Kevin Hench of Fox Sports called it "perhaps the greatest college football game ever played."<ref>{{cite web |url=http://msn.foxsports.com/other/story/6185260|archive-url=https://web.archive.org/web/20070930014527/http://msn.foxsports.com/other/story/6185260|archive-date=September 30, 2007|author=Hench, Kevin|title=Turkey Shoot: Top 10 disappointments of 2006|work=[[Fox Sports (USA)|Fox Sports]]|date=June 1, 2007|access-date=August 20, 2007}}</ref> [[ESPN]] declared the 2006 Rose Bowl Game an [[ESPN Classic|instant classic]] and re-aired it within a week of the original broadcast.<ref name="encore">{{cite web |url=https://www.espn.com/espn/classic/news/story?id=2281595|title=2006 BCS Encore|date=January 5, 2006 |publisher=[[ESPN]]|access-date=July 27, 2006|url-status=live|archive-url=https://web.archive.org/web/20060614150604/http://sports.espn.go.com/espn/classic/news/story?id=2281595|archive-date=June 14, 2006}}</ref> ESPN later awarded the 2006 [[ESPY Award]] to the Longhorns and Trojans for the 2006 "Best Game" in any sport.<ref name="TexasTrifecta"/> Vince Young and Matt Leinart accepted the award on behalf of their teams.<ref name="TexasTrifecta"/><ref name="2006-ESPY">{{cite web|title=Texas Longhorns at the 2006 ESPY Awards – Lance Armstrong & Vince Young Video|work=Meanhorn|date=July 21, 2006|access-date=July 24, 2006|url=https://meanhorn.blogspot.com/2006_07_01_meanhorn_archive.html|archive-date=September 22, 2007|archive-url=https://web.archive.org/web/20070922194437/http://meanhorn.blogspot.com/2006_07_01_meanhorn_archive.html|url-status=dead}}</ref> ESPN columnist Mark Schlabach ranked the 2005&nbsp;Texas Longhorns as fourth-best among the first ten&nbsp;BCS-era champions.<ref name="ESPN">{{cite web |url=https://www.espn.com/college-football/columns/story?columnist=schlabach_mark&id=3406050&lpos=spotlight&lid=tab1pos1|title=2001 Hurricanes cream of BCS champions crop|author=Schlabach, Mark|publisher=[[ESPN]]|date=May 21, 2008|access-date=May 21, 2008|url-status=live|archive-url=https://web.archive.org/web/20080604163443/http://sports.espn.go.com/ncf/columns/story?columnist=schlabach_mark&id=3406050&lpos=spotlight&lid=tab1pos1|archive-date=June 4, 2008}}</ref>
+
+The championship game drew attention from political figures. Head Coach Mack Brown took a congratulatory call from United States President [[George W. Bush]], who told Brown, "Congratulations on a wonderful moment&nbsp;... Tell the team congratulations, we're proud of them."<ref name="Bush sleep call">{{cite news |last=Travers|first=Karen|url=https://abcnews.com/Politics/story?id=1474572&CMP=OTC-RSSFeeds0312|title=President Bush Wakes Up to Catch Longhorns' Rose Bowl Triumph on TV|work=[[ABC News (United States)|ABC News]]|date=January 5, 2005|access-date=January 2, 2007}}</ref> [[White House Press Secretary]] [[Scott McClellan]] said Bush wished Brown and the Longhorns all the best, and said that he looked forward to having them visit the [[White House]] soon.<ref name="Bush sleep call"/> Bush was formerly a [[List of governors of Texas|governor of Texas]] and his daughter Jenna is a UT graduate.<ref name="Bush-call">{{cite news |url=http://www.dailytexanonline.com/news/2006/01/04/TopStories/Bush-Calls.Mack.Brown.To.Congratulate.Longhorns-1308496.shtml|archive-url=https://web.archive.org/web/20080531010717/http://media.www.dailytexanonline.com/media/storage/paper410/news/2006/01/04/TopStories/Bush-Calls.Mack.Brown.To.Congratulate.Longhorns-1308496.shtml|url-status=dead|archive-date=May 31, 2008|title=Bush calls Mack Brown to congratulate Longhorns|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=January 4, 2006|access-date=July 27, 2006}}</ref> On February 14, 2006, Bush did host the team and coaches at the White House.<ref name="White House">{{cite web |title=President Welcomes University of Texas Longhorns, 2005 NCAA Football Champions, to the White House|publisher=Office of the President of the United States|url=https://georgewbush-whitehouse.archives.gov/news/releases/2006/02/20060214.html|date=February 14, 2006|access-date=July 27, 2006}}</ref> [[Governor of California|California Governor]] [[Arnold Schwarzenegger]] lost a bet with [[Texas Governor]] [[Rick Perry]] on the outcome and had to send Perry a basket of "California wines, fruit and other goodies".<ref name="Fans"/><ref>{{cite news |url=http://www.businesswire.com/news/home/20051230005224/en/California-Texas-Governors-Bet-Prized-Agricultural-Products|title=California and Texas Governors Bet Prized Agricultural Products on Rose Bowl Outcome|publisher=Business Wire|date=December 30, 2005|access-date=September 5, 2007}}</ref> The food was donated to [[United States National Guard|National Guard]] troops in Texas.<ref>{{cite web|url=http://gov.ca.gov/index.php?/press-release/1116/ |archive-url=https://web.archive.org/web/20060924053237/http://gov.ca.gov/index.php?%2Fpress-release%2F1116%2F |url-status=dead |archive-date=September 24, 2006 |title=Governor Schwarzenegger and Texas Governor Rick Perry Place Friendly Wager Over Rose Bowl Game |publisher=Office of the Governor of California |date=December 30, 2005 |access-date=September 5, 2007 }}</ref> Both governors also offered autographed, handmade cowboy boots that were auctioned to benefit survivors of [[Hurricane Rita]] and [[Hurricane Katrina]].<ref>{{cite news |url=http://keyetv.com/rosebowl/local_story_015225406.html|archive-url=https://web.archive.org/web/20070928031508/http://keyetv.com/rosebowl/local_story_015225406.html|archive-date=September 28, 2007|title=Perry Thanks Longhorns, Awards Governor's Cup|work=KEYE|location=Austin|date=January 15, 2006|access-date=September 5, 2007}}</ref> Los Angeles Mayor [[Antonio Villaraigosa]] lost a bet with [[Austin, Texas|Austin]] Mayor [[Will Wynn]] and had to send a basket of produce, such as avocados, from a local farmers' market; Wynn had bet Texas' finest barbecue.<ref name="Fans">{{cite news |title=Fans turn out early at Rose Bowl for national championship game|url=http://www.dailytexanonline.com/media/storage/paper410/news/2006/01/04/RoseBowl2006/Fans-Turn.Out.Early.At.Rose.Bowl.For.National.Championship.Game-1308430-page2.shtml?norewrite200607130306&sourcedomain=www.dailytexanonline.com |newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=January 4, 2006|access-date=July 13, 2006|archive-url=https://web.archive.org/web/20070928003602/http://www.dailytexanonline.com/media/storage/paper410/news/2006/01/04/RoseBowl2006/Fans-Turn.Out.Early.At.Rose.Bowl.For.National.Championship.Game-1308430-page2.shtml?norewrite200607130306&sourcedomain=www.dailytexanonline.com|archive-date=September 28, 2007}}</ref>
+
+Seconds after Texas beat Southern California 41–38, the university lit the UT tower orange, the traditional signal of victory on the campus.<ref>{{cite web |url=https://www.espn.com/college-football/bowls05/news/story?id=2280931|title=Tower lit orange as UT students celebrate title|publisher=[[ESPN]]|date=January 5, 2006|access-date=August 28, 2007}}</ref> Since this was a national championship, office lights were also left selectively lit in order to form a number "1" on all four sides of the tower (pictured).<ref name="lighting configuration" /> Texas students and fans spilled onto the streets of Austin and made their way to campus for an impromptu celebration. Though police were out in force, there were no reports of problems.<ref name="erupt">{{cite news |url=http://www.myplainview.com/news/article/UT-students-erupt-in-victory-8486981.php|title=UT students erupt in victory|newspaper=[[Plainview Daily Herald]]|agency=Associated Press|author=Castro, April|date=January 4, 2006|access-date=September 3, 2017}}</ref> The school commissioned a painting titled ''[[The University of Texas National Championship 2005]]'' by [[Opie Otterstad]] to commemorate the win in the Rose Bowl and the National Championship.<ref name="ART on fth">{{cite web |title=May 6–7 UT Championship Commemorative – Painting Unveiling|url=http://downtownaustin.com/newsarchive/2006_04_30_archive|publisher=Downtown Austin Alliance|date=May 6, 2006|access-date=July 26, 2006|archive-url=https://web.archive.org/web/20060614093115/http://downtownaustin.com/newsarchive/2006_04_30_archive|archive-date=June 14, 2006|url-status=dead}}</ref>
+
+Special editions of magazines and products featured the team. ''[[Dave Campbell's Texas Football]]'' put out a 45,000-copy special issue titled ''One for the Ages – Vince Young Leads Longhorns to the Fourth National Title''. This issue included a column from Longhorn fan [[Matthew McConaughey]] as well as 15&nbsp;pages of photos from the Rose Bowl. The cover featured Young kissing the "crystal football" national championship trophy.<ref name="DCTF">{{cite news |title=One for the Ages – Vince Young Leads Longhorns to the Fourth National Title|date=January 2001|work=Dave Campbell's Texas Football|publisher=Host Communications Inc.|pages=3–90}}</ref> ''[[Sports Illustrated]]'' held up their regular weekly edition to await the results of the Rose Bowl. They finally went to press with a cover showing Young diving into the end zone with the label "[[Superman]]". Analysis inside the issue gave Young a large part of the credit for the win.<ref name="Superman">{{cite magazine |title=Superman|magazine=Sports Illustrated|date=January 9, 2006|publisher=Time Warner|pages=30–39}}</ref> They also printed a special commemorative issue in the state of Texas with Young on the cover, shouting in triumph amidst a storm of multi-colored [[confetti]] after winning the game. Features in the special edition included a story on ''Vince Young's Glory Days'' by Tim Layden, as well as a story dissecting ''How the'' Rose Bowl ''was won'' by Austin Murphy. The issue was on sale alongside the regular edition of the magazine. [[General Mills]] produced a commemorative issue [[Wheaties]] box featuring Mack Brown and a Texas Longhorns football helmet on the front. The commemorative packaging was sold nationwide. Texas is the first national college football champion to be featured since Nebraska was on the box in 1997.<ref name="Wheaties">{{cite web |title=Longhorns get cereal bowl win: Wheaties cover|date=January 5, 2006 |publisher=[[ESPN]]|url=https://www.espn.com/college-football/bowls05/news/story?id=2281303|access-date=July 27, 2006|url-status=live|archive-url=https://web.archive.org/web/20060614150551/http://sports.espn.go.com/ncf/bowls05/news/story?id=2281303|archive-date=June 14, 2006}}</ref>
+
+Individual players and coaches also received honors. "Vince Young Day" was proclaimed by Mayor [[Bill White (Texas politician)|Bill White]] in [[Houston]] on January 10, 2006, to honor the Houston native. White said that Young is "an inspiration to all Houstonians, both young and old."<ref name="VYDay">{{cite web |url=http://www.houstontx.gov/mayor/gallery/vinceyoung.html|title=Vince Young Day in Houston, Texas|date=January 10, 2006|publisher=City of Houston|access-date=July 27, 2006|archive-url=https://web.archive.org/web/20060209233633/http://www.houstontx.gov/mayor/gallery/vinceyoung.html|archive-date=February 9, 2006}}</ref> On January 15, 2006, 51,244&nbsp;Texas fans gathered in [[Darrell K. Royal – Texas Memorial Stadium]] to celebrate the team and their victorious season.<ref name="celebrating">{{cite news |url=http://www.statesman.com/sports/content/news/stories/local/01/16utcelebration.html|archive-url=https://web.archive.org/web/20060522020614/http://www.statesman.com/sports/content/news/stories/local/01/16utcelebration.html |archive-date=May 22, 2006 |title=Celebrating a championship, at last – More than 50,000&nbsp;attend Longhorn celebration|newspaper=[[Austin American-Statesman]]|date=January 16, 2006|access-date=July 13, 2006}}</ref> Mack Brown was named the [[Paul "Bear" Bryant Award|Paul "Bear" Bryant College Football Coach of the Year]], as voted on by the National Sportscasters and Sportswriters Association. Brown became the first winner of the award from UT since [[Darrell Royal]] in 1963.<ref name="Coach of the Year">{{cite news |url=http://media.www.dailytexanonline.com/media/storage/paper410/news/2006/01/18/RoseBowlTab/Head-Coach.Reaches.Summit-1434846.shtml|title=Head coach reaches summit – Fans looking at Brown in new light after national championship run|newspaper=[[The Daily Texan]]|publisher=Texas Student Media|date=January 18, 2006|access-date=July 27, 2006|author=Veyhl, Jake|archive-url=https://web.archive.org/web/20070930203350/http://media.www.dailytexanonline.com/media/storage/paper410/news/2006/01/18/RoseBowlTab/Head-Coach.Reaches.Summit-1434846.shtml|archive-date=September 30, 2007|url-status=dead}}</ref> The championship season lifted the reputation of Mack Brown and the offensive coordinator, [[Greg Davis (American football coach)|Greg Davis]]. Davis was consistently criticized for over-conservative play-calling. After the championship win the criticism quieted down, but did not go away completely. As of 2007 sportswriters continue to debate whether Vince Young and the other talented UT players succeeded despite Davis or because of him.<ref>{{cite web|url=http://texas.scout.com/2/628021.html|title=The Top Ten Controversies in Texas History|author=Lucksinger, Ross|work=College Football News|date=March 19, 2007|access-date=April 25, 2007|url-status=dead|archive-url=https://web.archive.org/web/20071031033745/http://texas.scout.com/2/628021.html|archive-date=October 31, 2007|df=mdy-all}}</ref><ref>{{cite news |title=Giving Davis his due|newspaper=[[Austin American-Statesman]]|author=Bohls, Kirk|date=November 3, 2006|page=C1}}</ref>
+
+Despite previous statements that he would return for his senior season, redshirt junior quarterback Vince Young announced that he would forgo his final year of NCAA eligibility and made himself eligible for the 2006 [[National Football League]] draft.<ref name="Truth">{{cite magazine|url=http://sportsillustrated.cnn.com/2006/scorecard/01/13/truth.rumors.college/ |title=Truth and Rumors |magazine=Sports Illustrated |date=January 13, 2006 |access-date=July 13, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20090615020946/http://sportsillustrated.cnn.com/2006/scorecard/01/13/truth.rumors.college/ |archive-date=June 15, 2009 }}</ref> The [[Tennessee Titans]] chose him as the third overall [[draft pick]].<ref name="NFL-draft"/> Besides Young, five other Longhorns from this championship team joined professional teams through the [[2006 NFL draft]] – [[Michael Huff]] (number 7 overall), [[Cedric Griffin]] (number 48 overall), [[David Thomas (American football)|David Thomas]] (number 86 overall), [[Jonathan Scott (American football)|Jonathan Scott]] (number 141 overall) and [[Rodrique Wright]] (number 222 overall).<ref name="autogenerated7">{{cite web |url=http://nfl.com/draft/drafttracker/school/TX|title=Draft Tracker – Texas|publisher=National Football League|date=April 30, 2006|access-date=July 27, 2006|archive-url=https://web.archive.org/web/20060708171702/http://www.nfl.com/draft/drafttracker/school/TX|archive-date=July 8, 2006}}</ref> As a result, fullback [[Ahmard Hall]] was re-united with his former teammate Vince Young in the NFL, playing for Tennessee. One year later, seven more members of this team were selected in the [[2007 NFL draft]] – [[Michael Griffin (American football)|Michael Griffin]] (number 19 overall), [[Aaron Ross (American football)|Aaron Ross]] (number 20 overall), [[Justin Blalock]] (number 39 overall), [[Tim Crowder (American football)|Tim Crowder]] (number 56 overall), [[Brian Robison]] (number 102 overall), [[Tarell Brown]] (number 147 overall), [[Kasey Studdard]] (number 183 overall).<ref name="NFL Draft tracker">{{cite web |url=http://insider.espn.go.com/nfldraft/draft/tracker/school?id=2432&action=login&appRedirect=http%3A%2F%2Finsider.espn.go.com%2Fnfldraft%2Fdraft%2Ftracker%2Fschool%3Fid%3D2432|title=NCAA Schools: Texas|publisher=[[ESPN]]|date=April 29, 2007|access-date=May 1, 2007|archive-url=https://web.archive.org/web/20070529080939/http://insider.espn.go.com/nfldraft/draft/tracker/school?id=2432&action=login&appRedirect=http%3A%2F%2Finsider.espn.go.com%2Fnfldraft%2Fdraft%2Ftracker%2Fschool%3Fid%3D2432|archive-date=May 29, 2007}}</ref> [[Lyle Sendlein]] and [[Selvin Young]] were not drafted but signed with NFL teams as free agents.<ref name="MB2007Draft">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=2797&change_well_id=2 |title=2007 NFL Draft |publisher=University of Texas at Austin Department of Athletics |access-date=May 1, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070426101210/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_article_id=2797&url_subchannel_id=&change_well_id=2 |archive-date=April 26, 2007 |df=mdy }}</ref> In the [[2008 NFL draft]], five&nbsp;more Longhorns from this team were selected: Limas Sweed (number 53rd overall), Jamaal Charles (number 73 overall), Jermichael Finley (number 91 overall), [[Tony Hills (American football)|Tony Hills]] (number 130 overall), and [[Frank Okam]] (number 151 overall).<ref name="Draft">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3780&change_well_id=2|title=Five Longhorns chosen in 2008 NFL Draft|publisher=University of Texas at Austin Department of Athletics|date=April 27, 2008|access-date=May 10, 2008|archive-url=https://web.archive.org/web/20080507042604/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3780&change_well_id=2|archive-date=May 7, 2008}}</ref> In addition, [[Brandon Foster]], [[Marcus Griffin]], [[Nate Jones (wide receiver)|Nate Jones]] and [[Derek Lokey]] agreed to sign free-agent contracts with NFL teams.<ref name="Free">{{cite web |url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3781&change_well_id=2|title=Four Longhorns to sign NFL free-agent contracts|publisher=University of Texas at Austin Department of Athletics|date=April 28, 2008|access-date=May 10, 2008|archive-url=https://web.archive.org/web/20080503031351/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=3781&change_well_id=2|archive-date=May 3, 2008}}</ref>
+
+For the [[fiscal year]] which ended in August 2005, just as the 2005 football season was starting, Texas was the nation's richest and most profitable football program, with revenue of {{Nowrap|$53.2 million}}, and a profit of {{Nowrap|$38.7 million}}.<ref name="BC$"/> Following the national championship, for the 2005–2006 fiscal year, UT also led the nation in royalties from merchandise sales, setting a new national record at {{Nowrap|$8.2 million}}. These royalties went to the university as a whole, not specifically to the athletics programs.<ref>{{cite news |url=https://www.usatoday.com/sports/college/2006-08-26-ncaa-merchandise_x.htm?POE=SPOISVA|title=Longhorns knock off Tar Heels to lead nation in merchandising revenue|newspaper=[[USA Today]]|date=August 26, 2006|access-date=April 25, 2007}}</ref> The team topped the merchandise rankings again for the 2006–2007 fiscal year.<ref name="Two-year merchandise">{{cite news |url=http://www.statesman.com/sports/content/sports/stories/longhorns/08/16/0816royalties.html|archive-url=https://archive.today/20120914133609/http://www.statesman.com/sports/content/sports/stories/longhorns/08/16/0816royalties.html |archive-date=September 14, 2012 |title=Texas repeats as national champion in merchandising|newspaper=[[Austin American-Statesman]]|access-date=August 17, 2007|date=August 16, 2007|author=Maher, John}}</ref>
+
+The official website of UT football posted a special logo (pictured) proclaiming the Longhorns as the national champions.<ref name="weblogo">{{cite web |url=http://www.mackbrown-texasfootball.com|publisher=University of Texas at Austin Department of Athletics|title=National Champions|access-date=January 20, 2006|archive-url=https://web.archive.org/web/20060118052422/http://www.mackbrown-texasfootball.com/|archive-date=January 18, 2006}}</ref> The logo featured the script "National Champions" centered prominently in the center, with "MACKBROWN-TEXASFOOTBALL.COM" in the lower left and "THE OFFICIAL SITE OF THE UNIVERSITY OF TEXAS LONGHORNS" in the lower right. In the background was an image of a rose, with a small Longhorn symbol appearing in front of the rose and between the two sections of the smaller print. In the upper right-hand side, the years "1963, 1969, 1970, 2005" appear, with the "2005" given special emphasis. These years correspond to the four consensus national championships won by the UT football team. The special logo was removed from the website's home page after a few months, but as of 2007 it is still found on certain portions of the site related to the 2005 season.<ref name="web logo">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=1959&change_well_id=2 |title=2005 Schedule/Results |publisher=University of Texas at Austin Department of Athletics |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20071204002148/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=40&url_subchannel_id=&url_article_id=1959&change_well_id=2 |archive-date=December 4, 2007 }}</ref>
+
+==List of accomplishments==
+Longhorn players from both the offense and defense set records for their performance during the season or received national recognition and awards.
+* Vince Young won the [[Davey O'Brien Award]], presented annually to the quarterback adjudged by the Davey O'Brien Foundation to be the best of all National Collegiate Athletic Association quarterbacks.<ref>{{cite web |url=https://www.espn.com/college-football/awards?awardId=3|title=Davey O'Brien Award|publisher=[[ESPN]]|access-date=February 20, 2007|archive-url=https://web.archive.org/web/20090218123305/http://sports.espn.go.com/ncf/awards?awardId=3|archive-date=February 18, 2009|url-status=live}}</ref> Young also won the [[Maxwell Award]], presented annually to the nation's top college football player as adjudged by a panel of [[sportscaster]]s, [[sportswriter]]s, and [[National Collegiate Athletic Association]] (NCAA) [[head coach]]es and the membership of the [[Maxwell Football Club]].<ref>{{cite web |url=http://www.maxwellfootballclub.org/content/awards/maxwell/2005/bio_young.htm|title=The Maxwell Award – College Player of the Year|publisher=Maxwell Football Club|access-date=February 20, 2007|archive-url=https://web.archive.org/web/20060317164116/http://www.maxwellfootballclub.org/content/awards/maxwell/2005/bio_young.htm|archive-date=March 17, 2006|url-status=dead}}</ref> Furthermore, he won the [[Manning Award]], the only quarterback award which takes into account the athlete's performance in the [[NCAA football bowl games, 2005-06|bowl season]], as opposed to being awarded at the end of regular season play.<ref>{{cite web |url=http://www.allstatesugarbowl.com/manning.php?content=manning&section=manning|archive-url=https://web.archive.org/web/20061208093913/http://www.allstatesugarbowl.com/manning.php?content=manning&section=manning|archive-date=December 8, 2006|title=Manning Award|publisher=Allstate Sugar Bowl|access-date=February 21, 2007}}</ref>
+* Young had 1,050&nbsp;rushing yards and&nbsp;3,036&nbsp;passing yards, making him the first player in [[NCAA Division I-A]] or [[NCAA Division I-AA|I-AA]] history to rush for 1,000&nbsp;yards and throw for 2,500&nbsp;yards in a single season.<ref name="NCAA record book">{{cite web |url=http://web1.ncaa.org/web_files/stats/football_records/DI/2006/2006RB.pdf|title=Official 2006 NCAA Divisions I-A and I-AA Football Records Book|publisher=National Collegiate Athletic Association|year=2006|access-date=September 5, 2010}}</ref><ref name="Rose Bowl Game Notes"/>
+* In 2007, ESPN compiled a list of the top 100&nbsp;plays in [[history of American football|college football history]]; Vince Young's game-winning touchdown in the [[2006 Rose Bowl]] ranked number 5.<ref name="top 5">{{cite web |title=Iconic moments for college football's time capsule|url=https://www.espn.com/college-football/columns/story?columnist=maisel_ivan&id=2915514|publisher=[[ESPN]]|date=June 25, 2007|access-date=August 29, 2008}}</ref>
+* Michael Huff, Jonathan Scott, Rodrique Wright, and Vince Young were named to first team of the 2005 Associated Press [[All-America]]n Team; Justin Blalock and Aaron Harris were named to the third team.<ref>{{cite web |url=http://www.nationalchamps.net/2005/awards/AA_ap.htm|title=AP All-American team|publisher=National Collegiate Athletic Association|access-date=February 20, 2007}}</ref>
+* Michael Huff won the [[Jim Thorpe Award]], presented annually to the top defensive back in college football as adjudged by the [[Jim Thorpe Association]].<ref>{{cite web |url=http://www.jimthorpeassoc.org/Awards/JTAPastWinners.html|archive-url=https://web.archive.org/web/20071006090155/http://www.jimthorpeassoc.org/Awards/JTAPastWinners.html|archive-date=October 6, 2007|title=The Jim Thorpe Award – Past Winners|publisher=Jim Thorpe Association|access-date=February 20, 2007}}</ref>
+
+The team also set school and NCAA records and received accolades.
+
+* UT completed the ninth [[List of undefeated Division I-A football teams|perfect season]] in the history of Longhorn football,<ref name="All time results"/> and the first undefeated season since 1969.
+* This season marked the first football championship by any university in Texas since the 1970 UT championship season.<ref name="NCAA_Championship_list"/>
+* The Longhorns finished the season as the only unbeaten team in the nation, going 13–0 overall.<ref name="Big12_standings"/> Texas won 13&nbsp;games in a season for the first time in school history.<ref name="Rose Bowl Game Notes">{{cite web|url=http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=&url_article_id=1877&change_well_id=2 |title=Rose Bowl Game Notes |publisher=University of Texas at Austin Department of Athletics |access-date=December 31, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20070926225543/http://www.mackbrown-texasfootball.com/index.php?s=&url_channel_id=&url_article_id=1877&change_well_id=2 |archive-date=September 26, 2007 }}</ref> Only five teams have ever won more games (14) and posted a perfect record in a single NCAA Division I-A football season before the College Football Playoff: Ohio State in 2002, Alabama and Boise State in 2009, Auburn in 2010, and Florida State in 2013. Fourteen&nbsp;other teams have scored 13&nbsp;wins in a season.<ref name="NCAA record book"/>
+* With the conclusion of the 2005&nbsp;season, UT posted five&nbsp;consecutive ten-win seasons and eight&nbsp;consecutive nine-win campaigns for the first time in school history (though seasons are generally longer than in the past).<ref name="Rose Bowl Game Notes"/>
+* Texas' 652&nbsp;points were an [[NCAA Division&nbsp;I]] record for points scored in a season (broken by the 716 points scored by the 2008 Oklahoma Sooners).<ref name="Rose Bowl Game Notes"/> The previous record was 624&nbsp;points scored by Nebraska in 1983 (under NCAA rules, bowl game statistics count toward the total in 2005. Thus, all thirteen of Texas's games are counted in accumulating the 652 points. The 1983 Nebraska team scored 654 points, including its bowl game, but only its twelve regular season games are counted for statistics, thus the 624 total points).<ref name="Rose Bowl Game Notes"/><ref name="Team Records"/> Their 50.2&nbsp;points per game set a new school record.<ref name="UT school records"/>
+* The Horns set two new school records for total yardage. The first was a new single-season total-yardage record with 6,657, passing the previous record of 5,709 set in 2003. Of the 6,657&nbsp;yards, 556&nbsp;yards were earned in the Rose Bowl.<ref name="Rose Bowl Game Notes"/><ref name="Team Records"/> The second record was most total yards per game at 512.1.<ref name="Team Records"/> They also set a school single-season record for yards per rushing play with 5.9.<ref name="UT school records">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/records_season_statistics.pdf |title=Season Statistics (1953–2006) |publisher=University of Texas at Austin Department of Athletics |year=2007 |access-date=August 29, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071013155013/http://www.mackbrown-texasfootball.com/doc_lib/records_season_statistics.pdf |archive-date=October 13, 2007 }}</ref>
+* In total yards per play, 2005&nbsp;stands second on the UT record list with 7.07. The record for most yards per play is held by the 1993&nbsp;team with 7.44.<ref name="Team Records"/>
+* With 5&nbsp;rushing touchdowns scored in the Rose Bowl, Texas scored 55&nbsp;for the season, setting a new single-season school record. The old record of 52&nbsp;touchdowns was set in 1969 and equaled in 1970.<ref name="Rose Bowl Game Notes"/><ref name="Team Records">{{cite web|url=http://www.mackbrown-texasfootball.com/doc_lib/records_team.pdf |title=Team Records |publisher=University of Texas at Austin Department of Athletics |access-date=February 21, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071012130026/http://www.mackbrown-texasfootball.com/doc_lib/records_team.pdf |archive-date=October 12, 2007 }}</ref>
+* On January 25, 2006, the [[United States Senate]] bestowed another honor on the team when [[United States Senate|Senator]] [[Kay Bailey Hutchison]] presented Senate Resolution 352 commending the team for winning their fourth national championship.<ref name="Senate-res">{{cite web |url=https://www.senate.gov/~hutchison/speec485.htm|title=Senate Resolution 352 – Commending the University of Texas at Austin Longhorns Football Team for Winning the 2005 Bowl Championship Series National Championship|publisher=United States Senate|date=January 25, 2006|access-date=July 30, 2006|archive-url=https://web.archive.org/web/20060729141322/https://www.senate.gov/~hutchison/speec485.htm|archive-date=July 29, 2006}}</ref>
+
+==Notes and references==
+{{reflist|colwidth=30em}}
+
+==Further reading==
+* ''Longhorns' Perfect Drive: Texas' 2005 National Championship Season'' Sports Publishing (January 15, 2006) {{ISBN|978-1-59670-116-8}}
+* ''Sports Illustrated CFB Texas'' # Time Inc. Magazine Company (January 9, 2006) {{ISBN|978-1-58060-762-9}}
+* ''Sports Illustrated College Football Championship Commemorative Issue 2006'' The Time Inc. Magazine Company (January 6, 2006) {{ISBN|978-1-58060-758-2}}
+* ''Texas Pride: Longhorn Glory Shines Through an Unforgettable Championship Season'' Triumph Books (January 31, 2006) {{ISBN|978-1-57243-876-7}}
+
+==External links==
+{{Commons}}
+{{wikiquote|Texas Longhorns football}}
+{{wikisource|We choose to go to the moon}}
+{{wikisource|US Senate Resolution 352}}
+* {{cite web|url=http://www.utexasclan.com/hornfans/TheHornsSound.wmv|title=The Horns Sound: 2005 Texas Longhorns Football Season Highlights Video|author=Thelonious Monkey|format=WMV|access-date=December 12, 2006|url-status=dead|archive-url=https://web.archive.org/web/20160114093439/http://www.utexasclan.com/hornfans/TheHornsSound.wmv|archive-date=January 14, 2016|df=mdy-all}}
+* {{cite web |url=http://www.utexasclan.com/photos/videos.php|title=2005 Texas Longhorns Football Highlights |publisher=UTexas Clan Publishing|access-date=December 12, 2006|archive-url=https://web.archive.org/web/20061230161757/http://www.utexasclan.com/photos/videos.php|archive-date=December 30, 2006}}
+* {{cite web |url=http://www.big12sports.com/sports/m-footbl/spec-rel/010506aaa.html|archive-url=https://web.archive.org/web/20061106174923/http://www.big12sports.com/sports/m-footbl/spec-rel/010506aaa.html|archive-date=November 6, 2006|title=Photo Gallery|publisher=Big 12 Conference|access-date=December 12, 2006}}
+* {{cite news|url=https://www.espn.com/college-football/bowls05/bowls?game=rose|title=2006 Rose Bowl analysis|publisher=[[ESPN]]|date=January 6, 2006|access-date=September 16, 2009}}
+
+{{2005 Texas Longhorns football navbox}}
+{{Texas Longhorns football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Big 12 Conference football champions}}
+{{featured article}}
+
+[[Category:2005 Big 12 Conference football season|Texas]]
+[[Category:Texas Longhorns football seasons]]
+[[Category:BCS National Champions]]
+[[Category:Big 12 Conference football champion seasons]]
+[[Category:Rose Bowl champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2005 in sports in Texas|Texas Longhorns football]]

@@ -1,0 +1,1333 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=March 2012}}
+{{Use American English|date=February 2026}}
+{{good article}}
+{{Infobox college sports team season
+| year = 2005
+| team = USC Trojans
+| sport = football
+| logo = USC Trojans logo.svg
+| logo_size = 100
+| logo_alt = 
+| image = 
+| image_size = 
+| image_alt = 
+| conference = Pacific-10 Conference
+| short_conf = Pac-10
+| CoachRank = 2<ref name="Final Coaches" />
+| APRank = 2<ref name="Final AP" />
+| record = 0–0, 12 wins 1 loss vacated<!-- See citation before changing. This source indicates official NCAA records reflect the season as being 0–0. --><ref name="Official Record">{{Cite web |last=Bonagura |first=Kyle |date=September 12, 2017 |title=USC says 4-0 mark vs. Texas is correct as NCAA voided Trojans' participation in 2005 season |url=https://www.espn.com/college-football/story/_/id/20686181/usc-trojans-claim-4-0-all-record-texas-longhorns-ignoring-bcs-title-loss |access-date=2025-01-12 |website=ESPN.com}}</ref>
+| conf_record = 0–0
+| conf_wins_vacated = 8
+| head_coach = [[Pete Carroll]]
+| hc_year = 5th
+| off_coach = [[Lane Kiffin]]
+| oc_year = 1st
+| def_coach = 
+| dc_year =
+| captain = [[Darnell Bing]]
+| captain2 = [[Reggie Bush]]
+| captain3 = [[Matt Leinart]]
+| captain4 = [[Dallas Sartz]]
+| off_scheme = [[Pro-style offense|Multiple pro-style]]
+| def_scheme = [[4–3 defense|4–3]]
+| stadium = [[Los Angeles Coliseum]]
+| champion = Pac-10 champion (vacated)
+| bowl = [[2006 Rose Bowl|Rose Bowl]] ([[BCS National Championship Game|BCS NCG]])
+| bowl_result = <br />L 38–41 (vacated) vs. [[2005 Texas Longhorns football team|Texas]]
+}}
+{{2005 Pacific-10 football standings}}
+
+The '''2005 USC Trojans football team''' represented the [[University of Southern California]] in the [[2005 NCAA Division I-A football season]], winning the [[Pacific-10 Conference]] (Pac-10), and playing for the [[NCAA Division I-A]] [[NCAA Division I-A national football championship|national championship]].<ref name="UCLA Recap">{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=253370030|archive-url=https://archive.today/20130103211532/http://sports.espn.go.com/ncf/recap?confId=&gameId=253370030|url-status=dead|archive-date=January 3, 2013|title=Trojans blast Bruins, punch ticket for Rose Bowl|publisher=ESPN|date=December 3, 2005|access-date=August 20, 2007}}</ref> The team was [[head coach|coached]] by [[Pete Carroll]], led on [[American football positions#Offense|offense]] by [[quarterback]] and [[Heisman Trophy|2004 Heisman Trophy winner]] [[Matt Leinart]],<ref name="Heisman-Leinart">{{cite web|url=http://www.heisman.com/sports/m-footbl/spec-rel/121104aaa.html |title=Matt Leinart Of The University Of Southern California Selected As The 2004 Heisman Winner |work=Heisman.com |date=December 11, 2004 |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060219155012/http://www.heisman.com/sports/m-footbl/spec-rel/121104aaa.html |archive-date=February 19, 2006 }}</ref> and played its home games in the [[Los Angeles Coliseum]].
+
+With many of their [[starting lineup|starters]] returning,<ref name="Notes">{{cite web|url=http://www.cstv.com/auto_pdf/p_hotos/s_chools/usc/sports/m-footbl/auto_pdf/05prenotes|archive-url=https://web.archive.org/web/20110524205324/http://www.cstv.com/auto_pdf/p_hotos/s_chools/usc/sports/m-footbl/auto_pdf/05prenotes|url-status=dead|archive-date=May 24, 2011|title=2005 USC Football Notes|format=[[PDF]]|work=USCTrojans.cstv.com|access-date=August 16, 2007}}</ref> a highly ranked [[Recruiting (college athletics)|recruiting class]],<ref name="Recruit">{{cite web|url=http://www.rivals.com/TeamRank.asp?type=0&sort=0&year=2005|title=2005 Team Ranking|publisher=Rivals.com|access-date=November 29, 2007}}</ref> and a number one ranking before the season,<ref name="Pre Rank1">{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/080505aab.html|archive-url=https://web.archive.org/web/20120207173708/http://www.usctrojans.com/sports/m-footbl/spec-rel/080505aab.html|url-status=dead|archive-date=February 7, 2012|title=USC Football Ranked No. 1 In USA Today Coaches Pre-Season Poll|publisher=USCTrojans|date=August 5, 2005|access-date=August 16, 2007}}</ref><ref name="Pre Rank2">{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/082005aaa.html|title=Trojans No. 1 In Preseason AP Poll|publisher=USCTrojans|date=August 20, 2005|access-date=August 16, 2007|archive-date=November 2, 2007|archive-url=https://web.archive.org/web/20071102193912/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/082005aaa.html|url-status=dead}}</ref> the team had high expectations of repeating as national champions and planned on becoming the first FBS-equivalent team to three-peat as AP champions since [[1936 Minnesota Golden Gophers football team|Minnesota in 1936]]. They had nearly all of their offensive starters returning, although they had only two returning defensive starters from the previous year. The team went undefeated in the [[Season (sports)#Regular season|regular season]] with nine of their twelve wins by 17&nbsp;points or more and were compared with the greatest teams in the [[History of American football|history of college football]].<ref name="Greatest">{{cite news | url=http://www.msnbc.msn.com/id/19988287/ | title=The greatest ever? | newspaper=The Orange County Register | date=July 27, 2007 | access-date=August 7, 2007}}{{dead link|date=August 2024|bot=medic}}{{cbignore|bot=medic}}</ref> Once again ranked first in the [[Bowl Championship Series]] (BCS) [[Bowl Championship Series#Rankings|rankings]], they were invited to the [[2006 Rose Bowl|national championship]] [[bowl game]] at the [[Rose Bowl (stadium)|Rose Bowl]], where they lost to the [[2005 Texas Longhorns football team|Texas Longhorns]].<ref name="Rose Recap">{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=260040030|archive-url=https://web.archive.org/web/20110525075631/http://sports.espn.go.com/ncf/recap?confId=&gameId=260040030|url-status=dead|archive-date=May 25, 2011|title=Horns of plenty: VY, Texas deny USC three-peat bid|publisher=ESPN|date=January 4, 2006|access-date=August 17, 2007}}</ref> With a final record of 12–1, they finished the season [[2005 NCAA Division I-A football rankings|ranked second in the nation]] in both the [[AP Poll|Associated Press]] (AP) and [[Coaches' Poll|Coaches']] Polls.<ref name="Final Coaches">{{cite web|url=https://www.espn.com/college-football/rankings?seasonYear=2005&pollId=2|title=2005 NCAA Football Rankings – Final (Dec. 12) (USA Today Coaches Poll)|publisher=ESPN|access-date=November 29, 2007}}</ref><ref name="Final AP">{{cite web|url=https://www.espn.com/college-football/rankings?seasonYear=2005&pollId=1|title=2005 NCAA Football Rankings – Final (Dec. 12) (AP Poll)|publisher=ESPN|access-date=November 29, 2007}}</ref>
+
+A number of players from the team won national awards, with [[running back]] [[Reggie Bush]] becoming the school's seventh Heisman Trophy winner before it was later [[Heisman Trophy#Nullification of 2005 award|vacated]] due to a violation of NCAA rules.<ref name="7 Heisman">{{cite web|url=http://www.heisman.com/sports/m-footbl/spec-rel/121005aaa.html |title=REGGIE BUSH OF THE UNIVERSITY OF SOUTHERN CALIFORNIA SELECTED AS THE 2005 HEISMAN WINNER |publisher=Heisman.com |access-date=November 29, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071207194903/http://www.heisman.com/sports/m-footbl/spec-rel/121005aaa.html |archive-date=December 7, 2007 }}</ref> Bush would eventually have his 2005 Heisman Trophy Award, as well as his USC statistics, reinstated.<ref name=bushreinstatedhonorsandstats>{{cite news|url=https://apnews.com/article/heisman-reggie-bush-5ec9ed713534ca1081a0777b699d0385|title=Reggie Bush is reinstated as 2005 Heisman Trophy winner, with organizers citing NIL rule changes|publisher=Associated Press|date=April 24, 2024|accessdate=April 24, 2024}}</ref> Nevertheless, punishments which the NCAA enacted against USC still remain in effect.<ref name=uscnotreggiebush>{{cite news|url=https://foxsportsradio.iheart.com/content/2024-04-24-usc-still-frosty-despite-reggie-bush-getting-heisman-back/|title=USC Still Frosty Despite Reggie Bush Getting Heisman Back|first=Michael|last=Lingard|publisher=Fox Sports Radio|date=April 24, 2024|accessdate=April 24, 2024}}</ref> Following the season, Bush was selected second in the [[2006 NFL draft|2006 National Football League (NFL) draft]] and was followed by Leinart at tenth and nine other Trojans during the draft, with the team sending eleven players to the [[National Football League|NFL]] that season.<ref name="Draft1">{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/042906aad.html|title=Seven Trojans Taken In First Day Of NFL Draft|publisher=USCTrojans|date=April 29, 2005|access-date=August 21, 2007| archive-url= https://web.archive.org/web/20070807165956/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/042906aad.html| archive-date=August 7, 2007 | url-status= dead}}</ref><ref name="Draft2">{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/043006aaa.html|title=Four More Trojans Selected On Second Day Of NFL Draft|publisher=USCTrojans|date=April 30, 2005|access-date=August 21, 2007|archive-date=August 7, 2007|archive-url=https://web.archive.org/web/20070807165554/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/043006aaa.html|url-status=dead}}</ref>
+
+On June 10, 2010, USC was forced to vacate two wins from the 2004 season, and all wins from the 2005 season, after an NCAA investigation into the football program (and men's basketball program) declared Bush retroactively ineligible. Additional sanctions included a bowl ban in 2010 and 2011, and the loss of 30 football scholarships (10 per year in 2010, 2011, and 2012).<ref>Mark Saxon, [https://www.espn.com/los-angeles/ncf/news/story?id=5272615 NCAA delivers postseason football ban], ''ESPN'', June 10, 2010.</ref> All official NCAA records show the Trojans as having a 0–0 record during the 2005 season, including the loss to Texas in the national championship being vacated.<ref name="Official Record" />
+
+==Before the season==
+{{see also|American football rules|American football strategy}}
+
+The [[2003 USC Trojans football team|2003 Trojans]] finished the season with a 12–1 record and shared the national title with the [[2003 LSU Tigers football team|Louisiana State University (LSU) Tigers]]; USC won the Associated Press championship while LSU played for and won the BCS National Championship.<ref name="handicapping">{{cite news|url=http://sportspic.vegasexperts.com/articles.asp?aid=900 |title=A Three-Pete For USC in 2006? |author=Ness, Larry |publisher=Vegasexperts.com |access-date=August 21, 2007 |archive-url=https://web.archive.org/web/20070927162935/http://sportspic.vegasexperts.com/articles.asp?aid=900 |archive-date=September 27, 2007 |url-status=dead }}</ref> The 2004 Trojans finished with a 13–0 record that included a win in the [[2005 Orange Bowl|national championship game]]. The team became only the second team to be [[2004 NCAA Division I-A football rankings|ranked]] first in the AP Poll from pre-season until the end of the season, and the tenth team to repeat as national champions.<ref name="2004 champs">{{cite news|author=Russo, Ralph D.|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/010505aaf.html|title=USC No. 1 from Start to Finish in AP Poll|publisher=USCTrojans|date=January 5, 2005|access-date=August 16, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103114548/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/010505aaf.html|url-status=dead}}</ref> Returning fourteen starters from 2004,<ref name="Notes" /> including Heisman Trophy-winning quarterback Matt Leinart,<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/011405aab.html|title=He's Back! Matt Leinart Will Return To USC For Senior Season|publisher=USCTrojans|date=January 14, 2005|access-date=August 16, 2007|archive-date=November 1, 2007|archive-url=https://web.archive.org/web/20071101180046/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/011405aab.html|url-status=dead}}</ref> and with a 22-game winning streak, the Trojans were ranked at the top of the polls once again in the pre-season.<ref name="Pre Rank1" /><ref name="Pre Rank2"/>
+
+===Coaching changes===
+After the 2004 season, four Trojan assistant coaches were offered and took jobs elsewhere. The most notable coach lost was [[offensive coordinator]] [[Norm Chow]] who took a job in the same position for the [[Tennessee Titans]].<ref>{{cite news|url=https://www.espn.com/nfl/news/story?id=1987726|title=Norm! Titans welcome new OC Chow to NFL|publisher=ESPN|date=February 9, 2005|access-date=August 16, 2007| archive-url= https://web.archive.org/web/20070823084126/http://sports.espn.go.com/nfl/news/story?id=1987726| archive-date=August 23, 2007 | url-status= live}}</ref> Also leaving, were defensive line coach [[Ed Orgeron]], who took the head coaching position at [[Ole Miss]], quarterbacks coach [[Carl Smith (American football)|Carl Smith]], who became the offensive coordinator for the [[Jacksonville Jaguars]], and offensive line coach [[Tim Davis (football coach)|Tim Davis]] who was hired by the [[Miami Dolphins]].<ref>{{cite news|url=https://www.espn.com/college-football/news/story?id=1983255|title=Titans, Chow discuss offensive coordinator job|publisher=ESPN|date=February 6, 2005|access-date=August 16, 2007}}</ref> Carroll rebuilt his staff by elevating Ken Norton Jr. from graduate assistant to full-time assistant coaching the linebackers, and hiring [[Steve Sarkisian]], who was with the [[Oakland Raiders]] in 2004 and was formerly with the Trojans, as quarterbacks coach.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/020905aac.html|archive-url=https://web.archive.org/web/20120207173728/http://www.usctrojans.com/sports/m-footbl/spec-rel/020905aac.html|url-status=dead|archive-date=February 7, 2012|title=Steve Sarkisian Returns To USC As Quarterbacks Coach|publisher=USCTrojans|date=February 9, 2005|access-date=August 16, 2007}}</ref> Pat Ruel, who was with the [[New York Giants]] in 2004, to coach the offensive line,<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/021105aaa.html|title=Pat Ruel Named USC Offensive Line Coach|publisher=USCTrojans|date=February 11, 2005|access-date=August 16, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103114720/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/021105aaa.html|url-status=dead}}</ref> and [[Jethro Franklin]], who spent 2004 with the [[Green Bay Packers]], as defensive line coach,<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/012005aaa.html|title=Jethro Franklin Named Defensive Line Coach For USC Football|publisher=USCTrojans.cstv.com|date=January 20, 2005|access-date=August 16, 2007|archive-date=November 1, 2007|archive-url=https://web.archive.org/web/20071101180051/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/012005aaa.html|url-status=dead}}</ref> Sarkisian would additionally be named as assistant head coach and [[Lane Kiffin]], wide receivers coach, would add recruiting and offensive coordinating to his duties.<ref name="Notes" />
+
+===Roster changes===
+Although returning 14 starters from 2004, the team lost four players to the [[2005 NFL draft]] and another to the [[NFL Draft#Supplemental draft|supplemental draft]]. The four players taken in the regular draft were [[Mike Patterson (American football)|Mike Patterson]], taken 31st by [[Philadelphia Eagles|Philadelphia]], [[Shaun Cody]], taken in the second round by [[Detroit Lions|Detroit]], [[Lofa Tatupu]], taken in the second round by [[Seattle Seahawks|Seattle]], and [[Matt Cassel]], taken in the seventh round by [[New England Patriots]].<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/042405aaa.html|title=Five Trojans Selected In 2005 NFL Draft|publisher=USCTrojans|date=April 24, 2005|access-date=August 16, 2007|archive-date=November 2, 2007|archive-url=https://web.archive.org/web/20071102193827/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/042405aaa.html|url-status=dead}}</ref> Additionally, [[Manuel Wright]] was taken in the supplemental draft as a fifth round selection by the Miami Dolphins.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/071405aae.html|title=Manuel Wright Picked By Miami Dolphins In 2005 NFL Supplemental Draft|publisher=USCTrojans|date=July 14, 2005|access-date=August 16, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103120244/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/071405aae.html|url-status=dead}}</ref>
+
+===Recruiting===
+The Trojans signed 19 recruits for the new class. Included in the top–10 class (ranked first by one source) were four five–star recruits on defense, two five–star recruits on offense, and another eight four–star recruits. Thomas Herring, who signed with the class, did not qualify for admission and sat out for the season, later enrolling in the school.<ref>{{cite web|url=http://usctrojans.cstv.com/sports/m-footbl/mtt/herring_thomas00.html|title=Player Bio:#77 Thomas Herring|publisher=USCTrojans|access-date=August 16, 2007| archive-url= https://web.archive.org/web/20070828060114/http://usctrojans.cstv.com/sports/m-footbl/mtt/herring_thomas00.html| archive-date=August 28, 2007 | url-status= dead}}</ref>
+
+{{College athlete recruit start|40=yes|collapse=yes|year=2005}}
+{{College athlete recruit entry
+| recruit = [[Walker Ashley]]
+| position = DT
+| hometown = Eden Prairie, MN
+| highschool = Eden Prairie Senior
+| feet = 6
+| inches = 4
+| weight = 284
+| 40 = 4.89
+| commitdate = February 2, 2005
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Charles Brown (offensive lineman)|Charles Brown]]
+| position = TE
+| hometown = Pomona, CA
+| highschool = Diamond Ranch HS
+| feet = 6
+| inches = 6
+| weight = 249
+| 40 = 5.01
+| commitdate = February 2, 2005
+| scout stars = 4
+| rivals stars = 3
+}}
+{{College athlete recruit entry
+| recruit = Luthur Brown
+| position = LB
+| hometown = Lakewood, CA
+| highschool = Lakewood HS
+| feet = 6
+| inches = 3
+| weight = 227
+| 40 = 4.63
+| commitdate = February 2, 2005
+| scout stars = 5
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = Michael Coleman
+| position = QB
+| hometown = San Bernardino, CA
+| highschool = Arroyo Valley Hs
+| feet = 6
+| inches = 2
+| weight = 222
+| 40 = 4.5
+| commitdate = October 14, 2004
+| scout stars = 4
+| rivals stars = 3
+}}
+{{College athlete recruit entry
+| recruit = [[Brian Cushing]]
+| position = LB
+| hometown = Oradell, NJ
+| highschool = Bergen Catholic HS
+| feet = 6
+| inches = 4
+| weight = 221
+| 40 = 4.51
+| commitdate = February 2, 2005
+| scout stars = 5
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Kevin Ellison (American football)|Kevin Ellison]]
+| position = LB
+| hometown = Inglewood, CA
+| highschool = Redondo Union HS
+| feet = 6
+| inches = 0
+| weight = 214
+| 40 = 4.68
+| commitdate = 12/8/2004
+| scout stars = 3
+| rivals stars = 3
+}}
+{{College athlete recruit entry
+| recruit = [[Cary Harris]]
+| position = CB
+| hometown = Sherman Oaks, CA
+| highschool = Notre Dame HS
+| feet = 6
+| inches = 1
+| weight = 180
+| 40 = 4.4
+| commitdate = February 2, 2005
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = Will Harris
+| position = S
+| hometown = Covina, CA
+| highschool = Charter Oak HS
+| feet = 6
+| inches = 3
+| weight = 195
+| 40 = 4.55
+| commitdate = 12/11/2004
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Thomas Herring]]
+| position = OT
+| hometown = Los Angeles, CA
+| highschool = Fremont HS
+| feet = 6
+| inches = 6
+| weight = 320
+| 40 = 4.8
+| commitdate = February 2, 2005
+| scout stars = NA
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Nick Howell (football coach)|Nick Howell]]
+| position = OL
+| hometown = Fresno, CA
+| highschool = Bullard HS
+| feet = 6
+| inches = 5
+| weight = 256
+| 40 = 5.13
+| commitdate = October 16, 2004
+| scout stars = 3
+| rivals stars = 3
+}}
+{{College athlete recruit entry
+| recruit = [[Kaluka Maiava]]
+| position = LB
+| hometown = Wailuku, HI
+| highschool = Baldwin HS
+| feet = 5
+| inches = 11
+| weight = 211
+| 40 = 4.63
+| commitdate = 10/11/2004
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Rey Maualuga]]
+| position = LB
+| hometown = Eureka, CA
+| highschool = Eureka Senior HS
+| feet = 6
+| inches = 2
+| weight = 244
+| 40 = 4.61
+| commitdate = January 15, 2005
+| scout stars = 5
+| rivals stars = 5
+}}
+{{College athlete recruit entry
+| recruit = Mozique McCurtis
+| position = CB
+| hometown = San Diego, CA
+| highschool = Grossmont
+| feet = 6
+| inches = 1
+| weight = 220
+| 40 = 4.37
+| commitdate = 6/2/2005
+| scout stars = 1
+| rivals stars = NA
+}}
+{{College athlete recruit entry
+| recruit = [[Kyle Moore]]
+| position = DE
+| hometown = Warner Robins, GA
+| highschool = Houston County HS
+| feet = 6
+| inches = 6
+| weight = 248
+| 40 = 4.8
+| commitdate = February 2, 2005
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Mark Sanchez]]
+| position = QB
+| hometown = Mission Viejo, CA
+| highschool = Mission Viejo HS
+| feet = 6
+| inches = 3
+| weight = 213
+| 40 = 4.77
+| commitdate = July 17, 2004
+| scout stars = 5
+| rivals stars = 5
+}}
+{{College athlete recruit entry
+| recruit = Averell Spicer
+| position = DE
+| hometown = Rancho Cucamonga, CA
+| highschool = Rancho Cucamonga HS
+| feet = 6
+| inches = 2
+| weight = 262
+| 40 = 4.62
+| commitdate = 12/11/2004
+| scout stars = 5
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Kevin Thomas (cornerback, born 1986)|Kevin Thomas]]
+| position = CB
+| hometown = Oxnard, CA
+| highschool = Rio Mesa HS
+| feet = 6
+| inches = 0
+| weight = 172
+| 40 = 4.46
+| commitdate = 12/11/2004
+| scout stars = 4
+| rivals stars = 4
+}}
+{{College athlete recruit entry
+| recruit = [[Patrick Turner]]
+| position = WR
+| hometown = Nashville, TN
+| highschool = Goodpasture HS
+| feet = 6
+| inches = 5
+| weight = 210
+| 40 = 4.57
+| commitdate = January 19, 2005
+| scout stars = 5
+| rivals stars = 5
+}}
+{{College athlete recruit entry
+| recruit = Troy Van Blarcom
+| position = K
+| hometown = Orange, CA
+| highschool = Lutheran HS
+| feet = 6
+| inches = 3
+| weight = 200
+| 40 = 4.8
+| commitdate = April 26, 2004
+| scout stars = 3
+| rivals stars = 3
+}}
+{{College athlete recruit end
+| 40 = yes
+| year = 2005
+| rivals ref title = 2005USC Football Commitment List
+| scout ref title = Scout.com Football Recruiting: USC
+| rivals school = usc
+| scout s = 15
+| scout overall = #6
+| rivals overall = #1
+| access-date =August 16, 2007
+| collapse = yes
+}}
+
+===Pre-season honors===
+Seven Trojan players were honored as part of pre-season watch lists for national awards.<ref name="Notes" />
+*[[Darnell Bing]] – [[Bronko Nagurski Trophy]], [[Lott Trophy]], and [[Jim Thorpe Award]]
+*Reggie Bush – [[Maxwell Award]]
+*[[Dwayne Jarrett]] – Maxwell Award
+*[[Ryan Kalil]] – [[Rimington Trophy]]
+*Matt Leinart – Maxwell Award
+*[[Steve Smith (wide receiver, born 1985)|Steve Smith]] – Maxwell Award
+*[[LenDale White]] – Maxwell Award
+
+In addition to the awards, six players were honored on various pre-season [[All-America]] teams. Both Leinart and Bush were chosen by ''[[Playboy]]'', ''Athlon'', ''[[The Sporting News]]'', ''[[Street & Smith]]'', ''[[Phil Steele's]]'', ''Lindy'', and ''Blue Ribbon'' for their first teams. In addition, ''Playboy'' and ''Phil Steele'' chose Tom Malone to their first teams, ''Athlon'' chose Jarrett to its first team, and ''The Sporting News'', ''Street and Smith'', and ''Phil Steele'' chose Bing to their first teams. White was chosen to a number of third teams.<ref name="Notes" />
+
+==Season==
+
+===Schedule===
+{{CFB schedule
+| rankyear = 2005
+| poll = AP
+| timezone = Pacific
+
+|{{CFB schedule entry
+| date = September 3
+| time = 4:00 p.m.
+| w/l = v
+| nonconf = y
+| away = y
+| rank = 1
+| opponent = [[2005 Hawaii Warriors football team|Hawaii]]
+| site_stadium = [[Aloha Stadium]]
+| site_cityst = [[Honolulu|Honolulu, HI]]
+| tv = [[ESPN2]]
+| score = 63–17
+| attend = 50,000<ref name="statistics">{{cite web|title=Cumulative Season Statistics|url=http://www.usctrojans.com/sports/m-footbl/stats/2005-2006/teamcume.html|publisher=University of Southern California Department of Athletics|access-date=October 26, 2011}}</ref>
+}}
+|{{CFB schedule entry
+| date = September 17
+| time = 7:15 p.m.
+| w/l = v
+| nonconf = y
+| rank = 1
+| opponent = [[2005 Arkansas Razorbacks football team|Arkansas]]
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles|Los Angeles, CA]]
+| tv = [[Fox Sports Networks|FSN]]
+| score = 70–17
+| attend = 90,411<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = September 24
+| time = 4:00 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2005 Oregon Ducks football team|Oregon]]
+| opprank = 24
+| site_stadium = [[Autzen Stadium]]
+| site_cityst = [[Eugene, Oregon|Eugene, OR]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 45–13
+| attend = 59,129<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 1
+| time = 12:30 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2005 Arizona State Sun Devils football team|Arizona State]]
+| opprank = 14
+| gamename = [[College GameDay (football)|College GameDay]]
+| site_stadium = [[Sun Devil Stadium]]
+| site_cityst = [[Tempe, Arizona|Tempe, AZ]]
+| tv = ABC
+| score = 38–28
+| attend = 71,706<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 8
+| time = 12:30 p.m.
+| w/l = v
+| rank = 1
+| opponent = [[2005 Arizona Wildcats football team|Arizona]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = FSN
+| score = 42–21
+| attend = 90,221<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 15
+| time = 12:30 p.m.
+| w/l = v
+| nonconf = y
+| away = y
+| rank = 1
+| opponent = [[2005 Notre Dame Fighting Irish football team|Notre Dame]]
+| opprank = 9
+| gamename = [[Notre Dame–USC football rivalry|Jeweled Shillelagh]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = [[Notre Dame Stadium]]
+| site_cityst = [[Notre Dame, Indiana|Notre Dame, IN]]
+| tv = [[Notre Dame Football on NBC|NBC]]
+| score = [[2005 USC vs. Notre Dame football game|34–31]]
+| attend = 80,795<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 22
+| time = 12:30 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2005 Washington Huskies football team|Washington]]
+| site_stadium = [[Husky Stadium]]
+| site_cityst = [[Seattle|Seattle, WA]]
+| tv = ABC
+| score = 51–24
+| attend = 64,096<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = October 29
+| time = 12:30 p.m.
+| w/l = v
+| homecoming = y
+| rank = 1
+| opponent = [[2005 Washington State Cougars football team|Washington State]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = ABC
+| score = 55–13
+| attend = 92,021<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 5
+| time = 7:00 p.m.
+| w/l = v
+| rank = 1
+| opponent = [[2005 Stanford Cardinal football team|Stanford]]
+| gamename = [[Stanford–USC football rivalry|rivalry]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = [[TBS (American TV channel)|TBS]]
+| score = 51–21
+| attend = 90,212<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 12
+| time = 12:30 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2005 California Golden Bears football team|California]]
+| site_stadium = [[California Memorial Stadium]]
+| site_cityst = [[Berkeley, California|Berkeley, CA]]
+| tv = ABC
+| score = 35–10
+| attend = 72,981<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = November 19
+| time = 7:15 p.m.
+| w/l = v
+| nonconf = y
+| rank = 1
+| opponent = [[2005 Fresno State Bulldogs football team|Fresno State]]
+| opprank = 16
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = FSN
+| score = 50–42
+| attend = 90,007<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = December 3
+| time = 1:30 p.m.
+| w/l = v
+| rank = 1
+| opponent = [[2005 UCLA Bruins football team|UCLA]]
+| opprank = 11
+| gamename = [[Victory Bell (UCLA–USC)|Victory Bell]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = ABC
+| score = 66–19
+| attend = 92,000<ref name="statistics"/>
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|January 4, 2006}}, 2006
+| time = 5:00 p.m.
+| w/l = l
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2005 Texas Longhorns football team|Texas]]
+| opprank = 2
+| gamename = [[2006 Rose Bowl|Rose Bowl]]) ([[College GameDay (football)|College GameDay]]
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| tv = ABC
+| score = 38–41‡
+| attend = 93,986<ref name="statistics"/>
+}}
+}}
+{{small|‡The Trojans loss in the Rose Bowl was also officially vacated.<ref name="Official Record" />}}
+
+===Rankings===
+{{See also|2005 NCAA Division I-A football rankings}}
+{{NCAA Division I FBS football ranking movements
+| finalpollweek   = 15
+| harrisfirstweek = 4
+| bcsfirstweek    = 7
+| AP_pre          = 1 <small>(60)</small>
+| coaches_pre     = 1 <small>(60)</small>
+| AP_1            = 1 <small>(61)</small>
+| coaches_1       = 1 <small>(60)</small>
+| AP_2            = 1 <small>(56)</small>
+| coaches_2       = 1 <small>(59)</small>
+| AP_3            = 1 <small>(57)</small>
+| coaches_3       = 1 <small>(60)</small>
+| AP_4            = 1 <small>(59)</small>
+| coaches_4       = 1 <small>(60)</small>
+| harris_4        = 1 <small>(110)</small>
+| AP_5            = 1 <small>(59)</small>
+| coaches_5       = 1 <small>(60)</small>
+| harris_5        = 1 <small>(108)</small>
+| AP_6            = 1 <small>(58)</small>
+| coaches_6       = 1 <small>(57)</small>
+| harris_6        = 1 <small>(100)</small>
+| AP_7            = 1 <small>(57)</small>
+| coaches_7       = 1 <small>(54)</small>
+| harris_7        = 1 <small>(96)</small>
+| bcs_7           = 1
+| AP_8            = 1 <small>(55)</small>
+| coaches_8       = 1 <small>(53)</small>
+| harris_8        = 1 <small>(95)</small>
+| bcs_8           = 2
+| AP_9            = 1 <small>(57)</small>
+| coaches_9       = 1 <small>(56)</small>
+| harris_9        = 1 <small>(96)</small>
+| bcs_9           = 1
+| AP_10           = 1 <small>(57)</small>
+| coaches_10      = 1 <small>(56)</small>
+| harris_10       = 1 <small>(97)</small>
+| bcs_10          = 1
+| AP_11           = 1 <small>(56)</small>
+| coaches_11      = 1 <small>(57)</small>
+| harris_11       = 1 <small>(94)</small>
+| bcs_11          = 1
+| AP_12           = 1 <small>(50)</small>
+| coaches_12      = 1 <small>(49)</small>
+| harris_12       = 1 <small>(88)</small>
+| bcs_12          = 1
+| AP_13           = 1 <small>(55)</small>
+| coaches_13      = 1 <small>(53)</small>
+| harris_13       = 1 <small>(99)</small>
+| bcs_13          = 1
+| AP_14           = 1 <small>(56)</small>
+| coaches_14      = 1 <small>(55)</small>
+| harris_14       = 1 <small>(99)</small>
+| bcs_14          = 1
+| AP_15           = 2
+| coaches_15      = 2
+}}
+
+===Game summaries===
+
+====Hawaii====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=7
+|R2=14
+|R3=28
+|R4=14
+|RT=63
+|Home=Warriors
+|H1=3
+|H2=0
+|H3=7
+|H4=7
+|HT=17
+}}
+[[Image:Alohastadium.jpg|left|thumb|The Trojans kick off their season visiting the Warriors.]]
+The Trojans began the season by traveling to Hawaii to face the [[Hawaii Warriors football|Warriors]] led by sixth–year head coach [[June Jones]] and quarterback [[Colt Brennan]], Leinart's backup in high school. The Trojans opened the scoring on a 65-yard [[interception]] return by Darnell Bing. The Warriors answered with a [[field goal (football)|field goal]], however the Trojans scored 14&nbsp;points in the second quarter to take a 21–3 lead into [[half-time]]. After Leinart threw his second [[touchdown]] of the game to start the second half, Brennan was able to answer with his own touchdown pass to keep the deficit to 18, however, before the end of the quarter Leinart threw his third touchdown, Bush [[rush (American football)|rushed]] for his second touchdown, and the Trojan defense returned a [[fumble]] for the fourth Trojan touchdown of the quarter. In the fourth quarter, most of the Trojan starters were out of the game, and backup quarterback John David Booty threw a touchdown to Dwayne Jarrett, his third touchdown catch of the game. Tyler Graunke threw a touchdown for the Warriors to bring them within 39, but backup running back Desmond Reed rushed for the last Trojan touchdown of the game to bring the final score to 63–17 and bringing the Trojans' win streak to 23&nbsp;games.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252460062|archive-url=https://web.archive.org/web/20110525075437/http://sports.espn.go.com/ncf/recap?confId=&gameId=252460062|url-status=dead|archive-date=May 25, 2011|title=Trojans open new season in dominant fashion|publisher=ESPN|date=September 3, 2005|access-date=August 17, 2007}}</ref>
+
+====Arkansas====
+{{Linescore Amfootball|
+|Road=Razorbacks
+|R1=7
+|R2=3
+|R3=0
+|R4=7
+|RT=17
+|Home='''#1 Trojans'''
+|H1=28
+|H2=14
+|H3=14
+|H4=14
+|HT=70
+}}
+In the Trojans' first home game of the season they faced the [[Arkansas Razorbacks football|Arkansas Razorbacks]], led by eighth–year head coach [[Houston Nutt]] and quarterback Robert Johnson. Bush opened the scoring for the Trojans with a 76-yard rush. The Razorbacks answered with a touchdown pass by Johnson, however, Leinart scored three touchdowns, two passing and one rushing, before the end of the quarter. In the second quarter the Razorbacks were able to kick a field goal before the Trojans scored two more touchdowns on a rush by LenDale White and a third pass by Leinart. Going into the half the Trojans led 42–10. In the third quarter, White rushed for his second touchdown and Leinart threw a fourth before the Trojan starters were taken out of the game. Booty threw his second touchdown of the season in the fourth quarter before backup quarterback Alex Mortensen threw a touchdown for the Razorbacks. Third-string Trojan quarterback Mike McDonald threw a 4-yard touchdown to end the game, giving the Trojans a 70–17 win and a 24-game winning streak.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252600030|archive-url=https://archive.today/20120716133550/http://sports.espn.go.com/ncf/recap?confId=&gameId=252600030|url-status=dead|archive-date=July 16, 2012|title=USC posts 4 TDs, 246&nbsp;yards in 1:32 in first quarter|publisher=ESPN|date=September 17, 2005|access-date=August 17, 2007}}</ref>
+
+====Oregon====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=0
+|R2=10
+|R3=21
+|R4=14
+|RT=45
+|Home=Ducks
+|H1=10
+|H2=3
+|H3=0
+|H4=0
+|HT=13
+}}
+
+The Trojans next traveled to Eugene, Oregon to face the [[Oregon Ducks football|Ducks]] in both teams' conference opener. The Ducks, led by eleventh–year head coach [[Mike Bellotti]] and quarterback [[Kellen Clemens]], came into the game undefeated, and started quickly with an early field goal. Later in the quarter, Clemens threw a touchdown and early in the second quarter another field goal gave the Ducks a 13–0 lead. Before the end of the half, Leinart threw a touchdown to Bush and a Mario Danelo field goal gave the Trojans a 13–10 deficit at the half. In the second half, the Trojans began an onslaught with two more Leinart touchdown passes, two LenDale White touchdown rushes, and a Bush rush for a touchdown. Scoring 45&nbsp;straight points, the Trojans won the game 45–13 and extended their winning streak to 25&nbsp;games and improved to 3–0 on the season as the Ducks fell to 2–1.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252672483|archive-url=https://web.archive.org/web/20110525075456/http://sports.espn.go.com/ncf/recap?confId=&gameId=252672483|url-status=dead|archive-date=May 25, 2011|title=USC recovers from sloppy first half, beats Oregon|publisher=ESPN|date=September 24, 2005|access-date=August 17, 2007}}</ref>
+
+====Arizona State====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=0
+|R2=3
+|R3=14
+|R4=21
+|RT=38
+|Home=#15 Sun Devils
+|H1=7
+|H2=14
+|H3=0
+|H4=7
+|HT=28
+}}
+
+The Trojans next stayed on the road and faced the fifteenth–ranked [[Arizona State Sun Devils football|Arizona State Sun Devils]], led by fifth–year head coach [[Dirk Koetter]] and quarterback Sam Keller. With both offenses struggling in the first quarter, Sun Devil, Terry Richardson, opened scoring on an 84-yard [[punt return]] for a touchdown. The Trojans answered early in the second quarter with a field goal, however, two touchdowns, a Keller pass and a Keegan Herring rush, gave the Sun Devils an 18-point half-time lead. Starting in the third quarter the Trojans got on track with a pair of rushing touchdowns to bring their deficit to four, and midway through the fourth quarter they took the lead on a quarterback sneak by Leinart. Keller drove the Sun Devils to another touchdown to take back the lead, but two more rushing touchdowns by the Trojans, within a minute and a half, gave them the win, 38–28. Reggie Bush and LenDale White both ran for over 150&nbsp;yards to help the Trojans win their Pac-10 record 26th consecutive game.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252740009|archive-url=https://web.archive.org/web/20110525075514/http://sports.espn.go.com/ncf/recap?confId=&gameId=252740009|url-status=dead|archive-date=May 25, 2011|title=USC, down 18 at half, rallies to beat Arizona State|publisher=ESPN|date=October 1, 2005|access-date=August 20, 2007}}</ref> Helping to seal the win for the Trojans were their defense who [[quarterback sack|sacked]] Keller five times and caused him to throw five interceptions. Before the game, Keller, in his first year as a starter, had thrown for 2,165&nbsp;yards in seven games.<ref name=CSTV082107>{{cite news|author=Braff, Carolyn|url=http://www.cstv.com/sports/m-footbl/stories/082107aak.html|title=Running A Reverse|publisher=CSTV.com|date=August 21, 2007|access-date=November 29, 2007| archive-url= https://web.archive.org/web/20071206103506/http://www.cstv.com/sports/m-footbl/stories/082107aak.html| archive-date=December 6, 2007 | url-status= dead}}</ref>
+
+====Arizona====
+{{Linescore Amfootball|
+|Road=Wildcats
+|R1=7
+|R2=0
+|R3=14
+|R4=0
+|RT=21
+|Home='''#1 Trojans'''
+|H1=7
+|H2=7
+|H3=14
+|H4=14
+|HT=42
+}}
+
+The Trojans next went home to face the [[Arizona Wildcats football|Arizona Wildcats]], led by second–year head coach [[Mike Stoops]] and quarterback Richard Kovalcheck. Though the Trojans were a 38.5&nbsp;point favorite and took an early lead on a LenDale White rushing touchdown, the Wildcats answered after Kovalcheck threw his own touchdown and the game was tied at the end of the first quarter. Though both teams struggled in the second quarter, Leinart was able to complete a 22-yard touchdown to Dwayne Jarrett late in the half to take a 14–7 lead. In the third quarter, White rushed for two more touchdowns, however, Kovalcheck answered both times to keep the Wildcats within a touchdown going into the fourth quarter. Early in the fourth, Leinart threw his second touchdown to Jarrett and White rushed for a fourth touchdown to give the Trojans a 42–21 win. Both White and Bush rushed for over 100&nbsp;yards for the third straight game, which was a school record, and the win increased the Trojan winning streak to 27&nbsp;games.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252810030|archive-url=https://web.archive.org/web/20110525075523/http://sports.espn.go.com/ncf/recap?confId=&gameId=252810030|url-status=dead|archive-date=May 25, 2011|title=USC runs home win streak to 23, Pac-10 streak to 18|publisher=ESPN|date=October 8, 2005|access-date=August 20, 2007}}</ref>
+
+====Notre Dame====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=14
+|R2=0
+|R3=7
+|R4=13
+|RT=34
+|Home=#9 Irish
+|H1=7
+|H2=14
+|H3=0
+|H4=10
+|HT=31
+}}
+{{main|2005 USC vs. Notre Dame football game}}
+
+[[Image:Nd vs usc defense 2005.JPG|thumb|left|250px|USC vs Notre Dame at Notre Dame Stadium]]
+In a game that looked to be overshadowed by pre-game hype and assertions of being the newest "[[Game of the Century (college football)|Game of the Century]]",<ref>{{cite news|author=Wilbon, Michael|url=https://www.washingtonpost.com/wp-dyn/content/article/2005/10/15/AR2005101501589.html|title=Southern Cal shows its true colors|newspaper=The Washington Post|date=October 16, 2005|access-date=June 25, 2007}}</ref> the meeting between perennial [[College rivalry|rivals]], [[Notre Dame Fighting Irish football|Notre Dame]] and USC, called by some the second greatest rivalry in college football,<ref>{{cite magazine|author=Fiutak, Pete|url=http://cfn.scout.com/2/591649.html|archive-url=https://web.archive.org/web/20070309013228/http://cfn.scout.com/2/591649.html|url-status=dead|archive-date=March 9, 2007|title=The Ten Greatest College Football Rivalries|magazine=College Football News|date=November 17, 2006|access-date=June 25, 2007}}</ref> would be the 77th meeting between the schools, who play for the [[Jeweled Shillelagh]]. The Irish, led by first–year coach [[Charlie Weis]] and junior quarterback [[Brady Quinn]], were ranked ninth in the country. The Trojans had won three straight meetings with the Irish, each by 31&nbsp;points. Expectations, however, were high that this game would be closer.<ref>{{cite news|url=https://www.espn.com/college-football/preview?confId=&gameId=252880087|title=Quinn, Notre Dame hope to end USC's 27-game winning streak|publisher=ESPN|access-date=June 25, 2007}}</ref>
+
+In a surprise move, after Weis insisted it would not happen,<ref>{{cite web|url=http://und.cstv.com/sports/m-footbl/spec-rel/100605aae.html|archive-url=https://web.archive.org/web/20070311210120/http://und.cstv.com/sports/m-footbl/spec-rel/100605aae.html|url-status=dead|archive-date=March 11, 2007|title=Charlie Weis Press Conference Transcript (Oct. 6)|work=UND.cstv.com|access-date=June 25, 2007}}</ref> the Irish wore their alternate green [[jersey (clothing)|jerseys]] for the game. The score was back and forth for much of the game, with the Irish leading 21–14 at half-time after a pair of touchdowns by running backs Reggie Bush and LenDale White for the Trojans, and a rushing touchdown by [[Travis Thomas]], a passing touchdown by Quinn, and a punt return for a touchdown by [[Tom Zbikowski]] for the Irish. The Trojans took a 28–24 lead with five&nbsp;minutes left in the game when Reggie Bush ran for his third touchdown of the game, however, Quinn answered with four complete passes and his own 5&nbsp;yard touchdown run to give the Irish a 31–28 lead with less than two&nbsp;minutes remaining. On the Trojans last series, however, Leinart, after being sacked and facing fourth [[Down (American football)|down]] with nine yards to go on the Irish 26&nbsp;yard line, completed a 61-yard fade to Dwayne Jarrett to give the Trojans a last chance near the Irish [[Goal line (American football)|goal line]]. After a series of plays including Leinart fumbling the ball out of bounds, the stadium clock incorrectly running out of time, and part of the Notre Dame student section rushing onto the field, the Trojans had the ball on the Irish 1&nbsp;yard line with seven&nbsp;seconds remaining. Instead of opting for the field goal and going to [[overtime (sports)|overtime]], Leinart tried to [[quarterback sneak|sneak]] into the [[end zone]]. When he was stopped, in a play that would come to be called the "Bush Push", Bush pushed him over the goal line for the winning score of 34–31. In the aftermath of the game, the Irish dropped to a 4–2 record for the season and dropped three places in the national rankings to 12th. The Trojans moved to 6–0 on the season, escaped with a 28-game winning streak, and remained first in the rankings.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252880087|archive-url=https://web.archive.org/web/20110525034043/http://sports.espn.go.com/ncf/recap?confId=&gameId=252880087|url-status=dead|archive-date=May 25, 2011|title=USC win streak intact after wild fourth-quarter finish|publisher=ESPN|date=October 15, 2005|access-date=June 25, 2007}}</ref>
+
+====Washington====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=14
+|R2=23
+|R3=7
+|R4=7
+|RT=51
+|Home=Huskies
+|H1=10
+|H2=7
+|H3=0
+|H4=7
+|HT=24
+}}
+
+The Trojans next visited the [[Washington Huskies football|Washington Huskies]], led by first–year head coach [[Tyrone Willingham]] and quarterback [[Isaiah Stanback]]. The Huskies took an early lead on a field goal, but the Trojans answered with a Leinart touchdown pass to Steve Smith. Stanback threw his only touchdown of the game late in the quarter to give the Huskies a 10–7 lead, but the Trojans took the lead for good less than a minute later with Leinart's second touchdown pass of the day. A minute into the second quarter Reggie Bush ran for a touchdown, and, after a failed [[extra point]] attempt and the Huskies offense unable to move the ball, two minutes later returned a punt 84&nbsp;yards for a touchdown. After another failed drive for the Huskies and another two&nbsp;minutes, Leinart threw his third touchdown of the game to give the Trojans a 34–10 lead. Stanback rushed for a touchdown with two&nbsp;minutes remaining before half-time to cut their deficit in half, but Mario Danelo kicked a field goal as time expired to give the Trojans a 37–17 lead at half-time. In the third quarter, Leinart threw his fourth touchdown of the game before he was replaced by backup Booty. A Booty interception, that was returned 76&nbsp;yards by Dashon Goldson, gave the Huskies their last score of the game, and Booty's touchdown pass to Patrick Turner proved to be the final score in the game, giving the Trojans a 51–24 win. With the win the Trojans extended their winning streak to 29&nbsp;games.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=252950264|archive-url=https://archive.today/20120716213848/http://sports.espn.go.com/ncf/recap?confId=&gameId=252950264|url-status=dead|archive-date=July 16, 2012|title=Leinart sets Pac-10 TD mark; Trojans' win streak hits 29|publisher=ESPN|date=October 22, 2005|access-date=August 20, 2007}}</ref>
+
+====Washington State====
+{{Linescore Amfootball|
+|Road=Cougars
+|R1=6
+|R2=0
+|R3=0
+|R4=7
+|RT=13
+|Home='''#2 Trojans'''
+|H1=28
+|H2=10
+|H3=3
+|H4=14
+|HT=55
+}}
+
+The Trojans next faced the [[Washington State Cougars football|Washington State Cougars]], led by third–year head coach [[Bill Doba]] and quarterback [[Alex Brink]]. The Trojans took an early lead on a Leinart touchdown pass to Dwayne Jarrett, but the Cougars answered two&nbsp;minutes later on a [[Jerome Harrison]] rush for a touchdown. After the Cougars missed the extra point, the Trojans scored three more touchdowns in the first quarter, with a fumble recovery in the end zone and two more Leinart touchdown passes, to take a 28–6 lead. Late in the second quarter the Trojans scored again on a LenDale White touchdown rush, and a Mario Danelo field goal as time was expiring gave them a 38–6 half-time lead. The Trojans would get another Danelo field goal and a second White touchdown rush before the Cougars would rush for their second touchdown. With a final rushing touchdown after the starters had been taken out of the game, the Trojans won 55–13 and increased their winning streak to 30&nbsp;games.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/recaps/102905aaa.html|title=USC Dominates WSU In 55–13 Win|publisher=USCTrojans|date=October 29, 2005|access-date=August 20, 2007|archive-date=January 1, 2007|archive-url=https://web.archive.org/web/20070101074444/http://usctrojans.cstv.com/sports/m-footbl/recaps/102905aaa.html|url-status=dead}}</ref>
+
+====Stanford====
+{{Linescore Amfootball|
+|Road=Cardinal
+|R1=0
+|R2=7
+|R3=7
+|R4=7
+|RT=21
+|Home='''#1 Trojans'''
+|H1=24
+|H2=20
+|H3=0
+|H4=7
+|HT=51
+}}
+
+The Trojans next faced the [[Stanford Cardinal football|Stanford Cardinal]]. Though the Cardinal were the last team to beat the Trojans at home back in 2001, they were slightly struggling under first–year head coach [[Walt Harris (coach)|Walt Harris]] and quarterback [[Trent Edwards]] with a 4–3 record. The Trojans jumped to an early lead with a LenDale White rushing touchdown, a Reggie Bush rushing touchdown, a Leinart touchdown pass to White, and a Mario Danelo field goal. With a 24-point lead, Leinart threw two more touchdown passes before Edwards passed for the first Cardinal touchdown of the game. Leinart's fourth touchdown pass came with three&nbsp;minutes left in the half to give the Trojans a 44–7 half-time lead. The Cardinal scored on a rush in the third quarter, and with many starters out the Trojans answered in the fourth quarter with their own rushing touchdown. The Cardinal ended the scoring with 23&nbsp;seconds remaining with their second rushing touchdown of the game to bring the score to 51–21. With the win, the Trojans extended their winning streak to 31&nbsp;games.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=253090030|archive-url=https://web.archive.org/web/20110525075548/http://sports.espn.go.com/ncf/recap?confId=&gameId=253090030|url-status=dead|archive-date=May 25, 2011|title=Trojans jump on Stanford early; win streak now 31|publisher=ESPN|date=November 5, 2005|access-date=August 20, 2007}}</ref>
+
+====California====
+{{Linescore Amfootball|
+|Road='''#1 Trojans'''
+|R1=7
+|R2=14
+|R3=7
+|R4=7
+|RT=35
+|Home=Golden Bears
+|H1=3
+|H2=0
+|H3=0
+|H4=7
+|HT=10
+}}
+
+The Trojans next traveled to face rivals, the [[California Golden Bears football|California Golden Bears]], led by fourth–year head coach [[Jeff Tedford]] and quarterback Joe Ayoob. Although the Bears handed the Trojans their last loss in 2003, they were struggling in the season, having lost three out of the last four games and dropping out of the rankings for the first time since 2003.<ref>{{cite news|url=https://www.espn.com/college-football/preview?confId=&gameId=253160025|title=Golden Bears know USC can be beaten|publisher=ESPN|access-date=August 20, 2007}}</ref> The Trojans scored first after Ayoob's first of four interceptions in the game, on a LenDale White rush. Ayoob recovered after the interception, and led the Bears to a field goal to cut their deficit to four at the end of the first quarter. In the second quarter, Leinart rushed for a pair of touchdowns to give the Trojans a 21–3 lead at half-time. After a pair of White rushing touchdowns, the Bears scored again on a Chris Manerino rush that ended scoring in the game, with the Trojans winning 35–10. With the win, the Trojans clinched at least a share of the Pac-10 title and increased their winning streak to 32&nbsp;games, tied for the sixth&nbsp;longest in history.<ref>{{cite news|url=http://sports.espn.go.com/ncf/recap?confId=&gameId=253160025|archive-url=https://web.archive.org/web/20110525075604/http://sports.espn.go.com/ncf/recap?confId=&gameId=253160025|url-status=dead|archive-date=May 25, 2011|title=Leinart, Trojans get latest win at site of last loss|publisher=ESPN|date=November 12, 2005|access-date=August 20, 2007}}</ref>
+
+====Fresno State====
+{{Linescore Amfootball|
+|Road=#16 Bulldogs
+|R1=7
+|R2=14
+|R3=7
+|R4=14
+|RT=42
+|Home='''#1 Trojans'''
+|H1=7
+|H2=6
+|H3=28
+|H4=9
+|HT=50
+}}
+
+The Trojans next faced the sixteenth–ranked [[Fresno State Bulldogs football|Fresno State Bulldogs]], led by ninth–year head coach [[Pat Hill]] and quarterback Paul Pinegar. The Bulldogs took an early lead on a Pinegar touchdown pass that was answered by LenDale White's rushing touchdown for the Trojans to leave the game tied at the end of the first quarter. After a rushing touchdown for the Bulldogs, the Trojans could only answer with a Mario Danelo field goal. A second passing touchdown by Pinegar and another Danelo field goal closed out the half with the Bulldogs leading 21–13. The Trojans seemed to take control of the game in the third quarter with a Leinart touchdown run, a Reggie Bush touchdown run, and a Leinart touchdown pass that gave the Trojans a 13-point lead. Pinegar answered for the Bulldogs with his third touchdown pass of the game, but a 50-yard touchdown rush by Bush allowed the Trojans to keep the same lead, Two touchdowns in the fourth quarter, Pinegar's fourth touchdown pass and a second rushing touchdown for the Bulldogs, gave them a 1-point lead with nine&nbsp;minutes left in the game. After a 65-yard run by Bush, White scored for the Trojans, who missed on a two–point conversion attempt. A Danelo field goal gave the Trojans a 50–42 lead, and the Trojans won after intercepting Pinegar with a minute left in the game. Bush set a Pac-10 record with 513&nbsp;total yards in the game, including almost 300&nbsp;yards rushing, and the Trojans increased their winning streak to 33&nbsp;games.<ref>{{cite news|url=https://www.espn.com/college-football/recap?confId=&gameId=253230030|title=Bush runs for 294&nbsp;yards, two TDs to save USC|publisher=ESPN|date=November 19, 2005|access-date=August 20, 2007}}</ref>
+
+====UCLA====
+{{See also|2005 UCLA Bruins football team|UCLA–USC football rivalry}}
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle={{CollegePrimaryStyle|USC Trojans|border=2}}; text-align:center
+|state=collapsed
+|title=#11 UCLA Bruins (9–1) at #1 USC Trojans (11–0)
+|date=December 3
+|time=1:40 p.m. PDT
+|road=UCLA
+|R1=0 |R2=6 |R3=0 |R4=13
+|home=USC
+|H1=10 |H2=21 |H3=21 |H4=14
+|stadium=[[Los Angeles Memorial Coliseum]] • [[Los Angeles, California]]
+|attendance=92,000
+|weather=Fair • {{Convert|67|F|C}} • Wind N/NW {{Convert|11|mph|km/h knot}}
+|referee=
+|TV=
+|TVAnnouncers=
+|reference=[https://usctrojans.com/boxscore.aspx?id=3392&path=football Box Score]
+<!--see below|scoring=-->
+|stats=
+{{Col-begin}}
+{{Col-2}}
+;UCLA
+*Drew Olson<br />14/32, 146 Yds, TD
+*Maurice Drew<br />14 Rush, 84 Yds, TD
+*Marcedes Lewis<br />3 Rec, 30 Yds
+{{Col-2}}
+;USC
+*Matt Leinart<br />21/40, 233 Yds, 3 TD
+*Reggie Bush<br />24 Rush, 260 Yds, 2 TD
+*Dwayne Jarrett<br />6 Rec, 83 Yds, TD
+{{Col-end}}
+}}
+
+For their final regular season game the Trojans faced their cross-town rivals, the eleventh–ranked [[UCLA Bruins football|UCLA Bruins]], led by fourth–year head coach [[Karl Dorrell]] and quarterback [[Drew Olson]]. The Trojans got an early lead with a Mario Danelo field goal and did not slow down, scoring on a Leinart touchdown pass and a pair of rushing touchdowns by LenDale White and Reggie Bush. The Bruins were finally able to score midway through the second quarter with a field goal, and then four&nbsp;minutes later with another, but Bush ran for his second touchdown late in the quarter to give the Trojans a 31–6 lead at half-time. In the third quarter, Leinart threw his second touchdown of the game, and then 13&nbsp;seconds later, a fumble by the Bruins was returned by Justin Wyatt for another Trojan touchdown. Leinart threw his third touchdown of the game to White and White rushed for his second rushing touchdown before the Bruins would score on a [[Maurice Drew]] rush. With backups in the game, the Trojans scored on another rush, before Olson threw his only touchdown pass of the game with 11&nbsp;seconds left. With the missed extra point, the Trojans won 66–19, increasing their winning streak to 34&nbsp;games, which tied them for the fourth&nbsp;longest winning streak of all time. With the win, they clinched the Pac-10 title, first place in the BCS rankings, and an invitation to the [[Rose Bowl (game)|Rose Bowl]], which served as the national championship game.<ref name="UCLA Recap" />
+
+{{AmFootballScoreSummaryStart|VisitorName=UCLA|HomeName=USC|state=collapsed}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=9:12
+| Team=USC
+| DrivePlays=16
+| DriveLength=70
+| DriveTime=5:48
+| Type=FG
+| yards=35
+| Kicker=Mario Danelo
+| Visitor=0
+| Home=3
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=1
+| Time=3:03
+| Team=USC
+| DrivePlays=8
+| DriveLength=80
+| DriveTime=3:03
+| Type=RecTD
+| Receiver=Dwayne Jarrett
+| QB=Matt Leinart
+| yards=8
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=10
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=13:02
+| Team=USC
+| DrivePlays=8
+| DriveLength=97
+| DriveTime=2:09
+| Type=RushTD
+| Runner=LenDale White
+| yards=19
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=17
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=10:57
+| Team=USC
+| DrivePlays=7
+| DriveLength=36
+| DriveTime=2:05
+| Type=RushTD
+| Runner=Reggie Bush
+| yards=13
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=0
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=8:09
+| Team=UCLA
+| DrivePlays=6
+| DriveLength=28
+| DriveTime=2:43
+| Type=FG
+| yards=43
+| Kicker=[[Justin Medlock]]
+| Visitor=3
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=4:00
+| Team=UCLA
+| DrivePlays=5
+| DriveLength=18
+| DriveTime=1:42
+| Type=FG
+| yards=43
+| Kicker=Justin Medlock
+| Visitor=6
+| Home=24
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=2
+| Time=1:33
+| Team=USC
+| DrivePlays=6
+| DriveLength=78
+| DriveTime=2:27
+| Type=RushTD
+| Runner=Reggie Bush
+| yards=10
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=6
+| Home=31
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=6:31
+| Team=USC
+| DrivePlays=10
+| DriveLength=74
+| DriveTime=3:27
+| Type=RecTD
+| Receiver=Fred Davis
+| QB=Matt Leinart
+| yards=15
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=6
+| Home=38
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=6:18
+| Team=USC
+| DrivePlays=
+| DriveLength=
+| DriveTime=
+| Type=FumbleTD
+| Def=Justin Wyatt
+| yards=38
+| kickresult=good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=6
+| Home=45
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=3
+| Time=0:55
+| Team=USC
+| DrivePlays=10
+| DriveLength=81
+| DriveTime=3:42
+| Type=RecTD
+| Receiver=LenDale White
+| QB=Matt Leinart
+| yards=24
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=6
+| Home=52
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=11:28
+| Team=USC
+| DrivePlays=10
+| DriveLength=84
+| DriveTime=3:46
+| Type=RushTD
+| Runner=LenDale White
+| yards=8
+| kickresult=good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=6
+| Home=59
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=3:33
+| Team=UCLA
+| DrivePlays=8
+| DriveLength=53
+| DriveTime=3:11
+| Type=RushTD
+| Runner=Maurice Drew
+| yards=15
+| kickresult= good
+| Kicker=Justin Medlock
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=13
+| Home=59
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=3:23
+| Team=USC
+| DrivePlays=1
+| DriveLength=2
+| DriveTime=0:10
+| Type=RushTD
+| Runner=David Kirtman
+| yards=2
+| kickresult= good
+| Kicker=Mario Danelo
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=13
+| Home=66
+}}
+{{AmFootballScoreSummaryEntry
+| Quarter=4
+| Time=0:11
+| Team=UCLA
+| DrivePlays=7
+| DriveLength=67
+| DriveTime=3:12
+| Type=RecTD
+| Receiver=Matt Willis
+| QB=Drew Olson
+| yards=13
+| kickresult=no good
+| Kicker=Justin Medlock
+| 2pt type=run/pass
+| 2pt result=good/failed/incomplete
+| Visitor=19
+| Home=66
+}}
+{{AmFootballScoreSummaryEnd|Visitor=19|Home=66}}
+
+====Rose Bowl====
+[[Image:2006 Rose Bowl go-ahead touchdown.jpg|left|thumb|Vince Young about to score the go-ahead touchdown.]]
+{{Linescore Amfootball|
+|Road='''#2 Longhorns'''
+|R1=0
+|R2=16
+|R3=7
+|R4=18
+|RT=41
+|Home=#1 Trojans
+|H1=7
+|H2=3
+|H3=14
+|H4=14
+|HT=38
+}}
+{{main|2006 Rose Bowl}}
+
+The Rose Bowl Game served as the [[BCS National Championship Game]], and as a result of the [[Bowl Championship Series]] agreement, the Trojans, ranked first in the BCS and the [[Texas Longhorn football|Texas Longhorns]], ranked second, would meet in the game. In the weeks leading up to the game, it had been referred to by numerous publications as one of the most-anticipated match-ups in college football history and even "the greatest college football game" of all time.<ref>{{cite news | url=https://www.usatoday.com/sports/college/columnist/weekendforecast/2005-11-30-column_x.htm | title=Title clashes add holiday-related stress for many |work=USA Today | author=Smith, Erick | date=November 30, 2006 | access-date=December 15, 2006}}</ref><ref>{{cite magazine | author=Markazi, Arash | url=http://sportsillustrated.cnn.com/2005/writers/arash_markazi/12/09/hot.read/1.html | archive-url=https://web.archive.org/web/20051214043636/http://sportsillustrated.cnn.com/2005/writers/arash_markazi/12/09/hot.read/1.html | url-status=dead | archive-date=December 14, 2005 | title=Wayne's World |magazine=Sports Illustrated | date=December 15, 2006|access-date=August 20, 2007}}</ref><ref>{{cite news | url=http://www.bodog.com/sportsbook/guide/rose-bowl-betting.jsp | title=Betting on the Rose Bowl 2006 | publisher=Bodog.com | access-date=December 15, 2006| archive-url= https://web.archive.org/web/20070104054035/http://www.bodog.com/sportsbook/guide/rose-bowl-betting.jsp| archive-date=January 4, 2007 | url-status= usurped}}</ref><ref>{{cite news|url=http://www.findarticles.com/p/articles/mi_m0EIN/is_2005_Dec_19/ai_n15952000 |publisher=Business Wire |title=Rose Bowl on Its Way to Becoming Best-Selling Bowl Game in History; Out-of-State Fans Flock to Orange, Sugar Bowls According to TicketCity.com |date=December 19, 2005 |access-date=December 15, 2006 |url-status=usurped |archive-url=https://web.archive.org/web/20071013231314/http://findarticles.com/p/articles/mi_m0EIN/is_2005_Dec_19/ai_n15952000 |archive-date=October 13, 2007 }}</ref><ref name="AAS GOC">{{cite news|author=Corcoran, Michael |url=http://www.statesman.com/sports/content/sports/stories/longhorns/01/6gameon.html |title=Game of the Century |work=Austin American-Statesman |date=January 5, 2006 |access-date=August 7, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20071203201650/http://www.statesman.com/sports/content/sports/stories/longhorns/01/6gameon.html |archive-date=December 3, 2007 }}</ref>
+
+Less than three&nbsp;weeks before the game, USC's Reggie Bush won the [[Heisman Trophy]] ahead of second&nbsp;place finisher, and Texas quarterback, [[Vince Young]]. Bush had the second&nbsp;highest number of first&nbsp;place votes in Heisman history ([[O. J. Simpson]]) and the highest percentage of first&nbsp;place votes,<ref name="Heisman-Bush">{{cite web|url=http://www.heisman.com/winners/r-bush05.html |title=2005 – 71st Award – Reggie Bush |work=Heisman.com |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20060903064455/http://www.heisman.com/winners/r-bush05.html |archive-date=September 3, 2006 }}</ref> while Young had a record number of second&nbsp;place votes. Bush's 933&nbsp;point margin of victory was the 17th&nbsp;highest in the history of the Heisman voting. The third finalist was Matt Leinart, winner of the Heisman Trophy in 2004.<ref name="Heisman-Leinart" /> This meant that the Rose Bowl would mark the first time two Heisman Trophy winners had played in the same backfield.<ref name="Finalists">{{cite web|url=http://www.sportingnews.com/yourturn/viewtopic.php?p=215834&highlight=&sid=030fd666b7aeb81e93fed24ee63f8ec2 |title=Finalists for Heisman Trophy announced |publisher=SportingNews.com |date=December 7, 2005 |access-date=July 30, 2006 |url-status=dead |archive-url=https://web.archive.org/web/20071203074047/http://www.sportingnews.com/yourturn/viewtopic.php?p=215834&highlight=&sid=030fd666b7aeb81e93fed24ee63f8ec2 |archive-date=December 3, 2007 }}</ref>{{better source needed|date=February 2016|reason=Search through customer comments doesn't seem to be the best reference available.}}
+
+In the game, coach [[Mack Brown]] and his Texas Longhorns beat USC by the score of 41–38 and ended USC's 34&nbsp;game win streak. The game's outcome was still in doubt late in the fourth quarter, when the Trojans tried to convert a fourth down play that would win the game for them. After they were stopped Young led the Longhorns on a touchdown drive that was capped by his fourth down rush for the twelve&nbsp;yard touchdown.<ref name="Rose Recap" />
+
+Since the game, the media, coaches, and other commentators have praised the game as one of the greatest ever.<ref>{{cite magazine|url=http://cfn.scout.com/2/564658.html |title=Tuesday Question – Ten Greatest Bowl Games |date=September 5, 2006 |magazine=College Football News |author1=Cirminiello, Richard |author2=Harris, John |access-date=December 13, 2006 |archive-url=https://web.archive.org/web/20061211140723/http://cfn.scout.com/2/564658.html |archive-date=December 11, 2006 |url-status=dead |df=mdy }}</ref><ref name="CFB best ever">{{cite magazine | author=Fiutak, Pete | url=http://www.collegefootballnews.com/2006/TQ/Rose_Best.htm | title=Was the 2006 Rose Bowl the best college football game ever? | magazine=College Football News | date=January 10, 2006 | access-date=October 20, 2006 |archive-url = https://web.archive.org/web/20060616201851/http://www.collegefootballnews.com/2006/TQ/Rose_Best.htm |archive-date = June 16, 2006}}</ref><ref>{{cite news | url=http://www.ajc.com/blogs/content/shared-blogs/ajc/sportscolumns/entries/2006/01/06/rose_bowl_a_gra.html | title=BCS enjoys 'grand cresendo' | newspaper=Atlanta Journal-Constitution | author=Furman Bisher | date=January 6, 2006 | access-date=December 12, 2006}}</ref><ref>{{cite news | url=http://louisianastate.scout.com/2/596414.html | title=Is the bloom off the Rose? | author=Defresne, Chris | publisher=Scouts.com | date=December 1, 2006 | access-date=December 13, 2006 | url-status=dead | archive-url=https://web.archive.org/web/20071202122049/http://louisianastate.scout.com/2/596414.html | archive-date=December 2, 2007 | df=mdy-all }}</ref>
+
+===Roster===
+{{see also|American football positions|Glossary of American football}}
+{| class="toccolours" style="border-collapse:collapse; font-size:90%;"
+|-
+|
+{{col-begin}}
+{{col-3}}
+
+'''Wide receiver'''
+*1 [[Mike Williams (wide receiver, born 1984)|Mike Williams]] – ''senior''
+*&nbsp;1 [[Patrick Turner]] – ''freshman''
+*&nbsp;2 [[Steve Smith (wide receiver, born 1985)|Steve Smith]] – ''junior''
+*&nbsp;4 [[Whitney Lewis]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*&nbsp;8 [[Dwayne Jarrett]] – ''sophomore''
+*11 Christian Allen* – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*19 Grieg Carlson – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*26 Wil Smith – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*31 [[William Buchanon]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*48 Brad Walker – ''sophomore''
+*80 John Zilka – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*82 [[Chris McFoy]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+
+'''Center'''
+*61 Ross Burruel – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*67 [[Ryan Kalil]] – ''junior''
+*69 [[Matt Spanos]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Offensive guard'''
+*51 [[Fred Matua]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*53 [[Jeff Byers]] – ''sophomore''
+*60 [[Drew Radovich]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*66 [[Chilo Rachal]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*70 Alatini Malu – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*71 [[Taitusi Lutui]] – ''senior''
+*72 John Lanza – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+
+'''Offensive tackle'''
+*62 Dominique Wise – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*73 Jonathan Richert – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*74 [[Winston Justice]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*76 Nick Howell – ''freshman''
+*78 [[Kyle Williams (offensive tackle)|Kyle Williams]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*79 [[Sam Baker (offensive tackle)|Sam Baker]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Tight end'''
+*83 [[Fred Davis (tight end)|Fred Davis]] – ''sophomore''
+*85 [[Charles Brown (offensive lineman)|Charles Brown]] – ''freshman''
+*86 [[Dominique Byrd]] – ''senior''
+*87 Nick Vanderboom – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*88 Jimmy Miller – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*89 Dale Thompson – ''sophomore''
+
+{{col-3}}
+
+'''Quarterback'''
+*&nbsp;6 [[Mark Sanchez]] – ''freshman''
+*9 [[John David Booty]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*11 [[Matt Leinart]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*13 Tom Harwood – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*16 Mike McDonald – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Halfback'''
+*&nbsp;5 [[Reggie Bush]] – ''junior''
+*21 [[LenDale White]] – ''junior''
+*22 Desmond Reed – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*23 [[Chauncey Washington]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*27 Michael Coleman – ''freshman''
+*28 Andre Woodert – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*29 John Griffin – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*34 [[Hershel Dennis]] – ''senior''
+
+'''Fullback'''
+*30 Mike Brittingham – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*37 [[David Kirtman]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*40 [[Brandon Hancock]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*41 Jody Adewale – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*47 Sean Kelly – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Defensive end'''
+*49 Rashaad Goodrum – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*54 Jeff Schweiger – ''sophomore''
+*65 Jeff Tola – ''sophomore''
+*84 [[Kyle Moore]] – ''freshman''
+*90 [[Frostee Rucker]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*91 Chris Barrett – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*95 Travis Tofi – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*96 [[Lawrence Jackson]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*97 Alex Morrow – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Defensive tackle'''
+*49 [[Sedrick Ellis]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*63 [[Travis Draper]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*64 Mike Davis – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*75 [[Fili Moala]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*93 Lawrence Miles – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*<s>94 Lawrence Miles – ''senior''</s>
+*98 [[LaJuan Ramsey]] – ''senior''
+*99 Averell Spicer – ''freshman''
+
+{{col-3}}
+
+'''Cornerback'''
+*&nbsp;7 [[Cary Harris]] – ''freshman''
+*&nbsp;9 Mozique McCurtis – ''sophomore''
+*15 [[Kevin Thomas (cornerback b. 1986)|Kevin Thomas]] – ''freshman''
+*18 [[John Walker (American football, born 1983)|John Walker]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*22 Jim Abbot – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*24 [[Justin Wyatt]] – ''senior''
+*28 [[Terrell Thomas]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*30 Jerry Williams – ''junior''
+*31 Jamel Williams – ''junior''
+*46 Alex Gomez – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*48 Matthew Jordan – ''freshman''
+
+'''Linebacker'''
+*10 [[Brian Cushing]] – ''freshman''
+*23 Nick Garratt – ''freshman''
+*41 [[Thomas Williams (American football)|Thomas Williams]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*42 [[Dallas Sartz]] – ''senior''
+*43 [[Kaluka Maiava]] – ''freshman''
+*45 [[Oscar Lua]] – ''[[File:Redshirt.svg|10px|Redshirt]] junior''
+*47 [[Clay Matthews III|Clay Matthews]] – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*52 Luthur Brown – ''freshman''
+*55 [[Keith Rivers]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*56 [[Ryan Powdrell]] – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+*58 [[Rey Maualuga]] – ''freshman''
+*59 Colin Ashton – ''[[File:Redshirt.svg|10px|Redshirt]] senior''
+
+'''Safety'''
+*&nbsp;4 [[Kevin Ellison (American football)|Kevin Ellison]] – ''freshman''
+*16 Chase McWhorter – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+*20 [[Darnell Bing]] – ''junior''
+*26 Will Harris – ''freshman''
+*29 [[Scott Ware]] – ''senior''
+*35 Justin Hart – ''freshman''
+*36 [[Josh Pinkard]] – ''sophomore''
+*38 Brandon Ting – ''junior''
+*39 Ryan Ting – ''junior''
+
+'''Long snapper'''
+*50 Will Colins – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+
+'''Punter'''
+*14 [[Tom Malone (American football)|Tom Malone]] – ''senior''
+*18 Taylor Odegard – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*46 Sean Limahelu – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+
+'''Place kicker'''
+*&nbsp;9 Phil Mellinger – ''[[File:Redshirt.svg|10px|Redshirt]] freshman''
+*17 Troy Van Blarcom – ''freshman''
+*19 [[Mario Danelo]] – ''[[File:Redshirt.svg|10px|Redshirt]] sophomore''
+{{col-end}}
+<hr /><small>Sources: [http://usc.scout.com/a.z?s=15&p=8&c=2&nid=736&yr=2005 Scout.com 2005 USC Roster]</small>
+|}
+
+===Coaching staff===
+The Trojan team was coached by Pete Carroll and his staff. Much of the staff from 2004 remained, however, Carroll had to replace three offensive assistants and one defensive assistant.<ref name="Notes" />
+[[Image:PeteCarroll.JPG|250px|thumb|right|Head coach Pete Carroll]]
+{| class="wikitable"
+! Name !! Position !! Year at <br /> USC !! Alma mater (year)
+|- align="center"
+| Pete Carroll || Head coach<br />Defensive coordinator || 5th || [[University of the Pacific (United States)|Pacific]] (1973)
+|- align="center"
+| Steve Sarkisian || Quarterbacks<br />Assistant head coach || 4th || [[Brigham Young University|Brigham Young]] (1996)
+|- align="center"
+| Ken Norton Jr. || Linebackers || 2nd || [[University of California, Los Angeles|UCLA]] (1988)
+|- align="center"
+| Jethro Franklin || Defensive line || 1st || [[Fresno State University|Fresno State]] (1988)
+|- align="center"
+| Brennan Carroll || Tight ends || 4th || [[University of Pittsburgh|Pittsburgh]] (2001)
+|- align="center"
+| Lane Kiffin || Offensive coordinator<br />Wide receivers<br />Recruiting coordinator || 5th || Fresno State (1998)
+|- align="center"
+| Pat Ruel || Offensive line || 1st || [[University of Miami|Miami]] (1972)
+|- align="center"
+| Todd McNair || Running backs || 2nd || [[Temple University|Temple]] (1988)
+|- align="center"
+| Greg Burns || Secondary || 4th || [[Washington State University|Washington State]] (1995)
+|}
+
+==After the season==
+
+===Legacy===
+Throughout the season and especially after the win over UCLA, commentators had postulated that the Trojans were one of the "greatest teams of all-time".<ref name="Greatest" /><ref name="Slate">{{cite magazine | url=https://slate.com/culture/2005/12/why-usc-is-overrated.html | title=Trojan Farce – Why USC is overrated. | author=Chait, Jonathan | magazine=Slate | date=December 30, 2005 | archive-date=September 30, 2007 | archive-url=https://web.archive.org/web/20070930232014/http://www.slate.com/id/2133477/?nav=mpp | url-status=live | access-date=August 3, 2007}}</ref><ref>{{cite news|url=http://austinist.com/2006/01/05/superman.php |publisher=Austinist |title=SUPERMAN!!! |date=January 5, 2006 |access-date=August 7, 2007 |url-status=dead |archive-url=https://web.archive.org/web/20070927013042/http://austinist.com/2006/01/05/superman.php |archive-date=September 27, 2007 |df=mdy }}</ref> [[ESPN]] analysts were virtually unanimous in their declaration of the 2005 USC Trojans as the best offense in the history of college football.<ref name="Slate"/><ref>{{cite news | url=http://www.burntorangenation.com/story/2006/6/26/161335/803 | title=ESPY Nominations for Texas! Yay? | publisher=Burnt Orange Nation | date=January 26, 2006 | access-date=August 7, 2007 |archive-url = https://web.archive.org/web/20061205140109/http://www.burntorangenation.com/story/2006/6/26/161335/803 |archive-date = December 5, 2006}}</ref> ESPN analysts [[Mark May]] and [[Kirk Herbstreit]] declared, before the 2005 Rose Bowl had even been played, that the 2005 USC Trojans were the 2nd best college football team of the past 50&nbsp;years (May placed them behind only the [[1995 Nebraska Cornhuskers football team|1995 Nebraska Cornhuskers]]; Herbstreit behind only the [[2001 Miami Hurricanes football team|2001 Miami Hurricanes]]). [[Stewart Mandel]] of ''Sports Illustrated'' later observed that, although the team "may have had the greatest set of skill players in history," "ESPN spent the better part of Christmas season comparing that Trojans squad to some of the most acclaimed teams of all time only to find out that they weren’t even the best team that season."<ref>{{cite magazine | url=http://sportsillustrated.cnn.com/si_blogs/football/ncaa/2007/07/best-in-history-slow-down-there-jim.html | archive-url=https://web.archive.org/web/20090615051215/http://sportsillustrated.cnn.com/si_blogs/football/ncaa/2007/07/best-in-history-slow-down-there-jim.html | url-status=dead | archive-date=June 15, 2009 | title='Best In History?' Slow Down There, Jim |magazine=Sports Illustrated | author=Mandel, Stewart | date=July 29, 2007 | access-date=August 17, 2007}}</ref>
+
+====NCAA investigation and sanctions====
+In June 2010, the NCAA imposed sanctions on USC as a result of an investigation into the football program.  One of the major focuses was improper gifts given to [[Reggie Bush]].<ref>{{cite news | url=http://www.bizjournals.com/losangeles/stories/2010/06/07/daily18.html | title=Hammer falls: USC to vacate football, basketball wins | publisher=Los Angeles Business | author=bizjournals | date=June 10, 2010 | access-date=June 10, 2010| archive-url= https://web.archive.org/web/20100612040059/http://www.bizjournals.com/losangeles/stories/2010/06/07/daily18.html| archive-date=June 12, 2010 | url-status= live}}</ref>
+
+The NCAA found that Bush had received gifts from two sports agents from at least December 2004, including a limousine ride to the 2005 Heisman Trophy presentation and a rent-free home.  As a result, USC was placed on four years' probation and forced to vacate its last two wins of the 2004 season (including the [[2005 Orange Bowl]]) as well as all of its wins in the 2005 season.  It was also banned from bowl games in 2010 and 2011 and lost 30 scholarships over three years.  Running backs coach Todd McNair was banned from off-campus recruiting for one year after the NCAA determined he'd known about Bush's dealings with the agents.  The NCAA also forced USC to permanently disassociate itself from Bush.<ref>[https://www.espn.com/los-angeles/ncf/news/story?id=5272615 USC punished with two-year football postseason ban]. [[ESPN]], June 11, 2010.</ref><ref>[http://assets.espn.go.com/preview/100610/espn_uscpenalties.pdf NCAA infraction report] {{webarchive |url=https://web.archive.org/web/20101205163308/http://assets.espn.go.com/preview/100610/espn_uscpenalties.pdf |date=December 5, 2010 }}</ref> These sanctions have been criticized by some NCAA football writers, including [[ESPN]]’s Ted Miller, who wrote, “It's become an accepted fact among informed college football observers that the NCAA sanctions against USC were a travesty of justice, and the NCAA’s refusal to revisit that travesty are a massive act of cowardice on the part of the organization. That's the take of all clear-thinking people.”<ref name=" Ted Miller, “What we learned in the Pac-12: Week 14,” Pac-12 Blog, ESPN.com">{{Cite web|url=https://www.espn.com/blog/pac12/post/_/id/31040/what-we-learned-in-the-pac-12-week-14|title = What we learned in the Pac-12: Week 14|date = December 4, 2011}}</ref>
+
+Bush would eventually manage to get his USC career statistics reinstated.<ref name=bushreinstatedhonorsandstats /> On April 24, 2024, it was announced that Bush would have his Heisman Trophy reinstated because of what the Heisman Trust calls "enormous changes in the college football landscape."<ref>{{Cite web |date=2024-04-24 |title=Heisman Trophy being returned to Bush, USC |url=https://www.espn.com/college-football/story/_/id/40014492/reggie-bush-heisman-trophy-returned |access-date=2024-04-24 |website=ESPN.com |language=en}}</ref> However, this did not change what the NCAA imposed against USC.<ref name=uscnotreggiebush />
+
+===Awards===
+
+====Conference====
+Near the end of the season, the Pac-10 Conference named its award winners. Reggie Bush was named as the conference player of the year and Pete Carroll was named as the conference coach of the year. In addition, twelve players were named to the All-Conference team. Bush, Matt Leinart, Dwayne Jarrett, Taitusi Latui, Sam Baker, Ryan Kalil, Darnell Bing, Lawrence Jackson, and Frostee Rucker were named to the first team while LenDale White, Fred Matua, and Scott Ware were named to the second team. Nine others were also named as honorable mentions.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/112805aac.html|title=Bush Named Pac-10 Offensive Player Of The Year, Carroll Is Coach Of The Year|publisher=USCTrojans|date=November 28, 2005|access-date=August 20, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103123736/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/112805aac.html|url-status=dead}}</ref>
+
+====National====
+After the season, a number of Trojans were named as national award winners and finalists. Reggie Bush became USC's seventh Heisman Trophy winner with the second largest margin of victory ever. However, after the aforementioned NCAA investigation, USC would return its copy of Bush's Heisman Trophy, considering that Bush was determined to be ineligible to play by the NCAA.<ref name="7 Heisman" /><ref name="Heisman-Bush" /> On September 14, 2010, Bush announced that he would forfeit the Heisman and return his copy of the trophy.<ref name="Bush forfeit">{{cite news|url=https://www.espn.com/los-angeles/ncf/news/story?id=5572827 |title=Reggie Bush to forfeit Heisman |publisher=ESPN |date=September 15, 2010 |access-date=September 15, 2010| archive-url= https://web.archive.org/web/20100917142726/http://sports.espn.go.com/los-angeles/ncf/news/story?id=5572827| archive-date=September 17, 2010 | url-status= live}}</ref> Bush also won the [[Doak Walker Award]].<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/120805aab.html|archive-url=https://web.archive.org/web/20120729141931/http://www.usctrojans.com/sports/m-footbl/spec-rel/120805aab.html|url-status=dead|archive-date=July 29, 2012|title=Bush Runs Off With Doak Walker Award|publisher=USCTrojans.cstv.com|date=December 8, 2005|access-date=August 21, 2007}}</ref> Despite not winning the [[Maxwell Award]], he won two other Player of the Year awards.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/120805aaa.html|title=Reggie Bush Named Walter Camp Football Foundation Player Of The Year|publisher=USCTrojans|date=December 20, 2005|access-date=August 21, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103131907/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/120805aaa.html|url-status=dead}}</ref><ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/122005aac.html|title=Heisman winner Bush collects AP Player of Year Award|publisher=USCTrojans|date=December 20, 2005|access-date=August 21, 2007|archive-date=November 1, 2007|archive-url=https://web.archive.org/web/20071101115644/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/122005aac.html|url-status=dead}}</ref> Leinart, who was voted third in the [[Heisman Trophy]] ballot,<ref name="Heisman-Bush" /> was named as a finalist for the [[Davey O'Brien Award]] and the [[Maxwell Award]],<ref name="Finalists2">{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/112305aab.html|title=Leinart, Bush, Jarrett Named Semifinalists For National Awards|publisher=USCTrojans.cstv.com|date=November 28, 2005|access-date=August 20, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103123716/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/112305aab.html|url-status=dead}}</ref> won the [[Johnny Unitas Golden Arm Award]],<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/113005aaa.html|title=Matt Leinart Wins Unitas Golden Arm Award As Top Senior Quarterback|publisher=USCTrojans.cstv.com|date=November 30, 2005|access-date=August 21, 2007|archive-date=November 2, 2007|archive-url=https://web.archive.org/web/20071102194228/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/113005aaa.html|url-status=dead}}</ref> and was named by [[The Sporting News]] as their Sportsman of the Year.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/122005aaa.html|archive-url=https://web.archive.org/web/20120729141924/http://www.usctrojans.com/sports/m-footbl/spec-rel/122005aaa.html|url-status=dead|archive-date=July 29, 2012|title=Sporting News Names Matt Leinart 2005 Sportsman of the Year|publisher=USCTrojans.cstv.com|date=December 20, 2005|access-date=August 21, 2007}}</ref> In addition, Pete Carroll was named a finalist for the Eddie Robinson Coach of the Year award,<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/120805aaf.html|title=Bush, Leinart, Jarrett, Lutui Make More All-American Teams|publisher=USCTrojans.cstv.com|date=December 8, 2005|access-date=August 21, 2007|archive-date=November 3, 2007|archive-url=https://web.archive.org/web/20071103131912/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/120805aaf.html|url-status=dead}}</ref> and Jarrett was named a finalist for the [[Biletnikoff Award]],<ref name="Finalists2" /> though neither won.
+
+In addition to the individual awards, ten players were named to [[All-America]] teams. On first teams, Bush was named by nine different publications, Leinart was named by two, Jarrett was named by seven, Lutui was named by six, Bing was named by two, and Blake was named by one publication. Besides the first teams, Kalil was named to a second team along with White and Matua, while Lawrence Jackson was named to a third team.<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/121905aaa.html|archive-url=https://web.archive.org/web/20120729141954/http://www.usctrojans.com/sports/m-footbl/spec-rel/121905aaa.html|url-status=dead|archive-date=July 29, 2012|title=USC Footballers Win All-American, Major Awards|publisher=USCTrojans|date=December 19, 2005|access-date=August 21, 2007}}</ref>
+
+===Roster changes===
+A week after the loss in the Rose Bowl, [[Reggie Bush]] announced his plans to skip his senior season and declare for the [[2006 NFL draft]].<ref>{{cite news|url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/011206aaa.html|archive-url=https://web.archive.org/web/20120729142000/http://www.usctrojans.com/sports/m-footbl/spec-rel/011206aaa.html|url-status=dead|archive-date=July 29, 2012|title=Reggie Bush Decides To Turn Pro|publisher=USCTrojans|date=January 12, 2006|access-date=August 21, 2007}}</ref> Along with Bush, ten other Trojans were drafted.<ref name="Draft1" /><ref name="Draft2" /> Bush was the first Trojan selected and the second overall pick by [[New Orleans Saints|New Orleans]], while 2004 Heisman-winner, [[Matt Leinart]], was taken tenth overall by [[Arizona Cardinals|Arizona]]. Three players were taken in the second round, [[Winston Justice]] by [[Philadelphia Eagles|Philadelphia]], [[Taitusi Lutui]] by Arizona, and [[LenDale White]] by [[Tennessee Titans|Tennessee]], and two more were taken in the third round, [[Frostee Rucker]] to [[Cincinnati Bengals|Cincinnati]] and [[Dominique Byrd]] by [[St. Louis Rams|St. Louis]] to end the first day of the draft. On the second day, [[Darnell Bing]] was taken in the fourth round by [[Oakland Raiders|Oakland]], [[David Kirtman]] taken in the fifth round by [[Seattle Seahawks|Seattle]], [[LaJuan Ramsey]] taken in the sixth by Philadelphia, and, finally, [[Fred Matua]] was taken in the seventh by [[Detroit Lions|Detroit]] to end the Trojans' draft day.
+
+==Staff==
+
+{| class="wikitable" border="1" style="font-size:90%;"
+|-
+! Name !! Position 
+|-
+| [[Pete Carroll]] || Head coach/defensive coordinator 
+|-
+| [[Lane Kiffin]] || Offensive coordinator / recruiting coordinator/wide receivers coach
+|-
+| [[Brennan Carroll]] || Tight ends coach 
+|-
+| [[Rocky Seto]] || Linebackers coach
+|-
+| [[Ken Norton Jr.]] || Linebackers coach
+|-
+| [[Todd McNair]] || Running backs coach
+|-
+| [[Steve Sarkisian]]|| Quarterbacks coach/assistant head coach 
+|-
+| [[Jethro Franklin]] || Defensive line coach
+|-
+| [[Pat Ruel]] || Offensive line coach
+|-
+| [[Greg Burns (American football)|Greg Burns]]||  Secondary coach 
+|- 
+| [[Dennis Slutak]] || Special teams coordinator
+|- 
+| [[Sam Anno]] || Graduate assistant 
+|-
+|}
+
+==References==
+{{Reflist}}
+
+{{USC Trojans football navbox}}
+{{Pac-12 Conference football champions}}
+
+[[Category:2005 Pacific-10 Conference football season|USC]]
+[[Category:USC Trojans football seasons]]
+[[Category:Pac-12 Conference football champion seasons]]
+[[Category:2005 in sports in Los Angeles|USC Trojans football]]

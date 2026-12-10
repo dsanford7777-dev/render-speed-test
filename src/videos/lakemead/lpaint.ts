@@ -48,28 +48,45 @@ export const sonarTex = () => ctex("lmSonar", 1024, 640, (g, r) => {
   g.strokeStyle = "rgba(255,220,150,0.25)"; g.lineWidth = 2; for (let y = 0; y < 640; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
   g.fillStyle = "#ffe0a0"; g.font = "700 40px Montserrat, sans-serif"; g.fillText("DEPTH 280 FT", 600, 70);
 });
-/** the altimeter's face: black dial, white numbers 0-9 round it, a long and a short hand (set by rotating the hand meshes) */
-export const altTex = () => ctex("lmAlt", 512, 512, (g) => {
-  g.fillStyle = "#1a1a1c"; g.beginPath(); g.arc(256, 256, 250, 0, 6.3); g.fill();
-  g.strokeStyle = "#c8c8c0"; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 240, 0, 6.3); g.stroke();
-  g.fillStyle = "#f2f2ea"; g.font = "900 64px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI * 2) / 10; g.fillText(String(k), 256 + Math.cos(a) * 180, 256 + Math.sin(a) * 180);
-    for (let m = 0; m < 5; m++) { const b = a + (m * Math.PI * 2) / 50; g.lineWidth = m ? 4 : 9; g.strokeStyle = "#e8e8e0"; g.beginPath(); g.moveTo(256 + Math.cos(b) * 236, 256 + Math.sin(b) * 236); g.lineTo(256 + Math.cos(b) * (m ? 218 : 206), 256 + Math.sin(b) * (m ? 218 : 206)); g.stroke(); } }
-  g.font = "800 34px Montserrat, sans-serif"; g.fillStyle = "#e8e8e0"; g.fillText("ALT", 256, 330); g.font = "700 24px Montserrat, sans-serif"; g.fillText("FEET", 256, 362);
+/** the altimeter's face: black dial, a white bezel ring painted on (one piece, always round), 0-9 round it with fine ticks, a
+ *  window with the pressure setting, ALT / 100 FEET; the hands are separate meshes (an arrow-tipped long hand, a short wide one) */
+export const altTex = () => ctex("lmAlt2", 512, 512, (g) => {
+  g.clearRect(0, 0, 512, 512);
+  g.fillStyle = "#d8d8d0"; g.beginPath(); g.arc(256, 256, 255, 0, 6.3); g.fill();
+  g.fillStyle = "#3a3a3c"; g.beginPath(); g.arc(256, 256, 236, 0, 6.3); g.fill();
+  g.fillStyle = "#141416"; g.beginPath(); g.arc(256, 256, 222, 0, 6.3); g.fill();
+  g.fillStyle = "#f2f2ea"; g.font = "900 62px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI * 2) / 10; g.fillText(String(k), 256 + Math.cos(a) * 160, 256 + Math.sin(a) * 160);
+    for (let m = 0; m < 5; m++) { const b = a + (m * Math.PI * 2) / 50; g.lineWidth = m ? 4 : 10; g.strokeStyle = "#e8e8e0"; g.beginPath(); g.moveTo(256 + Math.cos(b) * 218, 256 + Math.sin(b) * 218); g.lineTo(256 + Math.cos(b) * (m ? 202 : 192), 256 + Math.sin(b) * (m ? 202 : 192)); g.stroke(); } }
+  g.fillStyle = "#e8e8e0"; g.fillRect(300, 236, 62, 40); g.fillStyle = "#141416"; g.font = "800 26px Montserrat, sans-serif"; g.fillText("29.9", 331, 257);
+  g.font = "900 40px Montserrat, sans-serif"; g.fillStyle = "#f2f2ea"; g.fillText("ALT", 256, 340); g.font = "800 22px Montserrat, sans-serif"; g.fillText("100 FEET", 256, 372);
 });
-/** the instrument panel's face: dark grey with a few round gauges (the altimeter is its own disc) */
-export const panelTex = () => ctex("lmPanel", 1024, 384, (g, r) => {
-  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 384);
-  for (const [x, y, s] of [[120, 120, 70], [300, 120, 70], [720, 120, 70], [900, 120, 70], [210, 280, 60], [810, 280, 60], [420, 290, 50], [600, 290, 50]] as [number, number, number][]) {
-    g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 6; g.stroke();
-    g.strokeStyle = "#e8e8e0"; g.lineWidth = 3; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.8, y + Math.sin(a) * s * 0.8); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
-    g.lineWidth = 5; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); }
+/** the instrument panel's face (2.2 x 0.75 m, seen from the pilots' side, so u runs right to left in the world): rows of round
+ *  gauges, a row of switches and placards along the bottom, a clear round seat where the altimeter's own disc sits (Lake Mead
+ *  review: an empty grey panel under the altimeter read as a dead lower third) */
+export const panelTex = () => ctex("lmPanel3", 1024, 350, (g, r) => {
+  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 350);
+  const AX = 372, AY = 110; // the altimeter's disc (r ~ 80 px)
+  const gauge = (x: number, y: number, s: number) => { if (Math.hypot(x - AX, y - AY) < s + 92) return;
+    g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 5; g.stroke();
+    g.strokeStyle = "#e8e8e0"; g.lineWidth = 2.5; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.78, y + Math.sin(a) * s * 0.78); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
+    g.lineWidth = 4; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.68, y + Math.sin(a) * s * 0.68); g.stroke(); };
+  // laid out round the altimeter's close-up (Lake Mead review 2: side gauges sat half in frame at its edges): every gauge,
+  // switch and placard is either wholly within 140 px of the altimeter's centre (inside the close-up) or wholly beyond 214 px
+  for (const x of [100, 640, 760, 880, 975]) gauge(x, 85, 46);
+  for (const x of [100, 640, 760, 880, 975]) gauge(x, 215, 42);
+  { const sg = (x: number, y: number, s: number) => { g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 4; g.stroke();
+      g.strokeStyle = "#e8e8e0"; g.lineWidth = 3; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); };
+    sg(AX - 74, 232, 34); sg(AX + 74, 232, 34); }
+  // switches and small placards along the bottom
+  for (let k = 0; k < 18; k++) { const x = 40 + k * 55; if (Math.abs(x - AX) > 118 && Math.abs(x - AX) < 236) continue; g.fillStyle = "#1a1b1c"; g.fillRect(x - 10, 278, 20, 30); g.fillStyle = "#c8c8c0"; g.fillRect(x - 3, 266, 6, 20); }
+  g.fillStyle = "#d8d4c4"; for (const [x, w] of [[30, 90], [AX - 70, 140], [640, 160], [830, 160]]) g.fillRect(x, 318, w, 18);
 });
 /** the secret instrument's plate */
 export const secretTex = () => ctex("lmSecret", 512, 256, (g) => {
   g.fillStyle = "#4a5a48"; g.fillRect(0, 0, 512, 256);
   g.strokeStyle = "#c22a2a"; g.lineWidth = 12; g.strokeRect(40, 54, 432, 148);
-  g.fillStyle = "#d8302a"; g.font = "900 104px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SECRET", 256, 132);
+  g.fillStyle = "#d8302a"; g.font = "900 88px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SECRET", 256, 132, 380); // inside its border, with a margin
 });
 /** the Park Service sign at St. Thomas: cream letters routed into brown wood */
 export const signTex = () => ctex("lmSign", 1024, 384, (g, r) => {
@@ -83,4 +100,15 @@ export const signTex = () => ctex("lmSign", 1024, 384, (g, r) => {
 export const crustTex = () => ctex("lmCrust", 1024, 1024, (g, r) => {
   g.fillStyle = "#e2ddd2"; g.fillRect(0, 0, 1024, 1024);
   for (let i = 0; i < 4000; i++) { const v = 170 + r() * 70 | 0; g.fillStyle = `rgba(${v},${v - 4},${v - 12},${(0.2 + 0.4 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 6, 2 + r() * 4); }
+});
+
+/** a B-29 seen from straight above (white on clear, soft edged): its shape darkening the water where it lies (fuselage along v,
+ *  nose at v = 1; wings along u). Canvas u spans 46 m, v spans 34 m */
+export const planformTex = () => ctex("lmPlanform2", 512, 512, (g) => {
+  g.clearRect(0, 0, 512, 512); g.filter = "blur(5px)"; g.fillStyle = "#ffffff";
+  const X = (m: number) => 256 + m * 512 / 46, Y = (m: number) => 256 - m * 512 / 34; // m along the span / the length (nose +)
+  g.beginPath(); g.ellipse(X(0), Y(0.2), 1.5 * 512 / 46, 15 * 512 / 34, 0, 0, 6.3); g.fill();
+  g.beginPath(); g.moveTo(X(-21.5), Y(1.4)); g.lineTo(X(-1.4), Y(3.1)); g.lineTo(X(1.4), Y(3.1)); g.lineTo(X(21.5), Y(1.4)); g.lineTo(X(21.5), Y(0.6)); g.lineTo(X(1.4), Y(-2.6)); g.lineTo(X(-1.4), Y(-2.6)); g.lineTo(X(-21.5), Y(0.6)); g.closePath(); g.fill();
+  for (const e of [-13.2, -6.8, 6.8, 13.2]) { g.beginPath(); g.ellipse(X(e), Y(1.4), 1.0 * 512 / 46, 2.1 * 512 / 34, 0, 0, 6.3); g.fill(); }
+  g.beginPath(); g.moveTo(X(-5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-13.8)); g.lineTo(X(-5.3), Y(-13.8)); g.closePath(); g.fill();
 });

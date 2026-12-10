@@ -1,0 +1,34 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt_sha256": "315207f1de03de189cfbb1621d2b0e1a3fc112edaed8ccec652327df7a7cd9c7",
+ "asked_at": "2026-12-10T13:47:47Z",
+ "answered": true,
+ "valid": false,
+ "problems": [
+  "the reply holds no JSON object"
+ ],
+ "reply": "```json\n{\n  \"bracket_as_played\": [\"Utah\", \"Georgia\", \"Indiana\", \"Notre Dame\", \"Wake Forest\", \"Miami\", \"Texas Tech\", \"Boise State\", \"Texas\", \"Tennessee\", \"Iowa\", \"BYU\"],\n  \"trades\": [\n    {\n      \"trade\": 1,\n      \"teams\": [\n        {\n          \"team\": \"Utah\",\n          \"games\": [\n            {\"opponent\": \"Tennessee State (FCS)\", \"result\": \"W\"},\n            {\"opponent\": \"Western Kentucky (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Oklahoma (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Vanderbilt (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Alabama (9-3)\", \"result\": \"W\"},\n            {\"opponent\": \"Auburn (8-4)\", \"result\": \"L\"},\n            {\"opponent\": \"Florida (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Ole Miss (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Missouri (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"South Carolina (6-6)\", \"result\": \"W\"},\n            {\"opponent\": \"Georgia Tech (3-9)\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"wins it\",\n          \"why\": \"Utah's Auburn loss is the one blemish. Its strength matches Georgia's, so it likely runs the table and beats Texas in the SEC title game.\"\n        },\n        {\n          \"team\": \"Georgia\",\n          \"games\": [\n            {\"opponent\": \"Idaho (FCS)\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Utah State (5-7)\", \"result\": \"W\"},\n            {\"opponent\": \"Iowa State (6-6)\", \"result\": \"W\"},\n            {\"opponent\": \"Kansas (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Colorado (5-7)\", \"result\": \"W\"},\n            {\"opponent\": \"Houston (9-3)\", \"result\": \"W\"},\n            {\"opponent\": \"Cincinnati (6-6)\", \"result\": \"W\"},\n            {\"opponent\": \"BYU (10-2)\", \"result\": \"W\"},\n            {\"opponent\": \"Arizona (9-3)\", \"result\": \"L\"},\n            {\"opponent\": \"TCU (5-7)\", \"result\": \"W\"},\n            {\"opponent\": \"West Virginia (5-7)\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"wins it\",\n          \"why\": \"Georgia's depth carries it through the Big 12 schedule. A road loss at Arizona is the only blemish, and it likely beats Texas Tech for the title.\"\n        }\n      ],\n      \"bracket_after\": [\"Utah\", \"Georgia\", \"Indiana\", \"Notre Dame\", \"Wake Forest\", \"Miami\", \"Texas Tech\", \"Boise State\", \"Texas\", \"Tennessee\", \"Iowa\", \"BYU\"],\n      \"what_changed\": \"Both teams stay strong and each conference keeps an auto-bid champion, so the 12-team field is unchanged.\"\n    },\n    {\n      \"trade\": 2,\n      \"teams\": [\n        {\n          \"team\": \"Indiana\",\n          \"games\": [\n            {\"opponent\": \"Texas State (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"Ohio State (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"UTSA (11-2)\", \"result\": \"W\"},\n            {\"opponent\": \"Tennessee (10-2)\", \"result\": \"L\"},\n            {\"opponent\": \"Oklahoma (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Florida (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Ole Miss (8-4)\", \"result\": \"W\"},\n            {\"opponent\": \"Mississippi State (5-7)\", \"result\": \"W\"},\n            {\"opponent\": \"Missouri (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"LSU (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"Arkansas (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Texas A&M (4-8)\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"loses it\",\n          \"why\": \"Indiana's one SEC loss is at Tennessee. It ties Georgia at 8-1 in the SEC, and Georgia's head-to-head edge in the title game decides it.\"\n        },\n        {\n          \"team\": \"Texas\",\n          \"games\": [\n            {\"opponent\": \"North Texas (8-5)\", \"result\": \"W\"},\n            {\"opponent\": \"Howard (FCS)\", \"result\": \"W\"},\n            {\"opponent\": \"Western Kentucky (4-8)\", \"result\": \"W\"},\n            {\"opponent\": \"Northwestern (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"Rutgers (3-9)\", \"result\": \"W\"},\n            {\"opponent\": \"Nebraska (7-5)\", \"result\": \"W\"},\n            {\"opponent\": \"Ohio State (8-4)\", \"result\": \"L\"},\n            {\"opponent\": \"Michigan (6-6)\", \"result\": \"L\"},\n            {\"opponent\": \"Minnesota (6-6)\", \"result\": \"W\"},\n            {\"opponent\": \"USC (9-3)\", \"result\": \"W\"},\n            {\"opponent\": \"Washington (8-4)\", \"result\": \"L\"},\n            {\"opponent\": \"Purdue (3-9)\", \"result\": \"W\"}\n          ],\n          \"title_game\": \"not in it\",\n          \"why\": \"Texas goes 6-3 in the Big Ten, with losses at Ohio State, Michigan and Washington. That is not enough to reach the conference title game.\"\n        }\n      ],\n      \"bracket_after\": [\"Utah\", \"Georgia\", \"Indiana\", \"Notre Dame\", \"Wake Forest\", \"Miami\", \"Texas Tech\", \"Boise State\", \"Alabama\", \"Tennessee\", \"Iow\n[CUT OFF AT MAX_TOKENS]",
+ "parsed": null,
+ "input_tokens": 64415,
+ "output_tokens": 16000,
+ "usd": 0.01444,
+ "raw_usage": {
+  "input_tokens": 64415,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 16000,
+  "output_tokens_details": {
+   "thinking_tokens": 13970
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 64.5
+}
