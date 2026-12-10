@@ -356,5 +356,58 @@
       0.5,
       0.47
     ]
+  },
+  "Coach": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PICKS THE",
+        "w"
+      ],
+      [
+        "COACH OF",
+        "y"
+      ],
+      [
+        "THE YEAR",
+        "y"
+      ]
+    ],
+    "strip": "ALL 4 PICKED THE SAME ONE"
+  },
+  "CoachUMass": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "0-12 TO 6-6",
+        "w"
+      ],
+      [
+        "UMASS",
+        "y"
+      ],
+      [
+        "COACH",
+        "y"
+      ]
+    ],
+    "strip": "LAST ON 3 OF 4 AI RANKINGS"
+  },
+  "CoachSnub": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "COACH OF THE",
+        "w"
+      ],
+      [
+        "YEAR SNUBS",
+        "y"
+      ]
+    ],
+    "strip": "5 AI PICKS ARE NOT FINALISTS"
   }
 }
