@@ -11,7 +11,7 @@
 | 7 | experts | 315-383 | 0:10.5-0:12.8 | moves | Experts confirmed it. They were real diamonds. |
 | 8 | deal | 384-473 | 0:12.8-0:15.8 | moves, whip | He agreed to sell the farm to mining men for $36,000, |
 | 9 | seekers | 474-542 | 0:15.8-0:18.1 | moves | and fortune seekers poured into Pike County. |
-| 10 | town | 543-639 | 0:18.1-0:21.3 | moves, whip | Promoters even built a town called Kimberley, named after South Africa's diamond city, |
+| 10 | town | 543-639 | 0:18.1-0:21.3 | still, whip | Promoters even built a town called Kimberley, named after South Africa's diamond city, |
 | 11 | hotel | 640-684 | 0:21.3-0:22.8 | moves | with a three-story hotel. |
 | 12 | sorting | 685-732 | 0:22.8-0:24.4 | moves, whip | But the diamonds were too rare to pay, |
 | 13 | debt | 733-781 | 0:24.4-0:26.1 | moves | and the companies sank into debt. |

@@ -168,7 +168,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const shovels = ppl.map((q) => ({ a: add(q.p, 0.28, 0.95, -0.08), b: add(q.p, 0.95, 0.3, -0.08) }));
     const c = ppl[1].p;
     return { light: "day", dof: 0, focus: head(c), people: ppl, shovels,
-      cam: { pos: add(c, 0.55 - 0.2 * tt, 2.3, -8.4), look: add(c, 0.35, 0.35, 2), fov: 50, roll: 0.02 },
+      cam: { pos: add(c, 0.85 - 0.2 * tt, 2.3, -8.4), look: add(c, 0.65, 0.35, 2), fov: 50, roll: 0.02 },
       subjects: ppl.map((q, i) => [`seeker ${i + 1}`, head(q.p), 0.25] as [string, V3, number]) }; },
   // Promoters even built a town called Kimberley, named after South Africa's diamond city...: the promoter beside the town
   // sign, pointing at it; the hotel and the bank behind
