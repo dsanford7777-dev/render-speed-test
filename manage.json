@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "bg3KyxbTDOg",
-    "action": "delete",
-    "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
