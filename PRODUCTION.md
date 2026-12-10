@@ -766,32 +766,36 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 
 ## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
 
-Every new **main episode** gets one ~4.5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
-Daniel's own businesses (self-promotion, not paid): Axon Learning Co, Healthcare Ready, Four Pines Digital. Registry,
-lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the break: `src/videos/shared/SponsorSpot.tsx`;
-preview of all three cards: composition `SponsorPreview`.
+Every new **main episode** gets one sponsor line, read by the narrator as part of the episode (about 7-8 s at
+episode speed). Shorts don't. The sponsors are Daniel's own businesses (self-promotion, not paid): Axon Learning Co,
+Healthcare Ready, Four Pines Digital. Registry, lines, caption timings, links and rotation:
+`src/videos/shared/sponsors.ts`; the spot: `src/videos/shared/SponsorSpot.tsx`; preview of the three flyers:
+composition `SponsorPreview`.
 
 - **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
-  the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
-  places it in the middle of the pause before segment `k`, so no word is cut.
-- **What it looks like** (reworked Dec 9 evening after Daniel's friend: no dark screen, nothing that reads like a pitch,
-  nothing that says who owns the company): the episode cuts to the town's notice board, the kind towns pin jobs and
-  wanted ads to. A host from the town (the episode's `host`, e.g. June) stands in front of it and points at the
-  sponsor's flyer, pinned up among the other notices (logo, one line, QR code, web address). The narrator says only
-  "This episode is brought to you by <name>." The board stays up 1.4 s after the line, then the episode cuts back for
-  the reveal. The board is opaque and cut in and out, never faded over the episode: `@remotion/three` only draws when
-  its frame changes, so the held 3D canvas underneath renders black (and `<Freeze>` did too).
-- **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP} host={OUT.june}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
-  outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
-  `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
-- **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
-  `public/sponsors/<id>/line-full.mp3`; the spot uses only their first sentence, `line.mp3` (cut at the first pause).
-  Never generate them again for an episode. After align, run
+  the twist), at a segment boundary, and not in the first or last 20 % of the video: every line opens "Before we
+  reveal the results". `sponsorBreak(id, SEG_TIMES, k, len, tempo)` places it in the middle of the pause before
+  segment `k`, so no word is cut.
+- **What it looks like** (third version, Daniel, Dec 10 2026, after the Heisman episode: "it shouldn't be a break
+  from the normal narrator", no dead pause that makes it look like the video is over, nothing dramatically
+  different): the narrator carries straight on, "Before we reveal the results, this video is brought to you by
+  <name>, <slogan>." The episode's own scene stays on screen (the last 12 frames before the spot play in slow motion
+  under it), the sponsor's flyer (logo, line, QR code, address) is pinned over the scene for the whole line, the line
+  has the usual captions (at 70 % height), and as the line ends the flyer is pulled off and the reveal starts. The
+  slow motion is what keeps the 3D canvas drawing: `@remotion/three` only draws when its frame changes, so a held
+  frame renders black (Dec 9). Earlier versions (a dark card, then a town notice board cut-away) are gone.
+- **Code, per episode (any kit):** wrap everything that follows the episode clock (3D view, overlays, captions) in
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len, TEMPO)`; leave `<SubscribeTag>` and
+  `<Audio>` outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin)
+  with `TOTAL + SP.len` frames. Everything inside SponsorBreak must take its frame from `useCurrentFrame()` (not from a
+  prop computed outside it), so it sees the episode's own clock. Frame and framing checks count on the longer clock.
+- **Sound:** one take per sponsor (Aaron Gerard, eleven_v4, Dec 10 2026) in `public/sponsors/<id>/line.mp3`, with
+  ElevenLabs' word timings in `sponsors.ts` (`words`). Never generate them again for an episode. After align, run
   `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
-  writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
-  prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
-  it again whenever align rewrites `SEG_TIMES`.
+  writes `public/<comp>/mix.m4a` (the voice with the line spliced in 3 frames into the spot, read at the episode's
+  speed and loudness, 0.25 s after it) and prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len, tempo)` with
+  the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
+  rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
   is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
@@ -806,7 +810,9 @@ preview of all three cards: composition `SponsorPreview`.
   (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
 - **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
   here when the episode is uploaded:
-  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal
+  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
+  - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
+  - next: fourpines
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
