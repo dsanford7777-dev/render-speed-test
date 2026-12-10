@@ -95,7 +95,7 @@ const seen = (w: Where, only?: Side): Where => (only ? Object.fromEntries(ALLMEN
 const folk = (w: Where, expr: Expr | Partial<Record<string, Expr>> = "neutral", main: string[] = ALLMEN): Person3[] => ALLMEN.filter((m) => w[m]).map((m) => { const p = at(m, w[m]!), sd = SIDE_OF[m];
   return P(m, p, typeof expr === "string" ? expr : expr[m] ?? "neutral", 0, { extra: !main.includes(m), heading: sd === "b" ? 0 : Math.PI, ...(w[m] === "cover" ? { low: true } : {}) }); });
 /** one trench from no man's land: the camera stands in front of the enemy's wire and looks across */
-const trenchCam = (s: ShotDef, f: number, sd: Side, x = 0, side = 1, dist = 11.5, h = 2.0): Cam => mv(s, f, { pos: [x + 0.5 * side, h, zAt(sd, dist)], look: [x, 1.3, zAt(sd, 0.4)], fov: 46, roll: 0.03 * side }, { pos: [x - 0.15 * side, h - 0.1, zAt(sd, dist - 0.7)], look: [x, 1.3, zAt(sd, 0.4)], fov: 46, roll: 0.01 * side });
+const trenchCam = (s: ShotDef, f: number, sd: Side, x = 0, side = 1, dist = 11.5, h = 2.0): Cam => mv(s, f, { pos: [x + 0.5 * side, h, zAt(sd, dist)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.03 * side }, { pos: [x - 0.15 * side, h - 0.1, zAt(sd, dist - 0.7)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.01 * side });
 export const trench = (s: ShotDef, f: number, sd: Side, w: Where, x: X = {}, expr: Expr | Partial<Record<string, Expr>> = "neutral", side = 1, k = -1, cx = 0, dist = 11.5): St3 => ({ light: "frost", dof: 0, focus: [cx, 0.5, zAt(sd, 0.6)], people: folk(seen(w, sd), expr, MEN[sd]),
   cam: k >= 0 ? kick(trenchCam(s, f, sd, cx, side, dist), f, k, 0.9) : trenchCam(s, f, sd, cx, side, dist), ...x });
 /** both trenches from one end of no man's land: British on the left, German on the right */
@@ -123,7 +123,7 @@ const HARD = new Set(["tWide"]);
 const PAR: Where = Object.fromEntries(ALLMEN.map((m) => [m, "parapet"]));
 const FR = { ai: { b: "claude", g: "gpt" } } as X;
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  tWide: (s, f) => wide(s, f, PAR, { ...FR, lit: { g: true } }),
+  tWide: (s, f) => wide(s, f, { ...PAR, webb: [0.62, 0, 0], lang: [-0.62, 0, 0], moss: "out", engel: "out" }, { ...FR, lit: { g: true, b: true }, ball: [3, 0, 0.5] }),
   tBrit: (s, f) => trench(s, f, "b", PAR, FR, "neutral", 1, -1, 1.2, 8.2),
   tGer: (s, f) => trench(s, f, "g", PAR, { ...FR, lit: { g: true } }),
   tNight: (s, f) => trench(s, f, "g", { ...COVER, lang: "parapet", brandt: "parapet" }, { ...FR, light: "night", lit: { g: true } }),
@@ -132,7 +132,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   tMeet: (s, f) => meet(s, f, "webb", "lang", { ...FR, cards: [{ kind: "tin", p: [0.2, 1.25, -0.2], spin: 0, s: 1 }], ball: [1.6, 0, -1.2] }, "grin", "grin", COVER),
   tGrave: (s, f) => atGrave(s, f, "lang", "g", 0, { ...FR, buried: { g: 1, b: 2 }, light: "dusk" }, "neutral", COVER),
   tOut: (s, f) => man(s, f, "moss", "out", "nervous", COVER, FR),
-  tDawn: (s, f) => wide(s, f, COVER, { ...FR, light: "dawn", buried: { b: 3, g: 3 } }),
+  tDawn: (s, f) => wide(s, f, { ...COVER, hale: "parapet", brandt: "parapet" }, { ...FR, light: "dawn", buried: { b: 3, g: 3 } }),
 };
 
 const swayed = (s: ShotDef, f: number): St3 => {
@@ -174,7 +174,9 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "t-b", kind: "tag", text: "BRITISH: CLAUDE", f0: 0, f1: TOTAL, y: 20, bg: AI_COL.claude },
+  { key: "t-b", kind: "tag", text: "BRITISH: CLAUDE", f0: 0, f1: TOTAL, y: 19, bg: AI_COL.claude },
+  { key: "t-g", kind: "tag", text: "GERMAN: GPT", f0: 0, f1: TOTAL, y: 19, x: 95, bg: AI_COL.gpt },
+  { key: "t-hq", kind: "paper", sub: "ORDER FROM HQ", text: "Friendly contact with the|enemy is absolutely|prohibited.", f0: 190, f1: 240, y: 30 },
 ] as Item[]).filter((i) => i.f1 > i.f0);
 /** caption words that a label says at the same moment in the same place are left out of the captions */
 export const CAPTION_MUTE: [number, number][] = [];
