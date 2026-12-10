@@ -50,7 +50,7 @@ const UNION = "#2c3a62", SKYBLUE = "#7e96b8";
 export const OUT: Record<string, Who> = {
   // John J. Clark in 1915 (about seventy): a brown work coat over a pale shirt, grey trousers, a wide-brimmed tan hat, mid-grey
   // hair and a short grey beard (white read as a cap; a mid grey reads as hair)
-  clark: who({ jacket: "#7a5a3e", pants: "#5a5a5e", boots: "#3a2a1e", hat: "cowboy", cap: "#b89a6a", hatLevel: true, browUnderBrim: true, buttons: "#7a5a3e", skin: "#e8bc96", hair: "#8e8a86", beard: "#8e8a86", shirt: "#ece4d2" } as Outfit, 4301, "clark"),
+  clark: who({ jacket: "#7a5a3e", pants: "#5a5a5e", boots: "#3a2a1e", hat: "cowboy", cap: "#b89a6a", hatLevel: true, browUnderBrim: true, buttons: "#7a5a3e", skin: "#e8bc96", hair: "#8e8a86", beard: "#8e8a86", beardNoPatch: true, shirt: "#ece4d2" } as Outfit, 4301, "clark"),
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
   young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3424", buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
   // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap

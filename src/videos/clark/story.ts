@@ -124,10 +124,10 @@ const rigOn = (x: number, z = ROAD.z): V3 => gD(x, z);
 /** the parked wagon at the spot, its horse tied behind */
 const PARKED = (): St3["rig"] => ({ p: gD(WAG.x, WAG.z), yaw: YAW, moving: false, phase: 0, tied: true });
 const WP = (): V3 => gD(WAG.x, WAG.z);
-/** the tie shot's camera relative to the wagon [pos x, y, z, look x, y, z, fov]: from behind the horse on the road side */
 /** the setout camera relative to the seat [pos x, y, z, look x, y, z, fov]: high on the front quarter, the whole rig under the 1915 stamp */
 const SO = [-11.5, 7, -9.6, -0.6, -0.4, 0, 44];
-const TIE = [2.2, 1.7, -12, 2.2, 0.5, 0, 40];
+/** the tie shot's camera relative to the wagon [pos x, y, z, look x, y, z, fov]: a three-quarter view, the whole tied rig in frame */
+const TIE = [12, 2.0, -17, 0.6, 0.5, 0, 40];
 
 /** the hook and the loop: Clark driving toward the camera's right, seen from low on the front quarter (the end card's
  *  framing: Clark right of centre, open sand and sky on the left for the mascot). x0 is where the rig is at frame 0 */
