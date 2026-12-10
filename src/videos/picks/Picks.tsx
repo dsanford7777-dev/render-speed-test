@@ -1,32 +1,45 @@
-// "Four AIs play a 24-team playoff" (AIRunsEverything): Claude Haiku 5.5, GPT-6.1 Terra, Grok 4.7 and Gemini 4 Hydrogen were
-// each given the whole 2026 college football season and asked to pick and seed 24 teams under the real 24-team format
-// (it starts with the 2027 season), then decide all 23 games down to one champion (three tries each; the video shows
-// each AI's first try). Every score is an AI's own pick. Same format as the playoff bracket episode: a skin per AI's
-// town, a dive at the start of each AI's part, the camera travels between shots, the subscribe end card. One persistent
-// 3D canvas posed per frame (View3D), labels and captions on top. Narration is muxed in by the render
-// (public/picks/voice.mp3). Every claim: claims.md.
+// "Four AIs pick every game of the playoff" (AIRunsEverything): Claude Haiku 5.5, GPT-6.1 Terra, Grok 4.7 and Gemini 4
+// Hydrogen were each given the 2026 season file (the one from the first playoff bracket video) and the real 12-team
+// bracket, and asked to pick the winner and score of all 11 games, with how sure they are (three tries each; the first
+// try is the official pick, scored as the real games are played). Run cfp-picks-1. Every score is an AI's pick, not a
+// result. Same format as the playoff episodes: a skin per AI's town, the camera travels between shots, the subscribe end
+// card. One persistent 3D canvas posed per frame (View3D), labels and captions on top. Narration is muxed in by the
+// render (public/picks/mix.m4a: voice.mp3 with the sponsor line spliced in). Every claim: claims.md.
 import React from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { View3D, useKit } from "./View3D";
 import { shotAt } from "./story";
-import { TOTAL } from "./timeline";
+import { TOTAL, SEG_TIMES } from "./timeline";
 import { Overlays } from "./Overlays";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
+import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
 
-export const PICKS_FRAMES = TOTAL;
+// Sponsor spot (PRODUCTION.md "Sponsor spots"; rotation by publish date: Heisman axon Dec 10, coach of the year
+// healthcareready Dec 12, so fourpines): right before the title-game reveal (segment 10). at/len from
+// scripts/sponsor_mix.py Picks fourpines 10 <tempo> (also writes mix.m4a).
+export const SPONSOR_SEG = 10;
+const SP = sponsorBreak("fourpines", SEG_TIMES, SPONSOR_SEG, 132);
+export const PICKS_FRAMES = TOTAL + SP.len;
+/** the episode on its own clock (SponsorBreak shifts it past the spot) */
+const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
+  const f = useCurrentFrame();
+  return <View3D kit={kit} shot={shotAt(f)} f={f} visible />;
+};
 export const Picks: React.FC = () => {
-  const f = useCurrentFrame(), kit = useKit();
+  const kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
   if (!kit) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
-      <View3D kit={kit} shot={shotAt(f)} f={f} visible />
-      <Overlays />
-      <Captions />
+      <SponsorBreak {...SP} host={OUT.june}>
+        <Body kit={kit} />
+        <Overlays />
+        <Captions />
+      </SponsorBreak>
       <SubscribeTag total={PICKS_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
-      {voice ? <Audio src={staticFile("picks/voice.mp3")} /> : null}
+      {voice ? <Audio src={staticFile("picks/mix.m4a")} /> : null}
     </AbsoluteFill>
   );
 };

@@ -28,7 +28,7 @@ const CUTS: [string, number][] = [
   ["byu", A(4)], ["bThree", W(4, "gpt") - 2], ["bClaude", W(4, "claude") - 2], ["b3of3", W(4, "in") - 2],
   // 5: BYU didn't lose a home game all season, and one of those wins was over Notre Dame. Claude's case for Indiana: it outscored its opponents by 228 points. BYU, by 156.
   ["home", A(5)], ["hND", W(5, "one") - 2], ["case", W(5, "claude's") - 2], ["margin", W(5, "it") - 2],
-  // 6: And the score? Claude, GPT and Grok all wrote 27-24. Across all 12 tries, that score came up 9 times.
+  // 6: And the score? Claude, GPT and Grok all wrote 27-24. Across all 12 tries, that score came up 8 times.
   ["score", A(6)], ["s9", W(6, "across") - 2],
   // 7: Quarterfinals. Utah, Notre Dame and Georgia win, in every bracket and every try. The one split is the Rose Bowl. 3 AIs keep Wake Forest. GPT takes Texas, 30-27.
   ["qf", A(7)], ["qfAll", W(7, "in") - 2], ["rose", W(7, "the") - 2], ["rWake", W(7, "3") - 2], ["rTex", W(7, "gpt") - 2],
@@ -93,8 +93,8 @@ const ROUND1 = (hi: number[] = []) => page("round1", "ROUND 1: DEC 18-19", ["IND
 const BYUP = (hi: number[] = []) => page("byup", "INDIANA AT BYU", ["GPT: BYU", "GROK: BYU", "GEMINI: BYU", "CLAUDE: INDIANA"], hi, NAVY, true);
 /** the score each AI wrote for the first game (official picks) */
 const SCORE = (hi: number[] = []) => page("score", "THE SCORE", ["CLAUDE: 27-24", "GPT: 27-24", "GROK: 27-24", "GEMINI: 27-23"], hi, NAVY, true);
-/** the first game in all twelve tries: 27-24 in 9 */
-const NINE = (hi: number[] = []) => page("nine", "ALL 12 TRIES", ["27-24", "9 OF 12"], hi);
+/** the first game in all twelve tries: 27-24 in 8 (claude 1,3; gemini 2,3; gpt 1,2,3; grok 1) */
+const NINE = (hi: number[] = []) => page("nine", "ALL 12 TRIES", ["27-24", "8 OF 12"], hi);
 /** BYU's home games in the season file: 7 played, 7 won; Oct 17, BYU 28, Notre Dame 24 (Notre Dame's only loss) */
 const HOME = (hi: number[] = []) => page("home", "BYU AT HOME", ["7 GAMES", "7 WINS", "BEAT NOTRE DAME"], hi, NAVY);
 /** points for minus points against in the season file: Indiana 415-187, BYU 380-224 */
@@ -321,8 +321,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   margin: (s, f) => boardAll(s, f, MARGIN([...on(f, W(5, "228"), 0), ...on(f, W(5, "156"), 1)]), CL, -1, W(5, "228"), []),
   // And the score? Claude, GPT and Grok all wrote 27-24.
   score: (s, f) => boardAll(s, f, SCORE([...on(f, W(6, "claude"), 0), ...on(f, W(6, "gpt"), 1), ...on(f, W(6, "grok"), 2)]), {}, 1, W(6, "score"), []),
-  // Across all 12 tries, that score came up 9 times.
-  s9: (s, f) => boardAll(s, f, NINE(f >= W(6, "9") ? [1] : [0]), {}, -1, W(6, "9"), []),
+  // Across all 12 tries, that score came up 8 times.
+  s9: (s, f) => boardAll(s, f, NINE(f >= W(6, "8") ? [1] : [0]), {}, -1, W(6, "8"), []),
 
   // ---------------- quarterfinals ----------------
   // Quarterfinals. Utah, Notre Dame and Georgia win...
@@ -443,7 +443,7 @@ export const ITEMS = (): Item[] => ([
   { key: "b-3", kind: "stamp", text: "3 OF 3", f0: W(4, "3") + 2, f1: B("b3of3"), y: 28, rot: -4, bg: AI_COL.claude, fg: "#ffffff", size: 140 },
   { key: "h-nd", kind: "pill", text: "28-24", sub: "BYU over Notre Dame, Oct 17", f0: W(5, "notre"), f1: B("hND"), y: 24.5, size: 104 },
   { key: "c-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("case"), f1: B("margin"), y: 18.2, bg: AI_COL.claude },
-  { key: "s-9", kind: "stamp", text: "9 OF 12", f0: W(6, "9"), f1: B("s9"), y: 28, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
+  { key: "s-9", kind: "stamp", text: "8 OF 12", f0: W(6, "8"), f1: B("s9"), y: 28, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "q-12", kind: "stamp", text: "12 OF 12", f0: W(7, "every"), f1: B("qfAll"), y: 24, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "r-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("rTex"), f1: B("rTex"), y: 18.2, bg: AI_COL.gpt },
   { key: "r-pill", kind: "pill", text: "30-27", sub: "GPT's pick: Texas", f0: W(7, "30-27."), f1: B("rTex"), y: 24.5, size: 104 },
