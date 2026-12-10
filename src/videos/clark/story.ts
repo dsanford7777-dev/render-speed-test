@@ -213,7 +213,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cx = x - 2.2 + 0.45 * t(f - s.a);
     const cam: Cam = { pos: gD(cx, -24), look: add(gD(cx, 0), 0, 0.7, 0), fov: 40, roll: 0 };
     cam.pos = add(cam.pos, 0, 1.3, 0);
-    return { light: "day", dof: 0, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
+    return { light: "day", dof: 0, focus: sp, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // In what is now Valley of Fire, he stopped.: high over the spot, the rig rolling to a halt beside the road under the domes
   valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.8), x = WAG.x + 2.4 * (1 - k), rp = gD(x, WAG.z), d = driver(rp, "resolve", 0.1), sp = seatOf(rp);
@@ -226,7 +226,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const h1 = add(ring, 0.04, 0.05 + 0.03 * Math.sin(u * 6), -0.06), h2 = add(ring, 0.16, -0.02, -0.08);
     const cam = mv(s, f, { pos: add(w, TIE[0], TIE[1], TIE[2]), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: 0.01 }, { pos: add(w, TIE[0] - 0.4, TIE[1], TIE[2] + 0.2), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: -0.01 });
     return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "resolve", 0.4, { hw: [h1, h2], heading: PI })], rig: PARKED(), rigCrop: true,
-      subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.05]] }; },
+      subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
   // ...and wandered off, possibly looking for water.: Clark walking away from the wagon across the sand in profile, looking
   // round; the wagon and the tied horse behind him
   wander: (s, f) => { const tt = t(f - s.a), v = 0.8, w = WP(), p = gD(WAG.x - 6.5 - v * tt, WAG.z - 3.2 - 0.25 * tt);
@@ -247,7 +247,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the wagon and the tied horse standing beside the empty road
   found: (s, f) => { const w = WP();
     const cam = mv(s, f, { pos: add(gD(WAG.x + 26, WAG.z - 30), 0, 8, 0), look: add(w, 0.2, 0.2, 0), fov: 26, roll: 0 }, { pos: add(gD(WAG.x + 23, WAG.z - 31), 0, 8.5, 0), look: add(w, 0.2, 0.2, 0), fov: 26, roll: 0 });
-    return { light: "day", dof: 0, cam, rig: PARKED(), subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
+    return { light: "day", dof: 0, cam, rig: PARKED(), subjects: [["the wagon", add(w, 0, 0.8, 0), 1.1]] }; },
   // There was no park here then.: high over the empty valley, the rough road running through the domes, no one in sight
   nopark: (s, f) => { const u = u01(s, f);
     const cam: Cam = { pos: Ds(-120 + 14 * u, 34, -70), look: Ds(20, 0, 40), fov: 48, roll: 0 };
@@ -261,7 +261,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today, the park road runs right past the spot,: today, low beside the paved road, the memorial and the marker small at
   // the roadside by the spot, the road running on past them between the rocks
   roadtoday: (s, f) => { const u = u01(s, f);
-    const cam: Cam = { pos: Ds(-22 + 3 * u, 1.3, -3.2), look: Ds(4, 0.9, 7.5), fov: 40, roll: 0 };
+    const cam: Cam = { pos: Ds(24 - 3 * u, 1.3, -3.2), look: Ds(-2.5, 0.9, 7.5), fov: 40, roll: 0 };
     return { light: "today", dof: 0, cam, subjects: [["the memorial", Ds(MEM.x, groundY(MEM.x, MEM.z) + 1.2, MEM.z), 0.4]] }; },
   // ...and a memorial stands beside it. The park's marker reads:: the memorial (the brick column and its cross) and the
   // park's marker in front of it, whole; the camera rises and turns a little
