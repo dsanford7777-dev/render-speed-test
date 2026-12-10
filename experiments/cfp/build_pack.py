@@ -36,6 +36,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import story
+    story.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas experiment: its evidence sheet is built by christmas.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import christmas
@@ -60,6 +65,16 @@ if os.path.isfile(os.path.join(folder, "bowls.json")):     # the bowl-picks fold
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import bowls
     bowls.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "dream.json")):     # the college v NFL dream matchup: its pack is built by dream.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dream
+    dream.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "draft.json")):     # the football draft folder: its pool pack is built by draft.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import draft
+    draft.write_pack(folder)
     sys.exit(0)
 games = list(csv.DictReader(open(os.path.join(folder, "games.csv"), encoding="utf-8")))
 teams = {t["espn_id"]: t for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))}

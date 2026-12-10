@@ -1,0 +1,15 @@
+{
+ "college": {
+  "season": 2017,
+  "espn_id": 333,
+  "head_coach": "Nick Saban",
+  "note": "national champion (beat Georgia 26-23 in overtime in the title game)"
+ },
+ "nfl": "2017-cleveland-browns",
+ "nfl_note": "the second team in NFL history to finish 0-16",
+ "seed": "1222",
+ "max_usd": 5,
+ "max_minutes": 100,
+ "rules_version": "1",
+ "teams_sha256": "5fcd4628b7c343cbba7b7f6474d3fa15eccac5bdc622ec8b593293c30610c4b1"
+}

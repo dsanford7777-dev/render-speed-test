@@ -33,6 +33,9 @@ A sixth, "coach" (folder coach-2026): two questions about the 2026 coach of the 
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
+A sixth, "cfppicks" (season folder season-2026, the first run's pack byte for byte): pick the winner and score of all 11
+games of the real playoff before any is played, to be scored against the results (see picks.py and README-picks.md).
+
 A sixth, "country" (folder country-2026), is not football either: every AI builds the same made-up country, governs it
 through a crisis and scores the others, in three stages (see country.py and README-country.md).
 
@@ -42,6 +45,15 @@ README-swap.md).
 
 Another, "hires" (folder hires-2026): grade every head-coach hire of the 2026-27 cycle for fit, from one sheet of
 checked facts (see hires.py and README-hires.md).
+
+Another, "story" (folder story-2026), is not football: "Which story of 2026 was the biggest?", each AI's own top five from
+one sheet of checked facts (see story.py and README-story.md).
+
+Another, "dream" (folder dream-2026): a college champion against the NFL's worst team of the same season, four games,
+each AI coaching each side once, on the football draft's engine and coaching code (see dream.py and README-dream.md).
+
+Another, "draft" (folder draft-2026), is a game: four AIs snake-draft units from the 44 teams of the 2004 to 2025 title
+games and coach them through a seeded drive-by-drive tournament (see draft.py and README-draft.md). "tries" must be 1.
 
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
@@ -108,7 +120,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "bowls")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "dream", "bowls")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -444,6 +456,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "cfppicks":
+        sys.path.insert(0, HERE)
+        import picks
+        return picks.run(a, sys.modules[__name__])
     if a.format == "coach":
         sys.path.insert(0, HERE)
         import coach
@@ -460,6 +476,18 @@ def main():
         sys.path.insert(0, HERE)
         import hires
         return hires.run(a, sys.modules[__name__])
+    if a.format == "story":
+        sys.path.insert(0, HERE)
+        import story
+        return story.run(a, sys.modules[__name__])
+    if a.format == "draft":
+        sys.path.insert(0, HERE)
+        import draft
+        return draft.run(a, sys.modules[__name__])
+    if a.format == "dream":
+        sys.path.insert(0, HERE)
+        import dream
+        return dream.run(a, sys.modules[__name__])
     if a.format == "bowls":
         sys.path.insert(0, HERE)
         import bowls
