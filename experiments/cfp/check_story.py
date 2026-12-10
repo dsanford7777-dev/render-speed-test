@@ -8,7 +8,8 @@ For every story of stories.json:
   - every number written in a fact (digits) must stand in one of that fact's "find" passages, so that no number on the
     sheet is a typing slip (a fact may list "no_number_check": ["2026", ...] for numbers that are part of a name);
   - every list under "named_by" (the year-end lists that put the story on the sheet) needs a passage found in that list's file,
-    and a story needs at least two lists (the rule of the sheet, see README-story.md).
+    and a story needs lists of at least two different publishers (the rule of the sheet, see README-story.md: two
+    Wikipedia articles count as one).
 Only white space is ignored. Also checks that data-pack.md is the pack stories.json gives. Exits 1 if anything is missing.
 """
 import json, os, re, sys
@@ -46,8 +47,8 @@ def main(folder):
         if not re.fullmatch(r"[a-z][a-z0-9_]{2,30}", s["code"]):
             bad.append(f"{s['code']}: a code is lower-case letters, digits and underscores")
         named = s.get("named_by", [])
-        if len({n["list"] for n in named}) < 2:
-            bad.append(f"{s['code']}: named by fewer than two year-end lists")
+        if len({lists[n["list"]]["publisher"] for n in named if n["list"] in lists}) < 2:
+            bad.append(f"{s['code']}: named by year-end lists of fewer than two publishers")
         for n in named:
             listed += 1
             if n["list"] not in lists:

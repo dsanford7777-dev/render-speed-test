@@ -6,7 +6,8 @@
 The downloads (raw wikitext of Wikipedia articles, HTML of news pages) are made by the repo's fetch-files workflow; this
 script changes no word of them. For a Wikipedia article it keeps the infobox (as "name = value" lines), the lead and
 the sections named in story-2026/sources.json, and takes out footnotes, templates, link brackets and bold/italic marks.
-For an HTML page it takes out the tags and keeps the lines between the two markers named in sources.json.
+For an HTML page it takes out the tags and keeps the lines between the two markers named in sources.json (for a news
+article only the lines the sheet draws on, listed under "only", so that no article is copied whole).
 check_story.py looks every fact of the sheet up in the files written here.
 """
 import html, json, os, re, sys
@@ -33,6 +34,12 @@ def template(s):
     parts = inner.split("|")
     name = parts[0].strip().lower()
     args = [p for p in parts[1:] if "=" not in p.split("[[")[0]]
+    if name in ("nbsp", "space", "spaces", "thinsp", "hsp"):
+        return " "
+    if name in ("snd", "spnd", "ndash", "en dash", "snds", "spaced ndash"):
+        return " – "
+    if name in ("mdash", "emdash", "em dash", "spaced em dash"):
+        return " — "
     if name in ("convert", "cvt") and len(args) >= 2:
         return f"{args[0].strip()} {args[1].strip()}"
     if name in ("usd", "us$", "eur", "€", "gbp", "£") and args:
@@ -96,13 +103,25 @@ def infobox(raw):
     return "\n".join(lines), raw[:m.start()] + raw[end:]
 
 
-def wikipedia(raw, sections):
+def captions(raw):
+    """The footer of the lead picture collage ({{multiple image}}): the captions of the year's pictures."""
+    m = re.search(r"\{\{\s*multiple image", raw, flags=re.I)
+    if not m:
+        return ""
+    body = raw[m.start():balanced(raw, m.start()) - 2]
+    f = re.search(r"\|\s*footer\s*=", body)
+    return re.sub(r"\n\s*\n+", "\n", clean(body[f.end():])).strip() if f else ""
+
+
+def wikipedia(raw, sections, with_captions=False):
     box, rest = infobox(raw)
     heads = list(re.finditer(r"^(==+)\s*(.*?)\s*\1\s*$", rest, flags=re.M))
     lead = rest[:heads[0].start()] if heads else rest
     out = []
     if box:
         out += ["INFOBOX", box, ""]
+    if with_captions and captions(raw):
+        out += ["PICTURE CAPTIONS", captions(raw), ""]
     out += ["LEAD", re.sub(r"\n\s*\n+", "\n", clean(lead)).strip(), ""]
     for want in sections:
         for i, h in enumerate(heads):
@@ -116,7 +135,7 @@ def wikipedia(raw, sections):
     return "\n".join(out).rstrip() + "\n"
 
 
-def page(raw, first, last):
+def page(raw, first, last, only=None):
     t = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
     t = re.sub(r"(?i)<(br|/p|/li|/h[1-6]|/div|/tr)[^>]*>", "\n", t)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t)).replace(" ", " ")
@@ -126,7 +145,10 @@ def page(raw, first, last):
     b = next((i for i, x in enumerate(lines) if x.startswith(last) and (a is None or i > a)), None)
     if a is None or b is None:
         sys.exit(f"marker not found: {first!r} / {last!r}")
-    return "\n".join(lines[a:b + 1]) + "\n"
+    lines = [x for x in lines[a:b + 1] if "class='image" not in x]
+    if only:                                   # keep just the lines the sheet draws on (they begin with one of these)
+        lines = [x for i, x in enumerate(lines) if any(x.startswith(p) for p in only) and x not in lines[:i]]
+    return "\n".join(lines) + "\n"
 
 
 def main(rawdir, folder):
@@ -135,7 +157,8 @@ def main(rawdir, folder):
     os.makedirs(out, exist_ok=True)
     for name, c in sorted(cfg["files"].items()):
         raw = open(os.path.join(rawdir, c["download"]), encoding="utf-8", errors="replace").read()
-        text = wikipedia(raw, c.get("sections", [])) if c["kind"] == "wikipedia" else page(raw, c["from"], c["to"])
+        text = (wikipedia(raw, c.get("sections", []), c.get("captions", False)) if c["kind"] == "wikipedia"
+                else page(raw, c["from"], c["to"], c.get("only")))
         open(os.path.join(out, name), "w", encoding="utf-8").write(text)
         print(f"{name}: {len(text):,} characters")
 

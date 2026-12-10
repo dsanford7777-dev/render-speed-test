@@ -1,6 +1,0 @@
-#REDIRECT [[2026 United States fuel blockade on Cuba]]
-
-{{Redirect category shell|
-{{R from less specific name}}
-{{R from move}}
-}}
