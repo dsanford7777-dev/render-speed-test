@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { ctex } from "../bridge/paint";
 import { fitText } from "../sacagawea/dpaint";
+import { teamKit } from "../shared/teams";
 
 const SANS = "'DejaVu Sans', 'Liberation Sans', Arial, sans-serif";
 const INK = "#16121a";
@@ -271,7 +272,7 @@ export const boardTex = (b: BoardSpec) => ctex("bowlsBoard_" + b.kind + "_" + b.
 });
 /** a plate carried in both hands: a player's last name on his team's colour, with his position and team under it
  *  (a team's name alone gives the team's plate) */
-export const plateTex = (key: string) => ctex("bowlsPlate_" + key, 640, 220, (g) => { const pl = PLAYERS[key], tm = TEAMS[pl ? pl.team : key] ?? CONFS[key] ?? { col: "#444444", fg: "#ffffff" };
+export const plateTex = (key: string) => ctex("bowlsPlate_" + key, 640, 220, (g) => { const pl = PLAYERS[key], tk = teamKit(pl ? pl.team : key), tm = tk.known ? { col: tk.col, fg: tk.fg } : TEAMS[pl ? pl.team : key] ?? CONFS[key] ?? { col: "#444444", fg: "#ffffff" };
   g.fillStyle = INK; g.fillRect(0, 0, 640, 220); g.fillStyle = tm.col; g.fillRect(12, 12, 616, 196); g.strokeStyle = tm.fg; g.lineWidth = 6; g.strokeRect(26, 26, 588, 168);
   if (pl) { T(g, key.toUpperCase(), 320, 92, 100, 540, tm.fg, "800"); T(g, pl.pos + ", " + pl.team.toUpperCase(), 320, 160, 40, 540, tm.fg, "700"); }
   else { const up = key.toUpperCase(), sp = up.indexOf(" ");

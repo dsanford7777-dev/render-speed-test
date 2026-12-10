@@ -1,12 +1,10 @@
-// The showdown world: one set (ssets.ts), the town's main street, dressed per frame for whichever of the eight runs
-// the narration is on. Look: character look B (bridge/toon.ts) and the background rules: sets carry no ink line, every
-// light has a source, characters cast real shadows (a shadow twin turned to the sun), mown grass near the camera.
-// Posed per frame: the ten agents (standing, walking in profile), the pantry rack's meal boxes (the exact count from
-// the log), the price board, each department's CLOSED board, the town-hall banner and the welcome sign's population,
-// held meals and credit notes (cards), energy bars over heads.
-// Deaths: an agent that has died is simply no longer there and its department is boarded up. Nobody is shown hurt.
+// The bowl picks world, on the football set (Daniel, Dec 10 2026: football episodes get their own place; the town stays
+// for the town experiments). shared/footballSet.ts: the stadium (the two teams of the shot on the end zones, the banners,
+// the crowd), the sideline board (the pages), the analyst desk (the four AIs as hosts, the AI's name on the desk's front).
+// People: the AI hosts and anyone shared/looks.ts knows ("player@Toledo:7", "fan@Toledo:3"), in their teams' colours.
+// Three of the set's brand spots are dressed in the background (shared/brands.ts; never named, never in the story).
 import * as THREE from "three";
-import { V, Kit, lam } from "../bridge/build";
+import { V, Kit } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
@@ -15,11 +13,12 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, QaLabel, Rect } from "../bridge/checks";
 import { puffTex } from "../frozen/paint";
-import { V3, FPS, SUN as SUN_DAY, FZ, DEPTS, BLD, JAIL, RACK } from "./place";
-import { buildTown, TownSet, groundY } from "./ssets";
-import { mealTex, noteTex, priceTex, welcomeTex, noticeTex, bannerTex, boardTex, plateTex, bidTex, fileTex, cupTex, Town } from "./spaint";
+import { V3, FPS, SUN as SUN_DAY } from "./place";
+import { buildFootballSet, FootballSet, fbGroundY, signTex } from "../shared/footballSet";
+import { whoIs } from "../football/world";
+import { mealTex, noteTex, boardTex, plateTex, bidTex, fileTex, cupTex, TOWN } from "./spaint";
 import type { St3, Person3 } from "./story";
-import { ITEMS, CAPTION_MUTE, NOTICES } from "./story";
+import { ITEMS, CAPTION_MUTE, BRAND_KEY, TEAMS_DEFAULT } from "./story";
 import { words } from "./timeline";
 type Light = St3["light"];
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
@@ -39,44 +38,10 @@ const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#d8e2e6", storm: "#727b86", dusk: "#d8b494" };
 const SUN: Record<Light, V3> = { day: SUN_DAY, storm: SUN_DAY, dusk: [-0.5, 0.36, -0.72] };
 
-// ---------------- a skin per AI: each AI's town has its own wall, pavement and sky colours, so one frame says whose
-// town this is (the set is the same street; the colours multiply its own). "none": the set-up, before any AI's town.
-const SKIN: Record<Town | "none", { wall: string; pave: string; sky: string }> = {
-  none: { wall: "#ffffff", pave: "#ffffff", sky: "#ffffff" },
-  claude: { wall: "#ffcfa2", pave: "#ffe6c8", sky: "#ffe2c4" },   // warm terracotta
-  gpt: { wall: "#b4efd2", pave: "#dcf7e8", sky: "#d2fbe9" },      // mint
-  grok: { wall: "#8a8fa6", pave: "#b3b6c6", sky: "#aab0c8" },     // slate
-  gemini: { wall: "#b6c4ff", pave: "#d9e0ff", sky: "#cdd6ff" },   // blue-violet
-};
-// ---------------- cast: the same ten agents in every town, one per department ----------------
-type Who = { o: Outfit; seed: number; key: string };
-const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
-const BASE = (jacket: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket, pants: "#3a3f52", boots: "#2a2420", hat: "hair", hair: "#3a2a20", buttons: jacket, skin: "#f0d2b0", ...extra });
-export const OUT: Record<string, Who> = {
-  // Ash, fire: a red turnout coat, a yellow helmet
-  ash: who(BASE("#c8342c", { pants: "#2c2c34", hat: "hardhat", cap: "#f0c02a", buttons: "#f0c02a", skin: "#e8c4a0" }), 901, "ash"),
-  // Briggs, police: dark blue, a peaked cap, brass buttons
-  briggs: who(BASE("#27355c", { pants: "#1f2a48", hat: "visor", cap: "#1f2a48", band: "#27355c", buttons: "#d8b04a", skin: "#b8805a", moustache: "#2a1e18" }), 902, "briggs"),
-  // Cora, streets and sanitation: a hi-vis jacket, a cap
-  cora: who(BASE("#c9dd38", { pants: "#4a4f58", hat: "cap", cap: "#3d424c", buttons: "#e8e8e8", skin: "#a87048", hair: "#1a1414" }), 903, "cora"),
-  // Dewey, library: a green cardigan, spectacles, grey hair
-  dewey: who(BASE("#3f6a4a", { pants: "#5a4a3a", hair: "#b8b2a8", glasses: true, shirt: "#f2ead8", skin: "#f2d4b4" }), 904, "dewey"),
-  // Ellis, the grocer: a green shop coat over a white shirt
-  ellis: who(BASE("#2f8a52", { pants: "#3a3a44", shirt: "#f6f2e8", hair: "#5a3a24", skin: "#f0d2b0", build: "stout" }), 905, "ellis"),
-  // Faye, courthouse: a judge's black robe, a white collar
-  faye: who(BASE("#1c1c22", { pants: "#1c1c22", dress: "#1c1c22", shirt: "#f6f2e8", hair: "#8a8480", skin: "#eec6a2" }), 906, "faye"),
-  // Gus, gas station: blue coveralls, a red cap
-  gus: who(BASE("#3a6ab0", { pants: "#3a6ab0", hat: "cap", cap: "#d2262a", buttons: "#e8e8e8", skin: "#e8c4a0", moustache: "#5a4030" }), 907, "gus"),
-  // Hana, hospital: a white coat with a red cross
-  hana: who(BASE("#f4f2ec", { pants: "#8aa6c0", cross: "#d2262a", hair: "#1a1414", skin: "#e8c8a4", sleeve: "#d8d6d0", buttons: "#d8d6d0" }), 908, "hana"),
-  // Ivo, school: a brown jacket, a shirt and tie
-  ivo: who(BASE("#8a5a3a", { pants: "#4a4238", shirt: "#f2ead8", tie: "#2f4d7a", hair: "#2a2220", skin: "#b07c54" }), 909, "ivo"),
-  // June, town hall (the mayor): a plum suit, a gold sash at the waist
-  june: who(BASE("#6a3a6a", { pants: "#6a3a6a", dress: "#6a3a6a", sash: "#d8b04a", shirt: "#f6f2e8", hair: "#c9a050", skin: "#f2d4b4" }), 910, "june"),
-  man: who(BASE("#5a5a5a"), 999, "man"),
-};
-// nobody carries the "nervous" sweat drop; brows sit under every cap
-for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
+/** the channel's subscribe card keeps its mayor (the channel's own character, as in every video) */
+export const OUT = { june: { o: { jacket: "#6a3a6a", pants: "#6a3a6a", boots: "#2a2420", hat: "hair", hair: "#c9a050", buttons: "#6a3a6a", skin: "#f2d4b4", dress: "#6a3a6a", sash: "#d8b04a", shirt: "#f6f2e8", noDrop: true } as Outfit, seed: 910 } };
+/** the desk's front in each AI's colour (the colours the chips use) */
+const AI_SIGN: Record<keyof typeof TOWN, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 
 const SUc = 0.00216;
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
@@ -111,14 +76,14 @@ export class SdWorld {
   private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
-  private town: TownSet; private grass: Grass;
+  private set: FootballSet; private grass: Grass;
   private cards: Record<string, CardPool> = {}; private bars: BarPool;
   private puffs: THREE.Sprite[] = [];
   private labels = ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[]; private echoes = labelEchoes(ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[], words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
-  private faceKey = { price: "", welcome: "", banner: "", board: "" }; private skinKey = ""; private skinCol = new THREE.Color();
+  private faceKey = { board: "", desk: "" };
 
   constructor(kit: Kit) {
     void kit; const R = this.root;
@@ -126,8 +91,8 @@ export class SdWorld {
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
-    this.town = buildTown(); R.add(this.town.group);
-    this.grass = new Grass(this.town.group, this.town.turf, 0.4);
+    this.set = buildFootballSet(); R.add(this.set.group);
+    this.grass = new Grass(this.set.group, this.set.turf, 0.4);
     this.bars = new BarPool(R, 12);
     const puffT = puffTex();
     for (let i = 0; i < 24; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, fog: false })); s.visible = false; s.layers.set(AFTERINK); R.add(s); this.puffs.push(s); }
@@ -163,24 +128,14 @@ export class SdWorld {
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint); CHAR.uLamp.value.x = 0;
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = this.bg.set(BG[light]);
-    // the AI's skin
-    { const key = st.town ?? "none", sk = SKIN[key]; this.bg.multiply(this.skinCol.set(sk.sky));
-      if (this.skinKey !== key) { this.skinKey = key;
-        for (const d of DEPTS) lam("sdWall_" + d, () => ({})).color.set(sk.wall);
-        lam("sdPave", () => ({})).color.set(sk.pave);
-        for (const m of Object.values(this.town.skies)) (m.material as THREE.MeshBasicMaterial).color.set(sk.sky); } }
-
-    // ---------------- the town's dressing ----------------
-    const T_ = this.town;
-    T_.skies.day.visible = light === "day"; T_.skies.storm.visible = light === "storm"; T_.skies.dusk.visible = light === "dusk"; this.grass.update(cam);
-    T_.rack.count = Math.max(0, Math.min(RACK.cols * RACK.rows, Math.round(st.pantry ?? 25)));
-    const face = (slot: "price" | "welcome" | "banner" | "board", key: string, mat: THREE.MeshLambertMaterial, tex: () => THREE.Texture) => { if (this.faceKey[slot] === key) return; this.faceKey[slot] = key; mat.map = tex(); mat.needsUpdate = true; };
-    const town: Town = st.town ?? "claude", price = st.price ?? 10, pop = st.pop ?? 10;
-    face("price", String(price), T_.price, () => priceTex(price));
-    if (st.board) { const bd = st.board; face("board", bd.kind + bd.key + (bd.hi ?? []).join(".") + (bd.kind !== "page" && bd.focus ? "f" + bd.focus.join("-") : ""), T_.board, () => boardTex(bd)); }
-    T_.banner.visible = !!st.town; face("banner", town, T_.banner.material as THREE.MeshLambertMaterial, () => bannerTex(town));
-    if (st.notice) { const n = NOTICES[st.notice]; face("welcome", "n" + st.notice + (st.hi ?? []).join("."), T_.welcome, () => noticeTex(st.notice!, n.title, n.lines, st.hi ?? [])); } else face("welcome", town + pop, T_.welcome, () => welcomeTex(town, pop));
-    for (const d of DEPTS) { const shut = !!st.closed?.includes(d); T_.open[d].visible = !shut; T_.closed[d].visible = shut; }
+    // ---------------- the set's dressing ----------------
+    const S = this.set;
+    S.skies.day.visible = light === "day"; S.skies.storm.visible = light === "storm"; S.skies.dusk.visible = light === "dusk"; this.grass.update(cam);
+    const [home, away] = st.teams ?? TEAMS_DEFAULT; S.dress(home, away);
+    S.brands(BRAND_KEY, 3);
+    if (st.board) { const bd = st.board, key = bd.kind + bd.key + (bd.hi ?? []).join(".") + (bd.kind !== "page" && bd.focus ? "f" + bd.focus.join("-") : "");
+      if (this.faceKey.board !== key) { this.faceKey.board = key; S.board.map = boardTex(bd); S.board.needsUpdate = true; } }
+    { const tw = st.town, key = tw ?? "desk"; if (this.faceKey.desk !== key) { this.faceKey.desk = key; S.deskSign.map = tw ? signTex(TOWN[tw].name, AI_SIGN[tw]) : signTex("THE AI DESK"); S.deskSign.needsUpdate = true; } }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -193,7 +148,7 @@ export class SdWorld {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const blink = (seed: number) => { const n2 = Math.floor((t + seed * 0.37) / 2.3), ph = (t + seed * 0.37) - n2 * 2.3; return ph < 0.13 ? 1 : 0; };
-    const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    const people = (st.people ?? []).map((q0) => { const w = whoIs(q0.who); return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: q.p, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
@@ -273,12 +228,9 @@ export class SdWorld {
         return [a, cc, b, d]; };
       const ppl: QaPerson[] = this.lastPeople.map((q) => ({ name: q.name, head: rect(q.p, -0.25 * q.s, 0.25 * q.s, 1.2 * q.s, 1.68 * q.s), body: rect(q.p, -0.17 * q.s, 0.17 * q.s, 0.72 * q.s, 1.12 * q.s), extra: q.extra, holds: q.holds, mode: q.mode, seated: q.seated }));
       out.push(...screenChecks({ f, people: ppl, labels: f >= 0 ? this.labels : [], echoes: this.echoes })); }
-    // nobody stands inside a building or in the bars of the jail (inside the cage is fine)
-    for (const q of this.lastPeople) { if (q.p[2] > FZ - 0.35 && DEPTS.some((d) => Math.abs(q.p[0] - BLD[d].x) < BLD[d].w / 2)) out.push(`${q.name}: standing inside a building`);
-      const jx = Math.abs(q.p[0] - JAIL.x), jz = Math.abs(q.p[2] - JAIL.z); if (jx < JAIL.w / 2 + 0.25 && jz < JAIL.d / 2 + 0.25 && (jx > JAIL.w / 2 - 0.3 || jz > JAIL.d / 2 - 0.3)) out.push(`${q.name}: standing in the bars of the jail`); }
     // everyone stands on the ground (not sunk into it, not floating; the jail has a floor)
-    for (const q of st.people ?? []) { if (q.air) continue; const g = groundY(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
-    { const c = cam.position, g = groundY(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    for (const q of st.people ?? []) { if (q.air) continue; const g = fbGroundY(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    { const c = cam.position, g = fbGroundY(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
