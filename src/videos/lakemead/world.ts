@@ -11,7 +11,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS } from "./place";
+import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
 import { buildLake, buildDeep, LakeSet, DeepSet } from "./lsets";
 import { B29, LooseEngine } from "./b29";
 import type { St3, Person3 } from "./story";
@@ -61,7 +61,8 @@ const OUT: Record<string, Who> = {
   simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
   // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
   sonar1: who({ jacket: "#2a7a7a", pants: "#4a4a50", boots: "#2a2a2a", hat: "hair", hair: "#5a4030", noParting: true, hairTop: 0.15, browY: 15, buttons: "#2a7a7a", skin: "#f0d2b0", noseOut: true }, 806, "sonar1"),
-  sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "cap", cap: "#f2f2ea", buttons: "#e8c030", skin: "#e8c09c", hair: "#2a1e16" }, 807, "sonar2"),
+  // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
+  sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#2a1e16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8c030", skin: "#e8c09c" }, 807, "sonar2"),
   // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
   ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
   // the Park Service boatman of 1948 who brought the launch out: a ranger's flat hat, a grey-green shirt
@@ -153,7 +154,7 @@ export class LmWorld {
       K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
-      K.cabin.visible = !!st.cabin; K.stool.visible = !!st.people?.some((q) => q.who === "simeroth"); // a dark block in the pilots' foreground otherwise
+      K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.stool.visible = false; // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);
@@ -169,7 +170,7 @@ export class LmWorld {
     const riders: Person3[] = [];
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - 0.42, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -187,8 +188,8 @@ export class LmWorld {
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const pw = q.side.point, py = pw ? onCard(V(...pw)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.sit ? "si" : q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.sit ? "sit" : q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
@@ -260,6 +261,17 @@ export class LmWorld {
     // the plane never flies through the hills (its wing tips, nose, tail and props over the ground)
     if (set === "lake" && st.plane) { this.plane.g.updateMatrixWorld(true); for (const [nm, lp] of [["nose", [15, 0, 0]], ["tail", [-15, 0, 0]], ["left tip", [0, 0, -21.5]], ["right tip", [0, 0, 21.5]], ["fin", [-13.5, 6, 0]]] as [string, V3][]) {
       const w = this.plane.body.localToWorld(V(...lp)); if (w.y < ground(w.x, w.z) + 0.3) out.push(`the B-29's ${nm}: inside the ground`); } }
+    // the whole aircraft in frame (Lake Mead review 2: wingtips, a prop disc, the stabilizer and the fin cut by the frame edge):
+    // every key point that is above the water is inside the frame with a margin, unless the shot is a deliberate close-up
+    // on a part of it (planeCrop)
+    if (!st.planeCrop && ((set === "lake" && st.plane) || (set === "deep" && st.wreck))) {
+      const P = set === "lake" ? this.plane : this.wreck, en = set === "lake" ? st.plane!.engines : ([false, false, true, false] as [boolean, boolean, boolean, boolean]);
+      P.g.updateMatrixWorld(true); const pts: [string, THREE.Vector3][] = B29.keyPoints(en).map(([nm, lp]) => [nm, P.body.localToWorld(V(...lp))]);
+      for (const fp of B29.FIN_PTS) pts.push(["fin", P.fin.localToWorld(V(...fp))]);
+      const vis = pts.filter(([, w]) => set === "deep" || w.y > lvl - 0.3);
+      const fwd = cam.getWorldDirection(new THREE.Vector3()), seen = new Set<string>();
+      for (const [nm, w] of vis) { if (w.clone().sub(cam.position).dot(fwd) < 0.2) { if (!seen.has(nm)) out.push(`the B-29's ${nm}: behind the camera`); seen.add(nm); continue; }
+        const s2 = w.clone().project(cam); if ((Math.abs(s2.x) > 0.93 || Math.abs(s2.y) > 0.95) && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: cut by the frame edge (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); } } }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); if (set === "deep" && st.light === "shallow" && c.y > 29.5) out.push("camera: above the surface"); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)

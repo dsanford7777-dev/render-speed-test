@@ -64,18 +64,23 @@ export const altTex = () => ctex("lmAlt2", 512, 512, (g) => {
 /** the instrument panel's face (2.2 x 0.75 m, seen from the pilots' side, so u runs right to left in the world): rows of round
  *  gauges, a row of switches and placards along the bottom, a clear round seat where the altimeter's own disc sits (Lake Mead
  *  review: an empty grey panel under the altimeter read as a dead lower third) */
-export const panelTex = () => ctex("lmPanel2", 1024, 350, (g, r) => {
+export const panelTex = () => ctex("lmPanel3", 1024, 350, (g, r) => {
   g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 350);
   const AX = 372, AY = 110; // the altimeter's disc (r ~ 80 px)
   const gauge = (x: number, y: number, s: number) => { if (Math.hypot(x - AX, y - AY) < s + 92) return;
     g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 5; g.stroke();
     g.strokeStyle = "#e8e8e0"; g.lineWidth = 2.5; for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.78, y + Math.sin(a) * s * 0.78); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
     g.lineWidth = 4; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.68, y + Math.sin(a) * s * 0.68); g.stroke(); };
-  for (const x of [80, 200, 560, 690, 820, 950]) gauge(x, 85, 50);
-  for (const x of [70, 180, 290, 400, 510, 620, 740, 860, 970]) gauge(x, 215, 44);
+  // laid out round the altimeter's close-up (Lake Mead review 2: side gauges sat half in frame at its edges): every gauge,
+  // switch and placard is either wholly within 140 px of the altimeter's centre (inside the close-up) or wholly beyond 214 px
+  for (const x of [100, 640, 760, 880, 975]) gauge(x, 85, 46);
+  for (const x of [100, 640, 760, 880, 975]) gauge(x, 215, 42);
+  { const sg = (x: number, y: number, s: number) => { g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill(); g.strokeStyle = "#8a8a86"; g.lineWidth = 4; g.stroke();
+      g.strokeStyle = "#e8e8e0"; g.lineWidth = 3; const a = r() * 6.28; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); };
+    sg(AX - 74, 232, 34); sg(AX + 74, 232, 34); }
   // switches and small placards along the bottom
-  for (let k = 0; k < 18; k++) { const x = 40 + k * 55; g.fillStyle = "#1a1b1c"; g.fillRect(x - 10, 278, 20, 30); g.fillStyle = "#c8c8c0"; g.fillRect(x - 3, 266, 6, 20); }
-  g.fillStyle = "#d8d4c4"; for (const x of [120, 420, 720]) g.fillRect(x, 318, 160, 18);
+  for (let k = 0; k < 18; k++) { const x = 40 + k * 55; if (Math.abs(x - AX) > 118 && Math.abs(x - AX) < 236) continue; g.fillStyle = "#1a1b1c"; g.fillRect(x - 10, 278, 20, 30); g.fillStyle = "#c8c8c0"; g.fillRect(x - 3, 266, 6, 20); }
+  g.fillStyle = "#d8d4c4"; for (const [x, w] of [[30, 90], [AX - 70, 140], [640, 160], [830, 160]]) g.fillRect(x, 318, w, 18);
 });
 /** the secret instrument's plate */
 export const secretTex = () => ctex("lmSecret", 512, 256, (g) => {
@@ -99,11 +104,11 @@ export const crustTex = () => ctex("lmCrust", 1024, 1024, (g, r) => {
 
 /** a B-29 seen from straight above (white on clear, soft edged): its shape darkening the water where it lies (fuselage along v,
  *  nose at v = 1; wings along u). Canvas u spans 46 m, v spans 34 m */
-export const planformTex = () => ctex("lmPlanform", 512, 512, (g) => {
+export const planformTex = () => ctex("lmPlanform2", 512, 512, (g) => {
   g.clearRect(0, 0, 512, 512); g.filter = "blur(5px)"; g.fillStyle = "#ffffff";
   const X = (m: number) => 256 + m * 512 / 46, Y = (m: number) => 256 - m * 512 / 34; // m along the span / the length (nose +)
   g.beginPath(); g.ellipse(X(0), Y(0.2), 1.5 * 512 / 46, 15 * 512 / 34, 0, 0, 6.3); g.fill();
   g.beginPath(); g.moveTo(X(-21.5), Y(1.4)); g.lineTo(X(-1.4), Y(3.1)); g.lineTo(X(1.4), Y(3.1)); g.lineTo(X(21.5), Y(1.4)); g.lineTo(X(21.5), Y(0.6)); g.lineTo(X(1.4), Y(-2.6)); g.lineTo(X(-1.4), Y(-2.6)); g.lineTo(X(-21.5), Y(0.6)); g.closePath(); g.fill();
-  for (const e of [-13.2, -6.8, 6.8, 13.2]) { g.beginPath(); g.ellipse(X(e), Y(2.2), 0.8 * 512 / 46, 3.4 * 512 / 34, 0, 0, 6.3); g.fill(); }
+  for (const e of [-13.2, -6.8, 6.8, 13.2]) { g.beginPath(); g.ellipse(X(e), Y(1.4), 1.0 * 512 / 46, 2.1 * 512 / 34, 0, 0, 6.3); g.fill(); }
   g.beginPath(); g.moveTo(X(-5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-13.8)); g.lineTo(X(-5.3), Y(-13.8)); g.closePath(); g.fill();
 });

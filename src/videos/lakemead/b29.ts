@@ -70,21 +70,26 @@ export const musselTex = () => ctex("lmMussel3", 1024, 1024, (g, r) => {
 });
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
 
-/** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube) */
+/** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube), with a sharp blend
+ *  between the planes (Lake Mead review 2: a soft one laid two shell patterns over each other, doubled and see-through) */
 const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { const tag = m as unknown as { _tri?: boolean }; if (tag._tri) return m; tag._tri = true; const prev = m.onBeforeCompile; // the material is shared by both planes: patch it once
   m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
     // declarations prepended once (the shared tone patch may repeat <common>)
     sh.vertexShader = "varying vec3 vB29P; varying vec3 vB29N;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvB29P = position; vB29N = normal;");
     sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
-  vec3 tb = pow(abs(normalize(vB29N)), vec3(4.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
+  vec3 tb = pow(abs(normalize(vB29N)), vec3(10.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
   vec4 tt = texture2D(map, vB29P.zy * s) * tb.x + texture2D(map, vB29P.xz * s) * tb.y + texture2D(map, vB29P.xy * s) * tb.z;
   diffuseColor.rgb *= mix(vec3(1.0), tt.rgb * 1.5, uMus);
-#endif`);
+#endif`).replace("#include <opaque_fragment>", `{ float lo = dot(outgoingLight, vec3(0.3, 0.59, 0.11)), ld = max(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)), 1e-3);
+  outgoingLight = mix(outgoingLight, max(diffuseColor.rgb * (lo / ld), diffuseColor.rgb * 0.55), uMus * 0.8); } // the crust's own colour in the shade too (Lake Mead review 2: shaded sides read as bare blue-grey metal)
+#include <opaque_fragment>`);
     sh.uniforms.uMus = U_MUS;
   };
   m.customProgramCacheKey = () => key; return m;
 };
 const U_MUS = { value: 0 };
+/** the crust on the small engine parts (no vertex colours): the same shells, the same triplanar mapping */
+const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 2.2, "lmCrustTri");
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
@@ -112,20 +117,20 @@ export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: numb
 
 export class B29 {
   g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group();
-  private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = [];
+  private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = []; private glass: THREE.Mesh[] = [];
   private mat: THREE.MeshLambertMaterial;
   constructor() {
     this.g.add(this.body);
-    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmSkinTri3");
+    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 2.2, "lmSkinTri5");
     void blank;
     const add = (geo: THREE.BufferGeometry, par: THREE.Object3D = this.body, ag = false) => { const sets = paintSets(geo, ag), m = new THREE.Mesh(geo, this.mat); m.castShadow = m.receiveShadow = true; par.add(m); this.parts.push({ mesh: m, sets }); return m; };
     add(loft(FUSE, 24, true, false), this.body, true);
     // the bullet nose: glazed all round, the frame painted on
     { const g = loft(NOSE, 24, false, true), p = g.attributes.position as THREE.BufferAttribute, uv = new Float32Array(p.count * 2);
       for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv[i * 2] = (Math.atan2(z, y) / Math.PI + 1) * 2; uv[i * 2 + 1] = (x - 11) / 4.2; }
-      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); const n = new THREE.Mesh(g, GLAZE_M()); this.body.add(n); this.glass.push(n); }
     // the tail gunner's glazing, small dark side windows, the blisters
-    { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg);
+    { const tg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8), GLAZE_M()); tg.position.set(-15.0, 0.55, 0); tg.scale.set(0.8, 1, 1); this.body.add(tg); this.glass.push(tg);
       for (const s of [-1, 1]) for (const x of [-4.5, 5.5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.04), DARK_M()); w.position.set(x, 0.55, s * 1.39); this.body.add(w); } }
     // wings: long and slender, the tips rounded off by a last narrow section
     for (const s of [-1, 1]) {
@@ -153,16 +158,39 @@ export class B29 {
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
       const pg = new THREE.Group(); pg.position.set(x0 + 0.25, y, 0); E.add(pg); this.props.push(pg);
       const hub = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.15; pg.add(hub);
-      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28), BLADE_M()); b.geometry.translate(0, 1.2, 0); b.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(b);
-        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip); }
+      for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(bg);
+        // straight (turning, or caught by the blur) and bent: after the hit each blade is a short root and an outer part curled
+        // hard back along the nacelle (Lake Mead review 2: stopped props read as straight crosses)
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28).translate(0, 1.2, 0), BLADE_M()); bg.add(b);
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip);
+        const bent = new THREE.Group(); bent.name = "bent"; bg.add(bent);
+        const root = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.95, 0.3).translate(0, 0.47, 0), BLADE_M()); root.rotation.z = 0.35; bent.add(root);
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.25, 0.28).translate(0, 0.62, 0), BLADE_M()); outer.position.set(-Math.sin(0.35) * 0.92, Math.cos(0.35) * 0.92, 0); outer.rotation.z = 1.45 + 0.2 * Math.sin(k * 2.3 + z); bent.add(outer);
+        const tip2 = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.2, 0.29), TIP_M()); tip2.position.y = 1.15; outer.add(tip2); }
       const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
     });
   }
+  /** the points that must stay inside the frame (body frame): nose, tail, both wingtips, the stabilizer tips, every prop disc's
+   *  rim on an engine still on (Lake Mead review 2: wingtips, a prop and the stabilizer cut by the frame edge). The fin is
+   *  measured from its own group (it can lie on the bed) */
+  static keyPoints(engines: [boolean, boolean, boolean, boolean] = [true, true, true, true]): [string, [number, number, number]][] {
+    const out: [string, [number, number, number]][] = [["nose", [15.15, -0.24, 0]], ["tail", [-15.4, 0.55, 0]], ["left wingtip", [-0.4, wingY(21.5), -21.5]], ["right wingtip", [-0.4, wingY(21.5), 21.5]],
+      ["left stabilizer tip", [-13.5, 0.35, -5.3]], ["right stabilizer tip", [-13.5, 0.35, 5.3]]];
+    ENG_Z.forEach((z, i) => { if (!engines[i]) return; const x = leX(z) + 3.28, y = wingY(z) - 0.1;
+      for (const [dy, dz] of [[2.3, 0], [-2.3, 0], [0, 2.3], [0, -2.3]]) out.push([`engine ${i + 1}'s prop`, [x, y + dy, z + dz]]); });
+    return out; }
+  /** the fin's outline points (fin frame) */
+  static FIN_PTS: [number, number, number][] = [[4.5, -0.3, 0], [-3.2, 5.6, 0], [-4.4, -0.4, 0], [-1.4, 4.2, 0]];
   /** the four engine groups (body frame), for the loose engines thrown off at the crash */
   static engineAt(i: number): [number, number, number] { const z = ENG_Z[i]; return [leX(z) + 1.6, wingY(z) - 0.1, z]; }
   skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; }
     for (const d of this.decals) { const onFin = d.parent === this.fin && d.position.z > 0; d.visible = k !== "mussel" || onFin; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : k === "mussel" ? 0.7 : 1); }
     U_MUS.value = k === "mussel" ? 1 : 0;
+    // the props, hubs and engine faces crusted too (Lake Mead review 2: clean black blades with yellow tips on a 70-year wreck)
+    // the glazing crusted over like the rest (Lake Mead review 2: its pale panes showed through the crust as a see-through hole)
+    for (const m of this.glass) { if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; }
+    for (const E of this.engs) E.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.material === this.mat || (m.material as THREE.Material).transparent) return;
+      if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; });
     // the glazing: clear in 1948, murky under silt in 2001, crusted over today
     const gm = GLAZE_M() as THREE.MeshLambertMaterial; gm.color.set(k === "metal" ? "#ffffff" : k === "silt" ? "#7a7a6a" : "#4a4038"); gm.emissive.set(k === "metal" ? "#1a2a36" : "#000000"); }
   pose(q: PlanePose, t: number) {
@@ -170,7 +198,7 @@ export class B29 {
     const sp = q.prop ?? 0;
     const bent = sp < 0.5;
     this.props.forEach((pg, i) => { pg.rotation.x = bent ? Math.PI / 4 + 0.2 * i : (t * 40 + i * 1.3) % (Math.PI * 2);
-      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; c.scale.set(1, bent ? 0.55 : 1, 1); c.rotation.z = bent ? -0.7 : 0; } }); });
+      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent; } }); });
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
@@ -187,6 +215,11 @@ export class LooseEngine {
     const m = lam("lmLooseM", () => ({ color: "#9aa0a8", flatShading: true }));
     const c = new THREE.Mesh(loft([[0.5, 0.66, 0.66, 0], [0, 0.76, 0.76, 0], [-2.4, 0.66, 0.62, 0], [-2.9, 0.4, 0.4, 0]], 14), m); c.castShadow = true; this.g.add(c);
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.51; this.g.add(face);
-    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.2, 0.28), BLADE_M()); b.geometry.translate(0, 1.1, 0); b.position.x = 0.7; b.rotation.set((k * Math.PI) / 2 + 0.3, 0, 0.35 * Math.sin(k * 2.1)); this.g.add(b); }
+    // the stopped prop, its blades curled back over the cowling (a straight cross read as a tiny "x" at phone size)
+    for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.position.x = 0.7; bg.rotation.x = (k * Math.PI) / 2 + 0.3; this.g.add(bg);
+      const root = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.32).translate(0, 0.45, 0), BLADE_M()); root.rotation.z = 0.3; bg.add(root);
+      const outer = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 0.3).translate(0, 0.6, 0), BLADE_M()); outer.position.set(-Math.sin(0.3) * 0.88, Math.cos(0.3) * 0.88, 0); outer.rotation.z = 1.5 + 0.25 * Math.sin(k * 2.1); bg.add(outer); }
+    const hub = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.85; this.g.add(hub);
+    this.g.scale.setScalar(1.3); // a touch over size so a torn-off engine reads as one at phone size
   }
 }
