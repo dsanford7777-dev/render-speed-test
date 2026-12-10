@@ -158,6 +158,17 @@ export class B29 {
       const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
     });
   }
+  /** the points that must stay inside the frame (body frame): nose, tail, both wingtips, the stabilizer tips, every prop disc's
+   *  rim on an engine still on (Lake Mead review 2: wingtips, a prop and the stabilizer cut by the frame edge). The fin is
+   *  measured from its own group (it can lie on the bed) */
+  static keyPoints(engines: [boolean, boolean, boolean, boolean] = [true, true, true, true]): [string, [number, number, number]][] {
+    const out: [string, [number, number, number]][] = [["nose", [15.15, -0.24, 0]], ["tail", [-15.4, 0.55, 0]], ["left wingtip", [-0.4, wingY(21.5), -21.5]], ["right wingtip", [-0.4, wingY(21.5), 21.5]],
+      ["left stabilizer tip", [-13.5, 0.35, -5.3]], ["right stabilizer tip", [-13.5, 0.35, 5.3]]];
+    ENG_Z.forEach((z, i) => { if (!engines[i]) return; const x = leX(z) + 3.28, y = wingY(z) - 0.1;
+      for (const [dy, dz] of [[2.3, 0], [-2.3, 0], [0, 2.3], [0, -2.3]]) out.push([`engine ${i + 1}'s prop`, [x, y + dy, z + dz]]); });
+    return out; }
+  /** the fin's outline points (fin frame) */
+  static FIN_PTS: [number, number, number][] = [[4.5, -0.3, 0], [-3.2, 5.6, 0], [-4.4, -0.4, 0], [-1.4, 4.2, 0]];
   /** the four engine groups (body frame), for the loose engines thrown off at the crash */
   static engineAt(i: number): [number, number, number] { const z = ENG_Z[i]; return [leX(z) + 1.6, wingY(z) - 0.1, z]; }
   skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; }

@@ -72,6 +72,7 @@ export type St3 = {
   /** today: the wreck's dark shape under the water at (x, z), this strong */ ghost?: [number, number, number];
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
   wreck?: { skin: Skin; finDown: boolean };
+  /** a deliberate close-up on part of the aircraft: the whole-plane-in-frame check is off */ planeCrop?: boolean;
 };
 
 // ---------------- helpers (the house kit) ----------------

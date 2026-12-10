@@ -260,6 +260,17 @@ export class LmWorld {
     // the plane never flies through the hills (its wing tips, nose, tail and props over the ground)
     if (set === "lake" && st.plane) { this.plane.g.updateMatrixWorld(true); for (const [nm, lp] of [["nose", [15, 0, 0]], ["tail", [-15, 0, 0]], ["left tip", [0, 0, -21.5]], ["right tip", [0, 0, 21.5]], ["fin", [-13.5, 6, 0]]] as [string, V3][]) {
       const w = this.plane.body.localToWorld(V(...lp)); if (w.y < ground(w.x, w.z) + 0.3) out.push(`the B-29's ${nm}: inside the ground`); } }
+    // the whole aircraft in frame (Lake Mead review 2: wingtips, a prop disc, the stabilizer and the fin cut by the frame edge):
+    // every key point that is above the water is inside the frame with a margin, unless the shot is a deliberate close-up
+    // on a part of it (planeCrop)
+    if (!st.planeCrop && ((set === "lake" && st.plane) || (set === "deep" && st.wreck))) {
+      const P = set === "lake" ? this.plane : this.wreck, en = set === "lake" ? st.plane!.engines : ([false, false, true, false] as [boolean, boolean, boolean, boolean]);
+      P.g.updateMatrixWorld(true); const pts: [string, THREE.Vector3][] = B29.keyPoints(en).map(([nm, lp]) => [nm, P.body.localToWorld(V(...lp))]);
+      for (const fp of B29.FIN_PTS) pts.push(["fin", P.fin.localToWorld(V(...fp))]);
+      const vis = pts.filter(([, w]) => set === "deep" || w.y > lvl - 0.3);
+      const fwd = cam.getWorldDirection(new THREE.Vector3()), seen = new Set<string>();
+      for (const [nm, w] of vis) { if (w.clone().sub(cam.position).dot(fwd) < 0.2) { if (!seen.has(nm)) out.push(`the B-29's ${nm}: behind the camera`); seen.add(nm); continue; }
+        const s2 = w.clone().project(cam); if ((Math.abs(s2.x) > 0.93 || Math.abs(s2.y) > 0.95) && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: cut by the frame edge (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); } } }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); if (set === "deep" && st.light === "shallow" && c.y > 29.5) out.push("camera: above the surface"); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)
