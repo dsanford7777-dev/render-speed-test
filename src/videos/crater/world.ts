@@ -60,6 +60,8 @@ export const OUT: Record<string, Who> = {
   // the experts: a jeweller in a grey suit and glasses; a geologist in brown tweed
   exp1: who(SUIT("#5a5a62", { glasses: true, hair: "#8e8a86", tie: "#2a3a5a" }), 911, "exp1"),
   exp2: who(SUIT("#7a6046", { hair: "#3a2a1e", tie: "#5a2a2a", moustache: "#3a2a1e" }), 912, "exp2"),
+  // the banker who calls in the debt: a dark green suit, a bowler-like hat, grey hair and moustache
+  banker: who(SUIT("#2f4a3e", { hat: "fedora", cap: "#1e2a24", hatLevel: true, browUnderBrim: true, hair: "#9a948c", tie: "#2a2a2a", moustache: "#9a948c" }), 913, "banker"),
   // the mining men's buyer: a black suit and a bowler-like dark hat
   buyer: who(SUIT("#2e2c34", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#2a1e18", tie: "#7a2a24" }), 921, "buyer"),
   // fortune seekers on the road

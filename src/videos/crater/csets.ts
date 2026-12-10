@@ -176,7 +176,7 @@ export function buildFarm(): FarmSet {
       for (let u = 2; u < len - 1; u += 3) { const lx = -hw - 13 + u * Math.cos(ang), ly = 0.3 + u * Math.sin(ang) - 0.8; if (ly < 0.6) continue; wb.add(B(lx - 0.1, -0.3, d / 2 - 0.8, lx + 0.1, ly, d / 2 - 0.6), post); wb.add(B(lx - 0.1, -0.3, d / 2 + 0.6, lx + 0.1, ly, d / 2 + 0.8), post); } }
     const win = new THREE.MeshBasicMaterial({ color: new THREE.Color("#2a3038") });
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), win); pm.rotation.y = Math.PI; pm.position.set(wx, wy, -0.04); pm.layers.set(NOINK); whole.add(pm); }
-    { const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.1), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 192) })); sg.rotation.y = Math.PI; sg.position.set(0, 3.95, -0.05); whole.add(sg); }
+    { const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 0.95), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 236) })); sg.rotation.y = Math.PI; sg.position.set(0, 3.95, -0.05); whole.add(sg); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
     for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
