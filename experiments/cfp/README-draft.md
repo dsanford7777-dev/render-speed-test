@@ -88,6 +88,20 @@ Changed after `draft-1`, and nothing else: `MAX_TOKENS` is 6000 (the number `bra
 questions), and `summary.json` now counts unusable answers by model so this is seen at once. The engine, the pool, the
 prompts, the seed and every rule above are as they were (`engine_sha256` in `draft-2026/draft.json` is unchanged).
 
+### Amendment, Dec 10 2026: draft-1 is not used, draft-2 is the run that counts
+
+Written after `draft-1` and before `draft-2`. The rule above says the first completed run is used whatever happens in
+it. `draft-1` completed, and it is set aside all the same, for one reason only: this runner's own answer-length limit cut
+one AI's answers off, so the four did not play under the same conditions. It is not set aside for its result. Daniel
+decided this on Dec 10 2026 after seeing both the fault and the result (Gemini beat GPT 37 to 15 in the final).
+
+`draft-2` is one run with the same seed, the same engine and pool (`engine_sha256` unchanged), the same prompts and the
+same rules; only the limit differs (6000 tokens instead of 700). The same seed gives the same draft order (Team 1 Grok,
+Team 2 Gemini, Team 3 Claude, Team 4 GPT) and the same dice for each game, though different calls lead to different
+games. The rule above applies to `draft-2` with no further exception: if it completes, it is the run the episode uses,
+whatever happens in it. `draft-1` stays in `experiments/runs/`, and the episode says that a first run was thrown out and
+why.
+
 ## What a run saves (`experiments/runs/<name>/`)
 
 - `prompt-draft.txt`, `prompt-game.txt`: the fixed part of every prompt, with their SHA-256 in `summary.json`.

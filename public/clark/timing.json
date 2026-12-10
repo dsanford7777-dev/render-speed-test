@@ -1136,123 +1136,144 @@
    "id": 8,
    "g": "setout",
    "a": 543,
-   "b": 663,
+   "b": 596,
    "whip": true
   },
   {
    "id": 9,
+   "g": "rig",
+   "a": 596,
+   "b": 663,
+   "whip": false
+  },
+  {
+   "id": 10,
    "g": "map",
    "a": 663,
    "b": 722,
    "whip": false
   },
   {
-   "id": 10,
+   "id": 11,
    "g": "desert",
    "a": 722,
    "b": 773,
    "whip": true
   },
   {
-   "id": 11,
+   "id": 12,
    "g": "road",
    "a": 773,
-   "b": 863,
+   "b": 836,
    "whip": false
   },
   {
-   "id": 12,
+   "id": 13,
+   "g": "trail",
+   "a": 836,
+   "b": 903,
+   "whip": false
+  },
+  {
+   "id": 14,
    "g": "heat",
-   "a": 863,
+   "a": 903,
    "b": 952,
    "whip": true
   },
   {
-   "id": 13,
+   "id": 15,
    "g": "valley",
    "a": 952,
    "b": 1017,
    "whip": false
   },
   {
-   "id": 14,
+   "id": 16,
    "g": "tie",
    "a": 1017,
    "b": 1065,
    "whip": false
   },
   {
-   "id": 15,
+   "id": 17,
    "g": "wander",
    "a": 1065,
    "b": 1127,
    "whip": false
   },
   {
-   "id": 16,
+   "id": 18,
    "g": "shade",
    "a": 1127,
    "b": 1207,
    "whip": false
   },
   {
-   "id": 17,
+   "id": 19,
    "g": "died",
    "a": 1207,
    "b": 1266,
    "whip": false
   },
   {
-   "id": 18,
+   "id": 20,
    "g": "found",
    "a": 1266,
+   "b": 1314,
+   "whip": false
+  },
+  {
+   "id": 21,
+   "g": "finders",
+   "a": 1314,
    "b": 1370,
    "whip": false
   },
   {
-   "id": 19,
+   "id": 22,
    "g": "nopark",
    "a": 1370,
    "b": 1425,
    "whip": false
   },
   {
-   "id": 20,
+   "id": 23,
    "g": "statepark",
    "a": 1425,
    "b": 1486,
    "whip": false
   },
   {
-   "id": 21,
+   "id": 24,
    "g": "roadtoday",
    "a": 1486,
    "b": 1551,
    "whip": false
   },
   {
-   "id": 22,
+   "id": 25,
    "g": "memorial",
    "a": 1551,
-   "b": 1637,
+   "b": 1607,
    "whip": false
   },
   {
-   "id": 23,
+   "id": 26,
    "g": "marker",
-   "a": 1637,
+   "a": 1607,
    "b": 1698,
    "whip": false
   },
   {
-   "id": 24,
+   "id": 27,
    "g": "question",
    "a": 1698,
    "b": 1749,
    "whip": false
   },
   {
-   "id": 25,
+   "id": 28,
    "g": "end",
    "a": 1749,
    "b": 1871,
@@ -1293,14 +1314,14 @@
    "kind": "stamp",
    "text": "1915",
    "f0": 566,
-   "f1": 663
+   "f1": 596
   },
   {
    "key": "trail",
    "kind": "pill",
    "text": "ARROWHEAD TRAIL",
    "f0": 845,
-   "f1": 863
+   "f1": 903
   },
   {
    "key": "100",
@@ -1320,7 +1341,7 @@
    "key": "found",
    "kind": "stamp",
    "text": "JUNE 30, 1915",
-   "f0": 1293,
+   "f0": 1314,
    "f1": 1370
   }
  ]
