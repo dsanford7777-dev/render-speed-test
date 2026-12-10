@@ -455,7 +455,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the card)
   end: (s, f) => { const hold: Cam = { pos: add(HEND, 0.41, 2.1, -6.8), look: add(HEND, 0.41, 1.755, 0), fov: 46, roll: 0 };
     const cam = move({ ...hold, pos: add(hold.pos, 0.3, 0.05, -0.3) }, hold, f, s.a, s.a + 30);
-    return { light: "day", dof: 0.2, focus: head(HEND), cam, people: [P("hud", HEND, "smile", 0, { heading: PI, noCast: true })], subjects: [["Huddleston", head(HEND), 0.25]] }; },
+    return { light: "day", dof: 0.2, focus: head(HEND), cam, noHouse: true, people: [P("hud", HEND, "smile", 0, { heading: PI, noCast: true })], subjects: [["Huddleston", head(HEND), 0.25]] }; },
 };
 /** a burning plant: flames bursting out of every front window (their bases at the sill, licking up the wall) and a row of big
  *  flames along the roof, set toward the camera so the roof never cuts their soft bases (Crater review 2: flames cut by the
