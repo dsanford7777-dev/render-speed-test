@@ -151,7 +151,7 @@ def run(a, B):
                "coaches": {LABELS[k]: {"college": specs[c][1], "nfl": specs[n][1]} for k, (c, n) in enumerate(pairs)}, "completed": False}
 
     def save():
-        summary.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls})
+        summary.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls, "max_tokens": draft.MAX_TOKENS, "unusable_answers": dict(ctx.unusable)})
         json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
     save()
@@ -181,6 +181,7 @@ def run(a, B):
     bad = check(a.out)
     if a.dry_run and any(g["chart_coach_calls"] for g in games.values()):
         bad.append("a dry-run call was not usable: the runner is building a bad prompt or reply")
+    print("answers that could not be used, by model: " + (", ".join(f"{m} {n}" for m, n in sorted(ctx.unusable.items())) or "none"), flush=True)
     print(f"{teams[0]['name']} won {summary['college_wins']} of 4; {ctx.calls} model calls, ${ctx.usd:.2f}"
           + ("" if not bad else "; SELF-CHECK FAILED: " + "; ".join(bad)), flush=True)
     sys.exit(1 if bad else 0)
