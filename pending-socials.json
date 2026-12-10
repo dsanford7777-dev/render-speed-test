@@ -82,5 +82,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZNJjyoQAlVk",
+    "release": "BowlsGrok-20261210-1926",
+    "asset": "BowlsGrok.mp4",
+    "publishAt": "2026-12-13T22:00:00Z",
+    "title": "Grok Picked Every Bowl Game With Just 2 Scores #ai #shorts",
+    "caption": "Grok Picked Every Bowl Game With Just 2 Scores #ai\n\nWe gave four AI models both teams' full seasons for all 36 bowl games, with no rankings or betting lines, and asked each for a winner and a score for every bowl. Grok 4.7's entry:\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
