@@ -766,7 +766,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 
 ## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
 
-Every new **main episode** gets one ~5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
+Every new **main episode** gets one ~4.5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
 Daniel's own businesses (self-promotion, not paid): Axon Learning Co, Healthcare Ready, Four Pines Digital. Registry,
 lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the break: `src/videos/shared/SponsorSpot.tsx`;
 preview of all three cards: composition `SponsorPreview`.
@@ -774,27 +774,99 @@ preview of all three cards: composition `SponsorPreview`.
 - **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
   the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
   places it in the middle of the pause before segment `k`, so no word is cut.
-- **What it looks like:** the episode cuts to a dark backdrop in the sponsor's colour, the card pops up (logo, line,
-  QR code, web address, "A company from the creator of this channel"), and the episode cuts back for the reveal.
-  The scene is covered, not shown paused: `@remotion/three` only draws when its frame changes, so a held 3D canvas
-  renders black (and `<Freeze>` did too).
+- **What it looks like** (reworked Dec 9 evening after Daniel's friend: no dark screen, nothing that reads like a pitch,
+  nothing that says who owns the company): the episode cuts to the town's notice board, the kind towns pin jobs and
+  wanted ads to. A host from the town (the episode's `host`, e.g. June) stands in front of it and points at the
+  sponsor's flyer, pinned up among the other notices (logo, one line, QR code, web address). The narrator says only
+  "This episode is brought to you by <name>." The board stays up 1.4 s after the line, then the episode cuts back for
+  the reveal. The board is opaque and cut in and out, never faded over the episode: `@remotion/three` only draws when
+  its frame changes, so the held 3D canvas underneath renders black (and `<Freeze>` did too).
 - **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
+  `<SponsorBreak {...SP} host={OUT.june}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
   outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
   `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
 - **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
-  `public/sponsors/<id>/line.mp3`; never generate them again for an episode. After align, run
+  `public/sponsors/<id>/line-full.mp3`; the spot uses only their first sentence, `line.mp3` (cut at the first pause).
+  Never generate them again for an episode. After align, run
   `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
   writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
   prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
   it again whenever align rewrites `SEG_TIMES`.
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
-  is brought to you by Healthcare Ready, a company from the creator of this channel: https://axonlearningco.com/healthcareready".
+  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
-  code do the work. Don't tick "paid promotion" (YouTube's rule is about brand partners paying; recommended Dec 9,
-  Daniel's answer pending): the on-card line discloses that the company is the creator's own (FTC: disclose it in the video).
+  code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
+  (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and
+  says in the summary whether it took). For a video already uploaded: manage.json
+  `{"channel": "ai", "videoId": "...", "action": "paid_promotion", "title": "<exact title>", "value": true}`. The label
+  YouTube shows doesn't name the brand. Never say anywhere (video, description,
+  comment) that the company belongs to the channel's creator (Daniel, Dec 9 2026, via his friend's advice: keep the
+  channel and the businesses apart).
 - **QR codes:** `scripts/sponsor_qr.py` (needs `pip install segno`) makes `public/sponsors/<id>/qr.png` from `qrUrl`
   (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
 - **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
   here when the episode is uploaded:
-  - (none yet)
+  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal
+
+## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
+
+Daniel's rules: a character that stands for a real person gets the **team's colours** and a **loose resemblance** in
+the town toon style (hair, skin tone, build, one signature item), never a close likeness. **No copied or near-copied
+logos**: a block letter or the school's initials in team colours. Football and topic episodes get their own sets; the
+town experiments stay in the town. His three brands go **subtly** into backgrounds of new videos, 2 or 3 sightings a
+video, never narrated, never tied to him. Videos already uploaded are not re-rendered unless he asks.
+
+**Team table** (`src/videos/shared/teams.ts`, made by `scripts/team_table.py` from
+`src/videos/shared/sources/espn-team-colours.csv`): 138 FBS teams and 32 NFL teams. `teamKit("Utah")` gives `col`,
+`alt`, `fg` (readable ink on `col`), `abbr`, `letters` (what goes on a cap), `nick`, and `.known` (false = a grey
+fallback: add the team to the CSV and rerun the script; never edit `teams.ts` by hand).
+
+**People** (`src/videos/shared/people.ts`): one entry per person, keyed by last name: role, team, jersey number, a
+`Look` (skin, hair, hair colour, face hair, glasses, build, cap or visor) and `words` (the look in plain words). Every
+look was written from public photos (`seen` says where and when) and is stored as words only: no photo goes in the
+repo. To add someone, look at several captioned news photos, then add one line. A coach who changed jobs sits at the
+NEW school; for his old team write `coach:Eck@New Mexico`.
+
+**Using it in any kit** (`src/videos/shared/looks.ts`). In the kit's world, where a shot's person is looked up, add the
+fallback: `const w = OUT[q0.who] ?? cast(q0.who) ?? OUT.man;`. Then a shot can say:
+
+| `who` | draws |
+|---|---|
+| `coach:Scalley` | that coach in his team's cap or visor and polo |
+| `coach:Rivers@NC State` | a listed person at another team |
+| `coach@Utah` | the team's coach if listed, else a generic coach in team colours |
+| `player:Dampier` | the player in his jersey and number |
+| `player@Utah:22` | a generic player, number 22 (never picks up a listed person) |
+| `fan@Utah:3` | a fan, variant 3 |
+
+Flags after the name: `:headset` (sideline), `:whistle`, `:nohat`, `:helmet`. The toon additions in
+`src/videos/bridge/toon.ts` (cap letters, chest letters and numbers, visor, helmet, headset, trimmed beard) are all
+optional fields, so older videos draw exactly as before.
+
+**Football set** (`src/videos/shared/footballSet.ts`, world in `src/videos/football/world.ts`): one stadium with a
+painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
+desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
+zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+`FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
+`ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
+them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a
+portrait frame is only about 0.2 x distance wide each side of centre, so four people need the camera about 11 back.
+
+**Brand spots** (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
+`van()` each return a `BrandSpot` with `show(id | null)`. Call `await loadBrands()` under `delayRender` before building
+the world. The football set has six spots (`BRAND_SLOTS`: three wall boards, a billboard, a van, a war-room poster);
+`brandsFor: "<video name>"` in a shot dresses 3 of them, picked by the video's name so the same video always gets the
+same ones (`brandCount` changes the number). In another kit, add one or two builders to the set and call
+`brandPicks(video, slots)`. Rules: background only, never the subject of a shot, never in the narration, captions,
+title, description or comments, and nothing anywhere says whose brands they are.
+
+**Paid-promotion box:** any video with a brand spot or a sponsor spot gets YouTube's "Includes paid promotion" box
+ticked (Daniel, Dec 10 2026; this replaces the "don't tick" line in the sponsor section above): `"paidPromotion": true`
+in `upload.json` where the upload script supports it, else `manage.json` action `paid_promotion` after the upload.
+
+**Previews:** compositions `LooksSheet` (style page, then every listed person, 16 a page, 10 frames a page) and
+`FootballPreview` (9 shots, 10 frames each). Stills:
+`node scripts/stills.mjs LooksSheet 1 0,10,20,30 out/looks` and
+`node scripts/stills.mjs FootballPreview 1 3,13,23,33,43,53,63,73,83 out/fb`. Not proven yet: the football set has
+only been seen in these stills (no framing check, no full render), and no brand spot has been placed in the town set.

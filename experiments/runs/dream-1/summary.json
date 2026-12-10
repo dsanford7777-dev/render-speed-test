@@ -1,0 +1,122 @@
+{
+ "experiment": "dream-matchup",
+ "format": "dream",
+ "season": "dream-2026",
+ "seed": "1222",
+ "max_usd": 5.0,
+ "dry_run": false,
+ "rules_version": "1",
+ "engine_sha256": "161609d49934770b3dcd1128e1ab9367fd5861280ab54e7408609c3549fe0da6",
+ "teams_sha256": "5fcd4628b7c343cbba7b7f6474d3fa15eccac5bdc622ec8b593293c30610c4b1",
+ "prompt_sha256": "0ae12f95ba2cb1f33ef0cd5bba10ec09802c6236927273c17acf3bf1a599b299",
+ "kie_wait_minutes": 5.0,
+ "college": "2017 Alabama",
+ "nfl": "2017 Cleveland Browns",
+ "baseline_chart_coaches": {
+  "what": "Chart coaches on both sides, no AI. Built by dream.py.",
+  "games": 2000,
+  "nfl_wins": 1960,
+  "college_wins_and_ties_after_overtime": 40,
+  "nfl_win_pct": 98.0,
+  "average_score": {
+   "nfl": 42.3,
+   "college": 11.4
+  }
+ },
+ "coaches": {
+  "game-1": {
+   "college": "grok-4-7",
+   "nfl": "gpt-6-1-terra"
+  },
+  "game-2": {
+   "college": "gpt-6-1-terra",
+   "nfl": "gemini-4-hydrogen"
+  },
+  "game-3": {
+   "college": "gemini-4-hydrogen",
+   "nfl": "claude-haiku-5-5"
+  },
+  "game-4": {
+   "college": "claude-haiku-5-5",
+   "nfl": "grok-4-7"
+  }
+ },
+ "completed": true,
+ "usd_total": 0.7642,
+ "model_calls": 288,
+ "max_tokens": 6000,
+ "unusable_answers": {},
+ "games": {
+  "game-1": {
+   "college_coach": "grok-4-7",
+   "nfl_coach": "gpt-6-1-terra",
+   "score": {
+    "college": 15,
+    "nfl": 38
+   },
+   "winner": "2017 Cleveland Browns",
+   "winner_coach": "gpt-6-1-terra",
+   "overtimes": 0,
+   "decisions": 56,
+   "chart_coach_calls": 0
+  },
+  "game-2": {
+   "college_coach": "gpt-6-1-terra",
+   "nfl_coach": "gemini-4-hydrogen",
+   "score": {
+    "college": 10,
+    "nfl": 37
+   },
+   "winner": "2017 Cleveland Browns",
+   "winner_coach": "gemini-4-hydrogen",
+   "overtimes": 0,
+   "decisions": 73,
+   "chart_coach_calls": 0
+  },
+  "game-3": {
+   "college_coach": "gemini-4-hydrogen",
+   "nfl_coach": "claude-haiku-5-5",
+   "score": {
+    "college": 10,
+    "nfl": 37
+   },
+   "winner": "2017 Cleveland Browns",
+   "winner_coach": "claude-haiku-5-5",
+   "overtimes": 0,
+   "decisions": 82,
+   "chart_coach_calls": 0
+  },
+  "game-4": {
+   "college_coach": "claude-haiku-5-5",
+   "nfl_coach": "grok-4-7",
+   "score": {
+    "college": 3,
+    "nfl": 34
+   },
+   "winner": "2017 Cleveland Browns",
+   "winner_coach": "grok-4-7",
+   "overtimes": 0,
+   "decisions": 77,
+   "chart_coach_calls": 0
+  }
+ },
+ "by_model": {
+  "claude-haiku-5-5": {
+   "as_college": "3-34 (lost)",
+   "as_nfl": "37-10 (won)"
+  },
+  "gpt-6-1-terra": {
+   "as_college": "10-37 (lost)",
+   "as_nfl": "38-15 (won)"
+  },
+  "grok-4-7": {
+   "as_college": "15-38 (lost)",
+   "as_nfl": "34-3 (won)"
+  },
+  "gemini-4-hydrogen": {
+   "as_college": "10-37 (lost)",
+   "as_nfl": "37-10 (won)"
+  }
+ },
+ "college_wins": 0
+}
