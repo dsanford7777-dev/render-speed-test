@@ -1,4 +1,4 @@
-// The school bus Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The Crater of Diamonds Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
@@ -17,9 +17,10 @@ import { CrWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
-const GR: Record<string, GradeParams> = {
-  yard: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] },
-  studio: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, congress: { ...GRADES.day, sat: sat(0.96), vig: [0.36, 0.3] }, board: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.32] } };
+const GR: Record<"day" | "today" | "night" | "office" | "board", GradeParams> = {
+  day: { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] }, today: { ...GRADES.day, sat: sat(1.0), vig: [0.28, 0.36] },
+  night: { ...GRADES.day, sat: sat(0.92), vig: [0.46, 0.3] },
+  office: { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] }, board: { ...GRADES.day, sat: sat(0.96), vig: [0.3, 0.32] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
@@ -71,7 +72,7 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
     fx.lens.focus = Math.max(0.3, fpt.copy(target).sub(cam.position).dot(fwd));
     fx.lens.cInf = st.dof ?? 0;
     const tag = fx.grade as unknown as { _l?: string };
-    if (tag._l !== st.light) { fx.grade.set(GR[st.light]); tag._l = st.light; }
+    if (tag._l !== st.light) { fx.grade.set(GR[st.light as keyof typeof GR]); tag._l = st.light; }
   } else world.root.visible = false;
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
@@ -79,8 +80,8 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
 export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920 }) => {
   const whip = visible && shot && has3D(shot) ? whipAt(shot, f) : 0;
   return (
-  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#bswhip)" : undefined }}>
-    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="bswhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
+  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#crwhip)" : undefined }}>
+    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="crwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
     <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 4000 }}>
       <Inner kit={kit} shot={visible ? shot : null} f={f} />
