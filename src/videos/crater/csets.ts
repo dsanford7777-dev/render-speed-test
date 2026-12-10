@@ -182,17 +182,22 @@ export function buildFarm(): FarmSet {
   // a bare lower third below the town and in front of the plant) ----
   const goods: Record<string, THREE.Group> = {};
   { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = M("crCrate", "#b08a5a"), grav = M("crGravel", "#a09482");
-    const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = []) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
+    const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = [], hc?: string) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
       for (const [cx, cz, cy, sc] of crates) { const gy = groundY(cx, cz) + cy; gb.add(B(cx - 0.4 * sc, gy, cz - 0.4 * sc, cx + 0.4 * sc, gy + 0.8 * sc, cz + 0.4 * sc), crate);
         gb.add(B(cx - 0.42 * sc, gy + 0.36 * sc, cz - 0.42 * sc, cx + 0.42 * sc, gy + 0.44 * sc, cz + 0.42 * sc), post); }
       for (const [bx2, bz] of barrels) { const gy = groundY(bx2, bz), g = bar.clone(); g.translate(bx2, gy + 0.45, bz); gb.add(g, staves);
         for (const hy of [0.15, 0.75]) { const hg = new THREE.CylinderGeometry(0.335, 0.335, 0.06, 12); hg.translate(bx2, gy + hy, bz); gb.add(hg, hoop); } }
-      for (const [hx, hz, r0, ht] of heaps) { const m = new THREE.SphereGeometry(r0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(1, ht / r0, 1); m.translate(hx, groundY(hx, hz) - 0.05, hz); gb.add(m, grav); }
+      for (const [hx, hz, r0, ht] of heaps) { const m = new THREE.SphereGeometry(r0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(1, ht / r0, 1); m.translate(hx, groundY(hx, hz) - 0.05, hz); gb.add(m, hc ? M("crGravelD", hc) : grav);
+        // loose stones over the heap, so it reads as gravel and not a smooth mound
+        for (let q = 0; q < 90; q++) { const a = rr(q * 1.7 + hx) * 6.28, rd = r0 * Math.sqrt(rr(q * 2.3 + hz)), st = 0.035 + 0.03 * rr(q * 4.1), ge = new THREE.IcosahedronGeometry(st, 0), hh = ht * Math.sqrt(Math.max(0, 1 - (rd / r0) ** 2));
+          ge.translate(hx + Math.cos(a) * rd, groundY(hx, hz) - 0.05 + hh, hz + Math.sin(a) * rd); gb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); } }
       gb.build(gg, true); };
     // the town: crates and barrels on the dirt in front of the KIMBERLEY sign
     mk("town", [[TOWN.x + 4.1, -43.6, 0, 0.8], [TOWN.x + 4.75, -43.3, 0, 0.7], [TOWN.x + 4.4, -43.5, 0.64, 0.6]], [[TOWN.x + 2.3, -41.4], [TOWN.x + 1.75, -40.9], [TOWN.x + 2.4, -40.6]]);
     // the hotel's porch: a crate stack and barrels by its steps
     mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
+    // by plant 1's sorting table: the washed gravel shovelled out in heaps on the ground in front of it
+    mk("sort", [], [], [[PLANT1.x + 4.2 + 0.05, PLANT1.z - 3.0 - 1.05, 0.5, 0.3], [PLANT1.x + 4.2 + 0.95, PLANT1.z - 3.0 - 1.2, 0.38, 0.22], [PLANT1.x + 4.2 - 0.75, PLANT1.z - 3.0 - 0.95, 0.4, 0.2]], "#6e6456");
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
     mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
   // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
@@ -259,9 +264,9 @@ export function buildFarm(): FarmSet {
       tb.add(B(tx - 1.1, 0.86, tz - 0.5, tx + 1.1, 0.92, tz + 0.5), wood); tb.add(B(tx - 1.12, 0.92, tz - 0.52, tx + 1.12, 0.98, tz - 0.46), wood); tb.add(B(tx - 1.12, 0.92, tz + 0.46, tx + 1.12, 0.98, tz + 0.52), wood);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.add(B(tx + sx * 1.0 - 0.05, -0.1, tz + sz * 0.4 - 0.05, tx + sx * 1.0 + 0.05, 0.86, tz + sz * 0.4 + 0.05), wood);
       // a low pile of washed gravel on the table (small irregular stones)
-      for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx - 0.2 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
-      // the block stops short of the back rail: the sorter stands at the back, his card plane over the gravel so his hands show on it
-      tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.2]);
+      for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx + 0.35 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
+      // (Crater review 3: standing at the back his feet showed in front of the table): the sorter stands at the table's end
+      tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.6]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
