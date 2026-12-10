@@ -1,23 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "2iYbUqygByE",
-    "action": "thumbnail",
-    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts",
-    "file": "thumbs/covers/Dream.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "hjZuj6y3XW8",
-    "action": "thumbnail",
-    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts",
-    "file": "thumbs/covers/DreamLead.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "sG7Uo4DKGMs",
-    "action": "thumbnail",
-    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts",
-    "file": "thumbs/covers/DreamWall.jpg"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
