@@ -1,32 +1,25 @@
 {
-  "release": "Dream-20261210-1845",
+  "release": "DreamLead-20261210-1820",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts",
-  "description": "Could the national champions beat the worst team in the NFL? We gave four AIs the 2017 Alabama team that won the national title and the 2017 Cleveland Browns, who went 0-16. Every AI coached both teams, once each, against a different AI.\n\nWith no AI coaching, these Browns beat this Alabama in 98% of 2,000 test games.\n\nThe four games (Alabama's coach first):\n- Game 1, Grok v GPT: Browns 38, Alabama 15. Alabama returned a punt for a touchdown and went for 2 in the 4th quarter.\n- Game 2, GPT v Gemini: Browns 37, Alabama 10. GPT went for it on 4th down 6 times. Its reason, down 20 late: punting \"effectively concedes the game.\"\n- Game 3, Gemini v Claude: Browns 37, Alabama 10. Alabama led 7-0 and held the lead until a Browns field goal with 1:21 left in the half. Claude's defense guessed run on 13 of 15 drives; Gemini called balanced on 10 of them. The Browns won the second half 28-3.\n- Game 4, Claude v Grok: Browns 34, Alabama 3. Claude called runs on 10 of 14 drives; Grok's defense guessed Alabama's call right on 10 of 14.\n\nCoaching the Browns, all four AIs won, by 23 to 31 points. Coaching Alabama, all four lost. Grok did best on both sides.\n\nWhich college team should play which NFL team next? Vote in the comments.\n\nThis episode is brought to you by Four Pines Digital: https://fourpinesdigital.com\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Team ratings come from each team's 2017 season stats: Alabama against that year's FBS average, the Browns against that year's NFL average. To put the Browns on the college scale, the gap was set so the simulation reproduces handicapper Danny Sheridan's November 2016 line (2016 Browns favored by 27 over 2016 Alabama). That is an assumption.\n- One run: four games, each AI coached each side once. A different run could go differently.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #nfl #alabama #browns #claude #chatgpt #gemini #grok #shorts",
+  "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts",
+  "description": "A football simulation: 2017 Alabama, the national champions, against the 0-16 2017 Cleveland Browns. Gemini coached Alabama, Claude coached the Browns. A simulation played every drive and the AIs made every call.\n\n- Gemini's plan: \"As a massive underdog, running with a slow tempo minimizes our fit penalty and burns clock to shorten the game.\"\n- Claude read Alabama as a running team and guessed run on 13 of 15 drives. Gemini called balanced on 10 of them.\n- A Browns turnover, an Alabama touchdown: 7-0. Still Alabama, 7-6, with 2 minutes left in the half.\n- A Browns field goal with 1:21 left: 9-7 Browns. The Browns won the second half 28-3. Final: 37-10.\n\nThe full episode, every AI coaching both teams: https://youtu.be/2iYbUqygByE\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Team ratings come from each team's 2017 season stats: Alabama against that year's FBS average, the Browns against that year's NFL average. To put the Browns on the college scale, the gap was set so the simulation reproduces handicapper Danny Sheridan's November 2016 line (2016 Browns favored by 27 over 2016 Alabama). That is an assumption.\n- One run: four games, each AI coached each side once. A different run could go differently.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #nfl #alabama #browns #gemini #claude #shorts",
   "tags": [
     "ai",
     "shorts",
     "college football",
     "nfl",
     "alabama",
-    "alabama football",
     "cleveland browns",
     "browns 0-16",
-    "2017 alabama",
     "college vs nfl",
     "dream matchup",
-    "football simulation",
-    "claude",
-    "chatgpt",
-    "gpt",
     "gemini",
-    "grok",
+    "claude",
     "ai experiment",
-    "ai simulation",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-22T10:00:00-06:00",
+  "publishAt": "2026-12-22T16:00:00-06:00",
   "paidPromotion": true,
-  "comment": "Which college team should play which NFL team next?"
+  "comment": "Should Gemini have kept running?"
 }
