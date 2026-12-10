@@ -1,9 +1,9 @@
 {
-  "release": "Coach-20261210-1435",
+  "release": "CoachUMass-20261210-1424",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts",
-  "description": "College football's Eddie Robinson Coach of the Year award is announced Thursday, December 17. There are 11 finalists. We gave four AI models the season's records and asked who should win. Twice.\n\nQuestion 1 was blind: all 138 head coaches in the top division, each team's record this season and the two before it, and every game. No polls, no rankings, no award lists, no betting odds and no list of finalists. Each AI named its own top five.\nQuestion 2, in a fresh chat: the 11 real finalists. Each AI ranked all 11, picked a winner, then had to argue against its own pick.\nEach question was asked three times. The video shows each AI's first answer.\n\nQuestion 1, blind top five (first answer):\nClaude Haiku 5.5: Morgan Scalley (Utah), Jake Dickert (Wake Forest), Jamey Chadwell (Liberty), Mike Jacobs (Toledo), Marcus Freeman (Notre Dame)\nGPT-6.1 Terra: Dickert, Scalley, Bob Chesney (UCLA), Eric Morris (Oklahoma State), Tim Polasek (North Dakota State)\nGrok 4.7: Scalley, Dickert, Kirby Smart (Georgia), Chesney, Curt Cignetti (Indiana)\nGemini 4 Hydrogen: Scalley, Chesney, Dickert, Smart, Morris\n\nQuestion 2, the 11 finalists (first answer):\nFirst on all four lists: Scalley. Second on all four: Dickert.\nThird: Smart (Claude, Grok, Gemini), Chesney (GPT)\nLast: Joe Harasymiak of UMass (Claude, Grok, Gemini), Spencer Danielson of Boise State (GPT)\nThe case against Scalley: he took over a team that had gone 11-2 (Claude, GPT, Gemini); even at 13-0 he needed a 34-33 win in the conference title game (Grok).\n\nThis episode is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is voted by the members of the Football Writers Association of America and announced Thursday, December 17.\n- Three tries per question is a small sample. Over the 22 answers that counted, Scalley was first in 18 and Dickert in 4.\n- Two of the 24 answers were thrown out: one broken reply, and one that named the same coach twice. Neither is shown.\n- The AIs got names, records and game results only. No polls, rankings, award lists or betting odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Records and results were collected from ESPN, head coaches from ESPN and Wikipedia, and the finalists from the FWAA's release of December 8.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #coachoftheyear #claude #chatgpt #gemini #grok #shorts",
+  "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts",
+  "description": "UMass went 0-12 last year and 6-6 this year, and its coach, Joe Harasymiak, is one of the 11 finalists for college football's Eddie Robinson Coach of the Year award. We gave four AI models the 11 finalists, their records and every game, and asked them to rank all 11. Three times each.\n\nWhere the first answers put him:\n- Claude, Grok and Gemini: 11th of 11\n- GPT: 9th, after calling the jump \"enormous\"\n- Claude's reason: a big turnaround, but 3-5 in his own conference\n- First on all four lists: Morgan Scalley, Utah, 13-0 in his first season\n\nWe also asked each AI, with no list of finalists, for its own top five from all 138 head coaches. Three tries each, 12 answers. He was in none of them.\nAsk again and it can change: on another try at the finalists, Claude ranked him fourth.\n\nThe full episode, with both questions and every ranking: https://youtu.be/bg3KyxbTDOg\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is voted by the members of the Football Writers Association of America and announced Thursday, December 17.\n- Three tries per model is a small sample. The boards show each AI's first answer unless they say otherwise.\n- The AIs got names, records and game results only. No polls, rankings, award lists or betting odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Records and results were collected from ESPN, head coaches from ESPN and Wikipedia, and the finalists from the FWAA's release of December 8.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #coachoftheyear #umass #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -11,21 +11,18 @@
     "eddie robinson award",
     "college football",
     "college football 2026",
+    "umass football",
+    "umass",
+    "joe harasymiak",
     "morgan scalley",
     "utah football",
-    "jake dickert",
-    "wake forest",
-    "kirby smart",
-    "bob chesney",
-    "ucla football",
     "claude",
     "chatgpt",
-    "gpt",
     "gemini",
     "grok",
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-12T10:00:00-06:00",
-  "comment": "Scalley, or did they miss somebody?"
+  "publishAt": "2026-12-12T16:00:00-06:00",
+  "comment": "What counts more, where you finished or where you started?"
 }
