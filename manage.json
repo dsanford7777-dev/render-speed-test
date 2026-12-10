@@ -1,9 +1,16 @@
 [
   {
     "channel": "ai",
-    "videoId": "v3-4oEsY1X4",
-    "action": "schedule",
-    "title": "Four AIs Ran a Town With No Police. 444 Crimes. More Survived. #ai #shorts",
-    "publishAt": "2026-12-26T10:00:00-06:00"
+    "videoId": "cTQ-19aE-GA",
+    "action": "thumbnail",
+    "title": "Claude's Grocer Starved With 833 Credits. He Ran the Food Store. #ai #shorts",
+    "file": "thumbs/covers/MtlGrocer.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "ogchl-JpaW0",
+    "action": "thumbnail",
+    "title": "GPT's Mayor Never Stopped to Eat. She Died on Day 3. #ai #shorts",
+    "file": "thumbs/covers/MtlMayor.jpg"
   }
 ]
