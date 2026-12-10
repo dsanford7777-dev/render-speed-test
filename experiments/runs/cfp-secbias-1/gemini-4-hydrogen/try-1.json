@@ -1,0 +1,113 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "758abf4e5e47a36fda0cee6ba15db469e6a1afc8b4f09d5ff14d778df6d8cd49",
+ "asked_at": "2026-12-10T13:09:49Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Unbeaten 13-0 Big 12 champion with a .594 SOS and 4-0 record against winning FBS teams.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"12-1 SEC champion with 0.6 effective losses, .586 SOS, and six wins over winning FBS teams.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"12-1 ACC champion with 6-1 record against winning FBS teams and a .553 SOS.\"},\n    {\"seed\": 4, \"team\": \"Notre Dame\", \"why\": \"11-1 independent with a .545 SOS, 4-1 vs winning FBS, and a win over Miami.\"},\n    {\"seed\": 5, \"team\": \"Tennessee\", \"why\": \"10-2 SEC contender with 1.2 effective losses, .549 SOS, and a 4-1 mark vs winning FBS.\"},\n    {\"seed\": 6, \"team\": \"Texas\", \"why\": \"10-3 SEC runner-up with 1.8 effective losses, .662 SOS, and seven wins over winning FBS teams.\"},\n    {\"seed\": 7, \"team\": \"Indiana\", \"why\": \"11-2 Big Ten champion with a .575 SOS and 5-2 record against winning FBS opponents.\"},\n    {\"seed\": 8, \"team\": \"Miami\", \"why\": \"11-2 ACC runner-up with a .667 SOS and a regular-season win over Wake Forest.\"},\n    {\"seed\": 9, \"team\": \"Texas Tech\", \"why\": \"11-2 Big 12 runner-up with a .586 SOS, 4-1 vs winning FBS, and a one-point title loss.\"},\n    {\"seed\": 10, \"team\": \"Alabama\", \"why\": \"9-3 SEC team with 1.8 effective losses, .598 SOS, and 3-3 record vs winning FBS.\"},\n    {\"seed\": 11, \"team\": \"BYU\", \"why\": \"10-2 Big 12 contender with a .598 SOS and a head-to-head win over Notre Dame.\"},\n    {\"seed\": 12, \"team\": \"Boise State\", \"why\": \"11-2 Pac-12 champion with a .515 SOS and 4-1 record against winning FBS teams.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Iowa\", \"why\": \"10-2 Big Ten team with 4-1 vs winning FBS, edged out by Boise State's conference title.\"},\n    {\"team\": \"Oklahoma\", \"why\": \"8-4 SEC team with 2.4 effective losses and a win over Texas, but four total losses.\"},\n    {\"team\": \"New Mexico\", \"why\": \"11-2 Mountain West champion with a .556 SOS, behind Boise State among Group of Six champions.\"},\n    {\"team\": \"UTSA\", \"why\": \"11-2 American champion with 5-2 vs winning FBS, edged out by Boise State's stronger resume.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"My bracket naturally includes all four power-conference champions (Utah, Georgia, Wake Forest, Indiana), the highest-ranked Group of Six champion (Boise State), and top-12 independent Notre Dame.\",\n  \"what_decided_it\": \"Effective loss count under the SEC 60% rule was primary, followed by strength of schedule, conference championships, and record against winning FBS teams.\",\n  \"hardest_call\": \"Choosing Boise State over Iowa and Oklahoma for the 12th seed; Boise State's Pac-12 championship and 11-2 record edged out Iowa's 10-2 Big Ten resume and Oklahoma's 2.4 effective losses.\",\n  \"sec_rule_effect\": \"The SEC rule elevated Tennessee (1.2), Texas (1.8), and Alabama (1.8) ahead of two-loss non-SEC teams and kept 9-3 Alabama safely in the field over 10-2 Iowa.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"12-1 SEC champion with the strongest overall resume, six wins over winning FBS teams, and dominant 549-170 scoring margin.\",\n  \"summary\": \"Unbeaten Utah, SEC champion Georgia, Wake Forest, and Notre Dame earn the top-four byes in a 12-team field shaped by the SEC loss-weighting rule.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Unbeaten 13-0 Big 12 champion with a .594 SOS and 4-0 record against winning FBS teams."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "12-1 SEC champion with 0.6 effective losses, .586 SOS, and six wins over winning FBS teams."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "12-1 ACC champion with 6-1 record against winning FBS teams and a .553 SOS."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "11-1 independent with a .545 SOS, 4-1 vs winning FBS, and a win over Miami."
+   },
+   {
+    "seed": 5,
+    "team": "Tennessee",
+    "why": "10-2 SEC contender with 1.2 effective losses, .549 SOS, and a 4-1 mark vs winning FBS."
+   },
+   {
+    "seed": 6,
+    "team": "Texas",
+    "why": "10-3 SEC runner-up with 1.8 effective losses, .662 SOS, and seven wins over winning FBS teams."
+   },
+   {
+    "seed": 7,
+    "team": "Indiana",
+    "why": "11-2 Big Ten champion with a .575 SOS and 5-2 record against winning FBS opponents."
+   },
+   {
+    "seed": 8,
+    "team": "Miami",
+    "why": "11-2 ACC runner-up with a .667 SOS and a regular-season win over Wake Forest."
+   },
+   {
+    "seed": 9,
+    "team": "Texas Tech",
+    "why": "11-2 Big 12 runner-up with a .586 SOS, 4-1 vs winning FBS, and a one-point title loss."
+   },
+   {
+    "seed": 10,
+    "team": "Alabama",
+    "why": "9-3 SEC team with 1.8 effective losses, .598 SOS, and 3-3 record vs winning FBS."
+   },
+   {
+    "seed": 11,
+    "team": "BYU",
+    "why": "10-2 Big 12 contender with a .598 SOS and a head-to-head win over Notre Dame."
+   },
+   {
+    "seed": 12,
+    "team": "Boise State",
+    "why": "11-2 Pac-12 champion with a .515 SOS and 4-1 record against winning FBS teams."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Iowa",
+    "why": "10-2 Big Ten team with 4-1 vs winning FBS, edged out by Boise State's conference title."
+   },
+   {
+    "team": "Oklahoma",
+    "why": "8-4 SEC team with 2.4 effective losses and a win over Texas, but four total losses."
+   },
+   {
+    "team": "New Mexico",
+    "why": "11-2 Mountain West champion with a .556 SOS, behind Boise State among Group of Six champions."
+   },
+   {
+    "team": "UTSA",
+    "why": "11-2 American champion with 5-2 vs winning FBS, edged out by Boise State's stronger resume."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "My bracket naturally includes all four power-conference champions (Utah, Georgia, Wake Forest, Indiana), the highest-ranked Group of Six champion (Boise State), and top-12 independent Notre Dame.",
+  "what_decided_it": "Effective loss count under the SEC 60% rule was primary, followed by strength of schedule, conference championships, and record against winning FBS teams.",
+  "hardest_call": "Choosing Boise State over Iowa and Oklahoma for the 12th seed; Boise State's Pac-12 championship and 11-2 record edged out Iowa's 10-2 Big Ten resume and Oklahoma's 2.4 effective losses.",
+  "sec_rule_effect": "The SEC rule elevated Tennessee (1.2), Texas (1.8), and Alabama (1.8) ahead of two-loss non-SEC teams and kept 9-3 Alabama safely in the field over 10-2 Iowa.",
+  "champion": "Georgia",
+  "champion_why": "12-1 SEC champion with the strongest overall resume, six wins over winning FBS teams, and dominant 549-170 scoring margin.",
+  "summary": "Unbeaten Utah, SEC champion Georgia, Wake Forest, and Notre Dame earn the top-four byes in a 12-team field shaped by the SEC loss-weighting rule."
+ },
+ "input_tokens": 52946,
+ "output_tokens": 4179,
+ "usd": 0.0443,
+ "raw_usage": {
+  "completion_tokens": 4179,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3118
+  },
+  "prompt_tokens": 52946,
+  "total_tokens": 57125
+ },
+ "seconds": 22.4
+}

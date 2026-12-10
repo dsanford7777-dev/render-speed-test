@@ -28,6 +28,9 @@ results alone (see conference.py and README-conference.md).
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
+A sixth, "country" (folder country-2026), is not football either: every AI builds the same made-up country, governs it
+through a crisis and scores the others, in three stages (see country.py and README-country.md).
+
 Another, "swap" (folder swap-2026): what if certain teams had played in another conference? The no-rankings pack plus
 a few "trades" of two teams' schedules; each AI replays them and builds its bracket again (see swap.py and
 README-swap.md).
@@ -93,7 +96,7 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
 SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
               "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "bowls")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country", "bowls")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -429,6 +432,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "country":
+        sys.path.insert(0, HERE)
+        import country
+        return country.run(a, sys.modules[__name__])
     if a.format == "swap":
         sys.path.insert(0, HERE)
         import swap
