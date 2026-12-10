@@ -120,7 +120,7 @@ export class ClWorld {
     this.horse = new Horse(COATS.bay, 0, "cl0", "#5a3a26"); this.horse.rider(false, false); this.horse.g.visible = false; R.add(this.horse.g);
     // the search party's horses (stock saddles), and hats as props (one lying in the wagon's shade, one held by a visitor)
     for (const [k, c] of [["cl1", COATS.grey], ["cl2", COATS.chestnut]] as const) { const h = new Horse(c, 0, k, "#6a4a30"); h.western(); h.g.visible = false; R.add(h.g); this.mounts.push(h); }
-    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#3a3a3e" : "#b89a6a", m = lam("clHat" + i, () => ({ color: col })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
+    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#7a5636" : "#b89a6a", m = lam("clHat" + i, () => ({ color: col })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
       const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.015, 24), m); brim.position.y = 0.008; g.add(brim);
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.12, 20), m); crown.position.y = 0.075; g.add(crown);
       const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.025, 20), band); bd.position.y = 0.03; g.add(bd);

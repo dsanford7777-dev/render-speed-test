@@ -146,7 +146,7 @@ const drive = (s: ShotDef, f: number, x0: number, expr: Expr, c: number[], look 
 const COTC = (): V3 => { const [cx, cz] = COTS[0]; return Rm(cx, COT.y + 0.1, cz - 0.6); };
 /** a held hat (front view): its middle in front of the chest, brim to the camera */
 const heldHat = (c: Cam, p: V3, y = 1.0): { p: V3; yaw: number; tilt: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
-  return { p: add(p, (tx / l) * 0.2, y, (tz / l) * 0.2), yaw: Math.atan2(tx, tz), tilt: PI / 2 }; };
+  return { p: add(p, (tx / l) * 0.2, y, (tz / l) * 0.2), yaw: Math.atan2(tx, tz), tilt: 1.05 }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He survived a bullet / and typhoid in the / Civil War...: three pictures of the young soldier (one face per picture, the same
@@ -283,7 +283,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(-20, 0), 2]] }; },
   // Decades later, it became Nevada's first state park.: today, the park's entrance sign set back from the paved road, a ranger
   // standing whole beside it, his hand on its corner
-  statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x + PSIGN.w / 2 + 0.7, PSIGN.z - 0.75), corner = Ds(PSIGN.x + PSIGN.w / 2 + 0.22, y0 + PSIGN.y + 0.25, PSIGN.z - 0.2);
+  statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x + PSIGN.w / 2 + 0.7, PSIGN.z - 0.75), corner = Ds(PSIGN.x + PSIGN.w / 2 + 0.05, y0 + 1.1, PSIGN.z - 0.2);
     const cam = mv(s, f, { pos: Ds(PSIGN.x + 5.4, 1.55, PSIGN.z - 10.4), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: 0.01 }, { pos: Ds(PSIGN.x + 5.3, 1.55, PSIGN.z - 9.9), look: Ds(PSIGN.x + 0.35, 1.35, PSIGN.z), fov: 46, roll: -0.01 });
     return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.3, { hw: [corner], heading: PI })],
       subjects: [["the sign", Ds(PSIGN.x, y0 + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
@@ -300,8 +300,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the memorial", add(m, 0, 1.4, 0), 0.4], ["the visitor", head(V0), 0.25]] }; },
   // The park's marker reads: In Memory of Sergeant John J. Clark.: a ranger beside the marker, his hand on its post, the
   // board's heading readable; the camera arcs round in front of it
-  marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x - MARK.w / 2 - 0.55, MARK.z - 0.45), post = Ds(MARK.x - MARK.w / 2 + 0.05, y0 + 1.0, MARK.z - 0.1);
-    const cam = mv(s, f, { pos: add(mk, 1.3, 0.35, -5.0), look: add(mk, -0.4, -0.05, 0), fov: 40, roll: 0.01 }, { pos: add(mk, -0.6, 0.35, -4.6), look: add(mk, -0.35, -0.05, 0), fov: 40, roll: -0.01 });
+  marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x + MARK.w / 2 + 0.55, MARK.z - 0.45), post = Ds(MARK.x + MARK.w / 2 - 0.05, y0 + 1.0, MARK.z - 0.1);
+    const cam = mv(s, f, { pos: add(mk, 1.5, 0.35, -6.3), look: add(mk, 0.45, -0.05, 0), fov: 46, roll: 0.01 }, { pos: add(mk, 1.0, 0.35, -5.9), look: add(mk, 0.45, -0.05, 0), fov: 46, roll: -0.01 });
     return { light: "today", dof: 0.08, focus: mk, cam, people: [P("ranger", R0, "firm", 0.5, { hw: [post], heading: PI })], subjects: [["the marker", add(mk, 0, 0.2, 0), 0.3], ["the ranger", head(R0), 0.25]] }; },
   // Would you have stayed with the wagon... or gone looking: 1915, late in the day: Clark standing beside his halted rig,
   // looking out over the desert, his face serious
@@ -312,7 +312,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the end card (a quiet one over a death): today, the visitor standing by the memorial, hat in hand, right of centre; open sky
   // on the left for the mascot, who stands still and respectful (no slap, no grin)
   end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.95, MEM.z - 0.8), u = u01(s, f);
-    const cam: Cam = { pos: add(m, 1.6 - 0.3 * u, 0.9, -6.2), look: add(m, 0.2, 1.75, 0), fov: 46, roll: 0 };
+    const cam: Cam = { pos: add(m, 0.9 - 0.3 * u, 0.9, -6.4), look: add(m, -0.6, 1.75, 0), fov: 46, roll: 0 };
     const hh = heldHat(cam, V0, 1.0), r = camRight(cam), hands: V3[] = [add(hh.p, -r[0] * 0.2, 0.02, -r[2] * 0.2), add(hh.p, r[0] * 0.2, 0.02, r[2] * 0.2)];
     return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh],
       subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
