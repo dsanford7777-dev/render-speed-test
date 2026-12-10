@@ -1,9 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "xiS2ebRvpgQ",
-    "action": "schedule",
-    "title": "Is Christmas Idol Worship? We Asked 4 AIs to Make the Case #ai #shorts",
-    "publishAt": "2026-12-19T10:00:00-06:00"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
