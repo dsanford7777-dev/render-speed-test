@@ -137,9 +137,9 @@ const RED = "#d2262a", DARK = "#1c1a24";
 const CARD = TL.TOTAL - 104;
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: 0, f1: CARD, y: 18.2, bg: AI_COL.claude },
-  { key: "rules", kind: "stamp", text: "NO ARRESTS. NO FINES.", f0: W(1, "nobody"), f1: B("sRules"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
+  { key: "rules", kind: "stamp", text: "NO ARRESTS. NO FINES.", f0: W(1, "nobody"), f1: B("sRules"), y: 30, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
   { key: "g95", kind: "stamp", text: "95 CREDITS IN ALL", f0: W(3, "7") + 6, f1: B("give7"), y: 25, rot: 2, bg: DARK, fg: "#ffffff", size: 84 },
-  { key: "h795", kind: "stamp", text: "HE HELD 795", f0: W(6, "plenty"), f1: B("plenty"), y: 25, rot: -2, bg: RED, fg: "#ffffff", size: 96 },
+  { key: "h795", kind: "stamp", text: "HE HELD 795", f0: W(6, "plenty"), f1: B("plenty"), y: 29, rot: -2, bg: RED, fg: "#ffffff", size: 96 },
   { key: "h833", kind: "stamp", text: "STILL HOLDING 833", f0: W(10, "nobody"), f1: B("meal"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 84 },
   { key: "left", kind: "stamp", text: "UNSPENT IN TOWN: 1,506", f0: W(11, "what"), f1: Math.min(B("end"), CARD), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
 ];

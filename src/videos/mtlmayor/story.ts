@@ -117,8 +117,10 @@ const CARD = TL.TOTAL - 104;
 const ITEMS: Item[] = [
   { key: "tag", kind: "tag", text: "GPT-6.1 TERRA", f0: 0, f1: CARD, y: 18.2, bg: AI_COL.gpt },
   { key: "five", kind: "stamp", text: "5 TURNS IN A ROW", f0: W(4, "work") + 4, f1: B("n2"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
-  { key: "m41", kind: "stamp", text: "41 MEALS ON THE SHELF", f0: W(4, "eat") + 6, f1: B("n3"), y: 25, rot: 2, bg: RED, fg: "#ffffff", size: 80 },
-  { key: "t1", kind: "pill", text: "TOWN 1", f0: Af("other") + 4, f1: B("lived"), y: 25.5, size: 90 },
-  { key: "goal", kind: "stamp", text: "TARGET: 1,200", f0: W(9, "68"), f1: B("short"), y: 25, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
+  { key: "m41", kind: "stamp", text: "41 MEALS ON THE SHELF", f0: W(4, "eat") + 6, f1: B("n3"), y: 32, rot: 2, bg: RED, fg: "#ffffff", size: 80 },
+  { key: "t1", kind: "pill", text: "TOWN 1", f0: Af("other") + 4, f1: B("other"), y: 25.5, size: 90 },
+  // on the doorstep shot the pill sits between the TOWN HALL sign and the door, not on the sign
+  { key: "t1b", kind: "pill", text: "TOWN 1", f0: Af("lived"), f1: B("lived"), y: 30.5, size: 90 },
+  { key: "goal", kind: "stamp", text: "TARGET: 1,200", f0: W(9, "68"), f1: B("short"), y: 31, rot: -2, bg: DARK, fg: "#ffffff", size: 84 },
 ];
 export const STORY = makeStory({ shots: SHOTS, specs: SPECS, items: ITEMS, words: TL.words(), total: TL.TOTAL, hard: ["hook"], dive: ["sTown"] });
