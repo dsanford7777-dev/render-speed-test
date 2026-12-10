@@ -1,5 +1,6 @@
 import { BannerArt, AvatarArt } from "./videos/brand/Brand";
 import { SponsorPreview, SPONSOR_PREVIEW_FRAMES } from "./videos/shared/SponsorSpot";
+import { Hires, HIRES_FRAMES } from "./videos/hires/Hires";
 import React from "react";
 import { Composition, Freeze, useCurrentFrame } from "remotion";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
@@ -88,6 +89,7 @@ const padded = (C: React.FC) => {
   return P;
 };
 const BridgeShortPadded = padded(BridgeShort);
+const HiresPadded = padded(Hires);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
 const FahrenheitPadded = padded(FahrenheitShort);
@@ -360,4 +362,6 @@ export const Root: React.FC = () => (<>
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Hires" component={Hires} durationInFrames={HIRES_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HiresPadded" component={HiresPadded} durationInFrames={HIRES_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
