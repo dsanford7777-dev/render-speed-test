@@ -1,0 +1,140 @@
+{{Short description|none}}
+'''Mathematics and artificial intelligence''' (AI) have been interrelated since the initial development of [[AI]].
+On one hand, [[mathematics]] plays a key role in AI. For example, many AI algorithms use methods relying on [[Mathematical optimization|optimization]], [[statistics]] and [[linear algebra]]. On the other hand, researchers have for decades been trying to use AI and computers to help solve [[mathematics problem]]s.
+The impact of AI has been pronounced in mathematics, where results are exactly verifiable. 2026 saw AI-assisted proofs of the [[Navier–Stokes existence and smoothness]] and [[Riemann hypothesis]] [[Millennium Prize problems]], along with the existence portion of [[Yang–Mills existence and mass gap]].
+
+== Background ==
+
+=== Mathematics in AI ===
+[[File:Gradient descent maximum likelihood.svg|thumb|AI relies on mathematical techniques such as [[gradient descent]]]]
+Many AI systems aim to approximate a set of data. This data, represented as numbers, is combined with weights using the techniques of [[linear algebra]]. The weighted data is typically non-linearized using for instance a [[sigmoid function]], before defining a [[loss function]] to minimize. The loss function is then minimized using an [[Mathematical optimization|optimization]] algorithm, for example [[gradient descent]]. This produces a set of weights which can be used to approximate the initial data.
+
+=== AI in mathematics ===
+In mathematics the goal is often to [[Mathematical proof|prove]] a statement or theorem. Large language models ([[Large language model|LLMs]]) can assist mathematicians by writing proofs or helping find mistakes in written work.<ref name="AI FPS">{{cite journal |last1=Tsoukalas |first1=George |title=Advancing Mathematics Research with AI-Driven Formal Proof Search |date=2026-06-08 |arxiv=2605.22763 |last2=Kovsharov |first2=Anton |last3=Shirobokov |first3=Sergey |last4=Surina |first4=Anja |last5=Firsching |first5=Moritz |last6=Bérczi |first6=Gergely |last7=Ruiz |first7=Francisco J. R. |last8=Suggala |first8=Arun |last9=Wagner |first9=Adam Zsolt |journal=Science |volume=394 |issue=6820 |pages=234–239 |doi=10.1126/science.aej2213 |pmid=42848891 |bibcode=2026Sci...394..234T }}</ref> LLMs can also be used to disprove conjectures or proposed theorems by finding [[counterexample]]s.<ref name="AI FPS"/> Mathematics is verifiable, because once a [[formal proof]] is written, it can be checked that every line of the proof follows from the assumptions or previous lines. Automation can be applied, by using a [[proof assistant]] such as [[Lean (proof assistant)|Lean]].<ref>{{Cite web |title=Mathematics and the formal turn |url=https://www.ams.org/journals/bull/2024-61-02/S0273-0979-2024-01832-1/viewer/ |archive-url=https://web.archive.org/web/20251024154449/https://www.ams.org/journals/bull/2024-61-02/S0273-0979-2024-01832-1/viewer/ |archive-date=2025-10-24 |access-date=2026-08-19 |website=www.ams.org |language=en}}</ref>
+
+== History ==
+After the introduction of the [[digital computer]], computers made large numerical calculations useful in physics, engineering and military research. In 1956, a significant step was made when mathematicians built a program able to prove many of the theorems from [[Bertrand Russell|Russell]] and [[Alfred North Whitehead|Whitehead]]'s [[Principia Mathematica]]. The [[Logic Theorist]], as it became known, has been dubbed "the first artificial intelligence program".<ref name="mccCrevRussNorv">{{Harvnb|McCorduck|2004|pp=123–125}}, {{Harvnb|Crevier|1993|pp=44–46}} and {{Harvnb|Russell|Norvig|2021|p=17}}</ref>
+
+During the 1960s, theoretical foundations for the field of artificial intelligence were laid.<ref>{{Cite book |last=Nilsson |first=Nils J. |url=https://www.cambridge.org/core/books/quest-for-artificial-intelligence/32C727961B24223BBB1B3511F44F343E |title=The Quest for Artificial Intelligence |date=2009 |publisher=Cambridge University Press |isbn=978-0-521-11639-8 |location=Cambridge}}</ref> A decade later, computers began to be used in [[computer-assisted proofs]].<ref>{{Cite web |title=Celebrating the Four Color Theorem {{!}} College of Liberal Arts & Sciences {{!}} Illinois |url=https://las.illinois.edu/news/2017-10-18/celebrating-four-color-theorem |access-date=2026-08-16 |website=las.illinois.edu |language=en}}</ref> 
+
+In 2017, [[Transformer (deep learning)|transformer]] architecture, a key component in modern LLMs, was developed using mathematics.<ref name="2017_Attention_Is_All_You_Need">{{cite conference |last1=Vaswani |first1=Ashish |author1-link=Ashish Vaswani |last2=Shazeer |first2=Noam |author2-link=Noam Shazeer |last3=Parmar |first3=Niki |last4=Uszkoreit |first4=Jakob |last5=Jones |first5=Llion |last6=Gomez |first6=Aidan N |author6-link=Aidan Gomez |last7=Kaiser |first7=Łukasz |last8=Polosukhin |first8=Illia |date=Dec 2017 |title=Attention is All you Need |url=https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf |series=Advances in Neural Information Processing Systems |publisher=Curran Associates, Inc. |volume=30 |arxiv=1706.03762 |editor=I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett |book-title=[[Conference on Neural Information Processing Systems|31st Conference on Neural Information Processing Systems (NIPS)]]}}</ref> In 2021, [[Google DeepMind|DeepMind]]'s AI enabled researchers to identify patterns in mathematics which had remained elusive to humans.<ref>{{Cite journal |last=Castelvecchi |first=Davide |date=2021-12-01 |title=DeepMind's AI helps untangle the mathematics of knots |url=https://www.nature.com/articles/d41586-021-03593-1 |journal=Nature |language=en |volume=600 |issue=7888 |pages=202 |doi=10.1038/d41586-021-03593-1 |pmid=34853424 |bibcode=2021Natur.600..202C |url-access=subscription }}</ref> Google then launched [[AlphaGeometry]] in 2024, which was able to use artificial intelligence to solve advanced problems in Euclidean geometry.<ref>{{cite web |last1=Roberts |first1=Siobhan |date=17 January 2024 |title=A.I.'s Latest Challenge: the Math Olympics |url=https://www.nytimes.com/2024/01/17/science/ai-computers-mathematics-olympiad.html |access-date=26 January 2024 |website=The New York Times}}</ref>
+
+Several frontier AI companies, notably [[OpenAI]], train their upcoming models on advanced open research problems in mathematics.<ref>{{Citation |title=openai/math |date=2026-10-08 |url=https://github.com/openai/math |access-date=2026-10-08 |publisher=OpenAI}}</ref> Following OpenAI's claim of a solution to the [[Navier–Stokes existence and smoothness|Navier-Stokes]] [[Millennium Prize Problems|Millennium Prize problem]], it partnered with the independent Advisory Group on Mathematics and Artificial Intelligence to "advise AI companies on their interactions with mathematical research and with the mathematical community, including the responsible presentation and release of mathematical results."<ref>{{Cite web |title=agmai.org |url=https://agmai.org/ |access-date=2026-10-08 |website=agmai.org |language=en}}</ref> The advisory group urged AI companies to stop testing their models on open mathematics problems.<ref>{{Cite web |date=2026-09-29 |title=general-sep29 |url=https://agmai.org/general-sep29/ |access-date=2026-10-08 |website=agmai.org |language=en}}</ref>
+
+== Present ==
+{{Main|List of mathematical discoveries made with artificial intelligence}}
+
+Up until roughly 2024, large language models (LLMs) were poor at advanced mathematics.<ref>{{Cite web |last=Werner |first=John |date=2024-10-07 |title=AI Is Usually Bad At Math. Here's Why It Matters |url=https://www.forbes.com/sites/johnwerner/2024/10/07/ai-is-usually-bad-at-math-heres-what-will-happen-if-it-gets-better/ |access-date=2026-08-16 |website=Forbes |language=en}}</ref> Since then, LLMs from major companies have made significant strides in mathematics, heralding an "AI Revolution in Math".<ref>{{Cite web |last=Kakaes |first=Konstantin |date=2026-04-13 |title=The AI Revolution in Math Has Arrived |url=https://www.quantamagazine.org/the-ai-revolution-in-math-has-arrived-20260413/ |access-date=2026-08-16 |website=Quanta Magazine |language=en}}</ref><ref>{{Cite web |last=Kakaes |first=Konstantin |date=2026-08-03 |title=Why the Legendary Erdős Problems Are Falling to AI |url=https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/ |access-date=2026-08-16 |website=Quanta Magazine |language=en}}</ref> Some of the most significant breakthroughs are summarized in the following table. 
+{| class="wikitable"
+|+Selected Breakthroughs made with AI in mathematics
+!Date solved
+!Problem
+!Comments
+!Model
+|-
+|April 24, 2026
+|Erdös primitive sets #1196
+|
+|Internal model, OpenAI
+|-
+|May 20, 2026
+|[[Erdős unit distance conjecture]]
+|An internal model at OpenAI disproved Erdös' conjecture that  <math>g(n) = O(n^{1+\epsilon}),</math> where  
+<math>g(n) </math> is the number of pairs of points in a set of <math>n</math> points which are a unit distance from each other.
+|Internal model, OpenAI
+|-
+|July 14, 2026
+|[[Cycle double cover]]
+| For any graph without bridges — edges whose removal would disconnect it — can you find a collection of cycles such that each edge is contained in exactly two of those cycles? 50 years open.
+|Internal model, OpenAI
+|-
+|July 20, 2026
+|[[Jacobian conjecture]]
+|Claude Fable 5 found a counterexample to the Jacobian conjecture for <math>n>2</math>. This conjecture had been open for more than 80 years. The result was published in a tweet on [[X (social network)|X]]. 
+|Fable 5 
+|-
+|August 1, 2026
+|Existence of [[Non-sofic group|non-sofic groups]]
+|OpenAI announced the construction of a non-sofic countable discrete group.<ref>{{cite web |date=2026-08-01 |title=Ten advances in mathematics and theoretical computer science |url=https://openai.com/index/ten-advances-in-mathematics/ |access-date=2026-08-02 |website=[[OpenAI]] |language=en-US}}</ref><ref>{{Cite news |last=Sparkes |first=Matthew |date=2026-08-03 |title=OpenAI announces solutions to 10 longstanding maths problems |url=https://www.newscientist.com/article/2582793-openai-announces-solutions-to-10-longstanding-maths-problems/ |url-status=live |archive-url=https://web.archive.org/web/20260803211956/https://www.newscientist.com/article/2582793-openai-announces-solutions-to-10-longstanding-maths-problems/ |archive-date=2026-08-03 |access-date=2026-08-04 |work=[[New Scientist]] |language=}}</ref>
+|Internal version of Astra
+|-
+|September 8, 2026
+|[[Navier–Stokes existence and smoothness problem]] (unverified)
+|OpenAI announced an unbounded counterexample to the existence and smoothness of the Navier–Stokes equations.<ref>{{Cite web |date=2026-09-06 |title=On the Navier–Stokes Millennium Prize Problem |url=https://openai.com/index/navier-stokes-solution/ |access-date=2026-09-09 |website=OpenAI |language=en-US}}</ref> The claim has not currently been verified by external mathematicians.<ref>{{Cite web
+ |date=2026-09-08
+ |title=OpenAI says it cracked 90-year-old maths problem in 88 hours
+ |url=https://www.bbc.co.uk/news/articles/cy7zygy3rl2o
+ |archive-url=https://web.archive.org/web/20260909073852/https://www.bbc.co.uk/news/articles/cy7zygy3rl2o
+ |archive-date=2026-09-09
+ |access-date=2026-09-09
+ |website=BBC News
+ |language=en-GB
+}}</ref>
+|Internal OpenAI frontier model
+|-
+|October 6, 2026
+|[[OpenAI bulk release of mathematical papers|372 problems that OpenAI had tested its internal frontier model on]] (unverified)
+|OpenAI published 722 papers in a [[GitHub]] repository across a range of fields.<ref>{{Cite web |first1=Peter |last1=Hall |first2=Joseph |last2=Howlett |title=The most exciting claims from OpenAI's heap of new proofs |url=https://www.scientificamerican.com/article/the-most-exciting-claims-from-openais-heap-of-new-proofs/ |access-date=2026-10-11 |website=Scientific American |language=en}}</ref>
+|Internal OpenAI frontier model
+|-
+|November 20, 2026
+|[[Riemann hypothesis]]
+|A researcher at Anthropic, [[Levent Alpöge]], developed [[Alpöge's proof of the Riemann hypothesis|a proof of the Riemann hypothesis]] using Claude.<ref>{{Cite web |last=Hart |first=Robert |date=2026-11-20 |title=Anthropic mathematician claims to have solved prestigious Millennium Prize problem with Claude |url=https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem |access-date=2026-11-21 |website=The Verge |language=en-US}}</ref> The formal proof in [[Lean (proof assistant)|Lean]] consists of nearly 17.4 million lines of code. Only the formal proof has been released, which the Lean community considers verified.<ref>{{Cite web |last=communities |first=Lean and Mathlib |date=2026-11-21 |title=Lean verification of the Riemann Hypothesis |url=https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ |access-date=2026-11-21 |website=Lean community blog |language=en}}</ref><ref>{{Cite web |title=RH Lean proof: verification files |url=https://math.mit.edu/~drew/grh/ |access-date=2026-11-21 |website=math.mit.edu}}</ref>
+|Internal version of Claude
+|}[[File:FrontierMath Tier 4 (v2).png|thumb|Peak LLM performance on FrontierMath AI benchmark]]
+
+== Discussion ==
+Concerns have been raised that the importance of the problems solved by AI in mathematics is overstated, and that the companies publishing these results are using the proofs as advertising for their models.<ref>{{Cite web |last=Hart |first=Robert |date=2026-08-11 |title=The AI takeover of mathematics has begun |url=https://www.theverge.com/ai-artificial-intelligence/977273/the-ai-takeover-of-mathematics-has-begun |access-date=2026-08-16 |website=The Verge |language=en-US |url-access=subscription}}</ref> There is also the question of attribution when AI makes a mathematical discovery.<ref>{{Cite web |last=Lee |first=Melissa |date=2026-08-09 |title=Generative AI has changed mathematics forever. Where to from here? |url=https://theconversation.com/generative-ai-has-changed-mathematics-forever-where-to-from-here-288954 |access-date=2026-08-16 |website=The Conversation |language=en-US}}</ref> Furthermore, the prohibitive price of the best AI models can potentially restrict mathematical research to elite institutions.<ref>{{Cite web |title='Brutal' math test stumps AI but not human experts |url=https://www.science.org/content/article/brutal-math-test-stumps-ai-not-human-experts |access-date=2026-08-16 |website=www.science.org |language=en}}</ref> To address some of these issues, several mathematicians have signed the 2026 [[Leiden Declaration on Artificial Intelligence and Mathematics]], calling on mathematicians, professional organizations, and policymakers to disclose the use of AI, uphold [[peer review]], and protect the openness and values of the discipline.<ref>{{Cite web |last=Hsu |first=Jeremy |date=2026-06-02 |title=Mathematicians warn of AI threats to profession as industry encroaches |url=https://arstechnica.com/tech-policy/2026/06/mathematicians-warn-of-ai-threats-to-profession-as-industry-encroaches/ |access-date=2026-06-08 |website=Ars Technica |language=en}}</ref>
+
+Mathematician [[Terence Tao]] has argued that AI will change the way mathematics is done in the future.<ref>{{Cite web |date=2026-08-13 |title=Watch: Fields Medalist Terence Tao on Artificial Intelligence and Why We Do Math |url=https://www.simonsfoundation.org/2026/08/13/fields-medalist-terence-tao-on-artificial-intelligence-and-why-we-do-math/ |access-date=2026-08-16 |website=Simons Foundation |language=en-US}}</ref> He has argued that AI will generate proofs that are verifiable by proof assistants yet indigestible to humans, and that the role of the mathematician will therefore have to involve greater emphasis on digesting and disseminating proofs.<ref>{{cite arXiv |last=Tao |first=Terence |title=Mathematics in the age of AI |date=2026-08-17 |class=math.HO |eprint=2608.16753}}</ref>
+
+==AI systems for mathematics==
+{{div col|colwidth=22em}}
+* [[AlphaDev]]
+* [[AlphaEvolve]]
+* [[AlphaGeometry]]
+* [[Google DeepMind#AlphaProof|AlphaProof]]
+* [[AlphaTensor]]
+* [[DeepSeek#List of models|DeepSeek-Prover]]
+* [[Ramanujan machine]]
+{{div col end}}
+
+== See also ==
+{{div col|colwidth=20em}}
+* [[Automated theorem proving]]
+* [[Computer-assisted proof]]
+* [[Numerical Analysis]]
+* [[OpenAI bulk release of mathematical papers]]
+* [[Proof assistant]]
+{{div col end}}
+
+== References ==
+<references />
+
+
+== Sources ==
+{{refbegin}}
+* {{Crevier 1993}}
+* {{McCorduck 2004}}
+* {{Cite book
+| first1 = Stuart J. | last1 = Russell | author1-link = Stuart J. Russell
+| first2 = Peter.    | last2 = Norvig  | author2-link = Peter Norvig
+| title=[[Artificial Intelligence: A Modern Approach]]
+| year = 2021
+| edition = 4th 
+| isbn = 9780134610993 
+| lccn = 20190474
+| publisher = Pearson | location = Hoboken New Jersey}}
+{{refend}}
+
+{{Mathematics and artificial intelligence}}
+{{Industrial and applied mathematics}}
+{{Applications of artificial intelligence}}
+
+[[Category:2020s in science]]
+[[Category:2020s in artificial intelligence]]
+[[Category:Applications of artificial intelligence]]
+[[Category:Artificial intelligence]]
+[[Category:Automated reasoning]]
+[[Category:Mathematical logic]]
+[[Category:Artificial intelligence in mathematics|*]]

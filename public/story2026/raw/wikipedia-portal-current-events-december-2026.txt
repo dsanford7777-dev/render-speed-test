@@ -1,0 +1,21 @@
+{{Events by month|2026|prefix=Portal:Current events/}}
+'''[[December]]''' '''[[2026]]''' is the twelfth and final month of the current common year. The month, which began on a [[Tuesday]], will end on a [[Thursday]] after 31 days. It is the current month. <!-- December 2026 ends globally at 12:00 UTC on January 1, 2027. -->
+
+== [[Portal:Current events]] ==
+<!-- {{subst:This is an archive|December|2026}} (THIS LINE IS UNCOMMENTED ON January 1, 2027, WHEN December 2026 IS ARCHIVED) -->
+<div style="display: flex; flex-flow: row wrap; margin: 0 -5px;">
+<div style="flex: 100 1 200px; margin: 0 5px;">
+{{Portal:Current events/Month Inclusion|2026 December}}<!-- NOTE: This part of the portal expands rightwards to accommodate the body copy within it. DO NOT REMOVE THIS COMMENT, REGARDLESS OF DATE -->
+</div>
+<div style="flex: 1 100 250px; margin: 0 5px;">
+{{Portal:Current events/December 2026/Calendar}}
+{{Portal:Current events/Sidebar}}
+</div>
+</div>
+
+{{commons category|December 2026}}
+{{events by month links|year=2026|prefix=Portal:Current events/}}
+
+[[Category:December|2026]]
+[[Category:2026|*2026-12]]
+[[Category:Months in the 2020s|*2026-12]]
