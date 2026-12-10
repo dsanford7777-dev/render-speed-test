@@ -100,7 +100,7 @@ const SPECS: Record<string, Spec> = {
   q: (s, f) => COACHES(s, f, [SABAN, "set"], [CLEC, "grin"], -1),
   no: (s, f) => DESK(s, f, { "ai:claude": "stern", "ai:gpt": "stern", "ai:grok": "grin", "ai:gemini": "stern" }, 1, W(8, "no")),
   // the last shot: Saban to the right of where the subscribe card's character walks in
-  vote: (s, f) => aside(COACH(s, f, SABAN, 6, "smile", 1, -1)),
+  vote: (s, f) => aside(COACH(s, f, SABAN, 6, "smile", 1, -1), 0.3),
 };
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
 const B = (g: string) => STORY.SHOTS.find((x) => x.g === g)!.b;

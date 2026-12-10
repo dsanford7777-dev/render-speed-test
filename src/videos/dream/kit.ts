@@ -73,7 +73,7 @@ const deskPeople = (expr: Partial<Record<string, Expr>> = {}, look: Partial<Reco
 /** all four at the desk */
 export const desk = (video: string) => (s: ShotDef, f: number, expr: Partial<Record<string, Expr>> = {}, side = 1, kAt = -1, x: X = {}): St3 => ({ ...base(video), dof: 0.002, shadowR: 40,
   focus: [D.x, 1.9, D.z], people: deskPeople(expr),
-  cam: kick(mv(s, f, { pos: [D.x + 0.5 * side, 2.0, D.z - 11.2], look: [D.x, 1.3, D.z], fov: 40, roll: 0.02 * side }, { pos: [D.x - 0.2 * side, 1.95, D.z - 10.7], look: [D.x, 1.3, D.z], fov: 40, roll: -0.01 * side }), f, kAt, 0.8), ...x });
+  cam: kick(mv(s, f, { pos: [D.x + 0.4 * side, 2.0, D.z - 12.2], look: [D.x, 1.3, D.z], fov: 42, roll: 0.015 * side }, { pos: [D.x - 0.2 * side, 1.95, D.z - 11.7], look: [D.x, 1.3, D.z], fov: 42, roll: -0.01 * side }), f, kAt, 0.8), ...x });
 /** one AI at the desk, a snap in; the others stay in their places (out of frame or soft) */
 export const host = (video: string) => (s: ShotDef, f: number, who: string, expr: Expr, side = 1, kAt = -1, look = 0, x: X = {}): St3 => {
   const i = HOSTS.indexOf(who), p = D.spots[i], c = snap(add(p, 0.35 * side, 1.45, -4.2), add(p, 0, 1.3, 0), f, s.a, { fov: 42, roll: 0.03 * side }, 1.5, 6);
