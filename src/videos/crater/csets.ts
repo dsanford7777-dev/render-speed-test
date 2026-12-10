@@ -151,7 +151,7 @@ export function buildFarm(): FarmSet {
       BLOCKS.push([bx - w2 - 0.4, bx + w2 + 0.4, z0 - 0.4, z1 + 0.4]); } }
   { const { x, z, w, h, y } = TSIGN; for (const sx of [-1, 1]) ob.add(B(x + sx * (w / 2 - 0.2) - 0.09, groundY(x, z) - 0.3, z - 0.09, x + sx * (w / 2 - 0.2) + 0.09, y + h / 2 + 0.15, z + 0.09), post);
     ob.add(B(x - w / 2 - 0.08, y - h / 2 - 0.08, z + 0.03, x + w / 2 + 0.08, y + h / 2 + 0.08, z + 0.1), post);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z); old.add(sg); }
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.11); old.add(sg); }
 
   // ---- the two rival washing plants: a two-storey plank mill with a gable roof, an inclined conveyor gallery up to its
   // gable, a brick stack, heaps of washed gravel (round mounds), its company's sign; plant 1 has a sorting table in front
@@ -224,12 +224,14 @@ export function buildFarm(): FarmSet {
   { const pb = new Batch(), { x, z, w, h, y } = PSIGN, brown = M("crParkBrown", "#5a3e2a");
     for (const sx of [-1, 1]) pb.add(B(x + sx * (w / 2 - 0.25) - 0.12, groundY(x, z) - 0.3, z - 0.12, x + sx * (w / 2 - 0.25) + 0.12, y + h / 2 + 0.2, z + 0.12), brown);
     pb.add(B(x - w / 2 - 0.1, y - h / 2 - 0.1, z + 0.04, x + w / 2 + 0.1, y + h / 2 + 0.1, z + 0.14), brown);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("CRATER OF DIAMONDS", "STATE PARK", "#6a4a30", "#f2e8c8", 1536, 500) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z); park.add(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("CRATER OF DIAMONDS", "STATE PARK", "#6a4a30", "#f2e8c8", 1536, 500) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.14); park.add(sg);
     // the booth: a small hut, a counter window toward the road (-z), a pitched roof
     const bx = BOOTH.x, bz = BOOTH.z, bw = 1.4, bd = 1.3;
     pb.add(B(bx - bw, groundY(bx, bz) - 0.2, bz, bx + bw, 2.5, bz + 2 * bd), white);
     pb.add(B(bx - 1.0, 1.0, bz - 0.06, bx + 1.0, 2.1, bz - 0.02), dark);
     pb.add(B(bx - 1.15, 0.95, bz - 0.5, bx + 1.15, 1.02, bz), wood);
+    // the counter's front panel: the ranger stands behind it, in the window
+    pb.add(B(bx - 1.15, groundY(bx, bz) - 0.2, bz - 0.5, bx + 1.15, 0.95, bz - 0.44), white);
     gableX(pb, bx - bw, bx + bw, bz, bz + 2 * bd, 2.5, 0.9, 0.25, M("crBoothRoof", "#3e5a44"));
     for (const sx of [-1, 1]) gableEndX(pb, bx + sx * bw, bz, bz + 2 * bd, 2.5, 0.9, white);
     pb.build(park, true); BLOCKS.push([bx - bw - 0.3, bx + bw + 0.3, bz - 0.55, bz + 2 * bd + 0.3]); }

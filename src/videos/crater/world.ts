@@ -5,7 +5,7 @@
 // sparkle), the tools (shovels, a sieve, a bucket), paper cards (the ledger, the report, a ticket), the fire (flame cards,
 // smoke, orange lights, glowing windows), the plants' state (whole, burnt, closed).
 import * as THREE from "three";
-import { V, Kit } from "../bridge/build";
+import { V, Kit, lam } from "../bridge/build";
 import { Pen, bodyFront, bodySide, fxContact, Outfit } from "../bridge/toon";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
@@ -32,7 +32,7 @@ const LP: Record<Light, LightPreset> = {
   // today: the same field, a touch cooler and brighter
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.72, 0.78, 1.0], shade: [0.3, 0.32, 0.44], lift: [0.06, 0.07, 0.12], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.55, sunI: 0.7, sunCol: "#9fb4e8", sky: "#5a6aa0", ground: "#3a3446", fog: "#3a4470" },
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.5, 0.55, 0.8], shade: [0.22, 0.24, 0.36], lift: [0.05, 0.06, 0.1], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.36, sunI: 0.45, sunCol: "#9fb4e8", sky: "#5a6aa0", ground: "#3a3446", fog: "#3a4470" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -85,7 +85,7 @@ export const OUT: Record<string, Who> = {
   // visitors today: a father in an orange shirt and straw hat, a girl in purple, a mother in teal
   dad: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true, hair: "#5a4030" } as Outfit, 1001, "dad"),
   kid: who({ jacket: "#8a4ab0", pants: "#3a4a6a", boots: "#e8e0d0", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4428", buttons: "#8a4ab0", skin: "#f2d2b0", build: "kid" } as Outfit, 1002, "kid"),
-  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#2a1e18", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
+  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", hair: "#6a3a22", dress: "#2a8a7a", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
   vis2: who({ jacket: "#d8c040", pants: "#5a5a6a", boots: "#4a3a2a", hat: "cap", cap: "#2a5a3a", buttons: "#d8c040", skin: "#c89068", hair: "#2a1e18" } as Outfit, 1004, "vis2"),
   man: who(SUIT("#5a5a5a"), 999, "man"),
 };
@@ -200,9 +200,11 @@ export class CrWorld {
     // ---------------- the sets ----------------
     this.farm.group.visible = set === "farm"; this.room.group.visible = set === "room";
     if (set === "farm") { this.grass.update(cam); const F = this.farm;
+      // at night the grass and the ground take the moonlight (their vertex colours are day colours)
+      for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#4a5678" : "#ffffff");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
       F.park.visible = light === "today"; F.old.visible = light !== "today";
-      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(1.6 * st.glow + 0.16, 0.75 * st.glow + 0.19, 0.2 * st.glow + 0.22) : new THREE.Color("#2a3038")); if (P.closed) P.closed.visible = !!st.closed; }); }
+      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(1.9 * st.glow + 0.16, 0.62 * st.glow + 0.14, 0.08 * st.glow + 0.12) : new THREE.Color("#2a3038")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
