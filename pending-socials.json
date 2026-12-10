@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZO3leXY_GWk",
+    "release": "Picks-20261210-1557",
+    "asset": "Picks.mp4",
+    "publishAt": "2026-12-16T16:00:00Z",
+    "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts",
+    "caption": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai\n\nWe gave four AI models the whole 2026 college football season and the real 12-team playoff bracket, and asked them to pick the winner and the score of all 11 games before a single one is played. Each AI also said how sure it was (50 to 100).\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
