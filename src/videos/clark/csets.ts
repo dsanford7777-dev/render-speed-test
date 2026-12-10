@@ -85,7 +85,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
-export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8]];
+export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - ROAD.z) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
@@ -108,7 +108,14 @@ export function buildDesert(): DesertSet {
     for (let i = 0; i < 2600; i++) { const x = -60 + rr(i * 1.7 + 9) * 120, z = -40 + rr(i * 2.9 + 4) * 80;
       if (rockH(x, z) > 0.02 || Math.abs(z - ROAD.z) < ROAD.hw + 0.6) continue; const s = 0.03 + 0.09 * rr(i * 3.3) * rr(i * 5.1);
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
-    facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); }
+    // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
+    // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    for (let i = 0; i < 30000; i++) { const x = -285 + rr(i * 4.7 + 2) * 460, z = -46 + rr(i * 6.1 + 3) * 62, k = rr(i * 8.3 + 5);
+      if (rockH(x, z) > 0.02 || Math.abs(z - ROAD.z) < 1.3) continue;
+      const s = 0.05 + 0.34 * k * k; if (s > 0.09 && (Math.abs(z - ROAD.z) < ROAD.hw + 1 || keep.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r))) continue;
+      fl.push({ g: rockGeo(s, i + 7000, 0, 0.45 + 0.2 * rr(i * 2.1)), m: M4(x, floorY(x, z) - s * 0.18, z, rr(i * 1.9) * 6, 1), tint: 0.5 + 0.45 * rr(i * 9.7) }); }
+    facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);
   { const tb = new Batch(), post = M("clPost", "#4a3020"), conc = M("clConc", "#d8d2c6"), brk = lam("clBrick", () => ({ map: rep(brick(), 1, 2), color: "#b8644a" })), stone = M("clSignStone", "#a8764e");
@@ -153,9 +160,9 @@ export function buildRoom(): RoomSet {
     const wt = windowTex().clone(); wt.needsUpdate = true;
     const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
-  // ---- the army office: buff walls, a tall window (screen left), bare walls ----
+  // ---- the army office: buff walls, bare walls ----
   { const R = dress.office, rb = new Batch(); walls(rb, M("clOfWall", "#c8bc98"), M("clOfCeil", "#e8e0cc"));
-    windowAt(R, rb, 2.9);
+    // (no window: in the enlist framing it sat cut by the left edge of the frame)
     // (no desk: in every framing it sat cut by the right edge of the frame)
     void DESK; void oak; void darkOak;
     rb.build(R, true); }
