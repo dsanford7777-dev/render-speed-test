@@ -178,6 +178,7 @@ const lwY = (lp: V3, yaw: number, x: number, y: number, z: number): V3 => add(lp
 // ---------------- the deep ----------------
 /** the wreck's parts (world): the nose, the middle, a nacelle stub where an engine tore off, the fallen fin */
 const WR_NOSE: V3 = Dp(0.9, WRECK_AXIS + 0.2, 14.5), WR_MID: V3 = Dp(0, WRECK_AXIS + 1.2, 0), WR_STUB: V3 = Dp(6.9, WRECK_AXIS - 0.55, 1.4), WR_WING: V3 = Dp(4.6, WRECK_AXIS - 0.32, 0.4), WR_FIN: V3 = Dp(7.1, bedY(7.1, -13.5) + 0.4, -13.8);
+const WR_ENG3: V3 = Dp(-6.5, WRECK_AXIS - 0.4, 5.3); // the one engine still on the wreck (engine 3, on the left wing seen from the nose), at its prop
 const MUSSEL: St3["wreck"] = { skin: "mussel", finDown: true }, Y2001: St3["wreck"] = { skin: "silt", finDown: false };
 
 // ---------------- St. Thomas, today; the 1948 shore ----------------
@@ -198,7 +199,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // There's a B-29 bomber at the bottom of Lake Mead...: today, from high off its nose on the left, the whole crusted plane on
   // the silt above the captions: the glazed nose, the long fuselage, the long straight wings, the fallen fin by the tail
   hook: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-    cam: move({ pos: Dp(-26.5, 23, 29.5), look: Dp(-3, 0.5, 3), fov: 64, roll: 0.02 }, { pos: Dp(-25.8, 22.5, 28.8), look: Dp(-3, 0.5, 3), fov: 64, roll: -0.01 }, f, 0, s.b),
+    cam: move({ pos: Dp(-31.5, 26, 34.5), look: Dp(-1.5, 0.5, 1.5), fov: 64, roll: 0.02 }, { pos: Dp(-30.8, 25.5, 33.8), look: Dp(-1.5, 0.5, 1.5), fov: 64, roll: -0.01 }, f, 0, s.b),
     subjects: [["the bomber", WR_MID, 4]] }),
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
   rafts: (s, f) => { const m = RM();
@@ -332,11 +333,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   shallow: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
     cam: mv(s, f, { pos: Dp(31, 26, -39), look: Dp(5, -1, -3), fov: 68, roll: -0.02 }, { pos: Dp(30.3, 25.5, -38.2), look: Dp(5, -1, -3), fov: 68, roll: 0.02 }),
     subjects: [["the bomber", WR_MID, 4]] }),
-  // Tons of invasive mussels cover it...: close across the fuselage's crusted back from over the right wing root, its round top
-  // against the water above (the label over the water, clear of it)
-  mussels: (s, f) => ({ light: "shallow", dof: 0.2, focus: Dp(0, WRECK_AXIS + 1.4, 2), wreck: MUSSEL,
-    cam: mv(s, f, { pos: Dp(2.3, WRECK_AXIS + 1.85, 2.6), look: Dp(-0.6, WRECK_AXIS + 1.15, 2.2), fov: 50, roll: 0.03 }, { pos: Dp(2.22, WRECK_AXIS + 1.82, 2.55), look: Dp(-0.6, WRECK_AXIS + 1.15, 2.2), fov: 50, roll: -0.02 }),
-    subjects: [["the crust", Dp(0.8, WRECK_AXIS + 1.25, 2.2), 0.8]] }),
+  // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
+  // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
+  mussels: (s, f) => ({ light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
+    cam: mv(s, f, { pos: add(WR_ENG3, -4.4, 2.9, 7.0), look: add(WR_ENG3, 0.6, -0.9, 0.2), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -4.2, 2.8, 6.7), look: add(WR_ENG3, 0.6, -0.9, 0.2), fov: 50, roll: -0.02 }),
+    subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from above, the tall fin lying flat on the silt beside the bare tail
   fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL,
     cam: mv(s, f, { pos: Dp(-10, 16, -12.5), look: Dp(4.2, 0, -12.8), fov: 54, roll: 0.0 }, { pos: Dp(-9.5, 15.4, -12.5), look: Dp(4.2, 0, -12.8), fov: 54, roll: 0.0 }),

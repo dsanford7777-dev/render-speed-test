@@ -70,21 +70,26 @@ export const musselTex = () => ctex("lmMussel3", 1024, 1024, (g, r) => {
 });
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
 
-/** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube) */
+/** triplanar sampling of the material's map in the mesh's own frame (shells never smeared along a tube), with a sharp blend
+ *  between the planes (Lake Mead review 2: a soft one laid two shell patterns over each other, doubled and see-through) */
 const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { const tag = m as unknown as { _tri?: boolean }; if (tag._tri) return m; tag._tri = true; const prev = m.onBeforeCompile; // the material is shared by both planes: patch it once
   m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
     // declarations prepended once (the shared tone patch may repeat <common>)
     sh.vertexShader = "varying vec3 vB29P; varying vec3 vB29N;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvB29P = position; vB29N = normal;");
     sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
-  vec3 tb = pow(abs(normalize(vB29N)), vec3(4.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
+  vec3 tb = pow(abs(normalize(vB29N)), vec3(10.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
   vec4 tt = texture2D(map, vB29P.zy * s) * tb.x + texture2D(map, vB29P.xz * s) * tb.y + texture2D(map, vB29P.xy * s) * tb.z;
   diffuseColor.rgb *= mix(vec3(1.0), tt.rgb * 1.5, uMus);
-#endif`);
+#endif`).replace("#include <opaque_fragment>", `{ float lo = dot(outgoingLight, vec3(0.3, 0.59, 0.11)), ld = max(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)), 1e-3);
+  outgoingLight = mix(outgoingLight, max(diffuseColor.rgb * (lo / ld), diffuseColor.rgb * 0.55), uMus * 0.8); } // the crust's own colour in the shade too (Lake Mead review 2: shaded sides read as bare blue-grey metal)
+#include <opaque_fragment>`);
     sh.uniforms.uMus = U_MUS;
   };
   m.customProgramCacheKey = () => key; return m;
 };
 const U_MUS = { value: 0 };
+/** the crust on the small engine parts (no vertex colours): the same shells, the same triplanar mapping */
+const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex() })) as THREE.MeshLambertMaterial, 2.2, "lmCrustTri");
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
@@ -116,7 +121,7 @@ export class B29 {
   private mat: THREE.MeshLambertMaterial;
   constructor() {
     this.g.add(this.body);
-    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmSkinTri3");
+    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 2.2, "lmSkinTri5");
     void blank;
     const add = (geo: THREE.BufferGeometry, par: THREE.Object3D = this.body, ag = false) => { const sets = paintSets(geo, ag), m = new THREE.Mesh(geo, this.mat); m.castShadow = m.receiveShadow = true; par.add(m); this.parts.push({ mesh: m, sets }); return m; };
     add(loft(FUSE, 24, true, false), this.body, true);
@@ -181,6 +186,9 @@ export class B29 {
   skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; }
     for (const d of this.decals) { const onFin = d.parent === this.fin && d.position.z > 0; d.visible = k !== "mussel" || onFin; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : k === "mussel" ? 0.7 : 1); }
     U_MUS.value = k === "mussel" ? 1 : 0;
+    // the props, hubs and engine faces crusted too (Lake Mead review 2: clean black blades with yellow tips on a 70-year wreck)
+    for (const E of this.engs) E.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.material === this.mat || (m.material as THREE.Material).transparent) return;
+      if (!m.userData.own) m.userData.own = m.material; m.material = k === "mussel" ? CRUST_M() : m.userData.own; });
     // the glazing: clear in 1948, murky under silt in 2001, crusted over today
     const gm = GLAZE_M() as THREE.MeshLambertMaterial; gm.color.set(k === "metal" ? "#ffffff" : k === "silt" ? "#7a7a6a" : "#4a4038"); gm.emissive.set(k === "metal" ? "#1a2a36" : "#000000"); }
   pose(q: PlanePose, t: number) {
