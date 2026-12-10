@@ -152,4 +152,10 @@ idx = json.load(open(os.path.join(d, "out", "index.json")))
 ok(len(idx["fronts"]) == 16 and idx["dry_run"] and idx["cost_usd"] is None, "16 fronts for 4 models")
 ok(os.path.isfile(os.path.join(d, "out", "grok-vs-claude", "summary.json")), "one folder per front")
 
+# 10. a short test plays only the first days, on the same dice
+d = tempfile.mkdtemp()
+s1 = T.play(SC, CAST, 7, d, dry={"british": "dove", "german": "dove"}, progress=lambda m: None, days=1)
+ok(s1["calls"] == 60 and s1["days_played"] == 1 and s1["days"] == 3, "days=1 plays 60 moves")
+ok(T.Front(SC, CAST, 7, days=1).fate == T.Front(SC, CAST, 7).fate, "a short test uses the same dice")
+
 print(f"truce_1914: all {checks} checks passed")

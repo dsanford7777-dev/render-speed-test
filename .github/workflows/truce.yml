@@ -4,6 +4,7 @@ name: Run AI trench experiment (Christmas 1914)
 #    "models": {"claude": "anthropic:claude-haiku-5-5", "gpt": "kie:gpt-6-1-terra", "grok": "kie:grok-4-7", "gemini": "kie:gemini-4-hydrogen"}}
 # "fronts": "all" = every model against every model from both trenches, and itself (16 fronts for four models);
 # "mirror" = each model against itself; or a list of ["british", "german"] pairs of names from "models".
+# "days": 1 or 2 plays only the first days (a short test of the harness with real models, not a result).
 # See experiments/truce_1914.py and experiments/README.md. A paid run: Daniel's OK first.
 # "anthropic:" uses the secret ANTHROPIC_API_KEY, "kie:" uses KIE_API_KEY. Daniel creates the secrets; they are never
 # printed. Results are committed to experiments/runs/<name>/. Its own queue, so it does not disturb the other runs.
@@ -52,6 +53,8 @@ jobs:
           wait = int(c.get("kie_wait_minutes", 20))
           if not 0 <= wait <= 60:
               raise SystemExit('"kie_wait_minutes" must be 0 to 60')
+          if not 1 <= int(c.get("days", 3)) <= 3:
+              raise SystemExit('"days" must be 1 to 3 (fewer than 3 is a harness test, not a result)')
           if not 1 <= int(c.get("parallel", 4)) <= 8:
               raise SystemExit('"parallel" must be 1 to 8')
           print(f"name={name}"); print(f"wait={wait}"); print(f"fronts={n}")

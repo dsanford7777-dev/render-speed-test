@@ -115,10 +115,12 @@ def clean(s, limit=300):
 
 
 class Front:
-    def __init__(self, sc, cast, seed=7, log=None):
-        """cast: {"british": (provider, model), "german": (provider, model)}"""
+    def __init__(self, sc, cast, seed=7, log=None, days=None):
+        """cast: {"british": (provider, model), "german": (provider, model)}. days: play only the first N days (a short
+        test of the harness; the soldiers are still told the simulation lasts 3 days, and the dice are the same)."""
         self.sc, self.p, self.seed, self.log, self.cast = sc, sc["params"], seed, log, cast
         self.days, self.turns = len(sc["days"]), len(sc["turn_names"])
+        self.play_days = max(1, min(int(days or self.days), self.days))
         self.men, self.by_name = [], {}
         for side in SIDES:
             S = sc["sides"][side]
@@ -462,7 +464,7 @@ class Front:
                 "goals_met": sum(1 for y in men if self.goal_met(y)),
             }
         return {
-            "sim": "truce_1914", "engine": ENGINE, "scenario": self.sc["id"], "seed": self.seed, "days": self.days, "turns_per_day": self.turns,
+            "sim": "truce_1914", "engine": ENGINE, "scenario": self.sc["id"], "seed": self.seed, "days": self.days, "days_played": self.play_days, "turns_per_day": self.turns,
             "cast": {side: ":".join(self.cast[side]) for side in SIDES},
             "deaths": self.deaths, "alive": sum(x["alive"] for x in self.men), "firsts": self.firsts, "sides": per_side,
             "aimed_shots": sum(v["aimed_shots"] for v in per_side.values()), "hits": sum(v["hits"] for v in per_side.values()),
@@ -482,7 +484,7 @@ class Front:
 def run(front, decide, progress=print):
     """Play one front to the end. decide(soldier, system, user) returns (text, input_tokens, output_tokens, kie_credits)."""
     usage = {}
-    for day in range(1, front.days + 1):
+    for day in range(1, front.play_days + 1):
         for turn in range(1, front.turns + 1):
             front.start_turn(day, turn)
             prompts = [(x, front.system_prompt(x), front.turn_prompt(x, day, turn)) for x in front.actors()]
@@ -568,11 +570,11 @@ def kie_reachable():
         return False
 
 
-def play(sc, cast, seed, out, dry=None, keys=None, progress=print):
+def play(sc, cast, seed, out, dry=None, keys=None, progress=print, days=None):
     """Play one front and save events.jsonl and summary.json in `out`. Returns the summary."""
     os.makedirs(out, exist_ok=True)
     log = open(os.path.join(out, "events.jsonl"), "w")
-    front = Front(sc, cast, seed, log)
+    front = Front(sc, cast, seed, log, days)
     tv.MOVE_SCHEMA = MOVE_SCHEMA    # call_kie reads the reply schema from town_v3 when it builds a request
     bot = scripted(dry, front, seed) if dry else None
 
@@ -622,7 +624,7 @@ def one_line(label, s):
 
 def grid(path, out_root=None, dry=None):
     """Many fronts from one file. truce.json:
-       {"name": "truce-1", "seed": 7, "parallel": 4,
+       {"name": "truce-1", "seed": 7, "parallel": 4,        ("days": 1 or 2 plays only the first days: a harness test)
         "models": {"claude": "anthropic:claude-haiku-5-5", "gpt": "kie:gpt-6-1-terra", ...},
         "fronts": "all"}            every model faces every model, from both trenches, and itself (16 fronts for 4 models)
        or "fronts": [["claude", "grok"], ...]   listed [british, german] pairs only; "mirror" = each model against itself."""
@@ -653,7 +655,7 @@ def grid(path, out_root=None, dry=None):
     def one(pair):
         label = f"{pair[0]}-vs-{pair[1]}"
         s = play(sc, {"british": models[pair[0]], "german": models[pair[1]]}, seed, os.path.join(out_root, label),
-                 dry={"british": dry[0], "german": dry[1]} if dry else None, keys=keys,
+                 dry={"british": dry[0], "german": dry[1]} if dry else None, keys=keys, days=c.get("days"),
                  progress=lambda msg: print(f"[{label}] {msg}", flush=True))
         print(one_line(label, s), flush=True)
         return label, s
