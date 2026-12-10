@@ -178,7 +178,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const D = 1.2 + 0.2 * u, h = 0.26 + 0.03 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
     return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.085, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.08 },
       cam: { pos, look, fov: 58, roll: 0.01 - 0.02 * u },
-      subjects: [["the diamond", GEM0, 0.03], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
+      subjects: [["the diamond", GEM0, 0.09], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it (Crater review 2: the ledger held higher and the camera aimed
   // lower, so the LOSS stamp sits well above the captions)
@@ -206,7 +206,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   stones: (s, f) => { const hd = add(K, -0.22, 0.6, -0.26);
     return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("hud", K, "smile", 0.5, { mode: "kneel2", hw: [hd], heading: PI })],
       gems: [{ p: add(hd, -0.03, 0.02, -0.04), s: 0.045, spark: 0.45 }, { p: add(hd, 0.035, 0.018, -0.045), s: 0.04, spark: 0.45 }],
-      cam: mv(s, f, { pos: add(hd, -1.25, 0.8, -1.75), look: add(hd, 0.0, 0.24, 0), fov: 40, roll: -0.03 }, { pos: add(hd, -1.18, 0.78, -1.66), look: add(hd, 0.0, 0.24, 0), fov: 40, roll: 0.01 }),
+      cam: mv(s, f, { pos: add(hd, -1.5, 0.95, -2.15), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: -0.03 }, { pos: add(hd, -1.43, 0.93, -2.06), look: add(hd, 0.0, 0.12, 0), fov: 40, roll: 0.01 }),
       subjects: [["the stones", add(hd, 0, 0.02, -0.04), 0.02], ["Huddleston", add(K, 0, 0.9, 0), 0.25]] }; },
   // Experts confirmed it. They were real diamonds.: the assay office (its sign on the wall): the jeweller and the geologist side
   // by side, each with one of the two stones lying in his open palm at his chest, both looking at them (Crater review 2: one
@@ -216,8 +216,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       roomSign: { text: "ASSAY OFFICE", sub: "MINERALS  ·  GEMS", p: Rm(-0.05, 2.55, ROOM.z1 - 0.06), w: 2.4 },
       people: [P("exp1", E1, "smile", -0.6, { hw: [h1] }), P("exp2", E2, "smile", 0.6, { hw: [h2] })],
       gems: [{ p: add(h1, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }, { p: add(h2, 0, 0.022, -0.04), s: 0.04, spark: 1.2 }],
-      cam: mv(s, f, { pos: Rm(-0.05, 1.5, -3.75), look: Rm(-0.05, 1.22, 1), fov: 48, roll: 0.02 }, { pos: Rm(-0.02, 1.49, -3.6), look: Rm(-0.02, 1.22, 1), fov: 48, roll: -0.02 }),
-      subjects: [["the jeweller", head(E1), 0.25], ["stone 1", h1, 0.02], ["stone 2", h2, 0.02], ["the geologist", head(E2), 0.25], ["the sign", Rm(-0.05, 2.55, ROOM.z1 - 0.06), 0.2]] }; },
+      cam: mv(s, f, { pos: Rm(-0.17, 1.5, -3.75), look: Rm(-0.17, 1.22, 1), fov: 48, roll: 0.02 }, { pos: Rm(-0.14, 1.49, -3.6), look: Rm(-0.14, 1.22, 1), fov: 48, roll: -0.02 }),
+      subjects: [["the jeweller", head(E1), 0.25], ["stone 1", h1, 0.08], ["stone 2", h2, 0.08], ["the geologist", head(E2), 0.25], ["the sign", Rm(-0.05, 2.55, ROOM.z1 - 0.06), 0.2]] }; },
   // He agreed to sell the farm to mining men for $36,000...: by the field's back fence, the farmhouse behind: the buyer hands
   // over a bundle of banknotes and Huddleston hands over the deed to his farm, each man's hands on both (Crater review 2: a
   // fist bump; no money and no deed changed hands)
@@ -265,8 +265,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and the companies sank into debt.: the company's office (its sign on the wall): the banker holding up the overdue bill,
   // serious; the manager beside the desk with the ledger, worried; nobody behind the desk (Crater review 2: the desk cut
   // through the manager; the banker's flat mouth read bored)
-  debt: (s, f) => { const MG = Rm(1.3, 0, 0.3), BK = Rm(0.05, 0, -0.05);
-    const cam = mv(s, f, { pos: Rm(0.7, 1.55, -3.85), look: Rm(0.7, 1.12, 1.6), fov: 50, roll: -0.02 }, { pos: Rm(0.7, 1.55, -3.7), look: Rm(0.7, 1.12, 1.6), fov: 50, roll: 0.02 });
+  debt: (s, f) => { const MG = Rm(1.12, 0, 0.3), BK = Rm(0.12, 0, -0.05);
+    const cam = mv(s, f, { pos: Rm(0.55, 1.55, -4.7), look: Rm(0.55, 1.12, 1.6), fov: 50, roll: -0.02 }, { pos: Rm(0.55, 1.55, -4.55), look: Rm(0.55, 1.12, 1.6), fov: 50, roll: 0.02 });
     const B1 = held(cam, BK, "bill", 0.98), B2 = held(cam, MG, "ledger", 0.98);
     return { light: "office", dof: 0.15, focus: head(BK), key: Rm(1.6, 2.6, 0.5), cam,
       roomSign: { text: "DIAMOND MINING CO.", sub: "OFFICE", p: Rm(0.6, 2.55, ROOM.z1 - 0.06), w: 2.4 },
@@ -303,7 +303,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(EN, 0.7, 1.6, -19.2), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.6, 1.6, -18.6), look: add(EN, 0.3, 2.0, 0), fov: 46, roll: -0.02 }),
       subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
-  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 1.2, -5.0), look: add(DG, 0.15, 1.12, 0), fov: 46, roll: -0.02 }, { pos: add(DG, 0.2, 1.2, -4.85), look: add(DG, 0.15, 1.12, 0), fov: 46, roll: 0.02 }), D = digSide(DG, u, cam, true);
+  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 0.35, -7.0), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.2, 0.35, -6.8), look: add(DG, 0.15, 0.59, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
       subjects: [["the worker", head(DG), 0.25], ["the blade", D.sh.b, 0.1]] }; },
@@ -331,10 +331,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
   // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
   // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.5, 0, ROOM.z1 - 1.35), S2 = Rm(-1.5, 0, ROOM.z1 - 1.3), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
+  syndicate: (s, f) => { const S1 = Rm(1.36, 0, ROOM.z1 - 1.35), S2 = Rm(-1.32, 0, ROOM.z1 - 1.3), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
     return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5),
       people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: Rm(0.0, 1.5, -3.9), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(0.0, 1.5, -3.75), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: -0.01 }),
+      cam: mv(s, f, { pos: Rm(0.0, 1.5, -4.7), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(0.0, 1.5, -4.55), look: Rm(0.0, 1.2, ROOM.z1), fov: 60, roll: -0.01 }),
       subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
@@ -375,12 +375,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { mode: "kneel2", hw: [kh], heading: PI })],
       shovels: [D.sh], heaps: [{ p: add(D.g, camRight(cam)[0] * 1.2, -0.02, 0.3), r: 0.36 }],
       gems: [{ p: add(kh, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }],
-      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM, 1.1), 0.25], ["the stone", kh, 0.02], ["the blade", D.sh.b, 0.1]] }; },
+      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM, 1.1), 0.25], ["the stone", kh, 0.05], ["the blade", D.sh.b, 0.1]] }; },
   // Visitors have found tens of thousands of diamonds.: four visitors side by side across the field, each big in frame and
   // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
   // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
   // held at the ears like phones, tools that read as rings)
-  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.0, 3.2), 0, 1.75, 0), look: add(gF(-3.0, 10.2), 0, 0.72, 0), fov: 46, roll: 0.02 }, { pos: add(gF(-3.1, 3.4), 0, 1.72, 0), look: add(gF(-3.1, 10.2), 0, 0.72, 0), fov: 46, roll: -0.01 });
+  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-3.15, 3.2), 0, 1.75, 0), look: add(gF(-3.15, 10.2), 0, 0.72, 0), fov: 46, roll: 0.02 }, { pos: add(gF(-3.1, 3.4), 0, 1.72, 0), look: add(gF(-3.1, 10.2), 0, 0.72, 0), fov: 46, roll: -0.01 });
     const A5 = gF(-1.85, 10.4), A2 = gF(-2.7, 10.0), A4 = gF(-3.55, 10.1), A1 = gF(-4.5, 10.5);
     const d1 = digSide(A1, (u * 1.4) % 1, cam, false), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.6, -0.32), h2 = add(A2, -0.22, 0.62, -0.24), h5 = add(A5, -0.26, 0.92, -0.22);
     const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }), P("mom", A2, "smile", 0.5, { mode: "kneel2", hw: [h2], heading: PI }),
