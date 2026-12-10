@@ -117,6 +117,16 @@ def main() -> None:
     summary(f"- Privacy: {st.get('privacyStatus')}; publish at: {st.get('publishAt', 'not scheduled')}")
     summary(f"- Upload status: {st.get('uploadStatus')}")
 
+    # "paidPromotion": true = YouTube's "Includes paid promotion" box (videos.paidProductPlacementDetails). Daniel, Dec 10
+    # 2026: tick it on every video with a sponsor spot or one of his brands in it. Set after the upload, so a refusal
+    # never costs the upload itself: the summary then says to tick it in Studio.
+    if cfg.get("paidPromotion"):
+        try:
+            yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": True}}).execute()
+            got = yt.videos().list(part="paidProductPlacementDetails", id=vid).execute()["items"][0].get("paidProductPlacementDetails", {})
+            summary(f"- Paid promotion: {'ticked' if got.get('hasPaidProductPlacement') else '**NOT ticked (tick it in Studio)**'}")
+        except HttpError as e:
+            summary(f"- **Paid promotion NOT ticked:** {e.resp.status} {e._get_reason()} (tick it in Studio)")
     if thumb:
         try:
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(thumb)).execute()

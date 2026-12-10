@@ -12,6 +12,9 @@ Reads manage.json: a list of actions, run in order:
   {"channel": ..., "videoId": "...", "action": "thumbnail", "title": "<exact current title>", "file": "thumbs/covers/<Name>.jpg"}
       sets the custom thumbnail (for a Short: its cover on the channel page), only if its title matches exactly;
       a public video is refused unless the entry also has "allowPublic": true
+  {"channel": ..., "videoId": "...", "action": "paid_promotion", "title": "<exact current title>", "value": true}
+      ticks (or with false, clears) YouTube's "Includes paid promotion" box, only if its title matches exactly
+      (Daniel, Dec 10 2026: tick it on every video with a sponsor spot or one of his brands in it)
   {"channel": ..., "videoId": "...", "action": "list_comments"}
       prints every top-level comment on the video (author, replies, whether the channel has replied, first words);
       "full": true prints the comment ids, the whole text and every reply under each comment
@@ -224,6 +227,16 @@ def main():
                 say(f"- {vid}: thumbnail NOT set: {e.resp.status} {e._get_reason()}"); failed = True; continue
             sizes = sorted((v.get("width", 0), v.get("height", 0)) for v in res.get("items", [{}])[0].values() if isinstance(v, dict))
             say(f"- {vid} ({ch}, {privacy}): thumbnail set from {it['file']} ({sn['title']}); YouTube returned sizes {sizes}")
+        elif act == "paid_promotion":
+            if sn["title"] != it.get("title"):
+                say(f"- {vid}: paid promotion NOT changed, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
+            val = bool(it.get("value", True))
+            try:
+                yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": val}}).execute()
+            except HttpError as e:
+                say(f"- {vid}: paid promotion NOT changed: {e.resp.status} {e._get_reason()} (do it in Studio)"); failed = True; continue
+            got = yt.videos().list(part="paidProductPlacementDetails", id=vid).execute()["items"][0].get("paidProductPlacementDetails", {})
+            say(f"- {vid} ({ch}): paid promotion now {got.get('hasPaidProductPlacement')} ({sn['title']})")
         elif act == "list_comments":
             me = my_channel(yt, ch)
             ts = threads(yt, vid)
