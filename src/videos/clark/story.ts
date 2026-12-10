@@ -255,7 +255,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Decades later, it became Nevada's first state park.: today, the park's entrance sign beside the paved road, a ranger
   // beside it with his hand on its corner
   statepark: (s, f) => { const R0 = gD(PSIGN.x - PSIGN.w / 2 - 0.95, PSIGN.z - 0.9), corner = Ds(PSIGN.x - PSIGN.w / 2 - 0.2, groundY(PSIGN.x, PSIGN.z) + PSIGN.y + 0.35, PSIGN.z - 0.2);
-    const cam = mv(s, f, { pos: Ds(PSIGN.x - 9.5, 1.5, PSIGN.z - 21), look: Ds(PSIGN.x - 0.4, 0.9, PSIGN.z), fov: 28, roll: 0.01 }, { pos: Ds(PSIGN.x - 10.2, 1.5, PSIGN.z - 20.4), look: Ds(PSIGN.x - 0.25, 0.9, PSIGN.z), fov: 28, roll: -0.01 });
+    const cam = mv(s, f, { pos: Ds(PSIGN.x - 9.6, 1.5, PSIGN.z - 21), look: Ds(PSIGN.x - 0.6, 0.9, PSIGN.z), fov: 28, roll: 0.01 }, { pos: Ds(PSIGN.x - 9.6, 1.5, PSIGN.z - 20.3), look: Ds(PSIGN.x - 0.6, 0.9, PSIGN.z), fov: 28, roll: -0.01 });
     return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.2, { hw: [corner], heading: PI })],
       subjects: [["the sign", Ds(PSIGN.x, groundY(PSIGN.x, PSIGN.z) + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
   // Today, the park road runs right past the spot,: today, low beside the paved road, the memorial and the marker small at
