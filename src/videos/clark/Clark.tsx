@@ -1,5 +1,6 @@
-// "Crater of Diamonds" (Paradox Town Short #42): diamonds found in an Arkansas field in 1906, a rush, a town, every mining
-// company losing money, the 1919 fires, an alleged London syndicate, and a state park since 1972. One persistent 3D canvas (View3D), name tags, captions. Voice: public/clark/voice.mp3.
+// "John J. Clark" (Paradox Town Short #43): a Civil War veteran who set out by buckboard across the Nevada desert in 1915 and
+// was found dead in the shade of his wagon, in what is now Valley of Fire State Park. One persistent 3D canvas (View3D), name tags,
+// captions. Voice: public/clark/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
