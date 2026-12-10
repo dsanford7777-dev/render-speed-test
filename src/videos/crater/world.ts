@@ -16,7 +16,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
-import { V3, FPS, SET, SUN, groundY } from "./place";
+import { V3, FPS, SET, SUN, groundY, BUILDINGS } from "./place";
 import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS } from "./csets";
 import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex, cashTex, signTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
@@ -398,6 +398,15 @@ export class CrWorld {
       if (BLOCKS.some(([x0, x1, z0, z1]) => q.p[0] > x0 && q.p[0] < x1 && q.p[2] > z0 && q.p[2] < z1)) out.push(`${q.who}: standing inside a building`); }
     if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    // a building or sign is whole in frame or fully out of it, never cut by a side edge (Crater review 3)
+    if (set === "farm") for (const b of BUILDINGS) {
+      if (b.era === "park" ? st.light !== "today" : b.era === "old" ? st.light === "today" : false) continue;
+      if (b.plant !== undefined && (st.plants?.[b.plant] ?? "whole") === "none") continue;
+      const g0 = ground((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) + SET.farm[1]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
+      for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
+        if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
+      if (behind || (x0 < -1 && x1 > -0.995) || (x1 > 1 && x0 < 0.995)) out.push(`${b.name}: cut by the frame edge (a building or sign is whole or fully out)`); }
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
