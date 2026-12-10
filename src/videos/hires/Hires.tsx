@@ -12,7 +12,7 @@ import { TOTAL, SEG_TIMES } from "./timeline";
 import { Overlays } from "./Overlays";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
-import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
+import { OutsideSpot, SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
 
 // Sponsor spot (every new main episode gets one; rotation: Axon follows Four Pines), in the pause before segment 5
@@ -34,8 +34,9 @@ export const Hires: React.FC = () => {
       <SponsorBreak {...SP}>
         <Body kit={kit} />
         <Overlays />
-        <Captions />
       </SponsorBreak>
+      {/* the episode's captions stay outside the spot, so no caption freezes under the sponsor line's own */}
+      <OutsideSpot at={SP.at} len={SP.len}><Captions /></OutsideSpot>
       {/* len 88: the card comes up only once the last board shot (the four Rivers grades) has gone */}
       <SubscribeTag total={HIRES_FRAMES} len={88} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
       {voice ? <Audio src={staticFile("hires/mix.m4a")} /> : null}
