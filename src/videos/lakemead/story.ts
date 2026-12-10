@@ -280,7 +280,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and with the glare, they couldn't tell where the water was.: the crew's own view out of the glazed nose, low over the
   // lake (from the bombardier's place, so no dial is half in frame), and ahead the sun's glare blazing off the water so the water and the sky run together
   glare: (s, f) => { const u = u01(s, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 1.05, 1.35);
-    return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 9, glareSun: glareOn(cp, add(O, 0, -O[1], 40)),
+    return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 3.2, glareSun: glareOn(cp, add(O, 0, -O[1], 40)),
       cam: { pos: cp, look: add(O, 0.0, 0.62, 6.0), fov: 74, roll: 0.025 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
       subjects: [["the glare on the water", add(O, 0, -O[1], 40), 3]] }; },
   // Their altimeter may have been off, too.: the altimeter, close and square on, reading a few hundred feet and drifting down
@@ -388,7 +388,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
   // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
   mussels: (s, f) => ({ light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
-    cam: mv(s, f, { pos: add(WR_ENG3, -3.2, 1.9, 4.6), look: add(WR_ENG3, 0.5, 0.05, -1.0), fov: 54, roll: 0.03 }, { pos: add(WR_ENG3, -3.05, 1.85, 4.4), look: add(WR_ENG3, 0.5, 0.05, -1.0), fov: 54, roll: -0.02 }),
+    cam: mv(s, f, { pos: add(WR_ENG3, -1.9, 1.5, 5.3), look: add(WR_ENG3, 0.3, -0.05, -0.9), fov: 54, roll: 0.03 }, { pos: add(WR_ENG3, -1.8, 1.45, 5.1), look: add(WR_ENG3, 0.3, -0.05, -0.9), fov: 54, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -411,7 +411,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Dp(13 - 1.5 * u, 2.4 + 5.5 * smooth(u), 25 - 2 * u), look: Dp(-1.5, 1.4 - 2.0 * smooth(u), 1.5), fov: 62, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", WR_NOSE, 2]] }; }, // low off the nose's quarter, the nose, wing, engine and fuselage all reading (Lake Mead review 3: head-on it was an egg on a stick)
   // ...or leave it where it fell?: Capt. Madison on the 1948 shore in the late light, the lake where it sank behind him; the
   // subscribe card over the open ground left of him, held to the last frame
-  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 5.6, 3.0, 0.48), look: add(MAD_END, 0, 1.05, 0.48), fov: 50, roll: 0.02 }; // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
+  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 6.6, 3.3, 0.85), look: add(MAD_END, 0, 2.1, 0.85), fov: 50, roll: 0.02 }; // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.2) }, hold, f, s.a, s.a + 24);
     return { light: "late", dof: 0.3, focus: head(MAD_END), shadowR: 40, cam, people: [P("madison", MAD_END, "relief", 0, { heading: Math.PI / 2, noCast: true /* his card's shadow, cast edge-on, drew a thin ruled line across the beach */ })], subjects: [["the captain", head(MAD_END), 0.25]] }; },
 };
