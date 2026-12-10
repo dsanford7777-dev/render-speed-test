@@ -117,14 +117,19 @@ export const TEAMS: Record<string, { rec: string; col: string; fg: string }> = {
   // the no-rankings episode's new names (records: experiments/cfp/season-2026-norank/data-pack.md)
   "Liberty": { rec: "11-2", col: "#0a254e", fg: "#ffffff" }, "UTSA": { rec: "11-2", col: "#0c2340", fg: "#f15a22" },
   "New Mexico": { rec: "11-2", col: "#a7a8aa", fg: "#ba0c2f" }, "Jacksonville State": { rec: "10-3", col: "#cc0000", fg: "#ffffff" },
+  // the SEC bias episode's new name (record: the same file)
+  "Toledo": { rec: "11-2", col: "#15397f", fg: "#ffda00" },
 };
+/** the 16 SEC teams (experiments/cfp/season-2026/teams.csv, conference "Southeastern Conference") */
+export const SEC = new Set(["Georgia", "Tennessee", "Texas", "Alabama", "Auburn", "Florida", "Kentucky", "Oklahoma", "Ole Miss", "LSU", "Missouri", "South Carolina", "Mississippi State", "Arkansas", "Texas A&M", "Vanderbilt"]);
 /** the real committee's seeds 1 to 12 (data-pack.md, section 3) */
 export const COMMITTEE = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"];
 /** `focus` [a, z]: the camera is on seeds a to z, so the other rows are drawn faint (captions and labels can lie over them).
  * what the big board shows: a 12-team bracket (blank: seeds only; plain: records instead of moves against the committee),
  *  or a page of lines. `hi`: the rows (seeds) or lines (from 0) marked in yellow. */
 export type BoardSpec =
-  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean; focus?: [number, number] }
+  /** `base`: the bracket the moves are counted against (default: the committee's); `sec`: an SEC tag beside each SEC team */
+  | { kind: "bracket"; key: string; title: string; col: string; fg?: string; rows: string[]; hi?: number[]; plain?: boolean; focus?: [number, number]; base?: string[]; sec?: boolean }
   | { kind: "page"; key: string; title: string; col: string; fg?: string; lines: string[]; hi?: number[]; small?: boolean }
   /** a 24-team field in two columns (seeds 1 to 12, then 13 to 24). `hi`: seeds marked in yellow; `focus` [a, z]: the camera
    *  is on rows a to z (a row holds seed r and seed r + 12); `bare`: no seed numbers (a list of teams, not a seeding);
@@ -174,9 +179,10 @@ export const boardTex = (b: BoardSpec) => ctex("secBamaBoard_" + b.kind + "_" + 
       T(g, String(seed), 72, mid + 2, 50, 74, INK, "800");
       if (!team) return;
       g.fillStyle = tm?.col ?? "#888888"; g.fillRect(132, y + 12, 22, B_ROW - 24);
-      TL(g, team.toUpperCase(), 172, mid + 3, 54, 470, INK, "800");
+      TL(g, team.toUpperCase(), 172, mid + 3, 54, b.sec ? 380 : 470, INK, "800");
+      if (b.sec && SEC.has(team)) { g.fillStyle = "#16121a"; g.fillRect(BW - 322, y + 16, 120, B_ROW - 32); T(g, "SEC", BW - 262, mid + 2, 40, 104, "#ffd84a", "800"); }
       if (b.plain) { g.textAlign = "right"; g.font = `700 44px ${SANS}`; g.fillStyle = "#4a4450"; g.textBaseline = "middle"; g.fillText(tm?.rec ?? "", BW - 34, mid + 3); return; }
-      const was = COMMITTEE.indexOf(team) + 1, d = was ? was - seed : 0;
+      const was = (b.base ?? COMMITTEE).indexOf(team) + 1, d = was ? was - seed : 0;
       if (!was) { g.fillStyle = "#16121a"; g.fillRect(BW - 186, y + 14, 156, B_ROW - 28); T(g, "NEW", BW - 108, mid + 2, 44, 140, "#ffd84a", "800"); }
       else if (d !== 0) { const up = d > 0, c = up ? "#1e8a46" : "#d2262a"; tri(g, BW - 150, mid, 19, up, c); g.textAlign = "left"; g.font = `800 50px ${SANS}`; g.fillStyle = c; g.textBaseline = "middle"; g.fillText(String(Math.abs(d)), BW - 122, mid + 3); }
       else { g.fillStyle = "rgba(22,18,26,0.35)"; g.fillRect(BW - 130, mid - 4, 44, 8); }
