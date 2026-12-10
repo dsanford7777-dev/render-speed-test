@@ -1,9 +1,9 @@
 {
-  "release": "DreamLead-20261210-1820",
+  "release": "DreamWall-20261210-1814",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts",
-  "description": "A football simulation: 2017 Alabama, the national champions, against the 0-16 2017 Cleveland Browns. Gemini coached Alabama, Claude coached the Browns. A simulation played every drive and the AIs made every call.\n\n- Gemini's plan: \"As a massive underdog, running with a slow tempo minimizes our fit penalty and burns clock to shorten the game.\"\n- Claude read Alabama as a running team and guessed run on 13 of 15 drives. Gemini called balanced on 10 of them.\n- A Browns turnover, an Alabama touchdown: 7-0. Still Alabama, 7-6, with 2 minutes left in the half.\n- A Browns field goal with 1:21 left: 9-7 Browns. The Browns won the second half 28-3. Final: 37-10.\n\nThe full episode, every AI coaching both teams: https://youtu.be/2iYbUqygByE\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Team ratings come from each team's 2017 season stats: Alabama against that year's FBS average, the Browns against that year's NFL average. To put the Browns on the college scale, the gap was set so the simulation reproduces handicapper Danny Sheridan's November 2016 line (2016 Browns favored by 27 over 2016 Alabama). That is an assumption.\n- One run: four games, each AI coached each side once. A different run could go differently.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #nfl #alabama #browns #gemini #claude #shorts",
+  "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts",
+  "description": "A football simulation: 2017 Alabama against the 0-16 2017 Cleveland Browns, with AIs making every call.\n\n- Claude coached Alabama. Its reason, drive after drive: running fits Alabama best, because its offense and its coaches both ran about 65% of the time.\n- It called runs on 10 of 14 drives. Grok coached the Browns and guessed Alabama's call right on 10 of 14. Final: 34-3, the worst of the four Alabama games.\n- In its other game Claude coached the Browns against Gemini's Alabama and guessed run on 13 of 15 drives: \"Alabama's offense and staff both run about 65% of the time.\" Gemini mostly called balanced, and Alabama led 7-6 late in the half. Claude's Browns still won, 37-10.\n\nThe full episode, every AI coaching both teams: https://youtu.be/2iYbUqygByE\n\nThe fine print:\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs, 2-point tries). Every number and quote comes from the run's own logs.\n- Team ratings come from each team's 2017 season stats: Alabama against that year's FBS average, the Browns against that year's NFL average. To put the Browns on the college scale, the gap was set so the simulation reproduces handicapper Danny Sheridan's November 2016 line (2016 Browns favored by 27 over 2016 Alabama). That is an assumption.\n- One run: four games, each AI coached each side once. A different run could go differently.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #nfl #alabama #browns #claude #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -14,12 +14,13 @@
     "browns 0-16",
     "college vs nfl",
     "dream matchup",
-    "gemini",
     "claude",
+    "grok",
+    "gemini",
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-22T16:00:00-06:00",
+  "publishAt": "2026-12-22T19:00:00-06:00",
   "paidPromotion": true,
-  "comment": "Should Gemini have kept running?"
+  "comment": "Was running the right call?"
 }
