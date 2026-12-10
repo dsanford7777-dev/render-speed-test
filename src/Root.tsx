@@ -69,6 +69,9 @@ import { BucketLong, BucketThumb, BUCKETLONG_FRAMES } from "./videos/bucketlong/
 import { HayesLong, HayesThumb, HAYESLONG_FRAMES } from "./videos/hayeslong/HayesLong";
 import { CentraliaLong, CentraliaThumb, CENTRALIALONG_FRAMES } from "./videos/centralialong/CentraliaLong";
 import { ToledoLong, ToledoThumb, TOLEDOLONG_FRAMES } from "./videos/toledolong/ToledoLong";
+import { SecBias, SECBIAS_FRAMES } from "./videos/secbias/SecBias";
+import { SecBama, SECBAMA_FRAMES } from "./videos/secbama/SecBama";
+import { SecBlind, SECBLIND_FRAMES } from "./videos/secblind/SecBlind";
 import { SubscribeTag } from "./videos/shared/SubscribeTag";
 import { AbsoluteFill as AF } from "remotion";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
@@ -176,6 +179,9 @@ const CrashIfPadded = padded(CrashIf);
 const PhoneIfPadded = padded(PhoneIf);
 const PhoneThumbPadded = padded(PhoneThumb);
 const CrashThumbPadded = padded(CrashThumb);
+const SecBiasPadded = padded(SecBias);
+const SecBamaPadded = padded(SecBama);
+const SecBlindPadded = padded(SecBlind);
 
 export const Root: React.FC = () => (<>
   <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
@@ -360,4 +366,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="SecBias" component={SecBias} durationInFrames={SECBIAS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SecBiasPadded" component={SecBiasPadded} durationInFrames={SECBIAS_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="SecBama" component={SecBama} durationInFrames={SECBAMA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SecBamaPadded" component={SecBamaPadded} durationInFrames={SECBAMA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="SecBlind" component={SecBlind} durationInFrames={SECBLIND_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SecBlindPadded" component={SecBlindPadded} durationInFrames={SECBLIND_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
