@@ -24,9 +24,14 @@ export const ROAD = { z: -13, hw: 2.6, x0: -330, x1: 420 };
 export const TOWN = { x: -250, z: 6 };
 /** the hotel: three storeys, its front wall facing -z */
 export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
+/** the general store: across the road in front of the hotel, its front wall's middle (Crater review 3: side by side along the
+ *  street, store and hotel could not both be whole in a 9:16 frame without the town going small) */
+export const STORE = { x: TOWN.x + 8.5, z: -15, hw: 5 };
 /** the town sign on two posts, beside the road at the town's edge */
 /** (Crater review 2: moved out from in front of the general store, which it hid, to the town's east edge) */
-export const TSIGN = { x: TOWN.x + 29, z: -7.0, w: 6.4, h: 1.6, y: 2.6 };
+/** (Crater review 3: moved out onto the town's dirt square, in front of the street, so the town's wide shot holds the
+ *  sign big and readable below the whole street of buildings) */
+export const TSIGN = { x: TOWN.x + 4.0, z: -32.0, w: 5.0, h: 1.3, y: 2.2, yaw: 0 };
 /** the two rival washing plants: the front wall's middle (x, z), half-width, depth, wall height; yaw (radians) */
 export const PLANT1 = { x: 190, z: 20, hw: 8, d: 10, h: 7.5, yaw: 0 };
 /** (Crater review 2: plant 2 moved straight behind plant 1 across the yard, so one high shot holds both, one above the other) */
@@ -38,7 +43,7 @@ export const PSIGN = { x: 6, z: -8.5, w: 4.6, h: 1.5, y: 2.2 };
 export const BOOTH = { x: -9, z: -8 };
 /** 1906: a road sign on a post at the field's front edge, pointing the way to Murfreesboro (Crater review 3: "near Murfreesboro"
  *  is shown by the sign, which stands in for that caption) */
-export const MSIGN = { x: -4.4, z: -9.4, w: 2.3, h: 0.5, y: 1.75 };
+export const MSIGN = { x: -5.3, z: -9.4, w: 2.3, h: 0.5, y: 1.75 };
 export const SUN: V3 = [-0.42, 0.66, -0.62];
 
 /** ground height (set-local): flat where the story plays, long low swells further out, a rise behind the farm */
@@ -88,9 +93,8 @@ export type Building = { name: string; x0: number; x1: number; y0: number; y1: n
 export const BUILDINGS: Building[] = [
   { name: "the farmhouse", x0: HOUSE.x - HOUSE.hw - 0.1, x1: HOUSE.x + HOUSE.hw + 0.1, y0: 0, y1: HOUSE.h + 3.4, z0: HOUSE.z - 2.2, z1: HOUSE.z + HOUSE.d + 0.1, era: "all" },
   { name: "the hotel", x0: HOTEL.x - HOTEL.hw - 0.1, x1: HOTEL.x + HOTEL.hw + 0.1, y0: 0, y1: HOTEL.h + 2.4, z0: HOTEL.z - 2.5, z1: HOTEL.z + HOTEL.d + 0.1, era: "old" },
-  { name: "the bank", x0: TOWN.x - 18 - 4.1, x1: TOWN.x - 18 + 4.1, y0: 0, y1: 6.2, z0: TOWN.z + 0.85, z1: TOWN.z + 9.1, era: "old" },
-  { name: "the general store", x0: TOWN.x + 17 - 5.1, x1: TOWN.x + 17 + 5.1, y0: 0, y1: 5.8, z0: TOWN.z + 0.85, z1: TOWN.z + 9.1, era: "old" },
-  { name: "the town sign", x0: TSIGN.x - TSIGN.w / 2 - 0.1, x1: TSIGN.x + TSIGN.w / 2 + 0.1, y0: 0, y1: TSIGN.y + TSIGN.h / 2 + 0.15, z0: TSIGN.z - 0.12, z1: TSIGN.z + 0.12, era: "old" },
+  { name: "the general store", x0: STORE.x - STORE.hw - 0.1, x1: STORE.x + STORE.hw + 0.1, y0: 0, y1: 5.8, z0: STORE.z - 0.15, z1: STORE.z + 8.1, era: "old" },
+  { name: "the town sign", x0: TSIGN.x - 2.65 * Math.abs(Math.cos(TSIGN.yaw)) - 0.12, x1: TSIGN.x + 2.65 * Math.abs(Math.cos(TSIGN.yaw)) + 0.12, y0: 0, y1: TSIGN.y + TSIGN.h / 2 + 0.15, z0: TSIGN.z - 2.65 * Math.abs(Math.sin(TSIGN.yaw)) - 0.12, z1: TSIGN.z + 2.65 * Math.abs(Math.sin(TSIGN.yaw)) + 0.12, era: "old" },
   { name: "plant 1", x0: PLANT1.x - PLANT1.hw - 0.15, x1: PLANT1.x + PLANT1.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT1.z - 0.2, z1: PLANT1.z + PLANT1.d + 0.2, era: "old", plant: 0 },
   { name: "plant 2", x0: PLANT2.x - PLANT2.hw - 0.15, x1: PLANT2.x + PLANT2.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT2.z - 0.2, z1: PLANT2.z + PLANT2.d + 0.2, era: "old", plant: 1 },
   { name: "the boiler house", x0: ENGINE.x - 3.35, x1: ENGINE.x + 3.35, y0: 0, y1: 4.4, z0: ENGINE.z - 2.35, z1: ENGINE.z + 2.8, era: "old" },

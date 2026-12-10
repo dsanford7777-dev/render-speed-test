@@ -271,7 +271,7 @@ export class CrWorld {
       F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table;
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
-      for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
+      for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs && set === "room"; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }

@@ -7,7 +7,7 @@ import { planksHD, brick } from "../bridge/paint";
 import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
+import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, STORE, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
 import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -57,7 +57,7 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   // stepped into a sawtooth; Crater review 2)
   // pads: the town street, the plants' yards
   const pad = (cx: number, cz: number, rx: number, rz: number, c: THREE.Color) => { const d = Math.max(Math.abs(x - cx) / rx, Math.abs(z - cz) / rz); const k = 1 - sstep(0.85, 1.15, d); if (k > 0) out.lerp(c, k); };
-  pad(TOWN.x, TOWN.z - 4, 26, 12, DIRT); pad(PLANT1.x - 4, PLANT1.z - 2, 24, 15, GRAVEL); pad(PLANT2.x, PLANT2.z, 16, 14, GRAVEL);
+  pad(TOWN.x, (TOWN.z + 9 - 52) / 2, 30, (TOWN.z + 9 + 52) / 2, DIRT); pad(PLANT1.x - 4, (ROAD.z + ROAD.hw + PLANT1.z + 13) / 2, 24, (PLANT1.z + 13 - ROAD.z - ROAD.hw) / 2, GRAVEL); pad(PLANT2.x, PLANT2.z, 16, 14, GRAVEL);
   // the farmyard in front of the house
   pad(HOUSE.x, HOUSE.z - 4, 8, 5, DIRT);
 };
@@ -165,22 +165,24 @@ export function buildFarm(): FarmSet {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 1.25), new THREE.MeshLambertMaterial({ map: signTex("HOTEL", "", "#efe2c2", "#2a1f16", 1536, 320) })); sg.rotation.y = Math.PI; sg.position.set(x, 9.45, z - 0.06); old.add(sg);
     BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 2.6, z + d + 0.4]); }
   { const brk = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" }));
-    for (const [bx, name, w2, hh, mat] of [[TOWN.x - 18, "BANK", 4, 4.6, brk], [TOWN.x + 17, "GENERAL STORE", 5, 4.2, white]] as [number, string, number, number, THREE.Material][]) {
-      const z0 = TOWN.z + 1, z1 = z0 + 8; ob.add(B(bx - w2 - 0.1, -0.4, z0 - 0.1, bx + w2 + 0.1, 0.35, z1 + 0.1), stone); ob.add(B(bx - w2, 0.35, z0, bx + w2, hh, z1, 2), mat);
+    // (Crater review 3: the bank, which the story never names, is left out, so the town's wide shot holds its store and hotel whole)
+    for (const [bx, name, w2, hh, mat] of [[STORE.x, "GENERAL STORE", STORE.hw, 4.2, white]] as [number, string, number, number, THREE.Material][]) {
+      const z0 = STORE.z, z1 = z0 + 8; ob.add(B(bx - w2 - 0.1, -0.4, z0 - 0.1, bx + w2 + 0.1, 0.35, z1 + 0.1), stone); ob.add(B(bx - w2, 0.35, z0, bx + w2, hh, z1, 2), mat);
       ob.add(B(bx - w2 - 0.05, hh, z0 - 0.15, bx + w2 + 0.05, hh + 1.3, z0 + 0.05), mat); // a false front
       gableX(ob, bx - w2, bx + w2, z0, z1, hh, 1.6, 0.3, roofM);
       ob.add(B(bx - 0.6, 0.35, z0 - 0.05, bx + 0.6, 2.5, z0 - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-w2 + 1.4, w2 - 1.4]) ob.add(B(bx + wx - 0.6, 1.1, z0 - 0.05, bx + wx + 0.6, 2.5, z0 - 0.02), dark);
       const sg = new THREE.Mesh(new THREE.PlaneGeometry(2 * w2 - 0.6, 0.9), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 256) })); sg.rotation.y = Math.PI; sg.position.set(bx, hh + 0.65, z0 - 0.17); old.add(sg);
       BLOCKS.push([bx - w2 - 0.4, bx + w2 + 0.4, z0 - 0.4, z1 + 0.4]); } }
-  { const { x, z, w, h, y } = TSIGN; for (const sx of [-1, 1]) ob.add(B(x + sx * (w / 2 - 0.2) - 0.09, groundY(x, z) - 0.3, z - 0.09, x + sx * (w / 2 - 0.2) + 0.09, y + h / 2 + 0.15, z + 0.09), post);
-    ob.add(B(x - w / 2 - 0.08, y - h / 2 - 0.08, z + 0.03, x + w / 2 + 0.08, y + h / 2 + 0.08, z + 0.1), post);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.11); old.add(sg); }
+  { const { x, z, w, h, y, yaw } = TSIGN, gy = groundY(x, z), tg = new THREE.Group(), tb = new Batch(); tg.position.set(x, 0, z); tg.rotation.y = yaw; old.add(tg);
+    for (const sx of [-1, 1]) tb.add(B(sx * (w / 2 - 0.2) - 0.09, gy - 0.3, -0.09, sx * (w / 2 - 0.2) + 0.09, y + h / 2 + 0.15, 0.09), post);
+    tb.add(B(-w / 2 - 0.08, y - h / 2 - 0.08, 0.03, w / 2 + 0.08, y + h / 2 + 0.08, 0.1), post); tb.build(tg, true);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(0, y, -0.11); tg.add(sg); }
 
   // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
   { const { x, z, w, h, y } = MSIGN, gy = groundY(x, z); ob.add(B(x + w / 2 - 0.3 - 0.07, gy - 0.3, z - 0.07, x + w / 2 - 0.3 + 0.07, y + h / 2 + 0.08, z + 0.07), post);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.09); old.add(sg);
     // lettered on both faces (it is read from the field side too)
-    { const sb = sg.clone(); sb.rotation.y = 0; sb.position.set(x, y, z + 0.03); old.add(sb); }
+    { const sb = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sb.position.set(x, y, z + 0.09); old.add(sb); }
     ob.add(B(x - w / 2, y - h / 2 - 0.04, z - 0.06, x + w / 2 + 0.04, y + h / 2 + 0.04, z), post);
     // the arrow's point, to screen right (world -x) as seen from the road
     { const sh = new THREE.Shape([new THREE.Vector2(0, -h / 2 - 0.04), new THREE.Vector2(-0.34, 0), new THREE.Vector2(0, h / 2 + 0.04)]), g = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); g.translate(x - w / 2, y, z - 0.06); ob.add(g, post); } }
@@ -284,8 +286,10 @@ export function buildFarm(): FarmSet {
   const turf = (x: number, z: number) => { const j = 0.9 * rr(Math.floor(x * 7.3) * 31.7 + Math.floor(z * 7.9) * 3.1);
     if (inField(x, z) || (x > FIELD.x0 - 1.2 + j && x < FIELD.x1 + 1.2 - j && z > FIELD.z0 - 1.2 + j && z < FIELD.z1 + 1.2 - j)) return null;
     if (Math.abs(z - ROAD.z - 0.4 * Math.sin(x * 0.02)) < ROAD.hw + 0.2 + j) return null;
-    if (Math.abs(x - TOWN.x) < 27 && Math.abs(z - TOWN.z + 4) < 13) return null;
-    if (Math.abs(x - PLANT1.x + 4) < 25 && Math.abs(z - PLANT1.z + 2) < 16) return null;
+    // the town's dirt square runs out from the buildings past the road (Crater review 3: a bare lawn filled the town's lower third)
+    if (Math.abs(x - TOWN.x) < 31 - j && z > -52 + j && z < TOWN.z + 9) return null;
+    // plant 1's yard runs down to the road (Crater review 3: the near lawn was a bare lower third in front of the plant)
+    if (Math.abs(x - PLANT1.x + 4) < 25 && z > ROAD.z + ROAD.hw - 0.5 - j && z < PLANT1.z + 14) return null;
     if (Math.abs(x - PLANT2.x) < 17 && Math.abs(z - PLANT2.z) < 15) return null;
     if (Math.abs(x - HOUSE.x) < 9 && Math.abs(z - HOUSE.z + 4) < 6) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return groundY(x, z) + 0.01; };
@@ -294,10 +298,10 @@ export function buildFarm(): FarmSet {
 
 // =====================================================================================================================
 export type RoomKind = "office" | "board";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight; desk: THREE.Group };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
-  const dress = { office: new THREE.Group(), board: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  const dress = { office: new THREE.Group(), board: new THREE.Group() } as Record<RoomKind, THREE.Group>, desk = new THREE.Group();
   for (const g of Object.values(dress)) G.add(g);
   const floorM = lam("crRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("crRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("crRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
   const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM);
@@ -314,12 +318,14 @@ export function buildRoom(): RoomSet {
     { const bx = ox - 2.9; rb.add(B(bx - 0.75, 0, z1 - 0.45, bx + 0.75, 2.3, z1 - 0.05), darkOak);
       for (let s = 0; s < 4; s++) { const y = 0.25 + s * 0.52; for (let q = 0; q < 12; q++) { const bw = 0.06 + 0.04 * rr(q + s * 13), bh = 0.3 + 0.12 * rr(q * 3 + s); rb.add(B(bx - 0.68 + q * 0.115, y, z1 - 0.48, bx - 0.68 + q * 0.115 + bw, y + bh, z1 - 0.2), M("crBook" + (q % 4), ["#7a2a24", "#2a4a6a", "#3a5a3a", "#8a6a3a"][q % 4])); } } }
     // the desk: a top on two pedestals, papers on it lying flat, a lamp
+    const db = new Batch();
     const dx = ox + DESK.x, dz = DESK.z, dy = DESK.y;
-    rb.add(B(dx - DESK.w / 2, dy - 0.05, dz - DESK.d / 2, dx + DESK.w / 2, dy, dz + DESK.d / 2), oak);
-    for (const sx of [-1, 1]) rb.add(B(dx + sx * (DESK.w / 2 - 0.25) - 0.22, 0, dz - DESK.d / 2 + 0.04, dx + sx * (DESK.w / 2 - 0.25) + 0.22, dy - 0.05, dz + DESK.d / 2 - 0.04), darkOak);
-    rb.add(B(dx - 0.3, dy, dz - 0.05, dx + 0.05, dy + 0.006, dz + 0.3), M("crPaper", "#f2ead6")); rb.add(B(dx + 0.25, dy, dz - 0.1, dx + 0.55, dy + 0.006, dz + 0.25), M("crPaper2", "#ece2c8"));
-    rb.add(new THREE.CylinderGeometry(0.09, 0.11, 0.04, 14).translate(dx + 0.7, dy + 0.02, dz + 0.2), M("crLampB", "#2a3a2a")); rb.add(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 8).translate(dx + 0.7, dy + 0.22, dz + 0.2), M("crLampB", "#2a3a2a"));
-    rb.add(new THREE.ConeGeometry(0.16, 0.14, 16, 1, true).translate(dx + 0.7, dy + 0.46, dz + 0.2), M("crLampS", "#2e5a3a", { side: THREE.DoubleSide }));
+    db.add(B(dx - DESK.w / 2, dy - 0.05, dz - DESK.d / 2, dx + DESK.w / 2, dy, dz + DESK.d / 2), oak);
+    for (const sx of [-1, 1]) db.add(B(dx + sx * (DESK.w / 2 - 0.25) - 0.22, 0, dz - DESK.d / 2 + 0.04, dx + sx * (DESK.w / 2 - 0.25) + 0.22, dy - 0.05, dz + DESK.d / 2 - 0.04), darkOak);
+    db.add(B(dx - 0.3, dy, dz - 0.05, dx + 0.05, dy + 0.006, dz + 0.3), M("crPaper", "#f2ead6")); db.add(B(dx + 0.25, dy, dz - 0.1, dx + 0.55, dy + 0.006, dz + 0.25), M("crPaper2", "#ece2c8"));
+    db.add(new THREE.CylinderGeometry(0.09, 0.11, 0.04, 14).translate(dx + 0.7, dy + 0.02, dz + 0.2), M("crLampB", "#2a3a2a")); db.add(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 8).translate(dx + 0.7, dy + 0.22, dz + 0.2), M("crLampB", "#2a3a2a"));
+    db.add(new THREE.ConeGeometry(0.16, 0.14, 16, 1, true).translate(dx + 0.7, dy + 0.46, dz + 0.2), M("crLampS", "#2e5a3a", { side: THREE.DoubleSide }));
+    db.build(desk, true); R.add(desk);
     rb.build(R, true); }
   // ---- the board: plastered wall, a framed cork board ----
   { const R = dress.board, rb = new Batch(); walls(rb, M("crBdWall", "#d8d0bc"), M("crBdCeil", "#efe8d8"));
@@ -329,5 +335,5 @@ export function buildRoom(): RoomSet {
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
   noInk(G);
-  return { group: G, dress, win, lamp };
+  return { group: G, dress, win, lamp, desk };
 }
