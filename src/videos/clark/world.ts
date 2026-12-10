@@ -54,15 +54,24 @@ export const OUT: Record<string, Who> = {
   // hair and a short grey beard (white read as a cap; a mid grey reads as hair)
   clark: who({ jacket: "#7a5a3e", pants: "#5a5a5e", boots: "#3a2a1e", hat: "cowboy", cap: "#b89a6a", hatLevel: true, browUnderBrim: true, buttons: "#7a5a3e", skin: "#e8bc96", hair: "#8e8a86", beard: "#8e8a86", beardNoPatch: true, shirt: "#ece4d2" } as Outfit, 4301, "clark"),
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
-  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3424", buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
+  // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare mid-brown hair, clean-shaven. The hair
+  // comes well down the head and is a mid brown with no parting (Clark review 1: a thin dark band read as a skull cap)
+  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
   // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap
-  soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#4a3424", belt: "#2a2018" } as Outfit, 4302, "soldier"),
+  soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018" } as Outfit, 4302, "soldier"),
+  // the same soldier discharged a sergeant (1863): three infantry-blue chevrons on each sleeve
+  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#a8c8f0" } as Outfit, 4302, "sergeant"),
   // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
   recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
-  // the army nurse: a grey dress, a white apron front, dark hair up
-  nurse: who({ jacket: "#8a8a92", pants: "#6a6a72", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a3020", dress: "#7e7e88", buttons: "#f2f0ea", shirt: "#f4f2ea", skin: "#f0d2b0" } as Outfit, 4321, "nurse"),
-  // a park ranger today: khaki shirt, green trousers, a flat-brimmed ranger hat
-  ranger: who({ jacket: "#c2a56a", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#6a5034", hatLevel: true, browUnderBrim: true, buttons: "#c2a56a", skin: "#c89068", hair: "#2a1e18" } as Outfit, 4331, "ranger"),
+  // Clark's mother at the cradle (1844): a red shawl over a blue dress, a white bonnet
+  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "bonnet", cap: "#f2ece0", hair: "#5a3a24", dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
+  // a park ranger today: a pale khaki shirt and green trousers, a dark flat-brimmed hat (Clark review 1: he read orange on orange)
+  ranger: who({ jacket: "#d8d0a8", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#8a7a50", skin: "#f0c8a4", hair: "#2a1e18", belt: "#3a2a1e" } as Outfit, 4331, "ranger"),
+  // a visitor at the memorial today: a blue shirt, grey trousers, his dark hat in his hand (bare head: brown hair)
+  visitor: who({ jacket: "#3e6a9a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#6a4a32", browCol: "#4a3222", browLevel: true, buttons: "#3e6a9a", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
+  // the two men who found him (1915): a grey coat and a dark hat; a rust coat and a pale hat
+  finder1: who({ jacket: "#5a6470", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#5a6470", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
+  finder2: who({ jacket: "#8a4a30", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#d0bc90", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -124,7 +133,7 @@ export class ClWorld {
     this.tieRope = new THREE.Mesh(new THREE.BufferGeometry(), lam("clRope", () => ({ color: "#b89a6a" }))); this.tieRope.visible = false; this.tieRope.castShadow = true; R.add(this.tieRope);
     this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.5, 0.39, NOINK) };
+    this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.62, 0.484, NOINK) };
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
   }
 
@@ -140,7 +149,7 @@ export class ClWorld {
     this.collar.visible = !r.tied;
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
-    else { const back = -1.28 - 1.75, x = r.p[0] + fx * back, z = r.p[2] + fz * back;
+    else { const back = -1.28 - (r.tieBack ?? 1.75), x = r.p[0] + fx * back, z = r.p[2] + fz * back;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: "stand", phase: 0, head: -0.5 }); }
     H.g.updateMatrixWorld(true);
     const bit = H.bit.getWorldPosition(new THREE.Vector3());

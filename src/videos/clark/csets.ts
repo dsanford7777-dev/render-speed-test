@@ -8,7 +8,7 @@ import { planksHD, brick } from "../bridge/paint";
 import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, groundY, floorY, rockH, ROAD, roadZ, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
+import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
 import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -174,8 +174,6 @@ export function buildDesert(): DesertSet {
 // =====================================================================================================================
 export type RoomKind = "office" | "discharge" | "ward" | "farm";
 export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
-/** the farmhouse cradle (room-local middle on the floor), the flag on the office wall (its middle) */
-export const CRADLE = { x: -0.3, z: 2.3 };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
   const dress = { office: new THREE.Group(), discharge: new THREE.Group(), ward: new THREE.Group(), farm: new THREE.Group() } as Record<RoomKind, THREE.Group>;

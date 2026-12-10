@@ -73,3 +73,5 @@ export const COT = { l: 1.9, w: 0.8, y: 0.5 };
 export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
 export const SUN_LATE: V3 = [0.62, 0.34, -0.7];
+/** the farmhouse cradle (room-local middle on the floor) */
+export const CRADLE = { x: -0.3, z: 2.3 };
