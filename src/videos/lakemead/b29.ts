@@ -49,13 +49,24 @@ const glazeTex = () => ctex("lmGlaze", 512, 256, (g) => {
   g.strokeStyle = "#2a3038"; g.lineWidth = 7; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo((i * 512) / 8, 0); g.lineTo((i * 512) / 8, 256); g.stroke(); }
   for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(0, (j * 256) / 4); g.lineTo(512, (j * 256) / 4); g.stroke(); }
 });
-/** a crust of quagga mussels: packed small dark shells with pale lips, nothing else */
-export const musselTex = () => ctex("lmMussel", 1024, 1024, (g, r) => {
-  g.fillStyle = "#6a5a48"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 5200; i++) { const x = r() * 1024, y = r() * 1024, w = 9 + r() * 12, h = w * (0.5 + 0.15 * r()), a = r() * Math.PI;
-    const v = 105 + r() * 70 | 0; g.fillStyle = `rgb(${v + 12},${v},${v - 10})`; g.beginPath(); g.ellipse(x, y, w, h, a, 0, 6.3); g.fill();
-    g.strokeStyle = `rgba(${200 + r() * 40 | 0},${180 + r() * 30 | 0},${140 + r() * 30 | 0},0.55)`; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y, w, h, a, -0.3, 1.6); g.stroke();
-    g.strokeStyle = "rgba(10,8,6,0.7)"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - Math.cos(a) * w * 0.8, y - Math.sin(a) * w * 0.8); g.lineTo(x + Math.cos(a) * w * 0.8, y + Math.sin(a) * w * 0.8); g.stroke(); }
+/** a crust of quagga mussels: packed D-shaped shells, each pale with dark zigzag stripes and a dark hinge line, drawn wrapped
+ *  round the canvas edges so the crust tiles without a seam (Lake Mead review: oat-flake specks read as gravel, and the old
+ *  crust's cut-off shells drew tile seams and torn-paper patches) */
+export const musselTex = () => ctex("lmMussel3", 1024, 1024, (g, r) => {
+  // round-cornered, slightly elongated shells packed edge to edge, each shaded from a dark hinge to a lighter rim with a few
+  // soft curved growth bands following the rim (Lake Mead review 1 round 2: sharp zigzag stripes read as a chevron print)
+  g.fillStyle = "#2e2a24"; g.fillRect(0, 0, 1024, 1024);
+  const shell = (x: number, y: number, w: number, a: number, v: number) => {
+    g.save(); g.translate(x, y); g.rotate(a);
+    const h = w * 0.62, path = () => { g.beginPath(); g.moveTo(-w, -h * 0.15); g.bezierCurveTo(-w * 0.7, -h * 1.05, w * 0.5, -h * 1.0, w, -h * 0.1); g.bezierCurveTo(w * 0.85, h * 0.75, -w * 0.6, h * 0.8, -w, -h * 0.15); g.closePath(); };
+    path(); const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, `rgb(${v - 50},${v - 56},${v - 62})`); gr.addColorStop(1, `rgb(${v + 22},${v + 12},${v - 6})`); g.fillStyle = gr; g.fill();
+    g.save(); g.clip(); g.lineWidth = w * 0.12; g.strokeStyle = "rgba(30,22,14,0.32)";
+    for (const k of [0.35, 0.6, 0.85]) { g.beginPath(); g.ellipse(-w, -h * 0.15, w * 2 * k, h * 1.3 * k, 0, -1.4, 1.4); g.stroke(); }
+    g.restore();
+    path(); g.strokeStyle = "rgba(16,12,8,0.85)"; g.lineWidth = Math.max(1.5, w * 0.08); g.stroke();
+    g.restore(); };
+  for (let i = 0; i < 3400; i++) { const x = r() * 1024, y = r() * 1024, w = 20 + r() * 12, a = r() * Math.PI * 2, v = 118 + (r() * 50 | 0);
+    for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) { const X = x + dx, Y = y + dy; if (X > -40 && X < 1064 && Y > -40 && Y < 1064) shell(X, Y, w, a, v); } }
 });
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
 
@@ -67,7 +78,7 @@ const triMap = (m: THREE.MeshLambertMaterial, tile: number, key: string) => { co
     sh.fragmentShader = "varying vec3 vB29P; varying vec3 vB29N; uniform float uMus;\n" + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
   vec3 tb = pow(abs(normalize(vB29N)), vec3(4.0)); tb /= (tb.x + tb.y + tb.z); float s = ${(1 / tile).toFixed(4)};
   vec4 tt = texture2D(map, vB29P.zy * s) * tb.x + texture2D(map, vB29P.xz * s) * tb.y + texture2D(map, vB29P.xy * s) * tb.z;
-  diffuseColor.rgb *= mix(vec3(1.0), tt.rgb * 1.6, uMus);
+  diffuseColor.rgb *= mix(vec3(1.0), tt.rgb * 1.5, uMus);
 #endif`);
     sh.uniforms.uMus = U_MUS;
   };
@@ -105,7 +116,7 @@ export class B29 {
   private mat: THREE.MeshLambertMaterial;
   constructor() {
     this.g.add(this.body);
-    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex() })) as THREE.MeshLambertMaterial, 1.6, "lmSkinTri");
+    this.mat = triMap(lam("lmSkinM", () => ({ vertexColors: true, flatShading: true, color: "#ffffff", map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmSkinTri3");
     void blank;
     const add = (geo: THREE.BufferGeometry, par: THREE.Object3D = this.body, ag = false) => { const sets = paintSets(geo, ag), m = new THREE.Mesh(geo, this.mat); m.castShadow = m.receiveShadow = true; par.add(m); this.parts.push({ mesh: m, sets }); return m; };
     add(loft(FUSE, 24, true, false), this.body, true);
@@ -150,18 +161,20 @@ export class B29 {
   /** the four engine groups (body frame), for the loose engines thrown off at the crash */
   static engineAt(i: number): [number, number, number] { const z = ENG_Z[i]; return [leX(z) + 1.6, wingY(z) - 0.1, z]; }
   skin(k: Skin) { for (const pt of this.parts) { const a = pt.mesh.geometry.attributes.color as THREE.BufferAttribute; (a.array as Float32Array).set(pt.sets[k]); a.needsUpdate = true; }
-    for (const d of this.decals) { d.visible = k !== "mussel"; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : 1); }
+    for (const d of this.decals) { const onFin = d.parent === this.fin && d.position.z > 0; d.visible = k !== "mussel" || onFin; (d.material as THREE.MeshBasicMaterial).color.setScalar(k === "silt" ? 0.55 : k === "mussel" ? 0.7 : 1); }
     U_MUS.value = k === "mussel" ? 1 : 0;
     // the glazing: clear in 1948, murky under silt in 2001, crusted over today
     const gm = GLAZE_M() as THREE.MeshLambertMaterial; gm.color.set(k === "metal" ? "#ffffff" : k === "silt" ? "#7a7a6a" : "#4a4038"); gm.emissive.set(k === "metal" ? "#1a2a36" : "#000000"); }
   pose(q: PlanePose, t: number) {
     this.g.position.set(...q.p); this.g.rotation.set(0, q.yaw, 0); this.body.rotation.order = "ZXY"; this.body.rotation.set(q.roll ?? 0, 0, q.pitch ?? 0);
     const sp = q.prop ?? 0;
-    this.props.forEach((pg, i) => { pg.rotation.x = (sp > 0.5 ? t * 40 + i * 1.3 : t * 6 * sp + i * 0.7) % (Math.PI * 2); pg.children.forEach((c, k) => { if (k > 0) c.visible = sp < 0.85; }); });
+    const bent = sp < 0.5;
+    this.props.forEach((pg, i) => { pg.rotation.x = bent ? Math.PI / 4 + 0.2 * i : (t * 40 + i * 1.3) % (Math.PI * 2);
+      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; c.scale.set(1, bent ? 0.55 : 1, 1); c.rotation.z = bent ? -0.7 : 0; } }); });
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
-      this.fin.position.set(-13.0, -1.32, -3.4); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.5, 0.04); }
+      this.fin.position.set(-13.4, -1.32, -6.9); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.3, 0.04); /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
     else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }
     this.skin(q.skin ?? "metal");
   }

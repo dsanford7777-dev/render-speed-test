@@ -247,6 +247,33 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - A close-up on a board item is planned so the whole item (the "?" and the entire crack) fits between the pill's bottom and 61 %; move or resize the item on the page if the camera alone cannot.
 - Check every corner of a wide shot for the end of a set piece: aimed at the rib's end, the flood shot showed it as a straight-edged wedge against a hazy wall. Aim so the face runs out past the frame.
 
+**Lake Mead review (Dec 9: 35 faults)**
+- Sets carry no ink line, the ground included: put terrain sheets and lake beds on `NOINK`. The ink pass drew every terrain crease as a long black ruled stroke (lakebed contours, a diagonal across a slope, strokes across a beach).
+- No tiled bitmap on ground or beds. A grit or silt canvas repeated over the terrain drew square tile seams. Shade ground with seamless value noise in world space on top of the vertex colour (`smoothGround` in `lakemead/lsets.ts`). A crust texture on a model is drawn wrapped round its canvas edges so it tiles with no seam.
+- Water ripples fade out before their wavelength shrinks to a few pixels (`fwidth` of the water's position in the shader). Finer ripples aliased into blocky scanline stripes in the mirrored clouds and a halftone dot pattern on the near water.
+- An aircraft reads as itself at phone size. Give it an ink outline, an opaque double-sided skin (a single-sided fuselage showed the wing through it), and its key parts in frame: long fuselage, glazed nose, long straight wings, the engines, the tall fin. A crust that covers it (mussels) keeps the shape readable. Stopped props are bent back and short; a stopped blade standing straight up read as poking through the fuselage.
+- Screen direction holds across cuts: every camera on a moving vehicle stays on one side of its line of travel (Lake Mead: every crash camera on +x, so the plane always flies screen left). Cameras on things beside it (the rafts) stay on the same side.
+- A shot inside a vehicle shows it is inside: frames, glazing and controls round the people, and the hands on the controls. A green wall with open sky above read as outdoors.
+- An instrument face is one painted disc, bezel and all, square on and filling the upper middle of the frame. A separate bezel ring drew broken segments off centre, and an empty panel below it read as a dead lower third.
+- An in-world plate's lettering fits inside its own border with a margin (`fillText` with a max width). Plates the line is about sit above 58 %.
+- A cut lands on the frame where a caption group starts (`Math.ceil(onset * FPS)`), never two frames before it and never on a word inside a group. Otherwise the last line's caption is carried across the cut onto the next picture. `lakemead/story.ts` snaps every cut onto the nearest caption-group start (`GROUP_STARTS`, the same grouping as `shared/Captions.tsx`).
+- The same subject in three shots gets three different setups (side, height, distance). The same wreck from the same high rear-quarter three times was flagged as one repeated shot.
+- A label that names a group ("5 MEN / 2 RAFTS") starts only in the shot that shows them. A label that names a person ("BROKEN ARM") points at someone who shows it (a sling: `armSling` in `bridge/toon.ts`).
+- Several people in a vertical frame sit or stand side by side across the view, not one behind another. A raft's crew in a row along the camera's line hid the captain's face.
+- A rescue shows the rescuer (a boatman at the wheel), and "a private team" shows more than one person.
+- "Giving it back" or any claim about a thing shows the thing (the wreck's dark shape under the water). "Dropped" shows the drop: the water level falls during the shot and the pale ring grows.
+- A broken-off part (a tail fin) is shown lying beside the stub it came from, from above, so its outline reads.
+- A captain wears bars on his cap too (`bars` now also works on the `visor` cap). A badge alone read as no rank.
+- The end card's main figure is one of the story's people, never a new face. The mascot appears in place (`popIn` on `SubscribeTag`), so he is never half in frame at the edge.
+- The same words are shown once: a sign that says the name stands in for the caption (`CAPTION_MUTE` over that group), with no pill on top of it.
+
+- (Fix round) A seated figure's hands go on what it holds: `bodyFront` in `bridge/toon.ts` now draws a seated figure's arms to its `hands` (pilots on their wheels, a scientist on his instrument); before, `sit` ignored them and the arms hung at the sides.
+- (Fix round) A whole aircraft in a 9:16 frame is shot from high off a quarter (nose or tail), so its long diagonal runs down the frame; side-on or head-on, a 30-43 m plane needs 60-80 m of distance and is lost in underwater murk. Check both wingtips, the nose and the tail against the frame edges, and the nearest part against 58 %.
+- (Fix round) An instrument close-up has more instruments under it (a second row of gauges, switches, placards), and the camera sits in front of the seats: a seat cushion between the lens and the panel showed as an orange block.
+- (Fix round) A tall background subject (a sinking fin) is checked against the top pill's settled bottom edge too, not only heads.
+- (Fix round) A lone figure in low sun casts no shadow (`noCast`): the flat card's shadow, seen edge-on, drew a thin ruled line across the beach.
+- (Fix round) Mussel crust reads as shells when each shell is about real size on screen (tens of pixels in a close-up), rounded, dark at the hinge and lighter at the rim with soft curved growth bands; sharp zigzag stripes read as a chevron print, tiny shells as gravel. Frame a crust close-up so the crusted surface's edge sits below the pill, with water above it.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

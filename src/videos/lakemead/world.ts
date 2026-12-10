@@ -33,9 +33,9 @@ const LP: Record<Light, LightPreset> = {
   // inside the nose: the same day light through the glazing
   cabin: { ...D, fogNear: 300, fogFar: 3600, lit: [1.32, 1.26, 1.12], shade: [0.5, 0.48, 0.5], lift: [0.07, 0.07, 0.075], charTint: [1.02, 0.98, 0.93], sideTint: [0.92, 0.92, 0.95], hemiI: 0.8, sunI: 1.9, sunCol: "#fff0d4", sky: "#b0cce4", ground: "#8a7a62", fog: "#dfe0da" },
   // 280 feet down: dim green-blue, the light from straight above, the murk close
-  deep: { ...D, fogNear: 8, fogFar: 85, lit: [0.95, 1.08, 1.05], shade: [0.42, 0.5, 0.5], lift: [0.05, 0.07, 0.07], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.75, sunI: 1.0, sunCol: "#cfeee4", sky: "#5a9a96", ground: "#3a4a42", fog: "#123c40" },
+  deep: { ...D, fogNear: 12, fogFar: 125, lit: [0.95, 1.08, 1.05], shade: [0.42, 0.5, 0.5], lift: [0.05, 0.07, 0.07], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.75, sunI: 1.0, sunCol: "#cfeee4", sky: "#5a9a96", ground: "#3a4a42", fog: "#123c40" },
   // about 100 feet down today: brighter, the surface shimmering overhead
-  shallow: { ...D, fogNear: 10, fogFar: 110, lit: [1.1, 1.2, 1.12], shade: [0.46, 0.53, 0.52], lift: [0.06, 0.08, 0.08], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.85, sunI: 1.4, sunCol: "#dff6ea", sky: "#7ab8b0", ground: "#4a5a50", fog: "#24605e" },
+  shallow: { ...D, fogNear: 14, fogFar: 170, lit: [1.1, 1.2, 1.12], shade: [0.46, 0.53, 0.52], lift: [0.06, 0.08, 0.08], charTint: [1, 1, 1], sideTint: [0.9, 0.95, 0.95], hemiI: 0.85, sunI: 1.4, sunCol: "#dff6ea", sky: "#7ab8b0", ground: "#4a5a50", fog: "#24605e" },
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { lake: "#dfe0da", late: "#e0bc98", today: "#e2e2dc", cabin: "#dfe0da", deep: "#123c40", shallow: "#24605e" };
@@ -50,7 +50,7 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
   // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
   hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
@@ -64,6 +64,8 @@ const OUT: Record<string, Who> = {
   sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "cap", cap: "#f2f2ea", buttons: "#e8c030", skin: "#e8c09c", hair: "#2a1e16" }, 807, "sonar2"),
   // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
   ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
+  // the Park Service boatman of 1948 who brought the launch out: a ranger's flat hat, a grey-green shirt
+  boatman: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 809, "boatman"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
@@ -98,7 +100,8 @@ export class LmWorld {
     this.plane.g.visible = false; this.lake.group.add(this.plane.g);
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
     // the wreck on the bed: its belly on the silt, nose toward +z
-    this.wreck.g.traverse((o) => o.layers.set(NOINK)); this.deep.group.add(this.wreck.g);
+    // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
+    this.deep.group.add(this.wreck.g);
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -136,6 +139,8 @@ export class LmWorld {
       K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
       const wk = st.wake; U.uWakeP.value.set(wk ? wk.w : 4, wk ? wk.s : 0, wk?.fresh ?? 0, 0); if (wk) U.uWake.value.set(wk.a[0], wk.a[1], wk.b[0], wk.b[1]);
       const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
+      if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
+      U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
@@ -148,7 +153,7 @@ export class LmWorld {
       K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
-      K.cabin.visible = !!st.cabin;
+      K.cabin.visible = !!st.cabin; K.stool.visible = !!st.people?.some((q) => q.who === "simeroth"); // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);
@@ -189,9 +194,9 @@ export class LmWorld {
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
+        const eb = q.eyes ?? bl, kkey = `F|${q.sling ? "SL|" : ""}${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0 }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);

@@ -50,16 +50,20 @@ float lakeY(float x, float z){
   return y;
 }`;
 /** the cabin (the B-29's nose seen from inside): where it hangs over the 1948 water, facing +z */
-export const CAB: V3 = [midX(-900), 28, -900];
+export const CAB: V3 = [midX(-900), 180, -900];
 /** where the plane comes down onto the water and slides to a stop (z), and where it sinks */
-export const HIT_Z = 400, STOP_Z = 635;
+export const HIT_Z = 400, STOP_Z = 600;
 /** the crash runs up a straight line x = PX */
 export const PX = 45;
 export const SINK: V3 = [PX, 0, STOP_Z];
-/** the two rafts beside the sinking plane (off its left wing, toward -x... screen right from the usual cameras) */
-export const RAFT1: V3 = [SINK[0] - 34, 0, SINK[2] - 20], RAFT2: V3 = [SINK[0] - 36.8, 0, SINK[2] - 17.4];
+/** the two rafts off the sinking plane's tail, on its +x side (every crash camera is on +x, so the plane always flies screen
+ *  left); their long axes along x and side by side across z, so a camera on +x looking back toward the tail
+ *  sees both rafts whole in a tall frame and all five faces */
+export const RAFT1: V3 = [PX + 12, 0, STOP_Z - 16.4], RAFT2: V3 = [PX + 11.6, 0, STOP_Z - 14.1];
 /** the sonar boat in 2001 */
 export const SONAR: V3 = [midX(1400) - 20, 0, 1400];
+/** the end card: Capt. Madison on the 1948 shore above the crash site, the lake behind him */
+export const SHORE: V3 = [392, 0, 700];
 /** the ranger today: on the dry flat at St. Thomas, near the water's edge */
 export const SUN_DAY: V3 = [0.45, 0.62, 0.62];
 
