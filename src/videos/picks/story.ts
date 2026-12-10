@@ -452,5 +452,6 @@ export const ITEMS = (): Item[] => ([
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [];
+// the spot (V3) starts at episode frame 3126: end the last caption ("2") there so it does not flash back for 5 frames after the flyer
+export const CAPTION_MUTE: [number, number][] = [[3126, 3131]];
 void expo; void t;
