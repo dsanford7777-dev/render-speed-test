@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
+import { SET, SHORE, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
 import { desertSkyTex, sonarTex, altTex, panelTex, secretTex, signTex, planformTex } from "./lpaint";
 import { loft } from "../bomber/b17";
 
@@ -155,7 +155,7 @@ vec2 grad(vec2 p, float t, float px){
   wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
   // foam where the torn-off engines came down and lie half sunk: a broken white collar round each
   for (int k = 0; k < 3; k++) { vec4 sp = uSpl[k]; if (sp.w <= 0.0) continue; float ds = length(p - sp.xy);
-    float c = (1.0 - smoothstep(sp.z * 0.55, sp.z, ds + 0.6 * sp.z * (vn(p * 1.3 + float(k) * 7.0) - 0.5))) * smoothstep(0.3, 0.6, vn(p * 2.1 + float(k) * 3.0 + t * 0.5));
+    float c = (1.0 - smoothstep(sp.z * 0.55, sp.z, ds + 0.6 * sp.z * (vn(p * 0.45 + float(k) * 7.0) - 0.5))) * smoothstep(0.35, 0.6, vn(p * 0.55 + float(k) * 3.0 + t * 0.3)) * (1.0 - smoothstep(0.8, 1.6, length(fwidth(p * 0.55))));
     wc = mix(wc, vec3(0.93, 0.95, 0.95), c * sp.w * 0.9); }
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
@@ -221,6 +221,12 @@ const launch = () => { const g = hull(8.5, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
   const fw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); fw.position.set(0.99, 1.35, 0); fw.rotation.y = -Math.PI / 2; cab.add(fw);
   { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), rf); wh.rotation.y = Math.PI / 2; wh.position.set(0.85, 1.05, 0.45); cab.add(wh);
     const ax = new THREE.Mesh(boxGeo(V(0.85, 1.02, 0.42), V(1.0, 1.08, 0.48)), rf); cab.add(ax); }
+  // a bench along the starboard side and a life ring hung on the cabin's side: it reads as a boat from on board (Lake Mead
+  // review 3: the arm shot's background was blank brown planes)
+  g.add(new THREE.Mesh(boxGeo(V(-3.3, 0.06, 0.78), V(0.6, 0.44, 1.22)), lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true }))));
+  { const lr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.085, 10, 24), lam("lmLifeR", () => ({ color: "#f2efe6" }))); lr.add(ring);
+    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
+    lr.position.set(1.8, 1.15, -0.99); cab.add(lr); }
   shadowAll(cab); g.add(cab); return g; };
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
 const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "lmSonarB");
@@ -260,6 +266,11 @@ export function buildLake(): LakeSet {
       { const sc = 1.1 + 1.1 * rr(i * 3.2); bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 6), m: M4(x, y - 0.55 * sc, z, rr(i * 1.7) * 6, sc, sc * 1.9), tint: 0.9 + 0.15 * rr(i * 6) }); } }
     for (let i = 0; i < 160; i++) { const x = ST.x - 90 + rr(i * 2.9) * 180, z = ST.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (y < WATER_NOW + 0.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 28) continue;
       const s = 0.25 + 0.6 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
+    // boulders and rock ledges along the 1948 waterline, in clusters, half in the water (Lake Mead review 3: flat sand meeting
+    // flat water drew one ruled straight shoreline): they break the line into an uneven edge, each with its mirror below it
+    { let n = 0; for (let i = 0; i < 60000 && n < 1400; i++) { const x = -900 + rr(i * 5.7 + 3) * 1900, z = -1400 + rr(i * 9.1 + 7) * 3800, y = lakeY(x, z);
+        if (y < -0.9 || y > 1.8 || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
+        const sc = 0.8 + 3.2 * Math.pow(rr(i * 1.9), 2); rl.push({ g: rockGeo(sc, i + 5000, 1, 0.6), m: M4(x, y - sc * 0.3, z, rr(i * 2.3) * 6, 1, 0.75) }); n++; } }
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); }
   // ---- St. Thomas: concrete foundations and low broken walls on the dry flat, the Park Service sign ----
   const town = new THREE.Group(); G.add(town);

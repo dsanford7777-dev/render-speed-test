@@ -84,7 +84,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private loose: LooseEngine[] = [];
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private loose: LooseEngine[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -99,6 +99,11 @@ export class LmWorld {
     this.lake = buildLake(); this.deep = buildDeep();
     R.add(this.lake.group, this.deep.group);
     this.plane.g.visible = false; this.lake.group.add(this.plane.g);
+    // the plane's mirror image in glassy water ("smooth as glass", Lake Mead review 3): a dim, blue-tinted copy flipped under the
+    // surface, drawn over the water (the water is opaque) after everything else, never inked
+    { const mm = new THREE.MeshBasicMaterial({ color: "#6f8a9c", transparent: true, opacity: 0.42, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: true });
+      this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { m.material = (m.material as THREE.Material).transparent ? new THREE.MeshBasicMaterial({ visible: false }) : mm; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
+      this.mirror.g.visible = false; this.lake.group.add(this.mirror.g); }
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
     // the wreck on the bed: its belly on the silt, nose toward +z
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
@@ -147,6 +152,7 @@ export class LmWorld {
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
+      this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { this.mirror.pose(st.plane, t); this.mirror.g.position.y = 2 * lvl - st.plane.p[1]; this.mirror.g.scale.y = -1; }
       this.loose.forEach((e, i) => { const q = st.loose?.[i]; e.g.visible = !!q; if (q) { e.g.position.set(...q.p); e.g.rotation.set(q.r[0], q.r[1], q.r[2]); } });
       K.spray.forEach((m, i) => { const sp = st.spray?.[i]; m.visible = !!sp && sp.k > 0 && sp.k < 1; if (sp && m.visible) { const k = sp.k, rise = Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5), fall = 1 - Math.max(0, (k - 0.55) / 0.45);
           m.position.set(sp.p[0], lvl - 0.2, sp.p[2]); m.rotation.set(0, sp.yaw, 0); m.scale.set(sp.r * (0.4 + 0.8 * k), sp.h * rise * (0.4 + 0.6 * fall), sp.r * (0.4 + 0.8 * k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fall; } });
@@ -159,7 +165,7 @@ export class LmWorld {
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.stool.visible = false; // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
-      Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);
+      Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
       this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown }, t);
     }
