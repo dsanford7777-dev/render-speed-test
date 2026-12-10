@@ -61,6 +61,11 @@ if os.path.isfile(os.path.join(folder, "conference.json")):     # the toughest-c
     import conference
     conference.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "dream.json")):     # the college v NFL dream matchup: its pack is built by dream.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import dream
+    dream.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "draft.json")):     # the football draft folder: its pool pack is built by draft.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import draft
