@@ -145,8 +145,8 @@ const drive = (s: ShotDef, f: number, x0: number, expr: Expr, c: number[], look 
 /** the opening's young soldier: the ward (his cot), the office (the flag) */
 const COTC = (): V3 => { const [cx, cz] = COTS[0]; return Rm(cx, COT.y + 0.1, cz - 0.6); };
 /** a held hat (front view): its middle in front of the chest, brim to the camera */
-const heldHat = (c: Cam, p: V3, y = 1.0): { p: V3; yaw: number; tilt: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
-  return { p: add(p, (tx / l) * 0.2, y, (tz / l) * 0.2), yaw: Math.atan2(tx, tz), tilt: 1.05 }; };
+const heldHat = (c: Cam, p: V3, y = 1.0): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
+  return { p: add(p, (tx / l) * 0.2, y, (tz / l) * 0.2), yaw: Math.atan2(tx, tz), tilt: 0.35, roll: 1.25 }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He survived a bullet / and typhoid in the / Civil War...: three pictures of the young soldier (one face per picture, the same
@@ -230,7 +230,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 20, roadZ(X - 20)), 1]] }; },
   // ...part of the Arrowhead Trail. Summer highs there usually: high over the trail, Clark's rig small on it among the domes;
   // the camera rises
-  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 2.2, -7.2, 1.2, 0.3, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 12, roadZ(st.rig!.p[0] + 12)), 2]); return st; },
+  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 12, roadZ(st.rig!.p[0] + 12)), 2]); return st; },
   // ...pass 100 degrees.: close on Clark at the reins under the high sun, facing forward on the seat
   heat: (s, f) => ({ ...drive(s, f, 40, "firm", [-3.1, 0.95, -2.3, 0, 0.8, 0, 40], 0.1), rigCrop: true }),
   // In what is now Valley of Fire, he stopped.: high over the valley's red domes, the rig turning off the road and rolling to a
@@ -238,7 +238,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.85), x = WAG.x + 4 * (1 - k), zk = smooth(k * 1.2), z = roadZ(x) + (WAG.z - roadZ(x)) * zk;
     const vz = (WAG.z - roadZ(x)) * 1.2 * 6 * Math.max(0, k * 1.2) * Math.max(0, 1 - k * 1.2) + 0.0001, yaw = k > 0.98 ? YAW : Math.atan2(-vz, -4);
     const rp = gD(x, z), d = driver(rp, "firm", 0.1, yaw), sp = seatOf(rp, yaw);
-    const cam = mv(s, f, { pos: add(WP(), -7, 4.6, -17), look: add(rp, 1.6, 1.9, 6), fov: 34, roll: 0 }, { pos: add(WP(), -6.4, 4.4, -16.2), look: add(rp, 1.6, 1.9, 6), fov: 34, roll: 0 });
+    const cam = mv(s, f, { pos: add(WP(), -7, 4.6, -17), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 }, { pos: add(WP(), -6.4, 4.4, -16.2), look: add(rp, 2.7 - 1.7 * k, 1.4, 6), fov: 31, roll: 0 });
     return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring,
