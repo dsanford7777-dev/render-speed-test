@@ -292,6 +292,24 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Wake foam is long streaks along the wake (three octaves of stretched noise), never one octave of square-celled noise, which drew blocky patches.
 - An end card's mascot stands on ground: the camera looks down from higher so the sand reaches above his feet on the left.
 
+**Crater review 1 (Dec 10: 25 faults)**
+- (new) The 45-frame minimum beats "three pictures in the first 3 s" when the caption groups fall at 1.4 s and 2.1 s: merge the opening into one shot to the next group start rather than leave a 42-frame shot. The opening reads as its place at frame 0: the thing on the ground, the ground itself, the edge of the field and a farm cue (a farmhouse and fence) behind it, the subject's shadow on the ground (`castShadow` on small props too) and its middle a little into the soil, never hung above it.
+- (new) A held paper gets hands you can see: the arms end on its two side edges and an ink dot sits on each edge in front of the paper (`held()` and `grips` in `crater/story.ts` / `world.ts`). Hands targeted just past the edges read as arms hanging at the sides.
+- (new) Windows are glass, never flat black boxes: a painted pane (sky-pale at the top, darker below, a glare streak) with white sash bars and a frame (`windowTex` in `crater/cpaint.ts`), tinted orange in a fire.
+- (new) A side-on standing figure has two legs a step apart and both arms; a pointing figure's far arm hangs past the torso's front edge (`bodySide` stand mode in `bridge/toon.ts`). Before, the legs were drawn 8 units apart and read as one stick leg, and a pointer had no far arm.
+- (new) Brows are never drawn on a cap's visor: caps get `browUnderBrim` too (`brimBottom` in `bridge/toon.ts` now knows the cap's visor).
+- (new) A small prop "found" is in the hand above 58 % and the count matches the line ("two stones": two). A jeweller examining a stone holds it out in front of him at chest height, not at his forehead; the colleague's pointing hand ends at the stone.
+- (new) "Poured into" is a stream: two files of people and a wagon with its team on the road, coming toward the camera along it, shot from high on the road's shoulder so no near grass fills the bottom.
+- (new) A worker or a sorter is shown at the work: hands in the gravel in profile at the table; "dug up" and "dig in the dirt" show the blade going into the soil and coming out with a load, and a heap of dug soil beside.
+- (new) A sign that says the word stands in for that caption group (HOTEL: `CAPTION_MUTE` over "hotel."), the same as names.
+- (new) A night fire never leaves the frame mostly near-black: lift the moonlight and ground tint, frame the burning buildings big, sky not forest at the top; measure the share under 12 % luminance (under 15 %). Two rival plants look different (colour, roof, sign) and their signs differ. Flames come out of windows (base at the sill, licking up the wall) and along roofs, with a glow behind them; flame cards have soft bases (a hard bottom edge cut by a roof read as dash streaks); no flame floats behind a machine with nothing burning there. No conveyor or slab that reads as a floating ramp.
+- (new) A label clears the head in its settled place with a real gap (aim the camera so the crown sits a few percent under the stamp's bottom edge, measured on the rendered frame).
+- (new) "Arkansas bought" needs the buyer: a state official holding the deed (DEED / STATE OF ARKANSAS, a seal) in both hands; the park sign shot gets a ranger at the sign, his hand on its corner, and a camera that moves.
+- (new) No card shadows on a booth or a wall behind people standing close to it (`noCast` on everyone in a booth shot): they read as grey ghost silhouettes.
+- (new) "Tens of thousands of diamonds" shows diamonds: stones held up and glinting in hands and sieves, glints on the soil; every visitor at least 12 % of the frame height (a lower, closer camera on a tighter group).
+- (new) The mascot's arm before his wind-up is clamped too (`extrapolateLeft: "clamp"` in `shared/SubscribeTag.tsx`): during the pop-in it extrapolated backward and hung to his knees.
+- The end card's main figure's brim tip stays left of 84 % in the Like/Share band: shift the camera's look, measure the brim at full size.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

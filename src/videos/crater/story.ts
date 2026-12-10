@@ -148,7 +148,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const D = 1.0 + 0.35 * u, h = 0.16 + 0.055 * u, pos = add(GEM0, -dx * D, h, -dz * D), look = add(pos, dx * 10, -10 * Math.tan(((Math.atan2(h, D) * 180) / PI - 2.2) * PI / 180), dz * 10);
     return { light: "day", dof: 0.12, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.055, spark: 0.9 }],
       cam: { pos, look, fov: 40, roll: 0.01 - 0.02 * u },
-      subjects: [["the diamond", GEM0, 0.03], ["the farmhouse", Fm(HOUSE.x, 3, HOUSE.z), 3]] }; },
+      subjects: [["the diamond", GEM0, 0.03], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it
   company: (s, f) => { const cam = mv(s, f, { pos: add(MGR, 0.35, 1.9, -3.5), look: add(MGR, 0.1, 0.8, 0.6), fov: 50, roll: 0.02 }, { pos: add(MGR, 0.3, 1.88, -3.2), look: add(MGR, 0.1, 0.8, 0.6), fov: 50, roll: -0.01 });
@@ -204,7 +204,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // beside the new town sign, his hand on its post, the general store behind; seen from across the road
   town: (s, f) => { const PR = gF(TSIGN.x - 2.45, TSIGN.z - 0.45), post = Fm(TSIGN.x - (TSIGN.w / 2 - 0.2), 1.05, TSIGN.z - 0.12);
     return { light: "day", dof: 0, focus: head(PR), people: [P("promo", PR, "smile", 0, { hw: [post], heading: PI })],
-      cam: mv(s, f, { pos: Fm(TSIGN.x - 0.1, 2.5, TSIGN.z - 10.6), look: Fm(TSIGN.x - 0.3, 1.95, TSIGN.z), fov: 58, roll: 0.02 }, { pos: Fm(TSIGN.x - 0.5, 2.5, TSIGN.z - 10.2), look: Fm(TSIGN.x - 0.35, 1.95, TSIGN.z), fov: 58, roll: -0.01 }),
+      cam: mv(s, f, { pos: Fm(TSIGN.x - 0.1, 2.5, TSIGN.z - 10.6), look: Fm(TSIGN.x - 0.75, 1.95, TSIGN.z), fov: 58, roll: 0.02 }, { pos: Fm(TSIGN.x - 0.5, 2.5, TSIGN.z - 10.2), look: Fm(TSIGN.x - 0.8, 1.95, TSIGN.z), fov: 58, roll: -0.01 }),
       subjects: [["the town sign", Fm(TSIGN.x, TSIGN.y, TSIGN.z), 0.5], ["the promoter", head(PR), 0.25]] }; },
   // ...with a three-story hotel.: the hotel from the street, low and rising
   hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z);
@@ -238,7 +238,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "night", dof: 0, focus: add(P1F, 10, 4, 30), glow: 1, fire: fl.flames, glows: fl.glows,
       smoke: [...smokeFrom([add(P1F, 0, 12, 5), add(P1F, -4, 11, 4)], f, 1.3, 4), ...smokeFrom([add(P2F, 0, 11, 4)], f, 1.3, 4)],
       fireLight: [[add(P1F, 0, 7, -6), 420], [add(P2F, 0, 7, -6), 420], [add(P1F, 10, 4, -20), 120]],
-      cam: mv(s, f, { pos: add(P1F, 9, 14, -50), look: add(P1F, 11, 1.0, 30), fov: 40, roll: 0.01 }, { pos: add(P1F, 9.5, 13.8, -48), look: add(P1F, 11, 1.0, 30), fov: 40, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(P1F, 8, 13, -84), look: add(P1F, 8.5, 4.5, 30), fov: 44, roll: 0.01 }, { pos: add(P1F, 8.3, 12.9, -82), look: add(P1F, 8.5, 4.5, 30), fov: 44, roll: -0.01 }),
       subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(P2F, 0, 5, 3), 4]] }; },
   // Buildings and machines burned, and many suspected arson.: plant 1's end and its boiler house burning: flames out of the
   // plant's windows and over the boiler house roof, the boiler and the red flywheel under it lit by the fire; the two
@@ -263,7 +263,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0.35, focus: head(DG), closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
       gems: [{ p: add(hd, 0.0, 0.085, -0.06), s: 0.1, spark: 0.5 }], heaps: [{ p: add(DG, 0.75, -0.02, -0.25), r: 0.42 }],
       cam: mv(s, f, { pos: add(DG, 0.3, 1.55, -3.6), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: 0.02 }, { pos: add(DG, 0.26, 1.55, -3.45), look: add(DG, -0.15, 1.42, 0), fov: 42, roll: -0.01 }),
-      subjects: [["the big diamond", add(hd, 0.0, 0.085, -0.06), 0.03], ["the worker", head(DG), 0.25]] }; },
+      subjects: [["the big diamond", add(hd, 0.0, 0.085, -0.06), 0.08], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, idle, its door boarded up with a CLOSED sign, from off its left side
   closed: (s, f) => ({ light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true,
     cam: mv(s, f, { pos: add(P1F, 2.4, 2.2, -13), look: add(P1F, 0, 2.3, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, 2.2, 2.15, -12.3), look: add(P1F, 0, 2.3, 0), fov: 46, roll: 0.02 }),
@@ -318,7 +318,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Visitors have found tens of thousands of diamonds.: the field today, closer and lower: visitors all over it digging and
   // sifting, two holding up stones that glint, more stones glinting in a sieve and on the soil
   visitors: (s, f) => { const u = u01(s, f);
-    const A1 = gF(-1.1, 6.5), A2 = gF(1.25, 7.6), A3 = gF(-1.7, 10.6), A4 = gF(0.35, 10.0), A5 = gF(1.9, 11.7);
+    const A1 = gF(-0.55, 6.3), A2 = gF(1.25, 7.6), A3 = gF(-1.7, 10.6), A4 = gF(0.35, 10.0), A5 = gF(1.9, 11.7);
     const d1 = digging(A1, (u * 1.6) % 1), d3 = digging(A3, (u * 1.6 + 0.5) % 1, 1), sv = add(A4, 0.42 + 0.03 * Math.sin(f * 0.9), 0.16, -0.28), h2 = add(A2, -0.28, 0.98, -0.2), h5 = add(A5, -0.3, 1.36, -0.2);
     const ppl: Person3[] = [P("vis2", A1, "smile", 0, { hw: d1.hw, heading: PI }), P("mom", A2, "smile", -0.6, { mode: "kneel2", hw: [h2], heading: PI }), P("dad", A3, "smile", 0, { hw: d3.hw, heading: PI }),
       P("kid", A4, "smile", 0.5, { mode: "kneel2", hw: [add(sv, -0.27, 0.03, 0), add(sv, 0.27, 0.03, 0)], heading: PI }), P("vis3", A5, "smile", 0, { hw: [h5], heading: PI })];
@@ -326,7 +326,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "today", dof: 0, focus: gF(0, 10), people: ppl, shovels: [d1.sh, d3.sh], sieve: { p: sv, tilt: 0.05 },
       heaps: [{ p: add(A1, 0.7, -0.02, -0.2), r: 0.34 }, { p: add(A3, -0.7, -0.02, -0.2), r: 0.3 }],
       gems: [{ p: add(h2, 0, 0.04, -0.03), s: 0.04, spark: 1.3 }, { p: add(h5, 0, 0.04, -0.03), s: 0.04, spark: 1.3 }, { p: add(sv, 0.05, 0.03, 0), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.03, 0.05), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
-      cam: mv(s, f, { pos: add(gF(0.45, -0.2), 0, 2.5, 0), look: add(gF(0.1, 10), 0, 0.55, 0), fov: 50, roll: 0.02 }, { pos: add(gF(0.1, 0.3), 0, 2.45, 0), look: add(gF(0.1, 10), 0, 0.55, 0), fov: 50, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(gF(0.45, -0.2), 0, 2.5, 0), look: add(gF(-0.3, 10), 0, 0.55, 0), fov: 50, roll: 0.02 }, { pos: add(gF(0.1, 0.3), 0, 2.45, 0), look: add(gF(-0.3, 10), 0, 0.55, 0), fov: 50, roll: -0.01 }),
       subjects: ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, q.mode ? 0.9 : 1.5), 0.25] as [string, V3, number]) }; },
   // So... was it bad luck... or sabotage?: Huddleston on his field again (1906), friendly, right of centre (his brim left of the
   // Like column); the subscribe card over the open ground left of him, held to the last frame
