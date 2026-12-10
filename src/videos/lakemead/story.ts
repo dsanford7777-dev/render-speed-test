@@ -269,7 +269,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...almost in one piece, about 280 feet down.: 2001, in the dark water, from high off its nose: the whole plane on the bed,
   // its tall fin still standing
   found: (s, f) => ({ light: "deep", dof: 0, focus: WR_MID, wreck: Y2001,
-    cam: mv(s, f, { pos: Dp(28, 22, 32), look: Dp(1.5, 1.0, 1.0), fov: 69, roll: 0.03 }, { pos: Dp(26.5, 21, 30.5), look: Dp(1.5, 1.0, 1.0), fov: 69, roll: -0.02 }),
+    cam: mv(s, f, { pos: Dp(28, 22, 32), look: Dp(5.4, 1.0, -0.6), fov: 79, roll: 0.03 }, { pos: Dp(26.5, 21, 30.5), look: Dp(5.4, 1.0, -0.6), fov: 79, roll: -0.02 }),
     subjects: [["the bomber", WR_MID, 4]] }),
   // And now, the lake is giving it back.: today, from high over the shrunken lake, its pale bathtub ring, and the bomber's dark
   // shape under the water where it lies
@@ -296,7 +296,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160,
-    cam: mv(s, f, { pos: Lk(ST.x - 46, ST.y + 46, ST.z - 30), look: Lk(ST.x - 8, ST.y - 4, ST.z + 2), fov: 50, roll: 0.03 }, { pos: Lk(ST.x - 42, ST.y + 44, ST.z - 27), look: Lk(ST.x - 8, ST.y - 4, ST.z + 2), fov: 50, roll: -0.02 }),
+    cam: mv(s, f, { pos: Lk(ST.x - 46, ST.y + 46, ST.z - 30), look: Lk(ST.x - 13.3, ST.y - 4, ST.z + 0.1), fov: 54, roll: 0.03 }, { pos: Lk(ST.x - 42, ST.y + 44, ST.z - 27), look: Lk(ST.x - 13.3, ST.y - 4, ST.z + 0.1), fov: 54, roll: -0.02 }),
     subjects: [["the ruins", add(gL(ST.x - 6, ST.z + 10), 0, 0.6, 0), 2]] }),
   // ...St. Thomas.: the Park Service sign among the foundations, from low, above the captions
   thomas: (s, f) => ({ light: "today", dof: 0.3, focus: SIGN, shadowR: 60,
