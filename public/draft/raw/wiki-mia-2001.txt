@@ -1,0 +1,1151 @@
+{{short description|American college football season}}
+{{Use American English|date=February 2026}}
+{{Use mdy dates|date=August 2023}}
+{{Infobox college sports team season
+ |year=2001
+ |team=Miami Hurricanes
+ |sport=football
+ |image=Miami Hurricanes logo.svg
+ |image_size=125
+ |conference=Big East Conference
+ |conference_link=Big East Conference (1979–2013)
+ |division=
+ |short_conf=Big East
+ |CoachRank=1
+ |APRank=1
+ |record=12–0
+ |conf_record=7–0
+ |head_coach=[[Larry Coker]]
+ |hc_year=1st
+ |off_coach=[[Rob Chudzinski]]
+ |oc_year=1st
+ |off_scheme=[[Pro-style offense|Pro-style]]
+ |def_coach=[[Randy Shannon]]
+ |dc_year=1st
+ |def_scheme=[[4–3 defense|4–3]] [[Football coverage shells#Cover 2|Cover 2]]
+ |stadium=[[Miami Orange Bowl]]
+ |champion={{Plainlist|
+*Consensus national champion
+*Big East champion
+*Rose Bowl champion
+}}
+ |bowl=[[2002 Rose Bowl|Rose Bowl]] ([[BCS National Championship Game|BCS NCG]])
+ |bowl_result= W 37–14 vs. [[2001 Nebraska Cornhuskers football team|Nebraska]]
+}}
+{{2001 Big East Conference football standings}}
+
+The '''2001 Miami Hurricanes football team''' represented the [[University of Miami]] during the [[2001 NCAA Division I-A football season]]. It was the [[Miami Hurricanes football|Miami Hurricanes]]' 76th season of football and 11th as a member of the [[Big East Conference (1979–2013)|Big East Conference]]. The Hurricanes were led by first-year head coach [[Larry Coker]] and played their home games at the [[Miami Orange Bowl|Orange Bowl]]. They finished the season 12–0 overall and 7–0 in the Big East to finish as conference champion. They were invited to the [[2002 Rose Bowl|Rose Bowl]], which served as the [[Bowl Championship Series|BCS]] National Championship Game, and defeated [[2001 Nebraska Cornhuskers football team|Nebraska]], 37–14, to win the school's fifth national championship.
+
+2001 Hurricanes produced a record 38 [[NFL draft]] picks, and are considered to be one of the greatest college football teams.<ref>{{Cite web|url=https://www.saturdaydownsouth.com/news/college-football/espns-mike-greenberg-explains-why-lsu-had-the-greatest-season-ever-in-cfb-history/|title=ESPN's Mike Greenberg explains why LSU had the greatest season ever in CFB history|first=Andrew|last=Olson|date=January 15, 2020}}</ref><ref>{{Cite web|url=https://bleacherreport.com/articles/2871563-2019-20-lsu-tigers-put-together-the-greatest-season-in-college-football-history|title=2019 LSU Tigers Put Together the Greatest Season in College Football History|first=Kerry|last=Miller|website=bleacherreport.com}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2001
+| poll = AP
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 1
+| time = 8:00&nbsp;pm
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[2001 Penn State Nittany Lions football team|Penn State]]
+| site_stadium = [[Beaver Stadium]]
+| site_cityst = [[University Park, Pennsylvania|University Park, PA]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 33–7
+| attend = 109,313
+}}
+|{{CFB schedule entry
+| date = September 8
+| time = 4:00&nbsp;pm
+| w/l = w
+| rank = 1
+| opponent = [[2001 Rutgers Scarlet Knights football team|Rutgers]]
+| site_stadium = [[Miami Orange Bowl]]
+| site_cityst = [[Miami|Miami, FL]]
+| tv = [[ESPN Events|ESPN+]]
+| score = 61–0
+| attend = 39,804
+}}
+|{{CFB schedule entry
+| date = {{tooltip|September 27|Thursday}}
+| time = 7:30&nbsp;pm
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2001 Pittsburgh Panthers football team|Pittsburgh]]
+| site_stadium = [[Heinz Field]]
+| site_cityst = [[Pittsburgh|Pittsburgh, PA]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 43–21
+| attend = 57,224
+}}
+|{{CFB schedule entry
+| date = October 6
+| time = 12:00&nbsp;pm
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2001 Troy State Trojans football team|Troy State]]
+| site_stadium = Miami Orange Bowl
+| site_cityst = Miami, FL
+| tv = [[ESPN Events|ESPN+]]
+| score = 38–7
+| attend = 36,617
+}}
+|{{CFB schedule entry
+| date = October 13
+| time = 12:00&nbsp;pm
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 2
+| opponent = [[2001 Florida State Seminoles football team|Florida State]]
+| opprank = 14
+| gamename = [[Florida State–Miami football rivalry|rivalry]] / ''[[College GameDay (football)|College GameDay]]''
+| site_stadium = [[Bobby Bowden Field at Doak Campbell Stadium|Doak Campbell Stadium]]
+| site_cityst = [[Tallahassee, Florida|Tallahassee, FL]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 49–27
+| attend = 82,836
+}}
+|{{CFB schedule entry
+| date = {{tooltip|October 25|Thursday}}
+| time = 7:00&nbsp;pm
+| w/l = w
+| rank = 1
+| opponent = [[2001 West Virginia Mountaineers football team|West Virginia]]
+| site_stadium = Miami Orange Bowl
+| site_cityst = Miami, FL
+| tv = [[ESPN College Football|ESPN2]]
+| score = 45–3
+| attend = 44,411
+}}
+|{{CFB schedule entry
+| date = November 3
+| time = 12:00&nbsp;pm
+| w/l = w
+| rank = 1
+| opponent = [[2001 Temple Owls football team|Temple]]
+| site_stadium = Miami Orange Bowl
+| site_cityst = Miami, FL
+| tv = [[ESPN Events|ESPN+]]
+| score = 38–0
+| attend = 31,128
+}}
+|{{CFB schedule entry
+| date = November 10
+| time = 12:00&nbsp;pm
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2001 Boston College Eagles football team|Boston College]]
+| site_stadium = [[Alumni Stadium]]
+| site_cityst = [[Chestnut Hill, Massachusetts|Chestnut Hill, MA]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 18–7
+| attend = 44,500
+}}
+|{{CFB schedule entry
+| date = November 17
+| time = 3:30&nbsp;pm
+| w/l = w
+| rank = 1
+| opponent = [[2001 Syracuse Orangemen football team|Syracuse]]
+| opprank = 14
+| gamename = ''College GameDay''
+| site_stadium = Miami Orange Bowl
+| site_cityst = Miami, FL
+| tv = [[ESPN on ABC|ABC]]
+| score = 59–0
+| attend = 52,896
+}}
+|{{CFB schedule entry
+| date = November 24
+| time = 8:00&nbsp;pm
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2001 Washington Huskies football team|Washington]]
+| opprank = 12
+| site_stadium = Miami Orange Bowl
+| site_cityst = Miami, FL
+| tv = [[ESPN on ABC|ABC]]
+| score = 65–7
+| attend = 78,114
+}}
+|{{CFB schedule entry
+| date = December 1
+| time = 1:00&nbsp;pm
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2001 Virginia Tech Hokies football team|Virginia Tech]]
+| opprank = 14
+| gamename = [[Miami–Virginia Tech football rivalry|rivalry]]
+| site_stadium = [[Lane Stadium]]
+| site_cityst = [[Blacksburg, Virginia|Blacksburg, VA]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 26–24
+| attend = 53,662
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 3, 2002|Thursday}}
+| time = 8:15&nbsp;pm
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2001 Nebraska Cornhuskers football team|Nebraska]]
+| opprank = 4
+| gamename = [[2002 Rose Bowl|Rose Bowl]] ([[BCS National Championship Game|BCS NCG]]) / [[Miami–Nebraska football rivalry|rivalry]]
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| tv = [[ESPN on ABC|ABC]]
+| score = 37–14
+| attend = 93,781
+}}
+}}
+
+==Rankings==
+{{See also|2001 NCAA Division I-A football rankings}}
+{{Ranking movements
+| poll1title     = [[AP Poll|AP]]
+| poll1firstweek = 0
+| poll1lastweek  = 16
+| poll1_0=2 <small>(33)</small>
+| poll1_1=2 <small>(33)</small>
+| poll1_2=1 <small>(37)</small>
+| poll1_3=1 <small>(40)</small>
+| poll1_4=1 <small>(39)</small>
+| poll1_5=1 <small>(34)</small>
+| poll1_6=2 <small>(23)</small>
+| poll1_7=1 <small>(48)</small>
+| poll1_8=1 <small>(47)</small>
+| poll1_9=1 <small>(55)</small>
+| poll1_10=1 <small>(55)</small>
+| poll1_11=1 <small>(44)</small>
+| poll1_12=1 <small>(52)</small>
+| poll1_13=1 <small>(71)</small>
+| poll1_14=1 <small>(72)</small>
+| poll1_15=1 <small>(72)</small>
+| poll1_16=1 <small>(72)</small>
+| poll2title     = [[Coaches Poll]]
+| poll2firstweek = 0
+| poll2lastweek  =16
+| poll2_0=2 <small>(15)</small>
+| poll2_1=2 <small>(16)</small>
+| poll2_2=2 <small>(22)</small>
+| poll2_3=1 <small>(29)</small>
+| poll2_4=1 <small>(34)</small>
+| poll2_5=1 <small>(35)</small>
+| poll2_6=1 <small>(25)</small>
+| poll2_7=1 <small>(48)</small>
+| poll2_8=1 <small>(47)</small>
+| poll2_9=1 <small>(46)</small>
+| poll2_10=1 <small>(41)</small>
+| poll2_11=2 <small>(28)</small>
+| poll2_12=1 <small>(33)</small>
+| poll2_13=1 <small>(59)</small>
+| poll2_14=1 <small>(59)</small>
+| poll2_15=1 <small>(60)</small>
+| poll2_16=1 <small>(60)</small>
+| poll3title     = [[Bowl Championship Series|BCS]]
+| poll3firstweek =8
+| poll3lastweek  =15
+| poll3_8=4
+| poll3_9=3
+| poll3_10=2
+| poll3_11=2
+| poll3_12=2
+| poll3_13=1
+| poll3_14=1
+| poll3_15=1
+}}
+
+==Game summaries==
+<!--  Commented out because image was deleted: [[Image:LarryCoker2.jpg|frame|right|University of Miami head coach Larry Coker hoisting the 2001 [[AFCA National Championship Trophy]], marking Miami's fifth national championship in a span of 18 years. {{deletable image-caption|1=Monday, 24 December 2007}}]] -->
+
+===At Penn State===
+{{AFB game box start
+|Title=Miami (FL) at Penn State
+|Visitor='''No. 2 Hurricanes'''
+|V1=13 |V2=17 |V3=0 |V4=3
+|Host=Nittany Lions
+|H1=0 |H2=0 |H3=0 |H4=7
+|Date=September 1
+|Location=[[Beaver Stadium]], [[University Park, Pennsylvania|University Park, PA]]
+|StartTime=8:00
+|TimeZone=EDT
+|ElapsedTime=
+|Attendance=109,313
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=9:30 |Team=MIA |Event=Sievers 35 yard field goal |Score= MIA 3–0}}
+    {{AFB Game Box Scoring Entry |Quarter=1 |Time=7:23 |Team=MIA |Event=Sands 27 yard pass from Dorsey (Sievers kick) |Score= MIA 10–0}}
+    {{AFB Game Box Scoring Entry |Quarter=1 |Time=3:01 |Team=MIA |Event=Sievers 42 yard field goal |Score= MIA 13–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=13:39 |Team=MIA |Event=Sievers 31 yard field goal |Score= MIA 16–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=11:11 |Team=MIA |Event=Davenport 28 yard pass from Dorsey (Sievers kick) |Score= MIA 23–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=1:48 |Team=MIA |Event=Shockey 10 yard pass from Dorsey (Sievers kick) |Score= MIA 30–0}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=12:22 |Team=MIA |Event=Sievers 23 yard field goal |Score= MIA 33–0}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=9:51 |Team=PEN |Event=B. Johnson 44 yard pass from Mills (Kimball kick) |Score='''MIA 33–7''' |LastEntry=yes}}
+{{AFB game box end}}<ref>{{Cite web |url=http://hurricanesports.cstv.com/sports/m-footbl/recaps/090101aaa.html |title = Hurricanes Roll Past Penn State, 33-7 :: Ken Dorsey throws three touchdown passes to lead Miami.  |access-date=2012-07-25 |archive-url=https://web.archive.org/web/20080304093312/http://hurricanesports.cstv.com/sports/m-footbl/recaps/090101aaa.html |archive-date=2008-03-04 |url-status=dead }}</ref>
+
+{{see also|2001 Penn State Nittany Lions football team}}
+
+The Hurricanes began the season with a nationally televised primetime win over [[2001 Penn State Nittany Lions football team|Penn State]] in [[Beaver Stadium]]. With a 30-0 halftime Miami lead, Coker pulled his starters and Miami cruised in the second half to a 33–7 victory. The 26-point margin tied for Penn State's worst home loss under [[Joe Paterno]].
+
+{{Clear}}
+
+===Rutgers===
+{{see also|2001 Rutgers Scarlet Knights football team}}
+
+Miami followed up the victory with wins over [[2001 Rutgers Scarlet Knights football team|Rutgers]],<ref>{{cite web |title=No. 1 Miami Rolls Over Rutgers, 61-0 |url=https://hurricanesports.com/news/2001/9/8/205545791.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=September 8, 2001 |access-date=August 4, 2019}}</ref> [[2001 Pittsburgh Panthers football team|Pitt]],<ref>{{cite web |title=No. 1 Miami Crushes Pittsburgh, 43-21 |url=https://hurricanesports.com/news/2001/9/27/205538093.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=September 27, 2001 |access-date=August 4, 2019}}</ref> and [[2001 Troy State Trojans football team|Troy State]].<ref>{{cite web |title=Hurricanes Flatten Troy State, 38-7 |url=https://hurricanesports.com/news/2001/10/6/205548492.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=October 6, 2001 |access-date=August 4, 2019}}</ref>
+
+{{Clear}}
+
+===At Pittsburgh===
+{{see also|2001 Pittsburgh Panthers football team}}
+
+{{Clear}}
+
+===Troy State===
+{{see also|2001 Troy State Trojans football team}}
+
+{{Clear}}
+
+===At Florida State===
+{{AFB game box start
+|Title=Miami (FL) at Florida State
+|Visitor='''No. 2 Hurricanes'''
+|V1=14 |V2=7 |V3=28 |V4=0
+|Host=No. 13 Seminoles
+|H1=0 |H2=13 |H3=7 |H4=7
+|Date=October 13
+|Location=[[Doak Campbell Stadium]], [[Tallahassee, Florida|Tallahassee, FL]]
+|StartTime=12:00
+|TimeZone=EDT
+|ElapsedTime=
+|Attendance=82,836
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=8:48 |Team=MIA |Event=Fitzgerald 5-yard blocked punt return (Sievers kick) |Score=MIA 7–0}}
+    {{AFB Game Box Scoring Entry |Quarter=1 |Time=7:16 |Team=MIA |Event=Andre Johnson 27-yard pass from Ken Dorsey (Sievers kick) |Score=MIA 14–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=11:03 |Team=MIA |Event=Jeremy Shockey 1-yard pass from Dorsey (Sievers kick) |Score=MIA 21–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=6:50 |Team=FSU |Event=Jones 6-yard run (kick failed) |Score=MIA 21–6}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=0:05 |Team=FSU |Event=McCray 1-yard run (Beitia kick) |Score=MIA 21–13}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=13:23 |Team=MIA |Event=A. Johnson 18-yard pass from Dorsey (Sievers kick) |Score=MIA 28–13}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=12:18 |Team=MIA |Event=Jonathan Vilma 36-yard fumble return (Sievers kick) |Score=MIA 35–13}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=9:56 |Team=FSU |Event=Gardner 57-yard pass from Chris Rix (Beitia kick) |Score=MIA 35–20}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=4:48 |Team=MIA |Event=Capshaw 7-yard run (Sievers kick) |Score=MIA 42–20}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=3:54 |Team=MIA |Event=Willis McGahee 8-yard run (Sievers kick) |Score=MIA 49–20}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=6:53 |Team=FSU |Event=Michael Boulware 73-yard fumble return (Beitia kick) |Score='''MIA 49–27''' |LastEntry=yes}}
+{{AFB game box end}}
+
+{{see also|2001 Florida State Seminoles football team|Florida State–Miami football rivalry|College GameDay (football)}}
+After building up a 4–0 record, Miami won over [[2001 Florida State Seminoles football team|Florida State]] in [[Doak Campbell Stadium]], 49–27,<ref>{{cite web |title=No. 1 Miami Trounces 'Noles, 49-27 |url=https://hurricanesports.com/news/2001/10/13/205535139.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=October 13, 2001 |access-date=August 4, 2019}}</ref> ending the Seminoles' 47-game home unbeaten streak.
+
+{{Clear}}
+
+===West Virginia===
+{{see also|2001 West Virginia Mountaineers football team}}
+
+The Hurricanes then defeated [[2001 West Virginia Mountaineers football team|West Virginia]], 45–3,<ref>{{cite web |title=No. 1 Hurricanes Stomp West Virginia, 45-3 |url=https://hurricanesports.com/news/2001/10/25/205550282.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=October 25, 2001 |access-date=August 4, 2019}}</ref> and [[2001 Temple Owls football team|Temple]], 38–0,<ref>{{cite web |title=No. 1 Miami Blanks Temple, 38-0 |url=https://hurricanesports.com/news/2001/11/3/205552820.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=November 3, 2001 |access-date=August 4, 2019}}</ref> before heading to Chestnut Hill to take on [[2001 Boston College Eagles football team|Boston College]] (BC).
+
+{{Clear}}
+
+===Temple===
+{{see also|2001 Temple Owls football team}}
+
+{{Clear}}
+
+===At Boston College===
+{{AFB game box start
+|Title=Miami (FL) at Boston College
+|Visitor='''No. 1 Hurricanes'''
+|V1=0 |V2=9 |V3=0 |V4=9
+|Host=Eagles
+|H1=0 |H2=0 |H3=7 |H4=0
+|Date=November 10
+|Location=[[Alumni Stadium]], [[Chestnut Hill, Massachusetts|Chestnut Hill, MA]]
+|StartTime=12:15 pm
+|TimeZone=EST
+|ElapsedTime=3:10
+|Attendance=44,500
+|Weather={{convert|50|F}}, Mostly Cloudy, Wind SW {{convert|15|-|25|mph|abbr=on}}
+|Referee=Tom DeJoseph
+|TVAnnouncers=Brent Musburger, Gary Danielson, Jack Arute
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=2 |Time=14:56 |Team=MIA |Event=Todd Sievers 38-yard field goal |Score=MIA 3–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=8:45 |Team=MIA |Event=Sievers 24-yard field goal |Score=MIA 6–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=0:54 |Team=MIA |Event=Sievers 43-yard field goal |Score=MIA 9–0}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=5:50 |Team=BC |Event=Sean Ryan 9-yard pass from Brian St. Pierre (Kevin McMyler kick) |Score=MIA 9–7}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=14:50 |Team=MIA |Event=Sievers 47-yard field goal |Score=MIA 12–7}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=0:13 |Team=MIA |Event=Ed Reed 80-yard interception return (kick failed) |Score='''MIA 18–7''' |LastEntry=yes}}
+{{AFB game box end}}
+
+{{see also|2001 Boston College Eagles football team}}
+
+Miami started with a 9–0 lead over the Boston College Eagles, but Miami's offense began to sputter as Dorsey struggled with the swirling winds, throwing four interceptions. The Hurricane defense picked up the slack by limiting BC to just seven points. However, in the final minute of the fourth quarter, with Miami clinging to a 12–7 lead, BC quarterback [[Brian St. Pierre]] led the Eagles from their own 30-yard line all the way down to the Hurricanes' 9-yard line. With BC on the verge of a momentous upset, St. Pierre attempted to pass to receiver Ryan Read at the Miami 2-yard line. However, the ball ricocheted off the leg of Miami [[cornerback]] [[Mike Rumph]], landing in the hands of defensive end Matt Walters. Walters ran ten yards with the ball before teammate [[Ed Reed]] grabbed the ball out of his hands at around the Miami 20-yard line and raced the remaining 80-yards for a touchdown. Miami won 18–7.<ref>{{cite web |title=Hurricanes Survive Eagles' Last Gasp |url=https://hurricanesports.com/news/2001/11/10/205541402.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=November 10, 2001 |access-date=August 4, 2019}}</ref>
+
+{{Clear}}
+
+===Syracuse===
+{{see also|2001 Syracuse Orangemen football team|College GameDay (football)}}
+
+After the close win over Boston College, Miami went on to win over #14 [[2001 Syracuse Orangemen football team|Syracuse]], 59–0,<ref>{{cite web |title=No. 1 Miami Flattens No. 14 Syracuse, 59-0 |url=https://hurricanesports.com/news/2001/11/17/205542834.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=November 17, 2001 |access-date=August 4, 2019}}</ref> and #12 [[2001 Washington Huskies football team|Washington]], 65–7,<ref>{{cite web |title=No. 1 Hurricanes Roll Over Washington, 65-7 |url=https://hurricanesports.com/news/2001/11/24/205551177.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=November 24, 2001 |access-date=August 4, 2019}}</ref> in consecutive weeks in the Orange Bowl. The combined 124–7 score is an NCAA record for largest margin of victory over consecutive ranked opponents.
+
+{{Clear}}
+
+===Washington===
+{{AFB game box start
+|Title=Washington at Miami (FL)
+|Visitor=No. 11 Huskies
+|V1=0 |V2=0 |V3=7 |V4=0
+|Host='''No. 2 Hurricanes'''
+|H1=7 |H2=30 |H3=14 |H4=14
+|Date=November 24
+|Location=[[Miami Orange Bowl]], [[Miami, Florida|Miami, FL]]
+|StartTime=8:00
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=78,114
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=13:53 |Team=MIA |Event=Clinton Portis 4-yard run (Todd Sievers kick) |Score=MIA 7–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=14:53 |Team=MIA |Event=Portis 30-yard run (Sievers kick) |Score=MIA 14–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=10:23 |Team=MIA |Event=Portis 5-yard pass from Ken Dorsey (Sievers kick) |Score=MIA 21–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=8:18 |Team=MIA |Event=Winslow safety |Score=MIA 23–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=7:57 |Team=MIA |Event=Andre Johnson 25-yard pass from Dorsey (Sievers kick) |Score=MIA 30–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=7:28 |Team=MIA |Event=McDougle 18-yard interception return (Sievers kick) |Score=MIA 37–0}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=10:28 |Team=MIA |Event=Najeh Davenport 1-yard run (Sievers kick) |Score=MIA 44–0}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=9:55 |Team=WASH |Event=Alexis 5-yard run (Anderson kick) |Score=MIA 44–7}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=3:23 |Team=MIA |Event=A. Johnson 3-yard pass from Dorsey (Sievers kick) |Score=MIA 51–7}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=13:29 |Team=MIA |Event=Frank Gore 2-yard run (Sievers kick) |Score=MIA 58–7}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=5:00 |Team=MIA |Event=Geathers 13-yard pass from Crudup (Sievers kick) |Score='''MIA 65–7''' |LastEntry=yes}}
+{{AFB game box end}}
+
+{{see also|2001 Washington Huskies football team}}
+
+{{Clear}}
+
+===At Virginia Tech===
+{{AFB game box start
+|Title=Miami (FL) at Virginia Tech
+|Visitor='''No. 1 Hurricanes'''
+|V1=0 |V2=20 |V3=3 |V4=3
+|Host=No. 14 Hokies
+|H1=3 |H2=0 |H3=7 |H4=14
+|Date=December 1
+|Location=[[Lane Stadium]], [[Blacksburg, Virginia|Blacksburg, VA]]
+|StartTime=1:00
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=53,662
+|Weather=
+|Referee=
+|TVAnnouncers=Brad Nessler, Bob Griese, Lynn Swann
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=3:08 |Team=VT |Event=Warley 27-yard field goal |Score=VT 3–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=13:05 |Team=MIA |Event=Jeremy Shockey 14-yard pass from Ken Dorsey (Todd Sievers kick) |Score=MIA 7–3}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=6:11 |Team=MIA |Event=Clinton Portis 7-yard run (Sievers kick) |Score=MIA 14–3}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=3:59 |Team=MIA |Event=Sievers 34-yard field goal |Score=MIA 17–3}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=0:16 |Team=MIA |Event=Sievers 43-yard field goal |Score=MIA 20–3}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=10:30 |Team=VT |Event=Ferguson 1-yard run (Warley kick) |Score=MIA 20–10}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=4:41 |Team=MIA |Event=Sievers 42-yard field goal |Score=MIA 23–10}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=11:32 |Team=MIA |Event=Sievers 39-yard field goal |Score=MIA 26–10}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=8:33 |Team=VT |Event=Ferguson 1-yard run (Parham pass) |Score=MIA 26–18}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=6:03 |Team=VT |Event=Manning 22-yard blocked punt return (pass failed) |Score='''MIA 26–24''' |LastEntry=yes}}
+{{AFB game box end}}
+
+{{see also|2001 Virginia Tech Hokies football team|Miami–Virginia Tech football rivalry}}
+
+The final hurdle to the [[2002 Rose Bowl|Rose Bowl]] [[Bowl Championship Series|BCS]] National Championship Game was at [[2001 Virginia Tech Hokies football team|Virginia Tech]]. Miami jumped on Virginia Tech early, leading 20–3 at halftime, and 26–10 in the fourth quarter. But despite being outgained by the Hurricanes by 134 yards and being dominated in time-of-possession, the Hokies never quit. After a Virginia Tech touchdown and two-point conversion cut Miami's lead to 26–18, the Hokies blocked a Miami punt and returned it for another score, cutting Miami's lead to just two points. But with a chance to tie the game with another two-point conversion, Virginia Tech sophomore [[Ernest Wilford]] dropped a pass in the endzone. Still, the resilient Hokies had one more chance to win the game late, taking possession of the ball at midfield and needing only a field goal to take the lead. But a diving, game-saving interception by Ed Reed sealed the Miami victory, 26–24.<ref>{{cite web |title=Hurricanes Are Runnin' For The Roses |url=https://hurricanesports.com/news/2001/12/1/205534894.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=December 1, 2001 |access-date=August 4, 2019}}</ref> Defeating Virginia Tech earned the top-ranked Hurricanes an invitation to the Rose Bowl to take on BCS #2 [[2001 Nebraska Cornhuskers football team|Nebraska]] for the national championship.
+
+{{Clear}}
+
+===Vs. Nebraska—Rose Bowl===
+{{AFB game box start
+|Title=Miami (FL) vs. Nebraska
+|Visitor='''No. 1 Hurricanes'''
+|V1=7 |V2=27 |V3=0 |V4=3
+|Host=No. 4 Cornhuskers
+|H1=0 |H2=0 |H3=7 |H4=7
+|Date=January 3
+|Location=[[Rose Bowl (stadium)|Rose Bowl]], [[Pasadena, California|Pasadena, CA]]
+|StartTime=
+|TimeZone=EST
+|ElapsedTime=
+|Attendance=93,781
+|Weather=
+|Referee=Courtney Mauzy (ACC)
+|TVAnnouncers=[[Keith Jackson]], [[Tim Brant]], [[Todd Harris]], & [[Lynn Swann]]
+|TVStation=ABC
+}}
+    {{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=6:51 |Team=MIA |Event=Andre Johnson 50-yard pass from Ken Dorsey (Todd Sievers kick) |Score=MIA 7–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=14:33 |Team=MIA |Event=Clinton Portis 39-yard run (Sievers kick) |Score=MIA 14–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=12:52 |Team=MIA |Event=James Lewis 47-yard interception return (Sievers kick) |Score=MIA 21–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=10:40 |Team=MIA |Event=Jeremy Shockey 21-yard pass from Dorsey (Kick failed) |Score=MIA 27–0}}
+    {{AFB Game Box Scoring Entry |Quarter=2 |Time=3:35 |Team=MIA |Event=Andre Johnson 8-yard pass from Dorsey (Sievers kick) |Score=MIA 34–0}}
+    {{AFB Game Box Scoring Entry |Quarter=3 |Time=2:39 |Team=NEB |Event=Judd Davies 16-yard run (Josh Brown kick) |Score=MIA 34–7}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=14:28 |Team=NEB |Event=DeJuan Groce 71-yard punt return (Brown kick) |Score=MIA 34–14}}
+    {{AFB Game Box Scoring Entry |Quarter=4 |Time=10:04 |Team=MIA |Event=Sievers 37-yard field goal |Score='''MIA 37–14''' |LastEntry=yes}}
+{{AFB game box end}}
+
+{{main|2002 Rose Bowl}}
+
+{{see also|2001 Nebraska Cornhuskers football team|Miami–Nebraska football rivalry}}
+
+Nebraska proved to be no competition for Miami, which opened up a 34–0 halftime lead en route to a 37–14 final score.<ref>{{cite web |title=Perfect! |url=https://hurricanesports.com/news/2002/1/3/205550279.aspx |website=[[Miami Hurricanes|University of Miami (FL) Athletic Department]] |date=January 3, 2002 |access-date=August 4, 2019}}</ref> Miami won its fifth national championship in the last 18 years, and put the finishing touches on a perfect 12–0 season. Dorsey passed for 362 yards and 3 touchdowns, while wide receiver [[Andre Johnson]] caught 7 passes for 199 yards and 2 touchdowns. Meanwhile, the stifling Miami defense shut down [[Heisman Trophy|Heisman-winner]] [[Eric Crouch]] and the Huskers vaunted option offense, holding Nebraska 200 yards below its season average. Dorsey and Johnson were named Rose Bowl co-Most Valuable Players.
+
+<ref>{{cite magazine |title=Cane Whuppin': Unbeaten Miami Flogged Nebraska Early and Often to Win an Undisputed National Title |url=https://www.si.com/vault/2002/01/07/316497/cane-whuppin-unbeaten-miami-flogged-nebraska-early-and-often-to-win-an-undisputed-national-title |magazine=[[Sports Illustrated]] |last=Murphy |first=Austin |date=January 7, 2002 |access-date=August 4, 2019}}</ref>
+
+{{Clear}}
+
+==Legacy==
+The 2001 Miami Hurricanes are widely considered to be one of the greatest teams in college football history. The Hurricanes scored 512 (42.6 points per game) points while yielding only 117 (9.75 points allowed per game), for an average of 32.9 points a game, the largest in the school's history, and while they needed decisive plays late in the fourth quarter to secure victories over Boston College and Virginia Tech, Miami won every other game on its schedule by at least 22 points, and set the NCAA record for largest margin of victory over consecutive ranked teams (124–7).<ref name="University of Miami">{{cite web|url=http://fbguide.theusports.com/natlchamp/2001.html|title=2001 football national championship|publisher=University of Miami|access-date=July 23, 2012|archive-url=https://web.archive.org/web/20120726145044/http://fbguide.theusports.com/natlchamp/2001.html|archive-date=July 26, 2012|url-status=dead}}</ref> The offense set the school scoring record, while the defense led the nation in scoring defense (fewest points allowed), pass defense, and turnover margin.<ref name="University of Miami"/> Additionally, the Hurricane defense scored eight touchdowns of its own, and those points would have been enough to give Miami an 8-4 record even if the offense had scored no touchdowns over the season.<ref>{{Cite web |date=2025-05-21 |title=The 2001 Miami Hurricanes are Listed As the Greatest College Football Team Since 2000 |url=https://www.si.com/college/miami/football/2001-miami-hurricanes-listed-greatest-college-football-team-since-2000 |access-date=2025-06-12 |website=Miami Hurricanes On SI |language=en-US}}</ref>  Six players earned All-American status and six players were finalists for national awards, including [[Maxwell Award]] winner, [[Ken Dorsey]], and [[Outland Trophy]] winner, [[Bryant McKinnie]]. Dorsey was also a Heisman finalist, finishing third.
+
+Among the numerous stars on the 2001 Miami squad were: quarterback [[Ken Dorsey]]; running backs [[Clinton Portis]], [[Willis McGahee]], [[Najeh Davenport]], and [[Frank Gore]]; tight end [[Jeremy Shockey]]; wide receiver [[Andre Johnson]]; offensive tackle [[Bryant McKinnie]]; defensive linemen [[Jerome McDougle]], [[William Joseph (football player)|William Joseph]], and [[Vince Wilfork]]; linebackers [[Jonathan Vilma]] and [[D. J. Williams (linebacker)|D.J. Williams]]; and defensive backs [[Ed Reed]], [[Mike Rumph]], and [[Phillip Buchanon]]. Additional contributors included future stars [[Kellen Winslow II]], [[Sean Taylor (American football)|Sean Taylor]], [[Antrel Rolle]], [[Vernon Carey]], and [[Rocky McIntosh]]. In all, an extraordinary 17 players from the 2001 Miami football team were drafted in the first-round of the NFL draft (5 in the [[2002 NFL draft]]: Buchanon, McKinnie, Reed, Rumph, and Shockey; 4 in 2003: Johnson, Joseph, McDougle, and McGahee; 6 in 2004: Carey, Taylor, Vilma, Wilfork, Williams, and Winslow; 1 in 2005: Rolle; and 1 in 2006: [[Kelly Jennings]]).
+
+Overall, 38 members of the team would be selected in the NFL draft. As of 2013, they had earned a combined total of 43 trips to the Pro Bowl: Ed Reed (9), Andre Johnson (7), Frank Gore (5), Vince Wilfork (5), Jeremy Shockey (4), Jonathan Vilma (3), Willis McGahee (2), Chris Myers (2), Clinton Portis (2), Antrel Rolle (2), Sean Taylor (2), Bryant McKinnie (1), and Kellen Winslow II (1). In addition, [[Jonathan Vilma|Vilma]], [[Jeremy Shockey|Shockey]], [[Vince Wilfork|Wilfork]], [[William Joseph (football player)|Joseph]], [[Antrel Rolle|Rolle]], McKinnie, and [[Ed Reed|Reed]] have won the [[Super Bowl]]. It has been estimated that the 2001 Hurricanes [http://www.suitesports.com/2014/12/how-absurd-were-2001-miami-hurricanes.html would cost nearly $120 million as an NFL team] as early as 2009.
+
+Prior to the [[2006 Rose Bowl]], [[ESPN]]'s [[SportsCenter]] ran a special in which the [[2005 USC Trojans football team|2005 USC Trojans]], led by stars [[Matt Leinart]], [[Reggie Bush]], and [[LenDale White]], were compared with the greatest college teams of the past 50 years, as picked by sports fans voting on ESPN.com, to determine their place in history. The 2001 Miami Hurricanes were the only team picked by fans to defeat the '05 Trojan squad, reflecting the esteem with which the 2001 Hurricanes are held by fans. This was before the Texas Longhorns defeated USC. However ESPN analyst Mark May placed the 2005 Trojans only behind [[1995_Nebraska_Cornhuskers_football_team|1995 Nebraska]]. Stewart Mandel of Sports Illustrated later observed that, although the 05 team "may have had the greatest set of skill players in history," "ESPN spent the better part of Christmas season comparing that Trojans squad to some of the most acclaimed teams of all time only to find out that they weren’t even the best team that season <ref>{{cite web|url=http://sports.espn.go.com/chat/sportsnation/story?page=uschistoryschedule|archive-url=https://web.archive.org/web/20060208210149/http://sports.espn.go.com/chat/sportsnation/story?page=uschistoryschedule|url-status=dead|archive-date=February 8, 2006|title=Top Sports Searches - ESPN}}</ref>
+
+The team's first-, second- and third-string running backs all later became running backs with a start in the [[NFL]], a feat only done six other times. It has only been achieved by the 2010, 2012, 2013 and 2014 [[Alabama Crimson Tide football]] teams. They remain the only team to have its first-, second-, third- and fourth-string running backs all later become running backs to start in the NFL.
+
+==Personnel==
+===Roster===
+{{American football roster/Header
+| year = 	2001
+| team = Miami Hurricanes
+| teamcolors = f
+| offensive_players =
+{{American football roster/Player|num=1|class=Sr|first=Daryl|last=Jones|dab=Daryl Jones (American football)|pos=WR|link=y}}
+{{American football roster/Player|num=2|class=Fr|first=Willis|last=McGahee|pos=RB|link=y}}
+{{American football roster/Player|num=3|class=So|first=Jason|last=Geathers|pos=WR|link=y}}
+{{American football roster/Player|num=4|class=Sr|first=Najeh|last=Davenport|pos=RB|link=y}}
+{{American football roster/Player|num=5|class=So|first=Andre|last=Johnson|pos=WR|link=y}}
+{{American football roster/Player|num=7|class=Jr|first=Ethenic|last=Sands|pos=WR|link=n}}
+{{American football roster/Player|num=9|class=So|first=Kevin|last=Beard|pos=WR|link=y}}
+{{American football roster/Player|num=11|class=Jr|first=Ken|last=Dorsey|pos=QB|link=y}}
+{{American football roster/Player|num=12|class=Jr|first=Nate|last=Smith|pos=WR|link=n}}
+{{American football roster/Player|num=15|class=Fr|first=Buck|last=Ortega|pos=QB|link=y}}
+{{American football roster/Player|num=18|class=Fr|first=Derrick|last=Crudup|pos=QB|link=n}}
+{{American football roster/Player|num=19|class=Jr|first=Troy|last=Prasek|pos=QB|link=n}}
+{{American football roster/Player|num=28|class=Jr|first=Clinton|last=Portis|pos=RB|link=y}}
+{{American football roster/Player|num=30|class=Fr|first=Alex|last=Duk|pos=WR|link=n}}
+{{American football roster/Player|num=32|class=Fr|first=Frank|last=Gore|pos=RB|link=y}}
+{{American football roster/Player|num=34|class=So|first=Jarrett|last=Payton|pos=RB|link=y}}
+{{American football roster/Player|num=35|class=Fr|first=Quadtrine|last=Hill|pos=RB|link=y}}
+{{American football roster/Player|num=40|class=Fr|first=Kyle|last=Cobia|pos=RB|link=n}}
+{{American football roster/Player|num=41|class=So|first=Frank|last=Bayless|pos=RB|link=n}}
+{{American football roster/Player|num=43|class=So|first=Jarvis|last=Gray|pos=FB|rs=y|link=n}}
+{{American football roster/Player|num=52|class=Fr|first=Steve|last=Adzima|pos=OL|link=n}}
+{{American football roster/Player|num=52|class=So|first=Tariq|last=Vlaun|pos=OL|link=n}}
+{{American football roster/Player|num=53|class=So|first=James|last=Sikora|pos=OL|link=n}}
+{{American football roster/Player|num=54|class=Fr|first=Alex|last=Garcia|pos=OL|link=n}}
+{{American football roster/Player|num=59|class=Fr|first=Brad|last=Kunz|pos=OL|link=n}}
+{{American football roster/Player|num=60|class=So|first=Vernon|last=Carey|pos=T|link=y}}
+{{American football roster/Player|num=61|class=Fr|first=Tony|last=Tella|pos=OL|link=n}}
+{{American football roster/Player|num=63|class=Sr|first=Scott|last=Puckett|pos=OL|link=n}}
+{{American football roster/Player|num=64|class=Fr|first=Rashad|last=Butler|pos=OL|link=y}}
+{{American football roster/Player|num=65|class=Sr|first=Martin|last=Bibla|pos=G|link=y}}
+{{American football roster/Player|num=66|class=Jr|first=Brett|last=Romberg|pos=C|link=y}}
+{{American football roster/Player|num=67|class=So|first=Joe|last=McGrath|pos=OL|link=y|dab=Joe McGrath (Canadian football)}}
+{{American football roster/Player|num=68|class=Jr|first=Joe|last=Fantigrassi|pos=OL|link=n}}
+{{American football roster/Player|num=70|class=Fr|first=Joel|last=Rodriguez|pos=OL|link=n}}
+{{American football roster/Player|num=71|class=Jr|first=Jim|last=Wilson|pos=OL|link=n}}
+{{American football roster/Player|num=72|class=Jr|first=Ed|last=Wilkins|pos=G|link=n}}
+{{American football roster/Player|num=73|class=Sr|first=Joaquin|last=Gonzalez|dab=Joaquin Gonzalez (American football)|pos=T|link=y}}
+{{American football roster/Player|num=74|class=Jr|first=Sherko|last=Haji-Rasouli|pos=G|link=y}}
+{{American football roster/Player|num=76|class=So|first=Carlos|last=Joseph|pos=T|link=y}}
+{{American football roster/Player|num=77|class=Fr|first=Chris|last=Myers|dab=Chris Myers (American football)|pos=OL|link=y}}
+{{American football roster/Player|num=78|class=Sr|first=Bryant|last=McKinnie|pos=T|link=y}}
+{{American football roster/Player|num=79|class=Fr|first=Robert|last=Bergman|pos=OL|link=n}}
+{{American football roster/Player|num=80|class=Sr|first=Robert|last=Williams|pos=TE|link=n}}
+{{American football roster/Player|num=81|class=Fr|first=Kellen|last=Winslow|dab=Kellen Winslow II|pos=TE|link=y}}
+{{American football roster/Player|num=82|class=Fr|first=David|last=Williams|pos=TE|link=n}}
+{{American football roster/Player|num=83|class=So|first=Aaron|last=Greeno|pos=TE|link=n}}
+{{American football roster/Player|num=84|class=Fr|first=Roscoe|last=Parrish|pos=WR|link=y}}
+{{American football roster/Player|num=85|class=Jr|first=Ennis|last=Crafton|pos=TE|link=n}}
+{{American football roster/Player|num=86|class=Fr|first=Brandon|last=Sebald|pos=TE|link=n}}
+{{American football roster/Player|num=88|class=Jr|first=Jeremy|last=Shockey|pos=TE|link=y}}
+| defensive_players=
+{{American football roster/Player|num=6|class=Fr|first=Antrel|last=Rolle|pos=CB|link=y}}
+{{American football roster/Player|num=8|class=Sr|first=Mike|last=Rumph|pos=CB|link=y}}
+{{American football roster/Player|num=12|class=Fr|first=Jair|last=Clarke|pos=CB|rs=y|link=n}}
+{{American football roster/Player|num=17|class=So|first=D.J.|last=Williams|dab=D. J. Williams (linebacker)|pos=LB|link=y}}
+{{American football roster/Player|num=20|class=Sr|first=Ed|last=Reed|pos=FS|link=y}}
+{{American football roster/Player|num=21|class=So|first=Jermell|last=Weaver|pos=FS|link=n}}
+{{American football roster/Player|num=22|class=Fr|first=Kelly|last=Jennings|pos=DB|link=y}}
+{{American football roster/Player|num=23|class=Sr|first=James|last=Lewis|dab=James Lewis (American football)|pos=SS|link=y}}
+{{American football roster/Player|num=24|class=Fr|first=Marcus|last=Maxey|pos=DB|link=y}}
+{{American football roster/Player|num=25|class=So|first=Alfonso|last=Marshall|pos=DB|link=y}}
+{{American football roster/Player|num=26|class=Fr|first=Sean|last=Taylor|pos=FS|link=y}}
+{{American football roster/Player|num=27|class=Sr|first=Markese|last=Fitzgerald|pos=CB|link=y}}
+{{American football roster/Player|num=29|class=Jr|first=James|last=Scott|pos=DB|link=n}}
+{{American football roster/Player|num=30|class=Fr|first=Jeff|last=Malley|pos=DB|link=n}}
+{{American football roster/Player|num=31|class=Jr|first=Phillip|last=Buchanon|pos=CB|link=y}}
+{{American football roster/Player|num=36|class=So|first=Maurice|last=Sikes|pos=DB|link=n}}
+{{American football roster/Player|num=37|class=Fr|first=Jean|last=Leone|pos=DB|link=n}}
+{{American football roster/Player|num=38|class=So|first=Carl|last=Walker|pos=LB|link=n}}
+{{American football roster/Player|num=39|class=Jr|first=LaVaar|last=Scott|pos=DE|link=n}}
+{{American football roster/Player|num=44|class=Fr|first=Leon|last=Williams|dab=Leon Williams (American football)|pos=LB|link=y}}
+{{American football roster/Player|num=45|class=Jr|first=Howard|last=Clark|pos=LB|link=n}}
+{{American football roster/Player|num=46|class=Fr|first=Michael|last=Langley|pos=CB|rs=y|link=n}}
+{{American football roster/Player|num=47|class=Jr|first=Ken|last=Dangerfield|pos=LB|link=n}}
+{{American football roster/Player|num=48|class=Sr|first=Chris|last=Campbell|pos=LB|link=n}}
+{{American football roster/Player|num=49|class=So|first=Darrell|last=McClover|pos=LB|link=y}}
+{{American football roster/Player|num=50|class=Fr|first=Roger|last=McIntosh|pos=LB|link=y}}
+{{American football roster/Player|num=51|class=So|first=Jonathan|last=Vilma|pos=LB|link=y}}
+{{American football roster/Player|num=55|class=Jr|first=Jamaal|last=Green|pos=DE|link=y}}
+{{American football roster/Player|num=56|class=So|first=Santonio|last=Thomas|pos=DT|link=y}}
+{{American football roster/Player|num=57|class=Fr|first=Javon|last=Nanton|pos=LB|link=n}}
+{{American football roster/Player|num=58|class=So|first=Jarrell|last=Weaver|pos=LB|link=n}}
+{{American football roster/Player|num=69|class=Fr|first=Kyle|last=Morgan|pos=DL|link=n}}
+{{American football roster/Player|num=75|class=Fr|first=Vince|last=Wilfork|pos=DT|link=y}}
+{{American football roster/Player|num=90|class=Fr|first=Thomas|last=Carroll|pos=DL|link=n}}
+{{American football roster/Player|num=91|class=Jr|first=Matt|last=Walters|pos=DE|link=y}}
+{{American football roster/Player|num=92|class=Fr|first=Orien|last=Harris|pos=DL|link=y}}
+{{American football roster/Player|num=93|class=Fr|first=John|last=Square|pos=DE|link=n}}
+{{American football roster/Player|num=94|class=Jr|first=William|last=Joseph|dab=William Joseph (American football)|pos=DT|link=y}}
+{{American football roster/Player|num=95|class=Jr|first=Jerome|last=McDougle|pos=DE|link=y}}
+{{American football roster/Player|num=96|class=Fr|first=Miguel|last=Robede|pos=DL|link=y|dab=Miguel Robédé}}
+{{American football roster/Player|num=97|class=So|first=Larry|last=Anderson|pos=DT|link=n}}
+{{American football roster/Player|num=98|class=Sr|first=Cornelius|last=Green|pos=DE|link=n}}
+{{American football roster/Player|num=99|class=Jr|first=Andrew|last=Williams|dab=Andrew Williams (American football)|pos=DE|link=y}}
+| special_teams_players=
+{{American football roster/Player|num=13|class=Jr|first=Freddie|last=Capshaw|pos=P|link=n}}
+{{American football roster/Player|num=15|class=Fr|first=Dan|last=Lundy|pos=K|rs=y|link=n}}
+{{American football roster/Player|num=16|class=Jr|first=Todd|last=Sievers|pos=K|link=y}}
+{{American football roster/Player|num=33|class=Fr|first=Mark|last=Gent|pos=K|link=n}}
+{{American football roster/Player|num=62|class=So|first=Chris|last=Harvey|pos=LS|link=n}}
+}}
+{{American football roster/Footer|roster_url=https://miamihurricanes.com/sports/football/roster/season/2001-02/
+| head_coach = *[[Larry Coker]]
+| asst_coach = 
+*[[Rob Chudzinski]] (OC/TE)
+*[[Randy Shannon]] (DC)
+*Vernon Hargreaves Jr. (LB)
+*[[Curtis Johnson (American football coach)|Curtis Johnson]] (WR)
+*Art Kehoe (OL)
+*[[Greg Mark]] (DL)
+*Don Soldinger (ST/RB)
+*[[Mark Stoops]] (DB)
+*Dan Werner (QB)
+
+| accessdate= 
+}}
+
+===Starting lineup===
+;Offense
+{| class="wikitable"
+! Position
+! Name
+|-
+| QB
+| [[Ken Dorsey]]
+|-
+| HB
+| [[Clinton Portis]]
+|-
+| HB
+| [[Najeh Davenport]]
+|-
+| TE
+| [[Jeremy Shockey]]
+|-
+| WR
+| [[Andre Johnson]]
+|-
+| WR
+| [[Kevin Beard]]
+|-
+| LT
+| [[Bryant McKinnie]]
+|-
+| LG
+| [[Sherko Haji-Rasouli]]
+|-
+| C
+| [[Brett Romberg]]
+|-
+| RG
+| [[Martin Bibla]]
+|-
+| RT
+| [[Joaquin Gonzalez (American football)|Joaquin Gonzalez]]
+|-
+|}
+
+;Defense
+{| class="wikitable"
+! Position
+! Name
+|-
+| RE
+| [[Andrew Williams (American football)|Andrew Williams]]
+|-
+| DT
+| [[Matt Walters]]
+|-
+| DT
+| [[William Joseph (American football)|William Joseph]]
+|-
+| LE
+| [[Jerome McDougle]]
+|-
+| OLB
+| [[D. J. Williams (linebacker)|D.J. Williams]]
+|-
+| MLB
+| [[Jonathan Vilma]]
+|-
+| OLB
+| Chris Campbell
+|-
+| RCB
+| [[Mike Rumph]]
+|-
+| FS
+| [[Ed Reed]]
+|-
+| SS
+| [[James Lewis (American football)|James Lewis]]
+|-
+| LCB
+| [[Phillip Buchanon]]
+|-
+|}
+
+;Special teams
+{| class="wikitable"
+! Position
+! Name
+|-
+| K
+| [[Todd Sievers]]
+|-
+|P
+| Freddie Capshaw
+|-
+|KR
+|
+|-
+| PR
+| [[Phillip Buchanon]]
+|-
+|}
+
+===Depth chart===
+{|
+|-
+| style="text-align:center;"|
+
+{| style="width:100%"
+  |+<div style="font-size:150%">'''Offense'''</div>
+  | align="left" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Wide receiver|WR]]
+    |-
+    | [[Andre Johnson]]
+    |-
+    |Ethenic Sands
+    |-
+    |Jason Geathers
+    |-
+    |Alex Duk
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |}
+
+|
+{| class="wikitable" style="text-align:center"
+    ! [[Offensive tackle|LT]] !! [[Guard (American football)|LG]] !! [[Center (American football)|C]] !! [[Guard (American football)|RG]] !! [[Offensive tackle|RT]]
+    |-
+    |[[Bryant McKinnie]] || [[Sherko Haji-Rasouli]]|| [[Brett Romberg]] || [[Martin Bibla]] || [[Joaquin Gonzalez (American football)|Joaquin Gonzalez]]
+    |-
+    |[[Carlos Joseph]]||Ed Wilkins || Joel Rodriguez|| Joe Fantigrassi ||[[Vernon Carey]]
+   |-
+    |[[Rashad Butler]]||Scott Puckett || ||Jim Wilson ||[[Chris Myers (American football)|Chris Myers]]
+    |-
+   |Joe McGrath|| James Sikora|| ||Tariq Vlaun || Robert Bergman
+   |-
+   |Tony Tella||Alex Garcia || ||Brad Kunz || 
+   |-
+   |&nbsp;|| || || || 
+   |-
+   |&nbsp;|| || || || 
+   |-
+   |&nbsp;|| || || || 
+    |}
+
+|
+{| class="wikitable" style="text-align:center"
+    ! [[Tight end|TE]]
+    |-
+    |[[Jeremy Shockey]]
+    |-
+    |Robert Williams
+    |-
+    | [[Kellen Winslow II|Kellen Winslow]]
+   |-
+   |Enis Crafton
+   |-
+   |Kevin Everett
+   |-
+   |Aaron Greeno
+   |-
+   |Brandon Sebald
+   |-
+   |David Williams
+    |}
+
+| align="right" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Wide receiver|WR]]
+    |-
+    | [[Daryl Jones (American football)|Daryl Jones]]
+    |-
+    |[[Kevin Beard]]
+    |-
+    |[[Roscoe Parrish]]
+    |-
+    |Nate Smith
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |-
+    |&nbsp;
+    |}
+|-
+  |
+  | align="center" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Quarterback|QB]]
+    |-
+    | [[Ken Dorsey]]
+    |-
+    |Hunter Lefler
+    |-
+    |Tony Prasek
+    |-
+    |Jeff Malley
+    |-
+    |Buck Ortega
+    |}
+|-
+  |
+  | align="center" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[fullback (American football)|FB]]
+    |-
+    |[[Najeh Davenport]]
+    |-
+    |[[Jarrett Payton]]
+   |-
+    |Frank Bayless
+    |-
+    |Kyle Cobia
+   |-
+   |Jarvis Gray
+    |}
+ |-
+  |
+  | align="center" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Halfback (American football)|TB]]
+    |-
+    | [[Clinton Portis]]
+    |-
+    | [[Willis McGahee]]
+    |-
+    |[[Frank Gore]]
+    |-
+    |[[Quadtrine Hill]]
+    |}
+
+|}
+|-
+| style="height:3em" | 
+|-
+| style="text-align:center;"|
+
+{| style="width:100%"
+  |+ <div style="font-size:150%">'''Defense'''</div>
+  | align="left" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Cornerback|CB]]
+    |-
+    |[[Phillip Buchanon]]
+    |-
+    |Markese Fitzgerald
+    |-
+    |[[Antrel Rolle]]
+    |-
+    |Marcus Maxey
+    |-
+    |Jair Clark
+   |-
+   |Michael Langley
+    |}
+
+| align="center" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Defensive end|DE]] !! [[Defensive tackle|DT]] !! [[Defensive tackle|DT]] !! [[Defensive end|DE]]
+    |-
+    |[[Jerome McDougle]] || [[William Joseph (American football)|William Joseph]]|| [[Matt Walters]] ||[[Andrew Williams (American football)|Andrew Williams]]
+    |-
+    |LaVaar Scott|| [[Santonio Thomas]]||[[Vince Wilfork]]||Cornelius Green
+    |-
+    |[[Jamaal Green]]|| Orien Harris || Larry Anderson||John Square
+    |-
+     | Kyle Morgan ||Jarvis Gray|| Thomas Carroll||Miguel Robede
+    |}
+
+| align="right" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Cornerback|CB]]
+    |-
+    | [[Mike Rumph]]
+    |-
+    |[[Alfonso Marshall]]
+    |-
+    |Kelly Jennings
+    |-
+    |Carl Walker
+    |-
+   |Jean Leone
+   |-
+   |&nbsp;
+    |}
+|-
+  | align="right" |
+    {| class="wikitable" style="text-align:center"
+    ! [[Defensive back|FS]]
+    |-
+    | [[Ed Reed]]
+    |-
+    |[[Sean Taylor]]
+    |-
+   |Jermell Weaver
+    |}
+
+| align="center" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Linebacker|WLB]] !! [[Linebacker|MLB]] !! [[Linebacker|SLB]]
+    |-
+    |[[D. J. Williams (linebacker)|D.J. Williams]]|| [[Jonathan Vilma]] || Chris Campbell
+    |-
+    |[[Darrell McClover]] || Howard Clark||Jarrell Weaver
+   |-
+    |Leon Williams ||Ken Dangerfield ||[[Roger McIntosh]]
+    |-
+    |Steve Adzima|| ||Javon Nanton
+    |}
+
+| align="left" |
+
+{| class="wikitable" style="text-align:center"
+    ! [[Defensive back|SS]]
+    |-
+    |  [[James Lewis (American football)|James Lewis]]
+    |-
+    |Maurice Sikes
+    |}
+  |}
+  |}<ref>{{Cite web|url=https://www.rosterresource.com/ncaa-historical-depth-charts-2001-miami-hurricanes/|title = Historical Depth Charts – 2001 Miami}}</ref>
+
+==Statistics==
+(''From 1937 to 2001, bowl games did not count towards season statistics'')
+* QB [[Ken Dorsey]]: 184/318 (57.9%) for 2,652 yards (8.3) with 23 TD vs. 9 INT
+* RB [[Clinton Portis]]: 220 carries for 1,200 yards (5.5) with 10 TD. 12 catches for 125 yards and 1 TD.
+* RB [[Frank Gore]]: 62 carries for 562 yards (9.1) with 5 TD.
+* RB [[Willis McGahee]]: 67 carries for 314 yards (4.7) with 3 TD.
+* TE [[Jeremy Shockey]]: 40 catches for 519 yards (13.0) and 7 TD.
+* WR [[Andre Johnson]]: 37 catches, 682 yards (18.43) and 10 TD.
+* WR [[Kevin Beard]]: 25 catches for 409 yards (16.4) and 2 TD.
+* K [[Todd Sievers]]: 21/26 FG (80.8%).
+* S [[Ed Reed]]: 9 INT, 12 TD.
+* LB [[Jonathan Vilma]]: 73 tackles
+* DT [[William Joseph (American football)|William Joseph]]: 10 sacks
+
+==Awards and honors==
+
+===[[College Football All-America Team|First Team All-Americans]]===
+{{main|2001 College Football All-America Team}}
+
+* [[Phillip Buchanon]], PR
+* [[Joaquin Gonzalez (American football)|Joaquin Gonzalez]], RT
+* [[Bryant McKinnie]], LT (consensus)
+* [[Ed Reed]], SS (consensus)
+* [[Jeremy Shockey]], TE
+* [[Todd Sievers]], K
+
+===All-Conference Selections (First Team)===
+* [[Martin Bibla]], LG
+* [[Phillip Buchanon]], CB
+* Freddie Capshaw, P
+* [[Ken Dorsey]], QB
+* [[Joaquin Gonzalez (American football)|Joaquin Gonzalez]], RT
+* [[Jerome McDougle]], DE
+* [[Bryant McKinnie]], LT
+* [[Clinton Portis]], RB
+* [[Ed Reed]], SS
+* [[Brett Romberg]], C
+* [[Jeremy Shockey]], TE
+* [[Todd Sievers]], K
+* [[Jonathan Vilma]], MLB
+
+===Awards Finalists===
+'''Bold''' indicates winners
+* '''Larry Coker''', Coach - '''[[Paul "Bear" Bryant Award]]'''
+* Phillip Buchanon, PR - [[Mosi Tatupu Award]]
+* Freddie Capshaw, P - [[Ray Guy Award]]
+* '''Ken Dorsey''', QB - '''[[Maxwell Award]]''',<ref>{{cite web|url=http://football.about.com/cs/history/a/maxwellaward.htm|title=A Handy List of College Football's Heisman Trophy Winners|access-date=2008-12-27|archive-date=2012-03-07|archive-url=https://web.archive.org/web/20120307152554/http://football.about.com/cs/history/a/maxwellaward.htm|url-status=dead}}</ref> [[Heisman Trophy]] (3rd), '''Big East Offensive Player of the Year'''
+* '''Joaquin Gonzalez''', RT - '''[[Draddy Trophy|Academic Heisman]]'''
+* '''Bryant McKinnie''', LT - '''[[Outland Trophy]]''', Heisman Trophy (8th)
+* [[Ed Reed]], SS - [[Jim Thorpe Award]]
+* Brett Romberg, C - [[Rimington Trophy]]
+* [[Jeremy Shockey]], TE - [[John Mackey Award]]
+* Todd Sievers, K - [[Lou Groza Award]] (4th)
+
+===[[Jack Harding]] University of Miami MVP award===
+* [[Ken Dorsey]], QB and [[Ed Reed]], SS
+
+==NFL draft selections==
+{|class="wikitable sortable" style="text-align:center"
+|-
+! Player
+! Position
+! Round
+! Pick
+! Year
+! NFL team
+|-
+| [[Andre Johnson]]||Wide Receiver|| 1||3|| 2003 || [[2003 Houston Texans season|Houston Texans]]
+|-
+| [[Sean Taylor]]||Defensive Back|| 1||5|| 2004 || [[2004 Washington Redskins season|Washington Redskins]]
+|-
+| [[Kellen Winslow II]]||Tight End|| 1||6|| 2004|| [[2004 Cleveland Browns season|Cleveland Browns]]
+|-
+| [[Bryant McKinnie]]||Tackle|| 1||7|| 2002 ||[[2002 Minnesota Vikings season|Minnesota Vikings]]
+|-
+| [[Antrel Rolle]]||Defensive Back|| 1||8|| 2005||[[2005 Arizona Cardinals season|Arizona Cardinals]]
+|-
+| [[Jonathan Vilma]] ||Linebacker|| 1 || 12|| 2004 ||[[2004 New York Jets season|New York Jets]]
+|-
+| [[Jeremy Shockey]] ||Tight End|| 1 || 14|| 2002 ||[[2002 New York Giants season|New York Giants]]
+|-
+| [[Jerome McDougle]] ||Defensive Line|| 1 || 15|| 2003||[[2003 Philadelphia Eagles season|Philadelphia Eagles]]
+|-
+| [[Phillip Buchanon]] ||Defensive Back|| 1 ||17|| 2002||[[2002 Oakland Raiders season|Oakland Raiders]]
+|-
+| [[D. J. Williams (linebacker)|D. J. Williams]] ||Linebacker|| 1 || 18||2004|| [[2004 Denver Broncos season|Denver Broncos]]
+|-
+| [[Vernon Carey]] ||Tackle|| 1 || 19|| 2004||[[2004 Miami Dolphins season|Miami Dolphins]]
+|-
+| [[Vince Wilfork]] ||Defensive Line|| 1 || 21||2004|| [[2004 New England Patriots season|New England Patriots]]
+|-
+| [[Willis McGahee]] ||Running Back|| 1 || 23|| 2003||[[2003 Buffalo Bills season|Buffalo Bills]]
+|-
+| [[Ed Reed]] ||Defensive Back|| 1 || 24|| 2002||[[2002 Baltimore Ravens season|Baltimore Ravens]]
+|-
+| [[William Joseph (American football)|William Joseph]]||Defensive Line||1||25||2003|| [[2003 New York Giants season|New York Giants]]
+|-
+| [[Mike Rumph]]||Defensive Back|| 1||27|| 2002||[[2002 San Francisco 49ers season|San Francisco 49ers]]
+|-
+| [[Kelly Jennings]]||Defensive Back||1||31|| 2006||[[2006 Seattle Seahawks season|Seattle Seahawks]]
+|-
+| [[Rocky McIntosh]]||Linebacker||2||35|| 2006||[[2006 Washington Redskins season|Washington Redskins]]
+|-
+| [[Clinton Portis]]||Running Back||2||51|| 2002||[[2002 Denver Broncos season|Denver Broncos]]
+|-
+| [[Roscoe Parrish]]||Wide Receiver||2||55|| 2005||[[2005 Buffalo Bills season|Buffalo Bills]]
+|-
+| [[Frank Gore]]||Running Back||3||65|| 2005||[[2005 San Francisco 49ers season|San Francisco 49ers]]
+|-
+| [[Andrew Williams (American football)|Andrew Williams]]||Defensive Line||3||89|| 2003||[[2003 San Francisco 49ers season|San Francisco 49ers]]
+|-
+| [[Rashad Butler]]||Tackle||3||89|| 2006||[[2006 Carolina Panthers season|Carolina Panthers]]
+|-
+| [[Leon Williams (American football)|Leon Williams]]||Linebacker||4||110|| 2006||[[2006 Cleveland Browns season|Cleveland Browns]]
+|-
+| [[Martin Bibla]]||Guard||4||116|| 2002||[[2002 Atlanta Falcons season|Atlanta Falcons]]
+|-
+| [[Jamaal Green]]||Defensive Line||4||131|| 2003||[[2003 Philadelphia Eagles season|Philadelphia Eagles]]
+|-
+| [[Orien Harris]]||Defensive Line||4||133|| 2006||[[2006 Pittsburgh Steelers season|Pittsburgh Steelers]]
+|-
+| [[Najeh Davenport]]||Running Back||4||135|| 2002||[[2002 Green Bay Packers season|Green Bay Packers]]
+|-
+| [[Matt Walters]]||Defensive Line||5||150|| 2003||[[2003 New York Jets season|New York Jets]]
+|-
+| [[Marcus Maxey]]||Defensive Back||5||154|| 2006||[[2006 Kansas City Chiefs season|Kansas City Chiefs]]
+|-
+| [[James Lewis (American football)|James Lewis]]||Defensive Back|| 6||183|| 2002||[[2002 Indianapolis Colts season|Indianapolis Colts]]
+|-
+| [[Chris Myers (American football)|Chris Myers]]||Guard||6||200|| 2005||[[2005 Denver Broncos season|Denver Broncos]]
+|-
+| [[Darrell McClover]] ||Linebacker|| 7 || 213|| 2004||[[2004 New York Jets season|New York Jets]]
+|-
+| [[Alfonso Marshall]] ||Defensive Back|| 7 || 215|| 2004||[[2004 Chicago Bears season|Chicago Bears]]
+|-
+| [[Daryl Jones (American football)|Daryl Jones]] ||Wide Receiver|| 7 ||226|| 2002||[[2002 New York Giants season|New York Giants]]
+|-
+| [[Joaquin Gonzalez (American football)|Joaquin Gonzalez]] ||Tackle|| 7 ||227|| 2002||[[2002 Cleveland Browns season|Cleveland Browns]]
+|-
+| [[Ken Dorsey]] ||Quarterback|| 7 ||241|| 2003||[[2003 San Francisco 49ers season|San Francisco 49ers]]
+|-
+| [[Carlos Joseph]] ||Tackle|| 7 || 254|| 2004||[[2004 San Diego Chargers season|San Diego Chargers]]
+|-
+|}<ref>{{cite web|url=https://www.pro-football-reference.com/draft/2002.htm|title=2002 NFL draft|website=[[Pro-Football-Reference.com]] }}</ref>
+
+==References==
+{{Reflist}}
+
+{{2001 Miami Hurricanes football navbox}}
+{{Miami Hurricanes football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Big East Conference football champions}}
+
+[[Category:2001 Big East Conference football season|Miami]]
+[[Category:Miami Hurricanes football seasons]]
+[[Category:BCS National Champions]]
+[[Category:Big East Conference football champion seasons]]
+[[Category:Rose Bowl champion seasons]]
+[[Category:Lambert-Meadowlands Trophy seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2001 in sports in Florida|Miami Hurricanes football]]
