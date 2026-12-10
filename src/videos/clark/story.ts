@@ -181,11 +181,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   born: (s, f) => { const M0 = Rm(CRADLE.x + 0.85, 0, CRADLE.z - 0.15), rim = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z - 0.1), rim2 = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z + 0.12);
     const cam = mv(s, f, { pos: Rm(CRADLE.x + 0.75, 1.55, CRADLE.z - 3.9), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: 0.01 }, { pos: Rm(CRADLE.x + 0.6, 1.5, CRADLE.z - 3.6), look: Rm(CRADLE.x + 0.6, 0.7, CRADLE.z), fov: 46, roll: -0.01 });
     return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
-      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(-0.4, 1.28, 3.97), 0.2]] }; },
+      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(-0.4, 1.0, 3.97), 0.2]] }; },
   // ...he enlisted in a New York infantry regiment in 1862.: the recruiting office (its sign and the flag): the recruiting
   // officer hands him his enlistment paper, both men's hands on it; the camera comes in from the room's width to the two of them
   enlist: (s, f) => { const O = Rm(-0.45, 0, 1.45), Y = Rm(0.65, 0, 1.35);
-    const cam = mv(s, f, { pos: Rm(0.5, 1.75, -4.4), look: Rm(0.4, 1.55, 2.0), fov: 52, roll: 0.01 }, { pos: Rm(-0.05, 1.3, -1.5), look: Rm(0.08, 1.2, 1.4), fov: 46, roll: -0.01 });
+    const cam = mv(s, f, { pos: Rm(0.5, 1.75, -4.4), look: Rm(0.4, 1.55, 2.0), fov: 52, roll: 0.01 }, { pos: Rm(0.05, 1.45, -2.7), look: Rm(0.1, 1.25, 1.4), fov: 46, roll: -0.01 });
     const S2 = swap(cam, O, Y, "enlist", 1.0, 0.9);
     return { light: "office", dof: 0.2, focus: head(L3(O, Y, 0.5)), cam, key: Rm(1.6, 2.6, -0.5),
       people: [P("recruiter", O, "smile", 0.4, { hw: [S2.a], heading: PI }), P("young", Y, "smile", -0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
