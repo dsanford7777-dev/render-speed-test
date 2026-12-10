@@ -5,7 +5,7 @@
 // (experiments/runs/cfp-norank-1, cfp-secbias-1, cfp-blind-1), the files they were given and the counts from
 // experiments/cfp/secbias_report.py; nothing a coach or a host does is a claim of its own. Sources, line by line: claims.md.
 import { FPS, SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
-import { makeStory, cuesFor, bracket, rows, desk, host, coach, coaches, stadium, screen, aside, hostsInTurn, Item, Spec, Vid } from "../secfb/kit";
+import { makeStory, cuesFor, bracket, rows, desk, host, coach, coaches, stadium, screen, hostsInTurn, Item, Spec, Vid } from "../secfb/kit";
 import { asBoard } from "../secfb/bracket";
 import { AI_COL } from "../secfb/paint";
 import { bk, realB, BLANK, THREE, RULEP, CODE, HOW, SPOTS, ALA, ALAL, GPTQ, TENN, G5, CLQ, UT, GKQ, DROP, GMQ, CHAMPS, ROUND1 } from "../secfb/boards";
@@ -164,8 +164,8 @@ const SPECS: Record<string, Spec> = {
   endN: (s, f) => BR(s, f, SPOTS([0, 2]), 1, W(14, "6")),
   // The real playoff starts December 18.: the real first round
   endDate: (s, f) => BR(s, f, ROUND1, -1, W(14, "18")),
-  // Which bracket looks most like the committee's?: the four at the desk (moved right of the end card)
-  endQ: (s, f) => aside(DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, -1, W(14, "committee's"))),
+  // Which bracket looks most like the committee's?: the four at the desk (the end card sits above them)
+  endQ: (s, f) => DESK(s, f, { "ai:claude": "grin", "ai:gpt": "smile", "ai:grok": "grin", "ai:gemini": "smile" }, 1, W(14, "committee's")),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
