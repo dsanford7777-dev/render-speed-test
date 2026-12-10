@@ -1,10 +1,12 @@
 // "Brought to you by" sponsor spots for AIRunsEverything main episodes (Daniel, Dec 9 2026). All three are Daniel's
-// own businesses (self-promotion, not paid sponsors), so the card carries a small "from the creator of this channel"
-// line. Logos were copied from his own sites (axonlearningco.com, fourpinesdigital.com). How to add a spot to an
+// own businesses (self-promotion, not paid sponsors). Nothing in the video, description or comment says who owns them
+// (Daniel's friend, Dec 9 2026: keep the channel and the businesses apart, and don't make it read like a pitch). Logos were copied from his own sites (axonlearningco.com, fourpinesdigital.com). How to add a spot to an
 // episode: PRODUCTION.md, "Sponsor spots". The QR codes are made by scripts/sponsor_qr.py from `qrUrl` below.
 // Voice lines: one Aaron Gerard take per sponsor (eleven_v4), made Dec 9 2026 and reused for every episode
-// (public/sponsors/<id>/line.mp3, raw takes: Axon 6.4 s, Healthcare Ready 6.8 s, Four Pines 6.4 s). scripts/sponsor_mix.py
-// speeds a line up to the episode's tempo and prints the spot's length. Change a `say` only together with a new take.
+// (public/sponsors/<id>/line-full.mp3, raw takes: Axon 6.4 s, Healthcare Ready 6.8 s, Four Pines 6.4 s). Since the rework
+// the spot uses only the first sentence, "This episode is brought to you by <name>." (line.mp3, cut from the same take
+// at its first pause: Axon 3.10 s, Healthcare Ready 2.84 s, Four Pines 3.00 s). scripts/sponsor_mix.py speeds a line up
+// to the episode's tempo and prints the spot's length. Change a `say` only together with a new take.
 export type SponsorId = "axon" | "healthcareready" | "fourpines";
 
 export type Sponsor = {
@@ -28,7 +30,7 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
   axon: {
     id: "axon",
     name: "Axon Learning Co",
-    say: "This episode is brought to you by Axon Learning Company. Exam prep apps for healthcare and EMS.",
+    say: "This episode is brought to you by Axon Learning Company.",
     tagline: "Exam prep apps for healthcare and EMS",
     url: ["axonlearningco.com"],
     qrUrl: "https://axonlearningco.com/" + UTM,
@@ -41,8 +43,8 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
   healthcareready: {
     id: "healthcareready",
     name: "Healthcare Ready",
-    say: "This episode is brought to you by Healthcare Ready. Using AI to help train tomorrow's healthcare providers.",
-    tagline: "Exam prep for nursing, NP, PA, CRNA and pharmacy, with an AI tutor",
+    say: "This episode is brought to you by Healthcare Ready.",
+    tagline: "Exam prep for nursing, NP, PA,\nCRNA and pharmacy",
     url: ["axonlearningco.com", "/healthcareready"],
     qrUrl: "https://axonlearningco.com/healthcareready" + UTM,
     link: "https://axonlearningco.com/healthcareready",
@@ -54,7 +56,7 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
   fourpines: {
     id: "fourpines",
     name: "Four Pines Digital",
-    say: "This episode is brought to you by Four Pines Digital. See a free demo of your new website first.",
+    say: "This episode is brought to you by Four Pines Digital.",
     tagline: "Websites for local businesses.\nSee a free demo first.",
     url: ["fourpinesdigital.com"],
     qrUrl: "https://fourpinesdigital.com/" + UTM,
@@ -72,4 +74,4 @@ export const ROTATION: SponsorId[] = ["axon", "healthcareready", "fourpines"];
 
 /** Description and pinned-comment text (links aren't clickable on Shorts, but the address still shows). */
 export const sponsorText = (id: SponsorId) =>
-  `This episode is brought to you by ${SPONSORS[id].name}, a company from the creator of this channel: ${SPONSORS[id].link}`;
+  `This episode is brought to you by ${SPONSORS[id].name}: ${SPONSORS[id].link}`;
