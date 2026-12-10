@@ -390,7 +390,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
   // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
   mussels: (s, f) => ({ light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
-    cam: mv(s, f, { pos: add(WR_ENG3, -1.9, 1.5, 5.3), look: add(WR_ENG3, 0.3, -0.05, -0.9), fov: 54, roll: 0.03 }, { pos: add(WR_ENG3, -1.8, 1.45, 5.1), look: add(WR_ENG3, 0.3, -0.05, -0.9), fov: 54, roll: -0.02 }),
+    cam: mv(s, f, { pos: add(WR_ENG3, -1.9, 1.5, 5.3), look: add(WR_ENG3, 0.3, 0.35, -0.9), fov: 54, roll: 0.03 }, { pos: add(WR_ENG3, -1.8, 1.45, 5.1), look: add(WR_ENG3, 0.3, 0.35, -0.9), fov: 54, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -413,7 +413,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: { pos: Dp(13 - 1.5 * u, 2.4 + 5.5 * smooth(u), 25 - 2 * u), look: Dp(-0.5, 1.2 - 1.6 * smooth(u), 7 - u), fov: 62, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", WR_NOSE, 2]] }; }, // low off the nose's quarter, the nose, wing, engine and fuselage all reading (Lake Mead review 3: head-on it was an egg on a stick)
   // ...or leave it where it fell?: Capt. Madison on the 1948 shore in the late light, the lake where it sank behind him; the
   // subscribe card over the open ground left of him, held to the last frame
-  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 6.6, 3.3, 0.85), look: add(MAD_END, 0, 2.75, 0.85), fov: 50, roll: 0.02 }; // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
+  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 6.6, 3.3, 0.85), look: add(MAD_END, 0, 2.87, 0.85), fov: 50, roll: 0.02 }; // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.2) }, hold, f, s.a, s.a + 24);
     return { light: "late", dof: 0.3, focus: head(MAD_END), shadowR: 40, cam, people: [P("madison", MAD_END, "relief", 0, { heading: Math.PI / 2, noCast: true /* his card's shadow, cast edge-on, drew a thin ruled line across the beach */ })], subjects: [["the captain", head(MAD_END), 0.25]] }; },
 };
