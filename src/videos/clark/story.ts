@@ -230,24 +230,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 20, roadZ(X - 20)), 1]] }; },
   // ...part of the Arrowhead Trail. Summer highs there usually: high over the trail, Clark's rig small on it among the domes;
   // the camera rises
-  trail: (s, f) => { const u = u01(s, f), X = 230, x = X - 12 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "firm", 0), sp = seatOf(rp);
-    const cam: Cam = { pos: Ds(X + 26, 9 + 5 * u, -16), look: Ds(X - 50, 0, 3), fov: 46, roll: 0 };
-    return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands }, subjects: [["the road", gD(X - 30, roadZ(X - 30)), 2]] }; },
+  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 2.2, -7.2, 1.2, 0.3, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 12, roadZ(st.rig!.p[0] + 12)), 2]); return st; },
   // ...pass 100 degrees.: close on Clark at the reins under the high sun, facing forward on the seat
   heat: (s, f) => ({ ...drive(s, f, 40, "firm", [-3.1, 0.95, -2.3, 0, 0.8, 0, 40], 0.1), rigCrop: true }),
   // In what is now Valley of Fire, he stopped.: high over the valley's red domes, the rig turning off the road and rolling to a
   // halt at the spot
-  valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.85), x = WAG.x + 9 * (1 - k), zk = smooth(k * 1.2), z = roadZ(x) + (WAG.z - roadZ(x)) * zk;
-    const vz = (WAG.z - roadZ(x)) * 1.2 * 6 * Math.max(0, k * 1.2) * Math.max(0, 1 - k * 1.2) + 0.0001, yaw = k > 0.98 ? YAW : Math.atan2(-vz, -9);
+  valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.85), x = WAG.x + 4 * (1 - k), zk = smooth(k * 1.2), z = roadZ(x) + (WAG.z - roadZ(x)) * zk;
+    const vz = (WAG.z - roadZ(x)) * 1.2 * 6 * Math.max(0, k * 1.2) * Math.max(0, 1 - k * 1.2) + 0.0001, yaw = k > 0.98 ? YAW : Math.atan2(-vz, -4);
     const rp = gD(x, z), d = driver(rp, "firm", 0.1, yaw), sp = seatOf(rp, yaw);
-    const cam = mv(s, f, { pos: add(WP(), -16, 7.5, -26), look: add(WP(), 2.5, 2.5, 6), fov: 34, roll: 0 }, { pos: add(WP(), -15, 7, -25), look: add(WP(), 1.5, 2.5, 6), fov: 34, roll: 0 });
+    const cam = mv(s, f, { pos: add(WP(), -7, 4.6, -17), look: add(rp, 1.6, 1.9, 6), fov: 34, roll: 0 }, { pos: add(WP(), -6.4, 4.4, -16.2), look: add(rp, 1.6, 1.9, 6), fov: 34, roll: 0 });
     return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring,
   // both hands on the rope, his horse behind him
   tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.62, WAG.z - 0.5), u = u01(s, f);
     const h1 = add(ring, 0.05, 0.03 + 0.04 * Math.sin(u * 9), -0.03), h2 = add(ring, 0.2, 0.06 - 0.03 * Math.sin(u * 9), -0.02);
-    const cam = mv(s, f, { pos: add(w, 2.4, 1.7, -9.6), look: add(w, 2.6, 1.0, 0), fov: 42, roll: 0.01 }, { pos: add(w, 2.2, 1.7, -9.2), look: add(w, 2.6, 1.0, 0), fov: 42, roll: -0.01 });
+    const cam = mv(s, f, { pos: add(w, 1.8, 1.7, -9.6), look: add(w, 2.0, 1.0, 0), fov: 42, roll: 0.01 }, { pos: add(w, 1.6, 1.7, -9.2), look: add(w, 2.0, 1.0, 0), fov: 42, roll: -0.01 });
     return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], rig: { ...PARKED()!, tieBack: 3.2 }, rigCrop: true,
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
   // ...wandered off, possibly looking for water.: Clark walking away from the wagon across the sand in profile, the way he
