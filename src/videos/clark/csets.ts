@@ -130,7 +130,7 @@ export function buildDesert(): DesertSet {
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
     // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
     // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
-    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
     // the field's edges are ragged (Clark review 1: it ended in ruler-straight lines): its density falls off over a noisy margin
     // of several metres at its bounds, and the clear strip down the road follows the road's own wandering centre line
     const wob = (x: number, z: number) => 0.5 + 0.3 * Math.sin(x * 0.37 + z * 0.21) * Math.sin(z * 0.43 - x * 0.19) + 0.2 * Math.sin(x * 1.1 - z * 0.7);
