@@ -1,0 +1,25 @@
+{
+ "files": {
+  "public/cfpfull/raw/probe-sb-2019-w01.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2019&seasontype=2&week=1&groups=80&limit=400",
+  "public/cfpfull/raw/probe-sb-2019-post.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2019&seasontype=3&week=1&groups=80&limit=400",
+  "public/cfpfull/raw/probe-sb-2016-w15.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2016&seasontype=2&week=15&groups=80&limit=400",
+  "public/cfpfull/raw/probe-sb-2020-w16.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2020&seasontype=2&week=16&groups=80&limit=400",
+  "public/cfpfull/raw/probe-sb-2020-w17.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2020&seasontype=2&week=17&groups=80&limit=400",
+  "public/cfpfull/raw/probe-sb-2025-post.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2025&seasontype=3&week=1&groups=80&limit=400",
+  "public/cfpfull/raw/probe-standings-2019.json": "https://site.api.espn.com/apis/v2/sports/football/college-football/standings?season=2019&group=80&level=3",
+  "public/cfpfull/raw/probe-byteam.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byteam?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&limit=200&page=1",
+  "public/cfpfull/raw/probe-byteam-defense.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byteam?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&limit=200&page=1&view=defense",
+  "public/cfpfull/raw/probe-byteam-special.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byteam?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&limit=200&page=1&view=special",
+  "public/cfpfull/raw/probe-byteam-turnovers.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byteam?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&limit=200&page=1&view=turnovers",
+  "public/cfpfull/raw/probe-byteam-opp.json": "https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byteam?region=us&lang=en&contentorigin=espn&season=2026&seasontype=2&limit=200&page=1&view=opponent",
+  "public/cfpfull/raw/probe-core-team61.json": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/teams/61/statistics",
+  "public/cfpfull/raw/probe-site-team61.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/statistics?season=2026",
+  "public/cfpfull/raw/probe-cfbstats-off10.html": "http://www.cfbstats.com/2026/leader/national/team/offense/split01/category10/sort01.html",
+  "public/cfpfull/raw/probe-cfbstats-def10.html": "http://www.cfbstats.com/2026/leader/national/team/defense/split01/category10/sort01.html",
+  "public/cfpfull/raw/probe-cfbstats-off09.html": "http://www.cfbstats.com/2026/leader/national/team/offense/split01/category09/sort01.html",
+  "public/cfpfull/raw/probe-cfbstats-off12.html": "http://www.cfbstats.com/2026/leader/national/team/offense/split01/category12/sort01.html",
+  "public/cfpfull/raw/probe-cfbstats-index.html": "http://www.cfbstats.com/2026/leader/national/index.html",
+  "public/cfpfull/raw/probe-wiki-allamerica.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=2026_All-America_college_football_team",
+  "public/cfpfull/raw/probe-wiki-2019-season.txt": "https://en.wikipedia.org/w/index.php?action=raw&title=2019_NCAA_Division_I_FBS_football_season"
+ }
+}
