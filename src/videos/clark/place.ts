@@ -18,13 +18,15 @@ const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.
 // ---- the desert ----
 /** the road through the valley, running along x (z = ROAD.z), half-width hw */
 export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
+/** the road's centre line wanders gently (the road shader draws it there): z at x. Wheels run in its ruts, 0.8 m either side */
+export const roadZ = (x: number) => ROAD.z + 0.6 * Math.sin(x * 0.013);
 /** where Clark stopped: the buckboard's middle (on the +z side of the road, a few metres off it) */
 export const WAG = { x: 0, z: 4.6 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
 export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
 /** the park's entrance sign, far along the road */
-export const PSIGN = { x: -260, z: 6.5, w: 3.6, h: 1.0, y: 1.3 };
+export const PSIGN = { x: -260, z: 9.5, w: 3.6, h: 1.0, y: 1.3 };
 /** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
 export const DOMES: [number, number, number, number][] = [
   // behind the spot (+z), the backdrop of most shots
@@ -36,6 +38,8 @@ export const DOMES: [number, number, number, number][] = [
   [-280, 60, 40, 30], [-330, 50, 36, 26], [-300, -70, 44, 32], [-240, -60, 30, 22],
   // down the road (+x)
   [320, 60, 44, 34], [360, -60, 44, 30],
+  // close beside the road down it (+x): the "road ran through the red rocks" shot drives between these
+  [300, 25, 13, 11], [272, -23, 11, 8], [334, -28, 15, 12], [248, 29, 12, 9],
 ];
 const DOMES_FAR = (() => { const out: [number, number, number, number][] = []; let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 260 + r() * 700, x = Math.cos(a) * d, z = Math.sin(a) * d; const rr = 40 + r() * 70, hh = 25 + r() * 60; if ((Math.abs(z) < 120 && Math.abs(x) < 450) || Math.abs(z - ROAD.z) < rr * 1.3 + 20) continue; out.push([x, z, rr, hh]); }
@@ -71,3 +75,5 @@ export const COT = { l: 1.9, w: 0.8, y: 0.5 };
 export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
 export const SUN_LATE: V3 = [0.62, 0.34, -0.7];
+/** the farmhouse cradle (room-local middle on the floor) */
+export const CRADLE = { x: -0.3, z: 2.3 };
