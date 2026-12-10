@@ -31,7 +31,7 @@ const CUTS: [string, number][] = [
   // 5: But a gamble can pay off. Gemini again: Rivers could either galvanize the fanbase with star power, or falter badly.
   ["pay", A(5)], ["payQ", W(5, "gemini") - 2],
   // 6: We asked each AI 3 times. 12 report cards. Rivers never got above a C+. Too harsh? What grade would you give him?
-  ["note", A(6)], ["all12", W(6, "12") - 2], ["end", W(6, "too") - 2], ["end2", W(6, "what") - 2],
+  ["all12", A(6)], ["endR", W(6, "rivers") - 2], ["end", W(6, "too") - 2], ["end2", W(6, "what") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -269,10 +269,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   payQ: (s, f) => { const b = f >= W(5, "falter"), a = f >= W(5, "galvanize"); return boardAll(s, f, GMQ(b ? [3] : a ? [1, 2] : []), GM, 1, b ? W(5, "falter") : a ? W(5, "galvanize") : -1, []); },
 
   // ---------------- the close ----------------
-  // We asked each AI 3 times.: each AI's banner in turn
-  note: (s, f) => banners(s, f),
-  // 12 report cards. Rivers never got above a C+.
-  all12: (s, f) => boardAll(s, f, ALL12(f >= W(6, "never") ? [2] : []), {}, -1, W(6, "never")),
+  // We asked each AI 3 times. 12 report cards.
+  all12: (s, f) => boardAll(s, f, ALL12(), {}, -1, W(6, "12")),
+  // Rivers never got above a C+.: his plate, to the right of where the subscribe card's character walks in (no board under the card)
+  endR: (s, f) => aside(holder(s, f, "Rivers", DOORP("Rivers"), "set", {}, 1, W(6, "never"), 5.2)),
   // Too harsh?: the question on a plate, to the right of where the subscribe card's character walks in
   end: (s, f) => aside(holder(s, f, "Too harsh?", DOORP("Too harsh?"), "smile", {}, -1, W(6, "harsh"), 5.2)),
   // What grade would you give him?

@@ -32,7 +32,7 @@ const CUTS: [string, number][] = [
   // 5: Claude named it the biggest gamble. A 36-year-old at a fallen blue blood could surge, or stall badly.
   ["cl0", A(5)], ["clQ", W(5, "a") - 2],
   // 6: Same coach. Same facts. Best hire, or biggest gamble? You make the call.
-  ["end0", A(6)], ["endBest", W(6, "best") - 2], ["endGam", W(6, "or") - 2], ["endCall", W(6, "you") - 2],
+  ["end0", A(6)], ["endQ", W(6, "best") - 2], ["endCall", W(6, "you") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -108,6 +108,8 @@ const ALA = (hi: number[] = []) => page("ala", "BEFORE GEORGIA", ["ALABAMA", "20
 const FAM = (hi: number[] = []) => page("fam", "A FAMILY TIE", ["HIS GRANDFATHER:", "ASSISTANT COACH,", "FLORIDA STATE'S", "FIRST TEAM, 1947"], hi, HIRES.Schumann.col, true, HIRES.Schumann.fg);
 /** grok-4-7/try-1.json, best_why: "Pedigree as elite coordinator with national championship success." */
 const GKQ = (hi: number[] = []) => page("gkq", "GROK: THE BEST HIRE", ["\"PEDIGREE AS ELITE", "COORDINATOR WITH", "NATIONAL CHAMPIONSHIP", "SUCCESS\""], hi, TOWN.grok.col, true);
+/** the same shot from further back (both plates of a pair fit beside the subscribe card's character) */
+const back = (st: St3, k: number): St3 => ({ ...st, cam: { ...st.cam, pos: st.cam.look.map((l, i) => l + (st.cam.pos[i] - l) * k) as V3 } });
 /** claude-haiku-5-5/try-1.json, gamble_why: "... A 36-year-old at a fallen blue-blood could surge or stall badly." */
 const FSCL = (hi: number[] = []) => page("fscl", "CLAUDE: THE BIGGEST GAMBLE", ["\"A 36-YEAR-OLD AT A", "FALLEN BLUE-BLOOD", "COULD SURGE OR", "STALL BADLY\""], hi, TOWN.claude.col, true);
 
@@ -266,10 +268,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ---------------- the close: plates only, to the right of where the subscribe card's character walks in ----------------
   // Same coach. Same facts.
   end0: (s, f) => aside(holder(s, f, "Schumann", DOORP("Schumann"), "smile", {}, 1, Wn(6, "same", 2), 5.2)),
-  // Best hire,
-  endBest: (s, f) => aside(holder(s, f, "Best hire?", DOORP("Best hire?"), "grin", {}, -1, W(6, "hire"), 5.2)),
-  // or biggest gamble?
-  endGam: (s, f) => aside(holder(s, f, "Big gamble?", DOORP("Big gamble?"), "set", {}, 1, W(6, "gamble"), 5.2)),
+  // Best hire, or biggest gamble?: the two questions side by side
+  endQ: (s, f) => aside(back(pair(s, f, ["Best hire?", "grin"], ["Big gamble?", "set"], HALL, {}, -1, W(6, "gamble")), 1.7), 0.9),
   // You make the call.
   endCall: (s, f) => aside(holder(s, f, "Your call?", DOORP("Your call?"), "smile", {}, -1, W(6, "call"), 5.2)),
 };
