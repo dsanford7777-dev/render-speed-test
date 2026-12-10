@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "hwufciSFSJM",
+    "release": "HiresRivers-20261210-2036",
+    "asset": "HiresRivers.mp4",
+    "publishAt": "2026-12-14T22:00:00Z",
+    "title": "Philip Rivers Is NC State's Head Coach. 4 AIs Graded the Hire. #ai #shorts",
+    "caption": "Philip Rivers Is NC State's Head Coach. 4 AIs Graded the Hire. #ai\n\nNC State hired its old quarterback, Philip Rivers, as head coach. His only coaching job before this: six seasons at a high school in Alabama (49-20). We gave four AI models the same fact sheet on this cycle's 14 head-coach hires and asked for a letter grade on each one's fit.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
