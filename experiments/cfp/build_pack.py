@@ -36,6 +36,11 @@ if os.path.isfile(os.path.join(folder, "hires.json")):     # the coaching hires 
     import hires
     hires.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "stories.json")):     # the story-of-2026 experiment: its fact sheet is built by story.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import story
+    story.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas experiment: its evidence sheet is built by christmas.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import christmas
