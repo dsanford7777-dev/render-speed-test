@@ -1,9 +1,9 @@
 {
-  "release": "CoachUMass-20261210-1424",
+  "release": "CoachSnub-20261210-1430",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts",
-  "description": "UMass went 0-12 last year and 6-6 this year, and its coach, Joe Harasymiak, is one of the 11 finalists for college football's Eddie Robinson Coach of the Year award. We gave four AI models the 11 finalists, their records and every game, and asked them to rank all 11. Three times each.\n\nWhere the first answers put him:\n- Claude, Grok and Gemini: 11th of 11\n- GPT: 9th, after calling the jump \"enormous\"\n- Claude's reason: a big turnaround, but 3-5 in his own conference\n- First on all four lists: Morgan Scalley, Utah, 13-0 in his first season\n\nWe also asked each AI, with no list of finalists, for its own top five from all 138 head coaches. Three tries each, 12 answers. He was in none of them.\nAsk again and it can change: on another try at the finalists, Claude ranked him fourth.\n\nThe full episode, with both questions and every ranking: https://youtu.be/bg3KyxbTDOg\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is voted by the members of the Football Writers Association of America and announced Thursday, December 17.\n- Three tries per model is a small sample. The boards show each AI's first answer unless they say otherwise.\n- The AIs got names, records and game results only. No polls, rankings, award lists or betting odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Records and results were collected from ESPN, head coaches from ESPN and Wikipedia, and the finalists from the FWAA's release of December 8.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #coachoftheyear #umass #claude #chatgpt #gemini #grok #shorts",
+  "title": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai #shorts",
+  "description": "We asked four AI models for college football's coach of the year with no list to choose from: just the records of all 138 head coaches in the top division, and every game. Their top fives held five coaches who are not among the 11 real finalists for the Eddie Robinson award.\n\n- Jamey Chadwell, Liberty (4-8 to 11-2): third for Claude, just outside the top five for GPT, Grok and Gemini\n- Eric Morris, Oklahoma State (1-11 to 8-4): fourth for GPT, fifth for Gemini\n- Mike Jacobs, Toledo: fourth for Claude\n- Tim Polasek, North Dakota State: fifth for GPT\n- Curt Cignetti, Indiana: fifth for Grok\n\nThree teams added seven wins over last season, and no team added more: UCLA (Bob Chesney, a finalist), Oklahoma State and Liberty.\nSix of the 11 finalists were in no AI's top five: Spencer Danielson, Jason Eck, Kirk Ferentz, Joe Harasymiak, Josh Heupel and Joey McGuire.\n\nThe full episode, including how the AIs ranked the 11 real finalists: https://youtu.be/bg3KyxbTDOg\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real winner is voted by the members of the Football Writers Association of America and announced Thursday, December 17.\n- Each AI was asked three times. This video shows each AI's first answer.\n- The AIs got names, records and game results only. No polls, rankings, award lists or betting odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Records and results were collected from ESPN, head coaches from ESPN and Wikipedia, and the finalists from the FWAA's release of December 8.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #coachoftheyear #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -11,11 +11,12 @@
     "eddie robinson award",
     "college football",
     "college football 2026",
-    "umass football",
-    "umass",
-    "joe harasymiak",
-    "morgan scalley",
-    "utah football",
+    "jamey chadwell",
+    "liberty football",
+    "eric morris",
+    "oklahoma state football",
+    "bob chesney",
+    "ucla football",
     "claude",
     "chatgpt",
     "gemini",
@@ -23,6 +24,6 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-12T16:00:00-06:00",
-  "comment": "What counts more, where you finished or where you started?"
+  "publishAt": "2026-12-12T19:00:00-06:00",
+  "comment": "Who got snubbed?"
 }
