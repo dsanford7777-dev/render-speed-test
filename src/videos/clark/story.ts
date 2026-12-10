@@ -180,8 +180,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.62, 2.62, ROOM.z1 - 0.06), w: 1.9 },
       subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["the nurse", head(N), 0.25], ["the chart", H.card.p, 0.05]] }; },
   // In 1863, he was discharged as a sergeant.: Clark in uniform by the window, holding up his discharge in both hands
-  discharge: (s, f) => { const C = Rm(0.5, 0, 1.6);
-    const cam = mv(s, f, { pos: Rm(1.2, 1.3, -4.7), look: Rm(0.55, 1.12, 1.6), fov: 46, roll: -0.02 }, { pos: Rm(1.05, 1.3, -4.5), look: Rm(0.55, 1.12, 1.6), fov: 46, roll: 0.01 });
+  discharge: (s, f) => { const C = Rm(-0.1, 0, 1.6);
+    const cam = mv(s, f, { pos: Rm(0.6, 1.3, -4.7), look: Rm(-0.05, 1.12, 1.6), fov: 46, roll: -0.02 }, { pos: Rm(0.45, 1.3, -4.5), look: Rm(-0.05, 1.12, 1.6), fov: 46, roll: 0.01 });
     const H = held(cam, C, "discharge", 0.95);
     return { light: "office", dof: 0.22, focus: head(C), cam, key: Rm(2.4, 2.6, -0.3), people: [P("soldier", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the discharge", H.card.p, 0.05]] }; },
@@ -222,7 +222,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon: at the tailboard, Clark knotting the halter rope to the ring, both hands on the
   // rope, the horse behind; from the road's side, a little behind the wagon
-  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 0.95, WAG.z - 0.8), u = u01(s, f);
+  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.75, WAG.z - 0.75), u = u01(s, f);
     const h1 = add(ring, 0.04, 0.05 + 0.03 * Math.sin(u * 6), -0.06), h2 = add(ring, 0.16, -0.02, -0.08);
     const cam = mv(s, f, { pos: add(w, TIE[0], TIE[1], TIE[2]), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: 0.01 }, { pos: add(w, TIE[0] - 0.4, TIE[1], TIE[2] + 0.2), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: -0.01 });
     return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "resolve", 0.4, { hw: [h1, h2], heading: PI })], rig: PARKED(), rigCrop: true,
