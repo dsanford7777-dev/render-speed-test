@@ -6,7 +6,25 @@
  "league_avg_points_per_team_game": 21.467,
  "offense_vs_avg_nfl_team": -10.82,
  "defense_vs_avg_nfl_team": -4.93,
- "scores_second_source": "no ESPN file",
+ "scores_second_source": "ESPN agrees on all games",
+ "season_totals_espn": {
+  "games": 16,
+  "points": 175,
+  "field_goals_made": 19,
+  "field_goals_attempted": 24,
+  "gross_punt_average": 46.8,
+  "punts": 90,
+  "punt_return_average": 10.68,
+  "punt_returns": 37,
+  "kick_return_average": 23.21,
+  "kick_returns": 76,
+  "rushing_attempts": 411,
+  "passing_attempts": 543,
+  "times_sacked": 44,
+  "offensive_plays": 998,
+  "run_share": 0.412,
+  "plays_per_game": 62.4
+ },
  "sources": [
   "wiki-2009-St._Louis_Rams.txt",
   "wiki-2009-AFC-East-standings.txt",
@@ -16,9 +34,12 @@
   "wiki-2009-NFC-East-standings.txt",
   "wiki-2009-NFC-North-standings.txt",
   "wiki-2009-NFC-South-standings.txt",
-  "wiki-2009-NFC-West-standings.txt"
+  "wiki-2009-NFC-West-standings.txt",
+  "espn-2009-stl-schedule.json",
+  "espn-2009-stl-stats-core.json"
  ],
  "problems": [],
+ "notes": [],
  "games": [
   {
    "week": 1,

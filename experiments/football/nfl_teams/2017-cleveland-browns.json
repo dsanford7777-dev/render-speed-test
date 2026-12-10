@@ -7,6 +7,24 @@
  "offense_vs_avg_nfl_team": -6.35,
  "defense_vs_avg_nfl_team": -3.89,
  "scores_second_source": "ESPN agrees on all games",
+ "season_totals_espn": {
+  "games": 16,
+  "points": 234,
+  "field_goals_made": 15,
+  "field_goals_attempted": 20,
+  "gross_punt_average": 47.25,
+  "punts": 81,
+  "punt_return_average": 5.82,
+  "punt_returns": 38,
+  "kick_return_average": 22.57,
+  "kick_returns": 35,
+  "rushing_attempts": 384,
+  "passing_attempts": 574,
+  "times_sacked": 50,
+  "offensive_plays": 1008,
+  "run_share": 0.381,
+  "plays_per_game": 63.0
+ },
  "sources": [
   "wiki-2017-Cleveland_Browns.txt",
   "wiki-2017-AFC-East-standings.txt",
@@ -17,9 +35,11 @@
   "wiki-2017-NFC-North-standings.txt",
   "wiki-2017-NFC-South-standings.txt",
   "wiki-2017-NFC-West-standings.txt",
-  "espn-2017-cle-schedule.json"
+  "espn-2017-cle-schedule.json",
+  "espn-2017-cle-stats-core.json"
  ],
  "problems": [],
+ "notes": [],
  "games": [
   {
    "week": 1,

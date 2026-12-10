@@ -7,6 +7,24 @@
  "offense_vs_avg_nfl_team": -4.53,
  "defense_vs_avg_nfl_team": -3.29,
  "scores_second_source": "ESPN agrees on all games",
+ "season_totals_espn": {
+  "games": 16,
+  "points": 277,
+  "field_goals_made": 27,
+  "field_goals_attempted": 31,
+  "gross_punt_average": 45.25,
+  "punts": 75,
+  "punt_return_average": 5.66,
+  "punt_returns": 29,
+  "kick_return_average": 25.98,
+  "kick_returns": 42,
+  "rushing_attempts": 385,
+  "passing_attempts": 616,
+  "times_sacked": 48,
+  "offensive_plays": 1049,
+  "run_share": 0.367,
+  "plays_per_game": 65.6
+ },
  "sources": [
   "wiki-2019-Cincinnati_Bengals.txt",
   "wiki-2019-AFC-East-standings.txt",
@@ -17,9 +35,13 @@
   "wiki-2019-NFC-North-standings.txt",
   "wiki-2019-NFC-South-standings.txt",
   "wiki-2019-NFC-West-standings.txt",
-  "espn-2019-cin-schedule.json"
+  "espn-2019-cin-schedule.json",
+  "espn-2019-cin-stats-core.json"
  ],
  "problems": [],
+ "notes": [
+  "ESPN's scoring table totals 277 points; the game scores and standings total 279"
+ ],
  "games": [
   {
    "week": 1,

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Rate an NFL team's offense and defense against the average NFL team of its own season, from real game scores.
 
-Usage: python3 experiments/football/nfl_build.py 2017 "Cleveland Browns"
+Usage: python3 experiments/football/nfl_build.py 2017 "Cleveland Browns" cle   (cle = the abbreviation in the ESPN file names)
 Reads experiments/football/nfl_sources/ (downloaded by fetch-files.yml, never edited by hand):
   wiki-<year>-<Team_Name>.txt            wikitext of Wikipedia's "<year> <team> season" page (game-by-game results)
   wiki-<year>-<AFC|NFC>-<Div>-standings.txt  wikitext of the 8 division standings templates (season points for/against)
   espn-<year>-<abbr>-schedule.json       ESPN's schedule for the same team, used only as a second source for the scores
+  espn-<year>-<abbr>-stats-core.json     ESPN's season statistics (kicking, punting, returns, runs and passes): copied raw
 Writes experiments/football/nfl_teams/<year>-<team-slug>.json.
 
 Formula (the same shape the college rating builder uses, but against NFL opponents):
@@ -57,21 +58,41 @@ def wiki_games(year, team):
                       "opponent": link_text(opp_cell), "points_for": mine, "points_against": theirs})
     return games, os.path.basename(path)
 
-def espn_games(year, team):
+def espn_games(year, abbr):
+    path = os.path.join(SRC, f"espn-{year}-{abbr}-schedule.json")
+    if not os.path.exists(path):
+        return None, None
+    d = json.load(open(path, encoding="utf-8"))
     out = []
-    for path in glob.glob(os.path.join(SRC, f"espn-{year}-*-schedule.json")):
-        d = json.load(open(path, encoding="utf-8"))
-        if d["team"]["displayName"] != team:
-            continue
-        for e in d["events"]:
-            me = [c for c in e["competitions"][0]["competitors"] if c["team"]["displayName"] == team][0]
-            other = [c for c in e["competitions"][0]["competitors"] if c is not me][0]
-            out.append((int(me["score"]["value"]), int(other["score"]["value"])))
-        return out, os.path.basename(path)
-    return None, None
+    for e in d["events"]:
+        both = e["competitions"][0]["competitors"]
+        me = [c for c in both if c["team"]["id"] == d["team"]["id"]][0]
+        other = [c for c in both if c is not me][0]
+        out.append((int(me["score"]["value"]), int(other["score"]["value"])))
+    return out, os.path.basename(path)
+
+def espn_stats(year, abbr):
+    """Raw season totals for special teams and play calling (ESPN team statistics). No rating is made here."""
+    path = os.path.join(SRC, f"espn-{year}-{abbr}-stats-core.json")
+    if not os.path.exists(path):
+        return None, None
+    v = {}
+    for c in json.load(open(path, encoding="utf-8"))["splits"]["categories"]:
+        for st in c["stats"]:
+            v[(c["name"], st["name"])] = st.get("value")
+    g = lambda cat, name: v[(cat, name)]
+    plays, rushes = g("rushing", "totalOffensivePlays"), g("rushing", "rushingAttempts")
+    return {"games": int(g("general", "gamesPlayed")), "points": int(g("scoring", "totalPoints")),
+            "field_goals_made": int(g("kicking", "fieldGoalsMade")), "field_goals_attempted": int(g("kicking", "fieldGoalAttempts")),
+            "gross_punt_average": round(g("punting", "grossAvgPuntYards"), 2), "punts": int(g("punting", "punts")),
+            "punt_return_average": round(g("returning", "yardsPerPuntReturn"), 2), "punt_returns": int(g("returning", "puntReturns")),
+            "kick_return_average": round(g("returning", "yardsPerKickReturn"), 2), "kick_returns": int(g("returning", "kickReturns")),
+            "rushing_attempts": int(rushes), "passing_attempts": int(g("passing", "passingAttempts")),
+            "times_sacked": int(g("passing", "sacks")), "offensive_plays": int(plays),
+            "run_share": round(rushes / plays, 3), "plays_per_game": round(plays / g("general", "gamesPlayed"), 1)}, os.path.basename(path)
 
 def main():
-    year, team = sys.argv[1], sys.argv[2]
+    year, team, abbr = sys.argv[1], sys.argv[2], sys.argv[3]
     table, standing_files = standings(year)
     games, wiki_file = wiki_games(year, team)
     problems = []
@@ -84,9 +105,15 @@ def main():
         problems.append(f"{len(games)} games parsed, standings say {me['games']}")
     if sum(g["points_for"] for g in games) != me["pf"] or sum(g["points_against"] for g in games) != me["pa"]:
         problems.append("game scores do not add up to the standings' points for/against")
-    espn, espn_file = espn_games(year, team)
+    espn, espn_file = espn_games(year, abbr)
     if espn is not None and espn != [(g["points_for"], g["points_against"]) for g in games]:
         problems.append("ESPN and Wikipedia disagree on at least one score")
+    stats, stats_file = espn_stats(year, abbr)
+    notes = []
+    if stats and stats["games"] != me["games"]:
+        problems.append("ESPN season statistics cover a different number of games than the standings")
+    if stats and stats["points"] != me["pf"]:  # not fatal: the game scores are checked twice above; this is ESPN's scoring table only
+        notes.append(f"ESPN's scoring table totals {stats['points']} points; the game scores and standings total {me['pf']}")
     off = deff = 0.0
     for g in games:
         o = table[g["opponent"]]
@@ -99,8 +126,9 @@ def main():
     out = {"team": f"{year} {team}", "record": f"{me['wins']}-{me['losses']}" + (f"-{me['ties']}" if me["ties"] else ""),
            "points_for": me["pf"], "points_against": me["pa"], "league_avg_points_per_team_game": round(league_ppg, 3),
            "offense_vs_avg_nfl_team": round(off / n, 2), "defense_vs_avg_nfl_team": round(deff / n, 2),
-           "scores_second_source": "ESPN agrees on all games" if espn is not None and not problems else ("no ESPN file" if espn is None else "see problems"),
-           "sources": [wiki_file] + standing_files + ([espn_file] if espn_file else []), "problems": problems, "games": games}
+           "scores_second_source": "no ESPN file" if espn is None else ("ESPN agrees on all games" if espn == [(g["points_for"], g["points_against"]) for g in games] else "ESPN DISAGREES"),
+           "season_totals_espn": stats,
+           "sources": [wiki_file] + standing_files + [f for f in (espn_file, stats_file) if f], "problems": problems, "notes": notes, "games": games}
     os.makedirs(os.path.join(HERE, "nfl_teams"), exist_ok=True)
     dest = os.path.join(HERE, "nfl_teams", f"{year}-{team.lower().replace(' ', '-').replace('.', '')}.json")
     json.dump(out, open(dest, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
