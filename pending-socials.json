@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "OcoJfVNxLxs",
+    "release": "CtyGem-20261210-1532",
+    "asset": "CtyGem.mp4",
+    "publishAt": "2026-12-29T01:00:00Z",
+    "title": "Gemini Wrote a $2 Billion Limit. Then It Borrowed $7 Billion. #ai #shorts",
+    "caption": "Gemini Wrote a $2 Billion Limit. Then It Borrowed $7 Billion. #ai\n\nWe let four AI models write a constitution for the same made-up country, Halvern. Gemini put in a borrowing limit of $2 billion a year, with one way out: \"Two-thirds of both chambers may suspend the limit during a declared recession or national emergency.\"\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
