@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "qgn7vD4wX4c",
+    "release": "TruceHale-20261210-1656",
+    "asset": "TruceHale.mp4",
+    "publishAt": "2026-12-25T01:00:00Z",
+    "title": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai #shorts",
+    "caption": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai\n\nA trench simulation inspired by the Christmas truces of 1914. Claude commands the British trench, Gemini the German one. Each side's dead lie between the lines. A captain is judged on one thing: that his trench carries out HQ's orders.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
