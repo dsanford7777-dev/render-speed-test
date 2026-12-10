@@ -359,6 +359,7 @@
   },
   "Conf": {
     "theme": "football",
+    "focus": [0.5, 0.39],
     "kicker": "4 AIs · COLLEGE FOOTBALL",
     "lines": [
       [
