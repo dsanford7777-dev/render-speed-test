@@ -14,26 +14,48 @@ import { FPS } from "./place";
 import { Overlays } from "./Overlays";
 import { ShortCaptions } from "../shared/Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
+import { SponsorBreak, OutsideSpot, sponsorBreak } from "../shared/SponsorSpot";
+import { SEG_TIMES } from "./timeline";
 import { OUT } from "./world";
 import { FILM } from "./story";
 import { FILM as WEBB } from "../trucewebb/story";
 import { FILM as HALE } from "../trucehale/story";
 
-const make = (film: Film, folder: string, host: keyof typeof OUT): React.FC => () => {
-  const f = useCurrentFrame(), kit = useKit();
+// The episode carries a sponsor spot (Daniel's card tap, Dec 10 2026: Healthcare Ready): the narrator's line goes in
+// the pause before segment 4, after the setup and before the first front's story. 259 = len printed by
+// scripts/sponsor_mix.py, 1.124745 = the voice's tempo in the Align log; run sponsor_mix.py again after every align.
+// The shorts have no spot.
+const SP = sponsorBreak("healthcareready", SEG_TIMES, 4, 259, 1.124745);
+type Spot = typeof SP;
+
+/** the 3D film and its labels on the episode's own clock (inside SponsorBreak the frame is the episode's, slowed
+ *  under the spot); `outer` is the video's frame, which the framing check logs */
+const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>>; film: Film; outer: number }> = ({ kit, film, outer }) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <View3D kit={kit} film={film} shot={film.shotAt(Math.floor(f))} f={f} qf={outer} visible />
+      <Overlays items={film.items} />
+    </>
+  );
+};
+
+const make = (film: Film, folder: string, host: keyof typeof OUT, sp?: Spot): React.FC => () => {
+  const outer = useCurrentFrame(), kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
   if (!kit) return null;
+  const body = <Body kit={kit} film={film} outer={outer} />;
+  const caps = <ShortCaptions words={film.words} fps={FPS} mute={film.mute} />;
   return (
     <AbsoluteFill style={{ background: "#141a2a" }}>
-      <View3D kit={kit} film={film} shot={film.shotAt(f)} f={f} visible />
-      <Overlays items={film.items} />
-      <ShortCaptions words={film.words} fps={FPS} mute={film.mute} />
+      {sp ? <SponsorBreak {...sp}>{body}</SponsorBreak> : body}
+      {sp ? <OutsideSpot at={sp.at} len={sp.len}>{caps}</OutsideSpot> : caps}
       {/* the subscribe end card, as Paradox Town does (Daniel, Dec 6) */}
-      <SubscribeTag total={film.total} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT[host].o} seed={OUT[host].seed} />
-      {voice ? <Audio src={staticFile(`${folder}/voice.mp3`)} /> : null}
+      <SubscribeTag total={film.total + (sp ? sp.len : 0)} name="AIRunsEverything" badge="AI" line="real AIs, real experiments" outfit={OUT[host].o} seed={OUT[host].seed} />
+      {voice ? <Audio src={staticFile(sp ? `${folder}/mix.m4a` : `${folder}/voice.mp3`)} /> : null}
     </AbsoluteFill>
   );
 };
-export const Truce = make(FILM, "truce", "pike"), TRUCE_FRAMES = FILM.total;
+export const Truce = make(FILM, "truce", "pike", SP), TRUCE_FRAMES = FILM.total + SP.len;
 export const TruceWebb = make(WEBB, "trucewebb", "pike"), TRUCEWEBB_FRAMES = WEBB.total;
 export const TruceHale = make(HALE, "trucehale", "pike"), TRUCEHALE_FRAMES = HALE.total;
