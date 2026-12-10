@@ -25,10 +25,12 @@ export const TOWN = { x: -250, z: 6 };
 /** the hotel: three storeys, its front wall facing -z */
 export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
 /** the town sign on two posts, beside the road at the town's edge */
-export const TSIGN = { x: TOWN.x + 16, z: -7.5, w: 4.4, h: 1.1, y: 2.3 };
+/** (Crater review 2: moved out from in front of the general store, which it hid, to the town's east edge) */
+export const TSIGN = { x: TOWN.x + 29, z: -7.0, w: 6.4, h: 1.6, y: 2.6 };
 /** the two rival washing plants: the front wall's middle (x, z), half-width, depth, wall height; yaw (radians) */
 export const PLANT1 = { x: 190, z: 20, hw: 8, d: 10, h: 7.5, yaw: 0 };
-export const PLANT2 = { x: 222, z: 78, hw: 7, d: 9, h: 7, yaw: -0.2 };
+/** (Crater review 2: plant 2 moved straight behind plant 1 across the yard, so one high shot holds both, one above the other) */
+export const PLANT2 = { x: PLANT1.x + 6, z: PLANT1.z + 45, hw: 7, d: 9, h: 7.6, yaw: 0 };
 /** the boiler house beside plant 1 (its engine and flywheel inside, seen through its open side), screen right of the plant */
 export const ENGINE = { x: PLANT1.x - PLANT1.hw - 6.5, z: PLANT1.z - 4.5 };
 /** today's park: the sign at the field's edge, the fee booth by the road */

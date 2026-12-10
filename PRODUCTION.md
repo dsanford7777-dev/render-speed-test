@@ -310,6 +310,21 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The mascot's arm before his wind-up is clamped too (`extrapolateLeft: "clamp"` in `shared/SubscribeTag.tsx`): during the pop-in it extrapolated backward and hung to his knees.
 - The end card's main figure's brim tip stays left of 84 % in the Like/Share band: shift the camera's look, measure the brim at full size.
 
+**Crater review 2 (Dec 10: 57 faults)**
+- (new) Side-on figures always draw both arms and both legs, standing, walking or carrying: the far arm behind the torso, the near arm in front, the far leg offset (`bodySide` in `bridge/toon.ts`; `carry2` puts the second hand on a tool).
+- (new) A face never reads bored: no dash mouths on anyone speaking for the line; `firm` (open eyes, level brows, mouth turned down) for serious people; one face per person per scene.
+- (new) A thing changing hands shows both people's hands on it at once, money as a $ bundle (`swap()` in `crater/story.ts`): a sale is a deed one way and money the other, never a fist bump; the visitor pays money and gets the ticket.
+- (new) Digging is a profile digger with the blade in the card's plane going into the soil and out with a load (`digSide()`), a T-grip spade whose blade faces the lens; never a spade held like a cane.
+- (new) Ground colour bands (roads, ruts) are drawn per pixel in the ground shader, never as vertex colours on a coarse grid (sawtooth); grass patches end in ragged edges, never a straight cut.
+- (new) Props on the NOINK layer (gems) get a soft shadow decal of their own; they are not in the sun's shadow map.
+- (new) An interior says where it is: a sign on the back wall (`roomSign`: ASSAY OFFICE, DIAMOND MINING CO. OFFICE, DEPARTMENT OF JUSTICE).
+- (new) Two rival buildings in one night shot: put them one behind the other and shoot from high so both are whole, each with its sign under the eaves (above the captions), flames out of the windows and along the roof with soft bases; fire light on the ground is a soft orange pool decal (the two-tone world shading ignores point lights).
+- (new) At night the moon lights the side the camera sees (no huge card shadows thrown at the lens), wood is tinted warmer and trees darker so nothing goes lilac or ghost-white.
+- (new) A building in a shot is whole or fully out, also a farmhouse far behind: rotate the camera or move the people, and check every shot's first and last frames, not only the middle.
+- (new) A party the line names is shown as people: the town is several buildings plus promoters; the syndicate is two financiers in top hats beside its board.
+- (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
+- (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

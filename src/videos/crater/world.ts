@@ -18,7 +18,7 @@ import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
 import { V3, FPS, SET, SUN, groundY } from "./place";
 import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS } from "./csets";
-import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex } from "./cpaint";
+import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex, cashTex, signTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -34,13 +34,16 @@ const LP: Record<Light, LightPreset> = {
   // today: the same field, a touch cooler and brighter
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.82, 0.86, 1.12], shade: [0.44, 0.46, 0.62], lift: [0.13, 0.14, 0.2], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.75, sunI: 0.75, sunCol: "#a8bcec", sky: "#6a7ab0", ground: "#4a4458", fog: "#4a5480" },
+  // (Crater review 2: a bluer moon turned plant 1's brown planks lilac; the moonlight is nearer neutral so wood stays brown)
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.12, 0.12, 0.16], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#4a5480" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#4a5480", office: "#2a2420", board: "#2a2420" };
-const MOON: V3 = [0.3, 0.6, 0.74];
+/** the moon: behind the camera's shoulder, so the plants' fronts take its light and their shadows fall behind them (Crater review 2:
+ *  a moon behind the plants threw huge shadows at the lens and left the walls lilac) */
+const MOON: V3 = [-0.32, 0.62, -0.72];
 const SUNOF: Record<Light, V3> = { day: SUN, today: SUN, night: MOON, office: [0, 1, 0], board: [0, 1, 0] };
 type SetKey = "farm" | "room";
 const SETOF: Record<Light, SetKey> = { day: "farm", today: "farm", night: "farm", office: "room", board: "room" };
@@ -60,7 +63,8 @@ export const OUT: Record<string, Who> = {
   // dark moustache; a friendly face (he is the end card's figure too)
   hud: who({ jacket: "#6f8fb4", pants: "#6a5034", boots: "#3a2a1e", hat: "cowboy", cap: "#d8c088", hatLevel: true, browUnderBrim: true, buttons: "#6f8fb4", skin: "#eec6a2", hair: "#4a3424", moustache: "#4a3424", braces: "#3a2a1e" } as Outfit, 901, "hud"),
   // the experts: a jeweller in a grey suit and glasses; a geologist in brown tweed
-  exp1: who(SUIT("#5a5a62", { glasses: true, hair: "#8e8a86", tie: "#2a3a5a" }), 911, "exp1"),
+  // (Crater review 2: grey hair read as a cap and the ink brows on it as smug black V's: dark brown hair, mid-tone level brows)
+  exp1: who(SUIT("#5a5a62", { glasses: true, hair: "#4a3628", tie: "#2a3a5a", browLevel: true }), 911, "exp1"),
   exp2: who(SUIT("#7a6046", { hair: "#3a2a1e", tie: "#5a2a2a", moustache: "#3a2a1e" }), 912, "exp2"),
   // the banker who calls in the debt: a dark green suit, a bowler-like hat, grey hair and moustache
   banker: who(SUIT("#2f4a3e", { hat: "fedora", cap: "#1e2a24", hatLevel: true, browUnderBrim: true, hair: "#9a948c", tie: "#2a2a2a", moustache: "#9a948c" }), 913, "banker"),
@@ -76,7 +80,7 @@ export const OUT: Record<string, Who> = {
   sorter: who(HAND("#e2d6b8", { hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a1e" }), 951, "sorter"),
   manager: who(SUIT("#4a4a40", { hair: "#5a4434", tie: "#3a2a1e", moustache: "#5a4434" }), 952, "manager"),
   // the owners watching their plant burn (winter coats)
-  own1: who(SUIT("#3e3a4a", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#2a2a2a" }), 961, "own1"),
+  own1: who(SUIT("#5a6278", { hat: "fedora", cap: "#2a2630", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#2a2a2a" }), 961, "own1"),
   own2: who(SUIT("#5a4232", { hair: "#7a5a3a", tie: "#2a2a2a" }), 962, "own2"),
   // the 1924 worker who dug up the big stone: work shirt, a flat cap
   basham: who(HAND("#a83a2e", { cap: "#3a3430", pants: "#3e4a5e", hair: "#3a2a1e" }), 971, "basham"),
@@ -87,9 +91,16 @@ export const OUT: Record<string, Who> = {
   // visitors today: a father in an orange shirt and straw hat, a girl in purple, a mother in teal
   dad: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true, hair: "#5a4030" } as Outfit, 1001, "dad"),
   kid: who({ jacket: "#8a4ab0", pants: "#3a4a6a", boots: "#e8e0d0", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4428", buttons: "#8a4ab0", skin: "#f2d2b0", build: "kid" } as Outfit, 1002, "kid"),
-  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", hair: "#6a3a22", dress: "#2a8a7a", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
+  // (Crater review 2: her brows sat on the fringe: the short hair style with the brows set low, clear of the hairline)
+  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a3a22", dress: "#2a8a7a", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
   vis2: who({ jacket: "#d8c040", pants: "#5a5a6a", boots: "#4a3a2a", hat: "cap", cap: "#2a5a3a", buttons: "#d8c040", skin: "#c89068", hair: "#2a1e18" } as Outfit, 1004, "vis2"),
   man: who(SUIT("#5a5a5a"), 999, "man"),
+  // two more of Kimberley's promoters (a town is built by more than one man): a tan suit and a light grey one, boaters
+  promo2: who(SUIT("#b89a6a", { hat: "fedora", cap: "#e8d8a8", hatLevel: true, browUnderBrim: true, tie: "#7a2a24", hair: "#3a2a1e", moustache: "#3a2a1e" }), 942, "promo2"),
+  promo3: who(SUIT("#9a9a8e", { hat: "fedora", cap: "#d8c898", hatLevel: true, browUnderBrim: true, tie: "#2a5a3a", hair: "#6a4a30" }), 943, "promo3"),
+  // the London diamond syndicate: black frock coats and top hats, each his own tie
+  synd1: who(SUIT("#24222a", { hat: "tophat", cap: "#18161c", hatLevel: true, browUnderBrim: true, hair: "#4a3a2e", tie: "#8a1e2a", moustache: "#4a3a2e" }), 1021, "synd1"),
+  synd2: who(SUIT("#2e3440", { hat: "tophat", cap: "#1c2028", hatLevel: true, browUnderBrim: true, hair: "#2a1e18", tie: "#c0a040" }), 1022, "synd2"),
   // the state official who signs for the land, 1972: a tan suit, dark hair
   official: who(SUIT("#8a7456", { hair: "#3a2a1e", tie: "#2a3a6a", skin: "#e8c4a0" }), 1011, "official"),
   // more fortune seekers on the road (each in his own look), and the wagon's driver
@@ -129,14 +140,18 @@ class Gem { g = new THREE.Group(); body: THREE.Mesh; spark: THREE.Sprite;
 class Shovel { g = new THREE.Group();
   constructor() { const wood = M("crShHandle", "#a07a4a"), steel = M("crShBlade", "#6e7078");
     const h = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 1, 8), wood); h.position.y = 0.5; h.name = "handle"; this.g.add(h);
-    const grip = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.013, 6, 12), wood); grip.position.y = 0.02; this.g.add(grip);
-    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.02), steel); bl.name = "blade"; this.g.add(bl);
+    // a T grip, not a D ring (Crater review 2: the ring read as an open ring on a stick, not a spade)
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.13, 8), wood); grip.rotation.z = Math.PI / 2; grip.position.y = 0.01; this.g.add(grip);
+    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.02), steel); bl.name = "blade"; this.g.add(bl);
     // a load of soil on the blade (shown while he lifts it out)
     const ld = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 1), M("crSoilLoad", "#7a6a54")); ld.scale.set(1.1, 0.55, 0.9); ld.name = "load"; ld.visible = false; this.g.add(ld);
     this.g.traverse((o) => { o.castShadow = true; });
     this.g.visible = false; }
-  pose(a: V3, b: V3, roll = 0, load = false) { const A = V(...a), Bv = V(...b), d = Bv.clone().sub(A), L = d.length(); this.g.visible = true; this.g.position.copy(A);
-    this.g.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); this.g.rotateY(roll);
+  pose(a: V3, b: V3, roll = 0, load = false, cam?: THREE.Vector3) { const A = V(...a), Bv = V(...b), d = Bv.clone().sub(A), L = d.length(); this.g.visible = true; this.g.position.copy(A);
+    this.g.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize());
+    // the blade's face turned to the camera, so it reads as a spade at phone size (never edge-on)
+    if (cam) { const lc = cam.clone().sub(A).applyQuaternion(this.g.quaternion.clone().invert()); this.g.rotateY(Math.atan2(lc.x, lc.z)); }
+    this.g.rotateY(roll);
     const h = this.g.children[0], bl = this.g.children[2], ld = this.g.children[3]; h.scale.y = Math.max(0.1, L - 0.26); h.position.y = (L - 0.26) / 2; bl.position.y = L - 0.13;
     ld.visible = load; ld.position.set(0, L - 0.12, 0.05); } }
 /** a round sieve: a wooden rim, a wire screen (dark), held level */
@@ -161,6 +176,7 @@ export class CrWorld {
   private cards: Record<CardKind, CardPool>;
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
   private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = [];
+  private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh; private pools: THREE.Mesh[] = [];
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
@@ -178,13 +194,28 @@ export class CrWorld {
     R.add(this.farm.group, this.room.group);
     // grass is cut low round everyone's feet (Sixth Sinks review; Crater review 1: blades in front of a standing figure cut his legs)
     const turf = this.farm.turf;
-    this.grass = new Grass(this.farm.group, (x, z) => { for (const q of this.feet) if ((x - q[0]) * (x - q[0]) + (z - q[2]) * (z - q[2]) < 1.44) return null; return turf(x, z); }, 0.8);
+    // (Crater review 2: a 1.2 m circle cut round the feet drew a straight cut edge across the tall grass; now a small ragged clearing)
+    this.grass = new Grass(this.farm.group, (x, z) => { const r = 0.45 + 0.35 * Math.abs(Math.sin(x * 37.1 + z * 53.7) * Math.sin(x * 11.3 - z * 7.7)); for (const q of this.feet) if ((x - q[0]) * (x - q[0]) + (z - q[2]) * (z - q[2]) < r * r) return null; return turf(x, z); }, 0.8);
     for (const m of this.wagon.us) m.visible = false; this.wagon.g.visible = false; R.add(this.wagon.g);
     for (const c of [COATS.bay, COATS.chestnut]) { const h = new Horse(c, 0, "cr" + this.horses.length, "#5a3a26"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h); }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const sm2 = lam("crHeap", () => ({ color: "#7e6e58" })); for (let i = 0; i < 6; i++) { const g = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); const m = new THREE.Mesh(g, sm2); m.castShadow = m.receiveShadow = true; m.visible = false; m.layers.set(NOINK); R.add(m); this.heaps.push(m); } }
-    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK) };
+    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK), cash: new CardPool(R, cashTex(), 2, 0.2, 0.1, NOINK) };
     const gm = new THREE.MeshLambertMaterial({ color: "#dff2ff", emissive: new THREE.Color("#8ab0c8"), flatShading: true }), sp = new THREE.SpriteMaterial({ map: sparkTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, fog: false });
+    // a stone lying on the soil casts a soft shadow (Crater review 2: the gems sit on the NOINK layer, which the sun's shadow map
+    // does not draw, so the hook's diamond had none): a soft dark ellipse on the ground, off to the shadow side
+    { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, "rgba(40,30,20,0.85)"); gr.addColorStop(0.45, "rgba(40,30,20,0.55)"); gr.addColorStop(1, "rgba(40,30,20,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      this.gemShadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }));
+      this.gemShadow.rotation.x = -Math.PI / 2; this.gemShadow.layers.set(NOINK); this.gemShadow.renderOrder = 1; this.gemShadow.visible = false; R.add(this.gemShadow); }
+    // the fire's light on the ground: soft orange pools, flat on the soil, no edges (Crater review 2: the yard in front of the
+    // burning plants was a dark empty band; the world's two-tone shading takes no point light)
+    { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 2, 64, 64, 63);
+      gr.addColorStop(0, "rgba(255,150,60,0.75)"); gr.addColorStop(0.4, "rgba(240,110,40,0.4)"); gr.addColorStop(1, "rgba(200,80,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      const pm = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+      for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 32), pm); m.rotation.x = -Math.PI / 2; m.layers.set(NOINK); m.renderOrder = 1; m.visible = false; R.add(m); this.pools.push(m); } }
+    // a sign on the room's back wall that says where the room is, set per shot (Crater review 2: an interior says where it is)
+    this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
     for (let i = 0; i < 12; i++) { const g = new Gem(gm, sp); g.body.castShadow = true; R.add(g.g); this.gems.push(g); }
     for (let i = 0; i < 4; i++) { const s = new Shovel(); R.add(s.g); this.shovels.push(s); }
     R.add(this.sieve.g, this.bucket.g);
@@ -228,12 +259,18 @@ export class CrWorld {
     if (set === "farm") { this.grass.update(cam); const F = this.farm;
       // at night the grass and the ground take the moonlight (their vertex colours are day colours)
       for (const k of ["grassBlade", "crGround"]) lam(k, () => ({ vertexColors: true })).color.set(light === "night" ? "#8a98bc" : "#ffffff");
+      // the plants' planks: warmer at night, so the moonlight does not wash plant 1 lilac (Crater review 2)
+      lam("crPlank", () => ({})).color.set(light === "night" ? "#b07a3e" : "#8a6a4a"); lam("crPlank2", () => ({})).color.set(light === "night" ? "#c04a32" : "#a8483a");
+      // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
+      lam("crPine", () => ({})).color.set(light === "night" ? "#1e3424" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#28401e" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today";
-      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.whole.visible = s !== "burnt"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table;
+      F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
+    { const rs = st.roomSign; this.roomSign.visible = !!rs && set === "room"; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
+        if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -241,13 +278,16 @@ export class CrWorld {
     this.gems.forEach((g, i) => { const q = st.gems?.[i]; g.g.visible = !!q; if (!q) return; g.g.position.set(...q.p); g.body.scale.set(q.s * 0.5, q.s * 0.62, q.s * 0.5); g.body.rotation.set(0.3, f * 0.0 + i * 0.9, 0.2);
       const tw = q.spark ?? 1, k = 0.65 + 0.35 * Math.sin(f * 0.35 + i * 2.3); g.spark.visible = tw > 0; g.spark.scale.setScalar(q.s * 5.5 * tw * k); g.spark.position.set(0, q.s * 0.25, 0);
       (g.spark.material as THREE.SpriteMaterial).rotation = 0.2 * Math.sin(f * 0.05 + i); });
-    this.shovels.forEach((s, i) => { const q = st.shovels?.[i]; if (!q) { s.g.visible = false; return; } s.pose(q.a, q.b, q.roll ?? 0, !!q.load); });
+    this.pools.forEach((m, i) => { const q = st.pools?.[i]; m.visible = !!q; if (q) { m.position.set(q.p[0], q.p[1] + 0.02, q.p[2]); m.scale.set(q.r, q.r * (q.k ?? 1), 1); } });
+    { const q = st.gemShadow; this.gemShadow.visible = !!q; if (q) { this.gemShadow.position.set(q.p[0] - SUNOF[light][0] * q.s * 0.9, q.p[1] + 0.004, q.p[2] - SUNOF[light][2] * q.s * 0.9); this.gemShadow.scale.set(q.s * 1.5, q.s * 1.0, 1); } }
+    this.shovels.forEach((s, i) => { const q = st.shovels?.[i]; if (!q) { s.g.visible = false; return; } s.pose(q.a, q.b, q.roll ?? 0, !!q.load, cam.position); });
     this.sieve.g.visible = !!st.sieve; if (st.sieve) { this.sieve.g.position.set(...st.sieve.p); this.sieve.g.rotation.set(st.sieve.tilt ?? 0, 0, st.sieve.tiltZ ?? 0); }
     this.bucket.g.visible = !!st.bucket; if (st.bucket) this.bucket.g.position.set(...st.bucket);
     // ---------------- fire and smoke ----------------
     this.flames.forEach((s, i) => { const q = st.fire?.[i]; s.visible = !!q; if (!q) return; const ph = f * 0.45 + i * 1.7, k = 0.82 + 0.18 * Math.sin(ph) * Math.sin(ph * 0.63 + 1);
-      s.position.set(...q.p); s.scale.set(q.s * 0.62 * (0.9 + 0.1 * Math.sin(ph * 1.3)), q.s * 1.25 * k, 1); (s.material as THREE.SpriteMaterial).rotation = 0.08 * Math.sin(ph * 0.7); (s.material as THREE.SpriteMaterial).opacity = 0.95; });
-    this.smoke.forEach((s, i) => { const q = st.smoke?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s); (s.material as THREE.SpriteMaterial).opacity = q.a; (s.material as THREE.SpriteMaterial).rotation = i * 1.3; (s.material as THREE.SpriteMaterial).color.set(light === "night" ? "#b8988a" : "#8a8288"); });
+      s.position.set(...q.p); if (q.toCam) { const dx = cam.position.x - q.p[0], dy = cam.position.y - q.p[1], dz = cam.position.z - q.p[2], dl = Math.hypot(dx, dy, dz) || 1; s.position.x += (dx / dl) * q.toCam; s.position.y += (dy / dl) * q.toCam; s.position.z += (dz / dl) * q.toCam; }
+      s.scale.set(q.s * 0.62 * (0.9 + 0.1 * Math.sin(ph * 1.3)), q.s * 1.25 * k, 1); (s.material as THREE.SpriteMaterial).rotation = 0.08 * Math.sin(ph * 0.7); (s.material as THREE.SpriteMaterial).opacity = 0.95; });
+    this.smoke.forEach((s, i) => { const q = st.smoke?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s); (s.material as THREE.SpriteMaterial).opacity = q.a; (s.material as THREE.SpriteMaterial).rotation = i * 1.3; (s.material as THREE.SpriteMaterial).color.set(light === "night" ? "#5a4a46" : "#8a8288"); });
 
     this.glows.forEach((s, i) => { const q = st.glows?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s * (0.92 + 0.08 * Math.sin(f * 0.7 + i))); });
     // hands on a held card: ink dots on its two side edges, in front of it (the figure's arms end at the same points)
@@ -279,10 +319,11 @@ export class CrWorld {
       const lt = mirror ? Math.PI - lightA : lightA;
       if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
+        const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
         const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };

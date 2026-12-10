@@ -60,6 +60,12 @@ checked against at least two sources opened during the check, listed below). Dan
 | DEPARTMENT OF JUSTICE / REPORT / CONFIDENTIAL (the investigator's report) | verified | 15 |
 | DIAMOND SYNDICATE, LONDON / ARKANSAS DIAMOND MINE (wall board cards) | verified | 15 |
 | GENERAL STORE / BANK (Kimberley's buildings) | verified | 8 |
+| ASSAY OFFICE / MINERALS · GEMS (the experts' room sign; a generic room name, Crater review 2) | verified | 5 |
+| DIAMOND MINING CO. / OFFICE (the debt scene's room sign; generic) | verified | 9 |
+| DEPARTMENT OF JUSTICE (the investigator's wall sign: the federal investigation was by the U.S. Justice Department) | verified | 15 |
+| PARK ADMISSION (the fee booth's sign) | verified | 17 |
+| DEED / STATE OF ARKANSAS (the 1972 deed) | verified | 16 |
+| $ (banknotes changing hands at the sale, the bribe and the fee; no amount shown) | verified | 6, 15, 17 |
 
 ## Fixes
 
