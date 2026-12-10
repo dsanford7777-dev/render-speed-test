@@ -173,7 +173,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He was shot in the hand, then caught typhoid fever.: the army hospital: Clark in uniform sitting up on his cot, his
   // wounded arm in a sling, the nurse beside him holding up his fever chart
   ward: (s, f) => { const [cx, cz] = COTS[0], C = Rm(cx, COT.y + 0.1, cz - 0.6), N = Rm(cx - 1.15, 0, cz - 1.0);
-    const cam = mv(s, f, { pos: Rm(cx - 0.5, 1.3, -3.3), look: Rm(cx - 0.62, 1.1, cz), fov: 46, roll: 0.015 }, { pos: Rm(cx - 0.7, 1.3, -3.1), look: Rm(cx - 0.62, 1.1, cz), fov: 46, roll: -0.015 });
+    const cam = mv(s, f, { pos: Rm(cx - 0.3, 1.3, -4.1), look: Rm(cx - 0.5, 1.1, cz), fov: 46, roll: 0.015 }, { pos: Rm(cx - 0.45, 1.3, -3.9), look: Rm(cx - 0.5, 1.1, cz), fov: 46, roll: -0.015 });
     const H = held(cam, N, "chart", 1.0, 0.9);
     return { light: "ward", dof: 0.2, focus: head(L3(C, N, 0.5), 1.2), cam, key: Rm(1.4, 2.6, -0.4),
       people: [P("soldier", C, "firm", -0.3, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", heading: PI }), P("nurse", N, "smile", 0.5, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
@@ -255,18 +255,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Decades later, it became Nevada's first state park.: today, the park's entrance sign beside the paved road, a ranger
   // beside it with his hand on its corner
   statepark: (s, f) => { const R0 = gD(PSIGN.x - PSIGN.w / 2 - 0.95, PSIGN.z - 0.9), corner = Ds(PSIGN.x - PSIGN.w / 2 - 0.2, groundY(PSIGN.x, PSIGN.z) + PSIGN.y + 0.35, PSIGN.z - 0.2);
-    const cam = mv(s, f, { pos: Ds(PSIGN.x - 7.5, 1.6, PSIGN.z - 12), look: Ds(PSIGN.x - 0.6, 0.6, PSIGN.z), fov: 40, roll: 0.01 }, { pos: Ds(PSIGN.x - 8.0, 1.6, PSIGN.z - 11.5), look: Ds(PSIGN.x - 0.6, 0.6, PSIGN.z), fov: 40, roll: -0.01 });
+    const cam = mv(s, f, { pos: Ds(PSIGN.x - 9.6, 1.5, PSIGN.z - 21), look: Ds(PSIGN.x - 0.6, 0.9, PSIGN.z), fov: 28, roll: 0.01 }, { pos: Ds(PSIGN.x - 9.6, 1.5, PSIGN.z - 20.3), look: Ds(PSIGN.x - 0.6, 0.9, PSIGN.z), fov: 28, roll: -0.01 });
     return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.2, { hw: [corner], heading: PI })],
       subjects: [["the sign", Ds(PSIGN.x, groundY(PSIGN.x, PSIGN.z) + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
   // Today, the park road runs right past the spot,: today, low beside the paved road, the memorial and the marker small at
   // the roadside by the spot, the road running on past them between the rocks
   roadtoday: (s, f) => { const u = u01(s, f);
-    const cam: Cam = { pos: Ds(24 - 3 * u, 1.3, -3.2), look: Ds(-2.5, 0.9, 7.5), fov: 40, roll: 0 };
+    const cam: Cam = { pos: Ds(24 - 3 * u, 1.4, -7.5), look: Ds(-2.5, 0.9, 7.5), fov: 36, roll: 0 };
     return { light: "today", dof: 0, cam, subjects: [["the memorial", Ds(MEM.x, groundY(MEM.x, MEM.z) + 1.2, MEM.z), 0.4]] }; },
   // ...and a memorial stands beside it. The park's marker reads:: the memorial (the brick column and its cross) and the
   // park's marker in front of it, whole; the camera rises and turns a little
   memorial: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), mid = L3(m, Ds(MARK.x, groundY(MARK.x, MARK.z), MARK.z), 0.5);
-    const cam = mv(s, f, { pos: add(mid, 1.6, 1.3, -12.5), look: add(mid, 0.1, 0.3, 0.6), fov: 40, roll: 0.01 }, { pos: add(mid, 0.6, 1.7, -12.0), look: add(mid, 0.1, 0.3, 0.6), fov: 40, roll: -0.01 });
+    const cam = mv(s, f, { pos: add(mid, 2.4, 1.4, -21), look: add(mid, -0.4, 0.6, 0.6), fov: 27, roll: 0.01 }, { pos: add(mid, 1.2, 1.7, -20.4), look: add(mid, -0.4, 0.6, 0.6), fov: 27, roll: -0.01 });
     return { light: "today", dof: 0.05, focus: add(mid, 0, 1, 0), cam, subjects: [["the memorial", add(m, 0, 1.4, 0), 0.4], ["the marker", Ds(MARK.x, groundY(MARK.x, MARK.z) + MARK.y, MARK.z), 0.4]] }; },
   // In Memory of Sergeant John J. Clark.: the marker's board, close and square on, its heading readable; the memorial's
   // cross behind it
