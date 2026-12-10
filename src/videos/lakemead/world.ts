@@ -153,7 +153,7 @@ export class LmWorld {
       K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
-      K.cabin.visible = !!st.cabin;
+      K.cabin.visible = !!st.cabin; K.stool.visible = !!st.people?.some((q) => q.who === "simeroth"); // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.fog.color);

@@ -19,7 +19,7 @@
 | 15 | rescue | 917-961 | 0:30.6-0:32.1 | still | They were rescued hours later. |
 | 16 | arm | 962-1019 | 0:32.1-0:34.0 | still | The worst injury? One broken arm. |
 | 17 | gone | 1020-1085 | 0:34.0-0:36.2 | moves | Then it was gone for over 50 years. |
-| 18 | sonar | 1086-1173 | 0:36.2-0:39.1 | moves, whip | In 2001, a private team searching with sonar found it, |
+| 18 | sonar | 1086-1173 | 0:36.2-0:39.1 | still, whip | In 2001, a private team searching with sonar found it, |
 | 19 | found | 1174-1255 | 0:39.1-0:41.9 | moves | almost in one piece, about 280 feet down. |
 | 20 | today | 1256-1319 | 0:41.9-0:44.0 | moves, whip | And now, the lake is giving it back. |
 | 21 | drought | 1320-1376 | 0:44.0-0:45.9 | moves | Drought has dropped Lake Mead so far that the bomber |

@@ -194,7 +194,7 @@ const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "l
 
 // =====================================================================================================================
 export type LakeSet = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
-  rafts: THREE.Group[]; launch: THREE.Group; sonar: THREE.Group; cabin: THREE.Group; town: THREE.Group; alt: { hand: THREE.Mesh; small: THREE.Mesh; face: THREE.Mesh };
+  rafts: THREE.Group[]; launch: THREE.Group; sonar: THREE.Group; cabin: THREE.Group; town: THREE.Group; alt: { hand: THREE.Mesh; small: THREE.Mesh; face: THREE.Mesh }; stool: THREE.Mesh;
   spray: THREE.Mesh[] };
 export function buildLake(): LakeSet {
   const G = new THREE.Group(), ox = SET.lake[0];
@@ -252,7 +252,7 @@ export function buildLake(): LakeSet {
   const sb = sonarBoat(); sb.visible = false; G.add(sb);
   // ---- the cabin: the B-29's nose from inside, over the 1948 water (its windows show the lake and the sky) ----
   const cabin = new THREE.Group(); cabin.position.set(ox + CAB[0], CAB[1], CAB[2]); G.add(cabin);
-  let alt: LakeSet["alt"];
+  let alt: LakeSet["alt"]; let stool: THREE.Mesh;
   { const C = cabin, wall = M("lmCabWall", "#5a6252", { flatShading: true }), dk = M("lmCabDk", "#2e3230", { flatShading: true }), seat = M("lmSeat", "#6a4a32", { flatShading: true }), frame = M("lmFrame", "#3a3e3c", { flatShading: true });
     // The B-29's glazed nose from inside (Lake Mead review: a green wall and open sky read as outdoors). The pilots sit inside a
     // round greenhouse of glass: heavy dark frame ribs and rings arch over and around them from the bulkhead behind their
@@ -300,7 +300,7 @@ export function buildLake(): LakeSet {
       C.add(bx); }
     // a stool for the scientist beside it
     // (dark, so it never reads as an orange box in the foreground of the pilots' shots)
-    C.add(new THREE.Mesh(boxGeo(V(-0.6, 0, 0.8), V(-0.32, 0.42, 1.08)), M("lmStool", "#34352f", { flatShading: true })));
+    stool = new THREE.Mesh(boxGeo(V(-0.6, 0, 0.8), V(-0.32, 0.42, 1.08)), M("lmStool", "#34352f", { flatShading: true })); C.add(stool); // shown only under the scientist
     shadowAll(C); C.traverse((o) => { o.layers.set(NOINK); const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && (m.transparent || m === frame)) o.castShadow = false; }); }
   // ---- the crash's spray: three curved sheets of streaky white water, thrown up and back (posed per frame) ----
   const spray: THREE.Mesh[] = [];
@@ -308,7 +308,7 @@ export function buildLake(): LakeSet {
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: new THREE.Color(0.95, 0.97, 1.0), fog: true }));
       m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; G.add(m); spray.push(m); } }
   void midX; void loft;
-  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, town, alt: alt!, spray };
+  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, town, alt: alt!, spray, stool: stool! };
 }
 /** streaks of thrown water: long vertical strands, thick at the base, fraying and fading upward and at the sides */
 const sprayTex = () => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d")!;
