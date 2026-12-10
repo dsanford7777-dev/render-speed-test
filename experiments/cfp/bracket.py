@@ -46,6 +46,9 @@ checked facts (see hires.py and README-hires.md).
 Another, "story" (folder story-2026), is not football: "Which story of 2026 was the biggest?", each AI's own top five from
 one sheet of checked facts (see story.py and README-story.md).
 
+Another, "dream" (folder dream-2026): a college champion against the NFL's worst team of the same season, four games,
+each AI coaching each side once, on the football draft's engine and coaching code (see dream.py and README-dream.md).
+
 Another, "draft" (folder draft-2026), is a game: four AIs snake-draft units from the 44 teams of the 2004 to 2025 title
 games and coach them through a seeded drive-by-drive tournament (see draft.py and README-draft.md). "tries" must be 1.
 
@@ -111,7 +114,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "dream")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -471,6 +474,10 @@ def main():
         sys.path.insert(0, HERE)
         import draft
         return draft.run(a, sys.modules[__name__])
+    if a.format == "dream":
+        sys.path.insert(0, HERE)
+        import dream
+        return dream.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 

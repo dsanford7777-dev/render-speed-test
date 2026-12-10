@@ -12,7 +12,7 @@ neutral field (CBS Sports, Nov 15 2016; Fox Sports, Nov 16 2016). Both were 2016
 Method: the 2016 Browns are rated against the NFL average (nfl_build.py), 2016 Alabama against the FBS average
 (pool.py). A constant is added to the Browns, half to the offense and half to the defense, and the pair is played
 GAMES times with the built-in chart coaches on both sides. The constant kept is the one at which the Browns' average
-winning margin is 27.0 (found by bisection, then rounded to one decimal). Special teams and the staff's third-down
+winning margin is 27.0 (found by bisection, then rounded to a whole point, like the line itself). Special teams and the staff's third-down
 rating get nothing added. The same constant is then used for any NFL team: it is a statement about the two levels, not
 about one team. It depends on sim.py's numbers: run this again if the engine changes.
 
@@ -34,8 +34,8 @@ def nfl_card(slug):
 
 def bridged(card, constant):
     c = copy.deepcopy(card)
-    c["offense"]["rating"] = round(c["offense"]["rating"] + constant / 2, 2)
-    c["defense"]["rating"] = round(c["defense"]["rating"] + constant / 2, 2)
+    c["offense"]["rating"] = round(c["offense"]["rating"] + constant / 2, 1)
+    c["defense"]["rating"] = round(c["defense"]["rating"] + constant / 2, 1)
     return c
 
 
@@ -57,7 +57,7 @@ def find(nfl, college):
             lo = mid
         else:
             hi = mid
-    return round((lo + hi) / 2, 1)
+    return float(round((lo + hi) / 2))      # a whole point, like the line itself: so half of it keeps the ratings at one decimal
 
 
 if __name__ == "__main__":
@@ -70,7 +70,7 @@ if __name__ == "__main__":
                          "sources": ["CBS Sports, Nov 15 2016", "Fox Sports, Nov 16 2016"], "teams": ["2016 Cleveland Browns", "2016 Alabama"]},
            "check_2016": series(bridged(browns16, constant), bama16),
            "cross_check_not_fitted": "WhatIfSports, 1,001 games (NFL.com, Dec 2016): Browns won 93.9%, average score 33-14",
-           "sensitivity": {str(c): series(bridged(browns16, c), bama16, 1000) for c in (round(constant - 10, 1), round(constant + 10, 1))},
+           "sensitivity": {str(c): series(bridged(browns16, c), bama16, 1000) for c in (constant - 10, constant + 10)},
            "engine_params": sim.P}
     json.dump(out, open(os.path.join(HERE, "data", "nfl-bridge.json"), "w", encoding="utf-8"), indent=1)
     print(f"constant {constant}: 2016 Browns vs 2016 Alabama over {GAMES} games: {out['check_2016']}")

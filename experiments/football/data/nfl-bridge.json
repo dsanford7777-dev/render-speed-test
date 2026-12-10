@@ -1,6 +1,6 @@
 {
  "what": "Average NFL team minus average FBS team, in the simulator's points per game. Built by nfl_bridge.py.",
- "constant": 57.9,
+ "constant": 58.0,
  "added_to": "half to the NFL offense, half to the NFL defense",
  "fitted_to": {
   "line": "Browns -27 over Alabama, neutral field",
@@ -17,29 +17,29 @@
  "check_2016": {
   "games": 2000,
   "nfl_win_pct": 94.7,
-  "average_margin": 26.79,
+  "average_margin": 26.87,
   "average_score": [
-   44.1,
+   44.2,
    17.3
   ]
  },
  "cross_check_not_fitted": "WhatIfSports, 1,001 games (NFL.com, Dec 2016): Browns won 93.9%, average score 33-14",
  "sensitivity": {
-  "47.9": {
+  "48.0": {
    "games": 1000,
-   "nfl_win_pct": 76.4,
-   "average_margin": 12.53,
+   "nfl_win_pct": 76.8,
+   "average_margin": 12.62,
    "average_score": [
-    35.4,
-    22.8
+    35.5,
+    22.9
    ]
   },
-  "67.9": {
+  "68.0": {
    "games": 1000,
    "nfl_win_pct": 99.6,
-   "average_margin": 41.63,
+   "average_margin": 41.69,
    "average_score": [
-    54.0,
+    54.1,
     12.4
    ]
   }

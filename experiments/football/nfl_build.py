@@ -60,7 +60,9 @@ def wiki_games(year, team):
         mine, theirs = {"W": (max(a, b), min(a, b)), "L": (min(a, b), max(a, b)), "T": (a, b)}[res.group(1)]
         games.append({"week": int(wk.group(1)), "date": link_text(cells[0]), "home": not opp_cell.lstrip("' ").startswith("at "),
                       "opponent": link_text(opp_cell), "points_for": mine, "points_against": theirs})
-    return games, os.path.basename(path)
+    m = re.search(r"\|\s*coach\s*=\s*(.+)", text)
+    coach = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", m.group(1)).strip() if m else None
+    return games, os.path.basename(path), coach
 
 def espn_games(year, abbr):
     path = os.path.join(SRC, f"espn-{year}-{abbr}-schedule.json")
@@ -99,7 +101,7 @@ def espn_stats(year, abbr):
 def main():
     year, team, abbr = sys.argv[1], sys.argv[2], sys.argv[3]
     table, standing_files = standings(year)
-    games, wiki_file = wiki_games(year, team)
+    games, wiki_file, coach = wiki_games(year, team)
     problems = []
     if len(table) != 32:
         problems.append(f"standings list {len(table)} teams, expected 32")
@@ -128,7 +130,7 @@ def main():
         deff += o["pf"] / o["games"] - g["points_against"]
     n = len(games)
     league_ppg = sum(t["pf"] for t in table.values()) / sum(t["games"] for t in table.values())
-    out = {"team": f"{year} {team}", "record": f"{me['wins']}-{me['losses']}" + (f"-{me['ties']}" if me["ties"] else ""),
+    out = {"team": f"{year} {team}", "head_coach": coach, "record": f"{me['wins']}-{me['losses']}" + (f"-{me['ties']}" if me["ties"] else ""),
            "points_for": me["pf"], "points_against": me["pa"], "league_avg_points_per_team_game": round(league_ppg, 3),
            "offense_vs_avg_nfl_team": round(off / n, 2), "defense_vs_avg_nfl_team": round(deff / n, 2),
            "scores_second_source": "no ESPN file" if espn is None else ("ESPN agrees on all games" if espn == [(g["points_for"], g["points_against"]) for g in games] else "ESPN DISAGREES"),

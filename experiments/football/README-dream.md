@@ -1,6 +1,6 @@
 # College vs NFL dream matchup (episode for Tue Dec 22 2026)
 
-Status Dec 10 2026: data only. No model has been run and no game has been simulated.
+Status Dec 10 2026: data, the bridge and the runner (experiments/cfp/dream.py, README-dream.md there) are built. No model has been run.
 
 ## What is here
 - `nfl_sources/`: pages downloaded by `fetch-files.yml` on Dec 10 2026, never edited by hand. Wikipedia wikitext of the
@@ -15,10 +15,7 @@ Status Dec 10 2026: data only. No model has been run and no game has been simula
 `offense_vs_avg_nfl_team` and `defense_vs_avg_nfl_team` are points per game better (+) or worse (-) than an average NFL
 team of that season, adjusted for the opponents played. They do NOT compare the team with college teams.
 
-## The bridge (not built yet)
-The shared simulator (`sim.py`, built by the football draft episode) rates units in points per game against an average
-FBS team. To put an NFL team on that scale one number is needed that no box score gives: how much better an average NFL
-team is than an average FBS team. Plan: take it from the one published line that can be sourced, handicapper Danny
-Sheridan's Browns -27 over Alabama on a neutral field (CBS Sports, Nov 15 2016; both teams of the 2016 season), split
-evenly between offense and defense, and say so in the video. Cross-check: WhatIfSports' 1,001 simulated games reported
-by NFL.com in Dec 2016 (Browns won 93.9%, average score 33-14).
+## The bridge
+`nfl_bridge.py` writes `data/nfl-bridge.json`: 58 points a game, fitted to the published Browns -27 line over 2016
+Alabama (see experiments/cfp/README-dream.md). Rerun it if sim.py's numbers change: dream.py refuses a bridge fitted on
+other engine numbers.
