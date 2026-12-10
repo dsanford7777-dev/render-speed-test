@@ -25,6 +25,9 @@ Heisman Trophy, each asked in its own fresh call (see heisman.py and README-heis
 A fourth, "conference" (season folder conf-2026): rank the ten conferences from toughest to least tough, from game
 results alone (see conference.py and README-conference.md).
 
+A sixth, "coach" (folder coach-2026): two questions about the 2026 coach of the year, each asked in its own fresh call
+(see coach.py and README-coach.md).
+
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
@@ -34,6 +37,9 @@ through a crisis and scores the others, in three stages (see country.py and READ
 Another, "swap" (folder swap-2026): what if certain teams had played in another conference? The no-rankings pack plus
 a few "trades" of two teams' schedules; each AI replays them and builds its bracket again (see swap.py and
 README-swap.md).
+
+Another, "hires" (folder hires-2026): grade every head-coach hire of the 2026-27 cycle for fit, from one sheet of
+checked facts (see hires.py and README-hires.md).
 
 And "bowls" (folder bowls-2026): pick the winner of each of the 36 bowl games from both teams' season results;
 the picks are saved to be scored as the games are played (see bowls.py, bowls_score.py and README-bowls.md).
@@ -96,7 +102,7 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
 SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
               "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country", "bowls")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "bowls")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -432,6 +438,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "coach":
+        sys.path.insert(0, HERE)
+        import coach
+        return coach.run(a, sys.modules[__name__])
     if a.format == "country":
         sys.path.insert(0, HERE)
         import country
@@ -440,6 +450,10 @@ def main():
         sys.path.insert(0, HERE)
         import swap
         return swap.run(a, sys.modules[__name__])
+    if a.format == "hires":
+        sys.path.insert(0, HERE)
+        import hires
+        return hires.run(a, sys.modules[__name__])
     if a.format == "bowls":
         sys.path.insert(0, HERE)
         import bowls
