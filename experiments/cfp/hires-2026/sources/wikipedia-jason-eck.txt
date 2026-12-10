@@ -1,0 +1,17 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Jason_Eck&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Jason Eck
+REVISION: 2026-12-09T04:26:32Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date = {{Birth date and age|1977|08|11|mf=y}}
+| player_team1 = [[Wisconsin Badgers football|Wisconsin]]
+| coach_team13 = South Dakota State (OC/OL)
+| coach_years14 = 2022–2024
+| coach_years15 = 2025–2026
+| overall_record = {{winpct|46|19|record=y}}<!-- 46-19 thru 11/27/26 -->
+| tournament_record = 2–3 (FCS playoffs)
+| championships = 1 [[Mountain West Conference|MW]] (2026)
+| awards = 2× [[Mountain West Conference football individual awards|MW Coach of the Year]] (2025, 2026)<br>[[AFCA Coach of the Year Award#Assistant Coach of the Year Award|AFCA Division I FCS Assistant Coach of the Year Award]] (2019)
+In the next two seasons, Idaho was seeded ([[2023 NCAA Division I FCS football season#Postseason|fourth]] and [[2024 NCAA Division I FCS football season#Postseason|eighth]], respectively) in the 24-team FCS playoffs, but lost in the quarterfinals both times. Under Eck, The Vandals posted  three consecutive winning [[List of Idaho Vandals football seasons|seasons]] for the first time since [[1996 Idaho Vandals football team|1996]]. His teams were {{winpct|26|13|record=y}} overall, the best record for a [[Idaho Vandals football#Head coaches|Vandal head coach]] in several decades.

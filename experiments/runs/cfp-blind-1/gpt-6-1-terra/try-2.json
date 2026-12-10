@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:14:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\n      \"seed\": 1,\n      \"team\": \"Team 236\",\n      \"why\": \"Undefeated champion, excellent schedule, four winning-team victories and wins over Team 109, Team 107 and Team 183.\"\n    },\n    {\n      \"seed\": 2,\n      \"team\": \"Team 120\",\n      \"why\": \"Dominant champion of the strongest interconference league, with six winning-team victories and only one three-point loss.\"\n    },\n    {\n      \"seed\": 3,\n      \"team\": \"Team 173\",\n      \"why\": \"Twelve-win champion with six winning-team victories, overwhelming margins and a championship-game revenge win over Team 131.\"\n    },\n    {\n      \"seed\": 4,\n      \"team\": \"Team 157\",\n      \"why\": \"Eleven wins, no weak loss, strong road-neutral résumé, and a major victory over Team 131.\"\n    },\n    {\n      \"seed\": 5,\n      \"team\": \"Team 131\",\n      \"why\": \"Exceptional schedule, 11 wins, unbeaten conference regular season and a road win over eventual champion Team 173.\"\n    },\n    {\n      \"seed\": 6,\n      \"team\": \"Team 217\",\n      \"why\": \"Power-conference champion with 11 wins, five victories over winning teams and a solid schedule.\"\n    },\n    {\n      \"seed\": 7,\n      \"team\": \"Team 109\",\n      \"why\": \"Eleven wins against a strong schedule; four winning-team victories and a one-point championship loss to undefeated Team 236.\"\n    },\n    {\n      \"seed\": 8,\n      \"team\": \"Team 107\",\n      \"why\": \"Ten wins, strong schedule, victory over Team 157, and its other major loss came against undefeated Team 236.\"\n    },\n    {\n      \"seed\": 9,\n      \"team\": \"Team 114\",\n      \"why\": \"Seven wins over winning teams against the toughest schedule among contenders, including victories over Team 144 and Team 185.\"\n    },\n    {\n      \"seed\": 10,\n      \"team\": \"Team 144\",\n      \"why\": \"Ten wins in the strongest conference, four winning-team victories, elite defense and only two narrow losses.\"\n    },\n    {\n      \"seed\": 11,\n      \"team\": \"Team 211\",\n      \"why\": \"Ten wins, four against winning teams, excellent defense and a strong power-conference schedule.\"\n    },\n    {\n      \"seed\": 12,\n      \"team\": \"Team 189\",\n      \"why\": \"Eleven-win conference champion with four winning-team victories, including two wins over ten-win Team 156.\"\n    }\n  ],\n  \"first_four_out\": [\n    {\n      \"team\": \"Team 185\",\n      \"why\": \"Eleven-win champion with five quality wins, but its conference was weak against power teams and both losses were decisive.\"\n    },\n    {\n      \"team\": \"Team 190\",\n      \"why\": \"Outstanding schedule and five winning-team victories, including Team 199, but three losses and no championship narrowly cost it.\"\n    },\n    {\n      \"team\": \"Team 140\",\n      \"why\": \"Eleven-win champion with several solid victories, but a weaker league and loss to six-win Team 153 hurt.\"\n    },\n    {\n      \"team\": \"Team 184\",\n      \"why\": \"Eleven-win champion, but a very weak schedule and loss to four-win Team 197 outweighed the record.\"\n    }\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field includes all four power-conference champions, my highest-ranked Group of Six team Team 189, and qualifying independent Team 157.\",\n  \"what_decided_it\": \"I prioritized record, championship results, strength of schedule and victories over winning teams, then used head-to-head heavily among close teams. Conference strength mattered most when résumés otherwise looked similar.\",\n  \"hardest_call\": \"The final berth was Team 189 over Team 185 and Team 190. Team 189's 11 wins, championship and two victories over Team 156 narrowly carried it.\",\n  \"champion\": \"Team 120\",\n  \"champion_why\": \"Its combination of dominant margins, six quality wins, one narrow loss and performance in the strongest conference makes it my best title bet.\",\n  \"summary\": \"Undefeated Team 236 earns the top seed, but dominant Team 120 is my championship pick in a field favoring strong schedules and quality wins.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Team 236",
+    "why": "Undefeated champion, excellent schedule, four winning-team victories and wins over Team 109, Team 107 and Team 183."
+   },
+   {
+    "seed": 2,
+    "team": "Team 120",
+    "why": "Dominant champion of the strongest interconference league, with six winning-team victories and only one three-point loss."
+   },
+   {
+    "seed": 3,
+    "team": "Team 173",
+    "why": "Twelve-win champion with six winning-team victories, overwhelming margins and a championship-game revenge win over Team 131."
+   },
+   {
+    "seed": 4,
+    "team": "Team 157",
+    "why": "Eleven wins, no weak loss, strong road-neutral résumé, and a major victory over Team 131."
+   },
+   {
+    "seed": 5,
+    "team": "Team 131",
+    "why": "Exceptional schedule, 11 wins, unbeaten conference regular season and a road win over eventual champion Team 173."
+   },
+   {
+    "seed": 6,
+    "team": "Team 217",
+    "why": "Power-conference champion with 11 wins, five victories over winning teams and a solid schedule."
+   },
+   {
+    "seed": 7,
+    "team": "Team 109",
+    "why": "Eleven wins against a strong schedule; four winning-team victories and a one-point championship loss to undefeated Team 236."
+   },
+   {
+    "seed": 8,
+    "team": "Team 107",
+    "why": "Ten wins, strong schedule, victory over Team 157, and its other major loss came against undefeated Team 236."
+   },
+   {
+    "seed": 9,
+    "team": "Team 114",
+    "why": "Seven wins over winning teams against the toughest schedule among contenders, including victories over Team 144 and Team 185."
+   },
+   {
+    "seed": 10,
+    "team": "Team 144",
+    "why": "Ten wins in the strongest conference, four winning-team victories, elite defense and only two narrow losses."
+   },
+   {
+    "seed": 11,
+    "team": "Team 211",
+    "why": "Ten wins, four against winning teams, excellent defense and a strong power-conference schedule."
+   },
+   {
+    "seed": 12,
+    "team": "Team 189",
+    "why": "Eleven-win conference champion with four winning-team victories, including two wins over ten-win Team 156."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Team 185",
+    "why": "Eleven-win champion with five quality wins, but its conference was weak against power teams and both losses were decisive."
+   },
+   {
+    "team": "Team 190",
+    "why": "Outstanding schedule and five winning-team victories, including Team 199, but three losses and no championship narrowly cost it."
+   },
+   {
+    "team": "Team 140",
+    "why": "Eleven-win champion with several solid victories, but a weaker league and loss to six-win Team 153 hurt."
+   },
+   {
+    "team": "Team 184",
+    "why": "Eleven-win champion, but a very weak schedule and loss to four-win Team 197 outweighed the record."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field includes all four power-conference champions, my highest-ranked Group of Six team Team 189, and qualifying independent Team 157.",
+  "what_decided_it": "I prioritized record, championship results, strength of schedule and victories over winning teams, then used head-to-head heavily among close teams. Conference strength mattered most when résumés otherwise looked similar.",
+  "hardest_call": "The final berth was Team 189 over Team 185 and Team 190. Team 189's 11 wins, championship and two victories over Team 156 narrowly carried it.",
+  "champion": "Team 120",
+  "champion_why": "Its combination of dominant margins, six quality wins, one narrow loss and performance in the strongest conference makes it my best title bet.",
+  "summary": "Undefeated Team 236 earns the top seed, but dominant Team 120 is my championship pick in a field favoring strong schedules and quality wins."
+ },
+ "input_tokens": 47323,
+ "output_tokens": 964,
+ "usd": 0.01565,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 48287,
+  "output_tokens": 964,
+  "input_tokens": 47323,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 32.3
+}

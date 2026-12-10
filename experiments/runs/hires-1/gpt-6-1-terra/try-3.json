@@ -1,0 +1,122 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:28:52Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"grades\": [\n    {\n      \"school\": \"akron\",\n      \"grade\": \"B-\",\n      \"why\": \"Tyrrell brings extraordinary local high-school success and deep winning experience, but almost no modern college coaching background.\",\n      \"biggest_risk\": \"The jump from Ohio high school football to FBS proves too large.\"\n    },\n    {\n      \"school\": \"arkansas_state\",\n      \"grade\": \"A-\",\n      \"why\": \"Carthel is a proven program builder with 114 wins, a national title and sustained recent FCS success.\",\n      \"biggest_risk\": \"His winning formula does not translate from FCS and Division II.\"\n    },\n    {\n      \"school\": \"baylor\",\n      \"grade\": \"A\",\n      \"why\": \"Traylor combines Texas roots, seven straight winning FBS seasons and three conference championships, including one immediately before leaving.\",\n      \"biggest_risk\": \"Success at UTSA does not scale to weekly Big 12 competition.\"\n    },\n    {\n      \"school\": \"california\",\n      \"grade\": \"C+\",\n      \"why\": \"Rivera knows Cal intimately and has major NFL leadership credentials, but he has never coached college football.\",\n      \"biggest_risk\": \"College recruiting and roster management expose a steep learning curve.\"\n    },\n    {\n      \"school\": \"cincinnati\",\n      \"grade\": \"A-\",\n      \"why\": \"Hill offers successful head-coaching experience plus elite recent defense and direct familiarity with Big 12 opponents.\",\n      \"biggest_risk\": \"His offensive staffing fails to complement a defense-first program.\"\n    },\n    {\n      \"school\": \"eastern_michigan\",\n      \"grade\": \"B-\",\n      \"why\": \"Williams brings high-level recruiting and secondary credentials, but his only head-coaching sample was a 3-7 interim stint.\",\n      \"biggest_risk\": \"He cannot convert elite-position coaching credentials into whole-program management.\"\n    },\n    {\n      \"school\": \"florida_state\",\n      \"grade\": \"B+\",\n      \"why\": \"Schumann has elite championship-program training and coordinates an outstanding defense, but Florida State is his first head-coaching job.\",\n      \"biggest_risk\": \"A first-time head coach struggles with the scale and expectations.\"\n    },\n    {\n      \"school\": \"maryland\",\n      \"grade\": \"B+\",\n      \"why\": \"Taylor arrives with four years of FBS head-coaching experience, recent improvement and a conference championship at Western Michigan.\",\n      \"biggest_risk\": \"MAC success proves insufficient against Maryland's Big Ten schedule.\"\n    },\n    {\n      \"school\": \"nc_state\",\n      \"grade\": \"C-\",\n      \"why\": \"Rivers has unmatched school ties and football stature, but his entire coaching résumé is six high-school seasons.\",\n      \"biggest_risk\": \"College recruiting, staffing and roster management overwhelm an inexperienced coach.\"\n    },\n    {\n      \"school\": \"new_mexico_state\",\n      \"grade\": \"A-\",\n      \"why\": \"Vigil brings exceptional recent Division II results, including 34 straight conference wins, to a program needing a builder.\",\n      \"biggest_risk\": \"Division II dominance does not translate quickly enough to FBS.\"\n    },\n    {\n      \"school\": \"northern_illinois\",\n      \"grade\": \"B+\",\n      \"why\": \"Rossomando is an experienced head coach coming off a conference title, with enough FBS assistant exposure to ease the transition.\",\n      \"biggest_risk\": \"His FCS success cannot reverse NIU's severe recent decline.\"\n    },\n    {\n      \"school\": \"tcu\",\n      \"grade\": \"A+\",\n      \"why\": \"Eck rapidly transformed New Mexico, won consecutive coach-of-year awards and arrives with a 46-19 career record.\",\n      \"biggest_risk\": \"His remarkable two-year FBS rise proves difficult to reproduce.\"\n    },\n    {\n      \"school\": \"utep\",\n      \"grade\": \"C\",\n      \"why\": \"Petrino supplies rare winning head-coaching experience for a struggling program, but recent results include an 0-7 interim stretch.\",\n      \"biggest_risk\": \"Past success no longer reflects his current head-coaching effectiveness.\"\n    },\n    {\n      \"school\": \"utsa\",\n      \"grade\": \"B\",\n      \"why\": \"Kittley is young, regional and conference-tested, but inherits an 11-win champion after only two middling seasons as a head coach.\",\n      \"biggest_risk\": \"He cannot maintain the unusually high standard Traylor established.\"\n    }\n  ],\n  \"best_hire\": \"tcu\",\n  \"best_why\": \"Eck combines proven turnaround ability, recent FBS championships and sustained head-coaching success without requiring TCU to bet on projection.\",\n  \"worst_hire\": \"nc_state\",\n  \"worst_why\": \"Rivers' connection is powerful, but NC State is entrusting an established ACC program to someone with zero college coaching experience.\",\n  \"biggest_gamble\": \"nc_state\",\n  \"gamble_why\": \"Rivers could become a transformative alumnus-recruiter and leader, or his total lack of college coaching experience could unravel quickly.\",\n  \"beyond_the_sheet\": [],\n  \"summary\": \"This cycle rewards proven builders like Jason Eck and Jeff Traylor, while several schools made far riskier bets on pedigree, projection and institutional ties.\"\n}",
+ "parsed": {
+  "grades": [
+   {
+    "school": "akron",
+    "grade": "B-",
+    "why": "Tyrrell brings extraordinary local high-school success and deep winning experience, but almost no modern college coaching background.",
+    "biggest_risk": "The jump from Ohio high school football to FBS proves too large."
+   },
+   {
+    "school": "arkansas_state",
+    "grade": "A-",
+    "why": "Carthel is a proven program builder with 114 wins, a national title and sustained recent FCS success.",
+    "biggest_risk": "His winning formula does not translate from FCS and Division II."
+   },
+   {
+    "school": "baylor",
+    "grade": "A",
+    "why": "Traylor combines Texas roots, seven straight winning FBS seasons and three conference championships, including one immediately before leaving.",
+    "biggest_risk": "Success at UTSA does not scale to weekly Big 12 competition."
+   },
+   {
+    "school": "california",
+    "grade": "C+",
+    "why": "Rivera knows Cal intimately and has major NFL leadership credentials, but he has never coached college football.",
+    "biggest_risk": "College recruiting and roster management expose a steep learning curve."
+   },
+   {
+    "school": "cincinnati",
+    "grade": "A-",
+    "why": "Hill offers successful head-coaching experience plus elite recent defense and direct familiarity with Big 12 opponents.",
+    "biggest_risk": "His offensive staffing fails to complement a defense-first program."
+   },
+   {
+    "school": "eastern_michigan",
+    "grade": "B-",
+    "why": "Williams brings high-level recruiting and secondary credentials, but his only head-coaching sample was a 3-7 interim stint.",
+    "biggest_risk": "He cannot convert elite-position coaching credentials into whole-program management."
+   },
+   {
+    "school": "florida_state",
+    "grade": "B+",
+    "why": "Schumann has elite championship-program training and coordinates an outstanding defense, but Florida State is his first head-coaching job.",
+    "biggest_risk": "A first-time head coach struggles with the scale and expectations."
+   },
+   {
+    "school": "maryland",
+    "grade": "B+",
+    "why": "Taylor arrives with four years of FBS head-coaching experience, recent improvement and a conference championship at Western Michigan.",
+    "biggest_risk": "MAC success proves insufficient against Maryland's Big Ten schedule."
+   },
+   {
+    "school": "nc_state",
+    "grade": "C-",
+    "why": "Rivers has unmatched school ties and football stature, but his entire coaching résumé is six high-school seasons.",
+    "biggest_risk": "College recruiting, staffing and roster management overwhelm an inexperienced coach."
+   },
+   {
+    "school": "new_mexico_state",
+    "grade": "A-",
+    "why": "Vigil brings exceptional recent Division II results, including 34 straight conference wins, to a program needing a builder.",
+    "biggest_risk": "Division II dominance does not translate quickly enough to FBS."
+   },
+   {
+    "school": "northern_illinois",
+    "grade": "B+",
+    "why": "Rossomando is an experienced head coach coming off a conference title, with enough FBS assistant exposure to ease the transition.",
+    "biggest_risk": "His FCS success cannot reverse NIU's severe recent decline."
+   },
+   {
+    "school": "tcu",
+    "grade": "A+",
+    "why": "Eck rapidly transformed New Mexico, won consecutive coach-of-year awards and arrives with a 46-19 career record.",
+    "biggest_risk": "His remarkable two-year FBS rise proves difficult to reproduce."
+   },
+   {
+    "school": "utep",
+    "grade": "C",
+    "why": "Petrino supplies rare winning head-coaching experience for a struggling program, but recent results include an 0-7 interim stretch.",
+    "biggest_risk": "Past success no longer reflects his current head-coaching effectiveness."
+   },
+   {
+    "school": "utsa",
+    "grade": "B",
+    "why": "Kittley is young, regional and conference-tested, but inherits an 11-win champion after only two middling seasons as a head coach.",
+    "biggest_risk": "He cannot maintain the unusually high standard Traylor established."
+   }
+  ],
+  "best_hire": "tcu",
+  "best_why": "Eck combines proven turnaround ability, recent FBS championships and sustained head-coaching success without requiring TCU to bet on projection.",
+  "worst_hire": "nc_state",
+  "worst_why": "Rivers' connection is powerful, but NC State is entrusting an established ACC program to someone with zero college coaching experience.",
+  "biggest_gamble": "nc_state",
+  "gamble_why": "Rivers could become a transformative alumnus-recruiter and leader, or his total lack of college coaching experience could unravel quickly.",
+  "beyond_the_sheet": [],
+  "summary": "This cycle rewards proven builders like Jason Eck and Jeff Traylor, while several schools made far riskier bets on pedigree, projection and institutional ties."
+ },
+ "input_tokens": 4340,
+ "output_tokens": 1150,
+ "usd": 0.00305,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 5490,
+  "output_tokens": 1150,
+  "input_tokens": 4340,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 18.6
+}

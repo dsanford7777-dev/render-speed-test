@@ -1,0 +1,8 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Jay_Hill_(American_football)&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Jay Hill (American football)
+REVISION: 2026-12-08T16:48:31Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date = {{Birth date and age|1975|3|16}}

@@ -1,0 +1,3227 @@
+{{Short description|American college football season}}
+{{for|the 2026 FCS season|2026 NCAA Division I FCS football season}}
+{{Use mdy dates|date=November 2026}}
+{{Infobox NCAA Division I FBS season
+|year=2026
+|championship_bowl=[[2027 College Football Playoff National&nbsp;Championship]]
+|championship_location=[[Allegiant Stadium]] [[Paradise,&nbsp;Nevada]]
+|championship_system=[[2026-27 College Football Playoff|College Football Playoff]]
+|image=[[File:NCAA logo.svg|180px]]
+|image_size = 20px
+|number_of_teams=138
+|regular_season=August 29<!--, 2026--> – December&nbsp;12,&nbsp;2026
+|preseason_ap=[[2026 Ohio State Buckeyes football team|Ohio State]]
+|bowl_start=December 15, 2026
+|bowl_end=January&nbsp;25,&nbsp;2027
+|championship_date=January 25, 2027
+|imagesize=200px|champions=|number_of_bowls=|coaches_poll=|heisman=}}
+
+The '''2026 NCAA Division I FBS football season''' is the 157th season of [[college football]] in the United States, the 121st season organized by the [[National Collegiate Athletic Association]] (NCAA), and the 51st of the highest level of competition, the [[NCAA Division I Football Bowl Subdivision|Football Bowl Subdivision]] (FBS). The regular season began on August 29 and is scheduled to end on December 12. The postseason will begin on December 15, and, aside from any all-star games that are scheduled, end on January 25, 2027, with the [[2027 College Football Playoff National Championship|College Football Playoff National Championship]] at [[Allegiant Stadium]] in [[Paradise, Nevada]]. This will be the third and final season of the 12-team [[College Football Playoff]] (CFP) system, with the bracket being expanded to 24 teams for the 2027 season.<ref name=Talty>{{Cite web |last=Talty |first=John |date=November 9, 2026 |title=College Football Playoff officially expanding to 24 teams for 2027 season |url=https://www.cbssports.com/college-football/news/college-football-playoff-format-expanding-to-24-teams-for-2027-season/ |access-date=November 9, 2026 |website=CBS Sports |language=en}}</ref>
+
+==Conference realignment==
+{{main|2021–2026 NCAA conference realignment}}
+On September 12, 2024, the [[Pac-12 Conference|Pac-12]] announced that [[Mountain West Conference]] (MW) members [[Boise State Broncos football|Boise State]], [[Colorado State Rams football|Colorado State]], [[Fresno State Bulldogs football|Fresno State]], and [[San Diego State Aztecs football|San Diego State]] would join the Pac-12 in 2026.<ref>{{cite press release |url=https://pac-12.com/news/2024/9/12/general-ushering-in-a-new-era-the-pac-12-conference-strengthens-its-legacy-by-welcoming-four-respected-academic-and-athletic-universities.aspx |title=Ushering in a new era, the Pac-12 Conference strengthens its legacy by welcoming four respected academic and athletic universities |publisher=Pac-12 Conference |date=September 12, 2024 |access-date=September 14, 2024 |archive-url=https://web.archive.org/web/20240913221636/https://pac-12.com/news/2024/9/12/general-ushering-in-a-new-era-the-pac-12-conference-strengthens-its-legacy-by-welcoming-four-respected-academic-and-athletic-universities.aspx |archive-date=September 13, 2024 |url-status=live}}</ref><ref>{{cite news |url=https://www.espn.com/college-football/story/_/id/41230791/pac-12-conference-expansion-adding-four-teams-mountain-west |title=Explaining Pac-12 expansion: How it started, what are the financial ramifications, what's next? |first=Kyle |last=Bonagura |website=ESPN.com |date=September 12, 2024 |access-date=September 14, 2024}}</ref> On September 24, 2024, the Pac-12 announced that another MW member, [[Utah State Aggies football|Utah State]], would also join alongside the four aforementioned schools in 2026.<ref>{{cite press release |url=https://pac-12.com/news/2024/9/24/general-pac-12-conference-and-utah-state-university-unite-to-advance-the-new-era-of-the-100-year-old-legacy.aspx |title=Pac-12 Conference and Utah State University Unite to Advance the New Era of the 100-Year-Old Legacy |publisher=Pac-12 Conference |date=September 24, 2024 |access-date=September 25, 2024 |archive-url=https://web.archive.org/web/20240925013417/https://pac-12.com/news/2024/9/24/general-pac-12-conference-and-utah-state-university-unite-to-advance-the-new-era-of-the-100-year-old-legacy.aspx |archive-date=September 25, 2024 |url-status=live}}</ref> Because [[Gonzaga Bulldogs|Gonzaga]], which also joined the Pac-12 in 2026,<ref>{{cite press release |url=https://pac-12.com/news/2024/10/1/general-pac-12-conference-and-gonzaga-university-unite-to-build-a-basketball-powerhouse-advancing-the-new-era-of-the-conferences-100-year-legacy.aspx |title=Pac-12 Conference and Gonzaga University Unite to Build a Basketball Powerhouse, Advancing the New Era of the Conference's 100-Year Legacy |publisher=Pac-12 Conference |date=October 1, 2024 |access-date=October 1, 2024 |archive-date=October 1, 2024 |archive-url=https://web.archive.org/web/20241001174944/https://pac-12.com/news/2024/10/1/general-pac-12-conference-and-gonzaga-university-unite-to-build-a-basketball-powerhouse-advancing-the-new-era-of-the-conferences-100-year-legacy.aspx |url-status=live}}</ref> does not have a football team, this would have brought the number of Pac-12 football programs to being one short of the number needed to preserve its status as an FBS conference.<ref>{{cite web |url=https://www.ncaapublications.com/productdownloads/D125.pdf |title=Bylaw 20.02.9: Football Bowl Subdivision Conference |work=2024–25 NCAA Division I Manual |page=359 |date=August 9, 2024 |access-date=October 6, 2024 |quote=A conference classified as a Football Bowl Subdivision conference shall be composed of at least eight full Football Bowl Subdivision members that satisfy all bowl subdivision requirements. An institution shall be included as one of the eight full Football Bowl Subdivision members only if the institution participates in the conference schedule in at least six men's and eight women's conference-sponsored sports, including men's basketball and football and three women's team sports, including women's basketball. |archive-url=https://web.archive.org/web/20250114215253/https://www.ncaapublications.com/productdownloads/D125.pdf |archive-date=January 14, 2025 |url-status=dead}}</ref> This addition came later.
+
+On October 1, 2024, [[UTEP Miners football|UTEP]] announced that it would join the Mountain West from [[Conference USA]] starting in 2026.<ref>{{cite press release |url=https://themw.com/news/2024/10/01/mountain-west-officially-welcomes-utep-into-the-conference/ |title=Mountain West Officially Welcomes UTEP Into The Conference |publisher=Mountain West Conference |date=October 1, 2024 |access-date=October 1, 2024 |archive-url=https://web.archive.org/web/20241001171724/https://themw.com/news/2024/10/01/mountain-west-officially-welcomes-utep-into-the-conference/ |archive-date=October 1, 2024 |url-status=live }}</ref> This gave the MW seven full football-sponsoring members in the 2026 season; it had to add at least one more such member no later than 2028–29 to preserve its FBS status. The needed eighth member proved to be [[Hawaii Rainbow Warriors football|Hawaiʻi]], which had been a football-only MW member since 2012. On October 14, Hawaii athletic director [[Craig Angelos]] confirmed outside reports that the school would upgrade to full MW membership in 2026.<ref>{{cite news |url=https://www.staradvertiser.com/2024/10/14/sports/sports-breaking/most-of-uhs-non-football-sports-will-join-mountain-west/ |title=Most of UH's non-football sports will join Mountain West |first=Stephen |last=Tsai |newspaper=Honolulu Star-Advertiser |date=October 14, 2024 |access-date=October 15, 2024 |archive-url=https://web.archive.org/web/20241112032315/https://www.staradvertiser.com/2024/10/14/sports/sports-breaking/most-of-uhs-non-football-sports-will-join-mountain-west/ |archive-date=November 12, 2024 |url-status=live}}</ref> The MW officially announced this move the next day.<ref>{{cite press release |url=https://themw.com/news/2024/10/15/mountain-west-officially-welcomes-hawai%ca%bbi-as-a-full-time-member/ |title=Mountain West Officially Welcomes Hawaiʻi as a Full-Time Member |publisher=Mountain West Conference |date=October 15, 2024 |access-date=October 15, 2024 |archive-url=https://web.archive.org/web/20241020202508/https://themw.com/news/2024/10/15/mountain-west-officially-welcomes-hawai%CA%BBi-as-a-full-time-member/ |archive-date=October 20, 2024 |url-status=live}}</ref>
+
+On January 7, 2025, the Mountain West added a ninth member in [[Mid-American Conference]] member [[Northern Illinois Huskies football|Northern Illinois]] joining as a football-only affiliate.<ref>{{cite press release |url=https://themw.com/news/2025/01/07/mountain-west-adds-northern-illinois-as-a-football-only-member/ |title=Mountain West Adds Northern Illinois As A Football-Only Member |publisher=Mountain West Conference |date=January 7, 2025 |access-date=January 7, 2025 |archive-url=https://web.archive.org/web/20250107204513/https://themw.com/news/2025/01/07/mountain-west-adds-northern-illinois-as-a-football-only-member/ |archive-date=January 7, 2025 |url-status=live}}</ref>
+
+In June 2025, it was reported that [[Texas State University|Texas State]] would announce its move to the Pac-12 on June 30, 2025, the last day before that school's exit fee from the [[Sun Belt Conference]] would have doubled from $5 million to $10 million.<ref>{{Cite web |title=Texas State to Join Pac-12 as Eighth Full-Time Football Member |url=https://www.texasfootball.com/articles/article/default.aspx?url=2024/10/01/breaking-texas-state-to-join-pac-12-as-eighth-full-time-member |access-date=June 27, 2025 |website=Dave Campbell's Texas Football}}</ref> Texas State's arrival, announced that same day, marked the ninth full-time member for the Pac-12 and also the eighth and final football member required to preserve FBS status.<ref>{{cite press release |url=https://pac-12.com/news/2025/6/30/general-pac-12-conference-welcomes-the-addition-of-texas-state-university.aspx |title=Pac-12 Conference welcomes the addition of Texas State University |publisher=Pac-12 Conference |date=June 30, 2025 |access-date=July 3, 2025 |archive-url=https://web.archive.org/web/20250703183530/https://pac-12.com/news/2025/6/30/general-pac-12-conference-welcomes-the-addition-of-texas-state-university.aspx |archive-date=July 3, 2025 |url-status=live}}</ref>
+
+On July 15, 2025, the Sun Belt announced its addition of Louisiana Tech for all sports no later than July 1, 2027.<ref>{{cite press release |url=https://sunbeltsports.org/news/2025/7/15/football-louisiana-tech-joins-sun-belt-conference.aspx |title=Louisiana Tech Joins Sun Belt Conference |publisher=Sun Belt Conference |date=July 15, 2025 |access-date=January 5, 2026 |archive-url=https://web.archive.org/web/20251113084559/https://sunbeltsports.org/news/2025/7/15/football-louisiana-tech-joins-sun-belt-conference.aspx |archive-date=November 13, 2025 |url-status=live}}</ref> After a legal battle between Louisiana Tech and Conference USA over Tech's intended July 1, 2026, departure to the Sun Belt,<ref>{{Cite news |last=Vannini |first=Chris |date=March 6, 2026 |title=Louisiana Tech suing Conference USA in effort to leave league for Sun Belt a year early |url=https://www.nytimes.com/athletic/7091285/2026/03/05/louisiana-tech-sun-belt-cusa-lawsuit-realignment/ |access-date=March 29, 2026 |work=The New York Times |language=en-US |issn=0362-4331 |archive-url=https://web.archive.org/web/20260305232658/https://www.nytimes.com/athletic/7091285/2026/03/05/louisiana-tech-sun-belt-cusa-lawsuit-realignment/ |archive-date=March 5, 2026 |url-status=live}}</ref> a buyout agreement was reached that allowed Tech to join the SBC on its desired 2026 schedule.<ref name=CUSALaTechBuyout>{{cite news |url=https://www.espn.com/college-football/story/_/id/48613137/louisiana-tech-cleared-move-sun-belt-summer |title=Louisiana Tech cleared for move to Sun Belt this summer |agency=Associated Press |website=ESPN.com |date=April 27, 2026 |access-date=June 27, 2026 |archive-url=https://web.archive.org/web/20260713195524/https://www.espn.com/college-football/story/_/id/48613137/louisiana-tech-cleared-move-sun-belt-summer |archive-date=July 13, 2026 |url-status=live}}</ref>
+
+February 2026 saw two conferences add football-only members—first the MW with 10-time FCS champion [[North Dakota State Bison football|North Dakota State]],<ref>{{cite press release |url=https://themw.com/news/2026/02/09/mountain-west-adds-north-dakota-state-as-a-football-only-member/ |title=Mountain West Adds North Dakota State as a Football-Only Member |publisher=Mountain West Conference |date=February 9, 2026 |access-date=February 9, 2026 |archive-url=https://web.archive.org/web/20260620220407/https://themw.com/news/2026/02/09/mountain-west-adds-north-dakota-state-as-a-football-only-member/ |archive-date=June 20, 2026 |url-status=live}}</ref> and then the MAC with another FCS-to-FBS upgrader, [[Sacramento State Hornets football|Sacramento State]].<ref>{{Cite web |last=Thamel |first=Pete |date=February 15, 2026 |title=Sources: MAC to add Sacramento State as football-only member |url=https://www.espn.com/college-football/story/_/id/47933760/mac-add-sacramento-state-football-only-member |access-date=February 16, 2026 |website=ESPN.com |language=en |archive-url=https://web.archive.org/web/20260216023552/https://www.espn.com/college-football/story/_/id/47933760/mac-add-sacramento-state-football-only-member |archive-date=February 16, 2026 |url-status=live}}</ref>
+
+{| class="wikitable sortable"
+! Team
+! Conference in 2025
+! Conference in 2026
+|-
+| [[Boise State Broncos football|Boise State]] || [[Mountain West Conference|Mountain West]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[Colorado State Rams football|Colorado State]] || [[Mountain West Conference|Mountain West]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[Fresno State Bulldogs football|Fresno State]] || [[Mountain West Conference|Mountain West]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[Louisiana Tech Bulldogs football|Louisiana Tech]] || [[Conference USA|CUSA]] || [[Sun Belt Conference|Sun Belt]]
+|-
+| [[North Dakota State Bison football|North Dakota State]] || [[Missouri Valley Football Conference|MVFC]] (FCS) || [[Mountain West Conference|Mountain West]]
+|-
+| [[Northern Illinois Huskies football|Northern Illinois]] || [[Mid-American Conference|MAC]] || [[Mountain West Conference|Mountain West]]
+|-
+| [[Sacramento State Hornets football|Sacramento State]] || [[Big Sky Conference|Big Sky]] (FCS) || [[Mid-American Conference|MAC]]
+|-
+| [[San Diego State Aztecs football|San Diego State]] || [[Mountain West Conference|Mountain West]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[Texas State Bobcats football|Texas State]] || [[Sun Belt Conference|Sun Belt]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[Utah State Aggies football|Utah State]] || [[Mountain West Conference|Mountain West]] || [[Pac-12 Conference|Pac-12]]
+|-
+| [[UTEP Miners football|UTEP]] || [[Conference USA|CUSA]] || [[Mountain West Conference|Mountain West]]
+|}
+
+==Rule changes==
+The following playing rule changes were approved by the Division I Football Bowl Subdivision Oversight Committee on March 19, 2026:<ref>{{cite press release|url=https://www.ncaa.org/news/2026/2/26/media-center-changes-proposed-to-penalty-structure-for-targeting-in-di-football.aspx|title=Changes proposed to penalty structure for targeting in D1 football|publisher=NCAA|date=February 26, 2026|access-date=February 26, 2026|archive-url=https://web.archive.org/web/20260226175247/https://www.ncaa.org/news/2026/2/26/media-center-changes-proposed-to-penalty-structure-for-targeting-in-di-football.aspx|archive-date=February 26, 2026|url-status=live}}</ref>
+* The targeting penalty (referring to the "carryover penalty" of missing the first half of the next game) will be altered for a one-year trial:
+**Players disqualified for their first targeting penalty of the season (regardless of which half it occurs) will be permitted to play the entire next game with no carryover penalty.
+**The second targeting penalty by the same player in the same season will incur the carryover penalty unless overturned on appeal to the National Coordinator of Officials. The appeal can include both the first and second targeting penalties.
+**The third or subsequent targeting penalty by the same player in the same season will be a one-game suspension unless overturned on appeal to the National Coordinator of Officials.
+**There is no carryover of targeting penalties to the following season.
+*Adopt the [[fair catch kick]] used by the NFL. The decision to make the kick must be made by the head coach before the ball is signaled ready for play and is irrevocable.
+*Also mirroring the NFL rule, offensive pass interference will become a 10-yard penalty; previously this was a 15-yard penalty.
+*Teams will now receive two replay challenges, with a third challenge available if one of the two challenges is successful, also mirroring the NFL rule since the [[2024 NFL season|2024 season]].
+*On punts where jersey number exceptions are used (players not wearing 50–79), the snapper and two adjacent linemen on either side lined up in or touching the tackle box are ineligible receivers and become exceptions to the numbering rule when the snapper takes his position.
+*Unsportsmanlike conduct penalties will focus more on taunting, interference with game administration, and celebrations found demeaning to the game or opponent and five automatic unsportsmanlike penalties (throat-slash/nose wipe, pulling players off piles, any gestures of gun violence, removing of helmet after the ball is dead, and non-game-related actions of pushing, shoving, striking, etc.)
+* After the two-minute time-out, if the game is stopped for a replay review, the play clock is frozen at the point of the stoppage. If the ruling on the field is upheld, the play clock will resume from the point it was stopped on the referee's signal. If there are fewer than 10 seconds on the play clock, it will be reset to 10 seconds.
+
+As a result of the ending of the Western Michigan-Michigan game on September 5, the following changes to instant replay and time adjustments was made:<ref>{{cite press release |url=https://www.espn.com/college-football/story/_/id/49874687/ncaa-issues-new-timing-protocol-wake-u-m-last-second-win|title=NCAA issues new guidance on 'standard timing protocol' in wake of U-M win|publisher=ESPN |date=September 9, 2026 |access-date=September 9, 2026}}</ref>
+* The official time for all college football games is the time displayed on the in-stadium game clock. When a replay review requires time to be restored or otherwise adjusted, the replay official's decision will be based on the embedded game clock contained within the program feed. If the broadcaster is unable to provide an embedded game clock, the replay official will use the game-clock graphic displayed as part of the broadcast feed.
+*The [[Big Ten Conference]] will allow total transparency on their instant replay process on all conference and home non-conference games effective with games of September 12 (previously this procedure was done on the conference's Friday evening games). The play under review, discussions between the replay officials and the game referee, and views from the replay center will be available to broadcasters, similar to the process used in the United Football League.
+
+Points of emphasis for the 2026 season include:
+* Continued focus on targeting (with the experimental rule eliminating the "carryover penalty" to the following game on the first targeting foul of the season), concussions, and defenseless players.
+* Pre-snap actions by the offense, disconcerting signals by the defense, and offensive line alignment.
+* Closely monitoring feigning injuries.
+* Unsportsmanlike and taunting fouls (with the modification to limit the type of fouls deemed unsportsmanlike).
+* Sideline control, especially for team personnel engaging officials with tablets to discuss a play (automatic unsportsmanlike conduct) and reinforcing that two unsportsmanlike conduct fouls against a coach results in that coach's ejection.
+* Illegal hits on quarterbacks and receivers.
+* Pace of play, game length, and adhering to substitution rules on both offense and defense.
+
+==Notable headlines==
+* January 23, 2026 – The NCAA approved a rule change to allow teams to add commercial logos from sponsorships on uniforms, equipment and apparel. Teams may add two logos, each up to four inches in size, to uniforms, with one additional logo on equipment, for regular season games.<ref>{{cite news |first=Robby |last=Kalland |date=January 23, 2026 |url=https://www.cbssports.com/college-football/news/ncaa-rule-change-commercial-sponsorship-logo-patches-uniforms-equipment-2026/?utm_source=copilot.com |title=NCAA Approves Rule Change to Allow Commercial Sponsorship Patches on Uniforms, Equipment and Apparel |work=CBS Sports |access-date=July 31, 2026}}</ref>
+* March 5 – The [[University of Louisiana System]] filed suit against [[Conference USA]] (CUSA) on behalf of system member [[Louisiana Tech University|Louisiana Tech]] in the school's home of [[Lincoln Parish, Louisiana|Lincoln Parish]]. The suit sought to allow [[Louisiana Tech Bulldogs football|the Bulldogs]] to leave CUSA for the [[Sun Belt Conference]] (SBC) on the school's desired July 2026 schedule.<ref>{{cite news |url=https://lincolnparishjournal.com/2026/03/05/breaking-uls-files-lawsuit-against-conference-usa-on-behalf-of-louisiana-tech/ |title=BREAKING: ULS files lawsuit against Conference USA on behalf of Louisiana Tech |first=Malcolm |last=Butler |newspaper=Lincoln Parish Journal |date=March 5, 2026 |access-date=April 6, 2026 |archive-url=https://web.archive.org/web/20260422130628/https://lincolnparishjournal.com/2026/03/05/breaking-uls-files-lawsuit-against-conference-usa-on-behalf-of-louisiana-tech/ |archive-date=April 22, 2026 |url-status=live}}</ref>
+* April 8 – Ross Dellenger of [[Yahoo Sports]] reported that the NCAA was considering a new athletic eligibility framework for Division I. Under the proposal, D-I athletes would have five full years of eligibility, starting on their 19th birthday or high school graduation, whichever is sooner. No [[Redshirt (college sports)|redshirting]] would be allowed, even for medical reasons. Existing eligibility waivers for military service, religious missions, or (for women) maternity leave, would not be affected.<ref>{{cite news |url=https://sports.yahoo.com/college-football/article/ncaa-proposing-major-changes-to-eligibility-rules-including-age-limits-121509806.html |title=NCAA proposing major changes to eligibility rules, including age limits |first=Ross |last=Dellenger |website=Yahoo Sports |date=April 8, 2026 |access-date=April 8, 2026 |archive-url=https://web.archive.org/web/20260408122310/https://sports.yahoo.com/college-football/article/ncaa-proposing-major-changes-to-eligibility-rules-including-age-limits-121509806.html |archive-date=April 8, 2026 |url-status=live}}</ref>
+* April 27 – CUSA and Louisiana Tech reached a buyout agreement that allowed Tech to join the SBC that July.<ref name=CUSALaTechBuyout/>
+* June 5 – The NCAA Division I Cabinet slightly modified the age-based eligibility proposal, addressing concerns raised by the men's basketball and men's ice hockey communities, as well as the [[United States service academies|service academies]]. Under the new proposal, expected to be voted on by the end of June, athletes' eligibility clocks would start upon their full-time college enrollment or the start of the academic year following their 19th birthday, whichever is sooner.<ref>{{cite press release |url=https://www.ncaa.org/news/2026/6/5/media-center-di-cabinet-modifies-age-based-eligibility-concept.aspx |title=DI Cabinet modifies age-based eligibility concept |publisher=NCAA |date=June 5, 2026 |access-date=June 6, 2026 |archive-url=https://web.archive.org/web/20260606033212/https://www.ncaa.org/news/2026/6/5/media-center-di-cabinet-modifies-age-based-eligibility-concept.aspx |archive-date=June 6, 2026 |url-status=live}}</ref>
+* June 23 – The Division I Cabinet unanimously approved the age-based eligibility proposal as modified earlier that month, officially taking effect with the end of the Cabinet's meeting the next day. Students enrolling full-time in college for the first time in 2026, plus those who had remaining eligibility under previous rules at the end of 2025–26, can use whichever model is most advantageous to them. Those who exhausted their eligibility under previous rules in 2025–26 will not receive any additional eligibility, even if they initially enrolled in 2022–23 (giving them four years of eligibility).<ref>{{cite press release |url=https://www.ncaa.org/news/2026/6/23/media-center-division-i-adopts-age-based-eligibility-model.aspx |title=Division I adopts age-based eligibility model |publisher=NCAA |date=June 23, 2026 |access-date=June 24, 2026 |archive-url=https://web.archive.org/web/20260624012213/https://www.ncaa.org/news/2026/6/23/media-center-division-i-adopts-age-based-eligibility-model.aspx |archive-date=June 24, 2026 |url-status=live}}</ref>
+* June 24
+** On the same day the new age-based eligibility model took effect, a group of 15 college basketball players, all of whom graduated from high school in 2022 and exhausted their eligibility under the previous rules in 2025–26, filed suit in [[Hamilton County, Ohio]], challenging the application of the new model to their high school cohort. Other suits on similar grounds were expected to be filed in other states.<ref>{{cite news |url=https://apnews.com/article/ncaa-eligibility-rules-lawsuit-fce719f16c94ba6442c9fa812cc308a1# |title=Ohio lawsuit alleges new NCAA rule unfairly denies high school Class of '22 athletes a 5th season |first=Eric |last=Olson |work=AP News |date=June 24, 2026 |access-date=June 24, 2026 |archive-url=https://web.archive.org/web/20260625013056/https://apnews.com/article/ncaa-eligibility-rules-lawsuit-fce719f16c94ba6442c9fa812cc308a1 |archive-date=June 25, 2026 |url-status=live}}</ref>
+** On the final day of the Cabinet's meeting, it approved two changes to FBS postseason participation rules. First, teams transitioning from FCS will be immediately eligible for bowl games, as long as they finish the regular season no worse than 6–6 (with at least 5 wins over FBS teams) and meet FBS sports sponsorship and reclassification requirements. Second, whenever bowl slots remain empty after all fully qualified teams are placed, the [[Academic Progress Rate]] will only be used to exclude teams with 5–7 records from being eligible as alternates, and will no longer determine the order in which alternates are selected.<ref>{{cite press release |url=https://www.ncaa.org/news/2026/6/24/media-center-di-cabinet-remands-two-semester-mens-soccer-proposal-to-oversight-committee-for-further-review.aspx |title=DI Cabinet remands two-semester men's soccer proposal to oversight committee for further review |publisher=NCAA |date=June 24, 2026 |access-date=June 24, 2026 |archive-url=https://web.archive.org/web/20260625224739/https://www.ncaa.org/news/2026/6/24/media-center-di-cabinet-remands-two-semester-mens-soccer-proposal-to-oversight-committee-for-further-review.aspx |archive-date=June 25, 2026 |url-status=live}}</ref>
+* June 26 – The FBS will move to a standardized 14-week regular season beginning in the fall of 2027. Each season will begin in [[Week 0]] (the weekend prior to Labor Day weekend) and conclude the weekend after Thanksgiving. Teams will continue to be permitted to schedule 12 regular season games with two bye weeks in-season. It is unclear how this will impact teams that play 13 regular season games due to the "Hawaii Rule" which grants an additional home game to offset travel costs for playing at Hawaii.
+* July 31 – Rulings in two separate court cases undercut the NCAA's planned "five for five" eligibility model as applied to 2022 high school graduates. First, a Tennessee state court judge granted a temporary injunction that allowed 19 basketball players in that class an extra season of eligibility. Several hours later, a federal judge in Colorado issued a preliminary injunction that applied to all members of the high school class of 2022 who had exhausted athletic eligibility, regardless of sport, and also provided those individuals an extra season of eligibility. The NCAA was expected to appeal.<ref>{{cite news |url=https://apnews.com/article/ncaa-eligibility-lawsuit-injunction-granted-6c88d02d3385f94ad96a7e63a9f6dd8c |title=Chancellor grants 19 college basketball players a 5th season and orders portal open Monday |first=Teresa M. |last=Walker |work=AP News |date=July 31, 2026 |access-date=August 6, 2026 |archive-url=https://web.archive.org/web/20260806160653/https://apnews.com/article/ncaa-eligibility-lawsuit-injunction-granted-6c88d02d3385f94ad96a7e63a9f6dd8c |archive-date=August 6, 2026 |url-status=live}}</ref><ref>{{cite news |url=https://apnews.com/article/ncaa-eligibility-five-loss-322a7322999947c6709f89b9092a9146 |title=Courts hand NCAA major loss on five-year eligibility rule |first=Eddie |last=Pells |work=AP News |date=July 31, 2026 |access-date=August 6, 2026 |archive-url=https://web.archive.org/web/20260806191934/https://apnews.com/article/ncaa-eligibility-five-loss-322a7322999947c6709f89b9092a9146 |archive-date=August 6, 2026 |url-status=live}}</ref>
+* September 30 – ''[[The Times (Shreveport, Louisiana)|The Times]]'' of [[Shreveport, Louisiana]] reported that during a September 22 meeting of the [[Louisiana Board of Regents]] at which budgets for members of the University of Louisiana System were discussed, one board member suggested that the system's three FBS programs—[[Louisiana Ragin' Cajuns football|Louisiana]], [[Louisiana–Monroe Warhawks football|Louisiana–Monroe]], and [[Louisiana Tech Bulldogs football|Louisiana Tech]]—drop to FCS due to large athletic program deficits. At this meeting, system president [[Rick Gallot]] told the regents that the system had contracted with [[Deloitte]] to evaluate the programs, with a final report due to the system by the end of 2026.<ref>{{cite news |url=https://www.shreveporttimes.com/story/news/2026/09/30/regents-say-louisiana-tech-and-university-of-louisiana-and-ulm-should-drop-to-fcs-football-division/92011705007/ |title=Louisiana regent suggests Tech, ULL, ULM drop to lower football tier |first=Greg |last=Hilburn |newspaper=Shreveport Times |date=September 30, 2026 |access-date=October 2, 2026}}</ref>
+* October 12 – The [[American Conference (NCAA)|American Conference]] announced that [[James Madison Dukes|James Madison]], a [[Sun Belt Conference]] member that houses its women's lacrosse and women's swimming & diving teams in the American, would join that conference for all sports no later than July 1, 2028.<ref>{{cite web|title=James Madison University is Accepted for Membership to the American Conference|url=https://jmusports.com/news/2026/10/12/administration-james-madison-university-accepts-membership-invitation-to-the-american-conference|publisher=James Madison University|date=October 12, 2026|access-date=October 12, 2026|archive-url=https://web.archive.org/web/20261012141357/https://jmusports.com/news/2026/10/12/administration-james-madison-university-accepts-membership-invitation-to-the-american-conference|archive-date=October 12, 2026|url-status=live}}</ref>
+* October 17 – An upset-filled day saw five of the top eight teams in the AP poll lose, with four of the winners being betting underdogs (the exception being #4 Ohio State over #5 Indiana). The other top-eight losers were #1 Georgia, #2 Notre Dame, #6 Alabama, and #7 Texas. This was the first time in AP poll history in which five top-eight teams lost on the same day. It was also the first time in which the AP's #1 team lost on the game's last play in consecutive weeks, with Auburn defeating Georgia 27–24 on a game-ending field goal a week after Oklahoma did the same against then-#1 Texas (with the final score being the same).<ref>{{cite web |url=https://www.espn.com/college-football/story/_/id/50206151/georgia-alabama-sec-elite-fall-day-upsets |title=No. 1 Georgia, No. 2 Notre Dame among top-eight teams to fall |first=David |last=Purdum |website=ESPN.com |date=October 17, 2026 |access-date=October 18, 2026 |archive-url=https://web.archive.org/web/20261019060459/https://www.espn.com/college-football/story/_/id/50206151/georgia-alabama-sec-elite-fall-day-upsets |archive-date=October 19, 2026 |url-status=live}}</ref>
+* November 9 – The [[College Football Playoff]] and ESPN signed a five-year agreement to expand to 24 teams starting next season, thus also marking 2026 as the last year of several conference championship games.<ref>{{cite web|title=CFP to Expand to 24 Teams Starting with the 2027-28 College Football Season; Announces Exclusive Media Rights Agreement with ESPN to Televise New CFP Games through the 2031-32 Season|url=https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion|date=November 9, 2026|access-date=November 9, 2026}}</ref>
+* November 14 – The start times of several games were moved due to the [[2026 FAA nationwide ground stop|FAA ground stop]]. The Ole Miss–Oklahoma game was the only one moved to Sunday, November 15, due to Ole Miss not being able to make the trip to Oklahoma in time.<ref>{{cite web |last=Yoder |first=Matt |date=November 14, 2026 |title=Full list of college football games moved due to FAA ground stop |url=https://awfulannouncing.com/college-football/full-list-games-moved-ground-stop.html |access-date=November 14, 2026 |website=Awful Announcing}}</ref> Oklahoma athletic director Roger Denny issued a statement criticizing the decision to hold a Sunday game, that Ole Miss was the only team to be unable to make any Saturday game, and that the [[Southeastern Conference|SEC]] threatened to issue Oklahoma a game forfeit if the team did not comply.<ref>{{cite web|title=Oklahoma AD blasts decision to move Ole Miss game to Sunday after nationwide flight chaos|url=https://awfulannouncing.com/college-football/oklahoma-ole-miss-sunday-flight-chaos.html|website=Awful Announcing|date=November 14, 2026|access-date=November 14, 2026}}</ref>
+* November 19 – James Madison and the SBC reached a settlement that pushed the Dukes' departure date from that conference forward to July 2027.<ref>{{cite press release |url=https://jmusports.com/news/2026/11/19/administration-sun-belt-conference-james-madison-reach-agreement-on-july-1-2027-departure |title=Sun Belt Conference & James Madison Reach Agreement on July 1, 2027, Departure |publisher=James Madison Dukes |date=November 19, 2026 |access-date=November 19, 2026}}</ref>
+
+==Stadiums==
+===New stadiums===
+* On October 2, [[Northwestern Wildcats football|Northwestern]] opened the [[Ryan Field (2026)|new Ryan Field]] on the site of the [[Ryan Field (1926)|original Ryan Field]], which had been the Wildcats' home from 1926 to 2023. The [[2026 Northwestern Wildcats football team|Wildcats]] defeated [[2026 Penn State Nittany Lions football team|Penn State]] 34–13.<ref>{{cite web |url=https://apnews.com/article/penn-state-northwestern-ryan-field-1db072b4ed2e6a3ca5a70b62b78f3ea9 |title=Caleb Komolafe stars as Northwestern rushes past Penn State 34–13 in 1st game at Ryan Field |first=Jay |last=Cohen |work=AP News |date=October 2, 2026 |access-date=October 3, 2026 |archive-url=https://web.archive.org/web/20261003083228/https://apnews.com/article/penn-state-northwestern-ryan-field-1db072b4ed2e6a3ca5a70b62b78f3ea9 |archive-date=October 3, 2026 |url-status=live}}</ref>
+
+===Planned openings for 2027===
+* This is the final season for [[South Florida Bulls football|South Florida]] at [[Raymond James Stadium]]. The university is building a new on-campus stadium, tentatively known as USF Bulls Stadium, and plans to open it for the 2027 season.
+
+==Kickoff games==
+
+===Week 0===
+The regular season began on Saturday, August 29 with [[Week 0]].
+
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+| spread        = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 29
+| time          = 12:00 p.m.
+| visiting_team = '''[[2026 North Carolina Tar Heels football team|North Carolina]]'''
+| home_team     = [[2026 TCU Horned Frogs football team|TCU]]
+| site_stadium  = [[Aviva Stadium]]
+| site_cityst   = [[Dublin]], Ireland
+| gamename      = '''[[College football in Ireland|Aer Lingus College Football Classic]]'''
+| tv            = [[ESPN College Football|ESPN]]
+| score         = 15–10
+| attend        = 40,457
+| source        = <ref>{{cite web|last=Bowers|first=Matt|title=Defense Dominates As Football Tops TCU, 15–10|url=https://goheels.com/news/2026/8/29/football-fb-recap-vs-tcu|website=goheels.com|publisher=University of North Carolina at Chapel Hill|date=August 29, 2026|access-date=September 5, 2025|archive-url=https://web.archive.org/web/20260831031047/https://goheels.com/news/2026/8/29/football-fb-recap-vs-tcu|archive-date=August 31, 2026|url-status=live}}</ref><ref>{{cite news|url=https://apnews.com/article/north-carolina-tcu-score-ireland-475254cef59edb37a41c968da454fd70|title=North Carolina opens Bill Belichick's second season with 15–10 win over TCU in Ireland|work=AP News|date=August 29, 2026|access-date=August 29, 2026|archive-url=https://web.archive.org/web/20260829203609/https://apnews.com/article/north-carolina-tcu-score-ireland-475254cef59edb37a41c968da454fd70|archive-date=August 29, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] released prior to the game
+}}
+
+===Week 1=== 
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+| spread        = no
+}}
+{{CFB Conference Schedule Entry
+| date          = September 5
+| time          = 3:30 p.m.
+| visiting_team = [[2026 Baylor Bears football team|Baylor]]
+| home_team     = '''[[2026 Auburn Tigers football team|Auburn]]'''
+| site_stadium  = [[Mercedes–Benz Stadium]]
+| site_cityst   = [[Atlanta]], Georgia
+| gamename      = '''[[Aflac Kickoff Game]]'''
+| tv = [[College Football on ABC|ABC]]
+| score         = 16–17
+| attend        = 55,068
+| source        = <ref>{{cite web|last=Shearer|first=Jeff|title=Auburn beats Baylor 17–16 in dramatic Aflac Kickoff Game|url=https://auburntigers.com/news/2026/09/5/auburn-beats-baylor-17-16-in-dramatic-aflac-kickoff-game|website=auburntigers.com|publisher=Auburn University|date=September 5, 2026|access-date=September 7, 2026|archive-url=https://web.archive.org/web/20260907072906/https://auburntigers.com/news/2026/09/5/auburn-beats-baylor-17-16-in-dramatic-aflac-kickoff-game|archive-date=September 7, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date = September 6
+| time = 7:30 p.m.
+| visiting_team = [[2026 Wisconsin Badgers football team|Wisconsin]]
+| home_rank     = 4
+| home_team     = '''[[2026 Notre Dame Fighting Irish football team|Notre Dame]]'''
+| site_stadium = [[Lambeau Field]]
+| site_cityst = [[Green Bay, Wisconsin|Green Bay, WI]]
+| gamename = [[Shamrock Series]]
+| tv = [[Notre Dame Football on NBC|NBC]]
+| score         = 13–41
+| attend        = 75,939
+| source        = <ref>{{cite web|title=Irish Dominate Second Half, Take Down Badgers 41–13|url=https://fightingirish.com/news/2026/09/6/irish-dominate-badgers-41-13|website=fightingirish.com|publisher=University of Notre Dame|date=September 6, 2026|access-date=September 7, 2026|archive-url=https://web.archive.org/web/20260907182800/https://fightingirish.com/news/2026/09/6/irish-dominate-badgers-41-13|archive-date=September 7, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = September 6
+| time          = 7:30 p.m.
+| visiting_rank = 24
+| visiting_team = [[2026 Louisville Cardinals football team|Louisville]]
+| home_rank = 9
+| home_team     = '''[[2026 Ole Miss Rebels football team|Ole Miss]]'''
+| gamename      = Music City Kickoff
+| site_stadium  = [[Nissan Stadium (Nashville)|Nissan Stadium]]
+| site_cityst   = Nashville, TN
+| tv            = ABC
+| score         = 38–41
+| attend        = 57,390
+| source        = <ref>{{cite web|title=Carneiro's 48-Yard Field Goal Gives Football 41–38 Win Over #24 Louisville|url=https://olemisssports.com/news/2026/9/6/carneiros-48-yard-field-goal-gives-football-41-38-win-over-louisville|website=olemisssports.com|publisher=University of Mississippi|date=September 6, 2026|access-date=September 7, 2026|archive-url=https://web.archive.org/web/20260907220616/https://olemisssports.com/news/2026/9/6/carneiros-48-yard-field-goal-gives-football-41-38-win-over-louisville|archive-date=September 7, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] released prior to the game
+}}
+
+===Week 3===
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+| spread        = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = Noon
+| visiting_team = '''[[2026 Arizona State Sun Devils football team|Arizona State]]'''
+| home_team     = [[2026 Kansas Jayhawks football team|Kansas]]
+| site_stadium  = [[Wembley Stadium]]
+| site_cityst   = [[London|London, England]]
+| gamename      = [[Union Jack Classic]]/''[[Big Noon Kickoff]]''
+| tv            = [[Fox College Football|FS1]]
+| score         = 24–17
+| attend        = 46,523
+| source        = <ref>{{cite web|title=Sun Devil Football rides defense and big kickoff return to 24–17 victory over Jayhawks in London|url=https://thesundevils.com/news/2026/09/19/sun-devil-football-rides-defense-and-big-kickoff-return-to-24-17-victory-over-jayhawks-in-london|website=thesundevils.com|publisher=Arizona State University|date=September 19, 2026|access-date=September 26, 2026|archive-url=https://web.archive.org/web/20261007054847/https://thesundevils.com/news/2026/09/19/sun-devil-football-rides-defense-and-big-kickoff-return-to-24-17-victory-over-jayhawks-in-london|archive-date=October 7, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = 7:30 p.m.
+| visiting_rank = 
+| visiting_team = '''[[2026 West Virginia Mountaineers football team|West Virginia]]'''
+| home_rank     = 25
+| home_team     = [[2026 Virginia Cavaliers football team|Virginia]]
+| site_stadium  = [[Bank of America Stadium]]
+| site_cityst   = [[Charlotte, North Carolina]]
+| gamename      = [[Duke's Mayo Classic]]
+| tv            = [[ACC Network|ACCN]]
+| score         = 38–27
+| attend        = 39,377
+| source        =  <ref name="WVU-UVA">{{cite web|last=Antonik|first=John|title=Mountaineers Rally to Knock off 25th-ranked Virginia in Charlotte|url=https://wvusports.com/news/2026/9/19/football-mountaineers-rally-to-knock-off-25th-ranked-virginia-in-charlotte|website=wvusports.com|publisher=West Virginia University|date=September 19, 2026|access-date=September 26, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] released prior to the game
+}}
+
+==No. 1 and No. 2 progress== 
+{| class="wikitable"
+|-
+! Week
+! No. 1
+! No. 2
+! Date
+|-
+| Preseason
+| [[2026 Ohio State Buckeyes football team|Ohio State]] (0–0)
+| [[2026 Oregon Ducks football team|Oregon]] (0–0)
+| August 17
+|-
+| Week 1
+| Ohio State (1–0)
+| [[2026 Georgia Bulldogs football team|Georgia]] (1–0)
+| September 8
+|-
+| Week 2
+| [[2026 Texas Longhorns football team|Texas]] (2–0)
+| Georgia (2–0)
+| September 14
+|-
+| Week 3
+| Texas (3–0)
+| Georgia (3–0)
+| September 21
+|-
+| Week 4
+| Texas (4–0)
+| Georgia (4–0)
+| September 28
+|-
+| Week 5
+| Texas (4–0)
+| Georgia (5–0)
+| October 5
+|-
+| Week 6
+| Georgia (6–0)
+| [[2026 Notre Dame Fighting Irish football team|Notre Dame]] (6–0)
+| October 12
+|-
+| Week 7
+| [[2026 Miami Hurricanes football team|Miami (FL)]] (6–0)
+| [[2026 BYU Cougars football team|BYU]] (6–0)
+| October 19
+|-
+| Week 8
+| Miami (FL) (7–0)
+| Ohio State (6–1)
+| October 26
+|-
+| Week 9 <small>([[2026 NCAA Division I FBS football rankings#CFP rankings|CFP rankings]])</small>
+| Miami (FL) (8–0)
+| Georgia (7–1)
+| November 3
+|-
+| Week 10
+| Georgia (8–1)
+| [[2026 Utah Utes football team|Utah]] (9–0)
+| November 10
+|-
+| Week 11
+| Georgia (9–1)
+| Utah (10–0)
+| November 17
+|-
+| Week 12
+| Georgia (10–1)
+| Utah (11–0)
+| November 24
+|-
+| Week 13
+| Georgia (11–1)
+| Utah (12–0)
+| December 1
+|-
+| Week 14
+| Georgia (12–1)
+| Utah (13–0)
+| December 6
+|-
+|}
+
+==Top 10 matchups==
+Rankings through Week 8 reflect the [[AP poll]]. Rankings for Week 9 and beyond list [[2026 NCAA Division I FBS football rankings|College Football Playoff Rankings]] first and AP poll rankings second; teams that were not ranked in the top 10 of polls are noted.
+
+===Regular season===
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 12
+| time          = 7:30 p.m.
+| visiting_rank = 1
+| visiting_team = [[2026 Ohio State Buckeyes football team|Ohio State]]
+| home_rank     = 4
+| home_team     = '''[[2026 Texas Longhorns football team|Texas]]'''
+| site_stadium  = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst   = [[Austin, Texas|Austin, TX]]
+| gamename      = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv            = [[Saturday Night Football|ABC]]
+| score         = 23–24
+| attend        = 105,044
+| source        =  <ref>{{cite web|title=No. 4/3 Football earns historic 24–23 comeback win over No. 1/1 Ohio State|url=https://texaslonghorns.com/news/2026/9/12/no-4-3-football-earns-historic-24-23-comeback-win-over-no-1-1-ohio-state|website=texaslonghorns.com|publisher=The University of Texas at Austin|date=September 12, 2026|access-date=September 26, 2026|archive-url=https://web.archive.org/web/20260927214459/https://texaslonghorns.com/news/2026/9/12/no-4-3-football-earns-historic-24-23-comeback-win-over-no-1-1-ohio-state|archive-date=September 27, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = 7:30 p.m.
+| visiting_rank = 7
+| visiting_team = [[2026 LSU Tigers football team|LSU]]
+| home_rank     = 8
+| home_team     = '''[[2026 Ole Miss Rebels football team|Ole Miss]]'''
+| site_stadium  = [[Vaught–Hemingway Stadium]]
+| site_cityst   = [[Oxford, Mississippi|Oxford, MS]]
+| gamename      = [[Magnolia Bowl]], ''College GameDay''
+| tv            = ABC
+| score         = 24–32
+| attend        = 70,033
+| source        = <ref name="LSU-MISS">{{cite web|title=Football Defends Home Field, Takes Down No. 7 LSU|url=https://olemisssports.com/news/2026/9/19/football-handles-no-7-lsu-at-home|website=olemisssports.com|publisher=University of Mississippi|date=September 19, 2026|access-date=September 26, 2026|archive-url=https://web.archive.org/web/20260927003729/https://olemisssports.com/news/2026/9/19/football-handles-no-7-lsu-at-home|archive-date=September 27, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 10
+| time          = 7:30 p.m.
+| visiting_rank = 2
+| visiting_team = '''[[2026 Georgia Bulldogs football team|Georgia]]'''
+| home_rank     = 6
+| home_team     = [[2026 Alabama Crimson Tide football team|Alabama]]
+| site_stadium  = [[Bryant–Denny Stadium]]
+| site_cityst   = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| gamename      = ''College GameDay'', [[Alabama–Georgia football rivalry|rivalry]]
+| tv            = ABC
+| score         = 20–17
+| attend        = 100,077
+| source        = <ref>{{cite web|title=Woodring FG Lifts Bulldogs Past Crimson Tide, 20-17|url=https://georgiadogs.com/news/2026/10/10/football-woodring-fg-lifts-bulldogs-past-crimson-tide-20-17|website=georgiadogs.com|publisher=University of Georgia|date=October 10, 2026|access-date=October 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 17
+| time          = 12:00 p.m.
+| visiting_rank = 4
+| visiting_team = '''Ohio State'''
+| home_rank     = 5
+| home_team     = [[2026 Indiana Hoosiers football team|Indiana]]
+| site_stadium  = [[Memorial Stadium (Indiana University)|Memorial Stadium]]
+| site_cityst   = [[Bloomington, Indiana|Bloomington, IN]]
+| gamename      = ''[[Big Noon Kickoff]]''
+| tv            = FOX
+| score         = 19–15
+| attend        = 54,532
+| source        = <ref>{{cite web|title=No. 4 Ohio State Powers Past No. 5 Indiana on the Road; Earn Second Ranked Road Win of Season|url=https://ohiostatebuckeyes.com/news/2026/10/17/football-no-4-ohio-state-powers-past-no-5-indiana-on-the-road-earn-second-ranked-road-win-of-season|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=October 17, 2026|access-date=October 17, 2026|archive-url=https://web.archive.org/web/20261018194121/https://ohiostatebuckeyes.com/news/2026/10/17/football-no-4-ohio-state-powers-past-no-5-indiana-on-the-road-earn-second-ranked-road-win-of-season|archive-date=October 18, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 17
+| time          = 7:30 p.m.
+| visiting_rank = 2
+| visiting_team = [[2026 Notre Dame Fighting Irish football team|Notre Dame]]
+| home_rank     = 8
+| home_team     = '''[[2026 BYU Cougars football team|BYU]]'''
+| site_stadium  = [[LaVell Edwards Stadium]]
+| site_cityst   = [[Provo, Utah|Provo, UT]]
+| gamename      = ''College GameDay''
+| tv            = ABC
+| score         = 24–28
+| attend        = 65,179
+| source        = <ref>{{cite web|last=Bentley|first=Carter|title=No. 8 Cougars Hold on to Win All-Timer over No. 2 Irish 28-24|url=https://byucougars.com/news/2026/10/17/byu-vs-notre-dame|website=byucougars.com|publisher=Brigham Young University|date=October 17, 2026|access-date=October 24, 2026}}</ref>
+}} 
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 7
+| time          = 12:00 p.m.
+| visiting_rank = 7/9
+| visiting_team = BYU
+| home_rank     = '''3'''
+| home_team     = '''[[2026 Utah Utes football team|Utah]]'''
+| site_stadium  = [[Rice–Eccles Stadium]]
+| site_cityst   = [[Salt Lake City, UT]]
+| gamename      = [[Holy War (BYU–Utah)|Holy War]]
+| tv            = ABC
+| score         = 20–28
+| attend        = 52,901
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 7
+| time          = 7:30 p.m.
+| visiting_rank = 1
+| visiting_team = Miami
+| home_rank     = '''4'''/'''11'''
+| home_team     = '''Notre Dame'''
+| site_stadium  = [[Notre Dame Stadium]]
+| site_cityst   = [[South Bend, Indiana|South Bend, IN]]
+| gamename      = [[Notre Dame Fighting Irish football rivalries#Miami (FL)|rivalry]],  ''College GameDay''
+| tv            = NBC
+| score         = 24–31
+| attend        = 77,622
+| source        =
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 7
+| time          = 7:30 p.m.
+| visiting_rank = '''2'''
+| visiting_team = '''Georgia'''
+| home_rank     = 12/10
+| home_team     = Ole Miss
+| site_stadium  = [[Vaught–Hemingway Stadium]]
+| site_cityst   = [[Oxford, Mississippi|Oxford, MS]]
+| gamename      = 
+| tv            = ABC
+| score         = 42–7
+| attend        = 68,814
+| source        =
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+===Postseason===
+====Conference championship games====
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 4
+| time          = 8:00 p.m. 
+| visiting_rank = 8/9
+| visiting_team = [[2026 Texas Tech Red Raiders football team|Texas Tech]]
+| home_rank     = '''2'''
+| home_team     = '''Utah'''
+| site_stadium  = [[AT&T Stadium]]
+| site_cityst   = [[Arlington, Texas|Arlington, TX]]
+| gamename      = [[2026 Big 12 Championship Game|Big 12 Championship Game]]
+| tv            = ABC
+| score         = 33–34
+| attend        = 63,416
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 5
+| time          = 4:00 p.m. 
+| visiting_rank = 5/3
+| visiting_team = Texas
+| home_rank     = '''1'''
+| home_team     = '''Georgia'''
+| site_stadium  = [[Mercedes Benz Stadium]]
+| site_cityst   = [[Atlanta, Georgia|Atlanta, GA]]
+| gamename      = [[2026 SEC Championship Game|SEC Championship Game]], College Gameday
+| tv            = ABC
+| score         = 17–34
+| attend        = 78,443
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 5
+| time          = 12:00 p.m. 
+| visiting_rank ='''7'''
+| visiting_team = '''[[2026 Wake Forest Demon Deacons football team|Wake Forest]]'''
+| home_rank     = 4/6
+| home_team     = Miami
+| site_stadium  = [[Bank of America Stadium]]
+| site_cityst   = [[Charlotte, North Carolina|Charlotte, NC]]
+| gamename      = [[2026 ACC Championship Game|ACC Championship Game]]
+| tv            = ABC
+| score         = 34–31
+| attend        = 50,328
+| source        =  
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+====College Football Playoff games====
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 18
+| time          = 8:00 p.m.
+| visiting_rank = 8/9 
+| visiting_team = [[2026 Indiana Hoosiers football team|Indiana]]
+| home_rank     = 8/10
+| home_team     = [[2026 BYU Cougars football team|BYU]]
+| site_stadium  = [[LaVell Edwards Stadium]]
+| site_cityst   = [[Provo, Utah|Provo, UT]]
+| gamename      = [[2026–27 College Football Playoff#Indiana at BYU|CFP first round]]
+| tv            = [[ESPN College Football|ESPN]]
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 19
+| time          = 12:00 p.m.
+| visiting_rank = 11
+| visiting_team = [[2026 Iowa Hawkeyes football team|Iowa]]
+| home_rank     = 7/6
+| home_team     = [[2026 Tennessee Volunteers football team|Tennessee]]
+| site_stadium  = [[Neyland Stadium]]
+| site_cityst   = [[Knoxville, Tennessee|Knoxville, TN]] 
+| gamename      = [[2026–27 College Football Playoff#Iowa at Tennessee|CFP first round]], ''College Gameday''
+| tv            = [[College Football on ABC|ABC]]/ESPN
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 19
+| time          = 3:30 p.m.
+| visiting_rank = 21
+| visiting_team = [[2026 Boise State Broncos football team|Boise State]]
+| home_rank     = 5
+| home_team     = [[2026 Texas Longhorns football team|Texas]]
+| site_stadium  = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst   = [[Austin, Texas|Austin, TX]]
+| gamename      = [[2026–27 College Football Playoff#Boise State at Texas|CFP first round]]
+| tv            = [[College Football on TNT Sports|TNT/truTV/TBS]]/[[HBO Max]]
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 19
+| time          = 7:30 p.m.
+| visiting_rank = 9/10
+| visiting_team = [[2026 Texas Tech Red Raiders football team|Texas Tech]]
+| home_rank     = 6/7
+| home_team     = [[2026 Miami Hurricanes football team|Miami (FL)]]
+| site_stadium  = [[Hard Rock Stadium]]
+| site_cityst   = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| gamename      = [[2026–27 College Football Playoff#Texas Tech at Miami (FL)|CFP first round]]
+| tv            = TNT/truTV/TBS/HBO Max
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 30
+| time          = 7:30 p.m.
+| visiting_rank = 
+| visiting_team = Miami (FL)/Texas Tech winner
+| home_rank     = 2
+| home_team     = [[2026 Utah Utes football team|Utah]]
+| site_stadium  = [[State Farm Stadium]]
+| site_cityst   = [[Glendale, Arizona|Glendale, AZ]]
+| gamename      = [[2026 Fiesta Bowl (December)|Fiesta Bowl–CFP quarterfinals]]
+| tv            = TNT/truTV/TBS/HBO Max
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 1, 2027
+| time          = 12:00 p.m.
+| visiting_rank = 
+| visiting_team = Tennessee/Iowa winner
+| home_rank     = 3
+| home_team     = [[2026 Notre Dame Fighting Irish football team|Notre Dame]]
+| site_stadium  = [[AT&T Stadium]]
+| site_cityst   = [[Arlington, Texas|Arlington, TX]]
+| gamename      = [[2027 Cotton Bowl Classic|Cotton Bowl Classic–CFP quarterfinals]]
+| tv            = TNT/truTV/TBS/HBO Max
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 1, 2027
+| time          = 4:00 p.m.
+| visiting_rank = 
+| visiting_team = BYU/Indiana winner
+| home_rank     = 1
+| home_team     = [[2026 Georgia Bulldogs football team|Georgia]]
+| site_stadium  = [[Mercedes-Benz Stadium]]
+| site_cityst   = [[Atlanta, Georgia|Atlanta, GA]]
+| gamename      = [[2027 Peach Bowl|Peach Bowl–CFP quarterfinals]]
+| tv            = ABC/ESPN
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 1, 2027
+| time          = 8:00 p.m.
+| visiting_rank = 
+| visiting_team = Texas/Boise State winner
+| home_rank     = 4
+| home_team     = [[2026 Wake Forest Demon Deacons football team|Wake Forest]]
+| site_stadium  = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst   = [[Pasadena, California|Pasadena, CA]]
+| gamename      = [[2027 Rose Bowl|Rose Bowl–CFP quarterfinals]]
+| tv            = ESPN
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 14, 2027
+| time          = 7:30 p.m.
+| visiting_rank = 
+| visiting_team = Rose Bowl winner
+| home_rank     = 
+| home_team     = Peach Bowl winner
+| site_stadium  = Hard Rock Stadium
+| site_cityst   = Miami Gardens, FL
+| gamename      = [[2027 Orange Bowl|Orange Bowl–CFP semifinal]], ''College Gameday''
+| tv            = TNT/TruTV/TBS/HBO Max
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 15, 2027
+| time          = 7:30 p.m.
+| visiting_rank = 
+| visiting_team = Cotton Bowl Classic winner
+| home_rank     = 
+| home_team     = Fiesta Bowl winner
+| site_stadium  = [[Caesars Superdome]]
+| site_cityst   = [[New Orleans|New Orleans, LA]]
+| gamename      = [[2027 Sugar Bowl|Sugar Bowl–CFP semifinal]], ''College Gameday''
+| tv            = ABC/ESPN
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = January 25, 2027
+| time          = 7:30 p.m.
+| visiting_rank = 
+| visiting_team = Sugar Bowl winner
+| home_rank     = 
+| home_team     = Orange Bowl winner
+| site_stadium  = [[Allegiant Stadium]]
+| site_cityst   = [[Paradise, Nevada|Paradise, NV]]
+| gamename      = [[2027 College Football Playoff National Championship|CFP National Championship]], ''College Gameday''
+| tv            = ABC/ESPN
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+==Upsets==
+This section lists unranked teams defeating AP Poll and College Football Playoff-ranked teams during the season.
+
+===Regular season upsets===
+{{CFB Conference Schedule Start}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 12
+| time          = 12:00 p.m.
+| visiting_rank = 11
+| visiting_team = [[2026 Oklahoma Sooners football team|Oklahoma]]
+| home_team     = '''[[2026 Michigan Wolverines football team|Michigan]]'''
+| site_stadium  = [[Michigan Stadium]]
+| site_cityst   = [[Ann Arbor, Michigan|Ann Arbor, MI]]
+| gamename      = ''[[Big Noon Kickoff]]''
+| tv            = [[Fox College Football|FOX]]
+| score         = 10–17
+| attend        = 111,240
+| source        = <ref>{{cite web|title=Wolverine Defense Stymie No. 11 Sooners to Move to 2–0|url=https://mgoblue.com/news/2026/9/12/football-wolverine-defense-stymies-no-11-sooners-to-move-to-2-0|publisher=University of Michigan|date=September 12, 2026|access-date=September 12, 2026|archive-url=https://web.archive.org/web/20260913011706/https://mgoblue.com/news/2026/9/12/football-wolverine-defense-stymies-no-11-sooners-to-move-to-2-0|archive-date=September 13, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 12
+| time          = 12:00 p.m.
+| visiting_rank = 6
+| visiting_team = [[2026 Oregon Ducks football team|Oregon]]
+| home_team     = '''[[2026 Oklahoma State Cowboys football team|Oklahoma State]]'''
+| site_stadium  = [[Boone Pickens Stadium]]
+| site_cityst   = [[Stillwater, Oklahoma|Stillwater, OK]]
+| tv            = [[ESPN College Football|ESPN]]
+| score         = 31–39
+| attend        = 51,035
+| source        = <ref>{{cite web|title=Oklahoma State stuns No. 6 Oregon, 39–31|url=https://okstate.com/news/2026/9/12/cowboy-football-oklahoma-state-stuns-no-6-oregon-39-31|publisher=Oklahoma State University|date=September 12, 2026|access-date=September 12, 2026|archive-url=https://web.archive.org/web/20260915024747/https://okstate.com/news/2026/9/12/cowboy-football-oklahoma-state-stuns-no-6-oregon-39-31|archive-date=September 15, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = 3:30 p.m.
+| visiting_team = '''[[2026 Kentucky Wildcats football team|Kentucky]]'''
+| home_rank     = 9
+| home_team     = [[2026 Texas A&M Aggies football team|Texas A&M]]
+| site_stadium  = [[Kyle Field]]
+| site_cityst   = [[College Station, Texas|College Station, TX]]
+| tv            = ESPN
+| score         = 31–21
+| attend        = 105,186
+| source        = <ref>{{cite web|title=Kentucky Tops No. 9 Texas A&M in College Station|url=https://ukathletics.com/news/2026/09/19/kentucky-tops-no-9-texas-am-in-college-station/|publisher=University of Kentucky|date=September 19, 2026|access-date=September 19, 2026|archive-url=https://web.archive.org/web/20260920122727/https://ukathletics.com/news/2026/09/19/kentucky-tops-no-9-texas-am-in-college-station/|archive-date=September 20, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = 7:30 p.m.
+| visiting_team = '''[[2026 West Virginia Mountaineers football team|West Virginia]]'''
+| home_rank     = 25
+| home_team     = [[2026 Virginia Cavaliers football team|Virginia]]
+| site_stadium  = [[Bank of America Stadium]]
+| site_cityst   = [[Charlotte, North Carolina|Charlotte, NC]]
+| gamename      = [[Duke's Mayo Classic]]
+| tv            = [[ACC Network|ACCN]]
+| score         = 38–27
+| attend        = 39,377
+| source        = <ref name="WVU-UVA"/>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 26
+| time          = 12:00 p.m.
+| visiting_team = '''[[2026 Wake Forest Demon Deacons football team|Wake Forest]]'''
+| home_rank     = 16
+| home_team     = [[2026 Louisville Cardinals football team|Louisville]]
+| site_stadium  = [[L&N Federal Credit Union Stadium]]
+| site_cityst   = [[Louisville, Kentucky|Louisville, KY]]
+| tv            = ESPN
+| score         = 30–27
+| attend        = 46,042
+| source        = <ref>{{cite web|last1=Czarda|first1=Stephen|last2=Smith|first2=KJ|title=Hernandez Shines as Demon Deacons Upset No. 16 Louisville on the Road|url=https://godeacs.com/news/2026/9/26/football-hernandez-shines-as-demon-deacons-upset-no-16-louisville-on-the-road|website=godeacs.com|publisher=Wake Forest University|date=September 26, 2026|access-date=September 26, 2026|archive-url=https://web.archive.org/web/20260926222327/https://godeacs.com/news/2026/9/26/football-hernandez-shines-as-demon-deacons-upset-no-16-louisville-on-the-road|archive-date=September 26, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           =
+| date          = September 26
+| time          = 5:00 p.m.
+| visiting_team = '''[[2026 Wisconsin Badgers football team|Wisconsin]]'''
+| home_team     = [[2026 Penn State Nittany Lions football team|Penn State]]
+| home_rank     = 13
+| site_stadium  = [[Beaver Stadium]]
+| site_cityst   = [[Pennsylvania State University|University Park, PA]]
+| tv            = [[College Football on NBC Sports|Peacock/NBCSN]]
+| score         = 24–20
+| attend        = 108,014
+| source        = <ref>{{cite web|title=Wisconsin wins with 17-point comeback at No. 13 Penn State|url=https://uwbadgers.com/news/2026/9/26/football-wisconsin-wins-with-17-point-comeback-at-no-13-penn-state|website=uwbadgers.com|publisher=University of Wisconsin–Madison|date=September 26, 2026|access-date=September 26, 2026|archive-url=https://web.archive.org/web/20260927033947/https://uwbadgers.com/news/2026/9/26/football-wisconsin-wins-with-17-point-comeback-at-no-13-penn-state|archive-date=September 27, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           =
+| date          = October 10
+| time          = 12:00 p.m.
+| visiting_team = '''[[2026 North Carolina Tar Heels football team|North Carolina]]'''
+| home_team     = [[2026 Pittsburgh Panthers football team|Pittsburgh]]
+| home_rank     = 25
+| site_stadium  = [[Acrisure Stadium]]
+| site_cityst   = [[Pittsburgh|Pittsburgh, PA]]
+| tv            = ESPN
+| score         = 21–17
+| attend        = 51,416
+| source        = <ref>{{cite web|last=Bowers|first=Matt|title=Defense, Late TD By Easter Lead Football Past No. 25 Pitt, 21-17|url=https://goheels.com/news/2026/10/10/football-fb-recap-at-pitt|publisher=University of North Carolina at Chapel Hill|website=goheels.com|date=October 10, 2026|access-date=October 10, 2026|archive-url=https://web.archive.org/web/20261010194145/https://goheels.com/news/2026/10/10/football-fb-recap-at-pitt|archive-date=October 10, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           =
+| date          = October 10
+| time          = 12:45 p.m.
+| visiting_team = '''[[2026 South Carolina Gamecocks football team|South Carolina]]'''
+| home_team     = [[2026 Florida Gators football team|Florida]]
+| home_rank     = 16
+| site_stadium  = [[Ben Hill Griffin Stadium]]
+| site_cityst   = [[Gainesville, Florida|Gainesville, FL]]
+| tv            = SECN
+| score         = 38–19
+| attend        = 90,311
+| source        = <ref>{{cite web|title=Second-Half Blitz Gives Football a 38-19 Win over No. 16 Florida|url=https://gamecocksonline.com/news/2026/10/10/second-half-blitz-gives-football-a-38-13-win-over-no-16-florida/|website=gamecocksonline.com|publisher=University of South Carolina|date=October 10, 2026|access-date=October 10, 2026|archive-url=https://web.archive.org/web/20261010211237/https://gamecocksonline.com/news/2026/10/10/second-half-blitz-gives-football-a-38-13-win-over-no-16-florida/|archive-date=October 10, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 10
+| time          = 3:30 p.m. 
+| w/l           = 
+| neutral       = y
+| visiting_team = '''Oklahoma'''
+| home_team     = [[2026 Texas Longhorns football team|Texas]]
+| home_rank     = 1 
+| site_stadium  = [[Cotton Bowl (stadium)|Cotton Bowl]]
+| site_cityst   = [[Dallas|Dallas, TX]]
+| gamename      = [[Red River Rivalry]], ''[[SEC Nation]]''
+| tv            = [[College Football on ABC|ABC]] 
+| score         = 27–24
+| attend        = 92,100
+| source        = <ref>{{cite web|title=Sooners Walk Off No. 1 Texas|url=https://soonersports.com/news/2026/10/10/football-sooners-walk-off-no-1-texas|website=soonersports.com|publisher=The University of Oklahoma|date=October 10, 2026|access-date=October 10, 2026|archive-url=https://web.archive.org/web/20261011010516/https://soonersports.com/news/2026/10/10/football-sooners-walk-off-no-1-texas|archive-date=October 11, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 10
+| time          = 7:00 p.m. 
+| w/l           = 
+| visiting_rank = 10
+| visiting_team = [[2026 LSU Tigers football team|LSU]]
+| home_team     = '''Kentucky'''
+| site_stadium  = [[Kroger Field]]
+| site_cityst   = [[Lexington, Kentucky|Lexington, KY]]
+| tv            = ESPN
+| score         = 34–35
+| overtime      = OT
+| attend        = 61,897
+| source        = <ref>{{cite web|title=No. 25 Kentucky Tops No. 10 LSU in Overtime|url=https://ukathletics.com/news/2026/10/10/no-25-kentucky-tops-no-10-lsu-in-overtime/|website=ukathletics.com|publisher=University of Kentucky|date=October 10, 2026|access-date=October 11, 2026|archive-url=https://web.archive.org/web/20261011031354/https://ukathletics.com/news/2026/10/10/no-25-kentucky-tops-no-10-lsu-in-overtime/|archive-date=October 11, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 17
+| time          = 12:00 p.m. 
+| w/l           = 
+| visiting_team = '''Florida'''
+| home_team     = Texas
+| home_rank     = 7
+| site_stadium  = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst   = [[Austin, Texas|Austin, TX]]
+| tv            = ABC
+| score         = 27–24
+| attend        = 103,989
+| source        = <ref>{{cite web|last=Harry|first=Chris|title=FINAL: Florida 27, Texas 24|url=https://floridagators.com/news/2026/10/17/football-final-quick-slant-florida-vs-texas-oct-17-2026|website=floridagators.com|publisher=University of Florida|date=October 17, 2026|access-date=October 17, 2026|archive-url=https://web.archive.org/web/20261017205007/https://floridagators.com/news/2026/10/17/football-final-quick-slant-florida-vs-texas-oct-17-2026|archive-date=October 17, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 17
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_team = '''[[2026 Auburn Tigers football team|Auburn]]'''
+| home_team     = [[2026 Georgia Bulldogs football team|Georgia]]
+| home_rank     = 1
+| site_stadium  = [[Sanford Stadium]]
+| site_cityst   = [[Athens, Georgia|Athens, GA]]
+| gamename      = [[Deep South's Oldest Rivalry]]
+| tv            = ESPN
+| score         = 27–24
+| attend        = 93,033
+| source        = <ref>{{cite web|last=Shearer|first=Jeff|title=Auburn knocks off No. 1 Georgia 27-24 on McPherson's field goal|url=https://auburntigers.com/news/2026/10/17/auburn-knocks-off-no-1-georgia-27-24-on-mcphersons-field-goal|website=auburntigers.com|publisher=Auburn University|date=October 17, 2026|access-date=October 17, 2026|archive-url=https://web.archive.org/web/20261018085946/https://auburntigers.com/news/2026/10/17/auburn-knocks-off-no-1-georgia-27-24-on-mcphersons-field-goal|archive-date=October 18, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 24
+| time          = 12:00 p.m. 
+| w/l           = 
+| visiting_rank = 8
+| visiting_team = [[2026 Texas Tech Red Raiders football team|Texas Tech]]
+| home_team     = '''[[2026 Cincinnati Bearcats football team|Cincinnati]]'''
+| site_stadium  = [[Nippert Stadium]]
+| site_cityst   = [[Cincinnati|Cincinnati, OH]]
+| tv            = [[Fox College Football|FS1]]
+| score         = 24–37
+| attend        = 38,088
+| source        = <ref>{{cite web|title=Bearcats Blast No. 8 Texas Tech, 37–24, on Homecoming|url=https://gobearcats.com/news/2026/10/24/bearcats-blast-no-8-texas-tech-37-24-on-homecoming|website=gobearcats.com|publisher=University of Cincinnati|date=October 24, 2026|access-date=October 24, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 24
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_rank = 2
+| visiting_team = [[2026 BYU Cougars football team|BYU]]
+| home_team     = '''[[2026 UCF Knights football team|UCF]]'''
+| site_stadium  = [[Acrisure Bounce House]]
+| site_cityst   = [[Orlando, Florida|Orlando, FL]]
+| tv            = FOX
+| score         = 31–39
+| overtime      = 2OT
+| attend        = 45,112
+| source        = <ref>{{cite web|last=Ladika|first=Ryan|title=UCF Stuns No. 2 BYU in Double Overtime Victory, 39–31|url=https://ucfknights.com/news/2026/10/24/ucf-stuns-no-2-byu-in-overtime-victory-39-31|website=ucfknights.com|publisher=University of Central Florida|date=October 24, 2026|access-date=October 24, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 24
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_rank = 11
+| visiting_team = [[2026 Tennessee Volunteers football team|Tennessee]]
+| home_team     = '''South Carolina'''
+| site_stadium  = [[Williams–Brice Stadium]]
+| site_cityst   = [[Columbia, South Carolina|Columbia, SC]]
+| tv            = ESPN
+| score         = 24–27
+| attend        = 79,193
+| source        = <ref>{{cite web|title=Orsan's Field Goal as Time Expired Gives Football a 27-24 win over No. 11 Tennessee|url=https://gamecocksonline.com/news/2026/10/24/orsans-field-goal-as-time-expired-gives-football-a-27-24-win-over-no-11-tennessee/|website=gamecocksonline.com|publisher=University of South Carolina|date=October 24, 2026|access-date=October 24, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 24
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_rank = 15
+| visiting_team = [[2026 Iowa Hawkeyes football team|Iowa]]
+| home_team     = '''[[2026 Minnesota Golden Gophers football team|Minnesota]]'''
+| site_stadium  = [[Huntington Bank Stadium]]
+| site_cityst   = [[Minneapolis|Minneapolis, MN]]
+| gamename      = [[Iowa–Minnesota football rivalry|rivalry]]
+| tv            = FS1
+| score         = 10–13
+| attend        = 53,004
+| source = <ref>{{cite web|title=Gophers Take Down #15 Iowa 13-10 on Drzewiecki Field Goal|url=https://gophersports.com/news/2026/10/24/football-gophers-take-down-no-15-iowa-13-10-on-drzewiecki-field-goal|website=gophersports.com|publisher=University of Minnesota, Twin Cities|date=October 24, 2026|access-date=October 24, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 24
+| time          = 7:30 p.m. 
+| w/l           = 
+| visiting_rank = 16
+| visiting_team = [[2026 USC Trojans football team|USC]]
+| home_team     = '''Wisconsin'''
+| site_stadium  = [[Camp Randall Stadium]]
+| site_cityst   = [[Madison, Wisconsin|Madison, WI]]
+| tv            = [[College Football on NBC Sports|NBC]]
+| score         = 7–24
+| attend        = 71,750
+| source        = <ref>{{cite web|title=Badgers take down No. 16 USC, 24-7|url=https://uwbadgers.com/news/2026/10/24/football-badgers-take-down-no-16-usc-24-7|website=uwbadgers.com|publisher=University of Wisconsin–Madison|date=October 24, 2026|access-date=October 25, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 31
+| time          = 12:00 p.m. 
+| w/l           = 
+| visiting_rank = 19
+| visiting_team = [[2026 SMU Mustangs football team|SMU]]
+| home_team     = '''[[2026 Syracuse Orange football team|Syracuse]]'''
+| site_stadium  = [[JMA Wireless Dome]]
+| site_cityst   = [[Syracuse, New York|Syracuse, NY]]
+| gamename      = 
+| tv            = ESPN2
+| score         = 27–30
+| attend        = 33,396
+| source        = <ref>{{cite web|title='Cuse Rallies Past #19 SMU in Fourth|url=https://cuse.com/news/2026/10/31/football-cuse-rallies-past-19-smu-in-fourth|website=cuse.com|publisher=Syracuse University|date=October 31, 2026|access-date=October 31, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 31
+| time          = 12:00 p.m. 
+| w/l           = 
+| visiting_rank = 25
+| visiting_team = Wisconsin
+| home_team     = '''Iowa'''
+| site_stadium  = [[Kinnick Stadium]]
+| site_cityst   = [[Iowa City, Iowa|Iowa City, IA]]
+| gamename      = [[Iowa–Wisconsin football rivalry|Rivalry]]
+| tv            = FOX
+| score         = 0–30
+| attend        = 69,250
+| source        = <ref>{{cite web|title=Hawkeyes Shut Out Wisconsin, 30-0|url=https://hawkeyesports.com/news/2026/10/31/hawkeyes-shut-out-wisconsin-30-0|website=hawkeyesports.com|publisher=University of Iowa|date=October 31, 2026|access-date=October 31, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 31
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_rank = 20
+| visiting_team = [[2026 Northwestern Wildcats football team|Northwestern]]
+| home_team     = '''Oregon'''
+| site_stadium  = [[Autzen Stadium]]
+| site_cityst   = [[Eugene, Oregon|Eugene, OR]]
+| gamename      =
+| tv            = Peacock/NBCSN
+| score         = 26–34
+| attend        = 55,673
+| source        = <ref>{{cite web|last=Moseley|first=Rob|title=Second-Half Surge Fuels Win Over No. 20 Northwestern|url=https://goducks.com/news/2026/10/31/football-second-half-surge-fuels-win-over-no-20-northwestern|website=goducks.com|publisher=University of Oregon|date=October 31, 2026|access-date=October 31, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 31
+| time          = 7:00 p.m. 
+| w/l           = 
+| visiting_rank = 24
+| visiting_team = Oklahoma State
+| home_team     = '''[[2026 Iowa State Cyclones football team|Iowa State]]'''
+| site_stadium  = [[Jack Trice Stadium]]
+| site_cityst   = [[Ames, Iowa|Ames, IA]]
+| gamename      =
+| tv            = FOX
+| score         = 49–51
+| attend        = 50,295
+| source        = <ref>{{cite web|title=Konrardy Clutch Again, ISU Survives 51-49 Thriller vs. No. 24 Oklahoma State|url=https://cyclones.com/news/2026/10/31/football-konrardy-clutch-again-isu-survives-51-49-thriller-vs-no-24-oklahoma-state|website=cyclones.com|publisher=Iowa State University of Science and Technology|date=October 31, 2026|access-date=November 1, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = October 31
+| time          = 7:30 p.m. 
+| w/l           = 
+| visiting_rank = 2
+| visiting_team = [[2026 Ohio State Buckeyes football team|Ohio State]]
+| home_team     = '''USC'''
+| site_stadium  = [[Los Angeles Memorial Coliseum]]
+| site_cityst   = [[Los Angeles|Los Angeles, CA]]
+| gamename      =
+| tv            = NBC
+| score         = 18–30
+| attend        = 70,810
+| source        = <ref>{{cite web|title=USC Football Stuns No. 2 Ohio State 30-18 With Big Plays From Jayden Maiava, Trent Mosley|url=https://usctrojans.com/news/2026/10/31/usc-trojans-football-game-recap-associated-press-ap-ohio-state-buckeyes-lincoln-riley-trent-mosley-mark-bowman|website=usctrojans.com|publisher=University of Southern California|date=October 31, 2026|access-date=November 1, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 7
+| time          = 3:30 p.m. 
+| w/l           = 
+| visiting_rank = RV/23
+| visiting_team = '''Oregon'''
+| home_team     = Ohio State
+| home_rank     = 11/12
+| site_stadium  = [[Ohio Stadium]]
+| site_cityst   = [[Columbus, Ohio|Columbus, OH]]
+| gamename      =
+| tv            = [[College Football on CBS Sports|CBS]]
+| score         = 41–28
+| attend        = 103,551
+| source        = <ref>{{cite web|last=Moseley|first=Rob|title=Ducks Blitz Bucks With 38 Straight Points|url=https://goducks.com/news/2026/11/7/football-ducks-blitz-bucks-with-38-straight-points|website=goducks.com|publisher=University of Oregon|date=November 7, 2026|access-date=November 7, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 7
+| time          = 7:45 p.m. 
+| w/l           = 
+| visiting_team = '''Oklahoma'''
+| home_team     = Florida
+| home_rank     = 25/24
+| site_stadium  = Ben Hill Griffin Stadium
+| site_cityst   = Gainesville, FL
+| gamename      =
+| tv            = SECN
+| score         = 23–7
+| attend        = 90,442
+| source        = <ref>{{cite web|title=Sooners Upend Gators in Gainesville, 23-7|url=https://soonersports.com/news/2026/11/7/football-sooners-upend-gators-in-gainesville-23-7|website=soonersports.com|publisher=University of Oklahoma|date=November 7, 2026|access-date=November 8, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 13
+| time          = 10:15 p.m. 
+| w/l           =
+| visiting_rank = 14
+| visiting_team = [[2026 Houston Cougars football team|Houston]]
+| home_team     = '''[[2026 Colorado Buffaloes football team|Colorado]]'''
+| site_stadium  = [[Folsom Field]]
+| site_cityst   = [[Boulder, Colorado|Boulder, CO]]
+| gamename      =
+| tv            = ESPN
+| score         = 32–42
+| attend        = 47,495
+| source        = <ref>{{cite web|last=Brant|first=Marcelo|title=Buffs' Offense Explodes In Win Over Houston|url=https://cubuffs.com/news/2026/11/14/football-buffs-offense-explodes-in-win-over-houston|website=cubuffs.com|publisher=University of Colorado Boulder|date=November 14, 2026|access-date=November 14, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 14
+| time          = 6:15 p.m. 
+| w/l           =
+| visiting_team = '''Florida'''
+| home_team     = Kentucky
+| home_rank     = 13/11
+| site_stadium  = Kroger Field
+| site_cityst   = Lexington, KY
+| gamename      = [[Florida–Kentucky rivalry|Rivalry]]
+| tv            = ESPN
+| score         = 21–14
+| attend        = 61,866
+| source        = <ref>{{cite web|last=Carter|first=Scott|title=FINAL: Gators 21, Kentucky 14|url=https://floridagators.com/news/2026/11/14/football-final-gators-21-kentucky-14-florida-gators-kentucky-wildcats-southeastern-conference|website=floridagators.com|publisher=University of Florida|date=November 14, 2026|access-date=November 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 14
+| time          = 7:30 p.m. 
+| w/l           =
+| visiting_team = '''[[2026 UNLV Rebels football team|UNLV]]'''
+| home_team     = [[2026 New Mexico Lobos football team|New Mexico]]
+| home_rank     = 23/NR
+| site_stadium  = [[University Stadium (Albuquerque)|University Stadium]]
+| site_cityst   = [[Albuquerque, New Mexico|Albuquerque, NM]]
+| gamename      = 
+| tv            = [[CW College Football|CW]]
+| score         = 21–17
+| attend        = 37,440
+| source        = <ref>{{cite web|title=UNLV Roars Back To Stun No. 23 New Mexico|url=https://unlvrebels.com/news/2026/11/14/football-unlv-roars-back-to-stun-no-23-new-mexico|website=unlvrebels.com|publisher=University of Nevada, Las Vegas|date=November 14, 2026|access-date=November 22, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 14
+| time          = 7:45 p.m. 
+| w/l           =
+| visiting_rank = 20/17
+| visiting_team = South Carolina
+| home_team     = '''[[2026 Arkansas Razorbacks football team|Arkansas]]'''
+| site_stadium  = [[Razorback Stadium]]
+| site_cityst   = [[Fayetteville, Arkansas|Fayetteville, AR]]
+| gamename      = 
+| tv            = SECN
+| score         = 6–34
+| attend        = 63,334
+| source        = <ref>{{cite web|title=Arkansas Beats #17 South Carolina For First SEC Home Win Since 2024|url=https://arkansasrazorbacks.com/arkansas-beats-17-south-carolina-for-first-sec-home-win-since-2024/|website=arkansasrazorbacks.com|publisher=University of Arkansas|date=November 14, 2026|access-date=November 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 15
+| time          = 1:00 p.m. 
+| w/l           =
+| visiting_rank = 19
+| visiting_team = [[2026 Ole Miss Rebels football team|Ole Miss]]
+| home_team     = '''Oklahoma'''
+| site_stadium  = [[Gaylord Family Oklahoma Memorial Stadium]]
+| site_cityst   = [[Norman, Oklahoma|Norman, OK]]
+| gamename      = 
+| tv            = SECN
+| score         = 17–24
+| attend        = 83,226
+| source        = <ref>{{cite web|title=Complementary Football Lifts OU Past No. 19 Ole Miss|url=https://soonersports.com/news/2026/11/15/complementary-football-lifts-ou-past-no-19-ole-miss|website=soonersports.com|publisher=University of Oklahoma|date=November 15, 2026|access-date=November 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 12:00 p.m. 
+| w/l           =
+| visiting_rank = 16/14
+| visiting_team = Ohio State
+| home_team     = '''[[2026 Nebraska Cornhuskers football team|Nebraska]]'''
+| site_stadium  = [[Memorial Stadium (Lincoln)|Memorial Stadium]]
+| site_cityst   = [[Lincoln, Nebraska|Lincoln, NE]]
+| gamename      = 
+| tv            = FOX
+| score         = 28–31
+| attend        = 85,699
+| source        = <ref>{{cite web|last=Griesch|first=Jeff|title=Huskers Upset No. 16 Buckeyes|url= https://huskers.com/news/2026/11/21/huskers-upset-no-16-buckeyes|website=huskers.com|publisher=University of Nebraska–Lincoln|date=November 21, 2026|access-date=November 21, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 12:00 p.m. 
+| w/l           =
+| visiting_rank = 24/NR
+| visiting_team = [[2026 Memphis Tigers football team|Memphis]]
+| home_team     = '''[[2026 Navy Midshipmen football team|Navy]]'''
+| site_stadium  = [[Navy–Marine Corps Memorial Stadium]]
+| site_cityst   = [[Annapolis, Maryland|Annapolis, MD]]
+| gamename      = 
+| tv            = ESPN2
+| score         = 34–38
+| attend        = 29,080
+| source        = <ref>{{cite web|title=Navy Rallies to Stun No. 24 Memphis 38-34 on Listorti's Last-Second Touchdown|url=https://navysports.com/news/2026/11/21/football-navy-rallies-to-stun-no-24-memphis-38-34-on-listortis-last-second-touchdown.aspx|website=navysports.com|publisher=United State Naval Academy|date=November 21, 2026|access-date=November 22, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 3:30 p.m. 
+| w/l           =
+| visiting_rank = 4
+| visiting_team = [[2026 UCLA Bruins football team|UCLA]]
+| home_team     = '''Michigan'''
+| site_stadium  = Michigan Stadium
+| site_cityst   = Ann Arbor, MI
+| gamename      = 
+| tv            = CBS
+| score         = 16–18<sup>3OT</sup>
+| attend        = 109,618
+| source        = <ref>{{cite web|last1=Ablauf|first1=Dave|last2=Shepard|first2=Chad|title=Michigan Stuns No. 4 UCLA in Triple Overtime to Hand Bruins First Loss|url=https://mgoblue.com/news/2026/11/21/football-michigan-stuns-no-4-ucla-in-triple-overtime-to-hand-bruins-first-loss|website=mgoblue.com|publisher=University of Michigan|date=November 21, 2026|access-date=November 21, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 3:30 p.m. 
+| w/l           =
+| visiting_rank = 6/8
+| visiting_team = [[2026 Indiana Hoosiers football team|Indiana]]
+| home_team     = '''[[2026 Washington Huskies football team|Washington]]'''
+| site_stadium  = [[Husky Stadium]]
+| site_cityst   = [[Seattle|Seattle, WA]]
+| gamename      = 
+| tv            = Peacock/NBCSN
+| score         = 24–27<sup>OT</sup>
+| attend        = 64,614
+| source        = <ref>{{cite web|title=UW Upsets No. 6/8 Indiana 27-24 In OT On Tyler Robles' Field Goal|url=https://gohuskies.com/news/2026/11/21/football-uw-upsets-no-6-8-indiana-27-24-in-ot-on-tyler-robles-field-goal|website=gohuskies.com|publisher=University of Washington|date=November 21, 2026|access-date=November 21, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 7:30 p.m. 
+| w/l           =
+| visiting_rank = 17/16
+| visiting_team = Kentucky
+| home_team     = '''[[2026 Missouri Tigers football team|Missouri]]'''
+| site_stadium  = [[Faurot Field]]
+| site_cityst   = [[Columbia, Missouri|Columbia, MO]]
+| gamename      = 
+| tv            = SECN
+| score         = 14–28
+| attend        = 63,609
+| source        = <ref>{{cite web| title=Football Downs No. 16 Kentucky 28-14 |url=https://mutigers.com/news/2026/11/21/football-downs-no-16-kentucky-28-14|website=mutigers.com|publisher=University of Missouri|date=November 21, 2026|access-date=November 21, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 21
+| time          = 9:30 p.m. 
+| w/l           =
+| visiting_team = '''[[2026 San Diego State Aztecs football team|San Diego State]]'''
+| home_team     = [[2026 Boise State Broncos football team|Boise State]]
+| home_rank     = 15/17
+| site_stadium  = [[Albertsons Stadium]]
+| site_cityst   = [[Boise, Idaho|Boise, ID]]
+| gamename      = 
+| tv            = [[College Football on USA|USA]]
+| score         = 22–20
+| attend        = 34,430
+| source        = <ref>{{cite web|title=Aztecs Upset No. 15/15 Boise State, 22-20|url=https://goaztecs.com/news/2026/11/21/aztecs-upset-no-1515-boise-state-22-20-to-clinch-a-pac-12-championship-appearance|website=goaztecs.com|publisher=San Diego State University|date=November 21, 2026|access-date=November 22, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 28
+| time          = 12:00 p.m. 
+| w/l           =
+| visiting_rank = 18/19
+| visiting_team = Louisville
+| home_team     = '''Kentucky'''
+| site_stadium  = Kroger Field
+| site_cityst   = Lexington, KY
+| gamename      = [[Kentucky–Louisville rivalry|Rivalry]]
+| tv            = ESPN2
+| score         = 21–24
+| attend        = 61,847
+| source        = <ref>{{cite web|title=Last-Second Field Goal Lifts Kentucky Past No. 18 Louisville|url=https://ukathletics.com/news/2026/11/28/last-second-field-goal-lifts-kentucky-past-no-18-louisville/|website=ukathletics.com|publisher=University of Kentucky|date=November 28, 2026|access-date=November 28, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 28
+| time          = 7:30 p.m. 
+| w/l           =
+| visiting_team = '''Auburn'''
+| home_team     = [[2026 Alabama Crimson Tide football team|Alabama]]
+| home_rank     = 6
+| site_stadium  = [[Bryant–Denny Stadium]]
+| site_cityst   = [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| gamename      = [[Iron Bowl]]
+| tv            = ABC
+| score         = 30–23
+| attend        = 100,077
+| source        = <ref>{{cite web|last=Shearer|first=Jeff|title=Auburn Takes Down No. 6 Alabama 30-23 to Win Iron Bowl|url=https://auburntigers.com/news/2026/11/28/auburn-takes-down-no-6-alabama-30-23-to-win-iron-bowl|website=auburntigers.com|publisher=Auburn University|date=November 28, 2026|access-date=November 29, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| date          = November 28
+| time          = 7:30 p.m. 
+| w/l           =
+| visiting_rank = RV/24
+| visiting_team = '''Washington'''
+| home_team     = Oregon
+| home_rank     = 14/12
+| site_stadium  = Autzen Stadium
+| site_cityst   = Eugene, OR
+| gamename      = [[Oregon–Washington football rivalry|Rivalry]]
+| tv            = NBC
+| score         = 33–27<sup>2OT</sup>
+| attend        = 58,727
+| source        = <ref>{{cite web|title=UW Beats No. 12/14 Oregon 33-27 in 2OT|url=https://gohuskies.com/news/2026/11/28/football-uw-beats-no-12-14-oregon-33-27-in-2ot|website=gohuskies.com|publisher=University of Washington|date=November 28, 2026|access-date=November 29, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+===Conference championship games===
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 4
+| time          = 6:00 p.m.
+| visiting_rank = 
+| visiting_team = '''[[2026 Jacksonville State Gamecocks football team|Jacksonville State]]''' 
+| home_rank     = 22/NR
+| home_team     = [[2026 Liberty Flames football team|Liberty]]
+| site_stadium  = [[Williams Stadium]]
+| site_cityst   = [[Lynchburg, Virginia|Lynchburg, VA]]
+| gamename      = [[2026 Conference USA Football Championship Game|Conference USA Championship Game]]
+| tv            = [[College Football on CBS Sports|CBSSN]]
+| score         = 20–17 
+| attend        = 17,051
+| source        = <ref>{{cite web|title=Rippa's Kick Secures CUSA Title|url=https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title|website=jaxstatesports.com|publisher=Jacksonville State University|date=December 4, 2026|access-date=December 4, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+===Postseason (bowl games)===
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = 
+| time          = 
+| visiting_rank = 
+| visiting_team = 
+| home_rank     = 
+| home_team     =  
+| site_stadium  =  
+| site_cityst   = 
+| gamename      = 
+| tv            =  
+| score         =  
+| attend        =  
+| source        =  
+}}
+{{CFB Conference Schedule End
+| poll          = [[2026 NCAA Division I FBS football rankings#AP poll|AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+
+==FCS team wins over FBS teams==
+* ''Italics'' denotes FCS teams
+{{CFB Conference Schedule Start
+| time          = yes
+| tv            = yes
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 5
+| time          = 12:00 p.m.
+| visiting_team = ''[[2026 Tarleton State Texans football team|Tarleton State]]''
+| visiting_rank = 5 ({{small|[[2026 NCAA Division I FCS football rankings|FCS]]}})
+| home_team     = [[2026 Bowling Green Falcons football team|Bowling Green]]
+| site_stadium  = [[Doyt Perry Stadium]]
+| site_cityst   = [[Bowling Green, Ohio|Bowling Green, OH]]
+| tv            = [[ESPN+]]
+| score         = 20–13
+| attend        = 13,367
+| source        = <ref>{{cite web|title=Tarleton State Football wins consecutive FBS games, beats Bowling Green on road|url=https://tarletonsports.com/news/2026/9/5/tarleton-state-football-wins-consecutive-fbs-games-beats-bowling-green-on-road.aspx|website=tarletonsports.com|publisher=Tarleton State University|date=September 5, 2026|access-date=September 5, 2026|archive-url=https://web.archive.org/web/20260906041538/https://tarletonsports.com/news/2026/9/5/tarleton-state-football-wins-consecutive-fbs-games-beats-bowling-green-on-road.aspx|archive-date=September 6, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 5
+| time          = 3:30 p.m.
+| visiting_team = ''[[2026 The Citadel Bulldogs football team|The Citadel]]''
+| home_team     = [[2026 Charlotte 49ers football team|Charlotte]]
+| site_stadium  = [[Jerry Richardson Stadium]]
+| site_cityst   = [[Charlotte, North Carolina|Charlotte, NC]]
+| tv            = ESPN+
+| score         = 43–41
+| overtime      = 3OT
+| attend        = 13,274
+| source        = <ref>{{cite web|title=The Citadel Upsets Charlotte in 3OT Thriller, Topples 49ers 43–41|url=https://citadelsports.com/news/2026/9/5/football-the-citadel-upsets-charlotte-in-3ot-thriller-topples-49ers-43-41|website=citadelsports.com|publisher=The Citadel, The Military College of South Carolina|date=September 5, 2026|access-date=September 5, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 5
+| time          = 7:00 p.m.
+| visiting_team = ''[[2026 Idaho State Bengals football team|Idaho State]]''
+| visiting_rank = 23 ({{small|FCS}})
+| home_team     = [[2026 Utah State Aggies football team|Utah State]]
+| site_stadium  = [[Maverik Stadium]]
+| site_cityst   = [[Logan, Utah|Logan, UT]]
+| tv            = [[College Football on CBS Sports|CBSSN]]
+| score         = 29–17
+| attend        = 20,723
+| source        = <ref>{{cite web|title=Bengals Stun Aggies in Logan 29–17, Earn First FBS Win Since 2017|url=https://isubengals.com/news/2026/9/5/football-bengals-stun-aggies-in-logan-29-17-earn-first-fbs-win-since-2017.aspx|website=isubengals.com|publisher=Idaho State University|date=September 5, 2026|access-date=September 5, 2026|archive-url=https://web.archive.org/web/20260906081150/https://isubengals.com/news/2026/9/5/football-bengals-stun-aggies-in-logan-29-17-earn-first-fbs-win-since-2017.aspx|archive-date=September 6, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 12
+| time          = 7:00 p.m.
+| visiting_team = ''[[2026 Illinois State Redbirds football team|Illinois State]]''
+| visiting_rank = 5 ({{small|FCS}})
+| home_team     = [[2026 Northern Illinois Huskies football team|Northern Illinois]]
+| site_stadium  = [[Huskie Stadium]]
+| site_cityst   = [[DeKalb, Illinois|DeKalb, IL]]
+| tv            = [[Mountain West Conference|MW+]]
+| score         = 28–24
+| attend        = 17,582
+| source        = <ref>{{cite web|title=Late Touchdown Propels No. 4 Illinois State to 28–24 Road Win Over FBS Northern Illinois|url=https://goredbirds.com/news/2026/9/12/football-late-touchdown-propels-no-4-illinois-state-to-28-24-road-win-over-fbs-northern-illinois.aspx|website=goredbirds.com|publisher=Illinois State University|date=September 12, 2026|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 12
+| time          = 10:30 p.m.
+| visiting_team = ''[[2026 Montana State Bobcats football team |Montana State]]''
+| visiting_rank = 1 ({{small|FCS}})
+| home_team     = [[2026 Nevada Wolf Pack football team |Nevada]]
+| site_stadium  = [[Mackay Stadium]]
+| site_cityst   = [[Reno, Nevada|Reno, NV]]
+| tv            = [[CW College Football|CW]]
+| score         = 20–7
+| attend        = 21,679
+| source        = <ref>{{cite web|title=Bobcats Respond in 20–7 Win at Nevada|url=https://msubobcats.com/news/2026/9/13/football-bobcats-respond-in-20-7-win-at-nevada|website=msubobcats.com|publisher=Montana State University|date=September 12, 2026|access-date=September 13, 2026|archive-url=https://web.archive.org/web/20260913101901/https://msubobcats.com/news/2026/9/13/football-bobcats-respond-in-20-7-win-at-nevada|archive-date=September 13, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 19
+| time          = 4:30 p.m.
+| visiting_team = ''[[2026 Southeastern Louisiana Lions football team|Southeastern Louisiana]]''
+| home_team     = [[2026 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]]
+| site_stadium  = [[FMOL Health/St. Francis Stadium]]
+| site_cityst   = [[Monroe, Louisiana|Monroe, LA]]
+| tv            = ESPN+
+| score         = 38–35
+| attend        = 13,211
+| source        = <ref>{{cite web|title=Streak Broken! Southeastern Tops ULM, 38–35, for First-Ever Win over FBS Opponent|url=https://lionsports.net/news/2026/9/19/football-streak-broken-southeastern-tops-ulm-38-35-for-first-ever-win-over-fbs-opponent.aspx|website=lionsports.net|publisher=Southeastern Louisiana University|date=September 19, 2026|access-date=September 20, 2026|archive-url=https://web.archive.org/web/20260920124103/https://lionsports.net/news/2026/9/19/football-streak-broken-southeastern-tops-ulm-38-35-for-first-ever-win-over-fbs-opponent.aspx|archive-date=September 20, 2026|url-status=live}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[AP poll]] and [[2026 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+==Conference standings==
+{| cellpadding="5"
+|valign="top" width=25em|{{2026 American Conference football standings}}
+|valign="top" width=25em|{{2026 Atlantic Coast Conference football standings}}
+|valign="top" width=25em|{{2026 Big Ten Conference football standings}}
+|-
+|valign="top" width=25em|{{2026 Big 12 Conference football standings}}
+|valign="top" width=25em|{{2026 Conference USA football standings}}
+|valign="top" width=25em|{{2026 Mid-American Conference football standings}}
+|-
+|valign="top" width=25em|{{2026 Mountain West Conference football standings}}
+|valign="top" width=25em|{{2026 Pac-12 Conference football standings}}
+|valign="top" width=25em|{{2026 Southeastern Conference football standings}}
+|-
+|valign="top" width=25em|{{2026 Sun Belt Conference football standings}}
+|valign="top" width=25em|{{2026 NCAA Division I FBS independent football standings}}
+|}
+
+==Rankings==
+{{Main|2026 NCAA Division I FBS football rankings}}
+
+The Top 25 from the AP and USA Today Coaches Polls
+
+===Preseason polls===
+{|class="wikitable"
+|-
+!|Rank
+!|Associated Press
+!Rank
+! colspan'"1" |Coaches' Poll
+|-
+|1
+|[[2026 Ohio State Buckeyes football team|Ohio State]] ''(40)''
+|1
+|[[2026 Ohio State Buckeyes football team|Ohio State]] ''(38)''
+|-
+|2
+|[[2026 Oregon Ducks football team|Oregon]] ''(14)''
+|2
+|[[2026 Oregon Ducks football team|Oregon]] ''(6)''
+|-
+|3
+|[[2026 Georgia Bulldogs football team|Georgia]]
+|3
+|[[2026 Georgia Bulldogs football team|Georgia]] ''(7)''
+|-
+|4
+|[[2026 Notre Dame Fighting Irish football team|Notre Dame]] ''(6)''
+|4
+|[[2026 Texas Longhorns football team|Texas]] ''(2)''
+|-
+|5
+|[[2026 Texas Longhorns football team|Texas]]
+|5
+|[[2026 Notre Dame Fighting Irish football team|Notre Dame]] ''(5)''
+|-
+|6
+|[[2026 Indiana Hoosiers football team|Indiana]] ''(8)''
+|6
+|[[2026 Indiana Hoosiers football team|Indiana]] ''(14)''
+|-
+|7
+|[[2026 Miami Hurricanes football team|Miami (FL)]] ''(1)''
+|7
+|[[2026 Miami Hurricanes football team|Miami (FL)]]
+|-
+|8
+|[[2026 Texas A&M Aggies football team|Texas A&M]]
+|8
+|[[2026 Texas A&M Aggies football team|Texas A&M]]
+|-
+|9
+|[[2026 Ole Miss Rebels football team|Ole Miss]]
+|9
+|[[2026 Oklahoma Sooners football team|Oklahoma]]
+|-
+|10
+|[[2026 Oklahoma Sooners football team|Oklahoma]]
+|10
+|[[2026 Ole Miss Rebels football team|Ole Miss]]
+|-
+|11
+|[[2026 LSU Tigers football team|LSU]]
+|11
+|[[2026 Alabama Crimson Tide football team|Alabama]]
+|-
+|12
+|[[2026 Texas Tech Red Raiders football team|Texas Tech]]
+|12
+|[[2026 Texas Tech Red Raiders football team|Texas Tech]]
+|-
+|13
+|[[2026 Alabama Crimson Tide football team|Alabama]]
+|13
+|[[2026 LSU Tigers football team|LSU]]
+|-
+| rowspan="2" |14
+|[[2026 BYU Cougars football team|BYU]]т
+|14
+|[[2026 USC Trojans football team|USC]]
+|-
+|[[2026 USC Trojans football team|USC]]т
+|15
+|[[2026 BYU Cougars football team|BYU]]
+|-
+|16
+|[[2026 Michigan Wolverines football team|Michigan]]
+|16
+|[[2026 Michigan Wolverines football team|Michigan]]
+|-
+|17
+|[[2026 Washington Huskies football team|Washington]]
+|17
+|[[2026 Penn State Nittany Lions football team|Penn State]]
+|-
+|18
+|[[2026 Penn State Nittany Lions football team|Penn State]]
+|18
+|[[2026 Tennessee Volunteers football team|Tennessee]]
+|-
+|19
+|[[2026 SMU Mustangs football team|SMU]]
+|19
+|[[2026 Washington Huskies football team|Washington]]
+|-
+|20
+|[[2026 Tennessee Volunteers football team|Tennessee]]
+|20
+|[[2026 SMU Mustangs football team|SMU]]
+|-
+|21
+|[[2026 Utah Utes football team|Utah]]
+|21
+|[[2026 Utah Utes football team|Utah]]
+|-
+|22
+|[[2026 Iowa Hawkeyes football team|Iowa]]
+|22
+|[[2026 Iowa Hawkeyes football team|Iowa]]
+|-
+|23
+|[[2026 Houston Cougars football team|Houston]]
+|23
+|[[2026 Clemson Tigers football team|Clemson]]
+|-
+|24
+|[[2026 Louisville Cardinals football team|Louisville]]
+|24
+|[[2026 Houston Cougars football team|Houston]]
+|-
+|25
+|[[2026 Missouri Tigers football team|Missouri]]
+|25
+|[[2026 Missouri Tigers football team|Missouri]]
+|-
+|}
+
+===CFB Playoff final rankings=== 
+The [[College Football Playoff]] (CFP) selection committee announced its final rankings on December 6, 2026.
+
+The four Power Four conference champions plus the highest ranked Group of Six team, along with the seven highest ranked at-large teams, will be selected to compete in the College Football Playoff. This is a change from the 2025–26 season, when the five highest ranked conference champions earned an automatic bid regardless of what conference they were in.<ref>{{cite web |last=Dinich |first=Heather |date=January 23, 2026 |title=College Football Playoff to remain a 12-team field next season |url=https://www.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams |access-date=January 23, 2026 |website=ESPN |language=en}}</ref> Another change from the previous season is that the Group of Six representative will be the highest-ranked team among that cohort, regardless of whether it was a conference champion.<ref>{{cite news |url=https://www.nytimes.com/athletic/7002143/2026/01/27/college-football-playoff-format-g5-champions/ |title=Quietly, the College Football Playoff's Group of 6 rep no longer needs to be a conference champ |first=Chris |last=Vannini |work=The Athletic |publisher=The New York Times |date=January 27, 2026 |access-date=January 31, 2026 |quote=...in another change from the previous 12-team format, the spot guaranteed to a Group of 6 conference team is not required to go to a league champion, a CFP official told The Athletic this week. |archive-url=https://web.archive.org/web/20260127203533/https://www.nytimes.com/athletic/7002143/2026/01/27/college-football-playoff-format-g5-champions/ |archive-date=January 27, 2026 |url-status=live}}</ref> The top four ranked teams will receive first-round byes.
+
+This is the first and only year that Notre Dame would receive an automatic bid if they were ranked in the top 12 during the final rankings.
+
+{| class="wikitable sortable"
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+|align=center| 1 || [[2026 Georgia Bulldogs football team|Georgia]] || align="center" | {{sort|a-a|12–1}} || SEC champions || [[2027 Peach Bowl|Peach Bowl]] (CFP quarterfinal)
+|-
+|align=center| 2 || [[2026 Utah Utes football team|Utah]] || align="center"| {{sort|b-b|13–0}} || Big 12 champions || [[2026 Fiesta Bowl (December)|Fiesta Bowl]] (CFP quarterfinal)
+|-
+|align=center| 3 || [[2026 Notre Dame Fighting Irish football team|Notre Dame]] || align="center"| {{sort|b-b|11–1}} || Independent || [[2027 Cotton Bowl Classic|Cotton Bowl]] (CFP quarterfinal)
+|-
+|align=center| 4 || [[2026 Wake Forest Demon Deacons football team|Wake Forest]] || align="center"| {{sort|b-b|12–1}} || ACC Champions || [[2027 Rose Bowl|Rose Bowl]] (CFP quarterfinal)
+|-
+|align=center| 5 || [[2026 Texas Longhorns football team|Texas]] || align="center"| {{sort|c-b|10–3}} || SEC second place (tie) ||  CFP first-round game  
+|-
+|align=center| 6 || [[2026 Tennessee Volunteers football team|Tennessee]] || align="center"| {{sort|c-b|10–2}} || SEC second place (tie) ||  CFP first-round game  
+|-
+|align=center| 7 || [[2026 Miami Hurricanes football team|Miami (FL)]] || align="center" | {{sort|d-c|11–2}} || ACC first place ||  CFP first-round game  
+|-
+|align=center| 8 || [[2026 BYU Cougars football team|BYU]] || align="center" | {{sort|d-c|10–2}} || Big 12 third place ||  CFP first-round game  
+|-
+|align=center| 9 || [[2026 Indiana Hoosiers football team|Indiana]] || align="center"| {{sort|d-d|11–2}} || Big Ten champions ||  CFP first-round game  
+|-
+|align=center| 10 || [[2026 Texas Tech Red Raiders football team|Texas Tech]] || align="center"| {{sort|d-c|11–2}} || Big 12 second place ||  CFP first-round game  
+|-
+|align=center| 11 || [[2026 Iowa Hawkeyes football team|Iowa]] || align="center"|{{sort|d-c|10–2}} || Big Ten first place (tie) ||  CFP first-round game  
+|-
+|align=center| 12 || [[2026 USC Trojans football team|USC]] || align="center"|{{sort|c-c|9–3}} || Big Ten fourth place (tie) || [[2026 Las Vegas Bowl|Las Vegas Bowl]]
+|-
+|align=center| 13 || [[2026 Alabama Crimson Tide football team|Alabama]] || align="center"|{{sort|e-d|9–3}} || SEC fourth place (tie) || [[2026 Gasparilla Bowl|Gasparilla Bowl]]
+|-
+|align=center| 14 || [[2026 Oklahoma Sooners football team|Oklahoma]] || align="center"|{{sort|d-c|8–4}} || SEC fourth place tie || [[2027 Citrus Bowl|Citrus Bowl]]
+|-
+|align=center| 15 || [[2026 UCLA Bruins football team|UCLA]] || align="center"|{{sort|d-c|10–3}} || Big Ten first place (tie) || [[2026 Sun Bowl|Sun Bowl]]
+|-
+|align=center| 16 || [[2026 Arizona Wildcats football team|Arizona]] || align="center"|{{sort|e-d|9–3}} || Big 12 fourth place (tie) || [[2026 Holiday Bowl (December)|Holiday Bowl]]
+|-
+|align=center| 17 || [[2026 Oregon Ducks football team|Oregon]] || align="center"|{{sort|e-d|8–4}} || Big Ten fourth place (tie) || [[2026 Alamo Bowl|Alamo Bowl]]
+|-
+|align=center| 18 || [[2026 Houston Cougars football team|Houston]] || align="center"|{{sort|e-d|9–3}} || Big 12 fourth place (tie) || Alamo Bowl
+|-
+|align=center| 19 || [[2026 Florida Gators football team|Florida]] || align="center"|{{sort|d-d|8–4}} || SEC sixth place (tie) || [[2026 ReliaQuest Bowl|ReliaQuest Bowl]]
+|-
+|align=center| 20 || [[2026 Ohio State Buckeyes football team|Ohio State]] || align="center"| {{sort|c-c|8–4}} || Big Ten fourth place (tie) || ''Declined bowl bid'' 
+|-
+|align=center| 21 || [[2026 Ole Miss Rebels football team|Ole Miss]] || align="center"|{{sort|e–d|8–4}} || SEC sixth place (tie) || Las Vegas Bowl
+|-
+|align=center| 22 || [[2026 Washington Huskies football team|Washington]] || align="center"|{{sort|e-d|8–4}} || Big Ten fourth place (tie) || [[2026 Independence Bowl|Independence Bowl]] 
+|-
+|align=center| 23 || [[2026 Auburn Tigers football team|Auburn]] || align="center"|{{sort|f-e|8–4}} || SEC sixth place (tie) || [[2026 Gator Bowl|Gator Bowl]]
+|-
+|align=center| 24 || [[2026 Kentucky Wildcats football team|Kentucky]] || align="center"| {{sort|b-b|8–4}} || SEC sixth place (tie) || [[2026 Music City Bowl|Music City Bowl]]
+|-
+|align=center| 25 || [[2026 Wisconsin Badgers football team|Wisconsin]] || align="center"|{{sort|c-c|8–4}} || Big Ten fourth place (tie) || Citrus Bowl
+|}
+
+{| class="wikitable sortable"
+|+ Unranked Group of Six conference champions' bowl games
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+|align=center| – || [[2026 UTSA Roadrunners football team|UTSA]] || align="center"| 11–2 || American champions || [[2026 Armed Forces Bowl (December)|Armed Forces Bowl]]
+|-
+|align=center| – || [[2026 Jacksonville State Gamecocks football team|Jacksonville State]] || align="center"| 10–3 || CUSA champions || [[2026 New Orleans Bowl|New Orleans Bowl]]
+|-
+|align=center| – ||  [[2026 Toledo Rockets football team|Toledo]] || align="center"| 11–2 || MAC champions || [[2026 Cure Bowl|Cure Bowl]]
+|-
+|align=center| – || [[2026 New Mexico Lobos football team|New Mexico]] || align="center"| 11–2 || Mountain West champions || |[[2026 Frisco Bowl|Frisco Bowl]]
+|-
+|align=center| – || [[2026 Boise State Broncos football team|Boise State]] || align="center"| 11–2 || Pac-12 champions || CFP first-round game
+|-
+|align=center| – || [[2026 Georgia Southern Eagles football team|Georgia Southern]] || align="center"| 9–4 || Sun Belt champions || Cure Bowl
+|}
+
+===Final rankings===
+{|class="wikitable"
+|-
+!|Rank
+!|Associated Press
+!colspan'"1"|Coaches' Poll
+|-
+|1
+|
+|
+|-
+|2
+|
+|
+|-
+|3
+|
+|
+|-
+|4
+|
+|
+|-
+|5
+|
+|
+|-
+|6
+|
+|
+|-
+|7
+|
+|
+|-
+|8
+|
+|
+|-
+|9
+|
+|
+|-
+|10
+|
+|
+|-
+|11
+|
+|
+|-
+|12
+|
+|
+|-
+|13
+|
+|
+|-
+|14
+|
+|
+|-
+|15
+|
+|
+|-
+|16
+|
+|
+|-
+|17
+|
+|
+|-
+|18
+|
+|
+|-
+|19
+|
+|
+|-
+|20
+|
+|
+|-
+|21
+|
+|
+|-
+|22
+|
+|
+|-
+|23
+|
+|
+|-
+|24
+|
+|
+|-
+|25
+|
+|
+|-
+|}
+
+==Conference summaries==
+Rankings in this section are based on CFP rankings released prior to the games (Week 13 – December 1).
+
+Note: Clicking on a link in the Conference column will open an article about that conference's championship game, where applicable.
+
+<!--
+--- THIS TABLE USES WEEK 13 (December 2) CFP RANKINGS FROM [[2026 NCAA Division I FBS football rankings]]
+--->
+
+===Conference championship games===
+{| class="wikitable" style="font-size:90%"
+!rowspan=2|Conference
+!colspan=4|Power Four conference championship game
+!colspan=4|Players of the year
+!rowspan=2|Coach of<br>the year
+|-
+!Date
+!Venue (Location)
+!Matchup
+!Result
+!Overall/MVP
+!Offensive
+!Defensive
+!Special teams
+|-
+| [[2026 Big 12 Championship Game|Big 12]]
+| Dec{{nbsp}}4
+| [[AT&T Stadium]]<br>([[Arlington, Texas]])
+| [[2026 Texas Tech Red Raiders football team|Texas Tech]] vs. [[2026 Utah Utes football team|Utah]]
+| [[2026 Utah Utes football team|Utah]] 34–33
+| {{n/a}}
+| [[Devon Dampier]], QB, Utah<ref name="Monster_Energy_Big_12_Football_2026_Season_Awards_Unveiled-1">{{Cite web |title=Monster Energy Big 12 Football 2026 Season Awards Unveiled |url=https://big12sports.com/news/2026/12/3/monster-energy-big-12-football-2026-season-awards-unveiled.aspx}}</ref>
+| [[Leroy Harris III]], DE, [[2026 Kansas Jayhawks football team|Kansas]]<ref name="Monster_Energy_Big_12_Football_2026_Season_Awards_Unveiled-1" />
+|  [[Palmer Williams (American football)|Palmer Williams]], P, [[2026 Baylor Bears football team|Baylor]]<ref name="Monster_Energy_Big_12_Football_2026_Season_Awards_Unveiled-1" />
+| [[Morgan Scalley]], Utah<ref name="Monster_Energy_Big_12_Football_2026_Season_Awards_Unveiled-1" />
+|-
+| [[2026 ACC Championship Game|ACC]]
+| rowspan=3|{{nowrap|Dec 5}}
+| {{nowrap|[[Bank of America Stadium]]}}<br>{{nowrap|([[Charlotte, North Carolina]])}}
+| [[2026 Wake Forest Demon Deacons football team|Wake Forest]] vs. [[2026 Miami Hurricanes football team|Miami]] 
+| [[2026 Wake Forest Demon Deacons football team|Wake Forest]] 34–31
+| [[Darian Mensah]], QB, Miami<ref name="Miami’s_Mensah,_Clemson’s_Hampton_Earn_ACC_Football_Player_of_the_Year_Honors-1">{{Cite web |title=Miami’s Mensah, Clemson’s Hampton Earn ACC Football Player of the Year Honors |url=https://theacc.com/news/2026/12/3/miamis-mensah-clemsons-hampton-earn-acc-football-player-of-the-year-honors.aspx}}</ref>
+| Darian Mensah, QB, Miami<ref name="Miami’s_Mensah,_Clemson’s_Hampton_Earn_ACC_Football_Player_of_the_Year_Honors-1" />
+| [[Ashton Hampton]], CB, [[2026 Clemson Tigers football team|Clemson]]<ref name="Miami’s_Mensah,_Clemson’s_Hampton_Earn_ACC_Football_Player_of_the_Year_Honors-1" />
+| 
+|[[Jake Dickert]], Wake Forest<ref>{{Cite web |title=Wake Forest’s Jake Dickert Named ACC Coach of the Year |url=https://theacc.com/news/2026/12/1/football-wake-forests-jake-dickert-named-acc-coach-of-the-year.aspx}}</ref>
+|-
+| [[2026 Big Ten Football Championship Game|Big Ten]]
+| [[Lucas Oil Stadium]]<br>([[Indianapolis|Indianapolis, Indiana]])
+| [[2026 UCLA Bruins football team|UCLA]] vs. [[2026 Indiana Hoosiers football team|Indiana]]
+| [[2026 Indiana Hoosiers football team|Indiana]] 31–21
+| {{n/a}}
+| [[Jeremiah Smith (American football)|Jeremiah Smith]], WR, [[2026 Ohio State Buckeyes football team|Ohio State]]<ref name="Big_Ten_Announces_Football_All-Conference_Teams_and_Individual_Awards-1">{{Cite web |title=Big Ten Announces Football All-Conference Teams and Individual Awards |url=https://www.bigten.org/news/2026/12/8/big-ten-announces-football-all-conference-teams-and-individual-awards.aspx}}</ref>
+| [[Tobi Osunsanmi]], DE, Indiana<ref name="Big_Ten_Announces_Football_All-Conference_Teams_and_Individual_Awards-1" />
+| [[Javon Tracy]], RS, [[2026 Minnesota Golden Gophers football team|Minnesota]]<ref name="Big_Ten_Announces_Football_All-Conference_Teams_and_Individual_Awards-1" />
+|[[Bob Chesney]], UCLA <ref name="Big_Ten_Announces_Football_All-Conference_Teams_and_Individual_Awards-1" />
+|-
+| [[2026 SEC Championship Game|SEC]]
+| [[Mercedes-Benz Stadium]]<br>([[Atlanta|Atlanta, Georgia]])
+| [[2026 Texas Longhorns football team|Texas]] vs. [[2026 Georgia Bulldogs football team|Georgia]] 
+| [[2026 Georgia Bulldogs football team|Georgia]] 34–17
+| {{n/a}}
+|  
+|  
+|  
+| 
+|-
+|}
+
+{| class="wikitable" style="font-size:90%"
+!rowspan=2|Conference
+!colspan=4|Group of Six conference championship game
+!colspan=4|Players of the year
+!rowspan=2|Coach of<br>the year
+|-
+!Date
+!Venue (Location)
+!Matchup
+!Result
+!Overall/MVP
+!Offensive
+!Defensive
+!Special teams
+|-
+| [[2026 Sun Belt Conference Football Championship Game|Sun Belt]]
+| rowspan=4|Dec{{nbsp}}4
+| [[Allen E. Paulson Stadium|Paulson Stadium]]<br>([[Statesboro, GA]])
+| [[2026 Louisiana Tech Bulldogs football team|Louisiana Tech]] at [[2026 Georgia Southern Eagles football team|Georgia Southern]] 
+| [[2026 Georgia Southern Eagles football team|Georgia Southern]] 41–17
+| [[Max Johnson]], QB, Georgia Southern<ref name="SB">{{Cite web |title=2026 Sun Belt Conference Football Postseason Awards |date=December 3, 2026 |url=https://sunbeltsports.org/news/2026/12/3/sun-belt-announces-2026-football-postseason-awards-all-conference-teams.aspx}}</ref> 
+|  [[Eli Finley]], TE, Louisiana Tech<ref name="SB">{{Cite web |title=2026 Sun Belt Conference Football Postseason Awards |date=December 3, 2026 |url=https://sunbeltsports.org/news/2026/12/3/sun-belt-announces-2026-football-postseason-awards-all-conference-teams.aspx}}</ref>
+| [[Alonzo Jackson]], LB, Louisiana Tech<ref name="SB">{{Cite web |title=2026 Sun Belt Conference Football Postseason Awards |date=December 3, 2026 |url=https://sunbeltsports.org/news/2026/12/3/sun-belt-announces-2026-football-postseason-awards-all-conference-teams.aspx}}</ref>
+| Michael Scott, RS, [[2026 James Madison Dukes football team|James Madison]]<ref name="SB">{{Cite web |title=2026 Sun Belt Conference Football Postseason Awards |date=December 3, 2026 |url=https://sunbeltsports.org/news/2026/12/3/sun-belt-announces-2026-football-postseason-awards-all-conference-teams.aspx}}</ref>
+| [[Clay Helton]], Georgia Southern<ref name="SB">{{Cite web |title=2026 Sun Belt Conference Football Postseason Awards |date=December 3, 2026 |url=https://sunbeltsports.org/news/2026/12/3/sun-belt-announces-2026-football-postseason-awards-all-conference-teams.aspx}}</ref>
+|-
+| [[2026 Conference USA Football Championship Game|CUSA]]
+| [[Williams Stadium]]<br>([[Lynchburg, Virginia|Lynchburg, VA]])
+| [[2026 Jacksonville State Gamecocks football team|Jacksonville State]] at [[2026 Liberty Flames football team|Liberty]] 
+| [[2026 Jacksonville State Gamecocks football team|Jacksonville State]] 20–17
+|  [[Nick Minicucci]], QB, Delaware<ref name="CUSA">{{Cite web |title=FB: CUSA Announces 2026 Postseason Awards |date=December 3, 2026 |url=https://conferenceusa.com/news/2026/12/3/football-fb-cusa-announces-2026-postseason-awards.aspx}}</ref> 
+|  [[Caden Creel]], QB, Jacksonville State<ref name="CUSA"></ref>
+| Jared Lloyd, LB, Missouri State<ref name="CUSA"></ref>
+| Chase Reeves, K, Liberty<ref name="CUSA"></ref>
+| [[Jamey Chadwell]], Liberty<ref name="CUSA"></ref>
+|-
+| [[2026 Mountain West Conference Football Championship Game|MW]]
+| [[University Stadium (Albuquerque)|University Stadium]]<br />([[Albuquerque, New Mexico|Albuquerque, NM]])
+| [[2026 North Dakota State Bison football team|North Dakota State]] at [[2026 New Mexico Lobos football team|New Mexico]]
+| [[2026 New Mexico Lobos football team|New Mexico]] 30–27
+| {{n/a}}
+| [[Jackson Arnold (American football)|Jackson Arnold]], QB, [[2026 UNLV Rebels football team|UNLV]]<ref name=MW>{{cite press release |url=https://themw.com/news/2026/12/1/mountain-west-announces-2026-football-all-conference-teams-and-individual-honors.aspx |title=Mountain West Announces 2026 Football All-Conference Teams and Individual Honors |publisher=Mountain West Conference |date=December 1, 2026 |access-date=December 5, 2026}}</ref>
+| Darren Agu, DE, New Mexico<ref name=MW/>
+| Jackson Williams, RS, North Dakota State<ref name=MW/>
+| [[Jason Eck]], New Mexico<ref name=MW/>
+|-
+| [[2026 Pac-12 Football Championship Game|Pac-12]]
+| [[Albertsons Stadium]]<br />([[Boise, Idaho|Boise, ID]])
+| [[2026 San Diego State Aztecs football team|San Diego State]] at [[2026 Boise State Broncos football team|Boise State]]
+| [[2026 Boise State Broncos football team|Boise State]] 28–17
+| {{n/a}}
+| [[Jesse Legree]], WR, [[2026 Oregon State Beavers football team|Oregon State]]<ref name=Pac12awards>{{cite press release |url=https://pac-12.com/news/2026/12/7/2026-pac-12-football-season-awards-and-all-pac-12-selections-unveiled.aspx |title=2026 Pac-12 Football Season Awards and All-Pac-12 selections unveiled |publisher=Pac-12 Conference |date=December 8, 2026 |access-date=December 8, 2026}}</ref>
+| [[Takari Hickle]], EDGE, Oregon State<ref name=Pac12awards/>
+| Jaylon Hawkins, RS, San Diego State<ref name=Pac12awards/>
+| [[JaMarcus Shephard]], Oregon State<ref name=Pac12awards/>
+|-
+| [[2026 MAC Football Championship Game|MAC]]
+| rowspan=2|Dec{{nbsp}}5
+| [[Ford Field]]<br>([[Detroit|Detroit, MI]])
+| [[2026 Toledo Rockets football team|Toledo]] vs. [[2026 Buffalo Bulls football team|Buffalo]]
+| [[2026 Toledo Rockets football team|Toledo]] 17–16
+| [[Andrew Zock]], DE, Toledo<ref name="MACawards">{{cite web|url=https://getsomemaction.com/news/2026/12/3/mac-announces-2026-postseason-football-awards-all-conference-teams.aspx|title=MAC Announces 2026 Postseason Football Awards & All-Conference Teams|date=December 3, 2026|accessdate=December 5, 2026|website=getsomemaction.com|publisher=Mid-American Conference}}</ref>
+| Messiah Burch, RB, Buffalo<ref name="MACawards" />
+| [[Andrew Zock]], DE, Toledo<ref name="MACawards" />
+| Darren James-Hamilton, RS, Ohio<ref name="MACawards" />
+| [[Pete Lembo]], Buffalo<ref name="MACawards" />
+|-
+| [[2026 American Conference Football Championship Game|American]]
+| [[Alamodome]]<br>([[San Antonio|San Antonio, TX]])
+| [[2026 North Texas Mean Green football team|North Texas]] at [[2026 UTSA Roadrunners football team|UTSA]]
+| [[2026 UTSA Roadrunners football team|UTSA]] 39–38 OT
+| {{n/a}}
+| [[Easton Messer]], WR, Florida Atlantic<ref name="Americanawards">{{cite web|url=https://theamerican.org/news/2026/12/1/american-announces-2026-all-conference-football-teams-and-individual-award-winners.aspx|title=American Announces 2026 All-Conference Football Teams and Individual Award Winners|date=December 1, 2026|accessdate=December 5, 2026|website=theamerican.org|publisher=American Conference}}</ref>
+| [[Marlin Dean]], DL, UAB<ref name="Americanawards" />
+| [[Easton Messer]], RS, Florida Atlantic<ref name="Americanawards" />
+| [[Jeff Traylor]], UTSA<ref name="Americanawards" />
+|}
+
+{{notelist|group=ccg}}
+
+===Conference champions' bowl games===
+For conference champions not part of the College Football Playoff.
+
+{| class="wikitable sortable"
+! Conference champions and standings !! Teams !! W–L record !! Rank !! Result !! Bowl game
+|-
+| [[2026 American Conference football season|American]] champions || UTSA || align=center | 11–2 || align=center | || {{center|—}} ||Armed Forces Bowl
+|-
+| [[2026 Conference USA football season|CUSA]] champions || Jacksonville State || align=center | 10-3 || align=center | || {{center|—}} ||New Orleans Bowl
+|-
+| [[2026 Mid-American Conference football season|MAC]] champions || Toledo || align=center | 11–2 || || {{center|—}} ||Cure Bowl
+|-
+| [[2026 Mountain West Conference football season|Mountain West]] champions || New Mexico || align=center | 11–2 || || {{center|—}} ||Frisco Bowl
+|- 
+| [[2026 Sun Belt Conference football season|Sun Belt]] champions || Georgia Southern || align=center | 9–4 || align=center | || {{center|—}} ||Cure Bowl
+|}
+
+===At-large bowl games===
+{|class="wikitable sortable" style="text-align: left;"
+|-
+!colspan="10" style={{CollegePrimaryStyle|National Collegiate Athletic Association|color=white}} |At-Large Teams
+|-
+!Conference runner-up and standings
+!Teams
+!W–L Record
+!Rank
+!Result
+!Bowl game
+|-
+| [[2026 Mountain West Conference football season|Mountain West]] at-large || North Dakota State || align=center | 10–3 || || || Arizona Bowl 
+|- 
+| [[2026 Sun Belt Conference football season|Sun Belt]] at-large || Louisiana Tech || align=center | 9–4 || align=center | || {{center|—}} || First Responder Bowl
+|-
+| [[2026 Pac-12 Conference football season|Pac-12]] at-large || San Diego State || align=center | 6–7 || align=center | || {{center|—}} || Hawaii Bowl
+|-  
+| [[2026 Conference USA football season|CUSA]] at-large || Liberty || align=center | 11-2 || align=center | || {{center|—}} || Frisco Bowl
+|-
+| [[2026 Mid-American Conference football season|MAC]] at-large || Buffalo ||  align=center | 9–4 || align=center | || {{center|—}} || rowspan=2|Frisco Football Classic
+|-
+| [[2026 American Conference football season|American]] at-large || North Texas || align=center | 8–5 || align=center | || {{center|—}} 
+|-
+|}
+
+==Postseason==
+
+===College Football Playoff===
+{{main|2026–27 College Football Playoff}}
+
+====Playoff participants==== 
+{|class="wikitable sortable" style="text-align: center;"
+!rowspan=2|Team
+!rowspan=2|Conference
+!rowspan=2|{{tooltip|Record|Wins–losses (conference wins–conference losses)}}
+!rowspan=2|Qualification method{{efn|The highest-ranked team in each of the [[Power Four conferences]] (P4) received an automatic bid, listed as "Automatic P4 bid". The highest-ranked team from any of the [[Group of Six conferences]] (G6) received an automatic bid, listed as "Automatic G6 bid". All other teams qualified as at-large selections.}}
+!colspan=3|College Football Playoff
+|-
+!data-sort-type="number" |Appearance
+!Last bid
+!Result of last appearance
+|-
+|[[2026 Boise State Broncos football team|Boise State]] || [[Pac-12 Conference]] || 11–2 (6–1) || Automatic G6 bid || 2nd || [[2024 Boise State Broncos football team|2024]] || Lost to [[2024 Penn State Nittany Lions football team|Penn State]] in the [[2024 Fiesta Bowl (December)|quarterfinals]]
+|-
+|[[2026 BYU Cougars football team|BYU]] || [[Big 12 Conference]] || 10–2 (7–2) || At-large || colspan=3|''First appearance''
+|-
+|[[2026 Georgia Bulldogs football team|Georgia]] || [[Southeastern Conference]] || 12–1 (8–1) || rowspan=2|Automatic P4 bid || 6th || [[2025 Georgia Bulldogs football team|2025]] || Lost to [[2025 Ole Miss Rebels football team|Ole Miss]] in the [[2026 Sugar Bowl|quarterfinals]]
+|-
+|[[2026 Indiana Hoosiers football team|Indiana]] || [[Big Ten Conference]] || 11–2 (7–2) || 3rd || [[2025 Indiana Hoosiers football team|2025]] || '''Defeated [[2025 Miami Hurricanes football team|Miami (FL)]] in the [[2026 College Football Playoff National Championship|National Championship]]'''
+|-
+|[[2026 Iowa Hawkeyes football team|Iowa]] || Big Ten Conference || 10–2 (7–2) || rowspan=6|At-large || colspan=3|''First appearance''
+|-
+|[[2026 Miami Hurricanes football team|Miami (FL)]] || [[Atlantic Coast Conference]] || 11–2 (9–0) || 2nd || [[2025 Miami Hurricanes football team|2025]] || Lost to [[2025 Indiana Hoosiers football team|Indiana]] in the [[2026 College Football Playoff National Championship|National Championship]]
+|-
+|[[2026 Notre Dame Fighting Irish football team|Notre Dame]] || [[NCAA Division I FBS independent schools|Independent]] || 11–1 || 4th || [[2024 Notre Dame Fighting Irish football team|2024]] || Lost to [[2024 Ohio State Buckeyes football team|Ohio State]] in the [[2025 College Football Playoff National Championship|National Championship]]
+|-
+|[[2026 Tennessee Volunteers football team|Tennessee]] || Southeastern Conference || 10–2 (7–2) || 2nd || [[2024 Tennessee Volunteers football team|2024]] || Lost to [[2024 Ohio State Buckeyes football team|Ohio State]] in the [[2024–25 College Football Playoff#Tennessee at Ohio State|first round]]
+|-
+|[[2026 Texas Longhorns football team|Texas]] || Southeastern Conference || 10–3 (7–2) || 3rd || [[2024 Texas Longhorns football team|2024]] || Lost to [[2024 Ohio State Buckeyes football team|Ohio State]] in the [[2025 Cotton Bowl Classic (January)|semifinals]]
+|-
+|[[2026 Texas Tech Red Raiders football team|Texas Tech]] || Big 12 Conference || 11–2 (8–1) || 2nd || [[2025 Texas Tech Red Raiders football team|2025]] || Lost to [[2025 Oregon Ducks football team|Oregon]] in the [[2026 Orange Bowl|quarterfinals]]
+|-
+|[[2026 Utah Utes football team|Utah]] || Big 12 Conference || 13–0 (9–0) || rowspan=2|Automatic P4 bid || colspan=3 rowspan=2|''First appearance''
+|-
+|[[2026 Wake Forest Demon Deacons football team|Wake Forest]] || Atlantic Coast Conference || 12–1 (8–1)
+|}
+
+====CFP bracket==== 
+This will be the third year under the expanded College Football Playoff format. Under changes applied this year, the four power conference champions will receiver automatic bids, with the highest ranked Group of 6 team receiving an automatic bid as well, regardless of whether or not they won their conference. The top four seeds will receive first-round byes, even if they are not conference champions.<ref>{{Cite web |title=How the 12-team College Football Playoff will work: Teams, schedule, bids |url=https://www.ncaa.com/news/football/article/2024-02-20/how-12-team-college-football-playoff-will-work-teams-schedule-bids |access-date=July 3, 2024 |website=www.ncaa.com |archive-url=https://web.archive.org/web/20240629181356/https://www.ncaa.com/news/football/article/2024-02-20/how-12-team-college-football-playoff-will-work-teams-schedule-bids |archive-date=June 29, 2024 |url-status=live}}</ref> During the season, it was also announced that this would be the last year with a 12-team playoff as a 24-team expansion was agreed beginning in 2027, with conference championship games also making way.<ref>{{cite news |last1=Dinich |first1=Heather |title=CFP 24-team format: What you need to know about the new playoff |url=https://www.espn.com/college-football/story/_/id/50433738/cfp-playoff-24-team-format-faq |access-date=November 11, 2026 |work=ESPN |date=November 9, 2026 |language=en}}</ref>
+
+{{#section-h:2026–27 College Football Playoff|Bracket}}
+
+[[File:Allegiant Stadium.jpg|thumb|[[Allegiant Stadium]] in [[Paradise, Nevada]], the site of the College Football Playoff National Championship.]]
+
+{{Location map+|USA|width=400|float=right|caption=Locations of the playoff games: campus site first round games (red), quarterfinals (orange), semifinals (yellow), and the national championship (green)|places=
+{{Location map~|USA|mark=orange pog.svg|lat_deg=33.528|lon_deg=-112.263|position=right|background=|label=Fiesta Bowl|link=State Farm Stadium}}
+{{Location map~|USA|mark=orange pog.svg|lat_deg=33.4520|lon_deg=-84.2400|position=right|background=|label=Peach Bowl|link=Mercedes-Benz Stadium}}
+{{Location map~|USA|mark=orange pog.svg|lat_deg=34.161|lon_deg=-118.168|position=bottom|background=|label=Rose Bowl|link=Rose Bowl (stadium)}}
+{{Location map~|USA|mark=orange pog.svg|lat_deg=32.4452|lon_deg=-97.534|position=left|background=|label=Cotton Bowl|link=AT&T Stadium}}
+{{Location map~|USA|mark=yellow pog.svg|lat_deg=29.573|lon_deg=-90.452|position=right|background=|label=Sugar Bowl|link=Caesars Superdome}}
+{{Location map~|USA|mark=yellow pog.svg|lat_deg=25.5729|lon_deg=-80.1420|position=left|background=|label=Orange Bowl|link=Hard Rock Stadium}}
+{{Location map~|USA|mark=green pog.svg|lat_deg= 36.090556|lon_deg=-115.183889|position=top|background=|label=National Championship|link=Allegiant Stadium}}
+}}
+
+====College Football Playoff games====
+Winners are listed in '''boldface'''.
+
+After the completion of the regular season and conference championship games, five teams had secured CFP berths: ACC champion ([[2026 Wake Forest Demon Deacons football team|Wake Forest]]), Big Ten champion ([[2026 Indiana Hoosiers football team|Indiana]]), Big 12 champion ([[2026 Utah Utes football team|Utah]]), Pac-12 champion ([[2026 Boise State Broncos football team|Boise State]] and SEC champion ([[2026 Georgia Bulldogs football team|Georgia]]), and Independent ([[2026 Notre Dame Fighting Irish football team|Notre Dame]]), who qualified as the highest-ranked CFP non-AQ.
+
+{| class="wikitable"
+! Bowl Game || Date || Visitor ||Home|| Score || TV
+|-
+| Non-bowl game (First round) ([[Provo, Utah|Provo, UT]] – Campus site) || December 18 ||No. 9 Indiana ||No. 8 BYU|| || [[ESPN College Football|ESPN]]
+|-
+| Non-bowl game (First round) ([[Knoxville, Tennessee|Knoxville, TN]] – Campus site) || rowspan=3|December 19 ||No. 11 Iowa||No. 6 Tennessee ||  || [[College Football on ABC|ABC]]/[[ESPN College Football|ESPN]]
+|-
+| Non-bowl game (First round) ([[Austin, Texas|Austin, TX]] – Campus site) ||(12) Boise State ||No. 5 Texas || || rowspan=4|[[College Football on TNT Sports|TNT/TruTV/TBS]]
+|-
+| Non-bowl game (First round) ([[Miami Gardens, Florida|Miami Gardens, FL]] – Campus site) ||No. 10 Texas Tech ||No. 7 Miami (FL) ||
+|-
+|[[2026 Fiesta Bowl (December)|Vrbo Fiesta Bowl]] (Quarterfinals) ([[Glendale, Arizona|Glendale, AZ]]) || December 30 || || No. 2 Utah
+|-
+|[[2027 Cotton Bowl Classic|Cotton Bowl Classic]] (Quarterfinals) ([[Arlington, Texas|Arlington, TX]]) || rowspan=3|January 1 || || No. 3 Notre Dame || 
+|-
+|[[2027 Peach Bowl|Chick-fil-A Peach Bowl]] (Quarterfinals) ([[Atlanta|Atlanta, GA]]) ||  || No. 1 Georgia || || ABC/ESPN
+|-
+|[[2027 Rose Bowl|Rose Bowl Game presented by Prudential]] (Quarterfinals) ([[Pasadena, California|Pasadena, CA]]) || || No. 4 Wake Forest || || ESPN
+|-
+|[[2027 Orange Bowl|Capital One Orange Bowl]] (Semifinals) ([[Miami Gardens, Florida|Miami Gardens, FL]]) || January 14|| || || || TNT/TruTV/TBS 
+|-
+|[[2027 Sugar Bowl|Allstate Sugar Bowl]] (Semifinals) ([[New Orleans|New Orleans, LA]]) || January 15 || || || || rowspan=2|ABC/ESPN
+|-
+|[[2027 College Football Playoff National Championship|College Football Playoff National Championship Game]] (Championship) ([[Las Vegas, NV]]) || January 25 || || ||
+|}
+
+===Bowl games===
+{{main|2026–27 NCAA football bowl games}}
+
+Normally, a team is required to have a .500 minimum [[winning percentage]] during the regular season to become [[bowl-eligible]] (six wins for an 11 or 12 game schedule and seven wins for a 13-game schedule). If there are not enough winning teams to fulfill all open bowl slots, teams with losing records may be chosen to fill available bowl slots. Additionally, on the rare occasion in which a conference champion does not meet eligibility requirements, they are usually still chosen for bowl games via [[Bids to college bowl games|tie-ins]] for their conference.
+
+====Non-CFP bowl games====
+Winners are listed in '''boldface'''.
+
+The 2026–27 bowl season will have three fewer games than the previous year, as the [[LA Bowl]],<ref>{{cite news |url=https://www.cbssports.com/college-football/news/la-bowl-washington-vs-boise-state-bowl-season-games-canceled/ |title=Bowl Season in Trouble? LA Bowl Will Fold After Saturday's Washington vs. Boise State Matchup, Per Report |first=Robby |last=Kalland |website=[[CBS Sports]] |date=December 11, 2025 |accessdate=February 16, 2025 |archive-url=https://web.archive.org/web/20251211160632/https://www.cbssports.com/college-football/news/la-bowl-washington-vs-boise-state-bowl-season-games-canceled/ |archive-date=December 11, 2025 |url-status=live}}</ref> [[GameAbove Sports Bowl]]<ref>{{cite web |first=Brett |last=McMurphy |date=February 10, 2026 |url=https://www.on3.com/news/detroits-bowl-game-canceled-after-29-years/ |title=Detroit's Bowl Game Canceled After 29 Years |work=On3 |access-date=February 17, 2026}}</ref> and the [[Bahamas Bowl]] will no longer be played.
+
+=====New bowls=====
+Two completely new bowls are planned to debut during the 2026–27 bowl season. A third bowl is set to return after a decade-long hiatus.
+* The [[Puerto Rico Bowl]] ([[Bayamón, Puerto Rico]]) will be playing in December, for the first time.
+* The [[San Juan Bowl]] ([[San Juan, Puerto Rico]]) will be playing in December, for the first time.
+* The [[Poinsettia Bowl]] ([[San Diego|San Diego, California]]) will return to being played in December after an absence of 10 years.
+
+====Non-CFP bowl schedules====
+The bowl games that are not part of the College Football Playoff are:<ref>{{cite web |first=Scott |last=Dochterman |date=December 26, 2024 |url=https://www.nytimes.com/athletic/6016898/2024/12/26/college-football-bowl-season-ratings-money/ |title=What's Next for the Bowls? How the Non-Playoff Postseason Is Bracing for the Future |work=The Athletic |archive-url=https://web.archive.org/web/20250326060154/https://www.nytimes.com/athletic/6016898/2024/12/26/college-football-bowl-season-ratings-money/ |archive-date=March 26, 2025 |url-status=live |access-date=April 3, 2025}}</ref>
+
+{| class="wikitable"
+! Bowl Game || Date || Visitor || Home || Score || TV
+|-
+| [[2026 Salute to Veterans Bowl|Salute to Veterans Bowl]] ([[Montgomery, Alabama|Montgomery, AL]]) || rowspan=2|December 15 || [[2026 Kennesaw State Owls football team|Kennesaw State]]|| [[2026 Tulsa Golden Hurricane football team|Tulsa]]|| || rowspan=2|[[ESPN College Football|ESPN]]
+|-
+| [[2026 Frisco Football Classic|Frisco Football Classic]] ([[Frisco, Texas|Frisco, TX]]) || [[2026 North Texas Mean Green football team|North Texas]]|| [[2026 Buffalo Bulls football team|Buffalo]]||
+|-
+| [[2026 San Juan Bowl|San Juan Bowl]] ([[San Juan, Puerto Rico|San Juan, PR]]) || December 16 || [[2026 Fresno State Bulldogs football team|Fresno State]]|| [[2026 South Alabama Jaguars football team|South Alabama]]|| ||[[College Football on CBS Sports|CBSSN]]
+|-
+| [[2026 Boca Raton Bowl|Boca Raton Bowl]] ([[Boca Raton, Florida|Boca Raton, FL]])|| rowspan=2| December 18 || [[2026 UConn Huskies football team|UConn]]|| [[2026 Florida Atlantic Owls football team|Florida Atlantic]]|| || rowspan=10|ESPN 
+|-
+| [[2026 Gasparilla Bowl|Gasparilla Bowl]] ([[Tampa, Florida|Tampa, FL]]) || [[2026 Cincinnati Bearcats football team|Cincinnati]]|| No. 13 [[2026 Alabama Crimson Tide football team|Alabama]]||
+|-
+| [[2026 Myrtle Beach Bowl|Myrtle Beach Bowl]] ([[Conway, South Carolina|Conway, SC]])|| rowspan=2| December 21|| [[2026 Appalachian State Mountaineers football team|Appalachian State]] || [[2026 Middle Tennessee Blue Raiders football team|Middle Tennessee]]  || 
+|-\
+| [[2026 Famous Idaho Potato Bowl|Famous Idaho Potato Bowl]] ([[Boise, Idaho|Boise, ID]]) || [[2026 Western Michigan Broncos football team|Western Michigan]]|| [[2026 Texas State Bobcats football team|Texas State]]||
+|-
+| [[2026 Puerto Rico Bowl|Puerto Rico Bowl]] ([[Bayamón, Puerto Rico|Bayamón, PR]]) || rowspan=3|December 22 || [[2026 Miami RedHawks football team|Miami (OH)]] || [[2026 Delaware Fightin' Blue Hens football team|Delaware]] || 
+|-
+| [[2026 Cure Bowl|Cure Bowl]] ([[Orlando, Florida|Orlando, FL]])|| [[2026 Toledo Rockets football team|Toledo]]|| [[2026 Georgia Southern Eagles football team|Georgia Southern]]||
+|-
+| [[2026 Independence Bowl|Independence Bowl]] ([[Shreveport, Louisiana|Shreveport, LA]]) || [[2026 Arizona State Sun Devils football team|Arizona State]]|| No. 22 [[2026 Washington Huskies football team|Washington]]||
+|-
+| [[2026 New Orleans Bowl|R+L Carriers New Orleans Bowl]] ([[New Orleans|New Orleans, LA]]) || rowspan=4|December 23  || [[2026 Louisiana Ragin' Cajuns football team|Louisiana]]|| [[2026 Jacksonville State Gamecocks football team|Jacksonville State]]||
+|-
+| [[2026 Armed Forces Bowl (December)|Bell Helicopters Armed Forces Bowl]] ([[Fort Worth, Texas|Fort Worth, TX]]) || [[2026 UTSA Roadrunners football team|UTSA]]|| [[2026 Air Force Falcons football team|Air Force]]||
+|-
+| [[2026 Frisco Bowl|Frisco Bowl]] (Frisco, TX) || [[2026 Liberty Flames football team|Liberty]]|| [[2026 New Mexico Lobos football team|New Mexico]]||
+|-
+| [[2026 Poinsettia Bowl|Poinsettia Bowl]] (San Diego, CA) || [[2026 Stanford Cardinal football team|Stanford]]|| [[2026 Oregon State Beavers football team|Oregon State]]|| || [[CW College Football|The CW]]
+|-
+| [[2026 New Mexico Bowl|New Mexico Bowl]] ([[Albuquerque, New Mexico|Albuquerque, NM]]) || rowspan=2|December 24 || [[2026 Wyoming Cowboys football team|Wyoming]]|| [[2026 Tulane Green Wave football team|Tulane]]|| || rowspan=2|ESPN
+|-
+| [[2026 Hawaii Bowl|Sheraton Hawai{{okina}}i Bowl]] ([[Honolulu|Honolulu, HI]])|| [[2026 San Diego State Aztecs football team|San Diego State]]|| [[2026 UNLV Rebels football team|UNLV]] || 
+|-
+| [[2026 Pinstripe Bowl|Pinstripe Bowl]] ([[The Bronx|Bronx, NY]]) || rowspan=5|December 26 || [[2026 Virginia Cavaliers football team|Virginia]]|| [[2026 Northwestern Wildcats football team|Northwestern]]|| || [[College Football on ABC|ABC]]
+|-
+| [[2026 Fenway Bowl|Fenway Bowl]] ([[Boston|Boston, MA]]) || [[2026 James Madison Dukes football team|James Madison]]|| [[2026 Pittsburgh Panthers football team|Pittsburgh]]|| || ESPN
+|-
+| [[2026 Duke's Mayo Bowl (December)|Duke’s Mayo Bowl]] ([[Charlotte, North Carolina|Charlotte, NC]]) || [[2026 Illinois Fighting Illini football team|Illinois]]|| [[2026 North Carolina Tar Heels football team|North Carolina]]|| || ABC
+|-
+| [[2026 68 Ventures Bowl|68 Ventures Bowl]] ([[Mobile, Alabama|Mobile, AL]]) || [[2026 Marshall Thundering Herd football team|Marshall]]|| [[2026 Central Michigan Chippewas football team|Central Michigan]]|| || ESPN
+|-
+| [[2026 Cactus Bowl|Cactus Bowl]] ([[Tempe, Arizona|Tempe, AZ]]) || [[2026 Minnesota Golden Gophers football team|Minnesota]]|| [[2026 UCF Knights football team|UCF]]|| || ABC
+|-
+| [[2026 Military Bowl|Military Bowl]] ([[Annapolis, Maryland|Annapolis, MD]])|| rowspan=2|December 28 || [[2026 Army Black Knights football team|Army]]|| [[2026 Virginia Tech Hokies football team|Virginia Tech]]|| || ESPN
+|-
+| [[2026 Holiday Bowl (December)|Holiday Bowl]] ([[San Diego|San Diego, CA]]) || [[2026 Duke Blue Devils football team|Duke]]|| No. 16 [[2026 Arizona Wildcats football team|Arizona]]|| || [[CW College Football|The CW]]
+|-
+| [[2026 Birmingham Bowl|Birmingham Bowl]] ([[Birmingham, Alabama|Birmingham, AL]]) || rowspan=3|December 29 || [[2026 East Carolina Pirates football team|East Carolina]]|| [[2026 South Carolina Gamecocks football team|South Carolina]]|| || rowspan=6|ESPN
+|-
+| [[2026 Pop-Tarts Bowl|Pop-Tarts Bowl]] (Orlando, FL) || [[2026 Oklahoma State Cowboys football team|Oklahoma State]]|| [[2026 Clemson Tigers football team|Clemson]]||
+|-
+| [[2026 Alamo Bowl|Valero Alamo Bowl]] ([[San Antonio|San Antonio, TX]]) || No. 18 [[2026 Houston Cougars football team|Houston]]|| No. 17 [[2026 Oregon Ducks football team|Oregon]]||
+|-
+| [[2026 Gator Bowl|Taxslayer Gator Bowl]] ([[Jacksonville, Florida|Jacksonville, FL]]) || rowspan="2" |December 30 || [[2026 Louisville Cardinals football team|Louisville]]|| No. 23 [[2026 Auburn Tigers football team|Auburn]]||
+|-
+| [[2026 Music City Bowl|Liberty Mutual Music City Bowl]] ([[Nashville, Tennessee|Nashville, TN]]) || [[2026 Penn State Nittany Lions football team|Penn State]]|| No. 24 [[2026 Kentucky Wildcats football team|Kentucky]]||
+|-
+| [[2026 ReliaQuest Bowl| ReliaQuest Bowl]] (Tampa, FL)|| rowspan=4| December 31 || No. 19 [[2026 Florida Gators football team|Florida]]|| [[2026 Nebraska Cornhuskers football team|Nebraska]]||
+|-
+| [[2026 Sun Bowl|Tony the Tiger Sun Bowl]] ([[El Paso, Texas|El Paso, TX]]) || [[2026 SMU Mustangs football team|SMU]]|| No. 15 [[2026 UCLA Bruins football team|UCLA]]|| || [[College Football on CBS Sports|CBS]]
+|-
+| [[2026 Las Vegas Bowl|SRS Distribution Las Vegas Bowl]] ([[Paradise, Nevada|Paradise, NV]]) || No. 12 [[2026 USC Trojans football team|USC]]|| No. 21 [[2026 Ole Miss Rebels football team|Ole Miss]]|| || rowspan="2"| ESPN
+|-
+| [[2026 Texas Bowl|Texas Bowl]] ([[Houston|Houston, TX]]) || [[2026 Baylor Bears football team|Baylor]]|| [[2026 Missouri Tigers football team|Missouri]]||
+|-
+| [[2027 Citrus Bowl|Citrus Bowl]] (Orlando, FL) || rowspan=4 | January 2  || No. 14 [[2026 Oklahoma Sooners football team|Oklahoma]]|| No. 25 [[2026 Wisconsin Badgers football team|Wisconsin]]|| || rowspan=3 | ABC
+|-
+| [[2027 First Responder Bowl|First Responder Bowl]] ([[Dallas|Dallas, TX]]) || [[2026 Memphis Tigers football team|Memphis]]|| [[2026 Louisiana Tech Bulldogs football team|Louisiana Tech]]||
+|-
+| [[2027 Liberty Bowl|AutoZone Liberty Bowl]] ([[Memphis, Tennessee|Memphis, TN]]) || [[2026 Iowa State Cyclones football team|Iowa State]]|| [[2026 LSU Tigers football team|LSU]]||
+|-
+| [[2027 Arizona Bowl|Arizona Bowl]] ([[Tucson, Arizona|Tucson, AZ]]) || [[2026 Ohio Bobcats football team|Ohio]]|| [[2026 North Dakota State Bison football team|North Dakota State]]|| || [[CW College Football|The CW]]
+|-
+|}
+
+{{notelist|group=noncfp}}
+
+===Bowl Challenge Cup standings=== 
+{{see also|Bowl Challenge Cup}}
+CFP bowl games are denoted in '''bold''' type. First-round CFP playoff games are included, and denoted as '''CFP1'''.
+
+{| class="wikitable sortable" style="text-align:center; font-size: 95%;"
+! rowspan=2|Conference
+! colspan=3|Games
+! rowspan=2|Wins–losses ([[Winning percentage|pct.]])
+! colspan=3|Bowls
+|-
+! CFP
+! Other
+! Total
+! class=unsortable|Won
+! class=unsortable|Lost
+! class=unsortable|Remaining
+|-
+| ACC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Clemson, Duke, Louisville, Miami (FL), North Carolina, Pittsburgh, SMU, Stanford, Virginia, Virginia Tech, Wake Forest to play-->
+|-
+| American || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Army, East Carolina, Florida Atlantic, Memphis, North Texas, South Florida, Tulane, Tulsa, UAB, UTSA to play-->
+|-
+| Big 12 || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Arizona, Arizona State, Baylor, BYU, Cincinnati, Houston, Iowa State, Oklahoma State, Texas Tech, UCF, Utah to play-->
+|-
+| Big Ten || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!-- Illinois, Indiana, Iowa, Minnesota, Nebraska, Northwestern, Oregon, Penn State, UCLA, USC, Washington, Wisconsin to play-->
+|-
+| CUSA || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Delaware, Jacksonville State, Kennesaw State, Liberty, Middle Tennessee to play-->
+|-
+| MAC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Buffalo, Central Michigan, Miami (OH), Ohio, Toledo, Western Michigan to play-->
+|-
+| Mountain West || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Air Force, New Mexico, North Dakota State, UNLV, Wyoming to play-->
+|-
+| Pac-12 || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Boise State, Fresno State, Oregon State, San Diego State, Texas State to play-->
+|-
+| SEC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Alabama, Auburn, Florida, Georgia, Kentucky, LSU, Missouri, Oklahoma, Ole Miss, South Carolina, Tennessee, Texas to play-->
+|-
+| Sun Belt || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Appalachian State, Georgia Southern, James Madison, Louisiana, Louisiana Tech, Marshall, South Alabama to play-->
+|-
+| Independent ||  || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost-->
+| <!--Notre Dame, UConn to play-->
+|}
+{{Clear}}
+
+Berths to be determined:
+
+Notes:
+* As the playoff progresses, additional CFP berths will be added to this table.
+
+===All-star games===
+
+===Selection of teams===
+The below lists of teams are based on team records as published by the [[NCAA]] and [[bowl eligibility]] criteria. There are a total of 84 postseason berths available.
+
+====Bowl-eligible teams (88)====
+*[[2026 Atlantic Coast Conference football season|ACC]] (11): [[2026 Clemson Tigers football team|Clemson]], [[2026 Duke Blue Devils football team|Duke]], [[2026 Louisville Cardinals football team|Louisville]], [[2026 Miami Hurricanes football team|Miami (FL)]], [[2026 North Carolina Tar Heels football team|North Carolina]], [[2026 Pittsburgh Panthers football team|Pittsburgh]], [[2026 SMU Mustangs football team|SMU]], [[2026 Stanford Cardinal football team|Stanford]],{{efn|group=BowlE|name=Pac|Former Pac-12 teams were considered for bowls with Pac-12 tie-ins instead of their current conference for 2026.}} [[2026 Virginia Cavaliers football team|Virginia]], [[2026 Virginia Tech Hokies football team|Virginia Tech]], [[2026 Wake Forest Demon Deacons football team |Wake Forest]]
+*[[2026 American Conference football season|American]] (10): [[2026 Army Black Knights football team|Army]], [[2026 East Carolina Pirates football team|East Carolina]], [[2026 Florida Atlantic Owls football team|Florida Atlantic]], [[2026 Memphis Tigers football team|Memphis]], [[2026 North Texas Mean Green football team|North Texas]], [[2026 South Florida Bulls football team|South Florida]], [[2026 Tulane Green Wave football team|Tulane]], [[2026 Tulsa Golden Hurricane football team|Tulsa]], [[2026 UAB Blazers football team|UAB]], [[2026 UTSA Roadrunners football team|UTSA]]
+*[[2026 Big Ten Conference football season|Big Ten]] (14): [[2026 Illinois Fighting Illini football team|Illinois]], [[2026 Indiana Hoosiers football team|Indiana]], [[2026 Iowa Hawkeyes football team|Iowa]], [[2026 Michigan Wolverines football team|Michigan]]{{efn|group=BowlE|Michigan opted out of its bowl game, but was still bowl-eligible.}}, [[2026 Minnesota Golden Gophers football team|Minnesota]], [[2026 Nebraska Cornhuskers football team|Nebraska]], [[2026 Northwestern Wildcats football team|Northwestern]], [[2026 Ohio State Buckeyes football team|Ohio State]],{{efn|group=BowlE|Ohio State opted out of its bowl game, but was still bowl-eligible.}} [[2026 Oregon Ducks football team|Oregon]],{{efn|group=BowlE|name=Pac}} [[2026 Penn State Nittany Lions football team|Penn State]], [[2026 UCLA Bruins football team|UCLA]],{{efn|group=BowlE|name=Pac}} [[2026 USC Trojans football team|USC]],{{efn|group=BowlE|name=Pac}} [[2026 Washington Huskies football team|Washington]],{{efn|group=BowlE|name=Pac}} [[2026 Wisconsin Badgers football team|Wisconsin]]
+*[[2026 Big 12 Conference football season|Big 12]] (11): [[2026 Arizona Wildcats football team|Arizona]],{{efn|group=BowlE|name=Pac}} [[2026 Arizona State Sun Devils football team|Arizona State]],{{efn|group=BowlE|name=Pac}} [[2026 Baylor Bears football team|Baylor]], [[2026 BYU Cougars football team|BYU]], [[2026 Cincinnati Bearcats football team|Cincinnati]], [[2026 Houston Cougars football team|Houston]], [[2026 Iowa State Cyclones football team|Iowa State]], [[2026 Oklahoma State Cowboys football team|Oklahoma State]], [[2026 Texas Tech Red Raiders football team|Texas Tech]], [[2026 UCF Knights football team|UCF]], [[2026 Utah Utes football team|Utah]]{{efn|group=BowlE|name=Pac}}
+*[[2026 Conference USA football season|CUSA]] (5): [[2026 Delaware Fightin' Blue Hens football team|Delaware]], [[2026 Jacksonville State Gamecocks football team|Jacksonville State]], [[2026 Kennesaw State Owls football team|Kennesaw State]], [[2026 Liberty Flames football team|Liberty]], [[2026 Middle Tennessee Blue Raiders football team|Middle Tennessee]]
+*[[2026 Mid-American Conference football season|MAC]] (6): [[2026 Buffalo Bulls football team|Buffalo]], [[2026 Central Michigan Chippewas football team|Central Michigan]], [[2026 Miami RedHawks football team|Miami (OH)]], [[2026 Ohio Bobcats football team|Ohio]], [[2026 Toledo Rockets football team|Toledo]], [[2026 Western Michigan Broncos football team|Western Michigan]]
+*[[2026 Mountain West Conference football season|Mountain West]] (5): [[2026 Air Force Falcons football team|Air Force]], [[2026 New Mexico Lobos football team|New Mexico]], [[2026 North Dakota State Bison football team|North Dakota State]], [[2026 UNLV Rebels football team|UNLV]], [[2026 Wyoming Cowboys football team|Wyoming]]
+*[[2026 Pac-12 Conference football season|Pac-12]] (5): [[2026 Boise State Broncos football team|Boise State]], [[2026 Fresno State Bulldogs football team|Fresno State]], [[2026 Oregon State Beavers football team|Oregon State]], [[2026 San Diego State Aztecs football team|San Diego State]],{{efn|group=BowlE|Although San Diego State was 6–7 after the Pac-12 championship game, it remained bowl-eligible. Under NCAA rules, the result of a conference championship game does not affect bowl eligibility.}} [[2026 Texas State Bobcats football team|Texas State]]
+*[[2026 Southeastern Conference football season|SEC]] (12): [[2026 Alabama Crimson Tide football team|Alabama]], [[2026 Auburn Tigers football team|Auburn]], [[2026 Florida Gators football team|Florida]], [[2026 Georgia Bulldogs football team|Georgia]], [[2026 Kentucky Wildcats football team|Kentucky]], [[2026 LSU Tigers football team|LSU]], [[2026 Missouri Tigers football team|Missouri]], [[2026 Oklahoma Sooners football team|Oklahoma]], [[2026 Ole Miss Rebels football team|Ole Miss]], [[2026 South Carolina Gamecocks football team|South Carolina]], [[2026 Tennessee Volunteers football team|Tennessee]], [[2026 Texas Longhorns football team|Texas]]
+*[[2026 Sun Belt Conference football season|SBC]] (7): [[2026 Appalachian State Mountaineers football team|Appalachian State]], [[2026 Georgia Southern Eagles football team|Georgia Southern]], [[2026 James Madison Dukes football team|James Madison]], [[2026 Louisiana Ragin' Cajuns football team|Louisiana]], [[2026 Louisiana Tech Bulldogs football team|Louisiana Tech]], [[2026 Marshall Thundering Herd football team|Marshall]], [[2026 South Alabama Jaguars football team|South Alabama]]
+*[[NCAA Division I FBS independent schools|Independent]] (2): [[2026 Notre Dame Fighting Irish football team|Notre Dame]], [[2026 UConn Huskies football team|UConn]]
+
+====Teams declining a bowl invitation (2)==== 
+''(as of December 6, 2026)''
+* [[2026 Big Ten Conference football season|Big Ten]] (2): [[2026 Michigan Wolverines football team|Michigan]]<ref>https://mgoblue.com/news/2026/12/6/michigan-announces-change-in-football-leadership-launches-national-coaching-search-and-informs-big-ten-of-decision-to-withdraw-from-bowl-consideration</ref>, [[2026 Ohio State Buckeyes football team|Ohio State]]<ref>https://ohiostatebuckeyes.com/news/2026/12/4/football-ohio-states-victory-over-michigan-closes-2026-season</ref>
+
+====Bowl-eligible teams that did not receive an invitation (2)==== 
+''(as of December 6, 2026)''
+*[[2026 American Conference football season|American]] (2): [[2026 South Florida Bulls football team|South Florida]], [[2026 UAB Blazers football team|UAB]]
+
+====Bowl-ineligible teams (50)====
+*[[2026 Atlantic Coast Conference football season|ACC]] (6): [[2026 Boston College Eagles football team|Boston College]], [[2026 California Golden Bears football team|California]], [[2026 Florida State Seminoles football team|Florida State]], [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]], [[2026 NC State Wolfpack football team|NC State]], [[2026 Syracuse Orange football team|Syracuse]]
+*[[2026 American Conference football season|American]] (4): [[2026 Charlotte 49ers football team|Charlotte]], [[2026 Navy Midshipmen football team|Navy]]{{efn|Since the [[Army–Navy Game]] does not take place until after the bowl selection date, Navy became bowl ineligible with six losses.}}, [[2026 Rice Owls football team|Rice]], [[2026 Temple Owls football team|Temple]]
+*[[2026 Big Ten Conference football season|Big Ten]] (4): [[2026 Maryland Terrapins football team|Maryland]], [[2026 Michigan State Spartans football team|Michigan State]], [[2026 Purdue Boilermakers football team|Purdue]], [[2026 Rutgers Scarlet Knights football team|Rutgers]]
+*[[2026 Big 12 Conference football season|Big 12]] (5): [[2026 Colorado Buffaloes football team|Colorado]], [[2026 Kansas Jayhawks football team|Kansas]], [[2026 Kansas State Wildcats football team|Kansas State]], [[2026 TCU Horned Frogs football team|TCU]], [[2026 West Virginia Mountaineers football team|West Virginia]]
+*[[2026 Conference USA football season|CUSA]] (5): [[2026 FIU Panthers football team|FIU]], [[2026 Missouri State Bears football team|Missouri State]], [[2026 New Mexico State Aggies football team|New Mexico State]], [[2026 Sam Houston Bearkats football team|Sam Houston]], [[2026 Western Kentucky Hilltoppers football team|Western Kentucky]]
+*[[2026 Mid-American Conference football season|MAC]] (7): [[2026 Akron Zips football team|Akron]], [[2026 Ball State Cardinals football team|Ball State]], [[2026 Bowling Green Falcons football team|Bowling Green]], [[2026 Eastern Michigan Eagles football team|Eastern Michigan]], [[2026 Kent State Golden Flashes football team|Kent State]], [[2026 Sacramento State Hornets football team|Sacramento State]], [[2026 UMass Minutemen football team|UMass]]{{efn|As two of UMass' wins were against FCS opponents (Sacred Heart and Stonehill), the Minutemen needed seven wins to be bowl-eligible and became bowl-ineligible with their sixth loss.}}
+*[[2026 Mountain West Conference football season|Mountain West]] (5): [[2026 Hawaii Rainbow Warriors football team|Hawaii]], [[2026 Nevada Wolf Pack football team|Nevada]], [[2026 Northern Illinois Huskies football team|Northern Illinois]], [[2026 San Jose State Spartans football team|San Jose State]], [[2026 UTEP Miners football team|UTEP]]
+*[[2026 Pac-12 Conference football season|Pac-12]] (3): [[2026 Colorado State Rams football team|Colorado State]], [[2026 Utah State Aggies football team|Utah State]], [[2026 Washington State Cougars football team|Washington State]]
+*[[2026 Southeastern Conference football season|SEC]] (4): [[2026 Arkansas Razorbacks football team|Arkansas]], [[2026 Mississippi State Bulldogs football team|Mississippi State]], [[2026 Texas A&M Aggies football team|Texas A&M]], [[2026 Vanderbilt Commodores football team|Vanderbilt]]
+*[[2026 Sun Belt Conference football season|SBC]] (7): [[2026 Arkansas State Red Wolves football team|Arkansas State]], [[2026 Coastal Carolina Chanticleers football team|Coastal Carolina]], [[2026 Georgia State Panthers football team|Georgia State]], [[2026 Louisiana-Monroe Warhawks football team|Louisiana-Monroe]], [[2026 Old Dominion Monarchs football team|Old Dominion]], [[2026 Southern Miss Golden Eagles football team|Southern Miss]], [[2026 Troy Trojans football team|Troy]]
+
+==Awards and honors==
+''Source:''
+
+===Heisman Trophy voting===
+''The [[Heisman Trophy]] is given to the year's most outstanding player''
+
+{| class="wikitable"
+! Player !! School !! Position !! 1st !! 2nd !! 3rd !! Total
+|-
+|[[Jeremiah Smith (American football)|Jeremiah Smith ]]||[[Ohio State Buckeyes football|Ohio State]]||WR|| ||  ||  || 
+|-
+|[[Devon Dampier]]||[[Utah Utes football|Utah]]||QB|| ||  ||  || 
+|-
+|[[Gio Lopez]]||[[Wake Forest Demon Deacons football|Wake Forest]]||QB|| ||  ||  || 
+|-
+|[[Darian Mensah]]||[[Miami Hurricanes football|Miami]]||QB|| ||  ||  || 
+|-
+|}
+
+===<span class="anchor" id="Other major award winners"></span>Major award winners===
+{| class="wikitable"
+! Award !! Winner !! Position !! School
+|-
+| [[Associated Press College Football Player of the Year Award|AP Player of the Year]]
+| 
+|  
+|  
+|-
+| [[Maxwell Award]] (college football player of the year)
+|  
+| 
+|  
+|-
+| [[Walter Camp Award]] (top back)
+| [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| align="center" |WR
+| [[Ohio State Buckeyes football|Ohio State]]
+|-
+|[[Davey O'Brien Award]] (quarterback)
+|  
+| align="center" |QB
+|  
+|-
+| [[Sporting News College Football Player of the Year|SN Player of the Year]]
+|  
+|  
+|  
+|-
+| [[Johnny Unitas Golden Arm Award]] (upperclass quarterback)
+|  [[CJ Carr]] <ref>{{cite press release|url=https://www.goldenarmfoundation.com/news/cj-carr-named-2026-johnny-unitas-golden-arm-award-winner|title=CJ Carr named 2026 Johnny Unitas Golden Arm Award Winner |publisher=Golden Arm Educational Foundation |date=December 3, 2026 |access-date=December 6, 2026}}</ref> 
+| align="center" |QB
+| [[Notre Dame Fighting Irish football|Notre Dame]]
+|-
+| [[Doak Walker Award]] (running back)
+| 
+| align="center" | RB
+|
+|-
+| [[Fred Biletnikoff Award]] (wide receiver)
+|  
+| align="center" | WR
+| 
+|-
+| [[John Mackey Award]] (tight end)
+| 
+|  align="center" |TE
+| 
+|-
+| [[Rimington Trophy]] (center)
+| 
+| align="center" | [[Center (gridiron football)|C]]
+| 
+|-
+| [[Outland Trophy]] (interior lineman)
+|  
+| align="center" | [[Tackle (gridiron football position)|OT]]
+| align="center" | 
+|-
+| [[Bronko Nagurski Trophy]] (defensive player)
+| [[Colin Simmons]]<ref>{{Cite web |title=Texas' Simmons wins 2026 Bronko Nagurski Trophy |url=https://www.sportswriters.net/fwaa/news/2026/12/07/texas-simmons-wins-2026-bronko-nagurski-trophy}}</ref>
+| align="center" |[[Defensive end|DE]]
+| [[Texas Longhorns football|Texas]]
+|-
+| [[Chuck Bednarik Award]] (defensive player)
+|  
+|  
+|  
+|-
+| [[Dick Butkus Award]] (linebacker)
+|  
+|  
+|  
+|-
+| [[Lombardi Award]] (top lineman)
+|  
+|  
+|  
+|-
+| [[Lott Trophy]] (defensive impact)
+| 
+| 
+| 
+|-
+| [[Jim Thorpe Award]] (defensive back)
+|
+|
+|
+|-
+| [[Lou Groza Award]] (placekicker)
+| 
+| align="center" | PK
+|  
+|-
+| [[Ray Guy Award]] (punter)
+| 
+| align="center" |P
+|   
+|-
+| [[AFCA Coach of the Year]]
+| 
+| align=center rowspan=8| [[Head coach|HC]]
+| 
+|-
+| [[Associated Press College Football Coach of the Year Award|AP Coach of the Year]]
+|
+|
+|-
+| [[Home Depot Coach of the Year]]
+|
+|
+|-
+| [[Walter Camp Coach of the Year Award|Walter Camp Coach of the Year]]
+|
+|
+|-
+| [[Eddie Robinson Coach of the Year Award|Eddie Robinson Coach of the Year]]
+| align=center | 
+| align=center |  
+|-
+| [[Bobby Dodd Coach of the Year Award|Bobby Dodd Coach of the Year]]
+| align=center | 
+| align=center | 
+|-
+| [[George Munger Award]]
+| align=center | 
+| align=center | 
+|-
+| [[Paul "Bear" Bryant Award]]
+| align=center |
+| align=center |
+|-
+| [[AFCA Coach of the Year#Assistant Coach of the Year Award|AFCA Assistant Coach of the Year]]
+| [[Seth Wallace]]
+| align="center" | Ast. [[Head Coach|HC]] /     Ast. [[Defensive coordinator|DC]] / [[Linebackers|LB]]
+| align="center" | [[Iowa Hawkeyes football|Iowa]]
+|-
+| [[Broyles Award]]
+| 
+| align="center" | 
+| align="center" |
+|}
+
+====Other major award winners====
+{| class="wikitable"
+!Award
+!Winner
+!Position
+!School
+|-
+| [[Manning Award]]
+|
+| align=center |QB
+|  
+|-
+|[[Burlsworth Trophy]] (top player who began as walk-on)
+| [[DeSean Bishop]]
+| align="center" |RB
+| align="center" |  [[Tennessee Volunteers football|Tennessee]]
+|-
+|[[Paul Hornung Award]] (most versatile player)
+| 
+| align="center" |
+| align="center" | 
+|-
+|[[Polynesian Football Player of the Year Award]] (top Polynesian player)
+|
+| align="center" |
+| align="center" | 
+|-
+|[[Jon Cornish Trophy]] (top Canadian player)
+| 
+| align="center" | 
+| align="center" | 
+|-
+|[[William V. Campbell Trophy|Campbell Trophy]] ("academic Heisman")
+| [[Duce Robinson]]
+| align="center" | WR
+| align="center" | [[Florida State Seminoles football|Florida State]]
+|-
+|[[List of Football Academic All-America Team Members of the Year|Academic All-American of the Year]]
+| align=center |  
+| align=center |
+| align=center |
+|-
+|[[Wuerffel Trophy]] (humanitarian-athlete)
+| 
+| align="center" | 
+| align="center" |  
+|-
+|[[Joe Moore Award]]
+|
+| align="center" |
+| align="center" |
+|-
+| [[Ted Hendricks Award]]
+| 
+| align="center" | DE
+|  
+|-
+|[[Jet Award]]
+| 
+| align="center" | RS
+| 
+|-
+|[[Patrick Mannelly Award]]
+| 
+| align="center" | LS
+| 
+|}
+
+===All-Americans===
+{{Main|2026 All-America college football team}}
+
+The following players were recognized as consensus All-Americans for 2026. [[List of unanimous All-Americans in college football|Unanimous selections]] are followed by an asterisk (*).
+
+{| class="wikitable sortable"
+|+2026 Consensus All-Americans
+! Name !! Position !! Year !! University
+|-
+| || Quarterback ||  || 
+|-
+| || rowspan="2" | Running back || || 
+|-
+| ||  || 
+|-
+|  || rowspan="3" | Wide receiver ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+| || Tight end ||  || 
+|-
+| || rowspan="5" | Offensive Line ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  || rowspan="4" | Defensive line ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+| || rowspan="3" | Linebacker || ||
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+| || rowspan="4" | Defensive back || ||
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  ||  || 
+|-
+|  || Kicker ||  || 
+|-
+|  || Punter ||  ||
+|-
+| || rowspan="2" | All-purpose,<br>return specialist ||  || 
+|-
+|  ||  || 
+|-
+|}
+
+==Milestones and records==
+
+==Coaching changes==
+
+===Preseason and in-season===
+This is restricted to coaching changes taking place on or after May 1, 2026, and will include any changes announced after a team's last regularly scheduled game before its bowl game. For coaching changes that occurred earlier in 2026, see [[2025 NCAA Division I FBS football season#End of season|2025 NCAA Division I FBS end-of-season coaching coaches]].
+{|class="wikitable sortable"
+|-
+! School
+! Outgoing coach
+! Date
+! Reason
+! Contract buyout{{efn|group=coachingchange|This is the full reported buyout, but schools are not necessarily required to pay the full amount. Most coaching contracts include a [[Mitigation (law)|mitigation]] clause that applies any salary earned by a dismissed coach in a new position during the term of the existing contract, usually but not always, in college or professional football, toward the buyout amount.}} 
+! Replacement
+! Source
+|-
+|[[2026 Maryland Terrapins football team|Maryland]]
+|[[Mike Locksley]]
+|October 21, 2026
+| Fired
+|$9.7-$9.75 million
+|[[Aazaar Abdul-Rahim]] (interim)
+|<ref>{{cite web |title=Maryland Athletics, Michael Locksley Mutually Agree To Part Ways |url=https://umterps.com/news/2026/10/21/football-maryland-athletics-michael-locksley-mutually-agree-to-part-ways |access-date=October 21, 2026 |archive-url=https://web.archive.org/web/20261022013831/https://umterps.com/news/2026/10/21/football-maryland-athletics-michael-locksley-mutually-agree-to-part-ways |archive-date=October 22, 2026 |url-status=live}}</ref>
+|-
+|[[2026 NC State Wolfpack football team|NC State]]
+|[[Dave Doeren]]
+|October 24, 2026
+| Fired
+| $10.3 million
+| [[Todd Goebbel]] (interim)
+|<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/50270498/nc-state-fires-dave-doeren-amid-3-4-start-14th-season|title=NC State fires Dave Doeren amid 3-4 start in 14th season|first=David|last=Hale|date=October 24, 2026|website=espn.com}}</ref>
+|-
+| [[2026 Baylor Bears football team|Baylor]]
+| [[Dave Aranda]]
+| October 25, 2026
+| Fired
+| $12 million
+| [[Joe Klanderman]] (interim)
+| <ref>{{cite web|url=https://www.on3.com/news/dave-aranda-fired-as-baylor-head-coach/|title=Dave Aranda fired as Baylor head coach|first=Nick|last=Kosko|date=October 25, 2026|website=On3.com}}</ref>
+|-
+| [[2026 Sam Houston Bearkats football team|Sam Houston]]
+| [[Phil Longo]]
+| October 28, 2026
+| Fired
+| $1.53 million
+| [[Eric Raisbeck]]<br> [[Freddie Aughtry-Lindsay]] (interim co-head coaches)
+| <ref>{{Cite web |date=October 28, 2026 |title=Sam Houston Announces Change in Football Leadership |url=https://gobearkats.com/news/2026/10/28/sam-houston-announces-change-in-football-leadership |access-date=October 28, 2026 |website=Sam Houston |language=en}}</ref>
+|-
+| [[2026 Florida State Seminoles football team|Florida State]]
+| [[Mike Norvell]]
+| November 1, 2026
+| Fired
+| $50.3 million
+| [[Rick Stockstill]] (interim)
+| <ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/50350481/florida-state-fires-mike-norvell-amid-3-5-football-season|title=Florida State fires Mike Norvell amid 3-5 football season|first=Andrea|last=Adelson|date=November 1, 2026|accessdate=November 1, 2026|website=espn.com}}</ref>
+|-
+| [[2026 UTEP Miners football team|UTEP]]
+| [[Scotty Walden]]
+| November 16, 2026
+| Fired
+| $1-$1.5 million
+| [[Kyle Beyer]] (interim)
+| <ref>{{cite web|url=https://www.espn.com/college-football/story?id=50501672&_slug_=utep-1-9-season-fires-coach-walden-8th-straight-loss/|title=UTEP fires head coach Scotty Walden following 8th straight loss|first=Max|last=Olson|date=November 16, 2026|accessdate=November 16, 2026|website=ESPN.com}}</ref>
+|-
+| [[2026 Arkansas State Red Wolves football team|Arkansas State]]
+| [[Butch Jones]]
+| November 17, 2026
+| Fired
+| $600k-$1.5 million
+| [[Jalen Ortiz]] (interim)
+| <ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/50514281/arkansas-state-moves-butch-jones-nearly-6-seasons|title=Arkansas State fires Butch Jones, names Jalen Ortiz interim coach|date=November 17, 2026|accessdate=November 17, 2026|website=espn.com}}</ref>
+|-
+| [[2026 TCU Horned Frogs football team|TCU]]
+| [[Sonny Dykes]]
+| November 22, 2026
+| Fired
+| $20 million
+| [[Andy Avalos]] (interim)
+| <ref>{{Cite web |last=Nakos |first=Pete |date=November 22, 2026 |title=TCU fires Sonny Dykes after five seasons |url=https://www.on3.com/news/tcu-horned-frogs-football-fires-head-coach-sonny-dykes/ |access-date=November 22, 2026 |website=On3 |language=en}}</ref>
+|-
+| [[2026 Cincinnati Bearcats football team|Cincinnati]]
+| [[Scott Satterfield]]
+| November 29, 2026
+| Fired
+| $5.8 million
+| [[Nic Cardwell]] (interim, bowl)
+| <ref>{{cite press release|url=https://gobearcats.com/news/2026/11/29/cincinnati-athletics-announces-change-in-football-leadership|title=Cincinnati Athletics Announces Change in Football Leadership|date=November 29, 2026|accessdate=November 26, 2026|publisher=Cincinnati Bearcats}}</ref>
+|-
+| [[2026 UTSA Roadrunners football team|UTSA]]
+| [[Jeff Traylor]]
+| November 29, 2026
+| Hired by Baylor
+| NA
+| Jess Loepp (interim, bowl)
+|<ref name=Traylor>{{cite press release|url=https://baylorbears.com/news/2026/11/29/jeff-traylor-named-baylor-football-head-coach|title=Jeff Traylor Named Baylor Football Head Coach|date=November 29, 2026|accessdate=November 29, 2026|publisher=Baylor Bears}}</ref>
+|-
+| [[2026 New Mexico Lobos football team|New Mexico]]
+| [[Jason Eck]]
+| December 1, 2026
+| Hired by TCU
+| NA
+| [[Spence Nowinsky]] (interim, bowl)
+|<ref name=Eck>{{cite press release|url=https://gofrogs.com/news/2026/12/1/jason-eck-named-tcus-head-football-coach|title=Jason Eck Named TCU’s Head Football Coach|date=December 1, 2026|accessdate=December 1, 2026|publisher=TCU Horned Frogs}}</ref>
+|-
+| [[2026 Western Michigan Broncos football team|Western Michigan]]
+| [[Lance Taylor (American football)|Lance Taylor]]
+| December 2, 2026
+| Hired by Maryland
+| NA
+| [[Walt Bell]] (interim, bowl)
+|<ref name=Taylor>{{cite press release|url=https://umterps.com/news/2026/12/2/maryland-names-lance-taylor-head-football-coach|title=Maryland Names Lance Taylor Head Football Coach|publisher=Maryland Terrapins|date=December 2, 2026|access-date=December 2, 2026}}</ref>
+|-
+| [[2026 Florida Atlantic Owls football team|Florida Atlantic]]
+| [[Zach Kittley]]
+| December 6, 2026
+| Hired by UTSA
+| NA
+| Brett Dewhurst (interim, bowl)
+|<ref name=Kittley>{{cite press release|url=https://goutsa.com/news/2026/12/06/utsa-athletics-hires-zach-kittley-to-lead-football-program|title=UTSA Athletics hires Zach Kittley to lead football program|publisher=UTSA Roadrunners|date=December 6, 2026|access-date=December 6, 2026}}</ref>
+|}
+
+===End of season===
+The list includes coaching changes announced during the season that will not take effect until the end of the season.
+{|class="wikitable sortable"
+|-
+! School
+! Outgoing coach
+! Date
+! Reason
+! Replacement
+! Previous position
+|-
+| [[NC State Wolfpack football|NC State]]
+| [[Todd Goebbel]] (interim)
+| November 13, 2026
+| Permanent replacement
+| [[Philip Rivers]]<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/50456831/sources-philip-rivers-nc-state-deal-set-finalized|title=NC State officially hires Philip Rivers as football coach|first1=Mark|last1=Schlabach|first2=Pete|last2=Thamel|date=November 13, 2026|accessdate=November 13, 2026|website=espn.com}}</ref>
+| [[St. Michael Catholic High School (Alabama)|St. Michael Catholic HS (AL)]] head coach
+|-
+| [[Florida State Seminoles football|Florida State]]
+| [[Rick Stockstill]] (interim)
+| November 23, 2026
+| Permanent replacement
+| [[Glenn Schumann]]<ref>{{cite press release|url=https://seminoles.com/news/2026/11/23/football-glenn-schumann-named-florida-state-head-coach|title=Glenn Schumann Named Florida State Head Coach|date=November 23, 2026|accessdate=November 23, 2026|publisher=Florida State Seminoles}}</ref>
+| [[Georgia Bulldogs football|Georgia]] defensive coordinator
+|-
+| [[Eastern Michigan Eagles football|Eastern Michigan]]
+| [[Chris Creighton]]
+| November 25, 2026
+| Fired<ref>{{cite press release|url=https://emueagles.com/news/2026/11/25/eastern-michigan-announces-change-in-football-leadership|title=Eastern Michigan Announces Change in Football Leadership|date=November 25, 2026|accessdate=November 25, 2026|publisher=Eastern Michigan Eagles}}</ref>
+| [[Donte Williams]]<ref>{{cite press release|url=https://emueagles.com/feature/coachwilliams|title=Donte Williams Named EMU Head Coach|date=December 8, 2026|accessdate=December 8, 2026|publisher=Eastern Michigan Eagles}}</ref>
+| [[Georgia Bulldogs football|Georgia]] associate head coach/defensive backs coach
+|-
+| [[Akron Zips football|Akron]]
+| [[Joe Moorhead]]
+| November 27, 2026
+| Resigned<ref>{{cite web|url=https://www.usatoday.com/story/sports/ncaaf/2026/11/27/joe-moorhead-akron-football-coach-leaves-social-media/92981020007/|title=Joe Moorhead announces he’s leaving Akron football minutes after season-ending loss|first=Craig|last=Meyer|date=November 27, 2026|accessdate=November 27, 2026|website=usatoday.com}}</ref>
+| [[Tim Tyrrell]]<ref>{{cite press release|url=https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach|title=Championship Program Builder Tim Tyrrell Named Akron Football Head Coach|publisher=Akron Zips|date=November 30, 2026|access-date=November 30, 2026}}</ref>
+|[[Archbishop Hoban High School|Archbishop Hoban High School (OH)]] head coach
+|-
+| [[New Mexico State Aggies football|New Mexico State]]
+| [[Tony Sanchez (American football)|Tony Sanchez]]
+| November 29, 2026
+| Fired<ref>{{Cite web |date=November 29, 2026 |title=New Mexico State fires coach Tony Sanchez after 3 losing seasons |url=https://www.espn.com/college-football/story/_/id/50632749/sources-new-mexico-state-fires-tony-sanchez-coach |access-date=November 29, 2026 |website=ESPN.com |language=en}}</ref>
+| [[Philip Vigil]]<ref>{{cite press release|url=https://nmstatesports.com/news/2026/12/2/nm-state-names-philip-vigil-head-football-coach.aspx|title=NM State Names Philip Vigil Head Football Coach|publisher=New Mexico State Aggies|first=Michael|last=Navarrette|date=December 2, 2026|access-date=December 3, 2026}}</ref>
+|[[CSU Pueblo ThunderWolves football|CSU Pueblo]] head coach
+|-
+| [[Baylor Bears football|Baylor]]
+| [[Joe Klanderman]] (interim)
+| November 29, 2026
+| Permanent replacement
+| [[Jeff Traylor]]<ref name=Traylor/>
+| [[UTSA Roadrunners football|UTSA]] head coach
+|-
+| [[Northern Illinois Huskies football|Northern Illinois]]
+| [[Rob Harley (American football)|Rob Harley]] (interim)
+| November 30, 2026
+| Permanent replacement
+| [[Peter Rossomando]]<ref>{{cite press release|url=https://niuhuskies.com/news/2026/11/30/pete-rossomando-named-niu-football-head-coach.aspx|title=Pete Rossomando Named NIU Football Head Coach|date=November 30, 2026|accessdate=November 30, 2026|publisher=Northern Illinois Huskies}}</ref>
+| [[Lamar Cardinals football|Lamar]] head coach
+|-
+| [[California Golden Bears football|California]]
+| [[Tosh Lupoi]]
+| November 30, 2026
+| Fired<ref name=Rivera>{{cite press release|url=https://calbears.com/news/2026/11/30/cal-announces-football-leadership-changes|title=Cal Announces Football Leadership Changes|publisher=Cal Golden Bears|date=December 1, 2026|first=Robby|last=Kalland|access-date=December 1, 2026}}</ref>
+|[[Ron Rivera]]<ref name=Rivera/>
+|California general manager
+|-
+| [[Colorado State Rams football|Colorado State]]
+| [[Jim L. Mora]]
+| December 1, 2026
+| Fired<ref>{{Cite web |date=December 1, 2026 |title=Colorado State University terminates Head Football Coach Jim Mora |url=https://newsmediarelations.colostate.edu/2026/12/01/colorado-state-university-terminates-head-football-coach-jim-mora/ |access-date=2026-12-01 |website=Colorado State University}}</ref>
+| TBA
+| 
+|-
+| [[TCU Horned Frogs football|TCU]]
+| [[Andy Avalos]] (interim)
+| December 1, 2026
+| Permanent replacement
+| [[Jason Eck]]<ref name=Eck/>
+| [[New Mexico Lobos football|New Mexico]] head coach
+|-
+| [[Maryland Terrapins football|Maryland]]
+| [[Aazaar Abdul-Rahim]] (interim)
+| December 2, 2026
+| Permanent replacement
+| [[Lance Taylor (American football)|Lance Taylor]]<ref name=Taylor/>
+| [[Western Michigan Broncos football|Western Michigan]] head coach
+|-
+| [[Cincinnati Bearcats football|Cincinnati]]
+| [[Nic Cardwell]] (interim)
+| December 3, 2026 
+| Permanent replacement
+| [[Jay Hill (American football)|Jay Hill]]<ref>{{cite press release|url=https://gobearcats.com/news/2026/12/03/cincinnati-names-jay-hill-as-head-football-coach|title=Cincinnati Names Jay Hill as Head Football Coach|publisher=Cincinnati Bearcats|first=Eric|last=Szczepinski|date=December 3, 2026|access-date=December 3, 2026}}</ref>
+| [[Michigan Wolverines football|Michigan]] defensive coordinator
+|-
+| [[Arkansas State Red Wolves football|Arkansas State]]
+| [[Jalen Ortiz]] (interim)
+| December 3, 2026
+| Permanent replacement
+| [[Colby Carthel]]<ref>{{cite press release|url=https://astateredwolves.com/news/2026/12/3/a-state-names-carthel-head-football-coach.aspx|title=A-State Names Carthel Head Football Coach|publisher=Arkansas State Red Wolves|date=December 3, 2026|access-date=December 4, 2026}}</ref>
+| [[Stephen F. Austin Lumberjacks football|Stephen F. Austin]] head coach
+|-
+| [[Michigan Wolverines football|Michigan]]
+| [[Kyle Whittingham]]
+| December 6, 2026
+| Fired<ref>{{cite web|url=https://www.cbssports.com/college-football/news/michigan-fires-kyle-whittingham-wolverines-coach/|title=Michigan fires Kyle Whittingham: Wolverines oust coach as Ohio State blowout puts stamp on failed experiment|website=cbssports.com|first=Brad|last=Crawford|date=December 6, 2026|access-date=December 6, 2026}}</ref>
+| TBA
+| 
+|-
+| [[UTSA Roadrunners football|UTSA]]
+| Jess Loepp (interim)
+| December 6, 2026
+| Permanent replacement 
+| [[Zach Kittley]]<ref name=Kittley />
+| [[Florida Atlantic Owls football|Florida Atlantic]] head coach
+|-
+| [[Louisiana–Monroe Warhawks football|Louisiana–Monroe]]
+| [[Bryant Vincent]]
+| December 7, 2026
+| Resigned<ref>{{cite press release |url=https://ulmwarhawks.com/news/2026/12/7/ulm-football-announces-program-update.aspx|title=ULM Football Announces Program Update|publisher=Louisiana–Monroe Warhawks|date=December 7, 2026|access-date=December 7, 2026}}</ref>
+| TBA
+|
+|-
+| [[UTEP Miners football|UTEP]]
+| [[Kyle Beyer]] (interim)
+| December 7, 2026
+| Permanent replacement
+| [[Bobby Petrino]]<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/50711312/sources-utep-targeting-bobby-petrino-next-coach|title=UTEP names North Carolina OC Bobby Petrino next coach|website=espn.com|first=Pete|last=Thamel|date=December 6, 2026|access-date=December 6, 2026}}</ref>
+| [[North Carolina Tar Heels football|North Carolina]] offensive coordinator
+|}
+
+==Television viewers and ratings==
+===Top 10 most watched regular season games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2026 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (before November 4) and [[2026 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] (thereafter).}}
+{| class="wikitable" style="font-size: 95%; text-align:center;"
+|-
+! Rank || Date || Time || ! colspan=4|Matchup !! Network || Viewers (millions) || Location || Significance
+|-
+| 1
+| September 12, 2026
+| 7:30&nbsp;p.m.
+| No. 1 [[2026 Ohio State Buckeyes football team|Ohio State]]
+| 23
+| No. 4 [[2026 Texas Longhorns football team|'''Texas''']]
+| '''24'''
+| rowspan=3|[[College Football on ABC|ABC]]
+| 13.99
+| [[Darrell K Royal-Texas Memorial Stadium]] <br> [[Austin, Texas|Austin, TX]]
+| [[College GameDay (football TV program)|College GameDay]]
+|-
+| 2
+| October 10, 2026
+| 7:30&nbsp;p.m.
+| No. 2 [[2026 Georgia Bulldogs football team|'''Georgia''']]
+| '''20'''
+| No. 6 [[2026 Alabama Crimson Tide football team|Alabama]]
+| 17
+| 12.24
+| [[Bryant-Denny Stadium]] <br> [[Tuscaloosa, Alabama|Tuscaloosa, AL]]
+| [[Alabama-Georgia football rivalry|Rivalry]], College GameDay
+|-
+| 3
+| September 19, 2026
+| 7:30&nbsp;p.m.
+| No. 7 [[2026 LSU Tigers football team|LSU]]
+| 24
+| No. 8 [[2026 Ole Miss Rebels football team|'''Ole Miss''']]
+| '''32'''
+| 10.90
+| [[Vaught-Hemingway Stadium]] <br> [[Oxford, Mississippi|Oxford, MS]]
+| [[Magnolia Bowl|Rivalry]], College GameDay
+|-
+| 4
+| November 28, 2026
+| 12:00&nbsp;p.m.
+| [[2026 Michigan Wolverines football team|Michigan]]
+| 0
+| No. 21 [[2026 Ohio State Buckeyes football team|'''Ohio State''']]
+| 45
+| rowspan=2|[[Fox College Football|FOX]]
+| 10.51
+| [[Ohio Stadium]] <br> [[Columbus, Ohio|Columbus, OH]] 
+| [[Michigan–Ohio State football rivalry|Rivalry]], [[Big Noon Kickoff]]
+|-
+| 5
+| October 17, 2026
+| 12:00&nbsp;p.m.
+| No. 4 [[2026 Ohio State Buckeyes football team|'''Ohio State''']]
+| '''19'''
+| No. 5 [[2026 Indiana Hoosiers football team|Indiana]]
+| 15
+| 10.38
+| [[Memorial Stadium (Indiana University)]] <br> [[Bloomington, Indiana|Bloomington, IN]]
+| Big Noon Kickoff
+|-
+| 6
+| October 10, 2026
+| 3:30&nbsp;p.m.
+| No. 1 [[2026 Texas Longhorns football team|Texas]]
+| 24
+| [[2026 Oklahoma Sooners football team|'''Oklahoma''']]
+| '''27'''
+| rowspan=4|ABC
+| 9.82
+| [[Cotton Bowl Stadium]] <br> [[Dallas|Dallas, TX]]
+| [[Red River Rivalry|Rivalry]]
+|-
+| 7
+| September 26, 2026
+| 12:00&nbsp;p.m.
+| No. 1 [[2026 Texas Longhorns football team|'''Texas''']]
+| '''20'''
+| No. 14 [[2026 Tennessee Volunteers football team|Tennessee]]
+| 17
+| 9.75
+| [[Neyland Stadium]] <br> [[Knoxville, Tennessee|Knoxville, TN]]
+| College GameDay
+|-
+| 8
+| November 27, 2026
+| 7:30&nbsp;p.m.
+| No. 3 [[2026 Texas Longhorns football team|'''Texas''']]
+| '''16'''
+| [[2026 Texas A&M Aggies football team|Texas A&M]]
+| 6
+| 9.31
+| [[Kyle Field]] <br> [[College Station, Texas|College Station, TX]]
+| [[Texas-Texas A&M football rivalry|Rivalry]]
+|-
+| 9
+| October 17, 2026
+| 7:30&nbsp;p.m.
+| No. 2 [[2026 Notre Dame Fighting Irish football team|Notre Dame]]
+| 24
+| No. 8 [[2026 BYU Cougars football team|'''BYU''']]
+| '''28'''
+| 9.16
+| [[LaVell Edwards Stadium]] <br> [[Provo, Utah|Provo, UT]]
+| College GameDay
+|-
+| 10
+| November 7, 2026
+| 7:30&nbsp;p.m.
+| No. 1 [[2026 Miami Hurricanes football team|Miami]]
+| 24
+| No. 11 [[2026 Notre Dame Fighting Irish football team|'''Notre Dame''']]
+| '''31'''
+| [[College Football on NBC|NBC]]
+| 9.1
+| [[Notre Dame Stadium]] <br> [[Notre Dame, Indiana|Notre Dame, IN]]
+| College GameDay
+|-
+|}
+
+===Conference championship games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2026 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]].}}<ref name="2024TVRatings">{{Cite web |title=2024 college football TV ratings |url=https://www.sportsmediawatch.com/college-football-tv-ratings/ |access-date=January 20, 2026 |archive-url=https://web.archive.org/web/20260112082336/https://www.sportsmediawatch.com/college-football-tv-ratings/ |archive-date=January 12, 2026 |url-status=live}}</ref>
+{|class="wikitable sortable" style="font-size: 93%; text-align:center;"
+|-
+! Rank || Date || Time !! colspan=4|Matchup !! Network || Viewers (millions) || Conference || Location || Attendance
+|-
+| -
+| rowspan=5|December 4
+| rowspan=2|7:00&nbsp;p.m.
+| Jacksonville State
+| 20
+| Liberty
+| 17
+| [[College Football on CBS Sports|CBSSN]]
+| n/a
+| [[2026 Conference USA Football Championship Game|CUSA]]
+| [[Williams Stadium]] <br /> [[Lynchburg, Virginia|Lynchburg, VA]]
+| 17,051
+|-
+| 9
+| Louisiana Tech
+| 17
+| Georgia Southern
+| 41
+| [[ESPN College Football|ESPN]]
+| 0.90
+| [[2026 Sun Belt Conference Football Championship Game|Sun Belt]]
+| [[Allen E. Paulson Stadium]]<br>[[Statesboro, Georgia|Statesboro, GA]]
+| 26,236
+|-
+| 4
+| rowspan=2|8:00&nbsp;p.m.
+| Texas Tech
+| 33
+| Utah
+| 34
+| [[College Football on ABC|ABC]]
+| 6.93
+| [[2026 Big 12 Championship Game|Big 12]]
+| [[AT&T Stadium]]<br>[[Arlington, Texas|Arlington, TX]]
+| 63,416
+|-
+| 6
+| San Diego State
+| 17
+| Boise State
+| 28
+| [[College Football on CBS Sports|CBS]]
+| 1.32
+| [[2026 Pac-12 Football Championship Game|Pac-12]]
+| [[Albertsons Stadium]]<br />[[Boise, Idaho|Boise, ID]]
+| 34,460
+|-
+| 7
+| rowspan=1|9:00&nbsp;p.m.
+| North Dakota State
+| 27
+| New Mexico 
+| 30
+| [[Fox College Football|FOX]]
+| 1.16
+| [[2026 Mountain West Conference Football Championship Game|MW]]
+| [[University Stadium (Albuquerque)|University Stadium]]<br/>[[Albuquerque, New Mexico|Albuquerque, NM]]
+| 31,155
+|-
+| 8
+| rowspan=7|December 5
+| rowspan=2|12:00&nbsp;p.m.
+| Toledo
+| 17
+| Buffalo
+| 16
+| ESPN
+| 0.96
+| [[2026 MAC Football Championship Game|MAC]]
+| [[Ford Field]]<br>[[Detroit|Detroit, MI]]
+| 21,285
+|-
+| 3
+| Wake Forest
+| 34
+| Miami
+| 31
+| rowspan=3|ABC
+| 8.16
+| [[2026 ACC Championship Game|ACC]]
+| [[Bank of America Stadium]]<br>[[Charlotte, North Carolina|Charlotte, NC]]
+| 50,328
+|-
+| 1
+| 4:00&nbsp;p.m.
+| Texas
+| 17
+| Georgia
+| 34
+| 15.76
+| [[2026 SEC Championship Game|SEC]]
+| [[Mercedes-Benz Stadium]]<br>[[Atlanta|Atlanta, GA]]
+| 78,443
+|-
+| 5
+| rowspan=2|8:00&nbsp;p.m.
+| North Texas
+| 38
+| UTSA
+| 39
+| 2.65
+| [[2026 American Conference Football Championship Game|American]]
+| [[Alamodome]]<br>[[San Antonio|San Antonio, TX]]
+| 27,725
+|-
+| 2
+| UCLA
+| 21
+| Indiana
+| 31
+| FOX
+| 10.60
+| [[2026 Big Ten Football Championship Game|Big Ten]]
+| [[Lucas Oil Stadium]]<br>[[Indianapolis|Indianapolis, IN]]
+| 68,032
+|}
+
+===Most watched non-CFP bowl games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2026 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]].}}<ref name="2024TVRatings" />
+{| class="wikitable" style="font-size: 93%; text-align:center;"
+|-
+! Rank || Date || Time !! colspan=4|Matchup !! Network || Viewers (millions) || Game || Location || Attendance
+|-
+|}
+
+===College Football Playoff games===
+{| class="wikitable" style="font-size: 93%; text-align:center;"
+|-
+! Rank || Date || Time !! colspan=4|Matchup !! Network || Viewers (millions) || Game || Location || Attendance
+|-
+| 
+|December 18
+|8:00 pm (ET)
+|No. 9 Indiana
+|
+|No. 8 BYU
+|
+|ESPN
+|
+|rowspan=4|Non-bowl game (First round)
+|[[LaVell Edwards Stadium]] <br/> [[Provo, Utah|Provo, UT]] (Campus site)
+|
+|-
+| 
+|rowspan=3|December 19
+|12:00 pm (ET)
+|No. 11 Iowa
+|
+|No. 6 Tennessee
+|
+|rowspan=1|ABC/ESPN
+|
+|[[Neyland Stadium]] <br/> [[Knoxville, Tennessee|Knoxville, TN]] (Campus site)
+|
+|-
+| 
+|3:30 pm (ET)
+|No. 12 Boise State
+|
+|No. 5 Texas
+| 
+|rowspan=3|TNT
+|
+|[[Darrell K Royal–Texas Memorial Stadium]] <br/> [[Austin, Texas|Austin, TX]] (Campus site)
+|
+|-
+|
+|rowspan=2|7:30 pm (ET)
+|No. 10 Texas Tech
+|
+|No. 7 Miami
+|
+|
+|[[Hard Rock Stadium]] <br/> [[Miami, Florida|Miami, FL]] (Campus site)
+|
+|-
+|
+|December 30
+| 
+|
+| No. 2 Utah
+|
+|
+|[[2026 Fiesta Bowl (December)|Fiesta Bowl]] (Quarterfinals)
+|[[State Farm Stadium]]<br/>[[Glendale, Arizona]]
+|
+|-
+| 
+|rowspan=3|January 1
+|4:00 pm (ET)
+|
+|
+| No. 1 Georgia
+| 
+|rowspan=3|ABC/ESPN
+|
+|[[2027 Peach Bowl|Peach Bowl]] (Quarterfinals)
+|[[Mercedes-Benz Stadium]]<br/>[[Atlanta|Atlanta, Georgia]]
+|
+|-
+|
+|12:00 p.m. (ET)
+|
+|
+|No. 3 Notre Dame
+| 
+|
+|[[2027 Cotton Bowl Classic|Cotton Bowl Classic]] (Quarterfinals)
+|[[AT&T Stadium]]<br/>[[Arlington, Texas]]
+|
+|-
+|
+|8:00 p.m. (ET)
+| 
+|
+| No. 4 Wake Forest
+|
+| 
+|[[2027 Rose Bowl|Rose Bowl]] (Quarterfinals)
+|[[Rose Bowl (stadium)|Rose Bowl]]<br/>[[Pasadena, California]]
+|
+|-
+|
+|January 14
+|rowspan=3|7:30 pm (ET)
+| 
+| 
+|
+|
+|TNT
+|
+|[[2027 Orange Bowl|Orange Bowl]] (Semifinals)
+|[[Hard Rock Stadium]] <br> [[Miami Gardens, Florida]]
+|
+|-
+| 
+|January 15
+| 
+|
+| 
+|
+|rowspan=2|ABC/ESPN
+|
+|[[2027 Sugar Bowl|Sugar Bowl]] (Semifinals)
+|[[Caesars Superdome]]<br>[[New Orleans|New Orleans, Louisiana]]
+|
+|-
+|
+|January 25
+|
+|
+|
+|  
+|
+|[[2027 College Football Playoff National Championship|College Football Playoff National Championship]]
+| [[Allegiant Stadium]] <br> [[Las Vegas Valley|Las Vegas, Nevada]]<!--Las Vegas address, but not in the city limits.-->
+|
+|}
+
+==Television changes==
+The Pac-12 Conference began a new five-year broadcast agreement with [[CBS Sports]], [[CW Sports]], and [[USA Sports (2025-present)|USA Sports]]. CBS is carrying 15 regular season games, three on CBS and the rest on [[CBS Sports Network]], and the conference championship game. [[The CW]] is airing 13 regular season games and [[USA Network|USA]] is carrying 22 games. All games are produced by [[Pac-12 Networks|Pac-12 Enterprises]].
+
+The Mountain West Conference also began a new six-year broadcast agreement with [[Fox Sports (United States)|Fox Sports]], CBS Sports, and The CW. Fox retains the broadcast rights to the conference championship game and carries 12 regular season games across Fox, [[Fox Sports 1|FS1]], and [[Fox Sports 2|FS2]]. CBS is carrying 15 regular season games, at least one game airing on CBS and the rest on CBS Sports Network, and The CW is airing 13 regular season games as well. Additionally, the conference has partnered with internet video company [[Kiswe (company)|Kiswe]] to create a new [[direct-to-consumer]] streaming service which is carrying the remaining games on its schedule.
+
+The CW also reached agreements to add coverage of the [[Holiday Bowl]], previously on Fox, and the [[Poinsettia Bowl]].<ref>{{cite web|title=The CW grows college bowl roster with additions of Holiday, Poinsettia|url=https://www.sportsbusinessjournal.com/Articles/2026/08/27/the-cw-grows-college-bowl-roster-with-additions-of-holiday-poinsettia/|website=Sports Business Journal|date=August 27, 2026|access-date=August 28, 2026|archive-url=https://web.archive.org/web/20260828213942/https://www.sportsbusinessjournal.com/Articles/2026/08/27/the-cw-grows-college-bowl-roster-with-additions-of-holiday-poinsettia/|archive-date=August 28, 2026|url-status=live}}</ref>
+
+After 15 years on [[Spectrum OC16|Spectrum Sports]], the [[Hawaii Rainbow Warriors football|University of Hawaiʻi at Mānoa]] began a new, four-year agreement with [[Gray Media]]-owned [[Hawaii News Now]], which saw the school's football games shift from a [[pay-per-view]] subscription-based model, which the school had abandoned last season, to free, over-the-air television. Games primarily air on [[KFVE]] locally and on the aforementioned Mountain West direct-to-consumer streaming service nationally. KFVE had previously served as the school's official broadcaster from 1994 to 2011.
+
+==See also==
+* [[2026 NCAA Division I FCS football season]]
+* [[2026 NCAA Division II football season]]
+* [[2026 NCAA Division III football season]]
+* [[2026 NAIA football season]]
+* [[2026 U Sports football season]]
+* [[2026 junior college football season]]
+
+==Attendances==
+
+==Notes==
+{{notelist|group=bowlel}}
+
+==References==<!-- Inline citations added to your article will automatically display here. See en.wikipedia.org/wiki/WP:REFB for instructions on how to add citations. -->
+{{reflist}}
+
+==External links==
+{{Commons category-inline}}
+
+{{2026 NCAA Division I FBS football season navbox}}
+{{NCAA football season navbox}}
+
+[[Category:2026 NCAA Division I FBS football season| ]]

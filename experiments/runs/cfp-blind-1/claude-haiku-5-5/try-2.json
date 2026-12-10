@@ -1,0 +1,120 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:14:13Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Team 236\", \"why\": \"Only unbeaten team, 13-0, Conference C champion, 4-0 vs winning FBS teams, toughest-tier schedule (.594).\"},\n    {\"seed\": 2, \"team\": \"Team 120\", \"why\": \"12-1 Conference E champion with the strongest opponents' opponents mark (.610); lone loss at 8-4 Team 203.\"},\n    {\"seed\": 3, \"team\": \"Team 173\", \"why\": \"12-1 Conference J champion; one loss, to 11-2 Team 131, with 6-1 record vs winning teams.\"},\n    {\"seed\": 4, \"team\": \"Team 157\", \"why\": \"11-1 independent, 4-1 vs winning teams, 6-0 at home; lone loss at 10-2 Team 107.\"},\n    {\"seed\": 5, \"team\": \"Team 131\", \"why\": \"11-2, 9-0 in conference, best schedule in field (.667), wins over 173, 157-adjacent quality, 4-2 vs winners.\"},\n    {\"seed\": 6, \"team\": \"Team 217\", \"why\": \"Conference I champion at 11-2; 5-2 vs winning teams, schedule .575, Dec 5 title win over 199.\"},\n    {\"seed\": 7, \"team\": \"Team 109\", \"why\": \"11-2 Conference C runner-up; 4-1 vs winners, .586 schedule; lost title only 33-34 to Team 236.\"},\n    {\"seed\": 8, \"team\": \"Team 185\", \"why\": \"Best Group of Six champion: Conference D title, 11-2, 5-2 vs winners, .568 schedule.\"},\n    {\"seed\": 9, \"team\": \"Team 189\", \"why\": \"11-2 Conference G champion, 4-2 vs winners, won six of six vs non-winners; losses to 8-4 teams.\"},\n    {\"seed\": 10, \"team\": \"Team 140\", \"why\": \"11-2 Conference B champion with a weaker .515 schedule; wins over 11-2 Team 153 pair and 4-1 vs winners.\"},\n    {\"seed\": 11, \"team\": \"Team 144\", \"why\": \"10-2, .549 schedule, 4-1 vs winning teams; losses only to 10-3 Team 114 and 6-6 Team 142.\"},\n    {\"seed\": 12, \"team\": \"Team 107\", \"why\": \"10-2, .598 schedule, 7-2 conference; losses to unbeaten 236 and 6-6 Team 174, both in OT-level games.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Team 225\", \"why\": \"Conference A champion at 10-3, but weaker schedule (.526) and losses to 156, 119 and 164.\"},\n    {\"team\": \"Team 219\", \"why\": \"11-2 but lost Conference A title and has a .451-ish soft schedule for its record.\"},\n    {\"team\": \"Team 199\", \"why\": \"10-3, lost Conference I title game, losses to 217 and 190; no win over a winning FBS team.\"},\n    {\"team\": \"Team 146\", \"why\": \"Conference F champion at 9-4 with a strong .602 schedule, but three losses to decent teams.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field keeps all four power-conference champions (236, 120, 173, 217), takes Team 185 as the top Group of Six team and includes independent Team 157, as the rules require.\",\n  \"what_decided_it\": \"Conference titles, strength of schedule and results against winning teams decided close calls, with unbeaten or one-loss records weighted most.\",\n  \"hardest_call\": \"Seeds 8 through 10 (185, 189, 140) were close; I chose Team 185 for the Group of Six bid and its 5-2 mark against winning teams, with 189 and 140 falling just behind on quality of wins.\",\n  \"champion\": \"Team 236\",\n  \"champion_why\": \"Unbeaten 13-0, toughest schedule in the top tier, four wins over winning teams and a win over 109 in the title game.\",\n  \"summary\": \"Unbeaten Team 236 leads a field of four undefeated-or-one-loss powers, Conference A's 225 misses out, and Team 185 takes the Group of Six bid.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Team 236",
+    "why": "Only unbeaten team, 13-0, Conference C champion, 4-0 vs winning FBS teams, toughest-tier schedule (.594)."
+   },
+   {
+    "seed": 2,
+    "team": "Team 120",
+    "why": "12-1 Conference E champion with the strongest opponents' opponents mark (.610); lone loss at 8-4 Team 203."
+   },
+   {
+    "seed": 3,
+    "team": "Team 173",
+    "why": "12-1 Conference J champion; one loss, to 11-2 Team 131, with 6-1 record vs winning teams."
+   },
+   {
+    "seed": 4,
+    "team": "Team 157",
+    "why": "11-1 independent, 4-1 vs winning teams, 6-0 at home; lone loss at 10-2 Team 107."
+   },
+   {
+    "seed": 5,
+    "team": "Team 131",
+    "why": "11-2, 9-0 in conference, best schedule in field (.667), wins over 173, 157-adjacent quality, 4-2 vs winners."
+   },
+   {
+    "seed": 6,
+    "team": "Team 217",
+    "why": "Conference I champion at 11-2; 5-2 vs winning teams, schedule .575, Dec 5 title win over 199."
+   },
+   {
+    "seed": 7,
+    "team": "Team 109",
+    "why": "11-2 Conference C runner-up; 4-1 vs winners, .586 schedule; lost title only 33-34 to Team 236."
+   },
+   {
+    "seed": 8,
+    "team": "Team 185",
+    "why": "Best Group of Six champion: Conference D title, 11-2, 5-2 vs winners, .568 schedule."
+   },
+   {
+    "seed": 9,
+    "team": "Team 189",
+    "why": "11-2 Conference G champion, 4-2 vs winners, won six of six vs non-winners; losses to 8-4 teams."
+   },
+   {
+    "seed": 10,
+    "team": "Team 140",
+    "why": "11-2 Conference B champion with a weaker .515 schedule; wins over 11-2 Team 153 pair and 4-1 vs winners."
+   },
+   {
+    "seed": 11,
+    "team": "Team 144",
+    "why": "10-2, .549 schedule, 4-1 vs winning teams; losses only to 10-3 Team 114 and 6-6 Team 142."
+   },
+   {
+    "seed": 12,
+    "team": "Team 107",
+    "why": "10-2, .598 schedule, 7-2 conference; losses to unbeaten 236 and 6-6 Team 174, both in OT-level games."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Team 225",
+    "why": "Conference A champion at 10-3, but weaker schedule (.526) and losses to 156, 119 and 164."
+   },
+   {
+    "team": "Team 219",
+    "why": "11-2 but lost Conference A title and has a .451-ish soft schedule for its record."
+   },
+   {
+    "team": "Team 199",
+    "why": "10-3, lost Conference I title game, losses to 217 and 190; no win over a winning FBS team."
+   },
+   {
+    "team": "Team 146",
+    "why": "Conference F champion at 9-4 with a strong .602 schedule, but three losses to decent teams."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field keeps all four power-conference champions (236, 120, 173, 217), takes Team 185 as the top Group of Six team and includes independent Team 157, as the rules require.",
+  "what_decided_it": "Conference titles, strength of schedule and results against winning teams decided close calls, with unbeaten or one-loss records weighted most.",
+  "hardest_call": "Seeds 8 through 10 (185, 189, 140) were close; I chose Team 185 for the Group of Six bid and its 5-2 mark against winning teams, with 189 and 140 falling just behind on quality of wins.",
+  "champion": "Team 236",
+  "champion_why": "Unbeaten 13-0, toughest schedule in the top tier, four wins over winning teams and a win over 109 in the title game.",
+  "summary": "Unbeaten Team 236 leads a field of four undefeated-or-one-loss powers, Conference A's 225 misses out, and Team 185 takes the Group of Six bid."
+ },
+ "input_tokens": 61332,
+ "output_tokens": 7332,
+ "usd": 0.0098,
+ "raw_usage": {
+  "input_tokens": 61332,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 7332,
+  "output_tokens_details": {
+   "thinking_tokens": 5918
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 33.8
+}
