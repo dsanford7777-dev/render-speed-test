@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "SecBias": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PLAYOFF,",
+        "w"
+      ],
+      [
+        "SEC BIAS",
+        "y"
+      ]
+    ],
+    "strip": "SEC SPOTS: 35 FAIR, 43 WITH THE RULE"
+  },
+  "SecBama": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "ALABAMA",
+        "w"
+      ],
+      [
+        "1 TO 10",
+        "y"
+      ]
+    ],
+    "strip": "ONE RULE: SEC LOSSES COUNT 60%"
+  },
+  "SecBlind": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "NO NAMES,",
+        "w"
+      ],
+      [
+        "LESS SEC?",
+        "y"
+      ]
+    ],
+    "strip": "SEC SPOTS: 35 WITH NAMES, 29 WITHOUT"
   }
 }
