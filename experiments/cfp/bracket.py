@@ -25,6 +25,9 @@ Heisman Trophy, each asked in its own fresh call (see heisman.py and README-heis
 A fourth, "conference" (season folder conf-2026): rank the ten conferences from toughest to least tough, from game
 results alone (see conference.py and README-conference.md).
 
+A sixth, "coach" (folder coach-2026): two questions about the 2026 coach of the year, each asked in its own fresh call
+(see coach.py and README-coach.md).
+
 A fifth, "christmas" (folder christmas-2026), is not football: "Is Christmas idol worship?", each AI's own verdict on five
 exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 
@@ -93,7 +96,7 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
 SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
               "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -429,6 +432,10 @@ def main():
         sys.path.insert(0, HERE)
         import christmas
         return christmas.run(a, sys.modules[__name__])
+    if a.format == "coach":
+        sys.path.insert(0, HERE)
+        import coach
+        return coach.run(a, sys.modules[__name__])
     if a.format == "country":
         sys.path.insert(0, HERE)
         import country
