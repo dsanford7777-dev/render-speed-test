@@ -325,7 +325,6 @@ export const ITEMS = (): Item[] => ([
   { key: "u-13", kind: "pill", text: "13-0", sub: "Utah's season", f0: W(1, "13"), f1: W(1, "beating"), y: 24.5, size: 104 },
   { key: "u-28", kind: "pill", text: "28-24", sub: "Grok's title game pick", f0: W(1, "28-24."), f1: B("utah"), y: 24.5, size: 104 },
   { key: "p-pick", kind: "pill", text: "AI PICKS", sub: "every score is a pick, not a result", f0: Af("pMia"), f1: B("pMia"), y: 24.5, size: 96 },
-  { key: "a-1", kind: "stamp", text: "1 OF 12", f0: W(5, "once."), f1: B("all12"), y: 28, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
   { key: "r-date", kind: "pill", text: "WED, DEC 30", sub: "Fiesta Bowl", f0: W(6, "december"), f1: B("run"), y: 24.5, size: 96 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size

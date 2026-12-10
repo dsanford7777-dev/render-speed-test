@@ -443,7 +443,6 @@ export const ITEMS = (): Item[] => ([
   { key: "b-3", kind: "stamp", text: "3 OF 3", f0: W(4, "3") + 2, f1: B("b3of3"), y: 28, rot: -4, bg: AI_COL.claude, fg: "#ffffff", size: 140 },
   { key: "h-nd", kind: "pill", text: "28-24", sub: "BYU over Notre Dame, Oct 17", f0: W(5, "notre"), f1: B("hND"), y: 24.5, size: 104 },
   { key: "c-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("case"), f1: B("margin"), y: 18.2, bg: AI_COL.claude },
-  { key: "s-9", kind: "stamp", text: "8 OF 12", f0: W(6, "8"), f1: B("s9"), y: 28, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "q-12", kind: "stamp", text: "12 OF 12", f0: W(7, "every"), f1: B("qfAll"), y: 24, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "r-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("rTex"), f1: B("rTex"), y: 18.2, bg: AI_COL.gpt },
   { key: "r-pill", kind: "pill", text: "30-27", sub: "GPT's pick: Texas", f0: W(7, "30-27."), f1: B("rTex"), y: 24.5, size: 104 },
@@ -451,7 +450,6 @@ export const ITEMS = (): Item[] => ([
   { key: "g-gem", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gem"), f1: B("gSeeds"), y: 18.2, bg: AI_COL.gemini },
   { key: "f-grok", kind: "tag", text: "GROK 4.7", f0: Af("fGrok"), f1: B("gkWhy"), y: 18.2, bg: AI_COL.grok },
   { key: "f-pill", kind: "pill", text: "28-24", sub: "Grok's final: Utah", f0: W(10, "28-24"), f1: B("fUtah"), y: 24.5, size: 104 },
-  { key: "o-1", kind: "stamp", text: "1 OF 12", f0: W(11, "only"), f1: B("once"), y: 28, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
   { key: "g-11", kind: "stamp", text: "11 OF 12", f0: W(11, "11."), f1: B("ga11"), y: 24, rot: -4, bg: DARK, fg: "#ffffff", size: 130 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size

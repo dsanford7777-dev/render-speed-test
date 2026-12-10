@@ -18,9 +18,9 @@ import { OUT } from "./world";
 
 // Sponsor spot (PRODUCTION.md "Sponsor spots"; rotation by publish date: Heisman axon Dec 10, coach of the year
 // healthcareready Dec 12, so fourpines): right before the title-game reveal (segment 10). at/len from
-// scripts/sponsor_mix.py Picks fourpines 10 <tempo> (also writes mix.m4a).
+// scripts/sponsor_mix.py Picks fourpines 10 1.0861694214285713 (also writes mix.m4a; spot at 104.2 s of 140 s).
 export const SPONSOR_SEG = 10;
-const SP = sponsorBreak("fourpines", SEG_TIMES, SPONSOR_SEG, 132);
+const SP = sponsorBreak("fourpines", SEG_TIMES, SPONSOR_SEG, 130);
 export const PICKS_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
