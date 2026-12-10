@@ -1,1 +1,1 @@
-{"name": "christmas-1", "format": "christmas", "season": "christmas-2026", "tries": 3, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
+{"name": "cfp-secbias-1", "format": "cfp12sec", "season": "season-2026-norank", "tries": 3, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
