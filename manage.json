@@ -2,6 +2,12 @@
   {
     "channel": "ai",
     "videoId": "ayNOJ-HJEag",
+    "action": "unschedule",
+    "title": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "7tAddwj8FOQ",
     "action": "thumbnail",
     "title": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai #shorts",
     "file": "thumbs/covers/Bowls.jpg"
@@ -9,15 +15,15 @@
   {
     "channel": "ai",
     "videoId": "l8ONQiPi26c",
-    "action": "thumbnail",
-    "title": "Grok Picked Every Bowl Game With Just 2 Scores #ai #shorts",
-    "file": "thumbs/covers/BowlsGrok.jpg"
+    "action": "replace_text",
+    "find": "https://youtu.be/ayNOJ-HJEag",
+    "replace": "https://youtu.be/7tAddwj8FOQ"
   },
   {
     "channel": "ai",
     "videoId": "a_pBxWJU_aQ",
-    "action": "thumbnail",
-    "title": "Claude Went Against 3 AIs on 5 Bowl Games #ai #shorts",
-    "file": "thumbs/covers/BowlsClaude.jpg"
+    "action": "replace_text",
+    "find": "https://youtu.be/ayNOJ-HJEag",
+    "replace": "https://youtu.be/7tAddwj8FOQ"
   }
 ]
