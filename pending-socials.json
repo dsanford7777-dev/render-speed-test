@@ -68,5 +68,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "bigMGXl0hfM",
+    "release": "Bowls-20261210-1943",
+    "asset": "Bowls.mp4",
+    "publishAt": "2026-12-13T16:00:00Z",
+    "title": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai #shorts",
+    "caption": "4 AIs Picked Every Bowl Game. They Agree on Exactly Half #ai\n\nWe gave four AI models both teams' full 2026 seasons for all 36 bowl games outside the playoff: every game, every score. No rankings. No betting lines. Each AI picked a winner and a score for every bowl and listed its picks from surest to shakiest.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
