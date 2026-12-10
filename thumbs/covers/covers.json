@@ -458,5 +458,50 @@
       ]
     ],
     "strip": "LOOPHOLE OR BROKEN RULE?"
+  },
+  "Draft": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "4 AIs DRAFT",
+        "w"
+      ],
+      [
+        "DREAM TEAMS",
+        "y"
+      ]
+    ],
+    "strip": "THEN PLAYED FOR A TITLE"
+  },
+  "DraftGrok": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "LAST PICK",
+        "y"
+      ]
+    ],
+    "strip": "A DEFENSE, AT PICK 16 OF 16"
+  },
+  "DraftPunt": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "THE PUNT",
+        "w"
+      ],
+      [
+        "WORKED",
+        "y"
+      ]
+    ],
+    "strip": "THEN GPT WENT 96 YARDS"
   }
 }

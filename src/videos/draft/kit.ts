@@ -123,13 +123,13 @@ export const line = (video: string) => (s: ShotDef, f: number, off: string, def:
   const k = flip ? -1 : 1, c = onField(yard, 0.5), o = NUMS[0].map((n, i) => P(`player@${off}:${n}:helmet`, add(c, 1.0 * k, 0, -2.0 + 2.0 * i), ex[0], -k, { extra: i !== 1 }));
   const d = NUMS[1].map((n, i) => P(`player@${def}:${n}:helmet:white`, add(c, -1.0 * k, 0, -2.0 + 2.0 * i), ex[1], k, { extra: i !== 1 }));
   return { ...base(video), dof: 0.25, focus: add(c, 0, 1.3, 0), shadowR: 40, people: [...o, ...d],
-    cam: kick(mv(s, f, { pos: add(c, 3.6 * side, 3.1, -9.6), look: add(c, 0, 0.9, 0), fov: 44, roll: 0.03 * side }, { pos: add(c, 2.6 * side, 2.9, -8.8), look: add(c, 0, 0.9, 0), fov: 44, roll: -0.02 * side }), f, kAt, 0.9),
+    cam: kick(mv(s, f, { pos: add(c, 3.6 * side, 3.3, -11.0), look: add(c, 0, 0.9, 0), fov: 44, roll: 0.03 * side }, { pos: add(c, 2.6 * side, 3.1, -10.2), look: add(c, 0, 0.9, 0), fov: 44, roll: -0.02 * side }), f, kAt, 0.9),
     subjects: [["the line", add(c, 0, 1.3, 0), 0.5]], ...x };
 };
 /** one player running in profile from yard0 to yard1 (yards from the home goal line) with the other school's players chasing */
 export const run = (video: string) => (s: ShotDef, f: number, off: string, def: string, yard0: number, yard1: number, kAt = -1, x: X = {}): St3 => {
   const dir = yard1 < yard0 ? 1 : -1, u = (f - s.a) / Math.max(1, s.b - s.a), yd = yard0 + (yard1 - yard0) * u, p = onField(yd, 0.45), ph = ((f - s.a) / 9) % 1, who = `player@${off}:22:helmet`;
-  const ch = [31, 90].map((n, i) => P(`player@${def}:${n}:helmet:white`, add(onField(yd + (2.2 + 1.5 * i) * dir, 0.45 + 0.07 * (i % 2 ? 1 : -1)), 0, 0, 0), "stern", 0, { side: { phase: (ph + 0.3 * (i + 1)) % 1, mirror: dir < 0, stride: 1.0 }, extra: true }));
+  const ch = [31, 90].map((n, i) => P(`player@${def}:${n}:helmet:white`, onField(yd + (1.7 + 1.1 * i) * dir, 0.45 + 0.03 * (i + 1)), "stern", 0, { side: { phase: (ph + 0.3 * (i + 1)) % 1, mirror: dir < 0, stride: 1.0 }, extra: true }));
   return { ...base(video), dof: 0.2, focus: add(p, 0, 1.2, 0), shadowR: 40, people: [P(who, p, "grin", 0, { side: { phase: ph, mirror: dir < 0, stride: 1.0 } }), ...ch],
     cam: kick({ pos: add(p, 0.3 * dir, 1.4, -6.6), look: add(p, -0.4 * dir, 1.1, 0), fov: 44, roll: 0 }, f, kAt, 0.9), subjects: [[who, add(p, 0, 1.3, 0), 0.4]], ...x };
 };
