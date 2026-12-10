@@ -38,6 +38,8 @@ export const DOMES: [number, number, number, number][] = [
   [-280, 60, 40, 30], [-330, 50, 36, 26], [-300, -70, 44, 32], [-240, -60, 30, 22],
   // down the road (+x)
   [320, 60, 44, 34], [360, -60, 44, 30],
+  // close beside the road down it (+x): the "road ran through the red rocks" shot drives between these
+  [300, 25, 13, 11], [272, -23, 11, 8], [334, -28, 15, 12], [248, 29, 12, 9],
 ];
 const DOMES_FAR = (() => { const out: [number, number, number, number][] = []; let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 260 + r() * 700, x = Math.cos(a) * d, z = Math.sin(a) * d; const rr = 40 + r() * 70, hh = 25 + r() * 60; if ((Math.abs(z) < 120 && Math.abs(x) < 450) || Math.abs(z - ROAD.z) < rr * 1.3 + 20) continue; out.push([x, z, rr, hh]); }

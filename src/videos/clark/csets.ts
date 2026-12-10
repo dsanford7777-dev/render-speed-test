@@ -215,8 +215,8 @@ export function buildRoom(): RoomSet {
   { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
     walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
     windowAt(R, rb, 2.6);
-    onWall(R, samplerTex(), -0.4, 2.05, 1.3, 0.81, "clSamplerM");
-    rb.add(B(ox - 0.4 - 0.72, 1.6, z1 - 0.06, ox - 0.4 + 0.72, 2.5, z1 - 0.04), M("clSampFr", "#4a2e1c"));
+    onWall(R, samplerTex(), -0.4, 1.28, 0.96, 0.6, "clSamplerM");
+    rb.add(B(ox - 0.4 - 0.54, 0.94, z1 - 0.06, ox - 0.4 + 0.54, 1.62, z1 - 0.04), M("clSampFr", "#4a2e1c"));
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
     // the cradle: a wooden box on two curved rockers, a patchwork quilt, the baby asleep in it
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);

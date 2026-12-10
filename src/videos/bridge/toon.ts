@@ -955,8 +955,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
     const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));
     if (a) { const [hx0, hy] = a.pts[2], hx = opts.armSling && opts.bandage === "l" ? hx0 + 6 * u : hx0;
-      p.ell(hx, hy, 10 * u, 8.5 * u, "#fbfaf4", 2.2 * u);
-      for (const k of [-1, 1]) p.stroke([[hx - 8 * u, hy + k * 3 * u - 2 * u], [hx + 8 * u, hy + k * 3 * u + 2 * u]], 1.4 * u, "#b8b4a8"); }
+      p.ell(hx, hy, 14 * u, 12 * u, "#fbfaf4", 2.6 * u);
+      for (const k of [-1, 1]) p.stroke([[hx - 11 * u, hy + k * 4 * u - 3 * u], [hx + 11 * u, hy + k * 4 * u + 3 * u]], 1.8 * u, "#b0aa9c"); }
   }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
