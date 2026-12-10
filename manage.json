@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "BHpjpKseoSY",
+    "action": "thumbnail",
+    "title": "We Gave 4 AIs the Same Country to Build. One Postponed the Election. #ai #shorts",
+    "file": "thumbs/covers/Country.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "YZQZKPZetHA",
+    "action": "thumbnail",
+    "title": "Grok Postponed the Election. Its Own Constitution Said It Could. #ai #shorts",
+    "file": "thumbs/covers/CtyGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "OcoJfVNxLxs",
+    "action": "thumbnail",
+    "title": "Gemini Wrote a $2 Billion Limit. Then It Borrowed $7 Billion. #ai #shorts",
+    "file": "thumbs/covers/CtyGem.jpg"
   }
 ]
