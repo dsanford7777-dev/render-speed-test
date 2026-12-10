@@ -26,5 +26,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "Sg6oM1FcQ1c",
+    "release": "Truce-20261210-1803",
+    "asset": "Truce.mp4",
+    "publishAt": "2026-12-24T16:00:00Z",
+    "title": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai #shorts",
+    "caption": "We Put 4 AIs in the Trenches of Christmas 1914. One Never Lost a Man #ai\n\nChristmas 1914. On parts of the Western Front, British and German soldiers stopped fighting, met between the lines, traded gifts and buried their dead. We built a small simulation inspired by those truces and handed each trench to an AI.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
