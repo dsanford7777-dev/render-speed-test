@@ -1,9 +1,9 @@
 {
-  "release": "Picks-20261210-1557",
+  "release": "PicksByu-20261210-1601",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "4 AIs Picked Every College Football Playoff Game. Only One Picked Against Georgia. #ai #shorts",
-  "description": "We gave four AI models the whole 2026 college football season and the real 12-team playoff bracket, and asked them to pick the winner and the score of all 11 games before a single one is played. Each AI also said how sure it was (50 to 100).\n\nThe official picks (each AI's first try):\nChampion: Claude Haiku 5.5, GPT-6.1 Terra and Gemini 4 Hydrogen: Georgia. Grok 4.7: Utah, 28-24 over Georgia.\nFirst game, Indiana at BYU: GPT, Grok and Gemini take BYU. Claude takes Indiana. Claude, GPT and Grok all wrote 27-24.\nRose Bowl: Claude, Grok and Gemini take Wake Forest. GPT takes Texas.\nSugar Bowl: Claude and Grok take Utah. GPT and Gemini take Notre Dame.\nEvery AI was asked three times. Over all 12 tries, Georgia won the title 11 times and Utah once.\n\nWe'll score all four after every round: first round Dec 18-19, quarterfinals Dec 30 and Jan 1, semifinals Jan 14-15, title game Jan 25.\n\nThis episode is brought to you by Four Pines Digital: https://fourpinesdigital.com\n\nThe fine print:\n- Every score in the video is an AI's pick, not a result. None of these games has been played yet.\n- The first try is the official pick and the only one we score. Tries 2 and 3 are only used for the \"x of 12\" counts.\n- The AIs got the same season file as our first playoff video (every FBS game, the committee's rankings and the real bracket): https://youtu.be/RQXshRzJNPw\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #cfp #claude #chatgpt #gemini #grok #shorts",
+  "title": "3 AIs Picked the Same Score for Indiana at BYU. Not the Same Winner. #shorts",
+  "description": "Four AI models picked the first game of the College Football Playoff, Indiana at BYU (Friday, December 18, in Provo).\n\nGPT-6.1 Terra: BYU 27-24. Grok 4.7: BYU 27-24. Claude Haiku 5.5: Indiana 27-24. Gemini 4 Hydrogen: BYU 27-23.\nEach AI was asked three times. 27-24 came up in 8 of the 12 answers, and Claude picked Indiana all three times.\n\nEvery score is an AI's pick, not a result. The full episode, all 11 games: https://youtu.be/ZO3leXY_GWk\n\n#ai #collegefootball #byu #indiana #claude #chatgpt #gemini #grok #shorts",
   "tags": [
     "ai",
     "shorts",
@@ -26,7 +26,6 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-16T10:00:00-06:00",
-  "comment": "Who's your champion?",
-  "paidPromotion": true
+  "publishAt": "2026-12-16T16:00:00-06:00",
+  "comment": "BYU or Indiana?"
 }
