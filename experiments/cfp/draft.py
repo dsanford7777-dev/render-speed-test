@@ -29,7 +29,9 @@ import sim                  # noqa: E402
 UNITS = ("offense", "defense", "special", "staff")
 UNIT_WORDS = {"offense": "offense", "defense": "defense", "special": "special teams", "staff": "coaching staff"}
 PICK_TRIES, CALL_TRIES = 3, 2
-MAX_TOKENS = 700
+# Room for the whole answer. Only the direct Anthropic call uses the number, and there a model's thinking counts toward it:
+# run draft-1 had 700 here and Claude Haiku's answers came back cut off or empty (see README-draft.md). 6000 is bracket.py's own.
+MAX_TOKENS = 6000
 _s = lambda enum: {"type": "string", "enum": list(enum)}
 SCHEMAS = {
     "pick": {"type": "object", "additionalProperties": False, "required": ["unit", "team", "why"],
@@ -208,7 +210,12 @@ class Ctx:
     def __init__(self, a, B, seed, max_usd, max_minutes):
         self.a, self.B, self.seed, self.lock, self.usd, self.calls = a, B, seed, threading.Lock(), 0.0, 0
         self.max_usd, self.stopped, self.give_up = max_usd, None, time.time() + 60 * max_minutes
+        self.unusable = {}                      # model -> answers that could not be used (shown in summary.json)
         self.keys = {"anthropic": os.environ.get("ANTHROPIC_API_KEY"), "kie": os.environ.get("KIE_API_KEY")}
+
+    def bad(self, model):
+        with self.lock:
+            self.unusable[model] = self.unusable.get(model, 0) + 1
 
     def call(self, spec, prompt, schema):
         """One fresh call. Returns a record with the reply text; raises B.ProviderError if the provider stays down."""
@@ -278,6 +285,8 @@ def run_draft(ctx, static, pool, specs, order, log):
             rec.update({"pick": n + 1, "slot": slot, "model": spec[1], "attempt": attempt, "parsed": d, "valid": problem is None,
                         "problem": problem, "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "prompt_tail": prompt[len(static):]})
             log.append(rec)
+            if problem is not None:
+                ctx.bad(spec[1])
             if problem is None:
                 done = {"unit": unit, "team": team, "why": str(d.get("why", ""))[:600], "auto": False}
                 break
@@ -333,6 +342,7 @@ class ModelCoach:
             last = d
             if ok:
                 return d
+            self.ctx.bad(self.spec[1])
         return last if isinstance(last, dict) else {}       # the engine logs it and lets its chart coach make this call
 
 
@@ -394,7 +404,7 @@ def run(a, B):
                "teams_models": {f"Team {s + 1}": specs[order[s]][1] for s in range(4)}, "completed": False}
 
     def save():
-        summary.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls})
+        summary.update({"usd_total": round(ctx.usd, 4), "model_calls": ctx.calls, "max_tokens": MAX_TOKENS, "unusable_answers": dict(ctx.unusable)})
         json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
     dlog = []
@@ -431,6 +441,7 @@ def run(a, B):
     bad = check(a.out)
     if a.dry_run and any(g["chart_coach_calls"] for g in games.values()):
         bad.append("a dry-run call was not usable: the runner is building a bad prompt or reply")
+    print("answers that could not be used, by model: " + (", ".join(f"{m} {n}" for m, n in sorted(ctx.unusable.items())) or "none"), flush=True)
     print(f"champion: {summary['champion']} ({summary['champion_model']}); {ctx.calls} model calls, ${ctx.usd:.2f}"
           + ("" if not bad else "; SELF-CHECK FAILED: " + "; ".join(bad)), flush=True)
     sys.exit(1 if bad else 0)
