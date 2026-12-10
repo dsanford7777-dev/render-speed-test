@@ -16,6 +16,11 @@ if os.path.isfile(os.path.join(folder, "players.csv")):     # a Heisman season f
     import heisman
     heisman.write_packs(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "coaches.csv")):     # the coach-of-the-year folder: its two packs are built by coach.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import coach
+    coach.write_packs(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "norank.json")):     # the no-rankings pack: build_pack_norank.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build_pack_norank
@@ -25,6 +30,16 @@ if os.path.isfile(os.path.join(folder, "evidence.json")):     # the Christmas ex
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import christmas
     christmas.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "country.json")):     # the country-building experiment: the country is written out by country.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import country
+    country.write_pack(folder)
+    sys.exit(0)
+if os.path.isfile(os.path.join(folder, "swap.json")):     # the conference-swap folder: its pack is built by swap.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import swap
+    swap.write_pack(folder)
     sys.exit(0)
 if os.path.isfile(os.path.join(folder, "conference.json")):     # the toughest-conference folder: its pack is built by conference.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
