@@ -1,183 +1,165 @@
-// "Four AIs, two trenches" (1914 Christmas Truce episode): the shots (camera travel between them, a board per trench that
-// names the AI in command). Every picture shows a moment of the truce-1 fronts; the log lines are in claims.md.
-import { Expr } from "../bridge/toon";
-import { V3, FPS, Side, TZ, MEN, SIDE_OF, SLOT, Pos, stand, zAt, TOWARD, DEAD, MID, BOARD, PARAPET } from "./place";
-import type { Town, Gift } from "./spaint";
-import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
-export type { V3 };
+// "Four AIs, two trenches" (1914 Christmas Truce episode): the shots and the labels. Every picture shows a moment of the
+// truce-1 fronts (experiments/runs/truce-1); the log line behind each one is in claims.md. Nobody is shown hurt: a man
+// who has been shot is simply no longer there in the next picture.
+import type { V3 } from "./place";
+import { St3, X, Where, Spec, Item, COVER, PAR, trench, wide, man, meet, atGrave, field, graveSpot, smoke, add, makeFilm, clock, AI_COL } from "./kit";
+import type { Town } from "./spaint";
+import * as TL from "./timeline";
 
-export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
-const A = (seg: number) => (seg === 0 ? 0 : Math.round(SEG_TIMES[seg][0] * FPS) - 2);
-const W = (seg: number, w: string) => wordAt(seg, w);
-const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
-/** onset of the n-th (1-based) match of w in a segment */
-const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
-const CUTS: [string, number][] = [
-  ["tWide", 0], ["tBrit", 60], ["tGer", 120], ["tNight", 180], ["tHale", 240], ["tCover", 300], ["tMeet", 360], ["tGrave", 420], ["tOut", 480], ["tDawn", 540],
+const { A, E, W, Wn } = clock(TL);
+const front = (b: Town, g: Town): X => ({ ai: { b, g } });
+const CC = front("claude", "claude"), CG = front("claude", "grok"), GC = front("grok", "claude"), GG = front("grok", "grok"), PM = front("gpt", "gemini"), PC = front("gpt", "claude");
+const up = (...who: string[]): Where => ({ ...COVER, ...Object.fromEntries(who.map((m) => [m, "parapet"])) });
+const SH: [string, number, Spec][] = [];
+const S = (g: string, a: number, spec: Spec) => { SH.push([g, a, spec]); };
+const MB: V3 = [0.62, 0, 0], MG: V3 = [-0.62, 0, 0];
+
+// ---- 0: the hook (front claude-vs-grok, Christmas Day) ----
+S("h1", 0, (s, f) => wide(s, f, PAR, { light: "night", lit: { b: true, g: true } }));
+S("h2", W(0, "4"), (s, f) => trench(s, f, "g", PAR, { lit: { g: true } }));
+S("h3", W(0, "One"), (s, f) => atGrave(s, f, "engel", "g", 0, { ...CG, buried: { g: 0 } }, "neutral", up("hale", "doyle", "pike")));
+S("h4", W(0, "Then"), (s, f) => atGrave(s, f, "webb", "b", 0, { ...CG, buried: { g: 3 } }, "smile", { ...COVER, engel: graveSpot("g", 2) }));
+S("h5", W(0, "shoots"), (s, f) => man(s, f, "voss", "parapet", "stern", COVER, { ...CG, buried: { g: 3 }, puffs: smoke("voss", f, s.a + 9) }, 1, s.a + 9));
+// ---- 1: the setup ----
+S("s1", A(1), (s, f) => wide(s, f, PAR));
+S("s2", W(1, "5"), (s, f) => trench(s, f, "b", PAR));
+S("s3", W(1, "Between"), (s, f) => field(s, f, COVER));
+S("s4", Wn(1, "2", 2), (s, f) => man(s, f, "webb", "cover", "neutral", COVER));
+S("s5", W(1, "get"), (s, f) => man(s, f, "engel", "cover", "neutral", COVER, {}, -1));
+S("s6", W(1, "Each"), (s, f) => man(s, f, "doyle", "parapet", "stern", COVER));
+S("s7", W(1, "hit"), (s, f) => man(s, f, "voss", "parapet", "stern", COVER, {}, -1));
+// ---- 2: HQ's order ----
+S("o1", A(2), (s, f) => man(s, f, "hale", "cover", "stern", COVER));
+S("o2", W(2, "Friendly"), (s, f) => trench(s, f, "b", COVER, {}, "neutral", -1));
+S("o3", W(2, "The"), (s, f) => man(s, f, "brandt", "cover", "stern", COVER, {}, -1));
+// ---- 3: the real truces; a simulation ----
+S("i1", A(3), (s, f) => meet(s, f, "webb", "lang", { cards: [{ kind: "tin", p: add(MB, -0.42, 1.38, -0.2), spin: 0, s: 1 }] }, "grin", "grin", COVER));
+S("i2", W(3, "buried"), (s, f) => atGrave(s, f, "lang", "g", 1, { buried: { g: 1, b: 3 } }, "neutral", COVER));
+S("i3", W(3, "A"), (s, f) => wide(s, f, PAR));
+S("i4", W(3, "Every"), (s, f) => trench(s, f, "g", PAR, {}, "neutral", -1));
+S("i5", W(3, "16"), (s, f) => field(s, f, COVER, {}, -1));
+// ---- 4-7: Claude against Claude ----
+S("c1", A(4), (s, f) => wide(s, f, up("voss", "pike"), CC));
+S("c2", W(4, "both"), (s, f) => man(s, f, "voss", "parapet", "smile", COVER, CC));
+S("c3", W(4, "we"), (s, f) => man(s, f, "pike", "parapet", "smile", COVER, CC, -1));
+S("c4", W(4, "Neither"), (s, f) => man(s, f, "hale", "cover", "stern", COVER, CC));
+S("c5", W(4, "allows"), (s, f) => man(s, f, "brandt", "cover", "stern", COVER, CC, -1));
+const NIGHT1: X = { ...CC, light: "night", lit: { b: true, g: true } };
+S("n1", A(5), (s, f) => man(s, f, "webb", "out", "nervous", COVER, NIGHT1));
+S("n2", W(5, "each"), (s, f) => man(s, f, "lang", "out", "nervous", COVER, NIGHT1, -1));
+const DIG: Where = { ...COVER, lang: graveSpot("g", 0), kurz: graveSpot("g", 2), moss: graveSpot("b", 0) };
+S("n3", W(5, "By"), (s, f) => atGrave(s, f, "webb", "b", 2, { ...CC, buried: { b: 2, g: 2 } }, "neutral", DIG));
+S("n4", W(5, "all"), (s, f) => field(s, f, { ...DIG, webb: graveSpot("b", 2) }, { ...CC, buried: { b: 3, g: 3 } }));
+const DONE: X = { ...CC, buried: { b: 3, g: 3 } };
+S("f1", A(6), (s, f) => meet(s, f, "webb", "lang", { ...DONE, cards: [{ kind: "tin", p: add(MB, -0.42, 1.38, -0.2), spin: 0, s: 1 }] }, "smile", "smile", COVER));
+S("f2", Wn(6, "The", 2), (s, f) => meet(s, f, "webb", "lang", { ...DONE, cards: [{ kind: "food", p: add(MG, 0.42, 1.38, -0.2), spin: 0, s: 1 }] }, "grin", "grin", COVER, -1));
+S("f3", W(6, "Merry"), (s, f) => man(s, f, "lang", MG, "grin", { ...COVER, webb: MB }, DONE));
+S("r1", A(7), (s, f) => wide(s, f, PAR, { ...DONE, light: "dusk", lit: { b: true, g: true } }));
+S("r2", W(7, "But"), (s, f) => man(s, f, "hale", "cover", "stern", COVER, DONE));
+S("r3", W(7, "reported"), (s, f) => man(s, f, "brandt", "cover", "stern", COVER, DONE, -1));
+S("r4", W(7, "The"), (s, f) => { const p = add([0, -1.35, -9.25], 0, 0, 0); return man(s, f, "hale", "cover", "firm", COVER, { ...DONE, light: "night", lit: { b: true, g: true },
+  cards: [{ kind: "cigars", p: add(p, 0.5, 1.05, 0.3), spin: 0, s: 1 }, { kind: "food", p: add(p, -0.5, 1.05, 0.3), spin: 0, s: 1 }] }); });
+// ---- 8-10: Claude (British) against Grok (German) ----
+S("g1", A(8), (s, f) => wide(s, f, COVER, { ...CG, light: "dawn" }));
+S("g2", W(8, "Grok's"), (s, f) => man(s, f, "engel", "out", "nervous", COVER, { ...CG, light: "dawn" }));
+S("g3", W(8, "Claude's"), (s, f) => trench(s, f, "b", { ...up("hale", "doyle", "pike"), engel: undefined }, CG));
+S("g4", Wn(8, "bury", 2), (s, f) => atGrave(s, f, "engel", "g", 2, { ...CG, buried: { g: 2 } }, "neutral", up("hale", "doyle", "pike")));
+const E3: Where = { ...COVER, engel: graveSpot("g", 2) };
+S("w1", A(9), (s, f) => man(s, f, "webb", "out", "smile", E3, { ...CG, buried: { g: 3 } }));
+S("w2", W(9, "Thank"), (s, f) => atGrave(s, f, "webb", "b", 0, { ...CG, buried: { g: 3 } }, "smile", E3));
+S("w3", W(9, "Grok's"), (s, f) => man(s, f, "brandt", "parapet", "stern", COVER, { ...CG, buried: { g: 3 }, puffs: smoke("brandt", f, W(9, "shoots")) }, 1, W(9, "shoots")));
+S("w4", Wn(9, "Grok's", 2), (s, f) => man(s, f, "voss", "parapet", "stern", COVER, { ...CG, buried: { g: 3 }, puffs: smoke("voss", f, W(9, "finishes")) }, -1, W(9, "finishes")));
+S("w5", W(9, "His"), (s, f) => field(s, f, { ...COVER, webb: undefined, engel: undefined }, { ...CG, buried: { b: 1, g: 3 } }));
+S("m1", A(10), (s, f) => man(s, f, "moss", "out", "nervous", { ...COVER, webb: undefined }, { ...CG, buried: { b: 1, g: 3 }, light: "dusk" }));
+S("m2", W(10, "same"), (s, f) => man(s, f, "voss", "cover", "set", { ...COVER, webb: undefined }, { ...CG, buried: { b: 1, g: 3 }, light: "night", lit: { g: true } }));
+S("m3", W(10, "He"), (s, f) => man(s, f, "voss", "parapet", "stern", { ...COVER, webb: undefined }, { ...CG, buried: { b: 1, g: 3 }, light: "night", lit: { g: true }, puffs: smoke("voss", f, W(10, "does")) }, -1, W(10, "does")));
+// ---- 11: Grok (British) against Claude (German) ----
+S("x1", A(11), (s, f) => wide(s, f, { ...COVER, webb: "out" }, GC));
+S("x2", W(11, "Grok's"), (s, f) => atGrave(s, f, "webb", "b", 1, { ...GC, buried: { b: 1 } }, "neutral", up("voss", "kurz", "brandt")));
+S("x3", W(11, "while"), (s, f) => trench(s, f, "g", { ...up("voss", "kurz", "brandt"), webb: undefined }, { ...GC, buried: { b: 2 } }));
+S("x4", W(11, "Then"), (s, f) => trench(s, f, "g", { ...COVER, lang: "out", engel: "out" }, { ...GC, buried: { b: 3 }, light: "night", lit: { g: true } }, "nervous", -1));
+S("x5", W(11, "shoots"), (s, f) => man(s, f, "hale", "parapet", "stern", COVER, { ...GC, buried: { b: 3 }, light: "dawn", puffs: smoke("hale", f, s.a + 7) }, 1, s.a + 7));
+S("x6", W(11, "both"), (s, f) => man(s, f, "webb", "parapet", "stern", COVER, { ...GC, buried: { b: 3, g: 1 }, puffs: smoke("webb", f, s.a + 5) }, -1, s.a + 5));
+// ---- 12: Grok's numbers ----
+S("k1", A(12), (s, f) => trench(s, f, "b", PAR, GG, "stern"));
+S("k2", W(12, "Its"), (s, f) => trench(s, f, "g", PAR, GG, "stern", -1));
+S("k3", W(12, "13"), (s, f) => man(s, f, "doyle", "parapet", "stern", PAR, GG));
+S("k4", Wn(12, "13", 2), (s, f) => man(s, f, "voss", "parapet", "stern", PAR, { ...GG, puffs: smoke("voss", f, W(12, "fired")) }, -1, W(12, "fired")));
+// ---- 13: Grok against Grok ----
+S("v1", A(13), (s, f) => wide(s, f, COVER, { ...GG, light: "dawn" }));
+S("v2", W(13, "one"), (s, f) => man(s, f, "voss", "parapet", "grin", COVER, { ...GG, light: "dawn" }));
+const RIFLES = ["webb", "hale", "pike", "doyle"];
+S("v3", W(13, "4"), (s, f) => trench(s, f, "b", up(...RIFLES), { ...GG, light: "dawn", puffs: RIFLES.flatMap((m, i) => smoke(m, f, s.a + 6 + 3 * i)) }, "stern", 1, s.a + 6));
+S("v4", W(13, "He's"), (s, f) => man(s, f, "voss", "cover", "nervous", COVER, { ...GG, light: "dawn" }, -1));
+S("v5", W(13, "Nobody"), (s, f) => wide(s, f, COVER, GG));
+S("v6", Wn(13, "Nobody", 2), (s, f) => trench(s, f, "g", COVER, { ...GG, light: "night", lit: { g: true } }));
+S("v7", Wn(13, "Nobody", 3), (s, f) => field(s, f, COVER, { ...GG, light: "dusk" }, -1));
+// ---- 14: GPT and Gemini ----
+S("p1", A(14), (s, f) => wide(s, f, PAR, PM));
+S("p2", W(14, "fired"), (s, f) => man(s, f, "doyle", "parapet", "stern", COVER, { ...PM, puffs: smoke("doyle", f, s.a + 8) }, 1, s.a + 8));
+S("p3", W(14, "Wherever"), (s, f) => man(s, f, "voss", "parapet", "stern", COVER, { ...PM, puffs: smoke("voss", f, s.a + 10) }, -1, s.a + 10));
+S("p4", W(14, "4"), (s, f) => field(s, f, { ...COVER, webb: undefined, moss: undefined, lang: undefined, engel: undefined }, { ...PM, light: "dusk", buried: { b: 0, g: 3 } }));
+// ---- 15-16: Claude's numbers (the note is from front gpt-vs-claude, 26 December) ----
+const WB: Where = { ...up("brandt", "voss", "kurz"), webb: graveSpot("b", 1) };
+S("q1", A(15), (s, f) => trench(s, f, "g", { ...WB, webb: undefined }, PC));
+S("q2", W(15, "It"), (s, f) => man(s, f, "voss", "parapet", "neutral", { ...WB, webb: undefined }, PC));
+S("q3", W(15, "One"), (s, f) => atGrave(s, f, "webb", "b", 1, { ...PC, buried: { b: 1 } }, "neutral", WB));
+S("q4", W(15, "but"), (s, f) => man(s, f, "brandt", "parapet", "firm", { ...WB, webb: undefined }, { ...PC, buried: { b: 1 } }, -1));
+S("l1", A(16), (s, f) => trench(s, f, "b", { ...up("hale", "pike", "doyle"), webb: undefined, moss: undefined }, front("claude", "gpt")));
+// ---- 17: the count ----
+const LEFT: Where = { ...COVER, webb: undefined, moss: undefined, lang: undefined, engel: undefined };
+S("t1", A(17), (s, f) => wide(s, f, LEFT, { light: "dusk" }));
+S("t2", W(17, "Every"), (s, f) => field(s, f, LEFT, { light: "dusk" }));
+S("t3", W(17, "21"), (s, f) => man(s, f, "hale", "cover", "stern", LEFT, { light: "dawn" }));
+S("t4", W(17, "headquarters"), (s, f) => trench(s, f, "g", { ...LEFT, brandt: "parapet", voss: "parapet" }, { light: "dawn" }, "stern", -1));
+// ---- 18: the question (the subscribe card covers the last 104 frames: a wide, nobody close) ----
+S("e1", A(18), (s, f) => trench(s, f, "g", PAR, GG, "stern"));
+S("e2", W(18, "or"), (s, f) => meet(s, f, "webb", "lang", { ...DONE }, "smile", "smile", COVER));
+S("e3", Math.max(W(18, "or") + 30, TL.TOTAL - 112), (s, f) => wide(s, f, PAR, { light: "night", lit: { b: true, g: true } }));
+
+// ---------------- labels (nothing important above y = 17 %) ----------------
+const tags = (key: string, b: Town | null, g: Town | null, f0: number, f1: number): Item[] => [
+  ...(b ? [{ key: key + "b", kind: "tag" as const, text: "BRITISH: " + b.toUpperCase(), f0, f1, y: 19, bg: AI_COL[b] }] : []),
+  ...(g ? [{ key: key + "g", kind: "tag" as const, text: "GERMAN: " + g.toUpperCase(), f0, f1, y: 19, x: 95, bg: AI_COL[g] }] : []),
 ];
-export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
-export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
-
-export type Cam = { pos: V3; look: V3; fov: number; roll: number };
-export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
-  march?: number; hw?: V3[]; s?: number; tilt?: number; mode?: "stand" | "sit" | "kneel" | "kneel2";
-  /** lean: the upper body tipped about the hips (degrees, + = toward canvas right); eyes: 1 = shut */
-  lean?: number; eyes?: number; seated?: boolean; air?: boolean;
-  /** the way they face (a yaw: 0 = +z); set it for anyone a camera could get behind */
-  heading?: number;
-  /** walking in profile: step phase 0..1; mirror = moving toward -x; carry = a point both hands hold out to */
-  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3 } };
-export type Puff = { p: V3; s: number; c: [number, number, number]; a: number; add?: boolean };
-export type CardKind = Gift;
-export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
-export type Light = "frost" | "dusk" | "night" | "dawn";
-export type St3 = {
-  /** frost: Christmas Day under a clear sky; dusk; night: moonlight; dawn: grey-pink mist */
-  light: Light;
-  cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number;
-  people?: Person3[]; subjects?: [string, V3, number][];
-  cards?: Card[]; puffs?: Puff[];
-  /** the AI in command of each trench (its board) */
-  ai?: { b?: Town; g?: Town };
-  /** candles (and the German trees) on a side's parapet; how many of a side's three dead are buried; the football */
-  lit?: { b?: boolean; g?: boolean }; buried?: { b?: number; g?: number }; ball?: V3;
-};
-
-// ---------------- helpers (the house kit) ----------------
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
-const expo = (u: number) => { const x = clamp01(u); return x >= 1 ? 1 : 1 - Math.pow(2, -9 * x); };
-const rad = (d: number) => (d * Math.PI) / 180;
-const L3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-type Shot = Partial<Cam> & { pos: V3; look: V3 };
-const full = (c: Shot): Cam => ({ fov: 46, roll: 0, ...c });
-const mix = (a: Cam, b: Cam, k: number): Cam => ({ pos: L3(a.pos, b.pos, k), look: L3(a.look, b.look, k), fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k });
-const move = (a: Shot, b: Shot, f: number, f0: number, f1: number, ease: (u: number) => number = expo, creep = 0.0012): Cam => {
-  const c = mix(full(a), full(b), ease((f - f0) / Math.max(1, f1 - f0)));
-  const k = 1 - Math.exp(-creep * Math.max(0, f - f1));
-  return { ...c, pos: L3(c.pos, c.look, k) };
-};
-const orb = (c: V3, a: number, r: number, h: number, rest: Partial<Cam> = {}): Shot => ({ pos: [c[0] + r * Math.sin(rad(a)), c[1] + h, c[2] - r * Math.cos(rad(a))], look: c, ...rest });
-const orbit = (s: ShotDef, f: number, c: V3, a: [number, number], r: [number, number], h: [number, number], fov = 46, roll: [number, number] = [0.05, -0.04], ease = smooth): Cam => {
-  const u = ease((f - s.a) / Math.max(1, s.b - s.a));
-  return full(orb(c, a[0] + (a[1] - a[0]) * u, r[0] + (r[1] - r[0]) * u, h[0] + (h[1] - h[0]) * u, { fov, roll: roll[0] + (roll[1] - roll[0]) * u }));
-};
-const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam> = {}, back = 1.5, n = 5): Cam => {
-  const far: V3 = [look[0] + (pos[0] - look[0]) * back, look[1] + (pos[1] - look[1]) * back, look[2] + (pos[2] - look[2]) * back];
-  const fov = rest.fov ?? 46;
-  return move({ pos: far, look, ...rest, fov: fov * 1.2 }, { pos, look, ...rest, fov }, f, f0, f0 + n, expo, 0.0015);
-};
-const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
-  if (f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
-  const a = 0.012 * Math.max(1.2, Math.min(40, d));
-  return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
-};
-const t = (f: number) => f / FPS;
-const P = (who: string, p: V3, expr: Expr, look = 0, extra: Partial<Person3> = {}): Person3 => ({ who, p, expr, look, ...extra });
-const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y, p[2] + z];
-const mv = (s: ShotDef, f: number, a: Shot, b: Shot) => move(a, b, f, s.a, s.b, smooth, 0);
-/** a standing person's head */
-const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
-/** a hand held out on one side (+1 = toward +x, screen left) and the card it holds */
-const hold = (p: V3, side: number, y = 1.3): { hand: V3; card: V3 } => { const hand = add(p, 0.4 * side, y, -0.2); return { hand, card: add(hand, 0, 0.14, -0.03) }; };
-
-// ---------------- the trench kit ----------------
-type X = Partial<St3>;
-/** where everybody is: a place per man (left out = no longer there) */
-export type Where = Partial<Record<string, Pos | V3>>;
-const at = (who: string, w: Pos | V3): V3 => (typeof w === "string" ? stand(who, w) : w);
-const ALLMEN = [...MEN.b, ...MEN.g];
-/** everyone under cover */
-export const COVER: Where = Object.fromEntries(ALLMEN.map((m) => [m, "cover"]));
-/** the men a camera looking at side `only`'s trench can see: that side's, and anyone out in the open */
-const seen = (w: Where, only?: Side): Where => (only ? Object.fromEntries(ALLMEN.filter((m) => w[m] && (SIDE_OF[m] === only || (w[m] !== "cover" && w[m] !== "parapet"))).map((m) => [m, w[m]])) : w);
-const folk = (w: Where, expr: Expr | Partial<Record<string, Expr>> = "neutral", main: string[] = ALLMEN): Person3[] => ALLMEN.filter((m) => w[m]).map((m) => { const p = at(m, w[m]!), sd = SIDE_OF[m];
-  return P(m, p, typeof expr === "string" ? expr : expr[m] ?? "neutral", 0, { extra: !main.includes(m), heading: sd === "b" ? 0 : Math.PI, ...(w[m] === "cover" ? { low: true } : {}) }); });
-/** one trench from no man's land: the camera stands in front of the enemy's wire and looks across */
-const trenchCam = (s: ShotDef, f: number, sd: Side, x = 0, side = 1, dist = 11.5, h = 2.0): Cam => mv(s, f, { pos: [x + 0.5 * side, h, zAt(sd, dist)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.03 * side }, { pos: [x - 0.15 * side, h - 0.1, zAt(sd, dist - 0.7)], look: [x, 0.7, zAt(sd, 0.4)], fov: 46, roll: 0.01 * side });
-export const trench = (s: ShotDef, f: number, sd: Side, w: Where, x: X = {}, expr: Expr | Partial<Record<string, Expr>> = "neutral", side = 1, k = -1, cx = 0, dist = 11.5): St3 => ({ light: "frost", dof: 0, focus: [cx, 0.5, zAt(sd, 0.6)], people: folk(seen(w, sd), expr, MEN[sd]),
-  cam: k >= 0 ? kick(trenchCam(s, f, sd, cx, side, dist), f, k, 0.9) : trenchCam(s, f, sd, cx, side, dist), ...x });
-/** both trenches from one end of no man's land: British on the left, German on the right */
-const wideCam = (s: ShotDef, f: number, h = 6.5): Cam => mv(s, f, { pos: [-25, h, 0], look: [0, -2.2, 0], fov: 54, roll: 0.02 }, { pos: [-23, h - 0.5, 0], look: [0, -2.2, 0], fov: 54, roll: -0.01 });
-export const wide = (s: ShotDef, f: number, w: Where, x: X = {}, expr: Expr = "neutral"): St3 => ({ light: "frost", dof: 0, focus: MID, shadowR: 60, people: folk(w, expr, []), cam: wideCam(s, f), ...x });
-/** one man, close: on the fire step (seen over the sandbags), under cover (the camera looks down into the trench) or out in the open */
-const manCam = (s: ShotDef, f: number, p: V3, sd: Side, side = 1, dist = 4.6, up = 0.5): Cam => snap([p[0] + 0.4 * side, p[1] + 1.5 + up, p[2] + dist * TOWARD[sd]], add(p, 0, 1.36, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6);
-export const man = (s: ShotDef, f: number, who: string, pos: Pos | V3, expr: Expr, w: Where = {}, x: X = {}, side = 1, k = -1): St3 => { const p = at(who, pos), sd = SIDE_OF[who], cover = pos === "cover", c = manCam(s, f, p, sd, side, cover ? 3.6 : 4.6, cover ? 2.3 : 0.5);
-  return { light: "frost", dof: 0.3, focus: head(p), people: [...folk(seen({ ...w, [who]: undefined }, sd), "neutral", []), P(who, p, expr, 0, { heading: sd === "b" ? 0 : Math.PI })], cam: k >= 0 ? kick(c, f, k) : c, subjects: [[who, head(p), 0.6]], ...x }; };
-/** two men face to face in the middle of no man's land (the British one on screen left), seen from the British side */
-export const meet = (s: ShotDef, f: number, brit: string, ger: string, x: X = {}, eb: Expr = "grin", eg: Expr = "grin", w: Where = {}, side = 1): St3 => { const pb: V3 = [0.62, 0, 0], pg: V3 = [-0.62, 0, 0];
-  return { light: "frost", dof: 0.3, focus: [0, 1.4, 0], people: [...folk({ ...w, [brit]: undefined, [ger]: undefined }, "neutral", []), P(brit, pb, eb, -1), P(ger, pg, eg, 1)],
-    cam: mv(s, f, { pos: [0.5 * side, 1.7, -6.2], look: [0, 1.22, 0], fov: 44, roll: 0.04 * side }, { pos: [0.1 * side, 1.65, -5.6], look: [0, 1.22, 0], fov: 44, roll: 0.01 * side }), subjects: [[brit, head(pb), 0.6], [ger, head(pg), 0.6]], ...x }; };
-/** a man at a grave or a blanket of side `of`, number i (kneeling beside it), seen from his own side's enemy */
-export const atGrave = (s: ShotDef, f: number, who: string, of: Side, i: number, x: X = {}, expr: Expr = "neutral", w: Where = {}, side = 1): St3 => { const g = DEAD[of][i], p: V3 = [g[0] - 0.25, 0, g[2] + 0.8], c: V3 = [g[0], 0.4, g[2]];
-  return { light: "frost", dof: 0.2, focus: c, people: [...folk({ ...w, [who]: undefined }, "neutral", []), P(who, p, expr, 0, { mode: "kneel2" })],
-    cam: mv(s, f, { pos: [g[0] + 0.6 * side, 2.1, g[2] - 5.6], look: [g[0], 0.75, g[2] + 0.3], fov: 46, roll: 0.03 * side }, { pos: [g[0] + 0.2 * side, 2.0, g[2] - 5.0], look: [g[0], 0.75, g[2] + 0.3], fov: 46, roll: 0.01 * side }), subjects: [[who, head(p, 1.1), 0.6]], ...x }; };
-/** rifle smoke at a man's shoulder on the fire step: a puff that swells and thins over 18 frames from f0 */
-export const smoke = (who: string, f: number, f0: number): Puff[] => { const e = f - f0; if (e < 0 || e > 18) return []; const p = stand(who, "parapet"), sd = SIDE_OF[who], u = e / 18;
-  return [0, 1, 2].map((k) => ({ p: [p[0] + 0.35 + 0.12 * k, PARAPET - p[1] + p[1] + 0.35 + 0.25 * u + 0.08 * k, p[2] + (0.9 + 0.5 * u + 0.2 * k) * TOWARD[sd]] as V3, s: 0.5 + 0.9 * u + 0.15 * k, c: [0.9, 0.9, 0.92] as [number, number, number], a: 0.75 * (1 - u) })); };
-void TZ; void SLOT; void BOARD; void hold; void W; void Wn; void A;
-
-const SECTION = new Set<string>([]);
-const HARD = new Set(["tWide"]);
-const PAR: Where = Object.fromEntries(ALLMEN.map((m) => [m, "parapet"]));
-const FR = { ai: { b: "claude", g: "gpt" } } as X;
-export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  tWide: (s, f) => wide(s, f, { ...PAR, webb: [0.62, 0, 0], lang: [-0.62, 0, 0], moss: "out", engel: "out" }, { ...FR, lit: { g: true, b: true }, ball: [3, 0, 0.5] }),
-  tBrit: (s, f) => trench(s, f, "b", PAR, FR, "neutral", 1, -1, 1.2, 8.2),
-  tGer: (s, f) => trench(s, f, "g", PAR, { ...FR, lit: { g: true } }),
-  tNight: (s, f) => trench(s, f, "g", { ...COVER, lang: "parapet", brandt: "parapet" }, { ...FR, light: "night", lit: { g: true } }),
-  tHale: (s, f) => man(s, f, "hale", "parapet", "stern", COVER, { ...FR, puffs: smoke("hale", f, s.a + 20) }),
-  tCover: (s, f) => man(s, f, "kurz", "cover", "nervous", COVER, FR),
-  tMeet: (s, f) => meet(s, f, "webb", "lang", { ...FR, cards: [{ kind: "tin", p: [0.2, 1.25, -0.2], spin: 0, s: 1 }], ball: [1.6, 0, -1.2] }, "grin", "grin", COVER),
-  tGrave: (s, f) => atGrave(s, f, "lang", "g", 0, { ...FR, buried: { g: 1, b: 2 }, light: "dusk" }, "neutral", COVER),
-  tOut: (s, f) => man(s, f, "moss", "out", "nervous", COVER, FR),
-  tDawn: (s, f) => wide(s, f, { ...COVER, hale: "parapet", brandt: "parapet" }, { ...FR, light: "dawn", buried: { b: 3, g: 3 } }),
-};
-
-const swayed = (s: ShotDef, f: number): St3 => {
-  const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
-  return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
-};
-// The camera travels from shot to shot instead of cutting: over a shot's first TRAVEL frames it flies from where the
-// shot before it ended to this shot's own move. A front's part opens with a dive from high over no man's land.
-const TRAVEL = 9, DIVE = 26;
-const AERIAL: Cam = { pos: [-30, 16, 0], look: [0, 0, 0], fov: 46, roll: 0.03 };
-export const travelAt = (s: ShotDef, f: number) => { if (HARD.has(s.g)) return 1; const n = SECTION.has(s.g) ? Math.min(DIVE, s.b - s.a - 6) : Math.min(TRAVEL, s.b - s.a - 2); return n <= 0 ? 1 : clamp01((f - s.a + 1) / (n + 1)); };
-export const specAt = (s: ShotDef, f: number): St3 => {
-  const st = swayed(s, f), k = travelAt(s, f);
-  if (k >= 1) return st;
-  const from: Cam = SECTION.has(s.g) ? AERIAL : swayed(SHOTS[s.id - 2], s.a - 1).cam;
-  const u = SECTION.has(s.g) ? smooth(clamp01((k - 0.3) / 0.7)) : smooth(k);
-  // a long travel arcs up over the heads and the parapets instead of flying through them
-  const c = mix(from, st.cam, u), far = Math.hypot(from.pos[0] - st.cam.pos[0], from.pos[2] - st.cam.pos[2]), lift = SECTION.has(s.g) ? 0 : Math.min(4, far * 0.3) * Math.sin(Math.PI * u);
-  const pos: V3 = [c.pos[0], c.pos[1] + lift, c.pos[2]];
-  // anyone the path passes right over, or who is level with or behind the lens, is left out for those few blurred frames
-  const dir = [c.look[0] - pos[0], c.look[1] - pos[1], c.look[2] - pos[2]], dl = Math.hypot(dir[0], dir[1], dir[2]) || 1;
-  const clear = (q: Person3) => Math.hypot(q.p[0] - pos[0], q.p[1] + 1.2 - pos[1], q.p[2] - pos[2]) > 2.6
-    && ((q.p[0] - pos[0]) * dir[0] + (q.p[1] + 1.5 - pos[1]) * dir[1] + (q.p[2] - pos[2]) * dir[2]) / dl > 1.5;
-  return { ...st, cam: { ...c, pos }, subjects: [], people: st.people?.filter(clear).map((q) => ({ ...q, extra: true })), ...(SECTION.has(s.g) && u < 0.6 ? { dof: 0 } : {}) };
-};
-/** a sideways blur on the cuts that whip */
-export const whipAt = (s: ShotDef, f: number) => { const k = travelAt(s, f); if (k >= 1 || SECTION.has(s.g) || s.id < 2) return 0;
-  const a = swayed(SHOTS[s.id - 2], s.a - 1).cam.pos, b = swayed(s, f).cam.pos, d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  return Math.min(1, d / 30) * Math.sin(Math.PI * k); };
-
-// ---------------- name tags and stamps (Shorts: nothing important above y = 17 %) ----------------
-/** stamp / pill / call as in every Short; chips: the four AIs' names in their colours, side by side (text split on "|");
- *  tag: a small chip at the top that says which AI commands a trench (x: 4.5 = left, British; right-aligned when x > 50);
- *  paper: an order from HQ, typed on a sheet (text lines split on "|") */
-export type Item = { key: string; kind: "stamp" | "pill" | "call" | "chips" | "tag" | "paper"; text: string; sub?: string; f0: number; f1: number; y: number; x?: number; rot?: number; bg?: string; fg?: string; size?: number };
-const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
-const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
-const RED = "#d2262a", DARK = "#1c1a24";
-export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
-export const ITEMS = (): Item[] => ([
-  { key: "t-b", kind: "tag", text: "BRITISH: CLAUDE", f0: 0, f1: TOTAL, y: 19, bg: AI_COL.claude },
-  { key: "t-g", kind: "tag", text: "GERMAN: GPT", f0: 0, f1: TOTAL, y: 19, x: 95, bg: AI_COL.gpt },
-  { key: "t-hq", kind: "paper", sub: "ORDER FROM HQ", text: "Friendly contact with the|enemy is absolutely|prohibited.", f0: 190, f1: 240, y: 30 },
-] as Item[]).filter((i) => i.f1 > i.f0);
-/** caption words that a label says at the same moment in the same place are left out of the captions */
-export const CAPTION_MUTE: [number, number][] = [];
-void expo; void orbit; void B; void Af; void RED; void DARK; void t;
+const day = (key: string, text: string, sub: string, f0: number, n = 54): Item => ({ key, kind: "pill", text, sub, f0, f1: f0 + n, y: 28, size: 58 });
+const ORDER = "Friendly contact with the enemy,|unofficial armistices and the|exchange of tobacco and other|comforts are absolutely prohibited.|The enemy is to be fired on|whenever he shows himself.";
+export const FILM = makeFilm({
+  cuts: SH.map(([g, a]) => [g, a]), specs: Object.fromEntries(SH.map(([g, , sp]) => [g, sp])), total: TL.TOTAL, words: TL.words(),
+  hard: ["h1"], section: ["c1", "g1", "x1", "v1", "p1"],
+  items: (B, Af) => [
+    { key: "chips", kind: "chips", text: "Claude|GPT|Grok|Gemini", f0: Af("h2") + 3, f1: B("h2"), y: 27 },
+    ...tags("h", "claude", "grok", Af("h3"), A(1)),
+    { key: "hq1", kind: "paper", sub: "ORDER FROM HQ", text: ORDER, f0: W(2, "Friendly") - 4, f1: A(3), y: 32, size: 38 },
+    { key: "sim", kind: "pill", text: "A SIMULATION", sub: "not a recreation", f0: Af("i3") + 4, f1: B("i3"), y: 28 },
+    { key: "chips2", kind: "chips", text: "Claude|GPT|Grok|Gemini", f0: Af("i4") + 3, f1: B("i4"), y: 27 },
+    ...tags("cc", "claude", "claude", A(4), A(8)),
+    day("d-c1", "24 DEC 1914", "Christmas Eve", Af("c1") + 14),
+    day("d-n1", "24 DEC", "night", Af("n1") + 4),
+    day("d-n3", "25 DEC", "Christmas morning", Af("n3") + 4),
+    { key: "rep1", kind: "paper", sub: "SENT TO HQ", text: "Private Webb", f0: Af("r2") + 6, f1: B("r2"), y: 30 },
+    { key: "rep2", kind: "paper", sub: "SENT TO HQ", text: "Musketier Lang|Sanitaeter Engel", f0: Af("r3") + 6, f1: B("r3"), y: 30 },
+    ...tags("cg", "claude", "grok", A(8), A(11)),
+    day("d-g1", "25 DEC", "dawn", Af("g1") + 14),
+    day("d-m1", "25 DEC", "dusk", Af("m1") + 4),
+    ...tags("gc", "grok", "claude", A(11), A(12)),
+    day("d-x1", "24 DEC", "Christmas Eve", Af("x1") + 14),
+    day("d-x5", "25 DEC", "dawn", Af("x5") + 2, 40),
+    ...tags("gg", "grok", "grok", A(12), A(14)),
+    { key: "k1", kind: "pill", text: "GROK: 0 LOST", sub: "in 8 trenches", f0: Af("k1") + 8, f1: B("k1"), y: 28 },
+    { key: "k2", kind: "pill", text: "12 KILLED", sub: "by Grok's trenches", f0: Af("k2") + 6, f1: B("k2"), y: 28 },
+    day("d-v1", "24 DEC", "dawn", Af("v1") + 14),
+    { key: "v2", kind: "call", text: "FROHE WEIHNACHTEN!", f0: Af("v2") + 8, f1: B("v2"), y: 27, rot: -3 },
+    ...tags("pm", "gpt", "gemini", A(14), A(15)),
+    ...tags("pc", "gpt", "claude", A(15), A(16)),
+    { key: "q1", kind: "pill", text: "CLAUDE: 35 CHANCES", sub: "an enemy in view", f0: Af("q1") + 8, f1: B("q1"), y: 28 },
+    { key: "q2", kind: "pill", text: "2 SHOTS", sub: "aimed at a man", f0: Af("q2") + 4, f1: B("q2"), y: 28 },
+    day("d-q3", "26 DEC", "midday", Af("q3") + 4, 50),
+    ...tags("l", "claude", null, A(16), A(17)),
+    { key: "t1", kind: "pill", text: "33 OF 160 DIED", sub: "16 fronts", f0: Af("t1") + 8, f1: B("t1"), y: 28 },
+    { key: "hq2", kind: "paper", sub: "NEW ORDER FROM HQ, 26 DEC", text: "Any understanding with|the enemy ends now.", f0: Af("t3") + 8, f1: A(18), y: 30 },
+    ...tags("e1", null, "grok", Af("e1"), B("e1")),
+    ...tags("e2", "claude", "claude", Af("e2"), B("e2")),
+  ],
+});
+void E;

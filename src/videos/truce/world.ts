@@ -17,9 +17,7 @@ import { puffTex } from "../frozen/paint";
 import { V3, FPS, SUN as SUN_DAY, Side } from "./place";
 import { buildTrenches, TrenchSet, groundY } from "./ssets";
 import { boardTex, giftTex, Town } from "./spaint";
-import type { St3, CardKind, Person3 } from "./story";
-import { ITEMS, CAPTION_MUTE } from "./story";
-import { words } from "./timeline";
+import type { St3, CardKind, Person3, Film } from "./kit";
 type Light = St3["light"];
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
 export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === undefined || q.side) return false;
@@ -94,13 +92,15 @@ export class SdWorld {
   private set: TrenchSet;
   private cards: Record<CardKind, CardPool>;
   private puffs: THREE.Sprite[] = [];
-  private labels = ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag" && i.kind !== "paper") as QaLabel[]; private echoes = labelEchoes(ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag" && i.kind !== "paper") as QaLabel[], words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
+  private labels: QaLabel[]; private echoes: ReturnType<typeof labelEchoes>;
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
   private boardKey: Record<Side, string> = { b: "", g: "" };
 
-  constructor(kit: Kit) {
+  constructor(kit: Kit, film: Film) {
+    this.labels = film.items.filter((i) => i.kind !== "chips" && i.kind !== "tag" && i.kind !== "paper") as QaLabel[];
+    this.echoes = labelEchoes(this.labels, film.words.map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => film.mute.some(([a, b]) => f >= a && f < b));
     void kit; const R = this.root;
     this.hemi = new THREE.HemisphereLight("#ffe9d0", "#5c4a44", 0.6);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.4);

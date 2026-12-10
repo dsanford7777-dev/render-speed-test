@@ -1,17 +1,16 @@
 // The picture layers over the 3D view (name chips, stamps, pills, the tags that say which AI commands which trench, HQ's orders on a typed sheet).
-import React, { useMemo } from "react";
+import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
-import { ITEMS, AI_COL } from "./story";
+import { AI_COL, Item } from "./kit";
 
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 const INK = "#120c16";
 const CHIP = [AI_COL.grok, AI_COL.gemini, AI_COL.gpt, AI_COL.claude];
 
 // `at`: the frame to show instead of the composition's own (the cut-downs, Cut.tsx)
-export const Overlays: React.FC<{ at?: number }> = ({ at }) => {
+export const Overlays: React.FC<{ items: Item[]; at?: number }> = ({ items: all, at }) => {
   const cf = useCurrentFrame(), f = at ?? cf;
-  const all = useMemo(ITEMS, []);
   return (
     <AbsoluteFill>
       {all.filter((i) => f >= i.f0 && f < i.f1).map((i) => {

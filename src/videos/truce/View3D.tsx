@@ -14,7 +14,7 @@ import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
 import { SdWorld } from "./world";
-import { SPECS, specAt, whipAt, ShotDef } from "./story";
+import type { ShotDef, Film } from "./kit";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const GR: Record<string, GradeParams> = {
@@ -37,11 +37,11 @@ export const useKit = () => {
   return kit;
 };
 
-export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !!SPECS[s.g];
+export const has3D = (film: Film, s: ShotDef | null | undefined) => !!s && s.k === "3d" && film.has(s.g);
 
-const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }> = ({ kit, shot, f, qf }) => {
+const Inner: React.FC<{ kit: Kit; film: Film; shot: ShotDef | null; f: number; qf?: number }> = ({ kit, film, shot, f, qf }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new SdWorld(kit), [kit]);
+  const world = useMemo(() => new SdWorld(kit, film), [kit, film]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -61,8 +61,8 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }
     </EffectComposer>
   ), [fx]);
   const cam = camera as THREE.PerspectiveCamera;
-  if (shot && has3D(shot)) {
-    const st = specAt(shot, f);
+  if (shot && has3D(film, shot)) {
+    const st = film.specAt(shot, f);
     world.root.visible = true;
     const target = world.update(shot.id, st, f, cam, scene);
     noInkFallback(world.root);
@@ -76,14 +76,14 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
-export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number; qf?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920, qf }) => {
-  const whip = visible && shot && has3D(shot) ? whipAt(shot, f) : 0;
+export const View3D: React.FC<{ kit: Kit; film: Film; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number; qf?: number }> = ({ kit, film, shot, f, visible, w = 1080, h = 1920, qf }) => {
+  const whip = visible && shot && has3D(film, shot) ? film.whipAt(shot, f) : 0;
   return (
   <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#sdwhip)" : undefined }}>
     <svg width="0" height="0" style={{ position: "absolute" }}><filter id="sdwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
     <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 4000 }}>
-      <Inner kit={kit} shot={visible ? shot : null} f={f} qf={qf} />
+      <Inner kit={kit} film={film} shot={visible ? shot : null} f={f} qf={qf} />
     </ThreeCanvas>
   </div>
   );
