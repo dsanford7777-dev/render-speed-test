@@ -1,9 +1,0 @@
-{"files": {
- "public/bowls/raw/espn-post-a.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&dates=20261212-20270126&limit=300&groups=80",
- "public/bowls/raw/espn-post-b.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&dates=2026&limit=300&groups=80",
- "public/bowls/raw/espn-week15.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=2&week=15&dates=2026&limit=300&groups=80",
- "public/bowls/raw/espn-week16.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=2&week=16&dates=2026&limit=300&groups=80",
- "public/bowls/raw/wiki-bowls.txt": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_NCAA_football_bowl_games&action=raw",
- "public/bowls/raw/ncaa-bowls.html": "https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times",
- "public/bowls/raw/ncaa-scoreboard.json": "https://data.ncaa.com/casablanca/schedule/football/fbs/2026/P/schedule-all-conf.json"
-}}

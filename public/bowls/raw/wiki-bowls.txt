@@ -1,0 +1,997 @@
+{{Short description|Series of college football bowl games following the 2026 season}}
+{{Use American English|date=December 2026}}
+{{Use mdy dates|date=February 2026}}
+{{Infobox college football bowl season
+| season = 2026
+| image =
+| image_size =
+| regular_season =
+| number_of_bowls = {{ubl
+|65 total:
+|48 in [[NCAA Division I|D-I]]{{efn|11 College Football Playoff (CFP) games, 36 non-CFP FBS bowl games, and 1 FCS bowl game.}}
+|{{spaces|2}}2 in [[NCAA Division II|D-II]]
+|15 in [[NCAA Division III|D-III]]
+}}
+| all_star_games = 3 [[NCAA Division I Football Bowl Subdivision|FBS]], 1 [[NCAA Division I Football Championship Subdivision|FCS]]
+| bowl_start = {{Start date|2026|12|12}}
+| bowl_end = {{End date|2027|01|25}}
+| championship_bowl = [[2027 College Football Playoff National Championship|2027 College Football Playoff<br> National Championship]]
+| championship_location = [[Allegiant Stadium]] <br> ([[Las Vegas, Nevada]])
+| champions = 
+| bowl_challenge_cup =
+<!--
+--- SEE ALSO section "Conference performance in bowl games" in this article,
+--- which presents an expanded summary of bowl record by conference.
+-->
+| bowl_record_link = #Conference performance in bowl games
+| conference1 =  [[2026 Atlantic Coast Conference football season|ACC]]
+| conference1_teams =  
+| conference1_wins =  0
+| conference1_losses = 0 
+| conference1_ap_poll = 
+| conference2 = [[2026 American Conference football season|American]]
+| conference2_teams =  
+| conference2_wins = 0
+| conference2_losses = 0 
+| conference2_ap_poll =  
+| conference3 = [[2026 Big 12 Conference football season|Big 12]]
+| conference3_teams = 
+| conference3_wins =  0
+| conference3_losses = 0 
+| conference3_ap_poll =
+| conference4 = [[2026 Big Ten Conference football season|Big Ten]]
+| conference4_teams = 
+| conference4_wins = 0 
+| conference4_losses = 0 
+| conference4_ap_poll = 
+| conference5 = [[2026 Conference USA football season|C–USA]]
+| conference5_teams = 
+| conference5_wins = 0  
+| conference5_losses = 0  
+| conference5_ap_poll = 
+| conference6 = [[2026 Mid-American Conference football season|MAC]]
+| conference6_teams  =
+| conference6_wins = 0 
+| conference6_losses = 0
+| conference6_ap_poll = 
+| conference7 = [[2026 Mountain West Conference football season|Mountain West]]
+| conference7_teams = 
+| conference7_wins = 0 
+| conference7_losses = 0  
+| conference7_ap_poll = 
+| conference8 = [[2026 Pac-12 Conference football season|Pac-12]]
+| conference8_teams = 
+| conference8_wins = 0 
+| conference8_losses = 0
+| conference8_ap_poll = 
+| conference9 = [[2026 Southeastern Conference football season|SEC]]
+| conference9_teams = 
+| conference9_wins = 0 
+| conference9_losses = 0  
+| conference9_ap_poll = 
+| conference10 = [[2026 Sun Belt Conference football season|Sun Belt]]
+| conference10_teams = 
+| conference10_wins = 0 
+| conference10_losses = 0
+| conference10_ap_poll = 
+| conference11 = [[NCAA Division I FBS independent schools|Independent]]
+| conference11_teams = 
+| conference11_wins = 0 
+| conference11_losses = 0
+| conference11_ap_poll = 
+| Note = CFP first-round games are included
+}}
+The '''2026–27 NCAA football bowl games''' are a planned series of [[college football]] [[bowl game]]s in the United States, most of which will be played to complete the [[2026 NCAA Division I FBS football season]]. Team-competitive bowl games in the [[NCAA Division I Football Bowl Subdivision|Football Bowl Subdivision]] (FBS) will begin in mid-December 2026, and will conclude with the [[2027 College Football Playoff National Championship]] on January 25, 2027. Several all-star games will follow.
+
+==Schedule==
+
+===Division I FBS bowl games===
+====College Football Playoff bowl games====
+{{main|2026–27 College Football Playoff}}
+
+The [[College Football Playoff]] system will be used to determine a national champion of Division{{nbsp}}I FBS college football. This is the 13th year of the College Football Playoff era, and the third year using an expanded, 12-team format.
+
+A committee of experts ranked the top{{nbsp}}25 FBS teams after each of the final six weeks of the regular season. Upon release of the final rankings, the four [[power conferences|power conference]] champions, the highest-ranked [[Group of Six conferences|Group of Six conference]] team, and the seven highest-ranked remaining teams were selected to compete in the College Football Playoff (with the additional guideline that [[Notre Dame Fighting Irish football|Notre Dame]] would be included if it was ranked in the top 12).<ref name=SI-Changes>{{cite web |first=Bob |last=Lundeberg |date=January 27, 2026 |url=https://www.si.com/college/boise-state/football/college-football-playoff-changes-format-for-group-of-six-representation |title=College Football Playoff Changes Format for Group of Six Representation |work=Sports Illustrated |access-date=February 21, 2026}}</ref><ref name=ESPN-Remain-12>{{cite web |first=Heather |last=Dinich |date=January 23, 2025 |url=https://www.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams |title=College Football Playoff to Remain a 12-Team Field Next Season |work=ESPN |access-date=February 17, 2026}}</ref><ref name=FOS>{{cite web |first=David |last=Rumsey |date=January 20, 2026 |url=https://frontofficesports.com/cfp-expansion-group-of-6-schedule-questions-2026-season/ |title=CFP Faces 3 Big Questions About Its Future |work=Front Office Sports |access-date=February 21, 2026}}</ref>  The top four ranked teams will receive a first-round bye.<ref name=seeding>{{cite web |first=Heather |last=Dinich |date=May 22, 2025 |url=https://www.espn.com/college-football/story/_/id/45271767/sources-college-football-playoff-moving-straight-seeding |title=College Football Playoff Going to New Straight Seeding Model |work=ESPN |access-date=May 22, 2025}}</ref>
+
+The first round of four games will be played at campus sites on December{{nbsp}}18 and 19, 2026. The quarterfinal and semifinal rounds will played at the [[New Year's Six]] bowl games. The quarterfinal games will be played on December{{nbsp}}30, 2026, and January{{nbsp}}1, 2027, at the [[2026 Fiesta Bowl (December)|Fiesta Bowl]], [[2027 Peach Bowl|Peach Bowl]], [[2027 Rose Bowl|Rose Bowl]],<ref>{{cite web |date=February 4, 2026 |url=https://pasadenanow.com/main/rose-bowl-game-to-remain-new-years-day-college-football-playoff-quarterfinal-in-2027-2028 |title=Rose Bowl Game to Remain New Year's Day College Football Playoff Quarterfinal in 2027, 2028 |work=Pasadena Now |access-date=February 17, 2026 |quote=The Rose Bowl will continue to serve as a College Football Playoff quarterfinal on New Year's Day for the 2026 and 2027 seasons, preserving the game's traditional afternoon time slot under the CFP's new postseason schedule.}}</ref> and [[2027 Cotton Bowl Classic|Cotton Bowl]]. The semifinal games will be played on January{{nbsp}}14 and 15, 2027, at the [[2027 Orange Bowl|Orange Bowl]] and [[2027 Sugar Bowl|Sugar Bowl]]. The winners will advance to the [[2027 College Football Playoff National Championship]], to be played on January{{nbsp}}25, 2027, at [[Allegiant Stadium]] in [[Las Vegas, Nevada]].<ref>{{cite web |first=Will |last=Backus |date=February 3, 2026 |url=https://www.cbssports.com/college-football/news/college-football-playoff-schedule-dates-2026-2027/ |title=College Football Playoff Schedule: Dates Announced for Quarterfinals and Semifinals over Next Two Seasons |work=CBS Sports |access-date=February 17, 2026}}</ref><ref>{{cite web |first=Ashlee |last=Winborne |date=February 4, 2026 |url=https://www.wbrc.com/2026/02/04/college-football-playoff-announces-dates-2026-2027-postseason-games/ |title=College Football Playoff Announces Dates for 2026, 2027 Postseason Games |work=WBRC |access-date=February 17, 2026}}</ref>
+
+The top-seeded team (Georgia) chose which quarterfinal bowl game it would play at, followed by the teams seeded second, third, and fourth (Utah, Notre Dame, and Wake Forest, respectively). The top-seeded team also chose which semifinal bowl their half of the bracket would play at.  This is a change from the previous two years, when the CFP Committee assigned teams to quarterfinal and semifinal bowls based on historical relationships.<ref>{{cite web |date=December 3, 2026 |url=https://collegefootballplayoff.com/news/2026/12/3/pick-your-path |title=Pick Your Path: How the Top Seeds Will Choose Their Bowls |website=College Football Playoff |access-date=December 4, 2026}}</ref><ref>{{cite web |first=Reeves |last=Jackson |date=December 6, 2026 |url=https://www.11alive.com/article/sports/college/georgia-bulldogs/georgia-earns-no-1-seed-picks-peach-bowl-to-orange-bowl-route-college-football-playoff/85-3b78faf9-f160-4137-bebe-6d0fa54106bb |title=Georgia Earns No. 1 Seed, Picks Peach Bowl to Orange Bowl Route in College Football Playoff |website=11 Alive |access-date=December 7, 2026}}</ref>
+
+{{#section-h:2026–27 College Football Playoff|bracket}}
+
+{{clear}}
+All times are [[Eastern Time Zone|EST]] ([[Coordinated Universal Time|UTC]]−5).
+{| class="wikitable" style="font-size:90%"
+|+ College Football Playoff games
+|-
+!rowspan=2|Date
+!rowspan=2|Time 
+!rowspan=2|Game
+!rowspan=2|Site
+!rowspan=2|Teams
+!rowspan=2|Affiliations
+!rowspan=2|Results
+!rowspan=2|Attendance
+!colspan=2|Television
+|-
+!Network
+!U.S.<br>viewers<br>(millions)
+|-
+|December{{nbsp}}18
+|8:00{{nbsp}}p.m.
+| rowspan="4" | [[2026–27 College Football Playoff#First round|On-campus]]<br>(First round)
+|[[LaVell Edwards Stadium]] <br> [[Provo, Utah|Provo, UT]]
+| No. 9 [[2026 Indiana Hoosiers football team|Indiana Hoosiers]] (11–2)<br>No. 8 [[2026 BYU Cougars football team|BYU Cougars]] (10–2)
+| [[Big Ten Conference|Big Ten]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|[[ESPN College Football|ESPN]]
+|
+|-
+|rowspan=3|December{{nbsp}}19
+|12:00{{nbsp}}p.m.
+|[[Neyland Stadium]] <br> [[Knoxville, Tennessee|Knoxville, TN]]
+| No. 11 [[2026 Iowa Hawkeyes football team|Iowa Hawkeyes]] (10–2)<br>No. 6 [[2026 Tennessee Volunteers football team|Tennessee Volunteers]] (10–2)
+| [[Big Ten Conference|Big Ten]]<br>[[Southeastern Conference|SEC]]
+|
+|
+|[[College Football on ABC|ABC]]/ESPN 
+| 
+|-
+|3:30{{nbsp}}p.m.
+|[[Darrell K Royal–Texas Memorial Stadium|DKR–Texas Memorial Stadium]] <br> [[Austin, Texas|Austin, TX]]
+|No. 12 [[2026 Boise State Broncos football team|Boise State Broncos]] (11–2)<br>No. 5 [[2026 Texas Longhorns football team|Texas Longhorns]] (10–3)
+|[[Pac-12 Conference|Pac-12]]<br>[[Southeastern Conference|SEC]]
+|
+|
+|rowspan=4|[[College Football on TNT Sports|TNT / truTV]] (HBOMax)
+|
+|- 
+|7:30{{nbsp}}p.m.
+|[[Hard Rock Stadium]] <br> [[Miami, Florida|Miami, FL]]
+|No. 10 [[2026 Texas Tech Red Raiders football team|Texas Tech Red Raiders]] (11–2)<br>No. 7 [[2026 Miami Hurricanes football team|Miami Hurricanes]] (11–2)
+|[[Big 12 Conference|Big 12]]<br>[[Atlantic Coast Conference|ACC]]
+|
+|
+| 
+|-
+|December 30
+|7:30{{nbsp}}p.m.
+|[[2026 Fiesta Bowl (December)|Fiesta Bowl]]<br>(Quarterfinal)
+|[[State Farm Stadium]]<br/>[[Glendale, Arizona]]
+| (Miami or Texas Tech)<br>No. 2 [[2026 Utah Utes football team|Utah Utes]] (13–0)
+| TBD<br>[[Big 12 Conference|Big 12]]
+|
+|
+| 
+|- 
+| rowspan="3" |January 1
+|12:00{{nbsp}}p.m.
+|[[2027 Cotton Bowl Classic|Cotton Bowl]]<br>(Quarterfinal)
+|[[AT&T Stadium]]<br>[[Arlington, Texas]]
+| (Tennessee or Iowa)<br>No. 3 [[2026 Notre Dame Fighting Irish football team|Notre Dame Fighting Irish]] (11–1)
+| TBD<br>Independent
+|
+| 
+|
+|-
+| 4:00{{nbsp}}p.m.
+|[[2027 Peach Bowl|Peach Bowl]]<br>(Quarterfinal)
+|[[Mercedes-Benz Stadium]]<br/>[[Atlanta|Atlanta, Georgia]]
+| (BYU or Indiana)<br>No. 1 [[2026 Georgia Bulldogs football team|Georgia Bulldogs]] (12–1)
+| TBD<br>[[Southeastern Conference|SEC]]
+|
+|
+|ABC / ESPN
+| 
+|-
+| 8:00{{nbsp}}p.m.
+|[[2027 Rose Bowl|Rose Bowl]]<br>(Quarterfinal)
+|[[Rose Bowl (stadium)|Rose Bowl]]<br/>[[Pasadena, California]]
+| (Texas or Boise State)<br>No. 4 [[2026 Wake Forest Demon Deacons football team|Wake Forest Demon Deacons]] (12–1)
+| TBD<br>[[Atlantic Coast Conference|ACC]]
+|
+|
+|ESPN
+|
+|-  
+|January{{nbsp}}14
+|rowspan=3|7:30{{nbsp}}p.m.
+|[[2027 Orange Bowl|Orange Bowl]]<br>(Semifinal)
+|[[Hard Rock Stadium]]<br>[[Miami Gardens, Florida]]
+|Peach Bowl winner vs. Rose Bowl winner
+| 
+|
+|
+|TNT / truTV (HBOMax)
+| 
+|-
+|January 15
+|[[2027 Sugar Bowl|Sugar Bowl]]<br>(Semifinal)
+|[[Caesars Superdome]]<br>[[New Orleans|New Orleans, Louisiana]]
+|Fiesta Bowl winner vs. Cotton Bowl winner
+|
+|
+|
+|rowspan=2|ABC / ESPN <ref>{{cite web |first=Oliver |last=Hodgkinson |date=January 19, 2026 |url=https://www.profootballnetwork.com/cfb/2027-college-football-national-championship-when-where-and-how-to-get-there/ |title=2027 College Football National Championship: When, Where, and How to Get There |work=PFSN |access-date=February 17, 2026 |quote=The game will air on ESPN, with ABC simulcasting the broadcast for the first time in CFP history.}}</ref>
+| 
+|-
+|January{{nbsp}}25 
+|[[2027 College Football Playoff National Championship|College Football Playoff<br>National Championship]]
+|[[Allegiant Stadium]]<br>[[Las Vegas, Nevada]]
+| Orange Bowl winner vs. Sugar Bowl winner
+| 
+|
+|
+| 
+|}
+
+====Non-CFP bowl games====
+For the 2026–27 bowl season, two bowl games were dropped, and three were added.  The [[LA Bowl]]<ref>{{cite news |url=https://www.cbssports.com/college-football/news/la-bowl-washington-vs-boise-state-bowl-season-games-canceled/ |title=Bowl Season in Trouble? LA Bowl Will Fold After Saturday's Washington vs. Boise State Matchup, Per Report |first=Robby |last=Kalland |website=[[CBS Sports]] |date=December 11, 2025 |accessdate=February 16, 2025}}</ref> and the [[GameAbove Sports Bowl]]<ref>{{cite web |first=Brett |last=McMurphy |date=February 10, 2026 |url=https://www.on3.com/news/detroits-bowl-game-canceled-after-29-years/ |title=Detroit's Bowl Game Canceled After 29 Years |work=On3 |access-date=February 17, 2026}}</ref> will no longer be played.  The [[Poinsettia Bowl]] will return after an absence of ten years, and the [[Puerto Rico Bowl]] and [[San Juan Bowl]] will be played for the first time.<ref>{{cite news |first=Andrew |last=Pistone |date=April 18, 2026 |url=https://sports.yahoo.com/articles/puerto-rico-receives-bowl-game-161522504.html |title=Puerto Rico Receives Bowl Game, Poinsettia Bowl Returns to San Diego |work=Yahoo Sports |access-date=April 27, 2026}}</ref><ref>{{cite news |first=Brett |last=McMurphy |date=April 19, 2026 |url=https://www.msn.com/en-us/sports/other/historic-puerto-rico-bowl-joins-2026-lineup-as-poinsettia-bowl-returns-after-decade/ar-AA21cdR3 |title=Historic Puerto Rico Bowl Joins 2026 Lineup as Poinsettia Bowl Returns After Decade |work=MSN |access-date=April 27, 2026}}</ref><ref>{{cite news|first=Kyle|last=Bonagura|date=October 22, 2026|url=https://www.espn.com/college-football/story/_/id/50252360/new-bowl-game-puerto-rico-showcase-acc-vs-sun-belt|title=New bowl game in Puerto Rico to showcase ACC vs. Sun Belt|work=ESPN|access-date=October 22, 2026}}</ref> The Xbox Bowl was renamed to the [[Frisco Football Classic]]. The Rate Bowl was renamed to the [[Cactus Bowl]], and changed venues, returning to [[Mountain America Stadium]] in Tempe.<ref>{{cite web |first=Manny |last=Soloway |date=June 3, 2026 |url=https://awfulannouncing.com/espn/reveals-2026-bowl-schedule-more-games-abc.html |title=ESPN Reveals 2026 Bowl Schedule with More Games on ABC |work=Awful Announcing |access-date=June 4, 2026}}</ref>
+
+Bowl games that are not part of the College Football Playoff are listed below. Final CFP rankings, issued before these games were played, are listed where applicable.<ref>{{cite web |url=https://fbschedules.com/college-football-bowl-schedule/ |title=College Football Bowl Schedule: 2026 |work=FBSchedules |access-date=February 17, 2026}}</ref><ref>{{cite web |url=https://www.espn.com/college-football/story/_/id/48958840/2026-college-football-playoff-bowl-schedule-46-games |title=2026–27 College Football Playoff, Bowl Schedule |work=ESPN |access-date=June 23, 2026}}</ref><ref>{{cite web |url=https://bowlseason.com/sports/bowl/schedule/2026-27 |title=2026–27 Bowl Schedule |work=BowlSeason.com |access-date=June 23, 2026}}</ref>
+
+{| class="wikitable" style="font-size:90%"
+|+ Non-College Football Playoff games
+|-
+!rowspan=2|Date
+!rowspan=2|Time<br>{{small|(EST)}}
+!rowspan=2|Game
+!rowspan=2|Site
+!rowspan=2|Teams
+!rowspan=2|Affiliations
+!rowspan=2|Results
+!rowspan=2|Attendance
+!colspan=2|Television
+|-
+!Network
+!U.S.<br>viewers<br>(millions)
+|-
+| rowspan="2" |Dec{{nbsp}}15
+|5:30{{nbsp}}p.m.
+|[[2026 Salute to Veterans Bowl|Salute to Veterans Bowl]]
+|[[Cramton Bowl]]<br>[[Montgomery, Alabama]]
+|[[2026 Kennesaw State Owls football team|Kennesaw State Owls]] (6–6)<br>[[2026 Tulsa Golden Hurricane football team|Tulsa Golden Hurricane]] (7–5)
+|[[Conference USA|C-USA]]<br>[[American Conference (NCAA)|American]]
+|
+| 
+|rowspan=2|[[ESPN College Football|ESPN]]
+|
+|-
+|9:00{{nbsp}}p.m.
+|[[2026 Frisco Football Classic|Frisco Football Classic]]
+|[[Ford Center at The Star]]<br>[[Frisco, Texas]]
+|[[2026 North Texas Mean Green football team|North Texas Mean Green]] (8–5)<br>[[2026 Buffalo Bulls football team|Buffalo Bulls]] (9–4)
+|[[American Conference (NCAA)|American]]<br>[[Mid-American Conference|MAC]]
+| 
+|
+|
+|-
+|Dec{{nbsp}}16
+|7:30{{nbsp}}p.m.
+|[[2026 San Juan Bowl|San Juan Bowl]]
+|[[Hiram Bithorn Stadium]]<br>[[San Juan, Puerto Rico]]
+|[[2026 South Alabama Jaguars football team|South Alabama Jaguars]] (7–5)<br>[[2026 Fresno State Bulldogs football team|Fresno State Bulldogs]] (6–6)
+|[[Sun Belt Conference|Sun Belt]]<br>[[Pac-12 Conference|Pac-12]]
+| 
+|
+|[[CBS Sports Network|CBSSN]]
+|
+|-
+| rowspan="2" |Dec{{nbsp}}18
+|11:00{{nbsp}}a.m.
+|[[2026 Boca Raton Bowl|Boca Raton Bowl]]
+|[[Flagler Credit Union Stadium]]<br>[[Boca Raton, Florida]]
+|[[2026 UConn Huskies football team|UConn Huskies]] (7–5)<br>[[2026 Florida Atlantic Owls football team|Florida Atlantic Owls]] (8–4)
+|[[NCAA Division I FBS independent schools|Independent]]<br>[[American Conference (NCAA)|American]]
+|
+|
+|rowspan=9|ESPN
+|
+|-
+|2:30{{nbsp}}p.m.
+|[[2026 Gasparilla Bowl|Gasparilla Bowl]]
+|[[Raymond James Stadium]]<br>[[Tampa, Florida]]
+|No. 13 [[2026 Alabama Crimson Tide football team|Alabama Crimson Tide]] (9–3)<br>[[2026 Cincinnati Bearcats football team|Cincinnati Bearcats]] (6–6)
+|[[Southeastern Conference|SEC]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|
+|-
+| rowspan="2" |Dec{{nbsp}}21
+|11:00{{nbsp}}a.m.
+|[[2026 Myrtle Beach Bowl|Myrtle Beach Bowl]]
+|[[Brooks Stadium]]<br>[[Conway, South Carolina]]
+|[[2026 Appalachian State Mountaineers football team|Appalachian State Mountaineers]] (7–5)<br>[[2026 Middle Tennessee Blue Raiders football team|Middle Tennessee Blue Raiders]] (7–5)
+|[[Sun Belt Conference|Sun Belt]]<br>[[Conference USA|C-USA]]
+|
+| 
+| 
+|-
+|2:30{{nbsp}}p.m.
+|[[2026 Famous Idaho Potato Bowl|Famous Idaho Potato Bowl]]
+|[[Albertsons Stadium]]<br>[[Boise, Idaho]]
+|[[2026 Texas State Bobcats football team|Texas State Bobcats]] (7–5)<br>[[2026 Western Michigan Broncos football team|Western Michigan Broncos]] (8–4)
+|[[Pac-12 Conference|Pac-12]]<br>[[Mid-American Conference|MAC]]
+|
+|
+|
+|-
+| rowspan="3" |Dec{{nbsp}}22
+|1:30{{nbsp}}p.m.
+|[[2026 Puerto Rico Bowl|Puerto Rico Bowl]]
+|[[Juan Ramón Loubriel Stadium]]<br>[[Bayamón, Puerto Rico]]
+|[[2026 Miami RedHawks football team|Miami RedHawks]] (8–4)<br>[[2026 Delaware Fightin' Blue Hens football team|Delaware Fightin' Blue Hens]] (6–6)
+|[[Mid-American Conference|MAC]]<br>[[Conference USA|C-USA]]
+|
+|
+|
+|-
+|5:00{{nbsp}}p.m.
+|[[2026 Cure Bowl|Cure Bowl]]
+|[[Acrisure Bounce House]]<br>[[Orlando, Florida]]
+|[[2026 Georgia Southern Eagles football team|Georgia Southern Eagles]] (9–4)<br>[[2026 Toledo Rockets football team|Toledo Rockets]] (11–2)
+|[[Sun Belt Conference|Sun Belt]]<br>[[Mid-American Conference|MAC]]
+|
+|
+|
+|-
+|8:30{{nbsp}}p.m.
+|[[2026 Independence Bowl|Independence Bowl]]
+|[[Independence Stadium (Shreveport)|Independence Stadium]]<br>[[Shreveport, Louisiana]]
+|No. 22 [[2026 Washington Huskies football team|Washington Huskies]] (8–4)<br>[[2026 Arizona State Sun Devils football team|Arizona State Sun Devils]] (6–6)
+|[[Big Ten Conference|Big Ten]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|
+|-
+| rowspan="4" |Dec{{nbsp}}23
+|2:00{{nbsp}}p.m.
+|[[2026 New Orleans Bowl|New Orleans Bowl]]
+|[[Caesars Superdome]]<br>[[New Orleans|New Orleans, Louisiana]]
+|[[2026 Louisiana Ragin' Cajuns football team|Louisiana Ragin' Cajuns]] (9–3)<br>[[2026 Jacksonville State Gamecocks football team|Jacksonville State Gamecocks]] (10–3)
+|[[Sun Belt Conference|Sun Belt]]<br>[[Conference USA|C-USA]]
+|
+|
+|
+|-
+|5:30{{nbsp}}p.m.
+|[[2026 Armed Forces Bowl (December)|Armed Forces Bowl]]
+|[[Amon G. Carter Stadium]]<br>[[Fort Worth, Texas]]
+|[[2026 Air Force Falcons football team|Air Force Falcons]] (9–3)<br>[[2026 UTSA Roadrunners football team|UTSA Roadrunners]] (11–2)
+|[[Mountain West Conference|MW]]<br>[[American Conference (NCAA)|American]]
+|
+|
+|
+|-
+|7:30{{nbsp}}p.m.
+|[[2026 Poinsettia Bowl|Poinsettia Bowl]]
+|[[Snapdragon Stadium]]<br>[[San Diego|San Diego, California]]
+|[[2026 Stanford Cardinal football team|Stanford Cardinal]] (7–5)<br>[[2026 Oregon State Beavers football team|Oregon State Beavers]] (7–5)
+|[[American Athletic Conference|ACC]]<br>[[Pac-12 Conference|Pac-12]]
+|
+|
+|[[CW College Football|CW]]
+|
+|-
+|9:00{{nbsp}}p.m.
+|[[2026 Frisco Bowl|Frisco Bowl]]
+|Ford Center at The Star<br>Frisco, Texas
+|[[2026 Liberty Flames football team|Liberty Flames]] (11–2)<br>[[2026 New Mexico Lobos football team|New Mexico Lobos]] (11–2)
+|[[Conference USA|C-USA]]<br>[[Mountain West Conference|MW]]
+| 
+|
+|rowspan=3|ESPN
+|
+|-
+| rowspan="2" |Dec{{nbsp}}24
+|2:30{{nbsp}}p.m.
+|[[2026 New Mexico Bowl|New Mexico Bowl]]
+|[[University Stadium (Albuquerque)|University Stadium]]<br>[[Albuquerque, New Mexico]]
+|[[2026 Tulane Green Wave football team|Tulane Green Wave]] (6–6)<br>[[2026 Wyoming Cowboys football team|Wyoming Cowboys]] (7–5)
+|[[American Conference (NCAA)|American]]<br>[[Mountain West Conference|MW]]
+|
+|
+|
+|-
+|7:00{{nbsp}}p.m.
+|[[2026 Hawaii Bowl|Hawaii Bowl]]
+|[[Clarence T. C. Ching Athletics Complex]]<br>[[Honolulu|Honolulu, Hawaii]]
+|[[2026 UNLV Rebels football team|UNLV Rebels]] (8–4)<br>[[2026 San Diego State Aztecs football team|San Diego State Aztecs]] (6–7)
+|[[Mountain West Conference|MW]]<br>[[Pac-12 Conference|Pac-12]]
+|
+|
+|
+|-
+| rowspan="5" |Dec{{nbsp}}26
+|12:00{{nbsp}}p.m.
+|[[2026 Pinstripe Bowl|Pinstripe Bowl]]
+|[[Yankee Stadium]]<br>[[The Bronx|Bronx, New York]]
+|[[2026 Virginia Cavaliers football team|Virginia Cavaliers]] (7–5)<br>[[2026 Northwestern Wildcats football team|Northwestern Wildcats]] (7–5)
+|[[Atlantic Coast Conference|ACC]]<br>[[Big Ten Conference|Big Ten]]
+|
+| 
+|[[College Football on ABC|ABC]]
+|
+|-
+|2:00{{nbsp}}p.m.
+|[[2026 Fenway Bowl|Fenway Bowl]]
+|[[Fenway Park]]<br>[[Boston|Boston, Massachusetts]]
+|[[2026 James Madison Dukes football team|James Madison Dukes]] (9–3)<br>[[2026 Pittsburgh Panthers football team|Pittsburgh Panthers]] (6–6)
+|[[Sun Belt Conference|Sun Belt]]<br>[[Atlantic Coast Conference|ACC]]
+|
+|
+|ESPN 
+|
+|-
+|3:30{{nbsp}}p.m.
+|[[2026 Duke's Mayo Bowl (December)|Duke's Mayo Bowl]]
+|[[Bank of America Stadium]]<br>[[Charlotte, North Carolina]]
+|[[2026 North Carolina Tar Heels football team|North Carolina Tar Heels]] (6–6)<br>[[2026 Illinois Fighting Illini football team|Illinois Fighting Illini]] (6–6)
+|[[Atlantic Coast Conference|ACC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|ABC 
+|
+|-
+|5:30{{nbsp}}p.m.
+|[[2026 68 Ventures Bowl|68 Ventures Bowl]]
+|[[Hancock Whitney Stadium]]<br>[[Mobile, Alabama]]
+|[[2026 Central Michigan Chippewas football team|Central Michigan Chippewas]] (6–6)<br>[[2026 Marshall Thundering Herd football team|Marshall Thundering Herd]] (7–5)
+|[[Mid-American Conference|MAC]]<br>[[Sun Belt Conference|Sun Belt]]
+|
+|
+|ESPN 
+|
+|-
+|7:30{{nbsp}}p.m.
+|[[2026 Cactus Bowl|Cactus Bowl]]
+|[[Mountain America Stadium]]<br>[[Tempe, Arizona]]
+|[[2026 Minnesota Golden Gophers football team|Minnesota Golden Gophers]] (6–6)<br>[[2026 UCF Knights football team|UCF Knights]] (6–6)
+|[[Big Ten Conference|Big Ten]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|ABC
+|
+|-
+| rowspan="2" |Dec{{nbsp}}28
+|2:00{{nbsp}}p.m.
+|[[2026 Military Bowl|Military Bowl]]
+|[[Navy–Marine Corps Memorial Stadium]]<br>[[Annapolis, Maryland]]
+|[[2026 Virginia Tech Hokies football team|Virginia Tech Hokies]] (6–6)<br>[[2026 Army Black Knights football team|Army Black Knights]] (6–5)
+|[[Atlantic Coast Conference|ACC]]<br>[[American Conference (NCAA)|American]]
+|
+| 
+|ESPN 
+|
+|-
+|5:00{{nbsp}}p.m.
+|[[2026 Holiday Bowl (December)|Holiday Bowl]]
+|[[Snapdragon Stadium]]<br>[[San Diego|San Diego, California]]
+|[[2026 Duke Blue Devils football team|Duke Blue Devils]] (7–5)<br>No. 16 [[2026 Arizona Wildcats football team|Arizona Wildcats]] (9–3)
+|[[Atlantic Coast Conference|ACC]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|CW
+|
+|-
+| rowspan="3" |Dec{{nbsp}}29
+|2:00{{nbsp}}p.m.
+|[[2026 Birmingham Bowl|Birmingham Bowl]]
+|[[Protective Stadium]]<br>[[Birmingham, Alabama]]
+|[[2026 South Carolina Gamecocks football team|South Carolina Gamecocks]] (6–6)<br>[[2026 East Carolina Pirates football team|East Carolina Pirates]] (7–5)
+|[[Southeastern Conference|SEC]]<br>[[American Conference (NCAA)|American]]
+|
+|
+|rowspan=6|ESPN 
+|
+|-
+|5:30{{nbsp}}p.m.
+|[[2026 Pop-Tarts Bowl|Pop-Tarts Bowl]]
+|[[Camping World Stadium]]<br>[[Orlando, Florida]]
+|[[2026 Clemson Tigers football team|Clemson Tigers]] (8–4)<br>[[2026 Oklahoma State Cowboys football team|Oklahoma State Cowboys]] (8–4)
+|[[Atlantic Coast Conference|ACC]]<br>[[Big 12 Conference|Big 12]]
+|
+| 
+|
+|-
+|9:00{{nbsp}}p.m.
+|[[2026 Alamo Bowl|Alamo Bowl]]
+|[[Alamodome]]<br>[[San Antonio|San Antonio, Texas]]
+|No. 17 [[2026 Oregon Ducks football team|Oregon Ducks]] (8–4)<br>No. 18 [[2026 Houston Cougars football team|Houston Cougars]] (9–3)
+|[[Big Ten Conference|Big Ten]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|
+|-
+| rowspan="2" |Dec{{nbsp}}30
+|11:30{{nbsp}}a.m.
+|[[2026 Gator Bowl|Gator Bowl]]
+|[[EverBank Stadium]]<br>[[Jacksonville, Florida]]
+|[[2026 Louisville Cardinals football team|Louisville Cardinals]] (8–4)<br>No. 23 [[2026 Auburn Tigers football team|Auburn Tigers]] (8–4)
+|[[Atlantic Coast Conference|ACC]]<br>[[Southeastern Conference|SEC]]
+|
+|
+|
+|-
+|3:00{{nbsp}}p.m.
+|[[2026 Music City Bowl|Music City Bowl]]
+|[[Nissan Stadium (Nashville)|Nissan Stadium]]<br>[[Nashville, Tennessee]]
+|No. 24 [[2026 Kentucky Wildcats football team|Kentucky Wildcats]] (8–4)<br>[[2026 Penn State Nittany Lions football team|Penn State Nittany Lions]] (7–5)
+|[[Southeastern Conference|SEC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|
+|-
+| rowspan="4" |Dec{{nbsp}}31
+|12:00{{nbsp}}p.m.
+|[[2026 ReliaQuest Bowl|ReliaQuest Bowl]]
+|Raymond James Stadium<br>Tampa, Florida
+|No. 19 [[2026 Florida Gators football team|Florida Gators]] (8–4)<br>[[2026 Nebraska Cornhuskers football team|Nebraska Cornhuskers]] (7–5)
+|[[Southeastern Conference|SEC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|
+|-
+|2:00{{nbsp}}p.m.
+|[[2026 Sun Bowl|Sun Bowl]]
+|[[Sun Bowl (stadium)|Sun Bowl]]<br>[[El Paso, Texas]]
+|[[2026 SMU Mustangs football team|SMU Mustangs]] (7–5)<br>No. 15 [[2026 UCLA Bruins football team|UCLA Bruins]] (10–3)
+|[[Atlantic Coast Conference|ACC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|[[College Football on CBS Sports|CBS]]
+|
+|-
+|3:45{{nbsp}}p.m.
+|[[2026 Las Vegas Bowl|Las Vegas Bowl]]
+|[[Allegiant Stadium]]<br>[[Paradise, Nevada]] 
+|No. 21 [[2026 Ole Miss Rebels football team|Ole Miss Rebels]] (8–4)<br>No. 12 [[2026 USC Trojans football team|USC Trojans]] (9–3)
+|[[Southeastern Conference|SEC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|rowspan=2|ESPN 
+|
+|-
+|7:30{{nbsp}}p.m.
+|[[2026 Texas Bowl|Texas Bowl]]
+|[[Reliant Stadium]]<br>[[Houston|Houston, Texas]]
+|[[2026 Baylor Bears football team|Baylor Bears]] (6–6)<br>[[2026 Missouri Tigers football team|Missouri Tigers]] (7–5)
+|[[Big 12 Conference|Big 12]]<br>[[Southeastern Conference|SEC]]
+|
+|
+|
+|-
+| rowspan="4" |Jan{{nbsp}}2
+|12:00{{nbsp}}p.m.
+|[[2027 Citrus Bowl|Citrus Bowl]]
+|Camping World Stadium<br>Orlando, Florida
+|No. 14 [[2026 Oklahoma Sooners football team|Oklahoma Sooners]] (8–4)<br>No. 25 [[2026 Wisconsin Badgers football team|Wisconsin Badgers]] (8–4)
+|[[Southeastern Conference|SEC]]<br>[[Big Ten Conference|Big Ten]]
+|
+|
+|rowspan=2|ABC 
+|
+|-
+|3:30{{nbsp}}p.m.
+|[[2027 First Responder Bowl|First Responder Bowl]]
+|[[Gerald J. Ford Stadium]]<br>[[Dallas, Texas]] 
+|[[2026 Memphis Tigers football team|Memphis Tigers]] (8–4)<br>[[2026 Louisiana Tech Bulldogs football team|Louisiana Tech Bulldogs]] (9–4)
+|[[American Conference (NCAA)|American]]<br>[[Sun Belt Conference|Sun Belt]]
+|
+|
+|
+|-
+|4:30{{nbsp}}p.m. 
+|[[2027 Arizona Bowl|Arizona Bowl]]
+|[[Casino Del Sol Stadium]]<br>[[Tucson, Arizona]]
+|[[2026 North Dakota State Bison football team|North Dakota State Bison]] (10–3)<br>[[2026 Ohio Bobcats football team|Ohio Bobcats]] (8–4)
+|[[Mountain West Conference|MW]]<br>[[Mid-American Conference|MAC]]
+|
+|
+|CW
+|
+|-
+|7:30{{nbsp}}p.m.
+|[[2027 Liberty Bowl|Liberty Bowl]]
+|[[Simmons Bank Liberty Stadium]]<br>[[Memphis, Tennessee]]
+|[[2026 LSU Tigers football team| LSU Tigers]] (7–5)<br>[[2026 Iowa State Cyclones football team|Iowa State Cyclones]] (6–6)
+|[[Southeastern Conference|SEC]]<br>[[Big 12 Conference|Big 12]]
+|
+|
+|ABC 
+|
+|}
+
+===Division I FCS bowl game===
+{{see also|2026 NCAA Division I FCS football season}}
+The [[Football Championship Subdivision]] (FCS) has one bowl game, the [[Celebration Bowl]]. Played between [[HBCUs]], it serves as a ''de facto'' [[Black college football national championship]]. 
+
+{|class="wikitable" style="font-size:90%;"
+|-
+!Date
+!Time (EST)
+!Game
+!Site
+!Television
+!Teams
+!Affiliations
+!Results
+|-
+|Dec{{nbsp}}12
+|Noon
+|[[2026 Celebration Bowl|Celebration Bowl]]
+|[[Mercedes-Benz Stadium]]<br>[[Atlanta|Atlanta, Georgia]]
+|[[College Football on ABC|ABC]]
+|[[2026 South Carolina State Bulldogs football team|South Carolina State Bulldogs]] (10–2){{break}}[[2026 Prairie View A&M Panthers football team|Prairie View A&M Panthers]] (8–5)
+|[[Mid-Eastern Athletic Conference|MEAC]]{{break}}[[Southwestern Athletic Conference|SWAC]]
+|
+|}
+
+===Division II bowl games===
+{{see also|2026 NCAA Division II football season}}
+{{excerpt|hat=no|bold=yes|2026 NCAA Division II football season|Bowl games}}
+
+===Division III bowl games===
+{{see also|2026 NCAA Division III football season}}
+{{excerpt|hat=no|bold=yes|2026 NCAA Division III football season|Bowl games}}
+
+===All-star games===
+
+{| class="wikitable" style="font-size:90%"
+|-
+!Date
+!Time (EST)
+!Game 
+!Site
+!Television
+!Participants
+!Results
+!Ref.
+|-
+|Jan. 9
+|
+|[[Hula Bowl]]
+|[[Brooks Stadium]]<br>[[Conway, South Carolina]]
+|
+|Team Kai<br>Team Aina
+|
+|  
+|-
+|Feb. 4
+|7:00 p.m.
+|[[East–West Shrine Bowl]]
+|[[AT&T Stadium]]<br>[[Arlington, Texas]]
+|[[Ion Television|ION]]
+|East Team<br>West Team
+|
+|  
+|-
+|Jan. 30
+|1:00 p.m.
+|[[Senior Bowl]]
+|[[Hancock Whitney Stadium]]<br>[[Mobile, Alabama]]
+|rowspan=2|[[NFL Network]]
+|American Team<br>National Team
+|
+|  
+|-
+|Feb. 27
+|4:00 p.m.
+|[[HBCU Legacy Bowl]]
+|[[Center Parc Stadium]]<br>[[Atlanta, Georgia]]
+|Team Robinson<br>Team Gaither
+|
+|  
+|}
+
+The [[HBCU Legacy Bowl]] features players from [[historically black colleges and universities]] (HBCU). Most Division I HBCU football programs compete in the [[Mid-Eastern Athletic Conference]] (MEAC) or the [[Southwestern Athletic Conference]] (SWAC), which are part of [[NCAA Division I Football Championship Subdivision|FCS]].
+
+==Team selections==
+{{main|Bowl eligibility|Bids to college bowl games}}
+
+===CFP top 25 standings and bowl games===
+{{see also|2026 NCAA Division I FBS football rankings|2026–27 College Football Playoff}}
+The [[College Football Playoff]] (CFP) selection committee is expected to announce its final team rankings for the season on December 6, 2026.
+
+The four [[power conferences|power conference]] champions, the highest-ranked [[Group of Six conferences|Group of Six conference]] team, and the seven highest-ranked remaining teams will be selected to compete in the College Football Playoff – but [[Notre Dame Fighting Irish football|Notre Dame]] will be included if it's ranked in the top 12. This is a change from the previous year, when the five highest-ranked conference champions were automatically included, with no special provision for Notre Dame.<ref name=SI-Changes/><ref name=ESPN-Remain-12/><ref name=FOS/>  The top four ranked teams will receive a first-round bye.<ref name=seeding/>
+
+<!--
+How to set the W-L {{sort}} values in the table below:
+The first letter is wins: 13 = a, 12 = b, 11 = c, 10 = d, 9 = e, 8 = f
+The second letter is losses: 0 = a, 1 = b, 2 = c, 3 = d, 4 = e, 5 = f
+For example, for a team with a record of 10-2, the value should be set to {{sort|d-c|10–2}}
+-->
+
+{| class="wikitable sortable"
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+|align=center| 1 || [[2026 Georgia Bulldogs football team|Georgia]] || align="center" | {{sort|b-b|12–1}} || SEC champions || [[2027 Peach Bowl|Peach Bowl]] (CFP quarterfinal)
+|-
+|align=center| 2 || [[2026 Utah Utes football team|Utah]] || align="center"| {{sort|a-a|13–0}} || Big 12 champions || [[2026 Fiesta Bowl (December)|Fiesta Bowl]] (CFP quarterfinal)
+|-
+|align=center| 3 || [[2026 Notre Dame Fighting Irish football team|Notre Dame]] || align="center"| {{sort|c-b|11–1}} || Independent || [[2027 Cotton Bowl Classic|Cotton Bowl]] (CFP quarterfinal)
+|-
+|align=center| 4 || [[2026 Wake Forest Demon Deacons football team|Wake Forest]] || align="center"| {{sort|b-b|12–1}} || ACC champions || [[2027 Rose Bowl|Rose Bowl]] (CFP quarterfinal)
+|-
+|align=center| 5 || [[2026 Texas Longhorns football team|Texas]] || align="center"| {{sort|d-d|10–3}} || SEC second place (tie) || CFP first-round game
+|-
+|align=center| 6 || [[2026 Tennessee Volunteers football team|Tennessee]] || align="center"| {{sort|d-c|10–2}} || SEC second place (tie) || CFP first-round game
+|-
+|align=center| 7 || [[2026 Miami Hurricanes football team|Miami (FL)]] || align="center" | {{sort|c-c|11–2}} || ACC first place || CFP first-round game
+|-
+|align=center| 8 || [[2026 BYU Cougars football team|BYU]] || align="center" | {{sort|d-c|10–2}} || Big 12 third place ||  CFP first-round game
+|-
+|align=center| 9 || [[2026 Indiana Hoosiers football team|Indiana]] || align="center"| {{sort|c-c|11–2}} || Big Ten champions || CFP first-round game
+|-
+|align=center| 10 || [[2026 Texas Tech Red Raiders football team|Texas Tech]] || align="center"| {{sort|c-c|11–2}} || Big 12 second place || CFP first-round game
+|-
+|align=center| 11 || [[2026 Iowa Hawkeyes football team|Iowa]] || align="center"|{{sort|d-c|10–2}} || Big Ten first place (tie) || CFP first-round game  
+|-
+|align=center| 12 || [[2026 USC Trojans football team|USC]] || align="center"|{{sort|e-d|9–3}} || Big Ten fourth place (tie) || [[2026 Las Vegas Bowl|Las Vegas Bowl]]
+|-
+|align=center| 13 || [[2026 Alabama Crimson Tide football team|Alabama]] || align="center"|{{sort|e-d|9–3}} || SEC fourth place (tie) || [[2026 Gasparilla Bowl|Gasparilla Bowl]]
+|-
+|align=center| 14 || [[2026 Oklahoma Sooners football team|Oklahoma]] || align="center"|{{sort|f-e|8–4}} || SEC fourth place (tie) || [[2027 Citrus Bowl|Citrus Bowl]]
+|-
+|align=center| 15 || [[2026 UCLA Bruins football team|UCLA]] || align="center"|{{sort|d-d|10–3}} || Big Ten first place (tie) || [[2026 Sun Bowl|Sun Bowl]]
+|-
+|align=center| 16 || [[2026 Arizona Wildcats football team|Arizona]] || align="center"|{{sort|e-d|9–3}} || Big 12 fourth place (tie) || [[2026 Holiday Bowl (December)|Holiday Bowl]]
+|-
+|align=center| 17 || [[2026 Oregon Ducks football team|Oregon]] || align="center"|{{sort|f-e|8–4}} || Big Ten fourth place (tie) || [[2026 Alamo Bowl|Alamo Bowl]]
+|-
+|align=center| 18 || [[2026 Houston Cougars football team|Houston]] || align="center"|{{sort|e-d|9–3}} || Big 12 fourth place (tie) || [[2026 Alamo Bowl|Alamo Bowl]]
+|-
+|align=center| 19 || [[2026 Florida Gators football team|Florida]] || align="center"|{{sort|f-e|8–4}} || SEC sixth place (tie) || [[2026 ReliaQuest Bowl|ReliaQuest Bowl]]
+|-
+|align=center| 20 || [[2026 Ohio State Buckeyes football team|Ohio State]] || align="center"| {{sort|f-e|8–4}} || Big Ten fourth place (tie) || ''Declined bowl bid'' 
+|-
+|align=center| 21 || [[2026 Ole Miss Rebels football team|Ole Miss]] || align="center"|{{sort|f–e|8–4}} || SEC sixth place (tie) || [[2026 Las Vegas Bowl|Las Vegas Bowl]]
+|-
+|align=center| 22 || [[2026 Washington Huskies football team|Washington]] || align="center"|{{sort|f-e|8–4}} || Big Ten eighth place || [[2026 Independence Bowl|Independence Bowl]] 
+|-
+|align=center| 23 || [[2026 Auburn Tigers football team|Auburn]] || align="center"|{{sort|f-e|8–4}} || SEC sixth place (tie) || [[2026 Gator Bowl|Gator Bowl]]
+|-
+|align=center| 24 || [[2026 Kentucky Wildcats football team|Kentucky]] || align="center"| {{sort|f-e|8–4}} || SEC sixth place (tie) || [[2026 Music City Bowl|Music City Bowl]]
+|-
+|align=center| 25 || [[2026 Wisconsin Badgers football team|Wisconsin]] || align="center"|{{sort|f-e|8–4}} || Big Ten fourth place (tie) || [[2027 Citrus Bowl|Citrus Bowl]]
+|}
+
+{| class="wikitable sortable"
+|+ Unranked Group of Six conference champions' bowl games
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+|align=center| – || [[2026 UTSA Roadrunners football team|UTSA Roadrunners]] || align="center"| 11–2 || American champions || [[2026 Armed Forces Bowl (December)|Armed Forces Bowl]]
+|-
+|align=center| – || [[2026 Jacksonville State Gamecocks football team|Jacksonville State Gamecocks]] || align="center"| 10–3 || CUSA champions || [[2026 New Orleans Bowl|New Orleans Bowl]]
+|-
+|align=center| – ||  [[2026 Toledo Rockets football team|Toledo Rockets]] || align="center"| 11–2 || MAC champions || [[2026 Cure Bowl|Cure Bowl]]
+|-
+|align=center| – || [[2026 New Mexico Lobos football team|New Mexico Lobos]] || align="center"| 11–2 || Mountain West champions || |[[2026 Frisco Bowl|Frisco Bowl]]
+|-
+|align=center| – || [[2026 Boise State Broncos football team|Boise State Broncos]] || align="center"| 11–2 || Pac-12 champions || CFP first-round game
+|-
+|align=center| – || [[2026 Georgia Southern Eagles football team|Georgia Southern Eagles]] || align="center"| 9–4 || Sun Belt champions || [[2026 Cure Bowl|Cure Bowl]]
+|}
+
+===Selection of teams===
+The below lists of teams are based on team records as published by the [[NCAA]] and [[bowl eligibility]] criteria. There are a total of 84 postseason berths available.
+
+====Bowl-eligible teams (88)====
+*[[2026 Atlantic Coast Conference football season|ACC]] (11): [[2026 Clemson Tigers football team|Clemson]], [[2026 Duke Blue Devils football team|Duke]], [[2026 Louisville Cardinals football team|Louisville]], [[2026 Miami Hurricanes football team|Miami (FL)]], [[2026 North Carolina Tar Heels football team|North Carolina]], [[2026 Pittsburgh Panthers football team|Pittsburgh]], [[2026 SMU Mustangs football team|SMU]], [[2026 Stanford Cardinal football team|Stanford]]<sup>†</sup>, [[2026 Virginia Cavaliers football team|Virginia]], [[2026 Virginia Tech Hokies football team|Virginia Tech]], [[2026 Wake Forest Demon Deacons football team |Wake Forest]]
+*[[2026 American Conference football season|American]] (10): [[2026 Army Black Knights football team|Army]], [[2026 East Carolina Pirates football team|East Carolina]], [[2026 Florida Atlantic Owls football team|Florida Atlantic]], [[2026 Memphis Tigers football team|Memphis]], [[2026 North Texas Mean Green football team|North Texas]], [[2026 South Florida Bulls football team|South Florida]]<sup>‡</sup>, [[2026 Tulane Green Wave football team|Tulane]], [[2026 Tulsa Golden Hurricane football team|Tulsa]], [[2026 UAB Blazers football team|UAB]]<sup>‡</sup>, [[2026 UTSA Roadrunners football team|UTSA]]
+*[[2026 Big Ten Conference football season|Big Ten]] (14): [[2026 Illinois Fighting Illini football team|Illinois]], [[2026 Indiana Hoosiers football team|Indiana]], [[2026 Iowa Hawkeyes football team|Iowa]], [[2026 Michigan Wolverines football team|Michigan]]<sup>‡</sup>, [[2026 Minnesota Golden Gophers football team|Minnesota]], [[2026 Nebraska Cornhuskers football team|Nebraska]], [[2026 Northwestern Wildcats football team|Northwestern]], [[2026 Ohio State Buckeyes football team|Ohio State]]<sup>‡</sup>, [[2026 Oregon Ducks football team|Oregon]]<sup>†</sup>, [[2026 Penn State Nittany Lions football team|Penn State]], [[2026 UCLA Bruins football team|UCLA]]<sup>†</sup>, [[2026 USC Trojans football team|USC]]<sup>†</sup>, [[2026 Washington Huskies football team|Washington]]<sup>†</sup>, [[2026 Wisconsin Badgers football team|Wisconsin]]
+*[[2026 Big 12 Conference football season|Big 12]] (11): [[2026 Arizona Wildcats football team|Arizona]]<sup>†</sup>, [[2026 Arizona State Sun Devils football team|Arizona State]]<sup>†</sup>, [[2026 Baylor Bears football team|Baylor]], [[2026 BYU Cougars football team|BYU]], [[2026 Cincinnati Bearcats football team|Cincinnati]], [[2026 Houston Cougars football team|Houston]], [[2026 Iowa State Cyclones football team|Iowa State]], [[2026 Oklahoma State Cowboys football team|Oklahoma State]], [[2026 Texas Tech Red Raiders football team|Texas Tech]], [[2026 UCF Knights football team|UCF]], [[2026 Utah Utes football team|Utah]]
+*[[2026 Conference USA football season|CUSA]] (5): [[2026 Delaware Fightin' Blue Hens football team|Delaware]], [[2026 Jacksonville State Gamecocks football team|Jacksonville State]], [[2026 Kennesaw State Owls football team|Kennesaw State]], [[2026 Liberty Flames football team|Liberty]], [[2026 Middle Tennessee Blue Raiders football team|Middle Tennessee]]
+*[[2026 Mid-American Conference football season|MAC]] (6): [[2026 Buffalo Bulls football team|Buffalo]], [[2026 Central Michigan Chippewas football team|Central Michigan]], [[2026 Miami RedHawks football team|Miami (OH)]], [[2026 Ohio Bobcats football team|Ohio]], [[2026 Toledo Rockets football team|Toledo]], [[2026 Western Michigan Broncos football team|Western Michigan]]
+*[[2026 Mountain West Conference football season|Mountain West]] (5): [[2026 Air Force Falcons football team|Air Force]], [[2026 New Mexico Lobos football team|New Mexico]], [[2026 North Dakota State Bison football team|North Dakota State]], [[2026 UNLV Rebels football team|UNLV]], [[2026 Wyoming Cowboys football team|Wyoming]]
+*[[2026 Pac-12 Conference football season|Pac-12]] (5): [[2026 Boise State Broncos football team|Boise State]], [[2026 Fresno State Bulldogs football team|Fresno State]], [[2026 Oregon State Beavers football team|Oregon State]], [[2026 San Diego State Aztecs football team|San Diego State]], [[2026 Texas State Bobcats football team|Texas State]]
+*[[2026 Southeastern Conference football season|SEC]] (12): [[2026 Alabama Crimson Tide football team|Alabama]], [[2026 Auburn Tigers football team|Auburn]], [[2026 Florida Gators football team|Florida]], [[2026 Georgia Bulldogs football team|Georgia]], [[2026 Kentucky Wildcats football team|Kentucky]], [[2026 LSU Tigers football team|LSU]], [[2026 Missouri Tigers football team|Missouri]], [[2026 Oklahoma Sooners football team|Oklahoma]], [[2026 Ole Miss Rebels football team|Ole Miss]], [[2026 South Carolina Gamecocks football team|South Carolina]], [[2026 Tennessee Volunteers football team|Tennessee]], [[2026 Texas Longhorns football team|Texas]]
+*[[2026 Sun Belt Conference football season|SBC]] (7): [[2026 Appalachian State Mountaineers football team|Appalachian State]], [[2026 Georgia Southern Eagles football team|Georgia Southern]], [[2026 James Madison Dukes football team|James Madison]], [[2026 Louisiana Ragin' Cajuns football team|Louisiana]], [[2026 Louisiana Tech Bulldogs football team|Louisiana Tech]], [[2026 Marshall Thundering Herd football team|Marshall]], [[2026 South Alabama Jaguars football team|South Alabama]]
+*[[NCAA Division I FBS independent schools|Independent]] (2): [[2026 Notre Dame Fighting Irish football team|Notre Dame]], [[2026 UConn Huskies football team|UConn]]
+
+<small><sup>†</sup>: Former Pac-12 teams that were considered for bowls with Pac-12 tie-ins.</small>
+
+<small><sup>‡</sup> Although bowl-eligible, Ohio State and Michigan opted out of bowl game consideration while South Florida declined an invitation to the San Juan Bowl and UAB did not receive a bowl game invitation at all.</small>
+
+====Teams declining a bowl invitation (2)==== 
+
+*[[2026 Big Ten Conference football season|Big Ten]] (2): [[2026 Michigan Wolverines football team|Michigan]], [[2026 Ohio State Buckeyes football team|Ohio State]] (as of December 6, 2026)
+
+====Bowl-eligible teams that did not receive an invitation (2)==== 
+*[[2026 American Conference football season|American]] (2): [[2026 South Florida Bulls football team|South Florida]]<ref>{{Cite news |date=2026-12-06 |title=Gabe Camarillo (@gabecamarillo_) on X |url=https://x.com/gabecamarillo_/status/2129694412678877371 |access-date=2026-12-06 |work=X (formerly Twitter) |language=en-US}}</ref>, [[2026 UAB Blazers football team|UAB]] (as of December 6, 2026)
+
+====Bowl-ineligible teams (50)====
+*[[2026 Atlantic Coast Conference football season|ACC]] (6): [[2026 Boston College Eagles football team|Boston College]], [[2026 California Golden Bears football team|California]], [[2026 Florida State Seminoles football team|Florida State]], [[2026 Georgia Tech Yellow Jackets football team|Georgia Tech]], [[2026 NC State Wolfpack football team|NC State]], [[2026 Syracuse Orange football team|Syracuse]]
+*[[2026 American Conference football season|American]] (4): [[2026 Charlotte 49ers football team|Charlotte]], [[2026 Navy Midshipmen football team|Navy]]{{efn|Since the [[Army–Navy Game]] does not take place until after the bowl selection date, Navy became bowl ineligible with six losses}}, [[2026 Rice Owls football team|Rice]], [[2026 Temple Owls football team|Temple]]
+*[[2026 Big Ten Conference football season|Big Ten]] (4): [[2026 Maryland Terrapins football team|Maryland]], [[2026 Michigan State Spartans football team|Michigan State]], [[2026 Purdue Boilermakers football team|Purdue]], [[2026 Rutgers Scarlet Knights football team|Rutgers]]
+*[[2026 Big 12 Conference football season|Big 12]] (5): [[2026 Colorado Buffaloes football team|Colorado]], [[2026 Kansas Jayhawks football team|Kansas]], [[2026 Kansas State Wildcats football team|Kansas State]], [[2026 TCU Horned Frogs football team|TCU]], [[2026 West Virginia Mountaineers football team|West Virginia]]
+*[[2026 Conference USA football season|CUSA]] (5): [[2026 FIU Panthers football team|FIU]], [[2026 Missouri State Bears football team|Missouri State]], [[2026 New Mexico State Aggies football team|New Mexico State]], [[2026 Sam Houston Bearkats football team|Sam Houston]], [[2026 Western Kentucky Hilltoppers football team|Western Kentucky]]
+*[[2026 Mid-American Conference football season|MAC]] (7): [[2026 Akron Zips football team|Akron]], [[2026 Ball State Cardinals football team|Ball State]], [[2026 Bowling Green Falcons football team|Bowling Green]], [[2026 Eastern Michigan Eagles football team|Eastern Michigan]], [[2026 Kent State Golden Flashes football team|Kent State]], [[2026 Sacramento State Hornets football team|Sacramento State]], [[2026 UMass Minutemen football team|UMass]]{{efn|As two of UMass' wins were against FCS opponents (Sacred Heart and Stonehill), the Minutemen needed seven wins to be bowl eligible and became bowl ineligible with their sixth loss}}
+*[[2026 Mountain West Conference football season|Mountain West]] (5): [[2026 Hawaii Rainbow Warriors football team|Hawaii]], [[2026 Nevada Wolf Pack football team|Nevada]], [[2026 Northern Illinois Huskies football team|Northern Illinois]], [[2026 San Jose State Spartans football team|San Jose State]], [[2026 UTEP Miners football team|UTEP]]
+*[[2026 Pac-12 Conference football season|Pac-12]] (3): [[2026 Colorado State Rams football team|Colorado State]], [[2026 Utah State Aggies football team|Utah State]], [[2026 Washington State Cougars football team|Washington State]]
+*[[2026 Southeastern Conference football season|SEC]] (4): [[2026 Arkansas Razorbacks football team|Arkansas]], [[2026 Mississippi State Bulldogs football team|Mississippi State]], [[2026 Texas A&M Aggies football team|Texas A&M]], [[2026 Vanderbilt Commodores football team|Vanderbilt]]
+*[[2026 Sun Belt Conference football season|Sunbelt]] (7): [[2026 Arkansas State Red Wolves football team| Arkansas State]], [[2026 Coastal Carolina Chanticleers football team|Coastal Carolina]], [[2026 Georgia State Panthers football team|Georgia State]], [[2026 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]], [[2026 Old Dominion Monarchs football team|Old Dominion]], [[2026 Southern Miss Golden Eagles football team|Southern Miss]], [[2026 Troy Trojans football team|Troy]]
+
+== Conference performance in bowl games ==
+{{see also|Bowl Challenge Cup}}
+CFP bowl games are denoted in '''bold''' type. First-round CFP playoff games are included, and denoted as '''CFP1'''.
+
+{| class="wikitable sortable" style="text-align:center; font-size: 95%;"
+! rowspan=2|Conference
+! colspan=3|Games
+! rowspan=2|Wins–losses ([[Winning percentage|pct.]])
+! colspan=3|Bowls
+|-
+! CFP
+! Other
+! Total
+! class=unsortable|Won
+! class=unsortable|Lost
+! class=unsortable|Remaining
+|- 
+| ACC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Clemson, Duke, Louisville, Miami (FL), North Carolina, Pittsburgh, SMU, Stanford, Virginia, Virginia Tech, Wake Forest to play-->
+|-
+| American || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Army, East Carolina, Florida Atlantic, Memphis, North Texas, South Florida, Tulane, Tulsa, UAB, UTSA to play-->
+|-
+| Big 12 || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Arizona, Arizona State, Baylor, BYU, Cincinnati, Houston, Iowa State, Oklahoma State, Texas Tech, UCF, Utah to play-->
+|-
+| Big Ten || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!-- Illinois, Indiana, Iowa, Minnesota, Nebraska, Northwestern, Oregon, Penn State, UCLA, USC, Washington, Wisconsin to play-->
+|-
+| CUSA || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Delaware, Jacksonville State, Kennesaw State, Liberty, Middle Tennessee to play-->
+|-
+| MAC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Buffalo, Central Michigan, Miami (OH), Ohio, Toledo, Western Michigan to play-->
+|-
+| Mountain West || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Air Force, New Mexico, North Dakota State, UNLV, Wyoming to play-->
+|-
+| Pac-12 || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Boise State, Fresno State, Oregon State, San Diego State, Texas State to play-->
+|-
+| SEC || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Alabama, Auburn, Florida, Georgia, Kentucky, LSU, Missouri, Oklahoma, Ole Miss, South Carolina, Tennessee, Texas to play-->
+|- 
+| Sun Belt || || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Appalachian State, Georgia Southern, James Madison, Louisiana, Louisiana Tech, Marshall, South Alabama to play-->
+|-
+| Independent ||  || || || {{Winning percentage|0|0|record=y}}
+| <!--won-->
+| <!--lost--> 
+| <!--Notre Dame, UConn to play-->
+|}
+{{Clear}}
+
+Berths to be determined: 
+
+Notes:
+* As the playoff progresses, additional CFP berths will be added to this table.
+
+==Venues==
+Interested editors are encouraged to write this section when more information becomes available. See the previous year's article, which has material that can be copied here and updated appropriately.
+
+===Non-CFP bowls===
+This bowl season's 35 non-CFP bowl games utilized 31 venues.{{efn|During this bowl season, the Pop-Tarts Bowl and Citrus Bowl shared the same venue; the Gasparilla Bowl and ReliaQuest Bowl shared the same venue; and the Frisco Bowl and Xbox Bowl shared the same venue.}} Prestige and capacity of venues usually increases as the schedule progresses through December, in large part due to scheduling the top 25 teams late into the bowl games' time frame, while bowl games before Christmas typically involve schools in Group of Five conferences. The televising of bowl games was largely run by [[ESPN College Football|ESPN]] and its associated networks ([[ESPN College Football on ABC|ABC]] and [[ESPN2]]), with only four bowl games broadcast by a non-affiliated network:<ref>{{cite news |url=https://www.usatoday.com/story/sports/ncaaf/2025/12/18/college-football-bowl-games-too-many-espn-disney/87803906007/?utm_campaign=trueanthem&utm_medium=social&utm_source=facebook |title=Are 41 bowls too many for college football? One TV network wants more |first=Brent |last=Schrotenboer |website=[[USA Today]] |date=December 19, 2025 |accessdate=December 30, 2025}}</ref> the [[Sun Bowl]] on [[College Football on CBS Sports|CBS]], and the [[Poinsettia Bowl]], [[Holiday Bowl]], [[Arizona Bowl]] on [[CW Football Saturday|The CW]].
+
+===CFP bowls===
+{{See also|New Year's Six}}
+The [[College Football Playoff]], which includes the [[New Year's Six]], was staged at six venues for the quarterfinals (4 games), semifinals (2 games), and championship (1 game):
+
+* [[AT&T Stadium]] in [[Arlington, Texas|Arlington]] was the venue for the [[2027 Cotton Bowl Classic|Cotton Bowl]], a quarterfinal.
+* [[Hard Rock Stadium]] in [[Miami Gardens, Florida|Miami Gardens]] was the venue for the [[2027 Orange Bowl|Orange Bowl]], a semifinal.
+* [[Rose Bowl (stadium)|Rose Bowl]] in [[Pasadena, California|Pasadena]] was the venue for the [[2027 Rose Bowl|Rose Bowl]], a quarterfinal.
+* [[Caesars Superdome]] in [[New Orleans]] was the venue for the [[2027 Sugar Bowl|Sugar Bowl]], a semifinal.
+* [[State Farm Stadium]] in [[Glendale, Arizona|Glendale]] was the venue for the [[2026 Fiesta Bowl (December)|Fiesta Bowl]], a quarterfinal.
+* [[Mercedes-Benz Stadium]] in [[Atlanta]] was the venue for the [[2027 Peach Bowl|Peach Bowl]], a semifinal.
+* [[Allegiant Stadium]] in [[Las Vegas, Nevada|Las Vegas]] was the venue for the [[2027 College Football Playoff National Championship]].
+
+The four first-round games, not listed here, were contested at campus sites.
+
+{| class="wikitable" style="margin: 1em auto 1em auto; text-align:center"
+|-
+! [[Glendale, Arizona|Glendale]]<br />{{small|([[Phoenix metropolitan area|Phoenix]] area)}}
+! [[Atlanta]]
+! [[Arlington, Texas|Arlington]]<br/><small>([[Dallas–Fort Worth metroplex|Dallas/Fort Worth]] area)</small>
+|-
+| [[State Farm Stadium]]
+| [[Mercedes-Benz Stadium]]
+| [[AT&T Stadium]] 
+|-
+| Capacity: '''78,600'''
+| Capacity: '''75,000'''
+| Capacity: '''105,000'''
+|-
+| [[File:University_of_Phoenix_Stadium_aerial.jpg|x140px|alt=Exterior of the stadium, 2006]]
+| [[File:Mercedes_Benz_Stadium_time_lapse_capture_2017-08-13.jpg|x140px|alt=Near completion in August 2017]] 
+| [[File:Arlington_June_2020_4_(AT&T_Stadium).jpg|x140px|alt=Exterior, June 2020]] 
+|- style="text-align:center"
+! [[Pasadena, California|Pasadena]]<br />{{small|([[Greater Los Angeles|Los Angeles]] area)}}
+! colspan="3" rowspan="4" style="background:#f4f4f4;" |
+{{location map+|USA|float=center|width=500|caption=|places=
+{{Location map~|USA|lat=33.538559|long=-112.183701|label='''[[Glendale, Arizona|Glendale]]'''}}
+{{Location map~|USA|lat=33.748997|long=-84.387985|label='''[[Atlanta]]'''}}
+{{Location map~|USA|lat=34.147785|long=-118.144516|label='''[[Pasadena, California|Pasadena]]'''|position=top}}
+{{Location map~|USA|lat=29.951065|long=-90.071533|label='''[[New Orleans]]'''}}
+{{Location map~|USA|lat=32.7762719|long=-96.7968559|label='''[[Arlington, Texas|Arlington]]'''}} 
+{{Location map~|USA|lat=25.979814529418945|long=-80.20254516601562|label='''[[Miami Gardens, Florida|Miami Gardens]]'''}}
+{{Location map~|USA|lat=36.090556|long=-115.183889|label='''[[Paradise, Nevada|Paradise]]'''}}
+}}Venues of the 2026-27 New Year's Six Bowls <br /> {{small|Source: College Football Playoff}}
+|-
+| [[Rose Bowl (stadium)|Rose Bowl]]
+|-
+| Capacity: '''89,702'''
+|-
+| [[File:2018.06.17_Over_the_Rose_Bowl,_Pasadena,_CA_USA_0039_(42855669451)_(cropped).jpg|x140px|alt=Aerial view from south in 2018]]
+|-  
+! [[New Orleans]]
+! [[Miami Gardens, Florida|Miami Gardens]]<br />{{small|([[Miami metropolitan area|Miami]] area)}}
+! [[Las Vegas, Nevada|Las Vegas]]<br />{{small|([[Las Vegas metropolitan area|Las Vegas]] area)}}<sup>[[2027 College Football Playoff National Championship|NC]]</sup>
+|-
+| [[Caesars Superdome]]
+| [[Hard Rock Stadium]]
+| [[Allegiant Stadium]]
+|-
+| Capacity: '''76,468'''
+| Capacity: '''64,767''' 
+| Capacity: '''63,969'''
+|- 
+| [[File:Louisiana_Superdome_-_Unbranded_-_26_July_2021.jpg|x140px|alt=The Superdome on July 26, 2021, between removal of Mercedes-Benz branding and installation of Caesars branding.]]
+| [[File:200127-H-PX819-0092.jpg|x140px|alt=Exterior view, January 2020]]
+| [[File:Allegiant Stadium Street View on Super Bowl LVIII.jpg|x140px|alt=Exterior view, January 2020]]
+|}
+
+===Venues hosting multiple bowls===
+The following venues were selected to host more than one bowl game or all-star game:
+
+* [[Camping World Stadium]] (Orlando): [[2026 Pop-Tarts Bowl|Pop-Tarts Bowl]], [[2027 Citrus Bowl|Citrus Bowl]] 
+* [[Ford Center at The Star]] (Dallas area): [[2026 Frisco Football Classic|Frisco Football Classic]], [[East–West Shrine Bowl]]{{dagger}}
+* [[Caesars Superdome]] (New Orleans): [[2026 New Orleans Bowl|New Orleans Bowl]], [[2027 Sugar Bowl|Sugar Bowl]]+++ 
+* [[Hancock Whitney Stadium]] (Mobile): [[2026 68 Ventures Bowl|68 Ventures Bowl]], [[Senior Bowl]]{{dagger}}
+* [[Allegiant Stadium]] (Las Vegas area): [[2026 Las Vegas Bowl|Las Vegas Bowl]], [[2027 College Football Playoff National Championship|National Championship]]++++
+* [[Mercedes-Benz Stadium]] (Atlanta): [[2027 Peach Bowl|Peach Bowl]]+++, [[2026 Celebration Bowl|Celebration Bowl]]{{double dagger}}
+* [[Raymond James Stadium]] (Tampa): [[2026 Gasparilla Bowl|Gasparilla Bowl]], [[2026 ReliaQuest Bowl|ReliaQuest Bowl]]
+
+{{dagger}} Denotes an all-star game
+<br>
+{{double-dagger}} Denotes an FCS bowl game
+<br>
++++ Denotes an CFB Playoff and National championship game
+
+== Notes ==
+<references group="lower-alpha">
+</references>
+
+==References==
+{{reflist}}
+
+{{2026 bowl game navbox}}
+{{2026 NCAA Division I FBS football season navbox}}
+{{NCAA football bowl season navbox}}
+
+{{DEFAULTSORT:2026-27 NCAA football bowl games}}
+[[Category:2026–27 NCAA football bowl games]]
