@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "hjZuj6y3XW8",
+    "release": "DreamLead-20261210-1820",
+    "asset": "DreamLead.mp4",
+    "publishAt": "2026-12-22T22:00:00Z",
+    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts",
+    "caption": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai\n\nA football simulation: 2017 Alabama, the national champions, against the 0-16 2017 Cleveland Browns. Gemini coached Alabama, Claude coached the Browns. A simulation played every drive and the AIs made every call.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
