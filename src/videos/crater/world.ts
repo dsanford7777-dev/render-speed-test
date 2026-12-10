@@ -34,7 +34,8 @@ const LP: Record<Light, LightPreset> = {
   // today: the same field, a touch cooler and brighter
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.82, 0.86, 1.12], shade: [0.44, 0.46, 0.62], lift: [0.13, 0.14, 0.2], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.75, sunI: 0.75, sunCol: "#a8bcec", sky: "#6a7ab0", ground: "#4a4458", fog: "#4a5480" },
+  // (Crater review 2: a bluer moon turned plant 1's brown planks lilac; the moonlight is nearer neutral so wood stays brown)
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.12, 0.12, 0.16], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#4a5480" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };

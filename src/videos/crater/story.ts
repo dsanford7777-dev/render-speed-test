@@ -172,8 +172,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hook: (s, f) => { const u = smooth(u01(s, f) * 1.1), hx = HOUSE.x - HOOKGEM.x, hz = HOUSE.z - HOOKGEM.z, hl = Math.hypot(hx, hz), dx = hx / hl, dz = hz / hl;
     // (Crater review 2: the stone sits in the soil in a furrow with its shadow beside it, framed at about half height, the plough
     // ridges filling the frame below it and leading to the farmhouse)
-    const D = 1.55 + 0.25 * u, h = 0.3 + 0.04 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
-    return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.07, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.065 },
+    const D = 1.2 + 0.2 * u, h = 0.26 + 0.03 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
+    return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.085, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.08 },
       cam: { pos, look, fov: 58, roll: 0.01 - 0.02 * u },
       subjects: [["the diamond", GEM0, 0.03], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
@@ -191,10 +191,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Huddleston", head(q.p), 0.25]] }; },
   // ...John Wesley Huddleston found two glittering...: kneeling on both knees in his field, reaching down to the two stones
   // glinting on the soil by his knee, his hand on them (Crater review 2: a half-crouch read as neither standing nor kneeling)
-  kneel: (s, f) => { const u = u01(s, f), st0 = add(K, -0.42, 0.02, -0.28), hand = add(st0, 0, 0.03 + 0.05 * smooth((u - 0.55) / 0.45), 0);
+  kneel: (s, f) => { const u = u01(s, f), st0 = add(K, -0.3, 0.02, -0.18), hand = add(st0, 0, 0.03 + 0.05 * smooth((u - 0.55) / 0.45), 0);
     return { light: "day", dof: 0.2, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0.4, { mode: "kneel2", hw: [hand], heading: PI })],
       gems: [{ p: add(hand, -0.035, 0.012, -0.04), s: 0.036, spark: 1.2 }, { p: add(hand, 0.035, 0.01, -0.045), s: 0.032, spark: 1.2 }],
-      cam: mv(s, f, { pos: add(K, 0.6, 0.95, -3.0), look: add(K, 0.05, 0.55, 0), fov: 46, roll: 0.02 }, { pos: add(K, 0.5, 0.95, -2.85), look: add(K, 0.05, 0.55, 0), fov: 46, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(K, 0.6, 1.0, -3.0), look: add(K, 0.05, 0.74, 0), fov: 46, roll: 0.02 }, { pos: add(K, 0.5, 1.0, -2.85), look: add(K, 0.05, 0.74, 0), fov: 46, roll: -0.01 }),
       subjects: [["Huddleston", add(K, 0, 0.9, 0), 0.25], ["the stones", add(hand, 0, 0.012, -0.04), 0.02]] }; },
   // ...stones on his land near Murfreesboro.: still kneeling, the two stones lying in his open palm at his chest; from higher
   // and from his other side, looking down on the stones and his smile (Crater review 2: the same frontal view again read as no
@@ -242,15 +242,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   town: (s, f) => { const SP = Fm(TSIGN.x - (TSIGN.w / 2 - 0.2), 1.05, TSIGN.z - 0.12), A1 = gF(TSIGN.x - TSIGN.w / 2 - 0.45, TSIGN.z - 0.55), A2 = gF(TSIGN.x - TSIGN.w / 2 - 1.35, TSIGN.z - 0.9), A3 = gF(TSIGN.x - TSIGN.w / 2 - 2.25, TSIGN.z - 0.5);
     return { light: "day", dof: 0, focus: head(A2),
       people: [P("promo", A1, "smile", 0, { hw: [SP], heading: PI }), P("promo2", A2, "smile", 0, { heading: PI }), P("promo3", A3, "smile", 0, { heading: PI, wave: 1 })],
-      cam: mv(s, f, { pos: Fm(TSIGN.x + 1.2, 2.6, TSIGN.z - 15.5), look: Fm(TSIGN.x - 9, 2.6, TSIGN.z + 12), fov: 52, roll: 0.02 }, { pos: Fm(TSIGN.x + 0.6, 2.6, TSIGN.z - 15.0), look: Fm(TSIGN.x - 9.5, 2.6, TSIGN.z + 12), fov: 52, roll: -0.01 }),
+      cam: mv(s, f, { pos: Fm(TSIGN.x - 1.2, 2.0, TSIGN.z - 9.0), look: Fm(TSIGN.x - 9.5, 2.2, TSIGN.z + 14), fov: 54, roll: 0.02 }, { pos: Fm(TSIGN.x - 1.6, 2.0, TSIGN.z - 8.6), look: Fm(TSIGN.x - 9.8, 2.2, TSIGN.z + 14), fov: 54, roll: -0.01 }),
       subjects: [["the town sign", Fm(TSIGN.x, TSIGN.y, TSIGN.z), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["promoter 3", head(A3), 0.25], ["the store", Fm(TOWN.x + 17, 3, TOWN.z + 1), 2]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
   // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
   // on an empty hotel with bare dirt below)
-  hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z), G1 = gF(HOTEL.x + 1.4, HOTEL.z - 6.0), G2 = gF(HOTEL.x + 0.4, HOTEL.z - 5.6);
+  hotel: (s, f) => { const u = u01(s, f), HF = Fm(HOTEL.x, 0, HOTEL.z), G1 = gF(HOTEL.x + 1.9, HOTEL.z - 13.0), G2 = gF(HOTEL.x + 0.95, HOTEL.z - 12.7);
     return { light: "day", dof: 0, focus: add(HF, 0, 5, 0),
       people: [P("promo", G1, "smile", 0, { heading: PI, wave: 1 }), P("promo2", G2, "smile", 0.4, { heading: PI })],
-      cam: { pos: add(HF, 2.4 - 2.2 * u, 2.2, -19.5), look: add(HF, 1.6 - 1.2 * u, 5.6, 0), fov: 56, roll: 0.02 - 0.03 * u },
+      cam: { pos: add(HF, 2.6 - 1.6 * u, 1.3, -21.5), look: add(HF, 1.6 - 1.0 * u, 5.4, 0), fov: 58, roll: 0.02 - 0.03 * u },
       subjects: [["the hotel", add(HF, 0, 6, -0.5), 2], ["the promoter", head(G1), 0.25], ["the hotel sign", add(HF, 0, 9.45, -0.1), 0.3]] }; },
   // But the diamonds were too rare to pay...: the sorter behind plant 1's table, side-on, both hands down in the washed gravel,
   // picking through it; from higher, so the gravel and his hands sit well above the captions (Crater review 2)
@@ -296,7 +296,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
   // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
-  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 1.25, -3.9), look: add(DG, 0.1, 0.78, 0), fov: 46, roll: -0.02 }, { pos: add(DG, 0.2, 1.25, -3.75), look: add(DG, 0.1, 0.78, 0), fov: 46, roll: 0.02 }), D = digSide(DG, u, cam, true);
+  dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.3, 1.9, -4.6), look: add(DG, 0.15, 0.95, 0), fov: 46, roll: -0.02 }, { pos: add(DG, 0.2, 1.9, -4.45), look: add(DG, 0.15, 0.95, 0), fov: 46, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
       subjects: [["the worker", head(DG), 0.25], ["the blade", D.sh.b, 0.1]] }; },
@@ -305,36 +305,36 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   bigstone: (s, f) => { const hd = add(DG, -0.26, 1.02, -0.22);
     return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
       gems: [{ p: add(hd, 0.0, 0.06, -0.05), s: 0.1, spark: 0.5 }],
-      cam: mv(s, f, { pos: add(DG, 0.55, 0.62, -2.6), look: add(DG, 0.05, 1.32, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.5, 0.62, -2.48), look: add(DG, 0.05, 1.32, 0), fov: 46, roll: -0.01 }),
+      cam: mv(s, f, { pos: add(DG, 0.55, 0.7, -2.9), look: add(DG, 0.05, 1.42, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.5, 0.7, -2.78), look: add(DG, 0.05, 1.42, 0), fov: 46, roll: -0.01 }),
       subjects: [["the big diamond", add(hd, 0.0, 0.06, -0.05), 0.08], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, its door boarded up with a CLOSED sign, the company's sign whole above it;
   // the manager standing by the door, worried (Crater review 2: the sign ran off both frame edges)
-  closed: (s, f) => { const MG = add(P1F, -2.6, 0, -1.6);
+  closed: (s, f) => { const MG = add(P1F, -3.6, 0, -7.5);
     return { light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true, people: [P("manager", MG, "nervous", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: add(P1F, -0.6, 2.4, -14.8), look: add(P1F, -0.6, 2.4, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, -0.2, 2.4, -14.6), look: add(P1F, -0.4, 2.4, 0), fov: 46, roll: 0.02 }),
+      cam: mv(s, f, { pos: add(P1F, -0.9, 2.2, -24.5), look: add(P1F, -0.7, 3.0, 0), fov: 46, roll: -0.02 }, { pos: add(P1F, -0.6, 2.2, -24.0), look: add(P1F, -0.5, 3.0, 0), fov: 46, roll: 0.02 }),
       subjects: [["the closed sign", add(P1F, 0, 1.75, -0.14), 0.3], ["the company sign", add(P1F, 0, 3.6, -0.1), 0.3], ["the manager", head(MG), 0.25]] }; },
   // Years later, a federal investigation alleged...: the Department of Justice (its name on the wall): the investigator by the
   // window, holding up his report, serious (Crater review 2: he looked frightened; the window was a blank glowing panel)
   probe: (s, f) => { const IV = Rm(1.55, 0, 2.6);
     const cam = mv(s, f, { pos: Rm(0.2, 1.6, -1.2), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: 0.02 }, { pos: Rm(0.3, 1.6, -1.0), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: -0.02 }), H = held(cam, IV, "report", 0.98);
     return { light: "office", dof: 0.2, focus: head(IV), key: Rm(2.4, 2.6, 2.0), cam,
-      roomSign: { text: "DEPARTMENT OF JUSTICE", p: Rm(0.45, 2.62, ROOM.z1 - 0.06), w: 2.1, bg: "#1e2a3e", fg: "#f2e6c4" },
+      roomSign: { text: "DEPARTMENT OF JUSTICE", p: Rm(1.0, 2.68, ROOM.z1 - 0.06), w: 1.7, bg: "#1e2a3e", fg: "#f2e6c4" },
       people: [P("inv", IV, "firm", 0, { hw: H.hw })], cards: [H.card], grips: H.grips,
       subjects: [["the investigator", head(IV), 0.25], ["the report", H.card.p, 0.1]] }; },
   // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
   // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
   // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.95, 0, ROOM.z1 - 0.75), S2 = Rm(-1.72, 0, ROOM.z1 - 0.7), pt = Rm(-1.3, 1.32, ROOM.z1 - 0.2);
+  syndicate: (s, f) => { const S1 = Rm(0.62, 0, ROOM.z1 - 1.6), S2 = Rm(-0.62, 0, ROOM.z1 - 1.55), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
     return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5),
-      people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { hw: [pt], heading: PI })],
-      cam: mv(s, f, { pos: Rm(0.15, 1.5, -4.7), look: Rm(0.1, 1.28, ROOM.z1), fov: 50, roll: 0.01 }, { pos: Rm(0.05, 1.5, -4.45), look: Rm(0.05, 1.28, ROOM.z1), fov: 50, roll: -0.01 }),
+      people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { heading: PI })],
+      cam: mv(s, f, { pos: Rm(0.1, 2.65, -1.4), look: Rm(0.05, 1.05, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(0.05, 2.62, -1.25), look: Rm(0.02, 1.05, ROOM.z1), fov: 60, roll: -0.01 }),
       subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
   // investigator, paper and room as shot 19)
-  sabotage: (s, f) => { const A = add(P1F, -3.0, 0, -3.2), Bw = add(P1F, -4.1, 0, -3.3);
-    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), 0.3, 1.5, -4.4), look: add(L3(A, Bw, 0.5), 0.1, 1.08, 1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), 0.2, 1.5, -4.2), look: add(L3(A, Bw, 0.5), 0.1, 1.08, 1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
-    return { light: "night", dof: 0.15, focus: head(L3(A, Bw, 0.5)), cam, fireLight: [[add(L3(A, Bw, 0.5), 1.2, 2.4, -1.6), 14]],
+  sabotage: (s, f) => { const A = add(P1F, -3.0, 0, -12.2), Bw = add(P1F, -4.1, 0, -12.3);
+    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), -0.3, 1.5, 4.4), look: add(L3(A, Bw, 0.5), -0.1, 1.08, -1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), -0.2, 1.5, 4.2), look: add(L3(A, Bw, 0.5), -0.1, 1.08, -1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
+    return { light: "night", dof: 0.15, focus: head(L3(A, Bw, 0.5)), cam, fireLight: [[add(L3(A, Bw, 0.5), -1.2, 2.4, 1.6), 14]],
       people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: PI }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: PI })],
       cards: [C1.card], grips: [C1.a, C1.b],
       subjects: [["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
@@ -346,7 +346,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the land and turned it into a state park.: the new park sign whole across the top of the frame, the ranger in front of
   // it, close and big, waving visitors in; the camera slides along the road (Crater review 2: a side-on ranger with no arms,
   // under the captions, the lower third empty road)
-  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + 1.15, PSIGN.z - 4.6), u = u01(s, f);
+  park: (s, f) => { const SG = Fm(PSIGN.x, PSIGN.y, PSIGN.z), RG = gF(PSIGN.x + 1.0, PSIGN.z - 8.0), u = u01(s, f);
     return { light: "today", dof: 0.1, focus: head(RG), people: [P("ranger", RG, "smile", 0, { heading: PI, wave: 1 })],
       cam: { pos: add(SG, 0.75 - 0.9 * u, -0.75, -11.6), look: add(SG, 0.35 - 0.6 * u, -0.62, 0), fov: 46, roll: 0.02 - 0.03 * u },
       subjects: [["the sign", SG, 0.5], ["the ranger", head(RG), 0.25]] }; },
@@ -354,7 +354,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // over the counter and the ranger hands him his ticket, all four hands above the counter (Crater review 2: the visitor
   // handed over a ticket; no money; the clerk's hands were hidden)
   fee: (s, f) => { const RG = gF(BOOTH.x + 0.15, BOOTH.z - 0.25), DD = gF(BOOTH.x - 0.95, BOOTH.z - 0.75);
-    const cam = mv(s, f, { pos: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), -0.2, 1.62, -3.4), look: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), -0.05, 1.3, 1), fov: 54, roll: 0.02 }, { pos: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), -0.17, 1.62, -3.2), look: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), -0.05, 1.3, 1), fov: 54, roll: -0.02 });
+    const cam = mv(s, f, { pos: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), 0.05, 1.7, -4.6), look: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), 0.05, 1.42, 1), fov: 54, roll: 0.02 }, { pos: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), 0.08, 1.7, -4.4), look: add(gF(BOOTH.x - 0.4, BOOTH.z - 0.5), 0.05, 1.42, 1), fov: 54, roll: -0.02 });
     const C1 = swap(cam, DD, RG, "cash", 1.2, 1.1), T1 = swap(cam, DD, RG, "ticket", 1.03, 1.15);
     return { light: "today", dof: 0.2, focus: head(RG), cam, people: [P("ranger", RG, "smile", -0.4, { hw: [C1.b, T1.b], heading: PI, noCast: true }), P("dad", DD, "smile", 0.4, { hw: [C1.a, T1.a], noCast: true, heading: PI })],
       cards: [C1.card, T1.card], grips: [C1.a, C1.b, T1.a, T1.b],
@@ -362,7 +362,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...dig in the dirt, and keep whatever they find.: the family in the field: the father in profile digging (blade in, a load
   // out) beside his heap; the mother kneeling by him with the stone they found in her open palm at her chest; the girl kneeling
   // with her sieve; from higher, so the hole and the stone sit above the captions (Crater review 2)
-  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(1.9, 7.6), 0, 2.6, -4.6), look: add(gF(1.9, 7.6), 0, 0.45, 1), fov: 48, roll: 0.02 }, { pos: add(gF(1.9, 7.6), 0, 2.58, -4.4), look: add(gF(1.9, 7.6), 0, 0.45, 1), fov: 48, roll: -0.02 });
+  dig2: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(2.15, 7.6), 0, 2.6, -5.2), look: add(gF(2.15, 7.6), 0, 0.5, 1), fov: 50, roll: 0.02 }, { pos: add(gF(2.15, 7.6), 0, 2.58, -5.0), look: add(gF(2.15, 7.6), 0, 0.5, 1), fov: 50, roll: -0.02 });
     const D = digSide(DAD, u, cam, false), sx = 0.03 * Math.sin(f * 0.9), sv = add(KID, 0.0 + sx, 0.28, -0.42), kh = add(MOM, -0.22, 0.62, -0.24);
     return { light: "today", dof: 0.15, focus: head(KID, 1.0), cam,
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("kid", KID, "smile", 0.2, { mode: "kneel2", hw: [add(sv, -0.25, 0.03, 0), add(sv, 0.25, 0.03, 0)], heading: PI }), P("mom", MOM, "smile", 0.5, { mode: "kneel2", hw: [kh], heading: PI })],
@@ -373,7 +373,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
   // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
   // held at the ears like phones, tools that read as rings)
-  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-0.4, 3.4), 0, 1.75, 0), look: add(gF(-0.4, 10.2), 0, 0.72, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-0.55, 3.6), 0, 1.72, 0), look: add(gF(-0.55, 10.2), 0, 0.72, 0), fov: 48, roll: -0.01 });
+  visitors: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(gF(-1.2, 3.4), 0, 1.75, 0), look: add(gF(-0.6, 10.2), 0, 0.72, 0), fov: 48, roll: 0.02 }, { pos: add(gF(-1.35, 3.6), 0, 1.72, 0), look: add(gF(-0.75, 10.2), 0, 0.72, 0), fov: 48, roll: -0.01 });
     const A5 = gF(0.95, 10.4), A2 = gF(0.05, 10.0), A4 = gF(-0.85, 10.1), A1 = gF(-1.85, 10.5);
     const d1 = digSide(A1, (u * 1.4) % 1, cam, false), sv = add(A4, 0.0 + 0.03 * Math.sin(f * 0.9), 0.28, -0.42), h2 = add(A2, -0.22, 0.62, -0.24), h5 = add(A5, -0.26, 1.02, -0.22);
     const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }), P("mom", A2, "smile", 0.5, { mode: "kneel2", hw: [h2], heading: PI }),
