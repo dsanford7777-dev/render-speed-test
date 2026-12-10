@@ -356,5 +356,66 @@
       0.5,
       0.47
     ]
+  },
+  "Hires": {
+    "theme": "football",
+    "kicker": "AI REPORT CARD",
+    "lines": [
+      [
+        "NEW COACHES",
+        "w"
+      ],
+      [
+        "GRADED",
+        "y"
+      ]
+    ],
+    "strip": "RIVERS, RIVERA, PETRINO: BOTTOM 4",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "HiresRivers": {
+    "theme": "football",
+    "kicker": "AI REPORT CARD",
+    "lines": [
+      [
+        "PHILIP",
+        "w"
+      ],
+      [
+        "RIVERS",
+        "y"
+      ]
+    ],
+    "strip": "NC STATE: NO GRADE ABOVE C+",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "HiresFsu": {
+    "theme": "football",
+    "kicker": "AI REPORT CARD",
+    "lines": [
+      [
+        "FLORIDA",
+        "w"
+      ],
+      [
+        "STATE'S",
+        "w"
+      ],
+      [
+        "NEW COACH",
+        "y"
+      ]
+    ],
+    "strip": "BEST HIRE OR BIGGEST GAMBLE?",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
