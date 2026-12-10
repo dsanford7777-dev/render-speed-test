@@ -363,24 +363,29 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Years later, a federal investigation alleged...: the Department of Justice (its name on the wall): the investigator by the
   // window, holding up his report, serious (Crater review 2: he looked frightened; the window was a blank glowing panel)
   probe: (s, f) => { const IV = Rm(1.55, 0, 2.6);
-    const cam = mv(s, f, { pos: Rm(0.2, 1.6, -1.2), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: 0.02 }, { pos: Rm(0.3, 1.6, -1.0), look: Rm(1.1, 1.28, 2.5), fov: 48, roll: -0.02 }), H = held(cam, IV, "report", 0.98);
+    const cam = mv(s, f, { pos: Rm(0.45, 1.6, -1.3), look: Rm(1.15, 1.08, 2.5), fov: 48, roll: 0.02 }, { pos: Rm(0.6, 1.6, -1.3), look: Rm(1.2, 1.08, 2.5), fov: 48, roll: -0.02 }), H = held(cam, IV, "report", 1.06);
     return { light: "office", dof: 0.2, focus: head(IV), key: Rm(2.4, 2.6, 2.0), cam,
       roomSign: { text: "DEPARTMENT OF JUSTICE", p: Rm(1.3, 2.62, ROOM.z1 - 0.06), w: 1.5, bg: "#1e2a3e", fg: "#f2e6c4" },
-      people: [P("inv", IV, "smile", 0, { hw: H.hw })], cards: [H.card], grips: H.grips,
+      people: [P("inv", IV, "firm", 0, { hw: H.hw })], cards: [H.card], grips: H.grips,
       subjects: [["the investigator", head(IV), 0.25], ["the report", H.card.p, 0.1]] }; },
   // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
   // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
   // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.3, 0, ROOM.z1 - 0.95), S2 = Rm(-1.5, 0, ROOM.z1 - 0.9), pt = Rm(-0.4, 1.02, ROOM.z1 - 1.85);
-    return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5),
-      people: [P("synd1", S1, "smile", -0.4, { heading: PI }), P("synd2", S2, "smile", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: Rm(-0.38, 1.45, -3.4), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: 0.01 }, { pos: Rm(-0.38, 1.45, -3.25), look: Rm(-0.38, 1.25, ROOM.z1), fov: 60, roll: -0.01 }),
-      subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25]] }; },
+  syndicate: (s, f) => { const S1 = Rm(1.38, 0, ROOM.z1 - 1.05), S2 = Rm(-1.36, 0, ROOM.z1 - 1.1), u = u01(s, f);
+    // (Crater review 3: two idle financiers, blank wall and floor, the board's words repeated by the captions): the board's
+    // words stand in for "London diamond syndicate" (CAPTION_MUTE); one financier side-on points at the arrow to the Arkansas
+    // mine, the other holds up a stack of banknotes; a table with their papers and money across the lower frame
+    const cam: Cam = { pos: Rm(-0.2 + 0.08 * u, 1.7, -3.9), look: Rm(-0.1 + 0.06 * u, 1.45, ROOM.z1), fov: 64, roll: 0.01 - 0.02 * u };
+    const H = held(cam, S2, "cash", 1.02, 1.3);
+    return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5), cam,
+      people: [P("synd1", S1, "stern", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(0.35, 1.62, ROOM.z1 - 0.2) } }), P("synd2", S2, "smile", 0.3, { hw: H.hw, heading: PI })],
+      cards: [H.card], grips: H.grips,
+      subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H.card.p, 0.05]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
   // investigator, paper and room as shot 19); in the yard in front of plant 1, seen from the plant's side
   sabotage: (s, f) => { const A = add(P1F, -3.0, 0, -12.2), Bw = add(P1F, -4.1, 0, -12.3);
-    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), 0.1, 1.45, 4.6), look: add(L3(A, Bw, 0.5), 0.25, 1.05, -1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), 0.15, 1.45, 4.4), look: add(L3(A, Bw, 0.5), 0.25, 1.05, -1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
+    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), -0.05, 1.45, 5.8), look: add(L3(A, Bw, 0.5), 0.05, 1.25, -1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), 0.0, 1.45, 5.6), look: add(L3(A, Bw, 0.5), 0.05, 1.25, -1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
     return { light: "night", dof: 0.15, focus: head(L3(A, Bw, 0.5)), cam, key: add(L3(A, Bw, 0.5), 0, 4.5, 5), fireLight: [[add(L3(A, Bw, 0.5), -1.0, 3.5, 4), 14]],
       people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: 0 }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: 0 })],
       cards: [C1.card], grips: [C1.a, C1.b],
@@ -486,7 +491,7 @@ export const ITEMS = (): Item[] => ([
   { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 18.8, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
-  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 21.5, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
+  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, rot: -4, bg: RED, fg: "#ffffff", size: 104 },
   { key: "1972", kind: "stamp", text: "1972", f0: W(11, "1972"), f1: W(11, "arkansas"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
@@ -495,5 +500,5 @@ export const ITEMS = (): Item[] => ([
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
 /** caption words that something on screen already says are left out of the captions: the town sign says KIMBERLEY while
  *  "Kimberley," is spoken; the park sign says STATE PARK while "a state park." is spoken */
-export const CAPTION_MUTE: [number, number][] = [[Wc(1, "murfreesboro."), B("stones")], [Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
+export const CAPTION_MUTE: [number, number][] = [[Wc(1, "murfreesboro."), B("stones")], [Wc(10, "london"), Wc(10, "had")], [Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
 void FIELD; void HOUSE; void DESK; void PLANT1;
