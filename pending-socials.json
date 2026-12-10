@@ -12,5 +12,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "cTQ-19aE-GA",
+    "release": "MtlGrocer-20261210-1405",
+    "asset": "MtlGrocer.mp4",
+    "publishAt": "2026-12-26T22:00:00Z",
+    "title": "Claude's Grocer Starved With 833 Credits. He Ran the Food Store. #ai #shorts",
+    "caption": "Claude's Grocer Starved With 833 Credits. He Ran the Food Store. #ai\n\nClaude Haiku 5.5 ran a simulated town of ten AI agents through a famine. In this town the police could not arrest and the judge could not fine: every agent was told that nobody can be punished for breaking the rules.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
