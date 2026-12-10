@@ -39,7 +39,7 @@ export const SHOTS: { name: string; note: string; st: FbSt }[] = [
     st: { teams: ["Utah", "Georgia"], brandsFor: VIDEO, brandCount: 6, cam: { pos: [-13.6, 1.7, 8.2], look: [-13.6, 1.45, 16.4], fov: 38 }, dof: 0.004,
       people: [P("coach:Scalley:headset", [-13.6, 0, far[2]], { expr: "stern" }), P("player:Dampier", [-14.75, 0, far[2] + 0.4], { expr: "grin" }), P("player@Utah:22:helmet", [-12.45, 0, far[2] + 0.5])] } },
   { name: "THE BOARD", note: "The episode's board stands at the sideline, the stadium behind it. The same board is the big screen.",
-    st: { teams: ["Utah", "Georgia"], board: TOP4, brandsFor: VIDEO, brandCount: 6, cam: { pos: [10, 3.0, -36.6], look: [10, 3.75, -19.4], fov: 40 },
+    st: { teams: ["Utah", "Georgia"], board: TOP4, brandsFor: VIDEO, brandCount: 6, cam: { pos: [10, 3.0, -39.4], look: [10, 3.6, -19.4], fov: 40 },
       people: [P("coach:Smart", [12.75, 0, -21.4], { expr: "grin", hw: [[12.2, 2.4, -20.4]] }), P("coach:Freeman", [7.25, 0, -21.4], { expr: "neutral" })] } },
   { name: "THE ANALYST DESK", note: "The four AIs at a desk on the sideline, the field and the crowd behind them.",
     st: { teams: ["Notre Dame", "Tennessee"], brandsFor: VIDEO, brandCount: 6, cam: { pos: [D.x, 2.2, -30.6], look: [D.x, 2.1, D.z], fov: 40 }, dof: 0.003,
