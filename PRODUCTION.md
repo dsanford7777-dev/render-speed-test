@@ -813,7 +813,8 @@ composition `SponsorPreview`.
   here when the episode is uploaded:
   - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
-  - next: fourpines
+  - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
+  - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
