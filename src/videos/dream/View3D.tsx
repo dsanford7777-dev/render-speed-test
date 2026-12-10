@@ -33,6 +33,9 @@ export const useReady = () => {
   return ready;
 };
 
+/** the screen's frame (set by DreamVideo each frame): QA lines are named by it, so a sponsor spot does not shift them */
+export const QA_CLOCK = { f: -1 };
+
 const Inner: React.FC<{ story: Story; feed: QaFeed; shot: ShotDef; f: number }> = ({ story, feed, shot, f }) => {
   const { camera, scene } = useThree();
   const world = useMemo(() => new DreamWorld(feed), [feed]);
@@ -50,7 +53,7 @@ const Inner: React.FC<{ story: Story; feed: QaFeed; shot: ShotDef; f: number }> 
   const cam = camera as THREE.PerspectiveCamera, st = story.specAt(shot, f);
   const target = world.update(st, f, cam, scene);
   noInkFallback(world.root);
-  if (QA) console.log(`QA|${f}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
+  if (QA) console.log(`QA|${QA_CLOCK.f >= 0 ? QA_CLOCK.f : Math.round(f)}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
   cam.getWorldDirection(fwd); fx.lens.focus = Math.max(0.3, fpt.copy(target).sub(cam.position).dot(fwd)); fx.lens.cInf = st.dof ?? 0;
   const tag = fx.grade as unknown as { _l?: string }; if (tag._l !== st.light) { fx.grade.set(GR[st.light]); tag._l = st.light; }
   return (<><primitive object={world.root} dispose={null} />{post}</>);
