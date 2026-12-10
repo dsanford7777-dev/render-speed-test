@@ -1,10 +1,17 @@
 [
   {
     "channel": "ai",
-    "videoId": "d45jIroNW1U",
+    "videoId": "PKAj-0v3edE",
     "action": "thumbnail",
-    "title": "4 AIs Picked College Football's Toughest Conference. Then We Made Them Argue Against It #ai #shorts",
-    "file": "thumbs/covers/Conf.jpg"
+    "title": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai #shorts",
+    "file": "thumbs/covers/ConfSked.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "gQi4LM3hct0",
+    "action": "schedule",
+    "title": "Who Had College Football's Hardest Schedule? 3 AIs Said Texas. One Said 3-9 Purdue #ai #shorts",
+    "publishAt": null
   },
   {
     "channel": "ai",
