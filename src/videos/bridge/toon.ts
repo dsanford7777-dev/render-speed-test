@@ -465,6 +465,8 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
+  // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
+  if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   return undefined;
 };
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean) => {
@@ -996,6 +998,8 @@ const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
 /** ride mode draws the figure this far left of the canvas centre (design units): the hip sits at x = 300 - RIDE_DX */
 export const RIDE_DX = 110;
 /** ride mode: the seat (hip) height above the soles in design units: half the leg (short stirrups) */
+/** `sit` mode in profile: the hip's height above the soles, design units (the figure's point is the floor under the seat) */
+export const sideSitUp = (o: Outfit) => { const H = headBlob(1, BUILD[o.build ?? "adult"].a, 1), HH = 2 * H.b, u = (2 * H.a) / 100, legLen = (BUILD[o.build ?? "adult"].legs + 0.12) * HH - 4 * u; return 4 * u + legLen / 2 + 6 * u; };
 export const rideUp = (o: Outfit, seat: "race" | "upright" = "race") => { const H = headBlob(1, BUILD[o.build ?? "adult"].a, 1), HH = 2 * H.b, u = (2 * H.a) / 100; return (seat === "upright" ? 0.9 : 0.5) * ((BUILD[o.build ?? "adult"].legs + 0.12) * HH - 4 * u); };
 
 /** hip height of the seated kid in `swing` mode (design units); swingKid seats the torso bottom on the plank */
@@ -1055,7 +1059,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     hipY = ankY - l2 - 6 * u;
     for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 1.02 + dx * u, ankY], pitch: 0, near });
   } else {
-    legs.push({ ank: [300 - 4 * u, ankY], pitch: 0, near: false }, { ank: [300 + 4 * u, ankY], pitch: 0, near: true });
+    // standing in profile: the feet a short step apart (Crater review 1: 8 units apart the two legs drew over each other and
+    // read as one stick leg)
+    legs.push({ ank: [300 - 16 * u, ankY], pitch: 0, near: false }, { ank: [300 + 14 * u, ankY], pitch: 0, near: true });
+    hipY = ankY - Math.sqrt(Math.max(1, legLen * legLen * 0.99 - 15 * u * 15 * u));
   }
   const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
   p.rot = null;
@@ -1105,13 +1112,17 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   } else if (opts.point) {
     // one arm straight out toward a point (final canvas units), as far as the arm reaches; the far arm hangs behind the body
     const dx = opts.point[0] - S[0], dy = opts.point[1] - S[1], d = Math.hypot(dx, dy) || 1, r = Math.min(d, 0.9 * aLen), hN: P2 = [S[0] + (dx / d) * r, S[1] + (dy / d) * r];
-    near = [S, [(S[0] + hN[0]) / 2 + 0.03 * HH * (dy / d), (S[1] + hN[1]) / 2 - 0.03 * HH * (dx / d)], hN]; far = null;
+    near = [S, [(S[0] + hN[0]) / 2 + 0.03 * HH * (dy / d), (S[1] + hN[1]) / 2 - 0.03 * HH * (dx / d)], hN];
+    // the far arm hangs a little forward of the body, so it shows past the torso's front edge (Crater review 1: with no far
+    // arm a pointing figure read as armless)
+    far = [S, [S[0] + 0.2 * T.a, S[1] + 0.46 * aLen], [S[0] + 0.55 * T.a + 6 * u, S[1] + 0.9 * aLen]];
   } else if (opts.carry) { const hN: P2 = opts.carry;
     near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.16 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 + 4 * u, (S[1] + hN[1]) / 2 + 0.05 * HH], [hN[0] + 10 * u, hN[1] - 0.2 * HH]];
   } else if (mode === "sit") { const hN: P2 = [300 + 0.6 * l1, hipY - 0.05 * HH];   // hands resting on the thighs
     near = [S, [S[0] + 2 * u, (S[1] + hN[1]) / 2 + 0.02 * HH], hN]; far = [S, [S[0] - 2 * u, (S[1] + hN[1]) / 2], [hN[0] - 8 * u, hN[1] - 0.02 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
+  else if (mode === "stand") { near = swingArm(rad(-12)); far = [S, [S[0] + 0.2 * T.a, S[1] + 0.46 * aLen], [S[0] + 0.55 * T.a + 6 * u, S[1] + 0.9 * aLen]]; }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u * LOOK.limb, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);

@@ -28,7 +28,7 @@ export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
 export const TSIGN = { x: TOWN.x + 16, z: -7.5, w: 4.4, h: 1.1, y: 2.3 };
 /** the two rival washing plants: the front wall's middle (x, z), half-width, depth, wall height; yaw (radians) */
 export const PLANT1 = { x: 190, z: 20, hw: 8, d: 10, h: 7.5, yaw: 0 };
-export const PLANT2 = { x: 240, z: 120, hw: 7, d: 9, h: 7, yaw: -0.25 };
+export const PLANT2 = { x: 222, z: 78, hw: 7, d: 9, h: 7, yaw: -0.2 };
 /** the boiler house beside plant 1 (its engine and flywheel inside, seen through its open side), screen right of the plant */
 export const ENGINE = { x: PLANT1.x - PLANT1.hw - 6.5, z: PLANT1.z - 4.5 };
 /** today's park: the sign at the field's edge, the fee booth by the road */
@@ -55,7 +55,7 @@ export const ROOM = { w: 4.6, z0: -6, z1: 4.0, h: 3.4 };
 /** the office desk: the middle of its top (room-local) */
 export const DESK = { x: 0, z: 1.4, y: 0.78, w: 1.8, d: 0.8 };
 /** the wall board */
-export const BOARD = { x: 0, y: 1.85, w: 2.6, h: 1.76 };
+export const BOARD = { x: 0, y: 1.5, w: 2.6, h: 1.76 };
 
 // ---- fire anchors (world points), shared by the set builder and the story ----
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -72,3 +72,5 @@ export const engineFire = (): V3[] => {
   const ex = ENGINE.x, ez = ENGINE.z, fx = ex - 1.6, fz = ez - 0.3, fy = 1.35;
   return ([[fx + 0.2, fy + 0.4, fz + 0.9], [ex + 1.3, 2.5, ez + 1.2], [ex - 2.6, 1.6, ez + 1.6], [ex + 2.6, 2.0, ez + 1.8]] as V3[]).map(([x, y, z]) => [SET.farm[0] + x, SET.farm[1] + y, SET.farm[2] + z]);
 };
+/** the hook's diamond: lying on the field's soil, the farmhouse straight behind it from the camera */
+export const HOOKGEM = { x: 10, z: 24 };
