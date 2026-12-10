@@ -218,7 +218,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In what is now Valley of Fire, he stopped.: high over the spot, the rig rolling to a halt beside the road under the domes
   valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.8), x = WAG.x + 2.4 * (1 - k), rp = gD(x, WAG.z), d = driver(rp, "resolve", 0.1), sp = seatOf(rp);
     const cam = mv(s, f, { pos: add(WP(), -17, 5.5, -25), look: add(WP(), 1.1, 0.5, 1), fov: 30, roll: 0 }, { pos: add(WP(), -17, 5.2, -24.5), look: add(WP(), 0.4, 0.5, 1), fov: 30, roll: 0 });
-    return { light: "day", dof: 0, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
+    return { light: "day", dof: 0, cam, people: [{ ...d.q, extra: true }], rig: { p: rp, yaw: YAW, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon: at the tailboard, Clark knotting the halter rope to the ring, both hands on the
   // rope, the horse behind; from the road's side, a little behind the wagon
