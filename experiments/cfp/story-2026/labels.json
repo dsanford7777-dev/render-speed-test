@@ -1,0 +1,133 @@
+{
+ "what": "For the videos only (never part of the prompt): each story's label on screen and how the narration names it. The narration avoids hard names (Pezeshkian, Khamenei, Mountbatten-Windsor, Jagland, Liushenyu, Gyirong, Trishuli, Vucic, Orban, Magyar): they are shown, not spoken. Respellings in 'say' are not yet confirmed by ear.",
+ "stories": {
+  "iran_protests": {
+   "label": "IRAN PROTESTS",
+   "say": "Iran's protest crackdown"
+  },
+  "maduro_capture": {
+   "label": "MADURO CAPTURED",
+   "say": "the capture of Venezuela's president"
+  },
+  "minneapolis_shutdown": {
+   "label": "MINNEAPOLIS + SHUTDOWN",
+   "say": "the Minneapolis killings and the shutdown"
+  },
+  "epstein_files": {
+   "label": "EPSTEIN FILES",
+   "say": "the Epstein files"
+  },
+  "nancy_guthrie": {
+   "label": "NANCY GUTHRIE",
+   "say": "the Nancy Guthrie kidnapping"
+  },
+  "winter_olympics": {
+   "label": "WINTER OLYMPICS",
+   "say": "the Winter Olympics"
+  },
+  "tariffs": {
+   "label": "TARIFFS STRUCK DOWN",
+   "say": "the tariff ruling"
+  },
+  "iran_war": {
+   "label": "IRAN WAR",
+   "say": "the Iran war"
+  },
+  "chuck_norris": {
+   "label": "CHUCK NORRIS DIES",
+   "say": "the death of Chuck Norris"
+  },
+  "artemis_ii": {
+   "label": "ARTEMIS II",
+   "say": "Artemis Two"
+  },
+  "hantavirus_ship": {
+   "label": "HANTAVIRUS SHIP",
+   "say": "the hantavirus cruise ship"
+  },
+  "hungary_orban": {
+   "label": "ORBAN VOTED OUT",
+   "say": "Hungary's election"
+  },
+  "ai_year": {
+   "label": "ARTIFICIAL INTELLIGENCE",
+   "say": "artificial intelligence"
+  },
+  "uk_starmer": {
+   "label": "STARMER RESIGNS",
+   "say": "Britain's prime minister resigning"
+  },
+  "ebola": {
+   "label": "EBOLA EPIDEMIC",
+   "say": "the Ebola epidemic"
+  },
+  "china_mine": {
+   "label": "CHINA MINE BLAST",
+   "say": "the China mine explosion"
+  },
+  "mindanao_quake": {
+   "label": "PHILIPPINES QUAKE",
+   "say": "the Philippines earthquake"
+  },
+  "world_cup": {
+   "label": "WORLD CUP",
+   "say": "the World Cup"
+  },
+  "spacex_ipo": {
+   "label": "SPACEX GOES PUBLIC",
+   "say": "SpaceX going public"
+  },
+  "knicks_title": {
+   "label": "KNICKS WIN TITLE",
+   "say": "the Knicks' title"
+  },
+  "venezuela_quakes": {
+   "label": "VENEZUELA QUAKES",
+   "say": "the Venezuela earthquakes"
+  },
+  "america_250": {
+   "label": "AMERICA TURNS 250",
+   "say": "America's two hundred fiftieth"
+  },
+  "colombia_quake": {
+   "label": "COLOMBIA QUAKE",
+   "say": "the Colombia earthquake"
+  },
+  "hayden_panettiere": {
+   "label": "HAYDEN PANETTIERE DIES",
+   "say": "the death of Hayden Pan-eh-tee-air"
+  },
+  "dolly_parton": {
+   "label": "DOLLY PARTON DIES",
+   "say": "the death of Dolly Parton"
+  },
+  "nepal_tibet_floods": {
+   "label": "NEPAL-TIBET FLOODS",
+   "say": "the Nepal floods"
+  },
+  "french_unrest": {
+   "label": "FRANCE RIOTS",
+   "say": "the riots in France"
+  },
+  "brazil_lula": {
+   "label": "LULA RE-ELECTED",
+   "say": "Brazil's election"
+  },
+  "serbia_election": {
+   "label": "SERBIA'S STUDENTS WIN",
+   "say": "Serbia's election"
+  },
+  "us_midterms": {
+   "label": "MIDTERMS: DEMOCRATS WIN",
+   "say": "the midterms"
+  },
+  "tech_outages": {
+   "label": "NOVEMBER OUTAGES",
+   "say": "the November outages"
+  },
+  "gta_vi": {
+   "label": "GTA VI",
+   "say": "G-T-A Six"
+  }
+ }
+}
