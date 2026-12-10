@@ -122,8 +122,8 @@ def main() -> None:
     # never costs the upload itself: the summary then says to tick it in Studio.
     if cfg.get("paidPromotion"):
         try:
-            yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": True}}).execute()
-            got = yt.videos().list(part="paidProductPlacementDetails", id=vid).execute()["items"][0].get("paidProductPlacementDetails", {})
+            # judge by the update's own answer: a list call right after it can still show the old value (Dec 10 test)
+            got = yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": True}}).execute().get("paidProductPlacementDetails", {})
             summary(f"- Paid promotion: {'ticked' if got.get('hasPaidProductPlacement') else '**NOT ticked (tick it in Studio)**'}")
         except HttpError as e:
             summary(f"- **Paid promotion NOT ticked:** {e.resp.status} {e._get_reason()} (tick it in Studio)")

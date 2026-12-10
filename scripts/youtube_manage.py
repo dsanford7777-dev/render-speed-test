@@ -233,10 +233,10 @@ def main():
             val = bool(it.get("value", True))
             try:
                 res = yt.videos().update(part="paidProductPlacementDetails", body={"id": vid, "paidProductPlacementDetails": {"hasPaidProductPlacement": val}}).execute()
-                say(f"  update answered: {res.get('paidProductPlacementDetails')}")
             except HttpError as e:
                 say(f"- {vid}: paid promotion NOT changed: {e.resp.status} {e._get_reason()} (do it in Studio)"); failed = True; continue
-            got = yt.videos().list(part="paidProductPlacementDetails", id=vid).execute()["items"][0].get("paidProductPlacementDetails", {})
+            # the update's own answer: a list call right after it can still show the old value (Dec 10 test)
+            got = res.get("paidProductPlacementDetails", {})
             say(f"- {vid} ({ch}): paid promotion now {got.get('hasPaidProductPlacement')} ({sn['title']})")
         elif act == "list_comments":
             me = my_channel(yt, ch)

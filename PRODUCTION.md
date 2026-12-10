@@ -706,7 +706,11 @@ preview of all three cards: composition `SponsorPreview`.
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
   is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
-  code do the work. Don't tick "paid promotion" (YouTube's rule is about brand partners paying). Never say anywhere (video, description,
+  code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
+  (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and
+  says in the summary whether it took). For a video already uploaded: manage.json
+  `{"channel": "ai", "videoId": "...", "action": "paid_promotion", "title": "<exact title>", "value": true}`. The label
+  YouTube shows doesn't name the brand. Never say anywhere (video, description,
   comment) that the company belongs to the channel's creator (Daniel, Dec 9 2026, via his friend's advice: keep the
   channel and the businesses apart).
 - **QR codes:** `scripts/sponsor_qr.py` (needs `pip install segno`) makes `public/sponsors/<id>/qr.png` from `qrUrl`
