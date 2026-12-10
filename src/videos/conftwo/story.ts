@@ -4,7 +4,10 @@
 // data pack (experiments/cfp/conf-2026/data-pack.md); nothing a townsperson does is a claim of its own. A ranking here
 // is an AI's opinion from the results, not an official standing. The sources, line by line: claims.md.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, BRD } from "./place";
+import { V3, FPS } from "./place";
+import { FB, onField } from "../shared/footballSet";
+import { HOME } from "./world";
+import type { Dept } from "./place";
 import { Town, TOWN, BoardSpec } from "./spaint";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
@@ -60,6 +63,8 @@ export type St3 = {
   pantry?: number; price?: number; closed?: Dept[];
   /** what the bracket board shows */
   board?: BoardSpec;
+  /** the two teams on the set: [home, away] (end zones, banners, the crowd); left out: world.ts HOME */
+  teams?: [string, string];
 };
 
 
@@ -115,20 +120,28 @@ const mv = (s: ShotDef, f: number, a: Shot, b: Shot) => move(a, b, f, s.a, s.b, 
 /** a standing person's head */
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 
-// ---------------- where people stand ----------------
-/** each agent's spot at their own door (the gas station's owner stands by the pumps, under the canopy) */
-const AT = Object.fromEntries(DEPTS.map((d) => [d, d === "gas" ? ([18.7, 0, 8.7] as V3) : home(d)])) as Record<Dept, V3>;
-const DEPT_OF = Object.fromEntries(DEPTS.map((d) => [AGENT[d], d])) as Record<string, Dept>;
-const SPOT = (who: string): V3 => AT[DEPT_OF[who]];
-const ALL = DEPTS.map((d) => AGENT[d]);
-const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
-/** who carries which plate (the same person every time) */
-const CARRY: Record<string, string> = { "SEC": "briggs", "Big 12": "ellis", "Big Ten": "ash", "Utah": "ellis", "Number 2?": "cora" };
-/** in front of the town hall (the AIs' parts) */
-const HALL: V3 = [26, 0, 10.0];
+// ---------------- where people stand: the football set (shared/footballSet.ts) ----------------
+// The far sideline, in front of the home bench: the people who carry plates stand here, the field behind the camera,
+// the far stand and its wall boards behind them. Two of the wall boards carry brand spots (world.ts BRAND_KEY); a
+// carrier stands in front of a plain stretch of wall unless a shot asks for a branded one (BRANDP), so a brand is seen
+// in the background a few times a video, never as the subject. Cameras stand on the field looking at the stand.
+const SIDE_Z = FB.coach.far[2];
+const SIDE = (x: number): V3 => [x, 0, SIDE_Z];
+/** a spot in front of a branded wall board, the board showing to one side of whoever stands there */
+const BRANDP: V3[] = [SIDE(-12.2), SIDE(20.8)];
+/** who carries which plate (the same person every time) and where they stand */
+const CARRY: Record<string, string> = { "SEC": "conf:SEC", "Big 12": "conf:Big 12", "Big Ten": "conf:Big Ten", "Utah": "coach:Scalley", "Number 2?": "viewer" };
+const SLOT: Record<string, number> = { "SEC": 0.5, "Big 12": -8, "Big Ten": 26, "Utah": -32, "Number 2?": -33.5 };
+/** the two teams on the set while a team's plate is up (end zones, banners, the crowd): a game from the season file */
+const TEAMS_OF: Record<string, [string, string]> = { "Utah": ["Utah", "Arkansas"], "Arkansas": ["Utah", "Arkansas"], "BYU": ["BYU", "Notre Dame"], "Texas": ["Texas", "Georgia"], "Purdue": ["Purdue", "Indiana"] };
+/** two people side by side (and the champion's coach with the cup) */
+const HALL: V3 = SIDE(-23);
+/** the analyst desk: the four AIs behind it, in the order of their spots (screen left to right) */
+const CUP_WHO = "coach:Smart";
+const DK = FB.desk, HOSTS = ["claude", "gpt", "grok", "gemini"] as Town[];
 
 // ---------------- the board ----------------
-const BX = BRD.x, BZ = BRD.z;
+const BRD = FB.board, BX = BRD.x, BZ = BRD.z;
 const TOP = BRD.y0 + BRD.h;
 const T23 = Math.tan((23 * Math.PI) / 180);
 /** a camera that holds a band of the board (from height yb to yt) between the YouTube buttons and the captions:
@@ -140,59 +153,65 @@ const bandShot = (yb: number, yt: number, side: number, back = 1): Shot => {
 };
 const bandCam = (s: ShotDef, f: number, yb: number, yt: number, side = 1, kAt = -1): Cam => { const c = mv(s, f, bandShot(yb, yt, side, 1.05), bandShot(yb, yt, -0.3 * side, 1)); return kAt >= 0 ? kick(c, f, kAt, 0.8) : c; };
 type X = Partial<St3>;
-const CROWD_Z = -3.0;
-/** the townsfolk watching the board, seen from behind (they stand well in front of it, low in the frame) */
+const CROWD_Z = BZ - 8;
+/** fans watching the board, seen from behind (they stand well in front of it, low in the frame) */
 const crowd = (names: string[]): Person3[] => names.map((n, i) => P(n, [BX + (i - (names.length - 1) / 2) * 0.8, 0, CROWD_Z - 0.3 * (i % 2)], "set", 0, { heading: 0, extra: true }));
-const WATCH = ["june", "ellis", "cora"];
+const WATCH = ["fan@Georgia:1", "fan@Utah:2", "fan@Texas:4"];
 /** the whole board */
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
   cam: bandCam(s, f, BRD.y0, TOP, side, kAt), subjects: [["the board", [BX, BRD.y0 + BRD.h / 2, BZ - 0.12], 0.3]], ...x });
 // ---------------- cameras for people ----------------
-/** head-on and low at an agent on their own doorstep, the department's sign over their head: a snap in */
-const deptCam = (s: ShotDef, f: number, d: Dept, side = 1, k = -1, ly = 1.3): Cam => { const p = AT[d], dist = d === "gas" ? 9.6 : 7.2;
-  const c = snap(add(p, 0.5 * side, 1.0, -dist), [p[0], ly, FZ], f, s.a, { fov: 46, roll: 0.04 * side }, 1.4, 5); return k >= 0 ? kick(c, f, k, 0.8) : c; };
-/** down the main street from one end (end = -1: from past the fire station; +1: from past the streets depot) */
-const streetCam = (s: ShotDef, f: number, end = -1, h = 2.3): Cam => mv(s, f, { pos: [end * 55, h, 0.5], look: [end * 14, 0.9, 12.5], fov: 44, roll: 0.03 * end }, { pos: [end * 52.5, h - 0.2, 1.2], look: [end * 14, 0.9, 12.5], fov: 44, roll: -0.02 * end });
+/** the stadium from high behind the near sideline (end = -1 / +1: from the right / left end), the stand full */
+const streetCam = (s: ShotDef, f: number, end = -1): Cam => end > 0 ? mv(s, f, { pos: [30, 9.5, -36], look: [6, 4, 20], fov: 44, roll: 0.02 }, { pos: [27, 9, -34], look: [6, 4, 20], fov: 44, roll: -0.015 })
+  : mv(s, f, { pos: [-8, 10.5, -38], look: [-20, 4, 20], fov: 44, roll: -0.02 }, { pos: [-6, 10, -36], look: [-20, 4, 20], fov: 44, roll: 0.015 });
 /** a plate held in both hands at the chest: the card and where the two hands go */
 const plate = (p: V3, team: string, y = 1.08): { card: Card; hw: V3[] } => ({ card: { kind: "p:" + team, p: add(p, 0, y, -0.26), spin: 0, s: 1 }, hw: [add(p, 0.4, y - 0.02, -0.2), add(p, -0.4, y - 0.02, -0.2)] });
-/** one person holding a team's plate: a snap in, the plate above the captions */
+/** one person holding a plate on the far sideline: a snap in, the plate above the captions */
 const holder = (s: ShotDef, f: number, team: string, p: V3, expr: Expr, x: X = {}, side = 1, kAt = -1, dist = 4.4, who = CARRY[team]): St3 => { const pl = plate(p, team);
   const c = snap(add(p, 0.4 * side, 1.35, -dist), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
-  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(who, p, expr, 0, { hw: pl.hw })], cards: [pl.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], [team + " plate", pl.card.p, 0.2]], ...x }; };
+  return { light: "day", dof: 0.6, focus: head(p), closeup: true, teams: TEAMS_OF[team], people: [P(who, p, expr, 0, { hw: pl.hw })], cards: [pl.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[who, head(p), 0.25], [team + " plate", pl.card.p, 0.2]], ...x }; };
 /** two people side by side, each with a plate */
 const pair = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V3, x: X = {}, side = 1, kAt = -1): St3 => { const pa = add(m, 0.72, 0, 0), pb = add(m, -0.72, 0, 0), A1 = plate(pa, l[0]), B1 = plate(pb, r[0]);
   const c = mv(s, f, { pos: add(m, 0.35 * side, 1.35, -6.3), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.3, -5.8), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
-  return { light: "day", dof: 0.5, focus: head(m), people: [P(CARRY[l[0]], pa, l[1], -1, { hw: A1.hw }), P(CARRY[r[0]], pb, r[1], 1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
+  return { light: "day", dof: 0.5, focus: head(m), teams: TEAMS_OF[l[0]] ?? TEAMS_OF[r[0]], people: [P(CARRY[l[0]], pa, l[1], -1, { hw: A1.hw }), P(CARRY[r[0]], pb, r[1], 1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[CARRY[l[0]], head(pa), 0.25], [CARRY[r[0]], head(pb), 0.25]], ...x }; };
-/** the mayor in front of the town hall holding one thing up in both hands (the golden ticket, the cup) */
+/** one person on the far sideline holding one thing up in both hands (the golden ticket, the cup) */
 const mayor = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 0.96, sc = 1.6): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
-  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("june", p, expr, 0, { hw: [add(p, 0.24 * sc, y - 0.04, -0.2), add(p, -0.24 * sc, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: sc }],
-    cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [["June", head(p), 0.25], ["what she holds", add(p, 0, y, -0.26), 0.2]], ...x }; };
-/** the town hall and its banner: whose town this is */
-const hall = (s: ShotDef, f: number, town: Town, x: X = {}): St3 => { const h = AT.hall;
-  return { light: "day", town, dof: 0, focus: [h[0], 3, FZ], people: [P("june", h, "set", 0)],
-    cam: mv(s, f, { pos: [h[0] + 0.6, 1.2, FZ - 16.5], look: [h[0], 4.3, FZ], fov: 50, roll: 0.03 }, { pos: [h[0] - 0.2, 1.2, FZ - 15.5], look: [h[0], 4.3, FZ], fov: 50, roll: -0.02 }), subjects: [["the banner", [h[0], 4.75, FZ - 0.1], 0.3]], ...x }; };
+  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P(CUP_WHO, p, expr, 0, { hw: [add(p, 0.24 * sc, y - 0.04, -0.2), add(p, -0.24 * sc, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: sc }],
+    cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [[CUP_WHO, head(p), 0.25], ["what is held", add(p, 0, y, -0.26), 0.2]], ...x }; };
+/** the analyst desk: the four AIs behind it; `town` (whose answer this is) names the desk's plate and gets the smile */
+const deskCam = (s: ShotDef, f: number, tx = 0): Cam => mv(s, f, { pos: [DK.x + tx + 0.3, 2.0, DK.z - 14.4], look: [DK.x + tx, 1.75, DK.z], fov: 40, roll: 0.02 }, { pos: [DK.x + tx - 0.15, 1.95, DK.z - 13.8], look: [DK.x + tx, 1.75, DK.z], fov: 40, roll: -0.015 });
+const hosts = (town?: Town, hold?: CardKind): { people: Person3[]; cards: Card[] } => { const people: Person3[] = [], cards: Card[] = [];
+  HOSTS.forEach((h, i) => { const p = DK.spots[i], y = DK.y + 1.0;
+    people.push(P("ai:" + h, p, town === h ? "grin" : town ? "set" : "smile", 0, hold ? { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] } : {}));
+    if (hold) cards.push({ kind: hold, p: add(p, 0, y, -0.26), spin: (i % 2 ? 0.03 : -0.03), s: 0.7 }); });
+  return { people, cards }; };
+/** close on one AI behind the desk (its plate on the desk's front): the other three stand out of frame and are left out */
+const hall = (s: ShotDef, f: number, town: Town, x: X = {}): St3 => { const i = HOSTS.indexOf(town), p = DK.spots[i], hs = hosts(town);
+  const c = mv(s, f, { pos: [p[0] + 0.12, DK.y + 1.8, DK.z - 4.6], look: [p[0], DK.y + 1.3, DK.z], fov: 38, roll: 0.02 }, { pos: [p[0] - 0.08, DK.y + 1.75, DK.z - 4.2], look: [p[0], DK.y + 1.3, DK.z], fov: 38, roll: -0.015 });
+  return { light: "day", town, dof: 0.5, focus: head(p), closeup: true, people: [hs.people[i]], cam: c, subjects: [["ai:" + town, head(p), 0.25]], ...x }; };
 const CL: X = { town: "claude" }, GP: X = { town: "gpt" }, GK: X = { town: "grok" }, GM: X = { town: "gemini" };
 const ORDER: Town[] = ["grok", "claude", "gpt", "gemini"];
 /** which of n beats of a shot the frame is in, and the frame that beat starts on */
 const beat = (s: ShotDef, f: number, n: number): [number, number] => { const k = Math.min(n - 1, Math.floor(((f - s.a) / Math.max(1, s.b - s.a)) * n)); return [k, s.a + Math.round((k * (s.b - s.a)) / n)]; };
-/** the whole street, everyone on their doorstep */
-const street = (s: ShotDef, f: number, end: number, expr: Expr = "smile", x: X = {}): St3 => ({ light: "day", dof: 0, focus: [end * 20, 2, 12], shadowR: 160, people: atHome(ALL, expr, true), cam: streetCam(s, f, end, end > 0 ? 2.0 : 2.3), subjects: [["the street", [end * 30, 2.5, 12], 3]], ...x });
-/** the same town hall, a new AI's banner on every beat */
+/** the whole stadium, players warming up on the field */
+const street = (s: ShotDef, f: number, end: number, expr: Expr = "smile", x: X = {}): St3 => { const tm = x.teams ?? HOME;
+  const pl: Person3[] = [[20, 0.35, 0], [32, 0.5, 1], [44, 0.62, 0], [56, 0.4, 1], [68, 0.55, 0], [80, 0.45, 1]].map(([yd, ac, k], i) => P(`player@${tm[k]}:${[4, 22, 11, 7, 15, 81][i]}:helmet`, onField(yd, ac), expr, 0, { extra: true }));
+  return { light: "day", dof: 0, focus: end > 0 ? [6, 4, 20] : [-20, 4, 20], shadowR: 160, people: pl, cam: streetCam(s, f, end), subjects: [["the stand", end > 0 ? [6, 6, 30] : [-20, 6, 30], 3]], ...x }; };
+/** the same desk, a new AI's plate on every beat */
 const banners = (s: ShotDef, f: number): St3 => { const [n, f0] = beat(s, f, 4), st = hall(s, f, ORDER[n]); return { ...st, cam: kick(st.cam, f, f0, 0.9) }; };
-/** a team's plate beside the mayor, who holds the cup */
+/** a plate beside the champion's coach, who holds the cup */
 const champ = (s: ShotDef, f: number, team: string, x: X = {}, side = 1, kAt = -1): St3 => { const st = holder(s, f, team, add(HALL, -0.7, 0, 0), "grin", x, side, -1, 5.0), j = add(HALL, 0.75, 0, 0), y = 0.93;
-  return { ...st, people: [...st.people!, P("june", j, "smile", -1, { hw: [add(j, 0.2, y - 0.12, -0.2), add(j, -0.2, y - 0.12, -0.2)] })], cards: [...st.cards!, { kind: "cup", p: add(j, 0, y, -0.26), spin: 0, s: 0.8 }],
+  return { ...st, people: [...st.people!, P(CUP_WHO, j, "smile", -1, { hw: [add(j, 0.2, y - 0.12, -0.2), add(j, -0.2, y - 0.12, -0.2)] })], cards: [...st.cards!, { kind: "cup", p: add(j, 0, y, -0.26), spin: 0, s: 0.8 }],
     cam: kick(mv(s, f, { pos: add(HALL, 0.4 * side, 1.35, -6.2), look: add(HALL, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(HALL, -0.1 * side, 1.3, -5.7), look: add(HALL, 0, 1.2, 0), fov: 46, roll: -0.03 * side }), f, kAt, 0.9), closeup: false,
-    subjects: [[CARRY[team], head(add(HALL, -0.7, 0, 0)), 0.25], ["June", head(j), 0.25]] }; };
-/** the librarian with the season file */
-const filer = (s: ShotDef, f: number, side = 1, kAt = -1): St3 => { const p = AT.library, y = 1.0, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
-  return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("dewey", p, "smile", 0, { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] })], cards: [{ kind: "file", p: add(p, 0, y, -0.26), spin: -0.03, s: 0.8 }],
-    cam: kAt >= 0 ? kick(c, f, kAt, 0.8) : c, subjects: [["Dewey", head(p), 0.25], ["the file", add(p, 0, y, -0.26), 0.2]] }; };
-/** the door of the one who carries a player's plate */
-const DOORP = (name: string): V3 => SPOT(CARRY[name]);
+    subjects: [[CARRY[team], head(add(HALL, -0.7, 0, 0)), 0.25], [CUP_WHO, head(j), 0.25]] }; };
+/** the four AIs at the desk, each holding the season file */
+const filer = (s: ShotDef, f: number, side = 1, kAt = -1): St3 => { const hs = hosts(undefined, "file"), c = deskCam(s, f, -0.3);
+  return { light: "day", dof: 0.004, focus: [DK.x, DK.y + 1.3, DK.z], people: hs.people, cards: hs.cards, cam: kAt >= 0 ? kick({ ...c, roll: c.roll * side }, f, kAt, 0.8) : c, subjects: [["the files", [DK.x, DK.y + 1.0, DK.z - 0.26], 0.2]] }; };
+/** where the one who carries a plate stands */
+const DOORP = (name: string): V3 => SIDE(SLOT[name] ?? 0);
 
-/** the town hall, a new AI's banner on each cue */
+/** the desk, a new AI's plate on each cue */
 const bannersAt = (s: ShotDef, f: number, at: number[], order: Town[] = ["claude", "gpt", "grok", "gemini"]): St3 => { const n = Math.max(1, at.filter((x) => f >= x).length) - 1, st = hall(s, f, order[n]); return { ...st, cam: kick(st.cam, f, at[n], 0.9) }; };
 /** a shot moved over so its subject stands to the right of the subscribe card */
 const aside = (st: St3, dx = 0.5): St3 => ({ ...st, cam: { ...st.cam, pos: add(st.cam.pos, dx, 0, 0), look: add(st.cam.look, dx, 0, 0) } });
@@ -218,7 +237,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It went 24 and 8 against top-division teams from other conferences.: the Big 12's plate
   b12: (s, f) => holder(s, f, "Big 12", DOORP("Big 12"), "grin", {}, -1, W(2, "24")),
   // And it has Utah. 13 and 0.: Utah's plate
-  utah: (s, f) => holder(s, f, "Utah", add(DOORP("Utah"), 1.6, 0, 0), "grin", {}, 1, W(2, "13")),
+  utah: (s, f) => holder(s, f, "Utah", BRANDP[0], "grin", {}, 1, W(2, "13")),
 
   // ---------------- asked again ----------------
   // Then we asked 2 more times. GPT switched to the Big Ten once.
@@ -228,7 +247,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
   // ---------------- the case for the Big Ten ----------------
   // The case for the Big Ten: 31 and 11 by that same measure.: the Big Ten's plate
-  case: (s, f) => holder(s, f, "Big Ten", DOORP("Big Ten"), "grin", {}, 1, W(4, "31")),
+  case: (s, f) => holder(s, f, "Big Ten", BRANDP[1], "grin", {}, 1, W(4, "31")),
   // 14 of its 18 teams finished .500 or better.
   c14: (s, f) => boardAll(s, f, CASE10(f >= W(4, "14") + 2 ? [1] : [0]), {}, -1, W(4, "14") + 2, []),
   // And when the 2 leagues met, the Big Ten won 2 of 3.: the two plates side by side
@@ -308,4 +327,4 @@ export const ITEMS = (): Item[] => ([
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
 export const CAPTION_MUTE: [number, number][] = [];
-void expo; void t; void GREEN; void deptCam; void champ; void mayor; void GP; void GK; void GM; void bannersAt; void street; void banners;
+void expo; void t; void GREEN; void champ; void mayor; void GP; void GK; void GM; void bannersAt; void street; void banners;
