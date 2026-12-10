@@ -29,7 +29,7 @@ else:
         k = e["kind"]
         if k == "move":
             if mode == "story" and e["action"] == "watch" and not e.get("call") and not e.get("say"): continue
-            line = f"d{e['day']}t{e['turn']} {e['agent']:6}({e['side'][0]},{e.get('where','')[:3]}) {e['action']}{'>' + str(e['target']) if e.get('target') else ''}{'[' + str(e['item']) + ']' if e.get('item') else ''} {'' if e.get('ok', True) else 'FAILED '}: {e.get('did','')[:90]}"
+            line = f"d{e['day']}t{e['turn']} {e['agent']:6}({e['side'][0]},{(e.get('where') or '')[:3]}) {e['action']}{'>' + str(e['target']) if e.get('target') else ''}{'[' + str(e['item']) + ']' if e.get('item') else ''} {'' if e.get('ok', True) else 'FAILED '}: {(e.get('did') or '')[:90]}"
             if e.get("call"): line += f" | CALL: {e['call'][:160]}"
             if mode == "full" and e.get("say"): line += f" | say: {e['say'][:140]}"
             if mode == "full" and e.get("note"): line += f" | note: {e['note'][:160]}"
