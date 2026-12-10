@@ -16,11 +16,11 @@ import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
 import { SponsorBreak, sponsorBreak } from "../shared/SponsorSpot";
 import { OUT } from "./world";
-import { SPONSOR_SEG, SPONSOR_LEN } from "./story";
+import { SPONSOR_SEG, SPONSOR_LEN, SPONSOR_TEMPO } from "./story";
 
-// Sponsor spot (every new main episode gets one; ROTATION in shared/sponsors.ts), right before the scores.
-// at/len from scripts/sponsor_mix.py Country axon 9 <tempo> (also writes mix.m4a). Check the rotation log before rendering.
-const SP = sponsorBreak("healthcareready", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN);
+// Sponsor spot (every new main episode gets one; ROTATION in shared/sponsors.ts), right before the crisis results.
+// at/len from scripts/sponsor_mix.py Country healthcareready 7 1.094004 (also writes mix.m4a).
+const SP = sponsorBreak("healthcareready", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN, SPONSOR_TEMPO);
 export const COUNTRY_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
@@ -33,7 +33,7 @@ export const Country: React.FC = () => {
   if (!kit) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1416" }}>
-      <SponsorBreak {...SP} host={OUT.june}>
+      <SponsorBreak {...SP}>
         <Body kit={kit} />
         <Overlays />
         <Captions />

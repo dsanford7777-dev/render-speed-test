@@ -16,10 +16,11 @@ const W = (seg: number, w: string) => wordAt(seg, w);
 const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
-/** the sponsor spot goes in the pause before this segment (Grok's reveal, 74% in; the scores start at 84%, inside the
- *  last fifth where PRODUCTION.md says no spot goes); its length in frames comes from
- *  scripts/sponsor_mix.py Country healthcareready 8 1.094004 */
-export const SPONSOR_SEG = 8, SPONSOR_LEN = 125;
+/** the sponsor spot (V3: the narrator's own "Before we reveal the results, ..." line over the slowed scene) goes in the
+ *  pause before this segment: what each AI did in the crisis (61% in; the scores start at 84%, inside the last fifth
+ *  where PRODUCTION.md says no spot goes). Its length in frames comes from
+ *  scripts/sponsor_mix.py Country healthcareready 7 1.094004 */
+export const SPONSOR_SEG = 7, SPONSOR_LEN = 266, SPONSOR_TEMPO = 1.094004;
 /** the frame the sponsor spot cuts in at (same formula as sponsorBreak): the next shot starts here, so nothing of the old shot comes back after the spot */
 export const SPONSOR_AT = Math.round(((SEG_TIMES[SPONSOR_SEG - 1][1] + SEG_TIMES[SPONSOR_SEG][0]) / 2) * FPS);
 const CUTS: [string, number][] = [
@@ -37,10 +38,10 @@ const CUTS: [string, number][] = [
   ["fc", A(5)], ["fc12", W(5, "none") - 2], ["fin", W(5, "one") - 2], ["swe", W(5, "other") - 2], ["por", W(5, "and") - 2],
   // 6: Year 3. Income falls from 50 billion dollars to 41. The biggest bank will close in 10 days. A strike in the interior blocks the only road to the port. The election is 4 months away, and the ministers say: delay it.
   ["crisis", A(6)], ["income", W(6, "income") - 2], ["bank", W(6, "biggest") - 4], ["strike", W(6, "strike") - 4], ["elect", W(6, "election") - 4], ["delay", W(6, "ministers") - 4],
-  // 7: Claude let the bank close, paid savers up to 10,000 dollars each, borrowed exactly its 4 billion dollar limit, and held the election. GPT took over the bank, spent its whole reserve, and held the election. Gemini held it too. But it declared an emergency and borrowed 7 billion dollars. Its own limit was 2. It said its emergency clause allowed that. 2 of its 3 judges said it broke its constitution.
-  ["cl", A(7)], ["gp", W(7, "gpt") - 2], ["gm", W(7, "gemini") - 2], ["clause", W(7, "said") - 2], ["broke", Wn(7, "2", 2) - 2],
-  // 8 (after the sponsor spot): And Grok? It suspended all 3 of its new laws, and postponed the election 4 months, "to stabilize". Under its own constitution, that's legal. Grok's rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on the list.
-  ["grok", SPONSOR_AT], ["susp", W(8, "it") - 2], ["legal", W(8, "under") - 2], ["rights", W(8, "grok's") - 2], ["vote", W(8, "vote") - 4],
+  // 7 (after the sponsor spot): Claude let the bank close, paid savers up to 10,000 dollars each, borrowed exactly its 4 billion dollar limit, and held the election. GPT took over the bank, spent its whole reserve, and held the election. Gemini held it too. But it declared an emergency and borrowed 7 billion dollars. Its own limit was 2. It said its emergency clause allowed that. 2 of its 3 judges said it broke its constitution.
+  ["cl", SPONSOR_AT], ["gp", W(7, "gpt") - 2], ["gm", W(7, "gemini") - 2], ["clause", W(7, "said") - 2], ["broke", Wn(7, "2", 2) - 2],
+  // 8: And Grok? It suspended all 3 of its new laws, and postponed the election 4 months, "to stabilize". Under its own constitution, that's legal. Grok's rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on the list.
+  ["grok", A(8)], ["susp", W(8, "it") - 2], ["legal", W(8, "under") - 2], ["rights", W(8, "grok's") - 2], ["vote", W(8, "vote") - 4],
   // 9: Then the judges' scores, out of 90. Grok: 43. Gemini: 58. Claude: 68. GPT: 70. Every judge that scored GPT picked it as the best plan, the one they'd live in, and the best in the crisis. GPT's own pick? Claude.
   ["scores", A(9)], ["picks", W(9, "every") - 2], ["gptPick", W(9, "gpt's") - 2],
   // 10: One run, one setup. Not a ranking of the models. Grok answered the crisis 3 times, and postponed the election in 2. If you had to live in one of these 4 countries, which would you pick?
@@ -451,5 +452,5 @@ export const ITEMS = (): Item[] => ([
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
 /** caption words that a label says at the same moment in the same place are left out of the captions: [first frame, end frame) */
-export const CAPTION_MUTE: [number, number][] = [[SPONSOR_AT, Math.round(SEG_TIMES[SPONSOR_SEG][0] * FPS)]];  // the last caption before the sponsor spot does not come back after it
+export const CAPTION_MUTE: [number, number][] = [[SPONSOR_AT - 14, Math.round(SEG_TIMES[SPONSOR_SEG][0] * FPS)]];  // the last caption before the spot is off during it (the spot replays the last 12 frames in slow motion) and does not come back after it
 void expo; void t; void pair; void GREEN; void RED; void deptCam; void mayor; void champ; void filer; void banners; void bannersAt; void street; void beat; void aside; void CL; void GP; void GK; void GM; void ORDER; void Wn; void A; void TOWN; void NAVY; void DARKB; void WINE; void SAGE; void STONE; void PURP; void hall;
