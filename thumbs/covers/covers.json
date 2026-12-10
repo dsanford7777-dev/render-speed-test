@@ -356,5 +356,50 @@
       0.5,
       0.47
     ]
+  },
+  "Picks": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PICKS EVERY",
+        "w"
+      ],
+      [
+        "PLAYOFF GAME",
+        "y"
+      ]
+    ],
+    "strip": "ONLY 1 PICKED AGAINST GEORGIA"
+  },
+  "PicksByu": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "AI PICKS",
+        "w"
+      ],
+      [
+        "INDIANA AT BYU",
+        "y"
+      ]
+    ],
+    "strip": "3 AIs, SAME SCORE: 27-24"
+  },
+  "PicksGrok": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "1 AI PICKED",
+        "w"
+      ],
+      [
+        "UTAH",
+        "y"
+      ]
+    ],
+    "strip": "THE OTHER 3: GEORGIA"
   }
 }
