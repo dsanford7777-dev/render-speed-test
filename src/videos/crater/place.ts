@@ -26,7 +26,7 @@ export const TOWN = { x: -250, z: 6 };
 export const HOTEL = { x: TOWN.x, z: TOWN.z, hw: 7, d: 9, h: 10.2 };
 /** the general store: across the road in front of the hotel, its front wall's middle (Crater review 3: side by side along the
  *  street, store and hotel could not both be whole in a 9:16 frame without the town going small) */
-export const STORE = { x: TOWN.x + 8.5, z: -15, hw: 5 };
+export const STORE = { x: TOWN.x + 7.6, z: -15, hw: 4.2 };
 /** the town sign on two posts, beside the road at the town's edge */
 /** (Crater review 2: moved out from in front of the general store, which it hid, to the town's east edge) */
 /** (Crater review 3: moved out onto the town's dirt square, in front of the street, so the town's wide shot holds the

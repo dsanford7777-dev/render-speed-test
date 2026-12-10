@@ -268,7 +268,7 @@ export class CrWorld {
       // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
       lam("crPine", () => ({})).color.set(light === "night" ? "#14241a" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#1a2a14" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table;
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;

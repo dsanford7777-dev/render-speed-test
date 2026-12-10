@@ -85,7 +85,7 @@ const gableEndX = (b: Batch, x: number, z0: number, z1: number, h: number, rise:
 export const BLOCKS: [number, number, number, number][] = [];
 
 export type PlantSet = { g: THREE.Group; win: THREE.MeshBasicMaterial; fire: THREE.Vector3[]; closed?: THREE.Group; burnt: THREE.Group; whole: THREE.Group };
-export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group };
+export type FarmSet = { group: THREE.Group; turf: (x: number, z: number) => number | null; skies: { day: THREE.Object3D; night: THREE.Object3D }; park: THREE.Group; old: THREE.Group; plants: PlantSet[]; engineFire: THREE.Vector3[]; table: THREE.Group; goods: Record<string, THREE.Group> };
 
 // =====================================================================================================================
 export function buildFarm(): FarmSet {
@@ -178,6 +178,21 @@ export function buildFarm(): FarmSet {
     tb.add(B(-w / 2 - 0.08, y - h / 2 - 0.08, 0.03, w / 2 + 0.08, y + h / 2 + 0.08, 0.1), post); tb.build(tg, true);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("KIMBERLEY", "", "#efe2c2", "#2a1f16", 1536, 384) })); sg.rotation.y = Math.PI; sg.position.set(0, y, -0.11); tg.add(sg); }
 
+  // ---- loose goods set out where a shot asks for them (st.goods): crates, barrels and heaps of washed gravel (Crater review 3:
+  // a bare lower third below the town and in front of the plant) ----
+  const goods: Record<string, THREE.Group> = {};
+  { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = M("crCrate", "#b08a5a"), grav = M("crGravel", "#a09482");
+    const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = []) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
+      for (const [cx, cz, cy, sc] of crates) { const gy = groundY(cx, cz) + cy; gb.add(B(cx - 0.4 * sc, gy, cz - 0.4 * sc, cx + 0.4 * sc, gy + 0.8 * sc, cz + 0.4 * sc), crate);
+        gb.add(B(cx - 0.42 * sc, gy + 0.36 * sc, cz - 0.42 * sc, cx + 0.42 * sc, gy + 0.44 * sc, cz + 0.42 * sc), post); }
+      for (const [bx2, bz] of barrels) { const gy = groundY(bx2, bz), g = bar.clone(); g.translate(bx2, gy + 0.45, bz); gb.add(g, staves);
+        for (const hy of [0.15, 0.75]) { const hg = new THREE.CylinderGeometry(0.335, 0.335, 0.06, 12); hg.translate(bx2, gy + hy, bz); gb.add(hg, hoop); } }
+      for (const [hx, hz, r0, ht] of heaps) { const m = new THREE.SphereGeometry(r0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(1, ht / r0, 1); m.translate(hx, groundY(hx, hz) - 0.05, hz); gb.add(m, grav); }
+      gb.build(gg, true); };
+    // the town: crates and barrels on the dirt in front of the KIMBERLEY sign
+    mk("town", [[TOWN.x + 4.1, -43.6, 0, 0.8], [TOWN.x + 4.75, -43.3, 0, 0.7], [TOWN.x + 4.4, -43.5, 0.64, 0.6]], [[TOWN.x + 2.3, -41.4], [TOWN.x + 1.75, -40.9], [TOWN.x + 2.4, -40.6]]);
+    // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
+    mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
   // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
   { const { x, z, w, h, y } = MSIGN, gy = groundY(x, z); ob.add(B(x + w / 2 - 0.3 - 0.07, gy - 0.3, z - 0.07, x + w / 2 - 0.3 + 0.07, y + h / 2 + 0.08, z + 0.07), post);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.09); old.add(sg);
@@ -293,7 +308,7 @@ export function buildFarm(): FarmSet {
     if (Math.abs(x - PLANT2.x) < 17 && Math.abs(z - PLANT2.z) < 15) return null;
     if (Math.abs(x - HOUSE.x) < 9 && Math.abs(z - HOUSE.z + 4) < 6) return null;
     for (const [x0, x1, z0, z1] of BLOCKS) if (x > x0 && x < x1 && z > z0 && z < z1) return null; return groundY(x, z) + 0.01; };
-  return { group: G, turf, skies, park, old, plants, engineFire, table };
+  return { group: G, turf, skies, park, old, plants, engineFire, table, goods };
 }
 
 // =====================================================================================================================

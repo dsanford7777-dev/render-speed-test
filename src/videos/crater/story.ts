@@ -83,6 +83,8 @@ export type St3 = {
   table?: boolean;
   /** the office desk is there (default) */
   desk?: boolean;
+  /** loose goods set out for this shot (csets: town, yard) */
+  goods?: string[];
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
   roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
 };
@@ -189,13 +191,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it (Crater review 2: the ledger held higher and the camera aimed
   // lower, so the LOSS stamp sits well above the captions)
-  company: (s, f) => { const u = u01(s, f), M2 = gF(PLANT1.x + 0.75, PLANT1.z - 27.6), PT = gF(PLANT1.x + 1.9, PLANT1.z - 27.8);
+  company: (s, f) => { const u = u01(s, f), M2 = gF(PLANT1.x + 1.0, PLANT1.z - 27.6), PT = gF(PLANT1.x + 2.0, PLANT1.z - 27.8);
     // (Crater review 3: one man and a ledger against a blank plank wall showed no company): the company is its plant, whole, with
     // its DIAMOND MINING CO. sign under the eaves, and two of its men on the road in front: the manager holding up the ledger with
     // LOSS on it, his partner side-on pointing at it, both worried; the camera slides sideways, never creeps in
-    const cam: Cam = { pos: Fm(PLANT1.x + 1.55 - 0.3 * u, 1.85, PLANT1.z - 32.5), look: Fm(PLANT1.x + 1.4 - 0.3 * u, -2.6, PLANT1.z), fov: 66, roll: 0.012 - 0.02 * u };
-    const H = held(cam, M2, "ledger", 1.08);
-    return { light: "day", dof: 0.12, focus: head(M2), cam,
+    const cam: Cam = { pos: Fm(PLANT1.x + 1.65 - 0.2 * u, 1.4, PLANT1.z - 31.9), look: Fm(PLANT1.x + 1.5 - 0.2 * u, -0.4, PLANT1.z), fov: 68, roll: 0.012 - 0.02 * u };
+    const H = held(cam, M2, "ledger", 0.97);
+    return { light: "day", dof: 0.03, focus: head(M2), cam, goods: ["yard"],
       people: [P("manager", M2, "nervous", 0, { hw: H.hw, heading: PI }), P("partner", PT, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, point: add(H.card.p, 0, 0.02, 0) } })],
       cards: [H.card], grips: H.grips,
       subjects: [["the ledger", add(H.card.p, 0, -0.12, 0), 0.05], ["the manager", head(M2), 0.25], ["the partner", head(PT), 0.25], ["the plant sign", Fm(PLANT1.x, PLANT1.h - 0.8, PLANT1.z - 0.1), 0.6]] }; },
@@ -267,15 +269,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // promoters in their summer suits in front, one waving (Crater review 2: one sign hiding one store
   // and one man stood in for a town and its promoters)
   town: (s, f) => { const u = u01(s, f), ty = TSIGN.yaw, nx = -Math.sin(ty), nz = -Math.cos(ty), SG = Fm(TSIGN.x, groundY(TSIGN.x, TSIGN.z), TSIGN.z);
-    const cam: Cam = { pos: Fm(TOWN.x + 4.0 - 0.6 * u, 3.0, -50), look: Fm(TOWN.x + 3.5 - 0.6 * u, -0.6, 0), fov: 56, roll: 0.015 - 0.02 * u };
+    const cam: Cam = { pos: Fm(TOWN.x + 3.3 + 0.3 * u, 2.3, -49.5), look: Fm(TOWN.x + 3.1 + 0.3 * u, 0.2, 0), fov: 56, roll: 0.015 - 0.02 * u };
     const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
     // the promoters: one at the sign's near end, side-on, pointing up at it; one near the lens (screen left), waving the newcomers in
-    const A1 = gF(TSIGN.x + 3.1, TSIGN.z - 0.9), A2 = gF(TSIGN.x - 0.2, TSIGN.z - 6.0);
+    const A1 = gF(TSIGN.x + 3.0, TSIGN.z - 0.6), A2 = gF(TSIGN.x - 0.4, TSIGN.z - 7.0);
     // (Crater review 3: three promoters idle in a row, the town small behind them, a bare lawn below): from the road east of the
     // town, looking down its street: the KIMBERLEY sign in front, turned to the road, the general store, the three-storey hotel
     // and the bank whole behind it; one promoter pointing up at the sign, another near the lens waving; the camera slides
-    return { light: "day", dof: 0, focus: head(A2), cam,
-      people: [P("promo", A1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(SG, 0.8, TSIGN.y, 0) } }), P("promo2", A2, "smile", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
+    return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town"],
+      people: [P("promo", A1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(SG, 1.9, 1.72, -0.3) } }), P("promo2", A2, "smile", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
       subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 3, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
   // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
