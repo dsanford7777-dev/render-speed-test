@@ -51,6 +51,10 @@ type Props = {
   /** the card and the mascot are fully opaque from their first frame: no fade, no slide up through the picture, the mascot
    *  there from the card's first frame (Crater review 2: a half-transparent card in mid-frame and no mascot during its fade) */
   solid?: boolean;
+  /** a quiet card for a Short about a death (Clark review 1, PRODUCTION.md "Clark review 1"): no slap, no SMACK!, no shake, no
+   *  ripple and no flip to SUBSCRIBED; the mascot stands still beside the card, hands folded in front, a serious face. The render's
+   *  slap sound is left out too (scripts/slap_times.py skips a <SubscribeTag ... quiet />). */
+  quiet?: boolean;
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
                      // YouTube's top band (19.6 %) and still stand the mascot at about 57 %, his head clear of the card
 };
@@ -100,12 +104,12 @@ const palm = (g: CanvasRenderingContext2D, x: number, y: number, ang: number, sk
   g.restore();
 };
 
-const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number; hop?: boolean; popIn?: boolean; solid?: boolean }> = ({ d, tap, slapAt, o, seed, op, L, reach, hop, popIn, solid }) => {
+const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Outfit; seed: number; op: number; L: Lay; reach?: number; hop?: boolean; popIn?: boolean; solid?: boolean; quiet?: boolean }> = ({ d, tap, slapAt, o, seed, op, L, reach, hop, popIn, solid, quiet }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { S, CX, FEET, mir, W } = L;
   // with a reach: how high he jumps (design units) so the button is within one arm of his shoulder, and how far up he is now
   const SX = 380, SY = 600, btx = 300 + (mir ? CX - slapAt[0] : slapAt[0] - CX) / S, bty = 975 + (slapAt[1] - FEET) / S;
-  const need = reach === undefined ? 0 : Math.max(0, SY - bty - Math.sqrt(Math.max(0, reach * reach - (btx - SX) * (btx - SX))) + 10);
+  const need = reach === undefined || quiet ? 0 : Math.max(0, SY - bty - Math.sqrt(Math.max(0, reach * reach - (btx - SX) * (btx - SX))) + 10);
   // the hop: 6 frames up (fast, slowing to the top), the smack at the top, 6 frames down (falling faster), then the landing
   const UP = 6, DN = 6;
   const hopLift = d < tap - UP ? 0 : d <= tap ? Easing.out(Easing.quad)((d - (tap - UP)) / UP) : d < tap + DN ? 1 - Easing.in(Easing.quad)((d - tap) / DN) : 0;
@@ -120,6 +124,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
     const g = c.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
     g.translate(OX, OY);
     const p = new Pen(g);
+    if (quiet) { bodyFront(p, o, { mode: "stand", facing: 0, expr: "firm", hands: { l: [284, 640], r: [316, 640] }, seed, headTilt: 0.04 }); return; }
     if (walking) { bodySide(p, o, { phase: (d / 7.5) % 1, mode: "march", expr: "grin", seed }); return; }
     const tx = btx, ty = bty + lift;   // the button, in design units (relative to him, up in the air when he jumps)
     if (d < tap + 12) {
@@ -146,7 +151,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
   return <canvas ref={ref} width={CW} height={CH} style={{ position: "absolute", opacity: op * pop, transform: `${mir ? "scaleX(-1) " : ""}scale(${(0.85 + 0.15 * pop).toFixed(3)})`, transformOrigin: `${(OX + 300) * S}px 0`, filter: "drop-shadow(5px 0 0 #fffaf0) drop-shadow(-5px 0 0 #fffaf0) drop-shadow(0 5px 0 #fffaf0) drop-shadow(0 -5px 0 #fffaf0) drop-shadow(0 10px 0 rgba(18,12,22,0.45))", width: CW * S, height: CH * S, left: x - (OX + 300) * S, top: FEET - (OY + 975 + lift) * S }} />;
 };
 
-export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop, popIn, solid }) => {
+export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, top = 20, line = "a new paradox every day", outfit = MASCOT, seed = 41, mascot = true, name = "Paradox Town", badge, gap = 0, hold = false, feet, scale = 1, cardScale = 1, reach, mascotX, hop, popIn, solid, quiet }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = layout(width, height, top, gap, feet, scale, cardScale, mascotX), k = L.k;
@@ -160,12 +165,12 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
   const sc = (solid ? 1 : 0.82 + 0.18 * inU) * k * cardScale;
 
   const TAP = SLAP_TAP;
-  const subbed = d >= TAP;
-  const btnPop = d >= TAP && d < TAP + 8 ? 1 + 0.16 * Math.sin(((d - TAP) / 8) * Math.PI) - (d < TAP + 2 ? 0.2 : 0) : 1;
+  const subbed = !quiet && d >= TAP;
+  const btnPop = !quiet && d >= TAP && d < TAP + 8 ? 1 + 0.16 * Math.sin(((d - TAP) / 8) * Math.PI) - (d < TAP + 2 ? 0.2 : 0) : 1;
   const ring = subbed && d < TAP + 22 ? 22 * Math.sin((d - TAP) * 1.3) * (1 - (d - TAP) / 22) : 0;
   const ripple = d - TAP;
-  const shake = d >= TAP && d < TAP + 6 ? Math.sin((d - TAP) * 3) * 10 * k * (1 - (d - TAP) / 6) : 0;
-  const smack = mascot && d >= TAP && d < TAP + 14;
+  const shake = !quiet && d >= TAP && d < TAP + 6 ? Math.sin((d - TAP) * 3) * 10 * k * (1 - (d - TAP) / 6) : 0;
+  const smack = !quiet && mascot && d >= TAP && d < TAP + 14;
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none", transform: `translate(${shake}px, ${shake * 0.4}px)` }}>
@@ -186,13 +191,13 @@ export const SubscribeTag: React.FC<Props> = ({ total, at, len = 96, tail = 8, t
               {subbed ? <Bell ring={ring} /> : null}
               {subbed ? "SUBSCRIBED" : "SUBSCRIBE"}
             </div>
-            {ripple >= 0 && ripple < 14 ? (
+            {!quiet && ripple >= 0 && ripple < 14 ? (
               <div style={{ position: "absolute", left: "50%", top: "50%", width: 60 + ripple * 30, height: 60 + ripple * 30, borderRadius: "50%", border: `8px solid ${RED}`, opacity: 1 - ripple / 14, transform: "translate(-50%, -50%)" }} />
             ) : null}
           </div>
         </div>
       </div>
-      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} hop={hop} popIn={popIn} solid={solid} /> : null}
+      {mascot ? <Mascot d={d} tap={TAP} slapAt={[L.cardX + (reach === undefined ? 0 : (L.mir ? 210 : -210) * k * cardScale), L.cardY + 69 * k * cardScale]} o={outfit} seed={seed} op={op} L={L} reach={reach} hop={hop} popIn={popIn} solid={solid} quiet={quiet} /> : null}
       {smack ? (
         <div style={{ position: "absolute", left: L.cardX + (L.mir ? -540 : 250) * k * cardScale, top: L.cardY + (L.mir ? -20 : 69 - 130) * k * cardScale, opacity: op, transform: `translate(-50%, -50%) rotate(${L.mir ? -12 : 12}deg) scale(${(0.6 + 0.6 * Math.min(1, (d - TAP) / 3)) * k})`, fontFamily, fontWeight: 900, fontSize: 96, color: "#ffd23a", WebkitTextStroke: `14px ${INK}`, paintOrder: "stroke fill", letterSpacing: 2 }}>SMACK!</div>
       ) : null}

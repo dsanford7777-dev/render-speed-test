@@ -325,6 +325,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
 - (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
 
+**Clark review 1 (Dec 10: 27 faults)**
+- (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
+- (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
+- (new) The end card of a death story is quiet: a living visitor at the memorial, hat in hands; `SubscribeTag quiet` (static mascot, no SMACK, no wobble; `slap_times.py` adds no slap). Rule conflict noted: Nov 16 subscribe card on every Short is kept, made respectful.
+- (new) Rank and wounds are drawn: `chevrons` on an outfit (sergeant), `bandage: "l"|"r"` on a hand (also with `armSling`).
+- (new) Every interior says where and when it is: farmhouse sampler HOME / CANADA WEST with the cradle, RECRUITING OFFICE sign and flag, U.S. ARMY HOSPITAL with a fever chart, DISCHARGE OFFICE.
+- (new) A wagon drives on its ruts: the road wanders (`roadZ`) and the rig, ruts and bushes all follow it; no bush on the road or on a shoulder behind a head.
+- (new) A driver is at least 12 % of the frame, facing the way the wagon goes (driver heading = PI/2 - yaw; it was showing the back of his head); never a front card perched on a side-on wagon.
+- (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
+- (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
@@ -755,32 +766,37 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
 
 ## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
 
-Every new **main episode** gets one ~4.5 s "This episode is brought to you by ..." spot. Shorts don't. The sponsors are
-Daniel's own businesses (self-promotion, not paid): Axon Learning Co, Healthcare Ready, Four Pines Digital. Registry,
-lines, links and rotation: `src/videos/shared/sponsors.ts`; the card and the break: `src/videos/shared/SponsorSpot.tsx`;
-preview of all three cards: composition `SponsorPreview`.
+Every new **main episode** gets one sponsor line, read by the narrator as part of the episode (about 7-8 s at
+episode speed). Shorts don't. The sponsors are Daniel's own businesses (self-promotion, not paid): Axon Learning Co,
+Healthcare Ready, Four Pines Digital. Registry, lines, caption timings, links and rotation:
+`src/videos/shared/sponsors.ts`; the spot: `src/videos/shared/SponsorSpot.tsx`; preview of the three flyers:
+composition `SponsorPreview`.
 
 - **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
-  the twist), at a segment boundary, and not in the first or last 20 % of the video. `sponsorBreak(id, SEG_TIMES, k, len)`
-  places it in the middle of the pause before segment `k`, so no word is cut.
-- **What it looks like** (reworked Dec 9 evening after Daniel's friend: no dark screen, nothing that reads like a pitch,
-  nothing that says who owns the company): the episode cuts to the town's notice board, the kind towns pin jobs and
-  wanted ads to. A host from the town (the episode's `host`, e.g. June) stands in front of it and points at the
-  sponsor's flyer, pinned up among the other notices (logo, one line, QR code, web address). The narrator says only
-  "This episode is brought to you by <name>." The board stays up 1.4 s after the line, then the episode cuts back for
-  the reveal. The board is opaque and cut in and out, never faded over the episode: `@remotion/three` only draws when
-  its frame changes, so the held 3D canvas underneath renders black (and `<Freeze>` did too).
-- **Code, per episode:** wrap everything that follows the episode clock (3D view, overlays, captions) in
-  `<SponsorBreak {...SP} host={OUT.june}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len)`; leave `<SubscribeTag>` and `<Audio>`
-  outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin) with
-  `TOTAL + SP.len` frames. Frame checks and framing checks then count frames on the longer clock.
-- **Sound:** the sponsor lines were made once (Aaron Gerard, eleven_v4, one take each, Dec 9 2026) and live in
-  `public/sponsors/<id>/line-full.mp3`; the spot uses only their first sentence, `line.mp3` (cut at the first pause).
-  Never generate them again for an episode. After align, run
+  the twist), at a segment boundary, and not in the first or last 20 % of the video: every line opens "Before we
+  reveal the results". `sponsorBreak(id, SEG_TIMES, k, len, tempo)` places it in the middle of the pause before
+  segment `k`, so no word is cut.
+- **What it looks like** (third version, Daniel, Dec 10 2026, after the Heisman episode: "it shouldn't be a break
+  from the normal narrator", no dead pause that makes it look like the video is over, nothing dramatically
+  different): the narrator carries straight on, "Before we reveal the results, this video is brought to you by
+  <name>, <slogan>." The episode's own scene stays on screen (the last 12 frames before the spot play in slow motion
+  under it), the sponsor's flyer (logo, line, QR code, address) is pinned over the scene for the whole line, the line
+  has the usual captions (at 70 % height), and as the line ends the flyer is pulled off and the reveal starts. The
+  slow motion is what keeps the 3D canvas drawing: `@remotion/three` only draws when its frame changes, so a held
+  frame renders black (Dec 9). Earlier versions (a dark card, then a town notice board cut-away) are gone.
+- **Code, per episode (any kit):** wrap everything that follows the episode clock (3D view, overlays) in
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len, TEMPO)`. Put the episode's own
+  captions OUTSIDE it, in `<OutsideSpot at={SP.at} len={SP.len}>` (same file): inside SponsorBreak the last caption
+  before the spot freezes on screen for the whole spot (Bowls, Dec 10). Leave `<SubscribeTag>` and `<Audio>` outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin)
+  with `TOTAL + SP.len` frames. Everything inside SponsorBreak must take its frame from `useCurrentFrame()` (not from a
+  prop computed outside it), so it sees the episode's own clock. Frame and framing checks count on the longer clock.
+- **Sound:** one take per sponsor (Aaron Gerard, eleven_v4, Dec 10 2026) in `public/sponsors/<id>/line.mp3`, with
+  ElevenLabs' word timings in `sponsors.ts` (`words`). Never generate them again for an episode. After align, run
   `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
-  writes `public/<comp>/mix.m4a` (the voice with the line spliced in, read at the episode's speed and loudness) and
-  prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len)`. `render.yml` uses `mix.m4a` over `voice.mp3`. Run
-  it again whenever align rewrites `SEG_TIMES`.
+  writes `public/<comp>/mix.m4a` (the voice with the line spliced in 3 frames into the spot, read at the episode's
+  speed and loudness, 0.25 s after it) and prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len, tempo)` with
+  the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
+  rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
   is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
@@ -795,7 +811,9 @@ preview of all three cards: composition `SponsorPreview`.
   (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
 - **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
   here when the episode is uploaded:
-  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal
+  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
+  - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
+  - next: fourpines
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
