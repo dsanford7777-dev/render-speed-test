@@ -54,5 +54,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "x4uNz0vzm1I",
+    "release": "PicksGrok-20261210-1559",
+    "asset": "PicksGrok.mp4",
+    "publishAt": "2026-12-17T01:00:00Z",
+    "title": "Only One AI Picked Against Georgia. Its Reason Was 3 Words. #shorts",
+    "caption": "Only One AI Picked Against Georgia. Its Reason Was 3 Words.\n\nFour AI models picked every game of the College Football Playoff. Claude Haiku 5.5, GPT-6.1 Terra and Gemini 4 Hydrogen crowned Georgia. Grok 4.7 picked unbeaten Utah, 28-24 over Georgia in the title game.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
