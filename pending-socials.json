@@ -82,5 +82,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "NzhimS-gmyo",
+    "release": "DraftGrok-20261210-2111",
+    "asset": "DraftGrok.mp4",
+    "publishAt": "2026-12-21T22:00:00Z",
+    "title": "Grok Waited Until the Last Pick to Draft a Defense #ai #shorts",
+    "caption": "Grok Waited Until the Last Pick to Draft a Defense #ai\n\nFour AIs drafted college football teams from the 44 teams of the 2004-2025 national title games: an offense, a defense, special teams and a coaching staff each.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
