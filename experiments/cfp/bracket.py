@@ -10,6 +10,11 @@ By hand:   python3 experiments/cfp/bracket.py --dry-run --out /tmp/x          (n
 A "format" "cfp12nr" (season folder season-2026-norank, prompt-norank.md) is the 12-team question again with every
 ranking taken out of the data: see "The no-rankings question" in README.md.
 
+Two more for the SEC bias episode (README-secbias.md), both with no rankings: "cfp12sec" (season-2026-norank,
+prompt-secbias.md: the same question with one binding rule, a loss by an SEC team counts as 60% of a normal loss) and
+"cfp12blind" (season-2026-blind, prompt-blind.md: the same pack with every team and conference name replaced by a
+code; the key, blind-key.json, is never part of the prompt; summary.json also gives each bracket in real names).
+
 Two questions ("format"): "cfp12" (the default: build a 12-team bracket, prompt.md) and "cfp24" (pick and seed 24 teams
 under the format that starts with the 2027 season and play all 23 games to a champion, prompt-24.md). The workflow
 passes no format, so without --format the runner reads "format" from bracket.json at the repo root.
@@ -78,6 +83,13 @@ SCHEMA_NR = {"type": "object", "additionalProperties": False,
              "required": [k if k != "biggest_disagreement" else "what_decided_it" for k in SCHEMA["required"]] + ["hardest_call"],
              "properties": {**{k: v for k, v in SCHEMA["properties"].items() if k != "biggest_disagreement"},
                             "what_decided_it": {"type": "string"}, "hardest_call": {"type": "string"}}}
+
+
+# cfp12sec: the same, plus what the SEC rule changed
+SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["sec_rule_effect"],
+              "properties": {**SCHEMA_NR["properties"], "sec_rule_effect": {"type": "string"}}}
+NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp24", "heisman", "conference", "christmas", "bowls")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -395,13 +407,13 @@ def main():
     ap.add_argument("--kie-wait-minutes", type=float, default=20)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--format", choices=["cfp12", "cfp12nr", "cfp24", "heisman", "conference", "christmas", "bowls"], help='default: "format" in bracket.json at the repo root, else cfp12')
+    ap.add_argument("--format", choices=FORMATS, help='default: "format" in bracket.json at the repo root, else cfp12')
     a = ap.parse_args()
     if not a.format:
         cfg = os.path.join(HERE, "..", "..", "bracket.json")
         a.format = (json.load(open(cfg, encoding="utf-8")).get("format") if os.path.isfile(cfg) else None) or "cfp12"
-        if a.format not in ("cfp12", "cfp12nr", "cfp24", "heisman", "conference", "christmas", "bowls"):
-            sys.exit('bracket.json "format" must be "cfp12", "cfp12nr", "cfp24", "heisman", "conference", "christmas" or "bowls"')
+        if a.format not in FORMATS:
+            sys.exit('bracket.json "format" must be one of ' + ", ".join(f'"{f}"' for f in FORMATS))
     kie_reachable(a)
     if a.format == "heisman":
         return run_heisman(a)
@@ -422,18 +434,26 @@ def main():
 
     folder = os.path.join(HERE, a.season)
     norank = os.path.isfile(os.path.join(folder, "norank.json"))
-    if norank != (a.format == "cfp12nr"):
-        sys.exit('"format": "cfp12nr" goes with a no-rankings season folder (one that holds norank.json), and only with one')
+    if norank != (a.format in NR_FORMATS):
+        sys.exit('"format": "cfp12nr", "cfp12sec" or "cfp12blind" goes with a no-rankings season folder (one that holds norank.json), and only with one')
+    blind = norank and bool(json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8")).get("blind"))
+    if blind != (a.format == "cfp12blind"):
+        sys.exit('"format": "cfp12blind" goes with a blind season folder (season-2026-blind), and only with one')
+    real = None     # blind runs: code -> real team name (never part of the prompt)
     if norank:      # the pack was built without the rankings file; this run never opens it either
-        max_tokens, schema = MAX_TOKENS_24, SCHEMA_NR
+        max_tokens, schema = MAX_TOKENS_24, (SCHEMA_SEC if a.format == "cfp12sec" else SCHEMA_NR)
         source = os.path.join(HERE, json.load(open(os.path.join(folder, "norank.json"), encoding="utf-8"))["source"])
         rows = list(csv.DictReader(open(os.path.join(source, "teams.csv"), encoding="utf-8")))
         teams = [t["team"] for t in rows]
         ranked = [t["team"] for t in sorted(rows, key=lambda t: (-int(t["wins"]), int(t["losses"]), t["team"]))]   # --dry-run only
+        if blind:
+            real = json.load(open(os.path.join(folder, "blind-key.json"), encoding="utf-8"))["teams"]
+            code = {v: k for k, v in real.items()}
+            teams, ranked = [code[t] for t in teams], [code[t] for t in ranked]
     else:
         teams = [t["team"] for t in csv.DictReader(open(os.path.join(folder, "teams.csv"), encoding="utf-8"))]
         ranked = [t["team"] for t in json.load(open(os.path.join(folder, "rankings.json"), encoding="utf-8"))["cfp_top25"]["teams"]]
-    prompt = open(os.path.join(HERE, "prompt-norank.md" if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
+    prompt = open(os.path.join(HERE, NR_FORMATS[a.format] if norank else "prompt-24.md" if big else "prompt.md"), encoding="utf-8").read() + open(os.path.join(folder, "data-pack.md"), encoding="utf-8").read()
     sha = hashlib.sha256(prompt.encode()).hexdigest()
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "prompt.txt"), "w", encoding="utf-8").write(prompt)
@@ -494,6 +514,13 @@ def main():
                           "games": [[x["game"], x["winner"], x["loser"], x["score"]] for x in r["parsed"]["games"]] if big and r["valid"] else None,
                           "first_four_out": [x.get("team") for x in (r.get("parsed") or {}).get("first_four_out", [])] if r["valid"] else None,
                           "champion": (r.get("parsed") or {}).get("champion") if r["valid"] else None} for r in results]}
+    if real:        # blind: the same answers in real names, for reading (the models only ever saw the codes)
+        for t in summary["tries"]:
+            for k in ("bracket", "first_four_out"):
+                if t[k]:
+                    t[k + "_real"] = [real.get(x, x) for x in t[k]]
+            if t["champion"]:
+                t["champion_real"] = real.get(t["champion"], t["champion"])
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     good = sum(r["valid"] for r in results)
     print(f"{good} of {len(results)} tries gave a valid bracket; total ${summary['usd_total']:.2f}")
