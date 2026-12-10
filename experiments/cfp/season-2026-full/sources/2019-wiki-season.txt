@@ -1,0 +1,2278 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=December 2025}}
+{{Infobox NCAA Division I FBS season
+| year = 2019
+| image = CFB150 logo.svg
+| image_caption = College football 150th anniversary logo
+| number_of_teams = 130
+| preseason_ap = [[2019 Clemson Tigers football team|Clemson]]
+| regular_season = August 24, 2019 – December&nbsp;14,&nbsp;2019
+| number_of_bowls = 40
+| bowl_start = December 20, 2019
+| bowl_end = January&nbsp;13,&nbsp;2020
+| championship_system = [[College Football Playoff]]
+| championship_bowl = [[2020 College Football Playoff National&nbsp;Championship]]
+| championship_location = [[Mercedes-Benz Superdome]]<br />[[New Orleans|New Orleans, Louisiana]]
+| champions = [[2019 LSU Tigers football team|LSU]]
+| heisman = [[Joe Burrow]], QB, [[2019 LSU Tigers football team|LSU]]
+| ap_poll = [[2019 LSU Tigers football team|LSU]]
+| coaches_poll = [[2019 LSU Tigers football team|LSU]]
+}}
+The '''2019 NCAA Division I FBS football season''' was the 150th season of [[college football]] in the United States organized by the [[National Collegiate Athletic Association]] (NCAA) at its highest level of competition, the [[NCAA Division I Football Bowl Subdivision|Football Bowl Subdivision]] (FBS). The regular season began on August 24, 2019, and ended on December 14, 2019. The postseason concluded on January 13, 2020, with the [[2020 College Football Playoff National Championship]] at the [[Mercedes-Benz Superdome]] in [[New Orleans]]. The [[2019 LSU Tigers football team|LSU Tigers]] defeated the defending champion [[2019 Clemson Tigers football team|Clemson Tigers]] by a score of 42–25 to claim their first national championship in the [[College Football Playoff]] (CFP) era, and fourth overall. It was the sixth season of the [[College Football Playoff]] (CFP) system.
+
+November 6, 2019, marked the 150th anniversary of what is traditionally considered the [[1869 New Jersey vs. Rutgers football game|first college football game]], played between [[Princeton Tigers football|Princeton]] and [[Rutgers Scarlet Knights football|Rutgers]] in [[1869 college football season|1869]]. Various sports media, the NCAA, and the CFP honored the 150th anniversary of the sport throughout the season.<ref>{{cite web|url=https://cfb150.org/news/2019/1/29/general-cfb150-partners-with-cfp-to-celebrate-150-years-of-college-football.aspx|title=CFB150 Partners With CFP To Celebrate 150 Years Of College Football|website=CFB150.org|date=January 7, 2019|access-date=May 13, 2019|archive-date=May 13, 2019|archive-url=https://web.archive.org/web/20190513221805/https://cfb150.org/news/2019/1/29/general-cfb150-partners-with-cfp-to-celebrate-150-years-of-college-football.aspx|url-status=dead}}</ref><ref>{{cite web|url=http://www.espn.com/college-football/story/_/id/25659433/espn-college-football-150-celebrates-larger-life-sport|title=Welcome to CFB 150: Here's what makes college football great|first=Ivan|last=Maisel|website=ESPN.com|date=January 2, 2019|access-date=May 13, 2019}}</ref> Because there were no games played during the [[1871 college football season|1871 season]], this was also the 150th season of college football.
+
+==Conference realignment==
+
+===Membership changes===
+[[Liberty Flames football|Liberty]] completed a two-year transition from the [[Football Championship Subdivision|FCS]] to the [[NCAA Division I Football Bowl Subdivision|FBS]] in 2018 and became fully [[Bowl eligibility|bowl-eligible]] starting with the 2019 season. It remained an [[NCAA Division I FBS independent schools|NCAA Division I FBS Independent]].
+
+==Rule changes==
+The following playing rule changes have been approved by the NCAA Playing Rules Oversight Panel for 2019:<ref>{{cite web|url=http://www.ncaa.org/about/resources/media-center/news/targeting-protocols-approved-football|title=Targeting protocols approved for football|website=ncaa.org|date=April 23, 2019|access-date=April 23, 2019|archive-date=May 16, 2021|archive-url=https://web.archive.org/web/20210516175801/https://www.ncaa.org/about/resources/media-center/news/targeting-protocols-approved-football|url-status=dead}}</ref>
+
+* Requiring replay reviews on targeting calls be either confirmed or overturned by reviewing all aspects of the play.  If the review cannot confirm that all elements of targeting exist, the targeting call will be overturned. "Stands" is no longer a valid option for replay reviews on targeting fouls.
+* Players who commit three or more targeting penalties in the same season will receive a one-game suspension in addition to any ejection penalties.
+* Eliminating the two-man wedge on kickoffs, except when the kicking team is in an obvious onside kick formation or if the kick results in a touchback, fair catch, or goes out of bounds in the field of play.
+* Starting with the fifth overtime period, each team will line up at the three-yard line to attempt a two point conversion instead of snapping the ball from the 25 yard line.  The first game using this new procedure was on October 19, 2019, between the [[North Carolina Tar Heels football|North Carolina Tar Heels]] and the [[Virginia Tech Hokies Football|Virginia Tech Hokies]] which went to six overtimes before Virginia Tech won 43–41.
+*Adding a two-minute break after the second and fourth overtime period.
+*Blindside blocks delivered with forcible contact will draw a 15-yard penalty (personal foul).  If elements of targeting exist, the player delivering the block will be subject to ejection (and suspension if it's the third targeting foul in the season) as with any other targeting foul.
+
+==Other headlines==
+*January 31 – The NCAA Division I Committee on Infractions banned SEC school [[Missouri Tigers|Missouri's]] football, baseball and softball teams from competing in the postseason for the 2019 season and placed the athletics department on 3 years of probation. The penalties were handed down after a 2 year investigation into alleged academic fraud, conducted by the University of Missouri and initiated by former Missouri tutor Yolanda Kumar's allegations in November 2016 that she improperly assisted 42 student-athletes. She claimed she was groomed by her superiors to commit "academic dishonesty" and alleged that she completed online courses and took final exams for Missouri men's basketball and football players. The NCAA Division I Committee on Infractions found that Kumar violated NCAA ethical conduct, academic misconduct and academic extra benefits rules when she completed academic work for 12 student-athletes. The NCAA's report did not find evidence that her colleagues directed her to complete the athletes' work. Kumar was given a 10-year show-cause order, in which any NCAA member attempting to hire her must restrict her from any athletic-related duties. The football, baseball and softball programs will have a 5 percent reduction in scholarships and a 12.5 percent reduction in official visits and evaluation days for the 2019–20 academic year. Further, these sports will face a 7 week ban on unofficial visits, recruiting communications, and off-campus recruiting evaluation days. Finally, the NCAA fined Missouri $5,000, plus 1 percent of each of its budgets in football, baseball and softball.  Missouri athletic director [[Jim Sterk]] issued a statement saying the school will file an appeal.<ref name="m578">{{cite web | last=Schlabach | first=Mark | title=Missouri hit with bowl ban in academic fraud case | website=ESPN.com | date=2019-01-31 | url=https://www.espn.com/college-football/story/_/id/25893038/ncaa-penalizes-missouri-football-baseball-softball-academic-fraud | access-date=2024-12-01}}</ref>
+*February 8 – [[Ohio State Buckeyes|Ohio State]] Athletic Director [[Gene Smith (athletic director)|Gene Smith]] announced that he is stepping down from the CFP selection committee in order to focus on helping head coach [[Ryan Day]].  He will be replaced by [[University of Iowa|Iowa]] athletic director [[Gary Barta]].<ref>{{cite web|url=http://www.espn.com/college-football/story/_/id/25952779/ohio-state-gene-smith-stepping-cfp-committee|title=Ohio State's Gene Smith stepping down from College Football Playoff committee|website=ESPN.com|date=February 8, 2019}}</ref>
+*February 12 – [[Ole Miss Rebels football|Ole Miss]] Athletic Director [[Ross Bjork]] announced that Ole Miss will vacate 33 victories from their football program between the seasons of 2010 and 2016 due to fielding ineligible players.  The Rebels will vacate four wins from 2010, two from 2011, seven from 2012, seven from 2013, eight from 2014 and five from 2016, to include a victory over Alabama in 2014.  The vacated wins stem from an investigation into the Ole Miss football program involving academic, booster and recruiting misconduct, and a lack of institutional control.  Ole Miss had already served a two-year postseason ban in 2017 and 2018 and was given three years of probation, through 2020, as well as scholarship reductions and recruiting restrictions in sanctions handed down more than a year ago.<ref>{{cite web|url=http://www.espn.com/college-football/story/_/id/25977156/ole-miss-football-forced-vacate-33-wins-six-seasons-ncaa-violations|title=Ole Miss football forced to vacate 33 wins over six seasons for NCAA violations|website=ESPN.com|date=February 12, 2019}}</ref>
+*March 9 – [[United States District Court for the Northern District of California|U.S. District Judge]] [[Claudia Ann Wilken]] ruled against the NCAA in an antitrust lawsuit, saying football and basketball players should be permitted to receive more compensation from schools but only if the benefits are tied to education.  Her ruling said the NCAA cannot "limit compensation or benefits related to education."  The claim was originally brought forward by West Virginia football player [[Shawne Alston]], and later merged with other lawsuits, including one brought forward by Clemson player [[Martin Jenkins]].<ref>{{cite web|url=http://www.espn.com/college-sports/story/_/id/26199067/judge-rules-ncaa-antitrust-lawsuit|title=Judge rules against NCAA in antitrust lawsuit|website=ESPN.com|date=March 9, 2019}}</ref>  Judge Wilken had previously ruled against the NCAA in the ''[[O'Bannon v. NCAA]]'' lawsuit brought against the NCAA by former UCLA player [[Ed O'Bannon]].
+*May 13 – The [[Orange Bowl]] was rescheduled for December 30, 2019, after initially being scheduled on New Year's Day, 2020.  The adjustment was made to allow the [[2019 Orange Bowl]] to maintain its status as a prime-time event.  Had it remained on New Year's Day, it would have been scheduled to play in the afternoon, rather than at night.  It is not a College Football Playoff Semifinal game this season.<ref>{{cite web|url=http://www.espn.com/college-football/story/_/id/26738819/orange-bowl-changed-jan-1-dec-30|title=Orange Bowl changed from Jan. 1 to Dec. 30|website=ESPN.com|date=May 13, 2019}}</ref>
+*June 4 – The Big Ten and SEC announced changes to its bowl tie-ins for the 2020 season through 2025. The two conferences joined the [[Belk Bowl]] and [[Las Vegas Bowl]] in alternating years; the Big Ten will play the Las Vegas Bowl in odd-numbered years, and the SEC in even-numbered years, both against a Pac-12 opponent. This move acts to heighten the profile of the game, as it plans to move to [[Allegiant Stadium]] (future home of the [[National Football League|NFL]]'s [[Oakland Raiders]]) in 2020. The conference not playing the Las Vegas bowl will play an ACC opponent at the Belk Bowl. The Big Ten will also gain a tie-in for the Florida-based [[Cheez-It Bowl (2020–2022)|Cheez-It Bowl]]. In return, the Big Ten will drop the [[Gator Bowl]] and [[Holiday Bowl]].<ref>{{Cite web|url=https://www.freep.com/story/sports/college/michigan-state/spartans/2019/06/04/big-ten-football-bowl-games-2020-las-vegas-charlotte-phoenix/1342936001/|title=Big Ten adds Las Vegas, Charlotte, Phoenix to football bowl destinations for 2020|last=Solari|first=Chris|website=Detroit Free Press|language=en|access-date=2019-08-25}}</ref><ref>{{Cite web|url=https://www.mlive.com/wolverines/2019/06/big-ten-to-add-three-bowl-games-drop-holiday-gator-in-2020.html|title=Big Ten to add three bowl games, drop Holiday, Gator in 2020|last=McMann|first=Aaron|date=2019-06-04|website=mlive.com|language=en-US|access-date=2019-08-25}}</ref>
+*June 27 – The [[Big East Conference]], following a vote of approval by the presidents of the conference's current members, announced<ref>{{cite web|url=https://www.espn.com/college-sports/story/_/id/27067848/big-east-officially-announces-uconn-return|title=Big East officially announces UConn's return|website=ESPN.com|date=June 27, 2019}}</ref> that the [[University of Connecticut]] will be joining the Big East in academic year 2020–21.  Thus, the 2019 season will be UConn's last in the [[American Athletic Conference]].  UConn had not yet determined which conference their football team will play in, as the AAC will not allow UConn to remain as a football-only member and the Big East does not currently sponsor football.  UConn was a charter member of the original [[Big East Conference (1979–2013)|Big East]] when it formed in 1979. The original conference [[2010–13 Big East Conference realignment|split along football lines in 2013]], with three football-sponsoring schools<!--Pitt, Syracuse, Notre Dame in non-football sports--> departing for the [[Atlantic Coast Conference]], the seven schools without FBS football leaving to form a new Big East Conference, and the remaining FBS schools joining with several new members to reorganize the original Big East corporate entity as The American. All three members of the current Big East that sponsor football play that sport in FCS conferences.
+* July 26 – Multiple media reports indicated that UConn and The American had reached a buyout agreement that cemented July 2020 as UConn's exit date. The fee was reportedly $17 million. UConn also announced that its football team would become an FBS independent.<ref>{{cite news|url=https://www.espn.com/college-sports/story/_/id/27263372/uconn-leaving-aac-20-owe-17m-exit-fee |title=UConn leaving AAC in '20, will owe $17M exit fee |first=Jeff |last=Borzello |website=ESPN.com |date=July 26, 2019 |access-date=July 26, 2019}}</ref>
+* August 19 & 20 – [[Arkansas State Red Wolves football|Arkansas State]] announced that head coach [[Blake Anderson (American football)|Blake Anderson]] had taken a leave of absence while his wife Wendy was dealing with a second bout with [[breast cancer]]. The following day, the coach posted on [[Twitter]] that his wife had died. During Anderson's bereavement leave, Red Wolves defensive coordinator [[David Duggan (American football)|David Duggan]] served as interim head coach.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/27424735/arkansas-state-coach-wife-died-cancer |title=Arkansas State coach: Wife has died of cancer |website=ESPN.com |date=August 20, 2019 |access-date=August 20, 2019}}</ref> Anderson returned to the sidelines for the Red Wolves' September 7 game at [[2019 UNLV Rebels football team|UNLV]].<ref>{{cite news|url=https://www.arkansasonline.com/news/2019/sep/09/anderson-s-return-had-perfect-timing-20/ |title=ASU coach Blake Anderson's return had perfect timing |first=Trenton |last=Doeschner |newspaper=[[Arkansas Democrat-Gazette]] |date=September 9, 2019 |access-date=September 11, 2019}}</ref>
+* September 21 – Pitt defeated UCF 35–34 ending the Knights 25-game regular-season winning streak in a game known as the "Pitt Special"
+*September 30 – [[California]] governor [[Gavin Newsom]] signed the [[California Senate Bill 206|Fair Pay to Play Act]] into law, which upon taking effect in 2023 will prohibit public colleges and universities in the state from punishing their athletes for earning endorsement income. The bill places the state in direct conflict with the NCAA's current rules, which prohibits college athletes from receiving such income. At the time the bill was signed, several other states were proposing similar laws.<ref>{{cite news|url=https://www.espn.com/college-sports/story/_/id/27735933/california-defies-ncaa-gov-gavin-newsom-signs-law-fair-pay-play-act |title=California defies NCAA as Gov. Gavin Newsom signs into law Fair Pay to Play Act |first=Dan |last=Murphy |website=ESPN.com |date=September 30, 2019 |access-date=October 8, 2019}}</ref>
+* October 19 – [[2019 Illinois Fighting Illini football team|Illinois]] upset [[2019 Wisconsin Badgers football team|Wisconsin]] 24–23 on a last-second field goal. The 30 1/2 point underdog's win was the biggest upset in [[Big Ten Conference|Big Ten]] football since [[1982 Northwestern Wildcats football team|Northwestern's]] win over [[1982 Minnesota Golden Gophers football team|Minnesota]] in 1982 as a 32 point underdog. This was Illinois's first win over a ranked opponent since defeating [[2011 Arizona State Sun Devils football team|Arizona State]] in 2011.<ref>{{cite web|url=https://www.chicagotribune.com/sports/college/ct-illinois-wisconsin-upset-20191019-fygoa7hpifahll3hjwaekmd3p4-story.html%3foutputType=amp |title=Illinois stuns No. 6 Wisconsin 24–23 with a field goal as time expires: 'I thought I woke up from a dream' |first=Shannon |last=Ryan |website=chicagotribune.com |date=October 19, 2019 |access-date=October 20, 2019}}</ref> Also in this game, Wisconsin running back [[Jonathan Taylor (American football)|Jonathan Taylor]] became the 4th player in FBS football history to reach 5,000 career rushing yards during his junior season (including bowl games), joining former Georgia running back [[Herschel Walker]], former Wisconsin running back [[Ron Dayne]], and former Oregon running back [[LaMichael James]]. Taylor reached this milestone in 736 career rushes, fewer than the previous quickest to this milestone (James in 755 career rushes).<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/27879781/wisconsin-jonathan-taylor-becomes-3rd-fbs-5000-rushing-yards-junior%3fplatform=amp |title=Wisconsin's Jonathan Taylor becomes 3rd in FBS to 5,000 rushing yards as junior|first=Adam |last=Rittenberg |website=espn.com |date=October 19, 2019 |access-date=October 20, 2019}}</ref>
+* October 27 – [[2019 LSU Tigers football team|LSU]] edged [[2019 Alabama Crimson Tide football team|Alabama]] and [[2019 Ohio State Buckeyes football team|Ohio State]] in one of the closest [[AP Poll]] votes ever. LSU received 1,476 points and 17 first-place votes from the voters, while Alabama received 1,474 points and 21 first-place votes and Ohio State received 1,468 points and 17 first-place votes. This 8-point margin between 1st and 3rd was the fewest since the current ranking system was remade in 1978.<ref>{{cite web|url=https://www.miamiherald.com/news/nation-world/article236714258.html|title=AP Top 25: LSU No. 1 ahead of 'Bama, Ohio State in close vote|first=Ralph |last=Russo |website=miamiherald.com |date=October 27, 2019 |access-date=October 27, 2019}}</ref>
+* October 29 – The NCAA board of governors voted unanimously to begin the process of changing institutional rules so that college athletes can profit from their names, images, and likenesses, while still maintaining a distinction between college and professional sports. The proposal calls for each of the three NCAA divisions to draft new rules consistent with this mandate, with a target date of January 2021.<ref>{{cite news|url=https://www.espn.com/college-sports/story/_/id/27957981/ncaa-clears-way-athletes-profit-names-images-likenesses |title=NCAA clears way for athletes to profit from names, images and likenesses |first=Dan |last=Murphy |website=ESPN.com |date=October 29, 2019 |access-date=October 29, 2019}}</ref>
+*November 5 — The first College Football Playoff committee rankings were released. The committee ranked Ohio State at No. 1, after the November 3 AP Poll ranked LSU at No. 1 and the November 3 Coaches Poll ranked Alabama at No. 1. This resulted in all three major college football selectors splitting on the number one team for the first time in the CFP era.
+
+==Stadiums==
+
+===Updated===
+*[[Appalachian State Mountaineers football|'''Appalachian State''']] is currently rebuilding the north end zone of '''[[Kidd Brewer Stadium]]'''. The $45 million upgrade began with the demolition of Owens Field House, and will feature an accommodation of a wide variety of athletics and academic uses and will add around 1,000 seats to the stadium. The project is expected to be completed in time for the start of the 2020 season.<ref>{{cite press release|url=https://appstatesports.com/news/2018/10/12/app-state-athletics-facility-projects-approved-by-board-of-governors.aspx|title=App State Athletics Facility Projects Approved by Board of Governors|publisher=[[Appalachian State Mountaineers]]|date=October 12, 2018|access-date=October 25, 2019}}</ref>
+*[[Iowa Hawkeyes football|'''Iowa''']] is rebuilding the north end zone of '''[[Kinnick Stadium]]'''. The $89.9 million upgrade will feature the addition of box seating, outdoor club seating, and a new scoreboard. The entire project is nearing completion and is expected to be finished in time for the Hawkeyes' 2019 home opener.<ref>{{cite web|url=http://www.kwwl.com/news/2018/09/20/kinnick-house-near-completion-city-looks-to-add-regulations/|title=Kinnick House Near Completion City Looks To Add Regulations|website=KWWL.com|date=September 20, 2018|access-date=September 20, 2018}}{{Dead link|date=December 2019 |bot=InternetArchiveBot |fix-attempted=yes }}</ref>
+*[[Liberty Flames football|'''Liberty''']] is expanding the Arthur L. Williams Football Operations Center at '''[[Williams Stadium]]'''; additions to the east and west sides of the building will bring the center to about 75,000 square feet. Construction is expected to be completed in time for the 2020 season.<ref>{{cite web|url=https://www.liberty.edu/news/index.cfm?PID=18495&MID=274170/|title=Football Operations Center to see upgrade after 2018 season|website=liberty.edu|date=May 4, 2018|access-date=January 11, 2019|archive-date=January 11, 2019|archive-url=https://web.archive.org/web/20190111121638/https://www.liberty.edu/news/index.cfm?PID=18495&MID=274170%2F|url-status=dead}}</ref>
+*[[Missouri Tigers football|'''Missouri''']] is rebuilding the south end zone of '''[[Faurot Field]]'''. The $98 million upgrade will feature new suites, club seats and a 750-person membership only field-level club, an expanded video scoreboard, as well as a new football facility with state-of-the-art training rooms, offices, and home and away dressing rooms. Construction is expected to be completed in time for the 2019 season.<ref>{{cite web|url=http://www.komu.com/2018/03/18/mizzou-starts-consturction-on-south-end-zone-project/|title=Mizzou Starts Construction On South End Zone Project|website=KOMU.com|date=March 18, 2018|access-date=March 18, 2018}}{{Dead link|date=December 2019 |bot=InternetArchiveBot |fix-attempted=yes }}</ref>
+*[[Old Dominion Monarchs football|'''Old Dominion''']] is currently rebuilding the east and west grandstands of [[S.B. Ballard Stadium|'''Ballard Stadium''']]. The $24.8 million upgrade began with demolition of the old grandstands immediately after the Monarchs' last 2018 home game, with reconstruction expected to be completed in time for ODU's 2019 home opener.<ref>{{cite web|url=http://www.wtkr.com/2018/11/19/old-dominion-begins-demolition-of-foreman-field/|title=Old Dominion Begins Demolition Of Foreman Field|website=WTKR.com|date=November 19, 2018|access-date=November 19, 2018}}</ref>
+* [[Syracuse Orange football|'''Syracuse''']] began a $118 million, two-phase renovation of the '''[[Carrier Dome]]''' during the summer of 2019. The centerpiece of the first phase, planned to be completed in time for the 2020 football season, will see the Dome's inflatable roof replaced by a new fixed, semi-translucent roof. Other improvements in this phase include a new scoreboard that can be moved to optimal positions for football or basketball, [[Wi-Fi]] improvements, new sound and lighting systems, and [[Americans with Disabilities Act of 1990|accessibility]] upgrades. The second phase, to be completed in 2022, will see the installation of air conditioning, new concessions space, and further accessibility upgrades.<ref>{{cite news |url=https://www.wwnytv.com/story/38190530/su-announces-carrier-dome-renovations |title=SU Announces Carrier Dome Renovations |publisher=[[WWNY-TV]] |location=[[Carthage, New York|Carthage, NY]] |date=May 15, 2018 |access-date=January 15, 2019 |archive-url=https://web.archive.org/web/20190115182451/https://www.wwnytv.com/story/38190530/su-announces-carrier-dome-renovations |archive-date=January 15, 2019 |url-status=dead }}</ref><ref>{{cite news|url=http://www.syracuse.com/orangesports/index.ssf/2018/05/syracuse_details_118_million_in_carrier_dome_renovations_including_permanent_roo.html |title=Syracuse's $118 million Carrier Dome renovations to include new roof, air conditioning |first=Chris |last=Carlsson |newspaper=[[The Post-Standard]] |location=Syracuse, NY |date=May 14, 2018 |access-date=January 15, 2019}}</ref>
+*[[Coastal Carolina Chanticleers football|'''Coastal Carolina''']] has completed the expansion of '''[[Brooks Stadium]]''', adding an Upper Deck and Suites to the west grandstands.  This expansion brings the seating capacity to 20,000.<ref>{{Cite news|url=https://www.myrtlebeachonline.com/sports/college/sun-belt/coastal-carolina-university/article233328037.html|title=Expansion of Brooks Stadium is complete. What the new capacity and features mean for CCU|last=Blondin|first=Alan|date=August 8, 2019|work=The Sun News|access-date=August 27, 2019}}</ref>
+
+===Renamed===
+* '''[[Rutgers Scarlet Knights football|Rutgers]]''' renamed their stadium to [[SHI Stadium]] as part of a new naming rights agreement with New Jersey–based IT firm [[SHI International Corp.]]<ref>{{cite web | title = Rutgers signs massive naming-rights deal for football stadium | work = NJ.com | publisher = New jersey Advanced Media | date = July 19, 2019 | url = https://www.nj.com/rutgersfootball/2019/07/rutgers-coach-chris-ash-addresses-hot-seat-status-at-big-ten-media-day.html | access-date = July 19, 2019}}</ref>
+
+==== Related news ====
+* While the stadium was not renamed, '''[[Louisville Cardinals football|Louisville]]''' announced on October 24, 2019 that it had settled a naming rights dispute with [[Papa John's Pizza]] founder [[John Schnatter]] regarding [[Cardinal Stadium]]. The company's name had been stripped from the stadium in 2018 amid controversy over the use of a racial slur by Schnatter. Unlike most naming rights deals, the Cardinal Stadium contract was with Schnatter personally and not Papa John's, and gave him almost unlimited power to change the stadium name. The settlement calls for the Louisville athletic department to pay Schnatter $9.5 million over 5 years in exchange for his release of naming rights.<ref>{{cite news|url=https://www.bizjournals.com/louisville/news/2019/10/24/schnatter-to-get-millions-in-u-of-l-stadium.html |title=Schnatter to get millions in U of L stadium naming-rights settlement |first=Marty |last=Finley |newspaper=Louisville Business First |date=October 24, 2019 |access-date=October 26, 2019}}</ref>
+
+===Upcoming===
+* The 2019 season was the last for [[South Alabama Jaguars football|'''South Alabama''']] at its current home of '''[[Ladd–Peebles Stadium]]'''. The school began construction of the new on-campus [[Hancock Whitney Stadium]] in 2018, and plans to open the 25,000-seat facility in time for the 2020 season.<ref>{{cite news|url=https://www.al.com/sports/2019/01/south-alabama-hancock-whitney-bank-agree-to-10-year-football-stadium-naming-rights-deal.html |title=South Alabama, Hancock Whitney Bank agree to 10-year football stadium naming rights deal |first=Creg |last=Stephenson |website=[[Advance Publications|al.com]] |date=January 15, 2019 |access-date=April 22, 2019}}</ref>
+* The Birmingham–Jefferson Civic Center Authority began construction on [[UAB Blazers football|'''UAB''']]'s new home of [[Protective Stadium]] on the grounds of the [[Birmingham–Jefferson Convention Complex]] on July 25, 2019.<ref>{{cite news|url=https://www.al.com/news/2019/07/crews-dig-in-at-new-birmingham-stadium-site.html |title=Crews dig in at new Birmingham stadium site |first=Anna |last=Beahm |website=[[Advance Publications|al.com]] |date=July 25, 2019 |access-date=August 24, 2019}}</ref> The new venue, seating slightly over 45,000, is planned to open in 2021.<ref>{{cite news|url=https://www.al.com/news/2019/04/protective-life-gets-naming-rights-for-birminghams-new-stadium.html |title=Protective Life gets naming rights for Birmingham's new stadium |first=Roy S. |last=Johnson |website=al.com |date=April 11, 2019 |access-date=April 22, 2019}}</ref>
+* The 2019 season was expected to be the last for [[UNLV Rebels football|'''UNLV''']] at its current off-campus home of '''[[Sam Boyd Stadium]]'''. For 2020 and beyond, the Rebels will move to the new [[Allegiant Stadium]], also off-campus but much closer to the school, alongside the stadium's primary tenant, the [[Oakland Raiders relocation to Las Vegas|relocated]] [[Las Vegas Raiders]] of the NFL.
+
+==Kickoff games==
+Rankings reflect the [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]] entering each week.
+
+===Week Zero===
+The regular season began with two [[Week 0]] games on Saturday, August 24:
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 24
+| time          = no
+| visiting_team = [[2019 Miami Hurricanes football team|Miami (FL)]]
+| home_rank     = 8
+| home_team     = [[2019 Florida Gators football team|Florida]]
+| site_stadium  = [[Camping World Stadium]]
+| site_cityst   = [[Orlando, FL]]
+| gamename      = [[Camping World Kickoff]], [[Florida Cup]], [[Florida–Miami football rivalry|rivalry]]
+| tv            = no
+| score         = 20–24
+| attend        = 66,543
+| source        = <ref>{{cite web|last=Harry|first=Chris|title=Gators Turn It Over, But Turn Back Hurricanes In End|url=https://floridagators.com/news/2019/8/25/football-gators-turn-it-over-but-turn-back-hurricanes|website=floridagators.com|publisher=University of Florida|date=August 25, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 24
+| time          = no
+| visiting_team = [[2019 Arizona Wildcats football team|Arizona]]
+| home_team     = [[2019 Hawaii Rainbow Warriors football team|Hawaii]]
+| site_stadium  = [[Aloha Stadium]]
+| site_cityst   = [[Hālawa, Hawaii|Hālawa, HI]]
+| tv            = no
+| score         = 38–45
+| attend        = 22,396
+| source        = <ref>{{cite web|title=Rainbow Warriors Win Shootout Over Arizona, 45-38|url=https://hawaiiathletics.com/news/2019/8/24/football-rainbow-warriors-win-shootout-over-arizona-45-38.aspx|website=hawaiiathletics.com|publisher=University of Hawaiʻi at Mānoa|date=August 24, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]] released prior to the game
+}}
+
+===Week 1===
+The majority of FBS teams opened the season on [[Labor Day (United States)|Labor Day]] weekend. Three neutral-site kickoff games were held.
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 31
+| time          = no
+| visiting_team = [[2019 South Carolina Gamecocks football team|South Carolina]]
+| home_team     = [[2019 North Carolina Tar Heels football team|North Carolina]]
+| site_stadium  = [[Bank of America Stadium]]
+| site_cityst   = [[Charlotte, NC]]
+| gamename      = [[Belk College Kickoff Game]], [[North Carolina–South Carolina football rivalry|Battle of the Carolinas]]
+| tv            = no
+| score         = 20–24
+| attend        = 52,183
+| source        = <ref>{{cite web|last=Reed|first=Steve|title=Fourth Quarter Rally Leads Tar Heels Past Gamecocks, 24-20|url=https://goheels.com/news/2019/8/31/football-big-fourth-quarter-leads-heels-past-gamecocks|website=goheels.com|publisher=University of North Carolina at Chapel Hill|date=August 31, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 31
+| time          = no
+| visiting_rank = 11
+| visiting_team = [[2019 Oregon Ducks football team|Oregon]]
+| home_rank     = 16
+| home_team     = [[2019 Auburn Tigers football team|Auburn]]
+| site_stadium  = [[AT&T Stadium]]
+| site_cityst   = [[Arlington, TX]]
+| gamename      = [[Advocare Classic]]
+| tv            = no
+| score         = 21–27
+| attend        = 60,662
+| source        = <ref>{{cite web|title=Late touchdown pass caps Auburn comeback over Oregon|url=https://auburntigers.com/news/2019/08/31/late-touchdown-pass-caps-auburn-comeback-over-oregon|website=auburntigers.com|publisher=Auburn University|date=August 31, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 31
+| time          = no
+| visiting_team = [[2019 Duke Blue Devils football team|Duke]]
+| home_rank     = 2
+| home_team     = [[2019 Alabama Crimson Tide football team|Alabama]]
+| site_stadium  = [[Mercedes-Benz Stadium]]
+| site_cityst   = [[Atlanta]], GA
+| gamename      = [[Chick-fil-A Kickoff Game]]
+| tv            = no
+| score         = 3–42
+| attend        = 71,916
+| source        = <ref>{{cite web|title=Stingy Defense and Tagovailoa's Career Day Propels No. 2 Alabama Football to 42-3 Victory Over Duke in Chick-fil-A Kickoff Game|url=https://rolltide.com/news/2019/8/31/stingy-defense-and-tagovailoas-career-day-propels-no-2-alabama-football-to-42-3-victory-over-duke-in-chick-fil-a-kickoff-game|website=rolltide.com|publisher=University of Alabama|date=August 31, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2024 NCAA Division I FBS football rankings#AP Poll|AP poll]] released prior to the game
+}}
+
+===Week 3===
+An additional kickoff game was held on Friday, September 13.
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 13
+| time          = no
+| visiting_rank = 20
+| visiting_team = [[2019 Washington State Cougars football team|Washington State]]
+| home_team     = [[2019 Houston Cougars football team|Houston]]
+| site_stadium  = [[NRG Stadium]]
+| site_cityst   = [[Houston]], TX
+| gamename      = [[Texas Kickoff]]
+| tv            = no
+| score         = 31–24
+| attend        = 40,523
+| source        = <ref>{{cite web|title=Gordon leads No. 20 Washington State over Houston 31-24|url=https://wsucougars.com/news/2019/09/13/gordon-leads-no-20-washington-state-over-houston-31-24|website=wsucougars.com|publisher=Washington State University|date=September 13, 2019|access-date=September 11, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2024 NCAA Division I FBS football rankings#AP Poll|AP poll]] released prior to the game
+}}
+
+==Regular season top 10 matchups==
+Rankings reflect the [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]]. Rankings for week 11 (November 5) and beyond lists [[2019 NCAA Division I FBS football rankings#CFP rankings|College Football Playoff rankings]] first and AP poll second. Teams that fail to be a top-ten team for one poll or the other will be noted.
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_rank = 2
+| visiting_team = [[2019 LSU Tigers football team|LSU]]
+| home_rank     = 9
+| home_team     = [[2019 Texas Longhorns football team|Texas]]
+| site_stadium  = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst   = [[Austin, TX]]
+| tv            = no
+| score         = 45–38
+| attend        = 98,763
+| source        = <ref>{{cite web|title=Burrow, LSU Make History in Victory Over Texas|url=https://lsusports.net/news/2019/09/7/211811103|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=September 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 21
+| time          = no
+| visiting_rank = 7
+| visiting_team = [[2019 Notre Dame Fighting Irish football team|Notre Dame]]
+| home_rank     = 3
+| home_team     = [[2019 Georgia Bulldogs football team|Georgia]]
+| site_stadium  = [[Sanford Stadium]]
+| site_cityst   = [[Athens, GA]]
+| tv            = no
+| score         = 17–23
+| attend        = 93,246
+| source        = <ref>{{cite web|title=No. 3 Georgia Beats No. 7 Notre Dame, 23-17|url=https://georgiadogs.com/news/2019/9/22/football-no-3-georgia-beats-no-7-notre-dame-23-17|website=georgiadogs.com|publisher=University of Georgia|date=September 22, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 5
+| time          = no
+| visiting_rank = 7
+| visiting_team = [[2019 Auburn Tigers football team|Auburn]]
+| home_rank     = 10
+| home_team     = [[2019 Florida Gators football team|Florida]]
+| site_stadium  = [[Ben Hill Griffin Stadium]]
+| site_cityst   = [[Gainesville, FL]]
+| gamename      = [[Auburn–Florida football rivalry|rivalry]]
+| tv            = no
+| score         = 13–24
+| attend        = 90,584
+| source        = <ref>{{cite web|last=Harry|first=Chris|title=Gators Go Retro In Vintage 'Swamp' Victory|url=https://floridagators.com/news/2019/10/5/football-mullen-gators-celebrate-vintage-swamp-victory|website=floridagators.com|publisher=University of Florida|date=October 5, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 12
+| time          = no
+| visiting_rank = 7
+| visiting_team = [[2019 Florida Gators football team|Florida]]
+| home_rank     = 5
+| home_team     = [[2019 LSU Tigers football team|LSU]]
+| site_stadium  = [[Tiger Stadium (Louisiana)|Tiger Stadium]]
+| site_cityst   = [[Baton Rouge, LA]]
+| gamename      = [[Florida–LSU football rivalry|rivalry]]
+| tv            = no
+| score         = 28–42
+| attend        = 102,321
+| source        = <ref>{{cite web|title=Death Valley Comes Alive, as No. 5 LSU Tops No. 7 Florida|url=https://lsusports.net/news/2019/10/12/football-death-valley-comes-alive-as-no-5-lsu-tops-no-7-florida|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=October 12, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 26
+| time          = no
+| visiting_rank = 9
+| visiting_team = [[2019 Auburn Tigers football team|Auburn]]
+| home_rank     = 2
+| home_team     = [[2019 LSU Tigers football team|LSU]]
+| site_stadium  = [[Tiger Stadium (Louisiana)|Tiger Stadium]]
+| site_cityst   = [[Baton Rouge, LA]]
+| gamename      = [[Auburn–LSU football rivalry|Tiger Bowl]]
+| tv            = no
+| score         = 20–23
+| attend        = 102,160
+| source        = <ref>{{cite web|title=No. 2 LSU Earns 10th-Straight Home Win Over Auburn|url=https://lsusports.net/news/2019/10/26/football-no-2-lsu-earns-10th-straight-home-win-over-auburn|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=October 26, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 2
+| time          = no
+| visiting_rank = 8
+| visiting_team = [[2019 Georgia Bulldogs football team|Georgia]]
+| home_rank     = 6
+| home_team     = [[2019 Florida Gators football team|Florida]]
+| site_stadium  = [[TIAA Bank Field]]
+| site_cityst   = [[Jacksonville, FL]]
+| gamename      = [[Florida–Georgia football rivalry|rivalry]]
+| tv            = no
+| score         = 24–17
+| attend        = 84,789
+| source        = <ref>{{cite web|title=Georgia Wins Third Straight Against Florida, 24-17|url=https://georgiadogs.com/news/2019/11/2/football-georgia-wins-third-straight-against-florida-24-17|website=georgiadogs.com|publisher=University of Georgia|date=November 2, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 9
+| time          = no
+| visiting_rank = 2/1
+| visiting_team = [[2019 LSU Tigers football team|LSU]]
+| home_rank     = 3/2
+| home_team     = [[2019 Alabama Crimson Tide football team|Alabama]]
+| site_stadium  = [[Bryant–Denny Stadium]]
+| site_cityst   = [[Tuscaloosa, AL]]
+| gamename      = [[Alabama–LSU football rivalry|rivalry]]
+| tv            = no
+| score         = [[2019 LSU vs. Alabama football game|46–41]]
+| attend        = 101,821
+| source        = <ref>{{cite web|title=Burrow, Edwards-Helaire Guide No. 1 LSU to End Bama Streaks|url=https://lsusports.net/news/2019/11/9/football-burrow-edwards-helaire-help-no-1-lsu-end-bama-streaks|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=November 9, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 23
+| time          = no
+| visiting_rank = 8/9
+| visiting_team = [[2019 Penn State Nittany Lions football team|Penn State]]
+| home_rank     = 2/2
+| home_team     = [[2019 Ohio State Buckeyes football team|Ohio State]]
+| site_stadium  = [[Ohio Stadium]]
+| site_cityst   = [[Columbus, OH]]
+| gamename      = [[Ohio State–Penn State football rivalry|rivalry]]
+| tv            = no
+| score         = 17–28
+| attend        = 104,355
+| source        = <ref>{{cite web|title=Ohio State holds off Penn State Rally, Wins B1G East Title|url=https://ohiostatebuckeyes.com/news/2019/11/23/gameday-recap-ohio-state-penn-state|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=November 23, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 30
+| time          = no
+| visiting_rank = 1/2
+| visiting_team = [[2019 Ohio State Buckeyes football team|Ohio State]]
+| home_rank     = 13/10
+| home_team     = [[2019 Michigan Wolverines football team|Michigan]]
+| site_stadium  = [[Michigan Stadium]]
+| site_cityst   = [[Ann Arbor, MI]]
+| gamename      = [[Michigan–Ohio State football rivalry|The Game]]
+| tv            = no
+| score         = 56–27
+| attend        = 112,071
+| source        = <ref>{{cite web|title=J.K. All Day – Buckeyes win eighth in a row in rivalry|url=https://ohiostatebuckeyes.com/news/2019/11/30/gameday-recap-ohio-state-michigan|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=November 30, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 7
+| time          = no
+| visiting_rank = 7/8
+| visiting_team = [[2019 Baylor Bears football team|Baylor]]
+| home_rank     = 6/6
+| home_team     = [[2019 Oklahoma Sooners football team|Oklahoma]]
+| site_stadium  = [[AT&T Stadium]]
+| site_cityst   = [[Arlington, TX]]
+| gamename      = [[2019 Big 12 Championship Game|Big 12 Conference championship]]
+| tv            = no
+| score         = 23–30
+| overtime      = OT
+| attend        = 65,191
+| source        = <ref>{{cite web|title=Sooners Win Big 12 Title in OT Thriller|url=https://soonersports.com/news/2019/12/7/football-big-12-championship-recap|website=soonersports.com|publisher=The University of Oklahoma|date=December 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 7
+| time          = no
+| visiting_rank = 4/4
+| visiting_team = [[2019 Georgia Bulldogs football team|Georgia]]
+| home_rank     = 2/1
+| home_team     = [[2019 LSU Tigers football team|LSU]]
+| site_stadium  = [[Mercedes-Benz Stadium]]
+| site_cityst   = [[Atlanta]], GA
+| gamename      = [[2019 SEC Championship Game|SEC championship]]
+| tv            = no
+| score         = 10–37
+| attend        = 74,150
+| source        = <ref>{{cite web|title=No. 1 LSU Wins 12th SEC Title in Rout of Bulldogs, 37-10|url=https://lsusports.net/news/2019/12/7/football-no-1-lsu-wins-12th-sec-title-in-rout-of-bulldogs-37-10|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 7
+| time          = no
+| visiting_rank = 1/2
+| visiting_team = [[2019 Ohio State Buckeyes football team|Ohio State]]
+| home_rank     = 8/10
+| home_team     = [[2019 Wisconsin Badgers football team|Wisconsin]]
+| site_stadium  = [[Lucas Oil Stadium]]
+| site_cityst   = [[Indianapolis]], IN
+| gamename      = [[2019 Big Ten Football Championship Game|Big Ten Conference championship]]
+| tv            = no
+| score         = 34–21
+| attend        = 66,649
+| source        = <ref>{{cite web|title=Buckeyes Battle by Badgers for B1G 3-peat|url=https://ohiostatebuckeyes.com/news/2019/12/8/gameday-recap-b1g-championship|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=December 8, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]] and [[2019 NCAA Division I FBS football rankings#CFP rankings|CFP]] released prior to the game
+}}
+
+== Upsets ==
+During the college football regular season, 35 unranked teams defeated an [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]]-ranked opponent. The highest ranked teams that lost to an unranked opponent were No. 3 Georgia in week 7, No. 6 Wisconsin in week 8, No. 5 Oklahoma in week 9, and No. 6 Oregon in week 13.
+
+'''No. 3 Georgia (−20.5) falls to South Carolina in 2OT'''
+
+On October 12, No. 3 [[2019 Georgia Bulldogs football team|Georgia Bulldogs]] (5–0, 2–0) played a home conference game against the [[2019 South Carolina Gamecocks football team|South Carolina Gamecocks]] (2–3, 1–2). The Bulldogs, who had won five straight against the Gamecocks, were favored by 20.5 points. Though Georgia outgained South Carolina by more than 170 yards, they had four turnovers to South Carolina's none. Tied at 17, the game went to overtime, where, after Georgia failed to score on its possession, South Carolina had a chance to kick a game-winning 33-yard field goal. However, they missed it and the game went to a second overtime where South Carolina converted on a 24-yard field goal and Georgia missed a 42-yard field goal.<ref>{{Cite web|url=https://www.espn.com/college-football/game?gameId=401110817|title=South Carolina vs. Georgia – Game Summary – October 12, 2019 – ESPN|website=ESPN.com|language=en|access-date=2019-10-22}}</ref>
+
+'''No. 6 Wisconsin (−30.5) defeated by Illinois on last second field goal'''
+
+On October 19, No. 6 [[2019 Wisconsin Badgers football team|Wisconsin Badgers]] (6–0, 3–0) was heavily favored, by 30.5 points, against their conference rivals [[2019 Illinois Fighting Illini football team|Illinois Fighting Illini]] (2–4, 0–2). The game was played at Illinois' stadium in [[Champaign, Illinois]]. Wisconsin led the entire game until a last second field goal was made by Illinois to give them a 24–23 win. Wisconsin turned over the ball on their last two drives which allowed Illinois to score twice in the last six minutes of the game. The Badgers had previously defeated the Fighting Illini in nine consecutive match-ups.<ref>{{Cite web|url=https://www.espn.com/college-football/playbyplay?gameId=401112151|title=Wisconsin vs. Illinois – Play-By-Play – October 19, 2019 – ESPN|website=ESPN.com|language=en|access-date=2019-10-22}}</ref>
+
+'''No. 5 Oklahoma's rally falls short against Kansas State (+23.5) after onside kick recovery overturned'''
+
+On October 26, No. 5 [[2019 Oklahoma Sooners football team|Oklahoma Sooners]] (7–0, 4–0) traveled to the [[2019 Kansas State Wildcats football team|Kansas State Wildcats]] (4–2, 1–2) for a conference game. The Sooners were favored by 23.5 points and led 17–7 after the 1st quarter. However, Kansas State built a large 48–23 lead by scoring on 8 consecutive possessions, including scoring on each possession in the 2nd and 3rd quarters, after punting on its first possession of the game. In the 4th quarter, Oklahoma scored 18 consecutive points to cut the Kansas State lead to 48–41. After Oklahoma attempted an onside kick and appeared to recover it, the recovery was overturned due to an Oklahoma player touching the football prior to the ball traveling the required 10 yards. Kansas State was awarded possession of the ball and ran out the clock to preserve the Wildcats' first win over a top 5 team since 2006 and their first home win over Oklahoma since 1996.<ref>{{cite web|url=https://bleacherreport.com/articles/2859875-jalen-hurts-unable-to-save-oklahoma-from-upset-vs-skylar-thompson-kansas-state|title=Jalen Hurts unable to save Oklahoma from upset vs. Skylar Thompson, Kansas State|last=Daniels|first=Tim|date=26 October 2019|access-date=27 October 2019|archive-date=27 October 2019|archive-url=https://web.archive.org/web/20191027002214/https://syndication.bleacherreport.com/amp/2859875-jalen-hurts-unable-to-save-oklahoma-from-upset-vs-skylar-thompson-kansas-state.amp.html|url-status=live}}</ref><ref>{{cite web|url=https://www.cbssports.com/college-football/news/oklahoma-vs-kansas-state-score-takeaways-no-5-sooners-suffer-massive-upset-as-24-point-favorites/|title=Oklahoma vs. Kansas score, takeaways: No. 5 Sooners suffer massive upset as 24 point favorites|last=Kercheval|first=Ben|date=26 October 2019|access-date=27 October 2019}}</ref>
+
+'''No. 6 Oregon (−13.5) loses at Arizona State'''
+
+On November 23, No. 6 [[2019 Oregon Ducks football team|Oregon Ducks]] (9–1, 7–0) traveled to the [[2019 Arizona State Sun Devils football team|Arizona State Sun Devils]] (5–5, 2–5) for a conference game. The Ducks were favored by 13.5 points, but were behind at halftime 10–7. Arizona State stretched its lead to 24–7 with less than 9 minutes left in the 4th quarter, before 4 combined touchdowns scored in the final minutes allowed the Sun Devils to escape with a 31–28 victory.
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_team = [[2019 California Golden Bears football team|California]]
+| home_rank     = 14
+| home_team     = [[2019 Washington Huskies football team|Washington]]
+| site_stadium  = [[Husky Stadium]]
+| site_cityst   = [[Seattle]], WA
+| tv            = no
+| score         = 20–19
+| attend        = 66,327
+| source        = <ref>{{cite web|title=Top Of The Morning|url=https://calbears.com/news/2019/9/8/football-top-of-the-morning|website=calbears.com|publisher=University of California, Berkeley|date=September 8, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_rank = 21
+| visiting_team = [[2019 Syracuse Orange football team|Syracuse]]
+| home_team     = [[2019 Maryland Terrapins football team|Maryland]]
+| site_stadium  = [[Maryland Stadium]]
+| site_cityst   = [[College Park, MD]]
+| tv            = no
+| score         = 20–63
+| attend        = 33,493
+| source        = <ref>{{cite web|title=Terps Throttle #21 Syracuse, 63-20|url=https://umterps.com/news/2019/9/7/football-terps-throttle-21-syracuse-63-20|website=umterps.com|publisher=University of Maryland, College Park|date=September 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_rank = 23
+| visiting_team = [[2019 Stanford Cardinal football team|Stanford]]
+| home_team     = [[2019 USC Trojans football team|USC]]
+| site_stadium  = [[Los Angeles Memorial Coliseum]]
+| site_cityst   = [[Los Angeles]], CA
+| gamename      = [[Stanford–USC football rivalry|rivalry]]
+| tv            = no
+| score         = 20–45
+| attend        = 62,109
+| source        = <ref>{{cite web|title=Kedon Slovis' Historic Start Powers USC Football Over No. 23 Stanford, 45-20|url=https://usctrojans.com/news/2019/9/7/usc-trojans-football-stanford-cardinal-recap-pac-12-kedon-slovis|website=usctrojans.com|publisher=University of Southern California|date=September 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_rank = 25
+| visiting_team = [[2019 Nebraska Cornhuskers football team|Nebraska]]
+| home_team     = [[2019 Colorado Buffaloes football team|Nebraska]]
+| site_stadium  = [[Folsom Field]]
+| site_cityst   = [[Boulder, CO]]
+| gamename      = [[Colorado–Nebraska football rivalry|rivalry]]
+| tv            = no
+| score         = 31–34
+| overtime      = OT
+| attend        = 52,829
+| source        = <ref>{{cite web|last=Woelk|first=Neill|title=Buffs Rally To Sink Cornhuskers In Overtime, 34-31|url=https://cubuffs.com/news/2019/9/7/football-buffs-rally-to-sink-cornhuskers-in-overtime-34-31|website=cubuffs.com|publisher=University of Colorado Boulder|date=September 7, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 14
+| time          = no
+| visiting_team = [[2019 Arizona State Sun Devils football team|Arizona State]]
+| home_rank     = 18
+| home_team     = [[2019 Michigan State Spartans football team|Michigan State]]
+| site_stadium  = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst   = [[East Lansing, MI]]
+| tv            = no
+| score         = 10–7
+| attend        = 73,531
+| source        = <ref>{{cite web|title=Sun Devil Football Topples #18 Michigan State With Late Rally|url=https://thesundevils.com/news/2019/09/14/sun-devil-football-topples-18-michigan-state-with-late-rally|website=thesundevils.com|publisher=Arizona State University|date=September 14, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 14
+| time          = no
+| visiting_rank = 21
+| visiting_team = [[2019 Maryland Terrapins football team|Maryland]]
+| home_team     = [[2019 Temple Owls football team|Temple]]
+| site_stadium  = [[Lincoln Financial Field]]
+| site_cityst   = [[Philadelphia]], PA
+| tv            = no
+| score         = 17–20
+| attend        = 30,610
+| source        = <ref>{{cite web|title=Football Stands Tall on Defense, Takes Down #21 Maryland 20-17|url=https://owlsports.com/news/2019/9/14/football-stands-tall-on-defense-takes-down-21-maryland-20-17|website=owlsports.com|publisher=Temple University|date=September 14, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 14
+| time          = no
+| visiting_rank = 24
+| visiting_team = [[2019 USC Trojans football team|USC]]
+| home_team     = [[2019 BYU Cougars football team|BYU]]
+| site_stadium  = [[LaVell Edwards Stadium]]
+| site_cityst   = [[Provo, UT]]
+| tv            = no
+| score         = 27–30
+| overtime      = OT
+| attend        = 62,546
+| source        = <ref>{{cite web|title=BYU upsets No. 24 USC 30-27 in overtime|url=https://byucougars.com/news/2019/09/14/byu-upsets-no-24-usc-30-27-in-overtime|website=byucougars.com|publisher=Brigham Young University|date=September 14, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 20
+| time          = no
+| visiting_rank = 10
+| visiting_team = [[2019 Utah Utes football team|Utah]]
+| home_team     = [[2019 USC Trojans football team|USC]]
+| site_stadium  = [[Los Angeles Memorial Coliseum]]
+| site_cityst   = [[Los Angeles]], CA
+| tv            = no
+| score         = 23–30
+| attend        = 55,719
+| source        = <ref>{{cite web|title=Backup QB Matt Fink Leads USC Football's 30-23 Upset Over No. 10 Utah|url=https://usctrojans.com/news/2019/9/20/usc-trojans-football-recap-utah-utes-michael-pittman-jr-matt-fink|website=usctrojans.com|publisher=University of Southern California|date=September 20, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 21
+| time          = no
+| visiting_rank = 15
+| visiting_team = [[2019 UCF Knights football team|UCF]]
+| home_team     = [[2019 Pittsburgh Panthers football team|Pittsburgh]]
+| site_stadium  = [[Heinz Field]]
+| site_cityst   = [[Pittsburgh]], PA
+| tv            = no
+| score         = 34–35
+| attend        = 42,056
+| source        = <ref>{{cite web|title=Panthers Stun No. 15 UCF with Last-Minute Touchdown|url=https://pittsburghpanthers.com/news/2019/9/21/football-panthers-stun-no-15-ucf-with-last-minute-touchdown|website=pittsburghpanthers.com|publisher=University of Pittsburgh|date=September 21, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 21
+| time          = no
+| visiting_team = [[2019 UCLA Bruins football team|UCLA]]
+| home_rank     = 19
+| home_team     = [[2019 Washington State Cougars football team|Washington State]]
+| site_stadium  = [[Martin Stadium (Pullman, Washington)|Martin Stadium]]
+| site_cityst   = [[Pullman, WA]]
+| tv            = no
+| score         = 67–63
+| attend        = 32,952
+| source        = <ref>{{cite web|title=UCLA Football Downs Washington State, 67-63|url=https://uclabruins.com/news/2019/09/21/ucla-football-downs-washington-state-67-63|website=uclabruins.com|publisher=University of California, Los Angeles|date=September 21, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 21
+| time          = no
+| visiting_team = [[2019 Colorado Buffaloes football team|Colorado]]
+| home_rank     = 24
+| home_team     = [[2019 Arizona State Sun Devils football team|Arizona State]]
+| site_stadium  = [[Sun Devil Stadium]]
+| site_cityst   = [[Tempe, AZ]]
+| tv            = no
+| score         = 34–31
+| attend        = 45,786
+| source        = <ref>{{cite web|last=Woelk|first=Neill|title=Buffs Get Big Road Win Over No. 24 Arizona State|url=https://cubuffs.com/news/2019/9/21/football-buffs-get-big-road-win-over-no-24-arizona-state|website=cubuffs.com|publisher=University of Colorado Boulder|date=September 21, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 21
+| time          = no
+| visiting_team = [[2019 SMU Mustangs football team|SMU]]
+| home_rank     = 25
+| home_team     = [[2019 TCU Horned Frogs football team|TCU]]
+| site_stadium  = [[Amon G. Carter Stadium]]
+| site_cityst   = [[Fort Worth, TX]]
+| gamename      = [[SMU–TCU football rivalry|Iron Skillet]]
+| tv            = no
+| score         = 41–38
+| attend        = 41,250
+| source        = <ref>{{cite web|title=Iron Skillet Returns To Dallas: SMU 41, TCU 38|url=https://smumustangs.com/news/2019/9/21/football-iron-skillet-returns-to-dallas-smu-41-tcu-38|website=smumustangs.com|publisher=Southern Methodist University|date=September 21, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 27
+| time          = no
+| visiting_team = [[2019 Arizona State Sun Devils football team|Arizona State]]
+| home_rank     = 15
+| home_team     = [[2019 California Golden Bears football team|California]]
+| site_stadium  = [[California Memorial Stadium]]
+| site_cityst   = [[Berkeley, CA]]
+| tv            = no
+| score         = 24–17
+| attend        = 47,532
+| source        = <ref>{{cite web|title=EB3's Three-Touchdown Night Leads Sun Devils to Road Victory Over #15 Cal|url=https://thesundevils.com/news/2019/09/28/eb3s-three-touchdown-night-leads-sun-devils-to-road-victory-over-15-cal|website=thesundevils.com|publisher=Arizona State University|date=September 28, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 28
+| time          = no
+| visiting_rank = 24
+| visiting_team = [[2019 Kansas State Wildcats football team|Kansas State]]
+| home_team     = [[2019 Oklahoma State Cowboys football team|Oklahoma State]]
+| site_stadium  = [[Boone Pickens Stadium]]
+| site_cityst   = [[Stillwater, OK]]
+| tv            = no
+| score         = 13–26
+| attend        = 55,509
+| source        = <ref>{{cite web|title=Hubbard, Cowboys Rumble Past K-State|url=https://okstate.com/news/2019/9/28/football-hubbard-cowboys-rumble-past-k-state|website=okstate.com|publisher=Oklahoma State University–Stillwater|date=September 28, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 4
+| time          = no
+| visiting_rank = 18
+| visiting_team = [[2019 UCF Knights football team|UCF]]
+| home_team     = [[2019 Cincinnati Bearcats football team|Cincinnati]]
+| site_stadium  = [[Nippert Stadium]]
+| site_cityst   = [[Cincinnati]], OH
+| gamename      = [[Cincinnati–UCF football rivalry|rivalry]]
+| tv            = no
+| score         = 24–27
+| attend        = 40,121
+| source        = <ref>{{cite web|title=Football Earns 27-24 Upset Win Over No. 18/19 UCF|url=https://gobearcats.com/news/2019/10/5/football-earns-27-24-upset-win-over-no-1819-ucf|website=gobearcats.com|publisher=University of Cincinnati|date=October 5, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 5
+| time          = no
+| visiting_rank = 15
+| visiting_team = [[2019 Washington Huskies football team|Washington]]
+| home_team     = [[2019 Stanford Cardinal football team|Stanford]]
+| site_stadium  = [[Stanford Stadium]]
+| site_cityst   = [[Stanford, CA]]
+| tv            = no
+| score         = 13–23
+| attend        = 33,225
+| source        = <ref>{{cite web|title=A Scarlett Saturday|url=https://gostanford.com/news/2019/10/6/a-scarlett-saturday|website=gostanford.com|publisher=Leland Stanford Junior University|date=October 6, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 5
+| time          = no
+| visiting_rank = 21
+| visiting_team = [[2019 Oklahoma State Cowboys football team|Oklahoma State]]
+| home_team     = [[2019 Texas Tech Red Raiders football team|Texas Tech]]
+| site_stadium  = [[Jones AT&T Stadium]]
+| site_cityst   = [[Lubbock, TX]]
+| tv            = no
+| score         = 35–45
+| attend        = 56,479
+| source        = <ref>{{cite web|title=Recap: Texas Tech 45, No. 21 Oklahoma State 35|url=https://texastech.com/news/2019/10/5/football-recap-texas-tech-45-no-21-oklahoma-state-35|website=texastech.com|publisher=Texas Tech University|date=October 5, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 11
+| time          = no
+| visiting_rank = 20
+| visiting_team = [[2019 Virginia Cavaliers football team|Virginia]]
+| home_team     = [[2019 Miami Hurricanes football team|Miami (FL)]]
+| site_stadium  = [[Hard Rock Stadium]]
+| site_cityst   = [[Miami Gardens, FL]]
+| tv            = no
+| score         = 9–17
+| attend        = 54,538
+| source        = <ref>{{cite web|last=Villavicencio|first=David|title=Defense Shuts Down No. 20 UVA in 17-9 Victory|url=https://miamihurricanes.com/news/2019/10/11/football-defense-shuts-down-no-20-uva-in-17-9-victory|website=miamihurricanes.com|publisher=University of Miami|date=October 11, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 12
+| time          = no
+| visiting_team = [[2019 South Carolina Gamecocks football team|South Carolina]]
+| home_rank     = 3
+| home_team     = [[2019 Georgia Bulldogs football team|Georgia]]
+| site_stadium  = [[Sanford Stadium]]
+| site_cityst   = [[Athens, GA]]
+| gamename      = [[Georgia–South Carolina football rivalry|rivalry]]
+| tv            = no
+| score         = 20–17
+| overtime      = 2OT
+| attend        = 92,746
+| source        = <ref>{{cite web|last=Odum|first=Charles|title=Mukuamu's 3 Picks Help Gamecocks Shock No. 3 Georgia 20-17 in 2OT|url=https://gamecocksonline.com/news/2019/10/12/football-mukuamus-3-picks-help-gamecocks-shock-no-3-georgia-20-17-in-2ot/|website=gamecocksonline.com|publisher=University of South Carolina|date=October 12, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 12
+| time          = no
+| visiting_team = [[2019 Louisville Cardinals football team|Louisville]]
+| home_rank     = 19
+| home_team     = [[2019 Wake Forest Demon Deacons football team|Wake Forest]]
+| site_stadium  = [[BB&T Field]]
+| site_cityst   = [[Winston-Salem, NC]]
+| tv            = no
+| score         = 62–59
+| attend        = 24,434
+| source        = <ref>{{cite web|last=McCreary|first=Joedy|title=Louisville Earns Wild 62-59 Win Over No. 19 Wake Forest|url=https://gocards.com/news/2019/10/12/football-louisville-earns-wild-62-59-win-over-no-19-wake-forest|website=gocards.com|publisher=University of Louisville|date=October 12, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 12
+| time          = no
+| visiting_rank = 23
+| visiting_team = [[2019 Memphis Tigers football team|Memphis]]
+| home_team     = [[2019 Temple Owls football team|Temple]]
+| site_stadium  = [[Lincoln Financial Field]]
+| site_cityst   = [[Philadelphia]], PA
+| tv            = no
+| score         = 28–30
+| attend        = 34,253
+| source        = <ref>{{cite web|title=Football Celebrates Homecoming with Thrilling 30-28 win over #23 Memphis|url=https://owlsports.com/news/2019/10/12/football-celebrates-homecoming-with-thrilling-30-28-win-over-23-memphis|website=owlsports.com|publisher=Temple University|date=October 12, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 19
+| time          = no
+| visiting_rank = 6
+| visiting_team = [[2019 Wisconsin Badgers football team|Wisconsin]]
+| home_team     = [[2019 Illinois Fighting Illini football team|Illinois]]
+| site_stadium  = [[Gies Memorial Stadium|Memorial Stadium]]
+| site_cityst   = [[Champaign, IL]]
+| tv            = no
+| score         = 23–24
+| attend        = 37,363
+| source        = <ref>{{cite web|title=McCourt, Illini Walk Off No. 6 Wisconsin on Homecoming|url=https://fightingillini.com/news/2019/10/19/football-mccourt-illini-walk-off-wisconsin-on-homecoming|website=fightingillini.com|publisher=University of Illinois Urbana-Champaign|date=October 19, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 19
+| time          = no
+| visiting_rank = 14
+| visiting_team = [[2019 Boise State Broncos football team|Boise State]]
+| home_team     = [[2019 BYU Cougars football team|BYU]]
+| site_stadium  = [[LaVell Edwards Stadium]]
+| site_cityst   = [[Provo, UT]]
+| tv            = no
+| score         = 25–28
+| attend        = 58,930
+| source        = <ref>{{cite web|title=BYU upsets No. 14 Boise State 28-25 in Homecoming Game|url=https://byucougars.com/news/2019/10/20/byu-upsets-no-14-boise-state-28-25-in-homecoming-game|website=byucougars.com|publisher=Brigham Young University|date=October 20, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 19
+| time          = no
+| visiting_rank = 22
+| visiting_team = [[2019 Missouri Tigers football team|Missouri]]
+| home_team     = [[2019 Vanderbilt Commodores football team|Vanderbilt]]
+| site_stadium  = [[Vanderbilt Stadium]]
+| site_cityst   = [[Nashville, TN]]
+| tv            = no
+| score         = 14–21
+| attend        = 23,900
+| source        = <ref>{{cite web|title=Dores Rally for Hasan|url=https://vucommodores.com/news/2019/10/19/dores-rally-for-hasan-beat-missouri|website=vucommodores.com|publisher=Vanderbilt University|date=October 19, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 26
+| time          = no
+| visiting_rank = 5
+| visiting_team = [[2019 Oklahoma Sooners football team|Oklahoma]]
+| home_team     = [[2019 Kansas State Wildcats football team|Kansas State]]
+| site_stadium  = [[Bill Snyder Family Stadium]]
+| site_cityst   = [[Manhattan, KS]]
+| tv            = no
+| score         = 41–48
+| attend        = 50,394
+| source        = <ref>{{cite web|title=Wildcats Hold Off No. 5 Oklahoma For Upset Victory, 48-41|url=https://www.kstatesports.com/news/2019/10/26/football-wildcats-hold-off-no-5-oklahoma-for-upset-victory-48-41|website=kstatesports.com|publisher=Kansas State University|date=October 26, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 26
+| time          = no
+| visiting_rank = 15
+| visiting_team = [[2019 Texas Longhorns football team|Texas]]
+| home_team     = [[2019 TCU Horned Frogs football team|TCU]]
+| site_stadium  = [[Amon G. Carter Stadium]]
+| site_cityst   = [[Fort Worth, TX]]
+| gamename      = [[TCU–Texas football rivalry|rivalry]]
+| tv            = no
+| score         = 27–37
+| attend        = 47,660
+| source        = <ref>{{cite web|title=TCU Picks Off No. 15 Texas, 37-27|url=https://gofrogs.com/news/2019/10/26/football-tcu-picks-off-no-15-texas-37-27|website=gofrogs.com|publisher=Texas Christian University|date=October 26, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 26
+| time          = no
+| visiting_team = [[2019 Oklahoma State Cowboys football team|Oklahoma State]]
+| home_rank     = 23
+| home_team     = [[2019 Iowa State Cyclones football team|Iowa State]]
+| site_stadium  = [[Jack Trice Stadium]]
+| site_cityst   = [[Ames, IA]]
+| tv            = no
+| score         = 34–27
+| attend        = 61,500
+| source        = <ref>{{cite web|title=Cowboys Upset No. 23 Iowa State in Ames|url=https://okstate.com/news/2019/10/26/football-cowboys-upset-no-23-iowa-state-34-27-on-the-road|website=okstate.com|publisher=Oklahoma State University–Stillwater|date=October 26, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 26
+| time          = no
+| visiting_rank = 24
+| visiting_team = [[2019 Arizona State Sun Devils football team|Arizona State]]
+| home_team     = [[2019 UCLA Bruins football team|UCLA]]
+| site_stadium  = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst   = [[Pasadena, CA]]
+| tv            = no
+| score         = 32–42
+| attend        = 39,811
+| source        = <ref>{{cite web|title=UCLA Football Defeats Arizona State, 42-32|url=https://uclabruins.com/news/2019/10/26/ucla-football-defeats-arizona-state-42-32|website=uclabruins.com|publisher=University of California, Los Angeles|date=October 26, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = October 31
+| time          = no
+| visiting_team = [[2019 Georgia Southern Eagles football team|Georgia Southern]]
+| home_rank     = 20
+| home_team     = [[2019 Appalachian State Mountaineers football team|Appalachian State]]
+| site_stadium  = [[Kidd Brewer Stadium]]
+| site_cityst   = [[Boone, NC]]
+| gamename      = [[Appalachian State–Georgia Southern football rivalry|Deeper Than Hate]]
+| tv            = no
+| score         = 24–21
+| attend        = 18,796
+| source        = <ref>{{cite web|last=Little|first=Chris|title=Eagles Upset No. 20 Appalachian State on Halloween Night, 24-21|url=https://gseagles.com/news/2019/11/1/football-eagles-upset-no-20-appalachian-state-on-halloween-night-24-21|website=gseagles.com|publisher=Georgia Southern University|date=November 1, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 9
+| time          = no
+| visiting_rank = 20
+| visiting_team = [[2019 Kansas State Wildcats football team|Kansas State]]
+| home_team     = [[2019 Texas Longhorns football team|Texas]]
+| site_stadium  = [[Darrell K Royal–Texas Memorial Stadium]]
+| site_cityst   = [[Austin, TX]]
+| tv            = no
+| score         = 24–27
+| attend        = 97,833
+| source        = <ref>{{cite web|title=Football outlasts No. 16/20 Kansas State|url=https://texaslonghorns.com/news/2019/11/9/football-outlasts-no-16-20-kansas-state|website=texaslonghorns.com|publisher=University of Texas at Austin|date=November 9, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 9
+| time          = no
+| visiting_rank = 22
+| visiting_team = [[2019 Wake Forest Demon Deacons football team|Wake Forest]]
+| home_team     = [[2019 Virginia Tech Hokies football team|Virginia Tech]]
+| site_stadium  = [[Lane Stadium]]
+| site_cityst   = [[Blacksburg, VA]]
+| tv            = no
+| score         = 17–36
+| attend        = 65,632
+| source        = <ref>{{cite web|title=Tech defense, big second half carry Hokies to upset of No. 22 Wake Forest|url=https://hokiesports.com/news/2019/11/9/tech-defense-big-second-half-carry-hokies-to-upset-of-no-22-wake-forest|website=hokiesports.com|publisher=Virginia Polytechnic Institute and State University|date=November 9, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 16
+| time          = no
+| visiting_rank = 22
+| visiting_team = [[2019 Texas Longhorns football team|Texas]]
+| home_team     = [[2019 Iowa State Cyclones football team|Iowa State]]
+| site_stadium  = [[Jack Trice Stadium]]
+| site_cityst   = [[Ames, IA]]
+| tv            = no
+| score         = 21–23
+| attend        = 58,946
+| source        = <ref>{{cite web|title=Assalley's Game-Winner Lifts Cyclones Past Texas, 23-21|url=https://cyclones.com/news/2019/11/16/football-assalleys-game-winner-lifts-cyclones-past-texas-23-21|website=cyclones.com|publisher=Iowa State University of Science and Technology|date=November 16, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 23
+| time          = no
+| visiting_rank = 6
+| visiting_team = [[2019 Oregon Ducks football team|Oregon]]
+| home_team     = [[2019 Arizona State Sun Devils football team|Arizona State]]
+| site_stadium  = [[Sun Devil Stadium]]
+| site_cityst   = [[Tempe, AZ]]
+| tv            = no
+| score         = 28–31
+| attend        = 51,875
+| source        = <ref>{{cite web|title=Football Upsets No. 6 Oregon, 31-28|url=https://thesundevils.com/news/2019/11/24/football-upsets-no-6-oregon-31-28|website=thesundevils.com|publisher=Arizona State University|date=November 24, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 23
+| time          = no
+| visiting_rank = 21
+| visiting_team = [[2019 SMU Mustangs football team|SMU]]
+| home_team     = [[2019 Navy Midshipmen football team|Navy]]
+| site_stadium  = [[Navy–Marine Corps Memorial Stadium]]
+| site_cityst   = [[Annapolis, MD]]
+| gamename      = [[Gansz Trophy]]
+| tv            = no
+| score         = 28–35
+| attend        = 33,732
+| source        = <ref>{{cite web|title=Perry leads Navy past No. 21 SMU 35-28|url=https://navysports.com/news/2019/11/23/football-perry-leads-navy-past-no-21-smu-35-28.aspx|website=navysports.con|publisher=United States Naval Academy|date=November 23, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = November 29
+| time          = no
+| visiting_rank = 23
+| visiting_team = [[2019 Virginia Tech Hokies football team|Virginia Tech]]
+| home_team     = [[2019 Virginia Cavaliers football team|Virginia]]
+| site_stadium  = [[Scott Stadium]]
+| site_cityst   = [[Charlottesville, VA]]
+| gamename      = [[Virginia–Virginia Tech football rivalry|Commonwealth Cup]]
+| tv            = no
+| score         = 30–39
+| attend        = 52,619
+| source        = <ref>{{cite web|title=Virginia Wins ACC Coastal Title|url=https://virginiasports.com/news/2019/11/29/football-virginia-wins-acc-coastal-title|website=virginiasports.com|publisher=University of Virginia|date=November 29, 2019|access-date=September 12, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]] released prior to the game
+}}
+
+===Postseason upsets===
+This section lists unranked teams that defeated [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]]-ranked teams during the [[2019–20 NCAA football bowl games]].
+
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 21
+| time          = no
+| visiting_rank = 18
+| visiting_team = [[2019 Boise State Broncos football team|Boise State]]
+| home_team     = [[2019 Washington Huskies football team|Washington]]
+| site_stadium  = [[Sam Boyd Stadium]]
+| site_cityst   = [[Whitney, NV]]
+| gamename      = [[2019 Las Vegas Bowl|Las Vegas Bowl]]
+| tv            = no
+| score         = 7–38
+| attend        = 34,197
+| source        = <ref>{{cite web|title=UW Beats Broncos In Las Vegas Bowl, Petersen's Finale|url=https://gohuskies.com/news/2019/12/21/football-huskies-beat-broncos-in-las-vegas-bowl-petersens-finale|website=gohuskies.com|publisher=University of Washington|date=December 21, 2019|access-date=September 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 27
+| time          = no
+| visiting_rank = 25
+| visiting_team = [[2019 Oklahoma State Cowboys football team|Oklahoma State]]
+| home_team     = [[2019 Texas A&M Aggies football team|Texas A&M]]
+| site_stadium  = [[NRG Stadium]]
+| site_cityst   = [[Houston]], TX
+| gamename      = [[2019 Texas Bowl|Texas Bowl]]
+| tv            = no
+| score         = 21–24
+| attend        = 68,415
+| source        = <ref>{{cite web|title=Aggies Win Texas Bowl, 24-21|url=https://12thman.com/news/2019/12/27/aggies-win-texas-bowl-24-21|website=12thman.com|publisher=Texas A&M University|date=December 27, 2019|access-date=September 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = December 31
+| time          = no
+| visiting_rank = 12
+| visiting_team = [[2019 Utah Utes football team|Utah]]
+| home_team     = [[2019 Texas Longhorns football team|Texas]]
+| site_stadium  = [[Alamodome]]
+| site_cityst   = [[San Antonio]], TX
+| gamename      = [[2019 Alamo Bowl|Alamo Bowl]]
+| tv            = no
+| score         = 10–38
+| attend        = 60,147
+| source        = <ref>{{cite web|title=Football wins Valero Alamo Bowl, 38-10, over No. 11 Utah|url=https://texaslonghorns.com/news/2019/12/31/football-wins-valero-alamo-bowl-38-10-over-no-11-utah|website=texaslonghorns.com|publisher=University of Texas at Austin|date=December 31, 2019|access-date=September 15, 2026}}</ref>
+}}
+{{CFB Conference Schedule End
+| poll          = [[2019 NCAA Division I FBS football rankings#AP Poll|AP poll]] released on December 8
+}}
+
+==FCS team wins over FBS teams==
+''Italics'' denotes FCS teams.
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 29
+| time          = no
+| visiting_team = ''[[2019 Central Arkansas Bears football team|Central Arkansas]]''
+| home_team     = [[2019 Western Kentucky Hilltoppers football team|Western Kentucky]]
+| site_stadium  = [[Houchens Industries–L. T. Smith Stadium]]
+| site_cityst   = [[Bowling Green, Kentucky]]
+| tv            = no
+| score         = 35–28
+| attend        = 17,120
+| source        = <ref name="upset">{{cite web|title=FCS wins vs. FBS teams: All-time victories, upsets, wins vs. ranked teams|url=https://www.ncaa.com/news/football/article/fcs-wins-vs-fbs-teams-all-time-victories-upsets|website=NCAA.com|date=September 7, 2025|access-date=October 2, 2025}}</ref><ref>{{cite web|title=BEARS DOMINATE FOURTH QUARTER IN 35-28 WIN|url=https://ucasports.com/news/2019/8/29/football-bears-dominate-fourth-quarter-in-35-28-win.aspx|website=ucasports.com|date=August 29, 2019|access-date=November 29, 2025}}</ref><ref>{{cite web|title=Football Drops Season Opener to Central Arkansas, 35-28|url=https://wkusports.com/news/2019/8/29/football-drops-season-opener-to-central-arkansas-35-28|website=wkusports.com|date=August 29, 2019|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 7
+| time          = no
+| visiting_team = ''[[2019 Southern Illinois Salukis football team|Southern Illinois]]''
+| home_team     = [[2019 UMass Minutemen football team|UMass]]
+| site_stadium  = [[Warren McGuirk Alumni Stadium]]
+| site_cityst   = [[Amherst, Massachusetts]]
+| tv            = no
+| score         = 45–20
+| attend        = 10,524
+| source        = <ref name="upset"/><ref>{{cite web|title=Salukis upset FBS UMass, 45-20|url=https://siusalukis.com/news/2019/9/7/football-salukis-upset-fbs-umass-45-13|website=siusalukis.com|date=September 7, 2019|access-date=November 29, 2025}}</ref><ref>{{cite web|title=UMass Football Drops Home Opener To Southern Illinois|url=https://umassathletics.com/news/2019/9/7/umass-football-drops-home-opener-to-southern-illinois|website=umassathletics.com|date=September 7, 2019|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 14
+| time          = no
+| visiting_team = ''[[2019 The Citadel Bulldogs football team|The Citadel]]''
+| home_team     = [[2019 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| site_stadium  = [[Bobby Dodd Stadium]]
+| site_cityst   = [[Atlanta]], Georgia
+| tv            = no
+| score         = 27–24
+| overtime      = OT
+| attend        = 42,871
+| source        = <ref name="upset"/><ref>{{cite web|title='Dogs Knock Off Georgia Tech on Godek Field Goal|url=https://citadelsports.com/news/2019/9/14/football-dogs-knock-off-georgia-tech-on-godek-field-goal.aspx|website=citadelsports.com|date=September 14, 2019|access-date=November 29, 2025}}</ref><ref>{{cite web|title=Jackets Fall in OT to the Citadel|url=https://theacc.com/news/2019/9/14/football-jackets-fall-in-ot-to-the-citadel.aspx|website=theacc.com|date=September 14, 2019|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule End}}
+
+==Conference standings==
+{| cellpadding="5"
+|valign="top" width=25em|{{2019 American Athletic Conference football standings}}
+|valign="top" width=25em|{{2019 Atlantic Coast Conference football standings}}
+|valign="top" width=25em|{{2019 Big Ten Conference football standings}}
+|-
+|valign="top" width=25em|{{2019 Big 12 Conference football standings}}
+|valign="top" width=25em|{{2019 Conference USA football standings}}
+|valign="top" width=25em|{{2019 Mid-American Conference football standings}}
+|-
+|valign="top" width=25em|{{2019 Mountain West Conference football standings}}
+|valign="top" width=25em|{{2019 Pac-12 Conference football standings}}
+|valign="top" width=25em|{{2019 Southeastern Conference football standings}}
+|-
+|valign="top" width=25em|{{2019 Sun Belt Conference football standings}}
+|valign="top" width=25em|{{2019 NCAA Division I FBS independents football records}}
+|}
+
+==Conference summaries==
+{| class="wikitable" style="font-size:90%"
+!Conference
+!Champion
+!Runner-up
+!Score
+!<small>Offensive Player of the Year</small>
+!<small>Defensive Player of the Year</small>
+!<small>Coach of the Year</small>
+|-
+| [[2019 ACC Championship Game|ACC]]
+| '''[[2019 Clemson Tigers football team|Clemson]] <sup>CFP</sup>''' (Atlantic)
+| [[2019 Virginia Cavaliers football team|Virginia]] (Coastal)
+| 62–17
+| [[Travis Etienne]], RB, Clemson<ref name="ACC POY">{{cite press release|url=http://theacc.com/news/2019/12/3/athlete-awards-clemsons-etienne-repeats-as-acc-player-of-the-year.aspx |title=Clemson's Etienne and Simmons Earn ACC Player of the Year Honors |publisher=Atlantic Coast Conference |date=December 3, 2019 |access-date=December 7, 2019}}</ref>
+| [[Isaiah Simmons]], LB, Clemson<ref name="ACC POY"/>
+| [[Scott Satterfield]], [[2019 Louisville Cardinals football team|Louisville]]<ref>{{cite press release|url=http://theacc.com/news/2019/12/3/athlete-awards-louisvilles-satterfield-voted-acc-coach-of-the-year.aspx |title=Louisville's Satterfield Voted ACC Coach of the Year |publisher=Atlantic Coast Conference |date=December 3, 2019 |access-date=December 7, 2019}}</ref>
+|-
+| [[2019 American Athletic Conference Football Championship Game|American]]
+| '''[[2019 Memphis Tigers football team|Memphis]]''' (West)
+| [[2019 Cincinnati Bearcats football team|Cincinnati]] (East)
+| 29–24
+| [[Malcolm Perry (American football)|Malcolm Perry]], QB, [[2019 Navy Midshipmen football team|Navy]]<ref name="American awards">{{cite press release|url=http://theamerican.org/news/2019/12/4/american-announces-2019-postseason-football-honors.aspx |title=American Announces 2019 Postseason Football Honors |publisher=American Athletic Conference |date=December 4, 2019 |access-date=December 7, 2019}}</ref>
+| [[Quincy Roche]], DE, [[2019 Temple Owls football team|Temple]]<ref name="American awards"/>
+| [[Ken Niumatalolo]], Navy<ref name="American awards"/>
+|-
+| [[2019 Big Ten Football Championship Game|Big Ten]]
+| '''[[2019 Ohio State Buckeyes football team|Ohio State]] <sup>CFP</sup>''' (East) 
+| [[2019 Wisconsin Badgers football team|Wisconsin]] (West)
+| 34–21
+| [[Justin Fields]], QB, Ohio State<ref>{{cite press release|url=https://bigten.org/news/2019/12/4/big-ten-announces-football-all-conference-teams-for-offense-and-select-individual-honors.aspx |archive-url=https://web.archive.org/web/20191205021615/https://bigten.org/news/2019/12/4/big-ten-announces-football-all-conference-teams-for-offense-and-select-individual-honors.aspx |url-status=dead |archive-date=December 5, 2019 |title=Big Ten Announces Football All-Conference Teams for Offense and Select Individual Honors |publisher=Big Ten Conference |date=December 4, 2019 |access-date=December 7, 2019}}</ref>
+| [[Chase Young]], DE, Ohio State<ref name="B1G DPOY">{{cite press release|url=https://bigten.org/news/2019/12/3/big-ten-announces-football-all-conference-teams-for-defense-and-special-teams-and-select-individual-honors.aspx |archive-url=https://web.archive.org/web/20191204022652/https://bigten.org/news/2019/12/3/big-ten-announces-football-all-conference-teams-for-defense-and-special-teams-and-select-individual-honors.aspx |url-status=dead |archive-date=December 4, 2019 |title=Big Ten Announces Football All-Conference Teams for Defense and Special Teams and Select Individual Honors |publisher=Big Ten Conference |date=December 3, 2019 |access-date=December 7, 2019}}</ref>
+| [[Ryan Day]] (media), Ohio State <br> [[P. J. Fleck]] (coaches), [[2019 Minnesota Golden Gophers football team|Minnesota]]<ref name="B1G DPOY"/>
+|-
+| [[2019 Big 12 Championship Game|Big 12]]
+| '''[[2019 Oklahoma Sooners football team|Oklahoma]] <sup>CFP</sup>'''
+| [[2019 Baylor Bears football team|Baylor]]
+| 30–23 (OT)
+| [[Chuba Hubbard]], RB, [[2019 Oklahoma State Cowboys football team|Oklahoma State]]<ref name="B12 awards">{{cite press release|url=https://big12sports.com/news/2019/12/4/2019-all-big-12-football-awards-announced.aspx |title=All-Big 12 Football Awards Announced |publisher=Big 12 Conference |date=December 4, 2019 |access-date=December 7, 2019}}</ref> 
+| James Lynch, DL, Baylor<ref name="B12 awards"/>
+| [[Matt Rhule]], Baylor<ref name="B12 awards"/>
+|-
+| [[2019 Conference USA Football Championship Game|C-USA]]
+| '''[[2019 Florida Atlantic Owls football team|Florida Atlantic]]''' (East)
+| [[2019 UAB Blazers football team|UAB]] (West)
+| 49–6
+| [[J'Mar Smith]], QB, [[2019 Louisiana Tech Bulldogs football team|Louisiana Tech]]
+| DeAngelo Malone, DL, [[2019 Western Kentucky Hilltoppers football team|WKU]]
+| [[Tyson Helton]], WKU
+|-
+| [[2019 MAC Championship Game|MAC]] 
+| '''[[2019 Miami RedHawks football team|Miami (OH)]]''' (East) 
+| [[2019 Central Michigan Chippewas football team|Central Michigan]] (West)
+| 26–21
+| [[LeVante Bellamy]], RB, [[2019 Western Michigan Broncos football team|Western Michigan]]
+| Treshaun Hayward, LB, Western Michigan
+| [[Jim McElwain]], Central Michigan
+|-
+|[[2019 Mountain West Conference Football Championship Game|MW]]
+|'''[[2019 Boise State Broncos football team|Boise State]]''' (Mountain)
+|[[2019 Hawaii Rainbow Warriors football team|Hawaii]] (West)
+| 31–10
+| [[Josh Love]], QB, [[2019 San Jose State Spartans football team|San Jose State]]
+| Curtis Weaver, DE, Boise State
+| [[Nick Rolovich]], Hawaii
+|-
+| [[2019 Pac-12 Football Championship Game|Pac-12]]
+| '''[[2019 Oregon Ducks football team|Oregon]]''' (North)
+| [[2019 Utah Utes football team|Utah]] (South)
+| 37–15
+| [[Zack Moss]], RB, Utah
+| [[Evan Weaver]], LB, [[2019 California Golden Bears football team|California]]
+| [[Kyle Whittingham]], Utah
+|-
+|[[2019 SEC Championship Game|SEC]]
+|'''[[2019 LSU Tigers football team|LSU]] <sup>CFP</sup>''' (West)
+| [[2019 Georgia Bulldogs football team|Georgia]] (East)
+| 37–10
+| [[Joe Burrow]], QB, LSU
+| [[Derrick Brown]], DE, [[2019 Auburn Tigers football team|Auburn]]
+| [[Ed Orgeron]], LSU
+|-
+| [[2019 Sun Belt Conference Football Championship Game|Sun Belt]]
+| '''[[2019 Appalachian State Mountaineers football team|Appalachian State]]''' (East)
+| [[2019 Louisiana Ragin' Cajuns football team|Louisiana]] (West)
+| 45–38
+| [[Darrynton Evans]], RB, Appalachian State
+| [[Akeem Davis-Gaither]], LB, Appalachian State
+| [[Billy Napier]], Louisiana
+|}
+
+<sup>'''CFP'''</sup> College Football Playoff participant
+
+==Postseason==
+===Bowl selections===
+{{Main|2019–20 NCAA football bowl games}}
+
+There were 39 team-competitive post-season bowl games, with two teams advancing to a 40th – the CFP National Championship game. Normally, a team is required to have a .500 minimum [[winning percentage]] during the regular season to become [[Bowl eligibility|bowl-eligible]] (six wins for an 11- or 12-game schedule, and seven wins for a 13-game schedule). If there are not enough winning teams to fulfill all open bowl slots, teams with losing records may be chosen to fill all 78 bowl slots. Additionally, on the rare occasion in which a conference champion does not meet eligibility requirements, they are usually still chosen for bowl games via [[Bids to college bowl games|tie-ins]] for their conference.
+
+====Bowl-eligible teams====
+*[[2019 Atlantic Coast Conference football season|ACC]] (10): [[2019 Boston College Eagles football team|Boston College]], [[2019 Clemson Tigers football team|Clemson]], [[2019 Florida State Seminoles football team|Florida State]], [[2019 Louisville Cardinals football team|Louisville]], [[2019 Miami Hurricanes football team|Miami (FL)]], [[2019 North Carolina Tar Heels football team|North Carolina]], [[2019 Pittsburgh Panthers football team|Pittsburgh]], [[2019 Virginia Cavaliers football team|Virginia]], [[2019 Virginia Tech Hokies football team|Virginia Tech]], [[2019 Wake Forest Demon Deacons football team|Wake Forest]]
+*[[2019 American Athletic Conference football season|American]] (7): [[2019 Cincinnati Bearcats football team|Cincinnati]], [[2019 Memphis Tigers football team|Memphis]], [[2019 Navy Midshipmen football team|Navy]], [[2019 SMU Mustangs football team|SMU]], [[2019 Temple Owls football team|Temple]], [[2019 Tulane Green Wave football team|Tulane]], [[2019 UCF Knights football team|UCF]]
+*[[2019 Big Ten Conference football season|Big Ten]] (9): [[2019 Illinois Fighting Illini football team|Illinois]], [[2019 Indiana Hoosiers football team|Indiana]], [[2019 Iowa Hawkeyes football team|Iowa]], [[2019 Michigan Wolverines football team|Michigan]], [[2019 Michigan State Spartans football team|Michigan State]], [[2019 Minnesota Golden Gophers football team|Minnesota]], [[2019 Ohio State Buckeyes football team|Ohio State]], [[2019 Penn State Nittany Lions football team|Penn State]], [[2019 Wisconsin Badgers football team|Wisconsin]]
+*[[2019 Big 12 Conference football season|Big 12]] (6): [[2019 Baylor Bears football team|Baylor]], [[2019 Iowa State Cyclones football team|Iowa State]], [[2019 Kansas State Wildcats football team|Kansas State]], [[2019 Oklahoma Sooners football team|Oklahoma]], [[2019 Oklahoma State Cowboys football team|Oklahoma State]], [[2019 Texas Longhorns football team|Texas]]
+*[[2019 Conference USA football season|C-USA]] (8): [[2019 Charlotte 49ers football team|Charlotte]], [[2019 Florida Atlantic Owls football team|Florida Atlantic]], [[2019 FIU Panthers football team|FIU]], [[2019 Louisiana Tech Bulldogs football team|Louisiana Tech]], [[2019 Marshall Thundering Herd football team|Marshall]], [[2019 Southern Miss Golden Eagles football team|Southern Miss]], [[2019 UAB Blazers football team|UAB]], [[2019 Western Kentucky Hilltoppers football team|Western Kentucky]]
+*[[2019 Mid-American Conference football season|MAC]] (8): [[2019 Buffalo Bulls football team|Buffalo]], [[2019 Central Michigan Chippewas football team|Central Michigan]], [[2019 Eastern Michigan Eagles football team|Eastern Michigan]], [[2019 Kent State Golden Flashes football team|Kent State]], [[2019 Miami RedHawks football team|Miami (OH)]], [[2019 Ohio Bobcats football team|Ohio]], [[2019 Toledo Rockets football team|Toledo]]*, [[2019 Western Michigan Broncos football team|Western Michigan]]
+*[[2019 Mountain West Conference football season|Mountain West]] (7): [[2019 Air Force Falcons football team|Air Force]], [[2019 Boise State Broncos football team|Boise State]], [[2019 Hawaii Rainbow Warriors football team|Hawaii]], [[2019 Nevada Wolf Pack football team|Nevada]], [[2019 San Diego State Aztecs football team|San Diego State]], [[2019 Utah State Aggies football team|Utah State]], [[2019 Wyoming Cowboys football team|Wyoming]]
+*[[2019 Pac-12 Conference football season|Pac-12]] (7): [[2019 Arizona State Sun Devils football team|Arizona State]], [[2019 California Golden Bears football team|California]], [[2019 Oregon Ducks football team|Oregon]], [[2019 USC Trojans football team|USC]], [[2019 Utah Utes football team|Utah]], [[2019 Washington Huskies football team|Washington]], [[2019 Washington State Cougars football team|Washington State]]
+*[[2019 Southeastern Conference football season|SEC]] (9): [[2019 Alabama Crimson Tide football team|Alabama]], [[2019 Auburn Tigers football team|Auburn]], [[2019 Florida Gators football team|Florida]], [[2019 Georgia Bulldogs football team|Georgia]], [[2019 Kentucky Wildcats football team|Kentucky]], [[2019 LSU Tigers football team|LSU]], [[2019 Mississippi State Bulldogs football team|Mississippi State]], [[2019 Tennessee Volunteers football team|Tennessee]], [[2019 Texas A&M Aggies football team|Texas A&M]]
+*[[2019 Sun Belt Conference football season|Sun Belt]] (5): [[2019 Appalachian State Mountaineers football team|Appalachian State]], [[2019 Arkansas State Red Wolves football team|Arkansas State]], [[2019 Georgia Southern Eagles football team|Georgia Southern]], [[2019 Georgia State Panthers football team|Georgia State]], [[2019 Louisiana Ragin' Cajuns football team|Louisiana]]
+*[[NCAA Division I FBS independent schools|Independent]] (3): [[2019 BYU Cougars football team|BYU]], [[2019 Liberty Flames football team|Liberty]], [[2019 Notre Dame Fighting Irish football team|Notre Dame]]
+Number of bowl berths available: 78<br>Number of bowl-eligible teams: 79
+
+====Bowl-eligible teams that were not invited====
+*[[2018 Mid-American Conference football season|MAC]] (1): [[2019 Toledo Rockets football team|Toledo]] (6–6)
+
+====Bowl-ineligible teams====
+*[[2019 Atlantic Coast Conference football season|ACC]] (4): [[2019 Duke Blue Devils football team|Duke]], [[2019 Georgia Tech Yellow Jackets football team|Georgia Tech]], [[2019 NC State Wolfpack football team|NC State]], [[2019 Syracuse Orange football team|Syracuse]]
+*[[2019 American Athletic Conference football season|American]] (5): [[2019 East Carolina Pirates football team|East Carolina]], [[2019 Houston Cougars football team|Houston]], [[2019 South Florida Bulls football team|South Florida]], [[2019 Tulsa Golden Hurricane football team|Tulsa]], [[2019 UConn Huskies football team|UConn]]
+*[[2019 Big Ten Conference football season|Big Ten]] (5): [[2019 Maryland Terrapins football team|Maryland]], [[2019 Nebraska Cornhuskers football team|Nebraska]], [[2019 Northwestern Wildcats football team|Northwestern]], [[2019 Purdue Boilermakers football team|Purdue]], [[2019 Rutgers Scarlet Knights football team|Rutgers]]
+*[[2019 Big 12 Conference football season|Big 12]] (4): [[2019 Kansas Jayhawks football team|Kansas]], [[2019 TCU Horned Frogs football team|TCU]], [[2019 Texas Tech Red Raiders football team|Texas Tech]], [[2019 West Virginia Mountaineers football team|West Virginia]]
+*[[2019 Conference USA football season|C-USA]] (6): [[2019 Middle Tennessee Blue Raiders football team|Middle Tennessee]], [[2019 North Texas Mean Green football team|North Texas]], [[2019 Old Dominion Monarchs football team|Old Dominion]], [[2019 Rice Owls football team|Rice]], [[2019 UTEP Miners football team|UTEP]], [[2019 UTSA Roadrunners football team|UTSA]]
+*[[2019 Mid-American Conference football season|MAC]] (4): [[2019 Akron Zips football team|Akron]], [[2019 Ball State Cardinals football team|Ball State]], [[2019 Bowling Green Falcons football team|Bowling Green]], [[2019 Northern Illinois Huskies football team|Northern Illinois]]
+*[[2019 Mountain West Conference football season|Mountain West]] (5): [[2019 Colorado State Rams football team|Colorado State]], [[2019 Fresno State Bulldogs football team|Fresno State]], [[2019 New Mexico Lobos football team|New Mexico]], [[2019 San Jose State Spartans football team|San Jose State]], [[2019 UNLV Rebels football team|UNLV]]
+*[[2019 Pac-12 Conference football season|Pac-12]] (5): [[2019 Arizona Wildcats football team|Arizona]], [[2019 Colorado Buffaloes football team|Colorado]], [[2019 Oregon State Beavers football team|Oregon State]], [[2019 Stanford Cardinal football team|Stanford]], [[2019 UCLA Bruins football team|UCLA]]
+*[[2019 Southeastern Conference football season|SEC]] (5): [[2019 Arkansas Razorbacks football team|Arkansas]], [[2019 Missouri Tigers football team|Missouri]],{{efn|In January 2019, Missouri's football program received a one-season postseason ban, due to misconduct by a tutor in completing coursework for student-athletes.<ref>{{cite web |last1=Myerberg |first1=Paul |title=NCAA hits Missouri football, other sports with postseason ban for academic misconduct |url=https://www.usatoday.com/story/sports/ncaaf/sec/2019/01/31/missouri-football-hit-ncaa-postseason-ban-academic-misconduct/2732331002/ |website=USA TODAY |access-date=June 20, 2019 |language=en |date=January 31, 2019}}</ref> Missouri appealed the bowl ban but the NCAA upheld the decision shortly before Missouri's sixth win.<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/28168998/missouri-bowl-ban-2019-season-upheld-appeals-committee|title=Missouri's bowl ban for 2019 season upheld by appeals committee|date=November 26, 2019|first1=Mark|last1=Schlabach|first2=Adam|last2=Rittenberg|website=ESPN.com}}</ref>}} [[2019 Ole Miss Rebels football team|Ole Miss]], [[2019 South Carolina Gamecocks football team|South Carolina]], [[2019 Vanderbilt Commodores football team|Vanderbilt]]
+*[[2019 Sun Belt Conference football season|Sun Belt]] (5): [[2019 Coastal Carolina Chanticleers football team|Coastal Carolina]], [[2019 Louisiana–Monroe Warhawks football team|Louisiana-Monroe]], [[2019 South Alabama Jaguars football team|South Alabama]], [[2019 Texas State Bobcats football team|Texas State]], [[2019 Troy Trojans football team|Troy]]
+*[[NCAA Division I FBS independent schools|Independent]] (3): [[2019 Army Black Knights football team|Army]], [[2019 New Mexico State Aggies football team|New Mexico State]], [[2019 UMass Minutemen football team|UMass]]
+
+Number of bowl-ineligible teams: 51
+
+===College Football Playoff===
+{{2020 College Football Playoff}}
+
+===Conference performance in bowl games===
+
+{| class="wikitable sortable" style=text-align:center
+! Conference !! Total games !! Wins !! Losses !! Pct.
+|-
+| SEC || 10 || 8 || 2 || {{Winning percentage|8|2}}
+|-
+| Independents || 3 || 2 || 1 || {{Winning percentage|2|1}}
+|-
+| Sun Belt || 5 || 3 || 2 || {{Winning percentage|3|2}}
+|-
+| The American || 7 || 4 || 3 || {{Winning percentage|4|3}}
+|-
+| MW || 7 || 4 || 3 || {{Winning percentage|4|3}}
+|-
+| Pac-12 || 7 || 4 || 3 || {{Winning percentage|4|3}}
+|-
+| Big Ten || 9 || 4 || 5 || {{Winning percentage|4|5}}
+|-
+| MAC || 7 || 3 || 4 || {{Winning percentage|3|4}}
+|-
+| ACC || 11 || 4 || 7 || {{Winning percentage|4|7}}
+|-
+| C-USA || 8 || 3 || 5 || {{Winning percentage|3|5}}
+|-
+| Big 12 || 6 || 1 || 5 || {{Winning percentage|1|5}}
+|}
+
+==Awards and honors==
+
+===Heisman Trophy voting===
+''The [[Heisman Trophy]] is given to the year's most outstanding player''.<ref>{{cite web|title=Burrow Becomes LSU's Second Heisman Trophy Winner|url=https://lsusports.net/news/2019/12/14/football-burrow-becomes-lsus-second-heisman-trophy-winner|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 14, 2019|access-date=September 15, 2026}}</ref>
+
+{| class="wikitable"
+! Player !! School !! Position !! 1st !! 2nd !! 3rd !! Total
+|-
+| '''[[Joe Burrow]]''' || '''[[2019 LSU Tigers football team|LSU]]''' || '''QB''' || '''841''' || '''41''' || '''3''' || '''2,608'''
+|-
+| [[Jalen Hurts]] || [[2019 Oklahoma Sooners football team|Oklahoma]] || QB || 12 || 231 || 264 || 762
+|-
+| [[Justin Fields]] || [[2019 Ohio State Buckeyes football team|Ohio State]] || QB || 6 || 271 || 187 || 747
+|-
+| [[Chase Young]] || Ohio State || DE || 20 || 205 || 173 || 643
+|-
+| [[Jonathan Taylor (American football)|Jonathan Taylor]] || [[2019 Wisconsin Badgers football team|Wisconsin]] || RB || 6 || 44 || 83 || 189
+|-
+| [[J. K. Dobbins]] || Ohio State || RB || 2 || 36 || 36 || 114
+|-
+| [[Trevor Lawrence]] || [[2019 Clemson Tigers football team|Clemson]] || QB || 3 || 25 || 29 || 88
+|-
+| [[Chuba Hubbard]] || [[2019 Oklahoma State Cowboys football team|Oklahoma State]] || RB || 0 || 11 || 46 || 68
+|-
+| [[Travis Etienne]] || Clemson || RB || 0 || 7 || 11 || 25
+|-
+| [[Tua Tagovailoa]] || [[2019 Alabama Crimson Tide football team|Alabama]] || QB || 1 || 4 || 13 || 24
+|}
+
+===Other overall===
+* [[Associated Press College Football Player of the Year Award|AP Player of the Year]]: Joe Burrow, QB, LSU<ref>{{cite web|title=Burrow Adds AP National Player of the Year Honor|url=https://lsusports.net/news/2019/12/12/football-burrow-adds-ap-offensive-player-of-the-year-honors|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Lombardi Award]] (top player): Joe Burrow, QB, LSU
+* [[Maxwell Award]] (top player): Joe Burrow, QB, LSU<ref name="2019LSUHDAW">{{cite web|title=Burrow, Delpit, Chase, Orgeron Sweep National Awards|url=https://lsusports.net/news/2019/12/12/football-live-burrow-wins-national-awards-in-atlanta|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Sporting News College Football Player of the Year|SN Player of the Year]]: Joe Burrow, LSU
+* [[Walter Camp Award]] (top player): Joe Burrow, QB, LSU<ref>{{cite web|title=Burrow Named Walter Camp Player of the Year|url=https://lsusports.net/news/2019/12/12/football-burrow-named-walter-camp-player-of-the-year|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+
+===Special overall===
+* [[Burlsworth Trophy]] (top player who began as walk-on): [[Kenny Willekes]], DE, [[2019 Michigan State Spartans football team|Michigan State]]<ref>{{cite web|title=Kenny Willekes Wins Burlsworth Trophy|url=https://msuspartans.com/news/2019/12/9/football-kenny-willekes-wins-burlsworth-trophy|website=msuspartans.com|publisher=Michigan State University|date=December 9, 2019|access-date=September 15, 2026}}</ref>
+* [[Paul Hornung Award]] (most versatile player): [[Lynn Bowden|Lynn Bowden Jr.]], WR/RS/QB, [[2019 Kentucky Wildcats football team|Kentucky]]<ref>{{cite web|last=Lax|first=Susan|title=Lynn Bowden Jr. Named 2019 Paul Hornung Winner|url=https://ukathletics.com/news/2019/12/11/football-lynn-bowden-jr-named-2019-paul-hornung-winner/|website=ukathletics.com|publisher=University of Kentucky|date=December 11, 2019|access-date=September 15, 2026}}</ref>
+* [[Jon Cornish Trophy]] (top Canadian player): [[Chuba Hubbard]], RB, [[2019 Oklahoma State Cowboys football team|Oklahoma State]]<ref>{{cite web|title=Chuba Hubbard Wins Cornish Trophy|url=https://okstate.com/news/2020/5/6/football-chuba-hubbard-wins-cornish-trophy|website=okstate.com|publisher=Oklahoma State University–Stillwater|date=May 6, 2020|access-date=September 15, 2026}}</ref>
+* [[William V. Campbell Trophy]] ("academic Heisman"): [[Justin Herbert]], QB, [[2019 Oregon Ducks football team|Oregon]]<ref>{{cite web|last=Moseley|first=Rob|title=Herbert Awarded Campbell Trophy|url=https://goducks.com/news/2019/12/10/football-herbert-awarded-campbell-trophy|website=goducks.com|publisher=University of Oregon|date=December 10, 2019|access-date=September 15, 2026}}</ref>
+* [[Wuerffel Trophy]] (humanitarian-athlete): [[Jon Wassink]], QB, [[2019 Western Michigan Broncos football team|Western Michigan]]<ref>{{cite web|title=Wassink Named Wuerffel Trophy Recipient|url=https://wmubroncos.com/news/2019/12/10/football-wassink-named-wuerffel-trophy-recipient.aspx|website=wmubroncos.com|publisher=Western Michigan University|date=December 10, 2019|access-date=September 15, 2026}}</ref><ref>{{cite press release|url=https://www.wuerffeltrophy.org/post/jon-wassink-of-western-michigan-selected-as-2019-wuerffel-trophy-recipient|title=Jon Wassink of Western Michigan Selected as 2019 Wuerffel Trophy Recipient|publisher=Wuerffel Trophy|date=December 10, 2019|access-date=December 10, 2019}}</ref>
+* [[List of Senior CLASS Award football winners|Senior CLASS Award]] (senior student-athlete): [[Derrick Brown]], DT, [[2019 Auburn Tigers football team|Auburn]]<ref>{{cite web|title=Derrick Brown wins 2019 Senior CLASS Award for FBS Football|url=https://auburntigers.com/news/2019/12/27/derrick-brown-wins-2019-senior-class-award-for-fbs-football|website=auburntigers.com|publisher=Auburn University|date=December 27, 2019|access-date=September 15, 2026}}</ref>
+
+===Offense===
+'''Quarterback'''
+
+* [[Davey O'Brien Award]]: Joe Burrow, LSU<ref name="2019LSUHDAW"/>
+* [[Johnny Unitas Golden Arm Award]] (senior/4th-year quarterback): Joe Burrow, LSU<ref>{{cite web|title=Burrow Named Winner of Unitas Golden Arm Award|url=https://lsusports.net/news/2019/12/4/football-burrow-named-winner-of-unitas-golden-arm-award|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 4, 2019|access-date=September 15, 2026}}</ref><ref>{{cite press release|url=http://www.goldenarmfoundation.com/joe-burrow-wins-johnny-unitas-golden-arm-award/|title=Joe Burrow Wins the Johnny Unitas Golden Arm Award®|publisher=Golden Arm Foundation|date=December 4, 2019|access-date=December 9, 2019}}</ref>
+* [[Manning Award]]: Joe Burrow, LSU<ref>{{cite web|title=Burrow Caps Season by Winning the Manning Award|url=https://lsusports.net/news/2020/01/29/football-burrow-caps-season-by-winning-the-manning-award|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=January 29, 2020|access-date=September 15, 2026}}</ref>
+
+'''Running back'''
+
+* [[Doak Walker Award]]: [[Jonathan Taylor (American football)|Jonathan Taylor]], [[2019 Wisconsin Badgers football team|Wisconsin]]
+
+'''Wide receiver'''
+
+* [[Fred Biletnikoff Award]]: [[Ja'Marr Chase]], LSU<ref name="2019LSUHDAW"/>
+
+'''Tight end'''
+
+* [[John Mackey Award]]: [[Harrison Bryant]], [[2019 Florida Atlantic Owls football team|Florida Atlantic]]<ref>{{cite web|title=Harrison Bryant Wins the John Mackey Award|url=https://fausports.com/news/2019/12/11/football-harrison-bryant-wins-the-john-mackey-award|website=fausports.com|publisher=Florida Atlantic University|date=December 11, 2019|access-date=September 15, 2026}}</ref>
+'''Lineman''':
+
+* [[Rimington Trophy]] (center): [[Tyler Biadasz]], Wisconsin
+*[[Outland Trophy]] (interior lineman): [[Penei Sewell]], OT, Oregon<ref>{{cite web|title=Sewell Wins Outland Trophy|url=https://goducks.com/news/2019/12/12/football-sewell-wins-outland-trophy|website=goducks.com|publisher=University of Oregon|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Joe Moore Award]] (offensive line unit): LSU<ref>{{cite web|title=Offensive Line Claims Joe Moore Award for Top Unit|url=https://lsusports.net/news/2019/12/19/football-offensive-line-claims-joe-moore-award-for-top-unit|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 19, 2019|access-date=September 15, 2026}}</ref>
+
+===Defense===
+* [[Bronko Nagurski Trophy]] (defensive player): [[Chase Young]], DE, Ohio State<ref>{{cite web|title=Chase Young Wins 2019 Bronko Nagurski Award|url=https://ohiostatebuckeyes.com/news/2019/12/9/chase-young-wins-2019-bronko-nagerski-award|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=December 9, 2019|access-date=September 15, 2026}}</ref>
+* [[Chuck Bednarik Award]] (defensive player): Chase Young, DE, Ohio State<ref>{{cite web|title=Chase Young Wins 2019 Chuck Bednarik Award|url=https://ohiostatebuckeyes.com/news/2019/12/12/chase-young-wins-2019-bednarik-award|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Lott Trophy]] (defensive impact): [[Derrick Brown]], DT, Auburn<ref>{{cite web|title=Auburn's Derrick Brown wins 2019 Lott IMPACT Trophy|url=https://auburntigers.com/news/2019/12/15/auburns-derrick-brown-wins-2019-lott-impact-trophy|website=auburntigers.com|publisher=Auburn University|date=December 15, 2019|access-date=September 15, 2026}}</ref>
+
+'''Defensive front'''
+
+* [[Dick Butkus Award]] (linebacker): [[Isaiah Simmons]], [[2019 Clemson Tigers football team|Clemson]]<ref>{{cite web|title=Simmons Wins 2019 Butkus Award|url=https://clemsontigers.com/news/2019/12/8/simmons-wins-2019-butkus-award|website=clemsontigers.com|publisher=Clemson University|date=December 8, 2019|access-date=September 15, 2026}}</ref>
+* [[Ted Hendricks Award]] (defensive end): Chase Young, Ohio State<ref>{{cite web|title=Chase Young is the 2019 Ted Hendricks Award Winner|url=https://ohiostatebuckeyes.com/news/2019/12/11/chase-young-is-the-2019-ted-hendricks-award-winner|website=ohiostatebuckeyes.com|publisher=The Ohio State University|date=December 11, 2019|access-date=September 15, 2026}}</ref>
+
+'''Defensive back'''
+
+*[[Jim Thorpe Award]]: [[Grant Delpit]], S, LSU<ref name="2019LSUHDAW"/>
+
+===Special teams===
+* [[Lou Groza Award]] (placekicker): [[Rodrigo Blankenship]], [[2019 Georgia Bulldogs football team|Georgia]]<ref>{{cite web|title=Blankenship Wins Lou Groza Award, Joins Thomas, Reed As All-Americans|url=https://georgiadogs.com/news/2019/12/12/football-rodrigo-blankenship-wins-lou-groza-award-joins-thomas-reed-as-all-americans|website=georgiadogs.com|publisher=University of Georgia|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Ray Guy Award]] (punter): [[Max Duffy]], Kentucky<ref>{{cite web|title=Max Duffy Named Ray Guy Award Winner|url=https://ukathletics.com/news/2019/12/12/football-max-duffy-named-ray-guy-award-winner/|website=ukathletics.com|publisher=University of Kentucky|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Jet Award]] (return specialist): [[Joe Reed (wide receiver)|Joe Reed]], [[2019 Virginia Cavaliers football team|Virginia]]<ref>{{cite web|title=Joe Reed Named Recipient of Jet Award as Nation's Top Return Specialist|url=https://virginiasports.com/news/2020/1/8/football-joe-reed-named-recipient-of-jet-award-as-nations-top-return-specialist.aspx|website=virginiasports.com|publisher=University of Virginia|date=January 8, 2020|access-date=September 15, 2026}}</ref>
+* [[Peter Mortell Holder of the Year Award|Peter Mortell Award]] (holder): Preston Brady, [[2019 Memphis Tigers football team|Memphis]]<ref>{{cite web|title=Brady Brings Mortell Award to Memphis|url=https://gotigersgo.com/news/2019/12/12/football-brady-brings-mortell-award-to-memphis|website=gotigersgo.com|publisher=University of Memphis|date=December 12, 2019|access-date=September 15, 2026}}</ref>
+* [[Patrick Mannelly Award]] (holder): [[John Shannon (long snapper)|John Shannon]], Notre Dame
+
+===Coaches===
+* [[AFCA Coach of the Year]]: [[Ed Orgeron]], LSU
+* [[Associated Press College Football Coach of the Year Award|AP Coach of the Year]]: Ed Orgeron, LSU
+* [[Bobby Dodd Coach of the Year Award|Bobby Dodd Coach of the Year]]: [[Kyle Whittingham]], [[2019 Utah Utes football team|Utah]]<ref>{{cite web|title=Whittingham Named Dodd Trophy Winner|url=https://utahutes.com/news/2019/12/27/football-whittingham-named-dodd-trophy-winner|website=utahutes.com|publisher=University of Utah|date=December 27, 2019|access-date=September 15, 2026}}</ref>
+* [[Eddie Robinson Coach of the Year Award|Eddie Robinson Coach of the Year]]: Ed Orgeron, LSU<ref>{{cite web|title=Orgeron Named Robinson Coach of the Year|url=https://lsusports.net/news/2019/12/20/football-orgeron-named-robinson-coach-of-the-year|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 20, 2019|access-date=September 15, 2026}}</ref>
+* [[George Munger Award|George Munger Collegiate Coach of the Year]]: Ed Orgeron, LSU<ref>{{cite web|title=Orgeron Named George Munger Coach of the Year|url=https://lsusports.net/news/2020/01/9/football-orgeron-named-george-munger-coach-of-the-year|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=January 9, 2020|access-date=September 15, 2026}}</ref>
+* [[Home Depot Coach of the Year]]: Ed Orgeron, LSU<ref name="2019LSUHDAW"/>
+* [[Paul "Bear" Bryant Award]]: Ed Orgeron, LSU
+* [[Sporting News College Football Coach of the Year|''Sporting News'' Coach of the Year]]: [[Matt Rhule]], [[2019 Baylor Bears football team|Baylor]]<ref>{{cite web|last=Hoover|first=John E.|title=Baylor's Matt Rhule is Sporting News' 2019 Coach of the Year|url=https://www.sportingnews.com/us/ncaa-football/news/baylor-matt-rhule-sporting-news-2019-coach-of-the-year/wvivvns5tjwv1e5asri0932k8|website=sportingnews.com|publisher=The Sporting News|date=January 7, 2020|access-date=September 15, 2026}}</ref>
+* [[Walter Camp Coach of the Year Award|Walter Camp Coach of the Year]]: Ed Orgeron, LSU
+
+====Assistants====
+* [[AFCA Coach of the Year#Assistant Coach of the Year Award|AFCA Assistant Coach of the Year]]: Mike Viti, FB, [[2019 Army Black Knights football team|Army]]<ref>{{cite press release|url=https://www.afca.com/afca-announces-2019-assistant-coach-of-the-year-award-winners/ |title=AFCA Announces 2019 Assistant Coach of the Year Award Winners |publisher=American Football Coaches Association |date=November 19, 2019 |access-date=December 16, 2019}}</ref>
+* [[Broyles Award]]: [[Joe Brady (American football coach)|Joe Brady]], passing game coordinator and wide receivers coach, LSU<ref>{{cite web|title=Brady Wins Broyles Award as Nation's Top Assistant|url=https://lsusports.net/news/2019/12/10/football-brady-wins-broyles-award|website=lsusports.net|publisher=Louisiana State University and Agricultural and Mechanical College|date=December 10, 2019|access-date=September 15, 2026}}</ref>
+
+===All-Americans===
+{{Main|2019 College Football All-America Team}}
+
+==Rankings==
+{{Main|2019 NCAA Division I FBS football rankings}}
+
+===CFB Playoff final rankings===
+
+On December 8, 2019, the College Football Playoff selection committee announced its final team rankings for the year.
+
+{| class="wikitable sortable"
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+| style="text-align:center" | 1 || [[2019 LSU Tigers football team|LSU]] ||align=center| 13–0 || [[2019 Southeastern Conference football season|SEC]] Champions || [[2019 Peach Bowl|Peach Bowl]]  (CFP Semifinal #1)
+|-
+| style="text-align:center" | 2 || [[2019 Ohio State Buckeyes football team|Ohio State]] || style="text-align:center" | 13–0 || [[2019 Big Ten Conference football season|Big Ten]] Champions || [[2019 Fiesta Bowl (December)|Fiesta Bowl]] (CFP Semifinal #2)
+|-
+| style="text-align:center" | 3 || [[2019 Clemson Tigers football team|Clemson]] || style="text-align:center" | 13–0 || [[2019 Atlantic Coast Conference football season|ACC]] Champions || Fiesta Bowl (CFP Semifinal #2)
+|-
+| style="text-align:center" | 4 || [[2019 Oklahoma Sooners football team|Oklahoma]] || style="text-align:center" | 12–1 || [[2019 Big 12 Conference football season|Big 12]] Champions || Peach Bowl (CFP Semifinal #1)
+|-
+| style="text-align:center" | 5 || [[2019 Georgia Bulldogs football team|Georgia]] || style="text-align:center" | 11–2 || [[2019 Southeastern Conference football season|SEC]] Runners-up || [[2020 Sugar Bowl|Sugar Bowl]]
+|-
+| style="text-align:center" | 6 || [[2019 Oregon Ducks football team|Oregon]] || style="text-align:center" | 11–2 || [[2019 Pac-12 Conference football season|Pac-12]] Champions || [[2020 Rose Bowl|Rose Bowl]]
+|-
+| style="text-align:center" | 7 || [[2019 Baylor Bears football team|Baylor]] || style="text-align:center" | 11–2 || [[2019 Big 12 Conference football season|Big 12]] Runners-up || Sugar Bowl
+|-
+| style="text-align:center" | 8 || [[2019 Wisconsin Badgers football team|Wisconsin]] || style="text-align:center" | 10–3 || [[2019 Big Ten Conference football season|Big Ten]] Runners-up || Rose Bowl
+|-
+| style="text-align:center" | 9 || [[2019 Florida Gators football team|Florida]] || style="text-align:center" | 10–2 || SEC East Division second place || [[2019 Orange Bowl|Orange Bowl]]
+|-
+| style="text-align:center" | 10 || [[2019 Penn State Nittany Lions football team|Penn State]] || style="text-align:center" | 10–2 || Big Ten East Division second place || [[2019 Cotton Bowl Classic|Cotton Bowl]]
+|-
+| style="text-align:center" | 11 || [[2019 Utah Utes football team|Utah]] || style="text-align:center" | 11–2 || Pac-12 Runners-up || [[2019 Alamo Bowl|Alamo Bowl]]
+|-
+| style="text-align:center" | 12 || [[2019 Auburn Tigers football team|Auburn]] || style="text-align:center" | 9–3 || SEC West Division third place || [[2020 Outback Bowl|Outback Bowl]]
+|-
+| style="text-align:center" | 13 || [[2019 Alabama Crimson Tide football team|Alabama]] || style="text-align:center" | 10–2  || SEC West Division second place || [[2020 Citrus Bowl|Citrus Bowl]]
+|-
+| style="text-align:center" | 14 || [[2019 Michigan Wolverines football team|Michigan]] || style="text-align:center" | 9–3 || Big Ten East Division third place || Citrus Bowl
+|-
+| style="text-align:center" | 15 || [[2019 Notre Dame Fighting Irish football team|Notre Dame]] || style="text-align:center" | 10–2  || Independent || [[2019 Camping World Bowl|Camping World Bowl]]
+|-
+| style="text-align:center" | 16 || [[2019 Iowa Hawkeyes football team|Iowa]] || style="text-align:center" | 9–3 || Big Ten West Division third place || [[2019 Holiday Bowl|Holiday Bowl]]
+|-
+| style="text-align:center" | 17 || [[2019 Memphis Tigers football team|Memphis]] || style="text-align:center" | 12–1 || [[2019 American Athletic Conference football season|American]] Champions ||  Cotton Bowl
+|-
+| style="text-align:center" | 18 || [[2019 Minnesota Golden Gophers football team|Minnesota]] || style="text-align:center" | 10–2 || Big Ten West Division co-champions || Outback Bowl
+|-
+| style="text-align:center" | 19 || [[2019 Boise State Broncos football team|Boise State]] || style="text-align:center" | 12–1 || [[2019 Mountain West Conference football season|Mountain West]] Champions || [[2019 Las Vegas Bowl|Las Vegas Bowl]]
+|-
+| style="text-align:center" | 20 || [[2019 Appalachian State Mountaineers football team|Appalachian State]] || style="text-align:center" | 12–1 || [[2019 Sun Belt Conference football season|Sun Belt]] Champions || [[2019 New Orleans Bowl|New Orleans Bowl]]
+|-
+| style="text-align:center" | 21 || [[2019 Cincinnati Bearcats football team|Cincinnati]] || style="text-align:center" | 10–3 || American Runners-up || [[2020 Birmingham Bowl|Birmingham Bowl]]
+|-
+| style="text-align:center" | 22 || [[2019 USC Trojans football team|USC]] || style="text-align:center" | 8–4 || Pac-12 South Division second place || Holiday Bowl
+|-
+| style="text-align:center" | 23 || [[2019 Navy Midshipmen football team|Navy]] || style="text-align:center" | 9–2 || American West Division co-champions || [[2019 Liberty Bowl|Liberty Bowl]]
+|-
+| style="text-align:center" | 24 || [[2019 Virginia Cavaliers football team|Virginia]] || style="text-align:center" | 9–4 || ACC Runners-up || Orange Bowl
+|-
+| style="text-align:center" | 25 || [[2019 Oklahoma State Cowboys football team|Oklahoma State]] || style="text-align:center" | 8–4 || Big 12 third place || [[2019 Texas Bowl|Texas Bowl]]
+|}<!--
+===Final rankings===
+-->
+
+==Coaching changes==
+===Preseason and in-season===
+This is restricted to coaching changes taking place on or after May 1, 2019, and includes any changes announced after a team's last regularly scheduled game but before its bowl game. For coaching changes that occurred earlier in 2019, see [[2018 NCAA Division I FBS football season#Coaching changes|2018 NCAA Division I FBS end-of-season coaching changes]].
+
+{| class="wikitable sortable"
+|-
+!Team
+!Outgoing coach
+!Date
+!Reason
+!Replacement
+|-
+| [[Rutgers Scarlet Knights football|Rutgers]]
+| {{sortname|Chris|Ash}}
+| {{dts|September 29, 2019}}
+| Fired
+| {{sortname|Nunzio|Campanile}} (Interim)
+|-
+| [[Florida State Seminoles football|Florida State]]
+| {{sortname|Willie|Taggart}}
+| {{dts|November 3, 2019}}
+| Fired
+| {{sortname|Odell|Haggins}} (Interim)
+|-
+| [[2019 Arkansas Razorbacks football team|Arkansas]]
+| {{sortname|Chad|Morris}}
+| {{dts|November 10, 2019}}
+| Fired
+| {{sortname|Barry|Lunney Jr.}} (Interim)
+|-
+| [[Boston College Eagles football|Boston College]]
+| {{sortname|Steve|Addazio}}
+| {{dts|December 1, 2019}}
+| Fired
+| {{sortname|Rich|Gunnell}} (Interim)
+|-
+| [[Washington Huskies football|Washington]]
+| [[Chris Petersen]]
+| December 2, 2019
+| Resigned (effective after Washington's bowl game)
+| [[Jimmy Lake]]
+|-
+| [[Florida Atlantic Owls football|Florida Atlantic]]
+| {{sortname|Lane|Kiffin}}
+| December 7, 2019
+| Hired by [[Ole Miss Rebels football|Ole Miss]]
+| {{sortname|Glenn|Spencer|dab=American football}} (bowl)
+|-
+| [[Memphis Tigers football|Memphis]]
+| {{sortname|Mike|Norvell}}
+| December 7, 2019
+| Hired by [[Florida State Seminoles football|Florida State]]
+| {{sortname|Ryan|Silverfield}}
+|}
+
+===End of season===
+This list includes coaching changes announced during the season that did not take effect until the end of the season.
+
+{| class="wikitable sortable"
+|-
+!Team
+!Outgoing coach
+!Date
+!Reason
+!Replacement
+|-
+| [[New Mexico Lobos football|New Mexico]]
+| [[Bob Davie (American football)|Bob Davie]]
+| November 25, 2019
+| Resigned
+| [[Danny Gonzales]]
+|-
+| [[UNLV Rebels football|UNLV]]
+| [[Tony Sanchez (American football)|Tony Sanchez]]
+| November 25, 2019
+| Resigned
+| [[Marcus Arroyo]]
+|-
+| [[Missouri Tigers football|Missouri]]
+| [[Barry Odom]]
+| November 30, 2019
+| Fired
+| [[Eliah Drinkwitz]]
+|-
+| [[Rutgers Scarlet Knights football|Rutgers]]
+| [[Nunzio Campanile]] {{small|(Interim)}}
+| December 1, 2019
+| Permanent replacement
+| [[Greg Schiano]]
+|-
+| [[UTSA Roadrunners football|UTSA]]
+| [[Frank Wilson (American football)|Frank Wilson]]
+| December 1, 2019
+| Fired
+| [[Jeff Traylor]]
+|-
+| [[South Florida Bulls football|South Florida]]
+| [[Charlie Strong]]
+| December 1, 2019
+| Fired
+| [[Jeff Scott]]
+|-
+| [[Ole Miss Rebels football|Ole Miss]]
+| [[Matt Luke (American football)|Matt Luke]]
+| December 1, 2019
+| Fired
+| [[Lane Kiffin]]
+|-
+| [[Old Dominion Monarchs football|Old Dominion]]
+| [[Bobby Wilder]]
+| December 2, 2019
+| Resigned 
+| [[Ricky Rahne]]
+|-
+|[[Colorado State football|Colorado State]]
+|[[Mike Bobo]]
+|December 4, 2019
+| Resigned
+| [[Steve Addazio]]
+|-
+|[[Fresno State Bulldogs football|Fresno State]]
+|[[Jeff Tedford]]
+|December 5, 2019
+|Resigned
+|[[Kalen DeBoer]]
+|-
+| [[Arkansas Razorbacks football|Arkansas]]
+| [[Barry Lunney Jr.]] {{small|(Interim)}}
+| December 7, 2019
+| Permanent replacement
+| [[Sam Pittman]]
+|-
+| [[Florida State Seminoles football|Florida State]]
+| [[Odell Haggins]] {{small|(Interim)}}
+| December 8, 2019
+| Permanent replacement 
+| [[Mike Norvell]]
+|-
+| [[Appalachian State Mountaineers football|Appalachian State]]
+| [[Eliah Drinkwitz]]
+| December 8, 2019
+| Hired by [[Missouri Tigers football|Missouri]]
+| [[Shawn Clark]]
+|-
+| [[Florida Atlantic Owls football|Florida Atlantic]]
+| [[Glenn Spencer (American football)|Glenn Spencer]] {{small|(Interim)}}
+| December 11, 2019
+| Permanent replacement
+| [[Willie Taggart]]
+|-
+| [[Boston College Eagles football|Boston College]]
+| [[Rich Gunnell]] {{small|(Interim)}}
+| December 13, 2019
+| Permanent replacement
+| [[Jeff Hafley]]
+|-
+| [[Mississippi State Bulldogs football|Mississippi State]]
+| [[Joe Moorhead]]
+| January 3, 2020
+| Fired
+| [[Mike Leach (American football coach)|Mike Leach]]
+|-
+| [[Baylor Bears football|Baylor]]
+| [[Matt Rhule]]
+| January 7, 2020
+| Hired by [[Carolina Panthers]]
+| [[Dave Aranda]]
+|-
+| [[San Diego State Aztecs football|San Diego State]]
+| [[Rocky Long]]
+| January 8, 2020
+| Resigned
+| [[Brady Hoke]]
+|-
+| [[Washington State Cougars football|Washington State]]
+| [[Mike Leach (American football coach)|Mike Leach]]
+| January 9, 2020
+| Hired by [[Mississippi State Bulldogs football|Mississippi State]]
+| [[Nick Rolovich]]
+|-
+| [[Hawaii Rainbow Warriors football|Hawaii]]
+| [[Nick Rolovich]]
+| January 14, 2020
+| Hired by [[Washington State Cougars football|Washington State]]
+| [[Todd Graham]]
+|-
+| [[Michigan State Spartans football|Michigan State]]
+| [[Mark Dantonio]]
+| February 4, 2020
+| Resigned
+| [[Mel Tucker]]
+|-
+| [[Colorado Buffaloes football|Colorado]]
+| [[Mel Tucker]]
+| February 12, 2020
+| Hired by [[Michigan State Spartans football|Michigan State]]
+| [[Karl Dorrell]]
+|}
+
+==Television viewers and ratings==
+===Most watched regular season games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2019 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (before 11/5) and [[2019 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]] (thereafter).}}
+{| class="wikitable" style="text-align:center"
+|-
+! Rank || Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating<ref>{{cite web |title=College Football TV Ratings |url=https://www.sportsmediawatch.com/college-football-tv-ratings/ |website=SportsMediaWatch.com |access-date=20 November 2019}}</ref> || Significance 
+|-
+| 1
+| November 9, 3:30pm
+|'''No. 2 [[2019 LSU Tigers football team|LSU]]'''
+| 46
+|No. 3 [[2019 Alabama Crimson Tide football team|Alabama]]
+| 41
+| [[SEC on CBS|CBS]]
+| 16.64
+| 9.7
+|[[College GameDay (football TV program)|College GameDay]]/[[Alabama–LSU football rivalry|Rivalry]]/[[2019 LSU vs. Alabama football game|Game of the Century]]
+|-
+|2
+| November 30, 12:00pm
+|'''No. 1 [[2019 Ohio State Buckeyes football team|Ohio State]]'''
+| 56
+|No. 13 [[2019 Michigan Wolverines football team|Michigan]]
+| 27
+| [[Fox College Football|FOX]]
+| 12.42
+| 7.1
+|[[Big Noon Kickoff]]/[[Michigan–Ohio State football rivalry|Rivalry]]
+|-
+| 3
+| November 30, 3:30pm
+| No. 5 Alabama
+| 45
+| '''No. 15 [[2019 Auburn Tigers football team|Auburn]]'''
+| 48 
+| CBS
+| 11.43
+| 6.3
+| [[Iron Bowl|Rivalry]]
+|-
+| 4
+| November 23, 12:00pm
+|No. 8 [[2019 Penn State Nittany Lions football team|Penn State]]
+| 17
+| '''No. 2 Ohio State'''
+| 28
+| FOX
+| 9.43
+| 5.8
+|Big Noon Kickoff/College GameDay/[[Ohio State–Penn State football rivalry|Rivalry]]
+|-
+| 5
+| September 21, 8:00pm
+| No. 7 [[2019 Notre Dame Fighting Irish football team|Notre Dame]]
+| 17
+|'''No. 3 [[2019 Georgia Bulldogs football team|Georgia]]'''
+| 23
+| CBS
+| 9.29
+| 5.4
+|College GameDay
+|-
+| 6
+| September 7, 7:30pm
+| '''No. 6 LSU'''
+| 45
+|No. 9 [[2019 Texas Longhorns football team|Texas]]
+| 38
+| [[ESPN College Football on ABC|ABC]]
+| 8.63
+| 5.0
+|College GameDay
+|-
+| 7
+| December 14, 3:00pm
+| [[2019 Army Black Knights football team|Army]]
+| 7
+| '''[[2019 Navy Midshipmen football team|Navy]]'''
+| 31
+| CBS
+| 7.72
+| 4.9
+|College GameDay/[[Army–Navy Game|Rivalry]]
+|-
+| 8
+| October 12, 12:00pm
+| '''No. 6 [[2019 Oklahoma Sooners football team|Oklahoma]]'''
+| 34
+| No. 11 Texas
+| 27
+| FOX
+| 7.25
+| 4.5
+|Big Noon Kickoff/[[Red River Showdown|Rivalry]]
+|-
+| 9
+| October 26, 3:30pm
+| No. 9 Auburn
+| 20
+| '''No. 2 LSU'''
+| 23
+| rowspan="2" |CBS
+| 7.18
+| 4.3
+|[[Auburn–LSU football rivalry|Rivalry]]
+|-
+| 10
+| November 2, 3:30pm
+|'''No. 8 Georgia'''
+| 24
+|No. 6 [[2019 Florida Gators football team|Florida]]
+| 17
+| 6.98
+| 4.2
+|[[Florida–Georgia football rivalry|Rivalry]]
+|-
+|}
+
+===Conference championship games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2019 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]].}}
+{| class="wikitable" style="font-size: 100%; text-align:center"
+|-
+! Rank || Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating<ref>{{cite web |title=College Football TV Ratings |url=http://www.sportsmediawatch.com/college-football-tv-ratings/ |website=Sportsmediawatch.com |access-date=5 December 2019}}</ref> || Conference || Location
+|-
+| 1
+| December 7, 4:00pm
+| [[2019 Georgia Bulldogs football team|No. 4 Georgia]] (East)
+| 10
+| '''[[2019 LSU Tigers football team|No. 2 LSU]]''' (West) 
+| '''37'''
+| [[SEC on CBS|CBS]]
+| 13.70
+| 7.9
+| [[2019 SEC Championship Game|SEC]]
+| [[Mercedes-Benz Stadium]], [[Atlanta|Atlanta, GA]]
+|-
+| 2
+| December 7, 8:00pm
+| '''[[2019 Ohio State Buckeyes football team|No. 1 Ohio State]]''' (East) 
+| '''34'''
+| [[2019 Wisconsin Badgers football team|No. 8 Wisconsin]] (West)
+| 21
+| [[Fox College Football|FOX]]
+| 13.55
+| 7.6
+| [[2019 Big Ten Football Championship Game|Big Ten]]
+| [[Lucas Oil Stadium]], [[Indianapolis|Indianapolis, IN]]
+|-
+| 3
+| December 7, 12:00pm
+| [[2019 Baylor Bears football team|No. 7 Baylor]] (No. 2 seed)
+| 23
+| '''[[2019 Oklahoma Sooners football team|No. 6 Oklahoma]]''' (No. 1 seed)
+| '''30'''
+| rowspan="4"|[[ESPN College Football on ABC|ABC]]
+| 8.70
+| 5.5
+| [[2019 Big 12 Championship Game|Big 12]]
+| [[AT&T Stadium]], [[Arlington, Texas|Arlington, TX]]
+|-
+| 4
+| December 6, 8:00pm
+| [[2019 Utah Utes football team|No. 5 Utah]] (South)
+| 15
+| '''[[2019 Oregon Ducks football team|No. 13 Oregon]]''' (North)
+| '''37'''
+| 5.86
+| 3.5 
+| [[2019 Pac-12 Football Championship Game|Pac-12]]
+| [[Levi's Stadium]], [[Santa Clara, California|Santa Clara, CA]]
+|-
+| 5
+| December 7, 7:30pm
+| [[2019 Virginia Cavaliers football team|No. 23 Virginia]] (Coastal)
+| 17
+| '''[[2019 Clemson Tigers football team|No. 3 Clemson]]''' (Atlantic)
+| '''62'''
+| 3.97
+| 2.4
+| [[2019 ACC Championship Game|ACC]]
+| [[Bank of America Stadium]],<br> [[Charlotte, North Carolina|Charlotte, NC]]
+|-
+| 6
+| December 7, 3:30pm
+| [[2019 Cincinnati Bearcats football team|No. 20 Cincinnati]] (East)
+| 24
+| '''[[2019 Memphis Tigers football team|No. 17 Memphis]]''' (West)
+| '''29'''
+| 2.88
+| 1.9
+| [[2019 American Athletic Conference Football Championship Game|American]]
+| [[Liberty Bowl Memorial Stadium]], [[Memphis, Tennessee|Memphis, TN]]
+|-
+| 7
+| December 7, 12:00pm
+| [[2019 Louisiana Ragin' Cajuns football team|Louisiana]] (West)
+| 38
+| '''[[2019 Appalachian State Mountaineers football team|No. 21 Appalachian State]]''' (East)
+| 45
+| rowspan="2"|[[ESPN College Football|ESPN]]
+| 0.73
+| 0.5
+| [[2019 Sun Belt Conference Football Championship Game|Sun Belt]]
+| [[Kidd Brewer Stadium]], [[Boone, North Carolina|Boone, NC]]
+|-
+| 8
+| December 7, 4:00pm
+| [[2019 Hawaii Rainbow Warriors football team|Hawaii]] (West)
+| 10
+| '''[[2019 Boise State Broncos football team|No. 19 Boise State]]''' (Mountain)
+| '''31'''
+| 0.55
+| 0.4
+| [[2019 Mountain West Conference Football Championship Game|MW]]
+| [[Albertsons Stadium]], [[Boise, Idaho|Boise, ID]]
+|-
+| 9
+| December 7, 12:00pm
+| '''[[2019 Miami Redhawks football team|Miami (OH)]]''' (East)
+| '''26'''
+| [[2019 Central Michigan Chippewas football team|Central Michigan]] (West)
+| 21
+| ESPN2
+| 0.36
+| 0.2
+| [[2019 MAC Championship Game|MAC]]
+| [[Ford Field]], [[Detroit|Detroit, MI]]
+|-
+| 10
+| December 7, 1:30pm
+| [[2019 UAB Blazers football team|UAB]] (West)
+| 6
+| '''[[2019 Florida Atlantic Owls football team|Florida Atlantic]]''' (East)
+| '''49'''
+| [[CBS Sports Network|CBSSN]]
+| n.a.
+| n.a.
+| [[2019 Conference USA Football Championship Game|C-USA]]
+| [[FAU Stadium]], [[Boca Raton, Florida|Boca Raton, FL]]
+|}
+
+===Most watched non-CFP bowl games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2019 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]].}}
+{| class="wikitable" style="font-size: 94%; text-align:center"
+|-
+! Rank 
+!Game|| Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating || Location
+|-
+|1
+|[[2020 Rose Bowl|Rose Bowl]]
+|January 1, 2020, 5:00pm
+|'''[[2019 Oregon Ducks football team|No. 6 Oregon]]'''
+|'''28'''
+|[[2019 Wisconsin Badgers football team|No. 8 Wisconsin]]
+|27
+|[[ESPN]]
+|16.3
+|8.7
+|[[Rose Bowl (stadium)|Rose Bowl]], [[Pasadena, California|Pasadena, CA]]
+|-
+|2
+|[[2020 Citrus Bowl|Citrus Bowl]]
+|January 1, 2020, 1:00pm
+|'''[[2019 Alabama Crimson Tide football team|No. 13 Alabama]]'''
+|'''35'''
+|[[2019 Michigan Wolverines football team|No. 14 Michigan]]
+|16
+|[[ESPN on ABC|ABC]]
+|14.0
+|8.0
+|[[Camping World Stadium]], [[Orlando, Florida|Orlando, FL]]
+|-
+|3
+|[[2020 Sugar Bowl|Sugar Bowl]]
+|January 1, 2020, 8:30pm
+|'''[[2019 Georgia Bulldogs football team|No. 5 Georgia]]'''
+|'''26'''
+|[[2019 Baylor Bears football team|No. 7 Baylor]]
+|14
+| rowspan="6" |ESPN
+|10.2
+|5.7
+|[[Mercedes-Benz Superdome]], [[New Orleans|New Orleans, LA]]
+|-
+|4
+|[[2019 Cotton Bowl Classic|Cotton Bowl Classic]]
+|December 28, 2019, 12:00pm
+|'''[[2019 Penn State Nittany Lions football team|No. 10 Penn State]]'''
+|'''53'''
+|[[2019 Memphis Tigers football team|No. 17 Memphis]]
+|39
+|6.2
+|3.8
+|[[AT&T Stadium]], [[Arlington, Texas|Arlington, TX]]
+|-
+|5
+|[[2019 Orange Bowl|Orange Bowl]]
+|December 30, 2019, 8:00pm
+|'''[[2019 Florida Gators football team|No. 9 Florida]]'''
+|'''36'''
+|[[2019 Virginia Cavaliers football team|No. 24 Virginia]]
+|28
+|6.1
+|3.5
+|[[Hard Rock Stadium]], [[Miami|Miami, FL]]
+|-
+|6
+|[[2019 Alamo Bowl|Alamo Bowl]]
+|December 31, 2019, 7:30pm
+|'''[[2019 Texas Longhorns football team|Texas]]'''
+|'''38'''
+|[[2019 Utah Utes football team|No. 11 Utah]]
+|10
+|5.6
+|3.1
+|[[Alamodome]], [[San Antonio|San Antonio, TX]]
+|-
+|7
+|[[2019 Texas Bowl|Texas Bowl]]
+|December 27, 2019, 7:30pm
+|[[2019 Oklahoma State Cowboys football team|No. 25 Oklahoma State]]
+|21
+|'''[[2019 Texas A&M Aggies football team|Texas A&M]]'''
+|'''24'''
+|4.9
+|2.8
+|[[NRG Stadium]], [[Houston|Houston, TX]]
+|-
+|8
+|[[2020 Gator Bowl|Gator Bowl]]
+|January 2, 2020, 7:00pm
+|'''[[2019 Tennessee Volunteers football team|Tennessee]]'''
+|'''23'''
+|[[2019 Indiana Hoosiers football team|Indiana]]
+|22
+|4.3
+|2.6
+|[[TIAA Bank Field]], [[Jacksonville, Florida|Jacksonville, FL]]
+|-
+|9
+|[[2019 Camping World Bowl|Camping World Bowl]]
+|December 28, 2019, 12:00pm
+|'''[[2019 Notre Dame Fighting Irish football team|No. 15 Notre Dame]]'''
+|'''33'''
+|[[2019 Iowa State Cyclones football team|Iowa State]]
+|9
+|ABC
+|4.2
+|2.65
+|Camping World Stadium, Orlando, FL
+|-
+|10
+|[[2020 Outback Bowl|Outback Bowl]]
+|January 1, 2020, 1:00pm
+|[[2019 Auburn Tigers football team|No. 12 Auburn]]
+|24
+|'''[[2019 Minnesota Golden Gophers football team|No. 18 Minnesota]]'''
+|'''31'''
+|ESPN
+|4.0
+|2.4
+|[[Raymond James Stadium]], [[Tampa, Florida|Tampa, FL]]
+|}
+
+===College Football Playoff===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2019 NCAA Division I FBS football rankings#CFP Rankings|CFP Rankings]].}}
+{| class="wikitable" style="text-align:center"
+|-
+! Game !! Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating || Location
+|-
+| [[2019 Peach Bowl|Peach Bowl]] (semifinal)
+| December 28, 2019, 4:00pm
+| [[2019 Oklahoma Sooners football team|No. 4 Oklahoma]]
+| 28
+| '''[[2019 LSU Tigers football team|No. 1 LSU]]'''
+| '''63'''
+|rowspan="3"| [[ESPN]]
+| 17.2
+| 9.5
+| [[Mercedes-Benz Stadium]], [[Atlanta, GA]]
+|-
+| [[2019 Fiesta Bowl (December)|Fiesta Bowl]] (semifinal)
+| December 28, 2019, 8:00pm
+| '''[[2019 Clemson Tigers football team|No. 3 Clemson]]'''
+| '''29'''
+| [[2019 Ohio State Buckeyes football team|No. 2 Ohio State]]
+| 23
+| 21.2
+| 11.1
+| [[State Farm Stadium]], [[Glendale, AZ]]
+|-
+| [[2020 College Football Playoff National Championship|National Championship]]
+| January 13, 2020, 8:00pm
+| No. 3 Clemson
+| 25
+| '''No. 1 LSU'''
+| '''42'''
+| 25.59
+| 14.3
+| [[Mercedes-Benz Superdome]], [[New Orleans, LA]]
+|-
+|}
+
+==Attendances==
+
+{| class="wikitable sortable"
+! Team !! G !! Total !! Average
+|-
+| Air Force || 6 || 162,505 || 27,084
+|-
+| Akron || 6 || 107,752 || 17,959
+|-
+| Alabama || 7 || 707,817 || 101,117
+|-
+| Appalachian State || 7 || 166,640 || 23,806
+|-
+| Arizona || 6 || 237,194 || 39,532
+|-
+| Arizona State || 7 || 344,161 || 49,166
+|-
+| Arkansas || 7 || 356,517 || 50,931
+|-
+| Arkansas State || 6 || 124,017 || 20,670
+|-
+| Army West Point || 6 || 185,935 || 30,989
+|-
+| Auburn || 7 || 600,355 || 85,765
+|-
+| Ball State || 6 || 59,545 || 9,924
+|-
+| Baylor || 7 || 318,621 || 45,517
+|-
+| Boise State || 7 || 224,490 || 32,070
+|-
+| Boston College || 6 || 205,111 || 34,185
+|-
+| Bowling Green || 6 || 91,768 || 15,295
+|-
+| Buffalo || 6 || 98,504 || 16,417
+|-
+| BYU || 6 || 357,281 || 59,547
+|-
+| California || 6 || 254,597 || 42,433
+|-
+| Central Michigan || 6 || 81,386 || 13,564
+|-
+| Charlotte || 6 || 73,915 || 12,319
+|-
+| Cincinnati || 6 || 215,908 || 35,985
+|-
+| Clemson || 7 || 566,074 || 80,868
+|-
+| Coastal Carolina || 6 || 90,112 || 15,019
+|-
+| Colorado || 6 || 297,435 || 49,573
+|-
+| Colorado State || 6 || 140,025 || 23,338
+|-
+| Duke || 6 || 154,867 || 25,811
+|-
+| East Carolina || 6 || 198,804 || 33,134
+|-
+| Eastern Michigan || 5 || 85,127 || 17,025
+|-
+| FIU || 6 || 83,242 || 13,874
+|-
+| Florida Atlantic || 8 || 140,857 || 17,607
+|-
+| Florida || 6 || 508,103 || 84,684
+|-
+| Florida State || 7 || 378,136 || 54,019
+|-
+| Fresno State || 6 || 189,310 || 31,552
+|-
+| Georgia Southern || 6 || 83,785 || 13,964
+|-
+| Georgia || 7 || 649,722 || 92,817
+|-
+| Georgia State || 6 || 103,116 || 17,186
+|-
+| Georgia Tech || 7 || 312,194 || 44,599
+|-
+| Hawaii || 9 || 211,090 || 23,454
+|-
+| Houston || 5 || 127,592 || 25,518
+|-
+| Illinois || 7 || 256,110 || 36,587
+|-
+| Indiana || 6 || 247,463 || 41,244
+|-
+| Iowa || 7 || 458,897 || 65,557
+|-
+| Iowa State || 7 || 418,561 || 59,794
+|-
+| Kansas || 7 || 237,122 || 33,875
+|-
+| Kansas State || 7 || 341,726 || 48,818
+|-
+| Kent State || 5 || 64,109 || 12,822
+|-
+| Kentucky || 8 || 425,023 || 53,128
+|-
+| Louisiana–Monroe || 6 || 100,367 || 16,728
+|-
+| Liberty || 6 || 109,631 || 18,272
+|-
+| Louisiana || 7 || 127,418 || 18,203
+|-
+| Louisiana Tech || 6 || 122,631 || 20,439
+|-
+| Louisville || 6 || 299,475 || 49,913
+|-
+| LSU || 7 || 705,892 || 100,842
+|-
+| Marshall || 7 || 162,329 || 23,190
+|-
+| Maryland || 6 || 226,871 || 37,812
+|-
+| Massachusetts || 6 || 56,987 || 9,498
+|-
+| Memphis || 7 || 271,710 || 38,816
+|-
+| Miami Hurricanes || 6 || 316,971 || 52,829
+|-
+| Miami RedHawks || 5 || 88,969 || 17,794
+|-
+| Michigan || 7 || 780,215 || 111,459
+|-
+| Michigan State || 7 || 474,731 || 67,819
+|-
+| Middle Tennessee || 6 || 85,516 || 14,253
+|-
+| Minnesota || 7 || 323,330 || 46,190
+|-
+| Mississippi State || 7 || 393,277 || 56,182
+|-
+| Missouri || 7 || 379,119 || 54,160
+|-
+| Navy || 6 || 191,819 || 31,970
+|-
+| NC State || 7 || 395,264 || 56,466
+|-
+| Nebraska || 7 || 625,436 || 89,348
+|-
+| Nevada || 6 || 97,080 || 16,180
+|-
+| New Mexico || 6 || 94,483 || 15,747
+|-
+| New Mexico State || 5 || 89,523 || 17,905
+|-
+| North Carolina || 6 || 303,000 || 50,500
+|-
+| North Texas || 6 || 128,150 || 21,358
+|-
+| Northern Illinois || 5 || 42,590 || 8,518
+|-
+| Northwestern || 7 || 264,149 || 37,736
+|-
+| Notre Dame || 7 || 534,017 || 76,288
+|-
+| Ohio || 6 || 99,398 || 16,566
+|-
+| Ohio State || 7 || 723,679 || 103,383
+|-
+| Oklahoma || 6 || 499,533 || 83,256
+|-
+| Oklahoma State || 6 || 328,902 || 54,817
+|-
+| Old Dominion || 6 || 109,402 || 18,234
+|-
+| Ole Miss || 7 || 337,631 || 48,233
+|-
+| Oregon || 7 || 375,136 || 53,591
+|-
+| Oregon State || 6 || 194,546 || 32,424
+|-
+| Penn State || 7 || 739,747 || 105,678
+|-
+| Pittsburgh || 7 || 303,606 || 43,372
+|-
+| Purdue || 7 || 378,147 || 54,021
+|-
+| Rice || 7 || 155,486 || 22,212
+|-
+| Rutgers || 7 || 210,573 || 30,082
+|-
+| San Diego State || 6 || 179,376 || 29,896
+|-
+| San Jose State || 6 || 92,374 || 15,396
+|-
+| SMU || 6 || 141,798 || 23,633
+|-
+| South Alabama || 6 || 97,933 || 16,322
+|-
+| South Carolina || 7 || 545,737 || 77,962
+|-
+| South Florida || 7 || 222,759 || 31,823
+|-
+| Southern California || 6 || 356,150 || 59,358
+|-
+| Southern Miss || 5 || 123,826 || 24,765
+|-
+| Stanford || 7 || 259,123 || 37,018
+|-
+| Syracuse || 6 || 252,985 || 42,164
+|-
+| TCU || 6 || 257,288 || 42,881
+|-
+| Temple || 7 || 206,217 || 29,460
+|-
+| Tennessee || 8 || 702,912 || 87,864
+|-
+| Texas || 6 || 577,834 || 96,306
+|-
+| Texas A&M || 7 || 711,258 || 101,608
+|-
+| Texas State || 6 || 102,840 || 17,140
+|-
+| Texas Tech || 6 || 320,510 || 53,418
+|-
+| Toledo || 6 || 122,393 || 20,399
+|-
+| Troy || 6 || 140,996 || 23,499
+|-
+| Tulane || 6 || 121,628 || 20,271
+|-
+| Tulsa || 6 || 112,443 || 18,741
+|-
+| UAB || 6 || 148,355 || 24,726
+|-
+| UCF || 6 || 262,728 || 43,788
+|-
+| UCLA || 6 || 263,092 || 43,849
+|-
+| UConn || 6 || 109,297 || 18,216
+|-
+| UNLV || 6 || 119,186 || 19,864
+|-
+| Utah || 7 || 325,237 || 46,462
+|-
+| Utah State || 6 || 117,655 || 19,609
+|-
+| UTEP || 6 || 102,558 || 17,093
+|-
+| UTSA || 6 || 119,424 || 19,904
+|-
+| Vanderbilt || 7 || 184,016 || 26,288
+|-
+| Virginia || 7 || 335,040 || 47,863
+|-
+| Virginia Tech || 7 || 408,049 || 58,293
+|-
+| Wake Forest || 7 || 188,996 || 26,999
+|-
+| Washington || 7 || 477,668 || 68,238
+|-
+| Washington State || 6 || 171,247 || 28,541
+|-
+| West Virginia || 6 || 335,443 || 55,907
+|-
+| Western Kentucky || 6 || 91,148 || 15,191
+|-
+| Western Michigan || 6 || 107,619 || 17,937
+|-
+| Wisconsin || 7 || 535,301 || 76,472
+|-
+| Wyoming || 6 || 138,042 || 23,007
+|}
+
+<small>Source:<ref>{{Cite journal |title=Football records |url=http://fs.ncaa.org/Docs/stats/football_records/Attendance/2019.pdf |journal=2019 Football Attendance}}</ref></small>
+
+==See also==
+* [[2019 NCAA Division I FCS football season]]
+* [[2019 NCAA Division II football season]]
+* [[2019 NCAA Division III football season]]
+* [[2019 NAIA football season]]
+
+==Notes==
+{{notelist}}
+
+==References==
+{{Reflist}}
+
+{{2019 NCAA Division I FBS football season navbox}}
+{{NCAA football season navbox}}
+
+[[Category:2019 NCAA Division I FBS football season| ]]
