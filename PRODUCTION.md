@@ -325,6 +325,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
 - (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
 
+**Clark review 1 (Dec 10: 27 faults)**
+- (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
+- (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
+- (new) The end card of a death story is quiet: a living visitor at the memorial, hat in hands; `SubscribeTag quiet` (static mascot, no SMACK, no wobble; `slap_times.py` adds no slap). Rule conflict noted: Nov 16 subscribe card on every Short is kept, made respectful.
+- (new) Rank and wounds are drawn: `chevrons` on an outfit (sergeant), `bandage: "l"|"r"` on a hand (also with `armSling`).
+- (new) Every interior says where and when it is: farmhouse sampler HOME / CANADA WEST with the cradle, RECRUITING OFFICE sign and flag, U.S. ARMY HOSPITAL with a fever chart, DISCHARGE OFFICE.
+- (new) A wagon drives on its ruts: the road wanders (`roadZ`) and the rig, ruts and bushes all follow it; no bush on the road or on a shoulder behind a head.
+- (new) A driver is at least 12 % of the frame, facing the way the wagon goes (driver heading = PI/2 - yaw; it was showing the back of his head); never a front card perched on a side-on wagon.
+- (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
+- (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.

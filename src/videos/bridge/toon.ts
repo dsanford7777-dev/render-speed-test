@@ -45,6 +45,8 @@ export type Outfit = {
    *  touch raised (friendly). Worried brows (inner ends up) are kept */ browLevel?: boolean;
   /** profile: the nose is a small bump standing out past the face's outline, not a ">" drawn inside it (a ">" in front of
    *  the one eye read as a second, squinting eye: a wink, Sinks review 6) */ noseOut?: boolean;
+  /** front view: a sergeant's three chevrons (this colour) on both upper sleeves, drawn at the shoulders over the torso's
+   *  edge (Clark review 1: "discharged as a sergeant" showed no rank on the figure) */ chevrons?: string;
   // ---- sports looks (AIRunsEverything football episodes, Dec 10 2026; src/videos/shared/looks.ts builds these). New hats:
   // "sunvisor" (a coach's visor over the hair: colour = cap), "balding" (hair at the sides only: colour = hair), "helmet"
   // (a football helmet: shell = cap, centre stripe = band, face mask = mask). All letters are plain type: never a team's
@@ -821,6 +823,9 @@ export type FrontOpts = {
   /** a broken arm (front view, stand): the left forearm folded across the chest in a cloth sling of this colour, knotted at
    *  the right shoulder (Lake Mead review: "one broken arm" needs the arm in a sling) */
   armSling?: string;
+  /** a bandaged hand (front view): a white wrap drawn round that hand ("l" or "r"), a visible wound dressing (Clark review 1:
+   *  "shot in the hand" needs a hand you can see is bandaged) */
+  bandage?: "l" | "r";
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -1018,6 +1023,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
+  if (o.chevrons && !back) for (const side of [-1, 1]) { // three stacked V stripes, point down, on each upper sleeve
+    const cx = tcx + side * 0.9 * T.a, cy = chin + 0.3 * HH, hw = 11 * u;
+    for (let k = 0; k < 3; k++) { const y = cy + k * 6.5 * u; const pts: P2[] = [[cx - hw, y - 5 * u], [cx, y + 2 * u], [cx + hw, y - 5 * u]];
+      p.stroke(pts, 5.2 * u, INK); p.stroke(pts, 3.4 * u, o.chevrons); }
+  }
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));
@@ -1048,6 +1058,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (opts.armSling) { // the cradle: a cloth trough under and round the folded forearm, the hand peeking out past it
     const S = sh(-1), y0 = S[1] + 0.42 * HH, xl = tcx - 1.12 * T.a - 10 * u, xr = tcx + 0.5 * T.a;
     p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
+  }
+  if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
+    const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));
+    if (a) { const [hx0, hy] = a.pts[2], hx = opts.armSling && opts.bandage === "l" ? hx0 + 6 * u : hx0;
+      p.ell(hx, hy, 14 * u, 12 * u, "#fbfaf4", 2.6 * u);
+      for (const k of [-1, 1]) p.stroke([[hx - 11 * u, hy + k * 4 * u - 3 * u], [hx + 11 * u, hy + k * 4 * u + 3 * u]], 1.8 * u, "#b0aa9c"); }
   }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
