@@ -1,0 +1,3690 @@
+{{short description|none}}
+{{Use British English|date=September 2025}}
+{{Use dmy dates|date=July 2026}}
+{{Infobox election
+| election_name = 2026 United Kingdom local elections
+| type = parliamentary
+| country = United Kingdom
+| election_date = 7 May 2026
+| previous_election = 2025 United Kingdom local elections
+| previous_year = 2025
+| next_election = 2027 United Kingdom local elections
+| next_year = ''2027''
+| turnout = 
+| 1blank = Projected vote share{{efn|name=VoteShareNote|All vote shares are [[Projected National Share|projected national vote shares]] calculated by the [[BBC News|BBC]].<ref name="pnv"/>}}
+| 2blank = Councillors<ref name="Results"/>
+| 3blank = Councils<ref name="Results"/>
+| 4blank = Councillors&nbsp;±
+| 5blank = Councils&nbsp;±
+| 6blank = Mayors
+| 7blank = Mayors&nbsp;±
+| seats_for_election = {{plainlist|
+* 5,066 council seats in England<ref name=":2"/><ref>Of the 5,066 council seats, the election for 7 of them was rescheduled for 18 June and 3 of them for 25 June</ref>
+* 136 unitary, metropolitan, county, district and London councils in England<ref name="auto3"/>
+* 6 directly elected mayors in England
+* 2 council by-elections in Wales<ref name=":2"/>}}
+| map_image = {{switcher
+| [[File:2026 United Kingdom local elections council control.svg|350px]]
+| District, borough, and unitary councils
+| [[File:2026 United Kingdom local elections council control (counties).svg|350px]]
+| County councils
+}}
+{{{!}} align=center
+{{!}} colspan="3" style="text-align:center" {{!}} {{legend2|#000000|No overall control}}
+{{!}}-
+{{!}} style="padding-right:5px" {{!}} {{legend|#ff9e17|Aspire}} 
+{{!}} style="padding-right:5px" {{!}} {{legend2|#e4003b|Labour}}
+{{!}} {{legend2|#0087dc|Conservative}}
+{{!}}-
+{{!}} style="padding-right:5px" {{!}} {{legend2|#FF6400|Liberal Democrats}}
+{{!}} style="padding-right:5px" {{!}} {{legend2|#12b6cf|Reform UK}}
+{{!}} {{legend2|#02A95B|Green}}
+{{!}}}
+
+<!-- Reform UK -->| image1 = {{CSS image crop|Image =Official portrait of Nigel Farage MP crop 2.jpg|bSize = 155|cWidth = 120|cHeight = 160|oTop = 8|oLeft = 16}}
+| leader1 = [[Nigel Farage]]
+| party1 = Reform UK
+| leader_since1 = [[Leader of Reform UK|3 June 2024]]
+| seats_before1 = 986 seats <br /> 78 up for election
+| 1data1 = '''26%''' <br/> {{decrease}} 4 [[Percentage point|pp]]
+| 2data1 = '''1,454'''
+| 3data1 = 14
+| 4data1 = {{increase}} 1,452
+| 5data1 = {{increase}} 14
+
+<!-- Labour -->| image2 = {{CSS image crop|Image = Prime Minister Sir Keir Starmer Official Portrait (cropped).jpg|bSize = 140|cWidth = 120|cHeight = 160|oTop = 5|oLeft = 8}}
+| leader2 = [[Keir Starmer]]
+| party2 = Labour Party (UK)
+| leader_since2 = [[2020 Labour Party leadership election (UK)|4 April 2020]]
+| seats_before2 = 5,830 seats <br /> 2,196 up for election
+| 1data2 = 17% <br/> {{decrease}} 3 [[Percentage point|pp]]
+| 2data2 = 1,068
+| 3data2 = '''28'''
+| 4data2 = {{decrease}} 1,498
+| 5data2 = {{decrease}} 38
+
+<!-- Liberal Democrats -->| image3 = {{CSS image crop|Image = Official portrait of Ed Davey MP crop 2, 2024.jpg |bSize = 210|cWidth = 120|cHeight = 160|oTop = 2|oLeft = 50}}
+| image3_size = 160x160px
+| leader3 = [[Ed Davey]]
+| party3 = Liberal Democrats (UK)
+| colour3 = {{Party color|Liberal Democrats (UK, 2025)}}
+| leader_since3 = [[2020 Liberal Democrats leadership election|27 August 2020]]
+| seats_before3 = 3,180 seats <br /> 663 up for election
+| 1data3 = 16% <br/> {{decrease}} 1 [[Percentage point|pp]]
+| 2data3 = 844
+| 3data3 = 15
+| 4data3 = {{increase}} 155
+| 5data3 = {{increase}} 1
+
+<!-- Conservatives -->| image4 = {{CSS image crop|Image =Official portrait of Kemi Badenoch MP crop 3, 2024 (cropped).jpg|bSize = 143|cWidth = 120|cHeight = 160|oTop = 0|oLeft = 12}}
+| image4_size = 160x160px
+| leader4 = [[Kemi Badenoch]]
+| party4 = Conservative Party (UK)
+| leader_since4 = [[2024 Conservative Party leadership election|2 November 2024]]
+| seats_before4 = 4,180 seats <br /> 1,134 up for election
+| 1data4 = 17% <br/> {{increase}} 2 [[Percentage point|pp]]
+| 2data4 = 801
+| 3data4 = 9
+| 4data4 = {{decrease}} 563
+| 5data4 = {{decrease}} 6
+
+<!-- Green Party -->| image5 = {{CSS image crop |Image =Zack Polanski (close crop).jpg |bSize = 135 |cWidth = 120 |cHeight = 160 |oLeft = 5 |oTop = 0}}
+| leader5 = [[Zack Polanski]]
+| party5 = Green Party of England and Wales
+| leader_since5 = [[2025 Green Party of England and Wales leadership election|2 September 2025]]
+| seats_before5 = 914 seats <br /> 170 up for election
+| 1data5 = 18% <br/> {{increase}} 7 [[Percentage point|pp]]
+| 2data5 = 587
+| 3data5 = 5
+| 4data5 = {{increase}} 441
+| 5data5 = {{increase}} 5
+}}[[Local elections in the United Kingdom]] were held on 7 May 2026 for 5,066 English councillors<ref name=":2"/> for 136 [[English local authorities]]<ref name="auto3"/> ([[2026 London local elections|all 32 London borough councils]], 32 [[metropolitan borough]]s, 18 [[Unitary authorities of England|unitary authorities]], 6 [[List of county councils in England|county councils]], 48 [[Non-metropolitan district|district councils]]) and six [[directly elected local authority mayors]]. Most of these seats in England were last up for election in [[2022 United Kingdom local elections|2022]]. Some of these elections were [[2025 United Kingdom local elections#Elections delayed to 2026|postponed from 2025]].<ref name=":22"/><ref name=":32"/>
+
+No local elections were held in the rest of the United Kingdom, other than two by-elections in Wales. The [[2026 Scottish Parliament election]] and [[2026 Senedd election]] were held the same day.<ref name="starmersparty"/> The results were a success for both [[Reform UK]] and the [[Green Party of England and Wales|Green Party]] (which had the largest increase in vote share), although Reform's vote share dropped since the previous election and the Greens underperformed [[#Opinion polls|opinion polls]] while Labour overperformed prior seat projections, and the vote projections showed a slight recovery for the [[Conservative Party (UK)|Conservative Party]]. The [[Labour Party (UK)|Labour Party]] continued their collapse in vote share, with little change for the [[Liberal Democrats (UK)|Liberal Democrats]]. The elections resulted in Reform UK gaining 1,453 councillors, while the Green Party won 587 seats, its highest number of councillors at the time.<ref>{{Cite web |title=Local Elections |url=https://election2029.uk/local-elections |access-date=2026-08-25 |website=election2029.uk}}</ref>
+
+Polling expert [[John Curtice]] noted that these results further confirmed the fragmentation of the United Kingdom's politics, as none of the political parties had the significant backing of the public; according to [[Sky News]] and the [[BBC]], [[Reform UK]] won 26% to 27% of the vote, while most of the other major parties hovered around 20% to 16% of the vote. Reform UK did well in areas with high [[Brexit]] support. [[Labour Party (UK)|Labour]] lost 1,498 councillors and lost control of 38 councils, triggering [[2026 Labour Party leadership crisis|an internal leadership crisis]] that culminated in [[Keir Starmer]] announcing his resignation as [[Prime Minister of the United Kingdom|Prime Minister]].
+
+== Background == 
+{{see also|Upcoming structural changes to local government in England}}
+[[File:English ceremonial counties by year of reorganisation.svg|thumb|300px|Post-1998 ceremonial counties of England by year of restructuring
+{{ubl|{{Colorsample|#ff6600ff}} [[2009 structural changes to local government in England|2009]]|{{Colorsample|#ffcc00ff}} [[2019–2023 structural changes to local government in England|2019–2023]]|{{Colorsample|#e580ffff}} [[Upcoming structural changes to local government in England|Upcoming (2027–2028)]]}}]]
+
+The [[English Devolution Bill#White Paper|English Devolution White Paper]] on 16 December 2024 set out the [[Starmer ministry|Labour government]]'s plans for [[Upcoming structural changes to local government in England|local government reorganisation]], involving the remaining [[List of two-tier counties of England|two-tier counties of England]] being abolished with elections to new [[Unitary authorities of England|unitary authorities]]. Some of the elections scheduled for May 2025 were delayed by a year to allow reorganisation to take place.<ref name=":22"/><ref name="AutoZP-1"/> At least 13 of the 21 county councils asked the government to delay their elections.<ref name="AutoZP-2"/> On 5 February 2025, the government announced that elections to nine councils (seven county councils and two unitary authorities) would not take place in 2025 to allow restructuring to take place, with elections to reformed or newly created replacement authorities taking place in 2026.<ref name=":32"/>
+
+By November 2025, it had been announced that [[Surrey County Council]] and the districts included in it would be replaced by new unitary authorities, but the government said that other initially-scheduled 2025 elections would take place in the existing local government structure unless there was "strong justification otherwise", with the process of creating new unitary authorities delayed.<ref name="AutoZP-3"/><ref name="AutoZP-4"/> Four new combined authority mayoral elections — [[2028 Greater Essex mayoral election|Greater Essex]], [[2028 Hampshire and the Solent mayoral election|Hampshire and the Solent]], [[2028 Norfolk and Suffolk mayoral election|Norfolk and Suffolk]], and [[2028 Sussex and Brighton mayoral election|Sussex and Brighton]] — were delayed to 2028, having been originally scheduled for 2026.<ref name="independent_2877661"/>
+
+In December 2025, the [[Labour Party (UK)|Labour]] government invited 63 councils to raise capacity concerns with ongoing [[Upcoming structural changes to local government in England|local government reorganisation]] and request a postponement of their 2026 local elections, after also postponing 6 combined authority mayoral elections that were scheduled to occur on the same day. This move prompted criticism from the [[Electoral Commission (United Kingdom)|Electoral Commission]], which questioned the credibility of the reasoning given and said that it caused "unprecedented" uncertainty. The Commission stated that "There is a clear conflict of interest in asking existing Councils to decide how long it will be before they are answerable to voters". Opposition parties also criticised the decision, accusing Labour of denying people the right to vote.<ref name="AutoZP-5"/> By February 2026, the government confirmed that 30 of the 63 council elections had been postponed.<ref name="AutoZP-6"/><ref name="AutoZP-7"/><ref name="AutoZP-8"/> However, following a legal challenge by [[Reform UK]], which had made major gains in [[2025 United Kingdom local elections|the previous local elections]], the government withdrew on 16 February 2026 its plans to delay elections, after receiving legal advice that the delay could be unlawful; all scheduled elections for 2026, along with the delayed elections from 2025, were now to take place.<ref name="AutoZP-9"/>
+
+This is the second set of local elections during the premiership of Prime Minister [[Keir Starmer]], and it occurred during a time of Reform UK and the Greens rising sharply in opinion polls. It is the first set of local elections to take place after [[Zack Polanski]] became leader of the [[Green Party of England and Wales|Green Party]].<ref name=":3"/>
+
+== Campaigns ==
+{| class="floatright plainrowheaders wikitable collapsible collapsed"
+|+ Aggregate seats contested by party<ref name=":2"/>
+|-
+! scope="col" | Party
+! scope="col" | Seats
+|-
+! scope="row" | [[Labour Party (UK)|Labour]]
+| {{Composition bar|4900|5066|{{party color|Labour Party (UK)}}|width=100%|per=1}}
+|-
+! scope="row" | [[Reform UK]]
+| {{Composition bar|4821|5066|{{party color|Reform UK}}|width=100%|per=1}}
+|-
+! scope="row" | [[Conservative Party (UK)|Conservative]]
+| {{Composition bar|4770|5066|{{party color|Conservative Party (UK)}}|width=100%|per=1}}
+|-
+! scope="row" | [[Green Party of England and Wales|Green]]
+| {{Composition bar|4505|5066|{{party color|Green Party of England and Wales}}|width=100%|per=1}}
+|-
+! scope="row" | [[Liberal Democrats (UK)|Liberal Democrats]]
+| {{Composition bar|3949|5066|{{party color|Liberal Democrats (UK, 2025)}}|width=100%|per=1}}
+|-
+! scope="row" | [[Trade Unionist and Socialist Coalition|TUSC]]
+| {{Composition bar|286|5066|{{party color|Trade Unionist and Socialist Coalition}}|width=100%|per=1}}
+|-
+! scope="row" | [[Workers Party of Britain|Workers]]
+| {{Composition bar|69|5066|{{party color|Workers Party of Britain}}|width=100%|per=1}}
+|-
+! scope="row" | [[Social Democratic Party (UK, 1990–present)|SDP]]
+| {{Composition bar|48|5066|{{party color|Social Democratic Party (UK, 1990–present)}}|width=100%|per=1}}
+|-
+! scope="row" | [[Your Party (UK)|Your Party]]
+| {{Composition bar|20|5066|{{party color|Your Party (UK)}}|width=100%|per=1}}
+|-
+! scope="row" | [[Advance UK]]
+| {{Composition bar|17|5066|{{party color|Advance UK}}|width=100%|per=1}}
+|-
+! scope="row" | [[Rejoin EU]]
+| {{Composition bar|15|5066|{{party color|Rejoin EU}}|width=100%|per=1}}
+|-
+! scope="row" | [[Restore Britain]] 
+([[Great Yarmouth First]])
+|{{Composition bar|10|5066|{{party color|Great Yarmouth First}}|width=100%|per=1}}
+|}
+
+In England, Labour were defending more than 2,500 seats, the Conservatives over 1,300 and the Liberal Democrats just under 700.<ref name="AutoZP-10"/>
+
+Over 25,000 candidates were nominated to stand in the elections. Reform UK, Labour, the Conservatives and the Green party all stood candidates in over 95% of wards, while the Liberal Democrats had candidates in 86%. The only other party with candidates in more than 2% of wards was the [[Trade Unionist and Socialist Coalition]], with 9%.<ref name="AutoZP-11"/>
+
+=== Labour ===
+On 20 March 2026,[[Sharon Graham]] (the General Secretary of [[Unite the Union|Unite]])  said in a speech to refuse workers at a protest near a waste depot in [[Tyseley]], Birmingham that Labour would be "decimated" in the upcoming local elections and should "hang their heads in shame" over its handling of the [[Birmingham bin strike]].<ref name="AutoZP-12"/>
+
+On 30 March 2026, Keir Starmer launched Labour's local election campaign at [[City of Wolverhampton College]], West Midlands. According to ITV, [[City of Wolverhampton Council|Wolverhampton]] was at the time one of Labour's safest councils in the region and Keir Starmer denied [[2026 Birmingham City Council election|Birmingham]] was a "lost cause".<ref name="AutoZP-13"/> The BBC said Labour was going into the elections with consistently low [[Opinion polling for the next United Kingdom general election|poll ratings]].<ref name="AutoZP-14"/>
+
+=== Conservatives ===
+On 19 March 2026, [[Kemi Badenoch]] launched the Conservative campaign for the local elections at an event at [[Sinfonia Smith Square]] in [[Westminster]], London.<ref name="bbc_7959959"/><ref name="AutoZP-15"/>
+
+On 6 May 2026, Kemi Badenoch declined to rule out local pacts with Reform in an interview with [[Sky News]], suggesting she would be "happy" to see Conservative and Reform councillors collaborating to deliver right wing policies at a local level. 
+On 7 May 2026, she rowed back on this in an interview with the [[The Sun (United Kingdom)|The Sun]], saying "We're not doing deals with Reform. I don't want to see us helping Reform... they're not serious."<ref name="AutoZP-16"/>
+
+=== Liberal Democrats ===
+On 24 March 2026, [[Ed Davey]] launched the [[Liberal Democrats (UK)|Liberal Democrat]] campaign for the local elections at an event in Lovelace Lodge, in [[East Horsley]], Surrey.<ref name="AutoZP-17"/><ref name="getsurrey_33656656"/>
+
+=== Reform UK ===
+On 1 January 2026, [[Nigel Farage]] announced he wanted to go "double or quits" by planning to spend more than £5&nbsp;million over the following four months in the run-up to the local elections, saying he wanted to spend "every single penny in the bank account" on a mass direct mail and social media campaign. He called the year's set of local elections the "single most important event" before the [[Next UK general election|next general election]]. In August 2025, Reform UK received a £9&nbsp;million donation from [[Christopher Harborne]], a British–Thai billionaire businessman.<ref name="timesandstar_25734041"/>
+
+On 10 March 2026, Farage launched Reform's local election campaign at a live-streamed event with 1,500 supporters at GG's restaurant, in [[Newport, Isle of Wight|Newport]], Isle of Wight. This was the first in a planned nationwide series of rallies.<ref name="AutoZP-18"/>
+
+=== Green Party ===
+Following the election of [[Zack Polanski]] as [[Green Party of England and Wales|Green Party]] leader, the party rose sharply in popularity polls.<ref name=":0"/><ref name=":1"/>
+
+The Green Party launched its local elections campaign on 9 April 2026.<ref name="Green campaign"/> The party stated its desire to build and maintain council housing and social homes, pointing to Green-led councils in Lewes and Mid Suffolk, which built hundreds of new council homes in previous years.<ref name="Green campaign"/><ref name="Green campaign, BBC"/> It also vowed to put pressure on the Labour Party to introduce rent controls and abolish the leasehold system, "freeing five million people from the financial burden of service charges".<ref name="Green campaign, BBC"/>
+
+=== Restore Britain ===
+On 1 April 2026, [[Rupert Lowe]] announced [[Restore Britain]] would not stand candidates for the local elections except in the [[Great Yarmouth]] area of the [[2026 Norfolk County Council election]] through [[Great Yarmouth First]], its local affiliate party, stating the election would serve as a testing ground for future Restore Britain candidacies.<ref name="AutoZP-20"/>
+
+=== Independents ===
+Dissatisfied over the Labour government's [[United Kingdom and the Gaza war|position on the Gaza war]], a large number of [[Islam in the United Kingdom|Muslim]] candidates stood as independents, campaigning exclusively on [[Gaza war protests in the United Kingdom|pro-Gaza sentiments]].<ref>{{Cite news |last=Luhnow |first=David |last2=Colchester |first2=Max |date=2026-05-07 |title=The Surprising X Factor in Britain's Local Elections: Gaza |url=https://www.wsj.com/world/europe/the-surprising-x-factor-in-britains-local-elections-gaza-8e78f748 |access-date=2026-08-22 |work=Wall Street Journal |language=en-US |issn=0099-9660}}</ref> Many among them were endorsed by the [[Your Party (UK)|Your Party]]<ref>{{Cite news |last=Adu |first=Aletha |date=2026-04-02 |title=Your Party to focus local election efforts on backing independent candidates |url=https://www.theguardian.com/politics/2026/apr/02/your-party-to-focus-local-election-efforts-on-backing-independent-candidates |access-date=2026-08-22 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref> and [[The Muslim Vote]].<ref>{{Cite web |last=tmv-sm |date=2026-05-07 |title=TMV 2026 Local Elections Endorsements {{!}} The Muslim Vote |url=https://themuslimvote.co.uk/tmv-endorsements/ |access-date=2026-08-22 |language=en}}</ref> In Birmingham, significant controversy erupted over the candidature of Shahid Butt, a [[British Pakistanis|British Pakistani]] who had been convicted in a plot of bombing the [[United Kingdom–Yemen relations|British consulate]], an [[Christianity in Yemen|Anglican Church]] and a Swiss-owned hotel in [[Yemen]] in 1999,<ref>{{Cite web |date=2026-02-08 |title=Shahid Butt defends Birmingham election candidacy despite bomb plot past |url=https://www.bbc.com/news/articles/c9wxwrxn877o |access-date=2026-08-22 |website=www.bbc.com |language=en-GB}}</ref> who campaigned on an explicitly [[New antisemitism|new antisemitic]] platform.<ref>{{Cite web |date=2026-02-01 |title=Muslims shouldn't be friends with Jews, said convicted terrorist council candidate |url=https://www.yahoo.com/news/articles/muslims-shouldn-t-friends-jews-201943860.html |access-date=2026-08-22 |website=Yahoo News |language=en-US}}</ref> 
+
+== Results ==
+[[File:Candidates and party agents watching the count in Highgate Ward, 2026.jpg|thumb|Candidates and party agents watching the count for the 7 May 2026 Camden Council elections in Highgate ward]]
+=== Overview ===
+With all 136 councils being declared, Reform UK took 1,453 councillor positions, an increase of 1,451 seats. Labour took 1,068 seats, a decrease of 1,496 seats. The Tories took 801 seats, a decrease of 563 seats. The Liberal Democrats took 844 seats, an increase of 155. The Green Party took 587 seats, an increase of 411. Independent-orientated candidates won 212 seats, up 34 seats. The Residents' Association won 36 seats, a decrease of 31.<ref name=":5"/>
+
+Labour lost control of 38 councils, Reform UK gained 14 councils, Conservatives lost 6 councils, the Liberal Democrats gained 1 council, Green gained 5 councils, and 23 councils switched to being in a state of no overall control by a political party.<ref name=":5" />
+
+=== London boroughs ===
+{{main|2026 London local elections}}
+
+Elections for all councillors in all thirty-two [[London boroughs]] have been held in 2026 in line with their normal election schedule. The previous elections to London borough councils were held in [[2022 London local elections|2022]], which saw Labour win its second-best result in any London election and the Conservatives return their lowest-ever number of councillors in the capital.<ref name="starmersparty" />
+
+{{sticky-header}}
+{| class="wikitable collapsible collapsed sortable sticky-header-multi"
+|-
+! rowspan="3" | Council
+! rowspan="3" | Seats
+! colspan="8" | Council control before election
+! rowspan="3" | Seats
+! colspan="15" | Council control after election
+|-
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! Election Details
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Barking and Dagenham London Borough Council|Barking and Dagenham]]
+| 51
+| style = "background:#FFCCD9;" | 47
+| 1
+| 0
+| 3
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| 51
+| style = "background:#FFCCD9;" | 38<br>{{decrease}} 9
+| 0<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 4<br>{{increase}} 1
+| 9<br>{{increase}} 9
+| 0<br>{{steady}}
+|{{Party name with colour|Labour Party (UK)}}
+| [[2026 Barking and Dagenham London Borough Council election|Details]]
+|-
+| [[Barnet London Borough Council|Barnet]]
+| 63
+| style = "background:#FFCCD9;" | 40
+| 19
+| 0
+| 1
+| 1
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| 63
+| 31<br>{{decrease}} 9
+| 31<br>{{increase}} 12
+| 0<br>{{steady}}
+| 1<br>{{steady}}
+| 0<br>{{decrease}} 1
+| 0<br>{{decrease}} 2
+| {{Party name with colour|No overall control}} (Labour minority)
+| [[2026 Barnet London Borough Council election|Details]]
+|-
+| [[Bexley London Borough Council|Bexley]]
+| 45
+| 12
+| style = "background:#CCEBFF;" | 30
+| 0
+| 0
+| 0
+| 3
+| {{Party name with colour|Conservative Party (UK)}}
+| 45
+| 9<br>{{decrease}} 3
+| style = "background:#CCEBFF;" | 29<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 7<br>{{nowrap|{{increase}} 7}}
+| 0<br>{{decrease}} 3
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Bexley London Borough Council election|Details]]
+|-
+| [[Brent London Borough Council|Brent]]
+| 57
+| style = "background:#FFCCD9;" | 42
+| 6
+| 3
+| 5
+| 0
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| 57
+| 26<br>{{decrease}} 16
+| 11<br>{{increase}} 5
+| 11<br>{{increase}} 8
+| 9<br>{{increase}} 4
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| {{Party name with colour|No overall control}} (Labour minority)
+| [[2026 Brent London Borough Council election|Details]]
+|-
+| [[Bromley London Borough Council|Bromley]]
+| 58
+| 11
+| style = "background:#CCEBFF;" | 33
+| 5
+| 0
+| 3
+| 6
+| {{Party name with colour|Conservative Party (UK)}}
+| 58
+| 8<br>{{nowrap|{{decrease}} 3}}
+| style = "background:#CCEBFF;" | 35<br>{{nowrap|{{increase}} 2}}
+| 6<br>{{nowrap|{{increase}} 1}}
+| 0<br>{{steady}}
+| 6<br>{{nowrap|{{increase}} 3}}
+| {{Hidden|3 {{decrease}} 3|Chislehurst Matters:3|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Bromley London Borough Council election|Details]]
+|-
+| [[Camden London Borough Council|Camden]]
+| 55
+| style = "background:#FFCCD9;" | 45
+| 3
+| 6
+| 1
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| 55
+| style = "background:#FFCCD9;" | 30<br>{{decrease}} 15
+| 3<br>{{steady}}
+| 10<br>{{increase}} 4
+| 11<br>{{increase}} 10
+| 0<br>{{steady}}
+| {{Hidden|1 {{increase}} 1|Camden People's Alliance:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Camden London Borough Council election|Details]]
+|-
+| [[Croydon London Borough Council|Croydon]]
+| 70
+| 34
+| style = "background:#CCEBFF;" | 33{{efn|name=conservativemayorled|Led by a Conservative Mayor}}
+| 1
+| 2
+| 0
+| 0
+| {{Party name with colour|No overall control}} <br/>(Conservative minority)
+| 70
+|30<br>{{decrease}} 4
+|28<br>{{decrease}} 5
+|2<br>{{increase}} 1
+|8<br>{{increase}} 6
+|2<br>{{increase}} 2
+|0<br>{{steady}}
+| {{Party name with colour|No overall control}}
+| [[2026 Croydon London Borough Council election|Details]]
+|-
+| [[Ealing London Borough Council|Ealing]]
+| 70
+| style = "background:#FFCCD9;" | 59
+| 4
+| 7
+| 0
+| 0
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| 70
+| style = "background:#FFCCD9;" | 46<br>{{nowrap|{{decrease}} 13}}
+| 5<br>{{increase}} 1
+| 13<br>{{nowrap|{{increase}} 6}}
+| 5<br>{{increase}} 5
+| 0<br>{{steady}}
+| {{Hidden|1 {{increase}} 1|Independent:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Ealing London Borough Council election|Details]]
+|-
+| [[Enfield London Borough Council|Enfield]]
+| 63
+| style = "background:#FFCCD9;" | 35
+| 25
+| 0
+| 0
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 63
+| 27<br>{{decrease}} 8
+| 31<br>{{increase}} 6
+| 0<br>{{steady}}
+| 5<br>{{increase}} 5
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 3
+| {{Party name with colour|No overall control}}
+| [[2026 Enfield London Borough Council election|Details]]
+|-
+| [[Greenwich London Borough Council|Greenwich]]
+| 55
+| style = "background:#FFCCD9;" | 47
+| 4
+| 0
+| 2
+| 0
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| 55
+| style = "background:#FFCCD9;" | 35<br>{{decrease}} 12
+| 6<br>{{increase}} 2
+| 0<br>{{steady}}
+| 13<br>{{increase}} 11
+| 1<br>{{increase}} 1
+| 0<br>{{decrease}} 2
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Greenwich London Borough Council election|Details]]
+|-
+| [[Hackney London Borough Council|Hackney]]
+| 57
+| style = "background:#FFCCD9;" | 44
+| 6
+| 0
+| 4
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 57
+| 9<br>{{decrease}} 35
+| 6<br>{{steady}}
+| 0<br>{{steady}}
+| style = "background:#CCFFC6;" | 42<br>{{increase}} 38
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 3 
+| {{Party name with colour|Green Party of England and Wales}}
+| [[2026 Hackney London Borough Council election|Details]]
+|-
+| [[Hammersmith and Fulham London Borough Council|Hammersmith and Fulham]]
+| 50
+| style = "background:#FFCCD9;" | 36
+| 10
+| 0
+| 2
+| 0
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| 50
+| style = "background:#FFCCD9;" | 38<br>{{increase}} 2
+| 12<br>{{increase}} 2
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Hammersmith and Fulham London Borough Council election|Details]]
+|-
+| [[Haringey London Borough Council|Haringey]]
+| 57
+| style = "background:#FFCCD9;" | 43
+| 0
+| 7
+| 2
+| 0
+| 5
+| {{Party name with colour|Labour Party (UK)}}
+| 57
+| 21<br>{{decrease}} 22
+| 0<br>{{steady}}
+| 8<br>{{increase}} 1
+| 28<br>{{increase}} 26
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 5 
+| {{Party name with colour|No overall control}} (Green minority)
+| [[2026 Haringey London Borough Council election|Details]]
+|-
+| [[Harrow London Borough Council|Harrow]]
+| 55
+| 23
+| style = "background:#CCEBFF;" | 31
+| 0
+| 0
+| 0
+| 1
+| {{Party name with colour|Conservative Party (UK)}}
+| 55
+| 12<br>{{decrease}} 11
+| style = "background:#CCEBFF;" | 42<br>{{increase}} 11
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 1{{Hidden|1 {{steady}}|[[Arise Harrow|Arise]]:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Harrow London Borough Council election|Details]]
+|-
+| [[Havering London Borough Council|Havering]]
+| 55
+| 8
+| 16
+| 0
+| 0
+| 1
+| style = "background:#DCDCDC;" | 30
+| {{Party name with colour|No overall control}} <br/>([[Havering Residents Association|HRA]] minority)
+| 55
+| 2<br>{{decrease}} 6
+| 0<br>{{decrease}} 16
+| 0<br>{{steady}} 
+| 0<br>{{steady}}
+| style="background:#CCF8FF;"| 39<br>{{increase}} 38
+| {{Hidden|14 {{decrease}} 16|Havering Residents Association:11 Harold Wood Hill Park Residents Association:3|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Reform UK}}
+| [[2026 Havering London Borough Council election|Details]]
+|-
+| [[Hillingdon London Borough Council|Hillingdon]]
+| 53<ref>The election for two councillors in Hillingdon West ward was rescheduled for 18 June</ref>
+| 16
+| style = "background:#CCEBFF;" | 30
+| 0
+| 1
+| 0 
+| 5
+| {{Party name with colour|Conservative Party (UK)}}
+| 53
+| 16<br>{{steady}}
+| style = "background:#CCEBFF;" | 30<br>{{steady}} 
+| 0<br>{{steady}}
+| 1<br>{{steady}}
+| 4<br>{{increase}} 4
+| 0<br>{{decrease}} 5
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Hillingdon London Borough Council election|Details]]
+|-
+| [[Hounslow London Borough Council|Hounslow]]
+| 62
+| style = "background:#FFCCD9;" | 45
+| 10
+| 0
+| 1
+| 0
+| 6
+| {{Party name with colour|Labour Party (UK)}}
+| 62
+| style = "background:#FFCCD9;" | 32<br>{{decrease}} 13
+| 17<br>{{increase}} 7
+| 1<br>{{increase}} 1
+| 3<br>{{increase}} 2
+| 8<br>{{increase}} 8
+| {{Hidden|1 {{decrease}} 5|Independent:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Hounslow London Borough Council election|Details]]
+|-
+| [[Islington London Borough Council|Islington]]
+| 51
+| style = "background:#FFCCD9;" | 44
+| 0
+| 0
+| 3
+| 0
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| 51
+| style = "background:#FFCCD9;" | 32<br>{{decrease}} 12
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 19<br>{{increase}} 16
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 4
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Islington London Borough Council election|Details]]
+|-
+| [[Kensington and Chelsea London Borough Council|Kensington and Chelsea]]
+| 50
+| 7
+| style = "background:#CCEBFF;" | 36
+| 2
+| 1
+| 0
+| 4
+| {{Party name with colour|Conservative Party (UK)}}
+| 50
+| 13<br>{{increase}} 6
+| style = "background:#CCEBFF;" | 34<br>{{decrease}} 2
+| 3<br>{{increase}} 1
+| 0<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 4
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Kensington and Chelsea London Borough Council election|Details]]
+|-
+| [[Kingston upon Thames London Borough Council|Kingston upon Thames]]
+| 48
+| 0
+| 2
+| style = "background:#FFD9BF;" | 42
+| 0
+| 0
+| 4
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 48
+| 0<br>{{steady}}
+| 2<br>{{steady}}
+| style = "background:#FFD9BF;" | 44<br>{{increase}} 2
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| {{Hidden|2 {{decrease}} 2|Kingston Independent Residents Group:2|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| [[2026 Kingston upon Thames London Borough Council election|Details]]
+|-
+| [[Lambeth London Borough Council|Lambeth]]
+| 63
+| style = "background:#FFCCD9;" | 55
+| 0
+| 4
+| 4
+| 0
+| 1 
+| {{Party name with colour|Labour Party (UK)}}
+| 63
+|26<br>{{decrease}} 32
+|0<br>{{steady}}
+|8<br>{{increase}} 5
+|29<br>{{increase}} 27
+|0<br>{{steady}}
+|0<br>{{steady}}
+| {{Party name with colour|No overall control}}
+| [[2026 Lambeth London Borough Council election|Details]]
+|-
+| [[Lewisham London Borough Council|Lewisham]]
+| 54
+| style = "background:#FFCCD9;" | 50
+| 0
+| 0
+| 4
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| 54
+| 14<br> {{decrease}} 36
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| style = "background:#CCFFC6;" | 40<br> {{increase}} 36
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| {{Party name with colour|Green Party of England and Wales}}
+| [[2026 Lewisham London Borough Council election|Details]]
+|-
+| [[Merton London Borough Council|Merton]]
+| 57
+| style = "background:#FFCCD9;" | 30
+| 7
+| 16
+| 0
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 57
+| style = "background:#FFCCD9;" | 32<br>{{increase}} 2
+| 4<br>{{decrease}} 3
+| 19<br>{{increase}} 3
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| {{Hidden|2 {{decrease}} 1|Merton Park Ward Independent Residents:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Merton London Borough Council election|Details]]
+|-
+| [[Newham London Borough Council|Newham]]
+| 66
+| style = "background:#FFCCD9;" | 56
+| 0
+| 0
+| 3
+| 0
+| 7
+| {{Party name with colour|Labour Party (UK)}}
+| 66
+| 26<br>{{decrease}} 30
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 16<br>{{increase}} 13
+| 0<br>{{steady}}
+| {{Hidden|24 {{increase}} 17|Newham Independents:24|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|No overall control}}
+| [[2026 Newham London Borough Council election|Details]]
+|-
+| [[Redbridge London Borough Council|Redbridge]]
+| 63
+| style = "background:#FFCCD9;" | 54
+| 5
+| 0
+| 0
+| 0
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| 63
+| style = "background:#FFCCD9;" | 43<br>{{decrease}} 11
+| 5<br>{{steady}}
+| 0<br>{{steady}}
+| 5<br>{{increase}} 5
+| 1<br>{{increase}} 1
+| {{Hidden|9 {{increase}} 5|Redbridge Independents:9|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Redbridge London Borough Council election|Details]]
+|-
+| [[Richmond upon Thames London Borough Council|Richmond upon Thames]]
+| 54
+| 0
+| 0
+| style = "background:#FFD9BF;" | 49
+| 5
+| 0
+| 0
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 54
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| style = "background:#FFD9BF;" | 54<br>{{increase}} 5
+| 0<br>{{decrease}} 5
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| [[2026 Richmond upon Thames London Borough Council election|Details]]
+|-
+| [[Southwark London Borough Council|Southwark]]
+| 63
+| style = "background:#FFCCD9;" | 45
+| 0
+| 11
+| 4
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 63
+| 29<br>{{decrease}} 16
+| 0<br>{{steady}}
+| 12<br>{{increase}} 1
+| 22<br>{{increase}} 18
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 3
+| {{Party name with colour|No overall control}}
+| [[2026 Southwark London Borough Council election|Details]]
+|-
+| [[Sutton London Borough Council|Sutton]]
+| 55
+| 2
+| 21
+| style = "background:#FFD9BF;" | 29
+| 0
+| 0
+| 3
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 55
+| 1<br>{{decrease}} 1
+| 0<br>{{decrease}} 21
+| style = "background:#FFD9BF;" | 51<br>{{increase}} 22
+| 0<br>{{steady}}
+| 2<br>{{increase}} 2
+| {{Hidden|1 {{decrease}} 2|Independent:9|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| [[2026 Sutton London Borough Council election|Details]]
+|-
+| [[Tower Hamlets London Borough Council|Tower Hamlets]]
+| 45
+| 16
+| 1
+| 0
+| 1
+| 0
+| 27
+| {{Party name with colour|Aspire (political party)}}
+| 45
+| 5<br>{{decrease}} 7
+| 1<br>{{steady}}
+| 1<br>{{increase}} 1
+| 5<br>{{increase}} 4
+| 0<br>{{steady}}
+| {{Hidden|33 {{increase}} 6|Aspire:33|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|Aspire (political party)}}
+| [[2026 Tower Hamlets London Borough Council election|Details]]
+|-
+| [[Waltham Forest London Borough Council|Waltham Forest]]
+| 60
+| style = "background:#FFCCD9;" | 45
+| 12
+| 0
+| 0
+| 1
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| 60
+| 15<br>{{decrease}} 30
+| 14<br>{{increase}} 2
+| 0<br>{{steady}}
+| style = "background:#CCFFC6;" | 31<br>{{increase}} 31
+| 0<br>{{decrease}} 1
+| 0<br>{{decrease}} 2
+| {{Party name with colour|Green Party of England and Wales}}
+| [[2026 Waltham Forest London Borough Council election|Details]]
+|-
+| [[Wandsworth London Borough Council|Wandsworth]]
+| 58
+| style = "background:#FFCCD9;" | 34
+| 21
+| 0
+| 0
+| 1
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| 58
+| 28<br>{{decrease}} 6
+| 29<br>{{increase}} 8
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| {{Hidden|1 {{decrease}} 1|Independent:1|headerstyle=font-weight:normal;line-height:9px;}}
+| {{Party name with colour|No overall control}}
+| [[2026 Wandsworth London Borough Council election|Details]]
+|-
+| [[Westminster London Borough Council|Westminster]]
+| 54
+| style = "background:#FFCCD9;" | 28
+| 24
+| 0
+| 0
+| 2
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| 54
+| 22<br>{{decrease}} 6
+| style = "background:#CCEBFF;" | 32<br>{{increase}} 8
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 2
+| 0<br>{{steady}}
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Westminster City Council election|Details]]
+|- class="sortbottom"
+! style="text-align:left;" | All 32 councils
+! 1,817
+! 1,046
+! 386
+! 181
+! 47
+! 13
+! 136
+|colspan=1|
+! style="text-align:left;" | All 32 councils
+! 1,817
+! 696
+! 407
+! 243
+! 297
+! 79
+! 93
+|}
+
+=== Metropolitan boroughs ===
+There are thirty-six metropolitan boroughs, which are single-tier local authorities. Thirty-two of them had an election in 2026 ([[City of Doncaster|Doncaster]], [[Liverpool City Council|Liverpool]], [[Wirral Council|Wirral]] and [[Rotherham Metropolitan Borough Council|Rotherham]] do not). Of these, [[Birmingham City Council]] and [[St Helens Council]] hold their elections on a four-year cycle from 2022, so were due to hold an election in 2026. In 2025 [[Barnsley Council]] held a public consultation regarding the permanent adoption of the whole council election cycle, with the result that Barnsley will hold its elections on a four-year cycle starting from 2026.<ref name="moderngov_125359"/>
+
+The remaining twenty-nine councils generally elect a third of their councillors every year for three years with no election in each fourth year, on the same timetable which included elections in 2026. Thirteen of these metropolitan borough councils had all of their councillors up for election in 2026 rather than the usual one-third, following ward boundary changes from their [[LGBCE]] electoral review. All thirteen will likely be reverting to thirds in 2027, 2028 and 2030.
+
+==== Elections for all councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! rowspan="3" | Seats
+! colspan="8" | Council control before election
+! rowspan="3" | Election details
+! colspan="8" | Council control after election
+|-
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Barnsley Metropolitan Borough Council|Barnsley]]
+| 63
+| style = "background:#FFCCD9;" | 46
+| 1
+| 12
+| 0
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Barnsley Metropolitan Borough Council election|Details]]
+| 11<br>{{decrease}} 35
+| 0<br>{{decrease}} 1
+| 8<br>{{decrease}} 4
+| 0<br>{{steady}}
+| style="background:#CCF8FF;"| 42<br>{{increase}} 42
+| 2<br>{{decrease}} 1
+| {{Party name with colour|Reform UK}}
+|-
+| [[Birmingham City Council|Birmingham]]
+| 101
+| style = "background:#FFCCD9;" | 51
+| 21
+| 13
+| 2
+| 0
+| 12
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Birmingham City Council election|Details]]
+| 17<br>{{decrease}} 34
+| 16<br>{{decrease}} 5
+| 12<br>{{decrease}} 1
+| 19<br>{{increase}} 17
+| 23<br>{{increase}} 23
+| 14<br>{{steady}}
+| {{Party name with colour|No overall control}}<br/>(Lib Dem/Green/Better Birmingham Ind. minority)<ref name="AutoZP-21"/>
+|-
+| [[City of Bradford Metropolitan District Council|Bradford]]
+| 90<ref>The election for three councillors in Idle & Thackley Centre ward was rescheduled for 18 June</ref>
+| style = "background:#FFCCD9;" | 47
+| 13
+| 5
+| 10
+| 0
+| 15
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 City of Bradford Metropolitan District Council election|Details]]
+| 17<br>{{decrease}} 30
+| 18<br>{{increase}} 5
+| 1<br>{{decrease}} 4
+| 9<br>{{decrease}} 1
+| 29<br>{{increase}} 29
+| 13<br>{{decrease}} 2
+| {{Party name with colour|No overall control}} (Reform minority)
+|-
+| [[Calderdale Metropolitan Borough Council|Calderdale]]
+| 54
+| style = "background:#FFCCD9;" | 26
+| 8
+| 6
+| 3
+| 3
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Calderdale Metropolitan Borough Council election|Details]]
+| 8<br>{{decrease}} 18
+| 0<br>{{decrease}} 8
+| 2<br>{{decrease}} 4
+| 7<br>{{increase}} 4
+| style="background:#CCF8FF;"|34<br>{{increase}} 31
+| 3<br>{{steady}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Coventry City Council|Coventry]]
+| 54
+| style = "background:#FFCCD9;" | 39
+| 10
+| 0
+| 2
+| 2
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Coventry City Council election|Details]]
+| 24<br>{{decrease}} 15
+| 6<br>{{decrease}} 4
+| 0<br>{{steady}}
+| 4<br>{{increase}} 2
+| 20<br>{{increase}} 18
+| 0<br>{{decrease}} 1
+| {{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Gateshead Metropolitan Borough Council|Gateshead]]
+| 66
+| style = "background:#FFCCD9;" | 46
+| 0
+| 18
+| 0
+| 0
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Gateshead Metropolitan Borough Council election|Details]]
+|12<br>{{nowrap|{{down}} 34}}
+|0<br>{{nowrap|{{steady}}}}
+|13<br>{{nowrap|{{down}} 5}}
+|3<br>{{nowrap|{{up}} 3}}
+|style="background:#CCF8FF;"|38<br>{{nowrap|{{up}} 38}}
+|0<br>{{nowrap|{{down}} 2}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Kirklees Council|Kirklees]]
+| 69
+| style = "background:#FFCCD9;" | 23
+| 16
+| 9
+| 4
+| 0
+| 16
+|  {{Party name with colour|No overall control}} <br/>(Labour minority)
+| [[2026 Kirklees Metropolitan Borough Council election|Details]]
+| 0<br>{{decrease}} 23
+| 9<br>{{decrease}} 7
+| 5<br>{{decrease}} 4
+| 12<br>{{increase}} 8
+| 29<br>{{increase}} 29
+| 14<br>{{decrease}} 2
+| {{Party name with colour|No overall control}}
+|-
+| [[Newcastle City Council|Newcastle upon Tyne]]
+| 78
+| style = "background:#FFCCD9;" | 34
+| 1
+| 22
+| 4
+| 0
+| 15
+|  {{Party name with colour|No overall control}} <br/>(Labour minority)
+| [[2026 Newcastle City Council election|Details]]
+| 2<br>{{decrease}} 32
+| 0<br>{{decrease}} 1
+| 25<br>{{increase}} 3
+| 24<br>{{increase}} 20
+| 24<br>{{increase}} 24
+| 3<br>{{decrease}} 12
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+|-
+| [[Sandwell Metropolitan Borough Council|Sandwell]]
+| 72
+| style = "background:#FFCCD9;" | 60
+| 4
+| 0
+| 2
+| 0
+| 5
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Sandwell Metropolitan Borough Council election|Details]]
+|28<br>{{nowrap|{{down}} 32}}
+|0<br>{{nowrap|{{decrease}} 4}}
+|0<br>{{nowrap|{{steady}}}}
+|2<br>{{nowrap|{{steady}}}}
+|style="background:#CCF8FF;"|41<br>{{nowrap|{{up}} 41}}
+|1<br>{{nowrap|{{down}} 4}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Sefton Council|Sefton]]
+| 66
+| style = "background:#FFCCD9;" | 51
+| 3
+| 9
+| 1
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Sefton Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 36<br>{{decrease}} 15
+| 0<br>{{decrease}} 3
+| 17<br>{{increase}} 8
+| 3<br>{{increase}} 2
+| 5<br>{{increase}} 4
+| 5<br>{{increase}} 4
+|{{Party name with colour|Labour Party (UK)}}
+|-
+| [[Solihull Metropolitan Borough Council|Solihull]]
+| 51
+| 1
+| style = "background:#CCEBFF;" | 28
+| 8
+| 8
+| 3
+| 3
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Solihull Metropolitan Borough Council election|Details]]
+|0<br>{{decrease}} 1
+|24<br>{{decrease}} 4
+|6<br>{{decrease}} 2
+|4<br>{{decrease}} 4
+|17<br>{{increase}} 14
+|0<br>{{decrease}} 3
+| {{Party name with colour|No overall control}}
+|-
+| [[South Tyneside Council|South Tyneside]]
+| 54
+| style = "background:#FFCCD9;" | 27
+| 0
+| 0
+| 9
+| 0
+| 18
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 South Tyneside Metropolitan Borough Council election|Details]]
+|1<br>{{nowrap|{{down}} 26}}
+|0<br>{{nowrap|{{steady}}}}
+|0<br>{{nowrap|{{steady}}}}
+|10<br>{{nowrap|{{up}} 1}}
+|style="background:#CCF8FF;"|41<br>{{nowrap|{{up}} 41}}
+|2<br>{{nowrap|{{down}} 16}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[St Helens Council|St Helens]]
+| 48<ref>The election for two councillors in St Helens Town Centre ward was rescheduled for 25 June</ref>
+| style = "background:#FFCCD9;" | 28
+| 2
+| 3
+| 4
+| 3
+| 6
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 St Helens Metropolitan Borough Council election|Details]]
+|2<br>{{nowrap|{{down}} 26}}
+|1<br>{{nowrap|{{down}} 1}}
+|3<br>{{nowrap|{{steady}}}}
+|0<br>{{nowrap|{{down}} 4}}
+|style="background:#CCF8FF;"|34<br>{{nowrap|{{up}} 31}}
+|6<br>{{nowrap|{{steady}}}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Sunderland City Council|Sunderland]]
+| 75
+| style = "background:#FFCCD9;" | 48
+| 9
+| 12
+| 1
+| 0
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Sunderland City Council election|Details]]
+|5<br>{{nowrap|{{down}} 43}}
+|0<br>{{nowrap|{{down}} 9}}
+|12<br>{{nowrap|{{steady}}}}
+|0<br>{{nowrap|{{down}} 1}}
+|style="background:#CCF8FF;"|58<br>{{nowrap|{{up}} 58}}
+|0<br>{{nowrap|{{down}} 4}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Wakefield Council|Wakefield]]
+| 63
+| style = "background:#FFCCD9;" | 48
+| 1
+| 2
+| 1
+| 2
+| 9
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Wakefield Metropolitan District Council election|Details]]
+|1<br>{{nowrap|{{down}} 47}}
+|1<br>{{nowrap|{{steady}}}}
+|2<br>{{nowrap|{{steady}}}}
+|1<br>{{nowrap|{{steady}}}}
+|style="background:#CCF8FF;"|58<br>{{nowrap|{{up}} 56}}
+|0<br>{{nowrap|{{down}} 9}}
+|{{Party name with colour|Reform UK}}
+|-
+| [[Walsall Council|Walsall]]
+| 60
+| 11
+| style = "background:#CCEBFF;" | 29
+| 0
+| 0
+| 0
+| 20
+| {{Party name with colour|Conservative Party (UK)}}
+| [[2026 Walsall Metropolitan Borough Council election|Details]]
+|1<br>{{nowrap|{{down}} 11}}
+|10<br>{{nowrap|{{down}} 19}}
+|0<br>{{nowrap|{{steady}}}}
+|0<br>{{nowrap|{{steady}}}}
+|style="background:#CCF8FF;"|40<br>{{nowrap|{{up}} 40}}
+|9<br>{{nowrap|{{down}} 11}}
+|{{Party name with colour|Reform UK}}
+|- class="sortbottom"
+! style="text-align:left;" | 16 councils
+! 1,064
+! colspan="17" |
+|}
+
+==== Elections for one third of councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! colspan="2" | Seats
+! colspan="8" | Council control before election
+! rowspan="3" | Election details
+! colspan="8" | Council control after election
+|-
+! rowspan="2" | up
+! rowspan="2" | of
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Bolton Council|Bolton]]
+| 20
+| 60
+| style = "background:#FFCCD9;" | 25
+| 15
+| 6
+| 0
+| 1
+| 13
+| {{Party name with colour|No overall control}} <br/>(Labour minority)
+| [[2026 Bolton Metropolitan Borough Council election|Details]]
+| 20<br>{{nowrap|{{decrease}} 5}}
+| 11<br>{{nowrap|{{decrease}} 4}}
+| 5<br>{{nowrap|{{decrease}} 1}}
+| 3<br>{{nowrap|{{increase}} 3}}
+| 10<br>{{nowrap|{{increase}} 9}}
+| 11<br>{{decrease}} 2
+| {{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Bury Metropolitan Borough Council|Bury]]
+| 17<ref>The election for one councillor in Moorside ward was rescheduled for 18 June</ref>
+| 51
+| style = "background:#FFCCD9;" | 32
+| 5
+| 0
+| 0
+| 3
+| 11
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Bury Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 30<br>{{decrease}} 2
+| 3<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 6<br>{{increase}} 3
+| 12<br>{{increase}} 1
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Dudley Metropolitan Borough Council|Dudley]]
+| 24+1
+| 72
+| 23
+| style = "background:#CCEBFF;" | 33    
+| 5
+| 0
+| 3
+| 7
+| {{Party name with colour|No overall control}} <br/>(Conservative minority)
+| [[2026 Dudley Metropolitan Borough Council election|Details]]
+| 15<br>{{nowrap|{{decrease}} 8}}
+| 27<br>{{nowrap|{{decrease}} 6}}
+| 4<br>{{nowrap|{{decrease}} 1}}
+| 0<br>{{steady}}
+| 23<br>{{nowrap|{{increase}} 20}}
+| 3<br>{{decrease}}4
+| {{Party name with colour|No overall control}}
+|-
+| [[Knowsley Metropolitan Borough Council|Knowsley]]
+| 15+1
+| 45
+| style = "background:#FFCCD9;" | 30
+| 0
+| 3
+| 7
+| 0
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Knowsley Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 24<br>{{decrease}} 6
+| 0<br>{{steady}}
+| 3<br>{{steady}}
+| 8<br>{{steady}}
+| 4<br>{{increase}} 4
+| 6<br>{{increase}} 2
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Leeds City Council|Leeds]]
+| 33+3
+| 99
+| style = "background:#FFCCD9;" | 56
+| 13
+| 6
+| 6
+| 2
+| 12
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Leeds City Council election|Details]]
+| 48<br>{{decrease}} 8
+| 14<br>{{increase}} 1
+| 6<br>{{steady}}
+| 11<br>{{increase}} 5
+| 10<br>{{increase}} 8
+| 10<br>{{decrease}} 2
+| {{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Manchester City Council|Manchester]]
+| 32
+| 96
+| style = "background:#FFCCD9;" | 87
+| 0
+| 4
+| 4
+| 0
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Manchester City Council election|Details]]
+| style = "background:#FFCCD9;" | 63<br>{{nowrap|{{decrease}} 24}}
+| 0<br>{{steady}}
+| 4<br>{{steady}}
+| 21<br>{{nowrap|{{increase}} 17}}
+| 7<br>{{nowrap|{{increase}} 7}}
+| 1<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[North Tyneside Council|North Tyneside]]
+| 20
+| 60
+| style = "background:#FFCCD9;" | 50
+| 8
+| 0
+| 0
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 North Tyneside Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 38<br>{{decrease}} 12
+| 8<br>{{steady}}
+| 0<br>{{steady}}
+| 2<br>{{increase}} 2
+| 11<br>{{increase}} 10
+| 1<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Oldham Council|Oldham]]
+| 20
+| 60
+| style = "background:#FFCCD9;" | 26
+| 6
+| 9
+| 0
+| 3
+| 16
+| {{Party name with colour|No overall control}} <br/>(Labour minority)
+| [[2026 Oldham Metropolitan Borough Council election|Details]]
+| 18<br>{{decrease}} 8
+| 4<br>{{decrease}} 2
+| 6<br>{{decrease}} 3
+| 0<br>{{steady}}
+| 16<br>{{increase}} 13
+| 16<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Rochdale Borough Council|Rochdale]]
+| 20
+| 60
+| style = "background:#FFCCD9;" | 43
+| 8
+| 3
+| 0
+| 2
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Rochdale Metropolitan Borough Council election|Details]]
+ | style = "background:#FFCCD9;" | 31<br>{{decrease}} 12
+| 7<br>{{decrease}} 1
+| 3<br>{{steady}}
+| 0<br>{{steady}}
+| 15<br>{{increase}} 13
+| 4<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Salford City Council|Salford]]
+| 20+1
+| 60
+| style = "background:#FFCCD9;" | 45
+| 7
+| 2
+| 0
+| 1
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Salford City Council election|Details]]
+| style = "background:#FFCCD9;" | 34<br>{{decrease}} 13
+| 6<br>{{decrease}} 1
+| 1<br>{{decrease}} 1
+| 3<br>{{increase}} 3
+| 14<br>{{increase}} 13
+| 2<br>{{decrease}} 1
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Sheffield City Council|Sheffield]]
+| 28+2
+| 84
+| style = "background:#FFCCD9;" | 34
+| 0
+| 27
+| 14
+| 1
+| 6
+| {{Party name with colour|No overall control}} <br/>(Labour minority)
+| [[2026 Sheffield City Council election|Details]]
+| 25<br>{{decrease}} 10
+| 0<br>{{steady}}
+| 22<br>{{decrease}} 6
+| 20<br>{{increase}} 6
+| 13<br>{{increase}} 12
+| 4<br>{{decrease}} 2
+| {{Party name with colour|No overall control}}
+|-
+| [[Stockport Metropolitan Borough Council|Stockport]]
+| 21
+| 63
+| 19
+| 1
+| style = "background:#FFD9BF;" | 30
+| 3
+| 0
+| 10
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+| [[2026 Stockport Metropolitan Borough Council election|Details]]
+| 14<br>{{decrease}} 5
+| 1<br>{{steady}}
+| style = "background:#FFD9BF;" | 33<br>{{increase}} 3
+| 4<br>{{increase}} 1
+| 2<br>{{increase}} 2
+| 9<br>{{decrease}} 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Tameside Metropolitan Borough Council|Tameside]]
+| 19
+| 57
+| style = "background:#FFCCD9;" | 38
+| 7
+| 0
+| 0
+| 1
+| 10
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Tameside Metropolitan Borough Council election|Details]]
+| 25<br>{{decrease}} 14
+| 5<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 19<br>{{increase}} 18
+| 8<br>{{decrease}} 2
+| {{Party name with colour|No overall control}}
+|-
+| [[Trafford Council|Trafford]]
+| 21
+| 63
+| style = "background:#FFCCD9;" | 41
+| 10
+| 7
+| 5
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Trafford Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 35<br>{{decrease}} 6
+| 12<br>{{increase}} 2
+| 7<br>{{steady}}
+| 7<br>{{increase}} 2
+| 2<br>{{increase}} 2
+| 0<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Wigan Metropolitan Borough Council|Wigan]]
+| 25
+| 75
+| style = "background:#FFCCD9;" | 62
+| 1
+| 0
+| 0
+| 2
+| 10
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Wigan Metropolitan Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 42<br>{{nowrap|{{decrease}} 20}}
+| 0<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 26<br>{{nowrap|{{increase}} 24}}
+| 9<br>{{decrease}} 1
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[City of Wolverhampton Council|Wolverhampton]]
+| 20+1
+| 60
+| style = "background:#FFCCD9;" | 44
+| 11
+| 0
+| 0
+| 2
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 City of Wolverhampton Council election|Details]]
+| style = "background:#FFCCD9;" | 35<br>{{decrease}} 9
+| 10<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 13<br>{{increase}} 11
+| 2<br>{{decrease}} 1
+| {{Party name with colour|Labour Party (UK)}}
+|- class="sortbottom"
+! style="text-align:left;" | 16 councils
+!  355+9
+!  1,065
+! colspan="17" |
+|}
+
+=== Other unitary authorities ===
+Most of these [[Unitary authorities of England|unitary authorities]] elect councillors in thirds, with councillors elected in 2022 up for reelection in 2026. Swindon and Milton Keynes elect councillors by thirds, but had all seats up in 2026 due to new ward boundaries. Thurrock and Isle of Wight both had all-up elections delayed from 2025. East Surrey and West Surrey are both newly-created councils with all councillors to be elected.
+
+==== Elections for all councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! rowspan="3" | Seats
+! colspan="8" | Council control before election
+! rowspan="3" | Election details
+! colspan="8" | Council control after election
+|-
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[East Surrey Council|East Surrey]]
+| 72
+|colspan=8| ''New council, formerly 5 districts of [[Surrey County Council|Surrey]]'' {{show|Details}}
+{| class="wikitable"
+|-
+! District
+!colspan="2" | Administration
+|-
+| [[Elmbridge Borough Council|Elmbridge]]
+| {{Party name with colour|No overall control}}
+|-
+|[[Epsom and Ewell Borough Council|Epsom and Ewell]]
+| {{Party name with colour|Residents Associations of Epsom and Ewell}}
+|-
+| [[Mole Valley District Council|Mole Valley]]
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Reigate and Banstead]]
+| {{Party name with colour|No overall control}}
+|-
+| [[Tandridge District Council|Tandridge]]
+| {{Party name with colour|No overall control}}
+|}
+{{show end}}
+| [[2026 East Surrey Council election|Details]]
+| 0
+| 10
+| style = "background:#FFD9BF;" | 40
+| 8
+| 5
+| 9
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Isle of Wight Council|Isle of Wight]]
+| 39
+| 1
+| 13
+| 4
+| 2
+| 2
+| 17
+| {{Party name with colour|No overall control}}{{efn|no overall control (Alliance Group (independents + Green + Our Island) minority coalition)}}
+|[[2026 Isle of Wight Council election|Details]]
+| 1<br>{{steady}}
+| 2<br>{{decrease}} 11
+| 4<br>{{steady}}
+| 2<br>{{steady}}
+| 19<br>{{increase}} 17
+| 11<br>{{decrease}} 6
+| {{Party name with colour|No overall control}}
+|-
+| [[Milton Keynes Council|Milton Keynes]]
+| 60
+| style = "background:#FFCCD9;" | 30
+| 9
+| 18
+| 0
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Milton Keynes Council election|Details]]
+| 19<br>{{decrease}} 11
+| 12<br>{{increase}} 3
+| 20<br>{{increase}} 2
+| 0<br>{{steady}}
+| 9<br>{{increase}} 9
+| 0<br>{{steady}}
+| {{Party name with colour|No overall control}} (Lab/Lib Dem coalition)
+|-
+| [[Swindon Borough Council|Swindon]]
+| 57
+| style = "background:#FFCCD9;" | 34
+| 16
+| 1
+| 4
+| 0
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Swindon Borough Council election|Details]]
+| 19<br>{{decrease}} 15
+| 23<br>{{increase}} 7
+| 1<br>{{steady}}
+| 0<br>{{decrease}} 4
+| 14<br>{{increase}} 14
+| 0<br>{{decrease}} 2
+| {{Party name with colour|No overall control}}
+|-
+|[[Thurrock Council|Thurrock]]
+| 49
+| style = "background:#FFCCD9;" | 26
+| 11
+| 0
+| 0
+| 4
+| 8
+| {{Party name with colour|Labour Party (UK)}}
+|[[2026 Thurrock Council election|Details]]
+| 2<br>{{decrease}} 24
+| 2<br>{{decrease}} 9
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| style="background:#CCF8FF;"| 45<br>{{increase}} 41
+| 0<br>{{decrease}} 8
+| {{Party name with colour|Reform UK}}
+|-
+| [[West Surrey Council|West Surrey]]
+| 90
+|colspan=8| ''New council, formerly 6 districts of [[Surrey County Council|Surrey]]''
+{{show|Details}}
+{| class="wikitable"
+|-
+! District
+!colspan="2" | Administration
+|-
+| [[Guildford Borough Council|Guildford]]
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Runnymede Borough Council|Runnymede]]
+| {{Party name with colour|No overall control}}
+|-
+| [[Spelthorne Borough Council|Spelthorne]]
+| {{Party name with colour|No overall control}}
+|-
+| [[Surrey Heath Borough Council|Surrey Heath]]
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Waverley Borough Council|Waverley]]
+| {{Party name with colour|No overall control}}
+|-
+| [[Woking Borough Council|Woking]]
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|}
+{{show end}}
+| [[2026 West Surrey Council election|Details]]
+| 0
+| 20
+| style = "background:#FFD9BF;" | 56
+| 0
+| 9
+| 5
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|- class="sortbottom"
+! style="text-align:left;" | 6 councils
+! 367
+! colspan="17" |
+|}
+
+==== Elections for one third of councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! colspan="2" | Seats
+! colspan="8" | Council control before election
+! rowspan="3" | Election details
+! colspan="8" | Council control after election
+|-
+! rowspan="2" | up
+! rowspan="2" | of
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Blackburn with Darwen Borough Council|Blackburn with Darwen]]
+| 17
+| 51
+| style = "background:#FFCCD9;" | 27
+| 9
+| 0
+| 0
+| 0
+| 15
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Blackburn with Darwen Borough Council election|Details]]
+| 20<br>{{decrease}} 7
+| 5<br>{{decrease}} 4
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 9<br>{{increase}} 9
+| 17<br>{{increase}} 2
+| {{Party name with colour|No overall control}}
+|-
+| [[Halton Borough Council|Halton]]
+| 18+1
+| 54
+| style = "background:#FFCCD9;" | 44
+| 0
+| 3
+| 0
+| 1
+| 4
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Halton Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 29<br>{{nowrap|{{decrease}} 15}}
+| 0<br>{{steady}}
+| 3<br>{{steady}}
+| 0<br>{{steady}}
+| 16<br>{{nowrap|{{increase}} 15}}
+| 4<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Hartlepool Borough Council|Hartlepool]]
+| 12
+| 36
+| style = "background:#FFCCD9;" | 22
+| 5
+| 0
+| 0
+| 3
+| 6
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Hartlepool Borough Council election|Details]]
+|15<br>{{decrease}} 7
+|1<br>{{decrease}} 4
+|0<br>{{steady}}
+|0<br>{{steady}}
+|15<br>{{nowrap|{{increase}} 12}}
+|5<br>{{decrease}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[Hull City Council|Hull]]
+| 19
+| 57
+| 23
+| 0
+| style = "background:#FFD9BF;" | 29
+| 0
+| 0
+| 5
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| [[2026 Hull City Council election|Details]]
+| 16<br>{{decrease}} 7
+| 0<br>{{steady}}
+| 26<br>{{decrease}} 3
+| 0<br>{{steady}}
+| 10<br>{{increase}} 10
+| 5<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[North East Lincolnshire Council|North East Lincolnshire]]
+| 15
+| 42
+| 15
+| style = "background:#CCEBFF;" | 18
+| 3
+| 0
+| 1
+| 5
+| {{Party name with colour|No overall control}} <br/>(Conservative minority)
+| [[2026 North East Lincolnshire Council election|Details]]
+|11<br>{{decrease}} 4
+|10<br>{{decrease}} 8
+|3<br>{{steady}}
+|0<br>{{steady}}
+|14<br>{{nowrap|{{increase}} 13}}
+|4<br>{{decrease}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[Peterborough City Council|Peterborough]]
+| 18
+| 60
+| style = "background:#FFCCD9;" | 13
+| 10
+| 8
+| 5
+| 1
+| 22
+| {{Party name with colour|No overall control}} <br/>(Labour/Peterborough First/Lib Dem coalition)
+| [[2026 Peterborough City Council election|Details]]
+| 11<br>{{decrease}} 2
+| 13<br>{{increase}} 3
+| 8<br>{{steady}}
+| 6<br>{{increase}} 1
+| 5<br>{{increase}} 4
+| 17<br>{{decrease}} 5
+| {{Party name with colour|No overall control}} <br/>(Labour/Peterborough First/Lib Dem coalition)
+|-
+| [[Plymouth City Council|Plymouth]]
+| 19
+| 57
+| style = "background:#FFCCD9;" | 39
+| 7
+| 1
+| 2
+| 2
+| 6
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Plymouth City Council election|Details]]
+| style = "background:#FFCCD9;" | 31<br>{{decrease}} 8
+| 3<br>{{decrease}} 4
+| 0<br>{{decrease}} 1
+| 3<br>{{increase}} 1
+| 16<br>{{increase}} 14
+| 4<br>{{decrease}} 2
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Portsmouth City Council|Portsmouth]]
+| 14
+| 42
+| 9
+| 4
+| style = "background:#FFD9BF;" | 18
+| 0
+| 10
+| 1
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+| [[2026 Portsmouth City Council election|Details]]
+| 5<br>{{decrease}} 4
+| 3<br>{{decrease}} 1
+| style = "background:#FFD9BF;" | 22<br>{{nowrap|{{increase}} 4}}
+| 0<br>{{steady}}
+| 12<br>{{increase}} 2
+| 1<br>{{steady}} 
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Reading Borough Council|Reading]]
+| 16+1
+| 48
+| style = "background:#FFCCD9;" | 31
+| 3
+| 3
+| 8
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Reading Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 29<br>{{decrease}} 2
+| 5<br>{{increase}} 2
+| 3<br>{{steady}}
+| 11<br>{{increase}} 3
+| 0<br>{{decrease}} 1
+| 0<br>{{decrease}} 1
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Southampton City Council|Southampton]]
+| 17
+| 51
+| style = "background:#FFCCD9;" | 31
+| 9
+| 7
+| 2
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| [[2026 Southampton City Council election|Details]]
+| 24<br>{{decrease}} 7
+| 6<br>{{decrease}} 3
+| 7<br>{{steady}}
+| 6<br>{{increase}} 4
+| 8<br>{{increase}} 7
+| 0<br>{{decrease}} 1
+| {{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Southend-on-Sea City Council|Southend-on-Sea]]
+| 17
+| 51
+| style = "background:#FFCCD9;" | 19
+| 14
+| 4
+| 2
+| 4
+| 8
+| {{Party name with colour|No overall control}} <br/>(Lab/<wbr/>ind./<wbr/>Lib Dem coalition)
+| [[2026 Southend-on-Sea City Council election|Details]]
+| 17<br>{{decrease}} 2
+| 11<br>{{decrease}} 3
+| 3<br>{{decrease}} 1
+| 4<br>{{increase}} 2
+| 11<br>{{increase}} 7
+| 5<br>{{decrease}} 3
+| {{Party name with colour|No overall control}}
+|-
+| [[Wokingham Borough Council|Wokingham]]
+| 18+1
+| 54
+| 5
+| 19
+| style = "background:#FFD9BF;" | 28
+| 1
+| 0
+| 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| [[2026 Wokingham Borough Council election|Details]]
+| 5<br>{{steady}} 
+| 19<br>{{steady}}
+| style = "background:#FFD9BF;" | 29<br>{{increase}} 1
+| 1<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|- class="sortbottom"
+! style="text-align:left;" | 12 councils
+!  200+3
+!  603
+! colspan="17" |
+|}
+
+=== Mayors ===
+
+==== Local authorities ====
+{| class="wikitable collapsible collapsed"
+|-
+! scope="col" | Council
+! colspan="2" | Mayor before
+! colspan="2" | Elected mayor
+! Details
+|-
+| [[Mayor of Croydon|Croydon]]
+{{Elected official with party link|
+| name = [[Jason Perry (politician)|Jason Perry]]
+| party = Conservative Party (UK)
+}}
+{{Elected official with party link|
+| name = [[Jason Perry (politician)|Jason Perry]]
+| party = Conservative Party (UK)
+}}
+| [[2026 Croydon mayoral election|Details]]
+|-
+| [[Mayor of Hackney|Hackney]]
+{{Elected official with party link|
+| name = [[Caroline Woodley]]
+| party = Labour and Co-operative Party
+}}
+{{Elected official with party link|
+| name = [[Zoë Garbett]]
+| party = Green Party of England and Wales
+}}
+| [[2026 Hackney mayoral election|Details]]
+|-
+| [[Mayor of Lewisham|Lewisham]]
+{{Elected official with party link|
+| name = [[Brenda Dacres]]
+| party = Labour and Co-operative Party
+}}
+{{Elected official with party link|
+| name = [[Liam Shrivastava]]
+| party = Green Party of England and Wales
+}}
+| [[2026 Lewisham mayoral election|Details]]
+|-
+| [[Mayor of Newham|Newham]]
+{{Elected official with party link|
+| name = [[Rokhsana Fiaz]]
+| party = Labour and Co-operative Party
+}}
+{{Elected official with party link|
+| name = [[Forhad Hussain]]
+| party = Labour Party (UK)
+}}
+| [[2026 Newham mayoral election|Details]]
+|-
+| [[Mayor of Tower Hamlets|Tower Hamlets]]
+{{Elected official with party link|
+ | name  = [[Lutfur Rahman (British politician)|Lutfur Rahman]]
+ | party = Aspire (political party)
+}}
+{{Elected official with party link|
+ | name  = [[Lutfur Rahman (British politician)|Lutfur Rahman]]
+ | party = Aspire (political party)
+}}
+| [[2026 Tower Hamlets mayoral election|Details]]
+|-
+| [[Mayor of Watford|Watford]]
+{{Elected official with party link|
+| name = [[Peter Taylor (mayor)|Peter Taylor]]
+| party = Liberal Democrats (UK, 2025)
+}}
+{{Elected official with party link|
+| name = [[Peter Taylor (mayor)|Peter Taylor]]
+| party = Liberal Democrats (UK, 2025)
+}}
+| [[2026 Watford mayoral election|Details]]
+|}
+
+=== County councils ===
+All of these elections were delayed from 2025.
+
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! rowspan="3" | Seats
+! rowspan="3" | Election details
+! colspan="8" | Council control before election
+! colspan="8" | Council control after election
+|-
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+|[[East Sussex County Council|East Sussex]]
+| 50
+|[[2026 East Sussex County Council election|Details]]
+| 5
+| style = "background:#CCEBFF;" | 22
+| 11
+| 6
+| 2
+| 4
+| {{Party name with colour|No overall control}}
+| 0<br>{{decrease}} 5
+| 3<br>{{decrease}} 19
+| 13<br>{{increase}} 2
+| 11<br>{{increase}} 5
+| 22<br>{{increase}} 20
+| 1<br>{{decrease}} 3
+| {{party name with colour|No overall control}}
+|-
+|[[Essex County Council|Essex]]{{efn|name=newbound|New electoral boundaries}}
+| 78<ref>The election for one councillor in Chelmsford Springfield ward was rescheduled for 18 June</ref>
+|[[2026 Essex County Council election|Details]]
+| 6
+| style = "background:#CCEBFF;" | 49
+| 6
+| 1
+| 1
+| 10
+| {{Party name with colour|Conservative Party (UK)}}
+|1<br>{{nowrap|{{down}} 5}}
+|13<br>{{nowrap|{{down}} 36}}
+|5<br>{{nowrap|{{down}} 1}}
+|1<br>{{nowrap|{{steady}}}}
+| style = "background:#ccf8ff;" |53<br>{{nowrap|{{up}} 52}}
+|5<br>{{nowrap|{{down}} 5}}
+|{{Party name with colour|Reform UK}}
+|-
+|[[Hampshire County Council|Hampshire]]
+| 78
+|[[2026 Hampshire County Council election|Details]]
+| 3
+| style = "background:#CCEBFF;" | 50
+| 19
+| 1
+| 1
+| 4
+| {{Party name with colour|Conservative Party (UK)}}
+| 1<br>{{decrease}} 2
+| 27<br>{{decrease}} 23
+| 26<br>{{increase}} 7
+| 1<br>{{steady}}
+| 20<br>{{increase}} 19
+| 3<br>{{decrease}} 1
+| {{party name with colour|No overall control}}
+|-
+|[[Norfolk County Council|Norfolk]]{{efn|name=newbound|New electoral boundaries}}
+| 84
+|[[2026 Norfolk County Council election|Details]]
+| 9
+| style = "background:#CCEBFF;" | 50
+| 9
+| 4
+| 2
+| 8
+| {{Party name with colour|Conservative Party (UK)}}
+| 1<br>{{decrease}} 8
+| 7<br>{{decrease}} 43
+| 13<br>{{increase}} 4
+| 12<br>{{increase}} 8
+| 39<br>{{increase}} 37 
+| 10<br>{{increase}} 2
+| {{Party name with colour|No overall control}}
+|-
+|[[Suffolk County Council|Suffolk]]{{efn|name=newbound|New electoral boundaries}}<ref name="archive_202602190546"/>
+| 70
+|[[2026 Suffolk County Council election|Details]]
+| 6
+| style = "background:#CCEBFF;" | 44
+| 5
+| 9
+| 6
+| 5
+| {{Party name with colour|Conservative Party (UK)}}
+| 3<br>{{decrease}} 3
+| 9<br>{{decrease}} 35
+| 2<br>{{decrease}} 3
+| 13<br>{{increase}} 4
+| style = "background:#ccf8ff;" | 41<br>{{increase}} 35
+| 2<br>{{decrease}} 3
+|{{Party name with colour|Reform UK}}
+|-
+|[[West Sussex County Council|West Sussex]]
+| 70
+|[[2026 West Sussex County Council election|Details]]
+| 8
+| style = "background:#CCEBFF;" | 38
+| 10
+| 2
+| 4
+| 7
+| {{Party name with colour|Conservative Party (UK)}}
+| 5<br>{{decrease}} 3
+| 11<br>{{decrease}} 27
+| 23<br>{{increase}} 13
+| 7<br>{{increase}} 5
+| 23 <br>{{increase}} 19
+| 1<br>{{decrease}} 6
+| {{Party name with colour|No overall control}}
+|- class="sortbottom"
+! style="text-align:left;" | 6 councils
+!  430
+! colspan="17" |
+|}
+
+=== District councils ===
+
+==== Elections for all councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! rowspan="3" | Seats
+! rowspan="3" | Election details
+! colspan="8" | Council control before election
+! colspan="8" | Council control after election
+|-
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Huntingdonshire District Council|Huntingdonshire]]
+| 52
+| [[2026 Huntingdonshire District Council election|Details]]
+| 3
+| 18
+| style = "background:#FFD9BF;" | 16
+| 2
+| 0
+| 13
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Lab/<wbr/>Grn/<wbr/>ind. coalition)
+| 1<br>{{decrease}} 2
+| 15<br>{{decrease}} 3
+| 20<br>{{increase}} 4
+| 2<br>{{steady}}
+| 10<br>{{increase}} 10
+| 4<br>{{decrease}} 9
+| {{Party name with colour|No overall control}}
+|-
+| [[Borough of Newcastle-under-Lyme|Newcastle-under-Lyme]]
+| 44
+| [[2026 Newcastle-under-Lyme Borough Council election|Details]]
+| 17
+| style = "background:#CCEBFF;" | 26
+| 0
+| 0
+| 0
+| 0
+| {{Party name with colour|Conservative Party (UK)}}
+| 2<br>{{decrease}} 15
+| 15<br>{{decrease}} 11
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| style="background:#CCF8FF;"| 27<br>{{increase}} 27
+| 0<br>{{steady}}
+| {{Party name with colour|Reform UK}}
+|-
+| [[South Cambridgeshire District Council|South Cambridgeshire]]
+| 45
+| [[2026 South Cambridgeshire District Council election|Details]]
+| 0
+| 9
+| style = "background:#FFD9BF;" | 34
+| 0
+| 0
+| 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 0<br>{{steady}}
+| 2<br>{{decrease}} 7
+| style = "background:#FFD9BF;" | 43<br>{{increase}} 11
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+! style="text-align:left;" |  3 councils
+! 141
+! colspan="17" |
+|}
+
+==== Elections for half of councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! colspan="2" | Seats
+! rowspan="3" | Election details
+! colspan="8" | Council control before election
+! colspan="8" | Council control after election
+|-
+! rowspan="2" | up
+! rowspan="2" | of
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Adur District|Adur]]
+| 14
+| 29
+| [[2026 Adur District Council election|Details]]
+| style = "background:#FFCCD9;" | 17
+| 2
+| 0
+| 2
+| 0
+| 8
+| {{Party name with colour|Labour Party (UK)}}
+| style = "background:#FFCCD9;" | 17<br>{{steady}}
+| 0<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 2<br>{{steady}}
+| 6<br>{{increase}} 6
+| 4<br>{{decrease}} 4
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Cheltenham Borough Council|Cheltenham]]
+| 20
+| 40
+| [[2026 Cheltenham Borough Council election|Details]]
+| 0
+| 0
+| style = "background:#FFD9BF;" | 36
+| 3
+| 0
+| 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| style = "background:#FFD9BF;" | 35<br>{{decrease}} 1
+| 3<br>{{steady}}
+| 1<br>{{increase}} 1
+| 1<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Borough of Fareham|Fareham]]
+| 16
+| 32
+| [[2026 Fareham Borough Council election|Details]]
+| 1
+| style = "background:#CCEBFF;" | 24
+| 6
+| 0
+| 0
+| 1
+| {{Party name with colour|Conservative Party (UK)}}
+| 1<br>{{steady}}
+| style = "background:#CCEBFF;" | 22<br>{{decrease}} 1
+| 7<br>{{steady}}
+| 0<br>{{steady}}
+| 1<br>{{nowrap|{{increase}} 1}}
+| 1<br>{{steady}}
+| {{Party name with colour|Conservative Party (UK)}}
+|-
+| [[Gosport Borough Council|Gosport]]
+| 14
+| 28
+| [[2026 Gosport Borough Council election|Details]]
+| 2
+| 11
+| style = "background:#FFD9BF;" | 13
+| 0
+| 1
+| 1
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+| 0<br>{{nowrap|{{decrease}} 1}}
+| 11<br>{{nowrap|{{decrease}} 1}}
+| 6<br>{{nowrap|{{decrease}} 7}}
+| 0<br>{{steady}}
+| 10<br>{{nowrap|{{increase}} 9}}
+| 1<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Hastings Borough Council|Hastings]]
+| 16+1
+| 32
+| [[2026 Hastings Borough Council election|Details]]
+| 8
+| 5
+| 0
+| style = "background:#CCFFC6;" | 12
+| 0
+| 6
+| {{Party name with colour|No overall control}} <br/>(Green minority)
+| 4<br>{{decrease}} 5
+| 2<br>{{decrease}} 3
+| 0<br>{{steady}}
+| style = "background:#CCFFC6;" | 19<br>{{increase}} 7
+| 6<br>{{increase}} 6
+| 1<br>{{decrease}} 5
+| {{Party name with colour|Green Party of England and Wales}}
+|-
+| [[Nuneaton and Bedworth]]
+| 19
+| 38
+| [[2026 Nuneaton and Bedworth Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 18
+| 17
+| 1
+| 2
+| 0
+| 0
+| {{Party name with colour|No overall control}} <br/>(Labour minority)
+| 11<br>{{decrease}} 7
+| 9<br>{{decrease}} 8
+| 0<br>{{decrease}} 1
+| 3<br>{{increase}} 1
+| 15<br>{{increase}} 15
+| 0<br>{{steady}}
+| {{Party name with colour|No overall control}} (Reform minority)
+|-
+| [[Oxford City Council|Oxford]]
+| 24
+| 48
+| [[2026 Oxford City Council election|Details]]
+| style = "background:#FFCCD9;" | 21
+| 0
+| 9
+| 9
+| 0
+| 9
+| {{Party name with colour|No overall control}} <br/>(Labour minority)
+| 20<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 9<br>{{steady}}
+| 13<br>{{increase}} 4
+| 0<br>{{steady}}
+| 6<br>{{decrease}} 3
+| {{Party name with colour|No overall control}} (Labour minority)
+|- class="sortbottom"
+! style="text-align:left;" | 7 councils
+! 123+1
+! 247
+! colspan="17" |
+|}
+
+==== Elections for one third of councillors ====
+{| class="wikitable sortable collapsible collapsed"
+|-
+! rowspan="3" | Council
+! colspan="2" | Seats
+! rowspan="3" | Election details
+! colspan="8" | Council control before election
+! colspan="8" | Council control after election
+|-
+! rowspan="2" | up
+! rowspan="2" | of
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+! [[Labour Party (UK)|Lab]]
+! [[Conservative Party (UK)|Con]]
+! [[Liberal Democrats (UK)|LD]]
+! [[Green Party of England and Wales|Grn]]
+! [[Reform UK|Ref]]
+! Other
+! colspan=2 rowspan=2|Administration
+|-
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+! style="background:{{party color|Labour Party (UK)}}" |
+! style="background:{{party color|Conservative Party (UK)}}" |
+! style="background:{{party color|Liberal Democrats (UK, 2025)}}" |
+! style="background:{{party color|Green Party of England and Wales}}" |
+! style="background:{{party color|Reform UK}}" |
+! style="background:{{party color|Independent}}" |
+|-
+| [[Basildon Borough Council|Basildon]]
+| 14
+| 42
+| [[2026 Basildon Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 16
+| 13
+| 0
+| 0
+| 1
+| 12
+| {{Party name with colour|No overall control}} <br/>(Lab/<wbr/>ind. coalition)
+|12<br>{{decrease}} 6
+|12<br>{{decrease}} 1
+|0<br>{{steady}}
+|0<br>{{steady}}
+|11<br>{{increase}} 11
+|7<br>{{decrease}} 4
+|{{Party name with colour|No overall control}}
+|-
+| [[Basingstoke and Deane Borough Council|Basingstoke and Deane]]
+| 18+1
+| 54
+| [[2026 Basingstoke and Deane Borough Council election|Details]]
+| 10
+| 12
+| 11
+| 2
+| 1
+| style = "background:#DCDCDC;" | 16
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>ind. coalition)
+| 10<br>{{steady}}
+| 11<br>{{decrease}} 1
+| 10<br>{{decrease}} 1
+| 2<br>{{steady}}
+| 3<br>{{increase}} 2
+| 18<br>{{increase}} 2
+| {{Party name with colour|No overall control}}
+|-
+| [[Borough of Brentwood|Brentwood]]
+| 13+1
+| 39
+| [[2026 Brentwood Borough Council election|Details]]
+| 3
+| 16
+| style = "background:#FFD9BF;" | 16
+| 0
+| 1
+| 2
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Lab coalition)
+| 2<br>{{nowrap|{{decrease}} 1}}
+| 12<br>{{nowrap|{{decrease}} 5}}
+| 16<br>{{nowrap|{{decrease}} 1}}
+| 0<br>{{steady}}
+| 8<br>{{nowrap|{{increase}} 7}}
+| 1<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Borough of Broxbourne|Broxbourne]]
+| 10
+| 30
+| [[2026 Broxbourne Borough Council election|Details]]
+| 3
+| style = "background:#CCEBFF;" | 25
+| 0
+| 0
+| 2
+| 0
+| {{Party name with colour|Conservative Party (UK)}}
+| 3<br>{{steady}}
+| style = "background:#CCEBFF;" | 24<br>{{nowrap|{{decrease}} 2}}
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 3<br>{{nowrap|{{increase}} 2}}
+| 0<br>{{steady}}
+| {{Party name with colour|Conservative Party (UK)}}
+|-
+| [[Burnley Borough Council|Burnley]]
+| 15
+| 45
+| [[2026 Burnley Borough Council election|Details]]
+| 13
+| 7
+| 7
+| 5
+| 2
+| style = "background:#DCDCDC;" | 11
+| {{Party name with colour|No overall control}} <br/>(Burnley Ind./<wbr/>Lib Dem/<wbr/>Grn coalition)
+| 10<br>{{decrease}} 3
+| 4<br>{{decrease}} 3
+| 6<br>{{decrease}} 1
+| 3<br>{{decrease}} 2
+| 12<br>{{increase}} 10
+| 10<br>{{decrease}} 1
+| {{Party name with colour|No overall control}}<br/>(Burnley Ind./<wbr/>Lib Dem/<wbr/>Grn coalition)
+|-
+| [[Cambridge City Council|Cambridge]]
+| 14+1
+| 42
+| [[2026 Cambridge City Council election|Details]]
+| style = "background:#FFCCD9;" | 23
+| 1
+| 10
+| 6
+| 0
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| 17<br>{{decrease}} 6
+| 1<br>{{steady}}
+| 11<br>{{increase}} 1
+| 12<br>{{increase}} 6
+| 0<br>{{steady}} 
+| 1<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Cannock Chase District Council|Cannock Chase]]
+| 12+1
+| 36
+| [[2026 Cannock Chase District Council election|Details]]
+| style = "background:#FFCCD9;" | 18
+| 11
+| 0
+| 5
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+|10<br>{{decrease}} 8
+|8<br>{{decrease}} 3
+|0<br>{{steady}}
+|3<br>{{decrease}} 2
+|14<br>{{nowrap|{{increase}} 13}}
+|1<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Cherwell District|Cherwell]]
+| 16+2
+| 48
+| [[2026 Cherwell District Council election|Details]]
+| 10
+| 12
+| style = "background:#FFD9BF;" | 17
+| 4
+| 0
+| 3
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Grn/<wbr/>ind. minority coalition)
+| 8<br>{{decrease}} 2
+| 8<br>{{decrease}} 4
+| 21<br>{{increase}} 4
+| 4<br>{{steady}}
+| 6<br>{{increase}} 6
+| 1<br>{{decrease}} 2
+| {{Party name with colour|No overall control}}<br/>(Lib Dem/<wbr/>Grn/<wbr/>ind.coalition)
+|-
+| [[Chorley Borough Council|Chorley]]
+| 14
+| 42
+| [[2026 Chorley Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 36
+| 4
+| 0
+| 0
+| 1
+| 1
+| {{Party name with colour|Labour Party (UK)}}
+| style = "background:#FFCCD9;" | 29<br>{{nowrap|{{decrease}} 8}}
+| 4<br>{{steady}}
+| 0<br>{{steady}}
+| 1<br>{{nowrap|{{increase}} 1}}
+| 7<br>{{nowrap|{{increase}} 7}}
+| 1<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Colchester Borough Council|Colchester]]
+| 17
+| 51
+| [[2026 Colchester Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 14
+| 19
+| style = "background:#FFD9BF;" | 14
+| 3
+| 0
+| 1
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Lab coalition)
+| 12<br>{{nowrap|{{decrease}} 2}}
+| 18<br>{{decrease}} 1
+| 12<br>{{nowrap|{{decrease}} 2}}
+| 3<br>{{steady}}
+| 5<br>{{nowrap|{{increase}} 5}}
+| 1<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Crawley Borough Council|Crawley]]
+| 12+1
+| 36
+| [[2026 Crawley Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 25
+| 9
+| 0
+| 0
+| 1
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+|style = "background:#FFCCD9;"|21<br>{{nowrap|{{decrease}} 4}}
+|4<br>{{nowrap|{{decrease}} 6}}
+|0<br>{{steady}}
+|0<br>{{steady}}
+|10<br>{{nowrap|{{increase}} 10}}
+|0<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Eastleigh Borough Council|Eastleigh]]
+| 14+1
+| 39
+| [[2026 Eastleigh Borough Council election|Details]]
+| 0
+| 1
+| style = "background:#FFD9BF;" | 34
+| 0
+| 0
+| 3
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 0<br>{{steady}}
+| 1<br>{{steady}}
+| style = "background:#FFD9BF;" | 34<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 3<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Epping Forest District Council|Epping Forest]]
+| 18
+| 54
+| [[2026 Epping Forest District Council election|Details]]
+| 1
+| style = "background:#CCEBFF;" | 26
+| 7
+| 1
+| 1
+| 18
+| {{Party name with colour|No overall control}} <br/>(Con minority)
+|1<br>{{steady}}
+|19<br>{{decrease}} 7
+|6<br>{{decrease}} 1
+|0<br>{{decrease}} 1
+|12<br>{{increase}} 11
+|16<br>{{decrease}} 2
+|{{Party name with colour|No overall control}}
+|-
+| [[Exeter City Council|Exeter]]
+| 13+1
+| 39
+| [[2026 Exeter City Council election|Details]]
+| style = "background:#FFCCD9;" | 22
+| 2
+| 4
+| 6
+| 2
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+|17<br>{{decrease}} 5
+|1<br>{{decrease}} 1
+|5<br>{{nowrap|{{increase}} 1}}
+|9<br>{{increase}} 3
+|4<br>{{increase}} 2
+|0<br>{{steady}}
+|{{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Harlow District Council|Harlow]]
+| 11
+| 33
+| [[2026 Harlow District Council election|Details]]
+| 15
+| style = "background:#CCEBFF;" | 17
+| 0
+| 0
+| 1
+| 0
+| {{Party name with colour|Conservative Party (UK)}}
+|10<br>{{decrease}} 5
+| style = "background:#CCEBFF;" |22<br>{{nowrap|{{increase}} 5}}
+|0<br>{{steady}}
+|0<br>{{steady}}
+|1<br>{{steady}}
+|0<br>{{steady}}
+| {{Party name with colour|Conservative Party (UK)}}
+|-
+| [[Hart District Council|Hart]]
+| 11
+| 33
+| [[2026 Hart District Council election|Details]]
+| 0
+| 9
+| style = "background:#FFD9BF;" | 12
+| 0
+| 0
+| 12
+| {{Party name with colour|No overall control}} <br/>([[Community Campaign (Hart)|CCH]]/Lib Dem coalition)
+|0<br>{{steady}}
+|8<br>{{decrease}} 1
+|13<br>{{increase}} 1
+|0<br>{{steady}}
+|0<br>{{steady}}
+|12<br>{{steady}}
+|{{Party name with colour|No overall control}}
+|-
+| [[Havant Borough Council|Havant]]
+| 12
+| 36
+| [[2026 Havant Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 9
+| 8
+| 5
+| 6
+| 5
+| 3
+| {{Party name with colour|No overall control}} <br/>(Lab/<wbr/>Lib Dem/<wbr/>Grn coalition)
+|7<br>{{decrease}} 2
+|5<br>{{decrease}} 3
+|5<br>{{steady}}
+|6<br>{{steady}}
+|10<br>{{increase}} 5
+|3<br>{{steady}}
+|{{Party name with colour|No overall control}} <br/>(Lab/<wbr/>Lib Dem/<wbr/>Grn minority coalition)
+|-
+| [[Hyndburn Borough Council|Hyndburn]]
+| 11
+| 35
+| [[2026 Hyndburn Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 22
+| 12
+| 0
+| 1
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+|17<br>{{decrease}} 5
+|8<br>{{decrease}} 4
+|0<br>{{steady}}
+|1<br>{{steady}}
+|8<br>{{increase}} 8
+|1<br>{{increase}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[Ipswich Borough Council|Ipswich]]
+| 16
+| 48
+| [[2026 Ipswich Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 38
+| 7
+| 3
+| 0
+| 0
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+|29<br>{{decrease}} 9
+|5<br>{{decrease}} 2
+|3<br>{{steady}}
+|1<br>{{increase}} 1
+|10<br>{{increase}} 10
+|0<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[City of Lincoln Council|Lincoln]]
+| 11
+| 33
+| [[2026 City of Lincoln Council election|Details]]
+| style = "background:#FFCCD9;" | 20
+| 5
+| 6
+| 0
+| 0
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| style = "background:#FFCCD9;" | 17<br>{{decrease}} 3
+|2<br>{{decrease}} 3
+|7<br>{{increase}} 1
+|1<br>{{increase}} 1
+|4<br>{{increase}} 4
+|2<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Norwich City Council|Norwich]]
+| 13+1
+| 39
+| [[2026 Norwich City Council election|Details]]
+| style = "background:#FFCCD9;" | 19
+| 0
+| 3
+| 16
+| 0
+| 1
+| {{Party name with colour|No overall control}}  (Lab minority)
+| 12<br>{{decrease}} 7
+| 0<br>{{steady}}
+| 3<br>{{steady}}
+| style = "background:#CCFFC6;" | 21<br>{{increase}} 5
+| 2<br>{{increase}} 2
+| 1<br>{{steady}}
+| {{Party name with colour|Green Party of England and Wales}}
+|-
+| [[Pendle Borough Council|Pendle]]
+| 10
+| 33
+| [[2026 Pendle Borough Council election|Details]]
+| 0
+| 11
+| 9
+| 0
+| 1
+| style = "background:#DCDCDC;" | 12
+| {{Party name with colour|No overall control}} (Lib Dem/<wbr/>Ind coalition)
+| 0<br>{{steady}}
+| 8<br>{{decrease}} 3
+| 7<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 5<br>{{increase}} 4
+| 13<br>{{increase}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[Preston City Council|Preston]]
+| 16
+| 48
+| [[2026 Preston City Council election|Details]]
+| style = "background:#FFCCD9;" | 26
+| 5
+| 14
+| 0
+| 1
+| 2
+| {{Party name with colour|Labour Party (UK)}}
+| 22<br>{{decrease}} 4
+| 3<br>{{decrease}} 2
+| 14<br>{{steady}}
+| 2<br>{{increase}} 2
+| 5<br>{{increase}} 4
+| 2<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Redditch Borough Council|Redditch]]
+| 9
+| 27
+| [[2026 Redditch Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 18
+| 5
+| 0
+| 1
+| 0
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 13<br>{{decrease}} 5
+| 4<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 0<br>{{decrease}} 1
+| 8<br>{{increase}} 8
+| 2<br>{{decrease}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[Rochford District|Rochford]]
+| 13+2
+| 39
+| [[2026 Rochford District Council election|Details]]
+| 0
+| style = "background:#CCEBFF;" | 10
+| 8
+| 1
+| 0
+| 20
+| {{Party name with colour|No overall control}} <br/>(Con/<wbr/>Residents/<wbr/>ind. coalition)
+|0<br>{{steady}}
+|7<br>{{decrease}} 3
+|5<br>{{decrease}} 3
+|0<br>{{decrease}} 1
+|13<br>{{nowrap|{{increase}} 13}}
+|14<br>{{decrease}} 6
+| {{Party name with colour|No overall control}} (Reform minority)
+|-
+| [[Rugby Borough Council|Rugby]]
+| 14+1
+| 42
+| [[2026 Rugby Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 15
+| 16
+| 10
+| 0
+| 0
+| 0
+| {{Party name with colour|No overall control}} <br/>(Lab minority)
+|12<br>{{decrease}} 3
+|15<br>{{decrease}} 1
+|12<br>{{increase}} 2
+|0<br>{{steady}}
+|3<br>{{increase}} 3
+|0<br>{{steady}}
+| {{Party name with colour|No overall control}}
+|-
+| [[Rushmoor Borough Council|Rushmoor]]
+| 13+1
+| 39
+| [[2026 Rushmoor Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 16
+| 14
+| 3
+| 1
+| 0
+| 4
+| {{Party name with colour|No overall control}} <br/>(Lab minority)
+|17<br>{{increase}} 1
+|10<br>{{decrease}} 4
+|3<br>{{steady}}
+|0<br>{{decrease}} 1
+|6<br>{{increase}} 6
+|3<br>{{decrease}} 1
+| {{Party name with colour|No overall control}}
+|-
+| [[St Albans City and District Council|St Albans]]
+| 20+2
+| 56
+| [[2026 St Albans City and District Council election|Details]]
+| 2
+| 4
+| style = "background:#FFD9BF;" | 43
+| 3
+| 0
+| 2
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 2<br>{{steady}}
+| 5<br>{{increase}} 1
+| style = "background:#FFD9BF;" | 44<br>{{increase}} 1
+| 3<br>{{steady}}
+| 0<br>{{steady}}
+| 2<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Stevenage Borough Council|Stevenage]]
+| 13+1
+| 39
+| [[2026 Stevenage Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 29
+| 1
+| 6
+| 0
+| 2
+| 0
+| {{Party name with colour|Labour Party (UK)}}
+| style = "background:#FFCCD9;" | 22<br>{{decrease}} 7
+|1<br>{{steady}}
+|6<br>{{steady}}
+|0<br>{{steady}}
+|10<br>{{increase}} 8
+|0<br>{{steady}}
+| {{Party name with colour|Labour Party (UK)}}
+|-
+| [[Tamworth Borough Council|Tamworth]]
+| 10<ref>The election for one councillor in Wilnecote ward was rescheduled for 25 June</ref>
+| 30
+| [[2026 Tamworth Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 16
+| 4
+| 0
+| 1
+| 1
+| 8
+| {{Party name with colour|Labour Party (UK)}}
+| 14<br>{{decrease}} 2
+| 3<br>{{decrease}} 1
+| 0<br>{{steady}}
+| 1<br>{{steady}}
+| 10<br>{{increase}} 9
+| 1<br>{{decrease}} 1
+| {{Party name with colour|No overall control}} (Labour minority)
+|-
+| [[Three Rivers District Council|Three Rivers]]
+| 13
+| 39
+| [[2026 Three Rivers District Council election|Details]]
+| 3
+| 11
+| style = "background:#FFD9BF;" | 19
+| 3
+| 0
+| 3
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+| 2<br />{{decrease}} 1
+| 14<br />{{increase}} 3
+| 18<br />{{decrease}} 1
+| 3<br />{{steady}}
+| 0<br />{{steady}}
+| 2<br />{{decrease}} 1
+| {{Party name with colour|No overall control}} <br/>(Lib Dem minority)
+|-
+| [[Tunbridge Wells Borough Council|Tunbridge Wells]]
+| 13+2
+| 39
+| [[2026 Tunbridge Wells Borough Council election|Details]]
+| 4
+| 8
+| style = "background:#FFD9BF;" | 21
+| 0
+| 0
+| 4
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 3<br>{{decrease}} 1
+| 7<br>{{decrease}} 1
+| style = "background:#FFD9BF;" | 25<br>{{increase}} 4
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 4<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Watford Borough Council|Watford]]
+| 12
+| 36
+| [[2026 Watford Borough Council election|Details]]
+| 6
+| 0
+| style = "background:#FFD9BF;" | 30
+| 0
+| 0
+| 0
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 4<br>{{decrease}} 2
+| 0<br>{{steady}}
+| style = "background:#FFD9BF;" | 32<br>{{increase}} 2
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Welwyn Hatfield Borough Council|Welwyn Hatfield]]
+| 16+1
+| 48
+| [[2026 Welwyn Hatfield Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 17
+| 12{{efn|Includes a seat vacated shortly before the local elections following the death of the Conversative councillor}}
+| 15
+| 2
+| 0
+| 2
+| {{Party name with colour|No overall control}} <br/>(Lab/<wbr/>Lib Dem coalition)
+| style = "background:#FFCCD9;" |16<br />{{decrease}} 1
+|12 <br />{{steady}}
+|15 <br />{{steady}}
+|0 <br />{{decrease}} 2
+|3 <br />{{increase}} 3
+|2 <br />{{steady}}
+| {{Party name with colour|No overall control}} 
+|-
+| [[West Lancashire Borough Council|West Lancashire]]
+| 15
+| 45
+| [[2026 West Lancashire Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 21
+| 14
+| 0
+| 0
+| 0
+| 10
+| {{Party name with colour|No overall control}} <br/>(Lab minority)
+| 13<br>{{decrease}} 8
+| 12<br>{{decrease}} 2
+| 0<br>{{steady}}
+| 0<br>{{steady}}
+| 7<br>{{increase}} 7
+| 13<br>{{increase}} 3
+| {{Party name with colour|No overall control}}
+|-
+| [[West Oxfordshire District Council|West Oxfordshire]]
+| 16
+| 49
+| [[2026 West Oxfordshire District Council election|Details]]
+| 10
+| 13
+| style = "background:#FFD9BF;" | 21
+| 4
+| 1
+| 0
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Lab/<wbr/>Grn coalition)
+| 8<br>{{decrease}} 2
+| 16<br>{{increase}} 3
+| 20<br>{{decrease}} 1
+| 4<br>{{steady}}
+| 1<br>{{steady}}
+| 0<br>{{steady}}
+| {{Party name with colour|No overall control}} <br/>(Lib Dem/<wbr/>Lab/<wbr/>Grn coalition)
+|-
+| [[Winchester City Council|Winchester]]
+| 15
+| 45
+| [[2026 Winchester City Council election|Details]]
+| 0
+| 8
+| style = "background:#FFD9BF;" | 32
+| 4
+| 0
+| 1
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+| 0<br>{{steady}}
+| 4<br>{{decrease}} 4
+| style = "background:#FFD9BF;" | 36<br>{{increase}} 4
+| 4<br>{{steady}}
+| 0<br>{{steady}}
+| 1<br>{{steady}}
+| {{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+| [[Worthing Borough Council|Worthing]]
+| 13
+| 37
+| [[2026 Worthing Borough Council election|Details]]
+| style = "background:#FFCCD9;" | 21
+| 9
+| 0
+| 2
+| 2
+| 3
+| {{Party name with colour|Labour Party (UK)}}
+| 15<br>{{decrease}} 6
+| 6<br>{{decrease}} 3
+| 1<br>{{increase}} 1
+| 8<br>{{increase}} 6
+| 5<br>{{increase}} 3
+| 2<br>{{decrease}} 1
+| {{Party name with colour|No overall control}} (Labour minority)
+|- class="sortbottom"
+! style="text-align:left;" | 38 councils
+! 516+20
+! 1,545
+! colspan="17" |
+|}
+
+== Standalone by-elections ==
+On the same date, some by-elections took place in councils with no scheduled elections.
+{| class="wikitable sortable collapsible collapsible collapsed"
+|-
+! Council
+! Ward
+! Elected
+! colspan=2|Party
+|-
+|[[City of Chelmsford|Chelmsford]]
+|Broomfield & The Walthams
+|Seena Shah
+|{{Party name with colour|Conservative Party (UK)}}
+|-
+|rowspan=2|[[Borough of Chesterfield|Chesterfield]]
+|rowspan=2|Staveley North
+|Steven Roy Barlow
+|{{Party name with colour|Reform UK}}
+|-
+|Dawn Taylor
+|{{Party name with colour|Reform UK}}
+|-
+|[[East Hertfordshire]]
+|Little Hadham & The Pelhams
+|Jeff Jones
+|{{Party name with colour|Conservative Party (UK)}}
+|-
+|[[Gloucestershire]]
+|St Mark's and St Peter's
+|Victoria Mae Atherstone
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Borough of Great Yarmouth|Great Yarmouth]]
+|Caister South
+|Jon Wedon
+|{{Party name with colour|Great Yarmouth First}}
+|-
+|[[Borough of Guildford|Guildford]]
+|Onslow
+|James Steel
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Hertfordshire]]
+|Flamstead End and Turnford
+|Lesley Greensmyth
+|{{Party name with colour|Conservative Party (UK)}}
+|-
+|[[Hertsmere]]
+|Bentley Heath & the Royds
+|John Martin Graham
+|{{Party name with colour|Conservative Party (UK)}}
+|-
+|[[Horsham District|Horsham]]
+|Itchingfield, Slinfold and Warnham
+|Ross Dye
+|{{Party name with colour|Conservative Party (UK)}}
+|-
+|rowspan=2|[[Lewes District|Lewes]]
+|rowspan=2|Newhaven South
+|James Harrison
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|Jo Pettitt
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Mid Sussex District|Mid Sussex]]
+|Hurstpierpoint
+|Lyn Joyce Williams
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Reigate and Banstead]]
+|Earlswood & Whitebushes
+|Robin Gordon Whitwell
+|{{Party name with colour|Green Party of England and Wales}}
+|-
+|[[Rother District|Rother]]
+|Rye & Winchelsea
+|Dan Bradley
+|{{Party name with colour|Reform UK}}
+|-
+|[[Somerset Council|Somerset]]
+|Mendip Hills
+|Sam Phripp
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Stratford-on-Avon District|Stratford-on-Avon]]
+|Bishops Itchington, Fenny Compton and Napton
+|Jake Beavan
+|{{Party name with colour|Liberal Democrats (UK, 2025)}}
+|-
+|[[Surrey]]
+|Warlingham
+|Jacquie Thomson
+|{{Party name with colour|Reform UK}}
+|-
+|[[West Northamptonshire]]
+|Hackleton & Roade
+|Laura Christine Weston
+|{{Party name with colour|Reform UK}}
+|-
+|[[West Suffolk District|West Suffolk]]
+|Abbeygate
+|Dylan William Roques
+|{{Party name with colour|Green Party of England and Wales}}
+|-
+|- class="sortbottom"
+! colspan=2 style="text-align:center;" | 18 councils
+! colspan=3|20 councillors
+|}
+
+== Post-election vacancies ==
+A number of seats remained vacant following the elections resulting in a number of post election vacancies:<ref name="AutoZP-22"/>
+
+* Moorside ward, [[Bury Council]], death of candidate.<ref name="AutoZP-23"/>
+* Higham Ferrers ward, [[North Northamptonshire Council]], death of candidate.<ref name="AutoZP-24"/>
+* Springfield ward, [[Essex County Council]], death of candidate.<ref name="AutoZP-25"/>
+* Rayleigh West ward, [[Essex County Council]] and to the Sweyne Park and Grange ward for [[Rochford District Council]], resignation of elected councillor within days of being elected.<ref name="AutoZP-26"/><ref name="independent_2974344"/>
+* St Helens Town Centre, [[2026 St Helens Metropolitan Borough Council election]], death of candidate<ref name="AutoZP-27"/>
+* [[Hillingdon West]] ward, [[Hillingdon Council]], death of candidate.<ref name="hillingdontimes_26035981"/>
+* [[North Acton (ward)|North Acton]] ward, [[Ealing Council]], resignation of elected councillor.<ref name="AutoZP-28"/>
+* High Fell ward, [[Gateshead Council]], resignation of elected councillor.<ref name="AutoZP-29"/>
+* [[Old Catton]] ward, [[Norfolk County Council]], resignation of elected councillor.<ref name="eveningnews24_26157876"/>
+* [[City of Bradford Metropolitan District Council]], three seats.<ref name="AutoZP-30"/>
+
+== Analysis ==
+
+=== Fragmentation ===
+[[Psephology|Psephologist]] [[John Curtice]] said the results "confirmed the fragmentation of our politics" and that the projection was that Reform UK was ahead of the rest of parties and that each received similar levels of support; he noted that the results were "bleak" for Labour and the political parties do not have the "support of a substantial section of the public".<ref name="AutoZP-31"/> The [[Projected National Share]] was calculated to show the support of the parties nationwide.<ref name="AutoZP-32"/>
+
+According to [[Sky News]]'s 2026 National Equivalent Vote, Reform UK won 27% of the vote, the Conservatives won 20%, Labour won 15%, the Greens and Liberal Democrats each won 14%, and [[independent politician|independents]] won 10%. Sky News added that these results were an improvement for the Conservatives from the previous year's local elections, while Reform "slid backwards slightly".<ref name=":6"/> If applied to the House of Commons, it was projected that Reform UK would have 284 seats, Labour 110, Conservatives 96, Liberal Democrats 80, SNP 36, Plaid Cymru 13, Green 13, and others 18.<ref name=":6" /> The BBC's Projected National Vote, a similar projection, put party support at Reform with 26%, Greens 18%, Labour 17%, Conservatives 17% and Liberal Democrats 16%.<ref name="pnv" />
+
+=== Performances ===
+Reform UK performed significantly well in areas where the vote for [[Brexit]] was high; in areas where Brexit reached over 55% support, Reform UK won 47% of the vote, while they won 36% in areas between 45–55%, and 19% in areas where support for Brexit dipped below 45%.<ref name=":6" /> Reform took many seats from Labour in their [[Red wall (British politics)|heartlands]].<ref name="AutoZP-33"/> In the case of the Conservatives, they lost the most support in areas that strongly supported them in elections beforehand, losing 12% in areas that gave them 35% of the vote share.<ref name=":6" />
+
+The Conservatives performed better than expected, even when suffering extensive losses, which led to [[Kemi Badenoch]] claiming that the Conservatives are "coming back".<ref name=":7"/> The BBC reported that there was no pressure to challenge Badenoch within leadership, even with these losses, and she also said that "good strategy takes time."<ref name="AutoZP-34"/> [[Tony Travers]], a local government expert at the [[London School of Economics]], said that the "Tories have done surprisingly well" in places such [[Bexley London Borough Council elections|Bexley]], [[Westminster]], and [[Wandsworth]].<ref name=":7" /> Political analyst [[Peter Kellner]] also noted the Conservatives had a loss rate of 68% in [[2025 United Kingdom local elections|2025's elections]], compared to 44% in 2026's elections.<ref name=":7" /> Political commentor Henry Hill pushed back against these interpretations, saying the Conservative Party is still going backward and "its councillor base is being eviscerated."<ref name=":7" /> The Conservative Party saw its fifth consecutive election where it lost seats. 
+
+The Labour Party suffered large losses in the councils that they controlled.<ref name="thenorthernecho_26088274"/> In [[Greater London Built-up Area|London]], Labour performed particularly poorly.<ref name="AutoZP-35" /> Labour lost control of [[Lambeth London Borough Council|Lambeth]] and [[Lewisham London Borough Council elections|Lewisham]] to the [[Green Party of England and Wales]].<ref name="AutoZP-36" /> In [[Northern England]], Labour lost seats to [[Reform UK]].<ref name="AutoZP-37"/>
+
+A record number of 466 Muslim candidates were elected to local government positions during these elections. Although most of them came from the Labour Party (199), the party in overall performed poorly in areas like [[Bradford]], [[Birmingham]], [[Blackburn with Darwen]], [[London Borough of Tower Hamlets|Tower Hamlets]], [[London Borough of Newham|Newham]] and [[London Borough of Redbridge|Redbrige]] that house large Muslim populations,<ref>{{Cite web |title=EXCLUSIVE: Over 450 Muslim councillors elected in England's local polls as Labour bleeds urban seats - Muslim News UK |url=https://muslimnews.co.uk/newspaper/exclusive-over-450-muslim-councillors-elected-in-englands-local-polls-as-labour-bleeds-urban-seats/ |access-date=2026-08-22 |website=muslimnews.co.uk}}</ref> where Muslim independents and the Green Party significantly eroded Labour's Muslim support base due to their [[Single-issue politics|singular-minded]] and [[Antisemitism during the Gaza war|antisemitic]] campaign on the Gaza war ([[Antisemitism in the Green Party of England and Wales#2026 allegations and responses|with many Green Party candidates making antisemitic statements]] in the backdrop of [[2026 London antisemitic attacks|widespread antisemitic violence in London]]),<ref>{{Cite web |last=Iqbal |first=Jawad |date=2026-05-07 |title=The special relationship between Muslims and Labour is over |url=https://spectator.com/article/the-special-relationship-between-muslims-and-labour-is-over/?edition=us |access-date=2026-08-22 |website=The Spectator |language=en-US}}</ref><ref>{{Cite web |date=9 July 2026 |title=Sectarian politics is here to stay |url=https://www.telegraph.co.uk/news/2026/05/09/sectarian-politics-is-here-to-stay/ |website=The Telegraph}}</ref> in addition to [[Islamism in the United Kingdom|Islamist]] policy platforms like funding reconstruction in Gaza, [[Boycotts of Israel|boycotting]] Israeli technology, restricting the display of the [[Union Jack]] in Muslim-majority areas (as a fallback from a [[Operation Raise the Colours|controversy in the previous year]]), criminalising [[Depictions of Muhammad|depiction of Muhammad]] & [[Quran desecration|desecration of the Quran]] ‐ a phenomenon described by [[Policy Exchange]] as 'Islamopopulism'.<ref>{{Cite web |title=Islamopopulism Part 2 |url=https://policyexchange.org.uk/publication/islamopopulism-part-2/ |access-date=2026-08-22 |website=Policy Exchange |language=en}}</ref>
+
+== Opinion polls ==
+
+=== Seat projections ===
+
+{| class="wikitable sortable collapsible collapsed mw-datatable" style="text-align:center; font-size:90%; line-height:14px;"
+! rowspan="2" |Date(s)<br />conducted
+! rowspan="2" |Pollster
+! rowspan="2" |Client
+! rowspan="2" data-sort-type="number" |Sample<br>size
+! rowspan="2" |Area
+! class="unsortable" style="width:50px;" |[[Labour Party (UK)|Lab]]
+! class="unsortable" style="width:50px;" |[[Conservative Party (UK)|Con]]
+! class="unsortable" style="width:50px;" |[[Liberal Democrats (UK)|LD]]
+! class="unsortable" style="width:50px;" |[[Green Party of England and Wales|Grn]]
+! class="unsortable" style="width:50px;"|[[Reform UK|Ref]]
+! rowspan="2" class="unsortable" style="width:50px;"|Others
+|-
+! data-sort-type="number" style="background:{{party color|Labour Party (UK)}};" |
+! data-sort-type="number" style="background:{{party color|Conservative Party (UK)}};" |
+! data-sort-type="number" style="background:{{party color|Liberal Democrats (UK, 2025)}};" |
+! data-sort-type="number" style="background:{{party color|Green Party of England and Wales}};" |
+! data-sort-type="number" style="background:{{party color|Reform UK}};" |
+|- 
+|style="background:#e9e9e9;" |7 May 2026
+| colspan="3" style="background:#e9e9e9;" | 2026 local elections
+|style="background:#e9e9e9;" | England
+|style="background:#e9e9e9;" | 1,068
+|style="background:#e9e9e9;" | 801
+|style="background:#e9e9e9;" | 844
+|style="background:#e9e9e9;" | 587
+|style="background-color:#ccf8ff; color: black;"|'''1,454'''
+|style="background:#e9e9e9;"  | 248
+|-
+|April 2026
+| Britain Elects<ref name="AutoZP-38"/>
+| ''n/a''
+|{{TBA|{{abbr|TBD|To be determined}}}}
+|England
+|616
+|754
+|741
+|1,087
+|style="background:#ccf8ff; color: black;"|'''1,689'''
+|183
+|-
+|April 2026
+| More in Common<ref name="AutoZP-39"/>
+| ''n/a''
+|{{TBA|{{abbr|TBD|To be determined}}}}
+|England
+|458
+|507
+|990
+|1,096
+|style="background:#ccf8ff; color: black;"|'''1,515'''
+|448
+|-
+| colspan="5" style="background:#e9e9e9;" | Seats before
+|style="background:#FFCCD9;"|'''2,196'''
+| style="background:#e9e9e9;" |1,134
+| style="background:#e9e9e9;" |663
+| style="background:#e9e9e9;" |170
+| style="background:#e9e9e9;" |78
+| style="background:#e9e9e9;" |773
+|}
+
+== Aftermath ==
+{{seealso|2026 State Opening of Parliament}}
+
+=== Labour government ===
+{{MAIN|2026 Labour Party leadership crisis}}
+Asked whether he would resign, Keir Starmer called the election results "tough" but said, "I'm not going to walk away from those challenges and plunge the country into chaos".<ref name="AutoZP-40"/> On 9 May 2026, Labour MP and former government minister [[Catherine West]] gave an interview in which she called on a cabinet minister to challenge Starmer for the leadership, in default of which she said that she would run against him.<ref name="AutoZP-41"/> 
+
+Over the weekend following the election results, approximately 30 Labour MPs publicly called for a change within the leadership or a timetable for Starmer to resign as Prime Minister.<ref name="AutoZP-42"/> Many other Labour MPs have also called on Starmer to resign.<ref name="AutoZP-43"/>
+
+On 11 May 2026, [[Catherine West]] pulled back from her challenge.<ref name="AutoZP-44"/> Joe Morris, a ministerial aide to Wes Streeting, said that "regrettably, it is now clear that the prime minister no longer has the trust or confidence of the public". By that night, six Labour MPs had quit or been replaced as ministerial aides, and 72 MPs had publicly urged Starmer to either resign immediately set a timetable for his departure.<ref name="AutoZP-45"/><ref name="AutoZP-46"/>
+
+On 14 May, the Health Secretary [[Wes Streeting]] resigned from the Cabinet saying he had 'lost confidence' in Starmer's leadership. Later on the same day, Labour MP [[Josh Simons]] announced his resignation as Member of Parliament, triggering the [[2026 Makerfield by-election]] so that the Mayor of Greater Manchester [[Andy Burnham]] can return to parliament and stand for the Labour leadership.<ref name="AutoZP-47"/>
+
+=== Opposition parties ===
+==== Reform ====
+Nigel Farage hailed Reform UK's results during this election as a "historic shift in British politics", also noting that this was a "complete reshaping of British politics in every way." Reform UK's home affairs spokesperson, [[Zia Yusuf]], said that if these results were "replicated in the general election, Kemi Badenoch would lose her seat," referring to the current Tory leader.<ref name="AutoZP-48"/>
+
+==== Green ====
+[[Zack Polanski]], the leader of the Green Party, said that "two-party politics is not just dying, it is dead and it is buried," adding that he believes that Starmer "needs to go." He also said that "it's very clear that the new politics is the Green Party versus Reform."<ref name="AutoZP-49"/>
+
+== See also ==
+* [[2026 Gorton and Denton by-election]]
+* [[2026 Scottish Parliament election]]
+* [[2026 Senedd election]]
+* [[Political make-up of local councils in the United Kingdom]]
+
+== Notes ==
+{{reflist|group=n}}
+{{notelist|40em}}
+
+== References ==
+{{Reflist|30em
+|refs=
+<ref name="pnv">{{cite news|title=BBC projected national vote share puts Reform on 26%|url=https://www.bbc.com/news/live/c1428pev1n0t?post=asset%3A917c45ad-601c-4c78-a2ba-e3c146efeeac|last=Curtice|first=John|work=[[BBC News Online|BBC News]]|date=8 May 2026|access-date=9 May 2026}}</ref>
+
+<ref name="Results">{{cite news|title=England Local election results 2026|url=https://www.bbc.com/news/election/2026/england/results|work=BBC}}</ref>
+
+<ref name=":2">{{cite web |last=Keeling |first=Peter  |title=2026 local election data summary |url=https://democracyclub.org.uk/blog/2026/04/13/2026-local-election-data-summary/ |website=Democracy Club |date=29 April 2026 |access-date=29 April 2026}}</ref>
+
+<ref name="auto3">{{cite web |title=Open Council Data UK – compositions councillors parties wards elections emails |url=http://opencouncildata.co.uk/elections.php |website=Open Council Data}}</ref>
+
+<ref name=":22">{{cite news |title=Some local elections could be delayed by up to a year, says Angela Rayner |url=https://news.sky.com/story/some-local-elections-could-be-held-off-next-year-under-devolution-plans-minister-suggests-13274768 |publisher=[[Sky News]] |date=16 December 2024 |access-date=19 December 2024 |archive-date=16 December 2024 |archive-url=https://web.archive.org/web/20241216121427/https://news.sky.com/story/some-local-elections-could-be-held-off-next-year-under-devolution-plans-minister-suggests-13274768 |url-status=live }}</ref>
+
+<ref name=":32">{{cite news |last=Whannel |first=Kate |title=Council shake-up sees elections delayed in nine areas |url=https://www.bbc.co.uk/news/articles/c9qjdex1ed8o |publisher=[[BBC News]] |date=5 February 2025 |access-date=5 February 2025}}</ref>
+
+<ref name="starmersparty">{{Cite news |last=Shear |first=Michael D. |date=8 May 2026 |title=Starmer's Party Suffers Stark Losses in U.K. Local Elections |url=https://www.nytimes.com/live/2026/05/08/world/uk-local-elections-results |access-date=9 May 2026 |work=The New York Times |language=en-US |issn=0362-4331}}</ref>
+
+<ref name="AutoZP-1">{{cite news  |title=Counties given 'extraordinary' deadline to cancel elections |url=https://www.lgcplus.com/politics/governance-and-structure/counties-given-extraordinary-deadline-to-cancel-elections-17-12-2024/ |work=[[Local Government Chronicle]] |date=17 December 2024 |access-date=19 December 2024}}</ref>
+
+<ref name="AutoZP-2">{{cite news |last=Mason |first=Rowena |title=Tory party accused of 'bottling' May elections as county councils seek delay |url=https://www.theguardian.com/politics/2025/jan/10/tory-party-conservatives-may-county-council-elections-delay |work=[[The Guardian]] |date=10 January 2025 |access-date=12 January 2025}}</ref>
+
+<ref name="AutoZP-3">{{cite web |date=5 November 2025 |title=Suffolk County Council elections 'will go ahead in May 2026' |url=https://www.bbc.co.uk/news/articles/cy9pyd2lpp3o |access-date=10 November 2025 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-4">{{cite web |date=28 August 2025 |access-date=29 October 2025 |url=https://lgiu.org/publication/local-government-reorganisation-lgr-timeline/ |title=Local Government Reorganisation (LGR) Timeline |website=LGIU}}</ref>
+
+<ref name=independent_2877661>{{cite web |last=Maddox |first=David |title=Labour expected to postpone mayoral elections by two years amid continued Reform poll lead |url=https://www.independent.co.uk/news/uk/politics/mayoral-elections-labour-reform-postpone-b2877661.html |website=The Independent |date=3 December 2025}}</ref>
+
+<ref name="AutoZP-5">{{cite web |last=Clarke |first=Jennifer |title=Which elections are taking place in England, Scotland and Wales on 7 May? |url=https://www.bbc.co.uk/news/articles/c62nq678nyzo  |publisher=BBC News |date=11 February 2026 |access-date=29 April 2026 |language=en-GB}}</ref>
+
+<ref name="AutoZP-6">{{cite web |title=Electoral Commission responds to potential election postponements |url=https://www.electoralcommission.org.uk/media-centre/electoral-commission-responds-potential-election-postponements |publisher=Electoral Commission |date=19 December 2025 |access-date=1 January 2026}}</ref>
+
+<ref name="AutoZP-7">{{cite web |title=The government's decision to delay mayoral elections cannot be justified on democratic or fairness grounds |url=https://www.instituteforgovernment.org.uk/comment/governments-decision-delay-mayoral-elections |publisher=Institute for Government |date=5 December 2025 |access-date=1 January 2026}}</ref>
+
+<ref name="AutoZP-8">{{cite web |last=Morton |first=Becky |title=Watchdog hits out at potential local election delays |url=https://www.bbc.com/news/articles/cdd5p5gyvveo |publisher=BBC News |date=19 December 2025 |access-date=1 January 2026}}</ref>
+
+<ref name="AutoZP-9">{{cite web |date=16 February 2026 |title=Government abandons plans to delay 30 council elections |url=https://www.bbc.co.uk/news/articles/c70ne31d884o |access-date=16 February 2026 |publisher=BBC News |language=en-GB}}</ref>
+
+<ref name=":3">{{cite web |last=Fitzpatrick |first=Kevin |title=Gorton and Denton by-election 'too close to call' |url=https://www.bbc.co.uk/news/articles/c62637ddnq8o |publisher=BBC News |date=16 February 2026 |access-date=23 February 2026 |language=en-GB}}</ref>
+
+<ref name="AutoZP-10">{{cite web |title=Is there an election in my area? |url=https://www.bbc.co.uk/news/articles/c0ljrp76ywxo |website=BBC News |access-date=27 March 2026}}</ref>
+
+<ref name="AutoZP-11">{{cite web |title=2026 local election data summary |url=https://democracyclub.org.uk/blog/2026/04/13/2026-local-election-data-summary/ |publisher=Democracy Club |access-date=24 April 2026}}</ref>
+
+<ref name="AutoZP-12">{{Cite news|url=https://www.theguardian.com/uk-news/2026/mar/20/labour-will-be-decimated-in-may-local-elections-unite-leader-says|title=Labour will be decimated in May local elections, Unite leader says|first1=Neha|last1=Gohil|date=20 March 2026|newspaper=The Guardian}}</ref>
+
+<ref name="AutoZP-13">{{cite news |last1=Howlett |first1=Tom |title=PM denies Birmingham is a 'lost cause' as he launches local election campaign in Wolverhampton |url=https://www.itv.com/news/central/2026-03-30/prime-minster-launches-local-election-campaign-in-wolverhampton |access-date=31 March 2026 |agency=ITV News Central}}</ref>
+
+<ref name="AutoZP-14">{{cite news |last1=Whannel |first1=Kate |title=PM launches Labour's local election campaign with focus on cost of living |url=https://www.bbc.co.uk/news/articles/c8r4gp71l5mo |access-date=31 March 2026 |agency=BBC News}}</ref>
+
+<ref name=bbc_7959959>{{Cite web |last=Whannel |first=Kate |date=19 March 2026 |title=Tories only party with a plan, says Badenoch as she launches election campaign |url=https://www.bbc.co.uk/news/articles/c7959959r00o |access-date=19 March 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-15">{{Cite web|url=https://www.chorleyconservatives.com/news/kemis-plan-get-britain-working-again|title=Kemi's plan to Get Britain Working Again|date=19 March 2026|website=Chorley Conservative Association}}</ref>
+
+<ref name="AutoZP-16">{{cite news |title=May elections: Badenoch rows back on Reform pacts as millions cast their votes – as it happened |url=https://www.theguardian.com/politics/live/2026/may/07/may-local-elections-polls-open-england-scotland-wales-uk-politics-latest-news-updates |access-date=8 May 2026 |work=Guardian}}</ref>
+
+<ref name="AutoZP-17">{{Cite web |date=24 March 2026 |title=BBC News – Liberal Democrats Launch Local Election Campaign |url=https://www.bbc.co.uk/programmes/l00582z3 |access-date=24 March 2026 |website=BBC |language=en-GB}}</ref>
+
+<ref name=getsurrey_33656656>{{Cite web|url=https://www.getsurrey.co.uk/news/surrey-news/ed-davey-dismisses-threat-dangerous-33656656|title=Ed Davey launches election campaign in Surrey and discusses 'dangerous' Greens|first=Sophie|last=Wingate|date=25 March 2026|website=Surrey Live}}</ref>
+
+<ref name=timesandstar_25734041>{{cite news |title=Nigel Farage promises Reform UK spending blitz on May's local elections |url=https://www.timesandstar.co.uk/news/national/25734041.nigel-farage-promises-reform-uk-spending-blitz-mays-local-elections/ |access-date=2 January 2026 |work=PA News Agency |date=1 January 2026}}</ref>
+
+<ref name="AutoZP-18">{{Cite web|url=https://www.bbc.co.uk/news/articles/cp326gyp671o|title=Nigel Farage kicks off Reform's local election campaign|date=10 March 2026|website=BBC News}}</ref>
+
+<ref name=":0">{{Cite web |date=7 April 2024 |title=Voting Intention Polls and Trends {{!}} Ipsos |url=https://www.ipsos.com/en-uk/uk-opinion-polls/voting-intention-polls-and-trends |access-date=23 January 2026 |website=www.ipsos.com |language=en-gb}}</ref>
+
+<ref name=":1">{{Cite news |date=15 February 2022 |title=POLITICO Poll of Polls — British polls, trends and election news for the United Kingdom and Scotland |url=https://www.politico.eu/europe-poll-of-polls/united-kingdom/ |archive-url=https://web.archive.org/web/20260123233648/https://www.politico.eu/europe-poll-of-polls/united-kingdom/ |archive-date=23 January 2026 |access-date=23 January 2026 |work=POLITICO |language=en-GB}}</ref>
+
+<ref name="Green campaign">{{cite web |date= 13 April 2026 |title= Zack Polanski launches Green Party local election campaign with affordable housing pledge |url= https://greenparty.org.uk/2026/04/10/zack-polanski-launches-green-party-local-election-campaign-with-affordable-housing-pledge/ |website= greenparty.org.uk |publisher= Green Party of England and Wales |access-date= 15 April 2026}}</ref>
+
+<ref name="Green campaign, BBC">{{cite news |last= McKiernan |first= Jennifer |date= 9 April 2026 |title= Greens launch local election campaign with focus on housing |url= https://www.bbc.co.uk/news/articles/cj0v1qdd45no |work= BBC News |access-date= 15 April 2026}}</ref>
+
+<ref name="AutoZP-20">{{cite news |last1=Hill |first1=Dave |title=Barking & Dagenham: The great fragmenting Right show |url=https://www.onlondon.co.uk/barking-dagenham-the-great-fragmenting-right-show/ |access-date=3 April 2026 |work=OnLondon.co.uk |date=2 April 2026}}</ref>
+
+<ref name=":5">{{Cite web |title=Local election results 2026 in England |url=https://www.bbc.com/news/election/2026/england/results |access-date=8 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name=moderngov_125359>[https://barnsleymbc.moderngov.co.uk/documents/s125359/Full%20Council%20Report%20-%20Change%20to%20Election%20Cycle.pdf] Full Council Report – Change to Election Cycle – Barnsley Council</ref>
+
+<ref name="AutoZP-21">{{cite news|url=https://www.bbc.co.uk/news/articles/c30209ezq47o|title=Lib Dem Roger Harmer new Birmingham City Council leader|first1=Kathryn|last1=Stanczyszyn|first2=Bridie|last2=Adams|work=[[BBC News]]|date=5 June 2026|access-date=6 June 2026}}</ref>
+
+<ref name=archive_202602190546>{{Cite web|url=https://opencouncildata.co.uk/council.php?c=23&y=0|title=Open Council Data UK - compositions councillors parties wards elections emails|website=opencouncildata.co.uk}}</ref>
+
+<ref name="AutoZP-22">{{Cite web |last=Mendonça |first=Susana |date=22 May 2026 |title=Ineligible Greens may cost up to £250,000 for new by-elections |url=https://www.bbc.co.uk/news/articles/cze2j7wjw0no |access-date=23 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-23">{{Cite web |last=Docker |first=Georgie |date=16 April 2026 |title=Bury ward local election cancelled after death of Reform candidate |url=https://www.bbc.co.uk/news/articles/cd0rp7j75mmo |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-24">{{Cite web |last=Heath |first=Martin |date=30 April 2025 |title=Higham Ferrers election postponed after candidate dies |url=https://www.bbc.co.uk/news/articles/cnv5n8qg4g7o |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-25">{{Cite web |last=Dedman |first=Simon |date=22 April 2026 |title=Chelmsford Lib Dem councillor Mike Mackrory dies suddenly |url=https://www.bbc.co.uk/news/articles/cx2vzz2n5ryo |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-26">{{Cite web |last=Dedman |first=Simon |date=11 May 2026 |title=Reform UK councillor in Essex quits after social media claims |url=https://www.bbc.co.uk/news/articles/c152ned1dl5o |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name=independent_2974344>{{Cite web |last=Russell |first=Sam |date=11 May 2026 |title=Reform UK councillor accused of making racist posts resigns days after being elected |url=https://www.independent.co.uk/news/uk/politics/reform-uk-councillor-resigns-election-b2974344.html |access-date=11 May 2026 |website=The Independent |language=en}}</ref>
+
+<ref name="AutoZP-27">{{Cite web |last=Gawne |first=Ewan |last2=Docker |first2=Georgie |date=17 April 2026 |title=St Helens council ward election called off after candidate's death |url=https://www.bbc.co.uk/news/articles/clydpll6gzno |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name=hillingdontimes_26035981>{{cite news |title=Hillingdon West poll postponed after candidate's death |url=https://www.hillingdontimes.co.uk/news/26035981.hillingdon-west-poll-postponed-candidates-death/ |access-date=18 May 2026 |work=Hillingdon and Uxbridge Times |date=20 April 2026}}</ref>
+
+<ref name="AutoZP-28">{{Cite web |last=Rowe |first=Georgia |date=18 May 2026 |title=Fifth newly-elected Green Party councillor steps down as cost of by-elections set to total £100k |url=https://www.lbc.co.uk/article/fifth-newly-elected-green-party-councillor-steps-down-5HjdZL7_2/ |access-date=18 May 2026 |website=LBC |language=en}}</ref>
+
+<ref name="AutoZP-29">{{Cite web |last=Lonsdale |first=Jo |date=19 May 2026 |title=Gateshead Reform councillor resigns 10 days after local elections |url=https://www.bbc.co.uk/news/articles/clypzeyjzpdo |access-date=20 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name=eveningnews24_26157876>{{Cite web |date=2 June 2026 |title=£20,000 by-election on way as Reform councillor quits after 25 days (and one meeting) |url=https://www.eveningnews24.co.uk/news/26157876.reform-uk-norfolk-county-councillor-resigns-25-days/ |access-date=3 June 2026 |website=Norwich Evening News |language=en}}</ref>
+
+<ref name="AutoZP-30">{{Cite web |last=Iqbal |first=Aisha |date=17 June 2026 |title=Why is there another local election in Bradford? |url=https://www.bbc.co.uk/news/articles/c0ryzrxxwgvo |access-date=18 June 2026 |website=[[BBC News]] |language=en-GB}}</ref>
+
+<ref name="AutoZP-31">{{cite web|website=BBC News|url=https://www.bbc.co.uk/news/live/c1428pev1n0t?post=asset%3A08dde719-4701-4045-a5ff-ae1d722d8fc0#post|title=Election results 2026 live|date=9 May 2026|accessdate=9 May 2026}}</ref>
+
+<ref name="AutoZP-32">{{Cite web |date=7 May 2026 |title=Understanding the Local Elections Projected National Share (PNS) in 2026 |url=https://electionsetc.com/2026/05/07/understanding-the-local-elections-projected-national-share-pns-in-2026/ |access-date=10 May 2026 |website=Elections Etc |language=en}}</ref>
+
+<ref name=":6">{{cite web | last = Jennings | first = Will | author2 = Sky News Data & Forensics Team | title = Elections: Analysis in maps and charts, and find out the result from your seat | website = Sky News | date = 8 May 2026 | url = https://news.sky.com/story/english-council-elections-what-the-results-so-far-are-telling-us-in-maps-and-charts-13541348 | access-date = 8 May 2026}}</ref>
+
+<ref name="AutoZP-33">{{Cite web |last=Ducourtieux |first=Cécile |date=8 May 2026 |title=Reform UK records historic breakthrough in local elections that mark Labour's collapse and the end of two-party politics |url=https://www.lemonde.fr/en/international/article/2026/05/08/reform-uk-records-historic-breakthrough-in-local-elections-that-mark-labour-s-collapse-and-the-end-of-two-party-politics_6753268_4.html |website=Le Monde}}</ref>
+
+<ref name=":7">{{Cite news |last=Topping |first=Alexandra |last2= |first2= |date=8 May 2026 |title=Badenoch claims Tories 'coming back' despite widespread losses in local elections |url=https://www.theguardian.com/politics/2026/may/08/badenoch-claims-tories-coming-back-despite-widespread-losses-in-local-elections |access-date=9 May 2026 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref>
+
+<ref name="AutoZP-34">{{Cite web |date=8 May 2026 |title=No leadership pressure on Badenoch despite Tory losses |url=https://www.bbc.com/news/articles/cnvp5rqrde3o |access-date=9 May 2026 |website=www.bbc.com |language=en-GB}}</ref>
+
+<ref name=thenorthernecho_26088274>{{Cite web |date=8 May 2026 |title=Labour appears to haemorrhage seats as first local election results roll in |url=https://www.thenorthernecho.co.uk/news/national/26088274.labour-appears-haemorrhage-seats-first-local-election-results-roll/ |access-date=10 May 2026 |website=The Northern Echo |language=en}}</ref>
+
+<ref name="AutoZP-35">{{Cite web |date=8 May 2026 |title=Green Party take huge gains in London as Labour vote sinks |url=https://www.bbc.com/news/articles/c202xnj0ndxo |access-date=10 May 2026 |website=www.bbc.com |language=en-GB}}</ref>
+
+<ref name="AutoZP-36">{{Cite web |last=Stokes |first=Tim |last2=Ford |first2=Nicky |title=Labour lose Lambeth and Lewisham as Green support surges in London |url=https://www.bbc.com/news/live/c62rmlprxlpt |access-date=10 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-37">{{Cite news |last=Halliday |first=Josh |date=8 May 2026 |title=Reform wins across northern England overturn decades of Labour control |url=https://www.theguardian.com/politics/2026/may/08/reform-wins-across-northern-england-overturn-decades-labour-control |access-date=10 May 2026 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref>
+
+<ref name="AutoZP-38">{{cite web |last=Walker |first=Ben |date=28 April 2026 |title=Labour faces a local election wipeout in England |url=https://www.newstatesman.com/politics/uk-politics/may-2026/2026/04/labour-faces-a-local-election-wipeout-in-england |publisher=New Statesman |access-date=30 April 2026}}</ref>
+
+<ref name="AutoZP-39">{{cite web |url=https://www.moreincommon.org.uk/media/p43ake24/2026-elections-deck-2.pdf |title=May 7 Briefing – A pre-election webinar by More in Common |publisher=More in Common |access-date=21 April 2026}}</ref>
+
+<ref name="AutoZP-40">{{Cite web |date=8 May 2026 |title=U.K. election results mark "historic shift in British politics," Trump ally Farage says as big parties reel – CBS News |url=https://www.cbsnews.com/news/uk-election-results-keir-starmer-labour-reform-nigel-farage/ |access-date=10 May 2026 |website=www.cbsnews.com |language=en-US}}</ref>
+
+<ref name="AutoZP-41">{{cite news |last1=Morton |first1=Beth |title=West: 'We can't go on with our main spokesperson being Keir' |url=https://www.bbc.co.uk/news/live/c1428pev1n0t |access-date=9 May 2026 |work=BBC News}}</ref>
+
+<ref name="AutoZP-42">{{cite news |title=Challenge Starmer by Monday or I will, Labour MP tells cabinet |url=https://www.bbc.com/news/articles/cx210w87l4do |access-date=10 May 2026 |work=BBC News}}</ref>
+
+<ref name="AutoZP-43">{{Cite web |last=Mason |first=Chris |author-link=Chris Mason (journalist) |last2=Watson |first2=Iain |author-link2=Iain Watson |date=8 May 2026 |title=Many Labour MPs are blaming Starmer for elections body blow |url=https://www.bbc.co.uk/news/articles/c5yxr7zng6po |access-date=11 May 2026 |website=[[BBC News]] |language=en-GB}}</ref>
+
+<ref name="AutoZP-44">{{Cite web |last=Whannel |first=Kate |date=11 May 2026 |title=Catherine West says Keir Starmer should go but pulls back from leadership challenge |url=https://www.bbc.co.uk/news/articles/cy02jewvr18o |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-45">{{Cite web |last=Bosotti |first=Rorey |last2=Thompson |first2=Angus |last3= |first3= |date=11 May 2026 |title=Three ministerial aides quit as more than 50 Labour MPs call for Starmer to resign |url=https://www.bbc.com/news/live/c1m2e4nl1z1t |access-date=11 May 2026 |website=BBC News |language=en-GB}}</ref>
+
+<ref name="AutoZP-46">{{cite news |last1=Paul |first1=Mark |title=Keir Starmer clings on as Labour ministers call on him to resign |url=https://www.irishtimes.com/world/uk/2026/05/11/keir-starmer-under-pressure-as-70-mps-call-for-him-to-go-or-set-out-timeline-for-departure |access-date=12 May 2026 |work=The Irish Times |date=11 May 2026 |language=en}}</ref>
+
+<ref name="AutoZP-47">{{cite news |title=Andy Burnham to try to run for Parliament after Labour MP says he'll stand down for him |url=https://www.bbc.co.uk/news/live/cwy21gpr1kzt |access-date=14 May 2026 |work=BBC News}}</ref>
+
+<ref name="AutoZP-48">{{Cite news |last=Quinn |first=Ben |last2= |first2= |last3= |first3= |date=8 May 2026 |title=Nigel Farage hails 'historic shift in politics' after Reform UK election gains |url=https://www.theguardian.com/politics/2026/may/08/nigel-farage-reform-uk-election-gains-essex-sunderland |access-date=10 May 2026 |work=The Guardian |language=en-GB |issn=0261-3077}}</ref>
+
+<ref name="AutoZP-49">{{Cite web |date=8 May 2026 |title=Green Party election gains shows two-party politics 'dead', says Polanski |url=https://www.bbc.com/news/articles/c4g08e97523o |access-date=10 May 2026 |website=www.bbc.com |language=en-GB}}</ref>
+}}
+
+== External links ==
+*[https://www.gov.uk/government/publications/election-timetable-in-england/election-timetable-in-england Local authority, combined authority, and county combined authority election cycles in England] (gov.uk)
+
+{{2026 United Kingdom local elections}}
+{{United Kingdom elections}}
+{{Portal bar|Politics|United Kingdom}}
+
+[[Category:2026 United Kingdom local elections| ]]
+[[Category:Premiership of Keir Starmer]]
+[[Category:Kemi Badenoch]]
+[[Category:Ed Davey]]
+[[Category:Nigel Farage]]

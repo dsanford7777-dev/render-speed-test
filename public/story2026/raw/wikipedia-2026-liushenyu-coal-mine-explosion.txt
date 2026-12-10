@@ -1,0 +1,78 @@
+{{Short description|2026 disaster in Shanxi, China}}
+<noinclude>
+</noinclude>
+
+{{Use dmy dates|date=May 2026}}
+{{Infobox event
+| image = Liushenyu_coal_mine_01.png
+| image_caption = Aftermath of the explosion
+| date = {{start date|2026|05|22|df=y}}
+| time = 19:29
+| timezone = [[China Standard Time|CST]]; [[UTC+08:00]]
+| venue = Liushenyu Coal Mine
+| location = [[Qinyuan County]], Shanxi, China
+| coordinates = {{Coord|format=dms|region:CN-SX_type:event|display=inline,title}}
+| cause = Firedamp explosion
+| deaths = 82<ref name="bbc.com">{{cite news |last1=Stephen |first1=McDonell |last2=Tinshui |first2=Yeung |title=At least 82 killed in Chinese coal mine explosion |url=https://www.bbc.com/news/articles/c5y0ve18qlko |access-date=24 May 2026 |publisher=[[BBC News]] |date=24 May 2026 |language=en-GB |quote=Rescue officials revised down the death toll in an update late on Saturday, having earlier said at least 90 people had died. |archive-date=23 May 2026 |archive-url=https://web.archive.org/web/20260523070028/https://www.bbc.com/news/articles/c5y0ve18qlko |url-status=live}}</ref><ref name="The Guardian">{{cite news |last1=McCready |first1=Alastair |title=China mine death toll at least 82 after gas blast |url=https://www.theguardian.com/world/2026/may/23/china-mine-explosion-shanxi-deaths-xi-jinping |access-date=24 May 2026 |work=[[The Guardian]] |date=23 May 2026 |location=London |language=en}}</ref>
+| injuries = 123
+| mapframe-custom = 
+| mapframe-caption =
+}}
+
+On 22&nbsp;May 2026, a [[gas explosion]] occurred at the Liushenyu Coal Mine{{efn|{{lang-zh|s=留神峪煤业有限公司|p=Liúshényù Méiyè Yǒuxiàn Gōngsī}}}} in [[Qinyuan County]], Shanxi, China, killing 82 people.<ref name="bbc.com" /><ref name="The Guardian" /><ref>{{Cite news |title=North China coal mine explosion leaves 82 dead, 2 missing |url=https://english.news.cn/20260523/4503947da9b14a0f80844a747305f677/c.html |publisher=[[Xinhua]] |date=23 May 2026 |access-date=23 May 2026 }}</ref><ref name="reuters2">{{Cite news |title=At least 90 dead in China's worst coal mine disaster in over 16 years |url=https://www.reuters.com/world/china/four-dead-90-trapped-north-china-coal-mine-accident-xinhua-reports-2026-05-22/ |work=[[Reuters]] |date=23 May 2026 |access-date=23 May 2026 }}</ref>
+
+At the time of the explosion, 247 workers were on duty underground. According to the [[Xinhua News Agency]], by 6:00 CST on 23 May, at least 201 people had been evacuated. Later that day, 9 people remained missing. [[Xi Jinping]], the [[general secretary of the Chinese Communist Party]], called for an immediate rescue of trapped workers and for an investigation into the cause of the explosion. Xinhua reported on 23 May that executives of the Shanxi Tongzhou Group Liushenyu Coal Industry, which operates the Liushenyu mine, had been detained.<ref>{{Cite news |script-title=zh:习近平对山西长治市沁源县一煤矿瓦斯爆炸事故作出重要指示 |url=https://cpc.people.com.cn/n1/2026/0523/c64094-40725854.html |work=[[Chinese Communist Party News Network]] |date=23 May 2026 |access-date=23 May 2026 |language=zh-cn }}</ref>
+
+{{As of|2026|05|25}}, both rescue operations and investigations into the explosion's cause remained ongoing.
+
+== Background ==
+{{multiple image
+| width     = 250
+| direction = vertical
+| image1    = Ciyaogou coal mine - panoramio.jpg
+| caption1  = Exterior of a [[Shanxi]] coal mine, similar to the one involved
+| image2    = Fig2-Water-barriers-in-Chinese-underground-coal-mines.jpg
+| caption2  = Example image of the interior of a Chinese coal mine
+}}
+
+[[Coal in China|Coal]] is a key source of energy in China, accounting for over half of national energy consumption.<ref name="cnn.com">{{Cite web |last1=McCarthy |first1=Simone |last2=Humayun |first2=Hira |last3=Gu |first3=Bo |last4=Reck |first4=Charlotte |last5=Zhuang |first5=Sylvie |date=22 May 2026 |title=China's worst coal mining blast in over a decade kills 82 |url=https://www.cnn.com/2026/05/22/china/four-dead-china-coal-mine-latam-intl |access-date=23 May 2026 |website=[[CNN]] |language=en |archive-date=22 May 2026 |archive-url=https://web.archive.org/web/20260522234646/https://www.cnn.com/2026/05/22/china/four-dead-china-coal-mine-latam-intl |url-status=live }}</ref> [[Shanxi]], known as China's coal-mining capital, accounts for over a quarter of the country's production; coal is a main part of [[Economy of Shanxi|its economy]].<ref name="bbc.com" /><ref name="cnn.com"/> Shanxi is home to a mining industry known for its poor safety record.<ref name="cnn.com"/> In the early 2000s, deadly accidents were common in the Chinese coal mining industry.<ref name="bbc.com"/> Though safety standards have since improved through tighter regulations and safer practices,<ref name="bbc.com"/><ref name="reuters">{{Cite web |date=22 May 2026 |title=Death toll jumps to at least 82 in China coal mine blast |url=https://www.reuters.com/world/china/four-dead-90-trapped-north-china-coal-mine-accident-xinhua-reports-2026-05-22/ |access-date=23 May 2026 |publisher=[[Reuters]] }}</ref> incidents persist despite industry consolidation and government demands for improved safety.<ref name="cnn.com"/> In 2023, fifty-three people were killed in [[Alxa Left Banner mine collapse|a mine collapse in Inner Mongolia]].<ref name="cnn.com"/>
+
+The Liushenyu Coal Mine is operated by Shanxi Tongzhou Group Liushenyu Coal Industry.<ref name="cnn.com" /> In 2024, it was listed as one of 1,128 facilities cited for "severe safety hazards" by the Chinese [[National Mine Safety Administration]].<ref name="nytimes">{{Cite news |last=Edmondson |first=Catie |date=23 May 2026 |title=Xi Calls for All-Out Rescue After Coal Mine Explosion Kills Over 80 in China |url=https://www.nytimes.com/2026/05/23/world/asia/xi-coal-mine-explosion-rescue.html |access-date=23 May 2026 |work=[[The New York Times]] |language=en-US |issn=0362-4331 }}</ref>
+
+== Explosion ==
+At 19:29 [[Time in China|China Standard Time]] (CST) on 22&nbsp;May 2026, a gas explosion occurred at the Liushenyu Coal Mine in [[Qinyuan County]], Shanxi, China.<ref name="bbc.com"/><ref name="cnn.com"/><ref name="reuters"/><ref name="nytimes"/> According to Xinhua, local authorities had been alerted on the night of 22 May that an underground [[carbon monoxide]] sensor at the Liushenyu mine had triggered an alarm, indicating that carbon monoxide levels had "exceeded limits".<ref name="bbc.com"/><ref name="cnn.com"/><ref name="nytimes"/> At the time of the explosion, 247 workers were on duty underground.<ref name="cnn.com"/><ref name="nytimes"/>
+
+== Casualties and impact ==
+The Liushenyu explosion is the deadliest mining disaster to occur in China in over a decade.<ref name="cnn.com"/> Initial reports said only that 8 people had been killed.<ref name="reuters"/><ref name="nytimes"/> By the next day, the death toll had risen to 90 before being revised to 82.<ref name="cnn.com"/><ref name="bbc.com" /> By 06:00 on 23 May according to the Chinese state news agency [[Xinhua News Agency|Xinhua]], at least 201 people had been evacuated; nine people remained missing later that day,<ref name="cnn.com"/> while 123 people were injured, four critically.<ref name="The Guardian" /> As of 24 May, two remain missing.<ref name=":0">{{Cite web |title=Deadliest coal mine explosion in years kills at least 82 people in China, state media say |url=https://www.pbs.org/newshour/world/deadliest-coal-mine-explosion-in-years-kills-at-least-82-people-in-china-state-media-say |access-date=25 May 2026 |work=[[PBS News Hour]] |agency=[[Associated Press]] |date=23 May 2026 |language=en-us}}</ref>
+
+On 23 May, Xinhua reported that executives of Shanxi Tongzhou Group Liushenyu Coal Industry, the company responsible for the Liushenyu mine, had been detained.<ref name="bbc.com"/><ref name="reuters"/>
+
+== Rescue and investigation efforts ==
+According to [[Xinhua News Agency]], CCP General Secretary [[Xi Jinping]] called for an "all-out rescue" of those missing, and "stressed the need to make every effort to treat the injured, organize search and rescue operations scientifically and properly handle the aftermath". In addition, Xi "urged a thorough investigation into its cause, with accountability pursued in accordance with the law".<ref name="cnn.com"/><ref name="nytimes"/> Premier [[Li Qiang]] also called for the timely and accurate release of information and rigorous accountability.<ref name="reuters"/>
+
+The Chinese [[Ministry of Emergency Management]] sent 345 personnel from six rescue teams to assist in the rescue operation.<ref name="bbc.com"/> The Emergency Management Bureau of Qinyuan County told [[CNN]] that a team of 400 to 500 people were conducting underground rescue work.<ref name="cnn.com"/> It also said that province-level leaders had arrived at the site of the explosion.<ref name="cnn.com"/> State media footage released on 23 May showed paramedics and other rescuers having arrived at the site of the explosion.<ref name="bbc.com"/> Over 100 people had been taken to the hospital.<ref name="bbc.com"/>
+
+According to [[China Central Television]] (CCTV) and the local emergency management authority in [[Qinyuan County]], rescue operations remained ongoing and the cause remained under investigation as of 23 May.<ref name="reuters"/><ref name="nytimes"/>
+
+The phone operator at Shanxi Tongzhou Group Liushenyu Coal Industry said they were "not aware of the situation" when asked for comment by CNN on 23 May.<ref name="cnn.com"/>
+
+== See also ==
+* [[Alxa Left Banner mine collapse]]
+* [[2026 Liuyang fireworks factory explosion]] {{ndash}} another 2026 explosion incident in China
+
+== Notes ==
+{{Notelist}}
+
+== References ==
+{{Reflist}}
+
+{{DEFAULTSORT:Liushenyu coal mine explosion, 2026}}
+[[Category:2026 disasters in China]]
+[[Category:2026 mining disasters]]
+[[category:Changzhi]]
+[[Category:Coal mining disasters in China]]
+[[Category:Disasters in Shanxi]]
+[[Category:2026 explosions]]
+[[Category:Explosions in China]]
+[[Category:Gas explosions in China]]
+[[Category:May 2026 in China]]
