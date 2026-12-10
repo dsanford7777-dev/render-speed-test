@@ -2,7 +2,7 @@
 // Cuts come from the narration (timeline.ts), so re-timing the voice re-times the shots. Sets are in place.ts. On the lake
 // the plane flies up the arm (+z); cameras mostly look toward +z (world +x is screen LEFT then).
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Lk, Dp, lakeY, midX, CAB, PX, HIT_Z, STOP_Z, SINK, RAFT1, RAFT2, SONAR, ST, WATER_NOW, bedY, WRECK_AXIS, SHORE } from "./place";
+import { V3, FPS, Lk, Dp, lakeY, midX, CAB, PX, PANEL_RAKE, PANEL_N, panelPt, HIT_Z, STOP_Z, SINK, RAFT1, RAFT2, SONAR, ST, WATER_NOW, bedY, WRECK_AXIS, SHORE } from "./place";
 import type { PlanePose, Skin } from "./b29";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
 export type { V3 };
@@ -58,7 +58,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** a broken arm: the left forearm in a sling of this colour (front view) */
   sling?: string;
-  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; stand?: boolean; point?: V3 }; ride?: Ride };
+  side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; stand?: boolean; point?: V3; sit?: boolean }; ride?: Ride };
 export type St3 = {
   light: "lake" | "late" | "today" | "cabin" | "deep" | "shallow";
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3;
@@ -69,6 +69,8 @@ export type St3 = {
   wake?: { a: [number, number]; b: [number, number]; w: number; s: number; fresh?: number }; hull?: { a: [number, number]; b: [number, number]; r: number; s: number }; ring?: { c: [number, number]; r: number; s: number };
   rafts?: { p: V3; yaw: number }[]; launch?: { p: V3; yaw: number }; sonar?: { p: V3; yaw: number };
   cabin?: boolean; alt?: number;
+  /** the cabin's shell widened this many times (side-on shots of the pilots) */ cabinWide?: number;
+  /** where the cabin (the nose from inside) is, when not at its usual place high over the lake (set-local) */ cabinAt?: V3;
   /** today: the wreck's dark shape under the water at (x, z), this strong */ ghost?: [number, number, number];
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
   wreck?: { skin: Skin; finDown: boolean };
@@ -99,6 +101,8 @@ const u01 = (s: ShotDef, f: number) => clamp01((f - s.a) / Math.max(1, s.b - s.a
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const sHead = (p: V3): V3 => add(p, 0, 0.72, 0);
 const C = (x: number, y: number, z: number): V3 => [CAB[0] + x, CAB[1] + y, CAB[2] + z];
+/** a point on the instrument panel (panel-local) in the world */
+const PNL = (x: number, y: number, z: number): V3 => C(...panelPt(x, y, z));
 
 // ---------------- the plane ----------------
 /** flying up the arm (+z) along its middle: the nose toward +z */
@@ -114,25 +118,38 @@ const TORN: [boolean, boolean, boolean, boolean] = [false, false, true, false];
 const HIT_F = () => W(5, "hit") + 1;
 const crash = (f: number) => {
   const d = f - HIT_F(), dt = d / FPS;
-  if (d < 0) { const z = HIT_Z + V_PLANE * dt; return { z, h: 1.55 + Math.min(2.2, -dt * 2.6), pitch: 0.02, roll: 0.01 }; }
-  // skidding: slowing from 102 m/s; one long skip (up ~9 m and down) in its first two seconds, then skiing to a stop, nose up
-  const v0 = V_PLANE, T = (STOP_Z - HIT_Z) * 2 / V_PLANE, z = HIT_Z + v0 * (dt - dt * dt / (2 * T) * (dt < T ? 1 : 0)) * (dt < T ? 1 : 0) + (dt >= T ? v0 * T / 2 : 0);
-  const sk = dt < 1.6 ? 9 * Math.sin((dt / 1.6) * Math.PI) : 0;
-  const h = 1.15 + sk - 0.25 * smooth((dt - 1.6) / 1.2);
-  return { z: Math.min(z, STOP_Z), h, pitch: 0.06 + 0.06 * Math.sin(Math.min(1, dt / 1.6) * Math.PI), roll: 0.03 * Math.sin(dt * 2.3) };
+  // coming down the last few metres: the belly a hand's width over the water at the hit
+  if (d < 0) { const z = HIT_Z + V_PLANE * dt; return { z, h: 1.6 + Math.min(2.2, -dt * 2.6), pitch: 0.03, roll: 0.01 }; }
+  // slowing from 102 m/s to a stop at STOP_Z. The belly is IN the water from the hit (Lake Mead review 2: at the impact it
+  // hovered above it): it ploughs for 0.9 s, skips once (on "skipped", a hop of 3 m), comes down again and slides to a stop,
+  // settling lower as it slows
+  const T = (STOP_Z - HIT_Z) * 2 / V_PLANE, z = dt < T ? HIT_Z + V_PLANE * (dt - dt * dt / (2 * T)) : STOP_Z;
+  const sk = dt > 0.9 && dt < 1.8 ? 3.0 * Math.sin(((dt - 0.9) / 0.9) * Math.PI) : 0;
+  const h = 1.22 + sk - 0.35 * smooth((dt - 1.8) / 1.6);
+  return { z: Math.min(z, STOP_Z), h, pitch: 0.05 + 0.05 * (sk / 3), roll: 0.025 * Math.sin(dt * 2.3) };
 };
+/** the plane's speed (m/s) after the hit */
+const speedAt = (f: number) => { const dt = (f - HIT_F()) / FPS, T = (STOP_Z - HIT_Z) * 2 / V_PLANE; return dt < 0 ? V_PLANE : Math.max(0, V_PLANE * (1 - dt / T)); };
+/** is the belly in the water (ploughing) at f? */
+const inWater = (f: number) => { const dt = (f - HIT_F()) / FPS; return dt >= 0 && (dt < 0.9 || dt > 1.8); };
 /** the three engines tear off as it skis, on "tore" */
 const TEAR_F = () => W(6, "tore") + 4;
 const ALL4: [boolean, boolean, boolean, boolean] = [true, true, true, true];
 const crashPose = (f: number, engines?: [boolean, boolean, boolean, boolean]): PlanePose => { const c = crash(f); return line(c.z, c.h, c.pitch, c.roll, { engines: engines ?? (f < TEAR_F() ? ALL4 : TORN), prop: f < HIT_F() ? 1 : 0.3 }); };
 /** the three torn-off engines: thrown up and forward from their spots, tumbling, then lying low in the water behind */
 const looseAt = (f: number): { p: V3; r: V3 }[] => { const d = (f - TEAR_F()) / FPS; if (d < 0) return [];
-  return [0, 1, 3].map((i, k) => { const ez = [-13.2, -6.8, 6.8, 13.2][i], tt = Math.min(d, 1.4), z0 = crash(TEAR_F()).z;
-    const z = z0 + 1.5 + 26 * tt - 9 * tt * tt - k * 2, y = Math.max(0.2, 1 + 6 * tt - 5 * tt * tt), x = PX - ez * (ez > 0 ? 0.45 : 0.8) - Math.sign(ez) * (ez > 0 ? 3.5 : 2.0) * tt;
-    return { p: Lk(x, y, z), r: [3.1 * tt + k, 1.4 * tt * (k + 1), 0.8 * tt] }; }); };
-const sprayAt = (f: number): St3["spray"] => { const f0 = HIT_F(), z0 = HIT_Z, z1 = crash(f0 + Math.round(1.6 * FPS)).z;
-  const k1 = (f - f0) / 28, k2 = (f - f0 - Math.round(1.6 * FPS)) / 30;
-  return [{ p: Lk(PX, 0, z0 + 6), yaw: Math.PI, k: k1, r: 9, h: 11 }, { p: Lk(PX + 6, 0, z0 + 14), yaw: Math.PI + 0.3, k: k1 - 0.15, r: 6, h: 7 }, { p: Lk(PX, 0, z1 + 4), yaw: Math.PI, k: k2, r: 8, h: 7 }]; };
+  // thrown up and forward, tumbling, and down in the water within a second (Lake Mead review 2: they hung in mid-air), then
+  // sliding on a little and lying half sunk beside the wake
+  return [0, 1, 3].map((i, k) => { const ez = [-13.2, -6.8, 6.8, 13.2][i], tt = Math.min(d, 0.85), z0 = crash(TEAR_F()).z, land = Math.max(0, d - 0.85);
+    const z = z0 + 2 + 22 * tt - 8 * tt * tt + 5 * (1 - Math.exp(-land * 1.4)) - k * 3;
+    const y = d < 0.85 ? 0.9 + 4 * tt - 5.9 * tt * tt : 0.05 - 0.25 * Math.min(1, land * 0.8);
+    const x = PX - ez * (ez > 0 ? 0.6 : 0.9) - Math.sign(ez) * (2.5 * tt + 1.5 * (1 - Math.exp(-land)));
+    return { p: Lk(x, y, z), r: [2.6 * tt + 0.4 * k, 1.2 * tt * (k + 1) + 0.6, 0.5 * tt] }; }); };
+const sprayAt = (f: number): St3["spray"] => { const f0 = HIT_F(), f1 = f0 + Math.round(1.8 * FPS), c = crash(f), v = speedAt(f) / V_PLANE;
+  // a big burst where the belly first hits, one where it comes down after the skip (both left behind, rising and falling), and
+  // a sheet thrown up from under the belly while it ploughs, carried with the plane and dying down as it slows
+  const plough = inWater(f) && v > 0.05 ? { p: Lk(PX, 0, c.z + 5), yaw: Math.PI, k: 0.42, r: 4 + 5 * v, h: 2.5 + 7 * v } : { p: Lk(PX, 0, c.z), yaw: 0, k: -1, r: 1, h: 1 };
+  return [{ p: Lk(PX, 0, HIT_Z + 3), yaw: Math.PI, k: (f - f0) / 30, r: 10, h: 12 }, plough, { p: Lk(PX, 0, crash(f1).z + 3), yaw: Math.PI, k: (f - f1) / 30, r: 8, h: 8 }]; };
 const wakeAt = (f: number): St3["wake"] => { const d = f - HIT_F(); if (d < 0) return undefined; const c = crash(f); return { a: [PX, HIT_Z - 4], b: [PX, c.z - 10], w: 13, s: 1, fresh: clamp01(1 - d / 90) }; };
 
 // ---------------- the rafts and the crew ----------------
@@ -167,6 +184,11 @@ const SIGN: V3 = Lk(ST.x - 34, lakeY(ST.x - 34, ST.z - 18) + 1.7, ST.z - 18);
 const MAD_END: V3 = gL(SHORE[0], SHORE[2]);
 /** the crash site's water point under the plane and a camera: the sun placed so its glare lies on the water there */
 const glareOn = (cam: V3, w: V3): V3 => { const v = [w[0] - cam[0], w[1] - cam[1], w[2] - cam[2]], l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, -v[1] / l, v[2] / l]; };
+/** the pilots seated side-on (bodySide "sit"): the point under each seat's front edge on the floor, the wheel each holds */
+const pilotsSide = () => ({ MF: C(0.55, 0, -0.62), HF: C(-0.55, 0, -0.62), wm: C(0.55, 0.8, -0.16), wh: C(-0.55, 0.8, -0.16) });
+/** one face for the captain (and his co-pilot) across every cockpit shot (Lake Mead review 2, fault 12) */
+const PILOT_FACE: Expr = "set";
+const PILOT_MIRROR = true;
 const pilotsAt = (): { M: V3; H: V3; hm: V3[]; hh: V3[] } => { const M = C(0.55, 0.42, -0.55), H = C(-0.55, 0.42, -0.55);
   const grips = (x: number): V3[] => [C(x - 0.17, 0.82, -0.14), C(x + 0.17, 0.82, -0.14)]; return { M, H, hm: grips(0.55), hh: grips(-0.55) }; };
 
@@ -184,57 +206,71 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // You see, on July 21, 1948, this Superfortress...: the B-29 high over the lake and the desert, the camera flying with it
   fly: (s, f) => { const z = -1500 + V_PLANE * t(f - s.a), q = fly(z, 160, 0.02, -0.05), u = u01(s, f), c = planeAt(q);
     return { light: "lake", dof: 0, focus: c, shadowR: 120, plane: q,
-      cam: { pos: add(c, 52 - 6 * u, 14 - 3 * u, 56 - 8 * u), look: add(c, 0, -2, 0), fov: 52, roll: 0.05 - 0.07 * u },
+      cam: { pos: add(c, 64 - 6 * u, 40 - 3 * u, 66 - 8 * u), look: add(c, 0, -3, 2), fov: 50, roll: 0.04 - 0.06 * u },
       subjects: [["the bomber", c, 5]] }; },
-  // ...was flying a secret navigation test.: inside the glazed nose, the civilian scientist seated at his instrument, both hands
-  // on it, its SECRET plate toward us; the pilots at their wheels behind him, the lake far below through the glass
-  secret: (s, f) => { const SIM = C(-0.36, 0.42, 0.98);
-    return { light: "cabin", dof: 0.3, focus: sHead(SIM), cabin: true, alt: 4200,
-      people: [P("simeroth", SIM, "smile", 1, { mode: "sit", seated: true, onBoard: true, hw: [C(-0.62, 0.98, 1.08), C(-0.72, 0.97, 1.32)] })],
-      cam: mv(s, f, { pos: C(0.1, 1.38, 2.85), look: C(-0.58, 0.86, 1.1), fov: 76, roll: 0.02 }, { pos: C(0.08, 1.37, 2.79), look: C(-0.58, 0.86, 1.1), fov: 76, roll: -0.02 }),
-      subjects: [["the scientist", sHead(SIM), 0.25], ["the instrument", C(-0.82, 0.8, 1.32), 0.2]] }; },
+  // ...was flying a secret navigation test.: inside the glazed nose, the civilian scientist standing on the cabin floor at his
+  // instrument, both hands on it, its SECRET plate toward us, the lake far below through the glass
+  secret: (s, f) => { const SIM = C(-0.42, 0, 0.92);
+    return { light: "cabin", dof: 0.3, focus: head(SIM), cabin: true, alt: 4200,
+      people: [P("simeroth", SIM, "smile", 1, { onBoard: true, noCast: true, hw: [C(-0.66, 0.97, 1.0), C(-0.78, 0.96, 1.28)] })],
+      cam: mv(s, f, { pos: C(0.55, 1.45, 2.75), look: C(-0.55, 0.86, 1.0), fov: 70, roll: 0.02 }, { pos: C(0.52, 1.44, 2.69), look: C(-0.55, 0.86, 1.0), fov: 70, roll: -0.02 }),
+      subjects: [["the scientist", head(SIM), 0.25], ["the instrument", C(-0.82, 0.8, 1.32), 0.2]] }; },
   // Then the pilots dropped low over the lake.: from the water on its right, the bomber coming down out of the sky
-  drop: (s, f) => { const u = u01(s, f), z = -900 + V_PLANE * t(f - s.a), h = 120 - 100 * smooth(u * 1.1), q = fly(z, h, -0.12 * (1 - u), 0.06 * Math.sin(u * 3)), c = planeAt(q);
-    const cp = Lk(c[0] + 58, Math.max(5, c[1] * 0.5), c[2] + 62 - 14 * u);
-    return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, cam: { pos: cp, look: add(c, 0, -2, 0), fov: 54, roll: 0.04 - 0.06 * u }, subjects: [["the bomber", c, 5]] }; },
-  // They thought they were hundreds of feet up.: in the glazed nose, the two pilots at the controls, hands on their wheels, calm
-  pilots: (s, f) => { const { M, H, hm, hh } = pilotsAt();
-    return { light: "cabin", dof: 0.2, focus: L3(sHead(M), sHead(H), 0.5), cabin: true, alt: 400,
-      people: [P("madison", M, "smile", -1, { mode: "sit", seated: true, onBoard: true, hw: hm }), P("hesler", H, "smile", 1, { mode: "sit", seated: true, onBoard: true, hw: hh })],
-      cam: mv(s, f, { pos: C(0.0, 1.36, 2.6), look: C(0.0, 0.86, -0.5), fov: 70, roll: -0.02 }, { pos: C(0.0, 1.35, 2.53), look: C(0.0, 0.86, -0.5), fov: 70, roll: 0.02 }),
-      subjects: [["the pilot", sHead(M), 0.25], ["the co-pilot", sHead(H), 0.25]] }; },
+  drop: (s, f) => { const u = u01(s, f), z = -900 + V_PLANE * t(f - s.a), h = 128 - 108 * smooth(u * 1.05), q = fly(z, h, -0.2 * (1 - smooth(u * 1.2)) - 0.03, 0.04 * Math.sin(u * 3)), c = planeAt(q);
+    // the camera holds one height (70 m) ahead of it, looking back down the arm: the bomber comes down past it, from the sky to
+    // low over the water, nose down (Lake Mead review 2: seen from below it read as climbing over the shore)
+    const cp = Lk(c[0] + 34, 70, c[2] + 105 - 25 * u);
+    return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, cam: { pos: cp, look: add(c, 0, -6, 4), fov: 50, roll: 0.03 - 0.05 * u }, subjects: [["the bomber", c, 5]] }; },
+  // They thought they were hundreds of feet up.: from behind the pilot's right shoulder, the two pilots side-on in their seats
+  // facing the nose, hands on their wheels, the instrument panel in front of them and the glazed nose and the lake beyond
+  // (Lake Mead review 2: seen from the nose, facing the camera with the dome behind them, they read as sitting backwards)
+  pilots: (s, f) => { const { MF, HF, wm, wh } = pilotsSide();
+    return { light: "cabin", dof: 0.2, focus: L3(head(MF, 1.15), head(HF, 1.15), 0.5), cabin: true, cabinWide: 2.4, alt: 400,
+      people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wm } }),
+        P("hesler", HF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wh } })],
+      cam: mv(s, f, { pos: C(2.45, 1.95, 0.32), look: C(0.02, 0.72, -0.4), fov: 66, roll: -0.02 }, { pos: C(2.4, 1.94, 0.3), look: C(0.02, 0.72, -0.4), fov: 66, roll: 0.02 }),
+      subjects: [["the pilot", head(MF, 1.15), 0.25], ["the co-pilot", head(HF, 1.15), 0.25]] }; },
   // But the lake was smooth as glass...: alongside, low over the mirror-calm water, the bomber big, flying screen left
   glass: (s, f) => { const u = u01(s, f), z = -330 + V_PLANE * t(f - s.a), q = fly(z, 11, 0, 0.02), c = planeAt(q);
-    return { light: "lake", dof: 0, focus: c, shadowR: 160, rip: 0.12, plane: q, cam: { pos: add(c, 56, -8.6, 48 - 6 * u), look: add(c, 0, -2.5, 3), fov: 48, roll: 0.02 - 0.03 * u }, subjects: [["the bomber", c, 5]] }; },
-  // ...and with the glare, they couldn't tell where the water was.: ahead of it, the bomber skimming toward us out of the sun's
-  // glare on the water, the glare blazing right under it
-  glare: (s, f) => { const u = u01(s, f), z = -120 + V_PLANE * t(f - s.a), q = fly(z, 8, 0, -0.03), c = planeAt(q), cp = add(c, 30, -5.2, 62 - 5 * u);
-    return { light: "lake", dof: 0, focus: c, shadowR: 160, rip: 0.2, glare: 7, glareSun: glareOn(cp, [c[0] - 2, 0, c[2] - 14]), plane: q,
-      cam: { pos: cp, look: add(c, 0, -2.6, 9), fov: 48, roll: 0.03 * Math.sin(u * 2.5) }, subjects: [["the bomber", c, 5]] }; },
+    // from high behind its right shoulder, looking down past it onto the mirror-calm water: both long straight wings, all four
+    // engines, the tall fin, its shadow on the glassy lake (Lake Mead review 2: side-on and low, a wing read as swept)
+    return { light: "lake", dof: 0, focus: c, shadowR: 160, rip: 0.08, plane: q, cam: { pos: add(c, 46 - 4 * u, 50, -66 + 6 * u), look: add(c, -4, -12, 10), fov: 50, roll: -0.03 + 0.03 * u }, subjects: [["the bomber", c, 5]] }; },
+  // ...and with the glare, they couldn't tell where the water was.: the crew's own view out of the glazed nose, low over the
+  // lake (from the bombardier's place, so no dial is half in frame), and ahead the sun's glare blazing off the water so the water and the sky run together
+  glare: (s, f) => { const u = u01(s, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 1.05, 1.35);
+    return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 9, glareSun: glareOn(cp, add(O, 0, -O[1], 40)),
+      cam: { pos: cp, look: add(O, 0.0, 0.62, 6.0), fov: 74, roll: 0.025 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
+      subjects: [["the glare on the water", add(O, 0, -O[1], 40), 3]] }; },
   // Their altimeter may have been off, too.: the altimeter, close and square on, reading a few hundred feet and drifting down
-  altim: (s, f) => { const u = u01(s, f);
-    return { light: "cabin", dof: 0.4, focus: C(0.3, 0.56, 0.336), closeup: true, cabin: true, alt: 380 - 40 * u,
-      cam: mv(s, f, { pos: C(0.27, 0.6, -0.47), look: C(0.3, 0.49, 0.336), fov: 64, roll: 0.0 }, { pos: C(0.27, 0.6, -0.43), look: C(0.3, 0.49, 0.336), fov: 64, roll: 0.0 }),
-      subjects: [["the altimeter", C(0.3, 0.56, 0.33), 0.05]] }; },
-  // The official verdict was pilot error.: the pilot, close, at the controls, worried
-  verdict: (s, f) => { const { M, hm } = pilotsAt();
-    return { light: "cabin", dof: 0.6, focus: sHead(M), closeup: true, cabin: true, alt: 330,
-      people: [P("madison", M, "nervous", 0, { mode: "sit", seated: true, onBoard: true, hw: hm })],
-      cam: mv(s, f, { pos: C(0.62, 1.3, 1.55), look: add(sHead(M), 0, 0.17, 0), fov: 50, roll: 0.03 }, { pos: C(0.6, 1.29, 1.47), look: add(sHead(M), 0, 0.17, 0), fov: 50, roll: -0.02 }),
-      subjects: [["the pilot", sHead(M), 0.25]] }; },
+  altim: (s, f) => { const u = u01(s, f), AC = PNL(0.3, 0.56, -0.084), Uc = Math.cos(PANEL_RAKE), Us = Math.sin(PANEL_RAKE);
+    const at = (d: number): V3 => add(AC, PANEL_N[0] * d, PANEL_N[1] * d + 0.03 * Uc, PANEL_N[2] * d + 0.03 * Us), lk = add(AC, 0, -0.07 * Uc, -0.07 * Us);
+    return { light: "cabin", dof: 0.4, focus: AC, closeup: true, cabin: true, alt: 380 - 40 * u,
+      cam: mv(s, f, { pos: at(0.82), look: lk, fov: 64, roll: 0.0 }, { pos: at(0.78), look: lk, fov: 64, roll: 0.0 }),
+      subjects: [["the altimeter", AC, 0.05]] }; },
+  // The official verdict was pilot error.: the pilot, closer, side-on at his wheel, the same face as in the pilots' shot (one face
+  // per person per scene), his head well above the captions
+  verdict: (s, f) => { const { MF, wm } = pilotsSide(), hd = head(MF, 1.15);
+    return { light: "cabin", dof: 0.5, focus: hd, closeup: true, cabin: true, cabinWide: 2.4, alt: 330,
+      people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wm } })],
+      cam: mv(s, f, { pos: add(hd, 1.75, 0.25, 0.55), look: add(hd, 0, -0.12, 0.12), fov: 50, roll: 0.02 }, { pos: add(hd, 1.7, 0.24, 0.53), look: add(hd, 0, -0.12, 0.12), fov: 50, roll: -0.01 }),
+      subjects: [["the pilot", hd, 0.25]] }; },
   // At about 230 miles an hour...: alongside the bomber, its props a few feet off the water, racing
   speed: (s, f) => { const q = crashPose(f, [true, true, true, true]), c = planeAt(q), u = u01(s, f);
-    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.7, plane: q, cam: { pos: add(c, 34, 2.4, 100 - 22 * u), look: add(c, 0, -1.2, 0), fov: 48, roll: 0.02 }, subjects: [["the bomber", c, 5]] }; },
+    // ahead of it on its right, a little above: the bomber racing at us a few feet off the water
+    return { light: "lake", dof: 0, focus: c, shadowR: 90, rip: 0.7, plane: q, cam: { pos: add(c, 50, 15, 104 - 22 * u), look: add(c, 2, -2, 0), fov: 44, roll: 0.02 }, subjects: [["the bomber", c, 5]] }; },
   // ...the bomber hit the lake.: from above on its right, flying with it: open water all round, its belly hits, spray thrown up
   hit: (s, f) => { const q = crashPose(f), c = planeAt(q), cz = crash(f).z;
+    // from behind its right wing, flying with it: its belly hits, ploughs, skips once and comes down again in the spray
     return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: looseAt(f),
-      cam: kick({ pos: Lk(PX + 52, 26, cz + 38), look: Lk(PX, 0.5, cz - 2), fov: 52, roll: -0.03 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
+      cam: kick({ pos: Lk(PX + 64, 21, cz - 34), look: Lk(PX - 2, 0.0, cz + 1), fov: 60, roll: -0.03 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
   // ...tore off three engines, and slid to a stop.: from high ahead of it on its right, the plane skiing toward us and slowing to
   // a stop, the three torn-off engines tumbling on the water behind it (higher in the frame, clear of the captions)
   engines: (s, f) => { const q = crashPose(f), c: V3 = [PX, 1.5, crash(f).z], le = looseAt(f), cz = crash(f).z, u = u01(s, f);
+    // ahead of it on its right, closer and lower: the plane skiing toward us and slowing to a stop, the three torn-off engines
+    // (cowlings with their bent props) splashing down into the water beside it
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le,
       hull: u > 0.6 ? { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.6, s: 0.8 * (u - 0.6) / 0.4 } : undefined,
-      cam: kick({ pos: Lk(PX + 26, 46, cz + 62), look: Lk(PX + 5, 0, cz + 10), fov: 68, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.9, 0), 1.6] as [string, V3, number]) /* its top: lying low, its middle sat under the wake's spray sheet */] }; },
+      cam: kick({ pos: Lk(PX + 34, 15, cz + 44), look: Lk(PX + 2, 0, cz + 2), fov: 72, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 1.6] as [string, V3, number])] }; },
   // All 5 men got into 2 life rafts and watched their plane sink.: the two rafts in front, the five men; behind them the plane
   // going down nose first, its tail and tall fin standing up out of the water
   rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.2 * u, -0.36 - 0.04 * u, 0.04, { engines: TORN, prop: 0 }), m = RM(), T = Lk(PX, 3.5, STOP_Z - 14.5);

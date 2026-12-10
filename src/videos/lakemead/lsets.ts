@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep } from "./place";
+import { SET, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
 import { desertSkyTex, sonarTex, altTex, panelTex, secretTex, signTex, planformTex } from "./lpaint";
 import { loft } from "../bomber/b17";
 
@@ -111,7 +111,11 @@ vec2 grad(vec2 p, float t, float px){
   // the crash's wake: churned pale-green water with long white streaks of foam along it, brightest at its fresh end
   if (uWakeP.y > 0.0) { float u; float d = segD(p, uWake.xy, uWake.zw, u); vec2 dir = normalize(uWake.zw - uWake.xy + 1e-4); float al = dot(p - uWake.xy, dir);
     float w = uWakeP.x * (0.45 + 0.55 * (1.0 - u)); float mk = (1.0 - smoothstep(w * 0.55, w, d)) * uWakeP.y * (0.4 + 0.6 * u + 0.4 * uWakeP.z);
-    float st = smoothstep(0.55, 0.8, vn(vec2(al * 0.35, d * 3.0 / max(w, 0.5) * 2.0 + 3.0))) ;
+    // foam in long thin streaks along the wake: three octaves of noise stretched along it, each turned a little (Lake Mead
+    // review 2: one octave of square-celled noise drew blocky square patches)
+    vec2 fq = vec2(al * 0.09, d * 1.3 + 3.0); mat2 fr = mat2(0.97, -0.26, 0.26, 0.97);
+    float fn = 0.5 * vn(fq) + 0.3 * vn(fr * fq * 2.7 + 5.3) + 0.2 * vn(fr * fr * fq * 6.1 + 1.7);
+    float st = smoothstep(0.5, 0.68, fn) * (1.0 - smoothstep(0.6, 1.2, length(fwidth(fq * 6.1))));
     wc = mix(wc, vec3(0.5, 0.68, 0.68), mk * 0.7); wc = mix(wc, vec3(0.94, 0.96, 0.96), mk * st * 0.85); }
   // foam round a floating hull: a broken collar of white just outside the fuselage
   if (uHullP.y > 0.0) { float u; float d = segD(p, uHull.xy, uHull.zw, u) - uHullP.x; float c = (1.0 - smoothstep(0.0, 1.4, abs(d - 0.3))) * step(-0.2, d);
@@ -194,7 +198,7 @@ const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "l
 
 // =====================================================================================================================
 export type LakeSet = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
-  rafts: THREE.Group[]; launch: THREE.Group; sonar: THREE.Group; cabin: THREE.Group; town: THREE.Group; alt: { hand: THREE.Mesh; small: THREE.Mesh; face: THREE.Mesh }; stool: THREE.Mesh;
+  rafts: THREE.Group[]; launch: THREE.Group; sonar: THREE.Group; cabin: THREE.Group; cabShell: THREE.Group; town: THREE.Group; alt: { hand: THREE.Mesh; small: THREE.Mesh; face: THREE.Mesh }; stool: THREE.Mesh;
   spray: THREE.Mesh[] };
 export function buildLake(): LakeSet {
   const G = new THREE.Group(), ox = SET.lake[0];
@@ -252,43 +256,49 @@ export function buildLake(): LakeSet {
   const sb = sonarBoat(); sb.visible = false; G.add(sb);
   // ---- the cabin: the B-29's nose from inside, over the 1948 water (its windows show the lake and the sky) ----
   const cabin = new THREE.Group(); cabin.position.set(ox + CAB[0], CAB[1], CAB[2]); G.add(cabin);
-  let alt: LakeSet["alt"]; let stool: THREE.Mesh;
-  { const C = cabin, wall = M("lmCabWall", "#5a6252", { flatShading: true }), dk = M("lmCabDk", "#2e3230", { flatShading: true }), seat = M("lmSeat", "#6a4a32", { flatShading: true }), frame = M("lmFrame", "#3a3e3c", { flatShading: true });
+  let alt: LakeSet["alt"]; let stool: THREE.Mesh; let cabShell: THREE.Group;
+  { const C = cabin, wall = M("lmCabWall", "#5a6252", { flatShading: true }), dk = M("lmCabDk", "#4c5048", { flatShading: true }), floorM = M("lmCabFloor", "#6e6a5c", { flatShading: true }), seat = M("lmSeat", "#6a4a32", { flatShading: true }), frame = M("lmFrame", "#3a3e3c", { flatShading: true });
     // The B-29's glazed nose from inside (Lake Mead review: a green wall and open sky read as outdoors). The pilots sit inside a
     // round greenhouse of glass: heavy dark frame ribs and rings arch over and around them from the bulkhead behind their
     // seats to the nose tip ahead, the bombardier's place in front. Every camera stays inside it, so no frame crosses anyone.
     const DY = 0.95, DR = 1.45, DL = 3.1, rz = (z: number) => z <= 0 ? DR : DR * Math.sqrt(Math.max(0, 1 - (z / DL) ** 2));
     const dome = (th: number, z: number) => { const r = rz(z); return V(r * Math.sin(th), DY + r * Math.cos(th), z); };
+    // the shell (floor, walls, glass, frame) is its own group: the side-on pilots' shots widen it (cabShell.scale.x) so a camera
+    // can stand far enough off to their side inside it
+    const S = new THREE.Group(); C.add(S); cabShell = S;
     // the floor, the bulkhead behind the seats (round, filling the tube), low side walls under the glazing
-    C.add(new THREE.Mesh(boxGeo(V(-1.3, -0.08, -1.2), V(1.3, 0, 2.7)), dk));
-    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); C.add(bh); C.add(new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall)); }
-    for (const s of [-1, 1]) C.add(new THREE.Mesh(boxGeo(V(s > 0 ? 1.3 : -1.45, 0, -1.2), V(s > 0 ? 1.45 : -1.3, 0.62, 1.6)), wall));
+    S.add(new THREE.Mesh(boxGeo(V(-1.3, -0.08, -1.2), V(1.3, 0, 2.7)), floorM)); // a mid-tone floor (Lake Mead review 2: a near-black floor filled the lower third)
+    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); S.add(bh); S.add(new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall)); }
+    for (const s of [-1, 1]) S.add(new THREE.Mesh(boxGeo(V(s > 0 ? 1.3 : -1.45, 0, -1.2), V(s > 0 ? 1.45 : -1.3, 0.62, 1.6)), wall));
     // the glass: a faint tint over the whole greenhouse (seen from inside, never between a camera and the people)
     { const NZ = 24, NT = 24, pos: number[] = [], z0 = -1.2, z1 = DL - 0.02, t0 = -1.95, t1 = 1.95, at = (i: number, j: number) => dome(t0 + (t1 - t0) * j / NT, z0 + (z1 - z0) * i / NZ);
       for (let i = 0; i < NZ; i++) for (let j = 0; j < NT; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z); }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-      const gl = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#d4e8f4", transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, fog: false })); gl.renderOrder = 2; C.add(gl); }
+      const gl = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#d4e8f4", transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, fog: false })); gl.renderOrder = 2; S.add(gl); }
     // the frame: ribs running fore and aft, rings round the tube
     { const tube = (pts: THREE.Vector3[], r: number) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 6, false), frame);
-      for (const th of [-1.75, -1.15, -0.55, 0, 0.55, 1.15, 1.75]) C.add(tube(Array.from({ length: 25 }, (_, i) => dome(th, -1.2 + (DL - 0.05 + 1.2) * i / 24)), 0.028));
-      for (const z of [-1.15, -0.2, 0.75, 1.55, 2.25, 2.75]) C.add(tube(Array.from({ length: 25 }, (_, i) => dome(-1.95 + 3.9 * i / 24, z)), 0.034)); }
+      for (const th of [-1.75, -1.15, -0.55, 0, 0.55, 1.15, 1.75]) S.add(tube(Array.from({ length: 25 }, (_, i) => dome(th, -1.2 + (DL - 0.05 + 1.2) * i / 24)), 0.028));
+      for (const z of [-1.15, -0.2, 0.75, 1.55, 2.25, 2.75]) S.add(tube(Array.from({ length: 25 }, (_, i) => dome(-1.95 + 3.9 * i / 24, z)), 0.034)); }
     // the two seats (pilot on +x, co-pilot on -x), each with a back, and a control wheel on a column in front of each
-    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.28, 0.3, -0.85), V(x + 0.28, 0.42, -0.35)), seat)); C.add(new THREE.Mesh(boxGeo(V(x - 0.28, 0.42, -0.92), V(x + 0.28, 1.15, -0.82)), seat));
+    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat)); // cushion at the side-on figure's hip (0.35 m)
       C.add(new THREE.Mesh(boxGeo(V(x - 0.035, 0, -0.16), V(x + 0.035, 0.74, -0.09)), dk));
       const wh = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 24, Math.PI), frame); wh.rotation.z = Math.PI; wh.position.set(x, 0.82, -0.14); C.add(wh);
       const hb = new THREE.Mesh(boxGeo(V(x - 0.17, 0.8, -0.16), V(x + 0.17, 0.84, -0.12)), frame); C.add(hb); }
     // the throttle quadrant between the seats: four levers with red knobs
     { C.add(new THREE.Mesh(boxGeo(V(-0.14, 0, -0.5), V(0.14, 0.62, -0.1)), dk));
       for (let k = 0; k < 4; k++) { const x = -0.09 + k * 0.06; C.add(new THREE.Mesh(boxGeo(V(x - 0.008, 0.62, -0.32), V(x + 0.008, 0.78, -0.3)), frame)); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), M("lmKnob", "#c22a2a")); kn.position.set(x, 0.79, -0.31); C.add(kn); } }
-    // the instrument panel in front of the seats (its top below their chins), the altimeter on its face (facing the pilots)
-    C.add(new THREE.Mesh(boxGeo(V(-1.1, 0, 0.35), V(1.1, 0.8, 0.5)), M("lmPanelBox", "#4e5648", { flatShading: true })));
-    { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.75), lam("lmPanelF2", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.42, 0.345); C.add(pf);
+    // the instrument panel in front of the seats (its top below their chins), the altimeter on its face (facing the pilots).
+    // Raked back (PANEL_RAKE) so its dials face up toward the pilots and read from the side-on cameras beside them (Lake Mead
+    // review 2: seen edge-on or from behind, the panel read as an empty green box)
+    const PG = new THREE.Group(); PG.position.set(...PANEL_PIVOT); PG.rotation.x = PANEL_RAKE; C.add(PG);
+    PG.add(new THREE.Mesh(boxGeo(V(-1.1, 0, -0.07), V(1.1, 0.8, 0.08)), M("lmPanelBox", "#4e5648", { flatShading: true })));
+    { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.75), lam("lmPanelF2", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.42, -0.075); PG.add(pf);
       // the altimeter: its face and bezel are one painted disc (a separate ring read as broken segments, off centre)
-      const face = new THREE.Mesh(new THREE.CircleGeometry(0.17, 48), lam("lmAltF", () => ({ map: altTex(), emissive: "#202020" }))); face.rotation.y = Math.PI; face.position.set(0.3, 0.56, 0.336); C.add(face);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.17, 48), lam("lmAltF", () => ({ map: altTex(), emissive: "#202020" }))); face.rotation.y = Math.PI; face.position.set(0.3, 0.56, -0.084); PG.add(face);
       const hm = new THREE.MeshBasicMaterial({ color: "#f4f4ec" });
-      const hand = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.006, -0.02), new THREE.Vector2(0.006, -0.02), new THREE.Vector2(0.005, 0.11), new THREE.Vector2(0.014, 0.11), new THREE.Vector2(0, 0.14), new THREE.Vector2(-0.014, 0.11), new THREE.Vector2(-0.005, 0.11)])), hm); hand.rotation.y = Math.PI; hand.position.set(0.3, 0.56, 0.331); C.add(hand);
-      const small = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.016, -0.015), new THREE.Vector2(0.016, -0.015), new THREE.Vector2(0.01, 0.07), new THREE.Vector2(0, 0.085), new THREE.Vector2(-0.01, 0.07)])), hm); small.rotation.y = Math.PI; small.position.set(0.3, 0.56, 0.333); C.add(small);
-      const hub = new THREE.Mesh(new THREE.CircleGeometry(0.014, 12), M("lmHub", "#1a1a1c")); hub.rotation.y = Math.PI; hub.position.set(0.3, 0.56, 0.329); C.add(hub);
+      const hand = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.006, -0.02), new THREE.Vector2(0.006, -0.02), new THREE.Vector2(0.005, 0.11), new THREE.Vector2(0.014, 0.11), new THREE.Vector2(0, 0.14), new THREE.Vector2(-0.014, 0.11), new THREE.Vector2(-0.005, 0.11)])), hm); hand.rotation.y = Math.PI; hand.position.set(0.3, 0.56, -0.089); PG.add(hand);
+      const small = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-0.016, -0.015), new THREE.Vector2(0.016, -0.015), new THREE.Vector2(0.01, 0.07), new THREE.Vector2(0, 0.085), new THREE.Vector2(-0.01, 0.07)])), hm); small.rotation.y = Math.PI; small.position.set(0.3, 0.56, -0.087); PG.add(small);
+      const hub = new THREE.Mesh(new THREE.CircleGeometry(0.014, 12), M("lmHub", "#1a1a1c")); hub.rotation.y = Math.PI; hub.position.set(0.3, 0.56, -0.091); PG.add(hub);
       alt = { hand, small, face }; }
     // the secret instrument: a grey-green cabinet on a stand by the left side of the nose, dials on its top, a SECRET plate on
     // its face (turned toward the cameras on it); no dome on top (a pale dome read as a blob over the scientist's chest)
@@ -308,7 +318,7 @@ export function buildLake(): LakeSet {
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: new THREE.Color(0.95, 0.97, 1.0), fog: true }));
       m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; G.add(m); spray.push(m); } }
   void midX; void loft;
-  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, town, alt: alt!, spray, stool: stool! };
+  return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, cabShell: cabShell!, town, alt: alt!, spray, stool: stool! };
 }
 /** streaks of thrown water: long vertical strands, thick at the base, fraying and fading upward and at the sides */
 const sprayTex = () => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d")!;

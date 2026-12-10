@@ -153,8 +153,15 @@ export class B29 {
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
       const pg = new THREE.Group(); pg.position.set(x0 + 0.25, y, 0); E.add(pg); this.props.push(pg);
       const hub = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.15; pg.add(hub);
-      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28), BLADE_M()); b.geometry.translate(0, 1.2, 0); b.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(b);
-        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip); }
+      for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(bg);
+        // straight (turning, or caught by the blur) and bent: after the hit each blade is a short root and an outer part curled
+        // hard back along the nacelle (Lake Mead review 2: stopped props read as straight crosses)
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28).translate(0, 1.2, 0), BLADE_M()); bg.add(b);
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip);
+        const bent = new THREE.Group(); bent.name = "bent"; bg.add(bent);
+        const root = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.95, 0.3).translate(0, 0.47, 0), BLADE_M()); root.rotation.z = 0.35; bent.add(root);
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.25, 0.28).translate(0, 0.62, 0), BLADE_M()); outer.position.set(-Math.sin(0.35) * 0.92, Math.cos(0.35) * 0.92, 0); outer.rotation.z = 1.45 + 0.2 * Math.sin(k * 2.3 + z); bent.add(outer);
+        const tip2 = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.2, 0.29), TIP_M()); tip2.position.y = 1.15; outer.add(tip2); }
       const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
     });
   }
@@ -181,7 +188,7 @@ export class B29 {
     const sp = q.prop ?? 0;
     const bent = sp < 0.5;
     this.props.forEach((pg, i) => { pg.rotation.x = bent ? Math.PI / 4 + 0.2 * i : (t * 40 + i * 1.3) % (Math.PI * 2);
-      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; c.scale.set(1, bent ? 0.55 : 1, 1); c.rotation.z = bent ? -0.7 : 0; } }); });
+      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent; } }); });
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
@@ -198,6 +205,11 @@ export class LooseEngine {
     const m = lam("lmLooseM", () => ({ color: "#9aa0a8", flatShading: true }));
     const c = new THREE.Mesh(loft([[0.5, 0.66, 0.66, 0], [0, 0.76, 0.76, 0], [-2.4, 0.66, 0.62, 0], [-2.9, 0.4, 0.4, 0]], 14), m); c.castShadow = true; this.g.add(c);
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.51; this.g.add(face);
-    for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.2, 0.28), BLADE_M()); b.geometry.translate(0, 1.1, 0); b.position.x = 0.7; b.rotation.set((k * Math.PI) / 2 + 0.3, 0, 0.35 * Math.sin(k * 2.1)); this.g.add(b); }
+    // the stopped prop, its blades curled back over the cowling (a straight cross read as a tiny "x" at phone size)
+    for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.position.x = 0.7; bg.rotation.x = (k * Math.PI) / 2 + 0.3; this.g.add(bg);
+      const root = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.32).translate(0, 0.45, 0), BLADE_M()); root.rotation.z = 0.3; bg.add(root);
+      const outer = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 0.3).translate(0, 0.6, 0), BLADE_M()); outer.position.set(-Math.sin(0.3) * 0.88, Math.cos(0.3) * 0.88, 0); outer.rotation.z = 1.5 + 0.25 * Math.sin(k * 2.1); bg.add(outer); }
+    const hub = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.85; this.g.add(hub);
+    this.g.scale.setScalar(1.3); // a touch over size so a torn-off engine reads as one at phone size
   }
 }

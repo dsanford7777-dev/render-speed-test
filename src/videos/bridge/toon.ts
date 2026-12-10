@@ -970,7 +970,7 @@ const SLING_KNOT = 0.34;
 export const slingKnotUp = (o: Outfit, seed = 1) => { const H = headBlob(seed, BUILD[o.build ?? "adult"].a, 0), HH = 2 * H.b; return (0.62 + BUILD[o.build ?? "adult"].torso + 1 + SLING_KNOT) * HH; };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** ride mode: "race" = a jockey on short stirrups (Hayes); "upright" = a stock / cavalry seat (Dubois, Nov 28): sitting up
@@ -1047,6 +1047,11 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
       const knee: P2 = [300 + l1 * 0.98 + dx * u, hipY + 6 * u];
       legs.push({ ank: [knee[0] + l2 * Math.sin(a), knee[1] + l2 * Math.cos(a)], pitch: -a * 0.5, near });
     }
+  } else if (mode === "sit") {
+    // sitting on a seat in profile (Lake Mead, Dec 10: pilots at their wheels): thighs level forward, shins down to the floor,
+    // the soles on the card's foot line, so the figure's point is the floor under the seat
+    hipY = ankY - l2 - 6 * u;
+    for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 1.02 + dx * u, ankY], pitch: 0, near });
   } else {
     legs.push({ ank: [300 - 4 * u, ankY], pitch: 0, near: false }, { ank: [300 + 4 * u, ankY], pitch: 0, near: true });
   }
@@ -1054,7 +1059,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.rot = null;
   if (upright) { const A = legs[0].ank; p.stroke([[300 - 4 * u, hipY + 6 * u], [A[0] + 5 * u, A[1] - 6 * u]], 4.5 * u, "#3a2618"); }   // the stirrup leather, behind the leg
   for (const L of legs) {
-    const knee = mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
+    const knee = mode === "swing" || mode === "sit" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
     const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
     p.stroke([hp0, knee, L.ank], 5.8 * u * LOOK.limb, L.near ? nearCol : farCol);
     const c = Math.cos(L.pitch), s = Math.sin(L.pitch);
@@ -1102,6 +1107,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   } else if (opts.carry) { const hN: P2 = opts.carry;
     near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.16 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 + 4 * u, (S[1] + hN[1]) / 2 + 0.05 * HH], [hN[0] + 10 * u, hN[1] - 0.2 * HH]];
+  } else if (mode === "sit") { const hN: P2 = [300 + 0.6 * l1, hipY - 0.05 * HH];   // hands resting on the thighs
+    near = [S, [S[0] + 2 * u, (S[1] + hN[1]) / 2 + 0.02 * HH], hN]; far = [S, [S[0] - 2 * u, (S[1] + hN[1]) / 2], [hN[0] - 8 * u, hN[1] - 0.02 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u * LOOK.limb, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }

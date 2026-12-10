@@ -51,6 +51,13 @@ float lakeY(float x, float z){
 }`;
 /** the cabin (the B-29's nose seen from inside): where it hangs over the 1948 water, facing +z */
 export const CAB: V3 = [midX(-900), 180, -900];
+/** the cockpit's instrument panel: pivot (its bottom front edge, cabin-local) and rake (about x; its face tilts up toward the
+ *  pilots). panelPt maps a point on the panel (panel-local, z = its face side) to cabin-local */
+export const PANEL_PIVOT: V3 = [0, 0, 0.42], PANEL_RAKE = 0.55;
+export const panelPt = (x: number, y: number, z: number): V3 => { const c = Math.cos(PANEL_RAKE), s = Math.sin(PANEL_RAKE);
+  return [PANEL_PIVOT[0] + x, PANEL_PIVOT[1] + y * c - z * s, PANEL_PIVOT[2] + y * s + z * c]; };
+/** the panel face's normal (toward the pilots), cabin-local */
+export const PANEL_N: V3 = [0, Math.sin(PANEL_RAKE), -Math.cos(PANEL_RAKE)];
 /** where the plane comes down onto the water and slides to a stop (z), and where it sinks */
 export const HIT_Z = 400, STOP_Z = 600;
 /** the crash runs up a straight line x = PX */
