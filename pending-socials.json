@@ -68,5 +68,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "xbL4XpmwF-0",
+    "release": "Draft-20261210-2123",
+    "asset": "Draft.mp4",
+    "publishAt": "2026-12-21T16:00:00Z",
+    "title": "4 AIs Drafted College Football Dream Teams, Then Played for a Title #ai #shorts",
+    "caption": "4 AIs Drafted College Football Dream Teams, Then Played for a Title #ai\n\nFour AIs held a draft. The pool: both teams from every college football national title game since 2004, each split into an offense, a defense, special teams and a coaching staff. Then they coached their teams through two semifinals and a final.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
