@@ -321,7 +321,6 @@ const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
   { key: "g-grok", kind: "tag", text: "GROK 4.7", f0: Af("h1"), f1: TOTAL, y: 18.2, bg: AI_COL.grok },
-  { key: "h-3", kind: "stamp", text: "3 OF 4", f0: W(0, "georgia."), f1: B("h3"), y: 28, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "u-13", kind: "pill", text: "13-0", sub: "Utah's season", f0: W(1, "13"), f1: W(1, "beating"), y: 24.5, size: 104 },
   { key: "u-28", kind: "pill", text: "28-24", sub: "Grok's title game pick", f0: W(1, "28-24."), f1: B("utah"), y: 24.5, size: 104 },
   { key: "p-pick", kind: "pill", text: "AI PICKS", sub: "every score is a pick, not a result", f0: Af("pMia"), f1: B("pMia"), y: 24.5, size: 96 },

@@ -319,7 +319,6 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "h-score", kind: "stamp", text: "27-24", f0: W(0, "27-24."), f1: B("hSame"), y: 28, rot: -4, bg: DARK, fg: "#ffffff", size: 140 },
   { key: "w-pick", kind: "pill", text: "AI PICKS", sub: "every score is a pick, not a result", f0: Af("who"), f1: B("who"), y: 24.5, size: 96 },
   { key: "w-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("wCl"), f1: B("wCl"), y: 18.2, bg: AI_COL.claude },
   { key: "w-cls", kind: "pill", text: "27-24", sub: "Claude's pick: Indiana", f0: W(1, "indiana,"), f1: B("wCl"), y: 24.5, size: 104 },
@@ -328,7 +327,6 @@ export const ITEMS = (): Item[] => ([
   { key: "t-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("tries"), f1: B("tries"), y: 18.6 },
   { key: "b-nd", kind: "pill", text: "28-24", sub: "BYU over Notre Dame, Oct 17", f0: W(4, "28-24"), f1: B("bND"), y: 24.5, size: 104 },
   { key: "i-cl", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("iCl3"), f1: B("iCl3"), y: 18.2, bg: AI_COL.claude },
-  { key: "i-3", kind: "stamp", text: "3 OF 3", f0: W(5, "3") + 2, f1: B("iCl3"), y: 28, rot: -4, bg: AI_COL.claude, fg: "#ffffff", size: 140 },
   { key: "k-date", kind: "pill", text: "FRI, DEC 18", sub: "Indiana at BYU, in Provo", f0: W(6, "friday,"), f1: B("kick"), y: 24.5, size: 96 },
   { key: "q-3", kind: "pill", text: "3 AIs: BYU", f0: W(6, "3"), f1: B("qThree"), x: 70, y: 33.6, size: 52 },
   { key: "q-cl", kind: "pill", text: "CLAUDE: INDIANA", f0: W(6, "claude?"), f1: TOTAL, x: 70, y: 33.6, size: 52 },
