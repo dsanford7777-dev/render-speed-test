@@ -1,23 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "bg3KyxbTDOg",
-    "action": "thumbnail",
-    "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts",
-    "file": "thumbs/covers/Coach.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "Y-l2bRly07I",
-    "action": "thumbnail",
-    "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts",
-    "file": "thumbs/covers/CoachUMass.jpg"
-  },
-  {
-    "channel": "ai",
-    "videoId": "1zhr120qow8",
-    "action": "thumbnail",
-    "title": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai #shorts",
-    "file": "thumbs/covers/CoachSnub.jpg"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
