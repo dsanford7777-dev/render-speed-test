@@ -8,7 +8,7 @@
 | 4 | walk | 143-195 | 0:04.8-0:06.5 | moves, whip | In August 1906, a farmer named |
 | 5 | kneel | 196-257 | 0:06.5-0:08.6 | moves | John Wesley Huddleston found two glittering |
 | 6 | stones | 258-314 | 0:08.6-0:10.5 | moves | stones on his land near Murfreesboro. |
-| 7 | experts | 315-383 | 0:10.5-0:12.8 | still | Experts confirmed it. They were real diamonds. |
+| 7 | experts | 315-383 | 0:10.5-0:12.8 | moves | Experts confirmed it. They were real diamonds. |
 | 8 | deal | 384-473 | 0:12.8-0:15.8 | moves, whip | He agreed to sell the farm to mining men for $36,000, |
 | 9 | seekers | 474-542 | 0:15.8-0:18.1 | moves | and fortune seekers poured into Pike County. |
 | 10 | town | 543-639 | 0:18.1-0:21.3 | moves, whip | Promoters even built a town called Kimberley, named after South Africa's diamond city, |
@@ -22,7 +22,7 @@
 | 18 | bigstone | 1085-1175 | 0:36.2-0:39.2 | moves | stone, the biggest diamond ever found in the United States. |
 | 19 | closed | 1176-1226 | 0:39.2-0:40.9 | moves | Still, the mining never paid. |
 | 20 | probe | 1227-1285 | 0:40.9-0:42.9 | moves, whip | Years later, a federal investigation alleged that a |
-| 21 | syndicate | 1286-1333 | 0:42.9-0:44.5 | moves | powerful London diamond syndicate had |
+| 21 | syndicate | 1286-1333 | 0:42.9-0:44.5 | still | powerful London diamond syndicate had |
 | 22 | sabotage | 1334-1394 | 0:44.5-0:46.5 | moves | secretly worked to sabotage the mine. |
 | 23 | park | 1395-1499 | 0:46.5-0:50.0 | moves, whip | In 1972, Arkansas bought the land and turned it into a state park. |
 | 24 | fee | 1500-1550 | 0:50.0-0:51.7 | moves, whip | Today, anyone can pay a small fee, |
