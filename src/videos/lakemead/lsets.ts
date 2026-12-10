@@ -149,7 +149,7 @@ vec2 grad(vec2 p, float t, float px){
   if (uHullP.y > 0.0) { float u; float d = segD(p, uHull.xy, uHull.zw, u) - uHullP.x; float c = (1.0 - smoothstep(0.0, 1.4, abs(d - 0.3))) * step(-0.2, d);
     float br = smoothstep(0.4, 0.7, vn(vec2(u * 30.0, d * 2.0) + t * 0.6)); wc = mix(wc, vec3(0.93, 0.95, 0.95), c * br * uHullP.y * 0.85); }
   // today: the wreck's dark shape under the surface where it lies (the lake giving it back)
-  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 34.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
+  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 40.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
     wc = mix(wc, vec3(0.015, 0.045, 0.06), min(1.0, gm * uGhost.z * 1.15)); }
   // the ripples: a lighter crest (no dark troughs), the bubbles white
   wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
