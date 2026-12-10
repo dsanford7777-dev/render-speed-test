@@ -46,6 +46,9 @@ checked facts (see hires.py and README-hires.md).
 Another, "story" (folder story-2026), is not football: "Which story of 2026 was the biggest?", each AI's own top five from
 one sheet of checked facts (see story.py and README-story.md).
 
+Another, "draft" (folder draft-2026), is a game: four AIs snake-draft units from the 44 teams of the 2004 to 2025 title
+games and coach them through a seeded drive-by-drive tournament (see draft.py and README-draft.md). "tries" must be 1.
+
 Every model gets one user message: experiments/cfp/prompt.md followed by <season>/data-pack.md, byte for byte the
 same for all of them (saved as prompt.txt with its SHA-256). Models are called the way the town runs call them:
 Claude straight from Anthropic with default settings, the others through Kie.ai with reasoning at its lowest
@@ -108,7 +111,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -464,6 +467,10 @@ def main():
         sys.path.insert(0, HERE)
         import story
         return story.run(a, sys.modules[__name__])
+    if a.format == "draft":
+        sys.path.insert(0, HERE)
+        import draft
+        return draft.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 
