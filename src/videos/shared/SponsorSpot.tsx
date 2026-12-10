@@ -58,7 +58,8 @@ export const SponsorBreak: React.FC<{ id: SponsorId; at: number; len: number; te
     <AbsoluteFill>
       <Sequence from={from} layout="none">{children}</Sequence>
       {during ? <PinnedFlyer id={id} t={t} len={len} /> : null}
-      {during ? <ShortCaptions words={lineWords(id, tempo)} frame={t} /> : null}
+      {/* the line's captions, a little lower than an episode's usual 61 % so they clear any label left on screen */}
+      {during ? <ShortCaptions words={lineWords(id, tempo)} frame={t} top={70} /> : null}
     </AbsoluteFill>
   );
 };
