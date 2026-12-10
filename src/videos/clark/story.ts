@@ -230,7 +230,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 40, roadZ(X - 40)), 1]] }; },
   // ...part of the Arrowhead Trail. Summer highs there usually: high over the trail, Clark's rig small on it among the domes;
   // the camera rises
-  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); st.subjects!.push(["the road", gD(st.rig!.p[0] + 4, roadZ(st.rig!.p[0] + 4)), 1]); return st; },
+  trail: (s, f) => { const st = drive(s, f, 228, "firm", [-9.5, 3.4, -7.2, 1.2, 0.2, 2.2, 40], 0); return st; },
   // ...pass 100 degrees.: close on Clark at the reins under the high sun, facing forward on the seat
   heat: (s, f) => ({ ...drive(s, f, 40, "firm", [-3.1, 0.95, -2.3, 0, 0.8, 0, 40], 0.1), rigCrop: true }),
   // In what is now Valley of Fire, he stopped.: high over the valley's red domes, the rig turning off the road and rolling to a
