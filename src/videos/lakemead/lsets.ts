@@ -102,7 +102,10 @@ vec2 grad(vec2 p, float t, float px){
   float su = atan(R.x, R.z) / 6.2831853 * 4.0;
   vec3 skyC = texture2D(uSky, vec2(su, sv), 3.5).rgb; // a soft mirror: a sharp one showed the clouds in blocky stripes
   float fr = 0.08 + 0.92 * pow(1.0 - max(dot(N, Vd), 0.0), 4.0);
-  vec3 wc = mix(uDeep, skyC, clamp(fr * 1.05, 0.0, 0.95));
+  // today's high view down on the wreck's shape: a faint mirror only (Lake Mead review 2: the mirrored clouds and ranges drew a
+  // pale blotch and a jagged dark band across the water)
+  float mir = uGhost.z > 0.0 ? 0.3 : 1.0;
+  vec3 wc = mix(uDeep, skyC, clamp(fr * 1.05 * mir, 0.0, 0.95));
   // the shallows and the shore: lighter water, then a thin broken line of foam where it meets the ground
   float dep = uLevel - lakeY(vWP.x, vWP.z);
   wc = mix(wc, mix(uShal, skyC, fr), 0.55 * (1.0 - smoothstep(0.5, 6.0, dep)));
@@ -122,7 +125,7 @@ vec2 grad(vec2 p, float t, float px){
     float br = smoothstep(0.4, 0.7, vn(vec2(u * 30.0, d * 2.0) + t * 0.6)); wc = mix(wc, vec3(0.93, 0.95, 0.95), c * br * uHullP.y * 0.85); }
   // today: the wreck's dark shape under the surface where it lies (the lake giving it back)
   if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 34.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
-    wc = mix(wc, vec3(0.05, 0.16, 0.2), gm * uGhost.z); }
+    wc = mix(wc, vec3(0.015, 0.045, 0.06), min(1.0, gm * uGhost.z * 1.15)); }
   // rings: lit and shaded bands
   wc *= 1.0 + 0.12 * ring;
   // the sun on the water: a soft glare

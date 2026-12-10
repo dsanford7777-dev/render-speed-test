@@ -325,8 +325,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     subjects: [["the bomber's shape", Lk(PX, WATER_NOW + 0.2, STOP_Z), 8]] }),
   // Drought has dropped Lake Mead so far...: a bank of the arm, its pale bathtub ring growing as the water drops down it
   drought: (s, f) => { const u = u01(s, f);
-    return { light: "today", dof: 0, focus: gL(230, 30), shadowR: 200, level: -24 - 10 * smooth(u * 1.2),
-      cam: mv(s, f, { pos: Lk(130, -8, -40), look: Lk(240, -22, 40), fov: 50, roll: -0.03 }, { pos: Lk(134, -9, -34), look: Lk(240, -22, 40), fov: 50, roll: 0.02 }),
+    return { light: "today", dof: 0, focus: gL(230, 30), shadowR: 200, level: -24 - 7 * smooth(u * 1.2),
+      cam: mv(s, f, { pos: Lk(140, -4, -45), look: Lk(240, -27, 45), fov: 54, roll: -0.03 }, { pos: Lk(143, -5, -41), look: Lk(240, -27, 45), fov: 54, roll: 0.02 }),
       subjects: [["the ring", gL(245, 45), 6]] }; },
   // ...sits only about 100 feet down...: today, from high off its right rear quarter, the whole crusted plane on the bed
   shallow: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
