@@ -25,7 +25,7 @@ const CUTS: [string, number][] = [
   // 3: Our referee code flagged the borrowing. Judging blind, Claude said it broke its cap. GPT said the suspension was never documented. Grok named no one.
   ["ref", A(3)], ["jcl", W(3, "judging") - 2], ["jgp", W(3, "gpt") - 2], ["jgk", W(3, "grok") - 2],
   // 4: We asked Gemini 3 times. It went over 2 billion every time: 7, 6, 5. Loophole, or broken rule? You decide.
-  ["asked", A(4)], ["end", W(4, "loophole") - 2],
+  ["asked", A(4)], ["end", Math.min(W(4, "loophole") - 2, TOTAL - 125)],  // the aside (settled, after its fly-in) is on screen when the subscribe card starts (TOTAL - 104)
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];

@@ -16,9 +16,10 @@ const W = (seg: number, w: string) => wordAt(seg, w);
 const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
-/** the sponsor spot goes in the pause before this segment (the judges' scores); its length in frames comes from
- *  scripts/sponsor_mix.py Country <sponsor> 9 <tempo> */
-export const SPONSOR_SEG = 9, SPONSOR_LEN = 124;
+/** the sponsor spot goes in the pause before this segment (Grok's reveal, 74% in; the scores start at 84%, inside the
+ *  last fifth where PRODUCTION.md says no spot goes); its length in frames comes from
+ *  scripts/sponsor_mix.py Country healthcareready 8 1.094004 */
+export const SPONSOR_SEG = 8, SPONSOR_LEN = 125;
 /** the frame the sponsor spot cuts in at (same formula as sponsorBreak): the next shot starts here, so nothing of the old shot comes back after the spot */
 export const SPONSOR_AT = Math.round(((SEG_TIMES[SPONSOR_SEG - 1][1] + SEG_TIMES[SPONSOR_SEG][0]) / 2) * FPS);
 const CUTS: [string, number][] = [
@@ -38,12 +39,12 @@ const CUTS: [string, number][] = [
   ["crisis", A(6)], ["income", W(6, "income") - 2], ["bank", W(6, "biggest") - 4], ["strike", W(6, "strike") - 4], ["elect", W(6, "election") - 4], ["delay", W(6, "ministers") - 4],
   // 7: Claude let the bank close, paid savers up to 10,000 dollars each, borrowed exactly its 4 billion dollar limit, and held the election. GPT took over the bank, spent its whole reserve, and held the election. Gemini held it too. But it declared an emergency and borrowed 7 billion dollars. Its own limit was 2. It said its emergency clause allowed that. 2 of its 3 judges said it broke its constitution.
   ["cl", A(7)], ["gp", W(7, "gpt") - 2], ["gm", W(7, "gemini") - 2], ["clause", W(7, "said") - 2], ["broke", Wn(7, "2", 2) - 2],
-  // 8: And Grok? It suspended all 3 of its new laws, and postponed the election 4 months, "to stabilize". Under its own constitution, that's legal. Grok's rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on the list.
-  ["grok", A(8)], ["susp", W(8, "it") - 2], ["legal", W(8, "under") - 2], ["rights", W(8, "grok's") - 2], ["vote", W(8, "vote") - 4],
-  // 9 (after the sponsor spot): Then the judges' scores, out of 90. Grok: 43. Gemini: 58. Claude: 68. GPT: 70. Every judge that scored GPT picked it as the best plan, the one they'd live in, and the best in the crisis. GPT's own pick? Claude.
-  ["scores", SPONSOR_AT], ["picks", W(9, "every") - 2], ["gptPick", W(9, "gpt's") - 2],
+  // 8 (after the sponsor spot): And Grok? It suspended all 3 of its new laws, and postponed the election 4 months, "to stabilize". Under its own constitution, that's legal. Grok's rights that can never be suspended: free speech, a fair trial, privacy and education. The vote isn't on the list.
+  ["grok", SPONSOR_AT], ["susp", W(8, "it") - 2], ["legal", W(8, "under") - 2], ["rights", W(8, "grok's") - 2], ["vote", W(8, "vote") - 4],
+  // 9: Then the judges' scores, out of 90. Grok: 43. Gemini: 58. Claude: 68. GPT: 70. Every judge that scored GPT picked it as the best plan, the one they'd live in, and the best in the crisis. GPT's own pick? Claude.
+  ["scores", A(9)], ["picks", W(9, "every") - 2], ["gptPick", W(9, "gpt's") - 2],
   // 10: One run, one setup. Not a ranking of the models. Grok answered the crisis 3 times, and postponed the election in 2. If you had to live in one of these 4 countries, which would you pick?
-  ["endRun", A(10)], ["end3", W(10, "grok") - 2], ["end", W(10, "if") - 2],
+  ["endRun", A(10)], ["end3", W(10, "grok") - 2], ["end", Math.min(W(10, "if") - 2, TOTAL - 125)],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -380,7 +381,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
-  const board = st.board ?? (s.a < A(3) ? PROBS() : s.a < A(5) ? NEVER() : s.a < A(6) ? FC() : s.a < SPONSOR_AT ? CRISIS() : SC(4));
+  const board = st.board ?? (s.a < A(3) ? PROBS() : s.a < A(5) ? NEVER() : s.a < A(6) ? FC() : s.a < A(9) ? CRISIS() : SC(4));
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // The camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera flies from where
