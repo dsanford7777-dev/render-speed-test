@@ -80,10 +80,20 @@ Both were re-run on Dec 10 and gave the committed files byte for byte.
   bracket.json = {"name": "cfp-fulldata-1", "format": "cfp12full", "season": "season-2026-full", "tries": 3,
                   "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}
 
-Cost estimate: about $0.70 for the 12 calls (cfp-norank-1 was $0.21 with a prompt 2.5 times smaller; Claude Haiku 5.5's
-price is higher for prompts over 100,000 tokens and this one is about 155,000 for Claude, which bracket.py now counts).
-Not checked: whether the provider of the other three models accepts a prompt this long. If a model cannot take it, its
-tries fail and are saved as failed; that is then said in the video, not hidden.
+Cost estimate (Dec 10): about $0.80 for the 12 calls, from cfp-norank-1's cost per model scaled to this prompt
+(2.52 times longer): Claude about $0.36 (Claude Haiku 5.5 is charged more for prompts over 100,000 tokens and this one
+is about 154,000 for Claude, which bracket.py now counts), Grok about $0.26, Gemini about $0.18, GPT about $0.02.
+
+Prompt length against each model's limit (estimated tokens from cfp-norank-1's counts; limits read Dec 10 2026):
+GPT-6.1 Terra about 113,000 of 1,050,000 (kie.ai/gpt-6-1-terra); Grok 4.7 about 116,000 of 500,000, under the
+200,000 where xAI's higher rate starts (docs.grok.com, Grok 4.7 model page); Gemini 4 Hydrogen about 133,000 of
+1,048,576 (llmgateway.io model page; no first-party page read); Claude Haiku 5.5 about 154,000 of 1,000,000. The
+largest prompt each had answered before was 49,000 to 66,000 tokens. If a model still refuses it, its tries are saved
+as failed and the video says so.
+
+Comparison: `python3 experiments/cfp/fulldata_report.py` prints each AI's try 1 next to its no-rankings bracket
+(cfp-norank-1) and the committee's field, who came in or went out, seed moves, the three *_effect answers, and counts
+over every valid try.
 
 Rules fixed before the run (same as the no-rankings episode): each AI's try 1 is the bracket shown; tries 2 and 3 only
 for "x of 3" lines; an invalid try 1 is said to be invalid and the first valid try is shown. The comparison is with
