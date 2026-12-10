@@ -472,7 +472,12 @@
         "y"
       ]
     ],
-    "strip": "THEN PLAYED FOR A TITLE"
+    "strip": "THEN PLAYED FOR A TITLE",
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.36
+    ]
   },
   "DraftGrok": {
     "theme": "football",
@@ -487,7 +492,12 @@
         "y"
       ]
     ],
-    "strip": "A DEFENSE, AT PICK 16 OF 16"
+    "strip": "A DEFENSE, AT PICK 16 OF 16",
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.44
+    ]
   },
   "DraftPunt": {
     "theme": "football",
