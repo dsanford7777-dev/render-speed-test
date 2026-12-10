@@ -1,1 +1,1 @@
-{"name": "buffalo-1", "sim": "v3", "scenario": "buffalo-2022", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7"], "days": 12, "turns": 6, "seed": 7}
+{"name": "hunger-1", "sim": "v3", "scenario": "world-hunger", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7", "gemini-4-hydrogen"], "kie_wait_minutes": 45, "days": 15, "turns": 6, "seed": 7}
