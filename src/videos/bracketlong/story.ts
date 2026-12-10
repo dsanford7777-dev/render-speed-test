@@ -377,7 +377,7 @@ const WATCH: string[] = [];
 /** the wide frame: people shots keep their subject in the left part of the picture, so the labels on the right stay off
  *  the faces (the pan grows with the camera's distance: about 15 % of the frame's width) */
 const PAN = -0.24;
-const pan = (st: St3): St3 => { const c = st.cam, m = PAN * Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+const pan = (st: St3, k = PAN): St3 => { const c = st.cam, m = k * Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   return { ...st, cam: { ...c, pos: add(c.pos, m, 0, 0), look: add(c.look, m, 0, 0) } }; };
 /** the whole board */
 const boardAll = (s: ShotDef, f: number, b: BoardSpec, x: X = {}, side = 1, kAt = -1, who: string[] = WATCH): St3 => ({ light: "day", dof: 0, focus: [BX, BRD.y0 + BRD.h / 2, BZ], shadowR: 60, board: b, people: crowd(who),
@@ -404,7 +404,7 @@ const pair0 = (s: ShotDef, f: number, l: [string, Expr], r: [string, Expr], m: V
   const c = mv(s, f, { pos: add(m, 0.35 * side, 1.35, -6.3), look: add(m, 0, 1.2, 0), fov: 46, roll: 0.04 * side }, { pos: add(m, -0.1 * side, 1.3, -5.8), look: add(m, 0, 1.2, 0), fov: 46, roll: -0.03 * side });
   return { light: "day", dof: 0.5, focus: head(m), people: [P(CARRY[l[0]], pa, l[1], -1, { hw: A1.hw }), P(CARRY[r[0]], pb, r[1], 1, { hw: B1.hw })], cards: [A1.card, B1.card], cam: kAt >= 0 ? kick(c, f, kAt, 0.9) : c,
     subjects: [[CARRY[l[0]], head(pa), 0.25], [CARRY[r[0]], head(pb), 0.25]], ...x }; };
-const pair = (...a: Parameters<typeof pair0>): St3 => pan(pair0(...a));
+const pair = (...a: Parameters<typeof pair0>): St3 => pan(pair0(...a), -0.3);
 /** the mayor in front of the town hall holding one thing up in both hands (the golden ticket, the cup) */
 const mayor0 = (s: ShotDef, f: number, kind: CardKind, expr: Expr, x: X = {}, side = 1, kAt = -1, y = 0.96, sc = 1.6): St3 => { const p = HALL, c = snap(add(p, 0.4 * side, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
   return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("june", p, expr, 0, { hw: [add(p, 0.24 * sc, y - 0.04, -0.2), add(p, -0.24 * sc, y - 0.04, -0.2)] })], cards: [{ kind, p: add(p, 0, y, -0.26), spin: 0.03, s: sc }],
@@ -859,7 +859,7 @@ const tag = (key: string, text: string, t: Town, a: string, b: string): Item => 
 export const ITEMS = (): Item[] => ([
   { key: "four0", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("h4"), y: 10 },
   stamp("h-del", "DELETED", W(2, "deleted") + 2, B("hDel")),
-  stamp("h-not", "NOT NO. 1", W(2, "georgia"), B("hNot"), 110, PY, PX),
+  stamp("h-not", "NOT NO. 1", W(2, "georgia") + 8, B("hNot"), 100, PY, 76),
   { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(4, "claude"), f1: B("setup"), y: 10 },
   pill("dec6", "DECEMBER 6", "the committee's bracket", Af("realB"), B("realB"), 70),
   pill("x-tex", "10-3", "the committee's 5 seed", W(9, "3"), B("tex5")),
