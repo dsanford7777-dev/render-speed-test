@@ -274,6 +274,24 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Fix round) A lone figure in low sun casts no shadow (`noCast`): the flat card's shadow, seen edge-on, drew a thin ruled line across the beach.
 - (Fix round) Mussel crust reads as shells when each shell is about real size on screen (tens of pixels in a close-up), rounded, dark at the hinge and lighter at the rim with soft curved growth bands; sharp zigzag stripes read as a chevron print, tiny shells as gravel. Frame a crust close-up so the crusted surface's edge sits below the pill, with water above it.
 
+**Lake Mead review 2 (Dec 10: 28 faults)**
+- The whole aircraft is measured, not just its middle: the framing check projects the nose, the tail, both wingtips, both stabilizer tips, every attached engine's prop rim and the fin (`B29.keyPoints` in `lakemead/b29.ts`) and fails any that leaves the frame. A deliberate close crop sets `planeCrop` on the shot.
+- A cockpit shot is side-on: the pilots in profile in their seats, facing the nose, hands on the wheels, with the panel raked so its dials face the camera. Front-on pilots with the glazed nose behind them read as sitting backwards, and a vertical panel seen from the seats is a blank lower third.
+- People in a boat or raft sit in it, on a floor that stays above the water at every bob (`bodySide` mode `sit` in `bridge/toon.ts` for side-on seated figures). Nobody stands on a rail, a seat or open water inside a ring.
+- "Watched" means they face the thing: the crew turned side-on toward the sinking fin, never toward the camera with their backs to it.
+- No blank hull wall as the lower half of a boat shot: the camera looks down onto the deck from above the rail.
+- A label naming one person points at that person (a pill tail, `Item.tail`), and the shot shows them alone, centred under it.
+- A striped cap reads as a head bandage; a big card shadow on a deck reads as a third person: bare heads or plain caps, and `noCast` on figures standing on a small deck.
+- No jagged band and no pale blotch across water seen from high above: the mirror is faint in a high view down on the water, and a wreck's shape under it is near-black with round nacelles, never prongs.
+- Water is never one flat tilted sheet with a ruled shoreline: the drowned banks carry spurs and gullies (`lakeY` and `lakeGLSL` in `lakemead/place.ts`), so the shoreline wanders, and the view looks across a cove.
+- A close-up of a crust shows the thing it covers (the one engine left on the wing, its bent prop crusted), and the crust covers every part of it, props, hubs and glazing included. A sharp triplanar blend (power 10) keeps one shell pattern per face; a soft one doubled the shells and read as see-through. A shaded side keeps the crust's colour.
+- Shrubs are upright clumps sunk into the ground, taller than wide; wide flat ones read as discs hovering on pale rings.
+- The same wreck in four shots gets four setups: high off the nose-left quarter, 2001 high off the right, high off the right rear, and head-on low and rising, close enough that it fills the frame.
+- A stopped prop is curled back from the root (`bent` blades); straight blades read as still turning or poking out.
+- Torn-off engines land in the water within a second and lie half-sunk there; nothing hangs in the air.
+- Wake foam is long streaks along the wake (three octaves of stretched noise), never one octave of square-celled noise, which drew blocky patches.
+- An end card's mascot stands on ground: the camera looks down from higher so the sand reaches above his feet on the left.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
