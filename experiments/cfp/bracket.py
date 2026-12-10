@@ -61,7 +61,7 @@ API_URL = "https://api.anthropic.com/v1/messages"
 PRICES = {  # USD per 1M tokens (input, output), direct Anthropic calls. Same table as town_v3.py (checked 2026-12-03).
     "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00),
 }
-PRICES_LONG = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}   # a prompt over 100,000 tokens is charged at these rates (Anthropic's price table, read 2026-12-10)
+PRICES_LONG = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}   # a prompt over 100,000 tokens is charged at these rates (Claude API model table dated 2026-11-03); only the cost this file logs depends on it
 KIE = "https://api.kie.ai"
 KIE_CREDIT_USD = 0.005
 KIE_MODELS = {  # same table as town_v3.py
