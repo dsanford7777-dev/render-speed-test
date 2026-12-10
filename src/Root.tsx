@@ -73,6 +73,9 @@ import { CentraliaLong, CentraliaThumb, CENTRALIALONG_FRAMES } from "./videos/ce
 import { ToledoLong, ToledoThumb, TOLEDOLONG_FRAMES } from "./videos/toledolong/ToledoLong";
 import { SubscribeTag } from "./videos/shared/SubscribeTag";
 import { AbsoluteFill as AF } from "remotion";
+import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
+import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
+import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
 const SubDemoWide: React.FC = () => <AF><PhoneIf /><SubscribeTag at={3000} /></AF>;
 
@@ -90,6 +93,9 @@ const padded = (C: React.FC) => {
   return P;
 };
 const BridgeShortPadded = padded(BridgeShort);
+const DraftPadded = padded(Draft);
+const DraftGrokPadded = padded(DraftGrok);
+const DraftPuntPadded = padded(DraftPunt);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
 const FahrenheitPadded = padded(FahrenheitShort);
@@ -366,5 +372,11 @@ export const Root: React.FC = () => (<>
   <Composition id="PhoneThumbPadded" component={PhoneThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Draft" component={Draft} durationInFrames={DRAFT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPadded" component={DraftPadded} durationInFrames={DRAFT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DraftGrok" component={DraftGrok} durationInFrames={DRAFTGROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftGrokPadded" component={DraftGrokPadded} durationInFrames={DRAFTGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPunt" component={DraftPunt} durationInFrames={DRAFTPUNT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPuntPadded" component={DraftPuntPadded} durationInFrames={DRAFTPUNT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
 </>);

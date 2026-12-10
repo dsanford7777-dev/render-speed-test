@@ -6,8 +6,11 @@ experiments/runs/draft-2`, 0 unusable answers, 0 auto picks, 0 chart-coach decis
 `experiments/cfp/README-draft.md`. Pool and ratings: `experiments/football/data/pool.json` (44 teams, 2004-2025 title
 games; ratings from that season's real scoring, not schedule-adjusted).
 
-Machine check of everything below: `python3 experiments/cfp/check_video_draft.py` (133 checks, all pass). It ties each
-fact to the caption line that states it.
+Machine check of everything below: `python3 experiments/cfp/check_video_draft.py` (398 checks, all pass). It ties each
+fact to the caption line that states it, and it reads back everything the screen shows: every board page, tally, label
+(pill or stamp) and score-board note in the three `story.ts` files has to be a fact it recomputes from the run's files
+or the pool, and the team table in `games.ts` has to match draft.json and the three game files. A new or changed
+on-screen string fails the check until it is added there with its source.
 
 Models: Grok 4.7 (Team 1), Gemini 4 Hydrogen (Team 2), Claude Haiku 5.5 (Team 3), GPT-6.1 Terra (Team 4). Three of the
 four were called through a third-party provider; per the channel rule that is recorded here and in the run files only,
@@ -61,10 +64,21 @@ never in a video, a caption or a description.
 ## What the pictures are and are not
 
 Players, coaches and a run on the field illustrate a drive the files record; nobody's movement is a claim. A unit's
-players wear that school's colours with a plain block letter (no logos). The AIs are the four hosts in their colours.
+players wear that school's colours with a plain block letter (no logos). In a play (a line of players, a run) the
+defense wears a white road jersey with its school's colour on the number and pants, because several of these schools
+wear crimson; standing alone, a unit wears its home colours. The end zones carry the two offenses' schools, and each
+offense attacks the other AI's end zone. The AIs are the four hosts in their colours.
 Brand boards in the background are never narrated. Not said anywhere: that these are the best teams of all time (the
 pool starts in 2004 and holds title-game teams only); that the 2019 LSU v 2011 Alabama fourth down of the original pitch
 happened (2019 LSU was not drafted).
 
 Known slips in the AIs' own reasons, not quoted: Claude, pick 11, says 78.8 plays a game makes hurry cost 2 points (the
 rule gives 1) and calls the 2005 USC staff (+12.7) the best still available (2010 Auburn, +13.1, was).
+
+## Timing notes
+
+Voice tempo from align run 48607928560: Draft 1.0753, DraftGrok 1.1505, DraftPunt 1.1883. In `draft/timeline.ts` the end
+of segment 4 and the start of segment 5 were corrected by hand (70.52 and 70.84 s, from ffmpeg silencedetect on
+voice.mp3; align had both at 70.44), because the sponsor spot is cut into that pause. Sponsor: Axon Learning before
+segment 5 (semifinal 1), 238 frames, `python3 scripts/sponsor_mix.py Draft axon 5 1.075348678082192` wrote
+`public/draft/mix.m4a`. The Shorts carry no sponsor line.
