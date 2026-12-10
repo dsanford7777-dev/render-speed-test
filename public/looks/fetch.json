@@ -1,5 +1,0 @@
-{ "files": {
-  "public/looks/raw/espn-cfb-teams-fbs.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?groups=80&limit=400",
-  "public/looks/raw/espn-cfb-teams-all.json": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=900",
-  "public/looks/raw/espn-nfl-teams.json": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=40"
-} }
