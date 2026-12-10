@@ -18,3 +18,12 @@ question 1 (`open-try-1.json`).
   Polasek (GPT, place 5), Curt Cignetti (Grok, place 5).
 - "6 of the 11 real finalists? Not in any AI's top 5": Danielson, Eck, Ferentz, Harasymiak, Heupel, McGuire.
 - "Snubbed" is the video's question to viewers, not a claim: the finalists are the FWAA's choice.
+
+## Pictures (new look, Dec 10 2026)
+- Drawn on the football set (shared/footballSet.ts), not in the town. The four AIs are hosts at the analyst desk, each
+  holding a plate with its own name. Each coach stands on the far sideline in his team's colours with a loose look
+  (shared/people.ts: hair, skin tone, build, cap or visor; never a close likeness) and holds a plate with his last name,
+  team and record; the stadium (end zones, banners, crowd) wears his team. No school logo is copied: a block letter or
+  initials only. The pictures are illustrations: no game, stadium or meeting shown is a real event.
+- Brand spots in the background (an Axon Learning wall board and a Four Pines Digital wall board on the far wall), never narrated, captioned or named in the title or description; nothing
+  says who owns them. YouTube's "Includes paid promotion" box is ticked for that reason; the Short has no sponsor spot.

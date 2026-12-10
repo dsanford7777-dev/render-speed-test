@@ -66,6 +66,15 @@ the records, not the award.
   (logo, tagline, QR code, address) is pinned over the question-2 board while the line plays. Nothing in the video,
   description or comments says who owns it. YouTube's "Includes paid promotion" box is ticked.
 
+## Pictures (new look, Dec 10 2026)
+- Drawn on the football set (shared/footballSet.ts), not in the town. The four AIs are hosts at the analyst desk, each
+  holding a plate with its own name. Each coach stands on the far sideline in his team's colours with a loose look
+  (shared/people.ts: hair, skin tone, build, cap or visor; never a close likeness) and holds a plate with his last name,
+  team and record; the stadium (end zones, banners, crowd) wears his team. No school logo is copied: a block letter or
+  initials only. The pictures are illustrations: no game, stadium or meeting shown is a real event.
+- Brand spots in the background (a Healthcare Ready wall board behind midfield, a Four Pines Digital van by the lot), never narrated, captioned or named in the title or description; nothing
+  says who owns them. YouTube's "Includes paid promotion" box is ticked (the sponsor spot needs it as well).
+
 ## Not said, on purpose
 - Nothing about polls, the playoff or the betting market; no model's provider.
 - Three slips in the answers are not quoted: Claude's "four losses to MAC teams" (the pack shows five), GPT's "five

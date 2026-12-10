@@ -1,5 +1,5 @@
-// The showdown's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
-// current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
+// The coach of the year 3D layer: one persistent canvas (the football set is built once per render tab), posed per frame
+// from the current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
@@ -13,8 +13,14 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { SdWorld } from "./world";
-import { SPECS, specAt, whipAt, ShotDef } from "./story";
+import { loadBrands } from "../shared/brands";
+import { CoachWorld, QaFeed } from "./world";
+import { SPECS, specAt, whipAt, ShotDef, ITEMS, CAPTION_MUTE } from "./story";
+import { words } from "./timeline";
+import type { QaLabel } from "../bridge/checks";
+
+/** what the framing check reads of this video: its labels (they must not cover a head) and its caption words */
+const FEED = (): QaFeed => ({ labels: ITEMS().filter((i) => i.kind !== "chips" && i.kind !== "tag") as QaLabel[], words: words().map((w) => ({ w: w.w, f: Math.round(w.s * 30) })), muted: (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b) });
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const GR: Record<string, GradeParams> = {
@@ -32,7 +38,8 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 export const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
   const [handle] = useState(() => delayRender("showdown kit"));
-  useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(handle); }); }, [handle]);
+  // the brand logos for the set's background boards load before the first frame
+  useEffect(() => { Promise.all([loadKit(), loadBrands()]).then(([k]) => { setKit(k); continueRender(handle); }); }, [handle]);
   return kit;
 };
 
@@ -40,7 +47,7 @@ export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !
 
 const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }> = ({ kit, shot, f, qf }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new SdWorld(kit), [kit]);
+  const world = useMemo(() => { void kit; return new CoachWorld(FEED()); }, [kit]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -63,7 +70,7 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; qf?: number }
   if (shot && has3D(shot)) {
     const st = specAt(shot, f);
     world.root.visible = true;
-    const target = world.update(shot.id, st, f, cam, scene);
+    const target = world.update(st, f, cam, scene);
     noInkFallback(world.root);
     if (QA) console.log(`QA|${qf ?? f}|${shot.id}|${JSON.stringify(world.qa(st, cam, f))}`);
     cam.getWorldDirection(fwd);

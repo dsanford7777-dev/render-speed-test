@@ -24,7 +24,7 @@ export const CoachUMass: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={COACHUMASS_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.june.o} seed={OUT.june.seed} />
+      <SubscribeTag total={COACHUMASS_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT["ai:claude"].o} seed={OUT["ai:claude"].seed} />
       {voice ? <Audio src={staticFile("coachumass/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
