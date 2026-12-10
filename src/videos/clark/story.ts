@@ -125,7 +125,9 @@ const rigOn = (x: number, z = ROAD.z): V3 => gD(x, z);
 const PARKED = (): St3["rig"] => ({ p: gD(WAG.x, WAG.z), yaw: YAW, moving: false, phase: 0, tied: true });
 const WP = (): V3 => gD(WAG.x, WAG.z);
 /** the tie shot's camera relative to the wagon [pos x, y, z, look x, y, z, fov]: from behind the horse on the road side */
-const TIE = [15, 3, -3.5, 0.8, 0.45, -0.3, 28];
+/** the setout camera relative to the seat [pos x, y, z, look x, y, z, fov]: high on the front quarter, the whole rig under the 1915 stamp */
+const SO = [-11.5, 7, -9.6, -0.6, -0.4, 0, 44];
+const TIE = [2.2, 1.7, -12, 2.2, 0.5, 0, 40];
 
 /** the hook and the loop: Clark driving toward the camera's right, seen from low on the front quarter (the end card's
  *  framing: Clark right of centre, open sand and sky on the left for the mascot). x0 is where the rig is at frame 0 */
@@ -143,12 +145,12 @@ const driveShot = (f: number, expr: Expr): St3 => {
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He survived a bullet and typhoid in the Civil War...: Clark, about seventy, driving his buckboard through the red rocks
-  hook: (s, f) => driveShot(f, "firm"),
+  hook: (s, f) => driveShot(f, "resolve"),
   // ...and died over fifty years later, in the shade of his own wagon.: the same buckboard standing empty beside the road, its
   // horse tied behind it, nobody there; the camera comes down from a high front quarter to wheel height, looking into the shade
   // under the bed
   empty: (s, f) => { const w = WP();
-    const cam = mv(s, f, { pos: add(w, -13, 3.6, -4.2), look: add(w, 0.2, 0.15, 0.2), fov: 36, roll: 0.01 }, { pos: add(w, -11, 1.2, -3.8), look: add(w, 0.2, -0.05, 0.2), fov: 36, roll: -0.01 });
+    const cam = mv(s, f, { pos: add(w, -13, 2.2, -4.2), look: add(w, 0.2, 0.3, 0.2), fov: 36, roll: 0.01 }, { pos: add(w, -11, 1.2, -3.8), look: add(w, 0.2, -0.05, 0.2), fov: 36, roll: -0.01 });
     return { light: "day", dof: 0.1, focus: add(w, 0, 0.5, 0), cam, rig: PARKED(), subjects: [["the wagon's shade", add(w, 0, 0.3, 0.3), 0.8]] }; },
   // His name was John J. Clark.: Clark standing beside his rig at a halt, front on, a calm face; his name pill over his head
   name: (s, f) => { const rp = rigOn(20), C = gD(20 - 0.2, -1.45);
@@ -156,8 +158,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0.2, focus: head(C), cam, people: [P("clark", C, "smile", 0, { heading: PI })], rig: { p: rp, yaw: YAW, moving: false, phase: 0 }, rigCrop: true,
       subjects: [["Clark", head(C), 0.25]] }; },
   // Born in Canada in 1844,: Clark at eighteen in the recruiting office, front on, waist up
-  born: (s, f) => { const Y = Rm(0.6, 0, 1.0);
-    const cam = mv(s, f, { pos: Rm(0.55, 1.6, -2.7), look: Rm(0.6, 1.36, 1.0), fov: 46, roll: 0.02 }, { pos: Rm(0.5, 1.6, -2.5), look: Rm(0.6, 1.36, 1.0), fov: 46, roll: -0.01 });
+  born: (s, f) => { const Y = Rm(0.2, 0, 1.0);
+    const cam = mv(s, f, { pos: Rm(0.15, 1.6, -2.7), look: Rm(0.2, 1.36, 1.0), fov: 46, roll: 0.02 }, { pos: Rm(0.1, 1.6, -2.5), look: Rm(0.2, 1.36, 1.0), fov: 46, roll: -0.01 });
     return { light: "office", dof: 0.25, focus: head(Y), cam, key: Rm(1.6, 2.6, -0.5), people: [P("young", Y, "smile", -0.2, { heading: PI })],
       subjects: [["young Clark", head(Y), 0.25]] }; },
   // ...he enlisted in a New York infantry regiment in 1862.: the recruiting officer hands him his enlistment paper, both men's
@@ -170,7 +172,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the recruiter", head(O), 0.25], ["young Clark", head(Y), 0.25], ["the paper", S2.card.p, 0.05]] }; },
   // He was shot in the hand, then caught typhoid fever.: the army hospital: Clark in uniform sitting up on his cot, his
   // wounded arm in a sling, the nurse beside him holding up his fever chart
-  ward: (s, f) => { const [cx, cz] = COTS[0], C = Rm(cx - 0.2, COT.y + 0.1, cz - 0.15), N = Rm(cx - 1.25, 0, cz - 0.75);
+  ward: (s, f) => { const [cx, cz] = COTS[0], C = Rm(cx, COT.y + 0.1, cz - 0.6), N = Rm(cx - 1.15, 0, cz - 1.0);
     const cam = mv(s, f, { pos: Rm(cx - 0.5, 1.3, -3.3), look: Rm(cx - 0.62, 1.1, cz), fov: 46, roll: 0.015 }, { pos: Rm(cx - 0.7, 1.3, -3.1), look: Rm(cx - 0.62, 1.1, cz), fov: 46, roll: -0.015 });
     const H = held(cam, N, "chart", 1.0, 0.9);
     return { light: "ward", dof: 0.2, focus: head(L3(C, N, 0.5), 1.2), cam, key: Rm(1.4, 2.6, -0.4),
@@ -178,27 +180,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.62, 2.62, ROOM.z1 - 0.06), w: 1.9 },
       subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["the nurse", head(N), 0.25], ["the chart", H.card.p, 0.05]] }; },
   // In 1863, he was discharged as a sergeant.: Clark in uniform by the window, holding up his discharge in both hands
-  discharge: (s, f) => { const C = Rm(1.6, 0, 1.6);
-    const cam = mv(s, f, { pos: Rm(2.5, 1.3, -4.7), look: Rm(1.7, 1.12, 1.6), fov: 46, roll: -0.02 }, { pos: Rm(2.35, 1.3, -4.5), look: Rm(1.7, 1.12, 1.6), fov: 46, roll: 0.01 });
+  discharge: (s, f) => { const C = Rm(0.5, 0, 1.6);
+    const cam = mv(s, f, { pos: Rm(1.2, 1.3, -4.7), look: Rm(0.55, 1.12, 1.6), fov: 46, roll: -0.02 }, { pos: Rm(1.05, 1.3, -4.5), look: Rm(0.55, 1.12, 1.6), fov: 46, roll: 0.01 });
     const H = held(cam, C, "discharge", 0.95);
     return { light: "office", dof: 0.22, focus: head(C), cam, key: Rm(2.4, 2.6, -0.3), people: [P("soldier", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the discharge", H.card.p, 0.05]] }; },
   // Then, in the summer of 1915, he set out in a buckboard, a light open wagon,: the rig on the road from high on the front
   // quarter, the whole light wagon (its open bed, trunk and blanket roll) and the horse in its shafts; the camera tracks it
   setout: (s, f) => { const x = 150 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "smile", 0.2), sp = seatOf(rp);
-    const cam: Cam = { pos: add(sp, -6.8, 4.6, -7.4), look: add(sp, -0.7, -0.3, 0.2), fov: 44, roll: 0 };
+    const cam: Cam = { pos: add(sp, SO[0], SO[1], SO[2]), look: add(sp, SO[3], SO[4], SO[5]), fov: SO[6], roll: 0 };
     return { light: "day", dof: 0.05, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25], ["the wagon's bed", add(rp, 0.5, 0.8, 0), 0.4]] }; },
   // ...from Bakersfield toward Salt Lake City.: at a halt, Clark standing on the road holding his route map up in both hands
   map: (s, f) => { const C = gD(-30.2, -1.3);
     const cam = mv(s, f, { pos: add(C, -0.6, 1.3, -6.0), look: add(C, -0.1, 1.12, 0.5), fov: 46, roll: -0.015 }, { pos: add(C, -0.5, 1.3, -5.8), look: add(C, -0.1, 1.12, 0.5), fov: 46, roll: 0.01 });
-    const H = held(cam, C, "map", 0.98);
-    return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "firm", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+    const H = held(cam, C, "map", 0.9);
+    return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "resolve", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the map", H.card.p, 0.08]] }; },
   // His way crossed the Nevada desert.: low on the road far ahead, a long lens: the rig coming down the dirt road toward us
   // between the sand, the brush and the red rocks
-  desert: (s, f) => { const x = 110 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "firm", 0), sp = seatOf(rp);
-    const cam: Cam = { pos: add(rigOn(x - 26, -1.4), 0, 1.25, 0), look: add(sp, 0, -0.2, 0), fov: 26, roll: 0 };
+  desert: (s, f) => { const x = 110 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "resolve", 0), sp = seatOf(rp);
+    const cam: Cam = { pos: add(rigOn(x - 26, -2.6), 0, 1.25, 0), look: add(sp, 0, -0.2, 0), fov: 26, roll: 0 };
     return { light: "day", dof: 0, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // A rough dirt road ran through the red rocks there, part of the Arrowhead Trail.: high over the road, looking along it as
@@ -207,28 +209,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam: Cam = { pos: Ds(X + 30, 7 + 5 * u, -9), look: Ds(X - 90, 0, 4), fov: 50, roll: 0 };
     return { light: "day", dof: 0, cam, subjects: [["the road", gD(X - 40, 0), 2]] }; },
   // Summer highs there usually pass 100 degrees.: close on Clark at the reins under the high sun, his hat shading his face
-  heat: (s, f) => { const x = 40 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "firm", 0.15), sp = seatOf(rp);
+  heat: (s, f) => { const x = 40 - DRIVE_V * t(f - s.a), rp = rigOn(x), d = driver(rp, "resolve", 0.15), sp = seatOf(rp);
     const cx = x - 2.2 + 0.45 * t(f - s.a);
     const cam: Cam = { pos: gD(cx, -24), look: add(gD(cx, 0), 0, 0.7, 0), fov: 40, roll: 0 };
     cam.pos = add(cam.pos, 0, 1.3, 0);
     return { light: "day", dof: 0, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // In what is now Valley of Fire, he stopped.: high over the spot, the rig rolling to a halt beside the road under the domes
-  valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.8), x = WAG.x + 2.4 * (1 - k), rp = gD(x, WAG.z), d = driver(rp, "firm", 0.1), sp = seatOf(rp);
+  valley: (s, f) => { const u = u01(s, f), k = smooth(u / 0.8), x = WAG.x + 2.4 * (1 - k), rp = gD(x, WAG.z), d = driver(rp, "resolve", 0.1), sp = seatOf(rp);
     const cam = mv(s, f, { pos: add(WP(), -17, 5.5, -25), look: add(WP(), 1.1, 0.5, 1), fov: 30, roll: 0 }, { pos: add(WP(), -17, 5.2, -24.5), look: add(WP(), 0.4, 0.5, 1), fov: 30, roll: 0 });
     return { light: "day", dof: 0, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: k < 0.98, phase: x / -1.7, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon: at the tailboard, Clark knotting the halter rope to the ring, both hands on the
   // rope, the horse behind; from the road's side, a little behind the wagon
-  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.85, WAG.z - 0.7), u = u01(s, f);
+  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 0.95, WAG.z - 0.8), u = u01(s, f);
     const h1 = add(ring, 0.04, 0.05 + 0.03 * Math.sin(u * 6), -0.06), h2 = add(ring, 0.16, -0.02, -0.08);
     const cam = mv(s, f, { pos: add(w, TIE[0], TIE[1], TIE[2]), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: 0.01 }, { pos: add(w, TIE[0] - 0.4, TIE[1], TIE[2] + 0.2), look: add(w, TIE[3], TIE[4], TIE[5]), fov: TIE[6], roll: -0.01 });
-    return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "firm", 0.4, { hw: [h1, h2], heading: PI / 2 })], rig: PARKED(),
+    return { light: "day", dof: 0.1, focus: ring, cam, people: [P("clark", C, "resolve", 0.4, { hw: [h1, h2], heading: PI })], rig: PARKED(), rigCrop: true,
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.05]] }; },
   // ...and wandered off, possibly looking for water.: Clark walking away from the wagon across the sand in profile, looking
   // round; the wagon and the tied horse behind him
   wander: (s, f) => { const tt = t(f - s.a), v = 0.8, w = WP(), p = gD(WAG.x - 6.5 - v * tt, WAG.z - 3.2 - 0.25 * tt);
-    const q = P("clark", p, "firm", -0.35, { march: ((tt * v) / 1.4) % 1, heading: -PI / 2 });
+    const q = P("clark", p, "resolve", -0.35, { march: ((tt * v) / 1.4) % 1, heading: -PI / 2 });
     const cam: Cam = { pos: add(w, -18 - 0.5 * tt, 2, -5.5), look: add(L3(p, w, 0.42), 0, 0.75, 0), fov: 34, roll: 0 };
     return { light: "day", dof: 0.05, focus: head(p), cam, people: [q], rig: PARKED(), subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under the buckboard, into its shade,: the empty wagon from the tailboard's side, the horse tied
@@ -239,7 +241,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and died there, presumably of thirst.: late in the day, from far off and high, the wagon alone in the valley under the
   // red rocks, the long light; the camera drifts back
   died: (s, f) => { const w = WP();
-    const cam = mv(s, f, { pos: add(w, -26, 16, -38), look: add(w, 1, -0.5, 6), fov: 36, roll: 0 }, { pos: add(w, -28.5, 17, -41.5), look: add(w, 1, -0.5, 6), fov: 36, roll: 0 });
+    const cam = mv(s, f, { pos: add(w, -12, 17, -30), look: add(w, 1.5, -3.2, 6), fov: 36, roll: 0 }, { pos: add(w, -13.5, 18, -32.5), look: add(w, 1.5, -3.2, 6), fov: 36, roll: 0 });
     return { light: "late", dof: 0, cam, rig: PARKED(), subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
   // His body was found on June 30, 1915, several days later.: morning; from low on the sand far along the road, a long lens:
   // the wagon and the tied horse standing beside the empty road
@@ -275,7 +277,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // desert, his face set
   question: (s, f) => { const w = WP(), C = gD(WAG.x - 19.5, WAG.z - 1.2);
     const cam = mv(s, f, { pos: add(w, -24.6, 1.45, -0.6), look: add(C, 0.6, 1.0, 0.3), fov: 44, roll: -0.01 }, { pos: add(w, -24.3, 1.45, -0.8), look: add(C, 0.6, 1.0, 0.3), fov: 44, roll: 0.01 });
-    return { light: "late", dof: 0.1, focus: head(C), cam, people: [P("clark", C, "firm", -0.4, { heading: -PI / 2 })], rig: PARKED(),
+    return { light: "late", dof: 0.1, focus: head(C), cam, people: [P("clark", C, "resolve", -0.4, { heading: -PI / 2 })], rig: PARKED(),
       subjects: [["Clark", head(C), 0.25]] }; },
   // the end card: the hook's framing again, Clark driving, a friendly face (the loop's last frame matches frame 0)
   end: (s, f) => driveShot(f - TOTAL, "smile"),

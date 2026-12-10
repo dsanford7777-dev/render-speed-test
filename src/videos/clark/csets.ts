@@ -85,7 +85,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
-export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8]];
+export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8]];
 const clearOf = (x: number, z: number) => Math.abs(z - ROAD.z) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
@@ -153,25 +153,22 @@ export function buildRoom(): RoomSet {
     const wt = windowTex().clone(); wt.needsUpdate = true;
     const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
-  // ---- the army office: buff walls, a tall window (screen left), a desk with papers and an inkwell (screen right) ----
+  // ---- the army office: buff walls, a tall window (screen left), bare walls ----
   { const R = dress.office, rb = new Batch(); walls(rb, M("clOfWall", "#c8bc98"), M("clOfCeil", "#e8e0cc"));
     windowAt(R, rb, 2.9);
-    const dx = ox + DESK.x, dz = DESK.z, dy = DESK.y;
-    rb.add(B(dx - DESK.w / 2, dy - 0.05, dz - DESK.d / 2, dx + DESK.w / 2, dy, dz + DESK.d / 2), oak);
-    for (const sx of [-1, 1]) rb.add(B(dx + sx * (DESK.w / 2 - 0.22) - 0.18, 0, dz - DESK.d / 2 + 0.04, dx + sx * (DESK.w / 2 - 0.22) + 0.18, dy - 0.05, dz + DESK.d / 2 - 0.04), darkOak);
-    rb.add(B(dx - 0.3, dy, dz - 0.05, dx + 0.05, dy + 0.006, dz + 0.3), M("clPaper", "#f2ead6")); rb.add(B(dx + 0.2, dy, dz - 0.1, dx + 0.5, dy + 0.006, dz + 0.25), M("clPaper2", "#ece2c8"));
-    rb.add(new THREE.CylinderGeometry(0.04, 0.05, 0.07, 12).translate(dx - 0.5, dy + 0.035, dz + 0.1), M("clInk", "#1e1e28"));
+    // (no desk: in every framing it sat cut by the right edge of the frame)
+    void DESK; void oak; void darkOak;
     rb.build(R, true); }
   // ---- the hospital ward: whitewashed walls, a window, two iron cots with white sheets and grey blankets ----
   { const R = dress.ward, rb = new Batch(); walls(rb, M("clWdWall", "#e2ddd0"), M("clWdCeil", "#efeadc"));
     windowAt(R, rb, 2.9);
     const iron = M("clIron", "#3a3a40"), sheetM = M("clSheet", "#f4f2ea"), blanket = M("clBlanket", "#7a7e86");
     for (const [cx, cz] of COTS) { const x = ox + cx, z = cz, L = COT.l / 2, W2 = COT.w / 2;
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(x + sx * L - 0.025, 0, z + sz * W2 - 0.025, x + sx * L + 0.025, COT.y + (sx > 0 ? 0.45 : 0.25), z + sz * W2 + 0.025), iron);
-      rb.add(B(x - L, COT.y - 0.05, z - W2, x + L, COT.y, z + W2), iron);
-      rb.add(B(x - L + 0.02, COT.y, z - W2 + 0.02, x + L - 0.02, COT.y + 0.1, z + W2 - 0.02), sheetM);
-      rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 + 0.02, x + 0.25, COT.y + 0.14, z + W2 - 0.02), blanket);
-      rb.add(B(x + L - 0.45, COT.y + 0.1, z - 0.28, x + L - 0.08, COT.y + 0.2, z + 0.28), sheetM); }
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(x + sx * W2 - 0.025, 0, z + sz * L - 0.025, x + sx * W2 + 0.025, COT.y + (sz > 0 ? 0.45 : 0.25), z + sz * L + 0.025), iron);
+      rb.add(B(x - W2, COT.y - 0.05, z - L, x + W2, COT.y, z + L), iron);
+      rb.add(B(x - W2 + 0.02, COT.y, z - L + 0.02, x + W2 - 0.02, COT.y + 0.1, z + L - 0.02), sheetM);
+      rb.add(B(x - W2 + 0.02, COT.y + 0.1, z - L + 0.02, x + W2 - 0.02, COT.y + 0.14, z + 0.25), blanket);
+      rb.add(B(x - 0.28, COT.y + 0.1, z + L - 0.45, x + 0.28, COT.y + 0.2, z + L - 0.08), sheetM); }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);

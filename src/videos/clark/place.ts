@@ -65,7 +65,8 @@ export const ROOM = { w: 4.6, z0: -6, z1: 4.0, h: 3.4 };
 /** the office desk: the middle of its top (room-local) */
 export const DESK = { x: -1.6, z: 2.4, y: 0.78, w: 1.6, d: 0.8 };
 /** the ward's two cots (room-local middle, along x) */
-export const COTS: [number, number][] = [[0.2, 2.6], [-2.6, 2.6]];
+/** the ward's one cot (its middle), running from the back wall toward the camera, the pillow at the wall */
+export const COTS: [number, number][] = [[0.2, 2.95]];
 export const COT = { l: 1.9, w: 0.8, y: 0.5 };
 export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */

@@ -1,4 +1,4 @@
-// The Crater of Diamonds Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The John J. Clark Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
