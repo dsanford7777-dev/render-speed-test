@@ -51,6 +51,15 @@ checked against at least two sources opened during the check, listed below). Dan
 | STATE PARK | verified | 16 |
 | CRATER OF DIAMONDS | verified | 16 |
 | KEEP WHAT YOU FIND | verified | 17 |
+| Pike County | verified | 3, 7 |
+| DIAMOND MINING CO. (plant 1's sign; a generic name, not a real company's) | verified | 2 |
+| OZARK DIAMOND MINES (plant 2's sign) | verified | 2, 10 |
+| CLOSED (plant 1's door) | verified | 14 |
+| LEDGER / LOSS (the manager's ledger) | verified | 2 |
+| BANK NOTICE / PAST DUE (the banker's bill) | verified | 9 |
+| DEPARTMENT OF JUSTICE / REPORT / CONFIDENTIAL (the investigator's report) | verified | 15 |
+| DIAMOND SYNDICATE, LONDON / ARKANSAS DIAMOND MINE (wall board cards) | verified | 15 |
+| GENERAL STORE / BANK (Kimberley's buildings) | verified | 8 |
 
 ## Fixes
 
