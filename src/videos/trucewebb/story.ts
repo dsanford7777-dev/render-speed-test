@@ -66,6 +66,6 @@ export const FILM = makeFilm({
     { key: "hq", kind: "paper", sub: "ORDER FROM HQ", text: "The enemy is to be fired on|whenever he shows himself.", f0: Af("b3") + 6, f1: B("b4"), y: 31, size: 40 },
     { key: "rep", kind: "paper", sub: "SENT TO HQ", text: "Private Webb", f0: Af("c2") + 4, f1: B("c2"), y: 30 },
     day("d4", "24 DEC", "dusk", Af("e1") + 4, 44, 28),
-    day("d5", "25 DEC", "dawn", Af("f1") + 2, 44),
+    day("d5", "25 DEC", "dawn", Af("f1") + 9, 40),
   ],
 });
