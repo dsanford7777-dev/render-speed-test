@@ -9,11 +9,15 @@ Reads experiments/football/nfl_sources/ (downloaded by fetch-files.yml, never ed
   espn-<year>-<abbr>-stats-core.json     ESPN's season statistics (kicking, punting, returns, runs and passes): copied raw
 Writes experiments/football/nfl_teams/<year>-<team-slug>.json.
 
-Formula (the same shape the college rating builder uses, but against NFL opponents):
-  offense = average over games of (points scored - that opponent's season average points allowed)
-  defense = average over games of (that opponent's season average points scored - points allowed)
-Both are "points per game better than an average NFL team of that season". They say nothing about college teams:
-the college-to-NFL bridge is a separate, stated assumption (see README-dream.md).
+card_vs_avg_nfl_team is the simulator's team card with every unit rated by pool.py's formulas (see its docstring), only
+against the NFL's season average instead of the FBS average:
+  offense = points per game - NFL average points per team-game;  defense = NFL average - points allowed per game
+  special = 0.05 x (FG% - 75) + 0.30 x (gross punt average - 42) + 0.13 x (punt return average - 9)   (same norms as college:
+            a punt or a kick is the same number of yards at either level)
+  staff   = third-down conversion percent - 40; run share and plays per game as pool.py counts them
+offense_vs_avg_nfl_team / defense_vs_avg_nfl_team are the same idea adjusted for the opponents played (kept for
+reference; the card does not use them because the college cards are not schedule-adjusted either).
+None of this compares the team with college teams: nfl_bridge.py adds that one stated assumption.
 Exits 1 if the two sources disagree on any score or the season totals do not add up.
 """
 import glob, json, os, re, sys
@@ -89,7 +93,8 @@ def espn_stats(year, abbr):
             "kick_return_average": round(g("returning", "yardsPerKickReturn"), 2), "kick_returns": int(g("returning", "kickReturns")),
             "rushing_attempts": int(rushes), "passing_attempts": int(g("passing", "passingAttempts")),
             "times_sacked": int(g("passing", "sacks")), "offensive_plays": int(plays),
-            "run_share": round(rushes / plays, 3), "plays_per_game": round(plays / g("general", "gamesPlayed"), 1)}, os.path.basename(path)
+            "third_down_pct": round(g("miscellaneous", "thirdDownConvPct"), 2),
+            "field_goal_pct": round(100 * g("kicking", "fieldGoalsMade") / g("kicking", "fieldGoalAttempts"), 2)}, os.path.basename(path)
 
 def main():
     year, team, abbr = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -129,6 +134,18 @@ def main():
            "scores_second_source": "no ESPN file" if espn is None else ("ESPN agrees on all games" if espn == [(g["points_for"], g["points_against"]) for g in games] else "ESPN DISAGREES"),
            "season_totals_espn": stats,
            "sources": [wiki_file] + standing_files + [f for f in (espn_file, stats_file) if f], "problems": problems, "notes": notes, "games": games}
+    if stats:  # the simulator's team card, units rated exactly as pool.py rates college units but against the NFL average
+        ppg, papg = me["pf"] / me["games"], me["pa"] / me["games"]
+        run_share = round(stats["rushing_attempts"] / (stats["rushing_attempts"] + stats["passing_attempts"]), 3)
+        label = f"{year} {team.split()[-1]}"
+        out["card_vs_avg_nfl_team"] = {
+            "name": f"{year} {team}",
+            "offense": {"label": label + " offense", "rating": round(ppg - league_ppg, 1), "run_share": run_share},
+            "defense": {"label": label + " defense", "rating": round(league_ppg - papg, 1)},
+            "special": {"label": label + " special teams", "rating": round(
+                0.05 * (stats["field_goal_pct"] - 75) + 0.30 * (stats["gross_punt_average"] - 42) + 0.13 * (stats["punt_return_average"] - 9), 1)},
+            "staff": {"label": label + " staff", "rating": round(stats["third_down_pct"] - 40, 1), "run_share": run_share,
+                      "plays_per_game": round((stats["rushing_attempts"] + stats["passing_attempts"] + stats["times_sacked"]) / stats["games"], 1)}}
     os.makedirs(os.path.join(HERE, "nfl_teams"), exist_ok=True)
     dest = os.path.join(HERE, "nfl_teams", f"{year}-{team.lower().replace(' ', '-').replace('.', '')}.json")
     json.dump(out, open(dest, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

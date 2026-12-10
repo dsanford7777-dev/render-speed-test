@@ -22,8 +22,8 @@
   "passing_attempts": 574,
   "times_sacked": 50,
   "offensive_plays": 1008,
-  "run_share": 0.381,
-  "plays_per_game": 63.0
+  "third_down_pct": 33.8,
+  "field_goal_pct": 75.0
  },
  "sources": [
   "wiki-2017-Cleveland_Browns.txt",
@@ -201,5 +201,27 @@
    "opp_avg_scored": 25.375,
    "opp_avg_allowed": 19.25
   }
- ]
+ ],
+ "card_vs_avg_nfl_team": {
+  "name": "2017 Cleveland Browns",
+  "offense": {
+   "label": "2017 Browns offense",
+   "rating": -7.1,
+   "run_share": 0.401
+  },
+  "defense": {
+   "label": "2017 Browns defense",
+   "rating": -3.9
+  },
+  "special": {
+   "label": "2017 Browns special teams",
+   "rating": 1.2
+  },
+  "staff": {
+   "label": "2017 Browns staff",
+   "rating": -6.2,
+   "run_share": 0.401,
+   "plays_per_game": 63.0
+  }
+ }
 }

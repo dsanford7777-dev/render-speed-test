@@ -22,8 +22,8 @@
   "passing_attempts": 616,
   "times_sacked": 48,
   "offensive_plays": 1049,
-  "run_share": 0.367,
-  "plays_per_game": 65.6
+  "third_down_pct": 36.04,
+  "field_goal_pct": 87.1
  },
  "sources": [
   "wiki-2019-Cincinnati_Bengals.txt",
@@ -203,5 +203,27 @@
    "opp_avg_scored": 20.938,
    "opp_avg_allowed": 24.562
   }
- ]
+ ],
+ "card_vs_avg_nfl_team": {
+  "name": "2019 Cincinnati Bengals",
+  "offense": {
+   "label": "2019 Bengals offense",
+   "rating": -5.4,
+   "run_share": 0.385
+  },
+  "defense": {
+   "label": "2019 Bengals defense",
+   "rating": -3.4
+  },
+  "special": {
+   "label": "2019 Bengals special teams",
+   "rating": 1.1
+  },
+  "staff": {
+   "label": "2019 Bengals staff",
+   "rating": -4.0,
+   "run_share": 0.385,
+   "plays_per_game": 65.6
+  }
+ }
 }

@@ -22,8 +22,8 @@
   "passing_attempts": 567,
   "times_sacked": 66,
   "offensive_plays": 983,
-  "run_share": 0.356,
-  "plays_per_game": 61.4
+  "third_down_pct": 36.32,
+  "field_goal_pct": 77.78
  },
  "sources": [
   "wiki-2016-Cleveland_Browns.txt",
@@ -201,5 +201,27 @@
    "opp_avg_scored": 24.938,
    "opp_avg_allowed": 20.438
   }
- ]
+ ],
+ "card_vs_avg_nfl_team": {
+  "name": "2016 Cleveland Browns",
+  "offense": {
+   "label": "2016 Browns offense",
+   "rating": -6.3,
+   "run_share": 0.382
+  },
+  "defense": {
+   "label": "2016 Browns defense",
+   "rating": -5.5
+  },
+  "special": {
+   "label": "2016 Browns special teams",
+   "rating": 0.8
+  },
+  "staff": {
+   "label": "2016 Browns staff",
+   "rating": -3.7,
+   "run_share": 0.382,
+   "plays_per_game": 61.4
+  }
+ }
 }

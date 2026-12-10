@@ -22,8 +22,8 @@
   "passing_attempts": 543,
   "times_sacked": 44,
   "offensive_plays": 998,
-  "run_share": 0.412,
-  "plays_per_game": 62.4
+  "third_down_pct": 32.3,
+  "field_goal_pct": 79.17
  },
  "sources": [
   "wiki-2009-St._Louis_Rams.txt",
@@ -201,5 +201,27 @@
    "opp_avg_scored": 20.625,
    "opp_avg_allowed": 17.562
   }
- ]
+ ],
+ "card_vs_avg_nfl_team": {
+  "name": "2009 St. Louis Rams",
+  "offense": {
+   "label": "2009 Rams offense",
+   "rating": -10.5,
+   "run_share": 0.431
+  },
+  "defense": {
+   "label": "2009 Rams defense",
+   "rating": -5.8
+  },
+  "special": {
+   "label": "2009 Rams special teams",
+   "rating": 1.9
+  },
+  "staff": {
+   "label": "2009 Rams staff",
+   "rating": -7.7,
+   "run_share": 0.431,
+   "plays_per_game": 62.4
+  }
+ }
 }
