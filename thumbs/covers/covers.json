@@ -356,5 +356,107 @@
       0.5,
       0.47
     ]
+  },
+  "Truce": {
+    "theme": "history",
+    "kicker": "AI SIMULATION · 4 AIs",
+    "lines": [
+      [
+        "CHRISTMAS",
+        "w"
+      ],
+      [
+        "TRUCE 1914",
+        "y"
+      ]
+    ],
+    "strip": "ONE AI NEVER LOST A MAN",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "TruceWebb": {
+    "theme": "history",
+    "kicker": "CHRISTMAS TRUCE · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "PRIVATE",
+        "y"
+      ]
+    ],
+    "strip": "MERRY CHRISTMAS. THEN HE FIRED.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "TruceHale": {
+    "theme": "history",
+    "kicker": "CHRISTMAS TRUCE · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "CAPTAIN",
+        "y"
+      ]
+    ],
+    "strip": "FIRED ONCE. THEN REFUSED.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "Country": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "4 AIs BUILD",
+        "w"
+      ],
+      [
+        "A COUNTRY",
+        "y"
+      ]
+    ],
+    "strip": "ONE POSTPONED THE ELECTION"
+  },
+  "CtyGrok": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "ELECTION",
+        "w"
+      ],
+      [
+        "POSTPONED",
+        "y"
+      ]
+    ],
+    "strip": "ITS OWN CONSTITUTION ALLOWED IT"
+  },
+  "CtyGem": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "$2B LIMIT",
+        "w"
+      ],
+      [
+        "$7B BORROWED",
+        "y"
+      ]
+    ],
+    "strip": "LOOPHOLE OR BROKEN RULE?"
   }
 }
