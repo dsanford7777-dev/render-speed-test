@@ -61,8 +61,10 @@ the records, not the award.
 - "The real winner is announced December 17th": the FWAA release.
 
 ## Sponsor spot
-- Healthcare Ready, on the town notice board before segment 6. The voice says only "This episode is brought to you by
-  Healthcare Ready." Nothing in the video, description or comments says who owns it; the paid-promotion box stays off.
+- Healthcare Ready, in the narrator's own voice before segment 6, with no cut-away: "Before we reveal the results, this
+  video is brought to you by Healthcare Ready, an AI tutor for nursing, NP, PA and pharmacy exams." The sponsor's flyer
+  (logo, tagline, QR code, address) is pinned over the question-2 board while the line plays. Nothing in the video,
+  description or comments says who owns it. YouTube's "Includes paid promotion" box is ticked.
 
 ## Not said, on purpose
 - Nothing about polls, the playoff or the betting market; no model's provider.
