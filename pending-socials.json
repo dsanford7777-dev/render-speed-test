@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ht2uP5jCOMs",
+    "release": "Coach-20261210-1748",
+    "asset": "Coach.mp4",
+    "publishAt": "2026-12-12T16:00:00Z",
+    "title": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai #shorts",
+    "caption": "We Asked 4 AIs to Pick the Coach of the Year. All 4 Picked the Same One. #ai\n\nCollege football's Eddie Robinson Coach of the Year award is announced Thursday, December 17. There are 11 finalists. We gave four AI models the season's records and asked who should win. Twice.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
