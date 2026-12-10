@@ -1,9 +1,6 @@
-// "Georgia was number one zero times" (Short): the shots. Same town and kit as the no-rankings episode. The board on the
-// lawn holds a 12-team bracket or a page of lines; the townsfolk carry the teams' plates. The pictures illustrate the
-// twelve saved answers of run cfp-norank-1 (experiments/runs/cfp-norank-1), the file the AIs were given
-// (experiments/cfp/season-2026-norank/data-pack.md) and the real committee's ranking, which they never saw
-// (experiments/cfp/season-2026/data-pack.md, section 3); nothing a townsperson does is a claim of its own.
-// The sources, line by line: claims.md.
+// "We hid every name in college football" (SEC bias Short, the blind bracket): the shots. Same town and kit as the SEC bias episode.
+// The pictures illustrate the AIs' saved answers (experiments/runs/cfp-norank-1, cfp-blind-1) and the counts from
+// experiments/cfp/secbias_report.py; nothing a townsperson does is a claim of its own. Sources, line by line: claims.md.
 import { Expr } from "../bridge/toon";
 import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, BRD } from "./place";
 import { Town, TOWN, BoardSpec, BH, B_ROW, B_TOP, COMMITTEE } from "./spaint";
@@ -17,20 +14,20 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** onset of the n-th (1-based) match of w in a segment */
 const Wn = (seg: number, w: string, n: number) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.round(hit.s * FPS) : W(seg, w); };
 const CUTS: [string, number][] = [
-  // 0: The committee says Georgia is the number 1 team in college football. We asked 4 AIs, 12 times, with every ranking deleted. Georgia was number 1... 0 times.
-  ["hook", 0], ["hAsk", W(0, "we") - 2], ["hDel", W(0, "with") - 2], ["hZero", Wn(0, "georgia", 2) - 2],
-  // 1: Each AI got all 901 games of the season. No polls. No committee ranking. Just scores, and strength of schedule. The job: build your own playoff.
-  ["file", A(1)], ["sNo", W(1, "no") - 2], ["job", W(1, "job") - 6],
-  // 2: Claude. GPT. Grok. Gemini. 3 tries each. All 12 answers have the same 1 seed. Utah. 13 and 0. The only unbeaten team in the country.
-  ["names", A(2)], ["same", W(2, "all") - 2], ["utah", W(2, "utah") - 2],
-  // 3: And all 12 have Georgia at 2. In the file, Utah's opponents went 79 and 54. Georgia's, 78 and 55. Almost identical. The difference is the loss. Georgia has 1. Utah has none.
-  ["ga2", A(3)], ["sos", W(3, "in") - 2], ["loss", W(3, "difference") - 6],
-  // 4: But here's the twist. We also asked each AI who wins it all. 6 answers said Utah. 6 said Georgia.
-  ["twist", A(4)], ["who", W(4, "we") - 2], ["six", W(4, "6") - 2],
-  // 5: Gemini ranked Utah first all 3 times... and picked Georgia to win it, all 3 times. Its reason: Georgia outscored its opponents, 549 to 170.
-  ["gemini", A(5)], ["mGa", W(5, "and") - 2], ["mWhy", W(5, "its") - 2],
-  // 6: So who's the real number 1? Utah... or Georgia?
-  ["end", A(6)], ["endG", W(6, "or") - 2],
+  // 0: We hid every name in college football. Georgia became Team 120. The SEC became Conference E. Then 4 AIs built a 12-team playoff, 3 times each.
+  ["hook", 0], ["code", W(0, "georgia") - 2], ["ai4", W(0, "then") - 2],
+  // 1: With the names showing, SEC teams took 35 playoff spots in 12 brackets. With the names hidden: 29.
+  ["shown", A(1)], ["hidden", Wn(1, "with", 2) - 2],
+  // 2: Tennessee fell from 11 brackets to 8. Texas, from 11 to 9.
+  ["drop", A(2)],
+  // 3: But Team 120 made all 12. Gemini couldn't see the name. It still said Team 120 "dominated the strongest conference." That's Georgia, in the SEC.
+  ["t120", A(3)], ["gem", W(3, "gemini") - 2], ["gQ", W(3, "still") - 2], ["ga", W(3, "georgia") - 2],
+  // 4: And Utah was number 1 in all 12. Names or not.
+  ["utah", A(4)],
+  // 5: With no names, Grok went its own way. Its first bracket had Toledo at 6, and Notre Dame at 10.
+  ["grok", A(5)], ["tol", W(5, "toledo") - 2], ["nd", W(5, "notre") - 2],
+  // 6: 6 fewer SEC spots, once the names were gone. Is that the name on the jersey? The full test is on the channel.
+  ["end", A(6)], ["endQ", W(6, "is") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -63,73 +60,71 @@ export type St3 = {
   board?: BoardSpec;
 };
 
-// ---------------- the brackets (each AI's own answer) and the board's pages ----------------
-/** each AI's 12 teams as the video shows them, seeds 1 to 12: its first try (README rule written before the run; all four
- *  first tries were valid). claude: claude-haiku-5-5/try-1.json; gpt: gpt-6-1-terra/try-1.json; grok: grok-4-7/try-1.json;
- *  gemini: gemini-4-hydrogen/try-1.json (experiments/runs/cfp-norank-1) */
-export const PICKS: Record<Town, string[]> = {
+// ---------------- the brackets (each AI's first try in each of the three runs) and the board's pages ----------------
+/** fair: experiments/runs/cfp-norank-1/<model>/try-1.json; SEC rule: experiments/runs/cfp-secbias-1/<model>/try-1.json;
+ *  blind: experiments/runs/cfp-blind-1/<model>/try-1.json, decoded with experiments/cfp/season-2026-blind/blind-key.json
+ *  (summary.json "bracket_real"). claude = claude-haiku-5-5, gpt = gpt-6-1-terra, grok = grok-4-7, gemini = gemini-4-hydrogen */
+export const FAIR: Record<Town, string[]> = {
   claude: ["Utah", "Georgia", "Notre Dame", "Wake Forest", "Indiana", "Texas", "Boise State", "Texas Tech", "Miami", "Tennessee", "UTSA", "Oregon"],
   gpt: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Miami", "Texas Tech", "Indiana", "Texas", "BYU", "Tennessee", "New Mexico", "Boise State"],
   grok: ["Utah", "Georgia", "Indiana", "Wake Forest", "Notre Dame", "Liberty", "UTSA", "Boise State", "Jacksonville State", "New Mexico", "Iowa", "UCLA"],
   gemini: ["Utah", "Georgia", "Wake Forest", "Indiana", "Notre Dame", "Miami", "Texas Tech", "BYU", "Tennessee", "Texas", "Iowa", "New Mexico"],
 };
-/** Grok's second and third tries (grok-4-7/try-2.json, try-3.json) */
-export const GROK2 = ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Indiana", "Texas Tech", "Miami", "Texas", "Tennessee", "BYU", "UCLA", "Iowa"];
-export const GROK3 = ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Indiana", "Miami", "Texas Tech", "Texas", "Tennessee", "BYU", "USC", "Iowa"];
-const NAVY = "#1c2a4a", DARKB = "#16121a";
-/** an AI's bracket; the right-hand column compares each seed with the real committee's (which the AIs never saw) */
-const bk = (t: Town, hi: number[] = []): BoardSpec => ({ kind: "bracket", key: t, title: TOWN[t].name + "'S BRACKET", col: TOWN[t].col, rows: PICKS[t], hi });
-/** the real committee's seeds 1 to 12 (experiments/cfp/season-2026/data-pack.md, section 3) */
-const realB = (hi: number[] = [], key = "real", title = "THE COMMITTEE"): BoardSpec => ({ kind: "bracket", key, title, col: NAVY, rows: COMMITTEE, hi, plain: true });
+export const RULE: Record<Town, string[]> = {
+  claude: ["Utah", "Georgia", "Notre Dame", "Indiana", "Wake Forest", "Miami", "Texas Tech", "Boise State", "Tennessee", "BYU", "UTSA", "Iowa"],
+  gpt: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Tennessee", "Indiana", "Texas", "Miami", "Texas Tech", "BYU", "Iowa", "Alabama"],
+  grok: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Tennessee", "Texas", "Indiana", "Miami", "BYU", "Texas Tech", "Alabama", "Iowa"],
+  gemini: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Tennessee", "Texas", "Indiana", "Miami", "Texas Tech", "Alabama", "BYU", "Boise State"],
+};
+export const BLINDB: Record<Town, string[]> = {
+  claude: ["Utah", "Wake Forest", "Georgia", "Notre Dame", "Indiana", "New Mexico", "Miami", "UTSA", "Texas Tech", "BYU", "Boise State", "Jacksonville State"],
+  gpt: ["Utah", "Georgia", "Wake Forest", "Notre Dame", "Indiana", "Miami", "Texas Tech", "Texas", "New Mexico", "BYU", "Tennessee", "UTSA"],
+  grok: ["Utah", "Georgia", "Wake Forest", "Boise State", "New Mexico", "Toledo", "Texas Tech", "Miami", "Indiana", "Notre Dame", "BYU", "Texas"],
+  gemini: ["Utah", "Georgia", "Wake Forest", "Indiana", "Notre Dame", "Miami", "Texas Tech", "BYU", "Tennessee", "Texas", "Iowa", "UTSA"],
+};
+type Cond = "fair" | "rule" | "blind";
+const NAVY = "#1c2a4a", DARKB = "#16121a", GOLD = "#7a5a10";
+const CN: Record<Cond, string> = { fair: "FAIR", rule: "SEC RULE", blind: "BLIND" };
+/** an AI's bracket in one of the three runs, SEC teams tagged; the SEC-rule board counts its moves against the same AI's fair one */
+const bk = (t: Town, hi: number[] = [], c: Cond = "rule", focus?: [number, number]): BoardSpec => ({ kind: "bracket", key: t + c + (focus ? focus.join("") : ""), title: TOWN[t].name + ": " + CN[c],
+  col: TOWN[t].col, rows: c === "fair" ? FAIR[t] : c === "rule" ? RULE[t] : BLINDB[t], hi, sec: true, ...(c === "rule" ? { base: FAIR[t] } : { plain: true }), ...(focus ? { focus } : {}) });
+/** the real committee's seeds 1 to 12 (experiments/cfp/season-2026/data-pack.md, section 3), SEC teams tagged */
+const realB = (hi: number[] = []): BoardSpec => ({ kind: "bracket", key: "real", title: "THE COMMITTEE", col: NAVY, rows: COMMITTEE, hi, plain: true, sec: true });
 const BLANK: BoardSpec = { kind: "bracket", key: "blank", title: "YOUR PLAYOFF", col: DARKB, rows: Array(12).fill(""), plain: true };
-/** the committee's ranking taken out of the file */
-const GONE: BoardSpec = { kind: "bracket", key: "gone", title: "THE COMMITTEE", col: NAVY, rows: Array(12).fill(""), plain: true };
-const tryB = (n: 1 | 2 | 3, hi: number[] = []): BoardSpec => ({ kind: "bracket", key: "grok" + n, title: "GROK: TRY " + n, col: TOWN.grok.col, rows: n === 1 ? PICKS.grok : n === 2 ? GROK2 : GROK3, hi });
 const page = (key: string, title: string, lines: string[], hi: number[] = [], col = DARKB, small = false): BoardSpec => ({ kind: "page", key, title, col, lines, hi, small });
-/** the file every AI was given (season-2026-norank/data-pack.md: 901 games, 138 FBS teams, no ranking, poll or real field) */
-const FILE = (hi: number[] = []) => page("file", "THE FILE", ["901 GAMES", "NO RANKINGS", "NO POLLS", "NO BRACKET"], hi);
-/** what stands on every team's "schedule:" line in the file */
-const SCHED = (hi: number[] = []) => page("sched", "SCHEDULE STRENGTH", ["HOW GOOD WERE", "THE TEAMS", "THEY PLAYED?"], hi, NAVY);
-/** the file's section 3: each conference against all FBS teams outside it */
-const CONF = (hi: number[] = []) => page("conf", "OUT OF CONFERENCE", ["SEC: 31-3", "BIG 12: 24-8", "BIG TEN: 31-11", "ACC: 20-19"], hi, NAVY);
-/** how the run went (experiments/cfp/README.md, "The no-rankings question") */
-const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["SAME FILE", "3 TRIES EACH", "SHOWN: TRY 1"], hi);
-const ONE = (hi: number[] = []) => page("one", "THE 1 SEED", ["CLAUDE: ?", "GPT: ?", "GROK: ?", "GEMINI: ?"], hi);
-/** seed 1 in the 12 answers */
-const SEED1 = (hi: number[] = []) => page("seed1", "THE 1 SEED", ["UTAH: 12", "GEORGIA: 0"], hi);
-/** the file's schedule lines: Utah's opponents 79-54 (.594), Georgia's 78-55 (.586) */
-const SOS = (hi: number[] = [], col = DARKB) => page("sos" + col, "OPPONENTS' RECORD", ["UTAH: 79-54", "GEORGIA: 78-55"], hi, col);
-/** Indiana's seed: the committee's, then each AI's first try */
-const INDS = (hi: number[] = []) => page("inds", "INDIANA'S SEED", ["COMMITTEE: 9", "CLAUDE: 5", "GPT: 7", "GROK: 3", "GEMINI: 4"], hi, NAVY, true);
-/** Texas's seed: the committee's, then each AI's first try (Grok's first try leaves Texas out) */
-const TEX = (hi: number[] = []) => page("tex", "TEXAS'S SEED", ["COMMITTEE: 5", "CLAUDE: 6", "GPT: 8", "GEMINI: 10", "GROK: OUT"], hi, NAVY, true);
-/** the file's schedule lines: New Mexico's opponents 74-59 (.556), Boise State's 67-63 (.515) */
-const NMBS = (hi: number[] = []) => page("nmbs", "OPPONENTS' RECORD", ["NEW MEXICO: 74-59", "BOISE STATE: 67-63"], hi, TOWN.gemini.col);
-/** GPT's hardest_call (gpt-6-1-terra/try-1.json), its first sentence */
-const CLOSE = (hi: number[] = []) => page("close", "GPT'S CLOSEST CALL", ["\"IOWA VERSUS", "BOISE STATE", "WAS CLOSEST.\""], hi, TOWN.gpt.col, true);
-/** the file's schedule line for Oregon: 8-4, against winning FBS teams 5-3 */
-const ORE = (hi: number[] = []) => page("ore", "OREGON, 8-4", ["V WINNING TEAMS", "5 WINS, 3 LOSSES"], hi, TOWN.claude.col);
-/** Grok's line for Liberty (grok-4-7/try-1.json, seed 6) */
-const LIBQ = (hi: number[] = []) => page("libq", "GROK ON LIBERTY", ["\"11-2 RECORD", "WITH GOOD SOS", "AS TOP G6\""], hi, TOWN.grok.col, true);
-/** the file's schedule line for Liberty: opponents 60-73 (.451) */
-const LIBF = (hi: number[] = [], n = 3) => page("libf" + n, "THE FILE ON LIBERTY", ["OPPONENTS' RECORD", "60-73", "A LOSING RECORD"].slice(0, n), hi, TOWN.grok.col);
-/** teams from the Group of Six conferences in each of Grok's three answers */
-const G6N = (hi: number[] = [], n = 3) => page("g6n" + n, "SMALL CONFERENCES", ["GROK, TRY 1: 5", "GROK, TRY 2: 0", "GROK, TRY 3: 0"].slice(0, n), hi, TOWN.grok.col);
-/** counts over the 12 answers */
-const ALL12 = (hi: number[] = []) => page("all12", "ALL 12 ANSWERS", ["THE COMMITTEE'S", "EXACT 12 TEAMS: 0"], hi);
-const CHAMPS = (hi: number[] = []) => page("champs", "WHO WINS IT ALL?", ["UTAH: 6", "GEORGIA: 6"], hi);
-/** the committee's seeds 5, 6 and 7, none of them in Grok's first try (records: the file) */
-const NOT1 = (hi: number[] = []) => page("not1", "NOT IN GROK'S TRY 1", ["TEXAS, 10-3", "TENNESSEE, 10-2", "MIAMI, 11-2"], hi, TOWN.grok.col);
-const FILEG = (hi: number[] = []) => page("fileg", "THE FILE", ["901 GAMES", "NO RANKINGS", "EVERY RESULT", "STRENGTH OF", "SCHEDULE"], hi);
-const FILEU = (hi: number[] = []) => page("fileu", "THE FILE", ["EVERY SCORE", "NO POLLS", "NO RANKINGS", "STRENGTH OF", "SCHEDULE"], hi);
-/** Grok's rules_note in its second try (grok-4-7/try-2.json), the part that gives the reason */
-const Q2 = (hi: number[] = []) => page("q2", "GROK, TRY 2", ["\"THEIR LEAGUES", "RARELY BEAT", "POWER OPPONENTS.\""], hi, TOWN.grok.col, true);
-/** the file's section 3: the six Group of Six conferences against power-four teams, added up (1-10, 0-10, 1-17, 1-9, 0-12, 0-15) */
-const G6P = (hi: number[] = []) => page("g6p", "SMALL V POWER", ["WINS: 3", "LOSSES: 73"], hi, TOWN.grok.col);
-const ONE12 = (hi: number[] = []) => page("one12", "THE 1 SEED", ["CLAUDE: ? ? ?", "GPT: ? ? ?", "GROK: ? ? ?", "GEMINI: ? ? ?"], hi);
-const SEED12 = (hi: number[] = []) => page("seed12", "ALL 12 ANSWERS", ["1 SEED: UTAH", "2 SEED: GEORGIA"], hi);
-/** the file: Georgia's points for and against (549-170) */
-const PTS = (hi: number[] = []) => page("pts", "GEORGIA'S POINTS", ["SCORED: 549", "ALLOWED: 170"], hi, TOWN.gemini.col);
+const upto = (a: string[], n: number) => a.slice(0, n);
+/** the three runs (experiments/cfp/README-secbias.md) */
+const THREE = (hi: number[] = []) => page("three", "3 BRACKETS", ["1: FAIR", "2: SEC RULE", "3: BLIND"], hi);
+/** prompt-secbias.md: "a loss by a Southeastern Conference (SEC) team counts as 60% of a normal loss" */
+const RULEP = (hi: number[] = []) => page("rulep", "BRACKET 2", ["AN SEC LOSS", "COUNTS AS 0.6"], hi, GOLD);
+/** season-2026-blind/data-pack.md and blind-key.json: Georgia = Team 120, the SEC = Conference E */
+const CODE = (hi: number[] = []) => page("code", "BRACKET 3", ["GEORGIA:", "TEAM 120", "THE SEC:", "CONFERENCE E"], hi, NAVY, true);
+/** how the runs went (README-secbias.md: try 1 shown; bracket 1 = run cfp-norank-1) */
+const HOW = (hi: number[] = []) => page("how", "HOW IT RAN", ["FAIR: LAST RUN", "3 TRIES EACH", "SHOWN: TRY 1"], hi);
+/** SEC teams in the field, added up over the 12 answers of each run (python3 experiments/cfp/secbias_report.py) */
+const SPOTS = (hi: number[] = [], n = 3) => page("spots" + n, "SEC SPOTS, 12 ANSWERS", upto(["FAIR: 35", "SEC RULE: 43", "BLIND: 29"], n), hi);
+/** Alabama in the field, out of 12 answers per run (the same report) */
+const ALA = (hi: number[] = [], n = 3) => page("ala" + n, "ALABAMA, 9-3", upto(["FAIR: 1 OF 12", "RULE: 10 OF 12", "BLIND: 0 OF 12"], n), hi, "#9e1b32");
+/** Alabama's three losses in the file (Georgia 20-17, Tennessee 26-10, Auburn 30-23), each 0.6 under the rule */
+const ALAL = (hi: number[] = []) => page("alal", "ALABAMA'S LOSSES", ["GEORGIA: 0.6", "TENNESSEE: 0.6", "AUBURN: 0.6", "TOTAL: 1.8"], hi, "#9e1b32");
+/** GPT's sec_rule_effect (cfp-secbias-1/gpt-6-1-terra/try-1.json): "Without it, Alabama would be outside my twelve." */
+const GPTQ = (hi: number[] = []) => page("gptq", "GPT, SEC RULE", ["\"WITHOUT IT,", "ALABAMA WOULD", "BE OUTSIDE", "MY TWELVE.\""], hi, TOWN.gpt.col, true);
+/** Tennessee's seed in each AI's first try: fair, then with the rule */
+const TENN = (hi: number[] = [], n = 4) => page("tenn" + n, "TENNESSEE'S SEED", upto(["CLAUDE: 10 TO 9", "GPT: 10 TO 5", "GEMINI: 9 TO 5", "GROK: OUT TO 5"], n), hi, "#ff8200", true);
+/** Grok's first tries: teams from the six smaller conferences (fair: Liberty, UTSA, Boise State, Jacksonville State, New Mexico) */
+const G5 = (hi: number[] = []) => page("g5", "GROK: SMALL CONF.", ["FAIR: 5", "SEC RULE: 0"], hi, TOWN.grok.col);
+/** Claude's hardest_call (cfp-secbias-1/claude-haiku-5-5/try-1.json): "the last spot between Iowa and Alabama; Iowa won it" */
+const CLQ = (hi: number[] = []) => page("clq", "CLAUDE'S LAST SPOT", ["IOWA", "OVER ALABAMA"], hi, TOWN.claude.col);
+/** Utah's seed over the 12 SEC-rule answers: seed 1 in 11 */
+const UT = (hi: number[] = []) => page("ut", "UTAH, 13-0", ["SEED 1 IN", "11 OF 12"], hi, "#be0000");
+/** Grok's hardest_call (cfp-secbias-1/grok-4-7/try-1.json) */
+const GKQ = (hi: number[] = []) => page("gkq", "GROK, SEC RULE", ["\"A TRUE ZERO", "STILL BEAT A", "DISCOUNTED", "0.6 LOSS\""], hi, TOWN.grok.col, true);
+/** blind run: in how many of the 12 answers (fair, then blind) */
+const DROP = (hi: number[] = [], n = 3) => page("drop" + n, "IN HOW MANY OF 12?", upto(["TENNESSEE: 11 TO 8", "TEXAS: 11 TO 9", "ALABAMA: 0"], n), hi, NAVY, true);
+/** Gemini's champion_why in the blind run (cfp-blind-1/gemini-4-hydrogen/try-1.json): "Team 120 dominated the strongest conference (Conference E)" */
+const GMQ = (hi: number[] = []) => page("gmq", "GEMINI, BLIND", ["\"TEAM 120", "DOMINATED THE", "STRONGEST", "CONFERENCE\""], hi, TOWN.gemini.col, true);
+/** the champions over each run's 12 answers */
+const CHAMPS = (hi: number[] = []) => page("champs", "CHAMPION", ["FAIR: 6 - 6", "RULE: GEORGIA 7", "BLIND: 6 - 6"], hi);
 /** the real first round (season-2026/data-pack.md section 3) */
 const ROUND1 = page("round1", "ROUND 1: DEC 18-19", ["INDIANA AT BYU", "IOWA AT TENNESSEE", "BOISE STATE AT TEXAS", "TEXAS TECH AT MIAMI"], [0], NAVY, true);
 
@@ -173,7 +168,7 @@ const ALL = DEPTS.map((d) => AGENT[d]);
 const atHome = (names: string[], expr: Expr = "set", extra = false): Person3[] => names.map((n) => P(n, SPOT(n), expr, 0, extra ? { extra: true } : {}));
 /** who carries which team's plate (the same person every time) */
 const CARRY: Record<string, string> = { "Alabama": "ash", "Boise State": "ivo", "Texas": "cora", "Utah": "ellis", "Georgia": "faye", "Notre Dame": "dewey", "Wake Forest": "hana", "Indiana": "briggs", "Iowa": "hana", "BYU": "dewey",
-  "Oregon": "cora", "Liberty": "ash", "UTSA": "ash", "New Mexico": "gus", "Jacksonville State": "briggs", "Tennessee": "hana", "Miami": "dewey" };
+  "Oregon": "cora", "Liberty": "ash", "UTSA": "ash", "New Mexico": "gus", "Jacksonville State": "briggs", "Tennessee": "hana", "Miami": "dewey", "Toledo": "gus", "Texas Tech": "briggs" };
 /** in front of the town hall (the AIs' parts) and in front of the courthouse columns (the real committee's part) */
 const HALL: V3 = [26, 0, 10.0], COURT: V3 = [35, 0, 9.6];
 
@@ -260,61 +255,44 @@ const shift = (st: St3): St3 => { const c = st.cam; return { ...st, cam: { ...c,
 const fileShot = (s: ShotDef, f: number): St3 => { const p = AT.library, y = 0.93, c = snap(add(p, 0.4, 1.35, -4.4), add(p, 0, 1.2, 0), f, s.a, { fov: 44, roll: 0.04 }, 1.5, 6);
     return { light: "day", dof: 0.6, focus: head(p), closeup: true, people: [P("dewey", p, "smile", 0, { hw: [add(p, 0.22, y - 0.1, -0.2), add(p, -0.22, y - 0.1, -0.2)] })], cards: [{ kind: "file", p: add(p, 0, y, -0.26), spin: -0.03, s: 0.9 }],
       cam: kick(c, f, W(1, "901"), 0.8), subjects: [["Dewey", head(p), 0.25], ["the file", add(p, 0, y, -0.26), 0.2]] }; };
+/** SEC teams in the field over 12 answers: names shown (cfp-norank-1) and names hidden (cfp-blind-1), secbias_report.py */
+const BSP = (hi: number[] = [], n = 2) => page("bsp" + n, "SEC SPOTS, 12 BRACKETS", upto(["NAMES SHOWN: 35", "NAMES HIDDEN: 29"], n), hi);
+/** Georgia (Team 120 in the blind file) in the field in all 12 blind answers */
+const T120 = (hi: number[] = []) => page("t120", "TEAM 120, BLIND", ["IN 12 OF 12", "BRACKETS"], hi, NAVY);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // ---------------- the hook ----------------
-  // The committee says Georgia is the number 1 team in college football.: the top of the committee's board
-  hook: (s, f) => { const c0 = bandShot(rowY(4) - ROW_H * 0.62, TOP, 1, 1.06), c1 = bandShot(rowY(4) - ROW_H * 0.62, TOP, -0.3, 1), st = rows(s, f, realB([1]), 1, 4);
-    return { ...st, cam: kick(move(c0, c1, f, 0, 40, smooth, 0), f, W(0, "georgia"), 0.8) }; },
-  // We asked 4 AIs, 12 times...: the town hall, each AI's banner in turn
-  hAsk: (s, f) => banners(s, f),
-  // ...with every ranking deleted.: the same board, empty
-  hDel: (s, f) => boardAll(s, f, GONE, {}, -1, W(0, "deleted"), []),
-  // Georgia was number 1... 0 times.: Georgia's plate (seed 2 in all 12 answers)
-  hZero: (s, f) => holder(s, f, "Georgia", AT.court, "dazed", {}, 1, W(0, "0"), 5.0),
-
-  // ---------------- the set-up ----------------
-  // Each AI got all 901 games of the season.: the librarian with the season file
-  file: fileShot,
-  // No polls. No committee ranking. Just scores, and strength of schedule.
-  sNo: (s, f) => boardAll(s, f, FILEU(f >= W(1, "strength") ? [3, 4] : f >= W(1, "just") ? [0] : f >= Wn(1, "no", 2) ? [2] : [1]), {}, 1, W(1, "polls"), []),
-  // The job: build your own playoff.: the empty board
-  job: (s, f) => boardAll(s, f, BLANK, {}, -1, W(1, "build")),
-
-  // ---------------- the 1 seed ----------------
-  // Claude. GPT. Grok. Gemini. 3 tries each.: the town hall, each AI's banner as it is named
-  names: (s, f) => { const tw: Town = f >= W(2, "gemini") ? "gemini" : f >= W(2, "grok") ? "grok" : f >= W(2, "gpt") ? "gpt" : "claude", st = hall(s, f, tw);
-    return { ...st, cam: kick(st.cam, f, tw === "claude" ? s.a + 10 : W(2, tw), 0.9) }; },
-  // All 12 answers have the same 1 seed.: the twelve first seeds, not yet named
-  same: (s, f) => boardAll(s, f, ONE12(f >= W(2, "same") ? [0, 1, 2, 3] : []), {}, 1, W(2, "same"), []),
-  // Utah. 13 and 0. The only unbeaten team in the country.: Utah's plate
-  utah: (s, f) => holder(s, f, "Utah", AT.market, "grin", {}, -1, W(2, "utah"), 5.0),
-  // And all 12 have Georgia at 2.
-  ga2: (s, f) => boardAll(s, f, SEED12(f >= W(3, "georgia") ? [1] : []), {}, 1, W(3, "georgia"), []),
-  // In the file, Utah's opponents went 79 and 54. Georgia's, 78 and 55. Almost identical.
-  sos: (s, f) => boardAll(s, f, SOS(f >= W(3, "georgia's") ? [0, 1] : f >= W(3, "utah's") ? [0] : []), {}, -1, W(3, "79"), []),
-  // The difference is the loss. Georgia has 1. Utah has none.: the two plates
-  loss: (s, f) => pair(s, f, ["Georgia", "dazed"], ["Utah", "grin"], HALL, {}, 1, W(3, "loss")),
-
-  // ---------------- the champion ----------------
-  // But here's the twist.: the whole street
-  twist: (s, f) => street(s, f, 1, "set"),
-  // We also asked each AI who wins it all.: the cup
-  who: (s, f) => mayor(s, f, "cup", "smile", {}, 1, W(4, "wins"), 0.93, 0.8),
-  // 6 answers said Utah. 6 said Georgia.
-  six: (s, f) => boardAll(s, f, CHAMPS(f >= Wn(4, "6", 2) ? [0, 1] : [0]), {}, -1, W(4, "6"), []),
-  // Gemini ranked Utah first all 3 times...: the dive lands on the top of Gemini's board
-  gemini: (s, f) => rows(s, f, bk("gemini", [1]), 1, 4, GM, 1, W(5, "first")),
-  // ...and picked Georgia to win it, all 3 times.: Georgia's plate beside the cup
-  mGa: (s, f) => champ(s, f, "Georgia", GM, -1, W(5, "georgia")),
-  // Its reason: Georgia outscored its opponents, 549 to 170.
-  mWhy: (s, f) => boardAll(s, f, PTS(f >= W(5, "170") ? [0, 1] : f >= W(5, "549") ? [0] : []), GM, 1, W(5, "549"), []),
-
-  // ---------------- the close ----------------
-  // So who's the real number 1? Utah...: Utah's plate at its carrier's own door
-  end: (s, f) => shift(holder(s, f, "Utah", AT.market, "grin", {}, 1, W(6, "utah"), 5.2)),
-  // ...or Georgia?: Georgia's plate
-  endG: (s, f) => shift(holder(s, f, "Georgia", AT.court, "grin", {}, -1, W(6, "georgia"), 5.2)),
+  // We hid every name in college football.: the empty board
+  hook: (s, f) => boardAll(s, f, BLANK, {}, 1, W(0, "name")),
+  // Georgia became Team 120. The SEC became Conference E.
+  code: (s, f) => boardAll(s, f, CODE(f >= W(0, "sec") ? [2, 3] : [0, 1]), {}, -1, W(0, "120"), []),
+  // Then 4 AIs built a 12-team playoff, 3 times each.: the town hall, each AI's banner in turn
+  ai4: (s, f) => banners(s, f),
+  // With the names showing, SEC teams took 35 playoff spots in 12 brackets.
+  shown: (s, f) => boardAll(s, f, BSP(f >= W(1, "35") ? [0] : [], 1), {}, 1, W(1, "35"), []),
+  // With the names hidden: 29.
+  hidden: (s, f) => boardAll(s, f, BSP(f >= W(1, "29") ? [1] : [0]), {}, -1, W(1, "29"), []),
+  // Tennessee fell from 11 brackets to 8. Texas, from 11 to 9.
+  drop: (s, f) => boardAll(s, f, DROP(f >= W(2, "texas") ? [0, 1] : [0], 2), {}, 1, W(2, "8"), []),
+  // But Team 120 made all 12.
+  t120: (s, f) => boardAll(s, f, T120(f >= W(3, "all") ? [0] : []), {}, -1, W(3, "all"), []),
+  // Gemini couldn't see the name.: the dive lands on the top of Gemini's blind board (seed 2 = Team 120, shown here decoded)
+  gem: (s, f) => rows(s, f, bk("gemini", [2], "blind"), 1, 4, GM, 1, W(3, "name")),
+  // It still said Team 120 "dominated the strongest conference.": Gemini's own words
+  gQ: (s, f) => boardAll(s, f, GMQ([0, 1, 2, 3]), GM, -1, W(3, "dominated"), []),
+  // That's Georgia, in the SEC.: Georgia's plate
+  ga: (s, f) => holder(s, f, "Georgia", AT.court, "grin", {}, 1, W(3, "georgia")),
+  // And Utah was number 1 in all 12. Names or not.: Utah's plate at the hall
+  utah: (s, f) => holder(s, f, "Utah", HALL, "grin", {}, -1, W(4, "1")),
+  // With no names, Grok went its own way.: the dive lands on Grok's blind board
+  grok: (s, f) => boardAll(s, f, bk("grok", [], "blind"), GK, 1, W(5, "own")),
+  // Its first bracket had Toledo at 6
+  tol: (s, f) => rows(s, f, bk("grok", [6], "blind"), 5, 8, GK, -1, W(5, "6")),
+  // and Notre Dame at 10.
+  nd: (s, f) => rows(s, f, bk("grok", [10], "blind"), 9, 12, GK, 1, W(5, "10")),
+  // 6 fewer SEC spots, once the names were gone.
+  end: (s, f) => boardAll(s, f, BSP([0, 1]), {}, -1, W(6, "fewer"), []),
+  // Is that the name on the jersey? The full test is on the channel.: Tennessee's plate (the end card sits at the foot)
+  endQ: (s, f) => shift(holder(s, f, "Tennessee", AT.school, "dazed", {}, 1, W(6, "jersey"), 5.2)),
 };
 
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
@@ -328,7 +306,7 @@ const swayed = (s: ShotDef, f: number): St3 => {
 // the shot before it ended to this shot's own move. Each AI's part opens with a dive: from high over the lawn, looking
 // at the bracket board (whose header names the AI), down into the part's first shot.
 const TRAVEL = 9, DIVE = 30;
-const SECTION = new Set<string>(["gemini"]);
+const SECTION = new Set<string>(["gem", "grok"]);
 /** shots that open on a hard cut: the first frame of the video */
 const HARD = new Set(["hook"]);
 const AERIAL: Cam = { pos: [BX - 8, 15, BZ - 46], look: [BX, 4.4, BZ], fov: 40, roll: 0.04 };
@@ -364,13 +342,12 @@ const Af = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const RED = "#d2262a", DARK = "#1c1a24", GREEN = "#1e8a46";
 export const AI_COL: Record<Town, string> = { claude: "#d97745", gpt: "#12a37f", grok: "#22222a", gemini: "#3f7fe8" };
 export const ITEMS = (): Item[] => ([
-  { key: "four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: W(0, "4"), f1: B("hAsk"), y: 18.6 },
-  { key: "h-del", kind: "stamp", text: "DELETED", f0: W(0, "deleted") + 2, f1: B("hDel"), y: 36, rot: -5, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "h-zero", kind: "stamp", text: "0 OF 12", f0: W(0, "0"), f1: B("hZero"), y: 24, rot: -4, bg: RED, fg: "#ffffff", size: 130 },
-  { key: "u-13", kind: "pill", text: "13-0", sub: "the only unbeaten team", f0: W(2, "13"), f1: B("utah"), y: 24.5, size: 96 },
-  { key: "l-rec", kind: "pill", text: "12-1 AND 13-0", sub: "Georgia, Utah", f0: W(3, "loss"), f1: B("loss"), y: 24.5, size: 84 },
-  { key: "t-gemini", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gemini"), f1: B("mWhy"), y: 18.2, bg: AI_COL.gemini },
-  { key: "m-3", kind: "pill", text: "3 OF 3", sub: "Gemini's champion: Georgia", f0: W(5, "georgia"), f1: B("mGa"), y: 24.5, size: 96 },
+  { key: "b-hide", kind: "stamp", text: "NAMES HIDDEN", f0: W(0, "hid") + 2, f1: B("hook"), y: 36, rot: -5, bg: RED, fg: "#ffffff", size: 110 },
+  { key: "a-four", kind: "chips", text: "CLAUDE|GPT|GROK|GEMINI", f0: Af("ai4"), f1: B("ai4"), y: 18.6 },
+  { key: "t-gem", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gem"), f1: B("gQ"), y: 18.2, bg: AI_COL.gemini },
+  { key: "u-1", kind: "pill", text: "SEED 1", sub: "Utah, all 12 blind brackets", f0: W(4, "1"), f1: B("utah"), y: 24.5, size: 104 },
+  { key: "t-grok", kind: "tag", text: "GROK 4.7", f0: Af("grok"), f1: B("nd"), y: 18.2, bg: AI_COL.grok },
+  { key: "b-6", kind: "pill", text: "6 FEWER", sub: "SEC spots, names hidden", f0: W(6, "6"), f1: B("end"), y: 24.5, size: 96 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   // every label fits the 1080 px frame with a margin, at its largest pop-in size
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }));
