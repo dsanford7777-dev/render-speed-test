@@ -1,1 +1,1 @@
-{"name": "kie-ping-10", "sim": "ping", "provider": "kie", "models": ["gpt-6-1-terra", "grok-4-7", "gemini-4-hydrogen"]}
+{"name": "hunger-claude-1", "sim": "v3", "scenario": "world-hunger", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 15, "turns": 6, "seed": 7}

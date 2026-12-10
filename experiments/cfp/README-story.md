@@ -101,3 +101,15 @@ Paid (Daniel's OK first): push `bracket.json` to main, for example
 
 Results land in `experiments/runs/<name>/`: `prompt.txt`, `<model>/try-N.json` (the reply as it came, the parsed answer,
 valid or not, tokens, cost), `summary.json` (every try's ballot).
+
+## Reading it
+
+    python3 experiments/cfp/story_read.py experiments/runs/story-2026-1 > /tmp/results.md
+
+gives each AI's shown ballot (try 1, or its first valid try with a note), the tally of the shown ballots (5 points for a
+number one down to 1 for a number five), the "every valid try" counts for lines like "in 3 of 3 answers", and a list of
+what to check before quoting: numbers in a reason that are not on the sheet for that story, any `missing_story`, and the
+disclosure line if `ai_year` is picked.
+
+`story-2026/labels.json` is for the videos only and never part of the prompt: each story's label on screen and how the
+narration names it (hard names are shown, not spoken).

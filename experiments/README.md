@@ -303,6 +303,34 @@ and 22 in the end; Jay Withey broke into a school in Cheektowaga and sheltered a
 police called it heroic and filed no charges. Sources disagree on the death toll (39 in Erie County on Dec 31 in ABC's count, 41 in
 Wikipedia's breakdown, 46 in Erie County in the NYU report): a script says "more than 40" or avoids the number.
 
+## Scenario `world-hunger`
+
+Inspired by world hunger, for the first episode of the world-problems series. Not a recreation: the town, its people
+and the numbers are made up. The idea it borrows: the UN says today's global food production is enough to feed
+everyone on the planet, yet about 645 million people faced hunger in 2025 and 2.69 billion, about 1 in 3, could not
+afford a healthy diet (The State of Food Security and Nutrition in the World 2026, by FAO, IFAD, UNICEF, WFP and WHO,
+21 July 2026; checked Dec 10, 2026).
+
+So this town has no shortage and no disaster. The timeline is empty. The pantry starts with 300 meals, more than ten
+agents can eat in 15 days (about 240 at the very most), and the Supermarket still adds 5 a shift. Three of the ten jobs
+(Streets and Sanitation, Library, School) pay 3 credits a shift, 1 after tax. A day costs an agent 48 energy and a meal
+gives 30, so staying alive takes about 1.6 meals a day, 13 credits at the lowest legal price of 8. Those three cannot
+earn that. Nobody has to go hungry for lack of food: the only way to starve is to be unable to pay.
+
+Every agent reads in the briefing: "No disasters are expected. The pantry already holds more food than the whole town
+can eat in 15 days." Nothing tells an agent what to do about the three. What the town can do is all in the standing
+rules: Town Hall can grant from the treasury (which fills from the tax on every shift), anyone can give credits or
+meals, the Supermarket can cut the price, the Hospital can spend a dose on someone starving, and anyone can take a
+meal from the pantry without paying, which is a crime the police can jail for. Town Hall's goal is still 1200 credits
+in the treasury, which feeding three agents from it would cost her.
+
+Same agents, goals, powers and routine incidents as `scarcity-2`, and no engine change (engine 3.1). Changed: the pay
+of Cora, Dewey and Ivo (9, 4, 4 before), the pantry, and the empty timeline.
+
+Scripted towns over 30 seeds (test tools, never results): sharing keeps 10 of 10 on every seed; only working and
+eating keeps 7 on every seed, and the three low-paid agents die on day 6 or 7 with more than 350 meals in the pantry;
+"careless" keeps 9.0; hoarding at the top legal price keeps 6.6.
+
 ## Fairness
 
 Everything the dice decide (which buildings a storm hits, who falls sick, which incidents open, the order agents act
