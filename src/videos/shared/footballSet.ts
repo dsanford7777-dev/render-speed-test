@@ -101,6 +101,8 @@ const sky = (G: THREE.Object3D, kind: SkyKind, top: string, r: number) => {
   lid.rotation.x = Math.PI / 2; lid.position.y = 450 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** the brand spots, in the order brandPicks numbers them */
+/** the two teams the set is dressed for when it is built, and for any shot that names none */
+export const FB_START_TEAMS: [string, string] = ["Utah", "Georgia"];
 /** width of a brand on a wall panel (the panel is 5 wide). 5 fills the panel; 2.6 keeps a brand from filling the frame behind a close-up. */
 const WALL_AD = 5;
 export const BRAND_SLOTS = ["wall board, right of midfield", "wall board, midfield", "wall board, left of midfield", "billboard by the lot at the right end", "van by the near corner", "poster in the war room"] as const;
@@ -233,7 +235,7 @@ export function buildFootballSet(): FootballSet {
   const spots: BrandSpot[] = [...wallBrand, bill, vanSpot, warPoster];
   const brands = (video: string, n = 3) => { if (brandKey === video + n) return picks; brandKey = video + n; picks = brandPicks(video, spots.length, n);
     spots.forEach((s, i) => s.show(picks[i])); return picks; };
-  dress("Utah", "Georgia"); brands("", 0);
+  dress(FB_START_TEAMS[0], FB_START_TEAMS[1]); brands("", 0);
   const turf = (x: number, z: number) => (inRect(x, z, -60.5, 60.5, -22.3, 52.5) || inRect(x, z, -58.3, -39.7, -34.3, -22) || inRect(x, z, wx0 - 0.8, wx1 + 0.8, wz0 - 0.3, wz1 + 0.8) ? null : fbLandY(x, z) + 0.02);
   return { group: G, skies, turf, board, deskSign, dress, brands };
 }
