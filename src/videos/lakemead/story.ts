@@ -58,6 +58,8 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** a broken arm: the left forearm in a sling of this colour (front view) */
   sling?: string;
+  /** a bandaged hand (front view): the broken arm's hand wrapped where it comes out of the sling */
+  bandage?: "l" | "r";
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; stand?: boolean; point?: V3; sit?: boolean }; ride?: Ride };
 export type St3 = {
   light: "lake" | "late" | "today" | "cabin" | "deep" | "shallow";
@@ -261,7 +263,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   drop: (s, f) => { const u = u01(s, f), z = -900 + V_PLANE * t(f - s.a), h = 128 - 106 * smooth(u * 1.05), q = fly(z, h, -0.16 * (1 - smooth(u * 1.2)) - 0.03, 0.03 * Math.sin(u * 3)), c = planeAt(q);
     // abeam on its right and a little ahead (every flying shot keeps it flying screen left; Lake Mead review 3: head-on it broke
     // screen direction): the camera comes down less than the plane, so the bomber sinks from the sky to low over the water
-    const cp = Lk(c[0] + 92, 96 - 52 * smooth(u), c[2] + 30);
+    const cp = Lk(c[0] + 92, 134 - 92 * smooth(u), c[2] + 30); // a little above the bomber all the way: from below, its near wing hid the fuselage
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, cam: { pos: cp, look: add(c, 0, -2, 2), fov: 46, roll: 0.02 - 0.03 * u }, subjects: [["the bomber", c, 5]] }; },
   // They thought they were hundreds of feet up.: from behind the pilot's right shoulder, the two pilots side-on in their seats
   // facing the nose, hands on their wheels, the instrument panel in front of them and the glazed nose and the lake beyond
@@ -352,8 +354,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // sling, the boat's rail and the cabin with its life ring beside him and the lake beyond (Lake Mead review 3: seen from
     // straight above, the sling read as a tray and the deck as blank brown planes)
     return { light: "late", dof: 0.3, focus: add(R, 0, 0.7, 0), launch: { p: lp, yaw: Math.PI / 2 },
-      people: [P("rico", R, "smile", 0, { mode: "sit", seated: true, onBoard: true, noCast: true, sling: "#f4f1ea" })],
-      cam: mv(s, f, { pos: lw(lp, -0.6, 1.95, -1.0), look: lw(lp, -1.35, 0.95, 0.95), fov: 58, roll: 0.02 }, { pos: lw(lp, -0.62, 1.93, -0.96), look: lw(lp, -1.35, 0.95, 0.95), fov: 58, roll: -0.01 }),
+      people: [P("rico", R, "smile", 0, { mode: "sit", seated: true, onBoard: true, noCast: true, sling: "#f4f1ea", bandage: "l" })],
+      cam: mv(s, f, { pos: lw(lp, -0.6, 1.95, -1.0), look: lw(lp, -1.35, 1.06, 0.95), fov: 60, roll: 0.02 }, { pos: lw(lp, -0.62, 1.93, -0.96), look: lw(lp, -1.35, 1.06, 0.95), fov: 60, roll: -0.01 }),
       subjects: [["Rico", add(R, 0, 0.72, 0), 0.25]] }; },
   // Then it was gone for over 50 years.: the fin's tip slipping under, rings spreading on the calm water
   gone: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -6.5 - 8 * u, -0.45, 0.05, { engines: TORN, prop: 0 });
@@ -364,7 +366,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   sonar: (s, f) => { const OP = sb(-0.4, 0.06, 0.74), O2 = sb(-0.4, 0.06, -0.74), SC = sb(0.11, 1.36, 0);
     return { light: "lake", level: -3, dof: 0.3, focus: SC, sonar: { p: SB, yaw: 0 },
       people: [P("sonar1", OP, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, point: add(SC, -0.05, -0.05, 0.4) } }), P("sonar2", O2, "smile", 1, { onBoard: true, noCast: true /* its shadow read as a third person (Lake Mead review 2) */ })],
-      cam: mv(s, f, { pos: sb(-5.4, 2.0, -0.7), look: sb(-0.2, 1.15, 0.6), fov: 60, roll: 0.03 }, { pos: sb(-5.3, 1.98, -0.7), look: sb(-0.2, 1.15, 0.6), fov: 60, roll: -0.02 }), // both searchers left of the Like/Share column (Lake Mead review 3)
+      cam: mv(s, f, { pos: sb(-5.4, 2.0, -0.7), look: sb(-0.2, 1.15, 0.5), fov: 61, roll: 0.03 }, { pos: sb(-5.3, 1.98, -0.7), look: sb(-0.2, 1.15, 0.5), fov: 61, roll: -0.02 }), // both searchers left of the Like/Share column (Lake Mead review 3)
       subjects: [["the sonar screen", SC, 0.2], ["the searcher", head(OP), 0.25], ["the second searcher", head(O2), 0.25]] }; },
   // ...almost in one piece, about 280 feet down.: 2001, in the dark water, from high off its nose: the whole plane on the bed,
   // its tall fin still standing
@@ -437,7 +439,7 @@ export const ITEMS = (): Item[] => ([
   { key: "madison", kind: "pill", text: "CAPT. ROBERT MADISON", sub: "pilot", f0: W(4, "verdict"), f1: B("verdict"), y: 21, size: 70, tail: true },
   { key: "230", kind: "stamp", text: "230 MPH", f0: W(5, "230"), f1: B("speed"), y: 21.5, rot: 3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "five", kind: "pill", text: "5 MEN", sub: "2 rafts", f0: W(7, "5"), f1: B("rafts2"), y: 12, size: 90 },
-  { key: "rico", kind: "pill", text: "SGT. FRANK RICO", sub: "broken arm", f0: W(7, "one"), f1: B("arm"), y: 21, size: 76, tail: true },
+  { key: "rico", kind: "pill", text: "SGT. FRANK RICO", f0: W(7, "one"), f1: B("arm"), y: 15, size: 76, tail: true },
   { key: "50", kind: "stamp", text: "50+ YEARS", f0: W(8, "50"), f1: B("gone"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 130 },
   { key: "2001", kind: "stamp", text: "2001", f0: W(9, "2001"), f1: B("sonar"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "280", kind: "stamp", text: "280 FT DOWN", f0: W(9, "280"), f1: B("found"), y: 21.5, rot: -3, bg: BLUE, fg: "#ffffff", size: 120 },
