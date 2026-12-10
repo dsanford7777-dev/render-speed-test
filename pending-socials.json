@@ -40,5 +40,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "ioc8zkIot8U",
+    "release": "PicksByu-20261210-1601",
+    "asset": "PicksByu.mp4",
+    "publishAt": "2026-12-16T22:00:00Z",
+    "title": "3 AIs Picked the Same Score for Indiana at BYU. Not the Same Winner. #shorts",
+    "caption": "3 AIs Picked the Same Score for Indiana at BYU. Not the Same Winner.\n\nFour AI models picked the first game of the College Football Playoff, Indiana at BYU (Friday, December 18, in Provo).\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
