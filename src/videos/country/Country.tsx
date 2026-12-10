@@ -20,7 +20,7 @@ import { SPONSOR_SEG, SPONSOR_LEN } from "./story";
 
 // Sponsor spot (every new main episode gets one; ROTATION in shared/sponsors.ts), right before the scores.
 // at/len from scripts/sponsor_mix.py Country axon 9 <tempo> (also writes mix.m4a). Check the rotation log before rendering.
-const SP = sponsorBreak("axon", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN);
+const SP = sponsorBreak("healthcareready", SEG_TIMES, SPONSOR_SEG, SPONSOR_LEN);
 export const COUNTRY_FRAMES = TOTAL + SP.len;
 /** the episode on its own clock (SponsorBreak shifts it past the spot) */
 const Body: React.FC<{ kit: NonNullable<ReturnType<typeof useKit>> }> = ({ kit }) => {
