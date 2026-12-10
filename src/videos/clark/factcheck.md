@@ -43,16 +43,14 @@ entry 403) independently describes both signs at the site and the 1949 memorial.
 | 1863 | verified | 8 |
 | 1915 | verified | 9 |
 | ARROWHEAD TRAIL | verified | 12 |
-| los angeles to salt lake city | verified | 12 (HMdb 78741 / SHPO marker 168: the Arrowhead Trail ran Los Angeles to Salt Lake City) |
+| l.a. to salt lake city | verified | 12 (HMdb 78741 / SHPO marker 168: the Arrowhead Trail ran Los Angeles to Salt Lake City) |
 | 100°F+ | verified | 13 |
 | VALLEY OF FIRE | verified | 14 |
 | nevada | verified | 11, 18 |
 | JUNE 30, 1915 | verified | 17 |
-| NEW YORK VOLUNTEERS / RECRUITING OFFICE (in-world room sign; his regiment was a New York volunteer infantry regiment) | verified | 7 |
 | ENLISTMENT / NEW YORK VOLUNTEERS (in-world paper; no name, number or date beyond the claim) | verified | 7 |
 | U.S. ARMY HOSPITAL (in-world room sign for the typhoid beat; generic) | verified | 2 |
 | FEVER (the chart at the cot) | verified | 2 |
-| U.S. ARMY (in-world room sign for the discharge) | verified | 8 |
 | DISCHARGE / SGT. JOHN J. CLARK (in-world paper) | verified | 5, 8 |
 | BAKERSFIELD / SALT LAKE CITY (the route map) | verified | 9 |
 | IN MEMORY OF / SERGEANT JOHN J. CLARK (the park marker, today) | verified | 21 |

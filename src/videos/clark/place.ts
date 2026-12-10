@@ -22,9 +22,9 @@ export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
 export const WAG = { x: 0, z: 4.6 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
-export const MARK = { x: -2.4, z: 5.4, w: 1.5, h: 0.95, y: 1.05 };
+export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
 /** the park's entrance sign, far along the road */
-export const PSIGN = { x: -260, z: 6.5, w: 5.2, h: 1.3, y: 1.55 };
+export const PSIGN = { x: -260, z: 6.5, w: 3.6, h: 1.0, y: 1.3 };
 /** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
 export const DOMES: [number, number, number, number][] = [
   // behind the spot (+z), the backdrop of most shots
@@ -38,7 +38,7 @@ export const DOMES: [number, number, number, number][] = [
   [320, 60, 44, 34], [360, -60, 44, 30],
 ];
 const DOMES_FAR = (() => { const out: [number, number, number, number][] = []; let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 260 + r() * 700, x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(z) < 120 && Math.abs(x) < 450) continue; out.push([x, z, 40 + r() * 70, 25 + r() * 60]); }
+  for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 260 + r() * 700, x = Math.cos(a) * d, z = Math.sin(a) * d; const rr = 40 + r() * 70, hh = 25 + r() * 60; if ((Math.abs(z) < 120 && Math.abs(x) < 450) || Math.abs(z - ROAD.z) < rr * 1.3 + 20) continue; out.push([x, z, rr, hh]); }
   return out; })();
 /** one dome's height at (x, z): a rounded top, flaring sides, and its outline wandering in gentle lobes (no spikes) */
 const dome = (x: number, z: number, cx: number, cz: number, r: number, h: number) => {

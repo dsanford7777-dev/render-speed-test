@@ -24,7 +24,7 @@ export const ROADU = { uPaved: { value: 0 } };
  *  yellow centre line and pale shoulders */
 const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.6 * sin(rx * 0.013);
     float wob = 0.3 * (sgF(vec2(rx * 0.3, 1.7)) - 0.5) + 0.14 * (sgF(vec2(rx * 1.3, 5.2)) - 0.5);
-    float inX = step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)});
+    float inX = step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)}) * smoothstep(0.93, 0.98, normalize(vSgN).y);
     if (uPaved < 0.5) {
       float rk = (1.0 - smoothstep(${(ROAD.hw - 0.8).toFixed(2)}, ${(ROAD.hw + 0.9).toFixed(2)}, abs(rz) + wob)) * inX;
       vec3 dirt = ${lin("#c8a27c")} * (1.0 + 0.08 * (sgF(vSgP.xz * 0.9) - 0.5));

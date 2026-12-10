@@ -14,7 +14,7 @@
 | 10 | desert | 722-772 | 0:24.1-0:25.8 | moves, whip | His way crossed the Nevada desert. |
 | 11 | road | 773-862 | 0:25.8-0:28.8 | moves | A rough dirt road ran through the red rocks there, part of the Arrowhead Trail. |
 | 12 | heat | 863-951 | 0:28.8-0:31.7 | moves, whip | Summer highs there usually pass 100 degrees. |
-| 13 | valley | 952-1016 | 0:31.7-0:33.9 | moves | In what is now Valley of Fire, he stopped. |
+| 13 | valley | 952-1016 | 0:31.7-0:33.9 | still | In what is now Valley of Fire, he stopped. |
 | 14 | tie | 1017-1064 | 0:33.9-0:35.5 | moves | He tied his horse to the back of the wagon and |
 | 15 | wander | 1065-1126 | 0:35.5-0:37.6 | moves | wandered off, possibly looking for water. |
 | 16 | shade | 1127-1206 | 0:37.6-0:40.2 | moves | Eventually, he crawled under the buckboard, into its shade, |
