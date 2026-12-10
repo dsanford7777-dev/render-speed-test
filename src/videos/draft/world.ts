@@ -88,6 +88,7 @@ export class DraftWorld {
   private grass: Grass; private cards: Record<string, CardPool> = {};
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
   private faceKey = { board: "", desk: "" };
+  private emptyBoard: THREE.Texture | null | undefined = undefined;
   private labels: QaLabel[]; private echoes: Map<string, string>; private ray = new THREE.Raycaster();
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
 
@@ -129,7 +130,11 @@ export class DraftWorld {
     S.skies.day.visible = light === "day"; S.skies.storm.visible = light === "storm"; S.skies.dusk.visible = light === "dusk"; this.grass.update(cam);
     if (st.teams) S.dress(st.teams[0], st.teams[1]);
     S.brands(st.brandsFor ?? "", st.brandsFor ? st.brandCount ?? 3 : 0);
+    // a shot without a board shows the board EMPTY: left as it was, it kept the last shot's face, which a still drawn on
+    // its own (and the first shot of every render chunk) does not have, so the render and the stills disagreed
+    if (this.emptyBoard === undefined) this.emptyBoard = S.board.map;
     if (st.board && this.faceKey.board !== st.board.key) { this.faceKey.board = st.board.key; S.board.map = st.board.tex(); S.board.needsUpdate = true; }
+    else if (!st.board && this.faceKey.board !== "") { this.faceKey.board = ""; S.board.map = this.emptyBoard; S.board.needsUpdate = true; }
     if (st.desk && this.faceKey.desk !== st.desk.key) { this.faceKey.desk = st.desk.key; S.deskSign.map = st.desk.tex(); S.deskSign.needsUpdate = true; }
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
