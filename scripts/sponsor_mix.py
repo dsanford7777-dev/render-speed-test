@@ -5,13 +5,13 @@ Usage: python3 scripts/sponsor_mix.py <Composition> <sponsor id> <segment> <temp
            is read at the same speed as the narration
 Reads public/<comp>/voice.mp3 and public/sponsors/<id>/line.mp3 (the raw ElevenLabs take) and writes
 public/<comp>/mix.m4a: the voice up to the spot, the line (pauses tightened, sped up and loudness-matched the same
-way align.yml treats a voice) starting 6 frames into the spot with 1.4 s of quiet after it (the board stays up to be scanned), then the rest of the
+way align.yml treats a voice) starting 3 frames into the spot with 0.25 s after it, so the narration runs straight on into the reveal, then the rest of the
 voice. render.yml muxes mix.m4a in place of voice.mp3 when it exists.
 Prints `at len`: put them in the composition as sponsorBreak("<id>", SEG_TIMES, <segment>, <len>) (at is computed
 there the same way). Run again whenever align rewrites SEG_TIMES. Needs ffmpeg."""
 import json, math, pathlib, re, subprocess, sys, tempfile
 comp, sid, k, tempo = sys.argv[1].lower(), sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
-FPS, LEAD, TAIL = 30, 6, 1.4   # 1.4 s of board after the line, time to scan the QR code
+FPS, LEAD, TAIL = 30, 3, 0.25   # LEAD = LINE_LEAD in sponsors.ts; no dead pause after the line (Daniel, Dec 10)
 tl = (pathlib.Path("src/videos") / comp / "timeline.ts").read_text()
 seg = json.loads(re.search(r"export const SEG_TIMES: \[number, number\]\[\] = (\[.*?\]);", tl, re.S).group(1))
 if not 1 <= k < len(seg):
