@@ -1,0 +1,2295 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=December 2023}}
+{{Use American English|date=January 2026}}
+{{Infobox college sports team season
+| year = 2024
+| team = Notre Dame Fighting Irish
+| sport = football
+| image = Notre Dame Fighting Irish logo.svg
+| image_size = 150
+| conference = Independent
+| CoachRank = 2
+| APRank = 2
+| record = 14–2 
+| head_coach = [[Marcus Freeman]]
+| hc_year = 3rd
+| off_coach = [[Mike Denbrock]]
+| oc_year = 1st in current stint, 2nd overall
+| off_scheme = [[Multiple offense|Multiple]]
+| def_coach = [[Al Golden]]
+| dc_year = 3rd
+| def_scheme = [[4–3 defense|4–3]]
+| stadium = [[Notre Dame Stadium]]
+| mvp = [[Riley Leonard]]
+| captain = [[Jack Kiser]]
+| captain2 = [[Riley Leonard]]
+| captain3 = [[Rylie Mills]]
+| captain4 = [[Benjamin Morrison]]
+| captain5 = [[Xavier Watts]]
+| champion = Sugar Bowl champion<br>Orange Bowl champion
+| bowl = {{ubl
+ | [[2024–25 College Football Playoff#Indiana at Notre Dame|CFP First Round]],
+ |  {{Tooltip|W|Won}} 27–17 vs. [[2024 Indiana Hoosiers football team|Indiana]]
+ | [[2025 Sugar Bowl|Sugar Bowl (CFP Quarterfinal)]],
+ |  {{Tooltip|W|Won}} 23–10 vs. [[2024 Georgia Bulldogs football team|Georgia]]
+ | [[2025 Orange Bowl|Orange Bowl (CFP Semifinal)]],
+ |  {{Tooltip|W|Won}} 27–24 vs. [[2024 Penn State Nittany Lions football team|Penn State]]
+ | [[2025 College Football Playoff National Championship|CFP National Championship]],
+ |  {{Tooltip|L|Lost}} 23–34 vs. [[2024 Ohio State Buckeyes football team|Ohio State]] 
+ }}
+| bowl_result =<!--embedded above-->
+| uniform = [[File:Notre dame football uniforms.png|200px]]
+}}
+{{2024 NCAA Division I FBS independents football records}}
+The '''2024 Notre Dame Fighting Irish football team''' was an [[American football]] team that represented the [[University of Notre Dame]] as an [[Independent (college sports)|independent]] during the [[2024 NCAA Division I FBS football season]]. In their third year under head coach [[Marcus Freeman]], the team compiled a 14–2 record, outscored opponents by a total of 578 to 248, and were ranked No. 2 in the final [[AP poll|AP]] and [[Coaches Poll]]s, which was the highest finish for the Irish since [[1993 Notre Dame Fighting Irish football team|1993]]. The Irish lost in week 2 to [[2024 Northern Illinois Huskies football team|Northern Illinois]] and proceeded to win their next 13 games, including regular-season wins over No 15 [[2024 Louisville Cardinals football team|Louisville]], No. 24 [[2024 Navy Midshipmen football team|Navy]], and No. 18 [[2024 Army Black Knights football team|Army]]. They advanced to the [[College Football Playoff]] where they defeated No. 9 [[2024 Indiana Hoosiers football team|Indiana Hoosiers]] in the first round, No. 2 [[2024 Georgia Bulldogs football team|Georgia]] in the [[2025 Sugar Bowl|Sugar Bowl]] (CFP Quarterfinal), and No. 4 [[2024 Penn State Nittany Lions football team|Penn State]] in the [[2025 Orange Bowl|Orange Bowl]] (CFP Semifinal), and lost to No. 6 [[2024 Ohio State Buckeyes football team|Ohio State]] in the national championship game.<ref name=sr>{{cite web|title=2024 Notre Dame Fighting Irish Schedule and Results|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 15, 2026|url=https://www.sports-reference.com/cfb/schools/notre-dame/2024-schedule.html}}</ref> The Irish won a school-record seven games against teams that were ranked in the AP poll.
+
+Quarterback [[Riley Leonard]] passed for 2,861 passing yards and 21 touchdowns, rushed for 906 yards and 17 touchdowns, and was selected as the team's most valuable player. The team's other statistical leaders included running back [[Jeremiyah Love]] (1,125 yards, 116 point scored), wide receiver [[Jaden Greathouse]] (592 receiving yards), and linebacker [[Jack Kiser]] (90 total tackles).<ref name=stat>{{cite web|title=2024 Notre Dame Fighting Irish Stats|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 15, 2026|url=https://www.sports-reference.com/cfb/schools/notre-dame/2024.html}}</ref> In addition, safety [[Xavier Watts]] tallied 82 total tackles and six interceptions and was a consensus first-team pick on the [[2024 All-America college football team]].<ref>{{cite web|title=Notre Dame safety Xavier Watts becomes two-time consensus All-American|author=Geoffrey Clark|publisher=Fighting Irish Wire|date=December 19, 2024|url=https://fightingirishwire.usatoday.com/story/sports/college/fighting-irish/football/2024/12/19/notre-dame-safety-xavier-watts-consensus-all-american-ncaa-football/77090739007/}}</ref>
+
+The team played its home games at [[Notre Dame Stadium]] in [[Notre Dame, Indiana]].
+
+==Offseason==
+===Coaching changes===
+[[File:2025-0118 Mike Denbrock.jpg|thumb|right|[[Mike Denbrock]] was hired as the new offensive coordinator before the season.]]
+The following coaches left the program:
+* [[Offensive coordinator]] and [[tight end]]s coach [[Gerad Parker]] left for the [[head coach#American football|head coach]] position with [[Troy Trojans football|Troy]].
+* [[Defensive back]]s and [[safety (gridiron football position)|safeties]] coach [[Chris O'Leary (American football)|Chris O'Leary]] left for the [[safety (gridiron football position)|safeties]] coach position with the [[Los Angeles Chargers]] of the [[National Football League|NFL]].
+* [[Wide receiver]]s coach [[Chansi Stuckey]] was not retained.
+
+The following coaches were hired:
+* [[Mike Denbrock]] was hired from [[LSU Tigers football|LSU]] to be the [[offensive coordinator]] and [[tight end]]s coach.
+* [[Mike Brown (wide receiver)|Mike Brown]] was hired from [[Wisconsin Badgers football|Wisconsin]] to be the [[wide receiver]]s coach.
+* Loren Landow was hired to be the director of football performance. The position has been vacant since Matt Balis resigned prior to the [[2023 Notre Dame Fighting Irish football team|2023 season]].
+
+The following coaches were promoted:
+* [[Special teams]] coordinator Marty Biagi was promoted to [[special teams]] coordinator and assistant [[defensive back]]s coach.
+* [[Running back]]s coach and run game coordinator [[Deland McCullough]] was promoted to associate head coach and [[running back]]s coach.
+* [[Graduate assistant]] [[Max Bullough]] was promoted to [[linebacker]]s coach.
+* [[Cornerback]]s coach and defensive pass game coordinator [[Mike Mickens]] was promoted to [[defensive back]]s coach and defensive pass game coordinator.
+
+The following coaches were demoted:
+* [[Defensive coordinator]] and [[linebacker]]s coach [[Al Golden]] was demoted to [[defensive coordinator]].
+
+===Departures===
+====NFL====
+{{Main|2024 NFL draft}}
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|border=2|team=Notre Dame Fighting Irish|Player|Position|Team|Round|Pick|Notes}}
+|-
+| [[Joe Alt]] || OL || [[Los Angeles Chargers]] || 1 || 5 || Forewent 1 year of remaining eligibility
+|-
+| [[Blake Fisher]] || OL || [[Houston Texans]] || 2 || 59 || Forewent 2 years of remaining eligibility
+|-
+| [[Marist Liufau]] || LB || [[Dallas Cowboys]] || 3 || 87 || Forewent 1 year of remaining eligibility
+|-
+| [[Cam Hart]] || CB || [[Los Angeles Chargers]] || 5 || 140 || Forewent 1 year of remaining eligibility
+|-
+| [[JD Bertrand]] || LB || [[Atlanta Falcons]] || 5 || 143 || Forewent 1 year of remaining eligibility
+|-
+| [[Audric Estimé]] || RB || [[Denver Broncos]] || 5 || 147 || Forewent 1 year of remaining eligibility
+|-
+| [[Javontae Jean-Baptiste]] || DL || [[Washington Commanders]] || 7 || 222 || 
+|-
+| [[Thomas Harper (American football)|Thomas Harper]] || S || [[Los Angeles Chargers]] || colspan="2" | Undrafted free agent || 
+|-
+| [[Sam Hartman]] || QB || [[Washington Commanders]] || colspan="2" | Undrafted free agent || 
+|-
+| [[Spencer Shrader]] || K || [[Indianapolis Colts]] || colspan="2" | Undrafted free agent || 
+|-
+| [[Michael Vinson]] || LS || [[Indianapolis Colts]] || colspan="2" | Rookie minicamp invite || 
+|-
+|}
+
+====UFL====
+{{Main|2024 UFL draft}}
+{| class="wikitable"
+|-
+{{CollegePrimaryHeader|border=2|team=Notre Dame Fighting Irish|Player|Position|Team|Round|Pick}}
+|-
+| [[Sam Hartman]] || QB || [[Birmingham Stallions (2022)|Birmingham Stallions]] || 9 || 72
+|-
+|}
+
+====Transfers out====
+* CB Ryan Barnes transferred to [[UMass Minutemen football|UMass]].
+* CB Micah Bell transferred to [[Vanderbilt Commodores football|Vanderbilt]].
+* OL Michael Carmody transferred to [[UCLA Bruins football|UCLA]].
+* S Antonio Carter II transferred to [[Jacksonville State Gamecocks football|Jacksonville State]].
+* OL [[Zeke Correll]] transferred to [[NC State Wolfpack football|NC State]].
+* WR [[Rico Flores Jr.]] transferred to [[UCLA Bruins football|UCLA]].
+* S Ramon Henderson transferred to [[UCLA Bruins football|UCLA]].
+* WR Braylon James transferred to [[TCU Horned Frogs football|TCU]].
+* DL Aidan Keanaaina transferred to [[California Golden Bears football|California]].
+* CB [[Clarence Lewis (American football)|Clarence Lewis]] transferred to [[Syracuse Orange football|Syracuse]].
+* P Bryce McFerson transferred to [[Maryland Terrapins football|Maryland]].
+* WR Tobias Merriweather transferred to [[California Golden Bears football|California]].
+* OL Quinn Murphy transferred to [[Western Michigan Broncos football|Western Michigan]]; previously walk-on.
+* DL NaNa Osafo-Mensah transferred to [[TCU Horned Frogs football|TCU]].
+* TE [[Holden Staes]] transferred to [[Tennessee Volunteers football|Tennessee]].
+* OL Joey Tanona transferred to [[Purdue Boilermakers football|Purdue]]; previously medically retired.
+* WR [[Chris Tyree]] transferred to [[Virginia Cavaliers football|Virginia]].
+* RB Skip Velotta transferred to [[LSU Tigers football|LSU]]; previously walk-on.
+* LB Nolan Ziegler transferred to [[Central Michigan Chippewas football|Central Michigan]].
+
+====Retirements====
+* RB Sam Assaf
+* DL Cole Aubrey
+* S DJ Brown
+* WR Henry Cook
+* WR Chase Dixon
+* P [[Bryan Dowd]]
+* WR Griffin Eifert
+* DL Tyson Ford (medically retired)
+* DL Aiden Gobaira (medically retired)
+* RB Chase Ketterer
+* P Ben Krimm
+* OL Andrew Kristofic
+* WR Matt Salerno
+* TE Hakim Sanfo
+* S Eddie Scheidler
+* OL Brennan Wicks
+
+===Additions===
+====Transfers in====
+[[File:2025-0118 Riley Leonard.jpg|thumb|Quarterback Riley Leonard transferred in from Duke.]]
+[[File:2025-0118 Mitch Jeter.jpg|thumb|Placekicker Mitch Jeter transferred in from South Carolina]]
+* S [[Jordan Clark (American football)|Jordan Clark]] transferred in from [[Arizona State Sun Devils football|Arizona State]].
+* WR [[Beaux Collins]] transferred in from [[Clemson Tigers football|Clemson]].
+* WR [[Jayden Harrison]] transferred in from [[Marshall Thundering Herd football|Marshall]].
+* S [[Rod Heard II]] transferred in from [[Northwestern Wildcats football|Northwestern]].
+* K Mitch Jeter transferred in from [[South Carolina Gamecocks football|South Carolina]].
+* QB [[Riley Leonard]] transferred in from [[Duke Blue Devils football|Duke]].
+* WR [[Kris Mitchell]] transferred in from [[FIU Panthers football|FIU]].
+* DL [[RJ Oben]] transferred in from [[Duke Blue Devils football|Duke]].
+* P James Rendell transferred in from [[Royal Melbourne Institute of Technology|RMIT]].<ref>{{Cite web|url=https://www.on3.com/teams/notre-dame-fighting-irish/news/australian-punter-james-rendell-commits-to-notre-dame-football/|title=Australian punter James Rendell commits to Notre Dame football|first=Jack|last=Soble|date=May 1, 2024|website=On3}}</ref>
+
+====Walk-on transfers in====
+* DL Quentin Autry transferred in from [[Columbia Lions football|Columbia]].
+* P William Bartel transferred in from [[Villanova Wildcats football|Villanova]].
+* WR [[Tyler Buchner]] transferred in from [[Alabama Crimson Tide football|Alabama]].
+* P/K Eric Goins transferred in from [[The Citadel Bulldogs football|The Citadel]].
+* CB [[Max Hurleman]] transferred in from [[Colgate Raiders football|Colgate]].
+* RB Jake Tafelski transferred in from [[Central Michigan Chippewas football|Central Michigan]].
+
+====Recruiting====
+<ref name="g549">{{cite web | last=Driskell | first=Bryan | title=Notre Dame Signs An Outstanding 2024 Recruiting Class | website=SI.com | date=2023-12-20 | url=https://www.si.com/college/notredame/football/notre-dame-football-signs-an-outstanding-2024-recruiting-class | access-date=2024-12-27}}</ref>
+
+{{College athlete recruit start|40=No|collapse=yes|year=2024}}
+{{College athlete recruit entry
+| recruit      = Taebron Bennie-Powell
+| position     = S
+| hometown     = [[Cincinnati|Cincinnati, OH]]
+| highschool   = [[Lakota West High School|Lakota West]]
+| feet         = 6
+| inches       = 1
+| weight       = 177
+| 40           = 
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 77
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[CJ Carr]]
+| position     = QB
+| hometown     = [[Saline, Michigan|Saline, MI]]
+| highschool   = [[Saline High School (Michigan)|Saline]]
+| feet         = 6
+| inches       = 3
+| weight       = 210
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Micah Gilbert]]
+| position     = WR
+| hometown     = [[Charlotte, North Carolina|Charlotte, NC]]
+| highschool   = [[Charlotte Christian School|Charlotte Christian]]
+| feet         = 6
+| inches       = 2
+| weight       = 208
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Karson Hobbs
+| position     = CB
+| hometown     = [[Cincinnati|Cincinnati, OH]]
+| highschool   = [[Moeller High School|Archbishop Moeller]]
+| feet         = 6
+| inches       = 1
+| weight       = 184
+| 40           = 
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Brauntae Johnson|Tae Johnson]]
+| position     = S
+| hometown     = [[Fort Wayne, Indiana|Fort Wayne, IN]]
+| highschool   = [[North Side High School (Fort Wayne, Indiana)|North Side]]
+| feet         = 6
+| inches       = 2
+| weight       = 175
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Peter Jones
+| position     = OL
+| hometown     = [[Coatesville, Pennsylvania|Coatesville, PA]]
+| highschool   = [[Malvern Preparatory School|Malvern Prep]]
+| feet         = 6
+| inches       = 5
+| weight       = 310
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Bodie Kahoun
+| position     = LB
+| hometown     = [[Roanoke, Virginia|Roanoke, VA]]
+| highschool   = [[Patrick Henry High School (Roanoke, Virginia)|Patrick Henry]]
+| feet         = 6
+| inches       = 3
+| weight       = 221
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Anthonie Knapp]]
+| position     = OL
+| hometown     = [[Roswell, Georgia|Roswell, GA]]
+| highschool   = [[Roswell High School (Georgia)|Roswell]]
+| feet         = 6
+| inches       = 4
+| weight       = 291
+| 40           = 
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Guerby Lambert]]
+| position     = OL
+| hometown     = [[Boston|Boston, MA]]
+| highschool   = [[Catholic Memorial School|Catholic Memorial]]
+| feet         = 6
+| inches       = 7
+| weight       = 318
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 85
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Jack Larsen
+| position     = TE
+| hometown     = [[Charlotte, North Carolina|Charlotte, NC]]
+| highschool   = [[Charlotte Catholic High School|Charlotte Catholic]]
+| feet         = 6
+| inches       = 3
+| weight       = 246
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Leonard Moore (American football)|Leonard Moore]]
+| position     = CB
+| hometown     = [[Round Rock, Texas|Round Rock, TX]]
+| highschool   = [[Round Rock High School|Round Rock]]
+| feet         = 6
+| inches       = 1
+| weight       = 187
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Cole Mullins
+| position     = DL
+| hometown     = [[Hoschton, Georgia|Hoschton, GA]]
+| highschool   = [[Mill Creek High School|Mill Creek]]
+| feet         = 6
+| inches       = 4
+| weight       = 259
+| 40           = 
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Styles Prescod
+| position     = OL
+| hometown     = [[Fishers, Indiana|Fishers, IN]]
+| highschool   = [[Hamilton Southeastern High School|Hamilton Southeastern]]
+| feet         = 6
+| inches       = 6
+| weight       = 293
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Teddy Rezac
+| position     = LB
+| hometown     = [[Omaha, Nebraska|Omaha, NE]]
+| highschool   = [[Westside High School (Omaha)|Westside]]
+| feet         = 6
+| inches       = 3
+| weight       = 199
+| 40           = 
+| rivals stars = 3
+| 247 stars    = 3
+| espn grade   = 77
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Logan Saldate
+| position     = WR
+| hometown     = [[Gilroy, California|Gilroy, CA]]
+| highschool   = [[Palma School|Palma]]
+| feet         = 5
+| inches       = 11
+| weight       = 187
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 77
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Sean Sevillano Jr.
+| position     = DL
+| hometown     = [[Clearwater, Florida|Clearwater, FL]]
+| highschool   = [[Clearwater Academy International]]
+| feet         = 6
+| inches       = 1
+| weight       = 320
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 78
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Loghan Thomas
+| position     = DL
+| hometown     = [[Katy, Texas|Katy, TX]]
+| highschool   = [[St. Edward High School (Ohio)|St. Edward (Ohio)]]
+| feet         = 6
+| inches       = 4
+| weight       = 224
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 81
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Kennedy Urlacher]]
+| position     = S
+| hometown     = [[Chandler, Arizona|Chandler, AZ]]
+| highschool   = [[Chandler High School (Arizona)|Chandler High]]
+| feet         = 5
+| inches       = 11
+| weight       = 196
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 3
+| espn grade   = 76
+| espn stars   = 3
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Kyngstonn Viliamu-Asa]]
+| position     = LB
+| hometown     = [[Inland Empire|Inland Empire, CA]]
+| highschool   = [[St. John Bosco High School|St. John Bosco]]
+| feet         = 6
+| inches       = 3
+| weight       = 240
+| 40           = 
+| rivals stars = 5
+| 247 stars    = 4
+| espn grade   = 84
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Aneyas Williams]]
+| position     = RB
+| hometown     = [[Hannibal, Missouri|Hannibal, MO]]
+| highschool   = [[Hannibal High School (Missouri)|Hannibal]]
+| feet         = 5
+| inches       = 10
+| weight       = 200
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 80
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Cam Williams
+| position     = WR
+| hometown     = [[Glen Ellyn, Illinois|Glen Ellyn, IL]]
+| highschool   = [[Glenbard South High School|Glenbard South]]
+| feet         = 6
+| inches       = 2
+| weight       = 199
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 86
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = [[Bryce Young (defensive end)|Bryce Young]]
+| position     = DL
+| hometown     = [[Charlotte, North Carolina|Charlotte, NC]]
+| highschool   = [[Charlotte Christian School|Charlotte Christian]]
+| feet         = 6
+| inches       = 7
+| weight       = 258
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 5
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit entry
+| recruit      = Kedren Young
+| position     = RB
+| hometown     = [[Lufkin, Texas|Lufkin, TX]]
+| highschool   = [[Lufkin High School|Lufkin]]
+| feet         = 6
+| inches       = 0
+| weight       = 229
+| 40           = 
+| rivals stars = 4
+| 247 stars    = 4
+| espn grade   = 82
+| espn stars   = 4
+| grayshirt    = 
+}}
+{{College athlete recruit end
+| year             = 2024
+| rivals ref title = Rivals commits
+| 247 ref title    = 247Sports commits
+| espn ref title   = ESPN commits
+| rivals school    = notredame
+| 247 school       = notredame
+| espn schoolid    = 87
+| rivals overall   = 9
+| 247 overall      = 8
+| espn overall     = 
+| accessdate       = December 27, 2023
+}}
+{{clear}}
+
+====New walk-ons====
+* OL Max Anderson
+* CB Mickey Brown
+* CB Charles Du
+* WR Matt Jeffery (on [[Notre Dame Fighting Irish men's lacrosse|lacrosse]] scholarship)
+* LB Tommy Powlus
+* QB Anthony Rezac
+* WR Xavier Southall
+* LS Joseph Vinci
+* OL Robbie Wollan
+
+====Other====
+* LB Kahanu Kia returned from [[Mormon missionary]].<ref>{{Cite web|url=https://www.onefootdown.com/2022/1/10/22876990/notre-dame-football-irish-de-kahanu-kia-is-leaving-notre-dame-for-mission-trip-lds-mormon-news-nd|title=Notre Dame DE Kahanu Kia is leaving Notre Dame for mission trip|first=Joshua|last=Vowles|date=January 10, 2022|website=One Foot Down}}</ref><ref>{{Cite magazine|url=https://www.si.com/college/notredame/football/notre-dame-football-kahanu-kia-is-on-his-way-back-stires|title=Kahanu Kia Is On His Way Back To Notre Dame Defense|first=Sean|last=Stires|date=December 18, 2023|magazine=Sports Illustrated}}</ref>
+
+===Changes===
+* Marty Auer switched positions from S to CB.
+* Dylan Devezin switched positions from QB to RB.
+* Justin Fisher switched positions from TE to RB.
+* Kahanu Kia switched positions from DL to LB.
+* Chris Salerno switched positions from P to K.
+* S [[Luke Talich]] earned scholarship on March 7; previously [[walk-on (sports)|walk-on]].<ref>{{Cite web|url=https://www.on3.com/teams/notre-dame-fighting-irish/news/notre-dame-puts-walk-on-safety-luke-talich-on-scholarship/|title=Notre Dame puts walk-on safety Luke Talich on scholarship|first=Jack|last=Soble|date=March 7, 2024|website=On3}}</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2024
+| rankdivision = NCAA Division I FBS
+| poll = [[2024 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2024 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after November 5) - Released prior to game
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = August 31
+| time = 7:30 p.m.
+| w/l = w
+| away = y
+| rank = 7
+| opponent = [[2024 Texas A&M Aggies football team|Texas A&M]]
+| opprank = 20
+| site_stadium = [[Kyle Field]]
+| site_cityst = [[College Station, Texas|College Station, TX]]
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = [[Saturday Night Football|ABC]]
+| score = 23–13
+| attend = 107,315
+}}
+|{{CFB schedule entry
+| date = September 7
+| time = 3:30 p.m.
+| w/l = l
+| rank = 5
+| opponent = [[2024 Northern Illinois Huskies football team|Northern Illinois]]
+| site_stadium = [[Notre Dame Stadium]]
+| site_cityst = [[Notre Dame, IN]]
+| tv = [[Notre Dame Football on NBC|NBC]]
+| score = 14–16
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = September 14
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| rank = 18
+| opponent = [[2024 Purdue Boilermakers football team|Purdue]]
+| site_stadium = [[Ross–Ade Stadium]]
+| site_cityst = [[West Lafayette, Indiana|West Lafayette, IN]]
+| gamename = [[Notre Dame–Purdue football rivalry|rivalry]]
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 66–7
+| attend = 61,441
+}}
+|{{CFB schedule entry
+| date = September 21
+| time = 3:30 p.m.
+| w/l = w
+| rank = 17
+| opponent = [[2024 Miami RedHawks football team|Miami (OH)]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| tv = NBC
+| score = 28–3
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = September 28
+| time = 3:30 p.m.
+| w/l = w
+| rank = 16
+| opponent = [[2024 Louisville Cardinals football team|Louisville]]
+| opprank = 15
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| tv = [[Peacock (streaming service)|Peacock]]
+| score = 31–24
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = October 12
+| time = 3:30 p.m.
+| w/l = W
+| rank = T–11
+| opponent = [[2024 Stanford Cardinal football team|Stanford]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[Notre Dame–Stanford football rivalry|rivalry]]
+| tv = NBC/[[CNBC]]{{efn|Game was moved to CNBC due to overrun into Big Ten Saturday Night after it was delayed due to [[Lightning strike|lightning]] in the area.}}
+| score = 49–7
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = October 19
+| time = 3:30 p.m.
+| w/l = w
+| neutral = y
+| rank = 12
+| opponent = [[2024 Georgia Tech Yellow Jackets football team|Georgia Tech]]
+| site_stadium = [[Mercedes-Benz Stadium]]
+| site_cityst = [[Atlanta|Atlanta, GA]]
+| gamename = [[Notre Dame Fighting Irish football rivalries#Georgia Tech|rivalry]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 31–13
+| attend = 59,021
+}}
+|{{CFB schedule entry
+| date = October 26
+| time = 12:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 12
+| opponent = [[2024 Navy Midshipmen football team|Navy]]
+| opprank = 24
+| site_stadium = [[MetLife Stadium]]
+| site_cityst = [[East Rutherford, New Jersey|East Rutherford, NJ]]
+| gamename = [[Navy–Notre Dame football rivalry|rivalry]]
+| tv = ABC
+| score = 51–14
+| attend = 76,112
+}}
+|{{CFB schedule entry
+| date = November 9
+| time = 7:30 p.m.
+| w/l = w
+| rank = 10
+| opponent = [[2024 Florida State Seminoles football team|Florida State]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[Notre Dame Fighting Irish football rivalries#Florida State|rivalry]]
+| tv = NBC 
+| score = 52–3
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = November 16
+| time = 3:30 p.m.
+| w/l = w
+| rank = 8
+| opponent = [[2024 Virginia Cavaliers football team|Virginia]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| tv = NBC 
+| score = 35–14
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = November 23
+| time = 7:00 p.m.
+| w/l = w
+| neutral = y
+| rank = 6
+| opponent = [[2024 Army Black Knights football team|Army]]
+| opprank = 19
+| site_stadium = [[Yankee Stadium]]
+| site_cityst = [[The Bronx|Bronx, NY]]
+| gamename = [[Notre Dame Fighting Irish football#Shamrock Series|Shamrock Series]], [[Army–Notre Dame football rivalry|rivalry]]
+| tv = NBC 
+| score = 49–14
+| attend = 47,342
+}}
+|{{CFB schedule entry
+| date = November 30
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| rank = 5
+| opponent = [[2024 USC Trojans football team|USC]]
+| opprank = 
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles|Los Angeles, CA]]
+| gamename = [[Notre Dame–USC football rivalry|rivalry]]
+| tv = CBS
+| score = 49–35
+| attend = 73,241
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|December 20, 2024}}
+| time = 8:00 p.m.
+| w/l =w
+| seed = 7
+| rank = 5
+| opponent = [[2024 Indiana Hoosiers football team|Indiana]]
+| oppseed = 10
+| opprank = 8
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[2024-25 College Football Playoff#Indiana at Notre Dame|CFP First Round]], ''College GameDay''
+| tv = [[ESPN College Football|ESPN]]/[[College Football on ABC|ABC]]
+| score =27–17
+| attend = 77,622
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 2, 2025|Thursday}}{{efn|The Sugar Bowl was originally scheduled for January 1, but was postponed a day later due to the [[2025 New Orleans truck attack|terrorist attack]] that took place early that morning in the nearby [[French Quarter]].<ref name="Schlabach">{{Cite web |last=Schlabach |first=Mark |author-link=Mark Schlabach |date=January 1, 2025 |title=Sugar Bowl postponed to Thursday after New Orleans truck attack |url=https://www.espn.com/college-football/story/_/id/43250113/sources-sugar-bowl-postponed-new-orleans-truck-attack |access-date=January 1, 2025 |website=ESPN.com |agency=Associated Press}}</ref>}}
+| time = 4:00 p.m.
+| neutral = y
+| w/l = w
+| seed = 7
+| rank = 5
+| opponent = [[2024 Georgia Bulldogs football team|Georgia]]
+| oppseed = 2
+| opprank = 2
+| site_stadium = [[Caesars Superdome]]
+| site_cityst = [[New Orleans|New Orleans, LA]]
+| gamename = [[2025 Sugar Bowl|Sugar Bowl–CFP Quarterfinal]]
+| tv = ESPN
+| score = 23–10
+| attend = 57,267
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 9, 2025|Thursday}}
+| time = 7:30 p.m.
+| neutral = y
+| w/l = w
+| seed = 7
+| rank = 5
+| opponent = [[2024 Penn State Nittany Lions football team|Penn State]]
+| oppseed = 6
+| opprank = 4
+| site_stadium = [[Hard Rock Stadium]]
+| site_cityst = [[Miami|Miami, FL]]
+| gamename = [[2025 Orange Bowl|Orange Bowl–CFP Semifinal]], [[Notre Dame Fighting Irish football rivalries#Penn State|rivalry]], ''College GameDay''
+| tv = ESPN
+| score = 27–24
+| attend = 66,881
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 20, 2025|Monday}}
+| time = 7:30 p.m.
+| neutral = y
+| w/l = l
+| seed = 7
+| rank = 5
+| opponent = [[2024 Ohio State Buckeyes football team|Ohio State]]
+| oppseed = 8
+| opprank = 6
+| site_stadium = Mercedes-Benz Stadium
+| site_cityst = Atlanta, GA
+| gamename = [[2025 College Football Playoff National Championship|CFP National Championship]]
+| tv = ESPN
+| score = 23–34
+| attend = 77,660
+}}
+| seasonsource = <ref>{{Cite web |title=Football |url=https://fightingirish.com/sports/football/schedule/ |access-date=2024-09-18 |website=Notre Dame Fighting Irish - Official Athletics Website |language=en-US}}</ref>
+}}
+{{notelist}}
+
+==Rankings==
+{{Further|2024 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2024}}
+| finalpollweek   = 16
+| cfpfirstweek    = 10
+| AP_pre          = 7
+| coaches_pre     = 7
+| AP_1            = 5
+| coaches_1       = 7
+| AP_2            = 18
+| coaches_2       = 19
+| AP_3            = 17
+| coaches_3       = 18
+| AP_4            = 16
+| coaches_4       = 14
+| AP_5            = 14
+| coaches_5       = 13
+| AP_6            = 11т
+| coaches_6       = 12
+| AP_7            = 12
+| coaches_7       = 11
+| AP_8            = 12
+| coaches_8       = 11
+| AP_9            = 8
+| coaches_9       = 9
+| AP_10           = 10
+| coaches_10      = 8
+| cfp_10          = 10
+| AP_11           = 8
+| coaches_11      = 7
+| cfp_11          = 8
+| AP_12           = 6
+| coaches_12      = 6
+| cfp_12          = 6
+| AP_13           = 5
+| coaches_13      = 5
+| cfp_13          = 5
+| AP_14           = 4
+| coaches_14      = 4
+| cfp_14          = 4
+| AP_15           = 3
+| coaches_15      = 3
+| cfp_15          = 5
+| AP_16           = 2
+| coaches_16      = 2
+}}
+
+==Game summaries==
+===at No. 20 Texas A&M===
+{{see also|2024 Texas A&M Aggies football team}}
+
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Notre Dame Fighting Irish}};text-align:center
+|state=autocollapse
+|title=No. 7 Notre Dame Fighting Irish (0–0) at No. 20 Texas A&M Aggies (0–0) – Game summary
+|date=August 31, 2024
+|time=7:30 p.m. [[Eastern Standard Time|EST]]
+|road='''No. 7 Fighting Irish'''
+|R1=3|R2=3|R3=7|R4=10
+|home=No. 20 Aggies
+|H1=3|H2=3|H3=0|H4=7
+|stadium=[[Kyle Field]], [[College Station, Texas]]
+|attendance=107,315
+|weather=Temperature: {{convert|90|F|C}} • Wind: NE 18 MPH • Weather: Sunny
+|referee=Adam Savoie
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers=[[Chris Fowler]] (play-by-play), [[Kirk Herbstreit]] (analyst), and [[Holly Rowe]] (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401376/ Box score], [https://fightingirish.com/clutch-drive-earns-hard-fought-win-at-texas-am/ Recap]
+|scoring=
+;First quarter
+*(11:07) TAMU – Randy Bond 34-yard field goal (Drive: 10 plays, 58 yards, 3:53; '''Texas A&M 3–0''')
+*(6:39) ND – Mitch Jeter 46-yard field goal (Drive: 9 plays, 47 yards, 4:28; '''Tied 3–3''')
+;Second quarter
+*(14:14) TAMU – Randy Bond 49-yard field goal (Drive: 8 plays, 31 yards, 3:45; '''Texas A&M 6–3''')
+*(8:32) ND – Mitch Jeter 26-yard field goal (Drive: 7 plays, 21 yards, 2:35; '''Tied 6–6''')
+;Third quarter
+*(6:50) ND – Jadarian Price 47-yard run, Mitch Jeter kick (Drive: 4 plays, 63 yards, 2:05; '''Notre Dame 13–6''')
+;Fourth quarter
+*(11:49) TAMU – Le'Veon Moss 1-yard run, Randy Bond kick (Drive: 10 plays, 65 yards, 3:43; '''Tied 13–13''')
+*(1:54) ND – Jeremiyah Love 21-yard run, Mitch Jeter kick (Drive: 8 plays, 85 yards, 4:29; '''Notre Dame 20–13''')
+*(0:30) ND – Mitch Jeter 46-yard field goal (Drive: 4 plays, 5 yards, 1:04; '''Notre Dame 23–13''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|Texas A&M Aggies}}"|TAMU
+|-
+| First downs || 18 || 17
+|-
+| Total yards || 356 || 246
+|-
+| Rushes/yards || 34–198 || 38–146
+|-
+| Passing yards || 158 || 100
+|-
+| Passing: Comp–Att–Int || 18–30–0 || 12–30–2
+|-
+| Time of possession || 31:35 || 28:25
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || [[Riley Leonard]] || 18/30, 158 yards
+|-
+| Rushing || [[Jeremiyah Love]] || 14 carries, 91 yards
+|-
+| Receiving || [[Beaux Collins]] || 5 receptions, 62 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Texas A&M Aggies}}; text-align:center;"|'''Texas A&M'''
+| Passing || [[Conner Weigman]] || 12/30, 100 yards, 2 INT
+|-
+| Rushing || [[Le'Veon Moss]] || 20 carries, 70 yards, TD
+|-
+| Receiving || [[Jahdae Walker]] || 6 receptions, 31 yards
+|}
+{{Clear}}
+
+===Northern Illinois===
+{{see also|2024 Northern Illinois Huskies football team}}
+{{Original research inline| 2024 Notre Dame Fighting Irish vs 2024 Northern Illinois Huskies Football game|date=January 2025}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Notre Dame Fighting Irish}};text-align:center
+|state=autocollapse
+|title=Northern Illinois Huskies (1–0) vs. No. 5 Notre Dame Fighting Irish (1–0) – Game summary
+|date=September 7, 2024
+|time=3:30 p.m. EST
+|road='''Huskies'''
+|R1=10|R2=3|R3=0|R4=3
+|home=No. 5 Fighting Irish 
+|H1=7|H2=0|H3=7|H4=0
+|stadium=[[Notre Dame Stadium]], [[South Bend, Indiana]]
+|attendance=77,622
+|weather=Temperature: {{convert|63|F|C}} • Wind: NE 16 MPH • Weather: Sunny
+|referee=Tim Hedgepeth
+|TV=[[Notre Dame Football on NBC|NBC]]
+|TVAnnouncers=[[Dan Hicks (sportscaster)|Dan Hicks]] (play-by-play), [[Jason Garrett]] (analyst), and Zora Stephenson (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401377/ Box score], [https://fightingirish.com/notre-dame-falls-to-northern-illinois-14-16/ Recap]
+|scoring=
+;First quarter
+*(8:28) ND – Riley Leonard 11-yard run, Mitch Jeter kick (Drive: 13 plays, 75 yards, 6:25; '''Notre Dame 7–0''')
+*(5:35) NIU – Antario Brown 83-yard pass from Ethan Hampton, Kanon Woodill kick (Drive: 5 plays, 98 yards, 2:51; '''Tied 7–7''')
+*(2:13) NIU – Kanon Woodill 42-yard field goal (Drive: 5 plays, 30 yards, 1:28; '''Northern Illinois 10–7''')
+;Second quarter
+*(13:39) NIU – Kanon Woodill 21-yard field goal (Drive: 5 plays, 51 yards, 2:08; '''Northern Illinois 13–7''')
+;Third quarter
+*(8:34) ND – Jeremiyah Love 34-yard run, Mitch Jeter kick (Drive: 6 plays, 64 yards, 2:43; '''Notre Dame 14–13''')
+;Fourth quarter
+*(0:31) NIU – Kanon Woodill 35-yard field goal (Drive: 11 plays, 31 yards, 5:24; '''Northern Illinois 16–14''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Northern Illinois Huskies|color=white}}"|NIU !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 16 || 17
+|-
+| Total yards || 388 || 286
+|-
+| Rushes/yards || 45–190 || 28–123
+|-
+| Passing yards || 198 || 163
+|-
+| Passing: Comp–Att–Int || 10–20–0 || 20–33–2
+|-
+| Time of possession || 34:38 || 25:22
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Northern Illinois Huskies|color=white}}; text-align:center;"|'''Northern Illinois'''
+| Passing || [[Ethan Hampton]] || 10/19, 198 yards, TD
+|-
+| Rushing || [[Antario Brown]] || 20 carries, 99 yards
+|-
+| Receiving || Antario Brown || 2 receptions, 126 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 20/32, 163 yards, 2 INT
+|-
+| Rushing || Jeremiyah Love || 11 carries, 79 yards, TD
+|-
+| Receiving || Beaux Collins || 5 receptions, 45 yards
+|}
+{{Clear}}
+
+===at Purdue (rivalry)===
+{{see also|2024 Purdue Boilermakers football team|Notre Dame–Purdue football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Notre Dame Fighting Irish}};text-align:center
+|state=autocollapse
+|title=No. 18 Notre Dame Fighting Irish (1–1) at Purdue Boilermakers (1–0) – Game summary
+|date=September 14, 2024
+|time=3:30 p.m. EST
+|road='''No. 18 Fighting Irish'''
+|R1=14|R2=28|R3=10|R4=14
+|home=Boilermakers 
+|H1=0|H2=0|H3=7|H4=0
+|stadium=[[Ross-Ade Stadium]], [[West Lafayette, Indiana]]
+|attendance=61,441
+|weather=Temperature: {{convert|89|F|C}} • Wind: E 10 MPH • Weather: Sunny
+|referee=Jerry Magallanes 
+|TV=[[College Football on CBS|CBS]]
+|TVAnnouncers=[[Brad Nessler]] (play-by-play), [[Gary Danielson]] (analyst), and [[Jenny Dell]] (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401378/ Box score], [https://fightingirish.com/irish-hammer-boilermakers-66-7/ Recap]
+|scoring=
+;First quarter
+*(12:50) ND – Jeremiyah Love 48-yard run, Mitch Jeter kick (Drive: 5 plays, 75 yards, 2:10; '''Notre Dame 7–0''')
+*(1:53) ND – Riley Leonard 3-yard run, Mitch Jeter kick (Drive: 11 plays, 82 yards, 5:43; '''Notre Dame 14–0''')
+;Second quarter
+*(8:24) ND – Riley Leonard 34-yard run, Mitch Jeter kick (Drive: 7 plays, 68 yards, 3:16; '''Notre Dame 21–0''')
+*(2:10) ND – Riley Leonard 13-yard run, Mitch Jeter kick (Drive: 10 plays, 77 yards, 4:54; '''Notre Dame 28–0''')
+*(1:32) ND – Boubacar Traore 34-yard interception return, Mitch Jeter kick (Drive: 0:38; '''Notre Dame 35–0''')
+*(0:04) ND – Jadarian Price 70-yard run, Mitch Jeter kick (Drive: 1 play, 60 yards, 0:37; '''Notre Dame 42–0''')
+;Third quarter
+*(12:41) ND – Cooper Flanagan 28-yard pass from Steve Angeli, Mitch Jeter kick (Drive: 2 plays, 32 yards, 0:40; '''Notre Dame 49–0''')
+*(9:33) PUR – De'Nylon Morrissette 5-yard pass from Hudson Card, Spencer Porath kick (Drive: 6 plays, 75 yards, 3:08; '''Notre Dame 49–7''')
+*(5:39) ND – Mitch Jeter 42-yard field goal (Drive: 7 plays, 51 yards, 3:54; '''Notre Dame 52–7''')
+;Fourth quarter
+*(14:52) ND – Kevin Bauman 8-yard pass from Steve Angeli, Zac Yoakam kick (Drive: 7 plays, 52 yards, 3:43; '''Notre Dame 59–7''')
+*(5:44) ND – Kenny Minchey 5-yard run, Zac Yoakam kick (Drive: 3 plays, 31 yards, 1:31; '''Notre Dame 66–7''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|Purdue Boilermakers}}"|PUR
+|-
+| First downs || 27 || 6
+|-
+| Total yards || 578 || 162
+|-
+| Rushes/yards || 44–362 || 25–38
+|-
+| Passing yards || 216 || 124
+|-
+| Passing: Comp–Att–Int || 18–26–0 || 11–24–2
+|-
+| Time of possession || 35:43 || 24:17
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 11/16, 112 yards
+|-
+| Rushing || Jeremiyah Love || 10 carries, 109 yards, TD
+|-
+| Receiving || [[Jayden Harrison]] || 2 receptions, 47 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Purdue Boilermakers}}; text-align:center;"|'''Purdue'''
+| Passing || [[Hudson Card]] || 11/24, 124 yards, TD, 2 INT
+|-
+| Rushing || Reggie Love III || 10 carries, 61 yards
+|-
+| Receiving || Kam Brown || 1 reception, 52 yards
+|}
+{{Clear}}
+
+===Miami (OH)===
+{{see also|2024 Miami RedHawks football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegePrimaryStyle|Notre Dame Fighting Irish}};text-align:center
+|state=autocollapse
+|title=Miami RedHawks (0–2) vs. No. 17 Notre Dame Fighting Irish (2–1) – Game summary
+|date=September 21, 2024
+|time=3:30 p.m. EST
+|road=RedHawks
+|R1=0|R2=3|R3=0|R4=0
+|home='''No. 17 Fighting Irish'''
+|H1=0|H2=14|H3=7|H4=7
+|stadium=Notre Dame Stadium, South Bend, Indiana
+|attendance=77,622
+|weather=Temperature: {{convert|86|F|C}} • Wind: SW 3 MPH • Weather: Sunny
+|referee=Gary Patterson
+|TV=NBC
+|TVAnnouncers=Dan Hicks (play-by-play), Jason Garrett (analyst), and Zora Stephenson (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401379/ Box score], [https://fightingirish.com/irish-stifle-miami-oh-28-3/ Recap]
+|scoring=
+;First quarter 
+*''No scoring plays this quarter.''
+;Second quarter
+*(12:32) MIA – Dom Dzioban 26-yard field goal (Drive: 10 plays, 59 yards, 4:09; '''Miami (OH) 3–0''')
+*(3:33) ND – Riley Leonard 8-yard run, Mitch Jeter kick (Drive: 10 plays, 87 yards, 4:59; '''Notre Dame 7–3''')
+*(1:05) ND – Beaux Collins 38-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 6 plays, 81 yards, 0:56; '''Notre Dame 14–3''')
+;Third quarter
+*(4:17) ND – Jeremiyah Love 15-yard run, Mitch Jeter kick (Drive: 7 plays, 60 yards, 3:00; '''Notre Dame 21–3''')
+;Fourth quarter
+*(5:39) ND – Riley Leonard 50-yard run, Mitch Jeter kick (Drive: 5 plays, 69 yards, 2:34; '''Notre Dame 28–3''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Miami RedHawks|color=white}}"|M-OH !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 17 || 24
+|-
+| Total yards || 229 || 428
+|-
+| Rushes/yards || 28–110 || 36–270
+|-
+| Passing yards || 119 || 158
+|-
+| Passing: Comp–Att–Int || 14–36–2 || 17–28–0
+|-
+| Time of possession || 29:54 || 30:06
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Miami RedHawks|color=white}}; text-align:center;"|'''Miami (OH)'''
+| Passing || [[Brett Gabbert]] || 14/35, 119 yards, 2 INT
+|-
+| Rushing || Keyon Mozee || 6 carries, 36 yards
+|-
+| Receiving || Cade McDonald || 4 receptions, 52 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 16/25, 154 yards, TD
+|-
+| Rushing || Riley Leonard || 12 carries, 143 yards, 2 TD
+|-
+| Receiving || Beaux Collins || 4 receptions, 60 yards, TD
+|}
+{{Clear}}
+
+===No. 15 Louisville===
+{{see also|2024 Louisville Cardinals football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=No. 15 Louisville Cardinals (3–0) vs. No. 16 Notre Dame Fighting Irish (3–1) – Game summary
+|date=September 28, 2024
+|time=3:30 p.m. EST
+|road=No. 15 Cardinals
+|R1=7 |R2=7 |R3=0 |R4=10
+|home='''No. 16 Fighting Irish'''
+|H1=21 |H2=3 |H3=0 |H4=7
+|stadium=Notre Dame Stadium • South Bend, Indiana
+|attendance=77,622
+|weather=Temperature: {{convert|72|F|C}} • Wind: NE 11 MPH • Weather: Cloudy
+|referee=Mike Roche
+|TV=[[Peacock (streaming service)|Peacock]]
+|TVAnnouncers=[[Paul Burmeister]] (play-by-play), Jason Garrett (analyst), and Zora Stephenson (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401380/ Box score], [https://fightingirish.com/irish-best-the-cardinals-in-a-physical-battle-31-24/ Recap]
+|scoring=
+;First quarter
+*(13:30) LOU – [[Isaac Brown (American football)|Isaac Brown]] 10-yard pass from Tyler Shough, Brock Travelstead kick (Drive: 3 plays, 24 yards, 1:24; '''Louisville 7–0''')
+*(7:22) ND – [[Jeremiyah Love]] 6-yard run (Drive: 12 plays, 75 yards, 6:08; '''Tied 7-7''')
+*(4:59) ND – [[Jaden Greathouse]] 34-yard pass from [[Riley Leonard]], Mitch Jeter kick (Drive: 12 plays, 53 yards, 2:05; '''Notre Dame 14–7''')
+*(2:40) ND – Riley Leonard 4-yard run, Mitch Jeter kick (Drive: 1 play, 4 yards, 0:03; '''Notre Dame 21–7''')
+;Second quarter
+*(12:28) LOU – J'Corey Brooks 5-yard pass from Tyler Shough, Brock Travelstead kick (Drive: 3 plays, 9 yards, 1:30; '''Notre Dame 21–14''')
+*(3:46) ND – Mitch Jeter 48-yard field goal (Drive: 4 plays, 6 yards, 2:14; '''Notre Dame 24–14''')
+;Third quarter 
+''No scoring plays this quarter''
+;Fourth quarter
+*(11:25) LOU – Brock Travelstead 56-yard field goal (Drive: 7 plays, 17 yards, 2:04; '''Notre Dame 24–17''')
+*(9:16) ND – Jeremiyah Love 32-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 5 plays, 75 yards, 2:09; '''Notre Dame 31–17''')
+*(5:17) LOU – Ja'Corey Brooks 24-pass from Tyler Shough (Drive: 14 plays, 75 yards, 3:59; '''Notre Dame 31–24''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Louisville Cardinals|color=white}}"|LOU !! style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 19 || 11
+|-
+| Total yards || 395 || 280
+|-
+| Rushing yards || 35–131 || 31–163
+|-
+| Passing yards || 264 || 163
+|-
+| Passing: Comp–Att–Int || 24–41–1 || 17–23–0
+|-
+| Time of possession || 32:05 || 27:55
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Louisville Cardinals|color=white}}; text-align:center;"|'''Louisville'''
+| Passing || [[Tyler Shough]] || 24/41, 264 yards, 3 TD, INT
+|-
+| Rushing || [[Isaac Brown (American football)|Isaac Brown]] || 13 carries, 72 yards
+|-
+| Receiving || [[Ja'Corey Brooks]] || 5 receptions, 71 yards, 2 TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 17/23, 163 yards, 2 TD
+|-
+| Rushing || Riley Leonard || 13 carries, 52 yards, TD
+|-
+| Receiving || [[Jaden Greathouse]] || 4 receptions, 61 yards, TD
+|}
+{{Clear}}
+
+===Stanford (rivalry)===
+{{see also|2024 Stanford Cardinal football team|Notre Dame–Stanford football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=Stanford Cardinal (2–3) vs. No. 11 Notre Dame Fighting Irish (4–1) – Game summary
+|date=October 12, 2024
+|time=3:30 p.m. EST
+|road=Cardinal
+|R1=7 |R2=0 |R3=0 |R4=0
+|home='''No. 11 Fighting Irish'''
+|H1=7 |H2=14 |H3=21 |H4=7
+|stadium=Notre Dame Stadium • South Bend, Indiana
+|attendance=77,622
+|weather=Temperature: {{convert|71|F|C}} • Wind: SE 7 MPH • Weather: Cloudy
+|referee=Stuart Mullins
+|TV=NBC/[[CNBC]]
+|TVAnnouncers=Dan Hicks (play-by-play), Jason Garrett (analyst), and Zora Stephenson (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401381/ Box score], [https://fightingirish.com/irish-best-the-cardinal-49-7/ Recap]
+|scoring=
+;First quarter
+*(6:49) STAN – [[Justin Lamson]] 1-yard run, Emmett Kenny kick (Drive: 9 plays, 63 yards, 5:14; '''Stanford 7–0''')
+*(1:27) ND – Riley Leonard 6-yard run, Mitch Jeter kick (Drive: 12 plays, 75 yards, 5:22; '''Tied 7–7''')
+;Second quarter
+*(7:46) ND – Jayden Thomas 15-yard pass from Riley Leonard, Zac Yoakam kick (Drive: 7 plays, 52 yards, 3:20; '''Notre Dame 14–7''')
+*(1:11) ND – Kris Mitchell 5-yard pass from Riley Leonard, Zac Yoakam kick (Drive: 9 plays, 56 yards, 2:37; '''Notre Dame 21–7''')
+;Third quarter
+*(12:12) ND – Jadarian Price 16-yard run, Zac Yoakam kick (Drive: 2 plays, 17 yards, 0:40; '''Notre Dame 28–7''')
+*(6:49) ND – Jeremiyah Love 39-yard run, Zac Yoakam kick (Drive: 4 plays, 83 yards, 1:23; '''Notre Dame 35–7''')
+*(1:29) ND – Eli Raridon 5-yard pass from Riley Leonard, Zac Yoakam kick (Drive: 5 plays, 64 yards, 2:37; '''Notre Dame 42–7''')
+;Fourth quarter
+*(9:17) ND – Aneyas Williams 19-yard run, Zac Yoakam kick (Drive: 11 plays, 60 yards, 5:25; '''Notre Dame 49–7''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Stanford Cardinal}}"|STAN !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 14 || 24
+|-
+| Total yards || 59–200 || 66–477
+|-
+| Rushing yards || 41–113 || 39–229
+|-
+| Passing yards || 87 || 248
+|-
+| Passing: Comp–Att–Int || 10–18–0 || 18–27–0
+|-
+| Time of possession || 30:44 || 29:16
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Stanford Cardinal}}; text-align:center;"|'''Stanford'''
+| Passing || [[Ashton Daniels]] || 8/13, 74 yards
+|-
+| Rushing || Chris Davis Jr. || 10 carries, 45 yards
+|-
+| Receiving || Ismael Cisse || 2 receptions, 29 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 16/22, 229 yards, 3 TD
+|-
+| Rushing || Jeremiyah Love || 6 carries, 53 yards, TD
+|-
+| Receiving || Beaux Collins || 4 receptions, 85 yards
+|}
+{{Clear}}
+
+===at Georgia Tech===
+{{see also|2024 Georgia Tech Yellow Jackets football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=No. 12 Notre Dame Fighting Irish (5–1) vs. Georgia Tech Yellow Jackets (5–2) – Game summary
+|date=October 19, 2024
+|time=3:30 p.m. EST
+|road='''No. 12 Fighting Irish'''
+|R1=0 |R2=14 |R3=7 |R4=10
+|home=Yellow Jackets 
+|H1=7 |H2=0 |H3=0 |H4=6
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta|Atlanta, Georgia]] 
+|attendance=59,021
+|weather=Temperature: {{convert|71|F|C}} • Wind: N/A • Weather: Sunny/Indoors (roof closed)
+|referee=Gary Patterson
+|TV=[[ESPN]] 
+|TVAnnouncers=[[Bob Wischusen]] (play-by-play), [[Louis Riddick]] (analyst), and [[Kris Budden]] (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401382/ Box score], [https://fightingirish.com/irish-score-31-straight-points-to-subdue-georgia-tech/ Recap]
+|scoring=
+;First quarter
+*(0:00) GT – [[Jamal Haynes]] 1-yard run, [[Aidan Birr]] kick (Drive: 13 plays, 71 yards, 7:06; '''Georgia Tech 7–0''')
+;Second quarter
+*(7:00) ND – Riley Leonard 1-yard run, Zac Yoakam kick (Drive: 14 plays, 75 yards, 8:00; '''Tied 7–7''')
+*(1:53) ND – Riley Leonard 12-yard run, Zac Yoakam kick (Drive: 5 plays, 68 yards, 2:51; '''Notre Dame 14–7''')
+;Third quarter
+*(11:01) ND – Jeremiyah Love 1-yard run, Zac Yoakam kick (Drive: 6 plays, 60 yards, 3:10; '''Notre Dame 21–7''')
+;Fourth quarter
+*(10:01) ND – Zac Yoakam 42-yard field goal (Drive: 11 plays, 32 yards, 3:59; '''Notre Dame 24–7''')
+*(2:37) ND – Adon Shuler 36-yard interception, Zac Yoakam kick (Drive: 1 play, 0 yards, 0:10; '''Notre Dame 31–7''')
+*(0:23) GT – Chase Lane 6-yard pass from [[Zach Pyron]], Two-point conversion failed (Drive: 9 plays, 80 yards, 2:08; '''Notre Dame 31–13''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}"|GT
+|-
+| First downs || 23 || 18
+|-
+| Total yards || 69–385 || 67–333
+|-
+| Rushing yards || 39–168 || 29–64
+|-
+| Passing yards || 217 || 269
+|-
+| Passing: Comp–Att–Int || 21–30–1 || 20–38–2
+|-
+| Time of possession || 35:45 || 24:15
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 20/29, 203 yards, INT
+|-
+| Rushing || [[Jadarian Price]] || 8 carries, 69 yards
+|-
+| Receiving || Jeremiyah Love || 3 receptions, 57 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Georgia Tech Yellow Jackets}}; text-align:center;"|'''Georgia Tech'''
+| Passing || [[Zach Pyron]] || 20/36, 269 yards, TD, 2 INT
+|-
+| Rushing || Zach Pyron || 13 carries, 45 yards
+|-
+| Receiving || Abdul Janneh Jr. || 1 reception, 60 yards
+|}
+{{Clear}}
+
+===at No. 24 Navy (rivalry)===
+{{see also|2024 Navy Midshipmen football team|Navy–Notre Dame football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle= {{CollegeSecondaryStyle|Notre Dame Fighting Irish}} ;text-align:center;
+|state=autocollapse
+|title=No. 12 Notre Dame Fighting Irish (6–1) vs. No. 24 Navy Midshipmen (6–0) – Game summary
+|date=October 26, 2024
+|time=12:00 p.m. EST
+|road='''No. 12 Fighting Irish'''
+|R1=14 |R2=17 |R3=13 |R4=7
+|home=No. 24 Midshipmen
+|H1=0 |H2=7 |H3=7 |H4=0
+|stadium=[[MetLife Stadium]] • [[East Rutherford, New Jersey]]
+|attendance=76,112
+|weather=Temperature: {{convert|63|F|C}} • Wind: SE 8 MPH • Weather: Sunny
+|referee=Marcus Woods 
+|TV=[[College Football on ABC|ABC]]
+|TVAnnouncers=[[Sean McDonough]] (play-by-play), [[Greg McElroy]] (analyst), and [[Molly McGrath]] (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401383/ Box score], [https://fightingirish.com/irish-dominate-navy-51-14/ Recap]
+|scoring=
+;First quarter
+*(10:28) ND – Riley Leonard 1-yard run, Zac Yoakam kick (Drive: 9 plays, 75 yards, 4:32; '''Notre Dame 7–0''')
+*(5:44) ND – Kris Mitchell 6-yard pass from Riley Leonard, Zac Yoakam kick (Drive: 3 plays, 7 yards, 1:19; '''Notre Dame 14–0''')
+;Second quarter
+*(13:33) NAVY – [[Blake Horvath]] 47-yard run, Nathan Kirkwood kick (Drive: 5 plays, 80 yards, 2:18; '''Notre Dame 14–7''')
+*(12:28) ND – Jeremiyah Love 64-yard run, Zac Yoakam kick (Drive: 3 plays, 75 yards, 1:08; '''Notre Dame 21–7''')
+*(5:05) ND – Jeremiyah Love 2-yard run, Zac Yoakam kick (Drive: 9 plays, 40 yards, 4:57; '''Notre Dame 28–7''')
+*(0:26) ND – Zac Yoakam 32-yard field goal (Drive: 9 plays, 63 yards, 1:20; '''Notre Dame 31–7''')
+;Third quarter
+*(8:44) NAVY – [[Eli Heidenreich]] 1-yard run, Nathan Kirkwood kick (Drive: 12 plays, 75 yards, 6:16; '''Notre Dame 31–14''')
+*(5:35) ND – Beaux Collins 1-yard run, Zac Yoakam kick (Drive: 12 plays, 75 yards, 6:16; '''Notre Dame 38–14''')
+*(4:18) ND – Jaylen Sneed 0-yard fumble return (Drive: 3 plays, -3 yards, 1:17; '''Notre Dame 44–14''')
+;Fourth quarter 
+*(7:08) ND – Kadren Young 4-yard run, Zac Yoakam kick (Drive: 4 plays, 16 yards, 2:12; '''Notre Dame 51–14''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND!!style="{{CollegePrimaryStyle|Navy Midshipmen}}"|NAVY
+|-
+| First downs || 20 || 17
+|-
+| Plays–yards || 65–466 || 57–310
+|-
+| Rushes–yards || 40–265 || 43–222
+|-
+| Passing yards || 201 || 88
+|-
+| Passing: Comp–Att–Int || 15–25–0 || 7–14–1
+|-
+| Time of possession || 30:29 || 29:31
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame''' || Passing || Riley Leonard || 13/21, 178 yards, 2 TD 
+|-
+| Rushing || Jeremiyah Love || 12 carries, 102 yards, 2 TD
+|-
+| Receiving || Jordan Faison || 4 receptions, 52 yards 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Navy Midshipmen}}; text-align:center;"|'''Navy''' || Passing || [[Blake Horvath]] || 7/13, 88 yards, INT 
+|-
+| Rushing || Blake Horvath || 13 carries, 129 yards, TD 
+|-
+| Receiving || Alex Tecza || 2 receptions, 39 yards
+|}
+{{Clear}}
+
+===Florida State===
+{{See also|2024 Florida State Seminoles football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=Florida State Seminoles (1–8) vs. No. 10 Notre Dame Fighting Irish (7–1) – Game summary
+|date=November 9, 2024
+|time=7:30 p.m. EST
+|road=Seminoles
+|R1=3 |R2=0 |R3=0 |R4=0
+|home='''No. 10 Fighting Irish'''
+|H1=7 |H2=14 |H3=10 |H4=21
+|stadium=Notre Dame Stadium • South Bend, Indiana
+|attendance=77,622
+|weather=Temperature: {{convert|53|F|C}} • Wind: SE 10 MPH • Weather: Cloudy
+|referee=Adam Savoie 
+|TV=NBC
+|TVAnnouncers=[[Noah Eagle]] (play-by-play), [[Todd Blackledge]] (analyst), and [[Kathryn Tappen]] (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401384/ Box score], [https://fightingirish.com/irish-sack-florida-state-52-3/ Recap]
+|scoring=
+;First quarter
+*(13:17) ND – Riley Leonard 34-yard run, Mitch Jeter kick (Drive: 5 plays, 75 yards, 1:43; '''Notre Dame 7–0''')
+*(5:44) FS – [[Ryan Fitzgerald (American football)|Ryan Fitzgerald]] 23-yard field goal (Drive: 16 plays, 75 yards, 7:52; '''Notre Dame 7–3''')
+;Second quarter
+*(14:35) ND – Jadarian Price 65-yard run, Mitch Jeter kick (Drive: 3 plays, 84 yards, 1:05; '''Notre Dame 14–3''')
+*(0:17) ND – Mitchell Evans 12-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 12 plays, 77 yards, 1:31; '''Notre Dame 21–3''')
+;Third quarter
+*(9:38) ND – Riley Leonard 6-yard run, Mitch Jeter kick (Drive: 6 plays, 38 yards, 2:55; '''Notre Dame 28–14''')
+*(1:05) ND – Mitch Jeter 28-yard field goal (Drive: 6 plays, 50 yards, 2:51; '''Notre Dame 31–3''')
+;Fourth quarter 
+*(10:53) ND – Jeremiyah Love 1-yard run, Mitch Jeter kick (Drive: 7 plays, 65 yards, 3:51; '''Notre Dame 38–3''')
+*(4:06) ND – Deion Colzie 7-yard pass from Steve Angeli, Mitch Jeter kick (Drive: 8 plays, 57 yards, 4:20; '''Notre Dame 45–3''')
+*(1:23) ND – Luke Talich 79-yard interception return, Mitch Jeter kick (Drive: 10 plays, 55 yards, 2:43; '''Notre Dame 52–3''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Florida State Seminoles}}"|FSU !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 14 || 22
+|-
+| Total yards || 69–208 || 62–453
+|-
+| Rushing yards || 43–120 || 32–201
+|-
+| Passing yards || 88 || 252
+|-
+| Passing: Comp–Att–Int || 0–0–0 || 0–0–0
+|-
+| Time of possession || 33:11 || 26:49
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Florida State Seminoles}}; text-align:center;"|'''Florida State''' || Passing || [[Brock Glenn]] || 5/18, 51 yards, 2 INT
+|-
+| Rushing || [[Lawrance Toafili]] || 16 carries, 77 yards
+|-
+| Receiving || [[Lawayne McCoy]] || 2 receptions, 22 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame''' || Passing || Riley Leonard || 14/27, 215 yards, TD
+|-
+| Rushing || Jadarian Price || 7 carries, 95 yards, TD
+|-
+| Receiving || Jaden Greathouse || 5 receptions, 66 yards
+|}
+{{Clear}}
+
+===Virginia===
+{{see also|2024 Virginia Cavaliers football team}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=Virginia Cavaliers (5–4) vs. No. 8 Notre Dame Fighting Irish (8–1) – Game summary
+|date=November 16, 2024
+|time=3:00 p.m. EST
+|road=Cavaliers
+|R1=0 |R2=0 |R3=7 |R4=7
+|home='''No. 8 Fighting Irish'''
+|H1=7 |H2=21 |H3=7 |H4=0
+|stadium=Notre Dame Stadium • South Bend, Indiana
+|attendance=77,622
+|weather=Temperature: {{convert|54|F|C}} • Wind: SE 9 MPH • Weather: Cloudy
+|referee=Justin Elliott
+|TV=NBC
+|TVAnnouncers=Dan Hicks (play-by-play), Jason Garrett (analyst), and Zora Stephenson (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401385/ Box score], [https://fightingirish.com/seniors-lead-the-way-in-35-14-win-over-virginia/ Recap]
+|scoring=
+;First quarter
+*(13:04) ND – Jeremiyah Love 4-yard run, Mitch Jeter kick (Drive: 4 plays, 25 yards, 1:52; '''Notre Dame 7–0''')
+;Second quarter
+*(6:34) ND – Jayden Harrison 8-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 9 plays, 88 yards, 3:42; '''Notre Dame 14–0''')
+*(2:20) ND – Cooper Flanagan 2-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 1 play, 2 yards, 0:03; '''Notre Dame 21–0''')
+*(0:49) ND – Mitchell Evans 16-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 3 plays, 32 yards, 0:34; '''Notre Dame 28–0''')
+;Third quarter
+*(9:38) ND – Jeremiyah Love 76-yard run, Mitch Jeter kick (Drive: 5 plays, 75 yards, 1:46; '''Notre Dame 35–0''')
+*(7:52) VA – Tony Muskett 18-yard run, Will Bettridge kick (Drive: 5 plays, 75 yards, 1:46; '''Notre Dame 35–7''')
+;Fourth quarter 
+*(0:18) VA – Tony Muskett 2-yard run, Will Bettridge kick (Drive: 16 plays, 80 yards, 5:42; '''Notre Dame 35–14''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Virginia Cavaliers|color=black}}"|UVA !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 15 || 21
+|-
+| Total yards || 68–300 || 71–448
+|-
+| Rushing yards || 32–128 || 38–234
+|-
+| Passing yards || 172 || 214
+|-
+| Passing: Comp–Att–Int || 17–36–3 || 22–33–1
+|-
+| Time of possession || 25:24 || 34:36
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Virginia Cavaliers|color=black}}; text-align:center;"|'''Virginia'''
+| Passing || [[Tony Muskett]] || 9/14, 103 yards
+|-
+| Rushing || Xavier Brown || 11 carries, 52 yards
+|-
+| Receiving || [[Malachi Fields]] || 4 receptions, 81 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 22/33, 214 yards, 3 TD, INT
+|-
+| Rushing || Jeremiyah Love || 16 carries, 137 yards, 2 TD
+|-
+| Receiving || Jayden Harrison || 3 receptions, 41 yards, TD
+|}
+{{Clear}}
+
+===vs. No. 19 Army (rivalry)===
+{{see also|2024 Army Black Knights football team|Army–Notre Dame football rivalry|Shamrock Series}}
+The 2024 meeting between Army and Notre Dame at new [[Yankee Stadium]] commemorated the Notre Dame's [[Four Horsemen (American football)|Four Horsemen]] backfield that led them to an upset win over Army at the Polo Grounds in 1924.<ref>{{cite news|last=Dinich|first=Heather|url=https://www.espn.com/college-football/story/_/id/39525854/notre-dame-play-army-shamrock-series-game-yankee-stadium|title=Notre Dame to play Army in Shamrock Series game at Yankee Stadium|website=[[ESPN.com]]|publisher=[[ESPN]]|date=February 14, 2024|access-date=February 17, 2024}}</ref> Notre Dame wore special blue-gray uniforms, a nod to the blue-gray sky mentioned in [[Grantland Rice]]'s 1924 "Four Horsemen" dispatch in his opening line, "outlined against a blue-gray October sky, the Four Horsemen rode again." While the shiny gold uniform numbers represent the [[Sans-serif|Gothic]] [[Blackletter]] of New York City's newspaper mastheads. Notre Dame again won easily, 49–14, handing Army their first loss of the season.
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=No. 19 Army Black Knights (9–0) vs. No. 6 Notre Dame Fighting Irish (9–1) – Game summary
+|date=November 23, 2024
+|time=7:00 p.m. EST
+|road=No. 19 Black Knights
+|R1=0 |R2=7 |R3=0 |R4=7
+|home='''No. 6 Fighting Irish'''
+|H1=14 |H2=14 |H3=14 |H4=7
+|stadium=[[Yankee Stadium]] • [[The Bronx|Bronx, NY]]
+|attendance=47,352
+|weather=Temperature: {{convert|45|F|C}} • Wind: W 10 MPH • Weather: Clear 
+|referee=Mike Roche 
+|TV=NBC
+|TVAnnouncers=Noah Eagle (play-by-play), Todd Blackledge (analyst), and Kathryn Tappen (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401386/ Box score], [https://fightingirish.com/irish-bludgeon-black-knights-in-yankee-stadium-49-14/ Recap]
+|scoring=
+;First quarter
+*(10:24) ND – Jordan Faison 28-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 5 plays, 68 yards, 2:17; '''Notre Dame 7–0''')
+*(6:30) ND – Jeremiyah Love 6-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 3 plays, 7 yards, 1:38; '''Notre Dame 14–0''')
+;Second quarter
+*(13:53) ARMY – Bryson Daily 4-yard run, Trey Gronotte kick (Drive: 12 plays, 75 yards, 7:37; '''Notre Dame 14–7''')
+*(4:35) ND – Jeremiyah Love 14-yard run, Mitch Jeter kick (Drive: 3 plays, 41 yards, 1:23; '''Notre Dame 21–7''')
+*(0:26) ND – Jadarian Price 2-yard run, Mitch Jeter kick (Drive: 8 plays, 50 yards, 2:14; '''Notre Dame 28–7''')
+;Third quarter
+*(14:44) ND – Jeremiyah Love 68-yard run, Mitch Jeter kick (Drive: 1 play, 68 yards, 0:10; '''Notre Dame 35–7''')
+*(0:45) ND – Jadarian Price 10-yard run, Mitch Jeter kick (Drive: 8 plays, 57 yards, 3:33; '''Notre Dame 42–7''')
+;Fourth quarter 
+*(10:40) ND – Aneyas Williams 58-yard run, Mitch Jeter kick (Drive: 1 play, 58 yards, 0:12; '''Notre Dame 49–7''')
+*(0:22) ARMY – Bryson Daily 1-yard run, Trey Gronotte kick (Drive: 17 plays, 75 yards, 10:18; '''Notre Dame 49–14''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Army Black Knights}}"|ARMY !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 15 || 20
+|-
+| Total yards || 67–233 || 47–462
+|-
+| Rushing yards || 58–207 || 29–273
+|-
+| Passing yards || 26 || 189
+|-
+| Passing: Comp–Att–Int || 4–9–0 || 14–18–0
+|-
+| Time of possession || 39:49 || 20:11
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Army Black Knights}}; text-align:center;"|'''Army'''
+| Passing || [[Bryson Daily]] || 4/8, 26 yards
+|-
+| Rushing || Bryson Daily || 39 carries, 139 yards, 2 TD
+|-
+| Receiving || Casey Reynolds || 1 reception, 11 yards 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 10/13, 148 yards, 2 TD
+|-
+| Rushing || Jeremiyah Love || 7 carries, 130 yards, 2 TD 
+|-
+| Receiving || Jordan Faison || 2 receptions, 46 yards, TD
+|}
+{{Clear}}
+
+===at USC (rivalry)===
+{{see also|2024 USC Trojans football team|Notre Dame–USC football rivalry}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=No. 5 Notre Dame Fighting Irish (10–1) vs. USC Trojans (6–5) – Game summary
+|date=November 30, 2024
+|time=3:30 p.m.
+|road='''No. 5 Fighting Irish'''
+|R1=7 |R2=7 |R3=21 |R4=14
+|home=Trojans
+|H1=0 |H2=14 |H3=7 |H4=14
+|stadium=[[Los Angeles Memorial Coliseum]] • [[Los Angeles|Los Angeles, California]]
+|attendance= 73,241
+|weather= Temperature: {{convert|77|F|C}} • Wind: E 2 MPH • Weather: Cloudy
+|referee= Rod Snodgrass
+|TV=CBS 
+|TVAnnouncers= Brad Nessler (play-by-play), Gary Danielson (analyst), and Jenny Dell (sideline reporter)
+|reference=[https://fightingirish.com/boxscore/401387/ Box score], [https://fightingirish.com/irish-intercept-southern-cal-upset-bid-win-10th-game-in-a-row/ Recap]
+|scoring=
+;First quarter
+*(2:28) ND – Jeremiyah Love 1-yard run, Mitch Jeter kick (Drive: 13 plays, 72 yards, 7:14; '''Notre Dame 7–0''')
+;Second quarter
+*(12:07) USC – Jayden Maiava 1-yard run, Michael Lantz kick (Drive: 5 plays, 37 yards, 2:47; '''Tied 7–7''')
+*(0:59) ND – Eli Raridon 12-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 7 plays, 65 yards, 2:27; '''Notre Dame 14–7''')
+*(0:24) USC – [[Ja'Kobi Lane]] 12-yard pass from Jayden Maiava, Michael Lanz kick (Drive: 5 plays, 78 yards, 0:31; '''Tied 14–14''')
+;Third quarter
+*(12:38) ND – Jadarian Price 36-yard run, Mitch Jeter kick (Drive: 6 plays, 75 yards, 2:22; '''Notre Dame 21–14''')
+*(9:06) USC – Jayden Maiava 1-yard run, Michael Lantz kick (Drive: 8 plays, 77 yards, 3:27; '''Tied 21–21''')
+*(6:27) ND – Riley Leonard 2-yard run, Mitch Jeter (Drive: 6 plays, 75 yards, 1:06; '''Notre Dame 28–14''')
+*(1:11) ND – Mitchell Evans 23-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 3 plays, 62 yards, 1:06; '''Notre Dame 35–21''')
+;Fourth quarter 
+*(8:43) USC – Ja'Kobi Lane 6-yard pass from Jayden Maiava, Michael Lantz kick (Drive: 5 plays, 45 yards, 3:09; '''Notre Dame 35–28''')
+*(3:39) ND – Christian Gray 99-yard interception return, Mitch Jeter kick (Drive: 6 plays, 63 yards, 2:21; '''Notre Dame 42–28''')
+*(1:18) ND – Xavier Watts 100-yard interception return, Mitch Jeter kick (Drive: 8 plays, 62 yards, 2:21; '''Notre Dame 49–28''')
+*(0:13) USC – Ja'Kobi Lane 8-yard pass from Jayden Maiava, Michael Lantz kick (Drive: 5 plays, 75 yards, 1:05; '''Notre Dame 49–35''')
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|USC Trojans}}"|USC
+|-
+| First downs || 23 || 29
+|-
+| Total yards || 61–436 || 77–557
+|-
+| Rushing yards || 38–258 || 28–197
+|-
+| Passing yards || 178 || 360
+|-
+| Passing: Comp–Att–Int || 18–23–1 || 27–49–2
+|-
+| Time of possession || 29:45 || 30:15
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 17/22, 155 yards, 2 TD, INT 
+|-
+| Rushing || Jadarian Price || 12 carries, 111 yards, TD 
+|-
+| Receiving || Mitchell Evans || 5 receptions, 59 yards, TD 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|USC Trojans}}; text-align:center;"|'''USC'''
+| Passing || [[Jayden Maiava]] || 27/49, 360 yards, 3 TD, 2 INT 
+|-
+| Rushing || [[Quinten Joyner]] || 10 carries, 83 yards
+|-
+| Receiving || [[Makai Lemon]] || 9 receptions, 133 yards
+|}
+{{Clear}}
+
+===No. 8 Indiana (College Football Playoff – First Round)===
+{{see also|2024 Indiana Hoosiers football team|2024–25 College Football Playoff#First round|label 2=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=No. 8 Indiana Hoosiers (11–1) at No. 5 Notre Dame Fighting Irish (11–1) – Game summary
+|date={{tooltip|December 20, 2024|Friday}} <ref name="i069">{{cite web | last=Marot | first=Michael | title=Notre Dame protects home field in new postseason era with 1st playoff win, 27-17 over Indiana | website=AP News | date=2024-12-21 | url=https://apnews.com/article/indiana-hoosiers-notre-dame-irish-top-25-a360f965fe8c08ecfcf9a5502e027acd | access-date=2024-12-28}}</ref>
+|time=8:00 p.m.
+|road=No. 8 Hoosiers
+|R1=0 |R2=3 |R3=0 |R4=14
+|home='''No. 5 Fighting Irish''' 
+|H1=7 |H2=10 |H3=3 |H4=7
+|stadium=Notre Dame Stadium • South Bend, Indiana
+|attendance= 77,622
+|weather=Temperature: {{convert|27|F|C}} • Wind: N/A • Weather: Cloudy
+|referee= David Alvarez
+|TV=[[ESPN College Football|ESPN]]/[[College Football on ABC|ABC]]
+|TVAnnouncers=Sean McDonough (play-by-play), Greg McElroy (analyst), and Molly McGrath (sideline)
+|reference=[https://fightingirish.com/boxscore/425892/ Box score], [https://fightingirish.com/irish-defeat-indiana-27-17-in-first-on-campus-college-football-playoff-game/ Recap]
+|scoring=
+;First quarter
+*(10:57) ND – Jeremiyah Love 98-yard run, Mitch Jeter kick (Drive: 1 play, 98 yards, 0:14; '''Notre Dame 7–0''')
+;Second quarter
+*(12:52) ND – Jayden Thomas 5-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 16 plays, 83 yards, 9:08; '''Notre Dame 14–0''')
+*(3:26) IU – Nicolas Radicic 34-yard field goal (Drive: 9 plays, 48 yards, 4:00; '''Notre Dame 14–3''')
+*(0:07) ND – Mitch Jeter 49-yard field goal (Drive: 12 plays, 52 yards, 3:19; '''Notre Dame 17–3''')
+;Third quarter
+*(4:21) ND – Mitch Jeter 33-yard field goal (Drive: 11 plays, 28 yards, 6:43; '''Notre Dame 20–3''')
+;Fourth quarter 
+*(4:50) ND – Riley Leonard 1-yard run, Mitch Jeter kick (Drive: 9 plays, 78 yards, 5:44; '''Notre Dame 27–3''')
+*(1:27) IU – Myles Price 7-yard pass from Kurtis Rourke, Kurtis Rourke pass to Elijah Sarratt for Two-Point Conversion (Drive: 12 plays, 76 yards, 3:23; '''Notre Dame 27–11''')
+*(0:25) IU – Omar Cooper Jr. 23-yard pass from Kurtis Rourke, Two-Point Conversion failed (Drive: 8 plays, 50 yards, 1:02; '''Notre Dame 27–17''')
+}}
+This game marked the first time a home game would air on ESPN and ABC since the [[1990 Notre Dame Fighting Irish football team|1990 season]]. The reason it aired on those networks instead of NBC was due to the fact that playoff games aren't part of [[Notre Dame Football on NBC|Notre Dame's deal with NBC]].<ref>{{cite web |title=ESPN, ABC To Simulcast First Non-NBC Notre Dame Home Game Since 1990 |url=https://frontofficesports.com/espn-abc-to-simulcast-first-non-nbc-notre-dame-home-game-since-1990 |website=Front Office Sports |date=December 8, 2024}}</ref>
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Indiana Hoosiers}}"|IU !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 17|| 20
+|-
+| Total yards || 278 || 394
+|-
+| Rushing yards || 63 || 193
+|-
+| Passing yards || 215|| 201
+|-
+| Passing: Comp–Att–Int || 20–33–1 || 23–32–1
+|-
+| Time of possession || 24:17|| 35:43
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Indiana Hoosiers}}; text-align:center;"|'''Indiana'''
+| Passing || [[Kurtis Rourke]] || 20/34, 215 yards, 2 TD, INT
+|-
+| Rushing || [[Justice Ellison]] || 11 carries, 37 yards
+|-
+| Receiving || [[Elijah Sarratt]] || 4 receptions, 67 yards 
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 23/32, 201 yards, TD, INT 
+|-
+| Rushing || Jeremiyah Love || 8 carries, 108 yards, TD 
+|-
+| Receiving || Jordan Faison || 7 receptions, 89 yards 
+|}
+{{Clear}}
+
+===No. 2 Georgia (Sugar Bowl / College Football Playoff Quarterfinal)===
+{{see also|2024 Georgia Bulldogs football team|2025 Sugar Bowl|2024–25 College Football Playoff#Quarterfinals|label 3=2024–25 College Football Playoff}}
+This will be the fourth meeting between the Fighting Irish and the Bulldogs.<ref>{{cite web |url=https://www.winsipedia.com/georgia/vs/notre-dame|title=Georgia Bulldogs vs. Notre Dame Fighting Irish football series history |website=winsipedia.com |accessdate=December 9, 2024}}</ref> The two teams have previously met in the postseason just once, in the [[1981 Sugar Bowl]], which resulted in a 17–10 Georgia win. Though Georgia won all three previous matchups between the teams, each game was decided by seven points or less.
+
+The game was delayed from January{{nbsp}}1 to January{{nbsp}}2 after a [[2025 New Orleans truck attack|truck attack]] that took place in the nearby [[French Quarter]].<ref name=":0">{{Cite web |last=Robinson |first=Chelsea |date=2025-01-01 |title=Sugar Bowl will be postponed amid investigation into terror attack |url=https://www.wdsu.com/article/sugar-bowl-new-orleans-postponed-terror-attack/63316433 |access-date=2025-01-01 |website=WDSU |language=en}}</ref>
+{{Americanfootballbox
+|titlestyle= {{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|bg=#fff
+|bg2=#eee
+|title=2025 Sugar Bowl<br/>No. 5 Notre Dame Fighting Irish (12–1) vs No. 2 Georgia Bulldogs (11–2) – Game summary
+|date={{tooltip|January 2, 2025|Thursday}}{{efn|The Sugar Bowl was originally scheduled for January 1, but was postponed a day later due to the [[2025 New Orleans truck attack|terrorist attack]] that took place early that morning in the nearby [[French Quarter]].<ref name="Schlabach" />}}
+|time=4:00 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 5 Fighting Irish'''
+|R1=0|R2=13|R3=7|R4=3
+|home=No. 2 Bulldogs
+|H1=0|H2=3|H3=7|H4=0
+|stadium= [[Caesars Superdome]] • [[New Orleans]], [[Louisiana]]
+|attendance= 57,267
+|weather=Temperature: {{convert|61|F|C}} • Wind: E 7 MPH • Weather: Indoors
+|referee=Michael Vandervelde ([[Big 12 Conference|Big 12]])<ref>{{cite web|url=https://www.footballzebras.com/2024/12/2024-25-bowl-officiating-assignments/|title=2024-25 bowl officiating assignments|website=footballzebras.com|first=Ben|last=Austro|date=December 9, 2024|access-date=December 10, 2024}}</ref>
+|TV=[[ESPN College Football|ESPN]]
+|TVAnnouncers=Sean McDonough (play-by-play), Greg McElroy (analyst), and Molly McGrath (sideline)
+|reference=[https://fightingirish.com/boxscore/427102/ Box score], [https://fightingirish.com/irish-defense-stifles-georgia-for-a-sweet-sugar-bowl-win/ Recap]
+|scoring=
+'''First quarter'''
+* ''No scoring plays''
+'''Second quarter'''
+* (12:14) UGA - [[Peyton Woodring]] 41-yard field goal (Drive: 5 plays, 55 yards, 2:00; '''Georgia 3–0''')
+* (8:20) ND - Mitch Jeter 44-yard field goal (Drive: 8 plays, 49 yards, 3:54; '''Tied 3–3''')
+* (0:39) ND - Mitch Jeter 48-yard field goal (Drive: 10 plays, 32 yards, 2:28; '''Notre Dame 6–3''')
+* (0:27) ND - Beaux Collins 13-yard pass from Riley Leonard, Mitch Jeter kick (Drive: 1 play, 13 yards, 0:06; '''Notre Dame 13–3''')
+'''Third quarter'''
+* (14:45) ND - Jayden Harrison 98-yard kickoff return, Mitch Jeter kick (Drive: 2 plays, 16 yards, 0:27; '''Notre Dame 20–3''')
+* (9:36) UGA - [[Cash Jones (American football)|Cash Jones]] 32-yard pass from [[Gunner Stockton]], Peyton Woodring kick (Drive: 5 plays, 63 yards, 2:12; '''Notre Dame 20–10''')
+'''Fourth quarter'''
+* (13:47) ND - Mitch Jeter 47-yard field goal (Drive: 8 plays, 29 yards, 4:18; '''Notre Dame 23–10''')
+}}
+
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}"|UGA
+|-
+| First downs || 14 || 16
+|-
+| Total yards || 244 || 296
+|-
+| Rushing yards || 154 || 62
+|-
+| Passing yards || 90 || 234
+|-
+| Passing: Comp–Att–Int || 15–24–0 || 20–32–0
+|-
+| Time of possession || 31:47 || 28:13
+|-
+|}
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"|'''Notre Dame'''
+| Passing || Riley Leonard || 15/24, 90 yards, TD
+|-
+| Rushing || Riley Leonard || 14 carries, 80 yards
+|-
+| Receiving || Jordan Faison || 4 receptions, 46 yards
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Georgia Bulldogs|color=white}}; text-align:center;"|'''Georgia'''
+| Passing || [[Gunner Stockton]] || 20/32, 234 yards, TD
+|-
+| Rushing || [[Trevor Etienne]] || 11 carries, 38 yards
+|-
+| Receiving || [[Arian Smith]] || 1 reception, 67 yards
+|}
+{{Clear}}
+
+===No. 4 Penn State (Orange Bowl / College Football Playoff Semifinal)===
+{{see also|2024 Penn State Nittany Lions football team|2025 Orange Bowl|2024–25 College Football Playoff#Semifinals|label 3=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|titlestyle={{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;
+|state=autocollapse
+|title=College Football Playoff Semifinal at the 2025 Capital One Orange Bowl<br/>No. 5 Notre Dame (13–1) vs No. 4 Penn State Nittany Lions (13–2)
+|date={{tooltip|January 9, 2025|Thursday}}
+|time=7:30 p.m. [[Eastern Time Zone|EST]]
+|road='''No. 5 Fighting Irish'''
+|R1=0 |R2=3 |R3=7 |R4=17
+|home=No. 4 Nittany Lions
+|H1=0 |H2=10 |H3=0 |H4=14
+|stadium=[[Hard Rock Stadium]] • [[Miami Gardens, Florida]]
+|attendance=66,881
+|weather=Temperature: {{convert|56|F|C}} • Wind: N/A • Weather: Sunny
+|referee=Michael Vandervelde
+|TV=ESPN
+|TVAnnouncers=Sean McDonough (play-by-play), Greg McElroy (color commentator), Molly McGrath and [[Katie George (sportscaster)|Katie George]] (sideline)
+|reference=[https://fightingirish.com/boxscore/427629/ Box score], [https://fightingirish.com/irish-outlast-penn-state-in-instant-classic-orange-bowl-win/ Recap]
+|scoring=
+;First quarter
+''No scoring''
+;Second quarter
+*PSU – Ryan Barker, 20-yard field goal, 14:52 (PSU 3–0)
+*PSU – [[Nicholas Singleton]], 5-yard TD run, Barker kick, 2:18 (PSU 10–0)
+*ND – Mitch Jeter, 41-yard field goal, 0:00 (PSU 10-3)
+;Third quarter
+*ND – [[Riley Leonard]], 3-yard TD run, Jeter kick, 10:46 (TIE 10–10)
+;Fourth quarter
+*ND – [[Jeremiyah Love]], 2-yard TD run, Jeter kick, 14:07 (UND 17–10)
+*PSU – Singleton, 7-yard TD run, Barker kick, 10:20 (TIE 17–17)
+*PSU – Singleton, 7-yard TD run, Barker kick, 7:55 (PSU 24–17)
+*ND – [[Jaden Greathouse]], 54-yard TD pass from Leonard, Jeter kick, 4:38 (TIE 24–24)
+*ND – Jeter, 41-yard field goal, 0:08 (UND 27–24)
+}}
+{| class="wikitable" style="float: left;"
+! Statistics !! style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}"|ND !!style="{{CollegePrimaryStyle|Penn State Nittany Lions}}"|PSU
+|-
+| First downs || 23 || 20
+|-
+| Total yards || 73–383 || 75–339
+|-
+| Rushing yards || 42–116 || 42–204
+|-
+| Passing yards || 267 || 135
+|-
+| Passing: comp–att–int || 21–31–2 || 12–23–1
+|-
+| Time of possession || 29:56 || 30:04
+|-
+|}
+
+{| class="wikitable" style="float: right;"
+! Team !! Category !! Player !! Statistics
+|-
+|rowspan=3 style="{{CollegeSecondaryStyle|Notre Dame Fighting Irish}}; text-align:center;"| '''Notre Dame''' || Passing || Riley Leonard || 15/23, 223 yards, TD, 2 INT
+|-
+| Rushing || Jeremiyah Love || 11 carries, 45 yards, TD
+|-
+| Receiving || Jaden Greathouse || 7 receptions, 105 yards, TD
+|-
+|rowspan=3 style="{{CollegePrimaryStyle|Penn State Nittany Lions}}; text-align:center;"| '''Penn State''' || Passing || [[Drew Allar]] || 12/23, 135 yards, INT
+|-
+| Rushing || [[Nicholas Singleton]] || 15 carries, 84 yards, 3 TD
+|-
+| Receiving || [[Tyler Warren]] || 6 receptions, 75 yards
+|}
+{{Clear}}
+
+===vs No. 6 Ohio State (CFP National Championship Game)===
+{{see also|2024 Ohio State Buckeyes football team|2025 College Football Playoff National Championship|2024–25 College Football Playoff#Championship|label 3=2024–25 College Football Playoff}}
+{{Americanfootballbox
+|bg=#fff
+|bg2=#eee
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish}};text-align:center;
+|state=autocollapse
+|title=2025 College Football Playoff National Championship<br>No. 6 Ohio State Buckeyes (13-2, 7-2) vs. No. 5 Notre Dame Fighting Irish (14-1) – Game summary
+|date={{tooltip|January 20, 2025|Monday}}
+|time=7:30 p.m. [[Eastern Time Zone|EST]]
+|road=No. 6 Buckeyes
+|R1=0 |R2=21 |R3=10 |R4=3
+|home=No. 5 Fighting Irish
+|H1=7 |H2=0 |H3=8 |H4=8
+|stadium=[[Mercedes-Benz Stadium]] • [[Atlanta|Atlanta, Georgia]]
+|attendance=
+|weather=<!--Temperature: {{convert|--|F|C}} • Wind: N/A • --> Indoors (roof closed)
+|referee=Steve Marlowe
+|TV=ESPN
+|TVAnnouncers= Chris Fowler (play-by-play), Kirk Herbstreit (analyst), Holly Rowe (sideline reporter), and [[Molly McGrath]] (sideline reporter)
+|reference=<ref name="h971">{{cite web | last=Pells | first=Eddie | title=Ohio State wins 1st national title since 2014, outlasting Notre Dame 34-23 in CFP championship game | website=AP News | date=2025-01-20 | url=https://apnews.com/article/cfp-national-championship-ohio-state-notre-dame-1179b47b57053e9a237f98ca56ebe50d | access-date=2025-01-21}}</ref>
+|scoring=
+;First quarter
+*(5:15) ND – Riley Leonard 1-yard run, Mitch Jeter kick (Drive: 18 plays, 75 yards, 9:45; '''Notre Dame 7–0''')
+;Second quarter
+*(14:10) OSU – Jeremiah Smith 8-yard pass from Will Howard, [[Jayden Fielding]] kick (Drive: 11 plays, 75 yards, 6:05; '''Tied 7–7''')
+*(6:15) OSU – Quinshon Judkins 9-yard run, Jayden Fielding kick (Drive: 10 plays, 76 yards, 6:06; '''Ohio State 14–7''')
+*(0:27) OSU – Quinshon Judkins 6-yard pass from Will Howard, Jayden Fielding kick (Drive: 12 plays, 80 yards, 4:26; '''Ohio State 21–7''')
+;Third quarter
+*(12:46) OSU – Quinshon Judkins 1-yard run, Jayden Fielding kick (Drive: 5 play, 75 yards, 12:46; '''Ohio State 28–7''')
+*(7:52) OSU – Jayden Fielding 46-yard field goal (Drive: 6 plays, 5 yards, 3:26; '''Ohio State 31–7''')
+*(3:03) ND – Jaden Greathouse 34-yard pass from Riley Leonard, 2-point conversion (Drive: 10 plays, 75 yards, 4:49; '''Ohio State 31–15''')
+;Fourth quarter 
+*(4:15) ND – Jaden Greathouse 30-yard pass from Riley Leonard, 2-point conversion (Drive: 6 plays, 80 yards, 2:10; '''Ohio State 31–23''')
+*(0:26) OSU – Jayden Fielding 33-yard field goal (Drive: 9 plays, 61 yards, 3:49; '''Ohio State 34–23''')
+}}
+{| class="wikitable" style="float:left"
+! Statistics !! style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}"|OSU !!style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}"|ND
+|-
+| First downs || 22 || 19
+|-
+| Plays–yards || 62–445 || 58–308
+|-
+| Rushes–yards || 41–214 || 26–53
+|-
+| Passing yards || 231 || 255
+|-
+| Passing: {{abbr|comp|Completions}}–{{abbr|att|Attempts}}–{{abbr|int|Interceptions}} || 17–21–0 || 22–32–0
+|-
+| Time of possession || 32:25 || 27:35
+|}
+{| class="wikitable" style="float:right"
+! Team !! Category !! Player !! Statistics
+|-
+! rowspan=3 style="{{CollegeSecondaryStyle|Ohio State Buckeyes|color=black}}|Ohio State 
+| Passing
+| [[Will Howard (American football)|Will Howard]]
+| 17/21, 231 yards, 2 TD 
+|-
+| Rushing
+| [[Quinshon Judkins]]
+| 11 carries, 100 yards, 2 TD 
+|-
+| Receiving
+| [[Jeremiah Smith (American football)|Jeremiah Smith]]
+| 5 receptions, 88 yards, TD 
+|-
+! rowspan=3 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish}}|Notre Dame 
+| Passing
+| Riley Leonard 
+| 22/31, 255 yards, 2 TD 
+|-
+| Rushing
+| Riley Leonard 
+| 17 carries, 40 yards, TD 
+|-
+| Receiving
+| Jaden Greathouse 
+| 6 receptions, 128 yards, 2 TD 
+|}
+{{Clear}}
+
+==Personnel==
+===Roster===
+{{American football roster/Header|year=2024|team=Notre Dame Fighting Irish|teamcolors=y
+|offensive_players=
+{{American football roster/Player|first=Deion|last=Colzie|num=0|pos=WR|class=RJR}}
+{{American football roster/Player|first=Jaden|last=Greathouse|num=1|pos=WR|class=SO|link=y}}
+{{American football roster/Player|first=Jayden|last=Harrison|num=2|pos=WR|class=RSR|link=y}}
+{{American football roster/Player|first=Gi'Bran|last=Payne|num=3|pos=RB|class=RSO|inj=y}}
+{{American football roster/Player|first=Jeremiyah|last=Love|num=4|pos=RB|class=SO|link=y}}
+{{American football roster/Player|first=Beaux|last=Collins|num=5|pos=WR|class=SR|link=y}}
+{{American football roster/Player|first=Jordan|last=Faison|num=6|pos=WR|class=SO|link=y}}
+{{American football roster/Player|first=Kenny|last=Minchey|num=8|pos=QB|class=RFR|link=y}}
+{{American football roster/Player|first=Eli|last=Raridon|num=9|pos=TE|class=JR|link=y}}
+{{American football roster/Player|first=Kris|last=Mitchell|num=10|pos=WR|class=RSR|link=y}}
+{{American football roster/Player|first=KK|last=Smith|num=11|pos=WR|class=RFR|inj=y}}
+{{American football roster/Player|first=CJ|last=Carr|num=12|pos=QB|class=FR|rs=y|link=y}}
+{{American football roster/Player|first=Riley|last=Leonard|num=13|pos=QB|class=SR|note=C|link=y}}
+{{American football roster/Player|first=Micah|last=Gilbert|num=14|pos=WR|class=FR|rs=y|link=y}}
+{{American football roster/Player|first=Anthony|last=Rezac|num=15|pos=QB|class=FR|note=W}}
+{{American football roster/Player|first=Cam|last=Williams|num=17|pos=WR|class=FR|rs=y}}
+{{American football roster/Player|first=Steve|last=Angeli|num=18|pos=QB|class=RSO|link=y}}
+{{American football roster/Player|first=Logan|last=Saldate|num=19|pos=WR|class=FR|rs=y}}
+{{American football roster/Player|first=Aneyas|last=Williams|num=20|pos=RB|class=FR|link=y}}
+{{American football roster/Player|first=Kedren|last=Young|num=21|pos=RB|class=FR|rs=y}}
+{{American football roster/Player|first=Devyn|last=Ford|num=22|pos=RB|class=RSR}}
+{{American football roster/Player|first=Jadarian|last=Price|num=24|pos=RB|class=RSO|link=y}}
+{{American football roster/Player|first=Dylan|last=Devezin|num=25|pos=RB|class=JR|note=W}}
+{{American football roster/Player|first=Tyler|last=Buchner|num=26|pos=WR|class=RJR|note=W|link=y}}
+{{American football roster/Player|first=Justin|last=Fisher|num=32|pos=RB|class=JR|note=W}}
+{{American football roster/Player|first=Matt|last=Jeffery|num=33|pos=WR|class=FR|rs=y|note=W}}
+{{American football roster/Player|first=Jake|last=Tafelski|num=35|pos=RB|class=RSR|note=W}}
+{{American football roster/Player|first=Davis|last=Sherwood|num=38|pos=TE|class=SR}}
+{{American football roster/Player|first=Andrew|last=Yanoshak|num=39|pos=TE|class=SR|note=W}}
+{{American football roster/Player|first=Henry|last=Garrity|num=42|pos=TE|class=SO|note=W}}
+{{American football roster/Player|first=Rocco|last=Spindler|num=50|pos=OL|class=RJR|link=y}}
+{{American football roster/Player|first=Anthonie|last=Knapp|num=54|pos=OL|class=FR|inj=y|link=y}}
+{{American football roster/Player|first=Chris|last=Terek|num=55|pos=OL|class=RFR}}
+{{American football roster/Player|first=Charles|last=Jagusah|num=56|pos=OL|class=RFR|link=y}}
+{{American football roster/Player|first=Aamil|last=Wagner|num=59|pos=OL|class=RSO|link=y}}
+{{American football roster/Player|first=Max|last=Anderson|num=60|pos=OL|class=FR|note=W}}
+{{American football roster/Player|first=Robbie|last=Wollan|num=61|pos=OL|class=FR|note=W|inj=y}}
+{{American football roster/Player|first=Joe|last=Otting|num=64|pos=OL|class=RFR}}
+{{American football roster/Player|first=Ashton|last=Craig|num=70|pos=OL|class=RSO|inj=y|link=y}}
+{{American football roster/Player|first=Styles|last=Prescod|num=71|pos=OL|class=FR|rs=y|inj=y}}
+{{American football roster/Player|first=Sam|last=Pendleton|num=72|pos=OL|class=RFR}}
+{{American football roster/Player|first=Peter|last=Jones|num=73|pos=OL|class=FR|rs=y}}
+{{American football roster/Player|first=Billy|last=Schrauth|num=74|pos=OL|class=RSO|link=y}}
+{{American football roster/Player|first=Sullivan|last=Absher|num=75|pos=OL|class=RFR}}
+{{American football roster/Player|first=Guerby|last=Lambert|num=76|pos=OL|class=FR|rs=y|link=y}}
+{{American football roster/Player|first=Ty|last=Chan|num=77|pos=OL|class=RSO}}
+{{American football roster/Player|first=Pat|last=Coogan|num=78|pos=OL|class=RJR|link=y}}
+{{American football roster/Player|first=Tosh|last=Baker|num=79|pos=OL|class=RSR}}
+{{American football roster/Player|first=Xavier|last=Southall|num=80|pos=WR|class=FR|note=W}}
+{{American football roster/Player|first=Jack|last=Polian|num=81|pos=WR|class=SR|note=W}}
+{{American football roster/Player|first=Leo|last=Scheidler|num=82|pos=WR|class=JR|note=W}}
+{{American football roster/Player|first=Jayden|last=Thomas|num=83|pos=WR|class=RJR|link=y}}
+{{American football roster/Player|first=Kevin|last=Bauman|num=84|pos=TE|class=RSR}}
+{{American football roster/Player|first=Jack|last=Larsen|num=85|pos=TE|class=FR|rs=y}}
+{{American football roster/Player|first=Alex|last=Whitman|num=86|pos=WR|class=SO|note=W}}
+{{American football roster/Player|first=Cooper|last=Flanagan|num=87|pos=TE|class=SO|inj=y}}
+{{American football roster/Player|first=Mitchell|last=Evans|dab=Mitchell Evans (American football)|num=88|pos=TE|class=SR|link=y}}
+{{American football roster/Player|first=Charlie|last=Selna|num=89|pos=TE|class=RSR|note=W}}
+
+|defensive_players=
+{{American football roster/Player|first=Xavier|last=Watts|num=0|pos=S|class=RSR|note=C|link=y}}
+{{American football roster/Player|first=Jordan|last=Clark|dab=Jordan Clark (American football)|num=1|pos=S|class=RSR|link=y}}
+{{American football roster/Player|first=Rod|last=Heard II|num=2|pos=S|class=RSR|link=y}}
+{{American football roster/Player|first=Jaylen|last=Sneed|num=3|pos=LB|class=RSO|link=y}}
+{{American football roster/Player|first=Jaiden|last=Ausberry|num=4|pos=LB|class=RFR|link=y}}
+{{American football roster/Player|first=Boubacar|last=Traore|dab=Boubacar Traore (American football)|num=5|pos=DL|class=RFR|inj=y|link=y}}
+{{American football roster/Player|first=Jaden|last=Mickey|num=7|pos=CB|class=JR|rs=y}}
+{{American football roster/Player|first=Adon|last=Shuler|num=8|pos=S|class=RFR|link=y}}
+{{American football roster/Player|first=RJ|last=Oben|num=9|pos=DL|class=RSR|link=y}}
+{{American football roster/Player|first=Loghan|last=Thomas|num=10|pos=DL|class=FR}}
+{{American football roster/Player|first=Jordan|last=Botelho|num=12|pos=DL|class=RSR|inj=y|link=y}}
+{{American football roster/Player|first=Ben|last=Minich|num=13|pos=S|class=RFR}}
+{{American football roster/Player|first=Leonard|last=Moore|dab=Leonard Moore (American football)|num=15|pos=CB|class=FR|link=y}}
+{{American football roster/Player|first=Tae|last=Johnson|dab=Brauntae Johnson|num=16|pos=S|class=FR|rs=y|link=y}}
+{{American football roster/Player|first=Brenan|last=Vernon|num=17|pos=DL|class=RFR}}
+{{American football roster/Player|first=Chance|last=Tucker|num=18|pos=CB|class=RJR|inj=y}}
+{{American football roster/Player|first=Marty|last=Auer|num=19|pos=CB|class=SR|note=W|inj=y}}
+{{American football roster/Player|first=Benjamin|last=Morrison|num=20|pos=CB|class=JR|note=C|inj=y|link=y}}
+{{American football roster/Player|first=Karson|last=Hobbs|num=21|pos=CB|class=FR}}
+{{American football roster/Player|first=Kennedy|last=Urlacher|num=23|pos=S|class=FR|link=y}}
+{{American football roster/Player|first=Jack|last=Kiser|num=24|pos=LB|class=RSR|note=C|link=y}}
+{{American football roster/Player|first=Preston|last=Zinter|num=25|pos=LB|class=RFR|link=y}}
+{{American football roster/Player|first=Kyngstonn|last=Viliamu-Asa|num=27|pos=LB|class=FR|link=y}}
+{{American football roster/Player|first=Luke|last=Talich|num=28|pos=S|class=SO|link=y}}
+{{American football roster/Player|first=Christian|last=Gray|dab=Christian Gray (American football)|num=29|pos=CB|class=SO|link=y}}
+{{American football roster/Player|first=Bryce|last=Young|dab=Bryce Young (defensive end)|num=30|pos=DL|class=FR|link=y}}
+{{American football roster/Player|first=Taebron|last=Bennie-Powell|num=31|pos=S|class=FR|rs=y|inj=y}}
+{{American football roster/Player|first=Isaiah|last=Dunn|num=32|pos=CB|class=JR|note=W}}
+{{American football roster/Player|first=Tre|last=Reader|num=33|pos=LB|class=JR|note=W}}
+{{American football roster/Player|first=Drayk|last=Bowen|num=34|pos=LB|class=SO|link=y}}
+{{American football roster/Player|first=Teddy|last=Rezac|num=35|pos=LB|class=FR|rs=y}}
+{{American football roster/Player|first=Bodie|last=Kahoun|num=36|pos=LB|class=FR|rs=y|inj=y}}
+{{American football roster/Player|first=Max|last=Hurleman|num=37|pos=CB|class=RSR|note=W|link=y}}
+{{American football roster/Player|first=Tommy|last=Powlus|num=38|pos=LB|class=FR|note=W}}
+{{American football roster/Player|first=Joshua|last=Burnham|num=40|pos=DL|class=RSO|link=y}}
+{{American football roster/Player|first=Donovan|last=Hinish|num=41|pos=DL|class=RSO}}
+{{American football roster/Player|first=Cole|last=Mullins|num=42|pos=DL|class=FR|rs=y}}
+{{American football roster/Player|first=Kahanu|last=Kia|num=43|pos=LB|class=RFR|inj=y}}
+{{American football roster/Player|first=Junior|last=Tuihalamaka|num=44|pos=DL|class=JR}}
+{{American football roster/Player|first=Kobi|last=Onyiuke|num=45|pos=DL|class=JR|note=W}}
+{{American football roster/Player|first=Jerry|last=Rullo|num=46|pos=LB|class=JR|note=W}}
+{{American football roster/Player|first=Jason|last=Onye|num=47|pos=DL|class=RJR|inj=y|link=y}}
+{{American football roster/Player|first=Mickey|last=Brown|num=48|pos=CB|class=JR|note=W}}
+{{American football roster/Player|first=Charles|last=Du|num=49|pos=CB|class=JR|note=W}}
+{{American football roster/Player|first=Howard|last=Cross III|num=56|pos=DL|class=RSR|link=y}}
+{{American football roster/Player|first=Grant|last=Ristoff|num=58|pos=DL|class=RSR|note=W}}
+{{American football roster/Player|first=Sean|last=Sevillano Jr.|num=59|pos=DL|class=FR|rs=y}}
+{{American football roster/Player|first=Armel|last=Mukam|num=88|pos=DL|class=RFR}}
+{{American football roster/Player|first=Quentin|last=Autry|num=93|pos=DL|class=RSR|note=W|inj=y}}
+{{American football roster/Player|first=Gabriel|last=Rubio|num=97|pos=DL|class=RJR|link=y}}
+{{American football roster/Player|first=Devan|last=Houstan|num=98|pos=DL|class=RFR}}
+{{American football roster/Player|first=Rylie|last=Mills|num=99|pos=DL|class=RSR|note=C|inj=y|link=y}}
+
+|special_teams_players=
+{{American football roster/Player|first=James|last=Rendell|num=16|pos=P|class=RSR}}
+{{American football roster/Player|first=Chris|last=Salerno|num=26|pos=K|class=SR|note=W}}
+{{American football roster/Player|first=Rino|last=Monteforte|num=39|pos=LS|class=JR|note=W}}
+{{American football roster/Player|first=Marcello|last=Diomede|num=48|pos=K|class=SO|note=W}}
+{{American football roster/Player|first=Andrew|last=Kros|num=49|pos=LS|class=SO|note=W}}
+{{American football roster/Player|first=Eric|last=Goins|num=90|pos=P|pos2=K|class=RSR|note=W}}
+{{American football roster/Player|first=William|last=Bartel|num=91|pos=P|class=RSR|note=W}}
+{{American football roster/Player|first=Zac|last=Yoakam|num=92|pos=K|class=JR|note=W}}
+{{American football roster/Player|first=Joseph|last=Vinci|num=96|pos=LS|class=FR|rs=y|note=W}}
+{{American football roster/Player|first=Mitch|last=Jeter|num=98|pos=K|class=RSR}}
+}}
+{{American football roster/Footer
+|head_coach=
+*[[Marcus Freeman]]
+|asst_coach=
+*[[Deland McCullough]] – ''Associate head coach/running backs''
+*[[Mike Denbrock]] – ''Offensive coordinator/tight ends''
+*[[Al Golden]] – ''Defensive coordinator''
+*Marty Biagi – ''Special teams coordinator/assistant defensive backs''
+*[[Gino Guidugli]] – ''Quarterbacks/pass game coordinator''
+*[[Mike Brown (wide receiver)|Mike Brown]] – ''Wide receivers''
+*[[Joe Rudolph]] – ''Offensive line''
+*[[Al Washington (coach)|Al Washington]] – ''Defensive line/defensive run game coordinator''
+*[[Max Bullough]] – ''Linebackers''
+*[[Mike Mickens]] – ''Defensive backs/defensive pass game coordinator''
+*Loren Landow – ''Director of football performance''
+|roster_url=https://fightingirish.com/sports/football/roster/season/2024-25/
+|accessdate=January 20, 2025
+|otherlegend=* '''(W)''' [[Walk-on (sports)|Walk-on]]
+}}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Single Set Back
+| DScheme       = 4-2
+| SpecialTeams  = Yes
+| KeyReserves   = Yes
+| 3Deep         = Yes
+| QB_Starter    = [[Riley Leonard]]
+| QB_Backup     = [[Steve Angeli]]
+| QB_Third      = –
+| RB1_Starter   = [[Jeremiyah Love]]
+| RB1_Backup    = [[Jadarian Price]]
+| RB1_Third     = [[Aneyas Williams]]<br>Devyn Ford
+| RB2_Starter   = 
+| RB2_Backup    = 
+| RB2_Third     =
+| FB_Starter    = 
+| FB_Backup     = 
+| FB_Third      = 
+| SB1_Starter   = 
+| SB1_Backup    = 
+| SB1_Third     = 
+| SB2_Starter   =
+| SB2_Backup    =
+| SB2_Third     =
+| WR1_Starter   = [[Jordan Faison]]
+| WR1_Backup    = [[Kris Mitchell]]
+| WR1_Third     = –
+| WR1_SchoolName= WR-X
+| WR2_Starter   = [[Beaux Collins]]
+| WR2_Backup    = [[Jayden Thomas]]
+| WR2_Third     = –
+| WR2_SchoolName= WR-Z
+| WR3_Starter   = [[Jaden Greathouse]]
+| WR3_Backup    = [[Jayden Harrison]]
+| WR3_Third     = –
+| WR3_SchoolName= WR-F
+| WR4_Starter   = 
+| WR4_Backup    = 
+| WR4_Third     = 
+| TE1_Starter   = [[Mitchell Evans (American football)|Mitchell Evans]]
+| TE1_Backup    = [[Eli Raridon]]
+| TE1_Third     = –
+| TE2_Starter   = 
+| TE2_Backup    = 
+| TE2_Third     = 
+| TE2_SchoolName= 
+| LT_Starter    = [[Charles Jagusah]]
+| LT_Backup     = Tosh Baker
+| LT_Third      = –
+| LG_Starter    = [[Billy Schrauth]]
+| LG_Backup     = Sullivan Absher
+| LG_Third      = –
+| C_Starter     = [[Pat Coogan]]
+| C_Backup      = Sam Pendleton
+| C_Third       = Joe Otting
+| RG_Starter    = [[Rocco Spindler]]
+| RG_Backup     = Sam Pendleton
+| RG_Third      = Chris Terek
+| RT_Starter    = [[Aamil Wagner]]
+| RT_Backup     = [[Guerby Lambert]]
+| RT_Third      = –
+| WLB_Starter   = [[Jack Kiser]]
+| WLB_Backup    = [[Jaylen Sneed]]
+| WLB_Third     = [[Jaiden Ausberry]]
+| ROLB_Starter  = 
+| ROLB_Backup   = 
+| ROLB_Third    = 
+| RILB_Starter  = 
+| RILB_Backup   = 
+| RILB_Third    = 
+| MLB_Starter   = 
+| MLB_Backup    = 
+| MLB_Third     = 
+| LILB_Starter  = 
+| LILB_Backup   = 
+| LILB_Third    = 
+| LOLB_Starter  = 
+| LOLB_Backup   = 
+| LOLB_Third    = 
+| SLB_Starter   = [[Drayk Bowen]]
+| SLB_Backup    = [[Kyngstonn Viliamu-Asa]]
+| SLB_Third     = –
+| FS_Starter    = [[Xavier Watts]]
+| FS_Backup     = [[Rod Heard II]]
+| FS_Third      = –
+| SS_Starter    = [[Adon Shuler]]
+| SS_Backup     = [[Luke Talich]]
+| SS_Third      = [[Kennedy Urlacher]]
+| SS_SchoolName = BS
+| S_Starter     = [[Jordan Clark (American football)|Jordan Clark]]
+| S_Backup      = Karson Hobbs
+| S_Third       = –
+| S_SchoolName  = NB
+| DB1_Starter   = [[Christian Gray (American football)|Christian Gray]]
+| DB1_Backup    = Karson Hobbs
+| DB1_Third     = –
+| DB2_Starter   = [[Leonard Moore (American football)|Leonard Moore]]
+| DB2_Backup    = [[Brauntae Johnson|Tae Johnson]]
+| DB2_Third     = –
+| RDE_Starter   = [[RJ Oben]]
+| RDE_Backup    = [[Bryce Young (defensive end)|Bryce Young]]
+| RDE_Third     = [[Joshua Burnham]]
+| RDT_Starter   = [[Howard Cross III]]
+| RDT_Backup    = Donovan Hinish
+| RDT_Third     = Sean Sevillano Jr.
+| NT_Starter    = 
+| NT_Backup     = 
+| NT_Third      = 
+| LDT_Starter   = [[Gabriel Rubio]]
+| LDT_Backup    = Armel Mukam
+| LDT_Third     = –
+| LDE_Starter   = [[Joshua Burnham]]
+| LDE_Backup    = Junior Tuihalamaka
+| LDE_Third     = Loghan Thomas
+| DE_SchoolName = VYPER
+| PK_Starter    = Mitch Jeter
+| P_Starter     = James Rendell
+| Kick_Returner = [[Jayden Harrison]]
+| Punt_Returner = [[Max Hurleman]]
+| Long_Snapper  = Rino Monteforte (Field goals, extra points)<br>Joseph Vinci (Punting)
+| Holder        = Chris Salerno
+
+| Key_Reserve_1 = [[Quarterback|'''QB''']] [[Kenny Minchey]]
+| Key_Reserve_2 = [[Wide receiver|'''WR''']] Deion Colzie
+| Key_Reserve_3 = [[Tight end|'''TE''']] Kevin Bauman, Davis Sherwood
+| Key_Reserve_4 = [[Offensive line|'''OL''']] Ty Chan
+| Key_Reserve_5 = [[Defensive line|'''DL''']] Devan Houstan, Brenan Vernon
+| Key_Reserve_6 = [[Linebacker|'''LB''']] [[Preston Zinter]]
+| Key_Reserve_7 = [[Safety (gridiron football position)|'''S''']] Ben Minich
+| Key_Reserve_8 = '''Injured''' Taebron Bennie-Powell (S), [[Jordan Botelho]] (DL), [[Ashton Craig]] (OL), Cooper Flanagan (TE), Bodie Kahoun (LB), Kahanu Kia (LB), [[Anthonie Knapp]] (OL), [[Rylie Mills]] (DL), [[Benjamin Morrison]] (CB), [[Jason Onye]] (DL), Gi'Bran Payne (RB), Styles Prescod (OL), KK Smith (WR), [[Boubacar Traore (American football)|Boubacar Traore]] (DL), Chance Tucker (CB)
+
+| ColWidth      = 170
+| Autosize      = Yes
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{Reflist}}
+
+{{Notre Dame Fighting Irish football navbox}}
+
+[[Category:2024 NCAA Division I FBS independents football season|Notre Dame]]
+[[Category:Notre Dame Fighting Irish football seasons]]
+[[Category:Sugar Bowl champion seasons]]
+[[Category:Orange Bowl champion seasons]]
+[[Category:2024–25 College Football Playoff participants|Notre Dame]]
+[[Category:2024 in sports in Indiana|Notre Dame Fighting Irish football]]

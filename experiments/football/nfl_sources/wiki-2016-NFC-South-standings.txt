@@ -1,0 +1,75 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#D0E7FF;vertical-align:middle;" | [[NFC South]]
+|-
+!width="150"| {{navbar|2016 NFC South standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="35"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| <sup>(2)</sup> [[2016 Atlanta Falcons season|Atlanta Falcons]]
+| 11
+| 5
+| 0
+| {{winpct|11|5|0}}
+| 5–1
+| 9–3
+| 540
+| 406
+| W4
+|-
+| [[2016 Tampa Bay Buccaneers season|Tampa Bay Buccaneers]] 
+| 9
+| 7
+| 0
+| {{winpct|9|7|0}}
+| 4–2
+| 7–5
+| 354
+| 369
+| W1
+|-
+| [[2016 New Orleans Saints season|New Orleans Saints]] 
+| 7
+| 9
+| 0
+| {{winpct|7|9|0}}
+| 2–4
+| 6–6
+| 469
+| 454
+| L1
+|-
+| [[2016 Carolina Panthers season|Carolina Panthers]] 
+| 6
+| 10
+| 0
+| {{winpct|6|10|0}}
+| 1–5
+| 5–7
+| 369
+| 402
+| L2
+|}<noinclude>
+
+==See also==
+* [[Template:2016 AFC North standings]]
+* [[Template:2016 AFC South standings]]
+* [[Template:2016 AFC East standings]]
+* [[Template:2016 AFC West standings]]
+* [[Template:2016 NFC North standings]]
+* [[Template:2016 NFC East standings]]
+* [[Template:2016 NFC West standings
+* [[Template:2016 AFC standings]]
+* [[Template:2016 NFC standings]]
+
+[[Category:NFC South standings templates]]
+[[Category:2016 NFL standings templates]]
+</noinclude>

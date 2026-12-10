@@ -8,6 +8,21 @@ This file and the Claude project doc `claude/production-checklist.md` hold the s
 - Short descriptions carry **no long-form link** (the "full story" lines were removed from the 16 Shorts that had one).
 - Why: the long-forms had a median of about 5 views each against about 1,475 for a Short, at four to five times the voice credits.
 
+## Workflow stages added Dec 9, 2026 (Daniel adopted them from a 12-stage workflow; these come first)
+Order for every new Short: **idea -> script -> fact check -> artifacts -> voice + align -> plan check -> contact sheet gate -> music -> render -> final pass -> independent review -> upload.** Everything below this section still applies. **Align with `public/<folder>/norender` in place**, so the Align workflow does not start the render before the plan check, the contact sheet gate and the music are done.
+- **Ideas:** when pitching, score each idea out of 10 on hook strength, visual fit (can our characters show it in our world), artifact availability (real public-domain photos or documents to use as props) and crowding (the overlap check). Recommend only ideas at 8 or more on all four, each with a one-line cold-open hook.
+- **Script:** stays at about 210-230 words for ~60 s (about 220 wpm; Daniel, Dec 9: "keep 220", not the workflow's 150). Word count under the script. One concrete visual moment per sentence; the hook in the first sentence.
+- **Fact check (a gate, before the voice):** a fresh agent that did not write the script follows `FACTCHECK.md` and writes `src/videos/<folder>/factcheck.md`, first line `VERIFIED` or `NOT VERIFIED`, every claim and every on-screen label with its status and source. No voice until it says `VERIFIED`. On `NOT VERIFIED`: rewrite, new checker.
+- **Real artifacts as props (optional, per Short):** a real photo, document, newspaper or map may appear only **inside the world**: a paper a character holds, a framed photo on a wall, a poster on a post, a slide on an in-world screen. Never a full-screen archival photo or a Ken Burns pan; if a beat can't be shown in-world, rewrite the beat. Each artifact once.
+  - Code: `src/videos/bridge/artifact.ts`. `loadArtifact(folder, file)` + `makeArtifact(tex, kind)` builds it **at its real size** (photo 16.5 cm, letter 27.9 cm, newspaper 58 cm, framed 40 cm + frame, poster 91 cm, map 1.2 m, book 40 cm, screen 2.4 m on the long side; the picture keeps its own proportions), lit like the set (`twoTone`). Never scale it up to read better: move the camera in. A paper held by a standing figure is centred at `HOLD_Y` (0.9 m) with its top under `CHIN_Y` (1.2 m), hands on its side edges (checked on look-B cards Dec 9: at these heights a newspaper reads as a newspaper and the face stays clear).
+  - In the world's `qa()`: `artifactScreen(name, artifactRect(a, cam), isSubject, people)` (fails full screen, too small to read when it is the subject, cut by the frame, or covering a face) and `artifactSize(a)` (fails a scaled artifact).
+  - Sources: files in `public/<folder>/artifacts/`, logged in `public/<folder>/artifacts/sources.json`: `[{"file", "kind", "shows", "primary", "backup", "license", "licensePage", "licenseCheckedOn", "shot", "word"}]`. Licence must be public domain, CC0 or US government work, **read on the source page itself** (never from memory). No Getty, Alamy, Shutterstock or other stock sites. Long side 1000 px or more.
+- **Plan check (before the contact sheet; Stage 7):** `node scripts/plancheck.mjs <folder> --stills`. Writes `shots.md` (every shot with its frames, time and words), `public/<folder>/timing.json` (words, cuts, labels) and `stills.json` (the middle frame of every shot). Fails on: the same camera angle twice in a row (same set, page and people, same direction, place and lens), a shot over 6 s whose camera does not move, `factcheck.md` missing or not `VERIFIED`, a label not listed as verified in it, and any artifact problem above. Fix and re-run until `PASS`. (Our pacing rule, a new setup every ~1.5 s, still applies; the 6 s rule is only a backstop.)
+- **Contact sheet gate (before the render; Daniel, Dec 9: Claude approves it, not him):** push `stills.json` (Preview stills workflow; or locally `node scripts/stills.mjs <Comp> 0.5 <frames> <dir>` with `BROWSER_EXE`), then tile them: `python3 scripts/sheet.py <dir> contact_sheet.jpg 6 public/<folder>/contact-labels.json`. A **fresh** reviewer (`REVIEW.md`, "Contact sheet review") gets the sheet, the stills, the narration with shot numbers and the digest, and writes `reviews/<folder>-contact.md` with `PASS` or `FAIL` and fixes by shot number. Fix every fault, re-run the plan check and the stills of the changed shots, new reviewer, until `PASS`. Then render without waiting for Daniel. This does not replace the framing check, the by-eye pass or the independent review of the rendered MP4.
+- **Music (Daniel, Dec 9: "yes background music"):** after aligning and before rendering, `python3 scripts/mix_short.py <folder> [bed]` writes `public/<folder>/mix.m4a`: one bed from the YouTube Audio Library set (pick it by mood; the script lists them) ducked 9 dB under the voice (about 16 dB below it), a whoosh on each whip cut, a thud on each stamp, mastered to -14 LUFS. Commit it before `render.json`; `render.yml` uses `mix.m4a` in place of `voice.mp3`. Open question: the Audio Library licence is for YouTube; check the track's licence before the same file goes to Facebook or Instagram.
+- **Fixes:** one bad shot is re-rendered alone and spliced in (`render.json` range + `splice.json`), never the whole Short.
+- **Outputs per Short:** `timeline.ts` (script), `factcheck.md`, `shots.md`, `public/<folder>/artifacts/` + `sources.json` (when used), `voice.mp3`, `timing.json`, the contact sheet review in `reviews/`, the rendered release.
+
 ## Start here: every mistake so far, by kind (digest, Dec 4, 2026)
 Thirty Shorts and twenty long-forms went out with faults that Daniel caught afterwards, and one Short (Desmond Doss) was stopped before it went public. This is the short form of every lesson; the dated sections further down have the detail and the code. **Read this list before scripting, again before the first render, and tick it shot by shot before uploading.** Goal (Daniel, Dec 4): every video better than the last.
 
@@ -79,7 +94,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Wind River) A slow take cannot be saved by Align (it stops at 1.3x): 235 words came out at 200 wpm, 74 s. Aim for about 215 words, and plan fewer cuts per sentence (16 of 44 shots fell under 45 frames and had to be merged).
 - (Wind River) An undivided share is not a geographic half: on a map, stripe the whole area in both colours. Check where a treaty was actually signed before choosing the room.
 - Hook: the surprising noun inside 1.5 s, no year as the first words, first word at frame 0.
-- ~210-230 words in ~60 s; fact check before voice; say "claimed" and "legend" where the record is thin; no verdict forced on a disputed history.
+- ~210-230 words in ~60 s (kept Dec 9); independent fact check before voice (`FACTCHECK.md`); say "claimed" and "legend" where the record is thin; no verdict forced on a disputed history.
 - After aligning: look for collapsed words and for shots under 45 frames.
 - Spacing: no two deadly disasters back to back; no two "why is X this colour" Shorts close together.
 
@@ -232,6 +247,95 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - A close-up on a board item is planned so the whole item (the "?" and the entire crack) fits between the pill's bottom and 61 %; move or resize the item on the page if the camera alone cannot.
 - Check every corner of a wide shot for the end of a set piece: aimed at the rib's end, the flood shot showed it as a straight-edged wedge against a hazy wall. Aim so the face runs out past the frame.
 
+**Lake Mead review (Dec 9: 35 faults)**
+- Sets carry no ink line, the ground included: put terrain sheets and lake beds on `NOINK`. The ink pass drew every terrain crease as a long black ruled stroke (lakebed contours, a diagonal across a slope, strokes across a beach).
+- No tiled bitmap on ground or beds. A grit or silt canvas repeated over the terrain drew square tile seams. Shade ground with seamless value noise in world space on top of the vertex colour (`smoothGround` in `lakemead/lsets.ts`). A crust texture on a model is drawn wrapped round its canvas edges so it tiles with no seam.
+- Water ripples fade out before their wavelength shrinks to a few pixels (`fwidth` of the water's position in the shader). Finer ripples aliased into blocky scanline stripes in the mirrored clouds and a halftone dot pattern on the near water.
+- An aircraft reads as itself at phone size. Give it an ink outline, an opaque double-sided skin (a single-sided fuselage showed the wing through it), and its key parts in frame: long fuselage, glazed nose, long straight wings, the engines, the tall fin. A crust that covers it (mussels) keeps the shape readable. Stopped props are bent back and short; a stopped blade standing straight up read as poking through the fuselage.
+- Screen direction holds across cuts: every camera on a moving vehicle stays on one side of its line of travel (Lake Mead: every crash camera on +x, so the plane always flies screen left). Cameras on things beside it (the rafts) stay on the same side.
+- A shot inside a vehicle shows it is inside: frames, glazing and controls round the people, and the hands on the controls. A green wall with open sky above read as outdoors.
+- An instrument face is one painted disc, bezel and all, square on and filling the upper middle of the frame. A separate bezel ring drew broken segments off centre, and an empty panel below it read as a dead lower third.
+- An in-world plate's lettering fits inside its own border with a margin (`fillText` with a max width). Plates the line is about sit above 58 %.
+- A cut lands on the frame where a caption group starts (`Math.ceil(onset * FPS)`), never two frames before it and never on a word inside a group. Otherwise the last line's caption is carried across the cut onto the next picture. `lakemead/story.ts` snaps every cut onto the nearest caption-group start (`GROUP_STARTS`, the same grouping as `shared/Captions.tsx`).
+- The same subject in three shots gets three different setups (side, height, distance). The same wreck from the same high rear-quarter three times was flagged as one repeated shot.
+- A label that names a group ("5 MEN / 2 RAFTS") starts only in the shot that shows them. A label that names a person ("BROKEN ARM") points at someone who shows it (a sling: `armSling` in `bridge/toon.ts`).
+- Several people in a vertical frame sit or stand side by side across the view, not one behind another. A raft's crew in a row along the camera's line hid the captain's face.
+- A rescue shows the rescuer (a boatman at the wheel), and "a private team" shows more than one person.
+- "Giving it back" or any claim about a thing shows the thing (the wreck's dark shape under the water). "Dropped" shows the drop: the water level falls during the shot and the pale ring grows.
+- A broken-off part (a tail fin) is shown lying beside the stub it came from, from above, so its outline reads.
+- A captain wears bars on his cap too (`bars` now also works on the `visor` cap). A badge alone read as no rank.
+- The end card's main figure is one of the story's people, never a new face. The mascot appears in place (`popIn` on `SubscribeTag`), so he is never half in frame at the edge.
+- The same words are shown once: a sign that says the name stands in for the caption (`CAPTION_MUTE` over that group), with no pill on top of it.
+
+- (Fix round) A seated figure's hands go on what it holds: `bodyFront` in `bridge/toon.ts` now draws a seated figure's arms to its `hands` (pilots on their wheels, a scientist on his instrument); before, `sit` ignored them and the arms hung at the sides.
+- (Fix round) A whole aircraft in a 9:16 frame is shot from high off a quarter (nose or tail), so its long diagonal runs down the frame; side-on or head-on, a 30-43 m plane needs 60-80 m of distance and is lost in underwater murk. Check both wingtips, the nose and the tail against the frame edges, and the nearest part against 58 %.
+- (Fix round) An instrument close-up has more instruments under it (a second row of gauges, switches, placards), and the camera sits in front of the seats: a seat cushion between the lens and the panel showed as an orange block.
+- (Fix round) A tall background subject (a sinking fin) is checked against the top pill's settled bottom edge too, not only heads.
+- (Fix round) A lone figure in low sun casts no shadow (`noCast`): the flat card's shadow, seen edge-on, drew a thin ruled line across the beach.
+- (Fix round) Mussel crust reads as shells when each shell is about real size on screen (tens of pixels in a close-up), rounded, dark at the hinge and lighter at the rim with soft curved growth bands; sharp zigzag stripes read as a chevron print, tiny shells as gravel. Frame a crust close-up so the crusted surface's edge sits below the pill, with water above it.
+
+**Lake Mead review 2 (Dec 10: 28 faults)**
+- The whole aircraft is measured, not just its middle: the framing check projects the nose, the tail, both wingtips, both stabilizer tips, every attached engine's prop rim and the fin (`B29.keyPoints` in `lakemead/b29.ts`) and fails any that leaves the frame. A deliberate close crop sets `planeCrop` on the shot.
+- A cockpit shot is side-on: the pilots in profile in their seats, facing the nose, hands on the wheels, with the panel raked so its dials face the camera. Front-on pilots with the glazed nose behind them read as sitting backwards, and a vertical panel seen from the seats is a blank lower third.
+- People in a boat or raft sit in it, on a floor that stays above the water at every bob (`bodySide` mode `sit` in `bridge/toon.ts` for side-on seated figures). Nobody stands on a rail, a seat or open water inside a ring.
+- "Watched" means they face the thing: the crew turned side-on toward the sinking fin, never toward the camera with their backs to it.
+- No blank hull wall as the lower half of a boat shot: the camera looks down onto the deck from above the rail.
+- A label naming one person points at that person (a pill tail, `Item.tail`), and the shot shows them alone, centred under it.
+- A striped cap reads as a head bandage; a big card shadow on a deck reads as a third person: bare heads or plain caps, and `noCast` on figures standing on a small deck.
+- No jagged band and no pale blotch across water seen from high above: the mirror is faint in a high view down on the water, and a wreck's shape under it is near-black with round nacelles, never prongs.
+- Water is never one flat tilted sheet with a ruled shoreline: the drowned banks carry spurs and gullies (`lakeY` and `lakeGLSL` in `lakemead/place.ts`), so the shoreline wanders, and the view looks across a cove.
+- A close-up of a crust shows the thing it covers (the one engine left on the wing, its bent prop crusted), and the crust covers every part of it, props, hubs and glazing included. A sharp triplanar blend (power 10) keeps one shell pattern per face; a soft one doubled the shells and read as see-through. A shaded side keeps the crust's colour.
+- Shrubs are upright clumps sunk into the ground, taller than wide; wide flat ones read as discs hovering on pale rings.
+- The same wreck in four shots gets four setups: high off the nose-left quarter, 2001 high off the right, high off the right rear, and head-on low and rising, close enough that it fills the frame.
+- A stopped prop is curled back from the root (`bent` blades); straight blades read as still turning or poking out.
+- Torn-off engines land in the water within a second and lie half-sunk there; nothing hangs in the air.
+- Wake foam is long streaks along the wake (three octaves of stretched noise), never one octave of square-celled noise, which drew blocky patches.
+- An end card's mascot stands on ground: the camera looks down from higher so the sand reaches above his feet on the left.
+
+**Crater review 1 (Dec 10: 25 faults)**
+- (new) The 45-frame minimum beats "three pictures in the first 3 s" when the caption groups fall at 1.4 s and 2.1 s: merge the opening into one shot to the next group start rather than leave a 42-frame shot. The opening reads as its place at frame 0: the thing on the ground, the ground itself, the edge of the field and a farm cue (a farmhouse and fence) behind it, the subject's shadow on the ground (`castShadow` on small props too) and its middle a little into the soil, never hung above it.
+- (new) A held paper gets hands you can see: the arms end on its two side edges and an ink dot sits on each edge in front of the paper (`held()` and `grips` in `crater/story.ts` / `world.ts`). Hands targeted just past the edges read as arms hanging at the sides.
+- (new) Windows are glass, never flat black boxes: a painted pane (sky-pale at the top, darker below, a glare streak) with white sash bars and a frame (`windowTex` in `crater/cpaint.ts`), tinted orange in a fire.
+- (new) A side-on standing figure has two legs a step apart and both arms; a pointing figure's far arm hangs past the torso's front edge (`bodySide` stand mode in `bridge/toon.ts`). Before, the legs were drawn 8 units apart and read as one stick leg, and a pointer had no far arm.
+- (new) Brows are never drawn on a cap's visor: caps get `browUnderBrim` too (`brimBottom` in `bridge/toon.ts` now knows the cap's visor).
+- (new) A small prop "found" is in the hand above 58 % and the count matches the line ("two stones": two). A jeweller examining a stone holds it out in front of him at chest height, not at his forehead; the colleague's pointing hand ends at the stone.
+- (new) "Poured into" is a stream: two files of people and a wagon with its team on the road, coming toward the camera along it, shot from high on the road's shoulder so no near grass fills the bottom.
+- (new) A worker or a sorter is shown at the work: hands in the gravel in profile at the table; "dug up" and "dig in the dirt" show the blade going into the soil and coming out with a load, and a heap of dug soil beside.
+- (new) A sign that says the word stands in for that caption group (HOTEL: `CAPTION_MUTE` over "hotel."), the same as names.
+- (new) A night fire never leaves the frame mostly near-black: lift the moonlight and ground tint, frame the burning buildings big, sky not forest at the top; measure the share under 12 % luminance (under 15 %). Two rival plants look different (colour, roof, sign) and their signs differ. Flames come out of windows (base at the sill, licking up the wall) and along roofs, with a glow behind them; flame cards have soft bases (a hard bottom edge cut by a roof read as dash streaks); no flame floats behind a machine with nothing burning there. No conveyor or slab that reads as a floating ramp.
+- (new) A label clears the head in its settled place with a real gap (aim the camera so the crown sits a few percent under the stamp's bottom edge, measured on the rendered frame).
+- (new) "Arkansas bought" needs the buyer: a state official holding the deed (DEED / STATE OF ARKANSAS, a seal) in both hands; the park sign shot gets a ranger at the sign, his hand on its corner, and a camera that moves.
+- (new) No card shadows on a booth or a wall behind people standing close to it (`noCast` on everyone in a booth shot): they read as grey ghost silhouettes.
+- (new) "Tens of thousands of diamonds" shows diamonds: stones held up and glinting in hands and sieves, glints on the soil; every visitor at least 12 % of the frame height (a lower, closer camera on a tighter group).
+- (new) The mascot's arm before his wind-up is clamped too (`extrapolateLeft: "clamp"` in `shared/SubscribeTag.tsx`): during the pop-in it extrapolated backward and hung to his knees.
+- The end card's main figure's brim tip stays left of 84 % in the Like/Share band: shift the camera's look, measure the brim at full size.
+
+**Crater review 2 (Dec 10: 57 faults)**
+- (new) Side-on figures always draw both arms and both legs, standing, walking or carrying: the far arm behind the torso, the near arm in front, the far leg offset (`bodySide` in `bridge/toon.ts`; `carry2` puts the second hand on a tool).
+- (new) A face never reads bored: no dash mouths on anyone speaking for the line; `firm` (open eyes, level brows, mouth turned down) for serious people; one face per person per scene.
+- (new) A thing changing hands shows both people's hands on it at once, money as a $ bundle (`swap()` in `crater/story.ts`): a sale is a deed one way and money the other, never a fist bump; the visitor pays money and gets the ticket.
+- (new) Digging is a profile digger with the blade in the card's plane going into the soil and out with a load (`digSide()`), a T-grip spade whose blade faces the lens; never a spade held like a cane.
+- (new) Ground colour bands (roads, ruts) are drawn per pixel in the ground shader, never as vertex colours on a coarse grid (sawtooth); grass patches end in ragged edges, never a straight cut.
+- (new) Props on the NOINK layer (gems) get a soft shadow decal of their own; they are not in the sun's shadow map.
+- (new) An interior says where it is: a sign on the back wall (`roomSign`: ASSAY OFFICE, DIAMOND MINING CO. OFFICE, DEPARTMENT OF JUSTICE).
+- (new) Two rival buildings in one night shot: put them one behind the other and shoot from high so both are whole, each with its sign under the eaves (above the captions), flames out of the windows and along the roof with soft bases; fire light on the ground is a soft orange pool decal (the two-tone world shading ignores point lights).
+- (new) At night the moon lights the side the camera sees (no huge card shadows thrown at the lens), wood is tinted warmer and trees darker so nothing goes lilac or ghost-white.
+- (new) A building in a shot is whole or fully out, also a farmhouse far behind: rotate the camera or move the people, and check every shot's first and last frames, not only the middle.
+- (new) A party the line names is shown as people: the town is several buildings plus promoters; the syndicate is two financiers in top hats beside its board.
+- (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
+- (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
+
+**Clark review 1 (Dec 10: 27 faults)**
+- (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
+- (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
+- (new) The end card of a death story is quiet: a living visitor at the memorial, hat in hands; `SubscribeTag quiet` (static mascot, no SMACK, no wobble; `slap_times.py` adds no slap). Rule conflict noted: Nov 16 subscribe card on every Short is kept, made respectful.
+- (new) Rank and wounds are drawn: `chevrons` on an outfit (sergeant), `bandage: "l"|"r"` on a hand (also with `armSling`).
+- (new) Every interior says where and when it is: farmhouse sampler HOME / CANADA WEST with the cradle, RECRUITING OFFICE sign and flag, U.S. ARMY HOSPITAL with a fever chart, DISCHARGE OFFICE.
+- (new) A wagon drives on its ruts: the road wanders (`roadZ`) and the rig, ruts and bushes all follow it; no bush on the road or on a shoulder behind a head.
+- (new) A driver is at least 12 % of the frame, facing the way the wagon goes (driver heading = PI/2 - yaw; it was showing the back of his head); never a front card perched on a side-on wagon.
+- (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
+- (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
@@ -242,7 +346,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (School buses) The cloud check measures more frames than the local every-5th pass and fails on a head cut for a few frames at the end of a camera move: when the local report shows a one-sample blip on a person, run the local check on every frame of that shot before pushing.
 
 ## Pipeline
-1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles).
+1. **Script**: `src/videos/<short>/timeline.ts`, SEGMENTS (`say` = what the narrator reads, `show` = subtitles). Then the independent fact check (`FACTCHECK.md`); no voice until `factcheck.md` says `VERIFIED`.
 2. **Voice**: generate it in ElevenLabs, then push `public/<short>/voice-source.json` (url, target_seconds).
    The **Align to voice** workflow tightens it, transcribes it, re-times shots and subtitles to it, and starts the render.
    The composition id must already be in `src/Root.tsx` (its name = the folder name, any case, **letters only**), or the align step fails.
@@ -262,7 +366,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
    anything ugly. Fix, re-run the check, re-read the sheets for the shots that changed.
    **Check every changed shot from its first frame to its last, not two frames** (Nov 13: the dam lake poked through the wall in the clocks Short because only two frames were checked).
    **Go through the "No known weak spots" list below shot by shot. Anything on it gets fixed here, before the render.**
-5. **Render**: push `render.json`. Output is a GitHub release with the MP4 (voice muxed in) and a report.
+5. **Render**: only after `scripts/plancheck.mjs` passes, the contact sheet review says `PASS` and `mix.m4a` is committed (see "Workflow stages added Dec 9, 2026"). Push `render.json`. Output is a GitHub release with the MP4 (voice muxed in) and a report.
 6. **Final pass on the rendered MP4**: contact sheet every 10 frames before sending. Run the "No known weak spots" list again on these sheets. If anything on it shows, patch the shots (see "Fixing a video") and look again. **Do not upload with a list of weak spots.**
    **Independent review (Dec 6, 2026; a gate, not a note)**: the final pass above is done by the session that built the video, and it has passed videos Daniel then had to stop (Doss) or have redone (Wind River). So before any upload request, a fresh agent that has not seen the build reviews the rendered MP4 against the narration and the digest, following `REVIEW.md`, and writes `reviews/<release tag>.md` with `PASS` or `FAIL` on the first line. The builder does not edit that file or overrule a fault; a disputed fault goes to Daniel. **On `FAIL` the video is redone without being asked**: fix every fault, render again, new reviewer, until `PASS` (stop and tell Daniel after three `FAIL`s in a row). **`upload.yml` refuses a Short whose release has no `reviews/<release tag>.md` starting with `PASS`.**
 7. **Upload**: push `upload.json`. Default publish times (Daniel, Nov 16): **Shorts 10:00 AM Central, long-forms 12:00 PM Central.** If a Short links a long-form, upload the long-form first to get its id (or upload the Short with `LONGFORM_LINK_PENDING` and fix it with `manage.json` `replace_text` afterwards). If the upload job sits in `actions/checkout` for more than a few minutes, cancel and rerun it (Nov 16: hung 20 min, rerun took 1.5 min). **Scheduling (Daniel, Nov 20):** once a story's Short and long-form are both made, they go on the next day with nothing scheduled yet, at those times.
@@ -640,7 +744,7 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   3. After the upload has finished processing, set it with a `manage.json` action: `{"channel": "ai", "videoId": "...", "action": "thumbnail", "title": "<exact title>", "file": "thumbs/covers/<Name>.jpg"}` (a public video also needs `"allowPublic": true`). Don't use `upload.json`'s `thumbnail` for a Short: YouTube says to set it only once processing has succeeded.
   The cover shows on the channel's Shorts and Home tabs and on the home page, not in the Shorts feed.
 - **Comment:** add `"comment": "..."` to `upload.json`. YouTube refuses comments on private videos, so it is queued in `pending-comments.json` and `comment.yml` posts it once the video is public. Its schedule says hourly at minute 17, but GitHub has been running it only about once a day (Dec 4 check: runs at Dec 2 10:53, Dec 3 13:26 and Dec 4 08:37 UTC), so **run it by hand after the publish time**: `gh workflow run comment.yml`. A video that is later set to Unlisted never counts as public, so its queued comment stays in the queue until it is removed by hand (the Sacagawea long-form entry was removed Dec 4). The refresh tokens need both scopes: `youtube.upload` and `youtube.force-ssl`.
-- **Replying to viewers' comments:** `manage.json` actions, run from a branch (`gh api -X POST repos/<owner>/<repo>/actions/workflows/manage.yml/dispatches -f ref=<branch>`), so nothing has to merge: `{"channel": "ai", "videoId": "...", "action": "list_comments"}` prints every top-level comment, and `{"channel": "ai", "videoId": "...", "action": "reply", "author": "@handle", "contains": "<words from the comment>", "text": "..."}` replies as the channel. It refuses unless exactly one comment matches and the channel has not already replied; add `"dryRun": true` first and read the run log. `{"channel": "ai", "action": "list_unanswered"}` (no videoId) goes through every public video and prints, in full, each comment the channel has not answered, with its comment id; a reply can then name `"commentId"` instead of `"contains"`. Put `manage.json` back to main's copy afterwards. First used Dec 8, 2026 (7 replies on RQXshRzJNPw).
+- **Replying to viewers' comments:** `manage.json` actions, run from a branch (`gh api -X POST repos/<owner>/<repo>/actions/workflows/manage.yml/dispatches -f ref=<branch>`), so nothing has to merge: `{"channel": "ai", "videoId": "...", "action": "list_comments"}` prints every top-level comment, and `{"channel": "ai", "videoId": "...", "action": "reply", "author": "@handle", "contains": "<words from the comment>", "text": "..."}` replies as the channel. It refuses unless exactly one comment matches and the channel has not already replied; add `"dryRun": true` first and read the run log. `{"channel": "ai", "action": "list_unanswered"}` (no videoId) goes through every public video and prints, in full, each comment the channel has not answered, with its comment id; a reply can then name `"commentId"` instead of `"contains"`. `list_comments` with `"full": true` prints the comment ids, the whole text and every reply under each comment (the only way to see a viewer's reply under one of ours). `"followUps": true` on `list_unanswered` also prints every comment where a viewer answered after the channel's last reply (the channel's reply and each viewer reply after it, with ids and times), so replies to our replies are not missed. `"again": true` on a reply allows one more reply under a comment the channel already answered (for example to add a follow-up video's link); it is skipped when a reply of ours there already has that link. Put `manage.json` back to main's copy afterwards. First used Dec 8, 2026 (7 replies on RQXshRzJNPw).
 - **Hearts** can't be given by the API. In Chrome, YouTube must be switched to the right channel first (account menu, Switch account): while it is on another of Daniel's channels the heart is greyed out in Studio and missing on the watch page. Studio's comment list only loads about 12 at a time; the watch page loads them all as you scroll with the mouse. Switch the account back afterwards.
 - Can't be done by the API: **pinning** the comment, end screens, Test & Compare. Do those in Studio.
 - Privacy policy / home page for the audit: `docs/` on GitHub Pages.
@@ -659,3 +763,117 @@ Standing rules for every new video, Shorts and long-form. The look comes from th
   2. Open that token in the Access Token Debugger (developers.facebook.com/tools/debug/accesstoken) and press "Extend Access Token" (long-lived user token).
   3. Back in the Explorer, with the long-lived token, run `me/accounts`: each Page's `access_token` there does not expire. Save it as the brand's `META_PAGE_TOKEN_*` and its `id` as `META_PAGE_ID_*`.
 - Not yet proven with a real post (first run will tell): Instagram resumable upload with this app (falls back to the public release URL, DreadLore's method), `is_ai_generated` on Instagram (falls back to no label, with a note), Facebook fetching the release URL for long videos (falls back to sending the file).
+
+## Sponsor spots (AIRunsEverything main episodes, Daniel, Dec 9 2026)
+
+Every new **main episode** gets one sponsor line, read by the narrator as part of the episode (about 7-8 s at
+episode speed). Shorts don't. The sponsors are Daniel's own businesses (self-promotion, not paid): Axon Learning Co,
+Healthcare Ready, Four Pines Digital. Registry, lines, caption timings, links and rotation:
+`src/videos/shared/sponsors.ts`; the spot: `src/videos/shared/SponsorSpot.tsx`; preview of the three flyers:
+composition `SponsorPreview`.
+
+- **Where:** never at the start or the end. Put it right before the episode's main reveal (the verdict, the winner,
+  the twist), at a segment boundary, and not in the first or last 20 % of the video: every line opens "Before we
+  reveal the results". `sponsorBreak(id, SEG_TIMES, k, len, tempo)` places it in the middle of the pause before
+  segment `k`, so no word is cut.
+- **What it looks like** (third version, Daniel, Dec 10 2026, after the Heisman episode: "it shouldn't be a break
+  from the normal narrator", no dead pause that makes it look like the video is over, nothing dramatically
+  different): the narrator carries straight on, "Before we reveal the results, this video is brought to you by
+  <name>, <slogan>." The episode's own scene stays on screen (the last 12 frames before the spot play in slow motion
+  under it), the sponsor's flyer (logo, line, QR code, address) is pinned over the scene for the whole line, the line
+  has the usual captions (at 70 % height), and as the line ends the flyer is pulled off and the reveal starts. The
+  slow motion is what keeps the 3D canvas drawing: `@remotion/three` only draws when its frame changes, so a held
+  frame renders black (Dec 9). Earlier versions (a dark card, then a town notice board cut-away) are gone.
+- **Code, per episode (any kit):** wrap everything that follows the episode clock (3D view, overlays) in
+  `<SponsorBreak {...SP}>` with `const SP = sponsorBreak("<id>", SEG_TIMES, k, len, TEMPO)`. Put the episode's own
+  captions OUTSIDE it, in `<OutsideSpot at={SP.at} len={SP.len}>` (same file): inside SponsorBreak the last caption
+  before the spot freezes on screen for the whole spot (Bowls, Dec 10). Leave `<SubscribeTag>` and `<Audio>` outside, give `SubscribeTag` `total={TOTAL + SP.len}`, and register the composition (and its Padded twin)
+  with `TOTAL + SP.len` frames. Everything inside SponsorBreak must take its frame from `useCurrentFrame()` (not from a
+  prop computed outside it), so it sees the episode's own clock. Frame and framing checks count on the longer clock.
+- **Sound:** one take per sponsor (Aaron Gerard, eleven_v4, Dec 10 2026) in `public/sponsors/<id>/line.mp3`, with
+  ElevenLabs' word timings in `sponsors.ts` (`words`). Never generate them again for an episode. After align, run
+  `python3 scripts/sponsor_mix.py <Comp> <id> <k> <tempo>` (tempo = the voice's tempo in the Align log, e.g. 1.12). It
+  writes `public/<comp>/mix.m4a` (the voice with the line spliced in 3 frames into the spot, read at the episode's
+  speed and loudness, 0.25 s after it) and prints `at len`; use `sponsorBreak("<id>", SEG_TIMES, k, len, tempo)` with
+  the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
+  rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
+- **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
+  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
+  Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
+  code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
+  (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and
+  says in the summary whether it took). For a video already uploaded: manage.json
+  `{"channel": "ai", "videoId": "...", "action": "paid_promotion", "title": "<exact title>", "value": true}`. The label
+  YouTube shows doesn't name the brand. Never say anywhere (video, description,
+  comment) that the company belongs to the channel's creator (Daniel, Dec 9 2026, via his friend's advice: keep the
+  channel and the businesses apart).
+- **QR codes:** `scripts/sponsor_qr.py` (needs `pip install segno`) makes `public/sponsors/<id>/qr.png` from `qrUrl`
+  (the link plus `?utm_source=youtube`, so visits show in the site's stats). Tested: each decodes from a 720p frame.
+- **Rotation:** each new main episode takes the next sponsor in `ROTATION` (axon, healthcareready, fourpines). Log it
+  here when the episode is uploaded:
+  - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
+  - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
+  - next: fourpines
+
+## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
+
+Daniel's rules: a character that stands for a real person gets the **team's colours** and a **loose resemblance** in
+the town toon style (hair, skin tone, build, one signature item), never a close likeness. **No copied or near-copied
+logos**: a block letter or the school's initials in team colours. Football and topic episodes get their own sets; the
+town experiments stay in the town. His three brands go **subtly** into backgrounds of new videos, 2 or 3 sightings a
+video, never narrated, never tied to him. Videos already uploaded are not re-rendered unless he asks.
+
+**Team table** (`src/videos/shared/teams.ts`, made by `scripts/team_table.py` from
+`src/videos/shared/sources/espn-team-colours.csv`): 138 FBS teams and 32 NFL teams. `teamKit("Utah")` gives `col`,
+`alt`, `fg` (readable ink on `col`), `abbr`, `letters` (what goes on a cap), `nick`, and `.known` (false = a grey
+fallback: add the team to the CSV and rerun the script; never edit `teams.ts` by hand).
+
+**People** (`src/videos/shared/people.ts`): one entry per person, keyed by last name: role, team, jersey number, a
+`Look` (skin, hair, hair colour, face hair, glasses, build, cap or visor) and `words` (the look in plain words). Every
+look was written from public photos (`seen` says where and when) and is stored as words only: no photo goes in the
+repo. To add someone, look at several captioned news photos, then add one line. A coach who changed jobs sits at the
+NEW school; for his old team write `coach:Eck@New Mexico`.
+
+**Using it in any kit** (`src/videos/shared/looks.ts`). In the kit's world, where a shot's person is looked up, add the
+fallback: `const w = OUT[q0.who] ?? cast(q0.who) ?? OUT.man;`. Then a shot can say:
+
+| `who` | draws |
+|---|---|
+| `coach:Scalley` | that coach in his team's cap or visor and polo |
+| `coach:Rivers@NC State` | a listed person at another team |
+| `coach@Utah` | the team's coach if listed, else a generic coach in team colours |
+| `player:Dampier` | the player in his jersey and number |
+| `player@Utah:22` | a generic player, number 22 (never picks up a listed person) |
+| `fan@Utah:3` | a fan, variant 3 |
+
+Flags after the name: `:headset` (sideline), `:whistle`, `:nohat`, `:helmet`. The toon additions in
+`src/videos/bridge/toon.ts` (cap letters, chest letters and numbers, visor, helmet, headset, trimmed beard) are all
+optional fields, so older videos draw exactly as before.
+
+**Football set** (`src/videos/shared/footballSet.ts`, world in `src/videos/football/world.ts`): one stadium with a
+painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
+desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
+zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+`FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
+`ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
+them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a
+portrait frame is only about 0.2 x distance wide each side of centre, so four people need the camera about 11 back.
+
+**Brand spots** (`src/videos/shared/brands.ts`): `billboard()`, `poster()`, `adBoard()` (also works as a shop sign) and
+`van()` each return a `BrandSpot` with `show(id | null)`. Call `await loadBrands()` under `delayRender` before building
+the world. The football set has six spots (`BRAND_SLOTS`: three wall boards, a billboard, a van, a war-room poster);
+`brandsFor: "<video name>"` in a shot dresses 3 of them, picked by the video's name so the same video always gets the
+same ones (`brandCount` changes the number). In another kit, add one or two builders to the set and call
+`brandPicks(video, slots)`. Rules: background only, never the subject of a shot, never in the narration, captions,
+title, description or comments, and nothing anywhere says whose brands they are.
+
+**Paid-promotion box:** any video with a brand spot or a sponsor spot gets YouTube's "Includes paid promotion" box
+ticked (Daniel, Dec 10 2026; this replaces the "don't tick" line in the sponsor section above): `"paidPromotion": true`
+in `upload.json` where the upload script supports it, else `manage.json` action `paid_promotion` after the upload.
+
+**Previews:** compositions `LooksSheet` (style page, then every listed person, 16 a page, 10 frames a page) and
+`FootballPreview` (9 shots, 10 frames each). Stills:
+`node scripts/stills.mjs LooksSheet 1 0,10,20,30 out/looks` and
+`node scripts/stills.mjs FootballPreview 1 3,13,23,33,43,53,63,73,83 out/fb`. Not proven yet: the football set has
+only been seen in these stills (no framing check, no full render), and no brand spot has been placed in the town set.

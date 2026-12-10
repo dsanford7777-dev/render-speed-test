@@ -1,0 +1,229 @@
+{
+ "what": "For the videos only (never part of the prompt): each story's label on screen and how the narration names it. The narration avoids hard names (Pezeshkian, Khamenei, Mountbatten-Windsor, Jagland, Liushenyu, Gyirong, Trishuli, Vucic, Orban, Magyar): they are shown, not spoken. Respellings in 'say' are not yet confirmed by ear. 'kind', 'col' and 'fg' give the plain colour of a story's bar and plate (by kind of story; no pictures, no logos).",
+ "stories": {
+  "iran_protests": {
+   "label": "IRAN PROTESTS",
+   "say": "Iran's protest crackdown",
+   "kind": "war",
+   "col": "#8a1c1c",
+   "fg": "#ffffff"
+  },
+  "maduro_capture": {
+   "label": "MADURO CAPTURED",
+   "say": "the capture of Venezuela's president",
+   "kind": "war",
+   "col": "#8a1c1c",
+   "fg": "#ffffff"
+  },
+  "minneapolis_shutdown": {
+   "label": "MINNEAPOLIS + SHUTDOWN",
+   "say": "the Minneapolis killings and the shutdown",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "epstein_files": {
+   "label": "EPSTEIN FILES",
+   "say": "the Epstein files",
+   "kind": "crime",
+   "col": "#3a3440",
+   "fg": "#ffd84a"
+  },
+  "nancy_guthrie": {
+   "label": "NANCY GUTHRIE",
+   "say": "the Nancy Guthrie kidnapping",
+   "kind": "crime",
+   "col": "#3a3440",
+   "fg": "#ffd84a"
+  },
+  "winter_olympics": {
+   "label": "WINTER OLYMPICS",
+   "say": "the Winter Olympics",
+   "kind": "sport",
+   "col": "#e0a21a",
+   "fg": "#16121a"
+  },
+  "tariffs": {
+   "label": "TARIFFS STRUCK DOWN",
+   "say": "the tariff ruling",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "iran_war": {
+   "label": "IRAN WAR",
+   "say": "the Iran war",
+   "kind": "war",
+   "col": "#8a1c1c",
+   "fg": "#ffffff"
+  },
+  "chuck_norris": {
+   "label": "CHUCK NORRIS DIES",
+   "say": "the death of Chuck Norris",
+   "kind": "people",
+   "col": "#5b3a7a",
+   "fg": "#ffffff"
+  },
+  "artemis_ii": {
+   "label": "ARTEMIS II",
+   "say": "Artemis Two",
+   "kind": "science",
+   "col": "#3f7fe8",
+   "fg": "#ffffff"
+  },
+  "hantavirus_ship": {
+   "label": "HANTAVIRUS SHIP",
+   "say": "the hantavirus cruise ship",
+   "kind": "health",
+   "col": "#1f7a72",
+   "fg": "#ffffff"
+  },
+  "hungary_orban": {
+   "label": "ORBAN VOTED OUT",
+   "say": "Hungary's election",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "ai_year": {
+   "label": "ARTIFICIAL INTELLIGENCE",
+   "say": "artificial intelligence",
+   "kind": "science",
+   "col": "#3f7fe8",
+   "fg": "#ffffff"
+  },
+  "uk_starmer": {
+   "label": "STARMER RESIGNS",
+   "say": "Britain's prime minister resigning",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "ebola": {
+   "label": "EBOLA EPIDEMIC",
+   "say": "the Ebola epidemic",
+   "kind": "health",
+   "col": "#1f7a72",
+   "fg": "#ffffff"
+  },
+  "china_mine": {
+   "label": "CHINA MINE BLAST",
+   "say": "the China mine explosion",
+   "kind": "disaster",
+   "col": "#9a5a12",
+   "fg": "#ffffff"
+  },
+  "mindanao_quake": {
+   "label": "PHILIPPINES QUAKE",
+   "say": "the Philippines earthquake",
+   "kind": "disaster",
+   "col": "#9a5a12",
+   "fg": "#ffffff"
+  },
+  "world_cup": {
+   "label": "WORLD CUP",
+   "say": "the World Cup",
+   "kind": "sport",
+   "col": "#e0a21a",
+   "fg": "#16121a"
+  },
+  "spacex_ipo": {
+   "label": "SPACEX GOES PUBLIC",
+   "say": "SpaceX going public",
+   "kind": "business",
+   "col": "#2f6b3a",
+   "fg": "#ffffff"
+  },
+  "knicks_title": {
+   "label": "KNICKS WIN TITLE",
+   "say": "the Knicks' title",
+   "kind": "sport",
+   "col": "#e0a21a",
+   "fg": "#16121a"
+  },
+  "venezuela_quakes": {
+   "label": "VENEZUELA QUAKES",
+   "say": "the Venezuela earthquakes",
+   "kind": "disaster",
+   "col": "#9a5a12",
+   "fg": "#ffffff"
+  },
+  "america_250": {
+   "label": "AMERICA TURNS 250",
+   "say": "America's two hundred fiftieth",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "colombia_quake": {
+   "label": "COLOMBIA QUAKE",
+   "say": "the Colombia earthquake",
+   "kind": "disaster",
+   "col": "#9a5a12",
+   "fg": "#ffffff"
+  },
+  "hayden_panettiere": {
+   "label": "HAYDEN PANETTIERE DIES",
+   "say": "the death of Hayden Pan-eh-tee-air",
+   "kind": "people",
+   "col": "#5b3a7a",
+   "fg": "#ffffff"
+  },
+  "dolly_parton": {
+   "label": "DOLLY PARTON DIES",
+   "say": "the death of Dolly Parton",
+   "kind": "people",
+   "col": "#5b3a7a",
+   "fg": "#ffffff"
+  },
+  "nepal_tibet_floods": {
+   "label": "NEPAL-TIBET FLOODS",
+   "say": "the Nepal floods",
+   "kind": "disaster",
+   "col": "#9a5a12",
+   "fg": "#ffffff"
+  },
+  "french_unrest": {
+   "label": "FRANCE RIOTS",
+   "say": "the riots in France",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "brazil_lula": {
+   "label": "LULA RE-ELECTED",
+   "say": "Brazil's election",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "serbia_election": {
+   "label": "SERBIA'S STUDENTS WIN",
+   "say": "Serbia's election",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "us_midterms": {
+   "label": "MIDTERMS: DEMOCRATS WIN",
+   "say": "the midterms",
+   "kind": "politics",
+   "col": "#1f3a6b",
+   "fg": "#ffffff"
+  },
+  "tech_outages": {
+   "label": "NOVEMBER OUTAGES",
+   "say": "the November outages",
+   "kind": "science",
+   "col": "#3f7fe8",
+   "fg": "#ffffff"
+  },
+  "gta_vi": {
+   "label": "GTA VI",
+   "say": "G-T-A Six",
+   "kind": "business",
+   "col": "#2f6b3a",
+   "fg": "#ffffff"
+  }
+ }
+}
