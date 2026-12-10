@@ -64,3 +64,14 @@ is not valid is kept and reported, never asked again.
 - The reasons a model writes can contain slips. A quoted reason is checked against the pack before it is used.
 - The video says that the trades did not happen, that the AIs saw results only (no rankings), and that this is one
   setup, not a leaderboard of the models.
+
+## Run conf-swap-1 (Dec 10 2026): Claude cut off
+`experiments/runs/conf-swap-1/`, $0.31, prompt sha `315207f1de03de18`. GPT-6.1 Terra 3 of 3 valid, Gemini 4 Hydrogen 3 of
+3, Grok 4.7 1 of 3 (try 1 gave each team of trade 3 its own schedule and repeated a given trade as its own; try 3 named
+two Conference USA teams as its own trade). Claude Haiku 5.5 gave no answer: in all three tries it reached the
+16,000-token limit (about 14,000 of them thinking, which Haiku 5.5 does by default and which counts toward the limit)
+before its JSON was finished. That limit was ours, not part of the question.
+
+Decided before asking again: Claude alone is asked again under a new run name with the same prompt (the same
+SHA-256) and room for 32,000 tokens; nothing else changes. GPT's, Grok's and Gemini's answers stand and are not asked
+again. The video's rules above apply to each model's own tries. (Same handling as conf-toughest-1b.)
