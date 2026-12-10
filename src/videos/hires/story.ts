@@ -37,8 +37,8 @@ const CUTS: [string, number][] = [
   ["pat", A(7)], ["pq1", W(7, "several") - 2], ["pq2", W(7, "can") - 2],
   // 8: One note. We asked each AI 3 times, and you're seeing first answers. In all 12, the worst hire was one of 2 men. Petrino, 7 times. Rivers, 5. Nobody gave an F.
   ["note", A(8)], ["w12", W(8, "in") - 2], ["noF", W(8, "nobody") - 2],
-  // 9: This sheet stops at December 10th. 7 jobs were still open, Michigan included. So. Rivers at NC State. C-, C-, C+, D-. Too harsh? Too kind? What grade would you give him?
-  ["stop", A(9)], ["endGr", W(9, "so") - 2], ["end", W(9, "too") - 2], ["end2", W(9, "what") - 2],
+  // 9: This sheet stops at December 10th. 6 jobs were still open, Michigan included. Florida Atlantic's hire had been reported, but not announced, so he is not graded. So. Rivers at NC State. C-, C-, C+, D-. Too harsh? Too kind? What grade would you give him?
+  ["stop", A(9)], ["fau", W(9, "florida") - 2], ["endGr", Wn(9, "so", 2) - 2], ["end", W(9, "too") - 2], ["end2", W(9, "what") - 2],
 ];
 export const SHOTS: ShotDef[] = CUTS.map(([g, a], i) => ({ id: i + 1, g, a, b: i === CUTS.length - 1 ? TOTAL : CUTS[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -143,8 +143,12 @@ const PQ1 = (hi: number[] = []) => page("pq1", "GPT ON THIS YEAR'S HIRES", ["\".
 const PQ2 = (hi: number[] = []) => page("pq2", "GPT ON THIS YEAR'S HIRES", ["... CAN SUBSTITUTE", "FOR COLLEGE", "HEAD-COACHING", "EXPERIENCE\""], hi, TOWN.gpt.col, true);
 /** summary.json, worst_hire over all 12 answers: utep 7, nc_state 5, nobody else */
 const W12 = (hi: number[] = []) => page("w12", "WORST HIRE, 12 ANSWERS", ["PETRINO: 7", "RIVERS: 5", "ANYONE ELSE: 0"], hi, DARKB);
-/** data-pack.md, opening lines: the seven FBS jobs with no head coach announced when the sheet was made */
-const OPEN = (hi: number[] = []) => page("open", "STILL OPEN: NOT GRADED", ["MICHIGAN", "COLORADO STATE", "NEW MEXICO", "WESTERN MICHIGAN", "FLORIDA ATLANTIC", "SAM HOUSTON", "LOUISIANA-MONROE"], hi, NAVY, true);
+/** data-pack.md, opening lines: the seven FBS jobs with no head coach announced when the sheet was made; six are shown
+ *  here and the seventh, Florida Atlantic, has its own page (FAU) because a hire had been reported by then */
+const OPEN = (hi: number[] = []) => page("open", "STILL OPEN: NOT GRADED", ["MICHIGAN", "COLORADO STATE", "NEW MEXICO", "WESTERN MICHIGAN", "SAM HOUSTON", "LOUISIANA-MONROE"], hi, NAVY, true);
+/** claims.md, "Florida Atlantic": ESPN's Pete Thamel reported on Dec 9 2026 that Miami offensive coordinator Shannon Dawson
+ *  had verbally accepted the job, with details still to be completed; the sheet (made Dec 10) lists the job as open */
+const FAU = (hi: number[] = []) => page("fau", "FLORIDA ATLANTIC", ["SHANNON DAWSON", "REPORTED DEC. 9", "NOT ANNOUNCED", "NOT GRADED"], hi, NAVY, true);
 
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -378,8 +382,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   noF: (s, f) => pair(s, f, ["Petrino", "set"], ["Rivers", "set"], HALL, {}, -1, W(8, "f")),
 
   // ---------------- the close ----------------
-  // This sheet stops at December 10th. 7 jobs were still open, Michigan included.
+  // This sheet stops at December 10th. 6 jobs were still open, Michigan included. Florida Atlantic's hire had been reported, but not announced, so he is not graded.
   stop: (s, f) => boardAll(s, f, OPEN(f >= W(9, "michigan") ? [0] : []), {}, 1, W(9, "michigan"), []),
+  // Florida Atlantic's hire had been reported, but not announced, so he is not graded.
+  fau: (s, f) => { const c = f >= W(9, "graded"), b = f >= W(9, "announced"), a = f >= W(9, "reported"); return boardAll(s, f, FAU(c ? [3] : b ? [2] : a ? [1] : []), {}, 1, c ? W(9, "graded") : b ? W(9, "announced") : a ? W(9, "reported") : -1, []); },
   // So. Rivers at NC State. C-, C-, C+, D-.
   endGr: (s, f) => boardAll(s, f, gr4("Rivers", "RIVERS AT NC STATE"), {}, -1, W(9, "rivers")),
   // Too harsh? Too kind?: the question on a plate, to the right of where the subscribe card's character walks in

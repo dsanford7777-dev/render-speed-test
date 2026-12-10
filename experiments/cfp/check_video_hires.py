@@ -1,6 +1,7 @@
 """Checks what the coaching hires videos say and show (src/videos/hires, hiresrivers, hiresfsu) against the run's own
 answer files (experiments/runs/hires-1) and the sheet the AIs were given (experiments/cfp/hires-2026/data-pack.md).
 usage: python3 experiments/cfp/check_video_hires.py   (exit 1 on any difference)"""
+import html
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RUN = ROOT / "experiments/runs/hires-1"
@@ -106,7 +107,7 @@ SAID = {
               "3 of the 4 AIs called it the worst hire on the list.", "Nearly 64,000 passing yards in the NFL.", "6 seasons at a high school in Alabama", "Claude: C-. GPT: C-. Grok: C+. Gemini: D-",
               "3 of the 4 also called Rivers the biggest gamble.", "Twice the NFL's coach of the year.", "No AI went higher than a B-.", "7 winning seasons in 7 years at UTSA.", "2 A's, an A+ and a B+.",
               "8 straight losing seasons", "Only 2 A+ grades were handed out: Gemini's to Traylor, GPT's to Eck.", "Claude and Gemini: Baylor. GPT: TCU.", "Its new coach is 36.", "Grok: A-, best hire on the list.",
-              "In all 12, the worst hire was one of 2 men. Petrino, 7 times. Rivers, 5. Nobody gave an F.", "7 jobs were still open, Michigan included."],
+              "In all 12, the worst hire was one of 2 men. Petrino, 7 times. Rivers, 5. Nobody gave an F.", "6 jobs were still open, Michigan included.", "Florida Atlantic's hire had been reported, but not announced, so he is not graded."],
     "hiresrivers": ["Nobody went higher than a C+.", "95 touchdown passes there.", "8 Pro Bowls", "6 seasons. 49 and 20.", "Claude: C-. GPT: C-. Grok: C+. Gemini: D-.", "Gemini called it the worst hire of all 14.",
                     "3 of the 4 called it the biggest gamble on the list.", "12 report cards. Rivers never got above a C+."],
     "hiresfsu": ["is 36, and he has never been a head coach", "13 and 1 in 2023. Then 10 and 22.", "fired in November", "2 national titles with him on staff", "8 seasons at Alabama under Nick Saban",
@@ -118,6 +119,25 @@ for v in VIDEOS:
     for s in SAID[v]: need(s in shown, f"{v} says: {s[:60]}")
     story = (ROOT / f"src/videos/{v}/story.ts").read_text(encoding="utf-8")
     need(not re.search(r"\bkie\b", (shown + story).lower()), f"{v}: no provider named")
+# ---- Florida Atlantic: a hire reported on Dec 9 2026 but not announced; the sheet (made Dec 10) lists the job as open ----
+SRC = ROOT / "src/videos/hires/sources"
+def page_text(name):
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", (SRC / name).read_text(encoding="utf-8", errors="replace"), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).replace("\u2019", "'")
+for name, passage in [("fau-si.html", "Dawson has verbally accepted the FAU job, ESPN's Pete Thamel reported Wednesday."),
+                      ("fau-yardbarker.html", "Sources: Shannon Dawson has verbally accepted the FAU head job, and the sides are working to finalize"),
+                      ("fau-yardbarker.html", "Pete Thamel (@PeteThamel) December 9, 2026"),
+                      ("fau-footballscoop.html", "ESPN has reported that Dawson verbally accepted the job"), ("fau-footballscoop.html", "with details still pending"),
+                      ("fau-cbs12.html", "has verbally agreed to become the next head coach of the Florida Atlantic Owls, according to ESPN's Pete Thamel"),
+                      ("fau-cbs12.html", "If finalized, the hire would mark")]:
+    need(passage in page_text(name), f"{name}: {passage[:60]}")
+import datetime
+need(datetime.date(2026, 12, 9).strftime("%A") == "Wednesday", "Dec 9 2026 is a Wednesday")
+story_h = (ROOT / "src/videos/hires/story.ts").read_text(encoding="utf-8")
+m_open = re.search(r'page\("open", "STILL OPEN: NOT GRADED", \[(.*?)\]', story_h)
+seven = ["MICHIGAN", "COLORADO STATE", "NEW MEXICO", "WESTERN MICHIGAN", "FLORIDA ATLANTIC", "SAM HOUSTON", "LOUISIANA-MONROE"]
+need(bool(m_open) and json.loads("[" + m_open.group(1) + "]") == [x for x in seven if x != "FLORIDA ATLANTIC"], "open board = the sheet's seven open jobs without Florida Atlantic")
+need('page("fau", "FLORIDA ATLANTIC", ["SHANNON DAWSON", "REPORTED DEC. 9", "NOT ANNOUNCED", "NOT GRADED"]' in story_h, "Florida Atlantic board: reported Dec. 9, not announced, not graded")
 need(2015 - 2008 + 1 == 8, "2008 through 2015 is 8 seasons")
 print(f"\n{'ALL OK' if not bad else str(len(bad)) + ' FAILED'}")
 sys.exit(1 if bad else 0)
