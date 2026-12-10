@@ -1,9 +1,6 @@
 [
-  {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
-  }
+  {"channel": "ai", "videoId": "Xx-bwehBu3s", "action": "delete", "title": "We Asked 4 AIs Who Should Win the Heisman. None Picked the Favorite. #ai #shorts"},
+  {"channel": "ai", "videoId": "qtQ_wK8tOZk", "action": "replace_text", "find": "Xx-bwehBu3s", "replace": "lbNpH5VuUuw"},
+  {"channel": "ai", "videoId": "Z1DkjAtHzFk", "action": "replace_text", "find": "Xx-bwehBu3s", "replace": "lbNpH5VuUuw"},
+  {"channel": "ai", "videoId": "lbNpH5VuUuw", "action": "thumbnail", "title": "We Asked 4 AIs Who Should Win the Heisman. None Picked the Favorite. #ai #shorts", "file": "thumbs/covers/Heisman.jpg"}
 ]
