@@ -401,6 +401,13 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A park or sign shot has a person with a hand on the sign, ruins round it, and a camera that arcs in; end-card people stand nearer and bigger than the mascot with their heads between the card and the captions.
 - (new) The first full local QA run can be wrong (a stale run showed clean shots that failed later): re-run a shot's range alone before trusting a clean report.
 
+**Lake Mead recheck 5 (Dec 11: 5 faults not fixed)**
+- (new) A mirror image on glassy water is judged as a picture: the plane as drawn, flipped vertically, starting right under it. A true 3D mirror copy, seen from just above the water, showed the wing spread and sat far below the waterline. `mirror: 2` in `lakemead/world.ts` reflects the copy about the plane through the camera that holds its right axis and the point under the belly.
+- (new) Frame bars that run into a converging tip end on a ring at the tip (the nose rim), never short of it.
+- (new) A splash collar is a 3D band of thrown water round the hull at the waterline, outside the hull's widest point, low under a wing and tall behind it (`poseCollar`). Foam painted only on the water is foreshortened to a thin line from a low camera. A burst left behind the plane reads as a floating patch of streaks.
+- (new) "Same crust scale" is judged on screen: a surface farther off or seen edge-on shows smaller shells. Frame a crust close-up so the parts compared are the same distance from the lens and seen face-on (high above, behind the wing).
+- (new) Foundations and other outlined ruins are measured like buildings: `townWhole` in `lakemead` qa() fails any foundation cut by the frame edge.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
