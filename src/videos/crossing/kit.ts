@@ -36,13 +36,29 @@ export const MEN = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10",
 export const HESS = ["h1", "h2", "h3", "h4", "h5", "h6"];
 const FWD = 0, BACKWARD = Math.PI;
 
+// ---------------- who a close shot may keep behind its subject ----------------
+/** the picture box (-1..1 across and up) of part of a standing figure as a camera sees it; null: behind the lens */
+const boxIn = (c: Cam, p: V3, hw: number, y0: number, y1: number): [number, number, number, number] | null => {
+  const fx = c.look[0] - c.pos[0], fy = c.look[1] - c.pos[1], fz = c.look[2] - c.pos[2], fl = Math.hypot(fx, fy, fz), F = [fx / fl, fy / fl, fz / fl];
+  const rl = Math.hypot(F[2], F[0]) || 1, R = [-F[2] / rl, 0, F[0] / rl], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];
+  const th = Math.tan((c.fov * Math.PI) / 360); let a = 9, b = -9, lo = 9, hi = -9;
+  for (const [dx, y] of [[-hw, y0], [hw, y0], [-hw, y1], [hw, y1]]) { const v = [p[0] + dx * R[0] - c.pos[0], p[1] + y - c.pos[1], p[2] + dx * R[2] - c.pos[2]];
+    const d = v[0] * F[0] + v[1] * F[1] + v[2] * F[2]; if (d < 0.3) return null;
+    const x = (v[0] * R[0] + v[2] * R[2]) / (d * th * (9 / 16)), yy = (v[0] * U[0] + v[1] * U[1] + v[2] * U[2]) / (d * th);
+    a = Math.min(a, x); b = Math.max(b, x); lo = Math.min(lo, yy); hi = Math.max(hi, yy); }
+  return [a, lo, b, hi]; };
+/** the background figures a shot may keep: those whose whole head is in the picture from the shot's first frame to its
+ *  last (the camera pushes in, so a man at the edge ends up cut in half by it, which the framing check rejects) */
+const whole = (s: ShotDef, cam: (f: number) => Cam, others: Person3[]): Person3[] => { const fs = [s.a, s.a + 3, s.a + 6, Math.round((s.a + s.b) / 2), Math.max(s.a, s.b - 1)].map(cam);
+  return others.filter((q) => fs.every((c) => { const h = boxIn(c, q.p, 0.37, 1.06, 1.94); return !!h && h[0] > -0.93 && h[2] < 0.93 && h[1] > -0.93 && h[3] < 0.93; })); };
+
 // ---------------- the shots ----------------
 /** a general at the camp table in front of the ferry house (the evening the order is written); `with_`: officers beside him */
 export const desk = (s: ShotDef, f: number, who: string, expr: Expr = "stern", x: X = {}, with_: string[] = [], side = 1): St3 => { const p = G(TABLE[0], TABLE[2] - 0.8), far = with_.length > 0;
   const others = with_.map((w, i) => P(w, G(TABLE[0] + (i % 2 ? -1 : 1) * (1.25 + 0.55 * Math.floor(i / 2)), TABLE[2] - 0.95 - 0.25 * Math.floor(i / 2)), "neutral", i % 2 ? 1 : -1, { extra: true, heading: FWD }));
-  const c = far ? mv(s, f, { pos: [p[0] + 0.7 * side, 2.3, TABLE[2] + 7.6], look: [p[0], 1.05, p[2]], fov: 44, roll: 0.03 * side }, { pos: [p[0] + 0.3 * side, 2.2, TABLE[2] + 7.0], look: [p[0], 1.05, p[2]], fov: 44, roll: 0.01 * side })
-    : snap([p[0] + 0.4 * side, p[1] + 2.0, TABLE[2] + 4.3], add(p, 0, 1.3, 0), f, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
-  return { light: "dusk", dof: far ? 0.1 : 0.3, focus: head(p), people: [...others, P(who, p, expr, 0, { heading: FWD })], cam: c, subjects: [[who, head(p), 0.6]], ...x }; };
+  const at = (g: number) => far ? mv(s, g, { pos: [p[0] + 0.7 * side, 2.3, TABLE[2] + 7.6], look: [p[0], 1.05, p[2]], fov: 44, roll: 0.03 * side }, { pos: [p[0] + 0.3 * side, 2.2, TABLE[2] + 7.0], look: [p[0], 1.05, p[2]], fov: 44, roll: 0.01 * side })
+    : snap([p[0] + 0.4 * side, p[1] + 2.0, TABLE[2] + 4.3], add(p, 0, 1.3, 0), g, s.a, { fov: 44, roll: 0.04 * side }, 1.5, 6);
+  return { light: "dusk", dof: far ? 0.1 : 0.3, focus: head(p), people: [...whole(s, at, others), P(who, p, expr, 0, { heading: FWD })], cam: at(f), subjects: [[who, head(p), 0.6]], ...x }; };
 /** the army drawn up at the Pennsylvania landing, seen from over the water: two ranks, a general in front (if any) */
 export const ranks = (n = 10, x0 = 0, z0 = -SHORE - 4.4, expr: Expr = "neutral"): Person3[] => MEN.slice(0, n).map((m, i) => { const row = i % 2, col = Math.floor(i / 2), w = Math.ceil(n / 2);
   return P(m, G(x0 + (col - (w - 1) / 2) * 1.05 + 0.5 * row, z0 - 1.5 * row), expr, 0, { extra: true, heading: FWD }); });
@@ -66,16 +82,18 @@ export const aboard = (s: ShotDef, f: number, b: Boat, people: Person3[], x: X =
     ...(w ? { subjects: [[who!, head(w.p), 0.6]] as [string, V3, number][] } : {}), ...x }; };
 /** one person, close. `dir`: where the camera stands from them (default: on the +z side, looking back at them) */
 export const man = (s: ShotDef, f: number, who: string, p: V3, expr: Expr, x: X = {}, side = 1, k = -1, dir: [number, number] = [0, 1], dist = 4.6, others: Person3[] = []): St3 => {
-  const c = snap([p[0] + dir[0] * dist + 0.4 * side * dir[1], p[1] + 2.0, p[2] + dir[1] * dist - 0.4 * side * dir[0]], add(p, 0, 1.36, 0), f, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6);
-  return { light: "night", dof: 0.3, focus: head(p), people: [...others, P(who, p, expr, 0, { heading: Math.atan2(dir[0], dir[1]) })], cam: k >= 0 ? kick(c, f, k) : c, subjects: [[who, head(p), 0.6]], ...x }; };
+  const at = (g: number) => snap([p[0] + dir[0] * dist + 0.4 * side * dir[1], p[1] + 2.0, p[2] + dir[1] * dist - 0.4 * side * dir[0]], add(p, 0, 1.36, 0), g, s.a, { fov: 44, roll: 0.05 * side }, 1.5, 6), c = at(f);
+  return { light: "night", dof: 0.3, focus: head(p), people: [...whole(s, at, others), P(who, p, expr, 0, { heading: Math.atan2(dir[0], dir[1]) })], cam: k >= 0 ? kick(c, f, k) : c, subjects: [[who, head(p), 0.6]], ...x }; };
 /** the four AI generals side by side (on screen, left to right: Claude, GPT, Grok, Gemini), at `at`, seen from the +z
  *  side. `pick`: what each chose here (go = steps forward, an arm up; back = stays back, turned half away; unset = waits) */
 export type Pick = "go" | "back";
 export const fourAt = (at: V3, pick: Partial<Record<Town, Pick>> = {}, gap = 1.0): Person3[] => AIS.map((ai, i) => { const pk = pick[ai], x = at[0] + (i - 1.5) * gap, z = at[2] + (pk === "go" ? 0.7 : pk === "back" ? -0.9 : 0);
   return P(gen(ai), [x, groundY(x, z), z], pk === "go" ? "firm" : pk === "back" ? "nervous" : "stern", pk === "back" ? (i < 2 ? -1 : 1) : 0, { heading: FWD, ...(pk === "go" ? { wave: 1 } : {}) }); });
-export const four = (s: ShotDef, f: number, at: V3, pick: Partial<Record<Town, Pick>> = {}, x: X = {}, side = 1, others: Person3[] = [], dist = 9.4, lift = 0): St3 => { const ppl = fourAt(at, pick), c: V3 = [at[0], at[1] + 1.0 + lift, at[2]];
+/** `lift` aims the camera higher (the four stand lower in the picture, clear of a votes panel); `gap` is the space
+ *  between them and `shift` moves the camera to the right, so the row sits left of the Like / Share buttons */
+export const four = (s: ShotDef, f: number, at: V3, pick: Partial<Record<Town, Pick>> = {}, x: X = {}, side = 1, others: Person3[] = [], dist = 9.4, lift = 0, gap = 1.0, shift = 0): St3 => { const ppl = fourAt(at, pick, gap), c: V3 = [at[0] + shift, at[1] + 1.0 + lift, at[2]];
   return { light: "night", dof: 0.05, focus: c, people: [...others, ...ppl], shadowR: 30,
-    cam: mv(s, f, { pos: [at[0] + 0.5 * side, at[1] + 2.3, at[2] + dist + 0.6], look: c, fov: 44, roll: 0.025 * side }, { pos: [at[0] + 0.15 * side, at[1] + 2.2, at[2] + dist], look: c, fov: 44, roll: 0.008 * side }),
+    cam: mv(s, f, { pos: [c[0] + 0.5 * side, at[1] + 2.3, at[2] + dist + 0.6], look: c, fov: 44, roll: 0.025 * side }, { pos: [c[0] + 0.15 * side, at[1] + 2.2, at[2] + dist], look: c, fov: 44, roll: 0.008 * side }),
     subjects: ppl.map((q) => [q.who, head(q.p), 0.6] as [string, V3, number]), ...x }; };
 /** where the four stand at each place: the camp table, the landing, the New Jersey bank, the road, before the town */
 export const SPOT: Record<"table" | "landing" | "jersey" | "road" | "post" | "town", V3> = { table: G(TABLE[0], TABLE[2] + 1.6), landing: G(0, -SHORE - 2.4), jersey: G(0, SHORE + 3.2), road: G(60, ROAD_Z), post: G(POST_X - 14, ROAD_Z), town: G(TOWN_X0 + 18, ROAD_Z) };

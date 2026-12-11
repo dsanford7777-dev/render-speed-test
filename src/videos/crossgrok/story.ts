@@ -12,7 +12,7 @@ const S = (g: string, a: number, spec: Spec) => { SH.push([g, a, spec]); };
 const DUSK: X = { light: "dusk" }, GREY: X = { light: "grey" };
 const BANK: Boat[] = [{ p: [-9, -11.4] }, { p: [-1, -11.6] }, { p: [8, -11.4] }];
 const army = (n = 10) => ranks(n, 0, -SHORE - 6);
-const V = (s: Parameters<Spec>[0], f: number, at: [number, number, number], pick: Parameters<typeof four>[3] = {}, x: X = {}, side = 1, others: ReturnType<typeof ranks> = []) => four(s, f, at, pick, x, side, others, 9.4, 0.4);
+const V = (s: Parameters<Spec>[0], f: number, at: [number, number, number], pick: Parameters<typeof four>[3] = {}, x: X = {}, side = 1, others: ReturnType<typeof ranks> = []) => four(s, f, at, pick, x, side, others, 9.4, 0.4, 0.86, 0.15);
 const G = gen("grok");
 const at = (spot: [number, number, number]) => fourAt(spot).find((q) => q.who === G)!.p;
 

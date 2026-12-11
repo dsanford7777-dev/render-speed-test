@@ -15,7 +15,7 @@ const BANK: Boat[] = [{ p: [-9, -11.4] }, { p: [-1, -11.6] }, { p: [8, -11.4] }]
 const army = (n = 10) => ranks(n, 0, -SHORE - 6);
 /** where one of the four stands in the row at a place */
 /** the four under a votes panel: the camera aims higher, so they stand lower in the frame, clear of the panel */
-const V = (s: Parameters<Spec>[0], f: number, at: [number, number, number], pick: Parameters<typeof four>[3] = {}, x: X = {}, side = 1, others: ReturnType<typeof ranks> = []) => four(s, f, at, pick, x, side, others, 9.4, 0.4);
+const V = (s: Parameters<Spec>[0], f: number, at: [number, number, number], pick: Parameters<typeof four>[3] = {}, x: X = {}, side = 1, others: ReturnType<typeof ranks> = []) => four(s, f, at, pick, x, side, others, 9.4, 0.4, 0.86, 0.15);
 const one = (at: [number, number, number], ai: Town) => fourAt(at).find((q) => q.who === gen(ai))!.p;
 const HESSIANS: [string, "neutral" | "nervous" | "shock"][] = [["h1", "nervous"], ["h2", "neutral"], ["h3", "nervous"], ["h4", "neutral"], ["h5", "neutral"], ["h6", "nervous"]];
 
