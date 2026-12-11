@@ -5,23 +5,24 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "New York's fire trucks don't say N-Y-F-D. They say F-D-N-Y.", show: "New York's fire trucks don't say NYFD. They say FDNY." },
-  { say: "Those four letters are a legal name, and it's older than the city's police department.", show: "Those four letters are a legal name, and it's older than the city's police department." },
-  { say: "In seventeen ninety-eight, the city's volunteer firemen asked the state to make them one corporation, and lawmakers gave it a name:", show: "In 1798, the city's volunteer firemen asked the state to make them one corporation, and lawmakers gave it a name:" },
+  { say: "Firehouse legend says it's F-D-N-Y, not N-Y-F-D, because the fire department is older than New York City.", show: "Firehouse legend says it's FDNY, not NYFD, because the fire department is older than New York City." },
+  { say: "Half of that is true.", show: "Half of that is true." },
+  { say: "In sixteen forty-eight, Peter Stuyvesant named fire wardens for a Dutch town called New Amsterdam.", show: "In 1648, Peter Stuyvesant named fire wardens for a Dutch town called New Amsterdam." },
+  { say: "It wasn't called New York until sixteen sixty-four.", show: "It wasn't called New York until 1664." },
+  { say: "But the letters come from somewhere else.", show: "But the letters come from somewhere else." },
+  { say: "In seventeen ninety-eight, the city's volunteer firemen asked the state to make them one corporation, and lawmakers named it:", show: "In 1798, the city's volunteer firemen asked the state to make them one corporation, and lawmakers named it:" },
   { say: "The Fire Department of the City of New York.", show: "The Fire Department of the City of New York." },
-  { say: "Fire department first. City second.", show: "Fire department first. City second." },
-  { say: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street.", show: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street." },
-  { say: "So in eighteen sixty-five, the state stepped in. Volunteers out, paid firemen in,", show: "So in 1865, the state stepped in. Volunteers out, paid firemen in," },
-  { say: "and new letters on every engine: M-F-D, the Metropolitan Fire Department, run by the state, not the city.", show: "and new letters on every engine: MFD, the Metropolitan Fire Department, run by the state, not the city." },
-  { say: "It lasted five years.", show: "It lasted five years." },
-  { say: "In eighteen seventy, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature.", show: "In 1870, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature." },
+  { say: "Fire department first. City second. That's just how the law worded it.", show: "Fire department first. City second. That's just how the law worded it." },
+  { say: "The volunteer companies raced each other to fires, brawled in the street, and were tied to the Democratic Party.", show: "The volunteer companies raced each other to fires, brawled in the street, and were tied to the Democratic Party." },
+  { say: "So in eighteen sixty-five, the state took them away from the city. Volunteers out, paid firemen in,", show: "So in 1865, the state took them away from the city. Volunteers out, paid firemen in," },
+  { say: "and new letters on every engine: M-F-D, the Metropolitan Fire Department.", show: "and new letters on every engine: MFD, the Metropolitan Fire Department." },
+  { say: "It lasted five years. In eighteen seventy, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature.", show: "It lasted five years. In 1870, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature." },
   { say: "It took the firemen back from the state, and gave them back their old name.", show: "It took the firemen back from the state, and gave them back their old name." },
-  { say: "That year, M-F-D came off every engine, and four letters went on in its place:", show: "That year, MFD came off every engine, and four letters went on in its place:" },
-  { say: "F-D-N-Y. Same order as seventeen ninety-eight.", show: "FDNY. Same order as 1798." },
-  { say: "So every F-D-N-Y you see is a name from seventeen ninety-eight, brought back by Boss Tweed, of all people.", show: "So every FDNY you see is a name from 1798, brought back by Boss Tweed, of all people." },
-  { say: "Did you ever notice the letters were flipped?", show: "Did you ever notice the letters were flipped?" },
+  { say: "That year, M-F-D came off every engine, and four letters went on: F-D-N-Y.", show: "That year, MFD came off every engine, and four letters went on: FDNY." },
+  { say: "So the order isn't about who came first. It's the wording of a law from seventeen ninety-eight, brought back by Boss Tweed, of all people.", show: "So the order isn't about who came first. It's the wording of a law from 1798, brought back by Boss Tweed, of all people." },
+  { say: "Did you think the fire department came first?", show: "Did you think the fire department came first?" },
 ];
-// 189 words
+// 215 words
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
