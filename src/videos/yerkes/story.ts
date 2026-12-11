@@ -223,11 +223,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Yerkes", head(Y), 0.25], ["the owner", head(Sl), 0.25], [first ? "the money" : "the deed", X.card.p, 0.05]] }; },
   // ...and ringing downtown with the elevated Loop.: (fault 10) the Loop's steel structure running off at an angle, a train on it,
   // Yerkes in the foreground from the knees up, well under the pill
-  loop: (s, f) => { const C = Ch(6.72, 3.42), u = u01(s, f), ex = -10 - 6 * u;
-    const cam = slide(s, f, Ch(10.1, 2.2), Ch(-16, 13.5), 0.3, 50);
-    const c2: Cam = { ...cam, pos: [cam.pos[0], 1.3, cam.pos[2]], look: [cam.look[0], 2.45, cam.look[2]] };
+  loop: (s, f) => { const C = Ch(6.76, 3.5), u = u01(s, f), ex = -12.5 - 5 * u;
+    const cam = slide(s, f, Ch(10.1, 2.2), Ch(-16, 13.5), 0.15, 50);
+    const c2: Cam = { ...cam, pos: [cam.pos[0], 1.3, cam.pos[2]], look: [cam.look[0], 2.75, cam.look[2]] };
     return { light: "chicago", dof: 0.05, focus: head(C), cam: c2, closeup: true, el: { x: ex }, elCrop: true, people: [P("yerkes", C, "smile", -0.6, { heading: PI / 2 })],
-      subjects: [["the elevated car", St(BLK.CHI + ex, CHI.elY + 1.8, CHI.elZ), 1.0], ["Yerkes", head(C), 0.25]] }; },
+      subjects: [["the elevated car", St(BLK.CHI + ex, CHI.elY + 1.9, CHI.elZ - 1.5), 1.0], ["Yerkes", head(C), 0.25]] }; },
   // When Chicago turned against him, he sold out: (fault 11) protesters under the elevated, one holding the placard up high
   // on its pole; in front, Yerkes hands the deed to the buyer, then takes the money
   protest: (s, f) => { const u = u01(s, f), first = u < 0.5;
