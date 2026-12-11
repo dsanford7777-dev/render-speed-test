@@ -213,14 +213,8 @@ export function buildFarm(): FarmSet {
       [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
     mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
-  // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
-  { const { x, z, w, h, y } = MSIGN, gy = groundY(x, z); ob.add(B(x + w / 2 - 0.3 - 0.07, gy - 0.3, z - 0.07, x + w / 2 - 0.3 + 0.07, y + h / 2 + 0.08, z + 0.07), post);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.09); old.add(sg);
-    // lettered on both faces (it is read from the field side too)
-    { const sb = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sb.position.set(x, y, z + 0.09); old.add(sb); }
-    ob.add(B(x - w / 2, y - h / 2 - 0.04, z - 0.06, x + w / 2 + 0.04, y + h / 2 + 0.04, z), post);
-    // the arrow's point, to screen right (world -x) as seen from the road
-    { const sh = new THREE.Shape([new THREE.Vector2(0, -h / 2 - 0.04), new THREE.Vector2(-0.34, 0), new THREE.Vector2(0, h / 2 + 0.04)]), g = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); g.translate(x - w / 2, y, z - 0.06); ob.add(g, post); } }
+  // (Crater review 4: the TO MURFREESBORO road sign's lettering was too small to read on a phone: it is gone, and the caption says
+  // the name again)
   // ---- the two rival washing plants: a two-storey plank mill with a gable roof, an inclined conveyor gallery up to its
   // gable, a brick stack, heaps of washed gravel (round mounds), its company's sign; plant 1 has a sorting table in front
   // and the boiler house beside it (boiler, engine, flywheel under an open shed). Each has a whole and a burnt version ----

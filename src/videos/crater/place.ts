@@ -98,7 +98,6 @@ export const BUILDINGS: Building[] = [
   { name: "plant 1", x0: PLANT1.x - PLANT1.hw - 0.15, x1: PLANT1.x + PLANT1.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT1.z - 0.2, z1: PLANT1.z + PLANT1.d + 0.2, era: "old", plant: 0 },
   { name: "plant 2", x0: PLANT2.x - PLANT2.hw - 0.15, x1: PLANT2.x + PLANT2.hw + 2.95, y0: 0, y1: 14.9, z0: PLANT2.z - 0.2, z1: PLANT2.z + PLANT2.d + 0.2, era: "old", plant: 1 },
   { name: "the boiler house", x0: ENGINE.x - 3.35, x1: ENGINE.x + 3.35, y0: 0, y1: 4.4, z0: ENGINE.z - 2.35, z1: ENGINE.z + 2.8, era: "old", engine: true },
-  { name: "the Murfreesboro sign", x0: MSIGN.x - MSIGN.w / 2 - 0.35, x1: MSIGN.x + MSIGN.w / 2 + 0.05, y0: 0, y1: MSIGN.y + MSIGN.h / 2 + 0.1, z0: MSIGN.z - 0.12, z1: MSIGN.z + 0.12, era: "old" },
   { name: "the park sign", x0: PSIGN.x - PSIGN.w / 2 - 0.1, x1: PSIGN.x + PSIGN.w / 2 + 0.1, y0: 0, y1: PSIGN.y + PSIGN.h / 2 + 0.2, z0: PSIGN.z - 0.14, z1: PSIGN.z + 0.14, era: "park" },
   { name: "the fee booth", x0: BOOTH.x - 1.4, x1: BOOTH.x + 1.4, y0: 0, y1: 3.4, z0: BOOTH.z - 0.5, z1: BOOTH.z + 2.6, era: "park" },
 ];

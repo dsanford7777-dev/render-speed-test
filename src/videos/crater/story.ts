@@ -128,7 +128,7 @@ const HOOK2 = snap(Wc(0, "arkansas"));
 /** where Huddleston kneels and finds them */
 const K = gF(-6.5, -1.2);
 /** the deal: by the field's back fence, the farmhouse behind */
-const DH = gF(-2.2, 37.2), DB = gF(-3.3, 37.0), DB2 = gF(-4.25, 37.55);
+const DH = gF(-2.2, 37.2), DB = gF(-3.07, 37.0), DB2 = gF(-1.33, 37.0);
 /** plant 1's front, the sorting table */
 const P1F = gF(PLANT1.x, PLANT1.z), TBL = gF(PLANT1.x + 4.2, PLANT1.z - 3.0);
 const P2F = gF(PLANT2.x, PLANT2.z);
@@ -204,15 +204,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and every company that tried to mine it lost money.: the mine manager in front of his washing plant, nervous, holding up
   // the company ledger with LOSS ringed in red, both hands on it (Crater review 2: the ledger held higher and the camera aimed
   // lower, so the LOSS stamp sits well above the captions)
-  company: (s, f) => { const u = u01(s, f), M2 = gF(PLANT1.x + 1.0, PLANT1.z - 27.6), PT = gF(PLANT1.x + 2.0, PLANT1.z - 27.8);
+  company: (s, f) => { const u = u01(s, f), M2 = gF(PLANT1.x + 0.95, PLANT1.z - 27.6), PT = gF(PLANT1.x + 2.05, PLANT1.z - 27.6);
     // (Crater review 3: one man and a ledger against a blank plank wall showed no company): the company is its plant, whole, with
     // its DIAMOND MINING CO. sign under the eaves, and two of its men on the road in front: the manager holding up the ledger with
     // LOSS on it, his partner side-on pointing at it, both worried; the camera slides sideways, never creeps in
     const cam: Cam = { pos: Fm(PLANT1.x + 1.65 - 0.2 * u, 1.4, PLANT1.z - 31.9), look: Fm(PLANT1.x + 1.5 - 0.2 * u, -0.4, PLANT1.z), fov: 68, roll: 0.012 - 0.02 * u };
-    const H = held(cam, M2, "ledger", 0.97);
+    // (Crater review 4: the partner's pointing hand ended in the air short of the ledger): the two of them hold the ledger up
+    // between them, each with a hand on its edge, both worried
+    const H = swap(cam, M2, PT, "ledger", 0.97);
     return { light: "day", dof: 0.03, focus: head(M2), cam, goods: ["yard"],
-      people: [P("manager", M2, "nervous", 0, { hw: H.hw, heading: PI }), P("partner", PT, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, point: add(H.card.p, 0, 0.02, 0) } })],
-      cards: [H.card], grips: H.grips,
+      people: [P("manager", M2, "nervous", 0.35, { hw: [H.a], heading: PI }), P("partner", PT, "nervous", -0.35, { hw: [H.b], heading: PI })],
+      cards: [H.card], grips: [H.a, H.b],
       subjects: [["the ledger", add(H.card.p, 0, -0.12, 0), 0.05], ["the manager", head(M2), 0.25], ["the partner", head(PT), 0.25], ["the plant sign", Fm(PLANT1.x, PLANT1.h - 0.8, PLANT1.z - 0.1), 0.6]] }; },
   // In August 1906, a farmer named...: Huddleston walking across his field in profile (screen left), the house behind; both
   // arms and both legs show (shared side figure), the camera aimed so his hat sits a clear gap under the AUGUST 1906 stamp
@@ -228,7 +230,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // centred under the pill so its tail points at him; the camera drifts sideways
     return { light: "day", dof: 0.2, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: hand, carry2: h2 } })],
       gems: [{ p: add(hand, -0.02, 0.045, -0.03), s: 0.034, spark: 1.2 }, { p: add(hand, 0.035, 0.04, -0.03), s: 0.03, spark: 1.2 }],
-      cam: mv(s, f, { pos: add(K, -0.02, 1.05, -4.3), look: add(K, -0.02, 0.92, 0), fov: 46, roll: 0.015 }, { pos: add(K, -0.2, 1.05, -4.3), look: add(K, -0.12, 0.92, 0), fov: 46, roll: -0.01 }),
+      // (Crater review 4: the name pill's tail pointed beside his head and stopped well above his hat): his head held under the
+      // middle of the frame, where the pill's tail is, the camera only swaying; the tail reaches down to his hat
+      cam: mv(s, f, { pos: add(K, 0.03, 1.05, -4.3), look: add(K, 0.045, 0.8, 0), fov: 46, roll: 0.012 }, { pos: add(K, 0.0, 1.05, -4.3), look: add(K, 0.025, 0.8, 0), fov: 46, roll: -0.008 }),
       subjects: [["Huddleston", add(K, 0, 0.95, 0), 0.25], ["the stones", add(hand, 0, 0.04, -0.03), 0.02]] }; },
   // ...stones on his land near Murfreesboro.: a new picture (Crater review 3: the same front-on view, only closer, was no cut):
   // the reverse angle from the field behind him: Huddleston kneeling near the lens with the stones in his hand, and beyond him
@@ -236,29 +240,36 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   stones: (s, f) => { const u = u01(s, f), hand = add(K, 0.38, 0.71, 0), h2 = add(hand, -0.07, -0.06, 0), MS = Fm(MSIGN.x, groundY(MSIGN.x, MSIGN.z), MSIGN.z);
     return { light: "day", dof: 0, focus: add(K, 0, 0.7, 0), people: [P("hud", K, "smile", 0, { side: { phase: 0, mirror: false, stand: true, kneel: true, carry: hand, carry2: h2 } })],
       gems: [{ p: add(hand, -0.02, 0.045, -0.03), s: 0.034, spark: 1.2 }, { p: add(hand, 0.035, 0.04, -0.03), s: 0.03, spark: 1.2 }],
-      cam: mv(s, f, { pos: add(K, 0.95, 1.4, 5.3), look: add(L3(K, MS, 0.45), -0.1, 0.62, 0), fov: 46, roll: -0.015 }, { pos: add(K, 1.1, 1.4, 5.3), look: add(L3(K, MS, 0.45), -0.05, 0.62, 0), fov: 46, roll: 0.01 }),
-      subjects: [["the sign", add(MS, 0, MSIGN.y, -0.1), 0.3], ["Huddleston", add(K, 0, 0.95, 0), 0.25]] }; },
+      // (Crater review 4: the road sign's lettering could not be read; it is gone): the reverse angle, closer, the stones in his hand
+      // well above the captions, the field and its fence behind him
+      cam: mv(s, f, { pos: add(K, 1.3, 1.25, 3.2), look: add(K, -0.25, 0.55, 0), fov: 46, roll: -0.015 }, { pos: add(K, 1.42, 1.25, 3.15), look: add(K, -0.2, 0.55, 0), fov: 46, roll: 0.01 }),
+      subjects: [["Huddleston", add(K, 0, 0.95, 0), 0.25], ["the stones", add(hand, 0, 0.04, -0.03), 0.02]] }; },
   // Experts confirmed it. They were real diamonds.: the assay office (its sign on the wall): the jeweller and the geologist side
   // by side, each with one of the two stones lying in his open palm at his chest, both looking at them (Crater review 2: one
   // stone floating between two hands; a bare wall)
-  experts: (s, f) => { const E1 = Rm(0.5, 0, 0.55), E2 = Rm(-0.55, 0, 0.6), h1 = add(E1, -0.26, 1.06, -0.3), h2 = add(E2, 0.26, 1.06, -0.3);
-    // (Crater review 3: the desk's dark pedestals behind their legs read as card-shadow slabs: the desk is put away here)
-    return { light: "office", dof: 0.12, focus: L3(h1, h2, 0.5), key: Rm(1.6, 2.6, 0.5), desk: false,
-      roomSign: { text: "ASSAY OFFICE", sub: "MINERALS  ·  GEMS", p: Rm(-0.05, 2.55, ROOM.z1 - 0.06), w: 2.4 },
-      people: [P("exp1", E1, "smile", -0.6, { hw: [h1] }), P("exp2", E2, "smile", 0.6, { hw: [h2] })],
-      gems: [{ p: add(h1, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }, { p: add(h2, 0, 0.022, -0.04), s: 0.04, spark: 1.2 }],
-      cam: mv(s, f, { pos: Rm(-0.17, 1.5, -3.75), look: Rm(-0.17, 1.22, 1), fov: 48, roll: 0.02 }, { pos: Rm(-0.14, 1.49, -3.6), look: Rm(-0.14, 1.22, 1), fov: 48, roll: -0.02 }),
-      subjects: [["the jeweller", head(E1), 0.25], ["stone 1", h1, 0.08], ["stone 2", h2, 0.08], ["the geologist", head(E2), 0.25], ["the sign", Rm(-0.05, 2.55, ROOM.z1 - 0.06), 0.2]] }; },
+  experts: (s, f) => { const J = Rm(0.52, 0, 0.55), G = Rm(-0.52, 0, 0.55), h1 = add(J, -0.38, 1.1, -0.05), h2 = add(h1, 0.07, -0.06, 0), g1 = add(G, 0.38, 1.1, -0.05), g2 = add(g1, -0.07, -0.06, 0);
+    // (Crater review 4: each stone floated at the end of a stick arm with no hand under it): in profile, facing each other, the
+    // jeweller (glasses) and the geologist each hold one of the two stones out in front of them at chest height on their
+    // fingers, looking at it; no small lettering on the wall sign
+    const st1 = add(h1, 0, 0.045, -0.06), st2 = add(g1, 0, 0.045, -0.06);
+    return { light: "office", dof: 0.12, focus: L3(st1, st2, 0.5), key: Rm(1.6, 2.6, 0.5), desk: false,
+      roomSign: { text: "ASSAY OFFICE", p: Rm(0.0, 2.5, ROOM.z1 - 0.06), w: 2.2 },
+      people: [P("exp1", J, "smile", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } }),
+        P("exp2", G, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: g1, carry2: g2 } })],
+      gems: [{ p: st1, s: 0.042, spark: 1.1 }, { p: st2, s: 0.04, spark: 1.1 }],
+      cam: mv(s, f, { pos: Rm(0.12, 1.5, -3.9), look: Rm(0.1, 1.3, 1), fov: 48, roll: 0.015 }, { pos: Rm(0.04, 1.5, -3.8), look: Rm(0.06, 1.3, 1), fov: 48, roll: -0.015 }),
+      subjects: [["the jeweller", head(J), 0.25], ["stone 1", st1, 0.06], ["stone 2", st2, 0.06], ["the geologist", head(G), 0.25], ["the sign", Rm(0.0, 2.5, ROOM.z1 - 0.06), 0.2]] }; },
   // He agreed to sell the farm to mining men for $36,000...: by the field's back fence, the farmhouse behind: the buyer hands
   // over a bundle of banknotes and Huddleston hands over the deed to his farm, each man's hands on both (Crater review 2: a
   // fist bump; no money and no deed changed hands)
-  deal: (s, f) => { const C = L3(DH, DB2, 0.5), cam = mv(s, f, { pos: add(C, -0.1, 1.5, -7.6), look: add(C, -0.12, 1.05, 1), fov: 46, roll: -0.02 }, { pos: add(C, -0.18, 1.5, -7.6), look: add(C, -0.2, 1.05, 1), fov: 46, roll: 0.02 });
-    // (Crater review 3: the farmhouse and his brim were cut by the frame edge, and one buyer stood in for "mining men"): by the
-    // field's back fence, away from the house; two mining men: one hands over the money while Huddleston hands him the deed, both
-    // men's hands on each, his partner beside them side-on pointing at the deed
-    const D1 = swap(cam, DH, DB, "deed", 1.12, 0.75), C1 = swap(cam, DH, DB, "cash", 0.9, 1.25);
-    return { light: "day", dof: 0.2, focus: head(DB), cam, people: [P("hud", DH, "smile", -0.4, { hw: [D1.a, C1.a], heading: PI }), P("buyer", DB, "smile", 0.4, { hw: [D1.b, C1.b], heading: PI }),
-      P("buyer2", DB2, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(D1.card.p, 0, 0.05, 0) } })],
+  deal: (s, f) => { const cam = mv(s, f, { pos: add(DH, 0.14, 1.45, -6.3), look: add(DH, 0.15, 1.12, 1), fov: 46, roll: -0.02 }, { pos: add(DH, 0.1, 1.45, -6.3), look: add(DH, 0.11, 1.12, 1), fov: 46, roll: 0.02 });
+    // (Crater review 4: deed and money were one stack held by both men at once, the deed said STATE OF ARKANSAS, and the second
+    // buyer pointed at nothing): Huddleston in the middle, a mining man either side: on one side he hands his deed (DEED, no
+    // state's name: a private sale) to one buyer, both their hands on it; on the other the second buyer hands him the money,
+    // both their hands on it: two separate things changing hands, at two heights
+    const D1 = swap(cam, DH, DB, "deed06", 1.08, 1.0), C1 = swap(cam, DB2, DH, "cash", 0.95, 1.45);
+    return { light: "day", dof: 0.2, focus: head(DH), cam, people: [P("hud", DH, "smile", -0.3, { hw: [D1.a, C1.b], heading: PI }), P("buyer", DB, "smile", 0.4, { hw: [D1.b], heading: PI }),
+      P("buyer2", DB2, "smile", -0.4, { hw: [C1.a], heading: PI })],
       cards: [D1.card, C1.card], grips: [D1.a, D1.b, C1.a, C1.b],
       subjects: [["Huddleston", head(DH), 0.25], ["the buyer", head(DB), 0.25], ["the second buyer", head(DB2), 0.25], ["the deed", D1.card.p, 0.05], ["the money", C1.card.p, 0.05]] }; },
   // ...and fortune seekers poured into Pike County.: a stream of people coming up the dirt road toward the camera, facing the way
@@ -500,7 +511,7 @@ export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.m
   s.g === "hook" ? Math.max(0, 1 - Math.abs(f - (HOOK2 + 1)) / 3) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { tail?: boolean; /** the tail's length (px), so its tip reaches the head */ tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2f2a3a", RED = "#e0332e", GREEN = "#2f7a4a";
@@ -508,7 +519,7 @@ const DARK = "#2f2a3a", RED = "#e0332e", GREEN = "#2f7a4a";
 export const SUB = 58;
 export const ITEMS = (): Item[] => ([
   { key: "1906", kind: "stamp", text: "AUGUST 1906", f0: W(1, "august"), f1: B("walk"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
-  { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true },
+  { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true, tailPx: 90 },
   { key: "36000", kind: "stamp", text: "$36,000", f0: W(3, "$36,000"), f1: B("deal"), y: 21.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 18.8, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
@@ -522,5 +533,5 @@ export const ITEMS = (): Item[] => ([
     return { ...i, y: Math.max(i.y, 19.6 + (halfPx / 1920) * 100) }; });
 /** caption words that something on screen already says are left out of the captions: the town sign says KIMBERLEY while
  *  "Kimberley," is spoken; the park sign says STATE PARK while "a state park." is spoken */
-export const CAPTION_MUTE: [number, number][] = [[Wc(1, "murfreesboro."), B("stones")], [Wc(10, "london"), Wc(10, "had")], [Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
+export const CAPTION_MUTE: [number, number][] = [[Wc(10, "london"), Wc(10, "had")], [Wc(4, "kimberley,"), Wc(4, "named")], [Wc(4, "hotel."), B("hotel")], [Wc(11, "a"), B("park")]];
 void FIELD; void HOUSE; void DESK; void PLANT1;
