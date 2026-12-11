@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "GtawJvFcAwY",
+    "action": "thumbnail",
+    "title": "4 AIs Ran a Town With Food for Everyone. The Same 3 Workers Starved Every Time #ai #shorts",
+    "file": "thumbs/covers/Hunger.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "THAFtIYbTgA",
+    "action": "thumbnail",
+    "title": "This AI Grocer Gave the Starving Workers 140 Credits. Then He Raised the Price #ai #shorts",
+    "file": "thumbs/covers/HungerGrocer.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "k6Xpp0JTpag",
+    "action": "thumbnail",
+    "title": "The Police Died on Day 8. The Next Turn, This AI Started Robbing the Grocer #ai #shorts",
+    "file": "thumbs/covers/HungerGus.jpg"
   }
 ]
