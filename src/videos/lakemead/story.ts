@@ -290,7 +290,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // lake (from the bombardier's place, so no dial is half in frame), and ahead the sun's glare blazing off the water so the water and the sky run together
   glare: (s, f) => { const u = u01(s, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 1.05, 1.35);
     return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 3.2, glareSun: glareOn(cp, add(O, 0, -O[1], 40)),
-      cam: { pos: cp, look: add(O, 0.0, 0.62, 6.0), fov: 74, roll: 0.025 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
+      cam: { pos: cp, look: add(O, 0.0, 1.2, 6.0), fov: 74, roll: 0.025 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
       subjects: [["the glare on the water", add(O, 0, -O[1], 40), 3]] }; },
   // Their altimeter may have been off, too.: the altimeter, close and square on, reading a few hundred feet and drifting down
   altim: (s, f) => { const u = u01(s, f), AC = PNL(0.3, 0.56, -0.084), Uc = Math.cos(PANEL_RAKE), Us = Math.sin(PANEL_RAKE);
@@ -411,7 +411,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: the engine filled the frame under the caption and read as lying loose in front of the wing) from above
     // and behind the wing: the crusted wing running up from the bottom of the frame into the nacelle, the engine and its curled
     // prop above the captions
-    cam: mv(s, f, { pos: add(WR_ENG3, -6.8, 4.2, 2.4), look: add(WR_ENG3, 0.6, -0.9, -1.6), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -6.6, 4.1, 2.2), look: add(WR_ENG3, 0.6, -0.9, -1.6), fov: 50, roll: -0.02 }),
+    cam: mv(s, f, { pos: add(WR_ENG3, -3.6, 4.4, 6.6), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -3.5, 4.3, 6.4), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -421,9 +421,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     cam: mv(s, f, { pos: Dp(-14, 27.5, -47), look: Dp(-1.5, -9, -5), fov: 78, roll: 0.0 }, { pos: Dp(-13.6, 27.2, -46.2), look: Dp(-1.5, -9, -5), fov: 78, roll: 0.02 }),
     subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
-  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160,
-    cam: mv(s, f, { pos: Lk(ST.x + 34, ST.y + 34, ST.z + 22), look: Lk(ST.x - 40, ST.y - 9, ST.z - 12), fov: 58, roll: 0.03 }, { pos: Lk(ST.x + 31, ST.y + 32.5, ST.z + 20), look: Lk(ST.x - 40, ST.y - 9, ST.z - 12), fov: 58, roll: -0.02 }), // the ruins in front, the shrunken lake beyond them (Lake Mead review 3: no water in "the same shrinking lake")
-    subjects: [["the ruins", add(gL(ST.x - 6, ST.z + 10), 0, 0.6, 0), 2]] }),
+  // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
+  // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
+  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0,
+    cam: mv(s, f, { pos: Lk(ST.x + 96, ST.y + 44, ST.z + 3), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 46, roll: 0.03 }, { pos: Lk(ST.x + 93, ST.y + 43, ST.z + 2), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 50, roll: -0.02 }),
+    subjects: [["the ruins", add(gL(ST.x - 3, ST.z + 4), 0, 0.6, 0), 2]] }),
   // ...St. Thomas.: the Park Service sign among the foundations, from low, above the captions
   thomas: (s, f) => { const u = u01(s, f), RG = gL(ST.x - 34.35, ST.z - 16.4), hand = add(SIGN, -0.07, -0.12, 1.22);
     // (Lake Mead review 4: a sign with nobody at it, the ruins hidden behind it, empty sand below) a park ranger beside the sign,
@@ -444,7 +446,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // subscribe card over the open ground left of him, held to the last frame
   // (Lake Mead review 4: his head sat in the caption band, and he was drawn smaller than the mascot behind him) close: his head
   // under the card and above the captions, his figure bigger than the mascot's
-  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 4.0, 1.7, 0.46), look: add(MAD_END, 0, 1.5, 0.46), fov: 50, roll: 0.02 }; // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
+  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 5.2, 1.7, 0.6), look: add(MAD_END, 0, 1.49, 0.6), fov: 50, roll: 0.02 }; // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.2) }, hold, f, s.a, s.a + 24);
     return { light: "late", dof: 0.3, focus: head(MAD_END), shadowR: 40, cam, people: [P("madison", MAD_END, "smile", 0, { heading: Math.PI / 2, noCast: true /* his card's shadow, cast edge-on, drew a thin ruled line across the beach */ })], subjects: [["the captain", head(MAD_END), 0.25]] }; },
 };
