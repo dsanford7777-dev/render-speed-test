@@ -48,15 +48,17 @@ const LAMPLIT = new Set<Light>([]);
 type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const OUT: Record<string, Who> = {
-  // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each
+  // the crew of 45-21847, July 1948: summer flying suits in different shades, one costume each; the suit is one piece, front
+  // and side alike (Lake Mead review 4: seen from the front, Rico's open jacket over a tan shirt read as a second costume);
+  // the sergeants wear their chevrons (Clark rule)
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#d8ccaa" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#6e6a4a" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
-  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#d8ccaa" }, 802, "hesler"),
+  hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#7e7654" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
-  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", noseOut: true, skin: "#d8ae86", shirt: "#c8c0a0" }, 803, "rico"),
+  rico: who({ jacket: "#5e6646", pants: "#5e6646", boots: "#3a2a1a", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#5e6646", noseOut: true, skin: "#d8ae86", shirt: "#5e6646", chevrons: "#e8d070" } as Outfit, 803, "rico"),
   // SSgt. David Burns: auburn hair, a sand-khaki suit
-  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", noseOut: true, skin: "#f4d6b8", shirt: "#e0d4b4" }, 804, "burns"),
+  burns: who({ jacket: "#9a8a62", pants: "#9a8a62", boots: "#3a2a1a", hat: "hair", hair: "#8a4a26", noParting: true, hairTop: 0.15, browY: 15, buttons: "#9a8a62", noseOut: true, skin: "#f4d6b8", shirt: "#9a8a62", chevrons: "#3a3424" } as Outfit, 804, "burns"),
   // John Simeroth, the scientist: a civilian in shirt sleeves and a tie, glasses
   simeroth: who({ jacket: "#ecebe4", pants: "#5a5246", boots: "#2a2018", hat: "hair", hair: "#5a4a3a", noParting: true, hairTop: 0.15, browY: 15, buttons: "#ecebe4", noseOut: true, skin: "#f0d0ae", glasses: true, shirt: "#ffffff", tie: "#2a3a6a" }, 805, "simeroth"),
   // the sonar team, 2001: a man in a teal fleece at the screen (side-on), a woman in a white cap and a yellow jacket
@@ -148,7 +150,7 @@ export class LmWorld {
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
       U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
       for (let k = 0; k < 3; k++) { const sp = st.splash?.[k]; (U.uSpl.value as THREE.Vector4[])[k].set(sp ? sp[0] : 0, sp ? sp[1] : 0, sp ? sp[2] : 1, sp ? sp[3] : 0); }
-      U.uBank.value = st.bank ?? 1;
+      U.uBank.value = st.bank ?? 1; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
@@ -162,7 +164,7 @@ export class LmWorld {
       K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
-      K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.stool.visible = false; // a dark block in the pilots' foreground otherwise
+      K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide; K.stool.visible = false; // a dark block in the pilots' foreground otherwise
     }
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
@@ -196,8 +198,9 @@ export class LmWorld {
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const pw = q.side.point, py = pw ? onCard(V(...pw)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.sit ? "si" : q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.sit ? "sit" : q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, point }));
+        const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
+        const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.sit ? "si" : q.side.stand ? "st" : ""}|${q.side.stride ?? 0.8}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: q.side!.sit ? "sit" : q.side!.stand ? "stand" : "march", phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
         let hr: [number, number] | undefined, hl: [number, number] | undefined;
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
@@ -279,7 +282,9 @@ export class LmWorld {
       const vis = pts.filter(([, w]) => set === "deep" || w.y > lvl - 0.3);
       const fwd = cam.getWorldDirection(new THREE.Vector3()), seen = new Set<string>();
       for (const [nm, w] of vis) { if (w.clone().sub(cam.position).dot(fwd) < 0.2) { if (!seen.has(nm)) out.push(`the B-29's ${nm}: behind the camera`); seen.add(nm); continue; }
-        const s2 = w.clone().project(cam); if ((Math.abs(s2.x) > 0.93 || Math.abs(s2.y) > 0.95) && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: cut by the frame edge (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); } } }
+        const s2 = w.clone().project(cam); if ((Math.abs(s2.x) > 0.93 || Math.abs(s2.y) > 0.95) && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: cut by the frame edge (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); }
+        // (Lake Mead review 4: a wingtip and an engine sat in the Like/Share column) right of 84 %, 46-84 % down
+        else if (s2.x > 0.66 && s2.y < 0.1 && s2.y > -0.7 && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: in the Like/Share column (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); } } }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); if (set === "deep" && st.light === "shallow" && c.y > 29.5) out.push("camera: above the surface"); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)

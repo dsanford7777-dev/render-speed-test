@@ -34,19 +34,21 @@ export const siltTex = () => ctex("lmSilt", 1024, 1024, (g, r) => {
   for (let i = 0; i < 900; i++) { const v = 90 + r() * 60 | 0; g.fillStyle = `rgba(${v},${v - 8},${v - 14},0.5)`; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 3 + r() * 4, 2 + r() * 2, r() * 3, 0, 6.3); g.fill(); }
 });
 /** the side-scan sonar's picture: the plane's shape bright on a dark amber field, its shadow behind it, the scan lines */
-export const sonarTex = () => ctex("lmSonar", 1024, 640, (g, r) => {
+export const sonarTex = () => ctex("lmSonar2", 1024, 640, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 1024, 0); gr.addColorStop(0, "#2a1606"); gr.addColorStop(0.5, "#6a3a10"); gr.addColorStop(1, "#2a1606"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 640);
   for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = `rgba(${200 + v * 55 | 0},${130 + v * 70 | 0},${40 + v * 30 | 0},${(0.08 + 0.18 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 640, 3, 2); }
-  g.fillStyle = "#120802"; g.fillRect(500, 0, 24, 640);
+  g.fillStyle = "#120802"; g.fillRect(470, 0, 20, 640);
   // the plane seen from above: fuselage, long wings, the tail; bright, with a dark acoustic shadow cast to the right
   const plane = (ox: number, oy: number, col: string) => { g.fillStyle = col; g.beginPath(); g.ellipse(ox, oy, 26, 230, 0, 0, 6.3); g.fill();
     g.beginPath(); g.moveTo(ox - 330, oy - 10); g.lineTo(ox + 330, oy - 10); g.lineTo(ox + 300, oy + 30); g.lineTo(ox - 300, oy + 30); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(ox - 95, oy + 190); g.lineTo(ox + 95, oy + 190); g.lineTo(ox + 85, oy + 215); g.lineTo(ox - 85, oy + 215); g.closePath(); g.fill();
     for (const ex of [-190, -100, 100, 190]) { g.beginPath(); g.ellipse(ox + ex, oy - 30, 14, 40, 0, 0, 6.3); g.fill(); } };
-  plane(270 + 40, 330, "rgba(10,4,0,0.85)");
-  plane(270, 320, "#ffd890");
+  // the plane on the right half, where the searcher's hand rests; the depth in big type on the left (Lake Mead review 4: the
+  // hand pointed at the empty half and DEPTH 280 FT was too small to read)
+  g.save(); g.translate(740, 330); g.scale(0.78, 0.78); plane(40, 10, "rgba(10,4,0,0.85)"); plane(0, 0, "#ffd890"); g.restore();
   g.strokeStyle = "rgba(255,220,150,0.25)"; g.lineWidth = 2; for (let y = 0; y < 640; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  g.fillStyle = "#ffe0a0"; g.font = "700 40px Montserrat, sans-serif"; g.fillText("DEPTH 280 FT", 600, 70);
+  g.fillStyle = "rgba(18,8,2,0.8)"; g.fillRect(20, 150, 440, 340);
+  g.fillStyle = "#ffe0a0"; g.textAlign = "center"; g.font = "900 118px Montserrat, sans-serif"; g.fillText("DEPTH", 240, 295); g.fillText("280 FT", 240, 445);
 });
 /** the altimeter's face: black dial, a white bezel ring painted on (one piece, always round), 0-9 round it with fine ticks, a
  *  window with the pressure setting, ALT / 100 FEET; the hands are separate meshes (an arrow-tipped long hand, a short wide one) */
@@ -115,4 +117,37 @@ export const planformTex = () => ctex("lmPlanform4", 512, 512, (g) => {
   g.beginPath(); g.ellipse(X(-6.8), Y(1.9), 1.2 * 512 / 46, 2.6 * 512 / 40, 0, 0, 6.3); g.fill();
   g.lineWidth = 1.8 * 512 / 40; g.beginPath(); g.moveTo(X(-5.0), Y(-13.0)); g.lineTo(X(5.0), Y(-13.0)); g.stroke();
   g.beginPath(); g.ellipse(X(-4.6), Y(-18.4), 1.9 * 512 / 46, 2.0 * 512 / 40, 0.3, 0, 6.3); g.fill();
+});
+/** the navigation test instrument's face (Lake Mead review 4: "navigation test" showed nothing; its dials on top were seen
+ *  edge-on as black splats): a big compass card (N E S W, a lubber line), a second dial beside it, knobs, and the SECRET plate */
+export const navTex = () => ctex("lmNav", 1024, 1024, (g) => {
+  g.fillStyle = "#4a5a48"; g.fillRect(0, 0, 1024, 1024);
+  g.strokeStyle = "#2e3a2c"; g.lineWidth = 14; g.strokeRect(12, 12, 1000, 1000);
+  const dial = (x: number, y: number, R: number, compass: boolean) => {
+    g.fillStyle = "#cfd0c8"; g.beginPath(); g.arc(x, y, R + 22, 0, 6.3); g.fill();
+    g.fillStyle = "#141416"; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill();
+    g.strokeStyle = "#f0f0e8"; for (let k = 0; k < 36; k++) { const a = (k / 36) * 6.283; g.lineWidth = k % 3 ? 4 : 9; g.beginPath(); g.moveTo(x + Math.cos(a) * R * 0.97, y + Math.sin(a) * R * 0.97); g.lineTo(x + Math.cos(a) * R * (k % 3 ? 0.88 : 0.8), y + Math.sin(a) * R * (k % 3 ? 0.88 : 0.8)); g.stroke(); }
+    g.fillStyle = "#f2f2ea"; g.textAlign = "center"; g.textBaseline = "middle";
+    if (compass) { g.font = `900 ${R * 0.34 | 0}px Montserrat, sans-serif`; [["N", 0], ["E", 1], ["S", 2], ["W", 3]].forEach(([t, k]) => { const a = -Math.PI / 2 + (k as number) * Math.PI / 2; g.fillStyle = t === "N" ? "#ff5a3a" : "#f2f2ea"; g.fillText(t as string, x + Math.cos(a) * R * 0.58, y + Math.sin(a) * R * 0.58); });
+      g.fillStyle = "#ff5a3a"; g.beginPath(); g.moveTo(x, y - R * 0.42); g.lineTo(x + R * 0.1, y); g.lineTo(x - R * 0.1, y); g.closePath(); g.fill(); g.fillStyle = "#f2f2ea"; g.beginPath(); g.moveTo(x, y + R * 0.42); g.lineTo(x + R * 0.1, y); g.lineTo(x - R * 0.1, y); g.closePath(); g.fill(); }
+    else { g.font = `800 ${R * 0.22 | 0}px Montserrat, sans-serif`; for (let k = 0; k < 6; k++) { const a = -Math.PI * 1.2 + k * Math.PI * 0.28; g.fillText(String(k * 2), x + Math.cos(a) * R * 0.62, y + Math.sin(a) * R * 0.62); }
+      g.strokeStyle = "#f2f2ea"; g.lineWidth = 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(-0.5) * R * 0.75, y + Math.sin(-0.5) * R * 0.75); g.stroke(); }
+    g.fillStyle = "#2a2a2c"; g.beginPath(); g.arc(x, y, R * 0.08, 0, 6.3); g.fill(); };
+  dial(300, 300, 200, true); dial(770, 330, 150, false);
+  // knobs and two toggle switches
+  for (const [x, y] of [[640, 560], [770, 560], [900, 560]] as [number, number][]) { g.fillStyle = "#1a1a1a"; g.beginPath(); g.arc(x, y, 42, 0, 6.3); g.fill(); g.fillStyle = "#6a6a66"; g.beginPath(); g.arc(x - 8, y - 8, 16, 0, 6.3); g.fill(); }
+  // the SECRET plate, inside its border with a margin
+  g.fillStyle = "#e8e2d0"; g.fillRect(90, 680, 844, 250); g.strokeStyle = "#c22a2a"; g.lineWidth = 16; g.strokeRect(110, 700, 804, 210);
+  g.fillStyle = "#d8302a"; g.font = "900 170px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SECRET", 512, 808, 720);
+});
+/** the captain's side console (beside his right knee, raked up toward the camera beside him): two rows of round gauges, a
+ *  row of switches and placards (Lake Mead review 4: the cockpit had no instrument panel in view, the lower third was blank) */
+export const consoleTex = () => ctex("lmConsole", 1024, 400, (g, r) => {
+  g.fillStyle = "#2c2e30"; g.fillRect(0, 0, 1024, 400); g.strokeStyle = "#5a5c5e"; g.lineWidth = 10; g.strokeRect(5, 5, 1014, 390);
+  const gauge = (x: number, y: number, s: number) => { g.fillStyle = "#cfd0c8"; g.beginPath(); g.arc(x, y, s + 8, 0, 6.3); g.fill(); g.fillStyle = "#121214"; g.beginPath(); g.arc(x, y, s, 0, 6.3); g.fill();
+    g.strokeStyle = "#e8e8e0"; g.lineWidth = 4; for (let k = 0; k < 10; k++) { const a = -Math.PI * 1.25 + (k / 9) * Math.PI * 1.5; g.beginPath(); g.moveTo(x + Math.cos(a) * s * 0.72, y + Math.sin(a) * s * 0.72); g.lineTo(x + Math.cos(a) * s * 0.92, y + Math.sin(a) * s * 0.92); g.stroke(); }
+    g.lineWidth = 7; g.strokeStyle = "#f4f4ec"; const a = -Math.PI * 1.1 + r() * Math.PI * 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7); g.stroke(); };
+  for (let k = 0; k < 5; k++) gauge(110 + k * 200, 105, 72);
+  for (let k = 0; k < 4; k++) gauge(210 + k * 200, 250, 58);
+  for (let k = 0; k < 14; k++) { const x = 60 + k * 70; g.fillStyle = "#1a1b1c"; g.fillRect(x - 14, 330, 28, 40); g.fillStyle = "#d8d8d0"; g.fillRect(x - 4, 316, 8, 26); }
 });

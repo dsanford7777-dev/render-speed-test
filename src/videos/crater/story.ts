@@ -378,13 +378,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Crater review 4: both men faced away from the shed, one pointed at the other's head, they stood one behind the other,
   // flames sat on the boiler with nothing burning there, and the spoked flywheel was see-through): the shed on the left, its
   // roof burning; the two owners side by side on the right, both in profile facing it; no pointing; flames on the roof only
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 0.55, ENGINE.z - 8.0), O2 = gF(ENGINE.x - 1.45, ENGINE.z - 8.1), fl = fireEngine(f);
+  // (Crater recheck of 0540: both still faced screen-left with the shed behind them, so neither watched it): the shed fills
+  // the left of the picture and the two men stand side by side to its right, clear of it, both in profile facing it, watching
+  // it burn
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 2.8, ENGINE.z - 13.2), O2 = gF(ENGINE.x - 4.15, ENGINE.z - 11.5), fl = fireEngine(f);
     return { light: "night", dof: 0.05, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
       pools: [{ p: add(EN, 0, 0, -2.5), r: 6.0, k: 0.4 }], goods: ["engine"],
       people: [P("own1", O1, "shock", 0, { side: { phase: 0, mirror: false, stand: true } }), P("own2", O2, "nervous", 0, { side: { phase: 0, mirror: false, stand: true } })],
       smoke: smokeFrom([add(EN, 0, 7, 1.5)], f, 0.8, 3),
       fireLight: [[add(EN, 0.5, 4.6, -1.5), 90], [add(EN, 0, 5, 1), 90], [add(EN, -2, 2.5, -9), 40]],
-      cam: mv(s, f, { pos: add(EN, -0.2, 2.6, -16.2), look: add(EN, -0.25, -1.0, 0), fov: 58, roll: 0.015 }, { pos: add(EN, -0.4, 2.6, -15.9), look: add(EN, -0.4, -1.0, 0), fov: 58, roll: -0.015 }),
+      cam: mv(s, f, { pos: add(EN, -1.8, 2.8, -21.2), look: add(EN, -1.85, -2.35, 0), fov: 58, roll: 0.015 }, { pos: add(EN, -2.0, 2.8, -20.9), look: add(EN, -2.0, -2.35, 0), fov: 58, roll: -0.015 }),
       subjects: [["the boiler house", add(EN, 0, 2.5, 0), 3.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
   // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
@@ -439,9 +442,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Crater review 4: "sabotage the mine" played over a night road with no mine in the picture): from the road, the plant
   // whole behind them at night, the two men in the near yard passing the money
   sabotage: (s, f) => { const th = -0.42, d: V3 = [Math.sin(th), 0, Math.cos(th)], r: V3 = [-Math.cos(th), 0, Math.sin(th)], Pc = add(P1F, 0, 0, 5);
-    const C = add(Pc, -35 * d[0], 0, -35 * d[2]), M0 = add(C, 5.6 * d[0], 0, 5.6 * d[2]), A = add(M0, 0.55 * r[0], 0, 0.55 * r[2]), Bw = add(M0, -0.55 * r[0], 0, -0.55 * r[2]);
-    const cam = mv(s, f, { pos: add(C, 0.2 * r[0], 1.5, 0.2 * r[2]), look: add(Pc, 0, -2.4, 0), fov: 70, roll: -0.02 }, { pos: add(C, -0.1 * r[0], 1.5, -0.1 * r[2]), look: add(Pc, -0.3 * r[0], -2.4, -0.3 * r[2]), fov: 70, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
-    return { light: "night", dof: 0, focus: head(M0), cam, key: add(M0, 0, 4.5, -4), fireLight: [[add(M0, 1.0, 3.5, -4), 14]], noEngine: true, noSigns: true, plants: ["whole", "none"],
+    // (Crater recheck of 0540: the ALLEGED stamp lay across the top third of the mine, its roof and its sign): the lens low
+    // (1 m) and tipped a little up, the two men further off, so the whole mine, roof and DIAMOND MINING CO. sign, sits in
+    // the band between the stamp's settled bottom edge and the captions, the sign above both men's hats
+    const C = add(Pc, -35 * d[0], 0, -35 * d[2]), M0 = add(C, 10.5 * d[0], 0, 10.5 * d[2]), A = add(M0, 0.55 * r[0], 0, 0.55 * r[2]), Bw = add(M0, -0.55 * r[0], 0, -0.55 * r[2]);
+    const cam = mv(s, f, { pos: add(C, 0.2 * r[0], 1.0, 0.2 * r[2]), look: add(Pc, 0, 2.6, 0), fov: 70, roll: -0.02 }, { pos: add(C, -0.1 * r[0], 1.0, -0.1 * r[2]), look: add(Pc, -0.3 * r[0], 2.6, -0.3 * r[2]), fov: 70, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
+    return { light: "night", dof: 0, focus: head(M0), cam, key: add(M0, 0, 4.5, -4), fireLight: [[add(M0, 1.0, 3.5, -4), 14]], noEngine: true, plants: ["whole", "none"],
       people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: PI }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: PI })],
       cards: [C1.card], grips: [C1.a, C1.b],
       subjects: [["the mine", add(P1F, 0, 4, 3), 4], ["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
@@ -567,7 +573,7 @@ export const ITEMS = (): Item[] => ([
   // (Crater review 4: the board's DIAMOND SYNDICATE, LONDON was too small to read): a name pill stands in for the muted words
   { key: "synd", kind: "pill", text: "DIAMOND SYNDICATE", sub: "London", f0: S("syndicate"), f1: B("syndicate"), y: 21, size: 60 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
-  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, rot: -4, bg: RED, fg: "#ffffff", size: 104 },
+  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, x: 54, rot: -4, bg: RED, fg: "#ffffff", size: 90 },
   { key: "1972", kind: "stamp", text: "1972", f0: W(11, "1972"), f1: W(11, "arkansas"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
