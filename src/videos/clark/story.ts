@@ -127,7 +127,7 @@ const seatOf = (rp: V3, yaw = YAW): V3 => add(rp, SEAT_X * Math.cos(yaw), SEAT_Y
 const driver = (rp: V3, expr: Expr, look = 0, yaw = YAW): { q: Person3; hands: V3[] } => {
   const s = seatOf(rp, yaw), fx = Math.cos(yaw) * 0.32, fz = -Math.sin(yaw) * 0.32, sx = Math.sin(yaw) * 0.14, sz = Math.cos(yaw) * 0.14;
   const hands: V3[] = [add(s, fx - sx, 0.3, fz - sz), add(s, fx + sx, 0.3, fz + sz)];
-  return { q: P("clark", add(s, 0, -0.04, 0), expr, look, { mode: "sit", seated: true, onBoard: true, hw: hands, heading: PI / 2 - yaw }), hands }; };
+  return { q: P("clark", add(s, 0, -0.04, 0), expr, look, { mode: "sit", seated: true, onBoard: true, hw: hands, heading: PI / 2 + yaw }), hands }; };
 /** the rig driving along the road: its middle at x, its wheels in the road's two ruts (Clark review 1: it drove beside them) */
 const DRIVE_V = 1.35;
 const rigOn = (x: number): V3 => gD(x, roadZ(x));
@@ -167,8 +167,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the flag. Whips at 37 and 58 (caption-group starts). Each picture slides sideways (no creeping push-in)
   hook: (s, f) => {
     if (f < 37) { const C = Rm(-1.7, 0, 1.4), hl = add(C, 0.22, 1.2, -0.22);
-      const cam = move({ pos: add(C, 0.42, 1.28, -2.55), look: add(C, 0.0, 1.2, 0), fov: 42 }, { pos: add(C, -0.02, 1.28, -2.55), look: add(C, -0.04, 1.2, 0), fov: 42 }, f, 0, 36);
-      return { light: "ward", dof: 0.25, focus: head(C), cam, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "nervous", 0, { hw: [hl], bandage: "l", heading: PI })],
+      const cam = move({ pos: add(C, 0.42, 1.28, -2.55), look: add(C, 0.0, 1.2, 0), fov: 42 }, { pos: add(C, 0.2, 1.28, -2.55), look: add(C, -0.08, 1.2, 0), fov: 42 }, f, 0, 36);
+      return { light: "ward", dof: 0.25, focus: head(C), cam, closeup: true, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "nervous", 0, { hw: [hl], bandage: "l", heading: PI })],
         subjects: [["the soldier", head(C), 0.25], ["his bandaged hand", hl, 0.06]] }; }
     if (f < 58) { const C = COTC(), [cx, cz] = COTS[0];
       const cam = move({ pos: Rm(cx + 0.6, 2.9, cz - 8.2), look: Rm(cx - 0.2, 0.75, cz), fov: 44 }, { pos: Rm(cx + 0.25, 2.9, cz - 8.2), look: Rm(cx - 0.25, 0.75, cz), fov: 44 }, f, 37, 57);
@@ -238,7 +238,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   desert: (s, f) => { const st = drive(s, f, 110, "firm", [-30, 5.2, -4.5, 0, -0.7, 0, 22], [0, 0, 2.0], false); return st; },
   // A rough dirt road ran through the red rocks there,: low beside the road among the red rocks, the rig passing on its ruts,
   // Clark in profile; the rocks tower behind
-  road: (s, f) => drive(s, f, 300, "firm", [-6.6, 1.1, -13.8, -1.15, -0.35, 0, 46], [1.6, 0, 0]),
+  road: (s, f) => drive(s, f, 300, "firm", [-7.4, 1.2, -15.5, -1.3, -0.35, 0, 46], [0.8, 0, 0]),
   // ...part of the Arrowhead Trail. Summer highs there usually: from high above, looking down on the trail winding through the
   // rocks, the rig on its two ruts
   trail: (s, f) => drive(s, f, 228, "firm", [10.5, 5.2, -6.5, -1.6, -1.6, 0, 50], [0, 0.8, -1.0]),
@@ -247,11 +247,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   heat: (s, f) => drive(s, f, 40, "firm", [1.2, 0.5, 16.0, -0.25, -0.07, 0, 44], [0, 0.6, 0]),
   // In what is now Valley of Fire, he stopped.: from the spot, looking back across the valley at the red sandstone domes: the rig
   // turns off the road toward us and rolls to a halt; the front card faces the way it comes
-  valley: (s, f) => { const u = u01(s, f), k = smooth(Math.min(1, u / 0.82)), w = WP(), start = add(w, -2.6, 0, -3.4), end = add(w, 0, 0, 0);
-    const pth = (kk: number): V3 => { const bx = start[0] + (end[0] - start[0]) * kk, bz = start[2] + (end[2] - start[2]) * Math.min(1, kk * 1.15); return gD(bx, bz); };
-    const rp = pth(k), ahead = pth(Math.min(1, k + 0.05)), dx = ahead[0] - rp[0], dz = ahead[2] - rp[2], yaw = k > 0.97 ? PI / 2 : Math.atan2(-dz, dx);
+  valley: (s, f) => { const u = u01(s, f), k = smooth(Math.min(1, u / 0.82)), w = WP(), start = add(w, -0.5, 0, -2.4), end = add(w, 0, 0, 0);
+    const pth = (kk: number): V3 => { const bx = start[0] + (end[0] - start[0]) * kk, bz = start[2] + (end[2] - start[2]) * kk; return gD(bx, bz); };
+    const rp = pth(k), ahead = pth(Math.min(1, k + 0.05)), back = pth(Math.max(0, Math.min(k, 0.95) - 0.05)), dx = ahead[0] - back[0], dz = ahead[2] - back[2], yaw = Math.atan2(-dz, dx);
     const d = driver(rp, "firm", 0, yaw), sp = seatOf(rp, yaw);
-    const cam = slide(s, f, add(w, 2.4, 4.0, 15.5), add(w, -0.8, -0.2, -6), 1.2, 38);
+    const cam = slide(s, f, add(w, 2.4, 4.0, 15.5), add(w, -0.8, -0.95, -6), 1.2, 44);
     return { light: "day", dof: 0, cam, people: [d.q], rig: { p: rp, yaw, moving: k < 0.97, phase: k * 12, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring, both
@@ -322,12 +322,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   question: (s, f) => { const w = WP(), C = gD(WAG.x - 3.0, WAG.z - 1.4);
     const cam = slide(s, f, add(w, -13.0, 1.8, -2.4), add(w, -1.2, 0.65, 0.0), 0.3, 48);
     return { light: "late", dof: 0.05, focus: head(C), cam, people: [P("clark", C, "nervous", 0.3, { heading: -PI / 2 })], rig: PARKED(),
-      subjects: [["Clark", head(C), 0.25], ["the wagon", add(w, 0, 0.8, 0), 0.6]] }; },
+      subjects: [["Clark", head(C), 0.25], ["the wagon", add(w, -0.9, 1.1, 0), 0.6]] }; },
   // the end card (a quiet one over a death): today, the visitor standing by the memorial, hat in both hands, right of centre;
   // the mascot on the sand at the left, his feet on ground
-  end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.95, MEM.z - 0.8), u = u01(s, f);
+  end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.85, MEM.z - 0.8), u = u01(s, f);
     const tl = smooth((f - 1754) / 18);  // tilts down as the card pops in (1771), so the card never covers him
-    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.95 * tl, 0), fov: 46, roll: 0 };
+    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.72 * tl, 0), fov: 46, roll: 0 };
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
