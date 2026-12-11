@@ -377,10 +377,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Crater review 3: two idle financiers, blank wall and floor, the board's words repeated by the captions): the board's
     // words stand in for "London diamond syndicate" (CAPTION_MUTE); one financier side-on points at the arrow to the Arkansas
     // mine, the other holds up a stack of banknotes; a table with their papers and money across the lower frame
-    const cam: Cam = { pos: Rm(-0.2 + 0.08 * u, 1.7, -3.9), look: Rm(-0.1 + 0.06 * u, 1.45, ROOM.z1), fov: 64, roll: 0.01 - 0.02 * u };
+    const cam: Cam = { pos: Rm(-0.2 + 0.08 * u, 2.5, -3.9), look: Rm(-0.1 + 0.06 * u, 0.2, ROOM.z1), fov: 64, roll: 0.01 - 0.02 * u };
     const H = held(cam, S2, "cash", 1.02, 1.3);
     return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5), cam,
-      people: [P("synd1", S1, "stern", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(0.35, 1.62, ROOM.z1 - 0.2) } }), P("synd2", S2, "smile", 0.3, { hw: H.hw, heading: PI })],
+      people: [P("synd1", S1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(0.2, 1.5, ROOM.z1 - 0.2) } }), P("synd2", S2, "smile", 0.3, { hw: H.hw, heading: PI })],
       cards: [H.card], grips: H.grips,
       subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H.card.p, 0.05]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
