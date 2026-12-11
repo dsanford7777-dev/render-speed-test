@@ -107,7 +107,7 @@ class CardPool {
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
 /** papers at their real size (a letter, 21.6 x 27.9 cm; the 1798 act a printed broadside, 44 x 56 cm) */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { act: [0.44, 0.564], act1: [0.44, 0.564], act2: [0.44, 0.564], petition: [0.216, 0.277], order: [0.216, 0.277], charter: [0.216, 0.277] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { act: [0.44, 0.564], act1: [0.44, 0.564], act2: [0.44, 0.564], petition: [0.216, 0.277], order: [0.216, 0.277], charter: [0.31, 0.4] };
 
 export class FdWorld {
   root = new THREE.Group();

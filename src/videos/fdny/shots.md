@@ -6,7 +6,7 @@
 | 2 | legend | 25-83 | 0:00.8-0:02.8 | still, whip | says it's FDNY, |
 | 3 | nyfd | 84-124 | 0:02.8-0:04.2 | moves, whip | not NYFD, |
 | 4 | whole | 125-158 | 0:04.2-0:05.3 | still, whip | because the fire department is |
-| 5 | older | 159-202 | 0:05.3-0:06.8 | moves, whip | older than New York City. |
+| 5 | older | 159-202 | 0:05.3-0:06.8 | still, whip | older than New York City. |
 | 6 | half | 203-236 | 0:06.8-0:07.9 | moves, whip | Half of that is true. |
 | 7 | wardens | 237-318 | 0:07.9-0:10.6 | moves, whip | In 1648, Peter Stuyvesant named fire wardens for a |
 | 8 | town | 319-365 | 0:10.6-0:12.2 | moves | Dutch town called New Amsterdam. |

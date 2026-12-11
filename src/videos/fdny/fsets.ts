@@ -241,7 +241,7 @@ export function buildStreet(): StreetSet {
     rb.build(R, true); R.traverse((o) => o.layers.set(NOINK));
     // the name board on its post (switchable: the old NEW AMSTERDAM board up; or lying on the ground, the NEW YORK board held up)
     { const sb = new Batch(), post = lam("fdPost", () => ({ map: rep(planksHD(), 0.3, 1), color: "#6a4a30" }));
-      sb.add(B(-0.07, 0, -0.07, 0.07, 2.0, 0.07), post); sb.build(amSign, true);
+      sb.add(B(-0.07, 0, -0.07, 0.07, 1.7, 0.07), post); sb.build(amSign, true);
       amSign.position.set(ox + AM.postX, 0, AM.postZ); R.add(amSign);
       const mk = (t: string) => { const m = new THREE.Mesh(new THREE.BoxGeometry(AM.boardW, AM.boardH, 0.04), [M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), new THREE.MeshLambertMaterial({ map: signTex(t, "", "#efe2c2", "#2a1f16", 1536, 430) }), new THREE.MeshLambertMaterial({ map: signTex(t, "", "#efe2c2", "#2a1f16", 1536, 430) })]); m.rotation.y = Math.PI; return m; };
       const o = mk("NEW AMSTERDAM"); amOld.add(o); const n2 = mk("NEW YORK"); amNew.add(n2);
