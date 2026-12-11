@@ -402,10 +402,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the big diamond", st, 0.1], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, its door boarded up with a CLOSED sign, the company's sign whole above it;
   // the manager standing by the door, worried (Crater review 2: the sign ran off both frame edges)
-  closed: (s, f) => { const MG = gF(PLANT1.x - 0.5, PLANT1.z - 30.6);
-    return { light: "day", dof: 0, focus: add(P1F, 0, 2, 0), closed: true, people: [P("manager", MG, "nervous", 0.3, { heading: PI })],
-      cam: mv(s, f, { pos: add(P1F, 0.14, 1.5, -34.8), look: add(P1F, 0.0, 1.1, 0), fov: 66, roll: -0.02 }, { pos: add(P1F, 0.08, 1.5, -34.8), look: add(P1F, -0.12, 1.1, 0), fov: 66, roll: 0.02 }), noEngine: true, goods: ["yard"],
-      subjects: [["the closed sign", add(P1F, 0, 1.75, -0.14), 0.3], ["the company sign", add(P1F, 0, 6.7, -0.1), 0.3], ["the manager", head(MG), 0.25]] }; },
+  // (Crater review 4: a third straight-on front view of the same building, and that building, burnt in 1919, stood whole):
+  // the company's plant after the fire, by day from its front corner: burnt-out walls and charred beams; the manager in front
+  // of it, worried
+  closed: (s, f) => { const MG = gF(PLANT1.x + 5.95, PLANT1.z - 31.2);
+    return { light: "day", dof: 0, focus: head(MG), closeup: true, plants: ["burnt", "none"], people: [P("manager", MG, "nervous", 0.3, { heading: PI - 0.3 })], smoke: smokeFrom([add(P1F, -2, -1, 5), add(P1F, 3, -1, 4)], f, 0.45, 3),
+      cam: mv(s, f, { pos: add(P1F, 7.4, 1.55, -36), look: add(P1F, 1.3, -6.2, 4), fov: 58, roll: -0.02 }, { pos: add(P1F, 7.2, 1.55, -35.8), look: add(P1F, 1.1, -6.2, 4), fov: 58, roll: 0.02 }), noEngine: true,
+      subjects: [["the burnt plant", add(P1F, 0, 1.5, 5), 4], ["the manager", head(MG), 0.25]] }; },
   // Years later, a federal investigation alleged...: the Department of Justice (its name on the wall): the investigator by the
   // window, holding up his report, serious (Crater review 2: he looked frightened; the window was a blank glowing panel)
   probe: (s, f) => { const IV = Rm(1.55, 0, 2.6);

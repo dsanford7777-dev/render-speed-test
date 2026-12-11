@@ -276,7 +276,8 @@ export function buildFarm(): FarmSet {
       const sgm = new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#686868") }); PLANT_SIGNS.push(sgm); const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), sgm); sg.rotation.y = Math.PI; sg.position.set(0, h - 0.8, -0.09); whole.add(sg);
       wb.add(B(-4.75, h - 1.54, -0.05, 4.75, h - 0.06, -0.02), M("crSignBk", "#2a1f16")); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
-    for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
+    // (Crater review 4: thin posts read as a fence): broad blackened wall sections, some still standing high, with gaps
+    for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 1.0 + 3.8 * rr(q * 3.1 + k), w2 = q % 4 === 3 ? 0.12 : 0.3 + 0.25 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
     for (let q = 0; q < 6; q++) { const pz = (q / 5) * d, ht = 0.8 + 2 * rr(q * 7.7 + k); for (const sx of [-1, 1]) bb.add(B(sx * hw - 0.12, 0.4, pz - 0.12, sx * hw + 0.12, 0.4 + ht, pz + 0.12), char); }
     for (let q = 0; q < 26; q++) { const g2 = new THREE.BoxGeometry(1.2 + 2.4 * rr(q), 0.12, 0.25 + 0.3 * rr(q * 2)); g2.rotateY(rr(q * 3) * 3); g2.rotateZ((rr(q * 4) - 0.5) * 0.5); g2.translate(-hw + 1 + rr(q * 5) * (2 * hw - 2), 0.5 + 0.2 * rr(q * 6), 0.6 + rr(q * 7) * (d - 1.2)); bb.add(g2, q % 2 ? char : charL); }
