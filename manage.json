@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "F-dOed2aYVc",
+    "action": "thumbnail",
+    "title": "We Swapped 6 Teams Into New Conferences. 4 AIs Called Every Game. #ai #shorts",
+    "file": "thumbs/covers/Swap.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "P5dqJEWvyDE",
+    "action": "thumbnail",
+    "title": "Alabama in the Pac-12? 4 AIs Called Every Game #ai #shorts",
+    "file": "thumbs/covers/SwapBama.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "GZZHr3SXBWo",
+    "action": "thumbnail",
+    "title": "We Gave the Big Ten Champion an SEC Schedule #ai #shorts",
+    "file": "thumbs/covers/SwapInd.jpg"
   }
 ]
