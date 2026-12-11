@@ -12,7 +12,7 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
-import { buildLake, buildDeep, buildCollar, LakeSet, DeepSet } from "./lsets";
+import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet } from "./lsets";
 import { B29, LooseEngine, hullAt } from "./b29";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -327,6 +327,11 @@ export class LmWorld {
         const s2 = w.clone().project(cam); if ((Math.abs(s2.x) > 0.93 || Math.abs(s2.y) > 0.95) && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: cut by the frame edge (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); }
         // (Lake Mead review 4: a wingtip and an engine sat in the Like/Share column) right of 84 %, 46-84 % down
         else if (s2.x > 0.66 && s2.y < 0.1 && s2.y > -0.7 && !seen.has(nm)) { seen.add(nm); out.push(`the B-29's ${nm}: in the Like/Share column (${s2.x.toFixed(2)}, ${s2.y.toFixed(2)})`); } } }
+    // St. Thomas's foundations whole or fully out of the frame (Lake Mead recheck 5: wall pieces cut by the left and right edges)
+    if (st.townWhole) for (const [cx, cz, w, d, h, ry] of FOUNDS) { let inn = 0, outn = 0; const c = Math.cos(ry), sn = Math.sin(ry);
+      for (const [lx, lz] of [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]]) { const x = cx + lx * c - lz * sn, z = cz + lx * sn + lz * c, y = lakeY(x, z);
+        for (const yy of [y, y + h]) { const s2 = V(x + SET.lake[0], yy, z).project(cam); if (Math.abs(s2.x) < 0.97 && Math.abs(s2.y) < 0.97 && s2.z < 1) inn++; else outn++; } }
+      if (inn > 0 && outn > 0) out.push(`St. Thomas foundation at ${cx.toFixed(0)}, ${cz.toFixed(0)}: cut by the frame edge`); }
     // the camera under the ground: terrain is single-sided, so from below it vanishes and rocks float in the sky
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); if (set === "deep" && st.light === "shallow" && c.y > 29.5) out.push("camera: above the surface"); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)

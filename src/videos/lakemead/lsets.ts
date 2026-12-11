@@ -306,7 +306,7 @@ export function buildLake(): LakeSet {
   const town = new THREE.Group(); G.add(town);
   { const b = new Batch(), conc = M("lmConc", "#cfc8b8", { flatShading: true }), conc2 = M("lmConc2", "#b8b0a0", { flatShading: true });
     // a foundation: a rectangle of walls 0.35 m thick, its top broken to different heights along each side
-    const found = (cx: number, cz: number, w: number, d: number, h: number, seed: number, ry: number) => { const ground = (x: number, z: number) => lakeY(x, z);
+    const found = (cx: number, cz: number, w: number, d: number, h: number, seed: number, ry: number) => { const ground = (x: number, z: number) => lakeY(x, z); FOUNDS.push([cx, cz, w, d, h, ry]);
       const segs: [number, number, number, number][] = [[-w / 2, -d / 2, w / 2, -d / 2], [w / 2, -d / 2, w / 2, d / 2], [w / 2, d / 2, -w / 2, d / 2], [-w / 2, d / 2, -w / 2, -d / 2]];
       const c = Math.cos(ry), s = Math.sin(ry);
       segs.forEach(([ax, az, bx, bz], si) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / 1.6));
@@ -421,6 +421,9 @@ export function buildLake(): LakeSet {
   void midX; void loft;
   return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, cabShell: cabShell!, console: consoleG!, town, alt: alt!, spray, stool: stool! };
 }
+/** every St. Thomas foundation's footprint [cx, cz, w, d, h, ry] (world x, z of the lake set before its offset), for the
+ *  framing check (Lake Mead recheck 5: wall pieces cut by the frame's left and right edges) */
+export const FOUNDS: [number, number, number, number, number, number][] = [];
 /** the splash collar round a hull ploughing the water (Lake Mead recheck 5: only a thin white line where the belly met the
  *  water): a ragged band of thrown water hugging the belly at the waterline, both sides and round the front of the contact,
  *  its strands rising and thrown back. One strip of N loop points x 2 rows; the world fills in its points every frame. */
