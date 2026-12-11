@@ -68,6 +68,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (Wind River) A horse in profile needs about 1.4 m of clear frame ahead of its saddle for the neck and head; check the nose against the frame edge.
 - (Wind River) Two groups far apart (camps 80 m apart) only fit one picture when shot along the line through both: the near one big, the far one small.
 - (Wind River) A camera 0.25 m off the ground is inside the grass; 0.6 m clears it.
+- (Clark, Dec 11) A low close shot looking down at something on the ground has the near ground in its whole bottom half, and a narrow 9:16 lens (±9° at 30° fov) misses scattered stones: put one low feature (a rock mound under the subject's height) right on the line of sight 1.3-1.8 m from the lens, and check it in a still.
 - (Wind River) No tree top on the skyline straight behind where people stand: leave a treeless gap in the far tree line behind every spot used for close shots.
 - (Wind River) Lodges, tents and other tall props must be fully in or fully out of every close shot: place camps well outside the close shots' view.
 - Usable picture: below 17 % (YouTube's top buttons), left of 84 % between 46 % and 84 % down (Like / Share), captions from 61 %. Heads and the thing the line is about live in what is left.

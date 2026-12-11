@@ -29,9 +29,11 @@ export const CHI = { backZ: 26, elZ: 14, elY: 7.2, carZ: 4.5, span: 9 };
 export const QUAY = { edge: 6, ship: 9, shipL: 96, waterY: -1.6 };
 /** the Thames at Lots Road: the near embankment's edge at z = LOTS.near, the far bank at LOTS.far; the station's front
  *  stands back from the far bank at LOTS.st (its width w, height h); its four chimneys */
-export const LOTS = { near: 6, far: 120, waterY: -2.2, st: 140, w: 130, h: 34, d: 40, chimH: 84 };
+export const LOTS = { near: 6, far: 120, waterY: -2.2, st: 196, w: 72, h: 26, d: 34, chimH: 62 };
+/** a raised river terrace on the near bank (street-local x0..x1, z0..z1, its top at y), for the view across to the station */
+export const TERRACE = { x0: 22, x1: 64, z0: -40, z1: -4, y: 8.5 };
 /** the Waldorf-Astoria's front at z = WAL.z */
-export const WAL = { z: 18, w: 70, h: 48 };
+export const WAL = { z: 18, w: 44, h: 22 };
 /** the street ground: flat (y 0) everywhere except the water, which only cameras look at */
 export const groundY = (_x: number, _z: number) => 0;
 
@@ -42,7 +44,12 @@ export const EASEL = { x: 1.1, z: 2.6 };
 /** the London office's table with the stack of papers (room-local middle of its top) */
 export const TABLE = { x: 0.0, z: 2.3, y: 0.78, w: 1.6, d: 0.8 };
 /** the cell's iron bed along the back wall (its middle) */
-export const CELLBED = { x: 0.9, z: 3.35, l: 1.9, w: 0.75, y: 0.45 };
+export const CELLBED = { x: 0.95, z: 3.35, l: 1.6, w: 0.75, y: 0.45 };
+/** the cell's barred door in the back wall (its middle x, width, height) and its small barred window (middle) */
+export const CELL_DOOR = { x: -0.55, w: 0.84, h: 2.05 };
+export const CELL_WIN = { x: 0.95, y: 2.35 };
+/** the hotel room's things (room-local): the bed's middle x (head at the back wall), the window, the armchair, the hat stand */
+export const HOTEL = { bedX: -0.9, winX: 0.55, chairX: 0.75, chairZ: 2.55, standX: 1.45, standZ: 3.55 };
 /** the judge's bench: a raised desk across the back (its front face at z, its top at y) */
 export const BENCH = { x: 0.0, z: 2.6, y: 1.3, w: 2.0 };
 

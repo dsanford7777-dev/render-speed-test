@@ -19,7 +19,7 @@ import { SPECS, specAt, whipAt, ShotDef } from "./story";
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const G0 = { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] as [number, number] }, GI = { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] as [number, number] };
 const GR: Record<string, GradeParams> = { philly: G0, chicago: G0, london: { ...GRADES.day, sat: sat(0.92), vig: [0.3, 0.36] }, night: { ...GRADES.day, sat: sat(0.95), vig: [0.36, 0.32] },
-  broker: GI, court: GI, cell: { ...GRADES.day, sat: sat(0.85), vig: [0.38, 0.3] }, office: GI, auction: GI, dig: GI, bakerloo: GI, picc: GI, hamp: GI, district: GI, empty: { ...GRADES.day, sat: sat(0.85), vig: [0.4, 0.3] } };
+  broker: GI, court: GI, cell: { ...GRADES.day, sat: sat(0.85), vig: [0.38, 0.3] }, office: GI, auction: GI, hotel: GI, dig: GI, bakerloo: GI, picc: GI, hamp: GI, district: GI, empty: { ...GRADES.day, sat: sat(0.85), vig: [0.4, 0.3] } };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
