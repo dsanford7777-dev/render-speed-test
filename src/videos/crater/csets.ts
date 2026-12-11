@@ -36,6 +36,7 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
       .replace("#include <color_fragment>", `#include <color_fragment>
   { float n = sgF(vSgP.xz * ${k.toFixed(4)}); float n2 = sgF(vSgP.xz * ${(k * 7.3).toFixed(4)} + 3.1);
     diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0; }
+  ${FURROWGLSL}
   ${ROADGLSL}`); };
   m.customProgramCacheKey = () => key; return m; };
 
@@ -43,6 +44,12 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
  *  little, never a hard or stepped line (Crater review 2: the ruts were chains of boxes and the road a vertex-colour band on a
  *  13 m sheet, both drawn as sawtooth bands) */
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+/** soft furrows in the field round the hook's diamond, per pixel: shallow light and dark stripes along z that fade out at the patch's
+ *  edges (Crater review 4: furrows built as geometry shaded into flat faceted bands) */
+const FURROWGLSL = `{ vec2 fq = vSgP.xz - vec2(${HOOKGEM.x.toFixed(2)}, ${HOOKGEM.z.toFixed(2)});
+    float fk = (1.0 - smoothstep(5.0, 8.0, abs(fq.x))) * (1.0 - smoothstep(6.0, 10.0, abs(fq.y))) * step(${FIELD.z0.toFixed(1)} + 2.0, vSgP.z);
+    float fs = sin((fq.x + 0.06 * sin(fq.y * 0.8)) * 8.3776) ;
+    diffuseColor.rgb *= 1.0 + fk * (0.1 * fs + 0.08 * (sgF(vSgP.xz * 3.1) - 0.5) + 0.12 * (sgF(vSgP.xz * 11.0 + 2.3) - 0.5)); }`;
 const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.4 * sin(rx * 0.02);
     float wob = 0.25 * (sgF(vec2(rx * 0.35, 1.7)) - 0.5) + 0.12 * (sgF(vec2(rx * 1.3, 5.2)) - 0.5);
     float rk = (1.0 - smoothstep(${(ROAD.hw - 0.6).toFixed(2)}, ${(ROAD.hw + 0.9).toFixed(2)}, abs(rz) + wob)) * step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)});
@@ -106,23 +113,12 @@ export function buildFarm(): FarmSet {
   // ---- the field's surface: small stones and clods of soil scattered over it, low (never hiding feet), irregular ----
   { const peb = [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c"), M("crClod", "#7e705c")];
     for (let i = 0; i < 5200; i++) { const x = FIELD.x0 + 0.5 + rr(i * 1.7) * (FIELD.x1 - FIELD.x0 - 1), z = FIELD.z0 + 0.5 + rr(i * 2.9 + 4) * (FIELD.z1 - FIELD.z0 - 1);
-      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.02 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 1.2) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
+      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.016 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 9) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
   // (the road's ruts are drawn in the ground's shader: ROADGLSL)
   const wood = lam("crWood", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7a58" })), white = lam("crClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#efe8da" })), roofM = M("crRoof", "#5a4a44"), trim = M("crTrim", "#efe8d8"), stone = M("crStone", "#b8b0a0"), dark = lam("crPaneW", () => ({ map: windowTex() })), post = M("crPost", "#6a5038");
   const old = new THREE.Group(); G.add(old); const ob = new Batch();
-  // ---- 1906: plough ridges in the field round the hook's diamond, running toward the farmhouse (the diamond lies in a furrow):
-  // the hook's lower frame is the field's ridged soil, not bare flat ground (Crater review 2) ----
-  { const ridge = lam("crRidge", () => ({ color: "#7c6a50" }));
-    for (let k = -8; k <= 8; k++) { const x = HOOKGEM.x + 0.375 + k * 0.75 + 0.05 * Math.sin(k * 2.1), z0 = 16 + 1.5 * rr(k + 40), z1 = 33 - 1.5 * rr(k + 60), L = z1 - z0;
-      const g = new THREE.CylinderGeometry(0.2, 0.2, L, 10, 24, false); g.rotateX(Math.PI / 2); g.scale(1, 0.42, 1);
-      const pa = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pa.count; i++) { const zz = (z0 + z1) / 2 + pa.getZ(i), xx = x + pa.getX(i) + 0.04 * Math.sin(zz * 0.9 + k);
-        const taper = Math.min(1, (zz - z0) / 0.8, (z1 - zz) / 0.8); pa.setXYZ(i, xx, groundY(xx, zz) - 0.03 + Math.max(0, pa.getY(i)) * Math.max(0.15, taper) * (0.9 + 0.2 * Math.sin(zz * 1.7 + k)), zz); }
-      g.computeVertexNormals(); ob.add(g, ridge); } }
-  // clods and pebbles in the furrows between the hook's lens and its diamond, so its lower frame reads as turned soil (Crater review 2)
-  { const clod = [lam("crClod1", () => ({ color: "#7e6a50" })), lam("crClod2", () => ({ color: "#94805f" })), lam("crClod3", () => ({ color: "#6a5844" }))];
-    for (let i = 0; i < 70; i++) { const x = HOOKGEM.x - 1.1 + 2.2 * rr(i * 1.7 + 500), z = HOOKGEM.z - 2.2 + 1.95 * rr(i * 2.9 + 600), r = 0.02 + 0.045 * rr(i * 4.1 + 700);
-      if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.5) continue;
-      const g = new THREE.IcosahedronGeometry(r, 1); g.scale(1 + 0.5 * rr(i + 3), 0.55, 1 + 0.5 * rr(i + 9)); g.rotateY(rr(i * 9.1) * 6.3); g.translate(x, groundY(x, z) + r * 0.12, z); ob.add(g, clod[i % 3]); } }
+  // (Crater review 4: the plough ridges were drawn as geometry and the two-tone shading cut them into flat faceted bands, and the
+  // clods near the hook's lens read as hard round blotches: the furrows are now soft shading in the ground's shader, FURROWGLSL)
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   // its own group: left out of the shots that would cut it at the frame edge (Crater review 3)
   const houseG = new THREE.Group(); G.add(houseG);

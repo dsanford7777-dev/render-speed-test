@@ -123,6 +123,8 @@ const smokeFrom = (pts: V3[], f: number, k = 1, n = 5): { p: V3; s: number; a: n
 /** the hook's diamond, lying on the soil near the field's back fence (the farmhouse behind it); its middle sits a little
  *  into the soil so it rests on it (Crater review 1: it hung 2 cm over the ground) */
 const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.01, 0);
+/** the hook's second picture starts on the caption group "Arkansas" (a whip inside the opening shot: three pictures in the first 3 s) */
+const HOOK2 = snap(Wc(0, "arkansas"));
 /** where Huddleston kneels and finds them */
 const K = gF(-6.5, -1.2);
 /** the deal: by the field's back fence, the farmhouse behind */
@@ -190,6 +192,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Crater review 2: the stone sits in the soil in a furrow with its shadow beside it, framed at about half height, the plough
     // ridges filling the frame below it and leading to the farmhouse)
     const D = 1.2 + 0.2 * u, h = 0.26 + 0.03 * u, pos = add(GEM0, -dx * D + 0.05, h, -dz * D), a = Math.atan2(h, D) - 0.056, look = add(pos, dx * 10, -10 * Math.tan(a), dz * 10);
+    // (Crater review 4: the first 3 s were only two pictures): on "Arkansas field..." the picture whips to the whole field, from
+    // high at its front edge: the soil, the fence and the farmhouse behind, the diamond glinting in the soil below them
+    if (f >= HOOK2) { const v = u01({ ...s, a: HOOK2 }, f), ca = Math.cos(0.11), sa = Math.sin(0.11), ex = dx * ca - dz * sa, ez = dx * sa + dz * ca, C = add(GEM0, -ex * 8.5 + 0.5 * v, 1.7, -ez * 8.5);
+      return { light: "day", dof: 0, focus: GEM0, gems: [{ p: GEM0, s: 0.11, spark: 1.6 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.1 },
+        cam: { pos: C, look: add(GEM0, ex * 6 + 0.5 * v, -0.2, ez * 6), fov: 52, roll: 0.012 - 0.015 * v },
+        subjects: [["the diamond", GEM0, 0.12], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; }
     return { light: "day", dof: 0.1, focus: GEM0, closeup: true, gems: [{ p: GEM0, s: 0.085, spark: 0.9 }], gemShadow: { p: gF(HOOKGEM.x, HOOKGEM.z), s: 0.08 },
       cam: { pos, look, fov: 58, roll: 0.01 - 0.02 * u },
       subjects: [["the diamond", GEM0, 0.09], ["the farmhouse", Fm(HOUSE.x, 1.0, HOUSE.z - 0.2), 3]] }; },
@@ -488,7 +496,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 };
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["walk", "deal", "town", "sorting", "night", "dig", "probe", "deed", "fee"]);
-export const whipAt = (s: ShotDef, f: number) => (WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0);
+export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0,
+  s.g === "hook" ? Math.max(0, 1 - Math.abs(f - (HOOK2 + 1)) / 3) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
 export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
