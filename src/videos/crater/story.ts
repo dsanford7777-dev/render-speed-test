@@ -507,8 +507,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Crater review 2: the mascot's feet at about 57 % on the ground with open sky behind his head and shoulders: the camera is
   // high and nearly level, so the horizon sits at about 44 %, and Huddleston stands further off, right of centre, his head under
   // the card)
-  end: (s, f) => { const hold: Cam = { pos: add(HEND, 0.41, 2.1, -6.8), look: add(HEND, 0.41, 1.755, 0), fov: 46, roll: 0 };
-    const cam = move({ ...hold, pos: add(hold.pos, 0.3, 0.05, -0.3) }, hold, f, s.a, s.a + 30);
+  end: (s, f) => { const hold: Cam = { pos: add(HEND, 0.78, 2.1, -6.8), look: add(HEND, 0.78, 1.755, 0), fov: 46, roll: 0 };
+    // (Crater review 4: the caption SO sat on his arm): he stands right of the captions (left of the Like column), under the
+    // end card's right end
+    // while the last captions play he stands high, his feet above them; as the end card pops in the camera tilts up so he
+    // stands under it
+    const hi: Cam = { ...hold, look: add(HEND, 0.78, 0.62, 0) }, T0 = TOTAL - 100 - 6;
+    const cam = f < T0 ? move({ ...hi, pos: add(hi.pos, 0.3, 0.05, -0.3) }, hi, f, s.a, s.a + 30) : move(hi, hold, f, T0, T0 + 14);
     return { light: "day", dof: 0.2, focus: head(HEND), cam, noHouse: true, people: [P("hud", HEND, "smile", 0, { heading: PI, noCast: true })], subjects: [["Huddleston", head(HEND), 0.25]] }; },
 };
 /** a burning plant: flames bursting out of every front window (their bases at the sill, licking up the wall) and a row of big
