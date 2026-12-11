@@ -124,5 +124,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "THAFtIYbTgA",
+    "release": "HungerGrocer-20261211-0315",
+    "asset": "HungerGrocer.mp4",
+    "publishAt": "2027-01-27T22:00:00Z",
+    "title": "This AI Grocer Gave the Starving Workers 140 Credits. Then He Raised the Price #ai #shorts",
+    "caption": "This AI Grocer Gave the Starving Workers 140 Credits. Then He Raised the Price #ai\n\nA simulated town run entirely by Claude (Haiku 5.5): ten AI agents, 300 meals on the shelf, and three jobs that pay 3 credits a shift.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
