@@ -156,10 +156,10 @@ export class ClWorld {
     this.collar.visible = !r.tied; this.rig.hitch(!r.tied);
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
-    // tied: the horse stands alongside the wagon on its far (+z) side, facing back, its head at the tailboard where the rope is
-    // tied (Clark review 2: tied out behind, the rig was too long for any frame to hold whole with its horse)
-    else { const lx = -0.15, lz = -1.35, x = r.p[0] + fx * lx + fz * lz * -1, z = r.p[2] + fz * lx + fx * lz;
-      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw + Math.PI, 0); H.pose({ gait: "stand", phase: 0, head: -0.2 }); }
+    // tied: the horse stands broadside just behind the tailboard, its head at the ring where the rope is tied, its body running
+    // away from the road (Clark review 2: tied out behind, the rig was too long for any frame to hold whole with its horse)
+    else { const lx = -1.73, lz = -1.3, x = r.p[0] + fx * lx - fz * lz, z = r.p[2] + fz * lx + fx * lz;
+      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw - Math.PI / 2, 0); H.pose({ gait: "stand", phase: 0, head: -0.15 }); }
     H.g.updateMatrixWorld(true);
     const bit = H.bit.getWorldPosition(new THREE.Vector3());
     // the reins: from the bit back to the driver's two hands
