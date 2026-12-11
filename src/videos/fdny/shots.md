@@ -28,7 +28,7 @@
 | 24 | metro | 1272-1322 | 0:42.4-0:44.1 | moves | the Metropolitan Fire Department. |
 | 25 | five | 1323-1387 | 0:44.1-0:46.3 | moves | It lasted five years. In 1870, |
 | 26 | boss | 1388-1463 | 0:46.3-0:48.8 | moves | that same Boss Tweed, by then the boss of Tammany Hall, |
-| 27 | charter | 1464-1530 | 0:48.8-0:51.0 | still | pushed a new city charter through the state legislature. |
+| 27 | charter | 1464-1530 | 0:48.8-0:51.0 | moves | pushed a new city charter through the state legislature. |
 | 28 | back | 1531-1570 | 0:51.0-0:52.4 | still | It took the firemen back from the state, |
 | 29 | oldname | 1571-1620 | 0:52.4-0:54.0 | moves | and gave them back their old name. |
 | 30 | scrape | 1621-1677 | 0:54.0-0:55.9 | moves, whip | That year, MFD came off every engine, |
