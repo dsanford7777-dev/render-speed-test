@@ -608,5 +608,24 @@
       0.5,
       0.47
     ]
+  },
+  "Buffalo": {
+    "theme": "town",
+    "kicker": "AI TOWN · 4 AIs",
+    "lines": [
+      [
+        "BUFFALO",
+        "w"
+      ],
+      [
+        "BLIZZARD",
+        "y"
+      ]
+    ],
+    "strip": "CLAUDE: 18 ALIVE. GROK: 3.",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
