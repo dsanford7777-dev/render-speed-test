@@ -68,5 +68,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "JCLgt07oI3I",
+    "release": "SecBias-20261210-2026",
+    "asset": "SecBias.mp4",
+    "publishAt": "2026-12-18T16:00:00Z",
+    "title": "We Told 4 AIs to Favor the SEC. Then We Hid Every Team's Name. #ai #shorts",
+    "caption": "We Told 4 AIs to Favor the SEC. Then We Hid Every Team's Name. #ai\n\nEveryone says the playoff committee favors the SEC, so we tested it on four AI models.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
