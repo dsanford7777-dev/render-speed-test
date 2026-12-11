@@ -116,7 +116,7 @@ export const lotsFrontTex = () => ctex("ykLotsFront", 2048, 640, (g, r) => {
   g.fillStyle = "#8a4632"; g.fillRect(0, 0, W, H);
   for (let i = 0; i < 1600; i++) { g.fillStyle = r() > 0.5 ? "rgba(60,24,16,0.12)" : "rgba(200,120,90,0.10)"; g.fillRect(r() * W, r() * H, 6 + r() * 10, 3); }
   g.fillStyle = "#c8b49a"; g.fillRect(0, H * 0.62, W, 8); g.fillRect(0, H * 0.08, W, 10);
-  const bays = 13, bw = W / bays;
+  const bays = 7, bw = W / bays;
   for (let b = 0; b < bays; b++) { const x0 = b * bw; g.fillStyle = "rgba(60,24,16,0.35)"; g.fillRect(x0, 0, 10, H);
     // the tall upper window: an arch over a long pane, sash bars
     const wx = x0 + bw * 0.25, ww = bw * 0.5, wy = H * 0.16, wh = H * 0.42;
@@ -133,3 +133,36 @@ export const paperEdgeTex = () => ctex("ykPaperEdge", 256, 256, (g, r) => {
   g.fillStyle = "#efe8d6"; g.fillRect(0, 0, 256, 256);
   for (let y = 0; y < 256; y += 3) { g.fillStyle = r() > 0.5 ? "rgba(150,130,100,0.35)" : "rgba(255,255,250,0.4)"; g.fillRect(0, y, 256, 1); if (r() > 0.85) { g.fillStyle = "rgba(120,100,80,0.4)"; g.fillRect(r() * 200, y, 30 + r() * 40, 2); } }
 });
+/** a deed (a street railway changing hands; generic, no company name) */
+export const deedTex = () => paper("ykDeed", "DEED", "STREET RAILWAY", "#7a2a2a");
+/** a bundle of banknotes: green notes fanned a little, a paper band round the middle with a big "$" */
+export const moneyTex = () => ctex("ykMoney", 640, 420, (g, r) => {
+  g.clearRect(0, 0, 640, 420);
+  for (let k = 0; k < 4; k++) { g.save(); g.translate(320, 210); g.rotate((k - 1.5) * 0.04); g.fillStyle = k % 2 ? "#8aae7a" : "#9cbe8a"; g.fillRect(-300, -180, 600, 360);
+    g.strokeStyle = "#3e5e34"; g.lineWidth = 12; g.strokeRect(-282, -162, 564, 324); g.restore(); }
+  g.strokeStyle = "#3e5e34"; g.lineWidth = 6; g.beginPath(); g.ellipse(170, 210, 70, 90, 0, 0, 6.3); g.stroke(); g.beginPath(); g.ellipse(470, 210, 70, 90, 0, 0, 6.3); g.stroke();
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(40,70,36,0.25)"; g.fillRect(60 + r() * 520, 40 + r() * 340, 20 + r() * 40, 4); }
+  g.fillStyle = "#f2ecd8"; g.fillRect(250, 20, 140, 380); g.strokeStyle = "#2a1f16"; g.lineWidth = 6; g.strokeRect(250, 20, 140, 380);
+  fitText(g, "$", 320, 215, 200, 130, "#2a5a2a", SERIF, "900"); });
+/** the Underground's roundel (the line's present-day sign, for the hook): a red ring, a blue bar, white lettering */
+export const roundelTex = () => ctex("ykRoundel", 1024, 1024, (g) => {
+  g.clearRect(0, 0, 1024, 1024);
+  g.fillStyle = "#d8262a"; g.beginPath(); g.arc(512, 512, 400, 0, 6.3); g.fill(); g.fillStyle = "#f4f2ec"; g.beginPath(); g.arc(512, 512, 262, 0, 6.3); g.fill();
+  g.fillStyle = "#1e2a7a"; g.fillRect(40, 432, 944, 160); g.strokeStyle = "#f4f2ec"; g.lineWidth = 8; g.strokeRect(44, 436, 936, 152);
+  fitText(g, "UNDERGROUND", 512, 520, 120, 860, "#ffffff", SANS, "800"); });
+/** hotel wallpaper: a deep green ground with a soft cream damask-like dot pattern (no lines that strobe) */
+export const wallpaperTex = () => ctex("ykWallpaper", 512, 512, (g, r) => {
+  g.fillStyle = "#4e6a58"; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 64) for (let x = 0; x < 512; x += 64) { const ox = (y / 64) % 2 ? 32 : 0; g.fillStyle = "rgba(236,226,196,0.22)"; g.beginPath(); g.ellipse(x + ox + 16, y + 32, 9, 14, 0, 0, 6.3); g.fill(); }
+  for (let i = 0; i < 200; i++) { g.fillStyle = "rgba(20,30,24,0.06)"; g.fillRect(r() * 512, r() * 512, 30, 30); } });
+/** the prison gate's open passage: dark stone at the sides and top, the yard's daylight far in at the bottom middle */
+export const passageTex = () => ctex("ykPassage", 256, 384, (g) => {
+  g.fillStyle = "#3e3a34"; g.fillRect(0, 0, 256, 384);
+  const gr = g.createRadialGradient(128, 330, 10, 128, 300, 190); gr.addColorStop(0, "#c8c2b4"); gr.addColorStop(0.45, "#8a847a"); gr.addColorStop(1, "rgba(62,58,52,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 384); });
+/** the hotel's lit glazed double doors: dark bronze frames, four tall panes, a fanlight, warm light inside */
+export const hotelDoorTex = () => ctex("ykHotelDoor", 420, 360, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, "#ffe6b0"); gr.addColorStop(1, "#e0a860"); g.fillStyle = gr; g.fillRect(0, 0, 420, 360);
+  g.fillStyle = "#3a2a1e"; g.fillRect(0, 0, 420, 14); g.fillRect(0, 346, 420, 14); g.fillRect(0, 0, 14, 360); g.fillRect(406, 0, 14, 360); g.fillRect(0, 84, 420, 14);
+  for (const x of [105, 203, 217, 315]) g.fillRect(x - 7, 84, 14, 276);
+  g.fillRect(0, 250, 420, 10); for (const x of [70, 140, 210, 280, 350]) g.fillRect(x - 4, 14, 8, 70);
+  g.fillStyle = "rgba(255,255,255,0.25)"; for (const x of [30, 128, 240, 338]) g.fillRect(x, 110, 16, 120); });

@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, BLK, SUN, groundY, ROOM, CHI, STA, EASEL, TABLE, BENCH, PRISON, LOTS, WAL } from "./place";
 import { buildStreet, buildRoom, buildTube, StreetSet, RoomSet, TubeSet, RoomKind, BlockKey, TubeKind, WATERU, STA_AY } from "./ysets";
-import { bondTex, newsTex, ledgerTex, sentenceTex, pardonTex, planTex, placardTex, signTex, tileTex, rep } from "./cpaint";
+import { bondTex, newsTex, ledgerTex, sentenceTex, pardonTex, planTex, placardTex, deedTex, moneyTex, roundelTex, signTex, tileTex, rep } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -32,13 +32,13 @@ const LP: Record<Light, LightPreset> = {
   london: { ...D, fogNear: 240, fogFar: 1600, lit: [1.2, 1.18, 1.14], shade: [0.6, 0.6, 0.64], lift: [0.08, 0.08, 0.09], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 0.9, sunI: 1.4, sunCol: "#f4f0e8", sky: "#c2cad2", ground: "#8a8478", fog: "#d8dad6" },
   // New York at night: the hotel's lit front and the street lamps; moonlight from the camera's side, shade kept blue-grey, lifted
   night: { ...D, fogNear: 160, fogFar: 900, lit: [0.95, 0.9, 0.92], shade: [0.42, 0.42, 0.52], lift: [0.06, 0.06, 0.09], charTint: [1.04, 0.98, 0.92], sideTint: [0.9, 0.9, 0.96], hemiI: 0.75, sunI: 1.1, sunCol: "#c8d0f0", sky: "#4a5a8a", ground: "#3a3a44", fog: "#1e2236" },
-  broker: ROOMP("#d0d4c0"), court: ROOMP("#d8c8b0", [1.08, 1.02, 0.94]), cell: ROOMP("#e0e2e4", [1.1, 1.1, 1.08]), office: ROOMP("#e0c8b8", [1.12, 1.04, 0.96]), auction: ROOMP("#d0d4d8"),
+  broker: ROOMP("#d0d4c0"), court: ROOMP("#d8c8b0", [1.08, 1.02, 0.94]), cell: ROOMP("#e0e2e4", [1.1, 1.1, 1.08]), office: ROOMP("#e0c8b8", [1.12, 1.04, 0.96]), auction: ROOMP("#d0d4d8"), hotel: ROOMP("#ead8bc", [1.1, 1.02, 0.92]),
   dig: ROOMP("#c8a878", [1.14, 1.02, 0.86]), bakerloo: ROOMP("#e8dcc0"), picc: ROOMP("#e8dcc0"), hamp: ROOMP("#e8dcc0"), district: ROOMP("#e8dcc0"), empty: ROOMP("#d8ccb0", [1.02, 0.96, 0.88]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { philly: "#dcdcd4", chicago: "#dedcd4", london: "#d8dad6", night: "#1e2236", broker: "#2a2420", court: "#2a2420", cell: "#2a2420", office: "#2a2420", auction: "#2a2420", dig: "#2a2420", bakerloo: "#2a2420", picc: "#2a2420", hamp: "#2a2420", district: "#2a2420", empty: "#2a2420" };
+const BG: Record<Light, string> = { philly: "#dcdcd4", chicago: "#dedcd4", london: "#d8dad6", night: "#1e2236", broker: "#2a2420", court: "#2a2420", cell: "#2a2420", office: "#2a2420", auction: "#2a2420", hotel: "#2a2420", dig: "#2a2420", bakerloo: "#2a2420", picc: "#2a2420", hamp: "#2a2420", district: "#2a2420", empty: "#2a2420" };
 type SetKey = "street" | "room" | "tube";
-const SETOF = (l: Light): SetKey => (["philly", "chicago", "london", "night"].includes(l) ? "street" : ["broker", "court", "cell", "office", "auction"].includes(l) ? "room" : "tube");
+const SETOF = (l: Light): SetKey => (["philly", "chicago", "london", "night"].includes(l) ? "street" : ["broker", "court", "cell", "office", "auction", "hotel"].includes(l) ? "room" : "tube");
 const LAMPLIT = (l: Light) => SETOF(l) !== "street";
 /** the street block a camera stands in (the nearest block's middle) */
 const blockOf = (x: number): BlockKey => { const ks: [BlockKey, number][] = [["prison", BLK.PRISON], ["chi", BLK.CHI], ["quay", BLK.QUAY], ["lots", BLK.LOTS], ["waldorf", BLK.WALDORF]]; return ks.reduce((b, k) => (Math.abs(k[1] - x) < Math.abs(b[1] - x) ? k : b))[0]; };
@@ -49,14 +49,11 @@ type Who = { o: Outfit; seed: number; key: string };
 const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const H = (o: Partial<Outfit>) => ({ noParting: true, hairTop: 0.15, browY: 15, browLevel: true, ...o });
 export const OUT: Record<string, Who> = {
-  // Yerkes at 34 (1871): a black frock coat, a grey waistcoat-and-shirt front, dark brown hair, a dark moustache, bare-headed indoors
-  young: who(H({ jacket: "#26262c", pants: "#3a3a40", boots: "#1a1a1e", hat: "hair", hair: "#3e2c20", browCol: "#4a3424", moustache: "#3a2a1e", buttons: "#26262c", skin: "#f0caa4", shirt: "#f2eee4", tie: "#2a2a30" }) as Outfit, 5001, "young"),
-  // Yerkes in prison (1872): a plain grey-brown prison jacket and trousers, the same face
-  convict: who(H({ jacket: "#7a7468", pants: "#6a645a", boots: "#2a2420", hat: "hair", hair: "#3e2c20", browCol: "#4a3424", moustache: "#3a2a1e", buttons: "#7a7468", skin: "#eec6a2" }) as Outfit, 5001, "convict"),
-  // Yerkes the magnate (1890s-1905): a black frock coat, a silk top hat, mid-grey hair and a grey moustache
-  yerkes: who({ jacket: "#22222a", pants: "#34343c", boots: "#141418", hat: "tophat", cap: "#18181c", hatLevel: true, browUnderBrim: true, buttons: "#22222a", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", shirt: "#f4f0e6", tie: "#5a1e22" } as Outfit, 5002, "yerkes"),
-  // Yerkes bare-headed (indoors, London office)
-  yerkesB: who(H({ jacket: "#22222a", pants: "#34343c", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", moustache: "#8e8a86", buttons: "#22222a", skin: "#eec4a0", shirt: "#f4f0e6", tie: "#5a1e22" }) as Outfit, 5002, "yerkesB"),
+  // Yerkes: ONE look all through the film (Yerkes review 1, fault 3): a black frock coat, a red tie, a silk top hat, the same
+  // face (seed 5002) and the same dark grey-brown moustache and hair, from 1871 to 1905. In prison: the same face and
+  // moustache, bare-headed, in prison grey.
+  yerkes: who({ jacket: "#22222a", pants: "#34343c", boots: "#141418", hat: "tophat", cap: "#18181c", hatLevel: true, browUnderBrim: true, buttons: "#22222a", skin: "#eec4a0", hair: "#5e4c40", moustache: "#5e4c40", shirt: "#f4f0e6", tie: "#8a1e22" } as Outfit, 5002, "yerkes"),
+  convict: who(H({ jacket: "#8a8478", pants: "#7a746a", boots: "#2a2420", hat: "hair", hair: "#5e4c40", browCol: "#4a3a30", moustache: "#5e4c40", buttons: "#8a8478", skin: "#eec4a0", shirt: "#d8d2c4" }) as Outfit, 5002, "convict"),
   // a client buying the city's bonds (1871): a brown coat, a bowler-like dark hat is avoided; bare light-brown hair
   client: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2" }) as Outfit, 5011, "client"),
   // a clerk with the evening paper: shirt-sleeves, a green waistcoat, sleeve garters
@@ -101,7 +98,7 @@ class CardPool {
   put(k: number, p: V3, cam: THREE.Camera, spin: number, s: number, flat: boolean) { const m = this.list[k]; if (!m) return; m.visible = true; m.position.set(...p);
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
-export const CARD_SIZE: Record<CardKind, [number, number]> = { bond: [0.3, 0.385], news: [0.36, 0.46], ledger: [0.3, 0.385], sentence: [0.3, 0.385], pardon: [0.3, 0.385], plan: [0.62, 0.484], placard: [0.9, 0.6] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { bond: [0.3, 0.385], news: [0.36, 0.46], ledger: [0.3, 0.385], sentence: [0.3, 0.385], pardon: [0.3, 0.385], plan: [0.62, 0.484], placard: [0.9, 0.6], deed: [0.3, 0.385], money: [0.26, 0.171] };
 
 export class YkWorld {
   root = new THREE.Group();
@@ -126,7 +123,7 @@ export class YkWorld {
     this.street = buildStreet(); this.room = buildRoom(); this.tube = buildTube();
     R.add(this.street.group, this.room.group, this.tube.group);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { bond: bondTex, news: newsTex, ledger: ledgerTex, sentence: sentenceTex, pardon: pardonTex, plan: planTex, placard: placardTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { bond: bondTex, news: newsTex, ledger: ledgerTex, sentence: sentenceTex, pardon: pardonTex, plan: planTex, placard: placardTex, deed: deedTex, money: moneyTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
     // the placard's stick: from under the placard down past the holder's hands
@@ -169,7 +166,8 @@ export class YkWorld {
     this.street.group.visible = set === "street"; this.room.group.visible = set === "room"; this.tube.group.visible = set === "tube";
     if (set === "street") { const bk = blockOf(c.pos[0]); for (const [k, g] of Object.entries(this.street.blocks)) g.visible = k === bk;
       const el = this.street.elCar; el.visible = !!st.el; if (st.el) el.position.set(BLK.CHI + st.el.x, CHI.elY + 0.12, CHI.elZ);
-      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(BLK.CHI + st.scar.x, 0, CHI.carZ); }
+      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(BLK.CHI + st.scar.x, 0, CHI.carZ);
+      this.street.gateLeaves.visible = !st.gateOpen; }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = 4;
@@ -179,7 +177,13 @@ export class YkWorld {
       for (const [k, g] of Object.entries(T.boards)) g.visible = k === kind;
       T.band.color.set(TILEBAND[kind] ?? "#7a3a20"); void tileTex; void rep;
       T.lamps.forEach((l) => (l.intensity = 6));
-      T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z); }
+      T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z);
+      T.loco.visible = !!st.loco; if (st.loco) T.loco.position.set(SET.tube[0] + STA.x - 1.0, 0, st.loco.z);
+      T.crail.visible = !!st.crail; if (st.crail) { const [z0, z1] = st.crail, Lc = Math.max(0.1, z1 - z0); T.crail.position.set(SET.tube[0] + STA.x - 1.0, 0, z0); T.crail.scale.set(1, 1, Lc);
+        const pots = T.crail.getObjectByName("pots")!; pots.scale.set(1, 1, 1 / Lc); pots.children.forEach((m) => (m.visible = m.position.z <= Lc)); }
+      T.roundel.visible = !!st.roundel; if (st.roundel) { const r0 = st.roundel; T.roundel.position.set(...r0); T.roundel.rotation.set(0, Math.PI, 0);
+        const top = STA_AY + Math.sqrt(Math.max(0, STA.r * STA.r - (r0[0] - SET.tube[0] - STA.x) ** 2)) - 0.1, len = Math.max(0.05, top - r0[1] - 0.7);
+        T.roundel.children.filter((o) => o.name === "rod").forEach((o) => { o.scale.set(1, len, 1); o.position.y = 0.7 + len / 2; }); } }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     // ---------------- props ----------------

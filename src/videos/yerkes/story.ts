@@ -55,10 +55,10 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
-export type CardKind = "bond" | "news" | "ledger" | "sentence" | "pardon" | "plan" | "placard";
+export type CardKind = "bond" | "news" | "ledger" | "sentence" | "pardon" | "plan" | "placard" | "deed" | "money";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
-  light: "philly" | "chicago" | "london" | "night" | "broker" | "court" | "cell" | "office" | "auction" | "dig" | "bakerloo" | "picc" | "hamp" | "district" | "empty";
+  light: "philly" | "chicago" | "london" | "night" | "broker" | "court" | "cell" | "office" | "auction" | "hotel" | "dig" | "bakerloo" | "picc" | "hamp" | "district" | "empty";
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3; sun?: V3;
   people?: Person3[]; subjects?: [string, V3, number][];
   cards?: Card[];
@@ -77,6 +77,14 @@ export type St3 = {
   gavel?: { p: V3; tilt?: number };
   /** an oil lamp (its base) */
   lamp?: V3;
+  /** the Underground roundel hung from the station's vault (its middle) */
+  roundel?: V3;
+  /** the District steam engine on the station's track (its front buffer beam's z, tube-local) */
+  loco?: { z: number };
+  /** the new conductor rails laid from z0 to z1 (tube-local) */
+  crail?: [number, number];
+  /** the prison gate's leaves open (the dark passage and the yard's light show) */
+  gateOpen?: boolean;
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
 };
@@ -99,7 +107,7 @@ const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges,
  *  drawn as ink dots, the arms ending there (a paper's top stays under the chin: Clark recheck 3) */
-const CARD_W: Record<CardKind, number> = { bond: 0.3, news: 0.36, ledger: 0.3, sentence: 0.3, pardon: 0.3, plan: 0.62, placard: 0.9 };
+const CARD_W: Record<CardKind, number> = { bond: 0.3, news: 0.36, ledger: 0.3, sentence: 0.3, pardon: 0.3, plan: 0.62, placard: 0.9, deed: 0.3, money: 0.26 };
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
   const L = add(cp, -r[0] * e, -0.04, -r[2] * e), Rr = add(cp, r[0] * e, -0.04, r[2] * e);
@@ -151,33 +159,33 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   broker: (s, f) => { const C = Rm(-0.4, 0, 1.8);
     const cam = slide(s, f, Rm(-0.9, 1.32, -2.8), Rm(-0.5, 1.2, 1.8), 0.3, 46);
     const H = held(cam, C, "bond", 1.0);
-    return { light: "broker", dof: 0.2, focus: head(C), cam, people: [P("young", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "broker", dof: 0.2, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: ROOMSIGN("BANKER & BROKER", "PHILADELPHIA", 0.3, 2.45, 1.4), subjects: [["young Yerkes", head(C), 0.25], ["the bond", H.card.p, 0.05]] }; },
   // ...broker selling the city's bonds.: he hands a bond to a client, both men's hands on it, the window behind (another side)
   sell: (s, f) => { const Y = Rm(1.3, 0, 1.9), Cl = Rm(2.4, 0, 2.0);
     const cam = slide(s, f, Rm(3.5, 1.45, -3.0), Rm(1.75, 1.25, 2.0), 0.2, 50);
     const S2 = swap(cam, Y, Cl, "bond", 1.12, 0.9);
-    return { light: "broker", dof: 0.2, focus: head(L3(Y, Cl, 0.5)), cam, people: [P("young", Y, "smile", -0.4, { hw: [S2.a], heading: PI }), P("client", Cl, "smile", 0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
+    return { light: "broker", dof: 0.2, focus: head(L3(Y, Cl, 0.5)), cam, people: [P("yerkes", Y, "smile", -0.4, { hw: [S2.a], heading: PI }), P("client", Cl, "smile", 0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
       subjects: [["young Yerkes", head(Y), 0.25], ["the buyer", head(Cl), 0.25], ["the bond", S2.card.p, 0.05]] }; },
   // Then the Great Chicago Fire set off a panic,: a clerk holds up the evening paper (CHICAGO IN FLAMES), Yerkes beside him
   // worried, looking at it
   fire: (s, f) => { const K = Rm(-0.2, 0, 1.7), Y = Rm(-1.15, 0, 2.0);
     const cam = slide(s, f, Rm(-0.6, 1.3, -2.9), Rm(-0.75, 1.18, 1.8), 0.2, 52);
     const H = held(cam, K, "news", 1.0);
-    return { light: "broker", dof: 0.2, focus: H.card.p, cam, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("young", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "broker", dof: 0.2, focus: H.card.p, cam, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["young Yerkes", head(Y), 0.25]] }; },
   // ...and he couldn't pay the city what he owed.: the city's treasury man holds the ledger out to him; Yerkes, empty-handed, worried
   owe: (s, f) => { const O = Rm(0.5, 0, 1.6), Y = Rm(1.55, 0, 1.75);
     const cam = slide(s, f, Rm(2.1, 1.0, -2.6), Rm(0.95, 1.25, 1.7), 0.2, 54, 0.1);
     const H = held(cam, O, "ledger", 1.0);
-    return { light: "broker", dof: 0.2, focus: head(Y), cam, people: [P("official", O, "firm", -0.3, { hw: H.hw, heading: PI }), P("young", Y, "nervous", 0.5, { heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "broker", dof: 0.2, focus: head(Y), cam, people: [P("official", O, "firm", -0.3, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", 0.5, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the treasury man", head(O), 0.25], ["young Yerkes", head(Y), 0.25], ["the ledger", H.card.p, 0.05]] }; },
   // He was convicted of larceny and sentenced to 33: the courtroom: the judge standing at his bench holding up the sentence;
   // Yerkes before the bench, worried (three-quarter, his face to us)
   court: (s, f) => { const J = Rm(0.15, 1.3, BENCH.z + 0.45), Y = Rm(-0.45, 0, 2.05);
     const cam = slide(s, f, Rm(-0.3, 1.7, -2.1), Rm(-0.05, 1.68, 2.4), 0.12, 60);
     const H = held(cam, J, "sentence", 0.95);
-    return { light: "court", dof: 0.15, focus: head(J), cam, people: [P("judge", J, "firm", 0, { hw: H.hw, heading: PI, y0: 1.3 }), P("young", Y, "nervous", 0.6, { heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "court", dof: 0.15, focus: head(J), cam, people: [P("judge", J, "firm", 0, { hw: H.hw, heading: PI, y0: 1.3 }), P("yerkes", Y, "nervous", 0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: ROOMSIGN("COURT", "PHILADELPHIA", 0.9, 2.75, 1.1), subjects: [["the judge", head(J), 0.25], ["the sentence", H.card.p, 0.05], ["Yerkes", head(Y), 0.25]] }; },
   // ...months in Eastern State Penitentiary.: the prison's front: the stone wall, the gatehouse, its name over the gate; a slow
   // rise (the name says the caption's words)
@@ -189,7 +197,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   pardon: (s, f) => { const C = Pr(-1.2, PRISON.z - 7);
     const cam = slide(s, f, add(C, 0.7, 1.15, -4.2), add(C, -0.35, 1.5, 2.0), 0.35, 50, 0.15);
     const H = held(cam, C, "pardon", 1.08);
-    return { light: "philly", dof: 0.15, focus: head(C), cam, people: [P("young", C, "relief", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "philly", dof: 0.15, focus: head(C), cam, people: [P("yerkes", C, "relief", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["Yerkes", head(C), 0.25], ["the pardon", H.card.p, 0.05]] }; },
   // So he started over in Chicago, buying up street railways: on a Chicago street, Yerkes in his top hat with his hand on a
   // street-railway car standing at his side; the elevated's columns and brick blocks behind
@@ -258,7 +266,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But the borrowing piled up.: the London office: the piles of papers growing on the table, Yerkes behind it, worried
   debt: (s, f) => { const C = Rm(TABLE.x + 0.1, 0, TABLE.z + 0.75), u = u01(s, f);
     const cam = slide(s, f, Rm(-0.35, 1.55, -1.9), Rm(-0.12, 1.15, TABLE.z), 0.12, 58);
-    return { light: "office", dof: 0.15, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: 0.15 + 0.85 * smooth(u * 1.2), people: [P("yerkesB", C, "nervous", 0, { heading: PI })],
+    return { light: "office", dof: 0.15, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: 0.15 + 0.85 * smooth(u * 1.2), people: [P("yerkes", C, "nervous", 0, { heading: PI })],
       roomSign: ROOMSIGN("UNDERGROUND ELECTRIC", "RAILWAYS OF LONDON", 0.95, 2.22, 1.4),
       subjects: [["Yerkes", head(C), 0.25], ["the papers", Rm(TABLE.x, TABLE.y + 0.25, TABLE.z), 0.2]] }; },
   // On December 29, 1905,: the Waldorf-Astoria's front at night, its windows lit, its name over the entrance; a slow, still rise
