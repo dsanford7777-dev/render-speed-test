@@ -12,7 +12,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SUN, SUN_LATE, groundY } from "./place";
+import { V3, FPS, SET, SUN, SUN_LATE, groundY, ROOM, COTS, COT, CHART, SAMPLER, CRADLE, FLAGS, WINDOWS, MEM, MARK, PSIGN } from "./place";
 import { buildDesert, buildRoom, DesertSet, RoomSet, RoomKind, ROADU } from "./csets";
 import { enlistTex, dischargeTex, chartTex, mapTex, signTex } from "./cpaint";
 import { Buckboard } from "./buckboard";
@@ -56,22 +56,24 @@ export const OUT: Record<string, Who> = {
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare mid-brown hair, clean-shaven. The hair
   // comes well down the head and is a mid brown with no parting (Clark review 1: a thin dark band read as a skull cap)
-  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
+  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
   // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap
   soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018" } as Outfit, 4302, "soldier"),
   // the same soldier discharged a sergeant (1863): three infantry-blue chevrons on each sleeve
-  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#a8c8f0" } as Outfit, 4302, "sergeant"),
+  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#e8c048" } as Outfit, 4302, "sergeant"),
   // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
   recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
   // Clark's mother at the cradle (1844): a red shawl over a blue dress, dark hair
-  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "bonnet", hair: "#4a2e1e", browCol: "#3a2618", browLevel: true, dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
+  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a2e1e", browCol: "#6a4630", browLevel: true, dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
   // a park ranger today: a pale khaki shirt and green trousers, a dark flat-brimmed hat (Clark review 1: he read orange on orange)
   ranger: who({ jacket: "#d8d0a8", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#8a7a50", skin: "#f0c8a4", hair: "#2a1e18", belt: "#3a2a1e" } as Outfit, 4331, "ranger"),
-  // a visitor at the memorial today: a blue shirt, grey trousers, his dark hat in his hand (bare head: brown hair)
-  visitor: who({ jacket: "#3e6a9a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#6a4a32", browCol: "#4a3222", browLevel: true, buttons: "#3e6a9a", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
-  // the two men who found him (1915): a grey coat and a dark hat; a rust coat and a pale hat
-  finder1: who({ jacket: "#5a6470", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#5a6470", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
-  finder2: who({ jacket: "#8a4a30", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#d0bc90", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
+  // a visitor at the memorial today: a maroon jacket (never the mascot's blue), grey trousers, his hat in both hands, bare
+  // dark hair with the hairline above the brows (Clark review 2: brows on the hair band read as a cap)
+  visitor: who({ jacket: "#7a3040", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a20", buttons: "#7a3040", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
+  // the two men who found him (1915): a grey-tan coat and a dark hat; a green coat and a black hat (Clark review 2: neither in
+  // Clark's brown coat and tan hat)
+  finder1: who({ jacket: "#7a7466", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#7a7466", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
+  finder2: who({ jacket: "#3e5a3a", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#2a2624", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -146,7 +148,7 @@ export class ClWorld {
     if (!r) return;
     this.rig.g.position.set(...r.p); this.rig.g.rotation.set(0, r.yaw, 0); this.rig.g.updateMatrixWorld(true);
     const fx = Math.cos(r.yaw), fz = -Math.sin(r.yaw), H = this.horse;
-    this.collar.visible = !r.tied;
+    this.collar.visible = !r.tied; this.rig.hitch(!r.tied);
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
     else { const back = -1.28 - (r.tieBack ?? 1.75), x = r.p[0] + fx * back, z = r.p[2] + fz * back;
@@ -308,11 +310,34 @@ export class ClWorld {
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "desert" ? groundY(x - SET.desert[0], z - SET.desert[2]) : -1e9;
     if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
-    // the whole rig in frame or deliberately cropped: its wheels, its tailboard, the horse's nose and tail (Lake Mead review 2:
-    // key points measured, not just the middle)
-    if (st.rig && !st.rigCrop) { const pts: [string, THREE.Vector3][] = [["the wagon's tailboard", this.rig.tie.clone().applyMatrix4(this.rig.g.matrixWorld)], ["the horse's nose", this.horse.bit.getWorldPosition(new THREE.Vector3())], ["the horse's tail", this.horse.tail.getWorldPosition(new THREE.Vector3())], ...this.rig.wheels.flatMap(([x, r]) => [-0.78, 0.78].map((z) => [`a wheel`, V(x, r, z).applyMatrix4(this.rig.g.matrixWorld)] as [string, THREE.Vector3]))];
-      for (const [n, w] of pts) { const s = w.clone().project(cam); if (s.z > 1 || Math.abs(s.x) > 0.985 || Math.abs(s.y) > 0.985) out.push(`${n}: cut by the frame edge`); } }
+    // whole or fully out (Crater review 3's buildings check, ported; Clark review 2: flags, charts, the horse, the wagon, the
+    // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
+    { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
+      if (st.rig && this.rig.g.visible) { boxes.push(["the wagon", new THREE.Box3().setFromObject(this.rig.g)]); boxes.push(["the horse", new THREE.Box3().setFromObject(this.horse.g)]); }
+      this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); });
+      if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
+        if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);
+          const [cx, cz] = COTS[0]; boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
+        if (kind === "farm") { boxes.push(["the sampler", bx(ox + SAMPLER.x - 0.54, SAMPLER.y - 0.34, z1 - 0.05, ox + SAMPLER.x + 0.54, SAMPLER.y + 0.34, z1)]);
+          boxes.push(["the cradle", bx(ox + CRADLE.x - 0.5, 0, CRADLE.z - 0.3, ox + CRADLE.x + 0.5, 0.65, CRADLE.z + 0.3)]); }
+        const fl = FLAGS[kind]; if (fl) boxes.push(["the flag", bx(ox + fl.x - 0.87, fl.top - 0.84, z1 - 0.1, ox + fl.x + 0.87, fl.top + 0.02, z1)]);
+        const wx = WINDOWS[kind]; if (wx !== undefined) boxes.push(["the window", bx(ox + wx - 0.78, 1.95 - 0.98, z1 - 0.1, ox + wx + 0.78, 1.95 + 0.9, z1)]);
+        const rs = st.roomSign; if (rs) { const h = rs.w * (rs.sub ? 420 : 320) / 1536; boxes.push(["the room sign", bx(rs.p[0] - rs.w / 2, rs.p[1] - h / 2, rs.p[2] - 0.02, rs.p[0] + rs.w / 2, rs.p[1] + h / 2, rs.p[2] + 0.02)]); } }
+      if (st.light === "today") { const g = (x: number, z: number) => groundY(x, z);
+        boxes.push(["the memorial", bx(MEM.x - 0.45, g(MEM.x, MEM.z) - 0.2, MEM.z - 0.45, MEM.x + 0.45, g(MEM.x, MEM.z) + 1.85, MEM.z + 0.45)]);
+        boxes.push(["the marker", bx(MARK.x - MARK.w / 2 - 0.05, g(MARK.x, MARK.z) - 0.1, MARK.z - 0.2, MARK.x + MARK.w / 2 + 0.05, g(MARK.x, MARK.z) + MARK.y + MARK.h / 2 + 0.06, MARK.z + 0.12)]);
+        boxes.push(["the park sign", bx(PSIGN.x - PSIGN.w / 2 - 0.4, g(PSIGN.x, PSIGN.z) - 0.3, PSIGN.z - 0.25, PSIGN.x + PSIGN.w / 2 + 0.4, g(PSIGN.x, PSIGN.z) + PSIGN.y + PSIGN.h / 2 + 0.15, PSIGN.z + 0.45)]); }
+      for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
+      const fwd = cam.getWorldDirection(new THREE.Vector3());
+      for (const [name, b] of boxes) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { p.set(x, y, z);
+          if (p.clone().sub(cam.position).dot(fwd) < 0.1) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+        if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
+        const person = name.endsWith("'s body");
+        if (!person && x0 < -1 && x1 > 1) continue; // a backdrop running past both side edges
+        if (!person && (behind || x0 < -0.995 || x1 > 0.995 || y0 < -0.995 || y1 > 0.995)) out.push(`${name}: cut by the frame edge (whole in frame or fully out)`);
+        if (x1 > 0.68 && y1 > -0.68 && y0 < 0.08) out.push(`${name}: in the Like / Share column (right of 84 %, 46-84 % down)`); } }
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
       p.copy(v3).project(cam);

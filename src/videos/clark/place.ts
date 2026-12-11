@@ -20,13 +20,14 @@ const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.
 export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
 /** the road's centre line wanders gently (the road shader draws it there): z at x. Wheels run in its ruts, 0.8 m either side */
 export const roadZ = (x: number) => ROAD.z + 0.6 * Math.sin(x * 0.013);
-/** where Clark stopped: the buckboard's middle (on the +z side of the road, a few metres off it) */
-export const WAG = { x: 0, z: 4.6 };
+/** where Clark stopped: the buckboard's middle (on the +z side of the road, well off it, so the cameras on the wagon stand on
+ *  open sand, not across the road: Clark review 2 read the road's ruts across a foreground as ruled lines) */
+export const WAG = { x: 0, z: 12 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
 export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
 /** the park's entrance sign, far along the road */
-export const PSIGN = { x: -260, z: 9.5, w: 3.6, h: 1.0, y: 1.3 };
+export const PSIGN = { x: -200, z: 9.5, w: 3.6, h: 1.0, y: 1.3 };
 /** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
 export const DOMES: [number, number, number, number][] = [
   // behind the spot (+z), the backdrop of most shots
@@ -70,10 +71,18 @@ export const ROOM = { w: 4.6, z0: -6, z1: 4.0, h: 3.4 };
 export const DESK = { x: -1.6, z: 2.4, y: 0.78, w: 1.6, d: 0.8 };
 /** the ward's two cots (room-local middle, along x) */
 /** the ward's one cot (its middle), running from the back wall toward the camera, the pillow at the wall */
-export const COTS: [number, number][] = [[0.2, 2.95]];
+export const COTS: [number, number][] = [[0.2, 3.5]];
 export const COT = { l: 1.9, w: 0.8, y: 0.5 };
 export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
 export const SUN_LATE: V3 = [0.62, 0.34, -0.7];
 /** the farmhouse cradle (room-local middle on the floor) */
 export const CRADLE = { x: -0.3, z: 2.3 };
+/** wall items (room-local middle x, y, width, height), measured by the framing check (whole in frame or fully out) */
+export const CHART = { x: 1.1, y: 1.7, w: 0.5, h: 0.64 };
+/** the farmhouse sampler, hung well above the wainscot rail (0.9 m) so its whole border shows (Clark review 2) */
+export const SAMPLER = { x: -0.4, y: 1.5 };
+/** the flag in each office (middle x, top y; 1.5 x 0.8 m with a gilt pole 0.12 m wider each side) */
+export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 1.7, top: 2.75 }, discharge: { x: -1.7, top: 2.75 } };
+/** the windows (middle x; 1.4 x 1.8 m at y 1.95) per dressing */
+export const WINDOWS: Record<string, number> = { ward: 2.9, farm: 2.6 };
