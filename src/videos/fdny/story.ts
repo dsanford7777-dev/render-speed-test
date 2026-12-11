@@ -175,6 +175,8 @@ const beside = (c: Cam, p: V3, kind: CardKind, side: 1 | -1, y = 1.32, off = 0.4
 const EMB = T3(2.95, 1.49, FH.truckZ - 1.27);
 const AMWALK = (u: number) => Am(-4.0 + 1.4 * u, 0.6);
 const FIRST2 = snap(Wc(7, "city"));
+/** the charter's insert starts on "city charter" (a whip inside the shot) */
+const CHARTER_IN = snap(Wc(11, "city"));
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Firehouse legend: today's engine three-quarter on from the front, FDNY in gold big across its side, the cab and its emblem
@@ -365,16 +367,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("boss", Bs, "grin", 0, { heading: PI, low: true, s: 1.1 }), P("tam1", T1, "smile", -0.6, { heading: PI * 1.15, low: true, lean: -8 }), P("tam2", T2, "smile", 0.6, { heading: PI * 0.85, low: true, lean: 8 })],
       subjects: [["Tweed", head(Bs, 1.65), 0.25]] }; },
   // ...pushed a new city charter through the state legislature.: Tweed, at the end of the clerk's desk, slaps the charter down flat
-  // in front of the worried lawmaker; the camera then pushes in over the desk to an insert of the paper alone (his hand out of
-  // the picture), CITY CHARTER 1870 at phone size, above the captions (paper at its real size: the camera moves in, fdny recheck 1)
-  charter: (s, f) => { const Bs = Rm(1.3, 0, DESK.z - 0.5), L1 = Rm(0.45, 0, DESK.z + 0.6), cp = Rm(0.72, DESK.y + 0.056, DESK.z - 0.1);
-    const k = smooth(clamp01((f - s.a) / 8)), hand = add(cp, 0.12, 0.02 + 0.25 * (1 - k), -0.12), u = u01(s, f), push = smooth(clamp01((u - 0.12) / 0.3));
-    const wide: Cam = { pos: Rm(0.87, 2.35, DESK.z - 2.5), look: Rm(0.87, 0.85, DESK.z - 0.05), fov: 62, roll: 0 };
-    const close: Cam = { pos: add(cp, 0.06 - 0.02 * u, 0.95, -0.52), look: add(cp, 0.05, 0, -0.12), fov: 44, roll: 0 };
-    const cam = mix(wide, close, push);
-    return { light: "leg", dof: 0.08 * (1 - push), focus: cp, cam, roomSign: LEGSIGN, cards: [{ kind: "charter", p: add(cp, 0, 0.25 * (1 - k), 0), spin: Math.PI, s: 1, flat: true }], grips: push < 0.5 ? [hand] : [], crop: ["the clerk's desk"],
+  // in front of the worried lawmaker; on "city charter" a whip cut to an insert of the paper alone on the desk, CITY CHARTER 1870
+  // at phone size, above the captions (paper at its real size: the camera moves in, fdny recheck 1)
+  charter: (s, f) => { const Bs = Rm(1.2, 0, DESK.z - 0.05), L1 = Rm(0.45, 0, DESK.z + 0.6), cp = Rm(0.72, DESK.y + 0.056, DESK.z - 0.1);
+    const k = smooth(clamp01((f - s.a) / 8)), hand = add(cp, 0.13, 0.012 + 0.25 * (1 - k), -0.16), card: Card = { kind: "charter", p: add(cp, 0, 0.25 * (1 - k), 0), spin: Math.PI, s: 1, flat: true };
+    if (f >= CHARTER_IN) { const u = clamp01((f - CHARTER_IN) / Math.max(1, s.b - CHARTER_IN)), cam: Cam = { pos: add(cp, -0.015, 1.08 - 0.05 * u, -0.45), look: add(cp, -0.005, 0, -0.12), fov: 50, roll: 0 };
+      return { light: "leg", dof: 0, focus: cp, cam, closeup: true, cards: [card], crop: ["the clerk's desk"], subjects: [["the charter", cp, 0.05]] }; }
+    const cam = slide(s, f, Rm(0.72, 2.35, DESK.z - 2.5), Rm(0.72, 0.97, DESK.z - 0.05), 0.06, 62);
+    return { light: "leg", dof: 0.08, focus: cp, cam, roomSign: LEGSIGN, cards: [card], grips: [hand], crop: ["the clerk's desk"],
       people: [P("boss", Bs, "grin", 0.5, { heading: PI * 1.3, hw: [hand], s: 1.08 }), P("law1", L1, "nervous", -0.4, { heading: PI, low: true })],
-      subjects: [["the charter", cp, 0.05]] }; },
+      subjects: [["Tweed", head(Bs, 1.62), 0.25], ["the charter", cp, 0.05]] }; },
   // It took the firemen back from the state,: by the firehouse's brick front, the state's commissioner (top hat) hands the order
   // back to Tweed, the city's boss
   back: (s, f) => { const Cm = Ol(-2.35, OLD.z - 3.3), Bs = Ol(-3.35, OLD.z - 3.4);
@@ -454,7 +456,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 };
 /** a sideways blur on the cuts that whip, and inside the opening, the race, Tweed's shot and the hand-back at their new pictures */
 const WHIP = new Set(["legend", "nyfd", "whole", "older", "half", "wardens", "letters", "petition", "race", "brawl", "state", "scrape", "order"]);
-export const whipAt = (s: ShotDef, f: number) => { const inner: number[] = [];
+export const whipAt = (s: ShotDef, f: number) => { const inner: number[] = s.g === "charter" ? [CHARTER_IN] : [];
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
