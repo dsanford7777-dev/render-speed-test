@@ -383,6 +383,16 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) What the line names must be in the picture: "one broken arm" shows the sling above the captions, not a head over a gunwale; check the prop or wound itself at full size, not only the face.
 - (new) Fact check file: a Short voiced before Dec 9 still needs `factcheck.md` before its next render (plancheck fails without it).
 
+**Lake Mead review 4 (Dec 11: 40 faults)**
+- (new) A frame-wide QA zone for the Like/Share column (right of 84 %, 46-84 % down) is checked on every plane key point; a per-shot `NUDGE` in `lakemead/story.ts` shifts or widens a framing without re-aiming it by hand.
+- (new) A far-off crust is drawn as soft lumps on its average colour once a shell would be a few pixels (shader `fwidth` fade), never as sandpaper; crusted glazing keeps its frame lines; windows are crusted too.
+- (new) Stopped props curl in a smooth arc of several short pieces, never two straight paddles.
+- (new) Calm far water seen at a grazing angle: turn the bank mirror off (`bank: 0`) or it draws ruled horizontal bands.
+- (new) A rescuer in a boat stands where nothing hides him (a bow-on launch, him on the foredeck) and is at least 12 % of the frame; a second boat never cuts or passes through the raft.
+- (new) Ribs that run down to an open bottom end in mid-air: give the glazing an opaque lower skin they land on.
+- (new) A park or sign shot has a person with a hand on the sign, ruins round it, and a camera that arcs in; end-card people stand nearer and bigger than the mascot with their heads between the card and the captions.
+- (new) The first full local QA run can be wrong (a stale run showed clean shots that failed later): re-run a shot's range alone before trusting a clean report.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
