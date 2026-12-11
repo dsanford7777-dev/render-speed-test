@@ -1,17 +1,17 @@
 {
-  "release": "SwapBama-20261211-0521",
+  "release": "SwapInd-20261211-0515",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "Alabama in the Pac-12? 4 AIs Called Every Game #ai #shorts",
-  "description": "Alabama went 9-3 and missed the SEC title game. So we gave it Boise State's schedule (same 12 opponents, same dates, same home and away) and asked four AI models to call every game. Boise State got Alabama's.\n\n- Alabama won the Pac-12 in all 10 valid answers; 4 had it 12-0.\n- It made the playoff all 10 times. Gemini 4 Hydrogen moved it from outside the bracket to the 5 seed; GPT-6.1 Terra from 12th to 3rd.\n- Boise State, the real Pac-12 champion (11-2), lost to Georgia, Tennessee and Auburn in all 10 answers: the same three teams that beat the real Alabama.\n- Boise State never reached the SEC title game. 6 answers had it 7-5.\n- 9 of 10 answers said Alabama gained the most of any team in the three trades.\n\nThe full episode, with Georgia-Utah and Indiana-Texas: https://youtu.be/F-dOed2aYVc\n\nThe fine print:\n- None of these trades happened. The AIs saw only the real 2026 results (no rankings, no polls) and called each game themselves.\n- This is not a prediction. Three tries per model is a small sample, and the same model gave different answers on different tries.\n- 10 of the 12 answers followed the rules. Grok's first try gave two teams the wrong schedules and its third named two teams from the same conference, so Grok's second try is the one shown. Claude's first run stopped at our length limit, so Claude alone was asked again with the same question.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every number and quote comes from the models' own answers and the season file they were given. Game results were collected from ESPN's scoreboard and checked against the standings.\n\nThe scenes are an animation of the answers.\n\n#ai #alabama #boisestate #collegefootball #cfp #sec #shorts",
+  "title": "We Gave the Big Ten Champion an SEC Schedule #ai #shorts",
+  "description": "Indiana won the Big Ten (11-2). Texas lost the SEC title game (10-3). We swapped their regular-season schedules and asked four AI models to call every game.\n\n- Texas won the Big Ten in all 10 valid answers; 5 had it 12-0. Grok 4.7 made it the 1 seed.\n- Indiana never won the SEC. 9 answers had it losing at Tennessee.\n- The real Indiana lost to Ohio State 19-15. In 7 answers it lost to Ohio State again.\n- GPT-6.1 Terra had Indiana 8-4: \"A demanding SEC schedule turns a conference champion into a four-loss team outside the playoff.\"\n- In 6 of 10 answers, the Big Ten champion missed the playoff.\n\nThe full episode, with Alabama in the Pac-12 and Georgia on Utah's schedule: https://youtu.be/F-dOed2aYVc\n\nThe fine print:\n- None of these trades happened. The AIs saw only the real 2026 results (no rankings, no polls) and called each game themselves.\n- This is not a prediction. Three tries per model is a small sample, and the same model gave different answers on different tries.\n- 10 of the 12 answers followed the rules. Grok's first try gave two teams the wrong schedules and its third named two teams from the same conference, so Grok's second try is the one shown. Claude's first run stopped at our length limit, so Claude alone was asked again with the same question.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every number and quote comes from the models' own answers and the season file they were given. Game results were collected from ESPN's scoreboard and checked against the standings.\n\nThe scenes are an animation of the answers.\n\n#ai #indiana #texas #collegefootball #cfp #sec #bigten #shorts",
   "tags": [
     "ai",
     "shorts",
-    "alabama",
-    "alabama football",
-    "roll tide",
-    "boise state",
-    "pac-12",
+    "indiana",
+    "indiana football",
+    "texas",
+    "texas longhorns",
+    "big ten",
     "sec",
     "college football",
     "college football playoff",
@@ -24,7 +24,7 @@
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-17T16:00:00-06:00",
+  "publishAt": "2026-12-17T19:00:00-06:00",
   "paidPromotion": true,
-  "comment": "Is that the conference, or is it Alabama?"
+  "comment": "Would Indiana survive the SEC?"
 }
