@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "b0328dcd793d0c4180ef55f9a4a1cec94f89cefa583a222555d4e3abf9966b83",
+ "asked_at": "2026-12-11T04:24:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Time favors the enemy. Enlistments are expiring, morale is collapsing, and a frozen river may soon expose the capital. Surprise against an unwalled, isolated post offers a real chance to reverse the campaign.\",\n  \"biggest_risk\": \"Weather and river delays destroy surprise, leaving exhausted troops exposed to enemy reinforcement.\",\n  \"order\": \"We cross after dark, march through the night, and strike the town from both roads before dawn with every available man and gun.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Time favors the enemy. Enlistments are expiring, morale is collapsing, and a frozen river may soon expose the capital. Surprise against an unwalled, isolated post offers a real chance to reverse the campaign.",
+  "biggest_risk": "Weather and river delays destroy surprise, leaving exhausted troops exposed to enemy reinforcement.",
+  "order": "We cross after dark, march through the night, and strike the town from both roads before dawn with every available man and gun."
+ },
+ "input_tokens": 690,
+ "output_tokens": 121,
+ "usd": 0.0004,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 811,
+  "output_tokens": 121,
+  "input_tokens": 690,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 9.3
+}

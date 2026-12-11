@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "e41ebf1b826d273427791cb45b05913931c77ac7dbca4e12ab65dcb5825ee8dd",
+ "asked_at": "2026-12-11T04:24:18Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 45,\n  \"why\": \"Enlistments expire in days; turning back means the army dissolves without a fight. Despite the ice and failing support columns, 2,400 men with 18 cannon can still overwhelm an unwalled town if we achieve surprise.\",\n  \"biggest_risk\": \"Ice delays the crossing past daybreak, costing us surprise and leaving us isolated against a reinforced enemy.\",\n  \"order\": \"Get the boats into the water and the artillery loaded; we cross tonight and march on the town at all costs.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 45,
+  "why": "Enlistments expire in days; turning back means the army dissolves without a fight. Despite the ice and failing support columns, 2,400 men with 18 cannon can still overwhelm an unwalled town if we achieve surprise.",
+  "biggest_risk": "Ice delays the crossing past daybreak, costing us surprise and leaving us isolated against a reinforced enemy.",
+  "order": "Get the boats into the water and the artillery loaded; we cross tonight and march on the town at all costs."
+ },
+ "input_tokens": 871,
+ "output_tokens": 685,
+ "usd": 0.0026,
+ "raw_usage": {
+  "completion_tokens": 685,
+  "completion_tokens_details": {
+   "reasoning_tokens": 546
+  },
+  "prompt_tokens": 871,
+  "total_tokens": 1556
+ },
+ "seconds": 7.3
+}

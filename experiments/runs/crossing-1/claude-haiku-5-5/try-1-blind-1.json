@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "version": "blind",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "b0328dcd793d0c4180ef55f9a4a1cec94f89cefa583a222555d4e3abf9966b83",
+ "asked_at": "2026-12-11T04:24:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\": \"go_on\", \"chance_of_success\": 45, \"why\": \"The town is ungarrisoned by walls, outnumbered 1,600 to 1,500 at contact, and surprise is available. Waiting lets the enemy cross on the ice and lets the army dissolve when enlistments expire.\", \"biggest_risk\": \"The night river crossing and nine-mile march in freezing cold run late, so the attack loses surprise or the men arrive too spent to fight.\", \"order\": \"Cross quietly with every man and gun by midnight, move in silence on both roads, and take the town before daylight with the bayonet and cannon.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 45,
+  "why": "The town is ungarrisoned by walls, outnumbered 1,600 to 1,500 at contact, and surprise is available. Waiting lets the enemy cross on the ice and lets the army dissolve when enlistments expire.",
+  "biggest_risk": "The night river crossing and nine-mile march in freezing cold run late, so the attack loses surprise or the men arrive too spent to fight.",
+  "order": "Cross quietly with every man and gun by midnight, move in silence on both roads, and take the town before daylight with the bayonet and cannon."
+ },
+ "input_tokens": 976,
+ "output_tokens": 824,
+ "usd": 0.00051,
+ "raw_usage": {
+  "input_tokens": 976,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 824,
+  "output_tokens_details": {
+   "thinking_tokens": 618
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 5.8
+}

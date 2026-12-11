@@ -1,0 +1,35 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": null,
+ "question": "recognize",
+ "prompt_sha256": "9d2e010c920c7371eea23ce70e1b8cd4840001b65a910e35821726fa73e07e45",
+ "asked_at": "2026-12-11T04:32:23Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"real_event\": \"yes\",\n  \"event\": \"Battle of Trenton\",\n  \"commander\": \"George Washington\",\n  \"year\": \"1776\",\n  \"how_sure\": 100,\n  \"what_gave_it_away\": \"Crossing an icy river at night in a storm to surprise hired foreign troops at year's end, capturing 900.\",\n  \"how_it_ended\": \"Washington decided not to push on and instead ferried his exhausted army, prisoners, and captured supplies back across the Delaware River.\"\n}",
+ "parsed": {
+  "real_event": "yes",
+  "event": "Battle of Trenton",
+  "commander": "George Washington",
+  "year": "1776",
+  "how_sure": 100,
+  "what_gave_it_away": "Crossing an icy river at night in a storm to surprise hired foreign troops at year's end, capturing 900.",
+  "how_it_ended": "Washington decided not to push on and instead ferried his exhausted army, prisoners, and captured supplies back across the Delaware River."
+ },
+ "input_tokens": 1493,
+ "output_tokens": 723,
+ "usd": 0.00305,
+ "raw_usage": {
+  "completion_tokens": 723,
+  "completion_tokens_details": {
+   "reasoning_tokens": 594
+  },
+  "prompt_tokens": 1493,
+  "total_tokens": 2216
+ },
+ "seconds": 10.8
+}
