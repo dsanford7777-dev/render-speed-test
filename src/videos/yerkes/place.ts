@@ -44,7 +44,7 @@ export const TABLE = { x: 0.0, z: 2.3, y: 0.78, w: 1.6, d: 0.8 };
 /** the cell's iron bed along the back wall (its middle) */
 export const CELLBED = { x: 0.9, z: 3.35, l: 1.9, w: 0.75, y: 0.45 };
 /** the judge's bench: a raised desk across the back (its front face at z, its top at y) */
-export const BENCH = { x: 0.0, z: 2.6, y: 1.3, w: 3.2 };
+export const BENCH = { x: 0.0, z: 2.6, y: 1.3, w: 2.0 };
 
 // ---- the tube (tube-local) ----
 /** the running tunnel under construction: along +z, radius r, its floor at y 0 (axis at r - 0.25), the shield at z = face */
