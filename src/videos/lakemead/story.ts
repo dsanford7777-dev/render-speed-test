@@ -77,6 +77,8 @@ export type St3 = {
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
   wreck?: { skin: Skin; finDown: boolean };
   /** foam round the torn-off engines lying in the water: (x, z, radius, strength) */ splash?: [number, number, number, number][];
+  /** the whole town must be in frame: every foundation whole or fully out (Lake Mead recheck 5) */ townWhole?: boolean;
+  /** the splash collar of thrown water round the belly where it meets the water, 0..1 (Lake Mead recheck 5) */ collar?: number;
   /** the water mirrors the banks (default on) */ bank?: number;
   /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
   /** a deliberate close-up on part of the aircraft: the whole-plane-in-frame check is off */ planeCrop?: boolean;
@@ -131,7 +133,7 @@ const crash = (f: number) => {
   const T = (STOP_Z - HIT_Z) * 2 / V_PLANE, z = dt < T ? HIT_Z + V_PLANE * (dt - dt * dt / (2 * T)) : STOP_Z;
   const sk = dt > 0.9 && dt < 1.8 ? 3.0 * Math.sin(((dt - 0.9) / 0.9) * Math.PI) : 0;
   const h = 1.22 + sk - 0.35 * smooth((dt - 1.8) / 1.6);
-  return { z: Math.min(z, STOP_Z), h, pitch: 0.05 + 0.05 * (sk / 3), roll: 0.025 * Math.sin(dt * 2.3) };
+  return { z: Math.min(z, STOP_Z), h, pitch: 0.025 + 0.075 * (sk / 3), roll: 0.025 * Math.sin(dt * 2.3) }; // nearly level in the water, so the belly meets it from the tail to the wing (Lake Mead recheck 5)
 };
 /** the plane's speed (m/s) after the hit */
 const speedAt = (f: number) => { const dt = (f - HIT_F()) / FPS, T = (STOP_Z - HIT_Z) * 2 / V_PLANE; return dt < 0 ? V_PLANE : Math.max(0, V_PLANE * (1 - dt / T)); };
@@ -156,6 +158,10 @@ const sprayAt = (f: number): St3["spray"] => { const f0 = HIT_F(), f1 = f0 + Mat
   const plough = inWater(f) && v > 0.05 ? { p: Lk(PX, 0, c.z + 5), yaw: Math.PI, k: 0.42, r: 4 + 5 * v, h: 2.5 + 7 * v } : { p: Lk(PX, 0, c.z), yaw: 0, k: -1, r: 1, h: 1 };
   void plough; // (Lake Mead review 4: the sheet carried with the plane drew white streaks through the fuselage) the bursts stay behind it
   return [{ p: Lk(PX, 0, HIT_Z - 2), yaw: Math.PI, k: (f - f0) / 30, r: 9, h: 11 }, { p: Lk(PX, 0, c.z), yaw: 0, k: -1, r: 1, h: 1 }, { p: Lk(PX, 0, crash(f1).z - 4), yaw: Math.PI, k: (f - f1) / 30, r: 8, h: 8 }]; };
+/** the splash collar's strength: up within a few frames of each touch-down, gone within a few frames of the skip, dying away
+ *  as the plane slows (Lake Mead recheck 5: no collar, only a thin white line where the belly met the water) */
+const collarAt = (f: number) => { const dt = (f - HIT_F()) / FPS; if (dt < 0) return 0; const v = speedAt(f) / V_PLANE, sp = Math.min(1, 2 * v);
+  const a = dt < 0.9 ? Math.min(1, dt / 0.12) : dt <= 1.8 ? Math.max(0, 1 - (dt - 0.9) / 0.12) : Math.min(1, (dt - 1.8) / 0.12); return a * sp; };
 /** foam round each torn-off engine once it is down in the water */
 const splashAt = (f: number): St3["splash"] => looseAt(f).map((e) => { const d = (f - TEAR_F()) / FPS + 0.3; return [e.p[0], e.p[2], 3.2 + 1.5 * clamp01(d), d < 0 ? 0 : clamp01(d * 4) * (1 - 0.4 * clamp01(d / 2))] as [number, number, number, number]; });
 const wakeAt = (f: number): St3["wake"] => { const d = f - HIT_F(); if (d < 0) return undefined; const c = crash(f); return { a: [PX, HIT_Z - 4], b: [PX, c.z - 10], w: 13, s: 1, fresh: clamp01(1 - d / 90) }; };
@@ -285,7 +291,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   glass: (s, f) => { const u = u01(s, f), z = -330 + V_PLANE * t(f - s.a), q = fly(z, 4.2, 0, 0.01), c = planeAt(q);
     // from its right, a little ahead and above, low over the water: the bomber flying screen left, its mirror image under it in
     // the glassy water, the far shore and the hills on the horizon (Lake Mead review 3: from above, plane on blue read as sky)
-    return { light: "lake", dof: 0, focus: c, shadowR: 160, rip: 0.03, plane: q, mirror: 1, cam: { pos: add(c, 74 - 4 * u, -2.2, 30), look: add(c, 0, -4.2, 3), fov: 46, roll: 0.01 }, subjects: [["the bomber", c, 5]] }; }, // the camera just over the water: the mirror image sits right under the plane, its own shape turned over (Lake Mead review 4)
+    return { light: "lake", dof: 0, focus: c, shadowR: 160, rip: 0.03, plane: q, mirror: 2, cam: { pos: add(c, 74 - 4 * u, -2.2, 30), look: add(c, 0, -4.2, 3), fov: 46, roll: 0.01 }, subjects: [["the bomber", c, 5]] }; }, // the camera just over the water: the mirror image sits right under the plane, its own shape turned over (Lake Mead review 4)
   // ...and with the glare, they couldn't tell where the water was.: the crew's own view out of the glazed nose, low over the
   // lake (from the bombardier's place, so no dial is half in frame), and ahead the sun's glare blazing off the water so the water and the sky run together
   glare: (s, f) => { const u = u01(s, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 1.05, 1.35);
@@ -316,7 +322,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: it never touched the water; streaks ran through the fuselage) from abeam on its right, a little
     // ahead: the belly down in the water in a ragged collar of foam while it ploughs, the bursts thrown up behind it
     const wet = inWater(f);
-    return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: looseAt(f), rip: 0.3,
+    // (Lake Mead recheck 5: the burst where it came down after the skip stood alone behind the tail as a floating patch of
+    // streaks) no burst behind it here: the collar round the belly carries the spray
+    return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, spray: sprayAt(f)!.map((sp, i) => i === 2 ? { ...sp, k: -1 } : sp), wake: wakeAt(f), loose: looseAt(f), rip: 0.3, collar: collarAt(f),
       hull: wet ? { a: [PX, cz - 13.5], b: [PX, cz + 13], r: 1.3, s: 1 } : undefined,
       cam: kick({ pos: Lk(PX + 68, 8.5, cz + 15), look: Lk(PX - 2, 0.4, cz - 0.5), fov: 52, roll: -0.02 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
   // ...tore off three engines, and slid to a stop.: from high ahead of it on its right, the plane skiing toward us and slowing to
@@ -325,7 +333,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // from high over its right side, looking down (Lake Mead review 3: the same view as the hit a little further back): the plane
     // skiing screen left and slowing to a stop, the three torn-off engines thrown off and down into the water within a second,
     // lying half sunk in rings of foam
-    return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le, splash: splashAt(f),
+    return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: le, splash: splashAt(f), collar: collarAt(f),
       hull: { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.4, s: 0.9 },
       cam: kick({ pos: Lk(PX + 44, 76, cz - 5), look: Lk(PX + 11, 0, cz + 1), fov: 70, roll: 0.02 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8] as [string, V3, number])] }; },
   // All 5 men got into 2...: from high off the rafts, both rafts side by side on the water by the floating bomber, the five men
@@ -413,7 +421,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: the engine filled the frame under the caption and read as lying loose in front of the wing) from above
     // and behind the wing: the crusted wing running up from the bottom of the frame into the nacelle, the engine and its curled
     // prop above the captions
-    cam: mv(s, f, { pos: add(WR_ENG3, -3.6, 4.4, 6.6), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -4.1, 4.7, 7.3), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: -0.02 }),
+    // (Lake Mead recheck 5: the wing behind the engine was further off and seen edge-on, so its shells read as fine gravel next
+    // to the engine's) from almost straight above: the nacelle lying on the wing's top, both the same distance from the lens,
+    // so the shells on the wing and on the engine are the same size on screen
+    cam: mv(s, f, { pos: add(WR_ENG3, 0.3, 6.4, -4.6), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: 0.03 }, { pos: add(WR_ENG3, 0.1, 6.8, -4.9), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -425,8 +436,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
   // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
-  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0,
-    cam: mv(s, f, { pos: Lk(ST.x + 96, ST.y + 44, ST.z + 3), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 46, roll: 0.03 }, { pos: Lk(ST.x + 93, ST.y + 43, ST.z + 2), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 50, roll: -0.02 }),
+  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0, townWhole: true,
+    cam: mv(s, f, { pos: Lk(ST.x + 118, ST.y + 54, ST.z + 4), look: Lk(ST.x - 32, ST.y - 18, ST.z + 1), fov: 48, roll: 0.03 }, { pos: Lk(ST.x + 115, ST.y + 53, ST.z + 3), look: Lk(ST.x - 32, ST.y - 18, ST.z + 1), fov: 51, roll: -0.02 }), // (Lake Mead recheck 5: walls cut by the edges) further back, centred on the cluster: every foundation whole
     subjects: [["the ruins", add(gL(ST.x - 3, ST.z + 4), 0, 0.6, 0), 2]] }),
   // ...St. Thomas.: the Park Service sign among the foundations, from low, above the captions
   thomas: (s, f) => { const u = u01(s, f), RG = gL(ST.x - 34.35, ST.z - 16.4), hand = add(SIGN, -0.07, -0.12, 1.22);

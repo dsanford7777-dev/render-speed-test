@@ -306,7 +306,7 @@ export function buildLake(): LakeSet {
   const town = new THREE.Group(); G.add(town);
   { const b = new Batch(), conc = M("lmConc", "#cfc8b8", { flatShading: true }), conc2 = M("lmConc2", "#b8b0a0", { flatShading: true });
     // a foundation: a rectangle of walls 0.35 m thick, its top broken to different heights along each side
-    const found = (cx: number, cz: number, w: number, d: number, h: number, seed: number, ry: number) => { const ground = (x: number, z: number) => lakeY(x, z);
+    const found = (cx: number, cz: number, w: number, d: number, h: number, seed: number, ry: number) => { const ground = (x: number, z: number) => lakeY(x, z); FOUNDS.push([cx, cz, w, d, h, ry]);
       const segs: [number, number, number, number][] = [[-w / 2, -d / 2, w / 2, -d / 2], [w / 2, -d / 2, w / 2, d / 2], [w / 2, d / 2, -w / 2, d / 2], [-w / 2, d / 2, -w / 2, -d / 2]];
       const c = Math.cos(ry), s = Math.sin(ry);
       segs.forEach(([ax, az, bx, bz], si) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / 1.6));
@@ -370,6 +370,9 @@ export function buildLake(): LakeSet {
       // runs on down into the floor, and a sill rail runs along the floor's edge where they land
       for (const th of [-2.35, -1.75, -1.15, -0.55, 0, 0.55, 1.15, 1.75, 2.35]) S.add(tube(Array.from({ length: 25 }, (_, i) => dome(th, -1.2 + (DL - 0.05 + 1.2) * i / 24)), 0.028));
       for (const z of [-1.15, -0.2, 0.75, 1.55, 2.25, 2.75]) S.add(tube(Array.from({ length: 31 }, (_, i) => dome(-2.45 + 4.9 * i / 30, z)), 0.034));
+      // the nose rim (Lake Mead recheck 5: the ribs ran on past the last ring toward the tip and ended in mid-air in the glare):
+      // a closed frame ring round the flat optical panel at the very tip, every rib ends on it
+      { const zt = DL - 0.05, rt = rz(zt); S.add(tube(Array.from({ length: 41 }, (_, i) => V(rt * Math.sin(i / 40 * Math.PI * 2), DY + rt * Math.cos(i / 40 * Math.PI * 2), zt)), 0.04)); }
       for (const sx of [-1, 1]) S.add(tube(Array.from({ length: 25 }, (_, i) => { const z = -1.2 + (DL - 0.1 + 1.2) * i / 24, r = rz(z), th = Math.acos(Math.max(-1, Math.min(1, (0.02 - DY) / Math.max(r, 0.2)))); return V(sx * r * Math.sin(th), 0.02, z); }), 0.04)); }
     // the two seats (pilot on +x, co-pilot on -x), each with a back, and a control wheel on a column in front of each
     for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat)); // cushion at the side-on figure's hip (0.35 m)
@@ -418,6 +421,30 @@ export function buildLake(): LakeSet {
   void midX; void loft;
   return { group: G, water, waterMesh, skies, rafts, launch: ln, sonar: sb, cabin, cabShell: cabShell!, console: consoleG!, town, alt: alt!, spray, stool: stool! };
 }
+/** every St. Thomas foundation's footprint [cx, cz, w, d, h, ry] (world x, z of the lake set before its offset), for the
+ *  framing check (Lake Mead recheck 5: wall pieces cut by the frame's left and right edges) */
+export const FOUNDS: [number, number, number, number, number, number][] = [];
+/** the splash collar round a hull ploughing the water (Lake Mead recheck 5: only a thin white line where the belly met the
+ *  water): a ragged band of thrown water hugging the belly at the waterline, both sides and round the front of the contact,
+ *  its strands rising and thrown back. One strip of N loop points x 2 rows; the world fills in its points every frame. */
+export const buildCollar = (N = 97) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(N * 2 * 2), 2)); const ix: number[] = [];
+  for (let i = 0; i < N - 1; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; ix.push(a, c, b, b, c, d); } g.setIndex(ix);
+  const tx = collarTex(); tx.wrapS = THREE.RepeatWrapping;
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: new THREE.Color(0.96, 0.98, 1.0), fog: true }));
+  m.frustumCulled = false; m.layers.set(NOINK); m.renderOrder = 3; m.visible = false; return m; };
+/** the collar's water: a dense white band of foam at the waterline with a ragged top, strands and droplets thrown up out of
+ *  it, drawn wrapped round the canvas's side edges so it repeats round the hull with no seam */
+const collarTex = () => { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d")!;
+  g.clearRect(0, 0, 512, 256); let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const band = (x: number) => 256 - (70 + 16 * Math.sin(x / 512 * Math.PI * 2 * 3) + 10 * Math.sin(x / 512 * Math.PI * 2 * 7 + 1.3) + 6 * Math.sin(x / 512 * Math.PI * 2 * 13 + 0.4));
+  g.fillStyle = "rgba(255,255,255,0.95)"; g.beginPath(); g.moveTo(0, 256); for (let x = 0; x <= 512; x += 4) g.lineTo(x, band(x)); g.lineTo(512, 256); g.closePath(); g.fill();
+  for (let i = 0; i < 260; i++) { const x0 = r() * 512, w = 2.5 + r() * 6, h = 40 + r() * 150, a = 0.45 + 0.45 * r(), lean = (r() - 0.5) * 26;
+    for (const dx of [-512, 0, 512]) { const x = x0 + dx; if (x < -40 || x > 552) continue; const b = band(Math.min(511, Math.max(0, x))) + 6;
+      const gr = g.createLinearGradient(0, b, 0, b - h); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.75, `rgba(245,250,255,${a * 0.55})`); gr.addColorStop(1, "rgba(245,250,255,0)");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(x - w, b); g.quadraticCurveTo(x + lean * 0.4 - w * 0.3, b - h * 0.5, x + lean, b - h); g.quadraticCurveTo(x + lean * 0.4 + w * 0.3, b - h * 0.5, x + w, b); g.fill(); } }
+  for (let i = 0; i < 160; i++) { const x = r() * 512, y = 20 + r() * 170, rad = 1.5 + r() * 3.5; g.fillStyle = `rgba(255,255,255,${0.4 + 0.5 * r()})`; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 /** streaks of thrown water: long vertical strands, thick at the base, fraying and fading upward and at the sides */
 const sprayTex = () => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d")!;
   g.clearRect(0, 0, 512, 512);
