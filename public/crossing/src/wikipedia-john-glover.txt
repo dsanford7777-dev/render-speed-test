@@ -1,0 +1,166 @@
+{{Short description|American general (1732–1797)}}
+{{Other people|John Glover|John Glover (disambiguation){{!}}John Glover}}
+{{Use American English|date=September 2026}}
+{{Infobox officeholder
+| battles            = {{tree list}}
+*[[American Revolutionary War]]
+{{tree list/end}}
+| honorific_prefix   = 
+| name               = John Glover
+| office             = Member of the [[Massachusetts House of Representatives]]
+| image              = General John Glover Portrait.jpg
+| term_start         = 1788
+| term_end           = 1789
+| signature          = Appletons' Glover John signature.png
+| birth_date         = November 5, 1732
+| birth_place        = [[Salem, Massachusetts|Salem]], [[Massachusetts]]
+| death_date         = {{death date and age|1797|1|30|1732|11|5}}
+| death_place        = [[Marblehead, Massachusetts]]
+| resting_place      = [[Old Burial Hill (Marblehead, Massachusetts)|Old Burial Hill]]<br />Marblehead, Massachusetts
+| burial_place       = 
+| monuments          = 
+| occupation         = Fisherman, Merchant
+| allegiance         = [[United States]]
+| branch             = [[Continental Army]]
+| service_years      = 1775 - 1782
+| rank               = Brigadier General
+| commands           = [[14th Continental Regiment]]
+| known_for          = 
+| spouse             = {{plainlist|
+* Hannah Gale (m.1754)
+* Frances Hitchborn Fosdick (m.1781)
+}}
+| children           = 10
+}}
+
+'''John Glover''' (November 5, 1732 – January 30, 1797) was an American fisherman, merchant, politician, and military leader from [[Marblehead, Massachusetts]], who served as a [[brigadier general]] in the [[Continental Army]] during the [[American Revolutionary War]].<ref name="O'Donnell on Glover">{{cite journal |last1=O'Donnell |first1=Patrick |title=Glover and the "Indispensables" Save Washington's Army |journal=American Heritage Magazine |volume=69 |issue=2 |pages=6 |url=https://www.americanheritage.com/glover-and-indispensables-save-washingtons-army |access-date=10 October 2024}}</ref><ref name=":3">{{Cite book |last=Billias |first=George |title=General John Glover and his Marblehead Mariners |publisher=Henry Holt and Company |year=1960}}</ref> He is most famous in American history for his role in helping found what would become the [[United States Navy]],<ref>{{Cite web |last=Dowdell |first=Vincent |title=The Birth Of The American Navy |url=https://www.usni.org/magazines/proceedings/1955/november/birth-american-navy |website=U.S. Naval Institute}}</ref> along with his [[George Washington's crossing of the Delaware River|regiment rowing Washington across the Delaware]], the [[Battle of Long Island]], and leading one of the first integrated regiments in the American Revolution.<ref name=":5">{{Cite web |last=Landrigan |first=Leslie |date=2013-12-25 |title=The Red, Black and White Men of Glover's Regiment Take Washington Across the Delaware |url=https://newenglandhistoricalsociety.com/glovers-regiment-crosses-delaware/ |access-date= |website=New England Historical Society |language=en-US}}</ref>
+
+==Early life==
+Glover was born in [[Salem, Massachusetts]], the son of a house carpenter. When John was four years old, his father died. Shortly thereafter, his mother and three brothers moved to the neighboring town of Marblehead.<ref name="b17">Billias p.17</ref> As a young man, Glover became a [[cordwainer]] and rum trader and eventually a ship owner and international merchant.<ref name="b18">Billias p.18</ref> He married Hannah Gale in October 1754.<ref name="b21">Billias p.21</ref>
+
+Following the [[Boston Massacre]] in 1770, [[Committee of correspondence|Committees of Correspondence]] were formed. Marblehead elected Glover along with future revolutionists [[Elbridge Gerry]] and [[Azor Orne]] to committee posts.<ref name="b33">Billias p.33</ref> After the [[First Continental Congress]] passed the non-importation agreements sanctioning trade with the British, Glover was elected to enforce the embargo as a member of the committee of inspection.
+In 1773, there was a deadly [[smallpox]] outbreak in the town of Marblehead. John Glover along with [[Azor Orne]] and [[Elbridge Gerry]] petitioned the town of Marblehead for a hospital to be built on [[Children's Island|Cat Island]].<ref name=":4">{{Cite book |last=Roads |first=Samuel |title=History and Traditions of Marblehead |publisher=Messers N. Allen Lindsey & Co. |year=1897 |edition=3rd |location=Marblehead}}</ref> After the town voted against it out of suspicions, they took it upon themselves to privately build the hospital on the island after receiving permission from [[Salem, Massachusetts|Salem]].<ref name=":4" /> Known as the [[Essex Hospital]], it was successful in treating majority of the patients. However, many of Marblehead's citizens were still uneasy about it, forcing it to close, with a few locals eventually burning it down.<ref>{{Cite web |last=Harris |first=Gordon |date=2022-01-02 |title=The Marblehead smallpox riot, January 1774 |url=https://historicipswich.org/2022/01/01/marblehead-smallpox-riot/ |access-date= |website=Historic Ipswich |language=en}}</ref>
+
+==Military career==
+Glover was active in the militia for many years before the Revolution, with his earliest service dating back to 1759 when he was appointed as an officer in the local Marblehead militia company.<ref name="b60">Billias p.60</ref><ref name=":6">{{Cite web |last=Seelinger |first=Matthew |date=2026-05-22 |title=John Glover |url=https://armyhistory.org/john-glover/ |access-date=2026-09-29 |website=The Army Historical Foundation |language=en-US}}</ref> In 1775 he was elected lieutenant colonel of the [[14th Continental Regiment]] from Marblehead, and became commander of the unit after the death of Colonel [[Jeremiah Lee]] in April 1775.<ref name=":6" /><ref name=":7" />
+
+=== American Navy ===
+[[File:USSHannahModel.jpg|thumb|Model in the [[U.S. Navy Museum]]  of first Navy ship ''[[USS Hannah|Hannah]]'', owned by Glover and named for his wife.]]
+Glover marched his regiment to join the [[siege of Boston]] in June 1775. At Boston, General [[George Washington]] chartered Glover's schooner ''[[USS Hannah (1775)|Hannah]]'' to raid British supply vessels, the first of many [[privateer]]s or warship authorized by Washington. For this reason the ''Hannah'' has been occasionally called the first vessel of the [[Continental Navy]] or its later successor the [[United States Navy]].<ref>{{Cite web |title=John Glover |url=https://www.battlefields.org/learn/biographies/john-glover |access-date=2026-09-29 |website=American Battlefield Trust |language=en}}</ref>
+
+=== Leader of one of the first integrated American Regiments ===
+The Marblehead militia or "Glover's Regiment" became the [[14th Continental Regiment]]. John Glover was able to raise a regiment of 500 men composed of both his militia and Marblehead mariners, and termed by Washington as soldiers “bred to the sea.”<ref name=":0">{{Cite web |title=John Glover: Sailor, Soldier, Patriot (U.S. National Park Service) |url=https://www.nps.gov/articles/000/john-glover-sailor-soldier-patriot.htm |access-date= |website=www.nps.gov |language=en}}</ref> This regiment became known as the "amphibious regiment" for their vital nautical skills. It was composed almost entirely of seamen, mariners and fishermen.<ref>{{Cite Appletons'|wstitle=Glover, John|year=1900}}</ref> Many of these men of were Native Americans, African-Americans, and Spanish forming the first integrated units in the new [[United States Armed Forces|American military]].<ref name=":5" />  The regiment's muster rolls listed one-third of the men as dark complexioned. A Pennsylvania general was shocked by the “number of negroes” treated as equals in Glover's Regiment.<ref>{{Cite book |last=Tucker |first=Phillip Thomas |title=George Washington's surprise attack : a new look at the battle that decided the fate of America |date=2016 |isbn=978-1-5107-1973-6 |location=New York, NY |oclc=969381161}}</ref>  Most of the regiment lived in Marblehead, and came together before the war, fishing in the Grand Banks. At sea, everyone worked toward a common goal, and an individual's background did not matter, a philosophy carried over to the regiment.<ref name=":5" />
+
+=== Battle of Long Island ===
+After Washington lost the [[Battle of Long Island]] (aka [[Battle of Brooklyn]]) in August 1776, Glover's Marbleheaders evacuated the army across the [[East River (New York)|East River]] to [[Manhattan Island]] in a surprise nighttime operation, saving them from being entrapped in their fortified trenches on [[Brooklyn Heights]].<ref>{{Cite web|url=http://www.newenglandhistoricalsociety.com/glovers-regiment-crosses-delaware/|title=Glover's Regiment Crossing Delaware|date=25 December 2013 }}</ref> In subsequent actions of the [[New York and New Jersey campaign|New York campaign]] the regiment fought well against the British at the battles of [[Battle of Kip's Bay|Kip's Bay]] and [[Battle of Pell's Point|Pell's Point]].
+
+=== Battle of Pell's Point ===
+{{Main|Battle of Pell's Point}}
+On October 14, 1776, Washington ordered the 14th and three other Massachusetts Regiments, placed under Glover's temporary command, to [[Eastchester (town), New York|Eastchester]] to guard against a potential enemy landing at [[Rodman's Neck|Pell's Point]].<ref name=":7">{{Cite web |title=John Glover|url=https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/john-glover|access-date=|website=George Washington's Mount Vernon|language=en}}</ref><ref>{{Cite web |title=A Hero of 1776 - Saint Paul's Church National Historic Site|url=https://www.nps.gov/sapa/planyourvisit/overlooked-hero_a-hero-of-1776.htm|access-date=|website=National Park Service|language=en}}</ref> On October 18, 1776, General Howe landed 4,000 men at Pell's Point to cut off Washington's escape from New York City. Col. John Glover and 750 soldiers of his small brigade were there to stop this from happening. Without a superior officer to direct his actions, Glover took command and positioned his men behind stone walls on both sides of the road. Glover's men inflicted heavy casualties on the Hessian soldiers, firing from behind concealed positions. As the Hessians advanced, Glover's troops would fall back, leapfrogging past the next group who would, in turn, begin firing. The result was an unrelenting field of fire from which the Hessians had little protection, leaving them little choice but to retreat and regroup. Glover's temporary brigade was able to delay the British advance long enough for Washington to complete his evacuation of New York.<ref>{{Cite web |last=Dacus|first=Jeff|date=June 12, 2018|title=Pell's Point: John Glover Saves Washington's Army|url=https://allthingsliberty.com/2018/06/pells-point-john-glover-saves-washingtons-army/|access-date=|website=Journal of the American Revolution|language=en-US}}</ref>
+
+=== Battle of Trenton ===
+[[File:Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg|thumb|John Glover's regiment rowed George Washington's troops across the Delaware leading to a victory at the Battle of Trenton]]
+The last action of the regiment was its most famous: ferrying Washington's army on confiscated river coal ore boats from upstream [[George Washington's crossing of the Delaware River|across the Delaware River]] at night for a surprise attack on [[Hessian (soldier)|Hessian forces]] at the [[Battle of Trenton]] in [[New Jersey]] on the morning of December 26, 1776.
+
+=== Saratoga campaign ===
+After Trenton, Glover went home to tend to his sick wife and look to business affairs. He turned down a promotion to brigadier general in February 1777, but rejoined the war and accepted the promotion after a personal appeal from General Washington.  As commander of a brigade made up of four Massachusetts regiments, he served in the successful [[Saratoga campaign]] with [[Philip Schuyler|General Schuyler]] along the [[Hudson River]] in the summer and fall of 1777. He would later join the attack on the British encampment with [[Horatio Gates|General Gates]], leading to the surrender and capture of 5,791 troops under the command of General [[John Burgoyne]].<ref name=":4" /> General Glover was assigned to escort the prisoners back to [[Cambridge, Massachusetts|Cambridge, MA]], where his regiment was greeted all the way back with victorious cheers by spectators along the road.<ref name=":4" />
+
+=== West Point and Battle of Rhode Island ===
+In the winter of 1778, his brigade joined Washington's encampment at [[Valley Forge]]. In June of that year, Washington assigned him the command of [[Fort Clinton (West Point)|Fort Arnold]], at [[United States Military Academy|West Point]], where he surpervised the construction of the forts and redoubts in the area.<ref name=":4" />  In the following years he would take part in [[Battle of Rhode Island]], where he was able to muster two entire companies in Boston and Salem, with the majority of the volunteers from Marblehead to help reinforce the effort to take back Rhode Island.<ref name=":4" /> For the remainder of  the war, he was stationed back along the Hudson River at [[United States Military Academy|West Point]], guarding against British moves up the river from New York City.
+
+=== Retirement from military service ===
+After Cornwallis' surrender at Yorktown in October 1781, it would take two years for a peace treaty to be signed, so the army was not yet disbanded. During this time, General Glover was ordered to Massachusetts to take charge and muster recruits. In July 1782, General John Glover retired from the army, due to his failing health and was placed on the half-pay established by a resolution of Congress.<ref name=":4" />
+
+==Later life==
+Hannah, Glover's first wife, died in 1778. He married again, in 1781, to widow Frances (Hitchborn) Fosdick, a relative of [[Paul Revere]].<ref>{{Cite web |title=The Hitchborn Family - Paul Revere's Ride |url=https://erenow.org/modern/paulreveresridedavidhackett/20.php |access-date= |website=erenow.org |language=en}}</ref> John Glover moved to the [[General Glover Farmhouse|Glover Farm]] in 1782, on the current day border of [[Marblehead, Massachusetts|Marblehead]], [[Salem, Massachusetts|Salem]] and [[Swampscott, Massachusetts|Swampscott]]. He had purchased  it the year before in 1781 from the state, that had confiscated the property from a [[Loyalist (American Revolution)|British loyalist]].<ref name=":1">{{Cite web |title=Marblehead Magazine Timeline |url=https://www.legendinc.com/Pages/MarbleheadNet/MM/Articles/Timeline.html}}</ref> In 1784, the [[Marquis de Lafayette]] visited Glover, who fought with him in the American Revolution during which they "had shared the hardships and victories of the battlefield as well as the friendship of Gen. George Washington."<ref>{{Cite web |last=Peterson |first=Pam |title=Lafayette's first visit to Marblehead |url=https://www.wickedlocal.com/story/marblehead-reporter/2015/04/03/lafayette-x2019-s-first-visit/34841283007/ |access-date= |website=Wicked Local |language=en-US}}</ref>
+
+=== Political career ===
+Glover served in local offices including six terms as a town selectman, delegate to the state convention that ratified the [[Constitution of the United States|U.S. Constitution]] (1788), and two-term member of the [[Massachusetts House of Representatives]] (1788–1789). During his 1789 tour of the United States, [[George Washington|President George Washington]] made a detour to see Glover and thank the residents of [[Marblehead, Massachusetts|Marblehead]] for their service during the war.<ref>{{Cite web |title=Founders Online: From George Washington to the Citizens of Marblehead |url=http://founders.archives.gov/documents/Washington/05-04-02-0191 |access-date= |website=founders.archives.gov |language=en}}</ref>
+
+== Death ==
+Glover died on January 30, 1797, after contracting [[hepatitis]]. He was buried in a brick tomb on Marblehead's [[Old Burial Hill (Marblehead, Massachusetts)|Old Burial Hill]].<ref name="b200">Billias p.200</ref>  His death is now commemorated annually by [http://www.gloversregiment.org/index.php Glover's Regiment], with a memorial lantern procession to his tomb and a three-volley gun salute.<ref name=":2" /><ref>{{Cite web |title=Glover's Marblehead Regiment 1 {{!}} Old Burial Hill |url=http://www.oldburialhill.org/regiment/regiment_01.html |access-date= |website=www.oldburialhill.org}}</ref>
+
+== Historic residences ==
+[[File:John Glover House.JPG|thumb|[[General John Glover House|John Glover House]], in [[Marblehead, Massachusetts|Marblehead, MA]], built in 1762 and a National Historic Landmark]]
+Glover and his family lived in house he built in 1762, now known as the [[General John Glover House|John Glover House]], a [[National Historic Landmark]]. The [[General Glover Farmhouse]], originally built in what was then [[Salem, Massachusetts|Salem]], and now in [[Swampscott, Massachusetts|Swampscott]], was also built in the 1700s, and it is where Glover lived beginning in 1782 after retiring from the military, until his death in 1797. The house stands today but was threatened by demolition in 2025,<ref>{{Cite web |last=Pauls |first=Emily |date=2023-02-15 |title=New housing coming to Vinnin Square |url=https://marbleheadweeklynews.com/new-housing-coming-to-vinnin-square/ |access-date= |website=Marblehead Weekly News |language=en-US}}</ref><ref>{{Cite web |last=Pierce |first=Benjamin |date=2023-09-13 |title=Towns unite in attempt to preserve Glover Farmhouse |url=https://marbleheadweeklynews.com/towns-unite-in-attempt-to-preserve-glover-farmhouse/ |access-date= |website=Marblehead Weekly News |language=en-US}}</ref> resulting in a preservation effort [https://www.savetheglover.org/ Save the Glover] to prevent the loss of Glover's final home.<ref>{{Cite web |last=Borghi |first=Brianna |date=2023-11-28 |title=Group hopes to save 250-year-old farmhouse with link to Revolutionary War general |url=https://www.wcvb.com/article/swampscott-historic-building-facing-demolition/45957975 |access-date= |website=WCVB |language=en}}</ref><ref>{{Cite web |last=Sager |first=Monica |date=2025-10-17 |title=Public Outcry Grows as General Glover's Historic Home Faces Threat of Demolition |url=https://swampscotttides.org/news/public-outcry-grows-as-general-glovers-historic-home-faces-threat-of-demolition/ |access-date= |website=Swampscott Tides |language=en}}</ref>
+[[File:General Glover Farmhouse.jpg|thumb|[[General Glover Farmhouse|General Glover's Farmhouse]] and final home in [[Swampscott, Massachusetts|Swampscott, MA]]]]
+
+==Monuments and legacy==
+
+=== Monuments and sites ===
+* [[Statue of John Glover]] on [[Commonwealth Avenue, Boston|Commonwealth Avenue]] in [[Boston]].<ref>{{Cite web |title=Smithsonian American Art Museum, General John Glover, (sculpture). |url=https://siris-artinventories.si.edu/ipac20/ipac.jsp?&profile=ariall&source=~!siartinventories&uri=full=3100001~!18011~!0#focus |access-date= |website=siris-artinventories.si.edu}}</ref>
+* The [[General John Glover House]] is located in [[Marblehead, Massachusetts|Marblehead, MA]]
+* [[General Glover Farmhouse|General Glover House & Farm]] in [[Swampscott, Massachusetts|Swampscott, MA]]
+* Glover's Brigade Monument,  [[Valley Forge National Historical Park]]<ref>{{Cite web |title=Glover's Brigade Monument (U.S. National Park Service) |url=https://www.nps.gov/places/glovers-brigade-monument.htm |access-date= |website=National Park Service |language=en}}</ref>
+* [https://www.nycgovparks.org/parks/pelham-bay-park/monuments/590 Glover's Rock] in [[Pelham Bay Park]], is a memorial to his leadership in the [[Battle of Pell's Point]].<ref>{{cite book |last=McNamara |first=John |author-link= |url= |title=''History in Asphalt'' |date=1991 |publisher=Harbor Hill Books |isbn=0-941980-15-4 |location=Harrison, NY |page=113}}</ref>
+* Brookland Ferry Landing Memorial, in [[Brooklyn|Brooklyn, NY]], commemorating the evacuation of Long Island and recognizing Glover's contribution.<ref>{{Cite web |title=Permanent Art and Monuments : NYC Parks |url=https://www.nycgovparks.org/art-and-antiquities/permanent-art-and-monuments/info?monId=165 |access-date= |website=www.nycgovparks.org}}</ref>
+* Commemorated at [[Saint Paul's Church National Historic Site|St. Paul's Church National Historic Site]], NY<ref>{{Cite web |title=St. Paul's Church National Historic Site |url=http://npshistory.com/publications/sapa/index.htm |access-date= |website=npshistory.com}}</ref>
+
+=== Namesake ===
+* The frigate {{USS|Glover|FF-1098}} was named for him, and sponsored by Mrs. William S. Pederson Sr., and Mrs. Claude V. Signer, his great-great-great-granddaughters.
+* [[Glover, Vermont]]: On November 20, 1783, he was awarded the charter for the town of Glover, Vermont, as its prime proprietor, in honor of his service.<ref>Gazetteer of Lamoille and Orleans Counties, VT.; 1883-1884, Compiled and Published by Hamilton Child; May 1887</ref>
+* [[Glover School]] in Marblehead was named after him, located down the street from his final home.
+* [[Fort Glover]] in Marblehead, originally built for the Revolutionary War as the Huit's Head Battery, was named for him when rebuilt in the [[American Civil War|Civil War]].<ref>{{cite book |last=Roberts |first=Robert B. |title=Encyclopedia of Historic Forts: The Military, Pioneer, and Trading Posts of the United States |publisher=Macmillan |year=1988 |isbn=0-02-926880-X |location=New York |page=400}}</ref>
+
+<gallery widths="200" heights="200">
+File:John Glover statue - Boston, MA.jpg|[[Statue of John Glover|Statue of Glover]] on [[Commonwealth Avenue, Boston]] by [[Martin Milmore]] (1875)
+File:John Glover statue Boston.jpg|Inscription on [[Statue of John Glover|Statue of Glover]] on [[Commonwealth Avenue, Boston]]
+File:USS Glover (FF-1098) underway at sea on 1 June 1982 (6349647).jpg|The frigate {{USS|Glover|FF-1098}}, named in honor of General John Glover
+File:Glover School.jpg|The original Glover School (1916) in Marblehead, MA
+</gallery>
+
+== Glover's Regiment ==
+[[File:GeneralGlovergrave.jpg|thumb|Glover's Tomb at [[Old Burial Hill (Marblehead, Massachusetts)|Old Burial Hill]], [[Marblehead, Massachusetts|Marblehead]] during Glover's Marblehead Regiment annual commemoration memorial march<ref>{{Cite web |title=14th Continental Glover's Marblehead Regiment |url=http://www.gloversregiment.org/ |access-date= |publisher=www.gloversregiment.org}}</ref>]]
+In honor of General Glover's legacy, founded for the bicentennial, and continued to this day, [https://www.gloversregiment.org Glover's Marblehead Regiment], a dedicated group of re-enactors take part in special events throughout the year commemorating the achievements of Glover and his regiment.<ref name=":2">{{Cite web|url=http://www.gloversregiment.org/index.php|title=Glover's Regiment}}</ref>
+
+== Paintings and portraits ==
+[[File:General Glover USS Glover Portrait.jpg|thumb|Portrait of General John Glover commissioned for naval vessel [[USS Glover|USS ''Glover'']]]]
+
+* ''[[The Capture of the Hessians at Trenton, December 26, 1776]]'', depicting Glover 2nd from the right, by [[John Trumbull]].<ref>{{Cite web |title=The Capture of the Hessians at Trenton, December 26, 1776 |url=https://artgallery.yale.edu/collections/objects/90 |website=Yale University Art Gallery}}</ref>
+* Brigadier General Glover, sketch portrait, by [[John Trumbull]], 1794, [[Yale University Art Gallery]] in [[New Haven, Connecticut]]<ref>{{Cite web |title=Brigadier General John Glover, by John Trumbull (American, 1756–1843) |url=https://artgallery.yale.edu/collections/objects/147420 |access-date= |website=Yale University Art Gallery |language=en}}</ref>
+* ''[[Surrender of General Burgoyne]]'', oil painting, by [[John Trumbull]], 1821, [[United States Capitol rotunda|United States Capitol Rotunda]] in [[Washington, D.C.]]
+* ''[[The Capture of the Hessians at Trenton, December 26, 1776]],'' oil painting, by [[John Trumbull]], 1828, [[Yale University Art Gallery]] in [[New Haven, Connecticut]]
+* ''General John Glover,'' oil on canvas, by Henry Sutton, 1964, [[Abbot Hall (Marblehead, Massachusetts)|Abbot Hall]], [http://marbleheadhistory.org/Mhead1629/wp-content/uploads/2019/10/Town-owned-artwork-booklet-2019-09-09.pdf Marblehead, MA]
+* ''General John Glover'', oil painting, by Anthony Ayres Iarrobino, 1965, originally commissioned for [[USS Glover]], given to town when ship was decommissioned, at [[Abbot Hall (Marblehead, Massachusetts)|Abbot Hall]], [[Marblehead, Massachusetts|Marblehead, MA]]<ref>{{Cite web |title=Abbot Hall Art – Marblehead Historical Commission |url=https://marbleheadhistory.org/abbot-hall-art/ |access-date= |language=en-US}}</ref>
+* ''The Battle of Pell’s Point'', depicting Glover and his men fending off the British. Mural by James Monroe Hewlett, in the Veteran's Memorial Hall, [[Bronx County Courthouse]], [[New York City]]<ref>{{Cite web |title=The Battle of Pell's Point (U.S. National Park Service) |url=https://www.nps.gov/articles/000/the-battle-of-pell-s-point.htm |access-date= |website=Saint Paul's Church National Historic Site |language=en}}</ref>
+
+== Books and literature ==
+* ''A Memoir of General John Glover, of Marblehead'' by William P. Upham (1863)
+* ''History and Traditions of Marblehead'' by Samuel Roads (1880)
+* ''Gen. John Glover and his Marblehead regiment in the Revolutionary War : A paper read before the Marblehead Historical Society,'' by Nathan P. Sanborn (1903)
+* ''Glover's Marblehead Regiment'', Frank Augustine Gardner, (1908)
+* ''General John Glover and His Marblehead Mariners,'' by George Bilias (1960)
+* ''Washington's Savior: General John Glover and the American Revolution: General John Glover and the American Revolution,'' by Richard A. Brayall (2013)
+* ''George Washington's surprise attack : a new look at the battle that decided the fate of America,'' Thomas Tucker, (2013)
+* ''The Indispensables: The Diverse Soldier-Mariners Who Shaped the Country, Formed the Navy, and Rowed Washington Across the Delaware,'' by Patrick K. O'Donnell (2021)
+* ''Saving Washington's Army: The Brilliant Last Stand of General John Glover at the Battle of Pell's Point, New York, October 18, 1776'', by Phillip Thomas Tucker (2022)
+* ''Washington's Hero: General John Glover'', by Frank Westcott (2024)
+
+==Popular culture==
+In the 2000 television movie [[The Crossing (2000 film)|''The Crossing'']], the part of Glover is a pivotal character, and played by [[Sebastian Roché]].<ref>{{YouTube|leYzKP1g6lU}}, ''The Crossing'', opening credits, retrieved January 3, 2018</ref>
+
+==Notes==
+{{reflist}}
+
+==References==
+* {{cite book|last=Billias|first=George Athan|title=General John Glover and his Marblehead Mariners|url=https://archive.org/details/generaljohnglove0000bill|url-access=registration|location=New York|publisher=Holt, Rinehart and Winston|year=1960}}
+* Fowler, William M. "Glover, John". ''[[American National Biography Online]]'', February 2000.
+* [https://archive.org/details/genjohngloverhis00sanb/page/n6/mode/2up/search/%22Nicholas+Broughton%22+Hancock?q=%22Nicholas+Broughton%22+Hancock General John Glover and His Marblehead Mariners by George Bilias. 1903]
+* [https://archive.org/details/gloversmarblehea00gard/page/8/mode/1up?q=essex Glover's Regiment. 1908]
+
+{{Authority control}}
+
+{{DEFAULTSORT:Glover, John}}
+[[Category:1732 births]]
+[[Category:1797 deaths]]
+[[Category:Sailors from Massachusetts]]
+[[Category:American privateers]]
+[[Category:Merchants from colonial Massachusetts]]
+[[Category:18th-century American merchants]]
+[[Category:Continental Army generals]]
+[[Category:Continental Army officers from Massachusetts]]
+[[Category:Continental Navy personnel]]
+[[Category:Deaths from hepatitis]]
+[[Category:Glover, Vermont]]
+[[Category:People from Marblehead, Massachusetts]]
+[[Category:American fishermen]]

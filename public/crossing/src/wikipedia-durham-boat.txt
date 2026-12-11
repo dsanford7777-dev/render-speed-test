@@ -1,0 +1,158 @@
+{{Short description|Wooden, flat-bottomed, double-ended freight boat}}
+{{Infobox ship
+|section1={{Infobox ship/image
+ |image=Delaware River Scenic Byway - Annual Christmas Crossing Reenactment - NARA - 7718017.jpg
+ |image_caption=A December 25, 2007 photo of Durham boats used in reenactment of [[George Washington's crossing of the Delaware River|George Washington's crossing]] of the [[Delaware River]] on December 25 and 26, 1776
+ }}
+
+|section2={{Infobox ship/class overview
+ |name=
+ |builders=various
+ |operators=commercial freight haulers
+ |class_before=
+ |class_after=
+ |subclasses=
+ |cost=
+ |built_range=
+ |in_service_range= c. 1750 - c. 1830  
+ |in_commission_range=  
+ |total_ships_building= 
+ |total_ships_planned=
+ |total_ships_completed=
+ |total_ships_canceled=
+ |total_ships_active=
+ |total_ships_laid_up=
+ |total_ships_lost=
+ |total_ships_retired=
+ |total_ships_preserved=
+ }}
+
+|section3={{Infobox ship/characteristics
+ |hide_header=
+ |header_caption= 
+ |class=
+ |type=Durham boat
+ |tonnage=
+ |displacement=
+ |tons_burthen=
+ |length={{convert|40|ft|m|abbr=on}} to {{convert|60|ft|m|abbr=on}}
+ |beam={{convert|8|ft|m|abbr=on}} 
+ |height=
+ |draught=up to {{convert|2|ft|m|abbr=on}} when loaded
+ |draft=
+ |depth=
+ |hold_depth=
+ |decks=
+ |deck_clearance=
+ |ramps=
+ |ice_class=
+ |power=
+ |propulsion=[[setting pole]]s, oars or sails
+ |sail_plan=
+ |speed=varied
+ |range=
+ |endurance=
+ |test_depth=
+ |boats=
+ |capacity=12 to 18 [[ton]]s while traveling downstream and two tons while traveling upstream
+ |troops=
+ |complement=two to four crew, plus steersman
+ |crew=
+ |time_to_activate=
+ |sensors=
+ |EW=
+ |armament=none
+ |armour=
+ |armor=
+ |aircraft=
+ |aircraft_facilities=
+ |notes=built to ferry freight on interior waterways of North America during the eighteenth and nineteenth centuries
+ }}
+}}
+
+The '''Durham boat''' was a large wooden, flat-bottomed, double-ended freight [[boat]] used on interior waterways in [[North America]] beginning in the middle of the 18th century. They were replaced by larger, more efficient canal boats during the canal era beginning with the opening of the [[Erie Canal]] in 1825. 
+
+The Durham name became associated with this boat type due to their use by Durham Ironworks, based in [[Durham Township, Pennsylvania]], which used them to haul freight on the [[Delaware River]].<ref name=DTHS /> They are also noted for their use in [[George Washington's crossing of the Delaware River]] on December 25 and 26, 1776 during the [[American Revolutionary War]].
+
+== Construction==
+Durham boats were flat-bottomed and double-ended, much like large [[bateau]] in both construction and appearance. Beyond that, very little is known of construction details. No plans exist and likely they were not used. No extant remains have been found and very little written description exists. It is believed that they were built with heavy stems at bow and stern and a series of frames amidships, likely from natural oak crooks when available, and planked with sawn boards, likely pine although builders would have used whatever material was available.
+
+These boats would have varied from place to place, from builder to builder and also evolved over time, however in general, they were {{convert|40|ft|m|sing=off}} to {{convert|60|ft|m|sing=off}} long and {{convert|8|ft|m|sing=off}} wide. The bottoms were planked and flat, without a keel, but possibly with a larger “keel-plank” in the center. The sides were vertical and parallel, tapering to sharp at either end. Unlike the bateau, they were decked at both ends and had cleated walking boards along either side. They would have been fitted with a long “sweep” or steering oar and one mast which usually held two square sails.<ref name=DTHS>{{cite web |url=https://durhamhistoricalsociety.org/durham-history/the-durham-boat/ |title=History of the Durham Boat |publisher=Durham Township Historical Society }}</ref>
+
+== Historic use on the Delaware River ==
+The Durham boat "...was the sole means of moving commodities in both directions on the river between [[Philadelphia]] and points above tide. This boat was well known on the [[Delaware River|Delaware]] or more than a century...even after the building of the canals, it was used on them as well as on the river to a considerable extent."
+<ref>{{cite book |last = Anderson |first = J. A. |title = Navigation of the Upper Delaware |year = 1913 |pages=16 |publisher = McCrellish & Quigley |location = Trenton, NJ }}</ref>
+They are also noted for their use in [[George Washington's crossing of the Delaware River]] during the [[American Revolution]].<ref>{{cite book |last = Ward |first = Christopher |title = The War of the Revolution |year = 1952 |pages=293–294 |publisher = Konecky & Konecky |location = Old Saybrook, CT |isbn = 1-56852-613-X}}</ref>
+
+"They were used as early as 1758, by John Van Campen, for the transportation of flour to Philadelphia, manufactured from wheat grown in the [[Minisink]]."<ref>{{cite book |title=The Delaware Water Gap: Its Scenery, Its Legends and Early History |first=Luke Wills |last=Brodhead |publisher=Sherman & Company, printers |year=1870 |page=[https://archive.org/details/delawarewaterga01brodgoog/page/n316 264] |url=https://archive.org/details/delawarewaterga01brodgoog}} This book contains a short chapter on Durham boats, which were in use until the completion of the Delaware division of the Pennsylvania Canal.</ref>
+
+The sides of the Delaware River Durhams were vertical with a slight curvature to meet a similar curvature of the bottom which was otherwise flat. The sides were straight and parallel until they began to curve to the stem and stern posts, about twelve or fourteen feet from the ends, where the decks began, the rest of the boat being open.
+
+The usual length was {{convert|60|ft}} although shorter boats were built and in some cases, the length was extended to {{convert|66|ft}} with sometimes a foot or two added to the normal {{convert|8|ft}} width. The usual depth was {{convert|42|in|cm}} with an additional {{convert|10|in|cm}} of height at the ends. The boats were shallow draft, {{convert|3.5|to|5|in|cm|0}} empty and {{convert|28|in|cm|-1}} loaded. They normally carried from 15 to 18 tons downstream and 2 tons upstream.
+
+On the Delaware, the usual crew was three men. Movement downstream was by the current with occasional use of two {{convert|18|ft|0}} oars. The boat was propelled upstream by the use of {{convert|12|to|18|ft|0}} iron-shod setting poles. {{convert|12|in|cm|spell=in}} wide “walking-boards” ran the length of the boat on either side. Crew members set their poles on the bottom of the river and walked from the forward end of the boat to the stern, driving the boat forward. The captain, who steered, held the boat from going back with the current with a pole while the crew returned to repeat the process.
+<ref>{{cite book |last = Anderson |first = J. A. |title = Navigation of the Upper Delaware |year = 1913 |pages=17 |publisher = McCrellish & Quigley |location = Trenton, NJ }}</ref>
+
+At one time, there were reportedly several hundred Durham boats on the Delaware River. They sometimes traveled in groups as large as twenty-five so that the crews could aid each other. One observer recalled sitting on the river bank watching a number of Durham boats waiting for a favorable wind, and when a breeze came up, “…off they would go like a flock of sheep.”
+<ref>{{cite book |last = Anderson |first = J. A. |title = Navigation of the Upper Delaware |year = 1913 |pages=19–20 |publisher = McCrellish & Quigley |location = Trenton, NJ }}</ref>
+
+== Use on the Mohawk River ==
+[[File:DurhamBoat-MohawkR.jpg|thumb|An 1807 drawing of a Durham boat with sails traveling on the [[Mohawk River]], a tributary to the [[Hudson River]], as it passes through a V-shaped rock [[wing dam]] similar to [[fishing weir|eel weirs]] constructed by [[Native Americans in the United States|Native Americans]]<ref>{{cite book |last=Keesler |first=M. Paul |title=Mohawk: Discovering the Valley of the Crystals |publisher=North Country Press |year=2008 |isbn=9781595310217 |chapter=10 - The Canals |chapter-url=http://www.mpaulkeeslerbooks.com/InlandCanals.html}}</ref> |alt=Engraving showing a river with two boats on it. The larger boat is passing through a weir that crosses the entire river. This boat has a mast with two sails. It is being steered by one man at the stern holding a long steering oar. About ten barrels are lashed into its hull. The opposing bank of the river has rock outcroppings. The nearby bank is not visible.]]
+The [[Mohawk River]], a tributary of the [[Hudson River]] in [[New York (state)|New York]] state, was smaller and shallower than the [[Delaware River|Delaware]], and Durham boats were not introduced until much later, probably not until 1795 when the Western Inland Lock Navigation Company completed navigational improvements. Prior to that, freight on the Mohawk went by bateaux and Schenectady boat, which was a smaller and lighter version of the Durham.
+
+Durhams on the Mohawk differed somewhat from those on the Delaware River, primarily in that they had flat bottoms rather than the partly rounded bottoms of the Delaware River boats. “…the Schenectady Durham, which is described as flat bottom, straight sides, with easy lines at bow and stern, to help flotation in striking a rapid. She was decked fore and aft and along her gunwales, which were cleated to give foothold to the boatmen. A mast was stepped near the bow with square sails."
+<ref>{{cite book |last = Anderson |first = J. A. |title = Navigation of the Upper Delaware |year = 1913 |pages=27–28 |publisher = McCrellish & Quigley |location = Trenton, NJ }}</ref>
+
+From 1803 to 1820, Durham boats were the watercraft of choice on the waterway for traffic between the [[Hudson River]] and [[Lake Ontario]] via the [[Mohawk River]].<ref name=Lord92>{{cite web |last=Lord |first=Philip L. |title=The Archeology of Mohawk River Trade and Transport in the 1790s |publisher=New York State Museum |url=http://www.nysm.nysed.gov/research_collections/research/history/canajohary/canjo5.html |year=1992 |access-date=2012-07-01 |archive-url=https://web.archive.org/web/20120803030547/http://www.nysm.nysed.gov/research_collections/research/history/canajohary/canjo5.html |archive-date=2012-08-03 |url-status=dead |quote=After 1803, when boats could travel all the way to Oneida Lake without unloading or being portaged, the big Durham boats became the vehicle of choice. These boats were 60 feet long, eight feet wide and required only 24 inches of water to pass through fully loaded }}</ref><ref name=Shaw>{{cite book |last=Shaw |first=Ronald E. |title=Erie Water West: A History of the Erie Canal 1792-1854 |year=1966 |publisher=University of Kentucky Press |chapter=Up the Mohawk to the West |isbn=0-8131-1711-9 |pages=[https://archive.org/details/eriewaterwesthis0000shaw/page/17 17]–18 |url=https://archive.org/details/eriewaterwesthis0000shaw |url-access=registration |quote=These improvements made it possible in times of sufficient water for new Durham boats as long as sixty feet and carrying sixteen tons to supplant those carrying only a ton and a half used heretofore on the river.}}</ref>
+
+The eastern terminus of the waterway was in [[Schenectady, New York]], and Durham boats were also known as Schenectady boats in this region.<ref>{{cite book |title=The American historical register and monthly gazette of the historic, military and patriotic-hereditary societies of the United States of America, Volume 4 |year=1896 |page=570 |url=https://books.google.com/books?id=swU7AQAAIAAJ&pg=PA579 |quote=the favorite was the Schenectady boat, called the Durham boat, a broad shallow scow, about fifty feet long, steered by a sweep oar forty feet long, and pushed up stream mainly by man power.}}</ref><ref>{{cite book |editor-last=Rittner |editor-first=Don |editor-link=Don Rittner |title=Schenectady: Frontier Village to Colonial City |last=Efner |first=William B. |chapter=Mohawk River Water Trail Westward; Schenectady, Point of Embarkation |publisher=The History Press |year=2011 |page=118 |isbn=9781609492298 |chapter-url=https://books.google.com/books?id=7jEJmA7rBKgC&pg=PA118 }}</ref> 
+
+The waterway was the major one connecting the [[East Coast of the United States|eastern seaboard of the United States]] to the continental interior. The improvements to it that made the use of Durham boats practicable were an important prelude to the construction of the [[Erie Canal]]. Durham boats aren't designed as canal boats, and their era on the Mohawk River largely ended with the canal's opening in 1825.<ref name=Lord92 /><ref name=Shaw />
+
+==Use on the Niagara River and Lake Erie ==
+Durham boats replaced the use of [[bateau]]x on the [[Niagara River]]. Porter Barton & Co. ran them on a regular schedule carrying salt from Little Niagara ([[Fort Schlosser]]) to [[Black Rock, Buffalo, NY|Black Rock]] beginning about 1805. At least one Durham boat “of about ten tons burthen” was reported built at the Black Rock shipyard on the [[Niagara River]] in 1809.
+<ref>{{cite journal |date=October 1854 |title=Ship-Building on the Lakes, Buffalo and the District of Buffalo Creek, N. Y. |journal=The Monthly Nautical Magazine and Quarterly Commercial Review |volume=1 |issue=1 |pages=291 }}</ref>
+
+In 1810, a “salt boat” with a crew of four bound to Black Rock with 150 barrels of salt was upset and drifted down the river, and went over the falls. Three of the four crew members were lost. In another well-known incident, Captain [[Daniel Dobbins]] used an “old Durham boat” to transport two cannon each weighing 6300 pounds from Black Rock to Presque Isle to supply Commodore Perry’s fleet in the [[Battle of Lake Erie]], "...when it was discovered she was leaking very much from the heavy rolling and heavy weight in her bottom, and likely to split open and founder, Mr. Dobbins took a coil of rope they had on board, and securing one end forward, passed the rope round and round her fore and aft, heaving each turn taut with a gunner’s handspike; and in this way, kept her together and afloat, all hands bailing."<ref>{{cite book |title=Publications of the Buffalo Historical Society vol. 8 |year=1905 |chapter=The Dobbins Papers |publisher=Buffalo Historical Society |pages=316–317 }}</ref>
+
+During the period 1796 to 1820, “open boats” were in use on Lake Erie. These boats were used to carry cargo and passengers, usually between Buffalo and Detroit and places between. They traveled along the shore and sought shelter in the mouth of the nearest creek in the event of bad weather.  These boats were never specifically described, but they were sometimes referred to as Schenectady boats or Durham boats.
+
+The use of Durham boats on the Niagara River ended immediately in 1825 when the Porter Barton & Co. monopoly of the Niagara Falls portage was made worthless by the opening of the Erie Canal.
+
+==Use on the St. Lawrence River ==
+[[File:DurhamBoat-StLawrenceR.jpg|thumb|An 1831 watercolor painting of a Durham boat under sail on the [[St. Lawrence River]]]]
+The Durham boat was introduced on the [[St. Lawrence River]] in 1809 by Americans who brought them from the [[Mohawk River]].
+
+By 1816, regular passenger service by Durham boat had been established between Schenectady and Montreal. From the Montreal Herald of June 2, 1816, "Among the objects which attract public notice, we were the other day struck with the appearance of a handsome Durham boat of the ordinary size, or of about 250 bbls. Burthen. She was not intended for freight, but for passengers; she had a substantial roundhouse, 20 feet in length by 8 in width, well fitted up with sides of painted canvas, such as stagecoaches have; sixteen or twenty passengers can be tolerably accommodated in this boat."<ref>{{cite book |title=Niles Weekly Register, vol. 10 |date=July 20, 1816 |page=348 }}</ref>
+
+The Durham on the St. Lawrence was described as "a flat bottomed barge with a keel or centre board with a rounded bow with a length from eighty to ninety feet with a breadth of beam from nine to ten feet with a carrying capacity of ten times that of the batteau. In 1835 there were 800 Durham boats and 1500 batteaux engaged in the navigation of Lake Ontario and the St Lawrence river."  <ref>{{cite book |title=Transactions of the Royal Society of Canada, vol. 6 |year=1900 |page=35 }}</ref>
+
+== Use in other locations ==
+Durham boats were used in commercial trade on the [[Fox River (Green Bay tributary)|Fox River]] between [[Green Bay, Wisconsin]] and [[Fort Winnebago]].<ref>''Wisconsin Historical Collections: Vol. VII'', pp. 370-371.</ref>  Their use on this waterway was pioneered by John W. Arndt in 1825.<ref>''Wisconsin Historical Collections: Vol. III'', pp. 48.</ref> In the 1830s, Daniel Whitney, who had a lead [[shot tower]] in Helena on the [[Wisconsin River]] downstream from the portage at the fort, tried to organize transit for lead shot via the Great Lakes to markets in New York, but while the Durham boats were ideal for their task on the [[Fox River (Green Bay tributary)|Fox River]], the overall operation was too complex to compete with other means.<ref>''Wisconsin Historical Collections: Vol. XIII'', pp. 307-309.</ref> 
+
+Durham boats on the Woolastook (Saint John River) were used to supply colonial military installations and support colonial settlements in the late 18th C. "these were a clumsy, wall sided boat, carrying a considerable burthen, but drawing much water and requiring great labour to work them, being manned with a larger complement of men, who propelled them with poles, and towed them thro' the rapids with ropes. A trip on one of these boats from Fredericton to the Great Falls took up nearly a month in going and returning. To these succeeded what are called Tobique boats, which are a flat bateaux, carrying a good load and requiring a small depth of water.<ref>New Brunswick Courier, Saint John, New brunswick, 29 june 1833 issue</ref>
+
+== Modern Replicas ==
+[[File:Durham Boat Replica Lockport New York.jpg|thumb|A replica of a Durham boat, the ''Erie Traveler'', in flight locks in [[Lockport, New York]]]]
+A series of modern replicas were built to be used in annual reenactments of [[George Washington's crossing of the Delaware River|Washington's historic crossing of the Delaware River]] over the night of December 25 and 26, 1776 during the [[American Revolutionary War]]. Five are stored at the [[Washington Crossing Historic Park]] in [[Upper Makefield Township, Pennsylvania]]. A sixth is on display on the green next to the Durham Post Office on Durham Road in [[Durham, Pennsylvania]].
+
+The ''Endurance'' was a replica Durham boat built by [[Parks Canada]] and the [[National Capital Commission]] in [[Ottawa]] in 1983. It was scrapped in 2006 except for the bow section, which remains on display at [[Rideau Canal]] Visitor Centre in [[Smiths Falls]], Ontario.
+
+The ''Erie Traveler'' is a {{convert|51|ft|0}} long, {{convert|7|ft|0}} wide Durham boat replica built during 2016-2017 by staff and volunteers of the Buffalo Maritime Center for the Locks Heritage District Corporation for demonstration purposes along the canal in Lockport.<ref>{{cite news |last=Viera |first=Joed |date=2017-05-12 |title=The Erie Traveler arrives |url=http://www.lockportjournal.com/news/local_news/the-erie-traveler-arrives/article_108d9ef0-dda6-56cf-8871-1347a320bd8a.html |work=Lockport Union-Sun & Journal |location=Lockport |access-date=2017-05-12}}</ref>
+
+==See also==
+*[[Bateau]]
+**[[James River bateau]]
+*[[Barge]]
+*[[Wood Creek]]
+
+{{commonscat}}
+
+== References==
+{{reflist}}
+
+==Further reading==
+* Robbins, Michael W. "The Durham Boat" ''MHQ: Quarterly Journal of Military History'' (2015) 27#2 pp 26-28
+
+[[Category:Boat types]]
+[[Category:Ship types]]
