@@ -137,9 +137,9 @@ const SPECS: Record<string, Spec> = {
   // None of these trades happened. The AIs only had the real results.
   notreal: (s, f) => BR(s, f, NOTREAL([0, 1]), -1, W(14, "happened")),
   // The real playoff starts tomorrow.: Georgia's coach (moved right of the end card, which is up from here)
-  tomorrow: (s, f) => aside(COACH(s, f, SMART, 6, "grin", 1, W(14, "tomorrow")), 0.8),
-  // Which trade should we test next?: two coaches (moved right of the end card)
-  endQ: (s, f) => aside(COACHES(s, f, [DEBOER, "smile"], [DANIELSON, "smile"], -1, W(14, "next"))),
+  tomorrow: (s, f) => aside(COACH(s, f, SMART, 6, "grin", 1, W(14, "tomorrow"))),
+  // Which trade should we test next?: Alabama's coach (moved right of the end card)
+  endQ: (s, f) => aside(COACH(s, f, DEBOER, -6, "smile", -1, W(14, "next"))),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
