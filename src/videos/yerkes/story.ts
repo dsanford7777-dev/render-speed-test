@@ -130,11 +130,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // A: a tube train standing at a London platform, its name board, a passenger stepping toward it; B: Yerkes in his top hat on
   // the embankment, front on; C: him in the prison cell, sitting on the iron bed, worried
   hook: (s, f) => {
-    if (f < HOOK_WHIPS[0]) { const Pa = Pf(1.0, 30);
-      const cam = move({ pos: Pf(0.5, 18.5), look: Pf(-1.1, 1.0, ) as V3, fov: 46 }, { pos: Pf(0.62, 19.0), look: Pf(-1.0, 1.0) as V3, fov: 46 }, f, 0, 43);
-      const c2: Cam = { ...cam, pos: add(cam.pos, 0, 1.55, 0), look: add(Pf(-0.6, 32), 0, 1.3, 0) };
-      return { light: "bakerloo", dof: 0.1, focus: head(Pa), cam: c2, train: { z: 22 }, people: [P("pass1", Pa, "smile", 0.4, { heading: PI })],
-        subjects: [["the train", TRK(1.9, 30), 0.6], ["the name board", Tb(STA.x + 3.2, 2.7, 32), 0.3]] }; }
+    if (f < HOOK_WHIPS[0]) { const Pa = Pf(1.5, 24.5);
+      const cam = move({ pos: Pf(0.7, 19.5), look: Pf(0.5, 32) }, { pos: Pf(0.55, 19.8), look: Pf(0.45, 32) }, f, 0, 43);
+      const c2: Cam = { pos: add(cam.pos, 0, 1.75, 0), look: add(cam.look, 0, 1.45, 0), fov: 50, roll: 0 };
+      return { light: "bakerloo", dof: 0.1, focus: head(Pa), cam: c2, train: { z: 22 }, people: [P("pass1", Pa, "smile", -0.4, { heading: PI })],
+        subjects: [["the train", TRK(1.9, 30), 0.6], ["the name board", Tb(STA.x + 3.2, 2.7, 32), 0.3], ["a passenger", head(Pa), 0.25]] }; }
     if (f < HOOK_WHIPS[1]) { const C = Lt(2, 2.2);
       const cam = move({ pos: add(C, 0.35, 1.6, -3.4), look: add(C, 0.1, 1.4, 0), fov: 44 }, { pos: add(C, -0.1, 1.6, -3.4), look: add(C, 0.0, 1.4, 0), fov: 44 }, f, 44, 104);
       return { light: "london", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI })], subjects: [["Yerkes", head(C), 0.25]] }; }

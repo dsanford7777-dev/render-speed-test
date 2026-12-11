@@ -103,9 +103,33 @@ export const tileTex = (band: string) => ctex("ykTile" + band, 512, 512, (g, r) 
   g.fillStyle = "#e8e0cc"; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 32) for (let x = 0; x < 512; x += 64) { g.fillStyle = `rgba(${200 + r() * 30},${190 + r() * 30},${170 + r() * 30},0.35)`; g.fillRect(x + 1, y + 1, 62, 30); }
   g.strokeStyle = "rgba(120,110,90,0.35)"; g.lineWidth = 2; for (let y = 0; y <= 512; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
-  g.fillStyle = band; g.fillRect(0, 192, 512, 96); g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(0, 192, 512, 6); g.fillRect(0, 282, 512, 6);
+  void band;
 });
 /** a lit window at night: warm glow, sash bars */
 export const litWinTex = () => ctex("ykLitWin", 128, 192, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 192); gr.addColorStop(0, "#ffe2a0"); gr.addColorStop(1, "#e8a858"); g.fillStyle = gr; g.fillRect(0, 0, 128, 192);
   g.fillStyle = "#3a2a20"; g.fillRect(0, 0, 128, 10); g.fillRect(0, 182, 128, 10); g.fillRect(0, 0, 10, 192); g.fillRect(118, 0, 10, 192); g.fillRect(59, 0, 10, 192); g.fillRect(0, 90, 128, 10); });
+/** Lots Road's long brick front: tall round-headed windows in one high row over a row of lower ones, stone bands, buttress
+ *  piers between bays (drawn, not modelled) */
+export const lotsFrontTex = () => ctex("ykLotsFront", 2048, 640, (g, r) => {
+  const W = 2048, H = 640, PX = W / 130;
+  g.fillStyle = "#8a4632"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1600; i++) { g.fillStyle = r() > 0.5 ? "rgba(60,24,16,0.12)" : "rgba(200,120,90,0.10)"; g.fillRect(r() * W, r() * H, 6 + r() * 10, 3); }
+  g.fillStyle = "#c8b49a"; g.fillRect(0, H * 0.62, W, 8); g.fillRect(0, H * 0.08, W, 10);
+  const bays = 13, bw = W / bays;
+  for (let b = 0; b < bays; b++) { const x0 = b * bw; g.fillStyle = "rgba(60,24,16,0.35)"; g.fillRect(x0, 0, 10, H);
+    // the tall upper window: an arch over a long pane, sash bars
+    const wx = x0 + bw * 0.25, ww = bw * 0.5, wy = H * 0.16, wh = H * 0.42;
+    g.fillStyle = "#3e4a5e"; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx, wy + ww / 2); g.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); g.lineTo(wx + ww, wy + wh); g.closePath(); g.fill();
+    g.fillStyle = "rgba(200,215,235,0.25)"; g.fillRect(wx + 6, wy + ww / 2, ww * 0.3, wh - ww / 2);
+    g.strokeStyle = "#d8cfc0"; g.lineWidth = 4; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(wx, wy + ww / 2 + (k * (wh - ww / 2)) / 4); g.lineTo(wx + ww, wy + ww / 2 + (k * (wh - ww / 2)) / 4); g.stroke(); }
+    g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.stroke();
+    // two low windows
+    for (const k of [0.2, 0.6]) { g.fillStyle = "#3e4a5e"; g.fillRect(x0 + bw * k, H * 0.7, bw * 0.2, H * 0.18); g.strokeStyle = "#d8cfc0"; g.lineWidth = 3; g.strokeRect(x0 + bw * k, H * 0.7, bw * 0.2, H * 0.18); } }
+  void PX;
+});
+/** the side of a pile of papers: many thin sheets, slightly uneven, faint ink at the edges */
+export const paperEdgeTex = () => ctex("ykPaperEdge", 256, 256, (g, r) => {
+  g.fillStyle = "#efe8d6"; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 3) { g.fillStyle = r() > 0.5 ? "rgba(150,130,100,0.35)" : "rgba(255,255,250,0.4)"; g.fillRect(0, y, 256, 1); if (r() > 0.85) { g.fillStyle = "rgba(120,100,80,0.4)"; g.fillRect(r() * 200, y, 30 + r() * 40, 2); } }
+});

@@ -168,8 +168,8 @@ export class YkWorld {
     // ---------------- the sets ----------------
     this.street.group.visible = set === "street"; this.room.group.visible = set === "room"; this.tube.group.visible = set === "tube";
     if (set === "street") { const bk = blockOf(c.pos[0]); for (const [k, g] of Object.entries(this.street.blocks)) g.visible = k === bk;
-      const el = this.street.elCar; el.visible = !!st.el; if (st.el) el.position.set(SET.street[0] + st.el.x, CHI.elY + 0.12, CHI.elZ);
-      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(SET.street[0] + st.scar.x, 0, CHI.carZ); }
+      const el = this.street.elCar; el.visible = !!st.el; if (st.el) el.position.set(BLK.CHI + st.el.x, CHI.elY + 0.12, CHI.elZ);
+      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(BLK.CHI + st.scar.x, 0, CHI.carZ); }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.win.intensity = 7; Rm.lamp.intensity = 4;
@@ -177,7 +177,7 @@ export class YkWorld {
     if (set === "tube") { const T = this.tube, kind = light as TubeKind;
       T.tunnel.visible = kind === "dig"; T.station.visible = kind !== "dig";
       for (const [k, g] of Object.entries(T.boards)) g.visible = k === kind;
-      const band = TILEBAND[kind] ?? "#7a3a20", tm = rep(tileTex(band), 24, 1); if ((T.tiles.userData.band as string) !== band) { T.tiles.map = tm; T.tiles.needsUpdate = true; T.tiles.userData.band = band; }
+      T.band.color.set(TILEBAND[kind] ?? "#7a3a20"); void tileTex; void rep;
       T.lamps.forEach((l) => (l.intensity = 6));
       T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z); }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
@@ -295,8 +295,8 @@ export class YkWorld {
       if (set === "room" && st.light === "auction") { const ox = SET.room[0]; boxes.push(["the painting", bx(ox + EASEL.x - 0.56, 0.9, EASEL.z - 0.1, ox + EASEL.x + 0.56, 1.8, EASEL.z)]); }
       if (set === "room" && st.light === "office") { const ox = SET.room[0]; boxes.push(["the table", bx(ox + TABLE.x - TABLE.w / 2, 0, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y + 0.5, TABLE.z + TABLE.d / 2)]); }
       if (set === "room" && st.light === "court") { const ox = SET.room[0]; boxes.push(["the bench", bx(ox + BENCH.x - BENCH.w / 2, 0, BENCH.z, ox + BENCH.x + BENCH.w / 2, BENCH.y + 0.1, ROOM.z1 - 0.2)]); }
-      if (st.scar && set === "street") { const x = SET.street[0] + st.scar.x; boxes.push(["the street car", bx(x - 4.8, 0, CHI.carZ - 1.3, x + 4.8, 3.05, CHI.carZ + 1.3)]); }
-      if (st.el && set === "street" && !st.elCrop) { const x = SET.street[0] + st.el.x; boxes.push(["the elevated car", bx(x - 7.2, CHI.elY, CHI.elZ - 1.45, x + 7.2, CHI.elY + 3.6, CHI.elZ + 1.45)]); }
+      if (st.scar && set === "street") { const x = BLK.CHI + st.scar.x; boxes.push(["the street car", bx(x - 4.8, 0, CHI.carZ - 1.3, x + 4.8, 3.05, CHI.carZ + 1.3)]); }
+      if (st.el && set === "street" && !st.elCrop) { const x = BLK.CHI + st.el.x; boxes.push(["the elevated car", bx(x - 7.2, CHI.elY, CHI.elZ - 1.45, x + 7.2, CHI.elY + 3.6, CHI.elZ + 1.45)]); }
       void PRISON; void LOTS; void WAL; void STA_AY;
       for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
       const fwd = cam.getWorldDirection(new THREE.Vector3());
