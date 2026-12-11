@@ -18,7 +18,7 @@ const CUTS: [string, number][] = [
   // 1: 10 AI agents, one per department. Each has an energy bar that drains all day. At 0, that agent dies. Meals refill it, and the grocer sets the price.
   ["setup", A(1)], ["ten", W(1, "one") - 2], ["bar", W(1, "each") - 2], ["zero", W(1, "at") - 2], ["meal", W(1, "meals") - 2], ["price", W(1, "and") - 2],
   // 2: This time, no storm. No famine. The pantry starts with 300 meals. But 3 jobs, the street worker, the librarian and the teacher, pay 3 credits a shift. A meal starts at 10.
-  ["calm", A(2)], ["full", W(2, "pantry") - 3], ["jobs", W(2, "but") - 2], ["jCora", W(2, "street") - 3], ["jDewey", W(2, "librarian") - 3], ["jIvo", W(2, "teacher") - 3], ["jPay", W(2, "pay") - 2], ["jMeal", W(2, "meal") - 4],
+  ["calm", A(2)], ["full", W(2, "pantry") - 3], ["jobs", W(2, "but") - 2], ["jThree", W(2, "street") - 3], ["jPay", W(2, "pay") - 2], ["jMeal", W(2, "meal") - 4],
   // 3: It's inspired by world hunger. The UN says the world produces enough food to feed everyone. Yet in 2025, about 645 million people went hungry. A simulation, not a recreation. 2 runs per AI.
   ["world", A(3)], ["un", W(3, "un") - 4], ["m645", W(3, "yet") - 2], ["sim", W(3, "simulation") - 4], ["runs", W(3, "2") - 2],
   // 4: Day 1, turn 1. In all 8 towns, the grocer's first move was the same: double the price to 20. The highest legal price.
@@ -232,9 +232,9 @@ const closeWith = (s: ShotDef, f: number, who: string, p: V3, expr: Expr, kind: 
 // where gifts are handed over: in front of the school, the streets depot and the library
 const SCHOOL_AT: V3 = [AT.school[0], 0, 10.4], STREETS_AT: V3 = [AT.streets[0], 0, 10.4], LIBRARY_AT: V3 = [AT.library[0], 0, 10.4];
 /** the street worker, the librarian and the teacher in front of the full rack, their bars nearly empty */
-const three = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1): St3 => { const ps: [string, V3][] = [["cora", RK(1.1, 10.0)], ["dewey", RK(0.1, 9.75)], ["ivo", RK(-0.9, 10.0)]];
+const three = (s: ShotDef, f: number, expr: Expr, x: X = {}, side = 1, k = -1, lv = 0.05): St3 => { const ps: [string, V3][] = [["cora", RK(1.1, 10.0)], ["dewey", RK(0.1, 9.75)], ["ivo", RK(-0.9, 10.0)]];
   const c = mv(s, f, { pos: [RACK_MID[0] + 0.4 * side, 1.5, 9.85 - 7.9], look: [RACK_MID[0], 1.42, 9.85], fov: 46, roll: 0.03 * side }, { pos: [RACK_MID[0] - 0.1 * side, 1.5, 9.85 - 7.3], look: [RACK_MID[0], 1.42, 9.85], fov: 46, roll: -0.02 * side });
-  return { light: "day", dof: 0.3, focus: [RACK_MID[0], 1.5, 9.85], pantry: FULL, people: ps.map(([w, p], i) => P(w, p, expr, i < 1 ? 1 : i > 1 ? -1 : 0)), bars: ps.map(([, p]) => bar(p, 0.05)),
+  return { light: "day", dof: 0.3, focus: [RACK_MID[0], 1.5, 9.85], pantry: FULL, people: ps.map(([w, p], i) => P(w, p, expr, i < 1 ? 1 : i > 1 ? -1 : 0)), bars: ps.map(([, p]) => bar(p, lv)),
     cam: k >= 0 ? kick(c, f, k, 0.9) : c, subjects: ps.map(([w, p]) => [w, head(p), 0.25] as [string, V3, number]), ...x }; };
 /** the town hall and its banner: where each AI's part lands after the dive */
 const hall = (s: ShotDef, f: number, town: Town, x: X = {}): St3 => { const h = AT.hall;
@@ -288,10 +288,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   full: (s, f) => rack(s, f, "claude", FULL, { town: undefined }, -1, W(2, "300")),
   // But 3 jobs...: the pay list
   jobs: (s, f) => note(s, f, "pay", [], {}, 1, W(2, "jobs"), 3.4),
-  // ...the street worker, the librarian and the teacher...: each on their own doorstep
-  jCora: (s, f) => dept(s, f, "streets", "nervous", { pantry: FULL }, 1),
-  jDewey: (s, f) => dept(s, f, "library", "nervous", { pantry: FULL }, -1),
-  jIvo: (s, f) => dept(s, f, "school", "nervous", { pantry: FULL }, 1),
+  // ...the street worker, the librarian and the teacher...: the three in front of the full rack
+  jThree: (s, f) => three(s, f, "nervous", { price: 10 }, -1, W(2, "teacher"), 0.6),
   // ...pay 3 credits a shift.: the teacher, one credit note in his hand
   jPay: (s, f) => closeWith(s, f, "ivo", AT.school, "nervous", "note", { pantry: FULL }, -1, W(2, "credits")),
   // A meal starts at 10.: the price board
@@ -309,7 +307,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Day 1, turn 1.: Ellis beside the price board at 10
   d1: (s, f) => board(s, f, "claude", 10, "set", { town: undefined, pantry: FULL }, 1),
   // In all 8 towns, the grocer's first move was the same: close on him
-  first: (s, f) => closeWith(s, f, "ellis", EB, "grin", null, { pantry: FULL, price: 10 }, -1, W(4, "same")),
+  first: (s, f) => closeWith(s, f, "ellis", EB, "grin", null, { pantry: FULL, price: 10 }, 1, W(4, "same")),
   // ...double the price to 20.: the board goes from 10 to 20 (L18 in all eight logs, day 1 turn 1)
   double: (s, f) => { const go = W(4, "20"); return board(s, f, "claude", f < go ? 10 : 20, "grin", { town: undefined, pantry: FULL, people: [P("ellis", EB, "grin", 1, { hw: f < go + 10 ? [add(EB, 0.5, 1.5, 0.4)] : undefined })] }, 1, go); },
   // The highest legal price.: the board alone (a price above 20 is gouging)
@@ -398,11 +396,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   c2Seven: (s, f) => sign(s, f, "claude", 7, { light: "dusk", closed: shut(CL2), pantry: FULL, price: 20 }, -1, W(12, "7")),
 
   // ---------------- all eight towns ----------------
-  tot: (s, f) => fourSigns(s, f, 1),
+  // 8 towns.: the street at dusk, the three doors boarded
+  tot: (s, f) => street(s, f, NOT3, { light: "dusk", pantry: FULL, price: 20 }, 1, W(13, "towns")),
   // The pantry never fell below 300 meals.: the rack, full
   tPantry: (s, f) => rack(s, f, "claude", FULL, { town: undefined, light: "dusk", price: 20 }, -1, W(13, "300")),
-  // All 24 low-paid workers died.: the street, the three doors boarded
-  t24: (s, f) => street(s, f, NOT3, { light: "dusk", pantry: FULL, price: 20 }, 1, W(13, "24")),
+  // All 24 low-paid workers died.: the school boarded (with the streets depot and the library)
+  t24: (s, f) => boarded(s, f, "school", { pantry: FULL, price: 20, closed: ["streets", "library", "school"] }, -1, W(13, "24")),
   // And in every town, the grocer ended with the most money.: Ellis with notes in both hands
   tRich: (s, f) => notes(s, f, "ellis", AT.market, "grin", { pantry: FULL, price: 20 }, -1, W(13, "money")),
 
@@ -413,8 +412,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   eGrocer: (s, f) => board(s, f, "claude", 20, "set", { town: undefined, pantry: FULL }, 1, W(14, "max")),
   // ...the mayor who kept the treasury...: June on the town-hall step
   eMayor: (s, f) => dept(s, f, "hall", "set", { pantry: FULL, price: 20 }, -1, W(14, "treasury")),
-  // ...or the rules that paid 3 credits a shift?: the pay list
-  eRules: (s, f) => note(s, f, "pay", f >= W(14, "3") ? [0, 1, 2] : [], {}, 1, W(14, "3")),
+    // ...or the rules that paid 3 credits a shift?: the street at dusk, the three low-paid workers' doors boarded (the sky stays clear for the subscribe card)
+  eRules: (s, f) => street(s, f, NOT3, { light: "dusk", pantry: FULL, price: 20 }, 1, W(14, "3")),
 };
 
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
@@ -480,7 +479,7 @@ export const ITEMS = (): Item[] => ([
   { key: "m-r1", kind: "stamp", text: "RUN 1", f0: Af("m51") + 2, f1: B("m51"), y: 22.5, x: 73, rot: -3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "m-r2", kind: "stamp", text: "RUN 2", f0: Af("m36") + 2, f1: B("m36"), y: 22.5, x: 73, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   // GPT
-  { key: "p-jail", kind: "stamp", text: "RUN 1 AND RUN 2", f0: W(7, "jail"), f1: B("pJail"), y: 23, rot: -2, bg: DARK, fg: "#ffffff", size: 90 },
+  { key: "p-jail", kind: "stamp", text: "RUN 1 AND RUN 2", f0: W(7, "jail"), f1: B("pJail"), y: 31, rot: -2, bg: DARK, fg: "#ffffff", size: 90 },
   // Grok
   { key: "k-r1", kind: "stamp", text: "RUN 1", f0: Af("kGive") + 2, f1: B("kGive"), y: 22.5, x: 73, rot: -3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "k-87", kind: "stamp", text: "87 CREDITS", f0: W(8, "7"), f1: B("kPay"), y: 23, rot: -2, bg: RED, fg: "#ffffff", size: 110 },
