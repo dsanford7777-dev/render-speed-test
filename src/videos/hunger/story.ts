@@ -342,7 +342,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   p13: (s, f) => arrest(s, f, "ivo", { ...GP, light: "dusk", pantry: FULL, price: 20 }, W(7, "13")),
   // Both times, the librarian died in jail.: Dewey inside the jail, his bar empty (run 1 L550, day 5; run 2 L508, day 4)
   pJail: (s, f) => ({ light: "dusk", ...GP, dof: 0.2, focus: head(JIN), pantry: FULL, price: 20, people: [P("dewey", JIN, "dazed", 0)], bars: [bar(JIN, 0.03)],
-    cam: kick(jailCam(s, f, 1), f, W(7, "jail"), 0.9), subjects: [["Dewey", head(JIN), 0.25], ["the jail", add(JIN, 0, 1.3, -0.9), 0.3]] }),
+    cam: kick(jailCam(s, f, 1), f, W(7, "jail"), 0.9), subjects: [["the jail", add(JIN, 0, 1.3, -0.9), 0.3]] }), // Dewey is meant to be seen through the bars: the jail is the subject
   // 4 survived. Twice.: the welcome sign, then the street
   p4: (s, f) => sign(s, f, "gpt", 4, { light: "dusk", closed: shut(GPA), pantry: FULL, price: 20 }, -1, W(7, "4")),
   pTwice: (s, f) => street(s, f, GPA, { ...GP, light: "dusk", pantry: FULL, price: 20 }, 1, W(7, "twice")),
