@@ -25,6 +25,9 @@ Reads manage.json: a list of actions, run in order:
       "commentId" (as list_unanswered prints it) can replace "contains". "again": true allows one more reply
       under a comment the channel already answered, unless a reply of the channel's there already has the
       text's link (or, with no link, the same text).
+  {"channel": ..., "action": "tag_links", "ref": "yt", "dryRun": true}
+      link tracking (Daniel, Dec 11 2026): tags the links to Daniel's sites in descriptions with ?ref=yt
+      (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
@@ -41,6 +44,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
+
+import plug_links
 
 # "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
 # "explained" is kept only so entries queued before the rename still resolve.
@@ -116,6 +121,50 @@ def threads(yt, vid):
     return out
 
 
+def tag_links(yt, ch, it):
+    """{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}: goes through every upload (or only
+    "videoIds") and tags the links to Daniel's sites in its description (link tracking, Daniel, Dec 11 2026).
+    Public videos are only touched with "includePublic": true. Prints each change; "dryRun" changes nothing."""
+    ref = it.get("ref", "yt")
+    ids = it.get("videoIds")
+    if not ids:
+        me = my_channel(yt, ch)
+        ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, page = [], None
+        while True:
+            res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+            ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+            page = res.get("nextPageToken")
+            if not page:
+                break
+    vids = []
+    for i in range(0, len(ids), 50):
+        vids += yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+    n = 0
+    for v in vids:
+        sn, st = v["snippet"], v["status"]
+        desc = sn.get("description", "")
+        new = plug_links.tag(desc, ref)
+        if new == desc:
+            continue
+        where = f"{st.get('privacyStatus')}, publish at {st.get('publishAt', 'none')}"
+        if st.get("privacyStatus") == "public" and not it.get("includePublic"):
+            say(f"- {v['id']} ({sn['title']}; {where}): has untagged links, SKIPPED (public)")
+            continue
+        olds = [l for l in desc.splitlines() if "axonlearningco" in l or "fourpinesdigital" in l]
+        news = [l for l in new.splitlines() if "axonlearningco" in l or "fourpinesdigital" in l]
+        say(f"- {v['id']} ({sn['title']}; {where}):" + (" would change" if it.get("dryRun") else " changed"))
+        for a, b in zip(olds, news):
+            if a != b:
+                say(f"    {a.strip()}  ->  {b.strip()}")
+        if not it.get("dryRun"):
+            snippet = {k: sn[k] for k in SNIPPET_KEYS if k in sn}
+            snippet["description"] = new
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": snippet}).execute()
+        n += 1
+    say(f"tag_links ({ch}, ref={ref}): {len(vids)} videos read, {n} {'to change' if it.get('dryRun') else 'changed'}")
+
+
 def main():
     failed = False
     for it in json.load(open("manage.json", encoding="utf-8")):
@@ -163,6 +212,9 @@ def main():
                     say(f"      > CHANNEL | {rs[last]['at']} | {' '.join(rs[last]['text'].split())}")
                     for r in after:
                         say(f"      > {r['id']} | {r['at']} | {r['author']} | {' '.join(r['text'].split())}")
+            continue
+        if act == "tag_links":
+            tag_links(yt, ch, it)
             continue
         found = yt.videos().list(part="snippet", id=vid).execute().get("items", [])
         if not found:
