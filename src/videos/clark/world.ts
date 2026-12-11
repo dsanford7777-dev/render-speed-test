@@ -321,7 +321,7 @@ export class ClWorld {
     // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
     { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
-      if (st.rig && this.rig.g.visible) { boxes.push(["the wagon", new THREE.Box3().setFromObject(this.rig.g)]); boxes.push(["the horse", new THREE.Box3().setFromObject(this.horse.g)]); }
+      if (st.rig && this.rig.g.visible && !st.rigCrop) { boxes.push(["the wagon", new THREE.Box3().setFromObject(this.rig.g)]); boxes.push(["the horse", new THREE.Box3().setFromObject(this.horse.g)]); }
       this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); });
       if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
         if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);

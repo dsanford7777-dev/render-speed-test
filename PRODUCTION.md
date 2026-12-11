@@ -374,6 +374,14 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) Words appear once: no prop lettering (sampler, map city names) that repeats a caption or a label; the map shows state names only.
 - (new) A minor character never wears the mascot's blue; two riders or two men on foot never overlap, and their hat brims have a gap.
 
+**Clark recheck 3 (Dec 11: 6 faults not fixed, 2 new)**
+- (new) A held paper never covers the face of the person the line is about: centre it at about 1.0 m (top under the chin) and lower the camera's aim so it still sits above the captions; look at the face in a full-size still of every held-paper shot.
+- (new) No subscribe card on or touching a memorial, a grave or a cross, and no mascot (not even a closed smile) beside one: use `<SubscribeTag ... quiet mascot={false} />`, the card high in the sky, and tilt the end shot so the cross top sits well below the card's bottom edge.
+- (new) A hat held in both hands is held at the waist (about 0.86 m), hands on the brim's sides with the ink dots on the brim: held at the chest it hides the shoulders and the arms show only as sagging stubs outside it ("arms hang, no hand on it").
+- (new) "Same setup" is judged by direction and height, not by what changed in the cast: a shot of the same rig or the same cot needs another side, another height or another distance (the trail shot went from high rear quarter to low front quarter; the ward from the long side to high on the foot corner).
+- (new) A camera that looks across a dirt road sees its ruts as straight dark bands: look along the road so the ruts run away into the distance, or keep the road out of the shot.
+- (new) A low lens near the ground needs gravel close in front of it (a dense pebble patch where the low shots look), or the lower half is bare flat colour; a long hold under a voice line is split into two pictures at a caption-group start.
+
 **Lake Mead review 3 (Dec 10: 32 faults)**
 - (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
 - (new) Reflections match what stands above the water: calm water mirrors the banks (the water shader raymarches the reflected ray over the ground), a flying plane over glassy water gets a mirrored copy, and no painted backdrop or floating blob shows in the mirror.

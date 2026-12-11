@@ -155,11 +155,15 @@ const slide = (s: ShotDef, f: number, pos: V3, look: V3, dx: number, fov = 44, d
   return { pos: add(pos, r[0] * dx * u, dy * u, r[2] * dx * u), look: add(look, r[0] * dx * u * 0.6, 0, r[2] * dx * u * 0.6), fov, roll: 0 }; };
 /** the opening's young soldier on his cot's front edge (the cot runs along the back wall) */
 const COTC = (): V3 => { const [cx, cz] = COTS[0]; return Rm(cx + 0.35, COT.y + 0.1, cz - COT.w / 2 - 0.02); };
-/** a held hat (front view): upright in front of the chest by its brim, the crown out toward the camera and tipped up so it reads as a hat */
-const heldHat = (c: Cam, p: V3, y = 1.05): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
+/** a held hat (front view): upright in front of him at the waist by its brim (Clark recheck 3: held at the chest it hid his
+ *  shoulders, so no arm could be seen reaching it), the crown out toward the camera and tipped up so it reads as a hat */
+const heldHat = (c: Cam, p: V3, y = 0.86): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
   return { p: add(p, (tx / l) * 0.16, y, (tz / l) * 0.16), yaw: Math.atan2(tx, tz), tilt: 1.05, roll: 0 }; };
 /** both hands on a held hat's brim, just outside its outline as the camera sees it, ink dots on the brim (Crater review 1) */
-const hatHands = (c: Cam, hh: { p: V3 }): V3[] => { const r = camRight(c); return [add(hh.p, -r[0] * 0.235, -0.02, -r[2] * 0.235), add(hh.p, r[0] * 0.235, -0.02, r[2] * 0.235)]; };
+/** (Clark recheck 3: at 0.235 m out the hands sat just past the brim and the arms read as hanging at his sides; now the hands
+ *  are on the brim itself, inside its outline and a little in front of it, so the ink dots sit on the brim) */
+const hatHands = (c: Cam, hh: { p: V3 }): V3[] => { const r = camRight(c), tx = c.pos[0] - hh.p[0], tz = c.pos[2] - hh.p[2], l = Math.hypot(tx, tz) || 1, fx = (tx / l) * 0.06, fz = (tz / l) * 0.06;
+  return [add(hh.p, -r[0] * 0.19 + fx, 0.0, -r[2] * 0.19 + fz), add(hh.p, r[0] * 0.19 + fx, 0.0, r[2] * 0.19 + fz)]; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He survived a bullet / and typhoid in the / Civil War...: three pictures of the young soldier: A his bandaged hand held up at
@@ -181,9 +185,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   },
   // ...and died over fifty years later, in the shade of his own wagon.: low on the sand beside his wagon, sliding along it: his
   // hat lying in the deep shade under the bed (never him); the near wheels pass by, stones in the foreground
-  empty: (s, f) => { const hat = HAT();
-    const cam = slide(s, f, add(hat, -0.2, 0.5, -3.1), add(hat, -0.2, -0.05, 0), 0.4, 40, 0.18);
-    return { light: "day", dof: 0.06, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.0 }], subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
+  // (Clark recheck 3: one 95-frame hold with the bottom 45 % bare flat sand) two pictures, cut at the caption group nearest the
+  // middle: A from right down on the sand, stones close to the lens filling the bottom; B tighter, from higher on the front
+  // quarter, through the gap between the near wheels
+  empty: (s, f) => { const hat = HAT(), c0 = (s.a + s.b) / 2, gs = GROUP_STARTS.filter((g) => g > s.a + 40 && g < s.b - 40), mid = gs.length ? gs.reduce((b, g) => (Math.abs(g - c0) < Math.abs(b - c0) ? g : b)) : Math.round(c0);
+    const cam = f < mid ? slide({ ...s, b: mid }, f, add(hat, -0.1, 0.36, -2.5), add(hat, -0.1, 0.02, 0), 0.25, 40, 0.04)
+      : slide({ ...s, a: mid }, f, add(hat, -1.15, 0.62, -2.7), add(hat, 0.0, 0.03, 0), 0.2, 30, 0.05);
+    return { light: "day", dof: 0.06, focus: hat, cam, rig: PARKED(), rigCrop: true, hats: [{ p: hat, yaw: 0.4, tilt: 0.0 }], subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
   // His name was John J. Clark.: Clark, about seventy, front on, a calm friendly face; his rig stands well out of frame to the
   // right (Clark review 2: the horse was cut by the edge)
   name: (s, f) => { const rp = rigOn(15.5), C = gD(20 + 0.6, roadZ(20) - 1.45);
@@ -208,16 +216,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He was shot in the hand, then caught typhoid fever.: the army hospital (its sign), from low on the other side of the room:
   // Clark sitting on the long side of his cot, his left arm in a sling with the bandaged hand showing, unwell
   ward: (s, f) => { const [cx] = COTS[0], C = COTC();
-    const cam = slide(s, f, Rm(cx - 1.6, 1.75, -2.6), Rm(cx - 0.32, 0.95, 3.2), 0.4, 50);
+    // (Clark recheck 3: straight on to the cot's long side it repeated the opening's fever-cot picture) high on the cot's foot
+    // quarter, looking down across it diagonally: the cot runs away into the corner, the window beside him, a new picture
+    const cam = slide(s, f, Rm(cx - 2.2, 2.4, -1.2), Rm(cx - 0.3, 0.85, 3.3), 0.1, 46);
     return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4),
       people: [P("soldier", C, "nervous", -0.2, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
-      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.55, 2.55, ROOM.z1 - 0.06), w: 1.5 },
+      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.3, 2.1, ROOM.z1 - 0.06), w: 0.95 },
       subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["his sling", add(C, -0.1, 0.55, -0.1), 0.1]] }; },
   // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag whole): Clark in uniform with a
   // sergeant's gold chevrons on each sleeve, holding up his discharge in both hands, glad
   discharge: (s, f) => { const C = Rm(-0.15, 0, 1.7);
-    const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0, 46, 0.3);
-    const H = held(cam, C, "discharge", 1.2);
+    // the paper held low at his chest, its top under his chin (Clark recheck 3: held at 1.2 m it covered his mouth and the lower
+    // half of his face for the whole line); the camera looks a little lower so the paper still sits above the captions
+    const cam = slide(s, f, Rm(-0.8, 1.32, -3.0), Rm(-0.3, 1.2, 1.7), 0, 44, 0.2);
+    const H = held(cam, C, "discharge", 1.0);
     return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(1.0, 2.0, ROOM.z1 - 0.06), w: 0.8 },
       subjects: [["Clark", head(C), 0.25], ["the discharge", H.card.p, 0.05]] }; },
@@ -228,10 +240,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // in profile on the seat, the horse ahead; the camera slides
   rig: (s, f) => { const st = drive(s, f, 146, "smile", [7.8, 2.2, -7.6, -0.9, -0.9, 0, 54], [0.9, 0, -0.9]); st.subjects!.push(["the wagon's bed", add(st.rig!.p, 0.5, 0.8, 0), 0.4]); return st; },
   // ...from Bakersfield toward Salt Lake City.: at a halt, Clark holding his route map up in both hands (state names only)
-  map: (s, f) => { const C = gD(-30.2, roadZ(-30.2) - 1.3);
-    const cam = slide(s, f, add(C, -0.4, 1.0, -3.2), add(C, 0.13, 1.0, 0.5), 0.25, 46);
+  map: (s, f) => { const C = gD(-30.2, roadZ(-30.2) - 2.3);
+    // the camera looks along the road, not across it (Clark recheck 3: seen across, its ruts ran as straight dark bands behind
+    // and below him); the ruts now run away into the distance at his side
+    const cam = slide(s, f, add(C, -3.2, 1.0, 0.4), add(C, 0.5, 1.0, -0.13), 0.25, 46);
     const H = held(cam, C, "map", 0.98);
-    return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
+    return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "smile", 0, { hw: H.hw, heading: -PI / 2 })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the map", H.card.p, 0.08]] }; },
   // His way crossed the Nevada desert.: on a long lens from high ahead, the rig coming down the road toward us (the front card is
   // right here: he faces the way he comes), the desert and its domes stacked up behind
@@ -241,7 +255,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   road: (s, f) => drive(s, f, 300, "firm", [-7.4, 1.2, -15.5, -1.3, -0.35, 0, 46], [0.8, 0, 0]),
   // ...part of the Arrowhead Trail. Summer highs there usually: from high above, looking down on the trail winding through the
   // rocks, the rig on its two ruts
-  trail: (s, f) => drive(s, f, 228, "firm", [10.5, 5.2, -6.5, -1.6, -1.6, 0, 50], [0, 0.8, -1.0]),
+  // (Clark recheck 3: a high rear quarter repeated shots 08 and 09) low on the ground ahead of the rig, its front quarter: the
+  // horse and the rig come on toward us and pass to the right, the red rocks towering behind
+  trail: (s, f) => drive(s, f, 228, "firm", [-14.5, 2.2, -6.2, -1.6, -0.35, 0, 40], [0, 0, 1.2]),
   // ...pass 100 degrees.: low from the far side of the road, the whole rig crossing the hot flat right to left, the heat on it
   // (Clark review 2: tight on him, the horse was always cut by the edge)
   heat: (s, f) => drive(s, f, 40, "firm", [1.2, 0.5, 16.0, -0.25, -0.07, 0, 44], [0, 0.6, 0]),
@@ -285,7 +301,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
   // ...1915, several days later.: the two men on foot a little way from the wagon, side on, solemn, looking at it, their hats
   // apart; the whole rig beyond them
-  finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 0.4, WAG.z - 2.6), A2 = gD(WAG.x - 1.25, WAG.z - 2.1);
+  finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 0.4, WAG.z - 2.6), A2 = gD(WAG.x - 1.75, WAG.z - 2.0);  // (Clark recheck 3: at 0.85 m apart their brims overlapped)
     const cam = slide(s, f, add(w, 1.0, 1.6, -19.0), add(w, -0.6, 1.1, 0), 0.3, 46);
     return { light: "day", dof: 0.03, focus: head(A1), cam, rig: PARKED(),
       people: [P("finder1", A1, "firm", 0, { side: { phase: 0, mirror: false, stand: true } }), P("finder2", A2, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
@@ -308,7 +324,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and a memorial stands beside it.: the visitor at the memorial, his hat taken off and held in both hands at his chest; the
   // plaque above the captions
   memorial: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 1.0, MEM.z - 0.9);
-    const cam = slide(s, f, add(m, -0.6, 1.1, -6.0), add(m, -0.6, 1.05, 0), 0.3, 44);
+    const cam = slide(s, f, add(m, -0.6, 1.1, -6.0), add(m, -0.6, 0.82, 0), 0.3, 44);  // aimed lower (Clark recheck 3: with the hat held at the waist the captions covered it)
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.08, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.4, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the memorial", add(m, 0, 1.4, 0), 0.4], ["the plaque", add(m, 0, 0.8, -0.3), 0.1], ["the visitor", head(V0), 0.25]] }; },
@@ -324,10 +340,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "late", dof: 0.05, focus: head(C), cam, people: [P("clark", C, "nervous", 0.3, { heading: -PI / 2 })], rig: PARKED(),
       subjects: [["Clark", head(C), 0.25], ["the wagon", add(w, -0.9, 1.1, 0), 0.6]] }; },
   // the end card (a quiet one over a death): today, the visitor standing by the memorial, hat in both hands, right of centre;
-  // the mascot on the sand at the left, his feet on ground
+  // no mascot (Clark recheck 3); the card high in the sky above, clear of the cross
   end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.85, MEM.z - 0.8), u = u01(s, f);
     const tl = smooth((f - 1754) / 18);  // tilts down as the card pops in (1771), so the card never covers him
-    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.72 * tl, 0), fov: 46, roll: 0 };
+    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.88 * tl, 0), fov: 46, roll: 0 };
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
