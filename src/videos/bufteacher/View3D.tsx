@@ -9,6 +9,7 @@ import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { loadKit } from "../bridge/world";
+import { loadBrands } from "../shared/brands";
 import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
@@ -33,7 +34,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 export const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
   const [handle] = useState(() => delayRender("showdown kit"));
-  useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(handle); }); }, [handle]);
+  useEffect(() => { Promise.all([loadKit(), loadBrands()]).then(([k]) => { setKit(k); continueRender(handle); }); }, [handle]);
   return kit;
 };
 

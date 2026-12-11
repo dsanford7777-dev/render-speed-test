@@ -17,6 +17,13 @@ import { screenChecks, labelEchoes, QaPerson, QaLabel, Rect } from "../bridge/ch
 import { puffTex } from "../frozen/paint";
 import { V3, FPS, SUN as SUN_DAY, FZ, DEPTS, BLD, JAIL, RACK } from "./place";
 import { buildTown, TownSet, groundY } from "./ssets";
+import { poster, brandPicks } from "../shared/brands";
+/** this video's name, which picks the brands on its three posters (brands.ts brandPicks) */
+const VIDEO = "Buffalo";
+/** brand spots (PRODUCTION.md "brand spots"): two small posters on shop walls, part of the street, never the subject of a shot:
+ *  [x, foot y, width]: right of the supermarket's price board, and on the gas station between its window and its door
+ *  (the other buildings have no wall wide enough between door and windows) */
+const POSTERS: [number, number, number][] = [[11.7, 0.75, 1.15], [17.75, 0.8, 1.0]];
 import { mealTex, noteTex, doseTex, priceTex, welcomeTex, noticeTex, bannerTex, Town } from "./spaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE, NOTICES } from "./story";
@@ -131,6 +138,7 @@ export class SdWorld {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
     this.town = buildTown(); R.add(this.town.group);
+    { const picks = brandPicks(VIDEO, POSTERS.length, 2); POSTERS.forEach(([x, y, w], i) => { const sp = poster(w); sp.group.position.set(x, y, FZ - 0.03); sp.show(picks[i]); this.town.group.add(sp.group); }); }
     this.grass = new Grass(this.town.group, this.town.turf, 0.4);
     this.cards = { meal: new CardPool(R, mealTex(), 8, 0.34, 0.27, NOINK), note: new CardPool(R, noteTex("C"), 6, 0.36, 0.21, NOINK), note15: new CardPool(R, noteTex("15"), 6, 0.36, 0.21, NOINK), dose: new CardPool(R, doseTex(), 6, 0.3, 0.235, NOINK) };
     this.bars = new BarPool(R, 12);
