@@ -181,7 +181,7 @@ export class CrWorld {
   private grass: Grass;
   private cards: Record<CardKind, CardPool>;
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
-  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = [];
+  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = []; private holes: THREE.Mesh[] = [];
   private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh; private pools: THREE.Mesh[] = [];
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
@@ -206,6 +206,12 @@ export class CrWorld {
     for (const c of [COATS.bay, COATS.chestnut]) { const h = new Horse(c, 0, "cr" + this.horses.length, "#5a3a26"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h); }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const sm2 = lam("crHeap", () => ({ color: "#7e6e58" })); for (let i = 0; i < 6; i++) { const g = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); const m = new THREE.Mesh(g, sm2); m.castShadow = m.receiveShadow = true; m.visible = false; m.layers.set(NOINK); R.add(m); this.heaps.push(m); } }
+    // (Crater review 4: the blade stood on the ground with no hole): a dug hole, a dark irregular patch with a lighter turned rim
+    { const hm = new THREE.MeshLambertMaterial({ color: "#2e2118", polygonOffset: true, polygonOffsetFactor: -4 }), rm = new THREE.MeshLambertMaterial({ color: "#5a4632", polygonOffset: true, polygonOffsetFactor: -3 });
+      for (let i = 0; i < 4; i++) { const g = new THREE.Group(); for (const [k, m, y] of [[1.0, rm, 0.006], [0.72, hm, 0.01]] as [number, THREE.Material, number][]) { const N = 18, pts: THREE.Vector2[] = [];
+          for (let q = 0; q < N; q++) { const a = (q / N) * Math.PI * 2, rr2 = k * (0.82 + 0.18 * Math.sin(q * 2.7 + i) * Math.cos(q * 1.3)); pts.push(new THREE.Vector2(Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.7)); }
+          const sh = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)), m); sh.rotation.x = -Math.PI / 2; sh.position.y = y; g.add(sh); }
+        g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.holes.push(g as unknown as THREE.Mesh); } }
     this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK), deed06: new CardPool(R, deed06Tex(), 1, 0.3, 0.385, NOINK), cash: new CardPool(R, cashTex(), 2, 0.2, 0.1, NOINK) };
     const gm = new THREE.MeshLambertMaterial({ color: "#dff2ff", emissive: new THREE.Color("#8ab0c8"), flatShading: true }), sp = new THREE.SpriteMaterial({ map: sparkTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, fog: false });
     // a stone lying on the soil casts a soft shadow (Crater review 2: the gems sit on the NOINK layer, which the sun's shadow map
@@ -302,6 +308,7 @@ export class CrWorld {
     this.glows.forEach((s, i) => { const q = st.glows?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s * (0.92 + 0.08 * Math.sin(f * 0.7 + i))); });
     // hands on a held card: ink dots on its two side edges, in front of it (the figure's arms end at the same points)
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
+    this.holes.forEach((m, i) => { const q = st.holes?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q.p); m.scale.set(q.r, 1, q.r); });
     this.heaps.forEach((m, i) => { const q = st.heaps?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q.p); m.scale.set(q.r, q.r * 0.45, q.r * 0.85); });
     // the wagon and its team
     { const w = st.wagon; this.wagon.g.visible = !!w; this.horses.forEach((h) => (h.g.visible = !!w));

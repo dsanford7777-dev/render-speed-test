@@ -70,6 +70,8 @@ export type St3 = {
   grips?: V3[];
   /** heaps of dug soil (the middle of the base, radius) */
   heaps?: { p: V3; r: number }[];
+  /** dug holes: a dark irregular patch of turned soil on the ground (the middle, radius) */
+  holes?: { p: V3; r: number }[];
   /** the fire's glow (additive discs): where, size */
   glows?: { p: V3; s: number }[];
   /** a wagon (the box's middle on the ground) and its team walking ahead of it */
@@ -180,11 +182,13 @@ const digSide = (p: V3, u: number, c: Cam, faceRight: boolean) => {
   // far hand is now high on the T grip at chest height in front of him, the near hand a third of the way down, so the two arms
   // leave the shoulder at clearly different angles; the grip held out a forearm in front of the chest, past the torso, so the
   // far arm shows)
+  // (Crater review 4: the spade stood upright like a cane, its blade on the surface, no hole): from the first frame the blade is
+  // in the soil of a dark dug hole and the shaft leans well forward; it is pushed deeper, levered back, then lifted with a load
   const k1 = smooth(u / 0.35), k2 = smooth((u - 0.35) / 0.2), k3 = smooth((u - 0.55) / 0.45);
-  const tipX = 0.56 + 0.1 * k2 + 0.12 * k3, tipY = 0.1 - 0.28 * k1 + 0.06 * k2 + 0.57 * k3;
-  const gX = 0.42 - 0.12 * k2 + 0.08 * k3, gY = 1.24 - 0.16 * k1 - 0.06 * k2 + 0.1 * k3;
+  const tipX = 0.84 + 0.04 * k2 + 0.06 * k3, tipY = -0.22 - 0.08 * k1 + 0.08 * k2 + 0.72 * k3;
+  const gX = 0.36 - 0.1 * k2 + 0.06 * k3, gY = 1.06 - 0.08 * k1 - 0.04 * k2 + 0.14 * k3;
   const tip = at(tipX, tipY), grip = at(gX, gY);
-  return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.33), h2: add(grip, 0, -0.01, 0), g: at(0.62, 0), mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
+  return { sh: { a: grip, b: tip, load: k3 > 0.15 }, h1: L3(grip, tip, 0.33), h2: add(grip, 0, -0.01, 0), g: at(0.62, 0), hole: { p: at(0.84, 0), r: 0.42 }, mirror: faceRight ? r[0] < 0 : !(r[0] < 0) }; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Diamonds were lying in this Arkansas field... : one rough diamond lying on the soil of the field, low and close, its shadow
@@ -384,7 +388,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
   dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.35, 0.45, -8.0), look: add(DG, 0.2, 0.66, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.22, 0.45, -7.8), look: add(DG, 0.15, 0.66, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
-      shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
+      shovels: [D.sh], holes: [D.hole], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
       subjects: [["the worker", head(DG), 0.25], ["the blade", L3(D.sh.a, D.sh.b, 0.68), 0.1]] }; },
   // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone on his open palm at his
   // chest, grinning; from low, against the sky (Crater review 2: the stone floated at his ear, in the same setup as shot 5)
@@ -464,7 +468,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const D = digSide(DAD, 0.3 + 0.7 * u, cam, true), kh = add(MOM, -0.42, 1.18, -0.25);
     return { light: "today", dof: 0.15, focus: head(DAD), cam,
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { hw: [kh], heading: PI })],
-      shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.0, -0.02, 0.3), r: 0.36 }],
+      shovels: [D.sh], holes: [D.hole], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.0, -0.02, 0.3), r: 0.36 }],
       gems: [{ p: add(kh, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }],
       subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM), 0.25], ["the stone", kh, 0.05], ["the blade", L3(D.sh.a, D.sh.b, 0.68), 0.1]] }; },
   // Visitors have found tens of thousands of diamonds.: four visitors side by side across the field, each big in frame and
@@ -481,7 +485,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const ppl: Person3[] = [P("vis3", A5, "smile", 0, { hw: [h5], heading: PI }),
       P("kid", A4, "smile", 0.2, { hw: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], heading: PI }), P("vis2", A1, "smile", 0, { side: { phase: 0, mirror: d1.mirror, stand: true, carry: d1.h1, carry2: d1.h2 } })];
     const glints: V3[] = [[-0.5, 8.4], [0.6, 8.0], [-1.4, 7.8], [1.3, 8.9]].map(([x, z]) => add(gF(x - 2.95, z), 0, 0.012, 0));
-    return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: -0.5 }, grips: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], cam, bucket: gF(-2.6, 9.7),
+    return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], holes: [d1.hole], sieve: { p: sv, tilt: -0.5 }, grips: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], cam, bucket: gF(-2.6, 9.7),
       heaps: [{ p: add(d1.g, -camRight(cam)[0] * 0.9, -0.02, 0.4), r: 0.34 }],
       gems: [{ p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.05, -0.05), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.04, 0.0), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
       subjects: [...ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, 1.5), 0.25] as [string, V3, number]), ["the sieve", sv, 0.28], ["the blade", L3(d1.sh.a, d1.sh.b, 0.68), 0.1]] }; },
