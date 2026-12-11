@@ -117,6 +117,10 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
 export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [292, -12.5, 6], [39, 14, 7], [-10.3, 30.9, 2.5], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
+/** shot 02's second picture looks at the hat from the front quarter (camera about WAG + (-0.9, 0.6, -2.65)): a low rock
+ *  mound in its lower frame (offset x, offset z, size, squash, seed) */
+const FORE: [number, number, number, number, number][] = [[-0.3, -1.2, 0.2, 0.62, 91001], [-0.12, -1.32, 0.13, 0.7, 91002], [-0.45, -1.08, 0.12, 0.66, 91003], [-0.2, -1.45, 0.08, 0.7, 91004], [-0.5, -1.36, 0.09, 0.6, 91005], [-0.62, -1.42, 0.14, 0.62, 91006], [-0.7, -1.25, 0.08, 0.7, 91007]];
+
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
 
 // =====================================================================================================================
@@ -164,6 +168,11 @@ export function buildDesert(): DesertSet {
     for (let i = 0; i < 900; i++) { const x = WAG.x - 2.2 + 4.8 * rr(i * 2.3 + 171), z = WAG.z - 3.6 + 2.6 * rr(i * 4.1 + 173), dh = Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05);
       if (dh < 0.55) continue; const s = 0.018 + 0.03 * rr(i * 3.1 + 177);
       fl.push({ g: rockGeo(s, i + 63000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.9) * 6, 1), tint: 0.45 + 0.5 * rr(i * 5.3) }); }
+    // a low rock mound on the sand in front of the wagon, in the line of the close look at the hat
+    // from the front quarter (shot 02's second picture; Clark recheck 4: its bottom 40 % was still flat sand with pebbles).
+    // Low enough to stay under the hat in that picture, and left of the first picture's narrow view
+    for (const [dx, dz, s, sq, sd] of FORE) { const x = WAG.x + dx, z = WAG.z + dz;
+      sl.push({ g: rockGeo(s, sd, 1, sq), m: M4(x, floorY(x, z) - s * 0.25, z, sd * 0.7, 1), tint: 0.78 + 0.08 * (sd % 3) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);
