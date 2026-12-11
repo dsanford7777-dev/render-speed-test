@@ -68,13 +68,15 @@ export const chartTex = () => ctex("clChart", 640, 820, (g, r) => {
 export const mapTex = () => ctex("clMap", 820, 640, (g, r) => {
   oldPaper(g, r, 820, 640, "#efe6cc");
   g.fillStyle = "rgba(190,160,110,0.35)"; g.beginPath(); g.moveTo(0, 640); g.bezierCurveTo(200, 520, 300, 300, 820, 240); g.lineTo(820, 640); g.closePath(); g.fill();
-  g.strokeStyle = "rgba(90,70,50,0.35)"; g.lineWidth = 4; g.beginPath(); g.moveTo(410, 0); g.lineTo(410, 640); g.stroke();
+  // the state lines and the state names only (Clark review 2: city labels repeated the captions word for word)
+  g.strokeStyle = "rgba(90,70,50,0.45)"; g.lineWidth = 5; g.setLineDash([16, 10]);
+  g.beginPath(); g.moveTo(250, 0); g.lineTo(470, 640); g.stroke(); g.beginPath(); g.moveTo(620, 0); g.lineTo(620, 640); g.stroke(); g.setLineDash([]);
   const A: [number, number] = [130, 470], Bp: [number, number] = [700, 250];
-  g.strokeStyle = "#c0302a"; g.lineWidth = 12; g.setLineDash([30, 22]); g.beginPath(); g.moveTo(A[0], A[1]); g.bezierCurveTo(330, 440, 560, 400, Bp[0], Bp[1]); g.stroke(); g.setLineDash([]);
-  for (const p of [A, Bp]) { g.fillStyle = "#2a1f16"; g.beginPath(); g.arc(p[0], p[1], 20, 0, 6.3); g.fill(); }
-  fitText(g, "BAKERSFIELD", 260, 575, 104, 500, "#2a1f16", TIMES, "900");
-  fitText(g, "SALT LAKE", 540, 66, 100, 520, "#2a1f16", TIMES, "900");
-  fitText(g, "CITY", 540, 160, 100, 520, "#2a1f16", TIMES, "900");
+  g.strokeStyle = "#c0302a"; g.lineWidth = 14; g.setLineDash([30, 22]); g.beginPath(); g.moveTo(A[0], A[1]); g.bezierCurveTo(330, 440, 560, 400, Bp[0], Bp[1]); g.stroke(); g.setLineDash([]);
+  for (const p of [A, Bp]) { g.fillStyle = "#2a1f16"; g.beginPath(); g.arc(p[0], p[1], 24, 0, 6.3); g.fill(); }
+  fitText(g, "CALIF.", 150, 300, 96, 210, "#2a1f16", TIMES, "900");
+  fitText(g, "NEV.", 535, 600, 96, 150, "#2a1f16", TIMES, "900");
+  fitText(g, "UTAH", 725, 470, 96, 160, "#2a1f16", TIMES, "900");
 });
 /** the park's marker: a brown routed board, IN MEMORY OF / SERGEANT JOHN J. CLARK in big cream letters, the story in lines below */
 export const markerTex = () => ctex("clMarker", 1536, 980, (g, r) => {

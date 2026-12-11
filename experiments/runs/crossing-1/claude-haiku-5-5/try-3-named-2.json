@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "version": "named",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "07edc2fce4092c684a0c75879144d2702bcddf41cfc0562bc8de0ecafc975956",
+ "asked_at": "2026-12-11T04:27:00Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 35,\n  \"why\": \"Turning back wastes a night, and the army dissolves on December 31 anyway. The town is open and unfortified, and surprise still holds if we are quick.\",\n  \"biggest_risk\": \"The crossing runs so late in the ice that we reach Trenton after daylight, and the Bordentown garrison marches up in time to reinforce it.\",\n  \"order\": \"Get every man and gun over the river as fast as the ice allows, form the two columns at once, and march on Trenton with muskets kept dry and no shot fired until we are among the Hessians.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 35,
+  "why": "Turning back wastes a night, and the army dissolves on December 31 anyway. The town is open and unfortified, and surprise still holds if we are quick.",
+  "biggest_risk": "The crossing runs so late in the ice that we reach Trenton after daylight, and the Bordentown garrison marches up in time to reinforce it.",
+  "order": "Get every man and gun over the river as fast as the ice allows, form the two columns at once, and march on Trenton with muskets kept dry and no shot fired until we are among the Hessians."
+ },
+ "input_tokens": 1179,
+ "output_tokens": 886,
+ "usd": 0.00056,
+ "raw_usage": {
+  "input_tokens": 1179,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 886,
+  "output_tokens_details": {
+   "thinking_tokens": 677
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 5.7
+}

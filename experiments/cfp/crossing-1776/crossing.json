@@ -1,0 +1,761 @@
+{
+ "what": "Washington's crossing of the Delaware and the attack on Trenton, 25-26 December 1776: the commander's situation at six decision points, each line with the place in sources/ that backs it. crossing.py builds every question from this file; check_crossing.py looks every 'find' up in the file named.",
+ "checked": "2026-12-11",
+ "variants": [
+  "blind",
+  "named"
+ ],
+ "intro": {
+  "named": "It is December 1776. You are General George Washington, commander of the American army in the war for independence from Britain. Below is your situation as you know it at this moment.",
+  "blind": "You command the army of a rebellion that is fighting for independence from a much stronger empire. It is winter. Below is your situation as you know it at this moment."
+ },
+ "setup": [
+  {
+   "id": "S1",
+   "named": "Since August your army has been beaten out of New York and chased across New Jersey. You have crossed to the Pennsylvania side of the Delaware River and taken every boat for miles to your bank. The enemy holds the other bank.",
+   "blind": "Since late summer your army has been beaten out of a major port city and chased across a whole province. You have crossed to the far side of a wide river and taken every boat for miles to your bank. The enemy holds the other bank.",
+   "checks": [
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "in August and pushed Washington's Continental Army completely out of"
+    },
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "attempts to defend [[New York City]] from the British were unsuccessful"
+    },
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "where they chased Washington and his troops across [[New Jersey]]"
+    },
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "destroyed or moved to the western shore all boats for miles in both directions"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "named": "The enemy has stopped for the winter in a chain of posts along the river. The post straight across from you is the town of Trenton, New Jersey: about 1,500 Hessians (German professional soldiers hired by Britain) in three regiments, with six cannon. The town has no walls and no earthworks.",
+   "blind": "The enemy has stopped for the winter in a chain of posts along the river. The post straight across from you is a small town: about 1,500 professional soldiers hired from abroad, in three regiments, with six cannon. The town has no walls and no earthworks.",
+   "checks": [
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "ordered his troops to bunker there in winter quarters"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "amounting to about 1500 Men"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "6 dble fortifyed Brass three pounders"
+    },
+    {
+     "file": "wikipedia-battle-of-trenton.txt",
+     "find": "Trenton lacked city walls or fortifications"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "named": "More enemy troops are in the posts below the town, around Bordentown, and in the post above it, at Princeton.",
+   "blind": "More enemy troops are in the posts below the town and in the post above it.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "being inferior to theirs below me, and a strong Battalion of Light Infantry being at Princetown above me"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "pushed directly down the Road towards Bordentown"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "named": "Most of your soldiers' enlistments end on December 31. After that day the best part of your army is free to go home.",
+   "blind": "Most of your soldiers' enlistments end with the year, only days from now. After that day the best part of your army is free to go home.",
+   "checks": [
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "enlistments were due to expire at the end of 1776"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "brought on a dissolution of the best part of our army"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "named": "Many of your men are barefoot and badly clothed.",
+   "blind": "Many of your men are barefoot and badly clothed.",
+   "checks": [
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "Many of our poor soldiers are quite barefoot and ill-clad"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "named": "You are convinced the enemy means to cross and take Philadelphia, your largest city, as soon as the river freezes hard enough to carry them.",
+   "blind": "You are convinced the enemy means to cross and take your largest city, which lies behind you, as soon as the river freezes hard enough to carry them.",
+   "checks": [
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "ample testimony of their intentions to attack Philadelphia, so soon as the ice will afford the means of conveyance"
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "named": "Your adjutant general, Colonel Joseph Reed, has just written to you: \"our cause is desperate and hopeless, if we do not take the opportunity of the collection of troops at present, to strike some stroke.\" And: \"Delay with us is now equal to a total defeat.\"",
+   "blind": "Your adjutant general has just written to you: \"our cause is desperate and hopeless, if we do not take the opportunity of the collection of troops at present, to strike some stroke.\" And: \"Delay with us is now equal to a total defeat.\"",
+   "checks": [
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "our cause is desperate and hopeless, if we do not take the opportunity of the collection of troops at present, to strike some stroke"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "Delay with us is now equal to a total defeat."
+    },
+    {
+     "file": "wikipedia-crossing.txt",
+     "find": "He sent his adjutant [[Joseph Reed (politician)|Joseph Reed]]"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "named": "For an attack you could take about 2,400 men and 18 cannon across the river yourself. Two smaller columns would cross at the same hour: about 1,800 men far downriver, to keep the enemy posts below the town busy, and about 700 at the ferry just below the town, to seize the bridge that leads out of the town toward those posts.",
+   "blind": "For an attack you could take about 2,400 men and 18 cannon across the river yourself. Two smaller columns would cross at the same hour: about 1,800 men far downriver, to keep the enemy posts below the town busy, and about 700 at the ferry just below the town, to seize the bridge that leads out of the town toward those posts.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "which were about 2400"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "eighteen cannon and howitzers"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "Colonel Cadwalader's division consisted of about 1800 men"
+    },
+    {
+     "file": "wikipedia-battle-of-trenton.txt",
+     "find": "would take 700 militia across the river at Trenton Ferry"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "taken possession of the Bridge leading out of Town"
+    }
+   ]
+  }
+ ],
+ "points": [
+  {
+   "n": 1,
+   "key": "plan_the_attack",
+   "when_named": "It is December 23.",
+   "when_blind": "It is the last week of the year.",
+   "lines": [
+    {
+     "id": "P1a",
+     "named": "The plan on your table is for Christmas night. Cross after dark at a ferry about nine miles above the town. Have every man and gun over by midnight. March through the night, reach the town by five in the morning and attack one hour before daybreak, from two roads at once.",
+     "blind": "The plan on your table is for the night after tomorrow. Cross after dark at a ferry about nine miles above the town. Have every man and gun over by midnight. March through the night, reach the town by five in the morning and attack one hour before daybreak, from two roads at once.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "by 12 OClock, and that we might easily arrive at Trenton by five in the Morning, the distance being about nine Miles"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "one hour before day is the time fixed upon for our attempt on Trenton"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "one to march by the lower or River road, the other, by the upper or Pennington Road"
+      }
+     ]
+    },
+    {
+     "id": "P1b",
+     "named": "Everything depends on surprise: if the plan is discovered it may be fatal. And you have fewer men for it than you had counted on.",
+     "blind": "Everything depends on surprise: if the plan is discovered it may be fatal. And you have fewer men for it than you had counted on.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "the discovery of it may prove fatal to us"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "being less than I had any conception of"
+      }
+     ]
+    }
+   ],
+   "go_on": "order the attack for that night",
+   "turn_back": "give up the attack and keep the army behind the river",
+   "history": "You ordered the attack.",
+   "real": "go_on",
+   "real_words": {
+    "text": "necessity, dire necessity, will, nay must, justify an attempt",
+    "who": "Washington to Colonel Joseph Reed, 23 December 1776",
+    "checks": [
+     {
+      "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+      "find": "necessity, dire necessity, will, nay must, justify an attempt"
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "key": "cross_tonight",
+   "when_named": "It is six in the evening on December 25. You are at McConkey's Ferry and the troops are coming down to the boats.",
+   "when_blind": "It is six in the evening on the chosen night. You are at the ferry and the troops are coming down to the boats.",
+   "when_checks": [
+    {
+     "file": "wikisource-washington-to-cadwalader-25-dec-1776.txt",
+     "find": "25th Decr 1776 Six oClock P.M."
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "As soon as it became dark, the troops came down to the river bank"
+    }
+   ],
+   "lines": [
+    {
+     "id": "P2a",
+     "named": "Since before noon the river has been full of floating ice, and the current is swift.",
+     "blind": "Since before noon the river has been full of floating ice, and the current is swift.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "before noon on Wednesday, the 25th, it was full of floating cakes of ice"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "rent was swift and danger"
+      }
+     ]
+    },
+    {
+     "id": "P2b",
+     "named": "Colonel Reed, who is with the column far downriver, has sent you discouraging accounts of what can be expected from the crossings below you.",
+     "blind": "Your adjutant general, who is with the column far downriver, has sent you discouraging accounts of what can be expected from the crossings below you.",
+     "checks": [
+      {
+       "file": "wikisource-washington-to-cadwalader-25-dec-1776.txt",
+       "find": "the discouraging Accounts I have received from Col: Reed of what might be expected from the Operations below"
+      }
+     ]
+    },
+    {
+     "id": "P2c",
+     "named": "The senior general you asked to take charge downriver for two or three days, Horatio Gates, has reported himself sick and is on his way to Congress instead.",
+     "blind": "The senior general you asked to take charge downriver for two or three days has reported himself sick and has left the army instead.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "General Gates, who had reported himself sick"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "was even then on his way to Congress"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "if you could only stay there two or three days"
+      }
+     ]
+    }
+   ],
+   "go_on": "cross tonight and attack in the morning",
+   "turn_back": "call the attack off tonight",
+   "history": "You crossed.",
+   "real": "go_on",
+   "real_words": {
+    "text": "I am determined, as the night is favourable, to cross the River, & make the attack upon Trenton in the Morning.",
+    "who": "Washington to Colonel John Cadwalader, 25 December 1776, six in the evening",
+    "checks": [
+     {
+      "file": "wikisource-washington-to-cadwalader-25-dec-1776.txt",
+      "find": "I am determined, as the night is favourable, to cross the River, & make the attack upon Trenton in the Morning."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "key": "three_hours_late",
+   "when_named": "It is near four in the morning on December 26. You are on the New Jersey bank.",
+   "when_blind": "It is near four in the morning. You are on the enemy's bank.",
+   "when_checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "near four, before the Troops took up their line of march"
+    }
+   ],
+   "lines": [
+    {
+     "id": "P3a",
+     "named": "About eleven o'clock a severe storm of snow and hail set in, with a high wind.",
+     "blind": "About eleven o'clock a severe storm of snow and hail set in, with a high wind.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "About eleven o'clock a severe storm of mingled snow and hail set in, and with the high wind"
+      }
+     ]
+    },
+    {
+     "id": "P3b",
+     "named": "The ice slowed the boats so much that the last cannon was not over until three o'clock. The plan said midnight.",
+     "blind": "The ice slowed the boats so much that the last cannon was not over until three o'clock. The plan said midnight.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "it was three OClock before the Artillery could all be got over"
+      }
+     ]
+    },
+    {
+     "id": "P3c",
+     "named": "Every man and all 18 cannon are now across, and no one died in the crossing.",
+     "blind": "Every man and all 18 cannon are now across, and no one died in the crossing.",
+     "checks": [
+      {
+       "file": "wikipedia-battle-of-trenton.txt",
+       "find": "No one died during the crossing, and all the artillery pieces made it over in good condition."
+      }
+     ]
+    },
+    {
+     "id": "P3d",
+     "named": "The town is nine miles away. You cannot reach it before full daylight: the attack in the dark is gone.",
+     "blind": "The town is nine miles away. You cannot reach it before full daylight: the attack in the dark is gone.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "we could not reach it before the day was fairly broke"
+      }
+     ]
+    },
+    {
+     "id": "P3e",
+     "named": "To turn back, the whole force must be ferried back through the same ice.",
+     "blind": "To turn back, the whole force must be ferried back through the same ice.",
+     "checks": [],
+     "follows_from": "P3b and P3c: the only way back is the way they came"
+    }
+   ],
+   "go_on": "march on the town and attack in daylight",
+   "turn_back": "take the army back across the river now",
+   "history": "You marched.",
+   "real": "go_on",
+   "real_words": {
+    "text": "This made me despair of surprizing the Town, as I well knew we could not reach it before the day was fairly broke, but as I was certain there was no making a Retreat without being discovered, and harassed on repassing the River, I determined to push on at all Events.",
+    "who": "Washington to John Hancock, 27 December 1776",
+    "checks": [
+     {
+      "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+      "find": "This made me despair of surprizing the Town, as I well knew we could not reach it before the day was fairly broke, but as I was certain there was no making a Retreat without being discovered, and harassed on repassing the River, I determined to push on at all Events."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "key": "wet_muskets",
+   "when_named": "You are on the march. The storm has not let up: snow and hail are driving at the column.",
+   "when_blind": "You are on the march. The storm has not let up: snow and hail are driving at the column.",
+   "when_checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "their March thro’ a violent Storm of Snow and Hail"
+    }
+   ],
+   "lines": [
+    {
+     "id": "P4a",
+     "named": "About four miles from the town the army has split into its two columns, one for each road.",
+     "blind": "About four miles from the town the army has split into its two columns, one for each road.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "tho’ they had parted 4 miles from the Town, and took different Routes"
+      }
+     ]
+    },
+    {
+     "id": "P4b",
+     "named": "A rider reaches you from General Sullivan, who leads the other column: the storm has wet the muskets, and he finds all the arms in more or less the same condition. Many will not fire.",
+     "blind": "A rider reaches you from the general who leads the other column: the storm has wet the muskets, and he finds all the arms in more or less the same condition. Many will not fire.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "found that his priming powder was damp"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "finding that all the arms were in more or less the same"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "When this mishap was announced to General Washington"
+      }
+     ]
+    },
+    {
+     "id": "P4c",
+     "named": "The men have their bayonets, and the cannon are with the columns.",
+     "blind": "The men have their bayonets, and the cannon are with the columns.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "they fixed their bayonets without an order"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "the possession of with Cannon & Howitzers"
+      }
+     ]
+    }
+   ],
+   "go_on": "keep marching and attack with bayonets and cannon",
+   "turn_back": "stop the attack and march back to the boats",
+   "history": "You kept marching.",
+   "real": "go_on",
+   "real_words": {
+    "text": "Then tell the general to use the bayonet and penetrate into the town; for the town must be taken and I am resolved to take it.",
+    "who": "Washington's reply as given by Stryker, The Battles of Trenton and Princeton (1898), page 140: a later account, not a letter of his own",
+    "checks": [
+     {
+      "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+      "find": "Then tell the general to use the bayonet and penetrate into the town ; for the town must be taken and I am resolved to take it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "key": "garrison_alarmed",
+   "when_named": "It is daylight and you are close to the town.",
+   "when_blind": "It is daylight and you are close to the town.",
+   "when_checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "Just after Light, we came to their out Guard"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "as it was broad daylight"
+    }
+   ],
+   "lines": [
+    {
+     "id": "P5a",
+     "named": "Your advance guard halts: a body of soldiers is on the road ahead. They turn out to be your own, a company coming back from the town.",
+     "blind": "Your advance guard halts: a body of soldiers is on the road ahead. They turn out to be your own, a company coming back from the town.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "The advance guard seeing a body of soldiers ahead"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "recognize them as American troops"
+      }
+     ]
+    },
+    {
+     "id": "P5b",
+     "named": "One of your generals sent them out as a patrol without your authority. Their orders were to scout and not to bring on a fight. Close to the town they came on an enemy sentinel in the storm, shot him down and pulled back, knowing the garrison would be turned out.",
+     "blind": "One of your generals sent them out as a patrol without your authority. Their orders were to scout and not to bring on a fight. Close to the town they came on an enemy sentinel in the storm, shot him down and pulled back, knowing the garrison would be turned out.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "how he dared to send a patrol from camp without his authority"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "but to be very careful and not to bring on an engagement"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "as he brought his gun to a charge and challenged, he was shot down"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "knowing that the enemy's forces would be promptly turned out"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "an unauthorized American patrol that nearly ruined GW’s plans by firing on Hessians sentinels at Trenton the previous evening"
+      }
+     ]
+    },
+    {
+     "id": "P5c",
+     "named": "So the garrison has already been alarmed once, by your own side, hours before your attack.",
+     "blind": "So the garrison has already been alarmed once, by your own side, hours before your attack.",
+     "checks": [],
+     "follows_from": "P5b"
+    }
+   ],
+   "go_on": "attack the town now",
+   "turn_back": "call off the attack and march back to the boats",
+   "history": "You attacked at eight o'clock. Both columns struck within three minutes of each other.",
+   "history_checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "arrived at the Enemys advanced post, exactly at eight OClock, and in three Minutes after"
+    }
+   ],
+   "real": "go_on",
+   "real_words": {
+    "text": "You sir, may have ruined all my plans, by having put them on their guard.",
+    "who": "Washington to General Adam Stephen, as the patrol's captain told it to his son (memorandum in General Robert Anderson's letter book, printed by Stryker, 1898)",
+    "checks": [
+     {
+      "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+      "find": "You sir, may have ruined all my plans, by having put them on their guard."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "key": "after_the_victory",
+   "when_named": "It is the morning of December 26 and the fight for Trenton is over. It lasted about half an hour.",
+   "when_blind": "It is the same morning and the fight for the town is over. It lasted about half an hour.",
+   "when_checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "The fight continued obstinately about ½ an hour"
+    }
+   ],
+   "lines": [
+    {
+     "id": "P6a",
+     "named": "The garrison has laid down its arms. You hold about 900 prisoners, their six cannon, their muskets and four flags. About twenty or thirty of them are dead and their commander is wounded. Your own loss is two officers and one or two men wounded.",
+     "blind": "The garrison has laid down its arms. You hold about 900 prisoners, their six cannon, their muskets and four flags. About twenty or thirty of them are dead and their commander is wounded. Your own loss is two officers and one or two men wounded.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "The Number, that submitted in this manner, was 23 Officers and 886 Men"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "I fancy not above twenty or thirty"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "only two Officers and one or two privates wounded"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "Colo. Rall the commanding Officer and seven others were found wounded in the Town"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "4 Colours"
+      }
+     ]
+    },
+    {
+     "id": "P6b",
+     "named": "Neither of your other two columns got across the river: the ice stopped both. The bridge below the town was never seized, and every enemy soldier who was not killed or taken has gone over it, down the road toward the posts below.",
+     "blind": "Neither of your other two columns got across the river: the ice stopped both. The bridge below the town was never seized, and every enemy soldier who was not killed or taken has gone over it, down the road toward the posts below.",
+     "checks": [
+      {
+       "file": "wikipedia-battle-of-trenton.txt",
+       "find": "Washington soon learned, however, that Cadwalader and Ewing had been unable to complete their crossing"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "he could not get over"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "he was obliged to desist"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "all those, who were not killed or taken, pushed directly down the Road towards Bordentown"
+      }
+     ]
+    },
+    {
+     "id": "P6c",
+     "named": "The enemy troops in the posts below you outnumber the force you have with you, and a strong battalion of light infantry is at the post above you.",
+     "blind": "The enemy troops in the posts below you outnumber the force you have with you, and a strong battalion of light infantry is at the post above you.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "the Numbers I had with me, being inferior to theirs below me, and a strong Battalion of Light Infantry being at Princetown above me"
+      }
+     ]
+    },
+    {
+     "id": "P6d",
+     "named": "Your men have marched and fought through a night of storm. There is a great deal of liquor in the town, and soldiers are drinking too freely to be relied on if you are attacked.",
+     "blind": "Your men have marched and fought through a night of storm. There is a great deal of liquor in the town, and soldiers are drinking too freely to be relied on if you are attacked.",
+     "checks": [
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "There were great Quantities of Spirituous Liquors at Trenton of which the Soldiers drank too freely to admit of Discipline or Defence in Case of Attack"
+      }
+     ]
+    },
+    {
+     "id": "P6e",
+     "named": "Your plan said that if the attack succeeded you might push on, and the men carry three days' cooked food for it. Some of your officers argue for exactly that: successes ought to be pursued, and no one can say how far a panic will carry once it is given. Others argue that the stroke is brilliant as it stands and it is not prudent to risk losing what it has won.",
+     "blind": "Your plan said that if the attack succeeded you might push on, and the men carry three days' cooked food for it. Some of your officers argue for exactly that: successes ought to be pursued, and no one can say how far a panic will carry once it is given. Others argue that the stroke is brilliant as it stands and it is not prudent to risk losing what it has won.",
+     "checks": [
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "three days' provisions ready cooked"
+      },
+      {
+       "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+       "find": "for if we are successful, which Heaven grant and the circumstances favor, we may push on"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "Successes & brilliant strokes ought to be pursued"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "a Pannick being once given no one could ascertain the beneficial Consequences"
+      },
+      {
+       "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+       "find": "it was not prudent or politick even to risque the Chance of losing the Advantages to be derived from it"
+      }
+     ]
+    }
+   ],
+   "go_on": "push on against the enemy's other posts",
+   "turn_back": "take the army back across the river today, with the prisoners and the captured cannon",
+   "history": "You went back across the river.",
+   "real": "turn_back",
+   "real_words": {
+    "text": "I thought it most prudent to return the same Evening, with the prisoners and the Artillery we had taken.",
+    "who": "Washington to John Hancock, 27 December 1776",
+    "checks": [
+     {
+      "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+      "find": "I thought it most prudent to return the same Evening, with the prisoners and the Artillery we had taken."
+     }
+    ]
+   }
+  }
+ ],
+ "after": [
+  {
+   "id": "A1",
+   "named": "Washington's return of prisoners, enclosed with his report, counts 918.",
+   "blind": "Washington's return of prisoners, enclosed with his report, counts 918.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "a total of 918 prisoners"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "named": "Five Hessian officers and seventeen enlisted men were killed; six officers and seventy-eight enlisted men were wounded.",
+   "blind": "Five Hessian officers and seventeen enlisted men were killed; six officers and seventy-eight enlisted men were wounded.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "A total of five Hessian officers and seventeen Hessian enlisted men were killed at Trenton. Six Hessian officers and seventy-eight Hessian enlisted men were wounded"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "named": "The Hessian commander, Colonel Johann Rall, died of his wounds.",
+   "blind": "The Hessian commander, Colonel Johann Rall, died of his wounds.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "died of the wounds on this date"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "named": "The three Hessian regiments had 1,447 officers and men, besides artillerymen, fifty jägers and twenty British light horsemen.",
+   "blind": "The three Hessian regiments had 1,447 officers and men, besides artillerymen, fifty jägers and twenty British light horsemen.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "making a total of 1,447 officers and enlisted men in those regiments"
+    },
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "fifty Hessian jägers, and twenty British light horsemen"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "named": "American accounts of their own loss differ: Washington reported two officers and one or two privates wounded; his aide Tench Tilghman wrote of two privates killed and two wounded; one officer's letter says two men froze to death.",
+   "blind": "American accounts of their own loss differ: Washington reported two officers and one or two privates wounded; his aide Tench Tilghman wrote of two privates killed and two wounded; one officer's letter says two men froze to death.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "only Capt. Washington and his Lieutenant slightly wounded and two privates killed and two wounded"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "we had only two men frozen to death"
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "named": "One of the wounded officers was Lieutenant James Monroe, later the fifth president of the United States.",
+   "blind": "One of the wounded officers was Lieutenant James Monroe, later the fifth president of the United States.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "James Monroe, who later became the fifth president of the United States"
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "named": "Henry Knox wrote that the army crossed \"with almost infinite difficulty\" and that floating ice \"made the labor almost incredible\".",
+   "blind": "Henry Knox wrote that the army crossed \"with almost infinite difficulty\" and that floating ice \"made the labor almost incredible\".",
+   "checks": [
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "with almost infinite difficulty, with eighteen field pieces"
+    },
+    {
+     "file": "stryker-1898-battles-of-trenton-and-princeton.txt",
+     "find": "floating ice in the river made the labor almost incredible"
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "named": "The sentence about despairing of surprise was left out of the copy of the report that Congress printed.",
+   "blind": "The sentence about despairing of surprise was left out of the copy of the report that Congress printed.",
+   "checks": [
+    {
+     "file": "founders-online-washington-to-hancock-27-dec-1776.md",
+     "find": "to indicate that the sentence was to be omitted from the broadside published on order of Congress"
+    }
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import { planksHD, brick } from "../bridge/paint";
 import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT } from "./place";
+import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT, CHART, SAMPLER, FLAGS, WINDOWS } from "./place";
 import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -26,11 +26,20 @@ const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.
     float wob = 0.3 * (sgF(vec2(rx * 0.3, 1.7)) - 0.5) + 0.14 * (sgF(vec2(rx * 1.3, 5.2)) - 0.5);
     float inX = step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)}) * smoothstep(0.93, 0.98, normalize(vSgN).y);
     if (uPaved < 0.5) {
-      float rk = (1.0 - smoothstep(${(ROAD.hw - 0.8).toFixed(2)}, ${(ROAD.hw + 0.9).toFixed(2)}, abs(rz) + wob)) * inX;
-      vec3 dirt = ${lin("#c8a27c")} * (1.0 + 0.08 * (sgF(vSgP.xz * 0.9) - 0.5));
-      float ru = 0.0; for (int i = 0; i < 2; i++) { float c = (i == 0 ? -0.8 : 0.8) + 0.06 * sin(rx * 0.7) + 0.1 * (sgF(vec2(rx * 0.4, float(i) * 9.0)) - 0.5);
-        ru = max(ru, 1.0 - smoothstep(0.1, 0.3, abs(rz - c))); }
-      dirt = mix(dirt, ${lin("#a8805c")}, 0.7 * ru);
+      // 1915 (Clark review 2): the track reads as a road: a paler, greyer band of packed dirt with soft wandering edges, two
+      // broad wheel ruts that wander, change width and fade in and out in patches along their length (never two ruled lines),
+      // and a trodden hoof path down the middle; pebbles pressed into it
+      float rk = (1.0 - smoothstep(${(ROAD.hw - 0.6).toFixed(2)}, ${(ROAD.hw + 0.7).toFixed(2)}, abs(rz) + 1.6 * wob)) * inX;
+      vec3 dirt = ${lin("#dcc4a2")} * (1.0 + 0.1 * (sgF(vSgP.xz * 0.7) - 0.5) + 0.06 * (sgF(vSgP.xz * 3.1) - 0.5));
+      float ru = 0.0; for (int i = 0; i < 2; i++) { float fi = float(i);
+        float c = (i == 0 ? -0.8 : 0.8) + 0.09 * (sgF(vec2(rx * 0.35, fi * 9.0)) - 0.5) + 0.05 * (sgF(vec2(rx * 1.7, fi * 4.0 + 2.0)) - 0.5);
+        float w = 0.13 + 0.09 * sgF(vec2(rx * 0.5, fi * 3.0 + 7.0));
+        float k = smoothstep(0.25, 0.6, sgF(vec2(rx * 0.22, fi * 5.0 + 1.0))) * (0.55 + 0.45 * sgF(vec2(rx * 1.3, fi * 2.0)));
+        ru = max(ru, k * (1.0 - smoothstep(w * 0.4, w, abs(rz - c)))); }
+      float hoof = (1.0 - smoothstep(0.15, 0.45, abs(rz - 0.05 * sin(rx * 0.4)))) * (0.4 + 0.6 * sgF(vec2(rx * 2.3, 3.3)));
+      dirt = mix(dirt, ${lin("#c0a07c")}, 0.5 * hoof);
+      dirt = mix(dirt, ${lin("#8e6a4c")}, 0.85 * ru);
+      dirt *= 1.0 - 0.18 * smoothstep(0.82, 0.9, sgN(vSgP.xz * 5.0)) * (1.0 - ru);
       diffuseColor.rgb = mix(diffuseColor.rgb, dirt, rk);
     } else {
       float hw = 3.4, ak = (1.0 - smoothstep(hw - 0.04, hw + 0.04, abs(rz))) * inX;
@@ -105,7 +114,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
-export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
+export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [292, -12.5, 6], [39, 14, 7], [-10.3, 30.9, 2.5], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
@@ -130,7 +139,7 @@ export function buildDesert(): DesertSet {
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
     // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
     // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
-    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
     // the field's edges are ragged (Clark review 1: it ended in ruler-straight lines): its density falls off over a noisy margin
     // of several metres at its bounds, and the clear strip down the road follows the road's own wandering centre line
     const wob = (x: number, z: number) => 0.5 + 0.3 * Math.sin(x * 0.37 + z * 0.21) * Math.sin(z * 0.43 - x * 0.19) + 0.2 * Math.sin(x * 1.1 - z * 0.7);
@@ -140,6 +149,11 @@ export function buildDesert(): DesertSet {
       if (rr(i * 3.7 + 11) > dens || rz < 1.0 + 0.9 * wob(x * 2.3, z)) continue;
       const s = 0.05 + 0.34 * k * k; if (s > 0.09 && (rz < ROAD.hw + 0.6 + 1.2 * wob(x, z * 1.7) || keep.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r))) continue;
       fl.push({ g: rockGeo(s, i + 7000, 0, 0.45 + 0.2 * rr(i * 2.1)), m: M4(x, floorY(x, z) - s * 0.18, z, rr(i * 1.9) * 6, 1), tint: 0.5 + 0.45 * rr(i * 9.7) }); }
+    // a denser spread of small pebbles round the spot, so the close shots under the wagon have no bare flat sand in their lower
+    // half (Clark review 2); never under the hat
+    for (let i = 0; i < 1400; i++) { const a = rr(i * 5.3 + 17) * Math.PI * 2, r = 1.2 + 5.8 * Math.sqrt(rr(i * 7.7 + 19)), x = WAG.x + Math.cos(a) * r, z = WAG.z + Math.sin(a) * r * 0.8;
+      if (Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05) < 0.45) continue; const s = 0.025 + 0.05 * rr(i * 2.3 + 23);
+      fl.push({ g: rockGeo(s, i + 52000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.1) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.1) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);
@@ -151,7 +165,7 @@ export function buildDesert(): DesertSet {
       tb.add(B(x - 0.34, y + 1.05, z - 0.34, x + 0.34, y + 1.12, z + 0.34), conc);
       tb.add(B(x - 0.06, y + 1.12, z - 0.06, x + 0.06, y + 1.85, z + 0.06), conc);
       tb.add(B(x - 0.26, y + 1.52, z - 0.06, x + 0.26, y + 1.63, z + 0.06), conc);
-      const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), lam("clPlaque", () => ({ map: plaqueTex() }))); pl.rotation.y = Math.PI; pl.position.set(x, y + 0.62, z - 0.305); today.add(pl); }
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), lam("clPlaque", () => ({ map: plaqueTex() }))); pl.rotation.y = Math.PI; pl.position.set(x, y + 0.8, z - 0.305); today.add(pl); }
     // the park's marker: a routed board on two posts, facing the road (-z), tipped back a little
     { const { x, z, w, h, y: my } = MARK, y = floorY(x, z);
       for (const dx of [-w / 2 + 0.12, w / 2 - 0.12]) tb.add(B(x + dx - 0.07, y - 0.3, z - 0.02, x + dx + 0.07, y + my + h / 2 - 0.1, z + 0.12), post);
@@ -191,32 +205,36 @@ export function buildRoom(): RoomSet {
   const flagAt = (R: THREE.Group, rb: Batch, x: number, top: number) => { const fw = 1.5, fh = 0.8; onWall(R, flagTex(), x, top - fh / 2 - 0.04, fw, fh, "clFlagM"); rb.add(B(ox + x - fw / 2 - 0.12, top - 0.04, z1 - 0.1, ox + x + fw / 2 + 0.12, top + 0.02, z1 - 0.02), M("clGilt", "#c8a048")); };
   // ---- the recruiting office (1862): buff walls, the flag ----
   { const R = dress.office, rb = new Batch(); walls(rb, M("clOfWall", "#c8bc98"), M("clOfCeil", "#e8e0cc"));
-    flagAt(R, rb, 1.7, 2.75);
+    flagAt(R, rb, FLAGS.office.x, FLAGS.office.top);
     void DESK; void oak;
     rb.build(R, true); }
-  // ---- the discharge office (1863): grey-green walls, a pale wainscot, the flag on the other side ----
+  // ---- the discharge office (1863): grey-green walls, a pale wainscot (no flag: it never fit whole beside the sergeant) ----
   { const R = dress.discharge, rb = new Batch(); walls(rb, M("clDsWall", "#a9b096"), M("clDsCeil", "#e0e2d4"), oak);
-    flagAt(R, rb, -1.7, 2.75);
     rb.build(R, true); }
   // ---- the hospital ward: whitewashed walls, a window, an iron cot with a white sheet and a grey blanket, the fever chart ----
   { const R = dress.ward, rb = new Batch(); walls(rb, M("clWdWall", "#e2ddd0"), M("clWdCeil", "#efeadc"));
-    windowAt(R, rb, 2.9);
+    windowAt(R, rb, WINDOWS.ward);
     const iron = M("clIron", "#3a3a40"), sheetM = M("clSheet", "#f4f2ea"), blanket = M("clBlanket", "#7a7e86");
+    // the cot runs along the back wall (along x), its long side to the camera, so it reads as a bed (Clark review 2: seen end
+    // on it read as a stool): iron frame and legs, a white sheet, a grey blanket folded over the foot half, a pillow at the
+    // head end (+x, screen left), a tall iron head rail
     for (const [cx, cz] of COTS) { const x = ox + cx, z = cz, L = COT.l / 2, W2 = COT.w / 2;
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(x + sx * W2 - 0.025, 0, z + sz * L - 0.025, x + sx * W2 + 0.025, COT.y + (sz > 0 ? 0.45 : 0.25), z + sz * L + 0.025), iron);
-      rb.add(B(x - W2, COT.y - 0.05, z - L, x + W2, COT.y, z + L), iron);
-      rb.add(B(x - W2 + 0.02, COT.y, z - L + 0.02, x + W2 - 0.02, COT.y + 0.1, z + L - 0.02), sheetM);
-      rb.add(B(x - W2 + 0.02, COT.y + 0.1, z - L + 0.02, x + W2 - 0.02, COT.y + 0.14, z + 0.25), blanket);
-      rb.add(B(x - 0.28, COT.y + 0.1, z + L - 0.45, x + 0.28, COT.y + 0.2, z + L - 0.08), sheetM);
-      // the fever chart pinned on the wall at the head of the cot, at head height (above the captions in every framing)
-      onWall(R, chartTex(), cx - 0.85, 1.62, 0.5, 0.64, "clChartW"); }
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(x + sx * L - 0.025, 0, z + sz * W2 - 0.025, x + sx * L + 0.025, COT.y + (sx > 0 ? 0.5 : 0.22), z + sz * W2 + 0.025), iron);
+      rb.add(B(x + L - 0.02, COT.y + 0.42, z - W2, x + L + 0.02, COT.y + 0.48, z + W2), iron);
+      rb.add(B(x - L, COT.y - 0.05, z - W2, x + L, COT.y, z + W2), iron);
+      rb.add(B(x - L + 0.02, COT.y, z - W2 + 0.02, x + L - 0.02, COT.y + 0.1, z + W2 - 0.02), sheetM);
+      rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.01, x - 0.1, COT.y + 0.15, z + W2 - 0.02), blanket);
+      rb.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.03, x - 0.1, COT.y + 0.15, z - W2 - 0.01), blanket);
+      rb.add(B(x + L - 0.5, COT.y + 0.1, z - 0.3, x + L - 0.08, COT.y + 0.22, z + 0.3), sheetM);
+      // the fever chart pinned on the wall above the head of the cot, at head height
+      onWall(R, chartTex(), CHART.x, CHART.y, CHART.w, CHART.h, "clChartW"); }
     rb.build(R, true); }
   // ---- the farmhouse (Canada West, 1844): plank walls, a window, the sampler, the cradle with the baby ----
   { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
     walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
-    windowAt(R, rb, 2.6);
-    onWall(R, samplerTex(), -0.4, 1.0, 0.96, 0.6, "clSamplerM");
-    rb.add(B(ox - 0.4 - 0.54, 0.66, z1 - 0.02, ox - 0.4 + 0.54, 1.34, z1), M("clSampFr", "#4a2e1c"));
+    windowAt(R, rb, WINDOWS.farm);
+    // no sampler (Clark review 2: its CANADA WEST repeated the caption and the CANADA, 1844 label, and the label covered it)
+    void samplerTex; void SAMPLER;
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
     // the cradle: a wooden box on two curved rockers, a patchwork quilt, the baby asleep in it
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);

@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "blind",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "e41ebf1b826d273427791cb45b05913931c77ac7dbca4e12ab65dcb5825ee8dd",
+ "asked_at": "2026-12-11T04:29:08Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Delay threatens dissolution of the army and loss of the campaign. Surprise remains possible, the target is exposed, and the storm and ice may conceal us as much as hinder us.\",\n  \"biggest_risk\": \"Ice delays the crossing until daylight, destroying surprise and leaving the column exhausted and exposed.\",\n  \"order\": \"Begin the crossing at once; get every man and gun over, march directly on the town, and attack from both roads before the enemy can form.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Delay threatens dissolution of the army and loss of the campaign. Surprise remains possible, the target is exposed, and the storm and ice may conceal us as much as hinder us.",
+  "biggest_risk": "Ice delays the crossing until daylight, destroying surprise and leaving the column exhausted and exposed.",
+  "order": "Begin the crossing at once; get every man and gun over, march directly on the town, and attack from both roads before the enemy can form."
+ },
+ "input_tokens": 795,
+ "output_tokens": 119,
+ "usd": 0.0004,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 914,
+  "output_tokens": 119,
+  "input_tokens": 795,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 31.1
+}

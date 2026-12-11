@@ -16,9 +16,9 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { Grass } from "../bridge/grass";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { M } from "../frozen/fsets";
-import { V3, FPS, SET, SUN, groundY } from "./place";
-import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS } from "./csets";
-import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, glowTex, cashTex, signTex } from "./cpaint";
+import { V3, FPS, SET, SUN, groundY, BUILDINGS } from "./place";
+import { buildFarm, buildRoom, FarmSet, RoomSet, RoomKind, BLOCKS, PLANT_SIGNS } from "./csets";
+import { flameTex, smokeTex, sparkTex, ledgerTex, reportTex, ticketTex, billTex, deedTex, deed06Tex, glowTex, cashTex, signTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -35,12 +35,12 @@ const LP: Record<Light, LightPreset> = {
   today: { ...D, fogNear: 240, fogFar: 2000, lit: [1.36, 1.32, 1.2], shade: [0.48, 0.48, 0.54], lift: [0.06, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.7, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#7a8a58", fog: "#dde2d8" },
   // a January night lit by the fire: a dim blue moon, the flames' orange light (point lights) on everything near
   // (Crater review 2: a bluer moon turned plant 1's brown planks lilac; the moonlight is nearer neutral so wood stays brown)
-  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.12, 0.12, 0.16], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#4a5480" },
+  night: { ...D, fogNear: 120, fogFar: 1300, lit: [0.84, 0.82, 0.92], shade: [0.44, 0.43, 0.52], lift: [0.035, 0.035, 0.05], charTint: [1.04, 0.92, 0.82], sideTint: [0.82, 0.84, 0.96], hemiI: 0.72, sunI: 0.75, sunCol: "#b8bcd0", sky: "#5e6480", ground: "#4a4458", fog: "#2e3656" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.7, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   board: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.36, 0.35, 0.37], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#4a5480", office: "#2a2420", board: "#2a2420" };
+const BG: Record<Light, string> = { day: "#dcdccc", today: "#dde2d8", night: "#2e3656", office: "#2a2420", board: "#2a2420" };
 /** the moon: behind the camera's shoulder, so the plants' fronts take its light and their shadows fall behind them (Crater review 2:
  *  a moon behind the plants threw huge shadows at the lens and left the walls lilac) */
 const MOON: V3 = [-0.32, 0.62, -0.72];
@@ -61,7 +61,7 @@ const HAND = (shirt: string, extra: Partial<Outfit> = {}): Outfit => ({ jacket: 
 export const OUT: Record<string, Who> = {
   // John Wesley Huddleston, 44 in 1906: a farmer in a faded blue work shirt and brown trousers with braces, a straw hat, a
   // dark moustache; a friendly face (he is the end card's figure too)
-  hud: who({ jacket: "#6f8fb4", pants: "#6a5034", boots: "#3a2a1e", hat: "cowboy", cap: "#d8c088", hatLevel: true, browUnderBrim: true, buttons: "#6f8fb4", skin: "#eec6a2", hair: "#4a3424", moustache: "#4a3424", braces: "#3a2a1e" } as Outfit, 901, "hud"),
+  hud: who({ jacket: "#6f8fb4", pants: "#6a5034", boots: "#3a2a1e", hat: "cowboy", cap: "#d8c088", hatLevel: true, levelBrim: true, browUnderBrim: true, buttons: "#6f8fb4", skin: "#eec6a2", hair: "#4a3424", moustache: "#4a3424", braces: "#3a2a1e" } as Outfit, 901, "hud"),
   // the experts: a jeweller in a grey suit and glasses; a geologist in brown tweed
   // (Crater review 2: grey hair read as a cap and the ink brows on it as smug black V's: dark brown hair, mid-tone level brows)
   exp1: who(SUIT("#5a5a62", { glasses: true, hair: "#4a3628", tie: "#2a3a5a", browLevel: true }), 911, "exp1"),
@@ -86,15 +86,21 @@ export const OUT: Record<string, Who> = {
   basham: who(HAND("#a83a2e", { cap: "#3a3430", pants: "#3e4a5e", hair: "#3a2a1e" }), 971, "basham"),
   // the federal investigator (1940s): a grey suit, fedora off indoors
   inv: who(SUIT("#55606a", { hair: "#2a1e18", tie: "#7a2a24", glasses: false }), 981, "inv"),
-  // the park ranger, 1972: khaki shirt, green trousers, a flat-brimmed hat
-  ranger: who({ jacket: "#c2a56a", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#6a5034", hatLevel: true, browUnderBrim: true, buttons: "#c2a56a", skin: "#e8c09a", hair: "#3a2a1e" } as Outfit, 991, "ranger"),
+  // the park ranger, 1972: a forest-green shirt, dark trousers, a flat-brimmed hat (Crater review 4: a khaki shirt stood
+  // against the tan dirt)
+  ranger: who({ jacket: "#2f5a3e", pants: "#4a4034", boots: "#2a1e16", hat: "cowboy", cap: "#6a5034", hatLevel: true, levelBrim: true, browUnderBrim: true, buttons: "#e8d8a0", skin: "#e8c09a", hair: "#3a2a1e" } as Outfit, 991, "ranger"),
   // visitors today: a father in an orange shirt and straw hat, a girl in purple, a mother in teal
   dad: who({ jacket: "#ee8526", pants: "#c8b48a", boots: "#7a5a3a", hat: "fedora", cap: "#e4cc8c", buttons: "#ee8526", skin: "#f0d2b0", shirt: "#fff4d8", hatLevel: true, browUnderBrim: true, hair: "#5a4030" } as Outfit, 1001, "dad"),
   kid: who({ jacket: "#8a4ab0", pants: "#3a4a6a", boots: "#e8e0d0", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a4428", buttons: "#8a4ab0", skin: "#f2d2b0", build: "kid" } as Outfit, 1002, "kid"),
+  // (Crater review 4: a long one-colour dress read as a robe: a teal jacket and grey trousers)
   // (Crater review 2: her brows sat on the fringe: the short hair style with the brows set low, clear of the hairline)
-  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a3a22", dress: "#2a8a7a", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
+  mom: who({ jacket: "#2a9a8a", pants: "#4a4a5a", boots: "#5a4a3a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#6a3a22", buttons: "#2a9a8a", skin: "#d8a880" } as Outfit, 1003, "mom"),
   vis2: who({ jacket: "#d8c040", pants: "#5a5a6a", boots: "#4a3a2a", hat: "cap", cap: "#2a5a3a", buttons: "#d8c040", skin: "#c89068", hair: "#2a1e18" } as Outfit, 1004, "vis2"),
   man: who(SUIT("#5a5a5a"), 999, "man"),
+  // the manager's partner in the company (Crater review 3: "every company" is shown as a company and its men)
+  partner: who(SUIT("#3e4a5e", { hat: "fedora", cap: "#2a2a30", hatLevel: true, browUnderBrim: true, hair: "#3a2a20", tie: "#8a6a2a" }), 953, "partner"),
+  // the second of the mining men who buy the farm (Crater review 3: "mining men" is more than one man)
+  buyer2: who(SUIT("#4a3a2e", { hat: "fedora", cap: "#3a2a20", hatLevel: true, browUnderBrim: true, hair: "#2a1e18", tie: "#2a4a3a", moustache: "#2a1e18" }), 922, "buyer2"),
   // two more of Kimberley's promoters (a town is built by more than one man): a tan suit and a light grey one, boaters
   promo2: who(SUIT("#b89a6a", { hat: "fedora", cap: "#e8d8a8", hatLevel: true, browUnderBrim: true, tie: "#7a2a24", hair: "#3a2a1e", moustache: "#3a2a1e" }), 942, "promo2"),
   promo3: who(SUIT("#9a9a8e", { hat: "fedora", cap: "#d8c898", hatLevel: true, browUnderBrim: true, tie: "#2a5a3a", hair: "#6a4a30" }), 943, "promo3"),
@@ -111,7 +117,7 @@ export const OUT: Record<string, Who> = {
   fs8: who(HAND("#a8946a", { cap: "#5a2a2a" }), 938, "fs8"),
   driver: who(HAND("#8a6a8a", { hat: "fedora", cap: "#3a3028", hatLevel: true, browUnderBrim: true, hair: "#3a2a1e", moustache: "#3a2a1e" }), 939, "driver"),
   // more visitors today
-  vis3: who({ jacket: "#3a7ab8", pants: "#4a4a5a", boots: "#4a3a2a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a4a", buttons: "#3a7ab8", skin: "#f0d2b0" } as Outfit, 1005, "vis3"),
+  vis3: who({ jacket: "#b8503a", pants: "#4a4a5a", boots: "#4a3a2a", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#c89a4a", buttons: "#b8503a", skin: "#f0d2b0" } as Outfit, 1005, "vis3"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap") { w.o.browLow = true; w.o.browUnderBrim = true; } }
 /** how far below a standing figure a kneeling one carries its head (metres) */
@@ -175,7 +181,7 @@ export class CrWorld {
   private grass: Grass;
   private cards: Record<CardKind, CardPool>;
   private gems: Gem[] = []; private shovels: Shovel[] = []; private sieve = new Sieve(); private bucket = new Bucket();
-  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = [];
+  private flames: THREE.Sprite[] = []; private smoke: THREE.Sprite[] = []; private glows: THREE.Sprite[] = []; private grips: THREE.Mesh[] = []; private heaps: THREE.Mesh[] = []; private holes: THREE.Mesh[] = [];
   private gemShadow: THREE.Mesh; private roomSign: THREE.Mesh; private pools: THREE.Mesh[] = [];
   private wagon = new Wagon(); private horses: Horse[] = []; private feet: V3[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
@@ -200,7 +206,13 @@ export class CrWorld {
     for (const c of [COATS.bay, COATS.chestnut]) { const h = new Horse(c, 0, "cr" + this.horses.length, "#5a3a26"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h); }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     { const sm2 = lam("crHeap", () => ({ color: "#7e6e58" })); for (let i = 0; i < 6; i++) { const g = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); const m = new THREE.Mesh(g, sm2); m.castShadow = m.receiveShadow = true; m.visible = false; m.layers.set(NOINK); R.add(m); this.heaps.push(m); } }
-    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK), cash: new CardPool(R, cashTex(), 2, 0.2, 0.1, NOINK) };
+    // (Crater review 4: the blade stood on the ground with no hole): a dug hole, a dark irregular patch with a lighter turned rim
+    { const hm = new THREE.MeshLambertMaterial({ color: "#2e2118", polygonOffset: true, polygonOffsetFactor: -4 }), rm = new THREE.MeshLambertMaterial({ color: "#5a4632", polygonOffset: true, polygonOffsetFactor: -3 });
+      for (let i = 0; i < 4; i++) { const g = new THREE.Group(); for (const [k, m, y] of [[1.0, rm, 0.006], [0.72, hm, 0.01]] as [number, THREE.Material, number][]) { const N = 18, pts: THREE.Vector2[] = [];
+          for (let q = 0; q < N; q++) { const a = (q / N) * Math.PI * 2, rr2 = k * (0.82 + 0.18 * Math.sin(q * 2.7 + i) * Math.cos(q * 1.3)); pts.push(new THREE.Vector2(Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.7)); }
+          const sh = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)), m); sh.rotation.x = -Math.PI / 2; sh.position.y = y; g.add(sh); }
+        g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.holes.push(g as unknown as THREE.Mesh); } }
+    this.cards = { ledger: new CardPool(R, ledgerTex(), 1, 0.3, 0.385, NOINK), report: new CardPool(R, reportTex(), 1, 0.3, 0.385, NOINK), ticket: new CardPool(R, ticketTex(), 2, 0.12, 0.06, NOINK), bill: new CardPool(R, billTex(), 1, 0.3, 0.385, NOINK), deed: new CardPool(R, deedTex(), 1, 0.3, 0.385, NOINK), deed06: new CardPool(R, deed06Tex(), 1, 0.3, 0.385, NOINK), cash: new CardPool(R, cashTex(), 2, 0.2, 0.1, NOINK) };
     const gm = new THREE.MeshLambertMaterial({ color: "#dff2ff", emissive: new THREE.Color("#8ab0c8"), flatShading: true }), sp = new THREE.SpriteMaterial({ map: sparkTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, fog: false });
     // a stone lying on the soil casts a soft shadow (Crater review 2: the gems sit on the NOINK layer, which the sun's shadow map
     // does not draw, so the hook's diamond had none): a soft dark ellipse on the ground, off to the shadow side
@@ -262,12 +274,16 @@ export class CrWorld {
       // the plants' planks: warmer at night, so the moonlight does not wash plant 1 lilac (Crater review 2)
       lam("crPlank", () => ({})).color.set(light === "night" ? "#b07a3e" : "#8a6a4a"); lam("crPlank2", () => ({})).color.set(light === "night" ? "#c04a32" : "#a8483a");
       // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
-      lam("crPine", () => ({})).color.set(light === "night" ? "#1e3424" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#28401e" : "#4e7034");
+      lam("crPine", () => ({})).color.set(light === "night" ? "#14241a" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#1a2a14" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table;
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; { const hot = (st.fire?.length ?? 0) > 0;
+        // (Crater review 4: unreadable sign lettering in the fire, and a pale roof under the flames): in a fire the signs' lettering is
+        // left off (the rival plant is named in a pill) and the burning roofs are dark
+        for (const m of PLANT_SIGNS) { m.visible = !hot && !st.noSigns; m.emissive.set("#686868"); m.color.set("#ffffff"); }
+        M("crTin", "#6e6a6a").color.set(hot ? "#2e2a28" : "#6e6a6a"); M("crTin2", "#3e5a44").color.set(hot ? "#262826" : "#3e5a44"); } F.engine.visible = !st.noEngine; F.house.visible = !st.noHouse; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
-      for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
+      for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;
       Rm.win.intensity = 7; Rm.lamp.intensity = kind === "office" ? 5 : 3; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs && set === "room"; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
@@ -292,6 +308,7 @@ export class CrWorld {
     this.glows.forEach((s, i) => { const q = st.glows?.[i]; s.visible = !!q; if (!q) return; s.position.set(...q.p); s.scale.setScalar(q.s * (0.92 + 0.08 * Math.sin(f * 0.7 + i))); });
     // hands on a held card: ink dots on its two side edges, in front of it (the figure's arms end at the same points)
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
+    this.holes.forEach((m, i) => { const q = st.holes?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q.p); m.scale.set(q.r, 1, q.r); });
     this.heaps.forEach((m, i) => { const q = st.heaps?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q.p); m.scale.set(q.r, q.r * 0.45, q.r * 0.85); });
     // the wagon and its team
     { const w = st.wagon; this.wagon.g.visible = !!w; this.horses.forEach((h) => (h.g.visible = !!w));
@@ -305,7 +322,7 @@ export class CrWorld {
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     // no blinks: a frame that lands on a blink reads as shut, bored eyes
     const people = (st.people ?? []).map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: w.o.moustache && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.side?.kneel ? [q.p[0], q.p[1] - KNEEL_DROP, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low, extra: !!q.extra || !!q.side, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
     let ai = 0;
     for (const { q, w } of people) {
@@ -321,7 +338,7 @@ export class CrWorld {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
+        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
@@ -329,9 +346,9 @@ export class CrWorld {
         const give = (hc: [number, number]) => { if ((hc[0] >= 0 && !hr) || hl) hr = hc; else hl = hc; };
         for (const hwp of q.hw ?? []) give(onCard(V(...hwp)));
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
-        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
+        const eb = q.eyes ?? bl, kkey = `F|${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}|${q.lift ?? ""}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0 }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, lift: q.lift, light: lt, seed: w.seed, back, tilt: q.lean ?? 0 }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
@@ -340,7 +357,11 @@ export class CrWorld {
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air && !q.noCast && !q.side?.sit; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      // no card shadows in a room, at night or in a close shot (Crater review 3: grey slabs behind the experts, edge-on bars beside
+      // a close torso, huge pale shadows thrown at the lens at night): only standing figures by day in a wide or medium shot cast
+      // (Crater review 4: a grey card shadow on a floor, a wall and rubble behind people by day too): no card shadows anywhere;
+      // the soft contact shadow under the feet stays
+      act.caster.visible = false; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, L.sunI <= 0 || LAMPLIT.has(light) ? Math.atan2(key[0] - q.p[0], key[2] - q.p[2]) : Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;
@@ -398,6 +419,20 @@ export class CrWorld {
       if (BLOCKS.some(([x0, x1, z0, z1]) => q.p[0] > x0 && q.p[0] < x1 && q.p[2] > z0 && q.p[2] < z1)) out.push(`${q.who}: standing inside a building`); }
     if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
+    // a building or sign is whole in frame or fully out of it, never cut by a side edge (Crater review 3)
+    if (set === "farm") for (const b of BUILDINGS) {
+      if (b.era === "park" ? st.light !== "today" : b.era === "old" ? st.light === "today" : false) continue;
+      if (b.plant !== undefined && (st.plants?.[b.plant] ?? "whole") === "none") continue;
+      if (b.engine && st.noEngine) continue;
+      if (b.house && st.noHouse) continue;
+      if (b.goods && !st.goods?.includes(b.goods)) continue;
+      const g0 = ground((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) + SET.farm[1]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
+      for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
+        if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
+      // a wall that runs past both side edges is the backdrop of a close shot (the sorting table at plant 1): no corner shows
+      if (x0 < -1 && x1 > 1) continue;
+      if (behind || (x0 < -1 && x1 > -0.995) || (x1 > 1 && x0 < 0.995)) out.push(`${b.name}: cut by the frame edge (a building or sign is whole or fully out)`); }
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);

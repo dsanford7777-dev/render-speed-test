@@ -325,6 +325,33 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The end card is opaque from its first frame (`solid` on `SubscribeTag`), the mascot present throughout. Rule conflict noted: Dec 4 (feet about 57 %, open sky) vs Eighth Sinks Dec 8 (feet 47 %) vs Lake Mead Dec 10 (stands on the ground); followed the newest: feet at 57 % on the ground with sky behind his head, card lowered so the button stays in reach.
 - (new) The framing check's subject radius for a gem is at least the gem's own size, or the stone "hides behind" itself.
 
+**Crater review 3 (Dec 10: 39 faults)**
+- (new) Buildings are measured, not eyeballed: every building and big sign is in a `BUILDINGS` list (`crater/place.ts`) and the world's `qa()` fails one that is cut by the frame edge; a far building that cannot be framed whole in a shot is switched off for it (`noHouse`, `noEngine`), never left as a sliver. Seven of the 39 faults were cut buildings.
+- (new) No card shadows at all indoors, at night or in close-ups (`noCast` by default there): edge-on they read as grey bars sticking out of a torso or slabs behind legs.
+- (new) A cut changes the picture: the find is a profile kneel (`bodySide` kneel), the next shot front-on with the road sign MURFREESBORO standing in for the caption (`CAPTION_MUTE`); the name pill's tail ends on the head, centred over it.
+- (new) Tools carried by walkers point blade-down at the side; held up blade-up they read as placards.
+- (new) A worker at a table stands at its end in profile, both hands in the heap on it; nothing of him shows through or under the table.
+- (new) Board words stand in for the caption that says them; people beside a board act (one points at the arrow, one holds banknotes), never stand idle.
+- (new) Rooftop flames stand on a roof that is dark (burnt) and differ in size; no flame in front of a wall with nothing burning there. At night the shade lift is low, so trees and roofs do not go ghost-white.
+- (new) A stone shown off is held up beside the shoulder, the arm out to the side, palm up; a hand at chest height in front of the torso reads as a hanging arm or a trowel.
+- (new) A held sieve has the holder's hands outside its rim (`grips` ink dots), tipped toward the lens so it reads round, below the chin.
+- (new) A dig starts with the blade already in the soil (the dig cycle from about 0.4), so the first frame is never a spade standing upright beside the digger like a cane.
+- (new) A park ranger has his hand on the sign's screen-left corner, the sign whole with a margin; at the fee booth one thing crosses the counter at a time (the money, then the ticket), each with both people's hands on it.
+
+**Crater review 4 (Dec 11: 44 faults)**
+- (new) Ground texture is per-pixel, never geometry: soft furrow stripes and mottling in the ground shader (`FURROWGLSL`); no ridge meshes, clods, mounds or heaps that read as hard blotches, and no pale round gravel mounds (they read as clouds on the ground).
+- (new) Card shadows are off everywhere (`caster.visible = false` in `crater/world.ts`), day scenes included.
+- (new) Three pictures in the first 3 s by a whip inside the hook (as Clark); a second named thing in a shot gets its own picture by a whip inside the shot (the rival plant in the fire, with a name pill).
+- (new) A pointing arm reaches about 0.4 m: if the thing pointed at is farther, the gesture is hands on the prop instead (a ledger held between two men, a stone in each man's fingers), never an arm ending in the air or on a head.
+- (new) A hat brim is level on the head (`levelBrim` outfit flag in `bridge/toon.ts`).
+- (new) A name pill's tail is long enough to touch the head it names (`tailPx`), centred over it.
+- (new) Board, sign and wall lettering is about 100 px tall on screen or it is left off (fire signs off while burning, plant boards off in wide shots, the cork board replaced by one big lettered sign).
+- (new) Documents match the deal: a 1906 private sale is a plain DEED (no state name) handed across while the money goes the other way, two separate things in four hands.
+- (new) A town is several buildings (store, hotel, bank); crates are plank boxes; a burning roof is dark; a building burnt in one shot is shown burnt (ruins, the stack standing) in every later shot, from a new setup.
+- (new) Watchers stand side by side facing what they watch; no flames on machines with nothing burning; a flywheel is a solid disc.
+- (new) A dug spade is in the soil of a dark dug hole (`holes`) from the first frame, the shaft leaning; size words get a size cue (the 40-carat stone big in two hands).
+- (new) No dead lower half (an empty desk); a shot whose line names a place shows that place (the mine behind the bribe); a woman digging wears a jacket and trousers, not a long one-colour dress; the end-shot farmer stands above the last captions, then under the end card.
+
 **Clark review 1 (Dec 10: 27 faults)**
 - (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
 - (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
@@ -335,6 +362,26 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A driver is at least 12 % of the frame, facing the way the wagon goes (driver heading = PI/2 - yaw; it was showing the back of his head); never a front card perched on a side-on wagon.
 - (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
 - (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
+
+**Clark review 2 (Dec 11: 58 faults)**
+- (new) Whole or fully out, measured: `clark/world.ts` qa() fails any wall item (chart, cot, flag, window, sign), the wagon, the horse, the riders and today's memorial, marker and park sign when it is cut by the frame edge or sits in the Like/Share column (right of 84 %, 46-84 % down). Where a shot could not hold a thing whole it was taken out of the picture (the discharge-office flag, the farmhouse sampler, the rig behind "His name was").
+- (new) Everything the line is about sits between the label band and the captions: rigs, hats, cradles, papers and plaques end above about 60 % down; a label never covers a sign or a head (the room sign moves, or goes).
+- (new) Nothing rests on a hat and no prop end is aimed into a head: a kepi has a clear gap below the flag; a horse's muzzle, a shaft tip or a chart never touches a hat or a face.
+- (new) Rank reads: chevrons are drawn inside the sleeve outline, gold on blue; a bandaged hand has fingertips and a thumb, never a white disc.
+- (new) A side-on rig gets a side-on (profile) driver facing the way it goes, never a front card; a front card only when the rig comes toward the camera.
+- (new) A tied horse stands broadside at the tailboard with a visible rope from its halter to a knot at the ring; the man tying it faces the ring with both hands on the rope. A parked horse is always there (continuity).
+- (new) Cameras that look across a paved road stand far back with a long lens, so the asphalt is a thin band, not a black lower third; no bush at the frame's edge in a camera's foreground (`CLEAR` in `clark/csets.ts`).
+- (new) Words appear once: no prop lettering (sampler, map city names) that repeats a caption or a label; the map shows state names only.
+- (new) A minor character never wears the mascot's blue; two riders or two men on foot never overlap, and their hat brims have a gap.
+
+**Lake Mead review 3 (Dec 10: 32 faults)**
+- (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
+- (new) Reflections match what stands above the water: calm water mirrors the banks (the water shader raymarches the reflected ray over the ground), a flying plane over glassy water gets a mirrored copy, and no painted backdrop or floating blob shows in the mirror.
+- (new) No grey haze over a cabin shot: the camera is inside the glazing from the first frame (a camera just outside the dome puts the glass tint over the whole picture).
+- (new) A sinking plane leaves broken, noisy rings and a bubble patch, never a regular target of perfect circles; a rough splash collar round anything that lands in the water.
+- (new) The same people are staged the same way every time they reappear (one helper, `stageRafts`): side-on seated crew, one raft near and low, one far and high, never overlapping, heads clear of the captions.
+- (new) What the line names must be in the picture: "one broken arm" shows the sling above the captions, not a head over a gunwale; check the prop or wound itself at full size, not only the face.
+- (new) Fact check file: a Short voiced before Dec 9 still needs `factcheck.md` before its next render (plancheck fails without it).
 
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
@@ -798,7 +845,21 @@ composition `SponsorPreview`.
   the same tempo (it times the captions). `render.yml` uses `mix.m4a` over `voice.mp3`. Run it again whenever align
   rewrites `SEG_TIMES`. (Dec 9 takes: `line-dec9.mp3`, `line-full.mp3`; not used.)
 - **Description and pinned comment:** add `sponsorText(id)` from `sponsors.ts` as its own paragraph, e.g. "This episode
-  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready".
+  is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready?ref=yt".
+- **Link tracking (Daniel, Dec 11 2026):** every written plug link names its platform; the video itself says and shows
+  the plain address (typed-in visits can't be tracked, and that's fine). Use the sponsor's own site
+  (axonlearningco.com, /healthcareready, or fourpinesdigital.com):
+  - YouTube description and comments: `https://axonlearningco.com/?ref=yt` (`sponsorLink(id, "yt")`)
+  - Facebook post: `?ref=fb`; Instagram: captions aren't clickable, so the caption shows the plain address and the
+    bio link carries `?ref=ig` (the bio holds one link: `https://axonlearningco.com/?ref=ig`).
+  - Done in code (`scripts/plug_links.py`): `youtube_upload.py` and `youtube_comment.py` tag any bare link to these
+    sites with `?ref=yt`; `socials.py` adds the plug paragraph to the caption, tags it `?ref=fb` on Facebook and
+    shows the plain address on Instagram. When posting by hand (Chrome, Composio, vidIQ), write the tags yourself.
+  - Already uploaded: manage.json `{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}` lists
+    untagged links on every upload (public ones only with `"includePublic": true`); drop `dryRun` to fix them.
+  - Results: Cloudflare Web Analytics does NOT log query strings (its FAQ), so `?ref=` won't show there. Use its
+    Referrer view instead (youtube.com, facebook.com / l.facebook.com, instagram.com / l.instagram.com) compared with
+    the site's usual daily visits; the tags show up in any tool that reads query strings.
   Links in Shorts descriptions and comments are not clickable (YouTube help 13748639), so the card's address and QR
   code do the work. Tick YouTube's "Includes paid promotion" box on every video with a sponsor spot or one of Daniel's brands in it
   (Daniel, Dec 10 2026): put `"paidPromotion": true` in its upload.json (youtube_upload.py sets it after the upload and
@@ -813,7 +874,9 @@ composition `SponsorPreview`.
   here when the episode is uploaded:
   - axon: Heisman episode, https://youtu.be/lbNpH5VuUuw (public Dec 10 2026, 10 AM CT), before the question-two reveal (Dec 9 board version)
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
-  - next: fourpines
+  - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
+  - axon: football draft episode, https://youtu.be/xbL4XpmwF-0 (scheduled public Dec 21 2026, 10 AM CT), before semifinal 1
+  - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
 
@@ -854,7 +917,11 @@ optional fields, so older videos draw exactly as before.
 painted field, three stands with a crowd, a wall of banners, a press box, a big screen, a sideline board, an analyst
 desk on a stage, and a draft war room. `FbWorld` takes shots of type `FbSt`: `teams: [home, away]` repaints the end
 zones, midfield letters, banners and crowd colours; `board: {key, tex}` puts any canvas on the sideline board, the big
-screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Places:
+screen and the war-room board; `people`, `cards` ("p:Utah" = a team plate) and `cam` work as in the other kits. Every
+shot is drawn from its own `st` alone: a shot with no `board` shows an EMPTY board and big screen, one with no `teams`
+shows Utah against Georgia (`FB_START_TEAMS`), whatever the shot before it had. So name the teams and the board in every
+shot where they can be seen. (Until Dec 10 the world kept the last shot's board, so a full render and a still of the same
+frame could differ; a kit that copied `football/world.ts` before then should take the fix.) Places:
 `FB.desk.spots`, `FB.war.spots`, `onField(yard, across)`, `FB.board`, `FB.screen`. Hosts: `ai:claude`, `ai:gpt`,
 `ai:grok`, `ai:gemini`. Things that cost time: the toons are short (head at about 1.2 to 1.8), so furniture in front of
 them must stay under about 0.7 high above their floor; the cameras sit on the -z side, so +x is screen LEFT; a

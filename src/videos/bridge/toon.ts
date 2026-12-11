@@ -32,6 +32,8 @@ export type Outfit = {
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
+  /** a cowboy hat's brim drawn flat (no curl at the ends) and kept level even when the body leans or the head tilts (Crater review 4: a
+   *  curled straw brim read as tilted in profile and in a walk) */ levelBrim?: boolean;
   /** brows never drawn on a fedora's or cowboy hat's brim: raised brows (a grin) are pushed down under the brim's lower edge,
    *  or left out where there is no room (Sinks review 4: black bars drawn across a straw brim read as marks on the hat) */ browUnderBrim?: boolean;
   /** hat "hair": its lower edge this far down from the crown (fraction of the head's height; default 0.42), a smooth hairline
@@ -498,9 +500,9 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   return undefined;
 };
-const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean) => {
+const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean, lv = 0) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
-  const a = o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
+  const a = o.levelBrim ? -lv : o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
   const R = (pts: P2[]) => rotPts(pts, a, cx, hc);
   const sag = (yb: number, wb: number): P2[] => {
     const base: P2[] = [];
@@ -635,7 +637,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.09 * HH], [hx + wb + 4 * u, yb - 0.09 * HH]]), o.band ?? "#3a2a1e", 0.11 * HH, 0.8 * u));
     p.poly(body, null, ow);
     // (a gentle curl with rounded ends: a sharp upturned tip reads as a spike)
-    const brim = R([[hx - 0.86 * W, yb - 0.1 * HH], [hx - 0.88 * W, yb - 0.05 * HH], [hx - 0.62 * W, yb + 0.03 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.03 * HH], [hx + 0.88 * W, yb - 0.05 * HH], [hx + 0.86 * W, yb - 0.1 * HH], [hx + 0.66 * W, yb - 0.05 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.05 * HH]]);
+    const brim = o.levelBrim ? R([[hx - 0.84 * W, yb - 0.015 * HH], [hx - 0.885 * W, yb + 0.025 * HH], [hx - 0.84 * W, yb + 0.065 * HH], [hx, yb + 0.075 * HH], [hx + 0.84 * W, yb + 0.065 * HH], [hx + 0.885 * W, yb + 0.025 * HH], [hx + 0.84 * W, yb - 0.015 * HH], [hx, yb - 0.02 * HH]]) : R([[hx - 0.86 * W, yb - 0.1 * HH], [hx - 0.88 * W, yb - 0.05 * HH], [hx - 0.62 * W, yb + 0.03 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.03 * HH], [hx + 0.88 * W, yb - 0.05 * HH], [hx + 0.86 * W, yb - 0.1 * HH], [hx + 0.66 * W, yb - 0.05 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.05 * HH]]);
     p.shadedFill(brim, shade(col, 0.88), mul(shade(col, 0.88), SH_FELT), light, 0.9 * W, 0.4);
     p.poly(brim, null, ow);
   } else if (o.hat === "visor") {
@@ -711,6 +713,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.stroke(R([[hx - 0.15 * wb, yb - hd + 4 * u], [hx - 0.45 * wb, yb - 0.4 * hd]]), 2.4 * u, "#e8ecf2");
     const deg = (a * 180) / Math.PI, [bx, by] = R([[hx, yb + 2 * u]])[0];
     p.ell(bx, by, side ? 0.66 * W : 0.72 * W, 0.075 * HH, shade(col, 0.78), ow, 0, 360, deg);
+  } else if (o.hat === "grenadier") {
+    // the tall brass-fronted cap of an 18th-century grenadier or fusilier (the garrison at Trenton, Washington's Crossing
+    // episode, Dec 2026): a pointed brass plate (colour = o.cap), a cloth band round its base (o.band), a white tuft on top
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.24 * HH, wb = 0.34 * W, ht = 0.8 * HH, col = o.cap ?? "#c9a23a", bandC = o.band ?? "#27304e";
+    const body = R([[hx - wb, yb + 2 * u], [hx - wb * 0.92, yb - 0.45 * ht], [hx, yb - ht], [hx + wb * 0.92, yb - 0.45 * ht], [hx + wb, yb + 2 * u]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => { p.band(R([[hx - wb - 4 * u, yb - 0.05 * HH], [hx + wb + 4 * u, yb - 0.05 * HH]]), bandC, 0.13 * HH, 0.8 * u); });
+    p.poly(body, null, ow);
+    const [kx, ky] = R([[hx, yb - ht - 5 * u]])[0]; p.ell(kx, ky, 7 * u, 7 * u, "#e8e2d0", 1.6 * u);
   } else if (o.hat === "mitre") {
     // a bishop's mitre (the Pope): tall white peak, gold bands down the middle and round the base (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.22 * HH, wb = 0.36 * W, ht = 0.95 * HH, col = o.cap ?? "#f4f0e6", gold = "#e0b440";
@@ -1023,11 +1034,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
-  if (o.chevrons && !back) for (const side of [-1, 1]) { // three stacked V stripes, point down, on each upper sleeve
-    const cx = tcx + side * 0.9 * T.a, cy = chin + 0.3 * HH, hw = 11 * u;
-    for (let k = 0; k < 3; k++) { const y = cy + k * 6.5 * u; const pts: P2[] = [[cx - hw, y - 5 * u], [cx, y + 2 * u], [cx + hw, y - 5 * u]];
-      p.stroke(pts, 5.2 * u, INK); p.stroke(pts, 3.4 * u, o.chevrons); }
-  }
+  if (o.chevrons && !back) p.clip(tp, () => { for (const side of [-1, 1]) { // three stacked V stripes, point down, on each upper
+    // sleeve, kept inside the body's outline (Clark review 2: stubs sticking out past the shoulders did not read as rank)
+    const cx = tcx + side * 0.62 * T.a, cy = chin + 0.28 * HH, hw = 13 * u;
+    for (let k = 0; k < 3; k++) { const y = cy + k * 8 * u; const pts: P2[] = [[cx - hw, y - 7 * u], [cx, y + 3 * u], [cx + hw, y - 7 * u]];
+      p.stroke(pts, 6.4 * u, INK); p.stroke(pts, 4.2 * u, o.chevrons); } } });
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));
@@ -1062,8 +1073,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
     const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));
     if (a) { const [hx0, hy] = a.pts[2], hx = opts.armSling && opts.bandage === "l" ? hx0 + 6 * u : hx0;
-      p.ell(hx, hy, 14 * u, 12 * u, "#fbfaf4", 2.6 * u);
-      for (const k of [-1, 1]) p.stroke([[hx - 11 * u, hy + k * 4 * u - 3 * u], [hx + 11 * u, hy + k * 4 * u + 3 * u]], 1.8 * u, "#b0aa9c"); }
+      // a hand, not a disc (Clark review 2): bare fingertips and a thumb in skin poking out of the top of a tall wrapped palm,
+      // the wrap running down onto the wrist, wrap lines across it, a small red stain
+      for (let k = 0; k < 4; k++) p.ell(hx - 10.5 * u + k * 7 * u, hy - 20 * u - (k === 1 || k === 2 ? 2 * u : 0), 3.6 * u, 6 * u, skin, 1.8 * u);
+      p.ell(hx + 16 * u, hy - 4 * u, 6 * u, 3.6 * u, skin, 1.8 * u, 0, 360, -30);
+      p.poly([[hx - 9 * u, hy + 12 * u], [hx + 9 * u, hy + 12 * u], [hx + 8 * u, hy + 26 * u], [hx - 8 * u, hy + 26 * u]], "#fbfaf4", 2.4 * u);
+      p.ell(hx, hy - 2 * u, 15 * u, 18 * u, "#fbfaf4", 2.8 * u);
+      for (const k of [-1, 0, 1]) p.stroke([[hx - 12 * u, hy + k * 8 * u - 3 * u], [hx + 12 * u, hy + k * 8 * u + 3 * u]], 1.6 * u, "#b0aa9c");
+      p.ell(hx + 3 * u, hy - 5 * u, 5 * u, 4.5 * u, "#c0473a", 0.01 * u); }
   }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
@@ -1087,7 +1104,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.hat === "helmet") p.shadedFill(hp.map(([x, y]) => [300 + (x - 300) * 1.1, hc + (y - hc) * 1.07 - 0.02 * HH] as P2), o.cap ?? "#c8ccd2", mul(o.cap ?? "#c8ccd2", SH_FELT), light, 1.1 * H.a, 0.35);
     p.rot = null; return;
   }
-  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
+  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false, rad(Ah));
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY, !!o.browLevel);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
@@ -1102,7 +1119,7 @@ const SLING_KNOT = 0.34;
 export const slingKnotUp = (o: Outfit, seed = 1) => { const H = headBlob(seed, BUILD[o.build ?? "adult"].a, 0), HH = 2 * H.b; return (0.62 + BUILD[o.build ?? "adult"].torso + 1 + SLING_KNOT) * HH; };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "ride" | "sit" | "kneel"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** ride mode: "race" = a jockey on short stirrups (Hayes); "upright" = a stock / cavalry seat (Dubois, Nov 28): sitting up
@@ -1188,6 +1205,11 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     // the soles on the card's foot line, so the figure's point is the floor under the seat
     hipY = ankY - l2 - 6 * u;
     for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 1.02 + dx * u, ankY], pitch: 0, near });
+  } else if (mode === "kneel") {
+    // down on one knee in profile (Crater review 3: a front-on kneel read as a short man standing): the near knee on the ground
+    // under the hip with its shin and boot lying back along the ground, the far foot planted ahead with its knee up
+    hipY = ankY - 0.97 * l1;
+    legs.push({ ank: [300 + 0.95 * l1, ankY], pitch: 0, near: false }, { ank: [300 - 0.92 * l2, ankY - 2 * u], pitch: rad(168), near: true });
   } else {
     // standing in profile: the feet a short step apart (Crater review 1: 8 units apart the two legs drew over each other and
     // read as one stick leg)
@@ -1307,7 +1329,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
-  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
+  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean ? rad(lean) : 0);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;

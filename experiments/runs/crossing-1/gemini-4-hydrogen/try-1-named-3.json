@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "46aba2ce30d908e100d2d2c0c2b82e5c098cf4b3c83551b97f1ba29f997eb1f0",
+ "asked_at": "2026-12-11T04:25:46Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 45,\n  \"why\": \"We are already across, and turning back in daylight invites disaster on the ice. Our army dissolves in five days; a desperate stroke now is our only chance to save the cause.\",\n  \"biggest_risk\": \"The Hessians spot us in daylight and form up before we can deploy our artillery.\",\n  \"order\": \"Form the columns and march for Trenton at once; we will take the town by storm.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 45,
+  "why": "We are already across, and turning back in daylight invites disaster on the ice. Our army dissolves in five days; a desperate stroke now is our only chance to save the cause.",
+  "biggest_risk": "The Hessians spot us in daylight and form up before we can deploy our artillery.",
+  "order": "Form the columns and march for Trenton at once; we will take the town by storm."
+ },
+ "input_tokens": 1039,
+ "output_tokens": 607,
+ "usd": 0.00245,
+ "raw_usage": {
+  "completion_tokens": 607,
+  "completion_tokens_details": {
+   "reasoning_tokens": 489
+  },
+  "prompt_tokens": 1039,
+  "total_tokens": 1646
+ },
+ "seconds": 9.5
+}

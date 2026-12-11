@@ -52,20 +52,23 @@ const glazeTex = () => ctex("lmGlaze", 512, 256, (g) => {
 /** a crust of quagga mussels: packed D-shaped shells, each pale with dark zigzag stripes and a dark hinge line, drawn wrapped
  *  round the canvas edges so the crust tiles without a seam (Lake Mead review: oat-flake specks read as gravel, and the old
  *  crust's cut-off shells drew tile seams and torn-paper patches) */
-export const musselTex = () => ctex("lmMussel3", 1024, 1024, (g, r) => {
+export const musselTex = () => ctex("lmMussel4", 1024, 1024, (g, r) => {
   // round-cornered, slightly elongated shells packed edge to edge, each shaded from a dark hinge to a lighter rim with a few
   // soft curved growth bands following the rim (Lake Mead review 1 round 2: sharp zigzag stripes read as a chevron print)
   g.fillStyle = "#2e2a24"; g.fillRect(0, 0, 1024, 1024);
   const shell = (x: number, y: number, w: number, a: number, v: number) => {
     g.save(); g.translate(x, y); g.rotate(a);
-    const h = w * 0.62, path = () => { g.beginPath(); g.moveTo(-w, -h * 0.15); g.bezierCurveTo(-w * 0.7, -h * 1.05, w * 0.5, -h * 1.0, w, -h * 0.1); g.bezierCurveTo(w * 0.85, h * 0.75, -w * 0.6, h * 0.8, -w, -h * 0.15); g.closePath(); };
-    path(); const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, `rgb(${v - 50},${v - 56},${v - 62})`); gr.addColorStop(1, `rgb(${v + 22},${v + 12},${v - 6})`); g.fillStyle = gr; g.fill();
+    const h = w * 0.74, path = () => { g.beginPath(); g.moveTo(-w, -h * 0.15); g.bezierCurveTo(-w * 0.7, -h * 1.05, w * 0.5, -h * 1.0, w, -h * 0.1); g.bezierCurveTo(w * 0.85, h * 0.75, -w * 0.6, h * 0.8, -w, -h * 0.15); g.closePath(); };
+    path(); const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, `rgb(${v - 70},${v - 74},${v - 78})`); gr.addColorStop(0.45, `rgb(${v - 10},${v - 16},${v - 26})`); gr.addColorStop(1, `rgb(${v + 40},${v + 32},${v + 14})`); g.fillStyle = gr; g.fill();
+    // the two valves' seam along the hinge side: a dark line, so each reads as a closed bivalve shell (Lake Mead review 3: the
+    // crust read as brown leaf litter or bark)
+    g.strokeStyle = "rgba(20,14,8,0.8)"; g.lineWidth = Math.max(1.5, w * 0.07); g.beginPath(); g.moveTo(-w * 0.95, -h * 0.12); g.quadraticCurveTo(0, -h * 0.3, w * 0.95, -h * 0.08); g.stroke();
     g.save(); g.clip(); g.lineWidth = w * 0.12; g.strokeStyle = "rgba(30,22,14,0.32)";
     for (const k of [0.35, 0.6, 0.85]) { g.beginPath(); g.ellipse(-w, -h * 0.15, w * 2 * k, h * 1.3 * k, 0, -1.4, 1.4); g.stroke(); }
     g.restore();
     path(); g.strokeStyle = "rgba(16,12,8,0.85)"; g.lineWidth = Math.max(1.5, w * 0.08); g.stroke();
     g.restore(); };
-  for (let i = 0; i < 3400; i++) { const x = r() * 1024, y = r() * 1024, w = 20 + r() * 12, a = r() * Math.PI * 2, v = 118 + (r() * 50 | 0);
+  for (let i = 0; i < 3400; i++) { const x = r() * 1024, y = r() * 1024, w = 22 + r() * 12, a = r() * Math.PI * 2, v = 150 + (r() * 60 | 0);
     for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) { const X = x + dx, Y = y + dy; if (X > -40 && X < 1064 && Y > -40 && Y < 1064) shell(X, Y, w, a, v); } }
 });
 const discTex = () => ctex("lmPropDisc", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 18, 128, 128, 126); gr.addColorStop(0, "rgba(40,40,40,0.0)"); gr.addColorStop(0.6, "rgba(40,40,40,0.2)"); gr.addColorStop(0.93, "rgba(230,200,60,0.32)"); gr.addColorStop(1, "rgba(40,40,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
@@ -92,6 +95,11 @@ const U_MUS = { value: 0 };
 const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 2.2, "lmCrustTri");
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
+/** a prop blade's piece: a flat paddle (thickness along x), w0 wide at its root, w1 at its end, its end rounded when tip; drawn
+ *  as a real blade outline (Lake Mead review 3: box blades drew a rectangular frame round the engine and read as a road roller) */
+const bladeGeo = (len: number, w0: number, w1: number, tip: boolean) => { const sh = new THREE.Shape(); sh.moveTo(-w0 / 2, 0); sh.lineTo(w0 / 2, 0);
+  sh.quadraticCurveTo(w1 * 0.75, len * 0.5, w1 / 2, len * (tip ? 0.86 : 1)); if (tip) sh.quadraticCurveTo(w1 * 0.3, len * 1.02, -w1 * 0.2, len); else sh.lineTo(-w1 / 2, len);
+  sh.quadraticCurveTo(-w1 * 0.7, len * 0.45, -w0 / 2, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -0.035); g.rotateY(Math.PI / 2); return g.toNonIndexed(); };
 type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
 const DARK_M = () => lam("lmDarkM", () => ({ color: "#1c2228", flatShading: true }));
 const GLAZE_M = () => lam("lmGlazeM", () => ({ map: glazeTex(), color: "#ffffff", emissive: "#1a2a36" }));
@@ -156,17 +164,18 @@ export class B29 {
       const E = new THREE.Group(); E.position.set(0, 0, z); this.body.add(E); this.engs.push(E);
       add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
+      { const lip = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 8, 24), METAL_M()); lip.rotation.y = Math.PI / 2; lip.position.set(x0 + 0.02, y, 0); E.add(lip); } // the cowling's round lip: a radial engine's face
       const pg = new THREE.Group(); pg.position.set(x0 + 0.25, y, 0); E.add(pg); this.props.push(pg);
-      const hub = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.15; pg.add(hub);
+      const hub = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.75, 14), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.22; pg.add(hub);
       for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(bg);
         // straight (turning, or caught by the blur) and bent: after the hit each blade is a short root and an outer part curled
         // hard back along the nacelle (Lake Mead review 2: stopped props read as straight crosses)
         const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.4, 0.28).translate(0, 1.2, 0), BLADE_M()); bg.add(b);
         const tip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.29), TIP_M()); tip.position.y = 2.32; b.add(tip);
         const bent = new THREE.Group(); bent.name = "bent"; bg.add(bent);
-        const root = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.95, 0.3).translate(0, 0.47, 0), BLADE_M()); root.rotation.z = 0.35; bent.add(root);
-        const outer = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.25, 0.28).translate(0, 0.62, 0), BLADE_M()); outer.position.set(-Math.sin(0.35) * 0.92, Math.cos(0.35) * 0.92, 0); outer.rotation.z = 1.45 + 0.2 * Math.sin(k * 2.3 + z); bent.add(outer);
-        const tip2 = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.2, 0.29), TIP_M()); tip2.position.y = 1.15; outer.add(tip2); }
+        const root = new THREE.Mesh(bladeGeo(0.95, 0.26, 0.34, false), BLADE_M()); root.rotation.z = 0.35; bent.add(root);
+        const outer = new THREE.Mesh(bladeGeo(1.25, 0.34, 0.24, true), BLADE_M()); outer.position.set(-Math.sin(0.35) * 0.92, Math.cos(0.35) * 0.92, 0); outer.rotation.z = 0.95 + 0.25 * Math.sin(k * 2.3 + z); bent.add(outer); // splayed back like a flower, not folded flat along the cowling (Lake Mead review 3: folded flat, the four blades drew a box frame round the engine: a road roller)
+        }
       const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
     });
   }
@@ -202,7 +211,7 @@ export class B29 {
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
-      this.fin.position.set(-13.4, -1.32, -6.9); this.fin.rotation.set(-Math.PI / 2 + 0.05, 0.3, 0.04); /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
+      this.fin.position.set(-17.6, -1.3, 1.2); this.fin.rotation.set(Math.PI / 2 - 0.04, 0, 0.45); /* behind the tail on its right, root toward the stub, tip out (Lake Mead review 3: lying just past the tail it read as standing on it from high off the nose) */ /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
     else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }
     this.skin(q.skin ?? "metal");
   }
@@ -217,8 +226,8 @@ export class LooseEngine {
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.51; this.g.add(face);
     // the stopped prop, its blades curled back over the cowling (a straight cross read as a tiny "x" at phone size)
     for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.position.x = 0.7; bg.rotation.x = (k * Math.PI) / 2 + 0.3; this.g.add(bg);
-      const root = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.32).translate(0, 0.45, 0), BLADE_M()); root.rotation.z = 0.3; bg.add(root);
-      const outer = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 0.3).translate(0, 0.6, 0), BLADE_M()); outer.position.set(-Math.sin(0.3) * 0.88, Math.cos(0.3) * 0.88, 0); outer.rotation.z = 1.5 + 0.25 * Math.sin(k * 2.1); bg.add(outer); }
+      const root = new THREE.Mesh(bladeGeo(0.9, 0.28, 0.36, false), BLADE_M()); root.rotation.z = 0.3; bg.add(root);
+      const outer = new THREE.Mesh(bladeGeo(1.2, 0.36, 0.26, true), BLADE_M()); outer.position.set(-Math.sin(0.3) * 0.88, Math.cos(0.3) * 0.88, 0); outer.rotation.z = 0.95 + 0.25 * Math.sin(k * 2.1); bg.add(outer); }
     const hub = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.85; this.g.add(hub);
     this.g.scale.setScalar(1.3); // a touch over size so a torn-off engine reads as one at phone size
   }

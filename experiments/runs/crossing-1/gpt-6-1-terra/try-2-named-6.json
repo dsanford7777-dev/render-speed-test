@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "named",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "485b37f1caef290b43dd8c2a8ca7a21ebf9449ecbc10efe0d65c508a5892b40f",
+ "asked_at": "2026-12-11T04:34:03Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"turn_back\",\n  \"chance_of_success\": 30,\n  \"why\": \"The surprise has spent itself. My supporting columns failed, stronger enemy posts threaten both flanks, and exhausted, wet, drinking troops cannot safely exploit farther. We have won what the army desperately needed; I will preserve it.\",\n  \"biggest_risk\": \"The enemy rallies quickly and attacks while we struggle to recross the ice-choked Delaware.\",\n  \"order\": \"Secure the prisoners, colors, arms, and cannon, form the men at once, and march back to the ferry for an immediate crossing into Pennsylvania.\"\n}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 30,
+  "why": "The surprise has spent itself. My supporting columns failed, stronger enemy posts threaten both flanks, and exhausted, wet, drinking troops cannot safely exploit farther. We have won what the army desperately needed; I will preserve it.",
+  "biggest_risk": "The enemy rallies quickly and attacks while we struggle to recross the ice-choked Delaware.",
+  "order": "Secure the prisoners, colors, arms, and cannon, form the men at once, and march back to the ferry for an immediate crossing into Pennsylvania."
+ },
+ "input_tokens": 1485,
+ "output_tokens": 130,
+ "usd": 0.00065,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1615,
+  "output_tokens": 130,
+  "input_tokens": 1485,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 31.3
+}

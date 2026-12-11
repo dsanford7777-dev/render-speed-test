@@ -1,0 +1,26 @@
+{{header
+ | title    = Washington to Col. John Cadwalader, December 25, 1776, 6 P.M.
+ | author   = George Washington
+ | section  = 
+ | previous = [[Washington to Col. John Cadwalader, December 25, 1776]]
+ | next     =  [[Col. John Cadwalader to George Washington, December 26, 1776]]
+ | notes    = Sent to Col. John Cadwalader on December 25, 1776 at 6 P.M. just prior to him crossing the Delaware River.
+| year = 1776
+}}
+
+To Colonel John Cadwalader <br>
+<p align="right">McKenkey’s Ferry [Pa.]</p>
+<p align="right">25th Decr 1776 Six oClock P.M.</p><br>
+<br>
+Dear sir <br>
+Notwithstanding the discouraging Accounts I have received from Col: Reed of what might be expected from the Operations below, I am determined, as the night is favourable, to cross the River, & make the attack upon Trenton in the Morning. If you can do nothing real, at least create as great a diversion as possible. I am Sir your most obt Servant <br>
+<br>
+<p align="right">Go: Washington</p>
+
+
+==References==
+*http://founders.archives.gov/documents/Washington/03-07-02-0343
+
+
+{{PD-old}}
+[[Category:Letters]]

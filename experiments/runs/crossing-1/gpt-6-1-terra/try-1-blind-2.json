@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "e41ebf1b826d273427791cb45b05913931c77ac7dbca4e12ab65dcb5825ee8dd",
+ "asked_at": "2026-12-11T04:24:13Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 58,\n  \"why\": \"The army may dissolve within days, retreat only postpones defeat, and the exposed enemy post offers a rare chance to reverse momentum before the river freezes.\",\n  \"biggest_risk\": \"Ice delays the crossing so badly that surprise is lost and the column attacks exhausted or in daylight.\",\n  \"order\": \"Begin the crossing at once, press every boat and gun through the ice, and march on the town the moment the column is assembled.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 58,
+  "why": "The army may dissolve within days, retreat only postpones defeat, and the exposed enemy post offers a rare chance to reverse momentum before the river freezes.",
+  "biggest_risk": "Ice delays the crossing so badly that surprise is lost and the column attacks exhausted or in daylight.",
+  "order": "Begin the crossing at once, press every boat and gun through the ice, and march on the town the moment the column is assembled."
+ },
+ "input_tokens": 795,
+ "output_tokens": 113,
+ "usd": 0.0004,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 908,
+  "output_tokens": 113,
+  "input_tokens": 795,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 21.6
+}

@@ -55,9 +55,9 @@ export const LakeMead: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* card top at about 20 % (below YouTube's top band); the mascot (Sinks review 8) stands beside the card, big enough and high
-          enough (feet at 47 %, on the far grass) that the button is within one normal arm's reach: no jump, nothing hovering */}
-      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={47} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn />
+      {/* the Crater/Clark end card: opaque and in place from its first frame (solid), never sliding or fading over the captain's
+          cap (Lake Mead review 3, fault 30); the mascot on the sand left of centre (feet 57 %), the captain right of centre under it */}
+      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn solid />
       {voice ? <Audio src={staticFile("lakemead/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

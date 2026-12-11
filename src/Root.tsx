@@ -49,6 +49,7 @@ import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownG
 import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
 import { ShowdownClaude, SHOWDOWN_CLAUDE_FRAMES } from "./videos/showdownclaude/ShowdownClaude";
 import { ShowdownEpisode, SHOWDOWN_EPISODE_FRAMES } from "./videos/showdownepisode/ShowdownEpisode";
+import { Truce, TRUCE_FRAMES, TruceWebb, TRUCEWEBB_FRAMES, TruceHale, TRUCEHALE_FRAMES } from "./videos/truce/Truce";
 import { ShowdownGemini, SHOWDOWN_GEMINI_FRAMES } from "./videos/showdowngemini/ShowdownGemini";
 import { Noons, NOONS_FRAMES } from "./videos/noons/Noons";
 import { Buses, BUSES_FRAMES } from "./videos/buses/Buses";
@@ -59,6 +60,11 @@ import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { CrossingPreview, CROSSING_PREVIEW_FRAMES } from "./videos/crossing/Preview";
+import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CROSSCLAUDE_FRAMES } from "./videos/crossing/Crossing";
+import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
+import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
+import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -76,6 +82,15 @@ import { AbsoluteFill as AF } from "remotion";
 import { Picks, PICKS_FRAMES } from "./videos/picks/Picks";
 import { PicksByu, PICKSBYU_FRAMES } from "./videos/picksbyu/PicksByu";
 import { PicksGrok, PICKSGROK_FRAMES } from "./videos/picksgrok/PicksGrok";
+import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
+import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
+import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
+import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
+import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/HungerGrocer";
+import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
+import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
+import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
+import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
 const SubDemoWide: React.FC = () => <AF><PhoneIf /><SubscribeTag at={3000} /></AF>;
 
@@ -93,6 +108,12 @@ const padded = (C: React.FC) => {
   return P;
 };
 const BridgeShortPadded = padded(BridgeShort);
+const DraftPadded = padded(Draft);
+const DraftGrokPadded = padded(DraftGrok);
+const DraftPuntPadded = padded(DraftPunt);
+const HungerPadded = padded(Hunger);
+const HungerGrocerPadded = padded(HungerGrocer);
+const HungerGusPadded = padded(HungerGus);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
 const FahrenheitPadded = padded(FahrenheitShort);
@@ -138,6 +159,9 @@ const ShowdownGptPadded = padded(ShowdownGpt);
 const ShowdownGrokPadded = padded(ShowdownGrok);
 const ShowdownClaudePadded = padded(ShowdownClaude);
 const ShowdownEpisodePadded = padded(ShowdownEpisode);
+const TrucePadded = padded(Truce);
+const TruceWebbPadded = padded(TruceWebb);
+const TruceHalePadded = padded(TruceHale);
 const ShowdownGeminiPadded = padded(ShowdownGemini);
 const NoonsPadded = padded(Noons);
 const BusesPadded = padded(Buses);
@@ -147,6 +171,13 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const CrossingPreviewPadded = padded(CrossingPreview);
+const CrossingPadded = padded(Crossing);
+const CrossGrokPadded = padded(CrossGrok);
+const CrossClaudePadded = padded(CrossClaude);
+const DreamPadded = padded(Dream);
+const DreamLeadPadded = padded(DreamLead);
+const DreamWallPadded = padded(DreamWall);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -185,6 +216,9 @@ const CrashThumbPadded = padded(CrashThumb);
 const PicksPadded = padded(Picks);
 const PicksByuPadded = padded(PicksByu);
 const PicksGrokPadded = padded(PicksGrok);
+const CountryPadded = padded(Country);
+const CtyGrokPadded = padded(CtyGrok);
+const CtyGemPadded = padded(CtyGem);
 
 export const Root: React.FC = () => (<>
   <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
@@ -278,6 +312,12 @@ export const Root: React.FC = () => (<>
   <Composition id="ShowdownGrokPadded" component={ShowdownGrokPadded} durationInFrames={SHOWDOWN_GROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownClaude" component={ShowdownClaude} durationInFrames={SHOWDOWN_CLAUDE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownClaudePadded" component={ShowdownClaudePadded} durationInFrames={SHOWDOWN_CLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Truce" component={Truce} durationInFrames={TRUCE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TrucePadded" component={TrucePadded} durationInFrames={TRUCE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="TruceWebb" component={TruceWebb} durationInFrames={TRUCEWEBB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TruceWebbPadded" component={TruceWebbPadded} durationInFrames={TRUCEWEBB_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="TruceHale" component={TruceHale} durationInFrames={TRUCEHALE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="TruceHalePadded" component={TruceHalePadded} durationInFrames={TRUCEHALE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownEpisode" component={ShowdownEpisode} durationInFrames={SHOWDOWN_EPISODE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownEpisodePadded" component={ShowdownEpisodePadded} durationInFrames={SHOWDOWN_EPISODE_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownGemini" component={ShowdownGemini} durationInFrames={SHOWDOWN_GEMINI_FRAMES} fps={30} width={1080} height={1920} />
@@ -294,8 +334,22 @@ export const Root: React.FC = () => (<>
   <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
-  <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CrossingPreview" component={CrossingPreview} durationInFrames={CROSSING_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Crossing" component={Crossing} durationInFrames={CROSSING_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossingPadded" component={CrossingPadded} durationInFrames={CROSSING_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossGrok" component={CrossGrok} durationInFrames={CROSSGROK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossGrokPadded" component={CrossGrokPadded} durationInFrames={CROSSGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossClaude" component={CrossClaude} durationInFrames={CROSSCLAUDE_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossClaudePadded" component={CrossClaudePadded} durationInFrames={CROSSCLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossingPreviewPadded" component={CrossingPreviewPadded} durationInFrames={CROSSING_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="FootballPreviewPadded" component={FootballPreviewPadded} durationInFrames={FOOTBALL_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="Dream" component={Dream} durationInFrames={DREAM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamPadded" component={DreamPadded} durationInFrames={DREAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="DreamLead" component={DreamLead} durationInFrames={DREAMLEAD_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamLeadPadded" component={DreamLeadPadded} durationInFrames={DREAMLEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="DreamWall" component={DreamWall} durationInFrames={DREAMWALL_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="DreamWallPadded" component={DreamWallPadded} durationInFrames={DREAMWALL_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="LooksSheet" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
@@ -372,6 +426,18 @@ export const Root: React.FC = () => (<>
   <Composition id="PhoneThumbPadded" component={PhoneThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Draft" component={Draft} durationInFrames={DRAFT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPadded" component={DraftPadded} durationInFrames={DRAFT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DraftGrok" component={DraftGrok} durationInFrames={DRAFTGROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftGrokPadded" component={DraftGrokPadded} durationInFrames={DRAFTGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPunt" component={DraftPunt} durationInFrames={DRAFTPUNT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DraftPuntPadded" component={DraftPuntPadded} durationInFrames={DRAFTPUNT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Hunger" component={Hunger} durationInFrames={HUNGER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerPadded" component={HungerPadded} durationInFrames={HUNGER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGrocer" component={HungerGrocer} durationInFrames={HUNGER_GROCER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGrocerPadded" component={HungerGrocerPadded} durationInFrames={HUNGER_GROCER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGus" component={HungerGus} durationInFrames={HUNGER_GUS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGusPadded" component={HungerGusPadded} durationInFrames={HUNGER_GUS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Picks" component={Picks} durationInFrames={PICKS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PicksPadded" component={PicksPadded} durationInFrames={PICKS_FRAMES + PAD} fps={30} width={1080} height={1920} />
@@ -379,4 +445,10 @@ export const Root: React.FC = () => (<>
   <Composition id="PicksByuPadded" component={PicksByuPadded} durationInFrames={PICKSBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PicksGrok" component={PicksGrok} durationInFrames={PICKSGROK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PicksGrokPadded" component={PicksGrokPadded} durationInFrames={PICKSGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Country" component={Country} durationInFrames={COUNTRY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CountryPadded" component={CountryPadded} durationInFrames={COUNTRY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="CtyGrok" component={CtyGrok} durationInFrames={CTYGROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
