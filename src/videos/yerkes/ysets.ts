@@ -138,7 +138,17 @@ export function buildStreet(): StreetSet {
     const sb = new Batch(), sbody = M("ykScBody", "#d8a838"), sband = M("ykScBand", "#3a6a4a");
     sb.add(B(-4.5, 0.35, -1.15, 4.5, 2.6, 1.15), sbody); sb.add(B(-4.52, 0.35, -1.17, 4.52, 0.9, 1.17), sband);
     for (let i = -4; i <= 3; i++) sb.add(B(i + 0.12, 1.35, -1.18, i + 0.88, 2.2, 1.18), glass);
-    sb.add(B(-4.8, 2.6, -1.3, 4.8, 2.75, 1.3), roofM); sb.add(B(-3.8, 2.75, -0.6, 3.8, 3.05, 0.6), roofM);
+    sb.add(B(-4.8, 2.6, -1.3, 4.8, 2.75, 1.3), roofM);
+    // the ends: two front windows, a sign board over them, an open platform with its dash panel and a headlamp
+    for (const e of [-1, 1]) { const xe = e * 4.5, xo = e * 4.53, lo = Math.min(xe, xo), hi = Math.max(xe, xo);
+      for (const zz of [-0.55, 0.55]) sb.add(B(lo, 1.35, zz - 0.4, hi, 2.2, zz + 0.4), glass);
+      sb.add(B(lo, 2.27, -0.7, hi + 0.0, 2.52, 0.7), M("ykScSign", "#2a2a2a"));
+      const px = e * 5.15, plo = Math.min(xe, px), phi = Math.max(xe, px);
+      sb.add(B(plo, 0.35, -1.05, phi, 0.5, 1.05), iron);
+      sb.add(B(Math.min(px, px - e * 0.06), 0.5, -1.05, Math.max(px, px - e * 0.06), 1.3, 1.05), sband);
+      for (const zz of [-1.0, 1.0]) sb.add(B(Math.min(px, xe) , 1.3, zz - 0.04, Math.max(px, xe), 2.6, zz + 0.04), iron);
+      const hl = new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16); hl.rotateZ(Math.PI / 2); hl.translate(px + e * 0.04, 1.05, 0); sb.add(hl, M("ykScLamp", "#fff2c0")); }
+ sb.add(B(-3.8, 2.75, -0.6, 3.8, 3.05, 0.6), roofM);
     for (const s of [-1, 1]) for (const zz of [-0.72, 0.72]) { const w = new THREE.CylinderGeometry(0.35, 0.35, 0.1, 18); w.rotateX(Math.PI / 2); w.translate(s * 3, 0.35, zz); sb.add(w, iron); }
     sb.build(streetCar, true); R.add(streetCar); }
 
@@ -158,7 +168,7 @@ export function buildStreet(): StreetSet {
     for (const fx of [-8, 8]) { rb.add(at(cyl(2.0, 2.2, 13, 20), ox + fx, 13.2 + 6.5, zs + 7.5), buff); rb.add(at(cyl(2.05, 2.05, 2.2, 20), ox + fx, 13.2 + 12, zs + 7.5), hull); }
     for (const mx of [-38, 38]) rb.add(at(cyl(0.25, 0.32, 22, 10), ox + mx, 7 + 11, zs + 7.5), M("ykMast", "#6a4a30"));
     // the gangway from the quay up to the hull's door, rails both sides
-    const gx = ox + 6; rb.add(new THREE.BufferGeometry().copy(at(new THREE.BoxGeometry(1.2, 0.12, 4.6), gx, 0, 0, -0.0, 0)), M("ykGang", "#7a5a3a"));
+    const gx = ox + 6; rb.add(new THREE.BufferGeometry().copy(at(new THREE.BoxGeometry(1.2, 0.12, 2.6), gx, 0, 3.3, -0.0, 0)), M("ykGang", "#7a5a3a"));
     { const gw = new THREE.BoxGeometry(1.2, 0.12, 5.2); gw.rotateX(-0.7); gw.translate(gx, 1.7, e + 1.4); rb.add(gw, M("ykGang", "#7a5a3a")); }
     for (const bx of [-30, -12, 22, 40]) { rb.add(at(cyl(0.28, 0.32, 0.7, 12), ox + bx, 0.35, e - 1.0), iron); rb.add(at(cyl(0.38, 0.38, 0.12, 12), ox + bx, 0.75, e - 1.0), iron); }
     rb.build(R, true); }
