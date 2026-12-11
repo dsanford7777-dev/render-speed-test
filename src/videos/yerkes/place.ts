@@ -25,6 +25,9 @@ export const PRISON = { z: 24, len: 90, h: 9, gateW: 4.2, gateH: 6.2, houseW: 18
 /** Chicago: the brick blocks' fronts at z = CHI.backZ; the elevated's centre line at z = CHI.elZ, its deck at CHI.elY;
  *  the street railway's track at z = CHI.carZ */
 export const CHI = { backZ: 26, elZ: 14, elY: 7.2, carZ: 4.5, span: 9 };
+/** the street-railway car (shot 10): body half-length hb, platforms out to hl; it stands on its own far track at z = farZ
+ *  (between the elevated's back columns and the kerb), seen whole over the two men's hats */
+export const SCAR = { hb: 2.2, hl: 2.85, farZ: 19.2 };
 /** the quay: its edge along x at z = QUAY.edge, the water beyond; the ship's hull side at z = QUAY.ship */
 export const QUAY = { edge: 6, ship: 9, shipL: 96, waterY: -1.6 };
 /** the Thames at Lots Road: the near embankment's edge at z = LOTS.near, the far bank at LOTS.far; the station's front

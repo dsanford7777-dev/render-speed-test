@@ -56,8 +56,8 @@ export const Yerkes: React.FC = () => {
       <Overlays />
       <Captions />
       {/* a quiet subscribe card (the Short ends weeks after a death and his debts): no slap, no SMACK!, no mascot; opaque from its
-          first frame, held to the last, high above the guard */}
-      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} popIn solid quiet />
+          first frame, held to the last, high above Yerkes' top hat (recheck 2: at 37.5 % it hid the hat) */}
+      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} popIn solid quiet />
       {voice ? <Audio src={staticFile("yerkes/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
