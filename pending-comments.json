@@ -75,5 +75,12 @@
     "release": "PicksByu-20261210-1940",
     "publishAt": "2026-12-16T22:00:00Z",
     "comment": "BYU or Indiana?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "es9cT0_-3OY",
+    "release": "PicksGrok-20261210-2012",
+    "publishAt": "2026-12-17T01:00:00Z",
+    "comment": "Does Grok's long shot come in?"
   }
 ]
