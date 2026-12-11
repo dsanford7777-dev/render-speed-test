@@ -31,7 +31,26 @@ read as "FDNY" / "MFD". Every source below was opened for this check.
 
 | Text | Status | Claim # |
 |---|---|---|
-| (no labels yet) | verified | - |
+| 1648 | verified | 3 (stamp over the 1648 shot) |
+| PETER STUYVESANT | verified | 3 (name pill) |
+| NEW AMSTERDAM | verified | 3 (the town's name board (in the world)) |
+| NEW YORK | verified | 4 (the new name board, 1664 (in the world)) |
+| UNTIL 1664 | verified | 4 (stamp: "It wasn't called New York until 1664") |
+| 1798 | verified | 6 (stamp) |
+| STATE LEGISLATURE | verified | 6, 15 (the chamber's sign (in the world); the 1798 act and the 1870 charter were passed by the state legislature) |
+| THE FIRE DEPARTMENT OF THE CITY OF NEW YORK | verified | 7 (the 1798 act's heading (in the world)) |
+| TAMMANY HALL | verified | 10, 15 (the clubroom's sign (in the world)) |
+| BOSS TWEED | verified | 11, 15 (name pill) |
+| foreman | verified | 11 (the pill's second line in the Engine Company Six shot) |
+| ENGINE COMPANY 6 | verified | 11 (the firehouse sign (in the world); "Engine Company Six") |
+| 1865 | verified | 12 (stamp) |
+| M.F.D. | verified | 13 (the steam engine's lettering (in the world)) |
+| 5 YEARS | verified | 14 (stamp: "It lasted five years") |
+| 1870 | verified | 15 (stamp) |
+| boss of tammany hall | verified | 15 (the pill's second line) |
+| CITY CHARTER | verified | 15 (the charter's heading (in the world)) |
+| F.D.N.Y. | verified | 17 (the steam engine's new lettering (in the world)) |
+| FDNY | verified | 1, 17 (today's engine's side (in the world)) |
 
 ## Fixes
 
