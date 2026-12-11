@@ -1318,6 +1318,13 @@
    "f1": 235
   },
   {
+   "key": "400",
+   "kind": "stamp",
+   "text": "~400 FT?",
+   "f0": 379,
+   "f1": 411
+  },
+  {
    "key": "madison",
    "kind": "pill",
    "text": "CAPT. ROBERT MADISON",
