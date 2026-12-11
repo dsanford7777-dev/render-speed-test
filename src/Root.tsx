@@ -80,6 +80,9 @@ import { AbsoluteFill as AF } from "remotion";
 import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
+import { Buffalo, BUFFALO_FRAMES } from "./videos/buffalo/Buffalo";
+import { BufGrocer, BUFGROCER_FRAMES } from "./videos/bufgrocer/BufGrocer";
+import { BufTeacher, BUFTEACHER_FRAMES } from "./videos/bufteacher/BufTeacher";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
 import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
 import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
@@ -101,6 +104,9 @@ const padded = (C: React.FC) => {
 };
 const BridgeShortPadded = padded(BridgeShort);
 const DraftPadded = padded(Draft);
+const BuffaloPadded = padded(Buffalo);
+const BufGrocerPadded = padded(BufGrocer);
+const BufTeacherPadded = padded(BufTeacher);
 const DraftGrokPadded = padded(DraftGrok);
 const DraftPuntPadded = padded(DraftPunt);
 const KitTestPadded = padded(KitTest);
@@ -400,6 +406,12 @@ export const Root: React.FC = () => (<>
   <Composition id="PhoneThumbPadded" component={PhoneThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="Buffalo" component={Buffalo} durationInFrames={BUFFALO_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BuffaloPadded" component={BuffaloPadded} durationInFrames={BUFFALO_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BufGrocer" component={BufGrocer} durationInFrames={BUFGROCER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BufGrocerPadded" component={BufGrocerPadded} durationInFrames={BUFGROCER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BufTeacher" component={BufTeacher} durationInFrames={BUFTEACHER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BufTeacherPadded" component={BufTeacherPadded} durationInFrames={BUFTEACHER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Draft" component={Draft} durationInFrames={DRAFT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DraftPadded" component={DraftPadded} durationInFrames={DRAFT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DraftGrok" component={DraftGrok} durationInFrames={DRAFTGROK_FRAMES} fps={30} width={1080} height={1920} />

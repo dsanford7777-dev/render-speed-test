@@ -26,7 +26,7 @@ export const Buffalo: React.FC = () => {
       <Overlays />
       <Captions />
       {/* the subscribe end card, as Paradox Town does (Daniel, Dec 6) */}
-      <SubscribeTag total={BUFFALO_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.ellis.o} seed={OUT.ellis.seed} />
+      <SubscribeTag total={BUFFALO_FRAMES} name="AIRunsEverything" badge="AI" line="real AIs run a town" outfit={OUT.cora.o} seed={OUT.cora.seed} />
       {voice ? <Audio src={staticFile("buffalo/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
