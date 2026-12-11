@@ -55,6 +55,6 @@ const make = (film: Film, folder: string, host: keyof typeof OUT, sp?: Spot): Re
     </AbsoluteFill>
   );
 };
-export const Crossing = make(FILM, "crossing", "wash", SP), CROSSING_FRAMES = FILM.total + SP.len;
-export const CrossGrok = make(GROK, "crossgrok", "gen:grok"), CROSSGROK_FRAMES = GROK.total;
-export const CrossClaude = make(CLAUDE, "crossclaude", "gen:claude"), CROSSCLAUDE_FRAMES = CLAUDE.total;
+export const Crossing = make(FILM, "crossing", "c1", SP), CROSSING_FRAMES = FILM.total + SP.len;
+export const CrossGrok = make(GROK, "crossgrok", "c1"), CROSSGROK_FRAMES = GROK.total;
+export const CrossClaude = make(CLAUDE, "crossclaude", "c1"), CROSSCLAUDE_FRAMES = CLAUDE.total;

@@ -42,8 +42,7 @@ The four AI generals in the pictures are one figure in four colours; they stand 
 Labels: every row of a votes panel is that AI's try-1 `decision` and `chance_of_success` at that point (rows above).
 "NO MEMORY of its own last answer": each point is a fresh call. "necessity, dire necessity, will, nay must, justify an
 attempt": Facts point 1 real_words (Washington to Reed, 23 Dec). "DEC. 26, NEAR 4 AM": Facts point 3 when_named.
-"909 PRISONERS by his own count": Washington to Hancock, 27 Dec. "I thought it most prudent to return the same
-Evening": Facts point 6 real_words. "GROK: 40% and it crossed": try-1-named-2. "6 OF 6", "CLAUDE 5, GROK 3",
+"909 PRISONERS by his own count": Washington to Hancock, 27 Dec. "GROK: 40% and it crossed": try-1-named-2. "6 OF 6", "CLAUDE 5, GROK 3",
 "CLAUDE, ONCE", "9 answers of 9", "CANNOT TELL, Grok, 2 tries of 3": rows 9 and 10. No chance is shown at decision 6
 (the question there is which way to go, so the number does not compare across choices).
 

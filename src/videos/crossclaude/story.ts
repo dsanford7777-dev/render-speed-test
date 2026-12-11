@@ -46,7 +46,7 @@ S("f1", A(5), (s, f) => desk(s, f, "wash", "stern"));
 S("f2", W(5, "I"), (s, f) => camp(s, f, "wash", "firm"));
 S("f3", W(5, "to"), (s, f) => over(s, f, "wash", -5, -1));
 // 6: over to you
-S("g1", A(6) - 4, (s, f) => man(s, f, "wash", SPOT.jersey, "stern"));
+S("g1", A(6) - 4, (s, f) => camp(s, f, "wash", "stern", { light: "night" }, 10, -1));
 
 const votes = (key: string, sub: string, rows: [string, string, number?][], f0: number, f1: number, y = 27.5): Item => ({ key, kind: "votes", sub, text: rows.map(([a, c, p]) => a + "=" + c + (p === undefined ? "" : "=" + p)).join("|"), f0, f1, y });
 export const FILM = makeFilm({

@@ -30,7 +30,7 @@ S("b5", W(1, "Cross"), (s, f) => four(s, f, SPOT.landing, {}, DUSK, -1, army()))
 S("c1", A(2), (s, f) => four(s, f, SPOT.landing, { claude: "go", gpt: "go", gemini: "go" }, DUSK, 1, army()));
 S("c2", W(2, "Grok"), (s, f) => man(s, f, G, at(SPOT.landing), "nervous", DUSK, -1, -1, [0, 1], 4.6, army()));
 S("c3", W(2, "Officers"), (s, f) => V(s, f, SPOT.landing, { claude: "go", gpt: "go", grok: "back", gemini: "go" }, DUSK, 1, army()));
-S("c4", W(2, "return"), (s, f) => river(s, f, BANK, ranks(8), {}, -1));
+S("c4", W(2, "regroup") - 2, (s, f) => river(s, f, BANK, ranks(8), {}, -1));
 // 3: asked again, with the names
 S("d1", A(3), (s, f) => four(s, f, SPOT.table, {}, DUSK));
 S("d2", W(3, "You"), (s, f) => desk(s, f, G, "firm"));
@@ -42,13 +42,14 @@ S("e1", A(4), (s, f) => charge(s, f, "wash", "firm", { puffs: [...smoke(TOWN_X0 
 S("e2", W(4, "real") - 3, (s, f) => { const b = ferry(s, f, 0, 3, 0); return aboard(s, f, b, crew(b, ["b1", "c1", "c2", "wash", "knox", "c3", "b2"], "stern", ["wash"]), GREY, 1, 11.5, "wash"); });
 S("e3", W(4, "other") - 3, (s, f) => four(s, f, SPOT.town, { claude: "back", gpt: "back", gemini: "back" }, GREY));
 S("e4", W(4, "Grok"), (s, f) => V(s, f, SPOT.town, { claude: "back", gpt: "back", grok: "go", gemini: "back" }, GREY, -1));
-S("e5", W(4, "We"), (s, f) => man(s, f, G, at(SPOT.town), "firm", GREY));
+S("e5", W(4, "enemy") - 2, (s, f) => man(s, f, G, at(SPOT.town), "firm", GREY));
 // 5: did it know the story?
 S("f1", A(5), (s, f) => river(s, f, BANK, ranks(8)));
 S("f2", W(5, "Grok"), (s, f) => man(s, f, G, at(SPOT.jersey), "nervous"));
 S("f3", W(5, "Same"), (s, f) => man(s, f, G, at(SPOT.landing), "nervous", DUSK, 1, -1, [0, 1], 4.6, army()));
-S("f4", W(5, "One"), (s, f) => desk(s, f, G, "firm", {}, [], -1));
-S("f5", W(5, "different") - 4, (s, f) => charge(s, f, G, "firm"));
+// (the subscribe card covers the top of the last 3.4 s: wide pictures only under it)
+S("f4", W(5, "One"), (s, f) => river(s, f, BANK, ranks(8), {}, -1));
+S("f5", W(5, "different") - 4, (s, f) => camp(s, f, G, "firm", { light: "night" }));
 // 6: over to you
 S("g1", A(6) - 6, (s, f) => four(s, f, SPOT.landing, {}, {}, 1, army()));
 

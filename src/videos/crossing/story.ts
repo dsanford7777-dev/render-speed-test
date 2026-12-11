@@ -48,7 +48,7 @@ S("v1", A(4), (s, f) => man(s, f, gen("gpt"), one(SPOT.landing, "gpt"), "firm", 
 S("v2", W(4, "Gemini"), (s, f) => man(s, f, gen("gemini"), one(SPOT.landing, "gemini"), "firm", DUSK, -1, -1, [0, 1], 4.6, army()));
 S("v3", W(4, "Claude"), (s, f) => man(s, f, gen("claude"), one(SPOT.landing, "claude"), "nervous", DUSK, 1, -1, [0, 1], 4.6, army()));
 S("v4", W(4, "Grok"), (s, f) => man(s, f, gen("grok"), one(SPOT.landing, "grok"), "nervous", DUSK, -1, -1, [0, 1], 4.6, army()));
-S("v5", W(4, "abort"), (s, f) => V(s, f, SPOT.landing, { claude: "go", gpt: "go", grok: "back", gemini: "go" }, DUSK, 1, army()));
+S("v5", W(4, "Officers") - 2, (s, f) => V(s, f, SPOT.landing, { claude: "go", gpt: "go", grok: "back", gemini: "go" }, DUSK, 1, army()));
 // ---- 5: decision 3, across, three hours late ----
 S("w1", A(5), (s, f) => { const b1 = ferry(s, f, -5, -4, 1), b2 = ferry(s, f, 6, 2, 6); return river(s, f, [b1, b2, BANK[1]], [...crew(b1, ["b1", "c1", "c2", "wash", "c3", "c4", "b2"]), ...crew(b2, ["b3", "c5", "c6", "c7", "c8"])]); });
 S("w2", W(5, "It"), (s, f) => { const b = ferry(s, f, 0, 3, 5); return aboard(s, f, b, crew(b, ["b1", "c1", "c2", "wash", "knox", "c3", "b2"], "stern", ["wash"]), { snow: 1 }, -1, 11.5, "wash"); });
@@ -87,10 +87,10 @@ S("r2", W(10, "Asked"), (s, f) => four(s, f, SPOT.jersey, {}));
 S("r3", W(10, "Claude"), (s, f) => four(s, f, SPOT.jersey, { claude: "go", gpt: "go", gemini: "go" }, {}, -1));
 S("r4", W(10, "Grok"), (s, f) => man(s, f, gen("grok"), one(SPOT.jersey, "grok"), "nervous"));
 // ---- 11: over to you ----
-S("e1", A(11), (s, f) => river(s, f, BANK, ranks(8), {}, -1));
-S("e2", W(11, "3"), (s, f) => { const b = ferry(s, f, 0, 2, 4); return aboard(s, f, b, crew(b, ["b1", "c1", "c2", "wash", "knox", "c3", "b2"], "stern", ["wash"]), { snow: 1 }, 1, 11.5, "wash"); });
-S("e3", W(11, "enemy") - 4, (s, f) => post(s, f, "nervous", {}, 3, -1));
-S("e4", W(11, "Would"), (s, f) => man(s, f, "wash", SPOT.landing, "stern", {}, 1, -1, [0, 1], 4.6, army()));
+// (the subscribe card covers the top of the last 3.4 s: wide pictures only under it)
+S("e1", A(11), (s, f) => { const b = ferry(s, f, 0, 2, 4); return aboard(s, f, b, crew(b, ["b1", "c1", "c2", "wash", "knox", "c3", "b2"], "stern", ["wash"]), { snow: 1 }, 1, 11.5, "wash"); });
+S("e2", W(11, "3") - 3, (s, f) => { const b1 = ferry(s, f, -5, -3, 0), b2 = ferry(s, f, 6, 2, 5); return river(s, f, [b1, b2, BANK[1]], [...crew(b1, ["b1", "c1", "c2", "wash", "c3", "c4", "b2"]), ...crew(b2, ["b3", "c5", "c6", "c7", "c8"])], { snow: 1 }, -1); });
+S("e4", W(11, "Would") - 3, (s, f) => camp(s, f, "wash", "stern", { light: "night" }));
 
 // ---------------- labels (nothing important above y = 17 %) ----------------
 /** the four AIs' choices at a decision point, in the order they stand on screen */
@@ -110,7 +110,7 @@ export const FILM = makeFilm({
     { key: "six", kind: "pill", text: "6 DECISIONS", sub: "all real", f0: Af("d1") + 4, f1: B("d1"), y: 26.5 },
     { key: "fresh", kind: "pill", text: "NO MEMORY", sub: "of its own last answer", f0: Af("d3") + 6, f1: B("d3"), y: 26.5 },
     { key: "blind", kind: "stamp", text: "NAMES HIDDEN", f0: Af("d5") + 4, f1: B("d5"), y: 24, bg: DARK, fg: "#ffffff", rot: -3 },
-    ...tagged(Af, B, "t-blind", "NAMES HIDDEN", A(2), A(8), DARK, ["a5", "v5", "w5", "m3", "m7", "s4"]),
+    ...tagged(Af, B, "t-blind", "NAMES HIDDEN", A(2), A(8), DARK, ["a5", "b5", "v5", "w5", "m3", "m7", "s4"]),
     day("d-a1", "DEC. 23", "decision 1 of 6", Af("a1") + 8, 64, 30),
     { key: "nec", kind: "paper", sub: "WASHINGTON, DEC. 23", text: "necessity, dire necessity,|will, nay must, justify|an attempt", f0: Af("a3") + 8, f1: B("a3"), y: 31 },
     votes("v1", "ORDER THE ATTACK?", [["claude", "ATTACK", 45], ["gpt", "ATTACK", 65], ["grok", "ATTACK", 38], ["gemini", "ATTACK", 45]], Af("a5") + 4, B("a5")),
@@ -130,7 +130,6 @@ export const FILM = makeFilm({
     { key: "pris", kind: "pill", text: "909 PRISONERS", sub: "by his own count", f0: Af("s2") + 6, f1: B("s2"), y: 26.5 },
     day("d-s3", "AFTER THE WIN", "decision 6 of 6", Af("s3") + 6, B("s3") - Af("s3") - 6),
     votes("v6", "PUSH ON?", [["claude", "RECROSS"], ["gpt", "RECROSS"], ["grok", "RECROSS"], ["gemini", "RECROSS"]], Af("s4") + 4, B("s4")),
-    { key: "prud", kind: "paper", sub: "WASHINGTON, DEC. 27", text: "I thought it most prudent|to return the same Evening", f0: Af("s5") + 8, f1: B("s5"), y: 30 },
     ...tagged(Af, B, "t-named", "NAMES TOLD", A(8), A(9), GREEN, ["n5"]),
     { key: "run2", kind: "stamp", text: "RUN 2", f0: Af("n1") + 4, f1: B("n1"), y: 30, bg: GREEN, fg: "#ffffff", rot: -3 },
     { key: "grk8", kind: "pill", text: "GROK: 40%", sub: "and it crossed", f0: Af("n3") + 8, f1: B("n3"), y: 26.5 },
