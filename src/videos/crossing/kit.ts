@@ -73,7 +73,7 @@ export const man = (s: ShotDef, f: number, who: string, p: V3, expr: Expr, x: X 
 export type Pick = "go" | "back";
 export const fourAt = (at: V3, pick: Partial<Record<Town, Pick>> = {}, gap = 1.0): Person3[] => AIS.map((ai, i) => { const pk = pick[ai], x = at[0] + (i - 1.5) * gap, z = at[2] + (pk === "go" ? 0.7 : pk === "back" ? -0.9 : 0);
   return P(gen(ai), [x, groundY(x, z), z], pk === "go" ? "firm" : pk === "back" ? "nervous" : "stern", pk === "back" ? (i < 2 ? -1 : 1) : 0, { heading: FWD, ...(pk === "go" ? { wave: 1 } : {}) }); });
-export const four = (s: ShotDef, f: number, at: V3, pick: Partial<Record<Town, Pick>> = {}, x: X = {}, side = 1, others: Person3[] = [], dist = 9.4): St3 => { const ppl = fourAt(at, pick), c: V3 = [at[0], at[1] + 1.0, at[2]];
+export const four = (s: ShotDef, f: number, at: V3, pick: Partial<Record<Town, Pick>> = {}, x: X = {}, side = 1, others: Person3[] = [], dist = 9.4, lift = 0): St3 => { const ppl = fourAt(at, pick), c: V3 = [at[0], at[1] + 1.0 + lift, at[2]];
   return { light: "night", dof: 0.05, focus: c, people: [...others, ...ppl], shadowR: 30,
     cam: mv(s, f, { pos: [at[0] + 0.5 * side, at[1] + 2.3, at[2] + dist + 0.6], look: c, fov: 44, roll: 0.025 * side }, { pos: [at[0] + 0.15 * side, at[1] + 2.2, at[2] + dist], look: c, fov: 44, roll: 0.008 * side }),
     subjects: ppl.map((q) => [q.who, head(q.p), 0.6] as [string, V3, number]), ...x }; };
@@ -107,7 +107,7 @@ export const street = (s: ShotDef, f: number, who: [string, Expr][], x: X = {}, 
 export const charge = (s: ShotDef, f: number, who: string, expr: Expr = "firm", x: X = {}, n = 8, side = 1, guns = true): St3 => { const at = TOWN_X0 - 6, p = G(at + 1.8, ROAD_Z);
   const men = MEN.slice(0, n).map((m, i) => P(m, G(at - 2.6 - 1.5 * (i % 2), ROAD_Z + (Math.floor(i / 2) - (n / 2 - 1) / 2) * 1.25 + 0.3 * (i % 2)), "stern", 0, { heading: Math.PI / 2, extra: true }));
   const c: V3 = [at, 1.15, ROAD_Z];
-  return { light: "grey", dof: 0.05, focus: c, people: [...men, P(who, p, expr, 0, { heading: Math.PI / 2, wave: 1 })], shadowR: 40, guns: guns ? [{ p: [at + 0.4, ROAD_Z + 1.8], yaw: 0 }, { p: [at + 0.4, ROAD_Z - 1.8], yaw: 0 }] : [],
+  return { light: "grey", dof: 0.05, focus: c, people: [...men, P(who, p, expr, 0, { heading: Math.PI / 2, wave: 1 })], shadowR: 40, guns: guns ? [{ p: [at + 0.4, ROAD_Z + 1.55], yaw: 0 }, { p: [at + 0.4, ROAD_Z - 1.55], yaw: 0 }] : [],
     cam: mv(s, f, { pos: [at + 12.4, 2.5, ROAD_Z + 0.7 * side], look: c, fov: 46, roll: 0.025 * side }, { pos: [at + 11.8, 2.4, ROAD_Z + 0.3 * side], look: c, fov: 46, roll: 0.008 * side }), subjects: [[who, head(p), 0.6]], ...x }; };
 /** powder smoke rolling from a gun's muzzle (the gun at x, z, pointing +x): puffs that swell and thin over 22 frames from f0 */
 export const smoke = (gx: number, gz: number, f: number, f0: number): Puff[] => { const e = f - f0; if (e < 0 || e > 22) return []; const u = e / 22;

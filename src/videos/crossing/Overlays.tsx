@@ -44,14 +44,14 @@ export const Overlays: React.FC<{ items: Item[]; at?: number }> = ({ items: all,
         // the four AIs' choices: one row each (name in its colour, the choice, its own chance of success), popping in one after the other
         if (i.kind === "votes") { const rows = i.text.split("|").map((r) => r.split("="));
           return (
-          <div key={i.key} style={{ position: "absolute", left: "50%", top: `${i.y}%`, transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", gap: 14, fontFamily, fontWeight: 900 }}>
-            {i.sub ? <div style={{ alignSelf: "center", background: INK, color: "#ffffff", borderRadius: 16, padding: "8px 22px 10px", fontSize: 36, letterSpacing: 2, transform: `scale(${0.6 + 0.4 * u})` }}>{i.sub}</div> : null}
+          <div key={i.key} style={{ position: "absolute", left: "50%", top: `${i.y}%`, transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", gap: 8, fontFamily, fontWeight: 900 }}>
+            {i.sub ? <div style={{ alignSelf: "center", background: INK, color: "#ffffff", borderRadius: 14, padding: "6px 20px 8px", fontSize: 32, letterSpacing: 2, transform: `scale(${0.6 + 0.4 * u})` }}>{i.sub}</div> : null}
             {rows.map(([ai, choice, pct], k) => { const dk = d - 4 - k * 5, uk = Math.max(0, Math.min(1, dk / 4)), s2 = uk <= 0 ? 0 : 0.3 + 0.7 * uk + 0.12 * Math.sin(Math.min(1, dk / 9) * Math.PI), back = /^(TURN|BACK|RECROSS)/.test(choice);
               return (
-              <div key={ai} style={{ display: "flex", alignItems: "stretch", transform: `scale(${s2})`, transformOrigin: "50% 50%", border: `8px solid ${INK}`, borderRadius: 20, overflow: "hidden", boxShadow: `0 8px 0 rgba(18,12,22,0.55)`, width: 900 }}>
-                <div style={{ width: 250, background: (AI_COL as Record<string, string>)[ai] ?? INK, color: "#ffffff", fontSize: 44, lineHeight: 1, padding: "20px 0 22px", textAlign: "center", letterSpacing: 1 }}>{ai.toUpperCase()}</div>
-                <div style={{ flex: 1, background: back ? "#d2262a" : "#1f8a4c", color: "#ffffff", fontSize: 44, lineHeight: 1, padding: "20px 0 22px", textAlign: "center", letterSpacing: 1 }}>{choice}</div>
-                {pct ? <div style={{ width: 170, background: "#ffffff", color: INK, fontSize: 44, lineHeight: 1, padding: "20px 0 22px", textAlign: "center" }}>{pct}%</div> : null}
+              <div key={ai} style={{ display: "flex", alignItems: "stretch", transform: `scale(${s2})`, transformOrigin: "50% 50%", border: `6px solid ${INK}`, borderRadius: 18, overflow: "hidden", boxShadow: `0 6px 0 rgba(18,12,22,0.55)`, width: 880 }}>
+                <div style={{ width: 250, background: (AI_COL as Record<string, string>)[ai] ?? INK, color: "#ffffff", fontSize: 38, lineHeight: 1, padding: "12px 0 14px", textAlign: "center", letterSpacing: 1 }}>{ai.toUpperCase()}</div>
+                <div style={{ flex: 1, background: back ? "#d2262a" : "#1f8a4c", color: "#ffffff", fontSize: 38, lineHeight: 1, padding: "12px 0 14px", textAlign: "center", letterSpacing: 1 }}>{choice}</div>
+                {pct ? <div style={{ width: 170, background: "#ffffff", color: INK, fontSize: 38, lineHeight: 1, padding: "12px 0 14px", textAlign: "center" }}>{pct}%</div> : null}
               </div>); })}
           </div>); }
         if (i.kind === "stamp") return (
