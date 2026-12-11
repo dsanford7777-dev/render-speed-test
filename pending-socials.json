@@ -152,5 +152,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "0lSlWm1hl9o",
+    "release": "Crossing-20261211-0613",
+    "asset": "Crossing.mp4",
+    "publishAt": "2026-12-25T16:00:00Z",
+    "title": "250 Years Ago Tonight: Would 4 AIs Have Crossed the Delaware? #ai #shorts",
+    "caption": "250 Years Ago Tonight: Would 4 AIs Have Crossed the Delaware? #ai\n\nOn Christmas night 1776, George Washington took his army across the ice-filled Delaware and attacked Trenton the next morning. 250 years later we gave four AIs his situation and asked, at each real decision of those days: go on, or turn back?\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
