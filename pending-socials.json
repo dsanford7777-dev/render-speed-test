@@ -138,5 +138,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "k6Xpp0JTpag",
+    "release": "HungerGus-20261211-0353",
+    "asset": "HungerGus.mp4",
+    "publishAt": "2027-01-28T01:00:00Z",
+    "title": "The Police Died on Day 8. The Next Turn, This AI Started Robbing the Grocer #ai #shorts",
+    "caption": "The Police Died on Day 8. The Next Turn, This AI Started Robbing the Grocer #ai\n\nA simulated town run entirely by Grok (4.7): ten AI agents and more food than they could eat. The gas station owner's one goal: finish as the richest agent in town.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
