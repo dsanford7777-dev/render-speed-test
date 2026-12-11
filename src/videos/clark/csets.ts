@@ -114,7 +114,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
-export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
+export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };

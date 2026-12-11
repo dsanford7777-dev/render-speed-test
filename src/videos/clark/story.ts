@@ -270,12 +270,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Eventually, he crawled under the buckboard, into its shade,: high on the rear quarter, the whole rig and the deep pool of shade
   // under its bed; the camera comes down
   shade: (s, f) => { const w = WP();
-    const cam = slide(s, f, add(w, 9.55, 8.0, -13.3), add(w, -0.7, 0.5, 0.6), 0.3, 46, -2.0);
+    const cam = slide(s, f, add(w, 9.0, 2.6, -14.5), add(w, -1.2, 0.35, 0.6), 0.2, 44, -0.3);
     return { light: "day", dof: 0, cam, rig: PARKED(), hats: [{ p: HAT(), yaw: 0.4, tilt: 0.0 }], subjects: [["the shade", add(w, 0.25, 0.1, 0.3), 0.3]] }; },
   // ...and died there, presumably of thirst.: dusk, low on the far side of the wagon, looking back under the bed at his hat
   // lying in the shade (never him); the bright sand beyond
   died: (s, f) => { const hat = HAT();
-    const cam = slide(s, f, add(hat, -0.1, 0.55, 3.3), add(hat, 0.1, -0.06, 0), 0.4, 40, 0.12);
+    const cam = slide(s, f, add(hat, -0.1, 0.32, 3.3), add(hat, 0.1, 0.06, 0), 0.4, 40, 0.08);
     return { light: "dusk", dof: 0.05, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.0 }], subjects: [["his hat", add(hat, 0, 0.08, 0), 0.15]] }; },
   // His body was found on June 30,: two riders on the road, stopped, looking at the wagon standing off the road ahead of them
   found: (s, f) => { const w = WP(), u = u01(s, f), xr = -10.0 + 0.9 * (1 - smooth(u / 0.6)), walk = u < 0.6;
@@ -285,8 +285,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
   // ...1915, several days later.: the two men on foot a little way from the wagon, side on, solemn, looking at it, their hats
   // apart; the whole rig beyond them
-  finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 2.4, WAG.z - 2.6), A2 = gD(WAG.x - 3.25, WAG.z - 2.0);
-    const cam = slide(s, f, add(w, 1.0, 1.6, -19.0), add(w, -1.3, 1.1, 0), 0.3, 46);
+  finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 0.4, WAG.z - 2.6), A2 = gD(WAG.x - 1.25, WAG.z - 2.1);
+    const cam = slide(s, f, add(w, 1.0, 1.6, -19.0), add(w, -0.6, 1.1, 0), 0.3, 46);
     return { light: "day", dof: 0.03, focus: head(A1), cam, rig: PARKED(),
       people: [P("finder1", A1, "firm", 0, { side: { phase: 0, mirror: false, stand: true } }), P("finder2", A2, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
       subjects: [["the first man", head(A1), 0.25], ["the second man", head(A2), 0.25]] }; },
@@ -296,7 +296,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Decades later, it became Nevada's first state park.: today, the park's entrance sign by the paved road, a ranger in khaki at
   // its screen-left end, his hand on its corner
   statepark: (s, f) => { const y0 = groundY(PSIGN.x, PSIGN.z), R0 = gD(PSIGN.x + PSIGN.w / 2 + 0.75, PSIGN.z - 0.7), corner = Ds(PSIGN.x + PSIGN.w / 2 + 0.1, y0 + 1.1, PSIGN.z - 0.25);
-    const cam = slide(s, f, Ds(PSIGN.x + 0.2, 1.8, PSIGN.z - 17.0), Ds(PSIGN.x + 0.0, 0.95, PSIGN.z), 0.4, 44);
+    const cam = slide(s, f, Ds(PSIGN.x + 0.3, 1.8, PSIGN.z - 29.5), Ds(PSIGN.x + 0.0, 0.95, PSIGN.z), 0.6, 26);
     return { light: "today", dof: 0.05, focus: head(R0), cam, people: [P("ranger", R0, "smile", 0.3, { hw: [corner], heading: PI })],
       subjects: [["the sign", Ds(PSIGN.x, y0 + PSIGN.y, PSIGN.z), 0.5], ["the ranger", head(R0), 0.25]] }; },
   // Today, the park road runs right past the spot,: today, low beside the paved road, a visitor walking along its shoulder toward
@@ -315,18 +315,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The park's marker reads: In Memory of Sergeant John J. Clark.: a ranger beside the marker, his hand on its post, the board
   // whole and clear of the right-hand buttons; the camera slides
   marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x + MARK.w / 2 + 0.55, MARK.z - 0.45), post = Ds(MARK.x + MARK.w / 2 - 0.05, y0 + 1.0, MARK.z - 0.1);
-    const cam = slide(s, f, add(mk, 0.4, 0.2, -8.0), add(mk, 0.2, -0.6, 0), 0.4, 44);
+    const cam = slide(s, f, add(mk, 0.6, 0.25, -13.5), add(mk, 0.2, -0.6, 0), 0.5, 27);
     return { light: "today", dof: 0.08, focus: mk, cam, people: [P("ranger", R0, "firm", 0.5, { hw: [post], heading: PI })], subjects: [["the marker", add(mk, 0, 0.2, 0), 0.3], ["the ranger", head(R0), 0.25]] }; },
-  // Would you have stayed with the wagon... or gone looking: 1915, late in the day: Clark standing beside his halted rig, the
-  // wagon big beside him, his face worried
-  question: (s, f) => { const w = WP(), C = gD(WAG.x - 0.4, WAG.z - 1.6);
-    const cam = slide(s, f, add(w, -7.5, 1.4, -14.5), add(w, -1.1, 1.05, 0), 0.4, 46);
-    return { light: "late", dof: 0.05, focus: head(C), cam, people: [P("clark", C, "nervous", 0.3, { heading: PI })], rig: PARKED(),
+  // Would you have stayed with the wagon... or gone looking: 1915, late in the day: from in front of the rig, the wagon end on and
+  // big behind Clark, who stands by its shafts facing us, worried (Clark review 2: from the side he read as seated in it)
+  question: (s, f) => { const w = WP(), C = gD(WAG.x - 3.0, WAG.z - 1.4);
+    const cam = slide(s, f, add(w, -13.0, 1.8, -2.4), add(w, -1.2, 0.65, 0.0), 0.3, 48);
+    return { light: "late", dof: 0.05, focus: head(C), cam, people: [P("clark", C, "nervous", 0.3, { heading: -PI / 2 })], rig: PARKED(),
       subjects: [["Clark", head(C), 0.25], ["the wagon", add(w, 0, 0.8, 0), 0.6]] }; },
   // the end card (a quiet one over a death): today, the visitor standing by the memorial, hat in both hands, right of centre;
   // the mascot on the sand at the left, his feet on ground
   end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.95, MEM.z - 0.8), u = u01(s, f);
-    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 1.0, 0), fov: 46, roll: 0 };
+    const tl = smooth((f - 1754) / 18);  // tilts down as the card pops in (1771), so the card never covers him
+    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.95 * tl, 0), fov: 46, roll: 0 };
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
