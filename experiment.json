@@ -1,1 +1,0 @@
-{"name": "buffalo-claude-2", "sim": "v3", "scenario": "buffalo-2022", "provider": "anthropic", "model": "claude-haiku-5-5", "days": 12, "turns": 6, "seed": 7}

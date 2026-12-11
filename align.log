@@ -1,0 +1,4 @@
+public/fdny/voice-source.json: raw 88.240000s, pauses cut to 87.668594s, tempo 1.3 -> 67.446190s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+matched 261/261 script words (100%)
+segments: [[np.float64(0.0), np.float64(6.3)], [np.float64(6.74), np.float64(7.5)], [np.float64(7.9), np.float64(11.8)], [np.float64(12.18), np.float64(14.18)], [np.float64(14.4), np.float64(15.88)], [np.float64(16.3), np.float64(21.18)], [np.float64(21.18), np.float64(23.0)], [np.float64(23.46), np.float64(26.46)], [np.float64(26.78), np.float64(34.52)], [np.float64(34.92), np.float64(39.34)], [np.float64(39.54), np.float64(43.8)], [np.float64(44.1), np.float64(50.58)], [np.float64(51.02), np.float64(53.64)], [np.float64(54.02), np.float64(58.4)], [np.float64(58.74), np.float64(65.44)], [np.float64(65.7), np.float64(67.16)]]
