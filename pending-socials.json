@@ -138,5 +138,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "GZZHr3SXBWo",
+    "release": "SwapInd-20261211-0515",
+    "asset": "SwapInd.mp4",
+    "publishAt": "2026-12-18T01:00:00Z",
+    "title": "We Gave the Big Ten Champion an SEC Schedule #ai #shorts",
+    "caption": "We Gave the Big Ten Champion an SEC Schedule #ai\n\nIndiana won the Big Ten (11-2). Texas lost the SEC title game (10-3). We swapped their regular-season schedules and asked four AI models to call every game.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
