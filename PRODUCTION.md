@@ -349,6 +349,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A named landscape is shown recognisably: Valley of Fire domes are textured red sandstone (swirl bands, round pockets), not orange haze; pebble fields end raggedly, never on a ruler line.
 - (new) A park sign shot gets a person in a contrasting colour with a hand on the sign, at the screen-left end (the right is the Like/Share column); a memorial or marker never gets a flat empty hold.
 
+**Clark review 2 (Dec 11: 58 faults)**
+- (new) Whole or fully out, measured: `clark/world.ts` qa() fails any wall item (chart, cot, flag, window, sign), the wagon, the horse, the riders and today's memorial, marker and park sign when it is cut by the frame edge or sits in the Like/Share column (right of 84 %, 46-84 % down). Where a shot could not hold a thing whole it was taken out of the picture (the discharge-office flag, the farmhouse sampler, the rig behind "His name was").
+- (new) Everything the line is about sits between the label band and the captions: rigs, hats, cradles, papers and plaques end above about 60 % down; a label never covers a sign or a head (the room sign moves, or goes).
+- (new) Nothing rests on a hat and no prop end is aimed into a head: a kepi has a clear gap below the flag; a horse's muzzle, a shaft tip or a chart never touches a hat or a face.
+- (new) Rank reads: chevrons are drawn inside the sleeve outline, gold on blue; a bandaged hand has fingertips and a thumb, never a white disc.
+- (new) A side-on rig gets a side-on (profile) driver facing the way it goes, never a front card; a front card only when the rig comes toward the camera.
+- (new) A tied horse stands broadside at the tailboard with a visible rope from its halter to a knot at the ring; the man tying it faces the ring with both hands on the rope. A parked horse is always there (continuity).
+- (new) Cameras that look across a paved road stand far back with a long lens, so the asphalt is a thin band, not a black lower third; no bush at the frame's edge in a camera's foreground (`CLEAR` in `clark/csets.ts`).
+- (new) Words appear once: no prop lettering (sampler, map city names) that repeats a caption or a label; the map shows state names only.
+- (new) A minor character never wears the mascot's blue; two riders or two men on foot never overlap, and their hat brims have a gap.
+
 **Lake Mead review 3 (Dec 10: 32 faults)**
 - (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
 - (new) Reflections match what stands above the water: calm water mirrors the banks (the water shader raymarches the reflected ray over the ground), a flying plane over glassy water gets a mirrored copy, and no painted backdrop or floating blob shows in the mirror.
