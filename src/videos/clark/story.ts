@@ -216,7 +216,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag whole): Clark in uniform with a
   // sergeant's gold chevrons on each sleeve, holding up his discharge in both hands, glad
   discharge: (s, f) => { const C = Rm(-0.15, 0, 1.7);
-    const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0, 46, 0.2);
+    const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0, 46, 0.3);
     const H = held(cam, C, "discharge", 1.2);
     return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(0.85, 2.45, ROOM.z1 - 0.06), w: 0.95 },
