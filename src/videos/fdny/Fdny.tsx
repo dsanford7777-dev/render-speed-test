@@ -55,7 +55,7 @@ export const Fdny: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} />
+      <SubscribeTag total={TOTAL} mascotX={14} />
       {voice ? <Audio src={staticFile("fdny/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

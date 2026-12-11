@@ -7,7 +7,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, roofHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL } from "./place";
+import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL, OLDSIGN } from "./place";
 import { rep, skyTex, SkyKind, signTex, windowTex, truckSideTex, truckFrontTex, panelTex, PanelState, dutchFrontTex, rowFrontTex, bayTex, tigerTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -239,8 +239,10 @@ export function buildStreet(): StreetSet {
       // the corners of the opening above the arch, filled in brick (the bay plane is square)
       const fill = new THREE.Shape(); fill.moveTo(-ar, dh); fill.absarc(0, dh, ar, Math.PI, 0, true); fill.lineTo(ar, dh + ar); fill.lineTo(-ar, dh + ar); fill.closePath();
       const fg = new THREE.ShapeGeometry(fill); fg.rotateY(Math.PI); fg.translate(ox, 0, z - 0.06); rb.add(fg, M("fdOfB", "#8a4030")); }
-    oldSign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6 * 430 / 1536), new THREE.MeshLambertMaterial({ map: signTex("ENGINE COMPANY 6", "", "#1e2a22", "#e8c860", 1536, 430) }));
-    oldSign.rotation.y = Math.PI; oldSign.position.set(ox, OLD.doorH + OLD.doorW / 2 + 1.0, z - 0.1); R.add(oldSign);
+    oldSign = new THREE.Mesh(new THREE.PlaneGeometry(OLDSIGN.w, OLDSIGN.h), new THREE.MeshLambertMaterial({ map: signTex("ENGINE COMPANY 6", "", "#1e2a22", "#e8c860", 1536, 430) }));
+    oldSign.rotation.y = Math.PI; oldSign.position.set(ox + OLDSIGN.x, OLDSIGN.y, z - 0.03); R.add(oldSign);
+    // its frame: a dark wooden rim round the board (a child, so it comes and goes with the board)
+    { const rim = new THREE.Mesh(new THREE.PlaneGeometry(OLDSIGN.w + 0.12, OLDSIGN.h + 0.12), M("fdSignRim", "#2a1e14")); rim.position.z = -0.008; oldSign.add(rim); }
     // the row: brick fronts with shops on both sides, different heights and colours
     const row: [number, number, number, string][] = [[-70, -38, 14, "#9a5a42"], [-38, -18, 16, "#7a4636"], [-18, -hw / 2, 13, "#a0644a"], [hw / 2, 20, 15, "#8a5040"], [20, 42, 13, "#9c6248"], [42, 70, 16, "#7e4838"]];
     for (const [x0, x1, h2, col] of row) { rb.add(B(ox + x0, 0, z + 0.4, ox + x1, h2, z + 14), M("fdRw" + col, col));

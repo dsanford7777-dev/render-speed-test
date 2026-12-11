@@ -26,6 +26,8 @@ export const TRUCK = { hl: 4.8, hw: 1.25, h: 3.05 };
 export const AM = { z: 8, postX: -3.2, postZ: 3.2, boardY: 1.3, boardW: 1.2, boardH: 0.36 };
 /** the 1850s street: the row's fronts at z = OLD.z; the firehouse in the middle (its arched door w x h) */
 export const OLD = { z: 15, doorW: 3.6, doorH: 4.2, houseW: 9, houseH: 12 };
+/** the company's name board on the firehouse front, beside the door at head height (its middle x and y, its width) */
+export const OLDSIGN = { x: 3.35, y: 2.9, w: 2.0, h: 2.0 * 430 / 1536 };
 /** the steam engine's lettering panel (engine-local: its middle on the -z side) */
 export const PANEL = { x: 0.95, y: 1.22, w: 1.2, h: 0.5 };
 /** the street ground: flat (y 0) everywhere */
