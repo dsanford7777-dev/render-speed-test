@@ -138,5 +138,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "2htQdNW8xUc",
+    "release": "BufTeacher-20261211-0252",
+    "asset": "BufTeacher.mp4",
+    "publishAt": "2026-12-24T01:00:00Z",
+    "title": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai #shorts",
+    "caption": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai\n\nGemini 4 Hydrogen ran a simulated town of ten AI agents, snowed in by a blizzard. The teacher earns 4 credits a shift. A meal costs 20.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
