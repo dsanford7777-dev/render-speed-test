@@ -1,10 +1,10 @@
-// "Charles Tyson Yerkes" (Paradox Town Short #50): the Philadelphia ex-convict who financed three London Tube lines and died before
-// they opened. One persistent 3D canvas (View3D), name tags, captions. Voice: public/fdny/voice.mp3.
+// "FDNY, not NYFD" (Paradox Town Short): why the letters run Fire Department first and City second (the 1798 legal name,
+// the 1865 M.F.D., the 1870 Tweed Charter). One persistent 3D canvas (View3D), name tags, captions. Voice: public/fdny/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { View3D, useKit } from "./View3D";
-import { shotAt, ITEMS, SUB } from "./story";
+import { shotAt, ITEMS, SUB, HALF_CARD } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
@@ -29,7 +29,8 @@ const Overlays: React.FC = () => {
           fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: "nowrap", opacity: i.kind === "stamp" ? Math.min(1, 0.4 + 0.6 * u) : 1,
         };
         if (i.kind === "stamp") return (
-          <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg, background: i.bg, padding: "18px 46px 22px", border: `14px solid ${INK}`, borderRadius: 26, letterSpacing: 4, boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>{i.text}</div>
+          <div key={i.key} style={{ ...base, fontSize: fit, lineHeight: 1, color: i.fg, background: i.bg, padding: "18px 46px 22px", border: `14px solid ${INK}`, borderRadius: 26, letterSpacing: 4, boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>{i.text}
+            {i.strike ? <div style={{ position: "absolute", left: 22, right: 22, top: "50%", height: 16, marginTop: -8, background: INK, borderRadius: 8, transform: `rotate(-8deg) scaleX(${Math.min(1, Math.max(0, (d - 6) / 6))})`, transformOrigin: "left center" }} /> : null}</div>
         );
         if (i.kind === "pill") return (
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `10px solid ${INK}`, borderRadius: 60, padding: "14px 44px 16px", boxShadow: `0 10px 0 rgba(18,12,22,0.55)` }}>
@@ -46,6 +47,25 @@ const Overlays: React.FC = () => {
   );
 };
 
+/** "Half of that is true.": a card split down the middle over the old fireman, the left half green with a tick, the right half
+ *  red with a cross (no words); it drops in, and the tick lands before the cross */
+const HalfCard: React.FC = () => {
+  const f = useCurrentFrame(), [a, b] = useMemo(HALF_CARD, []);
+  if (f < a || f >= b) return null;
+  const d = f - a, u = Math.min(1, d / 5), sc = 0.8 * (0.5 + 0.5 * u), tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
+  const half = (bg: string, k: number, mark: "tick" | "cross") => (
+    <div style={{ width: 230, height: 230, background: bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <svg width="170" height="170" viewBox="0 0 100 100" style={{ transform: `scale(${k})` }}>
+        {mark === "tick" ? <path d="M18 54 L42 76 L84 26" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+          : <path d="M24 24 L76 76 M76 24 L24 76" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />}
+      </svg>
+    </div>);
+  return (
+    <div style={{ position: "absolute", left: "50%", top: "25.3%", transform: `translate(-50%, -50%) rotate(-3deg) scale(${sc})`, display: "flex", border: `14px solid ${INK}`, borderRadius: 30, overflow: "hidden", boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>
+      {half("#2f9a4a", tk, "tick")}<div style={{ width: 14, background: INK }} />{half("#c0402a", cr, "cross")}
+    </div>);
+};
+
 export const Fdny: React.FC = () => {
   const f = useCurrentFrame(), kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
@@ -54,10 +74,9 @@ export const Fdny: React.FC = () => {
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
+      <HalfCard />
       <Captions />
-      {/* a quiet subscribe card (the Short ends weeks after a death and his debts): no slap, no SMACK!, no mascot; opaque from its
-          first frame, held to the last, high above Yerkes' top hat (recheck 2: at 37.5 % it hid the hat) */}
-      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} popIn solid quiet />
+      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold mascotX={12} popIn solid quiet />
       {voice ? <Audio src={staticFile("fdny/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

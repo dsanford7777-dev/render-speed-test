@@ -1,6 +1,7 @@
-// Painted textures for the Yerkes world: the skies, signs and name boards, the papers people hold (the city bond, the
-// newspaper, the treasury ledger, the sentence, the pardon, the tunnel plan, the placard), the tunnel's iron rings, the
-// station's tiles, the auction painting, lit windows. Big lettering only where it must be read; body text is drawn as lines.
+// Painted textures for the FDNY world: the skies, signs, the papers people hold (the 1798 act with the department's name,
+// the volunteers' petition, the state's 1865 order, the 1870 city charter), today's engine's sides with FDNY in gold, the
+// steam engine's lettering panel (M.F.D. scraped off, F.D.N.Y. painted on), Dutch house fronts, brick row fronts.
+// Big lettering only where it must be read; body text is drawn as lines.
 import * as THREE from "three";
 import { ctex } from "../bridge/paint";
 import { fitText, oldPaper } from "../sacagawea/dpaint";
@@ -8,161 +9,172 @@ import { fitText, oldPaper } from "../sacagawea/dpaint";
 export const rep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
 const SERIF = "Georgia, 'DejaVu Serif', serif", TIMES = "'Times New Roman', Georgia, serif", SANS = "Montserrat, 'DejaVu Sans', sans-serif";
 
-/** a city sky all round: gradient, soft clouds, a far hazy skyline band low down. Mirrored-repeat friendly (even edges) */
-export type SkyKind = "philly" | "chicago" | "london" | "night";
-export const skyTex = (kind: SkyKind) => ctex("ykSky_" + kind, 2048, 1024, (g, r) => {
+/** a sky all round: gradient, soft clouds, a far band low down (city roofs today and in the 1850s, low green land in 1648).
+ *  Mirrored-repeat friendly (even edges) */
+export type SkyKind = "today" | "dutch" | "old";
+export const skyTex = (kind: SkyKind) => ctex("fdSky_" + kind, 2048, 1024, (g, r) => {
   const W = 2048, H = 1024, HZ = 900;
   const pal: Record<SkyKind, [string, string, string, string]> = {
-    philly: ["#5a8ac4", "#a6c6e2", "#e8e6dc", "rgba(255,255,255,0.42)"], chicago: ["#4c80c0", "#9ec2e2", "#eae8de", "rgba(255,255,255,0.45)"],
-    london: ["#7a8ea8", "#b6c2cc", "#dcdcd4", "rgba(246,246,244,0.5)"], night: ["#0e1430", "#1e2a50", "#3a4060", "rgba(80,90,130,0.3)"] };
+    today: ["#4a86c8", "#9cc4e6", "#e6ecee", "rgba(255,255,255,0.5)"], dutch: ["#5a8ec4", "#a8c8e2", "#ece8da", "rgba(255,255,255,0.55)"], old: ["#6a8eb8", "#b0c6da", "#e2e0d6", "rgba(250,250,246,0.5)"] };
   const [a, b, c, cl] = pal[kind];
   const gr = g.createLinearGradient(0, 0, 0, HZ); gr.addColorStop(0, a); gr.addColorStop(0.6, b); gr.addColorStop(1, c); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < (kind === "london" ? 16 : 9); i++) { const x = 120 + r() * (W - 240), y = 120 + r() * 420, w = 140 + r() * 260;
+  for (let i = 0; i < 12; i++) { const x = 120 + r() * (W - 240), y = 120 + r() * 420, w = 140 + r() * 260;
     for (let k = 0; k < 6; k++) { g.fillStyle = cl; g.beginPath(); g.ellipse(x + (r() - 0.5) * w * 0.7, y + (r() - 0.5) * 30, w * (0.3 + 0.3 * r()), 16 + r() * 20, 0, 0, 6.3); g.fill(); } }
-  if (kind === "night") for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,240,${0.3 + r() * 0.5})`; g.fillRect(r() * W, r() * HZ * 0.8, 2, 2); }
-  // a far skyline band: blocky roofs in a haze, soft (no ruled edges at this distance)
-  g.fillStyle = kind === "night" ? "#22284a" : kind === "london" ? "#a8aab0" : "#a4aab8";
-  let x = 0; while (x < W) { const w = 30 + r() * 90, h = 20 + r() * 70; g.fillRect(x, HZ - h, w + 1, H - HZ + h); if (r() > 0.85) g.fillRect(x + w * 0.4, HZ - h - 40 - r() * 30, 8, 60); x += w; }
-  const gg = g.createLinearGradient(0, HZ - 120, 0, HZ + 30); gg.addColorStop(0, "rgba(220,220,214,0)"); gg.addColorStop(1, kind === "night" ? "rgba(40,44,70,0.7)" : "rgba(222,222,214,0.75)"); g.fillStyle = gg; g.fillRect(0, HZ - 120, W, 150);
-  g.fillStyle = kind === "night" ? "#1a1e34" : "#8a8a88"; g.fillRect(0, HZ + 30, W, H - HZ - 30);
+  if (kind === "dutch") { g.fillStyle = "#8a9a7a"; g.beginPath(); g.moveTo(0, HZ); for (let x = 0; x <= W; x += 64) g.lineTo(x, HZ - 10 - 14 * Math.sin(x * 0.006) - 8 * Math.sin(x * 0.017)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill(); }
+  else { g.fillStyle = kind === "today" ? "#9aa6b6" : "#a8a8aa";
+    let x = 0; while (x < W) { const w = 30 + r() * 90, h = (kind === "today" ? 40 : 15) + r() * (kind === "today" ? 140 : 55); g.fillRect(x, HZ - h, w + 1, H - HZ + h); x += w; } }
+  const gg = g.createLinearGradient(0, HZ - 120, 0, HZ + 30); gg.addColorStop(0, "rgba(226,226,220,0)"); gg.addColorStop(1, "rgba(226,226,220,0.75)"); g.fillStyle = gg; g.fillRect(0, HZ - 120, W, 150);
+  g.fillStyle = kind === "dutch" ? "#7a8a64" : "#8a8a88"; g.fillRect(0, HZ + 30, W, H - HZ - 30);
 });
 
 /** a painted sign board: a frame line, one or two lines of lettering */
-export const signTex = (text: string, sub = "", bg = "#efe2c2", fg = "#2a1f16", w = 1536, h = 384) => ctex("ykSign_" + text + sub + bg + fg + w + h, w, h, (g) => {
+export const signTex = (text: string, sub = "", bg = "#efe2c2", fg = "#2a1f16", w = 1536, h = 384) => ctex("fdSign_" + text + sub + bg + fg + w + h, w, h, (g) => {
   g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = fg; g.lineWidth = 16; g.strokeRect(18, 18, w - 36, h - 36);
   if (sub) { fitText(g, text, w / 2, h * 0.4, h * 0.34, w - 160, fg, SERIF, "700"); fitText(g, sub, w / 2, h * 0.74, h * 0.2, w - 200, fg, SERIF, "700"); }
   else fitText(g, text, w / 2, h * 0.53, h * 0.52, w - 160, fg, SERIF, "700");
 });
-/** a station's name board on the tunnel wall: white lettering on a coloured band with a dark border (1906 style, no roundel) */
-export const nameBoardTex = (text: string, bg: string) => ctex("ykBoard_" + text + bg, 1536, 300, (g) => {
-  g.fillStyle = "#1e1a18"; g.fillRect(0, 0, 1536, 300); g.fillStyle = bg; g.fillRect(16, 16, 1504, 268);
-  fitText(g, text, 768, 158, 190, 1400, "#ffffff", SANS, "800"); });
-
-export const windowTex = () => ctex("ykWindow", 256, 288, (g) => {
+/** a sash window by day: glass with the sky's glare, white bars */
+export const windowTex = () => ctex("fdWindow", 256, 288, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 288); gr.addColorStop(0, "#b4c8d6"); gr.addColorStop(0.55, "#74889a"); gr.addColorStop(1, "#56687a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 288);
   g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.moveTo(30, 288); g.lineTo(110, 0); g.lineTo(150, 0); g.lineTo(70, 288); g.closePath(); g.fill();
   g.fillStyle = "#ece6da"; g.fillRect(0, 0, 256, 18); g.fillRect(0, 270, 256, 18); g.fillRect(0, 0, 18, 288); g.fillRect(238, 0, 18, 288); g.fillRect(120, 0, 16, 288); g.fillRect(0, 136, 256, 16);
 });
 
-/** a held paper: aged sheet, a big heading, a second line, ruled lines of writing, a signature, an optional seal */
-const paper = (key: string, head: string, sub: string, seal?: string) => ctex(key, 640, 820, (g, r) => {
+/** a held paper: aged sheet, optional heading lines, ruled lines of writing, a signature, an optional seal */
+const paper = (key: string, heads: [string, number][], seal?: string, lines = 7, hl: Record<number, string> = {}) => ctex(key, 640, 820, (g, r) => {
   oldPaper(g, r, 640, 820, "#f4eedc");
-  fitText(g, head, 320, 100, 104, 570, "#2a1f16", TIMES, "900");
-  fitText(g, sub, 320, 196, 54, 570, "#2a1f16", TIMES, "900");
-  g.fillStyle = "#2a1f16"; g.fillRect(50, 236, 540, 5);
-  for (let k = 0; k < 7; k++) { g.fillStyle = "rgba(42,31,22,0.55)"; g.fillRect(60, 280 + k * 40, 360 + r() * 150, 8); }
-  g.strokeStyle = "#1f2a5a"; g.lineWidth = 6; g.beginPath(); g.moveTo(80, 660); g.bezierCurveTo(140, 600, 180, 700, 240, 640); g.bezierCurveTo(280, 610, 300, 680, 360, 650); g.stroke();
-  g.fillStyle = "#2a1f16"; g.fillRect(70, 684, 320, 4);
-  if (seal) { g.fillStyle = seal; g.beginPath(); for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, rr = k % 2 ? 70 : 84; g.lineTo(510 + rr * Math.cos(a), 660 + rr * Math.sin(a)); } g.closePath(); g.fill();
-    g.strokeStyle = "#f4eedc"; g.lineWidth = 5; g.beginPath(); g.arc(510, 660, 50, 0, 6.3); g.stroke(); }
+  // highlighted heading lines: a marker band behind the words and a thick rule under them
+  let y = 40; for (const [i, [t, sz]] of heads.entries()) { y += sz * 0.62;
+    if (hl[i]) { g.font = `900 ${sz}px ${TIMES}`; const w = Math.min(580, g.measureText(t).width) + 36; g.fillStyle = hl[i]; g.fillRect(320 - w / 2, y - sz * 0.56, w, sz * 1.02); g.fillStyle = "#1e1610"; g.fillRect(320 - w / 2 + 10, y + sz * 0.44, w - 20, 9); }
+    fitText(g, t, 320, y, sz, 580, "#1e1610", TIMES, "900"); y += sz * 0.5; }
+  if (heads.length) { g.fillStyle = "#2a1f16"; g.fillRect(50, y + 6, 540, 5); y += 40; } else y = 90;
+  for (let k = 0; k < lines; k++) { g.fillStyle = "rgba(42,31,22,0.55)"; g.fillRect(60, y + 10 + k * 40, 360 + r() * 150, 8); }
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 6; g.beginPath(); g.moveTo(80, 700); g.bezierCurveTo(140, 640, 180, 740, 240, 680); g.bezierCurveTo(280, 650, 300, 720, 360, 690); g.stroke();
+  g.fillStyle = "#2a1f16"; g.fillRect(70, 724, 320, 4);
+  if (seal) { g.fillStyle = seal; g.beginPath(); for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, rr = k % 2 ? 62 : 74; g.lineTo(520 + rr * Math.cos(a), 700 + rr * Math.sin(a)); } g.closePath(); g.fill();
+    g.strokeStyle = "#f4eedc"; g.lineWidth = 5; g.beginPath(); g.arc(520, 700, 44, 0, 6.3); g.stroke(); }
 });
-export const bondTex = () => paper("ykBond", "CITY LOAN", "CITY OF PHILADELPHIA", "#2a5a3a");
-export const ledgerTex = () => paper("ykLedger", "CITY TREASURY", "AMOUNT DUE", "#7a2a2a");
-export const sentenceTex = () => paper("ykSentence", "SENTENCE", "LARCENY", "#2a2a2a");
-export const pardonTex = () => paper("ykPardon", "PARDON", "PENNSYLVANIA", "#7a5a1a");
-/** a newspaper front page: masthead, the big headline about the fire, columns, a woodcut of flames */
-export const newsTex = () => ctex("ykNews", 640, 820, (g, r) => {
-  oldPaper(g, r, 640, 820, "#ece6d6");
-  fitText(g, "THE EVENING NEWS", 320, 56, 46, 580, "#1e1a18", TIMES, "900");
-  g.fillStyle = "#1e1a18"; g.fillRect(30, 86, 580, 4); g.fillRect(30, 96, 580, 2);
-  fitText(g, "CHICAGO", 320, 168, 120, 590, "#1e1a18", TIMES, "900");
-  fitText(g, "IN FLAMES", 320, 280, 110, 590, "#1e1a18", TIMES, "900");
-  g.fillStyle = "#3a2a22"; g.fillRect(60, 350, 520, 210);
-  for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? "#e8a040" : "#f2d070"; const x = 80 + r() * 480, h = 60 + r() * 120; g.beginPath(); g.moveTo(x - 24, 560); g.quadraticCurveTo(x - 10, 560 - h * 0.6, x, 560 - h); g.quadraticCurveTo(x + 10, 560 - h * 0.6, x + 24, 560); g.fill(); }
-  for (let c = 0; c < 3; c++) for (let k = 0; k < 6; k++) { g.fillStyle = "rgba(30,26,24,0.55)"; g.fillRect(40 + c * 196, 600 + k * 34, 150 + r() * 26, 8); }
+/** the 1798 act: the department's legal name in big type, the name's first words biggest */
+const ACT: [string, number][] = [["THE FIRE", 124], ["DEPARTMENT", 104], ["OF THE", 52], ["CITY", 100], ["OF NEW YORK", 76]];
+export const actTex = () => paper("fdAct", ACT, "#7a2a2a", 2);
+/** the act with its words in order: "FIRE DEPARTMENT" marked first (yellow); then "CITY" marked second (blue) */
+export const act1Tex = () => paper("fdAct1", ACT, "#7a2a2a", 2, { 0: "#ffd84a", 1: "#ffd84a" });
+export const act2Tex = () => paper("fdAct2", ACT, "#7a2a2a", 2, { 0: "#ffd84a", 1: "#ffd84a", 3: "#8ec8f0" });
+/** the volunteers' petition (1798): a sheet of writing, a row of signatures, no heading */
+export const petitionTex = () => ctex("fdPetition", 640, 820, (g, r) => {
+  oldPaper(g, r, 640, 820, "#f2ead6");
+  for (let k = 0; k < 9; k++) { g.fillStyle = "rgba(42,31,22,0.55)"; g.fillRect(60, 80 + k * 42, 380 + r() * 140, 8); }
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 5;
+  for (let k = 0; k < 8; k++) { const x = 70 + (k % 2) * 270, y = 520 + Math.floor(k / 2) * 66; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 50, y - 30, x + 90, y + 20, x + 150 + r() * 40, y - 10); g.stroke(); }
 });
-/** the engineer's tunnel plan: blueprint blue, a circle section and a long plan line */
-export const planTex = () => ctex("ykPlan", 820, 640, (g) => {
-  g.fillStyle = "#2a4e86"; g.fillRect(0, 0, 820, 640); g.strokeStyle = "#e8f0ff"; g.lineWidth = 6; g.strokeRect(20, 20, 780, 600);
-  g.lineWidth = 8; g.beginPath(); g.arc(200, 300, 130, 0, 6.3); g.stroke(); g.beginPath(); g.moveTo(80, 380); g.lineTo(320, 380); g.stroke();
-  g.lineWidth = 7; g.beginPath(); g.moveTo(400, 200); g.bezierCurveTo(520, 120, 640, 320, 760, 240); g.stroke(); g.beginPath(); g.moveTo(400, 260); g.bezierCurveTo(520, 180, 640, 380, 760, 300); g.stroke();
-  g.lineWidth = 3; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(420 + k * 60, 480); g.lineTo(460 + k * 60, 560); g.stroke(); }
+/** the state's order of 1865: lines of writing under a seal, no heading */
+export const orderTex = () => paper("fdOrder", [], "#2a3a6a", 10);
+/** the 1870 city charter: a bound document's cover page */
+export const charterTex = () => paper("fdCharter", [["CITY", 130], ["CHARTER", 130], ["1870", 120]], "#7a5a1a", 4);
+
+/** today's engine's side (the -z side shows the cab at the left of the picture, the +z side at the right): red, a white
+ *  stripe, the cab's door with its window, roll-up compartment doors, FDNY in big gold letters outlined in black */
+export const truckSideTex = (cabLeft: boolean) => ctex("fdTruck" + (cabLeft ? "L" : "R"), 2048, 560, (g, r) => {
+  const W = 2048, H = 560, PX = W / 9.6, cabW = 2.3 * PX;
+  g.fillStyle = "#c01e22"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 120; i++) { g.fillStyle = "rgba(255,255,255,0.03)"; g.fillRect(r() * W, r() * H, 80, 6); }
+  const cx0 = cabLeft ? 0 : W - cabW, bx0 = cabLeft ? cabW : 0, bw = W - cabW;
+  // the cab: a big side window high up, the door's outline, a chrome handle, the white stripe under the window
+  { const wx = cx0 + 0.18 * PX, ww = cabW - 0.36 * PX, wy = 0.18 * PX, wh = 0.95 * PX;
+    const gr = g.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, "#c8d8e6"); gr.addColorStop(1, "#5a6a7a"); g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+    g.fillStyle = "rgba(255,255,255,0.28)"; g.beginPath(); g.moveTo(wx + ww * 0.2, wy + wh); g.lineTo(wx + ww * 0.45, wy); g.lineTo(wx + ww * 0.6, wy); g.lineTo(wx + ww * 0.35, wy + wh); g.fill();
+    g.strokeStyle = "#1a1a1e"; g.lineWidth = 10; g.strokeRect(wx, wy, ww, wh);
+    g.strokeStyle = "rgba(40,8,10,0.6)"; g.lineWidth = 6; g.strokeRect(cx0 + 0.1 * PX, 0.1 * PX, cabW - 0.2 * PX, H - 0.25 * PX);
+    g.fillStyle = "#d8d8dc"; g.fillRect(cx0 + (cabLeft ? cabW - 0.5 * PX : 0.2 * PX), 1.3 * PX, 0.3 * PX, 0.06 * PX); }
+  g.fillStyle = "#f4f2ee"; g.fillRect(0, 1.18 * PX, W, 0.12 * PX);
+  // roll-up compartment doors along the body (silver with ribs), below and above the stripe
+  for (let k = 0; k < 4; k++) { const x = bx0 + 0.15 * PX + k * (bw - 0.3 * PX) / 4, w = (bw - 0.3 * PX) / 4 - 0.12 * PX;
+    g.fillStyle = "#b8bcc2"; g.fillRect(x, 1.42 * PX, w, H - 1.6 * PX);
+    for (let y = 1.42 * PX; y < H - 0.2 * PX; y += 14) { g.fillStyle = "rgba(60,60,70,0.25)"; g.fillRect(x, y, w, 3); }
+    g.strokeStyle = "#5a1012"; g.lineWidth = 6; g.strokeRect(x, 1.42 * PX, w, H - 1.6 * PX); }
+  // the cab door's emblem: a gold-rimmed Maltese cross under the window
+  { const ex = (cabLeft ? 4.8 - 2.95 : 2.95 + 4.8) * PX, ey = 1.6 * PX, R = 0.3 * PX;
+    g.save(); g.translate(ex, ey); g.lineJoin = "round";
+    const arm = () => { g.beginPath(); g.moveTo(-0.22 * R, 0); g.lineTo(-0.55 * R, -R); g.lineTo(0, -0.78 * R); g.lineTo(0.55 * R, -R); g.lineTo(0.22 * R, 0); g.closePath(); };
+    for (let k = 0; k < 4; k++) { g.save(); g.rotate((k * Math.PI) / 2); arm(); g.fillStyle = "#e0b040"; g.fill(); g.lineWidth = 8; g.strokeStyle = "#1a1210"; g.stroke(); g.restore(); }
+    g.beginPath(); g.arc(0, 0, 0.36 * R, 0, Math.PI * 2); g.fillStyle = "#f4f2ee"; g.fill(); g.lineWidth = 7; g.strokeStyle = "#1a1210"; g.stroke();
+    g.restore(); }
+  // FDNY: big gold letters with a black rim across the body's upper half
+  { const tx = bx0 + bw / 2, ty = 0.62 * PX; g.font = `900 ${0.92 * PX}px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    let fs = 0.92 * PX; while (g.measureText("FDNY").width > bw * 0.7) { fs -= 4; g.font = `900 ${fs}px ${SANS}`; }
+    g.lineWidth = 22; g.strokeStyle = "#1a1210"; g.strokeText("FDNY", tx, ty);
+    const gg = g.createLinearGradient(0, ty - fs / 2, 0, ty + fs / 2); gg.addColorStop(0, "#ffe48a"); gg.addColorStop(0.5, "#e0b040"); gg.addColorStop(1, "#b07a1e"); g.fillStyle = gg; g.fillText("FDNY", tx, ty); }
+  // the wheel arches: dark openings cut up into the body's bottom edge over each wheel (wheel centres 0.53 m up; the plane's
+  // bottom is 0.55 m up and it is 2.4 m tall)
+  for (const wx of [4.8 - 1.2, -4.8 + 2.2, -4.8 + 1.0]) { const ix = (cabLeft ? (4.8 - wx) : (wx + 4.8)) * PX, iy = H + (0.55 - 0.53) * (H / 2.4);
+    g.beginPath(); g.arc(ix, iy, 0.64 * (H / 2.4), Math.PI, 0); g.closePath(); g.fillStyle = "#18161a"; g.fill(); g.lineWidth = 10; g.strokeStyle = "#d8d8dc"; g.stroke(); }
 });
-/** a protest placard on a stick: big painted words */
-export const placardTex = () => ctex("ykPlacard", 900, 600, (g) => {
-  g.fillStyle = "#f2ecdc"; g.fillRect(0, 0, 900, 600); g.strokeStyle = "#1e1a18"; g.lineWidth = 18; g.strokeRect(9, 9, 882, 582);
-  fitText(g, "NO 50-YEAR", 450, 200, 170, 820, "#b02a20", SANS, "900"); fitText(g, "FRANCHISE!", 450, 400, 170, 820, "#1e1a18", SANS, "900"); });
-/** the auction's painting: a gilt frame round a pastoral landscape */
-export const paintingTex = () => ctex("ykPainting", 820, 640, (g, r) => {
-  g.fillStyle = "#b8902e"; g.fillRect(0, 0, 820, 640); g.fillStyle = "#8a6a1e"; g.fillRect(30, 30, 760, 580);
-  const sky = g.createLinearGradient(0, 50, 0, 380); sky.addColorStop(0, "#7a9ac8"); sky.addColorStop(1, "#e8d8b0"); g.fillStyle = sky; g.fillRect(50, 50, 720, 540);
-  g.fillStyle = "#5a7a3e"; g.beginPath(); g.moveTo(50, 420); g.quadraticCurveTo(300, 330, 520, 400); g.quadraticCurveTo(660, 440, 770, 380); g.lineTo(770, 590); g.lineTo(50, 590); g.fill();
-  g.fillStyle = "#3e5a2a"; for (let i = 0; i < 5; i++) { const x = 120 + i * 140 + r() * 30; g.beginPath(); g.ellipse(x, 360 + r() * 30, 40, 60, 0, 0, 6.3); g.fill(); g.fillStyle = "#4a3420"; g.fillRect(x - 5, 400, 10, 50); g.fillStyle = "#3e5a2a"; }
-  g.fillStyle = "#6a8ab0"; g.beginPath(); g.ellipse(420, 520, 200, 30, 0, 0, 6.3); g.fill();
+/** the engine's front: a wide windscreen, the grille, headlights, a bumper */
+export const truckFrontTex = () => ctex("fdTruckFront", 640, 800, (g) => {
+  g.fillStyle = "#c01e22"; g.fillRect(0, 0, 640, 800);
+  const gr = g.createLinearGradient(0, 40, 0, 300); gr.addColorStop(0, "#c8d8e6"); gr.addColorStop(1, "#5a6a7a"); g.fillStyle = gr; g.fillRect(30, 40, 580, 260);
+  g.strokeStyle = "#1a1a1e"; g.lineWidth = 12; g.strokeRect(30, 40, 580, 260); g.fillRect(314, 40, 12, 260);
+  g.fillStyle = "#c8cacf"; g.fillRect(150, 420, 340, 200); g.fillStyle = "#3a3a40"; for (let y = 440; y < 610; y += 22) g.fillRect(165, y, 310, 10);
+  g.fillStyle = "#f4f2e6"; for (const x of [70, 510]) { g.fillRect(x, 460, 60, 60); g.fillRect(x, 540, 60, 40); }
+  g.fillStyle = "#d8d8dc"; g.fillRect(0, 700, 640, 70);
 });
-/** the running tunnel's cast-iron segments: ring flanges (bands round), bolt rows, rust-dark grey */
-export const ringTex = () => ctex("ykRing", 512, 512, (g, r) => {
-  g.fillStyle = "#4a4644"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 300; i++) { g.fillStyle = r() > 0.5 ? "rgba(110,70,40,0.10)" : "rgba(20,18,18,0.10)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 40, 6 + r() * 20, r() * 3, 0, 6.3); g.fill(); }
-  g.fillStyle = "#2e2a28"; g.fillRect(0, 0, 512, 36); g.fillStyle = "#6a6260"; g.fillRect(0, 36, 512, 8);
-  g.fillStyle = "#2e2a28"; g.fillRect(0, 252, 512, 14);
-  g.fillStyle = "#26221f"; for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(32 + k * 64, 18, 7, 0, 6.3); g.fill(); }
+
+/** the steam engine's lettering panel: dark green with a gold rule; `what` = the letters, `k` (0..1) how far along the
+ *  change is: for "mfd-off", the M.F.D. being scraped away from left to right (k = 1: bare panel); for "fdny-on", F.D.N.Y.
+ *  being painted letter by letter (k = 1: all four letters) */
+export type PanelState = "mfd" | "mfd-off" | "fdny-on" | "fdny";
+export const panelTex = (st: PanelState, k = 1) => { const q = Math.round(k * 12) / 12; return ctex("fdPanel" + st + q, 1024, 428, (g, r) => {
+  g.fillStyle = "#24402e"; g.fillRect(0, 0, 1024, 428);
+  g.strokeStyle = "#d8b04a"; g.lineWidth = 12; g.strokeRect(22, 22, 980, 384);
+  g.font = `900 236px ${TIMES}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  const draw = (t: string) => { g.lineWidth = 16; g.strokeStyle = "#2a1a0e"; g.strokeText(t, 512, 228); g.fillStyle = "#e8c04e"; g.fillText(t, 512, 228); };
+  if (st === "mfd") draw("M.F.D.");
+  if (st === "mfd-off") { g.save(); g.beginPath(); g.rect(40 + 944 * q, 0, 1024, 428); g.clip(); draw("M.F.D."); g.restore();
+    // the scraped part: bare green with faint gold scratches
+    for (let i = 0; i < 60 * q; i++) { g.fillStyle = "rgba(216,176,74,0.25)"; g.fillRect(40 + r() * 944 * q, 120 + r() * 200, 20 + r() * 50, 4); } }
+  if (st === "fdny") { g.font = `900 210px ${TIMES}`; draw("F.D.N.Y."); }
+  if (st === "fdny-on") { g.font = `900 210px ${TIMES}`; const full = "F.D.N.Y.", w = g.measureText(full).width, x0 = 512 - w / 2;
+    // letters appear one by one (with their full stops), left to right
+    const n = Math.floor(q * 4 + 1e-6); let shown = ""; const parts = ["F.", "D.", "N.", "Y."]; for (let i = 0; i < n; i++) shown += parts[i];
+    g.textAlign = "left"; g.lineWidth = 16; g.strokeStyle = "#2a1a0e"; g.strokeText(shown, x0, 228); g.fillStyle = "#e8c04e"; g.fillText(shown, x0, 228); }
+}); };
+
+/** a Dutch house's gable front (1640s): small dark brick, a door with a split leaf, leaded windows with shutters, the gable's
+ *  top drawn as part of the front (the texture is cut to the gable's outline by its geometry) */
+export const dutchFrontTex = (seed: number, brick: string) => ctex("fdDutch" + seed + brick, 512, 768, (g, r0) => {
+  let s = seed * 9301 + 49297; const r = () => { s = (s * 9301 + 49297) % 233280; return (s / 233280 + r0()) % 1; };
+  g.fillStyle = brick; g.fillRect(0, 0, 512, 768);
+  for (let y = 0; y < 768; y += 12) for (let x = -(y / 12 % 2) * 14; x < 512; x += 28) { g.fillStyle = `rgba(${r() > 0.5 ? "40,20,14" : "255,230,200"},${0.06 + r() * 0.08})`; g.fillRect(x + 1, y + 1, 26, 10); }
+  g.fillStyle = "rgba(230,214,190,0.35)"; for (let y = 0; y < 768; y += 12) g.fillRect(0, y, 512, 2);
+  const win = (x: number, y: number, w: number, h: number) => { g.fillStyle = "#2e3a44"; g.fillRect(x, y, w, h); g.strokeStyle = "#e8e0cc"; g.lineWidth = 6; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.moveTo(x, y + h / 2); g.lineTo(x + w, y + h / 2); g.stroke();
+    g.fillStyle = "#2e5a3a"; g.fillRect(x - w * 0.42, y, w * 0.4, h); g.fillRect(x + w * 1.02, y, w * 0.4, h); g.fillStyle = "rgba(200,220,235,0.2)"; g.fillRect(x + 6, y + 6, w * 0.2, h - 12); };
+  // ground floor: the door (split, upper half open dark) and a window; upper floor: two windows; the gable: one small window
+  g.fillStyle = "#4a3020"; g.fillRect(300, 560, 110, 208); g.fillStyle = "#2a1a12"; g.fillRect(310, 570, 90, 90); g.strokeStyle = "#e8e0cc"; g.lineWidth = 6; g.strokeRect(300, 560, 110, 208);
+  win(110, 590, 110, 110); win(110, 400, 100, 100); win(300, 400, 100, 100); win(206, 230, 100, 100);
+  g.fillStyle = "#e8e0cc"; g.fillRect(0, 528, 512, 10); g.fillRect(0, 368, 512, 8);
 });
-/** the station's glazed tiles: cream with a coloured frieze band (the band's colour per station) */
-export const tileTex = (band: string) => ctex("ykTile" + band, 512, 512, (g, r) => {
-  g.fillStyle = "#e8e0cc"; g.fillRect(0, 0, 512, 512);
-  for (let y = 0; y < 512; y += 32) for (let x = 0; x < 512; x += 64) { g.fillStyle = `rgba(${200 + r() * 30},${190 + r() * 30},${170 + r() * 30},0.35)`; g.fillRect(x + 1, y + 1, 62, 30); }
-  g.strokeStyle = "rgba(120,110,90,0.35)"; g.lineWidth = 2; for (let y = 0; y <= 512; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
-  void band;
-});
-/** a lit window at night: warm glow, sash bars */
-export const litWinTex = () => ctex("ykLitWin", 128, 192, (g) => {
-  const gr = g.createLinearGradient(0, 0, 0, 192); gr.addColorStop(0, "#ffe2a0"); gr.addColorStop(1, "#e8a858"); g.fillStyle = gr; g.fillRect(0, 0, 128, 192);
-  g.fillStyle = "#3a2a20"; g.fillRect(0, 0, 128, 10); g.fillRect(0, 182, 128, 10); g.fillRect(0, 0, 10, 192); g.fillRect(118, 0, 10, 192); g.fillRect(59, 0, 10, 192); g.fillRect(0, 90, 128, 10); });
-/** Lots Road's long brick front: tall round-headed windows in one high row over a row of lower ones, stone bands, buttress
- *  piers between bays (drawn, not modelled) */
-export const lotsFrontTex = () => ctex("ykLotsFront", 2048, 640, (g, r) => {
-  const W = 2048, H = 640, PX = W / 130;
-  g.fillStyle = "#8a4632"; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 1600; i++) { g.fillStyle = r() > 0.5 ? "rgba(60,24,16,0.12)" : "rgba(200,120,90,0.10)"; g.fillRect(r() * W, r() * H, 6 + r() * 10, 3); }
-  g.fillStyle = "#c8b49a"; g.fillRect(0, H * 0.62, W, 8); g.fillRect(0, H * 0.08, W, 10);
-  const bays = 7, bw = W / bays;
-  for (let b = 0; b < bays; b++) { const x0 = b * bw; g.fillStyle = "rgba(60,24,16,0.35)"; g.fillRect(x0, 0, 10, H);
-    // the tall upper window: an arch over a long pane, sash bars
-    const wx = x0 + bw * 0.25, ww = bw * 0.5, wy = H * 0.16, wh = H * 0.42;
-    g.fillStyle = "#3e4a5e"; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx, wy + ww / 2); g.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); g.lineTo(wx + ww, wy + wh); g.closePath(); g.fill();
-    g.fillStyle = "rgba(200,215,235,0.25)"; g.fillRect(wx + 6, wy + ww / 2, ww * 0.3, wh - ww / 2);
-    g.strokeStyle = "#d8cfc0"; g.lineWidth = 4; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(wx, wy + ww / 2 + (k * (wh - ww / 2)) / 4); g.lineTo(wx + ww, wy + ww / 2 + (k * (wh - ww / 2)) / 4); g.stroke(); }
-    g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.stroke();
-    // two low windows
-    for (const k of [0.2, 0.6]) { g.fillStyle = "#3e4a5e"; g.fillRect(x0 + bw * k, H * 0.7, bw * 0.2, H * 0.18); g.strokeStyle = "#d8cfc0"; g.lineWidth = 3; g.strokeRect(x0 + bw * k, H * 0.7, bw * 0.2, H * 0.18); } }
-  void PX;
-});
-/** the side of a pile of papers: many thin sheets, slightly uneven, faint ink at the edges */
-export const paperEdgeTex = () => ctex("ykPaperEdge", 256, 256, (g, r) => {
-  g.fillStyle = "#efe8d6"; g.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 256; y += 3) { g.fillStyle = r() > 0.5 ? "rgba(150,130,100,0.35)" : "rgba(255,255,250,0.4)"; g.fillRect(0, y, 256, 1); if (r() > 0.85) { g.fillStyle = "rgba(120,100,80,0.4)"; g.fillRect(r() * 200, y, 30 + r() * 40, 2); } }
-});
-/** a deed (a street railway changing hands; generic, no company name) */
-export const deedTex = () => paper("ykDeed", "DEED", "STREET RAILWAY", "#7a2a2a");
-/** a bundle of banknotes: green notes fanned a little, a paper band round the middle with a big "$" */
-export const moneyTex = () => ctex("ykMoney", 640, 420, (g, r) => {
-  g.clearRect(0, 0, 640, 420);
-  for (let k = 0; k < 4; k++) { g.save(); g.translate(320, 210); g.rotate((k - 1.5) * 0.04); g.fillStyle = k % 2 ? "#8aae7a" : "#9cbe8a"; g.fillRect(-300, -180, 600, 360);
-    g.strokeStyle = "#3e5e34"; g.lineWidth = 12; g.strokeRect(-282, -162, 564, 324); g.restore(); }
-  g.strokeStyle = "#3e5e34"; g.lineWidth = 6; g.beginPath(); g.ellipse(170, 210, 70, 90, 0, 0, 6.3); g.stroke(); g.beginPath(); g.ellipse(470, 210, 70, 90, 0, 0, 6.3); g.stroke();
-  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(40,70,36,0.25)"; g.fillRect(60 + r() * 520, 40 + r() * 340, 20 + r() * 40, 4); }
-  g.fillStyle = "#f2ecd8"; g.fillRect(250, 20, 140, 380); g.strokeStyle = "#2a1f16"; g.lineWidth = 6; g.strokeRect(250, 20, 140, 380);
-  fitText(g, "$", 320, 215, 200, 130, "#2a5a2a", SERIF, "900"); });
-/** the Underground's roundel (the line's present-day sign, for the hook): a red ring, a blue bar, white lettering */
-export const roundelTex = () => ctex("ykRoundel", 1024, 1024, (g) => {
-  g.clearRect(0, 0, 1024, 1024);
-  g.fillStyle = "#d8262a"; g.beginPath(); g.arc(512, 512, 400, 0, 6.3); g.fill(); g.fillStyle = "#f4f2ec"; g.beginPath(); g.arc(512, 512, 262, 0, 6.3); g.fill();
-  g.fillStyle = "#1e2a7a"; g.fillRect(40, 432, 944, 160); g.strokeStyle = "#f4f2ec"; g.lineWidth = 8; g.strokeRect(44, 436, 936, 152);
-  fitText(g, "UNDERGROUND", 512, 520, 120, 860, "#ffffff", SANS, "800"); });
-/** hotel wallpaper: a deep green ground with a soft cream damask-like dot pattern (no lines that strobe) */
-export const wallpaperTex = () => ctex("ykWallpaper", 512, 512, (g, r) => {
-  g.fillStyle = "#4e6a58"; g.fillRect(0, 0, 512, 512);
-  for (let y = 0; y < 512; y += 64) for (let x = 0; x < 512; x += 64) { const ox = (y / 64) % 2 ? 32 : 0; g.fillStyle = "rgba(236,226,196,0.22)"; g.beginPath(); g.ellipse(x + ox + 16, y + 32, 9, 14, 0, 0, 6.3); g.fill(); }
-  for (let i = 0; i < 200; i++) { g.fillStyle = "rgba(20,30,24,0.06)"; g.fillRect(r() * 512, r() * 512, 30, 30); } });
-/** the prison gate's open passage: dark stone at the sides and top, the yard's daylight far in at the bottom middle */
-export const passageTex = () => ctex("ykPassage", 256, 384, (g) => {
-  g.fillStyle = "#3e3a34"; g.fillRect(0, 0, 256, 384);
-  const gr = g.createRadialGradient(128, 330, 10, 128, 300, 190); gr.addColorStop(0, "#c8c2b4"); gr.addColorStop(0.45, "#8a847a"); gr.addColorStop(1, "rgba(62,58,52,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 384); });
-/** the hotel's lit glazed double doors: dark bronze frames, four tall panes, a fanlight, warm light inside */
-export const hotelDoorTex = () => ctex("ykHotelDoor", 420, 360, (g) => {
-  const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, "#ffe6b0"); gr.addColorStop(1, "#e0a860"); g.fillStyle = gr; g.fillRect(0, 0, 420, 360);
-  g.fillStyle = "#3a2a1e"; g.fillRect(0, 0, 420, 14); g.fillRect(0, 346, 420, 14); g.fillRect(0, 0, 14, 360); g.fillRect(406, 0, 14, 360); g.fillRect(0, 84, 420, 14);
-  for (const x of [105, 203, 217, 315]) g.fillRect(x - 7, 84, 14, 276);
-  g.fillRect(0, 250, 420, 10); for (const x of [70, 140, 210, 280, 350]) g.fillRect(x - 4, 14, 8, 70);
-  g.fillStyle = "rgba(255,255,255,0.25)"; for (const x of [30, 128, 240, 338]) g.fillRect(x, 110, 16, 120); });
+/** a brick row front of the 1850s-60s (several storeys of tall sash windows, stone sills, a cornice band) */
+export const rowFrontTex = (key: string, wm: number, hm: number, brick: string, shop: boolean) => { const PX = 48, W = Math.round(wm * PX), H = Math.round(hm * PX);
+  return ctex("fdRow" + key, W, H, (g, r) => {
+    g.fillStyle = brick; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 5) for (let x = -(y / 5 % 2) * 6; x < W; x += 12) { g.fillStyle = `rgba(${r() > 0.5 ? "40,16,10" : "255,220,190"},${0.05 + r() * 0.08})`; g.fillRect(x, y, 11, 4); }
+    g.fillStyle = "#d8ccb4"; g.fillRect(0, 0, W, 0.5 * PX);
+    const floors = Math.floor((hm - (shop ? 4 : 1)) / 3.2), nw = Math.max(2, Math.round(wm / 2.6));
+    for (let f = 0; f < floors; f++) for (let i = 0; i < nw; i++) { const x = (i + 0.5) * (W / nw) - 0.45 * PX, y = 0.9 * PX + f * 3.2 * PX, w = 0.9 * PX, h = 1.8 * PX;
+      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, "#9ab0c4"); gr.addColorStop(1, "#4a5a6a"); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      g.strokeStyle = "#ece4d4"; g.lineWidth = 5; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x, y + h / 2); g.lineTo(x + w, y + h / 2); g.stroke();
+      g.fillStyle = "#d8ccb4"; g.fillRect(x - 6, y + h, w + 12, 8); g.fillRect(x - 6, y - 10, w + 12, 10); }
+    if (shop) { const y = H - 3.6 * PX; g.fillStyle = "#3a3026"; g.fillRect(0, y, W, 0.5 * PX);
+      for (let i = 0; i < nw; i++) { const x = i * (W / nw) + 0.3 * PX, w = W / nw - 0.6 * PX; const gr = g.createLinearGradient(0, y, 0, H); gr.addColorStop(0, "#6a7a86"); gr.addColorStop(1, "#2e3640"); g.fillStyle = gr; g.fillRect(x, y + 0.7 * PX, w, 2.6 * PX); g.strokeStyle = "#4a3a2a"; g.lineWidth = 8; g.strokeRect(x, y + 0.7 * PX, w, 2.6 * PX); } }
+  }); };
+/** the dark interior seen through an open bay or arched door: deep shade, a faint floor and back-wall light */
+export const bayTex = () => ctex("fdBay", 256, 256, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#2a2624"); gr.addColorStop(0.7, "#3a3430"); gr.addColorStop(1, "#5a524a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const rg = g.createRadialGradient(128, 150, 10, 128, 150, 140); rg.addColorStop(0, "rgba(200,180,140,0.35)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); });
+/** a framed picture of a tiger on the clubroom's wall (Tammany's emblem) */
+export const tigerTex = () => ctex("fdTiger", 512, 400, (g) => {
+  g.fillStyle = "#b8902e"; g.fillRect(0, 0, 512, 400); g.fillStyle = "#e8dcc0"; g.fillRect(28, 28, 456, 344);
+  g.fillStyle = "#d8862a"; g.beginPath(); g.ellipse(256, 230, 150, 70, 0, 0, 6.3); g.fill(); g.beginPath(); g.ellipse(390, 190, 52, 46, 0, 0, 6.3); g.fill();
+  g.fillStyle = "#1e1612"; for (let k = 0; k < 7; k++) { g.beginPath(); g.ellipse(160 + k * 34, 230, 7, 54, 0.15, 0, 6.3); g.fill(); }
+  for (const x of [170, 220, 300, 340]) { g.fillStyle = "#d8862a"; g.fillRect(x, 270, 26, 70); }
+  g.fillStyle = "#1e1612"; g.beginPath(); g.arc(404, 182, 6, 0, 6.3); g.fill(); g.fillStyle = "#d8862a"; g.beginPath(); g.moveTo(108, 220); g.quadraticCurveTo(60, 160, 80, 120); g.lineWidth = 14; g.strokeStyle = "#d8862a"; g.stroke(); });
