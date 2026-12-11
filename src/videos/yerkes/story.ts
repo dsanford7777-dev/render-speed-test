@@ -134,7 +134,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const cam = move({ pos: Pf(1.1, 19.4), look: Pf(-0.4, 32) }, { pos: Pf(0.95, 19.7), look: Pf(-0.5, 32) }, f, 0, 43);
       const c2: Cam = { pos: add(cam.pos, 0, 1.1, 0), look: add(cam.look, 0, 1.15, 0), fov: 50, roll: 0 };
       return { light: "bakerloo", dof: 0.1, focus: head(Pa), cam: c2, train: { z: 22 }, people: [P("pass1", Pa, "smile", -0.4, { heading: PI })],
-        subjects: [["the train", TRK(1.9, 30), 0.6], ["the name board", Tb(STA.x + 3.2, 2.7, 44), 0.3], ["a passenger", head(Pa), 0.25]] }; }
+        subjects: [["the train", Tb(STA.x + 0.4, 2.0, 38), 0.6], ["the name board", Tb(STA.x + 3.2, 2.7, 44), 0.3], ["a passenger", head(Pa), 0.25]] }; }
     if (f < HOOK_WHIPS[1]) { const C = Lt(2, 2.2);
       const cam = move({ pos: add(C, 0.35, 1.6, -3.4), look: add(C, 0.1, 1.4, 0), fov: 44 }, { pos: add(C, -0.1, 1.6, -3.4), look: add(C, 0.0, 1.4, 0), fov: 44 }, f, 44, 104);
       return { light: "london", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI })], subjects: [["Yerkes", head(C), 0.25]] }; }
@@ -239,7 +239,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = slide(s, f, Pf(1.3, 29.8), Pf(0.0, 34.5), 0.4, 50);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, 1.6, 0), look: add(cam.look, 0, 1.35, 0) };
     return { light: "district", dof: 0.1, focus: head(C), cam: c2, train: { z: 20 }, people: [P("yerkes", C, "smile", -0.4, { heading: PI, hw: [add(C, -0.42, 1.05, 0)] })],
-      subjects: [["Yerkes", head(C), 0.25], ["the train", TRK(1.9, 36), 0.6]] }; },
+      subjects: [["Yerkes", head(C), 0.25], ["the train", Tb(STA.x + 0.4, 2.0, 46), 0.6]] }; },
   // ...and beside the Thames he built Lots Road,: from the embankment across the river to the power station and its chimneys,
   // Yerkes at the parapet looking over at it
   lots: (s, f) => { const C = Lt(4.5, 4.4);
@@ -250,11 +250,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the power station", St(BLK.LOTS, 20, LOTS.st), 6]] }; },
   // ...for a short time the biggest power station in Europe.: on the station's own forecourt, low, looking up past a workman at
   // its door to the brick front and the chimneys (a size cue)
-  big: (s, f) => { const Wk = Lt(-6, LOTS.st - 4.5);
-    const top = { pos: add(Lt(-6.2, LOTS.st - 9.5), 0, 1.2, 0), look: add(Lt(-8, LOTS.st), 0, 30, 0), fov: 62 }, low = { pos: add(Lt(-6.6, LOTS.st - 9.5), 0, 1.2, 0), look: add(Lt(-6.1, LOTS.st + 20), 0, 4, 0), fov: 62 };
-    const c2 = move(top, low, f, s.a + 22, s.a + 46);
-    return { light: "london", dof: 0, focus: head(Wk), cam: c2, shadowR: 60, people: f < s.a + 34 ? [] : [P("engineer", Wk, "smile", 0.3, { heading: PI })],
-      subjects: f < s.a + 34 ? [["the power station", St(BLK.LOTS - 8, 24, LOTS.st - 0.3), 4]] : [["the workman", head(Wk), 0.25]] }; },
+  big: (s, f) => { const Wk = Lt(-12, LOTS.st - 3.0);
+    const low = { pos: add(Lt(-12.5, LOTS.st - 8.5), 0, 0.9, 0), look: add(Lt(-12.1, LOTS.st + 20), 0, 5.2, 0), fov: 62 };
+    const c2 = move({ ...low, pos: add(low.pos, 0.15, 0, -1.0) }, low, f, s.a, s.b);
+    return { light: "london", dof: 0, focus: head(Wk), cam: c2, shadowR: 60, people: [P("engineer", Wk, "smile", 0.3, { heading: PI })],
+      subjects: [["the workman", head(Wk), 0.25]] }; },
   // But the borrowing piled up.: the London office: the piles of papers growing on the table, Yerkes behind it, worried
   debt: (s, f) => { const C = Rm(TABLE.x + 0.1, 0, TABLE.z + 0.75), u = u01(s, f);
     const cam = slide(s, f, Rm(-0.35, 1.55, -1.9), Rm(-0.12, 1.15, TABLE.z), 0.12, 58);
@@ -291,7 +291,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = slide(s, f, Pf(1.3, 29.0), Pf(-0.1, 36), 0.35, 50);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, 1.75, 0), look: add(cam.look, 0, 1.25, 0) };
     return { light: "bakerloo", dof: 0.1, focus: head(Gd), cam: c2, train: { z: 20 }, people: [P("guard", Gd, "smile", -0.3, { heading: PI }), P("pass1", P1, "smile", -0.6, { heading: PI })],
-      subjects: [["the guard", head(Gd), 0.25], ["the train", TRK(1.9, 36), 0.6]] }; },
+      subjects: [["the guard", head(Gd), 0.25], ["the train", Tb(STA.x + 0.4, 2.0, 46), 0.6]] }; },
   // Then the Piccadilly. / Then the Hampstead line, now part of the Northern.: a Piccadilly Circus platform (blue band, its
   // board) with a train in; a whip to a Hampstead platform (dark band, its board), passengers stepping off
   lines: (s, f) => { const wf = W(14, "hampstead") - 10, wfs = snap(wf);
