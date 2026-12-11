@@ -421,6 +421,13 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) Two consecutive shots of the same man against the same backdrop read as one repeated setup. Each opening picture and each line opening gets its own place (quay, cell, platform; Bakerloo across the track from high, Piccadilly low to its board, Hampstead with a train head-on).
 
 
+**Yerkes recheck 2 (Dec 11: 3 faults not fixed, 1 new)**
+- (new) A vehicle standing behind two people shot at eye height has its wheels in the caption band and fills the width. Put a short car (about 5.7 m) on a far track (about 22 m out) and raise the camera to about 3.15 m, looking down 15 degrees. The car's base only clears the hat tops when the camera is higher than about 2.7 m (men 5-6 m away). Stand the camera between two of the elevated's spans so no column crosses the car.
+- (new) A placard is held by a man nobody stands in front of. Its pole runs in front of his shoulder into both hands, at chest and waist height. It leans out past his own head, and the placard leans with it (`spin`). Before rendering, check the gap between the pole and every nearer head.
+- (new) If a held paper runs into the captions, tilt the camera down (a lower look point) so the whole picture rises. Raising the paper would put it over the holder's face.
+- (new) On an end card with a top hat, measure against the hat's top, not the head's. Card centre at 27.4 % (its top just under 19.6 %). The camera's settle ends on the frame the card comes in.
+- (new) `splice.json` cuts the base after the patch. A patch that ends on the video's last frame leaves that part empty, which the concat is not known to handle. A fix in the last shot was rendered whole (the end card) instead.
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
