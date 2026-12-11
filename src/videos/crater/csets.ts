@@ -226,8 +226,8 @@ export function buildFarm(): FarmSet {
     // (Crater review 4: three dark round mounds in the foreground: no heaps, no blank crates; barrels only)
     mk("frontyard", [], [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]]);
     // in front of the boiler house: coal heaps and a stack of crates either side of the owners
-    mk("engine", [[ENGINE.x + 4.4, ENGINE.z - 17.4, 0, 0.8], [ENGINE.x + 5.0, ENGINE.z - 17.1, 0, 0.7], [ENGINE.x + 4.7, ENGINE.z - 17.3, 0.64, 0.6]], [[ENGINE.x - 2.4, ENGINE.z - 16.6], [ENGINE.x - 2.9, ENGINE.z - 16.2]],
-      [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
+    // (Crater review 4: a big dark rock mound filled the foreground: nothing here)
+    mk("engine", [], []);
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
     mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]);
     // the plant's yard at night, seen from the road (Crater review 4: a featureless dark lower third): a rail fence across the near
@@ -307,13 +307,15 @@ export function buildFarm(): FarmSet {
         tb.add(B(P.x + 3.8 - 1.46, 2.5 - 0.51, P.z - 0.06, P.x + 3.8 + 1.46, 2.5 + 0.51, P.z - 0.01), post); }
       tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.6]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
-      const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
+      const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#5a2e24");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
       { const rf = new THREE.BoxGeometry(7.2, 0.15, 5.6); rf.rotateX(0.12); rf.translate(ex, 4.0, ez + 0.2); eb.add(rf, M("crShedRoof", "#3e3634")); } // old dark tin (Crater review 3: the burning roof was a pale unburnt slab)
       eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), lam("crShedW", () => ({ map: rep(planksHD(), 2, 2), color: "#6e4a2e" })));
       eb.add(B(ex - 0.2, 0, ez - 0.2, ex + 2.8, 0.7, ez + 1.6), lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })));
       { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.2, 20); c.rotateZ(Math.PI / 2); c.translate(ex + 1.3, 1.45, ez + 0.7); eb.add(c, iron); const c2 = new THREE.CylinderGeometry(0.2, 0.2, 2.6, 10); c2.translate(ex + 2.3, 3.2, ez + 0.7); eb.add(c2, iron); }
-      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.11, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);
+      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.14, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);
+        // (Crater review 4: the spoked rim was see-through and the flame showed through it): a solid iron disc inside the rim
+        { const dk = new THREE.CylinderGeometry(R - 0.05, R - 0.05, 0.12, 32); dk.rotateX(Math.PI / 2); dk.translate(fx, fy, fz); eb.add(dk, iron); }
         for (let q = 0; q < 6; q++) { const a = (q / 6) * Math.PI * 2, sp = new THREE.BoxGeometry(R * 2, 0.06, 0.06); sp.rotateZ(a); sp.translate(fx, fy, fz); eb.add(sp, red); }
         eb.add(B(fx - 0.25, -0.1, fz + 0.2, fx + 0.25, fy, fz + 0.5), iron); eb.add(B(fx + 0.3, 0, fz + 0.1, fx + 1.5, 0.9, fz + 0.9), iron);
       }

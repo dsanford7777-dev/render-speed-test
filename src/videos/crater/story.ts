@@ -369,14 +369,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // flywheel and the boiler under it, both machines dark and solid in the fire; the two owners in front on the left, side-on,
   // facing the fire, near the lens on the left (Crater review 2: they faced away, the machines were washed out pink, the roof
   // cut the flames)
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x + 1.05, ENGINE.z - 15.8), O2 = gF(ENGINE.x + 0.35, ENGINE.z - 15.1), fl = fireEngine(f);
-    return { light: "night", dof: 0.08, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
+  // (Crater review 4: both men faced away from the shed, one pointed at the other's head, they stood one behind the other,
+  // flames sat on the boiler with nothing burning there, and the spoked flywheel was see-through): the shed on the left, its
+  // roof burning; the two owners side by side on the right, both in profile facing it; no pointing; flames on the roof only
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 0.55, ENGINE.z - 8.0), O2 = gF(ENGINE.x - 1.45, ENGINE.z - 8.1), fl = fireEngine(f);
+    return { light: "night", dof: 0.05, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
       pools: [{ p: add(EN, 0, 0, -2.5), r: 6.0, k: 0.4 }], goods: ["engine"],
-      people: [P("own1", O1, "shock", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(EN, -1.0, 1.75, 0) } }), P("own2", O2, "nervous", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true } })],
+      people: [P("own1", O1, "shock", 0, { side: { phase: 0, mirror: false, stand: true } }), P("own2", O2, "nervous", 0, { side: { phase: 0, mirror: false, stand: true } })],
       smoke: smokeFrom([add(EN, 0, 7, 1.5)], f, 0.8, 3),
-      fireLight: [[add(EN, 0.5, 2.0, -2.5), 120], [add(EN, 0, 5, 1), 90], [add(EN, 2, 2.5, -9), 40]],
-      cam: mv(s, f, { pos: add(EN, 0.5, 1.6, -23), look: add(EN, 0.15, 0.95, 0), fov: 46, roll: 0.02 }, { pos: add(EN, 0.35, 1.6, -23), look: add(EN, 0.02, 0.95, 0), fov: 46, roll: -0.02 }),
-      subjects: [["the flywheel", add(EN, -1.6, 1.35, -0.3), 1.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
+      fireLight: [[add(EN, 0.5, 4.6, -1.5), 90], [add(EN, 0, 5, 1), 90], [add(EN, -2, 2.5, -9), 40]],
+      cam: mv(s, f, { pos: add(EN, -0.2, 2.6, -16.2), look: add(EN, -0.25, -1.0, 0), fov: 58, roll: 0.015 }, { pos: add(EN, -0.4, 2.6, -15.9), look: add(EN, -0.4, -1.0, 0), fov: 58, roll: -0.015 }),
+      subjects: [["the boiler house", add(EN, 0, 2.5, 0), 3.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
+  // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
   dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.35, 0.45, -8.0), look: add(DG, 0.2, 0.66, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.22, 0.45, -7.8), look: add(DG, 0.15, 0.66, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
@@ -512,7 +516,8 @@ const fireEngine = (f: number) => { const ex = ENGINE.x, ez = ENGINE.z;
   // low flames at the flywheel's foot and standing on the boiler's top (Crater review 3: set toward the lens they floated in
   // front of the wall): only a little toward the lens, so their feet stay on the iron
   const low = [[-2.6, 0.3, 0, 1.4, 0.2], [-0.7, 0.1, 0, 1.5, 0.2], [0.6, 0.7, 1.95, 1.0, 0.15], [2.1, 0.7, 1.95, 0.8, 0.15]].map(([dx, dz, y, sz, tc], i): { p: V3; s: number; toCam?: number } => ({ p: add(gF(ex + dx, ez + dz), 0, y, 0), s: sz + 0.3 * Math.abs(Math.sin(i * 2.3 + f * 0.09)), toCam: tc }));
-  return [...roof, ...low]; };
+  // (Crater review 4: flames on the boiler with nothing burning there): roof flames only
+  void low; return roof; };
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
