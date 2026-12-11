@@ -216,7 +216,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag whole): Clark in uniform with a
   // sergeant's gold chevrons on each sleeve, holding up his discharge in both hands, glad
   discharge: (s, f) => { const C = Rm(-0.15, 0, 1.7);
-    const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0.4, 46);
+    const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0, 46, 0.2);
     const H = held(cam, C, "discharge", 1.2);
     return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(0.85, 2.45, ROOM.z1 - 0.06), w: 0.95 },
@@ -256,16 +256,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: at the tailboard, Clark in profile knotting the halter rope to the ring, both
   // hands on the rope; the horse alongside the wagon, its head at the tailboard; the whole rig in frame
-  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.75, WAG.z - 0.45), u = u01(s, f);
+  tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.5, WAG.z - 0.95), u = u01(s, f);
     const h1 = add(ring, 0.1, 0.04 + 0.04 * Math.sin(u * 9), 0), h2 = add(ring, 0.18, 0.12 - 0.03 * Math.sin(u * 9), 0.05);
     const cam = slide(s, f, add(w, 12.3, 2.3, -6.0), add(w, 0.15, 0.75, 0.2), 0.2, 48);
-    return { light: "day", dof: 0, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], rig: PARKED(),
+    return { light: "day", dof: 0, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: false, stand: true, carry: h1, carry2: h2 } })], rig: PARKED(),
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
   // ...wandered off, possibly looking for water.: Clark alone on the open sand, walking away from the rig (well out of frame to
   // the left), side on, worried, the domes beyond (Clark review 2: in front of the rig a shaft pointed at his head)
   wander: (s, f) => { const tt = t(f - s.a), v = 0.6, p = gD(WAG.x - 7.0 - v * tt, WAG.z - 3.0), m = gD(WAG.x - 7.6, WAG.z - 3.0);
     const q = P("clark", p, "nervous", 0.5, { side: { phase: (tt * v) / 1.4 % 1, mirror: true } });
-    const cam = slide(s, f, add(m, 0.3, 1.7, -7.0), add(m, 0.1, 0.6, 0), 2.0, 46);
+    const cam = slide(s, f, add(m, 0.3, 1.15, -7.0), add(m, 0.1, 0.75, 0), 2.0, 46);
     return { light: "day", dof: 0, focus: head(p), cam, people: [q], rig: PARKED(), subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under the buckboard, into its shade,: high on the rear quarter, the whole rig and the deep pool of shade
   // under its bed; the camera comes down
@@ -315,7 +315,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The park's marker reads: In Memory of Sergeant John J. Clark.: a ranger beside the marker, his hand on its post, the board
   // whole and clear of the right-hand buttons; the camera slides
   marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x + MARK.w / 2 + 0.55, MARK.z - 0.45), post = Ds(MARK.x + MARK.w / 2 - 0.05, y0 + 1.0, MARK.z - 0.1);
-    const cam = slide(s, f, add(mk, 0.6, 0.25, -13.5), add(mk, 0.2, -0.6, 0), 0.5, 27);
+    const cam = slide(s, f, add(mk, 0.8, 0.3, -25.5), add(mk, 0.2, -0.6, 0), 0.35, 14.3);
     return { light: "today", dof: 0.08, focus: mk, cam, people: [P("ranger", R0, "firm", 0.5, { hw: [post], heading: PI })], subjects: [["the marker", add(mk, 0, 0.2, 0), 0.3], ["the ranger", head(R0), 0.25]] }; },
   // Would you have stayed with the wagon... or gone looking: 1915, late in the day: from in front of the rig, the wagon end on and
   // big behind Clark, who stands by its shafts facing us, worried (Clark review 2: from the side he read as seated in it)
