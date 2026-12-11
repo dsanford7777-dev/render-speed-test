@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, stoneHD, facadeHD, roofHD } from "../bridge/paint";
 import { M, noInk, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL } from "./place";
+import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE } from "./place";
 import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -182,8 +182,8 @@ export function buildStreet(): StreetSet {
     for (let i = -L + 3; i < L - 3; i += 2.2) { const ph = new THREE.CircleGeometry(0.22, 14); ph.rotateY(Math.PI); ph.translate(ox + i, 5.4, zs - 0.03); rb.add(ph, M("ykPort", "#c8d0d8")); }
     rb.add(B(ox - 26, 7.0, zs + 2, ox + 26, 10.5, zs + 13), white); rb.add(B(ox - 14, 10.5, zs + 3, ox + 14, 13.2, zs + 12), white);
     for (let i = -24; i < 24; i += 2) rb.add(B(ox + i + 0.3, 8.0, zs + 1.97, ox + i + 1.3, 9.2, zs + 2), M("ykShipWin", "#3a4a5a"));
-    for (const fx of [-8, 8]) { rb.add(at(cyl(2.0, 2.2, 13, 20), ox + fx, 13.2 + 6.5, zs + 7.5), buff); rb.add(at(cyl(2.05, 2.05, 2.2, 20), ox + fx, 13.2 + 12, zs + 7.5), hull); }
-    for (const mx of [-38, 38]) rb.add(at(cyl(0.25, 0.32, 22, 10), ox + mx, 7 + 11, zs + 7.5), M("ykMast", "#6a4a30"));
+    for (const fx of [-8, 8]) { rb.add(at(cyl(2.0, 2.2, 8, 20), ox + fx, 13.2 + 4, zs + 7.5), buff); rb.add(at(cyl(2.05, 2.05, 1.6, 20), ox + fx, 13.2 + 7.4, zs + 7.5), hull); }
+    for (const mx of [-38, 38]) rb.add(at(cyl(0.25, 0.32, 14, 10), ox + mx, 7 + 7, zs + 7.5), M("ykMast", "#6a4a30"));
     // the gangway from the quay up to the hull's door, rails both sides
     const gx = ox + 6; rb.add(new THREE.BufferGeometry().copy(at(new THREE.BoxGeometry(1.2, 0.12, 2.6), gx, 0, 3.3, -0.0, 0)), M("ykGang", "#7a5a3a"));
     { const gw = new THREE.BoxGeometry(1.2, 0.12, 5.2); gw.rotateX(-0.7); gw.translate(gx, 1.7, e + 1.4); rb.add(gw, M("ykGang", "#7a5a3a")); }
@@ -212,6 +212,10 @@ export function buildStreet(): StreetSet {
     // the station's door with a lamp over it (the size cue's spot)
     rb.add(B(ox - 2.2, 0, z0 - 0.08, ox + 2.2, 4.6, z0 - 0.02), M("ykLotsDoor", "#3a3430")); rb.add(B(ox - 2.5, 4.6, z0 - 0.3, ox + 2.5, 4.9, z0 - 0.02), M("ykStoneDk", "#b4aa98"));
     for (const xx of [-30, 30]) lamp(rb, R, ox + xx, n - 2.4, false);
+    // the raised terrace (stone walls, a paved top, a parapet on its two river-facing edges)
+    { const T = TERRACE; rb.add(B(ox + T.x0, 0, T.z0, ox + T.x1, T.y, T.z1, 3), stone);
+      plane(R, ox + T.x0, ox + T.x1, T.z0, T.z1, groundMat("ykTerr", "#b2aa9a", true), T.y + 0.01);
+      rb.add(B(ox + T.x0, T.y, T.z1 - 0.5, ox + T.x1, T.y + 1.0, T.z1), stone); rb.add(B(ox + T.x0, T.y, T.z0, ox + T.x0 + 0.5, T.y + 1.0, T.z1), stone); }
     rb.build(R, true); }
 
   // ---- WALDORF: the Waldorf-Astoria's front at night: a tall brick-and-stone front with lit windows, a canopy, its name ----
@@ -397,7 +401,11 @@ export function buildTube(): TubeSet {
     const BD: Record<Exclude<TubeKind, "dig">, [string, string]> = { bakerloo: ["BAKER STREET", "#7a3a20"], picc: ["PICCADILLY CIRCUS", "#2a3a7a"], hamp: ["HAMPSTEAD", "#1e1e1e"], district: ["DISTRICT RAILWAY", "#2a5a3a"], empty: ["", "#000"] };
     const wy = 2.7, wx = Math.sqrt(r * r - (wy - ay) * (wy - ay)) - 0.06;
     for (const [k, [txt, bg]] of Object.entries(BD) as [Exclude<TubeKind, "dig">, [string, string]][]) { if (!txt) continue; station.add(boards[k]);
-      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); boards[k].add(m); } }
+      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); boards[k].add(m); }
+      // the same name on the far (track-side) wall, high above the train's roof, readable from the platform across the track
+      // (Yerkes review 1, fault 22: the platform-wall boards are seen edge-on from every platform camera)
+      for (let z = 14; z < L - 6; z += 12) { const yb = 3.75, xb = -Math.sqrt(r * r - (yb - ay) * (yb - ay)) + 0.1; const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.7), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) })));
+        m.position.set(sx + xb, yb, z); m.lookAt(sx, ay, z); boards[k].add(m); } }
     station.add(boards.empty);
     // the train: three cars (maroon, a cream window band, gated ends), along the track, posed by the world
     const tb = new Batch(), body = M("ykTrBody", "#6e2a24"), band = M("ykTrBand", "#e8dcc0"), roofM = M("ykTrRoof", "#2e2a2a"), glass = M("ykTrGlass", "#c8b888"), iron = M("ykTrIron", "#2a2a2e");

@@ -61,7 +61,7 @@ export const OUT: Record<string, Who> = {
   // the city's treasury man with the ledger: a grey coat, spectacles, grey-brown hair
   official: who(H({ jacket: "#5a5e66", pants: "#4a4e56", boots: "#1e1e22", hat: "hair", hair: "#6a5a4a", browCol: "#5a4a3a", glasses: true, buttons: "#5a5e66", skin: "#eec6a2", shirt: "#ece8de", tie: "#2a2a30" }) as Outfit, 5013, "official"),
   // the judge: a black robe, white hair in mid grey, a white collar
-  judge: who(H({ jacket: "#141418", pants: "#141418", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#141418", skin: "#eec4a0", shirt: "#f4f4f0" }) as Outfit, 5014, "judge"),
+  judge: who(H({ jacket: "#26262e", pants: "#26262e", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#26262e", skin: "#eec4a0", shirt: "#f4f4f0", sleeve: "#4a4a58" }) as Outfit, 5014, "judge"),
   // protesters in Chicago (1890s): a workman in a flat cap and a brown coat; a woman in a dark green jacket and skirt
   worker1: who({ jacket: "#6a5038", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#4a4a52", browLow: true, buttons: "#6a5038", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 5021, "worker1"),
   worker2: who(H({ jacket: "#2e4a3a", pants: "#3a3a44", boots: "#2a1e18", hat: "hair", hair: "#6a3a24", browCol: "#5a3020", buttons: "#c8b080", skin: "#f2cca8", shirt: "#ece4d2" }) as Outfit, 5022, "worker2"),
@@ -75,12 +75,20 @@ export const OUT: Record<string, Who> = {
   // the auctioneer and two bidders (1910): a grey frock coat; a dark blue coat; a woman in plum
   auctioneer: who(H({ jacket: "#4a4a52", pants: "#3a3a40", boots: "#1e1e22", hat: "hair", hair: "#3a2a20", browCol: "#4a3424", moustache: "#3a2a20", buttons: "#4a4a52", skin: "#f0caa4", shirt: "#f2eee4", tie: "#6a1e22" }) as Outfit, 5061, "auctioneer"),
   bidder1: who(H({ jacket: "#2a3450", pants: "#3a3a44", boots: "#1e1e22", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#2a3450", skin: "#f2cca8", shirt: "#ece4d2" }) as Outfit, 5062, "bidder1"),
-  bidder2: who(H({ jacket: "#6a2e4a", pants: "#4a3a44", boots: "#1e1e22", hat: "hair", hair: "#4a2e1e", browCol: "#6a4630", buttons: "#6a2e4a", skin: "#f0caa4", shirt: "#ece4d2" }) as Outfit, 5063, "bidder2"),
+  bidder2: who(H({ jacket: "#3e6a7a", pants: "#3a4a52", boots: "#1e1e22", hat: "hair", hair: "#b0905a", browCol: "#8a6a3a", buttons: "#3e6a7a", skin: "#f0caa4", shirt: "#ece4d2" }) as Outfit, 5063, "bidder2"),
   // the platform guard (1906): a dark navy uniform, a peaked cap, a brass whistle cord
   guard: who({ jacket: "#22304a", pants: "#22304a", boots: "#141418", hat: "visor", cap: "#1e2a40", band: "#1e2a40", buttons: "#d8b24a", skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", whistle: "#d8b24a" } as Outfit, 5071, "guard"),
   // passengers (1906): a woman in a blue coat; a man in a brown overcoat with bare fair hair
   pass1: who(H({ jacket: "#3a5a8a", pants: "#2e3a52", boots: "#1e1e22", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#3a5a8a", skin: "#f2cca8", dress: "#2e3a52" }) as Outfit, 5081, "pass1"),
   pass2: who(H({ jacket: "#7a5a3a", pants: "#4a4440", boots: "#2a1e18", hat: "hair", hair: "#b0905a", browCol: "#8a6a3a", buttons: "#7a5a3a", skin: "#eec6a2", shirt: "#ece4d2" }) as Outfit, 5082, "pass2"),
+  // a prison guard at Eastern State (1872): a dark grey-blue tunic, a peaked cap, a ring of keys (brass buttons)
+  pguard: who({ jacket: "#3e4652", pants: "#3a3e46", boots: "#1a1a1e", hat: "visor", cap: "#2e343e", band: "#2e343e", buttons: "#c8a050", skin: "#eec6a2", hair: "#4a3424", moustache: "#4a3424" } as Outfit, 5091, "pguard"),
+  // the street-railway owner who sells to Yerkes (1880s): a brown suit, a bowler-less bare head with grey side hair, mutton chops
+  seller: who(H({ jacket: "#6a4a32", pants: "#5a4434", boots: "#2a1e18", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", beard: "#8e8a86", beardShort: true, buttons: "#6a4a32", skin: "#f0c8a4", shirt: "#ece4d2", tie: "#2a3a5a" }) as Outfit, 5092, "seller"),
+  // the syndicate man who buys him out (1899): a light grey suit, fair hair, spectacles
+  buyer: who(H({ jacket: "#7a7e86", pants: "#5a5e66", boots: "#1e1e22", hat: "hair", hair: "#b0905a", browCol: "#8a6a3a", glasses: true, buttons: "#7a7e86", skin: "#f2cca8", shirt: "#ece8de", tie: "#2a4a3a" }) as Outfit, 5093, "buyer"),
+  // a third protester: an older man in a dark brown coat and a grey cap
+  worker3: who({ jacket: "#4a3a2e", pants: "#3a3a40", boots: "#2a1e18", hat: "cap", cap: "#6a6a70", browLow: true, buttons: "#4a3a2e", skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86" } as Outfit, 5094, "worker3"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
