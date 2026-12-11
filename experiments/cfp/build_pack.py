@@ -76,6 +76,11 @@ if os.path.isfile(os.path.join(folder, "dream.json")):     # the college v NFL d
     import dream
     dream.write_pack(folder)
     sys.exit(0)
+if os.path.isfile(os.path.join(folder, "fiesta.json")):     # the Fiesta Bowl coached by AIs: its pack is built by fiesta.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fiesta
+    fiesta.write_pack(folder)
+    sys.exit(0)
 if os.path.isfile(os.path.join(folder, "draft.json")):     # the football draft folder: its pool pack is built by draft.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import draft
