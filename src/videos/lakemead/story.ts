@@ -77,6 +77,7 @@ export type St3 = {
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
   wreck?: { skin: Skin; finDown: boolean };
   /** foam round the torn-off engines lying in the water: (x, z, radius, strength) */ splash?: [number, number, number, number][];
+  /** the whole town must be in frame: every foundation whole or fully out (Lake Mead recheck 5) */ townWhole?: boolean;
   /** the splash collar of thrown water round the belly where it meets the water, 0..1 (Lake Mead recheck 5) */ collar?: number;
   /** the water mirrors the banks (default on) */ bank?: number;
   /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
@@ -420,7 +421,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: the engine filled the frame under the caption and read as lying loose in front of the wing) from above
     // and behind the wing: the crusted wing running up from the bottom of the frame into the nacelle, the engine and its curled
     // prop above the captions
-    cam: mv(s, f, { pos: add(WR_ENG3, -3.6, 4.4, 6.6), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -4.1, 4.7, 7.3), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: -0.02 }),
+    // (Lake Mead recheck 5: the wing behind the engine was further off and seen edge-on, so its shells read as fine gravel next
+    // to the engine's) from almost straight above: the nacelle lying on the wing's top, both the same distance from the lens,
+    // so the shells on the wing and on the engine are the same size on screen
+    cam: mv(s, f, { pos: add(WR_ENG3, 0.3, 6.4, -4.6), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: 0.03 }, { pos: add(WR_ENG3, 0.1, 6.8, -4.9), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -432,8 +436,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
   // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
-  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0,
-    cam: mv(s, f, { pos: Lk(ST.x + 96, ST.y + 44, ST.z + 3), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 46, roll: 0.03 }, { pos: Lk(ST.x + 93, ST.y + 43, ST.z + 2), look: Lk(ST.x - 32, ST.y - 17, ST.z - 2), fov: 50, roll: -0.02 }),
+  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0, townWhole: true,
+    cam: mv(s, f, { pos: Lk(ST.x + 118, ST.y + 54, ST.z + 4), look: Lk(ST.x - 32, ST.y - 18, ST.z + 1), fov: 48, roll: 0.03 }, { pos: Lk(ST.x + 115, ST.y + 53, ST.z + 3), look: Lk(ST.x - 32, ST.y - 18, ST.z + 1), fov: 51, roll: -0.02 }), // (Lake Mead recheck 5: walls cut by the edges) further back, centred on the cluster: every foundation whole
     subjects: [["the ruins", add(gL(ST.x - 3, ST.z + 4), 0, 0.6, 0), 2]] }),
   // ...St. Thomas.: the Park Service sign among the foundations, from low, above the captions
   thomas: (s, f) => { const u = u01(s, f), RG = gL(ST.x - 34.35, ST.z - 16.4), hand = add(SIGN, -0.07, -0.12, 1.22);
