@@ -1023,11 +1023,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
-  if (o.chevrons && !back) for (const side of [-1, 1]) { // three stacked V stripes, point down, on each upper sleeve
-    const cx = tcx + side * 0.9 * T.a, cy = chin + 0.3 * HH, hw = 11 * u;
-    for (let k = 0; k < 3; k++) { const y = cy + k * 6.5 * u; const pts: P2[] = [[cx - hw, y - 5 * u], [cx, y + 2 * u], [cx + hw, y - 5 * u]];
-      p.stroke(pts, 5.2 * u, INK); p.stroke(pts, 3.4 * u, o.chevrons); }
-  }
+  if (o.chevrons && !back) p.clip(tp, () => { for (const side of [-1, 1]) { // three stacked V stripes, point down, on each upper
+    // sleeve, kept inside the body's outline (Clark review 2: stubs sticking out past the shoulders did not read as rank)
+    const cx = tcx + side * 0.62 * T.a, cy = chin + 0.28 * HH, hw = 13 * u;
+    for (let k = 0; k < 3; k++) { const y = cy + k * 8 * u; const pts: P2[] = [[cx - hw, y - 7 * u], [cx, y + 3 * u], [cx + hw, y - 7 * u]];
+      p.stroke(pts, 6.4 * u, INK); p.stroke(pts, 4.2 * u, o.chevrons); } } });
   if (opts.harness) {
     // the chest band and the seat loop over the clothes; worn (not hanging): the two lines meet at a knot on the chest
     p.clip(tp, () => hRope([[tcx - 1.3 * T.a, chin + 0.36 * HH], [tcx + 1.3 * T.a, chin + 0.32 * HH]]));
@@ -1062,9 +1062,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
     const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));
     if (a) { const [hx0, hy] = a.pts[2], hx = opts.armSling && opts.bandage === "l" ? hx0 + 6 * u : hx0;
-      p.ell(hx, hy, 19 * u, 16 * u, "#fbfaf4", 2.8 * u);
-      for (const k of [-1, 1]) p.stroke([[hx - 15 * u, hy + k * 5 * u - 4 * u], [hx + 15 * u, hy + k * 5 * u + 4 * u]], 2 * u, "#b0aa9c");
-      p.ell(hx + 4 * u, hy - 3 * u, 4.5 * u, 4 * u, "#c0473a", 0.01 * u); }
+      // a hand, not a disc (Clark review 2): bare fingertips and a thumb in skin poking out of the top of a tall wrapped palm,
+      // the wrap running down onto the wrist, wrap lines across it, a small red stain
+      for (let k = 0; k < 4; k++) p.ell(hx - 10.5 * u + k * 7 * u, hy - 20 * u - (k === 1 || k === 2 ? 2 * u : 0), 3.6 * u, 6 * u, skin, 1.8 * u);
+      p.ell(hx + 16 * u, hy - 4 * u, 6 * u, 3.6 * u, skin, 1.8 * u, 0, 360, -30);
+      p.poly([[hx - 9 * u, hy + 12 * u], [hx + 9 * u, hy + 12 * u], [hx + 8 * u, hy + 26 * u], [hx - 8 * u, hy + 26 * u]], "#fbfaf4", 2.4 * u);
+      p.ell(hx, hy - 2 * u, 15 * u, 18 * u, "#fbfaf4", 2.8 * u);
+      for (const k of [-1, 0, 1]) p.stroke([[hx - 12 * u, hy + k * 8 * u - 3 * u], [hx + 12 * u, hy + k * 8 * u + 3 * u]], 1.6 * u, "#b0aa9c");
+      p.ell(hx + 3 * u, hy - 5 * u, 5 * u, 4.5 * u, "#c0473a", 0.01 * u); }
   }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];

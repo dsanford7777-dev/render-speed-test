@@ -1,0 +1,133 @@
+{
+ "what": "Before the opponent is known: chart coaches on both sides, no AI. Built by fiesta.py. Not used by any run.",
+ "matchups": [
+  {
+   "teams": [
+    {
+     "name": "2026 Utah",
+     "offense": {
+      "label": "2026 Utah offense",
+      "rating": 11.1,
+      "run_share": 0.559
+     },
+     "defense": {
+      "label": "2026 Utah defense",
+      "rating": 7.3
+     },
+     "special": {
+      "label": "2026 Utah special teams",
+      "rating": 0.3
+     },
+     "staff": {
+      "label": "2026 Utah staff (Morgan Scalley)",
+      "rating": 11.5,
+      "run_share": 0.559,
+      "plays_per_game": 71.7
+     }
+    },
+    {
+     "name": "2026 Texas Tech",
+     "offense": {
+      "label": "2026 Texas Tech offense",
+      "rating": 10.1,
+      "run_share": 0.584
+     },
+     "defense": {
+      "label": "2026 Texas Tech defense",
+      "rating": 3.4
+     },
+     "special": {
+      "label": "2026 Texas Tech special teams",
+      "rating": 1.7
+     },
+     "staff": {
+      "label": "2026 Texas Tech staff (Joey McGuire)",
+      "rating": -1.8,
+      "run_share": 0.584,
+      "plays_per_game": 69.3
+     }
+    }
+   ],
+   "baseline": {
+    "what": "Chart coaches on both sides, no AI. Built by fiesta.py.",
+    "games": 2000,
+    "teams": [
+     "2026 Utah",
+     "2026 Texas Tech"
+    ],
+    "wins": [
+     1356,
+     644
+    ],
+    "average_score": [
+     35.1,
+     28.4
+    ]
+   }
+  },
+  {
+   "teams": [
+    {
+     "name": "2026 Utah",
+     "offense": {
+      "label": "2026 Utah offense",
+      "rating": 11.1,
+      "run_share": 0.559
+     },
+     "defense": {
+      "label": "2026 Utah defense",
+      "rating": 7.3
+     },
+     "special": {
+      "label": "2026 Utah special teams",
+      "rating": 0.3
+     },
+     "staff": {
+      "label": "2026 Utah staff (Morgan Scalley)",
+      "rating": 11.5,
+      "run_share": 0.559,
+      "plays_per_game": 71.7
+     }
+    },
+    {
+     "name": "2026 Miami",
+     "offense": {
+      "label": "2026 Miami offense",
+      "rating": 14.3,
+      "run_share": 0.503
+     },
+     "defense": {
+      "label": "2026 Miami defense",
+      "rating": 7.4
+     },
+     "special": {
+      "label": "2026 Miami special teams",
+      "rating": 1.6
+     },
+     "staff": {
+      "label": "2026 Miami staff (Mario Cristobal)",
+      "rating": 13.2,
+      "run_share": 0.503,
+      "plays_per_game": 71.2
+     }
+    }
+   ],
+   "baseline": {
+    "what": "Chart coaches on both sides, no AI. Built by fiesta.py.",
+    "games": 2000,
+    "teams": [
+     "2026 Utah",
+     "2026 Miami"
+    ],
+    "wins": [
+     766,
+     1234
+    ],
+    "average_score": [
+     29.4,
+     33.8
+    ]
+   }
+  }
+ ]
+}

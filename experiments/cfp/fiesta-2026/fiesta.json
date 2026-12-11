@@ -1,0 +1,14 @@
+{
+ "team": 254,
+ "candidates": [2641, 2390],
+ "opponent": null,
+ "opponent_reached": null,
+ "notes": {
+  "254": "Big 12 champion (beat Texas Tech 34-33 in the conference title game on December 5)",
+  "2641": "runner-up in the Big 12 (lost the conference title game to Utah 34-33 on December 5)",
+  "2390": "runner-up in the ACC (lost the conference title game to Wake Forest 34-31 on December 5)"
+ },
+ "seed": "1230",
+ "max_usd": 5,
+ "max_minutes": 100
+}

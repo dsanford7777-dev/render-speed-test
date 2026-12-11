@@ -17,16 +17,16 @@
 | 13 | trail | 836-902 | 0:27.9-0:30.1 | moves | part of the Arrowhead Trail. Summer highs there usually |
 | 14 | heat | 903-951 | 0:30.1-0:31.7 | moves, whip | pass 100 degrees. |
 | 15 | valley | 952-1016 | 0:31.7-0:33.9 | moves | In what is now Valley of Fire, he stopped. |
-| 16 | tie | 1017-1064 | 0:33.9-0:35.5 | moves | He tied his horse to the back of the wagon and |
+| 16 | tie | 1017-1064 | 0:33.9-0:35.5 | still | He tied his horse to the back of the wagon and |
 | 17 | wander | 1065-1126 | 0:35.5-0:37.6 | moves | wandered off, possibly looking for water. |
 | 18 | shade | 1127-1206 | 0:37.6-0:40.2 | moves | Eventually, he crawled under the buckboard, into its shade, |
 | 19 | died | 1207-1265 | 0:40.2-0:42.2 | moves | and died there, presumably of thirst. |
-| 20 | found | 1266-1313 | 0:42.2-0:43.8 | moves | His body was found on June 30, |
-| 21 | finders | 1314-1369 | 0:43.8-0:45.7 | moves | 1915, several days later. |
+| 20 | found | 1266-1313 | 0:42.2-0:43.8 | still | His body was found on June 30, |
+| 21 | finders | 1314-1369 | 0:43.8-0:45.7 | still | 1915, several days later. |
 | 22 | nopark | 1370-1424 | 0:45.7-0:47.5 | moves | There was no park here then. Decades later, |
-| 23 | statepark | 1425-1485 | 0:47.5-0:49.5 | moves | it became Nevada's first state park. |
+| 23 | statepark | 1425-1485 | 0:47.5-0:49.5 | still | it became Nevada's first state park. |
 | 24 | roadtoday | 1486-1550 | 0:49.5-0:51.7 | moves | Today, the park road runs right past the spot, |
 | 25 | memorial | 1551-1606 | 0:51.7-0:53.6 | moves | and a memorial stands beside it. The park's |
-| 26 | marker | 1607-1697 | 0:53.6-0:56.6 | moves | marker reads: In Memory of Sergeant John J. Clark. |
-| 27 | question | 1698-1748 | 0:56.6-0:58.3 | moves | Would you have stayed with the wagon... or gone looking |
+| 26 | marker | 1607-1697 | 0:53.6-0:56.6 | still | marker reads: In Memory of Sergeant John J. Clark. |
+| 27 | question | 1698-1748 | 0:56.6-0:58.3 | still | Would you have stayed with the wagon... or gone looking |
 | 28 | end | 1749-1870 | 0:58.3-1:02.4 | moves | for water? |

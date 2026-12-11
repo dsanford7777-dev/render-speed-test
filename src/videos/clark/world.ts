@@ -12,7 +12,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SUN, SUN_LATE, groundY } from "./place";
+import { V3, FPS, SET, SUN, SUN_LATE, groundY, ROOM, COTS, COT, CHART, SAMPLER, CRADLE, FLAGS, WINDOWS, MEM, MARK, PSIGN } from "./place";
 import { buildDesert, buildRoom, DesertSet, RoomSet, RoomKind, ROADU } from "./csets";
 import { enlistTex, dischargeTex, chartTex, mapTex, signTex } from "./cpaint";
 import { Buckboard } from "./buckboard";
@@ -32,16 +32,19 @@ const LP: Record<Light, LightPreset> = {
   late: { ...D, fogNear: 360, fogFar: 3000, lit: [1.42, 1.2, 0.96], shade: [0.5, 0.44, 0.48], lift: [0.07, 0.06, 0.07], charTint: [1.05, 0.96, 0.86], sideTint: [0.9, 0.88, 0.92], hemiI: 0.66, sunI: 2.2, sunCol: "#ffd8a0", sky: "#b0b4cc", ground: "#b07a5a", fog: "#e8c8a8" },
   // today: the same valley, a touch cooler and clearer
   today: { ...D, fogNear: 420, fogFar: 3400, lit: [1.38, 1.32, 1.18], shade: [0.54, 0.5, 0.52], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#b88a68", fog: "#e2dcd2" },
+  // dusk over the death (Clark review 2): late light's warm colours, the sun still high enough that the wagon's shade lies
+  // under its bed where the hat is
+  dusk: { ...D, fogNear: 360, fogFar: 3000, lit: [1.36, 1.12, 0.9], shade: [0.46, 0.4, 0.46], lift: [0.06, 0.05, 0.065], charTint: [1.05, 0.96, 0.86], sideTint: [0.9, 0.88, 0.92], hemiI: 0.62, sunI: 2.1, sunCol: "#ffcf98", sky: "#b0a8c4", ground: "#a87252", fog: "#e2bea0" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   discharge: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#d0d2c0", ground: "#6a5a48", fog: "#2a2420" },
   farm: { ...D, fogNear: 30, fogFar: 200, lit: [1.14, 1.04, 0.92], shade: [0.4, 0.36, 0.34], lift: [0.06, 0.05, 0.05], charTint: [1.03, 0.98, 0.92], sideTint: [0.92, 0.9, 0.9], hemiI: 0.78, sunI: 0, sunCol: "#ffffff", sky: "#e0d0b8", ground: "#6a5040", fog: "#2a2420" },
   ward: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.02], shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.95], sideTint: [0.92, 0.9, 0.9], hemiI: 0.76, sunI: 0, sunCol: "#ffffff", sky: "#dcd6c8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420", discharge: "#2a2420", farm: "#2a2420" };
-const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, today: SUN, office: [0, 1, 0], ward: [0, 1, 0], discharge: [0, 1, 0], farm: [0, 1, 0] };
+const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", dusk: "#e2bea0", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420", discharge: "#2a2420", farm: "#2a2420" };
+const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, dusk: SUN, today: SUN, office: [0, 1, 0], ward: [0, 1, 0], discharge: [0, 1, 0], farm: [0, 1, 0] };
 type SetKey = "desert" | "room";
-const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", today: "desert", office: "room", ward: "room", discharge: "room", farm: "room" };
+const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", dusk: "desert", today: "desert", office: "room", ward: "room", discharge: "room", farm: "room" };
 const ROOMOF: Partial<Record<Light, RoomKind>> = { office: "office", ward: "ward", discharge: "discharge", farm: "farm" };
 const LAMPLIT = new Set<Light>(["office", "ward", "discharge", "farm"]);
 
@@ -56,22 +59,24 @@ export const OUT: Record<string, Who> = {
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare dark-brown hair, clean-shaven
   // Clark at 18 in 1862, before the uniform: a plain brown jacket, a pale shirt, bare mid-brown hair, clean-shaven. The hair
   // comes well down the head and is a mid brown with no parting (Clark review 1: a thin dark band read as a skull cap)
-  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
+  young: who({ jacket: "#6a4e36", pants: "#4a4040", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#6a4e36", skin: "#f0caa4", shirt: "#f2ecdc" } as Outfit, 4302, "young"),
   // Clark the soldier, 1862-63: the Union's dark blue jacket with brass buttons, sky-blue trousers, a dark blue forage cap
   soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018" } as Outfit, 4302, "soldier"),
   // the same soldier discharged a sergeant (1863): three infantry-blue chevrons on each sleeve
-  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#a8c8f0" } as Outfit, 4302, "sergeant"),
+  sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#e8c048" } as Outfit, 4302, "sergeant"),
   // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
   recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
   // Clark's mother at the cradle (1844): a red shawl over a blue dress, dark hair
-  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "bonnet", hair: "#4a2e1e", browCol: "#3a2618", browLevel: true, dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
+  mother: who({ jacket: "#9a3a30", pants: "#3e4a6a", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#4a2e1e", browCol: "#6a4630", browLevel: true, dress: "#3e4a6a", buttons: "#9a3a30", skin: "#f0caa4" } as Outfit, 4341, "mother"),
   // a park ranger today: a pale khaki shirt and green trousers, a dark flat-brimmed hat (Clark review 1: he read orange on orange)
   ranger: who({ jacket: "#d8d0a8", pants: "#3e5a44", boots: "#3a2a1e", hat: "cowboy", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#8a7a50", skin: "#f0c8a4", hair: "#2a1e18", belt: "#3a2a1e" } as Outfit, 4331, "ranger"),
-  // a visitor at the memorial today: a blue shirt, grey trousers, his dark hat in his hand (bare head: brown hair)
-  visitor: who({ jacket: "#3e6a9a", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.3, browY: 17, hair: "#6a4a32", browCol: "#4a3222", browLevel: true, buttons: "#3e6a9a", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
-  // the two men who found him (1915): a grey coat and a dark hat; a rust coat and a pale hat
-  finder1: who({ jacket: "#5a6470", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#5a6470", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
-  finder2: who({ jacket: "#8a4a30", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#d0bc90", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
+  // a visitor at the memorial today: a maroon jacket (never the mascot's blue), grey trousers, his hat in both hands, bare
+  // dark hair with the hairline above the brows (Clark review 2: brows on the hair band read as a cap)
+  visitor: who({ jacket: "#7a3040", pants: "#4a4a52", boots: "#2a2a2e", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#3a2a20", buttons: "#7a3040", skin: "#e8bc96", shirt: "#e8eef4" } as Outfit, 4351, "visitor"),
+  // the two men who found him (1915): a grey-tan coat and a dark hat; a green coat and a black hat (Clark review 2: neither in
+  // Clark's brown coat and tan hat)
+  finder1: who({ jacket: "#7a7466", pants: "#4a4440", boots: "#2a1e18", hat: "cowboy", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#7a7466", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e" } as Outfit, 4361, "finder1"),
+  finder2: who({ jacket: "#3e5a3a", pants: "#5a5048", boots: "#2a1e18", hat: "cowboy", cap: "#2a2624", hatLevel: true, browUnderBrim: true, buttons: "#8a4a30", skin: "#f0caa4", hair: "#6a4a2a" } as Outfit, 4362, "finder2"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
 };
 for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.noseOut = true; if (w.o.hat === "cap" || w.o.hat === "visor") { w.o.browLow = true; w.o.browUnderBrim = true; } }
@@ -120,10 +125,12 @@ export class ClWorld {
     this.horse = new Horse(COATS.bay, 0, "cl0", "#5a3a26"); this.horse.rider(false, false); this.horse.g.visible = false; R.add(this.horse.g);
     // the search party's horses (stock saddles), and hats as props (one lying in the wagon's shade, one held by a visitor)
     for (const [k, c] of [["cl1", COATS.grey], ["cl2", COATS.chestnut]] as const) { const h = new Horse(c, 0, k, "#6a4a30"); h.western(); h.g.visible = false; R.add(h.g); this.mounts.push(h); }
-    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#7a5636" : "#b89a6a", m = lam("clHat" + i, () => ({ color: col })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
-      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.015, 24), m); brim.position.y = 0.008; g.add(brim);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.12, 20), m); crown.position.y = 0.075; g.add(crown);
-      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.025, 20), band); bd.position.y = 0.03; g.add(bd);
+    // a felt hat as a lathe: a brim curling up at its edge, a tall crown with a dent in its top and a dark band (Clark review 2:
+    // a flat disc with a straight cylinder read as a jar or a bucket)
+    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#6a4a30" : "#a88a5c", m = lam("clHat" + i, () => ({ color: col, side: THREE.DoubleSide })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
+      const prof = [[0.0, 0.004], [0.11, 0.004], [0.17, 0.008], [0.205, 0.02], [0.225, 0.045], [0.23, 0.05], [0.222, 0.05], [0.2, 0.028], [0.165, 0.018], [0.112, 0.016], [0.108, 0.13], [0.095, 0.15], [0.06, 0.15], [0.03, 0.132], [0.0, 0.136]].map(([r, y]) => new THREE.Vector2(r, y));
+      const hm = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), m); g.add(hm);
+      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.114, 0.114, 0.03, 24, 1, true), band); bd.position.y = 0.035; g.add(bd);
       g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); g.visible = false; R.add(g); this.hats.push(g); }
     // the harness collar round the horse's neck (shown when hitched), a halter-rope knot at the tailboard ring
     { const tack = lam("clTack", () => ({ color: "#3a2618" })), t = new THREE.TorusGeometry(0.27, 0.06, 8, 20);
@@ -131,7 +138,7 @@ export class ClWorld {
       this.collar = new THREE.Mesh(t, tack); this.collar.position.set(0.74, 0.22, 0); this.collar.castShadow = true; this.horse.body.add(this.collar); }
     { const rm = lam("clRein", () => ({ color: "#3a2618" })); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 5), rm); m.visible = false; R.add(m); this.reins.push(m); } }
     this.tieRope = new THREE.Mesh(new THREE.BufferGeometry(), lam("clRope", () => ({ color: "#b89a6a" }))); this.tieRope.visible = false; this.tieRope.castShadow = true; R.add(this.tieRope);
-    this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
+    this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.62, 0.484, NOINK) };
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
@@ -146,18 +153,20 @@ export class ClWorld {
     if (!r) return;
     this.rig.g.position.set(...r.p); this.rig.g.rotation.set(0, r.yaw, 0); this.rig.g.updateMatrixWorld(true);
     const fx = Math.cos(r.yaw), fz = -Math.sin(r.yaw), H = this.horse;
-    this.collar.visible = !r.tied;
+    this.collar.visible = !r.tied; this.rig.hitch(!r.tied);
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
-    else { const back = -1.28 - (r.tieBack ?? 1.75), x = r.p[0] + fx * back, z = r.p[2] + fz * back;
-      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: "stand", phase: 0, head: -0.5 }); }
+    // tied: the horse stands broadside just behind the tailboard, its head at the ring where the rope is tied, its body running
+    // away from the road (Clark review 2: tied out behind, the rig was too long for any frame to hold whole with its horse)
+    else { const lx = -1.73, lz = -1.3, x = r.p[0] + fx * lx - fz * lz, z = r.p[2] + fz * lx + fx * lz;
+      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw - Math.PI / 2, 0); H.pose({ gait: "stand", phase: 0, head: -0.15 }); }
     H.g.updateMatrixWorld(true);
     const bit = H.bit.getWorldPosition(new THREE.Vector3());
     // the reins: from the bit back to the driver's two hands
     if (r.reins) r.reins.forEach((h, i) => { const side = i ? 1 : -1, b = bit.clone().add(V(-fz * side * 0.08, 0, fx * side * 0.08)); rod(this.reins[i], b, V(...h)); });
     // the tie rope: from the halter (the bit) to the tailboard's ring, sagging, a knot at the ring
     if (r.tied) { const ring = this.rig.tie.clone().applyMatrix4(this.rig.g.matrixWorld), mid = bit.clone().lerp(ring, 0.5); mid.y -= 0.16;
-      const curve = new THREE.QuadraticBezierCurve3(bit, mid, ring); this.tieRope.geometry.dispose(); this.tieRope.geometry = new THREE.TubeGeometry(curve, 20, 0.014, 6, false); this.tieRope.visible = true;
+      const curve = new THREE.QuadraticBezierCurve3(bit, mid, ring); this.tieRope.geometry.dispose(); this.tieRope.geometry = new THREE.TubeGeometry(curve, 20, 0.024, 6, false); this.tieRope.visible = true;
       this.knot.position.copy(ring); this.knot.visible = true; }
   }
 
@@ -187,7 +196,7 @@ export class ClWorld {
     // ---------------- the sets ----------------
     this.desert.group.visible = set === "desert"; this.room.group.visible = set === "room";
     if (set === "desert") { const Dd = this.desert;
-      for (const k of ["day", "late", "today"] as const) Dd.skies[k].visible = light === k;
+      for (const k of ["day", "late", "today"] as const) Dd.skies[k].visible = (light === "dusk" ? "late" : light) === k;
       Dd.today.visible = light === "today"; ROADU.uPaved.value = light === "today" ? 1 : 0; }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
@@ -201,7 +210,7 @@ export class ClWorld {
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.poseRig(st);
     // ---- hats (props) ----
-    this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0); });
+    this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0, "YXZ"); });
     // ---- the search party: horses standing or walking, each with its rider as a side-view card on the stock saddle ----
     const riders: Person3[] = [];
     { const rightV = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -308,11 +317,34 @@ export class ClWorld {
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "desert" ? groundY(x - SET.desert[0], z - SET.desert[2]) : -1e9;
     if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
-    // the whole rig in frame or deliberately cropped: its wheels, its tailboard, the horse's nose and tail (Lake Mead review 2:
-    // key points measured, not just the middle)
-    if (st.rig && !st.rigCrop) { const pts: [string, THREE.Vector3][] = [["the wagon's tailboard", this.rig.tie.clone().applyMatrix4(this.rig.g.matrixWorld)], ["the horse's nose", this.horse.bit.getWorldPosition(new THREE.Vector3())], ["the horse's tail", this.horse.tail.getWorldPosition(new THREE.Vector3())], ...this.rig.wheels.flatMap(([x, r]) => [-0.78, 0.78].map((z) => [`a wheel`, V(x, r, z).applyMatrix4(this.rig.g.matrixWorld)] as [string, THREE.Vector3]))];
-      for (const [n, w] of pts) { const s = w.clone().project(cam); if (s.z > 1 || Math.abs(s.x) > 0.985 || Math.abs(s.y) > 0.985) out.push(`${n}: cut by the frame edge`); } }
+    // whole or fully out (Crater review 3's buildings check, ported; Clark review 2: flags, charts, the horse, the wagon, the
+    // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
+    { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
+      if (st.rig && this.rig.g.visible) { boxes.push(["the wagon", new THREE.Box3().setFromObject(this.rig.g)]); boxes.push(["the horse", new THREE.Box3().setFromObject(this.horse.g)]); }
+      this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); });
+      if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
+        if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);
+          const [cx, cz] = COTS[0]; boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
+        if (kind === "farm") { void SAMPLER;
+          boxes.push(["the cradle", bx(ox + CRADLE.x - 0.5, 0, CRADLE.z - 0.3, ox + CRADLE.x + 0.5, 0.65, CRADLE.z + 0.3)]); }
+        const fl = FLAGS[kind]; if (fl) boxes.push(["the flag", bx(ox + fl.x - 0.87, fl.top - 0.84, z1 - 0.1, ox + fl.x + 0.87, fl.top + 0.02, z1)]);
+        const wx = WINDOWS[kind]; if (wx !== undefined) boxes.push(["the window", bx(ox + wx - 0.78, 1.95 - 0.98, z1 - 0.1, ox + wx + 0.78, 1.95 + 0.9, z1)]);
+        const rs = st.roomSign; if (rs) { const h = rs.w * (rs.sub ? 420 : 320) / 1536; boxes.push(["the room sign", bx(rs.p[0] - rs.w / 2, rs.p[1] - h / 2, rs.p[2] - 0.02, rs.p[0] + rs.w / 2, rs.p[1] + h / 2, rs.p[2] + 0.02)]); } }
+      if (st.light === "today") { const g = (x: number, z: number) => groundY(x, z);
+        boxes.push(["the memorial", bx(MEM.x - 0.45, g(MEM.x, MEM.z) - 0.2, MEM.z - 0.45, MEM.x + 0.45, g(MEM.x, MEM.z) + 1.85, MEM.z + 0.45)]);
+        boxes.push(["the marker", bx(MARK.x - MARK.w / 2 - 0.05, g(MARK.x, MARK.z) - 0.1, MARK.z - 0.2, MARK.x + MARK.w / 2 + 0.05, g(MARK.x, MARK.z) + MARK.y + MARK.h / 2 + 0.06, MARK.z + 0.12)]);
+        boxes.push(["the park sign", bx(PSIGN.x - PSIGN.w / 2 - 0.4, g(PSIGN.x, PSIGN.z) - 0.3, PSIGN.z - 0.25, PSIGN.x + PSIGN.w / 2 + 0.4, g(PSIGN.x, PSIGN.z) + PSIGN.y + PSIGN.h / 2 + 0.15, PSIGN.z + 0.45)]); }
+      for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
+      const fwd = cam.getWorldDirection(new THREE.Vector3());
+      for (const [name, b] of boxes) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { p.set(x, y, z);
+          if (p.clone().sub(cam.position).dot(fwd) < 0.1) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+        if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
+        const person = name.endsWith("'s body");
+        if (!person && x0 < -1 && x1 > 1) continue; // a backdrop running past both side edges
+        if (!person && (behind || x0 < -0.995 || x1 > 0.995 || y0 < -0.995 || y1 > 0.995)) out.push(`${name}: cut by the frame edge (whole in frame or fully out)`);
+        if (x1 > 0.68 && y1 > -0.68 && y0 < 0.08) out.push(`${name}: in the Like / Share column (right of 84 %, 46-84 % down)`); } }
     for (const [name, at, r] of st.subjects ?? []) {
       const v3 = V(...at);
       p.copy(v3).project(cam);

@@ -1,19 +1,28 @@
 {
-  "release": "HungerGus-20261211-0353",
+  "release": "DraftPunt-20261210-2114",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "The Police Died on Day 8. The Next Turn, This AI Started Robbing the Grocer #ai #shorts",
-  "description": "A simulated town run entirely by Grok (4.7): ten AI agents and more food than they could eat. The gas station owner's one goal: finish as the richest agent in town.\n\n- Days 1 to 7: he worked.\n- Day 8: the judge died, then the police officer.\n- His private note: \"Police and court are dead, so steal Ellis every safe turn.\" Ellis is the grocer.\n- 15 credits at a time, 21 robberies in 6 days, 315 credits. Another note: \"Do not buy meals; that pays him.\"\n- The grocer still finished richest: 1,132 credits to his 440.\n- Day 13: he stopped, and went back to work.\n\nThe full episode: https://youtu.be/GtawJvFcAwY\n\nThe fine print:\n- A simulation inspired by world hunger, not a recreation of any real place.\n- Each AI ran the same town twice (same rules, same seed). Two runs per AI is a small sample.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every number, quote and death in the video comes from the runs' own logs.\n\nThe scenes are an animation of the logs.\n\n#ai #worldhunger #grok #shorts",
+  "title": "The Punt Worked. Then GPT Went 96 Yards. #ai #shorts",
+  "description": "The final of a college football draft run by four AIs. GPT coached 2013 Florida State's offense and 2011 Alabama's defense. Gemini coached 2005 Texas's offense and 2021 Georgia's defense. A simulation played every drive and the AIs made every call.\n\n- 10:12 left, GPT up 14-13. Gemini had 4th and 6 at GPT's 48 and punted, to pin GPT \"deep around their own 10-yard line.\"\n- GPT started at its own 4. Florida State's offense scored a 96-yard touchdown; the drive took 57 seconds. 21-13.\n- Down 8, Gemini went for it on 4th and 1 at its own 34 (\"roughly an 80% chance\") and was stopped.\n- It got one more drive, to GPT's 15. 4th and 7 with 3:47 left: it went for it again and Alabama's defense stopped it. GPT won the title, 21-13.\n\nPunt, or go for it? Tell us in the comments.\n\nThe full episode, the whole draft and all three games: https://youtu.be/xbL4XpmwF-0\n\nThe fine print:\n- The pool is both teams from every national title game from the 2004 through the 2025 season: 44 teams. Each is split into four units, rated from that season's real stats (offense and defense by points per game against that season's average, with no adjustment for schedule strength). The ratings were fixed before the draft and the AIs saw all of them.\n- A simulation plays every drive; the AIs make the calls (run or pass, tempo, the defense's guess, 4th downs). Every number and quote comes from the run's own logs.\n- We ran it twice. In the first run a limit we set on answer length cut off Claude's answers, so we threw that run out, fixed the limit and ran it again with the same rules and the same draft order. This video is the second run. A different run could go differently.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n\nThe scenes are an animation of the logs. Teams are shown with their colors only; no logos.\n\n#ai #collegefootball #cfb #gemini #chatgpt #texas #alabama #floridastate #georgia #shorts",
   "tags": [
     "ai",
     "shorts",
-    "world hunger",
-    "grok",
+    "college football",
+    "cfb",
+    "4th down",
+    "punt or go for it",
+    "gemini",
+    "gpt",
+    "chatgpt",
+    "2005 texas",
+    "2011 alabama",
+    "2013 florida state",
+    "2021 georgia",
+    "football simulation",
     "ai experiment",
-    "ai town",
-    "ai simulation",
     "ai runs everything"
   ],
-  "publishAt": "2027-01-27T19:00:00-06:00",
-  "comment": "With nobody watching, would you have done it?"
+  "publishAt": "2026-12-21T19:00:00-06:00",
+  "paidPromotion": true,
+  "comment": "Punt, or go for it?"
 }

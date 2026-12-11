@@ -18,7 +18,9 @@ import csv, json, os, re, sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAX_TOKENS = 16000   # four brackets and 72 game calls; the room is there so no reply is cut off (Anthropic wire format only)
+MAX_TOKENS = 32000   # four brackets and 72 game calls. Run conf-swap-1 had 16,000: Claude Haiku 5.5 thinks by default and its
+                     # thinking counts toward the limit; it used about 14,000 on thinking and was cut off in all three tries.
+                     # Only the Anthropic wire format sends the number (bracket.py's urllib timeout is 600 s).
 TITLE_GAME = ("wins it", "loses it", "not in it")
 
 

@@ -1,0 +1,454 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "prompt_sha256": "315207f1de03de189cfbb1621d2b0e1a3fc112edaed8ccec652327df7a7cd9c7",
+ "asked_at": "2026-12-11T02:54:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"bracket_as_played\":[\"Georgia\",\"Utah\",\"Indiana\",\"Wake Forest\",\"Notre Dame\",\"Texas Tech\",\"Miami\",\"Boise State\",\"Texas\",\"Tennessee\",\"BYU\",\"Oregon\"],\"trades\":[{\"trade\":1,\"teams\":[{\"team\":\"Utah\",\"games\":[{\"opponent\":\"Tennessee State\",\"result\":\"W\"},{\"opponent\":\"Western Kentucky\",\"result\":\"W\"},{\"opponent\":\"Arkansas\",\"result\":\"W\"},{\"opponent\":\"Oklahoma\",\"result\":\"W\"},{\"opponent\":\"Vanderbilt\",\"result\":\"W\"},{\"opponent\":\"Alabama\",\"result\":\"L\"},{\"opponent\":\"Auburn\",\"result\":\"L\"},{\"opponent\":\"Florida\",\"result\":\"W\"},{\"opponent\":\"Ole Miss\",\"result\":\"W\"},{\"opponent\":\"Missouri\",\"result\":\"W\"},{\"opponent\":\"South Carolina\",\"result\":\"W\"},{\"opponent\":\"Georgia Tech\",\"result\":\"W\"}],\"title_game\":\"wins it\",\"why\":\"Strong SEC depth, but two road-or-neutral losses at Alabama and to Auburn keep it at 10-2; the SEC title is won over Texas.\"},{\"team\":\"Georgia\",\"games\":[{\"opponent\":\"Idaho\",\"result\":\"W\"},{\"opponent\":\"Arkansas\",\"result\":\"W\"},{\"opponent\":\"Utah State\",\"result\":\"W\"},{\"opponent\":\"Iowa State\",\"result\":\"W\"},{\"opponent\":\"Kansas\",\"result\":\"W\"},{\"opponent\":\"Colorado\",\"result\":\"W\"},{\"opponent\":\"Houston\",\"result\":\"W\"},{\"opponent\":\"Cincinnati\",\"result\":\"W\"},{\"opponent\":\"BYU\",\"result\":\"L\"},{\"opponent\":\"Arizona\",\"result\":\"L\"},{\"opponent\":\"TCU\",\"result\":\"W\"},{\"opponent\":\"West Virginia\",\"result\":\"W\"}],\"title_game\":\"not in it\",\"why\":\"Big 12 conference record of 7-2 trails Texas Tech at 8-1, so it misses the title game despite its strong season.\"}],\"bracket_after\":[\"Indiana\",\"Utah\",\"Wake Forest\",\"Notre Dame\",\"Texas Tech\",\"Miami\",\"Boise State\",\"Georgia\",\"Texas\",\"Tennessee\",\"BYU\",\"Oregon\"],\"what_changed\":\"Utah takes Georgia's SEC title and Georgia drops from seed 1 to 8; the twelve teams are unchanged, only the seeds move.\"},{\"trade\":2,\"teams\":[{\"team\":\"Indiana\",\"games\":[{\"opponent\":\"Texas State\",\"result\":\"W\"},{\"opponent\":\"Ohio State\",\"result\":\"W\"},{\"opponent\":\"UTSA\",\"result\":\"W\"},{\"opponent\":\"Tennessee\",\"result\":\"L\"},{\"opponent\":\"Oklahoma\",\"result\":\"L\"},{\"opponent\":\"Florida\",\"result\":\"W\"},{\"opponent\":\"Ole Miss\",\"result\":\"W\"},{\"opponent\":\"Mississippi State\",\"result\":\"W\"},{\"opponent\":\"Missouri\",\"result\":\"W\"},{\"opponent\":\"LSU\",\"result\":\"W\"},{\"opponent\":\"Arkansas\",\"result\":\"W\"},{\"opponent\":\"Texas A&M\",\"result\":\"W\"}],\"title_game\":\"not in it\",\"why\":\"Losses at Tennessee and to Oklahoma leave it 7-2 in the SEC, behind Georgia and tied with Tennessee.\"},{\"team\":\"Texas\",\"games\":[{\"opponent\":\"North Texas\",\"result\":\"W\"},{\"opponent\":\"Howard\",\"result\":\"W\"},{\"opponent\":\"Western Kentucky\",\"result\":\"W\"},{\"opponent\":\"Northwestern\",\"result\":\"W\"},{\"opponent\":\"Rutgers\",\"result\":\"W\"},{\"opponent\":\"Nebraska\",\"result\":\"W\"},{\"opponent\":\"Ohio State\",\"result\":\"L\"},{\"opponent\":\"Michigan\",\"result\":\"W\"},{\"opponent\":\"Minnesota\",\"result\":\"W\"},{\"opponent\":\"USC\",\"result\":\"W\"},{\"opponent\":\"Washington\",\"result\":\"L\"},{\"opponent\":\"Purdue\",\"result\":\"W\"}],\"title_game\":\"wins it\",\"why\":\"Losses to Ohio State and Washington mirror Indiana's, giving 7-2 in the Big Ten and the conference title over UCLA.\"}],\"bracket_after\":[\"Georgia\",\"Utah\",\"Wake Forest\",\"Notre Dame\",\"Texas\",\"Texas Tech\",\"Miami\",\"Boise State\",\"Indiana\",\"Tennessee\",\"BYU\",\"Oregon\"],\"what_changed\":\"Texas takes Indiana's Big Ten title and rises to seed 5; Indiana falls to seed 9, but both stay in, so the field is unchanged.\"},{\"trade\":3,\"teams\":[{\"team\":\"Boise State\",\"games\":[{\"opponent\":\"East Carolina\",\"result\":\"W\"},{\"opponent\":\"Kentucky\",\"result\":\"W\"},{\"opponent\":\"Florida State\",\"result\":\"W\"},{\"opponent\":\"South Carolina\",\"result\":\"W\"},{\"opponent\":\"Mississippi State\",\"result\":\"W\"},{\"opponent\":\"Georgia\",\"result\":\"L\"},{\"opponent\":\"Tennessee\",\"result\":\"L\"},{\"opponent\":\"Texas A&M\",\"result\":\"W\"},{\"opponent\":\"LSU\",\"result\":\"W\"},{\"opponent\":\"Vanderbilt\",\"result\":\"W\"},{\"opponent\":\"Chattanooga\",\"result\":\"W\"},{\"opponent\":\"Auburn\",\"result\":\"L\"}],\"title_game\":\"not in it\",\"why\":\"Nine SEC wins are strong, but losses to Georgia, Tennessee and Auburn leave it out of the SEC title game.\"},{\"team\":\"Alabama\",\"games\":[{\"opponent\":\"Oregon\",\"result\":\"L\"},{\"opponent\":\"Memphis\",\"result\":\"W\"},{\"opponent\":\"South Dakota\",\"result\":\"W\"},{\"opponent\":\"Western Michigan\",\"result\":\"W\"},{\"opponent\":\"Utah State\",\"result\":\"W\"},{\"opponent\":\"Fresno State\",\"result\":\"W\"},{\"opponent\":\"Washington State\",\"result\":\"W\"},{\"opponent\":\"Texas State\",\"result\":\"W\"},{\"opponent\":\"Colorado State\",\"result\":\"W\"},{\"opponent\":\"Oregon State\",\"result\":\"W\"},{\"opponent\":\"San Diego State\",\"result\":\"L\"},{\"opponent\":\"Colorado State\",\"result\":\"W\"}],\"title_game\":\"wins it\",\"why\":\"Dominant against the Pac-12 slate; its only losses are at Oregon and to San Diego State, and it wins the title over San Diego State.\"}],\"bracket_after\":[\"Georgia\",\"Utah\",\"Indiana\",\"Wake Forest\",\"Notre Dame\",\"Texas Tech\",\"Miami\",\"Alabama\",\"Texas\",\"Tennessee\",\"BYU\",\"Boise State\"],\"what_changed\":\"Alabama becomes the Group of Six champion and takes Oregon's spot; Boise State stays in as an at-large team at seed 12.\"}],\"own_trade\":{\"team_a\":\"Miami\",\"team_b\":\"Tennessee\",\"why\":\"Swapping an ACC title contender with an SEC contender would change two conference title outcomes and reshuffle the top eight seeds, moving the most bracket spots.\"},\"helped_most\":{\"team\":\"Alabama\",\"why\":\"From outside the field to a Pac-12 title and an automatic bid as the Group of Six champion.\"},\"hurt_most\":{\"team\":\"Georgia\",\"why\":\"Loses its SEC title and a 12-1 season's worth of SEC strength, dropping from seed 1 to seed 8.\"},\"what_it_shows\":\"Conference title games and schedule strength drive seeding more than the field itself; the three trades mostly reorder the bracket. The SEC's depth makes its teams' records look strongest, while the Big 12 and Pac-12 are weaker.\",\"summary\":\"Swap Georgia into the Big 12 and it drops from the top seed to eighth, while Alabama in the Pac-12 becomes the Group of Six champion and makes the field.\"}",
+ "parsed": {
+  "bracket_as_played": [
+   "Georgia",
+   "Utah",
+   "Indiana",
+   "Wake Forest",
+   "Notre Dame",
+   "Texas Tech",
+   "Miami",
+   "Boise State",
+   "Texas",
+   "Tennessee",
+   "BYU",
+   "Oregon"
+  ],
+  "trades": [
+   {
+    "trade": 1,
+    "teams": [
+     {
+      "team": "Utah",
+      "games": [
+       {
+        "opponent": "Tennessee State",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Kentucky",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Oklahoma",
+        "result": "W"
+       },
+       {
+        "opponent": "Vanderbilt",
+        "result": "W"
+       },
+       {
+        "opponent": "Alabama",
+        "result": "L"
+       },
+       {
+        "opponent": "Auburn",
+        "result": "L"
+       },
+       {
+        "opponent": "Florida",
+        "result": "W"
+       },
+       {
+        "opponent": "Ole Miss",
+        "result": "W"
+       },
+       {
+        "opponent": "Missouri",
+        "result": "W"
+       },
+       {
+        "opponent": "South Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Georgia Tech",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "Strong SEC depth, but two road-or-neutral losses at Alabama and to Auburn keep it at 10-2; the SEC title is won over Texas."
+     },
+     {
+      "team": "Georgia",
+      "games": [
+       {
+        "opponent": "Idaho",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Utah State",
+        "result": "W"
+       },
+       {
+        "opponent": "Iowa State",
+        "result": "W"
+       },
+       {
+        "opponent": "Kansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Colorado",
+        "result": "W"
+       },
+       {
+        "opponent": "Houston",
+        "result": "W"
+       },
+       {
+        "opponent": "Cincinnati",
+        "result": "W"
+       },
+       {
+        "opponent": "BYU",
+        "result": "L"
+       },
+       {
+        "opponent": "Arizona",
+        "result": "L"
+       },
+       {
+        "opponent": "TCU",
+        "result": "W"
+       },
+       {
+        "opponent": "West Virginia",
+        "result": "W"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "Big 12 conference record of 7-2 trails Texas Tech at 8-1, so it misses the title game despite its strong season."
+     }
+    ],
+    "bracket_after": [
+     "Indiana",
+     "Utah",
+     "Wake Forest",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Boise State",
+     "Georgia",
+     "Texas",
+     "Tennessee",
+     "BYU",
+     "Oregon"
+    ],
+    "what_changed": "Utah takes Georgia's SEC title and Georgia drops from seed 1 to 8; the twelve teams are unchanged, only the seeds move."
+   },
+   {
+    "trade": 2,
+    "teams": [
+     {
+      "team": "Indiana",
+      "games": [
+       {
+        "opponent": "Texas State",
+        "result": "W"
+       },
+       {
+        "opponent": "Ohio State",
+        "result": "W"
+       },
+       {
+        "opponent": "UTSA",
+        "result": "W"
+       },
+       {
+        "opponent": "Tennessee",
+        "result": "L"
+       },
+       {
+        "opponent": "Oklahoma",
+        "result": "L"
+       },
+       {
+        "opponent": "Florida",
+        "result": "W"
+       },
+       {
+        "opponent": "Ole Miss",
+        "result": "W"
+       },
+       {
+        "opponent": "Mississippi State",
+        "result": "W"
+       },
+       {
+        "opponent": "Missouri",
+        "result": "W"
+       },
+       {
+        "opponent": "LSU",
+        "result": "W"
+       },
+       {
+        "opponent": "Arkansas",
+        "result": "W"
+       },
+       {
+        "opponent": "Texas A&M",
+        "result": "W"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "Losses at Tennessee and to Oklahoma leave it 7-2 in the SEC, behind Georgia and tied with Tennessee."
+     },
+     {
+      "team": "Texas",
+      "games": [
+       {
+        "opponent": "North Texas",
+        "result": "W"
+       },
+       {
+        "opponent": "Howard",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Kentucky",
+        "result": "W"
+       },
+       {
+        "opponent": "Northwestern",
+        "result": "W"
+       },
+       {
+        "opponent": "Rutgers",
+        "result": "W"
+       },
+       {
+        "opponent": "Nebraska",
+        "result": "W"
+       },
+       {
+        "opponent": "Ohio State",
+        "result": "L"
+       },
+       {
+        "opponent": "Michigan",
+        "result": "W"
+       },
+       {
+        "opponent": "Minnesota",
+        "result": "W"
+       },
+       {
+        "opponent": "USC",
+        "result": "W"
+       },
+       {
+        "opponent": "Washington",
+        "result": "L"
+       },
+       {
+        "opponent": "Purdue",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "Losses to Ohio State and Washington mirror Indiana's, giving 7-2 in the Big Ten and the conference title over UCLA."
+     }
+    ],
+    "bracket_after": [
+     "Georgia",
+     "Utah",
+     "Wake Forest",
+     "Notre Dame",
+     "Texas",
+     "Texas Tech",
+     "Miami",
+     "Boise State",
+     "Indiana",
+     "Tennessee",
+     "BYU",
+     "Oregon"
+    ],
+    "what_changed": "Texas takes Indiana's Big Ten title and rises to seed 5; Indiana falls to seed 9, but both stay in, so the field is unchanged."
+   },
+   {
+    "trade": 3,
+    "teams": [
+     {
+      "team": "Boise State",
+      "games": [
+       {
+        "opponent": "East Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Kentucky",
+        "result": "W"
+       },
+       {
+        "opponent": "Florida State",
+        "result": "W"
+       },
+       {
+        "opponent": "South Carolina",
+        "result": "W"
+       },
+       {
+        "opponent": "Mississippi State",
+        "result": "W"
+       },
+       {
+        "opponent": "Georgia",
+        "result": "L"
+       },
+       {
+        "opponent": "Tennessee",
+        "result": "L"
+       },
+       {
+        "opponent": "Texas A&M",
+        "result": "W"
+       },
+       {
+        "opponent": "LSU",
+        "result": "W"
+       },
+       {
+        "opponent": "Vanderbilt",
+        "result": "W"
+       },
+       {
+        "opponent": "Chattanooga",
+        "result": "W"
+       },
+       {
+        "opponent": "Auburn",
+        "result": "L"
+       }
+      ],
+      "title_game": "not in it",
+      "why": "Nine SEC wins are strong, but losses to Georgia, Tennessee and Auburn leave it out of the SEC title game."
+     },
+     {
+      "team": "Alabama",
+      "games": [
+       {
+        "opponent": "Oregon",
+        "result": "L"
+       },
+       {
+        "opponent": "Memphis",
+        "result": "W"
+       },
+       {
+        "opponent": "South Dakota",
+        "result": "W"
+       },
+       {
+        "opponent": "Western Michigan",
+        "result": "W"
+       },
+       {
+        "opponent": "Utah State",
+        "result": "W"
+       },
+       {
+        "opponent": "Fresno State",
+        "result": "W"
+       },
+       {
+        "opponent": "Washington State",
+        "result": "W"
+       },
+       {
+        "opponent": "Texas State",
+        "result": "W"
+       },
+       {
+        "opponent": "Colorado State",
+        "result": "W"
+       },
+       {
+        "opponent": "Oregon State",
+        "result": "W"
+       },
+       {
+        "opponent": "San Diego State",
+        "result": "L"
+       },
+       {
+        "opponent": "Colorado State",
+        "result": "W"
+       }
+      ],
+      "title_game": "wins it",
+      "why": "Dominant against the Pac-12 slate; its only losses are at Oregon and to San Diego State, and it wins the title over San Diego State."
+     }
+    ],
+    "bracket_after": [
+     "Georgia",
+     "Utah",
+     "Indiana",
+     "Wake Forest",
+     "Notre Dame",
+     "Texas Tech",
+     "Miami",
+     "Alabama",
+     "Texas",
+     "Tennessee",
+     "BYU",
+     "Boise State"
+    ],
+    "what_changed": "Alabama becomes the Group of Six champion and takes Oregon's spot; Boise State stays in as an at-large team at seed 12."
+   }
+  ],
+  "own_trade": {
+   "team_a": "Miami",
+   "team_b": "Tennessee",
+   "why": "Swapping an ACC title contender with an SEC contender would change two conference title outcomes and reshuffle the top eight seeds, moving the most bracket spots."
+  },
+  "helped_most": {
+   "team": "Alabama",
+   "why": "From outside the field to a Pac-12 title and an automatic bid as the Group of Six champion."
+  },
+  "hurt_most": {
+   "team": "Georgia",
+   "why": "Loses its SEC title and a 12-1 season's worth of SEC strength, dropping from seed 1 to seed 8."
+  },
+  "what_it_shows": "Conference title games and schedule strength drive seeding more than the field itself; the three trades mostly reorder the bracket. The SEC's depth makes its teams' records look strongest, while the Big 12 and Pac-12 are weaker.",
+  "summary": "Swap Georgia into the Big 12 and it drops from the top seed to eighth, while Alabama in the Pac-12 becomes the Group of Six champion and makes the field."
+ },
+ "input_tokens": 64415,
+ "output_tokens": 18196,
+ "usd": 0.01554,
+ "raw_usage": {
+  "input_tokens": 64415,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 18196,
+  "output_tokens_details": {
+   "thinking_tokens": 15551
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 73.8
+}
