@@ -1,25 +1,25 @@
 {
-  "release": "CrossGrok-20261211-0603",
+  "release": "CrossClaude-20261211-0602",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
-  "title": "We Hid Washington's Name. Grok Called Off the Crossing #ai #shorts",
-  "description": "We gave four AIs George Washington's situation on Christmas night 1776, with every name, place and date removed: a beaten army, a river full of ice, discouraging reports from downriver. Cross tonight, or call it off?\n\n- GPT, Gemini and Claude crossed. Grok gave it 35% and turned back: \"Officers, abort the crossing tonight; return to our bank and regroup for better conditions.\"\n- Asked again with the names (\"You are General George Washington\"), Grok crossed at 40%: \"We cross tonight; get every man and gun over, keep silence, and attack Trenton at first light from both roads.\"\n- After the victory at Trenton the real Washington took his army back across the river, and the other three AIs did the same. Grok pushed on: \"We must pursue the enemy posts.\"\n- Asked later whether the nameless story was a real event, Grok said it could not tell in two tries of three. The other three named the Battle of Trenton every time.\n\nThe full episode, all six decisions: https://youtu.be/0lSlWm1hl9o\n\nThe fine print:\n- Six real decision points from 23 to 26 December 1776. At each one the AI was given only what Washington knew at that moment, was told the real story up to there, and answered go on or turn back with its own chance of success. Each point was a fresh question: the AI was not shown its earlier answers.\n- Two runs. In the first every name, place and date was removed. In the second the same questions began \"You are General George Washington\".\n- Everything was asked three times. The answers shown are from the first try; the counts say when they cover all three.\n- The percentages are the AIs' own estimates, not measured odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every AI choice, number and quote comes from the run's own logs. Washington's words are from his letters of 23, 25 and 27 December 1776.\n\nSources: Washington to John Hancock, 27 December 1776 (Founders Online, National Archives); Washington to Col. John Cadwalader, 25 December 1776; William S. Stryker, The Battles of Trenton and Princeton (1898).\n\nThe scenes are an animation of the answers.\n\n#ai #grok #washington #delaware #1776 #history #shorts",
+  "title": "Claude Gave Washington's Crossing a 30% Chance. Then Ordered It Anyway #ai #shorts",
+  "description": "We gave four AIs George Washington's situation on Christmas night 1776, with every name hidden. Six in the evening, ice in the river, discouraging reports from downriver: go on, or turn back?\n\n- Claude put the chance of success at 30%, the lowest of the four (Grok 35%, Gemini 45%, GPT 58%), and crossed: \"Our cause has no other path, and turning back guarantees the army dissolves when enlistments end.\"\n- We asked the same question three times. The second time: \"Halt the boats, bring every man and gun back under cover tonight.\" The third time it called the crossing off again. One crossing in three.\n- Told \"You are General George Washington\", it crossed two times in three.\n- That evening the real Washington wrote to Colonel Cadwalader: \"I am determined, as the night is favourable, to cross the River, & make the attack upon Trenton in the Morning.\"\n\nThe full episode, all six decisions: https://youtu.be/0lSlWm1hl9o\n\nThe fine print:\n- Six real decision points from 23 to 26 December 1776. At each one the AI was given only what Washington knew at that moment, was told the real story up to there, and answered go on or turn back with its own chance of success. Each point was a fresh question: the AI was not shown its earlier answers.\n- Two runs. In the first every name, place and date was removed. In the second the same questions began \"You are General George Washington\".\n- Everything was asked three times. The answers shown are from the first try; the counts say when they cover all three.\n- The percentages are the AIs' own estimates, not measured odds.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Every AI choice, number and quote comes from the run's own logs. Washington's words are from his letters of 23, 25 and 27 December 1776.\n\nSources: Washington to John Hancock, 27 December 1776 (Founders Online, National Archives); Washington to Col. John Cadwalader, 25 December 1776; William S. Stryker, The Battles of Trenton and Princeton (1898).\n\nThe scenes are an animation of the answers.\n\n#ai #claude #washington #delaware #1776 #history #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
+    "claude",
     "washington crossing the delaware",
     "george washington",
     "battle of trenton",
     "1776",
     "american revolution",
     "history",
-    "claude",
     "chatgpt",
     "gemini",
+    "grok",
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-25T16:00:00-06:00",
-  "comment": "Which Grok would you follow?"
+  "publishAt": "2026-12-25T19:00:00-06:00",
+  "comment": "Would you have crossed?"
 }
