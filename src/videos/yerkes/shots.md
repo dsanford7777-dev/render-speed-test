@@ -5,9 +5,9 @@
 | 1 | hook | 0-146 | 0:00.0-0:04.9 | moves | Three of London's Tube lines were financed by an American who'd done time in a Philadelphia prison. |
 | 2 | name | 147-218 | 0:04.9-0:07.3 | moves, whip | His name was Charles Tyson Yerkes. |
 | 3 | broker | 219-266 | 0:07.3-0:08.9 | moves, whip | In 1871, he was a Philadelphia |
-| 4 | sell | 267-328 | 0:08.9-0:11.0 | moves | broker selling the city's bonds. |
-| 5 | fire | 329-396 | 0:11.0-0:13.2 | moves | Then the Great Chicago Fire set off a panic, |
-| 6 | owe | 397-449 | 0:13.2-0:15.0 | moves | and he couldn't pay the city what he owed. |
+| 4 | sell | 267-328 | 0:08.9-0:11.0 | still | broker selling the city's bonds. |
+| 5 | fire | 329-396 | 0:11.0-0:13.2 | still | Then the Great Chicago Fire set off a panic, |
+| 6 | owe | 397-449 | 0:13.2-0:15.0 | still | and he couldn't pay the city what he owed. |
 | 7 | court | 450-514 | 0:15.0-0:17.2 | still | He was convicted of larceny and sentenced to 33 |
 | 8 | gate | 515-571 | 0:17.2-0:19.1 | still | months in Eastern State Penitentiary. |
 | 9 | pardon | 572-642 | 0:19.1-0:21.4 | moves | He walked out after seven, with a pardon. |

@@ -291,7 +291,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Yerkes", head(C), 0.25], ["the papers", Rm(TABLE.x, TABLE.y + 0.25, TABLE.z), 0.2]] }; },
   // On December 29, 1905,: (fault 19) the Waldorf-Astoria whole at night, its roof and dormers, its lit doors under the canopy, a
   // doorman by the kerb in front
-  waldorf: (s, f) => { const e = Wa(0, WAL.z), D2 = Wa(1.3, WAL.z - 92);
+  waldorf: (s, f) => { const e = Wa(0, WAL.z), D2 = Wa(0.2, WAL.z - 92);
     const cam = move({ pos: add(e, -1.6, 1.6, -102), look: add(e, -1.1, 9.4, 0), fov: 60 }, { pos: add(e, -1.2, 1.6, -102), look: add(e, -0.9, 9.5, 0), fov: 60 }, f, s.a, s.b);
     return { light: "night", dof: 0, focus: add(e, 0, 8, 0), cam, sun: [0.3, 0.7, -0.6], people: [P("doorman", D2, "firm", 0.2, { heading: PI })],
       subjects: [["the hotel", add(e, 0, 14, -0.2), 2], ["the doorman", head(D2), 0.25]],
@@ -301,7 +301,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   died: (s, f) => {
     const cam = slide(s, f, Rm(-0.2, 1.5, -5.6), Rm(-0.2, 1.22, ROOM.z1), 0.15, 55);
     return { light: "hotel", dof: 0.05, focus: Rm(HOTEL.chairX, 0.8, HOTEL.chairZ), cam, roomSign: ROOMSIGN("WALDORF-ASTORIA", "NEW YORK", HOTEL.bedX, 2.55, 1.1),
-      subjects: [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ), 0.3], ["his top hat", Rm(HOTEL.standX, 1.98, HOTEL.standZ - 0.05), 0.1]],
+      subjects: [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ), 0.3], ["his top hat", Rm(HOTEL.standX, 1.95, HOTEL.standZ - 0.17), 0.1]],
       wholes: [["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)],
         ["the curtains", Rm(HOTEL.winX - 0.75, 0.3, ROOM.z1 - 0.2), Rm(HOTEL.winX + 0.75, 2.68, ROOM.z1)]] }; },
   // Not one of his tube lines had opened.: an unfinished station: tiled but no boards, no train, no passengers: one navvy holding
