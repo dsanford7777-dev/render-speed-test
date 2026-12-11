@@ -124,5 +124,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "P5dqJEWvyDE",
+    "release": "SwapBama-20261211-0521",
+    "asset": "SwapBama.mp4",
+    "publishAt": "2026-12-17T22:00:00Z",
+    "title": "Alabama in the Pac-12? 4 AIs Called Every Game #ai #shorts",
+    "caption": "Alabama in the Pac-12? 4 AIs Called Every Game #ai\n\nAlabama went 9-3 and missed the SEC title game. So we gave it Boise State's schedule (same 12 opponents, same dates, same home and away) and asked four AI models to call every game. Boise State got Alabama's.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
