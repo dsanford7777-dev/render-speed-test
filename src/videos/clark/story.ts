@@ -315,7 +315,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The park's marker reads: In Memory of Sergeant John J. Clark.: a ranger beside the marker, his hand on its post, the board
   // whole and clear of the right-hand buttons; the camera slides
   marker: (s, f) => { const y0 = groundY(MARK.x, MARK.z), mk = Ds(MARK.x, y0 + MARK.y, MARK.z), R0 = gD(MARK.x + MARK.w / 2 + 0.55, MARK.z - 0.45), post = Ds(MARK.x + MARK.w / 2 - 0.05, y0 + 1.0, MARK.z - 0.1);
-    const cam = slide(s, f, add(mk, 0.8, 0.3, -25.5), add(mk, 0.32, -0.6, 0), 0.15, 14.3);
+    const cam = slide(s, f, add(mk, 0.8, 0.3, -25.5), add(mk, 0.26, -0.6, 0), 0.15, 14.3);
     return { light: "today", dof: 0.08, focus: mk, cam, people: [P("ranger", R0, "firm", 0.5, { hw: [post], heading: PI })], subjects: [["the marker", add(mk, 0, 0.2, 0), 0.3], ["the ranger", head(R0), 0.25]] }; },
   // Would you have stayed with the wagon... or gone looking: 1915, late in the day: from in front of the rig, the wagon end on and
   // big behind Clark, who stands by its shafts facing us, worried (Clark review 2: from the side he read as seated in it)
