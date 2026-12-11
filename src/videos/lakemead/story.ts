@@ -413,7 +413,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead review 4: the engine filled the frame under the caption and read as lying loose in front of the wing) from above
     // and behind the wing: the crusted wing running up from the bottom of the frame into the nacelle, the engine and its curled
     // prop above the captions
-    cam: mv(s, f, { pos: add(WR_ENG3, -3.6, 4.4, 6.6), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -3.5, 4.3, 6.4), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: -0.02 }),
+    cam: mv(s, f, { pos: add(WR_ENG3, -3.6, 4.4, 6.6), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: 0.03 }, { pos: add(WR_ENG3, -4.1, 4.7, 7.3), look: add(WR_ENG3, 0.6, -2.2, -1.8), fov: 50, roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }),
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -489,7 +489,7 @@ export const ITEMS = (): Item[] => ([
   { key: "2001", kind: "stamp", text: "2001", f0: W(9, "2001"), f1: B("sonar"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "280", kind: "stamp", text: "280 FT DOWN", f0: W(9, "280"), f1: B("found"), y: 21.5, rot: -3, bg: BLUE, fg: "#ffffff", size: 120 },
   { key: "100", kind: "stamp", text: "~100 FT", f0: W(10, "100"), f1: B("shallow"), y: 21.5, rot: 3, bg: BLUE, fg: "#ffffff", size: 140 },
-  { key: "quagga", kind: "pill", text: "QUAGGA MUSSELS", f0: W(11, "mussels"), f1: B("mussels"), y: 12, size: 80 },
+  // (Lake Mead review 4: the QUAGGA MUSSELS / INVASIVE pill repeated the caption and sat on the plane) no label on the close-up
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));

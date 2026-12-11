@@ -25,7 +25,7 @@
 | 21 | today | 1256-1319 | 0:41.9-0:44.0 | moves, whip | And now, the lake is giving it back. |
 | 22 | drought | 1320-1376 | 0:44.0-0:45.9 | moves | Drought has dropped Lake Mead so far that the bomber |
 | 23 | shallow | 1377-1441 | 0:45.9-0:48.1 | still | sits only about 100 feet down, depending on the |
-| 24 | mussels | 1442-1503 | 0:48.1-0:50.1 | still | water. Tons of invasive mussels cover it, |
+| 24 | mussels | 1442-1503 | 0:48.1-0:50.1 | moves | water. Tons of invasive mussels cover it, |
 | 25 | fin | 1504-1559 | 0:50.1-0:52.0 | still | and its tail fin has already broken off. |
 | 26 | town | 1560-1605 | 0:52.0-0:53.5 | moves, whip | The same shrinking lake has even brought |
 | 27 | thomas | 1606-1658 | 0:53.5-0:55.3 | moves | back a drowned town, St. Thomas. |
