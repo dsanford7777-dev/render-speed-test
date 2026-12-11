@@ -22,7 +22,7 @@ export const ROAD = { z: 0, hw: 2.4, x0: -900, x1: 900 };
 export const roadZ = (x: number) => ROAD.z + 0.6 * Math.sin(x * 0.013);
 /** where Clark stopped: the buckboard's middle (on the +z side of the road, well off it, so the cameras on the wagon stand on
  *  open sand, not across the road: Clark review 2 read the road's ruts across a foreground as ruled lines) */
-export const WAG = { x: 0, z: 12 };
+export const WAG = { x: 0, z: 18 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
 export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };

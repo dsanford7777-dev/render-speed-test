@@ -32,16 +32,19 @@ const LP: Record<Light, LightPreset> = {
   late: { ...D, fogNear: 360, fogFar: 3000, lit: [1.42, 1.2, 0.96], shade: [0.5, 0.44, 0.48], lift: [0.07, 0.06, 0.07], charTint: [1.05, 0.96, 0.86], sideTint: [0.9, 0.88, 0.92], hemiI: 0.66, sunI: 2.2, sunCol: "#ffd8a0", sky: "#b0b4cc", ground: "#b07a5a", fog: "#e8c8a8" },
   // today: the same valley, a touch cooler and clearer
   today: { ...D, fogNear: 420, fogFar: 3400, lit: [1.38, 1.32, 1.18], shade: [0.54, 0.5, 0.52], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.4, sunCol: "#fff4e0", sky: "#aaccea", ground: "#b88a68", fog: "#e2dcd2" },
+  // dusk over the death (Clark review 2): late light's warm colours, the sun still high enough that the wagon's shade lies
+  // under its bed where the hat is
+  dusk: { ...D, fogNear: 360, fogFar: 3000, lit: [1.36, 1.12, 0.9], shade: [0.46, 0.4, 0.46], lift: [0.06, 0.05, 0.065], charTint: [1.05, 0.96, 0.86], sideTint: [0.9, 0.88, 0.92], hemiI: 0.62, sunI: 2.1, sunCol: "#ffcf98", sky: "#b0a8c4", ground: "#a87252", fog: "#e2bea0" },
   office: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.72, sunI: 0, sunCol: "#ffffff", sky: "#d0c8b8", ground: "#6a5a48", fog: "#2a2420" },
   discharge: { ...D, fogNear: 30, fogFar: 200, lit: [1.1, 1.06, 0.98], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#d0d2c0", ground: "#6a5a48", fog: "#2a2420" },
   farm: { ...D, fogNear: 30, fogFar: 200, lit: [1.14, 1.04, 0.92], shade: [0.4, 0.36, 0.34], lift: [0.06, 0.05, 0.05], charTint: [1.03, 0.98, 0.92], sideTint: [0.92, 0.9, 0.9], hemiI: 0.78, sunI: 0, sunCol: "#ffffff", sky: "#e0d0b8", ground: "#6a5040", fog: "#2a2420" },
   ward: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.02], shade: [0.4, 0.39, 0.4], lift: [0.06, 0.06, 0.065], charTint: [1.02, 0.98, 0.95], sideTint: [0.92, 0.9, 0.9], hemiI: 0.76, sunI: 0, sunCol: "#ffffff", sky: "#dcd6c8", ground: "#6a5a48", fog: "#2a2420" },
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420", discharge: "#2a2420", farm: "#2a2420" };
-const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, today: SUN, office: [0, 1, 0], ward: [0, 1, 0], discharge: [0, 1, 0], farm: [0, 1, 0] };
+const BG: Record<Light, string> = { day: "#e8dccc", late: "#e8c8a8", dusk: "#e2bea0", today: "#e2dcd2", office: "#2a2420", ward: "#2a2420", discharge: "#2a2420", farm: "#2a2420" };
+const SUNOF: Record<Light, V3> = { day: SUN, late: SUN_LATE, dusk: SUN, today: SUN, office: [0, 1, 0], ward: [0, 1, 0], discharge: [0, 1, 0], farm: [0, 1, 0] };
 type SetKey = "desert" | "room";
-const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", today: "desert", office: "room", ward: "room", discharge: "room", farm: "room" };
+const SETOF: Record<Light, SetKey> = { day: "desert", late: "desert", dusk: "desert", today: "desert", office: "room", ward: "room", discharge: "room", farm: "room" };
 const ROOMOF: Partial<Record<Light, RoomKind>> = { office: "office", ward: "ward", discharge: "discharge", farm: "farm" };
 const LAMPLIT = new Set<Light>(["office", "ward", "discharge", "farm"]);
 
@@ -122,10 +125,12 @@ export class ClWorld {
     this.horse = new Horse(COATS.bay, 0, "cl0", "#5a3a26"); this.horse.rider(false, false); this.horse.g.visible = false; R.add(this.horse.g);
     // the search party's horses (stock saddles), and hats as props (one lying in the wagon's shade, one held by a visitor)
     for (const [k, c] of [["cl1", COATS.grey], ["cl2", COATS.chestnut]] as const) { const h = new Horse(c, 0, k, "#6a4a30"); h.western(); h.g.visible = false; R.add(h.g); this.mounts.push(h); }
-    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#7a5636" : "#b89a6a", m = lam("clHat" + i, () => ({ color: col })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
-      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.015, 24), m); brim.position.y = 0.008; g.add(brim);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.12, 20), m); crown.position.y = 0.075; g.add(crown);
-      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.025, 20), band); bd.position.y = 0.03; g.add(bd);
+    // a felt hat as a lathe: a brim curling up at its edge, a tall crown with a dent in its top and a dark band (Clark review 2:
+    // a flat disc with a straight cylinder read as a jar or a bucket)
+    for (let i = 0; i < 2; i++) { const g = new THREE.Group(), col = i ? "#6a4a30" : "#a88a5c", m = lam("clHat" + i, () => ({ color: col, side: THREE.DoubleSide })), band = lam("clHatBand", () => ({ color: "#3a2618" }));
+      const prof = [[0.0, 0.004], [0.11, 0.004], [0.17, 0.008], [0.205, 0.02], [0.225, 0.045], [0.23, 0.05], [0.222, 0.05], [0.2, 0.028], [0.165, 0.018], [0.112, 0.016], [0.108, 0.13], [0.095, 0.15], [0.06, 0.15], [0.03, 0.132], [0.0, 0.136]].map(([r, y]) => new THREE.Vector2(r, y));
+      const hm = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), m); g.add(hm);
+      const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.114, 0.114, 0.03, 24, 1, true), band); bd.position.y = 0.035; g.add(bd);
       g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); g.visible = false; R.add(g); this.hats.push(g); }
     // the harness collar round the horse's neck (shown when hitched), a halter-rope knot at the tailboard ring
     { const tack = lam("clTack", () => ({ color: "#3a2618" })), t = new THREE.TorusGeometry(0.27, 0.06, 8, 20);
@@ -151,8 +156,10 @@ export class ClWorld {
     this.collar.visible = !r.tied; this.rig.hitch(!r.tied);
     if (!r.tied) { const x = r.p[0] + fx * this.rig.horseX, z = r.p[2] + fz * this.rig.horseX;
       H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: r.moving ? "walk" : "stand", phase: r.phase, head: r.moving ? 0 : 0.1 }); }
-    else { const back = -1.28 - (r.tieBack ?? 1.75), x = r.p[0] + fx * back, z = r.p[2] + fz * back;
-      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw, 0); H.pose({ gait: "stand", phase: 0, head: -0.5 }); }
+    // tied: the horse stands alongside the wagon on its far (+z) side, facing back, its head at the tailboard where the rope is
+    // tied (Clark review 2: tied out behind, the rig was too long for any frame to hold whole with its horse)
+    else { const lx = -0.15, lz = -1.35, x = r.p[0] + fx * lx + fz * lz * -1, z = r.p[2] + fz * lx + fx * lz;
+      H.g.position.set(x, groundY(x - SET.desert[0], z - SET.desert[2]) + SET.desert[1], z); H.g.rotation.set(0, r.yaw + Math.PI, 0); H.pose({ gait: "stand", phase: 0, head: -0.2 }); }
     H.g.updateMatrixWorld(true);
     const bit = H.bit.getWorldPosition(new THREE.Vector3());
     // the reins: from the bit back to the driver's two hands
@@ -189,7 +196,7 @@ export class ClWorld {
     // ---------------- the sets ----------------
     this.desert.group.visible = set === "desert"; this.room.group.visible = set === "room";
     if (set === "desert") { const Dd = this.desert;
-      for (const k of ["day", "late", "today"] as const) Dd.skies[k].visible = light === k;
+      for (const k of ["day", "late", "today"] as const) Dd.skies[k].visible = (light === "dusk" ? "late" : light) === k;
       Dd.today.visible = light === "today"; ROADU.uPaved.value = light === "today" ? 1 : 0; }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
@@ -203,7 +210,7 @@ export class ClWorld {
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.poseRig(st);
     // ---- hats (props) ----
-    this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0); });
+    this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0, "YXZ"); });
     // ---- the search party: horses standing or walking, each with its rider as a side-view card on the stock saddle ----
     const riders: Person3[] = [];
     { const rightV = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
