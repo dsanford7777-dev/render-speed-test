@@ -110,5 +110,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "168_AlcpCNU",
+    "release": "Buffalo-20261211-0335",
+    "asset": "Buffalo.mp4",
+    "publishAt": "2026-12-23T16:00:00Z",
+    "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts",
+    "caption": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai\n\nA simulation inspired by the Buffalo blizzard of December 2022, not a recreation of it. Four AI models each ran the same simulated town: ten AI agents, one per department, a blizzard forecast two days ahead, then a driving ban. While the roads were closed, each grocery shift brought in 1 meal instead of 5, and only the grocer could restock. Two runs per model, the same events every time. Everything in the video comes from the run logs.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
