@@ -52,7 +52,7 @@ const Overlays: React.FC = () => {
 const HalfCard: React.FC = () => {
   const f = useCurrentFrame(), [a, b] = useMemo(HALF_CARD, []);
   if (f < a || f >= b) return null;
-  const d = f - a, u = Math.min(1, d / 5), sc = 0.5 + 0.5 * u, tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
+  const d = f - a, u = Math.min(1, d / 5), sc = 0.85 * (0.5 + 0.5 * u), tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
   const half = (bg: string, k: number, mark: "tick" | "cross") => (
     <div style={{ width: 230, height: 230, background: bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <svg width="170" height="170" viewBox="0 0 100 100" style={{ transform: `scale(${k})` }}>

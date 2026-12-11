@@ -72,6 +72,8 @@ export const OUT: Record<string, Who> = {
   six1: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a" } as Outfit, 6051, "six1"),
   six2: who({ jacket: "#b8262a", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#e8bc96", hair: "#2a2018", buttons: "#f2eee2", sleeve: "#b8262a", shirt: "#b8262a" } as Outfit, 6052, "six2"),
   six3: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3"),
+  // the brawl's Engine 6 man seen from the front: the same man, his brows drawn (down, angry) under the helmet's brim
+  six3b: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), browUnderBrim: false, browY: 11, skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3b"),
   riv1: who({ jacket: "#2e4a7a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#eec4a0", hair: "#3a2a1e", moustache: "#3a2a1e", buttons: "#e8c040", sleeve: "#2e4a7a", shirt: "#2e4a7a" } as Outfit, 6061, "riv1"),
   riv2: who({ jacket: "#34507e", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#f0caa4", hair: "#7a5434", buttons: "#e8c040", sleeve: "#34507e", shirt: "#34507e" } as Outfit, 6062, "riv2"),
   riv3: who({ jacket: "#2a4470", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#e8bc96", hair: "#2a2018", buttons: "#e8c040", sleeve: "#2a4470", shirt: "#2a4470" } as Outfit, 6063, "riv3"),

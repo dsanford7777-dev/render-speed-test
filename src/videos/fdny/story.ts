@@ -286,15 +286,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       pumpers: [{ p: p1, yaw: 0, rope: A1.rope }, { p: p2, yaw: 0, rope: B1.rope }],
       people: [...A1.people, ...B1.people],
       subjects: [["the red pumper", add(p1, 0.6, 1.2, 0), 0.6], ["a puller", head(A1.people[1].p), 0.25], ["a rival", head(B1.people[1].p), 0.25]] }; },
-  // brawled in the street,: two men of the rival companies shoving, chest to chest, one with a fist raised (nobody hurt); their
-  // mates looking on
-  brawl: (s, f) => { const S6 = Ol(0.32, 3.0), Rv = Ol(-0.4, 3.05), S3 = Ol(1.45, 6.5), R2 = Ol(-1.45, 6.6);
-    const cam = move({ pos: O3(-0.05, 1.6, -1.3), look: O3(-0.05, 1.25, 3.4), fov: 54 }, { pos: O3(-0.1, 1.6, -1.0), look: O3(-0.1, 1.25, 3.4), fov: 54 }, f, s.a, s.b);
-    const push = between(S6, Rv, 1.2, cam, 0.06), onR = add(Rv, 0.13, 1.18, -0.08), onS = add(S6, -0.13, 1.12, -0.08); void push;
+  // brawled in the street,: two men of the rival companies chest to chest, faces angry: the rival (blue) shoves Engine 6's man
+  // with both hands on his chest, Engine 6's man draws his fist back to swing (nobody hurt; fdny recheck 1: no calm
+  // hand-holding); the rival in profile, Engine 6 man facing us, both brows down, teeth clenched; an Engine 6 mate behind, whole in frame, aghast
+  brawl: (s, f) => { const S6 = Ol(0.34, 2.95), Rv = Ol(-0.34, 3.0), S3 = Ol(1.5, 6.8);
+    const cam = move({ pos: O3(0.14, 1.5, -0.9), look: O3(0.14, 1.35, 3.0), fov: 50 }, { pos: O3(0.1, 1.5, -0.6), look: O3(0.1, 1.35, 3.0), fov: 50 }, f, s.a, s.b);
+    const jab = Math.sin(f * 0.5) * 0.03, shove1 = add(S6, -0.1, 1.22, 0.0), shove2 = add(S6, -0.08, 1.04, 0.0), fist = add(S6, 0.42, 1.98 + jab, -0.05), collar = add(Rv, 0.1, 1.24, -0.05);
     return { light: "old", dof: 0.08, focus: head(S6), cam, shadowR: 30,
-      people: [P("six3", S6, "set", -0.7, { heading: PI, hw: [onR, add(S6, 0.5, 1.72, -0.2)] }), P("riv3", Rv, "set", 0.7, { heading: PI, hw: [onS] }),
-        P("six1", S3, "shock", -0.5, { heading: PI }), P("riv1", R2, "shock", 0.5, { heading: PI })],
-      subjects: [["the shoving pair", head(S6), 0.25], ["the rival", head(Rv), 0.25]] }; },
+      people: [P("six3b", S6, "angry", 1, { heading: PI, facing: 1, hw: [collar, fist] }), P("riv3", Rv, "angry", 0, { side: { phase: 0, mirror: false, stand: true, carry: shove1, carry2: shove2 } }),
+        P("six1", S3, "shock", -0.5, { heading: PI })],
+      subjects: [["Engine 6's man", head(S6), 0.25], ["the rival", head(Rv), 0.25], ["the raised fist", fist, 0.05], ["a mate", head(S3), 0.25]] }; },
   // ...and doubled as clubhouses for Tammany Hall.: the company's engine parked in its clubroom (TAMMANY HALL on the wall), cards
   // and mugs on the table; in front a fireman shakes hands with a Tammany man (both hands in the grip, in full view)
   club: (s, f) => { const Fm = Rm(0.95, 0, 0.55), Tm = Rm(-0.15, 0, 0.55), S2 = Rm(1.15, 0, TABLE.z + 0.6), T2 = Rm(-0.75, 0, TABLE.z + 0.6);
@@ -341,12 +342,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "old", dof: 0.03, focus: panelAt(ep), cam, shadowR: 40, steam: { p: ep, yaw: 0, hitched: true, moving, phase: f * 0.05, panel: "mfd", reins: rh },
       people: [P("driver", d, "set", 0.3, { mode: "sit", seated: true, onBoard: true, heading: PI, hw: rh })],
       subjects: [["the M.F.D. letters", panelAt(ep), 0.3], ["the driver", head(d, 0.85), 0.25]] }; },
-  // ...the Metropolitan Fire Department.: close on the lettered side, the horses out of the picture ahead: a paid man points up at
-  // M.F.D., the driver above on his box
+  // ...the Metropolitan Fire Department.: close on the lettered side, the engine standing unhitched (its horses led off: no horse
+  // cut by the frame edge, fdny recheck 1): a paid man points up at M.F.D.
   metro: (s, f) => { const ep = Ol(-0.4, 3.5), pn = panelAt(ep), M1 = Ol(pn[0] - BLK.OLD + 1.0, 2.55);
     const cam = slide(s, f, O3(pn[0] - BLK.OLD + 0.3, 1.9, -1.0), O3(pn[0] - BLK.OLD + 0.3, 1.15, 3.5), 0.2, 52);
     const pt = add(pn, 0.48, 0.02, -0.06);
-    return { light: "old", dof: 0.06, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: true, panel: "mfd" }, steamCrop: true,
+    return { light: "old", dof: 0.06, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: "mfd" }, steamCrop: true,
       people: [P("paid1", M1, "smile", 0.4, { heading: PI, hw: [pt] })],
       subjects: [["the M.F.D. letters", pn, 0.3], ["a paid fireman", head(M1), 0.25]] }; },
   // It lasted five years. In 1870,: high over the street from the front: the engine standing, both horses whole and at rest, the
@@ -364,13 +365,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("boss", Bs, "grin", 0, { heading: PI, low: true, s: 1.1 }), P("tam1", T1, "smile", -0.6, { heading: PI * 1.15, low: true, lean: -8 }), P("tam2", T2, "smile", 0.6, { heading: PI * 0.85, low: true, lean: 8 })],
       subjects: [["Tweed", head(Bs, 1.65), 0.25]] }; },
   // ...pushed a new city charter through the state legislature.: Tweed, at the end of the clerk's desk, slaps the charter down flat
-  // on it in front of the lawmaker (CITY CHARTER 1870 big on it), seen from above
-  charter: (s, f) => { const Bs = Rm(1.2, 0, DESK.z - 0.05), L1 = Rm(0.45, 0, DESK.z + 0.6), cp = Rm(0.72, DESK.y + 0.056, DESK.z - 0.1);
-    const k = smooth(clamp01((f - s.a) / 8)), hand = add(cp, 0.13, 0.012 + 0.25 * (1 - k), -0.16);
-    const cam = slide(s, f, Rm(0.87, 2.35, DESK.z - 2.5), Rm(0.87, 0.85, DESK.z - 0.05), 0.06, 50);
-    return { light: "leg", dof: 0.08, focus: cp, cam, roomSign: LEGSIGN, cards: [{ kind: "charter", p: add(cp, 0, 0.25 * (1 - k), 0), spin: Math.PI, s: 1, flat: true }], grips: [hand], crop: ["the clerk's desk"],
+  // in front of the worried lawmaker; the camera then pushes in over the desk to an insert of the paper alone (his hand out of
+  // the picture), CITY CHARTER 1870 at phone size, above the captions (paper at its real size: the camera moves in, fdny recheck 1)
+  charter: (s, f) => { const Bs = Rm(1.3, 0, DESK.z - 0.5), L1 = Rm(0.45, 0, DESK.z + 0.6), cp = Rm(0.72, DESK.y + 0.056, DESK.z - 0.1);
+    const k = smooth(clamp01((f - s.a) / 8)), hand = add(cp, 0.12, 0.02 + 0.25 * (1 - k), -0.12), u = u01(s, f), push = smooth(clamp01((u - 0.12) / 0.3));
+    const wide: Cam = { pos: Rm(0.87, 2.35, DESK.z - 2.5), look: Rm(0.87, 0.85, DESK.z - 0.05), fov: 62, roll: 0 };
+    const close: Cam = { pos: add(cp, 0.06 - 0.02 * u, 0.95, -0.52), look: add(cp, 0.05, 0, -0.12), fov: 44, roll: 0 };
+    const cam = mix(wide, close, push);
+    return { light: "leg", dof: 0.08 * (1 - push), focus: cp, cam, roomSign: LEGSIGN, cards: [{ kind: "charter", p: add(cp, 0, 0.25 * (1 - k), 0), spin: Math.PI, s: 1, flat: true }], grips: push < 0.5 ? [hand] : [], crop: ["the clerk's desk"],
       people: [P("boss", Bs, "grin", 0.5, { heading: PI * 1.3, hw: [hand], s: 1.08 }), P("law1", L1, "nervous", -0.4, { heading: PI, low: true })],
-      subjects: [["Tweed", head(Bs, 1.62), 0.25], ["the charter", cp, 0.05]] }; },
+      subjects: [["the charter", cp, 0.05]] }; },
   // It took the firemen back from the state,: by the firehouse's brick front, the state's commissioner (top hat) hands the order
   // back to Tweed, the city's boss
   back: (s, f) => { const Cm = Ol(-2.35, OLD.z - 3.3), Bs = Ol(-3.35, OLD.z - 3.4);
@@ -391,9 +395,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = slide(s, f, O3(pn[0] - BLK.OLD - 0.9, 1.5, -0.6), O3(pn[0] - BLK.OLD + 0.15, 1.2, 3.4), 0.15, 56);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: "mfd-off", k }, steamCrop: true, tool: { kind: "scraper", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "set", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
-  // ...and four letters went on: FDNY.: from further left and lower, the painter brushes F.D.N.Y. on, letter by letter (the caption
-  // is muted once all four are up)
-  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD + 0.8, 3.1);
+  // ...and four letters went on: FDNY.: from further left and lower, the painter brushes F.D.N.Y. on, letter by letter, standing on
+  // the brush's right so every letter already painted stays clear of his head, his hand on the brush's handle (fdny recheck 1);
+  // the caption is muted once all four are up
+  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.5, 3.1);
     const cam = slide(s, f, O3(pn[0] - BLK.OLD - 2.3, 1.1, -0.4), O3(pn[0] - BLK.OLD + 0.2, 1.3, 3.4), 0.15, 50);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: k >= 1 ? "fdny" : "fdny-on", k }, steamCrop: true, tool: { kind: "brush", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "smile", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
@@ -433,11 +438,11 @@ void truckBox; void AM;
 /** framing trims from the local framing check (scripts/qa.mjs): dx slides the camera sideways (metres, + = to its right, so
  *  the picture moves left, out of the Like / Share column), dy moves only its aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
-  legend: { dy: -0.15 }, whole: { dx: 0.3, z: 1.12, like: ["the engine"] }, half: { dy: -0.08 }, wardens: { dx: 0.3, z: 1.25 }, town: { dx: 0.4 },
+  legend: { dy: -0.15 }, oldname: { dy: -0.2 }, whole: { dx: 0.3, z: 1.12, like: ["the engine"] }, half: { dy: 0.04 }, wardens: { dx: 0.3, z: 1.25 }, town: { dx: 0.4 },
   york: { dx: 0.3, z: 1.15 }, petition: { dx: 0.5 }, lawmakers: { dx: 0.3, z: 1.2 }, name: { z: 1.06 }, first: { dx: 0.15, z: 1.2 },
-  worded: { dx: 0.25, z: 1.15 }, race: { dx: 0.4, z: 1.2, like: ["pumper 1", "pumper 2"] }, brawl: { dx: 0.25 }, six: { dx: 0.15, z: 1.1 },
+  worded: { dx: 0.25, z: 1.15 }, race: { dx: 0.4, z: 1.2, like: ["pumper 1", "pumper 2"] }, six: { dx: 0.15, z: 1.1 },
   outin: { dx: 0.05 }, mfd: { z: 1.15, like: ["the steam engine"] }, metro: { dx: -0.2 }, five: { like: ["the steam engine"] },
-  boss: { dx: 0.15, z: 1.06 }, charter: { dx: 0.15, z: 1.25, dy: 0.12 }, order: { dx: 0.3, z: 1.38 }, legal: { dx: 0.3, z: 1.2 },
+  boss: { dx: 0.15, z: 1.06 }, order: { dx: 0.3, z: 1.38 }, legal: { dx: 0.3, z: 1.2 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
@@ -491,7 +496,6 @@ export const CAPTION_MUTE: [number, number][] = [
   muteGroups(W(8, "of"), W(8, "company")),
   muteGroups(W(10, "mfd,"), W(10, "mfd,")),
   muteGroups(W(11, "city"), W(11, "city")),
-  muteGroups(W(11, "state"), W(11, "legislature.")),
   muteGroups(W(13, "fdny."), W(13, "fdny.")),
 ];
 /** the half-true card over the old fireman (frames): one half ticked, one crossed (drawn in Fdny.tsx; no words) */
