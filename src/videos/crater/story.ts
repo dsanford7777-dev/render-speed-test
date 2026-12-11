@@ -274,15 +274,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // promoters in their summer suits in front, one waving (Crater review 2: one sign hiding one store
   // and one man stood in for a town and its promoters)
   town: (s, f) => { const u = u01(s, f), ty = TSIGN.yaw, nx = -Math.sin(ty), nz = -Math.cos(ty), SG = Fm(TSIGN.x, groundY(TSIGN.x, TSIGN.z), TSIGN.z);
-    const cam: Cam = { pos: Fm(TOWN.x + 3.3 + 0.3 * u, 2.3, -49.5), look: Fm(TOWN.x + 3.1 + 0.3 * u, 0.2, 0), fov: 56, roll: 0.015 - 0.02 * u };
+    const cam: Cam = { pos: Fm(TOWN.x + 3.3 + 0.3 * u, 4.4, -49.5), look: Fm(TOWN.x + 3.1 + 0.3 * u, -3.2, 0), fov: 56, roll: 0.015 - 0.02 * u };
     const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
     // the promoters: one at the sign's near end, side-on, pointing up at it; one near the lens (screen left), waving the newcomers in
-    const A1 = gF(TSIGN.x + 3.0, TSIGN.z - 0.6), A2 = gF(TSIGN.x - 0.4, TSIGN.z - 7.0);
+    const A1 = gF(TSIGN.x + 2.0, TSIGN.z - 4.6), A2 = gF(TSIGN.x - 1.5, TSIGN.z - 4.8);
     // (Crater review 3: three promoters idle in a row, the town small behind them, a bare lawn below): from the road east of the
     // town, looking down its street: the KIMBERLEY sign in front, turned to the road, the general store, the three-storey hotel
     // and the bank whole behind it; one promoter pointing up at the sign, another near the lens waving; the camera slides
     return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town"],
-      people: [P("promo", A1, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(SG, 1.9, 1.72, -0.3) } }), P("promo2", A2, "relief", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
+      people: [P("promo", A1, "smile", 0.5, { heading: Math.atan2(-ux, -uz), hw: [add(A1, -0.62, 1.62, 0.05)] }), P("promo2", A2, "relief", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
       subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 3, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
   // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
@@ -348,7 +348,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   dig: (s, f) => { const u = u01(s, f), cam = mv(s, f, { pos: add(DG, 0.35, 0.45, -8.0), look: add(DG, 0.2, 0.66, 0), fov: 56, roll: -0.02 }, { pos: add(DG, 0.22, 0.45, -7.8), look: add(DG, 0.15, 0.66, 0), fov: 56, roll: 0.02 }), D = digSide(DG, u, cam, true);
     return { light: "day", dof: 0.2, focus: head(DG), cam, people: [P("basham", DG, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.3, -0.02, 0.35), r: 0.42 }],
-      subjects: [["the worker", head(DG), 0.25], ["the blade", D.sh.b, 0.1]] }; },
+      subjects: [["the worker", head(DG), 0.25], ["the blade", L3(D.sh.a, D.sh.b, 0.8), 0.1]] }; },
   // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone on his open palm at his
   // chest, grinning; from low, against the sky (Crater review 2: the stone floated at his ear, in the same setup as shot 5)
   bigstone: (s, f) => { const hd = add(DG, -0.26, 1.05, -0.22);
@@ -429,7 +429,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("dad", DAD, "smile", 0, { side: { phase: 0, mirror: D.mirror, stand: true, carry: D.h1, carry2: D.h2 } }), P("mom", MOM, "smile", 0.5, { hw: [kh], heading: PI })],
       shovels: [D.sh], heaps: [{ p: add(D.g, -camRight(cam)[0] * 1.0, -0.02, 0.3), r: 0.36 }],
       gems: [{ p: add(kh, 0, 0.022, -0.04), s: 0.042, spark: 1.2 }],
-      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM), 0.25], ["the stone", kh, 0.05], ["the blade", D.sh.b, 0.1]] }; },
+      subjects: [["the father", head(DAD), 0.25], ["the mother", head(MOM), 0.25], ["the stone", kh, 0.05], ["the blade", L3(D.sh.a, D.sh.b, 0.8), 0.1]] }; },
   // Visitors have found tens of thousands of diamonds.: four visitors side by side across the field, each big in frame and
   // each with an action: one standing with a found stone on his palm at his chest, one kneeling with hers, a girl shaking a
   // sieve that glints, a man digging; more glints on the soil (Crater review 2: tiny visitors stacked on each other, stones
@@ -447,7 +447,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "today", dof: 0, focus: gF(-3, 10), noHouse: true, people: ppl, shovels: [d1.sh], sieve: { p: sv, tilt: -0.5 }, grips: [add(sv, -0.3, 0.0, -0.06), add(sv, 0.3, 0.0, -0.06)], cam, bucket: gF(-2.6, 9.7),
       heaps: [{ p: add(d1.g, -camRight(cam)[0] * 0.9, -0.02, 0.4), r: 0.34 }],
       gems: [{ p: add(h5, 0, 0.022, -0.04), s: 0.042, spark: 1.3 }, { p: add(sv, 0.05, 0.05, -0.05), s: 0.03, spark: 1.1 }, { p: add(sv, -0.08, 0.04, 0.0), s: 0.028, spark: 1.1 }, ...glints.map((p) => ({ p, s: 0.03, spark: 1.6 }))],
-      subjects: [...ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, 1.5), 0.25] as [string, V3, number]), ["the sieve", sv, 0.28], ["the blade", d1.sh.b, 0.1]] }; },
+      subjects: [...ppl.map((q, i) => [`visitor ${i + 1}`, head(q.p, 1.5), 0.25] as [string, V3, number]), ["the sieve", sv, 0.28], ["the blade", L3(d1.sh.a, d1.sh.b, 0.8), 0.1]] }; },
   // So... was it bad luck... or sabotage?: Huddleston on his field again (1906), friendly, right of centre (his brim left of the
   // Like column); the subscribe card over the open ground left of him, held to the last frame
   // (Crater review 2: the mascot's feet at about 57 % on the ground with open sky behind his head and shoulders: the camera is

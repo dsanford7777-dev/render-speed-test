@@ -414,6 +414,8 @@ export class CrWorld {
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
         if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
       if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
+      // a wall that runs past both side edges is the backdrop of a close shot (the sorting table at plant 1): no corner shows
+      if (x0 < -1 && x1 > 1) continue;
       if (behind || (x0 < -1 && x1 > -0.995) || (x1 > 1 && x0 < 0.995)) out.push(`${b.name}: cut by the frame edge (a building or sign is whole or fully out)`); }
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
