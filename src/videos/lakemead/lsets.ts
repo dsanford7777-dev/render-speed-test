@@ -225,19 +225,19 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
   const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#7a6a54" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.06; g.add(fl);
   shadowAll(g); return g; };
 /** the Park Service launch of 1948: a white wooden hull with a varnished rim, a small cabin forward, a flag */
-const launch = () => { const g = hull(8.5, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmLaunch");
+const launch = () => { const g = hull(7.2, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmLaunch");
   const cab = new THREE.Group(); const wm = lam("lmCabW", () => ({ color: "#e4dfd2", flatShading: true })), rf = lam("lmCabR", () => ({ color: "#8a5a32", flatShading: true }));
-  cab.add(new THREE.Mesh(boxGeo(V(1.0, 0.7, -0.95), V(2.8, 1.75, 0.95)), wm)); cab.add(new THREE.Mesh(boxGeo(V(0.9, 1.75, -1.05), V(2.95, 1.85, 1.05)), rf));
-  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); w.position.set(1.9, 1.35, s * 0.96); w.rotation.y = s > 0 ? 0 : Math.PI; cab.add(w); }
-  const fw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); fw.position.set(0.99, 1.35, 0); fw.rotation.y = -Math.PI / 2; cab.add(fw);
-  { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), rf); wh.rotation.y = Math.PI / 2; wh.position.set(0.85, 1.05, 0.45); cab.add(wh);
-    const ax = new THREE.Mesh(boxGeo(V(0.85, 1.02, 0.42), V(1.0, 1.08, 0.48)), rf); cab.add(ax); }
+  cab.add(new THREE.Mesh(boxGeo(V(0.3, 0.7, -0.95), V(2.1, 1.75, 0.95)), wm)); cab.add(new THREE.Mesh(boxGeo(V(0.2, 1.75, -1.05), V(2.25, 1.85, 1.05)), rf));
+  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); w.position.set(1.2, 1.35, s * 0.96); w.rotation.y = s > 0 ? 0 : Math.PI; cab.add(w); }
+  const fw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.42), lam("lmCabG", () => ({ color: "#2a3a48" }))); fw.position.set(0.29, 1.35, 0); fw.rotation.y = -Math.PI / 2; cab.add(fw);
+  { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), rf); wh.rotation.y = Math.PI / 2; wh.position.set(0.15, 1.05, 0.45); cab.add(wh);
+    const ax = new THREE.Mesh(boxGeo(V(0.15, 1.02, 0.42), V(0.3, 1.08, 0.48)), rf); cab.add(ax); }
   // a bench along the starboard side and a life ring hung on the cabin's side: it reads as a boat from on board (Lake Mead
   // review 3: the arm shot's background was blank brown planes)
-  g.add(new THREE.Mesh(boxGeo(V(-3.3, 0.06, 0.78), V(0.6, 0.44, 1.22)), lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true }))));
+  g.add(new THREE.Mesh(boxGeo(V(-2.9, 0.06, 0.78), V(-0.15, 0.44, 1.22)), lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true }))));
   { const lr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.085, 10, 24), lam("lmLifeR", () => ({ color: "#f2efe6" }))); lr.add(ring);
     for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
-    lr.position.set(1.8, 1.15, -0.99); cab.add(lr); }
+    lr.position.set(1.1, 1.15, -0.99); cab.add(lr); }
   shadowAll(cab); g.add(cab); return g; };
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
 const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "lmSonarB");
