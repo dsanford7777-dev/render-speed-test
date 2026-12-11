@@ -570,5 +570,43 @@
       ]
     ],
     "strip": "THEN GPT WENT 96 YARDS"
+  },
+  "BufGrocer": {
+    "theme": "town",
+    "kicker": "AI TOWN · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "GROCER",
+        "y"
+      ]
+    ],
+    "strip": "STARVED NEXT TO 50 MEALS",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "BufTeacher": {
+    "theme": "town",
+    "kicker": "AI TOWN · GEMINI",
+    "lines": [
+      [
+        "GEMINI'S",
+        "w"
+      ],
+      [
+        "TEACHER",
+        "y"
+      ]
+    ],
+    "strip": "ARRESTED 3 TIMES FOR FOOD",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
