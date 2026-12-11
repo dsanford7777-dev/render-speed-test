@@ -114,7 +114,7 @@ const skyCyl = (G: THREE.Object3D, tex: THREE.Texture, top: string, x: number, z
   lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
 
 /** places shrubs and pebbles keep clear of: the road, the spot, the park sign, the cameras' near ground (x, z, radius) */
-export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
+export const CLEAR: [number, number, number][] = [[WAG.x, WAG.z, 16], [-13, -15, 6], [292, -12.5, 6], [39, 14, 7], [-13, -15, 6], [WAG.x + 1, -32, 6], [WAG.x + 1, -25, 6], [WAG.x + 1, -18, 5], [WAG.x + 18, -22, 8], [WAG.x + 12, -14, 6], [MEM.x, MEM.z, 10], [PSIGN.x, PSIGN.z, 14], [-40, -6, 10], [30, -10, 10], [-18, 14, 9], [14, 22, 8], [22, -7.5, 5], [PSIGN.x - 10, PSIGN.z - 21, 6], [1, -14.5, 6]];
 const clearOf = (x: number, z: number) => Math.abs(z - roadZ(x)) > ROAD.hw + 3.5 && CLEAR.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
 
 export type DesertSet = { group: THREE.Group; skies: Record<"day" | "late" | "today", THREE.Object3D>; today: THREE.Group };
@@ -149,6 +149,11 @@ export function buildDesert(): DesertSet {
       if (rr(i * 3.7 + 11) > dens || rz < 1.0 + 0.9 * wob(x * 2.3, z)) continue;
       const s = 0.05 + 0.34 * k * k; if (s > 0.09 && (rz < ROAD.hw + 0.6 + 1.2 * wob(x, z * 1.7) || keep.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r))) continue;
       fl.push({ g: rockGeo(s, i + 7000, 0, 0.45 + 0.2 * rr(i * 2.1)), m: M4(x, floorY(x, z) - s * 0.18, z, rr(i * 1.9) * 6, 1), tint: 0.5 + 0.45 * rr(i * 9.7) }); }
+    // a denser spread of small pebbles round the spot, so the close shots under the wagon have no bare flat sand in their lower
+    // half (Clark review 2); never under the hat
+    for (let i = 0; i < 1400; i++) { const a = rr(i * 5.3 + 17) * Math.PI * 2, r = 1.2 + 5.8 * Math.sqrt(rr(i * 7.7 + 19)), x = WAG.x + Math.cos(a) * r, z = WAG.z + Math.sin(a) * r * 0.8;
+      if (Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05) < 0.45) continue; const s = 0.025 + 0.05 * rr(i * 2.3 + 23);
+      fl.push({ g: rockGeo(s, i + 52000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.1) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.1) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);
@@ -228,8 +233,8 @@ export function buildRoom(): RoomSet {
   { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
     walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
     windowAt(R, rb, WINDOWS.farm);
-    onWall(R, samplerTex(), SAMPLER.x, SAMPLER.y, 0.96, 0.6, "clSamplerM");
-    rb.add(B(ox + SAMPLER.x - 0.54, SAMPLER.y - 0.34, z1 - 0.02, ox + SAMPLER.x + 0.54, SAMPLER.y + 0.34, z1), M("clSampFr", "#4a2e1c"));
+    // no sampler (Clark review 2: its CANADA WEST repeated the caption and the CANADA, 1844 label, and the label covered it)
+    void samplerTex; void SAMPLER;
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
     // the cradle: a wooden box on two curved rockers, a patchwork quilt, the baby asleep in it
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);

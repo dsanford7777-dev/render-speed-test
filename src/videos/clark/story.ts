@@ -149,7 +149,7 @@ const drive = (s: ShotDef, f: number, x0: number, expr: Expr, c: number[], dc: n
   return { light: "day", dof: 0, focus: sp, cam, people: [d.q], rig: { p: rp, yaw: YAW, moving: true, phase: x / -1.7, reins: d.hands }, subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] };
 };
 /** the hat lying in the wagon's shade (under the bed, a little to its far side, where the sun's shadow of the bed falls) */
-const HAT = (): V3 => add(WP(), 0.25, 0.0, 0.32);
+const HAT = (): V3 => add(WP(), 0.25, 0.0, 0.05);
 /** a lateral move: the camera slides along its own right by dx over the shot, looking at the same point (no push-in) */
 const slide = (s: ShotDef, f: number, pos: V3, look: V3, dx: number, fov = 44, dy = 0): Cam => { const c0: Cam = { pos, look, fov, roll: 0 }, r = camRight(c0), u = smooth(u01(s, f)) - 0.5;
   return { pos: add(pos, r[0] * dx * u, dy * u, r[2] * dx * u), look: add(look, r[0] * dx * u * 0.6, 0, r[2] * dx * u * 0.6), fov, roll: 0 }; };
@@ -190,12 +190,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = slide(s, f, add(C, 0.05, 1.62, -3.7), add(C, 0.05, 1.33, 0.5), 0.5, 46);
     return { light: "day", dof: 0.2, focus: head(C), cam, people: [P("clark", C, "smile", 0, { heading: PI })], rig: { p: rp, yaw: YAW, moving: false, phase: 0 },
       subjects: [["Clark", head(C), 0.25]] }; },
-  // Born in Canada in 1844,: a farmhouse in Canada West: his mother kneeling at the cradle, the baby asleep in it, the HOME /
-  // CANADA WEST sampler high on the plank wall, whole above the wainscot
+  // Born in Canada in 1844,: a farmhouse in Canada West: his mother kneeling at the cradle, the baby asleep in it; the plank
+  // wall bare (no sampler: its words repeated the caption)
   born: (s, f) => { const M0 = Rm(CRADLE.x + 0.85, 0, CRADLE.z - 0.15), rim = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z - 0.1), rim2 = Rm(CRADLE.x + 0.47, 0.6, CRADLE.z + 0.12);
     const cam = slide(s, f, Rm(CRADLE.x + 0.55, 1.85, CRADLE.z - 6.3), Rm(CRADLE.x + 0.12, 0.47, CRADLE.z), 0.4, 46);
     return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
-      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2], ["the sampler", Rm(SAMPLER.x, SAMPLER.y, 3.97), 0.2]] }; },
+      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2]] }; },
   // ...he enlisted in a New York infantry regiment in 1862.: the recruiting office (its sign, the flag whole on the wall beside
   // them): the recruiting officer hands him his enlistment paper, both men's hands on it at chest height, the camera sliding
   enlist: (s, f) => { const O = Rm(-0.45, 0, 1.45), Y = Rm(0.55, 0, 1.35);
@@ -219,7 +219,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = slide(s, f, Rm(-0.75, 1.35, -2.4), Rm(-0.3, 1.3, 1.7), 0.4, 46);
     const H = held(cam, C, "discharge", 1.2);
     return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
-      roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(0.55, 2.45, ROOM.z1 - 0.06), w: 1.3 },
+      roomSign: { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(0.85, 2.45, ROOM.z1 - 0.06), w: 0.95 },
       subjects: [["Clark", head(C), 0.25], ["the discharge", H.card.p, 0.05]] }; },
   // Then, in the summer of 1915,: high on the front quarter, Clark at the reins in profile, facing the way the rig goes, the whole
   // rig on its ruts; the camera rises
@@ -229,7 +229,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   rig: (s, f) => { const st = drive(s, f, 146, "smile", [7.8, 2.2, -7.6, -0.9, -0.9, 0, 54], [0.9, 0, -0.9]); st.subjects!.push(["the wagon's bed", add(st.rig!.p, 0.5, 0.8, 0), 0.4]); return st; },
   // ...from Bakersfield toward Salt Lake City.: at a halt, Clark holding his route map up in both hands (state names only)
   map: (s, f) => { const C = gD(-30.2, roadZ(-30.2) - 1.3);
-    const cam = slide(s, f, add(C, -0.4, 1.0, -3.2), add(C, -0.05, 1.0, 0.5), 0.6, 46);
+    const cam = slide(s, f, add(C, -0.4, 1.0, -3.2), add(C, 0.13, 1.0, 0.5), 0.25, 46);
     const H = held(cam, C, "map", 0.98);
     return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the map", H.card.p, 0.08]] }; },
@@ -258,14 +258,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // hands on the rope; the horse alongside the wagon, its head at the tailboard; the whole rig in frame
   tie: (s, f) => { const w = WP(), ring = add(w, 1.3, 0.8, 0), C = gD(WAG.x + 1.75, WAG.z - 0.45), u = u01(s, f);
     const h1 = add(ring, 0.1, 0.04 + 0.04 * Math.sin(u * 9), 0), h2 = add(ring, 0.18, 0.12 - 0.03 * Math.sin(u * 9), 0.05);
-    const cam = slide(s, f, add(w, -0.6, 2.2, -15.0), add(w, -1.1, 0.95, 0), 0.5, 48);
+    const cam = slide(s, f, add(w, 12.3, 2.3, -6.0), add(w, 0.15, 0.75, 0.2), 0.2, 48);
     return { light: "day", dof: 0, focus: ring, cam, people: [P("clark", C, "firm", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: h2 } })], rig: PARKED(),
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
-  // ...wandered off, possibly looking for water.: Clark walking away from his rig toward us, looking off to the side, worried;
-  // the whole rig standing behind him
-  wander: (s, f) => { const tt = t(f - s.a), v = 0.8, w = WP(), p = gD(WAG.x - 2.0 - 0.15 * tt, WAG.z - 2.0 - v * tt);
-    const q = P("clark", p, "nervous", 0.5, { march: (tt * v) / 1.3, heading: PI });
-    const cam = slide(s, f, add(w, -7.5, 5.5, -12.5), add(w, -1.3, 0.6, 0), 0.6, 48);
+  // ...wandered off, possibly looking for water.: Clark alone on the open sand, walking away from the rig (well out of frame to
+  // the left), side on, worried, the domes beyond (Clark review 2: in front of the rig a shaft pointed at his head)
+  wander: (s, f) => { const tt = t(f - s.a), v = 0.6, p = gD(WAG.x - 7.0 - v * tt, WAG.z - 3.0), m = gD(WAG.x - 7.6, WAG.z - 3.0);
+    const q = P("clark", p, "nervous", 0.5, { side: { phase: (tt * v) / 1.4 % 1, mirror: true } });
+    const cam = slide(s, f, add(m, 0.3, 1.7, -7.0), add(m, 0.1, 0.6, 0), 2.0, 46);
     return { light: "day", dof: 0, focus: head(p), cam, people: [q], rig: PARKED(), subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under the buckboard, into its shade,: high on the rear quarter, the whole rig and the deep pool of shade
   // under its bed; the camera comes down
@@ -281,7 +281,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   found: (s, f) => { const w = WP(), u = u01(s, f), xr = -10.0 + 0.9 * (1 - smooth(u / 0.6)), walk = u < 0.6;
     const cam = slide(s, f, Ds(-12.5, 4.4, -22.0), Ds(-7.4, 0.7, 8), 0.3, 44);
     return { light: "day", dof: 0, cam, rig: PARKED(),
-      mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: 0.45, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 0.4, roadZ(xr) + 1.7), yaw: 0.45, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
+      mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: 0.45, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 1.5, roadZ(xr) + 1.4), yaw: 0.45, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
       subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
   // ...1915, several days later.: the two men on foot a little way from the wagon, side on, solemn, looking at it, their hats
   // apart; the whole rig beyond them

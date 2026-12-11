@@ -326,7 +326,7 @@ export class ClWorld {
       if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
         if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);
           const [cx, cz] = COTS[0]; boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
-        if (kind === "farm") { boxes.push(["the sampler", bx(ox + SAMPLER.x - 0.54, SAMPLER.y - 0.34, z1 - 0.05, ox + SAMPLER.x + 0.54, SAMPLER.y + 0.34, z1)]);
+        if (kind === "farm") { void SAMPLER;
           boxes.push(["the cradle", bx(ox + CRADLE.x - 0.5, 0, CRADLE.z - 0.3, ox + CRADLE.x + 0.5, 0.65, CRADLE.z + 0.3)]); }
         const fl = FLAGS[kind]; if (fl) boxes.push(["the flag", bx(ox + fl.x - 0.87, fl.top - 0.84, z1 - 0.1, ox + fl.x + 0.87, fl.top + 0.02, z1)]);
         const wx = WINDOWS[kind]; if (wx !== undefined) boxes.push(["the window", bx(ox + wx - 0.78, 1.95 - 0.98, z1 - 0.1, ox + wx + 0.78, 1.95 + 0.9, z1)]);

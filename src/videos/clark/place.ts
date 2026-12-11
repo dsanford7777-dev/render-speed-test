@@ -81,7 +81,7 @@ export const CRADLE = { x: -0.3, z: 2.3 };
 /** wall items (room-local middle x, y, width, height), measured by the framing check (whole in frame or fully out) */
 export const CHART = { x: 1.3, y: 2.0, w: 0.5, h: 0.64 };
 /** the farmhouse sampler, hung well above the wainscot rail (0.9 m) so its whole border shows (Clark review 2) */
-export const SAMPLER = { x: -0.4, y: 1.5 };
+export const SAMPLER = { x: 2.2, y: 1.5 };
 /** the flag in each office (middle x, top y; 1.5 x 0.8 m with a gilt pole 0.12 m wider each side) */
 export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 1.7, top: 3.05 } }  // the discharge office has no flag (Clark review 2: it was cut by the frame edge);
 /** the windows (middle x; 1.4 x 1.8 m at y 1.95) per dressing */
