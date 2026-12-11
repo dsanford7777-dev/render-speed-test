@@ -10,7 +10,7 @@
 | 6 | petition | 489-554 | 0:16.3-0:18.5 | moves, whip | In 1798, the city's volunteer firemen asked |
 | 7 | lawmakers | 555-635 | 0:18.5-0:21.2 | moves | the state to make them one corporation, and lawmakers named it: |
 | 8 | name | 636-703 | 0:21.2-0:23.5 | moves | The Fire Department of the City of New York. |
-| 9 | first | 704-758 | 0:23.5-0:25.3 | moves | Fire department first. City second. |
+| 9 | first | 704-758 | 0:23.5-0:25.3 | still | Fire department first. City second. |
 | 10 | worded | 759-803 | 0:25.3-0:26.8 | moves | That's just how the law worded it. |
 | 11 | race | 804-893 | 0:26.8-0:29.8 | moves, whip | The volunteer companies raced each other to fires, brawled in the street, |
 | 12 | club | 894-956 | 0:29.8-0:31.9 | still | and doubled as clubhouses for Tammany Hall. |

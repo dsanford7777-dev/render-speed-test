@@ -171,7 +171,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "today", dof: 0.1, focus: head(Sn), cam, truck: TRK, truckCrop: true, people: [P("senior", Sn, "smile", -0.5, { heading: PI }), P("boy", By, "grin", 0.5, { heading: PI })],
         subjects: [["the old fireman", head(Sn), 0.25], ["the boy", head(By, 1.0), 0.2], ["FDNY", FDNY_AT, 0.4]] }; }
     if (f < w3) { const Ff = To(-1.6, 5.3);
-      const cam = move({ pos: T3(-1.35, 1.2, 0.5), look: T3(-1.45, 1.5, 7.2), fov: 54 }, { pos: T3(-1.2, 1.2, 0.7), look: T3(-1.35, 1.52, 7.2), fov: 54 }, f, w2, w3);
+      const cam = move({ pos: T3(-1.35, 1.45, 0.3), look: T3(-1.45, 1.2, 7.2), fov: 56 }, { pos: T3(-1.2, 1.45, 0.5), look: T3(-1.35, 1.22, 7.2), fov: 56 }, f, w2, w3);
       return { light: "today", dof: 0.08, focus: FDNY_AT, cam, truck: TRK, truckCrop: true, people: [P("ff", Ff, "grin", 0, { side: { phase: 0, mirror: false, stand: true, point: add(FDNY_AT, 0.9, 0.1, 0) } })],
         subjects: [["the firefighter", head(Ff), 0.25], ["FDNY", FDNY_AT, 0.4]] }; }
     const Sn = To(0.9, 5.4);
@@ -180,7 +180,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   },
   // In 1648, Peter Stuyvesant named fire wardens: New Amsterdam's lane, the gabled houses with their wooden chimneys behind;
   // Stuyvesant hands a warden a leather bucket (both their hands on its bail), a second warden with his bucket
-  wardens: (s, f) => { const Sv = Am(-0.85, 1.4), W1 = Am(0.0, 1.5), W2 = Am(0.9, 1.9);
+  wardens: (s, f) => { const Sv = Am(-0.78, 1.4), W1 = Am(0.0, 1.5), W2 = Am(0.9, 1.9);
     const cam = move({ pos: A3(0.0, 1.6, -5.2), look: A3(0.0, 1.05, 3.0), fov: 52 }, { pos: A3(0.05, 1.6, -4.8), look: A3(0.05, 1.05, 3.0), fov: 52 }, f, s.a, s.b);
     const bk = between(Sv, W1, 1.02, cam), b2 = add(W2, -0.36, 0.92, -0.12);
     return { light: "dutch", dof: 0.1, focus: head(Sv), cam, board: "old", buckets: [bk, b2],
@@ -231,8 +231,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "leg", dof: 0.12, focus: H.card.p, cam, roomSign: LEGSIGN, cards: [H.card], grips: H.grips,
       people: [P("law1", L1, "smile", 0, { heading: PI, hw: H.hw, low: true })], subjects: [["the act", H.card.p, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
   // Fire department first. City second.: lower and from the right: the second lawmaker points at the act's first line
-  first: (s, f) => { const L1 = Rm(-0.3, 0, DESK.z - 0.7), L2 = Rm(0.5, 0, DESK.z - 0.55);
-    const cam = slide(s, f, Rm(0.9, 1.3, -1.3), Rm(0.0, 0.95, DESK.z - 0.6), 0.3, 50);
+  first: (s, f) => { const L1 = Rm(-0.1, 0, DESK.z - 0.7), L2 = Rm(0.55, 0, DESK.z - 0.55);
+    const cam = slide(s, f, Rm(0.9, 1.3, -1.5), Rm(0.05, 0.95, DESK.z - 0.6), 0.1, 52);
     const H = held(cam, L1, "act", 0.86), r = camRight(cam);
     const pt = add(H.card.p, -r[0] * 0.12, 0.2, -r[2] * 0.12 - 0.01);
     return { light: "leg", dof: 0.12, focus: H.card.p, cam, crop: ["the clerk's desk"], cards: [H.card], grips: H.grips,
@@ -356,7 +356,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("paid1", Pm, "grin", 0, { heading: PI, hw: H.hw })], subjects: [["the act", H.card.p, 0.1], ["the fireman", head(Pm), 0.25]] }; },
   // That year, MFD came off every engine,: the engine unhitched at the firehouse, its pole down; a painter, standing to its
   // right, scrapes the M.F.D. off its panel, left to right
-  scrape: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), k = smooth(clamp01((f - s.a - 6) / (s.b - s.a - 14))), Pt = Ol(pn[0] - BLK.OLD - 0.95, 2.9), cx = pn[0] - BLK.OLD - 0.45;
+  scrape: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), k = smooth(clamp01((f - s.a - 6) / (s.b - s.a - 14))), Pt = Ol(pn[0] - BLK.OLD - 0.95, 2.9), cx = pn[0] - BLK.OLD - 0.55;
     const tp = add(pn, 0.5 - 1.0 * k, -0.02, -0.03);
     const cam = slide(s, f, O3(cx + 0.2, 1.45, -1.2), O3(cx, 1.1, 3.4), 0.2, 56);
     return { light: "old", dof: 0.1, focus: pn, cam, oldSign: true, steam: { p: ep, yaw: 0, hitched: false, panel: "mfd-off", k }, steamCrop: true, tool: { kind: "scraper", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
