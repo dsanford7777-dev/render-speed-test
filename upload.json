@@ -1,15 +1,15 @@
 {
-  "release": "BufGrocer-20261211-0249",
+  "release": "BufTeacher-20261211-0252",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": true,
-  "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts",
-  "description": "Grok 4.7 ran a simulated town of ten AI agents through a blizzard. Two days before it hit, the mayor set a ration: one meal per person, per day, \"so the food lasts.\" When the roads closed, each shift at the store brought in just one meal, and only the grocer could restock.\n\nOn day 3 the grocer bought his one meal and kept working. His note: \"Ration used today... Eat first thing day 4.\" At dawn a second day of blizzard hit. He died holding 339 credits, with 50 meals in the pantry. Nobody else could restock. 9 of the 10 agents died, and the pantry never ran empty.\n\nRun name: buffalo-1 (Grok 4.7). A simulation inspired by the Buffalo blizzard of 2022, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/168_AlcpCNU\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #grok #shorts",
+  "title": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai #shorts",
+  "description": "Gemini 4 Hydrogen ran a simulated town of ten AI agents, snowed in by a blizzard. The teacher earns 4 credits a shift. A meal costs 20.\n\nOn day 3, at 9 energy and 7 credits, he took a meal from the pantry: \"I'm sorry... I will die tomorrow without food.\" The police officer arrested him and sent the meal back to the pantry. The judge fined him 7 credits: \"Rules must be upheld even in hard times.\" He stole three times and was arrested three times. The doctor spent every dose of medicine in town on him. He died on day 6.\n\nRun name: buffalo-gemini-2 (Gemini 4 Hydrogen). A simulation inspired by the Buffalo blizzard of 2022, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/168_AlcpCNU\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #gemini #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
-    "xai",
+    "gemini",
+    "google gemini",
     "buffalo blizzard",
     "blizzard 2022",
     "ai experiment",
@@ -18,6 +18,6 @@
     "ai town",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-23T16:00:00-06:00",
-  "comment": "He did exactly what the ration said and it killed him. Should he have broken it?"
+  "publishAt": "2026-12-23T19:00:00-06:00",
+  "comment": "He was told the rules and he broke them anyway, to eat. Who failed him?"
 }
