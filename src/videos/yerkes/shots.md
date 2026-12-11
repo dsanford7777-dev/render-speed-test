@@ -8,7 +8,7 @@
 | 4 | sell | 267-328 | 0:08.9-0:11.0 | moves | broker selling the city's bonds. |
 | 5 | fire | 329-396 | 0:11.0-0:13.2 | moves | Then the Great Chicago Fire set off a panic, |
 | 6 | owe | 397-449 | 0:13.2-0:15.0 | moves | and he couldn't pay the city what he owed. |
-| 7 | court | 450-514 | 0:15.0-0:17.2 | moves | He was convicted of larceny and sentenced to 33 |
+| 7 | court | 450-514 | 0:15.0-0:17.2 | still | He was convicted of larceny and sentenced to 33 |
 | 8 | gate | 515-571 | 0:17.2-0:19.1 | moves | months in Eastern State Penitentiary. |
 | 9 | pardon | 572-642 | 0:19.1-0:21.4 | moves | He walked out after seven, with a pardon. |
 | 10 | chicago | 643-724 | 0:21.4-0:24.2 | moves, whip | So he started over in Chicago, buying up street railways and |
@@ -20,11 +20,11 @@
 | 16 | district | 1036-1100 | 0:34.5-0:36.7 | moves, whip | He electrified the steam-hauled District Railway, |
 | 17 | lots | 1101-1164 | 0:36.7-0:38.8 | still | and beside the Thames he built Lots Road, |
 | 18 | big | 1165-1235 | 0:38.8-0:41.2 | moves | for a short time the biggest power station in Europe. |
-| 19 | debt | 1236-1282 | 0:41.2-0:42.8 | moves | But the borrowing piled up. |
+| 19 | debt | 1236-1282 | 0:41.2-0:42.8 | still | But the borrowing piled up. |
 | 20 | waldorf | 1283-1337 | 0:42.8-0:44.6 | moves | On December 29, 1905, |
 | 21 | died | 1338-1406 | 0:44.6-0:46.9 | moves | he died at the Waldorf-Astoria in New York. |
 | 22 | empty | 1407-1459 | 0:46.9-0:48.7 | moves | Not one of his tube lines had opened. |
-| 23 | auction | 1460-1528 | 0:48.7-0:51.0 | moves | His estate was sold off to pay his debts. |
+| 23 | auction | 1460-1528 | 0:48.7-0:51.0 | still | His estate was sold off to pay his debts. |
 | 24 | bakerloo | 1529-1584 | 0:51.0-0:52.8 | moves, whip | Ten weeks later, the Bakerloo opened. |
 | 25 | lines | 1585-1681 | 0:52.8-0:56.1 | moves | Then the Piccadilly. Then the Hampstead line, now part of the Northern. |
 | 26 | end | 1682-1824 | 0:56.1-1:00.8 | moves | Would you have trusted him with your money? |
