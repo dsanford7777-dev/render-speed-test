@@ -34,19 +34,21 @@ export const siltTex = () => ctex("lmSilt", 1024, 1024, (g, r) => {
   for (let i = 0; i < 900; i++) { const v = 90 + r() * 60 | 0; g.fillStyle = `rgba(${v},${v - 8},${v - 14},0.5)`; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 3 + r() * 4, 2 + r() * 2, r() * 3, 0, 6.3); g.fill(); }
 });
 /** the side-scan sonar's picture: the plane's shape bright on a dark amber field, its shadow behind it, the scan lines */
-export const sonarTex = () => ctex("lmSonar", 1024, 640, (g, r) => {
+export const sonarTex = () => ctex("lmSonar2", 1024, 640, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 1024, 0); gr.addColorStop(0, "#2a1606"); gr.addColorStop(0.5, "#6a3a10"); gr.addColorStop(1, "#2a1606"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 640);
   for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = `rgba(${200 + v * 55 | 0},${130 + v * 70 | 0},${40 + v * 30 | 0},${(0.08 + 0.18 * r()).toFixed(2)})`; g.fillRect(r() * 1024, r() * 640, 3, 2); }
-  g.fillStyle = "#120802"; g.fillRect(500, 0, 24, 640);
+  g.fillStyle = "#120802"; g.fillRect(470, 0, 20, 640);
   // the plane seen from above: fuselage, long wings, the tail; bright, with a dark acoustic shadow cast to the right
   const plane = (ox: number, oy: number, col: string) => { g.fillStyle = col; g.beginPath(); g.ellipse(ox, oy, 26, 230, 0, 0, 6.3); g.fill();
     g.beginPath(); g.moveTo(ox - 330, oy - 10); g.lineTo(ox + 330, oy - 10); g.lineTo(ox + 300, oy + 30); g.lineTo(ox - 300, oy + 30); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(ox - 95, oy + 190); g.lineTo(ox + 95, oy + 190); g.lineTo(ox + 85, oy + 215); g.lineTo(ox - 85, oy + 215); g.closePath(); g.fill();
     for (const ex of [-190, -100, 100, 190]) { g.beginPath(); g.ellipse(ox + ex, oy - 30, 14, 40, 0, 0, 6.3); g.fill(); } };
-  plane(270 + 40, 330, "rgba(10,4,0,0.85)");
-  plane(270, 320, "#ffd890");
+  // the plane on the right half, where the searcher's hand rests; the depth in big type on the left (Lake Mead review 4: the
+  // hand pointed at the empty half and DEPTH 280 FT was too small to read)
+  g.save(); g.translate(740, 330); g.scale(0.78, 0.78); plane(40, 10, "rgba(10,4,0,0.85)"); plane(0, 0, "#ffd890"); g.restore();
   g.strokeStyle = "rgba(255,220,150,0.25)"; g.lineWidth = 2; for (let y = 0; y < 640; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
-  g.fillStyle = "#ffe0a0"; g.font = "700 40px Montserrat, sans-serif"; g.fillText("DEPTH 280 FT", 600, 70);
+  g.fillStyle = "rgba(18,8,2,0.8)"; g.fillRect(20, 150, 440, 340);
+  g.fillStyle = "#ffe0a0"; g.textAlign = "center"; g.font = "900 118px Montserrat, sans-serif"; g.fillText("DEPTH", 240, 295); g.fillText("280 FT", 240, 445);
 });
 /** the altimeter's face: black dial, a white bezel ring painted on (one piece, always round), 0-9 round it with fine ticks, a
  *  window with the pressure setting, ALT / 100 FEET; the hands are separate meshes (an arrow-tipped long hand, a short wide one) */

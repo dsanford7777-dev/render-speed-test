@@ -251,6 +251,15 @@ const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "l
   // a big screen (Lake Mead review: a small screen between two heads did not read)
   const scr = new THREE.Mesh(boxGeo(V(0.12, 0.95, -0.62), V(0.3, 1.77, 0.62)), lam("lmScrB", () => ({ color: "#2a2c30", flatShading: true }))); g.add(scr);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.72), new THREE.MeshBasicMaterial({ map: sonarTex(), fog: true })); face.position.set(0.115, 1.36, 0); face.rotation.y = -Math.PI / 2; g.add(face);
+  // the side-scan towfish (a yellow torpedo with fins) and its coiled cable on the deck aft (Lake Mead review 4: a blank deck
+  // filled the lower third)
+  { const fm = lam("lmFish", () => ({ color: "#e8b828", flatShading: true })); const fish = new THREE.Group();
+    const bod = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.2, 14), fm); bod.rotation.z = Math.PI / 2; fish.add(bod);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), fm); nose.position.x = 0.6; fish.add(nose);
+    for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const fin = new THREE.Mesh(boxGeo(V(-0.6, 0, -0.012), V(-0.35, 0.26, 0.012)), fm); fin.rotation.x = a; fish.add(fin); }
+    fish.position.set(-1.55, 0.2, -0.4); fish.rotation.y = 0.15; g.add(fish);
+    const cm = lam("lmCable", () => ({ color: "#2a2a2c" }));
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.3 - k * 0.04, 0.03, 8, 28), cm); c.rotation.x = Math.PI / 2; c.position.set(-1.75, 0.09 + k * 0.05, 0.45); g.add(c); } }
   shadowAll(g); face.castShadow = false; return g; };
 
 // =====================================================================================================================

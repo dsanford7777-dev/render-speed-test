@@ -370,7 +370,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // straight above, the sling read as a tray and the deck as blank brown planes)
     return { light: "late", dof: 0.3, focus: add(R, 0, 0.7, 0), launch: { p: lp, yaw: Math.PI / 2 },
       people: [P("rico", R, "smile", 0, { mode: "sit", seated: true, onBoard: true, noCast: true, sling: "#f4f1ea", bandage: "l" })],
-      cam: mv(s, f, { pos: lw(lp, -0.6, 1.95, -1.0), look: lw(lp, -1.35, 1.06, 0.95), fov: 60, roll: 0.02 }, { pos: lw(lp, -0.62, 1.93, -0.96), look: lw(lp, -1.35, 1.06, 0.95), fov: 60, roll: -0.01 }),
+      cam: mv(s, f, { pos: lw(lp, -0.75, 2.05, -1.15), look: lw(lp, -1.3, 0.72, 0.85), fov: 68, roll: 0.02 }, { pos: lw(lp, -0.77, 2.03, -1.11), look: lw(lp, -1.3, 0.72, 0.85), fov: 68, roll: -0.01 }),
       subjects: [["Rico", add(R, 0, 0.72, 0), 0.25]] }; },
   // Then it was gone for over 50 years.: the fin's tip slipping under, rings spreading on the calm water
   gone: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -6.5 - 8 * u, -0.45, 0.05, { engines: TORN, prop: 0 });
@@ -378,10 +378,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: Lk(PX + 28, 6, STOP_Z - 40), look: Lk(PX, 0.6, STOP_Z - 11), fov: 46, roll: 0.03 }, { pos: Lk(PX + 26, 5.4, STOP_Z - 37), look: Lk(PX, 0.6, STOP_Z - 11), fov: 46, roll: -0.02 }),
       subjects: [["where it went down", Lk(PX, 0.1, STOP_Z - 10), 3]] }; },
   // In 2001, a private team searching with sonar found it...: the team's boat, two of them at the screen, the plane's shape on it
-  sonar: (s, f) => { const OP = sb(-0.4, 0.06, 0.74), O2 = sb(-0.4, 0.06, -0.74), SC = sb(0.11, 1.36, 0);
+  sonar: (s, f) => { const OP = sb(-0.12, 0.06, 0.86), O2 = sb(-0.5, 0.06, -0.9), SC = sb(0.11, 1.36, 0);
     return { light: "lake", level: -3, dof: 0.3, focus: SC, sonar: { p: SB, yaw: 0 },
-      people: [P("sonar1", OP, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, point: add(SC, -0.05, -0.05, 0.4) } }), P("sonar2", O2, "smile", 1, { onBoard: true, noCast: true /* its shadow read as a third person (Lake Mead review 2) */ })],
-      cam: mv(s, f, { pos: sb(-5.4, 2.0, -0.7), look: sb(-0.2, 1.15, 0.5), fov: 61, roll: 0.03 }, { pos: sb(-5.3, 1.98, -0.7), look: sb(-0.2, 1.15, 0.5), fov: 61, roll: -0.02 }), // both searchers left of the Like/Share column (Lake Mead review 3)
+      people: [P("sonar1", OP, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(SC, -0.05, 0, 0.24) } }), P("sonar2", O2, "smile", 1, { onBoard: true, noCast: true /* its shadow read as a third person (Lake Mead review 2) */ })],
+      cam: mv(s, f, { pos: sb(-4.7, 1.6, -0.2), look: sb(-0.2, 0.95, 0.12), fov: 66, roll: 0.03 }, { pos: sb(-4.6, 1.58, -0.2), look: sb(-0.2, 0.95, 0.12), fov: 66, roll: -0.02 }), // both searchers left of the Like/Share column (Lake Mead review 3)
       subjects: [["the sonar screen", SC, 0.2], ["the searcher", head(OP), 0.25], ["the second searcher", head(O2), 0.25]] }; },
   // ...almost in one piece, about 280 feet down.: 2001, in the dark water, from high off its nose: the whole plane on the bed,
   // its tall fin still standing
