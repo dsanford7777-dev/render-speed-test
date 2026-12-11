@@ -338,6 +338,20 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A dig starts with the blade already in the soil (the dig cycle from about 0.4), so the first frame is never a spade standing upright beside the digger like a cane.
 - (new) A park ranger has his hand on the sign's screen-left corner, the sign whole with a margin; at the fee booth one thing crosses the counter at a time (the money, then the ticket), each with both people's hands on it.
 
+**Crater review 4 (Dec 11: 44 faults)**
+- (new) Ground texture is per-pixel, never geometry: soft furrow stripes and mottling in the ground shader (`FURROWGLSL`); no ridge meshes, clods, mounds or heaps that read as hard blotches, and no pale round gravel mounds (they read as clouds on the ground).
+- (new) Card shadows are off everywhere (`caster.visible = false` in `crater/world.ts`), day scenes included.
+- (new) Three pictures in the first 3 s by a whip inside the hook (as Clark); a second named thing in a shot gets its own picture by a whip inside the shot (the rival plant in the fire, with a name pill).
+- (new) A pointing arm reaches about 0.4 m: if the thing pointed at is farther, the gesture is hands on the prop instead (a ledger held between two men, a stone in each man's fingers), never an arm ending in the air or on a head.
+- (new) A hat brim is level on the head (`levelBrim` outfit flag in `bridge/toon.ts`).
+- (new) A name pill's tail is long enough to touch the head it names (`tailPx`), centred over it.
+- (new) Board, sign and wall lettering is about 100 px tall on screen or it is left off (fire signs off while burning, plant boards off in wide shots, the cork board replaced by one big lettered sign).
+- (new) Documents match the deal: a 1906 private sale is a plain DEED (no state name) handed across while the money goes the other way, two separate things in four hands.
+- (new) A town is several buildings (store, hotel, bank); crates are plank boxes; a burning roof is dark; a building burnt in one shot is shown burnt (ruins, the stack standing) in every later shot, from a new setup.
+- (new) Watchers stand side by side facing what they watch; no flames on machines with nothing burning; a flywheel is a solid disc.
+- (new) A dug spade is in the soil of a dark dug hole (`holes`) from the first frame, the shaft leaning; size words get a size cue (the 40-carat stone big in two hands).
+- (new) No dead lower half (an empty desk); a shot whose line names a place shows that place (the mine behind the bribe); a woman digging wears a jacket and trousers, not a long one-colour dress; the end-shot farmer stands above the last captions, then under the end card.
+
 **Clark review 1 (Dec 10: 27 faults)**
 - (new) Three pictures in the first 3 s without breaking the 45-frame minimum: one opening shot whose picture changes on whips at the caption-group starts inside it (`whipAt` in `clark/story.ts`: bandaged hand, fever cot, flag; 37/21/27 frames).
 - (new) A death story never shows the dead man: the wagon's deep shade with his hat lying in it; "crawled under" is a POV from under the bed; the finders are two riders looking at the wagon from a distance, solemn, then on foot beside it.
