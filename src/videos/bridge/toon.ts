@@ -713,6 +713,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.stroke(R([[hx - 0.15 * wb, yb - hd + 4 * u], [hx - 0.45 * wb, yb - 0.4 * hd]]), 2.4 * u, "#e8ecf2");
     const deg = (a * 180) / Math.PI, [bx, by] = R([[hx, yb + 2 * u]])[0];
     p.ell(bx, by, side ? 0.66 * W : 0.72 * W, 0.075 * HH, shade(col, 0.78), ow, 0, 360, deg);
+  } else if (o.hat === "grenadier") {
+    // the tall brass-fronted cap of an 18th-century grenadier or fusilier (the garrison at Trenton, Washington's Crossing
+    // episode, Dec 2026): a pointed brass plate (colour = o.cap), a cloth band round its base (o.band), a white tuft on top
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.24 * HH, wb = 0.34 * W, ht = 0.8 * HH, col = o.cap ?? "#c9a23a", bandC = o.band ?? "#27304e";
+    const body = R([[hx - wb, yb + 2 * u], [hx - wb * 0.92, yb - 0.45 * ht], [hx, yb - ht], [hx + wb * 0.92, yb - 0.45 * ht], [hx + wb, yb + 2 * u]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(body, () => { p.band(R([[hx - wb - 4 * u, yb - 0.05 * HH], [hx + wb + 4 * u, yb - 0.05 * HH]]), bandC, 0.13 * HH, 0.8 * u); });
+    p.poly(body, null, ow);
+    const [kx, ky] = R([[hx, yb - ht - 5 * u]])[0]; p.ell(kx, ky, 7 * u, 7 * u, "#e8e2d0", 1.6 * u);
   } else if (o.hat === "mitre") {
     // a bishop's mitre (the Pope): tall white peak, gold bands down the middle and round the base (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.22 * HH, wb = 0.36 * W, ht = 0.95 * HH, col = o.cap ?? "#f4f0e6", gold = "#e0b440";

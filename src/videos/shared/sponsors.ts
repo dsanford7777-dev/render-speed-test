@@ -22,7 +22,7 @@ export type Sponsor = {
   tagline: string;       // shown under the logo
   url: string[];         // the address as shown on the card, one entry per line
   qrUrl: string;         // where the QR code goes (scripts/sponsor_qr.py)
-  link: string;          // the plain link for descriptions and the pinned comment
+  link: string;          // the plain link; descriptions and posts use sponsorLink(id, platform) (tagged ?ref=)
   logo: string;          // staticFile path
   logoW: number;         // logo box on the card, px (portrait 1080 wide)
   logoH: number;
@@ -87,6 +87,15 @@ export const SPONSORS: Record<SponsorId, Sponsor> = {
  *  in PRODUCTION.md ("Sponsor spots"). */
 export const ROTATION: SponsorId[] = ["axon", "healthcareready", "fourpines"];
 
+/** Link tracking (Daniel, Dec 11 2026): every written plug link names its platform. yt = YouTube description and
+ *  comment, fb = Facebook post, ig = Instagram bio link (captions aren't clickable). The video itself shows and says
+ *  the plain address. e.g. https://axonlearningco.com/?ref=yt, https://axonlearningco.com/healthcareready?ref=fb */
+export type RefPlatform = "yt" | "fb" | "ig";
+export const sponsorLink = (id: SponsorId, platform: RefPlatform) => {
+  const l = SPONSORS[id].link;
+  return `${l.split("/").length > 3 ? l : l + "/"}?ref=${platform}`;
+};
+
 /** Description and pinned-comment text (links aren't clickable on Shorts, but the address still shows). */
-export const sponsorText = (id: SponsorId) =>
-  `This episode is brought to you by ${SPONSORS[id].name}: ${SPONSORS[id].link}`;
+export const sponsorText = (id: SponsorId, platform: RefPlatform = "yt") =>
+  `This episode is brought to you by ${SPONSORS[id].name}: ${sponsorLink(id, platform)}`;

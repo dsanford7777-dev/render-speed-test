@@ -60,6 +60,8 @@ import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
+import { CrossingPreview, CROSSING_PREVIEW_FRAMES } from "./videos/crossing/Preview";
+import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CROSSCLAUDE_FRAMES } from "./videos/crossing/Crossing";
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
 import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
 import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
@@ -166,6 +168,10 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
+const CrossingPreviewPadded = padded(CrossingPreview);
+const CrossingPadded = padded(Crossing);
+const CrossGrokPadded = padded(CrossGrok);
+const CrossClaudePadded = padded(CrossClaude);
 const DreamPadded = padded(Dream);
 const DreamLeadPadded = padded(DreamLead);
 const DreamWallPadded = padded(DreamWall);
@@ -322,7 +328,15 @@ export const Root: React.FC = () => (<>
   <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
-  <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CrossingPreview" component={CrossingPreview} durationInFrames={CROSSING_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Crossing" component={Crossing} durationInFrames={CROSSING_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossingPadded" component={CrossingPadded} durationInFrames={CROSSING_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossGrok" component={CrossGrok} durationInFrames={CROSSGROK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossGrokPadded" component={CrossGrokPadded} durationInFrames={CROSSGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossClaude" component={CrossClaude} durationInFrames={CROSSCLAUDE_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="CrossClaudePadded" component={CrossClaudePadded} durationInFrames={CROSSCLAUDE_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="CrossingPreviewPadded" component={CrossingPreviewPadded} durationInFrames={CROSSING_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
+      <Composition id="FootballPreview" component={FootballPreview} durationInFrames={FOOTBALL_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="FootballPreviewPadded" component={FootballPreviewPadded} durationInFrames={FOOTBALL_PREVIEW_FRAMES + PAD} fps={30} width={1080} height={1920} />
       <Composition id="Dream" component={Dream} durationInFrames={DREAM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="DreamPadded" component={DreamPadded} durationInFrames={DREAM_FRAMES + PAD} fps={30} width={1080} height={1920} />
