@@ -110,5 +110,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "F-dOed2aYVc",
+    "release": "Swap-20261211-0431",
+    "asset": "Swap.mp4",
+    "publishAt": "2026-12-17T16:00:00Z",
+    "title": "We Swapped 6 Teams Into New Conferences. 4 AIs Called Every Game. #ai #shorts",
+    "caption": "We Swapped 6 Teams Into New Conferences. 4 AIs Called Every Game. #ai\n\nWhat if Alabama played in the Pac-12? What if Georgia played Utah's Big 12 schedule? We made three conference trades and asked four AI models to call every game.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
