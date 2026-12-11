@@ -68,6 +68,11 @@ says "convicted of larceny", the verdict.
 | UNDERGROUND ELECTRIC / RAILWAYS OF LONDON (the office's sign) | verified | 12 (Grace's Guide: UERL established 1902) |
 | WALDORF-ASTORIA (the name over the hotel's entrance) | verified | 17 |
 | AUCTION / TODAY (the auction room's sign) | verified | 19 |
+| december 1906 | verified | 21 (under PICCADILLY in the lines shot; https://en.wikipedia.org/wiki/Piccadilly_line : opened 15 December 1906) |
+| june 1907 | verified | 22 (under HAMPSTEAD in the lines shot; LTM: June 1907; Wikipedia Northern line: CCE&HR opened 22 June 1907) |
+| UNDERGROUND (the roundel in the opening; generic, the later house sign) | verified | 1 |
+| DEED / STREET RAILWAY (the paper he takes in Chicago and hands over when he sells; generic) | verified | 9, 11 |
+| WALDORF-ASTORIA / NEW YORK (in-world sign in the empty hotel room) | verified | 17 |
 | BAKER STREET (platform boards; a station of the Baker Street & Waterloo, opened 10 March 1906) | verified | 20 |
 | PICCADILLY CIRCUS (platform boards; a station of the Piccadilly line, opened December 1906) | verified | 21 |
 | HAMPSTEAD (platform boards; a station of the Hampstead tube, opened June 1907) | verified | 22 |

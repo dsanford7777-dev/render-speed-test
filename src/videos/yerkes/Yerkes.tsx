@@ -23,7 +23,7 @@ const Overlays: React.FC = () => {
         // fit every label inside the 1080 px width (stamps carry a border and padding, calls a thick outline)
         // stamps slam in from 1.4x, so they are sized to stay inside the frame even at the start of the slam
         const fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
-        const sc = i.kind === "stamp" ? 1.4 - 0.4 * u + (d >= 4 && d < 8 ? 0.04 * Math.sin((d - 4) * 1.6) : 0) : 0.3 + 0.7 * u + 0.14 * Math.sin(Math.min(1, d / 9) * Math.PI);
+        const sc = i.kind === "stamp" ? 1.4 - 0.4 * u + (d >= 4 && d < 8 ? 0.04 * Math.sin((d - 4) * 1.6) : 0) : i.noPop ? 1 : 0.3 + 0.7 * u + 0.14 * Math.sin(Math.min(1, d / 9) * Math.PI);
         const base: React.CSSProperties = {
           position: "absolute", left: `${i.x ?? 50}%`, top: `${i.y}%`, transform: `translate(-50%, -50%) rotate(${i.rot ?? 0}deg) scale(${sc})`,
           fontFamily, fontWeight: 900, textAlign: "center", whiteSpace: "nowrap", opacity: i.kind === "stamp" ? Math.min(1, 0.4 + 0.6 * u) : 1,
@@ -57,7 +57,7 @@ export const Yerkes: React.FC = () => {
       <Captions />
       {/* a quiet subscribe card (the Short ends weeks after a death and his debts): no slap, no SMACK!, no mascot; opaque from its
           first frame, held to the last, high above the guard */}
-      <SubscribeTag total={TOTAL} top={27} cardScale={0.82} tail={0} len={100} hold mascot={false} solid quiet />
+      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} popIn solid quiet />
       {voice ? <Audio src={staticFile("yerkes/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

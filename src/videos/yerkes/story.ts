@@ -146,7 +146,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const cam = move({ pos: Pf(1.75, 21.6), look: Pf(0.7, 34) }, { pos: Pf(1.65, 22.0), look: Pf(0.65, 34) }, f, 0, 43);
       const c2: Cam = { pos: add(cam.pos, 0, 1.45, 0), look: add(cam.look, 0, 1.95, 0), fov: 52, roll: 0 };
       return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
-        subjects: [["the roundel", Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), 0.3], ["the train", Tb(STA.x - 0.2, 2.0, 30), 0.6], ["a passenger", head(P1), 0.25]] }; }
+        subjects: [["the roundel", Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), 0.3], ["the train", Tb(STA.x - 0.6, 2.0, 40), 0.6], ["a passenger", head(P1), 0.25]] }; }
     if (f < HOOK_WHIPS[1]) { const C = Lt(2, 2.2);
       const cam = move({ pos: add(C, 0.3, 1.5, -3.3), look: add(C, 0.1, 1.2, 0), fov: 46 }, { pos: add(C, -0.1, 1.5, -3.3), look: add(C, 0.0, 1.2, 0), fov: 46 }, f, 44, 104);
       const H = held(cam, C, "money", 1.08);
@@ -231,8 +231,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // When Chicago turned against him, he sold out: (fault 11) protesters under the elevated, one holding the placard up high
   // on its pole; in front, Yerkes hands the deed to the buyer, then takes the money
   protest: (s, f) => { const u = u01(s, f), first = u < 0.5;
-    const Y = Ch(-19.4, 0.9), Bu = Ch(-20.45, 1.0), A1 = Ch(-21.15, 3.4), A2 = Ch(-22.0, 4.0), A3 = Ch(-20.3, 4.4);
-    const cam = slide(s, f, St(BLK.CHI - 20.4, 1.6, -4.8), St(BLK.CHI - 20.45, 1.3, 3.0), 0.25, 52);
+    const Y = Ch(-19.4, 0.9), Bu = Ch(-20.45, 1.0), A1 = Ch(-20.1, 3.4), A2 = Ch(-18.0, 4.6), A3 = Ch(-21.55, 4.8);
+    const cam = slide(s, f, St(BLK.CHI - 19.95, 1.6, -5.4), St(BLK.CHI - 20.0, 1.3, 3.0), 0.1, 54);
     const X = first ? swap(cam, Y, Bu, "deed", 1.18, 0.85) : swap(cam, Bu, Y, "money", 1.15, 1.0);
     const r = camRight(cam), pc = add(A1, r[0] * 0.3, 2.42, -0.25), h1 = add(pc, 0, -0.66, 0.02), h2 = add(pc, 0, -0.96, 0.02);
     return { light: "chicago", dof: 0.08, focus: head(Y), cam, people: [P("yerkes", Y, "smile", -0.4, { hw: [first ? X.a : X.b], heading: PI }), P("buyer", Bu, "smile", 0.4, { hw: [first ? X.b : X.a], heading: PI }),
@@ -255,7 +255,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Baker Street and Waterloo, / Piccadilly, / Hampstead.: (fault 14) the dig going again under him: Yerkes at the shield with a
   // navvy holding his lamp up; the camera ahead of the tip wagon (no slab in front); the line pills all one size
   schemes: (s, f) => { const N1 = Tb(TUN.x + 0.45, 0, TUN.face - 1.5), Y = Tb(TUN.x - 0.42, 0, TUN.face - 1.7), lampP: V3 = add(N1, -0.28, 1.28, -0.25);
-    const cam = move({ pos: Tb(TUN.x + 0.12, 1.45, TUN.face - 4.4), look: Tb(TUN.x, 1.45, TUN.face) }, { pos: Tb(TUN.x - 0.05, 1.45, TUN.face - 4.2), look: Tb(TUN.x, 1.45, TUN.face) }, f, s.a, s.b);
+    const cam = move({ pos: Tb(TUN.x + 0.05, 1.45, TUN.face - 5.6), look: Tb(TUN.x + 0.02, 1.3, TUN.face) }, { pos: Tb(TUN.x - 0.08, 1.45, TUN.face - 5.4), look: Tb(TUN.x + 0.02, 1.3, TUN.face) }, f, s.a, s.b);
     cam.fov = 60;
     return { light: "dig", dof: 0.08, focus: head(Y), cam, lamp: lampP, people: [P("navvy1", N1, "smile", -0.3, { heading: PI, hw: [add(lampP, 0, 0.2, 0)] }), P("yerkes", Y, "smile", 0.3, { heading: PI })],
       subjects: [["Yerkes", head(Y), 0.25], ["a navvy", head(N1), 0.25], ["the lamp", add(lampP, 0, 0.1, 0), 0.05], ["the shield", Tb(TUN.x, 2.6, TUN.face - 0.2), 0.5]] }; },
@@ -285,7 +285,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But the borrowing piled up.: (fault 18) the London office: the table and its growing piles of papers high in the frame,
   // Yerkes at the table's end with his hand on the nearest pile (it rises with it), worried
   debt: (s, f) => { const u = u01(s, f), st = 0.15 + 0.85 * smooth(u * 1.2), C = Rm(TABLE.x - 1.12, 0, TABLE.z - 0.05), top = TABLE.y + 0.02 + st * 0.22;
-    const cam = slide(s, f, Rm(-0.42, 1.5, -2.6), Rm(-0.42, 1.12, TABLE.z), 0.12, 52);
+    const cam = slide(s, f, Rm(-0.62, 1.5, -2.6), Rm(-0.62, 1.12, TABLE.z), 0.12, 52);
     return { light: "office", dof: 0.12, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: st, people: [P("yerkes", C, "nervous", -0.4, { heading: PI, hw: [Rm(TABLE.x - 0.58, top, TABLE.z - 0.08)] })],
       roomSign: ROOMSIGN("UNDERGROUND ELECTRIC", "RAILWAYS OF LONDON", 0.2, 2.35, 1.3),
       subjects: [["Yerkes", head(C), 0.25], ["the papers", Rm(TABLE.x, TABLE.y + 0.25, TABLE.z), 0.2]] }; },
@@ -343,8 +343,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Would you have trusted him with your money?: (fault 23) Yerkes himself, right of centre, a friendly face, on the embankment in
   // daylight (bright sky behind, nothing dark), the mascot left of centre under the quiet card
   end: (s, f) => { const C = Lt(-14.4, 1.4), T0 = TOTAL - 100 - 6;
-    const hold: Cam = { pos: add(C, 0.75, 1.75, -5.6), look: add(C, 0.75, 1.42, 0), fov: 46, roll: 0 };
-    const hi: Cam = { ...hold, look: add(C, 0.75, 0.75, 0) };
+    const hold: Cam = { pos: add(C, 0.5, 1.75, -5.6), look: add(C, 0.5, 1.42, 0), fov: 46, roll: 0 };
+    const hi: Cam = { ...hold, look: add(C, 0.5, 0.75, 0) };
     const cam = f < T0 ? move({ ...hi, pos: add(hi.pos, 0.25, 0.05, -0.2) }, hi, f, s.a, s.a + 30) : move(hi, hold, f, T0, T0 + 14);
     return { light: "london", dof: 0.2, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI })], subjects: [["Yerkes", head(C), 0.25]] }; },
 };
@@ -361,7 +361,7 @@ export const whipAt = (s: ShotDef, f: number) => { const inner = s.g === "hook" 
   return Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0, ...inner.map((w) => Math.max(0, 1 - Math.abs(f - (w + 1)) / 3)), 0); };
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
-export type Item = { tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
+export type Item = { noPop?: boolean; tail?: boolean; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
 const B = (g: string) => SHOTS.find((x) => x.g === g)!.b;
 const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2f2a3a", RED = "#c0402a";
@@ -375,11 +375,14 @@ export const ITEMS = (): Item[] => ([
   { key: "loop", kind: "pill", text: "THE UNION LOOP", sub: "chicago, 1897", f0: W(6, "elevated"), f1: B("loop"), y: 21, size: 76 },
   { key: "1900", kind: "stamp", text: "1900", f0: S("tunnel"), f1: B("tunnel"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "bsw", kind: "pill", text: "BAKER STREET & WATERLOO", f0: S("schemes"), f1: W(8, "piccadilly,"), y: 21, size: 62 },
-  { key: "picc", kind: "pill", text: "PICCADILLY", f0: W(8, "piccadilly,"), f1: W(8, "hampstead."), y: 21, size: 76 },
-  { key: "hamp", kind: "pill", text: "HAMPSTEAD", f0: W(8, "hampstead."), f1: B("schemes"), y: 21, size: 76 },
+  { key: "picc", kind: "pill", text: "PICCADILLY", f0: W(8, "piccadilly,"), f1: W(8, "hampstead."), y: 21, size: 76, noPop: true },
+  { key: "hamp", kind: "pill", text: "HAMPSTEAD", f0: W(8, "hampstead."), f1: B("schemes"), y: 21, size: 76, noPop: true },
   { key: "lots", kind: "pill", text: "LOTS ROAD", sub: "power station", f0: W(9, "lots"), f1: B("lots"), y: 21, size: 80 },
   { key: "died", kind: "stamp", text: "DEC. 29, 1905", f0: S("waldorf"), f1: B("waldorf"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "1906", kind: "stamp", text: "MARCH 1906", f0: W(14, "bakerloo"), f1: B("bakerloo"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
+  // (Yerkes review 1, fault 22) each line named over its own picture: the Piccadilly opened 15 Dec 1906, the Hampstead tube 22 June 1907
+  { key: "picc2", kind: "pill", text: "PICCADILLY", sub: "december 1906", f0: S("lines"), f1: snap(W(14, "hampstead") - 10), y: 21, size: 76 },
+  { key: "hamp2", kind: "pill", text: "HAMPSTEAD", sub: "june 1907", f0: snap(W(14, "hampstead") - 10), f1: B("lines"), y: 21, size: 76 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
