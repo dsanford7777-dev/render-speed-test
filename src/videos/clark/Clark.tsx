@@ -59,7 +59,7 @@ export const Clark: React.FC = () => {
       {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin; opaque from its first frame, held
           to the last (Crater review 2). Clark recheck 3: no mascot at all (his smile read as a grin at a man's memorial), and the
           card sits high in the sky, well clear of the memorial's cross (it had rested on it) */}
-      <SubscribeTag total={TOTAL} top={28.5} cardScale={0.82} tail={0} len={100} hold mascot={false} solid quiet />
+      <SubscribeTag total={TOTAL} top={27} cardScale={0.82} tail={0} len={100} hold mascot={false} solid quiet />
       {voice ? <Audio src={staticFile("clark/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

@@ -191,7 +191,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   empty: (s, f) => { const hat = HAT(), c0 = (s.a + s.b) / 2, gs = GROUP_STARTS.filter((g) => g > s.a + 40 && g < s.b - 40), mid = gs.length ? gs.reduce((b, g) => (Math.abs(g - c0) < Math.abs(b - c0) ? g : b)) : Math.round(c0);
     const cam = f < mid ? slide({ ...s, b: mid }, f, add(hat, -0.1, 0.36, -2.5), add(hat, -0.1, 0.02, 0), 0.25, 40, 0.04)
       : slide({ ...s, a: mid }, f, add(hat, -1.15, 0.62, -2.7), add(hat, 0.0, 0.03, 0), 0.2, 30, 0.05);
-    return { light: "day", dof: 0.06, focus: hat, cam, rig: PARKED(), hats: [{ p: hat, yaw: 0.4, tilt: 0.0 }], subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
+    return { light: "day", dof: 0.06, focus: hat, cam, rig: PARKED(), rigCrop: true, hats: [{ p: hat, yaw: 0.4, tilt: 0.0 }], subjects: [["his hat in the shade", add(hat, 0, 0.08, 0), 0.15]] }; },
   // His name was John J. Clark.: Clark, about seventy, front on, a calm friendly face; his rig stands well out of frame to the
   // right (Clark review 2: the horse was cut by the edge)
   name: (s, f) => { const rp = rigOn(15.5), C = gD(20 + 0.6, roadZ(20) - 1.45);
@@ -218,10 +218,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ward: (s, f) => { const [cx] = COTS[0], C = COTC();
     // (Clark recheck 3: straight on to the cot's long side it repeated the opening's fever-cot picture) high on the cot's foot
     // quarter, looking down across it diagonally: the cot runs away into the corner, the window beside him, a new picture
-    const cam = slide(s, f, Rm(cx - 3.3, 2.5, -0.3), Rm(cx + 0.3, 0.8, 3.3), 0.35, 44);
+    const cam = slide(s, f, Rm(cx - 2.1, 2.5, -1.9), Rm(cx - 0.4, 0.8, 3.3), 0.25, 50);
     return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4),
       people: [P("soldier", C, "nervous", -0.2, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
-      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.55, 2.55, ROOM.z1 - 0.06), w: 1.5 },
+      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.45, 2.2, ROOM.z1 - 0.06), w: 1.3 },
       subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["his sling", add(C, -0.1, 0.55, -0.1), 0.1]] }; },
   // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag whole): Clark in uniform with a
   // sergeant's gold chevrons on each sleeve, holding up his discharge in both hands, glad
@@ -257,7 +257,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // rocks, the rig on its two ruts
   // (Clark recheck 3: a high rear quarter repeated shots 08 and 09) low on the ground ahead of the rig, its front quarter: the
   // horse and the rig come on toward us and pass to the right, the red rocks towering behind
-  trail: (s, f) => drive(s, f, 228, "firm", [-12.5, 0.1, -8.5, -1.3, -0.55, 0, 40], [0, 0, 1.2]),
+  trail: (s, f) => drive(s, f, 228, "firm", [-14.0, 0.2, -9.5, -1.9, -0.55, 0, 40], [0, 0, 1.2]),
   // ...pass 100 degrees.: low from the far side of the road, the whole rig crossing the hot flat right to left, the heat on it
   // (Clark review 2: tight on him, the horse was always cut by the edge)
   heat: (s, f) => drive(s, f, 40, "firm", [1.2, 0.5, 16.0, -0.25, -0.07, 0, 44], [0, 0.6, 0]),
@@ -343,7 +343,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // no mascot (Clark recheck 3); the card high in the sky above, clear of the cross
   end: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 0.85, MEM.z - 0.8), u = u01(s, f);
     const tl = smooth((f - 1754) / 18);  // tilts down as the card pops in (1771), so the card never covers him
-    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 1.05 * tl, 0), fov: 46, roll: 0 };
+    const cam: Cam = { pos: add(m, 1.0 - 0.3 * u, 2.6, -6.6), look: add(m, -0.4, 0.75 + 0.88 * tl, 0), fov: 46, roll: 0 };
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.05, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.3, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the visitor", head(V0), 0.25], ["the memorial", add(m, 0, 1.4, 0), 0.4]] }; },
