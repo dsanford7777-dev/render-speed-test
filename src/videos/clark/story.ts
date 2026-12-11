@@ -155,14 +155,15 @@ const slide = (s: ShotDef, f: number, pos: V3, look: V3, dx: number, fov = 44, d
   return { pos: add(pos, r[0] * dx * u, dy * u, r[2] * dx * u), look: add(look, r[0] * dx * u * 0.6, 0, r[2] * dx * u * 0.6), fov, roll: 0 }; };
 /** the opening's young soldier on his cot's front edge (the cot runs along the back wall) */
 const COTC = (): V3 => { const [cx, cz] = COTS[0]; return Rm(cx + 0.35, COT.y + 0.1, cz - COT.w / 2 - 0.02); };
-/** a held hat (front view): upright in front of the chest by its brim, the crown out toward the camera and tipped up so it reads as a hat */
-const heldHat = (c: Cam, p: V3, y = 1.05): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
+/** a held hat (front view): upright in front of him at the waist by its brim (Clark recheck 3: held at the chest it hid his
+ *  shoulders, so no arm could be seen reaching it), the crown out toward the camera and tipped up so it reads as a hat */
+const heldHat = (c: Cam, p: V3, y = 0.86): { p: V3; yaw: number; tilt: number; roll: number } => { const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1;
   return { p: add(p, (tx / l) * 0.16, y, (tz / l) * 0.16), yaw: Math.atan2(tx, tz), tilt: 1.05, roll: 0 }; };
 /** both hands on a held hat's brim, just outside its outline as the camera sees it, ink dots on the brim (Crater review 1) */
 /** (Clark recheck 3: at 0.235 m out the hands sat just past the brim and the arms read as hanging at his sides; now the hands
  *  are on the brim itself, inside its outline and a little in front of it, so the ink dots sit on the brim) */
-const hatHands = (c: Cam, hh: { p: V3 }): V3[] => { const r = camRight(c), tx = c.pos[0] - hh.p[0], tz = c.pos[2] - hh.p[2], l = Math.hypot(tx, tz) || 1, fx = (tx / l) * 0.03, fz = (tz / l) * 0.03;
-  return [add(hh.p, -r[0] * 0.175 + fx, -0.03, -r[2] * 0.175 + fz), add(hh.p, r[0] * 0.175 + fx, -0.03, r[2] * 0.175 + fz)]; };
+const hatHands = (c: Cam, hh: { p: V3 }): V3[] => { const r = camRight(c), tx = c.pos[0] - hh.p[0], tz = c.pos[2] - hh.p[2], l = Math.hypot(tx, tz) || 1, fx = (tx / l) * 0.06, fz = (tz / l) * 0.06;
+  return [add(hh.p, -r[0] * 0.19 + fx, 0.0, -r[2] * 0.19 + fz), add(hh.p, r[0] * 0.19 + fx, 0.0, r[2] * 0.19 + fz)]; };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He survived a bullet / and typhoid in the / Civil War...: three pictures of the young soldier: A his bandaged hand held up at
