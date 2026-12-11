@@ -8,7 +8,7 @@ import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { twoTone } from "../bridge/shade";
-import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, STORE, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
+import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, STORE, BANK, HOUSE2, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
 import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -152,6 +152,8 @@ export function buildFarm(): FarmSet {
     // a few on the near sides (left and right of the field, behind the fence line)
     for (let i = 0; i < 60; i++) { const side = i % 2 ? 1 : -1, x = side * (58 + rr(i * 2.2) * 60), z = -30 + rr(i * 4.4) * 120, y = farmY(x, z) - 0.2, sc = 1.3 + rr(i * 6.6);
       if (Math.abs(z - ROAD.z) < 8) continue; if (x > 0 && x > 130) continue;
+      // (Crater review 4: a canopy hid half the far hotel in the road shot looking west to the town): none near the road on that side
+      if (x < 0 && z < 24) continue;
       hard.push({ g: bushGeo(2.4, i + 300, 7), m: M4(x, y + 2.1 * sc, z, rr(i) * 6, sc, sc * 1.1), tint: 0.82 + 0.3 * rr(i * 2.1) }); bark.push({ g: new THREE.CylinderGeometry(0.2 * sc, 0.3 * sc, 3.2 * sc, 7), m: M4(x, y + 1.5 * sc, z, 0, 1) }); }
     facets(G, fol, "crPine", "#3a5a3a"); facets(G, hard, "crHard", "#4e7034"); facets(G, bark, "crBark", "#4a3c30"); }
 
@@ -179,6 +181,20 @@ export function buildFarm(): FarmSet {
       ob.add(B(bx - 0.6, 0.35, z0 - 0.05, bx + 0.6, 2.5, z0 - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-w2 + 1.4, w2 - 1.4]) ob.add(B(bx + wx - 0.6, 1.1, z0 - 0.05, bx + wx + 0.6, 2.5, z0 - 0.02), dark);
       const sg = new THREE.Mesh(new THREE.PlaneGeometry(2 * w2 - 0.6, 0.9), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 256) })); sg.rotation.y = Math.PI; sg.position.set(bx, hh + 0.65, z0 - 0.17); old.add(sg);
       BLOCKS.push([bx - w2 - 0.4, bx + w2 + 0.4, z0 - 0.4, z1 + 0.4]); } }
+  // the bank: red brick, a flat false front with a cornice, a door between two windows; a plank house: a gable roof, a porch
+  const town2 = new THREE.Group(), t2 = new Batch(); old.add(town2); town2.visible = false;
+  { const brk = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })), { x, z, hw, d, h } = BANK, ob = t2;
+    ob.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.35, z + d + 0.1), stone); ob.add(B(x - hw, 0.35, z, x + hw, h, z + d), brk);
+    ob.add(B(x - hw - 0.05, h, z - 0.12, x + hw + 0.05, h + 1.2, z + 0.1), brk); ob.add(B(x - hw - 0.2, h + 1.2, z - 0.25, x + hw + 0.2, h + 1.35, z + 0.25), trim);
+    ob.add(B(x - hw, h, z + 0.1, x + hw, h + 0.1, z + d), roofM);
+    ob.add(B(x - 0.55, 0.35, z - 0.05, x + 0.55, 2.5, z - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-hw + 0.9, hw - 0.9]) ob.add(B(x + wx - 0.5, 1.0, z - 0.05, x + wx + 0.5, 2.6, z - 0.02), dark);
+    BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 0.4, z + d + 0.4]); }
+  { const { x, z, hw, d, h } = HOUSE2, hm = lam("crClapY", () => ({ map: rep(planksHD(), 2, 1.5), color: "#e8d6a8" })), ob = t2;
+    ob.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.4, z + d + 0.1), stone); ob.add(B(x - hw, 0.4, z, x + hw, h, z + d, 2), hm);
+    gableX(ob, x - hw, x + hw, z, z + d, h, 1.5, 0.3, roofM); for (const sx of [-1, 1]) gableEndX(ob, x + sx * hw, z, z + d, h, 1.5, hm);
+    ob.add(B(x - 0.5, 0.4, z - 0.05, x + 0.5, 2.4, z - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-hw + 0.9, hw - 0.9]) ob.add(B(x + wx - 0.45, 1.1, z - 0.05, x + wx + 0.45, 2.3, z - 0.02), dark);
+    BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 0.4, z + d + 0.4]); }
+  t2.build(town2, true);
   { const { x, z, w, h, y, yaw } = TSIGN, gy = groundY(x, z), tg = new THREE.Group(), tb = new Batch(); tg.position.set(x, 0, z); tg.rotation.y = yaw; old.add(tg);
     for (const sx of [-1, 1]) tb.add(B(sx * (w / 2 - 0.2) - 0.09, gy - 0.3, -0.09, sx * (w / 2 - 0.2) + 0.09, y + h / 2 + 0.15, 0.09), post);
     tb.add(B(-w / 2 - 0.08, y - h / 2 - 0.08, 0.03, w / 2 + 0.08, y + h / 2 + 0.08, 0.1), post); tb.build(tg, true);
@@ -186,7 +202,7 @@ export function buildFarm(): FarmSet {
 
   // ---- loose goods set out where a shot asks for them (st.goods): crates, barrels and heaps of washed gravel (Crater review 3:
   // a bare lower third below the town and in front of the plant) ----
-  const goods: Record<string, THREE.Group> = {};
+  const goods: Record<string, THREE.Group> = { town2 };
   { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = M("crCrate", "#b08a5a"), grav = M("crGravel", "#a09482");
     const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = [], hc?: string) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
       for (const [cx, cz, cy, sc] of crates) { const gy = groundY(cx, cz) + cy; gb.add(B(cx - 0.4 * sc, gy, cz - 0.4 * sc, cx + 0.4 * sc, gy + 0.8 * sc, cz + 0.4 * sc), crate);
@@ -199,7 +215,8 @@ export function buildFarm(): FarmSet {
           ge.translate(hx + Math.cos(a) * rd, groundY(hx, hz) - 0.05 + hh, hz + Math.sin(a) * rd); gb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); } }
       gb.build(gg, true); };
     // the town: crates and barrels on the dirt in front of the KIMBERLEY sign
-    mk("town", [[TOWN.x + 4.1, -43.6, 0, 0.8], [TOWN.x + 4.75, -43.3, 0, 0.7], [TOWN.x + 4.4, -43.5, 0.64, 0.6]], [[TOWN.x + 2.3, -41.4], [TOWN.x + 1.75, -40.9], [TOWN.x + 2.4, -40.6]]);
+    // (Crater review 4: blank tan cubes cut by the frame edge read as blocks, and barrels hid a promoter's legs: nothing here)
+    mk("town", [], []);
     // the hotel's porch: a crate stack and barrels by its steps
     mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
     // by plant 1's sorting table: the washed gravel shovelled out in heaps on the ground in front of it

@@ -414,6 +414,7 @@ export class CrWorld {
       if (b.plant !== undefined && (st.plants?.[b.plant] ?? "whole") === "none") continue;
       if (b.engine && st.noEngine) continue;
       if (b.house && st.noHouse) continue;
+      if (b.goods && !st.goods?.includes(b.goods)) continue;
       const g0 = ground((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) + SET.farm[1]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
       for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) for (const z of [b.z0, b.z1]) { p.set(SET.farm[0] + x, g0 + y, SET.farm[2] + z);
         if (p.clone().sub(cam.position).dot(cam.getWorldDirection(this.v)) < 0.15) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }

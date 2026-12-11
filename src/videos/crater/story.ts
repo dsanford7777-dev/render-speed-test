@@ -262,7 +262,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He agreed to sell the farm to mining men for $36,000...: by the field's back fence, the farmhouse behind: the buyer hands
   // over a bundle of banknotes and Huddleston hands over the deed to his farm, each man's hands on both (Crater review 2: a
   // fist bump; no money and no deed changed hands)
-  deal: (s, f) => { const cam = mv(s, f, { pos: add(DH, 0.14, 1.45, -6.3), look: add(DH, 0.15, 1.12, 1), fov: 46, roll: -0.02 }, { pos: add(DH, 0.1, 1.45, -6.3), look: add(DH, 0.11, 1.12, 1), fov: 46, roll: 0.02 });
+  deal: (s, f) => { const cam = mv(s, f, { pos: add(DH, -0.1, 1.45, -6.7), look: add(DH, -0.12, 1.12, 1), fov: 46, roll: -0.02 }, { pos: add(DH, -0.14, 1.45, -6.7), look: add(DH, -0.16, 1.12, 1), fov: 46, roll: 0.02 });
     // (Crater review 4: deed and money were one stack held by both men at once, the deed said STATE OF ARKANSAS, and the second
     // buyer pointed at nothing): Huddleston in the middle, a mining man either side: on one side he hands his deed (DEED, no
     // state's name: a private sale) to one buyer, both their hands on it; on the other the second buyer hands him the money,
@@ -293,14 +293,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // promoters in their summer suits in front, one waving (Crater review 2: one sign hiding one store
   // and one man stood in for a town and its promoters)
   town: (s, f) => { const u = u01(s, f), ty = TSIGN.yaw, nx = -Math.sin(ty), nz = -Math.cos(ty), SG = Fm(TSIGN.x, groundY(TSIGN.x, TSIGN.z), TSIGN.z);
-    const cam: Cam = { pos: Fm(TOWN.x + 3.3 + 0.3 * u, 4.4, -49.5), look: Fm(TOWN.x + 3.1 + 0.3 * u, -3.2, 0), fov: 56, roll: 0.015 - 0.02 * u };
+    const cam: Cam = { pos: Fm(TOWN.x + 2.6 + 0.3 * u, 1.75, -47.5), look: Fm(TOWN.x + 2.4 + 0.3 * u, 1.0, 0), fov: 60, roll: 0.015 - 0.02 * u };
     const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
     // the promoters: one at the sign's near end, side-on, pointing up at it; one near the lens (screen left), waving the newcomers in
-    const A1 = gF(TSIGN.x + 2.0, TSIGN.z - 4.6), A2 = gF(TSIGN.x - 1.5, TSIGN.z - 4.8);
+    const A1 = gF(TSIGN.x + 0.9, TSIGN.z - 5.2), A2 = gF(TSIGN.x - 2.9, TSIGN.z - 5.4);
     // (Crater review 3: three promoters idle in a row, the town small behind them, a bare lawn below): from the road east of the
     // town, looking down its street: the KIMBERLEY sign in front, turned to the road, the general store, the three-storey hotel
     // and the bank whole behind it; one promoter pointing up at the sign, another near the lens waving; the camera slides
-    return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town"],
+    return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town", "town2"],
       people: [P("promo", A1, "smile", 0.5, { heading: Math.atan2(-ux, -uz), hw: [add(A1, -0.62, 1.62, 0.05)] }), P("promo2", A2, "relief", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
       subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 3, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
