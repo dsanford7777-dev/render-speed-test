@@ -181,7 +181,7 @@ export function buildStreet(): StreetSet {
     for (const cx of [-45, -15, 15, 45]) { rb.add(at(cyl(2.6, 3.4, LOTS.chimH, 24), ox + cx, LOTS.chimH / 2, z0 + LOTS.d / 2), lam("ykChim", () => ({ map: rep(facadeHD("ykChimB", 4, 4, { wall: brickC, shutter: "#333", brick: true }), 3, 14), color: "#c8b0a0" })));
       rb.add(at(cyl(2.75, 2.75, 3, 24), ox + cx, LOTS.chimH - 1.5, z0 + LOTS.d / 2), M("ykChimTop", "#2a2624")); }
     // the station's own forecourt on its bank (the camera's ground for the close shots) and a door
-    face(R, signTex("LOTS ROAD", "GENERATING STATION", "#2a3a34", "#ece6d2", 1536, 420), ox, 9.5, z0 - 0.06, 10, 10 * 420 / 1536, "ykLotsSign");
+    face(R, signTex("LOTS ROAD", "POWER STATION", "#2a3a34", "#ece6d2", 1536, 420), ox, 9.5, z0 - 0.06, 10, 10 * 420 / 1536, "ykLotsSign");
     for (const xx of [-30, 30]) lamp(rb, R, ox + xx, n - 2.4, false);
     rb.build(R, true); }
 

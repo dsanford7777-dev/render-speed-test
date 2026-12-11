@@ -39,3 +39,39 @@ says "convicted of larceny", the verdict.
 
 | Text | Status | Claim # |
 |---|---|---|
+| CHARLES TYSON YERKES | verified | 3 |
+| financier | verified | 1, 12 (Wikipedia: "American financier"; LTM: businessman who raised the money) |
+| 1871 | verified | 4 |
+| 33 MONTHS | verified | 7 |
+| OUT AFTER 7 | verified | 8 (seven months) |
+| THE UNION LOOP | verified | 10 (Britannica: "the Union Loop") |
+| chicago, 1897 | verified | 10 (Encyclopedia of Chicago: built 1897) |
+| 1900 | verified | 12 |
+| BAKER STREET & WATERLOO | verified | 12 |
+| PICCADILLY | verified | 12 |
+| HAMPSTEAD | verified | 12 |
+| LOTS ROAD | verified | 14 |
+| power station | verified | 14, 15 |
+| DEC. 29, 1905 | verified | 17 |
+| MARCH 1906 | verified | 20 |
+| BANKER & BROKER / PHILADELPHIA (in-world room sign; generic, no firm name) | verified | 4 |
+| CITY LOAN / CITY OF PHILADELPHIA (the bond he holds and sells; generic) | verified | 4 |
+| THE EVENING NEWS / CHICAGO / IN FLAMES (a generic newspaper for the fire; no real masthead) | verified | 5 |
+| CITY TREASURY / AMOUNT DUE (the treasury man's ledger; generic) | verified | 5 |
+| COURT / PHILADELPHIA (in-world room sign) | verified | 6 |
+| SENTENCE / LARCENY (the judge's paper) | verified | 6, 7 |
+| EASTERN STATE / PENITENTIARY (the name board over the gate) | verified | 7 |
+| PARDON / PENNSYLVANIA (the paper he holds) | verified | 8 (phila.gov nomination: pardoned by the governor of Pennsylvania) |
+| NO 50-YEAR / FRANCHISE! (a protester's placard) | verified | 11 (Encyclopedia of Chicago: he lost the fight over a 50-year franchise extension) |
+| DISTRICT RAILWAY (platform name boards) | verified | 13 |
+| LOTS ROAD / POWER STATION (the sign on the station's front) | verified | 14 |
+| UNDERGROUND ELECTRIC / RAILWAYS OF LONDON (the office's sign) | verified | 12 (Grace's Guide: UERL established 1902) |
+| WALDORF-ASTORIA (the name over the hotel's entrance) | verified | 17 |
+| AUCTION / TODAY (the auction room's sign) | verified | 19 |
+| BAKER STREET (platform boards; a station of the Baker Street & Waterloo, opened 10 March 1906) | verified | 20 |
+| PICCADILLY CIRCUS (platform boards; a station of the Piccadilly line, opened December 1906) | verified | 21 |
+| HAMPSTEAD (platform boards; a station of the Hampstead tube, opened June 1907) | verified | 22 |
+
+## Fixes
+
+None.
