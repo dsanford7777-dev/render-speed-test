@@ -265,7 +265,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the left), side on, worried, the domes beyond (Clark review 2: in front of the rig a shaft pointed at his head)
   wander: (s, f) => { const tt = t(f - s.a), v = 0.6, p = gD(WAG.x - 7.0 - v * tt, WAG.z - 3.0), m = gD(WAG.x - 7.6, WAG.z - 3.0);
     const q = P("clark", p, "nervous", 0.5, { side: { phase: (tt * v) / 1.4 % 1, mirror: true } });
-    const cam = slide(s, f, add(m, 0.3, 1.15, -7.0), add(m, 0.1, 0.75, 0), 2.0, 46);
+    const cam = slide(s, f, add(m, 0.3, 1.15, -7.0), add(m, 0.1, 0.55, 0), 2.0, 46);
     return { light: "day", dof: 0, focus: head(p), cam, people: [q], rig: PARKED(), subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under the buckboard, into its shade,: high on the rear quarter, the whole rig and the deep pool of shade
   // under its bed; the camera comes down
