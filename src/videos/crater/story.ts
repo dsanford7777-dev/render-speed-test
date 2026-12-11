@@ -392,11 +392,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the worker", head(DG), 0.25], ["the blade", L3(D.sh.a, D.sh.b, 0.68), 0.1]] }; },
   // ...stone, the biggest diamond ever found in the United States.: the worker holding the big stone on his open palm at his
   // chest, grinning; from low, against the sky (Crater review 2: the stone floated at his ear, in the same setup as shot 5)
-  bigstone: (s, f) => { const hd = add(DG, -0.26, 1.05, -0.22);
-    return { light: "day", dof: 0.3, focus: hd, closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hd], heading: PI })],
-      gems: [{ p: add(hd, 0.0, 0.06, -0.05), s: 0.13, spark: 0.5 }], gemShadow: undefined,
-      cam: mv(s, f, { pos: add(DG, 0.95, 1.3, -4.7), look: add(DG, -0.1, 1.3, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.7, 1.3, -4.7), look: add(DG, -0.15, 1.3, 0), fov: 46, roll: -0.01 }),
-      subjects: [["the big diamond", add(hd, 0.0, 0.06, -0.05), 0.1], ["the worker", head(DG), 0.25]] }; },
+  // (Crater review 4: the stone floated at the end of one arm with no hand under it, and was the same small sparkle as every
+  // other stone): the big stone held up in both hands in front of his chest, a hand on each side of it, big against his shirt
+  // and much bigger than the stones in shots 5 and 6; a soft glint, not a sparkle
+  bigstone: (s, f) => { const st = add(DG, 0, 1.0, -0.3), hL = add(st, -0.085, -0.01, 0.01), hR = add(st, 0.085, -0.01, 0.01);
+    return { light: "day", dof: 0.3, focus: st, closeup: true, people: [P("basham", DG, "smile", 0, { hw: [hL, hR], heading: PI })],
+      gems: [{ p: st, s: 0.16, spark: 0.35 }], gemShadow: undefined, grips: [add(hL, 0, 0, -0.02), add(hR, 0, 0, -0.02)],
+      cam: mv(s, f, { pos: add(DG, 0.6, 1.2, -4.0), look: add(DG, -0.05, 1.16, 0), fov: 46, roll: 0.02 }, { pos: add(DG, 0.45, 1.2, -3.9), look: add(DG, -0.08, 1.16, 0), fov: 46, roll: -0.01 }),
+      subjects: [["the big diamond", st, 0.1], ["the worker", head(DG), 0.25]] }; },
   // Still, the mining never paid.: plant 1 by day, its door boarded up with a CLOSED sign, the company's sign whole above it;
   // the manager standing by the door, worried (Crater review 2: the sign ran off both frame edges)
   closed: (s, f) => { const MG = gF(PLANT1.x - 0.5, PLANT1.z - 30.6);
