@@ -350,6 +350,7 @@ export class FdWorld {
         if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
         const person = name.endsWith("'s body");
         if (!person && x0 < -1 && x1 > 1) continue; // a backdrop running past both side edges
+        if (!person && (st.crop ?? []).includes(name)) continue; // background furniture framed past the edge on purpose
         if (!person && (behind || x0 < -0.995 || x1 > 0.995 || y0 < -0.995 || y1 > 0.995)) out.push(`${name}: cut by the frame edge (whole in frame or fully out)`);
         if (x1 > 0.68 && y1 > -0.68 && y0 < 0.08 && !(st.likeOk ?? []).includes(name)) out.push(`${name}: in the Like / Share column (right of 84 %, 46-84 % down)`); } }
     for (const [name, at, r] of st.subjects ?? []) {

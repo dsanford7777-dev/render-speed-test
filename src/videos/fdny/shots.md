@@ -13,7 +13,7 @@
 | 9 | first | 704-758 | 0:23.5-0:25.3 | moves | Fire department first. City second. |
 | 10 | worded | 759-803 | 0:25.3-0:26.8 | moves | That's just how the law worded it. |
 | 11 | race | 804-893 | 0:26.8-0:29.8 | moves, whip | The volunteer companies raced each other to fires, brawled in the street, |
-| 12 | club | 894-956 | 0:29.8-0:31.9 | moves | and doubled as clubhouses for Tammany Hall. |
+| 12 | club | 894-956 | 0:29.8-0:31.9 | still | and doubled as clubhouses for Tammany Hall. |
 | 13 | tweed | 957-1047 | 0:31.9-0:34.9 | moves | Boss Tweed himself got his start as foreman of Engine Company Six. |
 | 14 | state | 1048-1138 | 0:34.9-0:38.0 | moves, whip | So in 1865, the state took them away from the city. |
 | 15 | outin | 1139-1186 | 0:38.0-0:39.6 | moves | Volunteers out, paid firemen in, |
