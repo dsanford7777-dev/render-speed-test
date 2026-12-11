@@ -314,10 +314,17 @@ export function buildFarm(): FarmSet {
       eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), lam("crShedW", () => ({ map: rep(planksHD(), 2, 2), color: "#6e4a2e" })));
       eb.add(B(ex - 0.2, 0, ez - 0.2, ex + 2.8, 0.7, ez + 1.6), lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })));
       { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.2, 20); c.rotateZ(Math.PI / 2); c.translate(ex + 1.3, 1.45, ez + 0.7); eb.add(c, iron); const c2 = new THREE.CylinderGeometry(0.2, 0.2, 2.6, 10); c2.translate(ex + 2.3, 3.2, ez + 0.7); eb.add(c2, iron); }
-      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.14, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);
+      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15;
         // (Crater review 4: the spoked rim was see-through and the flame showed through it): a solid iron disc inside the rim
-        { const dk = new THREE.CylinderGeometry(R - 0.05, R - 0.05, 0.12, 32); dk.rotateX(Math.PI / 2); dk.translate(fx, fy, fz); eb.add(dk, iron); }
-        for (let q = 0; q < 6; q++) { const a = (q / 6) * Math.PI * 2, sp = new THREE.BoxGeometry(R * 2, 0.06, 0.06); sp.rotateZ(a); sp.translate(fx, fy, fz); eb.add(sp, red); }
+        // (Crater recheck of 0540: the fire's light and the posts' shadows still mottled the rim and the disc, so the shed wall
+        // and a post seemed to show through them): the flywheel is flat-coloured, lit by nothing and shadowed by nothing, a
+        // solid red rim round a solid dark disc, its red spokes and hub on its face
+        const fwb = new Batch(), fwG = new THREE.Group(), rimM = new THREE.MeshBasicMaterial({ color: "#7a2e22" }), discM = new THREE.MeshBasicMaterial({ color: "#24222a" });
+        { const rim = new THREE.CylinderGeometry(R + 0.12, R + 0.12, 0.3, 40); rim.rotateX(Math.PI / 2); rim.translate(fx, fy, fz); fwb.add(rim, rimM); }
+        { const dk = new THREE.CylinderGeometry(R - 0.1, R - 0.1, 0.36, 40); dk.rotateX(Math.PI / 2); dk.translate(fx, fy, fz); fwb.add(dk, discM); }
+        for (let q = 0; q < 3; q++) { const a = (q / 3) * Math.PI, sp = new THREE.BoxGeometry(2 * R - 0.2, 0.09, 0.04); sp.rotateZ(a); sp.translate(fx, fy, fz - 0.2); fwb.add(sp, rimM); }
+        { const hub = new THREE.CylinderGeometry(0.2, 0.2, 0.06, 20); hub.rotateX(Math.PI / 2); hub.translate(fx, fy, fz - 0.21); fwb.add(hub, rimM); }
+        fwb.build(fwG, false); fwG.traverse((o) => { (o as THREE.Mesh).receiveShadow = false; }); engineG.add(fwG);
         eb.add(B(fx - 0.25, -0.1, fz + 0.2, fx + 0.25, fy, fz + 0.5), iron); eb.add(B(fx + 0.3, 0, fz + 0.1, fx + 1.5, 0.9, fz + 0.9), iron);
       }
       for (const [x, y, z] of engineFire_()) engineFire.push(V(x - SET.farm[0], y - SET.farm[1], z - SET.farm[2]));
