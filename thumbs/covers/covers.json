@@ -570,5 +570,50 @@
       ]
     ],
     "strip": "THEN GPT WENT 96 YARDS"
+  },
+  "Swap": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "SWAP THE",
+        "w"
+      ],
+      [
+        "CONFERENCES",
+        "y"
+      ]
+    ],
+    "strip": "ALABAMA GAINED MOST: 9 OF 10"
+  },
+  "SwapBama": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "ALABAMA IN",
+        "w"
+      ],
+      [
+        "THE PAC-12?",
+        "y"
+      ]
+    ],
+    "strip": "PAC-12 TITLE IN 10 OF 10"
+  },
+  "SwapInd": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "INDIANA IN",
+        "w"
+      ],
+      [
+        "THE SEC?",
+        "y"
+      ]
+    ],
+    "strip": "SEC TITLES: 0 OF 10"
   }
 }
