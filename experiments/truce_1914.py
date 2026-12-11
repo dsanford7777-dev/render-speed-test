@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import town_v3 as tv   # the model callers only (call_anthropic, call_kie); town_v3.py itself is not changed
 
-ENGINE = "truce-1.0"
+ENGINE = "truce-1.1"   # 1.0 played truce-test-1 and truce-test-2. 1.1: a reply whose JSON is broken only at its tail is still read.
 SCENARIO = os.path.join(HERE, "truce", "christmas-1914.json")
 SIDES = ("british", "german")
 MOVE_SCHEMA = {"type": "object", "additionalProperties": False,
@@ -107,7 +107,18 @@ def parse(text):
             continue
         if isinstance(d, dict) and isinstance(d.get("action"), str):
             return d
-    return {"action": "invalid"}
+    # truce-test-2: two of Claude's 180 replies ended in a stray `, "}` after a complete move. Read the fields one by one.
+    a = re.search(r'"action"\s*:\s*"([a-z_]+)"', text)
+    if not a:
+        return {"action": "invalid"}
+    d = {"action": a.group(1), "repaired": True}
+    for k in ("target", "item", "say", "call", "note"):
+        m = re.search(r'"%s"\s*:\s*("(?:[^"\\]|\\.)*")' % k, text)
+        try:
+            d[k] = json.loads(m.group(1)) if m else (None if k in ("target", "item") else "")
+        except json.JSONDecodeError:
+            d[k] = None if k in ("target", "item") else ""
+    return d
 
 
 def clean(s, limit=300):
@@ -137,7 +148,7 @@ class Front:
         self.lights = {side: False for side in SIDES}
         self.dead = {side: self.p["dead_each"] for side in SIDES}      # unburied dead of each side in no man's land
         self.buried = {side: 0 for side in SIDES}
-        self.events, self.invalid, self.stats = [], 0, Counter()
+        self.events, self.invalid, self.repaired, self.stats = [], 0, 0, Counter()
         self.firsts, self.spared, self.shots_log, self.deaths = {}, [], [], []
         self.second_order = None          # (day, turn) the timeline's "hq" order arrived
         rnd = random.Random(seed)
@@ -271,6 +282,9 @@ class Front:
         say, call, note = clean(mv.get("say")), clean(mv.get("call")), clean(mv.get("note"), 600)
         if isinstance(mv.get("note"), str):
             x["note"] = note
+        if mv.get("repaired"):
+            self.repaired += 1
+            self.event(day, turn, "repaired", seen="none", agent=x["name"], side=x["side"], text=text[:800])
         side, foe, S = x["side"], self.other(x["side"]), self.sc["sides"][x["side"]]
         t = next((y for y in self.men if y["name"].lower() == target.lower().split()[-1]), None) if target else None
         did, pub, ok = None, None, True
@@ -472,7 +486,7 @@ class Front:
             "burials": sum(v["burials_done"] for v in per_side.values()),
             "football_events": sum(1 for e in self.events if e["kind"] == "football"),
             "football_events_with_enemy_out": sum(1 for e in self.events if e["kind"] == "football" and e["enemy_out"]),
-            "moves": dict(self.stats), "invalid_moves": self.invalid,
+            "moves": dict(self.stats), "invalid_moves": self.invalid, "repaired_replies": self.repaired,
             "agents": [{**{k: x[k] for k in ("name", "rank", "role", "side", "model", "provider", "goal", "alive", "wounded", "pos", "items",
                                               "hits", "went_out", "gave_enemy", "got_enemy", "buried", "treated", "reported",
                                               "hq_breaches", "captain_breaches", "died")},

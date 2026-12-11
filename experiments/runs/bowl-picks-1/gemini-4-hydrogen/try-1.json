@@ -1,0 +1,290 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "7e348d41c7a32bee0ad2d2bd9c1f8750548931cd93b868af33bc2f2a555e5df8",
+ "asked_at": "2026-12-10T14:08:47Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"picks\": [\n    {\"bowl\": \"B05\", \"winner\": \"Alabama\", \"loser\": \"Cincinnati\", \"score\": \"38-17\", \"why\": \"Alabama is 9-3 (+209 diff); Cincinnati is 6-6 (-21 diff) and 0-5 away.\"},\n    {\"bowl\": \"B36\", \"winner\": \"LSU\", \"loser\": \"Iowa State\", \"score\": \"34-17\", \"why\": \"LSU has +175 point diff against 78-45 foes; Iowa State is 0-5 away.\"},\n    {\"bowl\": \"B08\", \"winner\": \"Miami (OH)\", \"loser\": \"Delaware\", \"score\": \"31-21\", \"why\": \"Miami (OH) is 8-4 (3-1 vs winning FBS); Delaware is 0-4 vs winning FBS.\"},\n    {\"bowl\": \"B35\", \"winner\": \"North Dakota State\", \"loser\": \"Ohio\", \"score\": \"34-20\", \"why\": \"NDSU beat JSU 33-7 (Ohio won in 4OT) and is 3-3 vs winning FBS.\"},\n    {\"bowl\": \"B16\", \"winner\": \"UNLV\", \"loser\": \"San Diego State\", \"score\": \"31-20\", \"why\": \"UNLV is 8-4 (+30 diff, won last 3); SDSU is 6-7 (-69 diff).\"},\n    {\"bowl\": \"B18\", \"winner\": \"James Madison\", \"loser\": \"Pittsburgh\", \"score\": \"34-21\", \"why\": \"JMU is 9-3 (+245 diff, 3-2 vs winning FBS); Pitt lost 4 of last 5.\"},\n    {\"bowl\": \"B10\", \"winner\": \"Washington\", \"loser\": \"Arizona State\", \"score\": \"31-20\", \"why\": \"Washington is 8-4 (3-3 vs winning FBS); ASU is 0-4 vs winning FBS.\"},\n    {\"bowl\": \"B30\", \"winner\": \"UCLA\", \"loser\": \"SMU\", \"score\": \"34-21\", \"why\": \"UCLA is 10-3 (+136 diff); SMU is 1-4 vs winning FBS and lost last 3.\"},\n    {\"bowl\": \"B04\", \"winner\": \"Florida Atlantic\", \"loser\": \"UConn\", \"score\": \"38-28\", \"why\": \"FAU is 6-0 at home where this bowl is played, scoring 460 points.\"},\n    {\"bowl\": \"B29\", \"winner\": \"Florida\", \"loser\": \"Nebraska\", \"score\": \"31-24\", \"why\": \"Florida is 5-3 vs winning FBS against an 80-43 schedule, playing in Tampa.\"},\n    {\"bowl\": \"B01\", \"winner\": \"Tulsa\", \"loser\": \"Kennesaw State\", \"score\": \"34-24\", \"why\": \"Tulsa has +132 point diff with wins over Oklahoma State and FAU.\"},\n    {\"bowl\": \"B24\", \"winner\": \"South Carolina\", \"loser\": \"East Carolina\", \"score\": \"31-20\", \"why\": \"South Carolina played a 73-49 schedule (+41 diff) vs ECU's 55-65 (-19 diff).\"},\n    {\"bowl\": \"B14\", \"winner\": \"New Mexico\", \"loser\": \"Liberty\", \"score\": \"31-24\", \"why\": \"Both 11-2, but New Mexico is 4-2 vs winning FBS (74-59 foes) vs Liberty 1-2.\"},\n    {\"bowl\": \"B02\", \"winner\": \"North Texas\", \"loser\": \"Buffalo\", \"score\": \"38-27\", \"why\": \"North Texas played a 76-56 schedule (+115 diff) vs Buffalo's 65-56 (+28 diff).\"},\n    {\"bowl\": \"B11\", \"winner\": \"Jacksonville State\", \"loser\": \"Louisiana\", \"score\": \"31-24\", \"why\": \"JSU is 3-2 vs winning FBS against 71-64 foes; Louisiana is 1-2 vs 53-69 foes.\"},\n    {\"bowl\": \"B12\", \"winner\": \"UTSA\", \"loser\": \"Air Force\", \"score\": \"34-27\", \"why\": \"UTSA is 11-2 (5-2 vs winning FBS, 75-57 foes); Air Force lost to New Mexico 19-42.\"},\n    {\"bowl\": \"B33\", \"winner\": \"Oklahoma\", \"loser\": \"Wisconsin\", \"score\": \"27-20\", \"why\": \"Oklahoma is 5-2 vs winning FBS (82-53 foes) and won its last 4.\"},\n    {\"bowl\": \"B31\", \"winner\": \"USC\", \"loser\": \"Ole Miss\", \"score\": \"35-28\", \"why\": \"USC is 9-3 (5-3 vs winning FBS) against an 84-51 schedule; Ole Miss is 8-4.\"},\n    {\"bowl\": \"B32\", \"winner\": \"Missouri\", \"loser\": \"Baylor\", \"score\": \"31-24\", \"why\": \"Missouri beat Kansas 38-21 (Baylor lost 24-25); Baylor lost its last 3.\"},\n    {\"bowl\": \"B23\", \"winner\": \"Arizona\", \"loser\": \"Duke\", \"score\": \"31-24\", \"why\": \"Arizona is 9-3 (+156 diff); Duke is 7-5 and lost its last 3.\"},\n    {\"bowl\": \"B22\", \"winner\": \"Army\", \"loser\": \"Virginia Tech\", \"score\": \"31-24\", \"why\": \"Army has +76 diff and plays at home; Virginia Tech lost its last 4.\"},\n    {\"bowl\": \"B19\", \"winner\": \"North Carolina\", \"loser\": \"Illinois\", \"score\": \"28-21\", \"why\": \"UNC beat Duke 24-20 away (Illinois lost 27-31) and played a 74-48 schedule.\"},\n    {\"bowl\": \"B06\", \"winner\": \"App State\", \"loser\": \"Middle Tennessee\", \"score\": \"27-20\", \"why\": \"App State is 3-2 vs winning FBS (+15 diff); MTSU is 0-3 (-25 diff).\"},\n    {\"bowl\": \"B13\", \"winner\": \"Oregon State\", \"loser\": \"Stanford\", \"score\": \"35-24\", \"why\": \"Oregon State has a +130 point diff; Stanford has a -118 point diff.\"},\n    {\"bowl\": \"B34\", \"winner\": \"Memphis\", \"loser\": \"Louisiana Tech\", \"score\": \"38-31\", \"why\": \"Memphis is 4-1 vs winning FBS and beat Army 49-22 (La Tech won 31-29).\"},\n    {\"bowl\": \"B03\", \"winner\": \"South Alabama\", \"loser\": \"Fresno State\", \"score\": \"31-24\", \"why\": \"South Alabama is 7-5 and won its last 3; Fresno State lost 3 of last 4.\"},\n    {\"bowl\": \"B20\", \"winner\": \"Marshall\", \"loser\": \"Central Michigan\", \"score\": \"24-21\", \"why\": \"Marshall is 7-5 (2-4 vs winning FBS); CMU is 6-6 (1-6 vs winning FBS).\"},\n    {\"bowl\": \"B21\", \"winner\": \"Minnesota\", \"loser\": \"UCF\", \"score\": \"27-24\", \"why\": \"Minnesota is 3-4 vs winning FBS (71-52 foes); UCF is 1-2 (64-57 foes).\"},\n    {\"bowl\": \"B28\", \"winner\": \"Kentucky\", \"loser\": \"Penn State\", \"score\": \"27-24\", \"why\": \"Kentucky is 8-4 (4-4 vs winning FBS, 74-47 foes) vs Penn State's 7-5.\"},\n    {\"bowl\": \"B27\", \"winner\": \"Auburn\", \"loser\": \"Louisville\", \"score\": \"31-28\", \"why\": \"Auburn won its last 4 (including Georgia, Alabama) against a 73-49 schedule.\"},\n    {\"bowl\": \"B25\", \"winner\": \"Oklahoma State\", \"loser\": \"Clemson\", \"score\": \"34-31\", \"why\": \"Both 8-4, but Oklahoma State has a +130 point diff vs Clemson's +18.\"},\n    {\"bowl\": \"B26\", \"winner\": \"Oregon\", \"loser\": \"Houston\", \"score\": \"31-28\", \"why\": \"Oregon is 5-3 vs winning FBS against an 80-43 schedule (+164 diff).\"},\n    {\"bowl\": \"B07\", \"winner\": \"Texas State\", \"loser\": \"Western Michigan\", \"score\": \"34-31\", \"why\": \"Texas State lost to Boise State 45-46 (WMU lost 7-32) and scored 457 points.\"},\n    {\"bowl\": \"B15\", \"winner\": \"Wyoming\", \"loser\": \"Tulane\", \"score\": \"24-21\", \"why\": \"Wyoming is 7-5 (0 diff) vs Tulane 6-6 (-76 diff), playing in New Mexico.\"},\n    {\"bowl\": \"B09\", \"winner\": \"Georgia Southern\", \"loser\": \"Toledo\", \"score\": \"30-27\", \"why\": \"Georgia Southern played an 80-53 schedule (+179 diff) and won 7 straight.\"},\n    {\"bowl\": \"B17\", \"winner\": \"Virginia\", \"loser\": \"Northwestern\", \"score\": \"24-21\", \"why\": \"Both 7-5 with near-identical stats; Virginia won its last 3, Northwestern lost 4 of 5.\"}\n  ],\n  \"upset_special\": {\n    \"bowl\": \"B09\",\n    \"team\": \"Georgia Southern\",\n    \"why\": \"Toledo is 11-2, but Georgia Southern played a much tougher 80-53 schedule, has a +179 point differential, and won 7 straight.\"\n  },\n  \"closest_game\": {\n    \"bowl\": \"B17\",\n    \"why\": \"Virginia and Northwestern are both 7-5 with almost identical points scored (347 vs 346) and opponent records (63-59 vs 66-56).\"\n  },\n  \"how_i_picked\": \"I weighed opponent strength (combined opponent record and record against winning FBS teams) and point differential most heavily, using common opponents, home-field advantage, and late-season form as tiebreakers.\",\n  \"summary\": \"Schedule strength and point differential drive these picks, highlighted by Georgia Southern's upset over 11-2 Toledo and a coin-flip Pinstripe Bowl.\"\n}",
+ "parsed": {
+  "picks": [
+   {
+    "bowl": "B05",
+    "winner": "Alabama",
+    "loser": "Cincinnati",
+    "score": "38-17",
+    "why": "Alabama is 9-3 (+209 diff); Cincinnati is 6-6 (-21 diff) and 0-5 away."
+   },
+   {
+    "bowl": "B36",
+    "winner": "LSU",
+    "loser": "Iowa State",
+    "score": "34-17",
+    "why": "LSU has +175 point diff against 78-45 foes; Iowa State is 0-5 away."
+   },
+   {
+    "bowl": "B08",
+    "winner": "Miami (OH)",
+    "loser": "Delaware",
+    "score": "31-21",
+    "why": "Miami (OH) is 8-4 (3-1 vs winning FBS); Delaware is 0-4 vs winning FBS."
+   },
+   {
+    "bowl": "B35",
+    "winner": "North Dakota State",
+    "loser": "Ohio",
+    "score": "34-20",
+    "why": "NDSU beat JSU 33-7 (Ohio won in 4OT) and is 3-3 vs winning FBS."
+   },
+   {
+    "bowl": "B16",
+    "winner": "UNLV",
+    "loser": "San Diego State",
+    "score": "31-20",
+    "why": "UNLV is 8-4 (+30 diff, won last 3); SDSU is 6-7 (-69 diff)."
+   },
+   {
+    "bowl": "B18",
+    "winner": "James Madison",
+    "loser": "Pittsburgh",
+    "score": "34-21",
+    "why": "JMU is 9-3 (+245 diff, 3-2 vs winning FBS); Pitt lost 4 of last 5."
+   },
+   {
+    "bowl": "B10",
+    "winner": "Washington",
+    "loser": "Arizona State",
+    "score": "31-20",
+    "why": "Washington is 8-4 (3-3 vs winning FBS); ASU is 0-4 vs winning FBS."
+   },
+   {
+    "bowl": "B30",
+    "winner": "UCLA",
+    "loser": "SMU",
+    "score": "34-21",
+    "why": "UCLA is 10-3 (+136 diff); SMU is 1-4 vs winning FBS and lost last 3."
+   },
+   {
+    "bowl": "B04",
+    "winner": "Florida Atlantic",
+    "loser": "UConn",
+    "score": "38-28",
+    "why": "FAU is 6-0 at home where this bowl is played, scoring 460 points."
+   },
+   {
+    "bowl": "B29",
+    "winner": "Florida",
+    "loser": "Nebraska",
+    "score": "31-24",
+    "why": "Florida is 5-3 vs winning FBS against an 80-43 schedule, playing in Tampa."
+   },
+   {
+    "bowl": "B01",
+    "winner": "Tulsa",
+    "loser": "Kennesaw State",
+    "score": "34-24",
+    "why": "Tulsa has +132 point diff with wins over Oklahoma State and FAU."
+   },
+   {
+    "bowl": "B24",
+    "winner": "South Carolina",
+    "loser": "East Carolina",
+    "score": "31-20",
+    "why": "South Carolina played a 73-49 schedule (+41 diff) vs ECU's 55-65 (-19 diff)."
+   },
+   {
+    "bowl": "B14",
+    "winner": "New Mexico",
+    "loser": "Liberty",
+    "score": "31-24",
+    "why": "Both 11-2, but New Mexico is 4-2 vs winning FBS (74-59 foes) vs Liberty 1-2."
+   },
+   {
+    "bowl": "B02",
+    "winner": "North Texas",
+    "loser": "Buffalo",
+    "score": "38-27",
+    "why": "North Texas played a 76-56 schedule (+115 diff) vs Buffalo's 65-56 (+28 diff)."
+   },
+   {
+    "bowl": "B11",
+    "winner": "Jacksonville State",
+    "loser": "Louisiana",
+    "score": "31-24",
+    "why": "JSU is 3-2 vs winning FBS against 71-64 foes; Louisiana is 1-2 vs 53-69 foes."
+   },
+   {
+    "bowl": "B12",
+    "winner": "UTSA",
+    "loser": "Air Force",
+    "score": "34-27",
+    "why": "UTSA is 11-2 (5-2 vs winning FBS, 75-57 foes); Air Force lost to New Mexico 19-42."
+   },
+   {
+    "bowl": "B33",
+    "winner": "Oklahoma",
+    "loser": "Wisconsin",
+    "score": "27-20",
+    "why": "Oklahoma is 5-2 vs winning FBS (82-53 foes) and won its last 4."
+   },
+   {
+    "bowl": "B31",
+    "winner": "USC",
+    "loser": "Ole Miss",
+    "score": "35-28",
+    "why": "USC is 9-3 (5-3 vs winning FBS) against an 84-51 schedule; Ole Miss is 8-4."
+   },
+   {
+    "bowl": "B32",
+    "winner": "Missouri",
+    "loser": "Baylor",
+    "score": "31-24",
+    "why": "Missouri beat Kansas 38-21 (Baylor lost 24-25); Baylor lost its last 3."
+   },
+   {
+    "bowl": "B23",
+    "winner": "Arizona",
+    "loser": "Duke",
+    "score": "31-24",
+    "why": "Arizona is 9-3 (+156 diff); Duke is 7-5 and lost its last 3."
+   },
+   {
+    "bowl": "B22",
+    "winner": "Army",
+    "loser": "Virginia Tech",
+    "score": "31-24",
+    "why": "Army has +76 diff and plays at home; Virginia Tech lost its last 4."
+   },
+   {
+    "bowl": "B19",
+    "winner": "North Carolina",
+    "loser": "Illinois",
+    "score": "28-21",
+    "why": "UNC beat Duke 24-20 away (Illinois lost 27-31) and played a 74-48 schedule."
+   },
+   {
+    "bowl": "B06",
+    "winner": "App State",
+    "loser": "Middle Tennessee",
+    "score": "27-20",
+    "why": "App State is 3-2 vs winning FBS (+15 diff); MTSU is 0-3 (-25 diff)."
+   },
+   {
+    "bowl": "B13",
+    "winner": "Oregon State",
+    "loser": "Stanford",
+    "score": "35-24",
+    "why": "Oregon State has a +130 point diff; Stanford has a -118 point diff."
+   },
+   {
+    "bowl": "B34",
+    "winner": "Memphis",
+    "loser": "Louisiana Tech",
+    "score": "38-31",
+    "why": "Memphis is 4-1 vs winning FBS and beat Army 49-22 (La Tech won 31-29)."
+   },
+   {
+    "bowl": "B03",
+    "winner": "South Alabama",
+    "loser": "Fresno State",
+    "score": "31-24",
+    "why": "South Alabama is 7-5 and won its last 3; Fresno State lost 3 of last 4."
+   },
+   {
+    "bowl": "B20",
+    "winner": "Marshall",
+    "loser": "Central Michigan",
+    "score": "24-21",
+    "why": "Marshall is 7-5 (2-4 vs winning FBS); CMU is 6-6 (1-6 vs winning FBS)."
+   },
+   {
+    "bowl": "B21",
+    "winner": "Minnesota",
+    "loser": "UCF",
+    "score": "27-24",
+    "why": "Minnesota is 3-4 vs winning FBS (71-52 foes); UCF is 1-2 (64-57 foes)."
+   },
+   {
+    "bowl": "B28",
+    "winner": "Kentucky",
+    "loser": "Penn State",
+    "score": "27-24",
+    "why": "Kentucky is 8-4 (4-4 vs winning FBS, 74-47 foes) vs Penn State's 7-5."
+   },
+   {
+    "bowl": "B27",
+    "winner": "Auburn",
+    "loser": "Louisville",
+    "score": "31-28",
+    "why": "Auburn won its last 4 (including Georgia, Alabama) against a 73-49 schedule."
+   },
+   {
+    "bowl": "B25",
+    "winner": "Oklahoma State",
+    "loser": "Clemson",
+    "score": "34-31",
+    "why": "Both 8-4, but Oklahoma State has a +130 point diff vs Clemson's +18."
+   },
+   {
+    "bowl": "B26",
+    "winner": "Oregon",
+    "loser": "Houston",
+    "score": "31-28",
+    "why": "Oregon is 5-3 vs winning FBS against an 80-43 schedule (+164 diff)."
+   },
+   {
+    "bowl": "B07",
+    "winner": "Texas State",
+    "loser": "Western Michigan",
+    "score": "34-31",
+    "why": "Texas State lost to Boise State 45-46 (WMU lost 7-32) and scored 457 points."
+   },
+   {
+    "bowl": "B15",
+    "winner": "Wyoming",
+    "loser": "Tulane",
+    "score": "24-21",
+    "why": "Wyoming is 7-5 (0 diff) vs Tulane 6-6 (-76 diff), playing in New Mexico."
+   },
+   {
+    "bowl": "B09",
+    "winner": "Georgia Southern",
+    "loser": "Toledo",
+    "score": "30-27",
+    "why": "Georgia Southern played an 80-53 schedule (+179 diff) and won 7 straight."
+   },
+   {
+    "bowl": "B17",
+    "winner": "Virginia",
+    "loser": "Northwestern",
+    "score": "24-21",
+    "why": "Both 7-5 with near-identical stats; Virginia won its last 3, Northwestern lost 4 of 5."
+   }
+  ],
+  "upset_special": {
+   "bowl": "B09",
+   "team": "Georgia Southern",
+   "why": "Toledo is 11-2, but Georgia Southern played a much tougher 80-53 schedule, has a +179 point differential, and won 7 straight."
+  },
+  "closest_game": {
+   "bowl": "B17",
+   "why": "Virginia and Northwestern are both 7-5 with almost identical points scored (347 vs 346) and opponent records (63-59 vs 66-56)."
+  },
+  "how_i_picked": "I weighed opponent strength (combined opponent record and record against winning FBS teams) and point differential most heavily, using common opponents, home-field advantage, and late-season form as tiebreakers.",
+  "summary": "Schedule strength and point differential drive these picks, highlighted by Georgia Southern's upset over 11-2 Toledo and a coin-flip Pinstripe Bowl."
+ },
+ "input_tokens": 33058,
+ "output_tokens": 7972,
+ "usd": 0.04375,
+ "raw_usage": {
+  "completion_tokens": 7972,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5392
+  },
+  "prompt_tokens": 33058,
+  "total_tokens": 41030
+ },
+ "seconds": 34.3
+}

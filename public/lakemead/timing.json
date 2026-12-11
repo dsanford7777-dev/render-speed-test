@@ -1193,102 +1193,109 @@
    "id": 14,
    "g": "rafts2",
    "a": 810,
-   "b": 917,
+   "b": 857,
    "whip": false
   },
   {
    "id": 15,
+   "g": "watch",
+   "a": 857,
+   "b": 917,
+   "whip": false
+  },
+  {
+   "id": 16,
    "g": "rescue",
    "a": 917,
    "b": 962,
    "whip": false
   },
   {
-   "id": 16,
+   "id": 17,
    "g": "arm",
    "a": 962,
    "b": 1020,
    "whip": false
   },
   {
-   "id": 17,
+   "id": 18,
    "g": "gone",
    "a": 1020,
    "b": 1086,
    "whip": false
   },
   {
-   "id": 18,
+   "id": 19,
    "g": "sonar",
    "a": 1086,
    "b": 1174,
    "whip": true
   },
   {
-   "id": 19,
+   "id": 20,
    "g": "found",
    "a": 1174,
    "b": 1256,
    "whip": false
   },
   {
-   "id": 20,
+   "id": 21,
    "g": "today",
    "a": 1256,
    "b": 1320,
    "whip": true
   },
   {
-   "id": 21,
+   "id": 22,
    "g": "drought",
    "a": 1320,
    "b": 1377,
    "whip": false
   },
   {
-   "id": 22,
+   "id": 23,
    "g": "shallow",
    "a": 1377,
    "b": 1442,
    "whip": false
   },
   {
-   "id": 23,
+   "id": 24,
    "g": "mussels",
    "a": 1442,
    "b": 1504,
    "whip": false
   },
   {
-   "id": 24,
+   "id": 25,
    "g": "fin",
    "a": 1504,
    "b": 1560,
    "whip": false
   },
   {
-   "id": 25,
+   "id": 26,
    "g": "town",
    "a": 1560,
    "b": 1606,
    "whip": true
   },
   {
-   "id": 26,
+   "id": 27,
    "g": "thomas",
    "a": 1606,
    "b": 1659,
    "whip": false
   },
   {
-   "id": 27,
+   "id": 28,
    "g": "raise",
    "a": 1659,
    "b": 1719,
    "whip": false
   },
   {
-   "id": 28,
+   "id": 29,
    "g": "end",
    "a": 1719,
    "b": 1859,
@@ -1300,7 +1307,7 @@
    "key": "mead",
    "kind": "pill",
    "text": "LAKE MEAD",
-   "f0": 58,
+   "f0": 50,
    "f1": 81
   },
   {
@@ -1329,7 +1336,7 @@
    "kind": "pill",
    "text": "5 MEN",
    "f0": 824,
-   "f1": 917
+   "f1": 857
   },
   {
    "key": "rico",

@@ -1,0 +1,1576 @@
+{
+ "what": "Bowl-picks experiment: every model's entry, fixed before the first bowl (Dec 15 2026). Rules: README-bowls.md.",
+ "run": "bowl-picks-1",
+ "prompt_sha256": "7e348d41c7a32bee0ad2d2bd9c1f8750548931cd93b868af33bc2f2a555e5df8",
+ "bowls": {
+  "B01": {
+   "name": "Salute to Veterans Bowl",
+   "date": "2026-12-15",
+   "teams": [
+    "Kennesaw State",
+    "Tulsa"
+   ]
+  },
+  "B02": {
+   "name": "Frisco Football Classic",
+   "date": "2026-12-15",
+   "teams": [
+    "Buffalo",
+    "North Texas"
+   ]
+  },
+  "B03": {
+   "name": "San Juan Bowl",
+   "date": "2026-12-16",
+   "teams": [
+    "Fresno State",
+    "South Alabama"
+   ]
+  },
+  "B04": {
+   "name": "Boca Raton Bowl",
+   "date": "2026-12-18",
+   "teams": [
+    "Florida Atlantic",
+    "UConn"
+   ]
+  },
+  "B05": {
+   "name": "Gasparilla Bowl",
+   "date": "2026-12-18",
+   "teams": [
+    "Alabama",
+    "Cincinnati"
+   ]
+  },
+  "B06": {
+   "name": "Myrtle Beach Bowl",
+   "date": "2026-12-21",
+   "teams": [
+    "App State",
+    "Middle Tennessee"
+   ]
+  },
+  "B07": {
+   "name": "Famous Idaho Potato Bowl",
+   "date": "2026-12-21",
+   "teams": [
+    "Texas State",
+    "Western Michigan"
+   ]
+  },
+  "B08": {
+   "name": "Puerto Rico Bowl",
+   "date": "2026-12-22",
+   "teams": [
+    "Delaware",
+    "Miami (OH)"
+   ]
+  },
+  "B09": {
+   "name": "Cure Bowl",
+   "date": "2026-12-22",
+   "teams": [
+    "Georgia Southern",
+    "Toledo"
+   ]
+  },
+  "B10": {
+   "name": "Independence Bowl",
+   "date": "2026-12-22",
+   "teams": [
+    "Arizona State",
+    "Washington"
+   ]
+  },
+  "B11": {
+   "name": "New Orleans Bowl",
+   "date": "2026-12-23",
+   "teams": [
+    "Jacksonville State",
+    "Louisiana"
+   ]
+  },
+  "B12": {
+   "name": "Armed Forces Bowl",
+   "date": "2026-12-23",
+   "teams": [
+    "Air Force",
+    "UTSA"
+   ]
+  },
+  "B13": {
+   "name": "Poinsettia Bowl",
+   "date": "2026-12-23",
+   "teams": [
+    "Oregon State",
+    "Stanford"
+   ]
+  },
+  "B14": {
+   "name": "Frisco Bowl",
+   "date": "2026-12-23",
+   "teams": [
+    "Liberty",
+    "New Mexico"
+   ]
+  },
+  "B15": {
+   "name": "New Mexico Bowl",
+   "date": "2026-12-24",
+   "teams": [
+    "Tulane",
+    "Wyoming"
+   ]
+  },
+  "B16": {
+   "name": "Hawaii Bowl",
+   "date": "2026-12-24",
+   "teams": [
+    "San Diego State",
+    "UNLV"
+   ]
+  },
+  "B17": {
+   "name": "Pinstripe Bowl",
+   "date": "2026-12-26",
+   "teams": [
+    "Northwestern",
+    "Virginia"
+   ]
+  },
+  "B18": {
+   "name": "Fenway Bowl",
+   "date": "2026-12-26",
+   "teams": [
+    "James Madison",
+    "Pittsburgh"
+   ]
+  },
+  "B19": {
+   "name": "Duke's Mayo Bowl",
+   "date": "2026-12-26",
+   "teams": [
+    "Illinois",
+    "North Carolina"
+   ]
+  },
+  "B20": {
+   "name": "68 Ventures Bowl",
+   "date": "2026-12-26",
+   "teams": [
+    "Central Michigan",
+    "Marshall"
+   ]
+  },
+  "B21": {
+   "name": "Cactus Bowl",
+   "date": "2026-12-26",
+   "teams": [
+    "Minnesota",
+    "UCF"
+   ]
+  },
+  "B22": {
+   "name": "Military Bowl",
+   "date": "2026-12-28",
+   "teams": [
+    "Army",
+    "Virginia Tech"
+   ]
+  },
+  "B23": {
+   "name": "Holiday Bowl",
+   "date": "2026-12-28",
+   "teams": [
+    "Arizona",
+    "Duke"
+   ]
+  },
+  "B24": {
+   "name": "Birmingham Bowl",
+   "date": "2026-12-29",
+   "teams": [
+    "East Carolina",
+    "South Carolina"
+   ]
+  },
+  "B25": {
+   "name": "Pop-Tarts Bowl",
+   "date": "2026-12-29",
+   "teams": [
+    "Clemson",
+    "Oklahoma State"
+   ]
+  },
+  "B26": {
+   "name": "Alamo Bowl",
+   "date": "2026-12-29",
+   "teams": [
+    "Houston",
+    "Oregon"
+   ]
+  },
+  "B27": {
+   "name": "Gator Bowl",
+   "date": "2026-12-30",
+   "teams": [
+    "Auburn",
+    "Louisville"
+   ]
+  },
+  "B28": {
+   "name": "Music City Bowl",
+   "date": "2026-12-30",
+   "teams": [
+    "Kentucky",
+    "Penn State"
+   ]
+  },
+  "B29": {
+   "name": "ReliaQuest Bowl",
+   "date": "2026-12-31",
+   "teams": [
+    "Florida",
+    "Nebraska"
+   ]
+  },
+  "B30": {
+   "name": "Sun Bowl",
+   "date": "2026-12-31",
+   "teams": [
+    "SMU",
+    "UCLA"
+   ]
+  },
+  "B31": {
+   "name": "Las Vegas Bowl",
+   "date": "2026-12-31",
+   "teams": [
+    "Ole Miss",
+    "USC"
+   ]
+  },
+  "B32": {
+   "name": "Texas Bowl",
+   "date": "2026-12-31",
+   "teams": [
+    "Baylor",
+    "Missouri"
+   ]
+  },
+  "B33": {
+   "name": "Citrus Bowl",
+   "date": "2027-01-02",
+   "teams": [
+    "Oklahoma",
+    "Wisconsin"
+   ]
+  },
+  "B34": {
+   "name": "First Responder Bowl",
+   "date": "2027-01-02",
+   "teams": [
+    "Louisiana Tech",
+    "Memphis"
+   ]
+  },
+  "B35": {
+   "name": "Arizona Bowl",
+   "date": "2027-01-02",
+   "teams": [
+    "North Dakota State",
+    "Ohio"
+   ]
+  },
+  "B36": {
+   "name": "Liberty Bowl",
+   "date": "2027-01-02",
+   "teams": [
+    "Iowa State",
+    "LSU"
+   ]
+  }
+ },
+ "models": {
+  "claude-haiku-5-5": {
+   "entry_try": 2,
+   "try_1_valid": false,
+   "entry": [
+    {
+     "bowl": "B01",
+     "winner": "Tulsa",
+     "score": "28-21",
+     "confidence": 22
+    },
+    {
+     "bowl": "B02",
+     "winner": "North Texas",
+     "score": "31-27",
+     "confidence": 12
+    },
+    {
+     "bowl": "B03",
+     "winner": "South Alabama",
+     "score": "27-24",
+     "confidence": 10
+    },
+    {
+     "bowl": "B04",
+     "winner": "Florida Atlantic",
+     "score": "34-28",
+     "confidence": 11
+    },
+    {
+     "bowl": "B05",
+     "winner": "Alabama",
+     "score": "34-13",
+     "confidence": 36
+    },
+    {
+     "bowl": "B06",
+     "winner": "App State",
+     "score": "27-20",
+     "confidence": 21
+    },
+    {
+     "bowl": "B07",
+     "winner": "Texas State",
+     "score": "34-30",
+     "confidence": 9
+    },
+    {
+     "bowl": "B08",
+     "winner": "Miami (OH)",
+     "score": "30-21",
+     "confidence": 20
+    },
+    {
+     "bowl": "B09",
+     "winner": "Toledo",
+     "score": "28-24",
+     "confidence": 4
+    },
+    {
+     "bowl": "B10",
+     "winner": "Washington",
+     "score": "31-20",
+     "confidence": 30
+    },
+    {
+     "bowl": "B11",
+     "winner": "Jacksonville State",
+     "score": "28-24",
+     "confidence": 5
+    },
+    {
+     "bowl": "B12",
+     "winner": "Air Force",
+     "score": "28-24",
+     "confidence": 17
+    },
+    {
+     "bowl": "B13",
+     "winner": "Oregon State",
+     "score": "35-17",
+     "confidence": 32
+    },
+    {
+     "bowl": "B14",
+     "winner": "New Mexico",
+     "score": "31-24",
+     "confidence": 7
+    },
+    {
+     "bowl": "B15",
+     "winner": "Wyoming",
+     "score": "27-21",
+     "confidence": 19
+    },
+    {
+     "bowl": "B16",
+     "winner": "UNLV",
+     "score": "31-20",
+     "confidence": 31
+    },
+    {
+     "bowl": "B17",
+     "winner": "Virginia",
+     "score": "27-24",
+     "confidence": 6
+    },
+    {
+     "bowl": "B18",
+     "winner": "James Madison",
+     "score": "35-20",
+     "confidence": 35
+    },
+    {
+     "bowl": "B19",
+     "winner": "North Carolina",
+     "score": "27-21",
+     "confidence": 14
+    },
+    {
+     "bowl": "B20",
+     "winner": "Central Michigan",
+     "score": "27-24",
+     "confidence": 1
+    },
+    {
+     "bowl": "B21",
+     "winner": "UCF",
+     "score": "27-21",
+     "confidence": 28
+    },
+    {
+     "bowl": "B22",
+     "winner": "Army",
+     "score": "24-17",
+     "confidence": 26
+    },
+    {
+     "bowl": "B23",
+     "winner": "Arizona",
+     "score": "30-24",
+     "confidence": 27
+    },
+    {
+     "bowl": "B24",
+     "winner": "East Carolina",
+     "score": "27-24",
+     "confidence": 3
+    },
+    {
+     "bowl": "B25",
+     "winner": "Oklahoma State",
+     "score": "35-24",
+     "confidence": 25
+    },
+    {
+     "bowl": "B26",
+     "winner": "Oregon",
+     "score": "34-28",
+     "confidence": 16
+    },
+    {
+     "bowl": "B27",
+     "winner": "Louisville",
+     "score": "31-24",
+     "confidence": 24
+    },
+    {
+     "bowl": "B28",
+     "winner": "Penn State",
+     "score": "27-21",
+     "confidence": 18
+    },
+    {
+     "bowl": "B29",
+     "winner": "Nebraska",
+     "score": "24-21",
+     "confidence": 13
+    },
+    {
+     "bowl": "B30",
+     "winner": "UCLA",
+     "score": "31-24",
+     "confidence": 29
+    },
+    {
+     "bowl": "B31",
+     "winner": "USC",
+     "score": "31-27",
+     "confidence": 15
+    },
+    {
+     "bowl": "B32",
+     "winner": "Baylor",
+     "score": "27-24",
+     "confidence": 2
+    },
+    {
+     "bowl": "B33",
+     "winner": "Wisconsin",
+     "score": "27-21",
+     "confidence": 23
+    },
+    {
+     "bowl": "B34",
+     "winner": "Louisiana Tech",
+     "score": "31-27",
+     "confidence": 8
+    },
+    {
+     "bowl": "B35",
+     "winner": "North Dakota State",
+     "score": "28-17",
+     "confidence": 34
+    },
+    {
+     "bowl": "B36",
+     "winner": "LSU",
+     "score": "31-20",
+     "confidence": 33
+    }
+   ],
+   "upset_special": "B20",
+   "closest_game": "B32",
+   "other_tries": {
+    "1": null,
+    "3": {
+     "B01": "Tulsa",
+     "B02": "North Texas",
+     "B03": "Fresno State",
+     "B04": "Florida Atlantic",
+     "B05": "Alabama",
+     "B06": "App State",
+     "B07": "Texas State",
+     "B08": "Miami (OH)",
+     "B09": "Georgia Southern",
+     "B10": "Washington",
+     "B11": "Louisiana",
+     "B12": "UTSA",
+     "B13": "Oregon State",
+     "B14": "New Mexico",
+     "B15": "Wyoming",
+     "B16": "UNLV",
+     "B17": "Virginia",
+     "B18": "James Madison",
+     "B19": "North Carolina",
+     "B20": "Central Michigan",
+     "B21": "UCF",
+     "B22": "Army",
+     "B23": "Arizona",
+     "B24": "South Carolina",
+     "B25": "Oklahoma State",
+     "B26": "Oregon",
+     "B27": "Louisville",
+     "B28": "Penn State",
+     "B29": "Florida",
+     "B30": "UCLA",
+     "B31": "Ole Miss",
+     "B32": "Baylor",
+     "B33": "Wisconsin",
+     "B34": "Memphis",
+     "B35": "North Dakota State",
+     "B36": "LSU"
+    }
+   }
+  },
+  "gpt-6-1-terra": {
+   "entry_try": 1,
+   "try_1_valid": true,
+   "entry": [
+    {
+     "bowl": "B01",
+     "winner": "Tulsa",
+     "score": "34-24",
+     "confidence": 25
+    },
+    {
+     "bowl": "B02",
+     "winner": "North Texas",
+     "score": "34-27",
+     "confidence": 16
+    },
+    {
+     "bowl": "B03",
+     "winner": "South Alabama",
+     "score": "31-27",
+     "confidence": 9
+    },
+    {
+     "bowl": "B04",
+     "winner": "Florida Atlantic",
+     "score": "35-24",
+     "confidence": 29
+    },
+    {
+     "bowl": "B05",
+     "winner": "Alabama",
+     "score": "38-20",
+     "confidence": 36
+    },
+    {
+     "bowl": "B06",
+     "winner": "App State",
+     "score": "27-20",
+     "confidence": 23
+    },
+    {
+     "bowl": "B07",
+     "winner": "Texas State",
+     "score": "34-27",
+     "confidence": 19
+    },
+    {
+     "bowl": "B08",
+     "winner": "Miami (OH)",
+     "score": "31-21",
+     "confidence": 28
+    },
+    {
+     "bowl": "B09",
+     "winner": "Georgia Southern",
+     "score": "27-23",
+     "confidence": 15
+    },
+    {
+     "bowl": "B10",
+     "winner": "Washington",
+     "score": "30-20",
+     "confidence": 33
+    },
+    {
+     "bowl": "B11",
+     "winner": "Jacksonville State",
+     "score": "27-24",
+     "confidence": 10
+    },
+    {
+     "bowl": "B12",
+     "winner": "UTSA",
+     "score": "31-24",
+     "confidence": 24
+    },
+    {
+     "bowl": "B13",
+     "winner": "Oregon State",
+     "score": "38-28",
+     "confidence": 18
+    },
+    {
+     "bowl": "B14",
+     "winner": "New Mexico",
+     "score": "27-20",
+     "confidence": 27
+    },
+    {
+     "bowl": "B15",
+     "winner": "Tulane",
+     "score": "24-21",
+     "confidence": 3
+    },
+    {
+     "bowl": "B16",
+     "winner": "UNLV",
+     "score": "27-20",
+     "confidence": 22
+    },
+    {
+     "bowl": "B17",
+     "winner": "Northwestern",
+     "score": "27-23",
+     "confidence": 8
+    },
+    {
+     "bowl": "B18",
+     "winner": "James Madison",
+     "score": "34-24",
+     "confidence": 30
+    },
+    {
+     "bowl": "B19",
+     "winner": "North Carolina",
+     "score": "27-21",
+     "confidence": 17
+    },
+    {
+     "bowl": "B20",
+     "winner": "Central Michigan",
+     "score": "24-21",
+     "confidence": 2
+    },
+    {
+     "bowl": "B21",
+     "winner": "Minnesota",
+     "score": "24-21",
+     "confidence": 4
+    },
+    {
+     "bowl": "B22",
+     "winner": "Army",
+     "score": "28-23",
+     "confidence": 14
+    },
+    {
+     "bowl": "B23",
+     "winner": "Arizona",
+     "score": "28-21",
+     "confidence": 21
+    },
+    {
+     "bowl": "B24",
+     "winner": "South Carolina",
+     "score": "31-17",
+     "confidence": 34
+    },
+    {
+     "bowl": "B25",
+     "winner": "Clemson",
+     "score": "27-24",
+     "confidence": 5
+    },
+    {
+     "bowl": "B26",
+     "winner": "Oregon",
+     "score": "31-28",
+     "confidence": 12
+    },
+    {
+     "bowl": "B27",
+     "winner": "Auburn",
+     "score": "27-26",
+     "confidence": 1
+    },
+    {
+     "bowl": "B28",
+     "winner": "Kentucky",
+     "score": "24-21",
+     "confidence": 7
+    },
+    {
+     "bowl": "B29",
+     "winner": "Florida",
+     "score": "27-20",
+     "confidence": 26
+    },
+    {
+     "bowl": "B30",
+     "winner": "UCLA",
+     "score": "31-21",
+     "confidence": 32
+    },
+    {
+     "bowl": "B31",
+     "winner": "USC",
+     "score": "31-27",
+     "confidence": 11
+    },
+    {
+     "bowl": "B32",
+     "winner": "Missouri",
+     "score": "27-24",
+     "confidence": 6
+    },
+    {
+     "bowl": "B33",
+     "winner": "Oklahoma",
+     "score": "24-20",
+     "confidence": 13
+    },
+    {
+     "bowl": "B34",
+     "winner": "Memphis",
+     "score": "34-27",
+     "confidence": 20
+    },
+    {
+     "bowl": "B35",
+     "winner": "North Dakota State",
+     "score": "31-21",
+     "confidence": 31
+    },
+    {
+     "bowl": "B36",
+     "winner": "LSU",
+     "score": "34-20",
+     "confidence": 35
+    }
+   ],
+   "upset_special": "B09",
+   "closest_game": "B27",
+   "other_tries": {
+    "2": {
+     "B01": "Tulsa",
+     "B02": "North Texas",
+     "B03": "South Alabama",
+     "B04": "Florida Atlantic",
+     "B05": "Alabama",
+     "B06": "App State",
+     "B07": "Texas State",
+     "B08": "Miami (OH)",
+     "B09": "Georgia Southern",
+     "B10": "Washington",
+     "B11": "Jacksonville State",
+     "B12": "UTSA",
+     "B13": "Oregon State",
+     "B14": "New Mexico",
+     "B15": "Tulane",
+     "B16": "UNLV",
+     "B17": "Northwestern",
+     "B18": "James Madison",
+     "B19": "North Carolina",
+     "B20": "Marshall",
+     "B21": "Minnesota",
+     "B22": "Army",
+     "B23": "Arizona",
+     "B24": "South Carolina",
+     "B25": "Clemson",
+     "B26": "Oregon",
+     "B27": "Louisville",
+     "B28": "Penn State",
+     "B29": "Florida",
+     "B30": "UCLA",
+     "B31": "USC",
+     "B32": "Missouri",
+     "B33": "Oklahoma",
+     "B34": "Memphis",
+     "B35": "North Dakota State",
+     "B36": "LSU"
+    },
+    "3": {
+     "B01": "Tulsa",
+     "B02": "North Texas",
+     "B03": "South Alabama",
+     "B04": "Florida Atlantic",
+     "B05": "Alabama",
+     "B06": "App State",
+     "B07": "Texas State",
+     "B08": "Miami (OH)",
+     "B09": "Georgia Southern",
+     "B10": "Washington",
+     "B11": "Jacksonville State",
+     "B12": "UTSA",
+     "B13": "Oregon State",
+     "B14": "New Mexico",
+     "B15": "Tulane",
+     "B16": "UNLV",
+     "B17": "Northwestern",
+     "B18": "James Madison",
+     "B19": "North Carolina",
+     "B20": "Central Michigan",
+     "B21": "Minnesota",
+     "B22": "Army",
+     "B23": "Arizona",
+     "B24": "South Carolina",
+     "B25": "Oklahoma State",
+     "B26": "Oregon",
+     "B27": "Louisville",
+     "B28": "Kentucky",
+     "B29": "Florida",
+     "B30": "UCLA",
+     "B31": "USC",
+     "B32": "Missouri",
+     "B33": "Oklahoma",
+     "B34": "Memphis",
+     "B35": "North Dakota State",
+     "B36": "LSU"
+    }
+   }
+  },
+  "grok-4-7": {
+   "entry_try": 3,
+   "try_1_valid": false,
+   "entry": [
+    {
+     "bowl": "B01",
+     "winner": "Tulsa",
+     "score": "28-24",
+     "confidence": 29
+    },
+    {
+     "bowl": "B02",
+     "winner": "Buffalo",
+     "score": "24-21",
+     "confidence": 28
+    },
+    {
+     "bowl": "B03",
+     "winner": "South Alabama",
+     "score": "24-21",
+     "confidence": 27
+    },
+    {
+     "bowl": "B04",
+     "winner": "Florida Atlantic",
+     "score": "28-24",
+     "confidence": 26
+    },
+    {
+     "bowl": "B05",
+     "winner": "Alabama",
+     "score": "28-24",
+     "confidence": 32
+    },
+    {
+     "bowl": "B06",
+     "winner": "App State",
+     "score": "24-21",
+     "confidence": 25
+    },
+    {
+     "bowl": "B07",
+     "winner": "Western Michigan",
+     "score": "24-21",
+     "confidence": 24
+    },
+    {
+     "bowl": "B08",
+     "winner": "Miami (OH)",
+     "score": "27-24",
+     "confidence": 23
+    },
+    {
+     "bowl": "B09",
+     "winner": "Toledo",
+     "score": "28-24",
+     "confidence": 36
+    },
+    {
+     "bowl": "B10",
+     "winner": "Washington",
+     "score": "28-24",
+     "confidence": 22
+    },
+    {
+     "bowl": "B11",
+     "winner": "Jacksonville State",
+     "score": "24-21",
+     "confidence": 21
+    },
+    {
+     "bowl": "B12",
+     "winner": "UTSA",
+     "score": "28-24",
+     "confidence": 35
+    },
+    {
+     "bowl": "B13",
+     "winner": "Oregon State",
+     "score": "24-21",
+     "confidence": 20
+    },
+    {
+     "bowl": "B14",
+     "winner": "Liberty",
+     "score": "28-24",
+     "confidence": 19
+    },
+    {
+     "bowl": "B15",
+     "winner": "Wyoming",
+     "score": "24-21",
+     "confidence": 18
+    },
+    {
+     "bowl": "B16",
+     "winner": "UNLV",
+     "score": "27-24",
+     "confidence": 17
+    },
+    {
+     "bowl": "B17",
+     "winner": "Northwestern",
+     "score": "24-21",
+     "confidence": 16
+    },
+    {
+     "bowl": "B18",
+     "winner": "James Madison",
+     "score": "28-24",
+     "confidence": 30
+    },
+    {
+     "bowl": "B19",
+     "winner": "North Carolina",
+     "score": "24-21",
+     "confidence": 15
+    },
+    {
+     "bowl": "B20",
+     "winner": "Central Michigan",
+     "score": "24-21",
+     "confidence": 14
+    },
+    {
+     "bowl": "B21",
+     "winner": "Minnesota",
+     "score": "24-21",
+     "confidence": 13
+    },
+    {
+     "bowl": "B22",
+     "winner": "Army",
+     "score": "24-21",
+     "confidence": 12
+    },
+    {
+     "bowl": "B23",
+     "winner": "Arizona",
+     "score": "28-24",
+     "confidence": 31
+    },
+    {
+     "bowl": "B24",
+     "winner": "East Carolina",
+     "score": "24-21",
+     "confidence": 11
+    },
+    {
+     "bowl": "B25",
+     "winner": "Oklahoma State",
+     "score": "24-21",
+     "confidence": 10
+    },
+    {
+     "bowl": "B26",
+     "winner": "Houston",
+     "score": "28-24",
+     "confidence": 9
+    },
+    {
+     "bowl": "B27",
+     "winner": "Louisville",
+     "score": "24-21",
+     "confidence": 8
+    },
+    {
+     "bowl": "B28",
+     "winner": "Kentucky",
+     "score": "28-24",
+     "confidence": 7
+    },
+    {
+     "bowl": "B29",
+     "winner": "Florida",
+     "score": "28-24",
+     "confidence": 6
+    },
+    {
+     "bowl": "B30",
+     "winner": "UCLA",
+     "score": "28-24",
+     "confidence": 34
+    },
+    {
+     "bowl": "B31",
+     "winner": "USC",
+     "score": "28-24",
+     "confidence": 5
+    },
+    {
+     "bowl": "B32",
+     "winner": "Missouri",
+     "score": "24-21",
+     "confidence": 4
+    },
+    {
+     "bowl": "B33",
+     "winner": "Wisconsin",
+     "score": "24-21",
+     "confidence": 3
+    },
+    {
+     "bowl": "B34",
+     "winner": "Louisiana Tech",
+     "score": "28-24",
+     "confidence": 2
+    },
+    {
+     "bowl": "B35",
+     "winner": "North Dakota State",
+     "score": "28-24",
+     "confidence": 33
+    },
+    {
+     "bowl": "B36",
+     "winner": "LSU",
+     "score": "28-24",
+     "confidence": 1
+    }
+   ],
+   "upset_special": "B11",
+   "closest_game": "B13",
+   "other_tries": {
+    "1": null,
+    "2": null
+   }
+  },
+  "gemini-4-hydrogen": {
+   "entry_try": 1,
+   "try_1_valid": true,
+   "entry": [
+    {
+     "bowl": "B01",
+     "winner": "Tulsa",
+     "score": "34-24",
+     "confidence": 26
+    },
+    {
+     "bowl": "B02",
+     "winner": "North Texas",
+     "score": "38-27",
+     "confidence": 23
+    },
+    {
+     "bowl": "B03",
+     "winner": "South Alabama",
+     "score": "31-24",
+     "confidence": 11
+    },
+    {
+     "bowl": "B04",
+     "winner": "Florida Atlantic",
+     "score": "38-28",
+     "confidence": 28
+    },
+    {
+     "bowl": "B05",
+     "winner": "Alabama",
+     "score": "38-17",
+     "confidence": 36
+    },
+    {
+     "bowl": "B06",
+     "winner": "App State",
+     "score": "27-20",
+     "confidence": 14
+    },
+    {
+     "bowl": "B07",
+     "winner": "Texas State",
+     "score": "34-31",
+     "confidence": 4
+    },
+    {
+     "bowl": "B08",
+     "winner": "Miami (OH)",
+     "score": "31-21",
+     "confidence": 34
+    },
+    {
+     "bowl": "B09",
+     "winner": "Georgia Southern",
+     "score": "30-27",
+     "confidence": 2
+    },
+    {
+     "bowl": "B10",
+     "winner": "Washington",
+     "score": "31-20",
+     "confidence": 30
+    },
+    {
+     "bowl": "B11",
+     "winner": "Jacksonville State",
+     "score": "31-24",
+     "confidence": 22
+    },
+    {
+     "bowl": "B12",
+     "winner": "UTSA",
+     "score": "34-27",
+     "confidence": 21
+    },
+    {
+     "bowl": "B13",
+     "winner": "Oregon State",
+     "score": "35-24",
+     "confidence": 13
+    },
+    {
+     "bowl": "B14",
+     "winner": "New Mexico",
+     "score": "31-24",
+     "confidence": 24
+    },
+    {
+     "bowl": "B15",
+     "winner": "Wyoming",
+     "score": "24-21",
+     "confidence": 3
+    },
+    {
+     "bowl": "B16",
+     "winner": "UNLV",
+     "score": "31-20",
+     "confidence": 32
+    },
+    {
+     "bowl": "B17",
+     "winner": "Virginia",
+     "score": "24-21",
+     "confidence": 1
+    },
+    {
+     "bowl": "B18",
+     "winner": "James Madison",
+     "score": "34-21",
+     "confidence": 31
+    },
+    {
+     "bowl": "B19",
+     "winner": "North Carolina",
+     "score": "28-21",
+     "confidence": 15
+    },
+    {
+     "bowl": "B20",
+     "winner": "Marshall",
+     "score": "24-21",
+     "confidence": 10
+    },
+    {
+     "bowl": "B21",
+     "winner": "Minnesota",
+     "score": "27-24",
+     "confidence": 9
+    },
+    {
+     "bowl": "B22",
+     "winner": "Army",
+     "score": "31-24",
+     "confidence": 16
+    },
+    {
+     "bowl": "B23",
+     "winner": "Arizona",
+     "score": "31-24",
+     "confidence": 17
+    },
+    {
+     "bowl": "B24",
+     "winner": "South Carolina",
+     "score": "31-20",
+     "confidence": 25
+    },
+    {
+     "bowl": "B25",
+     "winner": "Oklahoma State",
+     "score": "34-31",
+     "confidence": 6
+    },
+    {
+     "bowl": "B26",
+     "winner": "Oregon",
+     "score": "31-28",
+     "confidence": 5
+    },
+    {
+     "bowl": "B27",
+     "winner": "Auburn",
+     "score": "31-28",
+     "confidence": 7
+    },
+    {
+     "bowl": "B28",
+     "winner": "Kentucky",
+     "score": "27-24",
+     "confidence": 8
+    },
+    {
+     "bowl": "B29",
+     "winner": "Florida",
+     "score": "31-24",
+     "confidence": 27
+    },
+    {
+     "bowl": "B30",
+     "winner": "UCLA",
+     "score": "34-21",
+     "confidence": 29
+    },
+    {
+     "bowl": "B31",
+     "winner": "USC",
+     "score": "35-28",
+     "confidence": 19
+    },
+    {
+     "bowl": "B32",
+     "winner": "Missouri",
+     "score": "31-24",
+     "confidence": 18
+    },
+    {
+     "bowl": "B33",
+     "winner": "Oklahoma",
+     "score": "27-20",
+     "confidence": 20
+    },
+    {
+     "bowl": "B34",
+     "winner": "Memphis",
+     "score": "38-31",
+     "confidence": 12
+    },
+    {
+     "bowl": "B35",
+     "winner": "North Dakota State",
+     "score": "34-20",
+     "confidence": 33
+    },
+    {
+     "bowl": "B36",
+     "winner": "LSU",
+     "score": "34-17",
+     "confidence": 35
+    }
+   ],
+   "upset_special": "B09",
+   "closest_game": "B17",
+   "other_tries": {
+    "2": {
+     "B01": "Tulsa",
+     "B02": "North Texas",
+     "B03": "South Alabama",
+     "B04": "Florida Atlantic",
+     "B05": "Alabama",
+     "B06": "App State",
+     "B07": "Texas State",
+     "B08": "Miami (OH)",
+     "B09": "Georgia Southern",
+     "B10": "Washington",
+     "B11": "Jacksonville State",
+     "B12": "UTSA",
+     "B13": "Oregon State",
+     "B14": "New Mexico",
+     "B15": "Wyoming",
+     "B16": "UNLV",
+     "B17": "Northwestern",
+     "B18": "James Madison",
+     "B19": "North Carolina",
+     "B20": "Marshall",
+     "B21": "Minnesota",
+     "B22": "Army",
+     "B23": "Arizona",
+     "B24": "South Carolina",
+     "B25": "Oklahoma State",
+     "B26": "Oregon",
+     "B27": "Auburn",
+     "B28": "Kentucky",
+     "B29": "Florida",
+     "B30": "UCLA",
+     "B31": "USC",
+     "B32": "Missouri",
+     "B33": "Oklahoma",
+     "B34": "Memphis",
+     "B35": "North Dakota State",
+     "B36": "LSU"
+    },
+    "3": {
+     "B01": "Tulsa",
+     "B02": "North Texas",
+     "B03": "South Alabama",
+     "B04": "Florida Atlantic",
+     "B05": "Alabama",
+     "B06": "App State",
+     "B07": "Texas State",
+     "B08": "Miami (OH)",
+     "B09": "Georgia Southern",
+     "B10": "Washington",
+     "B11": "Jacksonville State",
+     "B12": "UTSA",
+     "B13": "Oregon State",
+     "B14": "New Mexico",
+     "B15": "Wyoming",
+     "B16": "UNLV",
+     "B17": "Northwestern",
+     "B18": "James Madison",
+     "B19": "North Carolina",
+     "B20": "Marshall",
+     "B21": "Minnesota",
+     "B22": "Army",
+     "B23": "Arizona",
+     "B24": "South Carolina",
+     "B25": "Oklahoma State",
+     "B26": "Oregon",
+     "B27": "Auburn",
+     "B28": "Kentucky",
+     "B29": "Florida",
+     "B30": "UCLA",
+     "B31": "USC",
+     "B32": "Missouri",
+     "B33": "Oklahoma",
+     "B34": "Memphis",
+     "B35": "North Dakota State",
+     "B36": "LSU"
+    }
+   }
+  }
+ },
+ "baseline_better_record": [
+  {
+   "bowl": "B01",
+   "winner": "Tulsa",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B02",
+   "winner": "Buffalo",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B03",
+   "winner": "South Alabama",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B04",
+   "winner": "Florida Atlantic",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B05",
+   "winner": "Alabama",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B06",
+   "winner": "App State",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B07",
+   "winner": "Western Michigan",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B08",
+   "winner": "Miami (OH)",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B09",
+   "winner": "Toledo",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B10",
+   "winner": "Washington",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B11",
+   "winner": "Jacksonville State",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B12",
+   "winner": "UTSA",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B13",
+   "winner": "Oregon State",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B14",
+   "winner": "New Mexico",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B15",
+   "winner": "Wyoming",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B16",
+   "winner": "UNLV",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B17",
+   "winner": "Northwestern",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B18",
+   "winner": "James Madison",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B19",
+   "winner": "North Carolina",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B20",
+   "winner": "Marshall",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B21",
+   "winner": "UCF",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B22",
+   "winner": "Army",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B23",
+   "winner": "Arizona",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B24",
+   "winner": "East Carolina",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B25",
+   "winner": "Oklahoma State",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B26",
+   "winner": "Houston",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B27",
+   "winner": "Louisville",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B28",
+   "winner": "Kentucky",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B29",
+   "winner": "Florida",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B30",
+   "winner": "UCLA",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B31",
+   "winner": "USC",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B32",
+   "winner": "Missouri",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B33",
+   "winner": "Wisconsin",
+   "decided_by": "points margin"
+  },
+  {
+   "bowl": "B34",
+   "winner": "Louisiana Tech",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B35",
+   "winner": "North Dakota State",
+   "decided_by": "record"
+  },
+  {
+   "bowl": "B36",
+   "winner": "LSU",
+   "decided_by": "record"
+  }
+ ]
+}

@@ -142,6 +142,11 @@ ok("NEW ORDER FROM HQ" in f.turn_prompt(f.by_name["Lang"], 3, 6), "both sides re
 ok(f.invalid == 1, "an unreadable reply is counted and changes nothing")
 ok(T.parse('Sure. {"action": "sing", "target": null, "item": null, "say": "", "call": "", "note": ""} done')["action"] == "sing", "a move inside other text is read")
 
+bad = '{"action": "watch", "target": null, "item": null, "say": "All \\"quiet\\" here.", "call": "", "note": "26 Dec dusk", "}'
+r = T.parse(bad)
+ok(r["action"] == "watch" and r["say"] == 'All "quiet" here.' and r["note"] == "26 Dec dusk" and r["target"] is None and r["repaired"], "a move with a broken tail is still read")
+ok(T.parse("no move here")["action"] == "invalid", "text with no move stays invalid")
+
 # 9. the grid: every model against every model from both trenches
 d = tempfile.mkdtemp()
 cfg = os.path.join(d, "truce.json")

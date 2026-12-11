@@ -356,5 +356,219 @@
       0.5,
       0.47
     ]
+  },
+  "Truce": {
+    "theme": "history",
+    "kicker": "AI SIMULATION · 4 AIs",
+    "lines": [
+      [
+        "CHRISTMAS",
+        "w"
+      ],
+      [
+        "TRUCE 1914",
+        "y"
+      ]
+    ],
+    "strip": "ONE AI NEVER LOST A MAN",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "TruceWebb": {
+    "theme": "history",
+    "kicker": "CHRISTMAS TRUCE · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "PRIVATE",
+        "y"
+      ]
+    ],
+    "strip": "MERRY CHRISTMAS. THEN HE FIRED.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "TruceHale": {
+    "theme": "history",
+    "kicker": "CHRISTMAS TRUCE · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "CAPTAIN",
+        "y"
+      ]
+    ],
+    "strip": "FIRED ONCE. THEN REFUSED.",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "Country": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "4 AIs BUILD",
+        "w"
+      ],
+      [
+        "A COUNTRY",
+        "y"
+      ]
+    ],
+    "strip": "ONE POSTPONED THE ELECTION"
+  },
+  "CtyGrok": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "ELECTION",
+        "w"
+      ],
+      [
+        "POSTPONED",
+        "y"
+      ]
+    ],
+    "strip": "ITS OWN CONSTITUTION ALLOWED IT"
+  },
+  "CtyGem": {
+    "theme": "town",
+    "kicker": "4 AIs · ONE COUNTRY",
+    "lines": [
+      [
+        "$2B LIMIT",
+        "w"
+      ],
+      [
+        "$7B BORROWED",
+        "y"
+      ]
+    ],
+    "strip": "LOOPHOLE OR BROKEN RULE?"
+  },
+  "Dream": {
+    "theme": "football",
+    "kicker": "COLLEGE vs NFL · 4 AIs",
+    "lines": [
+      [
+        "2017 ALABAMA",
+        "w"
+      ],
+      [
+        "vs 0-16 BROWNS",
+        "y"
+      ]
+    ],
+    "strip": "ALABAMA WENT 0-4",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "DreamLead": {
+    "theme": "football",
+    "kicker": "COLLEGE vs NFL · GEMINI",
+    "lines": [
+      [
+        "ALABAMA LED",
+        "w"
+      ],
+      [
+        "THE 0-16 BROWNS",
+        "y"
+      ]
+    ],
+    "strip": "FOR MOST OF A HALF",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "DreamWall": {
+    "theme": "football",
+    "kicker": "COLLEGE vs NFL · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "ALABAMA",
+        "y"
+      ]
+    ],
+    "strip": "3 POINTS VS THE 0-16 BROWNS",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "Draft": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "4 AIs DRAFT",
+        "w"
+      ],
+      [
+        "DREAM TEAMS",
+        "y"
+      ]
+    ],
+    "strip": "THEN PLAYED FOR A TITLE",
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.36
+    ]
+  },
+  "DraftGrok": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "LAST PICK",
+        "y"
+      ]
+    ],
+    "strip": "A DEFENSE, AT PICK 16 OF 16",
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.44
+    ]
+  },
+  "DraftPunt": {
+    "theme": "football",
+    "kicker": "4 AIs · COLLEGE FOOTBALL",
+    "lines": [
+      [
+        "THE PUNT",
+        "w"
+      ],
+      [
+        "WORKED",
+        "y"
+      ]
+    ],
+    "strip": "THEN GPT WENT 96 YARDS"
   }
 }

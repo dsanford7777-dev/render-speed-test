@@ -104,11 +104,15 @@ export const crustTex = () => ctex("lmCrust", 1024, 1024, (g, r) => {
 
 /** a B-29 seen from straight above (white on clear, soft edged): its shape darkening the water where it lies (fuselage along v,
  *  nose at v = 1; wings along u). Canvas u spans 46 m, v spans 34 m */
-export const planformTex = () => ctex("lmPlanform2", 512, 512, (g) => {
-  g.clearRect(0, 0, 512, 512); g.filter = "blur(5px)"; g.fillStyle = "#ffffff";
-  const X = (m: number) => 256 + m * 512 / 46, Y = (m: number) => 256 - m * 512 / 34; // m along the span / the length (nose +)
-  g.beginPath(); g.ellipse(X(0), Y(0.2), 1.5 * 512 / 46, 15 * 512 / 34, 0, 0, 6.3); g.fill();
-  g.beginPath(); g.moveTo(X(-21.5), Y(1.4)); g.lineTo(X(-1.4), Y(3.1)); g.lineTo(X(1.4), Y(3.1)); g.lineTo(X(21.5), Y(1.4)); g.lineTo(X(21.5), Y(0.6)); g.lineTo(X(1.4), Y(-2.6)); g.lineTo(X(-1.4), Y(-2.6)); g.lineTo(X(-21.5), Y(0.6)); g.closePath(); g.fill();
-  for (const e of [-13.2, -6.8, 6.8, 13.2]) { g.beginPath(); g.ellipse(X(e), Y(1.4), 1.0 * 512 / 46, 2.1 * 512 / 34, 0, 0, 6.3); g.fill(); }
-  g.beginPath(); g.moveTo(X(-5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-12.6)); g.lineTo(X(5.3), Y(-13.8)); g.lineTo(X(-5.3), Y(-13.8)); g.closePath(); g.fill();
+export const planformTex = () => ctex("lmPlanform4", 512, 512, (g) => {
+  // today's wreck as a soft dark shadow under the water (Lake Mead review 3: hard, thin wings with four engine bumps and a T end
+  // read as a fish skeleton): a round-ended fuselage, broad straight wings with rounded tips, ONE round nacelle (engine 3, the
+  // only one left; world -x), the tailplane rounded, the broken fin a separate blob beside the tail; blurred so no edge is sharp
+  g.clearRect(0, 0, 512, 512); g.filter = "blur(9px)"; g.fillStyle = "#ffffff"; g.lineJoin = "round"; g.lineCap = "round";
+  const X = (m: number) => 256 + m * 512 / 46, Y = (m: number) => 256 - m * 512 / 40; // m across the span (world x) / along the length (nose +)
+  g.beginPath(); g.ellipse(X(0), Y(0.2), 1.7 * 512 / 46, 15.2 * 512 / 40, 0, 0, 6.3); g.fill();
+  g.lineWidth = 4.6 * 512 / 40; g.strokeStyle = "#ffffff"; g.beginPath(); g.moveTo(X(-20.5), Y(0.6)); g.lineTo(X(20.5), Y(0.6)); g.stroke();
+  g.beginPath(); g.ellipse(X(-6.8), Y(1.9), 1.2 * 512 / 46, 2.6 * 512 / 40, 0, 0, 6.3); g.fill();
+  g.lineWidth = 1.8 * 512 / 40; g.beginPath(); g.moveTo(X(-5.0), Y(-13.0)); g.lineTo(X(5.0), Y(-13.0)); g.stroke();
+  g.beginPath(); g.ellipse(X(-4.6), Y(-18.4), 1.9 * 512 / 46, 2.0 * 512 / 40, 0.3, 0, 6.3); g.fill();
 });
