@@ -49,8 +49,10 @@ read as "FDNY" / "MFD". Every source below was opened for this check.
 | 1870 | verified | 15 (stamp) |
 | boss of tammany hall | verified | 15 (the pill's second line) |
 | CITY CHARTER | verified | 15 (the charter's heading (in the world)) |
+| CITY CHARTER 1870 | verified | 15 (the charter's heading with its year, on the paper Tweed puts down (in the world)) |
 | F.D.N.Y. | verified | 17 (the steam engine's new lettering (in the world)) |
 | FDNY | verified | 1, 17 (today's engine's side (in the world)) |
+| NYFD | verified | 1 (stamp, struck through: "it's FDNY, not NYFD") |
 
 ## Fixes
 

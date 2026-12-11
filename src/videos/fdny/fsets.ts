@@ -59,26 +59,45 @@ const spokeWheel = (rb: Batch, x: number, z: number, r: number, wood: THREE.Mate
 // the cab at its left, the +z side's at its right, so FDNY reads the right way round from both sides.
 export const buildTruck = () => {
   const G = new THREE.Group(), rb = new Batch(), { hl, hw, h } = TRUCK, red = M("fdTrRed", "#c01e22"), dk = M("fdTrDk", "#1e1e22"), chrome = M("fdTrCh", "#cfd2d8"), tire = M("fdTire", "#1a1a1c");
-  const cabL = 2.3, y0 = 0.55;
+  const cabL = 2.3, y0 = 0.55, cabTop = h + 0.32;
   rb.add(B(-hl, y0, -hw, hl - cabL - 0.05, h - 0.1, hw), red);
   rb.add(B(hl - cabL, y0, -hw, hl, h, hw), red);
-  // the bumper, the step under the cab door, the light bar on the cab's roof, the ladder on its rack along the body's top
+  // the cab stands taller than the body: its raised roof, a dark windscreen wrapping the front, side windows, the light bar
+  const glass = M("fdTrGlass", "#4a5a6a");
+  rb.add(B(hl - cabL, h - 0.02, -hw, hl - 0.15, cabTop, hw), red);
+  rb.add(B(hl - 0.15, h - 0.02, -hw + 0.08, hl + 0.01, cabTop - 0.05, hw - 0.08), glass);
+  for (const s of [-1, 1]) rb.add(B(hl - cabL + 0.25, h + 0.02, s * (hw + 0.005), hl - 0.3, cabTop - 0.06, s * (hw + 0.012)), glass);
+  rb.add(B(hl - 1.6, cabTop, -0.85, hl - 0.3, cabTop + 0.16, 0.85), M("fdLightBar", "#e8282c"));
+  // the bumper, the step under the cab door
   rb.add(B(hl, 0.45, -hw - 0.05, hl + 0.25, 0.75, hw + 0.05), chrome);
   for (const s of [-1, 1]) rb.add(B(hl - cabL + 0.25, 0.35, s * hw, hl - 0.3, 0.45, s * (hw + 0.18)), chrome);
-  rb.add(B(hl - 1.6, h, -0.85, hl - 0.3, h + 0.16, 0.85), M("fdLightBar", "#e8282c"));
-  for (const s of [-1, 1]) rb.add(B(-hl + 0.2, h - 0.1, s * 0.95 - 0.04, hl - cabL - 0.3, h + 0.02, s * 0.95 + 0.04), chrome);
-  for (let x = -hl + 0.4; x < hl - cabL - 0.3; x += 0.42) rb.add(B(x - 0.025, h - 0.06, -0.95, x + 0.025, h, 0.95), chrome);
-  // wheels: a black tyre, a chrome hub disc, the front under the cab, two rear axles
-  for (const x of [hl - 1.2, -hl + 2.2, -hl + 1.0]) for (const s of [-1, 1]) {
-    rb.add(new THREE.CylinderGeometry(0.52, 0.52, 0.36, 28).rotateX(Math.PI / 2).translate(x, 0.52, s * (hw - 0.12)), tire);
-    rb.add(new THREE.CylinderGeometry(0.3, 0.3, 0.38, 20).rotateX(Math.PI / 2).translate(x, 0.52, s * (hw - 0.12)), chrome);
-    rb.add(new THREE.CylinderGeometry(0.08, 0.08, 0.4, 10).rotateX(Math.PI / 2).translate(x, 0.52, s * (hw - 0.12)), dk); }
+  // the aerial ladder bedded on the body: a turntable at the rear, two trussed sides (top and bottom rails with uprights, so it
+  // reads as a ladder from the side), rungs across; it rises a little toward the cab and rests on a cradle behind it
+  const lad = M("fdLadder", "#d8dade"), ty0 = h - 0.1;
+  rb.add(at(cyl(0.75, 0.8, 0.28, 24), -hl + 1.1, ty0 + 0.14, 0), chrome);
+  rb.add(B(hl - cabL - 0.4, ty0, -0.5, hl - cabL - 0.22, cabTop + 0.1, 0.5), dk);
+  { const x0 = -hl - 0.7, x1 = hl - 0.25, yA = ty0 + 0.42, yB = cabTop + 0.22, L = x1 - x0, ang = Math.atan2(yB - yA, L), len = Math.hypot(L, yB - yA);
+    const lg = new THREE.Group(); lg.position.set(x0, yA, 0); lg.rotation.z = ang;
+    const lb = new Batch();
+    for (const s of [-1, 1]) { for (const yy of [0, 0.34]) lb.add(B(0, yy - 0.04, s * 0.5 - 0.035, len, yy + 0.04, s * 0.5 + 0.035), lad);
+      for (let xx = 0.15; xx < len; xx += 0.42) lb.add(B(xx - 0.025, 0, s * 0.5 - 0.02, xx + 0.025, 0.34, s * 0.5 + 0.02), lad); }
+    for (let xx = 0.15; xx < len; xx += 0.3) lb.add(at(cyl(0.022, 0.022, 1.0, 8), xx, 0.02, 0, Math.PI / 2), lad);
+    lb.build(lg, true); G.add(lg);
+    rb.add(B(-hl + 0.75, ty0, -0.55, -hl + 1.45, yA - 0.02, 0.55), dk); }
+  // wheels: a round tyre (a torus over a dark disc), a chrome rim with lug nuts and a hub; the front under the cab, two rear axles
+  for (const x of [hl - 1.2, -hl + 2.2, -hl + 1.0]) for (const s of [-1, 1]) { const z = s * (hw - 0.12);
+    rb.add(new THREE.TorusGeometry(0.4, 0.13, 12, 36).translate(x, 0.53, z + s * 0.06), tire);
+    rb.add(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 28).rotateX(Math.PI / 2).translate(x, 0.53, z), tire);
+    rb.add(new THREE.CylinderGeometry(0.27, 0.27, 0.04, 24).rotateX(Math.PI / 2).translate(x, 0.53, z + s * 0.17), chrome);
+    rb.add(new THREE.TorusGeometry(0.27, 0.025, 6, 24).translate(x, 0.53, z + s * 0.19), M("fdRimRim", "#9a9ca2"));
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; rb.add(new THREE.CylinderGeometry(0.025, 0.025, 0.05, 6).rotateX(Math.PI / 2).translate(x + 0.15 * Math.cos(a), 0.53 + 0.15 * Math.sin(a), z + s * 0.2), dk); }
+    rb.add(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12).rotateX(Math.PI / 2).translate(x, 0.53, z + s * 0.2), dk); }
   rb.build(G, true);
   // the painted sides and the front
   const sideH = h - 0.1 - y0 + 0.0;
   for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * hl, sideH), lam("fdTrSide" + s, () => ({ map: truckSideTex(s < 0) })));
     m.position.set(0, y0 + sideH / 2, s * (hw + 0.012)); if (s < 0) m.rotation.y = Math.PI; m.layers.set(NOINK); G.add(m); }
-  { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * hw, h - y0), lam("fdTrFront", () => ({ map: truckFrontTex() }))); m.position.set(hl + 0.012, y0 + (h - y0) / 2, 0); m.rotation.y = Math.PI / 2; m.layers.set(NOINK); G.add(m); }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * hw, h - y0 - 0.02), lam("fdTrFront", () => ({ map: truckFrontTex() }))); m.position.set(hl + 0.012, y0 + (h - y0) / 2, 0); m.rotation.y = Math.PI / 2; m.layers.set(NOINK); G.add(m); }
   G.traverse((o) => o.layers.set(NOINK));
   return G;
 };
@@ -93,12 +112,15 @@ export const buildPumper = (body: string, trim: string) => {
   rb.add(B(-1.15, 0.62, -0.45, 1.15, 1.35, 0.45), bodyM);
   rb.add(B(-1.18, 1.3, -0.48, 1.18, 1.38, 0.48), trimM);
   rb.add(B(-1.18, 0.62, -0.48, 1.18, 0.7, 0.48), trimM);
-  rb.add(at(cyl(0.2, 0.2, 0.75, 18), 0, 1.35 + 0.375, 0), brass); rb.add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 2.1, 0), brass);
-  rb.add(at(cyl(0.04, 0.04, 0.2, 8), 0, 2.38, 0), brass);
+  // a low brass air chamber (a short rounded dome: a tall one read as a gas cylinder, fdny contact review 12)
+  rb.add(at(cyl(0.17, 0.19, 0.22, 18), 0, 1.35 + 0.11, 0), brass); rb.add(new THREE.SphereGeometry(0.17, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.57, 0), brass);
+  // the pump's rocking beam across the top, pivoted on the posts (the brakes hang from its ends along both sides)
+  rb.add(B(-0.06, PUMPER.brakeY - 0.02, -PUMPER.brakeZ, 0.06, PUMPER.brakeY + 0.06, PUMPER.brakeZ), M("fdPmpBeam", "#8a5a32"));
   for (const s of [-1, 1]) { rb.add(B(-0.06, 1.35, s * 0.44, 0.06, PUMPER.brakeY, s * 0.5), iron);
     rb.add(B(-0.06, PUMPER.brakeY - 0.06, s * 0.5, 0.06, PUMPER.brakeY + 0.04, s * PUMPER.brakeZ), iron);
-    const br = new THREE.CylinderGeometry(0.035, 0.035, 4.2, 8); br.rotateZ(Math.PI / 2); br.translate(0, PUMPER.brakeY, s * PUMPER.brakeZ); rb.add(br, wood); }
-  for (const x of [-0.8, 0.8]) for (const s of [-1, 1]) spokeWheel(rb, x, s * 0.62, 0.5, wood, iron, 12, brass);
+    const br = new THREE.CylinderGeometry(0.05, 0.05, 4.2, 10); br.rotateZ(Math.PI / 2); br.translate(0, PUMPER.brakeY, s * PUMPER.brakeZ); rb.add(br, M("fdPmpBrake", "#b07a44"));
+    for (const ex of [-2.1, 2.1]) rb.add(at(cyl(0.06, 0.06, 0.1, 10), ex, PUMPER.brakeY, s * PUMPER.brakeZ, 0, Math.PI / 2), brass); }
+  { const wb = new Batch(); for (const x of [-0.8, 0.8]) for (const s of [-1, 1]) spokeWheel(wb, x, s * 0.62, 0.5, wood, iron, 12, brass); wb.build(G, false); }
   for (const x of [-0.8, 0.8]) rb.add(B(x - 0.05, 0.45, -0.64, x + 0.05, 0.55, 0.64), iron);
   { const t = new THREE.CylinderGeometry(0.035, 0.04, 1.15, 8); t.rotateZ(Math.PI / 2); t.translate(1.7, 0.6, 0); rb.add(t, wood); }
   rb.add(new THREE.TorusGeometry(0.05, 0.015, 6, 12).rotateY(Math.PI / 2).translate(2.27, 0.6, 0), iron);
@@ -133,7 +155,13 @@ export class Steamer {
     rb.add(B(0.72, 1.98, -0.58, 0.8, 2.35, 0.58), seatM);
     { const fb = B(-0.02, 0, -0.55, 0.02, 0.45, 0.55); fb.rotateZ(-0.5); fb.translate(1.6, 1.5, 0); rb.add(fb, seatM); }
     // the wheels: big at the rear (under the boiler), small at the front (under the seat), the axles
-    for (const s of [-1, 1]) { spokeWheel(rb, -1.3, s * 0.7, STEAM.rearR, wood, iron, 14, brass); spokeWheel(rb, 1.3, s * 0.62, STEAM.frontR, wood, iron, 12, brass); }
+    // (the wheels cast no shadow: their spoke shadows on the street read as ghost wheels, fdny contact review 17)
+    const wb = new Batch();
+    for (const s of [-1, 1]) { spokeWheel(wb, -1.3, s * 0.7, STEAM.rearR, wood, iron, 14, brass); spokeWheel(wb, 1.3, s * 0.62, STEAM.frontR, wood, iron, 12, brass); }
+    wb.build(G, false);
+    // the firebox under the boiler: a dark iron drum down to just above the street, so the far rear wheel does not show
+    // through under the boiler
+    rb.add(at(cyl(0.46, 0.46, 0.62, 24), -1.55, 0.3 + 0.31, 0), iron);
     rb.add(B(-1.36, STEAM.rearR - 0.05, -0.72, -1.24, STEAM.rearR + 0.05, 0.72), iron); rb.add(B(1.24, STEAM.frontR - 0.05, -0.64, 1.36, STEAM.frontR + 0.05, 0.64), iron);
     rb.add(B(-1.34, STEAM.rearR, -0.1, -1.26, 0.85, 0.1), iron); rb.add(B(1.26, STEAM.frontR, -0.1, 1.34, 0.85, 0.1), iron);
     rb.build(G, true);
@@ -280,6 +308,12 @@ export function buildRoom(): RoomSet {
   { const R = dress.club, rb = new Batch(); walls(rb, M("fdClWall", "#3e5a44"), M("fdClCeil", "#e4dcc8"));
     rb.add(B(ox + TABLE.x - TABLE.w / 2, TABLE.y - 0.05, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y, TABLE.z + TABLE.d / 2), oak);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) - 0.04, 0, TABLE.z + sz * (TABLE.d / 2 - 0.08) - 0.04, ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) + 0.04, TABLE.y - 0.05, TABLE.z + sz * (TABLE.d / 2 - 0.08) + 0.04), darkOak);
+    // on the table: pewter mugs with handles, a spread of playing cards, a stack of papers (all lying on its top)
+    { const pew = M("fdPewter", "#a8aab0"), card = M("fdCard", "#f4f0e6"), cardB = M("fdCardB", "#b82a2a"), pap = M("fdPapers", "#ece4cc"), ty = TABLE.y;
+      for (const [mx, mz] of [[-0.62, -0.18], [0.55, 0.22], [-0.1, 0.3]] as [number, number][]) { rb.add(at(cyl(0.05, 0.055, 0.13, 14), ox + TABLE.x + mx, ty + 0.065, TABLE.z + mz), pew);
+        rb.add(new THREE.TorusGeometry(0.035, 0.01, 6, 12).translate(ox + TABLE.x + mx + 0.06, ty + 0.07, TABLE.z + mz), pew); }
+      for (let k = 0; k < 6; k++) { const g = new THREE.BoxGeometry(0.063, 0.004, 0.088); g.rotateY(0.5 * k - 1.2); g.translate(ox + TABLE.x - 0.3 + 0.09 * k, ty + 0.003 + 0.001 * k, TABLE.z - 0.05 + 0.03 * Math.sin(k)); rb.add(g, k % 3 ? card : cardB); }
+      for (let k = 0; k < 5; k++) { const g = new THREE.BoxGeometry(0.22, 0.006, 0.28); g.rotateY(0.06 * k - 0.1); g.translate(ox + TABLE.x + 0.32, ty + 0.004 + 0.007 * k, TABLE.z - 0.15); rb.add(g, pap); } }
     // the fireplace and the tiger in its frame above it
     rb.add(B(ox + 2.2, 0, z1 - 0.3, ox + 3.6, 1.25, z1), M("fdMantel", "#e4dcc8")); rb.add(B(ox + 2.5, 0, z1 - 0.32, ox + 3.3, 0.9, z1 - 0.28), M("fdHearth", "#2a2220"));
     { const t = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("fdTigerM", () => ({ map: tigerTex() }))); t.rotation.y = Math.PI; t.position.set(ox + 2.9, 1.95, z1 - 0.03); R.add(t); }

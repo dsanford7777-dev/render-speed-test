@@ -59,6 +59,8 @@ export type Outfit = {
   chestBig?: boolean;
   /** a polo collar and a short placket in this colour; no row of buttons */ collar?: string;
   /** hat "fire": a number or letters on the front shield (front view only), in `markCol` */ shieldMark?: string;
+  /** a wooden peg in place of the right lower leg (front view, standing: Peter Stuyvesant) */ pegLeg?: boolean;
+  /** a wide white falling collar (band) over the shoulders, 1600s (colour) */ fallingCollar?: string;
   /** a coach's headset (the band's colour): a band over the head, ear cups, a boom microphone */ headset?: string;
   /** hat "helmet": the face mask's colour (default grey) */ mask?: string;
   /** a small beard on the chin only (colour), under the mouth */ goatee?: string;
@@ -496,6 +498,7 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
 const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, yb = hc - H.b + 0.2 * HH, ow = 0.85 * 5 * u, tip = o.hatLevel ? 0 : 3 * u;
   if (o.hat === "fedora") return yb + 1 * u + 0.06 * HH + ow / 2 + tip;
+  if (o.hat === "broad") return yb + 1 * u + 0.07 * HH + ow / 2 + tip;
   if (o.hat === "cowboy") return yb + 0.08 * HH + ow / 2 + tip;
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
@@ -631,6 +634,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[hx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.64 * W, 0.06 * HH, shade(col, 0.82), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "broad") {
+    // a 1600s broad-brimmed felt hat (FDNY, Dec 11 2026: New Amsterdam, 1648): a flat-topped, slightly tapered crown, a dark band,
+    // a very wide flat brim (colour = o.cap). Not a top hat (too tall, 1800s) and not a tricorn (1700s)
+    const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.4 * W, wt = 0.34 * W, col = o.cap ?? "#24222a";
+    const body = R([...sag(yb, wb).map(([x, y]) => [x + hx - cx, y] as P2).reverse(), [hx - wt, yb - ht], [hx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.08 * HH], [hx + wb + 4 * u, yb - 0.08 * HH]]), o.band ?? "#4a3a24", 0.1 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by] = R([[hx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.86 * W, 0.07 * HH, shade(col, 0.85), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "cowboy") {
     // a Western hat (Dubois, 1889): a tall crown pinched into two lobes, a band, a wide brim curled up at both sides (colour = o.cap)
     const hx = cx + 0.5 * H.asym * H.a, yb = crown + 0.2 * HH, ht = 0.5 * HH, wb = 0.415 * W, wt = 0.32 * W, col = o.cap ?? "#b08a5a";
@@ -934,6 +947,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
       const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16 + crouch * 16 * u), (hipY + fy) / 2 - up * 0.08];
+      if (o.pegLeg && side === 1) {
+        // the thigh in the breeches down to the knee, a wooden peg from there to the ground (tapered, an iron ferrule at its foot)
+        const kn = curve([hx, hipY], k, [fx, fy]), kk = kn[Math.floor(kn.length / 2)], ft: P2 = [fx - 2 * u, sole - 1 * u];
+        p.stroke(kn.slice(0, Math.floor(kn.length / 2) + 1), legW * 1.25, legCol);
+        p.poly([[kk[0] - 4.2 * u, kk[1] - 1 * u], [kk[0] + 4.2 * u, kk[1] - 1 * u], [ft[0] + 2.2 * u, ft[1] - 4 * u], [ft[0] - 2.2 * u, ft[1] - 4 * u]], "#9a6a3a", 1.6 * u);
+        p.dot(kk[0], kk[1], 5.4 * u, "#7a5030");
+        p.poly([[ft[0] - 2.4 * u, ft[1] - 5 * u], [ft[0] + 2.4 * u, ft[1] - 5 * u], [ft[0] + 2.2 * u, ft[1]], [ft[0] - 2.2 * u, ft[1]]], "#3a3a40", 1.2 * u);
+        continue;
+      }
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
@@ -1058,6 +1080,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
       }
     });
+    if (o.fallingCollar && !back) { // a wide flat white collar lying over the shoulders, open at the front under the chin
+      const vx = tcx + 2 * u * facing, y0 = chin - 0.08 * HH;
+      for (const s2 of [-1, 1]) p.poly([[vx, y0], [vx + s2 * 0.92 * T.a, y0 + 0.02 * HH], [vx + s2 * 0.98 * T.a, chin + 0.16 * HH], [vx + s2 * 0.5 * T.a, chin + 0.27 * HH], [vx + s2 * 0.06 * T.a, chin + 0.2 * HH]], o.fallingCollar, 1.8 * u);
+    }
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }

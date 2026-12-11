@@ -41,9 +41,12 @@ export const windowTex = () => ctex("fdWindow", 256, 288, (g) => {
 });
 
 /** a held paper: aged sheet, optional heading lines, ruled lines of writing, a signature, an optional seal */
-const paper = (key: string, heads: [string, number][], seal?: string, lines = 7) => ctex(key, 640, 820, (g, r) => {
+const paper = (key: string, heads: [string, number][], seal?: string, lines = 7, hl: Record<number, string> = {}) => ctex(key, 640, 820, (g, r) => {
   oldPaper(g, r, 640, 820, "#f4eedc");
-  let y = 40; for (const [t, sz] of heads) { y += sz * 0.62; fitText(g, t, 320, y, sz, 580, "#1e1610", TIMES, "900"); y += sz * 0.5; }
+  // highlighted heading lines: a marker band behind the words and a thick rule under them
+  let y = 40; for (const [i, [t, sz]] of heads.entries()) { y += sz * 0.62;
+    if (hl[i]) { g.font = `900 ${sz}px ${TIMES}`; const w = Math.min(580, g.measureText(t).width) + 36; g.fillStyle = hl[i]; g.fillRect(320 - w / 2, y - sz * 0.56, w, sz * 1.02); g.fillStyle = "#1e1610"; g.fillRect(320 - w / 2 + 10, y + sz * 0.44, w - 20, 9); }
+    fitText(g, t, 320, y, sz, 580, "#1e1610", TIMES, "900"); y += sz * 0.5; }
   if (heads.length) { g.fillStyle = "#2a1f16"; g.fillRect(50, y + 6, 540, 5); y += 40; } else y = 90;
   for (let k = 0; k < lines; k++) { g.fillStyle = "rgba(42,31,22,0.55)"; g.fillRect(60, y + 10 + k * 40, 360 + r() * 150, 8); }
   g.strokeStyle = "#1f2a5a"; g.lineWidth = 6; g.beginPath(); g.moveTo(80, 700); g.bezierCurveTo(140, 640, 180, 740, 240, 680); g.bezierCurveTo(280, 650, 300, 720, 360, 690); g.stroke();
@@ -52,7 +55,11 @@ const paper = (key: string, heads: [string, number][], seal?: string, lines = 7)
     g.strokeStyle = "#f4eedc"; g.lineWidth = 5; g.beginPath(); g.arc(520, 700, 44, 0, 6.3); g.stroke(); }
 });
 /** the 1798 act: the department's legal name in big type, the name's first words biggest */
-export const actTex = () => paper("fdAct", [["THE FIRE", 128], ["DEPARTMENT", 104], ["OF THE CITY OF", 64], ["NEW YORK", 104]], "#7a2a2a", 3);
+const ACT: [string, number][] = [["THE FIRE", 124], ["DEPARTMENT", 104], ["OF THE", 52], ["CITY", 100], ["OF NEW YORK", 76]];
+export const actTex = () => paper("fdAct", ACT, "#7a2a2a", 2);
+/** the act with its words in order: "FIRE DEPARTMENT" marked first (yellow); then "CITY" marked second (blue) */
+export const act1Tex = () => paper("fdAct1", ACT, "#7a2a2a", 2, { 0: "#ffd84a", 1: "#ffd84a" });
+export const act2Tex = () => paper("fdAct2", ACT, "#7a2a2a", 2, { 0: "#ffd84a", 1: "#ffd84a", 3: "#8ec8f0" });
 /** the volunteers' petition (1798): a sheet of writing, a row of signatures, no heading */
 export const petitionTex = () => ctex("fdPetition", 640, 820, (g, r) => {
   oldPaper(g, r, 640, 820, "#f2ead6");
@@ -63,7 +70,7 @@ export const petitionTex = () => ctex("fdPetition", 640, 820, (g, r) => {
 /** the state's order of 1865: lines of writing under a seal, no heading */
 export const orderTex = () => paper("fdOrder", [], "#2a3a6a", 10);
 /** the 1870 city charter: a bound document's cover page */
-export const charterTex = () => paper("fdCharter", [["CITY", 120], ["CHARTER", 120]], "#7a5a1a", 6);
+export const charterTex = () => paper("fdCharter", [["CITY", 130], ["CHARTER", 130], ["1870", 120]], "#7a5a1a", 4);
 
 /** today's engine's side (the -z side shows the cab at the left of the picture, the +z side at the right): red, a white
  *  stripe, the cab's door with its window, roll-up compartment doors, FDNY in big gold letters outlined in black */
@@ -85,11 +92,22 @@ export const truckSideTex = (cabLeft: boolean) => ctex("fdTruck" + (cabLeft ? "L
     g.fillStyle = "#b8bcc2"; g.fillRect(x, 1.42 * PX, w, H - 1.6 * PX);
     for (let y = 1.42 * PX; y < H - 0.2 * PX; y += 14) { g.fillStyle = "rgba(60,60,70,0.25)"; g.fillRect(x, y, w, 3); }
     g.strokeStyle = "#5a1012"; g.lineWidth = 6; g.strokeRect(x, 1.42 * PX, w, H - 1.6 * PX); }
+  // the cab door's emblem: a gold-rimmed Maltese cross under the window
+  { const ex = (cabLeft ? 4.8 - 2.95 : 2.95 + 4.8) * PX, ey = 1.6 * PX, R = 0.3 * PX;
+    g.save(); g.translate(ex, ey); g.lineJoin = "round";
+    const arm = () => { g.beginPath(); g.moveTo(-0.22 * R, 0); g.lineTo(-0.55 * R, -R); g.lineTo(0, -0.78 * R); g.lineTo(0.55 * R, -R); g.lineTo(0.22 * R, 0); g.closePath(); };
+    for (let k = 0; k < 4; k++) { g.save(); g.rotate((k * Math.PI) / 2); arm(); g.fillStyle = "#e0b040"; g.fill(); g.lineWidth = 8; g.strokeStyle = "#1a1210"; g.stroke(); g.restore(); }
+    g.beginPath(); g.arc(0, 0, 0.36 * R, 0, Math.PI * 2); g.fillStyle = "#f4f2ee"; g.fill(); g.lineWidth = 7; g.strokeStyle = "#1a1210"; g.stroke();
+    g.restore(); }
   // FDNY: big gold letters with a black rim across the body's upper half
   { const tx = bx0 + bw / 2, ty = 0.62 * PX; g.font = `900 ${0.92 * PX}px ${SANS}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
     let fs = 0.92 * PX; while (g.measureText("FDNY").width > bw * 0.7) { fs -= 4; g.font = `900 ${fs}px ${SANS}`; }
     g.lineWidth = 22; g.strokeStyle = "#1a1210"; g.strokeText("FDNY", tx, ty);
     const gg = g.createLinearGradient(0, ty - fs / 2, 0, ty + fs / 2); gg.addColorStop(0, "#ffe48a"); gg.addColorStop(0.5, "#e0b040"); gg.addColorStop(1, "#b07a1e"); g.fillStyle = gg; g.fillText("FDNY", tx, ty); }
+  // the wheel arches: dark openings cut up into the body's bottom edge over each wheel (wheel centres 0.53 m up; the plane's
+  // bottom is 0.55 m up and it is 2.4 m tall)
+  for (const wx of [4.8 - 1.2, -4.8 + 2.2, -4.8 + 1.0]) { const ix = (cabLeft ? (4.8 - wx) : (wx + 4.8)) * PX, iy = H + (0.55 - 0.53) * (H / 2.4);
+    g.beginPath(); g.arc(ix, iy, 0.64 * (H / 2.4), Math.PI, 0); g.closePath(); g.fillStyle = "#18161a"; g.fill(); g.lineWidth = 10; g.strokeStyle = "#d8d8dc"; g.stroke(); }
 });
 /** the engine's front: a wide windscreen, the grille, headlights, a bumper */
 export const truckFrontTex = () => ctex("fdTruckFront", 640, 800, (g) => {

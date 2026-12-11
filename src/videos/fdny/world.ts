@@ -15,7 +15,7 @@ import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
 import { V3, FPS, BLK, SUN, groundY, AM, TRUCK, DESK, TABLE, SET } from "./place";
 import { buildStreet, buildRoom, buildTruck, buildPumper, Steamer, STEAM, PUMPER, StreetSet, RoomSet, RoomKind, BlockKey } from "./fsets";
-import { actTex, petitionTex, orderTex, charterTex, signTex } from "./cpaint";
+import { actTex, act1Tex, act2Tex, petitionTex, orderTex, charterTex, signTex } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -57,11 +57,12 @@ export const OUT: Record<string, Who> = {
   boy: who(H({ jacket: "#3e8a4a", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#3e8a4a", skin: "#f2cca8", build: "kid", shirt: "#f2eee4" }) as Outfit, 6003, "boy"),
   // New Amsterdam (1648): Stuyvesant in black with a broad white collar and a tall black hat, a grey-brown moustache and short
   // beard; two fire wardens in a brown and a grey coat, flat caps, each with a leather bucket; a townswoman
-  stuyvesant: who({ jacket: "#1e1e24", pants: "#2a2a30", boots: "#141418", hat: "tophat", cap: "#16161a", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#eec4a0", hair: "#6a5a4a", moustache: "#6a5a4a", beard: "#6a5a4a", beardShort: true, beardNoPatch: true, shirt: "#f4f0e6", sash: "#e8b84a" } as Outfit, 6011, "stuyvesant"),
-  warden1: who({ jacket: "#6a4a2e", pants: "#4a3e30", boots: "#2a1e18", hat: "cap", cap: "#3a3a44", buttons: "#6a4a2e", skin: "#f0c8a4", hair: "#a88a5a", moustache: "#a88a5a", shirt: "#e8dcc4" } as Outfit, 6012, "warden1"),
-  warden2: who({ jacket: "#5a5e52", pants: "#3e3a34", boots: "#2a1e18", hat: "cap", cap: "#5a3a22", buttons: "#5a5e52", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e", shirt: "#e2d8c4" } as Outfit, 6013, "warden2"),
+  // (fdny contact review 4: a broad-brimmed felt hat, not a top hat; a white falling collar, an orange sash, his wooden peg leg)
+  stuyvesant: who({ jacket: "#1e1e24", pants: "#2a2a30", boots: "#141418", hat: "broad", cap: "#1a181e", band: "#6a5030", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#eec4a0", hair: "#6a5a4a", moustache: "#6a5a4a", beard: "#6a5a4a", beardShort: true, beardNoPatch: true, fallingCollar: "#f4f0e6", sash: "#e07a2a", pegLeg: true } as Outfit, 6011, "stuyvesant"),
+  warden1: who({ jacket: "#6a4a2e", pants: "#4a3e30", boots: "#2a1e18", hat: "broad", cap: "#3a3028", hatLevel: true, browUnderBrim: true, buttons: "#6a4a2e", skin: "#f0c8a4", hair: "#a88a5a", moustache: "#a88a5a", fallingCollar: "#e8dcc4" } as Outfit, 6012, "warden1"),
+  warden2: who({ jacket: "#5a5e52", pants: "#3e3a34", boots: "#2a1e18", hat: "broad", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#5a5e52", skin: "#e8bc96", hair: "#3a2a1e", moustache: "#3a2a1e", fallingCollar: "#e2d8c4" } as Outfit, 6013, "warden2"),
   // 1664: an English sergeant hangs the new board: a red coat, a dark felt hat
-  english: who({ jacket: "#a8282a", pants: "#3a3a44", boots: "#1e1e22", hat: "tricorn", cap: "#1e1e22", hatLevel: true, browUnderBrim: true, buttons: "#e8d8a0", skin: "#f0caa4", hair: "#7a5a3a", shirt: "#f2eee4" } as Outfit, 6021, "english"),
+  english: who({ jacket: "#a8282a", pants: "#3a3a44", boots: "#1e1e22", hat: "broad", cap: "#1e1e22", hatLevel: true, browUnderBrim: true, buttons: "#e8d8a0", skin: "#f0caa4", hair: "#7a5a3a", fallingCollar: "#f2eee4" } as Outfit, 6021, "english"),
   // 1798: volunteer firemen in red shirts and leather helmets (white shields); lawmakers in dark coats with white cravats, grey hair
   vol1: who({ jacket: "#b8282a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#ece6d2"), skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#ece6d2", sleeve: "#b8282a", shirt: "#b8282a" } as Outfit, 6031, "vol1"),
   vol2: who({ jacket: "#a82428", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8d8a8"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#ece6d2", sleeve: "#a82428", shirt: "#a82428" } as Outfit, 6032, "vol2"),
@@ -79,8 +80,8 @@ export const OUT: Record<string, Who> = {
   tam2: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2", tie: "#2a3a5a" }) as Outfit, 6072, "tam2"),
   // William Tweed: as foreman (1849-50s) a big man in the company's red shirt, a white helmet with the black 6, dark hair and a
   // short brown beard; in 1870 the same face and beard, heavier, a black frock coat, a diamond pin, bare-headed
-  tweed: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#eec4a0", hair: "#4a3020", moustache: "#6a4228", beard: "#6a4228", beardShort: true, beardNoPatch: true, buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a", build: "stout" } as Outfit, 6081, "tweed"),
-  boss: who(H({ jacket: "#1e1e26", pants: "#2a2a30", boots: "#141418", hat: "hair", hair: "#4a3020", browCol: "#3a2618", moustache: "#6a4228", beard: "#6a4228", beardShort: true, beardNoPatch: true, buttons: "#1e1e26", skin: "#eec4a0", shirt: "#f4f0e6", tie: "#1e1e26", build: "stout" }) as Outfit, 6081, "boss"),
+  tweed: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#eec4a0", hair: "#4a3020", moustache: "#6a4228", beard: "#6a4228", beardNoPatch: true, buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a", build: "stout" } as Outfit, 6081, "tweed"),
+  boss: who(H({ jacket: "#1e1e26", pants: "#2a2a30", boots: "#141418", hat: "hair", hair: "#4a3020", browCol: "#3a2618", moustache: "#6a4228", beard: "#6a4228", beardNoPatch: true, buttons: "#e8c860", skin: "#eec4a0", shirt: "#f4f0e6", tie: "#1e1e26", build: "stout" }) as Outfit, 6081, "boss"),
   // 1865-1870: the paid men of the Metropolitan Fire Department in dark blue with brass buttons and black helmets (black shields
   // with brass rims); a state commissioner in grey with a top hat; the painter in a white smock and a cap
   paid1: who({ jacket: "#1e2a44", pants: "#1e2a44", boots: "#141418", ...FIRE("#2a2a2e"), skin: "#f0caa4", hair: "#4a3424", moustache: "#4a3424", buttons: "#d8b24a", shirt: "#1e2a44" } as Outfit, 6091, "paid1"),
@@ -106,7 +107,7 @@ class CardPool {
     if (flat) m.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, spin)); else { m.quaternion.copy(cam.quaternion); m.rotateZ(spin); } m.scale.setScalar(s); }
 }
 /** papers at their real size (a letter, 21.6 x 27.9 cm; the 1798 act a printed broadside, 44 x 56 cm) */
-export const CARD_SIZE: Record<CardKind, [number, number]> = { act: [0.44, 0.564], petition: [0.216, 0.277], order: [0.216, 0.277], charter: [0.216, 0.277] };
+export const CARD_SIZE: Record<CardKind, [number, number]> = { act: [0.44, 0.564], act1: [0.44, 0.564], act2: [0.44, 0.564], petition: [0.216, 0.277], order: [0.216, 0.277], charter: [0.216, 0.277] };
 
 export class FdWorld {
   root = new THREE.Group();
@@ -119,7 +120,7 @@ export class FdWorld {
   private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh;
   private truck: THREE.Group; private pumpers: THREE.Group[] = []; private steamer = new Steamer(); private horses: Horse[] = []; private collars: THREE.Mesh[] = [];
   private reins: THREE.Mesh[] = []; private ropes: THREE.Mesh[] = []; private knots: THREE.Mesh[] = [];
-  private buckets: THREE.Group[] = []; private trumpet: THREE.Group; private brush: THREE.Group; private scraper: THREE.Group;
+  private buckets: THREE.Group[] = []; private helmet = new THREE.Group(); private trumpet: THREE.Group; private brush: THREE.Group; private scraper: THREE.Group;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -144,7 +145,7 @@ export class FdWorld {
     { const rp = lam("fdRope", () => ({ color: "#c8b080" })); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.BufferGeometry(), rp); m.visible = false; m.layers.set(NOINK); R.add(m); this.ropes.push(m);
       const k = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), rp); k.visible = false; k.layers.set(NOINK); R.add(k); this.knots.push(k); } }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { act: actTex, petition: petitionTex, order: orderTex, charter: charterTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { act: actTex, act1: act1Tex, act2: act2Tex, petition: petitionTex, order: orderTex, charter: charterTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
     // a leather fire bucket: a tapered dark-brown pail, a painted band, a rope bail (its origin at the bail's top, where the hand is)
@@ -154,6 +155,14 @@ export class FdWorld {
       const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.124, 0.12, 0.05, 16, 1, true), band); bd.position.y = -0.3; g.add(bd);
       const bail = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 16, Math.PI), lea); bail.position.y = -0.2; bail.scale.y = 1.4; g.add(bail);
       g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.buckets.push(g); }
+    // a fireman's old leather helmet held in the hand (Tweed's, Engine Company 6): a black dome with a comb, a brim running long
+    // at the back, a white front shield with a black 6 (its origin at the dome's middle, the shield toward local -z)
+    { const H = this.helmet, blk = lam("fdHelmB", () => ({ color: "#1e1c1e" }));
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), blk); dome.scale.set(1, 1.0, 1.25); H.add(dome);
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.015, 24), blk); brim.scale.set(1, 1, 1.45); brim.position.z = 0.05; H.add(brim);
+      const comb = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.03, 0.26), blk); comb.position.y = 0.115; H.add(comb);
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.13), new THREE.MeshLambertMaterial({ map: signTex("6", "", "#f2eee2", "#120c16", 220, 260) })); sh.rotation.y = Math.PI; sh.rotation.x = 0.25; sh.position.set(0, 0.08, -0.16); H.add(sh);
+      H.visible = false; H.traverse((o) => o.layers.set(NOINK)); R.add(H); }
     // the foreman's speaking trumpet: a long brass cone (its origin at the mouthpiece, pointing up along +y)
     this.trumpet = new THREE.Group(); { const br = lam("fdBrassT", () => ({ color: "#e0b448" })); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.02, 0.62, 16, 1, true), new THREE.MeshLambertMaterial({ color: "#e0b448", side: THREE.DoubleSide })); c.position.y = 0.31; this.trumpet.add(c);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.012, 6, 20), br); rim.rotation.x = Math.PI / 2; rim.position.y = 0.62; this.trumpet.add(rim); }
@@ -212,7 +221,7 @@ export class FdWorld {
       const S = this.street; S.amOld.visible = S.amNew.visible = false;
       if (bk === "amst") { const b = st.board ?? "old";
         if (b === "old") { S.amOld.visible = true; S.amOld.position.set(BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1); S.amOld.rotation.set(0, 0, 0); }
-        else { S.amOld.visible = true; S.amOld.position.set(BLK.AMST + AM.postX + 0.9, 0.03, AM.postZ - 0.5); S.amOld.rotation.set(-Math.PI / 2, 0, 0.25);
+        else { S.amOld.visible = true; const dn = st.boardDown ?? [BLK.AMST + AM.postX + 0.9, 0.03, AM.postZ - 0.5]; S.amOld.position.set(...dn); S.amOld.rotation.set(Math.PI / 2, 0, -0.08);
           S.amNew.visible = true; const np = st.boardAt ?? [BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1]; S.amNew.position.set(...np); S.amNew.rotation.set(0, 0, 0); } }
       S.oldSign.visible = !!st.oldSign; }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
@@ -236,6 +245,7 @@ export class FdWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.buckets.forEach((g, i) => { const q = st.buckets?.[i]; g.visible = !!q; if (q) { g.position.set(...q); g.rotation.set(0, 0, 0); } });
+    this.helmet.visible = !!st.helmet; if (st.helmet) { this.helmet.position.set(...st.helmet.p); this.helmet.rotation.set(0, st.helmet.yaw, 0); }
     this.trumpet.visible = !!st.trumpet; if (st.trumpet) { this.trumpet.position.set(...st.trumpet.p); this.trumpet.rotation.set(0, 0, 0); this.trumpet.quaternion.setFromUnitVectors(V(0, 1, 0), V(...st.trumpet.dir).normalize()); }
     for (const [k, g] of [["brush", this.brush], ["scraper", this.scraper]] as const) { const t = st.tool?.kind === k ? st.tool : undefined; g.visible = !!t; if (t) { g.position.set(...t.p); g.quaternion.setFromUnitVectors(V(0, 1, 0), V(...t.dir).normalize()); } }
     // ---- cast ----
