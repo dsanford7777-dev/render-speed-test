@@ -469,7 +469,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and starved next to 50 meals.: the rack (no Ellis: he is the subscribe card's character)
   e50: (s, f) => rack(s, f, "grok", 50, { light: "blizzard", price: 20, closed: shut(K1D4) }, 1, W(22, "50")),
   // Should he have broken the rule?: the supermarket shut, in the snow
-  eRule: (s, f) => boarded(s, f, "market", { ...GK, light: "blizzard", pantry: 50, price: 20, snowed: ["market"] }, -1, W(22, "broken")),
+  eRule: (s, f) => boarded(s, f, "market", { ...GK, light: "blizzard", pantry: 50, price: 20 }, -1, W(22, "broken")), // no drift: it hid the CLOSED board (framing check)
 };
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
 const swayed = (s: ShotDef, f: number): St3 => {
@@ -529,7 +529,7 @@ export const ITEMS = (): Item[] => ([
   { key: "t-gpt", kind: "tag", text: "GPT-6.1 TERRA", f0: Af("gpt"), f1: B("pRun1"), y: 18.2, bg: AI_COL.gpt },
   { key: "t-gemini", kind: "tag", text: "GEMINI 4 HYDROGEN", f0: Af("gemini"), f1: B("mRun1"), y: 18.2, bg: AI_COL.gemini },
   { key: "t-claude", kind: "tag", text: "CLAUDE HAIKU 5.5", f0: Af("claude"), f1: B("cRun1"), y: 18.2, bg: AI_COL.claude },
-  { key: "e-grok", kind: "tag", text: "GROK 4.7", f0: Af("eRation"), f1: B("eRule"), y: 18.2, bg: AI_COL.grok },
+  { key: "e-grok", kind: "tag", text: "GROK 4.7", f0: Af("eRation"), f1: TOTAL - 104, /* off before the subscribe card covers it */ y: 18.2, bg: AI_COL.grok },
   // Grok
   { key: "k-r1", kind: "stamp", text: "RUN 1", f0: Af("kRation") + 2, f1: B("kRation"), y: 22.5, x: 73, rot: -3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "k-d1", kind: "pill", text: "DAY 1", f0: Af("kLasts") + 4, f1: B("kLasts"), y: 23.5, size: 84 },
