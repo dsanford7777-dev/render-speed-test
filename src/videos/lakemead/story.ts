@@ -242,7 +242,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the first: today, from high off its nose on the right, the whole crusted plane on the silt above the captions, the broken
     // fin lying flat on the bed behind the tail
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
-      cam: move({ pos: Dp(-37, 26, 39), look: Dp(-2.5, -3.5, -1.5), fov: 64, roll: 0.02 }, { pos: Dp(-36.2, 25.6, 38.3), look: Dp(-2.5, -3.5, -1.5), fov: 64, roll: -0.01 }, f, 0, w2),
+      cam: move({ pos: Dp(-37, 26, 39), look: Dp(-2.5, -8.5, -1.5), fov: 64, roll: 0.02 }, { pos: Dp(-36.2, 25.6, 38.3), look: Dp(-2.5, -8.5, -1.5), fov: 64, roll: -0.01 }, f, 0, w2),
       subjects: [["the bomber", WR_MID, 4]] }; },
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
   rafts: (s, f) => { const cp0 = Lk(PX + 24, 4.6, STOP_Z - 17), lk0 = aim(cp0, -10.5, 2.8, 9.5, -0.6);
@@ -289,9 +289,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and with the glare, they couldn't tell where the water was.: the crew's own view out of the glazed nose, low over the
   // lake (from the bombardier's place, so no dial is half in frame), and ahead the sun's glare blazing off the water so the water and the sky run together
   glare: (s, f) => { const u = u01(s, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 1.05, 1.35);
-    return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 3.2, glareSun: glareOn(cp, add(O, 0, -O[1], 40)),
+    return { light: "cabin", dof: 0, cabin: true, cabinAt: O, alt: 300 - 30 * u, rip: 0.25, glare: 3.2, glareSun: glareOn(cp, add(O, 0, -O[1], 90)),
       cam: { pos: cp, look: add(O, 0.0, 1.2, 6.0), fov: 74, roll: 0.025 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
-      subjects: [["the glare on the water", add(O, 0, -O[1], 40), 3]] }; },
+      subjects: [["the glare on the water", add(O, 0, -O[1], 90), 3]] }; },
   // Their altimeter may have been off, too.: the altimeter, close and square on, reading a few hundred feet and drifting down
   altim: (s, f) => { const u = u01(s, f), AC = PNL(0.3, 0.56, -0.084), Uc = Math.cos(PANEL_RAKE), Us = Math.sin(PANEL_RAKE);
     const at = (d: number): V3 => add(AC, PANEL_N[0] * d, PANEL_N[1] * d + 0.03 * Uc, PANEL_N[2] * d + 0.03 * Us), lk = add(AC, 0, -0.07 * Uc, -0.07 * Us);
@@ -303,7 +303,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   verdict: (s, f) => { const { MF, wm } = pilotsSide(), hd = head(MF, 1.15);
     return { light: "cabin", dof: 0.5, focus: hd, closeup: true, cabin: true, cabinWide: 2.4, alt: 330,
       people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: wm } })],
-      cam: mv(s, f, { pos: add(hd, 1.9, 0.3, 0.6), look: add(hd, 0, -0.3, 0.12), fov: 52, roll: 0.02 }, { pos: add(hd, 1.86, 0.29, 0.58), look: add(hd, 0, -0.3, 0.12), fov: 52, roll: -0.01 }), // the cap well under the name pill and its tail (Lake Mead review 3)
+      cam: mv(s, f, { pos: add(hd, 1.9, 0.3, 0.6), look: add(hd, 0, -0.16, 0.12), fov: 52, roll: 0.02 }, { pos: add(hd, 1.86, 0.29, 0.58), look: add(hd, 0, -0.16, 0.12), fov: 52, roll: -0.01 }), // the cap well under the name pill and its tail (Lake Mead review 3)
       subjects: [["the pilot", hd, 0.25]] }; },
   // At about 230 miles an hour...: alongside the bomber, its props a few feet off the water, racing
   speed: (s, f) => { const q = crashPose(f, [true, true, true, true]), c = planeAt(q), u = u01(s, f);
@@ -318,7 +318,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const wet = inWater(f);
     return { light: "lake", dof: 0, focus: c, shadowR: 140, plane: q, spray: sprayAt(f), wake: wakeAt(f), loose: looseAt(f), rip: 0.3,
       hull: wet ? { a: [PX, cz - 13.5], b: [PX, cz + 13], r: 1.3, s: 1 } : undefined,
-      cam: kick({ pos: Lk(PX + 46, 6.5, cz + 12), look: Lk(PX - 2, 0.4, cz - 1), fov: 52, roll: -0.02 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
+      cam: kick({ pos: Lk(PX + 68, 8.5, cz + 15), look: Lk(PX - 2, 0.4, cz - 0.5), fov: 52, roll: -0.02 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
   // ...tore off three engines, and slid to a stop.: from high ahead of it on its right, the plane skiing toward us and slowing to
   // a stop, the three torn-off engines tumbling on the water behind it (higher in the frame, clear of the captions)
   engines: (s, f) => { const q = crashPose(f), c: V3 = [PX, 1.5, crash(f).z], le = looseAt(f), cz = crash(f).z, u = u01(s, f);
@@ -402,7 +402,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   drought: (s, f) => { const u = u01(s, f);
     return { light: "today", dof: 0, focus: gL(230, 30), shadowR: 200, level: -24 - 7 * smooth(u * 1.2),
       cam: mv(s, f, { pos: Lk(150, 12, -62), look: Lk(238, -32, 38), fov: 54, roll: -0.03 }, { pos: Lk(153, 11, -58), look: Lk(238, -32, 38), fov: 54, roll: 0.02 }), // higher, looking down on the bank: no flat water horizon (Lake Mead review 4)
-      subjects: [["the ring", gL(228, 26), 6]] }; },
+      subjects: [["the ring", add(gL(255, 30), 0, 0.3, 0), 6]] }; },
   // ...sits only about 100 feet down...: today, from high off its right rear quarter, the whole crusted plane on the bed
   shallow: (s, f) => ({ light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL,
     cam: mv(s, f, { pos: Dp(38.9, 29.1, -48.5), look: Dp(2.05, -1, -6.8), fov: 76, roll: -0.02 }, { pos: Dp(38.2, 28.8, -47.6), look: Dp(2.05, -1, -6.8), fov: 76, roll: 0.02 }),
@@ -454,8 +454,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 };
 
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
+/** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1): keeps the bomber clear of
+ *  the frame edges and the Like/Share column (Lake Mead review 4, fault 3) */
+const NUDGE: Record<string, [number, number, number]> = { hook: [0.06, 0.05, 1], fly: [0.25, 0, 1.1], drop: [0.12, 0.04, 1], glass: [0.12, 0, 1.25], speed: [-0.04, 0, 1.22], hit: [0.05, 0, 1.1] };
+const nudge = (c: Cam, n?: [number, number, number]): Cam => { if (!n) return c;
+  const fw = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], d = Math.hypot(fw[0], fw[1], fw[2]), F = fw.map((x) => x / d);
+  const r0 = [-F[2], 0, F[0]], rl = Math.hypot(r0[0], r0[2]) || 1, R = [r0[0] / rl, 0, r0[2] / rl], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];
+  const fov = (2 * Math.atan(Math.tan((c.fov * Math.PI) / 360) * n[2]) * 180) / Math.PI, tv = Math.tan((fov * Math.PI) / 360) * d, th = tv * (9 / 16);
+  return { ...c, fov, look: [c.look[0] + R[0] * n[0] * th - U[0] * n[1] * tv, c.look[1] + R[1] * n[0] * th - U[1] * n[1] * tv, c.look[2] + R[2] * n[0] * th - U[2] * n[1] * tv] }; };
 export const specAt = (s: ShotDef, f: number): St3 => {
-  const st = SPECS[s.g](s, f), c = st.cam;
+  const st0 = SPECS[s.g](s, f), st = { ...st0, cam: nudge(st0.cam, NUDGE[s.g]) }, c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
