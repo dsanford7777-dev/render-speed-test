@@ -229,10 +229,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // broad hat stands right of the post, his hand on it
   york: (s, f) => { const Sg = Am(AM.postX - 1.02, AM.postZ - 0.15), bd: V3 = A3(AM.postX, AM.boardY, AM.postZ - 0.1);
     const cam = slide(s, f, A3(AM.postX - 0.15, 1.2, AM.postZ - 5.2), A3(AM.postX - 0.15, 1.0, AM.postZ), 0.15, 50);
-    return { light: "dutch", dof: 0.1, focus: bd, cam, board: "new", boardDown: A3(AM.postX + 0.2, 0.03, AM.postZ - 1.5),
+    return { light: "dutch", dof: 0.1, focus: bd, cam, board: "new", boardDown: A3(AM.postX - 0.3, 0.03, AM.postZ - 1.5),
       people: [P("english", Sg, "smile", 0.5, { heading: PI, hw: [A3(AM.postX - 0.6, 1.25, AM.postZ - 0.14)] })],
       subjects: [["the NEW YORK board", bd, 0.2], ["the Englishman", head(Sg), 0.25]],
-      wholes: [["the name board", A3(AM.postX - 0.65, AM.boardY - 0.2, AM.postZ - 0.15), A3(AM.postX + 0.65, AM.boardY + 0.2, AM.postZ - 0.05)], ["the old board", A3(AM.postX - 0.45, 0, AM.postZ - 1.75), A3(AM.postX + 0.85, 0.06, AM.postZ - 1.25)]] }; },
+      wholes: [["the name board", A3(AM.postX - 0.65, AM.boardY - 0.2, AM.postZ - 0.15), A3(AM.postX + 0.65, AM.boardY + 0.2, AM.postZ - 0.05)], ["the old board", A3(AM.postX - 0.95, 0, AM.postZ - 1.75), A3(AM.postX + 0.35, 0.06, AM.postZ - 1.25)]] }; },
   // But the letters come from somewhere else.: back to today, low by the engine's rear: the camera pushes along its side onto the
   // gold letters (a new angle: fdny contact review 3)
   letters: (s, f) => { const cam = move({ pos: T3(-7.8, 0.9, 3.6), look: T3(-0.4, 2.3, FH.truckZ - 1.25), fov: 48 }, { pos: T3(-5.6, 1.15, 4.6), look: T3(-0.9, 2.35, FH.truckZ - 1.25), fov: 48 }, f, s.a, s.b);
@@ -288,7 +288,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the red pumper", add(p1, 0.6, 1.2, 0), 0.6], ["a puller", head(A1.people[1].p), 0.25], ["a rival", head(B1.people[1].p), 0.25]] }; },
   // brawled in the street,: two men of the rival companies shoving, chest to chest, one with a fist raised (nobody hurt); their
   // mates looking on
-  brawl: (s, f) => { const S6 = Ol(0.32, 3.0), Rv = Ol(-0.4, 3.05), S3 = Ol(1.6, 6.5), R2 = Ol(-1.7, 6.6);
+  brawl: (s, f) => { const S6 = Ol(0.32, 3.0), Rv = Ol(-0.4, 3.05), S3 = Ol(1.45, 6.5), R2 = Ol(-1.45, 6.6);
     const cam = move({ pos: O3(-0.05, 1.6, -1.3), look: O3(-0.05, 1.25, 3.4), fov: 54 }, { pos: O3(-0.1, 1.6, -1.0), look: O3(-0.1, 1.25, 3.4), fov: 54 }, f, s.a, s.b);
     const push = between(S6, Rv, 1.2, cam, 0.06), onR = add(Rv, 0.13, 1.18, -0.08), onS = add(S6, -0.13, 1.12, -0.08); void push;
     return { light: "old", dof: 0.08, focus: head(S6), cam, shadowR: 30,
@@ -328,7 +328,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Volunteers out, paid firemen in,: a volunteer in red walks off to the right along the firehouse front; two paid men in dark blue
   // walk in after him on the near side, well apart (nobody overlaps)
   outin: (s, f) => { const u = u01(s, f), ph = (f * 0.04) % 1;
-    const V1 = Ol(-0.4 - 1.3 * u, OLD.z - 2.0), P1 = Ol(2.0 - 1.2 * u, OLD.z - 4.6), P2 = Ol(0.9 - 1.2 * u, OLD.z - 5.3);
+    const V1 = Ol(-0.3 - 1.1 * u, OLD.z - 2.0), P1 = Ol(1.7 - 1.05 * u, OLD.z - 4.6), P2 = Ol(0.7 - 1.05 * u, OLD.z - 5.3);
     const cam = move({ pos: O3(0.2, 1.6, OLD.z - 12.0), look: O3(0.2, 1.05, OLD.z - 2.5), fov: 50 }, { pos: O3(0.0, 1.6, OLD.z - 11.8), look: O3(0.0, 1.05, OLD.z - 2.5), fov: 50 }, f, s.a, s.b);
     return { light: "old", dof: 0.05, focus: head(P1), cam, shadowR: 30,
       people: [P("six1", V1, "nervous", 0, { side: { phase: ph, mirror: true, stride: 0.7 } }),
@@ -337,7 +337,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // and new letters on every engine: MFD,: the steam engine and its two horses come up the street toward us, three-quarter on from
   // the front: the horses whole with their heads, the driver on his box, M.F.D. on its side
   mfd: (s, f) => { const u = u01(s, f), ep = Ol(-2.8 + 2.4 * smooth(u), 3.5), d = driverAt(ep), rh = reinHands(d), moving = u < 0.85;
-    const cam = move({ pos: O3(9.4, 2.3, -7.6), look: O3(0.9, 1.45, 3.5), fov: 50 }, { pos: O3(9.0, 2.2, -7.0), look: O3(1.4, 1.45, 3.5), fov: 50 }, f, s.a, s.b);
+    const cam = move({ pos: O3(9.2, 2.25, -7.2), look: O3(-0.1, 1.45, 3.5), fov: 50 }, { pos: O3(9.0, 2.2, -7.0), look: O3(1.4, 1.45, 3.5), fov: 50 }, f, s.a, s.b);
     return { light: "old", dof: 0.03, focus: panelAt(ep), cam, shadowR: 40, steam: { p: ep, yaw: 0, hitched: true, moving, phase: f * 0.05, panel: "mfd", reins: rh },
       people: [P("driver", d, "set", 0.3, { mode: "sit", seated: true, onBoard: true, heading: PI, hw: rh })],
       subjects: [["the M.F.D. letters", panelAt(ep), 0.3], ["the driver", head(d, 0.85), 0.25]] }; },
@@ -416,10 +416,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // his old Engine 6 helmet in one hand, the charter up at his chest in the other, both above the captions
   oldfire: (s, f) => { const Bs = Ol(2.45, OLD.z - 2.9);
     const cam = move({ pos: O3(2.45, 1.5, OLD.z - 6.6), look: O3(2.45, 1.05, OLD.z - 2.9), fov: 46 }, { pos: O3(2.42, 1.5, OLD.z - 6.3), look: O3(2.45, 1.05, OLD.z - 2.9), fov: 46 }, f, s.a, s.b);
-    const r = camRight(cam), H = held(cam, add(Bs, r[0] * 0.33, 0, r[2] * 0.33), "charter", 1.2), hp = add(Bs, -r[0] * 0.42, 1.22, -r[2] * 0.42 - 0.15);
+    const r = camRight(cam), H = held(cam, add(Bs, r[0] * 0.33, 0, r[2] * 0.33), "charter", 1.2), hp = add(Bs, -r[0] * 0.42, 1.22, -r[2] * 0.42 - 0.32);
     return { light: "old", dof: 0.05, focus: head(Bs), cam, cards: [H.card], grips: [H.grips[0]], helmet: { p: add(hp, 0, -0.04, 0), yaw: 0 },
       people: [P("boss", Bs, "smile", 0, { heading: PI, hw: [H.hw[0], add(hp, 0, 0.0, 0)], s: 1.06 })],
-      subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the charter", H.card.p, 0.05], ["the helmet", hp, 0.1]] }; },
+      subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the charter", H.card.p, 0.05], ["the helmet", hp, 0.2]] }; },
   // Did you think the fire department came first?: the firefighter by the engine's cab, low and three-quarter on from the front,
   // right of centre, friendly; the left of the frame clear for the mascot
   end: (s, f) => { const Ff = To(2.75, 5.0);
@@ -430,8 +430,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 
 void truckBox; void AM;
 /** every shot is hand-held: a slow sway on top of its move */
+/** framing trims from the local framing check (scripts/qa.mjs): dx slides the camera sideways (metres, + = to its right, so
+ *  the picture moves left, out of the Like / Share column), dy moves only its aim up or down, z widens the lens */
+const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
+  legend: { dy: -0.15 }, whole: { dx: 0.3, z: 1.12, like: ["the engine"] }, half: { dy: -0.08 }, wardens: { dx: 0.3, z: 1.25 }, town: { dx: 0.4 },
+  york: { dx: 0.3, z: 1.15 }, petition: { dx: 0.5 }, lawmakers: { dx: 0.3, z: 1.2 }, name: { z: 1.06 }, first: { dx: 0.15, z: 1.2 },
+  worded: { dx: 0.25, z: 1.15 }, race: { dx: 0.4, z: 1.2, like: ["pumper 1", "pumper 2"] }, brawl: { dx: 0.25 }, six: { dx: 0.15, z: 1.1 },
+  outin: { dx: 0.05 }, mfd: { z: 1.15, like: ["the steam engine"] }, metro: { dx: -0.2 }, five: { like: ["the steam engine"] },
+  boss: { dx: 0.15, z: 1.06 }, charter: { dx: 0.15, z: 1.25, dy: 0.12 }, order: { dx: 0.3, z: 1.38 }, legal: { dx: 0.3, z: 1.2 },
+};
+const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
+  const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
+  return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
 export const specAt = (s: ShotDef, f: number): St3 => {
-  const st = SPECS[s.g](s, f), c = st.cam;
+  const st = trim(SPECS[s.g](s, f), s.g), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
   return { ...st, likeOk: [...(st.likeOk ?? []), "the clerk's desk", "the table"], focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
