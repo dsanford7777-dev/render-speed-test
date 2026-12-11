@@ -81,6 +81,9 @@ import { AbsoluteFill as AF } from "remotion";
 import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
+import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
+import { HungerGrocer, HUNGER_GROCER_FRAMES } from "./videos/hungergrocer/HungerGrocer";
+import { HungerGus, HUNGER_GUS_FRAMES } from "./videos/hungergus/HungerGus";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
 import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
 import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
@@ -104,6 +107,9 @@ const BridgeShortPadded = padded(BridgeShort);
 const DraftPadded = padded(Draft);
 const DraftGrokPadded = padded(DraftGrok);
 const DraftPuntPadded = padded(DraftPunt);
+const HungerPadded = padded(Hunger);
+const HungerGrocerPadded = padded(HungerGrocer);
+const HungerGusPadded = padded(HungerGus);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
 const FahrenheitPadded = padded(FahrenheitShort);
@@ -410,6 +416,12 @@ export const Root: React.FC = () => (<>
   <Composition id="DraftGrokPadded" component={DraftGrokPadded} durationInFrames={DRAFTGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DraftPunt" component={DraftPunt} durationInFrames={DRAFTPUNT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DraftPuntPadded" component={DraftPuntPadded} durationInFrames={DRAFTPUNT_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Hunger" component={Hunger} durationInFrames={HUNGER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerPadded" component={HungerPadded} durationInFrames={HUNGER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGrocer" component={HungerGrocer} durationInFrames={HUNGER_GROCER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGrocerPadded" component={HungerGrocerPadded} durationInFrames={HUNGER_GROCER_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGus" component={HungerGus} durationInFrames={HUNGER_GUS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HungerGusPadded" component={HungerGusPadded} durationInFrames={HUNGER_GUS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PigWarLongPadded" component={PigWarLongPadded} durationInFrames={PIGWARLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Country" component={Country} durationInFrames={COUNTRY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CountryPadded" component={CountryPadded} durationInFrames={COUNTRY_FRAMES + PAD} fps={30} width={1080} height={1920} />

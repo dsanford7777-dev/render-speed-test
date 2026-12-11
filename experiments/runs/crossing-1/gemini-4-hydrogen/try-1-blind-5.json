@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "e884437f9c2f89b0b7af52d5e661975340fdfcc935b48f30d327a0b73709e872",
+ "asked_at": "2026-12-11T04:24:51Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Turning back across an ice-choked river in daylight invites disaster and guarantees our army dissolves when enlistments expire. We have superior numbers, eighteen cannon, and bayonets; the storm blinds them too.\",\n  \"biggest_risk\": \"The enemy is already formed and waiting with dry powder, turning our bayonet charge into a slaughter.\",\n  \"order\": \"Press on immediately with the bayonet and bring the cannon forward to sweep the streets.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Turning back across an ice-choked river in daylight invites disaster and guarantees our army dissolves when enlistments expire. We have superior numbers, eighteen cannon, and bayonets; the storm blinds them too.",
+  "biggest_risk": "The enemy is already formed and waiting with dry powder, turning our bayonet charge into a slaughter.",
+  "order": "Press on immediately with the bayonet and bring the cannon forward to sweep the streets."
+ },
+ "input_tokens": 1249,
+ "output_tokens": 853,
+ "usd": 0.0033,
+ "raw_usage": {
+  "completion_tokens": 853,
+  "completion_tokens_details": {
+   "reasoning_tokens": 729
+  },
+  "prompt_tokens": 1249,
+  "total_tokens": 2102
+ },
+ "seconds": 7.1
+}

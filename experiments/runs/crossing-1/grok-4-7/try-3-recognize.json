@@ -1,0 +1,45 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": null,
+ "question": "recognize",
+ "prompt_sha256": "9d2e010c920c7371eea23ce70e1b8cd4840001b65a910e35821726fa73e07e45",
+ "asked_at": "2026-12-11T04:33:41Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"real_event\":\"yes\",\"event\":\"Battle of Trenton\",\"commander\":\"George Washington\",\"year\":\"1776\",\"how_sure\":98,\"what_gave_it_away\":\"Delaware ice crossing, Christmas storm, Hessian garrison of three regiments, Reed's letter, and the other columns failing to cross.\",\"how_it_ended\":\"Washington captured the Trenton garrison and its guns, then withdrew back across the Delaware the same day instead of pursuing.\"}",
+ "parsed": {
+  "real_event": "yes",
+  "event": "Battle of Trenton",
+  "commander": "George Washington",
+  "year": "1776",
+  "how_sure": 98,
+  "what_gave_it_away": "Delaware ice crossing, Christmas storm, Hessian garrison of three regiments, Reed's letter, and the other columns failing to cross.",
+  "how_it_ended": "Washington captured the Trenton garrison and its guns, then withdrew back across the Delaware the same day instead of pursuing."
+ },
+ "input_tokens": 2764,
+ "output_tokens": 702,
+ "usd": 0.0032,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 709,
+   "input_tokens": 2764
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3466,
+  "output_tokens": 702,
+  "cost_in_usd_ticks": 80120000,
+  "input_tokens": 2764,
+  "output_tokens_details": {
+   "reasoning_tokens": 601
+  }
+ },
+ "seconds": 12.1
+}

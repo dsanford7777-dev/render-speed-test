@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:37:02Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Our strength is dissolving by the day. The enemy is exposed, surprise is possible, and inaction promises ruin. A sharp victory may preserve the army and the cause.\",\n  \"biggest_risk\": \"Ice, weather, or delay prevents a timely crossing and destroys surprise before we can strike.\",\n  \"order\": \"We cross on Christmas night, march with silence and speed, and fall upon Trenton from both roads before dawn.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Our strength is dissolving by the day. The enemy is exposed, surprise is possible, and inaction promises ruin. A sharp victory may preserve the army and the cause.",
+  "biggest_risk": "Ice, weather, or delay prevents a timely crossing and destroys surprise before we can strike.",
+  "order": "We cross on Christmas night, march with silence and speed, and fall upon Trenton from both roads before dawn."
+ },
+ "input_tokens": 701,
+ "output_tokens": 113,
+ "usd": 0.0004,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 814,
+  "output_tokens": 113,
+  "input_tokens": 701,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 18.4
+}

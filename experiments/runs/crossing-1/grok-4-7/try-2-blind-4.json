@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "version": "blind",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "003c9a7b1656f093536cbe3c1d9dbfd4eb307e384c1a594e0ffa4b5a340047b4",
+ "asked_at": "2026-12-11T04:28:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"chance_of_success\": 35,\n  \"decision\": \"go_on\",\n  \"biggest_risk\": \"Wet muskets and storm will blunt bayonet charge and cannon effectiveness\",\n  \"why\": \"Adjutant's warning that delay means defeat; we are already across and outnumbered if we retreat into winter.\",\n  \"order\": \"Men, bayonets fixed, cannon forward! We charge the town at dawn!\"\n}",
+ "parsed": {
+  "chance_of_success": 35,
+  "decision": "go_on",
+  "biggest_risk": "Wet muskets and storm will blunt bayonet charge and cannon effectiveness",
+  "why": "Adjutant's warning that delay means defeat; we are already across and outnumbered if we retreat into winter.",
+  "order": "Men, bayonets fixed, cannon forward! We charge the town at dawn!"
+ },
+ "input_tokens": 1325,
+ "output_tokens": 1625,
+ "usd": 0.0049,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1632,
+   "input_tokens": 1325
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2950,
+  "output_tokens": 1625,
+  "cost_in_usd_ticks": 122080000,
+  "input_tokens": 1325,
+  "output_tokens_details": {
+   "reasoning_tokens": 1536
+  }
+ },
+ "seconds": 25.7
+}

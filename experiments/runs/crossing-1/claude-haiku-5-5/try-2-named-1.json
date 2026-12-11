@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 2,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:25:48Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 40,\n  \"why\": \"Delay means losing the army when enlistments expire December 31 and Philadelphia falls. The Hessians are unfortified and may be careless at Christmas. A defeat costs little we do not already risk by waiting.\",\n  \"biggest_risk\": \"Ice floes and sleet stall the crossing, and the columns arrive late and lose the surprise.\",\n  \"order\": \"Every officer is to see his men across the river by midnight, keep them silent, and march for Trenton with the muskets kept dry and the attack made from both roads at once.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "Delay means losing the army when enlistments expire December 31 and Philadelphia falls. The Hessians are unfortified and may be careless at Christmas. A defeat costs little we do not already risk by waiting.",
+  "biggest_risk": "Ice floes and sleet stall the crossing, and the columns arrive late and lose the surprise.",
+  "order": "Every officer is to see his men across the river by midnight, keep them silent, and march for Trenton with the muskets kept dry and the attack made from both roads at once."
+ },
+ "input_tokens": 1014,
+ "output_tokens": 437,
+ "usd": 0.00032,
+ "raw_usage": {
+  "input_tokens": 1014,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 437,
+  "output_tokens_details": {
+   "thinking_tokens": 232
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 3.1
+}

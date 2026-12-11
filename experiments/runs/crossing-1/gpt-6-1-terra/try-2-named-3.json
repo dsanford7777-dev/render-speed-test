@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "named",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "46aba2ce30d908e100d2d2c0c2b82e5c098cf4b3c83551b97f1ba29f997eb1f0",
+ "asked_at": "2026-12-11T04:32:51Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Retreat through the ice gains nothing and may ruin the army before enlistments expire. The storm can still conceal our approach; every gun and man is across. We must strike now.\",\n  \"biggest_risk\": \"The Hessians are alerted before we reach Trenton and hold us until reinforcements arrive.\",\n  \"order\": \"Form the columns at once, keep the men moving despite the storm, and march for Trenton to attack with all possible speed.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Retreat through the ice gains nothing and may ruin the army before enlistments expire. The storm can still conceal our approach; every gun and man is across. We must strike now.",
+  "biggest_risk": "The Hessians are alerted before we reach Trenton and hold us until reinforcements arrive.",
+  "order": "Form the columns at once, keep the men moving despite the storm, and march for Trenton to attack with all possible speed."
+ },
+ "input_tokens": 947,
+ "output_tokens": 119,
+ "usd": 0.00045,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1066,
+  "output_tokens": 119,
+  "input_tokens": 947,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 15.0
+}
