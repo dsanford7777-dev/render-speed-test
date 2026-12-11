@@ -317,7 +317,12 @@ export function buildLake(): LakeSet {
     found(ST.x - 6, ST.z + 10, 9, 7, 1.1, 1, 0.1); found(ST.x + 9, ST.z + 4, 7, 6, 0.8, 2, 0.12); found(ST.x - 4, ST.z - 8, 11, 6, 0.6, 3, 0.08);
     found(ST.x + 14, ST.z - 12, 6, 5, 1.3, 4, 0.1);
     // the ruins round the Park Service sign (Lake Mead review 4: the sign stood alone on empty sand)
-    found(ST.x - 26.5, ST.z - 15.5, 7, 6, 1.2, 7, 0.1); found(ST.x - 29, ST.z - 26.5, 6, 5, 0.9, 8, 0.05); found(ST.x - 38, ST.z - 24, 4, 3, 0.55, 9, 0.12); found(ST.x - 38.5, ST.z - 11, 3.5, 3, 0.5, 10, 0.2); found(ST.x - 39.6, ST.z - 18.2, 1.5, 1.2, 0.35, 11, 0.15); found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
+    found(ST.x - 26.5, ST.z - 15.5, 7, 6, 1.2, 7, 0.1); found(ST.x - 29, ST.z - 23.5, 5, 4, 0.9, 8, 0.05); found(ST.x - 36.5, ST.z - 21.6, 2.4, 1.8, 0.45, 9, 0.12); found(ST.x - 29.5, ST.z - 10.5, 3.5, 3, 0.6, 10, 0.2);
+    // broken chunks of concrete scattered on the sand in front of the sign, small enough that one at the frame's edge is rubble,
+    // not a cut wall (Lake Mead review 4: an empty lower third)
+    for (let i = 0; i < 26; i++) { const x = ST.x - 39.8 + rr(i * 4.7 + 11) * 4.6, z = ST.z - 22 + rr(i * 8.3 + 5) * 8, w = 0.16 + 0.3 * rr(i * 2.2 + 1), h = 0.06 + 0.1 * rr(i * 3.1 + 2), y = lakeY(x, z);
+      if (Math.abs(z - (ST.z - 18)) < 1.3 && x > ST.x - 35.5) continue;
+      b.add(new THREE.BoxGeometry(w, h, w * (0.6 + 0.8 * rr(i * 5.5))), rr(i * 1.3) > 0.5 ? conc : conc2, new THREE.Matrix4().compose(V(x, y + h * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15 * rr(i), rr(i * 7.1) * 3, 0.15 * rr(i * 2))), V(1, 1, 1))); } found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
     // a cistern's round rim, a short flight of steps up to nothing
     { const x = ST.x + 3, z = ST.z - 1, y = lakeY(x, z); b.add(new THREE.CylinderGeometry(1.3, 1.3, 0.7, 20, 1, true).translate(x, y + 0.2, z), conc2); }
     { const x = ST.x - 12, z = ST.z + 14, y = lakeY(x, z); for (let k = 0; k < 3; k++) b.add(boxGeo(V(x - 0.9, y - 0.2, z - 0.3 * k), V(x + 0.9, y + 0.2 + 0.18 * k, z - 0.3 * k + 0.3)), conc); }
