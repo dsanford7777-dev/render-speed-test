@@ -378,13 +378,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Crater review 4: both men faced away from the shed, one pointed at the other's head, they stood one behind the other,
   // flames sat on the boiler with nothing burning there, and the spoked flywheel was see-through): the shed on the left, its
   // roof burning; the two owners side by side on the right, both in profile facing it; no pointing; flames on the roof only
-  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 0.55, ENGINE.z - 8.0), O2 = gF(ENGINE.x - 1.45, ENGINE.z - 8.1), fl = fireEngine(f);
+  // (Crater recheck of 0540: both still faced screen-left with the shed behind them, so neither watched it): the shed fills
+  // the left of the picture and the two men stand side by side to its right, clear of it, both in profile facing it, watching
+  // it burn
+  machines: (s, f) => { const EN = gF(ENGINE.x, ENGINE.z), O1 = gF(ENGINE.x - 2.8, ENGINE.z - 13.2), O2 = gF(ENGINE.x - 4.15, ENGINE.z - 11.5), fl = fireEngine(f);
     return { light: "night", dof: 0.05, focus: add(EN, 0, 2, 0), glow: 1, key: add(EN, 0, 3, 0), fire: fl, plants: ["none", "none"],
       pools: [{ p: add(EN, 0, 0, -2.5), r: 6.0, k: 0.4 }], goods: ["engine"],
       people: [P("own1", O1, "shock", 0, { side: { phase: 0, mirror: false, stand: true } }), P("own2", O2, "nervous", 0, { side: { phase: 0, mirror: false, stand: true } })],
       smoke: smokeFrom([add(EN, 0, 7, 1.5)], f, 0.8, 3),
       fireLight: [[add(EN, 0.5, 4.6, -1.5), 90], [add(EN, 0, 5, 1), 90], [add(EN, -2, 2.5, -9), 40]],
-      cam: mv(s, f, { pos: add(EN, -0.2, 2.6, -16.2), look: add(EN, -0.25, -1.0, 0), fov: 58, roll: 0.015 }, { pos: add(EN, -0.4, 2.6, -15.9), look: add(EN, -0.4, -1.0, 0), fov: 58, roll: -0.015 }),
+      cam: mv(s, f, { pos: add(EN, -1.8, 2.8, -21.2), look: add(EN, -1.85, -2.35, 0), fov: 58, roll: 0.015 }, { pos: add(EN, -2.0, 2.8, -20.9), look: add(EN, -2.0, -2.35, 0), fov: 58, roll: -0.015 }),
       subjects: [["the boiler house", add(EN, 0, 2.5, 0), 3.2], ["the first owner", head(O1), 0.25], ["the second owner", head(O2), 0.25]] }; },
   // In 1924, a worker dug up a 40-carat...: the worker in profile digging: the blade driven into the soil under his boot, then
   // levered and lifted out with a load; a heap of dug soil beside him (Crater review 2: he held the spade like a cane)
