@@ -155,7 +155,7 @@ const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[
  *  its side edges (Eighth Sinks: a held prop sits in two visible hands at chest height; Crater review 1: the hands hung at the
  *  sides, so the hands are drawn as dots on the paper's edges and the arms end there) */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.9, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
-  const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = 0.148 * s;
+  const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
   const L = add(cp, -r[0] * e, -0.04, -r[2] * e), Rr = add(cp, r[0] * e, -0.04, r[2] * e);
   return { card: { kind, p: cp, spin: 0, s }, hw: [L, Rr], grips: [L, Rr] }; };
 /** a digger's shovel over a shot: thrust down into the soil (first 40 %), then lifted out with a load. Blade in front of him,
@@ -420,16 +420,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...that a powerful London diamond syndicate...: the syndicate itself: two London financiers in top hats either side of the
   // board (DIAMOND SYNDICATE, LONDON, the red arrow to the Arkansas mine), one with his hand on the Arkansas card; the whole
   // board in frame (Crater review 2: the board ran off the frame and no syndicate was shown)
-  syndicate: (s, f) => { const S1 = Rm(1.38, 0, ROOM.z1 - 1.05), S2 = Rm(-1.36, 0, ROOM.z1 - 1.1), u = u01(s, f);
-    // (Crater review 3: two idle financiers, blank wall and floor, the board's words repeated by the captions): the board's
-    // words stand in for "London diamond syndicate" (CAPTION_MUTE); one financier side-on points at the arrow to the Arkansas
-    // mine, the other holds up a stack of banknotes; a table with their papers and money across the lower frame
-    const cam: Cam = { pos: Rm(-0.2 + 0.08 * u, 2.5, -3.9), look: Rm(-0.1 + 0.06 * u, 0.2, ROOM.z1), fov: 64, roll: 0.01 - 0.02 * u };
-    const H = held(cam, S2, "cash", 1.02, 1.3);
-    return { light: "board", dof: 0, focus: Rm(BOARD.x, BOARD.y, ROOM.z1), key: Rm(0.5, 2.8, 1.5), cam,
-      people: [P("synd1", S1, "firm", 0, { side: { phase: 0, mirror: true, stand: true, point: Rm(0.2, 1.5, ROOM.z1 - 0.2) } }), P("synd2", S2, "smile", 0.3, { hw: H.hw, heading: PI })],
-      cards: [H.card], grips: H.grips,
-      subjects: [["the board", Rm(BOARD.x, BOARD.y, ROOM.z1 - 0.15), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H.card.p, 0.05]] }; },
+  syndicate: (s, f) => { const S1 = Rm(0.62, 0, ROOM.z1 - 1.3), S2 = Rm(-0.62, 0, ROOM.z1 - 1.3), u = u01(s, f);
+    // (Crater review 4: the pointing hand ended at the board's frame, the money floated on a chest with both arms down, the
+    // board's lettering was too small to read, and an empty desk filled the lower half): a big DIAMOND SYNDICATE / LONDON sign
+    // on the wall (standing in for the muted caption words) over the board, the two financiers side by side under it, each
+    // holding up a bundle of banknotes in both hands; framed from the knees up, no table
+    const cam: Cam = { pos: Rm(0.05 + 0.08 * u, 1.6, -2.1), look: Rm(0.02 + 0.06 * u, 0.75, ROOM.z1), fov: 50, roll: 0.01 - 0.02 * u };
+    const H1 = held(cam, S1, "cash", 1.0, 1.75), H2 = held(cam, S2, "cash", 1.0, 1.75);
+    return { light: "board", dof: 0, focus: head(S1), key: Rm(0.5, 2.8, 1.5), cam, closeup: true,
+      roomSign: { text: "DIAMOND SYNDICATE", sub: "LONDON", p: Rm(0.0, 2.35, ROOM.z1 - 0.06), w: 2.5, bg: "#1e2a3e", fg: "#f2e6c4" },
+      people: [P("synd1", S1, "firm", 0, { hw: H1.hw, heading: PI }), P("synd2", S2, "smile", 0.3, { hw: H2.hw, heading: PI })],
+      cards: [H1.card, H2.card], grips: [...H1.grips, ...H2.grips],
+      subjects: [["the sign", Rm(0, 2.45, ROOM.z1 - 0.16), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H1.card.p, 0.05], ["the money 2", H2.card.p, 0.05]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
   // investigator, paper and room as shot 19); in the yard in front of plant 1, seen from the plant's side

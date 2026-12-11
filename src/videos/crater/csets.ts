@@ -393,19 +393,9 @@ export function buildRoom(): RoomSet {
     rb.build(R, true); }
   // ---- the board: plastered wall, a framed cork board ----
   { const R = dress.board, rb = new Batch(); walls(rb, M("crBdWall", "#d8d0bc"), M("crBdCeil", "#efe8d8"));
-    rb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.1, BOARD.y - BOARD.h / 2 - 0.1, z1 - 0.12, ox + BOARD.x + BOARD.w / 2 + 0.1, BOARD.y + BOARD.h / 2 + 0.1, z1 - 0.04), darkOak);
-    const mp = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), new THREE.MeshLambertMaterial({ map: boardTex() })); mp.rotation.y = Math.PI; mp.position.set(ox + BOARD.x, BOARD.y, z1 - 0.13); R.add(mp);
-    // a long table in the near foreground with the syndicate's papers and stacks of banknotes on it (Crater review 3: blank
-    // floor filled the lower frame)
-    { const tz = z1 - 4.5, ty = 0.8, tw = 2.6, td = 0.8, cash = M("crCashStk", "#5e8a5a"), band = M("crCashBand", "#efe6cc");
-      rb.add(B(ox - tw / 2, ty - 0.06, tz - td / 2, ox + tw / 2, ty, tz + td / 2), oak);
-      rb.add(B(ox - tw / 2 + 0.02, 0, tz - td / 2 + 0.02, ox + tw / 2 - 0.02, ty - 0.06, tz - td / 2 + 0.06), oak); // a solid front panel to the floor
-      for (const px of [-0.85, 0, 0.85]) rb.add(B(ox + px - 0.36, 0.12, tz - td / 2 - 0.0, ox + px + 0.36, ty - 0.18, tz - td / 2 + 0.02), darkOak); // its panels
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(ox + sx * (tw / 2 - 0.1) - 0.05, 0, tz + sz * (td / 2 - 0.1) - 0.05, ox + sx * (tw / 2 - 0.1) + 0.05, ty - 0.06, tz + sz * (td / 2 - 0.1) + 0.05), darkOak);
-      for (const [cx, cz, n] of [[0.55, -0.12, 3], [0.82, 0.05, 2], [0.62, 0.16, 1], [-0.7, -0.05, 2]] as number[][]) for (let k = 0; k < n; k++) {
-        rb.add(B(ox + cx - 0.1, ty + k * 0.05, tz + cz - 0.05, ox + cx + 0.1, ty + (k + 1) * 0.05 - 0.004, tz + cz + 0.05), cash);
-        rb.add(B(ox + cx - 0.025, ty + k * 0.05, tz + cz - 0.052, ox + cx + 0.025, ty + (k + 1) * 0.05 - 0.002, tz + cz + 0.052), band); }
-      rb.add(B(ox - 0.35, ty, tz - 0.2, ox + 0.05, ty + 0.006, tz + 0.15), M("crPaper", "#f2ead6")); rb.add(B(ox - 0.15, ty + 0.006, tz - 0.1, ox + 0.2, ty + 0.012, tz + 0.22), M("crPaper2", "#ece2c8")); }
+    // (Crater review 4: the cork board's lettering was too small to read): no board; the shot hangs a big lettered sign instead
+    void boardTex; void BOARD;
+    // (Crater review 4: the near table read as a big empty dark desk filling the lower half): no table
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
