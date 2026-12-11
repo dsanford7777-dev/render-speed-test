@@ -222,5 +222,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "shorts",
+    "videoId": "kKf5ORQreaM",
+    "release": "LakeMead-20261211-1228",
+    "asset": "LakeMead.mp4",
+    "publishAt": "2026-12-14T16:00:00Z",
+    "title": "A B-29 Crashed Into Lake Mead and Everyone Walked Away #history #shorts",
+    "caption": "A B-29 Crashed Into Lake Mead and Everyone Walked Away #history\n\nOn July 21, 1948, a B-29 Superfortress flying a secret navigation test dropped low over Lake Mead. The water was smooth as glass, and in the glare the crew couldn't tell where it was. At about 230 miles an hour the bomber hit the lake, skipped, tore off three engines, and slid to a stop. All five men got into two life rafts and were rescued hours later; the worst injury was one broken arm. A private team found the wreck with sonar in 2001, about 280 feet down. Now drought has dropped the lake so far that it sits only about 100 feet down, covered in invasive mussels, while the drowned town of St. Thomas has come back out of the water.\n\nMore on YouTube: @ParadoxTownhq",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
