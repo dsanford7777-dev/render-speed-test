@@ -89,6 +89,8 @@ export type St3 = {
   goods?: string[];
   /** the boiler house left out (the plants' night and fire shots) */
   noEngine?: boolean;
+  /** hide the plants' painted name boards (their lettering would be too small to read) */
+  noSigns?: boolean;
   /** leave Huddleston's farmhouse out (Crater review 3: cut by the frame edge in the park, fee and end shots) */
   noHouse?: boolean;
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
@@ -435,12 +437,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
   // investigator, paper and room as shot 19); in the yard in front of plant 1, seen from the plant's side
-  sabotage: (s, f) => { const A = add(P1F, -3.0, 0, -12.2), Bw = add(P1F, -4.1, 0, -12.3);
-    const cam = mv(s, f, { pos: add(L3(A, Bw, 0.5), -0.05, 1.45, 5.8), look: add(L3(A, Bw, 0.5), 0.05, 1.25, -1), fov: 46, roll: -0.02 }, { pos: add(L3(A, Bw, 0.5), 0.0, 1.45, 5.6), look: add(L3(A, Bw, 0.5), 0.05, 1.25, -1), fov: 46, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
-    return { light: "night", dof: 0.15, focus: head(L3(A, Bw, 0.5)), cam, key: add(L3(A, Bw, 0.5), 0, 4.5, 5), fireLight: [[add(L3(A, Bw, 0.5), -1.0, 3.5, 4), 14]],
-      people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: 0 }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: 0 })],
+  // (Crater review 4: "sabotage the mine" played over a night road with no mine in the picture): from the road, the plant
+  // whole behind them at night, the two men in the near yard passing the money
+  sabotage: (s, f) => { const th = -0.42, d: V3 = [Math.sin(th), 0, Math.cos(th)], r: V3 = [-Math.cos(th), 0, Math.sin(th)], Pc = add(P1F, 0, 0, 5);
+    const C = add(Pc, -35 * d[0], 0, -35 * d[2]), M0 = add(C, 5.6 * d[0], 0, 5.6 * d[2]), A = add(M0, 0.55 * r[0], 0, 0.55 * r[2]), Bw = add(M0, -0.55 * r[0], 0, -0.55 * r[2]);
+    const cam = mv(s, f, { pos: add(C, 0.2 * r[0], 1.5, 0.2 * r[2]), look: add(Pc, 0, -2.4, 0), fov: 70, roll: -0.02 }, { pos: add(C, -0.1 * r[0], 1.5, -0.1 * r[2]), look: add(Pc, -0.3 * r[0], -2.4, -0.3 * r[2]), fov: 70, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
+    return { light: "night", dof: 0, focus: head(M0), cam, key: add(M0, 0, 4.5, -4), fireLight: [[add(M0, 1.0, 3.5, -4), 14]], noEngine: true, noSigns: true, plants: ["whole", "none"],
+      people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: PI }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: PI })],
       cards: [C1.card], grips: [C1.a, C1.b],
-      subjects: [["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
+      subjects: [["the mine", add(P1F, 0, 4, 3), 4], ["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
   // In 1972, Arkansas bought...: the state's official on the field holding up the signed deed (DEED, STATE OF ARKANSAS, a red
   // seal) in both hands, the farmhouse behind; deed and seal well above the captions (Crater review 2)
   deed: (s, f) => { const cam = mv(s, f, { pos: add(OFF, 0.05, 1.5, -4.7), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: 0.02 }, { pos: add(OFF, -0.05, 1.5, -4.5), look: add(OFF, -0.35, 1.15, 1), fov: 46, roll: -0.01 }), H = held(cam, OFF, "deed", 1.02);

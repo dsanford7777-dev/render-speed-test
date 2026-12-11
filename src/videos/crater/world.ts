@@ -279,7 +279,7 @@ export class CrWorld {
       F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; { const hot = (st.fire?.length ?? 0) > 0;
         // (Crater review 4: unreadable sign lettering in the fire, and a pale roof under the flames): in a fire the signs' lettering is
         // left off (the rival plant is named in a pill) and the burning roofs are dark
-        for (const m of PLANT_SIGNS) { m.visible = !hot; m.emissive.set("#686868"); m.color.set("#ffffff"); }
+        for (const m of PLANT_SIGNS) { m.visible = !hot && !st.noSigns; m.emissive.set("#686868"); m.color.set("#ffffff"); }
         M("crTin", "#6e6a6a").color.set(hot ? "#2e2a28" : "#6e6a6a"); M("crTin2", "#3e5a44").color.set(hot ? "#262826" : "#3e5a44"); } F.engine.visible = !st.noEngine; F.house.visible = !st.noHouse; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
