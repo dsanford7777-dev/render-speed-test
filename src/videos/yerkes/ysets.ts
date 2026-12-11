@@ -110,7 +110,7 @@ export function buildStreet(): StreetSet {
       lb.add(B(-0.18, 2.9, -0.14, -0.04, 3.2, -0.1), M("ykRing2", "#2a2a2e")); lb.add(B(0.04, 2.9, -0.14, 0.18, 3.2, -0.1), M("ykRing2", "#2a2a2e"));
       lb.build(gateLeaves, true); gateLeaves.position.set(ox, 0, zf - 0.04); R.add(gateLeaves); }
     // the name over the gate (switched on in the shots that say it)
-    face(R, signTex("EASTERN STATE", "PENITENTIARY", "#2a2a2e", "#ece6d2", 1536, 420), ox, gh + 2.2, zf - 0.08, 7.2, 7.2 * 420 / 1536, "ykPrSign");
+    face(R, signTex("EASTERN STATE", "PENITENTIARY", "#2a2a2e", "#ece6d2", 1536, 420), ox, gh + ar + 2.2, zf - 0.08, 7.2, 7.2 * 420 / 1536, "ykPrSign");
     for (const s of [-1, 1]) lamp(rb, R, ox + s * 6, P.z - 6.4, false);
     rb.build(R, true); }
 
@@ -215,7 +215,11 @@ export function buildStreet(): StreetSet {
     // the raised terrace (stone walls, a paved top, a parapet on its two river-facing edges)
     { const T = TERRACE; rb.add(B(ox + T.x0, 0, T.z0, ox + T.x1, T.y, T.z1, 3), stone);
       plane(R, ox + T.x0, ox + T.x1, T.z0, T.z1, groundMat("ykTerr", "#b2aa9a", true), T.y + 0.01);
-      rb.add(B(ox + T.x0, T.y, T.z1 - 0.5, ox + T.x1, T.y + 1.0, T.z1), stone); rb.add(B(ox + T.x0, T.y, T.z0, ox + T.x0 + 0.5, T.y + 1.0, T.z1), stone); }
+      // the river edge has an iron railing, not a stone parapet, so the river shows through it below the people
+      rb.add(B(ox + T.x0, T.y, T.z1 - 0.3, ox + T.x1, T.y + 0.18, T.z1), stone);
+      for (let x = T.x0 + 0.3; x < T.x1; x += 1.3) rb.add(B(ox + x - 0.03, T.y + 0.18, T.z1 - 0.18, ox + x + 0.03, T.y + 1.05, T.z1 - 0.12), iron);
+      for (const yy of [0.55, 1.02]) rb.add(B(ox + T.x0, T.y + yy, T.z1 - 0.19, ox + T.x1, T.y + yy + 0.05, T.z1 - 0.11), iron);
+      rb.add(B(ox + T.x0, T.y, T.z0, ox + T.x0 + 0.5, T.y + 1.0, T.z1), stone); }
     rb.build(R, true); }
 
   // ---- WALDORF: the Waldorf-Astoria's front at night: a tall brick-and-stone front with lit windows, a canopy, its name ----
@@ -226,10 +230,10 @@ export function buildStreet(): StreetSet {
     kerb(rb, ox - 120, ox + 120, z - 6.2, z - 6);
     rb.add(B(ox - WAL.w / 2, 0, z, ox + WAL.w / 2, WAL.h, z + 30), M("ykWalB", "#7a5a4a"));
     rb.add(B(ox - WAL.w / 2, 0, z - 0.3, ox + WAL.w / 2, 5.2, z), M("ykWalStone", "#b8ae9c"));
-    for (let f = 0; f < 6; f++) rb.add(B(ox - WAL.w / 2, 7 + f * 3.8 - 0.15, z - 0.12, ox + WAL.w / 2, 7 + f * 3.8, z), M("ykWalCourse", "#a89a86"));
+    for (let f = 0; f < 4; f++) rb.add(B(ox - WAL.w / 2, 7 + f * 3.8 - 0.15, z - 0.12, ox + WAL.w / 2, 7 + f * 3.8, z), M("ykWalCourse", "#a89a86"));
     const lit = new THREE.MeshBasicMaterial({ map: litWinTex() }), dark = M("ykWalDark", "#2a2e3e");
     let s = 3; const rr = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-    for (let f = 0; f < 6; f++) for (let i = 0; i < 8; i++) { const wx = ox - WAL.w / 2 + 2.0 + i * 4.3, wy = 8.6 + f * 3.8;
+    for (let f = 0; f < 4; f++) for (let i = 0; i < 10; i++) { const wx = ox - WAL.w / 2 + 2.0 + i * 4.44, wy = 8.6 + f * 3.8;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.0), rr() > 0.45 ? lit : dark); m.rotation.y = Math.PI; m.position.set(wx, wy, z - 0.05); R.add(m); }
     // the entrance: a lit doorway under a canopy on posts
     // glazed double doors, lit from inside (Yerkes review 1, fault 19: the door was a blank pale rectangle)
@@ -239,7 +243,7 @@ export function buildStreet(): StreetSet {
     // the roof: a cornice and a mansard with dormers, so the top reads as a grand hotel, not a cut block
     rb.add(B(ox - WAL.w / 2 - 0.6, WAL.h, z - 0.8, ox + WAL.w / 2 + 0.6, WAL.h + 0.8, z + 30), M("ykWalCornice", "#a89a86"));
     { const rf = new THREE.BoxGeometry(WAL.w - 1, 4, 3); rf.rotateX(-0.45); rf.translate(ox, WAL.h + 2.4, z + 0.8); rb.add(rf, M("ykWalRoof", "#3e4656")); }
-    for (let i = 0; i < 6; i++) { const dx = ox - WAL.w / 2 + 4 + i * 5.2; rb.add(B(dx - 0.8, WAL.h + 0.8, z + 0.2, dx + 0.8, WAL.h + 3.4, z + 1.2), M("ykWalStone", "#b8ae9c"));
+    for (let i = 0; i < 8; i++) { const dx = ox - WAL.w / 2 + 4 + i * 5.14; rb.add(B(dx - 0.8, WAL.h + 0.8, z + 0.2, dx + 0.8, WAL.h + 3.4, z + 1.2), M("ykWalStone", "#b8ae9c"));
       const dw = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), new THREE.MeshBasicMaterial({ map: litWinTex() })); dw.rotation.y = Math.PI; dw.position.set(dx, WAL.h + 1.9, z + 0.17); R.add(dw); }
     rb.add(B(ox - 4, 4.2, z - 5.2, ox + 4, 4.5, z - 0.3), M("ykCanopy", "#3a2a22"));
     for (const sx of [-1, 1]) rb.add(B(ox + sx * 3.8 - 0.08, 0, z - 5.1, ox + sx * 3.8 + 0.08, 4.2, z - 4.9), M("ykBrass", "#b8964a"));

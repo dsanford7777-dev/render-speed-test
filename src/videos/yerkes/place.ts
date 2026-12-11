@@ -33,7 +33,7 @@ export const LOTS = { near: 6, far: 120, waterY: -2.2, st: 196, w: 72, h: 26, d:
 /** a raised river terrace on the near bank (street-local x0..x1, z0..z1, its top at y), for the view across to the station */
 export const TERRACE = { x0: 22, x1: 64, z0: -40, z1: -4, y: 8.5 };
 /** the Waldorf-Astoria's front at z = WAL.z */
-export const WAL = { z: 18, w: 34, h: 30 };
+export const WAL = { z: 18, w: 44, h: 22 };
 /** the street ground: flat (y 0) everywhere except the water, which only cameras look at */
 export const groundY = (_x: number, _z: number) => 0;
 
