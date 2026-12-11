@@ -7,7 +7,7 @@ import { planksHD, stoneHD, facadeHD, roofHD } from "../bridge/paint";
 import { M, noInk, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA } from "./place";
-import { rep, skyTex, SkyKind, signTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex } from "./cpaint";
+import { rep, skyTex, SkyKind, signTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
@@ -175,7 +175,7 @@ export function buildStreet(): StreetSet {
     // the power station: a long brick hall, tall round-headed windows (facadeHD), a slate roof in two pitches, four chimneys
     const z0 = LOTS.st, w = LOTS.w / 2, h = LOTS.h, brickC = "#8a4632";
     rb.add(B(ox - w, 0, z0, ox + w, h, z0 + LOTS.d), M("ykLotsB", brickC));
-    face(R, facadeHD("ykLotsF", LOTS.w, h, { wall: brickC, shutter: "#3a3a3a", brick: true, door: true }), ox, h / 2, z0 - 0.03, LOTS.w, h, "ykLotsFM");
+    face(R, lotsFrontTex(), ox, h / 2, z0 - 0.03, LOTS.w, h, "ykLotsFM");
     for (const s of [-1, 1]) { const rf = new THREE.BoxGeometry(LOTS.w + 1, 0.5, LOTS.d / 2 * 1.16); rf.rotateX(s * 0.5); rf.translate(ox, h + 4.6, z0 + LOTS.d / 2 + s * (LOTS.d / 4)); rb.add(rf, lam("ykSlate", () => ({ map: rep(roofHD("#4a4e58", true), 8, 2), color: "#7a7e88" }))); }
     for (const s of [-1, 1]) rb.add(B(ox + s * w - 0.01, h, z0, ox + s * w + 0.01, h + 9.6, z0 + LOTS.d), M("ykLotsB", brickC));
     for (const cx of [-45, -15, 15, 45]) { rb.add(at(cyl(2.6, 3.4, LOTS.chimH, 24), ox + cx, LOTS.chimH / 2, z0 + LOTS.d / 2), lam("ykChim", () => ({ map: rep(facadeHD("ykChimB", 4, 4, { wall: brickC, shutter: "#333", brick: true }), 3, 14), color: "#c8b0a0" })));
@@ -251,7 +251,7 @@ export function buildRoom(): RoomSet {
     rb.add(B(tx - tw, TABLE.y - 0.05, tz - td, tx + tw, TABLE.y, tz + td), oak);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(tx + sx * (tw - 0.08) - 0.04, 0, tz + sz * (td - 0.08) - 0.04, tx + sx * (tw - 0.08) + 0.04, TABLE.y - 0.05, tz + sz * (td - 0.08) + 0.04), oak);
     // the papers: three piles of sheets, each grown by the world (scale y) as the borrowing piles up
-    const pm = M("ykPapers", "#f2ecdc"), lines = M("ykPaperLn", "#c8bea8");
+    const pm = lam("ykPapers", () => ({ map: paperEdgeTex() })), lines = 0;
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(B(-0.17, 0, -0.12, 0.17, 1, 0.12), pm); void lines; m.position.set(tx - 0.5 + i * 0.5, TABLE.y, tz - 0.05 + (i % 2) * 0.06); m.rotation.y = (i - 1) * 0.12; m.castShadow = true; R.add(m); stack.push(m); }
     rb.build(R, true); }
   // ---- the auction room: blue-grey walls, the easel with the framed painting, the auctioneer's rostrum ----
@@ -271,7 +271,7 @@ export function buildRoom(): RoomSet {
 
 // =====================================================================================================================
 export type TubeKind = "dig" | "bakerloo" | "picc" | "hamp" | "district" | "empty";
-export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial };
+export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial; band: THREE.MeshLambertMaterial };
 export const STA_AY = 2.4;
 export function buildTube(): TubeSet {
   const G = new THREE.Group(), ox = SET.tube[0], tunnel = new THREE.Group(), station = new THREE.Group(); G.add(tunnel, station);
@@ -296,10 +296,15 @@ export function buildTube(): TubeSet {
   // ---- the station tunnel: glazed tiles, the platform along +x, the track bed and rails, name boards, a train ----
   const boards = { bakerloo: new THREE.Group(), picc: new THREE.Group(), hamp: new THREE.Group(), district: new THREE.Group(), empty: new THREE.Group() } as Record<Exclude<TubeKind, "dig">, THREE.Group>;
   const train = new THREE.Group();
-  const tiles = lam("ykTiles", () => ({ map: rep(tileTex("#7a2e26"), 24, 1), color: "#ffffff", side: THREE.BackSide })) as THREE.MeshLambertMaterial;
+  const tiles = lam("ykTiles", () => ({ map: rep(tileTex(""), 40, STA.len / 0.5), color: "#ffffff", side: THREE.BackSide })) as THREE.MeshLambertMaterial;
+  const frieze = new THREE.MeshLambertMaterial({ color: "#7a3a20", side: THREE.BackSide });
   { const rb = new Batch(), sx = ox + STA.x, r = STA.r, ay = STA_AY, L = STA.len;
     const tube = new THREE.CylinderGeometry(r, r, L, 48, 1, true); tube.rotateX(Math.PI / 2); tube.rotateZ(Math.PI); tube.translate(sx, ay, L / 2);
     const tm = new THREE.Mesh(tube, tiles); tm.receiveShadow = true; station.add(tm);
+    // a coloured frieze band along both walls at the boards' height (the station's colour), just inside the tiles
+    for (const side of [1, -1]) { const a0 = side > 0 ? -0.62 : Math.PI - 0.62 + 0.62 * 2 - 0.62; void a0;
+      const bg = new THREE.CylinderGeometry(r - 0.02, r - 0.02, L, 12, 1, true, side > 0 ? 1.54 : 4.52, 0.22); bg.rotateX(Math.PI / 2); bg.translate(sx, ay, L / 2);
+      const bm = new THREE.Mesh(bg, frieze); station.add(bm); }
     const half = (y: number) => Math.sqrt(Math.max(0, r * r - (ay - y) * (ay - y)));
     rb.add(B(sx - half(0), -0.4, 0, sx + STA.edge, 0, L), M("ykBallast", "#5a524a"));
     rb.add(B(sx + STA.edge, 0, 0, sx + half(STA.py), STA.py, L), M("ykPlatF", "#6a625a"));
@@ -325,5 +330,5 @@ export function buildTube(): TubeSet {
     for (let z = 10; z < L; z += 16) { const gl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), new THREE.MeshBasicMaterial({ color: "#fff0c8" })); gl.position.set(sx + 0.4, ay + r - 0.25, z); station.add(gl); }
     for (const z of [14, 40, 66, 92]) { const pl = new THREE.PointLight("#ffecc0", 0, 30, 1.2); pl.position.set(sx + 0.6, ay + 2.4, z); station.add(pl); lamps.push(pl); } }
   noInk(G); shadowAll(G);
-  return { group: G, tunnel, station, boards, train, lamps, tiles };
+  return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze };
 }
