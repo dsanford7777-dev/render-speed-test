@@ -1211,7 +1211,7 @@
    "kind": "stamp",
    "text": "33 MONTHS",
    "f0": 515,
-   "f1": 572
+   "f1": 526
   },
   {
    "key": "7",
@@ -1275,6 +1275,20 @@
    "text": "MARCH 1906",
    "f0": 1555,
    "f1": 1585
+  },
+  {
+   "key": "picc2",
+   "kind": "pill",
+   "text": "PICCADILLY",
+   "f0": 1585,
+   "f1": 1614
+  },
+  {
+   "key": "hamp2",
+   "kind": "pill",
+   "text": "HAMPSTEAD",
+   "f0": 1614,
+   "f1": 1682
   }
  ]
 }

@@ -3,7 +3,7 @@
 // mostly sit on the -z side looking toward +z (world +x is screen LEFT). Yerkes is never shown dead or ill: his death is the
 // hotel's front at night with its doorman, solemn, and the empty unfinished platform.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, St, Rm, Tb, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, HOTEL, TERRACE } from "./place";
+import { V3, FPS, St, Rm, Tb, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, HOTEL, TERRACE, SCAR } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -69,7 +69,7 @@ export type St3 = {
   /** the elevated car on the Loop (its middle x, street-local); elCrop = it runs past the frame on purpose */
   el?: { x: number }; elCrop?: boolean;
   /** the street-railway car (its middle x, street-local) */
-  scar?: { x: number };
+  scar?: { x: number; z?: number };
   /** the tube train's first car's back end (z, tube-local) */
   train?: { z: number };
   /** the London office's piles of papers, 0 (a few sheets) .. 1 (tall) */
@@ -107,6 +107,8 @@ const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges,
  *  drawn as ink dots, the arms ending there (a paper's top stays under the chin: Clark recheck 3) */
+/** the protest placard's stick (it runs from the middle of the placard's lower edge, PLACARD_STICK m down) */
+export const PLACARD_STICK = 1.65;
 const CARD_W: Record<CardKind, number> = { bond: 0.3, news: 0.36, ledger: 0.3, sentence: 0.3, pardon: 0.3, plan: 0.62, placard: 0.9, deed: 0.3, money: 0.26 };
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -179,7 +181,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Then the Great Chicago Fire set off a panic,: (faults 4, 24) low and from the left, closer: the clerk holds up the evening
   // paper (CHICAGO IN FLAMES) above the captions, Yerkes beside him, worried
   fire: (s, f) => { const K = Rm(-0.15, 0, 1.75), Y = Rm(-0.88, 0, 2.05);
-    const cam = slide(s, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.22, 1.9), 0.1, 48);
+    // (recheck 2, fault 24: the caption ran across the paper's foot) the camera tilts down a little so the whole paper sits above
+    // the caption band
+    const cam = slide(s, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48);
     const H = held(cam, K, "news", 1.05);
     return { light: "broker", dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },
@@ -213,14 +217,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const H = held(cam, C, "pardon", 1.04);
     return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: [H.card], grips: H.grips,
       subjects: [["Yerkes", head(C), 0.25], ["the pardon", H.card.p, 0.05], ["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6]] }; },
-  // So he started over in Chicago, buying up street railways: (fault 9) on a Chicago street, a street-railway car on its rails
-  // behind them (wheels showing): Yerkes pays the owner (the money, both their hands on it), then takes the deed
-  chicago: (s, f) => { const Y = Ch(0.55, 2.0), Sl = Ch(-0.5, 2.1), u = u01(s, f), first = u < 0.5;
-    const cam = slide(s, f, St(BLK.CHI + 0.05, 1.3, -3.1), St(BLK.CHI + 0.0, 1.22, 3.0), 0.3, 50);
+  // So he started over in Chicago, buying up street railways: (fault 9; recheck 2: the long car was a yellow band with its wheels
+  // under the captions) from high over the two men, a short street-railway car whole on its far track behind them, wheels on
+  // its rails, clear above the hats; the camera stands between two of the elevated's spans so no column crosses the car.
+  // Yerkes pays the owner (the money, both their hands on it), then takes the deed
+  chicago: (s, f) => { const Y = Ch(5.05, 2.0), Sl = Ch(4.0, 2.1), u = u01(s, f), first = u < 0.5;
+    const cam = slide(s, f, St(BLK.CHI + 4.55, 3.15, -4.5), St(BLK.CHI + 4.5, 1.16, 3.0), 0.3, 50);
     const X = first ? swap(cam, Y, Sl, "money", 1.18, 1.0) : swap(cam, Sl, Y, "deed", 1.2, 0.85);
-    return { light: "chicago", dof: 0.1, focus: head(Y), cam, scar: { x: 0.6 }, people: [P("yerkes", Y, "smile", -0.4, { hw: [first ? X.a : X.b], heading: PI }), P("seller", Sl, "smile", 0.4, { hw: [first ? X.b : X.a], heading: PI })],
+    return { light: "chicago", dof: 0.04, focus: head(Y), cam, scar: { x: 4.5, z: SCAR.farZ }, people: [P("yerkes", Y, "smile", -0.4, { hw: [first ? X.a : X.b], heading: PI }), P("seller", Sl, "smile", 0.4, { hw: [first ? X.b : X.a], heading: PI })],
       cards: [X.card], grips: [X.a, X.b],
-      subjects: [["Yerkes", head(Y), 0.25], ["the owner", head(Sl), 0.25], [first ? "the money" : "the deed", X.card.p, 0.05]] }; },
+      subjects: [["Yerkes", head(Y), 0.25], ["the owner", head(Sl), 0.25], [first ? "the money" : "the deed", X.card.p, 0.05], ["the street car", St(BLK.CHI + 4.5, 1.6, SCAR.farZ - 1.2), 0.3]],
+      wholes: [["the street car", Ch(4.5 - SCAR.hl, SCAR.farZ - 1.3), St(BLK.CHI + 4.5 + SCAR.hl, 3.05, SCAR.farZ + 1.3)]] }; },
   // ...and ringing downtown with the elevated Loop.: (fault 10) the Loop's steel structure running off at an angle, a train on it,
   // Yerkes in the foreground from the knees up, well under the pill
   loop: (s, f) => { const C = Ch(6.76, 3.5), u = u01(s, f), ex = -12.5 - 5 * u;
@@ -231,13 +238,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // When Chicago turned against him, he sold out: (fault 11) protesters under the elevated, one holding the placard up high
   // on its pole; in front, Yerkes hands the deed to the buyer, then takes the money
   protest: (s, f) => { const u = u01(s, f), first = u < 0.5;
-    const Y = Ch(-19.4, 0.9), Bu = Ch(-20.45, 1.0), A1 = Ch(-20.1, 3.4), A2 = Ch(-18.0, 4.6), A3 = Ch(-21.55, 4.8);
+    // (recheck 2, fault 11: the pole ran down behind the buyer's head with no hand on it) the placard man stands at the right,
+    // clear of everyone: the pole beside his head, both his hands on it in front of his chest; the other two stand back
+    const Y = Ch(-19.2, 0.9), Bu = Ch(-20.25, 1.0), A1 = Ch(-21.55, 4.7), A2 = Ch(-19.75, 5.8), A3 = Ch(-17.9, 4.6);
     const cam = slide(s, f, St(BLK.CHI - 19.95, 1.6, -5.4), St(BLK.CHI - 20.0, 1.3, 3.0), 0.1, 54);
     const X = first ? swap(cam, Y, Bu, "deed", 1.18, 0.85) : swap(cam, Bu, Y, "money", 1.15, 1.0);
-    const r = camRight(cam), pc = add(A1, r[0] * 0.3, 2.42, -0.25), h1 = add(pc, 0, -0.66, 0.02), h2 = add(pc, 0, -0.96, 0.02);
+    // the pole stands in front of his left shoulder and leans out past his head (12 degrees, the placard leaning with it); his
+    // two hands on it at chest and waist height
+    const r = camRight(cam), lean = 0.21, up = (d: number): V3 => [-r[0] * Math.sin(lean) * d, Math.cos(lean) * d, -r[2] * Math.sin(lean) * d];
+    const pb = add(A1, -r[0] * 0.15, 0.75, -0.3 - r[2] * 0.15), along = (d: number) => add(pb, ...up(d)), pc = along(PLACARD_STICK + 0.3), h1 = along(0.07), h2 = along(0.3);
     return { light: "chicago", dof: 0.08, focus: head(Y), cam, people: [P("yerkes", Y, "smile", -0.4, { hw: [first ? X.a : X.b], heading: PI }), P("buyer", Bu, "smile", 0.4, { hw: [first ? X.b : X.a], heading: PI }),
       P("worker1", A1, "set", 0.1, { hw: [h1, h2], heading: PI }), P("worker2", A2, "nervous", 0.2, { heading: PI }), P("worker3", A3, "firm", -0.2, { heading: PI })],
-      cards: [X.card, { kind: "placard", p: pc, spin: 0, s: 1.0 }], grips: [X.a, X.b, h1, h2],
+      cards: [X.card, { kind: "placard", p: pc, spin: lean, s: 1.0 }], grips: [X.a, X.b, h1, h2],
       subjects: [["the placard", pc, 0.08], ["Yerkes", head(Y), 0.25], ["the buyer", head(Bu), 0.25], [first ? "the deed" : "the money", X.card.p, 0.05]] }; },
   // ...and sailed for London.: (fault 12) an ocean liner at the quay (black hull, white decks, buff funnels), the water between,
   // Yerkes in his top hat walking up the gangway in profile
@@ -343,9 +355,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Would you have trusted him with your money?: (fault 23) Yerkes himself, right of centre, a friendly face, on the embankment in
   // daylight (bright sky behind, nothing dark), the mascot left of centre under the quiet card
   end: (s, f) => { const C = Lt(-14.4, 1.4), T0 = TOTAL - 100 - 6;
-    const hold: Cam = { pos: add(C, 0.5, 1.75, -5.6), look: add(C, 0.5, 1.42, 0), fov: 46, roll: 0 };
+    // (recheck 2, new 1: the card sat on his head and hid the top hat) he settles lower under the card, and the settle ends as the
+    // card comes in, so the whole hat shows with a clear gap under the card on every card frame
+    const hold: Cam = { pos: add(C, 0.5, 1.75, -5.6), look: add(C, 0.5, 1.62, 0), fov: 46, roll: 0 };
     const hi: Cam = { ...hold, look: add(C, 0.5, 0.75, 0) };
-    const cam = f < T0 ? move({ ...hi, pos: add(hi.pos, 0.25, 0.05, -0.2) }, hi, f, s.a, s.a + 30) : move(hi, hold, f, T0, T0 + 14);
+    const cam = f < T0 - 8 ? move({ ...hi, pos: add(hi.pos, 0.25, 0.05, -0.2) }, hi, f, s.a, s.a + 30) : move(hi, hold, f, T0 - 8, T0 + 6);
     return { light: "london", dof: 0.2, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI })], subjects: [["Yerkes", head(C), 0.25]] }; },
 };
 void QUAY; void EASEL; void SH;

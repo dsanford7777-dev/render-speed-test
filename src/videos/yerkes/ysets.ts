@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, stoneHD, facadeHD, roofHD } from "../bridge/paint";
 import { M, noInk, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE } from "./place";
+import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE, SCAR } from "./place";
 import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -147,26 +147,30 @@ export function buildStreet(): StreetSet {
     cb.add(B(-7.2, 2.9, -1.45, 7.2, 3.05, 1.45), roofM); cb.add(B(-6, 3.05, -0.7, 6, 3.45, 0.7), roofM);
     for (const s of [-1, 1]) cb.add(B(s * 5 - 1, 0.0, -1.0, s * 5 + 1, 0.5, 1.0), iron);
     cb.build(elCar, true); R.add(elCar);
-    // a street-railway car: a cable-car grip car style trailer, yellow with a green band
-    const sb = new Batch(), sbody = M("ykScBody", "#d8a838"), sband = M("ykScBand", "#3a6a4a");
-    sb.add(B(-4.5, 0.62, -1.15, 4.5, 2.6, 1.15), sbody); sb.add(B(-4.52, 0.62, -1.17, 4.52, 1.0, 1.17), sband);
-    for (let i = -4; i <= 3; i++) sb.add(B(i + 0.12, 1.35, -1.18, i + 0.88, 2.2, 1.18), glass);
-    sb.add(B(-4.8, 2.6, -1.3, 4.8, 2.75, 1.3), roofM);
+    // a street-railway car (Yerkes recheck 2, fault 9: the long car filled the width as a yellow band with its wheels under the
+    // captions): a short single-truck car, yellow with a green band, seen whole on a far track with its wheels on its own rails
+    // (the rails are part of the car's group, so they only show with it). Body +-SCAR.hb, platforms to +-SCAR.hl.
+    const sb = new Batch(), sbody = M("ykScBody", "#d8a838"), sband = M("ykScBand", "#3a6a4a"), hb = SCAR.hb;
+    sb.add(B(-hb, 0.62, -1.15, hb, 2.6, 1.15), sbody); sb.add(B(-hb - 0.02, 0.62, -1.17, hb + 0.02, 1.0, 1.17), sband);
+    for (let i = -2; i <= 1; i++) sb.add(B(i * 1.15 + 0.2, 1.35, -1.18, i * 1.15 + 0.95, 2.2, 1.18), glass);
+    sb.add(B(-SCAR.hl, 2.6, -1.3, SCAR.hl, 2.75, 1.3), roofM);
     // the ends: two front windows, a sign board over them, an open platform with its dash panel and a headlamp
-    for (const e of [-1, 1]) { const xe = e * 4.5, xo = e * 4.53, lo = Math.min(xe, xo), hi = Math.max(xe, xo);
+    for (const e of [-1, 1]) { const xe = e * hb, xo = e * (hb + 0.03), lo = Math.min(xe, xo), hi = Math.max(xe, xo);
       for (const zz of [-0.55, 0.55]) sb.add(B(lo, 1.35, zz - 0.4, hi, 2.2, zz + 0.4), glass);
       sb.add(B(lo, 2.27, -0.7, hi + 0.0, 2.52, 0.7), M("ykScSign", "#2a2a2a"));
-      const px = e * 5.15, plo = Math.min(xe, px), phi = Math.max(xe, px);
+      const px = e * (SCAR.hl - 0.15), plo = Math.min(xe, px), phi = Math.max(xe, px);
       sb.add(B(plo, 0.35, -1.05, phi, 0.5, 1.05), iron);
       sb.add(B(Math.min(px, px - e * 0.06), 0.5, -1.05, Math.max(px, px - e * 0.06), 1.3, 1.05), sband);
       for (const zz of [-1.0, 1.0]) sb.add(B(Math.min(px, xe) , 1.3, zz - 0.04, Math.max(px, xe), 2.6, zz + 0.04), iron);
       const hl = new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16); hl.rotateZ(Math.PI / 2); hl.translate(px + e * 0.04, 1.05, 0); sb.add(hl, M("ykScLamp", "#fff2c0")); }
- sb.add(B(-3.8, 2.75, -0.6, 3.8, 3.05, 0.6), roofM);
-    // wheels on the rails, seen under the body's side (Yerkes review 1, fault 9): a solid iron disc, a pale rim, a hub
-    for (const s of [-1, 1]) for (const zz of [-0.72, 0.72]) { const w = new THREE.CylinderGeometry(0.34, 0.34, 0.1, 22); w.rotateX(Math.PI / 2); w.translate(s * 3, 0.37, zz); sb.add(w, iron);
-      const rim = new THREE.TorusGeometry(0.3, 0.035, 6, 22); rim.translate(s * 3, 0.37, zz + Math.sign(zz) * 0.06); sb.add(rim, M("ykRimP", "#8a8a8e"));
-      const hub = new THREE.CylinderGeometry(0.08, 0.08, 0.14, 10); hub.rotateX(Math.PI / 2); hub.translate(s * 3, 0.37, zz + Math.sign(zz) * 0.04); sb.add(hub, M("ykRimP", "#8a8a8e")); }
-    for (const s of [-1, 1]) sb.add(B(s * 3 - 0.9, 0.5, -1.0, s * 3 + 0.9, 0.62, 1.0), iron);
+    sb.add(B(-hb + 0.6, 2.75, -0.6, hb - 0.6, 3.05, 0.6), roofM);
+    // wheels on the rails, seen under the body's side: a solid iron disc, a pale rim, a hub; the truck frame between them
+    for (const s of [-1, 1]) for (const zz of [-0.72, 0.72]) { const w = new THREE.CylinderGeometry(0.34, 0.34, 0.1, 22); w.rotateX(Math.PI / 2); w.translate(s * 0.95, 0.37, zz); sb.add(w, iron);
+      const rim = new THREE.TorusGeometry(0.3, 0.035, 6, 22); rim.translate(s * 0.95, 0.37, zz + Math.sign(zz) * 0.06); sb.add(rim, M("ykRimP", "#8a8a8e"));
+      const hub = new THREE.CylinderGeometry(0.08, 0.08, 0.14, 10); hub.rotateX(Math.PI / 2); hub.translate(s * 0.95, 0.37, zz + Math.sign(zz) * 0.04); sb.add(hub, M("ykRimP", "#8a8a8e")); }
+    sb.add(B(-1.5, 0.5, -1.0, 1.5, 0.62, 1.0), iron);
+    // its track: two rails in the roadway under it, running the length of the street
+    for (const s of [-1, 1]) sb.add(B(-200, 0, s * 0.72 - 0.04, 200, 0.03, s * 0.72 + 0.04), M("ykRail", "#6a6a6e"));
     sb.build(streetCar, true); R.add(streetCar); }
 
   // ---- QUAY: a stone quay, the water, a steamship alongside (black hull, red boot-top, white decks, two buff funnels) ----

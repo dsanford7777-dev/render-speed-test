@@ -11,11 +11,11 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, BLK, SUN, groundY, ROOM, CHI, STA, EASEL, TABLE, BENCH, PRISON, LOTS, WAL } from "./place";
+import { V3, FPS, SET, BLK, SUN, groundY, ROOM, CHI, STA, EASEL, TABLE, BENCH, PRISON, LOTS, WAL, SCAR } from "./place";
 import { buildStreet, buildRoom, buildTube, StreetSet, RoomSet, TubeSet, RoomKind, BlockKey, TubeKind, WATERU, STA_AY } from "./ysets";
 import { bondTex, newsTex, ledgerTex, sentenceTex, pardonTex, planTex, placardTex, deedTex, moneyTex, roundelTex, signTex, tileTex, rep } from "./cpaint";
 import type { St3, CardKind, Person3 } from "./story";
-import { ITEMS, CAPTION_MUTE } from "./story";
+import { ITEMS, CAPTION_MUTE, PLACARD_STICK } from "./story";
 import { words } from "./timeline";
 type Light = St3["light"];
 /** is this person seen from behind? Their `heading` (the way they face, a yaw: 0 = +z) points away from the camera */
@@ -174,7 +174,7 @@ export class YkWorld {
     this.street.group.visible = set === "street"; this.room.group.visible = set === "room"; this.tube.group.visible = set === "tube";
     if (set === "street") { const bk = blockOf(c.pos[0]); for (const [k, g] of Object.entries(this.street.blocks)) g.visible = k === bk;
       const el = this.street.elCar; el.visible = !!st.el; if (st.el) el.position.set(BLK.CHI + st.el.x, CHI.elY + 0.12, CHI.elZ);
-      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(BLK.CHI + st.scar.x, 0, CHI.carZ);
+      const sc2 = this.street.streetCar; sc2.visible = !!st.scar; if (st.scar) sc2.position.set(BLK.CHI + st.scar.x, 0, st.scar.z ?? CHI.carZ);
       this.street.gateLeaves.visible = !st.gateOpen; }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
@@ -199,7 +199,10 @@ export class YkWorld {
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
-    { const pc = st.cards?.find((x) => x.kind === "placard"); this.stick.visible = !!pc; if (pc) { const top = pc.p[1] - 0.3 * pc.s, bot = pc.p[1] - 0.3 * pc.s - 0.9; this.stick.position.set(pc.p[0], (top + bot) / 2, pc.p[2]); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, top - bot, 1); } }
+    // the placard's stick runs down from the middle of its lower edge along the placard's own down axis (a placard held at a lean
+    // leans its stick with it), PLACARD_STICK long
+    { const pc = st.cards?.find((x) => x.kind === "placard"); this.stick.visible = !!pc; if (pc) { this.stick.quaternion.copy(cam.quaternion); this.stick.rotateZ(pc.spin);
+      const dn = V(0, -1, 0).applyQuaternion(this.stick.quaternion); this.stick.position.set(...pc.p).addScaledVector(dn, 0.3 * pc.s + PLACARD_STICK / 2); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, PLACARD_STICK, 1); } }
     this.gavel.visible = !!st.gavel; if (st.gavel) { this.gavel.position.set(...st.gavel.p); this.gavel.rotation.set(0, 0, st.gavel.tilt ?? 0); }
     this.lampProp.visible = !!st.lamp; if (st.lamp) this.lampProp.position.set(...st.lamp);
     const riders: Person3[] = [];
@@ -307,7 +310,7 @@ export class YkWorld {
       if (set === "room" && st.light === "auction") { const ox = SET.room[0]; boxes.push(["the painting", bx(ox + EASEL.x - 0.56, 0.9, EASEL.z - 0.1, ox + EASEL.x + 0.56, 1.8, EASEL.z)]); }
       if (set === "room" && st.light === "office") { const ox = SET.room[0]; boxes.push(["the table", bx(ox + TABLE.x - TABLE.w / 2, 0, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y + 0.5, TABLE.z + TABLE.d / 2)]); }
       if (set === "room" && st.light === "court") { const ox = SET.room[0]; boxes.push(["the bench", bx(ox + BENCH.x - BENCH.w / 2, 0, BENCH.z, ox + BENCH.x + BENCH.w / 2, BENCH.y + 0.1, ROOM.z1 - 0.2)]); }
-      if (st.scar && set === "street") { const x = BLK.CHI + st.scar.x; boxes.push(["the street car", bx(x - 4.8, 0, CHI.carZ - 1.3, x + 4.8, 3.05, CHI.carZ + 1.3)]); }
+      if (st.scar && set === "street") { const x = BLK.CHI + st.scar.x, z = st.scar.z ?? CHI.carZ; boxes.push(["the street car", bx(x - SCAR.hl, 0, z - 1.3, x + SCAR.hl, 3.05, z + 1.3)]); }
       if (st.el && set === "street" && !st.elCrop) { const x = BLK.CHI + st.el.x; boxes.push(["the elevated car", bx(x - 7.2, CHI.elY, CHI.elZ - 1.45, x + 7.2, CHI.elY + 3.6, CHI.elZ + 1.45)]); }
       void PRISON; void LOTS; void WAL; void STA_AY;
       for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
