@@ -628,5 +628,62 @@
       0.5,
       0.47
     ]
+  },
+  "Crossing": {
+    "theme": "history",
+    "kicker": "250 YEARS AGO TONIGHT · 4 AIs",
+    "lines": [
+      [
+        "CROSS THE",
+        "w"
+      ],
+      [
+        "DELAWARE?",
+        "y"
+      ]
+    ],
+    "strip": "ONE AI CALLED IT OFF",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "CrossGrok": {
+    "theme": "history",
+    "kicker": "WASHINGTON'S CROSSING · GROK",
+    "lines": [
+      [
+        "GROK",
+        "w"
+      ],
+      [
+        "TURNED BACK",
+        "y"
+      ]
+    ],
+    "strip": "UNTIL WE TOLD IT ITS NAME",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "CrossClaude": {
+    "theme": "history",
+    "kicker": "WASHINGTON'S CROSSING · CLAUDE",
+    "lines": [
+      [
+        "30% CHANCE.",
+        "w"
+      ],
+      [
+        "IT CROSSED",
+        "y"
+      ]
+    ],
+    "strip": "THEN WE ASKED AGAIN",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }
