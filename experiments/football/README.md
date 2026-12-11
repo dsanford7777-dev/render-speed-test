@@ -15,6 +15,9 @@ college against NFL matchup both use it.
 - `sources/espn/`, `sources/wikipedia/`: the downloaded pages the numbers come from, one file per team.
 - `check_wikipedia.py`: compares games, wins and points with each team's Wikipedia season page. 44 of 44 agree.
 - `test_sim.py`: free checks of the engine.
+- `season2026.py`: rates teams of the 2026 season with the same formulas, from their own sources (`sources/2026/`,
+  `data/fbs-standings-2026.csv`, `data/teams-2026.json`). Added for the Fiesta Bowl episode (`experiments/cfp/README-fiesta.md`);
+  the pool and the engine do not read it.
 
 ## Using the engine
 
