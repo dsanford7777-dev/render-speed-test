@@ -180,5 +180,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "nvQtzJOAqsI",
+    "release": "CrossClaude-20261211-0602",
+    "asset": "CrossClaude.mp4",
+    "publishAt": "2026-12-26T01:00:00Z",
+    "title": "Claude Gave Washington's Crossing a 30% Chance. Then Ordered It Anyway #ai #shorts",
+    "caption": "Claude Gave Washington's Crossing a 30% Chance. Then Ordered It Anyway #ai\n\nWe gave four AIs George Washington's situation on Christmas night 1776, with every name hidden. Six in the evening, ice in the river, discouraging reports from downriver: go on, or turn back?\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
