@@ -10,18 +10,19 @@ export const SEGMENTS: Segment[] = [
   { say: "In seventeen ninety-eight, New York's lawmakers made the city's volunteer firemen one corporation, and gave it a name:", show: "In 1798, New York's lawmakers made the city's volunteer firemen one corporation, and gave it a name:" },
   { say: "The Fire Department of the City of New York.", show: "The Fire Department of the City of New York." },
   { say: "Fire department first. City second.", show: "Fire department first. City second." },
-  { say: "Even so, newspapers still wrote it the other way: N-Y-F-D.", show: "Even so, newspapers still wrote it the other way: NYFD." },
-  { say: "And the volunteers had bigger problems than spelling. Rival companies raced each other to fires and brawled in the street.", show: "And the volunteers had bigger problems than spelling. Rival companies raced each other to fires and brawled in the street." },
+  { say: "Most cities put their own name first. New York didn't.", show: "Most cities put their own name first. New York didn't." },
+  { say: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street.", show: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street." },
   { say: "So in eighteen sixty-five, the state stepped in. Volunteers out, paid firemen in,", show: "So in 1865, the state stepped in. Volunteers out, paid firemen in," },
   { say: "and new letters on every engine: M-F-D, the Metropolitan Fire Department, run by the state, not the city.", show: "and new letters on every engine: MFD, the Metropolitan Fire Department, run by the state, not the city." },
   { say: "It lasted five years.", show: "It lasted five years." },
-  { say: "In eighteen seventy, Boss Tweed, the most crooked politician in New York, pushed a new city charter through the state legislature.", show: "In 1870, Boss Tweed, the most crooked politician in New York, pushed a new city charter through the state legislature." },
+  { say: "In eighteen seventy, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature.", show: "In 1870, Boss Tweed, notorious for corruption, pushed a new city charter through the state legislature." },
   { say: "It took the firemen back from the state, and gave them back their old name.", show: "It took the firemen back from the state, and gave them back their old name." },
-  { say: "On May twenty-first, the new fire board ordered M-F-D taken off every engine, and four letters put on in its place:", show: "On May 21, the new fire board ordered MFD taken off every engine, and four letters put on in its place:" },
+  { say: "That year, M-F-D came off every engine, and four letters went on in its place:", show: "That year, MFD came off every engine, and four letters went on in its place:" },
   { say: "F-D-N-Y. Same order as seventeen ninety-eight.", show: "FDNY. Same order as 1798." },
-  { say: "So every F-D-N-Y you see is a name from seventeen ninety-eight, brought back by the most crooked man in New York.", show: "So every FDNY you see is a name from 1798, brought back by the most crooked man in New York." },
+  { say: "So every F-D-N-Y you see is a name from seventeen ninety-eight, brought back by Boss Tweed, of all people.", show: "So every FDNY you see is a name from 1798, brought back by Boss Tweed, of all people." },
+  { say: "Did you ever notice the letters were flipped?", show: "Did you ever notice the letters were flipped?" },
 ];
-// 208 words
+// 203 words
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
