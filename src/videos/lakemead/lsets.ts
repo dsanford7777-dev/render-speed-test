@@ -238,7 +238,13 @@ const launch = () => { const g = hull(7.2, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
   { const lr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.085, 10, 24), lam("lmLifeR", () => ({ color: "#f2efe6" }))); lr.add(ring);
     for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
     lr.position.set(1.1, 1.15, -0.99); cab.add(lr); }
+  // a first-aid kit (white, a red cross) and a coil of rope on the deck aft (Lake Mead review 4: a blank deck under Rico)
+  { const kit = new THREE.Mesh(boxGeo(V(-1.45, 0.06, 0.05), V(-0.95, 0.36, 0.42)), lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
+    const coil = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.05, 8, 24), lam("lmRope", () => ({ color: "#c8a46a" }))); coil.rotation.x = Math.PI / 2; coil.position.set(-2.2, 0.11, 0.1); g.add(coil);
+    const coil2 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 8, 24), lam("lmRope", () => ({ color: "#c8a46a" }))); coil2.rotation.x = Math.PI / 2; coil2.position.set(-2.2, 0.2, 0.1); g.add(coil2); }
   shadowAll(cab); g.add(cab); return g; };
+/** a first-aid kit's sides: white with a red cross */
+const kitTex = () => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; g.fillStyle = "#f2f0ea"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#8a8680"; g.lineWidth = 8; g.strokeRect(4, 4, 248, 248); g.fillStyle = "#d8302a"; g.fillRect(98, 48, 60, 160); g.fillRect(48, 98, 160, 60); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
 const sonarBoat = () => { const g = hull(6.4, 2.3, 1.0, "#9aa0a6", "#6a7078", "lmSonarB");
   const con = new THREE.Mesh(boxGeo(V(0.3, 0.05, -0.45), V(0.9, 1.05, 0.45)), lam("lmCon", () => ({ color: "#d8d8d2", flatShading: true }))); g.add(con);
