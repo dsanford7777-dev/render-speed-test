@@ -51,7 +51,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   /** in profile: walking (phase) or standing (stand); mirror = facing -x; carry = both hands out to a point; point = the near
    *  arm pointing at a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean; kneel?: boolean } };
-export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed" | "cash";
+export type CardKind = "ledger" | "report" | "ticket" | "bill" | "deed" | "deed06" | "cash";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean };
 export type St3 = {
   light: "day" | "today" | "night" | "office" | "board";
@@ -162,7 +162,7 @@ const digging = (p: V3, u: number, side = -1): { sh: { a: V3; b: V3; load: boole
 /** a thing changing hands between two people standing side by side (a and b, both facing the camera), at height y: the item
  *  between them, a little toward the camera, each person's hand on its near side edge (Crater review 2: a thing given is seen
  *  being given; the hands are on it) */
-const CARD_W: Record<CardKind, number> = { ledger: 0.3, report: 0.3, bill: 0.3, deed: 0.3, ticket: 0.12, cash: 0.2 };
+const CARD_W: Record<CardKind, number> = { ledger: 0.3, report: 0.3, bill: 0.3, deed: 0.3, deed06: 0.3, ticket: 0.12, cash: 0.2 };
 const swap = (c: Cam, a: V3, b: V3, kind: CardKind, y: number, s = 1): { card: Card; a: V3; b: V3 } => {
   const m = L3(a, b, 0.5), tx = c.pos[0] - m[0], tz = c.pos[2] - m[2], l = Math.hypot(tx, tz) || 1, cp = add(m, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] * s) / 2;
   const sa = Math.sign((a[0] - m[0]) * r[0] + (a[2] - m[2]) * r[2]) || 1;
