@@ -409,6 +409,18 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) "Same crust scale" is judged on screen: a surface farther off or seen edge-on shows smaller shells. Frame a crust close-up so the parts compared are the same distance from the lens and seen face-on (high above, behind the wing).
 - (new) Foundations and other outlined ruins are measured like buildings: `townWhole` in `lakemead` qa() fails any foundation cut by the frame edge.
 
+**Yerkes review 1 (Dec 11: 24 faults)**
+- (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
+- (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.
+- (new) A death line never shows the man alive: show an empty room with his hat on the stand and the place named in the room. Nobody at an estate sale wears his colours.
+- (new) Lay out the vertical band before posing anything. Stamps and pills use 19.6-33 %, captions 61-70 % and the Like column x > 84 % at 46-84 %. A building has to fit between them: if its height/width is over about 0.7, no camera distance fits it whole above the captions in a 9:16 frame. Make it wider and lower (the Waldorf became 44 x 22 m).
+- (new) An in-world name sign never sits where a stamp lands. End the stamp at the word the sign says, so the sign takes over as the caption is muted (33 MONTHS ends at "Eastern"; the EASTERN STATE sign shows after it).
+- (new) Water behind a parapet is hidden from eye height. Use an iron railing on a terrace edge so the river shows through.
+- (new) Measure framing without rendering (`tools/yk_measure.ts` projects people, cards, wholes and room signs per shot in about 1 s). Then render stills and look. Five tuning passes took minutes each this way.
+- (new) A subject point for the ray test sits on the visible surface of its thing (the train's near side, the hat's front, the lamp's glass toward the camera), not inside it, or the check reports it hidden by itself.
+- (new) Two consecutive shots of the same man against the same backdrop read as one repeated setup. Each opening picture and each line opening gets its own place (quay, cell, platform; Bakerloo across the track from high, Piccadilly low to its board, Hampstead with a train head-on).
+
+
 **Checking (what failed on Doss)**
 - (Wind River) A weak spot written down at upload time is a defect that was shipped: fix it before the upload request is pushed, not after Daniel asks. The Wind River Short was uploaded with five listed weak spots and had to be rendered and uploaded again.
 - (Wind River) After every render, look at every label against the head under it at full size, as written above; the measured check passing does not replace it.
