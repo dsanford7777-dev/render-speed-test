@@ -203,7 +203,7 @@ export function buildFarm(): FarmSet {
   // ---- loose goods set out where a shot asks for them (st.goods): crates, barrels and heaps of washed gravel (Crater review 3:
   // a bare lower third below the town and in front of the plant) ----
   const goods: Record<string, THREE.Group> = { town2 };
-  { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = M("crCrate", "#b08a5a"), grav = M("crGravel", "#a09482");
+  { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = lam("crCrate", () => ({ map: rep(planksHD(), 1, 1), color: "#b08a5a" })), grav = M("crGravel", "#a09482");
     const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = [], hc?: string) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
       for (const [cx, cz, cy, sc] of crates) { const gy = groundY(cx, cz) + cy; gb.add(B(cx - 0.4 * sc, gy, cz - 0.4 * sc, cx + 0.4 * sc, gy + 0.8 * sc, cz + 0.4 * sc), crate);
         gb.add(B(cx - 0.42 * sc, gy + 0.36 * sc, cz - 0.42 * sc, cx + 0.42 * sc, gy + 0.44 * sc, cz + 0.42 * sc), post); }
@@ -223,9 +223,8 @@ export function buildFarm(): FarmSet {
     // (Crater review 4: these heaps read as round spiky balls: none)
     mk("sort", [], []);
     // plant 1's yard in front of its door (the fire shot from high): gravel heaps, a stack of crates, barrels
-    mk("frontyard", [[PLANT1.x + 7.5, PLANT1.z - 15.5, 0, 1.2], [PLANT1.x + 8.6, PLANT1.z - 15.2, 0, 1.1], [PLANT1.x + 8.0, PLANT1.z - 15.4, 1.0, 1.0]],
-      [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]],
-      [[PLANT1.x - 2.5, PLANT1.z - 17.5, 2.4, 1.7], [PLANT1.x + 2.6, PLANT1.z - 19.0, 2.0, 1.4], [PLANT1.x - 7.0, PLANT1.z - 18.5, 1.7, 1.2]], "#6e6456");
+    // (Crater review 4: three dark round mounds in the foreground: no heaps, no blank crates; barrels only)
+    mk("frontyard", [], [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]]);
     // in front of the boiler house: coal heaps and a stack of crates either side of the owners
     mk("engine", [[ENGINE.x + 4.4, ENGINE.z - 17.4, 0, 0.8], [ENGINE.x + 5.0, ENGINE.z - 17.1, 0, 0.7], [ENGINE.x + 4.7, ENGINE.z - 17.3, 0.64, 0.6]], [[ENGINE.x - 2.4, ENGINE.z - 16.6], [ENGINE.x - 2.9, ENGINE.z - 16.2]],
       [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
@@ -261,7 +260,7 @@ export function buildFarm(): FarmSet {
     // shared: the stone footing, the stack, the gravel heaps
     sh.add(B(-hw - 0.15, -0.5, -0.15, hw + 0.15, 0.4, d + 0.15), stone);
     { const brk2 = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })), c = new THREE.CylinderGeometry(0.55, 0.75, 15, 14); c.translate(hw + 2.2, 7.4, d - 2); sh.add(c, brk2); }
-    for (let q = 0; q < 3; q++) { const r0 = 2.2 + 0.8 * q, gx = -hw + 1 - q * 4.2, gz = d + 4 + q * 1.5, m = new THREE.SphereGeometry(r0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(1.3, 0.55, 1); m.translate(gx, -0.1, gz); sh.add(m, M("crGravel", "#a09482")); }
+    // (Crater review 4: the pale round gravel mounds beside the plants read as clouds lying on the ground: none)
     // whole: plank walls, gable roof of grey tin, windows (their glass glows in the fire), the conveyor gallery, the sign
     wb.add(B(-hw, 0.4, 0, hw, h, d, 2), plank); gableX(wb, -hw, hw, 0, d, h, 2.8, 0.4, tin); for (const sx of [-1, 1]) gableEndX(wb, sx * hw, 0, d, h, 2.8, plank);
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { wb.add(B(wx - 0.7, wy - 0.06 - 0.75, -0.1, wx + 0.7, wy - 0.75, 0), trim); }

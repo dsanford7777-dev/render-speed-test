@@ -125,6 +125,8 @@ const smokeFrom = (pts: V3[], f: number, k = 1, n = 5): { p: V3; s: number; a: n
 const GEM0: V3 = add(gF(HOOKGEM.x, HOOKGEM.z), 0, 0.01, 0);
 /** the hook's second picture starts on the caption group "Arkansas" (a whip inside the opening shot: three pictures in the first 3 s) */
 const HOOK2 = snap(Wc(0, "arkansas"));
+/** the fire shot's second picture (the rival plant close) starts on the caption group "rival diamond" */
+const FIRE2 = snap(Wc(6, "rival"));
 /** where Huddleston kneels and finds them */
 const K = gF(-6.5, -1.2);
 /** the deal: by the field's back fence, the farmhouse behind */
@@ -349,12 +351,20 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // MINES) across the yard above it;
   // flames out of the windows and along the roofs, soft at their bases, the smoke dark (Crater review 2)
   fire: (s, f) => { const a = firePlant(0, f, 1), b = firePlant(1, f, 1.1);
+    // (Crater review 4: the rival plant's sign could not be read): on "rival diamond plants" the picture whips to the rival plant
+    // close, burning, its name in a pill over it (OZARK DIAMOND MINES, the rival plant), the tail pointing down at it
+    if (f >= FIRE2) { const v = u01({ ...s, a: FIRE2 }, f);
+      return { light: "night", dof: 0, focus: add(P2F, 1.4, 4, 0), glow: 1, fire: b.flames, noEngine: true, plants: ["none", "whole"],
+        pools: [{ p: add(P2F, 0, 0, -5), r: 11, k: 0.6 }], smoke: smokeFrom([add(P2F, 0, 12, 4), add(P2F, -4, 11, 4)], f, 1.2, 3),
+        fireLight: [[add(P2F, -4, 2.2, -5), 300], [add(P2F, 4, 2.2, -5), 300], [add(P2F, 1, 4, -14), 80]],
+        cam: { pos: add(P2F, 1.6 - 0.3 * v, 2.2, -50), look: add(P2F, 1.5 - 0.3 * v, 5.0, 0), fov: 56, roll: 0.012 - 0.02 * v },
+        subjects: [["plant 2", add(P2F, 0, 4, 3), 4]] }; }
     return { light: "night", dof: 0, focus: add(P1F, 10, 4, 30), glow: 1, fire: [...a.flames, ...b.flames],
       pools: [{ p: add(P1F, 0, 0, -3.5), r: 9, k: 0.3 }, { p: add(P2F, 0, 0, -5), r: 11, k: 0.6 }],
       smoke: [...smokeFrom([add(P1F, 0, 13, 5), add(P1F, -4, 12, 4)], f, 1.2, 3), ...smokeFrom([add(P2F, 0, 12, 4)], f, 1.2, 3)],
       fireLight: [[add(P1F, -5, 2.2, -5), 260], [add(P1F, 5, 2.2, -5), 260], [add(P2F, 0, 6, -7), 520], [add(P1F, 10, 3, -22), 60]],
       cam: mv(s, f, { pos: add(P1F, 0.4, 30, -50), look: add(P1F, 0.3, -5, 24), fov: 46, roll: 0.01 }, { pos: add(P1F, 0.1, 30, -50), look: add(P1F, 0.0, -5, 24), fov: 46, roll: -0.01 }), noEngine: true, goods: ["frontyard"],
-      subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(P2F, 0, 5, 3), 4], ["sign 1", add(P1F, 0, 6.7, -0.1), 0.3], ["sign 2", add(P2F, 0, 6.8, -0.1), 0.3]] }; },
+      subjects: [["plant 1", add(P1F, 0, 5, 3), 4], ["plant 2", add(P2F, 0, 5, 3), 4]] }; },
   // Buildings and machines burned, and many suspected arson.: the boiler house burning: flames over its roof and around the
   // flywheel and the boiler under it, both machines dark and solid in the fire; the two owners in front on the left, side-on,
   // facing the fire, near the lens on the left (Crater review 2: they faced away, the machines were washed out pink, the roof
@@ -512,7 +522,7 @@ export const specAt = (s: ShotDef, f: number): St3 => {
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["walk", "deal", "town", "sorting", "night", "dig", "probe", "deed", "fee"]);
 export const whipAt = (s: ShotDef, f: number) => Math.max(WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0,
-  s.g === "hook" ? Math.max(0, 1 - Math.abs(f - (HOOK2 + 1)) / 3) : 0);
+  s.g === "hook" ? Math.max(0, 1 - Math.abs(f - (HOOK2 + 1)) / 3) : 0, s.g === "fire" ? Math.max(0, 1 - Math.abs(f - (FIRE2 + 1)) / 3) : 0);
 
 // ---------------- name tags and stamps (Shorts: nothing important above y = 19.6 %) ----------------
 export type Item = { tail?: boolean; /** the tail's length (px), so its tip reaches the head */ tailPx?: number; x?: number; key: string; kind: "stamp" | "pill" | "call"; text: string; sub?: string; f0: number; f1: number; y: number; rot?: number; bg?: string; fg?: string; size?: number };
@@ -526,6 +536,7 @@ export const ITEMS = (): Item[] => ([
   { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true, tailPx: 90 },
   { key: "36000", kind: "stamp", text: "$36,000", f0: W(3, "$36,000"), f1: B("deal"), y: 21.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 140 },
   { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -2, bg: DARK, fg: "#ffffff", size: 100 },
+  { key: "ozark", kind: "pill", text: "OZARK DIAMOND MINES", sub: "the rival plant", f0: FIRE2, f1: B("fire"), y: 21, size: 56, tail: true, tailPx: 60 },
   { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 18.8, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
   { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, rot: -4, bg: RED, fg: "#ffffff", size: 104 },

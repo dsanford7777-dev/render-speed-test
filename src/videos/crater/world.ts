@@ -270,7 +270,11 @@ export class CrWorld {
       // trees darker at night (Crater review 2: pale, ghost-white trees behind the plants)
       lam("crPine", () => ({})).color.set(light === "night" ? "#14241a" : "#3a5a3a"); lam("crHard", () => ({})).color.set(light === "night" ? "#1a2a14" : "#4e7034");
       F.skies.day.visible = light !== "night"; F.skies.night.visible = light === "night";
-      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; for (const m of PLANT_SIGNS) { const hot = (st.fire?.length ?? 0) > 0; m.emissive.set(hot ? "#1c1c1c" : "#686868"); m.color.set(hot ? "#5e5850" : "#ffffff"); } F.engine.visible = !st.noEngine; F.house.visible = !st.noHouse; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
+      F.park.visible = light === "today"; F.old.visible = light !== "today"; F.table.visible = !!st.table; { const hot = (st.fire?.length ?? 0) > 0;
+        // (Crater review 4: unreadable sign lettering in the fire, and a pale roof under the flames): in a fire the signs' lettering is
+        // left off (the rival plant is named in a pill) and the burning roofs are dark
+        for (const m of PLANT_SIGNS) { m.visible = !hot; m.emissive.set("#686868"); m.color.set("#ffffff"); }
+        M("crTin", "#6e6a6a").color.set(hot ? "#2e2a28" : "#6e6a6a"); M("crTin2", "#3e5a44").color.set(hot ? "#262826" : "#3e5a44"); } F.engine.visible = !st.noEngine; F.house.visible = !st.noHouse; for (const [k, gg] of Object.entries(F.goods)) gg.visible = !!st.goods?.includes(k);
       F.plants.forEach((P, i) => { const s = st.plants?.[i] ?? "whole"; P.g.visible = s !== "none"; P.whole.visible = s === "whole"; P.burnt.visible = s === "burnt"; P.win.color.set(st.glow ? new THREE.Color(0.5 + 1.6 * st.glow, 0.42 + 0.5 * st.glow, 0.5 - 0.4 * st.glow) : light === "night" ? new THREE.Color("#5a6488") : new THREE.Color("#ffffff")); if (P.closed) P.closed.visible = !!st.closed; }); }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind; Rm.desk.visible = st.desk !== false;
