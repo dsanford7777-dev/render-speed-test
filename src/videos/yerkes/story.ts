@@ -147,10 +147,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const c2: Cam = { pos: add(cam.pos, 0, 1.45, 0), look: add(cam.look, 0, 1.95, 0), fov: 52, roll: 0 };
       return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
         subjects: [["the roundel", Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), 0.3], ["the train", Tb(STA.x - 0.6, 2.0, 40), 0.6], ["a passenger", head(P1), 0.25]] }; }
-    if (f < HOOK_WHIPS[1]) { const C = Lt(2, 2.2);
+    if (f < HOOK_WHIPS[1]) { const C = Qy(-2.0, 3.2);
       const cam = move({ pos: add(C, 0.3, 1.5, -3.3), look: add(C, 0.1, 1.2, 0), fov: 46 }, { pos: add(C, -0.1, 1.5, -3.3), look: add(C, 0.0, 1.2, 0), fov: 46 }, f, 44, 104);
       const H = held(cam, C, "money", 1.08);
-      return { light: "london", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI, hw: H.hw })], cards: [H.card], grips: H.grips,
+      return { light: "philly", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI, hw: H.hw })], cards: [H.card], grips: H.grips,
         subjects: [["Yerkes", head(C), 0.25], ["the money", H.card.p, 0.05]] }; }
     const C = Rm(CELLBED.x - 0.15, CELLBED.y + 0.08, CELLBED.z - CELLBED.w / 2 - 0.02);
     const cam = move({ pos: Rm(0.72, 1.5, -3.8), look: Rm(0.62, 1.2, 3.6), fov: 46 }, { pos: Rm(0.58, 1.5, -3.8), look: Rm(0.56, 1.2, 3.6), fov: 46 }, f, 105, s.b);
@@ -208,8 +208,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: [["the gate and its name", Pr3(-3.7, 0, PRISON.z - 2.1), Pr3(3.7, PRISON.gateH + 2.1 + 3.2, PRISON.z - 1.5)]] }; },
   // He walked out after seven, with a pardon.: (fault 8) the same gate open behind him: Yerkes, in his own coat and hat again,
   // walks out toward us, eyes open, glad, the pardon held low in both hands (above the captions); the camera backs away
-  pardon: (s, f) => { const u = u01(s, f), C = Pr(0.1, PRISON.z - 2.9 - 3.0 * u);
-    const cam: Cam = { pos: Pr3(0.7, 1.25, PRISON.z - 9.6 - 1.4 * u), look: Pr3(0.2, 1.12, PRISON.z - 1.5 - 1.4 * u), fov: 52, roll: 0 };
+  pardon: (s, f) => { const u = u01(s, f), C = Pr(0.1, PRISON.z - 3.4 - 3.0 * u);
+    const cam: Cam = { pos: Pr3(0.6, 1.0, PRISON.z - 13.6 - 1.4 * u), look: Pr3(0.2, 1.45, PRISON.z - 1.5 - 1.4 * u), fov: 44, roll: 0 };
     const H = held(cam, C, "pardon", 1.04);
     return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: [H.card], grips: H.grips,
       subjects: [["Yerkes", head(C), 0.25], ["the pardon", H.card.p, 0.05], ["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6]] }; },
@@ -277,7 +277,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; },
   // ...for a short time the biggest power station in Europe.: (fault 17) low on the station's forecourt, a wide lens looking up
   // at the whole hall and its four chimneys, three workmen at its door for scale
-  big: (s, f) => { const D = Lt(0, LOTS.st - 1.5), W1 = add(D, -1.6, 0, -0.4), W2 = add(D, 1.4, 0, -0.6), W3 = add(D, 2.4, 0, -0.2);
+  big: (s, f) => { const D = Lt(0, LOTS.st - 1.5), W1 = Lt(6.6, LOTS.far + 2.2), W2 = Lt(5.8, LOTS.far + 2.6), W3 = Lt(7.3, LOTS.far + 2.9);
     const cam = slide(s, f, St(BLK.LOTS - 10, 1.3, LOTS.st - 122), St(BLK.LOTS - 1, 15, LOTS.st), 2.0, 66);
     return { light: "london", dof: 0, focus: D, cam, shadowR: 70, people: [P("engineer", W1, "smile", 0, { heading: PI, extra: true }), P("navvy1", W2, "smile", 0, { heading: PI, extra: true }), P("navvy2", W3, "smile", 0, { heading: PI, extra: true })],
       subjects: [["the power station", St(BLK.LOTS, 14, LOTS.st), 6]],
@@ -330,10 +330,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Piccadilly Circus platform from low, looking along the far wall at its big board (blue band), a passenger walking by;
   // a whip to the Hampstead platform: a train coming in head-on toward us, passengers waiting on the edge
   lines: (s, f) => { const wf = W(14, "hampstead") - 10, wfs = snap(wf);
-    if (f < wfs) { const u = u01({ a: s.a, b: wfs }, f), P1 = Pf(0.95, 32.2 + 1.0 * u);
+    if (f < wfs) { const u = u01({ a: s.a, b: wfs }, f), P1 = Pf(0.95, 32.9 - 1.0 * u);
       const cam = slide({ a: s.a, b: wfs }, f, Pf(2.6, 28.6), Tb(STA.x - 3.1, 3.0, 38.6), 0.3, 52);
       const c2: Cam = { ...cam, pos: add(cam.pos, 0, 0.95, 0) };
-      return { light: "picc", dof: 0.05, focus: head(P1), cam: c2, people: [P("pass2", P1, "smile", 0, { side: { phase: (f * 0.035) % 1, mirror: false, stride: 0.7 } })],
+      return { light: "picc", dof: 0.05, focus: head(P1), cam: c2, people: [P("pass2", P1, "smile", 0, { side: { phase: (f * 0.035) % 1, mirror: true, stride: 0.7 } })],
         subjects: [["a passenger", head(P1), 0.25], ["the name board", Tb(STA.x - 3.1, 3.75, 38), 0.3]], wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; }
     const u = u01({ a: wfs, b: s.b }, f), P1 = Pf(0.4, 21.0), P2 = Pf(1.05, 22.6);
     const cam = slide({ a: wfs, b: s.b }, f, Pf(0.45, 13.5), Tb(STA.x - 1.0, 1.6, 40), 0.25, 50);
