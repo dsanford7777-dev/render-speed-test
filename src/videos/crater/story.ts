@@ -442,9 +442,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Crater review 4: "sabotage the mine" played over a night road with no mine in the picture): from the road, the plant
   // whole behind them at night, the two men in the near yard passing the money
   sabotage: (s, f) => { const th = -0.42, d: V3 = [Math.sin(th), 0, Math.cos(th)], r: V3 = [-Math.cos(th), 0, Math.sin(th)], Pc = add(P1F, 0, 0, 5);
-    const C = add(Pc, -35 * d[0], 0, -35 * d[2]), M0 = add(C, 5.6 * d[0], 0, 5.6 * d[2]), A = add(M0, 0.55 * r[0], 0, 0.55 * r[2]), Bw = add(M0, -0.55 * r[0], 0, -0.55 * r[2]);
-    const cam = mv(s, f, { pos: add(C, 0.2 * r[0], 1.5, 0.2 * r[2]), look: add(Pc, 0, -2.4, 0), fov: 70, roll: -0.02 }, { pos: add(C, -0.1 * r[0], 1.5, -0.1 * r[2]), look: add(Pc, -0.3 * r[0], -2.4, -0.3 * r[2]), fov: 70, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
-    return { light: "night", dof: 0, focus: head(M0), cam, key: add(M0, 0, 4.5, -4), fireLight: [[add(M0, 1.0, 3.5, -4), 14]], noEngine: true, noSigns: true, plants: ["whole", "none"],
+    // (Crater recheck of 0540: the ALLEGED stamp lay across the top third of the mine, its roof and its sign): the lens low
+    // (1 m) and tipped a little up, the two men further off, so the whole mine, roof and DIAMOND MINING CO. sign, sits in
+    // the band between the stamp's settled bottom edge and the captions, the sign above both men's hats
+    const C = add(Pc, -35 * d[0], 0, -35 * d[2]), M0 = add(C, 10.5 * d[0], 0, 10.5 * d[2]), A = add(M0, 0.55 * r[0], 0, 0.55 * r[2]), Bw = add(M0, -0.55 * r[0], 0, -0.55 * r[2]);
+    const cam = mv(s, f, { pos: add(C, 0.2 * r[0], 1.0, 0.2 * r[2]), look: add(Pc, 0, 2.6, 0), fov: 70, roll: -0.02 }, { pos: add(C, -0.1 * r[0], 1.0, -0.1 * r[2]), look: add(Pc, -0.3 * r[0], 2.6, -0.3 * r[2]), fov: 70, roll: 0.01 }), C1 = swap(cam, A, Bw, "cash", 0.98, 1.3);
+    return { light: "night", dof: 0, focus: head(M0), cam, key: add(M0, 0, 4.5, -4), fireLight: [[add(M0, 1.0, 3.5, -4), 14]], noEngine: true, plants: ["whole", "none"],
       people: [P("synd1", A, "smile", -0.4, { hw: [C1.a], heading: PI }), P("sorter", Bw, "nervous", 0.4, { hw: [C1.b], heading: PI })],
       cards: [C1.card], grips: [C1.a, C1.b],
       subjects: [["the mine", add(P1F, 0, 4, 3), 4], ["the financier", head(A), 0.25], ["the worker", head(Bw), 0.25], ["the money", C1.card.p, 0.05]] }; },
@@ -570,7 +573,7 @@ export const ITEMS = (): Item[] => ([
   // (Crater review 4: the board's DIAMOND SYNDICATE, LONDON was too small to read): a name pill stands in for the muted words
   { key: "synd", kind: "pill", text: "DIAMOND SYNDICATE", sub: "London", f0: S("syndicate"), f1: B("syndicate"), y: 21, size: 60 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
-  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, rot: -4, bg: RED, fg: "#ffffff", size: 104 },
+  { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, x: 54, rot: -4, bg: RED, fg: "#ffffff", size: 90 },
   { key: "1972", kind: "stamp", text: "1972", f0: W(11, "1972"), f1: W(11, "arkansas"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
