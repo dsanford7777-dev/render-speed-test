@@ -83,6 +83,9 @@ import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
 import { Country, COUNTRY_FRAMES } from "./videos/country/Country";
 import { CtyGrok, CTYGROK_FRAMES } from "./videos/ctygrok/CtyGrok";
 import { CtyGem, CTYGEM_FRAMES } from "./videos/ctygem/CtyGem";
+import { Swap, SWAP_FRAMES } from "./videos/swap/Swap";
+import { SwapBama, SWAPBAMA_FRAMES } from "./videos/swapbama/SwapBama";
+import { SwapInd, SWAPIND_FRAMES } from "./videos/swapind/SwapInd";
 const SubDemo: React.FC = () => <AF><Genin /><SubscribeTag total={GENIN_FRAMES} /></AF>;
 const SubDemoWide: React.FC = () => <AF><PhoneIf /><SubscribeTag at={3000} /></AF>;
 
@@ -102,6 +105,9 @@ const padded = (C: React.FC) => {
 const BridgeShortPadded = padded(BridgeShort);
 const DraftPadded = padded(Draft);
 const DraftGrokPadded = padded(DraftGrok);
+const SwapPadded = padded(Swap);
+const SwapBamaPadded = padded(SwapBama);
+const SwapIndPadded = padded(SwapInd);
 const DraftPuntPadded = padded(DraftPunt);
 const KitTestPadded = padded(KitTest);
 const KitTestWidePadded = padded(KitTestWide);
@@ -413,4 +419,10 @@ export const Root: React.FC = () => (<>
   <Composition id="CtyGrokPadded" component={CtyGrokPadded} durationInFrames={CTYGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGem" component={CtyGem} durationInFrames={CTYGEM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CtyGemPadded" component={CtyGemPadded} durationInFrames={CTYGEM_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Swap" component={Swap} durationInFrames={SWAP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SwapPadded" component={SwapPadded} durationInFrames={SWAP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="SwapBama" component={SwapBama} durationInFrames={SWAPBAMA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SwapBamaPadded" component={SwapBamaPadded} durationInFrames={SWAPBAMA_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="SwapInd" component={SwapInd} durationInFrames={SWAPIND_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SwapIndPadded" component={SwapIndPadded} durationInFrames={SWAPIND_FRAMES + PAD} fps={30} width={1080} height={1920} />
 </>);
