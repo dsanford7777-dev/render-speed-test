@@ -1,9 +1,23 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "168_AlcpCNU",
+    "action": "thumbnail",
+    "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts",
+    "file": "thumbs/covers/Buffalo.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "2l7RUUHx8Xc",
+    "action": "thumbnail",
+    "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts",
+    "file": "thumbs/covers/BufGrocer.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "2htQdNW8xUc",
+    "action": "thumbnail",
+    "title": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai #shorts",
+    "file": "thumbs/covers/BufTeacher.jpg"
   }
 ]
