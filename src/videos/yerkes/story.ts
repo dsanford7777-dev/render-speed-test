@@ -107,8 +107,8 @@ const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges,
  *  drawn as ink dots, the arms ending there (a paper's top stays under the chin: Clark recheck 3) */
-/** the protest placard's centre height and its stick (the stick runs from under it, PLACARD_STICK m down) */
-export const PLACARD_Y = 2.7, PLACARD_STICK = PLACARD_Y - 0.3 - 0.75;
+/** the protest placard's stick (it runs from the middle of the placard's lower edge, PLACARD_STICK m down) */
+export const PLACARD_STICK = 1.65;
 const CARD_W: Record<CardKind, number> = { bond: 0.3, news: 0.36, ledger: 0.3, sentence: 0.3, pardon: 0.3, plan: 0.62, placard: 0.9, deed: 0.3, money: 0.26 };
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -240,13 +240,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   protest: (s, f) => { const u = u01(s, f), first = u < 0.5;
     // (recheck 2, fault 11: the pole ran down behind the buyer's head with no hand on it) the placard man stands at the right,
     // clear of everyone: the pole beside his head, both his hands on it in front of his chest; the other two stand back
-    const Y = Ch(-19.4, 0.9), Bu = Ch(-20.45, 1.0), A1 = Ch(-21.5, 4.7), A2 = Ch(-20.0, 5.8), A3 = Ch(-18.0, 4.6);
+    const Y = Ch(-19.2, 0.9), Bu = Ch(-20.25, 1.0), A1 = Ch(-21.55, 4.7), A2 = Ch(-19.75, 5.8), A3 = Ch(-17.9, 4.6);
     const cam = slide(s, f, St(BLK.CHI - 19.95, 1.6, -5.4), St(BLK.CHI - 20.0, 1.3, 3.0), 0.1, 54);
     const X = first ? swap(cam, Y, Bu, "deed", 1.18, 0.85) : swap(cam, Bu, Y, "money", 1.15, 1.0);
-    const r = camRight(cam), pc = add(A1, -r[0] * 0.34, PLACARD_Y, -0.3), h1 = add(pc, 0, 1.05 - PLACARD_Y, 0.02), h2 = add(pc, 0, 0.82 - PLACARD_Y, 0.02);
+    // the pole stands in front of his left shoulder and leans out past his head (12 degrees, the placard leaning with it); his
+    // two hands on it at chest and waist height
+    const r = camRight(cam), lean = 0.21, up = (d: number): V3 => [-r[0] * Math.sin(lean) * d, Math.cos(lean) * d, -r[2] * Math.sin(lean) * d];
+    const pb = add(A1, -r[0] * 0.15, 0.75, -0.3 - r[2] * 0.15), along = (d: number) => add(pb, ...up(d)), pc = along(PLACARD_STICK + 0.3), h1 = along(0.07), h2 = along(0.3);
     return { light: "chicago", dof: 0.08, focus: head(Y), cam, people: [P("yerkes", Y, "smile", -0.4, { hw: [first ? X.a : X.b], heading: PI }), P("buyer", Bu, "smile", 0.4, { hw: [first ? X.b : X.a], heading: PI }),
       P("worker1", A1, "set", 0.1, { hw: [h1, h2], heading: PI }), P("worker2", A2, "nervous", 0.2, { heading: PI }), P("worker3", A3, "firm", -0.2, { heading: PI })],
-      cards: [X.card, { kind: "placard", p: pc, spin: 0, s: 1.0 }], grips: [X.a, X.b, h1, h2],
+      cards: [X.card, { kind: "placard", p: pc, spin: lean, s: 1.0 }], grips: [X.a, X.b, h1, h2],
       subjects: [["the placard", pc, 0.08], ["Yerkes", head(Y), 0.25], ["the buyer", head(Bu), 0.25], [first ? "the deed" : "the money", X.card.p, 0.05]] }; },
   // ...and sailed for London.: (fault 12) an ocean liner at the quay (black hull, white decks, buff funnels), the water between,
   // Yerkes in his top hat walking up the gangway in profile

@@ -199,7 +199,10 @@ export class YkWorld {
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
-    { const pc = st.cards?.find((x) => x.kind === "placard"); this.stick.visible = !!pc; if (pc) { const top = pc.p[1] - 0.3 * pc.s, bot = pc.p[1] - 0.3 * pc.s - PLACARD_STICK; this.stick.position.set(pc.p[0], (top + bot) / 2, pc.p[2]); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, top - bot, 1); } }
+    // the placard's stick runs down from the middle of its lower edge along the placard's own down axis (a placard held at a lean
+    // leans its stick with it), PLACARD_STICK long
+    { const pc = st.cards?.find((x) => x.kind === "placard"); this.stick.visible = !!pc; if (pc) { this.stick.quaternion.copy(cam.quaternion); this.stick.rotateZ(pc.spin);
+      const dn = V(0, -1, 0).applyQuaternion(this.stick.quaternion); this.stick.position.set(...pc.p).addScaledVector(dn, 0.3 * pc.s + PLACARD_STICK / 2); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, PLACARD_STICK, 1); } }
     this.gavel.visible = !!st.gavel; if (st.gavel) { this.gavel.position.set(...st.gavel.p); this.gavel.rotation.set(0, 0, st.gavel.tilt ?? 0); }
     this.lampProp.visible = !!st.lamp; if (st.lamp) this.lampProp.position.set(...st.lamp);
     const riders: Person3[] = [];
