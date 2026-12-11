@@ -22,6 +22,9 @@ export class Buckboard {
   shaftEnd = 3.25;
   /** the front of the wagon (the rig's horse stands with its middle here when hitched) */
   horseX = 2.55;
+  shafts = new THREE.Group();
+  /** hitched (shafts up at the horse's shoulders) or unhitched (tips on the ground) */
+  hitch(on: boolean) { this.shafts.rotation.z = on ? 0 : -(Math.atan2(0.52, 2.63) + Math.atan2(0.44, 2.65)); }
   constructor() {
     const G = this.g, wood = lam("clBbWood", () => ({ color: "#8a5e3c" })), dark = lam("clBbDark", () => ({ color: "#4e3424" })), iron = lam("clBbIron", () => ({ color: "#2a2a30" })), seatM = lam("clBbSeat", () => ({ color: "#3a2a22" }));
     const y = this.bedY;
@@ -39,9 +42,12 @@ export class Buckboard {
     for (const [x, r] of [[-0.8, 0.56], [0.62, 0.44]] as [number, number][]) { mesh(G, box(x - 0.05, r - 0.05, -0.78, x + 0.05, r + 0.05, 0.78), dark); mesh(G, box(x - 0.06, r, -0.3, x + 0.06, y - 0.14, 0.3), dark); for (const s of [-1, 1]) spokeWheel(G, x, s * 0.78, r, wood, iron); }
     mesh(G, box(-0.8, 0.42, -0.04, 0.62, 0.5, 0.04), dark);
     // the shafts: from the front axle up to the horse's shoulders, with a crossbar behind the horse
-    for (const s of [-1, 1]) { const a = new THREE.Vector3(0.62, 0.5, s * 0.5), b = new THREE.Vector3(this.shaftEnd, 1.02, s * 0.44), d = b.clone().sub(a), g = new THREE.CylinderGeometry(0.03, 0.035, d.length(), 8);
-      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); mesh(G, g, dark); }
-    mesh(G, box(1.12, 0.6, -0.5, 1.18, 0.66, 0.5), dark);
+    // (in their own group, hinged at the front axle: unhitched, they swing down so their tips rest on the ground; Clark review 2:
+    // shafts left up in the air with no horse in them read as floating poles)
+    const SH = this.shafts; SH.position.set(0.62, 0.5, 0); G.add(SH);
+    for (const s of [-1, 1]) { const a = new THREE.Vector3(0, 0, s * 0.5), b = new THREE.Vector3(this.shaftEnd - 0.62, 0.52, s * 0.44), d = b.clone().sub(a), g = new THREE.CylinderGeometry(0.03, 0.035, d.length(), 8);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); mesh(SH, g, dark); }
+    mesh(SH, box(0.5, 0.1, -0.5, 0.56, 0.16, 0.5), dark);
     // on the bed: a trunk and a rolled blanket, an iron tie ring on the tailboard
     mesh(G, box(-1.1, y, -0.32, -0.45, y + 0.36, 0.22), lam("clTrunk", () => ({ color: "#6a4a2e" })));
     mesh(G, box(-1.1, y + 0.17, -0.33, -0.45, y + 0.2, 0.23), iron);
