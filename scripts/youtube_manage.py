@@ -25,6 +25,9 @@ Reads manage.json: a list of actions, run in order:
       "commentId" (as list_unanswered prints it) can replace "contains". "again": true allows one more reply
       under a comment the channel already answered, unless a reply of the channel's there already has the
       text's link (or, with no link, the same text).
+  {"channel": ..., "action": "tag_links", "ref": "yt", "dryRun": true}
+      link tracking (Daniel, Dec 11 2026): tags the links to Daniel's sites in descriptions with ?ref=yt
+      (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
   {"channel": ..., "action": "list_unanswered"}
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
@@ -41,6 +44,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
+
+import plug_links
 
 # "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
 # "explained" is kept only so entries queued before the rename still resolve.
@@ -116,31 +121,6 @@ def threads(yt, vid):
     return out
 
 
-SPONSOR_URL = None
-
-
-def tagged(url, ref):
-    """https://axonlearningco.com -> https://axonlearningco.com/?ref=yt; .../healthcareready -> .../healthcareready?ref=yt"""
-    base = url if url.count("/") > 2 else url + "/"
-    return f"{base}?ref={ref}"
-
-
-def tag_description(desc, ref):
-    """Tags every bare link to Daniel's sites (axonlearningco.com, fourpinesdigital.com) with ?ref=<ref>.
-    A link that already has a query string or a fragment is left as it is, so running it twice changes nothing."""
-    import re
-    global SPONSOR_URL
-    if SPONSOR_URL is None:
-        SPONSOR_URL = re.compile(r"https?://(?:www\.)?(?:axonlearningco|fourpinesdigital)\.com(?:/[A-Za-z0-9_\-./]*)?(?![A-Za-z0-9_\-/?#])")
-    def sub(m):
-        u = m.group(0)
-        tail = ""
-        while u and u[-1] in ".,;:!":  # sentence punctuation after the link
-            tail, u = u[-1] + tail, u[:-1]
-        return tagged(u, ref) + tail
-    return SPONSOR_URL.sub(sub, desc)
-
-
 def tag_links(yt, ch, it):
     """{"channel": "ai", "action": "tag_links", "ref": "yt", "dryRun": true}: goes through every upload (or only
     "videoIds") and tags the links to Daniel's sites in its description (link tracking, Daniel, Dec 11 2026).
@@ -164,7 +144,7 @@ def tag_links(yt, ch, it):
     for v in vids:
         sn, st = v["snippet"], v["status"]
         desc = sn.get("description", "")
-        new = tag_description(desc, ref)
+        new = plug_links.tag(desc, ref)
         if new == desc:
             continue
         where = f"{st.get('privacyStatus')}, publish at {st.get('publishAt', 'none')}"

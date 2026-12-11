@@ -16,6 +16,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
+import plug_links
+
 PENDING = "pending-comments.json"
 # "ai" = AIRunsEverything (the channel that was Paradox Town Explained until Dec 3, 2026; same token).
 # "explained" is kept only so entries queued before the rename still resolve.
@@ -52,7 +54,7 @@ def main() -> None:
                 print(f"{e['videoId']}: not public yet"); keep.append(e); continue
             yt.commentThreads().insert(part="snippet", body={"snippet": {
                 "videoId": e["videoId"],
-                "topLevelComment": {"snippet": {"textOriginal": e["comment"]}}}}).execute()
+                "topLevelComment": {"snippet": {"textOriginal": plug_links.tag(e["comment"], "yt")}}}}).execute()
             say(f"- Comment posted on https://youtu.be/{e['videoId']} ({e['channel']}). Pin it in Studio.")
         except HttpError as err:
             say(f"- **{e['videoId']}: comment failed:** {err.resp.status} {err._get_reason()}")
