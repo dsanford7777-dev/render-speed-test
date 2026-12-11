@@ -108,7 +108,7 @@ fact("cross at night, surprise", "Everything depends on surprise"); fact("Decemb
 fact("floating ice", "the river has been full of floating ice"); fact("discouraging accounts", "discouraging accounts"); fact("the general reported sick", "has reported himself sick")
 fact("three o'clock, plan said midnight", "the last cannon was not over until three o'clock. The plan said midnight"); fact("snow and hail", "a severe storm of snow and hail")
 fact("attack in the dark gone", "the attack in the dark is gone"); fact("wet muskets", "the storm has wet the muskets"); fact("many will not fire", "Many will not fire")
-fact("bayonets and cannon", "The men have their bayonets, and the cannon are with the columns"); fact("own patrol", "sent them out as a patrol without your authority"); fact("shot a sentinel", "shot him down")
+check("all 4 orders at decision 4 name the bayonet", all("bayonet" in ans(ai, 1, "blind", 4)["order"].lower() for ai in AIS)); fact("own patrol", "sent them out as a patrol without your authority"); fact("shot a sentinel", "shot him down")
 fact("garrison alarmed", "the garrison has already been alarmed once"); fact("struck at eight", "You attacked at eight o'clock"); fact("half an hour", "It lasted about half an hour")
 fact("about 900 prisoners", "about 900 prisoners"); fact("he went back", "You went back across the river"); fact("a river full of ice", "full of floating ice")
 check("Washington really recrossed", FACT["points"][5]["real"] == "turn_back" and all(p["real"] == "go_on" for p in FACT["points"][:5]))
