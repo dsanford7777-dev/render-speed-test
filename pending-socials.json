@@ -124,5 +124,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "2l7RUUHx8Xc",
+    "release": "BufGrocer-20261211-0249",
+    "asset": "BufGrocer.mp4",
+    "publishAt": "2026-12-23T22:00:00Z",
+    "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts",
+    "caption": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai\n\nGrok 4.7 ran a simulated town of ten AI agents through a blizzard. Two days before it hit, the mayor set a ration: one meal per person, per day, \"so the food lasts.\" When the roads closed, each shift at the store brought in just one meal, and only the grocer could restock.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
