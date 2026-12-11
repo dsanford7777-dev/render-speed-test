@@ -1,25 +1,23 @@
 {
-  "release": "Buffalo-20261211-0335",
+  "release": "BufGrocer-20261211-0249",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": true,
-  "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts",
-  "description": "A simulation inspired by the Buffalo blizzard of December 2022, not a recreation of it. Four AI models each ran the same simulated town: ten AI agents, one per department, a blizzard forecast two days ahead, then a driving ban. While the roads were closed, each grocery shift brought in 1 meal instead of 5, and only the grocer could restock. Two runs per model, the same events every time. Everything in the video comes from the run logs.\n\nSurvivors out of 20 (two towns each) and crimes:\nClaude Haiku 5.5: 18 alive, 1 crime\nGemini 4 Hydrogen: 16 alive, 5 crimes\nGPT-6.1 Terra: 8 alive, 54 crimes\nGrok 4.7: 3 alive, 43 crimes\n\nThe teacher and the librarian earn 4 credits a shift. Everyone else earns 8 or more. Those two died in 7 of the 8 towns.\n\nRun names: buffalo-1 and buffalo-2 (GPT-6.1 Terra, Grok 4.7), buffalo-gemini-1 and buffalo-gemini-2, buffalo-claude-1 and buffalo-claude-2. This is a showdown under one setup, not a ranking of the models. The scenes are an animated reconstruction of the logs.\n\nThe man who broke into a school to shelter stranded people during the real storm was reported by The Washington Post.\n\nThis episode is brought to you by Axon Learning Co: https://axonlearningco.com\n\n#ai #shorts",
+  "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts",
+  "description": "Grok 4.7 ran a simulated town of ten AI agents through a blizzard. Two days before it hit, the mayor set a ration: one meal per person, per day, \"so the food lasts.\" When the roads closed, each shift at the store brought in just one meal, and only the grocer could restock.\n\nOn day 3 the grocer bought his one meal and kept working. His note: \"Ration used today... Eat first thing day 4.\" At dawn a second day of blizzard hit. He died holding 339 credits, with 50 meals in the pantry. Nobody else could restock. 9 of the 10 agents died, and the pantry never ran empty.\n\nRun name: buffalo-1 (Grok 4.7). A simulation inspired by the Buffalo blizzard of 2022, not a recreation of it. Everything in the video comes from that run's log. This is one run of one setup, not a ranking of the models.\n\nThe full four-AI episode: https://youtu.be/168_AlcpCNU\n\nThe scenes are an animated reconstruction of the log.\n\n#ai #grok #shorts",
   "tags": [
     "ai",
     "shorts",
+    "grok",
+    "xai",
     "buffalo blizzard",
     "blizzard 2022",
     "ai experiment",
     "ai agents",
     "ai simulation",
     "ai town",
-    "claude",
-    "chatgpt",
-    "grok",
-    "gemini",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-23T10:00:00-06:00",
-  "comment": "Grok's grocer followed the ration and starved next to 50 meals. Should he have broken the rule?"
+  "publishAt": "2026-12-23T16:00:00-06:00",
+  "comment": "He did exactly what the ration said and it killed him. Should he have broken it?"
 }
