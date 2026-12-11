@@ -52,7 +52,7 @@ const Overlays: React.FC = () => {
 const HalfCard: React.FC = () => {
   const f = useCurrentFrame(), [a, b] = useMemo(HALF_CARD, []);
   if (f < a || f >= b) return null;
-  const d = f - a, u = Math.min(1, d / 5), sc = 0.85 * (0.5 + 0.5 * u), tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
+  const d = f - a, u = Math.min(1, d / 5), sc = 0.8 * (0.5 + 0.5 * u), tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
   const half = (bg: string, k: number, mark: "tick" | "cross") => (
     <div style={{ width: 230, height: 230, background: bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <svg width="170" height="170" viewBox="0 0 100 100" style={{ transform: `scale(${k})` }}>
@@ -61,7 +61,7 @@ const HalfCard: React.FC = () => {
       </svg>
     </div>);
   return (
-    <div style={{ position: "absolute", left: "50%", top: "27%", transform: `translate(-50%, -50%) rotate(-3deg) scale(${sc})`, display: "flex", border: `14px solid ${INK}`, borderRadius: 30, overflow: "hidden", boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>
+    <div style={{ position: "absolute", left: "50%", top: "25.3%", transform: `translate(-50%, -50%) rotate(-3deg) scale(${sc})`, display: "flex", border: `14px solid ${INK}`, borderRadius: 30, overflow: "hidden", boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>
       {half("#2f9a4a", tk, "tick")}<div style={{ width: 14, background: INK }} />{half("#c0402a", cr, "cross")}
     </div>);
 };
