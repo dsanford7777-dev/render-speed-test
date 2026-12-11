@@ -160,7 +160,7 @@ export function buildDesert(): DesertSet {
       tb.add(B(x - 0.34, y + 1.05, z - 0.34, x + 0.34, y + 1.12, z + 0.34), conc);
       tb.add(B(x - 0.06, y + 1.12, z - 0.06, x + 0.06, y + 1.85, z + 0.06), conc);
       tb.add(B(x - 0.26, y + 1.52, z - 0.06, x + 0.26, y + 1.63, z + 0.06), conc);
-      const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), lam("clPlaque", () => ({ map: plaqueTex() }))); pl.rotation.y = Math.PI; pl.position.set(x, y + 0.62, z - 0.305); today.add(pl); }
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), lam("clPlaque", () => ({ map: plaqueTex() }))); pl.rotation.y = Math.PI; pl.position.set(x, y + 0.8, z - 0.305); today.add(pl); }
     // the park's marker: a routed board on two posts, facing the road (-z), tipped back a little
     { const { x, z, w, h, y: my } = MARK, y = floorY(x, z);
       for (const dx of [-w / 2 + 0.12, w / 2 - 0.12]) tb.add(B(x + dx - 0.07, y - 0.3, z - 0.02, x + dx + 0.07, y + my + h / 2 - 0.1, z + 0.12), post);
@@ -203,9 +203,8 @@ export function buildRoom(): RoomSet {
     flagAt(R, rb, FLAGS.office.x, FLAGS.office.top);
     void DESK; void oak;
     rb.build(R, true); }
-  // ---- the discharge office (1863): grey-green walls, a pale wainscot, the flag on the other side ----
+  // ---- the discharge office (1863): grey-green walls, a pale wainscot (no flag: it never fit whole beside the sergeant) ----
   { const R = dress.discharge, rb = new Batch(); walls(rb, M("clDsWall", "#a9b096"), M("clDsCeil", "#e0e2d4"), oak);
-    flagAt(R, rb, FLAGS.discharge.x, FLAGS.discharge.top);
     rb.build(R, true); }
   // ---- the hospital ward: whitewashed walls, a window, an iron cot with a white sheet and a grey blanket, the fever chart ----
   { const R = dress.ward, rb = new Batch(); walls(rb, M("clWdWall", "#e2ddd0"), M("clWdCeil", "#efeadc"));

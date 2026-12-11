@@ -25,7 +25,7 @@ export const roadZ = (x: number) => ROAD.z + 0.6 * Math.sin(x * 0.013);
 export const WAG = { x: 0, z: 18 };
 /** the memorial today (a brick column with a cross) and the park's marker (a routed board on two posts) at the same spot */
 export const MEM = { x: 0.8, z: 6.6 };
-export const MARK = { x: -1.35, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
+export const MARK = { x: -3.0, z: 5.5, w: 1.5, h: 0.95, y: 1.05 };
 /** the park's entrance sign, far along the road */
 export const PSIGN = { x: -200, z: 9.5, w: 3.6, h: 1.0, y: 1.3 };
 /** the red sandstone domes: centre (x, z), radius, height. All well back from the road and every camera's spot */
@@ -83,6 +83,6 @@ export const CHART = { x: 1.1, y: 1.7, w: 0.5, h: 0.64 };
 /** the farmhouse sampler, hung well above the wainscot rail (0.9 m) so its whole border shows (Clark review 2) */
 export const SAMPLER = { x: -0.4, y: 1.5 };
 /** the flag in each office (middle x, top y; 1.5 x 0.8 m with a gilt pole 0.12 m wider each side) */
-export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 1.7, top: 2.75 }, discharge: { x: -1.7, top: 2.75 } };
+export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 1.7, top: 3.05 } }  // the discharge office has no flag (Clark review 2: it was cut by the frame edge);
 /** the windows (middle x; 1.4 x 1.8 m at y 1.95) per dressing */
 export const WINDOWS: Record<string, number> = { ward: 2.9, farm: 2.6 };
