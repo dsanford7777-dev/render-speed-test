@@ -110,5 +110,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "GtawJvFcAwY",
+    "release": "Hunger-20261211-0252",
+    "asset": "Hunger.mp4",
+    "publishAt": "2027-01-27T16:00:00Z",
+    "title": "4 AIs Ran a Town With Food for Everyone. The Same 3 Workers Starved Every Time #ai #shorts",
+    "caption": "4 AIs Ran a Town With Food for Everyone. The Same 3 Workers Starved Every Time #ai\n\nWe gave four AI models the same town: ten agents, one per department, a pantry of 300 meals (more than the whole town could eat in 15 days) and no disasters. But three jobs, the street worker, the librarian and the teacher, paid 3 credits a shift, and a meal started at 10. Each AI ran the town twice.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
