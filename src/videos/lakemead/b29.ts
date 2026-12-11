@@ -135,6 +135,10 @@ const FUSE: [number, number, number, number][] = [
   [-15.0, 0.42, 0.42, 0.55], [-14.2, 0.62, 0.6, 0.45], [-12.0, 0.98, 0.95, 0.28], [-9.0, 1.3, 1.28, 0.08], [-6.0, 1.45, 1.45, 0.0],
   [9.0, 1.45, 1.45, 0.0], [11.0, 1.4, 1.4, 0.0]];
 const NOSE: [number, number, number, number][] = [[11.0, 1.4, 1.4, 0.0], [12.6, 1.28, 1.28, -0.05], [13.8, 0.98, 0.98, -0.12], [14.7, 0.55, 0.55, -0.2], [15.15, 0.06, 0.06, -0.24]];
+/** the fuselage's cross-section at body x: [radius, centre y] (for the splash collar that hugs the belly at the waterline) */
+export const hullAt = (x: number): [number, number] => { const T = [...FUSE, ...NOSE.slice(1)];
+  if (x <= T[0][0]) return [T[0][2], T[0][3]]; for (let i = 1; i < T.length; i++) if (x <= T[i][0]) { const a = T[i - 1], b = T[i], u = (x - a[0]) / (b[0] - a[0]); return [a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+  return [0, T[T.length - 1][3]]; };
 /** engine spans (z); the wing's leading edge x and height at a span */
 export const ENG_Z = [-13.2, -6.8, 6.8, 13.2];
 const leX = (z: number) => 3.0 - Math.max(0, Math.abs(z) - 1.4) * 0.06;

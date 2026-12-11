@@ -12,8 +12,8 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
-import { buildLake, buildDeep, LakeSet, DeepSet } from "./lsets";
-import { B29, LooseEngine } from "./b29";
+import { buildLake, buildDeep, buildCollar, LakeSet, DeepSet } from "./lsets";
+import { B29, LooseEngine, hullAt } from "./b29";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -86,7 +86,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private loose: LooseEngine[] = [];
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -101,6 +101,7 @@ export class LmWorld {
     this.lake = buildLake(); this.deep = buildDeep();
     R.add(this.lake.group, this.deep.group);
     this.plane.g.visible = false; this.lake.group.add(this.plane.g);
+    this.collar = buildCollar(); this.plane.body.add(this.collar);
     // the plane's mirror image in glassy water ("smooth as glass", Lake Mead review 3): a dim, blue-tinted copy flipped under the
     // surface, drawn over the water (the water is opaque) after everything else, never inked
     { const mm = new THREE.MeshBasicMaterial({ color: "#6f8a9c", transparent: true, opacity: 0.42, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: true });
@@ -110,6 +111,35 @@ export class LmWorld {
     // the wreck on the bed: its belly on the silt, nose toward +z
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
     this.deep.group.add(this.wreck.g);
+  }
+
+  /** the splash collar (Lake Mead recheck 5): its loop round the hull's waterline in the body's own frame, from the tail's
+   *  contact forward round the front of the contact and back down the other side; strands rise and are thrown back, tall
+   *  behind the wing, low under it (they never pass through the wing), a bow wave at the front */
+  private poseCollar(q: import("./b29").PlanePose, lvl: number, k: number, t: number) {
+    const p = q.pitch ?? 0, r = q.roll ?? 0, dh = lvl - q.p[1], X0 = -13, X1 = 8.5, NS = 40, NB = 16;
+    const sst = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const yw = (x: number, z: number) => ((dh - x * Math.sin(p)) / Math.cos(p) + z * Math.sin(r)) / Math.cos(r);
+    const wid = (x: number, z: number) => { const [rad, yc] = hullAt(x), d = yw(x, z) - yc; return { w: Math.sqrt(Math.max(0, rad * rad - d * d)), deep: yw(x, z) - (yc - rad) }; };
+    const Hp = (x: number) => 0.24 + 1.7 * sst(-13.5, -10, x) * (1 - sst(-4.4, -3.0, x)) + 1.0 * sst(3.1, 3.8, x) * (1 - 0.5 * sst(8.0, 9.8, x));
+    const pts: [number, number, number][] = []; // x, z (side, signed), outward angle
+    for (let i = 0; i <= NS; i++) { const x = X0 + (X1 - X0) * i / NS; pts.push([x, 1, Math.PI / 2]); }
+    for (let i = 1; i < NB; i++) { const a = Math.PI / 2 - Math.PI * i / NB; pts.push([X1, Math.sin(a), a]); }
+    for (let i = 0; i <= NS; i++) { const x = X1 - (X1 - X0) * i / NS; pts.push([x, -1, -Math.PI / 2]); }
+    const N = Math.min(pts.length, (this.collar.geometry.attributes.position.count / 2) | 0), P = this.collar.geometry.attributes.position as THREE.BufferAttribute, UV = this.collar.geometry.attributes.uv as THREE.BufferAttribute;
+    let len = 0, px = 0, pz = 0;
+    for (let i = 0; i < N; i++) { const [x0, sg, a] = pts[i];
+      const bow = i > NS && i < NS + NB, wz = hullAt(X1)[0];
+      const z0 = bow ? sg * (wz + 0.15) : sg * (Math.max(wid(x0, sg).w, hullAt(x0)[0]) + 0.15) /* outside the hull's widest point, or the fuselage's bulge hides it */, x = bow ? X1 + Math.cos(a) * 1.4 : x0;
+      // the bow wave takes its depth from just behind the front of the contact (the belly runs out of the water at the front)
+      const ww = wid(bow ? X1 - 1 : x0, Math.sign(z0) || 1), c = sst(-0.3, 0.1, ww.deep) /* skimming at speed throws spray too */, H = Hp(x) * c * Math.sqrt(k) * (0.85 + 0.15 * Math.sin(x0 * 2.3 + t * 9 + sg));
+      const y0 = yw(x, z0), ox = Math.cos(a), oz = Math.sin(a);
+      P.setXYZ(i * 2, x, y0 - 0.12, z0); P.setXYZ(i * 2 + 1, x + ox * 0.5 * H - 0.6 * H, y0 + H, z0 + oz * 0.75 * H);
+      if (i > 0) len += Math.hypot(x - px, z0 - pz); px = x; pz = z0;
+      UV.setXY(i * 2, len / 4.5, 0.0); UV.setXY(i * 2 + 1, len / 4.5, H > 0.01 ? 0.97 : 0.25); }
+    for (let i = N; i < P.count / 2; i++) { P.setXYZ(i * 2, px, -50, pz); P.setXYZ(i * 2 + 1, px, -50, pz); }
+    P.needsUpdate = true; UV.needsUpdate = true; this.collar.geometry.computeBoundingSphere();
+    (this.collar.material as THREE.MeshBasicMaterial).opacity = Math.min(1, k * 1.2);
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -154,7 +184,19 @@ export class LmWorld {
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
-      this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { this.mirror.pose(st.plane, t); this.mirror.g.position.y = 2 * lvl - st.plane.p[1]; this.mirror.g.scale.y = -1; }
+      this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { const mg = this.mirror.g; this.mirror.pose(st.plane, t);
+        if (st.mirror === 2) {
+          // (Lake Mead recheck 5: the mirror image showed a different plane, wing spread, far below the waterline) the plane as
+          // drawn, turned over on screen: reflected about the plane through the camera that holds the camera's right axis and
+          // the point just under the plane's belly, so the copy is the picture's own vertical flip, starting right under the
+          // plane where it meets its reflection on the glassy water
+          mg.scale.set(1, 1, 1); mg.updateMatrix(); mg.matrixAutoUpdate = false;
+          const Wp = V(st.plane.p[0], Math.max(lvl, st.plane.p[1] - 1.55), st.plane.p[2]), rg = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0).normalize();
+          const n = V(0, 0, 0).crossVectors(rg, Wp.clone().sub(cam.position).normalize()).normalize(), dC = 2 * n.dot(cam.position);
+          const Rm = new THREE.Matrix4().set(1 - 2 * n.x * n.x, -2 * n.x * n.y, -2 * n.x * n.z, dC * n.x, -2 * n.y * n.x, 1 - 2 * n.y * n.y, -2 * n.y * n.z, dC * n.y, -2 * n.z * n.x, -2 * n.z * n.y, 1 - 2 * n.z * n.z, dC * n.z, 0, 0, 0, 1);
+          mg.matrix.premultiply(Rm); mg.matrixWorldNeedsUpdate = true;
+        } else { mg.matrixAutoUpdate = true; mg.scale.set(1, 1, 1); mg.position.y = 2 * lvl - st.plane.p[1]; mg.scale.y = -1; } }
+      this.collar.visible = !!st.plane && (st.collar ?? 0) > 0.01; if (st.plane && this.collar.visible) this.poseCollar(st.plane, lvl, st.collar!, t);
       this.loose.forEach((e, i) => { const q = st.loose?.[i]; e.g.visible = !!q; if (q) { e.g.position.set(...q.p); e.g.rotation.set(q.r[0], q.r[1], q.r[2]); } });
       K.spray.forEach((m, i) => { const sp = st.spray?.[i]; m.visible = !!sp && sp.k > 0 && sp.k < 1; if (sp && m.visible) { const k = sp.k, rise = Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5), fall = 1 - Math.max(0, (k - 0.55) / 0.45);
           m.position.set(sp.p[0], lvl - 0.2, sp.p[2]); m.rotation.set(0, sp.yaw, 0); m.scale.set(sp.r * (0.4 + 0.8 * k), sp.h * rise * (0.4 + 0.6 * fall), sp.r * (0.4 + 0.8 * k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fall; } });
