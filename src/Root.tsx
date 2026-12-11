@@ -57,6 +57,7 @@ import { Colvin, COLVIN_FRAMES } from "./videos/colvin/Colvin";
 import { UncleSam, UNCLESAM_FRAMES } from "./videos/unclesam/UncleSam";
 import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
 import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
+import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
@@ -166,6 +167,7 @@ const ColvinPadded = padded(Colvin);
 const UncleSamPadded = padded(UncleSam);
 const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
+const YerkesPadded = padded(Yerkes);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
 const CrossingPreviewPadded = padded(CrossingPreview);
@@ -328,6 +330,8 @@ export const Root: React.FC = () => (<>
   <Composition id="CraterPadded" component={CraterPadded} durationInFrames={CRATER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Clark" component={Clark} durationInFrames={CLARK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ClarkPadded" component={ClarkPadded} durationInFrames={CLARK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Yerkes" component={Yerkes} durationInFrames={YERKES_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="YerkesPadded" component={YerkesPadded} durationInFrames={YERKES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CrossingPreview" component={CrossingPreview} durationInFrames={CROSSING_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Crossing" component={Crossing} durationInFrames={CROSSING_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="CrossingPadded" component={CrossingPadded} durationInFrames={CROSSING_FRAMES + PAD} fps={30} width={1080} height={1920} />
