@@ -106,17 +106,17 @@ export const crustTex = () => ctex("lmCrust", 1024, 1024, (g, r) => {
 
 /** a B-29 seen from straight above (white on clear, soft edged): its shape darkening the water where it lies (fuselage along v,
  *  nose at v = 1; wings along u). Canvas u spans 46 m, v spans 34 m */
-export const planformTex = () => ctex("lmPlanform4", 512, 512, (g) => {
-  // today's wreck as a soft dark shadow under the water (Lake Mead review 3: hard, thin wings with four engine bumps and a T end
-  // read as a fish skeleton): a round-ended fuselage, broad straight wings with rounded tips, ONE round nacelle (engine 3, the
-  // only one left; world -x), the tailplane rounded, the broken fin a separate blob beside the tail; blurred so no edge is sharp
-  g.clearRect(0, 0, 512, 512); g.filter = "blur(9px)"; g.fillStyle = "#ffffff"; g.lineJoin = "round"; g.lineCap = "round";
-  const X = (m: number) => 256 + m * 512 / 46, Y = (m: number) => 256 - m * 512 / 40; // m across the span (world x) / along the length (nose +)
-  g.beginPath(); g.ellipse(X(0), Y(0.2), 1.7 * 512 / 46, 15.2 * 512 / 40, 0, 0, 6.3); g.fill();
-  g.lineWidth = 4.6 * 512 / 40; g.strokeStyle = "#ffffff"; g.beginPath(); g.moveTo(X(-20.5), Y(0.6)); g.lineTo(X(20.5), Y(0.6)); g.stroke();
-  g.beginPath(); g.ellipse(X(-6.8), Y(1.9), 1.2 * 512 / 46, 2.6 * 512 / 40, 0, 0, 6.3); g.fill();
-  g.lineWidth = 1.8 * 512 / 40; g.beginPath(); g.moveTo(X(-5.0), Y(-13.0)); g.lineTo(X(5.0), Y(-13.0)); g.stroke();
-  g.beginPath(); g.ellipse(X(-4.6), Y(-18.4), 1.9 * 512 / 46, 2.0 * 512 / 40, 0.3, 0, 6.3); g.fill();
+export const planformTex = () => ctex("lmPlanform5", 512, 512, (g) => {
+  // today's wreck as a soft dark shadow under the water: a round-ended fuselage, broad straight wings with rounded tips, four
+  // round nacelles (the engines' stubs and engine 3), the tailplane, the broken fin a separate blob beside the tail; blurred,
+  // with a wide empty margin so the shape is never clipped by the texture's edge (Lake Mead review 4: straight cuts, no nacelles)
+  g.clearRect(0, 0, 512, 512); g.filter = "blur(7px)"; g.fillStyle = "#ffffff"; g.lineJoin = "round"; g.lineCap = "round";
+  const SX = 512 / 60, SY = 512 / 52, X = (m: number) => 256 + m * SX, Y = (m: number) => 256 - m * SY; // 60 m across the span (world x), 52 m along the length (nose +)
+  g.beginPath(); g.ellipse(X(0), Y(0.2), 1.7 * SX, 15.2 * SY, 0, 0, 6.3); g.fill();
+  g.lineWidth = 4.6 * SY; g.beginPath(); g.moveTo(X(-19.5), Y(0.6)); g.lineTo(X(19.5), Y(0.6)); g.stroke();
+  for (const e of [-13.2, -6.8, 6.8, 13.2]) { const big = e === -6.8; g.beginPath(); g.ellipse(X(e), Y(big ? 2.4 : 1.6), (big ? 1.25 : 1.05) * SX, (big ? 3.4 : 2.6) * SY, 0, 0, 6.3); g.fill(); }
+  g.lineWidth = 1.8 * SY; g.beginPath(); g.moveTo(X(-5.0), Y(-13.0)); g.lineTo(X(5.0), Y(-13.0)); g.stroke();
+  g.beginPath(); g.ellipse(X(-4.6), Y(-18.4), 1.9 * SX, 2.0 * SY, 0.3, 0, 6.3); g.fill();
 });
 /** the navigation test instrument's face (Lake Mead review 4: "navigation test" showed nothing; its dials on top were seen
  *  edge-on as black splats): a big compass card (N E S W, a lubber line), a second dial beside it, knobs, and the SECRET plate */

@@ -138,7 +138,7 @@ vec2 grad(vec2 p, float t, float px){
   wc = mix(wc, bankC * vec3(0.86, 0.9, 0.95), bankK * mir * 0.85);
   // the shallows and the shore: lighter water, then a thin broken line of foam where it meets the ground
   float dep = uLevel - lakeY(vWP.x, vWP.z);
-  wc = mix(wc, mix(uShal, skyC, fr), 0.55 * (1.0 - smoothstep(0.5, 6.0, dep)));
+  wc = mix(wc, mix(uShal, skyC, fr), 0.4 * (1.0 - smoothstep(0.2, 3.0, dep))); // a narrower, fainter band (Lake Mead review 4: a wide pale band read as a flat sheet)
   // a thin soft wet line where the water meets the shore (Lake Mead review 4: thresholded noise drew blocky white dashes)
   float sf = (1.0 - smoothstep(0.0, 0.3, dep)) * (0.6 + 0.4 * vn(vec2(p.x * 0.11 + p.y * 0.07, p.y * 0.11)));
   wc = mix(wc, vec3(0.86, 0.9, 0.9), 0.45 * sf);
@@ -160,7 +160,7 @@ vec2 grad(vec2 p, float t, float px){
   if (uHullP.y > 0.0) { float u; float d = segD(p, uHull.xy, uHull.zw, u) - uHullP.x; float c = (1.0 - smoothstep(0.0, 1.4, abs(d - 0.3))) * step(-0.2, d);
     float br = smoothstep(0.4, 0.7, vn(vec2(u * 30.0, d * 2.0) + t * 0.6)); wc = mix(wc, vec3(0.93, 0.95, 0.95), c * br * uHullP.y * 0.85); }
   // today: the wreck's dark shape under the surface where it lies (the lake giving it back)
-  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 46.0, (p.y - uGhost.y) / 40.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
+  if (uGhost.z > 0.0) { vec2 gq = vec2((p.x - uGhost.x) / 60.0, (p.y - uGhost.y) / 52.0) + 0.5; float gm = (gq.x > 0.0 && gq.x < 1.0 && gq.y > 0.0 && gq.y < 1.0) ? texture2D(uGhostT, gq).a : 0.0;
     wc = mix(wc, vec3(0.015, 0.045, 0.06), min(1.0, gm * uGhost.z * 1.15)); }
   // the ripples: a lighter crest (no dark troughs), the bubbles white
   wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
@@ -271,7 +271,11 @@ export function buildLake(): LakeSet {
   const gm = smoothGround(lam("lmGround2", () => ({ vertexColors: true })), 0.35, 0.07, "lmGroundSm");
   // ---- the ground: a coarse sheet out to the ranges, a fine one over the drowned town and the end card's shore ----
   const FX0 = 110, FX1 = 390, FZ0 = 170, FZ1 = 450;
-  { const g = colourSheet(sheet(-2600, 2600, -2600, 3400, 300, 340, (x, z) => lakeY(x, z) - (x > FX0 + 25 && x < FX1 - 25 && z > FZ0 + 25 && z < FZ1 - 25 ? 4 : 0), 4)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
+  // a second fine sheet over the drought shot's bank, joined to the town's (Lake Mead review 4: the coarse sheet drew today's
+  // shoreline in straight segments, and the fine sheet's edge showed as a flat ledge with a straight top)
+  const DX0 = 60, DZ0 = -110;
+  { const g = colourSheet(sheet(-2600, 2600, -2600, 3400, 300, 340, (x, z) => lakeY(x, z) - ((x > FX0 + 25 && x < FX1 - 25 && z > FZ0 + 25 && z < FZ1 - 25) || (x > DX0 + 25 && x < FX1 - 25 && z > DZ0 + 25 && z <= FZ0 + 25) ? 4 : 0), 4)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
+  { const g = colourSheet(sheet(DX0, FX1, DZ0, FZ0, 330, 280, (x, z) => lakeY(x, z) + 0.05 * Math.sin(x * 1.7 + z * 0.9) + 0.04 * Math.sin(x * 3.1 - z * 2.3), 4)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   { const g = colourSheet(sheet(FX0, FX1, FZ0, FZ1, 280, 280, (x, z) => lakeY(x, z) + 0.05 * Math.sin(x * 1.7 + z * 0.9) + 0.04 * Math.sin(x * 3.1 - z * 2.3), 4)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   // ---- the sky (day and late afternoon) ----
   const skies = { day: skyCyl(G, "day", "#3f78c0", ox, 400), late: skyCyl(G, "late", "#4e6a9a", ox, 400) };
@@ -311,7 +315,9 @@ export function buildLake(): LakeSet {
           const hh = h * (0.35 + 0.65 * rr(seed * 3 + si * 11 + k * 5)), seg = L / n + 0.02, g = new THREE.BoxGeometry(seg, hh + 0.25, 0.35);
           const ang = Math.atan2(bz - az, bx - ax); const m4 = new THREE.Matrix4().compose(V(x, y + (hh + 0.25) / 2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -(ang + ry), 0)), V(1, 1, 1)); b.add(g, rr(k + si) > 0.5 ? conc : conc2, m4); } }); };
     found(ST.x - 6, ST.z + 10, 9, 7, 1.1, 1, 0.1); found(ST.x + 9, ST.z + 4, 7, 6, 0.8, 2, 0.12); found(ST.x - 4, ST.z - 8, 11, 6, 0.6, 3, 0.08);
-    found(ST.x + 14, ST.z - 12, 6, 5, 1.3, 4, 0.1); found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
+    found(ST.x + 14, ST.z - 12, 6, 5, 1.3, 4, 0.1);
+    // the ruins round the Park Service sign (Lake Mead review 4: the sign stood alone on empty sand)
+    found(ST.x - 26.5, ST.z - 15.5, 7, 6, 1.2, 7, 0.1); found(ST.x - 29, ST.z - 26.5, 6, 5, 0.9, 8, 0.05); found(ST.x - 38, ST.z - 24, 4, 3, 0.55, 9, 0.12); found(ST.x - 38.5, ST.z - 11, 3.5, 3, 0.5, 10, 0.2); found(ST.x - 39.6, ST.z - 18.2, 1.5, 1.2, 0.35, 11, 0.15); found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
     // a cistern's round rim, a short flight of steps up to nothing
     { const x = ST.x + 3, z = ST.z - 1, y = lakeY(x, z); b.add(new THREE.CylinderGeometry(1.3, 1.3, 0.7, 20, 1, true).translate(x, y + 0.2, z), conc2); }
     { const x = ST.x - 12, z = ST.z + 14, y = lakeY(x, z); for (let k = 0; k < 3; k++) b.add(boxGeo(V(x - 0.9, y - 0.2, z - 0.3 * k), V(x + 0.9, y + 0.2 + 0.18 * k, z - 0.3 * k + 0.3)), conc); }
@@ -347,6 +353,12 @@ export function buildLake(): LakeSet {
       for (let i = 0; i < NZ; i++) for (let j = 0; j < NT; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z); }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
       const gl = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#d4e8f4", transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, fog: false })); gl.renderOrder = 2; S.add(gl); }
+    // the lower skin under the glazing (Lake Mead review 4, again: through the nose the lower ribs still ended in mid-air over
+    // the open bottom): an opaque chin the lower ribs and rings land on
+    { const NZ = 24, NT = 12, pos: number[] = [], z0 = -1.2, z1 = DL - 0.02, t0 = 2.2, t1 = 2 * Math.PI - 2.2, at = (i: number, j: number) => dome(t0 + (t1 - t0) * j / NT, z0 + (z1 - z0) * i / NZ);
+      for (let i = 0; i < NZ; i++) for (let j = 0; j < NT; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z); }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+      S.add(new THREE.Mesh(g, M("lmCabChin", "#6a705e", { flatShading: true, side: THREE.DoubleSide }))); }
     // the frame: ribs running fore and aft, rings round the tube
     { const tube = (pts: THREE.Vector3[], r: number) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 6, false), frame);
       // (Lake Mead review 4: the lower bars ended in mid-air) the glazing runs down to the floor all round, every rib and ring
@@ -424,7 +436,13 @@ export function buildDeep(): DeepSet {
     for (let i = 0; i < p.count; i++) { const x = p.getX(i) - ox, z = p.getZ(i), n = clamp01(0.5 + 0.35 * Math.sin(x * 0.13 + 0.4) * Math.sin(z * 0.11 + 1.2) + 0.15 * Math.sin(x * 0.37 - z * 0.29)); t.copy(a).lerp(b2, n); c[i * 3] = t.r; c[i * 3 + 1] = t.g; c[i * 3 + 2] = t.b; }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3)); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   { const rl: Fol = []; for (let i = 0; i < 70; i++) { const a = rr(i * 3.3) * 6.283, r0 = 22 + rr(i * 5.1) * 50, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.3 + 0.9 * rr(i * 2.7);
-      rl.push({ g: rockGeo(s, i + 300, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i) * 6, 1) }); } facets(G, rl, "lmBedRock", "#6a6052"); }
+      rl.push({ g: rockGeo(s, i + 300, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i) * 6, 1) }); }
+    // smaller stones nearer the wreck, so the bed under it is never a blank lower third (Lake Mead review 4)
+    for (let i = 0; i < 130; i++) { const a = rr(i * 7.7 + 1) * 6.283, r0 = 15 + rr(i * 4.3 + 2) * 30, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.18 + 0.45 * rr(i * 1.9 + 3);
+      rl.push({ g: rockGeo(s, i + 900, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.5) * 6, 1) }); }
+    for (let i = 0; i < 80; i++) { const a = rr(i * 3.9 + 5) * 6.283, r0 = 8 + rr(i * 6.1 + 4) * 8, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.08 + 0.17 * rr(i * 2.9 + 6);
+      rl.push({ g: rockGeo(s, i + 1400, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.7) * 6, 1) }); }
+    facets(G, rl, "lmBedRock", "#6a6052"); }
   // the surface seen from below: bright and wavering (only in the shallow shots)
   const surfU = { uTime: { value: 0 }, uFog: { value: new THREE.Color("#24605e") } };
   // broad soft brightening only (calm water: no flecks), fading into the murk with distance
