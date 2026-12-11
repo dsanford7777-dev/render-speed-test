@@ -1,6 +1,5 @@
-// "John J. Clark" (Paradox Town Short #43): a Civil War veteran who set out by buckboard across the Nevada desert in 1915 and
-// was found dead in the shade of his wagon, in what is now Valley of Fire State Park. One persistent 3D canvas (View3D), name tags,
-// captions. Voice: public/clark/voice.mp3.
+// "Charles Tyson Yerkes" (Paradox Town Short #50): the Philadelphia ex-convict who financed three London Tube lines and died before
+// they opened. One persistent 3D canvas (View3D), name tags, captions. Voice: public/yerkes/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
@@ -56,9 +55,8 @@ export const Yerkes: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin; opaque from its first frame, held
-          to the last (Crater review 2). Clark recheck 3: no mascot at all (his smile read as a grin at a man's memorial), and the
-          card sits high in the sky, well clear of the memorial's cross (it had rested on it) */}
+      {/* a quiet subscribe card (the Short ends weeks after a death and his debts): no slap, no SMACK!, no mascot; opaque from its
+          first frame, held to the last, high above the guard */}
       <SubscribeTag total={TOTAL} top={27} cardScale={0.82} tail={0} len={100} hold mascot={false} solid quiet />
       {voice ? <Audio src={staticFile("yerkes/voice.mp3")} /> : null}
     </AbsoluteFill>
