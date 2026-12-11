@@ -39,6 +39,7 @@ NI = https://thenevadaindependent.com/article/the-world-war-ii-bomber-at-the-bot
 | JULY 21, 1948 | verified | 3 |
 | CAPT. ROBERT MADISON | verified | 7 |
 | pilot | verified | 7 |
+| ~400 FT? | verified | 4 |
 | 230 MPH | verified | 8 |
 | 5 MEN | verified | 10 |
 | 2 rafts | verified | 10 |

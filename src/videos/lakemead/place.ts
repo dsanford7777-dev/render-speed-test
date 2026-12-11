@@ -60,7 +60,7 @@ float lakeY(float x, float z){
   return y;
 }`;
 /** the cabin (the B-29's nose seen from inside): where it hangs over the 1948 water, facing +z */
-export const CAB: V3 = [midX(-900), 180, -900];
+export const CAB: V3 = [midX(-900), 520, -900]; // high over the lake: the windows show sky at eye level, the lake and desert far below (Lake Mead review 4: dunes at eye level read as parked)
 /** the cockpit's instrument panel: pivot (its bottom front edge, cabin-local) and rake (about x; its face tilts up toward the
  *  pilots). panelPt maps a point on the panel (panel-local, z = its face side) to cabin-local */
 export const PANEL_PIVOT: V3 = [0, 0, 0.42], PANEL_RAKE = 0.55;
