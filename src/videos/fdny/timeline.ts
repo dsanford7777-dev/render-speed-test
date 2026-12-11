@@ -5,12 +5,11 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "Why do New York's fire trucks say F-D-N-Y, when the police cars beside them say N-Y-P-D?", show: "Why do New York's fire trucks say FDNY, when the police cars beside them say NYPD?" },
-  { say: "It's not a design choice. It's a legal name, and it's older than the police department.", show: "It's not a design choice. It's a legal name, and it's older than the police department." },
-  { say: "In seventeen ninety-eight, New York's lawmakers made the city's volunteer firemen one corporation, and gave it a name:", show: "In 1798, New York's lawmakers made the city's volunteer firemen one corporation, and gave it a name:" },
+  { say: "New York's fire trucks don't say N-Y-F-D. They say F-D-N-Y.", show: "New York's fire trucks don't say NYFD. They say FDNY." },
+  { say: "Those four letters are a legal name, and it's older than the city's police department.", show: "Those four letters are a legal name, and it's older than the city's police department." },
+  { say: "In seventeen ninety-eight, the city's volunteer firemen asked the state to make them one corporation, and lawmakers gave it a name:", show: "In 1798, the city's volunteer firemen asked the state to make them one corporation, and lawmakers gave it a name:" },
   { say: "The Fire Department of the City of New York.", show: "The Fire Department of the City of New York." },
   { say: "Fire department first. City second.", show: "Fire department first. City second." },
-  { say: "Most cities put their own name first. New York didn't.", show: "Most cities put their own name first. New York didn't." },
   { say: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street.", show: "But the volunteers had a bigger problem. Rival companies raced each other to fires and brawled in the street." },
   { say: "So in eighteen sixty-five, the state stepped in. Volunteers out, paid firemen in,", show: "So in 1865, the state stepped in. Volunteers out, paid firemen in," },
   { say: "and new letters on every engine: M-F-D, the Metropolitan Fire Department, run by the state, not the city.", show: "and new letters on every engine: MFD, the Metropolitan Fire Department, run by the state, not the city." },
@@ -22,7 +21,7 @@ export const SEGMENTS: Segment[] = [
   { say: "So every F-D-N-Y you see is a name from seventeen ninety-eight, brought back by Boss Tweed, of all people.", show: "So every FDNY you see is a name from 1798, brought back by Boss Tweed, of all people." },
   { say: "Did you ever notice the letters were flipped?", show: "Did you ever notice the letters were flipped?" },
 ];
-// 203 words
+// 189 words
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
