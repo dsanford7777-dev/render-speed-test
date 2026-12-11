@@ -1,23 +1,41 @@
 [
   {
     "channel": "ai",
-    "videoId": "yL66LNGenMQ",
+    "videoId": "JCLgt07oI3I",
     "action": "thumbnail",
     "title": "We Told 4 AIs to Favor the SEC. Then We Hid Every Team's Name. #ai #shorts",
     "file": "thumbs/covers/SecBias.jpg"
   },
   {
     "channel": "ai",
-    "videoId": "ZgS7em-dDzY",
+    "videoId": "YmbIKGbf60A",
     "action": "thumbnail",
     "title": "One Rule Took Alabama From 1 Playoff Bracket to 10 #ai #shorts",
     "file": "thumbs/covers/SecBama.jpg"
   },
   {
     "channel": "ai",
-    "videoId": "KehoGl4P7pk",
+    "videoId": "Vxaed1P0Q_8",
     "action": "thumbnail",
     "title": "We Hid Every Team's Name. The SEC Lost 6 Playoff Spots. #ai #shorts",
     "file": "thumbs/covers/SecBlind.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "yL66LNGenMQ",
+    "action": "delete",
+    "title": "We Told 4 AIs to Favor the SEC. Then We Hid Every Team's Name. #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "ZgS7em-dDzY",
+    "action": "delete",
+    "title": "One Rule Took Alabama From 1 Playoff Bracket to 10 #ai #shorts"
+  },
+  {
+    "channel": "ai",
+    "videoId": "KehoGl4P7pk",
+    "action": "delete",
+    "title": "We Hid Every Team's Name. The SEC Lost 6 Playoff Spots. #ai #shorts"
   }
 ]
