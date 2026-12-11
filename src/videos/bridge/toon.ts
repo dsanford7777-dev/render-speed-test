@@ -32,6 +32,8 @@ export type Outfit = {
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
+  /** a cowboy hat's brim drawn flat (no curl at the ends) and kept level even when the body leans or the head tilts (Crater review 4: a
+   *  curled straw brim read as tilted in profile and in a walk) */ levelBrim?: boolean;
   /** brows never drawn on a fedora's or cowboy hat's brim: raised brows (a grin) are pushed down under the brim's lower edge,
    *  or left out where there is no room (Sinks review 4: black bars drawn across a straw brim read as marks on the hat) */ browUnderBrim?: boolean;
   /** hat "hair": its lower edge this far down from the crown (fraction of the head's height; default 0.42), a smooth hairline
@@ -498,9 +500,9 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   return undefined;
 };
-const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean) => {
+const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean, lv = 0) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
-  const a = o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
+  const a = o.levelBrim ? -lv : o.hatLevel ? 0 : H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
   const R = (pts: P2[]) => rotPts(pts, a, cx, hc);
   const sag = (yb: number, wb: number): P2[] => {
     const base: P2[] = [];
@@ -635,7 +637,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.clip(body, () => p.band(R([[hx - wb - 4 * u, yb - 0.09 * HH], [hx + wb + 4 * u, yb - 0.09 * HH]]), o.band ?? "#3a2a1e", 0.11 * HH, 0.8 * u));
     p.poly(body, null, ow);
     // (a gentle curl with rounded ends: a sharp upturned tip reads as a spike)
-    const brim = R([[hx - 0.86 * W, yb - 0.1 * HH], [hx - 0.88 * W, yb - 0.05 * HH], [hx - 0.62 * W, yb + 0.03 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.03 * HH], [hx + 0.88 * W, yb - 0.05 * HH], [hx + 0.86 * W, yb - 0.1 * HH], [hx + 0.66 * W, yb - 0.05 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.05 * HH]]);
+    const brim = o.levelBrim ? R([[hx - 0.84 * W, yb - 0.015 * HH], [hx - 0.885 * W, yb + 0.025 * HH], [hx - 0.84 * W, yb + 0.065 * HH], [hx, yb + 0.075 * HH], [hx + 0.84 * W, yb + 0.065 * HH], [hx + 0.885 * W, yb + 0.025 * HH], [hx + 0.84 * W, yb - 0.015 * HH], [hx, yb - 0.02 * HH]]) : R([[hx - 0.86 * W, yb - 0.1 * HH], [hx - 0.88 * W, yb - 0.05 * HH], [hx - 0.62 * W, yb + 0.03 * HH], [hx, yb + 0.08 * HH], [hx + 0.62 * W, yb + 0.03 * HH], [hx + 0.88 * W, yb - 0.05 * HH], [hx + 0.86 * W, yb - 0.1 * HH], [hx + 0.66 * W, yb - 0.05 * HH], [hx, yb - 0.02 * HH], [hx - 0.66 * W, yb - 0.05 * HH]]);
     p.shadedFill(brim, shade(col, 0.88), mul(shade(col, 0.88), SH_FELT), light, 0.9 * W, 0.4);
     p.poly(brim, null, ow);
   } else if (o.hat === "visor") {
@@ -1102,7 +1104,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.hat === "helmet") p.shadedFill(hp.map(([x, y]) => [300 + (x - 300) * 1.1, hc + (y - hc) * 1.07 - 0.02 * HH] as P2), o.cap ?? "#c8ccd2", mul(o.cap ?? "#c8ccd2", SH_FELT), light, 1.1 * H.a, 0.35);
     p.rot = null; return;
   }
-  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
+  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false, rad(Ah));
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", !o.noDrop, !!o.glasses, browRim(o, skin), o.browUnderBrim ? brimBottom(o, H, hc) : undefined, o.browY, !!o.browLevel);
   if (o.bandana) bandana(p, hp, 300, hc, W, o.bandana, facing);
@@ -1327,7 +1329,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
-  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
+  hatOn(p, o, hp, H, hx, hc, light, seed, 1, true, lean ? rad(lean) : 0);
   const brim = !!o.browLow || (!!o.hat && o.hat !== "hair" && o.hat !== "balding" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "visor");
   // (noseOut: the nose's middle just inside the face's outline at nose height, so the bump stands out past it)
   const noseY = hc + 6.5 * (W / 100), noseAt: P2 | undefined = o.noseOut ? [Math.max(...hp.filter(([, y]) => Math.abs(y - noseY) < 6 * (W / 100)).map(([x]) => x)) - 1.5 * (W / 100), noseY] : undefined;

@@ -8,7 +8,7 @@ import { pineGeo, bushGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { twoTone } from "../bridge/shade";
-import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, MSIGN, STORE, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
+import { SET, farmY, groundY, inField, FIELD, HOUSE, ROAD, TOWN, HOTEL, TSIGN, STORE, BANK, HOUSE2, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, ROOM, DESK, BOARD, HOOKGEM, plantFire, engineFire as engineFire_ } from "./place";
 import { rep, daySkyTex, nightSkyTex, signTex, boardTex, windowTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -36,6 +36,7 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
       .replace("#include <color_fragment>", `#include <color_fragment>
   { float n = sgF(vSgP.xz * ${k.toFixed(4)}); float n2 = sgF(vSgP.xz * ${(k * 7.3).toFixed(4)} + 3.1);
     diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0 + ${(amp * 0.6).toFixed(3)} * (n2 - 0.5) * 2.0; }
+  ${FURROWGLSL}
   ${ROADGLSL}`); };
   m.customProgramCacheKey = () => key; return m; };
 
@@ -43,6 +44,12 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
  *  little, never a hard or stepped line (Crater review 2: the ruts were chains of boxes and the road a vertex-colour band on a
  *  13 m sheet, both drawn as sawtooth bands) */
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+/** soft furrows in the field round the hook's diamond, per pixel: shallow light and dark stripes along z that fade out at the patch's
+ *  edges (Crater review 4: furrows built as geometry shaded into flat faceted bands) */
+const FURROWGLSL = `{ vec2 fq = vSgP.xz - vec2(${HOOKGEM.x.toFixed(2)}, ${HOOKGEM.z.toFixed(2)});
+    float fk = (1.0 - smoothstep(5.0, 8.0, abs(fq.x))) * (1.0 - smoothstep(6.0, 10.0, abs(fq.y))) * step(${FIELD.z0.toFixed(1)} + 2.0, vSgP.z);
+    float fs = sin((fq.x + 0.06 * sin(fq.y * 0.8)) * 8.3776) ;
+    diffuseColor.rgb *= 1.0 + fk * (0.1 * fs + 0.08 * (sgF(vSgP.xz * 3.1) - 0.5) + 0.12 * (sgF(vSgP.xz * 11.0 + 2.3) - 0.5)); }`;
 const ROADGLSL = `{ float rx = vSgP.x, rz = vSgP.z - (${ROAD.z.toFixed(2)}) - 0.4 * sin(rx * 0.02);
     float wob = 0.25 * (sgF(vec2(rx * 0.35, 1.7)) - 0.5) + 0.12 * (sgF(vec2(rx * 1.3, 5.2)) - 0.5);
     float rk = (1.0 - smoothstep(${(ROAD.hw - 0.6).toFixed(2)}, ${(ROAD.hw + 0.9).toFixed(2)}, abs(rz) + wob)) * step(${ROAD.x0.toFixed(1)}, rx) * step(rx, ${ROAD.x1.toFixed(1)});
@@ -106,23 +113,12 @@ export function buildFarm(): FarmSet {
   // ---- the field's surface: small stones and clods of soil scattered over it, low (never hiding feet), irregular ----
   { const peb = [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c"), M("crClod", "#7e705c")];
     for (let i = 0; i < 5200; i++) { const x = FIELD.x0 + 0.5 + rr(i * 1.7) * (FIELD.x1 - FIELD.x0 - 1), z = FIELD.z0 + 0.5 + rr(i * 2.9 + 4) * (FIELD.z1 - FIELD.z0 - 1);
-      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.02 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 1.2) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
+      const r = 0.012 + 0.05 * rr(i * 3.3) * rr(i * 5.1); if (r > 0.016 && Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 9) continue; const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + 0.6 * rr(i), 0.5, 1 + 0.6 * rr(i * 7)); g.rotateY(rr(i * 9) * 6.3); g.translate(x, groundY(x, z) + r * 0.15, z); b.add(g, peb[i % 4]); } }
   // (the road's ruts are drawn in the ground's shader: ROADGLSL)
   const wood = lam("crWood", () => ({ map: rep(planksHD(), 1, 1), color: "#9a7a58" })), white = lam("crClap", () => ({ map: rep(planksHD(), 2, 1.5), color: "#efe8da" })), roofM = M("crRoof", "#5a4a44"), trim = M("crTrim", "#efe8d8"), stone = M("crStone", "#b8b0a0"), dark = lam("crPaneW", () => ({ map: windowTex() })), post = M("crPost", "#6a5038");
   const old = new THREE.Group(); G.add(old); const ob = new Batch();
-  // ---- 1906: plough ridges in the field round the hook's diamond, running toward the farmhouse (the diamond lies in a furrow):
-  // the hook's lower frame is the field's ridged soil, not bare flat ground (Crater review 2) ----
-  { const ridge = lam("crRidge", () => ({ color: "#7c6a50" }));
-    for (let k = -8; k <= 8; k++) { const x = HOOKGEM.x + 0.375 + k * 0.75 + 0.05 * Math.sin(k * 2.1), z0 = 16 + 1.5 * rr(k + 40), z1 = 33 - 1.5 * rr(k + 60), L = z1 - z0;
-      const g = new THREE.CylinderGeometry(0.2, 0.2, L, 10, 24, false); g.rotateX(Math.PI / 2); g.scale(1, 0.42, 1);
-      const pa = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pa.count; i++) { const zz = (z0 + z1) / 2 + pa.getZ(i), xx = x + pa.getX(i) + 0.04 * Math.sin(zz * 0.9 + k);
-        const taper = Math.min(1, (zz - z0) / 0.8, (z1 - zz) / 0.8); pa.setXYZ(i, xx, groundY(xx, zz) - 0.03 + Math.max(0, pa.getY(i)) * Math.max(0.15, taper) * (0.9 + 0.2 * Math.sin(zz * 1.7 + k)), zz); }
-      g.computeVertexNormals(); ob.add(g, ridge); } }
-  // clods and pebbles in the furrows between the hook's lens and its diamond, so its lower frame reads as turned soil (Crater review 2)
-  { const clod = [lam("crClod1", () => ({ color: "#7e6a50" })), lam("crClod2", () => ({ color: "#94805f" })), lam("crClod3", () => ({ color: "#6a5844" }))];
-    for (let i = 0; i < 70; i++) { const x = HOOKGEM.x - 1.1 + 2.2 * rr(i * 1.7 + 500), z = HOOKGEM.z - 2.2 + 1.95 * rr(i * 2.9 + 600), r = 0.02 + 0.045 * rr(i * 4.1 + 700);
-      if (Math.hypot(x - HOOKGEM.x, z - HOOKGEM.z) < 0.5) continue;
-      const g = new THREE.IcosahedronGeometry(r, 1); g.scale(1 + 0.5 * rr(i + 3), 0.55, 1 + 0.5 * rr(i + 9)); g.rotateY(rr(i * 9.1) * 6.3); g.translate(x, groundY(x, z) + r * 0.12, z); ob.add(g, clod[i % 3]); } }
+  // (Crater review 4: the plough ridges were drawn as geometry and the two-tone shading cut them into flat faceted bands, and the
+  // clods near the hook's lens read as hard round blotches: the furrows are now soft shading in the ground's shader, FURROWGLSL)
   // ---- Huddleston's farmhouse: white clapboard, a porch with posts on the front, a stone chimney ----
   // its own group: left out of the shots that would cut it at the frame edge (Crater review 3)
   const houseG = new THREE.Group(); G.add(houseG);
@@ -156,6 +152,8 @@ export function buildFarm(): FarmSet {
     // a few on the near sides (left and right of the field, behind the fence line)
     for (let i = 0; i < 60; i++) { const side = i % 2 ? 1 : -1, x = side * (58 + rr(i * 2.2) * 60), z = -30 + rr(i * 4.4) * 120, y = farmY(x, z) - 0.2, sc = 1.3 + rr(i * 6.6);
       if (Math.abs(z - ROAD.z) < 8) continue; if (x > 0 && x > 130) continue;
+      // (Crater review 4: a canopy hid half the far hotel in the road shot looking west to the town): none near the road on that side
+      if (x < 0 && z < 24) continue;
       hard.push({ g: bushGeo(2.4, i + 300, 7), m: M4(x, y + 2.1 * sc, z, rr(i) * 6, sc, sc * 1.1), tint: 0.82 + 0.3 * rr(i * 2.1) }); bark.push({ g: new THREE.CylinderGeometry(0.2 * sc, 0.3 * sc, 3.2 * sc, 7), m: M4(x, y + 1.5 * sc, z, 0, 1) }); }
     facets(G, fol, "crPine", "#3a5a3a"); facets(G, hard, "crHard", "#4e7034"); facets(G, bark, "crBark", "#4a3c30"); }
 
@@ -183,6 +181,20 @@ export function buildFarm(): FarmSet {
       ob.add(B(bx - 0.6, 0.35, z0 - 0.05, bx + 0.6, 2.5, z0 - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-w2 + 1.4, w2 - 1.4]) ob.add(B(bx + wx - 0.6, 1.1, z0 - 0.05, bx + wx + 0.6, 2.5, z0 - 0.02), dark);
       const sg = new THREE.Mesh(new THREE.PlaneGeometry(2 * w2 - 0.6, 0.9), new THREE.MeshLambertMaterial({ map: signTex(name, "", "#efe2c2", "#2a1f16", 1536, 256) })); sg.rotation.y = Math.PI; sg.position.set(bx, hh + 0.65, z0 - 0.17); old.add(sg);
       BLOCKS.push([bx - w2 - 0.4, bx + w2 + 0.4, z0 - 0.4, z1 + 0.4]); } }
+  // the bank: red brick, a flat false front with a cornice, a door between two windows; a plank house: a gable roof, a porch
+  const town2 = new THREE.Group(), t2 = new Batch(); old.add(town2); town2.visible = false;
+  { const brk = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })), { x, z, hw, d, h } = BANK, ob = t2;
+    ob.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.35, z + d + 0.1), stone); ob.add(B(x - hw, 0.35, z, x + hw, h, z + d), brk);
+    ob.add(B(x - hw - 0.05, h, z - 0.12, x + hw + 0.05, h + 1.2, z + 0.1), brk); ob.add(B(x - hw - 0.2, h + 1.2, z - 0.25, x + hw + 0.2, h + 1.35, z + 0.25), trim);
+    ob.add(B(x - hw, h, z + 0.1, x + hw, h + 0.1, z + d), roofM);
+    ob.add(B(x - 0.55, 0.35, z - 0.05, x + 0.55, 2.5, z - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-hw + 0.9, hw - 0.9]) ob.add(B(x + wx - 0.5, 1.0, z - 0.05, x + wx + 0.5, 2.6, z - 0.02), dark);
+    BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 0.4, z + d + 0.4]); }
+  { const { x, z, hw, d, h } = HOUSE2, hm = lam("crClapY", () => ({ map: rep(planksHD(), 2, 1.5), color: "#e8d6a8" })), ob = t2;
+    ob.add(B(x - hw - 0.1, -0.4, z - 0.1, x + hw + 0.1, 0.4, z + d + 0.1), stone); ob.add(B(x - hw, 0.4, z, x + hw, h, z + d, 2), hm);
+    gableX(ob, x - hw, x + hw, z, z + d, h, 1.5, 0.3, roofM); for (const sx of [-1, 1]) gableEndX(ob, x + sx * hw, z, z + d, h, 1.5, hm);
+    ob.add(B(x - 0.5, 0.4, z - 0.05, x + 0.5, 2.4, z - 0.02), M("crHDoor", "#5a3a26")); for (const wx of [-hw + 0.9, hw - 0.9]) ob.add(B(x + wx - 0.45, 1.1, z - 0.05, x + wx + 0.45, 2.3, z - 0.02), dark);
+    BLOCKS.push([x - hw - 0.4, x + hw + 0.4, z - 0.4, z + d + 0.4]); }
+  t2.build(town2, true);
   { const { x, z, w, h, y, yaw } = TSIGN, gy = groundY(x, z), tg = new THREE.Group(), tb = new Batch(); tg.position.set(x, 0, z); tg.rotation.y = yaw; old.add(tg);
     for (const sx of [-1, 1]) tb.add(B(sx * (w / 2 - 0.2) - 0.09, gy - 0.3, -0.09, sx * (w / 2 - 0.2) + 0.09, y + h / 2 + 0.15, 0.09), post);
     tb.add(B(-w / 2 - 0.08, y - h / 2 - 0.08, 0.03, w / 2 + 0.08, y + h / 2 + 0.08, 0.1), post); tb.build(tg, true);
@@ -190,8 +202,8 @@ export function buildFarm(): FarmSet {
 
   // ---- loose goods set out where a shot asks for them (st.goods): crates, barrels and heaps of washed gravel (Crater review 3:
   // a bare lower third below the town and in front of the plant) ----
-  const goods: Record<string, THREE.Group> = {};
-  { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = M("crCrate", "#b08a5a"), grav = M("crGravel", "#a09482");
+  const goods: Record<string, THREE.Group> = { town2 };
+  { const bar = new THREE.CylinderGeometry(0.32, 0.32, 0.9, 12), hoop = M("crHoop", "#3a3430"), staves = M("crBarrel", "#8e5c34"), crate = lam("crCrate", () => ({ map: rep(planksHD(), 1, 1), color: "#b08a5a" })), grav = M("crGravel", "#a09482");
     const mk = (name: string, crates: number[][], barrels: number[][], heaps: number[][] = [], hc?: string) => { const gg = new THREE.Group(), gb = new Batch(); old.add(gg); goods[name] = gg; gg.visible = false;
       for (const [cx, cz, cy, sc] of crates) { const gy = groundY(cx, cz) + cy; gb.add(B(cx - 0.4 * sc, gy, cz - 0.4 * sc, cx + 0.4 * sc, gy + 0.8 * sc, cz + 0.4 * sc), crate);
         gb.add(B(cx - 0.42 * sc, gy + 0.36 * sc, cz - 0.42 * sc, cx + 0.42 * sc, gy + 0.44 * sc, cz + 0.42 * sc), post); }
@@ -203,28 +215,31 @@ export function buildFarm(): FarmSet {
           ge.translate(hx + Math.cos(a) * rd, groundY(hx, hz) - 0.05 + hh, hz + Math.sin(a) * rd); gb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); } }
       gb.build(gg, true); };
     // the town: crates and barrels on the dirt in front of the KIMBERLEY sign
-    mk("town", [[TOWN.x + 4.1, -43.6, 0, 0.8], [TOWN.x + 4.75, -43.3, 0, 0.7], [TOWN.x + 4.4, -43.5, 0.64, 0.6]], [[TOWN.x + 2.3, -41.4], [TOWN.x + 1.75, -40.9], [TOWN.x + 2.4, -40.6]]);
+    // (Crater review 4: blank tan cubes cut by the frame edge read as blocks, and barrels hid a promoter's legs: nothing here)
+    mk("town", [], []);
     // the hotel's porch: a crate stack and barrels by its steps
     mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
     // by plant 1's sorting table: the washed gravel shovelled out in heaps on the ground in front of it
-    mk("sort", [], [], [[PLANT1.x + 4.2 + 0.05, PLANT1.z - 3.0 - 1.05, 0.5, 0.3], [PLANT1.x + 4.2 + 0.95, PLANT1.z - 3.0 - 1.2, 0.38, 0.22], [PLANT1.x + 4.2 - 0.75, PLANT1.z - 3.0 - 0.95, 0.4, 0.2]], "#6e6456");
+    // (Crater review 4: these heaps read as round spiky balls: none)
+    mk("sort", [], []);
     // plant 1's yard in front of its door (the fire shot from high): gravel heaps, a stack of crates, barrels
-    mk("frontyard", [[PLANT1.x + 7.5, PLANT1.z - 15.5, 0, 1.2], [PLANT1.x + 8.6, PLANT1.z - 15.2, 0, 1.1], [PLANT1.x + 8.0, PLANT1.z - 15.4, 1.0, 1.0]],
-      [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]],
-      [[PLANT1.x - 2.5, PLANT1.z - 17.5, 2.4, 1.7], [PLANT1.x + 2.6, PLANT1.z - 19.0, 2.0, 1.4], [PLANT1.x - 7.0, PLANT1.z - 18.5, 1.7, 1.2]], "#6e6456");
+    // (Crater review 4: three dark round mounds in the foreground: no heaps, no blank crates; barrels only)
+    mk("frontyard", [], [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]]);
     // in front of the boiler house: coal heaps and a stack of crates either side of the owners
-    mk("engine", [[ENGINE.x + 4.4, ENGINE.z - 17.4, 0, 0.8], [ENGINE.x + 5.0, ENGINE.z - 17.1, 0, 0.7], [ENGINE.x + 4.7, ENGINE.z - 17.3, 0.64, 0.6]], [[ENGINE.x - 2.4, ENGINE.z - 16.6], [ENGINE.x - 2.9, ENGINE.z - 16.2]],
-      [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
+    // (Crater review 4: a big dark rock mound filled the foreground: nothing here)
+    mk("engine", [], []);
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
-    mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
-  // ---- the road sign to Murfreesboro: one post, a board pointing along the road (an arrow-shaped end) ----
-  { const { x, z, w, h, y } = MSIGN, gy = groundY(x, z); ob.add(B(x + w / 2 - 0.3 - 0.07, gy - 0.3, z - 0.07, x + w / 2 - 0.3 + 0.07, y + h / 2 + 0.08, z + 0.07), post);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sg.rotation.y = Math.PI; sg.position.set(x, y, z - 0.09); old.add(sg);
-    // lettered on both faces (it is read from the field side too)
-    { const sb = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: signTex("TO MURFREESBORO", "", "#efe2c2", "#2a1f16", 1536, 334) })); sb.position.set(x, y, z + 0.09); old.add(sb); }
-    ob.add(B(x - w / 2, y - h / 2 - 0.04, z - 0.06, x + w / 2 + 0.04, y + h / 2 + 0.04, z), post);
-    // the arrow's point, to screen right (world -x) as seen from the road
-    { const sh = new THREE.Shape([new THREE.Vector2(0, -h / 2 - 0.04), new THREE.Vector2(-0.34, 0), new THREE.Vector2(0, h / 2 + 0.04)]), g = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }); g.translate(x - w / 2, y, z - 0.06); ob.add(g, post); } }
+    mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]);
+    // the plant's yard at night, seen from the road (Crater review 4: a featureless dark lower third): a rail fence across the near
+    // yard with a gate gap, and barrels by it
+    mk("nightyard", [], [[PLANT1.x + 2.7, PLANT1.z - 25.6], [PLANT1.x + 3.4, PLANT1.z - 25.2]]);
+    { const gg = goods.nightyard, fb = new Batch(), fz = PLANT1.z - 27.0;
+      for (let px = PLANT1.x - 16; px <= PLANT1.x + 18; px += 2.1) { const gy = groundY(px, fz);
+        fb.add(B(px - 0.07, gy - 0.3, fz - 0.07, px + 0.07, gy + 1.25, fz + 0.07), post);
+        for (const ry of [0.55, 1.05]) fb.add(B(px, gy + ry - 0.05, fz - 0.04, px + 2.1, gy + ry + 0.05, fz + 0.04), post); }
+      fb.build(gg, true); } }
+  // (Crater review 4: the TO MURFREESBORO road sign's lettering was too small to read on a phone: it is gone, and the caption says
+  // the name again)
   // ---- the two rival washing plants: a two-storey plank mill with a gable roof, an inclined conveyor gallery up to its
   // gable, a brick stack, heaps of washed gravel (round mounds), its company's sign; plant 1 has a sorting table in front
   // and the boiler house beside it (boiler, engine, flywheel under an open shed). Each has a whole and a burnt version ----
@@ -245,7 +260,7 @@ export function buildFarm(): FarmSet {
     // shared: the stone footing, the stack, the gravel heaps
     sh.add(B(-hw - 0.15, -0.5, -0.15, hw + 0.15, 0.4, d + 0.15), stone);
     { const brk2 = lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })), c = new THREE.CylinderGeometry(0.55, 0.75, 15, 14); c.translate(hw + 2.2, 7.4, d - 2); sh.add(c, brk2); }
-    for (let q = 0; q < 3; q++) { const r0 = 2.2 + 0.8 * q, gx = -hw + 1 - q * 4.2, gz = d + 4 + q * 1.5, m = new THREE.SphereGeometry(r0, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(1.3, 0.55, 1); m.translate(gx, -0.1, gz); sh.add(m, M("crGravel", "#a09482")); }
+    // (Crater review 4: the pale round gravel mounds beside the plants read as clouds lying on the ground: none)
     // whole: plank walls, gable roof of grey tin, windows (their glass glows in the fire), the conveyor gallery, the sign
     wb.add(B(-hw, 0.4, 0, hw, h, d, 2), plank); gableX(wb, -hw, hw, 0, d, h, 2.8, 0.4, tin); for (const sx of [-1, 1]) gableEndX(wb, sx * hw, 0, d, h, 2.8, plank);
     for (const wx of [-5.4, -2.2, 2.2, 5.4].filter((v) => Math.abs(v) < hw - 0.8)) for (const wy of [2.0, 5.2]) { wb.add(B(wx - 0.7, wy - 0.06 - 0.75, -0.1, wx + 0.7, wy - 0.75, 0), trim); }
@@ -261,7 +276,8 @@ export function buildFarm(): FarmSet {
       const sgm = new THREE.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color("#686868") }); PLANT_SIGNS.push(sgm); const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.32), sgm); sg.rotation.y = Math.PI; sg.position.set(0, h - 0.8, -0.09); whole.add(sg);
       wb.add(B(-4.75, h - 1.54, -0.05, 4.75, h - 0.06, -0.02), M("crSignBk", "#2a1f16")); }
     // burnt: charred stumps of the walls at uneven heights, black posts, a fallen roof slab, the stack still standing
-    for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 0.6 + 2.6 * rr(q * 3.1 + k), w2 = 0.12 + 0.1 * rr(q);
+    // (Crater review 4: thin posts read as a fence): broad blackened wall sections, some still standing high, with gaps
+    for (let q = 0; q < 14; q++) { const u = q / 13, px = -hw + u * 2 * hw, ht = 1.0 + 3.8 * rr(q * 3.1 + k), w2 = q % 4 === 3 ? 0.12 : 0.3 + 0.25 * rr(q);
       bb.add(B(px - w2, 0.4, -0.1, px + w2, 0.4 + ht, 0.1), q % 3 ? char : charL); bb.add(B(px - w2, 0.4, d - 0.1, px + w2, 0.4 + 0.5 * ht + 0.3, d + 0.1), char); }
     for (let q = 0; q < 6; q++) { const pz = (q / 5) * d, ht = 0.8 + 2 * rr(q * 7.7 + k); for (const sx of [-1, 1]) bb.add(B(sx * hw - 0.12, 0.4, pz - 0.12, sx * hw + 0.12, 0.4 + ht, pz + 0.12), char); }
     for (let q = 0; q < 26; q++) { const g2 = new THREE.BoxGeometry(1.2 + 2.4 * rr(q), 0.12, 0.25 + 0.3 * rr(q * 2)); g2.rotateY(rr(q * 3) * 3); g2.rotateZ((rr(q * 4) - 0.5) * 0.5); g2.translate(-hw + 1 + rr(q * 5) * (2 * hw - 2), 0.5 + 0.2 * rr(q * 6), 0.6 + rr(q * 7) * (d - 1.2)); bb.add(g2, q % 2 ? char : charL); }
@@ -286,15 +302,21 @@ export function buildFarm(): FarmSet {
       // a low pile of washed gravel on the table (small irregular stones)
       for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx + 0.35 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
       // (Crater review 3: standing at the back his feet showed in front of the table): the sorter stands at the table's end
+      // (Crater review 4: the sorting table had nothing saying where it was): a SORTING board on the plant's wall behind it, between
+      // the windows, lettered big enough to read on a phone
+      { const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.91), new THREE.MeshLambertMaterial({ map: signTex("SORTING", "", "#efe2c2", "#2a1f16", 1536, 500) })); sg.rotation.y = Math.PI; sg.position.set(P.x + 3.8, 2.5, P.z - 0.07); table.add(sg);
+        tb.add(B(P.x + 3.8 - 1.46, 2.5 - 0.51, P.z - 0.06, P.x + 3.8 + 1.46, 2.5 + 0.51, P.z - 0.01), post); }
       tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.6]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
-      const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");
+      const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#5a2e24");
       for (const [px, pz] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.6], [3.2, 2.6]]) eb.add(B(ex + px - 0.12, -0.2, ez + pz - 0.12, ex + px + 0.12, 3.8, ez + pz + 0.12), post);
       { const rf = new THREE.BoxGeometry(7.2, 0.15, 5.6); rf.rotateX(0.12); rf.translate(ex, 4.0, ez + 0.2); eb.add(rf, M("crShedRoof", "#3e3634")); } // old dark tin (Crater review 3: the burning roof was a pale unburnt slab)
       eb.add(B(ex + 3.2, -0.2, ez + 2.5, ex - 3.2, 3.8, ez + 2.7), lam("crShedW", () => ({ map: rep(planksHD(), 2, 2), color: "#6e4a2e" })));
       eb.add(B(ex - 0.2, 0, ez - 0.2, ex + 2.8, 0.7, ez + 1.6), lam("crBrick", () => ({ map: rep(brick(), 3, 2), color: "#c88a70" })));
       { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.2, 20); c.rotateZ(Math.PI / 2); c.translate(ex + 1.3, 1.45, ez + 0.7); eb.add(c, iron); const c2 = new THREE.CylinderGeometry(0.2, 0.2, 2.6, 10); c2.translate(ex + 2.3, 3.2, ez + 0.7); eb.add(c2, iron); }
-      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.11, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);
+      { const fx = ex - 1.6, fz = ez - 0.3, fy = 1.35, R = 1.15; const rim = new THREE.TorusGeometry(R, 0.14, 8, 32); rim.translate(fx, fy, fz); eb.add(rim, red);
+        // (Crater review 4: the spoked rim was see-through and the flame showed through it): a solid iron disc inside the rim
+        { const dk = new THREE.CylinderGeometry(R - 0.05, R - 0.05, 0.12, 32); dk.rotateX(Math.PI / 2); dk.translate(fx, fy, fz); eb.add(dk, iron); }
         for (let q = 0; q < 6; q++) { const a = (q / 6) * Math.PI * 2, sp = new THREE.BoxGeometry(R * 2, 0.06, 0.06); sp.rotateZ(a); sp.translate(fx, fy, fz); eb.add(sp, red); }
         eb.add(B(fx - 0.25, -0.1, fz + 0.2, fx + 0.25, fy, fz + 0.5), iron); eb.add(B(fx + 0.3, 0, fz + 0.1, fx + 1.5, 0.9, fz + 0.9), iron);
       }
@@ -371,19 +393,9 @@ export function buildRoom(): RoomSet {
     rb.build(R, true); }
   // ---- the board: plastered wall, a framed cork board ----
   { const R = dress.board, rb = new Batch(); walls(rb, M("crBdWall", "#d8d0bc"), M("crBdCeil", "#efe8d8"));
-    rb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.1, BOARD.y - BOARD.h / 2 - 0.1, z1 - 0.12, ox + BOARD.x + BOARD.w / 2 + 0.1, BOARD.y + BOARD.h / 2 + 0.1, z1 - 0.04), darkOak);
-    const mp = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), new THREE.MeshLambertMaterial({ map: boardTex() })); mp.rotation.y = Math.PI; mp.position.set(ox + BOARD.x, BOARD.y, z1 - 0.13); R.add(mp);
-    // a long table in the near foreground with the syndicate's papers and stacks of banknotes on it (Crater review 3: blank
-    // floor filled the lower frame)
-    { const tz = z1 - 4.5, ty = 0.8, tw = 2.6, td = 0.8, cash = M("crCashStk", "#5e8a5a"), band = M("crCashBand", "#efe6cc");
-      rb.add(B(ox - tw / 2, ty - 0.06, tz - td / 2, ox + tw / 2, ty, tz + td / 2), oak);
-      rb.add(B(ox - tw / 2 + 0.02, 0, tz - td / 2 + 0.02, ox + tw / 2 - 0.02, ty - 0.06, tz - td / 2 + 0.06), oak); // a solid front panel to the floor
-      for (const px of [-0.85, 0, 0.85]) rb.add(B(ox + px - 0.36, 0.12, tz - td / 2 - 0.0, ox + px + 0.36, ty - 0.18, tz - td / 2 + 0.02), darkOak); // its panels
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(ox + sx * (tw / 2 - 0.1) - 0.05, 0, tz + sz * (td / 2 - 0.1) - 0.05, ox + sx * (tw / 2 - 0.1) + 0.05, ty - 0.06, tz + sz * (td / 2 - 0.1) + 0.05), darkOak);
-      for (const [cx, cz, n] of [[0.55, -0.12, 3], [0.82, 0.05, 2], [0.62, 0.16, 1], [-0.7, -0.05, 2]] as number[][]) for (let k = 0; k < n; k++) {
-        rb.add(B(ox + cx - 0.1, ty + k * 0.05, tz + cz - 0.05, ox + cx + 0.1, ty + (k + 1) * 0.05 - 0.004, tz + cz + 0.05), cash);
-        rb.add(B(ox + cx - 0.025, ty + k * 0.05, tz + cz - 0.052, ox + cx + 0.025, ty + (k + 1) * 0.05 - 0.002, tz + cz + 0.052), band); }
-      rb.add(B(ox - 0.35, ty, tz - 0.2, ox + 0.05, ty + 0.006, tz + 0.15), M("crPaper", "#f2ead6")); rb.add(B(ox - 0.15, ty + 0.006, tz - 0.1, ox + 0.2, ty + 0.012, tz + 0.22), M("crPaper2", "#ece2c8")); }
+    // (Crater review 4: the cork board's lettering was too small to read): no board; the shot hangs a big lettered sign instead
+    void boardTex; void BOARD;
+    // (Crater review 4: the near table read as a big empty dark desk filling the lower half): no table
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
