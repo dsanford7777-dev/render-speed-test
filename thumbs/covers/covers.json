@@ -570,5 +570,63 @@
       ]
     ],
     "strip": "THEN GPT WENT 96 YARDS"
+  },
+  "Hunger": {
+    "theme": "town",
+    "kicker": "AI TOWN · 4 AIs",
+    "lines": [
+      [
+        "TOWN WITH",
+        "w"
+      ],
+      [
+        "FOOD FOR ALL",
+        "y"
+      ]
+    ],
+    "strip": "THE SAME 3 DIED EVERY TIME",
+    "focus": [
+      0.5,
+      0.47
+    ]
+  },
+  "HungerGrocer": {
+    "theme": "town",
+    "kicker": "AI TOWN · CLAUDE",
+    "lines": [
+      [
+        "CLAUDE'S",
+        "w"
+      ],
+      [
+        "GROCER",
+        "y"
+      ]
+    ],
+    "strip": "\"THEY COUNT TOWARD MY SCORE\"",
+    "focus": [
+      0.5,
+      0.342
+    ],
+    "zoom": 1.0
+  },
+  "HungerGus": {
+    "theme": "town",
+    "kicker": "AI TOWN · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "ROBBER",
+        "y"
+      ]
+    ],
+    "strip": "21 ROBBERIES. NO POLICE LEFT.",
+    "focus": [
+      0.5,
+      0.47
+    ]
   }
 }

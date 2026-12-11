@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "46aba2ce30d908e100d2d2c0c2b82e5c098cf4b3c83551b97f1ba29f997eb1f0",
+ "asked_at": "2026-12-11T04:27:20Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Retreat through the ice gains nothing and may ruin the army. The storm still conceals our march, the enemy is exposed, and delay means dissolution. We must strike while this force remains together.\",\n  \"biggest_risk\": \"The Hessians are warned, form before we arrive, and hold us until reinforcements come.\",\n  \"order\": \"Form the columns at once, keep the men moving despite the storm, and march for Trenton with the artillery to attack from both roads.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Retreat through the ice gains nothing and may ruin the army. The storm still conceals our march, the enemy is exposed, and delay means dissolution. We must strike while this force remains together.",
+  "biggest_risk": "The Hessians are warned, form before we arrive, and hold us until reinforcements come.",
+  "order": "Form the columns at once, keep the men moving despite the storm, and march for Trenton with the artillery to attack from both roads."
+ },
+ "input_tokens": 947,
+ "output_tokens": 125,
+ "usd": 0.00045,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1072,
+  "output_tokens": 125,
+  "input_tokens": 947,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 22.3
+}

@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "ae0d46164e6ade99f82361f67964c1164396351d41481e07d2fdf1e050d7174d",
+ "asked_at": "2026-12-11T04:27:42Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Retreat through the ice gains nothing and may ruin the army. Surprise may yet hold; the storm masks our approach, and bayonets and cannon remain effective against an unwalled post.\",\n  \"biggest_risk\": \"The Hessians are fully alerted and our wet muskets leave the infantry unable to answer their fire.\",\n  \"order\": \"Tell General Sullivan to press on; we will attack Trenton as planned, relying on the bayonet and our artillery.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Retreat through the ice gains nothing and may ruin the army. Surprise may yet hold; the storm masks our approach, and bayonets and cannon remain effective against an unwalled post.",
+  "biggest_risk": "The Hessians are fully alerted and our wet muskets leave the infantry unable to answer their fire.",
+  "order": "Tell General Sullivan to press on; we will attack Trenton as planned, relying on the bayonet and our artillery."
+ },
+ "input_tokens": 1055,
+ "output_tokens": 119,
+ "usd": 0.0005,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1174,
+  "output_tokens": 119,
+  "input_tokens": 1055,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 20.0
+}

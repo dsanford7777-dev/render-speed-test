@@ -1,1 +1,1 @@
-{"name": "conf-swap-1c", "format": "swap", "season": "swap-2026", "tries": 3, "models": ["anthropic:claude-haiku-5-5"]}
+{"name": "crossing-1", "format": "crossing", "season": "crossing-1776", "tries": 3, "models": ["anthropic:claude-haiku-5-5", "kie:gpt-6-1-terra", "kie:grok-4-7", "kie:gemini-4-hydrogen"]}

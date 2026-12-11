@@ -36,6 +36,10 @@ exhibits from one evidence sheet (see christmas.py and README-christmas.md).
 A sixth, "cfppicks" (season folder season-2026, the first run's pack byte for byte): pick the winner and score of all 11
 games of the real playoff before any is played, to be scored against the results (see picks.py and README-picks.md).
 
+After the real first round, "cfprepicks" (same season folder and pack): each AI sees the four real results and its own
+official picks from cfp-picks-1 and picks the seven games left again (see repicks.py and README-repicks.md). The run
+refuses to start until the four results are in picks-2026.json.
+
 A sixth, "country" (folder country-2026), is not football either: every AI builds the same made-up country, governs it
 through a crisis and scores the others, in three stages (see country.py and README-country.md).
 
@@ -120,7 +124,7 @@ SCHEMA_SEC = {"type": "object", "additionalProperties": False, "required": SCHEM
 SCHEMA_FULL = {"type": "object", "additionalProperties": False, "required": SCHEMA_NR["required"] + ["stats_effect", "history_effect", "awards_effect"],
                "properties": {**SCHEMA_NR["properties"], "stats_effect": {"type": "string"}, "history_effect": {"type": "string"}, "awards_effect": {"type": "string"}}}
 NR_FORMATS = {"cfp12nr": "prompt-norank.md", "cfp12sec": "prompt-secbias.md", "cfp12blind": "prompt-blind.md"}
-FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "dream", "bowls")
+FORMATS = ("cfp12", "cfp12nr", "cfp12sec", "cfp12blind", "cfp12full", "cfp24", "heisman", "conference", "christmas", "swap", "country", "coach", "hires", "story", "draft", "cfppicks", "cfprepicks", "dream", "bowls", "fiesta", "crossing")
 
 
 SCHEMA24 = {"type": "object", "additionalProperties": False,
@@ -460,6 +464,10 @@ def main():
         sys.path.insert(0, HERE)
         import picks
         return picks.run(a, sys.modules[__name__])
+    if a.format == "cfprepicks":
+        sys.path.insert(0, HERE)
+        import repicks
+        return repicks.run(a, sys.modules[__name__])
     if a.format == "coach":
         sys.path.insert(0, HERE)
         import coach
@@ -492,6 +500,14 @@ def main():
         sys.path.insert(0, HERE)
         import bowls
         return bowls.run(a, sys.modules[__name__])
+    if a.format == "fiesta":
+        sys.path.insert(0, HERE)
+        import fiesta
+        return fiesta.run(a, sys.modules[__name__])
+    if a.format == "crossing":
+        sys.path.insert(0, HERE)
+        import crossing
+        return crossing.run(a, sys.modules[__name__])
     big = a.format == "cfp24"
     max_tokens, schema, checker, faker, listkey = (MAX_TOKENS_24, SCHEMA24, check24, fake_reply24, "field") if big else (MAX_TOKENS, SCHEMA, check, fake_reply, "bracket")
 

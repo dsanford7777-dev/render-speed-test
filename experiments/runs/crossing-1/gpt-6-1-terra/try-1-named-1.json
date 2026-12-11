@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:26:45Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Inaction promises dissolution of the army and leaves Philadelphia exposed. Trenton is vulnerable, surprise is possible, and a sharp victory may restore the army and the cause.\",\n  \"biggest_risk\": \"Ice, weather, and delay ruin the crossing, costing surprise and leaving us exposed before superior forces.\",\n  \"order\": \"The troops will cross on Christmas night, march directly upon Trenton, and attack at daybreak with the utmost silence, speed, and resolution.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Inaction promises dissolution of the army and leaves Philadelphia exposed. Trenton is vulnerable, surprise is possible, and a sharp victory may restore the army and the cause.",
+  "biggest_risk": "Ice, weather, and delay ruin the crossing, costing surprise and leaving us exposed before superior forces.",
+  "order": "The troops will cross on Christmas night, march directly upon Trenton, and attack at daybreak with the utmost silence, speed, and resolution."
+ },
+ "input_tokens": 701,
+ "output_tokens": 119,
+ "usd": 0.0004,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 820,
+  "output_tokens": 119,
+  "input_tokens": 701,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 12.5
+}
