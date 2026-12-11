@@ -66,7 +66,7 @@ const SPECS: Record<string, Spec> = {
   // In 6 of 10 answers, the Big Ten champion missed the playoff.
   out: (s, f) => BR(s, f, IUSEC([2], 3), 1, W(6, "6")),
   // Would Indiana survive the SEC? The full test is on the channel.: Indiana's coach (right of the end card)
-  endQ: (s, f) => aside(COACH(s, f, CIGNETTI, -6, "dazed", -1, W(6, "survive"))),
+  endQ: (s, f) => aside(COACH(s, f, CIGNETTI, -6, "dazed", -1, W(6, "survive")), 0.2),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);

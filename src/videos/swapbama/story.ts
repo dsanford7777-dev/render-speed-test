@@ -63,7 +63,7 @@ const SPECS: Record<string, Spec> = {
   // 9 of 10 answers said Alabama gained the most of any team.
   most: (s, f) => BR(s, f, MOST([0]), -1, W(6, "alabama")),
   // Is that the conference, or is it Alabama? The full test is on the channel.: Alabama's coach (right of the end card)
-  endQ: (s, f) => aside(COACH(s, f, DEBOER, -6, "grin", -1, W(6, "full"))),
+  endQ: (s, f) => aside(COACH(s, f, DEBOER, -6, "grin", -1, W(6, "full")), 0.2),
 };
 
 export const STORY = makeStory(CUTS, TOTAL, SPECS);
