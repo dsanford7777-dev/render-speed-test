@@ -301,7 +301,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // promoters in their summer suits in front, one waving (Crater review 2: one sign hiding one store
   // and one man stood in for a town and its promoters)
   town: (s, f) => { const u = u01(s, f), ty = TSIGN.yaw, nx = -Math.sin(ty), nz = -Math.cos(ty), SG = Fm(TSIGN.x, groundY(TSIGN.x, TSIGN.z), TSIGN.z);
-    const cam: Cam = { pos: Fm(TOWN.x + 2.6 + 0.3 * u, 1.75, -47.5), look: Fm(TOWN.x + 2.4 + 0.3 * u, 1.0, 0), fov: 60, roll: 0.015 - 0.02 * u };
+    const cam: Cam = { pos: Fm(TOWN.x + 2.6 + 0.3 * u, 1.75, -47.5), look: Fm(TOWN.x + 2.4 + 0.3 * u, -1.3, 0), fov: 60, roll: 0.015 - 0.02 * u };
     const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
     // the promoters: one at the sign's near end, side-on, pointing up at it; one near the lens (screen left), waving the newcomers in
     const A1 = gF(TSIGN.x + 0.9, TSIGN.z - 5.2), A2 = gF(TSIGN.x - 2.9, TSIGN.z - 5.4);
@@ -310,7 +310,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // and the bank whole behind it; one promoter pointing up at the sign, another near the lens waving; the camera slides
     return { light: "day", dof: 0, focus: head(A2), cam, goods: ["town", "town2"],
       people: [P("promo", A1, "smile", 0.5, { heading: Math.atan2(-ux, -uz), hw: [add(A1, -0.62, 1.62, 0.05)] }), P("promo2", A2, "relief", 0, { heading: Math.atan2(-ux, -uz), wave: 1 })],
-      subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 3, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
+      subjects: [["the town sign", add(SG, 0, TSIGN.y, 0), 0.5], ["promoter 1", head(A1), 0.25], ["promoter 2", head(A2), 0.25], ["the store", Fm(STORE.x, 4.4, STORE.z), 2], ["the hotel", Fm(TOWN.x, 6, TOWN.z), 3]] }; },
   // ...with a three-story hotel.: the hotel whole, its HOTEL sign at the top, and in front of it the promoter showing it off,
   // his hand up toward it, a guest beside him; the camera slides sideways along the street (Crater review 2: a creeping push-in
   // on an empty hotel with bare dirt below)
@@ -427,13 +427,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // board's lettering was too small to read, and an empty desk filled the lower half): a big DIAMOND SYNDICATE / LONDON sign
     // on the wall (standing in for the muted caption words) over the board, the two financiers side by side under it, each
     // holding up a bundle of banknotes in both hands; framed from the knees up, no table
-    const cam: Cam = { pos: Rm(0.05 + 0.08 * u, 1.6, -2.1), look: Rm(0.02 + 0.06 * u, 0.75, ROOM.z1), fov: 50, roll: 0.01 - 0.02 * u };
+    const cam: Cam = { pos: Rm(0.05 + 0.08 * u, 1.6, -2.1), look: Rm(0.02 + 0.06 * u, 0.98, ROOM.z1), fov: 50, roll: 0.01 - 0.02 * u };
     const H1 = held(cam, S1, "cash", 1.0, 1.75), H2 = held(cam, S2, "cash", 1.0, 1.75);
     return { light: "board", dof: 0, focus: head(S1), key: Rm(0.5, 2.8, 1.5), cam, closeup: true,
-      roomSign: { text: "DIAMOND SYNDICATE", sub: "LONDON", p: Rm(0.0, 2.35, ROOM.z1 - 0.06), w: 2.5, bg: "#1e2a3e", fg: "#f2e6c4" },
+      roomSign: { text: "DIAMOND SYNDICATE", sub: "LONDON", p: Rm(0.0, 2.6, ROOM.z1 - 0.06), w: 2.4, bg: "#1e2a3e", fg: "#f2e6c4" },
       people: [P("synd1", S1, "firm", 0, { hw: H1.hw, heading: PI }), P("synd2", S2, "smile", 0.3, { hw: H2.hw, heading: PI })],
       cards: [H1.card, H2.card], grips: [...H1.grips, ...H2.grips],
-      subjects: [["the sign", Rm(0, 2.45, ROOM.z1 - 0.16), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H1.card.p, 0.05], ["the money 2", H2.card.p, 0.05]] }; },
+      subjects: [["the sign", Rm(0, 2.6, ROOM.z1 - 0.06), 0.3], ["financier 1", head(S1), 0.25], ["financier 2", head(S2), 0.25], ["the money", H1.card.p, 0.05], ["the money 2", H2.card.p, 0.05]] }; },
   // ...had secretly worked to sabotage the mine.: at night outside plant 1, the syndicate's man (the same top hat) slipping a
   // bundle of banknotes to a plant worker, both men's hands on it; the ALLEGED stamp over them (Crater review 2: the same
   // investigator, paper and room as shot 19); in the yard in front of plant 1, seen from the plant's side
