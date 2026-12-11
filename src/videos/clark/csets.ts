@@ -139,7 +139,7 @@ export function buildDesert(): DesertSet {
       sl.push({ g: rockGeo(s, i, 0, 0.55), m: M4(x, floorY(x, z) - s * 0.15, z, rr(i) * 6, 1), tint: 0.8 + 0.3 * rr(i * 7) }); }
     // the near ground of every desert camera: a field of stones and red rock chips along both sides of the road (the bottom
     // third of a tall frame is near sand; bare, it reads as a dead lower third). Big ones keep to the clear zones' outside.
-    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -1.3, 2], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
+    const fl: Fol = [], keep: [number, number, number][] = [[WAG.x, WAG.z, 6.5], [WAG.x - 3, WAG.z - 7, 6.5], [MEM.x, MEM.z, 4], [MARK.x, MARK.z, 3], [PSIGN.x, PSIGN.z, 4.5], [-30.2, -2.3, 2.4], [WAG.x - 19.5, WAG.z - 1.2, 2], [19.8, -1.45, 2]];
     // the field's edges are ragged (Clark review 1: it ended in ruler-straight lines): its density falls off over a noisy margin
     // of several metres at its bounds, and the clear strip down the road follows the road's own wandering centre line
     const wob = (x: number, z: number) => 0.5 + 0.3 * Math.sin(x * 0.37 + z * 0.21) * Math.sin(z * 0.43 - x * 0.19) + 0.2 * Math.sin(x * 1.1 - z * 0.7);
@@ -154,6 +154,16 @@ export function buildDesert(): DesertSet {
     for (let i = 0; i < 1400; i++) { const a = rr(i * 5.3 + 17) * Math.PI * 2, r = 1.2 + 5.8 * Math.sqrt(rr(i * 7.7 + 19)), x = WAG.x + Math.cos(a) * r, z = WAG.z + Math.sin(a) * r * 0.8;
       if (Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05) < 0.45) continue; const s = 0.025 + 0.05 * rr(i * 2.3 + 23);
       fl.push({ g: rockGeo(s, i + 52000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.1) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.1) }); }
+    // a few bigger stones on the sand in front of the wagon (the -z side), low enough not to hide the hat in its shade,
+    // so the low shots of the hat have stones in their bottom half, not bare sand (Clark recheck 3)
+    for (let i = 0; i < 160; i++) { const x = WAG.x - 2.2 + 4.8 * rr(i * 3.9 + 71), z = WAG.z - 3.4 + 1.6 * rr(i * 6.7 + 73), hx = WAG.x + 0.25, hz = WAG.z + 0.05;
+      const dh = Math.hypot(x - hx, z - hz);
+      if (dh < 0.6 || rr(i * 8.1 + 79) > 0.8) continue; const s = 0.035 + (dh > 1.3 ? 0.09 : 0.03) * rr(i * 2.7 + 77);
+      fl.push({ g: rockGeo(s, i + 61000, 0, 0.5 + 0.2 * rr(i * 1.3)), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.7) * 6, 1), tint: 0.5 + 0.45 * rr(i * 4.9) }); }
+    // and a dense scatter of pebbles there, so the near ground under those low lenses is gravel, not a flat colour
+    for (let i = 0; i < 900; i++) { const x = WAG.x - 2.2 + 4.8 * rr(i * 2.3 + 171), z = WAG.z - 3.6 + 2.6 * rr(i * 4.1 + 173), dh = Math.hypot(x - WAG.x - 0.25, z - WAG.z - 0.05);
+      if (dh < 0.55) continue; const s = 0.018 + 0.03 * rr(i * 3.1 + 177);
+      fl.push({ g: rockGeo(s, i + 63000, 0, 0.5), m: M4(x, floorY(x, z) - s * 0.2, z, rr(i * 1.9) * 6, 1), tint: 0.45 + 0.5 * rr(i * 5.3) }); }
     facets(G, bl, "clBush", "#7a8a58", false); facets(G, sl, "clStone", "#a86e50"); facets(G, fl, "clChip", "#9a5a3e", false); }
   // ---- today's dressing: the memorial, the park's marker, the entrance sign (switched on in "today" light) ----
   const today = new THREE.Group(); G.add(today);

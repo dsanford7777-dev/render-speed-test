@@ -56,9 +56,10 @@ export const Clark: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin; the mascot stands still beside the
-          card, hands folded, his feet at about 57 % (digest); opaque from its first frame, held to the last (Crater review 2) */}
-      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold mascotX={11} popIn solid quiet />
+      {/* a quiet subscribe card over a death story (Clark review 1): no slap, no SMACK!, no grin; opaque from its first frame, held
+          to the last (Crater review 2). Clark recheck 3: no mascot at all (his smile read as a grin at a man's memorial), and the
+          card sits high in the sky, well clear of the memorial's cross (it had rested on it) */}
+      <SubscribeTag total={TOTAL} top={28.5} cardScale={0.82} tail={0} len={100} hold mascot={false} solid quiet />
       {voice ? <Audio src={staticFile("clark/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
