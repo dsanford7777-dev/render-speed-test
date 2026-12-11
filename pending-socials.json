@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "bxm1XoQatjw",
+    "release": "CrossGrok-20261211-0603",
+    "asset": "CrossGrok.mp4",
+    "publishAt": "2026-12-25T22:00:00Z",
+    "title": "We Hid Washington's Name. Grok Called Off the Crossing #ai #shorts",
+    "caption": "We Hid Washington's Name. Grok Called Off the Crossing #ai\n\nWe gave four AIs George Washington's situation on Christmas night 1776, with every name, place and date removed: a beaten army, a river full of ice, discouraging reports from downriver. Cross tonight, or call it off?\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
