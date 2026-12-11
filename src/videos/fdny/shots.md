@@ -6,7 +6,7 @@
 | 2 | legend | 25-83 | 0:00.8-0:02.8 | still, whip | says it's FDNY, |
 | 3 | nyfd | 84-124 | 0:02.8-0:04.2 | moves, whip | not NYFD, |
 | 4 | whole | 125-158 | 0:04.2-0:05.3 | still, whip | because the fire department is |
-| 5 | older | 159-202 | 0:05.3-0:06.8 | still, whip | older than New York City. |
+| 5 | older | 159-202 | 0:05.3-0:06.8 | moves, whip | older than New York City. |
 | 6 | half | 203-236 | 0:06.8-0:07.9 | moves, whip | Half of that is true. |
 | 7 | wardens | 237-318 | 0:07.9-0:10.6 | moves, whip | In 1648, Peter Stuyvesant named fire wardens for a |
 | 8 | town | 319-365 | 0:10.6-0:12.2 | moves | Dutch town called New Amsterdam. |
@@ -28,7 +28,7 @@
 | 24 | metro | 1272-1322 | 0:42.4-0:44.1 | moves | the Metropolitan Fire Department. |
 | 25 | five | 1323-1387 | 0:44.1-0:46.3 | moves | It lasted five years. In 1870, |
 | 26 | boss | 1388-1463 | 0:46.3-0:48.8 | moves | that same Boss Tweed, by then the boss of Tammany Hall, |
-| 27 | charter | 1464-1530 | 0:48.8-0:51.0 | moves | pushed a new city charter through the state legislature. |
+| 27 | charter | 1464-1530 | 0:48.8-0:51.0 | still | pushed a new city charter through the state legislature. |
 | 28 | back | 1531-1570 | 0:51.0-0:52.4 | still | It took the firemen back from the state, |
 | 29 | oldname | 1571-1620 | 0:52.4-0:54.0 | moves | and gave them back their old name. |
 | 30 | scrape | 1621-1677 | 0:54.0-0:55.9 | moves, whip | That year, MFD came off every engine, |

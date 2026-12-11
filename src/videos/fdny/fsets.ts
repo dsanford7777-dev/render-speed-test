@@ -300,7 +300,7 @@ export function buildRoom(): RoomSet {
     rb.add(B(ox + DESK.x - DESK.w / 2, 0, DESK.z - DESK.d / 2, ox + DESK.x + DESK.w / 2, DESK.y, DESK.z + DESK.d / 2), oak);
     rb.add(B(ox + DESK.x - DESK.w / 2 - 0.04, DESK.y, DESK.z - DESK.d / 2 - 0.04, ox + DESK.x + DESK.w / 2 + 0.04, DESK.y + 0.05, DESK.z + DESK.d / 2 + 0.04), darkOak);
     // an inkwell and a few papers on the desk
-    rb.add(at(cyl(0.05, 0.06, 0.08, 12), ox + DESK.x + 0.7, DESK.y + 0.09, DESK.z), M("fdInk", "#1e1e24"));
+    rb.add(at(cyl(0.05, 0.06, 0.08, 12), ox + DESK.x + 0.97, DESK.y + 0.09, DESK.z + 0.12), M("fdInk", "#1e1e24"));
     rb.add(B(ox + DESK.x - 0.6, DESK.y + 0.05, DESK.z - 0.18, ox + DESK.x - 0.3, DESK.y + 0.056, DESK.z + 0.2), M("fdSheet", "#f2ead6"));
     for (const wx of [-2.9, 2.9]) windowAt(R, rb, wx);
     rb.build(R, true); }
