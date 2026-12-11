@@ -230,7 +230,15 @@ export function buildFarm(): FarmSet {
     mk("engine", [[ENGINE.x + 4.4, ENGINE.z - 17.4, 0, 0.8], [ENGINE.x + 5.0, ENGINE.z - 17.1, 0, 0.7], [ENGINE.x + 4.7, ENGINE.z - 17.3, 0.64, 0.6]], [[ENGINE.x - 2.4, ENGINE.z - 16.6], [ENGINE.x - 2.9, ENGINE.z - 16.2]],
       [[ENGINE.x + 0.6, ENGINE.z - 19.8, 1.0, 0.45], [ENGINE.x - 1.4, ENGINE.z - 19.3, 0.8, 0.35]], "#2e2a28");
     // plant 1's yard by the road: heaps of washed gravel across the near ground, barrels and a crate beside them
-    mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]); }
+    mk("yard", [], [], [[PLANT1.x + 3.4, PLANT1.z - 29.4, 1.0, 0.45], [PLANT1.x + 1.9, PLANT1.z - 29.7, 0.9, 0.35], [PLANT1.x + 0.3, PLANT1.z - 29.5, 1.1, 0.5]]);
+    // the plant's yard at night, seen from the road (Crater review 4: a featureless dark lower third): a rail fence across the near
+    // yard with a gate gap, and barrels by it
+    mk("nightyard", [], [[PLANT1.x + 2.7, PLANT1.z - 25.6], [PLANT1.x + 3.4, PLANT1.z - 25.2]]);
+    { const gg = goods.nightyard, fb = new Batch(), fz = PLANT1.z - 27.0;
+      for (let px = PLANT1.x - 16; px <= PLANT1.x + 18; px += 2.1) { const gy = groundY(px, fz);
+        fb.add(B(px - 0.07, gy - 0.3, fz - 0.07, px + 0.07, gy + 1.25, fz + 0.07), post);
+        for (const ry of [0.55, 1.05]) fb.add(B(px, gy + ry - 0.05, fz - 0.04, px + 2.1, gy + ry + 0.05, fz + 0.04), post); }
+      fb.build(gg, true); } }
   // (Crater review 4: the TO MURFREESBORO road sign's lettering was too small to read on a phone: it is gone, and the caption says
   // the name again)
   // ---- the two rival washing plants: a two-storey plank mill with a gable roof, an inclined conveyor gallery up to its

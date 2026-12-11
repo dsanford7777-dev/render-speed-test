@@ -340,7 +340,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // a first glow in its windows at the end (Crater review 2: a warm lamp washed the walls lilac; the sorting table is put away)
   night: (s, f) => { const u = u01(s, f);
     return { light: "night", dof: 0, focus: add(P1F, 0, 4, 0), glow: smooth((u - 0.65) / 0.35) * 0.7, fireLight: [[add(P1F, 0, 3, 2), 30 * smooth((u - 0.65) / 0.35)]],
-      cam: mv(s, f, { pos: add(P1F, 0.4, 2.4, -33.5), look: add(P1F, 0.3, 7.4, 5), fov: 68, roll: 0.02 }, { pos: add(P1F, 0.0, 2.4, -33.5), look: add(P1F, 0.0, 7.4, 5), fov: 68, roll: -0.02 }), noEngine: true,
+      // (Crater review 4: the plant was small, the caption sat on its ground floor and the lower third was a featureless dark
+      // plane): closer and lower, the plant big above the captions, a rail fence and barrels across the near yard below it
+      cam: mv(s, f, { pos: add(P1F, 1.55, 1.7, -32.5), look: add(P1F, 1.5, 3.8, 5), fov: 60, roll: 0.02 }, { pos: add(P1F, 1.3, 1.7, -32.5), look: add(P1F, 1.3, 3.8, 5), fov: 60, roll: -0.02 }), noEngine: true, goods: ["nightyard"],
       subjects: [["the plant", add(P1F, 0, 4, 0), 3], ["the sign", add(P1F, 0, 6.7, -0.1), 0.5]] }; },
   // ...fires tore through two rival diamond plants.: both plants burning in one high picture, one above the other: plant 1
   // (brown planks, DIAMOND MINING CO.) near and low, filling the width; its rival plant 2 (barn red, green roof, OZARK DIAMOND
@@ -523,7 +525,7 @@ export const ITEMS = (): Item[] => ([
   { key: "1906", kind: "stamp", text: "AUGUST 1906", f0: W(1, "august"), f1: B("walk"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "hud", kind: "pill", text: "JOHN WESLEY HUDDLESTON", sub: "farmer", f0: S("kneel"), f1: B("kneel"), y: 21, size: 66, tail: true, tailPx: 90 },
   { key: "36000", kind: "stamp", text: "$36,000", f0: W(3, "$36,000"), f1: B("deal"), y: 21.5, rot: 3, bg: GREEN, fg: "#ffffff", size: 140 },
-  { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
+  { key: "1919", kind: "stamp", text: "JANUARY 1919", f0: W(6, "january"), f1: B("night"), y: 21.5, rot: -2, bg: DARK, fg: "#ffffff", size: 100 },
   { key: "1924", kind: "stamp", text: "1924", f0: W(8, "1924"), f1: B("dig"), y: 18.8, rot: 3, bg: DARK, fg: "#ffffff", size: 90 },
   { key: "40ct", kind: "pill", text: "40 CARATS", sub: "largest in the U.S.", f0: S("bigstone"), f1: B("bigstone"), y: 21, size: 86 },
   { key: "alleged", kind: "stamp", text: "ALLEGED", f0: S("sabotage") + 4, f1: B("sabotage"), y: 19.5, rot: -4, bg: RED, fg: "#ffffff", size: 104 },
