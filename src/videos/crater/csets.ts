@@ -220,7 +220,8 @@ export function buildFarm(): FarmSet {
     // the hotel's porch: a crate stack and barrels by its steps
     mk("hotel", [[HOTEL.x + 4.6, HOTEL.z - 3.4, 0, 0.8], [HOTEL.x + 5.5, HOTEL.z - 3.3, 0, 0.7], [HOTEL.x + 5.0, HOTEL.z - 3.4, 0.64, 0.6]], [[HOTEL.x - 5.2, HOTEL.z - 3.4], [HOTEL.x - 5.9, HOTEL.z - 3.2], [HOTEL.x - 4.5, HOTEL.z - 3.0]]);
     // by plant 1's sorting table: the washed gravel shovelled out in heaps on the ground in front of it
-    mk("sort", [], [], [[PLANT1.x + 4.2 + 0.05, PLANT1.z - 3.0 - 1.05, 0.5, 0.3], [PLANT1.x + 4.2 + 0.95, PLANT1.z - 3.0 - 1.2, 0.38, 0.22], [PLANT1.x + 4.2 - 0.75, PLANT1.z - 3.0 - 0.95, 0.4, 0.2]], "#6e6456");
+    // (Crater review 4: these heaps read as round spiky balls: none)
+    mk("sort", [], []);
     // plant 1's yard in front of its door (the fire shot from high): gravel heaps, a stack of crates, barrels
     mk("frontyard", [[PLANT1.x + 7.5, PLANT1.z - 15.5, 0, 1.2], [PLANT1.x + 8.6, PLANT1.z - 15.2, 0, 1.1], [PLANT1.x + 8.0, PLANT1.z - 15.4, 1.0, 1.0]],
       [[PLANT1.x - 6.2, PLANT1.z - 12.5], [PLANT1.x - 5.5, PLANT1.z - 12.0], [PLANT1.x - 6.6, PLANT1.z - 11.7], [PLANT1.x - 5.9, PLANT1.z - 11.3]],
@@ -293,6 +294,10 @@ export function buildFarm(): FarmSet {
       // a low pile of washed gravel on the table (small irregular stones)
       for (let q = 0; q < 260; q++) { const a = rr(q * 1.3) * 6.28, rd = 0.55 * Math.sqrt(rr(q * 2.7)), gx = tx + 0.35 + Math.cos(a) * rd * 1.3, gz = tz + Math.sin(a) * rd * 0.6, r = 0.018 + 0.02 * rr(q * 3.9), ge = new THREE.IcosahedronGeometry(r, 0); ge.translate(gx, 0.93 + r * 0.6 + 0.04 * (1 - rd / 0.55), gz); tb.add(ge, [M("crPeb1", "#7a6e60"), M("crPeb2", "#a89e8a"), M("crPeb3", "#5e564c")][q % 3]); }
       // (Crater review 3: standing at the back his feet showed in front of the table): the sorter stands at the table's end
+      // (Crater review 4: the sorting table had nothing saying where it was): a SORTING board on the plant's wall behind it, between
+      // the windows, lettered big enough to read on a phone
+      { const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.91), new THREE.MeshLambertMaterial({ map: signTex("SORTING", "", "#efe2c2", "#2a1f16", 1536, 500) })); sg.rotation.y = Math.PI; sg.position.set(P.x + 3.8, 2.5, P.z - 0.07); table.add(sg);
+        tb.add(B(P.x + 3.8 - 1.46, 2.5 - 0.51, P.z - 0.06, P.x + 3.8 + 1.46, 2.5 + 0.51, P.z - 0.01), post); }
       tb.build(table, true); BLOCKS.push([tx - 1.3, tx + 1.3, tz - 0.6, tz + 0.6]);
       // the boiler house: an open-fronted shed (posts, a roof), the boiler (a long cylinder on brick), a flywheel with spokes
       const eb = new Batch(), ex = ENGINE.x, ez = ENGINE.z, iron = M("crIron", "#3a3a3e"), red = M("crIronR", "#6a3a2e");

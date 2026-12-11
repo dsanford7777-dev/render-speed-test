@@ -320,8 +320,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   sorting: (s, f) => { const SR = add(TBL, 1.33, 0, 0.0), u = u01(s, f), w = 0.04 * Math.sin(f * 0.3), hp = add(TBL, 0.6 + w, 0.97, -0.14), hp2 = add(TBL, 0.42 - w, 0.97, 0.1);
     // (Crater review 3: he stood inside the table, drawn with one arm, no hand in the gravel): side-on at the table's end, outside
     // it, both hands down in the gravel heaped at his end; from the front and a little above, the table across the lower frame
-    return { light: "day", dof: 0.15, focus: add(TBL, 0.9, 1.1, 0), table: true, goods: ["sort"], people: [P("sorter", SR, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, carry: hp, carry2: hp2 } })],
-      cam: { pos: add(TBL, 1.0 + 0.12 * u, 3.1, -3.0), look: add(TBL, 0.85 + 0.1 * u, 0.55, 0.3), fov: 54, roll: 0.02 - 0.02 * u },
+    return { light: "day", dof: 0.15, focus: add(TBL, 0.9, 1.1, 0), table: true, people: [P("sorter", SR, "nervous", 0, { side: { phase: 0, mirror: true, stand: true, carry: hp, carry2: hp2 } })],
+      // (Crater review 4: from above and in front he read as standing at the table's long side): from the side, lower, the table
+      // across the frame and the sorter in profile at its end, the SORTING board on the wall behind
+      cam: { pos: add(TBL, 0.3 + 0.1 * u, 2.3, -4.9), look: add(TBL, 0.25 + 0.1 * u, 1.0, 1.5), fov: 54, roll: 0.015 - 0.02 * u },
       subjects: [["the sorter", head(SR), 0.25], ["the gravel", add(TBL, 0.4, 0.96, 0), 0.1]] }; },
   // ...and the companies sank into debt.: the company's office (its sign on the wall): the banker holding up the overdue bill,
   // serious; the manager beside the desk with the ledger, worried; nobody behind the desk (Crater review 2: the desk cut
