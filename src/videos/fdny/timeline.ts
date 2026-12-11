@@ -16,13 +16,13 @@ export const SEGMENTS: Segment[] = [
   { say: "The volunteer companies raced each other to fires, brawled in the street, and doubled as clubhouses for Tammany Hall. Boss Tweed himself got his start as foreman of Engine Company Six.", show: "The volunteer companies raced each other to fires, brawled in the street, and doubled as clubhouses for Tammany Hall. Boss Tweed himself got his start as foreman of Engine Company Six." },
   { say: "So in eighteen sixty-five, the state took them away from the city. Volunteers out, paid firemen in,", show: "So in 1865, the state took them away from the city. Volunteers out, paid firemen in," },
   { say: "and new letters on every engine: M-F-D, the Metropolitan Fire Department.", show: "and new letters on every engine: MFD, the Metropolitan Fire Department." },
-  { say: "It lasted five years. In eighteen seventy, that same Boss Tweed, now notorious for corruption, pushed a new city charter through the state legislature.", show: "It lasted five years. In 1870, that same Boss Tweed, now notorious for corruption, pushed a new city charter through the state legislature." },
+  { say: "It lasted five years. In eighteen seventy, that same Boss Tweed, by then the boss of Tammany Hall, pushed a new city charter through the state legislature.", show: "It lasted five years. In 1870, that same Boss Tweed, by then the boss of Tammany Hall, pushed a new city charter through the state legislature." },
   { say: "It took the firemen back from the state, and gave them back their old name.", show: "It took the firemen back from the state, and gave them back their old name." },
   { say: "That year, M-F-D came off every engine, and four letters went on: F-D-N-Y.", show: "That year, MFD came off every engine, and four letters went on: FDNY." },
   { say: "So the order isn't about who came first. It's the department's old legal name from seventeen ninety-eight, back in use thanks to a charter pushed by an old fireman.", show: "So the order isn't about who came first. It's the department's old legal name from 1798, back in use thanks to a charter pushed by an old fireman." },
   { say: "Did you think the fire department came first?", show: "Did you think the fire department came first?" },
 ];
-// 234 words
+// 237 words
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
