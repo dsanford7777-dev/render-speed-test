@@ -218,10 +218,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ward: (s, f) => { const [cx] = COTS[0], C = COTC();
     // (Clark recheck 3: straight on to the cot's long side it repeated the opening's fever-cot picture) high on the cot's foot
     // quarter, looking down across it diagonally: the cot runs away into the corner, the window beside him, a new picture
-    const cam = slide(s, f, Rm(cx - 2.1, 2.5, -1.9), Rm(cx - 0.4, 0.8, 3.3), 0.25, 50);
+    const cam = slide(s, f, Rm(cx - 2.2, 2.4, -1.2), Rm(cx - 0.3, 0.85, 3.3), 0.1, 46);
     return { light: "ward", dof: 0.2, focus: add(C, 0, 0.9, 0), cam, key: Rm(1.4, 2.6, -0.4),
       people: [P("soldier", C, "nervous", -0.2, { mode: "sit", seated: true, onBoard: true, sling: "#f2f0ea", bandage: "l", heading: PI })],
-      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.45, 2.2, ROOM.z1 - 0.06), w: 1.3 },
+      roomSign: { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.3, 2.1, ROOM.z1 - 0.06), w: 0.95 },
       subjects: [["Clark", add(C, 0, 0.9, 0), 0.25], ["his sling", add(C, -0.1, 0.55, -0.1), 0.1]] }; },
   // In 1863, he was discharged as a sergeant.: the discharge office (its sign, the flag whole): Clark in uniform with a
   // sergeant's gold chevrons on each sleeve, holding up his discharge in both hands, glad
@@ -257,7 +257,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // rocks, the rig on its two ruts
   // (Clark recheck 3: a high rear quarter repeated shots 08 and 09) low on the ground ahead of the rig, its front quarter: the
   // horse and the rig come on toward us and pass to the right, the red rocks towering behind
-  trail: (s, f) => drive(s, f, 228, "firm", [-14.0, 0.2, -9.5, -1.9, -0.55, 0, 40], [0, 0, 1.2]),
+  trail: (s, f) => drive(s, f, 228, "firm", [-14.5, 2.2, -6.2, -1.6, -0.35, 0, 40], [0, 0, 1.2]),
   // ...pass 100 degrees.: low from the far side of the road, the whole rig crossing the hot flat right to left, the heat on it
   // (Clark review 2: tight on him, the horse was always cut by the edge)
   heat: (s, f) => drive(s, f, 40, "firm", [1.2, 0.5, 16.0, -0.25, -0.07, 0, 44], [0, 0.6, 0]),
@@ -324,7 +324,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and a memorial stands beside it.: the visitor at the memorial, his hat taken off and held in both hands at his chest; the
   // plaque above the captions
   memorial: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 1.0, MEM.z - 0.9);
-    const cam = slide(s, f, add(m, -0.6, 1.1, -6.0), add(m, -0.6, 1.05, 0), 0.3, 44);
+    const cam = slide(s, f, add(m, -0.6, 1.1, -6.0), add(m, -0.6, 0.82, 0), 0.3, 44);  // aimed lower (Clark recheck 3: with the hat held at the waist the captions covered it)
     const hh = heldHat(cam, V0), hands = hatHands(cam, hh);
     return { light: "today", dof: 0.08, focus: head(V0), cam, people: [P("visitor", V0, "firm", 0.4, { hw: hands, heading: PI })], hats: [undefined, hh], grips: hands,
       subjects: [["the memorial", add(m, 0, 1.4, 0), 0.4], ["the plaque", add(m, 0, 0.8, -0.3), 0.1], ["the visitor", head(V0), 0.25]] }; },

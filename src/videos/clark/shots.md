@@ -7,7 +7,7 @@
 | 3 | name | 180-236 | 0:06.0-0:07.9 | moves, whip | His name was John J. Clark. |
 | 4 | born | 237-289 | 0:07.9-0:09.7 | moves | Born in Canada in 1844, |
 | 5 | enlist | 290-385 | 0:09.7-0:12.9 | moves | he enlisted in a New York infantry regiment in 1862. |
-| 6 | ward | 386-460 | 0:12.9-0:15.4 | moves | He was shot in the hand, then caught typhoid fever. |
+| 6 | ward | 386-460 | 0:12.9-0:15.4 | still | He was shot in the hand, then caught typhoid fever. |
 | 7 | discharge | 461-542 | 0:15.4-0:18.1 | moves | In 1863, he was discharged as a sergeant. |
 | 8 | setout | 543-595 | 0:18.1-0:19.9 | moves, whip | Then, in the summer of 1915, |
 | 9 | rig | 596-662 | 0:19.9-0:22.1 | moves | he set out in a buckboard, a light open wagon, |
