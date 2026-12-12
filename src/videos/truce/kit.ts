@@ -4,6 +4,7 @@
 import { Expr } from "../bridge/toon";
 import { V3, FPS, Side, TZ, MEN, SIDE_OF, SLOT, Pos, stand, zAt, TOWARD, DEAD, MID, BOARD, PARAPET } from "./place";
 import type { Town, Gift } from "./spaint";
+import { SHAKE, kickWave } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
@@ -59,7 +60,7 @@ export const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam
 };
 export const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const e = f - f0, s = kickWave(e, k), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const a = 0.012 * Math.max(1.2, Math.min(40, d));
   return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
 };
@@ -158,7 +159,7 @@ export const makeFilm = (d: { cuts: [string, number][]; specs: Record<string, Sp
   const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
   const swayed = (s: ShotDef, f: number): St3 => {
     const st = d.specs[s.g](s, f), c = st.cam;
-    const dd = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(dd, 60);
+    const dd = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(dd, 60);
     return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
   };
   const travelAt = (s: ShotDef, f: number) => { if (HARD.has(s.g) || s.id < 2) return 1; const n = SECTION.has(s.g) ? Math.min(DIVE, s.b - s.a - 6) : Math.min(TRAVEL, s.b - s.a - 2); return n <= 0 ? 1 : clamp01((f - s.a + 1) / (n + 1)); };
