@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "NN-MtInGe5o",
+    "action": "delete",
+    "title": "He Went From 0-12 to 6-6. Three AIs Still Ranked Him Last. #ai #shorts"
   }
 ]
