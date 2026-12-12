@@ -129,7 +129,7 @@ const swap = (c: Cam, a: V3, b: V3, kind: CardKind, y: number, s = 1): { card: C
 const slide = (s: { a: number; b: number }, f: number, pos: V3, look: V3, dx: number, fov = 44, dy = 0): Cam => { const c0: Cam = { pos, look, fov, roll: 0 }, r = camRight(c0), u = smooth(u01(s, f)) - 0.5;
   return { pos: add(pos, r[0] * dx * u, dy * u, r[2] * dx * u), look: add(look, r[0] * dx * u * 0.6, 0, r[2] * dx * u * 0.6), fov, roll: 0 }; };
 /** the heading that turns a figure at p to face the point q */
-const faceTo = (p: V3, q: V3) => Math.atan2(-(q[0] - p[0]), q[2] - p[2]);
+const faceTo = (p: V3, q: V3) => Math.atan2(q[0] - p[0], q[2] - p[2]);  // (fix 3) the facing is (sin, cos) of the heading (world.ts backTo)
 /** street-local points in each block */
 const Pr = (x: number, z: number): V3 => St(BLK.PRISON + x, 0, z), Ch = (x: number, z: number): V3 => St(BLK.CHI + x, 0, z), Qy = (x: number, z: number): V3 => St(BLK.QUAY + x, 0, z);
 const Pr3 = (x: number, y: number, z: number): V3 => St(BLK.PRISON + x, y, z);
@@ -144,16 +144,16 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 /** the opening's three pictures (whips at the caption-group starts 44 and 105) */
 const HOOK_WHIPS = [44, 105];
 const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
-const CT = { x: -0.45, y: 1.75, z: -1.9, lx: -0.3, ly: 1.45, fov: 48, x2: -1.05, y2: 1.45, z2: -1.0, lx2: -0.2, ly2: 1.38, fov2: 44 };
-const PD = { x: 0.45, y: 1.3, d: 4.3, lx: 0.15, ly: 1.2, fov: 50, x2: 1.3, y2: 1.3, d2: 3.6, lx2: -0.2, ly2: 1.12, fov2: 50 };
+const CT = { x: -0.45, y: 1.75, z: -1.9, lx: -0.3, ly: 1.45, fov: 48, x2: -0.55, y2: 1.45, z2: -1.0, lx2: -0.1, ly2: 1.38, fov2: 44 };
+const PD = { x: 0.45, y: 0.7, d: 4.4, lx: 0.15, ly: 1.8, fov: 58, x2: -2.1, y2: 1.35, d2: 3.3, lx2: 0.9, ly2: 1.12, fov2: 50 };
 const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2: -1.9, ly2: 1.12, fov2: 46 };
-const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 46, exv: -8 };
+const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
-const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: -2.6, y2: 0.9, z2: -3.4, lx2: 0.2, ly2: 1.55, lz2: 1.0, fov2: 52 };
+const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: 3.4, y2: 0.9, z2: 3.6, lx2: -0.8, ly2: 4.2, lz2: 9.5, fov2: 62 };
 const DS = { x: 1.7, z: 30.2, y: 1.5, lx: -0.2, ly: 1.75, lz: 38.0, fov: 54, x2: -0.4, z2: 30.6, y2: 1.1, lx2: -2.3, ly2: 2.05, lz2: 37.5, fov2: 54 };
 const LS = { x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
 const BG = { x: -12, y: -1.75, d: 138, lx: -5, ly: 60, fov: 70 };
-const DB = { x: 2.1, y: 1.6, z: 2.05, lx: -1.1, ly: 1.02, lz: 2.3, fov: 52 };
+const DB = { x: -0.6, y: 1.55, z: -2.6, lx: -0.65, ly: 1.25, lz: 2.3, fov: 52 };
 const WD = { dx: -0.95, dz: 98.4, y: 1.0, ly: 6.9 };
 const DD = { x: -0.2, y: 1.45, z: -4.6, lx: -0.2, ly: 1.28, fov: 55, x2: -1.7, y2: 1.45, z2: -0.6, lx2: 1.1, ly2: 1.0, fov2: 50 };
 const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50 };
@@ -161,7 +161,7 @@ const SC = { x: 0.9, y: 1.0, d: 5.6, lx: -0.6, ly: 1.45, fov: 56 };
 const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52 };
 /** (fix 3) the broker's office rug: one place in every shot of that room (continuity) */
 const OFFICE_RUG = { p: Rm(0.35, 0, 1.3), w: 2.8, d: 2.4 };
-const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 0.95, lz: 3.6, ly: 1.3, fov: 52 };
+const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 1.3, lz: 3.6, ly: 1.3, fov: 52 };
 const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.85, rz: 35.5, cx: 1.6, cz: 28.6, lx: 1.2, lz: 34, cy: 1.45, ly: 1.32, fov: 50 };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
@@ -217,7 +217,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the caption band
     // (fix 3: one setup 2.3 s) a second picture at "off a panic": from the other side, closer on the two worried faces and the paper
     const [i, ss] = beat(s, f, [Wc(3, "off")]);
-    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.7, 1.45, -0.9), Rm(-0.3, 1.12, 1.9), 0.1, 46);
+    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.75, 1.45, -1.5), Rm(-0.5, 1.0, 1.9), 0.1, 48);
     const H = held(cam, K, "news", 1.05);
     return { light: "broker", rug: OFFICE_RUG, dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },
@@ -254,8 +254,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam: Cam = i === 0 ? { pos: Pr3(PD.x, PD.y, PRISON.z - 3.4 - 3.0 * u - PD.d), look: Pr3(PD.lx, PD.ly, PRISON.z - 1.5 - 3.0 * u), fov: PD.fov, roll: 0 }
       : { pos: Pr3(PD.x2, PD.y2, PRISON.z - 3.4 - 3.0 * u - PD.d2), look: Pr3(PD.lx2, PD.ly2, PRISON.z - 1.5 - 3.0 * u), fov: PD.fov2, roll: 0 };
     const H = held(cam, C, "pardon", 1.06, 0.85);
-    return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: [H.card], grips: H.grips,
-      subjects: [["Yerkes", head(C), 0.25], ["the pardon", H.card.p, 0.05], ["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6]] }; },
+    // (fix 3) the pardon shows in his hands in the second picture, the one its words fall on
+    return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: i === 0 ? undefined : H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: i === 0 ? [] : [H.card], grips: i === 0 ? [] : H.grips,
+      subjects: [["Yerkes", head(C), 0.25], ...(i === 0 ? [["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6] as [string, V3, number]] : [["the pardon", H.card.p, 0.05] as [string, V3, number]])] }; },
   // So he started over in Chicago, buying up street railways: (fault 9; recheck 2: the long car was a yellow band with its wheels
   // under the captions) from high over the two men, a short street-railway car whole on its far track behind them, wheels on
   // its rails, clear above the hats; the camera stands between two of the elevated's spans so no column crosses the car.
@@ -275,7 +276,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   loop: (s, f) => { const C = Ch(6.76, 3.5), u = u01(s, f), [i, ss] = beat(s, f, [Wc(6, "elevated")]), ex = i === 0 ? -12.5 - 5 * u : LP.ex0 + LP.exv * u01(ss, f);
     const cam = i === 0 ? slide(ss, f, Ch(10.1, 2.2), Ch(-16, 13.5), 0.15, 50) : slide(ss, f, Ch(LP.x, LP.z), Ch(LP.lx, LP.lz), 0.15, LP.fov);
     const c2: Cam = i === 0 ? { ...cam, pos: [cam.pos[0], 1.3, cam.pos[2]], look: [cam.look[0], 2.75, cam.look[2]] } : { ...cam, pos: [cam.pos[0], LP.y, cam.pos[2]], look: [cam.look[0], LP.ly, cam.look[2]] };
-    return { light: "chicago", dof: 0.05, focus: head(C), cam: c2, closeup: true, el: { x: ex }, elCrop: true, people: [P("yerkes", C, "smile", -0.6, { heading: PI / 2 })],
+    return { light: "chicago", dof: 0.05, focus: head(C), cam: c2, closeup: true, el: { x: ex }, elCrop: true, people: [P("yerkes", C, "smile", -0.6, { heading: i === 0 ? PI / 2 : faceTo(C, c2.pos) })],
       subjects: [["the elevated car", St(BLK.CHI + ex, CHI.elY + 1.9, CHI.elZ - 1.5), 1.0], ["Yerkes", head(C), 0.25]] }; },
   // When Chicago turned against him, he sold out: (fault 11) protesters under the elevated, one holding the placard up high
   // on its pole; in front, Yerkes hands the deed to the buyer, then takes the money
@@ -298,7 +299,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (fix 3: he was 16-22 % tall and shrinking, one setup 2.1 s) the camera follows him up the gangway, close; a second picture
   // at "From": from higher on the quay behind him, the hull and funnel over him as he reaches the deck
   ship: (s, f) => { const u = u01(s, f), gx = BLK.QUAY + 6, zz = 6.6 + 1.9 * u, C: V3 = [gx, Math.max(0, (zz - 5.4) * 0.836), zz], [i] = beat(s, f, [Wc(8, "from")]);
-    const cam: Cam = i === 0 ? { pos: add(C, SP.x, SP.y, SP.z), look: add(C, SP.lx, SP.ly, SP.lz), fov: SP.fov, roll: 0 } : { pos: add(C, SP.x2, SP.y2, SP.z2), look: add(C, SP.lx2, SP.ly2, SP.lz2), fov: SP.fov2, roll: 0 };
+    const cam: Cam = i === 0 ? { pos: add(C, SP.x, SP.y, SP.z), look: add(C, SP.lx, SP.ly, SP.lz), fov: SP.fov, roll: 0 } : { pos: [gx + SP.x2, SP.y2, SP.z2], look: [gx + SP.lx2, SP.ly2, SP.lz2], fov: SP.fov2, roll: 0 };
     return { light: "philly", dof: 0, focus: head(C), cam, shadowR: 50, people: [P("yerkes", C, "smile", 0, { air: true, side: { phase: (f * 0.03) % 1, mirror: true, stride: 0.6 } })],
       subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 5.5, 9.6], 1.5]] }; },
   // From 1900, he took over stalled tube schemes:: in a half-dug tube tunnel at its stopped shield, Yerkes and the engineer
@@ -353,11 +354,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But the borrowing piled up.: (fault 18) the London office: the table and its growing piles of papers high in the frame,
   // Yerkes at the table's end with his hand on the nearest pile (it rises with it), worried
   debt: (s, f) => { const u = u01(s, f), st = 0.15 + 0.85 * smooth(u * 1.2), C = Rm(TABLE.x - 1.12, 0, TABLE.z - 0.05), top = TABLE.y + 0.02 + st * 0.22;
-    // (fix 3: 29 % figure over a bare floor) from the table's other end, looking along it: the table and its piles fill the
-    // lower frame, Yerkes at the far end, big, his hand on the nearest pile
+    // (fix 3: 29 % figure over a bare floor) closer from the front, his feet near the frame's foot, a rug under the table
     const cam = slide(s, f, Rm(DB.x, DB.y, DB.z), Rm(DB.lx, DB.ly, DB.lz), 0.1, DB.fov);
-    return { light: "office", dof: 0.12, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: st, people: [P("yerkes", C, "nervous", -0.4, { heading: faceTo(C, cam.pos), hw: [Rm(TABLE.x - 0.58, top, TABLE.z - 0.08)] })],
-      roomSign: { text: "UNDERGROUND ELECTRIC", sub: "RAILWAYS OF LONDON", p: Rm(-ROOM.w / 2 + 0.06, 1.95, TABLE.z + 0.62), w: 0.9, rotY: PI / 2 },
+    return { light: "office", dof: 0.12, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: st, rug: { p: Rm(-0.3, 0, 1.4), w: 3.0, d: 2.4 }, people: [P("yerkes", C, "nervous", -0.4, { heading: PI, hw: [Rm(TABLE.x - 0.58, top, TABLE.z - 0.08)] })],
+      roomSign: ROOMSIGN("UNDERGROUND ELECTRIC", "RAILWAYS OF LONDON", 0.2, 2.35, 1.3),
       subjects: [["Yerkes", head(C), 0.25], ["the papers", Rm(TABLE.x, TABLE.y + 0.25, TABLE.z), 0.2]] }; },
   // On December 29, 1905,: (fault 19) the Waldorf-Astoria whole at night, its roof and dormers, its lit doors under the canopy, a
   // doorman by the kerb in front

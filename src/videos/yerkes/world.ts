@@ -143,10 +143,14 @@ export class YkWorld {
     this.lampProp.visible = false; this.lampProp.traverse((o) => o.layers.set(NOINK)); R.add(this.lampProp);
     // (fix 3) a patterned oval rug for room shots, so the floor in front of the people is not bare boards (Clark fix 5)
     { const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 640; const g = cv.getContext("2d")!; const cx = 512, cy = 320;
-      const ring = ["#6e2a24", "#a8452f", "#c99a4a", "#3e4a6a", "#8a3a2c", "#d1b071", "#5a2a26", "#9c4a34", "#c38d45", "#47324a"];
-      for (let i = 0; i < 22; i++) { const k = 1 - i / 22; g.fillStyle = ring[i % ring.length]; g.beginPath(); g.ellipse(cx, cy, 506 * k, 314 * k, 0, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 3; g.stroke(); }
-      for (let a = 0; a < 64; a++) { const t = (a / 64) * Math.PI * 2; g.fillStyle = a % 2 ? "#d9bf7f" : "#5a2422"; g.beginPath(); g.ellipse(cx + Math.cos(t) * 440, cy + Math.sin(t) * 272, 14, 9, t, 0, Math.PI * 2); g.fill(); }
+      // a quiet braided oval: a wide deep-red field, a navy band and a dull gold band at the rim, a small medallion
+      g.fillStyle = "#2f3346"; g.beginPath(); g.ellipse(cx, cy, 506, 314, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 466, 288, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#5e2a25"; g.beginPath(); g.ellipse(cx, cy, 446, 274, 0, 0, Math.PI * 2); g.fill();
+      for (let i = 0; i < 900; i++) { const t = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 0.95; g.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,220,180,0.05)"; g.fillRect(cx + Math.cos(t) * 440 * r, cy + Math.sin(t) * 270 * r, 10, 6); }
+      g.fillStyle = "#7a3a2c"; g.beginPath(); g.ellipse(cx, cy, 150, 92, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 60, 37, 0, 0, Math.PI * 2); g.fill();
+      for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; g.fillStyle = "#3a3e54"; g.beginPath(); g.ellipse(cx + Math.cos(t) * 486, cy + Math.sin(t) * 301, 9, 6, t, 0, Math.PI * 2); g.fill(); }
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
       this.rug = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ map: tx, transparent: true, alphaTest: 0.5 })); this.rug.rotation.x = -Math.PI / 2; this.rug.layers.set(NOINK); this.rug.visible = false; R.add(this.rug);
       // an oval: the canvas corners are cut by an alpha mask
