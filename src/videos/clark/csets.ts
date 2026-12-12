@@ -246,11 +246,11 @@ export function buildRoom(): RoomSet {
       rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.01, x - 0.1, COT.y + 0.15, z + W2 - 0.02), blanket);
       rb.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.03, x - 0.1, COT.y + 0.15, z - W2 - 0.01), blanket);
       rb.add(B(x + L - 0.5, COT.y + 0.1, z - 0.3, x + L - 0.08, COT.y + 0.22, z + 0.3), sheetM);
-      // (Clark fix 5) the patient's blanket drawn up over him to his chest, a white sheet turned down over its top edge;
+      // (Clark fix 5) the patient's blanket drawn up over him to his waist, a white sheet turned down over its top edge;
       // switched on per shot (st.inBed)
-      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x + 0.1, COT.y + 0.33, z + W2 + 0.02), blanket);
-        bbk.add(B(x + 0.02, COT.y + 0.325, z - W2 - 0.045, x + 0.13, COT.y + 0.35, z + W2 + 0.025), sheetM);
-        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x + 0.1, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
+      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x - 0.17, COT.y + 0.33, z + W2 + 0.02), blanket);
+        bbk.add(B(x - 0.25, COT.y + 0.325, z - W2 - 0.045, x - 0.14, COT.y + 0.35, z + W2 + 0.025), sheetM);
+        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x - 0.17, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
       // the fever chart pinned on the wall above the head of the cot, at head height
       onWall(R, chartTex(), CHART.x, CHART.y, CHART.w, CHART.h, "clChartW"); }
     rb.build(R, true); }
