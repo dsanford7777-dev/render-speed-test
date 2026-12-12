@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "CII72Dl3q48",
-    "action": "delete",
-    "title": "The Punt Worked. Then GPT Went 96 Yards. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
