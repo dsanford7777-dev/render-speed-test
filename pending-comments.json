@@ -187,5 +187,12 @@
     "release": "Draft-20261212-2302",
     "publishAt": "2026-12-21T16:00:00Z",
     "comment": "Which team would you have drafted first?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "aIHD4672-Cw",
+    "release": "DraftGrok-20261212-2240",
+    "publishAt": "2026-12-21T22:00:00Z",
+    "comment": "Would you have waited on defense?"
   }
 ]
