@@ -6,6 +6,7 @@ import type { PanelState } from "./cpaint";
 import { V3, FPS, St, Rm, BLK, FH, AM, OLD, OLDSIGN, PANEL, ROOM, DESK, TABLE, RACE } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 import { groupWords } from "../shared/capgroup";
+import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
@@ -600,7 +601,7 @@ const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st
   return { ...st, cam: { ...c, pos, look, fov: c.fov * (t.z ?? 1) }, likeOk: [...(st.likeOk ?? []), ...(t.like ?? [])] }; };
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = trim(SPECS[s.g](s, f), s.g), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
   return { ...st, likeOk: [...(st.likeOk ?? []), "the clerk's desk", "the table"], focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip, and inside the opening, the race, Tweed's shot and the hand-back at their new pictures */

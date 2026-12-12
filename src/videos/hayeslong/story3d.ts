@@ -5,6 +5,7 @@
 import { SPECS as FS, St3, Cam, ShotDef as FShot, V3, clamp01, smooth, move, orbit, kick, secs, U, P, add, run, field, kickUp, fans, otherStalls, IN, AIS, SC, V_RACE, leadAt, swayAt, finishAt, slidAt, Rider, HorseSt } from "../hayes/story";
 import { FPS, Tk, Wr, LANE, FENCES, LAST, POST, TURF, DIRT, STABLE_YARD } from "./place";
 import { ShotDef, wordAt } from "./timeline";
+import { SHAKE } from "../shared/shake";
 
 const T = (k: number) => Math.round(k * FPS);
 /** portrait -> landscape: keep roughly the portrait frame's width of view */
@@ -114,7 +115,7 @@ void clamp01; void U; void otherStalls; void AIS; void SC; void Tk; void LAST; v
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0026 * Math.min(d, 60);
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0026 * Math.min(d, 60);
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 const WHIP = new Set(["barn", "boss", "problem", "start", "jump", "finish", "judges", "doctor", "grave", "kissjump", "belmont2"]);
