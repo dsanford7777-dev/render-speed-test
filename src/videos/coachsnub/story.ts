@@ -6,6 +6,7 @@ import { FPS, BX, BZ, clamp01, smooth, mix, aside, beat, makeKit } from "../coac
 import type { V3, ShotDef, Cam, Person3, St3, X } from "../coach/fbkit";
 import { Town, TOWN, BoardSpec } from "./spaint";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
+import { SHAKE } from "../shared/shake";
 export type { V3, ShotDef, Cam, Person3, St3 };
 
 const A = (seg: number) => (seg === 0 ? 0 : Math.round(SEG_TIMES[seg][0] * FPS) - 2);
@@ -166,7 +167,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** every shot is hand-held: a slow sway on top of its move; a shot that names no board shows the one of its part */
 const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60);
   const early = true;
   const board = st.board ?? (st.town ? (early ? ob(st.town) : rb(st.town)) : early ? JOB5 : LIST11);
   return { ...st, board, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };

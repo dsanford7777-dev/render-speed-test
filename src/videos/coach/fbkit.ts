@@ -11,6 +11,7 @@ import type { Expr } from "../bridge/toon";
 import { FB, onField, fbGroundY, V3 } from "../shared/footballSet";
 import { PEOPLE } from "../shared/people";
 import type { Town, BoardSpec } from "./spaint";
+import { kickWave } from "../shared/shake";
 export type { V3 };
 export const FPS = 30;
 
@@ -64,7 +65,7 @@ export const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam
 };
 export const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const e = f - f0, s = kickWave(e, k), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const a = 0.012 * Math.max(1.2, Math.min(40, d));
   return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
 };
