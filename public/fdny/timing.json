@@ -1192,242 +1192,200 @@
    "id": 1,
    "g": "hook",
    "a": 0,
-   "b": 25,
+   "b": 84,
    "whip": false
   },
   {
    "id": 2,
-   "g": "legend",
-   "a": 25,
-   "b": 84,
-   "whip": true
-  },
-  {
-   "id": 3,
    "g": "nyfd",
    "a": 84,
-   "b": 125,
-   "whip": true
-  },
-  {
-   "id": 4,
-   "g": "whole",
-   "a": 125,
    "b": 159,
    "whip": true
   },
   {
-   "id": 5,
+   "id": 3,
    "g": "older",
    "a": 159,
-   "b": 203,
-   "whip": true
-  },
-  {
-   "id": 6,
-   "g": "half",
-   "a": 203,
    "b": 237,
    "whip": true
   },
   {
-   "id": 7,
+   "id": 4,
    "g": "wardens",
    "a": 237,
-   "b": 319,
+   "b": 315,
    "whip": true
   },
   {
-   "id": 8,
+   "id": 5,
    "g": "town",
-   "a": 319,
+   "a": 315,
    "b": 366,
    "whip": false
   },
   {
-   "id": 9,
+   "id": 6,
    "g": "york",
    "a": 366,
    "b": 432,
    "whip": false
   },
   {
-   "id": 10,
+   "id": 7,
    "g": "letters",
    "a": 432,
    "b": 489,
    "whip": true
   },
   {
-   "id": 11,
+   "id": 8,
    "g": "petition",
    "a": 489,
    "b": 555,
    "whip": true
   },
   {
-   "id": 12,
+   "id": 9,
    "g": "lawmakers",
    "a": 555,
    "b": 636,
    "whip": false
   },
   {
-   "id": 13,
+   "id": 10,
    "g": "name",
    "a": 636,
    "b": 704,
    "whip": false
   },
   {
-   "id": 14,
+   "id": 11,
    "g": "first",
    "a": 704,
    "b": 759,
    "whip": false
   },
   {
-   "id": 15,
+   "id": 12,
    "g": "worded",
    "a": 759,
    "b": 804,
    "whip": false
   },
   {
-   "id": 16,
+   "id": 13,
    "g": "race",
    "a": 804,
-   "b": 862,
-   "whip": true
-  },
-  {
-   "id": 17,
-   "g": "brawl",
-   "a": 862,
    "b": 894,
    "whip": true
   },
   {
-   "id": 18,
+   "id": 14,
    "g": "club",
    "a": 894,
    "b": 957,
    "whip": false
   },
   {
-   "id": 19,
+   "id": 15,
    "g": "tweed",
    "a": 957,
-   "b": 1008,
-   "whip": false
-  },
-  {
-   "id": 20,
-   "g": "six",
-   "a": 1008,
    "b": 1048,
    "whip": false
   },
   {
-   "id": 21,
+   "id": 16,
    "g": "state",
    "a": 1048,
    "b": 1139,
    "whip": true
   },
   {
-   "id": 22,
+   "id": 17,
    "g": "outin",
    "a": 1139,
    "b": 1187,
    "whip": false
   },
   {
-   "id": 23,
+   "id": 18,
    "g": "mfd",
    "a": 1187,
    "b": 1272,
    "whip": false
   },
   {
-   "id": 24,
+   "id": 19,
    "g": "metro",
    "a": 1272,
    "b": 1323,
    "whip": false
   },
   {
-   "id": 25,
+   "id": 20,
    "g": "five",
    "a": 1323,
    "b": 1388,
    "whip": false
   },
   {
-   "id": 26,
+   "id": 21,
    "g": "boss",
    "a": 1388,
    "b": 1464,
    "whip": false
   },
   {
-   "id": 27,
+   "id": 22,
    "g": "charter",
    "a": 1464,
    "b": 1531,
    "whip": false
   },
   {
-   "id": 28,
+   "id": 23,
    "g": "back",
    "a": 1531,
-   "b": 1571,
-   "whip": false
-  },
-  {
-   "id": 29,
-   "g": "oldname",
-   "a": 1571,
    "b": 1621,
    "whip": false
   },
   {
-   "id": 30,
+   "id": 24,
    "g": "scrape",
    "a": 1621,
    "b": 1678,
    "whip": true
   },
   {
-   "id": 31,
+   "id": 25,
    "g": "paint",
    "a": 1678,
    "b": 1763,
    "whip": false
   },
   {
-   "id": 32,
+   "id": 26,
    "g": "order",
    "a": 1763,
    "b": 1817,
    "whip": true
   },
   {
-   "id": 33,
+   "id": 27,
    "g": "legal",
    "a": 1817,
    "b": 1896,
    "whip": false
   },
   {
-   "id": 34,
+   "id": 28,
    "g": "oldfire",
    "a": 1896,
    "b": 1971,
    "whip": false
   },
   {
-   "id": 35,
+   "id": 29,
    "g": "end",
    "a": 1971,
    "b": 2126,
@@ -1440,7 +1398,7 @@
    "kind": "stamp",
    "text": "NYFD",
    "f0": 84,
-   "f1": 125
+   "f1": 159
   },
   {
    "key": "1648",
@@ -1454,7 +1412,7 @@
    "kind": "pill",
    "text": "PETER STUYVESANT",
    "f0": 267,
-   "f1": 319
+   "f1": 315
   },
   {
    "key": "1664",

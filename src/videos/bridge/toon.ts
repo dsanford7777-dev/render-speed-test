@@ -300,7 +300,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -330,6 +330,10 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   firm: { eye: ["dot", "dot"], brow: [0, 0], mouth: "frown" },
   // angry (a scuffle, nobody hurt): open eyes, brows hard down toward the nose, teeth clenched (fdny recheck 1: `set` read blank)
   angry: { eye: ["dot", "dot"], brow: [8, -4], mouth: "teeth" },
+  // a broad open-eyed laugh (fdny review 1: the closed-eye `grin` read as eyes shut on every laughing face)
+  beam: { eye: ["dot", "dot"], brow: [-3, -3], mouth: "grin" },
+  // sly and pleased with himself, eyes open (Boss Tweed): brows a little down at the middle, a sideways smirk
+  sly: { eye: ["dot", "dot"], brow: [2, -2], mouth: "smirk" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>

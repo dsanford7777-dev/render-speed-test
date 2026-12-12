@@ -7,8 +7,8 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, roofHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL, OLDSIGN } from "./place";
-import { rep, skyTex, SkyKind, signTex, windowTex, truckSideTex, truckFrontTex, panelTex, PanelState, dutchFrontTex, rowFrontTex, bayTex, tigerTex } from "./cpaint";
+import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL, OLDSIGN, RACE } from "./place";
+import { rep, skyTex, SkyKind, signTex, windowTex, truckSideTex, truckFrontTex, panelTex, PanelState, dutchFrontTex, rowFrontTex, bayTex, tigerTex, sixTex, smokeTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
@@ -107,7 +107,7 @@ export const buildTruck = () => {
 // box (the cistern) on four spoked wheels, a brass air chamber standing up from its middle, the long pump brakes along both
 // sides on their posts, the tongue forward. `drag` (its front end, local) is where the drag rope is tied on.
 export const PUMPER = { brakeY: 1.62, brakeZ: 0.78, drag: new THREE.Vector3(2.25, 0.62, 0) };
-export const buildPumper = (body: string, trim: string) => {
+export const buildPumper = (body: string, trim: string, six = false) => {
   const G = new THREE.Group(), rb = new Batch(), bodyM = M("fdPmp" + body, body), trimM = M("fdPmpT" + trim, trim), brass = M("fdBrass", "#d4a83e"), iron = M("fdIron", "#2a2a30"), wood = M("fdPmpW" + body, "#4a3020");
   rb.add(B(-1.15, 0.62, -0.45, 1.15, 1.35, 0.45), bodyM);
   rb.add(B(-1.18, 1.3, -0.48, 1.18, 1.38, 0.48), trimM);
@@ -124,7 +124,11 @@ export const buildPumper = (body: string, trim: string) => {
   for (const x of [-0.8, 0.8]) rb.add(B(x - 0.05, 0.45, -0.64, x + 0.05, 0.55, 0.64), iron);
   { const t = new THREE.CylinderGeometry(0.035, 0.04, 1.15, 8); t.rotateZ(Math.PI / 2); t.translate(1.7, 0.6, 0); rb.add(t, wood); }
   rb.add(new THREE.TorusGeometry(0.05, 0.015, 6, 12).rotateY(Math.PI / 2).translate(2.27, 0.6, 0), iron);
-  rb.build(G, true); G.traverse((o) => o.layers.set(NOINK));
+  rb.build(G, true);
+  // Engine Company 6's own: a round white plate with a black 6 on the front and on both sides of the cistern
+  if (six) { const pm = new THREE.MeshLambertMaterial({ map: sixTex() });
+    for (const [x, z, ry] of [[1.19, 0, Math.PI / 2], [0, 0.49, 0], [0, -0.49, Math.PI]] as [number, number, number][]) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.27, 32), pm); m.rotation.y = ry; m.position.set(x, 0.98, z); G.add(m); } }
+  G.traverse((o) => o.layers.set(NOINK));
   return G;
 };
 
@@ -178,7 +182,7 @@ export class Steamer {
 
 // =====================================================================================================================
 export type BlockKey = "today" | "amst" | "old";
-export type StreetSet = { group: THREE.Group; blocks: Record<BlockKey, THREE.Group>; amSign: THREE.Group; amOld: THREE.Group; amNew: THREE.Group; oldSign: THREE.Mesh };
+export type StreetSet = { group: THREE.Group; blocks: Record<BlockKey, THREE.Group>; amSign: THREE.Group; amOld: THREE.Group; amNew: THREE.Group; oldSign: THREE.Mesh; fire: THREE.Group };
 export function buildStreet(): StreetSet {
   const G = new THREE.Group();
   const blocks = { today: new THREE.Group(), amst: new THREE.Group(), old: new THREE.Group() } as Record<BlockKey, THREE.Group>;
@@ -196,10 +200,18 @@ export function buildStreet(): StreetSet {
     const brickT = lam("fdFhBrick", () => ({ map: rowFrontTex("fhT", FH.w, FH.h, "#8a3a2a", false) }));
     rb.add(B(ox - FH.w / 2, 0, z, ox + FH.w / 2, FH.h, z + 12), M("fdFhB", "#7a3426"));
     face(R, rowFrontTex("fhT", FH.w, FH.h, "#8a3a2a", false), ox, FH.h / 2, z - 0.02, FH.w, FH.h, "fdFhFace"); void brickT;
-    const bay = new THREE.Mesh(new THREE.PlaneGeometry(FH.doorW, FH.doorH), new THREE.MeshBasicMaterial({ map: bayTex() })); bay.rotation.y = Math.PI; bay.position.set(ox, FH.doorH / 2, z - 0.04); R.add(bay);
-    const stoneT = M("fdStoneT", "#d8ccb4");
-    rb.add(B(ox - FH.doorW / 2 - 0.4, FH.doorH, z - 0.25, ox + FH.doorW / 2 + 0.4, FH.doorH + 0.5, z), stoneT);
-    for (const s of [-1, 1]) rb.add(B(ox + s * (FH.doorW / 2), 0, z - 0.25, ox + s * (FH.doorW / 2 + 0.4), FH.doorH, z), stoneT);
+    // two engine bays side by side (fdny review 1: the hook's set must say firehouse): the one on screen left open on the lit
+    // bay, the other shut behind a red panelled door with a row of windows, each in a stone surround
+    const stoneT = M("fdStoneT", "#d8ccb4"), doorR = M("fdBayDoor", "#b81e22"), doorL = M("fdBayDoorL", "#8e1418"), doorW = M("fdBayWin", "#cfe0ea");
+    for (const bx0 of [2.75, -2.75]) {
+      if (bx0 > 0) { const bay = new THREE.Mesh(new THREE.PlaneGeometry(FH.doorW, FH.doorH), new THREE.MeshBasicMaterial({ map: bayTex() })); bay.rotation.y = Math.PI; bay.position.set(ox + bx0, FH.doorH / 2, z - 0.04); R.add(bay); }
+      else { rb.add(B(ox + bx0 - FH.doorW / 2, 0, z - 0.1, ox + bx0 + FH.doorW / 2, FH.doorH, z - 0.02), doorR);
+        for (let k = 1; k < 6; k++) rb.add(B(ox + bx0 - FH.doorW / 2, k * FH.doorH / 6 - 0.03, z - 0.13, ox + bx0 + FH.doorW / 2, k * FH.doorH / 6 + 0.03, z - 0.1), doorL);
+        for (let k = 0; k < 4; k++) { const wx = ox + bx0 - FH.doorW / 2 + 0.35 + k * (FH.doorW - 0.7) / 4; rb.add(B(wx + 0.08, FH.doorH * 0.58, z - 0.14, wx + (FH.doorW - 0.7) / 4 - 0.08, FH.doorH * 0.58 + 0.5, z - 0.11), doorW); } }
+      rb.add(B(ox + bx0 - FH.doorW / 2 - 0.35, FH.doorH, z - 0.25, ox + bx0 + FH.doorW / 2 + 0.35, FH.doorH + 0.5, z), stoneT);
+      for (const s of [-1, 1]) rb.add(B(ox + bx0 + s * (FH.doorW / 2), 0, z - 0.25, ox + bx0 + s * (FH.doorW / 2 + 0.35), FH.doorH, z), stoneT); }
+    // a red lamp over each bay
+    for (const bx0 of [2.75, -2.75]) rb.add(new THREE.SphereGeometry(0.22, 14, 10).translate(ox + bx0, FH.doorH + 0.85, z - 0.3), M("fdBayLamp", "#e02a2a"));
     rb.add(B(ox - FH.w / 2 - 0.3, FH.h, z - 0.5, ox + FH.w / 2 + 0.3, FH.h + 0.6, z + 12), stoneT);
     // the neighbours: taller brick rows, set back a little, with shopfronts
     for (const [x0, x1, hh, col] of [[-60, -FH.w / 2, 18, "#9a5a3e"], [FH.w / 2, 60, 22, "#7e4a3a"]] as [number, number, number, string][]) {
@@ -241,7 +253,7 @@ export function buildStreet(): StreetSet {
     rb.build(R, true); R.traverse((o) => o.layers.set(NOINK));
     // the name board on its post (switchable: the old NEW AMSTERDAM board up; or lying on the ground, the NEW YORK board held up)
     { const sb = new Batch(), post = lam("fdPost", () => ({ map: rep(planksHD(), 0.3, 1), color: "#6a4a30" }));
-      sb.add(B(-0.07, 0, -0.07, 0.07, 1.7, 0.07), post); sb.build(amSign, true);
+      sb.add(B(-0.08, 0, -0.08, 0.08, AM.boardY + AM.boardH / 2 + 0.12, 0.08), post); sb.build(amSign, true);
       amSign.position.set(ox + AM.postX, 0, AM.postZ); R.add(amSign);
       const mk = (t: string) => { const m = new THREE.Mesh(new THREE.BoxGeometry(AM.boardW, AM.boardH, 0.04), [M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), M("fdBdE", "#5a3a22"), new THREE.MeshLambertMaterial({ map: signTex(t, "", "#efe2c2", "#2a1f16", 1536, 430) }), new THREE.MeshLambertMaterial({ map: signTex(t, "", "#efe2c2", "#2a1f16", 1536, 430) })]); m.rotation.y = Math.PI; return m; };
       const o = mk("NEW AMSTERDAM"); amOld.add(o); const n2 = mk("NEW YORK"); amNew.add(n2);
@@ -249,24 +261,38 @@ export function buildStreet(): StreetSet {
       for (const g of [amSign, amOld, amNew]) g.traverse((c) => c.layers.set(NOINK)); } }
 
   // ---- OLD: a New York street of the 1850s-1870: brick row fronts with shops, the firehouse with its arched door, cobbles ----
-  let oldSign: THREE.Mesh;
+  let oldSign: THREE.Mesh; const fire = new THREE.Group();
   { const R = blocks.old, ox = BLK.OLD, rb = new Batch(), z = OLD.z;
     skyCyl(R, "old", "#6a8eb8", ox, 0, 300, 240, -20);
     plane(R, ox - 280, ox + 280, -280, z - 3.2, groundMat("fdSetts", "#8e8478", true));
     plane(R, ox - 280, ox + 280, z - 3.2, 280, groundMat("fdWalk", "#b0a898", false), 0.006);
     rb.add(B(ox - 280, 0, z - 3.3, ox + 280, 0.05, z - 3.1), M("fdKerbO", "#a8a294"));
     const hw = OLD.houseW, hh = OLD.houseH;
-    // the firehouse: brick, a stone arch round the tall door, the company's board above it, windows on the floor above
-    rb.add(B(ox - hw / 2, 0, z, ox + hw / 2, hh, z + 14), M("fdOfB", "#8a4030"));
-    face(R, rowFrontTex("ofh", hw, hh, "#8a4030", false), ox, hh / 2, z - 0.02, hw, hh, "fdOfF");
-    { const dw = OLD.doorW, dh = OLD.doorH, ar = dw / 2, stoneO = M("fdStoneO", "#d4c6aa");
-      const bay = new THREE.Mesh(new THREE.PlaneGeometry(dw, dh + ar), new THREE.MeshBasicMaterial({ map: bayTex() })); bay.rotation.y = Math.PI; bay.position.set(ox, (dh + ar) / 2, z - 0.05); R.add(bay);
-      // the wall above the door around the arch's head (the face texture is under it): stone voussoirs as a half ring
+    // the firehouse: brick, a stone arch round the tall door, the company's board above the arch, windows on the floor above.
+    // The door opens into a lit engine bay (fdny review 1: the black opening read as a black hole behind every head): a
+    // whitewashed back wall and sides, a plank floor, and Engine Company 6's own hand-pumper standing in it, nose out, its 6 on the
+    // front
+    { const dw = OLD.doorW, dh = OLD.doorH, ar = dw / 2, D = OLD.bayD, stoneO = M("fdStoneO", "#d4c6aa"), brickO = M("fdOfB", "#8a4030");
+      // the brick body round the bay: left, right, over the arch, and behind the bay
+      rb.add(B(ox - hw / 2, 0, z, ox - ar, hh, z + 14), brickO); rb.add(B(ox + ar, 0, z, ox + hw / 2, hh, z + 14), brickO);
+      rb.add(B(ox - ar, dh + ar, z, ox + ar, hh, z + 14), brickO); rb.add(B(ox - ar, 0, z + D, ox + ar, dh + ar, z + 14), brickO);
+      // the painted front with the arched door cut out of it
+      const sh = new THREE.Shape(); sh.moveTo(-hw / 2, 0); sh.lineTo(hw / 2, 0); sh.lineTo(hw / 2, hh); sh.lineTo(-hw / 2, hh); sh.closePath();
+      const hole = new THREE.Path(); hole.moveTo(-ar, 0); hole.lineTo(ar, 0); hole.lineTo(ar, dh); hole.absarc(0, dh, ar, 0, Math.PI, false); hole.lineTo(-ar, 0); sh.holes.push(hole);
+      const fg = new THREE.ShapeGeometry(sh, 24), pos = fg.attributes.position, uv = fg.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + hw / 2) / hw, pos.getY(i) / hh);
+      const fm = new THREE.Mesh(fg, lam("fdOfF", () => ({ map: rowFrontTex("ofh", hw, hh, "#8a4030", false) }))); fm.rotation.y = Math.PI; fm.position.set(ox, 0, z - 0.02); R.add(fm);
+      // the bay's lining: lamp-lit whitewash (unlit materials, so the building's shadow does not black it out), darker up high
+      const bayM = new THREE.MeshBasicMaterial({ map: bayTex() }), sideM = new THREE.MeshBasicMaterial({ color: "#b8a68a" }), ceilM = new THREE.MeshBasicMaterial({ color: "#5a4a3a" }), floorM = new THREE.MeshBasicMaterial({ map: rep(planksHD(), 2, 2), color: "#8a7458" });
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(dw, dh + ar), bayM); back.rotation.y = Math.PI; back.position.set(ox, (dh + ar) / 2, z + D - 0.01); R.add(back);
+      for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(D, dh + ar), sideM); w.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; w.position.set(ox + s * (ar - 0.01), (dh + ar) / 2, z + D / 2); R.add(w); }
+      { const c = new THREE.Mesh(new THREE.PlaneGeometry(dw, D), ceilM); c.rotation.x = Math.PI / 2; c.position.set(ox, dh + ar - 0.01, z + D / 2); R.add(c); }
+      { const fl = new THREE.Mesh(new THREE.PlaneGeometry(dw, D), floorM); fl.rotation.x = -Math.PI / 2; fl.position.set(ox, 0.012, z + D / 2); R.add(fl); }
+      // the company's engine, nose out
+      { const pm = buildPumper("#c02a2a", "#e8c040", true); pm.position.set(ox, 0, z + D / 2 + 0.35); pm.rotation.y = Math.PI / 2; pm.traverse((o) => { o.receiveShadow = false; o.castShadow = false; }); R.add(pm); }
+      // a stone ring round the arch's head and stone jambs
       const ring = new THREE.TorusGeometry(ar + 0.2, 0.22, 8, 24, Math.PI); ring.scale(1, 1, 1.2); ring.translate(ox, dh, z - 0.18); rb.add(ring, stoneO);
-      for (const s of [-1, 1]) rb.add(B(ox + s * ar, 0, z - 0.3, ox + s * (ar + 0.42), dh, z), stoneO);
-      // the corners of the opening above the arch, filled in brick (the bay plane is square)
-      const fill = new THREE.Shape(); fill.moveTo(-ar, dh); fill.absarc(0, dh, ar, Math.PI, 0, true); fill.lineTo(ar, dh + ar); fill.lineTo(-ar, dh + ar); fill.closePath();
-      const fg = new THREE.ShapeGeometry(fill); fg.rotateY(Math.PI); fg.translate(ox, 0, z - 0.06); rb.add(fg, M("fdOfB", "#8a4030")); }
+      for (const s of [-1, 1]) rb.add(B(ox + s * ar, 0, z - 0.3, ox + s * (ar + 0.42), dh, z), stoneO); }
     oldSign = new THREE.Mesh(new THREE.PlaneGeometry(OLDSIGN.w, OLDSIGN.h), new THREE.MeshLambertMaterial({ map: signTex("ENGINE COMPANY 6", "", "#1e2a22", "#e8c860", 1536, 430) }));
     oldSign.rotation.y = Math.PI; oldSign.position.set(ox + OLDSIGN.x, OLDSIGN.y, z - 0.03); R.add(oldSign);
     // its frame: a dark wooden rim round the board (a child, so it comes and goes with the board)
@@ -275,15 +301,21 @@ export function buildStreet(): StreetSet {
     const row: [number, number, number, string][] = [[-70, -38, 14, "#9a5a42"], [-38, -18, 16, "#7a4636"], [-18, -hw / 2, 13, "#a0644a"], [hw / 2, 20, 15, "#8a5040"], [20, 42, 13, "#9c6248"], [42, 70, 16, "#7e4838"]];
     for (const [x0, x1, h2, col] of row) { rb.add(B(ox + x0, 0, z + 0.4, ox + x1, h2, z + 14), M("fdRw" + col, col));
       face(R, rowFrontTex("rw" + col + x0, x1 - x0, h2, col, true), ox + (x0 + x1) / 2, h2 / 2, z + 0.38, x1 - x0, h2, "fdRwF" + col + x0); }
+    // a fire in the row down the street the companies race along: flames out of its upper windows and over its cornice, a
+    // column of grey smoke rising up its front (soft cards facing the street, no ink); low enough to be seen over the runners
+    { const F = fire; R.add(F); const fx = ox + RACE.smokeX, fz = z + 0.2, sm = new THREE.MeshBasicMaterial({ map: smokeTex(), transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }), fl = new THREE.MeshBasicMaterial({ color: "#ff8a2a" }), fl2 = new THREE.MeshBasicMaterial({ color: "#ffd24a" });
+      for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), fl); w.rotation.y = Math.PI; w.position.set(fx - 3.6 + k * 2.4, 8.6 + (k % 2) * 0.3, fz + 0.1); F.add(w); }
+      for (let k = 0; k < 9; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.7 + (k % 3) * 0.3, 2.2 + (k % 2) * 1.4, 8), k % 2 ? fl2 : fl); c.position.set(fx - 4.8 + k * 1.2, k % 3 === 1 ? 10.4 : 9.6 + (k % 2) * 0.8, fz); F.add(c); }
+      for (let k = 0; k < 9; k++) { const sz = 5 + k * 2.0, q = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), sm); q.rotation.y = Math.PI; q.position.set(fx + k * 1.1 + Math.sin(k * 1.7) * 1.2, 11.5 + k * 3.0, fz - 0.3 - k * 0.05); q.renderOrder = 1; F.add(q); } }
     // gas lamps along the kerb
     for (const lx of [-16, 16, -40, 40]) { rb.add(at(cyl(0.06, 0.09, 3.6, 10), ox + lx, 1.8, z - 3.6), iron); rb.add(B(ox + lx - 0.22, 3.6, z - 3.82, ox + lx + 0.22, 4.1, z - 3.38), M("fdGasG", "#f2e6c0")); rb.add(new THREE.ConeGeometry(0.3, 0.25, 4).rotateY(Math.PI / 4).translate(ox + lx, 4.22, z - 3.6), iron); }
     rb.build(R, true); R.traverse((o) => o.layers.set(NOINK)); }
-  return { group: G, blocks, amSign, amOld, amNew, oldSign };
+  return { group: G, blocks, amSign, amOld, amNew, oldSign, fire };
 }
 
 // =====================================================================================================================
 export type RoomKind = "leg" | "club";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; table: THREE.Group; win: THREE.PointLight; lamp: THREE.PointLight };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
   const dress = { leg: new THREE.Group(), club: new THREE.Group() } as Record<RoomKind, THREE.Group>;
@@ -300,20 +332,23 @@ export function buildRoom(): RoomSet {
     rb.add(B(ox + DESK.x - DESK.w / 2, 0, DESK.z - DESK.d / 2, ox + DESK.x + DESK.w / 2, DESK.y, DESK.z + DESK.d / 2), oak);
     rb.add(B(ox + DESK.x - DESK.w / 2 - 0.04, DESK.y, DESK.z - DESK.d / 2 - 0.04, ox + DESK.x + DESK.w / 2 + 0.04, DESK.y + 0.05, DESK.z + DESK.d / 2 + 0.04), darkOak);
     // an inkwell and a few papers on the desk
-    rb.add(at(cyl(0.05, 0.06, 0.08, 12), ox + DESK.x + 0.97, DESK.y + 0.09, DESK.z + 0.12), M("fdInk", "#1e1e24"));
-    rb.add(B(ox + DESK.x - 0.6, DESK.y + 0.05, DESK.z - 0.18, ox + DESK.x - 0.3, DESK.y + 0.056, DESK.z + 0.2), M("fdSheet", "#f2ead6"));
+    // (no inkwell or loose sheet on it: the inkwell read as a black blob, the sheet as a white bar from a lawmaker's side, fdny review 1)
     for (const wx of [-2.9, 2.9]) windowAt(R, rb, wx);
     rb.build(R, true); }
   // ---- Tammany Hall's clubroom: deep green walls, a table, the tiger over the mantel ----
+  const table = new THREE.Group(); dress.club.add(table);
   { const R = dress.club, rb = new Batch(); walls(rb, M("fdClWall", "#3e5a44"), M("fdClCeil", "#e4dcc8"));
-    rb.add(B(ox + TABLE.x - TABLE.w / 2, TABLE.y - 0.05, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y, TABLE.z + TABLE.d / 2), oak);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) rb.add(B(ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) - 0.04, 0, TABLE.z + sz * (TABLE.d / 2 - 0.08) - 0.04, ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) + 0.04, TABLE.y - 0.05, TABLE.z + sz * (TABLE.d / 2 - 0.08) + 0.04), darkOak);
+    // the table and what lies on it are their own group, so a shot can leave them out (fdny review 1: cut at the frame's edge)
+    const tb = new Batch();
+    tb.add(B(ox + TABLE.x - TABLE.w / 2, TABLE.y - 0.05, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y, TABLE.z + TABLE.d / 2), oak);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) tb.add(B(ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) - 0.04, 0, TABLE.z + sz * (TABLE.d / 2 - 0.08) - 0.04, ox + TABLE.x + sx * (TABLE.w / 2 - 0.08) + 0.04, TABLE.y - 0.05, TABLE.z + sz * (TABLE.d / 2 - 0.08) + 0.04), darkOak);
     // on the table: pewter mugs with handles, a spread of playing cards, a stack of papers (all lying on its top)
     { const pew = M("fdPewter", "#a8aab0"), card = M("fdCard", "#f4f0e6"), cardB = M("fdCardB", "#b82a2a"), pap = M("fdPapers", "#ece4cc"), ty = TABLE.y;
-      for (const [mx, mz] of [[-0.62, -0.18], [0.55, 0.22], [-0.1, 0.3]] as [number, number][]) { rb.add(at(cyl(0.05, 0.055, 0.13, 14), ox + TABLE.x + mx, ty + 0.065, TABLE.z + mz), pew);
-        rb.add(new THREE.TorusGeometry(0.035, 0.01, 6, 12).translate(ox + TABLE.x + mx + 0.06, ty + 0.07, TABLE.z + mz), pew); }
-      for (let k = 0; k < 6; k++) { const g = new THREE.BoxGeometry(0.063, 0.004, 0.088); g.rotateY(0.5 * k - 1.2); g.translate(ox + TABLE.x - 0.3 + 0.09 * k, ty + 0.003 + 0.001 * k, TABLE.z - 0.05 + 0.03 * Math.sin(k)); rb.add(g, k % 3 ? card : cardB); }
-      for (let k = 0; k < 5; k++) { const g = new THREE.BoxGeometry(0.22, 0.006, 0.28); g.rotateY(0.06 * k - 0.1); g.translate(ox + TABLE.x + 0.32, ty + 0.004 + 0.007 * k, TABLE.z - 0.15); rb.add(g, pap); } }
+      for (const [mx, mz] of [[-0.62, -0.18], [0.55, 0.22], [-0.1, 0.3]] as [number, number][]) { tb.add(at(cyl(0.05, 0.055, 0.13, 14), ox + TABLE.x + mx, ty + 0.065, TABLE.z + mz), pew);
+        tb.add(new THREE.TorusGeometry(0.035, 0.01, 6, 12).translate(ox + TABLE.x + mx + 0.06, ty + 0.07, TABLE.z + mz), pew); }
+      for (let k = 0; k < 6; k++) { const g = new THREE.BoxGeometry(0.063, 0.004, 0.088); g.rotateY(0.5 * k - 1.2); g.translate(ox + TABLE.x - 0.3 + 0.09 * k, ty + 0.003 + 0.001 * k, TABLE.z - 0.05 + 0.03 * Math.sin(k)); tb.add(g, k % 3 ? card : cardB); }
+      for (let k = 0; k < 5; k++) { const g = new THREE.BoxGeometry(0.22, 0.006, 0.28); g.rotateY(0.06 * k - 0.1); g.translate(ox + TABLE.x + 0.32, ty + 0.004 + 0.007 * k, TABLE.z - 0.15); tb.add(g, pap); } }
+    tb.build(table, true);
     // the fireplace and the tiger in its frame above it
     rb.add(B(ox + 2.2, 0, z1 - 0.3, ox + 3.6, 1.25, z1), M("fdMantel", "#e4dcc8")); rb.add(B(ox + 2.5, 0, z1 - 0.32, ox + 3.3, 0.9, z1 - 0.28), M("fdHearth", "#2a2220"));
     { const t = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("fdTigerM", () => ({ map: tigerTex() }))); t.rotation.y = Math.PI; t.position.set(ox + 2.9, 1.95, z1 - 0.03); R.add(t); }
@@ -322,5 +357,5 @@ export function buildRoom(): RoomSet {
   G.traverse((o) => o.layers.set(NOINK));
   const win = new THREE.PointLight("#fff2dc", 7, 12, 1.6); win.position.set(ox - 1.5, 2.6, z1 - 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0b0", 4, 9, 1.6); lamp.position.set(ox + 1.2, 2.9, z0 + 2.0); G.add(lamp);
-  return { group: G, dress, win, lamp };
+  return { group: G, dress, table, win, lamp };
 }
