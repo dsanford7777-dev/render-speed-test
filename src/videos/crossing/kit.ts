@@ -7,6 +7,7 @@ import { V3, FPS, RW, SHORE, ROAD_Z, TOWN_X0, POST_X, TABLE, CAMP, DECK_Y, groun
 import type { Town } from "./spaint";
 import { clamp01, smooth, expo, L3, full, mix, move, snap, kick, P, add, head, clock } from "../truce/kit";
 import type { Cam, Shot, ShotDef, Word, Person3, Puff } from "../truce/kit";
+import { SHAKE } from "../shared/shake";
 export { clamp01, smooth, expo, L3, full, mix, move, snap, kick, P, add, head, clock };
 export type { V3, Cam, Shot, ShotDef, Word, Person3, Puff, Town };
 
@@ -157,7 +158,7 @@ export const makeFilm = (d: { cuts: [string, number][]; specs: Record<string, Sp
   const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
   const swayed = (s: ShotDef, f: number): St3 => {
     const st = d.specs[s.g](s, f), c = st.cam;
-    const dd = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(dd, 60);
+    const dd = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(dd, 60);
     return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
   };
   const gapOf = (s: ShotDef) => { const a = swayed(SHOTS[s.id - 2], s.a - 1).cam.pos, b = swayed(s, s.a).cam.pos; return Math.hypot(a[0] - b[0], a[2] - b[2]); };
