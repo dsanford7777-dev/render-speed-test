@@ -3,7 +3,7 @@
 // mostly sit on the -z side looking toward +z (world +x is screen LEFT). Yerkes is never shown dead or ill: his death is the
 // hotel's front at night with its doorman, solemn, and the empty unfinished platform.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, St, Rm, Tb, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, HOTEL, TERRACE, SCAR } from "./place";
+import { V3, FPS, SET, St, Rm, Tb, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE, SCAR } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
 export type { V3 };
 
@@ -36,7 +36,7 @@ const CUTS: [string, number][] = [
 ];
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx). Every cut is snapped onto the
  *  nearest one, so no caption is ever carried across a cut onto the next picture (Lake Mead review) */
-const GROUP_STARTS = (() => { const out: number[] = []; let cur: { w: string; s: number; seg: number }[] = [];
+export const GROUP_STARTS = (() => { const out: number[] = []; let cur: { w: string; s: number; seg: number }[] = [];
   const flush = () => { if (cur.length) out.push(Math.ceil(cur[0].s * FPS)); cur = []; };
   for (const w of words()) { const len = cur.reduce((n, x) => n + x.w.length + 1, 0) + w.w.length;
     if (cur.length && (cur.length >= 3 || len > 16 || cur[0].seg !== w.seg)) flush(); cur.push(w); if (/[.,?!:]$|\.\.\.$/.test(w.w)) flush(); }
@@ -45,6 +45,10 @@ const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.a
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 const SH = (g: string) => SHOTS.find((x) => x.g === g)!;
+/** a shot split into pictures at caption-group starts inside it (Clark fix 5: a new setup about every 1.5 s where the 45-frame
+ *  minimum would not allow a real cut). Returns the picture's index and a sub-shot spanning it; raw = the frames as given */
+const beat = (s: { a: number; b: number }, f: number, at: number[], raw = false): [number, ShotDef] => { const cuts = [s.a, ...at.map((w) => raw ? w : GROUP_STARTS.reduce((b, g) => (Math.abs(g - w) < Math.abs(b - w) ? g : b))), s.b];
+  let i = 0; while (i < cuts.length - 2 && f >= cuts[i + 1]) i++; return [i, { ...(s as ShotDef), a: cuts[i], b: cuts[i + 1] }]; };
 
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?: number; facing?: -1 | 0 | 1; wave?: number; low?: boolean; extra?: boolean;
@@ -137,6 +141,10 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 
 /** the opening's three pictures (whips at the caption-group starts 44 and 105) */
 const HOOK_WHIPS = [44, 105];
+const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
+const CT = { x: -0.45, y: 1.75, z: -1.9, lx: -0.3, ly: 1.45, fov: 48, x2: -1.05, y2: 1.45, z2: -1.0, lx2: -0.2, ly2: 1.38, fov2: 44 };
+const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 0.95, lz: 3.6, ly: 1.3, fov: 52 };
+const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.85, rz: 35.5, cx: 1.6, cz: 28.6, lx: 1.2, lz: 34, cy: 1.45, ly: 1.32, fov: 50 };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Three of London's Tube lines / were financed by an American who'd done time / in a Philadelphia prison.
@@ -144,26 +152,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the round vault, the train standing in, two passengers above the captions; B: Yerkes, the American, in his top hat, a
   // bundle of money in his hands ("financed"); C: him in his cell: the barred door, the barred window, the iron bed whole
   hook: (s, f) => {
-    if (f < HOOK_WHIPS[0]) { const P1 = Pf(1.1, 33.0), P2 = Pf(1.9, 33.8);
-      const cam = move({ pos: Pf(1.75, 21.6), look: Pf(0.7, 34) }, { pos: Pf(1.65, 22.0), look: Pf(0.65, 34) }, f, 0, 43);
-      const c2: Cam = { pos: add(cam.pos, 0, 1.45, 0), look: add(cam.look, 0, 1.95, 0), fov: 52, roll: 0 };
-      return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
-        subjects: [["the roundel", Tb(STA.x + STA.edge + 1.05, 3.85, 31.5), 0.3], ["the train", Tb(STA.x + 0.32, 2.0, 40), 0.6], ["a passenger", head(P1), 0.25]] }; }
+    // (fix 3: the passengers were 16 % tall over a bare platform floor) the camera close in front of the two passengers, their
+    // feet near the frame's foot, the roundel hung over and behind them, the train beside them
+    if (f < HOOK_WHIPS[0]) { const P1 = Pf(HK.p1x, HK.p1z), P2 = Pf(HK.p2x, HK.p2z), RN = Tb(STA.x + STA.edge + HK.rx, HK.ry, HK.rz);
+      const cam = move({ pos: Pf(HK.cx, HK.cz), look: Pf(HK.lx, HK.lz) }, { pos: Pf(HK.cx - 0.1, HK.cz + 0.3), look: Pf(HK.lx - 0.05, HK.lz) }, f, 0, 43);
+      const c2: Cam = { pos: add(cam.pos, 0, HK.cy, 0), look: add(cam.look, 0, HK.ly, 0), fov: HK.fov, roll: 0 };
+      return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: RN, people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
+        subjects: [["the roundel", RN, 0.3], ["the train", Tb(STA.x + 0.32, 2.0, HK.p1z + 3), 0.6], ["a passenger", head(P1), 0.25]] }; }
     if (f < HOOK_WHIPS[1]) { const C = Qy(-2.0, 3.2);
       const cam = move({ pos: add(C, 0.3, 1.5, -3.3), look: add(C, 0.1, 1.2, 0), fov: 46 }, { pos: add(C, -0.1, 1.5, -3.3), look: add(C, 0.0, 1.2, 0), fov: 46 }, f, 44, 104);
       const H = held(cam, C, "money", 1.08);
       return { light: "philly", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI, hw: H.hw })], cards: [H.card], grips: H.grips,
         subjects: [["Yerkes", head(C), 0.25], ["the money", H.card.p, 0.05]] }; }
     const C = Rm(CELLBED.x - 0.15, CELLBED.y + 0.08, CELLBED.z - CELLBED.w / 2 - 0.02);
-    const cam = move({ pos: Rm(0.42, 1.5, -3.8), look: Rm(0.36, 1.2, 3.6), fov: 52 }, { pos: Rm(0.3, 1.5, -3.8), look: Rm(0.3, 1.2, 3.6), fov: 52 }, f, 105, s.b);
+    // (fix 3: bare cell floor filled the bottom 30 %) closer, a little higher, aimed lower: the iron bed's legs at the frame's foot
+    const cam = move({ pos: Rm(HC.x + 0.06, HC.y, HC.z), look: Rm(HC.lx, HC.ly, HC.lz), fov: HC.fov }, { pos: Rm(HC.x - 0.06, HC.y, HC.z), look: Rm(HC.lx - 0.04, HC.ly, HC.lz), fov: HC.fov }, f, 105, s.b);
     return { light: "cell", dof: 0.12, focus: add(C, 0, 0.9, 0), cam, people: [P("convict", C, "nervous", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI })],
-      subjects: [["Yerkes", add(C, 0, 0.9, 0), 0.25], ["the barred door", Rm(CELL_DOOR.x, 1.2, ROOM.z1 - 0.05), 0.2]],
+      subjects: [["Yerkes", add(C, 0, 0.9, 0), 0.25], ["the barred window", Rm(CELL_WIN.x, CELL_WIN.y, ROOM.z1 - 0.05), 0.2]],
       wholes: [["the cell bed", Rm(CELLBED.x - CELLBED.l / 2, 0, CELLBED.z - CELLBED.w / 2), Rm(CELLBED.x + CELLBED.l / 2, CELLBED.y + 0.4, CELLBED.z + CELLBED.w / 2)],
         ["the barred door", Rm(CELL_DOOR.x - CELL_DOOR.w / 2 - 0.1, 0, ROOM.z1 - 0.1), Rm(CELL_DOOR.x + CELL_DOOR.w / 2 + 0.1, CELL_DOOR.h + 0.1, ROOM.z1)]] };
   },
   // His name was Charles Tyson Yerkes.: by the Thames, front on, a calm sure face, the top hat; a slow slide
-  name: (s, f) => { const C = Lt(-6, 1.6);
-    const cam = slide(s, f, add(C, 0.1, 1.5, -3.6), add(C, 0.0, 1.38, 0.5), 0.5, 46);
+  // (fix 3: one setup held 2.4 s) a second picture at "Yerkes.": closer, from his left-front quarter and a little lower
+  name: (s, f) => { const C = Lt(-6, 1.6), [i, ss] = beat(s, f, [Wc(1, "yerkes")]);
+    const cam = i === 0 ? slide(ss, f, add(C, 0.1, 1.5, -3.6), add(C, 0.0, 1.38, 0.5), 0.5, 46) : slide(ss, f, add(C, 1.6, 1.15, -3.0), add(C, 0.05, 1.45, 0.3), 0.2, 46);
     return { light: "london", dof: 0.25, focus: head(C), cam, people: [P("yerkes", C, "smile", 0, { heading: PI })], subjects: [["Yerkes", head(C), 0.25]] }; },
   // In 1871, he was a Philadelphia broker: the broker's office (its sign), Yerkes holding up a city bond (front, eye level)
   broker: (s, f) => { const C = Rm(-0.4, 0, 1.8);
@@ -173,9 +185,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       roomSign: ROOMSIGN("BANKER & BROKER", "PHILADELPHIA", 0.55, 2.55, 1.4), subjects: [["Yerkes", head(C), 0.25], ["the bond", H.card.p, 0.05]] }; },
   // ...broker selling the city's bonds.: (Yerkes review 1, faults 4, 5) a wide two-shot from high: he hands a bond to a client,
   // both men's hands on it; no window
-  sell: (s, f) => { const Y = Rm(-0.2, 0, 1.9), Cl = Rm(0.9, 0, 2.0);
-    const cam = slide(s, f, Rm(0.2, 2.75, -2.9), Rm(0.2, 0.95, 2.0), 0.1, 50);
-    const S2 = swap(cam, Y, Cl, "bond", 1.12, 0.9);
+  // (fix 3: 35 % figures over bare floorboards, one setup 2 s) closer and lower, their feet near the frame's foot; a second
+  // picture at "bonds.": the bond between their hands from the client's side
+  sell: (s, f) => { const Y = Rm(-0.05, 0, 1.9), Cl = Rm(0.88, 0, 2.0), [i, ss] = beat(s, f, [Wc(2, "bonds")]);
+    const cam = i === 0 ? slide(ss, f, Rm(SL.x, SL.y, SL.z), Rm(0.42, SL.ly, 2.0), 0.1, 50) : slide(ss, f, Rm(SL.x2, SL.y2, SL.z2), Rm(0.3, SL.ly2, 2.0), 0.1, 46);
+    const S2 = swap(cam, Y, Cl, "bond", 1.2, 0.9);
     return { light: "broker", dof: 0.15, focus: head(L3(Y, Cl, 0.5)), cam, people: [P("yerkes", Y, "smile", -0.4, { hw: [S2.a], heading: PI }), P("client", Cl, "smile", 0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
       subjects: [["Yerkes", head(Y), 0.25], ["the buyer", head(Cl), 0.25], ["the bond", S2.card.p, 0.05]] }; },
   // Then the Great Chicago Fire set off a panic,: (faults 4, 24) low and from the left, closer: the clerk holds up the evening
@@ -183,24 +197,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   fire: (s, f) => { const K = Rm(-0.15, 0, 1.75), Y = Rm(-0.88, 0, 2.05);
     // (recheck 2, fault 24: the caption ran across the paper's foot) the camera tilts down a little so the whole paper sits above
     // the caption band
-    const cam = slide(s, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48);
+    // (fix 3: one setup 2.3 s) a second picture at "off a panic": from the other side, closer on the two worried faces and the paper
+    const [i, ss] = beat(s, f, [Wc(3, "off")]);
+    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.7, 1.45, -0.9), Rm(-0.3, 1.12, 1.9), 0.1, 46);
     const H = held(cam, K, "news", 1.05);
     return { light: "broker", dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },
   // ...and he couldn't pay the city what he owed.: (faults 4, 5) the reverse angle, from high: the city's treasury man holds the
   // ledger out to him; Yerkes, empty-handed, worried
   owe: (s, f) => { const O = Rm(0.95, 0, 0.55), Y = Rm(0.25, 0, 0.45);
-    const cam = slide(s, f, Rm(0.62, 2.45, 3.75), Rm(0.64, 0.55, -1.2), 0.08, 58);
-    const H = held(cam, O, "ledger", 1.02);
+    const cam = slide(s, f, Rm(0.62, 1.5, 3.85), Rm(0.67, 0.82, -1.2), 0.08, 48);  // (fix 3) aimed higher: their feet near the frame's foot
+    const H = held(cam, O, "ledger", 1.0, 0.85);
     return { light: "broker", dof: 0.15, focus: head(Y), cam, people: [P("official", O, "firm", 0.3, { hw: H.hw, heading: 0 }), P("yerkes", Y, "nervous", -0.5, { heading: 0 })], cards: [H.card], grips: H.grips,
       subjects: [["the treasury man", head(O), 0.25], ["Yerkes", head(Y), 0.25], ["the ledger", H.card.p, 0.05]] }; },
   // He was convicted of larceny and sentenced to 33: (fault 6) the judge stands behind his bench (its front hides his legs),
   // both hands on the sentence's edges; the COURT sign well clear of his head; Yerkes before the bench, worried
-  court: (s, f) => { const J = Rm(0.15, 0.45, BENCH.z + 0.55), Y = Rm(-0.5, 0, 2.0);
-    const cam = slide(s, f, Rm(-0.3, 1.75, -2.3), Rm(-0.1, 1.62, 2.4), 0.12, 58);
+  court: (s, f) => { const J = Rm(0.15, 0.45, BENCH.z + 0.55), Y = Rm(-0.45, 0, 2.15);
+    // (fix 3: the judge read small, one setup 2.2 s) closer; a second picture at "sentenced": the judge alone, close, reading it
+    const [i, ss] = beat(s, f, [Wc(4, "sentenced")]);
+    const cam = i === 0 ? slide(ss, f, Rm(CT.x, CT.y, CT.z), Rm(CT.lx, CT.ly, 2.6), 0.12, CT.fov) : slide(ss, f, Rm(CT.x2, CT.y2, CT.z2), Rm(CT.lx2, CT.ly2, 2.6), 0.08, CT.fov2);
     const H = held(cam, J, "sentence", 1.0);
     return { light: "court", dof: 0.12, focus: head(J), cam, people: [P("judge", J, "firm", 0, { hw: H.hw, heading: PI, air: true, y0: 0.45 }), P("yerkes", Y, "nervous", 0.6, { heading: PI })], cards: [H.card], grips: H.grips,
-      roomSign: ROOMSIGN("COURT", "PHILADELPHIA", -1.0, 2.8, 0.9), subjects: [["the judge", head(J), 0.25], ["the sentence", H.card.p, 0.05], ["Yerkes", head(Y), 0.25]] }; },
+      roomSign: ROOMSIGN("COURT", "PHILADELPHIA", 0.3, 2.85, 0.9), subjects: [["the judge", head(J), 0.25], ["the sentence", H.card.p, 0.05], ["Yerkes", head(Y), 0.25]] }; },
   // ...months in Eastern State Penitentiary.: (fault 7) the prison's gate: a round stone arch with heavy studded doors and its
   // name over it; Yerkes in prison grey walked to it by a guard, both in profile
   gate: (s, f) => { const u = u01(s, f), g = Pr(0, PRISON.z), x = -1.75 + 0.5 * u;
