@@ -4,6 +4,7 @@
 import { Expr } from "../bridge/toon";
 import { V3, FPS, St, Sq, Rm, WZ, KERB, PAVE, JUNK_X, TAILOR_X, BATHS_X, STATION_X, TZ, GATE, BOARD, DESK, TABLE, COUNTER } from "./place";
 import { SEG_TIMES, TOTAL, wordAt } from "./timeline";
+import { SHAKE, kickWave } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
@@ -84,7 +85,7 @@ export const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam
 };
 export const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const e = f - f0, s = kickWave(e, k), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const a = 0.012 * Math.max(1.2, Math.min(40, d));
   return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
 };
@@ -304,7 +305,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 const TILT: Record<string, number> = { gate: 0.8, shops: 0.5, baths: 1.3, order: 0.2, mine: 0.2, train: 2.5, suit: 0.5, notoff: 0.15, fit: 0.15, kaiser: 0.2 };
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st0 = SPECS[s.g](s, f), st = TILT[s.g] ? { ...st0, cam: { ...st0.cam, look: [st0.cam.look[0], st0.cam.look[1] - TILT[s.g], st0.cam.look[2]] as V3 } } : st0, c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? 0 : 1, sw = 0.0032 * Math.min(d, 60) * loop;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? 0 : 1, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip */
