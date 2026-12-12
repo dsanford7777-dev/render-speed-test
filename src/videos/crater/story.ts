@@ -4,6 +4,7 @@
 import { Expr } from "../bridge/toon";
 import { V3, FPS, Fm, Rm, groundY, FIELD, HOUSE, ROAD, HOTEL, TSIGN, TOWN, PLANT1, PLANT2, ENGINE, PSIGN, BOOTH, DESK, BOARD, ROOM, HOOKGEM } from "./place";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
+import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
@@ -421,7 +422,7 @@ const fireEngine = (f: number) => { const ex = ENGINE.x, ez = ENGINE.z;
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = 0.0032 * Math.min(d, 60) * loop;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hook" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip */
