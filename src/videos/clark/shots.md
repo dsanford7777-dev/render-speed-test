@@ -5,7 +5,7 @@
 | 1 | hook | 0-84 | 0:00.0-0:02.8 | moves | He survived a bullet and typhoid in the Civil War... |
 | 2 | empty | 85-179 | 0:02.8-0:06.0 | moves | and died over fifty years later, in the shade of his own wagon. |
 | 3 | name | 180-236 | 0:06.0-0:07.9 | moves, whip | His name was John J. Clark. |
-| 4 | born | 237-289 | 0:07.9-0:09.7 | moves | Born in Canada in 1844, |
+| 4 | born | 237-289 | 0:07.9-0:09.7 | still | Born in Canada in 1844, |
 | 5 | enlist | 290-385 | 0:09.7-0:12.9 | moves | he enlisted in a New York infantry regiment in 1862. |
 | 6 | ward | 386-460 | 0:12.9-0:15.4 | moves | He was shot in the hand, then caught typhoid fever. |
 | 7 | discharge | 461-542 | 0:15.4-0:18.1 | moves | In 1863, he was discharged as a sergeant. |
@@ -16,7 +16,7 @@
 | 12 | road | 773-835 | 0:25.8-0:27.9 | moves | A rough dirt road ran through the red rocks there, |
 | 13 | trail | 836-902 | 0:27.9-0:30.1 | moves | part of the Arrowhead Trail. Summer highs there usually |
 | 14 | heat | 903-951 | 0:30.1-0:31.7 | moves, whip | pass 100 degrees. |
-| 15 | valley | 952-1016 | 0:31.7-0:33.9 | moves | In what is now Valley of Fire, he stopped. |
+| 15 | valley | 952-1016 | 0:31.7-0:33.9 | still | In what is now Valley of Fire, he stopped. |
 | 16 | tie | 1017-1064 | 0:33.9-0:35.5 | moves | He tied his horse to the back of the wagon and |
 | 17 | wander | 1065-1126 | 0:35.5-0:37.6 | moves | wandered off, possibly looking for water. |
 | 18 | shade | 1127-1206 | 0:37.6-0:40.2 | moves | Eventually, he crawled under the buckboard, into its shade, |

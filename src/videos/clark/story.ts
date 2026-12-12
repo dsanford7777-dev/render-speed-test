@@ -300,7 +300,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Clark", head(C), 0.25], ["the knot", ring, 0.1]] }; },
   wander: (s, f) => { const tt = t(f - s.a), v = 0.6, p = gD(WAG.x - 7.0 - v * tt, WAG.z - 3.0), m = gD(WAG.x - 7.6, WAG.z - 3.0);
     const q = P("clark", p, "nervous", 0.5, { side: { phase: (tt * v) / 1.4 % 1, mirror: true } });
-    const cam = slide(s, f, add(m, 0.3, 1.15, -7.0), add(m, 0.1, 0.55, 0), 2.0, 46);
+    const cam = slide(s, f, add(m, 0.3, 1.2, -5.2), add(m, 0.1, 0.9, 0), 1.6, 46);
     return { light: "day", dof: 0, focus: head(p), cam, people: [q], rig: PARKED(), subjects: [["Clark", head(p), 0.25]] }; },
   // Eventually, he crawled under / the buckboard, into its shade,: (Clark fix 5: he was not shown at all) two pictures: A Clark
   // kneeling at the wagon's side by the back wheel, reaching in under the bed; B lying on his back in the deep shade under the
@@ -310,10 +310,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const cam = slide(ss, f, add(w, -1.5, 1.2, -4.4), add(w, -0.25, 0.55, -0.8), 0.15, 44);
       return { light: "day", dof: 0, focus: head(K, 1.0), cam, rig: PARKED(), rigCrop: true, fore: foreOf(cam, FORE_DEF), people: [P("clark", K, "weary", 0, { side: { phase: 0, mirror: false, kneel: true, carry: reach, carry2: reach2 } })],
         subjects: [["Clark", head(K, 1.0), 0.25]] }; }
-    // B: lying on his back in the wagon's shade along its far side, half under the bed's edge, eyes open, resting (the profile
+    // B: lying on his back in the wagon's shade along its far side, just outside the wheels, eyes open, resting (the profile
     // card laid down, its head to screen right), seen from a little above with the wagon filling the frame behind him
-    const L0 = add(w, -1.5, 0.3, 0.85), hd = add(w, 0.0, 0.42, 0.85);
-    const cam = slide(ss, f, add(w, -0.55, 1.15, 3.6), add(w, -0.55, 0.3, 0.8), 0.12, 44);
+    const L0 = add(w, -1.15, 0.3, 1.22), hd = add(w, 0.35, 0.42, 1.22);
+    const cam = slide(ss, f, add(w, 0.0, 1.0, 3.2), add(w, 0.0, 0.47, 1.1), 0.1, 44);
     return { light: "day", dof: 0.05, focus: hd, cam, rig: PARKED(), rigCrop: true, people: [P("clark", L0, "weary", 0, { lie: 1, noCast: true })],
       subjects: [["Clark", hd, 0.2]] }; },
   died: (s, f) => { const hat = HAT();
@@ -322,7 +322,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His body was found on June 30,: two riders on the road, stopped, looking at the wagon off the road ahead of them: close
   // behind the riders' quarter, the riders big, the wagon beyond them
   found: (s, f) => { const w = WP(), xr = -9.6, walk = false;
-    const cam = slide(s, f, Ds(-16.2, 1.9, -7.4), Ds(-9.55, 1.6, 2.2), 0.08, 44);
+    const cam = slide(s, f, Ds(-15.6, 1.75, -6.6), Ds(-9.62, 1.85, 2.2), 0.06, 44);
     return { light: "day", dof: 0, cam, rig: PARKED(),
       mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: -0.85, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 1.5, roadZ(xr) + 1.4), yaw: -0.85, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
       subjects: [["the wagon", add(w, 0.3, 1.2, 0), 0.8]] }; },
@@ -344,7 +344,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // us along the shoulder, the memorial beside him (Clark fix 5: both big, no bare ground)
   roadtoday: (s, f) => { const tt = t(f - s.a), p = gD(MEM.x - 1.15, MEM.z - 0.2 - 0.42 * tt);
     const cam = slide(s, f, Ds(MEM.x - 0.2, 1.5, MEM.z - 7.6), Ds(MEM.x - 0.5, 1.25, MEM.z - 0.8), 0.15, 44);
-    return { light: "today", dof: 0, cam, people: [P("visitor", p, "firm", 0, { march: (tt * 0.42) / 0.7, heading: PI })], fore: foreOf(cam, FORE_DEF),
+    return { light: "today", dof: 0, cam, people: [P("visitor", p, "firm", 0, { march: (tt * 0.42) / 0.7, heading: PI })],
       subjects: [["the memorial", Ds(MEM.x, groundY(MEM.x, MEM.z) + 1.2, MEM.z), 0.4], ["the visitor", head(p), 0.25]] }; },
   memorial: (s, f) => { const m = Ds(MEM.x, groundY(MEM.x, MEM.z), MEM.z), V0 = gD(MEM.x - 1.0, MEM.z - 0.9);
     const cam = slide(s, f, add(m, -0.6, 1.1, -6.0), add(m, -0.6, 0.82, 0), 0.3, 44);
