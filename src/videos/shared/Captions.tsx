@@ -10,7 +10,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
-import { groupWords, tidyLayout, CapWord, Tidy } from "./capgroup";
+import { groupWords, tidyLayout, CapWord, Tidy, TIDY_SIZE } from "./capgroup";
 export { groupWords };
 export type { CapWord };
 const NONE: [number, number][] = [];
@@ -40,7 +40,7 @@ export const ShortCaptions: React.FC<{ words: CapWord[]; fps?: number; mute?: [n
   // tidy: sized from the font's real letter widths to sit on one line (or two balanced lines), so the browser never wraps a
   // lone short word onto a line of its own (fdny recheck 2: "AND DOUBLED / AS")
   if (tidy) {
-    const L = tidyLayout(g.ws.map((w) => capText(w.w)), maxWidth, g.brk);
+    const L = tidyLayout(g.ws.map((w) => capText(w.w)), maxWidth, g.brk, typeof tidy === "object" ? tidy.size ?? TIDY_SIZE : TIDY_SIZE);
     return (
       <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: `${top}%` }}>
         <div style={{ transform: `scale(${pop})`, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
