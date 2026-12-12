@@ -12,10 +12,12 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SUN, SUN_LATE, groundY, ROOM, COTS, COT, CHART, SAMPLER, CRADLE, FLAGS, WINDOWS, MEM, MARK, PSIGN } from "./place";
+import { V3, FPS, SET, SUN, SUN_LATE, groundY, ROOM, COTS, COT, CHART, SAMPLER, CRADLE, FLAGS, WINDOWS, WINSZ, MEM, MARK, PSIGN } from "./place";
 import { buildDesert, buildRoom, DesertSet, RoomSet, RoomKind, ROADU } from "./csets";
 import { enlistTex, dischargeTex, chartTex, mapTex, signTex } from "./cpaint";
 import { Buckboard } from "./buckboard";
+import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
+import { floorY } from "./place";
 import type { St3, CardKind, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -64,6 +66,9 @@ export const OUT: Record<string, Who> = {
   soldier: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018" } as Outfit, 4302, "soldier"),
   // the same soldier discharged a sergeant (1863): three infantry-blue chevrons on each sleeve
   sergeant: who({ jacket: UNION, pants: SKYBLUE, boots: "#1e1a18", hat: "visor", cap: "#26325a", band: "#26325a", buttons: "#d8b24a", skin: "#f0caa4", hair: "#7a5434", belt: "#2a2018", chevrons: "#e8c048" } as Outfit, 4302, "sergeant"),
+  // the same young man sick in the army hospital (Clark fix 5: he sat on the cot in full uniform and cap): the young man's own
+  // face and hair (seed 4302, no cap, clean-shaven), a white hospital shirt, his skin a shade paler (unwell, never grey)
+  patient: who({ jacket: "#ece8de", pants: "#dcd6c8", boots: "#2a1e18", hat: "hair", noParting: true, hairTop: 0.15, browY: 15, hair: "#7a5434", browCol: "#5a3c24", browLevel: true, buttons: "#c8c0b0", skin: "#ecd0b6", shirt: "#f2ecdc" } as Outfit, 4302, "patient"),
   // the recruiting officer (1862): dark blue frock coat, a captain's bars on his cap, a dark moustache
   recruiter: who({ jacket: "#26304e", pants: "#26304e", boots: "#1e1a18", hat: "visor", cap: "#1e2640", band: "#1e2640", bars: true, buttons: "#d8b24a", skin: "#eec6a2", hair: "#3a2a1e", moustache: "#3a2a1e", belt: "#2a2018" } as Outfit, 4311, "recruiter"),
   // Clark's mother at the cradle (1844): a red shawl over a blue dress, dark hair
@@ -110,6 +115,7 @@ export class ClWorld {
   private rig = new Buckboard(); private horse: Horse; private collar: THREE.Mesh; private reins: THREE.Mesh[] = []; private tieRope: THREE.Mesh; private knot: THREE.Mesh;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
+  private fore: { bush: THREE.Mesh; rock: THREE.Mesh }[] = []; private mitts: THREE.Mesh[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -141,6 +147,16 @@ export class ClWorld {
     this.knot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), lam("clRope", () => ({ color: "#b89a6a" }))); this.knot.visible = false; R.add(this.knot);
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     this.cards = { enlist: new CardPool(R, enlistTex(), 1, 0.3, 0.385, NOINK), discharge: new CardPool(R, dischargeTex(), 1, 0.3, 0.385, NOINK), chart: new CardPool(R, chartTex(), 1, 0.3, 0.385, NOINK), map: new CardPool(R, mapTex(), 1, 0.62, 0.484, NOINK) };
+    // foreground dressing per shot (Clark fix 5: bare sand in the lower half): a creosote clump and a cluster of red rocks per slot,
+    // the same shapes and materials as the set's own
+    { const M4 = (x: number, y: number, z: number, ry: number, s: number, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
+      const bm = lam("clBush", () => ({ color: "#7a8a58", vertexColors: true, flatShading: true })), sm = lam("clStone", () => ({ color: "#a86e50", vertexColors: true, flatShading: true }));
+      for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(mergeFacets([{ g: bushGeo(0.55, 7100 + i, 5), m: M4(0, -0.1, 0, i, 1, 1.5), tint: 0.9 + 0.05 * (i % 3) }]), bm);
+        const r = new THREE.Mesh(mergeFacets([{ g: rockGeo(0.5, 7200 + i, 1, 0.6), m: M4(0, -0.12, 0, i, 1), tint: 0.85 }, { g: rockGeo(0.3, 7300 + i, 1, 0.65), m: M4(0.55, -0.08, 0.25, i * 2, 1), tint: 0.95 }, { g: rockGeo(0.22, 7400 + i, 1, 0.7), m: M4(-0.45, -0.06, 0.3, i * 3, 1), tint: 0.78 }]), sm);
+        for (const m of [b, r]) { m.visible = false; m.layers.set(NOINK); m.castShadow = true; m.receiveShadow = true; R.add(m); }
+        this.fore.push({ bush: b, rock: r }); } }
+    // a bandaged hand as a prop (Clark fix 5: the profile card has no bandage): a white wrapped mitt at the hand's point
+    { const mm = lam("clMitt", () => ({ color: "#f6f4ee" })); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mm); m.scale.set(0.055, 0.045, 0.065); m.visible = false; m.renderOrder = 3; R.add(m); this.mitts.push(m); } }
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
   }
 
@@ -200,6 +216,7 @@ export class ClWorld {
       Dd.today.visible = light === "today"; ROADU.uPaved.value = light === "today" ? 1 : 0; }
     if (set === "room") { const Rm = this.room, kind = ROOMOF[light]!;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
+      Rm.bedBlanket.visible = kind === "ward" && !!st.inBed;
       Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs && set === "room"; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
@@ -209,6 +226,9 @@ export class ClWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.poseRig(st);
+    this.mitts.forEach((m, i) => { const q = st.mitts?.[i]; m.visible = !!q; if (q) m.position.set(...q); });
+    this.fore.forEach((sl, i) => { const q = st.fore?.[i]; sl.bush.visible = !!q && q.kind === "bush"; sl.rock.visible = !!q && q.kind === "rock"; if (!q) return;
+      const m = q.kind === "bush" ? sl.bush : sl.rock; m.position.set(q.x, floorY(q.x - SET.desert[0], q.z - SET.desert[2]) + SET.desert[1], q.z); m.scale.setScalar(q.s); });
     // ---- hats (props) ----
     this.hats.forEach((g, i) => { const h = st.hats?.[i]; g.visible = !!h; if (!h) return; g.position.set(...h.p); g.rotation.set(h.tilt ?? 0, h.yaw ?? 0, h.roll ?? 0, "YXZ"); });
     // ---- the search party: horses standing or walking, each with its rider as a side-view card on the stock saddle ----
@@ -227,7 +247,7 @@ export class ClWorld {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" || q.side?.kneel ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
@@ -236,16 +256,24 @@ export class ClWorld {
       const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
       const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
       const back = backTo(q, cam);
-      const mirror = q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
+      const mirror = q.lie ? q.lie === 1 : q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;
-      if (q.ride) {
+      if (q.lie) {
+        // lying on his back, seen from the side: the profile card laid down (face to the sky), eyes open (Clark fix 5: resting
+        // in the shade, alive; never shown dead)
+        // a hand (hw[0]) reaches to a world point: its offset on the card's plane is turned back by the card's own roll
+        const hw0 = q.hw?.[0], c0 = hw0 ? onCard(V(...hw0)) : null, cr = c0 ? (q.lie === -1 ? [c0[1], -c0[0]] : [-c0[1], c0[0]]) : null;
+        const carry = cr ? [300 + (mirror ? -cr[0] : cr[0]) / SUc, 975 - cr[1] / SUc] as [number, number] : undefined;
+        const kkey = `L|${w.key}|${q.expr}|${q.eyes ?? 0}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "stand", expr: q.expr, blink: q.eyes ?? 0, light: lt, seed: w.seed, carry }));
+      } else if (q.ride) {
         const kkey = `RU|${w.key}|${q.expr}|${lt.toFixed(2)}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode: "ride", seat: "upright", pose: 0, expr: q.expr, blink: 0, light: lt, seed: w.seed }));
       } else if (q.side) {
         const ph = Math.round(q.side.phase * 16) / 16, cw3 = q.side.carry, cy = cw3 ? onCard(V(...cw3)) : null, carry = cy ? [300 + (mirror ? -cy[0] : cy[0]) / SUc, 975 - cy[1] / SUc] as [number, number] : undefined;
         const c23 = q.side.carry2, cy2 = c23 ? onCard(V(...c23)) : null, carry2 = cy2 ? [300 + (mirror ? -cy2[0] : cy2[0]) / SUc, 975 - cy2[1] / SUc] as [number, number] : undefined;
         const pt3 = q.side.point, py = pt3 ? onCard(V(...pt3)) : null, point = py ? [300 + (mirror ? -py[0] : py[0]) / SUc, 975 - py[1] / SUc] as [number, number] : undefined;
-        const mode = q.side.sit ? "sit" : q.side.stand ? "stand" : "march";
+        const mode = q.side.sit ? "sit" : q.side.kneel ? "kneel" : q.side.stand ? "stand" : "march";
         const kkey = `S|${w.key}|${q.expr}|${ph}|${bl}|${lt.toFixed(2)}|${carry ? carry.map((x) => Math.round(x / 12)).join(",") : ""}|${point ? point.map((x) => Math.round(x / 12)).join(",") : ""}|${carry2 ? carry2.map((x) => Math.round(x / 12)).join(",") : ""}|${q.side.stride ?? 0.8}|${mode}`;
         act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodySide(p, w.o, { mode, phase: ph, expr: q.expr, blink: bl, stride: q.side!.stride ?? 0.8, stomp: 0.4, light: lt, seed: w.seed, carry, carry2, point }));
       } else {
@@ -260,7 +288,7 @@ export class ClWorld {
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
       if (q.side?.sit) act.mesh.position.y -= sideSitUp(w.o) * SUc * ks;
-      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.tilt ?? 0);
+      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.lie ? -q.lie * Math.PI / 2 : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
       // no card shadows (Crater review 1-3, Lake Mead review 2: seen edge-on they draw ruled lines or ghost figures)
@@ -271,7 +299,7 @@ export class ClWorld {
     const cc = set === "room" ? "#2a2420" : "#6a4430";
     let fi = 0;
     for (const { q } of people) {
-      if (q.low || q.air || q.seated || q.side?.sit || q.ride) continue;
+      if (q.low || q.air || q.seated || q.side?.sit || q.ride || q.lie) continue;
       const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
@@ -315,7 +343,7 @@ export class ClWorld {
       for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
     }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "desert" ? groundY(x - SET.desert[0], z - SET.desert[2]) : -1e9;
-    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard || q.lie) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     // whole or fully out (Crater review 3's buildings check, ported; Clark review 2: flags, charts, the horse, the wagon, the
     // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
@@ -325,11 +353,11 @@ export class ClWorld {
       this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); });
       if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
         if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);
-          const [cx, cz] = COTS[0]; boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
+          const [cx, cz] = COTS[0]; if (!st.cotCrop) boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
         if (kind === "farm") { void SAMPLER;
           boxes.push(["the cradle", bx(ox + CRADLE.x - 0.5, 0, CRADLE.z - 0.3, ox + CRADLE.x + 0.5, 0.65, CRADLE.z + 0.3)]); }
         const fl = FLAGS[kind]; if (fl) boxes.push(["the flag", bx(ox + fl.x - 0.87, fl.top - 0.84, z1 - 0.1, ox + fl.x + 0.87, fl.top + 0.02, z1)]);
-        const wx = WINDOWS[kind]; if (wx !== undefined) boxes.push(["the window", bx(ox + wx - 0.78, 1.95 - 0.98, z1 - 0.1, ox + wx + 0.78, 1.95 + 0.9, z1)]);
+        const wx = WINDOWS[kind]; if (wx !== undefined) { const [ww, wh, wy] = WINSZ[kind]; boxes.push(["the window", bx(ox + wx - ww / 2 - 0.08, wy - wh / 2 - 0.08, z1 - 0.1, ox + wx + ww / 2 + 0.08, wy + wh / 2, z1)]); }
         const rs = st.roomSign; if (rs) { const h = rs.w * (rs.sub ? 420 : 320) / 1536; boxes.push(["the room sign", bx(rs.p[0] - rs.w / 2, rs.p[1] - h / 2, rs.p[2] - 0.02, rs.p[0] + rs.w / 2, rs.p[1] + h / 2, rs.p[2] + 0.02)]); } }
       if (st.light === "today") { const g = (x: number, z: number) => groundY(x, z);
         boxes.push(["the memorial", bx(MEM.x - 0.45, g(MEM.x, MEM.z) - 0.2, MEM.z - 0.45, MEM.x + 0.45, g(MEM.x, MEM.z) + 1.85, MEM.z + 0.45)]);
