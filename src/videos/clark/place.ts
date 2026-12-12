@@ -77,7 +77,7 @@ export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
 export const SUN_LATE: V3 = [0.62, 0.34, -0.7];
 /** the farmhouse cradle (room-local middle on the floor) */
-export const CRADLE = { x: -0.3, z: 2.3 };
+export const CRADLE = { x: 0.55, z: 2.3 };  // (Clark fix 5) in front of the snowy window
 /** wall items (room-local middle x, y, width, height), measured by the framing check (whole in frame or fully out) */
 export const CHART = { x: 0.75, y: 2.0, w: 0.5, h: 0.64 };  // (Clark fix 5) over the cot's middle, so the whole bed and chart fit one picture
 /** the farmhouse sampler, hung well above the wainscot rail (0.9 m) so its whole border shows (Clark review 2) */

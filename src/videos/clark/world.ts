@@ -115,7 +115,7 @@ export class ClWorld {
   private rig = new Buckboard(); private horse: Horse; private collar: THREE.Mesh; private reins: THREE.Mesh[] = []; private tieRope: THREE.Mesh; private knot: THREE.Mesh;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
-  private fore: { bush: THREE.Mesh; rock: THREE.Mesh }[] = []; private mitts: THREE.Mesh[] = [];
+  private fore: { bush: THREE.Mesh; rock: THREE.Mesh }[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -155,8 +155,6 @@ export class ClWorld {
         const r = new THREE.Mesh(mergeFacets([{ g: rockGeo(0.5, 7200 + i, 1, 0.6), m: M4(0, -0.12, 0, i, 1), tint: 0.85 }, { g: rockGeo(0.3, 7300 + i, 1, 0.65), m: M4(0.55, -0.08, 0.25, i * 2, 1), tint: 0.95 }, { g: rockGeo(0.22, 7400 + i, 1, 0.7), m: M4(-0.45, -0.06, 0.3, i * 3, 1), tint: 0.78 }]), sm);
         for (const m of [b, r]) { m.visible = false; m.layers.set(NOINK); m.castShadow = true; m.receiveShadow = true; R.add(m); }
         this.fore.push({ bush: b, rock: r }); } }
-    // a bandaged hand as a prop (Clark fix 5: the profile card has no bandage): a white wrapped mitt at the hand's point
-    { const mm = lam("clMitt", () => ({ color: "#f6f4ee" })); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mm); m.scale.set(0.055, 0.045, 0.065); m.visible = false; m.renderOrder = 3; R.add(m); this.mitts.push(m); } }
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
   }
 
@@ -226,7 +224,6 @@ export class ClWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s, !!cd.flat); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(0.026); });
     this.poseRig(st);
-    this.mitts.forEach((m, i) => { const q = st.mitts?.[i]; m.visible = !!q; if (q) m.position.set(...q); });
     this.fore.forEach((sl, i) => { const q = st.fore?.[i]; sl.bush.visible = !!q && q.kind === "bush"; sl.rock.visible = !!q && q.kind === "rock"; if (!q) return;
       const m = q.kind === "bush" ? sl.bush : sl.rock; m.position.set(q.x, floorY(q.x - SET.desert[0], q.z - SET.desert[2]) + SET.desert[1], q.z); m.scale.setScalar(q.s); });
     // ---- hats (props) ----
@@ -247,7 +244,7 @@ export class ClWorld {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const lightA = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: q0, w }; });
-    this.lastPeople = people.filter(({ q }) => !q.lie).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" || q.side?.kneel ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
+    this.lastPeople = people.filter(({ q }) => !q.lie && !q.flat).map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - sideSitUp((OUT[q.who] ?? OUT.man).o) * SUc, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.52, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" || q.side?.kneel ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? 0.48 : 0.4), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? 1, mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     let ai = 0;
     for (const { q, w } of people) {
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(q.p[0], q.p[1] + 1.1, q.p[2]), 3.5))) continue;
@@ -256,9 +253,15 @@ export class ClWorld {
       const o3 = V(...q.p), nx = cam.position.x - q.p[0], nz2 = cam.position.z - q.p[2], nl2 = Math.hypot(nx, nz2) || 1, n3 = V(nx / nl2, 0, nz2 / nl2), crs = V(n3.z, 0, -n3.x);
       const onCard = (wp: THREE.Vector3): [number, number] => { const dir = wp.clone().sub(cam.position), tt = o3.clone().sub(cam.position).dot(n3) / dir.dot(n3), pc = cam.position.clone().addScaledVector(dir, tt); return [pc.clone().sub(o3).dot(crs) / ks, (pc.y - q.p[1]) / ks]; };
       const back = backTo(q, cam);
-      const mirror = q.lie ? q.lie === 1 : q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
+      const mirror = q.flat ? false : q.lie ? q.lie === 1 : q.ride ? q.ride.mirror : !!q.side && (q.side.mirror !== (right.x < 0));
       const lt = mirror ? Math.PI - lightA : lightA;
-      if (q.lie) {
+      if (q.flat) {
+        // lying flat on his back in bed, face up (Clark fix 5: the ward): the front card laid on the mattress, his bandaged left
+        // hand at a fixed place on his chest
+        const fh = q.flat, hands = { l: [300 + fh[0] / SUc, 975 - fh[1] / SUc] as [number, number] };
+        const kkey = `FL|${w.key}|${q.expr}|${q.eyes ?? 0}|${lt.toFixed(2)}|${fh.join(",")}`;
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: "stand", expr: q.expr, look: 0, headTilt: 0, facing: 0, blink: q.eyes ?? 0, hands, light: lt, seed: w.seed, back: false, tilt: 0, bandage: "l" }));
+      } else if (q.lie) {
         // lying on his back, seen from the side: the profile card laid down (face to the sky), eyes open (Clark fix 5: resting
         // in the shade, alive; never shown dead)
         // a hand (hw[0]) reaches to a world point: its offset on the card's plane is turned back by the card's own roll
@@ -288,7 +291,9 @@ export class ClWorld {
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
       if (q.side?.sit) act.mesh.position.y -= sideSitUp(w.o) * SUc * ks;
-      act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.lie ? -q.lie * Math.PI / 2 : q.tilt ?? 0);
+      act.mesh.rotation.order = "YXZ";
+      if (q.flat) act.mesh.rotation.set(-Math.PI / 2, -Math.PI / 2, 0);
+      else act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.lie ? -q.lie * Math.PI / 2 : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
       // no card shadows (Crater review 1-3, Lake Mead review 2: seen edge-on they draw ruled lines or ghost figures)
@@ -299,7 +304,7 @@ export class ClWorld {
     const cc = set === "room" ? "#2a2420" : "#6a4430";
     let fi = 0;
     for (const { q } of people) {
-      if (q.low || q.air || q.seated || q.side?.sit || q.ride || q.lie) continue;
+      if (q.low || q.air || q.seated || q.side?.sit || q.ride || q.lie || q.flat) continue;
       const pos: V3 = [q.p[0], q.p[1] + 0.03, q.p[2]];
       if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(...pos), 0.6))) continue;
       const e2 = this.fx(fi++);
@@ -343,7 +348,7 @@ export class ClWorld {
       for (const q of ppl) if (!q.extra && q.head && q.head[2] > -1 && q.head[0] < 1 && q.head[1] < 1 - 2 * 0.61 && q.head[3] > -1) out.push(`${q.name}: head in the caption band (below 61 %)`);
     }
     const set = SETOF[st.light], ground = (x: number, z: number) => set === "desert" ? groundY(x - SET.desert[0], z - SET.desert[2]) : -1e9;
-    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard || q.lie) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
+    if (set !== "room") for (const q of st.people ?? []) { if (q.air || q.onBoard || q.lie || q.flat) continue; const g = ground(q.p[0], q.p[2]); if (Math.abs(q.p[1] - g) > 0.12) out.push(`${q.who}: ${(q.p[1] - g).toFixed(2)} m off the ground`); }
     { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.08) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); }
     // whole or fully out (Crater review 3's buildings check, ported; Clark review 2: flags, charts, the horse, the wagon, the
     // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)

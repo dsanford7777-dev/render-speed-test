@@ -246,11 +246,11 @@ export function buildRoom(): RoomSet {
       rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.01, x - 0.1, COT.y + 0.15, z + W2 - 0.02), blanket);
       rb.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.03, x - 0.1, COT.y + 0.15, z - W2 - 0.01), blanket);
       rb.add(B(x + L - 0.5, COT.y + 0.1, z - 0.3, x + L - 0.08, COT.y + 0.22, z + 0.3), sheetM);
-      // (Clark fix 5) the patient's blanket drawn up over his legs to his waist, a white sheet turned down over its top edge;
+      // (Clark fix 5) the patient's blanket drawn up over him to his chest, a white sheet turned down over its top edge;
       // switched on per shot (st.inBed)
-      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x + 0.3, COT.y + 0.33, z + W2 + 0.02), blanket);
-        bbk.add(B(x + 0.22, COT.y + 0.325, z - W2 - 0.045, x + 0.34, COT.y + 0.36, z + W2 + 0.025), sheetM);
-        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x + 0.3, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
+      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x + 0.1, COT.y + 0.33, z + W2 + 0.02), blanket);
+        bbk.add(B(x + 0.02, COT.y + 0.325, z - W2 - 0.045, x + 0.13, COT.y + 0.35, z + W2 + 0.025), sheetM);
+        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x + 0.1, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
       // the fever chart pinned on the wall above the head of the cot, at head height
       onWall(R, chartTex(), CHART.x, CHART.y, CHART.w, CHART.h, "clChartW"); }
     rb.build(R, true); }
@@ -273,6 +273,9 @@ export function buildRoom(): RoomSet {
     for (const s2 of [-1, 1]) { const rk = new THREE.TorusGeometry(0.9, 0.025, 6, 24, 0.9); rk.rotateZ(-Math.PI / 2 - 0.45); rk.translate(X, 0.93, cz + s2 * 0.2); rb.add(rk, cw); }
     { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.42, cz); R.add(q); }
     { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.47, cz - 0.02); R.add(bm); }
+    // (Clark fix 5) an oval braided rug under the cradle, so the floor in front of it is not bare
+    { const cols = ["#8a3a2e", "#c8a46a", "#4a5a7a", "#b86a3a", "#6a7a4a", "#c8a46a"];
+      cols.forEach((c, i) => { const r = 1.05 - i * 0.16, g = new THREE.CircleGeometry(r, 40); g.rotateX(-Math.PI / 2); g.scale(1, 1, 0.68); g.translate(X, 0.004 + i * 0.002, cz + 0.05); rb.add(g, M(`clRug${i}`, c)); }); }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
