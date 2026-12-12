@@ -368,6 +368,18 @@ export function buildRoom(): RoomSet {
     rb.add(B(ox + 2.2, 0, z1 - 0.3, ox + 3.6, 1.25, z1), M("fdMantel", "#e4dcc8")); rb.add(B(ox + 2.5, 0, z1 - 0.32, ox + 3.3, 0.9, z1 - 0.28), M("fdHearth", "#2a2220"));
     { const t = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("fdTigerM", () => ({ map: tigerTex() }))); t.rotation.y = Math.PI; t.position.set(ox + 2.9, 1.95, z1 - 0.03); R.add(t); }
     windowAt(R, rb, -3.0);
+    // (fdny review 5: the club must read as a clubhouse) a bar along the back wall, its shelf of bottles and pewter mugs behind it,
+    // and red, white and blue bunting fans hung along the top of the walls
+    { const bar = new THREE.Group(); const bb = new Batch(), bx0 = -2.45, bx1 = -0.1, bz = z1 - 0.75;
+      bb.add(B(ox + bx0, 0, bz - 0.3, ox + bx1, 1.02, bz + 0.3), darkOak); bb.add(B(ox + bx0 - 0.05, 1.02, bz - 0.36, ox + bx1 + 0.05, 1.08, bz + 0.32), oak);
+      for (let x = bx0 + 0.3; x < bx1 - 0.1; x += 0.52) bb.add(B(ox + x - 0.18, 0.15, bz - 0.31, ox + x + 0.18, 0.88, bz - 0.3), oak);
+      bb.add(B(ox + bx0, 1.55, z1 - 0.22, ox + bx1, 1.6, z1), oak); bb.add(B(ox + bx0, 2.05, z1 - 0.22, ox + bx1, 2.1, z1), oak);
+      const glassG = M("fdBottleG", "#3a6a3a"), glassB = M("fdBottleB", "#6a3a1e"), pew = M("fdPewter", "#a8aab0");
+      for (let k = 0; k < 10; k++) { const x = ox + bx0 + 0.15 + k * 0.22, sh = k % 2 ? 1.6 : 2.1; bb.add(at(cyl(0.045, 0.05, 0.26, 10), x, sh + 0.13, z1 - 0.1), k % 3 ? glassG : glassB); bb.add(at(cyl(0.015, 0.02, 0.1, 6), x, sh + 0.31, z1 - 0.1), k % 3 ? glassG : glassB); }
+      for (let x = bx0 + 0.3; x < bx1 - 0.1; x += 0.5) { bb.add(at(cyl(0.05, 0.055, 0.14, 14), ox + x, 1.15, bz - 0.05), pew); bb.add(new THREE.TorusGeometry(0.035, 0.01, 6, 12).translate(ox + x + 0.06, 1.15, bz - 0.05), pew); }
+      bb.build(bar, true); R.add(bar); }
+    { const cols = ["#c8262a", "#f2eee4", "#2a3a7a"];
+      for (let x = -4.0; x <= 4.0; x += 1.6) for (let k = 0; k < 3; k++) { const r = 0.62 - k * 0.2, m = new THREE.Mesh(new THREE.CircleGeometry(r, 24, Math.PI, Math.PI), M("fdBunt" + k, cols[k])); m.rotation.y = Math.PI; m.position.set(ox + x, ROOM.h - 0.12, z1 - 0.02 - k * 0.005); R.add(m); } }
     rb.build(R, true); }
   G.traverse((o) => o.layers.set(NOINK));
   const win = new THREE.PointLight("#fff2dc", 7, 12, 1.6); win.position.set(ox - 1.5, 2.6, z1 - 1.0); G.add(win);
