@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "2iYbUqygByE",
-    "action": "delete",
-    "title": "4 AIs Coached 2017 Alabama Against the 0-16 Browns. Alabama Went 0-4 #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
