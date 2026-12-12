@@ -435,6 +435,16 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) "Same crust scale" is judged on screen: a surface farther off or seen edge-on shows smaller shells. Frame a crust close-up so the parts compared are the same distance from the lens and seen face-on (high above, behind the wing).
 - (new) Foundations and other outlined ruins are measured like buildings: `townWhole` in `lakemead` qa() fails any foundation cut by the frame edge.
 
+**Lake Mead fix 6 (Dec 12: the Clark fix 5 digest applied to every shot before it went public, 25 faults)**
+- (new) A wreck or a plane over bare water or silt cannot be made big from far off: frame it close and crop it on purpose (`planeCrop` turns off the whole-plane check), with a part of it (a fallen fin, a tail, a wing, an engine) reaching into the bottom fifth. Searching the camera with the subject's bottom edge held below about 80 % (`/home/user/tools/lms.sh az el fov top bot`) is faster than trying by eye.
+- (new) Foreground rock mounds placed to fill bare ground drew as dark shards or flat blotches from high deep-water cameras; close crops on the subject itself worked better.
+- (new) People in rafts on open water: get within 4-5 m of the near raft, a little above, so the men are a fifth of the frame and the tube runs into the bottom fifth; put the other raft out of frame or well to one side of the centre label, and check the frame edges and the top label against every head (the framing check names each).
+- (new) A line about what the crew could see ("they couldn't tell where the water was") needs a crew member on screen: the pilot over his shoulder with the glare through the glass, or the plane from behind flying into the glare. A bare view out of the window with a third of cabin floor is dead ground.
+- (new) In a high camera looking steeply down, raising or lowering the look point moves subjects along the depth axis, not simply up or down the screen: measure the subject's screen point after each change instead of guessing.
+- (new) Check the subject points themselves: the fallen fin's point was mirrored to the wrong side of the tail, so the check passed or failed on empty silt. Compare the point with the still.
+- (new) The end card's speaker sits between the card and the captions: face from about 45 % to 60 % down, feet near the bottom fifth; check both while captions run and after the card appears.
+- (new) A world that renders its QA frames slowly needs the step-5 framing check run in chunks (about 470 frames each, about 4 min each here) to stay inside a 10-minute command.
+
 **Yerkes review 1 (Dec 11: 24 faults)**
 - (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
 - (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.
