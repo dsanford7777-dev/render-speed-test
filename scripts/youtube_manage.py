@@ -29,9 +29,10 @@ Reads manage.json: a list of actions, run in order:
       link tracking (Daniel, Dec 11 2026): tags the links to Daniel's sites in descriptions with ?ref=yt
       (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
   {"channel": ..., "action": "list_unanswered"}
-  {"channel": ..., "action": "list_pending"}   (read-only: uploads not public yet, with publishAt)
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
+  {"channel": ..., "action": "list_pending"}
+      read-only: every upload that is not public yet, with its privacy status and publishAt.
       "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
       (the comment, the channel's last reply and every reply after it), so a viewer answering us is not missed.
       Hearts can't be given through the API: do those in Studio.
