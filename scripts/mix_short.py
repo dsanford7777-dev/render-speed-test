@@ -2,7 +2,9 @@
 # music"). Voice + one music bed ducked under the narration + a whoosh on every whip cut and a thud on every stamp, mastered
 # to -14 LUFS. Output public/<folder>/mix.m4a, which render.yml uses in place of voice.mp3 when it is there.
 #   node scripts/plancheck.mjs <folder>                      (writes public/<folder>/timing.json: cuts, whips, labels)
-#   python3 scripts/mix_short.py <folder> [bed] [--out file]  (bed: one of BEDS below, default m2_history)
+#   python3 scripts/mix_short.py <folder> [bed] [--out file] [--bed-db N]  (bed: one of BEDS below, default m2_history;
+#   --bed-db: the bed's level before ducking, default -7. A loud bed sits only ~9-10 dB under the voice at -7 (fdny review 4);
+#   lower it until the printed "music under voice" is about 16 dB under the voice)
 # Run it after the voice is aligned (public/<folder>/norender) and before render.json is pushed. Listen to it once.
 # Music and effects: YouTube Audio Library (public/molasseslong/audio/CREDITS.md).
 import json, os, subprocess, sys
@@ -15,8 +17,10 @@ BEDS = {  # what each bed suits
     "m1_coldopen": "eerie, a mystery", "m2_history": "curious, walking pace (default)", "m3_warning": "uneasy, a warning",
     "m4_disaster": "tense, a disaster", "m5_aftermath": "quiet, sad", "m6_court": "searching, an investigation", "m7_ending": "hopeful, warm",
 }
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
-if not args: sys.exit("usage: python3 scripts/mix_short.py <folder> [bed] [--out file]\nbeds: " + ", ".join(f"{k} ({v})" for k, v in BEDS.items()))
+_val = {"--out", "--bed-db"}
+args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in _val]
+bed_db = float(sys.argv[sys.argv.index("--bed-db") + 1]) if "--bed-db" in sys.argv else -7.0
+if not args: sys.exit("usage: python3 scripts/mix_short.py <folder> [bed] [--out file] [--bed-db N]\nbeds: " + ", ".join(f"{k} ({v})" for k, v in BEDS.items()))
 folder, bed = args[0], (args[1] if len(args) > 1 else "m2_history")
 if bed not in BEDS: sys.exit(f"unknown bed {bed}; pick one of {', '.join(BEDS)}")
 out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else f"{ROOT}/public/{folder}/mix.m4a"
@@ -43,7 +47,7 @@ music = np.zeros((N, 2), np.float32); sfx = np.zeros((N, 2), np.float32)
 # the bed: from frame 0 to the end, looped if it is shorter, faded in fast (the hook starts at once) and out over the end card
 m = load(LIB + bed + ".mp3")
 while len(m) < N: m = np.concatenate([m, m])
-place(music, m, 0.0, -7, dur=TOTAL, fin=0.3, fout=2.5)
+place(music, m, 0.0, bed_db, dur=TOTAL, fin=0.3, fout=2.5)
 # transitions: a whoosh on each whip cut, a thud on each stamp as it slams in (never two within 0.4 s)
 whoosh, thud = load(LIB + "sfx_whoosh.mp3"), load(LIB + "sfx_stamp.mp3")
 hits = sorted([(s["a"] / FPS, "w") for s in T["shots"] if s.get("whip")] + [(l["f0"] / FPS, "s") for l in T["labels"] if l["kind"] == "stamp"])
@@ -69,4 +73,4 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar",
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", out_path], check=True)
 sp = g > 0.9
 def rms(x, msk): return round(float(20 * np.log10(np.sqrt((x[msk] ** 2).mean()) + 1e-9)), 1) if msk.any() else None
-print(f"{out_path}: {TOTAL:.1f} s, bed {bed}, {nfx} effects; voice {rms(voice, sp)} dB, music under voice {rms(music, sp)} dB, music in gaps {rms(music, ~sp)} dB")
+print(f"{out_path}: {TOTAL:.1f} s, bed {bed} at {bed_db:g} dB, {nfx} effects; voice {rms(voice, sp)} dB, music under voice {rms(music, sp)} dB, music in gaps {rms(music, ~sp)} dB")

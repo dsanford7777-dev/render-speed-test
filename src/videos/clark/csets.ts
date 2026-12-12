@@ -8,8 +8,8 @@ import { planksHD, brick } from "../bridge/paint";
 import { bushGeo, rockGeo, mergeFacets } from "../bridge/scenery";
 import { M, noInk, sheet, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT, CHART, SAMPLER, FLAGS, WINDOWS } from "./place";
-import { rep, desertSkyTex, windowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
+import { SET, groundY, floorY, rockH, ROAD, roadZ, CRADLE, WAG, MEM, MARK, PSIGN, ROOM, DESK, COTS, COT, CHART, SAMPLER, FLAGS, WINDOWS, WINSZ } from "./place";
+import { rep, desertSkyTex, windowTex, winterWindowTex, markerTex, parkSignTex, plaqueTex, flagTex, samplerTex, quiltTex, babyTex, chartTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1, sy = s) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(s, sy, s));
@@ -206,16 +206,17 @@ export function buildDesert(): DesertSet {
 
 // =====================================================================================================================
 export type RoomKind = "office" | "discharge" | "ward" | "farm";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; win: THREE.PointLight; lamp: THREE.PointLight; bedBlanket: THREE.Group };
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], { w, z0, z1, h } = ROOM;
   const dress = { office: new THREE.Group(), discharge: new THREE.Group(), ward: new THREE.Group(), farm: new THREE.Group() } as Record<RoomKind, THREE.Group>;
   for (const g of Object.values(dress)) G.add(g);
+  const bedBlanket = new THREE.Group(); dress.ward.add(bedBlanket);
   const floorM = lam("clRmFloor", () => ({ map: planksHD(), color: "#8a7458" })), oak = lam("clRmOak", () => ({ map: planksHD(), color: "#6a4630" })), darkOak = lam("clRmDark", () => ({ map: planksHD(), color: "#4a3224" }));
   const walls = (bb: Batch, wallM: THREE.Material, ceil: THREE.Material, wains: THREE.Material = darkOak) => { bb.add(B(ox - w, -0.1, z0, ox + w, 0, z1, 2), floorM); bb.add(boxGeo(V(ox - w, h, z0), V(ox + w, h + 0.1, z1), 0, true), ceil); bb.add(B(ox - w, 0, z1, ox + w, h, z1 + 0.15, 2), wallM); for (const sx of [-1, 1]) bb.add(B(ox + sx * w, 0, z0, ox + sx * (w + 0.15), h, z1, 2), wallM); bb.add(B(ox - w, 0, z0 - 0.15, ox + w, h, z0), wallM);
     bb.add(B(ox - w, 0, z1 - 0.04, ox + w, 0.9, z1), wains); };
-  const windowAt = (R: THREE.Group, rb: Batch, wx: number) => { const wd = 1.4, ht = 1.8, wy = 1.95, trim = M("clTrim", "#efe8d8");
-    const wt = windowTex().clone(); wt.needsUpdate = true;
+  const windowAt = (R: THREE.Group, rb: Batch, wx: number, winter = false) => { const [wd, ht, wy] = WINSZ[winter ? "farm" : "ward"], trim = M("clTrim", "#efe8d8");
+    const wt = (winter ? winterWindowTex() : windowTex()).clone(); wt.needsUpdate = true;
     const wn = new THREE.Mesh(new THREE.PlaneGeometry(wd, ht), new THREE.MeshBasicMaterial({ map: wt, color: new THREE.Color(1.12, 1.12, 1.12) })); wn.rotation.y = Math.PI; wn.position.set(ox + wx, wy, z1 - 0.04); R.add(wn);
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
   /** a flat picture on the back wall (its middle x, y, its width and height) */
@@ -245,13 +246,24 @@ export function buildRoom(): RoomSet {
       rb.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.01, x - 0.1, COT.y + 0.15, z + W2 - 0.02), blanket);
       rb.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.03, x - 0.1, COT.y + 0.15, z - W2 - 0.01), blanket);
       rb.add(B(x + L - 0.5, COT.y + 0.1, z - 0.3, x + L - 0.08, COT.y + 0.22, z + 0.3), sheetM);
+      // (Clark fix 5) the patient's blanket drawn up over him to his waist, a white sheet turned down over its top edge;
+      // switched on per shot (st.inBed)
+      { const bbk = new Batch(); bbk.add(B(x - L + 0.02, COT.y + 0.1, z - W2 - 0.04, x - 0.17, COT.y + 0.33, z + W2 + 0.02), blanket);
+        bbk.add(B(x - 0.25, COT.y + 0.325, z - W2 - 0.045, x - 0.14, COT.y + 0.35, z + W2 + 0.025), sheetM);
+        bbk.add(B(x - L + 0.02, COT.y - 0.12, z - W2 - 0.06, x - 0.17, COT.y + 0.33, z - W2 - 0.03), blanket); bbk.build(bedBlanket, true); }
       // the fever chart pinned on the wall above the head of the cot, at head height
       onWall(R, chartTex(), CHART.x, CHART.y, CHART.w, CHART.h, "clChartW"); }
     rb.build(R, true); }
-  // ---- the farmhouse (Canada West, 1844): plank walls, a window, the sampler, the cradle with the baby ----
-  { const R = dress.farm, rb = new Batch(); const logs = lam("clFmWall", () => ({ map: rep(planksHD(), 2, 1), color: "#9a6a44" }));
-    walls(rb, logs, M("clFmCeil", "#6a4a32"), darkOak);
-    windowAt(R, rb, WINDOWS.farm);
+  // ---- the farmhouse (Canada West, 1844): (Clark fix 5: plank walls read as any wooden room) a log cabin: round logs laid
+  // along every wall over pale chinking, a small window full of snow and snowy pines, the cradle with the baby ----
+  { const R = dress.farm, rb = new Batch();
+    walls(rb, M("clFmChink", "#c9b896"), M("clFmCeil", "#5a3e2a"), darkOak);
+    windowAt(R, rb, WINDOWS.farm, true);
+    { const logM = [lam("clLog0", () => ({ color: "#8a5a36" })), lam("clLog1", () => ({ color: "#7a4e2e" })), lam("clLog2", () => ({ color: "#94643c" }))], r0 = 0.135, wx = WINDOWS.farm, [ww0, wh0, wyc] = WINSZ.farm, wy0 = wyc - wh0 / 2 - 0.08, wy1 = wyc + wh0 / 2 + 0.08, hw0 = ww0 / 2 + 0.08;
+      const log = (x0: number, x1: number, y: number, z: number, k: number) => { if (x1 - x0 < 0.05) return; const g = new THREE.CylinderGeometry(r0, r0, x1 - x0, 12); g.rotateZ(Math.PI / 2); g.translate(ox + (x0 + x1) / 2, y, z); rb.add(g, logM[k % 3]); };
+      for (let k = 0; ; k++) { const y = r0 + k * 0.26; if (y > h - 0.05) break;
+        if (y > wy0 - r0 && y < wy1 + r0) { log(-w, wx - hw0, y, z1 - r0 + 0.02, k); log(wx + hw0, w, y, z1 - r0 + 0.02, k + 1); } else log(-w, w, y, z1 - r0 + 0.02, k);
+        for (const sx of [-1, 1]) { const g = new THREE.CylinderGeometry(r0, r0, z1 - z0, 12); g.rotateX(Math.PI / 2); g.translate(ox + sx * (w - r0 + 0.02), y, (z0 + z1) / 2); rb.add(g, logM[(k + 2) % 3]); } } }
     // no sampler (Clark review 2: its CANADA WEST repeated the caption and the CANADA, 1844 label, and the label covered it)
     void samplerTex; void SAMPLER;
     const { x: cx, z: cz } = CRADLE, X = ox + cx, cw = M("clCradle", "#7a4a2a");
@@ -259,11 +271,14 @@ export function buildRoom(): RoomSet {
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);
     for (const s2 of [-1, 1]) { rb.add(B(X - 0.45, 0.16, cz + s2 * 0.24 - 0.02, X + 0.45, 0.5, cz + s2 * 0.24 + 0.02), cw); rb.add(B(X + s2 * 0.45 - 0.02, 0.16, cz - 0.24, X + s2 * 0.45 + 0.02, s2 > 0 ? 0.62 : 0.5, cz + 0.24), cw); }
     for (const s2 of [-1, 1]) { const rk = new THREE.TorusGeometry(0.9, 0.025, 6, 24, 0.9); rk.rotateZ(-Math.PI / 2 - 0.45); rk.translate(X, 0.93, cz + s2 * 0.2); rb.add(rk, cw); }
-    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.42, cz); R.add(q); }
-    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.47, cz - 0.02); R.add(bm); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.47, cz); R.add(q); }
+    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.52, cz - 0.02); R.add(bm); }
+    // (Clark fix 5) an oval braided rug under the cradle, so the floor in front of it is not bare
+    { const cols = ["#8a3a2e", "#c8a46a", "#4a5a7a", "#b86a3a", "#6a7a4a", "#c8a46a"];
+      cols.forEach((c, i) => { const r = 1.05 - i * 0.16, g = new THREE.CircleGeometry(r, 40); g.rotateX(-Math.PI / 2); g.scale(1, 1, 0.68); g.translate(X, 0.004 + i * 0.002, cz + 0.05); rb.add(g, M(`clRug${i}`, c)); }); }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
   noInk(G);
-  return { group: G, dress, win, lamp };
+  return { group: G, dress, win, lamp, bedBlanket };
 }

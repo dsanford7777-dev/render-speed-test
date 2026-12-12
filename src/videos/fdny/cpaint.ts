@@ -189,3 +189,28 @@ export const tigerTex = () => ctex("fdTiger", 512, 400, (g) => {
   g.fillStyle = "#1e1612"; for (let k = 0; k < 7; k++) { g.beginPath(); g.ellipse(160 + k * 34, 230, 7, 54, 0.15, 0, 6.3); g.fill(); }
   for (const x of [170, 220, 300, 340]) { g.fillStyle = "#d8862a"; g.fillRect(x, 270, 26, 70); }
   g.fillStyle = "#1e1612"; g.beginPath(); g.arc(404, 182, 6, 0, 6.3); g.fill(); g.fillStyle = "#d8862a"; g.beginPath(); g.moveTo(108, 220); g.quadraticCurveTo(60, 160, 80, 120); g.lineWidth = 14; g.strokeStyle = "#d8862a"; g.stroke(); });
+
+/** a flame (transparent card, bottom = base): ragged tongues, a white-yellow core to orange to a red tip; the base fades out
+ *  softly so a card never shows a hard bottom edge (Crater review 1; fdny review 4: the race's fire was hard triangle cards) */
+export const flameTex = () => ctex("fdFlame", 256, 512, (g) => {
+  g.clearRect(0, 0, 256, 512);
+  const tongue = (cx: number, w: number, top: number, col: string, a: number, lean = 0) => { g.fillStyle = col; g.globalAlpha = a; g.beginPath(); g.moveTo(cx - w, 470);
+    g.bezierCurveTo(cx - w * 1.15, 360, cx - w * 0.3 + lean * 0.5, 280, cx + lean, top); g.bezierCurveTo(cx + w * 0.35 + lean * 0.5, 280, cx + w * 1.2, 340, cx + w, 470);
+    g.bezierCurveTo(cx + w * 0.6, 512, cx - w * 0.6, 512, cx - w, 470); g.closePath(); g.fill(); };
+  tongue(128, 112, 40, "#d8381a", 0.9); tongue(76, 50, 150, "#e2401c", 0.9, -18); tongue(186, 46, 170, "#e2401c", 0.9, 16);
+  tongue(122, 90, 110, "#f47a1e", 0.97, -6); tongue(80, 34, 230, "#f68a22", 0.95, -10); tongue(178, 32, 240, "#f68a22", 0.95, 10);
+  tongue(132, 62, 200, "#ffb432", 1, 4); tongue(126, 36, 300, "#fff0a0", 1);
+  g.globalAlpha = 1;
+  g.globalCompositeOperation = "destination-out"; const gr = g.createLinearGradient(0, 512, 0, 380); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 380, 256, 132);
+  g.globalCompositeOperation = "source-over";
+});
+/** a fire's glow: a soft warm disc that lights the wall round the flames */
+export const glowTex = () => ctex("fdGlow", 256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256);
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(255,150,60,0.6)"); gr.addColorStop(0.45, "rgba(255,110,40,0.25)"); gr.addColorStop(1, "rgba(255,90,30,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+});
+/** a burning window: the glass lit orange from inside, brighter low, the sash bars dark */
+export const burnWinTex = () => ctex("fdBurnWin", 128, 256, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#c8501e"); gr.addColorStop(0.6, "#ff9a30"); gr.addColorStop(1, "#ffd060"); g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
+  g.strokeStyle = "#3a1a10"; g.lineWidth = 8; g.strokeRect(0, 0, 128, 256); g.beginPath(); g.moveTo(0, 128); g.lineTo(128, 128); g.stroke();
+});

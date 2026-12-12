@@ -7,8 +7,8 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { planksHD, roofHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL, OLDSIGN, RACE } from "./place";
-import { rep, skyTex, SkyKind, signTex, windowTex, truckSideTex, truckFrontTex, panelTex, PanelState, dutchFrontTex, rowFrontTex, bayTex, tigerTex, sixTex, smokeTex } from "./cpaint";
+import { SET, BLK, FH, TRUCK, AM, OLD, ROOM, DESK, TABLE, PANEL, OLDSIGN, RACE, V3 } from "./place";
+import { rep, skyTex, SkyKind, signTex, windowTex, truckSideTex, truckFrontTex, panelTex, PanelState, dutchFrontTex, rowFrontTex, bayTex, tigerTex, sixTex, smokeTex, flameTex, glowTex, burnWinTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
@@ -303,10 +303,25 @@ export function buildStreet(): StreetSet {
       face(R, rowFrontTex("rw" + col + x0, x1 - x0, h2, col, true), ox + (x0 + x1) / 2, h2 / 2, z + 0.38, x1 - x0, h2, "fdRwF" + col + x0); }
     // a fire in the row down the street the companies race along: flames out of its upper windows and over its cornice, a
     // column of grey smoke rising up its front (soft cards facing the street, no ink); low enough to be seen over the runners
-    { const F = fire; R.add(F); const fx = ox + RACE.smokeX, fz = z + 0.2, sm = new THREE.MeshBasicMaterial({ map: smokeTex(), transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }), fl = new THREE.MeshBasicMaterial({ color: "#ff8a2a" }), fl2 = new THREE.MeshBasicMaterial({ color: "#ffd24a" });
-      for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), fl); w.rotation.y = Math.PI; w.position.set(fx - 3.6 + k * 2.4, 8.6 + (k % 2) * 0.3, fz + 0.1); F.add(w); }
-      for (let k = 0; k < 9; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.7 + (k % 3) * 0.3, 2.2 + (k % 2) * 1.4, 8), k % 2 ? fl2 : fl); c.position.set(fx - 4.8 + k * 1.2, k % 3 === 1 ? 10.4 : 9.6 + (k % 2) * 0.8, fz); F.add(c); }
-      for (let k = 0; k < 9; k++) { const sz = 5 + k * 2.0, q = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), sm); q.rotation.y = Math.PI; q.position.set(fx + k * 1.1 + Math.sin(k * 1.7) * 1.2, 11.5 + k * 3.0, fz - 0.3 - k * 0.05); q.renderOrder = 1; F.add(q); } }
+    // (fdny review 4: flat triangle cards stuck to the wall read as paper): flames out of the burning upper windows, their soft
+    // bases on the sills, licking up the brick, and along the roof's edge, a warm glow behind them, the glass lit orange, and
+    // a column of grey smoke billowing up off the roof (soft sprites, posed and flickered per frame by fire.userData.tick)
+    { const F = fire; R.add(F); const fz = z + 0.38, ft = flameTex(), gt = glowTex(), st = smokeTex(), bw = new THREE.MeshBasicMaterial({ map: burnWinTex(), fog: false });
+      const flames: { s: THREE.Sprite; b: V3; h: number; k: number }[] = [], smokes: { s: THREE.Sprite; x: number; k: number }[] = [];
+      const flame = (x: number, y: number, h: number, zf = fz - 0.12) => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: ft, transparent: true, depthWrite: false, fog: false })); s2.center.set(0.5, 0); F.add(s2); flames.push({ s: s2, b: [x, y, zf], h, k: flames.length }); };
+      const glow = (x: number, y: number, r: number) => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); s2.position.set(x, y, fz - 0.05); s2.scale.setScalar(r); F.add(s2); };
+      // the row's windows: 8 across the 20 m front (2.5 m apart), sills at 10.1 m and 13.3 m; the middle four burn on both floors
+      for (const wx of [-36.75, -34.25, -31.75, -29.25, -26.75, -24.25, -21.75, -19.25]) for (const sy of [6.9, 10.1, 13.3]) { const x = ox + wx;
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 1.78), bw); pane.rotation.y = Math.PI; pane.position.set(x, sy + 0.9, fz - 0.03); F.add(pane);
+        glow(x, sy + 1.4, 4.2); flame(x - 0.12, sy - 0.05, 2.6); flame(x + 0.2, sy - 0.05, 1.9); }
+      // along the roof's edge (the cornice at 16 m), the roof burning behind it
+      for (let k = 0; k < 14; k++) flame(ox - 37 + k * 1.4, 15.9, 2.6 + (k % 3) * 0.9, fz + 0.4);
+      glow(ox - 28, 17, 12);
+      for (let k = 0; k < 14; k++) { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: st, transparent: true, depthWrite: false, fog: false })); F.add(s2); smokes.push({ s: s2, x: ox - 28 + Math.sin(k * 2.3) * 6, k }); }
+      F.userData.tick = (f: number) => {
+        for (const q of flames) { const ph = f * 0.45 + q.k * 1.7, k = 0.8 + 0.2 * Math.sin(ph) * Math.sin(ph * 0.63 + 1); q.s.position.set(...q.b); q.s.scale.set(q.h * 0.62 * (0.9 + 0.1 * Math.sin(ph * 1.3)), q.h * k, 1); (q.s.material as THREE.SpriteMaterial).rotation = 0.06 * Math.sin(ph * 0.7); }
+        for (const q of smokes) { const u = ((f * 0.004 + q.k / 14) % 1), sz = 4 + u * 12; q.s.position.set(q.x + u * 6, 9 + u * 30, fz - 0.6 - q.k * 0.05); q.s.scale.setScalar(sz); (q.s.material as THREE.SpriteMaterial).opacity = 0.85 * Math.min(1, u * 6) * (1 - u * 0.6); (q.s.material as THREE.SpriteMaterial).rotation = q.k * 1.3 + f * 0.003; }
+      }; F.userData.tick(0); }
     // gas lamps along the kerb
     for (const lx of [-16, 16, -40, 40]) { rb.add(at(cyl(0.06, 0.09, 3.6, 10), ox + lx, 1.8, z - 3.6), iron); rb.add(B(ox + lx - 0.22, 3.6, z - 3.82, ox + lx + 0.22, 4.1, z - 3.38), M("fdGasG", "#f2e6c0")); rb.add(new THREE.ConeGeometry(0.3, 0.25, 4).rotateY(Math.PI / 4).translate(ox + lx, 4.22, z - 3.6), iron); }
     rb.build(R, true); R.traverse((o) => o.layers.set(NOINK)); }
@@ -353,6 +368,18 @@ export function buildRoom(): RoomSet {
     rb.add(B(ox + 2.2, 0, z1 - 0.3, ox + 3.6, 1.25, z1), M("fdMantel", "#e4dcc8")); rb.add(B(ox + 2.5, 0, z1 - 0.32, ox + 3.3, 0.9, z1 - 0.28), M("fdHearth", "#2a2220"));
     { const t = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("fdTigerM", () => ({ map: tigerTex() }))); t.rotation.y = Math.PI; t.position.set(ox + 2.9, 1.95, z1 - 0.03); R.add(t); }
     windowAt(R, rb, -3.0);
+    // (fdny review 5: the club must read as a clubhouse) a bar along the back wall, its shelf of bottles and pewter mugs behind it,
+    // and red, white and blue bunting fans hung along the top of the walls
+    { const bar = new THREE.Group(); const bb = new Batch(), bx0 = -2.45, bx1 = -0.1, bz = z1 - 0.75;
+      bb.add(B(ox + bx0, 0, bz - 0.3, ox + bx1, 1.02, bz + 0.3), darkOak); bb.add(B(ox + bx0 - 0.05, 1.02, bz - 0.36, ox + bx1 + 0.05, 1.08, bz + 0.32), oak);
+      for (let x = bx0 + 0.3; x < bx1 - 0.1; x += 0.52) bb.add(B(ox + x - 0.18, 0.15, bz - 0.31, ox + x + 0.18, 0.88, bz - 0.3), oak);
+      bb.add(B(ox + bx0, 1.55, z1 - 0.22, ox + bx1, 1.6, z1), oak); bb.add(B(ox + bx0, 2.05, z1 - 0.22, ox + bx1, 2.1, z1), oak);
+      const glassG = M("fdBottleG", "#3a6a3a"), glassB = M("fdBottleB", "#6a3a1e"), pew = M("fdPewter", "#a8aab0");
+      for (let k = 0; k < 10; k++) { const x = ox + bx0 + 0.15 + k * 0.22, sh = k % 2 ? 1.6 : 2.1; bb.add(at(cyl(0.045, 0.05, 0.26, 10), x, sh + 0.13, z1 - 0.1), k % 3 ? glassG : glassB); bb.add(at(cyl(0.015, 0.02, 0.1, 6), x, sh + 0.31, z1 - 0.1), k % 3 ? glassG : glassB); }
+      for (let x = bx0 + 0.3; x < bx1 - 0.1; x += 0.5) { bb.add(at(cyl(0.05, 0.055, 0.14, 14), ox + x, 1.15, bz - 0.05), pew); bb.add(new THREE.TorusGeometry(0.035, 0.01, 6, 12).translate(ox + x + 0.06, 1.15, bz - 0.05), pew); }
+      bb.build(bar, true); R.add(bar); }
+    { const cols = ["#c8262a", "#f2eee4", "#2a3a7a"];
+      for (let x = -4.0; x <= 4.0; x += 1.6) for (let k = 0; k < 3; k++) { const r = 0.62 - k * 0.2, m = new THREE.Mesh(new THREE.CircleGeometry(r, 24, Math.PI, Math.PI), M("fdBunt" + k, cols[k])); m.rotation.y = Math.PI; m.position.set(ox + x, ROOM.h - 0.12, z1 - 0.02 - k * 0.005); R.add(m); } }
     rb.build(R, true); }
   G.traverse((o) => o.layers.set(NOINK));
   const win = new THREE.PointLight("#fff2dc", 7, 12, 1.6); win.position.set(ox - 1.5, 2.6, z1 - 1.0); G.add(win);

@@ -47,7 +47,7 @@ export const EASEL = { x: 1.1, z: 2.6 };
 /** the London office's table with the stack of papers (room-local middle of its top) */
 export const TABLE = { x: 0.0, z: 2.3, y: 0.78, w: 1.6, d: 0.8 };
 /** the cell's iron bed along the back wall (its middle) */
-export const CELLBED = { x: 0.95, z: 3.35, l: 1.6, w: 0.75, y: 0.45 };
+export const CELLBED = { x: 1.25, z: 3.35, l: 1.6, w: 0.75, y: 0.45 };
 /** the cell's barred door in the back wall (its middle x, width, height) and its small barred window (middle) */
 export const CELL_DOOR = { x: -0.55, w: 0.84, h: 2.05 };
 export const CELL_WIN = { x: 0.95, y: 2.35 };
