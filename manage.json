@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "hjZuj6y3XW8",
+    "action": "delete",
+    "title": "The 2017 National Champs Led the 0-16 Browns. Here's How #ai #shorts"
   }
 ]
