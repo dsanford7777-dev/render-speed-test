@@ -276,7 +276,7 @@ export function buildRoom(): RoomSet {
   { const R = dress.broker, rb = new Batch(); walls(rb, M("ykBrWall", "#9aa88e"), M("ykBrCeil", "#e8e4d4"));
     rb.build(R, true); } // no window: it was cut by the frame edge in two shots (Yerkes review 1, fault 5)
   // ---- the courtroom: dark panelled walls, the judge's raised bench across the back ----
-  { const R = dress.court, rb = new Batch(); walls(rb, lam("ykCtWall", () => ({ map: rep(planksHD(), 2, 1), color: "#6a4a34" })), M("ykCtCeil", "#d8d0bc"), null);
+  { const R = dress.court, rb = new Batch(); walls(rb, M("ykCtWall", "#c8b898"), M("ykCtCeil", "#d8d0bc"));  // (fix 4) plaster over a dark wainscot: the oak bench reads against it
     rb.add(B(ox + BENCH.x - BENCH.w / 2, 0, BENCH.z, ox + BENCH.x + BENCH.w / 2, BENCH.y, z1 - 0.2), oak);
     rb.add(B(ox + BENCH.x - BENCH.w / 2 - 0.05, BENCH.y, BENCH.z - 0.08, ox + BENCH.x + BENCH.w / 2 + 0.05, BENCH.y + 0.08, z1 - 0.2), darkOak);
     rb.add(B(ox + BENCH.x - BENCH.w / 2, 0, z1 - 0.2, ox + BENCH.x + BENCH.w / 2, BENCH.y + 0.4, z1 - 0.05), darkOak);

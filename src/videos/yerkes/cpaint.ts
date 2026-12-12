@@ -71,12 +71,16 @@ export const newsTex = () => ctex("ykNews", 640, 820, (g, r) => {
   for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? "#e8a040" : "#f2d070"; const x = 80 + r() * 480, h = 60 + r() * 120; g.beginPath(); g.moveTo(x - 24, 560); g.quadraticCurveTo(x - 10, 560 - h * 0.6, x, 560 - h); g.quadraticCurveTo(x + 10, 560 - h * 0.6, x + 24, 560); g.fill(); }
   for (let c = 0; c < 3; c++) for (let k = 0; k < 6; k++) { g.fillStyle = "rgba(30,26,24,0.55)"; g.fillRect(40 + c * 196, 600 + k * 34, 150 + r() * 26, 8); }
 });
-/** the engineer's tunnel plan: blueprint blue, a circle section and a long plan line */
-export const planTex = () => ctex("ykPlan", 820, 640, (g) => {
-  g.fillStyle = "#2a4e86"; g.fillRect(0, 0, 820, 640); g.strokeStyle = "#e8f0ff"; g.lineWidth = 6; g.strokeRect(20, 20, 780, 600);
-  g.lineWidth = 8; g.beginPath(); g.arc(200, 300, 130, 0, 6.3); g.stroke(); g.beginPath(); g.moveTo(80, 380); g.lineTo(320, 380); g.stroke();
-  g.lineWidth = 7; g.beginPath(); g.moveTo(400, 200); g.bezierCurveTo(520, 120, 640, 320, 760, 240); g.stroke(); g.beginPath(); g.moveTo(400, 260); g.bezierCurveTo(520, 180, 640, 380, 760, 300); g.stroke();
-  g.lineWidth = 3; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(420 + k * 60, 480); g.lineTo(460 + k * 60, 560); g.stroke(); }
+/** the engineer's tunnel plan (fix 4: a dark blueprint read as a black slab at phone size): a pale drawing sheet, its title
+ *  in big ink letters, a bold tunnel ring with a train's outline inside it, and the line's route along the bottom */
+export const planTex = () => ctex("ykPlan", 820, 640, (g, r) => {
+  oldPaper(g, r, 820, 640, "#f1ead8"); g.strokeStyle = "#1e3a72"; g.lineWidth = 10; g.strokeRect(18, 18, 784, 604);
+  fitText(g, "TUBE PLAN", 410, 104, 108, 740, "#1e3a72", SANS, "900");
+  g.lineWidth = 16; g.beginPath(); g.arc(240, 380, 150, 0, 6.3); g.stroke();
+  g.fillStyle = "#c0402a"; g.beginPath(); g.moveTo(150, 470); g.lineTo(150, 340); g.quadraticCurveTo(150, 290, 200, 290); g.lineTo(280, 290); g.quadraticCurveTo(330, 290, 330, 340); g.lineTo(330, 470); g.closePath(); g.fill();
+  g.fillStyle = "#f1ead8"; g.fillRect(175, 320, 50, 50); g.fillRect(255, 320, 50, 50);
+  g.strokeStyle = "#1e3a72"; g.lineWidth = 14; g.beginPath(); g.moveTo(450, 560); g.bezierCurveTo(540, 420, 650, 520, 770, 300); g.stroke();
+  g.fillStyle = "#1e3a72"; for (const [x, y] of [[450, 560], [580, 470], [690, 450], [770, 300]]) { g.beginPath(); g.arc(x, y, 22, 0, 6.3); g.fill(); }
 });
 /** a protest placard on a stick: big painted words */
 export const placardTex = () => ctex("ykPlacard", 900, 600, (g) => {

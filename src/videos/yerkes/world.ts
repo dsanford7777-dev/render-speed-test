@@ -56,8 +56,8 @@ export const OUT: Record<string, Who> = {
   convict: who(H({ jacket: "#8a8478", pants: "#7a746a", boots: "#2a2420", hat: "hair", hair: "#5e4c40", browCol: "#4a3a30", moustache: "#5e4c40", buttons: "#8a8478", skin: "#eec4a0", shirt: "#d8d2c4" }) as Outfit, 5002, "convict"),
   // a client buying the city's bonds (1871): a brown coat, a bowler-like dark hat is avoided; bare light-brown hair
   client: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2" }) as Outfit, 5011, "client"),
-  // a clerk with the evening paper: shirt-sleeves, a green waistcoat, sleeve garters
-  clerk: who(H({ jacket: "#3e5a3a", pants: "#4a4440", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#d8c090", skin: "#f2cca8", shirt: "#f2eee4", sleeve: "#f2eee4" }) as Outfit, 5012, "clerk"),
+  // a clerk with the evening paper: a green jacket (fix 4: white shirt-sleeves read as flaps beside the paper, no hands)
+  clerk: who(H({ jacket: "#3e5a3a", pants: "#4a4440", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#d8c090", skin: "#f2cca8", shirt: "#f2eee4" }) as Outfit, 5012, "clerk"),
   // the city's treasury man with the ledger: a grey coat, spectacles, grey-brown hair
   official: who(H({ jacket: "#5a5e66", pants: "#4a4e56", boots: "#1e1e22", hat: "hair", hair: "#6a5a4a", browCol: "#5a4a3a", glasses: true, buttons: "#5a5e66", skin: "#eec6a2", shirt: "#ece8de", tie: "#2a2a30" }) as Outfit, 5013, "official"),
   // the judge: a black robe, white hair in mid grey, a white collar
