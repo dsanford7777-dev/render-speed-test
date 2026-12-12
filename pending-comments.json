@@ -187,5 +187,12 @@
     "release": "Dream-20261212-2336",
     "publishAt": "2026-12-22T16:00:00Z",
     "comment": "Which college team should play which NFL team next?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "wCS6p_loeQQ",
+    "release": "DreamLead-20261212-2321",
+    "publishAt": "2026-12-22T22:00:00Z",
+    "comment": "Should Gemini have kept running?"
   }
 ]
