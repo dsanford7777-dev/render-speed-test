@@ -55,7 +55,9 @@ const CUTS: [string, number][] = [
 ];
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx). Every cut is snapped onto the
  *  nearest one, so no caption is ever carried across a cut onto the next picture (Lake Mead review) */
-const GROUP_STARTS = groupWords(words(), [], FPS, true).map((g) => Math.ceil(g.s * FPS));
+/** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split (fdny recheck 2) */
+export const CAP_TIDY = { keep: ["pushed | a new city charter", "thanks to | a charter", "by an old fireman"] };
+const GROUP_STARTS = groupWords(words(), [], FPS, CAP_TIDY).map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -466,15 +468,15 @@ export const ITEMS = (): Item[] => ([
  *  and the charter are too small to read on a phone, so their captions stay: fdny review 1) */
 const grp = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i]; };
 const grpEnd = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i + 1] ?? TOTAL; };
-const muteGroups = (w0: number, w1: number): [number, number] => [grp(w0), grpEnd(w1)];
+/** one frame early at both ends: the captions drop a word by its rounded start frame, a group starts at its word's rounded-up
+ *  frame, so a word starting in the frame's first half slipped past the mute ("THE" left alone over the act, fdny recheck 2) */
+const muteGroups = (w0: number, w1: number): [number, number] => [grp(w0) - 1, grpEnd(w1) - 1];
 export const CAPTION_MUTE: [number, number][] = [
   muteGroups(W(0, "says"), W(0, "says")),
   muteGroups(W(0, "not"), W(0, "nyfd,")),
   muteGroups(Wc(2, "new"), Wc(2, "new")),
   muteGroups(W(3, "new"), W(3, "1664.")),
-  [S("name"), B("name")],
-  muteGroups(W(8, "tammany"), W(8, "hall")),
-  muteGroups(W(8, "of"), W(8, "company")),
+  [S("name") - 1, B("name") - 1],
   muteGroups(W(13, "fdny."), W(13, "fdny.")),
 ];
 /** the half-true card over the old fireman (frames): one half ticked, one crossed (drawn in Fdny.tsx; no words) */
