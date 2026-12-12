@@ -283,7 +283,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   name: (s, f) => { const L1 = Rm(0.3, 0, DESK.z - 0.85);
     // (fdny review 4: the act ran into the captions and the head crept into the top band) further back and aimed lower: the
     // crown well under the top band, the act ending above the captions; a slow sideways slide, no push
-    const cam = slide(s, f, Rm(0.3, 1.2, DESK.z - 4.4), Rm(0.3, 0.86, DESK.z - 0.85), 0.35, 44);
+    const cam = slide(s, f, Rm(0.3, 1.2, DESK.z - 4.75), Rm(0.3, 0.88, DESK.z - 0.85), 0.35, 44);
     const H = held(cam, L1, "act", 0.98);
     return { light: "leg", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
       people: [P("law1", L1, "smile", 0, { heading: PI, hw: H.hw })], subjects: [["the act", H.card.p, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
@@ -327,7 +327,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "old", dof: 0.08, focus: head(S6), cam: { ...cam, fov: 50 }, shadowR: 30, fire: true, pumpers: [{ p: p1, yaw: 0 }, { p: p2, yaw: 0 }], pumpCrop: true,
         people: [P("six3b", S6, "angry", 1, { heading: PI, facing: 1, hw: [collar, fist] }), P("riv3", Rv, "angry", 0, { side: { phase: 0, mirror: false, stand: true, carry: shove1, carry2: shove2 } })],
         subjects: [["Engine 8's man", head(S6), 0.25], ["the rival", head(Rv), 0.25], ["the raised fist", fist, 0.05]] }; }
-    const A1 = team(p1, "six2", "six1", "set", 0), B1 = team(p2, "riv2", "riv1", "set", 0.25, 2.95, 0.78), mid = add(p1, 3.85, 0, 0);
+    const A1 = team(p1, "six2", "six1", "set", 0, 2.1), B1 = team(p2, "riv2", "riv1", "set", 0.25, 1.85, 0.78), mid = add(p1, 2.55, 0, 0);
     const cam: Cam = { pos: add(mid, RACE.camX, RACE.camY, RACE.camZ), look: add(mid, RACE.lookX, RACE.lookY, RACE.lookZ), fov: RACE.fov, roll: 0 };
     return { light: "old", dof: 0.02, focus: head(A1.people[1].p), cam, shadowR: 30, pumpCrop: true, fire: true,
       pumpers: [{ p: p1, yaw: 0, rope: A1.rope }, { p: p2, yaw: 0, rope: B1.rope }],
@@ -434,10 +434,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It took the firemen back from the state, and gave them back their old name.: by the firehouse's brick front, the state's
   // commissioner (top hat) hands the order back to Tweed, two paid firemen at Tweed's side; on "and gave them" a whip to the near
   // fireman, who holds the old act up at his chest, the name big on it
-  back: (s, f) => { const Cm = Ol(-4.75, OLD.z - 3.35), Bs = Ol(-5.45, OLD.z - 3.4), F1 = Ol(-6.15, OLD.z - 2.85), F2 = Ol(-6.6, OLD.z - 2.55);
+  back: (s, f) => { const Cm = Ol(-4.75, OLD.z - 3.35), Bs = Ol(-5.45, OLD.z - 3.4), F1 = Ol(-6.15, OLD.z - 2.85), F2 = Ol(-6.48, OLD.z - 2.5);
     // (fdny review 4: the commissioner's arm was at the left edge and the four stood in a row) the commissioner and Tweed face
     // each other over the order, the two paid firemen a step behind Tweed; the camera swings round them
-    if (f < BACK2) { const cam = orbit({ a: s.a, b: BACK2 }, f, Ol(-5.65, OLD.z - 3.2), 5.6, 22, 6, 1.5, 1.35, 46, 1.12), S2 = swap(cam, Cm, Bs, "order", 1.12);
+    if (f < BACK2) { const cam = orbit({ a: s.a, b: BACK2 }, f, Ol(-5.72, OLD.z - 3.2), 5.6, 22, 6, 1.5, 1.35, 46, 1.12), S2 = swap(cam, Cm, Bs, "order", 1.12);
       return { light: "old", dof: 0.1, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
         people: [P("commish", Cm, "firm", -0.8, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.8, { heading: PI, hw: [S2.b], s: 1.06 }),
           P("paid1", F1, "beam", 0.5, { heading: PI }), P("paid2", F2, "smile", 0.5, { heading: PI })],
@@ -456,10 +456,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and four letters went on: FDNY.: from further left and lower, the painter brushes F.D.N.Y. on, letter by letter, standing on
   // the brush's right so every letter already painted stays clear of his head, his hand on the brush's handle (fdny recheck 1);
   // the caption is muted once all four are up
-  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.5, 2.75);
+  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.78, 2.75);
     // (fdny review 4: he stood inside the front wheel, and the camera only crept) he stands well out in front of the wheels, and
     // the camera swings round the panel, low
-    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.4, 1.2, 3.35), 4.5, -40, -22, 1.0, 1.2, 50, 0.1);
+    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.4, 1.2, 3.35), 4.5, -8, -28, 1.0, 1.2, 50, 0.1);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: k >= 1 ? "fdny" : "fdny-on", k }, steamCrop: true, tool: { kind: "brush", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "smile", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
   // So the order isn't about who came first.: today again, low and three-quarter on the cab's door with its emblem; the chief
