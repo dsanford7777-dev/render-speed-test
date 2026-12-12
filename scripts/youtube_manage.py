@@ -29,6 +29,7 @@ Reads manage.json: a list of actions, run in order:
       link tracking (Daniel, Dec 11 2026): tags the links to Daniel's sites in descriptions with ?ref=yt
       (scripts/plug_links.py), on every upload or only "videoIds"; public videos only with "includePublic": true
   {"channel": ..., "action": "list_unanswered"}
+  {"channel": ..., "action": "list_pending"}   (read-only: uploads not public yet, with publishAt)
       no videoId: goes through every public video on the channel and prints, in full, each top-level comment
       the channel has not replied to (comment id, time, likes, author, text); "sinceHours": 24 limits it to recent ones.
       "followUps": true also prints each comment the channel did reply under where the newest reply is a viewer's
@@ -170,6 +171,27 @@ def main():
     for it in json.load(open("manage.json", encoding="utf-8")):
         ch, vid, act = it["channel"], it.get("videoId"), it["action"]
         yt = client(ch)
+        if act == "list_pending":
+            # read-only: every upload that is not public yet (private/unlisted, with its publishAt if scheduled)
+            me = my_channel(yt, ch)
+            ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            ids, page = [], None
+            while True:
+                res = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=page).execute()
+                ids += [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+                page = res.get("nextPageToken")
+                if not page:
+                    break
+            vids = []
+            for i in range(0, len(ids), 50):
+                vids += yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", [])
+            pend = [v for v in vids if v["status"].get("privacyStatus") != "public"]
+            pend.sort(key=lambda v: v["status"].get("publishAt") or "~")
+            say(f"list_pending ({ch}): {len(vids)} uploads, {len(pend)} not public")
+            for v in pend:
+                st = v["status"]
+                say(f"- {v['id']} | {st.get('privacyStatus')} | publishAt {st.get('publishAt', '-')} | uploaded {v['snippet']['publishedAt']} | {v['snippet']['title']}")
+            continue
         if act == "list_unanswered":
             me = my_channel(yt, ch)
             ups = yt.channels().list(part="contentDetails", id=me).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
