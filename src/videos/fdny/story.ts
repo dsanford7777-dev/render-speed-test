@@ -242,7 +242,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   petition: (s, f) => { const V1 = Rm(0.45, 0, DESK.z - 1.0), V2 = Rm(1.2, 0, DESK.z - 0.85), L1 = Rm(-0.65, 0, DESK.z - 0.95);
     // the volunteer (left) hands the petition to the lawmaker (right), 1.1 m apart, a hand each on it; the second volunteer a step
     // to the volunteer's side, clear of both heads; the lawmaker stands in front of the desk, whole (fdny recheck 2)
-    const cam = slide(s, f, Rm(0.25, 1.35, DESK.z - 6.9), Rm(0.25, 1.4, DESK.z - 0.9), 0.15, 50);
+    const cam = slide(s, f, Rm(0.12, 1.35, DESK.z - 7.5), Rm(0.12, 1.4, DESK.z - 0.9), 0.12, 50);
     const S2 = swap(cam, V1, L1, "petition", 1.17);
     return { light: "leg", dof: 0.1, focus: S2.card.p, cam, roomSign: LEGSIGN_LO, cards: [S2.card], grips: [S2.a, S2.b], crop: ["the clerk's desk"],
       people: [P("vol1", V1, "smile", -0.6, { heading: PI, hw: [S2.a] }), P("vol2", V2, "smile", -0.5, { heading: PI }), P("law1", L1, "smile", 0.6, { heading: PI, hw: [S2.b] })],
@@ -377,15 +377,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It took the firemen back from the state, and gave them back their old name.: by the firehouse's brick front, the state's
   // commissioner (top hat) hands the order back to Tweed, two paid firemen at Tweed's side; on "and gave them" a whip to the near
   // fireman, who holds the old act up at his chest, the name big on it
-  back: (s, f) => { const Cm = Ol(-4.45, OLD.z - 3.3), Bs = Ol(-5.3, OLD.z - 3.4), F1 = Ol(-6.1, OLD.z - 3.9), F2 = Ol(-6.8, OLD.z - 3.2);
-    if (f < BACK2) { const cam = slide({ a: s.a, b: BACK2 }, f, O3(-5.62, 1.3, OLD.z - 9.7), O3(-5.62, 1.5, OLD.z - 3.2), 0.15, 50), S2 = swap(cam, Cm, Bs, "order", 1.0);
+  back: (s, f) => { const Cm = Ol(-4.6, OLD.z - 3.3), Bs = Ol(-5.38, OLD.z - 3.4), F1 = Ol(-6.08, OLD.z - 3.75), F2 = Ol(-6.72, OLD.z - 3.3);
+    if (f < BACK2) { const cam = slide({ a: s.a, b: BACK2 }, f, O3(-5.94, 1.3, OLD.z - 9.7), O3(-5.94, 1.45, OLD.z - 3.2), 0.05, 50), S2 = swap(cam, Cm, Bs, "order", 1.0);
       return { light: "old", dof: 0.1, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
         people: [P("commish", Cm, "firm", -0.5, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.5, { heading: PI, hw: [S2.b], s: 1.06 }),
           P("paid1", F1, "beam", 0.3, { heading: PI }), P("paid2", F2, "smile", 0.4, { heading: PI })],
         subjects: [["the commissioner", head(Cm), 0.25], ["Tweed", head(Bs, 1.6), 0.25], ["a fireman", head(F1), 0.25], ["the order", S2.card.p, 0.05]] }; }
     const cam = slide({ a: BACK2, b: s.b }, f, O3(-6.3, 1.3, OLD.z - 6.9), O3(-6.3, 1.0, OLD.z - 3.9), 0.2, 48), H = held(cam, F1, "act", 0.9);
     return { light: "old", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
-      people: [P("paid1", F1, "beam", 0.3, { heading: PI, hw: H.hw }), P("paid2", F2, "smile", 0.4, { heading: PI })],
+      people: [P("paid1", F1, "beam", 0.3, { heading: PI, hw: H.hw })],
       subjects: [["a fireman", head(F1), 0.25], ["the act", H.card.p, 0.1]] }; },
   // That year, MFD came off every engine,: the engine unhitched at the firehouse; a painter scrapes M.F.D. off its panel, stepping
   // along with his scraper (arm short), standing clear of the brass dome
