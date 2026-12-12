@@ -90,6 +90,8 @@ export type St3 = {
   loco?: { z: number };
   /** the new conductor rails laid from z0 to z1 (tube-local) */
   crail?: [number, number];
+  /** (fix 4) a loose length of conductor rail from its foot on the track to its lifted end (world points) */
+  liftRail?: [V3, V3];
   /** the prison gate's leaves open (the dark passage and the yard's light show) */
   gateOpen?: boolean;
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
@@ -154,10 +156,10 @@ const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
 const PR = { a1: -20.65, gap: 0.58, z: 4.7, cx: -20.08, cy: 1.45, cz: 0.7, lx: -20.12, ly: 1.48, fov: 56 };
-const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: 3.4, y2: 0.9, z2: 3.6, lx2: -0.8, ly2: 4.2, lz2: 9.5, fov2: 62 };
-const DS = { x: 1.7, z: 30.2, y: 1.5, lx: 0.5, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.4, z2: 30.9, y2: 1.1, lx2: -2.3, ly2: 1.55, lz2: 37.5, fov2: 54, wz: 34.6 };
-const LS = { x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
-const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
+const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: 2.4, y2: 1.2, z2: 4.0, lx2: -0.4, ly2: 4.6, lz2: 9.5, fov2: 60 };
+const DS = { x: 0.95, z: 30.2, y: 1.5, lx: 0.55, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.75, z2: 32.0, y2: 1.0, lx2: -1.05, ly2: 1.55, lz2: 37.5, fov2: 58, wz: 35.65, lo: 44 };
+const LS = { bx: 30, by: 1.0, bz: -4.8, blx: 2, bly: 27, bfov: 56, x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
+const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
 const WD = { dx: -0.95, dz: 98.4, y: 1.0, ly: 6.9 };
 const DD = { x: -0.2, y: 1.45, z: -4.6, lx: -0.4, ly: 1.28, fov: 55, x2: -1.7, y2: 1.45, z2: -0.6, lx2: 1.1, ly2: 1.0, fov2: 50 };
@@ -331,33 +333,47 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Yerkes", head(Y), 0.25], ["the engineer", head(E), 0.25], ["the plan", S2.card.p, 0.08]] }; },
   // Baker Street and Waterloo, / Piccadilly, / Hampstead.: (fault 14) the dig going again under him: Yerkes at the shield with a
   // navvy holding his lamp up; the camera ahead of the tip wagon (no slab in front); the line pills all one size
-  schemes: (s, f) => { const N1 = Tb(TUN.x + 0.45, 0, TUN.face - 1.5), Y = Tb(TUN.x - 0.42, 0, TUN.face - 1.7), lampP: V3 = add(N1, -0.28, 1.28, -0.25);
+  schemes: (s, f) => { const N1 = Tb(TUN.x + 0.45, 0, TUN.face - 1.5), Y = Tb(TUN.x - 0.42, 0, TUN.face - 1.7);
+    // (fix 4: a navy-coated navvy with a lantern read as the engineer changing costume) the same engineer as in the shot before,
+    // in his brown suit and cap, holding the same plan up
     // (fix 3: one setup 2.5 s) a second picture at "Piccadilly": lower and from the tunnel's left side, closer on the two men
     const [i, ss] = beat(s, f, [Wc(8, "piccadilly")]);
     const cam = i === 0 ? move({ pos: Tb(TUN.x + 0.05, 1.45, TUN.face - 5.6), look: Tb(TUN.x + 0.02, 1.3, TUN.face) }, { pos: Tb(TUN.x - 0.08, 1.45, TUN.face - 5.4), look: Tb(TUN.x + 0.02, 1.3, TUN.face) }, f, ss.a, ss.b)
       : move({ pos: Tb(TUN.x + SC.x, SC.y, TUN.face - SC.d), look: Tb(TUN.x + SC.lx, SC.ly, TUN.face) }, { pos: Tb(TUN.x + SC.x - 0.1, SC.y, TUN.face - SC.d + 0.2), look: Tb(TUN.x + SC.lx, SC.ly, TUN.face) }, f, ss.a, ss.b);
     cam.fov = i === 0 ? 60 : SC.fov;
-    return { light: "dig", dof: 0.08, focus: head(Y), cam, lamp: lampP, people: [P("navvy1", N1, "smile", -0.3, { heading: PI, hw: [add(lampP, 0, 0.2, 0)] }), P("yerkes", Y, "smile", 0.3, { heading: PI })],
-      subjects: [["Yerkes", head(Y), 0.25], ["a navvy", head(N1), 0.25], ["the lamp", add(lampP, 0, 0.1, -0.12), 0.05], ["the shield", Tb(TUN.x, 2.6, TUN.face - 0.2), 0.5]] }; },
+    const H = held(cam, N1, "plan", 1.08, 0.62);
+    return { light: "dig", dof: 0.08, focus: head(Y), cam, people: [P("engineer", N1, "smile", -0.3, { heading: PI, hw: H.hw }), P("yerkes", Y, "smile", 0.3, { heading: PI })], cards: [H.card], grips: H.grips,
+      subjects: [["Yerkes", head(Y), 0.25], ["the engineer", head(N1), 0.25], ["the plan", H.card.p, 0.06], ["the shield", Tb(TUN.x, 2.6, TUN.face - 0.2), 0.5]] }; },
   // He electrified the steam-hauled District Railway,: (fault 15) a District platform: a steam tank engine standing in, and in
   // front of it the new conductor rails being laid, a workman kneeling at their end with both hands on the rail; Yerkes on
   // the platform above him, watching
-  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.55, 0, DS.wz);
+  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.0, 0, DS.wz);
     // (fix 3: 24 % figures over bare platform boards, one setup 2.2 s) closer, his feet near the frame's foot; a second picture
-    // at "District": low on the track bed in front of the kneeling workman, the engine and its name board over him
+    // at "District"
+    // (fix 4: the workman stood idle and the engine was cut by one edge) the second picture looks down the track from high on the
+    // platform: the workman stands at the end of the new conductor rail, lifting the next length into place with both hands,
+    // the steam engine whole and head-on behind him
     const [i, ss] = beat(s, f, [Wc(9, "district")]);
-    const cam = i === 0 ? slide(ss, f, Pf(DS.x, DS.z), Tb(STA.x + DS.lx, DS.ly, DS.lz), 0.2, DS.fov) : slide(ss, f, Tb(STA.x + DS.x2, 0, DS.z2), Tb(STA.x + DS.lx2, DS.ly2, DS.lz2), 0.15, DS.fov2);
+    const cam = i === 0 ? slide(ss, f, Pf(DS.x, DS.z), Tb(STA.x + DS.lx, DS.ly, DS.lz), 0.08, DS.fov) : slide(ss, f, Tb(STA.x + DS.x2, 0, DS.z2), Tb(STA.x + DS.lx2, DS.ly2, DS.lz2), 0.12, DS.fov2);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, i === 0 ? DS.y : DS.y2, 0) };
-    return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: 37.0 }, crail: [18, 35.0], // (fix 3 QA) each picture lists only who and what it shows: Yerkes and the engine, then the workman and the name board
-      people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { heading: PI })]  /* (fix 3 QA) standing: kneeling put his face in the caption band */,
-      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6], ["the workman", head(W1), 0.25]],
-      wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; },
+    const lift0 = Tb(STA.x - 1.0, 0.16, 37.3), lift1 = Tb(STA.x - 1.0, 1.08, DS.wz - 0.3), hA = Tb(STA.x - 1.0 + 0.1, 1.1, DS.wz - 0.28), hB = Tb(STA.x - 1.0 - 0.1, 1.1, DS.wz - 0.28);
+    return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: i === 1 ? 40.0 : DS.lo }, crail: [18, 35.0], liftRail: i === 1 ? [lift0, lift1] : undefined,
+      people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { heading: PI, hw: [hA, hB] })],
+      grips: i === 1 ? [hA, hB] : [],
+      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, DS.lo + 0.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 39.9), 0.6], ["the workman", head(W1), 0.25], ["the new rail", add(lift1, 0, 0.05, 0.3), 0.1]],
+      wholes: i === 0 ? [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)], ["the engine", Tb(STA.x - 2.3, 0, DS.lo), Tb(STA.x + 0.3, 3.6, DS.lo + 9.4)]] : [["the engine", Tb(STA.x - 2.3, 0, 40.0), Tb(STA.x + 0.3, 3.6, 49.4)]] }; },
   // ...and beside the Thames he built Lots Road,: (fault 16) from the raised terrace across the river: the whole power station on
   // its bank, Yerkes and his engineer at the parapet in front, the river's ripples between
   lots: (s, f) => { const C = Lt(32.45, -5.0), E = Lt(33.35, -4.8);
     // (fix 3: 21 % figures over a bare terrace) closer behind the pair, their feet near the frame's foot, the station whole
     // between and above them (64 frames: a split would leave a 21-frame piece, so one setup with a slow slide)
-    const cam = slide(s, f, St(BLK.LOTS + LS.x, TERRACE.y + LS.y, LS.z), St(BLK.LOTS + LS.lx, LS.ly, LOTS.st), 0.2, LS.fov);
+    // (fix 4: one setup 2.1 s, the LOTS ROAD pill landed on the chimney tops) a second picture at "Lots": from the railing in
+    // front of them, the station alone, framed low so the chimney tops sit well under the pill
+    const [i, ss] = beat(s, f, [Wc(9, "lots")]);
+    if (i === 1) { const cam = slide(ss, f, St(BLK.LOTS + LS.bx, TERRACE.y + LS.by, LS.bz), St(BLK.LOTS + LS.blx, LS.bly, LOTS.st), 2.0, LS.bfov);
+      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st), 6]],
+        wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; }
+    const cam = slide(ss, f, St(BLK.LOTS + LS.x, TERRACE.y + LS.y, LS.z), St(BLK.LOTS + LS.lx, LS.ly, LOTS.st), 0.2, LS.fov);
     return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, people: [P("yerkes", add(C, 0, TERRACE.y, 0), "smile", 0.5, { heading: PI, y0: TERRACE.y }), P("engineer", add(E, 0, TERRACE.y, 0), "smile", 0.4, { heading: PI, y0: TERRACE.y })],
       subjects: [["the power station", St(BLK.LOTS, 44, LOTS.st), 6], ["Yerkes", head(add(C, 0, TERRACE.y, 0)), 0.25]],
       wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; },
@@ -367,7 +383,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the frame, the station's base near the bottom fifth, the whole hall and chimneys over it; three workmen at its door for
   // scale; a slow arc (a split at "power" would leave 31- and 40-frame pieces of the same far view)
   big: (s, f) => { const D = Lt(0, LOTS.st - 1.5), W1 = Lt(6.6, LOTS.far + 2.2), W2 = Lt(5.8, LOTS.far + 2.6), W3 = Lt(7.3, LOTS.far + 2.9);
-    const cam = slide(s, f, St(BLK.LOTS + BG.x, BG.y, LOTS.st - BG.d), St(BLK.LOTS + BG.lx, BG.ly, LOTS.st), 3.0, BG.fov);
+    // (fix 4: one view held 2.4 s, the workmen at the door 2 % tall) a second picture at "power": in the yard at the door, the
+    // three workmen side by side, big, the hall's wall towering over them and running past both edges
+    const [i, ss] = beat(s, f, [Wc(9, "power")]);
+    if (i === 1) { const Z = LOTS.st - BG.wz, w1 = Lt(BG.wx + BG.wg, Z), w2 = Lt(BG.wx, Z + 0.2), w3 = Lt(BG.wx - BG.wg, Z);
+      const cam = slide(ss, f, St(BLK.LOTS + BG.cx, BG.cy, Z - BG.cd), St(BLK.LOTS + BG.wx - 0.2, BG.cly, LOTS.st), 0.15, BG.cfov);
+      return { light: "london", dof: 0.05, focus: head(w2), cam, shadowR: 30, people: [P("navvy2", w1, "smile", 0.2, { heading: PI }), P("engineer", w2, "smile", 0, { heading: PI }), P("navvy1", w3, "smile", -0.2, { heading: PI })],
+        subjects: [["a workman", head(w1), 0.25], ["the engineer", head(w2), 0.25], ["a workman", head(w3), 0.25], ["the hall", St(BLK.LOTS + BG.wx, 4.2, LOTS.st - 0.2), 1]],
+        wholes: [["the hall front", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.h, LOTS.st + 0.5)]] }; }
+    const cam = slide(ss, f, St(BLK.LOTS + BG.x, BG.y, LOTS.st - BG.d), St(BLK.LOTS + BG.lx, BG.ly, LOTS.st), 2.0, BG.fov);
     const ppl = [P("engineer", W1, "smile", 0, { heading: PI, extra: true }), P("navvy1", W2, "smile", 0, { heading: PI, extra: true }), P("navvy2", W3, "smile", 0, { heading: PI, extra: true })];
     return { light: "london", dof: 0, focus: D, cam, shadowR: 70, people: ppl,
       subjects: [["the power station", St(BLK.LOTS, 44, LOTS.st), 6]],

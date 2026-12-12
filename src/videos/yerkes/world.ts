@@ -203,6 +203,7 @@ export class YkWorld {
       T.lamps.forEach((l) => (l.intensity = 6));
       T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z);
       T.loco.visible = !!st.loco; if (st.loco) T.loco.position.set(SET.tube[0] + STA.x - 1.0, 0, st.loco.z);
+      T.lift.visible = !!st.liftRail; if (st.liftRail) { const [a, b] = st.liftRail, va = V(...a), vb = V(...b); T.lift.position.copy(va); T.lift.lookAt(vb); T.lift.scale.set(1, 1, va.distanceTo(vb)); }
       T.crail.visible = !!st.crail; if (st.crail) { const [z0, z1] = st.crail, Lc = Math.max(0.1, z1 - z0); T.crail.position.set(SET.tube[0] + STA.x - 1.0, 0, z0); T.crail.scale.set(1, 1, Lc);
         const pots = T.crail.getObjectByName("pots")!; pots.scale.set(1, 1, 1 / Lc); pots.children.forEach((m) => (m.visible = m.position.z <= Lc)); }
       T.roundel.visible = !!st.roundel; if (st.roundel) { const r0 = st.roundel; T.roundel.position.set(...r0); T.roundel.rotation.set(0, Math.PI, 0);

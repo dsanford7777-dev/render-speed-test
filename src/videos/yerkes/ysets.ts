@@ -361,7 +361,7 @@ export function buildRoom(): RoomSet {
 
 // =====================================================================================================================
 export type TubeKind = "dig" | "bakerloo" | "picc" | "hamp" | "district" | "empty";
-export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial; band: THREE.MeshLambertMaterial; roundel: THREE.Group; loco: THREE.Group; crail: THREE.Group };
+export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial; band: THREE.MeshLambertMaterial; roundel: THREE.Group; loco: THREE.Group; crail: THREE.Group; lift: THREE.Mesh };
 export const STA_AY = 2.4;
 export function buildTube(): TubeSet {
   const G = new THREE.Group(), ox = SET.tube[0], tunnel = new THREE.Group(), station = new THREE.Group(); G.add(tunnel, station);
@@ -379,7 +379,7 @@ export function buildTube(): TubeSet {
     rb.add(B(ox - r + 0.2, ay - 0.06, L - 0.3, ox + r - 0.2, ay + 0.06, L - 0.1), steel);
     for (const s of [-1, 1]) rb.add(at(cyl(0.08, 0.08, 1.4, 10), ox + s * 1.0, ay + 0.5, L - 0.9, Math.PI / 2), steel);
     // a tip wagon on the rails with spoil in it
-    rb.add(B(ox - 0.45, 0.15, L - 6.2, ox + 0.45, 0.8, L - 4.6), M("ykTip", "#5a4a3a")); rb.add(B(ox - 0.4, 0.8, L - 6.1, ox + 0.4, 0.98, L - 4.7), M("ykClay", "#8a7458"));
+    rb.add(B(ox - 0.45, 0.15, L - 14.2, ox + 0.45, 0.8, L - 12.6), M("ykTip", "#5a4a3a")); rb.add(B(ox - 0.4, 0.8, L - 14.1, ox + 0.4, 0.98, L - 12.7), M("ykClay", "#8a7458"));  // (fix 4) behind every camera: it was cut by the frame edge
     rb.build(tunnel, true);
     for (const z of [8, 24, L - 3]) { const gl = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffe2a0" })); gl.position.set(ox + r * 0.62, ay + r * 0.62, z); tunnel.add(gl);
       const pl = new THREE.PointLight("#ffd898", 0, 16, 1.3); pl.position.copy(gl.position).add(V(-0.3, -0.3, 0)); tunnel.add(pl); lamps.push(pl); } }
@@ -465,6 +465,8 @@ export function buildTube(): TubeSet {
     const pots = new THREE.Group(); pots.name = "pots"; crail.add(pots);
     for (let k = 0; k < 40; k++) for (const xx of [0, -1.15]) { const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 10), pot); pm.position.set(xx, 0.06, k * 2.0); pots.add(pm); }
     crail.visible = false; station.add(crail); }
+  // (fix 4) the next length of conductor rail, lifted at one end by the workman laying it (posed by the world, 1 m long along z)
+  const lift = new THREE.Mesh(B(-0.04, -0.04, 0, 0.04, 0.04, 1), M("ykCrail", "#d8d8dc")); lift.visible = false; station.add(lift);
   noInk(G); shadowAll(G);
-  return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze, roundel, loco, crail };
+  return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze, roundel, loco, crail, lift };
 }
