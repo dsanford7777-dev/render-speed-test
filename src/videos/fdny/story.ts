@@ -317,7 +317,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Volunteers out, paid firemen in,: two volunteers in red walk out of the bay and off to the right; two paid men in the new dark
   // blue uniform walk in past them from the left, on the near side (opposite ways, never overlapping)
   outin: (s, f) => { const u = u01(s, f), ph = (f * 0.05) % 1;
-    const V1 = Ol(0.3 - 1.5 * u, OLD.z - 1.4), V2 = Ol(1.2 - 1.5 * u, OLD.z - 0.9), P1 = Ol(-0.4 + 1.0 * u, OLD.z - 4.2), P2 = Ol(-1.15 + 0.9 * u, OLD.z - 4.6);
+    const V1 = Ol(0.3 - 1.5 * u, OLD.z - 1.4), V2 = Ol(1.2 - 1.5 * u, OLD.z - 0.9), P1 = Ol(-0.4 + 1.0 * u, OLD.z - 4.2), P2 = Ol(-0.95 + 0.8 * u, OLD.z - 4.6);
     const cam = move({ pos: O3(-0.4, 1.7, OLD.z - 9.6), look: O3(-0.4, 1.2, OLD.z - 2.5), fov: 50 }, { pos: O3(-0.35, 1.7, OLD.z - 9.4), look: O3(-0.35, 1.2, OLD.z - 2.5), fov: 50 }, f, s.a, s.b);
     return { light: "old", dof: 0.05, focus: head(P1), cam, shadowR: 30,
       people: [P("six1", V1, "nervous", 0, { side: { phase: ph, mirror: true, stride: 0.7 } }), P("six2", V2, "nervous", 0, { side: { phase: (ph + 0.5) % 1, mirror: true, stride: 0.7 } }),
