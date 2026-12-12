@@ -250,7 +250,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the two of them standing at a house with the buckets, the half card dropping in over the town
   older: (s, f) => {
     if (f < HALF) { const u = clamp01((f - s.a) / Math.max(1, HALF - s.a)), ph = (f * 0.07) % 1, W1 = Am(-4.3 + 1.05 * u, 0.25), W2 = Am(-5.0 + 1.05 * u, 1.1), h1 = add(W1, 0.05, 1.0, -0.3), h2 = add(W2, 0.05, 1.0, -0.3);
-      const cam = slide({ a: s.a, b: HALF }, f, A3(-4.1, 1.35, -3.6), A3(-4.1, 1.55, 3.0), -0.4, 52);
+      const cam = slide({ a: s.a, b: HALF }, f, A3(-4.1, 1.35, -3.6), A3(-4.1, 1.55, 3.0), -0.4, 58);
       return { light: "dutch", dof: 0.04, focus: head(W1), cam, board: "old", buckets: [h1, h2],
         people: [P("warden1", W1, "set", 0, { side: { phase: ph, mirror: false, stride: 0.8, carry: h1 } }), P("warden2", W2, "set", 0, { side: { phase: (ph + 0.5) % 1, mirror: false, stride: 0.8, carry: h2 } })],
         subjects: [["a warden", head(W1), 0.25], ["the other warden", head(W2), 0.25], ["the name board", A3(AM.postX, AM.boardY, AM.postZ - 0.1), 0.2]],
@@ -274,7 +274,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // onto it); the warden walks along the lane under it, in full view
   // (fdny review 5: the post ran up out of his hat) he walks to screen right, never crossing the post's line, the camera
   // tracking after him
-  town: (s, f) => { const u = u01(s, f), Wk = Am(AM.postX - 0.6 - 0.45 * u, AM.postZ - 1.8), bd: V3 = A3(AM.postX, AM.boardY, AM.postZ - 0.1), hand = add(Wk, 0, 1.0, -0.3);
+  town: (s, f) => { const u = u01(s, f), Wk = Am(AM.postX - 0.55 - 0.3 * u, AM.postZ - 1.8), bd: V3 = A3(AM.postX, AM.boardY, AM.postZ - 0.1), hand = add(Wk, 0, 1.0, -0.3);
     const cam = slide(s, f, A3(AM.postX - 0.3, 1.4, AM.postZ - 5.2), A3(AM.postX - 0.3, 1.38, AM.postZ), 0.3, 56);
     return { light: "dutch", dof: 0.03, focus: bd, cam, board: "old", buckets: [hand],
       people: [P("warden2", Wk, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75, carry: hand } })],
@@ -284,7 +284,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   york: (s, f) => { const Sg = Am(AM.postX - 1.05, AM.postZ - 0.15), bd: V3 = A3(AM.postX, AM.boardY, AM.postZ - 0.1);
     // (fdny review 5: the UNTIL 1664 stamp sat on the board's corner) aimed higher, the board under the stamp's bottom edge; the
     // camera drifts in and across (a real move)
-    const cam = move({ pos: A3(AM.postX - 0.75, 1.5, AM.postZ - 7.6), look: A3(AM.postX - 0.5, 1.82, AM.postZ), fov: 50 }, { pos: A3(AM.postX - 0.2, 1.4, AM.postZ - 7.0), look: A3(AM.postX - 0.4, 1.78, AM.postZ), fov: 50 }, f, s.a, s.b);
+    const cam = move({ pos: A3(AM.postX - 0.75, 1.5, AM.postZ - 7.6), look: A3(AM.postX - 0.5, 1.82, AM.postZ), fov: 50 }, { pos: A3(AM.postX - 0.55, 1.4, AM.postZ - 7.0), look: A3(AM.postX - 0.6, 1.78, AM.postZ), fov: 50 }, f, s.a, s.b);
     return { light: "dutch", dof: 0.1, focus: bd, cam, board: "new", boardDown: A3(AM.postX - 0.45, 0.03, AM.postZ - 1.5),
       people: [P("english", Sg, "smile", 0.5, { heading: PI, hw: [A3(AM.postX - 0.12, 1.25, AM.postZ - 0.14)] })],
       subjects: [["the NEW YORK board", bd, 0.2], ["the Englishman", head(Sg), 0.25]],
@@ -573,7 +573,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hp = add(Bs, r[0] * 0.52 + (cam.pos[0] - Bs[0]) * 0.06, 1.42, r[2] * 0.52 + (cam.pos[2] - Bs[2]) * 0.06), hw: V3[] = [add(hp, -r[0] * 0.13, -0.05, -r[2] * 0.13)];
     return { light: "old", dof: 0.05, focus: hp, cam, closeup: true, helmet: { p: hp, yaw: Math.atan2(Bs[0] - cam.pos[0], Bs[2] - cam.pos[2]) }, grips: hw,
       people: [P("boss", Bs, "beam", -0.6, { heading: PI, hw, s: 1.08 })],
-      subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the helmet", add(hp, 0, 0.08, 0), 0.05]] }; },
+      subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the helmet", (() => { const d = [cam.pos[0] - hp[0], cam.pos[1] - hp[1], cam.pos[2] - hp[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return add(hp, d[0] / l * 0.3, 0.1 + d[1] / l * 0.3, d[2] / l * 0.3); })(), 0.05]] }; },
   // Did you think the fire department came first?: today's engine further off, FDNY whole on its side; the firefighter right of
   // centre in front of it, friendly; the engine parked right of the bays, so the open apron on the left is where the mascot stands (his feet on the ground)
   end: (s, f) => { const Ff = To(-1.25, -8.6), tk = { p: To(FH.truckX + 1.42, FH.truckZ), yaw: 0 }, fd = T3(FH.truckX + 1.42 - 1.15, 2.38, FH.truckZ - 1.27);
@@ -592,7 +592,7 @@ void truckBox; void AM;
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   // fix 5: the local framing check (people clear of the Like / Share column and whole in frame)
   petition: { dx: 0.1, z: 1.12 }, worded: { dx: 0.1, z: 1.06 }, race: { dx: 0.15, z: 1.12 }, state: { dx: 0.2 }, state2: { z: 1.06 },
-  five: { dx: 0.05, z: 1.12 }, back: { dx: 0.1, z: 1.12 }, paint: { dx: 0.2 }, order: { dx: 0.2, z: 1.12 }, town: { dx: 0.3 },
+  five: { dx: 0.05, z: 1.12 }, back: { dx: 0.1, z: 1.12 }, paint: { dx: 0.2 }, order: { dx: 0.2, z: 1.12 }, town: { dx: 0.1 },
 
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
@@ -628,7 +628,7 @@ export const ITEMS = (): Item[] => ([
   { key: "5y", kind: "stamp", text: "5 YEARS", f0: S("five"), f1: snap(W(11, "in")), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "1870", kind: "stamp", text: "1870", f0: snap(W(11, "in")), f1: B("five"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "boss", kind: "pill", text: "BOSS TWEED", sub: "boss of tammany hall", f0: S("boss"), f1: B("boss"), y: 21, size: 80, tail: true, tailPx: 60 },
-  { key: "1798b", kind: "stamp", text: "1798", f0: LEGAL2, f1: B("legal"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1798b", kind: "stamp", text: "1798", f0: LEGAL2, f1: B("legal"), x: 60, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
