@@ -95,8 +95,6 @@ export type St3 = {
   pumpers?: { p: V3; yaw: number; rope?: V3[] }[]; pumpCrop?: boolean;
   /** the steam engine (yaw 0 = forward toward +x); panel = its lettering, k = how far a change has got */
   steam?: { p: V3; yaw: number; hitched?: boolean; moving?: boolean; phase?: number; panel?: PanelState; k?: number; reins?: V3[] }; steamCrop?: boolean;
-  /** pewter mugs held up in a hand (each at the handle, where the hand is) */
-  mugs?: V3[];
   /** leather buckets (each at its bail's top, where the hand is) */
   buckets?: V3[];
   trumpet?: { p: V3; dir: V3 };
@@ -415,78 +413,89 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("paid1", M1, "smile", -0.3, { heading: PI * 0.6, hw: [add(bit, 0, 0, -0.08)] }), P("driver", d, "smile", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI / 2, hw: rh })],
       subjects: [["the driver", head(d, 0.85), 0.25]] }; },
   // that same Boss Tweed, by then the boss of Tammany Hall,: the club, years on: Tweed, big and stout in a black frock coat, stands
-  // alone in front, centred under his name pill; behind him at the table two Tammany men deal cards, turned to him
-  boss: (s, f) => { const Bs = Rm(0.0, 0, 0.4), T1 = Rm(TABLE.x + 0.8, 0, TABLE.z + 0.6), T2 = Rm(TABLE.x - 0.8, 0, TABLE.z + 0.6), d1 = Rm(TABLE.x + 0.45, TABLE.y + 0.02, TABLE.z), d2 = Rm(TABLE.x - 0.45, TABLE.y + 0.02, TABLE.z);
-    const cam = move({ pos: Rm(0.1, 1.55, -3.6), look: Rm(-0.05, 1.3, 0.6), fov: 50 }, { pos: Rm(0.08, 1.55, -3.35), look: Rm(-0.05, 1.3, 0.6), fov: 50 }, f, s.a, s.b);
+  // alone in front, centred under his name pill; behind him two Tammany men stand at the table, their hands on its top among
+  // the mugs and cards, turned to him (fdny review 4: they sat on nothing, so now they stand)
+  boss: (s, f) => { const Bs = Rm(0.0, 0, 0.4), T1 = Rm(TABLE.x + 0.75, 0, TABLE.z + 0.72), T2 = Rm(TABLE.x - 0.75, 0, TABLE.z + 0.72), d1 = Rm(TABLE.x + 0.5, TABLE.y + 0.02, TABLE.z + 0.3), d2 = Rm(TABLE.x - 0.5, TABLE.y + 0.02, TABLE.z + 0.3);
+    const cam = move({ pos: Rm(0.1, 1.55, -3.7), look: Rm(-0.05, 1.3, 0.6), fov: 50 }, { pos: Rm(0.0, 1.5, -3.1), look: Rm(-0.05, 1.32, 0.6), fov: 50 }, f, s.a, s.b);
     return { light: "club", dof: 0.08, focus: head(Bs), cam, crop: ["the table"],
-      people: [P("boss", Bs, "sly", 0, { heading: PI, s: 1.1 }), P("tam1", T1, "smile", -0.6, { heading: PI, mode: "sit", seated: true, hw: [d1] }), P("tam2", T2, "smile", 0.6, { heading: PI, mode: "sit", seated: true, hw: [d2] })],
+      people: [P("boss", Bs, "sly", 0, { heading: PI, s: 1.1 }), P("tam1", T1, "smile", -0.6, { heading: PI, hw: [d1] }), P("tam2", T2, "smile", 0.6, { heading: PI, hw: [d2] })],
       subjects: [["Tweed", head(Bs, 1.65), 0.25]] }; },
-  // ...pushed a new city charter through the state legislature.: in the chamber, Tweed at the end of the clerk's desk pushes the
-  // charter across it to the worried lawmaker behind it (his hand on it, the paper lying flat); the desk bare apart from it
-  charter: (s, f) => { const Bs = Rm(1.05, 0, DESK.z - 0.6), L1 = Rm(-0.35, 0, DESK.z + 0.6), k = smooth(u01(s, f)), cp = Rm(0.55 - 0.55 * k, DESK.y + 0.056, DESK.z - 0.12);
-    const hand = add(cp, 0.13, 0.012, -0.12), card: Card = { kind: "charter", p: cp, spin: Math.PI, s: 1, flat: true };
-    const cam = slide(s, f, Rm(0.4, 1.9, DESK.z - 4.9), Rm(0.35, 1.0, DESK.z - 0.1), 0.1, 52);
-    return { light: "leg", dof: 0.08, focus: cp, cam, roomSign: LEGSIGN, cards: [card], grips: [hand], crop: ["the clerk's desk"],
-      people: [P("boss", Bs, "sly", 0.5, { heading: PI * 1.3, hw: [hand], s: 1.08 }), P("law1", L1, "nervous", 0.4, { heading: PI, low: true })],
-      subjects: [["Tweed", head(Bs, 1.62), 0.25], ["the charter", cp, 0.05], ["the lawmaker", head(L1), 0.25]] }; },
+  // ...pushed a new city charter through the state legislature.: in the chamber, Tweed holds the CITY CHARTER 1870 up at his
+  // chest in both hands, the lettering to us, while the 1870 lawmaker (his own face: brown hair, moustache, green suit, not the
+  // 1798 man) looks at it, worried; the camera close and swinging round them (fdny review 4: the charter lay flat, unreadable)
+  charter: (s, f) => { const Bs = Rm(0.3, 0, DESK.z - 0.75), L3 = Rm(-0.3, 0, DESK.z - 0.35);
+    const cam = orbit(s, f, Rm(0.1, 1.03, DESK.z - 0.65), 3.7, -16, 8, 1.5, 1.3, 46);
+    const H = held(cam, Bs, "charter", 1.1, 1.25);
+    return { light: "leg", dof: 0.06, focus: H.card.p, cam, roomSign: LEGSIGN, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
+      people: [P("boss", Bs, "sly", 0.2, { heading: PI, hw: H.hw, s: 1.08 }), P("law3", L3, "nervous", 0.6, { heading: PI * 1.1 })],
+      subjects: [["Tweed", head(Bs, 1.62), 0.25], ["the charter", H.card.p, 0.1], ["the lawmaker", head(L3), 0.25]] }; },
   // It took the firemen back from the state, and gave them back their old name.: by the firehouse's brick front, the state's
   // commissioner (top hat) hands the order back to Tweed, two paid firemen at Tweed's side; on "and gave them" a whip to the near
   // fireman, who holds the old act up at his chest, the name big on it
-  back: (s, f) => { const Cm = Ol(-4.6, OLD.z - 3.3), Bs = Ol(-5.38, OLD.z - 3.4), F1 = Ol(-6.08, OLD.z - 3.75), F2 = Ol(-6.72, OLD.z - 3.3);
-    if (f < BACK2) { const cam = slide({ a: s.a, b: BACK2 }, f, O3(-5.94, 1.3, OLD.z - 9.7), O3(-5.94, 1.45, OLD.z - 3.2), 0.05, 50), S2 = swap(cam, Cm, Bs, "order", 1.0);
+  back: (s, f) => { const Cm = Ol(-4.75, OLD.z - 3.35), Bs = Ol(-5.45, OLD.z - 3.4), F1 = Ol(-6.15, OLD.z - 2.85), F2 = Ol(-6.75, OLD.z - 2.55);
+    // (fdny review 4: the commissioner's arm was at the left edge and the four stood in a row) the commissioner and Tweed face
+    // each other over the order, the two paid firemen a step behind Tweed; the camera swings round them
+    if (f < BACK2) { const cam = orbit({ a: s.a, b: BACK2 }, f, Ol(-5.55, OLD.z - 3.2), 5.6, 22, 6, 1.5, 1.35, 46, 1.12), S2 = swap(cam, Cm, Bs, "order", 1.12);
       return { light: "old", dof: 0.1, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
-        people: [P("commish", Cm, "firm", -0.5, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.5, { heading: PI, hw: [S2.b], s: 1.06 }),
-          P("paid1", F1, "beam", 0.3, { heading: PI }), P("paid2", F2, "smile", 0.4, { heading: PI })],
+        people: [P("commish", Cm, "firm", -0.8, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.8, { heading: PI, hw: [S2.b], s: 1.06 }),
+          P("paid1", F1, "beam", 0.5, { heading: PI }), P("paid2", F2, "smile", 0.5, { heading: PI })],
         subjects: [["the commissioner", head(Cm), 0.25], ["Tweed", head(Bs, 1.6), 0.25], ["a fireman", head(F1), 0.25], ["the order", S2.card.p, 0.05]] }; }
-    const cam = slide({ a: BACK2, b: s.b }, f, O3(-6.3, 1.3, OLD.z - 6.9), O3(-6.3, 1.0, OLD.z - 3.9), 0.2, 48), H = held(cam, F1, "act", 0.9);
+    // then the near fireman holds the old act up, the camera far enough back that the paper ends above the captions
+    const cam = orbit({ a: BACK2, b: s.b }, f, Ol(-6.15, OLD.z - 2.85), 4.0, -12, 4, 1.25, 1.15, 48, 0.85), H = held(cam, F1, "act", 0.88);
     return { light: "old", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("paid1", F1, "beam", 0.3, { heading: PI, hw: H.hw })],
       subjects: [["a fireman", head(F1), 0.25], ["the act", H.card.p, 0.1]] }; },
   // That year, MFD came off every engine,: the engine unhitched at the firehouse; a painter scrapes M.F.D. off its panel, stepping
   // along with his scraper (arm short), standing clear of the brass dome
-  scrape: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), k = smooth(clamp01((f - s.a - 6) / (s.b - s.a - 14))), tp = add(pn, 0.5 - 1.0 * k, -0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD + 0.62, 3.1);
+  scrape: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), k = smooth(clamp01((f - s.a - 6) / (s.b - s.a - 14))), tp = add(pn, 0.5 - 1.0 * k, -0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD + 0.62, 2.8);
     const cam = slide(s, f, O3(pn[0] - BLK.OLD - 0.9, 1.5, -0.6), O3(pn[0] - BLK.OLD + 0.15, 1.2, 3.4), 0.15, 56);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: "mfd-off", k }, steamCrop: true, tool: { kind: "scraper", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "set", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
   // ...and four letters went on: FDNY.: from further left and lower, the painter brushes F.D.N.Y. on, letter by letter, standing on
   // the brush's right so every letter already painted stays clear of his head, his hand on the brush's handle (fdny recheck 1);
   // the caption is muted once all four are up
-  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.5, 3.1);
-    const cam = slide(s, f, O3(pn[0] - BLK.OLD - 2.85, 1.1, -0.4), O3(pn[0] - BLK.OLD - 0.42, 1.3, 3.4), 0.15, 50);
+  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.5, 2.75);
+    // (fdny review 4: he stood inside the front wheel, and the camera only crept) he stands well out in front of the wheels, and
+    // the camera swings round the panel, low
+    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.4, 1.2, 3.35), 4.5, -40, -22, 1.0, 1.2, 50, 0.1);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: k >= 1 ? "fdny" : "fdny-on", k }, steamCrop: true, tool: { kind: "brush", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "smile", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
-  // So the order isn't about who came first.: today again, low and three-quarter on the cab's door with its emblem; the firefighter
-  // and the boy either side of it
+  // So the order isn't about who came first.: today again, low and three-quarter on the cab's door with its emblem; the chief
+  // from the opening (the same man, fdny review 4) and the boy either side of it
   order: (s, f) => { const Ff = To(3.85, 6.15), By = To(2.05, 6.0);
     const cam = slide(s, f, T3(2.95, 0.95, 2.1), T3(2.95, 1.55, FH.truckZ - 1.25), 0.3, 54);
     return { light: "today", dof: 0.05, focus: EMB, cam, truck: TRK, truckCrop: true,
-      people: [P("ff", Ff, "smile", -0.5, { heading: PI }), P("boy", By, "smile", 0.5, { heading: PI })],
+      people: [P("senior", Ff, "smile", -0.5, { heading: PI }), P("boy", By, "smile", 0.5, { heading: PI })],
       subjects: [["the firefighter", head(Ff), 0.25], ["the boy", head(By, 1.0), 0.2], ["the emblem", EMB, 0.2]] }; },
-  // It's the department's old legal name from 1798,: the chamber, from the far side: the lawmaker holds the act at his chest, a
-  // volunteer laughing beside him (1798 stamped over the whole shot)
-  legal: (s, f) => { const L1 = Rm(0.0, 0, DESK.z - 0.85), V1 = Rm(0.8, 0, DESK.z - 1.0);
-    const cam = slide(s, f, Rm(0.25, 1.4, DESK.z - 4.45), Rm(0.25, 1.28, DESK.z - 0.85), 0.1, 50);
-    const H = held(cam, L1, "act", 0.97);
+  // It's the department's old legal name from 1798,: the chamber: the lawmaker, right of centre, holds the act at his chest, the
+  // 1798 stamp on the left over the bare wall, clear of his head (fdny review 4: the stamp sat on the two men's heads, the camera
+  // held still and the act ran down under "FROM 1798"); the camera swings across him, aimed low enough that the whole act, its
+  // OF NEW YORK line too, ends above the captions
+  legal: (s, f) => { const L1 = Rm(0.0, 0, DESK.z - 0.85);
+    const cam = orbit(s, f, Rm(0.25, 0.89, DESK.z - 0.9), 3.8, 12, -6, 1.25, 1.15, 50);
+    const H = held(cam, L1, "act", 0.92);
     return { light: "leg", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
-      people: [P("law1", L1, "smile", 0.3, { heading: PI, hw: H.hw }), P("vol1", V1, "beam", -0.5, { heading: PI * 1.1 })],
+      people: [P("law1", L1, "smile", 0.3, { heading: PI, hw: H.hw })],
       subjects: [["the act", H.card.p, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
   // ...back in use thanks to a charter pushed by an old fireman.: Tweed in his frock coat at his old firehouse, wearing his old
   // Engine 6 helmet again, the charter at his chest in both hands (its top under his chin)
   oldfire: (s, f) => { const Bs = Ol(-2.9, OLD.z - 2.9);
-    const cam = move({ pos: O3(-2.9, 1.35, OLD.z - 6.3), look: O3(-2.9, 1.05, OLD.z - 2.9), fov: 46 }, { pos: O3(-2.85, 1.35, OLD.z - 6.05), look: O3(-2.9, 1.05, OLD.z - 2.9), fov: 46 }, f, s.a, s.b);
-    const H = held(cam, Bs, "charter", 0.95);
+    // (fdny review 4: a creep only, and the captions covered the charter's foot) the camera swings round him, the charter (as
+    // big as in the chamber) ending above the captions and his helmet clear of the top
+    const cam = orbit(s, f, O3(-2.9, 0.93, OLD.z - 2.9), 4.0, 14, -4, 1.35, 1.25, 46);
+    const H = held(cam, Bs, "charter", 0.98, 1.25);
     return { light: "old", dof: 0.05, focus: head(Bs), cam, cards: [H.card], grips: H.grips,
       people: [P("bossH", Bs, "sly", 0, { heading: PI, hw: H.hw, s: 1.06 })],
       subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the charter", H.card.p, 0.05]] }; },
   // Did you think the fire department came first?: today's engine further off, FDNY whole on its side; the firefighter right of
   // centre in front of it, friendly; the engine parked right of the bays, so the open apron on the left is where the mascot stands (his feet on the ground)
-  end: (s, f) => { const Ff = To(-0.45, -9.0), tk = { p: To(FH.truckX - 2.4, FH.truckZ), yaw: 0 }, fd = T3(FH.truckX - 2.4 - 1.15, 2.38, FH.truckZ - 1.27);
+  end: (s, f) => { const Ff = To(-1.25, -8.6), tk = { p: To(FH.truckX + 1.42, FH.truckZ), yaw: 0 }, fd = T3(FH.truckX + 1.42 - 1.15, 2.38, FH.truckZ - 1.27);
     // the engine whole with FDNY on its side, the apron on the left under the mascot's feet; the firefighter brought right up
     // to us, whole, left of centre in front of the engine's middle (clear of FDNY and the cab), so the street under the engine
     // is his, not bare asphalt (fdny recheck 2)
     const cam = move({ pos: T3(-0.9, 1.4, -13.5), look: T3(-0.9, 1.2, FH.truckZ), fov: 50 }, { pos: T3(-0.9, 1.4, -13.2), look: T3(-0.9, 1.2, FH.truckZ), fov: 50 }, f, s.a, s.b);
     return { light: "today", dof: 0.04, focus: head(Ff), cam, truck: tk, truckCrop: true, people: [P("ff", Ff, "smile", 0.3, { heading: PI * 0.95 })],
-      subjects: [["the firefighter", head(Ff), 0.25], ["FDNY", fd, 0.4]] }; },
+      subjects: [["the firefighter", head(Ff), 0.25], ["FDNY", fd, 0.4], ["FDNY-bottom", add(fd, 0, -0.3, 0), 0.1]] }; },
 };
 
 void truckBox; void AM;
@@ -527,7 +536,7 @@ export const ITEMS = (): Item[] => ([
   { key: "5y", kind: "stamp", text: "5 YEARS", f0: S("five"), f1: snap(W(11, "in")), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "1870", kind: "stamp", text: "1870", f0: snap(W(11, "in")), f1: B("five"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "boss", kind: "pill", text: "BOSS TWEED", sub: "boss of tammany hall", f0: S("boss"), f1: B("boss"), y: 21, size: 80, tail: true, tailPx: 60 },
-  { key: "1798b", kind: "stamp", text: "1798", f0: S("legal"), f1: B("legal"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1798b", kind: "stamp", text: "1798", f0: S("legal"), f1: B("legal"), x: 27, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
