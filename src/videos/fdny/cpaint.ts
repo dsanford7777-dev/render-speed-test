@@ -168,9 +168,20 @@ export const rowFrontTex = (key: string, wm: number, hm: number, brick: string, 
       for (let i = 0; i < nw; i++) { const x = i * (W / nw) + 0.3 * PX, w = W / nw - 0.6 * PX; const gr = g.createLinearGradient(0, y, 0, H); gr.addColorStop(0, "#6a7a86"); gr.addColorStop(1, "#2e3640"); g.fillStyle = gr; g.fillRect(x, y + 0.7 * PX, w, 2.6 * PX); g.strokeStyle = "#4a3a2a"; g.lineWidth = 8; g.strokeRect(x, y + 0.7 * PX, w, 2.6 * PX); } }
   }); };
 /** the dark interior seen through an open bay or arched door: deep shade, a faint floor and back-wall light */
-export const bayTex = () => ctex("fdBay", 256, 256, (g) => {
-  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#2a2624"); gr.addColorStop(0.7, "#3a3430"); gr.addColorStop(1, "#5a524a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-  const rg = g.createRadialGradient(128, 150, 10, 128, 150, 140); rg.addColorStop(0, "rgba(200,180,140,0.35)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); });
+export const bayTex = () => ctex("fdBay3", 512, 640, (g, r) => {
+  // the engine bay's back wall, lamp-lit: whitewashed brick, darker toward the top, a warm pool of light low in the middle
+  // (plain: hose coils and buckets hung on it read as symbols behind heads, fdny review 1)
+  const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, "#6a5c4c"); gr.addColorStop(0.35, "#b8a88e"); gr.addColorStop(1, "#d8cab0"); g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
+  for (let y = 0; y < 640; y += 22) for (let x = (y / 22) % 2 ? -20 : 0; x < 512; x += 48) { g.fillStyle = `rgba(90,70,50,${0.05 + r() * 0.05})`; g.fillRect(x, y, 46, 20); }
+  const rg = g.createRadialGradient(256, 460, 20, 256, 460, 300); rg.addColorStop(0, "rgba(255,230,170,0.45)"); rg.addColorStop(1, "rgba(255,230,170,0)"); g.fillStyle = rg; g.fillRect(0, 0, 512, 640);
+});
+/** Engine Company 6's plate: a white disc with a black 6 and a black rim */
+export const sixTex = () => ctex("fdSix", 256, 256, (g) => {
+  g.fillStyle = "#f2eee2"; g.beginPath(); g.arc(128, 128, 124, 0, 6.3); g.fill(); g.strokeStyle = "#120c16"; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 112, 0, 6.3); g.stroke();
+  g.fillStyle = "#120c16"; g.font = `900 190px ${TIMES}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("6", 128, 140); });
+/** smoke from a fire down the street: soft grey billows, darker at the base */
+export const smokeTex = () => ctex("fdSmoke", 256, 256, (g) => {
+  const rg = g.createRadialGradient(128, 128, 10, 128, 128, 126); rg.addColorStop(0, "rgba(96,90,88,0.95)"); rg.addColorStop(0.6, "rgba(110,104,100,0.8)"); rg.addColorStop(1, "rgba(120,114,110,0)"); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); });
 /** a framed picture of a tiger on the clubroom's wall (Tammany's emblem) */
 export const tigerTex = () => ctex("fdTiger", 512, 400, (g) => {
   g.fillStyle = "#b8902e"; g.fillRect(0, 0, 512, 400); g.fillStyle = "#e8dcc0"; g.fillRect(28, 28, 456, 344);

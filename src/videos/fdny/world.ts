@@ -68,21 +68,24 @@ export const OUT: Record<string, Who> = {
   vol2: who({ jacket: "#a82428", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8d8a8"), skin: "#e8bc96", hair: "#3a2a1e", buttons: "#ece6d2", sleeve: "#a82428", shirt: "#a82428" } as Outfit, 6032, "vol2"),
   law1: who(H({ jacket: "#2a2e3e", pants: "#2a2e3e", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#c8b080", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#f4f4f0" }) as Outfit, 6041, "law1"),
   law2: who(H({ jacket: "#4a3a2e", pants: "#3a3028", boots: "#141418", hat: "hair", hair: "#6a5a4a", browCol: "#5a4a3a", buttons: "#c8b080", skin: "#f0caa4", shirt: "#f4f4f0", tie: "#f4f4f0", glasses: true }) as Outfit, 6042, "law2"),
-  // the 1850s volunteers: Engine Company 6's men (white shields with a black 6), a rival company's (yellow shields, blue shirts)
+  // the 1850s volunteers: Engine Company 6's men (white shields with a black 6), a rival company's (yellow shields, green shirts:
+  // blue is only ever the paid men's, fdny review 1)
   six1: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a" } as Outfit, 6051, "six1"),
   six2: who({ jacket: "#b8262a", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#e8bc96", hair: "#2a2018", buttons: "#f2eee2", sleeve: "#b8262a", shirt: "#b8262a" } as Outfit, 6052, "six2"),
   six3: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3"),
   // the brawl's Engine 6 man seen from the front: the same man, his brows drawn (down, angry) under the helmet's brim
   six3b: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), browUnderBrim: false, browY: 11, skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3b"),
-  riv1: who({ jacket: "#2e4a7a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#eec4a0", hair: "#3a2a1e", moustache: "#3a2a1e", buttons: "#e8c040", sleeve: "#2e4a7a", shirt: "#2e4a7a" } as Outfit, 6061, "riv1"),
-  riv2: who({ jacket: "#34507e", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#f0caa4", hair: "#7a5434", buttons: "#e8c040", sleeve: "#34507e", shirt: "#34507e" } as Outfit, 6062, "riv2"),
-  riv3: who({ jacket: "#2a4470", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#e8bc96", hair: "#2a2018", buttons: "#e8c040", sleeve: "#2a4470", shirt: "#2a4470" } as Outfit, 6063, "riv3"),
+  riv1: who({ jacket: "#2e6a3a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#eec4a0", hair: "#3a2a1e", moustache: "#3a2a1e", buttons: "#e8c040", sleeve: "#2e6a3a", shirt: "#2e6a3a" } as Outfit, 6061, "riv1"),
+  riv2: who({ jacket: "#347040", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#f0caa4", hair: "#7a5434", buttons: "#e8c040", sleeve: "#347040", shirt: "#347040" } as Outfit, 6062, "riv2"),
+  riv3: who({ jacket: "#2a6236", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#e8bc96", hair: "#2a2018", buttons: "#e8c040", sleeve: "#2a6236", shirt: "#2a6236" } as Outfit, 6063, "riv3"),
   // Tammany men at the club (1850s): a frock coat and a waistcoat, a brown suit
   tam1: who(H({ jacket: "#2a2a34", pants: "#2a2a34", boots: "#141418", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", moustache: "#4a3424", buttons: "#2a2a34", skin: "#eec4a0", shirt: "#f2eee4", tie: "#7a1e22" }) as Outfit, 6071, "tam1"),
   tam2: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2", tie: "#2a3a5a" }) as Outfit, 6072, "tam2"),
   // William Tweed: as foreman (1849-50s) a big man in the company's red shirt, a white helmet with the black 6, dark hair and a
   // short brown beard; in 1870 the same face and beard, heavier, a black frock coat, a diamond pin, bare-headed
   tweed: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#eec4a0", hair: "#4a3020", moustache: "#6a4228", beard: "#6a4228", beardNoPatch: true, buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a", build: "stout" } as Outfit, 6081, "tweed"),
+  // 1870, at his old firehouse: the same, wearing his old Engine 6 helmet (fdny review 1: a helmet held flat read as a tray)
+  bossH: who({ jacket: "#1e1e26", pants: "#2a2a30", boots: "#141418", ...FIRE("#f2eee2", "6"), skin: "#eec4a0", hair: "#4a3020", moustache: "#6a4228", beard: "#6a4228", beardNoPatch: true, buttons: "#e8c860", shirt: "#f4f0e6", tie: "#1e1e26", build: "stout" } as Outfit, 6081, "bossH"),
   boss: who(H({ jacket: "#1e1e26", pants: "#2a2a30", boots: "#141418", hat: "hair", hair: "#4a3020", browCol: "#3a2618", moustache: "#6a4228", beard: "#6a4228", beardNoPatch: true, buttons: "#e8c860", skin: "#eec4a0", shirt: "#f4f0e6", tie: "#1e1e26", build: "stout" }) as Outfit, 6081, "boss"),
   // 1865-1870: the paid men of the Metropolitan Fire Department in dark blue with brass buttons and black helmets (black shields
   // with brass rims); a state commissioner in grey with a top hat; the painter in a white smock and a cap
@@ -225,9 +228,10 @@ export class FdWorld {
         if (b === "old") { S.amOld.visible = true; S.amOld.position.set(BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1); S.amOld.rotation.set(0, 0, 0); }
         else { S.amOld.visible = true; const dn = st.boardDown ?? [BLK.AMST + AM.postX + 0.9, 0.03, AM.postZ - 0.5]; S.amOld.position.set(...dn); S.amOld.rotation.set(Math.PI / 2, 0, -0.08);
           S.amNew.visible = true; const np = st.boardAt ?? [BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1]; S.amNew.position.set(...np); S.amNew.rotation.set(0, 0, 0); } }
-      S.oldSign.visible = !!st.oldSign; }
+      S.oldSign.visible = !!st.oldSign; S.fire.visible = !!st.fire; }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
+      Rm.table.visible = !st.noTable;
       Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
@@ -352,7 +356,7 @@ export class FdWorld {
       if (st.steam && !st.steamCrop) { boxes.push(["the steam engine", new THREE.Box3().setFromObject(this.steamer.g)]); this.horses.forEach((h, i) => { if (h.g.visible) boxes.push([`horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); }); }
       if (!st.pumpCrop) this.pumpers.forEach((g, i) => { if (g.visible) boxes.push([`pumper ${i + 1}`, new THREE.Box3().setFromObject(g)]); });
       if (set === "room" && st.light === "leg") { const ox = SET.room[0]; boxes.push(["the clerk's desk", bx(ox + DESK.x - DESK.w / 2, 0, DESK.z - DESK.d / 2, ox + DESK.x + DESK.w / 2, DESK.y + 0.1, DESK.z + DESK.d / 2)]); }
-      if (set === "room" && st.light === "club") { const ox = SET.room[0]; boxes.push(["the table", bx(ox + TABLE.x - TABLE.w / 2, 0, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y, TABLE.z + TABLE.d / 2)]); }
+      if (set === "room" && st.light === "club" && !st.noTable) { const ox = SET.room[0]; boxes.push(["the table", bx(ox + TABLE.x - TABLE.w / 2, 0, TABLE.z - TABLE.d / 2, ox + TABLE.x + TABLE.w / 2, TABLE.y, TABLE.z + TABLE.d / 2)]); }
       void TRUCK;
       for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
       const fwd = cam.getWorldDirection(new THREE.Vector3());

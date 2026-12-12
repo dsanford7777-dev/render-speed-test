@@ -18,7 +18,7 @@ const INK = "#120c16";
 const RED = "#e0332e";
 
 /** the recurring viewer character: red cap, blue jacket, white trainers (phoneif/world3d.ts "you") */
-export const MASCOT: Outfit = { jacket: "#2f6fd0", pants: "#39405a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", skin: SKIN, buttons: "#f4f1ea" };
+export const MASCOT: Outfit = { jacket: "#2f6fd0", pants: "#39405a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", skin: SKIN, buttons: "#f4f1ea", browLow: true, browUnderBrim: true };
 
 type Props = {
   total?: number;     // Shorts: composition length in frames (the card ends `tail` frames before it)
@@ -52,7 +52,8 @@ type Props = {
    *  there from the card's first frame (Crater review 2: a half-transparent card in mid-frame and no mascot during its fade) */
   solid?: boolean;
   /** a quiet card for a Short about a death (Clark review 1, PRODUCTION.md "Clark review 1"): no slap, no SMACK!, no shake, no
-   *  ripple and no flip to SUBSCRIBED; the mascot stands still beside the card, hands folded in front, a gentle closed smile (Clark review 2: the serious face read as a frown). The render's
+   *  ripple and no flip to SUBSCRIBED; the mascot stands still beside the card, hands folded in front, a gentle open-eyed smile (Clark review 2: the serious face read as a frown; fdny review 1: closed
+   *  eyes read as a grin). The render's
    *  slap sound is left out too (scripts/slap_times.py skips a <SubscribeTag ... quiet />). */
   quiet?: boolean;
   cardScale?: number; // the card's size (default 1). With feet, scale and cardScale a Short can keep the card's top below
@@ -124,7 +125,7 @@ const Mascot: React.FC<{ d: number; tap: number; slapAt: [number, number]; o: Ou
     const g = c.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
     g.translate(OX, OY);
     const p = new Pen(g);
-    if (quiet) { bodyFront(p, o, { mode: "stand", facing: 0, expr: "smile_closed", hands: { l: [284, 640], r: [316, 640] }, seed, headTilt: 0.04 }); return; }
+    if (quiet) { bodyFront(p, o, { mode: "stand", facing: 0, expr: "smile", hands: { l: [284, 640], r: [316, 640] }, seed, headTilt: 0.04 }); return; }
     if (walking) { bodySide(p, o, { phase: (d / 7.5) % 1, mode: "march", expr: "grin", seed }); return; }
     const tx = btx, ty = bty + lift;   // the button, in design units (relative to him, up in the air when he jumps)
     if (d < tap + 12) {

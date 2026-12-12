@@ -5,4 +5,4 @@ import { ShortCaptions } from "../shared/Captions";
 import { FPS, words } from "./timeline";
 import { CAPTION_MUTE } from "./story";
 
-export const Captions: React.FC = () => <ShortCaptions words={words()} fps={FPS} mute={CAPTION_MUTE} maxWidth={690} />;
+export const Captions: React.FC = () => <ShortCaptions words={words()} fps={FPS} mute={CAPTION_MUTE} maxWidth={690} tidy />;
