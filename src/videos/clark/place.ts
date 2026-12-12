@@ -77,12 +77,14 @@ export const SUN: V3 = [-0.35, 0.82, -0.45];
 /** late afternoon: the sun low in the west (+x, behind the camera's left shoulder) */
 export const SUN_LATE: V3 = [0.62, 0.34, -0.7];
 /** the farmhouse cradle (room-local middle on the floor) */
-export const CRADLE = { x: -0.3, z: 2.3 };
+export const CRADLE = { x: 0.55, z: 2.3 };  // (Clark fix 5) in front of the snowy window
 /** wall items (room-local middle x, y, width, height), measured by the framing check (whole in frame or fully out) */
-export const CHART = { x: 1.3, y: 2.0, w: 0.5, h: 0.64 };
+export const CHART = { x: 0.75, y: 2.0, w: 0.5, h: 0.64 };  // (Clark fix 5) over the cot's middle, so the whole bed and chart fit one picture
 /** the farmhouse sampler, hung well above the wainscot rail (0.9 m) so its whole border shows (Clark review 2) */
 export const SAMPLER = { x: 2.2, y: 1.5 };
 /** the flag in each office (middle x, top y; 1.5 x 0.8 m with a gilt pole 0.12 m wider each side) */
-export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 1.7, top: 3.05 } }  // the discharge office has no flag (Clark review 2: it was cut by the frame edge);
+export const FLAGS: Record<string, { x: number; top: number }> = { office: { x: 2.6, top: 3.05 } }  // (Clark fix 5) moved left, out of the closer enlistment pictures  // the discharge office has no flag (Clark review 2: it was cut by the frame edge);
 /** the windows (middle x; 1.4 x 1.8 m at y 1.95) per dressing */
-export const WINDOWS: Record<string, number> = { ward: 2.9, farm: 2.6 };
+export const WINDOWS: Record<string, number> = { ward: 2.9, farm: 0.6 };
+/** each window's size and height: [width, height, middle y] (Clark fix 5: the log cabin has a small window full of snow) */
+export const WINSZ: Record<string, [number, number, number]> = { ward: [1.4, 1.8, 1.95], farm: [0.8, 0.95, 1.6] };

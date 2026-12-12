@@ -26,6 +26,8 @@ Order for every new Short: **idea -> script -> fact check -> artifacts -> voice 
 ## Start here: every mistake so far, by kind (digest, Dec 4, 2026)
 Thirty Shorts and twenty long-forms went out with faults that Daniel caught afterwards, and one Short (Desmond Doss) was stopped before it went public. This is the short form of every lesson; the dated sections further down have the detail and the code. **Read this list before scripting, again before the first render, and tick it shot by shot before uploading.** Goal (Daniel, Dec 4): every video better than the last.
 
+- (Clark fix 5, Dec 12) Rechecks only re-check listed faults; a published Short must also pass a full digest check (subject size, dead ground, setup length) before upload.
+
 **How to start a new video**
 - Copy `src/videos/doss/` (the newest world: it has the shared rope, the lying figures, the shared captions with muting, and the shared screen checks wired into `qa()`). A world copied from an older folder lacks them.
 - Shared pieces live in `src/videos/bridge/` (`toon.ts` figures, `rope.ts`, `checks.ts`, `grass.ts`, `scenery.ts`) and `src/videos/shared/` (`Captions.tsx`, `SubscribeTag.tsx`). When a fix would help the next video, put it there, not only in the video's own folder.
@@ -74,6 +76,7 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - Usable picture: below 17 % (YouTube's top buttons), left of 84 % between 46 % and 84 % down (Like / Share), captions from 61 %. Heads and the thing the line is about live in what is left.
 - A 9:16 frame is about ±14° wide: stage in depth, track anything that moves, look at the subject.
 - Frame 0 is the subject big and readable and matches the frames after it; the first 3 s are three pictures; a new setup every ~1.5 s; no creeping push-ins.
+- (Clark fix 5) No dead ground: the subject or a foreground thing reaches the bottom fifth of the frame in every shot; a subject a fifth of the frame or more (measure it). Sick in bed is the flat front card face up, seen from the foot of the bed; the subscribe card gets its own non-memorial last picture.
 - Cameras stay above the ground, outside solids and armies, and are not shot through a lattice.
 - A shot reused in 16:9 shows more: recheck it, its props and its reveal order.
 - (School buses, Dec 6) Children are short: frame them from about 2 m up looking down a little, or their heads sit in the captions (61 %+). A big vehicle behind them fills the top; that is fine.
@@ -382,6 +385,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) "Same setup" is judged by direction and height, not by what changed in the cast: a shot of the same rig or the same cot needs another side, another height or another distance (the trail shot went from high rear quarter to low front quarter; the ward from the long side to high on the foot corner).
 - (new) A camera that looks across a dirt road sees its ruts as straight dark bands: look along the road so the ruts run away into the distance, or keep the road out of the shot.
 - (new) A low lens near the ground needs gravel close in front of it (a dense pebble patch where the low shots look), or the lower half is bare flat colour; a long hold under a voice line is split into two pictures at a caption-group start.
+
+**Clark fix 5 (Dec 12: 9 faults Daniel found in a published Short)**
+- (new) Rechecks only re-check listed faults; a published Short must also pass a full digest check (subject size, dead ground, setup length) before upload.
+- (new) Subject size is measured, not judged by eye: the main figure (or rig) is a fifth of the frame height or more, 12 % at the very least. A long rig side-on in 9:16 cannot be big (its length fills the width first): shoot it from a front or rear quarter, or track beside it close with the wheels cropped (`rigCrop`).
+- (new) No dead ground: the subject (or a foreground prop, a rug, a bush) reaches the bottom fifth of the frame. In a room, frame the pair with their feet near the bottom; low props (a cradle) are shot from above with a rug under them; a long rig is found by searching camera angles with the rig's bottom edge held below about 80 %.
+- (new) Holds over ~1.5 s get a second picture at a caption-group start (`beat` in `clark/story.ts`). A 75-90 frame shot cannot give two 45-frame pieces on group starts: split at the group start that gives the most even pieces, or, where the captions are muted (a board being read), exactly at the middle.
+- (new) One look per age: the same face (seed and outfit flags, no moustache) for the young soldier in every shot; `weary` (lidded eyes, frown) for a tired or sick face, never `nervous` (its wavy mouth reads as a moustache on a young face).
+- (new) Sick in bed reads only from above: the front card laid flat face up on the mattress (`flat` in `Person3`), head on the pillow, blanket box to the waist, the bandaged hand on his chest, the camera at the foot of the bed looking down along him. A profile card rolled onto its back behind a blanket box reads as a man behind a desk.
+- (new) A birthplace reads from the set: Canada 1844 is a log cabin (round logs, chinking) with snow and snow-capped pines in the window, the cradle in front of the window.
+- (new) The subscribe card never sits on a grave or memorial picture: give it its own final picture after the voice (`card` shot, `SubscribeTag len`), a living, non-memorial place (the park's entrance sign).
+- (new) "Crawled under / lying in its shade": a kneeling profile at the wheel reaching under, then the profile card on its back under the bed, between the wheels, eyes open, seen from the shaded side; nothing hurt shown.
 
 **Lake Mead review 3 (Dec 10: 32 faults)**
 - (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
