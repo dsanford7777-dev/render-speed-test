@@ -472,7 +472,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // in the frame, every head under the stamps; on "In 1870," a whip to a low close on the first man at the horses' heads
   five: (s, f) => { const ep = Ol(0.4, 4.2), bit = add(ep, 4.85, 1.05, -0.62), M1 = Ol(4.75, 3.05), M2 = Ol(2.3, 2.95);
     const people = [P("paid1", M1, "smile", -0.3, { heading: PI * 0.6, hw: [add(bit, 0, 0, -0.08)] }), P("paid2", M2, "smile", 0.3, { heading: PI })] as Person3[];
-    if (f < FIVE2) { const cam = move({ pos: O3(7.4, 1.3, -1.3), look: O3(3.2, 1.45, 3.4), fov: 50 }, { pos: O3(7.15, 1.28, -1.15), look: O3(3.1, 1.42, 3.4), fov: 50 }, f, s.a, FIVE2);
+    // (fdny recheck 6, note: bare pavement in the bottom fifth) aimed about 3 % higher in the frame's terms, so the boots sit lower
+    if (f < FIVE2) { const cam = move({ pos: O3(7.4, 1.3, -1.3), look: O3(3.2, 1.65, 3.4), fov: 50 }, { pos: O3(7.15, 1.28, -1.15), look: O3(3.1, 1.62, 3.4), fov: 50 }, f, s.a, FIVE2);
       return { light: "old", dof: 0.03, focus: head(M1), cam, shadowR: 40, steam: { p: ep, yaw: 0, hitched: true, panel: "mfd" }, steamCrop: true, people,
         subjects: [["a paid fireman", head(M1), 0.25], ["the other paid fireman", head(M2), 0.25]] }; }
     const cam = orbit({ a: FIVE2, b: s.b }, f, Ol(4.6, 3.1), 3.9, 30, 44, 0.95, 1.05, 50, 1.22);
@@ -533,10 +534,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the camera swings round the panel, low
     // (fdny review 5: a 2.8 s hold over bare street) closer, swinging round him while he paints; on "FDNY." a whip to a low
     // front quarter on the finished letters, the painter stepped back to look at them, smiling
-    if (f >= PAINT2) { const Pb = Ol(pn[0] - BLK.OLD - 1.35, 2.55), cs2 = (g: number) => orbit({ a: PAINT2, b: s.b }, g, O3(pn[0] - BLK.OLD - 0.8, 0, 2.9), 5.0, 26, 12, 0.95, 1.05, 50, 1.25), cam2 = cs2(f);
-      return { light: "old", dof: 0.1, focus: pn, cam: cam2, fg: [fgAt(cs2(midOf(PAINT2, s.b)), "buckets", 2.7, 0.5, 0.3)], steam: { p: ep, yaw: 0, hitched: false, panel: "fdny", k: 1 }, steamCrop: true, tool: { kind: "brush", p: add(Pb, -0.3, 0.88, -0.2), dir: [0.1, 1, -0.1] },
-        people: [P("painter", Pb, "beam", 0.6, { heading: PI, hw: [add(Pb, -0.3, 0.92, -0.2)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pb), 0.25]] }; }
-    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.65, 0, 3.0), 4.3, -8, -24, 1.05, 1.15, 50, 1.3);
+    // (fdny recheck 6: the F cut by the left edge, his brush on the rear wheel's hub) the whole panel in frame, the painter
+    // between the wheels just past its Y end, his brush on the Y
+    if (f >= PAINT2) { const ty = add(pn, -0.36, 0.02, -0.03), Pb = Ol(ty[0] - BLK.OLD - 0.6, 3.1), cs2 = (g: number) => orbit({ a: PAINT2, b: s.b }, g, O3(pn[0] - BLK.OLD - 0.45, 0, 2.9), 5.0, -22, -32, 0.95, 1.05, 50, 1.25), cam2 = cs2(f);
+      return { light: "old", dof: 0.1, focus: pn, cam: cam2, fg: [fgAt(cs2(midOf(PAINT2, s.b)), "buckets", 2.3, 0.3, 0.3)], steam: { p: ep, yaw: 0, hitched: false, panel: "fdny", k: 1 }, steamCrop: true, tool: { kind: "brush", p: add(ty, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
+        people: [P("painter", Pb, "beam", 0.6, { heading: PI, hw: [add(ty, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pb), 0.25]] }; }
+    // (fdny recheck 6, note: the AND FOUR caption grazed his free hand) aimed a little higher, so the hand sits under the caption
+    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.65, 0, 3.0), 4.3, -8, -24, 1.05, 1.15, 50, 1.42);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: k >= 1 ? "fdny" : "fdny-on", k }, steamCrop: true, tool: { kind: "brush", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "smile", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
   // So the order isn't about who came first.: today again, low and three-quarter on the cab's door with its emblem; the chief
@@ -592,7 +596,7 @@ void truckBox; void AM;
  *  the picture moves left, out of the Like / Share column), dy moves only its aim up or down, z widens the lens */
 const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string[] }> = {
   // fix 5: the local framing check (people clear of the Like / Share column and whole in frame)
-  petition: { dx: 0.1, z: 1.12 }, worded: { dx: 0.1, z: 1.06 }, race: { dx: 0.15, z: 1.12 }, state: { dx: 0.2 }, state2: { z: 1.06 },
+  petition: { dx: 0.1, z: 1.12 }, worded: { dx: 0.1, z: 1.06 }, race: { dx: 0.15, z: 1.12 }, state: { dx: 0.2, z: 1.15, dy: 0.1 }, state2: { z: 1.06 },
   five: { dx: 0.05, z: 1.12 }, back: { dx: 0.1, z: 1.12 }, paint: { dx: 0.2 }, order: { dx: 0.2, z: 1.12 }, town: { dx: 0.1 },
 
 };
