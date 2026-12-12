@@ -4,13 +4,15 @@ export type CapWord = { w: string; s: number; e: number; seg: number };
 export type Group = { ws: CapWord[]; s: number; e: number; brk?: number[] };
 const PUNCT = /[.,?!:]$|\.\.\.$/;
 const capW = (w: string) => /^[A-Z][a-z]/.test(w);
-/** `tidy` (opt-in, fdny reviews 1 and 2, Dec 12): groups are packed from phrases, not single words, so a group that has to break
- *  for length never ends inside a name ("NEW / YORK CITY"), on a small joining word ("AND DOUBLED AS", "THEM AWAY FROM": the
- *  word goes on with what it joins) or between an article and its noun ("PUSHED A NEW / CITY CHARTER"), and no short word is
- *  left alone in a group of its own. `keep`: extra phrases never split. Other Shorts (tidy off) group exactly as before */
-export type Tidy = boolean | { keep?: string[] };
+/** `tidy` (opt-in, fdny reviews 1-3, Dec 12): groups are packed from phrases, not single words, so a group never ends inside a
+ *  name ("NEW / YORK CITY", "THE METROPOLITAN / FIRE DEPARTMENT"), on a small joining word ("AND DOUBLED AS") or between an
+ *  article and its noun, and no short word is left alone in a group of its own. `keep`: phrases never split across groups
+ *  (case-insensitive; "|" marks where its caption may start a second line). `size`/`width`: every group is set at one font
+ *  size (px; a group only shrinks below it, by at most ~15 %, when a whole name needs it) on at most two lines of `width` px;
+ *  long passages become more groups instead of smaller letters. Other Shorts (tidy off) group exactly as before */
+export type Tidy = boolean | { keep?: string[]; size?: number; width?: number };
 export const groupWords = (all: CapWord[], mute: [number, number][], fps: number, tidy: Tidy = false): Group[] => {
-  if (tidy) return finish(tidyGroups(all, typeof tidy === "object" ? tidy.keep ?? [] : []), mute, fps);
+  if (tidy) { const o = typeof tidy === "object" ? tidy : {}; return finish(tidyGroups(all, o.keep ?? [], o.size ?? TIDY_SIZE, o.width ?? TIDY_WIDTH, fps), mute, fps); }
   const out: Group[] = [];
   let cur: CapWord[] = [];
   const flush = () => { if (cur.length) out.push({ ws: cur, s: cur[0].s, e: cur[cur.length - 1].e }); cur = []; };
@@ -33,50 +35,83 @@ const finish = (out: Group[], mute: [number, number][], fps: number): Group[] =>
 
 /** small words that lean on the word after them (a group never ends on one) */
 const GLUE = /^(a|an|the|as|for|from|of|to|in|on|at|by|with|into|through|and|or|but|nor|his|her|their|its|my|our|your)$/i;
+const PREP = /^(from|of|to|in|on|at|by|with|into|through|for)$/i;
 const bare = (w: string) => w.toLowerCase().replace(/[^\w']/g, "");
-const chars = (ws: CapWord[]) => ws.reduce((n, x) => n + x.w.replace(/[^\w'-]/g, "").length + 1, -1);
-const short = (ws: CapWord[]) => ws.length === 1 && ws[0].w.replace(/[^\w]/g, "").length <= 4;
-const MAXW = 3, MAXC = 16, CHUNKW = 4, CHUNKC = 22;
-const tidyGroups = (all: CapWord[], keep: string[]): Group[] => {
+/** a short word (4 letters or fewer; an all-capitals acronym such as MFD is a name, not a short word) */
+const shortW = (w: string) => w.replace(/[^\w]/g, "").length <= 4 && !/^[A-Z]{2,}[^a-z]*$/.test(w);
+export const TIDY_SIZE = 64, TIDY_WIDTH = 690;
+const tidyGroups = (all: CapWord[], keep: string[], size: number, width: number, fps: number): Group[] => {
   // a keep phrase may mark with "|" where its caption may start a second line ("pushed | a new city charter")
-  const keepsRaw = keep.map((k) => k.split(/\s+/)), keeps = keepsRaw.map((k) => k.filter((x) => x !== "|").map(bare));
+  const keepsRaw = keep.map((k) => k.trim().split(/\s+/)), keeps = keepsRaw.map((k) => k.filter((x) => x !== "|").map(bare));
   const keepBr = keepsRaw.map((k) => { const o: number[] = []; let n = 0; for (const x of k) { if (x === "|") o.push(n); else n++; } return o; });
+  // the longest keep phrase that starts at word i (no punctuation inside it, one narration line)
+  const keepAt = (i: number) => { let best = -1; keeps.forEach((k, q) => { if (k.every((x, j) => all[i + j] && all[i + j].seg === all[i].seg && bare(all[i + j].w) === x && (j === k.length - 1 || !PUNCT.test(all[i + j].w))) && (best < 0 || k.length > keeps[best].length)) best = q; }); return best; };
   const okBreak = new Set<CapWord>();
   // 1. phrases: a glue word joins the next word; a run of capitalised words is one name; a `keep` phrase is one piece
   const chunks: CapWord[][] = [];
+  const join = (a: CapWord, b: CapWord | undefined) => !!b && b.seg === a.seg && !PUNCT.test(a.w) && (GLUE.test(bare(a.w)) || (capW(a.w) && capW(b.w)));
   for (let i = 0; i < all.length;) {
-    const kp = keeps.find((k) => k.every((x, j) => all[i + j] && all[i + j].seg === all[i].seg && bare(all[i + j].w) === x && (j === k.length - 1 || !PUNCT.test(all[i + j].w))));
-    let j = i + (kp ? kp.length : 1);
-    const join = (a: CapWord, b: CapWord | undefined) => !!b && b.seg === a.seg && !PUNCT.test(a.w) && (GLUE.test(bare(a.w)) || (capW(a.w) && capW(b.w)));
-    while (join(all[j - 1], all[j])) { const k2 = keeps.find((k) => k.every((x, q) => all[j + q] && bare(all[j + q].w) === x)); j += k2 ? k2.length : 1; }
+    let j = i, hasKeep = false;
+    const take = () => { const q = keepAt(j); if (q >= 0) { const c0 = j; for (const n of keepBr[q]) okBreak.add(all[c0 + n]); j += keeps[q].length; hasKeep = true; } else j++; };
+    take();
+    while (j < all.length && join(all[j - 1], all[j])) take();
     const c = all.slice(i, j);
-    if (kp) for (const n of keepBr[keeps.indexOf(kp)]) okBreak.add(c[n]);
-    else if (c.length >= 4) for (let n = 2; n <= c.length - 2; n++) if (!GLUE.test(bare(c[n - 1].w))) okBreak.add(c[n]);
+    if (!hasKeep && c.length >= 4) for (let n = 2; n <= c.length - 2; n++) if (!GLUE.test(bare(c[n - 1].w))) okBreak.add(c[n]);
+    // a second line may also start after a preposition ("COME FROM / SOMEWHERE ELSE"), never after an article or inside a name
+    if (!hasKeep) for (let n = 1; n < c.length; n++) if (PREP.test(bare(c[n - 1].w)) && !(capW(c[n - 1].w) && capW(c[n].w))) okBreak.add(c[n]);
     if (i > 0 && !GLUE.test(bare(all[i - 1].w))) okBreak.add(c[0]);
-    if (!kp && (c.length > CHUNKW || chars(c) > CHUNKC)) { for (const w of c) chunks.push([w]); } else chunks.push(c);
+    if (!hasKeep && (c.length > 4 || chars(c) > 22)) {
+      // a long run of capitalised words that is no known name: split it at its non-glue joins
+      let cur: CapWord[] = [];
+      for (const w of c) { if (cur.length && !GLUE.test(bare(cur[cur.length - 1].w))) { chunks.push(cur); cur = []; } cur.push(w); }
+      if (cur.length) chunks.push(cur);
+    } else chunks.push(c);
     i = j;
   }
-  // 2. pack phrases into groups: at most 3 words / 16 letters (a phrase longer than that is a group alone); a group ends at
-  //    punctuation and at a new narration line
-  const gs: CapWord[][] = [];
-  let cur: CapWord[] = [];
+  // 2. runs: a group always ends at punctuation, at a new narration line and at a pause
+  const runs: CapWord[][][] = [];
+  let run: CapWord[][] = [];
   for (const c of chunks) {
-    if (cur.length && (cur[0].seg !== c[0].seg || PUNCT.test(cur[cur.length - 1].w) || cur.length + c.length > MAXW || chars([...cur, ...c]) > MAXC)) { gs.push(cur); cur = []; }
-    cur = [...cur, ...c];
+    const lc = run[run.length - 1], lw = lc?.[lc.length - 1];
+    if (lw && (lw.seg !== c[0].seg || PUNCT.test(lw.w) || c[0].s - lw.e > 0.5)) { runs.push(run); run = []; }
+    run.push(c);
   }
-  if (cur.length) gs.push(cur);
-  // 3. no short word alone: it joins the group before it (same line, no punctuation between) or the one after it
-  for (let i = 0; i < gs.length; i++) {
-    if (!short(gs[i])) continue;
-    const p = gs[i - 1], n = gs[i + 1], w = gs[i][0];
-    const fits = (ws: CapWord[]) => ws.length <= CHUNKW && chars(ws) <= CHUNKC;
-    if (p && p[0].seg === w.seg && !PUNCT.test(p[p.length - 1].w) && !GLUE.test(bare(w.w)) && fits([...p, w])) { p.push(w); gs.splice(i--, 1); continue; }
-    if (n && n[0].seg === w.seg && !PUNCT.test(w.w) && fits([w, ...n])) { n.unshift(w); gs.splice(i--, 1); continue; }
-    // the group before gives up its last word to keep this one company
-    if (p && p.length > 1 && p[0].seg === w.seg && !PUNCT.test(p[p.length - 1].w) && !GLUE.test(bare(p[p.length - 2].w))) { gs[i].unshift(p.pop()!); }
+  if (run.length) runs.push(run);
+  // 3. each run is cut into groups (whole phrases only) by the cheapest split: every group sits on one or two lines at the
+  //    video's one size; a smaller size, a lone short word, a crowded group or a flash-short one costs
+  const floor = Math.round(size * 0.87);
+  const brkOf = (ws: CapWord[]) => ws.map((_, k) => k).filter((k) => k > 0 && okBreak.has(ws[k]));
+  const cost = (ws: CapWord[]) => {
+    const L = tidyLayout(ws.map((w) => w.w.toUpperCase()), width, brkOf(ws), size);
+    let c = 40;
+    c += L.size < floor ? 300 + (floor - L.size) * 60 : (size - L.size) * 12;
+    if (L.lines.length > 1) c += 25;
+    if (ws.length === 1 && shortW(ws[0].w)) c += 1500;
+    if (ws.length === 4) c += 30; else if (ws.length > 4) c += 200 * (ws.length - 4);
+    if ((ws[ws.length - 1].e - ws[0].s) * fps < 7) c += 60;
+    return c;
+  };
+  const gs: CapWord[][] = [];
+  for (const r of runs) {
+    const n = r.length, best: number[] = [0], from: number[] = [0];
+    for (let j = 1; j <= n; j++) {
+      best[j] = Infinity;
+      for (let i = Math.max(0, j - 6); i < j; i++) { const v = best[i] + cost(r.slice(i, j).flat()); if (v < best[j]) { best[j] = v; from[j] = i; } }
+    }
+    const cut: CapWord[][] = [];
+    for (let j = n; j > 0; j = from[j]) cut.unshift(r.slice(from[j], j).flat());
+    gs.push(...cut);
   }
-  return gs.map((ws) => ({ ws, s: ws[0].s, e: ws[ws.length - 1].e, brk: ws.map((_, k) => k).filter((k) => k > 0 && okBreak.has(ws[k])) }));
+  // 4. no short word alone: a run that is one short word joins the group before it when the same line and it fits
+  for (let i = 1; i < gs.length; i++) {
+    const g = gs[i], p = gs[i - 1];
+    if (g.length !== 1 || !shortW(g[0].w) || p[0].seg !== g[0].seg || PUNCT.test(p[p.length - 1].w) || g[0].s - p[p.length - 1].e > 0.5) continue;
+    const m = [...p, ...g];
+    if (tidyLayout(m.map((w) => w.w.toUpperCase()), width, brkOf(m), size).size >= floor) { p.push(g[0]); gs.splice(i--, 1); }
+  }
+  return gs.map((ws) => ({ ws, s: ws[0].s, e: ws[ws.length - 1].e, brk: brkOf(ws) }));
 };
+const chars = (ws: CapWord[]) => ws.reduce((n, x) => n + x.w.replace(/[^\w'-]/g, "").length + 1, -1);
 
 /** Montserrat 900 advance widths (em) for the tidy layout: a group is sized to sit on one line, or (when that would make it
  *  small) on two balanced lines, never with one short word alone on a line */
