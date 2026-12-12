@@ -39,6 +39,25 @@ export const windowTex = () => ctex("clWindow", 256, 288, (g) => {
   g.strokeStyle = "rgba(40,30,24,0.6)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 253, 285);
 });
 
+/** the farmhouse window in a Canadian winter (Clark fix 5: "Born in Canada" read as any wooden room): a pale winter sky, deep
+ *  snow on the ground, dark pines heavy with snow, flakes falling, the window's white bars over it */
+export const winterWindowTex = () => ctex("clWinterWindow", 256, 288, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 288); gr.addColorStop(0, "#c8d2dc"); gr.addColorStop(0.6, "#dde3ea"); gr.addColorStop(1, "#eef2f6"); g.fillStyle = gr; g.fillRect(0, 0, 256, 288);
+  // far snowy hills, then the pines: dark green triangles in tiers with snow on each tier's top edge
+  g.fillStyle = "#e4e8ee"; g.beginPath(); g.moveTo(0, 170); g.quadraticCurveTo(90, 140, 170, 165); g.quadraticCurveTo(220, 150, 256, 160); g.lineTo(256, 288); g.lineTo(0, 288); g.fill();
+  const pine = (x: number, base: number, h: number) => { const w = h * 0.42; g.fillStyle = "#5a3a26"; g.fillRect(x - 3, base - 8, 6, 10);
+    for (let k = 0; k < 3; k++) { const top = base - h + k * h * 0.28, bot = top + h * 0.45, ww = w * (0.55 + k * 0.22);
+      g.fillStyle = "#2e4a3a"; g.beginPath(); g.moveTo(x, top); g.lineTo(x + ww, bot); g.lineTo(x - ww, bot); g.closePath(); g.fill();
+      g.fillStyle = "#f4f6f8"; g.beginPath(); g.moveTo(x, top); g.lineTo(x + ww * 0.55, top + h * 0.25); g.lineTo(x, top + h * 0.18); g.lineTo(x - ww * 0.55, top + h * 0.25); g.closePath(); g.fill(); } };
+  pine(40, 200, 90); pine(205, 196, 100); pine(130, 178, 60); pine(92, 186, 50);
+  g.fillStyle = "#f6f8fa"; g.fillRect(0, 196, 256, 92);
+  g.fillStyle = "#dfe5ec"; for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(r() * 256, 215 + r() * 60, 30 + r() * 30, 5, 0, 0, 6.3); g.fill(); }
+  g.fillStyle = "rgba(255,255,255,0.95)"; for (let k = 0; k < 70; k++) { g.beginPath(); g.arc(r() * 256, r() * 200, 1.4 + r() * 2.2, 0, 6.3); g.fill(); }
+  g.fillStyle = "#ece6da"; g.fillRect(0, 0, 256, 18); g.fillRect(0, 270, 256, 18); g.fillRect(0, 0, 18, 288); g.fillRect(238, 0, 18, 288); g.fillRect(120, 0, 16, 288); g.fillRect(0, 136, 256, 16);
+  g.fillStyle = "#ffffff"; g.fillRect(18, 252, 220, 18); g.fillRect(18, 120, 102, 16); g.fillRect(136, 120, 102, 16);
+  g.strokeStyle = "rgba(40,30,24,0.6)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, 253, 285);
+});
+
 /** a held paper: aged sheet, a big heading, a second line, ruled lines of writing, a signature */
 const paper = (key: string, head: string, sub: string, extra?: (g: CanvasRenderingContext2D, r: () => number) => void) => ctex(key, 640, 820, (g, r) => {
   oldPaper(g, r, 640, 820, "#f4eedc");
