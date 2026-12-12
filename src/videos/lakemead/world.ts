@@ -67,7 +67,9 @@ const OUT: Record<string, Who> = {
   // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
   sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#2a1e16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8c030", skin: "#e8c09c" }, 807, "sonar2"),
   // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
-  ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
+  // (Lake Mead fix 7: in the 1948 boatman's fedora and grey-green jacket he read as the same man 70 years on) a different man:
+  // a dark green ball cap, a khaki shirt, darker skin, no tie
+  ranger: who({ jacket: "#c8a86a", pants: "#3e4a30", boots: "#2a2018", hat: "cap", cap: "#24402c", buttons: "#c8a86a", skin: "#b98660", shirt: "#c8a86a" }, 818, "ranger"),
   // the Park Service boatman of 1948 who brought the launch out: a ranger's flat hat, a grey-green shirt
   boatman: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 809, "boatman"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),

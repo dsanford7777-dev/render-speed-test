@@ -119,16 +119,19 @@ const bladeGeo = (len: number, w0: number, w1: number, tip: boolean) => { const 
   sh.quadraticCurveTo(w1 * 0.75, len * 0.5, w1 / 2, len * (tip ? 0.86 : 1)); if (tip) sh.quadraticCurveTo(w1 * 0.3, len * 1.02, -w1 * 0.2, len); else sh.lineTo(-w1 / 2, len);
   sh.quadraticCurveTo(-w1 * 0.7, len * 0.45, -w0 / 2, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -0.035); g.rotateY(Math.PI / 2); return g.toNonIndexed(); };
 /** a stopped, bent blade: five short pieces, each turned a little further back and twisted, so the blade curls in an arc */
-const curl = (par: THREE.Object3D, j: number, M: () => THREE.Material = BLADE_M) => {
-  const L = [0.5, 0.48, 0.46, 0.44, 0.42], W = [0.26, 0.32, 0.34, 0.31, 0.26]; let x = 0, y = 0, a = 0.12;
-  L.forEach((l, i) => { const m = new THREE.Mesh(bladeGeo(l + 0.04, W[i], W[i + 1] ?? 0.2, i === L.length - 1), M()); m.position.set(x, y, 0); m.rotation.set(0, 0.18 * i, a); par.add(m);
-    x -= Math.sin(a) * l; y += Math.cos(a) * l; a += 0.3 + 0.04 * j; }); };
+// (Lake Mead fix 7: black blades curled hard round in a circle read as black spiders or bats on the engines) long grey metal
+// blades with yellow tips, each bent back gently over its outer half only, so the four still read as a propeller
+const curl = (par: THREE.Object3D, j: number, M: () => THREE.Material = BENT_M) => {
+  const L = [0.52, 0.5, 0.48, 0.46, 0.42], W = [0.26, 0.32, 0.34, 0.31, 0.26], B = [0, 0, 0.1, 0.16, 0.22]; let x = 0, y = 0, a = 0.04;
+  L.forEach((l, i) => { const tip = i === L.length - 1, m = new THREE.Mesh(bladeGeo(l + 0.04, W[i], W[i + 1] ?? 0.2, tip), tip && M === BENT_M ? TIP_M() : M()); m.position.set(x, y, 0); m.rotation.set(0, 0.06 * i, a); par.add(m);
+    x -= Math.sin(a) * l; y += Math.cos(a) * l; a += B[i] * (1 + 0.4 * j); }); };
 type Part = { mesh: THREE.Mesh; sets: ReturnType<typeof paintSets> };
 const DARK_M = () => lam("lmDarkM", () => ({ color: "#1c2228", flatShading: true }));
 const GLAZE_M = () => lam("lmGlazeM", () => ({ map: glazeTex(), color: "#ffffff", emissive: "#1a2a36" }));
 const METAL_M = () => lam("lmMetalM", () => ({ color: "#5a5c60", flatShading: true }));
 const BLADE_M = () => lam("lmBladeM", () => ({ color: "#1a1a1c", flatShading: true }));
 const TIP_M = () => lam("lmTipM", () => ({ color: "#e8c23a" }));
+const BENT_M = () => lam("lmBentM", () => ({ color: "#8a9098", flatShading: true }));
 
 /** fuselage stations [x, half height, half width, centre y]: a long round tube, a bullet nose, a tapering tail */
 const FUSE: [number, number, number, number][] = [
@@ -251,8 +254,9 @@ export class LooseEngine {
     const c = new THREE.Mesh(loft([[0.5, 0.66, 0.66, 0], [0, 0.76, 0.76, 0], [-2.4, 0.66, 0.62, 0], [-2.9, 0.4, 0.4, 0]], 14), m); c.castShadow = true; this.g.add(c);
     const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.x = 0.51; this.g.add(face);
     // the stopped prop, its blades curled back over the cowling (a straight cross read as a tiny "x" at phone size)
-    for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.position.x = 0.7; bg.rotation.x = (k * Math.PI) / 2 + 0.3; this.g.add(bg);
-      curl(bg, 0.25 * Math.sin(k * 2.1)); }
+    // (Lake Mead fix 7: its curled black blades read as a black spider in the air) torn off with its prop broken away: the
+    // cowling, its round face and the hub only
+    void curl;
     const hub = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 10), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.85; this.g.add(hub);
     this.g.scale.setScalar(1.3); // a touch over size so a torn-off engine reads as one at phone size
   }
