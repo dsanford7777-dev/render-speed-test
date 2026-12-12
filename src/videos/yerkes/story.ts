@@ -150,9 +150,9 @@ const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
 const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: 3.4, y2: 0.9, z2: 3.6, lx2: -0.8, ly2: 4.2, lz2: 9.5, fov2: 62 };
-const DS = { x: 1.7, z: 30.2, y: 1.5, lx: 0.5, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.4, z2: 30.6, y2: 1.1, lx2: -2.3, ly2: 1.55, lz2: 37.5, fov2: 54 };
+const DS = { x: 1.7, z: 30.2, y: 1.5, lx: 0.5, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.4, z2: 30.9, y2: 1.1, lx2: -2.3, ly2: 1.55, lz2: 37.5, fov2: 54, wz: 34.6 };
 const LS = { x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
-const BG = { x: -12, y: 0.15, d: 138, lx: -5, ly: 60, fov: 70 };
+const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
 const WD = { dx: -0.95, dz: 98.4, y: 1.0, ly: 6.9 };
 const DD = { x: -0.2, y: 1.45, z: -4.6, lx: -0.4, ly: 1.28, fov: 55, x2: -1.7, y2: 1.45, z2: -0.6, lx2: 1.1, ly2: 1.0, fov2: 50 };
@@ -161,7 +161,7 @@ const SC = { x: 0.9, y: 1.0, d: 5.6, lx: -0.6, ly: 1.45, fov: 56 };
 const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52 };
 /** (fix 3) the broker's office rug: one place in every shot of that room (continuity) */
 const OFFICE_RUG = { p: Rm(0.35, 0, 1.3), w: 2.8, d: 2.4 };
-const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 1.22, lz: 3.6, ly: 1.3, fov: 52 };
+const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 1.27, lz: 3.6, ly: 1.3, fov: 52 };
 const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.85, rz: 35.5, cx: 1.6, cz: 28.6, lx: 1.2, lz: 34, cy: 1.45, ly: 1.32, fov: 50 };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
@@ -324,15 +324,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He electrified the steam-hauled District Railway,: (fault 15) a District platform: a steam tank engine standing in, and in
   // front of it the new conductor rails being laid, a workman kneeling at their end with both hands on the rail; Yerkes on
   // the platform above him, watching
-  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.55, 0, 34.6);
+  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.55, 0, DS.wz);
     // (fix 3: 24 % figures over bare platform boards, one setup 2.2 s) closer, his feet near the frame's foot; a second picture
     // at "District": low on the track bed in front of the kneeling workman, the engine and its name board over him
     const [i, ss] = beat(s, f, [Wc(9, "district")]);
     const cam = i === 0 ? slide(ss, f, Pf(DS.x, DS.z), Tb(STA.x + DS.lx, DS.ly, DS.lz), 0.2, DS.fov) : slide(ss, f, Tb(STA.x + DS.x2, 0, DS.z2), Tb(STA.x + DS.lx2, DS.ly2, DS.lz2), 0.15, DS.fov2);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, i === 0 ? DS.y : DS.y2, 0) };
     return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: 37.0 }, crail: [18, 35.0], // (fix 3 QA) each picture lists only who and what it shows: Yerkes and the engine, then the workman and the name board
-      people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { mode: "kneel", heading: PI, hw: [Tb(STA.x - 2.2, 0.2, 34.9), Tb(STA.x - 1.95, 0.2, 34.9)] })],
-      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6], ["the workman", add(W1, 0, 1.1, 0), 0.25]],
+      people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { heading: PI })]  /* (fix 3 QA) standing: kneeling put his face in the caption band */,
+      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6], ["the workman", head(W1), 0.25]],
       wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; },
   // ...and beside the Thames he built Lots Road,: (fault 16) from the raised terrace across the river: the whole power station on
   // its bank, Yerkes and his engineer at the parapet in front, the river's ripples between

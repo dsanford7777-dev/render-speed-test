@@ -397,6 +397,18 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The subscribe card never sits on a grave or memorial picture: give it its own final picture after the voice (`card` shot, `SubscribeTag len`), a living, non-memorial place (the park's entrance sign).
 - (new) "Crawled under / lying in its shade": a kneeling profile at the wheel reaching under, then the profile card on its back under the bed, between the wheels, eyes open, seen from the shaded side; nothing hurt shown.
 
+**Yerkes fix 3 (Dec 12: the Clark fix 5 digest applied to a finished Short before it went public)**
+- (new) Audit every shot against the digest with numbers, not by eye: a projection-only measure (`yk_measure`-style: people boxes, cards, subjects, wholes, the Like column) answers in a second, so search framings with it and render stills only to confirm.
+- (new) Subject size and dead ground fight held props: with the feet near 85 % a standing figure is about 55-60 % tall and a held paper sits near chin height; keep the paper's top at or below the chin and its foot above 61 %.
+- (new) A room with a bare floor gets a rug in front of the subject (`rug` in `yerkes/world.ts`, a seeded canvas texture: never `Math.random`, which differs between render tabs). Keep it muted (one field colour, a rim band, a small medallion); concentric rings read as a target.
+- (new) `faceTo` must be `atan2(dx, dz)` for this rig (facing = (sin h, cos h)); a flipped x renders the figure from behind. Check a turned figure in a still.
+- (new) A shot split into pictures lists only the people, subjects and wholes each picture shows: a listed person out of frame fails "not in shot at all", a listed sign out of frame or half in fails "cut by the frame edge".
+- (new) A wide object that cannot sit whole inside 0-84 % (a judge's bench, a table, a long bed) is framed either whole with a margin or running past both side edges (which the check accepts), never with one end cut.
+- (new) A kneeling figure is 0.4 m lower than the measure's standing box: in a low shot that puts the face in the caption band. Measure kneelers with their lowered base, or stand them.
+- (new) A subject point inside a moving object (a train arriving) is soon "hidden" by its own front: ride the point on the object's front face.
+- (new) Run the local framing check over one aligned range (`0 1824 5`). Starting a second range at a frame that is not a multiple of the step broke the report's grouping into many one-frame "blips".
+- (new) The sandbox can't download Remotion's headless shell (remotion.media is blocked): pass `BROWSER_EXE=/opt/pw-browsers/headless_shell_as_downloaded/chrome-headless-shell` to `qa.mjs` and `stills.mjs`.
+
 **Lake Mead review 3 (Dec 10: 32 faults)**
 - (new) The opening's wreck matches the wreck shown later: if the story says the fin has broken off, the hook shows it broken off and lying where the later shots put it, read from the hook's own angle (not just past the tail where it reads as standing).
 - (new) Reflections match what stands above the water: calm water mirrors the banks (the water shader raymarches the reflected ray over the ground), a flying plane over glassy water gets a mirrored copy, and no painted backdrop or floating blob shows in the mirror.
