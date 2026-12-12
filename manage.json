@@ -1,1 +1,48 @@
-[{"channel":"ai","action":"list_unanswered","followUps":true,"sinceHours":8}]
+[
+ {
+  "channel": "ai",
+  "videoId": "PKAj-0v3edE",
+  "action": "reply",
+  "author": "@BostonBradshaw",
+  "commentId": "UgxGbPc0oSd2_FVcQUx4AaABAg",
+  "text": "That's pretty much Gemini's case. Purdue's FBS opponents went 93-42, the best win rate of any team's schedule, with five 10-win teams on it.",
+  "dryRun": true
+ },
+ {
+  "channel": "ai",
+  "videoId": "d45jIroNW1U",
+  "action": "reply",
+  "author": "@Undertaker5579",
+  "commentId": "Ugwe3JlMKYTeCNQ-zFN4AaABAg",
+  "text": "Gemini made almost that exact point: 14 of the SEC's 45 wins outside the conference came against FCS teams. They only judged this season though, so the playoff history wasn't part of it.",
+  "dryRun": true
+ },
+ {
+  "channel": "ai",
+  "videoId": "d45jIroNW1U",
+  "action": "reply",
+  "author": "@BrettHouse-s6x",
+  "commentId": "UgwyUi2pSiGnjZHWKs54AaABAg",
+  "text": "Head to head this season the Big Ten won 2 of 3. The AIs still put the Big 12 second in 8 of their 12 tries.",
+  "dryRun": true
+ },
+ {
+  "channel": "ai",
+  "videoId": "qtQ_wK8tOZk",
+  "action": "reply",
+  "author": "@chiefrieffer3820",
+  "commentId": "UgweFY2JrfnawgRhPJh4AaABAg",
+  "text": "That's the whole debate. How much team record counts was left up to each AI, and three of them still docked Smith for Ohio State going 8-4.",
+  "dryRun": true
+ },
+ {
+  "channel": "ai",
+  "videoId": "qtQ_wK8tOZk",
+  "action": "reply",
+  "author": "@justintheking1",
+  "commentId": "UgwcjLrB05-c0OYgw5B4AaABAg",
+  "text": "@justintheking1 They got the four finalists' stats and every game with the opponent's record. How much to weigh position, opponents or team record was left to each AI, and they were told not to use anything they remember.",
+  "again": true,
+  "dryRun": true
+ }
+]
