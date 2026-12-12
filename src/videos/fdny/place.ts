@@ -23,13 +23,15 @@ export const FH = { z: 16, w: 12, h: 11, doorW: 4.6, doorH: 4.8, truckX: 0, truc
 export const TRUCK = { hl: 4.8, hw: 1.25, h: 3.05 };
 /** New Amsterdam: the lane along x at z 0, the houses' fronts (gable ends) at z = AM.z; the name board's post at (AM.postX, AM.postZ),
  *  the board's middle at AM.boardY */
-export const AM = { z: 8, postX: -3.2, postZ: 3.2, boardY: 2.1, boardW: 1.9, boardH: 0.54 };
+export const AM = { z: 8, postX: -3.2, postZ: 3.2, boardY: 2.5, boardW: 1.9, boardH: 0.54 };
 /** the 1850s street: the row's fronts at z = OLD.z; the firehouse in the middle (its arched door w x h) */
 export const OLD = { z: 15, doorW: 3.6, doorH: 4.2, houseW: 9, houseH: 12, bayD: 5.2 };
 /** the company's name board, hung big across the top of the firehouse's arch (its middle x and y, its width; fdny review 1: read at
  *  phone size, low enough to share a frame with Tweed) */
 /** the race to a fire (street-local x where the companies run, the fire's smoke behind the row, rising above the roofs) */
-export const RACE = { x: -30, smokeX: -26 };
+export const RACE = { x: -30, smokeX: -26,
+  /** the race's running camera, from the middle between the two teams' pullers (fdny review 4) */
+  camX: 0.62, camY: 1.95, camZ: -8.6, lookX: 0.62, lookY: 1.02, lookZ: 6.0, fov: 46, near: 3.6, far: 7.4, handY: 1.12, lead: 3.0 };
 export const OLDSIGN = { x: 0, y: 4.8, w: 3.4, h: 3.4 * 430 / 1536 };
 /** the steam engine's lettering panel (engine-local: its middle on the -z side) */
 export const PANEL = { x: 0.95, y: 1.22, w: 1.2, h: 0.5 };

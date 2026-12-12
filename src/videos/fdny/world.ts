@@ -70,14 +70,19 @@ export const OUT: Record<string, Who> = {
   law2: who(H({ jacket: "#4a3a2e", pants: "#3a3028", boots: "#141418", hat: "hair", hair: "#6a5a4a", browCol: "#5a4a3a", buttons: "#c8b080", skin: "#f0caa4", shirt: "#f4f4f0", tie: "#f4f4f0", glasses: true }) as Outfit, 6042, "law2"),
   // the 1850s volunteers: Engine Company 6's men (white shields with a black 6), a rival company's (yellow shields, green shirts:
   // blue is only ever the paid men's, fdny review 1)
-  six1: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a" } as Outfit, 6051, "six1"),
-  six2: who({ jacket: "#b8262a", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#e8bc96", hair: "#2a2018", buttons: "#f2eee2", sleeve: "#b8262a", shirt: "#b8262a" } as Outfit, 6052, "six2"),
-  six3: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3"),
+  // (fdny review 4: every Engine 6 helmet but Tweed's read as Tweed changing face; the other red-shirt volunteers run with
+  // Engine 8, clean-shaven or moustached, slim, never bearded)
+  six1: who({ jacket: "#c02a2a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#f2eee2", "8"), skin: "#f0caa4", hair: "#5a3a24", moustache: "#5a3a24", buttons: "#f2eee2", sleeve: "#c02a2a", shirt: "#c02a2a" } as Outfit, 6051, "six1"),
+  six2: who({ jacket: "#b8262a", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#f2eee2", "8"), skin: "#e8bc96", hair: "#2a2018", buttons: "#f2eee2", sleeve: "#b8262a", shirt: "#b8262a" } as Outfit, 6052, "six2"),
+  six3: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "8"), skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3"),
   // the brawl's Engine 6 man seen from the front: the same man, his brows drawn (down, angry) under the helmet's brim
-  six3b: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "6"), browUnderBrim: false, browY: 11, skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3b"),
+  six3b: who({ jacket: "#c8302c", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#f2eee2", "8"), browUnderBrim: false, browY: 11, skin: "#f2cca8", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#f2eee2", sleeve: "#c8302c", shirt: "#c8302c" } as Outfit, 6053, "six3b"),
   riv1: who({ jacket: "#2e6a3a", pants: "#2a2a30", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#eec4a0", hair: "#3a2a1e", moustache: "#3a2a1e", buttons: "#e8c040", sleeve: "#2e6a3a", shirt: "#2e6a3a" } as Outfit, 6061, "riv1"),
   riv2: who({ jacket: "#347040", pants: "#3a3030", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#f0caa4", hair: "#7a5434", buttons: "#e8c040", sleeve: "#347040", shirt: "#347040" } as Outfit, 6062, "riv2"),
   riv3: who({ jacket: "#2a6236", pants: "#2e2a2a", boots: "#1e1e22", ...FIRE("#e8c040"), skin: "#e8bc96", hair: "#2a2018", buttons: "#e8c040", sleeve: "#2a6236", shirt: "#2a6236" } as Outfit, 6063, "riv3"),
+  // 1870: the lawmaker Tweed pushes the charter on is a different man from 1798's (fdny review 4): brown hair, side whiskers,
+  // a green-grey coat
+  law3: who(H({ jacket: "#3e4a3e", pants: "#34382e", boots: "#141418", hat: "hair", hair: "#5a3e28", browCol: "#4a2e1e", moustache: "#5a3e28", buttons: "#c8b080", skin: "#f2cca8", shirt: "#f4f4f0", tie: "#6a2a22" }) as Outfit, 6043, "law3"),
   // Tammany men at the club (1850s): a frock coat and a waistcoat, a brown suit
   tam1: who(H({ jacket: "#2a2a34", pants: "#2a2a34", boots: "#141418", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", moustache: "#4a3424", buttons: "#2a2a34", skin: "#eec4a0", shirt: "#f2eee4", tie: "#7a1e22" }) as Outfit, 6071, "tam1"),
   tam2: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2", tie: "#2a3a5a" }) as Outfit, 6072, "tam2"),
@@ -228,7 +233,7 @@ export class FdWorld {
         if (b === "old") { S.amOld.visible = true; S.amOld.position.set(BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1); S.amOld.rotation.set(0, 0, 0); }
         else { S.amOld.visible = true; const dn = st.boardDown ?? [BLK.AMST + AM.postX + 0.9, 0.03, AM.postZ - 0.5]; S.amOld.position.set(...dn); S.amOld.rotation.set(Math.PI / 2, 0, -0.08);
           S.amNew.visible = true; const np = st.boardAt ?? [BLK.AMST + AM.postX, AM.boardY, AM.postZ - 0.1]; S.amNew.position.set(...np); S.amNew.rotation.set(0, 0, 0); } }
-      S.oldSign.visible = !!st.oldSign; S.fire.visible = !!st.fire; }
+      S.oldSign.visible = !!st.oldSign; S.fire.visible = !!st.fire; if (st.fire) (S.fire.userData.tick as (f: number) => void)?.(f); }
     if (set === "room") { const Rm = this.room, kind = light as RoomKind;
       for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === kind;
       Rm.table.visible = !st.noTable;
