@@ -444,7 +444,7 @@ const TRIM: Record<string, { dx?: number; dy?: number; z?: number; like?: string
   york: { dx: 0.3, z: 1.15 }, petition: { dx: 0.5 }, lawmakers: { dx: 0.3, z: 1.2 }, name: { z: 1.06 }, first: { dx: 0.15, z: 1.2 },
   worded: { dx: 0.25, z: 1.15 }, race: { dx: 0.4, z: 1.2, like: ["pumper 1", "pumper 2"] }, six: { dx: 0.15, z: 1.1 },
   outin: { dx: 0.05 }, mfd: { z: 1.15, like: ["the steam engine"] }, metro: { dx: -0.2 }, five: { like: ["the steam engine"] },
-  boss: { dx: 0.15, z: 1.06 }, order: { dx: 0.3, z: 1.38 }, legal: { dx: 0.3, z: 1.2 },
+  boss: { dx: 0.15, z: 1.06 }, scrape: { z: 1.18, dy: 0.08 }, order: { dx: 0.3, z: 1.38 }, legal: { dx: 0.3, z: 1.2 },
 };
 const trim = (st: St3, g: string): St3 => { const t = TRIM[g]; if (!t) return st; const c = st.cam, r = camRight(c), dx = t.dx ?? 0;
   const pos = add(c.pos, r[0] * dx, 0, r[2] * dx), look = add(c.look, r[0] * dx, t.dy ?? 0, r[2] * dx);
