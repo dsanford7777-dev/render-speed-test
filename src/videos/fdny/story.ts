@@ -556,7 +556,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "today", dof: 0.05, focus: ap, cam, cards: [card], fg: [fgAt(cs(midOf(s.a, LEGAL2)), "hydrant", 2.0, 0.5, 0.3)],
         people: [P("senior", Ff, "smile", -0.6, { heading: PI, hw: [pt] }), P("boy", By, "beam", 0.5, { heading: PI })],
         subjects: [["the act", ap, 0.1], ["the chief", head(Ff), 0.25], ["the boy", head(By, 1.0), 0.2]] }; }
-    const cam = orbit({ a: LEGAL2, b: s.b }, f, T3(-0.25, 0, FH.z - 0.75), 3.9, -14, -8, 0.75, 0.8, 50, 1.3);
+    const cam = orbit({ a: LEGAL2, b: s.b }, f, T3(-0.25, 0, FH.z - 0.75), 3.9, -14, -10.5, 0.75, 0.8, 50, 1.3);
     return { light: "today", dof: 0.05, focus: ap, cam, cards: [card],
       people: [P("boy", add(By, -0.04, 0, -0.8), "beam", 0.9, { heading: PI })],
       subjects: [["the act", ap, 0.1], ["the boy", head(By, 1.0), 0.2]] }; },
@@ -628,7 +628,7 @@ export const ITEMS = (): Item[] => ([
   { key: "5y", kind: "stamp", text: "5 YEARS", f0: S("five"), f1: snap(W(11, "in")), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "1870", kind: "stamp", text: "1870", f0: snap(W(11, "in")), f1: B("five"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "boss", kind: "pill", text: "BOSS TWEED", sub: "boss of tammany hall", f0: S("boss"), f1: B("boss"), y: 21, size: 80, tail: true, tailPx: 60 },
-  { key: "1798b", kind: "stamp", text: "1798", f0: LEGAL2, f1: B("legal"), x: 60, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1798b", kind: "stamp", text: "1798", f0: LEGAL2, f1: B("legal"), x: 67, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
