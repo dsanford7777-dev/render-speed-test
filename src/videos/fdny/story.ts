@@ -56,7 +56,11 @@ const CUTS: [string, number][] = [
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx). Every cut is snapped onto the
  *  nearest one, so no caption is ever carried across a cut onto the next picture (Lake Mead review) */
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split (fdny recheck 2) */
-export const CAP_TIDY = { keep: ["pushed | a new city charter", "thanks to | a charter", "by an old fireman"] };
+export const CAP_TIDY = { size: 55, width: 690, keep: [
+  // names (fdny recheck 3: "THE METROPOLITAN / FIRE DEPARTMENT", "THE FIRE / DEPARTMENT CAME" split across groups)
+  "fire department", "fire department | of the city | of new york", "metropolitan | fire department", "new york city", "tammany hall",
+  "engine | company six", "boss tweed", "peter stuyvesant", "new amsterdam", "it wasn't called", "old legal name",
+  "pushed | a new city charter", "thanks to | a charter", "by an old fireman"] };
 const GROUP_STARTS = groupWords(words(), [], FPS, CAP_TIDY).map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
