@@ -1213,13 +1213,13 @@
    "id": 4,
    "g": "wardens",
    "a": 237,
-   "b": 315,
+   "b": 310,
    "whip": true
   },
   {
    "id": 5,
    "g": "town",
-   "a": 315,
+   "a": 310,
    "b": 366,
    "whip": false
   },
@@ -1412,7 +1412,7 @@
    "kind": "pill",
    "text": "PETER STUYVESANT",
    "f0": 267,
-   "f1": 315
+   "f1": 310
   },
   {
    "key": "1664",

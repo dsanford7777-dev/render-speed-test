@@ -23,7 +23,7 @@ const CUTS: [string, number][] = [
   ["older", W(0, "older")],
   // 1648: Stuyvesant hands a warden his commission in New Amsterdam's lane
   ["wardens", A(2)],
-  ["town", Wc(2, "dutch")],
+  ["town", Wc(2, "for")],
   ["york", A(3)],
   ["letters", A(4)],
   ["petition", A(5)],
@@ -55,7 +55,9 @@ const CUTS: [string, number][] = [
 ];
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx). Every cut is snapped onto the
  *  nearest one, so no caption is ever carried across a cut onto the next picture (Lake Mead review) */
-const GROUP_STARTS = groupWords(words(), [], FPS, true).map((g) => Math.ceil(g.s * FPS));
+/** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split (fdny recheck 2) */
+export const CAP_TIDY = { keep: ["pushed | a new city charter", "thanks to | a charter", "by an old fireman"] };
+const GROUP_STARTS = groupWords(words(), [], FPS, CAP_TIDY).map((g) => Math.ceil(g.s * FPS));
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -149,7 +151,10 @@ const Ol = (x: number, z: number): V3 => St(BLK.OLD + x, 0, z), O3 = (x: number,
 const between = (a: V3, b: V3, y: number, c: Cam, toCam = 0.15): V3 => { const m = L3(a, b, 0.5), tx = c.pos[0] - m[0], tz = c.pos[2] - m[2], l = Math.hypot(tx, tz) || 1; return add(m, (tx / l) * toCam, y, (tz / l) * toCam); };
 const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w: number) => ({ text, sub, p: Rm(x, y, ROOM.z1 - 0.06), w });
 const LEGSIGN = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 2.75, 2.2), LEGSIGN_HI = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 3.3, 2.2);
-const CLUBSIGN = { ...ROOMSIGN("TAMMANY HALL", undefined, 0.1, 2.75, 2.9), bg: "#2a1e14", fg: "#e8c860" };
+/** under the 1798 stamp (the petition) */
+const LEGSIGN_LO = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 2.42, 2.2);
+/** the clubroom's sign: a small board on the back wall (the caption says TAMMANY HALL: fdny recheck 2, no sign and caption both big) */
+const CLUBSIGN = { ...ROOMSIGN("TAMMANY HALL", undefined, 0.1, 2.85, 1.75), bg: "#2a1e14", fg: "#e8c860" };
 
 // ---- today: the engine parked on the apron in front of the firehouse, cab toward +x (screen left) ----
 const TRK = { p: To(FH.truckX, FH.truckZ), yaw: 0 };
@@ -182,7 +187,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // firehouse's open bays over it (fdny review 1: the set says firehouse); on "says" a whip to the old fireman pointing up at
   // the letters for the boy, who looks up at them (one shot: no cut under 45 frames)
   hook: (s, f) => {
-    if (f < HOOK2) { const cam = move({ pos: T3(-0.6, 5.0, -6.4), look: T3(-0.5, 1.0, 12.0), fov: 52 }, { pos: T3(-0.6, 4.9, -5.8), look: T3(-0.5, 1.0, 12.0), fov: 52 }, f, s.a, HOOK2);
+    // close and low on the engine's side, aimed up: FDNY big across the frame, the firehouse's bays over it, almost no pavement
+    // under it (fdny recheck 2: the bottom third was bare asphalt)
+    if (f < HOOK2) { const cam = move({ pos: T3(-1.0, 1.1, -0.2), look: T3(-1.1, 3.4, 12.0), fov: 50 }, { pos: T3(-1.0, 1.1, 0.4), look: T3(-1.1, 3.4, 12.0), fov: 50 }, f, s.a, HOOK2);
       return { light: "today", dof: 0.03, focus: FDNY_AT, cam, truck: TRK, truckCrop: true, subjects: [["FDNY", FDNY_AT, 0.4]] }; }
     const Sn = To(-0.5, 5.7), By = To(-1.45, 5.45), hp = add(head(Sn), -0.3, 0.3, -0.05);
     const cam = slide({ a: HOOK2, b: s.b }, f, T3(-1.1, 1.2, 1.4), T3(-1.1, 1.45, FH.truckZ), 0.25, 50);
@@ -232,11 +239,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "today", dof: 0.04, focus: FDNY_AT, cam, truck: TRK, truckCrop: true, subjects: [["FDNY", FDNY_AT, 0.6]] }; },
   // In 1798, the city's volunteer firemen asked: the state legislature's chamber; the two volunteers hold their petition out
   // between them at chest height, a hand each on its edges; the lawmaker stands behind the desk between them, whole, turned to them
-  petition: (s, f) => { const V1 = Rm(0.6, 0, DESK.z - 1.25), V2 = Rm(-0.3, 0, DESK.z - 1.3), L1 = Rm(0.15, 0, DESK.z + 0.55);
-    const cam = slide(s, f, Rm(0.15, 1.45, DESK.z - 6.0), Rm(0.15, 1.3, DESK.z - 0.9), 0.2, 50);
-    const S2 = swap(cam, V1, V2, "petition", 0.98);
-    return { light: "leg", dof: 0.1, focus: S2.card.p, cam, roomSign: LEGSIGN_HI, cards: [S2.card], grips: [S2.a, S2.b], crop: ["the clerk's desk"],
-      people: [P("vol1", V1, "smile", -0.3, { heading: PI, hw: [S2.a] }), P("vol2", V2, "smile", 0.3, { heading: PI, hw: [S2.b] }), P("law1", L1, "smile", 0.6, { heading: PI, low: true })],
+  petition: (s, f) => { const V1 = Rm(0.45, 0, DESK.z - 1.0), V2 = Rm(1.2, 0, DESK.z - 0.85), L1 = Rm(-0.65, 0, DESK.z - 0.95);
+    // the volunteer (left) hands the petition to the lawmaker (right), 1.1 m apart, a hand each on it; the second volunteer a step
+    // to the volunteer's side, clear of both heads; the lawmaker stands in front of the desk, whole (fdny recheck 2)
+    const cam = slide(s, f, Rm(0.12, 1.35, DESK.z - 7.5), Rm(0.12, 1.4, DESK.z - 0.9), 0.12, 50);
+    const S2 = swap(cam, V1, L1, "petition", 1.17);
+    return { light: "leg", dof: 0.1, focus: S2.card.p, cam, roomSign: LEGSIGN_LO, cards: [S2.card], grips: [S2.a, S2.b], crop: ["the clerk's desk"],
+      people: [P("vol1", V1, "smile", -0.6, { heading: PI, hw: [S2.a] }), P("vol2", V2, "smile", -0.5, { heading: PI }), P("law1", L1, "smile", 0.6, { heading: PI, hw: [S2.b] })],
       subjects: [["a volunteer", head(V1), 0.25], ["the lawmaker", head(L1), 0.25], ["the petition", S2.card.p, 0.05]] }; },
   // ...the state to make them one corporation, and lawmakers named it:: in front of the desk the volunteer hands the petition to one
   // lawmaker (both their hands on it); the other lawmaker, a step back, holds up the act that names it, at his chest
@@ -301,11 +310,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Boss Tweed himself got his start as foreman of Engine Company Six.: Tweed in Engine 6's red shirt, his speaking trumpet raised,
   // centred under his name pill; on "of Engine Company Six" a whip back and low to the firehouse: the company's engine in the
   // lit bay behind him, ENGINE COMPANY 6 big on the board hung across the arch (the caption's words are muted onto it)
-  tweed: (s, f) => { const Tw = Ol(0.0, OLD.z - 4.0), tp = add(Tw, 0.36, 1.32, -0.25), k = f >= TW2 ? 1 : 0;
-    const cam = mix(full({ pos: O3(0.0, 1.55, OLD.z - 7.8), look: O3(0.0, 1.38, OLD.z - 4.0), fov: 48 }), full({ pos: O3(0.25, 1.0, OLD.z - 7.3), look: O3(0.1, 2.3, OLD.z), fov: 56 }), k);
-    return { light: "old", dof: 0.05, focus: head(Tw), cam, shadowR: 30, oldSign: k > 0, trumpet: { p: tp, dir: [0.3, 0.92, -0.15] },
-      people: [P("tweed", Tw, "sly", 0, { heading: PI, hw: [tp], s: 1.08 })], subjects: [["Tweed", head(Tw, 1.62), 0.25], ["the trumpet", add(tp, 0, 0.3, 0), 0.06], ...(k > 0.95 ? [["the company's board", SIGN_AT, 0.3] as [string, V3, number]] : [])],
-      wholes: k > 0.95 ? [SIGN_BOX] : [] }; },
+  tweed: (s, f) => { const Tw = Ol(1.3, OLD.z - 0.45), tp = add(Tw, -0.36, 1.32, -0.25), k = f >= TW2 ? 1 : 0;
+    // Tweed stands at his firehouse's door, beside the company's engine in the bay; on "of Engine Company Six" the whip goes
+    // wide and level so the engine, nose out with its big 6, stands clear of him in the middle of the frame (fdny recheck 2)
+    const cam = k ? slide({ a: TW2, b: s.b }, f, O3(-0.05, 1.25, OLD.z - 6.2), O3(0.6, 1.25, OLD.z + 1.0), -0.12, 50)
+      : move({ pos: O3(1.3, 1.55, OLD.z - 4.25), look: O3(1.3, 1.38, OLD.z - 0.45), fov: 48 }, { pos: O3(1.3, 1.55, OLD.z - 4.05), look: O3(1.3, 1.38, OLD.z - 0.45), fov: 48 }, f, s.a, TW2);
+    const six = O3(0, 0.98, OLD.z + OLD.bayD / 2 + 0.35 - 1.2);
+    return { light: "old", dof: 0.05, focus: k ? six : head(Tw), cam, shadowR: 30, trumpet: { p: tp, dir: [-0.3, 0.92, -0.15] },
+      people: [P("tweed", Tw, "sly", k ? -0.4 : 0, { heading: PI, hw: [tp], s: 1.08 })], subjects: [["Tweed", head(Tw, 1.62), 0.25], ["the trumpet", add(tp, 0, 0.3, 0), 0.06], ...(k ? [["the engine's 6", six, 0.1] as [string, V3, number]] : [])] }; },
   // So in 1865, the state took them away from the city.: at the firehouse, a state commissioner in a top hat hands a volunteer the
   // order; the volunteer, worried (aimed high enough that the 1865 stamp clears the hat)
   state: (s, f) => { const Cm = Ol(-1.6, OLD.z - 3.6), Vl = Ol(-0.6, OLD.z - 3.5);
@@ -316,13 +328,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the commissioner", head(Cm), 0.25], ["the volunteer", head(Vl), 0.25], ["the order", S2.card.p, 0.05]] }; },
   // Volunteers out, paid firemen in,: two volunteers in red walk out of the bay and off to the right; two paid men in the new dark
   // blue uniform walk in past them from the left, on the near side (opposite ways, never overlapping)
-  outin: (s, f) => { const u = u01(s, f), ph = (f * 0.05) % 1;
-    const V1 = Ol(0.3 - 1.5 * u, OLD.z - 1.4), V2 = Ol(1.2 - 1.5 * u, OLD.z - 0.9), P1 = Ol(-0.4 + 1.0 * u, OLD.z - 4.2), P2 = Ol(-0.95 + 0.8 * u, OLD.z - 4.6);
-    const cam = move({ pos: O3(-0.4, 1.7, OLD.z - 9.6), look: O3(-0.4, 1.2, OLD.z - 2.5), fov: 50 }, { pos: O3(-0.35, 1.7, OLD.z - 9.4), look: O3(-0.35, 1.2, OLD.z - 2.5), fov: 50 }, f, s.a, s.b);
+  outin: (s, f) => { const u = u01(s, f), ph = (f * 0.05) % 1, dx = -0.35 * u;
+    // two lanes, one file: the volunteers walk out of the bay along the door's lane, off to the right; the paid men come in behind
+    // them on the near lane from the left; everyone 0.75 m apart, nobody passes in front of anybody (fdny recheck 2)
+    const V1 = Ol(-1.4 + dx, OLD.z - 1.3), V2 = Ol(-0.6 + dx, OLD.z - 1.2), P1 = Ol(0.2 + dx, OLD.z - 2.6), P2 = Ol(1.0 + dx, OLD.z - 2.7);
+    const cam = move({ pos: O3(-0.4, 1.35, OLD.z - 10.4), look: O3(-0.4, 1.45, OLD.z - 2.0), fov: 50 }, { pos: O3(-0.45, 1.35, OLD.z - 10.2), look: O3(-0.45, 1.45, OLD.z - 2.0), fov: 50 }, f, s.a, s.b);
     return { light: "old", dof: 0.05, focus: head(P1), cam, shadowR: 30,
-      people: [P("six1", V1, "nervous", 0, { side: { phase: ph, mirror: true, stride: 0.7 } }), P("six2", V2, "nervous", 0, { side: { phase: (ph + 0.5) % 1, mirror: true, stride: 0.7 } }),
-        P("paid1", P1, "firm", 0, { side: { phase: (ph + 0.25) % 1, mirror: false, stride: 0.7 } }), P("paid2", P2, "smile", 0, { side: { phase: (ph + 0.75) % 1, mirror: false, stride: 0.7 } })],
-      subjects: [["the volunteer", head(V1), 0.25], ["the paid men", head(P1), 0.25]] }; },
+      people: [P("six1", V1, "nervous", 0, { side: { phase: ph, mirror: true, stride: 0.6 } }), P("six2", V2, "nervous", 0, { side: { phase: (ph + 0.5) % 1, mirror: true, stride: 0.6 } }),
+        P("paid1", P1, "firm", 0, { side: { phase: (ph + 0.25) % 1, mirror: true, stride: 0.6 } }), P("paid2", P2, "smile", 0, { side: { phase: (ph + 0.75) % 1, mirror: true, stride: 0.6 } })],
+      subjects: [["the volunteer", head(V1), 0.25], ["the volunteer 2", head(V2), 0.25], ["the paid men", head(P1), 0.25], ["the paid man 2", head(P2), 0.25]] }; },
   // and new letters on every engine: MFD,: the steam engine and its two horses come up the street and stop, three-quarter on from
   // the front and low: the horses whole with their heads, the driver on his box, M.F.D. on its side
   mfd: (s, f) => { const u = u01(s, f), ep = Ol(-2.8 + 1.8 * smooth(u), 3.5), d = driverAt(ep), rh = reinHands(d), moving = u < 0.85;
@@ -363,15 +377,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // It took the firemen back from the state, and gave them back their old name.: by the firehouse's brick front, the state's
   // commissioner (top hat) hands the order back to Tweed, two paid firemen at Tweed's side; on "and gave them" a whip to the near
   // fireman, who holds the old act up at his chest, the name big on it
-  back: (s, f) => { const Cm = Ol(-4.3, OLD.z - 3.3), Bs = Ol(-5.2, OLD.z - 3.4), F1 = Ol(-6.1, OLD.z - 3.9), F2 = Ol(-6.5, OLD.z - 2.8);
-    if (f < BACK2) { const cam = slide({ a: s.a, b: BACK2 }, f, O3(-5.6, 1.6, OLD.z - 11.3), O3(-5.6, 1.6, OLD.z - 3.2), 0.3, 48), S2 = swap(cam, Cm, Bs, "order", 1.0);
+  back: (s, f) => { const Cm = Ol(-4.6, OLD.z - 3.3), Bs = Ol(-5.38, OLD.z - 3.4), F1 = Ol(-6.08, OLD.z - 3.75), F2 = Ol(-6.72, OLD.z - 3.3);
+    if (f < BACK2) { const cam = slide({ a: s.a, b: BACK2 }, f, O3(-5.94, 1.3, OLD.z - 9.7), O3(-5.94, 1.45, OLD.z - 3.2), 0.05, 50), S2 = swap(cam, Cm, Bs, "order", 1.0);
       return { light: "old", dof: 0.1, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
         people: [P("commish", Cm, "firm", -0.5, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.5, { heading: PI, hw: [S2.b], s: 1.06 }),
           P("paid1", F1, "beam", 0.3, { heading: PI }), P("paid2", F2, "smile", 0.4, { heading: PI })],
         subjects: [["the commissioner", head(Cm), 0.25], ["Tweed", head(Bs, 1.6), 0.25], ["a fireman", head(F1), 0.25], ["the order", S2.card.p, 0.05]] }; }
     const cam = slide({ a: BACK2, b: s.b }, f, O3(-6.3, 1.3, OLD.z - 6.9), O3(-6.3, 1.0, OLD.z - 3.9), 0.2, 48), H = held(cam, F1, "act", 0.9);
     return { light: "old", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
-      people: [P("paid1", F1, "beam", 0.3, { heading: PI, hw: H.hw }), P("paid2", F2, "smile", 0.4, { heading: PI })],
+      people: [P("paid1", F1, "beam", 0.3, { heading: PI, hw: H.hw })],
       subjects: [["a fireman", head(F1), 0.25], ["the act", H.card.p, 0.1]] }; },
   // That year, MFD came off every engine,: the engine unhitched at the firehouse; a painter scrapes M.F.D. off its panel, stepping
   // along with his scraper (arm short), standing clear of the brass dome
@@ -411,8 +425,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Tweed", head(Bs, 1.6), 0.25], ["the charter", H.card.p, 0.05]] }; },
   // Did you think the fire department came first?: today's engine further off, FDNY whole on its side; the firefighter right of
   // centre in front of it, friendly; the engine parked right of the bays, so the open apron on the left is where the mascot stands (his feet on the ground)
-  end: (s, f) => { const Ff = To(-1.5, -5.5), tk = { p: To(FH.truckX - 2.4, FH.truckZ), yaw: 0 }, fd = T3(FH.truckX - 2.4 - 1.15, 2.38, FH.truckZ - 1.27);
-    const cam = move({ pos: T3(-0.9, 1.4, -13.5), look: T3(-0.9, 1.2, FH.truckZ), fov: 54 }, { pos: T3(-0.9, 1.4, -13.1), look: T3(-0.9, 1.2, FH.truckZ), fov: 54 }, f, s.a, s.b);
+  end: (s, f) => { const Ff = To(-0.45, -9.0), tk = { p: To(FH.truckX - 2.4, FH.truckZ), yaw: 0 }, fd = T3(FH.truckX - 2.4 - 1.15, 2.38, FH.truckZ - 1.27);
+    // the engine whole with FDNY on its side, the apron on the left under the mascot's feet; the firefighter brought right up
+    // to us, whole, left of centre in front of the engine's middle (clear of FDNY and the cab), so the street under the engine
+    // is his, not bare asphalt (fdny recheck 2)
+    const cam = move({ pos: T3(-0.9, 1.4, -13.5), look: T3(-0.9, 1.2, FH.truckZ), fov: 50 }, { pos: T3(-0.9, 1.4, -13.2), look: T3(-0.9, 1.2, FH.truckZ), fov: 50 }, f, s.a, s.b);
     return { light: "today", dof: 0.04, focus: head(Ff), cam, truck: tk, truckCrop: true, people: [P("ff", Ff, "smile", 0.3, { heading: PI * 0.95 })],
       subjects: [["the firefighter", head(Ff), 0.25], ["FDNY", fd, 0.4]] }; },
 };
@@ -466,15 +483,15 @@ export const ITEMS = (): Item[] => ([
  *  and the charter are too small to read on a phone, so their captions stay: fdny review 1) */
 const grp = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i]; };
 const grpEnd = (a: number) => { const i = GROUP_STARTS.indexOf(snap(a)); return GROUP_STARTS[i + 1] ?? TOTAL; };
-const muteGroups = (w0: number, w1: number): [number, number] => [grp(w0), grpEnd(w1)];
+/** one frame early at both ends: the captions drop a word by its rounded start frame, a group starts at its word's rounded-up
+ *  frame, so a word starting in the frame's first half slipped past the mute ("THE" left alone over the act, fdny recheck 2) */
+const muteGroups = (w0: number, w1: number): [number, number] => [grp(w0) - 1, grpEnd(w1) - 1];
 export const CAPTION_MUTE: [number, number][] = [
   muteGroups(W(0, "says"), W(0, "says")),
   muteGroups(W(0, "not"), W(0, "nyfd,")),
   muteGroups(Wc(2, "new"), Wc(2, "new")),
   muteGroups(W(3, "new"), W(3, "1664.")),
-  [S("name"), B("name")],
-  muteGroups(W(8, "tammany"), W(8, "hall")),
-  muteGroups(W(8, "of"), W(8, "company")),
+  [S("name") - 1, B("name") - 1],
   muteGroups(W(13, "fdny."), W(13, "fdny.")),
 ];
 /** the half-true card over the old fireman (frames): one half ticked, one crossed (drawn in Fdny.tsx; no words) */

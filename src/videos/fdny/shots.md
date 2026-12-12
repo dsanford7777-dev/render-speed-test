@@ -5,11 +5,11 @@
 | 1 | hook | 0-83 | 0:00.0-0:02.8 | moves | Firehouse legend says it's FDNY, |
 | 2 | nyfd | 84-158 | 0:02.8-0:05.3 | moves, whip | not NYFD, because the fire department is |
 | 3 | older | 159-236 | 0:05.3-0:07.9 | moves, whip | older than New York City. Half of that is true. |
-| 4 | wardens | 237-314 | 0:07.9-0:10.5 | moves, whip | In 1648, Peter Stuyvesant named fire wardens for |
-| 5 | town | 315-365 | 0:10.5-0:12.2 | still | a Dutch town called New Amsterdam. |
+| 4 | wardens | 237-309 | 0:07.9-0:10.3 | moves, whip | In 1648, Peter Stuyvesant named fire wardens |
+| 5 | town | 310-365 | 0:10.3-0:12.2 | still | for a Dutch town called New Amsterdam. |
 | 6 | york | 366-431 | 0:12.2-0:14.4 | still | It wasn't called New York until 1664. |
 | 7 | letters | 432-488 | 0:14.4-0:16.3 | moves, whip | But the letters come from somewhere else. |
-| 8 | petition | 489-554 | 0:16.3-0:18.5 | moves, whip | In 1798, the city's volunteer firemen asked |
+| 8 | petition | 489-554 | 0:16.3-0:18.5 | still, whip | In 1798, the city's volunteer firemen asked |
 | 9 | lawmakers | 555-635 | 0:18.5-0:21.2 | moves | the state to make them one corporation, and lawmakers named it: |
 | 10 | name | 636-703 | 0:21.2-0:23.5 | moves | The Fire Department of the City of New York. |
 | 11 | first | 704-758 | 0:23.5-0:25.3 | moves | Fire department first. City second. |
