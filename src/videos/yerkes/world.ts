@@ -116,7 +116,7 @@ export class YkWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private street: StreetSet; private room: RoomSet; private tube: TubeSet;
   private cards: Record<CardKind, CardPool>;
-  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group;
+  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -141,6 +141,22 @@ export class YkWorld {
     this.gavel.visible = false; this.gavel.traverse((o) => o.layers.set(NOINK)); R.add(this.gavel);
     this.lampProp = new THREE.Group(); { const br = new THREE.MeshLambertMaterial({ color: "#b8903e" }); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.08, 12), br); const gl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: "#ffe6a0" })); gl.position.y = 0.09; const tp = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.05, 12), br); tp.position.y = 0.16; const hd = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 6, 16, Math.PI), br); hd.position.y = 0.2; this.lampProp.add(b, gl, tp, hd); }
     this.lampProp.visible = false; this.lampProp.traverse((o) => o.layers.set(NOINK)); R.add(this.lampProp);
+    // (fix 3) a patterned oval rug for room shots, so the floor in front of the people is not bare boards (Clark fix 5)
+    { const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 640; const g = cv.getContext("2d")!; const cx = 512, cy = 320;
+      // a quiet braided oval: a wide deep-red field, a navy band and a dull gold band at the rim, a small medallion
+      g.fillStyle = "#2f3346"; g.beginPath(); g.ellipse(cx, cy, 506, 314, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 466, 288, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#5e2a25"; g.beginPath(); g.ellipse(cx, cy, 446, 274, 0, 0, Math.PI * 2); g.fill();
+      let sd = 12345; const rnd = () => ((sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648);
+      for (let i = 0; i < 900; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.95; g.fillStyle = rnd() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,220,180,0.05)"; g.fillRect(cx + Math.cos(t) * 440 * r, cy + Math.sin(t) * 270 * r, 10, 6); }
+      g.fillStyle = "#7a3a2c"; g.beginPath(); g.ellipse(cx, cy, 150, 92, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 60, 37, 0, 0, Math.PI * 2); g.fill();
+      for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; g.fillStyle = "#3a3e54"; g.beginPath(); g.ellipse(cx + Math.cos(t) * 486, cy + Math.sin(t) * 301, 9, 6, t, 0, Math.PI * 2); g.fill(); }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+      this.rug = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ map: tx, transparent: true, alphaTest: 0.5 })); this.rug.rotation.x = -Math.PI / 2; this.rug.layers.set(NOINK); this.rug.visible = false; R.add(this.rug);
+      // an oval: the canvas corners are cut by an alpha mask
+      const cm = document.createElement("canvas"); cm.width = 256; cm.height = 160; const gm = cm.getContext("2d")!; gm.fillStyle = "#000"; gm.fillRect(0, 0, 256, 160); gm.fillStyle = "#fff"; gm.beginPath(); gm.ellipse(128, 80, 127, 79, 0, 0, Math.PI * 2); gm.fill();
+      (this.rug.material as THREE.MeshLambertMaterial).alphaMap = new THREE.CanvasTexture(cm); }
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -193,7 +209,7 @@ export class YkWorld {
         const top = STA_AY + Math.sqrt(Math.max(0, STA.r * STA.r - (r0[0] - SET.tube[0] - STA.x) ** 2)) - 0.1, len = Math.max(0.05, top - r0[1] - 0.7);
         T.roundel.children.filter((o) => o.name === "rod").forEach((o) => { o.scale.set(1, len, 1); o.position.y = 0.7 + len / 2; }); } }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
-        if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
+        if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.rotation.y = rs.rotY ?? Math.PI; this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     // ---------------- props ----------------
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
@@ -205,6 +221,7 @@ export class YkWorld {
       const dn = V(0, -1, 0).applyQuaternion(this.stick.quaternion); this.stick.position.set(...pc.p).addScaledVector(dn, 0.3 * pc.s + PLACARD_STICK / 2); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, PLACARD_STICK, 1); } }
     this.gavel.visible = !!st.gavel; if (st.gavel) { this.gavel.position.set(...st.gavel.p); this.gavel.rotation.set(0, 0, st.gavel.tilt ?? 0); }
     this.lampProp.visible = !!st.lamp; if (st.lamp) this.lampProp.position.set(...st.lamp);
+    this.rug.visible = !!st.rug; if (st.rug) { this.rug.position.set(st.rug.p[0], 0.006, st.rug.p[2]); this.rug.scale.set(st.rug.w, st.rug.d, 1); this.rug.rotation.z = st.rug.rot ?? 0; }
     const riders: Person3[] = [];
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -304,7 +321,7 @@ export class YkWorld {
     // whole or fully out (Crater review 3's buildings check), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
     { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
-      const rs = st.roomSign; if (rs) { const h = rs.w * (rs.sub ? 420 : 320) / 1536; boxes.push(["the room sign", bx(rs.p[0] - rs.w / 2, rs.p[1] - h / 2, rs.p[2] - 0.02, rs.p[0] + rs.w / 2, rs.p[1] + h / 2, rs.p[2] + 0.02)]); }
+      const rs = st.roomSign; if (rs) { const h = rs.w * (rs.sub ? 420 : 320) / 1536, side = rs.rotY !== undefined && Math.abs(Math.sin(rs.rotY)) > 0.7, ax = side ? 0.02 : rs.w / 2, az = side ? rs.w / 2 : 0.02; boxes.push(["the room sign", bx(rs.p[0] - ax, rs.p[1] - h / 2, rs.p[2] - az, rs.p[0] + ax, rs.p[1] + h / 2, rs.p[2] + az)]); }
       for (const cd of st.cards ?? []) { const [w, h] = CARD_SIZE[cd.kind]; boxes.push([`the ${cd.kind}`, bx(cd.p[0] - w * cd.s / 2, cd.p[1] - h * cd.s / 2, cd.p[2] - 0.01, cd.p[0] + w * cd.s / 2, cd.p[1] + h * cd.s / 2, cd.p[2] + 0.01)]); }
       for (const [name, b0, b1] of st.wholes ?? []) boxes.push([name, bx(b0[0], b0[1], b0[2], b1[0], b1[1], b1[2])]);
       if (set === "room" && st.light === "auction") { const ox = SET.room[0]; boxes.push(["the painting", bx(ox + EASEL.x - 0.56, 0.9, EASEL.z - 0.1, ox + EASEL.x + 0.56, 1.8, EASEL.z)]); }

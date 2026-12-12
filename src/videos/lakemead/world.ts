@@ -12,8 +12,9 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
+import { rockGeo } from "../bridge/scenery";
 import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet } from "./lsets";
-import { B29, LooseEngine, hullAt } from "./b29";
+import { B29, LooseEngine, hullAt, musselTex } from "./b29";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
@@ -86,7 +87,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = [];
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private foreBare!: THREE.Material; private foreCrust!: THREE.Material;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -111,6 +112,9 @@ export class LmWorld {
     // the wreck on the bed: its belly on the silt, nose toward +z
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
     this.deep.group.add(this.wreck.g);
+    // foreground rocks (Lake Mead fix 6, dead ground): a low mound of stones near the lens, placed per shot (st.fore)
+    { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b4a88e", emissive: "#3a3428" }); this.foreCrust = fm;
+      for (let i = 0; i < 10; i++) { const g = rockGeo(1, 7100 + i * 13, 1, 0.55).toNonIndexed(); g.deleteAttribute("normal"); const g2 = new THREE.IcosahedronGeometry(1, 3); { const pa = g2.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.82 + 0.18 * Math.sin(x * 3.1 + i) * Math.sin(z * 2.7 + 2 * i) + 0.1 * Math.sin(y * 4 + i); pa.setXYZ(k, x * n * (1 + 0.25 * Math.sin(i)), y * n * 0.6, z * n); } g2.computeVertexNormals(); } void g; const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true; R.add(m); this.fore.push(m); } }
   }
 
   /** the splash collar (Lake Mead recheck 5): its loop round the hull's waterline in the body's own frame, from the tail's
@@ -208,6 +212,7 @@ export class LmWorld {
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide; K.stool.visible = false; // a dark block in the pilots' foreground otherwise
     }
+    this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : this.foreBare; if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
