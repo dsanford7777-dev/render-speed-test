@@ -37,11 +37,17 @@ const CUTS: [string, number][] = [
 /** the frames where a caption group starts (the same grouping as shared/Captions.tsx: breaks on punctuation, at most 3 words
  *  or ~16 characters, never across a segment). Every cut is snapped onto the nearest one, so no caption is ever carried
  *  across a cut onto the next picture (Lake Mead review, fault 22; the first fix cut on a word inside a group) */
-const GROUP_STARTS = (() => { const out: number[] = []; let cur: { w: string; s: number; seg: number }[] = [];
+export const GROUP_STARTS = (() => { const out: number[] = []; let cur: { w: string; s: number; seg: number }[] = [];
   const flush = () => { if (cur.length) out.push(Math.ceil(cur[0].s * FPS)); cur = []; };
   for (const w of words()) { const len = cur.reduce((n, x) => n + x.w.length + 1, 0) + w.w.length;
     if (cur.length && (cur.length >= 3 || len > 16 || cur[0].seg !== w.seg)) flush(); cur.push(w); if (/[.,?!:]$|\.\.\.$/.test(w.w)) flush(); }
   flush(); return out; })();
+/** a shot split into pictures at caption-group starts inside it (Clark fix 5: a new setup about every 1.5 s where the 45-frame
+ *  minimum does not allow a real cut). Returns the picture's index and a sub-shot spanning it */
+const beat = (s: ShotDef, f: number, at: number[]): [number, ShotDef] => { const cuts = [s.a, ...at, s.b];
+  let i = 0; while (i < cuts.length - 2 && f >= cuts[i + 1]) i++; return [i, { ...s, a: cuts[i], b: cuts[i + 1] }]; };
+/** the caption-group start nearest a frame */
+const gs = (f: number) => GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]);
 const snap = (f: number) => (f === 0 ? 0 : GROUP_STARTS.reduce((b, g) => (Math.abs(g - f) < Math.abs(b - f) ? g : b), GROUP_STARTS[0]));
 export const SHOTS: ShotDef[] = CUTS.map(([g, a]) => [g, snap(a)] as [string, number]).map(([g, a], i, L) => ({ id: i + 1, g, a, b: i === L.length - 1 ? TOTAL : L[i + 1][1], k: "3d" as const }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -251,11 +257,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: move({ pos: Dp(-37, 26, 39), look: Dp(-2.5, -8.5, -1.5), fov: 64, roll: 0.02 }, { pos: Dp(-36.2, 25.6, 38.3), look: Dp(-2.5, -8.5, -1.5), fov: 64, roll: -0.01 }, f, 0, w2),
       subjects: [["the bomber", WR_MID, 4]] }; },
   // ...and everyone on board walked away.: 1948, the five men safe in their two rafts on the calm lake
-  rafts: (s, f) => { const cp0 = Lk(PX + 24, 4.6, STOP_Z - 17), lk0 = aim(cp0, -10.5, 2.8, 9.5, -0.6);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 54, roll: 0.02 }, { pos: add(cp0, -0.5, -0.1, 0.3), look: lk0, fov: 54, roll: -0.02 });
+  rafts: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(0, "away."))]);
+    // (Lake Mead fix 6: the men were 8 % of the frame over a lower half of empty water) A: close and a little above the near
+    // raft, the three men big across the frame, the raft's yellow tube running into the bottom fifth, the second raft beyond;
+    // B (on "away."): low beside the second raft, Rico and Burns big, the first raft behind them
+    const cp0 = i === 0 ? Lk(PX + 22, 3.7, STOP_Z - 17) : Lk(PX + 20, 3.3, STOP_Z - 6), lk0 = i === 0 ? aim(cp0, -10.5, 2.8, 6, -0.95) : aim(cp0, -6, -8, 6, -1.0);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 54, roll: 0.02 }, { pos: add(cp0, -0.25, -0.05, 0.15), look: lk0, fov: 54, roll: -0.02 });
     // one raft near and lower in the frame, the other further and higher, the men in each facing the other raft, smiling: safe
-    const R = stageRafts(cp0, lk0, f, [[-5, 9.0], [7, 12.8]], [true, false], "smile");
-    return { light: "lake", dof: 0.15, focus: add(R.rafts[0].p, 0, 0.9, 0), rafts: R.rafts, people: R.people, cam,
+    const R = i === 0 ? stageRafts(cp0, lk0, f, [[0, 3.95], [40, 12]], [true, false], "smile") : stageRafts(cp0, lk0, f, [[-40, 12], [1, 3.6]], [true, false], "smile");
+    const near = R.rafts[i === 0 ? 0 : 1];
+    return { light: "lake", dof: 0.15, focus: add(near.p, 0, 0.9, 0), rafts: R.rafts, people: R.people, cam,
       subjects: [["the crew", add(R.rafts[0].p, 0, 0.8, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.8, 0), 0.5]] }; },
   // You see, on July 21, 1948, this Superfortress...: the B-29 high over the lake and the desert, the camera flying with it
   fly: (s, f) => { const z = -1500 + V_PLANE * t(f - s.a), q = fly(z, 160, 0.02, -0.05), u = u01(s, f), c = planeAt(q);
@@ -341,24 +352,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -0.9 - 0.5 * u, -0.06 - 0.04 * u, 0.03, { engines: TORN, prop: 0 });
     // (Lake Mead review 4: the same set-up as the first rafts shot) low over the water and close: the near raft big on the left,
     // the far raft smaller on the right, both whole, the five men worried
-    const cp0 = Lk(PX + 19, 2.6, STOP_Z - 8), lk0 = aim(cp0, -1, 0.1, 9, 0.55);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 60, roll: 0.0 }, { pos: add(cp0, -0.25, 0.02, 0.15), look: lk0, fov: 60, roll: 0.02 });
-    const R = stageRafts(cp0, lk0, f, [[-4, 7.5], [6, 15]], [true, false], "nervous");
+    // (Lake Mead fix 6: the men were 8 % of the frame over empty water) higher and close: the near raft big and low, its tube
+    // running into the bottom fifth, the far raft just behind it and higher, all five men's heads clear of each other
+    const cp0 = Lk(PX + 19, 4.4, STOP_Z - 8), lk0 = aim(cp0, -1, 0.1, 6, 0.15);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 52, roll: 0.0 }, { pos: add(cp0, -0.15, 0.02, 0.1), look: lk0, fov: 52, roll: 0.02 });
+    const R = stageRafts(cp0, lk0, f, [[-3, 4.3], [9, 6.6]], [true, false], "firm");
     void q; // the bomber is behind the camera: looking back down its wake (Lake Mead review 3 by eye: the bomber whole would make the men tiny)
     return { light: "lake", dof: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), rafts: R.rafts, people: R.people,
       cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.9, 0), 0.5]] }; },
   // ...life rafts and watched their plane sink.: lower and further round, the two rafts on the left of the frame, the men turned
   // side-on to the right, all looking at the bomber's tail and tall fin standing up out of the water as it goes down nose first
   // (Lake Mead review 3: they faced away from the fin, and the fin stood behind the captain's head)
-  watch: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -5.4 - 1.4 * u, -0.36 - 0.05 * u, 0.04, { engines: TORN, prop: 0 }), T = Lk(PX, 3.5, STOP_Z - 14.5);
-    // (Lake Mead review 4: the crew faced away from the fin, the far raft sat in front of it, the near raft was cut by the left
-    // edge) both rafts left of the fin, every man side-on facing it, the near raft whole inside the frame
-    const cp0 = Lk(PX + 17, 2.5, STOP_Z - 29), hd = headTo(cp0, T, -15), lk0 = aim(cp0, hd[0], hd[1], 10, 0.2);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 60, roll: 0.02 }, { pos: add(cp0, -0.4, -0.05, 0.3), look: lk0, fov: 60, roll: -0.01 });
-    const R = stageRafts(cp0, lk0, f, [[-7, 9.0], [-1.5, 16.5]], [true, true], "nervous");
-    return { light: "lake", dof: 0, focus: add(R.rafts[0].p, 0, 0.8, 0), plane: q, rafts: R.rafts, people: R.people,
+  watch: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(7, "plane"))]), uu = u01(s0, f), q = line(STOP_Z, -5.4 - 1.4 * uu, -0.36 - 0.05 * uu, 0.04, { engines: TORN, prop: 0 }), T = Lk(PX, 3.5, STOP_Z - 14.5);
+    // (Lake Mead fix 6: small men over a lower half of empty water) A: high and close behind the near raft's quarter, the three
+    // men big and side-on facing the fin, the raft's tube into the bottom fifth, the second raft beyond them, the fin standing
+    // up on the right; B (on "plane sink"): low beside the second raft, Rico and Burns side-on looking at the fin going down
+    const cp0 = i === 0 ? Lk(PX + 15.5, 1.55, STOP_Z - 27) : Lk(PX + 9, 1.7, STOP_Z - 24), hd = headTo(cp0, T, i === 0 ? -12 : -11), lk0 = aim(cp0, hd[0], hd[1], 10, i === 0 ? 0.15 : 0.1);
+    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 56, roll: 0.02 }, { pos: add(cp0, -0.2, -0.04, 0.15), look: lk0, fov: 56, roll: -0.01 });
+    const R = i === 0 ? stageRafts(cp0, lk0, f, [[-3.5, 5.0], [-45, 9]], [true, true], "firm") : stageRafts(cp0, lk0, f, [[-60, 9], [-12, 4.6]], [true, true], "firm");
+    const near = R.rafts[i === 0 ? 0 : 1];
+    return { light: "lake", dof: 0, focus: add(near.p, 0, 0.8, 0), plane: q, rafts: R.rafts, people: R.people,
       hull: { a: [PX, STOP_Z - 14.5], b: [PX, STOP_Z - 5], r: 1.5, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.3, fresh: 0 },
-      cam, subjects: [["the crew", add(R.rafts[0].p, 0, 0.9, 0), 0.5], ["the second raft", add(R.rafts[1].p, 0, 0.9, 0), 0.5], ["the tail", T, 3]] }; },
+      cam, subjects: [["the crew", add(near.p, 0, 0.9, 0), 0.5], ["the tail", T, 3]] }; },
   // They were rescued hours later.: late light, from high beyond the rafts: the Park Service launch coming alongside, its boatman
   // at the wheel, the men in the same rafts turned to it, two of them pointing at it
   rescue: (s, f) => { const u = u01(s, f), cp0 = Lk(PX + 27, 5.0, STOP_Z - 9), lk0 = aim(cp0, -14, -6, 10, -0.3);
