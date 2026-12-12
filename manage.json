@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "FUHzbAyU1U4",
+    "action": "delete",
+    "title": "4 AIs Picked the Coach of the Year. 5 of Their Picks Aren't Even Finalists. #ai #shorts"
   }
 ]
