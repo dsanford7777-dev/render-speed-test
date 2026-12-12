@@ -211,7 +211,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "ward", dof: 0.25, focus: head(C), cam, closeup: true, key: Rm(1.4, 2.6, -0.4), people: [P("soldier", C, "weary", 0, { hw: [hl], bandage: "l", heading: PI })],
         subjects: [["the soldier", head(C), 0.25], ["his bandaged hand", hl, 0.06]] }; }
     if (f < 58) { const [cx, cz] = COTS[0];
-      const cam = move({ pos: Rm(cx - 1.75, 2.25, cz - 0.6), look: Rm(cx + 0.25, 0.72, cz), fov: 44 }, { pos: Rm(cx - 1.6, 2.2, cz - 0.45), look: Rm(cx + 0.27, 0.72, cz), fov: 44 }, f, 37, 57);
+      const cam = move({ pos: Rm(cx - 1.7, 2.5, cz - 0.6), look: Rm(cx + 0.2, 0.45, cz), fov: 44 }, { pos: Rm(cx - 1.55, 2.45, cz - 0.45), look: Rm(cx + 0.22, 0.45, cz), fov: 44 }, f, 37, 57);
       return { light: "ward", dof: 0.15, focus: PHEAD(), cam, key: Rm(1.4, 2.6, -0.4), inBed: true, closeup: true, cotCrop: true, people: [patient()],
         subjects: [["the soldier", PHEAD(), 0.2], ["his bandaged hand", BHAND(), 0.06]] }; }
     const C = Rm(FLAGS.office.x - 0.05, 0, 2.75);
@@ -233,14 +233,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // behind them full of snow and snowy pines; his mother kneeling behind the cradle, the baby asleep in it, a braided rug under
   // it, both big in the frame, seen from above so the cradle reads as a cradle
   born: (s, f) => { const M0 = Rm(CRADLE.x + 0.08, 0, CRADLE.z + 0.62), rim = Rm(CRADLE.x - 0.12, 0.52, CRADLE.z + 0.24), rim2 = Rm(CRADLE.x + 0.26, 0.52, CRADLE.z + 0.24);
-    const cam = slide(s, f, Rm(CRADLE.x - 0.1, 1.6, CRADLE.z - 3.5), Rm(CRADLE.x - 0.1, 0.95, CRADLE.z + 0.2), 0.12, 44);
+    const cam = slide(s, f, Rm(CRADLE.x - 0.1, 1.45, CRADLE.z - 4.3), Rm(CRADLE.x - 0.1, 0.84, CRADLE.z + 0.2), 0.1, 44);
     return { light: "farm", dof: 0.2, focus: Rm(CRADLE.x, 0.5, CRADLE.z), cam, key: Rm(1.6, 2.6, -0.5), people: [P("mother", M0, "smile", -0.5, { mode: "kneel2", hw: [rim, rim2], heading: PI })],
-      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.47, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2]] }; },
+      subjects: [["the baby", Rm(CRADLE.x + 0.22, 0.52, CRADLE.z), 0.1], ["his mother", head(M0, 0.9), 0.2]] }; },
   // ...he enlisted in a New York infantry / regiment in 1862.: the recruiting office, two pictures (Clark fix 5: one 3 s hold):
   // A the two men knees up, the officer handing him the paper under the office's sign; B from low on the officer's side, close on
   // the paper between their hands and the young man's face
   enlist: (s, f) => { const O = Rm(-0.3, 0, 1.45), Y = Rm(0.42, 0, 1.35), [i, ss] = beat(s, f, [Wc(2, "regiment")]);
-    const cam = i === 0 ? slide(ss, f, Rm(-0.05, 1.3, -1.6), Rm(-0.06, 1.2, 1.4), 0.12, 50) : slide(ss, f, Rm(2.0, 1.05, -2.9), Rm(-0.15, 1.3, 1.4), 0.2, 40);
+    const cam = i === 0 ? slide(ss, f, Rm(-0.05, 1.3, -1.6), Rm(-0.06, 1.2, 1.4), 0.05, 50) : slide(ss, f, Rm(2.0, 1.05, -2.9), Rm(-0.15, 1.3, 1.4), 0.2, 40);
     const S2 = swap(cam, O, Y, "enlist", 1.18, 0.9);
     return { light: "office", dof: 0.2, focus: head(L3(O, Y, 0.5)), cam, key: Rm(1.6, 2.6, -0.5),
       people: [P("recruiter", O, "smile", 0.4, { hw: [S2.a], heading: PI }), P("young", Y, "smile", -0.4, { hw: [S2.b], heading: PI })], cards: [S2.card], grips: [S2.a, S2.b],
@@ -250,7 +250,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // under a grey blanket, no cap, pale and tired, his bandaged hand on the blanket. Two pictures: A close from the bedside on him
   // and the hand; B high on the foot corner, the whole cot, the fever chart and the hospital's sign
   ward: (s, f) => { const [cx, cz] = COTS[0], hb = BHAND(), [i, ss] = beat(s, f, [Wc(3, "typhoid")]);
-    const cam = i === 0 ? slide(ss, f, Rm(cx - 1.5, 2.1, cz - 0.25), Rm(cx + 0.28, 0.72, cz), 0.12, 42) : slide(ss, f, Rm(cx - 2.55, 2.4, cz - 4.55), Rm(cx - 0.18, 1.05, cz + 0.1), 0.04, 46);
+    const cam = i === 0 ? slide(ss, f, Rm(cx - 1.5, 2.35, cz - 0.25), Rm(cx + 0.22, 0.62, cz), 0.12, 42) : slide(ss, f, Rm(cx - 2.55, 2.4, cz - 4.55), Rm(cx - 0.18, 1.05, cz + 0.1), 0.04, 46);
     return { light: "ward", dof: 0.2, focus: PHEAD(), cam, key: Rm(1.4, 2.6, -0.4), inBed: true, closeup: i === 0, cotCrop: i === 0,
       people: [patient()],
       roomSign: i === 1 ? { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.3, 2.18, ROOM.z1 - 0.06), w: 0.95 } : undefined,
@@ -259,7 +259,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the same young face (no moustache), his discharge held at his chest; B from low on his right, the gold chevrons on his sleeve
   // and the office's sign
   discharge: (s, f) => { const C = Rm(-0.15, 0, 1.7), [i, ss] = beat(s, f, [Wc(4, "discharged")]);
-    const cam = i === 0 ? slide(ss, f, Rm(-0.35, 1.4, -1.4), Rm(-0.38, 1.28, 1.7), 0.15, 44) : slide(ss, f, Rm(-1.55, 1.0, -1.3), Rm(-0.05, 1.15, 1.7), 0.2, 44);
+    const cam = i === 0 ? slide(ss, f, Rm(-0.35, 1.32, -1.4), Rm(-0.38, 1.17, 1.7), 0.15, 44) : slide(ss, f, Rm(-1.55, 1.0, -1.3), Rm(-0.05, 1.15, 1.7), 0.2, 44);
     const H = held(cam, C, "discharge", 1.0);
     return { light: "discharge", dof: 0.22, focus: head(C), cam, key: Rm(-0.4, 2.6, -0.3), people: [P("sergeant", C, "smile", 0, { hw: H.hw, heading: PI })], cards: [H.card], grips: H.grips,
       roomSign: i === 1 ? { text: "DISCHARGE OFFICE", sub: "U.S. ARMY", p: Rm(1.95, 2.25, ROOM.z1 - 0.06), w: 0.8 } : undefined,
@@ -276,9 +276,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0.3, focus: H.card.p, cam, people: [P("clark", C, "smile", 0, { hw: H.hw, heading: -PI / 2 })], cards: [H.card], grips: H.grips,
       subjects: [["Clark", head(C), 0.25], ["the map", H.card.p, 0.08]] }; },
   // His way crossed the Nevada desert.: on a long lens from straight ahead, the rig coming toward us filling the frame
-  desert: (s, f) => drive(s, f, 110, "firm", [-19.93, 2.68, 1.66, -1.0, 0.4, 0, 16], [0, 0, 0.3], false),
+  desert: (s, f) => drive(s, f, 110, "firm", [-21.5, 2.8, 1.8, -1.0, 0.4, 0, 16], [0, 0, 0.2], false),
   // A rough dirt road ran through the red rocks there,: on the road's front quarter, the rig big and low in the frame
-  road: (s, f) => drive(s, f, 300, "firm", [-7.9, 1.5, -1.9, -1.13, 0.75, 0.48, 46], [0, 0.15, 0], false),
+  road: (s, f) => drive(s, f, 300, "firm", [-9.0, 1.6, -2.2, -1.13, 0.8, 0.48, 46], [0, 0.15, 0], false),
   // ...part of the Arrowhead Trail. Summer highs there usually: from behind, the rig going away up the trail, big
   trail: (s, f) => drive(s, f, 228, "firm", [7.47, 1.98, -0.74, -1.0, 0.4, 0, 44], [0, 0.15, 0]),
   // ...pass 100 degrees.: from the other front quarter, the rig coming on across the hot flat, big
@@ -288,7 +288,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const pth = (kk: number): V3 => { const bx = start[0] + (end[0] - start[0]) * kk, bz = start[2] + (end[2] - start[2]) * kk; return gD(bx, bz); };
     const rp = pth(k), ahead = pth(Math.min(1, k + 0.05)), back = pth(Math.max(0, Math.min(k, 0.95) - 0.05)), dx = ahead[0] - back[0], dz = ahead[2] - back[2], yaw = Math.atan2(-dz, dx);
     const d = driver(rp, "firm", 0, yaw), sp = seatOf(rp, yaw);
-    const cam = slide(s, f, add(w, 1.9, 2.3, 9.0), add(w, 0.05, 1.05, -2.0), 0.4, 46);
+    const cam = slide(s, f, add(w, 2.3, 2.5, 10.8), add(w, 0.05, 1.05, -2.0), 0.3, 46);
     return { light: "day", dof: 0, cam, people: [d.q], rig: { p: rp, yaw, moving: k < 0.97, phase: k * 12, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: (Clark fix 5: the tie itself, Clark large) close at the tailboard from
@@ -322,7 +322,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His body was found on June 30,: two riders on the road, stopped, looking at the wagon off the road ahead of them: close
   // behind the riders' quarter, the riders big, the wagon beyond them
   found: (s, f) => { const w = WP(), xr = -9.6, walk = false;
-    const cam = slide(s, f, Ds(-13.9, 1.8, -6.0), Ds(-8.3, 1.85, 3.4), 0.1, 44);
+    const cam = slide(s, f, Ds(-15.3, 1.8, -6.4), Ds(-9.55, 1.6, 2.2), 0.08, 44);
     return { light: "day", dof: 0, cam, rig: PARKED(),
       mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: -0.85, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 1.5, roadZ(xr) + 1.4), yaw: -0.85, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
       subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
@@ -363,7 +363,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   question: (s, f) => { const w = WP(), C = gD(WAG.x - 3.0, WAG.z - 1.9);
     const cam = slide(s, f, add(w, -6.9, 1.55, -2.6), add(w, -2.2, 1.2, -1.75), 0.12, 44);
     return { light: "late", dof: 0.05, focus: head(C), cam, people: [P("clark", C, "nervous", 0.3, { heading: -PI / 2 })], rig: PARKED(), rigCrop: true,
-      subjects: [["Clark", head(C), 0.25], ["the wagon", add(w, -0.9, 1.1, 0), 0.6]] }; },
+      subjects: [["Clark", head(C), 0.25]] }; },
   // ...for water?: close on Clark from his other side, looking out over the open desert he might walk into (no wagon, no
   // memorial in the picture)
   end: (s, f) => { const C = gD(WAG.x - 3.0, WAG.z - 1.9);
@@ -399,7 +399,7 @@ export const ITEMS = (): Item[] => ([
   { key: "clark", kind: "pill", text: "JOHN J. CLARK", sub: "civil war veteran", f0: S("name"), f1: B("name"), y: 21, size: 80, tail: true },
   { key: "1844", kind: "stamp", text: "CANADA, 1844", f0: W(2, "canada"), f1: B("born"), x: 57, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "1862", kind: "stamp", text: "1862", f0: W(2, "1862."), f1: B("enlist"), x: 70, y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
-  { key: "1863", kind: "stamp", text: "1863", f0: W(4, "1863,"), f1: Wc(4, "discharged"), x: 74, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
+  { key: "1863", kind: "stamp", text: "1863", f0: W(4, "1863,"), f1: Wc(4, "discharged"), x: 78, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "1915", kind: "stamp", text: "1915", f0: W(5, "1915,"), f1: B("setout"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "trail", kind: "pill", text: "ARROWHEAD TRAIL", sub: "l.a. to salt lake city", f0: W(7, "arrowhead"), f1: B("trail"), y: 21, size: 76 },
   { key: "100", kind: "stamp", text: "100°F+", f0: W(8, "100"), f1: B("heat"), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 150 },

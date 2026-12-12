@@ -271,8 +271,8 @@ export function buildRoom(): RoomSet {
     rb.add(B(X - 0.45, 0.16, cz - 0.24, X + 0.45, 0.2, cz + 0.24), cw);
     for (const s2 of [-1, 1]) { rb.add(B(X - 0.45, 0.16, cz + s2 * 0.24 - 0.02, X + 0.45, 0.5, cz + s2 * 0.24 + 0.02), cw); rb.add(B(X + s2 * 0.45 - 0.02, 0.16, cz - 0.24, X + s2 * 0.45 + 0.02, s2 > 0 ? 0.62 : 0.5, cz + 0.24), cw); }
     for (const s2 of [-1, 1]) { const rk = new THREE.TorusGeometry(0.9, 0.025, 6, 24, 0.9); rk.rotateZ(-Math.PI / 2 - 0.45); rk.translate(X, 0.93, cz + s2 * 0.2); rb.add(rk, cw); }
-    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.42, cz); R.add(q); }
-    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.47, cz - 0.02); R.add(bm); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.4), lam("clQuiltM", () => ({ map: quiltTex() }))); q.rotation.x = -Math.PI / 2; q.position.set(X - 0.08, 0.47, cz); R.add(q); }
+    { const bm = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ map: babyTex(), transparent: true, alphaTest: 0.5 })); bm.rotation.set(-Math.PI / 2 + 0.75, Math.PI, 0, "YXZ"); bm.position.set(X + 0.22, 0.52, cz - 0.02); R.add(bm); }
     // (Clark fix 5) an oval braided rug under the cradle, so the floor in front of it is not bare
     { const cols = ["#8a3a2e", "#c8a46a", "#4a5a7a", "#b86a3a", "#6a7a4a", "#c8a46a"];
       cols.forEach((c, i) => { const r = 1.05 - i * 0.16, g = new THREE.CircleGeometry(r, 40); g.rotateX(-Math.PI / 2); g.scale(1, 1, 0.68); g.translate(X, 0.004 + i * 0.002, cz + 0.05); rb.add(g, M(`clRug${i}`, c)); }); }
