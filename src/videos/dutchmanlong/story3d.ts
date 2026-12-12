@@ -7,6 +7,7 @@ import { SPECS as FS, SHOTS as SSH, St3, Cam, ShotDef as FShot, V3, smooth, L3, 
 import { Rm, COUNTER, CAMP, ROAD_Z, FRONT_Z, MINE, PAD_Y, canyonY, groundY } from "../dutchman/place";
 import type { Gait } from "../hayes/horse";
 import { ShotDef } from "./timeline";
+import { SHAKE } from "../shared/shake";
 
 const vfov = (v: number) => (2 * Math.atan(0.74 * Math.tan((v * Math.PI) / 360)) * 180) / Math.PI;
 const wide = (c: Cam): Cam => ({ ...c, fov: vfov(c.fov) });
@@ -99,7 +100,7 @@ void canyonY; void groundY; void MINE; void PAD_Y; void ST; void BOARD; void CAM
 /** every shot is hand-held: a slow sway on top of its move */
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0026 * Math.min(d, 60);
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0026 * Math.min(d, 60);
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 const WHIP = new Set(["mountain", "waltz", "flood", "bedside", "sure", "writer", "ruth", "twist", "foot", "today", "upT", "homeT", "packin"]);
