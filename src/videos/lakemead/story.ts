@@ -244,7 +244,7 @@ const lwY = (lp: V3, yaw: number, x: number, y: number, z: number): V3 => add(lp
 
 // ---------------- the deep ----------------
 /** the wreck's parts (world): the nose, the middle, a nacelle stub where an engine tore off, the fallen fin */
-const WR_NOSE: V3 = Dp(0.9, WRECK_AXIS + 0.2, 14.5), WR_MID: V3 = Dp(0, WRECK_AXIS + 1.2, 0), WR_STUB: V3 = Dp(6.9, WRECK_AXIS - 0.55, 1.4), WR_WING: V3 = Dp(4.6, WRECK_AXIS - 0.32, 0.4), WR_FIN: V3 = Dp(-4.6, bedY(-4.6, -18.6) + 0.4, -18.6);
+const WR_NOSE: V3 = Dp(0.9, WRECK_AXIS + 0.2, 14.5), WR_MID: V3 = Dp(0, WRECK_AXIS + 1.2, 0), WR_STUB: V3 = Dp(6.9, WRECK_AXIS - 0.55, 1.4), WR_WING: V3 = Dp(4.6, WRECK_AXIS - 0.32, 0.4), WR_FIN: V3 = Dp(2.9, bedY(2.9, -18.6) + 0.4, -18.6);
 const WR_ENG3: V3 = Dp(-6.5, WRECK_AXIS - 0.4, 5.3); // the one engine still on the wreck (engine 3, on the left wing seen from the nose), at its prop
 const MUSSEL: St3["wreck"] = { skin: "mussel", finDown: true }, Y2001: St3["wreck"] = { skin: "silt", finDown: false };
 
@@ -397,7 +397,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       hull: { a: [PX, cz - 13], b: [PX, cz + 14], r: 1.4, s: 0.9 },
       // (Lake Mead fix 6: empty water filled the lower 40 %, one setup 2.1 s) A: high off its right side, close, the plane across the
       // frame with the engines thrown off behind it; B (on "and slid to a stop"): low ahead on its right, the nose sliding in big
-      planeCrop: true, cam: kick(f < gs(Wc(6, "and")) ? { pos: Lk(PX + 22, 36, cz + 4 - 3 * u), look: Lk(PX - 1, -3.0, cz - 7), fov: 62, roll: 0.02 } : { pos: Lk(PX + 5.5, 7.5, STOP_Z + 25), look: Lk(PX - 2.8, 1.6, STOP_Z + 1), fov: 56, roll: -0.01 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...(f < gs(Wc(6, "and")) ? le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8] as [string, V3, number]) : [])] }; },
+      planeCrop: true, cam: kick(f < gs(Wc(6, "and")) ? { pos: Lk(PX + 22, 36, cz + 4 - 3 * u), look: Lk(PX - 1, -5.0, cz - 7), fov: 62, roll: 0.02 } : { pos: Lk(PX + 5.5, 7.5, STOP_Z + 25), look: Lk(PX - 2.8, 1.6, STOP_Z + 1), fov: 56, roll: -0.01 }, f, TEAR_F(), 0.6), subjects: [["the bomber", c, 6], ...(f < gs(Wc(6, "and")) ? le.map((e, i) => [`engine ${i + 1}`, add(e.p, 0, 0.6, 0), 2.8] as [string, V3, number]) : [])] }; },
   // All 5 men got into 2...: from high off the rafts, both rafts side by side on the water by the floating bomber, the five men
   // seated in them, worried, looking back at the plane they just left
   rafts2: (s, f) => { const u = u01(s, f), q = line(STOP_Z, -0.9 - 0.5 * u, -0.06 - 0.04 * u, 0.03, { engines: TORN, prop: 0 });
@@ -525,7 +525,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Lake Mead fix 6: a small wreck over bare silt) close and high behind the tail on its left: the bare tail stub at the top, the
   // fin lying flat on the silt beside it filling the lower frame, its serial up, the stabilizers out past the edges
   fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL, planeCrop: true,
-    cam: mv(s, f, { pos: Dp(-9.5, 17, -30), look: Dp(0.8, 3.5, -12.5), fov: 58, roll: 0.0 }, { pos: Dp(-9.3, 16.7, -29.5), look: Dp(0.8, 3.5, -12.5), fov: 58, roll: 0.02 }),
+    cam: mv(s, f, { pos: Dp(-1.4, 12.5, -29.5), look: Dp(0.8, -0.5, -16.0), fov: 58, roll: 0.0 }, { pos: Dp(-1.3, 12.2, -29.0), look: Dp(0.8, -0.5, -16.0), fov: 58, roll: 0.02 }),
     subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
