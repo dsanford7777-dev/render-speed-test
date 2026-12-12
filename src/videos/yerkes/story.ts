@@ -144,8 +144,8 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 /** the opening's three pictures (whips at the caption-group starts 44 and 105) */
 const HOOK_WHIPS = [44, 105];
 const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
-const CT = { x: -0.45, y: 1.75, z: -1.9, lx: -0.3, ly: 1.45, fov: 48, x2: -0.55, y2: 1.45, z2: -1.0, lx2: -0.1, ly2: 1.38, fov2: 44 };
-const PD = { x: 0.45, y: 0.7, d: 4.4, lx: 0.15, ly: 1.8, fov: 58, x2: -2.1, y2: 1.35, d2: 3.3, lx2: 0.9, ly2: 1.12, fov2: 50 };
+const CT = { x: -0.45, y: 1.75, z: -1.9, lx: -0.3, ly: 1.45, fov: 48, x2: -0.3, y2: 1.45, z2: -1.2, lx2: -0.35, ly2: 1.38, fov2: 44 };
+const PD = { x: 1.9, y: 0.8, d: 4.6, lx: -0.6, ly: 1.75, fov: 58, x2: -2.1, y2: 1.35, d2: 3.3, lx2: 0.9, ly2: 1.12, fov2: 50 };
 const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2: -1.9, ly2: 1.12, fov2: 46 };
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
@@ -217,7 +217,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the caption band
     // (fix 3: one setup 2.3 s) a second picture at "off a panic": from the other side, closer on the two worried faces and the paper
     const [i, ss] = beat(s, f, [Wc(3, "off")]);
-    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.75, 1.45, -1.5), Rm(-0.5, 1.0, 1.9), 0.1, 48);
+    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 1.0, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.75, 1.2, -1.5), Rm(-0.5, 1.02, 1.9), 0.1, 48);
     const H = held(cam, K, "news", 1.05);
     return { light: "broker", rug: OFFICE_RUG, dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },

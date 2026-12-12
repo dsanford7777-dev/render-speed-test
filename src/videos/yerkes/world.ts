@@ -147,7 +147,8 @@ export class YkWorld {
       g.fillStyle = "#2f3346"; g.beginPath(); g.ellipse(cx, cy, 506, 314, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 466, 288, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#5e2a25"; g.beginPath(); g.ellipse(cx, cy, 446, 274, 0, 0, Math.PI * 2); g.fill();
-      for (let i = 0; i < 900; i++) { const t = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 0.95; g.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,220,180,0.05)"; g.fillRect(cx + Math.cos(t) * 440 * r, cy + Math.sin(t) * 270 * r, 10, 6); }
+      let sd = 12345; const rnd = () => ((sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648);
+      for (let i = 0; i < 900; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.95; g.fillStyle = rnd() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,220,180,0.05)"; g.fillRect(cx + Math.cos(t) * 440 * r, cy + Math.sin(t) * 270 * r, 10, 6); }
       g.fillStyle = "#7a3a2c"; g.beginPath(); g.ellipse(cx, cy, 150, 92, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#8a6a40"; g.beginPath(); g.ellipse(cx, cy, 60, 37, 0, 0, Math.PI * 2); g.fill();
       for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; g.fillStyle = "#3a3e54"; g.beginPath(); g.ellipse(cx + Math.cos(t) * 486, cy + Math.sin(t) * 301, 9, 6, t, 0, Math.PI * 2); g.fill(); }
