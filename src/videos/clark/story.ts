@@ -250,7 +250,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // under a grey blanket, no cap, pale and tired, his bandaged hand on the blanket. Two pictures: A close from the bedside on him
   // and the hand; B high on the foot corner, the whole cot, the fever chart and the hospital's sign
   ward: (s, f) => { const [cx, cz] = COTS[0], hb = BHAND(), [i, ss] = beat(s, f, [Wc(3, "typhoid")]);
-    const cam = i === 0 ? slide(ss, f, Rm(cx - 1.5, 2.1, cz - 0.25), Rm(cx + 0.28, 0.72, cz), 0.12, 42) : slide(ss, f, Rm(cx - 2.3, 2.6, cz - 4.5), Rm(cx - 0.25, 0.95, cz), 0.05, 46);
+    const cam = i === 0 ? slide(ss, f, Rm(cx - 1.5, 2.1, cz - 0.25), Rm(cx + 0.28, 0.72, cz), 0.12, 42) : slide(ss, f, Rm(cx - 2.55, 2.4, cz - 4.55), Rm(cx - 0.18, 1.05, cz + 0.1), 0.04, 46);
     return { light: "ward", dof: 0.2, focus: PHEAD(), cam, key: Rm(1.4, 2.6, -0.4), inBed: true, closeup: i === 0, cotCrop: i === 0,
       people: [patient()],
       roomSign: i === 1 ? { text: "U.S. ARMY HOSPITAL", p: Rm(cx - 0.3, 2.18, ROOM.z1 - 0.06), w: 0.95 } : undefined,
@@ -278,7 +278,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His way crossed the Nevada desert.: on a long lens from straight ahead, the rig coming toward us filling the frame
   desert: (s, f) => drive(s, f, 110, "firm", [-19.93, 2.68, 1.66, -1.0, 0.4, 0, 16], [0, 0, 0.3], false),
   // A rough dirt road ran through the red rocks there,: on the road's front quarter, the rig big and low in the frame
-  road: (s, f) => drive(s, f, 300, "firm", [-10.97, 1.78, -4.65, -1.21, 0.8, 0.45, 46], [0, 0.15, 0], false),
+  road: (s, f) => drive(s, f, 300, "firm", [-7.9, 1.5, -1.9, -1.13, 0.75, 0.48, 46], [0, 0.15, 0], false),
   // ...part of the Arrowhead Trail. Summer highs there usually: from behind, the rig going away up the trail, big
   trail: (s, f) => drive(s, f, 228, "firm", [7.47, 1.98, -0.74, -1.0, 0.4, 0, 44], [0, 0.15, 0]),
   // ...pass 100 degrees.: from the other front quarter, the rig coming on across the hot flat, big
@@ -312,8 +312,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         subjects: [["Clark", head(K, 1.0), 0.25]] }; }
     // B: lying on his back in the wagon's shade along its far side, half under the bed's edge, eyes open, resting (the profile
     // card laid down, its head to screen right), seen from a little above with the wagon filling the frame behind him
-    const L0 = add(w, -0.95, 0.3, 0.85), hd = add(w, 0.55, 0.42, 0.85);
-    const cam = slide(ss, f, add(w, -0.1, 1.3, 4.0), add(w, -0.1, 0.55, 0.8), 0.15, 44);
+    const L0 = add(w, -1.5, 0.3, 0.85), hd = add(w, 0.0, 0.42, 0.85);
+    const cam = slide(ss, f, add(w, -0.55, 1.15, 3.6), add(w, -0.55, 0.3, 0.8), 0.12, 44);
     return { light: "day", dof: 0.05, focus: hd, cam, rig: PARKED(), rigCrop: true, people: [P("clark", L0, "weary", 0, { lie: 1, noCast: true })],
       subjects: [["Clark", hd, 0.2]] }; },
   died: (s, f) => { const hat = HAT();
