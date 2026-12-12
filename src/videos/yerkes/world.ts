@@ -198,7 +198,7 @@ export class YkWorld {
       Rm.stack.forEach((m, i) => { const hgt = 0.02 + (st.stack ?? 0) * (0.22 + 0.08 * i); m.scale.set(1, hgt, 1); }); }
     if (set === "tube") { const T = this.tube, kind = light as TubeKind;
       T.tunnel.visible = kind === "dig"; T.station.visible = kind !== "dig";
-      for (const [k, g] of Object.entries(T.boards)) g.visible = k === kind;
+      for (const [k, g] of Object.entries(T.boards)) g.visible = k === kind && !st.noBoards;
       T.band.color.set(TILEBAND[kind] ?? "#7a3a20"); void tileTex; void rep;
       T.lamps.forEach((l) => (l.intensity = 6));
       T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z);

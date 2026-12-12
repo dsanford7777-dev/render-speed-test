@@ -468,7 +468,7 @@ export function buildTube(): TubeSet {
     for (let k = 0; k < 40; k++) for (const xx of [0, -1.15]) { const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 10), pot); pm.position.set(xx, 0.06, k * 2.0); pots.add(pm); }
     crail.visible = false; station.add(crail); }
   // (fix 4) the next length of conductor rail, lifted at one end by the workman laying it (posed by the world, 1 m long along z)
-  const lift = new THREE.Mesh(B(-0.04, -0.04, 0, 0.04, 0.04, 1), M("ykCrail", "#d8d8dc")); lift.visible = false; station.add(lift);
+  const lift = new THREE.Mesh(B(-0.07, -0.06, 0, 0.07, 0.06, 1), M("ykCrail", "#d8d8dc")); lift.visible = false; station.add(lift);
   noInk(G); shadowAll(G);
   return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze, roundel, loco, crail, lift };
 }

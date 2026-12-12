@@ -88,6 +88,7 @@ export type St3 = {
   roundel?: V3;
   /** the District steam engine on the station's track (its front buffer beam's z, tube-local) */
   loco?: { z: number };
+  noBoards?: boolean;  // (fix 4) hide the station name boards (a board cut by one frame edge)
   /** the new conductor rails laid from z0 to z1 (tube-local) */
   crail?: [number, number];
   /** (fix 4) a loose length of conductor rail from its foot on the track to its lifted end (world points) */
@@ -156,8 +157,8 @@ const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
 const PR = { a1: -20.65, gap: 0.58, z: 4.7, cx: -20.08, cy: 1.45, cz: 0.7, lx: -20.12, ly: 1.48, fov: 56 };
-const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: 2.4, y2: 1.2, z2: 4.0, lx2: -0.4, ly2: 4.6, lz2: 9.5, fov2: 60 };
-const DS = { x: 0.95, z: 30.2, y: 1.5, lx: 0.55, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.75, z2: 32.0, y2: 1.0, lx2: -1.05, ly2: 1.55, lz2: 37.5, fov2: 58, wz: 35.65, lo: 44 };
+const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: -1.0, y2: 1.5, z2: 5.5, lx2: 1.0, ly2: 7.0, lz2: 12.0, fov2: 60 };
+const DS = { x: 0.95, z: 30.2, y: 1.5, lx: 0.55, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.4, z2: 24.5, y2: 2.2, lx2: -1.9, ly2: 1.2, lz2: 40, fov2: 24, wz: 35.65, lo: 44 };
 const LS = { bx: 30, by: 1.0, bz: -4.8, blx: 2, bly: 27, bfov: 56, x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
 const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
@@ -321,10 +322,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Yerkes in his top hat walking up the gangway in profile
   // (fix 3: he was 16-22 % tall and shrinking, one setup 2.1 s) the camera follows him up the gangway, close; a second picture
   // at "From": from higher on the quay behind him, the hull and funnel over him as he reaches the deck
+  // (fix 4: he was 19 % tall over a dark hull, the liner only a funnel corner) low on the quay close behind him, looking up:
+  // him a third of the frame with his feet near the bottom fifth and his face over the captions, the hull past both edges,
+  // its portholes and white deck, a whole buff funnel above (searched with tools/yk_shipsearch.ts)
   ship: (s, f) => { const u = u01(s, f), gx = BLK.QUAY + 6, zz = 6.6 + 1.9 * u, C: V3 = [gx, Math.max(0, (zz - 5.4) * 0.836), zz], [i] = beat(s, f, [Wc(8, "from")]);
     const cam: Cam = i === 0 ? { pos: add(C, SP.x, SP.y, SP.z), look: add(C, SP.lx, SP.ly, SP.lz), fov: SP.fov, roll: 0 } : { pos: [gx + SP.x2, SP.y2, SP.z2], look: [gx + SP.lx2, SP.ly2, SP.lz2], fov: SP.fov2, roll: 0 };
     return { light: "philly", dof: 0, focus: head(C), cam, shadowR: 50, people: [P("yerkes", C, "smile", 0, { air: true, side: { phase: (f * 0.03) % 1, mirror: true, stride: 0.6 } })],
-      subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 4.8, 9.6], 1.5]] }; },
+      subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 4.8, 9.6], 1.5], ...(i === 1 ? [["the funnel", [gx + 2, 15.5, QUAY.ship + 5.5], 1.0] as [string, V3, number]] : [])],
+      wholes: i === 1 ? [["the funnel", [gx + 2 - 2.2, 13.2, QUAY.ship + 5.3], [gx + 2 + 2.2, 21.4, QUAY.ship + 9.7]]] : undefined }; },
   // From 1900, he took over stalled tube schemes:: in a half-dug tube tunnel at its stopped shield, Yerkes and the engineer
   // looking over the tunnel plan held between them (framed lower: fault 13, the stamp clear of the hat)
   tunnel: (s, f) => { const Y = Tb(TUN.x - 0.32, 0, TUN.face - 8.2), E = Tb(TUN.x + 0.45, 0, TUN.face - 8.0);
@@ -348,21 +353,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // He electrified the steam-hauled District Railway,: (fault 15) a District platform: a steam tank engine standing in, and in
   // front of it the new conductor rails being laid, a workman kneeling at their end with both hands on the rail; Yerkes on
   // the platform above him, watching
-  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.0, 0, DS.wz);
+  district: (s, f) => { const C = Pf(DS.cx, 33.6), W1 = Tb(STA.x - 1.7, 0, DS.wz);
     // (fix 3: 24 % figures over bare platform boards, one setup 2.2 s) closer, his feet near the frame's foot; a second picture
     // at "District"
     // (fix 4: the workman stood idle and the engine was cut by one edge) the second picture looks down the track from high on the
     // platform: the workman stands at the end of the new conductor rail, lifting the next length into place with both hands,
     // the steam engine whole and head-on behind him
+    // (fix 4, second pass: the lifted length ran straight away from the lens and hid behind him) he stands beside the rail line,
+    // the new length rising from the ballast to his hands at his side, seen from far down the track (narrow lens) so the engine
+    // stays whole and head-on behind; the name boards are off in this picture (one was cut by the right edge)
     const [i, ss] = beat(s, f, [Wc(9, "district")]);
     const cam = i === 0 ? slide(ss, f, Pf(DS.x, DS.z), Tb(STA.x + DS.lx, DS.ly, DS.lz), 0.08, DS.fov) : slide(ss, f, Tb(STA.x + DS.x2, 0, DS.z2), Tb(STA.x + DS.lx2, DS.ly2, DS.lz2), 0.12, DS.fov2);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, i === 0 ? DS.y : DS.y2, 0) };
-    const lift0 = Tb(STA.x - 1.0, 0.16, 37.3), lift1 = Tb(STA.x - 1.0, 1.08, DS.wz - 0.3), hA = Tb(STA.x - 1.0 + 0.1, 1.1, DS.wz - 0.28), hB = Tb(STA.x - 1.0 - 0.1, 1.1, DS.wz - 0.28);
-    return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: i === 1 ? 40.0 : DS.lo }, crail: [18, 35.0], liftRail: i === 1 ? [lift0, lift1] : undefined,
+    const lift0 = Tb(STA.x - 1.0, 0.16, 38.9), lift1 = Tb(STA.x - 1.2, 1.02, DS.wz + 0.05), hA = Tb(STA.x - 1.26, 1.06, DS.wz - 0.08), hB = Tb(STA.x - 1.16, 0.98, DS.wz + 0.32);
+    return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: i === 1 ? 70.0 : DS.lo }, crail: [18, 35.0], liftRail: i === 1 ? [lift0, lift1] : undefined, noBoards: i === 1,
       people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { heading: PI, hw: [hA, hB] })],
       grips: i === 1 ? [hA, hB] : [],
-      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, DS.lo + 0.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 39.9), 0.6], ["the workman", head(W1), 0.25], ["the new rail", add(lift1, 0, 0.05, 0.3), 0.1]],
-      wholes: i === 0 ? [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)], ["the engine", Tb(STA.x - 2.3, 0, DS.lo), Tb(STA.x + 0.3, 3.6, DS.lo + 9.4)]] : [["the engine", Tb(STA.x - 2.3, 0, 40.0), Tb(STA.x + 0.3, 3.6, 49.4)]] }; },
+      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, DS.lo + 0.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 69.9), 0.6], ["the workman", head(W1), 0.25], ["the new rail", add(lift1, 0, 0.05, 0.3), 0.1], ["the rail foot", add(lift0, 0, 0.1, 0), 0.1]],
+      wholes: i === 0 ? [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)], ["the engine", Tb(STA.x - 2.3, 0, DS.lo), Tb(STA.x + 0.3, 3.6, DS.lo + 9.4)]] : [["the engine", Tb(STA.x - 2.3, 0, 70.0), Tb(STA.x + 0.3, 3.6, 79.4)]] }; },
   // ...and beside the Thames he built Lots Road,: (fault 16) from the raised terrace across the river: the whole power station on
   // its bank, Yerkes and his engineer at the parapet in front, the river's ripples between
   lots: (s, f) => { const C = Lt(32.45, -5.0), E = Lt(33.35, -4.8);
