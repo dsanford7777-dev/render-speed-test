@@ -8,6 +8,7 @@ import { FB, onField, V3 } from "../shared/footballSet";
 import type { FbSt, Person3 } from "./world";
 import { DESK_PLATE } from "./paint";
 import type { Board } from "./paint";
+import { SHAKE, kickWave } from "../shared/shake";
 export type { V3, Person3, Expr, Board };
 
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -40,7 +41,7 @@ export const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam
 /** a short shake on a beat (a score landing, a number said) */
 export const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f0 < 0 || f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const e = f - f0, s = kickWave(e, k), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const a = 0.012 * Math.max(1.2, Math.min(40, d));
   return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
 };
@@ -124,7 +125,7 @@ export const makeStory = (cuts: [string, number][], total: number, specs: Record
   const SHOTS: ShotDef[] = cuts.map(([g, a], i) => ({ id: i + 1, g, a, b: i === cuts.length - 1 ? total : cuts[i + 1][1], k: "3d" as const }));
   for (const s of SHOTS) if (!specs[s.g]) throw new Error("no spec for shot " + s.g);
   const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
-  const swayed = (s: ShotDef, f: number): St3 => { const st = specs[s.g](s, f), c = st.cam, d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0032 * Math.min(d, 60);
+  const swayed = (s: ShotDef, f: number): St3 => { const st = specs[s.g](s, f), c = st.cam, d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60);
     return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } }; };
   const TRAVEL = 9, HARD = new Set([cuts[0][0], ...hard]);
   // a shot whose camera is far from the last one's (another place on the set) cuts instead of flying across the stadium

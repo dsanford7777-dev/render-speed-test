@@ -4,6 +4,7 @@ import { Expr } from "../bridge/toon";
 import { V3, FPS, FZ, DEPTS, Dept, AGENT, home, RACK_MID, PRICE, JAIL, SIGN, BLD } from "./place";
 import type { Town } from "./spaint";
 import { SEG_TIMES, TOTAL, wordAt, words } from "./timeline";
+import { SHAKE, kickWave } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
@@ -110,7 +111,7 @@ const snap = (pos: V3, look: V3, f: number, f0: number, rest: Partial<Cam> = {},
 };
 const kick = (c: Cam, f: number, f0: number, k = 1): Cam => {
   if (f < f0 || f >= f0 + 7) return c;
-  const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const e = f - f0, s = kickWave(e, k), d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
   const a = 0.012 * Math.max(1.2, Math.min(40, d));
   return { ...c, pos: [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s], roll: c.roll + 0.014 * s };
 };
@@ -419,7 +420,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
 const swayed = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = 1, sw = 0.0032 * Math.min(d, 60) * loop;
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = 1, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 // New format: the camera travels from shot to shot instead of cutting. Over a shot's first TRAVEL frames the camera
