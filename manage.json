@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "sG7Uo4DKGMs",
-    "action": "delete",
-    "title": "Claude Coached the 2017 Champs Against the 0-16 Browns. It Scored 3 Points #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
