@@ -69,7 +69,7 @@ export type St3 = {
   /** hands on a held card: ink dots at these points (the holder's hands end there too) */
   grips?: V3[];
   /** a sign on the room's back wall (its middle, its width) that says where the room is */
-  roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string };
+  roomSign?: { text: string; sub?: string; p: V3; w: number; bg?: string; fg?: string; rotY?: number };
   /** the elevated car on the Loop (its middle x, street-local); elCrop = it runs past the frame on purpose */
   el?: { x: number }; elCrop?: boolean;
   /** the street-railway car (its middle x, street-local) */
@@ -79,6 +79,8 @@ export type St3 = {
   /** the London office's piles of papers, 0 (a few sheets) .. 1 (tall) */
   stack?: number;
   gavel?: { p: V3; tilt?: number };
+  /** (fix 3) a patterned oval rug on a room's floor: its middle, its width (x) and depth (z) */
+  rug?: { p: V3; w: number; d: number; rot?: number };
   /** an oil lamp (its base) */
   lamp?: V3;
   /** the Underground roundel hung from the station's vault (its middle) */
@@ -147,6 +149,13 @@ const PD = { x: 0.45, y: 1.3, d: 4.3, lx: 0.15, ly: 1.2, fov: 50, x2: 1.3, y2: 1
 const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2: -1.9, ly2: 1.12, fov2: 46 };
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 46, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
+const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: -2.6, y2: 0.9, z2: -3.4, lx2: 0.2, ly2: 1.55, lz2: 1.0, fov2: 52 };
+const DS = { x: 1.7, z: 30.2, y: 1.5, lx: -0.2, ly: 1.75, lz: 38.0, fov: 54, x2: -0.4, z2: 30.6, y2: 1.1, lx2: -2.3, ly2: 2.05, lz2: 37.5, fov2: 54 };
+const LS = { x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
+const BG = { x: -12, y: -1.75, d: 138, lx: -5, ly: 60, fov: 70 };
+const DB = { x: 2.1, y: 1.6, z: 2.05, lx: -1.1, ly: 1.02, lz: 2.3, fov: 52 };
+const WD = { dx: -0.95, dz: 98.4, y: 1.0, ly: 6.9 };
+const DD = { x: -0.2, y: 1.45, z: -4.6, lx: -0.2, ly: 1.28, fov: 55, x2: -1.7, y2: 1.45, z2: -0.6, lx2: 1.1, ly2: 1.0, fov2: 50 };
 const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 0.95, lz: 3.6, ly: 1.3, fov: 52 };
 const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.85, rz: 35.5, cx: 1.6, cz: 28.6, lx: 1.2, lz: 34, cy: 1.45, ly: 1.32, fov: 50 };
 
@@ -281,10 +290,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the placard", pc, 0.08], ["Yerkes", head(Y), 0.25], ["the buyer", head(Bu), 0.25], [first ? "the deed" : "the money", X.card.p, 0.05]] }; },
   // ...and sailed for London.: (fault 12) an ocean liner at the quay (black hull, white decks, buff funnels), the water between,
   // Yerkes in his top hat walking up the gangway in profile
-  ship: (s, f) => { const u = u01(s, f), gx = BLK.QUAY + 6, zz = 6.6 + 1.9 * u, C: V3 = [gx, Math.max(0, (zz - 5.4) * 0.836), zz];
-    const cam: Cam = { pos: [gx + 4.2, 0.7, 1.4], look: [gx - 0.6, 3.3, 9.0], fov: 62, roll: 0 };
+  // (fix 3: he was 16-22 % tall and shrinking, one setup 2.1 s) the camera follows him up the gangway, close; a second picture
+  // at "From": from higher on the quay behind him, the hull and funnel over him as he reaches the deck
+  ship: (s, f) => { const u = u01(s, f), gx = BLK.QUAY + 6, zz = 6.6 + 1.9 * u, C: V3 = [gx, Math.max(0, (zz - 5.4) * 0.836), zz], [i] = beat(s, f, [Wc(8, "from")]);
+    const cam: Cam = i === 0 ? { pos: add(C, SP.x, SP.y, SP.z), look: add(C, SP.lx, SP.ly, SP.lz), fov: SP.fov, roll: 0 } : { pos: add(C, SP.x2, SP.y2, SP.z2), look: add(C, SP.lx2, SP.ly2, SP.lz2), fov: SP.fov2, roll: 0 };
     return { light: "philly", dof: 0, focus: head(C), cam, shadowR: 50, people: [P("yerkes", C, "smile", 0, { air: true, side: { phase: (f * 0.03) % 1, mirror: true, stride: 0.6 } })],
-      subjects: [["Yerkes", head(C), 0.25], ["the ship", St(BLK.QUAY + 3, 6, 9), 2]] }; },
+      subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 5.5, 9.6], 1.5]] }; },
   // From 1900, he took over stalled tube schemes:: in a half-dug tube tunnel at its stopped shield, Yerkes and the engineer
   // looking over the tunnel plan held between them (framed lower: fault 13, the stamp clear of the hat)
   tunnel: (s, f) => { const Y = Tb(TUN.x - 0.32, 0, TUN.face - 8.2), E = Tb(TUN.x + 0.45, 0, TUN.face - 8.0);
@@ -303,44 +314,59 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // front of it the new conductor rails being laid, a workman kneeling at their end with both hands on the rail; Yerkes on
   // the platform above him, watching
   district: (s, f) => { const C = Pf(0.55, 33.6), W1 = Tb(STA.x - 1.55, 0, 34.6);
-    const cam = slide(s, f, Pf(1.9, 27.4), Tb(STA.x - 1.35, 1.45, 38.0), 0.3, 60);
-    const c2: Cam = { ...cam, pos: add(cam.pos, 0, 1.6, 0) };
+    // (fix 3: 24 % figures over bare platform boards, one setup 2.2 s) closer, his feet near the frame's foot; a second picture
+    // at "District": low on the track bed in front of the kneeling workman, the engine and its name board over him
+    const [i, ss] = beat(s, f, [Wc(9, "district")]);
+    const cam = i === 0 ? slide(ss, f, Pf(DS.x, DS.z), Tb(STA.x + DS.lx, DS.ly, DS.lz), 0.2, DS.fov) : slide(ss, f, Tb(STA.x + DS.x2, 0, DS.z2), Tb(STA.x + DS.lx2, DS.ly2, DS.lz2), 0.15, DS.fov2);
+    const c2: Cam = { ...cam, pos: add(cam.pos, 0, i === 0 ? DS.y : DS.y2, 0) };
     return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: 37.0 }, crail: [18, 35.0], people: [P("yerkes", C, "smile", -0.6, { heading: PI }), P("navvy1", W1, "set", 0.4, { mode: "kneel", heading: PI, hw: [Tb(STA.x - 2.2, 0.2, 34.9), Tb(STA.x - 1.95, 0.2, 34.9)] })],
       subjects: [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, 37.5), 0.6], ["the workman", add(W1, 0, 0.9, 0), 0.25]],
       wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; },
   // ...and beside the Thames he built Lots Road,: (fault 16) from the raised terrace across the river: the whole power station on
   // its bank, Yerkes and his engineer at the parapet in front, the river's ripples between
   lots: (s, f) => { const C = Lt(32.45, -5.0), E = Lt(33.35, -4.8);
-    const cam = slide(s, f, St(BLK.LOTS + 33.0, TERRACE.y + 1.7, -12.5), St(BLK.LOTS + 1, 9.5, LOTS.st), 0.4, 60);
+    // (fix 3: 21 % figures over a bare terrace) closer behind the pair, their feet near the frame's foot, the station whole
+    // between and above them (64 frames: a split would leave a 21-frame piece, so one setup with a slow slide)
+    const cam = slide(s, f, St(BLK.LOTS + LS.x, TERRACE.y + LS.y, LS.z), St(BLK.LOTS + LS.lx, LS.ly, LOTS.st), 0.2, LS.fov);
     return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, people: [P("yerkes", add(C, 0, TERRACE.y, 0), "smile", 0.5, { heading: PI, y0: TERRACE.y }), P("engineer", add(E, 0, TERRACE.y, 0), "smile", 0.4, { heading: PI, y0: TERRACE.y })],
       subjects: [["the power station", St(BLK.LOTS, 14, LOTS.st), 6], ["Yerkes", head(add(C, 0, TERRACE.y, 0)), 0.25]],
       wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; },
   // ...for a short time the biggest power station in Europe.: (fault 17) low on the station's forecourt, a wide lens looking up
   // at the whole hall and its four chimneys, three workmen at its door for scale
+  // (fix 3: flat water filled the bottom 40 %) the camera low over the water, aimed up: the river a thin band at the foot of
+  // the frame, the station's base near the bottom fifth, the whole hall and chimneys over it; three workmen at its door for
+  // scale; a slow arc (a split at "power" would leave 31- and 40-frame pieces of the same far view)
   big: (s, f) => { const D = Lt(0, LOTS.st - 1.5), W1 = Lt(6.6, LOTS.far + 2.2), W2 = Lt(5.8, LOTS.far + 2.6), W3 = Lt(7.3, LOTS.far + 2.9);
-    const cam = slide(s, f, St(BLK.LOTS - 12, 1.3, LOTS.st - 138), St(BLK.LOTS - 3.5, 15, LOTS.st), 2.0, 66);
-    return { light: "london", dof: 0, focus: D, cam, shadowR: 70, people: [P("engineer", W1, "smile", 0, { heading: PI, extra: true }), P("navvy1", W2, "smile", 0, { heading: PI, extra: true }), P("navvy2", W3, "smile", 0, { heading: PI, extra: true })],
+    const cam = slide(s, f, St(BLK.LOTS + BG.x, BG.y, LOTS.st - BG.d), St(BLK.LOTS + BG.lx, BG.ly, LOTS.st), 3.0, BG.fov);
+    const ppl = [P("engineer", W1, "smile", 0, { heading: PI, extra: true }), P("navvy1", W2, "smile", 0, { heading: PI, extra: true }), P("navvy2", W3, "smile", 0, { heading: PI, extra: true })];
+    return { light: "london", dof: 0, focus: D, cam, shadowR: 70, people: ppl,
       subjects: [["the power station", St(BLK.LOTS, 14, LOTS.st), 6]],
       wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; },
   // But the borrowing piled up.: (fault 18) the London office: the table and its growing piles of papers high in the frame,
   // Yerkes at the table's end with his hand on the nearest pile (it rises with it), worried
   debt: (s, f) => { const u = u01(s, f), st = 0.15 + 0.85 * smooth(u * 1.2), C = Rm(TABLE.x - 1.12, 0, TABLE.z - 0.05), top = TABLE.y + 0.02 + st * 0.22;
-    const cam = slide(s, f, Rm(-0.35, 1.5, -4.0), Rm(-0.35, 1.0, TABLE.z), 0.1, 52);
-    return { light: "office", dof: 0.12, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: st, people: [P("yerkes", C, "nervous", -0.4, { heading: PI, hw: [Rm(TABLE.x - 0.58, top, TABLE.z - 0.08)] })],
-      roomSign: ROOMSIGN("UNDERGROUND ELECTRIC", "RAILWAYS OF LONDON", 0.2, 2.35, 1.3),
+    // (fix 3: 29 % figure over a bare floor) from the table's other end, looking along it: the table and its piles fill the
+    // lower frame, Yerkes at the far end, big, his hand on the nearest pile
+    const cam = slide(s, f, Rm(DB.x, DB.y, DB.z), Rm(DB.lx, DB.ly, DB.lz), 0.1, DB.fov);
+    return { light: "office", dof: 0.12, focus: Rm(TABLE.x, TABLE.y + 0.2, TABLE.z), cam, stack: st, people: [P("yerkes", C, "nervous", -0.4, { heading: faceTo(C, cam.pos), hw: [Rm(TABLE.x - 0.58, top, TABLE.z - 0.08)] })],
+      roomSign: { text: "UNDERGROUND ELECTRIC", sub: "RAILWAYS OF LONDON", p: Rm(-ROOM.w / 2 + 0.06, 1.95, TABLE.z + 0.62), w: 0.9, rotY: PI / 2 },
       subjects: [["Yerkes", head(C), 0.25], ["the papers", Rm(TABLE.x, TABLE.y + 0.25, TABLE.z), 0.2]] }; },
   // On December 29, 1905,: (fault 19) the Waldorf-Astoria whole at night, its roof and dormers, its lit doors under the canopy, a
   // doorman by the kerb in front
-  waldorf: (s, f) => { const e = Wa(0, WAL.z), D2 = Wa(0.2, WAL.z - 92);
-    const cam = move({ pos: add(e, -1.6, 1.6, -102), look: add(e, -1.1, 9.4, 0), fov: 60 }, { pos: add(e, -1.2, 1.6, -102), look: add(e, -0.9, 9.5, 0), fov: 60 }, f, s.a, s.b);
+  // (fix 3: the doorman was 16 % tall over a bare street) the doorman close in front of the lens at the kerb, the hotel whole
+  // across the street behind him
+  waldorf: (s, f) => { const e = Wa(0, WAL.z), D2 = Wa(WD.dx, WAL.z - WD.dz);
+    const cam = move({ pos: add(e, -1.2, WD.y, -102), look: add(e, -0.9, WD.ly, 0), fov: 60 }, { pos: add(e, -1.6, WD.y, -102), look: add(e, -1.1, WD.ly, 0), fov: 60 }, f, s.a, s.b);
     return { light: "night", dof: 0, focus: add(e, 0, 8, 0), cam, sun: [0.3, 0.7, -0.6], people: [P("doorman", D2, "firm", 0.2, { heading: PI })],
       subjects: [["the hotel", add(e, 0, 14, -0.2), 2], ["the doorman", head(D2), 0.25]],
       wholes: [["the hotel", St(BLK.WALDORF - WAL.w / 2 - 0.6, 0, WAL.z - 0.8), St(BLK.WALDORF + WAL.w / 2 + 0.6, WAL.h + 3.4, WAL.z)]] }; },
   // ...he died at the Waldorf-Astoria in New York.: (fault 20) a quiet hotel room with no one in it: the made bed, the empty
   // armchair, his top hat and black coat on the stand, the curtains drawn, the lamp lit; the hotel's name on the wall
+  // (fix 3: bare floor filled the bottom third) a braided rug on the floor in front, reaching the frame's foot (the room is too
+  // narrow for a second picture that keeps the bed, the stand and the curtains whole or out, so one setup with a slow slide)
   died: (s, f) => {
-    const cam = slide(s, f, Rm(-0.2, 1.5, -5.6), Rm(-0.2, 1.22, ROOM.z1), 0.15, 55);
-    return { light: "hotel", dof: 0.05, focus: Rm(HOTEL.chairX, 0.8, HOTEL.chairZ), cam, roomSign: ROOMSIGN("WALDORF-ASTORIA", "NEW YORK", HOTEL.bedX, 2.55, 1.1),
+    const cam = slide(s, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, ROOM.z1), 0.15, DD.fov);
+    return { light: "hotel", dof: 0.05, focus: Rm(HOTEL.chairX, 0.8, HOTEL.chairZ), cam, rug: { p: Rm(0.1, 0, 0.9), w: 2.9, d: 2.6 }, roomSign: ROOMSIGN("WALDORF-ASTORIA", "NEW YORK", HOTEL.bedX, 2.55, 1.1),
       subjects: [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ), 0.3], ["his top hat", Rm(HOTEL.standX, 1.95, HOTEL.standZ - 0.17), 0.1]],
       wholes: [["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)],
         ["the curtains", Rm(HOTEL.winX - 0.75, 0.3, ROOM.z1 - 0.2), Rm(HOTEL.winX + 0.75, 2.68, ROOM.z1)]] }; },
