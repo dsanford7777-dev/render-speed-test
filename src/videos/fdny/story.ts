@@ -456,10 +456,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...and four letters went on: FDNY.: from further left and lower, the painter brushes F.D.N.Y. on, letter by letter, standing on
   // the brush's right so every letter already painted stays clear of his head, his hand on the brush's handle (fdny recheck 1);
   // the caption is muted once all four are up
-  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.78, 2.75);
-    // (fdny review 4: he stood inside the front wheel, and the camera only crept) he stands well out in front of the wheels, and
+  paint: (s, f) => { const ep = Ol(0.4, 4.0), pn = panelAt(ep), te = snap(W(13, "fdny.")), k = clamp01((f - s.a - 4) / (te - s.a - 4)), tp = add(pn, 0.42 - 0.84 * Math.min(1, k) - 0.08 * smooth(clamp01((f - te) / 6)), 0.02, -0.03), Pt = Ol(tp[0] - BLK.OLD - 0.95, 2.75);
+    // (fdny review 4: he stood inside the front wheel, and the camera only crept) he stands out in front, between the wheels, and
     // the camera swings round the panel, low
-    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.4, 1.2, 3.35), 4.5, -8, -28, 1.0, 1.2, 50, 0.1);
+    const cam = orbit(s, f, O3(pn[0] - BLK.OLD - 0.65, 1.2, 3.35), 5.6, -8, -28, 1.0, 1.2, 50, 0.1);
     return { light: "old", dof: 0.1, focus: pn, cam, steam: { p: ep, yaw: 0, hitched: false, panel: k >= 1 ? "fdny" : "fdny-on", k }, steamCrop: true, tool: { kind: "brush", p: add(tp, 0, -0.2, -0.02), dir: [0, 1, 0.15] },
       people: [P("painter", Pt, "smile", -0.5, { heading: PI, hw: [add(tp, 0, -0.17, -0.02)] })], subjects: [["the panel", pn, 0.3], ["the painter", head(Pt), 0.25]] }; },
   // So the order isn't about who came first.: today again, low and three-quarter on the cab's door with its emblem; the chief
