@@ -7,7 +7,7 @@ import { planksHD, stoneHD, facadeHD, roofHD } from "../bridge/paint";
 import { M, noInk, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE, SCAR } from "./place";
-import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex } from "./cpaint";
+import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex, curtainTex, nightWinTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
@@ -251,7 +251,7 @@ export function buildStreet(): StreetSet {
       const dw = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), new THREE.MeshBasicMaterial({ map: litWinTex() })); dw.rotation.y = Math.PI; dw.position.set(dx, WAL.h + 1.9, z + 0.17); R.add(dw); }
     rb.add(B(ox - 4, 4.2, z - 5.2, ox + 4, 4.5, z - 0.3), M("ykCanopy", "#3a2a22"));
     for (const sx of [-1, 1]) rb.add(B(ox + sx * 3.8 - 0.08, 0, z - 5.1, ox + sx * 3.8 + 0.08, 4.2, z - 4.9), M("ykBrass", "#b8964a"));
-    face(R, signTex("WALDORF-ASTORIA", "", "#2a2420", "#f2dca0", 1536, 300), ox, 5.6, z - 0.34, 9.6, 9.6 * 300 / 1536, "ykWalSign", true);
+    // (fix 4) no name sign on the front: at this size its letters were 10 px; the name is a pill over the room shot
     for (const xx of [-14, 14]) lamp(rb, R, ox + xx, z - 6.6, true);
     rb.build(R, true); }
   noInk(G); shadowAll(G);
@@ -322,7 +322,7 @@ export function buildRoom(): RoomSet {
     { const l = new THREE.BoxGeometry(0.05, 1.9, 0.05); l.rotateX(-0.25); l.translate(ex, 0.92, ez + 0.24); rb.add(l, wood); }
     rb.add(B(ex - 0.55, 0.86, ez - 0.08, ex + 0.55, 0.92, ez + 0.04), wood);
     const pt = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("ykPaintM", () => ({ map: paintingTex() }))); pt.rotation.set(-0.12, Math.PI, 0, "YXZ"); pt.position.set(ex, 1.35, ez - 0.07); R.add(pt);
-    rb.add(B(ox - 2.0, 0, 2.4, ox - 0.9, 1.05, 3.2), oak);
+    rb.add(B(ox - 0.7, 0, 2.55, ox + 0.08, 1.05, 3.2), oak);  // (fix 4) the rostrum behind the auctioneer (it was cut by the frame edge)
     rb.build(R, true); }
   // ---- the hotel room (the Waldorf-Astoria, December 1905): papered walls, a made bed nobody is in, an empty armchair, his top
   // hat on the hat stand, the curtains drawn, a lamp lit. No figure (Yerkes review 1, fault 20) ----
@@ -340,7 +340,9 @@ export function buildRoom(): RoomSet {
     rb.add(at(cyl(0.03, 0.08, 0.36, 12), tx, 0.84, z1 - 0.28), M("ykBrassL", "#b8964a"));
     const shade = new THREE.Mesh(cyl(0.11, 0.2, 0.22, 16), new THREE.MeshBasicMaterial({ color: "#f2d898" })); shade.position.set(tx, 1.1, z1 - 0.28); R.add(shade);
     // the window, its heavy curtains drawn shut
-    const wx = ox + H2.winX, cw = 0.62; for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(cw, 2.3, 0.06), lam("ykCurtain", () => ({ map: rep(planksHD(), 0.5, 1), color: "#9a3a3a" }))); c.position.set(wx + s2 * cw / 2, 1.45, z1 - 0.12); R.add(c); }
+    // (fix 4) parted a little: cloth folds, and the night window shows between them
+    const wx = ox + H2.winX, cw = 0.5; { const wn = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.9), new THREE.MeshBasicMaterial({ map: nightWinTex() })); wn.rotation.y = Math.PI; wn.position.set(wx, 1.5, z1 - 0.03); R.add(wn); }
+    for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(cw, 2.3, 0.06), lam("ykCurtain2", () => ({ map: curtainTex(), color: "#ffffff" }))); c.position.set(wx + s2 * (cw / 2 + 0.2), 1.45, z1 - 0.12); R.add(c); }
     rb.add(B(wx - 0.75, 2.62, z1 - 0.2, wx + 0.75, 2.68, z1 - 0.04), M("ykBrassL", "#b8964a"));
     // the empty armchair, turned a little toward the bed
     { const ch = new THREE.Group(), red = M("ykChair", "#6a2a2a"), cb = new Batch();

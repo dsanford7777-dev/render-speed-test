@@ -170,3 +170,15 @@ export const hotelDoorTex = () => ctex("ykHotelDoor", 420, 360, (g) => {
   for (const x of [105, 203, 217, 315]) g.fillRect(x - 7, 84, 14, 276);
   g.fillRect(0, 250, 420, 10); for (const x of [70, 140, 210, 280, 350]) g.fillRect(x - 4, 14, 8, 70);
   g.fillStyle = "rgba(255,255,255,0.25)"; for (const x of [30, 128, 240, 338]) g.fillRect(x, 110, 16, 120); });
+
+/** (fix 4) heavy hotel curtains: deep red cloth in soft vertical folds (the plank texture read as a red brick block) */
+export const curtainTex = () => ctex("ykCurtainT", 256, 512, (g) => {
+  for (let x = 0; x < 256; x++) { const k = 0.5 + 0.5 * Math.cos((x / 256) * Math.PI * 2 * 4); const c = Math.round(110 + 60 * k); g.fillStyle = `rgb(${c},${Math.round(c * 0.28)},${Math.round(c * 0.3)})`; g.fillRect(x, 0, 1, 512); }
+  g.fillStyle = "rgba(255,220,150,0.35)"; g.fillRect(0, 0, 256, 14);
+});
+/** (fix 4) a hotel window at night between the parted curtains: dark blue panes, white sash bars, a few far lit windows */
+export const nightWinTex = () => ctex("ykNightWin", 256, 512, (g, r) => {
+  g.fillStyle = "#1e2a50"; g.fillRect(0, 0, 256, 512);
+  for (let i = 0; i < 18; i++) { g.fillStyle = "#e8c070"; g.fillRect(20 + r() * 210, 260 + r() * 220, 10, 14); }
+  g.fillStyle = "#efe8d8"; g.fillRect(0, 0, 256, 16); g.fillRect(0, 496, 256, 16); g.fillRect(0, 0, 16, 512); g.fillRect(240, 0, 16, 512); g.fillRect(120, 0, 16, 512); g.fillRect(0, 248, 256, 14);
+});

@@ -161,11 +161,12 @@ const DS = { x: 0.95, z: 30.2, y: 1.5, lx: 0.55, ly: 1.75, cx: 0.85, lz: 38.0, f
 const LS = { bx: 30, by: 1.0, bz: -4.8, blx: 2, bly: 27, bfov: 56, x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
 const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
-const WD = { dx: -0.95, dz: 98.4, y: 1.0, ly: 6.9 };
-const DD = { x: -0.2, y: 1.45, z: -4.6, lx: -0.4, ly: 1.28, fov: 55, x2: -1.7, y2: 1.45, z2: -0.6, lx2: 1.1, ly2: 1.0, fov2: 50 };
-const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50 };
+const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
+const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.88, ly: 1.1, lz: 3.4, fov: 52, x2: -0.45, y2: 2.1, z2: -2.7, lx2: -0.9, ly2: 0.75, lz2: 3.0, fov2: 50 };
+const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.25, ly2: 1.2, lz2: 2.4, fov2: 50 };
 const SC = { x: 0.9, y: 1.0, d: 5.6, lx: -0.6, ly: 1.45, fov: 56 };
-const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52 };
+const BK = { gx: 0.4, gap: 0.62, z: 33.0, cx: 2.6, cz: 29.2, lx: -1.85, lz: 37, cy: 1.5, ly: 1.3, fov: 54 };
+const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52, x2: 2.3, z2: 17.4, y2: 1.4, lx2: -1.35, ly2: 2.2, lz2: 27, fov2: 54 };
 /** (fix 3) the broker's office rug: one place in every shot of that room (continuity) */
 const OFFICE_RUG = { p: Rm(0.35, 0, 1.3), w: 2.8, d: 2.4 };
 const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 1.27, lz: 3.6, ly: 1.3, fov: 52 };
@@ -409,7 +410,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (fix 3: the doorman was 16 % tall over a bare street) the doorman close in front of the lens at the kerb, the hotel whole
   // across the street behind him
   waldorf: (s, f) => { const e = Wa(0, WAL.z), D2 = Wa(WD.dx, WAL.z - WD.dz);
-    const cam = move({ pos: add(e, -1.2, WD.y, -102), look: add(e, -0.9, WD.ly, 0), fov: 60 }, { pos: add(e, -1.6, WD.y, -102), look: add(e, -1.1, WD.ly, 0), fov: 60 }, f, s.a, s.b);
+    const cam = move({ pos: add(e, -1.2, WD.y, -102), look: add(e, -0.9, WD.ly, 0), fov: 60 }, { pos: add(e, -1.4, WD.y, -102), look: add(e, -1.0, WD.ly, 0), fov: 60 }, f, s.a, s.b);
     return { light: "night", dof: 0, focus: add(e, 0, 8, 0), cam, sun: [0.3, 0.7, -0.6], people: [P("doorman", D2, "firm", 0.2, { heading: PI })],
       subjects: [["the hotel", add(e, 0, 14, -0.2), 2], ["the doorman", head(D2), 0.25]],
       wholes: [["the hotel", St(BLK.WALDORF - WAL.w / 2 - 0.6, 0, WAL.z - 0.8), St(BLK.WALDORF + WAL.w / 2 + 0.6, WAL.h + 3.4, WAL.z)]] }; },
@@ -418,11 +419,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (fix 3: bare floor filled the bottom third) a braided rug on the floor in front, reaching the frame's foot (the room is too
   // narrow for a second picture that keeps the bed, the stand and the curtains whole or out, so one setup with a slow slide)
   died: (s, f) => {
-    const cam = slide(s, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, ROOM.z1), 0.15, DD.fov);
-    return { light: "hotel", dof: 0.05, focus: Rm(HOTEL.chairX, 0.8, HOTEL.chairZ), cam, rug: { p: Rm(0.1, 0, 0.9), w: 2.9, d: 2.6 }, roomSign: ROOMSIGN("WALDORF-ASTORIA", "NEW YORK", HOTEL.bedX, 2.55, 1.1),
-      subjects: [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ), 0.3], ["his top hat", Rm(HOTEL.standX, 1.95, HOTEL.standZ - 0.17), 0.2]],
-      wholes: [["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)],
-        ["the curtains", Rm(HOTEL.winX - 0.75, 0.3, ROOM.z1 - 0.2), Rm(HOTEL.winX + 0.75, 2.68, ROOM.z1)]] }; },
+    // (fix 4: the hat was 3 % of the frame, the red curtains read as a block, the room sign was too small, one view 2.3 s) two
+    // pictures: first his top hat and black coat on the stand beside the empty armchair, close; at "in New York" the made bed
+    // from its foot, the lamp lit, the curtains drawn. The hotel's name is a pill, not a tiny wall sign
+    const [i, ss] = beat(s, f, [Wc(11, "in")]);
+    const cam = i === 0 ? slide(ss, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, DD.lz), 0.08, DD.fov) : slide(ss, f, Rm(DD.x2, DD.y2, DD.z2), Rm(DD.lx2, DD.ly2, DD.lz2), 0.12, DD.fov2);
+    return { light: "hotel", dof: 0.05, focus: i === 0 ? Rm(HOTEL.standX, 1.6, HOTEL.standZ) : Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.0), cam, rug: { p: Rm(0.1, 0, 0.9), w: 2.9, d: 2.6 },
+      subjects: i === 0 ? [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ - 0.2), 0.3], ["his top hat", Rm(HOTEL.standX, 1.9, HOTEL.standZ - 0.17), 0.2]] : [["the made bed", Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.2), 0.3]],
+      wholes: i === 0 ? [["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)], ["the armchair", Rm(HOTEL.chairX - 0.5, 0, HOTEL.chairZ - 0.5), Rm(HOTEL.chairX + 0.5, 1.05, HOTEL.chairZ + 0.5)]]
+        : [["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the bedside lamp", Rm(HOTEL.bedX + 0.8, 0, ROOM.z1 - 0.5), Rm(HOTEL.bedX + 1.3, 1.22, ROOM.z1 - 0.06)]] }; },
   // Not one of his tube lines had opened.: an unfinished station: tiled but no boards, no train, no passengers: one navvy holding
   // his lamp up at his shoulder (above the captions: fault 24), looking along the empty platform
   empty: (s, f) => { const N = Pf(1.2, 40), lampP: V3 = add(N, 0.3, 1.25, -0.25);
@@ -433,18 +438,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His estate was sold off to pay his debts.: an auction room: the auctioneer at his rostrum with the gavel raised, a painting on
   // the easel, a bidder (fault 21: a blue-grey coat, nobody else's, a serious face) with his hand up
   auction: (s, f) => { const Au = Rm(-0.3, 0, 2.3), B2 = Rm(0.55, 0, 0.9), u = u01(s, f), gp: V3 = add(Au, -0.42, 1.35 + 0.12 * Math.sin(u * PI * 3), -0.25);
-    // (the room is too tight for a second picture of the auctioneer and the painting without the bidder cut: one setup)
-    const cam = slide(s, f, Rm(0.3, 1.55, -2.4), Rm(0.3, 1.3, 2.2), 0.08, 58);
-    return { light: "auction", dof: 0.15, focus: head(Au), cam, gavel: { p: gp, tilt: 0.3 }, roomSign: ROOMSIGN("AUCTION", "TODAY", 0.35, 2.6, 1.1),
-      people: [P("auctioneer", Au, "firm", 0.3, { heading: PI, hw: [add(gp, 0, 0.0, 0)] }), P("bidder2", B2, "firm", -0.6, { heading: PI * 0.75, wave: 1 })],
-      subjects: [["the auctioneer", head(Au), 0.25], ["the painting", Rm(EASEL.x, 1.35, EASEL.z - 0.1), 0.2]] }; },
+    // (fix 4: one view held 2.3 s) a second picture at "pay his debts": from the rostrum's side, the auctioneer's gavel coming
+    // down beside the painting, the bidder out of frame
+    const [i, ss] = beat(s, f, [Wc(13, "pay")]);
+    const cam = i === 0 ? slide(ss, f, Rm(0.3, 1.55, -2.4), Rm(0.3, 1.3, 2.2), 0.08, 58) : slide(ss, f, Rm(AU.x2, AU.y2, AU.z2), Rm(AU.lx2, AU.ly2, AU.lz2), 0.08, AU.fov2);
+    return { light: "auction", dof: 0.15, focus: head(Au), cam, gavel: { p: gp, tilt: 0.3 }, roomSign: i === 0 ? ROOMSIGN("AUCTION", "TODAY", 0.35, 2.6, 1.1) : undefined,
+      people: [P("auctioneer", Au, "firm", 0.3, { heading: PI, hw: [add(gp, 0, 0.0, 0)] }), ...(i === 0 ? [P("bidder2", B2, "firm", -0.6, { heading: PI * 0.75, wave: 1 })] : [])],
+      subjects: i === 0 ? [["the auctioneer", head(Au), 0.25], ["the painting", Rm(EASEL.x, 1.35, EASEL.z - 0.1), 0.2]] : [["the auctioneer", head(Au), 0.25], ["the gavel", add(gp, 0, 0.17, 0), 0.05]],
+      wholes: [["the rostrum", Rm(-0.7, 0, 2.55), Rm(0.08, 1.05, 3.2)]] }; },
   // Ten weeks later, the Bakerloo opened.: (fault 22) across the track: the train standing in under the BAKER STREET board on the
   // far wall, the guard and a passenger on the platform's edge in front of it, the passenger stepping aboard
-  bakerloo: (s, f) => { const Gd = Pf(0.6, 31.9), P1 = Pf(0.4, 33.9);
-    const cam = slide(s, f, Pf(2.55, 27.4), Tb(STA.x - 3.1, 2.35, 37.6), -0.3, 62);
-    const c2: Cam = { ...cam, pos: add(cam.pos, 0, 1.95, 0) };
-    return { light: "bakerloo", dof: 0.05, focus: head(Gd), cam: c2, train: { z: 22 }, people: [P("guard", Gd, "smile", 0.2, { heading: faceTo(Gd, c2.pos) }), P("pass1", P1, "smile", 0.6, { heading: faceTo(P1, c2.pos) + 0.5 })],
-      subjects: [["the guard", head(Gd), 0.25], ["a passenger", head(P1), 0.25], ["the board", Tb(STA.x - 3.1, 3.75, 38), 0.3]],
+  bakerloo: (s, f) => { const Gd = Pf(BK.gx, BK.z), P1 = Pf(BK.gx + BK.gap, BK.z + 0.1);
+    // (fix 4: the two were 25 % tall, squeezed at the left edge one behind the other, over bare platform) along the platform:
+    // the guard and a passenger side by side, big, their feet near the frame's foot, the train standing in beside them and the
+    // BAKER STREET board on the far wall over it
+    const cam = slide(s, f, Pf(BK.cx, BK.cz), Pf(BK.lx, BK.lz), 0.05, BK.fov);
+    const c2: Cam = { ...cam, pos: add(cam.pos, 0, BK.cy, 0), look: add(cam.look, 0, BK.ly, 0) };
+    return { light: "bakerloo", dof: 0.05, focus: head(Gd), cam: c2, train: { z: 22 }, people: [P("guard", Gd, "smile", 0.2, { heading: PI }), P("pass1", P1, "smile", -0.3, { heading: PI })],
+      subjects: [["the guard", head(Gd), 0.25], ["a passenger", head(P1), 0.25], ["the train", Tb(STA.x - 1.0 + 1.3, 2.0, BK.z + 3.5), 0.6], ["the board", Tb(STA.x - 3.1, 3.75, 38), 0.3]],
       wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; },
   // Then the Piccadilly. / Then the Hampstead line, now part of the Northern.: (fault 22) two pictures, each its own setup: the
   // Piccadilly Circus platform from low, looking along the far wall at its big board (blue band), a passenger walking by;
@@ -457,8 +468,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         subjects: [["a passenger", head(P1), 0.25], ["the name board", Tb(STA.x - 3.1, 3.75, 38), 0.3]], wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; }
     const u = u01({ a: wfs, b: s.b }, f), P1 = Pf(0.4, 21.0), P2 = Pf(1.05, 22.6), tz = 34 - 6 * smooth(u);  // (fix 3 QA) the train's subject point rides on its front
     // (fix 3: 21-26 % passengers over a bare platform and track) closer in front of them, their feet near the frame's foot
-    const cam = slide({ a: wfs, b: s.b }, f, Pf(HM.x, HM.z), Tb(STA.x + HM.lx, HM.ly, 40), 0.2, HM.fov);
-    const c2: Cam = { ...cam, pos: add(cam.pos, 0, HM.y, 0) };
+    // (fix 4: one view held 2.3 s) a second picture at "now part of the Northern": from the wall side, the train in beside them
+    const wn = GROUP_STARTS.find((g) => g >= Wc(14, "now"))!;
+    const cam = f < wn ? slide({ a: wfs, b: wn }, f, Pf(HM.x, HM.z), Tb(STA.x + HM.lx, HM.ly, 40), 0.2, HM.fov) : slide({ a: wn, b: s.b }, f, Pf(HM.x2, HM.z2), Tb(STA.x + HM.lx2, HM.ly2, HM.lz2), 0.1, HM.fov2);
+    const c2: Cam = { ...cam, pos: add(cam.pos, 0, f < wn ? HM.y : HM.y2, 0) };
     return { light: "hamp", dof: 0.05, focus: head(P1), cam: c2, train: { z: tz }, people: [P("pass1", P1, "smile", -0.6, { heading: PI }), P("pass2", P2, "smile", -0.5, { heading: PI })],
       subjects: [["a passenger", head(P1), 0.25], ["the train", Tb(STA.x - 1.0, 1.8, tz - 0.2), 0.6]] }; },
   // Would you have trusted him with your money?: (fault 23) Yerkes himself, right of centre, a friendly face, on the embankment in
@@ -504,6 +517,8 @@ export const ITEMS = (): Item[] => ([
   { key: "picc", kind: "pill", text: "PICCADILLY", f0: W(8, "piccadilly,"), f1: W(8, "hampstead."), y: 21, size: 76, noPop: true },
   { key: "hamp", kind: "pill", text: "HAMPSTEAD", f0: W(8, "hampstead."), f1: B("schemes"), y: 21, size: 76, noPop: true },
   { key: "lots", kind: "pill", text: "LOTS ROAD", sub: "power station", f0: W(9, "lots"), f1: B("lots"), y: 21, size: 80 },
+  // (fix 4) the hotel's name over the room where he died (the wall sign was 10 px letters)
+  { key: "wal", kind: "pill", text: "WALDORF-ASTORIA", sub: "new york", f0: Wc(11, "waldorf-astoria"), f1: B("died"), y: 21, size: 64 },
   { key: "died", kind: "stamp", text: "DEC. 29, 1905", f0: S("waldorf"), f1: B("waldorf"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 110 },
   { key: "1906", kind: "stamp", text: "MARCH 1906", f0: W(14, "bakerloo"), f1: B("bakerloo"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 120 },
   // (Yerkes review 1, fault 22) each line named over its own picture: the Piccadilly opened 15 Dec 1906, the Hampstead tube 22 June 1907
