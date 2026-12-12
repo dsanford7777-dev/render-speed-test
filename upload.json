@@ -1,5 +1,5 @@
 {
-  "release": "BracketLong-20261210-2236",
+  "release": "BracketLong-20261212-2107",
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "title": "4 AIs Seeded the College Football Playoff Twice. The Second Time We Deleted the Rankings.",
@@ -32,5 +32,6 @@
   "asset": "BracketLong.mp4",
   "thumbnail": "thumbs/long/BracketLong.jpg",
   "containsSyntheticMedia": true,
-  "language": "en"
+  "language": "en",
+  "socials": false
 }
