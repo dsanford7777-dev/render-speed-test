@@ -278,7 +278,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His way crossed the Nevada desert.: on a long lens from straight ahead, the rig coming toward us filling the frame
   desert: (s, f) => drive(s, f, 110, "firm", [-21.5, 2.8, 1.8, -1.0, 0.4, 0, 16], [0, 0, 0.2], false),
   // A rough dirt road ran through the red rocks there,: on the road's front quarter, the rig big and low in the frame
-  road: (s, f) => drive(s, f, 300, "firm", [-9.0, 1.6, -2.2, -1.13, 0.8, 0.48, 46], [0, 0.15, 0], false),
+  road: (s, f) => drive(s, f, 300, "firm", [-9.8, 1.7, -2.4, -1.13, 0.8, 0.48, 46], [0, 0.15, 0], false),
   // ...part of the Arrowhead Trail. Summer highs there usually: from behind, the rig going away up the trail, big
   trail: (s, f) => drive(s, f, 228, "firm", [7.47, 1.98, -0.74, -1.0, 0.4, 0, 44], [0, 0.15, 0]),
   // ...pass 100 degrees.: from the other front quarter, the rig coming on across the hot flat, big
@@ -288,7 +288,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const pth = (kk: number): V3 => { const bx = start[0] + (end[0] - start[0]) * kk, bz = start[2] + (end[2] - start[2]) * kk; return gD(bx, bz); };
     const rp = pth(k), ahead = pth(Math.min(1, k + 0.05)), back = pth(Math.max(0, Math.min(k, 0.95) - 0.05)), dx = ahead[0] - back[0], dz = ahead[2] - back[2], yaw = Math.atan2(-dz, dx);
     const d = driver(rp, "firm", 0, yaw), sp = seatOf(rp, yaw);
-    const cam = slide(s, f, add(w, 2.3, 2.5, 10.8), add(w, 0.05, 1.05, -2.0), 0.3, 46);
+    const cam = slide(s, f, add(w, 3.0, 3.6, 11.5), add(w, 0.05, 0.95, -2.0), 0.3, 46);
     return { light: "day", dof: 0, cam, people: [d.q], rig: { p: rp, yaw, moving: k < 0.97, phase: k * 12, reins: d.hands },
       subjects: [["Clark", add(sp, 0, 0.75, 0), 0.25]] }; },
   // He tied his horse to the back of the wagon and: (Clark fix 5: the tie itself, Clark large) close at the tailboard from
@@ -322,10 +322,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // His body was found on June 30,: two riders on the road, stopped, looking at the wagon off the road ahead of them: close
   // behind the riders' quarter, the riders big, the wagon beyond them
   found: (s, f) => { const w = WP(), xr = -9.6, walk = false;
-    const cam = slide(s, f, Ds(-15.3, 1.8, -6.4), Ds(-9.55, 1.6, 2.2), 0.08, 44);
+    const cam = slide(s, f, Ds(-16.2, 1.9, -7.4), Ds(-9.55, 1.6, 2.2), 0.08, 44);
     return { light: "day", dof: 0, cam, rig: PARKED(),
       mounts: [{ p: gD(xr, roadZ(xr) + 0.2), yaw: -0.85, who: "finder1", expr: "firm", walk, phase: (f - s.a) / 22 }, { p: gD(xr + 1.5, roadZ(xr) + 1.4), yaw: -0.85, who: "finder2", expr: "firm", walk, phase: (f - s.a) / 22 + 0.3 }],
-      subjects: [["the wagon", add(w, 0, 0.8, 0), 0.8]] }; },
+      subjects: [["the wagon", add(w, 0.3, 1.2, 0), 0.8]] }; },
   // ...1915, several days later.: the two men on foot a little way from the wagon, side on, solemn, big in the frame
   finders: (s, f) => { const w = WP(), A1 = gD(WAG.x - 0.4, WAG.z - 2.6), A2 = gD(WAG.x - 1.3, WAG.z - 2.1);
     const cam = slide(s, f, add(w, -0.95, 1.45, -7.4), add(w, -0.95, 1.3, -1.8), 0.15, 44);

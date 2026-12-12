@@ -353,9 +353,15 @@ export class ClWorld {
     // whole or fully out (Crater review 3's buildings check, ported; Clark review 2: flags, charts, the horse, the wagon, the
     // marker and the memorial were cut by the frame edge), and nothing in the Like / Share column (right of 84 %, 46-84 % down)
     this.root.updateMatrixWorld(true);
-    { const boxes: [string, THREE.Box3][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
-      if (st.rig && this.rig.g.visible && !st.rigCrop) { boxes.push(["the wagon", new THREE.Box3().setFromObject(this.rig.g)]); boxes.push(["the horse", new THREE.Box3().setFromObject(this.horse.g)]); }
-      this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, new THREE.Box3().setFromObject(h.g)]); });
+    { const boxes: [string, THREE.Box3 | THREE.Vector3[]][] = [], bx = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
+      // (Clark fix 5) boxes of the visible meshes only: setFromObject also counted hidden parts and flagged whole rigs as cut
+      // measured in the object's own frame (a horse standing at an angle has a world box far wider than itself); its 8
+      // corners are checked
+      const vbox = (g: THREE.Object3D): THREE.Vector3[] => { const b = new THREE.Box3(), t = new THREE.Box3(), inv = g.matrixWorld.clone().invert();
+        g.traverseVisible((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); t.copy(m.geometry.boundingBox!).applyMatrix4(inv.clone().multiply(m.matrixWorld)); b.union(t); } });
+        const out: THREE.Vector3[] = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) out.push(V(x, y, z).applyMatrix4(g.matrixWorld)); return out; };
+      if (st.rig && this.rig.g.visible && !st.rigCrop) { boxes.push(["the wagon", vbox(this.rig.g)]); boxes.push(["the horse", vbox(this.horse.g)]); }
+      this.mounts.forEach((h, i) => { if (h.g.visible) boxes.push([`rider's horse ${i + 1}`, vbox(h.g)]); });
       if (set === "room") { const ox = SET.room[0], z1 = ROOM.z1, kind = ROOMOF[st.light]!;
         if (kind === "ward") { boxes.push(["the fever chart", bx(ox + CHART.x - CHART.w / 2, CHART.y - CHART.h / 2, z1 - 0.05, ox + CHART.x + CHART.w / 2, CHART.y + CHART.h / 2, z1)]);
           const [cx, cz] = COTS[0]; if (!st.cotCrop) boxes.push(["the cot", bx(ox + cx - COT.l / 2, 0, cz - COT.w / 2, ox + cx + COT.l / 2, COT.y + 0.5, cz + COT.w / 2)]); }
@@ -371,7 +377,8 @@ export class ClWorld {
       for (const q of this.lastPeople) { const k = q.s; boxes.push([`${q.name}'s body`, bx(q.p[0] - 0.22 * k, q.p[1] + 0.05 * k, q.p[2] - 0.22 * k, q.p[0] + 0.22 * k, q.p[1] + 1.8 * k, q.p[2] + 0.22 * k)]); }
       const fwd = cam.getWorldDirection(new THREE.Vector3());
       for (const [name, b] of boxes) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = 0, front = 0;
-        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { p.set(x, y, z);
+        const cs = Array.isArray(b) ? b : [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].flatMap((y) => [b.min.z, b.max.z].map((z) => V(x, y, z))));
+        for (const c of cs) { p.copy(c);
           if (p.clone().sub(cam.position).dot(fwd) < 0.1) { behind++; continue; } front++; p.project(cam); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
         if (!front || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue;
         const person = name.endsWith("'s body");
