@@ -76,7 +76,7 @@ export const Fdny: React.FC = () => {
       <Overlays />
       <HalfCard />
       <Captions />
-      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold mascotX={17} popIn solid quiet />
+      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={63} scale={0.9} tail={0} len={100} hold mascotX={15} popIn solid quiet />
       {voice ? <Audio src={staticFile("fdny/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
