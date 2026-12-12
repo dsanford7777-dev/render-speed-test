@@ -165,6 +165,8 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 const LEGSIGN = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 2.75, 2.2), LEGSIGN_HI = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 3.3, 2.2);
 /** under the 1798 stamp (the petition) */
 const LEGSIGN_LO = ROOMSIGN("STATE LEGISLATURE", undefined, 0, 2.42, 2.2);
+/** narrower, for the close charter shot (fdny review 4: the wide one was cut by the frame's edges) */
+const LEGSIGN_NARROW = ROOMSIGN("STATE LEGISLATURE", undefined, 0.05, 2.6, 1.5);
 /** the clubroom's sign: a small board on the back wall (the caption says TAMMANY HALL: fdny recheck 2, no sign and caption both big) */
 const CLUBSIGN = { ...ROOMSIGN("TAMMANY HALL", undefined, 0.1, 2.85, 1.75), bg: "#2a1e14", fg: "#e8c860" };
 
@@ -267,11 +269,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["a volunteer", head(V1), 0.25], ["the lawmaker", head(L1), 0.25], ["the petition", S2.card.p, 0.05]] }; },
   // ...the state to make them one corporation, and lawmakers named it:: in front of the desk the volunteer hands the petition to one
   // lawmaker (both their hands on it); the other lawmaker, a step back, holds up the act that names it, at his chest
-  lawmakers: (s, f) => { const V1 = Rm(0.6, 0, DESK.z - 1.0), V2 = Rm(1.3, 0, DESK.z - 0.75), L1 = Rm(-0.5, 0, DESK.z - 0.95), named = f >= LAWNAMED;
+  lawmakers: (s, f) => { const V1 = Rm(0.42, 0, DESK.z - 1.0), V2 = Rm(1.3, 0, DESK.z - 0.85), L1 = Rm(-0.32, 0, DESK.z - 0.95), named = f >= LAWNAMED;
     // (fdny review 4: the same wall front-on as the petition, and the cast changed) the same three men as the petition, seen
     // from high on the chamber's left, the camera craning down and round; the volunteer hands the petition over, and only on
     // "named it" does the lawmaker hold up the act that names the department
-    const cam = orbit(s, f, Rm(0.2, 0.92, DESK.z - 0.95), 5.0, -36, -20, 2.9, 2.1, 48);
+    const cam = orbit(s, f, Rm(0.12, 0.85, DESK.z - 0.95), 5.0, -36, -20, 2.9, 2.1, 48);
     const S2 = swap(cam, V1, L1, "petition", 1.15), H = held(cam, L1, "act", 0.92);
     return { light: "leg", dof: 0.1, focus: named ? H.card.p : S2.card.p, cam, cards: [named ? H.card : S2.card], grips: named ? H.grips : [S2.a, S2.b], crop: ["the clerk's desk"],
       people: [P("vol1", V1, "smile", -0.5, { heading: PI, hw: named ? undefined : [S2.a] }), P("vol2", V2, "smile", -0.5, { heading: PI }), P("law1", L1, "smile", 0.5, { heading: PI, hw: named ? H.hw : [S2.b] })],
@@ -281,7 +283,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   name: (s, f) => { const L1 = Rm(0.3, 0, DESK.z - 0.85);
     // (fdny review 4: the act ran into the captions and the head crept into the top band) further back and aimed lower: the
     // crown well under the top band, the act ending above the captions; a slow sideways slide, no push
-    const cam = slide(s, f, Rm(0.3, 1.2, DESK.z - 4.4), Rm(0.3, 0.9, DESK.z - 0.85), 0.35, 44);
+    const cam = slide(s, f, Rm(0.3, 1.2, DESK.z - 4.4), Rm(0.3, 0.86, DESK.z - 0.85), 0.35, 44);
     const H = held(cam, L1, "act", 0.98);
     return { light: "leg", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
       people: [P("law1", L1, "smile", 0, { heading: PI, hw: H.hw })], subjects: [["the act", H.card.p, 0.1], ["the lawmaker", head(L1), 0.25]] }; },
@@ -366,7 +368,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...took them away from the city.: (fdny review 4: one setup held 3 s) a new setup, low on the commissioner's other side,
   // swinging round: he holds the order up at his chest, the volunteer beside him, his hands empty, worried
   state2: (s, f) => { const Cm = Ol(-1.6, OLD.z - 3.6), Vl = Ol(-0.75, OLD.z - 3.35);
-    const cam = orbit(s, f, Ol(-1.15, OLD.z - 3.5), 4.4, 24, 8, 1.0, 1.25, 46, 1.12);
+    const cam = orbit(s, f, Ol(-1.33, OLD.z - 3.5), 4.4, 24, 8, 1.0, 1.25, 46, 1.07);
     const H = held(cam, Cm, "order", 0.98);
     return { light: "old", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("commish", Cm, "firm", -0.4, { heading: PI, hw: H.hw }), P("six2", Vl, "nervous", 0.6, { heading: PI })],
@@ -423,19 +425,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...pushed a new city charter through the state legislature.: in the chamber, Tweed holds the CITY CHARTER 1870 up at his
   // chest in both hands, the lettering to us, while the 1870 lawmaker (his own face: brown hair, moustache, green suit, not the
   // 1798 man) looks at it, worried; the camera close and swinging round them (fdny review 4: the charter lay flat, unreadable)
-  charter: (s, f) => { const Bs = Rm(0.3, 0, DESK.z - 0.75), L3 = Rm(-0.3, 0, DESK.z - 0.35);
-    const cam = orbit(s, f, Rm(0.1, 1.03, DESK.z - 0.65), 3.7, -16, 8, 1.5, 1.3, 46);
+  charter: (s, f) => { const Bs = Rm(0.3, 0, DESK.z - 0.75), L3 = Rm(-0.22, 0, DESK.z - 0.35);
+    const cam = orbit(s, f, Rm(0.02, 1.03, DESK.z - 0.65), 3.7, -16, 8, 1.5, 1.3, 46);
     const H = held(cam, Bs, "charter", 1.1, 1.25);
-    return { light: "leg", dof: 0.06, focus: H.card.p, cam, roomSign: LEGSIGN, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
+    return { light: "leg", dof: 0.06, focus: H.card.p, cam, roomSign: LEGSIGN_NARROW, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
       people: [P("boss", Bs, "sly", 0.2, { heading: PI, hw: H.hw, s: 1.08 }), P("law3", L3, "nervous", 0.6, { heading: PI * 1.1 })],
       subjects: [["Tweed", head(Bs, 1.62), 0.25], ["the charter", H.card.p, 0.1], ["the lawmaker", head(L3), 0.25]] }; },
   // It took the firemen back from the state, and gave them back their old name.: by the firehouse's brick front, the state's
   // commissioner (top hat) hands the order back to Tweed, two paid firemen at Tweed's side; on "and gave them" a whip to the near
   // fireman, who holds the old act up at his chest, the name big on it
-  back: (s, f) => { const Cm = Ol(-4.75, OLD.z - 3.35), Bs = Ol(-5.45, OLD.z - 3.4), F1 = Ol(-6.15, OLD.z - 2.85), F2 = Ol(-6.75, OLD.z - 2.55);
+  back: (s, f) => { const Cm = Ol(-4.75, OLD.z - 3.35), Bs = Ol(-5.45, OLD.z - 3.4), F1 = Ol(-6.15, OLD.z - 2.85), F2 = Ol(-6.6, OLD.z - 2.55);
     // (fdny review 4: the commissioner's arm was at the left edge and the four stood in a row) the commissioner and Tweed face
     // each other over the order, the two paid firemen a step behind Tweed; the camera swings round them
-    if (f < BACK2) { const cam = orbit({ a: s.a, b: BACK2 }, f, Ol(-5.55, OLD.z - 3.2), 5.6, 22, 6, 1.5, 1.35, 46, 1.12), S2 = swap(cam, Cm, Bs, "order", 1.12);
+    if (f < BACK2) { const cam = orbit({ a: s.a, b: BACK2 }, f, Ol(-5.65, OLD.z - 3.2), 5.6, 22, 6, 1.5, 1.35, 46, 1.12), S2 = swap(cam, Cm, Bs, "order", 1.12);
       return { light: "old", dof: 0.1, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
         people: [P("commish", Cm, "firm", -0.8, { heading: PI, hw: [S2.a] }), P("boss", Bs, "sly", 0.8, { heading: PI, hw: [S2.b], s: 1.06 }),
           P("paid1", F1, "beam", 0.5, { heading: PI }), P("paid2", F2, "smile", 0.5, { heading: PI })],
@@ -472,7 +474,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // held still and the act ran down under "FROM 1798"); the camera swings across him, aimed low enough that the whole act, its
   // OF NEW YORK line too, ends above the captions
   legal: (s, f) => { const L1 = Rm(0.0, 0, DESK.z - 0.85);
-    const cam = orbit(s, f, Rm(0.25, 0.89, DESK.z - 0.9), 3.8, 12, -6, 1.25, 1.15, 50);
+    const cam = orbit(s, f, Rm(0.37, 0.89, DESK.z - 0.9), 3.8, 12, -6, 1.25, 1.15, 50);
     const H = held(cam, L1, "act", 0.92);
     return { light: "leg", dof: 0.1, focus: H.card.p, cam, cards: [H.card], grips: H.grips, crop: ["the clerk's desk"],
       people: [P("law1", L1, "smile", 0.3, { heading: PI, hw: H.hw })],
@@ -536,7 +538,7 @@ export const ITEMS = (): Item[] => ([
   { key: "5y", kind: "stamp", text: "5 YEARS", f0: S("five"), f1: snap(W(11, "in")), y: 21.5, rot: -3, bg: RED, fg: "#ffffff", size: 140 },
   { key: "1870", kind: "stamp", text: "1870", f0: snap(W(11, "in")), f1: B("five"), y: 21.5, rot: 3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "boss", kind: "pill", text: "BOSS TWEED", sub: "boss of tammany hall", f0: S("boss"), f1: B("boss"), y: 21, size: 80, tail: true, tailPx: 60 },
-  { key: "1798b", kind: "stamp", text: "1798", f0: S("legal"), f1: B("legal"), x: 27, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
+  { key: "1798b", kind: "stamp", text: "1798", f0: S("legal"), f1: B("legal"), x: 25, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
 ] as Item[]).filter((i) => i.f1 > i.f0)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
