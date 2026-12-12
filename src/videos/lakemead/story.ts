@@ -553,7 +553,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // subscribe card over the open ground left of him, held to the last frame
   // (Lake Mead review 4: his head sat in the caption band, and he was drawn smaller than the mascot behind him) close: his head
   // under the card and above the captions, his figure bigger than the mascot's
-  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 3.3, 1.5, 0.27), look: add(MAD_END, 0, 1.3, 0.27), fov: 50, roll: 0.02 }; // (Lake Mead fix 6: bare sand under his feet) nearer, his feet in the bottom fifth // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
+  end: (s, f) => { const hold: Cam = { pos: add(MAD_END, 3.3, 1.6, 0.27), look: add(MAD_END, 0, 1.58, 0.27), fov: 50, roll: 0.02 }; // (Lake Mead fix 6: bare sand under his feet) nearer, his feet in the bottom fifth // his head well under the card (Lake Mead review 3: the card sat over his cap) // high and looking down: sand under the mascot's spot on the left (Lake Mead review 2: his feet stood on the water)
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.2) }, hold, f, s.a, s.a + 24);
     return { light: "late", dof: 0.3, focus: head(MAD_END), shadowR: 40, cam, people: [P("madison", MAD_END, "smile", 0, { heading: Math.PI / 2, noCast: true /* his card's shadow, cast edge-on, drew a thin ruled line across the beach */ })], subjects: [["the captain", head(MAD_END), 0.25]] }; },
 };
