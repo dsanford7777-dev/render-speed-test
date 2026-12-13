@@ -58,9 +58,12 @@ export type St3 = {
   people?: Person3[]; subjects?: [string, V3, number][];
   blimp?: BlimpPose; /** a deliberate close-up on part of the blimp (the whole-blimp check is off) */ blimpCrop?: boolean;
   glare?: number; /** the oil slick: x, z, radius, strength */ slick?: [number, number, number, number];
-  boat?: { p: V3; yaw: number; wake?: number }; charge?: { p: V3; r: V3 };
+  boat?: { p: V3; yaw: number; wake?: number }; charge?: { p: V3; r: V3; puff?: number };
   /** the handling lines, each through these points (world) */ lines?: V3[][];
   roomMode?: "radio" | "report"; paper?: { p: V3; yaw: number };
+  /** hand props: a microphone (with its cord's points back to the radio), binoculars (q: the point they look at), a surf rod (p butt, q tip) */
+  props?: { k: "mic" | "bino" | "rod"; p: V3; q?: V3; cord?: V3[] }[];
+  /** the fire engine in the street, where it stands and its heading */ engine?: V3; engineYaw?: number;
 };
 
 // ---------------- helpers (the house kit) ----------------

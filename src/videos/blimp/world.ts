@@ -46,12 +46,12 @@ const who = (o: Outfit, seed: number, key: string): Who => ({ o, seed, key });
 const HAIR = { noParting: true, hairTop: 0.15, browY: 15, noseOut: true };
 const OUT: Record<string, Who> = {
   // Lt. Ernest Cody, the pilot: Navy khakis, an officer's khaki cap with his bars (front and side), a small moustache
-  cody: who({ jacket: "#a8946a", pants: "#a8946a", boots: "#3a2a1a", hat: "visor", bars: true, sideBars: true, cap: "#9a8660", band: "#3a3226", buttons: "#7a6a4a", noseOut: true, skin: "#f0d2b0", shirt: "#a8946a", tie: "#2a2a24" }, 811, "cody"),
+  cody: who({ jacket: "#e8b62a", sleeve: "#a8946a", pants: "#a8946a", boots: "#3a2a1a", hat: "visor", bars: true, sideBars: true, cap: "#9a8660", band: "#3a3226", buttons: "#7a6a4a", noseOut: true, skin: "#f0d2b0", shirt: "#a8946a", tie: "#2a2a24" }, 811, "cody"),
   // Ensign Charles Adams: khakis a shade greener, bareheaded, dark hair, a headset round his neck (the radio)
-  adams: who({ jacket: "#94906a", pants: "#94906a", boots: "#3a2a1a", hat: "hair", hair: "#2e2218", ...HAIR, buttons: "#94906a", skin: "#ecc8a4", shirt: "#94906a", tie: "#2a2a24" }, 812, "adams"),
+  adams: who({ jacket: "#e8b62a", sleeve: "#94906a", headset: "#2a2a2a", pants: "#94906a", boots: "#3a2a1a", hat: "hair", hair: "#2e2218", ...HAIR, buttons: "#94906a", skin: "#ecc8a4", shirt: "#94906a", tie: "#2a2a24" }, 812, "adams"),
   // the ground crew at the mast: blue dungarees, white sailor caps (one bareheaded)
-  crew1: who({ jacket: "#4a6a9a", pants: "#2e3e5e", boots: "#2a2a2a", hat: "cap", cap: "#f2f0ea", buttons: "#4a6a9a", skin: "#e8c4a0", shirt: "#4a6a9a" }, 813, "crew1"),
-  crew2: who({ jacket: "#5a76a2", pants: "#2e3e5e", boots: "#2a2a2a", hat: "hair", hair: "#6a4a2a", ...HAIR, buttons: "#5a76a2", skin: "#d8a882", shirt: "#5a76a2" }, 814, "crew2"),
+  crew1: who({ jacket: "#ecebe4", pants: "#e2e0d8", boots: "#2a2a2a", hat: "hair", hair: "#3a2a1a", ...HAIR, buttons: "#c8c6be", skin: "#e8c4a0", tie: "#1e2436", noseOut: true }, 813, "crew1"),
+  crew2: who({ jacket: "#ecebe4", pants: "#e2e0d8", boots: "#2a2a2a", hat: "hair", hair: "#6a4a2a", ...HAIR, buttons: "#c8c6be", skin: "#d8a882", tie: "#1e2436" }, 814, "crew2"),
   // the two surf fishermen: a tan work jacket and a brown fedora; a grey sweater, bareheaded, fair hair
   fish1: who({ jacket: "#8a6a44", pants: "#4a4a52", boots: "#3a2a1a", hat: "fedora", cap: "#5a4430", buttons: "#8a6a44", skin: "#e8c09a", shirt: "#d8ccb0", hatLevel: true, browUnderBrim: true, noseOut: true }, 815, "fish1"),
   fish2: who({ jacket: "#7a7e84", pants: "#3a3e4a", boots: "#2a2a2a", hat: "hair", hair: "#b8945a", ...HAIR, browCol: "#8a6a3a", browLevel: true, buttons: "#7a7e84", skin: "#f2d2b4" }, 816, "fish2"),
@@ -59,8 +59,8 @@ const OUT: Record<string, Who> = {
   fire1: who({ jacket: "#2a2a30", pants: "#2a2a30", boots: "#1a1a1a", hat: "fire", cap: "#222226", buttons: "#c8b060", skin: "#e8c4a0", noseOut: true, shieldMark: "DC", markCol: "#f2e8c8" }, 817, "fire1"),
   fire2: who({ jacket: "#30303a", pants: "#30303a", boots: "#1a1a1a", hat: "fire", cap: "#2a2a2e", buttons: "#c8b060", skin: "#d4a07a", noseOut: true, shieldMark: "DC", markCol: "#f2e8c8" }, 818, "fire2"),
   // Navy search: sailors in blue chambray shirts and white caps; an officer in dress blues
-  sail1: who({ jacket: "#6a8ab4", pants: "#2e3e5e", boots: "#2a2a2a", hat: "cap", cap: "#f2f0ea", buttons: "#6a8ab4", skin: "#e8c4a0", noseOut: true }, 819, "sail1"),
-  sail2: who({ jacket: "#7896bc", pants: "#2e3e5e", boots: "#2a2a2a", hat: "hair", hair: "#3a2a1a", ...HAIR, buttons: "#7896bc", skin: "#c8946e" }, 820, "sail2"),
+  sail1: who({ jacket: "#3a3f4a", pants: "#2a2e38", boots: "#1a1a1a", hat: "hair", hair: "#4a3020", ...HAIR, buttons: "#9aa0a8", skin: "#e8c4a0", noseOut: true }, 819, "sail1"),
+  sail2: who({ jacket: "#4a4e58", pants: "#2a2e38", boots: "#1a1a1a", hat: "hair", hair: "#2a1a10", ...HAIR, buttons: "#9aa0a8", skin: "#c8946e", noseOut: true }, 820, "sail2"),
   // the radioman on Treasure Island: dark blue, a headset
   radioman: who({ jacket: "#2e3a5a", pants: "#2e3a5a", boots: "#1a1a1a", hat: "hair", hair: "#4a3020", ...HAIR, buttons: "#2e3a5a", skin: "#f0d0ae", headset: "#2a2a2a" }, 821, "radioman"),
   // the board's officer: dress blues, white-topped cap, grey at the temples (no beard)
@@ -99,15 +99,33 @@ export class BlWorld {
     this.S = buildSets();
     R.add(this.S.coast, this.S.island, this.S.street, this.S.room, this.S.museum);
     R.add(this.blimp.g); this.blimp.g.visible = false;
+    // the museum's model of an L-class blimp hanging from the hall's roof on two wires (Contact review 1: the car alone on its
+    // stand read as a shipping container; the model says what it hung from)
+    { const mdl = new Blimp(); mdl.pose({ p: [0, 0, 0], yaw: 0, prop: 0, sag: 0, door: 0 }, 0); mdl.g.scale.setScalar(0.16); mdl.g.position.set(SET.museum[0] - 1.5, 7.6, -3.0); mdl.g.rotation.y = 0.35;
+      const wm = new THREE.MeshLambertMaterial({ color: "#2a2a2e" });
+      for (const dx of [-12, 9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 26, 4), wm); w.position.set(dx, 27, 0); mdl.g.add(w); }
+      this.S.museum.add(mdl.g); }
     const rm = new THREE.MeshLambertMaterial({ color: "#c8b48a" });
     for (let i = 0; i < 2; i++) this.ropes.push(new RopeLine(R, rm, 48, 0.035));
+    this.cord = new RopeLine(R, new THREE.MeshLambertMaterial({ color: "#1e1e22" }), 24, 0.012);
+    // hand props: a radio microphone, binoculars, a surf rod (posed per shot from St3.props)
+    { const blk = new THREE.MeshLambertMaterial({ color: "#1e1e22" }), chr = new THREE.MeshLambertMaterial({ color: "#d8dade" });
+      const mic = new THREE.Group(); const mb = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.16, 12), blk); mic.add(mb);
+      const mh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), chr); mh.position.y = 0.1; mic.add(mh);
+      const ms = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.02), chr); ms.position.set(0, 0.02, 0.045); mic.add(ms);
+      const bino = new THREE.Group(); for (const x of [-0.045, 0.045]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.042, 0.16, 12), blk); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2); }
+      const br = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.06), blk); bino.add(br);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 1, 6), new THREE.MeshLambertMaterial({ color: "#6a4a2a" })); rod.geometry.translate(0, 0.5, 0);
+      const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 12), chr);
+      this.propM = { mic: [mic], bino: [bino, bino.clone()], rod: [rod, rod.clone()], reel: [reel, reel.clone()] };
+      for (const L2 of Object.values(this.propM)) for (const o of L2) { o.visible = false; o.traverse((c) => { (c as THREE.Mesh).castShadow = true; }); R.add(o); } }
     // the report in the officer's hands: a buff folder open on two typed sheets
     { const pg = new THREE.Group(), fold = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.25), new THREE.MeshLambertMaterial({ color: "#c9a96a" }));
       const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.014, 0.22), new THREE.MeshLambertMaterial({ color: "#f2ede0" })); sheet.position.y = 0.006;
       for (let i = 0; i < 7; i++) { const ln = new THREE.Mesh(new THREE.BoxGeometry(0.22 - (i % 3) * 0.04, 0.016, 0.008), new THREE.MeshBasicMaterial({ color: "#6b6676" })); ln.position.set(-0.02, 0.007, -0.08 + i * 0.026); pg.add(ln); }
       pg.add(fold, sheet); pg.rotation.order = "YXZ"; this.paper = pg; R.add(pg); pg.visible = false; }
   }
-  private paper!: THREE.Group;
+  private paper!: THREE.Group; private cord!: RopeLine; private propM!: Record<string, THREE.Object3D[]>;
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
@@ -149,11 +167,21 @@ export class BlWorld {
       const b = st.boat; U.uWake.value.set(b ? b.p[0] : 0, b ? b.p[2] : 0, b ? 26 : 0, b && b.wake ? b.wake : 0); if (b) U.uWakeD.value.set(Math.cos(b.yaw), -Math.sin(b.yaw)); }
     S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); }
     this.paper.visible = !!st.paper; if (st.paper) { this.paper.position.set(...st.paper.p); this.paper.rotation.set(-0.9, st.paper.yaw, 0); }
-    S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]); }
+    S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]);
+      const pf = S.charge.getObjectByName("puff")!, k = st.charge.puff ?? 0; pf.visible = k > 0; pf.rotation.set(-st.charge.r[0], 0, -st.charge.r[2]); pf.scale.setScalar(0.6 + 1.6 * k); pf.position.y = -0.25;
+      pf.children.forEach((c) => { ((c as THREE.Mesh).material as THREE.MeshLambertMaterial).opacity = 0.85 * (1 - k); }); }
+    S.engine.visible = !!st.engine; if (st.engine) { S.engine.position.set(...st.engine); S.engine.rotation.y = st.engineYaw ?? 0; }
     S.roomDress.radio.visible = st.roomMode !== "report"; S.roomDress.report.visible = st.roomMode === "report";
     // ---------------- the blimp ----------------
     this.blimp.g.visible = !!st.blimp; if (st.blimp) this.blimp.pose(st.blimp, t);
     this.ropes.forEach((r, i) => r.set(st.lines?.[i], cam));
+    for (const L2 of Object.values(this.propM)) for (const o of L2) o.visible = false;
+    { const used: Record<string, number> = {}; let cord: V3[] | null = null;
+      for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p);
+        if (pr.q) { const d = V(pr.q[0] - pr.p[0], pr.q[1] - pr.p[1], pr.q[2] - pr.p[2]); if (k === "rod") { o.scale.set(1, d.length(), 1); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } else o.lookAt(V(...pr.q)); }
+        if (k === "rod") { const r2 = this.propM.reel[i]; r2.visible = true; r2.position.set(pr.p[0] + (pr.q![0] - pr.p[0]) * 0.12, pr.p[1] + (pr.q![1] - pr.p[1]) * 0.12 - 0.05, pr.p[2] + (pr.q![2] - pr.p[2]) * 0.12); }
+        if (k === "mic" && pr.cord) cord = [pr.p, ...pr.cord]; }
+      this.cord.set(cord, cam, false); }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
