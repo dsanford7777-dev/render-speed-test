@@ -7,26 +7,26 @@ export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
   { say: "This stone face was bolted to a mountain for nearly ninety years, and later glued.", show: "This stone face was bolted to a mountain for nearly ninety years, and later glued." },
   { say: "And in two thousand, New Hampshire put it on the quarter.", show: "And in 2000, New Hampshire put it on the quarter." },
-  { say: "Surveyors first recorded it in eighteen oh five: five granite ledges on Cannon Mountain that made an old man's profile.", show: "Surveyors first recorded it in 1805: five granite ledges on Cannon Mountain that made an old man's profile." },
+  { say: "Surveyors first spotted it in eighteen oh five: five granite ledges on Cannon Mountain that made an old man's profile.", show: "Surveyors first spotted it in 1805: five granite ledges on Cannon Mountain that made an old man's profile." },
   { say: "Forty feet tall, twelve hundred feet up.", show: "40 feet tall, 1,200 feet up." },
-  { say: "By nineteen sixteen the forehead was slipping, so a quarry man named Edward Geddes tied it back with turnbuckles.", show: "By 1916 the forehead was slipping, so a quarry man named Edward Geddes tied it back with turnbuckles." },
+  { say: "By nineteen sixteen the forehead was slipping, so a quarry man named Edward Geddes tied it back to the cliff.", show: "By 1916 the forehead was slipping, so a quarry man named Edward Geddes tied it back to the cliff." },
   { say: "In nineteen forty-five it became the state emblem.", show: "In 1945 it became the state emblem." },
   { say: "Then came Niels Nielsen, a state bridge man.", show: "Then came Niels Nielsen, a state bridge man." },
   { say: "Every summer for decades he hung over the face on a steel cable, sealed the cracks with epoxy and sprayed off the moss.", show: "Every summer for decades he hung over the face on a steel cable, sealed the cracks with epoxy and sprayed off the moss." },
   { say: "The crew called it the Old Man's shave and a haircut.", show: "The crew called it the Old Man's shave and a haircut." },
   { say: "His son David took over.", show: "His son David took over." },
   { say: "The face rode on license plates, highway signs, and then the quarter.", show: "The face rode on license plates, highway signs, and then the quarter." },
-  { say: "Three years later, in May two thousand three, clouds hid the cliff for two days.", show: "Three years later, in May 2003, clouds hid the cliff for two days." },
+  { say: "Less than three years later, in May two thousand three, clouds hid the cliff for two days.", show: "Less than three years later, in May 2003, clouds hid the cliff for two days." },
   { say: "On Saturday morning, a park trail crew looked up.", show: "On Saturday morning, a park trail crew looked up." },
   { say: "The face was gone.", show: "The face was gone." },
   { say: "Only the cables and epoxy were left.", show: "Only the cables and epoxy were left." },
   { say: "David Nielsen said: the oldest person in my family just died.", show: "David Nielsen said: \"The oldest person in my family just died.\"" },
   { say: "The state chose not to rebuild him on the cliff.", show: "The state chose not to rebuild him on the cliff." },
-  { say: "Instead, by Profile Lake, seven steel posts stand in a row.", show: "Instead, by Profile Lake, seven steel posts stand in a row." },
-  { say: "Stand on the right spot, line them up, and the Old Man is back.", show: "Stand on the right spot, line them up, and the Old Man is back." },
+  { say: "Instead, by Profile Lake, seven steel profilers stand.", show: "Instead, by Profile Lake, seven steel profilers stand." },
+  { say: "Stand on the right spot, line one up with the cliff, and the Old Man is back.", show: "Stand on the right spot, line one up with the cliff, and the Old Man is back." },
   { say: "Would you have kept gluing him on?", show: "Would you have kept gluing him on?" },
 ];
-// Word count: 227 spoken words (215 caption words), 20 lines; target ~220 wpm.
+// Word count: 230 spoken words (222 caption words), 20 lines; target ~220 wpm.
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
