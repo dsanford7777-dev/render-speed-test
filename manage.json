@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "2htQdNW8xUc",
-    "action": "delete",
-    "title": "Gemini's Teacher Stole Food to Live. The Town Arrested Him 3 Times. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
