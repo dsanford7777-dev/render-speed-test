@@ -60,6 +60,7 @@ import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
 import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Fdny, FDNY_FRAMES } from "./videos/fdny/Fdny";
+import { Hibbing, HIBBING_FRAMES } from "./videos/hibbing/Hibbing";
 import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { OldMan, OLDMAN_FRAMES } from "./videos/oldman/OldMan";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
@@ -175,6 +176,7 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const YerkesPadded = padded(Yerkes);
 const FdnyPadded = padded(Fdny);
+const HibbingPadded = padded(Hibbing);
 const BlimpPadded = padded(Blimp);
 const OldManPadded = padded(OldMan);
 const CfpPadded = padded(Cfp);
@@ -346,6 +348,8 @@ export const Root: React.FC = () => (<>
   <Composition id="YerkesPadded" component={YerkesPadded} durationInFrames={YERKES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Fdny" component={Fdny} durationInFrames={FDNY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="FdnyPadded" component={FdnyPadded} durationInFrames={FDNY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Hibbing" component={Hibbing} durationInFrames={HIBBING_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HibbingPadded" component={HibbingPadded} durationInFrames={HIBBING_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="OldMan" component={OldMan} durationInFrames={OLDMAN_FRAMES} fps={30} width={1080} height={1920} />
