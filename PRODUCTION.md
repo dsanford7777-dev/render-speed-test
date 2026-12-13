@@ -26,6 +26,7 @@ Order for every new Short: **idea -> script -> fact check -> artifacts -> voice 
 ## Start here: every mistake so far, by kind (digest, Dec 4, 2026)
 Thirty Shorts and twenty long-forms went out with faults that Daniel caught afterwards, and one Short (Desmond Doss) was stopped before it went public. This is the short form of every lesson; the dated sections further down have the detail and the code. **Read this list before scripting, again before the first render, and tick it shot by shot before uploading.** Goal (Daniel, Dec 4): every video better than the last.
 
+- (Yerkes fix 5, Dec 13) New fault kinds: see-through shadow-box wedges on far objects; black or unlit first frames after a light switch; beards that read as masks; near-identical setups in nearby shots; idle look-alike extras; secondary characters in the hero's colours; signs cut by any edge (roofs, stamps); objects behind sitting on heads (roof gaps, vanishing-point lamps, decks). Details under "Yerkes fix 5".
 - (Clark fix 5, Dec 12) Rechecks only re-check listed faults; a published Short must also pass a full digest check (subject size, dead ground, setup length) before upload.
 
 **How to start a new video**
@@ -396,6 +397,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A birthplace reads from the set: Canada 1844 is a log cabin (round logs, chinking) with snow and snow-capped pines in the window, the cradle in front of the window.
 - (new) The subscribe card never sits on a grave or memorial picture: give it its own final picture after the voice (`card` shot, `SubscribeTag len`), a living, non-memorial place (the park's entrance sign).
 - (new) "Crawled under / lying in its shade": a kneeling profile at the wheel reaching under, then the profile card on its back under the bed, between the wheels, eyes open, seen from the shaded side; nothing hurt shown.
+
+**Yerkes fix 5 (Dec 13: full review Yerkes-20261213-0118, 26 faults, plus a fresh audit of every picture)**
+- (new) A pale or orange see-through wedge across a far building or a vehicle is the sun's shadow box ending across it (the box is sized around the focus). Turning the receiver's `receiveShadow` off fixes it only if every mesh is caught: a positioned plane's own geometry box sits at the origin, and batched meshes span whole sets. Test with world boxes, or (Yerkes) a per-picture `flatSun` that switches the shadow map off for the whole set; check a still with shadows off to prove the cause.
+- (new) Never switch the sun's `castShadow` between pictures in one render tab: three recompiles the programs and the first frames after the switch can render unlit (black frames before the lights come on). Keep it on and stop rooms receiving instead.
+- (new) A grey full beard drawn as a flat band with a hard top edge reads as a cloth mask: use a moustache, side hair or a bald crown for an older man.
+- (new) Secondary characters never share Yerkes's colours (black coat, red tie, brown moustache) or each other's: change jacket colour, hat and hair together (an auctioneer in tan, balding; a buyer in navy with a fedora, no glasses like the treasury man).
+- (new) Two pictures of two men front-on in the same room, a few shots apart, read as one picture held: change the side, the height and who is in it (one alone, close) rather than nudge the lens.
+- (new) Idle extras in a row facing the camera (even 2 % specks at a door) read as filler: give each person an action (wave, placard, walk past) or leave them out.
+- (new) Signs and boards obey "whole or out" against every edge, including the top of a train roof in front and the stamp/pill band; when a board cannot be whole, hide it and let the pill or stamp name the place. A stamp landing on a sign: fade the sign in after the stamp leaves (`prSign`).
+- (new) Nothing behind sits on a head: a car-end gap, a tunnel's lit vanishing point (it sits at lens height, so lift the lens well above or below the hats), an elevated deck, a ship's hull or a building's roofline. With the lens at eye level the horizon runs through every head, so raise the lens until the horizon clears the hats.
+- (new) A building or a liner too wide for the frame is shown from far enough off (narrow lens) to be whole, or turned out of frame entirely; never half a building at one edge (name, end card).
 
 **Yerkes fix 4 (Dec 13: full review Yerkes-20261212-2145, 17 faults, plus a fresh audit of every picture)**
 - (new) A camera just behind a railing draws a post and the top rail as a huge dark shape across the picture: put the lens above the top rail (or in front of it) and check the still, not only the measure, which knows nothing about set dressing.

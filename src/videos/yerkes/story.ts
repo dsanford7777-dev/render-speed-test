@@ -99,6 +99,7 @@ export type St3 = {
   gateOpen?: boolean;
   /** (fix 5) the prison's name sign: 0 hidden .. 1 shown (it fades in after the 33 MONTHS stamp, which must not land on it) */
   prSign?: number;
+  flatSun?: boolean;  // (fix 5) no set mesh takes the sun's shadow map in this picture (Lots Road: the shadow box's edge drew a wedge)
   /** things that must be whole in frame or fully out (name, min corner, max corner) */
   wholes?: [string, V3, V3][];
 };
@@ -176,9 +177,9 @@ const DB = { x: -0.45, y: 1.75, z: -3.0, lx: -0.38, ly: 0.95, lz: 2.3, fov: 52 }
 const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
 const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.94, ly: 1.1, lz: 3.4, fov: 55, x2: -0.45, y2: 3.2, z2: -2.4, lx2: -0.9, ly2: 1.4, lz2: 3.0, fov2: 50 };
 const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.6, ly2: 1.2, lz2: 2.4, fov2: 50 };
-const TT = { yx: 0.4, ex: -0.42, z: 4.8, cx: 0.05, cy: 1.95, cz: 0.7, lx: 0.0, ly: 0.6, fov: 54 };
+const TT = { yx: 0.47, ex: -0.55, z: 4.8, cx: 0.05, cy: 2.5, cz: 0.7, lx: 0.0, ly: -0.7, fov: 54 };
 const SC = { x: -1.0, y: 1.1, d: 6.6, lx: -0.42, ly: 1.45, lz: 1.7, fov: 40 };
-const BK = { gx: 0.4, gap: 0.62, z: 33.0, cx: 2.6, cz: 29.2, lx: -1.85, lz: 37, cy: 2.3, ly: 0.7, fov: 54, mir: 1, tz: 22 };
+const BK = { gx: 0.4, gap: 0.62, z: 33.0, cx: 2.6, cz: 29.2, lx: -1.85, lz: 37, cy: 2.3, ly: 0.7, fov: 54, mir: 1, tz: 12 };
 const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52, x2: 2.3, z2: 17.4, y2: 1.4, lx2: -1.35, ly2: 2.2, lz2: 27, fov2: 54 };
 /** (fix 3) the broker's office rug: one place in every shot of that room (continuity) */
 const OFFICE_RUG = { p: Rm(-0.3, 0, 1.4), w: 4.6, d: 3.0 };
@@ -571,7 +572,8 @@ void QUAY; void EASEL; void SH;
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * (st.closeup ? 0.3 : 1);
-  return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
+  // (fix 5) every Lots Road picture (the "london" light: name, lots, big, end) is lit without the shadow map
+  return { ...st, flatSun: st.flatSun ?? st.light === "london", focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip (none over the death), and inside the opening and the lines shot at their new pictures */
 const WHIP = new Set(["name", "broker", "chicago", "tunnel", "district", "bakerloo"]);

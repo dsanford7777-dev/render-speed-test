@@ -124,7 +124,7 @@ export class YkWorld {
   private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh; private barge: THREE.Group;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
-  private ray = new THREE.Raycaster();
+  private ray = new THREE.Raycaster(); private flatSun = false;
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
   constructor(kit: Kit) {
@@ -192,6 +192,10 @@ export class YkWorld {
     // (fix 5) the sun always casts (the room and tube sets take no shadows instead): switching castShadow off for a room and on
     // again for the street left the night hotel unlit for five frames in one render tab (Yerkes-20261213-0118, f1283-1287)
     this.sun.castShadow = true;
+    // (fix 5, second pass) Lots Road's shots: no set mesh takes the sun's shadow map (the shadow box ended across the far station
+    // and drew a pale see-through wedge over its roof, front and chimneys); people's shadows are discs and do not need it
+    { const fs = !!st.flatSun; if (fs !== this.flatSun) { this.flatSun = fs; this.street.group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return;
+      if (m.userData.rs0 === undefined) m.userData.rs0 = m.receiveShadow; m.receiveShadow = fs ? false : (m.userData.rs0 as boolean); }); } }
     const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
     this.sun.position.copy(focus).addScaledVector(sunDir, 300); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
