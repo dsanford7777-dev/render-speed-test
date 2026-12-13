@@ -79,6 +79,7 @@ export type St3 = {
   rafts?: { p: V3; yaw: number }[]; launch?: { p: V3; yaw: number }; sonar?: { p: V3; yaw: number };
   cabin?: boolean; alt?: number;
   /** the cabin's shell widened this many times (side-on shots of the pilots) */ cabinWide?: number;
+  /** the captain's side console left out (Lake Mead fix 7: it filled the lower frame as an empty brown box) */ noConsole?: boolean;
   /** where the cabin (the nose from inside) is, when not at its usual place high over the lake (set-local) */ cabinAt?: V3;
   /** today: the wreck's dark shape under the water at (x, z), this strong */ ghost?: [number, number, number];
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
@@ -145,6 +146,9 @@ const GONE_A: Shot = { pos: Lk(PX + 5, 0.9, STOP_Z - 17.5), look: Lk(PX, 1.8, ST
 /** a camera held on the plane (offsets from its middle, world axes): Lake Mead fix 6, the bomber close and big, the glazed nose in
  *  the bottom fifth from a front quarter on its right (it still flies screen left), its long wings out past the edges */
 const pc = (q: PlanePose, o: V3, l: V3, fov = 56, roll = 0): Cam => ({ pos: add(q.p, o[0], o[1], o[2]), look: add(q.p, l[0], l[1], l[2]), fov, roll }); // 230 mph in m/s
+/** the drop's swing: round the plane at about 25 m, from behind its tail (θ ≈ 0) over its right wingtip to ahead on its right */
+const dropCam = (q: PlanePose, u: number): Cam => { const k = smooth(u), th = DR[0] + DR[1] * k, R = DR[2] + DR[3] * Math.sin(k * Math.PI), h = DR[4] - DR[5] * k;
+  return pc(q, [R * Math.sin(th), h, -R * Math.cos(th)], [-2.0 * (1 - k) - 2.8 * k, DR[6], -0.8 + 1.8 * k], DR[7], 0.02 - 0.04 * u); };
 /** the plane's middle as a subject (a point on its upper fuselage, radius ~5 m) */
 const planeAt = (q: PlanePose): V3 => add(q.p, 0, 1.4, 0);
 const TORN: [boolean, boolean, boolean, boolean] = [false, false, true, false];
@@ -268,10 +272,21 @@ const pilotsAt = (): { M: V3; H: V3; hm: V3[]; hh: V3[] } => { const M = C(0.55,
 const TU = (k: string, d: number[]): number[] => ((globalThis as unknown as Record<string, number[]>)[k]) ?? d;
 // (Lake Mead fix 7: the raft's bottom edge at 75 % over empty water, the white-shirt man cut by the right edge) closer, the
 // near raft's tube into the bottom tenth, the three men closer together and left of the Like column
-const WA = TU("WA", [15, 1.6, 34, 10, -11.5, 3.3, 0.0]), WB = TU("WB", [14, 1.6, 32, 10, -4, 3.1, 0.0]);
+const WA = TU("WA", [15, 1.6, 34, 10, -11.5, 3.3, 0.0]), WB = TU("WB", [14, 1.6, 32, 10, -2, 3.1, 0.0, 60]);
 // (Lake Mead fix 7: the raft ended at 77 % over empty water; the launch ran past the right edge with its stern inside) the near
 // raft closer, its tube into the bottom tenth; the launch smaller and whole above and right of the men
 const RS = TU("RS", [3.2, -1.5, 4.0, -2, 4, 12]);
+const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.24, 1.6, 70]);
+const GL = TU("GL", [1.0, 1.0, -2.0, 0.0, 0.5, 1.5, 70, 0, 90]);
+const FB = TU("FB", [-51.5, 36.9, -18.7, -0.5, 8.5, 0, 58]);
+const GB = TU("GB", [35.4, 47.9, 6.3, 0.0, 5.0, -2.0, 64]);
+const SN = TU("SN", [-4.2, 1.55, 0.35, 0.1, 1.1, 0.35, 58]);
+const FN = TU("FN", [1.2, 16.5, 2.5, 2, 0, -17, 58]);
+const HA = TU("HA", [10.4, 35.4, 21.3, 3.9, 4, -2, 60]);
+const MU = TU("MU", [-5.5, 3.2, 3.5, 3.0, -0.6, -2.5, 60]);
+const TA = TU("TA", [-16.5, 16.6, 30.5, 3.3, 10.5, 2.3, 62]), TB = TU("TB", [0.9, 1.8, 22, 0.5, 8, 0, 64]);
+const SB2 = TU("SB2", [-32, 50, 10, 0.7, 7.5, 0.8, 70]);
+const DR = TU("DR", [0.3, 2.3, 30, 2, 12, 6, 5, 56]);
 const RA = TU("RA", [3.6, -0.6, 3.5, 3.3, -0.7, 3.3, -3, -3]);
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // There's a B-29 bomber at the bottom of Lake Mead...: today, from high off its nose on the left, the whole crusted plane on
@@ -321,20 +336,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // in profile at his instrument, both hands on its knobs; its face square to the camera with the compass card and the SECRET
     // plate; the sky and the lake far below through the glazing behind him
     return { light: "cabin", dof: 0.25, focus: head(SIM), cabin: true, alt: 4200,
-      people: [P("simeroth", SIM, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: C(-0.48, 1.35, 1.42), carry2: C(-0.48, 1.35, 1.58) } })],
+      // (Lake Mead fix 7: in B a sliver of his head poked in at the top right) B is the instrument alone, close and whole
+      people: i === 0 ? [P("simeroth", SIM, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: C(-0.48, 1.35, 1.42), carry2: C(-0.48, 1.35, 1.58) } })] : [],
       // (Lake Mead fix 6: one setup 2.1 s) B (on "navigation test"): close on the instrument under his hands, its SECRET plate
-      cam: i === 0 ? mv(s, f, { pos: C(1.12, 1.2, 1.42), look: C(-0.55, 0.9, 1.42), fov: 74, roll: 0.0 }, { pos: C(1.1, 1.19, 1.44), look: C(-0.55, 0.9, 1.42), fov: 74, roll: 0.01 })
-        : mv(s, f, { pos: C(0.5, 1.22, 1.62), look: C(-0.45, 1.02, 1.6), fov: 52, roll: 0.0 }, { pos: C(0.45, 1.21, 1.62), look: C(-0.45, 1.02, 1.6), fov: 52, roll: 0.01 }),
+      // (Lake Mead fix 7: his nose and the back of his head touched the right edge; in B a sliver of his head poked in at the top
+      // right and the SECRET plate ran out of the left edge with its right end inside) A: the camera turned toward him, his whole
+      // head inside; B: the instrument board whole in frame, from further left so his head is well out to the right
+      cam: i === 0 ? mv(s, f, { pos: C(SE[0], 1.2, SE[1]), look: C(-0.55, 0.9, SE[2]), fov: 74, roll: 0.0 }, { pos: C(SE[0] - 0.02, 1.19, SE[1] + 0.02), look: C(-0.55, 0.9, SE[2]), fov: 74, roll: 0.01 })
+        : mv(s, f, { pos: C(SE[3], SE[4], SE[5]), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.0 }, { pos: C(SE[3] - 0.04, SE[4], SE[5] + 0.02), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.01 }),
       subjects: i === 0 ? [["the scientist", head(SIM), 0.25], ["the instrument", C(-0.4, 1.05, 1.62), 0.2]] : [["the instrument", C(-0.4, 1.05, 1.62), 0.2]] }; },
   // Then the pilots dropped low over the lake.: from the water on its right, the bomber coming down out of the sky
-  drop: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(2, "the", 2))]), u = u01(s0, f), z = -900 + V_PLANE * t(f - s0.a), h = 128 - 106 * smooth(u * 1.05), q = fly(z, h, -0.16 * (1 - smooth(u * 1.2)) - 0.03, 0.03 * Math.sin(u * 3)), c = planeAt(q);
+  drop: (s0, f) => { const u = u01(s0, f), z = -900 + V_PLANE * t(f - s0.a), h = 128 - 106 * smooth(u * 1.05), q = fly(z, h, -0.16 * (1 - smooth(u * 1.2)) - 0.03, 0.03 * Math.sin(u * 3)), c = planeAt(q);
     // abeam on its right and a little ahead (every flying shot keeps it flying screen left; Lake Mead review 3: head-on it broke
     // screen direction): the camera comes down less than the plane, so the bomber sinks from the sky to low over the water
     // (Lake Mead fix 6: the plane 8 % of the frame) chasing it close from behind its right side, a little above: the tail in the
     // bottom fifth, the plane flying away up the frame toward the far shore as the lake rises under it
     return { light: "lake", dof: 0, focus: c, shadowR: 160, plane: q, planeCrop: true,
       // B (on "the lake"): low ahead on its right, the glazed nose big, the plane skimming the water
-      cam: i === 0 ? pc(q, [2.9 + 0.5 * u, 8.3 - 1.5 * u, -22.3], [-2.9, 0.4, -0.8], 56, 0.02 - 0.03 * u) : pc(q, [5.5 + 0.5 * u01(s, f), 4.0, 24 - 0.6 * u01(s, f)], [-2.8, 0.3, 1.0], 56, -0.02), subjects: [["the bomber", c, 5]] }; },
+      // (Lake Mead fix 7: the second picture on "the lake" was only 19 frames) one picture: the camera swings round the plane as it
+      // comes down, from close behind its tail out over its right wingtip to low ahead on its right, the nose big over the water
+      cam: dropCam(q, u), subjects: [["the bomber", c, 5]] }; },
   // They thought they were hundreds of feet up.: from behind the pilot's right shoulder, the two pilots side-on in their seats
   // facing the nose, hands on their wheels, the instrument panel in front of them and the glazed nose and the lake beyond
   // (Lake Mead review 2: seen from the nose, facing the camera with the dome behind them, they read as sitting backwards)
@@ -356,12 +377,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   glare: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(3, "tell"))]), u = u01(s0, f), O: V3 = Lk(midX(-200) + 4, 7.5 - 1.2 * u, -200 + V_PLANE * t(f - s.a)), cp = add(O, 0.0, 0.95, 1.8);
     // (Lake Mead fix 6: "they couldn't tell" with no pilot on screen) B (on "tell where the water was"): over the captain's right
     // shoulder, the co-pilot beside him, the glare blazing through the glass ahead of them
-    if (i === 1) { const MF = add(O, 0.55, 0, -0.62), HF = add(O, -0.55, 0, -0.62), cb = add(O, 0.75, 1.5, -1.6);
-      return { light: "cabin", dof: 0, cabin: true, cabinAt: O, cabinWide: 2.4, alt: 300 - 30 * u, rip: 0.25, glare: 3.2, glareSun: glareOn(cb, add(O, 0, -O[1], 90)),
-        people: [P("madison", MF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: add(O, 0.55, 0.8, -0.16) } }),
-          P("hesler", HF, PILOT_FACE, 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: PILOT_MIRROR, sit: true, carry: add(O, -0.55, 0.8, -0.16) } })],
-        cam: { pos: cb, look: add(O, -0.4, -1.0, 4.0), fov: 74, roll: 0.02 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
-        subjects: [["the pilot", head(MF, 1.15), 0.25]] }; } // the glare behind his cap, the co-pilot out of frame
+    // (Lake Mead fix 7: the captain faced the camera with his back to the glare, over an empty brown box) from behind his right
+    // shoulder: the captain side-on, facing the nose, hands on his wheel, staring into the white glare blazing off the water
+    // ahead of him through the glazing; the panel under his hands in the lower frame, the side console left out
+    if (i === 1) { const MF = add(O, 0.55, 0, -0.62), cb = add(O, GL[0], GL[1], GL[2]), gw = add(O, GL[7], -O[1], GL[8]);
+      return { light: "cabin", dof: 0, cabin: true, cabinAt: O, cabinWide: 2.4, noConsole: true, alt: 300 - 30 * u, rip: 0.25, glare: 4.5, glareSun: glareOn(cb, gw),
+        people: [P("madison", MF, "nervous", 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: !PILOT_MIRROR, sit: true, carry: add(O, 0.55, 0.8, -0.16) } })],
+        cam: { pos: cb, look: add(O, GL[3], GL[4], GL[5]), fov: GL[6], roll: 0.02 * Math.sin(u * 3) }, focus: add(O, 0, 0, 30),
+        subjects: [["the pilot", head(MF, 1.15), 0.25]] }; }
     // (Lake Mead fix 6: the crew's view had a third of bare cabin floor) A: close behind the bomber, low over the lake, flying
     // straight into the sun's glare blazing off the water ahead, the water and the sky running together
     const q = fly(O[2] + 1.3, O[1], 0, 0.01), ca = pc(q, [2.5, 4.2 - 0.4 * u, -25], [0, 3.6, 15], 58, 0.01);
@@ -397,7 +420,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       hull: wet ? { a: [PX, cz - 13.5], b: [PX, cz + 13], r: 1.3, s: 1 } : undefined,
       // (Lake Mead fix 6: the plane 8 % of the frame over empty water, one setup 2.5 s) A: high off its nose's right, close, the belly
       // hitting in its collar of spray, the nose in the bottom fifth; B (on "It skipped"): chasing close behind its right side
-      planeCrop: true, cam: kick(f < SKIP_B() ? { pos: Lk(PX + 10.4, 1.4 + 36, cz + 23.3), look: Lk(PX + 3.9, 0, cz - 1.0), fov: 60, roll: -0.02 } : { pos: Lk(PX + 9, 1.4 + 13, cz + 23), look: Lk(PX - 2.5, 1.4, cz + 1), fov: 58, roll: 0.02 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
+      // (Lake Mead fix 7: the nose ended at 76 % over empty water) A tilted so the glazed nose reaches into the bottom fifth
+      planeCrop: true, cam: kick(f < SKIP_B() ? { pos: Lk(PX + HA[0], HA[1], cz + HA[2]), look: Lk(PX + HA[3], HA[4], cz + HA[5]), fov: HA[6], roll: -0.02 } : { pos: Lk(PX + 9, 1.4 + 13, cz + 23), look: Lk(PX - 2.5, 1.4, cz + 1), fov: 58, roll: 0.02 }, f, HIT_F(), 1.0), subjects: [["the bomber", c, 5]] }; },
   // ...tore off three engines, and slid to a stop.: from high ahead of it on its right, the plane skiing toward us and slowing to
   // a stop, the three torn-off engines tumbling on the water behind it (higher in the frame, clear of the captions)
   engines: (s, f) => { const q = crashPose(f), c: V3 = [PX, 1.5, crash(f).z], le = looseAt(f), cz = crash(f).z, u = u01(s, f);
@@ -433,9 +457,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // to the right of the men and nearer, the men side-on facing it, the captain (A) and Rico (B) pointing at it, the raft's
     // tube into the bottom tenth
     const V = i === 0 ? WA : WB, cp0 = Lk(PX + V[0], V[1], STOP_Z - V[2]), hd = headTo(cp0, T, -V[3]), lk0 = aim(cp0, hd[0], hd[1], 10, V[6]);
-    const cam = mv(s, f, { pos: cp0, look: lk0, fov: 56, roll: 0.02 }, { pos: add(cp0, 0.08, -0.03, -0.06), look: lk0, fov: 56, roll: -0.01 });
+    const fv = V[7] ?? 56, cam = mv(s, f, { pos: cp0, look: lk0, fov: fv, roll: 0.02 }, { pos: add(cp0, 0.08, -0.03, -0.06), look: lk0, fov: fv, roll: -0.01 });
     const pointer = i === 0 ? "madison" : "rico", R = i === 0 ? stageRafts(cp0, lk0, f, [[V[4], V[5]], [-45, 9]], [true, true], "shock") : stageRafts(cp0, lk0, f, [[-60, 9], [V[4], V[5]]], [true, true], "shock");
     R.people.forEach((q2) => { if (q2.who === pointer && q2.side) q2.side = { ...q2.side, point: add(T, 0, 1.0, 0) }; });
+    // (Lake Mead fix 7: the third man's face poked in at the left edge) in A he sits further along the raft, well out of frame
+    R.people.forEach((q2) => { if (i === 0 && q2.who === "hesler") q2.p = add(q2.p, -R.right[0] * 0.35, 0, -R.right[2] * 0.35); });
     const near = R.rafts[i === 0 ? 0 : 1];
     return { light: "lake", dof: 0, focus: add(near.p, 0, 0.8, 0), plane: q, rafts: R.rafts, people: R.people,
       hull: { a: [PX, STOP_Z - 14.5], b: [PX, STOP_Z - 5], r: 1.5, s: 0.9 }, wake: { a: [PX, HIT_Z], b: [PX, STOP_Z - 15], w: 12, s: 0.3, fresh: 0 },
@@ -472,7 +498,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // under, the rings spreading round it near the lens; B (on "50 years"): the plane alone in the dark water on the bed, from
     // high off its right side, its nose to the left, the dark above it
     if (i === 1) return { light: "deep", dof: 0, focus: WR_MID, wreck: Y2001, planeCrop: true,
-      cam: mv(s, f, { pos: Dp(29.1, 34.5, 9.2), look: Dp(-0.7, -1.5, 3.9), fov: 60, roll: 0.02 }, { pos: Dp(28.4, 33.6, 9.0), look: Dp(-0.7, -1.5, 3.9), fov: 60, roll: -0.01 }),
+      // (Lake Mead fix 7: its tail and right wing ran out of the right edge with the nose inside) further and higher off its right
+      // side: the whole plane inside the frame, left of the Like column, under the stamp
+      cam: mv(s, f, { pos: Dp(GB[0], GB[1], GB[2]), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: 0.02 }, { pos: Dp(GB[0] - 0.6, GB[1] - 0.8, GB[2] - 0.2), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: -0.01 }),
       subjects: [["the bomber", WR_MID, 4]] };
     return { light: "lake", dof: 0, focus: Lk(PX, 0, STOP_Z - 12), plane: q, ring: { c: [PX, STOP_Z - 10], r: 5 + 8 * u, s: 0.9 }, rip: 0.6,
       cam: mv(s, f, GONE_A, { ...GONE_A, pos: add(GONE_A.pos, -0.3, -0.1, 0.2), roll: -0.02 }),
@@ -483,15 +511,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("sonar1", OP, "smile", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(SC, -0.05, 0, 0.24) } }), ...(i === 0 ? [P("sonar2", O2, "smile", 1, { onBoard: true, noCast: true /* its shadow read as a third person (Lake Mead review 2) */ })] : [])],
       // (Lake Mead fix 6: one setup 2.9 s) B (on "searching with sonar"): close over the searcher's shoulder on the sonar screen
       cam: i === 0 ? mv(s, f, { pos: sb(-4.7, 1.6, -0.2), look: sb(-0.2, 0.95, 0.12), fov: 66, roll: 0.03 }, { pos: sb(-4.6, 1.58, -0.2), look: sb(-0.2, 0.95, 0.12), fov: 66, roll: -0.02 })
-        : mv(s, f, { pos: sb(-2.5, 1.8, 0.65), look: sb(0.1, 1.45, 0.55), fov: 50, roll: 0.02 }, { pos: sb(-2.4, 1.79, 0.63), look: sb(0.1, 1.45, 0.55), fov: 50, roll: -0.01 }), // both searchers left of the Like/Share column (Lake Mead review 3)
+        // (Lake Mead fix 7: the captions sat on his chin and his pointing hand, the screen ran out of the left edge and cut its DEPTH
+        // text) further back and lower: the whole screen with its text and his head and pointing hand above the captions
+        : mv(s, f, { pos: sb(SN[0], SN[1], SN[2]), look: sb(SN[3], SN[4], SN[5]), fov: SN[6], roll: 0.02 }, { pos: sb(SN[0] + 0.08, SN[1] - 0.01, SN[2] - 0.02), look: sb(SN[3], SN[4], SN[5]), fov: SN[6], roll: -0.01 }), // both searchers left of the Like/Share column (Lake Mead review 3)
       subjects: i === 0 ? [["the sonar screen", SC, 0.2], ["the searcher", head(OP), 0.25], ["the second searcher", head(O2), 0.25]] : [["the sonar screen", SC, 0.2], ["the searcher", head(OP), 0.25]] }; },
   // ...almost in one piece, about 280 feet down.: 2001, in the dark water, from high off its nose: the whole plane on the bed,
   // its tall fin still standing
   found: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(9, "about"))]);
     // (Lake Mead fix 6: bare silt under the wreck, one setup 2.7 s) A: high off its nose, the whole plane, stones near the lens in
     // the bottom fifth; B (on "about 280 feet down"): high off its left rear, the tall fin still standing, the dark water above
-    const c0: Shot = i === 0 ? { pos: Dp(-7, 32.8, 19.1), look: Dp(0, 3.8, 0), fov: 62, roll: 0.03 } : { pos: Dp(-5.3, 24.4, -19.9), look: Dp(0, -2, 0), fov: 62, roll: -0.02 };
-    const c1: Shot = i === 0 ? { pos: Dp(-6.6, 32.2, 18.6), look: Dp(0, 3.8, 0), fov: 62, roll: -0.02 } : { pos: Dp(-5.1, 24.0, -19.4), look: Dp(0, -2, 0), fov: 62, roll: 0.01 };
+    // (Lake Mead fix 7: from high behind, the standing fin was edge-on and the 280 FT DOWN stamp sat on the fuselage's end) B: low
+    // off its right side, a little behind: the whole plane side-on below the stamp, its tall fin standing up in profile at the tail
+    const c0: Shot = i === 0 ? { pos: Dp(-7, 32.8, 19.1), look: Dp(0, 3.8, 0), fov: 62, roll: 0.03 } : { pos: Dp(FB[0], FB[1], FB[2]), look: Dp(FB[3], FB[4], FB[5]), fov: FB[6], roll: -0.02 };
+    const c1: Shot = i === 0 ? { pos: Dp(-6.6, 32.2, 18.6), look: Dp(0, 3.8, 0), fov: 62, roll: -0.02 } : { pos: Dp(FB[0] + 0.9, FB[1] - 0.3, FB[2] + 1.0), look: Dp(FB[3], FB[4], FB[5]), fov: FB[6], roll: 0.01 };
     return { light: "deep", dof: 0, focus: WR_MID, wreck: Y2001, planeCrop: true,
       cam: mv(s, f, c0, c1), subjects: [["the bomber", WR_MID, 4]] }; },
   // And now, the lake is giving it back.: today, from high over the shrunken lake, its pale bathtub ring, and the bomber's dark
@@ -499,10 +531,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Lake Mead fix 6: a small shape over a lower half of empty blue, one setup 2.1 s) A: high and close over the water, the
   // bomber's dark shape big down the frame; B (on "giving it back"): from low on the bank, its pale bathtub ring in the bottom of
   // the frame and the shape in the water beyond
-  today: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "giving"))]);
-    return { light: "today", dof: 0, focus: Lk(PX, WATER_NOW, STOP_Z), shadowR: 400, ghost: [PX, STOP_Z, 0.85], glare: 0, // no glare blotch (Lake Mead review 4)
-    cam: i === 0 ? mv(s, f, TODAY_A, { ...TODAY_A, pos: add(TODAY_A.pos, 0.6, -0.5, 0.4), roll: -0.02 }) : mv(s, f, TODAY_B, { ...TODAY_B, pos: add(TODAY_B.pos, 0.5, -0.2, 0.4), roll: -0.01 }),
-    subjects: [["the bomber's shape", Lk(PX, WATER_NOW + 0.2, STOP_Z), 8]] }; },
+  today: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "giving"))]), u = u01(s, f);
+    // (Lake Mead fix 7: a blurred dark cross-shaped shadow on blue water, twice: nothing read as a bomber, and a dark cross read as
+    // a grave) under the water today, in the bright shallows: A low off its left front quarter, the crusted bomber big across
+    // the lower frame, the shimmering surface not far above it; B (on "giving it back"): beside its fuselage, the camera rising
+    // from the wreck toward the bright surface overhead, the plane below reaching up toward the light
+    const c: Cam = i === 0 ? mv(s, f, { pos: Dp(TA[0], TA[1], TA[2]), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: 0.02 }, { pos: Dp(TA[0] + 0.6, TA[1] + 0.3, TA[2] - 0.4), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: -0.01 })
+      : { pos: Dp(TB[0], TB[1] + 3.5 * smooth(u), TB[2]), look: Dp(TB[3], TB[4] + 4 * smooth(u), TB[5]), fov: TB[6], roll: 0.02 - 0.03 * u };
+    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: c, subjects: [["the bomber", i === 0 ? WR_NOSE : WR_MID, 4]] }; },
   // Drought has dropped Lake Mead so far...: a bank of the arm, its pale bathtub ring growing as the water drops down it
   drought: (s, f) => { const u = u01(s, f);
     return { light: "today", dof: 0, focus: gL(230, 30), shadowR: 200, level: -24 - 7 * smooth(u * 1.2),
@@ -513,8 +549,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 6: a small wreck over a bare bed) A: high behind its right side, close, the plane running up the
     // frame from the fallen fin to the nose, wings past the edges; B (on "100 feet down"): high off its nose's left, the crusted
     // nose in the bottom fifth
-    const c0: Shot = i === 0 ? { pos: Dp(10.9, 26.8, -29.9), look: Dp(0, -8.5, 0), fov: 62, roll: -0.02 } : { pos: Dp(-7.9, 24.0, 21.6), look: Dp(0, 1, 0), fov: 62, roll: 0.02 };
-    const c1: Shot = i === 0 ? { pos: Dp(10.6, 26.4, -29.3), look: Dp(0, -8.5, 0), fov: 62, roll: 0.02 } : { pos: Dp(-7.6, 23.6, 21.1), look: Dp(0, 1, 0), fov: 62, roll: -0.01 };
+    // (Lake Mead fix 7: the ~100 FT stamp sat on the tail and tailplane) B: higher off its left side, the whole crusted plane and
+    // its fallen fin under the stamp, left of the Like column
+    const c0: Shot = i === 0 ? { pos: Dp(10.9, 26.8, -29.9), look: Dp(0, -8.5, 0), fov: 62, roll: -0.02 } : { pos: Dp(SB2[0], SB2[1], SB2[2]), look: Dp(SB2[3], SB2[4], SB2[5]), fov: SB2[6], roll: 0.02 };
+    const c1: Shot = i === 0 ? { pos: Dp(10.6, 26.4, -29.3), look: Dp(0, -8.5, 0), fov: 62, roll: 0.02 } : { pos: Dp(SB2[0] + 0.5, SB2[1] - 0.6, SB2[2] - 0.3), look: Dp(SB2[3], SB2[4], SB2[5]), fov: SB2[6], roll: -0.01 };
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true,
       cam: mv(s, f, c0, c1), subjects: [["the bomber", i === 0 ? WR_MID : WR_NOSE, 4]] }; },
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
@@ -531,7 +569,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead recheck 5: the wing behind the engine was further off and seen edge-on, so its shells read as fine gravel next
     // to the engine's) from almost straight above: the nacelle lying on the wing's top, both the same distance from the lens,
     // so the shells on the wing and on the engine are the same size on screen
-    cam: mv(s, f, { pos: add(WR_ENG3, 0.3, 6.4, -4.6), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: 0.03 }, { pos: add(WR_ENG3, 0.1, 6.8, -4.9), look: add(WR_ENG3, 0.2, -1.4, -1.0), fov: 52, roll: -0.02 }),
+    // (Lake Mead fix 7: from above, the crusted engine read as a brown figure with bent arms over a flat slab) low off its front
+    // quarter: the crusted cowling's round face and its curled blades, the wing's leading edge running off both sides, the
+    // fuselage beyond
+    cam: mv(s, f, { pos: add(WR_ENG3, MU[0], MU[1], MU[2]), look: add(WR_ENG3, MU[3], MU[4], MU[5]), fov: MU[6], roll: 0.03 }, { pos: add(WR_ENG3, MU[0] + 0.2, MU[1] + 0.1, MU[2] - 0.3), look: add(WR_ENG3, MU[3], MU[4], MU[5]), fov: MU[6], roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }; },
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
   // silt beside it, both above the captions, close enough for the shells to read
@@ -540,7 +581,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (Lake Mead fix 6: a small wreck over bare silt) close and high behind the tail on its left: the bare tail stub at the top, the
   // fin lying flat on the silt beside it filling the lower frame, its serial up, the stabilizers out past the edges
   fin: (s, f) => ({ light: "shallow", dof: 0, focus: WR_FIN, wreck: MUSSEL, planeCrop: true,
-    cam: mv(s, f, { pos: Dp(-1.4, 12.5, -29.5), look: Dp(0.8, -0.5, -16.0), fov: 58, roll: 0.0 }, { pos: Dp(-1.3, 12.2, -29.0), look: Dp(0.8, -0.5, -16.0), fov: 58, roll: 0.02 }),
+    // (Lake Mead fix 7: the captions sat across the fin's serial) from high over the rear fuselage looking back: the crusted
+    // fuselage running up the frame from the bottom to the bare tail stub, the fallen fin lying beyond it with its serial above
+    // the captions
+    cam: mv(s, f, { pos: Dp(FN[0], FN[1], FN[2]), look: Dp(FN[3], FN[4], FN[5]), fov: FN[6], roll: 0.0 }, { pos: Dp(FN[0] - 0.1, FN[1] - 0.3, FN[2] - 0.4), look: Dp(FN[3], FN[4], FN[5]), fov: FN[6], roll: 0.02 }),
     subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
