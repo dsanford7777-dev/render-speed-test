@@ -248,8 +248,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] }, { pos: carIn(q, H[0] + 0.1, H[1], H[2] + 0.05), look: carIn(q, H[3], H[4], H[5]), fov: H[6] }), subjects: [["the empty pegs", c, 0.1]] }; },
   // The Navy searched the sea and the coast.: a grey Navy patrol boat working along the coast, two sailors at its rail with
   // binoculars on the water
-  search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 160), yaw = Math.PI, deck = add(bp, 0, 0.08, 0), s1 = add(deck, 1.6, 0.55, 0.9), s2 = add(deck, 3.1, 0.55, 0.7);
-    const H = TU("SR", [2.5, 4.4, 9.5, 2.0, 1.9, -2, 52]);
+  search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 160), yaw = Math.PI, deck = add(bp, 0, 0.08, 0), s1 = add(deck, 2.3, 0.55, 0.9), s2 = add(deck, 3.7, 0.55, 0.7);
+    const H = TU("SR", [3.0, 4.4, 9.5, 2.6, 1.9, -2, 52]);
     return { light: "day", set: "coast", dof: 0.2, focus: head(s1, 1.4), shadowR: 40, boat: { p: bp, yaw, wake: 1 },
       people: [P("sail1", s1, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: add(s1, 0.2, 1.38, 0.35) } }), P("sail2", s2, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, point: add(s2, -1.2, 1.0, 2.0) } })],
       cam: mv(s, f, { pos: add(bp, H[0], H[1], H[2]), look: add(bp, H[3], H[4], H[5]), fov: H[6] }, { pos: add(bp, H[0] + 0.3, H[1], H[2] - 0.5), look: add(bp, H[3] + 0.3, H[4], H[5]), fov: H[6] }),
@@ -290,7 +290,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, { pos: add(c, H[0], H[1], H[2]), look: add(c, H[3], H[4], H[5]), fov: H[6] }, { pos: add(c, H[0] - 0.4, H[1], H[2] - 0.3), look: add(c, H[3], H[4], H[5]), fov: H[6] }), subjects: [["the visitor", head(vis, 1.4), 0.25], ["the car's door", carIn(q, -1.1, 1.0, CAR_W / 2), 0.2]] }; },
   // What do you think happened out there?: one of the two fishermen on the beach in the late light, the sea behind him; the
   // subscribe card over the open sky left of him, held to the last frame
-  end: (s, f) => { const fp = gC(4, BEACH[2] - 4), H = TU("EN", [-0.6, 1.5, 5.2, -0.55, 1.15, 0, 52]), hold: Cam = { pos: add(fp, H[0], H[1], H[2]), look: add(fp, H[3], H[4], H[5]), fov: H[6], roll: 0.01 };
+  end: (s, f) => { const fp = gC(4, BEACH[2] - 4), H = TU("EN", [-0.6, 1.5, 5.2, -0.55, 1.4, 0, 52]), hold: Cam = { pos: add(fp, H[0], H[1], H[2]), look: add(fp, H[3], H[4], H[5]), fov: H[6], roll: 0.01 };
     const cam = move({ ...hold, pos: add(hold.pos, 0.4, 0.05, 0.3) }, hold, f, s.a, s.a + 30);
     return { light: "late", set: "coast", dof: 0.3, focus: head(fp), shadowR: 40, cam, glare: 1.2,
       people: [P("fish1", fp, "smile", 0, { noCast: true })], subjects: [["the fisherman", head(fp, 1.45), 0.25]] }; },
