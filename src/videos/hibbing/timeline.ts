@@ -5,18 +5,18 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "In Minnesota, a mining company told a whole town it could stay. A few years later, that town was rolling down the road.", show: "In Minnesota, a mining company told a whole town it could stay. A few years later, that town was rolling down the road." },
+  { say: "In Minnesota, a mining company told a whole town it could stay. Several years later, that town was rolling down the road.", show: "In Minnesota, a mining company told a whole town it could stay. Several years later, that town was rolling down the road." },
   { say: "Hibbing sat on iron ore, and by the nineteen-tens the Oliver Iron Mining Company's open pit surrounded it on three sides.", show: "Hibbing sat on iron ore, and by the 1910s the Oliver Iron Mining Company's open pit surrounded it on three sides." },
   { say: "In nineteen twelve, the company said it had no plans to move the town.", show: "In 1912, the company said it had no plans to move the town." },
   { say: "In nineteen eighteen, it changed its mind. The north end of Hibbing had to go.", show: "In 1918, it changed its mind. The north end of Hibbing had to go." },
-  { say: "Mayor Victor Power made the company pay: a new downtown two miles south, with a hotel, a village hall and a new high school.", show: "Mayor Victor Power made the company pay: a new downtown two miles south, with a hotel, a village hall and a new high school." },
-  { say: "Crews lifted houses off their foundations and hauled them south with horses, tractors and a steam crawler.", show: "Crews lifted houses off their foundations and hauled them south with horses, tractors and a steam crawler." },
-  { say: "About two hundred buildings made the trip. The biggest were cut into pieces and put back together at the other end.", show: "About 200 buildings made the trip. The biggest were cut into pieces and put back together at the other end." },
-  { say: "Legend says families rode along inside, and one mother went into labor at the old address and gave birth at the new one. Historians call those legends.", show: "Legend says families rode along inside, and one mother went into labor at the old address and gave birth at the new one. Historians call those legends." },
+  { say: "Mayor Victor Power's village agreed, and the company paid for a new downtown to the south, with a grand new hotel.", show: "Mayor Victor Power's village agreed, and the company paid for a new downtown to the south, with a grand new hotel." },
+  { say: "Crews set houses on logs and rolled them south with horses, tractors and a steam crawler.", show: "Crews set houses on logs and rolled them south with horses, tractors and a steam crawler." },
+  { say: "About two hundred buildings made the trip. The biggest were cut into two or three pieces and moved separately.", show: "About 200 buildings made the trip. The biggest were cut into two or three pieces and moved separately." },
+  { say: "Stories say families rode along inside, and one mother went into labor at the old address and gave birth at the new one. Minnesota's historical society calls those stories legends.", show: "Stories say families rode along inside, and one mother went into labor at the old address and gave birth at the new one. Minnesota's historical society calls those stories legends." },
   { say: "But moving the town didn't save the old one.", show: "But moving the town didn't save the old one." },
   { say: "The company came back for what was left of North Hibbing, bought it up and cleared it.", show: "The company came back for what was left of North Hibbing, bought it up and cleared it." },
-  { say: "Today the old streets are part of the Hull-Rust mine, a pit people call the Grand Canyon of the North.", show: "Today the old streets are part of the Hull-Rust mine, a pit people call the Grand Canyon of the North." },
-  { say: "You can stand at the edge and look down at where Hibbing used to be. Would you have moved?", show: "You can stand at the edge and look down at where Hibbing used to be. Would you have moved?" },
+  { say: "Today part of old Hibbing lies inside the Hull-Rust mine, a pit people call the Grand Canyon of the North.", show: "Today part of old Hibbing lies inside the Hull-Rust mine, a pit people call the Grand Canyon of the North." },
+  { say: "You can stand at the edge and look down at where part of Hibbing used to be. Would you have moved?", show: "You can stand at the edge and look down at where part of Hibbing used to be. Would you have moved?" },
 ];
 // Word count (say): 227
 
