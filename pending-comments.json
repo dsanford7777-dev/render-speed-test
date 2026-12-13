@@ -201,5 +201,12 @@
     "release": "FullGrok-20261213-0336",
     "publishAt": "2026-12-15T22:00:00Z",
     "comment": "Who did it leave out that you'd put in?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "w3SF4aOK6uM",
+    "release": "FullGpt-20261213-0336",
+    "publishAt": "2026-12-16T01:00:00Z",
+    "comment": "Which AI would you trust with your bracket?"
   }
 ]
