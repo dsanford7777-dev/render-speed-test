@@ -685,5 +685,50 @@
       0.5,
       0.47
     ]
+  },
+  "CfpFull": {
+    "theme": "football",
+    "kicker": "4 AIs · ALL THE DATA",
+    "lines": [
+      [
+        "AI PLAYOFF",
+        "w"
+      ],
+      [
+        "BRACKET",
+        "y"
+      ]
+    ],
+    "strip": "10 SEASONS OF DATA, NO RANKINGS"
+  },
+  "FullGrok": {
+    "theme": "football",
+    "kicker": "ALL THE DATA · GROK",
+    "lines": [
+      [
+        "GROK'S",
+        "w"
+      ],
+      [
+        "BRACKET",
+        "y"
+      ]
+    ],
+    "strip": "TOOK 8-4 OHIO STATE AND CLEMSON"
+  },
+  "FullGpt": {
+    "theme": "football",
+    "kicker": "ALL THE DATA · GPT",
+    "lines": [
+      [
+        "GPT",
+        "w"
+      ],
+      [
+        "0 FOR 3",
+        "y"
+      ]
+    ],
+    "strip": "MORE DATA, WORSE ANSWERS"
   }
 }
