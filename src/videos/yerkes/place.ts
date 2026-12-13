@@ -52,7 +52,7 @@ export const CELLBED = { x: 1.25, z: 3.35, l: 1.6, w: 0.75, y: 0.45 };
 export const CELL_DOOR = { x: -0.55, w: 0.84, h: 2.05 };
 export const CELL_WIN = { x: 0.95, y: 2.35 };
 /** the hotel room's things (room-local): the bed's middle x (head at the back wall), the window, the armchair, the hat stand */
-export const HOTEL = { bedX: -0.9, winX: 0.55, chairX: 2.3, chairZ: 3.0, standX: 1.45, standZ: 3.55 };
+export const HOTEL = { bedX: -0.9, winX: -0.9, chairX: 2.3, chairZ: 3.0, standX: 1.45, standZ: 3.55 };
 /** the judge's bench: a raised desk across the back (its front face at z, its top at y) */
 export const BENCH = { x: 0.0, z: 2.6, y: 1.3, w: 2.0 };
 

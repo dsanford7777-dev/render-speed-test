@@ -104,7 +104,7 @@ vec2 grad(vec2 p, float t, float px){
   // different speeds, each broken round its circle by noise and fainter the further out; a patch of churned bubbles at the middle
   float ang = atan(p.y - uRing.y, p.x - uRing.x);
   if (uRing.w > 0.0) { for (int k = 0; k < 3; k++) { float fk = float(k), rk = uRing.z * (0.38 + 0.31 * fk) + 0.6 * sin(ang * 3.0 + fk * 1.7);
-      float cr = exp(-pow((rgD - rk) / (0.55 + 0.25 * fk), 2.0)) * smoothstep(0.35, 0.7, vn(vec2(ang * (3.0 + fk) + fk * 5.1, fk * 2.3))) * (1.0 - 0.28 * fk);
+      float cr = exp(-pow((rgD - rk) / (0.55 + 0.25 * fk), 2.0)) * smoothstep(0.35, 0.7, vn(p * 0.8 + vec2(fk * 5.1, fk * 2.3))) /* (Lake Mead fix 8b: noise round the angle cut small rings into wedges that read as rays) noise over the water */ * (1.0 - 0.28 * fk);
       ring += cr * uRing.w; gr += cr * uRing.w * 0.08 * normalize(p - uRing.xy + 1e-3); }
     float bub = (1.0 - smoothstep(1.2, 3.2, rgD + 1.2 * vn(p * 0.9))) * smoothstep(0.45, 0.65, vn(p * 1.7 + t * 0.4)) * uRing.w; ring += 0.9 * bub; }
   vec3 N = normalize(vec3(-gr.x, 1.0, -gr.y));
@@ -172,15 +172,19 @@ vec2 grad(vec2 p, float t, float px){
   wc = mix(wc, vec3(0.86, 0.9, 0.9), clamp(0.45 * ring, 0.0, 0.8));
   // foam where the torn-off engines came down and lie half sunk: a broken white collar round each
   for (int k = 0; k < 3; k++) { vec4 sp = uSpl[k]; if (sp.w <= 0.0) continue; float ds = length(p - sp.xy);
-    float c = (1.0 - smoothstep(sp.z * 0.55, sp.z, ds + 0.6 * sp.z * (vn(p * 0.45 + float(k) * 7.0) - 0.5))) * smoothstep(0.35, 0.6, vn(p * 0.55 + float(k) * 3.0 + t * 0.3)) * (1.0 - smoothstep(0.8, 1.6, length(fwidth(p * 0.55))));
-    wc = mix(wc, vec3(0.93, 0.95, 0.95), c * sp.w * 0.9); }
+    // (Lake Mead fix 8: round white patches round each engine read as cotton-ball puffs or clouds over the water) a thin broken
+    // ring of foam close round the engine, and a fainter ripple ring further out, never a filled disc
+    float rr = ds + 0.25 * sp.z * (vn(p * 0.6 + float(k) * 7.0) - 0.5);
+    float c = exp(-pow((rr - 0.55 * sp.z) / (0.09 * sp.z), 2.0)) * smoothstep(0.4, 0.62, vn(vec2(atan(p.y - sp.y, p.x - sp.x) * 4.0 + float(k) * 3.0, t * 0.2)));
+    c += 0.45 * exp(-pow((ds - 0.95 * sp.z) / (0.07 * sp.z), 2.0)) * smoothstep(0.45, 0.65, vn(vec2(atan(p.y - sp.y, p.x - sp.x) * 3.0 + float(k) * 5.0, 1.3)));
+    wc = mix(wc, vec3(0.93, 0.95, 0.95), clamp(c, 0.0, 1.0) * sp.w * 0.8); }
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
   wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 60.0) * 0.4 + pow(sp, 10.0) * 0.06) * uGlare; // a soft glare only (calm water: no glinting flecks)
   diffuseColor.rgb = wc;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.0; reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.0;");
   };
-  m.customProgramCacheKey = () => "lmWater5_" + key;
+  m.customProgramCacheKey = () => "lmWater7_" + key;
   return { mat: m, U };
 };
 
@@ -312,7 +316,15 @@ export function buildLake(): LakeSet {
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); }
   // ---- St. Thomas: concrete foundations and low broken walls on the dry flat, the Park Service sign ----
   const town = new THREE.Group(); G.add(town);
-  { const b = new Batch(), conc = M("lmConc", "#cfc8b8", { flatShading: true }), conc2 = M("lmConc2", "#b8b0a0", { flatShading: true });
+  { const b = new Batch(), conc = M("lmConc8", "#c2b49c", { flatShading: true }), conc2 = M("lmConc8b", "#a89a84", { flatShading: true });
+    // (Lake Mead fix 8: clean grey boxes and slabs read as boxes, not ruins) weathered colours, broken tops, irregular chunks: every
+    // vertex moved by a hash of its own position, so the faces sharing a corner stay joined
+    const ph = (x: number, y: number, z: number, k: number) => { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + k * 4.1) * 43758.5453; return v - Math.floor(v) - 0.5; };
+    const jag = (g: THREE.BufferGeometry, top: number, side: number, k: number) => { const p = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const t = y > 0 ? 1 : 0.25;
+        p.setXYZ(i, x + side * ph(x, y, z, k) * t, y + (y > 0 ? top * (ph(z, x, y, k + 1) - 0.1) : 0), z + side * ph(y, z, x, k + 2) * t); }
+      g.computeVertexNormals(); return g; };
+    const chunk = (w: number, h: number, d: number, k: number) => { const g = new THREE.IcosahedronGeometry(1, 0); g.scale(w / 2, h / 2, d / 2); return jag(g, h * 0.3, w * 0.3, k); };
     // a foundation: a rectangle of walls 0.35 m thick, its top broken to different heights along each side
     const found = (cx: number, cz: number, w: number, d: number, h: number, seed: number, ry: number) => { const ground = (x: number, z: number) => lakeY(x, z); FOUNDS.push([cx, cz, w, d, h, ry]);
       const segs: [number, number, number, number][] = [[-w / 2, -d / 2, w / 2, -d / 2], [w / 2, -d / 2, w / 2, d / 2], [w / 2, d / 2, -w / 2, d / 2], [-w / 2, d / 2, -w / 2, -d / 2]];
@@ -320,7 +332,7 @@ export function buildLake(): LakeSet {
       segs.forEach(([ax, az, bx, bz], si) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(L / 1.6));
         for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n; if (rr(seed * 13 + si * 7 + k) < 0.18) continue;
           const lx = ax + (bx - ax) * (u0 + u1) / 2, lz = az + (bz - az) * (u0 + u1) / 2, x = cx + lx * c - lz * s, z = cz + lx * s + lz * c, y = ground(x, z) - 0.25;
-          const hh = h * (0.35 + 0.65 * rr(seed * 3 + si * 11 + k * 5)), seg = L / n + 0.02, g = new THREE.BoxGeometry(seg, hh + 0.25, 0.35);
+          const hh = h * (0.35 + 0.65 * rr(seed * 3 + si * 11 + k * 5)), seg = L / n + 0.02, g = jag(new THREE.BoxGeometry(seg, hh + 0.25, 0.35, 3, 2, 1), hh * 0.45, 0.06, seed * 7 + si * 3 + k);
           const ang = Math.atan2(bz - az, bx - ax); const m4 = new THREE.Matrix4().compose(V(x, y + (hh + 0.25) / 2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -(ang + ry), 0)), V(1, 1, 1)); b.add(g, rr(k + si) > 0.5 ? conc : conc2, m4); } }); };
     found(ST.x - 6, ST.z + 10, 9, 7, 1.1, 1, 0.1); found(ST.x + 9, ST.z + 4, 7, 6, 0.8, 2, 0.12); found(ST.x - 4, ST.z - 8, 11, 6, 0.6, 3, 0.08);
     found(ST.x + 14, ST.z - 12, 6, 5, 1.3, 4, 0.1);
@@ -330,7 +342,7 @@ export function buildLake(): LakeSet {
     // not a cut wall (Lake Mead review 4: an empty lower third)
     for (let i = 0; i < 26; i++) { const x = ST.x - 39.8 + rr(i * 4.7 + 11) * 4.6, z = ST.z - 22 + rr(i * 8.3 + 5) * 8, w = 0.16 + 0.3 * rr(i * 2.2 + 1), h = 0.06 + 0.1 * rr(i * 3.1 + 2), y = lakeY(x, z);
       if (Math.abs(z - (ST.z - 18)) < 1.3 && x > ST.x - 35.5) continue;
-      b.add(new THREE.BoxGeometry(w, h, w * (0.6 + 0.8 * rr(i * 5.5))), rr(i * 1.3) > 0.5 ? conc : conc2, new THREE.Matrix4().compose(V(x, y + h * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15 * rr(i), rr(i * 7.1) * 3, 0.15 * rr(i * 2))), V(1, 1, 1))); } found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
+      b.add(chunk(w, h * 1.6, w * (0.6 + 0.8 * rr(i * 5.5)), i), rr(i * 1.3) > 0.5 ? conc : conc2, new THREE.Matrix4().compose(V(x, y + h * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15 * rr(i), rr(i * 7.1) * 3, 0.15 * rr(i * 2))), V(1, 1, 1))); } found(ST.x - 22, ST.z + 2, 8, 8, 0.9, 5, 0.06); found(ST.x + 2, ST.z + 24, 10, 6, 0.7, 6, 0.1);
     // a cistern's round rim, a short flight of steps up to nothing
     { const x = ST.x + 3, z = ST.z - 1, y = lakeY(x, z); b.add(new THREE.CylinderGeometry(1.3, 1.3, 0.7, 20, 1, true).translate(x, y + 0.2, z), conc2); }
     { const x = ST.x - 12, z = ST.z + 14, y = lakeY(x, z); for (let k = 0; k < 3; k++) b.add(boxGeo(V(x - 0.9, y - 0.2, z - 0.3 * k), V(x + 0.9, y + 0.2 + 0.18 * k, z - 0.3 * k + 0.3)), conc); }

@@ -15,7 +15,7 @@
 | 11 | loop | 725-787 | 0:24.2-0:26.3 | moves | ringing downtown with the elevated Loop. |
 | 12 | protest | 788-842 | 0:26.3-0:28.1 | moves | When Chicago turned against him, he sold out |
 | 13 | ship | 843-906 | 0:28.1-0:30.2 | moves | and sailed for London. From 1900, |
-| 14 | tunnel | 907-960 | 0:30.2-0:32.0 | moves, whip | he took over stalled tube schemes: |
+| 14 | tunnel | 907-960 | 0:30.2-0:32.0 | still, whip | he took over stalled tube schemes: |
 | 15 | schemes | 961-1035 | 0:32.0-0:34.5 | moves | Baker Street and Waterloo, Piccadilly, Hampstead. |
 | 16 | district | 1036-1100 | 0:34.5-0:36.7 | moves, whip | He electrified the steam-hauled District Railway, |
 | 17 | lots | 1101-1164 | 0:36.7-0:38.8 | moves | and beside the Thames he built Lots Road, |
