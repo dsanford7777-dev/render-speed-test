@@ -10,7 +10,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, groundY, sst } from "./place";
+import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, groundY, sst } from "./place";
 import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
@@ -55,7 +55,7 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, groundY(x, z) - sink(x, z)); }
   g.computeVertexNormals();
   const n = g.attributes.normal as THREE.BufferAttribute, c = new Float32Array(p.count * 3), t = new THREE.Color();
-  const granite = new THREE.Color("#9a9690"), graniteD = new THREE.Color("#6e6a66"), forest = new THREE.Color("#3c5334"), forestD = new THREE.Color("#2e4229"), meadow = new THREE.Color("#6e7a46"), mud = new THREE.Color("#6a5e4a"), lichen = new THREE.Color("#8a8a70");
+  const granite = new THREE.Color("#8e8f90"), graniteD = new THREE.Color("#5f6164"), forest = new THREE.Color("#3c5334"), forestD = new THREE.Color("#2e4229"), meadow = new THREE.Color("#6e7a46"), mud = new THREE.Color("#6a5e4a"), lichen = new THREE.Color("#8a8a70");
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ny = n.getY(i), steep = sst(0.62, 0.42, ny);
     const m1 = 0.5 + 0.5 * Math.sin(x * 0.031 + 0.4) * Math.sin(z * 0.027 + 1.1), m2 = 0.5 + 0.5 * Math.sin(x * 0.083 - z * 0.061 + 2.0);
     const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
@@ -127,32 +127,32 @@ export const buildRods = (gone: boolean): THREE.Group => {
       const tb = turnbuckle(0.6, iron); tb.position.copy(mid); tb.quaternion.setFromUnitVectors(V(0, 1, 0), bolt.clone().sub(a).normalize()); G.add(tb);
       anchor(G, V(a.x, 0.2, z), iron); }
     else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar
-      const e = V(0.2, 0.06, z + 0.1 * i), d1 = V(-0.5, -1.6 - 0.5 * i, z + 0.2), d2 = V(-0.6, -2.9 - 0.8 * i, z + 0.35);
-      rod(bolt, e, 0.04, rust); rod(e, d1, 0.04, rust); rod(d1, d2, 0.04, rust);
+      const e = V(0.2, 0.06, z + 0.1 * i), d1 = V(-1.6, -1.6 - 0.5 * i, z + 0.2), d2 = V(-1.75, -2.9 - 0.8 * i, z + 0.35);
+      rod(bolt, e, 0.055, rust); rod(e, d1, 0.055, rust); rod(d1, d2, 0.055, rust);
       const tb = turnbuckle(0.6, iron); tb.position.copy(e.clone().lerp(d1, 0.6)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d1.clone().sub(e).normalize()); G.add(tb); }
   });
   // the steel cables of later years: two lines from anchors further back, over the brow (or hanging when gone)
   [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const b = V(bx, 0.16, z), m = M("omCable", "#7a7c80");
     const u = anchor(G, V(bx, 0.04, z), iron); u.name = "later";
     if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
-    else { rod(b, V(0.1, 0.06, z), 0.025, m); rod(V(0.1, 0.06, z), V(-0.4, -3.5 - i, z + 0.2), 0.025, m); } });
+    else { rod(b, V(0.1, 0.06, z), 0.025, m); rod(V(0.1, 0.06, z), V(-1.6, -3.5 - i, z + 0.2), 0.035, m); } });
   // the epoxy: grey seams the caretakers pressed into the cracks: the long crack across the forehead's top (a dark crack, its
   // filled middle stretch grey), and the joints between the ledges on the near (-z) side
-  const ep = M("omEpoxy2", "#b4b0a6"), crackM = M("omCrack", "#3a3430");
+  const ep = M("omEpoxy2", "#9a968e"), crackM = M("omCrack", "#3a3430");
   if (!gone) {
-    const zig = (z0: number, z1: number, n: number, x: number, y: number) => Array.from({ length: n + 1 }, (_, k) => V(x + 0.12 * Math.sin(k * 2.3) + 0.06 * Math.sin(k * 5.1), y, z0 + ((z1 - z0) * k) / n));
-    const cr = seam(zig(-3.6, 3.4, 16, -0.95, 0.19), 0.032, crackM); cr.name = "crack"; G.add(cr);
-    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.2), 0.04, M("omEpoxyF", "#a29e94")); fill.name = "epoxy"; G.add(fill);
+    const zig = (z0: number, z1: number, n: number, x: number, y: number) => Array.from({ length: n + 1 }, (_, k) => V(x + 0.07 * Math.sin(k * 2.3) + 0.035 * Math.sin(k * 5.1), y, z0 + ((z1 - z0) * k) / n));
+    const cr = seam(zig(-3.6, 3.4, 16, -0.95, 0.135), 0.045, crackM); cr.name = "crack"; G.add(cr);
+    const fill = seam(zig(-2.6, 2.2, 11, -0.95, 0.16), 0.03, M("omEpoxyF", "#8e8a82")); fill.name = "epoxy"; G.add(fill);
     LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.12, x0 = -3.4, x1 = 1.4;
       const pts = Array.from({ length: 9 }, (_, k) => V(x0 + ((x1 - x0) * k) / 8, y + 0.07 * Math.sin(k * 1.9 + j), zf + 0.05 * Math.sin(k * 2.7)));
-      const m = seam(pts, 0.07, ep); m.name = "epoxy"; G.add(m); }); }
+      const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
   else { // pale lenses of old epoxy left on the bare rock, pressed into it (no blocks standing out of the wall)
     const l: Fol = []; for (let i = 0; i < 7; i++) { const y = -1.0 - rr(i * 3.1) * 9, z = -2.8 + rr(i * 5.7) * 5.2;
       l.push({ g: rockGeo(0.5, i + 900, 1, 0.3), m: new THREE.Matrix4().compose(V(0.35, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2)), V(1, 0.5 + 0.4 * rr(i), 1.4)), tint: 1 }); }
     G.add(new THREE.Mesh(mergeFacets(l), M("omEpoxyG", "#c4c0b6"))); }
   // moss on the forehead's top near the brow (dark green patches lying on the rock; the caretakers sprayed it off)
-  if (!gone) { const l: Fol = []; for (let i = 0; i < 6; i++) l.push({ g: rockGeo(0.35 + 0.2 * rr(i * 4.4), i + 950, 1, 0.15), m: M4(-2.3 - 0.9 * rr(i * 2.2), 0.1, -2.6 + 1.1 * i + 0.3 * rr(i), rr(i) * 6, 0.8), tint: 0.9 + 0.2 * rr(i) });
-    const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#3e5a2c")); mo.name = "moss"; G.add(mo); }
+  if (!gone) { const l: Fol = []; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.12 + 0.5 * rr(i * 3.3); l.push({ g: rockGeo(0.09 + 0.07 * rr(i * 4.4), i + 950, 1, 0.35), m: M4(-0.7 + r * Math.cos(a) * 0.6, 0.175, -1.6 + r * Math.sin(a), rr(i) * 6, 1), tint: 0.85 + 0.3 * rr(i) }); }
+    const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#55683a")); mo.name = "moss"; G.add(mo); }
   G.traverse((o) => { o.castShadow = false; }); return noInk(G);
 };
 
@@ -160,7 +160,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
  *  edge down the old face's height and a few boulders on the top's corner, so the empty skyline is ragged, never one straight
  *  sheet edge (contact review 1) */
 const buildScar = (): THREE.Group => { const G = new THREE.Group(), l: Fol = [];
-  for (let i = 0; i < 30; i++) { const y = -0.6 - rr(i * 3.1) * 13.5, z = -3.6 + rr(i * 5.7) * 7.2, s = 0.8 + rr(i * 2.3) * 1.3; l.push({ g: rockGeo(s, i + 70, 1, 0.8), m: M4(-0.2 - 0.9 * rr(i * 7.7) + 0.15 * y * 0.1, y, z, rr(i) * 6, 1), tint: 0.92 + 0.1 * rr(i * 9) }); }
+  for (let i = 0; i < 30; i++) { const y = -0.6 - rr(i * 3.1) * 13.5, z = -3.6 + rr(i * 5.7) * 7.2, s = 0.55 + rr(i * 2.3) * 0.6; l.push({ g: rockGeo(s, i + 70, 1, 0.8), m: M4(0.1 - 0.4 * rr(i * 7.7), y, z, rr(i) * 6, 1), tint: 0.92 + 0.1 * rr(i * 9) }); }
   for (let i = 0; i < 7; i++) { const s = 0.7 + 0.8 * rr(i * 4.9); l.push({ g: rockGeo(s, i + 120, 1, 0.6), m: M4(0.6 + 2.4 * rr(i * 1.3), 0.1, -3 + i, rr(i) * 6, 1), tint: 0.95 }); }
   const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omScar2", () => ({ color: "#a29c94", vertexColors: true })), 0.9, 0.1, "omScarSm2")); m.castShadow = true; m.receiveShadow = true; G.add(m);
   return noInk(G); };
@@ -188,10 +188,10 @@ const buildCar = (): THREE.Group => { const G = new THREE.Group(), b = new Batch
   b.add(slope(0.55, 1.44, 1.15, 1.02, 1.42).translate(0, 0.015, 0.03), glass);
   for (const sx of [-1, 1]) b.add(B(sx * 0.88, 1.06, -1.12, sx * 0.9, 1.36, 0.78), glass);
   b.add(B(-0.92, 0.28, -2.5, 0.92, 0.42, -2.36), chrome); b.add(B(-0.92, 0.28, 2.36, 0.92, 0.42, 2.48), chrome);
-  for (const sx of [-1, 1]) { b.add(B(sx * 0.72 - 0.16, 0.66, -2.47, sx * 0.72 + 0.16, 0.84, -2.4), lamp);
+  for (const sx of [-1, 1]) { b.add(B(sx * 0.72 - 0.16, 0.66, -2.56, sx * 0.72 + 0.16, 0.84, -2.53), lamp);
     for (const z of [-1.45, 1.45]) { b.add(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 18).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), tire); b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.23, 14).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), hub); } }
   b.build(G, true);
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.305, 0.152), new THREE.MeshLambertMaterial({ map: plateTex() })); pl.rotation.y = Math.PI; pl.position.set(0, 0.56, -2.445); pl.name = "plate"; G.add(pl);
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.305, 0.152), new THREE.MeshLambertMaterial({ map: plateTex() })); pl.rotation.y = Math.PI; pl.position.set(0, 0.58, -2.56); pl.name = "plate"; G.add(pl);
   return noInk(G); };
 
 /** a steel truss bridge (the state's bridges were Niels Nielsen's job): two green Pratt trusses on concrete abutments, a deck
@@ -260,7 +260,7 @@ export function buildNotch(): NotchSet {
   { const fol: Fol = [], bark: Fol = [];
     const keep = (x: number, z: number) => { const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.25) return false;
       if (Math.abs(x - ROAD.x) < 12) return false; if (Math.abs(x - PLAZA.x) < PLAZA.hx + 16 && Math.abs(z - PLAZA.z) < PLAZA.hz + 30) return false;
-      if (Math.abs(x + 40) < 26 && Math.abs(z - 330) < 30) return false; // the surveyors' clearing
+      if (Math.abs(x - SURVEY.x) < 26 && Math.abs(z - SURVEY.z) < 30) return false; // the surveyors' clearing
       if (z < -205 && z > -330 && Math.abs(x + 8) < 60) return false; // behind the plaza's cameras
       if (Math.abs(x - ROAD.carX) < 16 && z < -30 && z > -110) return false;
       if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 14 && Math.abs(z - BRIDGE.z) < 14) return false;

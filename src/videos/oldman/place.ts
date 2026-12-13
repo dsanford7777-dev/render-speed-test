@@ -41,7 +41,7 @@ export const ROAD = { x: -118, w: 9, carX: -111.5, carZ: -70, signX: -108.5, sig
 /** a steel truss bridge across the lake's south outlet (along x; its deck's top at y): the state bridge man's work */
 export const BRIDGE = { x: -6, z: 158, L: 40, y: 4.2, w: 3.4 };
 /** the 1805 surveyors' spot on the valley floor, looking up at the cliff */
-export const SURVEY = { x: -40, z: 330 };
+export const SURVEY = { x: -60, z: 300 };
 
 /** the crest of Cannon Mountain's ridge along z (its height on the cliff's edge, x = 0): the face's promontory at z ~ 806-834,
  *  a steep north end falling toward the lake, rising slowly to the summit behind */

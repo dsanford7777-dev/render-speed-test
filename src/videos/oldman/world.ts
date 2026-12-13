@@ -109,7 +109,7 @@ export class OmWorld {
   private notch: NotchSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
-  private cable: RopeLine; private coin!: THREE.Mesh; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private tools: Record<string, THREE.Group> = {};
+  private cable: RopeLine; private coin!: THREE.Mesh; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private flags!: THREE.Group; private tools: Record<string, THREE.Group> = {};
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -157,7 +157,7 @@ export class OmWorld {
         fg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.08, 14).translate(x, 0.04, z), pole));
         const geo = new THREE.PlaneGeometry(0.95, 0.6, 12, 2), pp = geo.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = pp.getX(i) + 0.475; pp.setZ(i, 0.06 * Math.sin(u * 7)); pp.setY(i, pp.getY(i) - 0.35 * u * u); }
         geo.computeVertexNormals(); const fl = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: flagTex(us as boolean), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(x - (dx as number > 0 ? 0.5 : -0.5) * -1, 2.2, z - 0.02); fl.scale.x = dx as number > 0 ? -1 : 1; fg.add(fl); });
-      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); }
+      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); this.flags = fg; }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
     const tool = (name: string, parts: THREE.Mesh[]) => { const g = new THREE.Group(); parts.forEach((p) => g.add(p)); g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.tools[name] = g; };
@@ -170,7 +170,7 @@ export class OmWorld {
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
     tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
     tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
-    tool("mist", [Object.assign(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.9, 20, 1, true).rotateX(Math.PI).translate(0, 0.45, 0), new THREE.MeshBasicMaterial({ color: "#f2f6f8", transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide })), { renderOrder: 5 })]);
+    tool("mist", [Object.assign(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.8, 20, 1, true).rotateX(Math.PI).translate(0, 0.4, 0), new THREE.MeshBasicMaterial({ color: "#e8eef2", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })), { renderOrder: 5 })]);
     tool("tank", [new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.36, 14).translate(0, 0.18, 0), M("omTank", "#d84a2a")), new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8).translate(0, 0.42, 0), dark)]);
   }
 
@@ -208,12 +208,12 @@ export class OmWorld {
       // the rods' hardware (anchors, rods, turnbuckles; "later": the cables) can be left out of a shot where a person works on
       // the forehead (contact review 1: rods ran through legs); the crack, the epoxy and the moss stay
       const hw = st.rods !== false;
-      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : o.name === "moss" ? st.face !== "1916" || true : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
       { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }
-    if (set === "room") { const Rm = this.room; for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === "leg"; Rm.table.visible = false; Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
+    if (set === "room") { const Rm = this.room; for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === "leg"; Rm.table.visible = false; this.flags.visible = !!st.flags; Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
     { const used: Record<string, number> = {};
