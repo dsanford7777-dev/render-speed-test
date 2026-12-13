@@ -512,7 +512,7 @@ export function buildDeep(): DeepSet {
   { const rl: Fol = []; for (let i = 0; i < 70; i++) { if (i === 30) continue; /* (Lake Mead fix 10: this one sat under the raise's lens, cut by the bottom right corner) */ const a = rr(i * 3.3) * 6.283, r0 = 22 + rr(i * 5.1) * 50, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.3 + 0.9 * rr(i * 2.7);
       rl.push({ g: rockGeo(s, i + 300, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i) * 6, 1) }); }
     // smaller stones nearer the wreck, so the bed under it is never a blank lower third (Lake Mead review 4)
-    for (let i = 0; i < 130; i++) { const a = rr(i * 7.7 + 1) * 6.283, r0 = 15 + rr(i * 4.3 + 2) * 30, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.18 + 0.45 * rr(i * 1.9 + 3);
+    for (let i = 0; i < 130; i++) { if (i === 69 || i === 127) continue; /* (Lake Mead fix 10: under the hook's lens, cut by the bottom right corner) */ const a = rr(i * 7.7 + 1) * 6.283, r0 = 15 + rr(i * 4.3 + 2) * 30, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.18 + 0.45 * rr(i * 1.9 + 3);
       rl.push({ g: rockGeo(s, i + 900, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.5) * 6, 1) }); }
     for (let i = 0; i < 80; i++) { const a = rr(i * 3.9 + 5) * 6.283, r0 = 8 + rr(i * 6.1 + 4) * 8, x = Math.cos(a) * r0, z = Math.sin(a) * r0, s = 0.08 + 0.17 * rr(i * 2.9 + 6);
       rl.push({ g: rockGeo(s, i + 1400, 1, 0.55), m: M4(ox + x, bedY(x, z) - s * 0.25, z, rr(i + 0.7) * 6, 1) }); }

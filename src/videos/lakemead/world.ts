@@ -114,7 +114,11 @@ export class LmWorld {
     // the sun's glare blazing off the water ahead of the nose (Lake Mead fix 10: "with the glare, they couldn't tell where the water
     // was" showed clear sky and a sharp shore through the glazing): a big soft white bloom, drawn after the cabin's frame
     { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; const gr = g.createRadialGradient(128, 128, 4, 128, 128, 128);
-      gr.addColorStop(0, "rgba(255,255,250,1)"); gr.addColorStop(0.35, "rgba(255,252,236,0.95)"); gr.addColorStop(0.7, "rgba(255,248,225,0.5)"); gr.addColorStop(1, "rgba(255,248,225,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      gr.addColorStop(0, "rgba(255,255,248,1)"); gr.addColorStop(0.22, "rgba(255,253,235,1)"); gr.addColorStop(0.5, "rgba(255,246,210,0.6)"); gr.addColorStop(1, "rgba(255,246,210,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      // a starburst of thin rays round the hot core, so it reads as the sun's glare and not as haze (Lake Mead fix 10)
+      g.translate(128, 128); for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4 + (k % 2) * 0.12); const L = k % 2 ? 90 : 126, rg = g.createLinearGradient(0, 0, L, 0);
+        rg.addColorStop(0, "rgba(255,250,215,1)"); rg.addColorStop(1, "rgba(255,250,215,0)"); g.fillStyle = rg; g.beginPath(); g.moveTo(0, -5); g.lineTo(L, 0); g.lineTo(0, 5); g.fill(); }
+      g.setTransform(1, 0, 0, 1, 0, 0);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
       this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); this.glow.layers.set(NOINK); this.glow.visible = false; this.lake.group.add(this.glow); }
     // the wreck on the bed: its belly on the silt, nose toward +z
