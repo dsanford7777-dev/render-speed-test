@@ -180,5 +180,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "0VlZAB8CVfM",
+    "release": "FullGrok-20261213-0336",
+    "asset": "FullGrok.mp4",
+    "publishAt": "2026-12-15T22:00:00Z",
+    "title": "Grok Had 10 Years of Data. It Put Two 8-4 Teams in the Playoff. #ai #shorts",
+    "caption": "Grok Had 10 Years of Data. It Put Two 8-4 Teams in the Playoff. #ai\n\nWe gave Grok 4.7 this college football season game by game, every team's stats, 10 past seasons and the award winners, with no rankings, and asked for the 12-team playoff. Its first try broke the rules of the job (Miami both in and left out). This is its second.\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
