@@ -4,6 +4,7 @@
 import { SPECS as FS, St3, Cam, ShotDef as FShot, V3, smooth, expo, move, orbit, kick, snap, secs, U, P, add, Rg, Lk, Mn, onGround, brake, home, sucked, onSkiff, FISHER_AT, NEPHEW_AT, splash, mistAt, inCage, TUGQ, SKIFF, DRILLER, FL, PADY, MINERS, clamp01 } from "../peigneur/story";
 import { FPS, HOLE, RC, BARGES, HEADFRAME, CHIMNEY, HOUSE, CAGE, END_Z, BREACH, islandY } from "../peigneur/place";
 import { ShotDef } from "./timeline";
+import { SHAKE } from "../shared/shake";
 
 const T = (k: number) => Math.round(k * FPS);
 /** portrait -> landscape: keep roughly the portrait frame's width of view */
@@ -127,7 +128,7 @@ void RC; void BREACH; void MINERS; void home; void mistAt; void expo; void TUGQ;
 
 export const specAt = (s: ShotDef, f: number): St3 => {
   const st = SPECS[s.g](s, f), c = st.cam;
-  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = 0.0026 * Math.min(d, 60);
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, sw = SHAKE.sway * 0.0026 * Math.min(d, 60);
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.19 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.15 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.11 + 2.1 * id)] } };
 };
 const WHIP = new Set(["off", "mine", "jam", "bit", "coming", "whirl", "gone", "canal", "pop", "today", "flee", "geyser"]);
