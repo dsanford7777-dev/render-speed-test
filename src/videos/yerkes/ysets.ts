@@ -411,11 +411,11 @@ export function buildTube(): TubeSet {
     const BD: Record<Exclude<TubeKind, "dig">, [string, string]> = { bakerloo: ["BAKER STREET", "#7a3a20"], picc: ["PICCADILLY CIRCUS", "#2a3a7a"], hamp: ["HAMPSTEAD", "#1e1e1e"], district: ["DISTRICT RAILWAY", "#2a5a3a"], empty: ["", "#000"] };
     const wy = 2.7, wx = Math.sqrt(r * r - (wy - ay) * (wy - ay)) - 0.06;
     for (const [k, [txt, bg]] of Object.entries(BD) as [Exclude<TubeKind, "dig">, [string, string]][]) { if (!txt) continue; station.add(boards[k]);
-      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); boards[k].add(m); }
+      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); m.name = "pw"; boards[k].add(m); }
       // the same name on the far (track-side) wall, high above the train's roof, readable from the platform across the track
       // (Yerkes review 1, fault 22: the platform-wall boards are seen edge-on from every platform camera)
       for (let z = 14; z < L - 6; z += 12) { const yb = 3.75, xb = -Math.sqrt(r * r - (yb - ay) * (yb - ay)) + 0.1; const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.7), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) })));
-        m.position.set(sx + xb, yb, z); m.lookAt(sx, ay, z); boards[k].add(m); } }
+        m.position.set(sx + xb, yb, z); m.lookAt(sx, ay, z); m.name = "tw"; boards[k].add(m); } }
     station.add(boards.empty);
     // the train: three cars (maroon, a cream window band, gated ends), along the track, posed by the world
     const tb = new Batch(), body = M("ykTrBody", "#6e2a24"), band = M("ykTrBand", "#e8dcc0"), roofM = M("ykTrRoof", "#2e2a2a"), glass = M("ykTrGlass", "#c8b888"), iron = M("ykTrIron", "#2a2a2e");

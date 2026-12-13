@@ -90,6 +90,7 @@ export type St3 = {
   /** the District steam engine on the station's track (its front buffer beam's z, tube-local) */
   loco?: { z: number };
   noBoards?: boolean;  // (fix 4) hide the station name boards (a board cut by one frame edge)
+  hideBoards?: { wall?: "pw" | "tw"; z0: number; z1: number };  // (fix 4) hide the boards on one wall (platform "pw", track side "tw") between z0 and z1
   /** the new conductor rails laid from z0 to z1 (tube-local) */
   crail?: [number, number];
   /** (fix 4) a loose length of conductor rail from its foot on the track to its lifted end (world points) */
@@ -152,8 +153,8 @@ const HOOK_WHIPS = [44, 87];
 const HB = { x: -2.6, z: 1.4, cx: 0.3, cy: 1.5, cz: -3.3, lx: 0.1, ly: 1.32, fov: 46, sx: -2.5, sy: 2.55 };
 const HC2 = { x: 0.2, y: 0.95, z: 0.4, lx: 1.15, ly: 1.2, lz: 3.3, fov: 44 };
 const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
-const CT = { jx: -0.12, x: 0.32, y: 1.6, z: -0.3, lx: 0.24, ly: 1.5, fov: 52, yx: 0.52, yz: 2.3, sx: 0.55, sy: 2.64, x2: -0.15, y2: 1.8, z2: -0.4, lx2: -0.15, ly2: 1.5, fov2: 42 };
-const PD = { x: 0.0, y: 0.5, d: 3.4, lx: 0.1, ly: 2.2, fov: 74, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
+const CT = { jx: -0.12, x: 0.32, y: 1.6, z: -0.3, lx: 0.1, ly: 1.38, fov: 52, yx: 0.52, yz: 2.3, sx: 0.55, sy: 2.64, x2: -0.15, y2: 1.8, z2: -0.4, lx2: -0.15, ly2: 1.5, fov2: 42 };
+const PD = { x: 0.0, y: 0.5, d: 2.7, lx: 0.1, ly: 2.2, fov: 78, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
 const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2: -1.9, ly2: 1.12, fov2: 46 };
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
@@ -483,15 +484,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (f < wfs) { const u = u01({ a: s.a, b: wfs }, f), P1 = Pf(0.95, 32.9 - 1.0 * u);
       const cam = slide({ a: s.a, b: wfs }, f, Pf(2.6, 28.6), Tb(STA.x - 3.1, 3.0, 38.6), 0.3, 52);
       const c2: Cam = { ...cam, pos: add(cam.pos, 0, 0.95, 0) };
-      return { light: "picc", dof: 0.05, focus: head(P1), cam: c2, people: [P("pass2", P1, "smile", 0, { side: { phase: (f * 0.035) % 1, mirror: true, stride: 0.7 } })],
+      return { light: "picc", dof: 0.05, focus: head(P1), cam: c2, hideBoards: { wall: "tw", z0: 44, z1: 200 }, people: [P("pass2", P1, "smile", 0, { side: { phase: (f * 0.035) % 1, mirror: true, stride: 0.7 } })],
         subjects: [["a passenger", head(P1), 0.25], ["the name board", Tb(STA.x - 3.1, 3.75, 38), 0.3]], wholes: [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)]] }; }
     const u = u01({ a: wfs, b: s.b }, f), P1 = Pf(0.4, 21.0), P2 = Pf(1.05, 22.6), tz = 34 - 6 * smooth(u);  // (fix 3 QA) the train's subject point rides on its front
     // (fix 3: 21-26 % passengers over a bare platform and track) closer in front of them, their feet near the frame's foot
     // (fix 4: one view held 2.3 s) a second picture at "now part of the Northern": from the wall side, the train in beside them
+    // (fix 4, second pass) the near track-side board was cut by the right edge in the second picture (hidden); in the Piccadilly
+    // picture the next board down the line was cut by the left edge (hidden)
     const wn = GROUP_STARTS.find((g) => g >= Wc(14, "now"))!;
     const cam = f < wn ? slide({ a: wfs, b: wn }, f, Pf(HM.x, HM.z), Tb(STA.x + HM.lx, HM.ly, 40), 0.2, HM.fov) : slide({ a: wn, b: s.b }, f, Pf(HM.x2, HM.z2), Tb(STA.x + HM.lx2, HM.ly2, HM.lz2), 0.1, HM.fov2);
     const c2: Cam = { ...cam, pos: add(cam.pos, 0, f < wn ? HM.y : HM.y2, 0) };
-    return { light: "hamp", dof: 0.05, focus: head(P1), cam: c2, train: { z: tz }, people: [P("pass1", P1, "smile", -0.6, { heading: PI }), P("pass2", P2, "smile", -0.5, { heading: PI })],
+    return { light: "hamp", dof: 0.05, focus: head(P1), cam: c2, train: { z: tz }, hideBoards: { wall: "tw", z0: 20, z1: 30 }, people: [P("pass1", P1, "smile", -0.6, { heading: PI }), P("pass2", P2, "smile", -0.5, { heading: PI })],
       subjects: [["a passenger", head(P1), 0.25], ["the train", Tb(STA.x - 1.0, 1.8, tz - 0.2), 0.6]] }; },
   // Would you have trusted him with your money?: (fault 23) Yerkes himself, right of centre, a friendly face, on the embankment in
   // daylight (bright sky behind, nothing dark), the mascot left of centre under the quiet card
