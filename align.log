@@ -1,0 +1,4 @@
+public/hibbing/voice-source.json: raw 72.960000s, pauses cut to 72.817392s, tempo 1.2136232 -> 60.002948s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+matched 216/227 script words (95%)
+segments: [[np.float64(0.0), np.float64(6.36)], [np.float64(6.84), np.float64(12.9)], [np.float64(13.36), np.float64(16.28)], [np.float64(16.64), np.float64(20.44)], [np.float64(20.92), np.float64(25.72)], [np.float64(29.1), np.float64(30.46)], [np.float64(30.7), np.float64(35.28)], [np.float64(35.94), np.float64(43.88)], [np.float64(44.48), np.float64(46.42)], [np.float64(46.72), np.float64(50.18)], [np.float64(50.4), np.float64(55.36)], [np.float64(55.72), np.float64(59.6)]]
