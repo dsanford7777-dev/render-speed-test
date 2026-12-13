@@ -187,5 +187,12 @@
     "release": "DreamWall-20261212-2321",
     "publishAt": "2026-12-23T01:00:00Z",
     "comment": "Was running the right call?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "XY5u8OnoUG0",
+    "release": "CfpFull-20261213-0352",
+    "publishAt": "2026-12-15T16:00:00Z",
+    "comment": "Did more data help, or did it just give them more to get wrong?"
   }
 ]

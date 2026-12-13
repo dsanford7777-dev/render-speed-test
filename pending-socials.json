@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "ai",
+    "videoId": "XY5u8OnoUG0",
+    "release": "CfpFull-20261213-0352",
+    "asset": "CfpFull.mp4",
+    "publishAt": "2026-12-15T16:00:00Z",
+    "title": "We Gave 4 AIs ALL the College Football Data and Asked for the Playoff Bracket #ai #shorts",
+    "caption": "We Gave 4 AIs ALL the College Football Data and Asked for the Playoff Bracket #ai\n\nA viewer told us our AI playoff brackets were missing something: to get it right, an AI needs everything. So we gave four AI models everything.\n\nThis episode is brought to you by Healthcare Ready: https://axonlearningco.com/healthcareready?ref=yt\n\nMore on YouTube: @AIRunsEverything",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
