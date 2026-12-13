@@ -101,7 +101,13 @@ export class BlWorld {
     R.add(this.blimp.g); this.blimp.g.visible = false;
     const rm = new THREE.MeshLambertMaterial({ color: "#c8b48a" });
     for (let i = 0; i < 2; i++) this.ropes.push(new RopeLine(R, rm, 48, 0.035));
+    // the report in the officer's hands: a buff folder open on two typed sheets
+    { const pg = new THREE.Group(), fold = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.25), new THREE.MeshLambertMaterial({ color: "#c9a96a" }));
+      const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.014, 0.22), new THREE.MeshLambertMaterial({ color: "#f2ede0" })); sheet.position.y = 0.006;
+      for (let i = 0; i < 7; i++) { const ln = new THREE.Mesh(new THREE.BoxGeometry(0.22 - (i % 3) * 0.04, 0.016, 0.008), new THREE.MeshBasicMaterial({ color: "#6b6676" })); ln.position.set(-0.02, 0.007, -0.08 + i * 0.026); pg.add(ln); }
+      pg.add(fold, sheet); pg.rotation.order = "YXZ"; this.paper = pg; R.add(pg); pg.visible = false; }
   }
+  private paper!: THREE.Group;
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
@@ -142,6 +148,7 @@ export class BlWorld {
       U.uSlick.value.set(st.slick ? st.slick[0] : 0, st.slick ? st.slick[1] : 0, st.slick ? st.slick[2] : 1, st.slick ? st.slick[3] : 0);
       const b = st.boat; U.uWake.value.set(b ? b.p[0] : 0, b ? b.p[2] : 0, b ? 26 : 0, b && b.wake ? b.wake : 0); if (b) U.uWakeD.value.set(Math.cos(b.yaw), -Math.sin(b.yaw)); }
     S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); }
+    this.paper.visible = !!st.paper; if (st.paper) { this.paper.position.set(...st.paper.p); this.paper.rotation.set(-0.9, st.paper.yaw, 0); }
     S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]); }
     S.roomDress.radio.visible = st.roomMode !== "report"; S.roomDress.report.visible = st.roomMode === "report";
     // ---------------- the blimp ----------------

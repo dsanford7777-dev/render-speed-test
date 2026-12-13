@@ -114,10 +114,10 @@ vec2 grad(vec2 p, float t, float px){
     float wash = (1.0 - smoothstep(0.0, 0.35, dep)) * (0.55 + 0.45 * vn(vec2(p.x * 0.2, t * 0.3)));
     wc = mix(wc, vec3(0.92, 0.95, 0.95), clamp((lines * br + wash) * sfk, 0.0, 0.9) * (1.0 - smoothstep(0.08, 0.6, px))); }
   // the slick's colour: dark olive-black, a thin oily rainbow sheen at its rim
-  if (slick > 0.0) { float rim = smoothstep(sr * 0.55, sr * 0.92, sd);
+  if (slick > 0.0) { float rim = smoothstep(sr * 0.72, sr * 0.95, sd) * (1.0 - smoothstep(sr * 0.95, sr * 1.02, sd));
     vec3 oil = mix(vec3(0.05, 0.06, 0.06), vec3(0.12, 0.13, 0.12), vn(p * 0.06));
     vec3 sheen = 0.5 + 0.5 * cos(6.2831 * (sd * 0.03 + vec3(0.0, 0.33, 0.67)));
-    oil = mix(oil, mix(oil, sheen * 0.45 + 0.1, 0.55), rim);
+    oil = mix(oil, mix(oil, sheen * 0.35 + 0.12, 0.3), rim);
     wc = mix(wc, oil + skyC * fr * 0.25, slick * 0.88); }
   // a boat's wake: a pale V of churned water behind it
   if (uWake.w > 0.0) { vec2 q = p - uWake.xy; float al = -dot(q, uWakeD), ac = abs(dot(q, vec2(-uWakeD.y, uWakeD.x)));

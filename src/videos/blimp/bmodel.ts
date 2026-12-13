@@ -143,11 +143,9 @@ export class Blimp {
     const I = this.inside, seatM = lam("blSeat", () => ({ color: "#5a3e2c" })), metal = lam("blMetal", () => ({ color: "#6e747a" }));
     const seat = (x: number, z: number) => { add(boxGeo(V(x - 0.25, 0.42, z - 0.24), V(x + 0.25, 0.5, z + 0.24)), seatM, I); add(boxGeo(V(x - 0.31, 0.5, z - 0.24), V(x - 0.25, 1.15, z + 0.24)), seatM, I);
       add(boxGeo(V(x - 0.05, 0.02, z - 0.05), V(x + 0.05, 0.42, z + 0.05)), metal, I); };
-    // the pilot's seat facing the nose, his elevator wheel at his right hand on the right wall, the rudder wheel ahead of him
+    // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
     seat(2.0, -0.1); seat(0.75, -0.35);
     { const wm = lam("blWheel", () => ({ color: "#2e2a26" }));
-      const ew = add(new THREE.TorusGeometry(0.32, 0.035, 8, 28), wm, I); ew.position.set(2.15, 1.05, 0.72); // the elevator wheel beside him (side wall)
-      add(boxGeo(V(2.1, 0.95, 0.74), V(2.2, 1.15, hw - 0.02)), metal, I);
       const rw = add(new THREE.TorusGeometry(0.26, 0.035, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
       add(boxGeo(V(2.72, 0.02, -0.15), V(2.82, 0.95, -0.05)), metal, I);
       // the instrument panel under the windscreen, tipped up toward him
@@ -192,8 +190,8 @@ export class Blimp {
     this.g.position.set(...q.p); this.body.rotation.set(q.roll ?? 0, q.yaw, q.pitch ?? 0, "YZX");
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
     const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.engines.visible = !only;
-    this.door.rotation.y = -(q.door ?? 0) * 1.75; // swung aft, against the side
-    this.props.forEach((p, i) => { p.rotation.x = (q.prop ?? 0) * t * 31 + i * 0.9; });
+    this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
+    this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2; }); // stopped: blades level
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope

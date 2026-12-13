@@ -49,7 +49,7 @@ export const islandGLSL = `
 float groundY(float x, float z){ float r = length(vec2(x * 0.8, z)); return r < 260.0 ? ${ISLAND_Y.toFixed(2)} : r < 268.0 ? ${ISLAND_Y.toFixed(2)} - (r - 260.0) * 0.5 : -6.0; }`;
 /** the mooring mast (set-local, its foot) and its height; the blimp's nose is made fast to its top */
 export const MAST: V3 = [0, ISLAND_Y, 0];
-export const MAST_H = 12.5;
+export const MAST_H = 8.95; // the cup at the nose with the car on its wheel (floor 0.62 + ENV_Y 8.3)
 
 // ---------------- Bellevue Avenue, Daly City ----------------
 /** the street runs along x, rising toward +x; houses face it from both sides (fronts at z = +-HOUSE_Z) */
