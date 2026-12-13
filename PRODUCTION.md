@@ -1086,3 +1086,9 @@ in `upload.json` where the upload script supports it, else `manage.json` action 
 `node scripts/stills.mjs LooksSheet 1 0,10,20,30 out/looks` and
 `node scripts/stills.mjs FootballPreview 1 3,13,23,33,43,53,63,73,83 out/fb`. Not proven yet: the football set has
 only been seen in these stills (no framing check, no full render), and no brand spot has been placed in the town set.
+
+## Daniel's notes on the public Yerkes Short (Dec 13, 2026), for every video going forward
+- **End card: the mascot walks in from the frame edge and smacks Subscribe, on every video** (SMACK!, the button flips to SUBSCRIBED, the slap sound). Daniel: "At the end character is not walking into the screen and smacking the subscribe button like it's supposed to." `popIn` (Lake Mead review 1) and `quiet` (Clark review 1, death stories) removed that; `shared/SubscribeTag.tsx` now ignores both, and `scripts/slap_times.py` silences the slap only for a card with `mascot={false}`. This overrides the earlier "quiet card for a death story" and "mascot appears in place" rules. A reviewer never faults the mascot being part-way in frame while he walks in.
+- **Walking must look like walking, on something.** A figure walking up a gangway or ramp has his feet on it with a normal stride, and he walks along it toward the door, never into the side of a ship or a wall (Yerkes "sailed for London": odd stride, the plank lying flat across the hull, walking into the hull).
+- **No odd blocks.** Every prop must read as a real object at phone size. A flat brick-textured slab in a hotel room read as "weird brick" (Yerkes, New York). If a prop can't be made to read, take it out.
+- **No unexplained holes.** A dark circle or opening in a wall or behind a head reads as a hole unless its shape and context make it a tunnel mouth, window or door (Yerkes, "had opened": the tube tunnel read as a weird hole). Light it, frame it with a portal and track, or keep it out of shot.
