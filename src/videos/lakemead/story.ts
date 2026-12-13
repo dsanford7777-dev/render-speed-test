@@ -291,7 +291,7 @@ const FA = TU("FA", [-14.6, 10.8, 34.9, -2.5, 1.5, 9.0, 62]);
 const SN = TU("SN", [-4.2, 1.55, 0.35, 0.1, 1.1, 0.35, 58]);
 const FN = TU("FN", [1.2, 16.5, 2.5, 2, 0, -17, 58]);
 const HA = TU("HA", [10.4, 35.4, 21.3, 3.9, 4, -2, 60]), HB8 = TU("HB8", [7.5, 11.5, 18.5, -2.5, 0.2, 1, 60]); // (Lake Mead fix 8: hit B's nose ended at 68 % over empty water) closer, the nose into the bottom fifth
-const EA = TU("EA", [12, 7, 20, -4, 3.5, 4, 60]), EB = TU("EB", [5.5, 7.5, 25, -2.8, 1.6, 1, 56]), EC = TU("EC", [-10, 13, 36, 2, 2, -12, 56]);
+const EA = TU("EA", [12, 7, 20, -4, 3.5, 4, 60]), EB = TU("EB", [5.5, 7.5, 25, -2.8, 1.6, 1, 56]), EC = TU("EC", [-10, 18, 36, 2, 3, -12, 52]);
 const MU = TU("MU", [-4, 3.6, 9.5, 0.8, 0.6, 0, 56]);
 const TA = TU("TA", [-3.9, 7.8, 22.5, 3.8, 1.0, 1.4, 62]), TB = TU("TB", [-6, 24, 19, 2, 2, 1, 70]);
 const SB2 = TU("SB2", [5, 7.1, 20.2, -5.8, 2, 1.7, 66]);
@@ -633,7 +633,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the lens at the end
     fore: foreAt({ pos: Dp(FN9[0], FN9[1], FN9[2]), look: Dp(FN9[3], FN9[4], FN9[5]), fov: FN9[6] }, 0.15, MOUND),
     cam: mv(s, f, { pos: Dp(FN8[0], FN8[1], FN8[2]), look: Dp(FN8[3], FN8[4], FN8[5]), fov: FN8[6], roll: 0.0 }, { pos: Dp(FN9[0], FN9[1], FN9[2]), look: Dp(FN9[3], FN9[4], FN9[5]), fov: FN9[6], roll: 0.02 }),
-    subjects: [["the fin", add(WR_FIN, 0, 0.5, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
+    subjects: [["the fin", add(WR_FIN, 0, 1.2, 0), 1.5], ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
   // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
@@ -673,7 +673,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
 /** every shot is hand-held: a slow sway on top of its move (not the loop frames) */
 /** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1): keeps the bomber clear of
  *  the frame edges and the Like/Share column (Lake Mead review 4, fault 3) */
-const NUDGE: Record<string, [number, number, number]> = { town: [0.16, 0, 1.12], pilots: [0.1, 0, 1.2], rescue: [0.05, 0, 1.06], secret: [-0.15, -0.02, 0.96], rafts2: [0, -0.1, 0.95], thomas: [0.06, 0, 1.0] }; // (Lake Mead fix 9: the captain's cheek in the Like column) // (Lake Mead fix 8: a foundation in the Like column)
+const NUDGE: Record<string, [number, number, number]> = { town: [0.16, 0, 1.12], pilots: [0.1, 0, 1.2], rescue: [0.0, -0.04, 1.08], secret: [-0.15, -0.02, 0.96], rafts2: [0, -0.1, 0.95], thomas: [0.06, 0, 1.0] }; // (Lake Mead fix 9: the captain's cheek in the Like column) // (Lake Mead fix 8: a foundation in the Like column)
 const nudge = (c: Cam, n?: [number, number, number]): Cam => { if (!n) return c;
   const fw = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], d = Math.hypot(fw[0], fw[1], fw[2]), F = fw.map((x) => x / d);
   const r0 = [-F[2], 0, F[0]], rl = Math.hypot(r0[0], r0[2]) || 1, R = [r0[0] / rl, 0, r0[2] / rl], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];

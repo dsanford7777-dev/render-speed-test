@@ -494,6 +494,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A pill over a far raft: bring the far raft nearer and to one side, so that its men sit under the pill with a gap.
 - (new) Parallel still renders each need their own TMPDIR. One run's clean-up of `remotion-*` deletes the other run's bundle.
 
+**Lake Mead fix 9 (Dec 13: 19 review faults)**
+- (new) A whole plane in a 9:16 frame is at most about a fifth of the frame high. Shoot it low (15-23 degrees) in profile from the side or off a front quarter, all of it between the label band and the captions; a camera from behind the tail with both wings past both edges is the other choice. Search with a projection tool that rejects a wing inside the frame while the other is past an edge, any key point under the pill, and the Like column (`/home/user/tools/lm9_find3.ts`).
+- (new) A propeller torn off in a crash, with blades, reads as a bird or a little plane. Draw the crashing plane's bent props as hubs only.
+- (new) Splash foam: a soft gaussian ring with noise breaks, never dashes spaced round the angle (they read as rays or wedges).
+- (new) A camera on the water tilted up 10-12 degrees puts the waterline in the bottom fifth: the near water shrinks to a band and the sinking thing fills the frame.
+- (new) A torn engine that skids on behind the plane is hidden from a camera ahead of the plane. Keep the engines near the wing roots and look from a front quarter, a little above, so all three sit behind the wings above the captions.
+- (new) A standing man at a waist-high box: the box's plate sits just over the captions only if the box is high enough; to lose the bare floor under his feet, zoom (NUDGE k about 0.96) and raise the box rather than tilting the camera.
+- (new) A broken-off fin needs a jagged stub plate on the fuselage where it stood (`B29.stub`, shown with `finDown`).
+- (new) A launch read as a tub from straight astern; turn it to a three-quarter view so its bow and cabin show.
+- (new) Look at `sed`/Python edits that put a comment in the middle of a line: in fix 9 a comment again swallowed a `found(...)` call after it.
+
 **Yerkes review 1 (Dec 11: 24 faults)**
 - (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
 - (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.
