@@ -30,11 +30,11 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
   // a clear summer day in the notch
-  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.54, 0.53, 0.58], lift: [0.065, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
+  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.6, 0.59, 0.64], lift: [0.13, 0.13, 0.15], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
   // May 2003: two days of cloud, the mountain lost in it
   grey: { ...D, fogNear: 60, fogFar: 760, lit: [1.0, 1.0, 1.0], shade: [0.62, 0.63, 0.66], lift: [0.08, 0.08, 0.09], charTint: [1.0, 1.0, 1.0], sideTint: [0.94, 0.94, 0.96], hemiI: 1.05, sunI: 0.35, sunCol: "#e8ecf0", sky: "#b4babe", ground: "#6a6a60", fog: "#b8bec2" },
   // Saturday morning, May 3, 2003: the cloud lifting, a pale cool light
-  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.58, 0.59, 0.64], lift: [0.07, 0.07, 0.085], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 0.9, sunI: 1.2, sunCol: "#f4f0e6", sky: "#b4c6d6", ground: "#6a6a5a", fog: "#ccd4da" },
+  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.62, 0.63, 0.68], lift: [0.13, 0.13, 0.15], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 0.9, sunI: 1.2, sunCol: "#f4f0e6", sky: "#b4c6d6", ground: "#6a6a5a", fog: "#ccd4da" },
   // the chamber (1945)
   room: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.0], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#e0d8c4", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -51,24 +51,31 @@ export const OUT: Record<string, Who> = {
   surv1: who({ jacket: "#6a4a30", pants: "#c8b890", boots: "#2a1e18", hat: "broad", cap: "#2e2a26", band: "#4a3a2a", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#eec4a0", hair: "#5a3e28", shirt: "#e8e0cc", tie: "#e8e0cc" } as Outfit, 7001, "surv1"),
   surv2: who({ jacket: "#4a5a6a", pants: "#b8ac90", boots: "#2a1e18", hat: "broad", cap: "#3a3028", band: "#2a2420", hatLevel: true, browUnderBrim: true, buttons: "#c8a050", skin: "#f0caa4", hair: "#8a6a44", moustache: "#8a6a44", shirt: "#ece6d6", tie: "#ece6d6" } as Outfit, 7002, "surv2"),
   // 1916: Edward Geddes, the quarry superintendent: a flat grey cap, a dark waistcoat over white shirtsleeves, a brown moustache
-  geddes: who({ jacket: "#3a3430", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#6a6a6e", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#c8a050", shirt: "#f2eee4", sleeve: "#f2eee4", tie: "#2a2a30" } as Outfit, 7011, "geddes"),
+  geddes: who({ jacket: "#3a3430", pants: "#4a4440", boots: "#2a1e18", hat: "cap", cap: "#6a6a6e", skin: "#eec4a0", hair: "#4a3424", moustache: "#5a3a24", buttons: "#c8a050", shirt: "#f2eee4", sleeve: "#6a7a8a", tie: "#2a2a30" } as Outfit, 7011, "geddes"),
   // 1945: two lawmakers in suits (a navy double-breasted suit; a brown suit, glasses)
   law1: who(H({ jacket: "#22304a", pants: "#22304a", boots: "#141418", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", buttons: "#c8b080", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#8a2a2a" }) as Outfit, 7021, "law1"),
   law2: who(H({ jacket: "#5a4434", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#4a3424", browCol: "#3a2a1e", buttons: "#c8b080", skin: "#f0caa4", shirt: "#f4f4f0", tie: "#2a4a6a", glasses: true }) as Outfit, 7022, "law2"),
   // Niels Nielsen (caretaker from 1965): a yellow hard hat, a red plaid work shirt, work trousers, a grey moustache
   niels: who({ jacket: "#b03a2a", pants: "#4a4a52", boots: "#3a2a1e", hat: "hardhat", cap: "#e8c030", skin: "#eec0a0", hair: "#8e8a86", moustache: "#8e8a86", buttons: "#b03a2a", plaid: "#5a1a14", shirt: "#b03a2a", sleeve: "#b03a2a", browLow: true, browUnderBrim: true } as Outfit, 7031, "niels"),
   // David Nielsen, his son: a white hard hat, a blue work shirt, brown hair, clean-shaven
-  david: who({ jacket: "#3a5a8a", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#3a5a8a", shirt: "#3a5a8a", sleeve: "#3a5a8a", browLow: true, browUnderBrim: true } as Outfit, 7032, "david"),
-  // David in 2003, at the lake: the same face, a dark green jacket, bare-headed
-  david03: who(H({ jacket: "#2e4a3a", pants: "#3a3a44", boots: "#3a2a1e", hat: "hair", hair: "#5a3e28", browCol: "#4a2e1e", skin: "#f0c8a4", buttons: "#2e4a3a", shirt: "#d8d4c8" }) as Outfit, 7032, "david03"),
+  david: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david"),
+  // David in 2003, at the lake: the same man in the same brown work jacket and white hard hat (one costume per character)
+  david03: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david03"),
   // the volunteer crew: an orange cap and a grey T-shirt; a tan bucket hat and an olive shirt
   crew1: who({ jacket: "#8a8c90", pants: "#3a4a6a", boots: "#3a2a1e", hat: "cap", cap: "#d8702a", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a8c90", shirt: "#8a8c90", sleeve: "#8a8c90" } as Outfit, 7041, "crew1"),
   crew2: who({ jacket: "#6a7040", pants: "#5a4e3e", boots: "#3a2a1e", hat: "cap", cap: "#c8b080", skin: "#e8bc96", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#6a7040", shirt: "#6a7040", sleeve: "#6a7040" } as Outfit, 7042, "crew2"),
   // the state park trail crew, May 3, 2003: forest-green park shirts, tan trousers, orange hard hats
   trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#f0caa4", hair: "#4a3424", buttons: "#2e5a3a", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
-  trail2: who({ jacket: "#2a5436", pants: "#9a8a62", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#e2b48e", hair: "#2a2018", moustache: "#2a2018", buttons: "#2a5436", shirt: "#2a5436", sleeve: "#2a5436", browLow: true, browUnderBrim: true } as Outfit, 7052, "trail2"),
+  // the second trail-crew member: a tan park shirt, a dark green cap, no moustache (contact review 1: the two read as twins)
+  trail2: who({ jacket: "#b8a070", pants: "#4a4a3a", boots: "#3a2a1e", hat: "cap", cap: "#2e4a2e", skin: "#c8946a", hair: "#2a2018", buttons: "#8a7448", shirt: "#b8a070", sleeve: "#b8a070", browLow: true, browUnderBrim: true } as Outfit, 7053, "trail2"),
+  // 2003: the state's people who chose not to rebuild (a grey suit and red tie; a camel jacket and glasses; a green cardigan)
+  off1: who(H({ jacket: "#4a4c52", pants: "#4a4c52", boots: "#141418", hat: "hair", hair: "#b8b4ae", browCol: "#8a8680", buttons: "#2a2a2e", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#a82a2a" }) as Outfit, 7081, "off1"),
+  off2: who(H({ jacket: "#a8865a", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", buttons: "#6a5030", skin: "#d8a47e", shirt: "#e8e4d8", tie: "#2a3a5a", glasses: true }) as Outfit, 7082, "off2"),
+  off3: who(H({ jacket: "#3e6a4a", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#2a4a32", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
+  // a hiker on the cliff top, the size cue for the face (a look nobody else wears: a purple jacket, a teal cap)
+  hiker: who({ jacket: "#6a3a7a", pants: "#3a3a44", boots: "#3a2a1e", hat: "cap", cap: "#2a7a8a", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#6a3a7a", shirt: "#6a3a7a", sleeve: "#6a3a7a" } as Outfit, 7091, "hiker"),
   // a boy in 2000 with the new quarter: a yellow jacket, bare-headed
-  boy: who(H({ jacket: "#e0b030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#7a5434", browCol: "#5a3a24", buttons: "#e0b030", skin: "#f2cca8", build: "kid", shirt: "#f2eee4" }) as Outfit, 7061, "boy"),
+  boy: who(H({ jacket: "#3a8a5a", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#7a5434", browCol: "#5a3a24", buttons: "#3a8a5a", skin: "#f2cca8", build: "kid", shirt: "#3a8a5a", sleeve: "#3a8a5a" }) as Outfit, 7061, "boy"),
   // a visitor at Profile Plaza today (the end card's figure): a straw hat, an orange shirt, khaki trousers
   visitor: who({ jacket: "#e07a30", pants: "#b8a47a", boots: "#4a3a2a", hat: "broad", cap: "#e0c890", band: "#8a5a2a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#3a2a1e", buttons: "#e07a30", shirt: "#e07a30", sleeve: "#e07a30" } as Outfit, 7071, "visitor"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
@@ -102,7 +109,7 @@ export class OmWorld {
   private notch: NotchSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
   private grips: THREE.Mesh[] = [];
-  private cable: RopeLine; private hoist: THREE.Group; private tools: Record<string, THREE.Group> = {};
+  private cable: RopeLine; private coin!: THREE.Mesh; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private tools: Record<string, THREE.Group> = {};
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -117,7 +124,9 @@ export class OmWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.notch = buildNotch(); this.room = buildRoom();
     R.add(this.notch.group, this.room.group);
-    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
+    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }), sk = new THREE.MeshBasicMaterial({ color: "#e8b894" });
+      for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2), f2 = new THREE.Mesh(new THREE.CircleGeometry(0.74, 20), sk); f2.position.z = 0.02; f2.renderOrder = 4; m.add(f2);
+        m.visible = false; m.layers.set(NOINK); f2.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
     const tx: Record<CardKind, () => THREE.Texture> = { emblem: emblemTex, coin: coinTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
     // the caretaker's steel cable (a smooth line through the story's points, ending in the harness knot) and the grip hoist
@@ -126,8 +135,29 @@ export class OmWorld {
     { const g = new THREE.Group(), st = M("omHoist", "#d8a020"), dk = M("omHoistD", "#2a2a2c");
       g.add(new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.26, 0.22).translate(0, 0.16, 0), st)); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.04, 0.34).translate(0, 0.02, 0), dk));
       g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.75, 6).rotateZ(-0.5).translate(0.32, 0.55, 0), dk));
-      for (const sx of [-1, 1]) g.add(new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 6, 10).translate(sx * 0.4, 0.06, 0), dk));
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.3, 16).rotateX(Math.PI / 2).translate(-0.2, 0.42, 0), M("omHoistC", "#6a6c70")));
+      for (const sz of [-1, 1]) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 16).rotateX(Math.PI / 2).translate(-0.2, 0.42, sz * 0.16), st));
       g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.hoist = g; }
+    // the quarter as a real coin (a thin disc, the reverse on top, a reeded silver edge) for the inserts where it lies on something
+    { const top = new THREE.MeshLambertMaterial({ map: coinTex() }), edge = M("omCoinEdge", "#a8aaae");
+      this.coin = new THREE.Mesh(new THREE.CylinderGeometry(0.01213, 0.01213, 0.00175, 48), [edge, top, edge]); this.coin.visible = false; this.coin.layers.set(NOINK); R.add(this.coin); }
+    // the bosun's chair: a plank seat, two ropes from its ends up to a steel ring well above the head, the cable on the ring
+    { this.plank = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.2), M("omPlank", "#9a7046")); this.plank.visible = false; this.plank.layers.set(NOINK); R.add(this.plank);
+      this.ropes = [new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011), new RopeLine(R, M("omChairRope", "#c8b080"), 16, 0.011)];
+      this.ring = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 8, 16), M("omRing", "#8a8c90")); this.ring.visible = false; this.ring.layers.set(NOINK); R.add(this.ring); }
+    // the chamber's flags (1945): the Stars and Stripes and the state's blue flag on poles either side of the clerk's desk
+    { const flagTex = (us: boolean) => { const c = document.createElement("canvas"); c.width = 380; c.height = 240; const g = c.getContext("2d")!;
+        if (us) { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f0e6" : "#b8282e"; g.fillRect(0, (k * 240) / 13, 380, 240 / 13 + 1); } g.fillStyle = "#2a3a6a"; g.fillRect(0, 0, 160, 130);
+          g.fillStyle = "#f4f0e6"; for (let r = 0; r < 5; r++) for (let q = 0; q < 6; q++) { g.beginPath(); g.arc(14 + q * 26 + (r % 2) * 13, 14 + r * 25, 4, 0, 6.283); g.fill(); } }
+        else { g.fillStyle = "#2a3a7a"; g.fillRect(0, 0, 380, 240); g.strokeStyle = "#e8c040"; g.lineWidth = 10; g.beginPath(); g.arc(190, 120, 70, 0, 6.283); g.stroke(); g.fillStyle = "#e8c040"; g.beginPath(); g.arc(190, 120, 40, 0, 6.283); g.fill(); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+      const fg = new THREE.Group(), pole = M("omPole", "#5a3a22"), gold = M("omFinial", "#d8aa48");
+      [[-1.3, true], [1.3, false]].forEach(([dx, us]) => { const x = SET.room[0] + (dx as number), z = 3.55;
+        fg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.6, 8).translate(x, 1.3, z), pole)); fg.add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8).translate(x, 2.64, z), gold));
+        fg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.08, 14).translate(x, 0.04, z), pole));
+        const geo = new THREE.PlaneGeometry(0.95, 0.6, 12, 2), pp = geo.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = pp.getX(i) + 0.475; pp.setZ(i, 0.06 * Math.sin(u * 7)); pp.setY(i, pp.getY(i) - 0.35 * u * u); }
+        geo.computeVertexNormals(); const fl = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: flagTex(us as boolean), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(x - (dx as number > 0 ? 0.5 : -0.5) * -1, 2.2, z - 0.02); fl.scale.x = dx as number > 0 ? -1 : 1; fg.add(fl); });
+      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
     const tool = (name: string, parts: THREE.Mesh[]) => { const g = new THREE.Group(); parts.forEach((p) => g.add(p)); g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.tools[name] = g; };
@@ -138,6 +168,9 @@ export class OmWorld {
     tool("wand", [new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 6).translate(0, 0.25, 0), dark), new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.012, 0.07, 8).translate(0, 0.58, 0), brass)]);
     tool("broom", [new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.3, 8).translate(0, 0.15, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.06).translate(0, -0.55, 0), M("omBristle", "#c8a050"))]);
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
+    tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
+    tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
+    tool("mist", [Object.assign(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.9, 20, 1, true).rotateX(Math.PI).translate(0, 0.45, 0), new THREE.MeshBasicMaterial({ color: "#f2f6f8", transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide })), { renderOrder: 5 })]);
     tool("tank", [new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.36, 14).translate(0, 0.18, 0), M("omTank", "#d84a2a")), new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8).translate(0, 0.42, 0), dark)]);
   }
 
@@ -172,7 +205,11 @@ export class OmWorld {
     if (set === "notch") { const N = this.notch;
       N.skies.summer.visible = light !== "grey"; N.skies.grey.visible = light === "grey";
       const gone = st.face === "gone"; N.ledges.visible = !gone; N.rodsOn.visible = !gone && st.face !== "bare"; N.rodsGone.visible = gone; N.scar.visible = gone;
-      N.rodsOn.traverse((o) => { if (o.name === "later") o.visible = st.face !== "1916"; });
+      // the rods' hardware (anchors, rods, turnbuckles; "later": the cables) can be left out of a shot where a person works on
+      // the forehead (contact review 1: rods ran through legs); the crack, the epoxy and the moss stay
+      const hw = st.rods !== false;
+      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : o.name === "moss" ? st.face !== "1916" || true : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }
@@ -189,6 +226,10 @@ export class OmWorld {
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s); }
     this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(st.gripR ?? 0.026); });
     this.cable.set(st.cable, cam, false);
+    this.coin.visible = !!st.coin; if (st.coin) { this.coin.position.set(...st.coin.p); this.coin.rotation.set(st.coin.rx ?? 0, st.coin.ry ?? 0, 0); }
+    { const c = st.chair; this.plank.visible = this.ring.visible = !!c; this.ropes[0].set(c ? [c.a, c.ring] : null, cam, false); this.ropes[1].set(c ? [c.b, c.ring] : null, cam, false);
+      if (c) { this.plank.position.set((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2 - 0.02, (c.a[2] + c.b[2]) / 2); this.plank.rotation.set(0, Math.atan2(-(c.b[2] - c.a[2]), c.b[0] - c.a[0]), 0);
+        this.ring.position.set(...c.ring); this.ring.quaternion.copy(cam.quaternion); } }
     this.hoist.visible = !!st.hoist; if (st.hoist) { this.hoist.position.set(...st.hoist.p); this.hoist.rotation.set(0, st.hoist.yaw, 0); }
     for (const [k, g] of Object.entries(this.tools)) { const t = (st.tools ?? []).find((x) => x.kind === k); g.visible = !!t; if (t) { g.position.set(...t.p); g.quaternion.setFromUnitVectors(V(0, 1, 0), V(...t.dir).normalize()); } }
     // ---- cast ----
