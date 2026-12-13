@@ -89,7 +89,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private foreBare!: THREE.Material; private foreCrust!: THREE.Material;
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private glow!: THREE.Sprite; private foreBare!: THREE.Material; private foreCrust!: THREE.Material; private foreDeep!: THREE.Material; private foreLake!: THREE.Material;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -111,11 +111,17 @@ export class LmWorld {
       this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { m.material = (m.material as THREE.Material).transparent ? new THREE.MeshBasicMaterial({ visible: false }) : mm; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
       this.mirror.g.visible = false; this.lake.group.add(this.mirror.g); }
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
+    // the sun's glare blazing off the water ahead of the nose (Lake Mead fix 10: "with the glare, they couldn't tell where the water
+    // was" showed clear sky and a sharp shore through the glazing): a big soft white bloom, drawn after the cabin's frame
+    { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; const gr = g.createRadialGradient(128, 128, 4, 128, 128, 128);
+      gr.addColorStop(0, "rgba(255,255,250,1)"); gr.addColorStop(0.35, "rgba(255,252,236,0.95)"); gr.addColorStop(0.7, "rgba(255,248,225,0.5)"); gr.addColorStop(1, "rgba(255,248,225,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); this.glow.layers.set(NOINK); this.glow.visible = false; this.lake.group.add(this.glow); }
     // the wreck on the bed: its belly on the silt, nose toward +z
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
     this.deep.group.add(this.wreck.g);
     // foreground rocks (Lake Mead fix 6, dead ground): a low mound of stones near the lens, placed per shot (st.fore)
-    { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b0a488", emissive: "#2e2a20", flatShading: true }); /* (Lake Mead fix 9: smooth pale unlinked stones drew as flat see-through green blotches in the deep) faceted, darker, inked like the bed's small stones */ this.foreCrust = fm;
+    { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b0a488", emissive: "#2e2a20", flatShading: true }); /* (Lake Mead fix 9: smooth pale unlinked stones drew as flat see-through green blotches in the deep) faceted, darker, inked like the bed's small stones */ this.foreCrust = fm; this.foreLake = new THREE.MeshLambertMaterial({ color: "#d8bc98", emissive: "#5a4430", flatShading: true }); /* (Lake Mead fix 10: the end card's stones drew near-black on the sand) */ this.foreDeep = new THREE.MeshLambertMaterial({ color: "#d4c8aa", emissive: "#5a5242", map: musselTex() }); /* (Lake Mead fix 10: the deep's inked stones still read as flat see-through green discs) textured like the shallows' stones, darker, no ink */
       for (let i = 0; i < 10; i++) { const g = rockGeo(1, 7100 + i * 13, 1, 0.55).toNonIndexed(); g.deleteAttribute("normal"); const g2 = new THREE.IcosahedronGeometry(1, 3); { const pa = g2.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.82 + 0.18 * Math.sin(x * 3.1 + i) * Math.sin(z * 2.7 + 2 * i) + 0.1 * Math.sin(y * 4 + i); pa.setXYZ(k, x * n * (1 + 0.25 * Math.sin(i)), y * n * 0.6, z * n); } g2.computeVertexNormals(); } void g; const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true; R.add(m); this.fore.push(m); } }
   }
 
@@ -206,15 +212,16 @@ export class LmWorld {
       this.loose.forEach((e, i) => { const q = st.loose?.[i]; e.g.visible = !!q; if (q) { e.g.position.set(...q.p); e.g.rotation.set(q.r[0], q.r[1], q.r[2]); } });
       K.spray.forEach((m, i) => { const sp = st.spray?.[i]; m.visible = !!sp && sp.k > 0 && sp.k < 1; if (sp && m.visible) { const k = sp.k, rise = Math.sin(Math.min(1, k * 1.6) * Math.PI * 0.5), fall = 1 - Math.max(0, (k - 0.55) / 0.45);
           m.position.set(sp.p[0], lvl - 0.2, sp.p[2]); m.rotation.set(0, sp.yaw, 0); m.scale.set(sp.r * (0.4 + 0.8 * k), sp.h * rise * (0.4 + 0.6 * fall), sp.r * (0.4 + 0.8 * k)); (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * fall; } });
+      this.glow.visible = !!st.glow; if (st.glow) { this.glow.position.set(...st.glow.p); this.glow.scale.setScalar(st.glow.r); }
       // the rafts and the boats
       K.rafts.forEach((r, i) => { const q = st.rafts?.[i]; r.visible = !!q; if (q) { r.position.set(...q.p); r.rotation.set(0, q.yaw, 0); } });
       K.launch.visible = !!st.launch; if (st.launch) { K.launch.position.set(...st.launch.p); K.launch.rotation.set(0, st.launch.yaw, 0); }
-      K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
+      K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); } K.sonar.traverse((o) => { if (o.name === "towfish") o.visible = !st.noFish; }); /* (Lake Mead fix 10: in the close picture the towfish was cut by two edges) */
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide && !st.noConsole; K.cabin.traverse((o) => { if (o.name === "bulkhead" || o.name === "seatback" || o.name === "navbox") o.visible = !st.noConsole; }); K.stool.visible = false; /* (Lake Mead fix 7) noConsole: the glare's over-the-shoulder camera stands behind the bulkhead and the seat backs */ // a dark block in the pilots' foreground otherwise
     }
-    this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : this.foreBare; m.layers.set(st.wreck?.skin === "mussel" ? NOINK : 0); if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
+    this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : st.wreck ? this.foreDeep : set === "lake" ? this.foreLake : this.foreBare; m.layers.set(st.wreck ? NOINK : 0); if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
@@ -257,7 +264,7 @@ export class LmWorld {
         const hk = hr || hl ? [hr, hl].flat().map((x) => (x ?? 9).toFixed(2)).join(",") : "";
         const eb = q.eyes ?? bl, kkey = `F|${q.sling ? "SL|" : ""}${q.bandage ? "BD" + q.bandage + "|" : ""}${w.key}|${q.expr}|${q.look ?? 0}|${(q.headTilt ?? 0).toFixed(2)}|${q.facing ?? 0}|${eb}|${q.wave ?? "-"}|${hk}|${q.march === undefined ? "" : Math.round(q.march * 12)}|${lt.toFixed(2)}|${q.mode ?? ""}|${back ? "B" : ""}|${(q.lean ?? 0).toFixed(1)}`;
         const hands = hr || hl ? { r: hr ? [300 + hr[0] / SUc, 975 - hr[1] / SUc] as [number, number] : undefined, l: hl ? [300 + hl[0] / SUc, 975 - hl[1] / SUc] as [number, number] : undefined } : undefined;
-        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, bandage: q.bandage }));
+        act.r = this.pool.req(kkey, cw, ch, kk, (p: Pen) => bodyFront(p, w.o, { mode: q.mode ?? (q.march === undefined ? "stand" : "march"), phase: q.march === undefined ? undefined : Math.round(q.march * 12) / 12, expr: q.expr, look: q.look ?? 0, headTilt: q.headTilt ?? 0, facing: q.facing ?? 0, blink: eb, wave: hands ? undefined : q.wave, hands, light: lt, seed: w.seed, back, tilt: q.lean ?? 0, armSling: q.sling, slingHand: !!q.sling, bandage: q.bandage }));
       }
       act.mesh.visible = true;
       act.mesh.position.set(...q.p);
