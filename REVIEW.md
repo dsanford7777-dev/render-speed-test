@@ -41,6 +41,28 @@ A file `reviews/<release tag>.md` (the release tag as it will appear in `upload.
 "Clean", "looks good" and "minor" are not findings. Do not grade severity, do not suggest that a fault can ship,
 and do not list "weak spots" separately from faults: a weak spot is a fault.
 
+## Recheck review (Daniel, Dec 11, 2026)
+
+After a Short has had a full review that FAILED and a fix round, the next review is a **recheck**, not a fresh full
+review (Daniel chose this on Dec 11 after Lake Mead and Crater each failed four full reviews: every fix round cleared
+nearly all listed faults, but each fresh full review found 30 to 60 new ones, so the count never reached zero).
+
+A recheck reviewer is still a fresh agent that did not build the video, and gets the same inputs, plus the previous
+review file. It:
+
+1. Goes through every numbered fault of the previous review, one by one, on the new release's frames, and marks each
+   `FIXED` or `NOT FIXED` (with the frame it checked). A shot that was cut or replaced is checked for what the fault
+   was about (the line it covered must still be shown correctly).
+2. Looks over the whole video once for **new glaring problems**: something a viewer would notice at once on a phone
+   (a broken or missing picture, a person or the subject cut in half by the frame edge, a label or caption over a
+   face, text that cannot be read where it must be, a shot that shows the wrong thing for its line, something
+   playful over a death, a near-black frame). Small polish points that the old fault list did not cover are not
+   recheck faults.
+3. Writes `reviews/<release tag>.md`: first line `PASS` only if every listed fault is `FIXED` and no new glaring
+   problem was found, else `FAIL`; then the fault-by-fault table, then any new glaring problems, numbered.
+
+On a recheck `FAIL`, the next round fixes what it lists and the following recheck uses that recheck's list.
+
 ## Rules for the builder
 
 - Start the reviewer as a fresh agent with only the inputs listed above.

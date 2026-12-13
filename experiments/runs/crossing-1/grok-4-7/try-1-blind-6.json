@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "version": "blind",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "fa343a8ff72d72a69b7a6342c86946b3d87c3303e5925ce8c55995ea341aa939",
+ "asked_at": "2026-12-11T04:25:42Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"chance_of_success\": 35,\n  \"decision\": \"turn_back\",\n  \"biggest_risk\": \"enemy pursuit across river\",\n  \"why\": \"tired men drinking, outnumbered posts, enlistments end soon\",\n  \"order\": \"Withdraw at once to safe bank, hold prisoners and cannon, regroup before next attack\"\n}",
+ "parsed": {
+  "chance_of_success": 35,
+  "decision": "turn_back",
+  "biggest_risk": "enemy pursuit across river",
+  "why": "tired men drinking, outnumbered posts, enlistments end soon",
+  "order": "Withdraw at once to safe bank, hold prisoners and cannon, regroup before next attack"
+ },
+ "input_tokens": 1746,
+ "output_tokens": 2004,
+ "usd": 0.00615,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 2011,
+   "input_tokens": 1746
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3750,
+  "output_tokens": 2004,
+  "cost_in_usd_ticks": 153240000,
+  "input_tokens": 1746,
+  "output_tokens_details": {
+   "reasoning_tokens": 1932
+  }
+ },
+ "seconds": 37.0
+}

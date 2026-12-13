@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "485b37f1caef290b43dd8c2a8ca7a21ebf9449ecbc10efe0d65c508a5892b40f",
+ "asked_at": "2026-12-11T04:33:27Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"turn_back\",\n  \"chance_of_success\": 20,\n  \"why\": \"Our other columns failed to cross, leaving us outnumbered between alerted enemy posts with exhausted, drinking men. Securing 900 prisoners and six cannon across the river preserves a vital victory without risking total destruction.\",\n  \"biggest_risk\": \"Recrossing the ice-choked Delaware with 900 prisoners and captured cannon before alerted enemy reinforcements strike our rear.\",\n  \"order\": \"Secure the prisoners and captured cannon, stop the men from drinking, and march immediately for McConkey's Ferry to recross the Delaware.\"\n}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 20,
+  "why": "Our other columns failed to cross, leaving us outnumbered between alerted enemy posts with exhausted, drinking men. Securing 900 prisoners and six cannon across the river preserves a vital victory without risking total destruction.",
+  "biggest_risk": "Recrossing the ice-choked Delaware with 900 prisoners and captured cannon before alerted enemy reinforcements strike our rear.",
+  "order": "Secure the prisoners and captured cannon, stop the men from drinking, and march immediately for McConkey's Ferry to recross the Delaware."
+ },
+ "input_tokens": 1593,
+ "output_tokens": 736,
+ "usd": 0.00315,
+ "raw_usage": {
+  "completion_tokens": 736,
+  "completion_tokens_details": {
+   "reasoning_tokens": 593
+  },
+  "prompt_tokens": 1593,
+  "total_tokens": 2329
+ },
+ "seconds": 18.7
+}

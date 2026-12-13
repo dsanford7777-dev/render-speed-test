@@ -1,0 +1,19 @@
+{{CFB standings start|2023 Pac-12 Conference football standings|2023 Pac-12 Conference football season}}
+{{CFB standings entry|No. 2 [[2023 Washington Huskies football team|Washington]]|champ-participant=yes|conf-champ=yes|playoff-participant=yes|9|0|14|1}}
+{{CFB standings entry|No. 6 [[2023 Oregon Ducks football team|Oregon]]|champ-participant=yes|8|1|12|2}}
+{{CFB standings entry|No. 11 [[2023 Arizona Wildcats football team|Arizona]]|7|2|10|3}}
+{{CFB standings entry|[[2023 Oregon State Beavers football team|Oregon State]]|5|4|8|5}}
+{{CFB standings entry|[[2023 Utah Utes football team|Utah]]|5|4|8|5}}
+{{CFB standings entry|[[2023 USC Trojans football team|USC]]|5|4|8|5}}
+{{CFB standings entry|[[2023 California Golden Bears football team|California]]|4|5|6|7}}
+{{CFB standings entry|[[2023 UCLA Bruins football team|UCLA]]|4|5|8|5}}
+{{CFB standings entry|[[2023 Washington State Cougars football team|Washington State]]|2|7|5|7}}
+{{CFB standings entry|[[2023 Stanford Cardinal football team|Stanford]]|2|7|3|9}}
+{{CFB standings entry|[[2023 Arizona State Sun Devils football team|Arizona State]]* |2|7|3|9}}
+{{CFB standings entry|[[2023 Colorado Buffaloes football team|Colorado]]|1|8|4|8}}
+{{CFB standings end|conf-title-game=[[Pac-12 Football Championship Game|Championship]]: [[2023 Pac-12 Football Championship Game|'''Washington 34''', Oregon 31]]|CFP-participant=yes|conf-champ=yes|champ-participant=yes|special-note=* – Ineligible for postseason play due to self-imposed ban for 2020 recruiting violations|poll=[[2023 NCAA Division I FBS football rankings#AP Poll|AP Poll]]
+}}<noinclude>
+[[Category:2023 NCAA Division I FBS standings templates|Pac-12 Conference]]
+[[Category:Pac-12 Conference football standings templates]]
+[[Category:2023 Pac-12 Conference football season|τ]]
+</noinclude>

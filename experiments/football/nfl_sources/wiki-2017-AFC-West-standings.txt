@@ -1,0 +1,77 @@
+<!-- Make sure all teams are updated after each game; do not just update your favorite team if they play in the division on a particular week. -->
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+! colspan="10" style="background-color:#fcc; vertical-align:middle;" | [[AFC West]]
+|-
+!width="150"| {{navbar|2017 AFC West standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="35"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| <sup>(4)</sup> [[2017 Kansas City Chiefs season|Kansas City Chiefs]]
+| 10
+| 6
+| 0
+| {{winpct|10|6|0}}
+| 5–1
+| 8–4
+| 415
+| 339
+| W4
+|-
+| [[2017 Los Angeles Chargers season|Los Angeles Chargers]]
+| 9
+| 7
+| 0
+| {{winpct|9|7|0}}
+| 3–3
+| 6–6
+| 355
+| 272
+| W2
+|-
+| [[2017 Oakland Raiders season|Oakland Raiders]]
+| 6
+| 10
+| 0
+| {{winpct|6|10|0}}
+| 2–4
+| 5–7
+| 301
+| 373
+| L4
+|-
+| [[2017 Denver Broncos season|Denver Broncos]]
+| 5
+| 11
+| 0
+| {{winpct|5|11|0}}
+| 2–4
+| 4–8
+| 289
+| 382
+| L2
+|}<noinclude>
+
+{{colorbox|#ccffcc|<sup>(#)</sup>}} Clinched indicated seed in conference playoffs
+
+==See also==
+* [[Template:2017 AFC North standings]]
+* [[Template:2017 AFC South standings]]
+* [[Template:2017 AFC East standings]]
+* [[Template:2017 NFC North standings]]
+* [[Template:2017 NFC South standings]]
+* [[Template:2017 NFC East standings]]
+* [[Template:2017 NFC West standings]]
+* [[Template:2017 AFC standings]]
+* [[Template:2017 NFC standings]]
+
+[[Category:AFC West standings templates]]
+[[Category:2017 NFL standings templates]]
+</noinclude>

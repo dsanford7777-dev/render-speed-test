@@ -1,0 +1,70 @@
+INFOBOX
+election_name = 2026 United Kingdom local elections
+type = parliamentary
+country = United Kingdom
+election_date = 7 May 2026
+previous_election = 2025 United Kingdom local elections
+previous_year = 2025
+next_election = 2027 United Kingdom local elections
+next_year = 2027
+1blank = Projected vote share
+2blank = Councillors
+3blank = Councils
+4blank = Councillors ±
+5blank = Councils ±
+6blank = Mayors
+7blank = Mayors ±
+seats_for_election = 5,066 council seats in England; 136 unitary, metropolitan, county, district and London councils in England; 6 directly elected mayors in England; 2 council by-elections in Wales
+County councils
+}}
+{{{!}} align = center colspan="3" style="text-align:center" - style="padding-right:5px" style="padding-right:5px" - style="padding-right:5px" style="padding-right:5px" }
+leader1 = Nigel Farage
+party1 = Reform UK
+leader_since1 = 3 June 2024
+seats_before1 = 986 seats 78 up for election
+1data1 = 26% 4 pp
+2data1 = 1,454
+3data1 = 14
+4data1 = 1,452
+5data1 = 14
+leader2 = Keir Starmer
+party2 = Labour Party (UK)
+leader_since2 = 4 April 2020
+seats_before2 = 5,830 seats 2,196 up for election
+1data2 = 17% 3 pp
+2data2 = 1,068
+3data2 = 28
+4data2 = 1,498
+5data2 = 38
+leader3 = Ed Davey
+party3 = Liberal Democrats (UK)
+leader_since3 = 27 August 2020
+seats_before3 = 3,180 seats 663 up for election
+1data3 = 16% 1 pp
+2data3 = 844
+3data3 = 15
+4data3 = 155
+5data3 = 1
+leader4 = Kemi Badenoch
+party4 = Conservative Party (UK)
+leader_since4 = 2 November 2024
+seats_before4 = 4,180 seats 1,134 up for election
+1data4 = 17% 2 pp
+2data4 = 801
+3data4 = 9
+4data4 = 563
+5data4 = 6
+leader5 = Zack Polanski
+party5 = Green Party of England and Wales
+leader_since5 = 2 September 2025
+seats_before5 = 914 seats 170 up for election
+1data5 = 18% 7 pp
+2data5 = 587
+3data5 = 5
+4data5 = 441
+5data5 = 5
+
+LEAD
+Local elections in the United Kingdom were held on 7 May 2026 for 5,066 English councillors for 136 English local authorities (all 32 London borough councils, 32 metropolitan boroughs, 18 unitary authorities, 6 county councils, 48 district councils) and six directly elected local authority mayors. Most of these seats in England were last up for election in 2022. Some of these elections were postponed from 2025.
+No local elections were held in the rest of the United Kingdom, other than two by-elections in Wales. The 2026 Scottish Parliament election and 2026 Senedd election were held the same day. The results were a success for both Reform UK and the Green Party (which had the largest increase in vote share), although Reform's vote share dropped since the previous election and the Greens underperformed opinion polls while Labour overperformed prior seat projections, and the vote projections showed a slight recovery for the Conservative Party. The Labour Party continued their collapse in vote share, with little change for the Liberal Democrats. The elections resulted in Reform UK gaining 1,453 councillors, while the Green Party won 587 seats, its highest number of councillors at the time.
+Polling expert John Curtice noted that these results further confirmed the fragmentation of the United Kingdom's politics, as none of the political parties had the significant backing of the public; according to Sky News and the BBC, Reform UK won 26% to 27% of the vote, while most of the other major parties hovered around 20% to 16% of the vote. Reform UK did well in areas with high Brexit support. Labour lost 1,498 councillors and lost control of 38 councils, triggering an internal leadership crisis that culminated in Keir Starmer announcing his resignation as Prime Minister.

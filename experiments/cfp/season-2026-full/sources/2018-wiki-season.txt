@@ -1,0 +1,1742 @@
+{{Short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=December 2025}}
+{{Infobox NCAA Division I FBS season
+| year = 2018
+| image = File:Ohio_State_University_Honors_Military_Personnel_for_Veterans_Day.jpg
+| image_caption = An Ohio State and Nebraska football player shake hands after the coin toss at the Ohio State football game on November 3, 2018, in Columbus, Ohio.
+| number_of_teams = 129 + 1 transitional
+| preseason_ap = [[2018 Alabama Crimson Tide football team|Alabama]]
+| regular_season = August 25, 2018 – December 8, 2018
+| number_of_bowls = 40
+| bowl_start = December 15, 2018
+| bowl_end = January 7, 2019
+| championship_system = [[College Football Playoff]]
+| championship_bowl = [[2019 College Football Playoff National Championship]]
+| championship_location = [[Levi's Stadium]]<br />[[Santa Clara, California]] 
+| champions = [[2018 Clemson Tigers football team|Clemson]]
+| heisman = [[Kyler Murray]], QB, [[2018 Oklahoma Sooners football team|Oklahoma]]
+| ap_poll = [[2018 Clemson Tigers football team|Clemson]]<ref>{{cite web|url=https://collegefootball.ap.org/poll|title=The AP Top 25 Poll|publisher=The Associated Press}}</ref>
+| coaches_poll = [[2018 Clemson Tigers football team|Clemson]]<ref>{{cite web|url=http://sportspolls.usatoday.com/ncaa/football/polls/coaches-poll/2018/16|title=Amway Coaches Poll|publisher=USA Today}}</ref>
+}}
+
+The '''2018 NCAA Division I FBS football season'''  was the 149th season of college football in the United States organized by the National Collegiate Athletic Association (NCAA) at its highest level of competition, the Football Bowl Subdivision (FBS). The regular season began on August 25, 2018, and ended on December 8, 2018. The postseason began on December 15, and aside from any all-star games that were scheduled, concluded on January 7, 2019, with the [[2019 College Football Playoff National Championship]] at [[Levi's Stadium]] in [[Santa Clara, California|Santa Clara]], [[California]]. The [[2018 Clemson Tigers football team|Clemson Tigers]] won the title game over the [[2018 Alabama Crimson Tide football team|Alabama Crimson Tide]], the school's third national title and second in three years, and also becoming the first team since the [[1897 Penn Quakers football team|1897 Penn Quakers]] to have a perfect 15-0 season.
+
+==Rule changes==
+===Game rules===
+The following rule changes were approved by the NCAA Playing Rules Oversight Panel for the 2018 season:<ref>{{cite news|url=https://www.ncaa.org/about/resources/media-center/news/change-footballs-kickoff-rule-recommended|title=Changes to football's kickoff rule recommended|author=ncaa.org |work=ncaa.org |date=March 2, 2018|access-date=March 3, 2018}}</ref>
+* Allow players to fair catch the ball inside the 25 yard line on a kickoff and be awarded a touchback, placing the ball at the 25 yard line.
+* Offensive players cannot block below the waist more than five yards past the line of scrimmage and, with the exception of interior linemen, all blocks below the waist must be from the front.
+* The play clock will be set to 40 seconds between a touchdown and the PAT or two-point conversion and after a kickoff.
+* Mirroring the NFL rule adopted in the [[2010 NFL season|2010 season]], a 10-second runoff will be applied within the final minute of each half if a replay review overturns the call on the field, and the correct ruling would not have stopped the game clock.  As with any other 10 second runoff, teams can take a time out (if available) to avoid the runoff.
+* Extending the "no leaping" rule on PATs and field goals adopted in the [[2017 NCAA Division I FBS football season|2017 season]] to include the "shield" on a punt.
+* Allowing penalties incurred on successful field goals to be enforced on the ensuing kickoff, which matches the rule for successful extra point attempts.
+* Continuing the experiment of a collaborative instant replay decision making model not confined to the press box.
+
+===Eligibility rules===
+Major changes to [[Redshirt (college sports)|redshirt]] rules in Division I football (both FBS and FCS) took effect from this season forward after having been approved by the NCAA Division I Council on June 13, 2018. Players can now participate in as many as four games in a season while still retaining redshirt status. This new rule does not apply to players who enroll at a school midyear and participate in postseason competition taking place during or before their first academic term at that school.<ref>{{cite press release|url=https://www.ncaa.org/about/resources/media-center/news/di-football-offer-more-participation-opportunities |title=DI football to offer more participation opportunities |publisher=NCAA |date=June 13, 2018 |access-date=July 27, 2018}}</ref>
+
+==Conference realignment==
+
+===Membership changes===
+{| class="wikitable sortable"
+!School
+!Former conference
+!New conference
+|-
+| [[Idaho Vandals football|Idaho Vandals]]
+| [[Sun Belt Conference|Sun Belt]]
+| [[Big Sky Conference|Big Sky (FCS)]]
+|-
+| [[New Mexico State Aggies football|New Mexico State Aggies]]
+| Sun Belt
+| [[NCAA Division I FBS independent schools|FBS independent]]
+|-
+| [[Liberty Flames football|Liberty Flames]]
+| [[Big South Conference|Big South (FCS)]]
+| FBS independent
+|}
+
+New Mexico State left the [[Sun Belt Conference]] following the 2017 season and will compete as an FBS independent. Idaho also left the Sun Belt, dropping its football program from the FBS to [[Football Championship Subdivision|FCS]] level, where it will compete in the [[Big Sky Conference]].
+
+[[Liberty Flames football|Liberty]] began a two-year transition from FCS in [[2017 Liberty Flames football team|2017]]. The Flames will be counted as an FBS independent for scheduling purposes in 2018, but will not be fully bowl-eligible until the 2019 season. However, they may participate in a bowl in 2018 if they have at least six eligible wins and there are not enough bowl-eligible teams to fill all the spots.
+
+==Other headlines==
+* July 13 – Following reports that [[Papa John's Pizza]] founder [[John Schnatter]] had said the [[nigger|"n-word"]] in an internal conference call, which led to his resignation both as company chairman and member of the [[University of Louisville]] board of trustees, university president [[Neeli Bendapudi]] announced that the company's name would be removed from the [[L&N Federal Credit Union Stadium|Cardinal Stadium]] name effective immediately.<ref name=Louisville>{{cite news|url=https://www.espn.com/college-sports/story/_/id/24088014/university-louisville-drops-papa-john-name-stadium |title=Louisville's football stadium now known as Cardinal Stadium |first=Andrea |last=Adelson |website=ESPN.com |date=July 13, 2018 |access-date=July 13, 2018}}</ref>
+* August 1 – [[Ohio State University|Ohio State]] administrators placed head coach [[Urban Meyer]] on paid administrative leave while the school announced it was launching an investigation into claims that Meyer knew of former assistant coach Zach Smith's involvement in a 2015 domestic violence incident against his ex-wife Courtney Smith. Zach Smith had been fired on July 23 after the allegations were made public.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/24258253/ohio-state-buckeyes-places-urban-meyer-administrative-leave |title=Ohio State puts Urban Meyer on administrative leave |website=ESPN.com |date=August 1, 2018 |access-date=August 1, 2018}}</ref>
+** August 22 – Following the investigation, Ohio State announced that Meyer would be suspended for the first three games of the 2018 season. In addition, athletic director [[Gene Smith (athletic director)|Gene Smith]] was suspended from August 31 to September 16.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/24449427/ohio-state-suspends-coach-urban-meyer-ad-gene-smith|title=Ohio State suspends coach Urban Meyer, AD Gene Smith|last=Murphy|first=Dan|date=August 23, 2018|access-date=August 28, 2018|website=ESPN.com}}</ref>
+* August 11 – [[University of Maryland, College Park|Maryland]] placed head coach [[D. J. Durkin]] on paid administrative leave during the school's investigation into the death of player [[Jordan McNair]] from heatstroke following an offseason practice, in addition to allegations of abuse and disparagement by coaches within the program. This announcement came the day after the school had placed two trainers and the team's strength coach on administrative leave.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/24351245/maryland-football-coach-dj-durkin-put-leave-amid-reports-toxic-culture |title=Maryland head coach DJ Durkin placed on administrative leave |first=Adam |last=Rittenberg |website=ESPN.com |date=August 1, 2018 |access-date=August 1, 2018}}</ref>
+** August 14 – Maryland president [[Wallace Loh]] announced that the school "accepts legal and moral responsibility for the mistakes" that led to McNair's death. The university also parted ways with Rick Court, the strength coach widely blamed for establishing the alleged culture of abuse revealed in recent news reports. Court had resigned the previous day, and reached a financial settlement with the university shortly before Loh made his announcement.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/24374654/maryland-terrapins-accept-responsibility-mistakes-made-death-jordan-mcnair |title=Maryland accepts responsibility in death of Jordan McNair, parts with Rick Court |first=Heather |last=Dinich |website=ESPN.com |date=August 14, 2018 |access-date=August 14, 2018}}</ref>
+** October 31 – A day after Durkin was reinstated as head coach after the completion of the school's probe, resulting in widespread outrage among state politicians, students, faculty, and members of McNair's family, Loh fired Durkin. [[Matt Canada]], who had been named the interim head coach following Durkin's original suspension, continued in that role for the remainder of the season.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25137549/maryland-terrapins-football-coach-dj-durkin-fired-one-day-reinstatement |title=Maryland fires football coach DJ Durkin day after his reinstatement |website=ESPN.com |date=October 31, 2018 |access-date=October 31, 2018}}</ref>
+* September 8 – Two of the longest futility streaks of their types in FBS history ended:
+** First, in an afternoon game in [[Kelly/Shorts Stadium|Mount Pleasant, Michigan]], [[2018 Kansas Jayhawks football team|Kansas]] defeated [[2018 Central Michigan Chippewas football team|Central Michigan]] 31–7, ending the longest road losing streak in FBS history at 46 games. The only longer such streak in college football history was the 48-game streak of FCS [[Idaho State Bengals football|Idaho State]], which ended in [[2014 Idaho State Bengals football team|2014]].<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401013049 |title=Kansas routs Central Michigan, snaps 46-game road skid |website=ESPN.com |agency=Associated Press |date=September 8, 2018 |access-date=September 9, 2018}}</ref>
+** In a night game, [[2018 Kentucky Wildcats football team|Kentucky]] defeated [[2018 Florida Gators football team|Florida]] 27–16 for the Wildcats' first win over the Gators since [[1986 Kentucky Wildcats football team|1986]] and ending the longest current losing streak in an uninterrupted series at 31 games. This streak was the fourth-longest of its type in NCAA history. This also marked Kentucky's first win in [[Ben Hill Griffin Stadium|Gainesville]] since [[1979 Kentucky Wildcats football team|1979]].<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401012263 |title=Kentucky stuns No. 25 Florida; first win over Gators since '86 |website=ESPN.com |agency=Associated Press |date=September 8, 2018 |access-date=September 9, 2018}}</ref>
+* October 28 – Following a weekend in which eight teams ranked in the [[AP Poll]] lost to unranked teams—the most since that poll expanded to a Top 25 format in [[1989 NCAA Division I-A football season|1989]]—seven new teams entered the poll for Week 10, the most in the Top 25 era.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25107759/record-changes-top-25-11-ranked-losses |title=Syracuse, Virginia move into Top 25 in big shake-up |agency=Associated Press |website=ESPN.com |date=October 28, 2018 |access-date=October 28, 2018}}</ref>
+* November 24
+** The [[2018 LSU vs. Texas A&M football game|LSU–Texas A&M game]], played at [[Kyle Field]] in [[College Station, Texas]], went to seven overtimes and lasted nearly five hours, tying the NCAA record for longest football game with four others.<ref>{{cite news |url=https://www.washingtonpost.com/sports/2018/11/25/it-took-seven-overtimes-texas-am-beat-lsu-craziest-college-football-game-year/ |title=It took seven overtimes for Texas A&M to beat LSU in the craziest college football game of the year |date=November 25, 2018 |first=Cindy |last=Boren |newspaper=The Washington Post |access-date=November 25, 2018}}</ref> The Aggies slipped past the Tigers 74–72.  At the time, the 146 combined points were the second most in college football history since the NCAA started keeping records in 1937, behind the 161 points scored in a 2008 [[NCAA Division II]] game between [[Abilene Christian Wildcats football|Abilene Christian]] and [[West Texas A&M Buffaloes football|West Texas A&M]] of the [[Lone Star Conference]].<ref>{{cite web |url=https://www.espn.com/college-football/story/_/id/25370018/texas-tops-lsu-74-72-seventh-over |title=Aggies top LSU in 7 OTs in highest-scoring game in FBS history |date=November 25, 2018 |website=[[ESPN]] |publisher=ESPN News Services |access-date=November 25, 2018}}</ref><ref>{{cite web |url=https://www.espn.com/blog/statsinfo/post/_/id/124864/100-years-ago-georgia-techs-222-0-victory |title=100 years ago: Georgia Tech's 222-0 victory |date=October 6, 2017 |website=[[ESPN]] |first=Michael |last=Freer |publisher=ESPN Stats & Information |access-date=November 25, 2018}}</ref>
+** In addition, two notable postseason results were for all intents and purposes confirmed:
+*** [[2018 Florida State Seminoles football team|Florida State's]] loss to rival [[2018 Florida Gators football team|Florida]] 41–14 ended the program's Division I FBS-leading streak of 36 consecutive appearances in a postseason bowl game, as the team finished 5–7, and failed to reach bowl eligibility.<ref>{{cite news|url=https://www.sbnation.com/college-football/2018/10/30/18040614/ncaa-consecutive-bowl-streak-record-florida-state-florida |title=Florida ends FSU's nation-leading bowl streak, and now VT can *actually* have the longest |website=SBNation.com |agency=Vox Media |date=November 24, 2018 |access-date=November 27, 2018}}</ref>
+*** [[2018 Notre Dame Fighting Irish football team|Notre Dame's]] win over rival [[2018 USC Trojans football team|USC]] 24-17 resulted in the Fighting Irish completing their first undefeated regular season since [[2012 Notre Dame Fighting Irish football team|2012]]. This, combined with their lack of a conference title game, resulted in many sports media declaring that [[2018 Notre Dame Fighting Irish football team|Notre Dame]] was guaranteed to qualify for the College Football Playoff.<ref>{{cite news|url=https://www.indystar.com/story/sports/college/notre-dame/2018/11/24/3-reasons-notre-dame-football-beat-usc-booked-playoff-berth/2101121002/ |title=Win over USC all but seals Notre Dame football's first College Football Playoff berth|website=indystar.com |agency=USA Today Network |date=November 24, 2018 |access-date=November 28, 2018}}</ref><ref>{{cite news|url=https://www.sbnation.com/college-football/2018/11/25/18110850/bowl-projections-2018-college-football-playoff-predictions|title=New bowl projections with just ONE. SATURDAY. LEFT.|website=SBNation.com |agency=Vox Media |date=November 27, 2018 |access-date=November 28, 2018}}</ref><ref>{{cite news|url=https://www.ncaa.com/news/football/article/2018-11-25/college-football-playoff-rankings-predictions-week-14-top-25 |title=College Football Playoff rankings predictions: Week 14 Top 25|website=ncaa.com |agency=Turner Sports Interactive, Inc.|date=November 25, 2018 |access-date=November 28, 2018}}</ref><ref>{{cite news|url=https://www.cbssports.com/college-football/news/college-football-playoff-rankings-georgia-enters-field-oklahoma-stays-ahead-of-ohio-state/ |title=College Football Playoff Rankings: Georgia enters field, Oklahoma stays ahead of Ohio State|website=cbssports.com |agency=CBS Broadcasting, Inc.|date=November 27, 2018 |access-date=November 28, 2018}}</ref><ref>{{cite news|url=https://sports.yahoo.com/undefeated-notre-dame-locks-spot-college-football-playoff-043122206.html |title=Undefeated Notre Dame locks up a spot in the College Football Playoff|website=sports.yahoo.com |agency=Yahoo Sports|date=November 24, 2018 |access-date=November 28, 2018}}</ref><ref>{{cite news|url=https://www.washingtonpost.com/sports/colleges/no-3-notre-dame-rolls-to-12-0-season-beats-rival-usc-24-17/2018/11/24/47495a64-f06c-11e8-8b47-bd0975fd6199_story.html |archive-url=https://web.archive.org/web/20181216074118/https://www.washingtonpost.com/sports/colleges/no-3-notre-dame-rolls-to-12-0-season-beats-rival-usc-24-17/2018/11/24/47495a64-f06c-11e8-8b47-bd0975fd6199_story.html |url-status=dead |archive-date=December 16, 2018 |title=No. 3 Notre Dame rolls to 12-0 season, beats rival USC 24-17|website=washingtonpost.com |agency=Associated Press|date=November 25, 2018 |access-date=November 28, 2018}}</ref>
+* December 15 – [[2018 Georgia Southern Eagles football team|Georgia Southern]] completed its season in the [[2018 Camellia Bowl|Camellia Bowl]] with a new FBS record for fewest turnovers lost in a season, with five. The previous record of eight had been accomplished by six teams, most recently by [[2017 LSU Tigers football team|LSU in 2017]].<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401032056 |title=Georgia Southern tops Eastern Michigan 23-21 on Bass' FG |agency=Associated Press |website=ESPN.com |date=December 15, 2018 |access-date=December 16, 2018}}</ref>
+* December 20 – In a more ignominious milestone, [[2018 South Florida Bulls football team|South Florida]] ended its season in the [[2018 Gasparilla Bowl|Gasparilla Bowl]] with a 38–20 loss to [[2018 Marshall Thundering Herd football team|Marshall]], becoming the first FBS team ever to finish a season 7–6 after a 7–0 start.<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/25541689/the-most-important-takeaway-bowl-game |title=The most important takeaway for each college bowl game |work=ESPN.com |access-date=December 23, 2018}}</ref>
+* December 22 – [[2018 Army Black Knights football team|Army]] tied two records for all Division I bowl games in its 70–14 blowout of [[2018 Houston Cougars football team|Houston]] in the [[2018 Armed Forces Bowl|Armed Forces Bowl]]. The 70 points equaled [[2011 West Virginia Mountaineers football team|West Virginia's]] output against [[2011 Clemson Tigers football team|Clemson]] in the [[2012 Orange Bowl]] (70–33), and the victory margin equaled that of [[2007 Tulsa Golden Hurricane football team|Tulsa]] against [[2007 Bowling Green Falcons football team|Bowling Green]] in the [[2008 GMAC Bowl]] (63–7). It was also the first time since [[1955 Army Cadets football team|1955]] that the Black Knights had scored 70 points in a game, and capped off the team's first-ever 11-win season.<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401032064 |title=Army caps 11-win season with record-tying blowout vs. Houston |website=ESPN.com |date=December 22, 2018 |access-date=December 23, 2018}}</ref><ref>{{cite web|url=https://www.sbnation.com/college-football/2018/12/22/18153240/army-houston-final-score-results-2018 |title=Holy hell, look at Army's record-setting annihilation of Houston |first=Alex |last=Kirshner |publisher=[[SB Nation]] |date=December 22, 2018 |access-date=December 23, 2018}}</ref>
+* December 27 – In its 63–14 blowout of [[2018 Purdue Boilermakers football team|Purdue]] in the [[2018 Music City Bowl|Music City Bowl]], [[2018 Auburn Tigers football team|Auburn]] led 56–7 at halftime, setting a new record for points scored by a single team in any half of a bowl game. The previous record had been held by West Virginia, which scored 49 points in the first half of the 2012 Orange Bowl.<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401032073 |title=Jarrett Stidham, Auburn throttle Purdue 63-14 at Music City Bowl |website=ESPN.com |date=December 27, 2018 |access-date=December 27, 2018}}</ref>
+
+==Updated stadiums==
+
+*'''[[Arizona State Sun Devils football|Arizona State]]''' completed its four-phase renovation of '''[[Mountain America Stadium|Sun Devil Stadium]]'''. The fourth and final phase includes reconstruction of the east sideline. The capacity is now 55,000, down from 71,706 just prior to the renovation.<ref>{{cite web|url=https://www.constructionequipmentguide.com/final-phase-of-construction-begins-at-sun-devil-stadium/40849|title=Final Phase of Construction Begins at Sun Devil Stadium|website=www.constructionequipmentguide.com|access-date=9 September 2018}}</ref>
+*'''[[Arkansas Razorbacks football|Arkansas]]''' debuted its $160 million expansion of the north end zone of '''[[Donald W. Reynolds Razorback Stadium]]'''. The expansion added 4,800 seats and new premium seating to the north end zone, boosting the capacity of the stadium to 80,800.
+*'''[[Georgia Bulldogs football|Georgia]]''' debuted its $63 million new west end zone project at '''[[Sanford Stadium]]''', which relocates the locker room from the east side to the west side, as well as the addition of a new plaza and recruiting pavilion. The project increased the stadium's capacity by 500 seats.
+*'''[[Indiana Hoosiers football|Indiana]]''' debuted its $50 million south end zone complex at '''[[Memorial Stadium (Indiana)|Memorial Stadium]]'''. The project includes a new rehabilitation and treatment facility for athletes, additional academic and life skills support facilities, a multi-use outdoor terrace on the roof of the structure, and an entry plaza and green space at the south end of the stadium. A new 42 x 91.3&nbsp;ft. video board was installed for the 2018 season in the completed south end zone.
+*'''[[Iowa Hawkeyes football|Iowa]]''' is currently rebuilding the north end zone of '''[[Kinnick Stadium]]'''. The $89.9 million upgrade will feature the addition of box seating, outdoor club seating and a new scoreboard. Some seating opened for the 2018 season, while the entire project is scheduled to be complete in 2019.
+* '''[[Liberty Flames football|Liberty]]''' completed an expansion of '''[[Williams Stadium]]''' during the 2018 season. The capacity was increased from 19,200 to 25,000 in time for the Flames' FBS debut, while construction on a new press box continued until midseason.<ref>{{cite news|url=https://www.wdbj7.com/content/news/Liberty-University-Stadium-groundskeeper-of-30-years-reflects-on-the-transformation-491856391.html |title=Liberty University stadium construction winding down, groundskeeper of 30 years reflects on the transformation |first=Siobhan |last=McGirl |publisher=[[WDBJ]] |location=[[Roanoke, Virginia|Roanoke, VA]] |date=August 27, 2018 |access-date=October 27, 2018}}</ref>
+*'''[[Louisville Cardinals football|Louisville]]''' debuted an expansion of the venue then known as '''[[L&N Federal Credit Union Stadium|Cardinal Stadium]]''', specifically the filling in of the north end zone. Two new video scoreboards were also installed. While Louisville had long publicized this expansion project as adding 10,000 seats, bringing the capacity to 65,000,<ref>{{cite web|url=https://www.courier-journal.com/story/sports/college/louisville/2017/08/17/louisville-football-stunning-papa-johns-cardinal-stadium-expansion-still-pace-tom-jurich-says/577415001/|title='Stunning' Papa John's Cardinal Stadium expansion pace, Tom Jurich says|last=Jones|first=Steve|date=August 17, 2017|access-date=January 27, 2018|newspaper=[[The Courier-Journal]]}}</ref> it acknowledged in February 2018 that the final capacity would instead be about 61,000.<ref>{{cite web|url=https://www.courier-journal.com/story/sports/college/louisville/2018/05/23/how-many-seats-papa-johns-cardinal-stadium-expansion-include/633228002/|title=Papa John's Cardinal Stadium won't get as many new seats as you think|last=Lourim|first=Jake|date=May 23, 2018|access-date=July 18, 2018|newspaper=[[The Courier-Journal]]}}</ref>
+
+===Renamed stadiums===
+'''[[Colorado State Rams football|Colorado State]]''' announced on April 19, 2018, that an area financial institution, Public Service Credit Union, had paid $37.7 million over 15 years to place its name on the venue then known as Colorado State Stadium. The new stadium name was not revealed at that time because PSCU was in the process of changing its name, with the new name expected to be announced in June 2018. The deal did not affect the playing surface, which continues to be named after former Rams head coach [[Sonny Lubick]].<ref>{{cite news|url=https://www.coloradoan.com/story/sports/csu/football/2018/04/19/colorado-state-university-sells-naming-rights-campus-stadium-fort-collins/531368002/ |title=CSU's on-campus stadium naming rights sell for $37.7 million |first=Kelly |last=Lyell |newspaper=[[Fort Collins Coloradoan|Coloradoan]] |location=Fort Collins, CO |date=April 19, 2018 |access-date=April 25, 2018}}</ref> On June 5, the former PSCU announced its new name of Canvas Credit Union, with the CSU venue becoming '''[[Canvas Stadium]]'''.<ref>{{cite press release|url=http://csurams.com/news/2018/6/5/general-canvas-stadium-is-new-name-for-colorado-state-universitys-multipurpose-stadium.aspx |title=Canvas Stadium is new name for Colorado State University's multipurpose stadium |publisher=Colorado State Rams |date=June 5, 2018 |access-date=June 8, 2018}}</ref>
+
+'''[[Kansas Jayhawks football|Kansas]]''' renamed their stadium to '''[[David Booth Kansas Memorial Stadium]]''' in honor of alumnus [[David G. Booth|David Booth]] who donated $50 million to the school for renovations to the stadium.<ref name="KUSportsBoothRename">{{cite web |last1=Hancock |first1=Peter |title=KU football stadium to be renamed after donor David Booth|url=http://www2.kusports.com/news/2017/dec/20/ku-football-stadium-be-renamed-after-donor-david-b/|website=KU Sports|date=20 December 2017 |access-date=20 December 2017}}</ref>
+
+As noted above, '''Louisville''' removed the Papa John's name from '''Cardinal Stadium''' in the wake of the controversy over founder John Schnatter.<ref name="Louisville" />
+
+==Kickoff games==
+==="Week Zero"===
+The regular season began with four [[Week 0]] games on Saturday, August 25:
+* [[2018 UMass Minutemen football team|UMass]] defeated [[2018 Duquesne Dukes football team|Duquesne]], 63–15
+* [[2018 Rice Owls football team|Rice]] defeated [[2018 Prairie View A&M Panthers football team|Prairie View A&M]], 31–28
+*[[2018 Hawaii Rainbow Warriors football team|Hawaii]] defeated [[2018 Colorado State Rams football team|Colorado State]], 43–34, in the only in-conference matchup of the week
+* [[2018 Wyoming Cowboys football team|Wyoming]] defeated [[2018 New Mexico State Aggies football team|New Mexico State]], 29–7
+
+===Week 1===
+The vast majority of FBS teams opened the season on Labor Day weekend. Five neutral-site "kickoff" games were held (rankings reflect the Week 1 [[AP Poll]]):
+
+*'''[[Texas Kickoff]]''' ([[NRG Stadium]], [[Houston]]): [[2018 Ole Miss Rebels football team|Ole Miss]] defeated [[2018 Texas Tech Red Raiders football team|Texas Tech]], 47–27
+*'''[[Chick-fil-A Kickoff Game]]''' ([[Mercedes-Benz Stadium]], [[Atlanta]]): No. 9 [[2018 Auburn Tigers football team|Auburn]] defeated No. 6 [[2018 Washington Huskies football team|Washington]], 21–16
+*'''[[Belk Kickoff Game]]''' ([[Bank of America Stadium]], [[Charlotte, North Carolina|Charlotte]]): No. 17 [[2018 West Virginia Mountaineers football team|West Virginia]] defeated [[2018 Tennessee Volunteers football team|Tennessee]], 40–14
+*'''[[Camping World Kickoff]]''' ([[Camping World Stadium]], [[Orlando, Florida|Orlando]]): No. 1 [[2018 Alabama Crimson Tide football team|Alabama]] defeated [[2018 Louisville Cardinals football team|Louisville]], 51–14
+*'''[[Advocare Classic]]''' ([[AT&T Stadium]], [[Arlington, Texas|Arlington]]): No. 25 [[2018 LSU Tigers football team|LSU]] defeated No. 8 [[2018 Miami Hurricanes football team|Miami]], 33–17
+
+==Regular season top 10 matchups==
+Rankings reflect the [[AP Poll]]. Rankings for Week 10 and beyond will list [[2018 NCAA Division I FBS football rankings|College Football Playoff Rankings]] first and [[AP Poll]] second. Teams that fail to be a top 10 team for one poll or the other will be noted.
+*Week 1
+**No. 9 [[2018 Auburn Tigers football team|Auburn]] defeated No. 6 [[2018 Washington Huskies football team|Washington]], 21–16 ([[Mercedes-Benz Stadium]], [[Atlanta|Atlanta, GA]])
+*Week 5
+**No. 4 [[2018 Ohio State Buckeyes football team|Ohio State]] defeated No. 9 [[2018 Penn State Nittany Lions football team|Penn State]], 27–26 ([[Beaver Stadium]], [[University Park, Pennsylvania|University Park, PA]])
+**No. 8 [[2018 Notre Dame Fighting Irish football team|Notre Dame]] defeated No. 7 [[2018 Stanford Cardinal football team|Stanford]], 38–17 ([[Notre Dame Stadium]], [[South Bend, Indiana|South Bend, IN]])
+*Week 9
+**No. 7 [[2018 Georgia Bulldogs football team|Georgia]] defeated No. 9 [[2018 Florida Gators football team|Florida]], 36–17 ([[TIAA Bank Field]], [[Jacksonville, Florida|Jacksonville, FL]])
+*Week 10
+** No. 1/1 [[2018 Alabama Crimson Tide football team|Alabama]] defeated No. 3/4 [[2018 LSU Tigers football team|LSU]], 29–0 ([[Tiger Stadium (LSU)|Tiger Stadium]], [[Baton Rouge, Louisiana|Baton Rouge, LA]])
+** No. 6/6 Georgia defeated No. 9/11 [[2018 Kentucky Wildcats football team|Kentucky]], 34–17 ([[Kroger Field]], [[Lexington, Kentucky|Lexington, KY]])
+*Week 13
+** No. 10/10 Ohio State defeated No. 4/4 [[2018 Michigan Wolverines football team|Michigan]], 62–39 ([[Ohio Stadium]], [[Columbus, Ohio|Columbus, OH]])
+*Week 14
+** No. 1/1 Alabama defeated No. 4/4 Georgia, 35–28 (2018 SEC Championship Game, [[Mercedes-Benz Stadium]], [[Atlanta, Georgia|Atlanta, GA]])
+** No. 5/5 [[2018 Oklahoma Sooners football team|Oklahoma]] defeated No. 14/9 [[2018 Texas Longhorns football team|Texas]], 39–27 (2018 Big 12 Championship Game, [[AT&T Stadium]], [[Arlington, TX]])
+
+==Canceled and rescheduled games==
+
+===Week 1===
+Two games were canceled due to thunderstorms:
+*[[2018 South Dakota State Jackrabbits football team|South Dakota State]] at [[2018 Iowa State Cyclones football team|Iowa State]]
+*[[2018 Akron Zips football team|Akron]] at [[2018 Nebraska Cornhuskers football team|Nebraska]]
+
+Three of these four teams later found replacement games to fill out their schedule.
+
+===Week 3===
+Five games were canceled due to [[Hurricane Florence]]:
+*No. 14 [[2018 West Virginia Mountaineers football team|West Virginia]] at [[2018 NC State Wolfpack football team|NC State]]
+*No. 18 [[2018 UCF Knights football team|UCF]] at [[2018 North Carolina Tar Heels football team|North Carolina]]
+*[[2018 East Carolina Pirates football team|East Carolina]] at No. 13 [[2018 Virginia Tech Hokies football team|Virginia Tech]]
+*[[2018 Marshall Thundering Herd football team|Marshall]] at [[2018 South Carolina Gamecocks football team|South Carolina]]
+*[[2018 Southern Miss Golden Eagles football team|Southern Miss]] at [[2018 Appalachian State Mountaineers football team|Appalachian State]]
+Five of the ten teams that lost games due to Florence scheduled tentative replacement games for Week 14, which is normally reserved for conference championship games.
+
+Four games were moved forward in anticipation of Florence:
+*[[2018 Old Dominion Monarchs football team|Old Dominion]] at [[2018 Charlotte 49ers football team|Charlotte]] moved to 4:00&nbsp;p.m. ET on Thursday, September 13
+*[[2018 Boston College Eagles football team|Boston College]] at [[2018 Wake Forest Demon Deacons football team|Wake Forest]] moved to 5:30&nbsp;p.m. ET on Thursday, September 13
+*[[2018 Middle Tennessee Blue Raiders football team|Middle Tennessee]] at No. 3 [[2018 Georgia Bulldogs football team|Georgia]] moved to 12:00&nbsp;p.m. ET on Saturday, September 15
+*[[2018 Georgia Southern Eagles football team|Georgia Southern]] at No. 2 [[2018 Clemson Tigers football team|Clemson]] moved to 12:00&nbsp;p.m. ET on Saturday, September 15
+
+One game was moved forward and to the visiting team's stadium in anticipation of Florence:
+*[[2018 Campbell Fighting Camels football team|Campbell]] at [[2018 Coastal Carolina Chanticleers football team|Coastal Carolina]] was moved from CCU's [[Brooks Stadium]] to Campbell's [[Barker-Lane Stadium]], and the kickoff was moved to 2:00&nbsp;p.m. ET on Wednesday, September 12
+
+One game was moved to a neutral site in anticipation of Florence:
+* [[2018 Ohio Bobcats football team|Ohio]] vs [[2018 Virginia Cavaliers football team|Virginia]] was moved to [[Vanderbilt Stadium]] in Nashville, Tennessee
+
+One game was rescheduled in anticipation of Florence:
+* [[2018 Norfolk State Spartans football team|Norfolk State]] at [[2018 Liberty Flames football team|Liberty]] moved to Saturday, December 1
+
+===Week 9===
+
+* [[2018 Bethune–Cookman Wildcats football team|Bethune-Cookman]] vs. Nebraska at [[Memorial Stadium (Lincoln)|Memorial Stadium]].  Scheduled after Nebraska canceled their Week 1 game vs. Akron due to inclement weather.<ref>{{cite web |title=Nebraska Announces Additional Game for 2018 Schedule |url=https://huskers.com/news/2018/09/20/nebraska-announces-additional-game-for-2018-schedule |website=Nebraska Athletics |access-date=19 November 2018}}</ref>
+
+===Week 12===
+*The [[Big Game (American football)|Big Game]] between [[2018 California Golden Bears football team|Cal]] and [[2018 Stanford Cardinal football team|Stanford]], originally scheduled for Saturday, November 17, was postponed to Saturday, December 1 due to the [[Camp Fire (2018)|Camp Fire]] in Northern California.
+
+===Week 14===
+
+Normally reserved for conference championship games, several games were added to the schedule to replace earlier, canceled games.  All of these games were contingent upon both teams being available.
+
+*After both teams canceled games due to Hurricane Florence, NC State and ECU agreed to schedule a new game against each other on December 1 at 12:00 EST at [[Carter Finley Stadium]], and will officially serve as a home game for NC State. The meeting was contingent on neither team qualifying for its respective conference championship game, both of which were scheduled for that same weekend, but was confirmed once both teams were eliminated from contention for their title games. Events were held at the game to raise money to support victims of Hurricane Florence.<ref>{{cite news |last1=Giglio |first1=Joe |title=NC State, ECU to agree to play football game on Dec. 1 to make up for hurricane cancellations |url=https://www.newsobserver.com/sports/college/acc/nc-state/article219379080.html |access-date=19 November 2018 |work=News and Observer |date=2 October 2018}}</ref>
+*Iowa State announced on October 1 that it had scheduled a game against FCS opponent [[2018 Incarnate Word Cardinals football team|Incarnate Word]] as a replacement for their canceled Week 1 game.  The game was contingent upon both teams being available for the December 1 match-up at [[Jack Trice Stadium]].<ref>{{cite web |title=Iowa State To Host Incarnate Word On Dec. 1 |url=https://cyclones.com/news/2018/9/12/football-iowa-state-to-host-incarnate-word-on-dec-1.aspx |website=Iowa State Athletics |access-date=19 November 2018 |date=1 October 2018}}</ref>  On November 19, Incarnate Word accepted a bid to the [[2018 NCAA Division I FCS football season#Playoff qualifiers|FCS playoffs]], if Incarnate Word were to win that game, Iowa State would be left without an opponent, again.  Therefore, on November 20,  Iowa State announced that they had canceled the game with Incarnate Word and scheduled a game with [[2018 Drake Bulldogs football team|Drake]] for the same date and location.<ref>{{cite news |last1=Birch |first1=Tommy |title=Iowa State-Incarnate Word game canceled; here's how the Cyclones scheduled Drake for a Dec. 1 finale |url=https://www.desmoinesregister.com/story/sports/college/iowa-state/football/2018/11/20/iowa-state-football-schedule-drake-december-1-incarnate-word-south-dakota-state/2072564002/ |access-date=24 November 2018 |work=Des Moines Register |date=20 November 2018}}</ref>
+*South Carolina scheduled a game against Akron on December 1 at [[Williams-Brice Stadium]] to replace games each team lost due to weather events.  The game was scheduled as a twelfth game on November 2, 2018, as soon as it was clear that neither team was going to qualify for their conference championship, freeing them up for week 14.<ref>{{cite news |last1=Breiner |first1=Ben and Josh Kendall |title=South Carolina football will face Akron to close 2018 regular season |url=https://www.thestate.com/sports/college/university-of-south-carolina/usc-football/article220858290.html |access-date=19 November 2018 |work=The State |date=2 November 2018}}</ref>
+*On November 18, 2018, it was announced that Virginia Tech and Marshall scheduled a game for December 1 at [[Lane Stadium]] to make up for games lost due to Hurricane Florence.  The game was contingent upon one or both teams needing the win to earn [[bowl eligible|bowl eligibility]].  As of the announcement, Marshall was already bowl eligible, but Virginia Tech needed two more wins in their final two games (including the tentative Marshall game) to become bowl-eligible. The game was confirmed once Tech defeated Virginia during Week 13.<ref>{{cite web |title=Hokies schedule game vs. Marshall with 26th straight bowl bid possible |url=https://www.espn.com/college-football/story/_/id/25311616/virginia-tech-hokies-schedules-game-marshall-thundering-herd-quest-bowl-eligible |website=ESPN.com |date=18 November 2018 |access-date=19 November 2018}}</ref>
+
+===Postseason===
+The [[2018 First Responder Bowl]] on December 26 between [[2018 Boston College Eagles football team|Boston College]] and [[2018 Boise State Broncos football team|Boise State]] was canceled after severe weather hit the Dallas area. The game was stopped due to lightning in the area shortly after BC had taken a 7–0 lead in the first quarter, and was canceled about 90 minutes later. Lightning continued in the vicinity of the stadium for an additional 90 minutes, and further severe weather was expected for later that night. According to an NCAA spokesperson, this was believed to be the first bowl game ever called off due to weather conditions.<ref>{{cite news|url=https://www.espn.com/college-football/recap?gameId=401032067 |title=Weather cancels No. 23 Boise's First Responder Bowl vs BC |agency=Associated Press |website=ESPN.com |date=December 26, 2018 |access-date=December 27, 2018}}</ref>
+
+==Conference standings==
+{| cellpadding="5"
+|valign="top" width=25em|{{2018 American Athletic Conference football standings}}
+|valign="top" width=25em|{{2018 Atlantic Coast Conference football standings}}
+|valign="top" width=25em|{{2018 Big Ten Conference football standings}}
+|-
+|valign="top" width=25em|{{2018 Big 12 Conference football standings}}
+|valign="top" width=25em|{{2018 Conference USA football standings}}
+|valign="top" width=25em|{{2018 Mid-American Conference football standings}}
+|-
+|valign="top" width=25em|{{2018 Mountain West Conference football standings}}
+|valign="top" width=25em|{{2018 Pac-12 Conference football standings}}
+|valign="top" width=25em|{{2018 Southeastern Conference football standings}}
+|-
+|valign="top" width=25em|{{2018 Sun Belt Conference football standings}}
+|valign="top" width=25em|{{2018 NCAA Division I FBS independents football records}}
+|}
+
+==Conference summaries==
+Rankings reflect the Week 14 AP Poll before the conference championship games were played.
+{| class="wikitable"
+!Conference
+!Champion
+!Runner-up
+!Score
+!<small>Offensive Player of the Year</small>
+!<small>Defensive Player of the Year</small>
+!<small>Coach of the Year</small>
+|-
+|[[2018 ACC Championship Game|ACC]]
+| No. 2 '''[[2018 Clemson Tigers football team|Clemson]]<sup>CFP</sup>'''
+|No. 25 Pittsburgh
+| 42–10
+|[[Travis Etienne]] <small>(Clemson)</small>
+|[[Clelin Ferrell]] <small>(Clemson)</small>
+|[[Dabo Swinney]] <small>(Clemson)</small>
+|-
+|[[2018 American Athletic Conference Football Championship Game|American]]
+| No. 7 '''[[2018 UCF Knights football team|UCF]]'''
+|[[2018 Memphis Tigers football team|Memphis]]
+| 56–41
+|[[McKenzie Milton]] <small>(UCF)</small>
+| Nate Harvey <small>([[2018 East Carolina Pirates football team|East Carolina]])</small>
+|[[Luke Fickell]] <small>([[2018 Cincinnati Bearcats football team|Cincinnati]])</small>
+|-
+|[[2018 Big 12 Championship Game|Big 12]]
+| No. 5 '''[[2018 Oklahoma Sooners football team|Oklahoma]]<sup>CFP</sup>'''
+| No. 9 [[2018 Texas Longhorns football team|Texas]]
+| 39–27
+|[[Kyler Murray]] <small>(Oklahoma)</small>
+|[[David Long Jr. (linebacker)|David Long Jr.]] <small>([[2018 West Virginia Mountaineers football team|West Virginia]])</small>
+|[[Lincoln Riley]] <small>(Oklahoma)</small><br> [[Matt Campbell (American football coach)|Matt Campbell]] <small>([[2018 Iowa State Cyclones football team|Iowa State]])</small>
+|-
+|[[2018 Big Ten Football Championship Game|Big Ten]]
+| No. 6 '''[[2018 Ohio State Buckeyes football team|Ohio State]]'''
+| No. 21 [[2018 Northwestern Wildcats football team|Northwestern]]
+| 45–24
+|[[Dwayne Haskins]] <small>(Ohio State)</small>
+|[[Devin Bush Jr.]] <small>([[2018 Michigan Wolverines football team|Michigan]])</small>
+|[[Pat Fitzgerald]] <small>(Northwestern)</small>
+|-
+|[[2018 Conference USA Football Championship Game|C–USA]]
+|'''[[2018 UAB Blazers football team|UAB]]'''
+|[[2018 Middle Tennessee Blue Raiders football team|Middle Tennessee]]
+| 27–25
+| [[Mason Fine]] <small>([[2018 North Texas Mean Green football team|North Texas]])<ref name="C-USA POYs">{{cite press release|url=http://conferenceusa.com/news/2018/12/5/football-fb-2018-players-of-the-year.aspx|title=FB: 2018 Players of the Year|publisher=Conference USA|date=December 5, 2018|access-date=December 6, 2018}}</ref>{{efn|group=sun|Conference USA is the only FBS league that presents a Most Valuable Player award distinct from offensive and defensive awards. Middle Tennessee quarterback [[Brent Stockstill]] was named MVP.<ref name="C-USA POYs"/>}}</small>
+|[[Jaylon Ferguson]] <small>([[2018 Louisiana Tech Bulldogs football team|Louisiana Tech]])</small><ref name="C-USA POYs" />
+|[[Rick Stockstill]] <small>(Middle Tennessee)</small><ref>{{cite press release|url=http://conferenceusa.com/news/2018/12/5/football-fb-mts-stockstill-named-coach-of-the-year.aspx|title=FB: MT's Stockstill Named Coach of the Year|publisher=Conference USA|date=December 5, 2018|access-date=December 6, 2018}}</ref>
+|-
+|[[2018 MAC Championship Game|MAC]]
+|'''[[2018 Northern Illinois Huskies football team|Northern Illinois]]'''
+|[[2018 Buffalo Bulls football team|Buffalo]]
+| 30–29
+|[[Tyree Jackson]] <small>(Buffalo)</small>
+|[[Sutton Smith]] <small>(Northern Illinois)</small>
+|[[Lance Leipold]] <small>(Buffalo)</small>
+|-
+|[[2018 Mountain West Conference Football Championship Game|MW]]
+| No. 25 '''[[2018 Fresno State Bulldogs football team|Fresno State]]'''
+| No. 19 [[2018 Boise State Broncos football team|Boise State]]
+|{{nowrap|19–16 <sup>OT</sup>}}
+|[[Brett Rypien]] <small>(Boise State)</small>
+| Jeff Allison <small>(Fresno State)</small>
+|[[Matt Wells (coach)|Matt Wells]] <small>([[2018 Utah State Aggies football team|Utah State]])</small>
+|-
+|[[2018 Pac-12 Football Championship Game|Pac-12]]
+| No. 10 '''[[2018 Washington Huskies football team|Washington]]'''
+| No. 17 [[2018 Utah Utes football team|Utah]]
+| 10–3
+|[[Gardner Minshew]] <small>([[2018 Washington State Cougars football team|Washington State]])</small>
+|[[Ben Burr-Kirven]] <small>(Washington)</small>
+|[[Mike Leach (American football coach)|Mike Leach]] <small>(Washington State)</small>
+|-
+|[[2018 SEC Championship Game|SEC]]
+| No. 1 ''' [[2018 Alabama Crimson Tide football team|Alabama]]<sup>CFP</sup>'''
+| No. 4 [[2018 Georgia Bulldogs football team|Georgia]]
+| 35–28
+|[[Tua Tagovailoa]] <small>(Alabama)</small>
+|[[Josh Hines-Allen|Josh Allen]] <small>([[2018 Kentucky Wildcats football team|Kentucky]])</small>
+|[[Mark Stoops]] <small>(Kentucky)</small>
+|-
+|[[2018 Sun Belt Conference Football Championship Game|Sun Belt]]
+|'''[[2018 Appalachian State Mountaineers football team|Appalachian State]]'''
+|[[2018 Louisiana Ragin' Cajuns football team|Louisiana]]
+| 30–19
+| Zac Thomas <small>(Appalachian State)</small>
+| Ronheen Bingham <small>([[2018 Arkansas State Red Wolves football team|Arkansas State]])</small>
+|[[Scott Satterfield]] <small>(Appalachian State)</small>
+|}
+
+<sup>'''CFP'''</sup> College Football Playoff participant
+
+{{notelist|group=sum}}
+
+==FCS team wins over FBS teams==
+''Italics'' denotes FCS teams.
+{{CFB Conference Schedule Start
+| time          = no
+| tv            = no
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = August 30
+| time          = no
+| visiting_team = ''[[2018 UC Davis Aggies football team|UC Davis]]''
+| home_team     = [[2018 San Jose State Spartans football team|San José State]]
+| site_stadium  = [[CEFCU Stadium]]
+| site_cityst   = [[San Jose, California]]
+| tv            = no
+| score         = 44–38
+| attend        = 12,675
+| source        = <ref name="upset">{{cite web|title=FCS wins vs. FBS teams: All-time victories, upsets, wins vs. ranked teams|url=https://www.ncaa.com/news/football/article/fcs-wins-vs-fbs-teams-all-time-victories-upsets|website=NCAA.com|date=September 7, 2025|access-date=October 2, 2025}}</ref><ref>{{cite web|title=UC Davis earns season's first FCS-FBS upset victory|url=https://ucdavisaggies.com/news/2018/8/30/football-uc-davis-dominates-season-opener-at-sjsu-44-38.aspx|website=ucdavisaggies.com|date=August 30, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 1
+| time          = no
+| visiting_rank = 18 ([[2018 NCAA Division I FCS football rankings|FCS]])
+| visiting_team = ''[[2018 Nicholls Colonels football team|Nicholls]]''
+| home_team     = [[2018 Kansas Jayhawks football team|Kansas]]
+| site_stadium  = [[David Booth Kansas Memorial Stadium]]
+| site_cityst   = [[Lawrence, Kansas]]
+| tv            = no
+| score         = 26–23
+| overtime      = OT
+| attend        = 24,305
+| source        = <ref name="upset"/><ref>{{cite web|title=Kansas drops season opener against Nicholls, 26-23|url=https://kuathletics.com/news/2018/9/1/kansas-drops-season-opener-against-nicholls-26-23|website=kuathletics.com|date=September 1, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 1
+| time          = no
+| visiting_team = ''[[2018 Northern Arizona Lumberjacks football team|Northern Arizona]]''
+| home_team     = [[2018 UTEP Miners football team|UTEP]]
+| site_stadium  = [[Sun Bowl (stadium)|Sun Bowl]]
+| site_cityst   = [[El Paso, Texas]]
+| tv            = no
+| score         = 30–10
+| attend        = 17,271
+| source        = <ref name="upset"/><ref>{{cite web|title=Northern Arizona Tops UTEP in 2018 Football Opener|url=https://utepminers.com/news/2018/9/1/northern-arizona-tops-utep-in-2018-football-opener.aspx|website=utepminers.com|date=September 1, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 1
+| time          = no
+| visiting_rank = 19 ([[2018 NCAA Division I FCS football rankings|FCS]])
+| visiting_team = ''[[2018 Villanova Wildcats football team|Villanova]]''
+| home_team     = [[2018 Temple Owls football team|Temple]]
+| site_stadium  = [[Lincoln Financial Field]]
+| site_cityst   = [[Philadelphia]], Pennsylvania
+| gamename      = [[Mayor's Cup (Temple–Villanova)|Mayor's Cup]]
+| tv            = no
+| score         = 19–17
+| attend        = 32,357
+| source        = <ref name="upset"/><ref>{{cite web|title=Football Loses Close Game to Villanova, 19-17|url=https://owlsports.com/news/2018/9/1/football-loses-close-to-villanova-19-17|website=owlsports.com|date=September 1, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 2
+| time          = no
+| visiting_rank = 14 ([[2018 NCAA Division I FCS football rankings|FCS]])
+| visiting_team = ''[[2018 North Carolina A&T Aggies football team|North Carolina A&T]]''
+| home_team     = [[2018 East Carolina Pirates football team|East Carolina]]
+| site_stadium  = [[Dowdy–Ficklen Stadium]]
+| site_cityst   = [[Greenville, North Carolina]]
+| tv            = no
+| score         = 28–23
+| attend        = 38,640
+| source        = <ref name="upset"/><ref>{{cite web|title=#AggiePride Takes Down Yet Another FBS|url=https://ncataggies.com/news/2018/9/2/211770368.aspx|website=ncataggies.com|date=September 2, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 8
+| time          = no
+| visiting_rank = 22 ([[2018 NCAA Division I FCS football rankings|FCS]])
+| visiting_team = ''[[2018 Maine Black Bears football team|Maine]]''
+| home_team     = [[2018 Western Kentucky Hilltoppers football team|Western Kentucky]]
+| site_stadium  = [[Houchens Industries–L. T. Smith Stadium]]
+| site_cityst   = [[Bowling Green, Kentucky]]
+| tv            = no
+| score         = 31–28
+| attend        = 15,178
+| source        = <ref name="upset"/><ref>{{cite web|title=No. 22/25 Black Bears Erase 21-Point Deficit to Defeat Western Kentucky|url=https://goblackbears.com/news/2018/9/8/football-black-bears-erase-21-point-deficit-to-defeat-western-kentucky.aspx|website=goblackbears.com|date=September 8, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule Entry
+| w/l           = 
+| date          = September 22
+| time          = no
+| visiting_rank = 16 ([[2018 NCAA Division I FCS football rankings|FCS]])
+| visiting_team = ''[[2018 Illinois State Redbirds football team|Illinois State]]''
+| home_team     = [[2018 Colorado State Rams football team|Colorado State]]
+| site_stadium  = [[Canvas Stadium]]
+| site_cityst   = [[Fort Collins, Colorado]]
+| tv            = no
+| score         = 35–19
+| attend        = 26,259
+| source        = <ref name="upset"/><ref>{{cite web|title=Redbirds Win Second In A Row Against FBS; Down CSU 35-19|url=https://goredbirds.com/news/2018/9/22/football-redbirds-win-second-in-a-row-against-fbs-down-csu-35-19.aspx|website=goredbirds.com|date=September 22, 2018|access-date=November 29, 2025}}</ref>
+}}
+{{CFB Conference Schedule End}}
+
+==Postseason==
+
+===Bowl selections===
+{{main|2018–19 NCAA football bowl games}}
+
+There were 39 team-competitive post-season bowl games, with two teams advancing to a 40th &ndash; the CFP National Championship game. Normally, a team is required to have a .500 minimum [[winning percentage]] during the regular season to become [[Bowl eligibility|bowl-eligible]] (six wins for an 11- or 12-game schedule, and seven wins for a 13-game schedule). If there are not enough winning teams to fulfill all open bowl slots, teams with losing records may be chosen to fill all 78 bowl slots. Additionally, on the rare occasion in which a conference champion does not meet eligibility requirements, they are usually still chosen for bowl games via [[Bids to college bowl games|tie-ins]] for their conference.
+
+====Bowl–eligible teams====
+*[[2018 Atlantic Coast Conference football season|ACC]] (11): [[2018 Boston College Eagles football team|Boston College]], [[2018 Clemson Tigers football team|Clemson]], [[2018 Duke Blue Devils football team|Duke]], [[2018 Georgia Tech Yellow Jackets football team|Georgia Tech]], [[2018 Miami Hurricanes football team|Miami]], [[2018 NC State Wolfpack football team|NC State]], [[2018 Pittsburgh Panthers football team|Pittsburgh]],  [[2018 Syracuse Orange football team|Syracuse]],  [[2018 Virginia Cavaliers football team|Virginia]], [[2018 Virginia Tech Hokies football team|Virginia Tech]], [[2018 Wake Forest Demon Deacons football team|Wake Forest]] 
+*[[2018 American Athletic Conference football season|American]] (7): [[2018 Cincinnati Bearcats football team|Cincinnati]], [[2018 Houston Cougars football team|Houston]], [[2018 Memphis Tigers football team|Memphis]], [[2018 South Florida Bulls football team|South Florida]], [[2018 Temple Owls football team|Temple]], [[2018 Tulane Green Wave football team|Tulane]], [[2018 UCF Knights football team|UCF]]
+*[[2018 Big Ten Conference football season|Big Ten]] (9): [[2018 Iowa Hawkeyes football team|Iowa]], [[2018 Michigan Wolverines football team|Michigan]], [[2018 Michigan State Spartans football team|Michigan State]], [[2018 Minnesota Golden Gophers football team|Minnesota]], [[2018 Northwestern Wildcats football team|Northwestern]], [[2018 Ohio State Buckeyes football team|Ohio State]], [[2018 Penn State Nittany Lions football team|Penn State]], [[2018 Purdue Boilermakers football team|Purdue]], [[2018 Wisconsin Badgers football team|Wisconsin]]
+*[[2018 Big 12 Conference football season|Big 12]] (7): [[2018 Baylor Bears football team|Baylor]], [[2018 Iowa State Cyclones football team|Iowa State]], [[2018 Oklahoma Sooners football team|Oklahoma]], [[2018 Oklahoma State Cowboys football team|Oklahoma State]], [[2018 TCU Horned Frogs football team|TCU]], [[2018 Texas Longhorns football team|Texas]], [[2018 West Virginia Mountaineers football team|West Virginia]]
+*[[2018 Conference USA football season|C-USA]] (7): [[2018 FIU Panthers football team|FIU]], [[2018 Louisiana Tech Bulldogs football team|Louisiana Tech]], [[2018 Marshall Thundering Herd football team|Marshall]], [[2018 Middle Tennessee Blue Raiders football team|Middle Tennessee]], [[2018 North Texas Mean Green football team|North Texas]], [[2018 Southern Miss Golden Eagles football team|Southern Miss]], [[2018 UAB Blazers football team|UAB]]
+*[[NCAA Division I FBS independent schools|Independent]] (3): [[2018 Army Black Knights football team|Army]], [[2018 BYU Cougars football team|BYU]], [[2018 Notre Dame Fighting Irish football team|Notre Dame]]
+*[[2018 Mid-American Conference football season|MAC]] (7): [[2018 Buffalo Bulls football team|Buffalo]], [[2018 Eastern Michigan Eagles football team|Eastern Michigan]], [[2018 Miami RedHawks football team|Miami (OH)]], [[2018 Northern Illinois Huskies football team|Northern Illinois]], [[2018 Ohio Bobcats football team|Ohio]], [[2018 Toledo Rockets football team|Toledo]], [[2018 Western Michigan Broncos football team|Western Michigan]] 
+*[[2018 Mountain West Conference football season|Mountain West]] (7): [[2018 Boise State Broncos football team|Boise State]], [[2018 Fresno State Bulldogs football team|Fresno State]], [[2018 Hawaii Rainbow Warriors football team|Hawaii]], [[2018 Nevada Wolf Pack football team|Nevada]], [[2018 San Diego State Aztecs football team|San Diego State]], [[2018 Utah State Aggies football team|Utah State]], [[2018 Wyoming Cowboys football team|Wyoming]]
+*[[2018 Pac-12 Conference football season|Pac-12]] (7): [[2018 Arizona State Sun Devils football team|Arizona State]], [[2018 California Golden Bears football team|California]], [[2018 Oregon Ducks football team|Oregon]], [[2018 Stanford Cardinal football team|Stanford]], [[2018 Utah Utes football team|Utah]], [[2018 Washington Huskies football team|Washington]], [[2018 Washington State Cougars football team|Washington State]]
+*[[2018 Southeastern Conference football season|SEC]] (11): [[2018 Alabama Crimson Tide football team|Alabama]], [[2018 Auburn Tigers football team|Auburn]], [[2018 Florida Gators football team|Florida]], [[2018 Georgia Bulldogs football team|Georgia]], [[2018 Kentucky Wildcats football team|Kentucky]], [[2018 LSU Tigers football team|LSU]], [[2018 Mississippi State Bulldogs football team|Mississippi State]], [[2018 Missouri Tigers football team|Missouri]], [[2018 South Carolina Gamecocks football team|South Carolina]], [[2018 Texas A&M Aggies football team|Texas A&M]], [[2018 Vanderbilt Commodores football team|Vanderbilt]]
+*[[2018 Sun Belt Conference football season|Sun Belt]] (6): [[2018 Appalachian State Mountaineers football team|Appalachian State]], [[2018 Arkansas State Red Wolves football team|Arkansas State]], [[2018 Georgia Southern Eagles football team|Georgia Southern]], [[2018 Louisiana Ragin' Cajuns football team|Louisiana]], [[2018 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]], [[2018 Troy Trojans football team|Troy]]
+
+Number of bowl berths available: 78<br>Number of bowl-eligible teams: 82
+
+====Bowl-eligible teams that were not invited====
+*[[2018 Conference USA football season|C-USA]] (1): [[2018 Southern Miss Golden Eagles football team|Southern Miss]] (6–5)
+*[[2018 Mid-American Conference football season|MAC]] (1): [[2018 Miami RedHawks football team|Miami (Ohio)]] (6–6)
+*[[2018 Mountain West Conference football season|Mountain West]] (1): [[2018 Wyoming Cowboys football team|Wyoming]] (6–6)
+*[[2018 Sun Belt Conference football season|Sun Belt]] (1): [[2018 Louisiana–Monroe Warhawks football team|Louisiana–Monroe]] (6–6)
+
+====Bowl–ineligible teams====
+*[[2018 American Athletic Conference football season|American]] (5): [[2018 Connecticut Huskies football team|Connecticut]], [[2018 East Carolina Pirates football team|East Carolina]], [[2018 Navy Midshipmen football team|Navy]], [[2018 Tulsa Golden Hurricane football team|Tulsa]], [[2018 SMU Mustangs football team|SMU]]
+*[[2018 Atlantic Coast Conference football season|ACC]] (3): [[2018 Florida State Seminoles football team|Florida State]], [[2018 Louisville Cardinals football team|Louisville]], [[2018 North Carolina Tar Heels football team|North Carolina]]
+*[[2018 Big Ten Conference football season|Big Ten]] (5): [[2018 Illinois Fighting Illini football team|Illinois]], [[2018 Indiana Hoosiers football team|Indiana]], [[2018 Maryland Terrapins football team|Maryland]], [[2018 Nebraska Cornhuskers football team|Nebraska]], [[2018 Rutgers Scarlet Knights football team|Rutgers]]
+*[[2018 Big 12 Conference football season|Big 12]] (3): [[2018 Kansas Jayhawks football team|Kansas]], [[2018 Kansas State Wildcats football team|Kansas State]], [[2018 Texas Tech Red Raiders football team|Texas Tech]]
+*[[2018 Conference USA football season|C-USA]] (7): [[2018 Charlotte 49ers football team|Charlotte]], [[2018 Florida Atlantic Owls football team|Florida Atlantic]], [[2018 Old Dominion Monarchs football team|Old Dominion]], [[2018 Rice Owls football team|Rice]], [[2018 UTEP Miners football team|UTEP]], [[2018 UTSA Roadrunners football team|UTSA]], [[2018 Western Kentucky Hilltoppers football team|Western Kentucky]]
+*[[NCAA Division I FBS independent schools|Independent]] (3): [[2018 Liberty Flames football team|Liberty]]<nowiki>*</nowiki>, [[2018 New Mexico State Aggies football team|New Mexico State]], [[2018 UMass Minutemen football team|UMass]]
+*[[2018 Mid-American Conference football season|MAC]] (5): [[2018 Akron Zips football team|Akron]], [[2018 Ball State Cardinals football team|Ball State]], [[2018 Bowling Green Falcons football team|Bowling Green]], [[2018 Central Michigan Chippewas football team|Central Michigan]], [[2018 Kent State Golden Flashes football team|Kent State]]
+*[[2018 Mountain West Conference football season|Mountain West]] (5): [[2018 Air Force Falcons football team|Air Force]], [[2018 Colorado State Rams football team|Colorado State]], [[2018 New Mexico Lobos football team|New Mexico]], [[2018 San Jose State Spartans football team|San Jose State]], [[2018 UNLV Rebels football team|UNLV]]
+*[[2018 Pac-12 Conference football season|Pac-12]] (5): [[2018 Arizona Wildcats football team|Arizona]], [[2018 Colorado Buffaloes football team|Colorado]], [[2018 Oregon State Beavers football team|Oregon State]], [[2018 UCLA Bruins football team|UCLA]], [[2018 USC Trojans football team|USC]]
+*[[2018 Southeastern Conference football season|SEC]] (3): [[2018 Arkansas Razorbacks football team|Arkansas]], [[2018 Ole Miss Rebels football team|Ole Miss]]<nowiki>**</nowiki>, [[2018 Tennessee Volunteers football team|Tennessee]]
+*[[2018 Sun Belt Conference football season|Sun Belt]] (4): [[2018 Coastal Carolina Chanticleers football team|Coastal Carolina]], [[2018 Georgia State Panthers football team|Georgia State]], [[2018 South Alabama Jaguars football team|South Alabama]], [[2018 Texas State Bobcats football team|Texas State]]
+
+Number of bowl-ineligible teams: 48
+
+<nowiki>*</nowiki> Liberty was not bowl-eligible until 2019 due to their transition from FCS to FBS. If Liberty had at least six wins and there were not enough bowl-eligible teams, they could have requested an NCAA waiver to participate in a bowl;<ref>{{cite web |url=https://www.nbcsports.com/college-football/news/its-july-1-so-liberty-is-now-officially-college-footballs-newest-fbs-program-idaho-drops-to-fcs |title=It's July 1, so Liberty is now officially college football's newest FBS program; Idaho drops to FCS |first=Kevin |last=McGuire |website=[[NBC Sports]] |date=July 1, 2018 |access-date=September 9, 2018}}</ref> Liberty did reach six wins, but there were more than enough bowl-eligible teams to fill the available bids.
+
+<nowiki>**</nowiki> Ole Miss, who finished their regular season with a 5–7 record, was under a self-imposed two-year bowl ban that applied for the 2017 and 2018 seasons.
+
+===College Football Playoff===
+Starting with the 2014–15 postseason, six [[College Football Playoff]] (CFP) bowl games took turns hosting two semifinal playoff games on a rotating basis. For this season, the [[Cotton Bowl Classic|Cotton Bowl]] and the [[Orange Bowl]] hosted the semifinal games, with the winners advancing to the [[2019 College Football Playoff National Championship]] at [[Levi's Stadium]] in [[Santa Clara, California]].
+{{2019 College Football Playoff}}
+
+===Conference performance in bowl games===
+
+{| class="wikitable sortable"
+! Conference !! Total games !! Wins !! Losses !! Pct.
+|- align="center"
+| SEC || 12 (11) || 6 || 5 || {{Winning percentage|6|5}}
+|- align="center"
+| ACC || 12 || 6 || 6 || {{Winning percentage|6|6}}
+|- align="center"
+| Big Ten || 9 || 5 || 4 || {{Winning percentage|5|4}}
+|- align="center"
+| Pac-12 || 7 || 3 || 4 || {{Winning percentage|3|4}}
+|- align="center"
+| Big 12 || 7 || 4 || 3 || {{Winning percentage|4|3}}
+|- align="center"
+| MW || 6 (5) || 3 || 2 || {{Winning percentage|3|2}}
+|- align="center"
+| The American || 7 || 2 || 5 || {{Winning percentage|2|5}}
+|- align="center"
+| C-USA || 6 || 4 || 2 || {{Winning percentage|4|2}}
+|- align="center"
+| MAC || 6 || 1 || 5 || {{Winning percentage|1|5}}
+|- align="center"
+| Independents || 3 || 2 || 1 || {{Winning percentage|2|1}}
+|- align="center"
+| Sun Belt || 5 || 3 || 2 || {{Winning percentage|3|2}}
+|}
+
+==Awards and honors==
+
+===Heisman Trophy voting===
+''The [[Heisman Trophy]] is given to the year's most outstanding player''
+
+{| class="wikitable"
+! Player !! School !! Position !! 1st !! 2nd !! 3rd !! Total
+|-
+| '''[[Kyler Murray]]''' || '''[[2018 Oklahoma Sooners football team|Oklahoma]]''' || '''QB''' || '''517''' || '''278''' || '''60''' || '''2,167'''
+|-
+| [[Tua Tagovailoa]] || [[2018 Alabama Crimson Tide football team|Alabama]] || QB || 299 || 431 || 122 || 1,871
+|-
+| [[Dwayne Haskins]] || [[2018 Ohio State Buckeyes football team|Ohio State]] || QB || 46 || 111 || 423 || 783
+|-
+| [[Will Grier]] || [[2018 West Virginia Mountaineers football team|West Virginia]] || QB || 4 || 17 || 80 || 126
+|-
+| [[Gardner Minshew]] || [[2018 Washington State Cougars football team|Washington State]] || QB || 6 || 15 || 74 || 122
+|-
+| [[McKenzie Milton]] || [[2018 UCF Knights football team|UCF]] || QB || 4 || 4 || 19 || 39
+|-
+| [[Travis Etienne]] || [[2018 Clemson Tigers football team|Clemson]] || RB || 0 || 6 || 17 || 29
+|-
+| [[Quinnen Williams]] || Alabama || DT || 1 || 4 || 16 || 27
+|-
+| [[Jonathan Taylor (American football)|Jonathan Taylor]] || [[2018 Wisconsin Badgers football team|Wisconsin]] || RB || 1 || 2 || 19 || 26
+|-
+| [[Darrell Henderson]] || [[2018 Memphis Tigers football team|Memphis]] || RB || 0 || 3 || 15 || 21
+|}
+
+===Other overall===
+* [[Archie Griffin Award]] (MVP):[[Trevor Lawrence]], QB, Clemson<ref>{{cite news|url=https://clemsonsportstalk.com/s/3264/trevor-lawrence-collects-2018-archie-griffin-award |title=Trevor Lawrence Collects 2018 Archie Griffin Award |agency=Clemson Sports Talk |website=clemsonsportstalk.com |date=January 15, 2019 |access-date=February 19, 2019}}</ref>
+* [[Associated Press College Football Player of the Year Award|AP Player of the Year]]: Kyler Murray, QB, Oklahoma<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25469579/university-oklahoma-quarterback-kyler-murray-wins-associated-press-college-football-player-year |title=Sooners' Kyler Murray wins AP college football Player of the Year, beating out Tide's Tua Tagovailoa |agency=Associated Press |website=ESPN.com |date=December 6, 2018 |access-date=December 6, 2018}}</ref>
+* [[Chic Harley Award]] (Player of the Year): Dwayne Haskins, QB, Ohio State
+* [[Maxwell Award]] (top player): Tua Tagovailoa, QB, Alabama
+* [[Sporting News College Football Player of the Year|SN Player of the Year]]: Tua Tagovailoa, QB, Alabama
+* [[Walter Camp Award]] (top player): Tua Tagovailoa, QB, Alabama<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25471381/alabama-quarterback-tua-tagovailoa-wins-walter-camp-award |title=Alabama quarterback Tua Tagovailoa wins Walter Camp Award |website=ESPN.com |date=December 6, 2018 |access-date=December 6, 2018}}</ref>
+
+===Special overall===
+* [[Burlsworth Trophy]] (top player who began as walk-on): [[Hunter Renfrow]], WR, [[2018 Clemson Tigers football team|Clemson]]
+* [[Paul Hornung Award]] (most versatile player): [[Rondale Moore]], WR/RS, [[2018 Purdue Boilermakers football team|Purdue]]<ref>{{cite news|url=http://www.wdrb.com/story/39591255/trinity-grad-rondale-moore-wins-2018-paul-hornung-award |title=Purdue star and Trinity grad Rondale Moore wins 2018 Paul Hornung Award |publisher=[[WDRB]] |location=[[Louisville, Kentucky|Louisville, KY]] |date=December 5, 2018 |access-date=December 6, 2018}}</ref>
+* [[Jon Cornish Trophy]] (top Canadian player): [[Nathan Rourke]], QB, [[2018 Ohio Bobcats football team|Ohio]]
+* [[William V. Campbell Trophy|Campbell Trophy]] ("academic Heisman"): [[Christian Wilkins]], DT, Clemson<ref>{{cite press release|url=https://footballfoundation.org/news/2018/12/3/football-clemsons-christian-wilkins-awarded-nffs-29th-william-v-campbell-trophy.aspx |title=Clemson's Christian Wilkins Awarded NFF's 29th William V. Campbell Trophy® |publisher=[[National Football Foundation]] |date=December 3, 2018 |access-date=December 6, 2018}}</ref>
+* [[Wuerffel Trophy]] (humanitarian-athlete): [[Drue Tranquill]], LB, [[2018 Notre Dame Fighting Irish football team|Notre Dame]]<ref>{{cite press release|url=https://fightingirish.com/news/2018/12/04/football-drue-tranquill-named-finalist-for-william-v-campbell-trophy-2 |title=Drue Tranquill Selected as 14th Wuerffel Trophy Recipient |publisher=[[Notre Dame Fighting Irish]] |date=December 4, 2018 |access-date=December 6, 2018}}</ref>
+* [[List of Senior CLASS Award football winners|Senior CLASS Award]] (senior student-athlete):
+** Joe Dineen Jr., LB, [[2018 Kansas Jayhawks football team|Kansas]]
+** '''[[Will Grier]]''', QB, [[2018 West Virginia Mountaineers football team|West Virginia]]
+** [[Hale Hentges]], TE, Alabama
+** [[Patrick Laird]], RB, California
+** [[Drew Lock]], QB, [[2018 Missouri Tigers football team|Missouri]]
+** [[Bryce Love]], RB, [[2018 Stanford Cardinal football team|Stanford]]
+** Dalton Risner, OL, [[2018 Kansas State Wildcats football team|Kansas State]]
+** [[Cameron Smith (linebacker)|Cameron Smith]], LB, [[2018 USC Trojans football team|USC]]
+** Christian Wilkins, DT, Clemson
+** Khari Willis, S, [[2018 Michigan State Spartans football team|Michigan State]]
+
+===Offense===
+'''Quarterback'''
+
+* [[Davey O'Brien Award]]: [[Kyler Murray]], [[2018 Oklahoma Sooners football team|Oklahoma]]
+* [[Johnny Unitas Award]] (senior/4th year quarterback): [[Gardner Minshew]],<ref>{{Cite web|url=https://mailchi.mp/coforce/gardner-minshew-ii-wins-2018-johnny-unitas-golden-arm-award-presented-by-a-o-smith|title = Gardner Minshew, II Wins 2018 Johnny Unitas Golden Arm Award® Presented by A. O. Smith}}</ref> [[2018 Washington State Cougars football team|Washington State]]
+* [[Manning Award]]:  [[Kyler Murray]], [[2018 Oklahoma Sooners football team|Oklahoma]]
+* [[Sammy Baugh Trophy]] (passing quarterback): Dwayne Haskins, Ohio State
+
+'''Running back'''
+
+* [[Doak Walker Award]]: [[Jonathan Taylor (American football)|Jonathan Taylor]], [[2018 Wisconsin Badgers football team|Wisconsin]]
+
+'''Wide receiver'''
+
+* [[Fred Biletnikoff Award]]: [[Jerry Jeudy]], [[2018 Alabama Crimson Tide football team|Alabama]]
+
+'''Tight end'''
+
+* [[John Mackey Award]]: [[T. J. Hockenson]], [[2018 Iowa Hawkeyes football team|Iowa]]<ref>{{cite web|url=https://whotv.com/2018/12/05/t-j-hockenson-wins-mackey-award-as-nations-top-tight-end/|title=T.J. Hockenson wins Mackey Award as nation's top tight end|first=Dan|last=Hendrickson|date=December 5, 2018|website=WHOtv.com|access-date=December 6, 2018|archive-date=December 5, 2018|archive-url=https://web.archive.org/web/20181205224559/https://whotv.com/2018/12/05/t-j-hockenson-wins-mackey-award-as-nations-top-tight-end/|url-status=dead}}</ref>
+
+'''Lineman''':
+
+* [[Dave Rimington Trophy]] (center): [[Garrett Bradbury]], [[2018 NC State Wolfpack football team|NC State]]
+* [[Joe Moore Award]] (offensive line): Oklahoma
+
+===Defense===
+* [[Bronko Nagurski Trophy]] (defensive player): [[Josh Hines-Allen|Josh Allen]], LB, [[2018 Kentucky Wildcats football team|Kentucky]]
+* [[Chuck Bednarik Award]] (defensive player): Josh Allen, Kentucky
+* [[Lott Trophy]] (defensive impact): Josh Allen, Kentucky
+
+'''Defensive front'''
+
+* [[Touchdown Club of Columbus#The Bill Willis Trophy|Bill Willis Award]] (defensive lineman): [[Quinnen Williams]], [[2018 Alabama Crimson Tide football team|Alabama]]
+* [[Dick Butkus Award]] (linebacker): [[Devin White]], [[2018 LSU Tigers football team|LSU]]
+* [[Touchdown Club of Columbus#The Jack Lambert Trophy|Jack Lambert Trophy]] (linebacker): Josh Allen, Kentucky
+* [[Ted Hendricks Award]] (defensive end): [[Clelin Ferrell]], [[2018 Clemson Tigers football team|Clemson]]
+
+'''Defensive back'''
+
+*[[Jim Thorpe Award|Paycom Jim Thorpe Award]]: [[Deandre Baker]], [[2018 Georgia Bulldogs football team|Georgia]]
+*[[Touchdown Club of Columbus#The Jack Tatum Trophy|Jack Tatum Trophy]]: [[Grant Delpit]], LSU
+
+===Special teams===
+* [[Lou Groza Award]] (placekicker): [[Andre Szmyt]], [[2018 Syracuse Orange football team|Syracuse]]<ref>{{cite news|url=https://www.syracuse.com/orangefootball/index.ssf/2018/12/andre_szmyt_lou_groza_award_syracuse_football_kicker.html |title=From walk-on to nation's best, Syracuse football K Andre Szmyt wins Lou Groza Award |first=Stephen |last=Bailey |newspaper=[[The Post-Standard]] |location=[[Syracuse, New York|Syracuse, NY]] |date=December 6, 2018 |access-date=December 7, 2018}}</ref>
+* [[Ray Guy Award]] (punter): [[Braden Mann]], [[2018 Texas A&M Aggies football team|Texas A&M]]
+* [[Jet Award]] (return specialist): [[Savon Scarver]], [[2018 Utah State Aggies football team|Utah State]]
+* [[Peter Mortell Holder of the Year Award|Peter Mortell Award]] (holder): Mac Loudermilk, [[2018 UCF Knights football team|UCF]]
+
+===Other positional awards===
+*[[Outland Trophy]] (interior lineman on either offense or defense): Quinnen Williams, Alabama
+
+===Coaches===
+* [[AFCA Coach of the Year]]: [[Mike Leach (American football coach)|Mike Leach]], [[2018 Washington State Cougars football team|Washington State]]<ref>{{cite press release|url=https://www.afca.com/mike-leach-headlines-afca-2018-national-coach-of-the-year-award-winners/ |title= Mike Leach Headlines AFCA 2018 National Coach of the Year Award Winners |publisher=[[American Football Coaches Association]] |date=January 8, 2019 |access-date=January 8, 2019}}</ref>
+* [[Associated Press College Football Coach of the Year Award|AP Coach of the Year]]: [[Brian Kelly (American football coach)|Brian Kelly]], [[2018 Notre Dame Fighting Irish football team|Notre Dame]]
+* [[Bobby Dodd Coach of the Year Award|Bobby Dodd Coach of the Year]]: Brian Kelly, Notre Dame<ref>{{cite web|url=http://www.thedoddtrophy.com/notre-dame-coach-brian-kelly-wins-2018-dodd-trophy/ |title= Notre Dame Coach Brian Kelly Wins 2018 Dodd Trophy |website=www.TheDoddTrophy.com |date=December 28, 2018 |access-date=July 25, 2019}}</ref>
+* [[Eddie Robinson Coach of the Year Award|Eddie Robinson Coach of the Year]]: [[Bill Clark (American football)|Bill Clark]], [[2018 UAB Blazers football team|UAB]]
+* [[George Munger Award|George Munger Collegiate Coach of the Year]]: [[Jeff Monken]], [[2018 Army Black Knights football team|Army]]<ref>{{cite press release|url=https://www.maxwellfootballclub.org/the-2018-george-munger-collegiate-coach-of-the-year-winner-announced/ |title= Maxwell Football Club Announces Army West Point's Jeff Monken as George Munger Collegiate Coach of the Year |publisher=[[Maxwell Football Club]] |date=January 3, 2019 |access-date=January 3, 2019}}</ref>
+* [[Home Depot Coach of the Year]]: Brian Kelly, Notre Dame<ref>{{cite press release|url=https://espnpressroom.com/press-release/notre-dame-head-coach-brian-kelly-winner-of-the-home-depot-coach-of-the-year-award-iowas-t-j-hockenson-named-the-2018-john-mackey-award-recipient/ |title= Notre Dame Head Coach Brian Kelly Winner of The Home Depot Coach of The Year Award; Iowa's T.J. Hockenson Named the 2018 John Mackey Award Recipient |publisher=ESPN |date=December 5, 2018 |access-date=December 6, 2018}}</ref>
+* [[Paul "Bear" Bryant Award]]: [[Dabo Swinney]], [[2018 Clemson Tigers football team|Clemson]]
+* [[Sporting News College Football Coach of the Year|''Sporting News'' Coach of the Year]]: [[Bill Clark (American football)|Bill Clark]], [[2018 UAB Blazers football team|UAB]]
+* [[Walter Camp Coach of the Year Award|Walter Camp Coach of the Year]]: Nick Saban, Alabama
+
+====Assistants====
+* [[AFCA Coach of the Year#Assistant Coach of the Year Award|AFCA Assistant Coach of the Year]]: [[Jeff Faris]], TE, [[2018 Duke Blue Devils football team|Duke]]<ref>{{cite press release|url=https://www.afca.com/afca-announces-2018-assistant-coach-of-the-year-award-winners/ |title=AFCA Announces 2018 Assistant Coach of the Year Award Winners |publisher=American Football Coaches Association |date=November 27, 2018 |access-date=December 10, 2018}}</ref>
+* [[Broyles Award]]: [[Mike Locksley]], [[Offensive coordinator|OC]], Alabama
+
+===All-Americans===
+{{Main|2018 College Football All-America Team}}
+
+==Rankings==
+{{Main|2018 NCAA Division I FBS football rankings}}
+
+===CFB Playoff final rankings===
+
+On December 2, 2018, the College Football Playoff selection committee announced its final team rankings for the year.
+
+{| class="wikitable sortable"
+! Rank !! Team !! W–L !! Conference and standing !! Bowl game
+|-
+| {{center|1}} || [[2018 Alabama Crimson Tide football team|Alabama]] || {{center|13–0}} || [[2018 Southeastern Conference football season|SEC]] Champions || [[2018 Orange Bowl|Orange Bowl]] ([[College Football Playoff|CFP]] Semifinal No. 1)
+|-
+| {{center|2}} || [[2018 Clemson Tigers football team|Clemson]] || {{center|13–0}} || [[2018 Atlantic Coast Conference football season|ACC]] Champions|| [[2018 Cotton Bowl Classic|Cotton Bowl]] (CFP Semifinal No. 2)
+|-
+| {{center|3}} || [[2018 Notre Dame Fighting Irish football team|Notre Dame]] || {{center|12–0}} || [[NCAA Division I FBS independent schools|Independent]] || Cotton Bowl (CFP Semifinal No. 2)
+|-
+| {{center|4}} || [[2018 Oklahoma Sooners football team|Oklahoma]] || {{center|12–1}} || [[2018 Big 12 Conference football season|Big 12]] Champions || Orange Bowl (CFP Semifinal No. 1)
+|-
+| {{center|5}} || [[2018 Georgia Bulldogs football team|Georgia]] || {{center|11–2}} || SEC East Division champions || [[2019 Sugar Bowl|Sugar Bowl]]
+|-
+| {{center|6}} || [[2018 Ohio State Buckeyes football team|Ohio State]] || {{center|12–1}} || [[2018 Big Ten Conference football season|Big Ten]] Champions || [[2019 Rose Bowl|Rose Bowl]]
+|-
+| {{center|7}} || [[2018 Michigan Wolverines football team|Michigan]] || 10–2 || Big Ten East Division co-champions || [[2018 Peach Bowl (December)|Peach Bowl]]
+|-
+| {{center|8}} || [[2018 UCF Knights football team|UCF]] || 12–0 || [[2018 American Athletic Conference football season|AAC]] Champions || [[2019 Fiesta Bowl (January)|Fiesta Bowl]]
+|-
+| {{center|9}} || [[2018 Washington Huskies football team|Washington]] || 10–3 || [[2018 Pac-12 Conference football season|Pac-12]] Champions || Rose Bowl
+|-
+| {{center|10}} || [[2018 Florida Gators football team|Florida]] || 9–3 || SEC East Division second place (tie) || Peach Bowl
+|-
+| {{center|11}} || [[2018 LSU Tigers football team|LSU]] || 9–3 || SEC West Division second place (tie) || Fiesta Bowl
+|-
+| {{center|12}} || [[2018 Penn State Nittany Lions football team|Penn State]] || 9–3 || Big Ten East Division third place || [[2019 Citrus Bowl|Citrus Bowl]]
+|-
+| {{center|13}} || [[2018 Washington State Cougars football team|Washington State]] || 10–2 || Pac-12 North Division co-champions || [[2018 Alamo Bowl|Alamo Bowl]]
+|-
+| {{center|14}} || [[2018 Kentucky Wildcats football team|Kentucky]] || 9–3 || SEC East Division second place (tie) || Citrus Bowl
+|-
+| {{center|15}} || [[2018 Texas Longhorns football team|Texas]] || 9–4 || Big 12 second place || Sugar Bowl
+|-
+| {{center|16}} || [[2018 West Virginia Mountaineers football team|West Virginia]] || 8–3 || Big 12 third place (tie) || [[2018 Camping World Bowl|Camping World Bowl]]
+|-
+| {{center|17}} || [[2018 Utah Utes football team|Utah]] || 9–4 || Pac-12 South Division champions || [[2018 Holiday Bowl|Holiday Bowl]]
+|-
+| {{center|18}} || [[2018 Mississippi State Bulldogs football team|Mississippi State]] || 8–4 || SEC fourth place || [[2019 Outback Bowl|Outback Bowl]]
+|-
+| {{center|19}} || [[2018 Texas A&M Aggies football team|Texas A&M]] || 8–4 || SEC second place (tie) || [[2018 Gator Bowl|Gator Bowl]]
+|-
+| {{center|20}} || [[2018 Syracuse Orange football team|Syracuse]] || 9–3 || ACC Atlantic Division second place || Camping World Bowl
+|-
+| {{center|21}} || [[2018 Fresno State Bulldogs football team|Fresno State]] || 11–2 || [[2018 Mountain West Conference football season|MW]] champions || [[2018 Las Vegas Bowl|Las Vegas Bowl]]
+|-
+| {{center|22}} || [[2018 Northwestern Wildcats football team|Northwestern]] || 8–5 || Big Ten West Division champions || Holiday Bowl
+|-
+| {{center|23}} || [[2018 Pitt Panthers football team|Missouri]] || 8-5 || SEC East Division fourth place (tie) || [[2018 Liberty Bowl|Liberty Bowl]]
+|-
+| {{center|24}} || [[2018 Iowa State Cyclones football team|Iowa State]] || 8–4 || Big 12 third place (tie) || Alamo Bowl
+|-
+| {{center|25}} || [[2018 Boise State Broncos football team|Boise State]] || 10–3 || MW Mountain Division champions || [[2018 First Responder Bowl|First Responder Bowl]] 
+|}
+
+===Final rankings===
+{|class="wikitable"
+|-
+!|Rank
+!|Associated Press
+!colspan'"1"|Coaches' Poll
+|-
+! 1
+| [[2018 Clemson Tigers football team|Clemson]]
+| [[2018 Clemson Tigers football team|Clemson]]
+|-
+! 2
+| [[2018 Alabama Crimson Tide football team|Alabama]]
+| [[2018 Alabama Crimson Tide football team|Alabama]]
+|-
+! 3
+| [[2018 Ohio State Buckeyes football team|Ohio State]]
+| [[2018 Ohio State Buckeyes football team|Ohio State]]
+|-
+! 4
+| [[2018 Oklahoma Sooners football team|Oklahoma]]
+| [[2018 Oklahoma Sooners football team|Oklahoma]]
+|-
+! 5
+| [[2018 Notre Dame Fighting Irish football team|Notre Dame]]
+| [[2018 Notre Dame Fighting Irish football team|Notre Dame]]
+|-
+! 6
+| [[2018 LSU Tigers football team|LSU]]
+| [[2018 Florida Gators football team|Florida]]
+|-
+! 7
+| [[2018 Florida Gators football team|Florida]]
+| [[2018 LSU Tigers football team|LSU]]
+|-
+! 8
+| [[2018 Georgia Bulldogs football team|Georgia]]
+| [[2018 Georgia Bulldogs football team|Georgia]]
+|-
+! 9
+| [[2018 Texas Longhorns football team|Texas]]
+| [[2018 Texas Longhorns football team|Texas]]
+|-
+! 10
+| [[2018 Washington State Cougars football team|Washington State]]
+| [[2018 Washington State Cougars football team|Washington State]]
+|-
+! 11
+| [[2018 UCF Knights football team|UCF]]
+| [[2018 Kentucky Wildcats football team|Kentucky]]
+|-
+! 12
+| [[2018 Kentucky Wildcats football team|Kentucky]]
+| [[2018 UCF Knights football team|UCF]]
+|-
+! 13
+| [[2018 Washington Huskies football team|Washington]]
+| [[2018 Washington Huskies football team|Washington]]
+|-
+! 14
+| [[2018 Michigan Wolverines football team|Michigan]]
+| [[2018 Michigan Wolverines football team|Michigan]]
+|-
+! 15
+| [[2018 Syracuse Orange football team|Syracuse]]
+| [[2018 Syracuse Orange football team|Syracuse]]
+|-
+! 16
+| [[2018 Texas A&M Aggies football team|Texas A&M]]
+| [[2018 Texas A&M Aggies football team|Texas A&M]]
+|-
+! 17
+| [[2018 Penn State Nittany Lions football team|Penn State]]
+| [[2018 Penn State Nittany Lions football team|Penn State]]
+|-
+! 18
+| [[2018 Fresno State Bulldogs football team|Fresno State]]
+| [[2018 Fresno State Bulldogs football team|Fresno State]]
+|-
+! 19
+| [[2018 Army Black Knights football team|Army]]
+| [[2018 Northwestern Wildcats football team|Northwestern]]
+|-
+! 20
+| [[2018 West Virginia Mountaineers football team|West Virginia]]
+| [[2018 Army Black Knights football team|Army]]
+|-
+! 21
+| [[2018 Northwestern Wildcats football team|Northwestern]]
+| [[2018 Utah State Aggies football team|Utah State]]
+|-
+! 22
+| [[2018 Utah State Aggies football team|Utah State]]
+| [[2018 West Virginia Mountaineers football team|West Virginia]]
+|-
+! 23
+| [[2018 Boise State Broncos football team|Boise State]]
+| [[2018 Cincinnati Bearcats football team|Cincinnati]]
+|-
+! 24
+| [[2018 Cincinnati Bearcats football team|Cincinnati]]
+| [[2018 Boise State Broncos football team|Boise State]]
+|-
+! 25
+| [[2018 Iowa Hawkeyes football team|Iowa]]
+| [[2018 Mississippi State Bulldogs football team|Mississippi State]]
+|-
+|}
+
+==Coaching changes==
+===Preseason and in-season===
+This is restricted to coaching changes taking place on or after May 1, 2018. For coaching changes that occurred earlier in 2018, see [[2017 NCAA Division I FBS football season#Coaching changes|2017 NCAA Division I FBS end-of-season coaching changes]].
+
+{| class="wikitable sortable"
+|-
+!Team
+!Outgoing coach
+!Date
+!Reason
+!Replacement
+|-
+| [[Bowling Green Falcons football|Bowling Green]]
+| [[Mike Jinks]]
+| October 14
+| Fired
+| [[Carl Pelini]] (interim)
+|-
+| [[Maryland Terrapins football|Maryland]]
+| [[D. J. Durkin]]
+| October 31
+| Fired
+| [[Matt Canada]] (interim)
+|-
+| [[Louisville Cardinals football|Louisville]]
+| [[Bobby Petrino]]
+| November 11
+| Fired
+| [[Lorenzo Ward]] (interim)
+|-
+| [[Colorado Buffaloes football|Colorado]]
+| [[Mike MacIntyre]]
+| November 18
+| Fired
+| [[Kurt Roper]] (interim)
+|-
+| [[Texas State Bobcats football|Texas State]]
+| [[Everett Withers]]
+| November 18
+| Fired
+| [[Chris Woods (American football coach)|Chris Woods]] (interim)
+|-
+| [[East Carolina Pirates football|East Carolina]]
+| [[Scottie Montgomery]]
+| November 29
+| Fired
+| [[David Blackwell (American football)|David Blackwell]] (interim)
+|-
+| [[Utah State Aggies football|Utah State]]
+| [[Matt Wells (American football coach)|Matt Wells]]
+| November 29
+| Hired as head coach by Texas Tech 
+| [[Frank Maile]] (interim, bowl)
+|-
+| [[Appalachian State Mountaineers football|Appalachian State]]
+| [[Scott Satterfield]]
+| December 4
+| Hired as head coach by Louisville
+| [[Mark Ivey]] (interim, bowl)
+|-
+| [[Temple Owls football|Temple]]
+| [[Geoff Collins (American football)|Geoff Collins]]
+| December 7
+| Hired as head coach by Georgia Tech
+| [[Ed Foley]] (interim, bowl)
+|}
+
+{{notelist|group="In–season coaching"}}
+
+===End of season===
+This list includes coaching changes announced during the season that did not take effect until the end of the season.
+
+{| class="wikitable season"
+|-
+!Team
+!Conf.
+!Outgoing coach
+!Date
+!Reason
+!Replacement
+|-
+|[[Kansas Jayhawks football|Kansas]]
+|[[Big 12 Conference|Big 12]]
+|[[David Beaty (American football)|David Beaty]]
+|November 4
+|Fired (effective at end of season)<ref>{{cite web|url=https://www.cbssports.com/college-football/news/kansas-fires-football-coach-david-beaty-who-went-6-39-and-will-finish-season-with-jayhawks/|title=Kansas fires football coach David Beaty, who went 6-39 and will finish season with Jayhawks|work=[[CBS Sports]]|date=4 November 2018|access-date=4 November 2018}}</ref>
+|[[Les Miles]]
+|-
+|[[Charlotte 49ers football|Charlotte]]
+|[[Conference USA|C-USA]]
+|[[Brad Lambert (American football)|Brad Lambert]]
+|November 18
+|Fired (effective at end of season)
+|[[Will Healy]]
+|-
+|[[UMass Minutemen football|UMass]]
+|[[NCAA Division I FBS independent schools|Independent]]
+|[[Mark Whipple]]
+|November 20
+|Agreed to part ways
+|[[Walt Bell]]<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25445622/walt-bell-florida-state-seminoles-offensive-coordinator-new-umass-minutemen-coach |title=Walt Bell new UMass head coach after 1 year as FSU coordinator |first=Tom |last=VanHaaren |website=ESPN.com |date=December 3, 2018 |access-date=December 3, 2018}}</ref>
+|-
+|[[Central Michigan Chippewas football|Central Michigan]]
+|[[Mid-American Conference|MAC]]
+|[[John Bonamego]]
+|November 23
+|Fired
+|[[Jim McElwain]]<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/25432184/central-michigan-chippewas-hiring-jim-mcelwain-coach|title=Central Michigan hiring Jim McElwain as coach|website=ESPN.com|date=December 2, 2018|access-date=December 2, 2018}}</ref>
+|-
+|[[North Carolina Tar Heels football|North Carolina]]
+|[[Atlantic Coast Conference|ACC]]
+|[[Larry Fedora]]
+|November 25
+|Fired
+|[[Mack Brown]]
+|-
+| [[Texas Tech Red Raiders football|Texas Tech]]
+|[[Big 12 Conference|Big 12]]
+|[[Kliff Kingsbury]]
+|November 25
+|Fired<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/25373953/kliff-kingsbury-fired-texas-tech-losing-season|title=Kliff Kingsbury fired after third straight losing season|work=Espn.com|date=25 November 2018|access-date=25 November 2018}}</ref>
+|[[Matt Wells (American football coach)|Matt Wells]]
+|-
+|[[Western Kentucky Hilltoppers football|Western Kentucky]]
+|[[Conference USA|C-USA]]
+|[[Mike Sanford Jr.|Mike Sanford]]
+|November 25
+|Fired
+|[[Tyson Helton]]
+|-
+|[[Bowling Green Falcons football|Bowling Green]]
+|[[Mid-American Conference|MAC]]
+|[[Carl Pelini]] (interim)
+|November 28
+|Permanent replacement
+|[[Scot Loeffler]]
+|-
+|[[Georgia Tech Yellow Jackets football|Georgia Tech]]
+|[[Atlantic Coast Conference|ACC]]
+|[[Paul Johnson (American football coach, born 1957)|Paul Johnson]]
+|November 28
+|Retired (effective after Georgia Tech's bowl game)<ref>{{Cite news|url=https://www.espn.com/college-football/story/_/id/25400591/paul-johnson-retire-coach-georgia-tech-yellow-jackets|title=Sources: Johnson to retire as Georgia Tech coach|work=ESPN.com|access-date=2018-11-28|language=en}}</ref>
+|[[Geoff Collins (American football)|Geoff Collins]]
+|-
+|[[Texas State Bobcats football|Texas State]]
+|[[Sun Belt Conference|Sun Belt]]
+|[[Chris Woods (American football coach)|Chris Woods]] (interim)
+|November 28
+|Permanent replacement
+|[[Jake Spavital]]
+|-
+|[[Kansas State Wildcats football|Kansas State]]
+|[[Big 12 Conference|Big 12]]
+|[[Bill Snyder]]
+|December 2
+|Retired<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/25432801/kansas-state-coach-bill-snyder-announce-retirement|title=Kansas State's Bill Snyder to retire after 27 seasons|work=ESPN.com|date=2 December 2018|access-date=2 December 2018}}</ref>
+|[[Chris Klieman]] 
+|-
+|[[Akron Zips football|Akron]]
+|[[Mid-American Conference|MAC]]
+|[[Terry Bowden]]
+|December 2
+|Fired<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/25434221/terry-bowden-fired-head-coach-akron-zips|title=Terry Bowden fired by Akron after seven seasons with Zips|work=ESPN.com|date=2 December 2018|access-date=2 December 2018}}</ref>
+|[[Tom Arth]]
+|-
+|[[East Carolina Pirates football|East Carolina]]
+|[[American Athletic Conference|American]]
+|[[David Blackwell (American football)|David Blackwell]] (interim)
+|December 3
+|Permanent replacement
+|[[Mike Houston (American football)|Mike Houston]]
+|-
+|[[Liberty Flames football|Liberty]]
+|[[NCAA Division I FBS independent schools|Independent]]
+|[[Turner Gill]]
+|December 3
+|Retired
+|[[Hugh Freeze]]
+|-
+|[[Ohio State Buckeyes football|Ohio State]]
+|[[Big Ten Conference|Big Ten]]
+|[[Urban Meyer]] 
+|December 4
+|Retired (effective at end of season)
+|[[Ryan Day]]
+|-
+| [[Louisville Cardinals football|Louisville]]
+| [[Atlantic Coast Conference|ACC]]
+| [[Lorenzo Ward]] (interim)
+| December 4
+| Permanent replacement
+| [[Scott Satterfield]]
+|-
+|[[Maryland Terrapins football|Maryland]]
+|[[Big Ten Conference|Big Ten]]
+|[[Matt Canada]] (interim)
+|December 4
+|Permanent replacement
+|[[Mike Locksley]]
+|-
+|[[Colorado Buffaloes football|Colorado]]
+|[[Pac-12 Conference|Pac-12]]
+|[[Kurt Roper]] (interim)
+|December 5
+|Permanent replacement
+|[[Mel Tucker]]
+|-
+|[[Utah State Aggies football|Utah State]]
+|[[Mountain West Conference|MW]]
+|Frank Maile (interim)
+|December 9
+|Permanent replacement
+|[[Gary Andersen]]
+|-
+|[[Appalachian State Mountaineers football|Appalachian State]]
+|[[Sun Belt Conference|Sun Belt]]
+|Mark Ivey (interim)
+|December 13
+|Permanent replacement
+|[[Eliah Drinkwitz]]
+|-
+|[[Temple Owls football|Temple]]
+|[[American Athletic Conference|American]]
+|[[Ed Foley]] (interim)
+|December 13
+|Permanent replacement
+|[[Rod Carey]]
+|-
+|[[Houston Cougars football|Houston]]
+|[[American Athletic Conference|American]]
+|[[Major Applewhite]]
+|December 30
+|Fired
+|[[Dana Holgorsen]]
+|-
+|[[Miami Hurricanes football|Miami]]
+|[[Atlantic Coast Conference|ACC]]
+|[[Mark Richt]]
+|December 30
+|Retired
+|[[Manny Diaz (American football)|Manny Diaz]]
+|-
+|[[West Virginia Mountaineers football|West Virginia]]
+|[[Big 12 Conference|Big 12]]
+|[[Dana Holgorsen]]
+|January 1
+|Hired as head coach by [[Houston Cougars football|Houston]]
+|[[Neal Brown]]
+|-
+|[[Troy Trojans football|Troy]]
+|[[Sun Belt Conference|Sun Belt]]
+|[[Neal Brown]]
+|January 4
+|Hired as head coach by [[West Virginia Mountaineers football|West Virginia]]
+|[[Chip Lindsey]]
+|-
+|[[Northern Illinois Huskies football|Northern Illinois]]
+|[[Mid-American Conference|MAC]]
+|[[Rod Carey]]
+|January 10
+|Hired as head coach by [[Temple Owls football|Temple]]
+|[[Thomas Hammock]]
+|-
+|[[Coastal Carolina Chanticleers football|Coastal Carolina]]
+|[[Sun Belt Conference|Sun Belt]]
+|[[Joe Moglia]]
+|January 18
+|Resigned
+|[[Jamey Chadwell]]
+|}
+{{notelist|group="In–season coaching"}}
+
+==Television viewers and ratings==
+
+===Most watched regular-season games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2018 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (before 10/30) and [[2018 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]] (thereafter).}}
+{| class="wikitable" style="text-align:center;"
+|-
+! Rank || Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating<ref>{{cite web|url=http://www.sportsmediawatch.com/college-football-tv-ratings/|title=College Football TV Ratings|work=SportsMediaWatch.com|access-date=September 10, 2017}}</ref>  || Significance 
+|-
+| 1
+| November 24, 12:00pm
+| [[2018 Michigan Wolverines football team|No. 4 Michigan]]
+| 39
+| [[2018 Ohio State Buckeyes football team|'''No. 10 Ohio State''']]
+| 62
+| [[Fox Sports|FOX]]
+| 13.20
+| 7.5
+|[[College GameDay (football TV program)|College GameDay]]/[[Michigan–Ohio State football rivalry|Rivalry]]
+|-
+| 2
+| November 3, 8:00pm
+|'''[[2018 Alabama Crimson Tide football team|No. 1 Alabama]]'''
+| 29
+| [[2018 LSU Tigers football team|No. 3 LSU]]
+| 0
+| [[SEC on CBS|CBS]]
+| 11.54
+| 6.6
+|College GameDay/[[Alabama–LSU football rivalry|Rivalry]]
+|-
+| 3
+| September 29, 7:30pm
+| '''No. 4 Ohio State'''
+| 27
+| [[2018 Penn State Nittany Lions football team|No. 9 Penn State]]
+| 26
+| [[ESPN College Football on ABC|ABC]]
+| 9.14
+| 5.3
+|College GameDay/[[Ohio State–Penn State football rivalry|Rivalry]]
+|-
+| 4
+| November 24, 3:30pm
+| '''No. 1 Alabama'''
+| 52
+| [[2018 Auburn Tigers football team|Auburn]]
+| 21
+| rowspan="2"|CBS
+| 9.13
+| 5.1
+| [[Iron Bowl|Rivalry]]
+|-
+| 5
+| December 8, 3:00pm
+| [[2018 Navy Midshipmen football team|Navy]]
+| 10
+| '''[[2018 Army Black Knights football team|Army]]'''
+| 17
+| 8.05
+| 5.0
+|College GameDay/[[Army–Navy Game|Rivalry]]
+|-
+| 6
+| November 24, 8:00pm
+| '''[[2018 Notre Dame Fighting Irish football team|No. 3 Notre Dame]]'''
+| 24
+| [[2018 USC Trojans football team|USC]]
+| 17
+| rowspan="2"|ABC
+| 7.74
+| 4.4
+| [[Notre Dame–USC football rivalry|Rivalry]]
+|-
+| 7
+| September 15, 8:00pm
+|'''No. 4 Ohio State'''
+| 40
+|[[2018 TCU Horned Frogs football team|No. 15 TCU]]
+| 28
+| 7.23
+| 4.25
+|College GameDay
+|-
+| 8
+| September 1, 7:30pm
+| No. 14 Michigan
+| 17
+| '''No. 12 Notre Dame'''
+| 24
+| [[Notre Dame Football on NBC|NBC]]
+| 7.09
+| 4.0
+|College GameDay/[[Michigan–Notre Dame football rivalry|Rivalry]]
+|-
+| 9
+| September 2, 7:30pm
+| [[2018 Miami Hurricanes football team|No. 8 Miami (FL)]]
+| 17
+| '''No. 25 LSU'''
+| 33
+| ABC
+| 6.56
+| 3.8
+|[[Advocare Classic]]
+|-
+| 10
+| October 27, 3:30pm
+| [[2018 Florida Gators football team|No. 9 Florida]]
+| 17
+| '''[[2018 Georgia Bulldogs football team|No. 7 Georgia]]'''
+| 36
+| CBS
+| 6.35
+| 3.9
+|College GameDay/[[Florida–Georgia football rivalry|Rivalry]]
+|-
+|}
+
+===Conference championship games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2018 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]].}}
+{| class="wikitable" style="font-size: 95%; text-align:center;"
+|-
+! Rank || Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating<ref>{{cite web |title=College Football TV Ratings |url=http://www.sportsmediawatch.com/college-football-tv-ratings/ |website=Sportsmediawatch.com |date=23 July 2018 |access-date=5 December 2018}}</ref> || Conference || Location
+|-
+|1
+| December 1, 4:00pm
+| '''[[2018 Alabama Crimson Tide football team|No. 1 Alabama]]''' (West)
+| 35
+| [[2018 Georgia Bulldogs football team|No. 4 Georgia]] (East)
+| 28
+| [[SEC on CBS|CBS]]
+| 17.5
+| 10.1
+| [[2018 SEC Championship Game|SEC]]
+| [[Mercedes-Benz Stadium]], [[Atlanta|Atlanta, GA]]
+|-
+|2
+| December 1, 12:00pm
+| [[2018 Texas Longhorns football team|No. 14 Texas]] (No. 2 seed)
+| 27
+| '''[[2018 Oklahoma Sooners football team|No. 5 Oklahoma]]''' (No. 1 seed)
+| 39
+| [[ESPN College Football on ABC|ABC]]
+| 10.2
+| 6.2
+| [[2018 Big 12 Championship Game|Big 12]]
+| [[AT&T Stadium]], [[Arlington, Texas|Arlington, TX]]
+|-
+|3
+| December 1, 8:00pm
+| [[2018 Northwestern Wildcats football team|No. 21 Northwestern]] (West)
+| 21
+| '''[[2018 Ohio State Buckeyes football team|No. 6 Ohio State]]''' (East)
+| 45
+| [[Fox College Football|FOX]]
+| 8.7
+| 5.0
+| [[2018 Big Ten Football Championship Game|Big Ten]]
+| [[Lucas Oil Stadium]], [[Indianapolis|Indianapolis, IN]]
+|-
+| 4
+| December 1, 8:00pm
+|'''[[2018 Clemson Tigers football team|No. 2 Clemson]]''' (Atlantic)
+| 42
+|[[2018 Pittsburgh Panthers football team|Pittsburgh]] (Coastal)
+| 10
+| ABC
+| 4.2
+| 2.5
+| [[2018 ACC Championship Game|ACC]]
+| [[Bank of America Stadium]], [[Charlotte, North Carolina|Charlotte, NC]]
+|-
+| 5
+| November 30, 8:00pm
+|[[2018 Utah Utes football team|No. 17 Utah]] (South)
+| 3
+|'''[[2018 Washington Huskies football team|No. 11 Washington]]''' (North)
+| 10
+| FOX
+| 4.1
+| 2.6
+| [[2018 Pac-12 Football Championship Game|Pac-12]]
+| [[Levi's Stadium]], [[Santa Clara, California|Santa Clara, CA]]
+|-
+|6
+| December 1, 3:30pm
+| [[2018 Memphis Tigers football team|Memphis]] (West)
+| 41
+| '''[[2018 UCF Knights football team|No. 8 UCF]]''' (East)
+| 56
+| ABC
+| 3.3
+| 2.1
+| [[2018 American Athletic Conference Football Championship Game|American]]
+| [[Spectrum Stadium]], [[Orlando, Florida|Orlando, FL]]
+|-
+| 7
+| December 1, 7:45pm
+| '''[[2018 Fresno State Bulldogs football team|No. 25 Fresno State]]''' (West)
+| 19
+| [[2018 Boise State Broncos football team|No. 22 Boise State]] (Mountain)
+| 16
+| rowspan="2"|[[ESPN College Football|ESPN]]
+| 1.0
+| 0.6
+| [[2018 Mountain West Conference Football Championship Game|MW]]
+| [[Albertsons Stadium]], [[Boise, Idaho|Boise, ID]]
+|-
+| 8
+| December 1, 12:00pm
+|[[2018 Louisiana Ragin' Cajuns football team|Louisiana]] (West)
+| 19
+|'''[[2018 Appalachian State Mountaineers football team|Appalachian State]]''' (East)
+| 30
+| 0.90
+| 0.6
+| [[2018 Sun Belt Conference Football Championship Game|Sun Belt]]
+| [[Kidd Brewer Stadium]], [[Boone, North Carolina|Boone, NC]]
+|-
+|9
+| November 30, 7:00pm
+| '''[[2018 Northern Illinois Huskies football team|Northern Illinois]]''' (West)
+| 30
+| [[2018 Buffalo Bulls football team|Buffalo]] (East)
+| 29
+| ESPN2
+| 0.59
+| 0.4
+| [[2018 MAC Championship Game|MAC]]
+| [[Ford Field]], [[Detroit|Detroit, MI]]
+|-
+|10
+| December 1, 1:30pm
+|'''[[2018 UAB Blazers football team|UAB]]''' (West)
+| 27
+|[[2018 Middle Tennessee Blue Raiders football team|Middle Tennessee]] (East)
+| 25
+| [[CBS Sports Network|CBSSN]]
+| n.a
+| n.a
+| [[2018 Conference USA Football Championship Game|C-USA]]
+| [[Johnny "Red" Floyd Stadium]], [[Murfreesboro, Tennessee|Murfreesboro, TN]]
+|}
+
+===Most watched non-CFP bowl games===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2018 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]].}}
+{| class="wikitable" style="font-size: 94%;text-align:center;"
+|-
+! Rank 
+!Game|| Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating || Location
+|-
+|1
+|[[2019 Rose Bowl|Rose Bowl]]
+|January 1, 2019, 5:00pm
+|[[2018 Washington Huskies football team|No. 9 Washington]]
+|23
+|'''[[2018 Ohio State Buckeyes football team|No. 6 Ohio State]]'''
+|'''28'''
+| rowspan="2" |[[ESPN]]/[[ESPN2]]
+|16.8
+|8.9
+|[[Rose Bowl (stadium)|Rose Bowl]], [[Pasadena, California|Pasadena, CA]]
+|-
+|2
+|[[2019 Sugar Bowl|Sugar Bowl]]
+|January 1, 2019, 8:30pm
+|'''[[2018 Texas Longhorns football team|No. 15 Texas]]'''
+|'''28'''
+|[[2018 Georgia Bulldogs football team|No. 5 Georgia]]
+|21
+|13.3
+|7.3
+|[[Mercedes-Benz Superdome]], [[New Orleans, Louisiana]]
+|-
+|3
+|[[2019 Fiesta Bowl (January)|Fiesta Bowl]]
+|January 1, 2019, 1:00pm
+|'''[[2018 LSU Tigers football team|No. 11 LSU]]'''
+|'''40'''
+|[[2018 UCF Knights football team|No. 8 UCF]]
+|32
+|  rowspan="2" |ESPN
+|8.5
+|4.7
+|[[State Farm Stadium]], [[Glendale, Arizona]]
+|-
+|4
+|[[2018 Peach Bowl (December)|Peach Bowl]]
+|December 29, 2018, 12:00pm
+|'''[[2018 Florida Gators football team|No. 10 Florida]]'''
+|'''41'''
+|[[2018 Michigan Wolverines football team|No. 7 Michigan]]
+|15
+|8.4
+|5.0
+|[[Mercedes-Benz Stadium]], [[Atlanta, Georgia]]
+|-
+|5
+|[[2019 Citrus Bowl|Citrus Bowl]]
+|January 1, 2019 1:00pm
+|'''[[2018 Kentucky Wildcats football team|No. 14 Kentucky]]'''
+|'''27'''
+|[[2018 Penn State Nittany Lions football team|No. 12 Penn State]]
+|24
+|[[ESPN College Football on ABC|ABC]]
+|7.7
+|4.4
+|[[Camping World Stadium]], [[Orlando, Florida]]
+|-
+|6
+|[[2018 Alamo Bowl|Alamo Bowl]]
+|December 28, 2018, 9:00pm
+|[[2018 Iowa State Cyclones football team|No. 24 Iowa State]]
+|26
+|'''[[2018 Washington State Cougars football team|No. 13 Washington State]]'''
+|'''28'''
+| rowspan="5" |ESPN
+|5.5
+|3.2
+|[[Alamodome]], [[San Antonio, Texas]]
+|-
+|7
+|[[2018 Gator Bowl|Gator Bowl]]
+|December 31, 2018, 8:00pm
+|[[2018 NC State Wolfpack football team|NC State]]
+|13
+|'''[[2018 Texas A&M Aggies football team|No. 19 Texas A&M]]'''
+|'''52'''
+|5.1
+|2.7
+|[[TIAA Bank Field]], [[Jacksonville, Florida]]
+|-
+|8
+|[[2018 Camping World Bowl|Camping World Bowl]]
+|December 28, 2018, 5:15pm
+|[[2018 West Virginia Mountaineers football team|No. 18 West Virginia]]
+|18
+|'''[[2018 Syracuse Orange football team|No. 20 Syracuse]]'''
+|'''34'''
+|4.8
+|2.8
+|Camping World Stadium, Orlando, Florida
+|-
+|9
+|[[2018 Liberty Bowl|Liberty Bowl]]
+|December 31, 2018, 3:45pm
+|[[2018 Missouri Tigers football team|No. 23 Missouri]]
+|33
+|'''[[2018 Oklahoma State Cowboys football team|Oklahoma State]]'''
+|'''38'''
+|3.8
+|2.3
+|[[Liberty Bowl]], [[Memphis, Tennessee]]
+|-
+|10
+|[[2018 Pinstripe Bowl|Pinstripe Bowl]]
+|December 27, 2018, 5:15pm
+|[[2018 Miami Hurricanes football team|Miami]]
+|3
+|'''[[2018 Wisconsin Badgers football team|Wisconsin]]'''
+|'''35'''
+|3.8
+|2.3
+|[[Yankee Stadium]], [[New York, New York]]
+|-
+|}
+
+===College Football Playoff===
+{{small|All times [[Eastern Time Zone|Eastern]].}}
+{{small|Rankings are from the [[2018 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]].}}
+{| class="wikitable" style="text-align:center;"
+|-
+! Game !! Date !! colspan=4|Matchup !! Network || Viewers (millions) || TV Rating || Location
+|-
+| [[2018 Cotton Bowl|Cotton Bowl]] (semifinal)
+| December 29, 2018, 4:00pm
+| [[2018 Notre Dame Fighting Irish football team|No. 3 Notre Dame]]
+|3
+| '''[[2018 Clemson Tigers football team|No. 2 Clemson]]'''
+|30
+|rowspan="3"| [[ESPN]]
+| 16.9
+| 9.4
+| [[AT&T Stadium]], [[Arlington, TX]]
+|-
+| [[2018 Orange Bowl|Orange Bowl]] (semifinal)
+| December 29, 2018, 8:00pm
+| [[2018 Oklahoma Sooners football team|No. 4 Oklahoma]]
+|34
+| '''[[2018 Alabama Crimson Tide football team|No. 1 Alabama]]'''
+|45
+| 19.1
+| 9.9
+| [[Hard Rock Stadium]], [[Miami Gardens, FL]]
+|-
+| [[2019 College Football Playoff National Championship|National Championship]]
+| January 7, 2019, 8:00pm
+| '''No. 2 Clemson'''
+| 44
+| No. 1 Alabama
+| 16
+| 25.3
+| 13.6
+| [[Levi's Stadium]], [[Santa Clara, CA]]
+|-
+|}
+
+==Attendances==
+
+{| class="wikitable sortable"
+! Team !! G !! Total !! Average
+|-
+| Air Force || 6 || 166,205 || 27,701
+|-
+| Akron || 5 || 92,575 || 18,515
+|-
+| Alabama || 7 || 710,931 || 101,562
+|-
+| Appalachian State || 6 || 131,716 || 21,953
+|-
+| Arizona || 7 || 318,051 || 45,436
+|-
+| Arizona State || 6 || 291,091 || 48,515
+|-
+| Arkansas || 7 || 419,186 || 59,884
+|-
+| Arkansas State || 6 || 119,001 || 19,834
+|-
+| Army West Point || 6 || 190,156 || 31,693
+|-
+| Auburn || 7 || 591,236 || 84,462
+|-
+| Ball State || 6 || 61,725 || 10,288
+|-
+| Baylor || 6 || 248,017 || 41,336
+|-
+| Boise State || 7 || 231,474 || 33,068
+|-
+| Boston College || 7 || 263,363 || 37,623
+|-
+| Bowling Green || 6 || 90,264 || 15,044
+|-
+| Buffalo || 6 || 110,280 || 18,380
+|-
+| BYU || 6 || 314,855 || 52,476
+|-
+| California || 7 || 300,061 || 42,866
+|-
+| Central Michigan || 6 || 77,038 || 12,840
+|-
+| Charlotte || 6 || 70,263 || 11,711
+|-
+| Cincinnati || 6 || 183,112 || 30,519
+|-
+| Clemson || 7 || 562,799 || 80,400
+|-
+| Coastal Carolina || 5 || 52,313 || 10,463
+|-
+| Colorado || 6 || 274,852 || 45,809
+|-
+| Colorado State || 6 || 177,025 || 29,504
+|-
+| Duke || 6 || 159,878 || 26,646
+|-
+| East Carolina || 7 || 230,356 || 32,908
+|-
+| Eastern Michigan || 6 || 95,632 || 15,939
+|-
+| FIU || 7 || 109,797 || 15,685
+|-
+| Florida Atlantic || 6 || 102,308 || 17,051
+|-
+| Florida || 7 || 576,299 || 82,328
+|-
+| Florida State || 7 || 478,013 || 68,288
+|-
+| Fresno State || 6 || 189,016 || 31,503
+|-
+| Georgia Southern || 6 || 100,814 || 16,802
+|-
+| Georgia || 7 || 649,222 || 92,746
+|-
+| Georgia State || 6 || 99,691 || 16,615
+|-
+| Georgia Tech || 6 || 258,523 || 43,087
+|-
+| Hawaii || 8 || 205,455 || 25,682
+|-
+| Houston || 6 || 179,029 || 29,838
+|-
+| Illinois || 6 || 216,907 || 36,151
+|-
+| Indiana || 7 || 286,753 || 40,965
+|-
+| Iowa || 7 || 476,302 || 68,043
+|-
+| Iowa State || 7 || 392,072 || 56,010
+|-
+| Kansas || 6 || 116,544 || 19,424
+|-
+| Kansas State || 7 || 348,165 || 49,738
+|-
+| Kent State || 5 || 65,590 || 13,118
+|-
+| Kentucky || 7 || 385,820 || 55,117
+|-
+| Louisiana–Monroe || 5 || 71,048 || 14,210
+|-
+| Louisiana || 6 || 111,303 || 18,551
+|-
+| Louisiana Tech || 5 || 87,623 || 17,525
+|-
+| Louisville || 7 || 351,755 || 50,251
+|-
+| LSU || 7 || 705,733 || 100,819
+|-
+| Marshall || 6 || 144,377 || 24,063
+|-
+| Maryland || 6 || 201,562 || 33,594
+|-
+| Massachusetts || 6 || 62,312 || 10,385
+|-
+| Memphis || 7 || 211,247 || 30,178
+|-
+| Miami Hurricanes || 6 || 368,814 || 61,469
+|-
+| Miami RedHawks || 6 || 85,518 || 14,253
+|-
+| Michigan || 7 || 775,156 || 110,737
+|-
+| Michigan State || 7 || 508,088 || 72,584
+|-
+| Middle Tennessee || 6 || 93,462 || 15,577
+|-
+| Minnesota || 7 || 265,407 || 37,915
+|-
+| Mississippi State || 7 || 406,401 || 58,057
+|-
+| Missouri || 7 || 360,261 || 51,466
+|-
+| Navy || 5 || 157,320 || 31,464
+|-
+| NC State || 7 || 397,982 || 56,855
+|-
+| Nebraska || 7 || 623,240 || 89,034
+|-
+| Nevada || 6 || 103,085 || 17,181
+|-
+| New Mexico || 6 || 99,523 || 16,587
+|-
+| New Mexico State || 5 || 68,529 || 13,706
+|-
+| North Carolina || 5 || 218,111 || 43,622
+|-
+| North Texas || 6 || 140,131 || 23,355
+|-
+| Northern Illinois || 5 || 52,019 || 10,404
+|-
+| Northwestern || 7 || 307,112 || 43,873
+|-
+| Notre Dame || 6 || 465,732 || 77,622
+|-
+| Ohio || 6 || 97,374 || 16,229
+|-
+| Ohio State || 7 || 713,630 || 101,947
+|-
+| Oklahoma || 7 || 607,146 || 86,735
+|-
+| Oklahoma State || 7 || 374,793 || 53,542
+|-
+| Old Dominion || 6 || 117,798 || 19,633
+|-
+| Ole Miss || 7 || 389,794 || 55,685
+|-
+| Oregon || 7 || 371,114 || 53,016
+|-
+| Oregon State || 6 || 211,252 || 35,209
+|-
+| Penn State || 7 || 738,396 || 105,485
+|-
+| Pittsburgh || 6 || 250,178 || 41,696
+|-
+| Purdue || 7 || 357,839 || 51,120
+|-
+| Rice || 6 || 121,029 || 20,172
+|-
+| Rutgers || 7 || 264,596 || 37,799
+|-
+| San Diego State || 7 || 220,071 || 31,439
+|-
+| San Jose State || 5 || 71,276 || 14,255
+|-
+| SMU || 6 || 116,299 || 19,383
+|-
+| South Alabama || 6 || 96,383 || 16,064
+|-
+| South Carolina || 7 || 515,396 || 73,628
+|-
+| South Florida || 6 || 231,102 || 38,517
+|-
+| Southern California || 6 || 332,692 || 55,449
+|-
+| Southern Miss || 6 || 129,690 || 21,615
+|-
+| Stanford || 6 || 227,052 || 37,842
+|-
+| Syracuse || 6 || 222,260 || 37,043
+|-
+| TCU || 6 || 257,205 || 42,868
+|-
+| Temple || 6 || 170,821 || 28,470
+|-
+| Tennessee || 7 || 650,887 || 92,984
+|-
+| Texas || 6 || 586,277 || 97,713
+|-
+| Texas A&M || 7 || 698,908 || 99,844
+|-
+| Texas State || 6 || 78,689 || 13,115
+|-
+| Texas Tech || 6 || 336,203 || 56,034
+|-
+| Toledo || 7 || 149,462 || 21,352
+|-
+| Troy || 6 || 147,160 || 24,527
+|-
+| Tulane || 6 || 108,090 || 18,015
+|-
+| Tulsa || 6 || 102,590 || 17,098
+|-
+| UAB || 6 || 145,747 || 24,291
+|-
+| UCF || 8 || 352,148 || 44,019
+|-
+| UCLA || 7 || 358,147 || 51,164
+|-
+| UConn || 6 || 125,543 || 20,924
+|-
+| UNLV || 6 || 100,935 || 16,823
+|-
+| Utah || 6 || 277,992 || 46,332
+|-
+| Utah State || 6 || 112,302 || 18,717
+|-
+| UTEP || 6 || 84,931 || 14,155
+|-
+| UTSA || 6 || 148,257 || 24,710
+|-
+| Vanderbilt || 7 || 196,313 || 28,045
+|-
+| Virginia || 6 || 238,232 || 39,705
+|-
+| Virginia Tech || 7 || 417,019 || 59,574
+|-
+| Wake Forest || 7 || 187,892 || 26,842
+|-
+| Washington || 6 || 414,405 || 69,068
+|-
+| Washington State || 7 || 210,637 || 30,091
+|-
+| West Virginia || 6 || 348,947 || 58,158
+|-
+| Western Kentucky || 5 || 71,157 || 14,231
+|-
+| Western Michigan || 6 || 109,756 || 18,293
+|-
+| Wisconsin || 7 || 540,072 || 77,153
+|-
+| Wyoming || 6 || 113,277 || 18,880
+|}
+
+<small>Source:<ref>{{Cite journal |title=Football records |url=http://fs.ncaa.org/Docs/stats/football_records/Attendance/2018.pdf |journal=2018 Football Attendance}}</ref></small>
+
+==See also==
+* [[2018 NCAA Division I FCS football season]]
+* [[2018 NCAA Division II football season]]
+* [[2018 NCAA Division III football season]]
+* [[2018 NAIA football season]]
+
+==References==
+{{Reflist}}
+
+{{2018 NCAA Division I FBS football season navbox}}
+{{NCAA football season navbox}}
+
+[[Category:2018 NCAA Division I FBS football season| ]]

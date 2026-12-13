@@ -1,0 +1,81 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "question": "open",
+ "try": 2,
+ "prompt_sha256": "51b01b8282db0a06a2973fd2f3e2928df32b39099a94395a9a324f29f6ca27a4",
+ "asked_at": "2026-12-10T13:21:05Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"top_five\": [\n    {\"rank\": 1, \"coach\": \"Morgan Scalley\", \"team\": \"Utah\", \"why\": \"Went 13-0 (9-0 Big 12) in first season, up from 5-7 in 2024 and 11-2 in 2025; won the Big 12 title with close wins over Arizona and Texas Tech.\"},\n    {\"rank\": 2, \"coach\": \"Jake Dickert\", \"team\": \"Wake Forest\", \"why\": \"Rose from 4-8 in 2024 and 9-4 in 2025 to 12-1 (8-1 ACC) and the ACC title, beating Miami 34-31 in the championship game.\"},\n    {\"rank\": 3, \"coach\": \"Mike Jacobs\", \"team\": \"Toledo\", \"why\": \"First-year coach took Toledo from 8-5 to 11-2 (7-1 MAC) and the MAC title, winning the championship 17-16 over Buffalo.\"},\n    {\"rank\": 4, \"coach\": \"Jamey Chadwell\", \"team\": \"Liberty\", \"why\": \"Turned a 4-8 team into 11-2 with an 8-0 Conference USA record and 442 points scored; lost only to James Madison and in the league title game.\"},\n    {\"rank\": 5, \"coach\": \"Spencer Danielson\", \"team\": \"Boise State\", \"why\": \"Improved from 9-5 to 11-2 (6-1 Pac-12) with 494 points scored, and the Pac-12 title after a 28-17 win over San Diego State.\"}\n  ],\n  \"winner_case\": \"Scalley's Utah finished the regular season and Big 12 play undefeated at 13-0, the only unbeaten FBS team, after a 5-7 finish in 2024 in his first year as head coach. Dickert's Wake Forest also won its conference title and went 12-1, but its only loss came to Duke 31-7 in the regular-season finale, so Utah's perfect record and bigger jump in the data edge it.\",\n  \"next_two_out\": [\n    {\"coach\": \"Marcus Freeman\", \"team\": \"Notre Dame\", \"why\": \"Went 11-1 with 471 points scored, but was the same team as 2025's 10-2 and played no conference title game.\"},\n    {\"coach\": \"Jason Eck\", \"team\": \"New Mexico\", \"why\": \"Went 11-2 and won the Mountain West title, but improved only from 9-4 and lost its only regular-season game to UNLV.\"}\n  ],\n  \"what_mattered_most\": \"The size of each team's turnaround from the prior seasons, weighed alongside the final record and the conference title result.\",\n  \"summary\": \"Utah's first-year coach Morgan Scalley took a 5-7 team to a perfect 13-0 and the Big 12 title, which earns him my Coach of the Year vote.\"\n}",
+ "parsed": {
+  "top_five": [
+   {
+    "rank": 1,
+    "coach": "Morgan Scalley",
+    "team": "Utah",
+    "why": "Went 13-0 (9-0 Big 12) in first season, up from 5-7 in 2024 and 11-2 in 2025; won the Big 12 title with close wins over Arizona and Texas Tech."
+   },
+   {
+    "rank": 2,
+    "coach": "Jake Dickert",
+    "team": "Wake Forest",
+    "why": "Rose from 4-8 in 2024 and 9-4 in 2025 to 12-1 (8-1 ACC) and the ACC title, beating Miami 34-31 in the championship game."
+   },
+   {
+    "rank": 3,
+    "coach": "Mike Jacobs",
+    "team": "Toledo",
+    "why": "First-year coach took Toledo from 8-5 to 11-2 (7-1 MAC) and the MAC title, winning the championship 17-16 over Buffalo."
+   },
+   {
+    "rank": 4,
+    "coach": "Jamey Chadwell",
+    "team": "Liberty",
+    "why": "Turned a 4-8 team into 11-2 with an 8-0 Conference USA record and 442 points scored; lost only to James Madison and in the league title game."
+   },
+   {
+    "rank": 5,
+    "coach": "Spencer Danielson",
+    "team": "Boise State",
+    "why": "Improved from 9-5 to 11-2 (6-1 Pac-12) with 494 points scored, and the Pac-12 title after a 28-17 win over San Diego State."
+   }
+  ],
+  "winner_case": "Scalley's Utah finished the regular season and Big 12 play undefeated at 13-0, the only unbeaten FBS team, after a 5-7 finish in 2024 in his first year as head coach. Dickert's Wake Forest also won its conference title and went 12-1, but its only loss came to Duke 31-7 in the regular-season finale, so Utah's perfect record and bigger jump in the data edge it.",
+  "next_two_out": [
+   {
+    "coach": "Marcus Freeman",
+    "team": "Notre Dame",
+    "why": "Went 11-1 with 471 points scored, but was the same team as 2025's 10-2 and played no conference title game."
+   },
+   {
+    "coach": "Jason Eck",
+    "team": "New Mexico",
+    "why": "Went 11-2 and won the Mountain West title, but improved only from 9-4 and lost its only regular-season game to UNLV."
+   }
+  ],
+  "what_mattered_most": "The size of each team's turnaround from the prior seasons, weighed alongside the final record and the conference title result.",
+  "summary": "Utah's first-year coach Morgan Scalley took a 5-7 team to a perfect 13-0 and the Big 12 title, which earns him my Coach of the Year vote."
+ },
+ "input_tokens": 64223,
+ "output_tokens": 2280,
+ "usd": 0.00756,
+ "raw_usage": {
+  "input_tokens": 64223,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2280,
+  "output_tokens_details": {
+   "thinking_tokens": 1358
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 11.9
+}

@@ -1,0 +1,73 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#D0E7FF;vertical-align:middle;" | [[NFC East]]
+|-
+!width="155"| {{navbar|2009 NFC East standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="30"| {{Abbr|DIV|Win–loss record within their division}}
+!width="30"| {{Abbr|CONF|Win–loss record within their conference}}
+!width="30"| {{Abbr|PF|Points for (total points scored)}}
+!width="30"| {{Abbr|PA|Points against (total points allowed)}}
+!width="30"| {{Abbr|STK|Current winning or losing streak}}
+|- style="background-color:#ccffcc"
+| <sup>(3)</sup> [[2009 Dallas Cowboys season|Dallas Cowboys]]
+| 11
+| 5
+| 0
+| .688
+| 4–2
+| 9–3
+| 361
+| 250
+| W3
+|- style="background-color:#ccffcc"
+| <sup>(6)</sup> [[2009 Philadelphia Eagles season|Philadelphia Eagles]]
+| 11
+| 5
+| 0
+| .688
+| 4–2
+| 9–3
+| 429
+| 337
+| L1
+|-
+| [[2009 New York Giants season|New York Giants]]
+| 8
+| 8
+| 0
+| .500
+| 4–2
+| 6–6
+| 402
+| 427
+| L2
+|-
+| [[2009 Washington Redskins season|Washington Redskins]]
+| 4
+| 12
+| 0
+| .250
+| 0–6
+| 2–10
+| 266
+| 336
+| L3
+|}<noinclude>
+
+==See also==
+*[[Template:2009 AFC North standings]]
+*[[Template:2009 AFC South standings]]
+*[[Template:2009 AFC West standings]]
+*[[Template:2009 AFC East standings]]
+*[[Template:2009 NFC North standings]]
+*[[Template:2009 NFC South standings]]
+*[[Template:2009 NFC West standings]]
+
+[[Category:NFC East standings templates]]
+[[Category:2009 NFL standings templates]]
+</noinclude>

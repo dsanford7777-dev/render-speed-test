@@ -1,0 +1,74 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+! colspan="10" style="background-color:#D0E7FF;vertical-align:middle;" | [[NFC North]]
+|-
+!width="150"| {{navbar|2019 NFC North standings|plain=1}}
+!width="25"| {{abbr|W|Wins}}
+!width="25"| {{abbr|L|Losses}}
+!width="25"| {{abbr|T|Ties}}
+!width="30"| {{abbr|PCT|Winning percentage}}
+!width="35"| {{abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{abbr|PF|Points For (Total points scored)}}
+!width="30"| {{abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{abbr|STK|Current Winning or Losing Streak}}
+|-style="background:#ccffcc"
+| <sup>(2)</sup> [[2019 Green Bay Packers season|Green Bay Packers]]
+| 13
+| 3
+| 0
+| {{winpct|13|3|0}}
+| 6–0
+| 10–2
+| 376
+| 313
+| W5
+|-style="background:#ccffcc"
+| <sup>(6)</sup> [[2019 Minnesota Vikings season|Minnesota Vikings]]
+| 10
+| 6
+| 0
+| {{winpct|10|6|0}}
+| 2–4
+| 7–5
+| 407
+| 303
+| L2
+|-
+| [[2019 Chicago Bears season|Chicago Bears]]
+| 8
+| 8
+| 0
+| {{winpct|8|8|0}}
+| 4–2
+| 7–5
+| 280
+| 298
+| W1
+|-
+| [[2019 Detroit Lions season|Detroit Lions]]
+| 3
+| 12
+| 1
+| {{winpct|3|12|1}}
+| 0–6
+| 2–9–1
+| 341
+| 423
+| L9
+|}<noinclude>
+
+==See also==
+* [[Template:2019 AFC North standings]]
+* [[Template:2019 AFC South standings]]
+* [[Template:2019 AFC East standings]]
+* [[Template:2019 AFC West standings]]
+* [[Template:2019 NFC South standings]]
+* [[Template:2019 NFC East standings]]
+* [[Template:2019 NFC West standings]]
+* [[Template:2019 AFC standings]]
+* [[Template:2019 NFC standings]]
+
+[[Category:NFC North standings templates]]
+[[Category:2019 NFL standings templates]]
+</noinclude>

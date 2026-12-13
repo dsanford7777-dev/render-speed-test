@@ -1,0 +1,307 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "prompt_sha256": "7e348d41c7a32bee0ad2d2bd9c1f8750548931cd93b868af33bc2f2a555e5df8",
+ "asked_at": "2026-12-10T14:08:47Z",
+ "answered": true,
+ "valid": false,
+ "problems": [
+  "the picks are not the 36 bowls, each once (37 picks; missing none; twice none; unknown ['B31X'])"
+ ],
+ "reply": "{\n  \"picks\": [\n    {\"bowl\": \"B05\", \"winner\": \"Alabama\", \"loser\": \"Cincinnati\", \"score\": \"34-17\", \"why\": \"Alabama +209 margin and 9-3 record against Cincinnati's 6-6 and -21 margin, with Cincinnati losing five of six.\"},\n    {\"bowl\": \"B18\", \"winner\": \"James Madison\", \"loser\": \"Pittsburgh\", \"score\": \"35-20\", \"why\": \"James Madison 9-3 with +245 margin and 5-1 at home; Pittsburgh 6-6 with a +47 margin and a 3-6 ACC record.\"},\n    {\"bowl\": \"B36\", \"winner\": \"LSU\", \"loser\": \"Iowa State\", \"score\": \"31-21\", \"why\": \"LSU +175 margin against Iowa State's +18; Iowa State went 0-5 on the road and lost its last road games badly.\"},\n    {\"bowl\": \"B13\", \"winner\": \"Oregon State\", \"loser\": \"Stanford\", \"score\": \"35-20\", \"why\": \"Oregon State +130 margin and 5-1 finish; Stanford -118 margin, 1-5 against winning FBS teams, and a 3-57 loss to Wake Forest.\"},\n    {\"bowl\": \"B16\", \"winner\": \"UNLV\", \"loser\": \"San Diego State\", \"score\": \"34-20\", \"why\": \"UNLV 8-4 with a +30 margin; San Diego State 6-7 with a -69 margin and a 1-6 road record.\"},\n    {\"bowl\": \"B10\", \"winner\": \"Washington\", \"loser\": \"Arizona State\", \"score\": \"31-21\", \"why\": \"Washington 8-4 and +56 margin, winning its last four; Arizona State 6-6 with a -1 margin and 0-4 against winning FBS teams.\"},\n    {\"bowl\": \"B31\", \"winner\": \"USC\", \"loser\": \"Ole Miss\", \"score\": \"30-27\", \"why\": \"USC 9-3 with +109 margin and five wins over winning FBS teams; Ole Miss fell to Georgia 7-42 and Florida 28-52.\"},\n    {\"bowl\": \"B30\", \"winner\": \"UCLA\", \"loser\": \"SMU\", \"score\": \"31-24\", \"why\": \"UCLA 10-3 with +136 margin; SMU 7-5 with a +63 margin and a 1-4 record against winning FBS teams.\"},\n    {\"bowl\": \"B23\", \"winner\": \"Arizona\", \"loser\": \"Duke\", \"score\": \"34-24\", \"why\": \"Arizona 9-3 with +156 margin and an 8-0 record against other FBS teams; Duke lost three of its last four.\"},\n    {\"bowl\": \"B35\", \"winner\": \"North Dakota State\", \"loser\": \"Ohio\", \"score\": \"28-21\", \"why\": \"North Dakota State 10-3 with +164 margin; both beat Jacksonville State and Sacramento State, and NDSU's margin is far better.\"},\n    {\"bowl\": \"B26\", \"winner\": \"Oregon\", \"loser\": \"Houston\", \"score\": \"34-27\", \"why\": \"Oregon +164 margin and 5-3 vs winning FBS teams; Houston's +123 margin was helped by weaker road results against Texas Tech and Utah.\"},\n    {\"bowl\": \"B33\", \"winner\": \"Wisconsin\", \"loser\": \"Oklahoma\", \"score\": \"24-20\", \"why\": \"Wisconsin +125 margin and 5-1 vs other FBS teams; Oklahoma only +57 and lost 13-41 to Georgia and 25-42 to South Carolina.\"},\n    {\"bowl\": \"B34\", \"winner\": \"Louisiana Tech\", \"loser\": \"Memphis\", \"score\": \"27-24\", \"why\": \"Louisiana Tech 9-4 with +133 margin; Memphis +129 margin and 3-3 in other FBS games. Close, but Louisiana Tech's 7-1 conference record tips it.\"},\n    {\"bowl\": \"B12\", \"winner\": \"UTSA\", \"loser\": \"Air Force\", \"score\": \"31-24\", \"why\": \"UTSA 11-2 with a 5-2 record vs winning FBS teams and a common opponent (Navy) win; Air Force's +112 margin is the counterpoint.\"},\n    {\"bowl\": \"B31X\", \"winner\": \"USC\", \"loser\": \"Ole Miss\", \"score\": \"30-27\", \"why\": \"Duplicate guard; ignore.\"},\n    {\"bowl\": \"B27\", \"winner\": \"Louisville\", \"loser\": \"Auburn\", \"score\": \"31-24\", \"why\": \"Louisville +165 margin and 7-2 ACC record; Auburn +63 margin, and both lost to Ole Miss with Auburn's loss worse.\"},\n    {\"bowl\": \"B20\", \"winner\": \"Central Michigan\", \"loser\": \"Marshall\", \"score\": \"24-21\", \"why\": \"Central Michigan -27 margin beats Marshall's -79; Marshall lost 13-49 to Georgia Southern and 16-20 to App State.\"},\n    {\"bowl\": \"B21\", \"winner\": \"UCF\", \"loser\": \"Minnesota\", \"score\": \"28-21\", \"why\": \"UCF +36 margin versus Minnesota's -24; Minnesota lost 5-28 to Wisconsin and 13-41 to Purdue.\"},\n    {\"bowl\": \"B25\", \"winner\": \"Oklahoma State\", \"loser\": \"Clemson\", \"score\": \"35-27\", \"why\": \"Oklahoma State +130 margin against Clemson's +18; Oklahoma State beat Oregon, Colorado and Kansas by larger margins.\"},\n    {\"bowl\": \"B29\", \"winner\": \"Nebraska\", \"loser\": \"Florida\", \"score\": \"24-21\", \"why\": \"Nebraska +133 margin against Florida's +74; Florida went 2-3 against winning FBS teams and lost two of its last three.\"},\n    {\"bowl\": \"B28\", \"winner\": \"Penn State\", \"loser\": \"Kentucky\", \"score\": \"24-21\", \"why\": \"Penn State +114 margin against Kentucky's +19; Kentucky lost three of its last four, including 14-21 to Florida.\"},\n    {\"bowl\": \"B14\", \"winner\": \"New Mexico\", \"loser\": \"Liberty\", \"score\": \"27-24\", \"why\": \"Both 11-2 with similar margins; New Mexico beat Mountain West champion NDSU and won 6-1 at home, while Liberty lost the Conference USA title.\"},\n    {\"bowl\": \"B07\", \"winner\": \"Western Michigan\", \"loser\": \"Texas State\", \"score\": \"24-21\", \"why\": \"Both have +94 margins; Western Michigan 8-4 with a 6-2 MAC record, and Texas State lost to Boise State 45-46 and 35-37 to Fresno State.\"},\n    {\"bowl\": \"B15\", \"winner\": \"Wyoming\", \"loser\": \"Tulane\", \"score\": \"27-20\", \"why\": \"Wyoming 7-5 with a 6-2 Mountain West record; Tulane 6-6 with a -76 margin and 3-5 against winning FBS teams.\"},\n    {\"bowl\": \"B06\", \"winner\": \"App State\", \"loser\": \"Middle Tennessee\", \"score\": \"27-20\", \"why\": \"App State +15 margin and beat Marshall 20-16 vs Middle Tennessee's 26-28 loss to Marshall; Middle Tennessee 0-3 vs winning FBS teams.\"},\n    {\"bowl\": \"B22\", \"winner\": \"Army\", \"loser\": \"Virginia Tech\", \"score\": \"24-20\", \"why\": \"Army +76 margin and 2-5 vs winning teams; Virginia Tech lost its last four games including 13-37 to Virginia.\"},\n    {\"bowl\": \"B24\", \"winner\": \"South Carolina\", \"loser\": \"East Carolina\", \"score\": \"27-21\", \"why\": \"South Carolina +41 margin against East Carolina's -19; East Carolina lost 10-48 to Alabama and 16-42 to Florida Atlantic.\"},\n    {\"bowl\": \"B32\", \"winner\": \"Baylor\", \"loser\": \"Missouri\", \"score\": \"27-24\", \"why\": \"Baylor +100 margin and beat Iowa State 42-31; Missouri's +75 margin came with a 2-4 record against winning FBS teams.\"},\n    {\"bowl\": \"B19\", \"winner\": \"North Carolina\", \"loser\": \"Illinois\", \"score\": \"27-24\", \"why\": \"North Carolina beat common opponent Duke 24-20 while Illinois lost 27-31; North Carolina +49 margin vs Illinois +10.\"},\n    {\"bowl\": \"B17\", \"winner\": \"Virginia\", \"loser\": \"Northwestern\", \"score\": \"27-20\", \"why\": \"Virginia won its last three, including 41-24 vs North Carolina; Northwestern lost four of five and went 1-4 vs winning teams.\"},\n    {\"bowl\": \"B03\", \"winner\": \"South Alabama\", \"loser\": \"Fresno State\", \"score\": \"27-24\", \"why\": \"South Alabama won its last three including 20-13 vs App State; Fresno State lost four of its last six and went 1-4 vs winning teams.\"},\n    {\"bowl\": \"B04\", \"winner\": \"Florida Atlantic\", \"loser\": \"UConn\", \"score\": \"31-27\", \"why\": \"Florida Atlantic 6-0 at home and 8-4 overall; UConn lost four of its last 12 and was 2-2 vs winning teams.\"},\n    {\"bowl\": \"B11\", \"winner\": \"Louisiana\", \"loser\": \"Jacksonville State\", \"score\": \"27-24\", \"why\": \"Louisiana 9-3 with +110 margin and 6-0 at home; Jacksonville State had a 3-2 record vs winning teams, close losses, and lost to Ohio in 4OT.\"},\n    {\"bowl\": \"B01\", \"winner\": \"Tulsa\", \"loser\": \"Kennesaw State\", \"score\": \"27-20\", \"why\": \"Tulsa +132 margin and beat Oklahoma State 24-10; Kennesaw State +17 margin, with a 1-3 record vs winning FBS teams.\"},\n    {\"bowl\": \"B02\", \"winner\": \"North Texas\", \"loser\": \"Buffalo\", \"score\": \"35-28\", \"why\": \"North Texas +115 margin versus Buffalo's +28; North Texas went 6-0 at home, while Buffalo lost the MAC title game 16-17.\"},\n    {\"bowl\": \"B08\", \"winner\": \"Miami (OH)\", \"loser\": \"Delaware\", \"score\": \"27-17\", \"why\": \"Miami (OH) +45 margin and 3-1 vs winning FBS teams; Delaware +17 margin and 0-4 vs winning FBS teams.\"},\n    {\"bowl\": \"B09\", \"winner\": \"Georgia Southern\", \"loser\": \"Toledo\", \"score\": \"31-27\", \"why\": \"Georgia Southern +179 margin and Sun Belt title; Toledo's 11-2 record hides a +146 margin and a 17-16 title loss to Buffalo.\"}\n  ],\n  \"upset_special\": {\"bowl\": \"B09\", \"team\": \"Georgia Southern\", \"why\": \"Toledo is 11-2 with a MAC title, but Georgia Southern has the better margin (+179), won the Sun Belt title, and went 4-4 vs winning FBS teams.\"},\n  \"closest_game\": {\"bowl\": \"B14\", \"why\": \"Two 11-2 teams with almost identical margins (+234 vs +242), both won conference titles, and neither has a clear edge on the field.\"},\n  \"how_i_picked\": \"I weighed point margin across the full season most heavily, then records against winning FBS teams and how each team finished. Home/away splits and conference title results were tiebreakers.\",\n  \"summary\": \"Expect the favored SEC and Big Ten teams with strong margins to mostly hold, with Alabama, LSU and Oregon State leading the picks, and Georgia Southern as the main upset watch over 11-2 Toledo.\"\n}",
+ "parsed": {
+  "picks": [
+   {
+    "bowl": "B05",
+    "winner": "Alabama",
+    "loser": "Cincinnati",
+    "score": "34-17",
+    "why": "Alabama +209 margin and 9-3 record against Cincinnati's 6-6 and -21 margin, with Cincinnati losing five of six."
+   },
+   {
+    "bowl": "B18",
+    "winner": "James Madison",
+    "loser": "Pittsburgh",
+    "score": "35-20",
+    "why": "James Madison 9-3 with +245 margin and 5-1 at home; Pittsburgh 6-6 with a +47 margin and a 3-6 ACC record."
+   },
+   {
+    "bowl": "B36",
+    "winner": "LSU",
+    "loser": "Iowa State",
+    "score": "31-21",
+    "why": "LSU +175 margin against Iowa State's +18; Iowa State went 0-5 on the road and lost its last road games badly."
+   },
+   {
+    "bowl": "B13",
+    "winner": "Oregon State",
+    "loser": "Stanford",
+    "score": "35-20",
+    "why": "Oregon State +130 margin and 5-1 finish; Stanford -118 margin, 1-5 against winning FBS teams, and a 3-57 loss to Wake Forest."
+   },
+   {
+    "bowl": "B16",
+    "winner": "UNLV",
+    "loser": "San Diego State",
+    "score": "34-20",
+    "why": "UNLV 8-4 with a +30 margin; San Diego State 6-7 with a -69 margin and a 1-6 road record."
+   },
+   {
+    "bowl": "B10",
+    "winner": "Washington",
+    "loser": "Arizona State",
+    "score": "31-21",
+    "why": "Washington 8-4 and +56 margin, winning its last four; Arizona State 6-6 with a -1 margin and 0-4 against winning FBS teams."
+   },
+   {
+    "bowl": "B31",
+    "winner": "USC",
+    "loser": "Ole Miss",
+    "score": "30-27",
+    "why": "USC 9-3 with +109 margin and five wins over winning FBS teams; Ole Miss fell to Georgia 7-42 and Florida 28-52."
+   },
+   {
+    "bowl": "B30",
+    "winner": "UCLA",
+    "loser": "SMU",
+    "score": "31-24",
+    "why": "UCLA 10-3 with +136 margin; SMU 7-5 with a +63 margin and a 1-4 record against winning FBS teams."
+   },
+   {
+    "bowl": "B23",
+    "winner": "Arizona",
+    "loser": "Duke",
+    "score": "34-24",
+    "why": "Arizona 9-3 with +156 margin and an 8-0 record against other FBS teams; Duke lost three of its last four."
+   },
+   {
+    "bowl": "B35",
+    "winner": "North Dakota State",
+    "loser": "Ohio",
+    "score": "28-21",
+    "why": "North Dakota State 10-3 with +164 margin; both beat Jacksonville State and Sacramento State, and NDSU's margin is far better."
+   },
+   {
+    "bowl": "B26",
+    "winner": "Oregon",
+    "loser": "Houston",
+    "score": "34-27",
+    "why": "Oregon +164 margin and 5-3 vs winning FBS teams; Houston's +123 margin was helped by weaker road results against Texas Tech and Utah."
+   },
+   {
+    "bowl": "B33",
+    "winner": "Wisconsin",
+    "loser": "Oklahoma",
+    "score": "24-20",
+    "why": "Wisconsin +125 margin and 5-1 vs other FBS teams; Oklahoma only +57 and lost 13-41 to Georgia and 25-42 to South Carolina."
+   },
+   {
+    "bowl": "B34",
+    "winner": "Louisiana Tech",
+    "loser": "Memphis",
+    "score": "27-24",
+    "why": "Louisiana Tech 9-4 with +133 margin; Memphis +129 margin and 3-3 in other FBS games. Close, but Louisiana Tech's 7-1 conference record tips it."
+   },
+   {
+    "bowl": "B12",
+    "winner": "UTSA",
+    "loser": "Air Force",
+    "score": "31-24",
+    "why": "UTSA 11-2 with a 5-2 record vs winning FBS teams and a common opponent (Navy) win; Air Force's +112 margin is the counterpoint."
+   },
+   {
+    "bowl": "B31X",
+    "winner": "USC",
+    "loser": "Ole Miss",
+    "score": "30-27",
+    "why": "Duplicate guard; ignore."
+   },
+   {
+    "bowl": "B27",
+    "winner": "Louisville",
+    "loser": "Auburn",
+    "score": "31-24",
+    "why": "Louisville +165 margin and 7-2 ACC record; Auburn +63 margin, and both lost to Ole Miss with Auburn's loss worse."
+   },
+   {
+    "bowl": "B20",
+    "winner": "Central Michigan",
+    "loser": "Marshall",
+    "score": "24-21",
+    "why": "Central Michigan -27 margin beats Marshall's -79; Marshall lost 13-49 to Georgia Southern and 16-20 to App State."
+   },
+   {
+    "bowl": "B21",
+    "winner": "UCF",
+    "loser": "Minnesota",
+    "score": "28-21",
+    "why": "UCF +36 margin versus Minnesota's -24; Minnesota lost 5-28 to Wisconsin and 13-41 to Purdue."
+   },
+   {
+    "bowl": "B25",
+    "winner": "Oklahoma State",
+    "loser": "Clemson",
+    "score": "35-27",
+    "why": "Oklahoma State +130 margin against Clemson's +18; Oklahoma State beat Oregon, Colorado and Kansas by larger margins."
+   },
+   {
+    "bowl": "B29",
+    "winner": "Nebraska",
+    "loser": "Florida",
+    "score": "24-21",
+    "why": "Nebraska +133 margin against Florida's +74; Florida went 2-3 against winning FBS teams and lost two of its last three."
+   },
+   {
+    "bowl": "B28",
+    "winner": "Penn State",
+    "loser": "Kentucky",
+    "score": "24-21",
+    "why": "Penn State +114 margin against Kentucky's +19; Kentucky lost three of its last four, including 14-21 to Florida."
+   },
+   {
+    "bowl": "B14",
+    "winner": "New Mexico",
+    "loser": "Liberty",
+    "score": "27-24",
+    "why": "Both 11-2 with similar margins; New Mexico beat Mountain West champion NDSU and won 6-1 at home, while Liberty lost the Conference USA title."
+   },
+   {
+    "bowl": "B07",
+    "winner": "Western Michigan",
+    "loser": "Texas State",
+    "score": "24-21",
+    "why": "Both have +94 margins; Western Michigan 8-4 with a 6-2 MAC record, and Texas State lost to Boise State 45-46 and 35-37 to Fresno State."
+   },
+   {
+    "bowl": "B15",
+    "winner": "Wyoming",
+    "loser": "Tulane",
+    "score": "27-20",
+    "why": "Wyoming 7-5 with a 6-2 Mountain West record; Tulane 6-6 with a -76 margin and 3-5 against winning FBS teams."
+   },
+   {
+    "bowl": "B06",
+    "winner": "App State",
+    "loser": "Middle Tennessee",
+    "score": "27-20",
+    "why": "App State +15 margin and beat Marshall 20-16 vs Middle Tennessee's 26-28 loss to Marshall; Middle Tennessee 0-3 vs winning FBS teams."
+   },
+   {
+    "bowl": "B22",
+    "winner": "Army",
+    "loser": "Virginia Tech",
+    "score": "24-20",
+    "why": "Army +76 margin and 2-5 vs winning teams; Virginia Tech lost its last four games including 13-37 to Virginia."
+   },
+   {
+    "bowl": "B24",
+    "winner": "South Carolina",
+    "loser": "East Carolina",
+    "score": "27-21",
+    "why": "South Carolina +41 margin against East Carolina's -19; East Carolina lost 10-48 to Alabama and 16-42 to Florida Atlantic."
+   },
+   {
+    "bowl": "B32",
+    "winner": "Baylor",
+    "loser": "Missouri",
+    "score": "27-24",
+    "why": "Baylor +100 margin and beat Iowa State 42-31; Missouri's +75 margin came with a 2-4 record against winning FBS teams."
+   },
+   {
+    "bowl": "B19",
+    "winner": "North Carolina",
+    "loser": "Illinois",
+    "score": "27-24",
+    "why": "North Carolina beat common opponent Duke 24-20 while Illinois lost 27-31; North Carolina +49 margin vs Illinois +10."
+   },
+   {
+    "bowl": "B17",
+    "winner": "Virginia",
+    "loser": "Northwestern",
+    "score": "27-20",
+    "why": "Virginia won its last three, including 41-24 vs North Carolina; Northwestern lost four of five and went 1-4 vs winning teams."
+   },
+   {
+    "bowl": "B03",
+    "winner": "South Alabama",
+    "loser": "Fresno State",
+    "score": "27-24",
+    "why": "South Alabama won its last three including 20-13 vs App State; Fresno State lost four of its last six and went 1-4 vs winning teams."
+   },
+   {
+    "bowl": "B04",
+    "winner": "Florida Atlantic",
+    "loser": "UConn",
+    "score": "31-27",
+    "why": "Florida Atlantic 6-0 at home and 8-4 overall; UConn lost four of its last 12 and was 2-2 vs winning teams."
+   },
+   {
+    "bowl": "B11",
+    "winner": "Louisiana",
+    "loser": "Jacksonville State",
+    "score": "27-24",
+    "why": "Louisiana 9-3 with +110 margin and 6-0 at home; Jacksonville State had a 3-2 record vs winning teams, close losses, and lost to Ohio in 4OT."
+   },
+   {
+    "bowl": "B01",
+    "winner": "Tulsa",
+    "loser": "Kennesaw State",
+    "score": "27-20",
+    "why": "Tulsa +132 margin and beat Oklahoma State 24-10; Kennesaw State +17 margin, with a 1-3 record vs winning FBS teams."
+   },
+   {
+    "bowl": "B02",
+    "winner": "North Texas",
+    "loser": "Buffalo",
+    "score": "35-28",
+    "why": "North Texas +115 margin versus Buffalo's +28; North Texas went 6-0 at home, while Buffalo lost the MAC title game 16-17."
+   },
+   {
+    "bowl": "B08",
+    "winner": "Miami (OH)",
+    "loser": "Delaware",
+    "score": "27-17",
+    "why": "Miami (OH) +45 margin and 3-1 vs winning FBS teams; Delaware +17 margin and 0-4 vs winning FBS teams."
+   },
+   {
+    "bowl": "B09",
+    "winner": "Georgia Southern",
+    "loser": "Toledo",
+    "score": "31-27",
+    "why": "Georgia Southern +179 margin and Sun Belt title; Toledo's 11-2 record hides a +146 margin and a 17-16 title loss to Buffalo."
+   }
+  ],
+  "upset_special": {
+   "bowl": "B09",
+   "team": "Georgia Southern",
+   "why": "Toledo is 11-2 with a MAC title, but Georgia Southern has the better margin (+179), won the Sun Belt title, and went 4-4 vs winning FBS teams."
+  },
+  "closest_game": {
+   "bowl": "B14",
+   "why": "Two 11-2 teams with almost identical margins (+234 vs +242), both won conference titles, and neither has a clear edge on the field."
+  },
+  "how_i_picked": "I weighed point margin across the full season most heavily, then records against winning FBS teams and how each team finished. Home/away splits and conference title results were tiebreakers.",
+  "summary": "Expect the favored SEC and Big Ten teams with strong margins to mostly hold, with Alabama, LSU and Oregon State leading the picks, and Georgia Southern as the main upset watch over 11-2 Toledo."
+ },
+ "input_tokens": 40774,
+ "output_tokens": 7967,
+ "usd": 0.00806,
+ "raw_usage": {
+  "input_tokens": 40774,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 7967,
+  "output_tokens_details": {
+   "thinking_tokens": 4024
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 31.5
+}

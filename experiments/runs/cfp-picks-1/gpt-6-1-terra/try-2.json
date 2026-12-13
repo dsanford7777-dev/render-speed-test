@@ -1,0 +1,126 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "6772c47d78d7b2cd440d86c47c142ff46c7a7a693e1f4b8b2a5d1063c255e7cc",
+ "asked_at": "2026-12-10T13:45:04Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"biggest_upset\": \"No. 5 Texas beats No. 4 Wake Forest in the Rose Bowl.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Georgia combined the field's strongest scoring margin with decisive wins over ranked SEC opponents, including Texas in the conference championship.\",\n  \"games\": [\n    {\n      \"confidence\": 55,\n      \"game\": \"R1-8v9\",\n      \"loser\": \"Indiana\",\n      \"score\": \"27-24\",\n      \"why\": \"BYU beat Notre Dame at home; Indiana's wins over USC and UCLA make this close.\"\n    ,\n      \"winner\": \"BYU\"\n    },\n    {\n      \"confidence\": 63,\n      \"game\": \"R1-6v11\",\n      \"loser\": \"Iowa\",\n      \"score\": \"24-17\",\n      \"why\": \"Tennessee's home wins over Alabama and Auburn support a narrow edge against Iowa's stingy defense.\",\n      \"winner\": \"Tennessee\"\n    },\n    {\n      \"confidence\": 82,\n      \"game\": \"R1-5v12\",\n      \"loser\": \"Boise State\",\n      \"score\": \"38-20\",\n      \"why\": \"Texas dominated common opponent Texas State and has home advantage against Boise State's frequently vulnerable defense.\",\n      \"winner\": \"Texas\"\n    },\n    {\n      \"confidence\": 61,\n      \"game\": \"R1-7v10\",\n      \"loser\": \"Texas Tech\",\n      \"score\": \"38-31\",\n      \"why\": \"Miami beat Wake Forest away and played Notre Dame close; its offense gets a home game.\",\n      \"winner\": \"Miami\"\n    },\n    {\n      \"confidence\": 53,\n      \"game\": \"QF-FIESTA\",\n      \"loser\": \"Miami\",\n      \"score\": \"34-31\",\n      \"why\": \"Utah's unbeaten season and wins over BYU and Texas Tech give it a slight edge.\",\n      \"winner\": \"Utah\"\n    },\n    {\n      \"confidence\": 56,\n      \"game\": \"QF-COTTON\",\n      \"loser\": \"Tennessee\",\n      \"score\": \"27-23\",\n      \"why\": \"Notre Dame's scoring margin and win over Miami give it a modest edge over Tennessee's defense.\",\n      \"winner\": \"Notre Dame\"\n    },\n    {\n      \"confidence\": 76,\n      \"game\": \"QF-PEACH\",\n      \"loser\": \"BYU\",\n      \"score\": \"34-20\",\n      \"why\": \"Georgia's dominant SEC results and Atlanta setting favor it over a BYU team that beat Notre Dame.\",\n      \"winner\": \"Georgia\"\n    },\n    {\n      \"confidence\": 54,\n      \"game\": \"QF-ROSE\",\n      \"loser\": \"Wake Forest\",\n      \"score\": \"31-28\",\n      \"why\": \"Texas has stronger ranked wins; Wake Forest's scoring margin and ACC title keep the matchup close.\",\n      \"winner\": \"Texas\"\n    },\n    {\n      \"confidence\": 70,\n      \"game\": \"SF-ORANGE\",\n      \"loser\": \"Texas\",\n      \"score\": \"31-20\",\n      \"why\": \"Georgia already beat Texas 34-17 at a neutral site and has the stronger season-long scoring margin.\",\n      \"winner\": \"Georgia\"\n    },\n    {\n      \"confidence\": 54,\n      \"game\": \"SF-SUGAR\",\n      \"loser\": \"Utah\",\n      \"score\": \"31-28\",\n      \"why\": \"Notre Dame's scoring margin and win over Miami narrowly outweigh Utah's unbeaten record.\",\n      \"winner\": \"Notre Dame\"\n    },\n    {\n      \"confidence\": 64,\n      \"game\": \"FINAL\",\n      \"loser\": \"Notre Dame\",\n      \"score\": \"31-23\",\n      \"why\": \"Georgia's dominant scoring margin came against a demanding SEC schedule, capped by a convincing win over Texas.\",\n      \"winner\": \"Georgia\"\n    }\n  ],\n  \"summary\": \"Georgia repeats its win over Texas, then defeats Notre Dame to claim the championship.\",\n  \"toughest_call\": {\n    \"game\": \"QF-FIESTA\",\n    \"why\": \"Unbeaten Utah's close wins and Miami's strong results against Wake Forest and Notre Dame make this nearly even.\"\n  }\n}",
+ "parsed": {
+  "biggest_upset": "No. 5 Texas beats No. 4 Wake Forest in the Rose Bowl.",
+  "champion": "Georgia",
+  "champion_why": "Georgia combined the field's strongest scoring margin with decisive wins over ranked SEC opponents, including Texas in the conference championship.",
+  "games": [
+   {
+    "confidence": 55,
+    "game": "R1-8v9",
+    "loser": "Indiana",
+    "score": "27-24",
+    "why": "BYU beat Notre Dame at home; Indiana's wins over USC and UCLA make this close.",
+    "winner": "BYU"
+   },
+   {
+    "confidence": 63,
+    "game": "R1-6v11",
+    "loser": "Iowa",
+    "score": "24-17",
+    "why": "Tennessee's home wins over Alabama and Auburn support a narrow edge against Iowa's stingy defense.",
+    "winner": "Tennessee"
+   },
+   {
+    "confidence": 82,
+    "game": "R1-5v12",
+    "loser": "Boise State",
+    "score": "38-20",
+    "why": "Texas dominated common opponent Texas State and has home advantage against Boise State's frequently vulnerable defense.",
+    "winner": "Texas"
+   },
+   {
+    "confidence": 61,
+    "game": "R1-7v10",
+    "loser": "Texas Tech",
+    "score": "38-31",
+    "why": "Miami beat Wake Forest away and played Notre Dame close; its offense gets a home game.",
+    "winner": "Miami"
+   },
+   {
+    "confidence": 53,
+    "game": "QF-FIESTA",
+    "loser": "Miami",
+    "score": "34-31",
+    "why": "Utah's unbeaten season and wins over BYU and Texas Tech give it a slight edge.",
+    "winner": "Utah"
+   },
+   {
+    "confidence": 56,
+    "game": "QF-COTTON",
+    "loser": "Tennessee",
+    "score": "27-23",
+    "why": "Notre Dame's scoring margin and win over Miami give it a modest edge over Tennessee's defense.",
+    "winner": "Notre Dame"
+   },
+   {
+    "confidence": 76,
+    "game": "QF-PEACH",
+    "loser": "BYU",
+    "score": "34-20",
+    "why": "Georgia's dominant SEC results and Atlanta setting favor it over a BYU team that beat Notre Dame.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 54,
+    "game": "QF-ROSE",
+    "loser": "Wake Forest",
+    "score": "31-28",
+    "why": "Texas has stronger ranked wins; Wake Forest's scoring margin and ACC title keep the matchup close.",
+    "winner": "Texas"
+   },
+   {
+    "confidence": 70,
+    "game": "SF-ORANGE",
+    "loser": "Texas",
+    "score": "31-20",
+    "why": "Georgia already beat Texas 34-17 at a neutral site and has the stronger season-long scoring margin.",
+    "winner": "Georgia"
+   },
+   {
+    "confidence": 54,
+    "game": "SF-SUGAR",
+    "loser": "Utah",
+    "score": "31-28",
+    "why": "Notre Dame's scoring margin and win over Miami narrowly outweigh Utah's unbeaten record.",
+    "winner": "Notre Dame"
+   },
+   {
+    "confidence": 64,
+    "game": "FINAL",
+    "loser": "Notre Dame",
+    "score": "31-23",
+    "why": "Georgia's dominant scoring margin came against a demanding SEC schedule, capped by a convincing win over Texas.",
+    "winner": "Georgia"
+   }
+  ],
+  "summary": "Georgia repeats its win over Texas, then defeats Notre Dame to claim the championship.",
+  "toughest_call": {
+   "game": "QF-FIESTA",
+   "why": "Unbeaten Utah's close wins and Miami's strong results against Wake Forest and Notre Dame make this nearly even."
+  }
+ },
+ "input_tokens": 41531,
+ "output_tokens": 934,
+ "usd": 0.01385,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 42465,
+  "output_tokens": 934,
+  "input_tokens": 41531,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 22.0
+}

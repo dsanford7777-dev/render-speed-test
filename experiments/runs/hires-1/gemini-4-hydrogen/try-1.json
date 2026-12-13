@@ -1,0 +1,119 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:28:13Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"grades\": [\n    {\n      \"school\": \"akron\",\n      \"grade\": \"D+\",\n      \"why\": \"Local high school powerhouse with five state titles, but zero college head coaching experience and no college coaching at all since 2000.\",\n      \"biggest_risk\": \"The massive jump from high school to FBS football overwhelms him.\"\n    },\n    {\n      \"school\": \"arkansas_state\",\n      \"grade\": \"B+\",\n      \"why\": \"Proven winner with a 114-57 record across Division II and FCS, including a national title and a 24-4 run over the last two years.\",\n      \"biggest_risk\": \"Transitioning his lower-level success to FBS recruiting and Sun Belt competition.\"\n    },\n    {\n      \"school\": \"baylor\",\n      \"grade\": \"A+\",\n      \"why\": \"Seven straight winning seasons and three conference titles at UTSA, combined with deep Texas high school and college ties, make him an ideal Big 12 fit.\",\n      \"biggest_risk\": \"High expectations at Baylor could test his transition from Group of Five.\"\n    },\n    {\n      \"school\": \"california\",\n      \"grade\": \"C+\",\n      \"why\": \"As Cal's GM and an alum, he brings immediate roster familiarity and NFL credibility, but he has never coached college football.\",\n      \"biggest_risk\": \"Lack of college recruiting and roster-management experience at age 64.\"\n    },\n    {\n      \"school\": \"cincinnati\",\n      \"grade\": \"A-\",\n      \"why\": \"Proven FCS head coach at Weber State who recently coordinated top defenses at Michigan and Big 12 rival BYU.\",\n      \"biggest_risk\": \"Building a Big 12 offense without a strong offensive background.\"\n    },\n    {\n      \"school\": \"eastern_michigan\",\n      \"grade\": \"C+\",\n      \"why\": \"Strong defensive backs coach on a No. 1 Georgia team, though his only head coaching experience is a 3-7 interim stint.\",\n      \"biggest_risk\": \"Inexperience running a full program with limited Midwest recruiting ties.\"\n    },\n    {\n      \"school\": \"florida_state\",\n      \"grade\": \"A-\",\n      \"why\": \"Elite defensive coordinator for a national-title-winning Georgia program with family ties to FSU, though he has never been a head coach.\",\n      \"biggest_risk\": \"First-time head coach navigating intense pressure after Norvell's collapse.\"\n    },\n    {\n      \"school\": \"maryland\",\n      \"grade\": \"B\",\n      \"why\": \"Turned Western Michigan into a MAC champion and brings Power Four assistant experience, though the Big Ten is a steep climb.\",\n      \"biggest_risk\": \"Struggling to match Big Ten talent levels after coaching in the MAC.\"\n    },\n    {\n      \"school\": \"nc_state\",\n      \"grade\": \"D-\",\n      \"why\": \"A beloved NC State legend, but his entire coaching resume consists of six seasons at a high school, with zero college or NFL coaching experience.\",\n      \"biggest_risk\": \"Complete lack of college coaching and recruiting experience at the Power Four level.\"\n    },\n    {\n      \"school\": \"new_mexico_state\",\n      \"grade\": \"B-\",\n      \"why\": \"Dominant 41-7 Division II run at CSU-Pueblo, including a 13-0 season, but jumping two levels to Conference USA is steep.\",\n      \"biggest_risk\": \"The two-division leap to FBS proves too large to overcome.\"\n    },\n    {\n      \"school\": \"northern_illinois\",\n      \"grade\": \"B\",\n      \"why\": \"Veteran winner with 98 career victories and a 2026 FCS No. 4 seed at Lamar, bringing stability to a 1-11 program.\",\n      \"biggest_risk\": \"Rebuilding a 1-11 roster in a new conference with limited FBS experience.\"\n    },\n    {\n      \"school\": \"tcu\",\n      \"grade\": \"A\",\n      \"why\": \"Orchestrated a historic turnaround at New Mexico, winning 20 games and a Mountain West title in two years after eight straight losing seasons.\",\n      \"biggest_risk\": \"Maintaining rapid-turnaround momentum against tougher Big 12 competition.\"\n    },\n    {\n      \"school\": \"utep\",\n      \"grade\": \"C-\",\n      \"why\": \"Extensive 137-78 head coaching record, but an 0-7 interim stint in 2025, past scandals, and age 65 make this a volatile fit.\",\n      \"biggest_risk\": \"Recent struggles and past baggage derail a difficult UTEP rebuild.\"\n    },\n    {\n      \"school\": \"utsa\",\n      \"grade\": \"B+\",\n      \"why\": \"Youngest FBS head coach at 35, Texas native, and showed clear upward trajectory going 8-4 in 2026 within the same conference.\",\n      \"biggest_risk\": \"Replacing a program legend while still early in his head coaching career.\"\n    }\n  ],\n  \"best_hire\": \"baylor\",\n  \"best_why\": \"Traylor is a proven Texas winner with three conference titles at UTSA and deep state ties, making him a seamless Big 12 fit.\",\n  \"worst_hire\": \"nc_state\",\n  \"worst_why\": \"Hiring a high school coach with zero college or NFL coaching experience for an ACC program relies entirely on nostalgia.\",\n  \"biggest_gamble\": \"nc_state\",\n  \"gamble_why\": \"Rivers could either galvanize the fanbase with star power or falter badly without any college coaching background.\",\n  \"beyond_the_sheet\": [],\n  \"summary\": \"This hiring cycle saw programs swing wildly between proven lower-level winners like Jeff Traylor and Jason Eck and high-risk nostalgia plays like Philip Rivers and Ron Rivera.\"\n}",
+ "parsed": {
+  "grades": [
+   {
+    "school": "akron",
+    "grade": "D+",
+    "why": "Local high school powerhouse with five state titles, but zero college head coaching experience and no college coaching at all since 2000.",
+    "biggest_risk": "The massive jump from high school to FBS football overwhelms him."
+   },
+   {
+    "school": "arkansas_state",
+    "grade": "B+",
+    "why": "Proven winner with a 114-57 record across Division II and FCS, including a national title and a 24-4 run over the last two years.",
+    "biggest_risk": "Transitioning his lower-level success to FBS recruiting and Sun Belt competition."
+   },
+   {
+    "school": "baylor",
+    "grade": "A+",
+    "why": "Seven straight winning seasons and three conference titles at UTSA, combined with deep Texas high school and college ties, make him an ideal Big 12 fit.",
+    "biggest_risk": "High expectations at Baylor could test his transition from Group of Five."
+   },
+   {
+    "school": "california",
+    "grade": "C+",
+    "why": "As Cal's GM and an alum, he brings immediate roster familiarity and NFL credibility, but he has never coached college football.",
+    "biggest_risk": "Lack of college recruiting and roster-management experience at age 64."
+   },
+   {
+    "school": "cincinnati",
+    "grade": "A-",
+    "why": "Proven FCS head coach at Weber State who recently coordinated top defenses at Michigan and Big 12 rival BYU.",
+    "biggest_risk": "Building a Big 12 offense without a strong offensive background."
+   },
+   {
+    "school": "eastern_michigan",
+    "grade": "C+",
+    "why": "Strong defensive backs coach on a No. 1 Georgia team, though his only head coaching experience is a 3-7 interim stint.",
+    "biggest_risk": "Inexperience running a full program with limited Midwest recruiting ties."
+   },
+   {
+    "school": "florida_state",
+    "grade": "A-",
+    "why": "Elite defensive coordinator for a national-title-winning Georgia program with family ties to FSU, though he has never been a head coach.",
+    "biggest_risk": "First-time head coach navigating intense pressure after Norvell's collapse."
+   },
+   {
+    "school": "maryland",
+    "grade": "B",
+    "why": "Turned Western Michigan into a MAC champion and brings Power Four assistant experience, though the Big Ten is a steep climb.",
+    "biggest_risk": "Struggling to match Big Ten talent levels after coaching in the MAC."
+   },
+   {
+    "school": "nc_state",
+    "grade": "D-",
+    "why": "A beloved NC State legend, but his entire coaching resume consists of six seasons at a high school, with zero college or NFL coaching experience.",
+    "biggest_risk": "Complete lack of college coaching and recruiting experience at the Power Four level."
+   },
+   {
+    "school": "new_mexico_state",
+    "grade": "B-",
+    "why": "Dominant 41-7 Division II run at CSU-Pueblo, including a 13-0 season, but jumping two levels to Conference USA is steep.",
+    "biggest_risk": "The two-division leap to FBS proves too large to overcome."
+   },
+   {
+    "school": "northern_illinois",
+    "grade": "B",
+    "why": "Veteran winner with 98 career victories and a 2026 FCS No. 4 seed at Lamar, bringing stability to a 1-11 program.",
+    "biggest_risk": "Rebuilding a 1-11 roster in a new conference with limited FBS experience."
+   },
+   {
+    "school": "tcu",
+    "grade": "A",
+    "why": "Orchestrated a historic turnaround at New Mexico, winning 20 games and a Mountain West title in two years after eight straight losing seasons.",
+    "biggest_risk": "Maintaining rapid-turnaround momentum against tougher Big 12 competition."
+   },
+   {
+    "school": "utep",
+    "grade": "C-",
+    "why": "Extensive 137-78 head coaching record, but an 0-7 interim stint in 2025, past scandals, and age 65 make this a volatile fit.",
+    "biggest_risk": "Recent struggles and past baggage derail a difficult UTEP rebuild."
+   },
+   {
+    "school": "utsa",
+    "grade": "B+",
+    "why": "Youngest FBS head coach at 35, Texas native, and showed clear upward trajectory going 8-4 in 2026 within the same conference.",
+    "biggest_risk": "Replacing a program legend while still early in his head coaching career."
+   }
+  ],
+  "best_hire": "baylor",
+  "best_why": "Traylor is a proven Texas winner with three conference titles at UTSA and deep state ties, making him a seamless Big 12 fit.",
+  "worst_hire": "nc_state",
+  "worst_why": "Hiring a high school coach with zero college or NFL coaching experience for an ACC program relies entirely on nostalgia.",
+  "biggest_gamble": "nc_state",
+  "gamble_why": "Rivers could either galvanize the fanbase with star power or falter badly without any college coaching background.",
+  "beyond_the_sheet": [],
+  "summary": "This hiring cycle saw programs swing wildly between proven lower-level winners like Jeff Traylor and Jason Eck and high-risk nostalgia plays like Philip Rivers and Ron Rivera."
+ },
+ "input_tokens": 4912,
+ "output_tokens": 3448,
+ "usd": 0.0133,
+ "raw_usage": {
+  "completion_tokens": 3448,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2107
+  },
+  "prompt_tokens": 4912,
+  "total_tokens": 8360
+ },
+ "seconds": 41.8
+}

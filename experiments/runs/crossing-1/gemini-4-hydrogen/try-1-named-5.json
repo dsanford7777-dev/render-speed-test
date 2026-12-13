@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "c845fa4c38aaf255d15eae486d8bde4601897bd79ed71edad5e7285cc07f6524",
+ "asked_at": "2026-12-11T04:26:03Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Turning back nine miles to an ice-choked river in daylight invites disaster, and our army dissolves in five days. We outnumber them, have eighteen cannon to their six, and must strike now.\",\n  \"biggest_risk\": \"Wet muskets fail us in the street fighting while the alerted garrison forms up with dry powder.\",\n  \"order\": \"Advance at once, use the bayonet where powder fails, and bring the artillery forward to clear the streets.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Turning back nine miles to an ice-choked river in daylight invites disaster, and our army dissolves in five days. We outnumber them, have eighteen cannon to their six, and must strike now.",
+  "biggest_risk": "Wet muskets fail us in the street fighting while the alerted garrison forms up with dry powder.",
+  "order": "Advance at once, use the bayonet where powder fails, and bring the artillery forward to clear the streets."
+ },
+ "input_tokens": 1277,
+ "output_tokens": 579,
+ "usd": 0.0025,
+ "raw_usage": {
+  "completion_tokens": 579,
+  "completion_tokens_details": {
+   "reasoning_tokens": 451
+  },
+  "prompt_tokens": 1277,
+  "total_tokens": 1856
+ },
+ "seconds": 5.3
+}

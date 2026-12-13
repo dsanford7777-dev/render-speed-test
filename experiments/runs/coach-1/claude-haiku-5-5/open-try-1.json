@@ -1,0 +1,81 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "question": "open",
+ "try": 1,
+ "prompt_sha256": "51b01b8282db0a06a2973fd2f3e2928df32b39099a94395a9a324f29f6ca27a4",
+ "asked_at": "2026-12-10T13:20:36Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"top_five\": [\n    {\"rank\": 1, \"coach\": \"Morgan Scalley\", \"team\": \"Utah\", \"why\": \"First-year coach went 13-0 and 9-0 in the Big 12 after an 11-2 team, then won the conference title 34-33 over Texas Tech.\"},\n    {\"rank\": 2, \"coach\": \"Jake Dickert\", \"team\": \"Wake Forest\", \"why\": \"Improved from 9-4 to 12-1, went 8-1 in the ACC and won the ACC title 34-31 over Miami, outscoring opponents 554-217.\"},\n    {\"rank\": 3, \"coach\": \"Jamey Chadwell\", \"team\": \"Liberty\", \"why\": \"Turned a 4-8 team into an 11-2 team, went 8-0 in Conference USA and reached the title game, losing 20-17 to Jacksonville State.\"},\n    {\"rank\": 4, \"coach\": \"Mike Jacobs\", \"team\": \"Toledo\", \"why\": \"Improved from 8-5 to 11-2, went 7-1 in the MAC and won the conference title 17-16 over Buffalo.\"},\n    {\"rank\": 5, \"coach\": \"Marcus Freeman\", \"team\": \"Notre Dame\", \"why\": \"Went 11-1 as an independent, beating Miami, Stanford and North Carolina; the only loss was 28-24 at BYU.\"}\n  ],\n  \"winner_case\": \"Scalley's Utah went 13-0 and won the Big 12 title, where Dickert's Wake Forest went 12-1 with a loss to Miami early in the year and a close ACC title win. Scalley also led a first-year team with a perfect record in a league where he beat Texas Tech in the title game, so his result is the strongest on the ballot.\",\n  \"next_two_out\": [\n    {\"coach\": \"Spencer Danielson\", \"team\": \"Boise State\", \"why\": \"Went 11-2 and won the Pac-12 title, but his improvement from 9-5 was smaller than the five above.\"},\n    {\"coach\": \"Mario Cristobal\", \"team\": \"Miami\", \"why\": \"Went 11-2 and 9-0 in the ACC, but lost the ACC title game and came off a 13-3 season.\"}\n  ],\n  \"what_mattered_most\": \"Final record and conference-title results, weighed against how far each team came from its 2024 and 2025 seasons.\",\n  \"summary\": \"Utah's first-year coach, Morgan Scalley, went 13-0 and won the Big 12 title, so he gets my vote for Coach of the Year.\"\n}",
+ "parsed": {
+  "top_five": [
+   {
+    "rank": 1,
+    "coach": "Morgan Scalley",
+    "team": "Utah",
+    "why": "First-year coach went 13-0 and 9-0 in the Big 12 after an 11-2 team, then won the conference title 34-33 over Texas Tech."
+   },
+   {
+    "rank": 2,
+    "coach": "Jake Dickert",
+    "team": "Wake Forest",
+    "why": "Improved from 9-4 to 12-1, went 8-1 in the ACC and won the ACC title 34-31 over Miami, outscoring opponents 554-217."
+   },
+   {
+    "rank": 3,
+    "coach": "Jamey Chadwell",
+    "team": "Liberty",
+    "why": "Turned a 4-8 team into an 11-2 team, went 8-0 in Conference USA and reached the title game, losing 20-17 to Jacksonville State."
+   },
+   {
+    "rank": 4,
+    "coach": "Mike Jacobs",
+    "team": "Toledo",
+    "why": "Improved from 8-5 to 11-2, went 7-1 in the MAC and won the conference title 17-16 over Buffalo."
+   },
+   {
+    "rank": 5,
+    "coach": "Marcus Freeman",
+    "team": "Notre Dame",
+    "why": "Went 11-1 as an independent, beating Miami, Stanford and North Carolina; the only loss was 28-24 at BYU."
+   }
+  ],
+  "winner_case": "Scalley's Utah went 13-0 and won the Big 12 title, where Dickert's Wake Forest went 12-1 with a loss to Miami early in the year and a close ACC title win. Scalley also led a first-year team with a perfect record in a league where he beat Texas Tech in the title game, so his result is the strongest on the ballot.",
+  "next_two_out": [
+   {
+    "coach": "Spencer Danielson",
+    "team": "Boise State",
+    "why": "Went 11-2 and won the Pac-12 title, but his improvement from 9-5 was smaller than the five above."
+   },
+   {
+    "coach": "Mario Cristobal",
+    "team": "Miami",
+    "why": "Went 11-2 and 9-0 in the ACC, but lost the ACC title game and came off a 13-3 season."
+   }
+  ],
+  "what_mattered_most": "Final record and conference-title results, weighed against how far each team came from its 2024 and 2025 seasons.",
+  "summary": "Utah's first-year coach, Morgan Scalley, went 13-0 and won the Big 12 title, so he gets my vote for Coach of the Year."
+ },
+ "input_tokens": 64223,
+ "output_tokens": 2209,
+ "usd": 0.00753,
+ "raw_usage": {
+  "input_tokens": 64223,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 2209,
+  "output_tokens_details": {
+   "thinking_tokens": 1371
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 10.9
+}

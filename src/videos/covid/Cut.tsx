@@ -1,0 +1,64 @@
+// Cut-downs of the COVID-19 episode (the per-model Shorts): a list of frame ranges of the episode played back to
+// back. Every picture and every word is the episode's own, so each claim keeps its log line in claims.md; nothing is
+// re-staged. The voice for a cut is the same ranges of public/covid/voice.mp3 joined (scripts/showdown_cut_voice.py covid ...).
+// A range starts on a shot's first frame (2 frames before its first word) and ends on the next shot's first frame, so
+// every join falls in a pause of the narration. Where the voice runs a little past a cut (the aligned word times are
+// up to 0.1 s off the sound), a range is a few frames longer than its picture: [first, end, first picture frame, last
+// picture frame] holds the picture on that shot while the sound finishes or leads in.
+import React, { useMemo } from "react";
+import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
+import { View3D, useKit } from "./View3D";
+import { shotAt, CAPTION_MUTE } from "./story";
+import { FPS, words } from "./timeline";
+import { Overlays, Rain } from "./Overlays";
+import { ShortCaptions } from "../shared/Captions";
+
+export type Range = [number, number] | [number, number, number, number];
+export const cutTotal = (r: Range[]) => r.reduce((n, [a, b]) => n + (b - a), 0);
+/** the episode frame shown at frame f of the cut */
+export const cutFrame = (r: Range[], f: number) => cutAt(r, f).ef;
+/** ef: the episode frame whose sound and captions play at frame f; pf: the episode frame whose picture shows */
+export const cutAt = (r: Range[], f: number): { ef: number; pf: number } => {
+  let at = 0;
+  for (const [a, b, lo, hi] of r) {
+    if (f < at + (b - a)) { const ef = a + (f - at); return { ef, pf: Math.max(lo ?? a, Math.min(hi ?? b - 1, ef)) }; }
+    at += b - a;
+  }
+  const e = r[r.length - 1][1] - 1;
+  return { ef: e, pf: e };
+};
+// no caption left over from the line before a range, and none from the line after it: captions stay off from a
+// range's first frame to its first word, and through the frames that hold its last picture
+const mutes = (r: Range[]): [number, number][] => {
+  const on = words().map((w) => Math.round(w.s * FPS));
+  const out: [number, number][] = [];
+  for (const [a, b, , hi] of r) { out.push([a, on.find((x) => x >= a) ?? a]); if (hi !== undefined && hi + 1 < b) out.push([hi + 1, b]); }
+  return out.filter(([a, b]) => b > a);
+};
+
+export const CovidCut: React.FC<{ ranges: Range[]; voice: string; card?: React.ReactNode }> = ({ ranges, voice, card }) => {
+  const f = useCurrentFrame(), kit = useKit();
+  const mute = useMemo(() => [...CAPTION_MUTE, ...mutes(ranges)], [ranges]);
+  const withVoice = (getInputProps() as { voice?: boolean }).voice;
+  if (!kit) return null;
+  const { ef, pf } = cutAt(ranges, f);
+  return (
+    <AbsoluteFill style={{ background: "#1a1416" }}>
+      {/* Every layer is told its episode frame (no <Freeze>: a frozen frame past this composition's own length is
+          clamped). A held last picture keeps its camera moving (f runs on); a held first picture waits on its first frame. */}
+      <View3D kit={kit} shot={shotAt(pf)} f={Math.max(pf, ef)} qf={f} visible />
+      <Rain at={pf} />
+      <Overlays at={pf} />
+      <ShortCaptions words={words()} fps={FPS} mute={mute} frame={ef} />
+      {card}
+      {withVoice ? <Audio src={staticFile(voice)} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+
+// the parts every COVID short shares: the hook (3 doses for 4 sick, the doctor died in 6 of 8), the setup and the question
+export const HOOK: Range[] = [[0, 297]];
+export const SETUP: Range[] = [[297, 1098]];
+// the question, then its last picture held 2.5 s under the subscribe card (so the slap does not land on the words)
+export const END: Range[] = [[4410, 4584, 4410, 4508]];

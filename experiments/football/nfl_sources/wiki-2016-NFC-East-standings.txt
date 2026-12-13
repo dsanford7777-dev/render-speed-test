@@ -1,0 +1,75 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#D0E7FF;vertical-align:middle;" | [[NFC East]]
+|-
+!width="150"| {{navbar|2016 NFC East standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="35"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| {{nowrap|<sup>(1)</sup> [[2016 Dallas Cowboys season|Dallas Cowboys]]}}
+| 13
+| 3
+| 0
+| {{winpct|13|3}}
+| 3–3
+| 9–3
+| 421
+| 306
+| L1
+|-style="background-color:#ccffcc;"
+| {{nowrap|<sup>(5)</sup> [[2016 New York Giants season|New York Giants]]}}
+| 11
+| 5
+| 0
+| {{winpct|11|5|0}}
+| 4–2
+| 8–4
+| 310
+| 284
+| W1
+|-
+| [[2016 Washington Redskins season|Washington Redskins]] 
+| 8
+| 7
+| 1
+| {{winpct|8|7|1}}
+| 3–3
+| 6–6
+| 396
+| 383
+| L1
+|-
+| [[2016 Philadelphia Eagles season|Philadelphia Eagles]] 
+| 7
+| 9
+| 0
+| {{winpct|7|9|0}}
+| 2–4
+| 5–7
+| 367
+| 331
+| W2
+|}<noinclude>
+
+==See also==
+* [[Template:2016 AFC North standings]]
+* [[Template:2016 AFC South standings]]
+* [[Template:2016 AFC East standings]]
+* [[Template:2016 AFC West standings]]
+* [[Template:2016 NFC North standings]]
+* [[Template:2016 NFC South standings]]
+* [[Template:2016 NFC West standings]]
+* [[Template:2016 AFC standings]]
+* [[Template:2016 NFC standings]]
+
+[[Category:NFC East standings templates]]
+[[Category:2016 NFL standings templates]]
+</noinclude>

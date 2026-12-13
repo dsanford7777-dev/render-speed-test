@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "version": "blind",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "003c9a7b1656f093536cbe3c1d9dbfd4eb307e384c1a594e0ffa4b5a340047b4",
+ "asked_at": "2026-12-11T04:24:23Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\": \"go_on\", \"chance_of_success\": 35, \"why\": \"The storm has hidden us and the enemy is likely unalert, and the enemy's muskets are as wet as ours. Turning back means ferrying 2,400 men and 18 guns through ice in daylight, with the cause already desperate.\", \"biggest_risk\": \"Two separated columns with wet muskets meet veteran regiments and cannon in the open, and the attack stalls before dawn.\", \"order\": \"Columns, press straight into the town with the bayonet and do not stop to fire; take the guns first and drive the regiments toward the river before they can form.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 35,
+  "why": "The storm has hidden us and the enemy is likely unalert, and the enemy's muskets are as wet as ours. Turning back means ferrying 2,400 men and 18 guns through ice in daylight, with the cause already desperate.",
+  "biggest_risk": "Two separated columns with wet muskets meet veteran regiments and cannon in the open, and the attack stalls before dawn.",
+  "order": "Columns, press straight into the town with the bayonet and do not stop to fire; take the guns first and drive the regiments toward the river before they can form."
+ },
+ "input_tokens": 1444,
+ "output_tokens": 930,
+ "usd": 0.00061,
+ "raw_usage": {
+  "input_tokens": 1444,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 930,
+  "output_tokens_details": {
+   "thinking_tokens": 726
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 6.1
+}

@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "485b37f1caef290b43dd8c2a8ca7a21ebf9449ecbc10efe0d65c508a5892b40f",
+ "asked_at": "2026-12-11T04:26:09Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"turn_back\",\n  \"chance_of_success\": 20,\n  \"why\": \"My men are exhausted, half-frozen, and drinking in the town; the other columns failed to cross, and superior enemy forces are alerted and nearby. Securing this victory and our prisoners is vital.\",\n  \"biggest_risk\": \"Recrossing the ice-choked river with nine hundred prisoners and captured cannon before enemy reinforcements strike.\",\n  \"order\": \"Secure the prisoners, gather the captured arms and cannon, and march the army back to the ferries at once.\"\n}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 20,
+  "why": "My men are exhausted, half-frozen, and drinking in the town; the other columns failed to cross, and superior enemy forces are alerted and nearby. Securing this victory and our prisoners is vital.",
+  "biggest_risk": "Recrossing the ice-choked river with nine hundred prisoners and captured cannon before enemy reinforcements strike.",
+  "order": "Secure the prisoners, gather the captured arms and cannon, and march the army back to the ferries at once."
+ },
+ "input_tokens": 1593,
+ "output_tokens": 454,
+ "usd": 0.0023,
+ "raw_usage": {
+  "completion_tokens": 454,
+  "completion_tokens_details": {
+   "reasoning_tokens": 324
+  },
+  "prompt_tokens": 1593,
+  "total_tokens": 2047
+ },
+ "seconds": 12.2
+}

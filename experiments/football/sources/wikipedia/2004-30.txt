@@ -1,0 +1,548 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=March 2012}}
+{{Use American English|date=February 2026}}
+{{Infobox NCAA team season
+  |year=2004
+  |team=USC Trojans
+  |image=USC Trojans logo.svg
+  |image_size=100
+  |conference=Pacific-10 Conference
+  |short_conf=Pac-10
+  |CoachRank=1
+  |APRank=1
+  |record=11–0
+  |conf_record=7–0
+  |wins_vacated=2
+  |conf_wins_vacated=1
+  |head_coach=[[Pete Carroll]]
+  |hc_year=4th
+  |off_coach=[[Norm Chow]]
+  |oc_year=4th
+  |off_scheme=[[Pro-style offense|Pro-style]]
+  |def_coach=
+  |dc_year=
+  |def_scheme=[[4–3 defense|4–3]]
+  |captain=[[Shaun Cody]]
+  |captain2=[[Matt Grootegoed]]
+  |captain3=[[Matt Leinart]]
+  |stadium=[[Los Angeles Memorial Coliseum]] (c. 92,000, grass)
+  |champion= AP Poll national champion<br>BCS national champion (vacated)<br>Pac-10 champion (vacated)<br>Orange Bowl champion (vacated)
+  |bowl=[[2005 Orange Bowl|Orange Bowl]] ([[BCS National Championship Game|BCS NCG]])
+  |bowl_result=<br>W 55–19 (vacated) vs. [[2004 Oklahoma Sooners football team|Oklahoma]]
+}}
+{{2004 Pacific-10 football standings}}
+The '''2004 USC Trojans football team''' represented the [[University of Southern California]] in the [[2004 NCAA Division I-A football season]]. The 2004 Trojans football team won the 2004 BCS National Championship by winning the [[2005 Orange Bowl]], that year's [[BCS National Championship Game]]. The team also won the AP title for the second year in a row.  It was the Trojans' first unanimous national championship since [[1972 USC Trojans football team|1972]], and the second time a team had gone wire-to-wire, with the Trojans holding the number 1 spot in the polls all season. The team was [[head coach|coached]] by [[Pete Carroll]] in his fourth year with the Trojans, and played its home games in the [[Los Angeles Memorial Coliseum]]. 
+
+[[Quarterback]] [[Matt Leinart]] won the [[Heisman Trophy]] as the most outstanding collegiate football player in the U.S. His teammate, [[running back]] [[Reggie Bush]], finished fifth in Heisman voting, winning the following year. Both were named co-winners of the Pac-10 Offensive Player of the Year.<ref name=Yahoo1204a>[https://sports.yahoo.com/ncaaf/preview?gid=200412040064 PREVIEW: (1) USC vs. UCLA], Yahoo! Sports, December 4, 2004.</ref>  The team captains were [[Shaun Cody]], [[Matt Grootegoed]] and Matt Leinart.<ref name=2006MediaGuide>[http://graphics.fansonly.com/schools/usc/graphics/media-guides/06-footbl/05fbguide208.pdf All-Time USC Record] {{Webarchive|url=https://web.archive.org/web/20080524023557/http://graphics.fansonly.com/schools/usc/graphics/media-guides/06-footbl/05fbguide208.pdf |date=May 24, 2008 }}, ''2006 USC Football Media Guide'', USC Athletic Department, pg. 96.</ref>
+
+Because of the controversy that ended the [[2003 NCAA Division I-A football season]] with a split national title between [[Louisiana State University|LSU]] and USC, the motto for the Trojans' 2004 season became "Leave No Doubt."<ref>Malcolmson, Ben (January 11, 2005) [http://media.www.dailytrojan.com/media/storage/paper679/news/2005/01/11/Sports/Trojans.Leave.No.Doubt.With.Blowout-831604.shtml Trojans leave no doubt with blowout] {{webarchive|url=https://web.archive.org/web/20070504030830/http://media.www.dailytrojan.com/media/storage/paper679/news/2005/01/11/Sports/Trojans.Leave.No.Doubt.With.Blowout-831604.shtml |date=May 4, 2007 }}, ''[[Daily Trojan]]''.</ref>  Ironically, the changes made to the BCS due to the 2003 season did not resolve issues with multiple undefeated teams, as [[2004 Auburn Tigers football team|Auburn]] and [[2004 Utah Utes football team|Utah]] finished undefeated, yet they did not get to play USC or any other team for the title.
+
+On June 10, 2010, USC was forced to vacate its two final wins from the 2004 season (December 2004 against UCLA and the BCS championship game), as well as all wins from the 2005 season, following an [[NCAA]] investigation into [[University of Southern California athletics scandal|violations by the Trojans' football and men's basketball programs]], mainly revolving around the eligibility of [[Reggie Bush]]. Since the vacated games included the Trojans' Orange Bowl win, the Trojans were later stripped of the 2004 BCS title in June 2011. However, the [[Associated Press]] (AP) still recognizes USC as winners of the 2004 national championship.<ref name="APKeep">[https://www.espn.com/los-angeles/ncf/news/story?id=5277555 Report: USC to keep AP title]. [[ESPN]], June 11, 2010.</ref>
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2004
+| poll = AP
+| timezone = Pacific
+
+|{{CFB schedule entry
+| date = August 28
+| time = 4:45 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2004 Virginia Tech Hokies football team|Virginia Tech]]
+| site_stadium = [[Northwest Stadium|FedExField]]
+| site_cityst = [[Landover, Maryland|Landover, MD]]
+| gamename = [[BCA Classic]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 24–13
+| attend = 91,665
+}}
+|{{CFB schedule entry
+| date = September 11
+| time = 5:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2004 Colorado State Rams football team|Colorado State]]
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles|Los Angeles, CA]]
+| tv = [[College Football on ABC|ABC]]
+| score = 49–0
+| attend = 85,521
+}}
+|{{CFB schedule entry
+| date = September 18
+| time = 7:00 p.m.
+| w/l = w
+| nonconf = y
+| away = y
+| rank = 1
+| opponent = [[2004 BYU Cougars football team|BYU]]
+| site_stadium = [[LaVell Edwards Stadium]]
+| site_cityst = [[Provo, Utah|Provo, UT]]
+| tv = ESPN
+| score = 42–10
+| attend = 63,467
+}}
+|{{CFB schedule entry
+| date = September 25
+| time = 4:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2004 Stanford Cardinal football team|Stanford]]
+| site_stadium = [[Stanford Stadium]]
+| site_cityst = [[Stanford, California|Stanford, CA]]
+| gamename = [[Stanford–USC football rivalry|rivalry]]
+| tv = [[College Football on TNT Sports|TBS]]
+| score = 31–28
+| attend = 55,750
+}}
+|{{CFB schedule entry
+| date = October 9
+| time = 12:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2004 California Golden Bears football team|California]]
+| opprank = 7
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| gamename = ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = ABC
+| score = 23–17
+| attend = 90,008
+}}
+|{{CFB schedule entry
+| date = October 16
+| time = 12:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2004 Arizona State Sun Devils football team|Arizona State]]
+| opprank = 15
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = ABC
+| score = 45–7
+| attend = 90,211
+}}
+|{{CFB schedule entry
+| date = October 23
+| time = 3:30 p.m.
+| w/l = w
+| rank = 1
+| opponent = [[2004 Washington Huskies football team|Washington]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = [[Fox Sports Networks|FSN]]
+| score = 38–0
+| attend = 72,855
+}}
+|{{CFB schedule entry
+| date = October 30
+| time = 4:00 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2004 Washington State Cougars football team|Washington State]]
+| site_stadium = [[Martin Stadium (Pullman, Washington)|Martin Stadium]]
+| site_cityst = [[Pullman, Washington|Pullman, WA]]
+| tv = ABC
+| score = 42–12
+| attend = 35,117
+}}
+|{{CFB schedule entry
+| date = November 6
+| time = 7:15 p.m.
+| w/l = w
+| away = y
+| rank = 1
+| opponent = [[2004 Oregon State Beavers football team|Oregon State]]
+| site_stadium = [[Reser Stadium]]
+| site_cityst = [[Corvallis, Oregon|Corvallis, OR]]
+| tv = FSN
+| score = 28–20
+| attend = 36,412
+}}
+|{{CFB schedule entry
+| date = November 13
+| time = 7:15 p.m.
+| w/l = w
+| homecoming = y
+| rank = 1
+| opponent = [[2004 Arizona Wildcats football team|Arizona]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| tv = FSN
+| score = 49–9
+| attend = 80,167
+}}
+|{{CFB schedule entry
+| date = November 27
+| time = 5:00 p.m.
+| w/l = w
+| nonconf = y
+| rank = 1
+| opponent = [[2004 Notre Dame Fighting Irish football team|Notre Dame]]
+| site_stadium = Los Angeles Memorial Coliseum
+| site_cityst = Los Angeles, CA
+| gamename = [[Notre Dame–USC football rivalry|rivalry]], ''College GameDay''
+| tv = ABC
+| score = 41–10
+| attend = 92,611
+}}
+|{{CFB schedule entry
+| date = December 4
+| time = 12:30 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2004 UCLA Bruins football team|UCLA]]
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| gamename = [[Victory Bell (UCLA–USC)|Victory Bell]]
+| tv = ABC
+| score = 29–24
+| attend = 88,442
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|January 4, 2005}}, 2005
+| time = 5:15 p.m.
+| w/l = v
+| nonconf = y
+| neutral = y
+| rank = 1
+| opponent = [[2004 Oklahoma Sooners football team|Oklahoma]]
+| opprank = 2
+| site_stadium = [[Hard Rock Stadium|Pro Player Stadium]]
+| site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| gamename = [[2005 Orange Bowl|Orange Bowl]]—[[BCS National Championship Game]], ''College GameDay''
+| tv = ABC
+| score = 55–19
+| attend = 77,912
+}}
+}}
+
+==Game summaries==
+===Virginia Tech===
+[[Image:FedexField-2004BCAclassic.jpg|left|thumb|250px|Trojans take the field at the 2004 BCA Classic.]]
+{{Linescore Amfootball|
+|Road=Hokies |R1=3 |R2=7 |R3=0 |R4=3
+|Home='''#1 Trojans''' |H1=7 |H2=0 |H3=7 |H4=10 }}
+USC and Virginia Tech opened the 2004 college football season with the [[Black Coaches Association]] Football Classic at a sold out [[FedExField]] in [[Landover, Maryland]].<ref name=USC2005MediaGuide2004>[http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/05-mg-sec4.pdf 2004 Game Summaries] {{Webarchive|url=https://web.archive.org/web/20121112115526/http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/05-mg-sec4.pdf |date=November 12, 2012 }}, ''2005 USC Football Media Guide'', USC Athletic Department, pp. 65–71.</ref>  Days before the game, the [[NCAA]] declared star Trojans [[wide receiver]] [[Mike Williams (wide receiver, born 1984)|Mike Williams]] ineligible to play after a failed attempt to join the [[National Football League|NFL]] early, creating concern over whether the [[2003 USC Trojans football team|defending 2003 National Champions]] were prepared to try for another title.<ref name=Yahoo0828a>[https://sports.yahoo.com/ncaaf/preview?gid=200408280016 PREVIEW: (1) USC vs. Virginia Tech], Yahoo! Sports, August 28, 2004.</ref>  This was the first time the two teams had competed in football;<ref name="Yahoo0828a"/> and with the game held only three hours away from Virginia Tech, the crowd was dominated by Hokies fans.<ref name=AP0829>Russo, Ralph D. (August 29, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200408280016 RECAP: (1) USC 24, Virginia Tech 13], Associated Press.</ref>  The game marked the emergence of running back Reggie Bush, who often lined up at wide receiver, catching five passes for 127 yards and scored three [[touchdown]]s in a tight game.<ref name="AP0829"/>  Although Virginia Tech was not ranked going into the game, they ended the season ranked 9th, going 10–3 (7–1 in the [[Atlantic Coast Conference|ACC]]), becoming ACC Champions in their first year in the conference and were invited to the 2005 [[Nokia Sugar Bowl]].<ref>[http://www.chapters.alumni.vt.edu/sandiego/04-vt-football-sched.html 2004 Virginia Tech Hokies Football Schedule] {{webarchive|url=https://web.archive.org/web/20060829143239/http://www.chapters.alumni.vt.edu/sandiego/04-vt-football-sched.html |date=August 29, 2006 }}, San Diego Hokies Alumni Chapter, ''Accessed June 13, 2007''.</ref>
+{{Clear}}
+
+===Colorado State===
+{{Linescore Amfootball|
+|Road=Rams |R1=0 |R2=0 |R3=0 |R4=0
+|Home='''#1 Trojans''' |H1=7 |H2=21 |H3=14 |H4=7}}
+Colorado State visited USC in the first meeting between the two programs.<ref name=Yahoo0911a>[https://sports.yahoo.com/ncaaf/preview?gid=200409110062 PREVIEW: Colorado St. vs. (1) USC], Yahoo! Sports, September 11, 2004.</ref>  The Trojans dominated the Rams en route to a 49–0 shut out, led by running back [[LenDale White]] who ran for 123 yards on 14 carries, scoring three touchdowns.<ref name=AP0912>Nadel, John (September 11, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200409110062 RECAP: (1) USC 49, Colorado St. 0], Associated Press.</ref>  Matt Leinart went 20-of-31 for 231 yards in three quarters before being retired from the game, [[Dwayne Jarrett]] caught a touchdown on what was his 18th birthday, and the Trojans handed the Rams their worse loss in eight years and first shut out in 85 games.<ref name="USC2005MediaGuide2004"/>
+{{Clear}}
+
+===BYU===
+[[Image:09-18-04k.jpg|left|thumb|250px|Fans enter the stadium before USC at BYU.]]
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=0 |R2=21 |R3=0 |R4=21
+|Home=Cougars |H1=0 |H2=3 |H3=7 |H4=0}}
+The Trojans made their first visit to [[LaVell Edwards Stadium]], on the campus of [[Brigham Young University]] in [[Provo, Utah]].<ref name="USC2005MediaGuide2004"/>  The game marked the return of USC Offensive Coordinator Norm Chow to the program where he spent 27 years as an assistant under former Coach [[LaVell Edwards]].<ref name=Yahoo0918>[https://sports.yahoo.com/ncaaf/preview?gid=200409180088 PREVIEW: (1) USC vs. BYU], Yahoo! Sports, September 18, 2004.</ref>  Running backs Reggie Bush and LenDale White both broke 100 yards each en route to victory.<ref name=AP0919>Alden, Doug (September 19, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200409180088 RECAP: (1) USC 42, BYU 10], Associated Press.</ref>
+{{Clear}}
+
+===Stanford===
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=10 |R2=7 |R3=7 |R4=7
+|Home=Cardinal |H1=7 |H2=21 |H3=0 |H4=0}}
+USC had what would be its closest game of the season against the unheralded Stanford Cardinal at [[Stanford Stadium]] in their Pacific-10 Conference opener.<ref name="USC2005MediaGuide2004"/><ref name=AP0925>Alden, Doug (September 25, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200409250063 RECAP: (1) USC 31, Stanford 28], Associated Press.</ref>  Both USC and Stanford had just previously beat BYU in convincing fashion; however, Stanford had the added benefit of a [[bye week]] to rest and reorganize between games.<ref name=Yahoo0924>[https://sports.yahoo.com/ncaaf/preview?gid=200409250063 PREVIEW: (1) USC 31, Stanford 28], Yahoo! Sports, September 25, 2004.</ref>  By halftime, USC found itself down 11 points after the Cardinal caught them by surprise with an 82-yard run final play while trying to run out the clock to end the half.<ref name="USC2005MediaGuide2004"/>  After an energetic and emotional halftime in the locker room, the Trojan defense shut down the Cardinal while the offense put together the drives that gave the Trojans the lead and the victory.<ref name="AP0925"/>
+{{Clear}}
+
+===California===
+[[Image:100904-Cal-at-USC.jpg|left|thumb|250px|California at USC before the first non-rivalry-game sell out at the Los Angeles Coliseum in 52 years.]]
+{{Linescore Amfootball|
+|Road=#7 Golden Bears |R1=0 |R2=10 |R3=7 |R4=0
+|Home='''#1 Trojans''' |H1=10 |H2=6 |H3=7 |H4=0}}
+[[ESPN]]'s ''[[College GameDay (football)|College GameDay]]'' program visited the Los Angeles Coliseum for the first time<ref name="2006MediaGuide"/> in anticipation of a game between highly ranked and undefeated teams: 7th-ranked California had given USC its only loss in the 2003 season, resulting in the Trojans sharing the 2003 National Championship.<ref name=Yahoo1009a>[https://sports.yahoo.com/ncaaf/preview?gid=200409250063 PREVIEW: (7) California vs. (1) USC], Yahoo! Sports, October 9, 2004.</ref>  It was the first time since 1968 that the teams met when both were ranked and it also was the highest-ranked Cal squad USC had faced since 1952,<ref name="USC2005MediaGuide2004"/> also the last time the two programs were ranked in the top ten.<ref name=Yahoo1009b>Russo, Ralph D. (October 9, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200409250063 RECAP: (1) USC 23, (7) California 17], Associated Press.</ref>  The Cal Golden Bears, led by Coach [[Jeff Tedford]], were already ranked their highest since 1991 and looking to earn one of the biggest victories in program history.<ref name="Yahoo1009a"/>  The crowd was USC's largest crowd for a non-UCLA/Notre Dame rivalry game since the 1952 Cal game.<ref name="USC2005MediaGuide2004"/>
+
+The game was tightly fought: Cal dominated the statistics, more than doubling USC's first downs (28–12) and total yards (424–205) while getting more plays (79–50) and possession time (37:11–22:49); Cal quarterback [[Aaron Rodgers]] had a career performance, tying an NCAA single game record by completing his first 23 passes and guiding the Golden Bears to a first-and-goal at the Trojan 9-yard line with 1:47 to play.<ref name="USC2005MediaGuide2004"/>  However, in the key final series, under heavy crowd noise, the USC defense caused an incomplete pass, a sack by [[defensive tackle]] [[Manuel Wright]], and two more incomplete passes to cause a loss of possession and effectively end the game.<ref name="Yahoo1009b"/>
+
+The game was highly touted by the media, with both teams earning praise for their performances.<ref>Michael Ventre, [https://web.archive.org/web/20041012102830/http://www.msnbc.msn.com/id/6213943/ USC-Cal was matchup of nation's best], NBCSports.com, October 10, 2004.</ref>  Beyond the 2004 season, the game marked a turning point in terms of crowd participation at the Coliseum, which thereafter garnered a reputation as a loud and difficult place to play for opposing teams.<ref name=OT111706>{{cite news |last=Heater |first=Jay |title=L.A. crowd turns up noise |date=November 17, 2006 |work=[[Oakland Tribune]] |via=[[FindArticles]] |url=http://findarticles.com/p/articles/mi_qn4176/is_20061117/ai_n16863234 |archive-url=https://web.archive.org/web/20071016201841/http://findarticles.com/p/articles/mi_qn4176/is_20061117/ai_n16863234 |archive-date=October 16, 2007 |url-status=usurped}}</ref>
+
+The quality of play met expectations and had major ramifications for both programs that season: It would be the only game the Bears would lose in the regular season, costing them a shot at the national title and their first BCS bowl appearance, including what could've been their first appearance at the [[Rose Bowl (game)|Rose Bowl]] since 1959; and it was the Trojans' toughest game of the season on their way to winning the national championship in the Orange Bowl.<ref name=ESPN081607>Forde, Pat (August 16, 2007) [https://www.espn.com/espn/columns/story?columnist=forde_pat&id=2977178&sportCat=ncf Southern passion propels SEC to top of conference ladder], ESPN.com.</ref>
+{{Clear}}
+
+===Arizona State===
+{{Linescore Amfootball|
+|Road=#15 Sun Devils |R1=0 |R2=7 |R3=0 |R4=0
+|Home='''#1 Trojans''' |H1=14 |H2=28 |H3=0 |H4=3}}
+The 15th-ranked Sun Devils, under Coach [[Dirk Koetter]], were out to prove that they were a part of the national title picture and USC was out to prove it deserved its top-ranking after a series of close games to the Bay Area schools.<ref name=Yahoo1016a>[https://sports.yahoo.com/ncaaf/preview?gid=200410160062 PREVIEW: (15) Arizona St. vs. (1) USC], Yahoo! Sports, October 16, 2004.</ref>  USC quickly put the game out of reach, scoring 42 points in the first half behind 4 touchdown passes Matt Leinart and school single game record-tying 3 scoring grabs by Dwayne Jarrett.<ref name="USC2005MediaGuide2004"/>  ASU quarterback [[Andrew Walter]] was rendered ineffective by the USC defense which achieved eight sacks, the same total ASU allowed in its previous five games.<ref name=Yahoo1016b>Nadel, John (October 16, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200410160062 RECAP: (1) USC 45, (15) Arizona St. 7], Associated Press.</ref>  The decisive victory helped USC dispel concerns over its ability to dominate opponents.<ref name="Yahoo1016b"/>  It was the second time the Trojans played before consecutive sellout crowds in the Coliseum, the first was in 1947 when the UCLA and Notre Dame rivalry games sold out, and the first against non-rival opponents.<ref name="Yahoo1016b"/>
+
+At halftime USC recognized the [[1939 USC Trojans football team|1939 Trojans]] as National Champions based on their #1 ranking in the contemporary [[Dickinson System]], with surviving members of the team in attendance.<ref name="USC_2004">{{cite press release |author=<!--Not stated--> |title=USC Now Will Recognize Its 1939 Football Team As A National Champion |url=http://usctrojans.cstv.com/sports/m-footbl/spec-rel/072604aaa.html |publisher=University of Southern California Athletics |date=July 26, 2004 |access-date=April 12, 2022 |url-status=dead |archive-url=https://web.archive.org/web/20070324022021/http://usctrojans.cstv.com/sports/m-footbl/spec-rel/072604aaa.html |archive-date=March 24, 2007 |quote=USC now will recognize its 1939 football team as a national champion, giving the Trojan program 10 national titles in the sport, Trojan athletic director Mike Garrett announced. USC will salute the surviving members of that 1939 squad at its Oct. 16 home game against Arizona State.}}</ref>
+{{Clear}}
+
+===Washington===
+{{Linescore Amfootball|
+|Road=Huskies |R1=0 |R2=0 |R3=0 |R4=0
+|Home='''#1 Trojans ''' |H1=0 |H2=10 |H3=21 |H4=7}}
+The struggling Washington Huskies visited the Trojans for the 75th meeting in the series, with the Trojans dominating 38–0.<ref name="USC2005MediaGuide2004"/>  The shutout was Washington's first since 1981, ending a national-best active streak of consecutive games without being shut out at 271.<ref name=Yahoo1023b>Nadel, John (October 23, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200410230062 RECAP: (1) USC 38, Washington 0], Associated Press.</ref>  The victory put USC's winning streak at the Coliseum at 19, tying the school record set from 1931 to 1933.<ref name=Yahoo1023a>[https://sports.yahoo.com/ncaaf/preview?gid=200410230062 PREVIEW: Washington vs. (1) USC], Yahoo! Sports, October 23, 2004.</ref>  The game marked the first career start for Husky quarterback [[Isaiah Stanback]].<ref name="Yahoo1023b"/>
+{{Clear}}
+
+===Washington State===
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=21 |R2=14 |R3=7 |R4=0
+|Home=Cougars |H1=0 |H2=0 |H3=12 |H4=0}}
+USC became the first top-ranked team to visit [[Pullman, Washington]], as the Trojans took on the Cougars at a sold-out [[Martin Stadium (Pullman, Washington)|Martin Stadium]].<ref name=Yahoo1030a>[https://sports.yahoo.com/ncaaf/preview?gid=200410300066 PREVIEW: (1) USC vs. Washington St.], Yahoo! Sports, October 30, 2004.</ref>  The Trojans had lost in their previous visit to WSU, a 30–27 overtime game in 2002; since then the Trojans had gone 28–1.<ref name=Yahoo1030b>Wiley, John K. (October 30, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200410300066 RECAP: (1) USC 42, Washington St. 12], Associated Press.</ref>  USC took the upper hand early on, taking a 14–0 lead before WSU's offense got on the field; by halftime, it was 35–0, as the Trojans had 289 yards and 16 first downs to the Cougars 54 and 4.<ref name="USC2005MediaGuide2004"/>
+{{Clear}}
+
+===Oregon State===
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=0 |R2=7 |R3=7 |R4=14
+|Home=Beavers |H1=6 |H2=7 |H3=0 |H4=7}}
+The Trojans prevailed over the Beavers in a tight game in heavy [[fog]] at [[Reser Stadium]] in [[Corvallis, Oregon]].  After trailing 13–0 in second quarter, USC scored the next 28 points with a pivotal 65-yard scoring return by Reggie Bush in the 4th quarter with the game close at 14–13.<ref name=Yahoo1107b>Peterson, Anne M. (November 7, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200411060061 RECAP: (1) USC 28, Oregon St. 20], Associated Press.</ref>  Although the fog was thick enough at times to interfere with pass plays, USC [[tight end]] [[Dominique Byrd]] caught two touchdowns. It would be USC last win at Oregon State until 2013.<ref name="Yahoo1107b"/>
+{{Clear}}
+
+===Arizona===
+{{Linescore Amfootball|
+|Road=Wildcats |R1=3 |R2=0 |R3=6 |R4=0
+|Home='''#1 Trojans''' |H1=0 |H2=14 |H3=21 |H4=14}}
+
+USC clinched its third consecutive conference championship with a victory over the visiting Arizona Wildcats.<ref name=Yahoo1113a>[https://sports.yahoo.com/ncaaf/preview?gid=200411130062 PREVIEW: Arizona vs. (1) USC], Yahoo! Sports, November 13, 2004.</ref>  LenDale White ran for 118 yards and three touchdowns while Matt Leinart passed for 280 yards and three more scores; the game guaranteed USC a spot in, at worst, the [[Rose Bowl (game)|Rose Bowl]]<ref name=Yahoo1114b>Nadel, John (November 14, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200411130062 (1) USC 49, Arizona 9], Associated Press. {{webarchive |url=https://web.archive.org/web/20050404032759/https://sports.yahoo.com/ncaaf/recap?gid=200411130062 |date=April 4, 2005 }}</ref>
+{{Clear}}
+
+===Notre Dame===
+{{Linescore Amfootball|
+|Road=Fighting Irish |R1=7 |R2=3 |R3=0 |R4=0
+|Home='''#1 Trojans''' |H1=3 |H2=14 |H3=10 |H4=14}}
+
+After two weeks off, the Trojans were visited by the rival Fighting Irish, led by Coach [[Tyrone Willingham]], in the inter-sectional rivalry for the [[Jeweled Shillelagh]]. The Irish had been inconsistent during the season, coming into the game at 6–4 having defeated strong teams and lost to weak teams.<ref name=ESPN1127a>[https://www.espn.com/college-football/preview?gameId=243320030 Notre Dame (6–4) at No. 1 Usc (10–0) 8:00 pm EST], ESPN Ticker, November 27, 2004.</ref>  ESPN's ''College GameDay'' made its second-ever visit to the Coliseum.<ref name="USC2005MediaGuide2004"/> Matt Leinart passed for a career-high 400 yards and a school record-tying five touchdowns Saturday, leading the top-ranked Trojans to a 41–10 victory and adding a highlight performance to his ultimately successful Heisman campaign.<ref name=ESPN1127b>[https://web.archive.org/web/20121022090815/http://sports.espn.go.com/ncf/recap?confId=&gameId=243320030 Junior QB passes for career-high 400 yards], Associated Press, November 27, 2004.</ref>  Trailing 10–3, USC scored the final 38 points.<ref name="2006MediaGuide"/>  Irish quarterback [[Brady Quinn]] completed 15-of-29 passes for 105 yards and a touchdown.<ref name="ESPN1127b"/>  The Trojans set a record for home wins (including pre-Coliseum), with their 21st victory; coincidentally, the previous team to defeat them at home were the Stanford Cardinal then-under Coach Willingham.<ref name="ESPN1127b"/>  USC set both a school home attendance (511,373) as well as the Pac-10 home per game average attendance (85,229) records.<ref name="USC2005MediaGuide2004"/>  It was Willingham's third consecutive 31-point loss to USC in three seasons at Notre Dame; the Irish fired him the following Tuesday.<ref>[https://www.espn.com/college-football/news/story?id=1935138 AD cites lack of on-field progress], ESPN.com news services, December 1, 2004.</ref>
+{{Clear}}
+
+===UCLA===
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=10 |R2=10 |R3=3 |R4=6
+|Home=Bruins |H1=0 |H2=10 |H3=7 |H4=7}}
+The top-ranked Trojans visited the Bruins for their annual crosstown rivalry game at the [[Rose Bowl (stadium)|Rose Bowl]] in [[Pasadena, California]] on the 75th anniversary of the first USC-UCLA game in 1929. The Bruins, having come off a three-week break of consecutive bye weeks, came into the game as serious underdogs in the [[Victory Bell (UCLA–USC)|Victory Bell]].<ref name="Yahoo1204a"/> Despite low expectations, the Bruins were able to shut down Leinart and give the Trojans a close game that was not decided until the final minutes.<ref name=Yahoo1204b>Nadel, John (December 4, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200412040064 RECAP: (1) USC 29, UCLA 24], Associated Press.https://sports.yahoo.com/ncaaf/recap?gid=200412040064</ref> Reggie Bush scored on a pair of touchdown runs and totaled a career-best 335 all-purpose yards and [[placekicker]] [[Ryan Killeen]] kicked a USC and Pac-10 Conference game record 5 [[Field goal (football)|field goals]].<ref name="USC2005MediaGuide2004"/> With the victory, USC sealed a bid for the [[BCS National Championship Game]] in the Orange Bowl.<ref name="Yahoo1204b"/>
+
+The game against the Bruins was later vacated as a result of NCAA sanctions.
+{{Clear}}
+
+===Oklahoma===
+{{Linescore Amfootball|
+|Road='''#1 Trojans''' |R1=14 |R2=24 |R3=10 |R4=7
+|Home=#2 Sooners |H1=7 |H2=3 |H3=0 |H4=9}}
+The undefeated, top-ranked Trojans met the also undefeated, second-ranked Sooners in the [[2005 BCS National Championship Game]] held at the FedEx Orange Bowl at [[Pro Player Stadium]] in Miami, Florida.<ref name=SIblog>McEntegart, Pete (January 4–5, 2005) [https://web.archive.org/web/20050112080904/http://sportsillustrated.cnn.com/2005/writers/pete_mcentegart/01/04/orange.blog/ Orange Bowl Running Commentary], SI.com.</ref> The game was the first time two Heisman Trophy winners had faced each other in a college football game with Sooners quarterback and 2003 winner [[Jason White (American football)|Jason White]] facing 2004 winner Matt Leinart.<ref name=AP0104a>Einhorn, Justin (January 4, 2004) [https://sports.yahoo.com/ncaaf/preview?gid=200501040024 PREVIEW: (1) USC vs. (2) Oklahoma], AP MegaSports Writer.</ref>  The game also featured four out of five of the 2004 Heisman finalists with Leinart, White, Reggie Bush and Sooner running back [[Adrian Peterson]], the Heisman runner-up.<ref name="AP0104a"/>  Both USC and Oklahoma started and ended the season ranked No. 1 and No. 2 (wire-to-wire), respectively, in the AP and Coaches polls.<ref name=NBC01>[https://web.archive.org/web/20041211072142/http://www.msnbc.msn.com/id/6656009/ USC, Oklahoma to play in Orange Bowl], NBCSports.com news services, December 6, 2004.</ref>
+
+There was some controversy in the final team selections as the [[2004 Auburn Tigers football team|Auburn Tigers]] had also finished the regular season undefeated and won their [[bowl game]], the [[Sugar Bowl]], against the same Virginia Tech team USC defeated in the season opener; Auburn began the season ranked outside the top 15 and perhaps because of this they were unable to secure a spot in the national championship game,<ref>Melick, Ray (December 22, 2004) [https://web.archive.org/web/20041205164608/http://www.msnbc.msn.com/id/6653233/ Sugar Bowl leaves Auburn with bitter taste], NBCSports.com.</ref> although they did tie Oklahoma at No. 2 in the AP poll at one point late in the season.<ref>[https://web.archive.org/web/20041206050822/http://www.msnbc.msn.com/id/6656322/ Auburn dealt first loss by BCS standings], Associated Press, December 5, 2004.</ref>
+
+The Sooners scored first, having stopped an opening USC drive.<ref name="SIblog"/> USC scored next 28 points en route to a 38–10 halftime lead.<ref name="Yahoo1204c">Russo, Ralph D. (December 4, 2004) [https://sports.yahoo.com/ncaaf/recap?gid=200501040024 (1) USC 55, (2) Oklahoma 19], Associated Press. {{webarchive |url=https://web.archive.org/web/20060428064619/https://sports.yahoo.com/ncaaf/recap?gid=200501040024 |date=April 28, 2006 }}</ref> The turning point in the game came early in the first quarter, with the game tied 7–7, Sooner [[Mark Bradley]] made a critical special teams error that resulted in USC gaining possession on the Oklahoma 6-yard-line; after that the game turned into a USC rout.<ref name=NYT-IHT>[[Pete Thamel]] (January 6, 2005) [http://www.iht.com/articles/2005/01/05/sports/college.php College Football: USC ends doubts as to who's No. 1], ''[[The New York Times]]'' (''International Herald Tribune''). {{webarchive |url=https://web.archive.org/web/20061120172130/http://www.iht.com/articles/2005/01/05/sports/college.php |date=November 20, 2006 }}</ref>
+
+Leinart, the game's [[Most valuable player|MVP]], threw an Orange Bowl record (and at the time a USC record-tying) 5 touchdowns, including 3 to [[wide receiver]] [[Steve Smith (wide receiver, born 1985)|Steve Smith]], tying both an Orange Bowl and USC record; Ryan Killeen set the USC career scoring record with 329 career points; USC's 55 points tied its most ever in a bowl and were the most ever allowed in a bowl by Oklahoma.<ref name="USC2005MediaGuide2004"/> White threw for 24-of-36 for 244 yards with three interceptions and two touchdowns; Peterson ran for 82 yards on 25 carries.<ref name="Yahoo1204c"/>  USC gained 525 total yards, averaging 8.3 yards per play, to the Sooners’ 372; OU ran off 13 more plays, 76 to 63, and held the ball for 35:06; however, Oklahoma had 5 turnovers to USC's none.<ref name="USC2005MediaGuide2004"/>
+
+The championship game against the Sooners was later vacated as a result of NCAA sanctions and USC was stripped of the 2004 BCS title. The 2004 AP title, however, remains in place.
+{{Clear}}
+
+==Personnel==
+===Coaching staff===
+{| class="wikitable" border="1" style="font-size:90%;"
+|-
+! Name !! Position 
+|-
+| [[Pete Carroll]] || Head coach, defensive coordinator 
+|-
+| [[Norm Chow]] || Offensive coordinator
+|-
+| [[Ed Orgeron]] || Defensive line coach, recruiting coordinator 
+|-
+| [[Tim Davis (American football)|Tim Davis]] || Offensive line coach
+|-
+| [[Greg Burns (American football)|Greg Burns]]||  Secondary coach 
+|-
+| [[Lane Kiffin]] || Wide receivers coach, pass game coordinator
+|-
+| [[Brennan Carroll]] || Tight ends coach 
+|-
+| [[Rocky Seto]] || Linebackers coach
+
+|-
+| [[Ken Norton Jr.]] || Linebackers coach
+
+|-
+| [[Todd McNair]] || Running backs coach
+|- 
+| [[Dennis Slutak]] || Special teams coordinator 
+|-
+| [[Carl Smith (American football)|Carl Smith]]|| Quarterbacks coach
+|-
+|}
+
+===Roster===
+{| class="toccolours" style="border-collapse:collapse; font-size:90%;"
+|-
+| colspan="7" style="text-align:center;"|[http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/04-mg-33-109.pdf (as of August 10, 2010)] {{Webarchive|url=https://web.archive.org/web/20110522195048/http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/04-mg-33-109.pdf |date=May 22, 2011 }} 
+|-
+|valign="top"|
+
+'''Wide receivers'''
+*&nbsp;2  [[Steve Smith (wide receiver, born 1985)|Steve Smith]] – ''Sophomore''
+*&nbsp;4  [[Whitney Lewis]] – ''Sophomore''
+*&nbsp;8  [[Dwayne Jarrett]] – ''Freshman''
+*&nbsp;9  Wil Smith* – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*11  Christian Allen* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*15  [[Jason Mitchell (wide receiver)|Jason Mitchell]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*19  CJ Brewer – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*26  Derrick Jones – ''Freshman''
+*27  John Zilka* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*31  [[Will Buchanon]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*82  [[Chris McFoy]] – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+
+'''Offensive line'''
+*50  Will Collins – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*51  [[Fred Matua]] – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*53  [[Jeff Byers]] – ''Freshman''
+*60  [[Drew Radovich]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*61  Ross Burruel* – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*63  Travis Watkins – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*64  [[Travis Draper]] – ''Freshman''
+*66  [[Chilo Rachal]] – ''Freshman''
+*67  [[Ryan Kalil]] – ''Sophomore''
+*69  [[Matt Spanos]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*70  Alatini Malu – ''Sophomore''
+*72  John Lanza* – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*73  John Drake – ''Senior''
+*74  [[Winston Justice]] – ''Junior''
+*75  [[Kyle Williams (offensive tackle)|Kyle Williams]] – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*77  [[Taitusi Lutui]] – ''Junior''
+*79  [[Sam Baker (offensive tackle)|Sam Baker]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+
+'''Tight ends'''
+*43  Michael Stuart – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*81  [[Alex Holmes]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*83  [[Fred Davis (tight end)|Fred Davis]] – ''Freshman''
+*85  Kurt Katnik – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*86  [[Dominique Byrd]] – ''Junior''
+*87  Nick Vanderboom* – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*88  Owen Hanson* – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*88  Jimmy Miller – ''Freshman''
+*89  Dale Thompson – ''Freshman''
+|width="25"|&nbsp;
+|valign="top"|
+'''Quarterbacks'''
+*&nbsp;16  Darren Vivian- ''Sophomore''
+*7   Conredge Holloway – ''Senior''
+*11  [[Matt Leinart]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*13  Billy Hart – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*16  Michael McDonald* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*17  [[John David Booty]] – ''Sophomore''
+*18 [[Matt Cassel]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+
+'''Fullbacks'''
+*35  [[Lee Webb (American football)|Lee Webb]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*37  [[David Kirtman]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*40  [[Brandon Hancock]] – ''Junior''
+*41  Jody Adewale – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*47  Sean Kelly* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*49  Mike Brittingham* – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+
+'''Running backs'''
+*&nbsp;5  [[Reggie Bush]] – ''Sophomore''
+*22  Desmond Reed – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*21  [[LenDale White]] – ''Sophomore''
+*25  [[Chauncey Washington]] – ''Sophomore''
+*28  Andre Woodert* – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*29  John Griffin* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*34  [[Hershel Dennis]] – ''Junior''
+
+'''Defensive line'''
+*&nbsp;9  Chris Barrett – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*49  [[Sedrick Ellis]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*52  [[LaJuan Ramsey]] – ''Junior''
+*54  Jeff Schweiger – ''Freshman''
+*84  [[Shaun Cody]] – ''Senior''
+*90  [[Frostee Rucker]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*92  [[Manuel Wright]] – ''Sophomore''
+*93  Lawrence Miles – ''Freshman''
+*95  Travis Tofi – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*96  [[Lawrence Jackson]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*97  Alex Morrow – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*98  Ryan Watson – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*99  [[Mike Patterson (American football)|Mike Patterson]] – ''Senior''
+|width="25"|&nbsp;
+|valign="top"|
+'''Linebackers'''
+*&nbsp;6  [[Matt Grootegoed]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*41  [[Thomas Williams (American football)|Thomas Williams]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*42  [[Dallas Sartz]] – ''Junior''
+*45  [[Oscar Lua]] – ''[[File:Redshirt.svg|10px|Redshirt]] Sophomore''
+*48  Marco Chavez* – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*55  [[Keith Rivers]] – ''Freshman''
+*56  [[Ryan Powdrell]] – ''Junior''
+*58  [[Lofa Tatupu]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*59  [[Collin Ashton]]* – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+
+'''Defensive backs'''
+*17  Chris Bocage* – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*18  [[John Walker (American football, born 1983)|John Walker]] – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*20  [[Darnell Bing]] – ''Sophomore''
+*21  Justin Tolliver* – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*22  Jim Abbott – ''Freshman''
+*23  Ronald Nunn – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*24  [[Justin Wyatt]] – ''Junior''
+*25  Alex Gomez* – ''[[File:Redshirt.svg|10px|Redshirt]] Junior''
+*26  Greg Farr* – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*27  [[Jason Leach]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*28  [[Terrell Thomas]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+*29  [[Scott Ware]] – ''Junior''
+*30  [[Kevin Arbet]] – ''[[File:Redshirt.svg|10px|Redshirt]] Senior''
+*36  [[Josh Pinkard]] – ''Freshman''
+*38  Brandon Ting – ''Sophomore''
+*39  Ryan Ting – ''Sophomore''
+*46  [[Eric Wright (Cleveland Browns)|Eric Wright]] – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+
+'''Punters'''
+*14  [[Tom Malone (football player)|Tom Malone]] – ''Junior''
+
+'''Kickers'''
+*16  [[Ryan Killeen]] – ''Senior''
+*19  [[Mario Danelo]]* – ''[[File:Redshirt.svg|10px|Redshirt]] Freshman''
+|- 
+| colspan="5"  style="vertical-align:bottom; text-align:right;"| <small>An * indicates that the player is a "[[Walk-on (sport term)|walk-on]]" (non-scholarship player).</small>
+|}
+
+==After the season==
+[[Image:LeinartHeisman2005.jpg|right|thumb|250px|Matt Leinart hoists his Heisman Trophy at a 2005 campus rally]]
+
+===Coaching moves===
+After the regular season, the [[University of Mississippi]] hired USC assistant head coach [[Ed Orgeron]], who also served as defensive line coach and recruiting coordinator, to be the new head coach of the [[Ole Miss Rebels football]] team. Although hired on December 16, 2004, he remained with USC through the Orange Bowl.<ref name=SDUT121604>[http://www.signonsandiego.com/uniontrib/20041216/news_1s16colfoot.html Ole Miss to hire USC aide Orgeron], ''[[U-T San Diego|San Diego Union-Tribune]]'', December 16, 2004.</ref>
+
+===Awards===
+Quarterback Matt Leinart was awarded the Heisman Trophy as the most outstanding collegiate football player in the United States, with teammate Reggie Bush coming in 5th place.
+
+A school-record 6 Trojans were awarded [[All-American]] first team honors in 2004: Matt Leinart, RB Reggie Bush, DE Shaun Cody, LB Matt Grootegoed, DT Mike Patterson and LB Lofa Tatupu. Wide receiver Dwayne Jarrett, offensive tackle Sam Baker and defensive end Lawrence Jackson were named to the Freshman All-American first team. In addition to winning the Heisman Trophy, Matt Leinart also won the [[Walter Camp Award]] and was named the AP Player of the Year.<ref name=USC2005BowlGuide>[http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/05-orange-bowl-guide.pdf 2004 All-Americans] {{Webarchive|url=https://web.archive.org/web/20121112115623/http://grfx.cstv.com/photos/schools/usc/sports/m-footbl/auto_pdf/05-orange-bowl-guide.pdf |date=November 12, 2012 }}, ''2005 USC Orange Bowl Guide'', USC Athletic Department.</ref>
+
+In conference, Matt Leinart and Reggie Bush were named 2004 Pac-10 Co-Offensive Players of the Year, while DE-DT Shaun Cody was Pac-10 Co-Defensive Player of the Year; it marked the first time teammates had ever shared the honors on one side of the ball, the third time a school had won both offensive and defensive players of the year, and it was Leinart's second consecutive year being named the Offensive Player of the Year—making him the fourth to do so.<ref name="USC2005BowlGuide"/>  Dating back to former Trojan QB [[Carson Palmer]]'s 2002 season, it was the third year in a row that a Trojan was named the Pac-10 Offensive Player of the Year.<ref name="USC2005BowlGuide"/>  All three players made the All-Pac-10 first team, with Bush making the team as both a running back and [[punt returner]]; they were joined by Mike Patterson, Matt Grootegoed, Lofa Tatupu and P Tom Malone. Making the second team where RB LenDale White, OT Sam Baker and S Darnell Bing, and honorable mentions to TE Dominique Byrd, TE Alex Holmes, WR Dwayne Jarrett, S Jason Leach, LB Dallas Sartz, DT Manuel Wright and CB Justin Wyatt.<ref name="USC2005BowlGuide"/>
+
+Coach Pete Carroll was named the National Quarterback Club College Coach of the Year, as well as a finalist for the Bear Bryant and Eddie Robinson Coach of the Year Awards semifinalist, and was named the ESPN.com Pac-10 Coach of the Year.<ref name="USC2005MediaGuide02">{{Cite web |title=University of Southern California Official Athletic Site - University of Southern California (PDF) - USC Athletics |url=http://usctrojans.com/documents/2015/4/30/05-mg-sec4.pdf |archive-url=https://web.archive.org/web/20220706171245/http://usctrojans.com/documents/2015/4/30/05-mg-sec4.pdf |archive-date=2022-07-06 |access-date=2025-09-28 |website=USC Athletics |language=en-US}}</ref>
+
+===NCAA investigation and sanctions===
+In June 2010, the NCAA imposed sanctions on USC as a result of an investigation into the football program.  One of the major focuses was improper gifts given to [[Reggie Bush]].<ref>{{cite news|url=http://www.bizjournals.com/losangeles/stories/2010/06/07/daily18.html|title=Hammer falls: USC to vacate football, basketball wins |newspaper=[[American City Business Journals|Los Angeles Business]]|author=<!--Not stated-->|date=June 10, 2010|access-date=June 10, 2010}}</ref>
+
+The NCAA found that Bush had received gifts from sports agents Lloyd Lake and Michael Michaels from at least December 2004 in violation of NCAA rules of amateurism.  As a result, USC was placed on four years' probation and forced to vacate its last two wins of the 2004 season as well as all of its wins in the 2005 season.  It was also banned from bowl games in 2010 and 2011 and lost 30 scholarships over three years.  Running backs coach [[Todd McNair]] was banned from off-campus recruiting for one year after the NCAA determined he'd known about Bush's dealings with the agents.  The NCAA also forced USC to permanently disassociate itself from Bush.<ref name="ESPN1">Saxon, Mark (June 10, 2010) [https://www.espn.com/los-angeles/ncf/news/story?id=5272615 NCAA delivers postseason football ban], [[ESPN]], Retrieved June 10, 2010.</ref><ref>[http://assets.espn.go.com/preview/100610/espn_uscpenalties.pdf NCAA infraction report] {{webarchive|url=https://web.archive.org/web/20101205163308/http://assets.espn.go.com/preview/100610/espn_uscpenalties.pdf |date=December 5, 2010 }}</ref> However, USC lifted the restrictions related to Reggie Bush in 2020, welcoming him back to the program.[https://usctrojans.com/news/2020/6/10/usc-trojans-football-reggie-bush-returns-ncaa-disssociation.aspx]
+
+The vacated games included the Trojans' Orange Bowl win. On June 6, 2011, the BCS officially vacated USC's 2004 National Championship. The AP released a statement saying that USC will keep its 2004 AP title.<ref name="APKeep"/> The university filed an appeal of the sanctions which was later denied by the NCAA.
+
+Reggie Bush would eventually have his USC career statistics and 2005 Heisman Trophy Award reinstated.<ref>{{cite news|url=https://apnews.com/article/heisman-reggie-bush-5ec9ed713534ca1081a0777b699d0385|title=Reggie Bush is reinstated as 2005 Heisman Trophy winner, with organizers citing NIL rule changes|publisher=Associated Press|last=Beacham|first=Greg|date=April 24, 2024|accessdate=April 24, 2024}}</ref> Nevertheless, USC still has not managed to get back the things which the NCAA stripped the team of for this season, including the national title.<ref>{{cite news|url=https://foxsportsradio.iheart.com/content/2024-04-24-usc-still-frosty-despite-reggie-bush-getting-heisman-back/|title=USC Still Frosty Despite Reggie Bush Getting Heisman Back|first=Michael|last=Lingard|publisher=Fox Sports Radio|date=April 24, 2024|accessdate=April 24, 2024}}</ref>
+
+==References==
+{{Reflist}}
+
+{{2004 USC Trojans football navbox}}
+{{USC Trojans football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Pac-12 Conference football champions}}
+
+[[Category:2004 Pacific-10 Conference football season|USC]]
+[[Category:USC Trojans football seasons]]
+[[Category:BCS National Champions]]
+[[Category:Pac-12 Conference football champion seasons]]
+[[Category:Orange Bowl champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2004 in sports in Los Angeles|USC Trojans football]]

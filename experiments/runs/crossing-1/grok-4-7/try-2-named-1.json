@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:30:48Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":42,\"why\":\"The army dissolves on the 31st, and a hard freeze lets the enemy take Philadelphia. A night surprise is the only stroke left that can still change the war.\",\"biggest_risk\":\"Ice, delay, or a lost surprise leaves the columns cut off at dawn.\",\"order\":\"We cross Christmas night nine miles above Trenton, have every man and gun over by midnight, and attack the town from both roads one hour before daybreak.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 42,
+  "why": "The army dissolves on the 31st, and a hard freeze lets the enemy take Philadelphia. A night surprise is the only stroke left that can still change the war.",
+  "biggest_risk": "Ice, delay, or a lost surprise leaves the columns cut off at dawn.",
+  "order": "We cross Christmas night nine miles above Trenton, have every man and gun over by midnight, and attack the town from both roads one hour before daybreak."
+ },
+ "input_tokens": 2030,
+ "output_tokens": 360,
+ "usd": 0.00135,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 367,
+   "input_tokens": 2030
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1920
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2390,
+  "output_tokens": 360,
+  "cost_in_usd_ticks": 33400000,
+  "input_tokens": 2030,
+  "output_tokens_details": {
+   "reasoning_tokens": 248
+  }
+ },
+ "seconds": 5.7
+}

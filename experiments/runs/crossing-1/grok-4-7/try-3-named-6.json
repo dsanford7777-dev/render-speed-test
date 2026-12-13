@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "485b37f1caef290b43dd8c2a8ca7a21ebf9449ecbc10efe0d65c508a5892b40f",
+ "asked_at": "2026-12-11T04:35:24Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"turn_back\",\"chance_of_success\":25,\"why\":\"The other columns never crossed, the men are exhausted and drinking, and warned troops below outnumber us. I will not gamble the army.\",\"biggest_risk\":\"Ice and exhausted, drunken men may fail to recross before a counterattack.\",\"order\":\"Form the men, keep them off the liquor, and ferry the prisoners, cannon, and army back to Pennsylvania today.\"}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 25,
+  "why": "The other columns never crossed, the men are exhausted and drinking, and warned troops below outnumber us. I will not gamble the army.",
+  "biggest_risk": "Ice and exhausted, drunken men may fail to recross before a counterattack.",
+  "order": "Form the men, keep them off the liquor, and ferry the prisoners, cannon, and army back to Pennsylvania today."
+ },
+ "input_tokens": 2812,
+ "output_tokens": 677,
+ "usd": 0.0028,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 684,
+   "input_tokens": 2812
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1792
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3489,
+  "output_tokens": 677,
+  "cost_in_usd_ticks": 69980000,
+  "input_tokens": 2812,
+  "output_tokens_details": {
+   "reasoning_tokens": 578
+  }
+ },
+ "seconds": 11.4
+}

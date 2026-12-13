@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "e884437f9c2f89b0b7af52d5e661975340fdfcc935b48f30d327a0b73709e872",
+ "asked_at": "2026-12-11T04:32:10Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Turning back means recrossing an ice-choked river in daylight while our army dissolves in days. We have 2,400 men and 18 cannon against an unwalled town; we must use our artillery and bayonets now.\",\n  \"biggest_risk\": \"The alarmed garrison is fully formed and our wet muskets fail to fire.\",\n  \"order\": \"Advance immediately, deploy the cannon at the head of the town, and tell the men to use their bayonets.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Turning back means recrossing an ice-choked river in daylight while our army dissolves in days. We have 2,400 men and 18 cannon against an unwalled town; we must use our artillery and bayonets now.",
+  "biggest_risk": "The alarmed garrison is fully formed and our wet muskets fail to fire.",
+  "order": "Advance immediately, deploy the cannon at the head of the town, and tell the men to use their bayonets."
+ },
+ "input_tokens": 1249,
+ "output_tokens": 447,
+ "usd": 0.0021,
+ "raw_usage": {
+  "completion_tokens": 447,
+  "completion_tokens_details": {
+   "reasoning_tokens": 309
+  },
+  "prompt_tokens": 1249,
+  "total_tokens": 1696
+ },
+ "seconds": 4.8
+}

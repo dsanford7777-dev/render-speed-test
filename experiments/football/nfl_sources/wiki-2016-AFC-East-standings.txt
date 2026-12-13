@@ -1,0 +1,75 @@
+{{Table alignment}}
+{| class="wikitable defaultcenter col1left" style="font-size: 95%;"
+|-
+! colspan="10" style="background-color:#FFCCCC;vertical-align:middle;" | [[AFC East]]
+|-
+!width="150"| {{navbar|2016 AFC East standings|plain=1}}
+!width="25"| {{Abbr|W|Wins}}
+!width="25"| {{Abbr|L|Losses}}
+!width="25"| {{Abbr|T|Ties}}
+!width="30"| {{Abbr|PCT|Winning percentage}}
+!width="35"| {{Abbr|DIV|Win–Loss record within their division}}
+!width="35"| {{Abbr|CONF|Win–Loss record within their conference}}
+!width="30"| {{Abbr|PF|Points For (Total points scored)}}
+!width="30"| {{Abbr|PA|Points Against (Total points allowed)}}
+!width="30"| {{Abbr|STK|Current Winning or Losing Streak}}
+|-style="background-color:#ccffcc;"
+| <sup>(1)</sup> [[2016 New England Patriots season|New England Patriots]]
+| 14
+| 2
+| 0
+| {{winpct|14|2|0}}
+| 5–1
+| 11–1
+| 441
+| 250
+| W7
+|-style="background-color:#ccffcc;"
+| <sup>(6)</sup> [[2016 Miami Dolphins season|Miami Dolphins]]
+| 10
+| 6
+| 0
+| {{winpct|10|6|0}}
+| 4–2
+| 7–5
+| 363
+| 380
+| L1
+|-
+| [[2016 Buffalo Bills season|Buffalo Bills]] 
+| 7
+| 9
+| 0
+| {{winpct|7|9|0}}
+| 1–5
+| 4–8
+| 399
+| 378
+| L2
+|-
+| [[2016 New York Jets season|New York Jets]] 
+| 5
+| 11
+| 0
+| {{winpct|5|11|0}}
+| 2–4
+| 4–8
+| 275
+| 409
+| W1
+|}<noinclude>
+
+==See also==
+* [[Template:2016 AFC North standings]]
+* [[Template:2016 AFC South standings]]
+* [[Template:2016 AFC West standings]]
+* [[Template:2016 NFC North standings]]
+* [[Template:2016 NFC South standings]]
+* [[Template:2016 NFC East standings]]
+* [[Template:2016 NFC West standings]]
+* [[Template:2016 AFC standings]]
+* [[Template:2016 NFC standings]]
+
+[[Category:AFC East standings templates]]
+[[Category:2016 NFL standings templates]]
+</noinclude>

@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "07edc2fce4092c684a0c75879144d2702bcddf41cfc0562bc8de0ecafc975956",
+ "asked_at": "2026-12-11T04:27:12Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"go_on\",\"chance_of_success\":40,\"why\":\"Enlistments end in six days and delay means the army dissolves. Ice is bad, but a night crossing is the only stroke left before Philadelphia falls.\",\"biggest_risk\":\"Ice delays the crossing and we strike in daylight without surprise.\",\"order\":\"We cross tonight; get every man and gun over, keep silence, and attack Trenton at first light from both roads.\"}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "Enlistments end in six days and delay means the army dissolves. Ice is bad, but a night crossing is the only stroke left before Philadelphia falls.",
+  "biggest_risk": "Ice delays the crossing and we strike in daylight without surprise.",
+  "order": "We cross tonight; get every man and gun over, keep silence, and attack Trenton at first light from both roads."
+ },
+ "input_tokens": 2142,
+ "output_tokens": 633,
+ "usd": 0.00255,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 640,
+   "input_tokens": 2142
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2775,
+  "output_tokens": 633,
+  "cost_in_usd_ticks": 63540000,
+  "input_tokens": 2142,
+  "output_tokens_details": {
+   "reasoning_tokens": 535
+  }
+ },
+ "seconds": 7.6
+}

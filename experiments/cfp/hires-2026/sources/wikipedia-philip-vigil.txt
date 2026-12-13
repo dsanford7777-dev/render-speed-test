@@ -1,0 +1,16 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Philip_Vigil&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Philip Vigil
+REVISION: 2026-12-08T14:18:00Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date = {{Circa|{{Birth year and age|1985}}}}
+| birth_place = [[Denver, Colorado]], U.S.
+| coach_team4 = [[Fort Hays State Tigers football|Fort Hays State]] (Pass Game Coordinator/QB)
+| coach_team5 = [[Stephen F. Austin Lumberjacks football|Stephen F. Austin]] (Recruiting Coordinator/RB)
+| coach_team6 = [[Western New Mexico Mustangs football|Western New Mexico]]
+| coach_years7 = 2023–2026
+| overall_record = 48–23
+| year         = [[2021 NCAA Division II football season|2021]]
+| year         = [[2023 NCAA Division II football season|2023]]

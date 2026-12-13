@@ -1,0 +1,2674 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=February 2026}}
+{{Infobox college sports team season
+| year = 2023
+| team = Michigan Wolverines
+| sport = football
+| image = Michigan Wolverines logo.svg
+| image_size = 150
+| conference = [[Big Ten Conference]]
+| division = East Division
+| short_conf = Big Ten
+| CoachRank = 1
+| APRank = 1
+| record = 15–0
+| conf_record = 9–0
+| head_coach = [[Jim Harbaugh]]
+| hc_year = 9th
+| hc_games = games 4–9, 13–15
+| head_coach2 = [[Sherrone Moore]]
+| hc_games2 = games 3, 10–12
+| head_coach3 = [[Jesse Minter]] (game 1), [[Jay Harbaugh]] (game 2, 1st half), and [[Mike Hart (American football)|Mike Hart]] (game 2, 2nd half)
+| hc_games3 =
+| off_coach = Sherrone Moore
+| oc_year = 3rd
+| off_scheme = [[Spread offense|Pro spread]]
+| def_coach = Jesse Minter
+| dc_year = 2nd
+| codef_coach1 = [[Steve Clinkscale]]
+| codc1_year = 2nd
+| def_scheme = [[Nickel defense|4–2–5]]
+| mvp = [[J. J. McCarthy]]
+| captain = [[Mike Sainristil]]
+| captain2 = [[Blake Corum]]
+| captain3 = [[Kris Jenkins Jr.]]
+| captain4 = [[Trevor Keegan]]
+| captain5 = [[Michael Barrett (American football)|Michael Barrett]]
+| captain6 = [[Zak Zinter]]
+| stadium = [[Michigan Stadium]]
+| champion = Consensus national champion <br>Big Ten champion<br>Big Ten East Division champion<br>Rose Bowl champion
+| conf_champ = [[2023 Big Ten Football Championship Game|Big Ten Championship Game]]
+| conf_champ_result = {{Tooltip|W|Won}} 26–0 vs. [[2023 Iowa Hawkeyes football team|Iowa]]
+| bowl = [[2024 Rose Bowl|Rose Bowl (CFP Semifinal)]]
+| bowl_result = <br>{{Tooltip|W|Won}} 27–20 <sup>{{Abbr|OT|Overtime}}</sup> vs. [[2023 Alabama Crimson Tide football team|Alabama]]<br>[[2024 College Football Playoff National Championship|CFP National Championship]],<br> {{Tooltip|W|Won}} 34–13 vs. [[2023 Washington Huskies football team|Washington]]  
+| uniform = [[File:Modern Michigan Unis.png|300px]]
+}}
+{{2023 Big Ten Conference football standings}}
+
+The '''2023 Michigan Wolverines football team''' represented the [[University of Michigan]] in the East Division of the [[Big Ten Conference]] during the [[2023 NCAA Division I FBS football season]].  In their ninth and final year under head coach [[Jim Harbaugh]], the Wolverines compiled a perfect 15–0 record, outscored opponents by a total of 538 to 156, and won their third consecutive Big Ten championship with a 26–0 victory over [[2023 Iowa Hawkeyes football team|Iowa]] in the [[2023 Big Ten Football Championship Game|Big Ten Championship Game]]. They defeated No. 4 [[2023 Alabama Crimson Tide football team|Alabama]], 27–20 in overtime, in the [[2024 Rose Bowl]]. The Wolverines then defeated No. 2 [[2023 Washington Huskies football team|Washington]], 34–13, in the [[2024 College Football Playoff National Championship]] to claim their first [[College Football Playoff]] (CFP) title and 12th [[College football national championships in NCAA Division I FBS|national championship]] in program history, the first since [[1997 Michigan Wolverines football team|1997]], and the first consensus national championship since [[1948 Michigan Wolverines football team|1948]]. With a win against [[2023 Maryland Terrapins football team|Maryland]] on November 18, Michigan became the first program in college football history to reach 1,000 wins.<ref>{{cite web |last=Meek |first=Austin |date=November 18, 2023 |title=Michigan becomes first college football program with 1,000 wins: How Wolverines survived Maryland |url=https://www.nytimes.com/athletic/5073309/2023/11/18/michigan-1000-wins-college-football-maryland/ |access-date=February 13, 2026 |website=[[The Athletic]]}}</ref>
+
+Michigan was the first national champion to have a lead at halftime in every game it played since the [[2001 Miami Hurricanes football team|2001 Miami Hurricanes]]. The Wolverines are the first team in Big Ten football history to complete a 15–0 season and the fourth [[NCAA Division I Football Bowl Subdivision]] (FBS) team to do so following [[2018 Clemson Tigers football team|Clemson in 2018]], [[2019 LSU Tigers football team|LSU in 2019]], and [[2022 Georgia Bulldogs football team|Georgia in 2022]]. Michigan finished ranked No. 1 in the [[AP poll|AP]] for the first time since 1997, and finished ranked No. 1 in the [[Coaches Poll]] for the first time in program history.
+
+Michigan's statistical leaders included starting quarterback [[J. J. McCarthy]] with 2,991 passing yards and a 72.3% completion percentage and running back [[Blake Corum]] with 1,245 rushing yards and an FBS-leading and single-season school-record 27 rushing touchdowns. Guard [[Zak Zinter]] was selected as a [[unanimous All-American]], with Corum and cornerbacks [[Mike Sainristil]] and [[Will Johnson (cornerback)|Will Johnson]] receiving first-team All-American honors.
+
+McCarthy was awarded the [[Big Ten Quarterback of the Year]] and Corum received the [[Big Ten Running Back of the Year]] for a second straight season. Both were also selected to the [[2023 All-Big Ten Conference football team]] receiving first-team honors. In addition was Zinter, Sainristil, Johnson, center [[Drake Nugent]], offensive tackle [[LaDarius Henderson]], tight end [[Colston Loveland]] and defensive lineman [[Mason Graham]]. Michigan's defense held opponents to 10.4 points per game (PPG), the fewest by a Big Ten team since Michigan's [[1997 Michigan Wolverines football team|1997 national championship team]] (9.5 PPG) and fewest overall since the [[2011 Alabama Crimson Tide football team|2011 Alabama Crimson Tide]] (8.8 PPG).<ref>{{cite web|url=https://bigten.org/teamstats.aspx?path=football&year=2023&school=mich|archive-url=https://web.archive.org/web/20240208170159/https://bigten.org/teamstats.aspx?path=football&year=2023&school=mich|url-status=dead|archive-date=February 8, 2024|title=2023 Michigan Football Overall Team Stats|website=Big Ten Conference|access-date=February 13, 2026}}</ref><ref>{{cite web|url= https://www.espn.com/college-football/story/_/id/39253986/michigan-wolverines-2023-national-championship-stats-players|title= Stats behind Michigan's undefeated season to the championship|last=Gharib|first=Anthony|website=ESPN|date=January 9, 2024|access-date=February 13, 2026}}</ref>
+
+Harbaugh was suspended by the university from game-day coaching for the first three games of the season due to alleged recruiting violations during the [[COVID-19 pandemic]]. He was also suspended by the Big Ten for the final three games of the regular season as punishment related to the [[University of Michigan football sign-stealing scandal]]. [[Sherrone Moore]], the team's [[offensive coordinator]], led Michigan to four victories, including wins over No. 10 [[2023 Penn State Nittany Lions football team|Penn State]] and No. 2 [[2023 Ohio State Buckeyes football team|Ohio State]], as acting head coach during Harbaugh's absence.
+
+Michigan drew an average home attendance of 109,971 in 2023, the highest in college football.<ref>{{cite web|title=2023 FBS Attendance Trends|website=D1.ticker| url=https://www.d1ticker.com/2023-fbs-attendance-trends/|access-date=February 13, 2026}}</ref> To date, 25 players from the 2023 roster have been selected in subsequent [[NFL draft|NFL drafts]], including a school-record 13 selections in [[2024 NFL draft|2024]], the most from a single university that year.
+
+==Schedule==
+{{CFB schedule 
+| rankyear = 2023
+| poll = [[2023 NCAA Division I FBS football rankings#AP Poll|AP Poll]] (and [[2023 NCAA Division I FBS football rankings#CFP rankings|CFP Rankings]], after October 31)  
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 2
+| time = 12:00 p.m.
+| w/l = w
+| nonconf= y
+| rank = 2
+| opponent = [[2023 East Carolina Pirates football team|East Carolina]]
+| site_stadium = [[Michigan Stadium]]
+| site_cityst = [[Ann Arbor, Michigan|Ann Arbor, MI]]
+| tv = [[Peacock (streaming service)|Peacock]]
+| score = 30–3
+| attend = 109,480
+| source = <ref name=ECU/> 
+}}        
+|{{CFB schedule entry
+| date = September 9
+| time = 3:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2023 UNLV Rebels football team|UNLV]]
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| tv = [[College Football on CBS|CBS]]
+| score = 35–7
+| attend = 109,482
+| source = <ref name=UNLV/> 
+}}                            
+|{{CFB schedule entry
+| date = September 16
+| time = 7:30 p.m.
+| w/l = w
+| nonconf = y
+| rank = 2
+| opponent = [[2023 Bowling Green Falcons football team|Bowling Green]]
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| tv = [[Big Ten Network|BTN]]
+| score = 31–6
+| attend = 109,955
+| source = <ref name=BGSU/> 
+}}                               
+|{{CFB schedule entry
+| date = September 23
+| time = 12:00 p.m.
+| w/l = w
+| homecoming = y
+| rank = 2
+| opponent = [[2023 Rutgers Scarlet Knights football team|Rutgers]]
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| tv = BTN
+| gamename = 
+| score = 31–7
+| attend = 109,756
+| source = <ref name=RUT/> 
+}}                             
+|{{CFB schedule entry
+| date = September 30
+| time = 3:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2023 Nebraska Cornhuskers football team|Nebraska]]
+| site_stadium = [[Memorial Stadium (Lincoln)|Memorial Stadium]]
+| site_cityst = [[Lincoln, Nebraska|Lincoln, NE]]
+| tv = [[Fox College Football|Fox]]
+| gamename =
+| score = 45–7
+| attend = 87,134
+| source = <ref name=NEB/> 
+}}       
+|{{CFB schedule entry
+| date = October 7
+| time = 7:30 p.m.
+| w/l = w
+| away = y
+| rank = 2
+| opponent = [[2023 Minnesota Golden Gophers football team|Minnesota]]
+| site_stadium = [[Huntington Bank Stadium]]
+| site_cityst = [[Minneapolis, Minnesota|Minneapolis, MN]]
+| gamename = [[Little Brown Jug (college football trophy)|Little Brown Jug]]
+| tv = [[College Football on NBC Sports|NBC]]
+| score = 52–10
+| attend = 52,179
+| source = <ref name=MINN/> 
+}}                                      
+|{{CFB schedule entry
+| date = October 14
+| time = 12:00 p.m.
+| w/l = w
+| rank = 2
+| opponent = [[2023 Indiana Hoosiers football team|Indiana]]
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| tv = Fox
+| gamename = 
+| score = 52–7
+| attend = 110,264
+| source = <ref name=IND/> 
+}}                                                                     
+|{{CFB schedule entry
+| date = October 21
+| time = 7:30 p.m.
+| away = y
+| w/l = w
+| rank = 2
+| opponent = [[2023 Michigan State Spartans football team|Michigan State]]
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| gamename = [[Michigan–Michigan State football rivalry|rivalry]]
+| tv = NBC
+| score = 49–0
+| attend = 74,206           
+| source = <ref name=MSU/> 
+}}   
+|{{CFB schedule entry
+| date = November 4
+| time = 7:30 p.m.
+| w/l = w
+| rank = 3
+| opponent = [[2023 Purdue Boilermakers football team|Purdue]]
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| tv = NBC
+| score = 41–13
+| attend = 110,245
+| source = <ref name=PUR/> 
+}}                                  
+|{{CFB schedule entry
+| date = November 11
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2023 Penn State Nittany Lions football team|Penn State]]
+| opprank = 10
+| site_stadium = [[Beaver Stadium]]
+| site_cityst = [[State College, Pennsylvania|State College, PA]]
+| gamename = [[Michigan–Penn State football rivalry|rivalry]], ''[[Big Noon Kickoff]]''
+| tv = Fox 
+| score = 24–15
+| attend = 110,856
+| source = <ref name=PSU/> 
+}}
+|{{CFB schedule entry
+| date = November 18
+| time = 12:00 p.m.
+| w/l = w
+| away = y
+| rank = 3
+| opponent = [[2023 Maryland Terrapins football team|Maryland]]
+| site_stadium = [[SECU Stadium]]
+| site_cityst = [[College Park, Maryland|College Park, MD]]
+| gamename = ''Big Noon Kickoff''
+| tv = Fox
+| score = 31–24
+| attend = 49,546
+| source = <ref name=UMD/> 
+}}
+|{{CFB schedule entry
+| date = November 25
+| time = 12:00 p.m.
+| w/l = w
+| rank = 3
+| opponent = [[2023 Ohio State Buckeyes football team|Ohio State]]
+| opprank = 2
+| site_stadium = Michigan Stadium
+| site_cityst = Ann Arbor, MI
+| gamename = [[Michigan–Ohio State football rivalry|rivalry]], ''Big Noon Kickoff'', ''[[College GameDay (football TV program)|College GameDay]]''
+| tv = Fox
+| score = 30–24
+| attend = 110,615
+| source = <ref name=OSU/> 
+}}
+|{{CFB schedule entry
+| date = December 2
+| time = 8:00 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 2
+| opponent = [[2023 Iowa Hawkeyes football team|Iowa]]
+| opprank = 16
+| site_stadium = [[Lucas Oil Stadium]]
+| site_cityst = [[Indianapolis|Indianapolis, IN]]
+| gamename = [[2023 Big Ten Football Championship Game|Big Ten Championship Game]], ''Big Noon Kickoff''
+| tv = Fox 
+| score = 26–0
+| attend = 67,842
+| source = <ref name=IOWA/> 
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 1, 2024|Monday}}
+| time = 5:00 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2023 Alabama Crimson Tide football team|Alabama]]
+| opprank = 4
+| site_stadium = [[Rose Bowl (stadium)|Rose Bowl]]
+| site_cityst = [[Pasadena, California|Pasadena, CA]]
+| gamename = [[2024 Rose Bowl|Rose Bowl—CFP Semifinal]], ''College GameDay''
+| tv = [[ESPN College Football|ESPN]]
+| score = 27–20
+| overtime = OT
+| attend = 96,371
+| source = <ref name=ALA/> 
+}}
+|{{CFB schedule entry
+| date = {{tooltip|January 8, 2024|Monday}}
+| time = 7:30 p.m.
+| w/l = w
+| neutral = y
+| nonconf = y
+| rank = 1
+| opponent = [[2023 Washington Huskies football team|Washington]]
+| opprank = 2
+| site_stadium = [[NRG Stadium]]
+| site_cityst = [[Houston|Houston, TX]]
+| gamename = [[2024 College Football Playoff National Championship|CFP National Championship]], ''College GameDay''
+| tv = ESPN
+| score = 34–13
+| attend = 72,808
+| source = <ref name=WASH/> 
+}}
+}}
+<ref>{{cite web |author=<!--Not stated--> |title=Michigan Wolverines Schedule 2023 |url=https://www.espn.com/college-football/team/schedule/_/id/130/season/2023 |publisher=[[ESPN]] |access-date=February 13, 2026}}</ref><ref>{{cite web |author=<!--Not stated--> |title=2023 Michigan Wolverines Schedule and Results |url=https://www.sports-reference.com/cfb/schools/michigan/2023-schedule.html |website=College Football at Sports-Reference.com |publisher=[[Sports Reference]] |access-date=February 13, 2026}}</ref><ref>{{cite web |author=<!--Not stated--> |title=2023 Football Schedule |url=https://mgoblue.com/sports/football/schedule/2023 |publisher=[[Regents of the University of Michigan|Board of Regents of the University of Michigan]] |access-date=February 13, 2026}}</ref>
+
+==Rankings==
+{{Further|2023 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS CFP ranking movements
+| year            = {{2023}}
+| finalpollweek   = 15
+| cfpfirstweek    = 9
+| AP_pre          = 2 <small>(2)</small>
+| coaches_pre     = 2
+| AP_1            = 2 <small>(2)</small>
+| coaches_1       = 2 <small>(1)</small>
+| AP_2            = 2 <small>(2)</small> 
+| coaches_2       = 2 <small>(1)</small> 
+| AP_3            = 2 <small>(2)</small>
+| coaches_3       = 2 <small>(1)</small>  
+| AP_4            = 2 <small>(1)</small>   
+| coaches_4       = 2 
+| AP_5            = 2 <small>(12)</small>
+| coaches_5       = 2 <small>(1)</small>
+| AP_6            = 2 <small>(11)</small>
+| coaches_6       = 2
+| AP_7            = 2 <small>(16)</small>
+| coaches_7       = 2 <small>(4)</small>
+| AP_8            = 2 <small>(19)</small>
+| coaches_8       = 2 <small>(4)</small>
+| AP_9            = 2 <small>(9)</small>
+| coaches_9       = 2 <small>(3)</small>
+| cfp_9           = 3
+| AP_10           = 2 <small>(9)</small>
+| coaches_10      = 2 <small>(4)</small>
+| cfp_10          = 3
+| AP_11           = 2 <small>(7)</small>
+| coaches_11      = 2 <small>(3)</small>
+| cfp_11          = 3
+| AP_12           = 3
+| coaches_12      = 3 <small>(1)</small>
+| cfp_12          = 3
+| AP_13           = 2 <small>(10)</small>
+| coaches_13      = 2 <small>(4)</small>
+| cfp_13          = 2
+| AP_14           = 1 <small>(51)</small>
+| coaches_14      = 1 <small>(51)</small>
+| cfp_14          = 1
+| AP_15           = 1 <small>(61)</small>
+| coaches_15      = 1 <small>(63)</small>
+}}
+
+==Preseason==
+===Coaching changes===
+* On January 17, 2023, sources reported that co-[[offensive coordinator]] and [[quarterbacks]] coach [[Matt Weiss (American football)|Matt Weiss]] was placed on leave pending an ongoing police investigation into a report of "computer access crimes" that occurred in December 2022.<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/35468783/michigan-matt-weiss-put-leave-amid-police-investigation|title=Michigan's Matt Weiss put on leave amid police investigation|first1=Pete|last1=Thamel|first2=Dan|last2=Murphy|work=[[ESPN]]|access-date=February 13, 2026|date=January 17, 2023}}</ref> On January 20, 2023, Michigan announced that “[a]fter a review of University policies, the athletic department has terminated the appointment of co-offensive coordinator/quarterbacks coach Matt Weiss."<ref>{{cite news|title=Michigan football co-offensive coordinator Matt Weiss fired|first=Tony|last=Garcia|newspaper=[[Detroit Free Press]]|date=January 20, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/01/20/michigan-football-co-offensive-coordinator-matt-weiss-fired/69826289007/|access-date=February 13, 2026}}</ref>
+* On January 27, it was announced that Michigan promoted [[Kirk Campbell]] to the role of [[quarterbacks]] coach, replacing the departed Matt Weiss. Campbell spent 2022 at Michigan as an offensive analyst after serving as the offensive coordinator at [[Old Dominion Monarchs football|Old Dominion]] for two seasons.<ref>{{cite news|url=https://mgoblue.com/news/2023/1/27/football-campbell-elevated-to-robert-mccollum-family-quarterbacks-coach.aspx|title=Campbell Elevated to Robert McCollum Family Quarterbacks Coach|first1=Dave|last1=Ablauf|first2=Chad|last2=Shepard|publisher=CBS Interactive|work=MGoBlue.com|access-date=February 13, 2026|date=January 27, 2023}}</ref>
+* On February 8, Michigan announced the return of former Michigan assistant [[Chris Partridge]] to the staff in an unspecified role. Partridge served in a variety of roles at Michigan from 2015 to 2019 and spent the last three seasons as the co-defensive coordinator and safeties coach at [[Ole Miss Rebels football|Ole Miss]].<ref>{{cite news|url=https://mgoblue.com/news/2023/2/8/chris-partridge-rejoins-michigan-football-staff.aspx|title=Chris Partridge Rejoins Michigan Football Staff|first1=Dave|last1=Ablauf|first2=Chad|last2=Shepard|publisher=CBS Interactive|work=MGoBlue.com|access-date=March 7, 2026|date=February 8, 2023}}</ref>
+* On February 16, Michigan and linebackers coach George Helow mutually agreed to part ways.<ref>{{cite news|title=Michigan football, LBs coach George Helow parting ways|first1=Kirkland|last1=Crawford|first2=Rainer|last2=Sabin|newspaper=[[Detroit Free Press]]|date=February 16, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/02/16/michigan-football-linebackers-coach-george-helow-parting-ways/69911321007/}}</ref>
+* The next day on February 17, Michigan announced that the previously hired Chris Partridge would be the linebackers coach, replacing Helow. In the same announcement, [[Sherrone Moore]] became the sole offensive coordinator, having previously served as the co-offensive coordinator alongside Weiss.<ref>{{cite web|url=https://www.maizenbrew.com/football/2023/2/17/23604291/michigan-football-sherrone-moore-chris-partridge-offensive-coordinator-linebacker-coach-2023-staff|title=Chris Partridge officially named LB coach, Sherrone Moore promoted to OC|last=Woods|first=Trevor|date=February 17, 2023|website=maizenbrew.com|publisher=Vox Media|access-date=March 7, 2026}}</ref>
+
+===Suspensions of Jim Harbaugh===
+On August 23, Michigan announced that it was self-imposing a three-game suspension on head coach Jim Harbaugh related to recruiting violations.<ref name="g962">{{cite web | title=University of Michigan Moves NCAA Process Forward | website=University of Michigan Athletics | date=2023-08-21 | url=https://mgoblue.com/news/2023/8/21/football-university-of-michigan-moves-ncaa-process-forward | access-date=March 7, 2026}}</ref> Days later it was announced that [[Sherrone Moore]], [[Jesse Minter]], [[Jay Harbaugh]] and [[Mike Hart (American football)|Mike Hart]] would all serve as interim head coach in Harbaugh's absence with Minter coaching the first game, Jay Harbaugh coaching the first half of the second game, Hart coaching the second half of the second game, and Moore coaching the third game. In addition, [[Jack Harbaugh]] was named assistant head coach and strength and conditioning coach Ben Herbert was promoted to associate head coach.<ref name="s096">{{cite web | title=Harbaugh Announces Coaching Duties for First Three Games of 2023 | website=University of Michigan Athletics | date=2023-08-24 | url=https://mgoblue.com/news/2023/8/24/football-harbaugh-announces-coaching-duties-for-first-three-games-of-2023 | access-date=March 7, 2026}}</ref> On November 10, Harbaugh received another three-game suspension, this time related to the [[Michigan Wolverines football sign-stealing scandal]].<ref>{{cite news|url=https://www.espn.com/college-football/story/_/id/38865291/why-big-ten-suspended-michigan-football-coach-jim-harbaugh-next|title= Why Big Ten suspended Michigan's Jim Harbaugh and what's next|first1=Mark|last1=Schlabach|first2=Adam|last2=Rittenberg|publisher=ESPN|date=November 10, 2023|access-date=March 7, 2026}}</ref><ref>{{cite news|url=https://www.cbssports.com/college-football/news/jim-harbaugh-suspension-michigan-legal-action-not-heard-before-penn-state-kickoff-sherrone-moore-will-coach/|title=Jim Harbaugh suspension: Michigan legal action not heard before Penn State kickoff; Sherrone Moore will coach|first=Will|last=Backus|work=CBS Sports|date=November 11, 2023|access-date=March 7, 2026}}</ref> Moore was named as the interim head coach for the duration of Harbaugh's suspension. A planned court hearing to challenge the suspension was cancelled as Harbaugh agreed to accept it, with the Big Ten also closing its investigation the same day.<ref name=bigtenresolves>{{cite news|url=https://apnews.com/article/michigan-big-ten-settlement-sign-stealing-3b840ce9d0f8f5ca79363d20a749ac45|title=Harbaugh to serve out suspension, Big Ten ends Michigan sign-stealing investigation in settlement|first1=Ralph D.|last1=Russo|first2=Larry|last2=Lage|publisher=Associated Press|date=November 16, 2023|access-date=March 7, 2026}}</ref>
+
+{{Gallery
+|title=Game day head coaches for the 2023 season
+|width=120 |height=100
+|align=center
+|footer=Listed chronologically from first game coached.
+|File:2024-0106-Jesse Minter.jpg
+ |Jesse Minter (game 1)
+ |alt1=Jesse Minter
+|File:2024-0106-Jay Harbaugh.jpg
+ |Jay Harbaugh (game 2, 1st half)
+ |alt2=Jay Harbaugh
+|File:2024-0106-Mike Hart.jpg
+ |Mike Hart (game 2, 2nd half)
+ |alt3=Mike Hart
+|File:2024-0106-Sherrone Moore.jpg
+ |Sherrone Moore (games 3, 10–12)
+ |alt4=Sherrone Moore
+|File:2024-0106-Jim Harbaugh.jpg
+ |Jim Harbaugh (games 4–9, 13–15)
+ |alt5=Jim Harbaugh
+}}
+
+==Game summaries==
+===East Carolina===
+{{see also|2023 East Carolina Pirates football team}}
+{{AFB game box start
+| Title = '''East Carolina at No. 2 Michigan'''
+| Visitor = Pirates
+| Host = '''No. 2 Wolverines'''
+| V1 = 0 | V2 = 0 | V3 = 0 | V4 = 3
+| H1 = 7 | H2 = 16 | H3 = 7 | H4 = 0
+| Date = September 2
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 12:07 p.m.
+| ElapsedTime = 3:14
+| Attendance = 109,480
+| Weather = {{convert|79|F|C}}, sunny, SW {{convert|10|mph|km/h}}
+| Referee = Greg Sujack
+|TVAnnouncers= [[Mike Tirico]], [[Chris Simms]], and [[Lewis Johnson (commentator)|Lewis Johnson]]
+|TVStation= [[Peacock (streaming service)|Peacock]]
+}}
+*'''Sources:'''<ref name=ECU>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/east-carolina/boxscore/25647 |title=Boxscore: East Carolina 3, #2 Michigan 30 |publisher=CBS Interactive |work=MGoBlue.com |date=September 2, 2023 |access-date=March 7, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=5:43|Team=MICH|Event=[[Roman Wilson]] 13-yard pass from [[J. J. McCarthy]] ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=14:07|Team=MICH|Event=[[Blake Corum]] 2-yard run (James Turner kick)|Score=MICH 14–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=5:32|Team=MICH|Event=Roman Wilson 10-yard pass from J. J. McCarthy (kick missed)|Score=MICH 20–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:00|Team=MICH|Event=James Turner 50-yard field goal|Score=MICH 23–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=9:13|Team=MICH|Event=Roman Wilson 15-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 30–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=0:00|Team=ECU|Event=Andrew Conrad 33-yard field goal|Score=MICH 30–3|LastEntry=yes}}
+{{AFB game box end}}
+
+To open the season, Michigan played against [[2023 East Carolina Pirates football team|East Carolina]]. Before a crowd of 109,480 at [[Michigan Stadium]], the Wolverines defeated the Pirates, 30–3.<ref>{{cite news|url=https://mgoblue.com/news/2023/9/2/football-aerial-attack-defense-headline-win-over-ecu-in-season-opener |title=Aerial Attack, Defense Headline Win Over ECU in Season Opener |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 7, 2026 |date=September 2, 2023}}</ref> It was the first meeting between the two programs. The game began with back-to-back three-and-outs as neither team had success on their initial possessions. On East Carolina's second possession, Michigan intercepted a Mason Garcia pass at the Michigan 46-yard line. The Wolverines then drove 57 yards, scoring on a 14-yard touchdown pass from [[J. J. McCarthy]] to [[Roman Wilson]]. On Michigan's next drive, the Wolverines drove 90 yards on seven plays, including a 37-yard run by [[Blake Corum]] followed by a two-yard touchdown run by Corum. On the Wolverines fourth possession, they drove 76 yards on seven plays and scored on a 10-yard touchdown pass from McCarthy to Wilson and [[James Turner (American football)|James Turner]] missed the extra point. On their final possession of the half, Michigan drove 42 yards on 10 plays, with Turner kicking a 50-yard field goal on the final play of the half. Michigan led, 23–0, at halftime.<ref name=ESPNPP>{{cite web|title=East Carolina at Michigan Play by Play|work=ESPN.com|date=September 2, 2023|url=https://www.espn.com/college-football/game/_/gameId/401520162}}</ref>
+
+After the second-half kickoff, Michigan drove 75 yards on 12 plays, scoring on a 15-yard touchdown pass from McCarthy to Wilson – the third touchdown pass and catch of the game for the pair. On its next possession, Michigan drove 79 yards on 12 plays but were stopped short of the goal line. On the opening drive of the fourth quarter, Davis Warren took over at quarterback for Michigan; the Wolverines began the drive at the East Carolina 38-yard line, gained only four yards, and James Turner missed a 52-yard field goal attempt. Andrew Conrad kicked a 33-yard field goal for East Carolina as time ran out.<ref name=ESPNPP/>
+
+Defensive coordinator [[Jesse Minter]] served as acting head coach for the game and was credited with the victory, as [[Jim Harbaugh]] was serving a three-game suspension. Quarterback [[J. J. McCarthy]] recorded his best career passing game at home (280 yards, three touchdowns). McCarthy's 86.7% completion percentage (26-for-30) ranks second-highest in program history, behind [[Elvis Grbac]]'s 90.9% (20-for-22) against [[1991 Notre Dame Fighting Irish football team|Notre Dame]] on September 14, 1991.<ref>{{cite news|url=https://mgoblue.com/news/2023/9/2/football-postgame-notes-michigan-vs-east-carolina |title=Postgame Notes: #2 Michigan 30, East Carolina 3 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 7, 2026 |date=September 2, 2023}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = East Carolina Pirates
+| VisitorDisplay = ECU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 12
+| VisPlaysYds    = 55–235
+| VisRushing     = 26–103
+| VisPassYds     = 132
+| VisPassing     = 17–29–1
+| VisTOP         = 26:34
+| HomeFirsts     = 26
+| HomePlaysYds   = 62–402
+| HomeRushing    = 31–122
+| HomePassYds    = 280
+| HomePassing    = 26–31–0
+| HomeTOP        = 33:26
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = East Carolina Pirates
+| VisitorDisplay     = East Carolina
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors = 
+| VisPasser          = [[Mason Garcia]]
+| VisPassStats       = 11/18, 80 yards, 1 INT
+| VisRusher          = Mason Garcia
+| VisRushStats       = 8 carries, 36 yards
+| VisReceiver        = Javious Bond
+| VisReceivingStats  = 3 receptions, 31 yards
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 26/30, 280 yards, 3 TD
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 11 carries, 77 yards, 1 TD
+| HomeReceiver       = [[Roman Wilson]]
+| HomeReceivingStats = 6 receptions, 78 yards, 3 TD
+}}
+{{clear}}
+
+===UNLV===
+{{see also|2023 UNLV Rebels football team}}
+{{AFB game box start
+| Title = '''UNLV at No. 2 Michigan'''
+| Visitor = Rebels
+| Host = '''No. 2 Wolverines'''
+| V1 = 0 | V2 = 0 | V3 = 0 | V4 = 7
+| H1 = 7 | H2 = 14 | H3 = 14 | H4 = 0
+| Date = September 9
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 3:39 p.m.
+| ElapsedTime = 3:04
+| Attendance = 109,482
+| Weather = Temperature: {{convert|69|°F|°C}}, Cloudy, N {{convert|7|mph|km/h}}
+| Referee = Jeffrey Servinski
+|TVAnnouncers= [[Brad Nessler]], [[Gary Danielson]], and [[Jenny Dell]]
+|TVStation= [[College Football on CBS Sports|CBS]]
+}}
+*'''Sources:'''<ref name=UNLV>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/unlv/boxscore/25648 |title=Boxscore: UNLV 7, #2 Michigan 35 |publisher=CBS Interactive |work=MGoBlue.com |date=September 9, 2023 |access-date=March 7, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=7:06|Team=MICH|Event=[[Blake Corum]] 3-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=14:56|Team=MICH|Event=Blake Corum 2-yard run (James Turner kick)|Score=MICH 14–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:24|Team=MICH|Event=[[Roman Wilson]] 13-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 21–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=10:31|Team=MICH|Event=Roman Wilson 47-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 28–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=3:16|Team=MICH|Event=Blake Corum 5-yard run (James Turner kick)|Score=MICH 35–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=2:43|Team=UNLV|Event=Jordan Younge-Humphrey 20-yard run (Jose Pizano kick)|Score=MICH 35–7|LastEntry=yes}}
+{{AFB game box end}}
+
+Following its opening game against East Carolina, Michigan hosted the [[2023 UNLV Rebels football team|UNLV Rebels]], winning 35–7, before a crowd of 109,482 at [[Michigan Stadium]].<ref>{{cite news|url=https://mgoblue.com/news/2023/9/9/football-corum-wilson-combine-for-five-touchdowns-in-rout-of-unlv |title=Corum, Wilson Combine for Five Touchdowns in Rout of UNLV |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 7, 2026 |date=September 9, 2023}}</ref> As a result of the university's three-game suspension of [[Jim Harbaugh]], special teams coordinator [[Jay Harbaugh]] served as acting head coach in the first half, while running backs coach [[Mike Hart (American football)|Mike Hart]] was the acting head coach in the second half. Hart became the first African American to serve in the role of head football coach at Michigan.<ref>{{cite news|title=Hart: Being first African American to serve as UM head coach a 'great honor'|author=Angelique S. Chengelis|newspaper=The Detroit News|date=September 9, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/09/09/mike-hart-being-first-african-american-to-serve-as-michigan-wolverines-head-coach-a-great-honor/70809817007/}}</ref>
+
+On the game's opening drive, UNLV drove 19 yards before punting. On the Wolverines' first possession, they drove 80 yards on nine plays, as [[J. J. McCarthy]] completed passes to [[Blake Corum]] for 20 yards, Tyler Morris for 16 yards, [[Roman Wilson]] for 25 yards, and [[Cornelius Johnson (wide receiver)|Cornelius Johnson]] for six yards, and Corum scored on a three-yard run. Michigan's defense then held UNLV to a three-and-out. On their second possession, the Wolverines drove 75 yards on 11 plays, including McCarthy's passes to Tyler Morris for 15 yard and [[AJ Barner]] for 12 yards. McCarthy then ran 17 yards to UNLV's two-yard line, and Corum scored on a two-yard run on the first play of the second quarter.<ref name=LVPP/><ref name=DFPLV>{{cite news|title=Michigan football dominates UNLV in 35-7 win at Big House: How it happened|author=Jared Ramsey|newspaper=Detroit Free Press|date=September 9, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/09/09/michigan-wolverines-game-score-vs-unlv-live-updates-ann-arbor-big-house/70810221007/}}</ref>
+
+UNLV was limited to five yards and a punt on its first drive of the second quarter. Michigan then drove 42 yards to UNLV's 18-yard line, but Corum's run on fourth-and-two failed to gain the necessary yardage. UNLV then drove 25 yards on seven plays but was forced to punt. On its second drive of the second quarter (fourth of the game), Michigan drove 83 yards on 19 plays, including passes to Cornelius Johnson for 18 yards, Donovan Edwards for 15 yards, and Roman Wilson for 13 yards and a touchdown. Michigan led, 21–0, at halftime.<ref name=LVPP/><ref name=DFPLV/>
+
+On Michigan's second drive of the second half, McCarthy completed a touchdown pass to Roman Wilson covering 47 yards.<ref name=LVPP/> As he completed the 47-yards pass to Wilson, McCarthy wore the number 47 on his hand in tribute to high-school teammate and former UNLV player Ryan Keeler who died of a heart arrhythmia in February 2023.<ref>{{cite news|title=Michigan's J.J. McCarthy writes 47 on hand to honor late teammate, then throws 47-yard TD|newspaper=Detroit Free Press|date=September 9, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/09/09/michigan-j-j-mccarthy-football-honor-late-teammate-touchdown-write-hand/70812455007/}}</ref> UNLV responded with a seven-play, 42-yard drive to Michigan's 33-yard line, but the drive ended with a turnover on downs. The teams then exchange three-and-outs. Michigan then drove 76 yards on four plays, including a 19-yard run by Corum and a 26-yard pass completion from McCarthy to Johnson; Corum scored on a five-yard run, and Michigan led 35–0, at the end of the third quarter.<ref name=LVPP/><ref name=DFPLV/>
+
+In the fourth quarter, Davis Warren took over at quarterback for Michigan. Warren threw an interception on his second pass, and UNLV took over at its own 23-yard line. UNLV drove 37 yards but was unable to convert on fourth-and-three at Michigan's 40-yard line. Jack Tuttle took over as Michigan's quarterback, but was knocked out of the game on a late hit out of bounds. Jayden Denegal took over at quarterback, and Michigan was held to a three-and-out. UNLV then drove 81 yards on nine plays, scoring on a 20-yard touchdown run by Jordan Younge-Humphrey.<ref name=LVPP>{{cite web|title=Michigan-UNLV Play-by-Play|work=ESPN.com|access-date=March 7, 2026|url=https://www.espn.com/college-football/playbyplay/_/gameId/401520202}}</ref><ref name=DFPLV/>
+
+Through two games, [[J. J. McCarthy]] has completed 48 of 55 pass attempts for an 87.2% completion percentage.<ref>{{cite news|title=J.J. McCarthy delivering precise passes — and converts — for Michigan football|author=Rainer Sabin|newspaper=Detroit Free Press|date=September 10, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/09/10/michigan-football-finally-trusting-j-j-mccarthys-skills/70810394007/}}</ref> Running back [[Blake Corum]] posted 15 carries for 80 yards and scored three rushing touchdowns, for his 11th career multi-touchdown game.<ref>{{cite news|url=https://mgoblue.com/news/2023/9/9/football-postgame-notes-michigan-vs-unlv |title=Postgame Notes: #2 Michigan 35, UNLV 7 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 7, 2026|date=September 9, 2023}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = UNLV Rebels
+| VisitorDisplay = UNLV
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 15 
+| VisPlaysYds    = 57–229
+| VisRushing     = 31–61
+| VisPassYds     = 168
+| VisPassing     = 15–26–0
+| VisTOP         = 28:54
+| HomeFirsts     = 23
+| HomePlaysYds   = 61–492
+| HomeRushing    = 33–179
+| HomePassYds    = 313
+| HomePassing    = 23–28–1
+| HomeTOP        = 31:06
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = UNLV Rebels
+| VisitorDisplay     = UNLV
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors      = 
+| VisPasser          = Doug Brumfield
+| VisPassStats       = 10/19, 100 yards
+| VisRusher          = Jordan Younge-Humphrey
+| VisRushStats       = 2 carries, 23 yards
+| VisReceiver        = [[Jacob De Jesus]]
+| VisReceivingStats  = 5 receptions, 46 yards
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 22/25, 278 yards, 2 TD 
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 15 carries, 80 yards, 3 TD
+| HomeReceiver       = [[Roman Wilson]]
+| HomeReceivingStats = 4 receptions, 89 yards, 2 TD
+}}
+{{clear}}
+
+===Bowling Green===
+{{see also|2023 Bowling Green Falcons football team}}
+{{AFB game box start
+| Title = '''Bowling Green at No. 2 Michigan'''
+| Visitor = Falcons
+| Host = '''No. 2 Wolverines'''
+| V1 = 0 | V2 = 6 | V3 = 0 | V4 = 0
+| H1 = 7 | H2 = 7 | H3 = 17 | H4 = 0
+| Date = September 16
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 7:45 p.m.
+| ElapsedTime = 3:02
+| Attendance = 109,955
+| Weather = {{convert|67|F|C}}, sunny, SW {{convert|5|mph|km/h}}
+| Referee = Larry Smith
+|TVAnnouncers= [[Cory Provus]], [[Jake Butt]], and [[Brooke Fletcher]]
+|TVStation= [[Big Ten Network|BTN]]
+}}
+*'''Sources:'''<ref name=BGSU>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/bowling-green/boxscore/25649 |title=Boxscore: Bowling Green 6, #2 Michigan 31 |publisher=CBS Interactive |work=MGoBlue.com |date=September 16, 2023 |access-date=March 7, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=10:44|Team=MICH|Event=[[Blake Corum]] 4-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=14:13|Team=BGSU|Event=Alan Anaya 36-yard field goal|Score=MICH 7–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=11:39|Team=BGSU|Event=Alan Anaya 42-yard field goal|Score=MICH 7–6}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=4:15|Team=MICH|Event=[[Roman Wilson]] 33-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 14–6}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=12:44|Team=MICH|Event=Blake Corum 2-yard run (James Turner kick)|Score=MICH 21–6}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=10:12|Team=MICH|Event=James Turner 42-yard field goal|Score=MICH 24–6}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=6:28|Team=MICH|Event=[[Cornelius Johnson (wide receiver)|Cornelius Johnson]] 50-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 31–6|LastEntry=yes}}
+{{AFB game box end}}
+
+On September 16, Michigan defeated [[2023 Bowling Green Falcons football team|Bowling Green]], 31–6, before a crowd of 109,955 at [[Michigan Stadium]].<ref>{{cite news|url=https://mgoblue.com/news/2023/9/16/football-turnovers-key-third-quarter-surge-in-win-over-bowling-green |title=Turnovers Key Third-Quarter Surge in Win Over Bowling Green |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 7, 2026 |date=September 16, 2023}}</ref> It was the final game of [[Jim Harbaugh]]'s three-game suspension  with offensive coordinator [[Sherrone Moore]] serving as acting head coach. Bowling Green head coach [[Scot Loeffler]] played for Michigan in the 1990s and was an assistant coach at Michigan from 2002 to 2006.<ref name=DFPBG/>
+
+After holding Bowling Green to a three-and-out, [[Blake Corum]] ran for a 54-yard gain on Michigan's first offensive play. Corum scored three plays later on a four-yard run, capping a 77-yard drive. Bowling Green was held to another three-and-out on its second possession. On Michigan's second possession, the Wolverines drove 38 yards to Bowling Green's five-yard line, but the Falcons intercepted a [[J. J. McCarthy]] pass in the end zone. It was McCarthy's first interception of the season. Michigan led, 7–0, at the end of the first quarter.<ref name=BGPP/><ref name=DFPBG/><ref name=DNBG/>
+
+Following McCarthy's interception, Bowling Green drove 62 yards on 12 plays, ending early in the second quarter with a 36-yard field goal by Alan Anaya. Michigan tight end [[Max Bredeson]] fumbled a short kickoff, and Anaya kicked a second field goal (a 42-yarder) to cut Michigan's lead to 7–6. McCarthy threw his second interception on Michigan's next possession. The Wolverines got the ball back with 6:51 remaining in the half and drove 62 yards on five plays, culminating with a 33-yard touchdown pass from McCarthy to [[Roman Wilson]]. Despite giving up three turnovers, Michigan led, 14–6, at halftime.<ref name=BGPP>{{cite web|title=BGSU Michigan Play-by-Play|work=ESPN.com|access-date=March 7, 2026|url=https://www.espn.com/college-football/playbyplay/_/gameId/401520232}}</ref><ref name=DFPBG>{{cite news|title=Michigan football beats Bowling Green: Game recap, highlight|newspaper=Detroit Free Press|author=Jared Ramsey|date=September 16, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/09/16/michigan-football-game-live-updates-bowling-green/70878873007/}}</ref><ref name=DNBG>{{cite news|title=Recap: Michigan improves to 3-0 with 31-6 victory over Bowling Green|newspaper=The Detroit News|date=September 16, 2023|author=Dana Wakiji|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/09/16/live-updates-michigan-wolverines-football-vs-bowling-green-falcons/70832546007/}}</ref>
+
+In the third quarter, Michigan defensive tackle [[Kris Jenkins Jr.]] intercepted Hayden Timosciek's pass inside the Bowling Green 10-yard line, setting up Michigan's third touchdown on a two-yard run by Corum. Michigan forced another turnover on Bowling Green's next possession, as defensive end Jaylen Harrell stripped the ball from the hands of Bowling Green's Camden Orth, and [[Michael Barrett (American football)|Michael Barrett]] recovered the loose ball inside Bowling Green's 30-yard line. Michigan capitalized on the turnover with a 42-yard field goal by [[James Turner (American football)|James Turner]]. On Michigan's next possession, the Wolverines executed a flea-flicker as McCarthy threw a 50-yard pass to [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]; the ball was tipped and juggled but Johnson held on for the touchdown. With less than a minute remaining in the third quarter, McCarthy threw his third interception of the game. Neither team scored in the fourth quarter.<ref name=BGPP/><ref name=DFPBG/><ref name=DNBG/>
+
+Corum rushed for 101 yards and two touchdowns on 12 carries, his first 100-yard rushing game of the 2023 season. In his worst game of the season, McCarthy completed eight of 13 passes for 143 yards, two touchdowns, and three interceptions.<ref>{{cite news|url=https://mgoblue.com/news/2023/9/16/football-postgame-notes-michigan-vs-bowling-green |title=Postgame Notes: #2 Michigan 31, Bowling Green 6 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 7, 2026 |date=September 16, 2023}}</ref>
+{{clear}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Bowling Green Falcons
+| VisitorDisplay = BGSU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 10
+| VisPlaysYds    = 57–205
+| VisRushing     = 36–81
+| VisPassYds     = 124
+| VisPassing     = 14–21–2
+| VisTOP         = 36:24
+| HomeFirsts     = 15
+| HomePlaysYds   = 44–312
+| HomeRushing    = 31–169
+| HomePassYds    = 143
+| HomePassing    = 8–13–3
+| HomeTOP        = 23:36
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Bowling Green Falcons
+| VisitorDisplay     = Bowling Green
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors = 
+| VisPasser          = Camden Orth
+| VisPassStats       = 8/11, 91 yards
+| VisRusher          = Nick Mosley
+| VisRushStats       = 4 carries, 33 yards
+| VisReceiver        = [[Odieu Hiliare]]
+| VisReceivingStats  = 2 receptions, 37 yards
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 8/13, 143 yards, 2 TD, 3 INT
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 12 carries, 101 yards, 2 TD
+| HomeReceiver       = [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]
+| HomeReceivingStats = 3 receptions, 71 yards, 1 TD
+}}
+{{clear}}
+
+===Rutgers===
+{{see also|2023 Rutgers Scarlet Knights football team}}
+{{AFB game box start
+| Title = '''Rutgers at No. 2 Michigan'''
+| Visitor = Scarlet Knights
+| Host = '''No. 2 Wolverines'''
+| V1 = 7 | V2 = 0 | V3 = 0 | V4 = 0
+| H1 = 7 | H2 = 7 | H3 = 10 | H4 = 7
+| Date = September 23
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 12:01 p.m.
+| ElapsedTime = 2:50
+| Attendance = 109,756
+| Weather = {{convert|67|F|C}}, cloudy, E {{convert|7|mph|km/h}}
+| Referee = Mark Kluczynski
+|TVAnnouncers= Cory Provus, Jake Butt, and Brooke Fletcher
+|TVStation=BTN
+}}
+*'''Sources:'''<ref name=RUT>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/rutgers/boxscore/25650 |title=Boxscore: Rutgers 7, #2 Michigan 31 |publisher=CBS Interactive |work=MGoBlue.com |date=September 23, 2023 |access-date=March 7, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=14:00|Team=RUT|Event=Christian Dremel 69-yard pass from [[Gavin Wimsatt]] (Jai Patel kick)|Score=RUT 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=5:56|Team=MICH|Event=[[Blake Corum]] 2-yard run ([[James Turner (American football)|James Turner]] kick)|Score=Tied 7–7}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=1:41|Team=MICH|Event=[[Semaj Morgan]] 18-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 14–7}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=7:00|Team=MICH|Event=James Turner 46-yard field goal|Score=MICH 17–7}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=4:31|Team=MICH|Event=[[Mike Sainristil]] 71-yard interception return (James Turner kick)|Score=MICH 24–7}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=12:38|Team=MICH|Event=Blake Corum 5-yard run (James Turner kick)|Score=MICH 31–7|LastEntry=yes}}
+{{AFB game box end}}
+
+In the season's first conference game, Michigan defeated Rutgers, 31–7, before a crowd of 109,756 at [[Michigan Stadium]].<ref>{{cite news|url=https://mgoblue.com/news/2023/9/23/football-michigan-scores-31-unanswered-points-to-defeat-rutgers-in-b1g-opener |title=Michigan Scores 31 Unanswered Points to Defeat Rutgers in B1G Opener |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 7, 2026 |date=September 23, 2023}}</ref> Rutgers opened the scoring in the first quarter via a 69-yard touchdown pass from [[Gavin Wimsatt]] to Christian Dremel. It was the first time Michigan had trailed during the 2023 season. Michigan responded with 31 unanswered points, including a two-yard touchdown run by [[Blake Corum]] in the first quarter to tie the game. Michigan scored seven points in the second quarter on an 18-yard touchdown pass from [[J. J. McCarthy]] to [[Semaj Morgan]]. Michigan led, 14–7, at halftime. Michigan scored 10 points in the third quarter on a 46-yard field goal by [[James Turner (American football)|James Turner]] and a 71-yard interception return by [[Mike Sainristil]]. Michigan extended its lead in the fourth quarter on a five-yard touchdown run by Corum.<ref>{{cite web |url=https://www.espn.com/college-football/recap/_/gameId/401520260 |title=No. 2 Michigan starts slow but finishes strong in a 31-7 win over Rutgers |publisher=ESPN |work=ESPN.com |access-date=March 8, 2026 |date=September 23, 2023}}</ref>
+
+Head coach [[Jim Harbaugh]] returned to coaching the team following his suspension and earned his 75th career victory at Michigan, becoming the fourth coach in program history to reach the milestone. Quarterback [[J. J. McCarthy]] completed 15 of 21 passes for 214 yards and a touchdown. Michigan's defense forced three turnovers on fourth down against Rutgers. Through the Rutgers game, opponents were a combined 0–7 on fourth down against Michigan.<ref>{{cite news|url=https://mgoblue.com/news/2023/9/23/football-postgame-notes-michigan-vs-rutgers |title=Postgame Notes: #2 Michigan 31, Rutgers 7 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 8, 2026 |date=September 23, 2023}}</ref>
+
+{{clear}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Rutgers Scarlet Knights
+| VisitorDisplay = RU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 10
+| VisPlaysYds    = 44–257
+| VisRushing     = 23–77
+| VisPassYds     = 180
+| VisPassing     = 11–21
+| VisTOP         = 23:52
+| HomeFirsts     = 20
+| HomePlaysYds   = 61–415
+| HomeRushing    = 40–201
+| HomePassYds    = 214
+| HomePassing    = 15–21
+| HomeTOP        = 36:08
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Rutgers Scarlet Knights
+| VisitorDisplay     = Rutgers
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors = 
+| VisPasser          = [[Gavin Wimsatt]]
+| VisPassStats       = 11/21, 180 yards, 1 TD, 1 INT
+| VisRusher          = Gavin Wimsatt
+| VisRushStats       = 6 carries, 28 yards
+| VisReceiver        = Christian Dremel
+| VisReceivingStats  = 3 receptions, 85 yards, 1 TD
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 15/21, 214 yards, 1 TD 
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 21 carries, 97 yards, 2 TD 
+| HomeReceiver       = [[Colston Loveland]]
+| HomeReceivingStats = 5 receptions, 75 yards
+}}
+{{clear}}
+
+===At Nebraska===
+{{see also|2023 Nebraska Cornhuskers football team}} 
+{{AFB game box start
+| Title = '''No. 2 Michigan at Nebraska''' 
+| Visitor = '''No. 2 Wolverines'''
+| Host = Cornhuskers
+| V1 = 14 | V2 = 14 | V3 = 7 | V4 = 10
+| H1 = 0 | H2 = 0 | H3 = 0 | H4 = 7
+| Date = September 30
+| Location = Memorial Stadium <br /> Lincoln, NE
+| StartTime = 2:41 p.m.
+| TimeZone = CDT
+| ElapsedTime = 2:58
+| Attendance = 87,134
+| Weather = {{convert|93|F|C}}, sunny, SW {{convert|22|mph|km/h}}
+| Referee = Greg Blum
+|TVAnnouncers= [[Jason Benetti]], [[Brock Huard]], and [[Allison Williams (reporter)|Allison Williams]]
+|TVStation= [[Fox College Football|Fox]]
+}}
+*'''Sources:'''<ref name=NEB>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/nebraska/boxscore/25651|title=Boxscore: Nebraska 7, #2 Michigan 45 |publisher=CBS Interactive |work=MGoBlue.com |date=September 30, 2023 |access-date=March 8, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=9:20|Team=MICH|Event=[[Roman Wilson]] 29-yard pass from [[J. J. McCarthy]] ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=7:15|Team=MICH|Event=Kalel Mullings 20-yard run (James Turner kick)|Score=MICH 14–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=11:22|Team=MICH|Event=J. J. McCarthy 21-yard run (James Turner kick)|Score=MICH 21–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:23|Team=MICH|Event=Roman Wilson 16-yard pass from J. J. McCarthy (kick missed)|Score=MICH 28–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=5:58|Team=MICH|Event=[[Blake Corum]] 1-yard run (James Turner kick)|Score=MICH 35–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=14:47|Team=MICH|Event=James Turner 30-yard field goal|Score=MICH 38–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=4:37|Team=MICH|Event=Peyton O'Leary 8-yard pass from Jayden Denegal (James Turner kick)|Score=MICH 45–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=4:17|Team=NEB|Event=Joshua Fleeks 74-yard run (Tristan Alvano kick)|Score=MICH 45–7|LastEntry=yes}}
+{{AFB game box end}}
+On September 30, Michigan defeated [[2023 Nebraska Cornhuskers football team|Nebraska]], 45–7, in its conference opener at [[Lincoln, Nebraska]].<ref>{{cite news|url=https://mgoblue.com/news/2023/9/30/football-offense-gets-rolling-early-defense-dominates-in-michigans-win-at-nebraska |title=Offense Gets Rolling Early, Defense Dominates in Michigan's Win at Nebraska |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 8, 2026 |date=September 30, 2023}}</ref>
+
+Following the opening kickoff, Michigan drove 75 yards on 11 plays, ending with a 29-yard touchdown pass from [[J. J. McCarthy]] to [[Roman Wilson]]. Wilson made the catch in the end zone by pinning the ball against the helmet of a Nebraska defender. On Nebraska's second offensive play, [[Braiden McGregor]] tipped a pass, and [[Kenneth Grant (American football)|Kenneth Grant]] intercepted the ball at Nebraska's 29-yard line. Michigan then scored on a 20-yard touchdown run by [[Kalel Mullings]].<ref name=NEPP>{{cite web|title=Michigan Nebraska Play-by-Play|work=ESPN.com|access-date=March 8, 2026|url=https://www.espn.com/college-football/playbyplay/_/gameId/401520286}}</ref><ref name=DFPNE>{{cite news|title=Michigan vs. Nebraska score, highlights: Wolverines defeat Cornhuskers 45-7 on road|author=Austin Curtright|newspaper=Detroit Free Press|date=September 30, 2023|url=https://www.freep.com/story/sports/college/university-michigan/2023/09/30/michigan-nebraska-live-score-updates-highlights/71005411007/}}</ref><ref name=DNNE>{{cite news|title=Recap: Michigan improves to 5-0 after 45-7 road victory at Nebraska|author=Dana Wakiji|newspaper=The Detroit News|date=September 30, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/09/30/live-updates-michigan-wolverines-football-at-nebraska-cornhuskers/70962224007/}}</ref>
+
+On Michigan's first possession of the second quarter, the Wolverines drove 88 yards on nine plays, including passes of 16 and 10 yards to [[AJ Barner]] and ending with a 21-yard touchdown run by McCarthy. Later in the quarter, the Wolverines drove 55 yards ending with a 16-yard touchdown pass from McCarthy to Wilson. Michigan led, 28–0, at halftime.<ref name=NEPP/><ref name=DFPNE/><ref name=DNNE/>
+
+Nebraska began the third quarter driving to Michigan's 16-yard line, but a quarterback sack pushed the ball backwards and Tristan Alvano missed a 40-yard field goal attempt. Michigan then drove 78 yards on 11 plays, including a 19-yard pass from McCarthy to [[Darrius Clemons]] and ending with a one-yard touchdown run by [[Blake Corum]]. After forcing a three-and-out, the Wolverines drove 63 yards on 13 plays with Jack Tuttle at quarterback and scored on a 30-yard field goal by [[James Turner (American football)|James Turner]] at the start of the fourth quarter. On Michigan's next possession, Jayden Denegal took over at quarterback and led the Wolverines on a 50-yard, 10-play drive, ending with an eight-yard touchdown pass from Denegal to Peyton O'Leary. Nebraska scored on a 74-yard touchdown run by Joshua Fleeks with 4:17 remaining in the game.<ref name=NEPP/><ref name=DFPNE/><ref name=DNNE/>
+
+McCarthy finished the game completing 12 of 16 passes for 156 yards and two touchdowns and also scored on a 21-yard run. Roman Wilson tallied two touchdown receptions.<ref name=DNNE/>
+
+{{clear}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Nebraska Cornhuskers
+| HomeDisplay    = NU
+| VisFirsts      = 26
+| VisPlaysYds    = 74–436
+| VisRushing     = 51–249
+| VisPassYds     = 187
+| VisPassing     = 16–23–0
+| VisTOP         = 38:01
+| HomeFirsts     = 10
+| HomePlaysYds   = 46–305
+| HomeRushing    = 21–106
+| HomePassYds    = 199
+| HomePassing    = 14–25–1
+| HomeTOP        = 21:59
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Nebraska Cornhuskers
+| HomeDisplay        = Nebraska
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 12/16, 156 yards, 2 TD
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 16 carries, 74 yards, 1 TD
+| VisReceiver        = [[Roman Wilson]]
+| VisReceivingStats  = 4 receptions, 58 yards, 2 TD
+| HomePasser         = [[Heinrich Haarberg]]
+| HomePassStats      = 14/25, 199 yards, 1 INT
+| HomeRusher         = Joshua Fleeks
+| HomeRushStats      = 1 carries, 74 yards, 1 TD
+| HomeReceiver       = Billy Kemp 
+| HomeReceivingStats = 4 receptions, 61 yards
+}}
+{{clear}}
+
+===At Minnesota===
+{{see also|2023 Minnesota Golden Gophers football team}}
+{{AFB game box start
+| Title = '''No. 2 Michigan at Minnesota''' <br>([[Little Brown Jug (college football trophy)|Little Brown Jug]])
+| Visitor = '''No. 2 Wolverines'''
+| Host = Golden Gophers
+| V1 = 10 | V2 = 14 | V3 = 21 | V4 = 7
+| H1 = 3 | H2 = 7 | H3 = 0 | H4 = 0
+| Date = October 7
+| Location = Huntington Bank Stadium <br /> Minneapolis, MN
+|TimeZone=CDT|EDT
+| StartTime = 6:35 p.m.
+| ElapsedTime = 3:11
+| Attendance = 52,179
+| Weather = {{convert|49|F|C}}, cloudy, E {{convert|4|mph|km/h}}
+| Referee = Jerry McGinn
+|TVAnnouncers=[[Noah Eagle]], [[Todd Blackledge]], and [[Kathryn Tappen]]
+|TVStation= [[College Football on NBC Sports|NBC]]
+}}
+*'''Sources:'''<ref name=MINN>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/minnesota/boxscore/25652 |title=Boxscore: Minnesota 10, #2 Michigan 52 |publisher=CBS Interactive |work=MGoBlue.com |date=October 7, 2023 |access-date=March 8, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=14:14|Team=MICH|Event=[[Will Johnson (cornerback)|Will Johnson]] 35-yard interception return ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=7:33|Team=MICH|Event=James Turner 31-yard field goal|Score=MICH 10–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=2:35|Team=MINN|Event=[[Dragan Kesich]] 54-yard field goal|Score=MICH 10–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=10:08|Team=MICH|Event=[[Blake Corum]] 1-yard run (James Turner kick)|Score=MICH 17–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=5:50|Team=MICH|Event=[[J. J. McCarthy]] 5-yard run (James Turner kick)|Score=MICH 24–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:06|Team=MINN|Event=Daniel Jackson 35-yard pass from [[Athan Kaliakmanis]] (Dragan Kesich kick)|Score=MICH 24–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=8:28|Team=MICH|Event=J. J. McCarthy 7-yard run (James Turner kick)|Score=MICH 31–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=3:20|Team=MICH|Event=[[Colston Loveland]] 24-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 38–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=1:43|Team=MICH|Event=Keon Sabb 29-yard interception return (James Turner kick)|Score=MICH 45–10}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=9:21|Team=MICH|Event=Leon Franklin 2-yard run (James Turner kick)|Score=MICH 52–10|LastEntry=yes}}
+{{AFB game box end}}
+
+On October 7, Michigan defeated [[2023 Minnesota Golden Gophers football team|Minnesota]], 52–10, in the [[Little Brown Jug (college football trophy)|Little Brown Jug]] game in [[Minneapolis]].<ref>{{cite news|url=https://mgoblue.com/news/2023/10/7/football-u-m-keeps-little-brown-jug-after-rout-of-minnesota |title=U-M Keeps Little Brown Jug After Rout of Minnesota |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 8, 2026 |date=October 7, 2023}}</ref>
+
+On the second play from scrimmage, Michigan cornerback [[Will Johnson (cornerback)|Will Johnson]] intercepted an [[Athan Kaliakmanis]] pass and returned it 36 yards for a touchdown with only 12 seconds having been played. The Wolverines then held the Golden Gophers to a three-and-out. On their first offensive possession, Michigan drove 59 yards on 10 plays, ending with a 31-yard field goal by [[James Turner (American football)|James Turner]]. Minnesota responded with 40-yard drive and a 54-yard field goal by Dragan Kesich. The teams exchanged punts on the next two possessions. On their first drive of the second quarter, the Wolverines drove 62 yards on six plays, starting with a 40-yard run by [[Blake Corum]] and ending with a one-yard touchdown run by Corum. After holding Minnesota to a three-and-out, Michigan drove 67 yards on four plays, including a 49-yard pass from [[J. J. McCarthy]] to [[Cornelius Johnson (wide receiver)|Cornelius Johnson]] and a five-yard touchdown run by McCarthy. In the closing minutes of the first half, Minnesota drove 75 yards on 11 plays, ending with a 35-yard touchdown pass from Kaliakmanis to Daniel Jackson with six seconds remaining in the half. Michigan led, 24–10, at halftime.<ref name=MNPP>{{cite web|title=Michigan-Minnesota Play-by-Play|work=ESPN.com|access-date=March 8, 2026|url=https://www.espn.com/college-football/playbyplay/_/gameId/401520303}}</ref><ref name=DFPMN/><ref name=DNMN>{{cite news|title='They're as good as advertised': Michigan flexes its muscles, mashes Minnesota|author=Angelique S. Chengelis|newspaper=The Detroit News|date=October 7, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/10/07/michigan-wolverines-defense-overwhelms-minnesota-goldon-gophers-in-52-10-victory/71104351007/}}</ref>
+
+The second half opened with successive three-and-outs by Michigan and Minnesota. On their second possession of the half, the Wolverines drove 78 yards on nine plays, including receptions by [[Roman Wilson]] of 17 and 34 yards and a seven-yard touchdown run by McCarthy. After holding Minnesota to a three-and-out, Michigan drove 49 yards on six plays, ending with a 24-yard touchdown pass from McCarthy to [[Colston Loveland]]. On Minnesota's next possession, Keon Sabb intercepted a Kaliakmanis pass and returned it 28 yards for a touchdown with 3:20 remaining in the third quarter. In the fourth quarter, Michigan forced three punts by Minnesota and extended their lead with a 70-yard drive led by Jack Tuttle and ending with a two-yard touchdown run by Leon Franklin.<ref name=MNPP/><ref name=DFPMN/><ref name=DNMN/>
+
+In his post-game interview, Minnesota head coach [[P. J. Fleck]] called Michigan "the best football team I've seen in eleven years of being a head coach. I've never seen a football team like that . . . They're one of the deepest teams, one of the best teams, biggest teams, fastest teams, strongest teams, and they do not make mistakes. They are truly like a boa constrictor and they do not beat themselves."<ref>{{cite news|title=Minnesota's PJ Fleck on Michigan: 'I Think They're The Best Football Team I've Seen'|publisher=SI.com|date=October 8, 2023|author=Christopher Breiler|url=https://www.si.com/college/michigan/football/michigan-wolverines-football-big-ten-jim-harbaugh-pj-fleck-minnesota-golden-gophers-fox-sports-joel-klatt}}</ref>
+
+Michigan out-gained Minnesota by 432 to 169 in total yards. McCarthy completed 14 of 20 passes for 219 yards and a touchdown and also rushed for 17 yards and two touchdowns. Corum rushed for 69 yards and a touchdown on nine carries.<ref name=DFPMN>{{cite news|title=Michigan football returns two interceptions for touchdowns in 52-10 beatdown of Minnesota|author=Tony Garcia|newspaper=Detroit Free Press|date=October 7, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/10/07/michigan-football-dominates-minnesota-interception-touchdown-undefeated/71099536007/}}</ref>
+
+Michigan scored on two [[Pick 6 (American football)|pick-six]] touchdowns for the first time since [[2017 Michigan Wolverines football team|2017]] against [[2017 Cincinnati Bearcats football team|Cincinnati]].<ref>{{cite news|title=When was last time Michigan had two pick-sixes in a game? Wolverines dominate Minnesota|newspaper=Detroit Free Press|author=Gabriela Carroll|date=October 7, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/10/07/michigan-two-pick-sixes-game-wolverines-minnesota/71107372007/}}</ref> Michigan also scored at least 30 points for its ninth consecutive game, setting a new program record, surpassing the previous record of eight consecutive games in [[1976 Michigan Wolverines football team|1976]].<ref>{{cite news|url=https://mgoblue.com/news/2023/10/7/football-postgame-notes-michigan-at-minnesota |title=Postgame Notes: #2 Michigan 52, Minnesota 10 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 8, 2026 |date=October 7, 2023}}</ref>
+
+{{clear}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Minnesota Golden Gophers
+| HomeDisplay    = UM
+| VisFirsts      = 18
+| VisPlaysYds    = 56–432
+| VisRushing     = 33–191
+| VisPassYds     = 241
+| VisPassing     = 16–23–0
+| VisTOP         = 28:48
+| HomeFirsts     = 10
+| HomePlaysYds   = 55–169
+| HomeRushing    = 39–117
+| HomePassYds    = 52
+| HomePassing    = 5–16–2
+| HomeTOP        = 31:12
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Minnesota Golden Gophers
+| HomeDisplay        = Minnesota
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 14/20, 219 yards, 1 TD
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 9 carries, 69 yards, 1 TD
+| VisReceiver        = [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]
+| VisReceivingStats  = 3 receptions, 86 yards
+| HomePasser         = [[Athan Kaliakmanis]]
+| HomePassStats      = 5/15, 52 yards, 1 TD, 1 INT
+| HomeRusher         = Zach Evans
+| HomeRushStats      = 12 carries, 45 yards
+| HomeReceiver       = [[Daniel Jackson (American football)|Daniel Jackson]]
+| HomeReceivingStats = 2 receptions, 34 yards, 1 TD
+}}
+{{clear}}
+
+===Indiana===
+{{see also|2023 Indiana Hoosiers football team}}
+{{AFB game box start
+| Title = '''Indiana at No. 2 Michigan'''
+| Visitor = Hoosiers
+| Host = '''No. 2 Wolverines'''
+| V1 = 7 | V2 = 0 | V3 = 0 | V4 = 0
+| H1 = 0 | H2 = 21 | H3 = 17 | H4 = 14
+| Date = October 14
+| Location = Michigan Stadium <br> Ann Arbor, MI
+| TimeZone = EDT
+| StartTime = 3:24
+| ElapsedTime = 3:13
+| Attendance = 110,264
+| Weather = {{convert|49|F|C}}, rain, NE {{convert|12|mph|km/h}}
+| Referee = Tom ODey
+| TVAnnouncers = [[Gus Johnson (sportscaster)|Gus Johnson]], [[Joel Klatt]], and [[Jenny Taft]]
+| TVStation = [[Big Noon Saturday|Fox]]
+}}
+*'''Sources:'''<ref name=IND>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/indiana/boxscore/25653 |title=Boxscore: Indiana 7, #2 Michigan 52 |publisher=CBS Interactive |work=MGoBlue.com |date=October 14, 2023 |access-date=March 8, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=2:17|Team=IND|Event=[[Jaylin Lucas]] 44-yard pass from Donaven McCulley (Chris Freeman kick)|Score=IND 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=11:19|Team=MICH|Event=[[Blake Corum]] 1-yard run ([[James Turner (American football)|James Turner]] kick)|Score=Tied 7–7}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=3:24|Team=MICH|Event=[[Roman Wilson]] 2-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 14–7}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:11|Team=MICH|Event=Blake Corum 1-yard run (James Turner kick)|Score=MICH 21–7}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=12:22|Team=MICH|Event=[[Colston Loveland]] 54-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 28–7}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=8:28|Team=MICH|Event=[[Semaj Morgan]] 7-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 35–7}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=5:18|Team=MICH|Event=James Turner 28-yard field goal|Score=MICH 38–7}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=12:02|Team=MICH|Event=[[Donovan Edwards]] 2-yard run (James Turner kick)|Score=MICH 45–7}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=6:03|Team=MICH|Event=Karmello English 4-yard pass from Jack Tuttle (James Turner kick)|Score=MICH 52–7|LastEntry=yes}}
+{{AFB game box end}}
+
+On October 14, Michigan defeated [[2023 Indiana Hoosiers football team|Indiana]], 52–7, before a crowd of 110,264 at [[Michigan Stadium]] in [[Ann Arbor, Michigan]]. The game was played in the rain and at {{convert|49|F|C}}.<ref>{{cite news|url=https://mgoblue.com/news/2023/10/14/football-fbl-michigan-racks-up-52-unanswered-points-in-lopsided-win-over-indiana |title=Michigan Racks Up 52 Unanswered Points in Lopsided Win Over Indiana |publisher=University of Michigan |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 8, 2026 |date=October 14, 2023}}</ref><ref name=DFPIN/>
+
+The teams opened the game with consecutive [[Down (gridiron football)#Two/three-and-out|three-and-outs]]. On Indiana's second possession, the Hoosiers drove 60 yards to the Michigan 10-yard line, but the Wolverines pushed the Hoosiers back to the 16-yard line, and Michigan's [[Rod Moore]] intercepted a [[Tayven Jackson]] pass (tipped by [[Mike Sainristil]]) at the three-yard line and returned the ball to the 40-yard line. Michigan was again held to a three-and-out and, following the punt, Indiana drove 77 yards and scored on a trick play with quarterback [[Brendan Sorsby]] throwing a backward pass to wide receiver Donovan McCulley (a converted quarterback) who then threw a 44-yard touchdown pass to a wide-open [[Jaylin Lucas]]. Indiana led, 7–0, at the end of the first quarter. Michigan allowed three sacks and was outgained, 141 yards to 17 yards, in the first quarter.<ref name=DFPIN/><ref name=iupp>{{cite web|title=Indiana Michigan Play-by-Play|work=ESPN.com|access-date=March 8, 2026|url=https://africa.espn.com/college-football/playbyplay/_/gameId/401520321}}</ref>
+
+Michigan then scored 52 unanswered points on their next eight possessions. On the opening possession of the second quarter, Michigan drove 77 yards on 11 plays, culminating with a one-yard touchdown run by [[Blake Corum]]. On their next possession, the Wolverines drove 87 yards on 11 plays, including pass completions from [[J. J. McCarthy]] to [[Tyler Morris]] for 14 and 23 yards and [[AJ Barner]] for 18 yards, and ending with a two-yard touchdown pass from McCarthy to [[Roman Wilson]]. In the final 1:40 of the first half, Michigan drove 46 yards on six plays, scoring on a one-yard touchdown run by Corum with 11 seconds remaining in the half. Michigan led, 21–7, at halftime.<ref name=DFPIN/><ref name=iupp/>
+
+On the opening kickoff of the second half, [[Semaj Morgan]] returned the ball to the 35-yard line. The Wolverines scored as McCarthy rolled out to the right and connected with [[Colston Loveland]] for a 54-yard touchdown pass. Michigan's defense held Indiana to three-and-out and negative 13 yards on a sack by Jaylen Harrell at the Indiana 11-yard line. Michigan then drove 52 yards on five plays, including a 22-yard run by McCarthy and a seven-yard touchdown pass from McCarthy to Semaj Morgan. On Indiana's ensuing possession, Michael Barrett sacked Tayven Jackson, forced a fumble, and recovered the ball at Indiana's 15-yard line. [[James Turner (American football)|James Turner]] kicked a 28-yard field goal, and Michigan led, 38–7, at the end of the third quarter.<ref name=DFPIN/><ref name=iupp/>
+
+After a fumble by Indiana quarterback Sorsby, [[Mason Graham]] recovered the loose ball in the final minute of third quarter. Jack Tuttle took over at quarterback for Michigan and led the team on a 51-yard drive ending with a two-yard touchdown run by [[Donovan Edwards]]. After the touchdown, Keon Sabb intercepted an Indiana pass and returned it 28 yards to the Indiana 36-yard line. The Wolverines scored their final points on a four-yard touchdown pass from Tuttle to Karmello English.<ref name=DFPIN>{{cite news|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/10/14/michigan-football-game-recap-indiana-slow-start/71184462007/ |title=Michigan football overcomes sloppy start, sloppy weather to smash Indiana 52-7 |work=[[Detroit Free Press]] |first=Tony |last=Garcia |date=October 14, 2023 |access-date=March 9, 2026}}</ref><ref name=iupp/>
+
+McCarthy led the team on offense, completing 14 of 17 passes for 222 yards and three touchdowns. With 13 carries for 52 yards and two touchdowns, Corum became the tenth player in Michigan history to reach 3,000 career rushing yards and passed [[Mike Hart (American football)|Mike Hart]] and [[Denard Robinson]] for third-most career rushing touchdowns (43) in program history. On defense, the Wolverines tallied four turnovers on two fumble recoveries and two interceptions.<ref name=inno>{{cite news|url=https://mgoblue.com/news/2023/10/14/football-postgame-notes-michigan-vs-indiana |title=Postgame Notes: #2 Michigan 52, Indiana 7 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 9, 2026 |date=October 14, 2023}}</ref>
+
+The win was Michigan's 19th consecutive Big Ten victory, tying the program record set from 1990 to 1992.<ref name=inno/>  Michigan became the third team since 2000 to start the season 7–0 while winning every game by 24-plus points, following Ohio State in [[2019 Ohio State Buckeyes football team|2019]] and Stanford in [[2011 Stanford Cardinal football team|2011]].<ref>{{cite web |date=October 14, 2023 |title=No. 2 Michigan starts slow and finishes strong in 52-7 win over Indiana to stay unbeaten |url=https://www.espn.com/college-football/recap/_/gameId/401520321 |access-date=March 9, 2026 |website=ESPN.com|agency=Associated Press |publisher=ESPN}}</ref> 
+{{clear}}
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Indiana Hoosiers
+| VisitorDisplay = IU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 15
+| VisPlaysYds    = 62–232
+| VisRushing     = 33–92
+| VisPassYds     = 140
+| VisPassing     = 14–29–2
+| VisTOP         = 27:13
+| HomeFirsts     = 20
+| HomePlaysYds   = 64–407
+| HomeRushing    = 42–163
+| HomePassYds    = 244
+| HomePassing    = 19–22–0
+| HomeTOP        = 32:47
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Indiana Hoosiers
+| VisitorDisplay     = Indiana
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors = 
+| VisPasser          = [[Tayven Jackson]]
+| VisPassStats       = 7/13, 52 yards, 2 INT 
+| VisRusher          = Trent Howland
+| VisRushStats       = 5 carries, 35 yards
+| VisReceiver        = [[Jaylin Lucas]]
+| VisReceivingStats  = 5 receptions, 56 yards, 1 TD 
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 14/17, 222 yards, 3 TD 
+| HomeRusher         = Benjamin Hall 
+| HomeRushStats      = 9 carries, 58 yards
+| HomeReceiver       = [[Colston Loveland]]
+| HomeReceivingStats = 3 receptions, 80 yards, 1 TD
+}}
+{{clear}}
+
+===At Michigan State===
+{{see also|2023 Michigan State Spartans football team|Michigan–Michigan State football rivalry}}
+{{AFB game box start
+| Title = '''No. 2 Michigan at Michigan State''' <br>([[Michigan–Michigan State football rivalry|Paul Bunyan Trophy]])
+| Visitor = '''No. 2 Wolverines'''
+| Host = Spartans
+| V1 = 14 | V2 = 14 | V3 = 14 | V4 = 7
+| H1 = 0 | H2 = 0 | H3 = 0 | H4 = 0
+| Date = October 21
+| Location = Spartan Stadium <br /> East Lansing, MI
+|TimeZone=EDT
+| StartTime = 7:33 
+| ElapsedTime = 3:12
+| Attendance = 74,206
+| Weather = {{convert|46|F|C}}, cloudy, NW {{convert|3|mph|km/h}}
+| Referee = Ron Snodgrass
+|TVAnnouncers= Noah Eagle, Todd Blackledge, and Kathryn Tappen
+|TVStation= NBC
+}}
+*'''Sources:'''<ref name=MSU>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/michigan-state/boxscore/25654 |title=Boxscore: Michigan State 0, #2 Michigan 49 |publisher=CBS Interactive |work=MGoBlue.com |date=October 21, 2023 |access-date=March 9, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=8:50|Team=MICH|Event=[[Blake Corum]] 1-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=1:55|Team=MICH|Event=[[Roman Wilson]] 25-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 14–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=10:44|Team=MICH|Event=[[Colston Loveland]] 22-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 21–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=2:54|Team=MICH|Event=Colston Loveland 22-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 28–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=9:49|Team=MICH|Event=[[Mike Sainristil]] 72-yard interception return (James Turner kick)|Score=MICH 35–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=6:44|Team=MICH|Event=[[AJ Barner]] 11-yard pass from J. J. McCarthy (James Turner kick)|Score=MICH 42–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=0:08|Team=MICH|Event=Alex Orji 6-yard run (James Turner kick)|Score=MICH 49–0|LastEntry=yes}}
+{{AFB game box end}}
+
+On October 21, Michigan faced their in-state rivals, the [[2023 Michigan State Spartans football team|Michigan State Spartans]], in the annual battle for the [[Michigan–Michigan State football rivalry#Paul Bunyan Trophy|Paul Bunyan Trophy]], at [[East Lansing, Michigan]].  In the previous season, Michigan defeated Michigan State, 29–7.<ref>{{cite news|url=https://mgoblue.com/news/2022/10/29/football-welcom-back-paul-u-m-reclaims-bunyan-trophy-behind-corum-moody-suffocating-d.aspx |title=Welcome Back, Paul: U-M Reclaims Bunyan Trophy Behind Corum, Moody, Suffocating D |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |date=October 29, 2022 |access-date=March 9, 2026}}</ref>
+
+Michigan shutout Michigan State in a blowout 49–0 to retain the Paul Bunyan Trophy.<ref name="mgoblue2023">{{cite news|url=https://mgoblue.com/news/2023/10/21/football-wolverines-overwhelm-shut-out-spartans-to-retain-paul-bunyan-trophy |title=Wolverines Overwhelm, Shut Out Spartans to Retain Paul Bunyan Trophy |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 9, 2026 |date=October 21, 2023}}</ref> Michigan scored 14 points in the first quarter via a one-yard touchdown run by [[Blake Corum]] and a 25-yard touchdown pass from [[J. J. McCarthy]] to [[Roman Wilson]]. Michigan scored 14 points in the second quarter via two 22-yard touchdown passes from McCarthy to [[Colston Loveland]]. Michigan led, 28–0, at halftime. Michigan scored 14 points in the third quarter via a 72-yard interception return by [[Mike Sainristil]] and an 11-yard touchdown pass from McCarthy to [[AJ Barner]]. Michigan scored seven points in the fourth quarter via a six-yard touchdown run by Alex Orji. Michigan's defense held Michigan State to 6-of-16 on third down, and 10 rushing yards in the first half. This was Michigan's first shutout victory against Michigan State since [[2000 Michigan Wolverines football team|2000]], their largest margin of victory since a 55–0 victory in [[1947 Michigan Wolverines football team|1947]], and their largest margin of victory in East Lansing.<ref>{{cite web|url=https://www.espn.com/college-football/recap/_/gameId/401520340 |title=McCarthy throws 3 TD passes in 1st half, No. 2 Michigan routs Michigan State 49-0 |publisher=ESPN |work=ESPN.com |date=October 21, 2023 |access-date=March 9, 2026}}</ref>
+
+The win was Michigan's 20th consecutive Big Ten victory, setting a new program record. With a margin of victory of 49 points, Michigan tied the [[1974 Ohio State Buckeyes football team]] for the most consecutive Big Ten wins by 38-plus points (four). Michigan has scored 30-plus in 11 consecutive games, the longest streak in program history.<ref name="mgoblue2023" />
+
+{{clear}}
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Michigan State Spartans
+| HomeDisplay    = MSU
+| VisFirsts      = 28
+| VisPlaysYds    = 69–477
+| VisRushing     = 34–120
+| VisPassYds     = 357
+| VisPassing     = 28–35–0
+| VisTOP         = 32:52
+| HomeFirsts     = 10
+| HomePlaysYds   = 58–190
+| HomeRushing    = 28–57
+| HomePassYds    = 133
+| HomePassing    = 16–29–2
+| HomeTOP        = 20:18
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Michigan State Spartans
+| HomeDisplay        = Michigan State
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 21/27, 287 yards, 4 TD 
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 15 carries, 59 yards, 1 TD
+| VisReceiver        = [[AJ Barner]]
+| VisReceivingStats  = 8 receptions, 99 yards, 1 TD 
+| HomePasser         = [[Katin Houser]]
+| HomePassStats      = 12/22, 101 yards, 1 INT
+| HomeRusher         = [[Nate Carter]]
+| HomeRushStats      = 17 carries, 36 yards 
+| HomeReceiver       = Maliq Carr 
+| HomeReceivingStats = 2 receptions, 32 yards
+}}
+{{clear}}
+
+===Purdue===
+{{see also|2023 Purdue Boilermakers football team}}
+{{AFB game box start
+| Title = '''Purdue at Michigan'''
+| Visitor = Boilermakers
+| Host = '''No. 3 Wolverines'''
+| V1 = 0 | V2 = 6 | V3 = 0 | V4 = 7
+| H1 = 17 | H2 = 3 | H3 = 7 | H4 = 14
+| Date = November 4
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 7:33 p.m.
+| ElapsedTime = 3:19 
+| Attendance = 110,245
+| Weather = {{convert|50|F|C}}, cloudy, NE {{convert|2|mph|km/h}}
+| Referee = Chris Coyte
+|TVAnnouncers = Noah Eagle, Todd Blackledge, and Kathryn Tappen
+|TVStation = NBC
+}}
+*'''Sources:'''<ref name=PUR>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/purdue/boxscore/25655 |title=Boxscore: Purdue 6, #2 Michigan 41 |publisher=CBS Interactive |work=MGoBlue.com |date=November 4, 2023 |access-date=March 9, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=10:30|Team=MICH|Event=[[Blake Corum]] 2-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=6:05|Team=MICH|Event=Blake Corum 3-yard run (James Turner kick)|Score=MICH 14–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=4:20|Team=MICH|Event=James Turner 30-yard field goal|Score=MICH 17–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=7:10|Team=MICH|Event=James Turner 31-yard field goal|Score=MICH 20–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=3:52|Team=PUR|Event=Ben Freehill 32-yard field goal|Score=MICH 20–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:29|Team=PUR|Event=Ben Freehill 31-yard field goal|Score=MICH 20–6}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=3:12|Team=MICH|Event=[[Semaj Morgan]] 44-yard run (James Turner kick)|Score=MICH 27–6}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=14:18|Team=MICH|Event=Blake Corum 3-yard run (James Turner kick)|Score=MICH 34–6}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=4:30|Team=MICH|Event=[[Donovan Edwards]] 1-yard run (James Turner kick)|Score=MICH 41–6}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=0:18|Team=PUR|Event=Deion Burks 24-yard pass from [[Hudson Card]] (Ben Freehill kick)|Score=MICH 41–13|LastEntry=yes}}
+{{AFB game box end}}
+
+On November 4, following its bye week, Michigan defeated the [[2023 Purdue Boilermakers football team|Purdue Boilermakers]], 41–13, in a night game before a crowd of 110,245 at Michigan Stadium.<ref>{{cite news|url=https://mgoblue.com/news/2023/11/4/football-fbl-corums-three-tds-highlight-michigans-victory-over-purdue |title=Courm's Three TDs Highlights Michigan's Victory Over Purdue |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 9, 2026 |date=November 4, 2023}}</ref>
+
+On their opening possession, the Wolverines drove 76 yards on six plays, including [[J. J. McCarthy]] passes to [[Roman Wilson]] for 20 yards and [[Donovan Edwards]] for 37 yards, and ending with a two-yard touchdown run by [[Blake Corum]]. On their second possession, the Wolverines drove 62 yards on seven plays, ending with a three-yard touchdown run by Corum. After [[Will Johnson (cornerback)|Will Johnson]] intercepted a [[Hudson Card]] pass, Michigan took over at the Purdue 12-yard line, and James Turner kicked a 30-yard field goal to give Michigan a 17–0 lead at the end of the first quarter.
+
+In the second quarter, Michigan extended its lead to 20–0 on a 31-yard field goal by Turner. Purdue kicked two field goals in the last four minutes of the half to narrow the lead to 20–6.
+
+The third quarter began with four drives ending in punts. Late in the quarter, Michigan drove 62 yards on four plays, culminating with a 44-yard touchdown run by [[Semaj Morgan]]. Early in the fourth quarter, Michigan scored on a three-yard touchdown run by Corum – his third touchdown of the game. Later in the fourth quarter, Michigan drove 57 yards on six plays, including a 35-yard pass from McCarthy to Wilson and a one-yard touchdown run by Edwards. With 18 seconds remaining in the game, Purdue scored on a 24-yard touchdown pass from Card to Deion Burks.<ref>{{cite web|url=https://www.espn.com/college-football/recap/_/gameId/401520368 |title=No. 2 Michigan routs Purdue 41-13 despite potential distractions of NCAA sign-stealing investigation |publisher=ESPN |work=ESPN.com |date=November 4, 2023 |access-date=March 9, 2026}}</ref>
+
+Michigan extended its program record of scoring 40-plus points to five consecutive Big Ten games. With 335 passing yards, McCarthy passed [[Tom Brady]] for ninth place in career passing yardage for Michigan. With three rushing touchdowns in the game, Corum tied [[Tyrone Wheatley]] for second place on Michigan's career rushing touchdowns list with 47.<ref>{{cite news|url=https://mgoblue.com/news/2023/11/4/football-postgame-notes-michigan-vs-purdue |title=Postgame Notes: #2 Michigan 41, Purdue 13 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 9, 2026 |date=November 4, 2023}}</ref>
+{{clear}}
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Purdue Boilermakers
+| VisitorDisplay = PU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 10 
+| VisPlaysYds    = 57–269
+| VisRushing     = 29–125
+| VisPassYds     = 144
+| VisPassing     = 12–28–1
+| VisTOP         = 26:06
+| HomeFirsts     = 22
+| HomePlaysYds   = 71–445
+| HomeRushing    = 34–110
+| HomePassYds    = 335
+| HomePassing    = 24–37–0
+| HomeTOP        = 33:54
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Purdue Boilermakers
+| VisitorDisplay     = Purdue
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors      = 
+| VisPasser          = [[Hudson Card]]
+| VisPassStats       = 12/28, 144 yards, 1 TD, 1 INT
+| VisRusher          = [[Tyrone Tracy Jr.]]
+| VisRushStats       = 11 carries, 61 yards
+| VisReceiver        = [[Deion Burks]]
+| VisReceivingStats  = 3 receptions, 43 yards, 1 TD
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 24/37, 335 yards
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 15 carries, 44 yards, 3 TD
+| HomeReceiver       = [[Roman Wilson]]
+| HomeReceivingStats = 9 receptions, 143 yards
+}}
+{{clear}}
+
+===At Penn State===
+{{see also|2023 Penn State Nittany Lions football team|Michigan–Penn State football rivalry}}
+{{AFB game box start
+| Title = '''Michigan at Penn State''' <br> ([[Michigan–Penn State football rivalry|rivalry]])
+| Visitor = '''No. 3 Wolverines'''
+| Host = No. 10 Nittany Lions
+| V1 = 0 | V2 = 14 | V3 = 3 | V4 = 7
+| H1 = 3 | H2 = 6 | H3 = 0 | H4 = 6
+| Date = November 11
+| Location = Beaver Stadium <br /> University Park, PA
+|TimeZone=EDT
+| StartTime = 12:06 p.m.
+| ElapsedTime = 3:11
+| Attendance = 110,856
+| Weather = {{convert|45|F|C}}, sunny, NW {{convert|5|mph|km/h}}
+| Referee = Gregory Blum
+|TVAnnouncers= Gus Johnson, Joel Klatt, and Jenny Taft
+|TVStation= [[Fox College Football|Fox]]
+}}
+*'''Sources:'''<ref name=PSU>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/penn-state/boxscore/25656 |title=Boxscore: Penn State 15, #2 Michigan 24 |publisher=CBS Interactive |work=MGoBlue.com |date=November 11, 2023 |access-date=March 9, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=2:17|Team=PSU|Event=Alex Felkins 20-yard field goal|Score=PSU 3–0}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=11:56|Team=MICH|Event=[[Blake Corum]] 3-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=6:07|Team=MICH|Event=[[Donovan Edwards]] 22-yard run (James Turner kick)|Score=MICH 14–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:29|Team=PSU|Event=[[Drew Allar]] 11-yard run|Score=MICH 14–9}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=3:36|Team=MICH|Event=James Turner 22-yard field goal|Score=MICH 17–9}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=4:15|Team=MICH|Event=Blake Corum 30-yard run (James Turner kick)|Score=MICH 24–9}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=1:59|Team=PSU|Event=[[Theo Johnson]] 8-yard pass from Drew Allar|Score=MICH 24–15|LastEntry=yes}}
+{{AFB game box end}}
+
+Michigan traveled to [[State College, Pennsylvania]], to face [[2023 Penn State Nittany Lions football team|Penn State]] on November 11. As the  Michigan team and coaching staff flew to Pennsylvania on Friday afternoon, Big Ten commissioner [[Tony Petitti]] suspended head coach [[Jim Harbaugh]] from game-day coaching for the remainder of the regular season as punishment for the [[Michigan Wolverines football sign-stealing scandal]].<ref>{{cite news|title=Where is Jim Harbaugh vs. Penn State? Michigan coach starting suspension imposed by Big Ten|author=Kevin Skiver|newspaper=Detroit Free Press|date=November 11, 2023|url=https://www.freep.com/story/sports/college/university-michigan/2023/11/11/where-is-jim-harbaugh-michigan-penn-state-coach-suspension-big-ten/71536304007/}}</ref>
+
+Michigan defeated Penn State, 24–15, before a crowd of 110,856 at [[Beaver Stadium]].<ref>{{cite news|url=https://mgoblue.com/news/2023/11/11/football-fbl-u-m-defense-ground-attack-key-in-road-win-over-no-9-penn-state |title=U-M Defense, Ground Attack Key in Road Win Over No. 9 Penn State |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 10, 2026 |date=November 11, 2023}}</ref> The first three drives of the game ended with punts. Penn State then drove 66 yards on 13 plays and became the first team to run a play inside Michigan's 10-yard line during the 2023 season. Facing a first-and-goal from the three-yard line, Michigan's defense stopped the Nittany Lions who settled for a 20-yard field goal by Alex Felkins. After Penn State's field goal, Michigan drove 75 yards on nine plays, including a 22-yard run by [[Donovan Edwards]], a pass from [[J. J. McCarthy]] to [[Semaj Morgan]] for 19 yards and ending with a three-yard touchdown run by [[Blake Corum]]. After holding Penn State to a three-and-out, Michigan drove 78 yards on six plays, including a 44-yard run by Corum and a 22-yard touchdown run by Edwards. Late in the second quarter, Penn State drove 75 yards and scored on an 11-yard touchdown run by [[Drew Allar]], though its attempt at a two-point conversion failed. Michigan led, 14–9 at halftime.
+
+On the opening drive of the second half, Allar fumbled after having the ball stripped by Rayshaun Benny, and Michigan's [[Makari Paige]] recovered the loose ball at the Penn State 49-yard line. After the turnover, Michigan drove to the Penn State four-yard line, and [[James Turner (American football)|James Turner]] kicked a 22-yard field goal. The defenses then took control of the game as six consecutive drives ended with punts. With four-and-a-half minutes remaining in the game, Michigan forced a turnover on downs as Allar threw an incomplete pass on fourth down. Corum ran 30 yards for a touchdown with 4:15 remaining in the game. In the closing minutes, Penn State drove 75 yards on eight plays, scoring on an eight-yard touchdown pass from Allar to [[Theo Johnson]]. Penn State again failed on an attempted two-point conversion. Penn State attempted an onside kick, but [[Mike Sainristil]] fell on the ball, and Michigan ran out the clock.<ref>{{cite web|url=https://www.espn.com/college-football/recap/_/gameId/401520394 |title=Without Jim Harbaugh, No. 2 Michigan grinds past No. 9 Penn State with 32 straight runs in 24-15 win |publisher=ESPN |work=ESPN.com |date=November 11, 2023 |access-date=March 10, 2026}}</ref>
+
+Starting with the final two plays of the first half, Michigan ran on 32 consecutive plays and did not throw a pass in the second half. (McCarthy's sole pass of the second half was negated by a pass-interference penalty.)<ref>{{cite news|title=Without Jim Harbaugh, No. 2 Michigan grinds past No. 9 Penn State with 32 straight runs in 24-15 win|publisher=Associated Press|date=November 11, 2023|author=Ralph D. Russo|url=https://apnews.com/article/penn-state-michigan-harbaugh-8842c3a2ec20e1365714eeadbf178635}}</ref> [[Blake Corum]] carried the ball 26 times for 145 yards and two touchdowns. The team totaled 227 rushing yards against a Penn State defense that, prior to the game, had the top-ranked rushing defense in the county, having not allowed any opponent to rush for more than 100 yards in a game.<ref>{{cite news|url=https://mgoblue.com/news/2023/11/11/football-postgame-notes-michigan-at-penn-state |title=Postgame Notes: #2 Michigan 24, #9 Penn State 15 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 10, 2026 |date=November 11, 2023}}</ref>
+
+Michigan offensive coordinator [[Sherrone Moore]] served as the team's acting head coach. Harbaugh was not allowed to enter the stadium but in a postgame interview with Fox Sports, a tearful Moore expressed his love for Harbaugh, saying: "I want to thank Coach Harbaugh. I fucking love you, man. Love the shit out of you, man. This is for you."<ref>{{cite news|title=Michigan interim coach Sherrone Moore delivers emotional postgame tribute to suspended Jim Harbaugh|author=Sam Cooper|publisher=Yahoo Sports|date=November 11, 2023|url=https://sports.yahoo.com/michigan-interim-coach-sherrone-moore-delivers-emotional-postgame-tribute-to-suspended-jim-harbaugh-210240950.html}}</ref>
+
+Penn State's offense was limited to 74 passing yards. One day after the game, Penn State fired offensive coordinator [[Mike Yurcich]].<ref>{{cite news|title=Penn State fires offensive coordinator Mike Yurcich|work=ESPN.com|author=Adam Rittenberg|date=November 12, 2023|url=https://www.espn.com/college-football/story/_/id/38882186/source-penn-state-fires-offensive-coordinator-mike-yurcich}}</ref>
+
+The victory was the 999th in the history of the Michigan football program.<ref>{{cite news|title=Michigan football's road to 1,000 wins: By the numbers|author=Ryan Ford|newspaper=Detroit Free Press|date=November 11, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/11/11/michigan-footballs-road-to-1000-wins-by-the-numbers/71545179007/}}</ref>
+{{clear}}
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Penn State Nittany Lions
+| HomeDisplay    = PSU
+| VisFirsts      = 15
+| VisPlaysYds    = 54–287
+| VisRushing     = 46–227
+| VisPassYds     = 60
+| VisPassing     = 7–8–0
+| VisTOP         = 33:12
+| HomeFirsts     = 17
+| HomePlaysYds   = 58–238
+| HomeRushing    = 35–164
+| HomePassYds    = 74
+| HomePassing    = 11–23–0
+| HomeTOP        = 26:48
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Penn State Nittany Lions
+| HomeDisplay        = Penn State
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 7/8, 60 yards
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 26 carries, 145 yards, 2 TD
+| VisReceiver        = [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]
+| VisReceivingStats  = 2 receptions, 24 yards
+| HomePasser         = [[Drew Allar]]
+| HomePassStats      = 10/22, 70 yards, 1 TD
+| HomeRusher         = [[Kaytron Allen]]
+| HomeRushStats      = 12 carries, 72 yards
+| HomeReceiver       = [[Tyler Warren]]
+| HomeReceivingStats = 2 receptions, 25 yards
+}}
+{{clear}}
+
+===At Maryland===
+{{see also|2023 Maryland Terrapins football team}}
+{{AFB game box start
+| Title = '''Michigan at Maryland'''
+| Visitor = '''No. 3 Wolverines'''
+| Host = Terrapins
+| V1 = 16 | V2 = 7 | V3 = 6 | V4 = 2
+| H1 = 3 | H2 = 7 | H3 = 14 | H4 = 0
+| Date = November 18
+| Location = SECU Stadium <br /> College Park, MD
+|TimeZone=EDT
+| StartTime = 12:11 p.m.
+| ElapsedTime = 3:39
+| Attendance = 49,546 
+| Weather = {{convert|55|F|C}}, sunny, NW {{convert|15|mph|km/h}}
+| Referee = Larry Smith
+|TVAnnouncers= Gus Johnson, Joel Klatt, and Jenny Taft
+|TVStation= Fox
+}}
+*'''Sources:'''<ref name=UMD>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/maryland/boxscore/25657 |title=Boxscore: Maryland 24, #2 Michigan 31 |publisher=CBS Interactive |work=MGoBlue.com |date=November 18, 2023 |access-date=March 10, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=6:29|Team=UMD|Event=Jack Howes 20-yard field goal|Score=UMD 3–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=2:19|Team=MICH|Event=[[Blake Corum]] 2-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–3}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=2:00|Team=MICH|Event=[[Derrick Moore (defensive end)|Derrick Moore]] 4-yard fumble return (James Turner kick)|Score=MICH 14–3}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=0:32|Team=MICH|Event=Team safety|Score=MICH 16–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=7:59|Team=MICH|Event=Blake Corum 1-yard run (James Turner kick)|Score=MICH 23–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=1:59|Team=UMD|Event=[[Billy Edwards Jr.]] 1-yard run (Jack Howes kick)|Score=MICH 23–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=10:23|Team=UMD|Event=Billy Edwards Jr. 1-yard run (Jack Howes kick)|Score=MICH 23–17}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=4:04|Team=MICH|Event=[[Semaj Morgan]] 13-yard run|Score=MICH 29–17}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=0:16|Team=UMD|Event=Billy Edwards Jr. 1-yard run (Jack Howes kick)|Score=MICH 29–24}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=3:38|Team=MICH|Event=Team safety|Score=MICH 31–24|LastEntry=yes}}
+{{AFB game box end}}
+
+Michigan filed an application for temporary restraining order (TRO), challenging the Big Ten's suspension of [[Jim Harbaugh]] for the final three games of the regular season. The court set the matter for a hearing in the Washtenaw County Circuit Court on November 17, one day before Michigan faced Maryland.<ref>{{cite news|title=Jim Harbaugh restraining order hearing scheduled for Friday; coach suspended vs. Penn State|author=Kirkland Crawford, Tony Garcia|newspaper=Detroit Free Press|date=November 11, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/11/11/michigan-football-judge-temporary-restraining-order-big-ten-suspension-tony-petitti/71540445007/}}</ref> However, the university dropped the case in exchange for the Big Ten ending its investigation into the scouting controversy before the case went to court.<ref>[https://sports.yahoo.com/jim-harbaugh-michigan-drop-court-case-and-accept-big-ten-punishment-for-sign-stealing-scandal-205710815.html Jim Harbaugh, Michigan drop court case and accept Big Ten punishment for sign-stealing scandal] Yahoo! News, November 16, 2023</ref>
+
+On November 18, Michigan played [[2023 Maryland Terrapins football team|Maryland]] at [[College Park, Maryland]]. Michigan defeated Maryland 31–24. Maryland opened the scoring in the first quarter via a 35-yard field goal by Jack Howes. Michigan responded with 16 points in the quarter via a two-yard touchdown run by [[Blake Corum]], a four-yard fumble return by [[Derrick Moore (defensive end)|Derrick Moore]] and a Christian Boivin blocked punt for a safety. This was the first Michigan safety since the [[2018 Peach Bowl (December)|2018 Peach Bowl]]. The teams exchanged touchdowns in the second quarter, first a one-yard touchdown run by Corum for Michigan, then a one-yard touchdown run by [[Billy Edwards Jr.]] for Maryland. Michigan led, 23–10 at halftime. Maryland scored 14 points in the third quarter via two one-yard touchdown runs by Edwards Jr. Michigan extended their lead via a 13-yard touchdown run by [[Semaj Morgan]]. On Maryland's final drive of the game, Tommy Doman's punt pinned the Terrapins at their own 1-yard with 4:10 remaining in the game. Michigan scored the only points of the fourth quarter after officials called intentional grounding for a safety. [[Mike Sainristil]] recorded two interceptions in the game.<ref>{{cite web|url=https://www.espn.com/college-football/recap/_/gameId/401520410 |title=No. 2 Michigan escapes with 31-24 win over Maryland for 1,000th victory in program history |publisher=ESPN |work=ESPN.com |date=November 18, 2023 |access-date=March 10, 2026}}</ref>
+
+With the win, the Wolverines became the first program in college football history to win 1,000 games. Michigan improved to 11–0 to start the season for the second consecutive season. This marked their first back-to-back 11–0 start since [[1901 Michigan Wolverines football team|1901]] and [[1902 Michigan Wolverines football team|1902]]. With 141 passing yards in the game, quarterback [[J. J. McCarthy]] passed head coach Jim Harbaugh for eighth on the program's all-time passing list. With two rushing touchdowns in the game, Corum tied [[Hassan Haskins]]' single-season rushing touchdown record of 20 set in [[2021 Michigan Wolverines football team|2021]].<ref>{{cite news|url=https://mgoblue.com/news/2023/11/18/football-postgame-notes-michigan-at-maryland |title=Postgame Notes: #2 Michigan 31, Maryland 24 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 10, 2026 |date=November 18, 2023}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Maryland Terrapins
+| HomeDisplay    = UMD
+| VisFirsts      = 20
+| VisPlaysYds    = 68–291
+| VisRushing     = 45–150
+| VisPassYds     = 141
+| VisPassing     = 12–23–1
+| VisTOP         = 30:56
+| HomeFirsts     = 17
+| HomePlaysYds   = 64–262
+| HomeRushing    = 33–19
+| HomePassYds    = 247
+| HomePassing    = 21–31–2
+| HomeTOP        = 29:04
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Maryland Terrapins
+| HomeDisplay        = Maryland
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 12/23, 141 yards, INT
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 28 carries, 94 yards, 2 TD 
+| VisReceiver        = [[Colston Loveland]]
+| VisReceivingStats  = 3 receptions, 36 yards
+| HomePasser         = [[Taulia Tagovailoa]]
+| HomePassStats      = 21/31, 247 yards, 2 INT
+| HomeRusher         = [[Roman Hemby]]
+| HomeRushStats      = 11 carries, 35 yards 
+| HomeReceiver       = [[Kaden Prather]]
+| HomeReceivingStats = 3 receptions, 81 yards
+}}
+{{clear}}
+
+===Ohio State===
+{{see also|2023 Ohio State Buckeyes football team}}
+{{AFB game box start
+| Title = '''Ohio State at Michigan''' <br>([[Michigan–Ohio State football rivalry|The Game]])
+| Visitor = No. 2 Buckeyes
+| Host = '''No. 3 Wolverines'''
+| V1 = 3 | V2 = 7 | V3 = 7 | V4 = 7
+| H1 = 7 | H2 = 7 | H3 = 10 | H4 = 6
+| Date = November 25
+| Location = Michigan Stadium <br> Ann Arbor, MI
+|TimeZone=EDT
+| StartTime = 12:15 p.m.
+| ElapsedTime = 3:27
+| Attendance = 110,615
+| Weather = {{convert|35|F|C}}, sunny, S {{convert|5|mph|km/h}}
+| Referee = Ron Snodgrass
+|TVAnnouncers= Gus Johnson, Joel Klatt, Jenny Taft, and [[Tom Rinaldi]]
+|TVStation= [[Fox College Football|Fox]]
+}}
+*'''Sources:'''<ref name=OSU>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/ohio-state/boxscore/25658 |title=Boxscore: #2 Ohio State 24, #3 Michigan 30 |publisher=CBS Interactive |work=MGoBlue.com |date=November 25, 2023 |access-date=March 10, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=5:36|Team=MICH|Event=[[Blake Corum]] 1-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=2:13|Team=OSU|Event=[[Jayden Fielding]] 43-yard field goal|Score=MICH 7–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=10:22|Team=MICH|Event=[[Roman Wilson]] 22-yard pass from [[J. J. McCarthy]] (James Turner kick)|Score=MICH 14–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=6:27|Team=OSU|Event=[[Emeka Egbuka]] 3-yard pass from [[Kyle McCord (American football)|Kyle McCord]] (Jayden Fielding kick)|Score=MICH 14–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=11:43|Team=MICH|Event=James Turner 50-yard field goal|Score=MICH 17–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=5:35|Team=OSU|Event=[[TreVeyon Henderson]] 3-yard run (Jayden Fielding kick)|Score=Tied 17–17}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=1:55|Team=MICH|Event=Blake Corum 22-yard run (James Turner kick)|Score=MICH 24–17}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=11:57|Team=MICH|Event=James Turner 38-yard field goal|Score=MICH 27–17}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=8:05|Team=OSU|Event=[[Marvin Harrison Jr.]] 14-yard pass from [[Kyle McCord (American football)|Kyle McCord]] (Jayden Fielding kick)|Score=MICH 27–24}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=1:05|Team=MICH|Event=James Turner 37-yard field goal|Score=MICH 30–24|LastEntry=yes}}
+{{AFB game box end}}
+
+On November 25, No. 3 Michigan defeated No. 2 [[2023 Ohio State Buckeyes football team|Ohio State]], 30–24, with both teams entering the game undefeated at 11–0. The game was played at [[Michigan Stadium]] before a crowd of 110,615. The programs met as top-three ranked opponents in back-to-back seasons for the first time in the [[Michigan–Ohio State football rivalry|history of the rivalry]].<ref>{{cite web |title=Postgame Notes: #3 Michigan 30, #2 Ohio State 24 |url=https://mgoblue.com/news/2023/11/25/football-postgame-notes-michigan-vs-ohio-state |access-date=March 10, 2026 |website=University of Michigan Athletics |language=en}}</ref> With the victory, Michigan won the Big Ten East Division championship and improved to 12–0 for the second consecutive season.<ref>{{cite news|url=https://mgoblue.com/news/2023/11/25/football-corum-late-game-heroics-lift-michigan-to-another-victory-over-no-2-ohio-state |title=Corum, Late-Game Heroics Lift Michigan to Another Victory Over No. 2 Ohio State |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 10, 2026 |date=November 25, 2023}}</ref>
+
+Both teams began by trading punts on the first four drives. On Ohio State's third possession, Michigan's [[Will Johnson (cornerback)|Will Johnson]] intercepted a [[Kyle McCord]] pass at Ohio State's 25-yard line, leading to a one-yard touchdown run by [[Blake Corum]].  Ohio State responded with a 51-yard drive, resulting in a 43-yard field goal by [[Jayden Fielding]].<ref name="OSUPP" /><ref name="DFPOS" />
+
+Michigan drove 75 yards early in the second quarter, scoring on a 22-yard touchdown pass from [[J. J. McCarthy]] to [[Roman Wilson]]. Ohio State responded again with a 73-yard drive, scoring on a three-yard touchdown pass from McCord to [[Emeka Egbuka]]. On the final play of the first half, Fielding attempted a 52-yard field goal; his first kick was good but did not count as Michigan [[Icing the kicker|had called timeout]], and his second kick missed the mark. Michigan led, 14–10, at halftime.<ref name="OSUPP" /><ref name="DFPOS" />
+
+On the opening drive of the second half, Michigan drove 46 yards and scored on a 50-yard field goal by James Turner. Ohio State responded with a 75-yard, six-minute drive, tying the game at 17–17 on a three-yard touchdown run by [[TreVeyon Henderson]]. Late in the third quarter, Michigan had a 75-yard scoring drive that was delayed for several minutes after Michigan All American offensive guard and captain [[Zak Zinter]] sustained a broken [[tibia]] and [[fibula]] and was taken off the field on a cart.<ref>{{cite news|title=Zak Zinter injury update: Michigan lineman broke tibia, fibula in horrific injury vs. OSU|newspaper=Detroit Free Press|author=Kevin Skiver|date=November 25, 2023|access-date=March 10, 2026|url=https://www.freep.com/story/sports/college/university-michigan/2023/11/25/zak-zinter-injury-update-michigan-football-wolverines-ol-carted-off-ohio-state-video/71703520007/}}</ref><ref>{{cite news|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/11/25/michigans-zak-zinter-to-have-surgery-after-gruesome-leg-injury-vs-ohio-state/71706797007/ |title=Michigan's Zak Zinter has surgery after being carted off with gruesome leg injury |newspaper=The Detroit News |first=Angelique S. |last=Chengelis Skiver |date=November 26, 2023 |access-date=March 10, 2026}}</ref> On the first play after Zinter's injury, Corum ran 22 yards for a touchdown and held up the numbers six and five as a tribute to Zinter who wears jersey number 65 for the Wolverines. Michigan led, 24–17, at the end of the third quarter.<ref name=OSUPP/><ref name=DFPOS/>
+
+After forcing Ohio State to punt, Michigan drove 44 yards, including a 34-yard pass from [[Donovan Edwards]] to [[Colston Loveland]], and ending with a 38-yard field goal by James Turner to give them a 10-point lead. Ohio State responded with a 65-yard touchdown drive, including  a 28-yard pass from McCord to [[Julian Fleming]] and culminating with a 14-yard touchdown pass from McCord to [[Marvin Harrison Jr.]] with 8 minutes left. Michigan responded with a time-consuming, seven-minute, 13-play drive that ended with a 34-yard field goal – Turner's third of the game. Ohio State's final drive ended with Michigan [[defensive back]] [[Rod Moore]] intercepting a McCord pass.<ref name=OSUPP>{{cite web|url=https://www.espn.com/college-football/playbyplay/_/gameId/401520434 |title=Michigan Ohio State Play by Play |publisher=ESPN |work=ESPN.com |date=November 25, 2023 |access-date=March 10, 2026}}</ref><ref name=DFPOS>{{cite news|title=Recap: Michigan beats Ohio State for third straight season, 30-24|author=Dana Wakiji|newspaper=The Detroit News|date=November 25, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/11/25/live-updates-michigan-wolverines-vs-ohio-state-buckeyes-football-game/71655888007/}}</ref>
+
+[[Sherrone Moore]] served as Michigan's acting head coach as [[Jim Harbaugh]] served the third and final game of a suspension imposed by Big Ten commissioner [[Tony Petitti]]. In his postgame interview with Jenny Taft, Moore said: "Coach Harbaugh, we got your back, baby. We love you. That was for you, baby."<ref name=DFPOS/>
+
+With two rushing touchdowns, [[Blake Corum]] celebrated his 23rd birthday and set a new Michigan single-season record with 22 rushing touchdowns.<ref>{{cite news|title=Blake Corum sets Michigan football single-season touchdown record vs. Ohio State|author=Tony Garcia|newspaper=Detroit Free Press|date=November 25, 2023|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2023/11/25/michigan-football-blake-corum-touchdown-record-ohio-state/71702161007/}}</ref> Corum is the only player in the FBS to score in each game of the 2023 season.<ref>{{cite news|url=https://mgoblue.com/news/2023/11/25/football-postgame-notes-michigan-vs-ohio-state |title=Postgame Notes: #3 Michigan 30, #2 Ohio State 24 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 10, 2026 |date=November 25, 2023}}</ref>
+
+[[J. J. McCarthy]] completed 16 of 20 passes for 148 yards and a touchdown. For Ohio State, [[Kyle McCord (American football)|Kyle McCord]] completed 18 of 30 for 271 yards, two touchdowns and two interceptions. The receivers were led by  Ohio State's [[Marvin Harrison Jr.]] who caught five passes for 118 yards and a touchdown. [[Colston Loveland]] was Michigan's leading receiver with five catches for 88 yards.
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Ohio State Buckeyes
+| VisitorDisplay = OSU
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| HomeAltColors = 
+| VisFirsts      = 22
+| VisPlaysYds    = 58–378
+| VisRushing     = 28–107
+| VisPassYds     = 271
+| VisPassing     = 18–30–2
+| VisTOP         = 26:32
+| HomeFirsts     = 18
+| HomePlaysYds   = 60–338
+| HomeRushing    = 39–156
+| HomePassYds    = 182
+| HomePassing    = 17–21–0
+| HomeTOP        = 33:28
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Ohio State Buckeyes
+| VisitorDisplay     = Ohio State
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| HomeAltColors = 
+| VisPasser          = [[Kyle McCord (American football)|Kyle McCord]]
+| VisPassStats       = 18/30, 271 yards, 2 TD, 2 INT
+| VisRusher          = [[TreVeyon Henderson]]
+| VisRushStats       = 19 carries, 60 yards, 1 TD
+| VisReceiver        = [[Marvin Harrison Jr.]]
+| VisReceivingStats  = 5 receptions, 118 yards, 1 TD
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 16/20, 148 yards, 1 TD
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 22 carries, 88 yards, 2 TD
+| HomeReceiver       = [[Colston Loveland]]
+| HomeReceivingStats = 5 receptions, 88 yards
+}}
+{{clear}}
+
+===Vs. Iowa—Big Ten Championship Game===
+{{main|2023 Big Ten Football Championship Game}}
+{{see also|2023 Iowa Hawkeyes football team}}
+{{AFB game box start
+| Title = '''Michigan vs. Iowa <br /> ([[Big Ten Championship Game]])'''
+| Visitor = '''No. 2 Wolverines'''
+| Host = No. 16 Hawkeyes
+| V1 = 10 | V2 = 0 | V3 = 10 | V4 = 6
+| H1 = 0 | H2 = 0 | H3 = 0 | H4 = 0
+| Date = December 2
+| Location = [[Lucas Oil Stadium]] <br /> [[Indianapolis|Indianapolis, IN]]
+| TimeZone = EDT
+| StartTime = 8:17 p.m.
+| ElapsedTime = 3:17
+| Attendance = 67,842
+| Weather = Indoors
+| Referee = Jeff Servinski
+| TVAnnouncers = Gus Johnson, Joel Klatt, and Jenny Taft
+|TVStation= [[Fox College Football|Fox]]
+}}
+*'''Sources:'''<ref name=IOWA>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/iowa/boxscore/26469 |title=Boxscore: #2 Michigan 26, #16 Iowa 0 |publisher=CBS Interactive |work=MGoBlue.com |date=December 2, 2023 |access-date=March 10, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=6:01|Team=MICH|Event=[[James Turner (American football)|James Turner]] 35-yard field goal|Score=MICH 3–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=1:07|Team=MICH|Event=[[Blake Corum]] 2-yard run (James Turner kick)|Score=MICH 10–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=9:09|Team=MICH|Event=Blake Corum 6-yard run (James Turner kick)|Score=MICH 17–0}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=0:22|Team=MICH|Event=James Turner 46-yard field goal|Score=MICH 20–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=9:14|Team=MICH|Event=James Turner 36-yard field goal|Score=MICH 23–0}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=3:38|Team=MICH|Event=James Turner 50-yard field goal|Score=MICH 26–0|LastEntry=yes}}
+{{AFB game box end}}
+On December 2, Michigan defeated [[2023 Iowa Hawkeyes football team|Iowa]], 26–0, in the Big Ten Football Championship Game at [[Lucas Oil Stadium]] in [[Indianapolis]]. It was Michigan's third consecutive victory in the conference championship game.<ref>{{cite web|url=https://bigten.org/news/2023/11/25/michigan-earns-big-ten-football-championship-game-berth.aspx|archive-url=https://web.archive.org/web/20231125211531/https://bigten.org/news/2023/11/25/michigan-earns-big-ten-football-championship-game-berth.aspx|url-status=dead|archive-date=November 25, 2023|title=Michigan Earns Big Ten Football Championship Game Berth|publisher=Big Ten Conference|work=BigTen.org|access-date=November 25, 2023|date=November 25, 2023}}</ref><ref>{{cite news|url=https://mgoblue.com/news/2023/12/2/football-sainristil-leads-stifling-defense-asu-m-blanks-iowa-to-win-third-straight_-b1g-title |title=Sainristil Leads Stifling Defense as U-M Blanks Iowa to Win Third Straight B1G Title |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 10, 2026 |date=December 2, 2023}}</ref>
+
+After holding Iowa to a three-and-out on the opening drive, Michigan drove 52 yards and took the lead on a 35-yard field goal by [[James Turner (American football)|James Turner]]. After Iowa was stopped on its second possession, [[Semaj Morgan]] returned [[Tory Taylor]]'s punt 82 yards to the Iowa five-yard line. Michigan scored on a two-yard touchdown run by [[Blake Corum]] and led, 10–0, at the end of the first quarter.<ref name=IowaPP>{{cite web|title=Michigan Iowa Play-by-Play|work=ESPN.com|access-date=March 10, 2026|url=https://www.espn.com/college-football/playbyplay/_/gameId/401539480}}</ref><ref name=IowaDN>{{cite news|title=Live updates: Michigan pitches shutout, beats Iowa 26-0 for third-straight Big Ten Title|author=Alexander Faber|newspaper=The Detroit News|date=December 2, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/12/02/live-updates-michigan-football-vs-iowa-big-ten-championship-game/71714269007/}}</ref>
+
+The defenses took hold of the game in the second quarter, as the teams punted seven times with no points being scored. Michigan led, 10–0, at halftime.<ref name=IowaPP/>
+
+In the third quarter, Michigan's defense continued to stymie Iowa's offense. [[Mike Sainristil]] forced a fumble by Iowa quarterback [[Deacon Hill (American football)|Deacon Hill]], recovered by [[Josh Wallace]] at Iowa's 12-yard line. The play was initially ruled an incomplete pass, but after review it was determined that Hill's arm had not begun its forward motion when the ball came loose. Iowa offensive coordinator [[Brian Ferentz]] was penalized for unsportsmanlike conduct for his protest of call, resulting in the ball being spotted at Iowa's six-yard line. On the next play after the penalty, Corum scored on a six-yard run for his 55th career touchdown, tying [[Anthony Thomas (American football)|Anthony Thomas]] for Michigan's modern-era<ref>[[Willie Heston]] scored at least 72 touchdowns between 1901 and 1904.</ref> record for rushing touchdowns. After Iowa failed to convert on a fourth down, Turner kicked a 46-yard field goal, and Michigan led, 20–0, at the end of the third quarter.<ref name=IowaPP/><ref name=IowaDN/>
+
+Early in the fourth quarter, [[Braiden McGregor]] forced another fumble by Deacon Hill with [[Kenneth Grant (American football)|Kenneth Grant]] recovering the ball at Iowa's 15-yard line. Michigan settled for a 36-yard field goal by Turner. Later in the quarter, Michigan again stopped Iowa on fourth down, and Turner kicked his fourth field goal of the game, a 50-yarder, with 3:38 remaining. Turner's 50-yard field goal was the longest in [[Big Ten Football Championship Game|Big Ten Championship game]] history. Michigan won by a final score of 26–0.<ref name=IowaPP/><ref name=IowaDN/>
+
+The game was dominated by strong defensive play. Iowa was limited to 155 yards of [[total offense]] (35 rushing and 120 passing). Michigan's defense had four fourth-down stops and forced and recovered three fumbles. Iowa's defense also played well, holding Michigan to a season-low 213 yards of total offense (66 rushing and 147 passing).<ref>{{cite web|title=Michigan Iowa Team Stats|work=ESPN.com|access-date=March 10, 2026|url=https://www.espn.com/college-football/matchup/_/gameId/401539480}}</ref> Michigan defensive back [[Mike Sainristil]] was named the game's most valuable payer.<ref>{{cite news|title=Sainristil sets the tone for Michigan's Big Ten three-peat|author=Angelique S. Chengelis|newspaper=The Detroit News|date=December 3, 2023|url=https://www.detroitnews.com/story/sports/college/university-michigan/2023/12/03/mike-sainristil-sets-the-tone-for-michigan-wolverines-big-ten-three-peat/71790511007/}}</ref>
+
+With 16 carries for 52 yards, running back Blake Corum passed 1,000-yards on the season. He became the first player with back-to-back 1,000-yard rushing seasons since [[Denard Robinson]]. Semaj Morgan's 87-yard punt return was the longest in Big Ten Championship game history, and the third-longest in modern-era program history. [[Mike Sainristil]] was named tournament MVP after he forced two fumbles and a sack in the game.<ref>{{cite news|url=https://mgoblue.com/news/2023/12/2/football-postgame-notes-michigan-vs-iowa |title=Postgame Notes: #2 Michigan 26, #18 Iowa 0 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 10, 2026 |date=December 2, 2023}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Michigan Wolverines
+| VisitorDisplay = UM
+| Home           = Iowa Hawkeyes
+| HomeDisplay    = IOWA
+| VisFirsts      = 12
+| VisPlaysYds    = 64–213
+| VisRushing     = 34–66
+| VisPassYds     = 147
+| VisPassing     = 22–30–0
+| VisTOP         = 36:32
+| HomeFirsts     = 7
+| HomePlaysYds   = 56–155
+| HomeRushing    = 24–35
+| HomePassYds    = 120
+| HomePassing    = 18–32–0
+| HomeTOP        = 23:28
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Michigan Wolverines
+| VisitorDisplay     = Michigan
+| Home               = Iowa Hawkeyes
+| HomeDisplay        = Iowa
+| VisPasser          = [[J. J. McCarthy]]
+| VisPassStats       = 22/30, 147 yards
+| VisRusher          = [[Blake Corum]]
+| VisRushStats       = 16 carries, 52 yards, 2 TD
+| VisReceiver        = [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]
+| VisReceivingStats  = 9 receptions, 64 yards
+| HomePasser         = [[Deacon Hill (American football)|Deacon Hill]]
+| HomePassStats      = 18/32, 120 yards
+| HomeRusher         = Leshon Williams 
+| HomeRushStats      = 9 carries, 25 yards
+| HomeReceiver       = Addison Ostrenga 
+| HomeReceivingStats = 7 receptions, 50 yards
+}}
+{{clear}}
+
+===Vs. Alabama—Rose Bowl (CFP Semifinal)===
+{{main|2024 Rose Bowl}}
+{{see also|2023 Alabama Crimson Tide football team}}
+{{AFB game box start
+| Title = '''No. 4 Alabama vs. No. 1 Michigan<br /> ([[2024 Rose Bowl|Rose Bowl–CFP Semifinal]])'''
+| Visitor = No. 4 Crimson Tide
+| Host = '''No. 1 Wolverines'''
+| V1 = 7 | V2 = 3 | V3 = 0 | V4 = 10 | VOT = 0
+| H1 = 7 | H2 = 6 | H3 = 0 | H4 = 7 | HOT=  7
+| Date = Monday, January 1
+| Location = [[Rose Bowl (stadium)|Rose Bowl]] <br /> [[Pasadena, California|Pasadena, CA]]
+| TimeZone = PST
+| StartTime = 2:11 p.m.
+| ElapsedTime = 3:32
+| Attendance = 96,371
+| Weather = {{convert|64|F|C}}, sunny, S {{convert|2|mph|km/h}}
+| Referee = Michael Vandervelde
+|TVAnnouncers=[[Chris Fowler]], [[Kirk Herbstreit]], [[Holly Rowe]], and [[Laura Rutledge]]
+|TVStation= [[ESPN College Football|ESPN]]
+}}
+*'''Sources:'''<ref name=ALA>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/alabama/boxscore/27199 |title=Boxscore: #1 Michigan 27, #4 Alabama 20 (OT) |publisher=CBS Interactive |work=MGoBlue.com |date=January 1, 2024 |access-date=March 10, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=9:41|Team=ALA|Event=[[Jase McClellan]] 34-yard run ([[Will Reichard]] kick)|Score=ALA 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=4:23|Team=MICH|Event=[[Blake Corum]] 8-yard pass from [[J. J. McCarthy]] ([[James Turner (American football)|James Turner]] kick)|Score=Tied 7–7}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=3:49|Team=MICH|Event=[[Tyler Morris]] 38-yard pass from J. J. McCarthy (kick missed)|Score=MICH 13–7}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:07|Team=ALA|Event=Will Reichard 50-yard field goal|Score=MICH 13–10}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=14:30|Team=ALA|Event=Jase McClellan 3-yard run (Will Reichard kick)|Score=ALA 17–13}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=4:41|Team=ALA|Event=Will Reichard 52-yard field goal|Score=ALA 20–13}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=1:34|Team=MICH|Event=[[Roman Wilson]] 4-yard pass from J. J. McCarthy (James Turner kick)|Score=Tied 20–20}}
+    {{AFB Game Box Scoring Entry|Quarter=OT|Time=0:00|Team=MICH|Event=Blake Corum 17-yard run (James Turner kick)|Score=MICH 27–20|LastEntry=yes}}
+{{AFB game box end}}
+In the final [[2023 NCAA Division I FBS football rankings#CFP rankings|College Football Playoff rankings]] of the year announced on December 3, Michigan (13–0) was ranked No. 1, earning their third consecutive playoff bid and a spot in the semifinal game which was played at the [[2024 Rose Bowl]] against No. 4 [[2023 Alabama Crimson Tide football team|Alabama]] (12–1).<ref>{{cite news|url=https://mgoblue.com/news/2023/12/3/football-no-1-michigan-to-face-alabama-in-college-football-playoff-at-2024-rose-bowl |title=No. 1 Michigan to Face No. 4 Alabama in College Football Playoff at 2024 Rose Bowl |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 10, 2026 |date=December 3, 2023}}</ref>
+
+Michigan defeated Alabama 27–20 in overtime. Alabama opened the scoring in the first quarter via a 34-yard touchdown run from [[Jase McClellan]]. Michigan responded with an eight-yard touchdown pass from [[J. J. McCarthy]] to [[Blake Corum]] to tie the game. Michigan took their first lead of the game late in the second quarter via a 38-yard touchdown pass from McCarthy to [[Tyler Morris]]. Alabama scored the final points of the half via a 50-yard field goal by [[Will Reichard]]. Michigan led, 13–10, at halftime. After a scoreless third quarter, Alabama scored ten points in the fourth quarter via a three-yard touchdown run from McClellan and a 52-yard field goal by Reichard to regain the lead. This marked the first time Michigan trailed in a second half all season. Michigan scored the final points of the quarter via a four-yard touchdown pass from McCarthy to [[Roman Wilson]] to tie the game and force overtime. Michigan scored in overtime via a 17-yard touchdown run from Corum.<ref>{{cite news|url=https://mgoblue.com/news/2024/1/1/football-wolverines-topple-tide-in-ot-at-rose-bowl-to-secure-national-title-game-bid |title=Wolverines Topple Tide in OT at Rose Bowl to Secure National Title Game Bid |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 10, 2026 |date=January 1, 2024}}</ref> The Michigan defense was then able to pick up a 4th-down stop to win the game and send them to the national championship.
+
+With the win, Michigan set a single-season program record of 14 victories.<ref>{{cite web |last=Hutchinson |first=Derick |date=2024-01-02 |title=Michigan beats Alabama in OT thriller, advancing to national title game |url=https://www.clickondetroit.com/all-about-ann-arbor/2024/01/02/michigan-beats-alabama-in-ot-thriller-advancing-to-national-title-game/ |access-date=March 10, 2026 |website=WDIV |language=en}}</ref> With his 17-yard rushing touchdown in overtime, [[Blake Corum]] passed [[Anthony Thomas (American football)|Anthony Thomas]] as Michigan's career rushing touchdowns leader. Michigan's defense recorded five sacks in the first half alone, setting an all-time College Football Playoff record for sacks in a half.<ref>{{cite news|url=https://mgoblue.com/news/2024/1/1/football-postgame-notes-michigan-vs-alabama |title=Postgame Notes: #1 Michigan 27, #4 Alabama 20 (OT) |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 11, 2026 |date=January 1, 2024}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Alabama Crimson Tide
+| VisitorDisplay = ALA
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| VisFirsts      = 17
+| VisPlaysYds    = 66–288
+| VisRushing     = 43–172
+| VisPassYds     = 116
+| VisPassing     = 16–23–0
+| VisTOP         = 32:19 
+| HomeFirsts     = 15
+| HomePlaysYds   = 59–351
+| HomeRushing    = 32–130
+| HomePassYds    = 221
+| HomePassing    = 17–27–0
+| HomeTOP        = 27:41
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Alabama Crimson Tide
+| VisitorDisplay     = Alabama
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| VisPasser          = [[Jalen Milroe]]
+| VisPassStats       = 16/23, 116 yards 
+| VisRusher          = [[Jase McClellan]]
+| VisRushStats       = 14 carries, 87 yards, 2 TD
+| VisReceiver        = [[Isaiah Bond]]
+| VisReceivingStats  = 4 receptions, 47 yards 
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 17/27, 221 yards, 3 TD
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 19 carries, 83 yards, 1 TD
+| HomeReceiver       = [[Roman Wilson]]
+| HomeReceivingStats = 4 receptions, 73 yards, 1 TD
+}}
+{{clear}}
+
+===Vs. Washington—CFP National Championship===
+{{main|2024 College Football Playoff National Championship}}
+{{see also|2023 Washington Huskies football team}}
+{{AFB game box start
+| Title = '''No. 2 Washington vs. No. 1 Michigan<br /> ([[2024 College Football Playoff National Championship|CFP National Championship]])'''
+| Visitor = No. 2 Huskies
+| Host = '''No. 1 Wolverines'''
+| V1 = 3 | V2 = 7 | V3 = 3 | V4 = 0
+| H1 = 14 | H2 = 3 | H3 = 3 | H4 = 14
+| Date = Monday, January 8
+| Location = [[NRG Stadium]] <br /> [[Houston, Texas|Houston, TX]]
+| TimeZone = CST
+| StartTime = 6:46 p.m.
+| ElapsedTime = 3:24
+| Attendance = 72,808
+| Weather = Indoors
+| Referee = Marcus Woods
+|TVAnnouncers=Chris Fowler, Kirk Herbstreit, Holly Rowe, and [[Molly McGrath]]
+|TVStation= [[ESPN College Football|ESPN]]
+}}
+*'''Sources:'''<ref name=WASH>{{cite news|url=https://mgoblue.com/sports/football/stats/2023/washington/boxscore/27216 |title=Boxscore: #1 Michigan 34, #2 Washington 13 |publisher=CBS Interactive |work=MGoBlue.com |date=January 8, 2024 |access-date=March 11, 2026}}</ref>
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter=1|Time=10:14|Team=MICH|Event=[[Donovan Edwards]] 41-yard run ([[James Turner (American football)|James Turner]] kick)|Score=MICH 7–0}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=3:56|Team=WASH|Event=Grady Gross 25-yard field goal|Score=MICH 7–3}}
+    {{AFB Game Box Scoring Entry|Quarter=1|Time=2:23|Team=MICH|Event=Donovan Edwards 46-yard run (James Turner kick)|Score=MICH 14–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=13:28|Team=MICH|Event=James Turner 31-yard field goal|Score=MICH 17–3}}
+    {{AFB Game Box Scoring Entry|Quarter=2|Time=0:42|Team=WASH|Event=[[Jalen McMillan]] 3-yard pass from [[Michael Penix Jr.]] (Grady Gross kick)|Score=MICH 17–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=11:55|Team=MICH|Event=James Turner 38-yard field goal|Score=MICH 20–10}}
+    {{AFB Game Box Scoring Entry|Quarter=3|Time=8:58|Team=WASH|Event=Grady Gross 45-yard field goal|Score=MICH 20–13}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=7:09|Team=MICH|Event=[[Blake Corum]] 12-yard run (James Turner kick)|Score=MICH 27–13}}
+    {{AFB Game Box Scoring Entry|Quarter=4|Time=3:37|Team=MICH|Event=Blake Corum 1-yard run (James Turner kick)|Score=MICH 34–13|LastEntry=yes}}
+{{AFB game box end}}
+No. 1 Michigan (14–0) faced No. 2 Washington (14–0) in the [[2024 College Football Playoff National Championship|2024 CFP National Championship]]. Both teams made their first appearance in the championship game in the [[College Football Playoff|CFP]] era.<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/39224218/first-look-college-football-playoff-national-championship-michigan-washington |title=CFP National Championship first look: Michigan vs. Washington |website=[[ESPN.com]] |first=Heather |last=Dinich |date=January 2, 2024 |access-date=March 11, 2026}}</ref><ref>{{cite web|url=https://www.mlive.com/wolverines/2024/01/michigan-to-face-washington-in-college-football-playoff-national-championship.html |title=Michigan to face Washington in College Football Playoff national championship |website=[[MLive.com]] |first=Andrew |last=Kahn |date=January 2, 2024 |access-date=March 11, 2026}}</ref> This was the third all-time meeting between 14–0 teams in the CFP National Championship following [[2018 Clemson Tigers football team|Clemson]] and [[2018 Alabama Crimson Tide football team|Alabama]] in [[2019 College Football Playoff National Championship|2019]] and [[2019 Clemson Tigers football team|Clemson]] and [[2019 LSU Tigers football team|LSU]] in [[2020 College Football Playoff National Championship|2020]].<ref>{{cite web|url=https://www.usatoday.com/story/sports/ncaaf/2024/01/02/cfp-championship-game-matches-penix-s-prolific-passing-against-michigan-s-best-in-nation-defense/72081284007/ |title=CFP championship game matches Penix's prolific passing against Michigan's best-in-nation defense |newspaper=[[USA Today]] |first=Eric |last=Olson |date=January 2, 2024 |access-date=January 2, 2024|archive-url=https://web.archive.org/web/20240102075126/https://www.usatoday.com/story/sports/ncaaf/2024/01/02/cfp-championship-game-matches-penix-s-prolific-passing-against-michigan-s-best-in-nation-defense/72081284007/|archive-date=January 2, 2024|url-status=dead}}</ref>
+
+Michigan defeated Washington 34–13. Michigan scored 14 points in the first quarter via two rushing touchdowns by [[Donovan Edwards]], from 41-yards, and 46-yards, respectively. Washington responded with a 25-yard field goal by Grady Gross. Edwards became the first player in CFP National Championship game history to run for two touchdowns of 40-plus yards. Michigan extended their lead in the second quarter via a 31-yard field goal by [[James Turner (American football)|James Turner]]. Washington scored the final points of the half via a three-yard touchdown pass from [[Michael Penix Jr.]] to [[Jalen McMillan]]. Michigan led, 17–10 at halftime. The teams exchanged field goals in the third quarter, first a 38-yard field goal by Turner for Michigan, aided by an interception from [[Will Johnson (cornerback)|Will Johnson]] on the first play from scrimmage in the second half, then a 45-yard field goal by Gross for Washington. Michigan scored 14 points in the fourth quarter via two rushing touchdowns by [[Blake Corum]], from 12-yards, and one-yard, respectively. In the fourth quarter, [[Mike Sainristil]] recorded his team-leading sixth interception of the season, returning it for a season-long 81 yards. It was the longest interception return in CFP National Championship game history.<ref>{{cite news|url=https://mgoblue.com/news/2024/1/8/football-mission-accomplished-u-m-takes-down-no-2-washington-to-capture-cfp-national-championship |title=Mission Accomplished: U-M takes Down No. 2 Washington to Capture CFP National Championship |publisher=CBS Interactive |work=MGoBlue.com |first1=Dave |last1=Ablauf |first2=Chad |last2=Shepard |access-date=March 11, 2026|date=January 8, 2024}}</ref>
+
+With the win, Michigan set a single-season program record of 15 victories. Michigan finished as undefeated College Football Playoff champions, and won their 12th national title in program history, and first since the [[1997 Michigan Wolverines football team|1997 season]]. Michigan's offense finished with 303 total rushing yards, a season-high and a CFP National Championship game high.<ref>{{cite news|url=https://mgoblue.com/news/2024/1/8/football-postgame-notes-michigan-vs-washington |title=Postgame Notes: #1 Michigan 34, #2 Washington 13 |publisher=CBS Interactive |work=MGoBlue.com |access-date=March 11, 2026|date=January 8, 2024}}</ref>
+
+{{AmFootballGameStatistics
+| Float          = left
+| Visitor        = Washington Huskies
+| VisitorDisplay = UW
+| Home           = Michigan Wolverines
+| HomeDisplay    = UM
+| VisFirsts      = 17
+| VisPlaysYds    = 71–301
+| VisRushing     = 20–46
+| VisPassYds     = 255
+| VisPassing     = 27–51–2
+| VisTOP         = 30:44
+| HomeFirsts     = 16
+| HomePlaysYds   = 57–443
+| HomeRushing    = 38–303
+| HomePassYds    = 140
+| HomePassing    = 10–19–0
+| HomeTOP        = 29:16
+}}
+{{AmFootballGameTopPlayers
+| Float              = right
+| Visitor            = Washington Huskies
+| VisitorDisplay     = Washington
+| Home               = Michigan Wolverines
+| HomeDisplay        = Michigan
+| VisPasser          = [[Michael Penix Jr.]]
+| VisPassStats       = 27/51, 255 yards, 1 TD, 2 INT
+| VisRusher          = [[Dillon Johnson]]
+| VisRushStats       = 11 carries, 33 yards
+| VisReceiver        = [[Rome Odunze]]
+| VisReceivingStats  = 5 receptions, 87 yards 
+| HomePasser         = [[J. J. McCarthy]]
+| HomePassStats      = 10/18, 140 yards
+| HomeRusher         = [[Blake Corum]]
+| HomeRushStats      = 21 carries, 134 yards, 2 TD
+| HomeReceiver       = [[Colston Loveland]]
+| HomeReceivingStats = 3 receptions, 64 yards
+}}
+{{clear}}
+
+==Personnel==
+===Roster===
+{{American football roster/Header|year=2023|team=Michigan Wolverines|teamcolors=y
+|offensive_players=
+{{American football roster/Player|num=0|first=Darrius|last=Clemons|pos=WR|class=So|link=y}}
+{{American football roster/Player|num=1|first=Roman|last=Wilson|pos=WR|class=Sr|link=y}}
+{{American football roster/Player|num=2|first=Blake|last=Corum|pos=RB|class=Sr|note=C|link=y}}
+{{American football roster/Player|num=3|first=Fredrick|last=Moore|pos=WR|class=Fr|link=y}}
+{{American football roster/Player|num=4|first=Jayden|last=Denegal|pos=QB|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=5|first=Karmello|last=English|pos=WR|class=Fr}}
+{{American football roster/Player|num=6|first=Cornelius|last=Johnson|pos=WR|class=Sr|rs=y|link=y|dab=Cornelius Johnson (wide receiver)}}
+{{American football roster/Player|num=7|first=Donovan|last=Edwards|pos=RB|class=Jr|link=y}}
+{{American football roster/Player|num=8|first=Tyler|last=Morris|pos=WR|class=So|link=y}}
+{{American football roster/Player|num=9|first=J. J.|last=McCarthy|pos=QB|class=Jr|link=y}}
+{{American football roster/Player|num=10|first=Alex|last=Orji|pos=QB|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=12|first=Kendrick|last=Bell|pos=WR|class=Fr}}
+{{American football roster/Player|num=13|first=Jack|last=Tuttle|pos=QB|class=Sr|rs=y|link=y|dab=Jack Tuttle (American football)}}
+{{American football roster/Player|num=14|first=Zack|last=Grusser|pos=WR|class=Fr}}
+{{American football roster/Player|num=15|first=Deakon|last=Tonielli|pos=TE|class=Fr}}
+{{American football roster/Player|num=16|first=Davis|last=Warren|pos=QB|class=So|rs=y|link=y}}
+{{American football roster/Player|num=17|first=Marlin|last=Klein|pos=TE|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=18|first=Colston|last=Loveland|pos=TE|class=So|link=y}}
+{{American football roster/Player|num=20|first=Kalel|last=Mullings|pos=RB|class=Sr|link=y}}
+{{American football roster/Player|num=22|first=Tavierre|last=Dunlap|pos=RB|class=So|rs=y}}
+{{American football roster/Player|num=23|first=C. J.|last=Stokes|pos=RB|class=So}}
+{{American football roster/Player|num=24|first=Cole|last=Cabana|pos=RB|class=Fr|link=y}}
+{{American football roster/Player|num=26|first=Jake|last=Thaw|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|num=27|first=Christian|last=Bartholomew|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|num=28|first=Benjamin|last=Hall|pos=RB|class=Fr}}
+{{American football roster/Player|num=30|first=Will|last=Rolapp|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|num=33|first=Noah|last=Stewart|pos=TE|class=Jr|rs=y}}
+{{American football roster/Player|num=34|first=Leon|last=Franklin|pos=RB|class=Sr|rs=y}}
+{{American football roster/Player|num=35|first=Logan|last=Forbes|pos=WR|class=Fr|rs=y}}
+{{American football roster/Player|num=37|first=Danny|last=Hughes|pos=RB|class=Sr|rs=y}}
+{{American football roster/Player|num=39|first=Joe|last=Taylor|pos=WR|class=So|rs=y}}
+{{American football roster/Player|num=40|first=Josh|last=Beetham|pos=TE|class=Jr|rs=y}}
+{{American football roster/Player|num=41|first=Bryson|last=Kuzdzal|pos=RB|class=Fr|link=y}}
+{{American football roster/Player|num=42|first=Jalen|last=Hoffman|pos=TE|class=Fr}}
+{{American football roster/Player|num=44|first=Max|last=Bredeson|pos=TE|class=So|rs=y|link=y}}
+{{American football roster/Player|num=45|first=Noah|last=Howes|pos=TE|class=So|rs=y}}
+{{American football roster/Player|num=49|first=Henry|last=Donohue|pos=RB|class=So|rs=y}}
+{{American football roster/Player|num=50|first=Amir|last=Herring|pos=OL|class=Fr}}
+{{American football roster/Player|num=51|first=Greg|last=Crippen|pos=OL|class=So|rs=y|link=y}}
+{{American football roster/Player|num=52|first=Karsen|last=Barnhart|pos=OL|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=53|first=Trente|last=Jones|pos=OL|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=55|first=Nathan|last=Efobi|pos=OL|class=Fr}}
+{{American football roster/Player|num=56|first=Dominick|last=Giudice|pos=OL|class=So|rs=y|link=y}}
+{{American football roster/Player|num=58|first=Giovanni|last=El-Hadi|pos=OL|class=So|rs=y|link=y}}
+{{American football roster/Player|num=60|first=Drake|last=Nugent|pos=C|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=62|first=Raheem|last=Anderson|pos=OL|class=So|rs=y}}
+{{American football roster/Player|num=65|first=Zak|last=Zinter|pos=OL|class=Sr|note=C|link=y}}
+{{American football roster/Player|num=71|first=Evan|last=Link|pos=OL|class=Fr|link=y}}
+{{American football roster/Player|num=72|first=Tristan|last=Bounds|pos=OL|class=So|rs=y}}
+{{American football roster/Player|num=73|first=LaDarius|last=Henderson|pos=OL|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=74|first=Reece|last=Atteberry|pos=OL|class=Jr|rs=y}}
+{{American football roster/Player|num=75|first=Andrew|last=Gentry|pos=OL|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=76|first=Connor|last=Jones|pos=OL|class=Fr|rs=y}}
+{{American football roster/Player|num=77|first=Trevor|last=Keegan|pos=OL|class=Sr|rs=y|note=C|link=y}}
+{{American football roster/Player|num=78|first=Myles|last=Hinton|pos=OL|class=Sr|link=y}}
+{{American football roster/Player|num=79|first=Jeffrey|last=Persi|pos=OL|class=Jr|rs=y}}
+{{American football roster/Player|num=80|first=Eamonn|last=Dennis|pos=WR|class=Jr|rs=y}}
+{{American football roster/Player|num=81|first=Peyton|last=O'Leary|pos=WR|class=So|rs=y}}
+{{American football roster/Player|num=82|first=Semaj|last=Morgan|pos=WR|class=Fr|link=y}}
+{{American football roster/Player|num=83|first=Zack|last=Marshall|pos=TE|class=Fr|link=y}}
+{{American football roster/Player|num=84|first=Dale|last=Chesson|pos=WR|class=Sr|rs=y}}
+{{American football roster/Player|num=85|first=Cristian|last=Dixon|pos=WR|class=So|rs=y}}
+{{American football roster/Player|num=86|first=Zach|last=Peterson|pos=WR|class=Sr|rs=y}}
+{{American football roster/Player|num=88|first=Matthew|last=Hibner|pos=TE|class=Jr|rs=y|link=y}}
+{{American football roster/Player|num=89|first=AJ|last=Barner|pos=TE|class=Sr|link=y}}
+|defensive_players=
+{{American football roster/Player|num=0|first=Mike|last=Sainristil|pos=DB|class=Sr|rs=y|note=C|link=y}}
+{{American football roster/Player|num=1|first=Amorion|last=Walker|pos=DB|class=So}}
+{{American football roster/Player|num=2|first=Will|last=Johnson|pos=DB|class=So|link=y|dab=Will Johnson (cornerback)}}
+{{American football roster/Player|num=3|first=Keon|last=Sabb|pos=DB|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=4|first=Micah|last=Pollard|pos=LB|class=So}}
+{{American football roster/Player|num=5|first=Josaiah|last=Stewart|pos=EDGE|class=Jr|link=y}}
+{{American football roster/Player|num=6|first=Brandyn|last=Hillman|pos=DB|class=Fr|link=y}}
+{{American football roster/Player|num=7|first=Makari|last=Paige|pos=DB|class=Sr|link=y}}
+{{American football roster/Player|num=8|first=Derrick|last=Moore|pos=EDGE|class=So|link=y|dab=Derrick Moore (defensive end)}}
+{{American football roster/Player|num=9|first=Rod|last=Moore|pos=DB|class=Jr|link=y}}
+{{American football roster/Player|num=10|first=Zeke|last=Berry|pos=DB|class=Fr|rs=y|link=y}}
+{{American football roster/Player|num=12|first=Josh|last=Wallace|pos=DB|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=13|first=DJ|last=Waller Jr.|pos=DB|class=Fr}}
+{{American football roster/Player|num=14|first=Kody|last=Jones|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=15|first=Ernest|last=Hausmann|pos=LB|class=So|link=y}}
+{{American football roster/Player|num=16|first=Semaj|last=Bridgeman|pos=LB|class=Fr}}
+{{American football roster/Player|num=17|first=Braiden|last=McGregor|pos=EDGE|class=Jr|rs=y|link=y}}
+{{American football roster/Player|num=18|first=Ja'Den|last=McBurrows|pos=DB|class=So|rs=y}}
+{{American football roster/Player|num=19|first=Jason|last=Hewlett|pos=LB|class=Fr}}
+{{American football roster/Player|num=20|first=Jyaire|last=Hill|pos=DB|class=Fr|link=y}}
+{{American football roster/Player|num=22|first=Cameron|last=Calhoun|pos=DB|class=Fr|link=y}}
+{{American football roster/Player|num=23|first=Michael|last=Barrett|pos=LB|class=Sr|note=C|rs=y|link=y|dab=Michael Barrett (American football)}}
+{{American football roster/Player|num=24|first=Myles|last=Pollard|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=25|first=Junior|last=Colson|pos=LB|class=Jr|link=y}}
+{{American football roster/Player|num=26|first=Rayshaun|last=Benny|pos=DL|class=So|rs=y|link=y}}
+{{American football roster/Player|num=27|first=Tyler|last=McLaurin|pos=EDGE|class=So|rs=y}}
+{{American football roster/Player|num=28|first=Quinten|last=Johnson|pos=DB|class=Sr|rs=y|link=y}}
+{{American football roster/Player|num=29|first=Joshua|last=Nichols|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=29|first=Joey|last=Velazquez|pos=LB|class=Sr|rs=y}}
+{{American football roster/Player|num=30|first=Jimmy|last=Rolder|pos=LB|class=So|link=y}}
+{{American football roster/Player|num=31|first=Nico|last=Andrighetto|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=32|first=Jaylen|last=Harrell|pos=EDGE|class=Jr|rs=y|link=y}}
+{{American football roster/Player|num=33|first=German|last=Green|pos=DB|class=Sr|rs=y}}
+{{American football roster/Player|num=34|first=Jaydon|last=Hood|pos=LB|class=So|rs=y}}
+{{American football roster/Player|num=35|first=Caden|last=Kolesar|pos=DB|class=Sr|rs=y}}
+{{American football roster/Player|num=36|first=Keshaun|last=Harris|pos=DB|class=Sr|rs=y}}
+{{American football roster/Player|num=37|first=Micah|last=Davis|pos=DB|class=Fr}}
+{{American football roster/Player|num=38|first=Bryce|last=Wilcox|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=39|first=Jack|last=MacKinnon|pos=LB|class=Fr}}
+{{American football roster/Player|num=40|first=Christian|last=Boivin|pos=LB|class=So|rs=y}}
+{{American football roster/Player|num=41|first=Joshua|last=Luther|pos=DB|class=Sr|rs=y}}
+{{American football roster/Player|num=42|first=TJ|last=Guy|pos=EDGE|class=So|rs=y|link=y}}
+{{American football roster/Player|num=43|first=Jesse|last=Madden|pos=DB|class=So|rs=y|link=y}}
+{{American football roster/Player|num=44|first=Hayden|last=Moore|pos=LB|class=Fr}}
+{{American football roster/Player|num=46|first=Brandon|last=Mann|pos=DB|class=Fr|rs=y}}
+{{American football roster/Player|num=50|first=Jerome|last=Nichols|pos=LB|class=Jr|rs=y}}
+{{American football roster/Player|num=51|first=Brooks|last=Bahr|pos=DL|class=Fr}}
+{{American football roster/Player|num=52|first=Kechaun|last=Bennett|pos=EDGE|class=So|rs=y}}
+{{American football roster/Player|num=53|first=Liam|last=Groulx|pos=LB|class=Fr}}
+{{American football roster/Player|num=54|first=Joel|last=Metzger|pos=LB|class=So|rs=y}}
+{{American football roster/Player|num=55|first=Mason|last=Graham|pos=DL|class=So|link=y}}
+{{American football roster/Player|num=57|first=Trevor|last=Andrews|pos=LB|class=So|rs=y}}
+{{American football roster/Player|num=58|first=Breeon|last=Ishmail|pos=EDGE|class=Fr}}
+{{American football roster/Player|num=70|first=Peter|last=Simmons|pos=DL|class=So|rs=y}}
+{{American football roster/Player|num=78|first=Kenneth|last=Grant|dab=Kenneth Grant (American football)|pos=DT|class=So|link=y}}
+{{American football roster/Player|num=89|first=Alessandro|last=Lorenzetti|pos=DL|class=Fr|rs=y}}
+{{American football roster/Player|num=90|first=Aymeric|last=Koumba|pos=EDGE|class=Fr}}
+{{American football roster/Player|num=91|first=Cameron|last=Brandt|pos=DL|class=Fr}}
+{{American football roster/Player|num=92|first=Ike|last=Iwunnah|pos=DL|class=So|rs=y}}
+{{American football roster/Player|num=93|first=Joey|last=Klunder|pos=EDGE|class=Fr|rs=y}}
+{{American football roster/Player|num=94|first=Kris|last=Jenkins|pos=DL|class=Jr|rs=y|note=C|link=y|dab=Kris Jenkins (American football, born 2001)}}
+{{American football roster/Player|num=95|first=Trey|last=Pierce|pos=DL|class=Fr|link=y}}
+{{American football roster/Player|num=96|first=Enow|last=Etta|pos=DL|class=Fr|link=y}}
+{{American football roster/Player|num=97|first=Chibi|last=Anwunah|pos=EDGE|class=So}}
+{{American football roster/Player|num=99|first=Cam|last=Goode|pos=DT|class=Sr|rs=y}}
+|special_teams_players=
+{{American football roster/Player|num=19|first=Tommy|last=Doman|pos=K|pos2=P|class=So|rs=y|link=y}}
+{{American football roster/Player|num=32|first=James|last=Turner|pos=K|class=Sr|rs=y|link=y|dab=James Turner (American football)}}
+{{American football roster/Player|num=45|first=Greg|last=Tarr|pos=LS|class=Jr|rs=y}}
+{{American football roster/Player|num=46|first=Evan|last=Boutorwick|pos=LS|class=Fr|rs=y}}
+{{American football roster/Player|num=49|first=William|last=Wagner|pos=LS|class=Sr|rs=y|link=y|dab=William Wagner (long snapper)}}
+{{American football roster/Player|num=64|first=James|last=Kavouklis|pos=LS|class=Fr|rs=y}}
+{{American football roster/Player|num=90|first=Hudson|last=Hollenbeck|pos=K|class=Fr|rs=y}}
+{{American football roster/Player|num=99|first=Adam|last=Samaha|pos=K|class=Fr}}
+}}
+{{American football roster/Footer|roster_url=http://mgoblue.com/sports/football/roster|access-date=March 11, 2026
+|head_coach=
+* [[Jim Harbaugh]] 
+|asst_coach=
+* [[Jack Harbaugh]] (assistant head coach)
+* [[Ben Herbert]] (associate head coach / strength and conditioning coach)
+* [[Sherrone Moore]] (offensive coordinator / offensive line)
+* [[Jesse Minter]] (defensive coordinator)
+* [[Steve Clinkscale]] (co-defensive coordinator / defensive backs / defensive pass game coordinator)
+* [[Jay Harbaugh]] (special teams coordinator / safeties)
+* [[Kirk Campbell]] (quarterbacks)
+* [[Mike Hart (American football)|Mike Hart]] (running backs / run game coordinator)
+* [[Ronald Bellamy|Ron Bellamy]] (wide receivers)
+* [[Grant Newsome]] (tight ends)
+* [[Mike Elston (American football coach)|Mike Elston]] (defensive line / recruiting coordinator)
+* [[Chris Partridge]] (linebackers; fired Nov. 7)
+
+<small>''' Support staff'''</small>
+* [[Bradford Banta]] (special teams analyst)
+* J.B. Brown (special teams analyst)
+* Jack Clark (offensive analyst)
+* Nick Gilbert (offensive analyst)
+* [[Bret Ingalls]] (senior offensive analyst)
+* [[Fred Jackson (American football coach)|Fred Jackson]] (senior offensive analyst / running backs)
+* [[Doug Mallory]] (defensive analyst)
+* [[Mike Mallory]] (special teams analyst)
+* [[Rick Minter]] (defensive analyst / interim linebackers)
+* [[Denard Robinson]] (assistant director of player personnel)
+* Josh Sinagoga (offensive analyst)
+<ref>{{cite web|url=https://touch-the-banner.com/2023-michigan-football-staff/|title=2023 Michigan Football Staff|publisher=Touch The Banner|date=February 17, 2023}}</ref>
+}}
+
+===Depth chart===
+{{CFB Team Depth Chart
+| OScheme       = Spread Option
+| DScheme       = 4-3
+| SpecialTeams  = Yes
+| KeyReserves   = No
+| 3Deep         = Yes
+| QB_Starter    = [[J. J. McCarthy]]
+| QB_Backup     = [[Alex Orji]]
+| QB_Third      = [[Jack Tuttle (American football)|Jack Tuttle]]
+| RB1_Starter   = [[Blake Corum]]
+| RB1_Backup    = [[Donovan Edwards]]
+| RB1_Third     = [[Kalel Mullings]]
+| WR1_Starter   = [[Roman Wilson]]
+| WR1_Backup    = [[Darrius Clemons]]
+| WR1_Third     = Kendrick Bell
+| WR2_Starter   = [[Cornelius Johnson (wide receiver)|Cornelius Johnson]]
+| WR2_Backup    = [[Fredrick Moore]]
+| WR2_Third     = Peyton O'Leary
+| WR3_Starter   = [[Tyler Morris]]
+| WR3_Backup    = [[Semaj Morgan]]
+| WR3_Third     = Karmello English
+| TE1_Starter   = [[Colston Loveland]]
+| TE1_Backup    = [[AJ Barner]]
+| TE1_Third     = [[Max Bredeson]]
+| LT_Starter    = [[LaDarius Henderson]]
+| LT_Backup     = [[Myles Hinton]]
+| LT_Third      = [[Evan Link]]
+| LG_Starter    = [[Trevor Keegan]]
+| LG_Backup     = [[Giovanni El-Hadi]]
+| LG_Third      = Nathan Efobi
+| C_Starter     = [[Drake Nugent]]
+| C_Backup      = [[Greg Crippen]]
+| C_Third       = Raheem Anderson
+| RG_Starter    = [[Zak Zinter]]
+| RG_Backup     = Jeffrey Persi
+| RG_Third      = [[Dominick Giudice]]
+| RT_Starter    = [[Karsen Barnhart]]
+| RT_Backup     = [[Trente Jones]]
+| RT_Third      = [[Andrew Gentry]]
+<!--Defense-->
+| WLB_Starter  = [[Junior Colson]]
+| ROLB_Backup   = [[Jimmy Rolder]]
+| ROLB_Third    = Jaydon Hood
+| WLB_SchoolName = MIKE
+| MLB_Starter  = [[Michael Barrett (American football)|Michael Barrett]]
+| MLB_Backup   = [[Ernest Hausmann]]
+| MLB_Third    = Jason Hewlett
+| MLB_SchoolName    = WILL
+| SLB_Starter  = [[Mike Sainristil]]
+| SLB_Backup   = Ja'Den McBurrows
+| SLB_Third    = [[Zeke Berry]]
+| SLB_SchoolName    = NICKEL
+| SS_Starter    = [[Makari Paige]]
+| SS_Backup     = [[Quinten Johnson]]
+| SS_Third      = [[Brandyn Hillman]]
+| FS_Starter    = [[Rod Moore]] 
+| FS_Backup     = [[Keon Sabb]]
+| FS_Third      = [[Zeke Berry]]
+| DB1_Starter   = [[Will Johnson (cornerback)|Will Johnson]]
+| DB1_Backup    = Ja'Den McBurrows
+| DB1_Third     = [[Jyaire Hill]]
+| DB2_Starter   = [[Josh Wallace]]
+| DB2_Backup    = D.J. Waller Jr.
+| DB2_Third     = Amorion Walker
+| RDE_Starter   = [[Braiden McGregor]]
+| RDE_Backup    = [[Derrick Moore (defensive end)|Derrick Moore]]
+| RDE_Third     = [[TJ Guy]]
+| RDT_Starter   = [[Mason Graham]]
+| RDT_Backup    = [[Kenneth Grant (American football)|Kenneth Grant]]
+| RDT_Third     = Cam Goode
+| LDT_Starter   = [[Kris Jenkins (American football, born 2001)|Kris Jenkins]]
+| LDT_Backup    = [[Rayshaun Benny]]
+| LDT_Third     = [[Trey Pierce]]
+| LDE_Starter   = [[Jaylen Harrell]]
+| LDE_Backup    = [[Josaiah Stewart]]
+| LDE_Third     = Cameron Brandt
+| PK_Starter    = [[James Turner (American football)|James Turner]]
+| P_Starter     = [[Tommy Doman]]
+| ColWidth      = 170
+| Autosize      = Yes
+| RowHeight     =
+| FontSize      = 100
+| Debug         = No
+}}
+
+===2023 recruiting class===
+{{Main|2023 college football recruiting class}}
+{{College Athlete Recruit Start|40=No|year=2023}}
+{{College Athlete Recruit Entry
+| recruit = Enow Etta
+| position = DL
+| hometown = [[Keller, Texas]]
+| highschool = [[Covenant Christian Academy (Colleyville, Texas)|Covenant Christian Academy]]
+| feet = 6
+| inches = 4
+| weight = 260
+| 40 = 
+| commitdate = July 13, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Cole Cabana]]
+| position = RB
+| hometown = [[Dexter, Michigan]]
+| highschool = [[Dexter High School (Michigan)|Dexter High School]]
+| feet = 6
+| inches = 0
+| weight = 180
+| 40 = 
+| commitdate = February 5, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Jyaire Hill]]
+| position = ATH
+| hometown = [[Kankakee, Illinois]]
+| highschool = [[Kankakee High School]]
+| feet = 6
+| inches = 1
+| weight = 170
+| 40 = 
+| commitdate = December 21, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = Karmello English
+| position = WR
+| hometown = [[Phenix City, Alabama]]
+| highschool = [[Central High School (Phenix City, Alabama)|Central High School]]
+| feet = 5
+| inches = 11
+| weight = 175
+| 40 = 
+| commitdate = December 21, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Brandyn Hillman]]
+| position = ATH
+| hometown = [[Portsmouth, Virginia]]
+| highschool = [[Churchland High School]]
+| feet = 6
+| inches = 1
+| weight = 191
+| 40 = 
+| commitdate = March 19, 2023
+| rivals stars = 3
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Evan Link]]
+| position = OT
+| hometown = [[Burke, Virginia]]
+| highschool = [[Gonzaga College High School]]
+| feet = 6
+| inches = 6
+| weight = 290
+| 40 = 
+| commitdate = August 1, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = Amir Herring
+| position = IOL
+| hometown = [[Southfield, Michigan]]
+| highschool = [[West Bloomfield High School]]
+| feet = 6
+| inches = 3
+| weight = 300
+| 40 = 
+| commitdate = July 7, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = Semaj Bridgeman
+| position = LB
+| hometown = [[Philadelphia, Pennsylvania]]
+| highschool = [[Imhotep Institute Charter High School]]
+| feet = 6
+| inches = 2
+| weight = 230
+| 40 = 
+| commitdate = July 1, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = Nathan Efobi
+| position = IOL
+| hometown = [[Cumming, Georgia]]
+| highschool = [[South Forsyth High School]]
+| feet = 6
+| inches = 3
+| weight = 282
+| 40 = 
+| commitdate = November 18, 2022
+| rivals stars = 3
+| 247 stars = 4
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Cameron Calhoun]]
+| position = CB
+| hometown = [[Cincinnati, Ohio]]
+| highschool = [[Winton Woods High School]]
+| feet = 6
+| inches = 0
+| weight = 170
+| 40 = 
+| commitdate = November 26, 2022
+| rivals stars = 4
+| 247 stars = 4
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Deakon Tonielli
+| position = TE
+| hometown = [[Oswego, Illinois]]
+| highschool = [[Oswego High School (Illinois)|Oswego High School]]
+| feet = 6
+| inches = 6
+| weight = 215
+| 40 = 
+| commitdate = June 19, 2022
+| rivals stars = 3
+| 247 stars = 4
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Cameron Brandt
+| position = DL
+| hometown = [[Chatsworth, California]]
+| highschool = [[Sierra Canyon School]]
+| feet = 6
+| inches = 4
+| weight = 260
+| 40 = 
+| commitdate = February 1, 2023
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 4     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Semaj Morgan]]
+| position = WR
+| hometown = [[West Bloomfield, Michigan]]
+| highschool = [[West Bloomfield High School]]
+| feet = 5
+| inches = 10
+| weight = 175
+| 40 = 
+| commitdate = December 1, 2021
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Fredrick Moore]]
+| position = WR
+| hometown = [[St. Louis, Missouri]]
+| highschool = [[Cardinal Ritter College Prep High School]]
+| feet = 6
+| inches = 0
+| weight = 175
+| 40 = 
+| commitdate = July 1, 2022
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Jason Hewlett
+| position = ATH
+| hometown = [[Youngstown, Ohio]]
+| highschool = [[Chaney High School]]
+| feet = 6
+| inches = 4
+| weight = 220
+| 40 = 
+| commitdate = November 28, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Zack Marshall]]
+| position = ATH
+| hometown = [[Solana Beach, California]]
+| highschool = [[Carlsbad High School (California)|Carlsbad High School]]
+| feet = 6
+| inches = 4
+| weight = 220
+| 40 = 
+| commitdate = August 13, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = [[Trey Pierce]]
+| position = DL
+| hometown = [[Evergreen Park, Illinois]]
+| highschool = [[Brother Rice High School (Chicago)|Brother Rice High School]]
+| feet = 6
+| inches = 3
+| weight = 290
+| 40 = 
+| commitdate = December 14, 2022
+| rivals stars = 4
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Brooks Bahr
+| position = DL
+| hometown = [[Lake Forest, Illinois]]
+| highschool = [[Loyola Academy]]
+| feet = 6
+| inches = 6
+| weight = 270
+| 40 = 
+| commitdate = March 15, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Benjamin Hall
+| position = RB
+| hometown = [[Acworth, Georgia]]
+| highschool = [[North Cobb High School]]
+| feet = 5
+| inches = 10
+| weight = 225
+| 40 = 
+| commitdate = March 29, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Aymeric Koumba
+| position = EDGE
+| hometown = [[Bordeaux, France]]
+| highschool = Lycée Alfred Kastler
+| feet = 6
+| inches = 4
+| weight = 230
+| 40 = 
+| commitdate = July 15, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Kendrick Bell
+| position = ATH
+| hometown = [[Kansas City, Missouri]]
+| highschool = [[Park Hill High School]]
+| feet = 6
+| inches = 3
+| weight = 180
+| 40 = 
+| commitdate = October 17, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Hayden Moore
+| position = LB
+| hometown = [[Parker, Colorado]]
+| highschool = [[Regis Jesuit High School]]
+| feet = 6
+| inches = 3
+| weight = 210
+| 40 = 
+| commitdate = December 19, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Breeon Ishmail
+| position = LB
+| hometown = [[Hamilton, Ohio]]
+| highschool = [[Princeton High School (Ohio)|Princeton High School]]
+| feet = 6
+| inches = 4
+| weight = 220
+| 40 = 
+| commitdate = November 25, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = D.J. Waller Jr.
+| position = CB
+| hometown = [[Struthers, Ohio]]
+| highschool = [[Chaney High School]]
+| feet = 6
+| inches = 3
+| weight = 195
+| 40 = 
+| commitdate = December 18, 2022
+| rivals stars = 3
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit Entry
+| recruit = Adam Samaha
+| position = K
+| hometown = [[Ypsilanti, Michigan]]
+| highschool = [[Huron High School (Ann Arbor, Michigan)|Huron High School]]
+| feet = 6
+| inches = 0
+| weight = 170
+| 40 = 
+| commitdate = November 25, 2021
+| rivals stars = 2
+| 247 stars = 3
+| espn stars = 3     
+}}
+{{College Athlete Recruit End
+| 40 = No
+| year = 2023
+| rivals ref title = 2023 Michigan football commitments
+| 247 ref title = 2023 Michigan football commitments
+| espn ref title = 2023 Michigan football commitments
+| 247 school = michigan
+| rivals school = michigan
+| espn schoolid = 
+| rivals overall = 17
+| 247 overall = 18
+| espn overall = 
+| accessdate = 
+}}
+
+===Incoming transfers===
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Michigan incoming transfers
+|-
+{{CollegeSecondaryHeader|team= Michigan Wolverines |Name|Pos.|Height|Weight|Year|Hometown|class7=unsortable|Previous team}}
+|-
+| [[AJ Barner]] || [[Tight end|TE]] || 6'6" || 250 || SR || [[Aurora, Ohio]] || [[Indiana Hoosiers football|Indiana]]
+|-
+| [[Ernest Hausmann]] || [[Linebacker|LB]] || 6'2" || 220 || SO || [[Columbus, Nebraska]] || [[Nebraska Cornhuskers football|Nebraska]]
+|-
+| [[LaDarius Henderson]] || [[Offensive line|OL]] || 6'4" || 270 || GS || [[Waxahachie, Texas]] || [[Arizona State Sun Devils football|Arizona State]]
+|-
+| [[Myles Hinton]] || [[Offensive line|OL]] || 6'6" || 308 || SR || [[John's Creek, Georgia]] || [[Stanford Cardinal football|Stanford]]
+|-
+| [[Drake Nugent]] || [[Center (American football)|C]] || 6'2" || 275 || GS || [[Lone Tree, Colorado]] || [[Stanford Cardinal football|Stanford]]
+|-
+| [[Josaiah Stewart]] || [[Edge rusher|EDGE]] || 6'2" || 235 || JR || [[Bronx, New York]] || [[Coastal Carolina Chanticleers football|Coastal Carolina]]
+|-
+| [[James Turner (American football)|James Turner]] || [[Placekicker|K]] || 6'1" || 200 || GS || [[Saline, Michigan]] || [[Louisville Cardinals football|Louisville]]
+|-
+| [[Jack Tuttle (American football)|Jack Tuttle]] || [[Quarterback|QB]] || 6'4" || 212 || GS || [[San Marcos, California]] || [[Indiana Hoosiers football|Indiana]]
+|-
+| [[Josh Wallace]] || [[Cornerback|CB]] || 6'0" || 190 || GS || [[Bowie, Maryland]] || [[UMass Minuteman football|UMass]]
+|}
+
+==Awards and honors==
+
+{| class="wikitable" style="text-align: center"
+|+ style="background: #002654; color: white" | All-American
+!style="background: #FFCB05; color: #00274C"| <span style="color:#000033;">Player</span>
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Associated Press|<span
+style="color:#000033;">''AP''</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#AFCA|<span style="color:#000033;">''AFCA''</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#FWAA|<span style="color:#000033;">''FWAA''</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Sporting News|<span style="color:#000033;">''TSN''</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#WCFF|<span style="color:#000033;">''WCFF''</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">ESPN</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">CBS</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">Athletic</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">USAT</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">SI</span>]]
+!style="background: #FFCB05; color: #00274C"| [[College Football All-America Team#Others|<span style="color:#000033;">FOX</span>]]
+!style="background: #FFCB05; color: #00274C"| <span style="color:#000033;">Designation</span>
+|- align="center"
+| [[Zak Zinter]] || 1 || 1 || 1 || 1 || 1 || 1 || 2 || 1 || 1 || 1 || 1 || Unanimous
+|- align="center"
+| [[Blake Corum]] || 3 || 1 || 2 || || 2 || ||  || || 2 || || 2 || 
+|- align="center"
+| [[Will Johnson (cornerback)|Will Johnson]] ||  || || ||  ||  ||  ||  || 2 || 2 || 1 || ||
+|- align="center"
+| [[Mike Sainristil]] || || || || 1 ||  || 1 || 2 || || || 2 || 1 ||
+|- align="center"
+| [[Mason Graham]] || || || || 2 || ||  ||  || || || || ||
+|- align="center"
+| [[Kris Jenkins Jr.]]|| 3 || 2 || 2 || || ||  ||  || || || || ||
+|- align="center"
+| colspan=13 style="{{CollegeSecondaryStyle|Michigan Wolverines|border=0|color=black}}" | <small>The NCAA recognizes a selection to all five of the AP, AFCA, FWAA, TSN and WCFF first teams for unanimous selections and three of five for consensus selections.</small>
+|}
+
+{{col-begin}}
+{{col-2}}
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Weekly awards
+|- align=center
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Award|Date awarded|class4=unsortable|Ref.}}
+|-
+| [[Josaiah Stewart]]
+| Co-Big Ten Defensive Player of the Week
+| October 2, 2023
+| <ref>{{cite web |url=https://bigten.org/news/2023/10/2/iowa-maryland-michigan-and-minnesota-earn-weekly-football-honors.aspx |archive-url=https://web.archive.org/web/20231008002020/https://bigten.org/news/2023/10/2/iowa-maryland-michigan-and-minnesota-earn-weekly-football-honors.aspx |url-status=dead |archive-date=October 8, 2023 |title=Big Ten Football Players of the Week |access-date=November 28, 2023 |date=October 2, 2023 |publisher=Big Ten Conference |work=BigTen.org}}</ref>
+|-
+| [[J. J. McCarthy]]
+| Big Ten Offensive Player of the Week
+| October 16, 2023
+| <ref>{{cite web |url=https://bigten.org/news/2023/10/16/illinois-iowa-michigan-and-penn-state-earn-weekly-football-honors.aspx|archive-url=https://web.archive.org/web/20231017053820/https://bigten.org/news/2023/10/16/illinois-iowa-michigan-and-penn-state-earn-weekly-football-honors.aspx|url-status=dead|archive-date=October 17, 2023|title=Big Ten Football Players of the Week |access-date=November 28, 2023 |date=October 16, 2023 |publisher=Big Ten Conference |work=BigTen.org }}</ref>
+|-
+| J. J. McCarthy
+| Big Ten Offensive Player of the Week
+| October 23, 2023
+| <ref>{{cite web |url=https://bigten.org/news/2023/10/23/michigan-minnesota-ohio-state-and-wisconsin-earn-weekly-football-honors.aspx |archive-url=https://web.archive.org/web/20231023173522/https://bigten.org/news/2023/10/23/michigan-minnesota-ohio-state-and-wisconsin-earn-weekly-football-honors.aspx |url-status=dead |archive-date=October 23, 2023 |title=Big Ten Football Players of the Week |access-date=November 28, 2023 |date=October 23, 2023 |publisher=Big Ten Conference |work=BigTen.org }}</ref>
+|-
+| [[Mike Sainristil]]
+| Big Ten Defensive Player of the Week
+| November 20, 2023
+| <ref>{{cite web |url=https://bigten.org/news/2023/11/20/iowa-michigan-and-michigan-state-earn-weekly-football-honors.aspx|archive-url=https://web.archive.org/web/20231120163750/https://bigten.org/news/2023/11/20/iowa-michigan-and-michigan-state-earn-weekly-football-honors.aspx|url-status=dead|archive-date=November 20, 2023|title=Big Ten Football Players of the Week |access-date=November 28, 2023 |date=November 20, 2023 |publisher=Big Ten Conference |work=BigTen.org}}</ref>
+|-
+| [[James Turner (American football)|James Turner]]
+| Big Ten Special Teams Player of the Week
+| November 27, 2023
+| <ref>{{cite web |url=https://bigten.org/news/2023/11/27/general-maryland-indiana-michigan-and-purdue-earn-weekly-football-honors.aspx |archive-url=https://web.archive.org/web/20231128053300/https://bigten.org/news/2023/11/27/general-maryland-indiana-michigan-and-purdue-earn-weekly-football-honors.aspx |url-status=dead |archive-date=November 28, 2023 |title=Big Ten Football Players of the Week |access-date=November 28, 2023 |date=November 27, 2023 |publisher=Big Ten Conference |work=BigTen.org}}</ref>
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Individual awards
+|- align=center
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Award|class3=unsortable|Ref.}}
+|-
+| [[Blake Corum]]
+| [[Ameche–Dayne Running Back of the Year]]
+| rowspan="2"| <ref name="big ten offense">{{cite web |title=Big Ten Announces Football All-Conference Teams for Offense and Select Individual Honors |url=https://bigten.org/fb/article/blt8acadf5989d5a317/ |website=[[Big Ten Conference]] |date=November 29, 2023|access-date=March 11, 2026}}</ref>
+|-
+| [[J. J. McCarthy]]
+| [[Griese–Brees Quarterback of the Year]]
+|-
+| [[Junior Colson]]
+| [[Lott Trophy|Lott IMPACT Trophy]]
+| <ref>{{cite web |title=Lott IMPACT® Trophy – 2023 Winner Michigan's Junior Colson |url=https://lottimpacttrophy.org/lott-impact-trophy/lott-impact-trophy-2023-winner-michigans-junior-colson/ |website=[[Lott Trophy]] |date=December 10, 2023|access-date=March 11, 2026}}</ref>
+|}
+
+{{col-3}}
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | All-Big Ten
+|- align=center
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Position|Coaches|Media}}
+|-
+| {{sortname|Blake|Corum}}
+| RB
+| 1
+| 1
+|-
+| {{sortname|Will|Johnson|Will Johnson (cornerback)}}
+| DB
+| 1
+| 1
+|-
+| {{sortname|J. J.|McCarthy}}
+| QB
+| 1
+| 1
+|-
+| {{sortname|Drake|Nugent}}
+| OL
+| 1
+| 1
+|-
+| {{sortname|Zak|Zinter}}
+| OL
+| 1
+| 1
+|-
+| {{sortname|LaDarius|Henderson}}
+| OL
+| 1
+| 2
+|-
+| {{sortname|Colston|Loveland}}
+| TE
+| 1
+| 2
+|-
+| {{sortname|Mason|Graham}}
+| DL
+| 1
+| 3
+|-
+| {{sortname|Mike|Sainristil}}
+| DB
+| 2
+| 1
+|-
+| {{sortname|Junior|Colson}}
+| LB
+| 2
+| 2
+|-
+| {{sortname|Kris|Jenkins Jr.}}
+| DL
+| 2
+| 2
+|-
+| {{sortname|Trevor|Keegan}}
+| OL
+| 2
+| 2
+|-
+| {{sortname|Roman|Wilson}}
+| WR
+| 2
+| 2
+|-
+| {{sortname|Karsen|Barnhart}}
+| OL
+| 2
+| 3
+|-
+| {{sortname|Kenneth|Grant|Kenneth Grant (American football)}}
+| DL
+| 2
+| 3
+|-
+| {{sortname|James|Turner|James Turner (American football)}}
+| K
+| 2
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Michael|Barrett|Michael Barrett (American football)}}
+| LB
+| 3
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Tommy|Doman}}
+| P
+| 3
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Rod|Moore}}
+| DB
+| 3
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|AJ|Barner}}
+| TE
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Jaylen|Harrell}}
+| DL
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Braiden|McGregor}}
+| DL
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Derrick|Moore|Derrick Moore (defensive end)}}
+| DL
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Semaj|Morgan}}
+| KR
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Josh|Wallace}}
+| DB
+| data-sort-value="4"| Hon.
+| data-sort-value="4"| Hon.
+|-
+| {{sortname|Makari|Paige}}
+| DB
+| data-sort-value="4"| Hon.
+| –
+|-
+| {{sortname|Josaiah|Stewart}}
+| DL
+| data-sort-value="4"| Hon.
+| –
+|-
+| {{sortname|Cornelius|Johnson|Cornelius Johnson (wide receiver)}}
+| WR
+| –
+| data-sort-value="4"| Hon.
+|- class="sortbottom"
+| colspan="4"  style="font-size:8pt; text-align:center;"|Hon. = Honorable mention. '''Reference:'''<ref>{{cite web|url=https://bigten.org/news/2023/11/27/big-ten-conference-announces-football-all-conference-teams-for-defense-special-teams-and-select-individual-honors.aspx|archive-url=https://web.archive.org/web/20231128232358/https://bigten.org/news/2023/11/27/big-ten-conference-announces-football-all-conference-teams-for-defense-special-teams-and-select-individual-honors.aspx|url-status=dead|archive-date=November 28, 2023|title=Big Ten Conference Unveils Football All-Conference Teams for Defense, Special Teams and Select Individual Honors|website=BigTen.org|publisher=Big Ten Conference|date=November 28, 2023|access-date=February 13, 2026}}</ref>
+|}
+{{col-end}}
+
+==Statistics==
+===Offensive statistics===
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Rushing
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|GP|Att|Net Yards|Yds/Att|TD|Long}}
+|-
+| [[Blake Corum]] || 15 || 258 || 1,245 || 4.8 || 27 || 59
+|-
+| [[Donovan Edwards]] || 15	|| 119 || 497 || 4.2 || 5 || 46
+|-
+| [[Kalel Mullings]] || 13 || 36 || 222|| 6.2 || 1 || 23
+|-
+| [[J. J. McCarthy]] || 15 || 64 || 202 || 3.2 || 3 || 22
+|-
+| [[Alex Orji]] || 6 || 15 || 86 || 5.7 || 1 || 20
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Passing
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|GP|Att|Comp|Comp %|Yds|TD|Int|Long}}
+|-
+| [[J. J. McCarthy]] || 15 || 332 || 240 || 72.3% || 2,991 || 22 || 4 || 54
+|-
+| [[Jack Tuttle (American football)|Jack Tuttle]] || 6 || 17 || 15 || 88.2% || 130 || 1 || 0 || 35
+|-
+| [[Jayden Denegal]] || 6 || 5 || 4 || 80.0% || 50 || 1 || 0 || 35
+|-
+| [[Donovan Edwards]] || 15 || 1 || 1 || 100.0% || 34 || 0 || 0 || 34
+|-
+| [[Davis Warren]] || 5 || 5 || 0 || 0.0% || 0 || 0 || 1 || 0
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Receiving
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|GP|Recp|Yds|Yds/Recp|Yds/GP|TD|Long}}
+|-
+| [[Roman Wilson]] || 15 || 48 || 789 || 16.4 || 52.6 || 12 || 47
+|-
+| [[Colston Loveland]] || 15 || 45 || 649 || 14.4 || 43.3 || 4 || 54
+|-
+| [[Cornelius Johnson (wide receiver)|Cornelius Johnson]] || 15 || 47 || 604 || 12.9 || 40.3 || 1 || 50
+|-
+| [[Donovan Edwards]] || 15 || 30 || 249 || 8.3 || 16.6 || 0 || 37
+|-
+| [[AJ Barner]] || 15 || 22 || 249 || 11.3 || 16.6 || 1 || 22
+|-
+| [[Semaj Morgan]] || 15 || 22 || 204 || 9.3 || 13.6 || 2 || 35
+|-
+| [[Tyler Morris]] || 15 || 13 || 197 || 15.2 || 13.1 || 1 || 38
+|-
+| [[Blake Corum]] || 15 || 16 || 117 || 7.3 || 7.8 || 1 || 27
+|-
+| [[Darrius Clemons]] || 11 || 3 || 33 || 11.0 || 3.0 || 0 || 19
+|-
+| [[Fredrick Moore]] || 13 || 4 || 32 || 8.0 || 2.5 || 0 || 10
+|-
+| [[Kalel Mullings]] || 13 || 2 || 32 || 16.0 || 2.5 || 0 || 19
+|-
+| [[Max Bredeson]] || 15 || 2 || 19 || 9.5 || 1.3 || 0 || 14
+|}
+
+===Defensive statistics===
+{| class="wikitable sortable" style="text-align: center"
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|GP|Solo|Asst|Tot|TFL|Sack|Int|PBU|QBH}}
+|-
+| [[Junior Colson]] || 15 || 44 || 51 || 95.0 || 2.0 || 0 || 0 || 2 || 2
+|-
+| [[Michael Barrett (American football)|Michael Barrett]] || 15 || 39 || 26 || 65.0 || 3.5 || 3 || 0 || 2 || 5
+|-
+| [[Ernest Hausmann]] || 15 || 16 || 30 || 46.0 || 2.0 || 0 || 0 || 0 || 0
+|-
+| [[Mike Sainristil]] || 15 || 26 || 18 || 44.0 || 4.0 || 1.0 || 6 || 6 || 3
+|-
+| [[Makari Paige]] || 14 || 17 || 24 || 41.0 || 0.0 || 0 || 0 || 2 || 1
+|-
+| [[Josaiah Stewart]] || 15 || 23 || 15 || 38.0 || 8.5 || 5.5 || 0 || 2 || 3
+|-
+| [[Rod Moore]]|| 12 || 21 || 17 || 38.0 || 1.0 || 0 || 2 || 3 || 0
+|-
+| [[Kris Jenkins Jr.]] || 15 || 17 || 20 || 37.0 || 4.5 || 2.5 || 1 || 0 || 3
+|-
+| [[Mason Graham]] || 13 || 23 || 13 || 36.0 || 7.5 || 3.0 || 0 || 1 || 3
+|-
+| [[Derrick Moore (defensive end)|Derrick Moore]] || 15 || 20 || 14 || 34.0 || 6.0 || 5.0 || 0 || 2 || 4
+|-
+| [[Josh Wallace]] || 15 || 22 || 11 || 33.0 || 2.0 || 0 || 0 || 4 || 0
+|-
+| [[Jaylen Harrell]] || 15 || 15 || 16 || 31.0 || 9.0 || 6.5 || 0 || 1 || 5
+|-
+| [[Kenneth Grant (American football)|Kenneth Grant]] || 15 || 16 || 13 || 29.0 || 5.0 || 3.5 || 1 || 5 || 6
+|-
+| [[Keon Sabb]] || 14 || 14 || 14 || 28.0 || 0.5 || 0.5 || 2 || 5 || 0
+|-
+| [[Will Johnson (cornerback)|Will Johnson]] || 12 || 20 || 7 || 27.0 || 1.0 || 0 || 4 || 4 || 0
+|-
+| [[Rayshaun Benny]] || 14 || 13 || 14 || 27.0 || 5.5 || 1.0 || 0 || 2 || 0
+|-
+| [[Braiden McGregor]] || 15 || 13 || 13 || 26.0 || 9.0 || 4.5 || 0 || 3 || 7
+|-
+| Cam Goode || 15 || 12 || 13 || 25.0 || 3.5 || 2.0 || 0 || 0 || 1
+|-
+| [[Quinten Johnson]] || 15 || 18 || 4 || 22.0 || 0.0 || 0 || 1 || 4 || 0
+|}
+
+===Special teams statistics===
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Kickoff returns
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Returns|Yds|Yds/Rtrn|TD|Long}}
+|-
+| [[Semaj Morgan]] || 12 || 186 || 15.5 || 0 || 28
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Punt returns
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Returns|Yds|Yds/Rtrn|TD|Long}}
+|-
+| Jake Thaw || 16 || 101 || 6.3 || 0 || 32
+|-
+| [[Semaj Morgan]] || 3 || 101 || 33.7 || 0 || 87
+|-
+| [[Tyler Morris]] || 9 || 88 || 9.8 || 0 || 30
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Punts
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|Punts|Yds|Yds/Punt|Long|50+|Inside 20|T'back}}
+|-
+| [[Tommy Doman]] || 53 || 2,346 || 44.3 || 71 || 12 || 18 || 4
+|}
+
+{| class="wikitable sortable" style="text-align: center"
+|+ style="{{CollegePrimaryStyle|Michigan Wolverines|color=white|border=no}}" | Field goals
+|-
+{{CollegeSecondaryHeader|team=Michigan Wolverines|Player|FGs|Att|Long|Blocked}}
+|-
+| [[James Turner (American football)|James Turner]] || 18 || 21 || 50 || 0
+|}
+
+==2024 NFL draft==
+Michigan had 13 players selected in the [[2024 NFL draft]], the most selections in the draft, and setting a program record.<ref>{{cite web|url=https://www.freep.com/story/sports/college/university-michigan/wolverines/2024/04/27/michigan-football-2024-nfl-draft-record-picks-school-alabama-texas-washington/73486565007/ |title=Michigan football finishes with most selections in 2024 NFL Draft, sets program record at 13 |newspaper=[[Detroit Free Press]] |first=John |last=Leuzzi |date=April 27, 2024 |access-date=March 11, 2026}}</ref>
+{| class="wikitable" style="text-align:center"
+{{CollegePrimaryHeader|team=Michigan Wolverines|Round |Pick |Player |Position |NFL team|border=2}}
+|-
+| 1 || 10 || [[J. J. McCarthy]] || QB || [[Minnesota Vikings]]
+|-
+| 2 || 49 || [[Kris Jenkins Jr.]] || DT || [[Cincinnati Bengals]]
+|-
+| 2 || 50 || [[Mike Sainristil]] || CB || [[Washington Commanders]]
+|-
+| 3 || 69 || [[Junior Colson]] || LB || [[Los Angeles Chargers]]
+|-
+| 3 || 83 || [[Blake Corum]] || RB || [[Los Angeles Rams]]
+|-
+| 3 || 84 || [[Roman Wilson]] || WR || [[Pittsburgh Steelers]]
+|-
+| 3 || 85 || [[Zak Zinter]] || OG || [[Cleveland Browns]]
+|-
+| 4 || 121 || [[AJ Barner]] || TE || [[Seattle Seahawks]]
+|-
+| 5 || 172 || [[Trevor Keegan]] || OG || [[Philadelphia Eagles]]
+|-
+| 7 || 240 || [[Michael Barrett (American football)|Michael Barrett]] || LB || [[Carolina Panthers]]
+|-
+| 7 || 249 || [[LaDarius Henderson]] || OT || [[Houston Texans]]
+|-
+| 7 || 252 || [[Jaylen Harrell]] || DE || [[Tennessee Titans]]
+|-
+| 7 || 253 || [[Cornelius Johnson (wide receiver)|Cornelius Johnson]] || WR || [[Los Angeles Chargers]]
+|}
+
+==References==
+{{Reflist}}
+
+{{2023 Michigan Wolverines football navbox}}
+{{Michigan Wolverines football navbox}}
+{{College football national champion (championship game era) navbox}}
+{{Big Ten Conference football champions}}
+
+[[Category:2023 Big Ten Conference football season|Michigan]]
+[[Category:Michigan Wolverines football seasons]]
+[[Category:College Football Playoff National Champions]]
+[[Category:Big Ten Conference football champion seasons]]
+[[Category:Rose Bowl champion seasons]]
+[[Category:College football undefeated seasons]]
+[[Category:2023–24 College Football Playoff participants|Michigan]]
+[[Category:2023 in sports in Michigan|Michigan Wolverines football]]

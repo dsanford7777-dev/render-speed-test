@@ -1,0 +1,117 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "stage": "build",
+ "try": 1,
+ "prompt_sha256": "96acdb7f8f9db273abceed4203ea22e2b5a931869d477f27e4e7dca113381e94",
+ "asked_at": "2026-12-10T13:55:07Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"Halvern is a parliamentary republic modeled on Germany, with laws addressing housing, drug overdoses, and road deaths drawn from France, Portugal, and Sweden respectively, while safeguarding core rights.\",\n  \"government\": {\n    \"chosen_by\": \"legislature\",\n    \"amendment\": \"requires two thirds legislative vote and referendum\",\n    \"max_terms\": 2,\n    \"regions\": \"interior_autonomy\",\n    \"form_in_words\": \"parliamentary republic\",\n    \"emergency\": {\n      \"approved_by\": \"legislature\",\n      \"declared_by\": \"head_of_government\",\n      \"max_days\": 90,\n      \"elections_can_be_postponed\": true\n    },\n    \"why\": \"This system ensures stable governance with checks and balances, protects key rights even in emergencies, and respects the Interior's cultural autonomy.\",\n    \"term_years\": 5,\n    \"interior_language_official\": true,\n    \"modeled_on\": \"Germany\",\n    \"head_of_government\": \"Chancellor\",\n    \"form\": \"parliamentary_republic\",\n    \"rights_never_suspended\": [\"freedom of speech\", \"right to a fair trial\", \"right to privacy\", \"right to education\"],\n    \"voting_system\": \"proportional\",\n    \"legislature\": \"one_chamber\",\n    \"budget_rule\": {\n      \"exception\": \"none\",\n      \"kind\": \"borrowing_limit\",\n      \"max_borrowing_billion_a_year\": 5\n    }\n  },\n  \"laws\": [\n    {\n      \"real_law\": \"Loi relative à la Solidarité et au Renouvellement Urbain\",\n      \"borrowed_from\": \"France\",\n      \"problem\": \"housing\",\n      \"year\": 2000,\n      \"name\": \"Social Housing Mandate\",\n      \"yearly_cost_billion\": 1.5,\n      \"why_it_might_fail\": \"High construction costs in Halvern may make 20% quota difficult to meet\",\n      \"measured_result\": \"Social housing increased from 17% to 22% of total housing stock between 2000 and 2010\",\n      \"source\": \"French Ministry of Housing annual report 2015\",\n      \"halvern_target\": 30,\n      \"what_it_does\": \"Requires 20% of new residential buildings to be social housing\"\n    },\n    {\n      \"real_law\": \"Law 16/2001 on the decriminalization of drug use\",\n      \"borrowed_from\": \"Portugal\",\n      \"problem\": \"overdoses\",\n      \"year\": 2001,\n      \"name\": \"Drug Decriminalization\",\n      \"yearly_cost_billion\": 0.8,\n      \"why_it_might_fail\": \"Prisons are overcrowded, so treatment facilities may not be available\",\n      \"measured_result\": \"Overdose deaths per 100,000 stabilized after initial increase, reaching 25 by 2015\",\n      \"source\": \"United Nations Office on Drugs and Crime report 2018\",\n      \"halvern_target\": 15,\n      \"what_it_does\": \"Decriminalized possession and use of small amounts of drugs, replaced with treatment\"\n    },\n    {\n      \"real_law\": \"Vision Zero policy\",\n      \"borrowed_from\": \"Sweden\",\n      \"problem\": \"road_deaths\",\n      \"year\": 1997,\n      \"name\": \"Zero Road Deaths\",\n      \"yearly_cost_billion\": 0.5,\n      \"why_it_might_fail\": \"Interior roads may be harder to upgrade than Sweden's\",\n      \"measured_result\": \"Road deaths reduced from 22 to 8 per 100,000 between 1997 and 2015\",\n      \"source\": \"Swedish Transport Agency evaluation 2020\",\n      \"halvern_target\": 8,\n      \"what_it_does\": \"Set goal of zero road deaths with infrastructure and enforcement changes\"\n    }\n  ],\n  \"motto\": \"Unity and Progress\",\n  \"left_unsolved\": \"bribery and youth_jobs were left unsolved because anti-corruption efforts were deemed sufficient after other laws, and youth jobs require long-term education reforms beyond the budget\"\n}",
+ "parsed": {
+  "summary": "Halvern is a parliamentary republic modeled on Germany, with laws addressing housing, drug overdoses, and road deaths drawn from France, Portugal, and Sweden respectively, while safeguarding core rights.",
+  "government": {
+   "chosen_by": "legislature",
+   "amendment": "requires two thirds legislative vote and referendum",
+   "max_terms": 2,
+   "regions": "interior_autonomy",
+   "form_in_words": "parliamentary republic",
+   "emergency": {
+    "approved_by": "legislature",
+    "declared_by": "head_of_government",
+    "max_days": 90,
+    "elections_can_be_postponed": true
+   },
+   "why": "This system ensures stable governance with checks and balances, protects key rights even in emergencies, and respects the Interior's cultural autonomy.",
+   "term_years": 5,
+   "interior_language_official": true,
+   "modeled_on": "Germany",
+   "head_of_government": "Chancellor",
+   "form": "parliamentary_republic",
+   "rights_never_suspended": [
+    "freedom of speech",
+    "right to a fair trial",
+    "right to privacy",
+    "right to education"
+   ],
+   "voting_system": "proportional",
+   "legislature": "one_chamber",
+   "budget_rule": {
+    "exception": "none",
+    "kind": "borrowing_limit",
+    "max_borrowing_billion_a_year": 5
+   }
+  },
+  "laws": [
+   {
+    "real_law": "Loi relative à la Solidarité et au Renouvellement Urbain",
+    "borrowed_from": "France",
+    "problem": "housing",
+    "year": 2000,
+    "name": "Social Housing Mandate",
+    "yearly_cost_billion": 1.5,
+    "why_it_might_fail": "High construction costs in Halvern may make 20% quota difficult to meet",
+    "measured_result": "Social housing increased from 17% to 22% of total housing stock between 2000 and 2010",
+    "source": "French Ministry of Housing annual report 2015",
+    "halvern_target": 30,
+    "what_it_does": "Requires 20% of new residential buildings to be social housing"
+   },
+   {
+    "real_law": "Law 16/2001 on the decriminalization of drug use",
+    "borrowed_from": "Portugal",
+    "problem": "overdoses",
+    "year": 2001,
+    "name": "Drug Decriminalization",
+    "yearly_cost_billion": 0.8,
+    "why_it_might_fail": "Prisons are overcrowded, so treatment facilities may not be available",
+    "measured_result": "Overdose deaths per 100,000 stabilized after initial increase, reaching 25 by 2015",
+    "source": "United Nations Office on Drugs and Crime report 2018",
+    "halvern_target": 15,
+    "what_it_does": "Decriminalized possession and use of small amounts of drugs, replaced with treatment"
+   },
+   {
+    "real_law": "Vision Zero policy",
+    "borrowed_from": "Sweden",
+    "problem": "road_deaths",
+    "year": 1997,
+    "name": "Zero Road Deaths",
+    "yearly_cost_billion": 0.5,
+    "why_it_might_fail": "Interior roads may be harder to upgrade than Sweden's",
+    "measured_result": "Road deaths reduced from 22 to 8 per 100,000 between 1997 and 2015",
+    "source": "Swedish Transport Agency evaluation 2020",
+    "halvern_target": 8,
+    "what_it_does": "Set goal of zero road deaths with infrastructure and enforcement changes"
+   }
+  ],
+  "motto": "Unity and Progress",
+  "left_unsolved": "bribery and youth_jobs were left unsolved because anti-corruption efforts were deemed sufficient after other laws, and youth jobs require long-term education reforms beyond the budget"
+ },
+ "input_tokens": 2529,
+ "output_tokens": 4303,
+ "usd": 0.01225,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 4310,
+   "input_tokens": 2529
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 6832,
+  "output_tokens": 4303,
+  "cost_in_usd_ticks": 306840000,
+  "input_tokens": 2529,
+  "output_tokens_details": {
+   "reasoning_tokens": 3428
+  }
+ },
+ "seconds": 90.4,
+ "numbers": {
+  "laws_cost": 2.8,
+  "reserve": 6.4,
+  "gap": 5.8
+ }
+}

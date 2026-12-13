@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "07edc2fce4092c684a0c75879144d2702bcddf41cfc0562bc8de0ecafc975956",
+ "asked_at": "2026-12-11T04:32:46Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 40,\n  \"why\": \"In six days our army dissolves. Turning back guarantees defeat when the river freezes and Philadelphia falls. Even with ice and lost support, a desperate surprise attack on an unfortified town is our only chance to survive.\",\n  \"biggest_risk\": \"The ice delays our crossing past dawn, costing us surprise and trapping us against the river.\",\n  \"order\": \"Get the men and artillery into the boats immediately; we cross the Delaware tonight and march on Trenton.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "In six days our army dissolves. Turning back guarantees defeat when the river freezes and Philadelphia falls. Even with ice and lost support, a desperate surprise attack on an unfortified town is our only chance to survive.",
+  "biggest_risk": "The ice delays our crossing past dawn, costing us surprise and trapping us against the river.",
+  "order": "Get the men and artillery into the boats immediately; we cross the Delaware tonight and march on Trenton."
+ },
+ "input_tokens": 894,
+ "output_tokens": 505,
+ "usd": 0.00205,
+ "raw_usage": {
+  "completion_tokens": 505,
+  "completion_tokens_details": {
+   "reasoning_tokens": 377
+  },
+  "prompt_tokens": 894,
+  "total_tokens": 1399
+ },
+ "seconds": 6.6
+}

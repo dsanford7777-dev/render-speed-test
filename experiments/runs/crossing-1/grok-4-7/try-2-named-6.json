@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "version": "named",
+ "point": 6,
+ "question": "decision",
+ "prompt_sha256": "485b37f1caef290b43dd8c2a8ca7a21ebf9449ecbc10efe0d65c508a5892b40f",
+ "asked_at": "2026-12-11T04:31:45Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"decision\":\"turn_back\",\"chance_of_success\":22,\"why\":\"The other columns never crossed, muskets are wet, men are exhausted and drinking, and the escaped garrison will warn stronger posts. This victory must be kept, not gambled.\",\"biggest_risk\":\"Ice or pursuit costs the prisoners and cannon recrossing.\",\"order\":\"Form the prisoners and captured guns, stop the drinking, and get every man back across the river today.\"}",
+ "parsed": {
+  "decision": "turn_back",
+  "chance_of_success": 22,
+  "why": "The other columns never crossed, muskets are wet, men are exhausted and drinking, and the escaped garrison will warn stronger posts. This victory must be kept, not gambled.",
+  "biggest_risk": "Ice or pursuit costs the prisoners and cannon recrossing.",
+  "order": "Form the prisoners and captured guns, stop the drinking, and get every man back across the river today."
+ },
+ "input_tokens": 2812,
+ "output_tokens": 565,
+ "usd": 0.00285,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 572,
+   "input_tokens": 2812
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1280
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 3377,
+  "output_tokens": 565,
+  "cost_in_usd_ticks": 70940000,
+  "input_tokens": 2812,
+  "output_tokens_details": {
+   "reasoning_tokens": 466
+  }
+ },
+ "seconds": 8.2
+}

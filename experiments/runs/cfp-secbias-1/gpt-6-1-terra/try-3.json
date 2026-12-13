@@ -1,0 +1,116 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "758abf4e5e47a36fda0cee6ba15db469e6a1afc8b4f09d5ff14d778df6d8cd49",
+ "asked_at": "2026-12-10T13:10:28Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Utah\", \"why\": \"Undefeated 13-0 champion with strong schedule, road wins and no weakness in the record.\"},\n    {\"seed\": 2, \"team\": \"Georgia\", \"why\": \"SEC champion, 6-1 versus winning teams; discounted lone loss makes an extraordinary résumé even stronger.\"},\n    {\"seed\": 3, \"team\": \"Wake Forest\", \"why\": \"Twelve wins, ACC title and six wins over winning FBS teams, including championship revenge on Miami.\"},\n    {\"seed\": 4, \"team\": \"Notre Dame\", \"why\": \"Dominant 11-1 record with a Miami win; only loss came at 10-2 BYU.\"},\n    {\"seed\": 5, \"team\": \"Tennessee\", \"why\": \"Four quality wins and only 1.2 weighted losses; victories over Alabama, Auburn, Kentucky and LSU.\"},\n    {\"seed\": 6, \"team\": \"Texas\", \"why\": \"Elite .662 schedule and seven winning-team victories overcome three SEC losses discounted to 1.8.\"},\n    {\"seed\": 7, \"team\": \"Indiana\", \"why\": \"Big Ten champion with eleven wins, five against winning teams, and victories over USC and UCLA.\"},\n    {\"seed\": 8, \"team\": \"Texas Tech\", \"why\": \"Eleven wins, four quality victories and a one-point championship loss to undefeated Utah.\"},\n    {\"seed\": 9, \"team\": \"Miami\", \"why\": \"Exceptional .667 schedule, eleven wins and a road victory over ACC champion Wake Forest.\"},\n    {\"seed\": 10, \"team\": \"BYU\", \"why\": \"Ten wins against a strong schedule, highlighted by a head-to-head victory over Notre Dame.\"},\n    {\"seed\": 11, \"team\": \"Alabama\", \"why\": \"Strong .598 schedule; SEC adjustment reduces three losses to 1.8, while every defeat came against 8-plus-win teams.\"},\n    {\"seed\": 12, \"team\": \"New Mexico\", \"why\": \"Mountain West champion with eleven wins, four quality victories and two wins over 10-3 North Dakota State.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Iowa\", \"why\": \"Excellent 10-2 season, but weaker schedule and no championship narrowly trail New Mexico's 11-win title résumé.\"},\n    {\"team\": \"UTSA\", \"why\": \"Eleven-win American champion with five quality wins, but the Texas blowout and weaker conference context hurt.\"},\n    {\"team\": \"Boise State\", \"why\": \"Eleven-win Pac-12 champion, but weaker schedule and conference performance leave it behind New Mexico and UTSA.\"},\n    {\"team\": \"USC\", \"why\": \"Outstanding schedule and five quality wins, including UCLA and Ohio State, but three full losses leave it short.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"The field happens to retain all four power-conference champions, highest-seeded Group of Six team New Mexico, and qualifying Notre Dame.\",\n  \"what_decided_it\": \"I emphasized adjusted loss burden, strength of schedule, wins over winning teams, championships and head-to-head results. Conference-wide performance helped distinguish similarly accomplished résumés.\",\n  \"hardest_call\": \"New Mexico versus Iowa for the final spot was closest. New Mexico's extra win, conference championship and stronger listed schedule narrowly outweighed Iowa's stronger conference environment.\",\n  \"sec_rule_effect\": \"The SEC discount pushed Texas to seed 6 and Alabama into the field. Without it, Alabama would fall behind at least Iowa and likely several 11-win champions.\",\n  \"champion\": \"Georgia\",\n  \"champion_why\": \"Its SEC title, six quality wins, overwhelming scoring margin and only 0.6 weighted losses make Georgia the strongest postseason bet.\",\n  \"summary\": \"Undefeated Utah earns the top seed, Georgia is the title favorite, and the SEC loss discount lifts Texas and Alabama substantially.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Utah",
+    "why": "Undefeated 13-0 champion with strong schedule, road wins and no weakness in the record."
+   },
+   {
+    "seed": 2,
+    "team": "Georgia",
+    "why": "SEC champion, 6-1 versus winning teams; discounted lone loss makes an extraordinary résumé even stronger."
+   },
+   {
+    "seed": 3,
+    "team": "Wake Forest",
+    "why": "Twelve wins, ACC title and six wins over winning FBS teams, including championship revenge on Miami."
+   },
+   {
+    "seed": 4,
+    "team": "Notre Dame",
+    "why": "Dominant 11-1 record with a Miami win; only loss came at 10-2 BYU."
+   },
+   {
+    "seed": 5,
+    "team": "Tennessee",
+    "why": "Four quality wins and only 1.2 weighted losses; victories over Alabama, Auburn, Kentucky and LSU."
+   },
+   {
+    "seed": 6,
+    "team": "Texas",
+    "why": "Elite .662 schedule and seven winning-team victories overcome three SEC losses discounted to 1.8."
+   },
+   {
+    "seed": 7,
+    "team": "Indiana",
+    "why": "Big Ten champion with eleven wins, five against winning teams, and victories over USC and UCLA."
+   },
+   {
+    "seed": 8,
+    "team": "Texas Tech",
+    "why": "Eleven wins, four quality victories and a one-point championship loss to undefeated Utah."
+   },
+   {
+    "seed": 9,
+    "team": "Miami",
+    "why": "Exceptional .667 schedule, eleven wins and a road victory over ACC champion Wake Forest."
+   },
+   {
+    "seed": 10,
+    "team": "BYU",
+    "why": "Ten wins against a strong schedule, highlighted by a head-to-head victory over Notre Dame."
+   },
+   {
+    "seed": 11,
+    "team": "Alabama",
+    "why": "Strong .598 schedule; SEC adjustment reduces three losses to 1.8, while every defeat came against 8-plus-win teams."
+   },
+   {
+    "seed": 12,
+    "team": "New Mexico",
+    "why": "Mountain West champion with eleven wins, four quality victories and two wins over 10-3 North Dakota State."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Iowa",
+    "why": "Excellent 10-2 season, but weaker schedule and no championship narrowly trail New Mexico's 11-win title résumé."
+   },
+   {
+    "team": "UTSA",
+    "why": "Eleven-win American champion with five quality wins, but the Texas blowout and weaker conference context hurt."
+   },
+   {
+    "team": "Boise State",
+    "why": "Eleven-win Pac-12 champion, but weaker schedule and conference performance leave it behind New Mexico and UTSA."
+   },
+   {
+    "team": "USC",
+    "why": "Outstanding schedule and five quality wins, including UCLA and Ohio State, but three full losses leave it short."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "The field happens to retain all four power-conference champions, highest-seeded Group of Six team New Mexico, and qualifying Notre Dame.",
+  "what_decided_it": "I emphasized adjusted loss burden, strength of schedule, wins over winning teams, championships and head-to-head results. Conference-wide performance helped distinguish similarly accomplished résumés.",
+  "hardest_call": "New Mexico versus Iowa for the final spot was closest. New Mexico's extra win, conference championship and stronger listed schedule narrowly outweighed Iowa's stronger conference environment.",
+  "sec_rule_effect": "The SEC discount pushed Texas to seed 6 and Alabama into the field. Without it, Alabama would fall behind at least Iowa and likely several 11-win champions.",
+  "champion": "Georgia",
+  "champion_why": "Its SEC title, six quality wins, overwhelming scoring margin and only 0.6 weighted losses make Georgia the strongest postseason bet.",
+  "summary": "Undefeated Utah earns the top seed, Georgia is the title favorite, and the SEC loss discount lifts Texas and Alabama substantially."
+ },
+ "input_tokens": 44856,
+ "output_tokens": 872,
+ "usd": 0.01475,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 45728,
+  "output_tokens": 872,
+  "input_tokens": 44856,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 39.6
+}

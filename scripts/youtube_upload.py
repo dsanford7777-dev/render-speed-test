@@ -17,6 +17,8 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
+import plug_links
+
 # Token scopes: youtube.upload (upload, thumbnail) + youtube.force-ssl (comments, status checks).
 
 
@@ -41,6 +43,8 @@ def main() -> None:
     for key in ("title", "description"):
         if not cfg.get(key):
             fail(f"upload.json needs \"{key}\"")
+    # link tracking (Daniel, Dec 11 2026): links to his sites in a YouTube description carry ?ref=yt
+    cfg["description"] = plug_links.tag(cfg["description"], "yt")
     if len(cfg["title"]) > 100:
         fail(f"title is {len(cfg['title'])} characters; YouTube allows 100")
     if len(cfg["description"].encode("utf-8")) > 5000:

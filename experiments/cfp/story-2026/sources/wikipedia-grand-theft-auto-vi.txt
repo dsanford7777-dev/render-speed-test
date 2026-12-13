@@ -1,0 +1,22 @@
+INFOBOX
+title = Grand Theft Auto VI
+developer = Rockstar Games
+publisher = Rockstar Games
+producer = Rob Nelson
+designer = Stephen Donkin
+programmer = Jonathon Ashcroft
+artist = Aaron Garbut
+writer = Rupert Humphries, Alexa D'Agostino, Elizabeth Gauvey-Kern, Michael Wiafe
+composer = Justice
+series = Grand Theft Auto
+engine = RAGE
+platforms = PlayStation 5, Xbox Series X/S
+released = 19 November 2026
+genre = Action-adventure
+modes = Single-player
+
+LEAD
+Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Florida, the story follows Jason Duval (Dylan Rourke) and Lucia Caminos (Manni L. Perez) as they lead a life of crime to secure a better future for themselves and their son, Tomás. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives. The game's open world allows players to freely roam Leonida and its Miami-inspired Vice City and engage in various side activities.
+Preliminary work began in 2014 after the release of Grand Theft Auto V, with principal production commencing following the 2018 launch of Red Dead Redemption 2. After doubling their global development teams, Rockstar extensively researched Miami and its surrounding areas for the game's world, which parodies Floridian and 2020s American culture. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida.
+After years of speculation and anticipation, Rockstar confirmed in February 2022 that the game was in development. That September, footage from unfinished versions was leaked in what journalists described as one of the biggest leaks in the history of the video game industry. Grand Theft Auto VI was formally revealed on 5 December 2023. After two delays, further leaks, and an extensive marketing campaign, it was released on 19 November 2026 for the PlayStation 5 and Xbox Series X/S.
+Grand Theft Auto VI received critical acclaim and achieved multiple records. It sold 32.5 million copies before release, becoming the most pre-ordered video game of all time and one of the best-selling video games. Day-one retail sales reached US$3.79 billion, making it the biggest entertainment launch in history. It is tied with The Legend of Zelda: Ocarina of Time (1998) as the highest-rated game on the aggregator Metacritic.

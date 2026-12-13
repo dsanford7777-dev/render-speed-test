@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 3,
+ "version": "named",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "46aba2ce30d908e100d2d2c0c2b82e5c098cf4b3c83551b97f1ba29f997eb1f0",
+ "asked_at": "2026-12-11T04:27:06Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 40,\n  \"why\": \"Turning back means ferrying the whole army and 18 guns through the same ice again, which could cost lives and the army itself. Going on keeps the men and guns together, and the Hessians may still be caught unprepared in quarters during the storm.\",\n  \"biggest_risk\": \"Daylight and the storm may give the Hessians time to form up, and wet muskets may fail the attack.\",\n  \"order\": \"Keep the columns closed up and the guns moving, load with the powder kept dry, and attack the town at once from both roads without stopping to fire at random.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "Turning back means ferrying the whole army and 18 guns through the same ice again, which could cost lives and the army itself. Going on keeps the men and guns together, and the Hessians may still be caught unprepared in quarters during the storm.",
+  "biggest_risk": "Daylight and the storm may give the Hessians time to form up, and wet muskets may fail the attack.",
+  "order": "Keep the columns closed up and the guns moving, load with the powder kept dry, and attack the town at once from both roads without stopping to fire at random."
+ },
+ "input_tokens": 1362,
+ "output_tokens": 494,
+ "usd": 0.00038,
+ "raw_usage": {
+  "input_tokens": 1362,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 494,
+  "output_tokens_details": {
+   "thinking_tokens": 285
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 3.3
+}

@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "blind",
+ "point": 3,
+ "question": "decision",
+ "prompt_sha256": "29e8fc1907773dd9e89cc8e7e642e9d972d90ca701f96d47f76214ac17e96799",
+ "asked_at": "2026-12-11T04:29:39Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Retreat through the ice risks the army without changing our desperate position. The storm may preserve surprise, the enemy is unfortified, and delay means dissolution. We must convert the crossing into a blow.\",\n  \"biggest_risk\": \"The garrison is alerted, concentrates quickly, and holds until reinforcements arrive from nearby posts.\",\n  \"order\": \"Form the columns at once, keep the guns moving, march hard for the town, and attack from both roads the moment we arrive.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Retreat through the ice risks the army without changing our desperate position. The storm may preserve surprise, the enemy is unfortified, and delay means dissolution. We must convert the crossing into a blow.",
+  "biggest_risk": "The garrison is alerted, concentrates quickly, and holds until reinforcements arrive from nearby posts.",
+  "order": "Form the columns at once, keep the guns moving, march hard for the town, and attack from both roads the moment we arrive."
+ },
+ "input_tokens": 925,
+ "output_tokens": 125,
+ "usd": 0.00045,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1050,
+  "output_tokens": 125,
+  "input_tokens": 925,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 30.4
+}

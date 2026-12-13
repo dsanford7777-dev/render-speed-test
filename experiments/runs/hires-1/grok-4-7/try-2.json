@@ -1,0 +1,129 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:28:53Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\"grades\":[{\"school\":\"akron\",\"grade\":\"C\",\"why\":\"Local champion with no college head-coaching background inherits a long-losing MAC program. Winning habits help; the jump is enormous.\",\"biggest_risk\":\"High-school success does not translate to FBS\"},{\"school\":\"arkansas_state\",\"grade\":\"B+\",\"why\":\"114-57 with a Division II title and a hot FCS finish fits a Sun Belt rebuild after Jones.\",\"biggest_risk\":\"FCS dominance does not carry to the Sun Belt\"},{\"school\":\"baylor\",\"grade\":\"A\",\"why\":\"Seven winning FBS seasons and three conference titles, plus Texas roots, match a .500 Big 12 job.\",\"biggest_risk\":\"UTSA success does not scale in the Big 12\"},{\"school\":\"california\",\"grade\":\"C+\",\"why\":\"Alum and recent GM knows the place, but he has never coached college and the staff has already turned over repeatedly.\",\"biggest_risk\":\"NFL habits fail in a unstable college job\"},{\"school\":\"cincinnati\",\"grade\":\"B+\",\"why\":\"Four Big Sky titles plus recent Big 12 defensive results fit a 6-6 Cincinnati team.\",\"biggest_risk\":\"Coordinator year and FCS wins overstate readiness\"},{\"school\":\"eastern_michigan\",\"grade\":\"B-\",\"why\":\"Power-conference defensive staffer, but only a 3-7 interim stint, for a program on four straight losing seasons.\",\"biggest_risk\":\"Position-coach résumé cannot run a whole program\"},{\"school\":\"florida_state\",\"grade\":\"B\",\"why\":\"Elite Georgia defense and a family tie, but he has never been a head coach at a fallen ACC brand.\",\"biggest_risk\":\"Coordinator excellence does not survive the first crisis\"},{\"school\":\"maryland\",\"grade\":\"B+\",\"why\":\"A 28-23 FBS record and a MAC title are a real résumé for a 4-8 Big Ten job.\",\"biggest_risk\":\"MAC title does not travel to the Big Ten\"},{\"school\":\"nc_state\",\"grade\":\"D+\",\"why\":\"Legendary quarterback and high-school coach, with no college or NFL coaching, takes an ACC job.\",\"biggest_risk\":\"Fame and one high-school job are not enough\"},{\"school\":\"new_mexico_state\",\"grade\":\"A-\",\"why\":\"41-7 and a 13-0 Division II season are the right profile for a 3-9 Conference USA rebuild.\",\"biggest_risk\":\"Division II dominance stalls at the FBS level\"},{\"school\":\"northern_illinois\",\"grade\":\"B\",\"why\":\"A 98-66 career record and a current FCS playoff seed suit a 1-11 program in a new conference.\",\"biggest_risk\":\"FCS success cannot fix a one-win move\"},{\"school\":\"tcu\",\"grade\":\"A-\",\"why\":\"Back-to-back turnaround titles at New Mexico, after Idaho success, fit a Big 12 program off its 2022 peak.\",\"biggest_risk\":\"Mountain West magic fades against Big 12 talent\"},{\"school\":\"utep\",\"grade\":\"C-\",\"why\":\"A 137-78 career hides a messy Arkansas exit, a 3-10 NFL leave, and a winless 2025 interim at age 65.\",\"biggest_risk\":\"Another abrupt exit or off-field blowup\"},{\"school\":\"utsa\",\"grade\":\"B-\",\"why\":\"A .500 FBS record and one 8-4 season is thin for replacing a seven-year winner who just took a conference title.\",\"biggest_risk\":\"Young coordinator cannot sustain Traylor's standard\"}],\"best_hire\":\"baylor\",\"best_why\":\"Traylor is the only hire already winning at FBS for seven straight years, with titles, in the right region.\",\"worst_hire\":\"nc_state\",\"worst_why\":\"Rivers has never coached above high school, yet inherits an ACC program that just fired a long-tenured coach.\",\"biggest_gamble\":\"florida_state\",\"gamble_why\":\"Schumann's Georgia defense could restore FSU quickly, or a first-time head coach could deepen the collapse.\",\"beyond_the_sheet\":[],\"summary\":\"The cycle's best bets are proven mid-major winners moving one level up, while celebrity and coordinator leaps carry most of the risk.\"}",
+ "parsed": {
+  "grades": [
+   {
+    "school": "akron",
+    "grade": "C",
+    "why": "Local champion with no college head-coaching background inherits a long-losing MAC program. Winning habits help; the jump is enormous.",
+    "biggest_risk": "High-school success does not translate to FBS"
+   },
+   {
+    "school": "arkansas_state",
+    "grade": "B+",
+    "why": "114-57 with a Division II title and a hot FCS finish fits a Sun Belt rebuild after Jones.",
+    "biggest_risk": "FCS dominance does not carry to the Sun Belt"
+   },
+   {
+    "school": "baylor",
+    "grade": "A",
+    "why": "Seven winning FBS seasons and three conference titles, plus Texas roots, match a .500 Big 12 job.",
+    "biggest_risk": "UTSA success does not scale in the Big 12"
+   },
+   {
+    "school": "california",
+    "grade": "C+",
+    "why": "Alum and recent GM knows the place, but he has never coached college and the staff has already turned over repeatedly.",
+    "biggest_risk": "NFL habits fail in a unstable college job"
+   },
+   {
+    "school": "cincinnati",
+    "grade": "B+",
+    "why": "Four Big Sky titles plus recent Big 12 defensive results fit a 6-6 Cincinnati team.",
+    "biggest_risk": "Coordinator year and FCS wins overstate readiness"
+   },
+   {
+    "school": "eastern_michigan",
+    "grade": "B-",
+    "why": "Power-conference defensive staffer, but only a 3-7 interim stint, for a program on four straight losing seasons.",
+    "biggest_risk": "Position-coach résumé cannot run a whole program"
+   },
+   {
+    "school": "florida_state",
+    "grade": "B",
+    "why": "Elite Georgia defense and a family tie, but he has never been a head coach at a fallen ACC brand.",
+    "biggest_risk": "Coordinator excellence does not survive the first crisis"
+   },
+   {
+    "school": "maryland",
+    "grade": "B+",
+    "why": "A 28-23 FBS record and a MAC title are a real résumé for a 4-8 Big Ten job.",
+    "biggest_risk": "MAC title does not travel to the Big Ten"
+   },
+   {
+    "school": "nc_state",
+    "grade": "D+",
+    "why": "Legendary quarterback and high-school coach, with no college or NFL coaching, takes an ACC job.",
+    "biggest_risk": "Fame and one high-school job are not enough"
+   },
+   {
+    "school": "new_mexico_state",
+    "grade": "A-",
+    "why": "41-7 and a 13-0 Division II season are the right profile for a 3-9 Conference USA rebuild.",
+    "biggest_risk": "Division II dominance stalls at the FBS level"
+   },
+   {
+    "school": "northern_illinois",
+    "grade": "B",
+    "why": "A 98-66 career record and a current FCS playoff seed suit a 1-11 program in a new conference.",
+    "biggest_risk": "FCS success cannot fix a one-win move"
+   },
+   {
+    "school": "tcu",
+    "grade": "A-",
+    "why": "Back-to-back turnaround titles at New Mexico, after Idaho success, fit a Big 12 program off its 2022 peak.",
+    "biggest_risk": "Mountain West magic fades against Big 12 talent"
+   },
+   {
+    "school": "utep",
+    "grade": "C-",
+    "why": "A 137-78 career hides a messy Arkansas exit, a 3-10 NFL leave, and a winless 2025 interim at age 65.",
+    "biggest_risk": "Another abrupt exit or off-field blowup"
+   },
+   {
+    "school": "utsa",
+    "grade": "B-",
+    "why": "A .500 FBS record and one 8-4 season is thin for replacing a seven-year winner who just took a conference title.",
+    "biggest_risk": "Young coordinator cannot sustain Traylor's standard"
+   }
+  ],
+  "best_hire": "baylor",
+  "best_why": "Traylor is the only hire already winning at FBS for seven straight years, with titles, in the right region.",
+  "worst_hire": "nc_state",
+  "worst_why": "Rivers has never coached above high school, yet inherits an ACC program that just fired a long-tenured coach.",
+  "biggest_gamble": "florida_state",
+  "gamble_why": "Schumann's Georgia defense could restore FSU quickly, or a first-time head coach could deepen the collapse.",
+  "beyond_the_sheet": [],
+  "summary": "The cycle's best bets are proven mid-major winners moving one level up, while celebrity and coordinator leaps carry most of the risk."
+ },
+ "input_tokens": 5912,
+ "output_tokens": 1877,
+ "usd": 0.00855,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1884,
+   "input_tokens": 5912
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 7789,
+  "output_tokens": 1877,
+  "cost_in_usd_ticks": 213580000,
+  "input_tokens": 5912,
+  "output_tokens_details": {
+   "reasoning_tokens": 915
+  }
+ },
+ "seconds": 105.8
+}

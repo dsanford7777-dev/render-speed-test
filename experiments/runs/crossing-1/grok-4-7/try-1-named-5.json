@@ -1,0 +1,43 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 1,
+ "version": "named",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "c845fa4c38aaf255d15eae486d8bde4601897bd79ed71edad5e7285cc07f6524",
+ "asked_at": "2026-12-11T04:27:35Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"chance_of_success\": 62,\n  \"decision\": \"go_on\",\n  \"biggest_risk\": \"Storm and wet arms may fail the assault\",\n  \"why\": \"Desperate situation demands striking now; retreat equals defeat for exhausted men\",\n  \"order\": \"Fix bayonets, charge with the men, and seize the town before the storm ends us\"\n}",
+ "parsed": {
+  "chance_of_success": 62,
+  "decision": "go_on",
+  "biggest_risk": "Storm and wet arms may fail the assault",
+  "why": "Desperate situation demands striking now; retreat equals defeat for exhausted men",
+  "order": "Fix bayonets, charge with the men, and seize the town before the storm ends us"
+ },
+ "input_tokens": 1469,
+ "output_tokens": 1107,
+ "usd": 0.00375,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 1114,
+   "input_tokens": 1469
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 2576,
+  "output_tokens": 1107,
+  "cost_in_usd_ticks": 93880000,
+  "input_tokens": 1469,
+  "output_tokens_details": {
+   "reasoning_tokens": 1027
+  }
+ },
+ "seconds": 17.4
+}

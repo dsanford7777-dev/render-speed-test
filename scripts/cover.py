@@ -24,6 +24,7 @@ WHITE, YELLOW, INK = (255, 255, 255), (255, 214, 64), (14, 14, 26)
 THEMES = {
     "football": {"block": (11, 70, 38), "edge": YELLOW, "kicker": (255, 214, 64), "kink": INK, "strip": (214, 40, 40)},
     "town": {"block": (20, 28, 68), "edge": (255, 170, 40), "kicker": (60, 200, 190), "kink": INK, "strip": (214, 40, 40)},
+    "history": {"block": (62, 54, 36), "edge": (232, 196, 90), "kicker": (232, 196, 90), "kink": INK, "strip": (214, 40, 40)},
 }
 
 

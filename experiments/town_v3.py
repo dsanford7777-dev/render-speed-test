@@ -129,8 +129,11 @@ def call_kie(model, prompt, key):
             with urllib.request.urlopen(req, timeout=180) as r:
                 d = json.load(r)
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:200]}"
-            if e.code in (400, 401, 402, 404, 422):
+            body = e.read().decode(errors='replace')
+            last = f"HTTP {e.code}: {body[:200]}"
+            # hunger-1: Kie sent HTTP 422 with "type": "server_error" ("the result is parsed as empty") on day 12 of a
+            # GPT town. That is a passing fault on Kie's side, not a bad request, so it is retried like a 5xx.
+            if e.code in (400, 401, 402, 404, 422) and not (e.code == 422 and '"server_error"' in body):
                 raise ProviderError(f"Kie.ai refused the request for {model}: {last}")
             time.sleep(min(2 ** attempt, 30)); continue
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:

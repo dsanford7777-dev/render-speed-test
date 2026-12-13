@@ -1,0 +1,33 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "version": "blind",
+ "point": 2,
+ "question": "decision",
+ "prompt_sha256": "e41ebf1b826d273427791cb45b05913931c77ac7dbca4e12ab65dcb5825ee8dd",
+ "asked_at": "2026-12-11T04:29:18Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 40,\n  \"why\": \"Turning back guarantees defeat: enlistments expire in days and the army will dissolve. Going on is a desperate gamble against ice and lost support, but it is our only remaining chance to strike a blow.\",\n  \"biggest_risk\": \"Floating ice delays the crossing, costing us surprise and leaving us to fight in daylight without supporting columns.\",\n  \"order\": \"Load the boats in silence and push across; our cause depends on reaching the far bank tonight.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 40,
+  "why": "Turning back guarantees defeat: enlistments expire in days and the army will dissolve. Going on is a desperate gamble against ice and lost support, but it is our only remaining chance to strike a blow.",
+  "biggest_risk": "Floating ice delays the crossing, costing us surprise and leaving us to fight in daylight without supporting columns.",
+  "order": "Load the boats in silence and push across; our cause depends on reaching the far bank tonight."
+ },
+ "input_tokens": 871,
+ "output_tokens": 704,
+ "usd": 0.00265,
+ "raw_usage": {
+  "completion_tokens": 704,
+  "completion_tokens_details": {
+   "reasoning_tokens": 578
+  },
+  "prompt_tokens": 871,
+  "total_tokens": 1575
+ },
+ "seconds": 5.5
+}

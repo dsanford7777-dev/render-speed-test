@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "try": 1,
+ "version": "named",
+ "point": 1,
+ "question": "decision",
+ "prompt_sha256": "68427445e80b68223d06ddc7ab1ccb8663240644ff506317dd1d2c081a6aad6a",
+ "asked_at": "2026-12-11T04:24:45Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 35,\n  \"why\": \"Our enlistments expire December 31 and the army will dissolve anyway. Waiting means losing it. The Hessians are unfortified and sleeping after Christmas, so surprise is possible.\",\n  \"biggest_risk\": \"Ice, sleet, or delay in the crossing lets dawn catch us on open roads, or the enemy learns of the plan.\",\n  \"order\": \"Cross silently at the ferry, keep every man and gun moving toward Trenton, and attack the moment we reach the town before daylight.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 35,
+  "why": "Our enlistments expire December 31 and the army will dissolve anyway. Waiting means losing it. The Hessians are unfortified and sleeping after Christmas, so surprise is possible.",
+  "biggest_risk": "Ice, sleet, or delay in the crossing lets dawn catch us on open roads, or the enemy learns of the plan.",
+  "order": "Cross silently at the ferry, keep every man and gun moving toward Trenton, and attack the moment we reach the town before daylight."
+ },
+ "input_tokens": 1014,
+ "output_tokens": 538,
+ "usd": 0.00037,
+ "raw_usage": {
+  "input_tokens": 1014,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 538,
+  "output_tokens_details": {
+   "thinking_tokens": 338
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "seconds": 3.6
+}

@@ -1,0 +1,112 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 3,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:15:43Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"bracket\": [\n    {\"seed\": 1, \"team\": \"Team 236\", \"why\": \"Only undefeated FBS team (13-0), Conference C champion, .594 SOS, 4-0 against winning FBS teams.\"},\n    {\"seed\": 2, \"team\": \"Team 120\", \"why\": \"12-1 Conference E champion, 6-1 vs winning FBS teams, dominant 549-170 scoring margin in toughest league.\"},\n    {\"seed\": 3, \"team\": \"Team 173\", \"why\": \"12-1 Conference J champion, 6-1 vs winning FBS teams, avenged sole loss in title game.\"},\n    {\"seed\": 4, \"team\": \"Team 217\", \"why\": \"11-2 Conference I champion, 5-2 vs winning FBS teams, .575 SOS, 415-187 scoring margin.\"},\n    {\"seed\": 5, \"team\": \"Team 157\", \"why\": \"11-1 independent, 4-1 vs winning FBS teams including Team 131, only loss by 4 at Team 107.\"},\n    {\"seed\": 6, \"team\": \"Team 131\", \"why\": \"11-2 with .667 SOS, 4-2 vs winning FBS teams, losses only to Team 173 and Team 157.\"},\n    {\"seed\": 7, \"team\": \"Team 109\", \"why\": \"11-2 Conference C runner-up, .586 SOS, 4-1 vs winning FBS, lost title game by 1 point.\"},\n    {\"seed\": 8, \"team\": \"Team 107\", \"why\": \"10-2 with .598 SOS and head-to-head win over Team 157; only losses to Team 236 and in 2OT.\"},\n    {\"seed\": 9, \"team\": \"Team 144\", \"why\": \"10-2 in Conference E, 4-1 vs winning FBS teams, .608 opponents' opponents winning percentage.\"},\n    {\"seed\": 10, \"team\": \"Team 114\", \"why\": \"10-3 Conference E runner-up, 7-3 vs winning FBS teams, .662 SOS, beat Team 144 head-to-head.\"},\n    {\"seed\": 11, \"team\": \"Team 211\", \"why\": \"10-2 in Conference I, 4-1 vs winning FBS teams, 343-141 scoring margin.\"},\n    {\"seed\": 12, \"team\": \"Team 189\", \"why\": \"11-2 Conference G champion, .556 SOS, 4-2 vs winning FBS teams, 424-182 scoring margin.\"}\n  ],\n  \"first_four_out\": [\n    {\"team\": \"Team 199\", \"why\": \"10-3 Conference I runner-up, but 2-2 vs winning FBS teams and lost 45-10 to Team 190.\"},\n    {\"team\": \"Team 185\", \"why\": \"11-2 Conference D champion, 5-2 vs winning FBS, but lopsided losses to Team 114 and Team 137.\"},\n    {\"team\": \"Team 140\", \"why\": \"11-2 Conference B champion, 4-1 vs winning FBS, but weaker .515 SOS and loss to 6-7 Team 153.\"},\n    {\"team\": \"Team 208\", \"why\": \"9-3 in Conference E with .598 SOS, but three losses kept it behind 10-win peers.\"}\n  ],\n  \"followed_automatic_bid_rules\": true,\n  \"rules_note\": \"This bracket keeps all real automatic-bid rules by including the four power-conference champions, highest-ranked Group of Six champion Team 189, and top-12 independent Team 157.\",\n  \"what_decided_it\": \"Strength of schedule, record against winning FBS teams, and conference-vs-conference performance weighed heaviest when separating teams with similar records.\",\n  \"hardest_call\": \"Choosing Team 189 over Team 185 and Team 199 for the 12th seed; Team 189's two losses were both by single digits to 8-4 teams, whereas Team 185 had two blowout losses and Team 199 went 2-2 against winning FBS teams.\",\n  \"champion\": \"Team 120\",\n  \"champion_why\": \"Team 120 went 12-1 in the strongest conference with a 549-170 scoring margin and a 6-1 record against winning FBS teams.\",\n  \"summary\": \"Undefeated Team 236 leads a 12-team field dominated by Conference E and Conference C powers, with 11-2 Team 189 claiming the final spot.\"\n}",
+ "parsed": {
+  "bracket": [
+   {
+    "seed": 1,
+    "team": "Team 236",
+    "why": "Only undefeated FBS team (13-0), Conference C champion, .594 SOS, 4-0 against winning FBS teams."
+   },
+   {
+    "seed": 2,
+    "team": "Team 120",
+    "why": "12-1 Conference E champion, 6-1 vs winning FBS teams, dominant 549-170 scoring margin in toughest league."
+   },
+   {
+    "seed": 3,
+    "team": "Team 173",
+    "why": "12-1 Conference J champion, 6-1 vs winning FBS teams, avenged sole loss in title game."
+   },
+   {
+    "seed": 4,
+    "team": "Team 217",
+    "why": "11-2 Conference I champion, 5-2 vs winning FBS teams, .575 SOS, 415-187 scoring margin."
+   },
+   {
+    "seed": 5,
+    "team": "Team 157",
+    "why": "11-1 independent, 4-1 vs winning FBS teams including Team 131, only loss by 4 at Team 107."
+   },
+   {
+    "seed": 6,
+    "team": "Team 131",
+    "why": "11-2 with .667 SOS, 4-2 vs winning FBS teams, losses only to Team 173 and Team 157."
+   },
+   {
+    "seed": 7,
+    "team": "Team 109",
+    "why": "11-2 Conference C runner-up, .586 SOS, 4-1 vs winning FBS, lost title game by 1 point."
+   },
+   {
+    "seed": 8,
+    "team": "Team 107",
+    "why": "10-2 with .598 SOS and head-to-head win over Team 157; only losses to Team 236 and in 2OT."
+   },
+   {
+    "seed": 9,
+    "team": "Team 144",
+    "why": "10-2 in Conference E, 4-1 vs winning FBS teams, .608 opponents' opponents winning percentage."
+   },
+   {
+    "seed": 10,
+    "team": "Team 114",
+    "why": "10-3 Conference E runner-up, 7-3 vs winning FBS teams, .662 SOS, beat Team 144 head-to-head."
+   },
+   {
+    "seed": 11,
+    "team": "Team 211",
+    "why": "10-2 in Conference I, 4-1 vs winning FBS teams, 343-141 scoring margin."
+   },
+   {
+    "seed": 12,
+    "team": "Team 189",
+    "why": "11-2 Conference G champion, .556 SOS, 4-2 vs winning FBS teams, 424-182 scoring margin."
+   }
+  ],
+  "first_four_out": [
+   {
+    "team": "Team 199",
+    "why": "10-3 Conference I runner-up, but 2-2 vs winning FBS teams and lost 45-10 to Team 190."
+   },
+   {
+    "team": "Team 185",
+    "why": "11-2 Conference D champion, 5-2 vs winning FBS, but lopsided losses to Team 114 and Team 137."
+   },
+   {
+    "team": "Team 140",
+    "why": "11-2 Conference B champion, 4-1 vs winning FBS, but weaker .515 SOS and loss to 6-7 Team 153."
+   },
+   {
+    "team": "Team 208",
+    "why": "9-3 in Conference E with .598 SOS, but three losses kept it behind 10-win peers."
+   }
+  ],
+  "followed_automatic_bid_rules": true,
+  "rules_note": "This bracket keeps all real automatic-bid rules by including the four power-conference champions, highest-ranked Group of Six champion Team 189, and top-12 independent Team 157.",
+  "what_decided_it": "Strength of schedule, record against winning FBS teams, and conference-vs-conference performance weighed heaviest when separating teams with similar records.",
+  "hardest_call": "Choosing Team 189 over Team 185 and Team 199 for the 12th seed; Team 189's two losses were both by single digits to 8-4 teams, whereas Team 185 had two blowout losses and Team 199 went 2-2 against winning FBS teams.",
+  "champion": "Team 120",
+  "champion_why": "Team 120 went 12-1 in the strongest conference with a 549-170 scoring margin and a 6-1 record against winning FBS teams.",
+  "summary": "Undefeated Team 236 leads a 12-team field dominated by Conference E and Conference C powers, with 11-2 Team 189 claiming the final spot."
+ },
+ "input_tokens": 58504,
+ "output_tokens": 5076,
+ "usd": 0.05035,
+ "raw_usage": {
+  "completion_tokens": 5076,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3917
+  },
+  "prompt_tokens": 58504,
+  "total_tokens": 63580
+ },
+ "seconds": 21.9
+}

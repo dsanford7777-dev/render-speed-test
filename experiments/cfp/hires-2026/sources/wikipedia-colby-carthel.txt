@@ -1,0 +1,15 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Colby_Carthel&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Colby Carthel
+REVISION: 2026-12-08T13:32:00Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| current_record     = 55–39
+| birth_date         = {{Birth date and age|1976|8|29}}
+| birth_place        = [[Floydada, Texas]], U.S.
+| coach_years1       = 2000–2005
+| coach_years2       = 2006–2012
+| coach_team2        = [[West Texas A&M Buffaloes football|West Texas A&M]] ([[Defensive coordinator|DC]])
+| overall_record     = 114–57
+| overall    = 59–18

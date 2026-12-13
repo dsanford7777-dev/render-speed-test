@@ -1,0 +1,260 @@
+{
+ "order": {
+  "Team 1": "grok-4-7",
+  "Team 2": "gemini-4-hydrogen",
+  "Team 3": "claude-haiku-5-5",
+  "Team 4": "gpt-6-1-terra"
+ },
+ "picks": [
+  {
+   "unit": "offense",
+   "team": "2005 Texas",
+   "why": "2005 Texas offense has the highest rating (+23.4) in the pool, providing elite scoring upside that compounds over drives via the edge formula. Its run share (0.643) pairs well with a strong defense (+10.4) and usable staff (+4.5), letting us fill special teams in later picks while maximizing first-round impact.",
+   "auto": false,
+   "pick": 1,
+   "round": 1,
+   "slot": 0,
+   "model": "grok-4-7"
+  },
+  {
+   "unit": "offense",
+   "team": "2008 Oklahoma",
+   "why": "2008 Oklahoma has the highest offense rating in the entire pool at +24.0, giving a massive scoring edge. Its 0.533 run share is also very flexible to pair with top coaching staffs later.",
+   "auto": false,
+   "pick": 2,
+   "round": 1,
+   "slot": 1,
+   "model": "gemini-4-hydrogen"
+  },
+  {
+   "unit": "offense",
+   "team": "2005 USC",
+   "why": "",
+   "auto": true,
+   "pick": 3,
+   "round": 1,
+   "slot": 2,
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "unit": "offense",
+   "team": "2013 Florida State",
+   "why": "It is the best remaining offense at +22.1, and its 0.533 run share is almost perfectly compatible with several elite remaining staffs. With the immediate turn pick, Team 4 can pair it with a top staff before anyone else selects.",
+   "auto": false,
+   "pick": 4,
+   "round": 1,
+   "slot": 3,
+   "model": "gpt-6-1-terra"
+  },
+  {
+   "unit": "staff",
+   "team": "2020 Alabama",
+   "why": "Its +18.9 situational rating is the best in the pool, and its 0.529 run share is almost a perfect fit with the 2013 Florida State offense's 0.533. Elite defenses are deeper, so securing this uniquely strong staff now maximizes both fourth-down strength and offensive fit.",
+   "auto": false,
+   "pick": 5,
+   "round": 2,
+   "slot": 3,
+   "model": "gpt-6-1-terra"
+  },
+  {
+   "unit": "defense",
+   "team": "2011 Alabama",
+   "why": "Its defense rating of +20.1 is the best left in the pool, and it allows the most edge reduction against all four opposing offenses. Defense is my most valuable unit, and the staff and special teams picks can come later.",
+   "auto": false,
+   "pick": 6,
+   "round": 2,
+   "slot": 2,
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "unit": "defense",
+   "team": "2021 Georgia",
+   "why": "With 2011 Alabama off the board, 2021 Georgia's +18.3 defense is tied for the best remaining in the pool and gives us an elite unit that impacts every drive. We can address coaching staff at pick 10 where several strong fits for 2008 Oklahoma's 0.533 run share will still be available.",
+   "auto": false,
+   "pick": 7,
+   "round": 2,
+   "slot": 1,
+   "model": "gemini-4-hydrogen"
+  },
+  {
+   "unit": "defense",
+   "team": "2012 Alabama",
+   "why": "2012 Alabama defense has the highest available defense rating at +18.3 points per game. It is a crucial need for Team 1 to pair with the 2005 Texas offense and should be prioritized before Team 2's next pick.",
+   "auto": false,
+   "pick": 8,
+   "round": 2,
+   "slot": 0,
+   "model": "grok-4-7"
+  },
+  {
+   "unit": "staff",
+   "team": "2025 Indiana",
+   "why": "2025 Indiana is the best remaining staff (+16.5) and its 0.619 run share fits the 2005 Texas offense with almost no fit penalty on a run call. The other managers can use that staff cheaply too, so it will not survive until the last pick, while several strong special-teams units will.",
+   "auto": false,
+   "pick": 9,
+   "round": 3,
+   "slot": 0,
+   "model": "grok-4-7"
+  },
+  {
+   "unit": "staff",
+   "team": "2005 USC",
+   "why": "2005 USC has the best available staff rating (+12.7), a 0.522 run share that aligns almost identically with 2008 Oklahoma's 0.533 offense, and a 78.8 pace that reduces the hurry penalty to 1 point. With Team 3 also needing a staff, securing 2005 USC now is much more valuable than reaching for special teams.",
+   "auto": false,
+   "pick": 10,
+   "round": 3,
+   "slot": 1,
+   "model": "gemini-4-hydrogen"
+  },
+  {
+   "unit": "special",
+   "team": "2016 Alabama",
+   "why": "",
+   "auto": true,
+   "pick": 11,
+   "round": 3,
+   "slot": 2,
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "unit": "defense",
+   "team": "2013 Florida State",
+   "why": "It is tied for the best remaining defense at +17.4, giving our elite offense/staff combination championship-level balance. We pick again immediately, so we can take the best remaining special teams unit with the next selection.",
+   "auto": false,
+   "pick": 12,
+   "round": 3,
+   "slot": 3,
+   "model": "gpt-6-1-terra"
+  },
+  {
+   "unit": "special",
+   "team": "2008 Florida",
+   "why": "It is the highest-rated special teams unit still available at +1.9, with elite field-goal accuracy and strong punting/returns. That maximizes expected field position and scoring value without any fit considerations.",
+   "auto": false,
+   "pick": 13,
+   "round": 4,
+   "slot": 3,
+   "model": "gpt-6-1-terra"
+  },
+  {
+   "unit": "staff",
+   "team": "2010 Auburn",
+   "why": "",
+   "auto": true,
+   "pick": 14,
+   "round": 4,
+   "slot": 2,
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "unit": "special",
+   "team": "2022 Georgia",
+   "why": "At +1.8, 2022 Georgia is tied for the highest-rated special teams unit still available, giving me a strong edge in field goals, punting, and returns.",
+   "auto": false,
+   "pick": 15,
+   "round": 4,
+   "slot": 1,
+   "model": "gemini-4-hydrogen"
+  },
+  {
+   "unit": "special",
+   "team": "2011 LSU",
+   "why": "2011 LSU special teams offers the highest available rating at +1.7 for field goal accuracy and punting, synergizing with my strong 2005 Texas offense (+23.4) and 2012 Alabama defense (+18.3). This completes a balanced roster for maximum championship potential.",
+   "auto": false,
+   "pick": 16,
+   "round": 4,
+   "slot": 0,
+   "model": "grok-4-7"
+  }
+ ],
+ "teams": [
+  {
+   "name": "Team 1",
+   "offense": {
+    "label": "2005 Texas offense",
+    "rating": 23.4,
+    "run_share": 0.643
+   },
+   "defense": {
+    "label": "2012 Alabama defense",
+    "rating": 18.3
+   },
+   "special": {
+    "label": "2011 LSU special teams",
+    "rating": 1.7
+   },
+   "staff": {
+    "label": "2025 Indiana staff (Curt Cignetti)",
+    "rating": 16.5,
+    "run_share": 0.619,
+    "plays_per_game": 68.1
+   }
+  },
+  {
+   "name": "Team 2",
+   "offense": {
+    "label": "2008 Oklahoma offense",
+    "rating": 24.0,
+    "run_share": 0.533
+   },
+   "defense": {
+    "label": "2021 Georgia defense",
+    "rating": 18.3
+   },
+   "special": {
+    "label": "2022 Georgia special teams",
+    "rating": 1.8
+   },
+   "staff": {
+    "label": "2005 USC staff (Pete Carroll)",
+    "rating": 12.7,
+    "run_share": 0.522,
+    "plays_per_game": 78.8
+   }
+  },
+  {
+   "name": "Team 3",
+   "offense": {
+    "label": "2005 USC offense",
+    "rating": 22.3,
+    "run_share": 0.522
+   },
+   "defense": {
+    "label": "2011 Alabama defense",
+    "rating": 20.1
+   },
+   "special": {
+    "label": "2016 Alabama special teams",
+    "rating": 2.5
+   },
+   "staff": {
+    "label": "2010 Auburn staff (Gene Chizik)",
+    "rating": 13.1,
+    "run_share": 0.688,
+    "plays_per_game": 69.4
+   }
+  },
+  {
+   "name": "Team 4",
+   "offense": {
+    "label": "2013 Florida State offense",
+    "rating": 22.1,
+    "run_share": 0.533
+   },
+   "defense": {
+    "label": "2013 Florida State defense",
+    "rating": 17.4
+   },
+   "special": {
+    "label": "2008 Florida special teams",
+    "rating": 1.9
+   },
+   "staff": {
+    "label": "2020 Alabama staff (Nick Saban)",
+    "rating": 18.9,
+    "run_share": 0.529,
+    "plays_per_game": 70.8
+   }
+  }
+ ]
+}

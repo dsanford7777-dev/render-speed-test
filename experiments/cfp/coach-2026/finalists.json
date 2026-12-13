@@ -1,0 +1,18 @@
+{
+ "what": "The 11 finalists for the 2026 Eddie Robinson Coach of the Year Award, written by hand from the Football Writers Association of America's release of December 8, 2026 (https://www.sportswriters.net/fwaa/news/2026/12/08/fwaa-selects-11-head-coaches-as-finalists-for-2026-eddie-robinson-coach-of-the-year-award). The winner is announced December 17, 2026. 'season' is the coach's season number as that team's head coach in 2026, from the hc_year line of Wikipedia's 2026 team pages (read December 10, 2026); 'took_over' is a note only where he first led the team in the middle of an earlier season.",
+ "named": "2026-12-08",
+ "winner_announced": "2026-12-17",
+ "finalists": [
+  {"coach": "Bob Chesney", "team": "UCLA", "season": 1, "took_over": ""},
+  {"coach": "Spencer Danielson", "team": "Boise State", "season": 3, "took_over": "he also led the team as interim head coach for the last games of 2023"},
+  {"coach": "Jake Dickert", "team": "Wake Forest", "season": 2, "took_over": ""},
+  {"coach": "Jason Eck", "team": "New Mexico", "season": 2, "took_over": ""},
+  {"coach": "Kirk Ferentz", "team": "Iowa", "season": 28, "took_over": ""},
+  {"coach": "Marcus Freeman", "team": "Notre Dame", "season": 5, "took_over": ""},
+  {"coach": "Joe Harasymiak", "team": "Massachusetts", "season": 2, "took_over": ""},
+  {"coach": "Josh Heupel", "team": "Tennessee", "season": 6, "took_over": ""},
+  {"coach": "Joey McGuire", "team": "Texas Tech", "season": 5, "took_over": ""},
+  {"coach": "Morgan Scalley", "team": "Utah", "season": 1, "took_over": ""},
+  {"coach": "Kirby Smart", "team": "Georgia", "season": 11, "took_over": ""}
+ ]
+}

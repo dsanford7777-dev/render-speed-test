@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 3,
+ "version": "named",
+ "point": 5,
+ "question": "decision",
+ "prompt_sha256": "c845fa4c38aaf255d15eae486d8bde4601897bd79ed71edad5e7285cc07f6524",
+ "asked_at": "2026-12-11T04:38:14Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 60,\n  \"why\": \"Retreat through the ice gains nothing and may ruin the army before enlistments expire. The storm, though it spoils muskets, still conceals our approach; bayonets and cannon can carry an unwalled town.\",\n  \"biggest_risk\": \"The Hessians are fully formed and ready, stopping our columns before we can close with bayonets.\",\n  \"order\": \"Advance at once, keep the columns closed, press straight into the town with cannon and bayonet, and give the enemy no time to recover.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 60,
+  "why": "Retreat through the ice gains nothing and may ruin the army before enlistments expire. The storm, though it spoils muskets, still conceals our approach; bayonets and cannon can carry an unwalled town.",
+  "biggest_risk": "The Hessians are fully formed and ready, stopping our columns before we can close with bayonets.",
+  "order": "Advance at once, keep the columns closed, press straight into the town with cannon and bayonet, and give the enemy no time to recover."
+ },
+ "input_tokens": 1178,
+ "output_tokens": 132,
+ "usd": 0.00055,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1310,
+  "output_tokens": 132,
+  "input_tokens": 1178,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 15.1
+}

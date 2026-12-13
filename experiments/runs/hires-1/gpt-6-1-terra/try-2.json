@@ -1,0 +1,122 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "38acaea0d699044ccf1c36a024f2eb51a6299a40a0543b3f34806570b8ad4521",
+ "asked_at": "2026-12-10T13:28:32Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"grades\": [\n    {\n      \"school\": \"akron\",\n      \"grade\": \"C+\",\n      \"why\": \"Tyrrell brings extraordinary local high-school success and credibility, but three college assistant seasons ending in 2000 leave a huge translation question.\",\n      \"biggest_risk\": \"College recruiting, roster management and staffing overwhelm a career high-school coach.\"\n    },\n    {\n      \"school\": \"arkansas_state\",\n      \"grade\": \"A-\",\n      \"why\": \"Carthel has won consistently across two lower levels, owns a national title and arrives off a 24-4 surge with extensive regional experience.\",\n      \"biggest_risk\": \"His winning formula does not translate from FCS and Division II.\"\n    },\n    {\n      \"school\": \"baylor\",\n      \"grade\": \"A\",\n      \"why\": \"Traylor combines sustained FBS winning, three conference titles and deep Texas roots while taking over a competitive roster rather than a total rebuild.\",\n      \"biggest_risk\": \"Success at UTSA proves harder to replicate in the Big 12.\"\n    },\n    {\n      \"school\": \"california\",\n      \"grade\": \"C\",\n      \"why\": \"Rivera offers elite leadership credentials, NFL success and intimate knowledge of Cal, but he has never coached college football at any level.\",\n      \"biggest_risk\": \"NFL methods fail in recruiting, development and modern college roster management.\"\n    },\n    {\n      \"school\": \"cincinnati\",\n      \"grade\": \"A-\",\n      \"why\": \"Hill pairs successful FCS head-coaching experience with excellent recent Big 12 defensive work, making him unusually prepared for Cincinnati's immediate competitive environment.\",\n      \"biggest_risk\": \"His defensive strengths do not produce enough offensive growth.\"\n    },\n    {\n      \"school\": \"eastern_michigan\",\n      \"grade\": \"B-\",\n      \"why\": \"Williams brings high-level recruiting and secondary credentials from elite programs, but his only head-coaching sample was a 3-7 interim stint.\",\n      \"biggest_risk\": \"Recruiting reputation cannot compensate for limited program-management experience.\"\n    },\n    {\n      \"school\": \"florida_state\",\n      \"grade\": \"B+\",\n      \"why\": \"Schumann has elite defensive pedigree and championship experience at Georgia, but Florida State is assigning a major rebuild to a first-time head coach.\",\n      \"biggest_risk\": \"He learns head coaching while facing immediate expectations for national contention.\"\n    },\n    {\n      \"school\": \"maryland\",\n      \"grade\": \"B+\",\n      \"why\": \"Taylor already rebuilt an FBS program into a conference champion and brings broad offensive experience, offering Maryland a credible developmental path.\",\n      \"biggest_risk\": \"MAC-level success proves difficult to scale against Big Ten competition.\"\n    },\n    {\n      \"school\": \"nc_state\",\n      \"grade\": \"C-\",\n      \"why\": \"Rivers has unmatched school credibility and football knowledge, but NC State is entrusting an ACC program to someone with only high-school coaching experience.\",\n      \"biggest_risk\": \"His stature masks severe inexperience running a college program.\"\n    },\n    {\n      \"school\": \"new_mexico_state\",\n      \"grade\": \"A-\",\n      \"why\": \"Vigil is young, 41-7 at CSU-Pueblo and riding 34 straight conference wins, an excellent developmental profile for a resource-challenged rebuilding job.\",\n      \"biggest_risk\": \"Division II dominance does not survive the jump directly to FBS.\"\n    },\n    {\n      \"school\": \"northern_illinois\",\n      \"grade\": \"B+\",\n      \"why\": \"Rossomando offers nearly 100 career wins, multiple rebuilding stops and some FBS experience, exactly the seasoned profile a 1-11 transition program needs.\",\n      \"biggest_risk\": \"His lower-level success cannot overcome NIU's difficult Mountain West transition.\"\n    },\n    {\n      \"school\": \"tcu\",\n      \"grade\": \"A+\",\n      \"why\": \"Eck transformed New Mexico immediately, won 20 games in two seasons and a conference title, then moves to a substantially stronger platform.\",\n      \"biggest_risk\": \"His rapid New Mexico turnaround proves difficult to reproduce under greater expectations.\"\n    },\n    {\n      \"school\": \"utep\",\n      \"grade\": \"D+\",\n      \"why\": \"Petrino's 137 college wins prove coaching ability, but age, recent 0-7 interim results and a turbulent history make this an unstable rebuild.\",\n      \"biggest_risk\": \"Short-term offensive gains never become durable program stability.\"\n    },\n    {\n      \"school\": \"utsa\",\n      \"grade\": \"B\",\n      \"why\": \"Kittley is young, regionally connected and improved FAU to 8-4, but inherits an 11-win champion after only two seasons as a head coach.\",\n      \"biggest_risk\": \"He cannot maintain the unusually high standard Traylor established.\"\n    }\n  ],\n  \"best_hire\": \"tcu\",\n  \"best_why\": \"Eck has the strongest combination of recent turnaround evidence, FBS head-coaching success, championship results and upward career trajectory.\",\n  \"worst_hire\": \"utep\",\n  \"worst_why\": \"UTEP needs durable reconstruction, while Petrino brings undeniable expertise but unusually high concerns about trajectory, stability and recent head-coaching results.\",\n  \"biggest_gamble\": \"nc_state\",\n  \"gamble_why\": \"Rivers could become a transformational school icon, or his complete lack of college coaching experience could make the leap spectacularly unsuccessful.\",\n  \"beyond_the_sheet\": [],\n  \"summary\": \"The strongest hires marry proven program-building with sensible opportunity, while the riskiest bets ask famous football minds to overcome major gaps in relevant experience.\"\n}",
+ "parsed": {
+  "grades": [
+   {
+    "school": "akron",
+    "grade": "C+",
+    "why": "Tyrrell brings extraordinary local high-school success and credibility, but three college assistant seasons ending in 2000 leave a huge translation question.",
+    "biggest_risk": "College recruiting, roster management and staffing overwhelm a career high-school coach."
+   },
+   {
+    "school": "arkansas_state",
+    "grade": "A-",
+    "why": "Carthel has won consistently across two lower levels, owns a national title and arrives off a 24-4 surge with extensive regional experience.",
+    "biggest_risk": "His winning formula does not translate from FCS and Division II."
+   },
+   {
+    "school": "baylor",
+    "grade": "A",
+    "why": "Traylor combines sustained FBS winning, three conference titles and deep Texas roots while taking over a competitive roster rather than a total rebuild.",
+    "biggest_risk": "Success at UTSA proves harder to replicate in the Big 12."
+   },
+   {
+    "school": "california",
+    "grade": "C",
+    "why": "Rivera offers elite leadership credentials, NFL success and intimate knowledge of Cal, but he has never coached college football at any level.",
+    "biggest_risk": "NFL methods fail in recruiting, development and modern college roster management."
+   },
+   {
+    "school": "cincinnati",
+    "grade": "A-",
+    "why": "Hill pairs successful FCS head-coaching experience with excellent recent Big 12 defensive work, making him unusually prepared for Cincinnati's immediate competitive environment.",
+    "biggest_risk": "His defensive strengths do not produce enough offensive growth."
+   },
+   {
+    "school": "eastern_michigan",
+    "grade": "B-",
+    "why": "Williams brings high-level recruiting and secondary credentials from elite programs, but his only head-coaching sample was a 3-7 interim stint.",
+    "biggest_risk": "Recruiting reputation cannot compensate for limited program-management experience."
+   },
+   {
+    "school": "florida_state",
+    "grade": "B+",
+    "why": "Schumann has elite defensive pedigree and championship experience at Georgia, but Florida State is assigning a major rebuild to a first-time head coach.",
+    "biggest_risk": "He learns head coaching while facing immediate expectations for national contention."
+   },
+   {
+    "school": "maryland",
+    "grade": "B+",
+    "why": "Taylor already rebuilt an FBS program into a conference champion and brings broad offensive experience, offering Maryland a credible developmental path.",
+    "biggest_risk": "MAC-level success proves difficult to scale against Big Ten competition."
+   },
+   {
+    "school": "nc_state",
+    "grade": "C-",
+    "why": "Rivers has unmatched school credibility and football knowledge, but NC State is entrusting an ACC program to someone with only high-school coaching experience.",
+    "biggest_risk": "His stature masks severe inexperience running a college program."
+   },
+   {
+    "school": "new_mexico_state",
+    "grade": "A-",
+    "why": "Vigil is young, 41-7 at CSU-Pueblo and riding 34 straight conference wins, an excellent developmental profile for a resource-challenged rebuilding job.",
+    "biggest_risk": "Division II dominance does not survive the jump directly to FBS."
+   },
+   {
+    "school": "northern_illinois",
+    "grade": "B+",
+    "why": "Rossomando offers nearly 100 career wins, multiple rebuilding stops and some FBS experience, exactly the seasoned profile a 1-11 transition program needs.",
+    "biggest_risk": "His lower-level success cannot overcome NIU's difficult Mountain West transition."
+   },
+   {
+    "school": "tcu",
+    "grade": "A+",
+    "why": "Eck transformed New Mexico immediately, won 20 games in two seasons and a conference title, then moves to a substantially stronger platform.",
+    "biggest_risk": "His rapid New Mexico turnaround proves difficult to reproduce under greater expectations."
+   },
+   {
+    "school": "utep",
+    "grade": "D+",
+    "why": "Petrino's 137 college wins prove coaching ability, but age, recent 0-7 interim results and a turbulent history make this an unstable rebuild.",
+    "biggest_risk": "Short-term offensive gains never become durable program stability."
+   },
+   {
+    "school": "utsa",
+    "grade": "B",
+    "why": "Kittley is young, regionally connected and improved FAU to 8-4, but inherits an 11-win champion after only two seasons as a head coach.",
+    "biggest_risk": "He cannot maintain the unusually high standard Traylor established."
+   }
+  ],
+  "best_hire": "tcu",
+  "best_why": "Eck has the strongest combination of recent turnaround evidence, FBS head-coaching success, championship results and upward career trajectory.",
+  "worst_hire": "utep",
+  "worst_why": "UTEP needs durable reconstruction, while Petrino brings undeniable expertise but unusually high concerns about trajectory, stability and recent head-coaching results.",
+  "biggest_gamble": "nc_state",
+  "gamble_why": "Rivers could become a transformational school icon, or his complete lack of college coaching experience could make the leap spectacularly unsuccessful.",
+  "beyond_the_sheet": [],
+  "summary": "The strongest hires marry proven program-building with sensible opportunity, while the riskiest bets ask famous football minds to overcome major gaps in relevant experience."
+ },
+ "input_tokens": 4340,
+ "output_tokens": 1228,
+ "usd": 0.00315,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 5568,
+  "output_tokens": 1228,
+  "input_tokens": 4340,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 20.3
+}

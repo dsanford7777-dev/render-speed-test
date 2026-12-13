@@ -45,6 +45,7 @@ checked against at least two sources opened during the check, listed below). Dan
 | 40 CARATS | verified | 13 |
 | largest in the U.S. | verified | 13 |
 | DIAMOND SYNDICATE | verified | 15 |
+| London | verified | 15 |
 | alleged | verified | 15 |
 | ALLEGED | verified | 15 |
 | 1972 | verified | 16 |
@@ -54,12 +55,20 @@ checked against at least two sources opened during the check, listed below). Dan
 | Pike County | verified | 3, 7 |
 | DIAMOND MINING CO. (plant 1's sign; a generic name, not a real company's) | verified | 2 |
 | OZARK DIAMOND MINES (plant 2's sign) | verified | 2, 10 |
+| OZARK DIAMOND MINES | verified | 2, 10 |
+| the rival plant | verified | 10 |
 | CLOSED (plant 1's door) | verified | 14 |
 | LEDGER / LOSS (the manager's ledger) | verified | 2 |
 | BANK NOTICE / PAST DUE (the banker's bill) | verified | 9 |
 | DEPARTMENT OF JUSTICE / REPORT / CONFIDENTIAL (the investigator's report) | verified | 15 |
 | DIAMOND SYNDICATE, LONDON / ARKANSAS DIAMOND MINE (wall board cards) | verified | 15 |
 | GENERAL STORE / BANK (Kimberley's buildings) | verified | 8 |
+| ASSAY OFFICE / MINERALS · GEMS (the experts' room sign; a generic room name, Crater review 2) | verified | 5 |
+| DIAMOND MINING CO. / OFFICE (the debt scene's room sign; generic) | verified | 9 |
+| DEPARTMENT OF JUSTICE (the investigator's wall sign: the federal investigation was by the U.S. Justice Department) | verified | 15 |
+| PARK ADMISSION (the fee booth's sign) | verified | 17 |
+| DEED / STATE OF ARKANSAS (the 1972 deed) | verified | 16 |
+| $ (banknotes changing hands at the sale, the bribe and the fee; no amount shown) | verified | 6, 15, 17 |
 
 ## Fixes
 

@@ -1,0 +1,1169 @@
+{{short description|American college football season}}
+{{Use mdy dates|date=August 2023}}
+{{Use American English|date=January 2026}}
+{{Infobox college sports team season
+|year=2012
+|team=Notre Dame Fighting Irish
+|sport=football
+|image=Notre Dame Fighting Irish logo.svg
+|image_size=150
+|conference=Independent
+|CoachRank=3
+|APRank=4
+|record=0–0, 12 wins and 1 loss vacated
+|head_coach=[[Brian Kelly (American football coach)|Brian Kelly]]
+|hc_year=3rd
+|off_coach=[[Chuck Martin (American football)|Chuck Martin]]
+|oc_year=1st
+|off_scheme=[[Spread offense|Spread]]
+|def_coach=[[Bob Diaco]]
+|dc_year=3rd
+|codef_coach1=[[Kerry Cooks]]
+|codc1_year=3rd
+|def_scheme=[[3–4 defense|3–4]]
+|stadium=[[Notre Dame Stadium]]
+|captain=[[Tyler Eifert]]
+|captain2=[[Kapron Lewis-Moore]]
+|captain3=[[Zack Martin (American football)|Zack Martin]]
+|captain4=[[Manti Te'o]]
+|champion =National champion ([[Colley Matrix|Colley]])
+|bowl=[[2013 BCS National Championship Game|BCS National Championship Game]]
+|bowl_result=<br />{{Tooltip|L|Lost}} 14–42 (vacated) vs. [[2012 Alabama Crimson Tide football team|Alabama]]
+|conf_record=}}
+{{2012 Division I FBS independents football records}}
+The '''2012 Notre Dame Fighting Irish football team''' was an [[American football]] team that represented the [[University of Notre Dame]] as an [[Independent (college sports)|independent]] during the [[2012 NCAA Division I FBS football season]]. In their third year under head coach [[Brian Kelly (American football coach)|Brian Kelly]], the Irish ended the regular season with a 12–0 record and lost to [[2012 Alabama Crimson Tide football team]] in the [[2013 BCS National Championship Game|BCS National Championship Game]]. The team outscored opponents by a total of 335 to 166 and was ranked No. 4 in the final [[AP poll]] and No. 3 in the final [[Coaches Poll]].<ref name=SR>{{cite web|title=2012 Notre Dame Fighting Irish Schedule and Results|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 9, 2026|url=https://www.sports-reference.com/cfb/schools/notre-dame/2012-schedule.html}}</ref> 
+
+Linebacker [[Manti Te'o]] was a unanimous All-American and won multiple postseason awards, including the [[Maxwell Award]], the [[Walter Camp Award]], the [[Lott Trophy]], the [[Chuck Bednarik Award]], the [[Bronko Nagurski Trophy]], the [[Butkus Award]], and the [[Lombardi Award]]. and  finished second to [[Johnny Manziel]] in the [[Heisman Trophy]] voting. Te'o led the second best defense in the country, giving up just 12.8 points per game. Other statistical leaders included quarterback [[Everett Golson]] (2,405 passing yards), running back [[Theo Riddick]] (917 rushing yards), and tight end [[Tyler Eifert]] (50 receptions for 684 yards).<ref name=stat>{{cite web|title=2012 Notre Dame Fighting Irish Stats|publisher=Sports Reference LLC|work=SR/College Football|accessdate=August 9, 2026|url=https://www.sports-reference.com/cfb/schools/notre-dame/2012.html}}</ref>
+
+In November 2016, the NCAA infractions panel vacated all wins from Notre Dame's 2012 and [[2013 Notre Dame Fighting Irish football team|2013]] seasons based on its finding that ineligible students had played for the 2012 and 2013 teams. A student athletic trainer committed academic misconduct, including completing coursework, for two players and provided impermissible academic extra benefits to six other players. Another player was found to have committed academic misconduct on his own in a total of eight courses.<ref>{{cite news|title=Adding Asterisks: NCAA orders Notre Dame to vacate 21 victories|author=Mike Vorel, Tyler James|newspaper=South Bend Tribune|date=November 23, 2016|page=C1, C3|url=https://www.newspapers.com/article/the-south-bend-tribune-adding-asterisks/203477576/|via=[[Newspapers.com]]}}</ref> The penalties were upheld after an appeal by Notre Dame.<ref name="NCAA upholds">{{cite web |url=https://www.ncaa.org/about/resources/media-center/news/ncaa-appeals-committee-upholds-vacation-notre-dame-wins |title=NCAA appeals committee upholds vacation of Notre Dame wins {{!}} NCAA.org - The Official Site of the NCAA |website=www.ncaa.org |url-status=dead |archive-url=https://web.archive.org/web/20180214015523/http://www.ncaa.org/about/resources/media-center/news/ncaa-appeals-committee-upholds-vacation-notre-dame-wins |archive-date=2018-02-14}}</ref><ref>{{Cite web|url=http://web1.ncaa.org/stats/StatsSrv/careersearch?searchSport=MFB|title = NCAA® Career Statistics}}</ref>
+
+The team played its home games at [[Notre Dame Stadium]] in [[Notre Dame, Indiana]].
+
+==Schedule==
+{{CFB schedule
+| rankyear = 2012
+| poll = AP
+| timezone = Eastern
+
+|{{CFB schedule entry
+| date = September 1
+| time = 9:00 a.m.
+| w/l = v
+| neutral = y
+| opponent = [[2012 Navy Midshipmen football team|Navy]]
+| site_stadium = [[Aviva Stadium]]
+| site_cityst = [[Dublin]], Ireland
+| gamename = [[Emerald Isle Classic]], [[Navy–Notre Dame football rivalry|rivalry]]
+| tv = [[College Football on CBS Sports|CBS]]
+| score = 50–10
+| attend = 48,820
+}}
+|{{CFB schedule entry
+| date = September 8
+| time = 3:30 p.m.
+| w/l = v
+| rank = 22
+| opponent = [[2012 Purdue Boilermakers football team|Purdue]]
+| site_stadium = [[Notre Dame Stadium]]
+| site_cityst = [[Notre Dame, Indiana|Notre Dame, IN]]
+| gamename = [[Notre Dame–Purdue football rivalry|rivalry]]
+| tv = [[Notre Dame Football on NBC|NBC]]
+| score = 20–17
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = September 15
+| time = 8:00 p.m.
+| w/l = v
+| away = y
+| rank = 20
+| opponent = [[2012 Michigan State Spartans football team|Michigan State]]
+| opprank = 10
+| site_stadium = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]
+| site_cityst = [[East Lansing, Michigan|East Lansing, MI]]
+| gamename = [[Michigan State–Notre Dame football rivalry|rivalry]]
+| tv = [[Saturday Night Football|ABC]]
+| score = 20–3
+| attend = 79,219
+}}
+|{{CFB schedule entry
+| date = September 22
+| time = 7:30 p.m.
+| w/l = v
+| rank = 11
+| opponent = [[2012 Michigan Wolverines football team|Michigan]]
+| opprank = 18
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[Michigan–Notre Dame football rivalry|rivalry]]
+| tv = NBC
+| score = 13–6
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = October 6
+| time = 7:30 p.m.
+| w/l = v
+| neutral = y
+| rank = 9
+| opponent = [[2012 Miami Hurricanes football team|Miami (FL)]]
+| site_stadium = [[Soldier Field]]
+| site_cityst = [[Chicago|Chicago, IL]]
+| gamename = [[Shamrock Series]]) ([[Notre Dame Fighting Irish football rivalries#Miami (FL)|rivalry]]
+| tv = NBC
+| score = 41–3
+| attend = 62,871
+}}
+|{{CFB schedule entry
+| date = October 13
+| time = 3:30 p.m.
+| w/l = v
+| rank = 7
+| opponent = [[2012 Stanford Cardinal football team|Stanford]]
+| opprank = 17
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[Notre Dame–Stanford football rivalry|rivalry]], [[College GameDay (football TV program)|College GameDay]]
+| tv = NBC
+| score = 20–13
+| overtime = OT
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = October 20
+| time = 3:30 p.m.
+| w/l = v
+| rank = 5
+| opponent = [[2012 BYU Cougars football team|BYU]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| tv = NBC
+| score = 17–14
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = October 27
+| time = 8:00 p.m.
+| w/l = v
+| away = y
+| rank = 5
+| opponent = [[2012 Oklahoma Sooners football team|Oklahoma]]
+| opprank = 8
+| site_stadium = [[Gaylord Family Oklahoma Memorial Stadium]]
+| site_cityst = [[Norman, Oklahoma|Norman, OK]]
+| tv = ABC
+| score = 30–13
+| attend = 86,031
+}}
+|{{CFB schedule entry
+| date = November 3
+| time = 3:30 p.m.
+| w/l = v
+| rank = 3
+| opponent = [[2012 Pittsburgh Panthers football team|Pittsburgh]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| gamename = [[Notre Dame–Pittsburgh football rivalry|rivalry]]
+| tv = NBC
+| score = 29–26
+| overtime = 3OT
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = November 10
+| time = 8:00 p.m.
+| w/l = v
+| away = y
+| rank = 4
+| opponent = [[2012 Boston College Eagles football team|Boston College]]
+| site_stadium = [[Alumni Stadium]]
+| site_cityst = [[Chestnut Hill, Massachusetts|Chestnut Hill, MA]]
+| gamename = [[Holy War (Boston College–Notre Dame)|Holy War]]
+| tv = ABC
+| score = 21–6
+| attend = 44,500
+}}
+|{{CFB schedule entry
+| date = November 17
+| time = 3:30 p.m.
+| w/l = v
+| rank = 3
+| opponent = [[2012 Wake Forest Demon Deacons football team|Wake Forest]]
+| site_stadium = Notre Dame Stadium
+| site_cityst = Notre Dame, IN
+| tv = NBC
+| score = 38–0
+| attend = 80,795
+}}
+|{{CFB schedule entry
+| date = November 24
+| time = 8:00 p.m.
+| w/l = v
+| away = y
+| rank = 1
+| opponent = [[2012 USC Trojans football team|USC]]
+| site_stadium = [[Los Angeles Memorial Coliseum]]
+| site_cityst = [[Los Angeles|Los Angeles, CA]]
+| gamename = [[Notre Dame–USC football rivalry|rivalry]]
+| tv = ABC
+| score = 22–13
+| attend = 93,607
+}}
+|{{CFB schedule entry
+| date = {{Tooltip|January 7, 2013|Monday}}
+| time = 8:30 p.m.
+| w/l = l
+| neutral = y
+| rank = 1
+| opponent = [[2012 Alabama Crimson Tide football team|Alabama]]
+| opprank = 2
+| site_stadium = [[Hard Rock Stadium|Sun Life Stadium]]
+| site_cityst = [[Miami Gardens, Florida|Miami Gardens, FL]]
+| gamename = [[2013 BCS National Championship Game|BCS National Championship Game]]
+| tv = [[ESPN College Football|ESPN]]
+| score = 14–42 (vacated)
+| attend = 80,120
+}}
+}}
+
+==Before the season==
+Senior quarterback [[Dayne Crist]] was granted a release from the team in December 2011 to explore transfer options. He decided to join his former Notre Dame head coach, [[Charlie Weis]], at the [[Kansas Jayhawks football|Kansas]].<ref>{{cite web|url=https://www.espn.com/college-football/story/_/id/7379924/reserve-qb-dayne-crist-leaving-notre-dame-fighting-irish-kansas-jayhawks |title=Reserve QB Dayne Crist is leaving Notre Dame Fighting Irish for Kansas Jayhawks – ESPN |publisher=Espn.go.com |date=2011-12-22 |access-date=2012-05-27}}</ref> [[Aaron Lynch (American football)|Aaron Lynch]] also transferred out of the program to [[South Florida Bulls football|USF]].{{Citation needed|date=August 2026}}
+
+Running backs coach Tim Hinton and offensive line and run game coordinator [[Ed Warriner]] left to take positions with [[Ohio State Buckeyes football|Ohio State]]. Offensive coordinator and quarterbacks coach [[Charley Molnar]] left to take the head coach position at [[UMass Minutemen football|UMass]].{{Citation needed|date=August 2026}}
+
+There were also coaching changes within the staff. [[Bob Diaco]] became assistant head coach. [[Chuck Martin (American football)|Chuck Martin]] took over as offensive coordinator and quarterbacks coach. Scott Booker was promoted from being an intern to tight ends and special teams coach. There were some outside hires to fill positions on the staff as well. Bob Elliott was hired from [[Iowa State Cyclones football|Iowa State]] to coach the safeties, and [[Harry Hiestand]] was hired from [[Tennessee Volunteers football|Tennessee]] to be offensive line coach and run game coordinator.{{Citation needed|date=August 2026}}
+
+==Rankings==
+{{See also|2012 NCAA Division I FBS football rankings}}
+{{NCAA Division I FBS football rankings
+| finalpollweek = 15 | harrisfirstweek = 6 | bcsfirstweek = 7
+| AP_pre = RV
+| coaches_pre = 24
+| AP_1 = 22
+| coaches_1 = 22
+| AP_2 = 20
+| coaches_2 = 19
+| AP_3 =11
+| coaches_3 =15
+| AP_4 = 10
+| coaches_4 =11
+| AP_5 = 9
+| coaches_5 = 10
+| AP_6 = 7
+| coaches_6 = 7
+| harris_6 = 7
+| AP_7 = 5
+| coaches_7 = 5
+| harris_7 = 5
+| bcs_7 = 5
+| AP_8 = 5
+| coaches_8 = 5
+| harris_8 = 5
+| bcs_8 = 5
+| AP_9 = 4
+| coaches_9 = 4
+| harris_9 = 4
+| bcs_9 = 3
+| AP_10 = 4
+| coaches_10 = 4
+| harris_10 = 4
+| bcs_10 = 4
+| AP_11 = 3 ''(1)''
+| coaches_11 = 3 ''(1)''
+| harris_11 = 3 ''(1)''
+| bcs_11 = 3
+| AP_12 = 1 ''(60)''
+| coaches_12 = 1 ''(56)''
+| harris_12 = 1 ''(107)''
+| bcs_12 =  1
+| AP_13 = 1 ''(60)''
+| coaches_13 = 1 ''(56)''
+| harris_13 = 1 ''(109)''
+| bcs_13 = 1
+| AP_14 = 1 ''(60)''
+| coaches_14 = 1 ''(56)''
+| harris_14 = 1 ''(106)''
+| bcs_14 = 1
+| AP_15 = 4
+| coaches_15 = 3
+}}
+
+==Game summaries==
+===Navy (Emerald Isle Classic)===
+{{AFB game box start
+| Title = '''Emerald Isle Classic'''
+| Visitor = #22 Fighting Irish
+| Host = Midshipmen
+| V1 = 13 | V2 = 14 | V3 = 13 | V4 = 10
+| H1 = 0 | H2 = 3 | H3 = 7 | H4 = 0
+| Date = September 1
+| Location = [[Aviva Stadium]]<br />[[Dublin]], [[Ireland]]
+| TimeZone= WET (UTC0)
+| StartTime = 2:06&nbsp;pm (9:06&nbsp;am)
+| ElapsedTime = 3:19
+| Attendance = 48,820
+| Weather = Temp: 66 • Wind: WSW 19 • Weather: Mostly cloudy
+| Referee = John McDaid
+|TVAnnouncers=[[Verne Lundquist]], [[Gary Danielson]], [[Tracy Wolfson]] & [[David Feherty]]
+|TVStation= CBS
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter= 1|Time= 9:12|Team=ND |Event=[[Theo Riddick]] 11-yard run (kick failed) |Score= Notre Dame 6–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time= 3:02|Team=ND |Event=George Atkinson III 56-yard run (Nick Tausch kick) |Score= Notre Dame 13–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time= 11:20|Team= ND|Event=[[Tyler Eifert]] 5-yard pass from [[Everett Golson]] (Nick Tausch kick) |Score= Notre Dame 20–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=2:12 |Team= ND|Event=[[Stephon Tuitt]] 77-yard fumble return (Nick Tausch kick) |Score= Notre Dame 27–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time= :00|Team=NAVY |Event=Nick Sloan 26-yard field goal |Score= Notre Dame 27–3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=14:03 |Team=NAVY |Event= Shawn Lynch 25-yard pass from Trey Miller (Nick Sloan kick) |Score= Notre Dame 27–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=8:45 |Team= ND|Event= George Atkinson III 3-yard run (run failed) |Score= Notre Dame 33–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=4:06 |Team=ND |Event=Theo Riddick 3-yard run (Nick Tausch kick) |Score=Notre Dame 40–10}}
+{{AFB Game Box Scoring Entry |Quarter= 4|Time=5:54 |Team=ND |Event=Nick Tausch 34-yard field goal |Score= Notre Dame 43–10}}
+{{AFB Game Box Scoring Entry |Quarter= 4|Time=:39 |Team= ND|Event=Robby Toma 9-yard run (Nick Tausch kick) |Score= Notre Dame 50–10|LastEntry=yes}}
+{{AFB game box end}}
+
+{{See also|2012 Navy Midshipmen football team}}
+[[File:Navy-Notre Dame pregame coin toss.jpg|thumb|left|Notre Dame and Navy captains take part in the opening coin toss.]]
+Irish running backs [[Theo Riddick]] and George Atkinson both ran for two scores and defensive end [[Stephon Tuitt]] returned a fumble 77 yards for another TD as Notre Dame routed Navy 50–10 in Notre Dame's season opener in Ireland. A crowd of 49,000, mostly visiting Americans, filled Dublin's [[Aviva Stadium]] for the first U.S. college game in Ireland since 1996, when the same two teams played in the [[Emerald Isle Classic]] at [[Croke Park]]. The Fighting Irish dominated the game, running the ball for 293 yards and 6.4 yards per carry against Navy's defense. Riddick gained 107 yards on 19 carries, Atkinson 99 yards on just nine carries. Irish quarterback [[Everett Golson]], making his first start, put the Fighting Irish up 27–0 with a 5-yard end zone jump ball to tight end [[Tyler Eifert]], who beat two smaller Navy defenders. Navy managed a 26-yard field goal before halftime and opened the second half with a nifty three-pass drive capped by Shawn Lynch's 25-yard grab to make it 27–10 but could get no closer.<ref name="ND vs Navy">{{cite web|url=https://fightingirish.com/news/2012/09/01/notre-dame-pounds-navy-50-10-in-dublin|agency=Associated Press|title= Notre Dame Pounds Navy 50–10 in Dublin|date=2012-09-01|access-date=2012-11-19}}</ref>
+
+[[File:Notre Dame and Navy line up on scrimmage during the NCAA Emerald Isle Classic college football season opener.jpg|thumb|right|Notre Dame and Navy line up on scrimmage]]
+Notre Dame's defensive leader, inside linebacker [[Manti Te'o]], recovered one fumble and intercepted Navy quarterback Trey Miller's final pass of the day, an underthrown ball into triple coverage. Surprisingly, they were his first fumble recovery and interception, respectively, of his four-year Notre Dame career.<ref name="ND vs Navy"/> Irish starters [[Tommy Rees (American football)|Tommy Rees]] and Carlo Calabrese did not make the trip due to violating team and university rules regarding an off campus incident with Indiana police last Spring. [[Cierre Wood]], Notre Dame's starting running back from a year ago, also did not play due to being suspended the first two games of the season for violating team rules.<ref name="ND vs Navy"/>
+
+The game was officially tied to an Irish tourism initiative called The Gathering, which seeks to encourage members of the [[Irish diaspora]] (especially in the U.S.) to visit their ancestral home in 2013. Unlike the 1996 meeting, the 2012 game was aired live in parts of Europe as well as the U.S.<ref>{{cite news|url=http://www.wdrb.com/story/19428907/us-fans-take-over-dublin-for-navy-notre-dame-game |archive-url=https://archive.today/20130209141033/http://www.wdrb.com/story/19428907/us-fans-take-over-dublin-for-navy-notre-dame-game |url-status=dead |archive-date=February 9, 2013 |title=US fans take over Dublin for Navy-Notre Dame game |first=Shawn |last=Pogatchnik |agency=[[Associated Press]] |publisher=[[WDRB]] |location=[[Louisville, Kentucky]] |date=August 31, 2012 |access-date=September 3, 2012 }}</ref>
+
+{{Clear}}
+
+===Purdue===
+{{AFB game box start
+| Title = '''Shillelagh Trophy'''
+| Visitor = Boilermakers
+| Host = #19 Fighting Irish
+| V1 = 0 | V2 = 7 | V3 = 0 | V4 = 10
+| H1 = 0 | H2 = 7 | H3 = 10 | H4 = 3
+| Date = September 8
+| Location = [[Notre Dame Stadium]]<br />[[South Bend, Indiana|South Bend, IN]]
+| TimeZone= EDT (UTC-4)
+| StartTime = 3:40&nbsp;pm
+| ElapsedTime = 3:33
+| Attendance = 80,795
+| Weather = Temp: 67 • Wind: NW 14 • Weather: Partly sunny
+| Referee = John O'Neil
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=2 |Time=3:45 |Team=ND |Event=[[Everett Golson]] 3-yard run (Kyle Brindza kick) |Score= Notre Dame 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=:09 |Team=PUR |Event=Antavian Edison 2-yard pass from [[Robert Marve]] (Sam McCartney kick) |Score= Tie 7–7}}
+{{AFB Game Box Scoring Entry |Quarter= 3|Time=10:46 |Team=ND |Event=[[T. J. Jones]] 3-yard pass from Everett Golson (Kyle Brindza kick) |Score= Notre Dame 14–7}}
+{{AFB Game Box Scoring Entry |Quarter= 3|Time= 9:02|Team=ND |Event=Kyle Brindza 30-yard field goal |Score= Notre Dame 17–7}}
+{{AFB Game Box Scoring Entry |Quarter= 4|Time=14:57 |Team=PUR |Event=Sam McCartney 33-yard field goal |Score= Notre Dame 17–10}}
+{{AFB Game Box Scoring Entry |Quarter= 4|Time=2:12 |Team=PUR |Event=Antavian Edison 15-yard pass from [[Caleb TerBush]] (Sam McCartney kick) |Score= Tie 17–17}}
+{{AFB Game Box Scoring Entry |Quarter= 4|Time= :07|Team=ND |Event= Kyle Brindza 27-yard field goal|Score= Notre Dame 20–17|LastEntry=yes}}
+{{AFB game box end}}
+
+{{See also|2012 Purdue Boilermakers football team}}
+Following Notre Dame's dominant performance against Navy, the Irish found themselves in a dogfight versus their in-state rival Purdue, a team they had beaten soundly the year before 38–10. After a scoreless first quarter, Irish quarterback [[Everett Golson]] led the Irish on an 88-yard scoring play in the second quarter with three big third-down conversions to take a 7–0 lead. Golson scrambled on the first one, avoided two rushers and then hit tight end Troy Niklas on a 30-yard pass. Three plays later, on another third down, he found DaVaris Daniels behind the Boilermaker defense for a 41-yard gain to the 9. On a third-and-goal, Golson rolled right and made a dive for the end zone as he was being hit right at the goal line. Officials initially ruled him out of bounds, but after a video review the call on the field was reversed and he was awarded a touchdown because he hit the pylon. The Boilermakers alternated quarterbacks [[Caleb TerBush]] and [[Robert Marve]] throughout the game. Marve led the Boilermakers on a quick 58-yard scoring drive at the end of the first half that started with [[Raheem Mostert]]'s 41-yard kickoff return. Marve then hit O. J. Ross with a 16-yarder and, on a third-and-goal from the 2, he found Antavian Edison in the corner of the end zone with nine seconds to play in the half to tie the game at 7–7.<ref name="ND vs Purdue">{{cite web|url=https://fightingirish.com/news/2012/09/08/brindza-kicks-no-22-notre-dame-past-purdue-20-17|agency=Associated Press|title= Brindza Kicks No. 22 Notre Dame Past Purdue 20–17|date=2012-09-08|access-date=2012-11-20}}</ref>
+
+In the third quarter, Golson found tight end [[Tyler Eifert]] for passes of 22 and 25 yards that carried them to the 3-yard line, where he tossed a touchdown pass to [[T. J. Jones]] for a 14–7 lead. The Irish would also add a Kyle Brindza field goal in the third quarter to take a 17–7 lead. in the fourth quarter, Purdue came roaring back with a field goal and then a TerBush 15-yard TD pass to Edison with 2:12 left to tie the game at 17–17. The late score was set up by [[Josh Johnson (cornerback)|Josh Johnson]]'s recovery of a Golson fumble. Golson was shaken up on the play and having trouble gripping the ball, so the Irish turned to [[Tommy Rees (American football)|Tommy Rees]], who was returning from a one-game suspension as a second stringer. The former starting quarterback got one chance and produced a last-minute drive that led to a 20–17 victory over the Boilermakers on Kyle Brindza's 27-yard field goal with seven seconds to go.<ref name="ND vs Purdue"/>
+
+{{Clear}}
+
+===Michigan State===
+{{AFB game box start
+| Title = '''Megaphone Trophy'''
+| Visitor = #17 Fighting Irish
+| Host =#10 Spartans
+| V1 = 7 | V2 = 7 | V3 = 0 | V4 = 6
+| H1 = 0 | H2 = 3 | H3 = 0 | H4 = 0
+| Date = September 15
+| Location = [[Spartan Stadium (East Lansing, Michigan)|Spartan Stadium]]<br />[[East Lansing, Michigan|East Lansing, MI]]
+| TimeZone= EDT (UTC-4)
+| StartTime = 8:12&nbsp;pm
+| ElapsedTime = 3:21
+| Attendance = 79,219
+| Weather = Temp: 68 • Wind: NE 2 • Weather: Clear
+| Referee = Dennis Hennigan
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]] & [[Heather Cox]]
+|TVStation= ABC
+}}
+{{AFB game box end}}
+
+{{See also|2012 Michigan State Spartans football team}}
+No. 20 Notre Dame got off to its best start since 2002, beating No. 10 Michigan State 20–3 in East Lansing. The win marked the first time Notre Dame had beaten a top 10 squad since defeating Michigan in 2005. [[Everett Golson]] threw a touchdown pass and ran for a score in the first half to help down the Spartans. Golson was 14 of 32 for 178 yards and a TD, including 36-yard pass to John Goodman. He ran for a 6-yard TD early in the second quarter to give Notre Dame a 14–0 lead. The Irish shook off a sloppy start that included George Atkinson running into a teammate on a kickoff return, a false start and a timeout before their first snap. The Irish defense was dominant, sacking Spartan quarterback [[Andrew Maxwell (American football)|Andrew Maxwell]] three times in the second quarter alone. The Spartans were held to 77 total yards rushing and 178 yards passing and 3 total points.<ref name="ND vs MSU">{{cite web|url=https://fightingirish.com/news/2012/09/15/irish-upset-10-michigan-state-on-the-road-20-3|agency=Associated Press|title= Irish Upset No. 10 Michigan State on the Road, 20–3|date=2012-09-15|access-date=2012-11-20}}</ref>
+
+Late in the 4th quarter, the Irish extended their lead when Kyle Brindza made a 29-yard field goal at the end of a time-consuming drive that took 6:21 off the clock and extended the score to 17–3. Michigan State's slim comeback hopes were dashed when Spartan running back [[Le'Veon Bell]] was going out of bounds and his lateral was caught by linebacker [[Manti Te'o]] with 4:20 left in the game to set up Brindza's 47-yard field goal that provided the 20–3 final score. Te'o also had a game-high 12 tackles, one for a loss, and broke up two passes, playing just a few days after the supposed death of his girlfriend, who he believed had lost a long battle with leukemia, and his grandmother.<ref name="ND vs MSU"/> The Irish improved to 46–28–1 against the Spartans and broke the Spartans' 15-home game winning streak.<ref name="ND vs MSU"/>
+{{Clear}}
+
+===Michigan===
+{{AFB game box start
+| Title =Rivalry Game
+| Visitor = #17 Wolverines
+| Host = #11 Fighting Irish
+| V1 = 0 | V2 = 0 | V3 = 0 | V4 = 6
+| H1 = 0 | H2 = 10 | H3 = 0 | H4 = 3
+| Date = September 22
+| Location = [[Notre Dame Stadium]]<br />[[South Bend, Indiana|South Bend, IN]]
+| TimeZone= EDT (UTC-4)
+| StartTime = 7:40&nbsp;pm
+| ElapsedTime = 3:10
+| Attendance = 80,795
+| Weather = Temp: 53 • Wind: W 7 • Weather: Partly cloudy
+| Referee = Bill LeMonnier
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB Game Box Scoring Entry|FirstEntry=yes|Quarter= 2|Time=10:09|Team=ND|Event=Kyle Brindza 33-yard field goal|Score=Notre Dame 3–0}}
+{{AFB Game Box Scoring Entry|Quarter=2|Time=1:21|Team=ND|Event=[[Tommy Rees (American football)|Tommy Rees]] 1-yard run (Kyle Brindza kick) |Score=Notre Dame 10–0}}
+{{AFB Game Box Scoring Entry|Quarter=4|Time=13:10|Team=MICH|Event=[[Brendan Gibbons]] 33-yard field goal|Score=Notre Dame 10–3}}
+{{AFB Game Box Scoring Entry|Quarter=4|Time=6:46|Team=ND|Event=Kyle Brindza 39-yard field goal|Score=Notre Dame 13–3}}
+{{AFB Game Box Scoring Entry|Quarter=4|Time=3:27|Team=MICH|Event=Brendan Gibbons 31-yard field goal|Score=Notre Dame 13–6|LastEntry=yes}}
+{{AFB game box end}}
+
+{{See also|2012 Michigan Wolverines football team}}
+After three consecutive last second Wolverine victories over the Irish, Notre Dame's defense stifled a 17th-ranked [[Denard Robinson]] led Michigan squad in a 13–6 victory. [[Manti Te'o]] led the Irish defensive effort with two interceptions as the 11th-ranked Fighting Irish picked off five Michigan passes and forced a fumble. Irish backup quarterback [[Tommy Rees (American football)|Tommy Rees]] sparked the Notre Dame offense after a shaky start by [[Everett Golson]], who threw two interceptions of his own before being pulled by Coach [[Brian Kelly (American football coach)|Brian Kelly]]. Robinson, who amassed 948 yards of total offense in victories over the Irish past two years, wasn't as effective this time around as the Irish repeatedly forced him into mistakes. He threw four interceptions in the first half, then lost a fumble at the Notre Dame 8-yard line on the first drive of the second half.<ref name="ND vs Skunkbears">{{cite web|url=https://fightingirish.com/news/2012/09/22/teo-leads-no-11-irish-to-long-awaited-victory-over-no-18-wolverines-13-6|agency=Associated Press|title=Te'o Leads No. 11 Irish to Long-Awaited Victory Over No. 18 Wolverines, 13–6|date=2012-09-22|access-date=2012-11-20}}</ref>
+
+The victory sent the Irish off to their best start (4–0) since 2002. The win also ended a streak of three straight games in which Michigan beat the Irish with a score in the final 27 seconds, the last two Michigan victories with Robinson at quarterback. Robinson finished 13-of-24 passing for 138 yards and also rushed for 90 yards on 26 carries. The victory belonged to the Irish defenders, who held a nationally ranked opponent without a touchdown for a second straight week. Te'o finished with eight tackles, and safety [[Bennett Jackson]] had nine tackles, an interception and a fumble recovery.<ref name="ND vs Skunkbears"/> The Irish fans showed support for Te'o by wearing [[Hawaii]]an [[Lei (garland)|leis]], after Te'o had suffered the death of his grandmother and girlfriend the previous week.<ref name="Leis">{{cite web|author= Haugh, David|url=https://www.chicagotribune.com/2012/09/22/notre-dame-proves-its-for-real/|work=Chicago Tribune|title=Notre Dame proves it's for real|date=2012-09-22|access-date=2012-11-20}}</ref>
+
+{{Clear}}
+
+===Miami (Shamrock Series)===
+{{AFB game box start
+| Title = '''Shamrock Series'''
+| Visitor = Hurricanes
+| Host = #10 Fighting Irish
+| V1 = 3 | V2 = 0 | V3 = 0 | V4 = 0
+| H1 = 7 | H2 = 6 | H3 = 21 | H4 = 7
+| Date = October 6
+| Location = [[Soldier Field]]<br />[[Chicago|Chicago, IL]]
+| TimeZone= CDT (UTC-4)
+| StartTime = 6:39&nbsp;pm (7:39&nbsp;pm)
+| ElapsedTime = 3:14
+| Attendance = 62,871
+| Weather = Temp: 44 • Wind: NW 5 • Weather: Cloudy
+| Referee = Jeff Flanagan
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB Game Box Scoring Entry |FirstEntry= yes|Quarter=1 |Time=9:28 |Team= ND|Event=[[Theo Riddick]] 1-yard run (Kyle Brindza kick) |Score= Notre Dame 7–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time= 5:32|Team= MIA|Event= Jake Wieclaw 28-yard field goal|Score= Notre Dame 7–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=14:10 |Team=ND |Event= Kyle Brindza 22-yard field goal |Score= Notre Dame 10–3}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time= 5:07|Team= ND|Event= Kyle Brindza 32-yard field goal |Score= Notre Dame 13–3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time= 11:57|Team=ND |Event= [[Cierre Wood]] 2-yard run (Kyle Brindza kick) |Score= Notre Dame 20–3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=2:53 |Team= ND|Event=Cierre Wood 3-yard run (Kyle Brindza kick) |Score= Notre Dame 27–3}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=:23 |Team= ND|Event=George Atkinson III 55-yard run (Kyle Brindza kick) |Score= Notre Dame 34–3}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=1:06 |Team= ND|Event= Cam McDaniel 1-yard run (Kyle Brindza kick) |Score=Notre Dame 41–3 |LastEntry=yes}}
+{{AFB game box end}}
+
+{{See also|2012 Miami Hurricanes football team}}
+
+{{Clear}}
+
+===Stanford===
+{{See also|2012 Stanford Cardinal football team|Legends Trophy}}
+{{Americanfootballbox
+|bg=
+|bg2=
+|titlestyle={{CollegePrimaryStyle|Notre Dame Fighting Irish|border=2}}; text-align:center
+|state=collapsed
+|title=#17 Stanford Cardinal (4–1) at #7 Notre Dame Fighting Irish (5–0)
+|date=October 13, 2012
+|time=3:30 p.m. [[Eastern Standard Time|EST]]
+|road=[[Stanford Cardinal football|Stanford]]
+|R1=0 |R2=10 |R3=0 |R4=3 |R5=0
+|home='''[[Notre Dame Fighting Irish football|Notre Dame]]'''
+|H1=3 |H2=0 |H3=0 |H4=10 |H5=7
+|stadium=[[Notre Dame Stadium]], [[South Bend, Indiana]]
+|attendance=80,795
+|weather=Rain, {{convert|53|F|C}}
+|referee=[[Shawn Hochuli]]
+|TV=[[Notre Dame Football on NBC|NBC]]
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]], and [[Alex Flanagan]]
+|reference=[https://static.und.wmt.media/custompages/sports/m-footbl/stats/2012-2013/stanford.html Box Score]
+|scoring=
+'''First quarter'''
+*ND – [[Kyle Brindza]] 29-yard field goal, 0:36. ''Notre Dame 3–0. '''Drive: 4 plays, 4 yards, 0:51.'''''
+'''Second quarter'''
+*STAN – Fumble recovered in end zone by [[Chase Thomas]] (Jordan Williamson kick), 6:06. ''Stanford 7–3.''
+*STAN – Jordan Williamson 48-yard field goal, 0:00. ''Stanford 10–3. '''Drive: 7 plays, 44 yards, 1:34.'''''
+'''Fourth quarter'''
+*ND – [[Tyler Eifert]] 24-yard pass from [[Everett Golson]] (Kyle Brindza kick), 14:15. ''Tie 10–10. '''Drive: 8 plays, 52 yards, 4:18.'''''
+*STAN – Jordan Williamson 27-yard field goal, 6:12. ''Stanford 13–10. '''Drive: 16 plays, 65 yards, 8:03.'''''
+*ND – Kyle Brindza 22-yard field goal, 0:20. ''Tie 13–13. '''Drive: 12 plays, 79 yards, 5:52.'''''
+'''Overtime'''
+*ND – [[T. J. Jones|TJ Jones]] 7-yard pass from [[Tommy Rees (American football)|Tommy Rees]] (Kyle Brindza kick). ''Notre Dame 20–13. '''Drive: 4 plays, 25 yards.'''''
+|stats=
+;Top passers
+*STAN – [[Josh Nunes]] – 12/25, 125 yards, 2 INT
+*ND – [[Everett Golson]] – 12/24, 141 yards, TD
+;Top rushers
+*STAN – [[Stepfan Taylor]] – 28 rushes, 102 yards
+*ND – [[Cierre Wood]] – 12 rushes, 66 yards
+;Top receivers
+*STAN – [[Zach Ertz]] – 4 receptions, 55 yards
+*ND – [[Tyler Eifert]] – 4 receptions, 57 yards, TD
+}}
+The Irish defense once again proved to be the strength of the 2012 Notre Dame team, stuffing Stanford on a classic goal line stand in an overtime thriller to down the Cardinal by a score of 20–13. After three years of being pushed around by the Cardinal, the Fighting Irish pushed back, winning the most important shoving match they had all season. A wall of Notre Dame defenders stopped Stanford running back [[Stepfan Taylor]] inches from the end zone on fourth and goal. Taylor went up the middle and was knocked back, but kept reaching and turning with bodies underneath him. It was unclear if his knee ever did hit the ground before reaching the ball across the goal line, but the officials on the field ruled Taylor's forward progress to be stopped before crossing the goal line. The celebration by the Irish crowd of 80,795 had to wait for a replay review. The call stood. Irish fans who weren't already on the field spilled out of the stands in celebration of the win.<ref name="ND vs Stanford">{{cite web|url=https://fightingirish.com/news/2012/10/13/defense-stands-tall-as-7-irish-stop-17-stanford-20-13-in-ot|agency=Associated Press|title= Defense Stands Tall as No. 7 Irish Stop No. 17 Stanford 20–13 in OT|date=2012-10-13|access-date=2012-11-19}}</ref>
+
+Early on the game was a defensive battle. Notre Dame defensive tackle [[Stephon Tuitt]] was in the Stanford backfield all day and [[Manti Te'o]] was all over Stanford ball carriers. On the Cardinal side, [[Shayne Skov]] and [[Ben Gardner]] gave Irish quarterback [[Everett Golson]] and the Irish very little room to operate. Golson was inconsistent with his play, completing 12 of 24 for 141 yards and a touchdown. He also lost two key fumbles – one that Stanford's [[Chase Thomas]] recovered in the end zone in the second quarter for a touchdown and the other in the third that gave the Cardinal the ball back after Golson had made a long run deep into Stanford territory. Thomas' touchdown put Stanford up 7–3, the first time all season Notre Dame had trailed in a game. Notre Dame finally found the end zone on the first play of the fourth quarter. On a third-and-18 from the 24, Golson lofted a pass to the front corner of the end zone that the 6-foot-6 Irish tight end [[Tyler Eifert]] came down with for a 10–10 tie.<ref name="ND vs Stanford"/>
+
+The Cardinal responded with their best drive of the game, a 16-play, 65-yard march that took 8:03 off the clock and reached the Notre Dame 3. The Irish got a stop on third down and Stanford had to settle for a field goal to take a three-point lead. On the ensuing possession, Golson would start the Irish drive down the field to tie or take the lead, but he took a helmet to the head during the drive to knock him out the game with concussion-like symptoms. [[Brian Kelly (American football coach)|Brian Kelly]] would again turn to Irish back up quarterback [[Tommy Rees (American football)|Tommy Rees]], who had previously relieved Golson in the Purdue game and lead the Irish to a three-point win. Rees again responded to get the Irish into field goal range, completing an 11-yard pass to Eifert, and then, on third-and-4 from the 28, Eifert drew a pass-interference call on Terrence Brown that gave the Irish a first down at the 13. The Irish settled for Kyle Brindza's 22-yard field goal with 20 seconds left to tie it at 13. [[T. J. Jones|TJ Jones]] made a reaching 7-yard touchdown catch from Rees on the first overtime possession to give the Fighting Irish a 20–13 lead. Then the Fighting Irish defense, which had not given up a touchdown in four straight games, made its stand.<ref name="ND vs Stanford"/>
+{{Clear}}
+
+===BYU===
+{{AFB game box start
+| Title =
+| Visitor = Cougars
+| Host = #5 Fighting Irish
+| V1 = 0 | V2 = 14 | V3 = 0 | V4 = 0
+| H1 = 7 | H2 = 0 | H3 = 3 | H4 = 7
+| Date = October 20
+| Location = [[Notre Dame Stadium]]<br />[[South Bend, Indiana|South Bend, IN]]
+| TimeZone= EDT (UTC-4)
+| StartTime = 3:40&nbsp;pm
+| ElapsedTime = 3:04
+| Attendance = 80,795
+| Weather = Temp: 55 • Wind: W 14 • Weather: Partly sunny
+| Referee = Jeff Maconaghy
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB game box end}}
+
+{{See also|2012 BYU Cougars football team}}
+The Irish rushed for 270 yards against a Cougars defense that entered the game third in the nation against the rush. [[Theo Riddick]] ran for a career-high 143 yards, [[Cierre Wood]] ran for 114 yards and [[George Atkinson III]] scored the go-ahead touchdown as the Irish rallied for a 17–14 win. In the 1st quarter, [[Tommy Rees (American football)|Tommy Rees]] threw a 4-yard touchdown pass to [[Tyler Eifert]] to give the Irish a 7–0 lead. In the 2nd quarter, BYU quarterback Riley Nelson threw a pair of touchdown passes, the first to Cody Hoffman to tie the game, the second to Kaneakua Friel to give the Cougars a 14–7 lead. In the 3rd quarter, Kyle Brindza kicked a 24-yard field goal to get the Irish within 14–10. Brindza had missed two field goals earlier in the game. In the 4th quarter, Atkinson's touchdown run gave the Irish a 17–14 lead.<ref>{{cite web|url=https://www.espn.com/college-football/recap?gameId=322940087|title=Theo Riddick's career-high 143 rushing yards keep Irish perfect}}</ref>
+
+{{Clear}}
+
+===Oklahoma===
+{{AFB game box start
+| Title =
+| Visitor = #5 Fighting Irish
+| Host =#8 Sooners
+| V1 = 7 | V2 = 3 | V3 = 0 | V4 = 20
+| H1 = 3 | H2 = 3 | H3 = 0 | H4 = 7
+| Date = October 27
+| Location = [[Oklahoma Memorial Stadium]]<br />[[Norman, Oklahoma|Norman, OK]]
+| TimeZone= CDT (UTC-4)
+| StartTime = 7:12&nbsp;pm (8:12&nbsp;pm)
+| ElapsedTime = 3:23
+| Attendance = 86,031
+| Weather = Temp: 47 • Wind: NNE 3 • Weather: Clear
+| Referee = Jerry McGinn
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]] & [[Heather Cox]]
+|TVStation= ABC
+}}
+{{AFB game box end}}
+
+{{See also|2012 Oklahoma Sooners football team}}
+Before the season began, the contest was regarded as one of the biggest games for both teams, and the Fighting Irish and Sooners did not disappoint. Both were regarded as dark horses for the national championship.<ref name="ND-OU Preview">{{cite web|url=http://pregame.com/sports/stories/b/news/archive/2012/10/27/notre-dame-fighting-irish-at-oklahoma-sooners-preview_3a00_-start-time_2c00_-odds_2c00_-free-pick-1605980.aspx|work=Pregame.com|title= Notre Dame Fighting Irish at Oklahoma Sooners Preview: Start Time, Odds, Free Pick|date=2012-10-27|access-date=2013-01-04}}</ref> Even though Notre Dame came in as the higher-rated team, many saw them as the underdog, due in part to the erratic play of starting quarterback [[Everett Golson]]. Using an up-tempo, no-huddle offense that forced the Notre Dame defense to play most of Oklahoma's first two drives out of their base package, [[Landry Jones]] led the Sooners down the field with ease. Only a bad snap on their first possession and a pass deflection in the red zone by [[Louis Nix III|Louis Nix]] on the second kept the Sooners from scoring more than a field goal halfway through the opening quarter. Notre Dame hit back two plays after falling behind 3–0, with [[Cierre Wood]] running up the middle for a 62-yard touchdown, the longest of the season for the Fighting Irish. The teams traded field goals in the second quarter, and the only other notable play took place near halftime, when an apparent [[Blake Bell]] touchdown was nullified by a holding call. Despite being down 10–6, Oklahoma had a 197–161 edge in yardage. Crucially however, the Sooners only had a net three rushing yards. On the Notre Dame side, [[Manti Te'o]] led all comers with 10 tackles and a sack, while Golson was putting together his most poised performance of the year.
+
+Notre Dame missed a field goal at the end of a drive that consumed half of the third quarter, and the defense continued to stifle Oklahoma in the ground game, while surrendering yards but no points through the air. Early in the fourth quarter, Kyle Brindza made amends for he earlier miss by squeezing in a 44-yard field goal. A short punt on the next Irish possession gave Oklahoma a short field on which to respond. A 35-yard pass to [[Jalen Saunders]] and a surprise 4th down throw by Bell were key plays in setting up a 1-yard touchdown plunge by Bell, the first rushing score given up by the Notre Dame defense all season. It also ended an overall streak of 41 quarters without allowing a touchdown on the ground.<ref name="#5/5 Notre Dame vs. #8/7 Oklahoma Postgame Notes">{{cite web|url=http://grfx.cstv.com/photos/schools/nd/sports/m-footbl/auto_pdf/2012-13/postgame_notes/postgame_notes_20121028aaa.pdf|work=Notre Dame Fighting Irish|title=#5/5 Notre Dame vs. #8/7 Oklahoma Postgame Notes|date=2012-10-27|access-date=2013-01-04|archive-date=2013-03-06|archive-url=https://web.archive.org/web/20130306221649/http://grfx.cstv.com/photos/schools/nd/sports/m-footbl/auto_pdf/2012-13/postgame_notes/postgame_notes_20121028aaa.pdf|url-status=dead}}</ref> Golson and the Irish responded immediately, with a 50-yard bomb to freshman speedster Chris Brown silencing the Oklahoma faithful. A few plays later, Golson put Notre Dame back on top 20–13 with a 1-yard burrowing run of his own.
+
+The next Oklahoma drive produced the defining play of the game, as linebacker Dan Fox tipped the ball away from Saunders, and Te'o dove to snatch the interception only inches off the grass. This led to another Brindza field goal, and the Irish iced the game after gaining possession on downs, with a 15-yard jaunt by [[Theo Riddick]] accounting for the final margin of 30–13. Golson played his most complete game of the season, hitting 13 of 25 passes for 177 yards, while adding 64 yards and a touchdown rushing. Crucially, he did not turn the ball over once, with many of his incompletions occurring while throwing the ball away to avoid a sack or negative play; and the Irish converted nearly 50% of their third downs under his guidance. The Irish defense stood to the challenge as well, giving up no deep passing plays, and only 15 yards on the ground. The victory vaulted Notre Dame to No. 3 in the major polls.
+
+===Pittsburgh===
+{{AFB game box start
+| Title =
+| Visitor = Panthers
+| Host = #4 Fighting Irish
+| V1 = 3 | V2 = 7 | V3 = 10 | V4 = 0 | VOT = 3 | VOT2 = 0 | VOT3 = 3
+| H1 = 3 | H2 = 3 | H3 = 0 | H4 = 14 | HOT = 3 | HOT2 = 0 | HOT3 = 6
+| Date = November 3
+| Location = [[Notre Dame Stadium]]<br />[[South Bend, Indiana|South Bend, IN]]
+|TimeZone= EDT (UTC-4)
+| StartTime = 3:40&nbsp;pm
+| ElapsedTime = 4:07
+| Attendance = 80,795
+| Weather = Temp: 41 • Wind: N 7 • Weather: Partly cloudy
+| Referee = Dennis Hennigan
+|TVAnnouncers=[[Dan Hicks (sportscaster)|Dan Hicks]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB game box end}}
+
+{{See also|2012 Pittsburgh Panthers football team}}
+Down 20–6 in the fourth quarter with its national title hopes on the line, Notre Dame rallied in triple overtime to defeat the Pitt Panthers and remain undefeated. [[Everett Golson]] scored on a quarterback sneak in the third overtime and the fourth-ranked Fighting Irish came back from a 14-point deficit for a 29–26 win.<ref name="ND vs Pitt">{{cite web|url=https://fightingirish.com/news/2012/11/03/no-4-notre-dame-fights-back-to-defeat-pitt-29-26-in-third-ot|agency=Associated Press|title= No. 4 Notre Dame Fights Back to Defeat Pitt 29–26 in Third OT|date=2012-11-03|access-date=2013-01-06}}</ref>
+
+Notre Dame avoided the fate of the 2002 team, the last Irish team to start a season 8–0, which was upset by Boston College 14–7. [[Brian Kelly (American football coach)|Brian Kelly]] pulled Golson late in the second quarter because he was missing reads and progressions. But the coach put Golson back in after backup [[Tommy Rees (American football)|Tommy Rees]] threw an interception, and the Irish fell behind by two touchdowns. A victory seemed unlikely when they fell behind 20–6 late in the third quarter. Golson threw an 11-yard touchdown pass to [[T. J. Jones]] early in the fourth quarter, as Notre Dame cut Pitt's lead to 20–12. Notre Dame's chances for a comeback appeared to end when Pitt cornerback [[K'Waun Williams]] intercepted a pass by Golson in the end zone. But the Irish defense held, and Golson completed a 45-yard pass to DaVaris Daniels on a broken play to get to the Pitt 5-yard line. Golson then threw a 5-yard touchdown pass to [[Theo Riddick]] and ran in for the two-point conversion to tie the game.<ref name="ND vs Pitt"/>
+
+After the two teams traded field goals in the first overtime, Notre Dame looked poised to score for a victory, but running back [[Cierre Wood]] fumbled as he attempted to dive into the end zone in the second overtime and Pitt safety Jarred Holley recovered. But the Irish kept finding life, the last time when Kevin Harper missed a 33-yard field goal wide right following Wood's fumble. After Pitt would again kick a field goal in the third over time period, Golson would cap off the comeback with a 1-yard touchdown run. It was the fifth consecutive year that Notre Dame and Pittsburgh played a game decided by less than a touchdown – with two of those reaching overtime. Plus, of the last nine meetings between the schools, eight have been decided by eight points or fewer.<ref name="ND vs Pitt"/>
+{{Clear}}
+
+===Boston College===
+{{AFB game box start
+| Title = '''Holy War'''
+| Visitor = #4 Fighting Irish
+| Host = Eagles
+| V1 = 7 | V2 = 7 | V3 = 7 | V4 = 0
+| H1 = 0 | H2 = 3 | H3 = 0 | H4 = 3
+| Date = November 10
+| Location = [[Alumni Stadium]]<br />[[Chestnut Hill, Massachusetts|Chestnut Hill, MA]]
+|TimeZone= EST (UTC-5)
+| StartTime = 8:12&nbsp;pm
+| ElapsedTime = 3:13
+| Attendance = 44,500
+| Weather = Temp: 40 • Wind: SE 4 • Weather: Clear
+| Referee = John McDaid
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]] & [[Heather Cox]]
+|TVStation= ABC
+}}
+{{AFB game box end}}
+
+{{See also|2012 Boston College Eagles football team}}
+
+{{Clear}}
+
+===Wake Forest===
+{{AFB game box start
+| Title =
+| Visitor = Demon Deacons
+| Host =  #3 Fighting Irish
+| V1 = 0  | V2 = 0  | V3 = 0  | V4 = 0
+| H1 = 21 | H2 = 10 | H3 = 7 | H4 = 0
+| Date = November 17
+| Location = [[Notre Dame Stadium]]<br />[[South Bend, Indiana|South Bend, IN]]
+|TimeZone= EST (UTC-5)
+| StartTime = 3:45&nbsp;pm
+| ElapsedTime = 3:02
+| Attendance = 80,795
+| Weather = Temp: 54 • Wind: SE 6 • Weather: Sunny
+| Referee = Gary Patterson
+|TVAnnouncers=[[Tom Hammond]], [[Mike Mayock]] & [[Alex Flanagan]]
+|TVStation= NBC
+}}
+{{AFB game box end}}
+
+{{See also|2012 Wake Forest Demon Deacons football team}}
+In 2011, Notre Dame won 24–17 in Winston-Salem. Notre Dame is now 2–0 against Wake Forest. With this victory, Notre Dame became this season's final undefeated major bowl-eligible team in college football.
+
+{{Clear}}
+
+===USC===
+{{AFB game box start
+| Title = '''Jeweled Shillelagh'''
+| Visitor = #1 Fighting Irish
+| Host = Trojans
+| V1 = 10 | V2 = 6 | V3 = 3 | V4 = 3
+| H1 = 0 | H2 = 10 | H3 = 0 | H4 = 3
+| Date = November 24
+| Location = [[Los Angeles Memorial Coliseum]]<br />[[Los Angeles|Los Angeles, CA]]
+|TimeZone= PST (UTC-5)
+| StartTime = 5:23&nbsp;pm (8:23&nbsp;pm)
+| ElapsedTime = 3:02
+| Attendance = 93,607
+| Weather = Temp: 66 • Wind: Calm • Weather: Fair and clear
+| Referee = Dennis Hennigan
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]] & [[Heather Cox]]
+|TVStation= ABC
+}}
+{{AFB Game Box Scoring Entry |FirstEntry=yes |Quarter=1 |Time=11:25 |Team= ND|Event=Kyle Brindza 27-yard field goal |Score= ND 3–0}}
+{{AFB Game Box Scoring Entry |Quarter=1 |Time=1:48 |Team=ND |Event=[[Theo Riddick]] 9-yard run (Kyle Brindza kick) |Score= ND 10–0}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=14:55 |Team=USC |Event= [[Robert Woods (wide receiver, born 1992)|Robert Woods]] 11-yard pass from [[Max Wittek]] ([[Andre Heidari]] kick) |Score= ND 10–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=9:19 |Team=ND|Event=Kyle Brindza 29-yard field goal |Score= ND 13–7}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=3:50 |Team=USC |Event=Andre Heidari 39-yard field goal |Score= ND 13–10}}
+{{AFB Game Box Scoring Entry |Quarter=2 |Time=:00 |Team= ND|Event=Kyle Brindza 52-yard field goal |Score= ND 16–10}}
+{{AFB Game Box Scoring Entry |Quarter=3 |Time=:31 |Team= ND|Event=Kyle Brindza 33-yard field goal |Score= ND 19–10}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=9:20 |Team=USC |Event= Andre Heidari 21-yard field goal |Score= ND 19–13}}
+{{AFB Game Box Scoring Entry |Quarter=4 |Time=5:58 |Team= ND|Event=Kyle Brindza 19-yard field goal |Score=ND 22–13 |LastEntry=yes}}
+{{AFB game box end}}
+
+{{See also|2012 USC Trojans football team}}
+For the first time since its [[1988 Notre Dame Fighting Irish football team|1988 championship season]], Notre Dame came into the [[Los Angeles Coliseum]] with a No. 1 ranking and a chance to play for the national title on the line against its biggest rival, the Trojans of Southern California. USC, who had beaten the Irish nine out of the last ten meetings, often in a lopsided fashion, was playing the unfamiliar role of spoiler. Picked by the AP as the preseason No. 1 team, the Trojans came into the game unranked for only the second time since 2001. Complicating matters, USC had to play without its four-year starting quarterback, [[Matt Barkley]], who was lost to injury just the week before against its cross-town rival [[UCLA Bruins football|UCLA]]. USC Coach [[Lane Kiffin]] elected to start redshirt freshman [[Max Wittek]] at quarterback, who despite some late-game heroics, was outmatched against the No. 1 ranked Irish defense. In the final minutes of the game, down nine points, Wittek connected with USC's All-America wide receiver [[Marqise Lee]] to put the Trojans at the one-yard line with a chance to close the score to a one possession game. Notre Dame's impenetrable defense appropriately made a decisive stand keeping USC out of the end zone on four plays from the Irish 1 with 2:33 to play. After three straight runs yielded minuscule gains, Wittek threw incomplete to fullback Soma Vainuku, setting off a celebration on the Notre Dame sideline and in the Irish sections of the sold-out stadium.<ref name="ND vs Southern Cal">{{cite web|url=https://fightingirish.com/news/2012/11/24/no-1-irish-top-usc-22-13-to-finish-perfect-regular-season|agency=Associated Press|title= No. 1 Irish Top USC 22–13 to Finish Perfect Regular Season|date=2012-11-24|access-date=2012-11-25}}</ref>
+
+The 22–13 win secured [[Brian Kelly (American football coach)|Brian Kelly]]'s Notre Dame squad a trip to Miami to play in the [[2013 BCS National Championship Game|National Championship]] game, its first in 24 years. Running back [[Theo Riddick]] led the Irish ground attack with 146 yards and a touchdown, Kyle Brindza kicked five field goals, and [[Everett Golson]] passed for 217 yards as the Irish completed their first perfect regular season since 1988. Southern Cal's much-criticized defense was exploited by the Irish, with Golson patiently finding the gaps in the Trojans' pass coverage for 181 yards passing in the first half. Riddick went 9 yards for a TD in the first quarter, but USC also stiffened to hold Notre Dame to field goals twice in the red zone. The Notre Dame defense held its 12th straight opponent without a first-quarter touchdown, but Wittek found [[Robert Woods (wide receiver, born 1992)|Robert Woods]] for a 9-yard score on the first play of the second quarter – just the ninth touchdown allowed by Notre Dame all season long. The Irish took a 16–10 lead to halftime when Brindza hit the second-longest field goal in Notre Dame history. Irish linebacker [[Manti Te'o]] made the seventh interception of his phenomenal season when Wittek threw directly to him on USC's second play of the second half. Both teams struggled to move the ball in the third quarter, and USC settled for a field goal with 9:20 to play just a few moments after Kiffin called a timeout right before a play that ended with Lee appearing to catch a pass on the goal line. The Irish out-gained the Trojans in total yards 493–281, and time of possession by 9 minutes, but repeatedly, the Irish had to settle for field goals in the red zone, putting the outcome of the game somewhat in doubt until the Irish's spectacular goal line stand.<ref name="ND vs Southern Cal"/>
+
+The game was watched by 16.1&nbsp;million viewers on television.
+
+{{Clear}}
+
+===Alabama (BCS National Championship Game)===
+{{AFB game box start
+| Title = '''BCS National Championship Game'''
+| Host = #1 Fighting Irish
+| Visitor = #2 Crimson Tide
+| H1 = 0  | H2 = 0 | H3 = 7  | H4 = 7
+| V1 = 14 | V2 = 14  | V3 = 7  | V4 = 7
+| Date = Monday, January 7, 2013
+| Location = [[Sun Life Stadium]]<br />[[Miami Gardens, Florida|Miami Gardens, FL]]
+|TimeZone= EST (UTC-5)
+| StartTime = 8:30
+| ElapsedTime = 3:10
+| Attendance = 80,120
+| Weather = Temp: 73 • Wind: NE 5 • Weather: Mostly cloudy
+| Referee = Land Clark (Pac-12)
+|TVAnnouncers=[[Brent Musburger]], [[Kirk Herbstreit]], [[Heather Cox]] & [[Tom Rinaldi]]
+|TVStation= ESPN
+}}
+{{AFB game box end}}
+
+{{See also|2013 BCS National Championship Game|2012 Alabama Crimson Tide football team}}
+Notre Dame's first time playing for the national championship since the [[1988 Notre Dame Fighting Irish football team|1988 season]], when the Irish defeated [[1988 West Virginia Mountaineers football team|West Virginia]] 34–21 at the [[1989 Fiesta Bowl|Fiesta Bowl]]. Notre Dame was 5–1 all time vs. Alabama entering the game, while Alabama under [[Nick Saban]] had won two of the last three national championships. The Fighting Irish lost, 42–14.
+
+{{Clear}}
+
+==Personnel==
+{{American football roster/Header|year=2012|team=Notre Dame Fighting Irish|teamcolors=y
+|offensive_players=
+{{American football roster/Player|first=Gunner|last=Kiel|num=1|pos=QB|class=FR|link=y}}
+{{American football roster/Player|first=Chris|last=Brown|num=2|pos=WR|class=FR}}
+{{American football roster/Player|first=Amir|last=Carlisle|num=3|pos=RB|class=SO}}
+{{American football roster/Player|first=George|last=Atkinson III|num=4|pos=RB|class=SO|link=y}}
+{{American football roster/Player|first=Everett|last=Golson|num=5|pos=QB|class=SO|link=y}}
+{{American football roster/Player|first=Theo|last=Riddick|num=6|pos=RB|class=SR|link=y}}
+{{American football roster/Player|first=TJ|last=Jones|num=7|pos=WR|class=JR|link=y|dab=T. J. Jones}}
+{{American football roster/Player|first=Robby|last=Toma|num=9|pos=WR|class=SR}}
+{{American football roster/Player|first=DaVaris|last=Daniels|num=10|pos=WR|class=SO|link=y}}
+{{American football roster/Player|first=Tommy|last=Rees|num=11|pos=QB|class=JR|link=y|dab=Tommy Rees (American football)}}
+{{American football roster/Player|first=Andrew|last=Hendrix|num=12|pos=QB|class=JR}}
+{{American football roster/Player|first=Luke|last=Massa|num=14|pos=WR|class=JR}}
+{{American football roster/Player|first=Charlie|last=Fiessinger|num=17|pos=QB|class=SO}}
+{{American football roster/Player|first=Ben|last=Koyack|num=18|pos=TE|class=SO|link=y}}
+{{American football roster/Player|first=Davonte'|last=Neal|num=19|pos=WR|class=FR}}
+{{American football roster/Player|first=Cierre|last=Wood|num=20|pos=RB|class=SR|link=y}}
+{{American football roster/Player|first=Will|last=Mahone|num=32|pos=RB|class=FR}}
+{{American football roster/Player|first=Cam|last=McDaniel|num=33|pos=RB|class=SO|link=y}}
+{{American football roster/Player|first=Eric|last=Lee|num=37|pos=WR|class=SO}}
+{{American football roster/Player|first=Nick|last=Fitzpatrick|num=38|pos=WR|class=SR}}
+{{American football roster/Player|first=Ryan|last=Liebscher|num=39|pos=WR|class=JR}}
+{{American football roster/Player|first=Josh|last=Anderson|num=46|pos=WR|class=FR}}
+{{American football roster/Player|first=Tyler|last=Plantz|num=49|pos=RB|class=JR}}
+{{American football roster/Player|first=Bruce|last=Heggie|num=51|pos=C|class=JR}}
+{{American football roster/Player|first=Braxston|last=Cave|num=52|pos=C|class=GR|link=y}}
+{{American football roster/Player|first=Mike|last=Golic Jr.|num=57|pos=C|class=GR|link=y}}
+{{American football roster/Player|first=Matt|last=Tansey|num=62|pos=OL|class=SR}}
+{{American football roster/Player|first=Tate|last=Nichols|num=64|pos=OT|class=JR}}
+{{American football roster/Player|first=Conor|last=Hanratty|num=65|pos=C|class=SO}}
+{{American football roster/Player|first=Chris|last=Watt|num=66|pos=G|class=SR|link=y}}
+{{American football roster/Player|first=Zack|last=Martin|num=70|pos=OT|class=SR|link=y}}
+{{American football roster/Player|first=Dennis|last=Mahoney|num=71|pos=OT|class=SR}}
+{{American football roster/Player|first=Nick|last=Martin|num=72|pos=G|class=SO|link=y|dab=Nick Martin (center)}}
+{{American football roster/Player|first=Dan|last=Furlong|num=73|pos=OL|class=FR}}
+{{American football roster/Player|first=Christian|last=Lombard|num=74|pos=G|class=JR}}
+{{American football roster/Player|first=Mark|last=Harrell|num=75|pos=OL|class=FR}}
+{{American football roster/Player|first=Matt|last=Hegarty|num=77|pos=C|class=SO}}
+{{American football roster/Player|first=Ronnie|last=Stanley|num=78|pos=OT|class=FR|link=y}}
+{{American football roster/Player|first=Tyler|last=Eifert|num=80|pos=TE|class=SR|link=y}}
+{{American football roster/Player|first=John|last=Goodman|num=81|pos=WR|class=GR}}
+{{American football roster/Player|first=Justin|last=Ferguson|num=82|pos=WR|class=FR}}
+{{American football roster/Player|first=Alex|last=Welch|num=82|pos=TE|class=JR}}
+{{American football roster/Player|first=Gerard|last=Martinez|num=83|pos=WR|class=FR}}
+{{American football roster/Player|first=Andre|last=Smith|num=84|pos=WR|class=SO}}
+{{American football roster/Player|first=Troy|last=Niklas|num=85|pos=TE|class=SO|link=y}}
+{{American football roster/Player|first=Daniel|last=Smith|num=87|pos=WR|class=JR}}
+{{American football roster/Player|first=Jake|last=Golic|num=88|pos=TE|class=SR}}
+|defensive_players=
+{{American football roster/Player|first=Bennett|last=Jackson|num=2|pos=CB|class=JR|link=y}}
+{{American football roster/Player|first=Eilar|last=Hardy|num=4|pos=S|class=SO}}
+{{American football roster/Player|first=Manti|last=Te'o|num=5|pos=MLB|class=SR|link=y|dab=Manti Teʻo}}
+{{American football roster/Player|first=KeiVarae|last=Russell|num=6|pos=CB|class=FR|link=y}}
+{{American football roster/Player|first=Stephon|last=Tuitt|num=7|pos=DE|class=SO|link=y}}
+{{American football roster/Player|first=Kendall|last=Moore|num=8|pos=MLB|class=JR}}
+{{American football roster/Player|first=Louis|last=Nix III|num=9|pos=NG|class=JR|link=y|dab=Louis Nix}}
+{{American football roster/Player|first=Ishaq|last=Williams|num=11|pos=OLB|class=SO|link=y}}
+{{American football roster/Player|first=Danny|last=Spond|num=13|pos=OLB|class=JR}}
+{{American football roster/Player|first=Dan|last=McCarthy|num=15|pos=S|class=GR}}
+{{American football roster/Player|first=Chris|last=Badger|num=16|pos=S|class=FR}}
+{{American football roster/Player|first=Zeke|last=Motta|num=17|pos=S|class=SR|link=y}}
+{{American football roster/Player|first=Jalen|last=Brown|num=21|pos=CB|class=SO}}
+{{American football roster/Player|first=Elijah|last=Shumate|num=22|pos=S|class=FR}}
+{{American football roster/Player|first=Lo|last=Wood|num=23|pos=CB|class=JR}}
+{{American football roster/Player|first=Chris|last=Salvi|num=24|pos=S|class=SR|link=y}}
+{{American football roster/Player|first=Jamoris|last=Slaughter|num=26|pos=S|class=GR|link=y}}
+{{American football roster/Player|first=Austin|last=Collinsworth|num=28|pos=S|class=JR}}
+{{American football roster/Player|first=Nicky|last=Baratti|num=29|pos=S|class=FR}}
+{{American football roster/Player|first=Ben|last=Councell|num=30|pos=OLB|class=SO}}
+{{American football roster/Player|first=John|last=Turner|num=31|pos=S|class=FR}}
+{{American football roster/Player|first=C.J.|last=Prosise|num=34|pos=S|class=FR|link=y|dab=C. J. Prosise}}
+{{American football roster/Player|first=Joe|last=Romano|num=35|pos=CB|class=JR}}
+{{American football roster/Player|first=Will|last=Salvi|num=36|pos=CB|class=SR}}
+{{American football roster/Player|first=Joe|last=Schmidt|num=38|pos=MLB|class=SO}}
+{{American football roster/Player|first=Matthias|last=Farley|num=41|pos=S|class=SO|link=y}}
+{{American football roster/Player|first=Ernie|last=Soto|num=42|pos=S|class=SO}}
+{{American football roster/Player|first=Josh|last=Atkinson|num=43|pos=CB|class=SO}}
+{{American football roster/Player|first=Carlo|last=Calabrese|num=44|pos=MLB|class=SR}}
+{{American football roster/Player|first=Romeo|last=Okwara|num=45|pos=OLB|class=FR|link=y}}
+{{American football roster/Player|first=Eamon|last=McOsker|num=46|pos=S|class=FR}}
+{{American football roster/Player|first=Connor|last=Cavalaris|num=47|pos=S|class=SO}}
+{{American football roster/Player|first=Dan|last=Fox|num=48|pos=MLB|class=SR|link=y|dab=Dan Fox (American football)}}
+{{American football roster/Player|first=Blake|last=Breslau|num=49|pos=S|class=SR}}
+{{American football roster/Player|first=Chase|last=Hounshell|num=50|pos=DE|class=SO}}
+{{American football roster/Player|first=Justin|last=Utupo|num=53|pos=DE|class=JR}}
+{{American football roster/Player|first=Kevin|last=Walsh|num=54|pos=LB|class=SR}}
+{{American football roster/Player|first=Prince|last=Shembo|num=55|pos=OLB|class=JR|link=y}}
+{{American football roster/Player|first=Anthony|last=Rabasa|num=56|pos=OLB|class=SO}}
+{{American football roster/Player|first=Jarrett|last=Grace|num=59|pos=MLB|class=SO}}
+{{American football roster/Player|first=Grant|last=Patton|num=63|pos=DE|class=SR}}
+{{American football roster/Player|first=Kevin|last=Carr|num=67|pos=DE|class=JR}}
+{{American football roster/Player|first=Tony|last=Springmann|num=69|pos=NG|class=SO}}
+{{American football roster/Player|first=Arturo|last=Martinez|num=86|pos=DE|class=JR}}
+{{American football roster/Player|first=Kapron|last=Lewis-Moore|num=89|pos=DE|class=GR|link=y}}
+{{American football roster/Player|first=Sheldon|last=Day|num=91|pos=DE|class=FR|link=y}}
+{{American football roster/Player|first=Tyler|last=Stockton|num=92|pos=NG|class=SR|link=y}}
+{{American football roster/Player|first=Connor|last=Little|num=93|pos=OLB|class=SO}}
+{{American football roster/Player|first=Jarron|last=Jones|num=94|pos=DE|class=FR|link=y}}
+{{American football roster/Player|first=Kona|last=Schwenke|num=96|pos=NG|class=JR|link=y}}
+|special_teams_players=
+{{American football roster/Player|first=Kyle|last=Brindza|num=27|pos=K|class=SO|link=y}}
+{{American football roster/Player|first=Ben|last=Turk|num=35|pos=P|class=SR}}
+{{American football roster/Player|first=Jude|last=Rhodes|num=39|pos=K|class=JR}}
+{{American football roster/Player|first=Nick|last=Tausch|num=40|pos=K|class=SR}}
+{{American football roster/Player|first=Jordan|last=Cowart|num=60|pos=LS|class=SR}}
+{{American football roster/Player|first=Scott|last=Daly|num=61|pos=LS|class=FR|link=y}}
+}}
+{{American football roster/Footer
+|head_coach=
+*[[Brian Kelly (American football coach)|Brian Kelly]]
+|asst_coach=
+*[[Bob Diaco]] – ''Assistant Head Coach/Defensive Coord./Linebackers''
+*Paul Longo – ''Director of Football Strength and Conditioning''
+*[[Chuck Martin (American football)|Chuck Martin]] – ''Offensive Coordinator/Quarterbacks''
+*[[Tony Alford]] – ''Running Backs/Slot Wide Receivers/Recruiting Coord.''
+*[[Scott Booker]] – ''Tight Ends/Special Teams Coordinator''
+*[[Kerry Cooks]] – ''Co-Defensive Coordinator/Cornerbacks''
+*[[Mike Denbrock]] – ''Outside Wide Receivers/Passing Game Coordinator''
+*Bob Elliott – ''Safeties''
+*[[Mike Elston (American football coach)|Mike Elston]] – ''Defensive Line''
+*[[Harry Hiestand]] – ''Offensive Line/Running Game Coordinator''
+*Bill Brechin – ''Graduate Assistant (Offense)''
+*Corey Brown – ''Graduate Assistant (Defense)''
+*[[David Grimes (American football)|David Grimes]] – ''Assistant Strength & Conditioning Coach''
+*Josh Reardon – ''Graduate Assistant (Defense)''
+*Pat Welsh – ''Graduate Assistant (Offense)''
+*Tim Collins – ''Video Coordinator''
+*Julie DeBuysser – ''Senior Staff Assistant-Assistant Coaches''
+*Rob Hunt – ''Head Football Athletic Trainer''
+*Ernest Jones – ''Director of Player Development and Engagement''
+*Chad Klunder – ''Director of Football Operations''
+*Sarah Lawless – ''Recruiting Services Coordinator''
+*Tim McDonnell – ''Director of Football Personnel''
+*David Peloquin – ''Director of Football Development''
+*Beth Rex – ''Director of Football Administration''
+*Joy Schosker – ''Senior Staff Assistant''
+|roster_url=https://web.archive.org/web/20121011013732/http://www.und.com/sports/m-footbl/mtt/nd-m-footbl-mtt.html
+}}
+
+===Recruiting class===
+Notre Dame received 17 commitments in the 2012 recruiting class. Those include commitments from three early-enrollees: defensive tackle [[Sheldon Day]], quarterback [[Gunner Kiel]], and cornerback Tee Shepard.
+{{College Athlete Recruit Start|40=yes|collapse=yes|year=2012}}
+{{College Athlete Recruit Entry
+| recruit    = Nick Baratti
+| position   = ATH/DB
+| hometown   = Spring, TX
+| highschool = Klein Oak HS
+| feet   = 6
+| inches = 2
+| weight = 215
+| 40     = 4.55
+| commitdate   = 4/16/2011
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 77
+}}
+{{College Athlete Recruit Entry
+| recruit    =Chris Brown
+| position   = WR
+| hometown   = Hanahan, SC
+| highschool = Hanahan HS
+| feet   = 6
+| inches = 2
+| weight = 185
+| 40     = 4.4
+| commitdate   = 9/18/2011
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 78
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Scott Daly]]
+| position   = LS
+| hometown   = Downers Grove, IL
+| highschool = South HS
+| feet   = 6
+| inches = 3
+| weight = 230
+| 40     = –
+| commitdate   = 4/16/2011
+| scout stars  = 2
+| rivals stars = 2
+| espn grade   = 73
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Sheldon Day]]
+| position   = DT
+| hometown   = Indianapolis, IN
+| highschool = Warren Central HS
+| feet   = 6
+| inches = 2
+| weight = 280
+| 40     = 4.4
+| commitdate   = 8/03/2011
+| scout stars  = 5
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College Athlete Recruit Entry
+| recruit    = Justin Fergurson
+| position   = WR
+| hometown   = Pembroke Pines, FL
+| highschool = Charles W. Flanagan HS
+| feet   = 6
+| inches = 2
+| weight = 205
+| 40     = 4.5
+| commitdate   = 5/02/2011
+| scout stars = 3
+| rivals stars = 3
+| espn grade   = 81
+}}
+{{College Athlete Recruit Entry
+| recruit    = Mark Harrell
+| position   = OL
+| hometown   = Charlotte, NC
+| highschool = Charlotte Catholic HS
+| feet   = 6
+| inches = 5
+| weight = 270
+| 40     = –
+| commitdate   = 5/19/2011
+| scout stars  = 3
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College Athlete Recruit Entry
+| recruit    = Jarron Jones
+| position   = OL/DL
+| hometown   = Rochester, NY
+| highschool = Aquinas Institute HS
+| feet   = 6
+| inches = 5
+| weight = 290
+| 40     = –
+| commitdate   = 8/29/2011
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Gunner Kiel]]
+| position   = QB
+| hometown   = Columbus, IN
+| highschool = Columbus East HS
+| feet   = 6
+| inches = 4
+| weight = 215
+| 40     = –
+| commitdate   = 1/17/2011
+| scout stars  = 5
+| rivals stars = 5
+| espn grade   = 82
+}}
+{{College Athlete Recruit Entry
+| recruit    = William Mahone
+| position   = RB
+| hometown   = Youngstown, OH
+| highschool = Fitch HS
+| feet   = 6
+| inches = 0
+| weight = 205
+| 40     = –
+| commitdate   = 9/30/2011
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College Athlete Recruit Entry
+| recruit    = Davonte Neal
+| position   = ATH
+| hometown   = Scottsdale, AZ
+| highschool = Chaparral HS
+| feet   = 5
+| inches = 9
+| weight = 175
+| 40     = –
+| commitdate   = 2/21/2011
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 85
+}}
+{{College Athlete Recruit Entry
+| recruit    = Romeo Okwara
+| position   = DE/OLB
+| hometown   = Charlotte, NC
+| highschool = Ardrey Kell HS
+| feet   = 6
+| inches = 4
+| weight = 235
+| 40     = –
+| commitdate   = 7/10/2011
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 77
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[C. J. Prosise]]
+| position   = DB
+| hometown   = Madison County, VA
+| highschool = Woodberry Forest HS
+| feet   = 6
+| inches = 1
+| weight = 190
+| 40     = 4.5
+| commitdate   = 5/29/2011
+| scout stars  = 4
+| rivals stars = 3
+| espn grade   = 79
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[KeiVarae Russell]]
+| position   = WR/RB
+| hometown   = Everett, WA
+| highschool = Mariner HS
+| feet   = 5
+| inches = 11
+| weight = 170
+| 40     = –
+| commitdate   = 12/29/2011
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College Athlete Recruit Entry
+| recruit    = Tee Shepard
+| position   = CB
+| hometown   = Fresno, CA
+| highschool = Central High East Campus HS
+| feet   = 6
+| inches = 0
+| weight = 180
+| 40     = –
+| commitdate   = 3/02/2011
+| scout stars  = 5
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College Athlete Recruit Entry
+| recruit    = Elijah Shumate
+| position   = DB
+| hometown   = Ramsey, NJ
+| highschool = Don Bosco Prep HS
+| feet   = 6
+| inches = 1
+| weight = 205
+| 40     = 4.5
+| commitdate   = 4/27/2010
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 80
+}}
+{{College Athlete Recruit Entry
+| recruit    = [[Ronnie Stanley]]
+| position   = OT
+| hometown   = Las Vegas, NV
+| highschool = Bishop Gorman HS
+| feet   = 6
+| inches = 6
+| weight = 285
+| 40     = –
+| commitdate   = 12/15/2011
+| scout stars  = 4
+| rivals stars = 4
+| espn grade   = 79
+}}
+{{College Athlete Recruit Entry
+| recruit    = John Turner
+| position   = DB
+| hometown   = Indianapolis, IN
+| highschool = Cathedral HS
+| feet   = 6
+| inches = 1
+| weight = 195
+| 40     = –
+| commitdate   = 6/26/2011
+| scout stars  = 3
+| rivals stars = 3
+| espn grade   = 76
+}}
+{{College Athlete Recruit End
+| 40               = yes
+| year             = 2012
+| rivals ref title = Notre Dame Commit List 2012
+| scout ref title  = Scout.com Football Recruiting: Notre Dame
+| espn ref title   = 2012 Player Commitments – Notre Dame
+| rivals school    = notredame
+| scout s          = 109
+| espn schoolid    = 87
+| scout overall    = 16
+| rivals overall   = 20
+| espn overall    = 9
+| accessdate       = 2012-07-08
+| collapse      = yes
+}}
+
+==Statistics==
+'''Passing'''
+# [[Everett Golson]] - 187 of 318 (58.8%) for 2,405 yards, 12 touchdowns, 6 interceptions, and a 131.0 [[passer rating]]
+# [[Tommy Rees (American football)|Tommy Rees]] - 34 of 59 (57.6%) for 436 yards, 2 touchdowns, 2 interceptions, and a 124.1 passer rating.
+<ref name=stat/>
+
+'''Rushing'''
+# [[Theo Riddick]] - 917 yards on 190 carries, 4.8-yard average, 5 touchdowns
+# [[Cierre Wood]] - 742 yards on 113, 6.5-yard average, 4 touchdowns
+# [[George Atkinson III]] - 361 yards on 51 carries, 7.1-yard average, 5 touchdowns
+# [[Everett Golson]] - 298 yars on 94 carries, 3.2-yard average, 6 touchdowns
+# Cam Daniels - 125 yards on 23 carries, 5.4-yard average, 1 touchdown
+<ref name=stat/>
+
+'''Receiving'''
+# [[Tyler Eifert]] (TE) - 50 reeptions for 685 yards, 13.7-yard average, 4 touchdowns
+# [[T.J. Jones]] (WR) - 50 receptions for 649 yards, 13.0-yard average, 4 touchdowns
+# [[DaVaris Daniels]]  (WR) - 31 receptions for 490 yards, 15.8-yard average, 0 touchdowns
+# [[Theo Riddick]] (RB) - 36 receptions for 370 yards, 10.3-yard average, 2 touchdowns
+# Robby Toma (WR) - 24 receptions for 252 yards, 10.5-yard average, 0 touchdowns
+# John Goodman (WR) - 7 receptions for 159 yards, 22.7-yard average, 3 touchdowns
+<ref name=stat/> 
+
+'''Tackles'''
+# [[Manti Te'o]] (LB) - 113 total tackles, 55 solo tackles, 7 interceptions
+# [[Zeke Motta]] (DB) - 77 total tackles, 39 solo tackles
+# [[Bennett Jackson]] (DB) - 65 total tackles, 45 solo tackles
+# [[Dan Fox (American football)|Dan Fox]] (LB) - 63 total tackles, 30 solo tackles
+# [[KeiVarae Russell]] (DB) - 59 total tackles, 37 solo tackles
+# [[Prince Shembo]] (LB) - 51 total tackles, 22 solo tackles, 10.5 tackles for loss, 7.5 sacks
+# [[Louis Nix III]] (DL) - 50 total tackles, 20 solo tackles, 7.5 tackles for loss
+# [[Stephon Tuitt]] (DL) - 47 total tackles, 24 solo tackles, 13.0 tackles for loss, 12.0 sacks
+<ref name=stat/>
+
+'''Scoring'''
+# [[Kyle Brindza]] (K) - 97 points, 28 of 29 PAT, 23 of 31 field goals
+# [[Theo Riddick]] (RB) - 42 points, 7 touchdowns
+# [[Everett Golson]] (QB) - 38 points, 6 touchdowns, 1 two-point conversion
+# [[George Atkinson III]] (RB) - 30 points, 5 touchdowns
+<ref name=stat/>
+
+==Awards and honors==
+'''All-Americans'''
+{| class="wikitable" style="text-align:center"
+|-
+{{CollegeSecondaryHeader|team=Notre Dame Fighting Irish|{{color|#000033|Name}}|[[College Football All-America Team#Associated Press|{{color|#000033|''AP''}}]]|[[College Football All-America Team#AFCA|{{color|#000033|''AFCA''}}]]|[[College Football All-America Team#FWAA|{{color|#000033|''FWAA''}}]]|[[College Football All-America Team#Sporting News|{{color|#000033|''TSN''}}]]|[[College Football All-America Team#WCFF|{{color|#000033|''WCFF''}}]]| [[College Football All-America Team#WCFF|{{color|#000033|Athlon}}]]<ref>{{cite news|url=http://www.athlonsports.com/college-football/college-footballs-2012-postseason-all-america-team|title=College Football's 2012 Postseason All-America Team|publisher= athlonsports.com|access-date=2012-12-05}}</ref>| [[College Football All-America Team#Others|{{color|#000033|CBS}}]]| [[College Football All-America Team#Others|{{color|#000033|CFN}}]]| [[College Football All-America Team#Others|{{color|#000033|ESPN}}]]| [[College Football All-America Team#Others|{{color|#000033|PFW}}]]| [[College Football All-America Team#Others|{{color|#000033|Rivals}}]]| [[College Football All-America Team#Others|{{color|#000033|Scout}}]]| [[College Football All-America Team#Others|{{color|#000033|SI}}]]| [[College Football All-America Team#Others|{{color|#000033|Yahoo}}]]}}
+|-
+| [[Braxston Cave]], C || 3 ||   ||   || 3 || || 2 || 2 ||  ||  ||  ||  ||  ||  ||
+|-
+| [[Tyler Eifert]], TE || 2 ||   ||   || 2 || 2 ||  || 2 ||   ||  || 1 ||  || 2 || 2 ||
+|-
+| [[Zack Martin (American football)|Zack Martin]], OL ||  ||   ||   ||  || 2 || ||  ||   ||  || ||  ||  ||  ||
+|-
+| [[Zeke Motta]], S ||  ||  ||   ||  ||  ||  ||  ||   ||  || Hon. Mention ||  ||  || Hon. Mention ||
+|-
+| [[Louis Nix III|Louis Nix]], NG ||  ||   ||   ||  ||  || || 3 ||   ||  || ||  ||  ||  ||
+|-
+| [[Manti Te'o]], LB † || 1 || 1 || 1 || 1 || 1 || 1 || 1 ||   || 1 || 1 ||  || 1 || 1 ||
+|-
+| [[Stephon Tuitt]], DT || 2 ||   ||   || 2 || 2 || 2 || 1 ||   || 1 || Hon. Mention ||  ||  || 1 ||
+|-
+| colspan=15 style="{{CollegePrimaryStyle|Notre Dame Fighting Irish|color=white|border=0}};font-size:88%" |†denotes unanimous selection. NCAA recognizes a selection to all five of the AP, AFCA, FWAA, SN and WCFF 1st teams for unanimous selections and three of five for consensus selections
+|}'''Source:'''<ref name="2012 ND Unanimous All-Americans">{{cite web|url=https://fightingirish.com/news/2012/12/14/manti-teo-named-33rd-unanimous-all-american-in-school-history|work=Notre Dame Fighting Irish|title=Manti Te'o Named 33rd Unanimous All-American in School History|date=2012-10-13|access-date=2012-11-19|archive-url=https://web.archive.org/web/20130306210945/http://www.und.com/sports/m-footbl/spec-rel/121412aac.html|archive-date=2013-03-06|url-status=live}}</ref>
+
+==References==
+{{Reflist}}
+
+{{Notre Dame Fighting Irish football navbox}}
+
+[[Category:2012 NCAA Division I FBS independents football season|Notre Dame]]
+[[Category:Notre Dame Fighting Irish football seasons]]
+[[Category:2012 in sports in Indiana|Notre Dame Fighting Irish football]]

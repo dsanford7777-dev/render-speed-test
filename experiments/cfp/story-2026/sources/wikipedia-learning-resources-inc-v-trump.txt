@@ -1,0 +1,35 @@
+INFOBOX
+Litigants = Learning Resources, Inc. v. Trump
+Litigants2 = Trump v. V.O.S. Selections, Inc.
+ArgueDate = November 5
+ArgueYear = 2025
+DecideDate = February 20
+DecideYear = 2026
+FullName = Learning Resources, Inc., et al. v. Donald J. Trump, et al. Donald J. Trump, et al., v. V.O.S. Selections, Inc.
+USVol = 607
+USPage = 229
+Docket = 24-1287
+Docket2 = 25-250
+OralArgument = https://www.oyez.org/cases/2025/24-1287
+Opinion = https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf
+QuestionsPresented = 1. Whether the International Emergency Economic Powers Act (IEEPA), Pub. L. No. 95-223, Tit. II, 91 Stat. 1626, authorizes the tariffs imposed by President Trump pursuant to the national emergencies declared or continued in Proclamation 10886 and Executive Orders 14157, 14193, 14194, 14195, and 14257, as amended. 2. If IEEPA authorizes the tariffs, whether the statute unconstitutionally delegates legislative authority to the President.
+Holding = IEEPA does not authorize the President to impose tariffs.
+Majority = Roberts (parts I, II–A–1, and II–B)
+JoinMajority = Sotomayor, Kagan, Gorsuch, Barrett, Jackson
+Plurality = Roberts (parts II–A–2 and III)
+JoinPlurality = Gorsuch, Barrett
+Concurrence = Gorsuch
+Concurrence2 = Barrett
+Concurrence3 = Kagan (in part and in judgment)
+JoinConcurrence3 = Sotomayor, Jackson
+Concurrence4 = Jackson (in part and in judgment)
+Dissent = Thomas
+Dissent2 = Kavanaugh
+JoinDissent2 = Thomas, Alito
+LawsApplied = U.S. Const. art. I, International Emergency Economic Powers Act
+
+LEAD
+Learning Resources, Inc. v. Trump, 607 U.S. 229 (2026), is a decision of the Supreme Court of the United States in which the Court held that the International Emergency Economic Powers Act (IEEPA), an economic sanctions law, does not authorize the president to unilaterally set tariffs. The ruling vacated many of the tariffs implemented during the second Trump administration.
+In February 2025, President Donald Trump announced tariffs on imports from Canada and Mexico, and separately from China, citing the IEEPA as the statutory authority for doing so. After implementing other tariffs citing different statutory authorities, Trump announced the global Liberation Day tariffs also citing the IEEPA the following April. Multiple lawsuits from affected companies and U.S. states were filed shortly after this announcement, including both Learning Resources, Inc. v. Trump and Trump v. V.O.S. Selections, Inc., challenging the president's authority to issue tariffs under IEEPA.
+In Learning Resources, the District Court for the District of Columbia ruled the tariffs were unconstitutional in May 2025. In Trump v. V.O.S. Selections, the United States Court of International Trade (CIT) ruled in May 2025 that the president does not have the authority to use the IEEPA to set tariffs in this way, and permanently enjoined the government from enforcing them. The CIT's ruling was upheld on appeal by the en banc Federal Circuit Appeals Court in August 2025. In both cases, the lower courts stayed their injunctions to allow Trump to appeal the rulings to the Supreme Court.
+The Supreme Court granted both petitions in September and consolidated them into a single case. The Court expedited scheduling of oral arguments, which were heard on November 5, 2025. Court observers believed a majority of the justices expressed skepticism towards the government's rationale for the tariffs during the oral session. In its opinion of February 20, 2026 with a 6–3 vote, the Court decided that this matter is within the exclusive jurisdiction of the CIT, and ordered the dismissal of the Learning Resources case from the District of Columbia court. The Court affirmed the CIT ruling in V.O.S. Selections against the tariffs, though did not rule on the manner of tariff repayment. Since the decision, refunds have been issued by the United States Customs and Border Protection to those businesses that had paid IEEPA tariffs, while Trump has enacted other tariffs through limited routes previously passed into law by Congress, such as through the Trade Expansion Act and the Trade Act of 1974.

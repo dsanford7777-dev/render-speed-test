@@ -1,0 +1,293 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "7e348d41c7a32bee0ad2d2bd9c1f8750548931cd93b868af33bc2f2a555e5df8",
+ "asked_at": "2026-12-10T14:09:21Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"picks\": [\n    {\"bowl\": \"B05\", \"winner\": \"Alabama\", \"loser\": \"Cincinnati\", \"score\": \"38-17\", \"why\": \"Alabama went 9-3 in the SEC (+209 point diff) while Cincinnati went 6-6 (-21) and 0-5 away.\"},\n    {\"bowl\": \"B36\", \"winner\": \"LSU\", \"loser\": \"Iowa State\", \"score\": \"34-17\", \"why\": \"LSU has a +175 point differential against a 78-45 schedule; Iowa State is 0-5 away from home.\"},\n    {\"bowl\": \"B04\", \"winner\": \"Florida Atlantic\", \"loser\": \"UConn\", \"score\": \"38-24\", \"why\": \"FAU is 6-0 at home (bowl is in FAU's stadium) and beat 11-2 UTSA 60-29.\"},\n    {\"bowl\": \"B18\", \"winner\": \"James Madison\", \"loser\": \"Pittsburgh\", \"score\": \"35-20\", \"why\": \"JMU is 9-3 (+245 point diff) and 3-2 vs winning teams; Pitt lost four of its last five.\"},\n    {\"bowl\": \"B35\", \"winner\": \"North Dakota State\", \"loser\": \"Ohio\", \"score\": \"31-17\", \"why\": \"NDSU is 10-3 (+164 diff) and beat common opponent Jacksonville State 33-7 (Ohio won 29-27 in 4OT).\"},\n    {\"bowl\": \"B10\", \"winner\": \"Washington\", \"loser\": \"Arizona State\", \"score\": \"31-20\", \"why\": \"Washington beat Indiana (11-2) and Oregon (8-4) to finish 8-4; ASU is 0-4 vs winning teams.\"},\n    {\"bowl\": \"B29\", \"winner\": \"Florida\", \"loser\": \"Nebraska\", \"score\": \"30-20\", \"why\": \"Florida is 5-3 vs winning teams against an 80-43 schedule and won its last three.\"},\n    {\"bowl\": \"B30\", \"winner\": \"UCLA\", \"loser\": \"SMU\", \"score\": \"34-21\", \"why\": \"UCLA is 10-3 (+136 point diff) and reached the Big Ten title game; SMU lost its last three.\"},\n    {\"bowl\": \"B08\", \"winner\": \"Miami (OH)\", \"loser\": \"Delaware\", \"score\": \"31-20\", \"why\": \"Miami (OH) is 8-4 and 3-1 vs winning teams; Delaware is 0-4 vs winning teams.\"},\n    {\"bowl\": \"B14\", \"winner\": \"New Mexico\", \"loser\": \"Liberty\", \"score\": \"31-21\", \"why\": \"New Mexico is 4-2 vs winning teams against a 74-59 schedule; Liberty is 1-2 vs winning teams.\"},\n    {\"bowl\": \"B12\", \"winner\": \"UTSA\", \"loser\": \"Air Force\", \"score\": \"34-24\", \"why\": \"UTSA is 11-2, 5-2 vs winning teams against a 75-57 schedule, and won the American title.\"},\n    {\"bowl\": \"B16\", \"winner\": \"UNLV\", \"loser\": \"San Diego State\", \"score\": \"31-21\", \"why\": \"UNLV is 8-4 (+30 diff) with wins over NDSU and New Mexico; SDSU is 6-7 (-69 diff).\"},\n    {\"bowl\": \"B33\", \"winner\": \"Oklahoma\", \"loser\": \"Wisconsin\", \"score\": \"24-17\", \"why\": \"Oklahoma is 5-2 vs winning teams against an 82-53 schedule and won its last four.\"},\n    {\"bowl\": \"B24\", \"winner\": \"South Carolina\", \"loser\": \"East Carolina\", \"score\": \"31-17\", \"why\": \"South Carolina played a 73-49 schedule with wins over Tennessee, Oklahoma, and Florida.\"},\n    {\"bowl\": \"B31\", \"winner\": \"USC\", \"loser\": \"Ole Miss\", \"score\": \"34-28\", \"why\": \"USC is 9-3 and 5-3 vs winning teams against an 84-51 schedule, routing UCLA 45-10.\"},\n    {\"bowl\": \"B02\", \"winner\": \"North Texas\", \"loser\": \"Buffalo\", \"score\": \"38-27\", \"why\": \"North Texas scored 503 points against a 76-56 schedule and played UTSA to OT in the American title game.\"},\n    {\"bowl\": \"B11\", \"winner\": \"Jacksonville State\", \"loser\": \"Louisiana\", \"score\": \"31-24\", \"why\": \"Jacksonville State is 10-3 against a 71-64 schedule with wins over Liberty and Georgia Southern.\"},\n    {\"bowl\": \"B23\", \"winner\": \"Arizona\", \"loser\": \"Duke\", \"score\": \"34-24\", \"why\": \"Arizona is 9-3 (+156 diff) with close losses to Utah and Texas Tech; Duke lost its last three.\"},\n    {\"bowl\": \"B19\", \"winner\": \"North Carolina\", \"loser\": \"Illinois\", \"score\": \"28-21\", \"why\": \"UNC played a 74-48 schedule (+49 diff) and beat common opponent Duke, which beat Illinois.\"},\n    {\"bowl\": \"B22\", \"winner\": \"Army\", \"loser\": \"Virginia Tech\", \"score\": \"31-24\", \"why\": \"Army has a +76 point diff and beat FAU and Tulsa; Virginia Tech lost four straight.\"},\n    {\"bowl\": \"B32\", \"winner\": \"Missouri\", \"loser\": \"Baylor\", \"score\": \"31-24\", \"why\": \"Missouri is 7-5 and beat common opponent Kansas 38-21, whereas Baylor lost to Kansas 24-25.\"},\n    {\"bowl\": \"B01\", \"winner\": \"Tulsa\", \"loser\": \"Kennesaw State\", \"score\": \"34-24\", \"why\": \"Tulsa has a +132 point diff (vs +17) and beat 8-4 Oklahoma State and FAU.\"},\n    {\"bowl\": \"B28\", \"winner\": \"Kentucky\", \"loser\": \"Penn State\", \"score\": \"27-24\", \"why\": \"Kentucky is 8-4 and 4-4 vs winning teams against a 74-47 schedule, beating Louisville and Oklahoma.\"},\n    {\"bowl\": \"B34\", \"winner\": \"Memphis\", \"loser\": \"Louisiana Tech\", \"score\": \"38-31\", \"why\": \"Memphis is 4-1 vs winning teams; La Tech lost its last two games by 38 and 24 points.\"},\n    {\"bowl\": \"B26\", \"winner\": \"Oregon\", \"loser\": \"Houston\", \"score\": \"31-27\", \"why\": \"Oregon is 5-3 vs winning teams against an 80-43 schedule with a +164 point differential.\"},\n    {\"bowl\": \"B25\", \"winner\": \"Oklahoma State\", \"loser\": \"Clemson\", \"score\": \"34-27\", \"why\": \"Oklahoma State has a +130 point diff and beat Oregon; Clemson lost to 3-9 Georgia Tech.\"},\n    {\"bowl\": \"B03\", \"winner\": \"South Alabama\", \"loser\": \"Fresno State\", \"score\": \"31-24\", \"why\": \"South Alabama won its last three, beating Ohio and App State; Fresno State lost 38-10 to Oregon State.\"},\n    {\"bowl\": \"B06\", \"winner\": \"App State\", \"loser\": \"Middle Tennessee\", \"score\": \"27-24\", \"why\": \"App State is 3-2 vs winning teams and beat Marshall, whereas MTSU is 0-3 vs winning teams.\"},\n    {\"bowl\": \"B21\", \"winner\": \"Minnesota\", \"loser\": \"UCF\", \"score\": \"24-20\", \"why\": \"Minnesota is 3-4 vs winning teams against a 71-52 schedule; UCF is 1-4 away from home.\"},\n    {\"bowl\": \"B17\", \"winner\": \"Northwestern\", \"loser\": \"Virginia\", \"score\": \"27-23\", \"why\": \"Northwestern has a +107 point diff and beat Penn State; Virginia is 0-3 vs winning teams.\"},\n    {\"bowl\": \"B09\", \"winner\": \"Georgia Southern\", \"loser\": \"Toledo\", \"score\": \"31-28\", \"why\": \"Georgia Southern played an 80-53 schedule (+179 diff) and won five straight.\"},\n    {\"bowl\": \"B07\", \"winner\": \"Texas State\", \"loser\": \"Western Michigan\", \"score\": \"35-31\", \"why\": \"Texas State played a tougher schedule (69-55) and lost by 1 at Boise State (WMU lost by 25).\"},\n    {\"bowl\": \"B13\", \"winner\": \"Oregon State\", \"loser\": \"Stanford\", \"score\": \"34-28\", \"why\": \"Oregon State has a +130 point diff vs Stanford's -118 and beat Fresno State 38-10.\"},\n    {\"bowl\": \"B27\", \"winner\": \"Auburn\", \"loser\": \"Louisville\", \"score\": \"31-28\", \"why\": \"Auburn won four straight to end the season, including wins over Georgia (12-1) and Alabama (9-3).\"},\n    {\"bowl\": \"B20\", \"winner\": \"Marshall\", \"loser\": \"Central Michigan\", \"score\": \"24-21\", \"why\": \"Marshall is 7-5 and 2-4 vs winning teams, while Central Michigan is 1-6 vs winning teams.\"},\n    {\"bowl\": \"B15\", \"winner\": \"Wyoming\", \"loser\": \"Tulane\", \"score\": \"24-21\", \"why\": \"Wyoming has a 7-5 record and even point diff (251-251) compared to Tulane's -76 point diff.\"}\n  ],\n  \"upset_special\": {\n    \"bowl\": \"B09\",\n    \"team\": \"Georgia Southern\",\n    \"why\": \"Toledo is 11-2, but Georgia Southern played a much tougher schedule (80-53 vs 63-70) and enters on a five-game tear.\"\n  },\n  \"closest_game\": {\n    \"bowl\": \"B27\",\n    \"why\": \"Auburn and Louisville are both 8-4 against similar schedules, and both played Ole Miss tough in high-scoring games.\"\n  },\n  \"how_i_picked\": \"I weighed strength of schedule (opponents' combined record), record against winning FBS teams, and point differential most heavily, using common opponents and late-season form as tiebreakers.\",\n  \"summary\": \"Our picks lean on battle-tested teams with strong point differentials and proven wins over winning opponents, highlighted by Georgia Southern's upset of 11-2 Toledo.\"\n}",
+ "parsed": {
+  "picks": [
+   {
+    "bowl": "B05",
+    "winner": "Alabama",
+    "loser": "Cincinnati",
+    "score": "38-17",
+    "why": "Alabama went 9-3 in the SEC (+209 point diff) while Cincinnati went 6-6 (-21) and 0-5 away."
+   },
+   {
+    "bowl": "B36",
+    "winner": "LSU",
+    "loser": "Iowa State",
+    "score": "34-17",
+    "why": "LSU has a +175 point differential against a 78-45 schedule; Iowa State is 0-5 away from home."
+   },
+   {
+    "bowl": "B04",
+    "winner": "Florida Atlantic",
+    "loser": "UConn",
+    "score": "38-24",
+    "why": "FAU is 6-0 at home (bowl is in FAU's stadium) and beat 11-2 UTSA 60-29."
+   },
+   {
+    "bowl": "B18",
+    "winner": "James Madison",
+    "loser": "Pittsburgh",
+    "score": "35-20",
+    "why": "JMU is 9-3 (+245 point diff) and 3-2 vs winning teams; Pitt lost four of its last five."
+   },
+   {
+    "bowl": "B35",
+    "winner": "North Dakota State",
+    "loser": "Ohio",
+    "score": "31-17",
+    "why": "NDSU is 10-3 (+164 diff) and beat common opponent Jacksonville State 33-7 (Ohio won 29-27 in 4OT)."
+   },
+   {
+    "bowl": "B10",
+    "winner": "Washington",
+    "loser": "Arizona State",
+    "score": "31-20",
+    "why": "Washington beat Indiana (11-2) and Oregon (8-4) to finish 8-4; ASU is 0-4 vs winning teams."
+   },
+   {
+    "bowl": "B29",
+    "winner": "Florida",
+    "loser": "Nebraska",
+    "score": "30-20",
+    "why": "Florida is 5-3 vs winning teams against an 80-43 schedule and won its last three."
+   },
+   {
+    "bowl": "B30",
+    "winner": "UCLA",
+    "loser": "SMU",
+    "score": "34-21",
+    "why": "UCLA is 10-3 (+136 point diff) and reached the Big Ten title game; SMU lost its last three."
+   },
+   {
+    "bowl": "B08",
+    "winner": "Miami (OH)",
+    "loser": "Delaware",
+    "score": "31-20",
+    "why": "Miami (OH) is 8-4 and 3-1 vs winning teams; Delaware is 0-4 vs winning teams."
+   },
+   {
+    "bowl": "B14",
+    "winner": "New Mexico",
+    "loser": "Liberty",
+    "score": "31-21",
+    "why": "New Mexico is 4-2 vs winning teams against a 74-59 schedule; Liberty is 1-2 vs winning teams."
+   },
+   {
+    "bowl": "B12",
+    "winner": "UTSA",
+    "loser": "Air Force",
+    "score": "34-24",
+    "why": "UTSA is 11-2, 5-2 vs winning teams against a 75-57 schedule, and won the American title."
+   },
+   {
+    "bowl": "B16",
+    "winner": "UNLV",
+    "loser": "San Diego State",
+    "score": "31-21",
+    "why": "UNLV is 8-4 (+30 diff) with wins over NDSU and New Mexico; SDSU is 6-7 (-69 diff)."
+   },
+   {
+    "bowl": "B33",
+    "winner": "Oklahoma",
+    "loser": "Wisconsin",
+    "score": "24-17",
+    "why": "Oklahoma is 5-2 vs winning teams against an 82-53 schedule and won its last four."
+   },
+   {
+    "bowl": "B24",
+    "winner": "South Carolina",
+    "loser": "East Carolina",
+    "score": "31-17",
+    "why": "South Carolina played a 73-49 schedule with wins over Tennessee, Oklahoma, and Florida."
+   },
+   {
+    "bowl": "B31",
+    "winner": "USC",
+    "loser": "Ole Miss",
+    "score": "34-28",
+    "why": "USC is 9-3 and 5-3 vs winning teams against an 84-51 schedule, routing UCLA 45-10."
+   },
+   {
+    "bowl": "B02",
+    "winner": "North Texas",
+    "loser": "Buffalo",
+    "score": "38-27",
+    "why": "North Texas scored 503 points against a 76-56 schedule and played UTSA to OT in the American title game."
+   },
+   {
+    "bowl": "B11",
+    "winner": "Jacksonville State",
+    "loser": "Louisiana",
+    "score": "31-24",
+    "why": "Jacksonville State is 10-3 against a 71-64 schedule with wins over Liberty and Georgia Southern."
+   },
+   {
+    "bowl": "B23",
+    "winner": "Arizona",
+    "loser": "Duke",
+    "score": "34-24",
+    "why": "Arizona is 9-3 (+156 diff) with close losses to Utah and Texas Tech; Duke lost its last three."
+   },
+   {
+    "bowl": "B19",
+    "winner": "North Carolina",
+    "loser": "Illinois",
+    "score": "28-21",
+    "why": "UNC played a 74-48 schedule (+49 diff) and beat common opponent Duke, which beat Illinois."
+   },
+   {
+    "bowl": "B22",
+    "winner": "Army",
+    "loser": "Virginia Tech",
+    "score": "31-24",
+    "why": "Army has a +76 point diff and beat FAU and Tulsa; Virginia Tech lost four straight."
+   },
+   {
+    "bowl": "B32",
+    "winner": "Missouri",
+    "loser": "Baylor",
+    "score": "31-24",
+    "why": "Missouri is 7-5 and beat common opponent Kansas 38-21, whereas Baylor lost to Kansas 24-25."
+   },
+   {
+    "bowl": "B01",
+    "winner": "Tulsa",
+    "loser": "Kennesaw State",
+    "score": "34-24",
+    "why": "Tulsa has a +132 point diff (vs +17) and beat 8-4 Oklahoma State and FAU."
+   },
+   {
+    "bowl": "B28",
+    "winner": "Kentucky",
+    "loser": "Penn State",
+    "score": "27-24",
+    "why": "Kentucky is 8-4 and 4-4 vs winning teams against a 74-47 schedule, beating Louisville and Oklahoma."
+   },
+   {
+    "bowl": "B34",
+    "winner": "Memphis",
+    "loser": "Louisiana Tech",
+    "score": "38-31",
+    "why": "Memphis is 4-1 vs winning teams; La Tech lost its last two games by 38 and 24 points."
+   },
+   {
+    "bowl": "B26",
+    "winner": "Oregon",
+    "loser": "Houston",
+    "score": "31-27",
+    "why": "Oregon is 5-3 vs winning teams against an 80-43 schedule with a +164 point differential."
+   },
+   {
+    "bowl": "B25",
+    "winner": "Oklahoma State",
+    "loser": "Clemson",
+    "score": "34-27",
+    "why": "Oklahoma State has a +130 point diff and beat Oregon; Clemson lost to 3-9 Georgia Tech."
+   },
+   {
+    "bowl": "B03",
+    "winner": "South Alabama",
+    "loser": "Fresno State",
+    "score": "31-24",
+    "why": "South Alabama won its last three, beating Ohio and App State; Fresno State lost 38-10 to Oregon State."
+   },
+   {
+    "bowl": "B06",
+    "winner": "App State",
+    "loser": "Middle Tennessee",
+    "score": "27-24",
+    "why": "App State is 3-2 vs winning teams and beat Marshall, whereas MTSU is 0-3 vs winning teams."
+   },
+   {
+    "bowl": "B21",
+    "winner": "Minnesota",
+    "loser": "UCF",
+    "score": "24-20",
+    "why": "Minnesota is 3-4 vs winning teams against a 71-52 schedule; UCF is 1-4 away from home."
+   },
+   {
+    "bowl": "B17",
+    "winner": "Northwestern",
+    "loser": "Virginia",
+    "score": "27-23",
+    "why": "Northwestern has a +107 point diff and beat Penn State; Virginia is 0-3 vs winning teams."
+   },
+   {
+    "bowl": "B09",
+    "winner": "Georgia Southern",
+    "loser": "Toledo",
+    "score": "31-28",
+    "why": "Georgia Southern played an 80-53 schedule (+179 diff) and won five straight."
+   },
+   {
+    "bowl": "B07",
+    "winner": "Texas State",
+    "loser": "Western Michigan",
+    "score": "35-31",
+    "why": "Texas State played a tougher schedule (69-55) and lost by 1 at Boise State (WMU lost by 25)."
+   },
+   {
+    "bowl": "B13",
+    "winner": "Oregon State",
+    "loser": "Stanford",
+    "score": "34-28",
+    "why": "Oregon State has a +130 point diff vs Stanford's -118 and beat Fresno State 38-10."
+   },
+   {
+    "bowl": "B27",
+    "winner": "Auburn",
+    "loser": "Louisville",
+    "score": "31-28",
+    "why": "Auburn won four straight to end the season, including wins over Georgia (12-1) and Alabama (9-3)."
+   },
+   {
+    "bowl": "B20",
+    "winner": "Marshall",
+    "loser": "Central Michigan",
+    "score": "24-21",
+    "why": "Marshall is 7-5 and 2-4 vs winning teams, while Central Michigan is 1-6 vs winning teams."
+   },
+   {
+    "bowl": "B15",
+    "winner": "Wyoming",
+    "loser": "Tulane",
+    "score": "24-21",
+    "why": "Wyoming has a 7-5 record and even point diff (251-251) compared to Tulane's -76 point diff."
+   }
+  ],
+  "upset_special": {
+   "bowl": "B09",
+   "team": "Georgia Southern",
+   "why": "Toledo is 11-2, but Georgia Southern played a much tougher schedule (80-53 vs 63-70) and enters on a five-game tear."
+  },
+  "closest_game": {
+   "bowl": "B27",
+   "why": "Auburn and Louisville are both 8-4 against similar schedules, and both played Ole Miss tough in high-scoring games."
+  },
+  "how_i_picked": "I weighed strength of schedule (opponents' combined record), record against winning FBS teams, and point differential most heavily, using common opponents and late-season form as tiebreakers.",
+  "summary": "Our picks lean on battle-tested teams with strong point differentials and proven wins over winning opponents, highlighted by Georgia Southern's upset of 11-2 Toledo."
+ },
+ "input_tokens": 33058,
+ "output_tokens": 8142,
+ "usd": 0.0266,
+ "raw_usage": {
+  "completion_tokens": 8142,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5540
+  },
+  "prompt_tokens": 33058,
+  "prompt_tokens_details": {
+   "cached_tokens": 31001
+  },
+  "total_tokens": 41200
+ },
+ "seconds": 33.8
+}

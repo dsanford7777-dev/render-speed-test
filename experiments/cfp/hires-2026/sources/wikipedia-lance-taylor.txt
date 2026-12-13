@@ -1,0 +1,16 @@
+SOURCE: Wikipedia, raw wikitext
+ADDRESS: https://en.wikipedia.org/w/index.php?title=Lance_Taylor_(American_football)&action=raw
+DOWNLOADED: 2026-12-10, 13:07 UTC, by the repo's fetch-files workflow on a GitHub runner
+TITLE: Lance Taylor (American football)
+REVISION: 2026-12-07T06:36:38Z
+EXCERPT: only the lines the hires sheet draws on, in the page's order; nothing inside a line was changed.
+
+| birth_date         = {{birth date and age|1981|7|17}}
+| player_team1      = [[Alabama Crimson Tide football|Alabama]]
+| coach_team4        = New York Jets ([[Quality control|QC]])
+| coach_team7        = [[Stanford Cardinal football|Stanford]] (RB)
+| coach_team8        = Carolina Panthers (WR)
+| coach_team9        = [[Notre Dame Fighting Irish football|Notre Dame]] (RB)
+| coach_team11       = [[Louisville Cardinals football|Louisville]] (OC)
+| coach_years12      = 2023–2026
+| awards             = FootballScoop.com Running Backs Coach of the Year (2015)<br>[[Mid-American Conference|MAC]] Coach of the Year (2025)

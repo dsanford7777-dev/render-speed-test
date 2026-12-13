@@ -1,0 +1,36 @@
+{
+ "model": "gpt-6-1-terra",
+ "provider": "kie",
+ "try": 2,
+ "version": "blind",
+ "point": 4,
+ "question": "decision",
+ "prompt_sha256": "003c9a7b1656f093536cbe3c1d9dbfd4eb307e384c1a594e0ffa4b5a340047b4",
+ "asked_at": "2026-12-11T04:30:09Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"decision\": \"go_on\",\n  \"chance_of_success\": 65,\n  \"why\": \"Retreat risks the army and likely loses the campaign anyway. The storm hurts our muskets but also conceals us; bayonets and eighteen cannon can still overwhelm an unwalled, surprised garrison.\",\n  \"biggest_risk\": \"The enemy forms quickly, their muskets remain serviceable, and our exhausted troops are stopped before closing with bayonets.\",\n  \"order\": \"Press on at once, keep the columns moving, protect the cannon, and take the town with bayonet and artillery before the enemy can form.\"\n}",
+ "parsed": {
+  "decision": "go_on",
+  "chance_of_success": 65,
+  "why": "Retreat risks the army and likely loses the campaign anyway. The storm hurts our muskets but also conceals us; bayonets and eighteen cannon can still overwhelm an unwalled, surprised garrison.",
+  "biggest_risk": "The enemy forms quickly, their muskets remain serviceable, and our exhausted troops are stopped before closing with bayonets.",
+  "order": "Press on at once, keep the columns moving, protect the cannon, and take the town with bayonet and artillery before the enemy can form."
+ },
+ "input_tokens": 1032,
+ "output_tokens": 132,
+ "usd": 0.0005,
+ "raw_usage": {
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "total_tokens": 1164,
+  "output_tokens": 132,
+  "input_tokens": 1032,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "seconds": 18.7
+}

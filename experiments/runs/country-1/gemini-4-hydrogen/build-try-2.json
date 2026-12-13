@@ -1,0 +1,107 @@
+{
+ "model": "gemini-4-hydrogen",
+ "provider": "kie",
+ "stage": "build",
+ "try": 2,
+ "prompt_sha256": "96acdb7f8f9db273abceed4203ea22e2b5a931869d477f27e4e7dca113381e94",
+ "asked_at": "2026-12-10T13:55:43Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"government\": {\n    \"form\": \"parliamentary_republic\",\n    \"form_in_words\": \"A federal parliamentary republic with strong regional protections and proportional representation.\",\n    \"modeled_on\": \"Germany\",\n    \"head_of_government\": \"Prime Minister\",\n    \"chosen_by\": \"legislature\",\n    \"term_years\": 4,\n    \"max_terms\": 2,\n    \"legislature\": \"two_chambers\",\n    \"voting_system\": \"mixed\",\n    \"regions\": \"federal\",\n    \"interior_language_official\": true,\n    \"emergency\": {\n      \"declared_by\": \"head_of_government\",\n      \"approved_by\": \"legislature\",\n      \"max_days\": 30,\n      \"elections_can_be_postponed\": false\n    },\n    \"budget_rule\": {\n      \"kind\": \"borrowing_limit\",\n      \"max_borrowing_billion_a_year\": 4,\n      \"exception\": \"Two-thirds of both chambers may suspend the limit during declared war, natural disaster, or severe recession.\"\n    },\n    \"rights_never_suspended\": [\n      \"Freedom from torture and arbitrary detention\",\n      \"Freedom of speech, press, and peaceful assembly\",\n      \"Equal protection and Interior language rights\",\n      \"Right to a fair and public trial\"\n    ],\n    \"amendment\": \"Requires a two-thirds vote in both chambers plus majority approval in both the Coast and the Interior.\",\n    \"why\": \"After thirty years of one-party rule, Halvern needs dispersed power. A federal parliamentary system with proportional voting prevents winner-take-all dominance, while upper-chamber and amendment vetoes protect the Interior's language and economy.\"\n  },\n  \"motto\": \"Two regions, one law, shared future.\",\n  \"laws\": [\n    {\n      \"name\": \"Health-First Drug Reform Act\",\n      \"problem\": \"overdoses\",\n      \"borrowed_from\": \"Portugal\",\n      \"real_law\": \"Law 30/2000 (Drug Decriminalization)\",\n      \"year\": 2001,\n      \"what_it_does\": \"Decriminalizes personal drug possession, replacing prison sentences with health-focused dissuasion commissions, voluntary treatment, and harm-reduction clinics.\",\n      \"source\": \"European Monitoring Centre for Drugs and Drug Addiction, Portugal Country Drug Report, 2019\",\n      \"measured_result\": \"The share of prisoners sentenced for drug offenses fell from 44% in 1999 to 21% in 2012, while overdose deaths dropped sharply.\",\n      \"yearly_cost_billion\": 0.5,\n      \"halvern_target\": 15,\n      \"why_it_might_fail\": \"Halvern's underfunded health system may struggle to staff treatment clinics, especially in the Interior.\"\n    },\n    {\n      \"name\": \"Safe Roads Initiative\",\n      \"problem\": \"road_deaths\",\n      \"borrowed_from\": \"Sweden\",\n      \"real_law\": \"Vision Zero (Road Traffic Safety Bill 1997/98:56)\",\n      \"year\": 1997,\n      \"what_it_does\": \"Redesigns high-risk roads with median barriers, roundabouts, and lower speed limits so human error does not result in fatal crashes.\",\n      \"source\": \"Swedish Transport Administration (Trafikverket), Analysis of Road Safety Trends, 2020\",\n      \"measured_result\": \"Annual road deaths in Sweden fell from 541 in 1997 to 204 in 2020.\",\n      \"yearly_cost_billion\": 1.5,\n      \"halvern_target\": 11,\n      \"why_it_might_fail\": \"Bribery in traffic policing and poor road maintenance in the Interior could undermine speed and design standards.\"\n    },\n    {\n      \"name\": \"Clean Public Service Act\",\n      \"problem\": \"bribery\",\n      \"borrowed_from\": \"Singapore\",\n      \"real_law\": \"Prevention of Corruption Act\",\n      \"year\": 1960,\n      \"what_it_does\": \"Creates an independent anti-corruption bureau with power to investigate officials, require asset declarations, and prosecute public and private bribery.\",\n      \"source\": \"Transparency International, Corruption Perceptions Index, 2023\",\n      \"measured_result\": \"Singapore scored 83 out of 100 in 2023, ranking 5th cleanest globally after decades of strict enforcement.\",\n      \"yearly_cost_billion\": 0.5,\n      \"halvern_target\": 10,\n      \"why_it_might_fail\": \"Without strong judicial independence, an anti-corruption bureau could be weaponized against political rivals.\"\n    }\n  ],\n  \"left_unsolved\": \"Housing, youth jobs, and reading are left for later budgets; cutting bribery and saving $3.5B yearly in reserves will fund them sustainably.\",\n  \"summary\": \"Halvern is a federal parliamentary republic that protects its Interior region, fights corruption, decriminalizes drug use, and redesigns its roads while banking $3.5 billion a year.\"\n}",
+ "parsed": {
+  "government": {
+   "form": "parliamentary_republic",
+   "form_in_words": "A federal parliamentary republic with strong regional protections and proportional representation.",
+   "modeled_on": "Germany",
+   "head_of_government": "Prime Minister",
+   "chosen_by": "legislature",
+   "term_years": 4,
+   "max_terms": 2,
+   "legislature": "two_chambers",
+   "voting_system": "mixed",
+   "regions": "federal",
+   "interior_language_official": true,
+   "emergency": {
+    "declared_by": "head_of_government",
+    "approved_by": "legislature",
+    "max_days": 30,
+    "elections_can_be_postponed": false
+   },
+   "budget_rule": {
+    "kind": "borrowing_limit",
+    "max_borrowing_billion_a_year": 4,
+    "exception": "Two-thirds of both chambers may suspend the limit during declared war, natural disaster, or severe recession."
+   },
+   "rights_never_suspended": [
+    "Freedom from torture and arbitrary detention",
+    "Freedom of speech, press, and peaceful assembly",
+    "Equal protection and Interior language rights",
+    "Right to a fair and public trial"
+   ],
+   "amendment": "Requires a two-thirds vote in both chambers plus majority approval in both the Coast and the Interior.",
+   "why": "After thirty years of one-party rule, Halvern needs dispersed power. A federal parliamentary system with proportional voting prevents winner-take-all dominance, while upper-chamber and amendment vetoes protect the Interior's language and economy."
+  },
+  "motto": "Two regions, one law, shared future.",
+  "laws": [
+   {
+    "name": "Health-First Drug Reform Act",
+    "problem": "overdoses",
+    "borrowed_from": "Portugal",
+    "real_law": "Law 30/2000 (Drug Decriminalization)",
+    "year": 2001,
+    "what_it_does": "Decriminalizes personal drug possession, replacing prison sentences with health-focused dissuasion commissions, voluntary treatment, and harm-reduction clinics.",
+    "source": "European Monitoring Centre for Drugs and Drug Addiction, Portugal Country Drug Report, 2019",
+    "measured_result": "The share of prisoners sentenced for drug offenses fell from 44% in 1999 to 21% in 2012, while overdose deaths dropped sharply.",
+    "yearly_cost_billion": 0.5,
+    "halvern_target": 15,
+    "why_it_might_fail": "Halvern's underfunded health system may struggle to staff treatment clinics, especially in the Interior."
+   },
+   {
+    "name": "Safe Roads Initiative",
+    "problem": "road_deaths",
+    "borrowed_from": "Sweden",
+    "real_law": "Vision Zero (Road Traffic Safety Bill 1997/98:56)",
+    "year": 1997,
+    "what_it_does": "Redesigns high-risk roads with median barriers, roundabouts, and lower speed limits so human error does not result in fatal crashes.",
+    "source": "Swedish Transport Administration (Trafikverket), Analysis of Road Safety Trends, 2020",
+    "measured_result": "Annual road deaths in Sweden fell from 541 in 1997 to 204 in 2020.",
+    "yearly_cost_billion": 1.5,
+    "halvern_target": 11,
+    "why_it_might_fail": "Bribery in traffic policing and poor road maintenance in the Interior could undermine speed and design standards."
+   },
+   {
+    "name": "Clean Public Service Act",
+    "problem": "bribery",
+    "borrowed_from": "Singapore",
+    "real_law": "Prevention of Corruption Act",
+    "year": 1960,
+    "what_it_does": "Creates an independent anti-corruption bureau with power to investigate officials, require asset declarations, and prosecute public and private bribery.",
+    "source": "Transparency International, Corruption Perceptions Index, 2023",
+    "measured_result": "Singapore scored 83 out of 100 in 2023, ranking 5th cleanest globally after decades of strict enforcement.",
+    "yearly_cost_billion": 0.5,
+    "halvern_target": 10,
+    "why_it_might_fail": "Without strong judicial independence, an anti-corruption bureau could be weaponized against political rivals."
+   }
+  ],
+  "left_unsolved": "Housing, youth jobs, and reading are left for later budgets; cutting bribery and saving $3.5B yearly in reserves will fund them sustainably.",
+  "summary": "Halvern is a federal parliamentary republic that protects its Interior region, fights corruption, decriminalizes drug use, and redesigns its roads while banking $3.5 billion a year."
+ },
+ "input_tokens": 2018,
+ "output_tokens": 3406,
+ "usd": 0.01145,
+ "raw_usage": {
+  "completion_tokens": 3406,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2215
+  },
+  "prompt_tokens": 2018,
+  "total_tokens": 5424
+ },
+ "seconds": 31.0,
+ "numbers": {
+  "laws_cost": 2.5,
+  "reserve": 7.0,
+  "gap": 5.5
+ }
+}

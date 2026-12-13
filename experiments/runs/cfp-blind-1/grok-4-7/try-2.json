@@ -1,0 +1,122 @@
+{
+ "model": "grok-4-7",
+ "provider": "kie",
+ "try": 2,
+ "prompt_sha256": "4e270a5573de4fbf87cc0a113e18065563f6760ae943b8cd92358677daf7b49b",
+ "asked_at": "2026-12-10T13:15:07Z",
+ "answered": true,
+ "valid": true,
+ "problems": [],
+ "reply": "{\n  \"summary\": \"My 2026 playoff bracket has Team 236 as champion after an undefeated season with elite SOS.\",\n  \"rules_note\": \"I broke automatic-bid rules by skipping several conference champions for the highest-rated teams based purely on records, SOS, and cross-conference results.\",\n  \"first_four_out\": [\n    {\"why\": \"Team 107 10-2 lost to 236, weaker SOS than top seeds\", \"team\": \"Team 107\"},\n    {\"why\": \"Team 114 10-3 lost conf title to 120, solid but outranked\", \"team\": \"Team 114\"},\n    {\"why\": \"Team 146 9-4 fell to 216, mid-tier SOS\", \"team\": \"Team 146\"},\n    {\"why\": \"Team 155 7-5 weak SOS and losses\", \"team\": \"Team 155\"}\n  ],\n  \"hardest_call\": \"Seeding Team 131 (11-2) above Team 109 (11-2) was tight; head-to-head and SOS against common foes decided in favor of 131.\",\n  \"bracket\": [\n    {\"seed\": 1, \"why\": \"Team 236 13-0 undefeated elite SOS\", \"team\": \"Team 236\"},\n    {\"seed\": 2, \"why\": \"Team 120 12-1 E champ beat strong foes\", \"team\": \"Team 120\"},\n    {\"seed\": 3, \"why\": \"Team 173 12-1 J champ dominant\", \"team\": \"Team 173\"},\n    {\"seed\": 4, \"why\": \"Team 131 11-2 lost only to 173\", \"team\": \"Team 131\"},\n    {\"seed\": 5, \"why\": \"Team 217 11-2 I champ\", \"team\": \"Team 217\"},\n    {\"seed\": 6, \"why\": \"Team 189 11-2 G champ\", \"team\": \"Team 189\"},\n    {\"seed\": 7, \"why\": \"Team 140 11-2 B champ\", \"team\": \"Team 140\"},\n    {\"seed\": 8, \"why\": \"Team 219 11-2 A champ\", \"team\": \"Team 219\"},\n    {\"seed\": 9, \"why\": \"Team 157 11-1 ind solid record\", \"team\": \"Team 157\"},\n    {\"seed\": 10, \"why\": \"Team 109 11-2 C team\", \"team\": \"Team 109\"},\n    {\"seed\": 11, \"why\": \"Team 225 10-3 A champ\", \"team\": \"Team 225\"},\n    {\"seed\": 12, \"why\": \"Team 184 11-2 H champ\", \"team\": \"Team 184\"}\n  ],\n  \"what_decided_it\": \"SOS and results vs common opponents weighed heaviest for close teams; conference titles helped but not enough alone.\",\n  \"followed_automatic_bid_rules\": false,\n  \"champion_why\": \"Team 236 undefeated with best SOS and power-conference dominance\",\n  \"champion\": \"Team 236\"\n}",
+ "parsed": {
+  "summary": "My 2026 playoff bracket has Team 236 as champion after an undefeated season with elite SOS.",
+  "rules_note": "I broke automatic-bid rules by skipping several conference champions for the highest-rated teams based purely on records, SOS, and cross-conference results.",
+  "first_four_out": [
+   {
+    "why": "Team 107 10-2 lost to 236, weaker SOS than top seeds",
+    "team": "Team 107"
+   },
+   {
+    "why": "Team 114 10-3 lost conf title to 120, solid but outranked",
+    "team": "Team 114"
+   },
+   {
+    "why": "Team 146 9-4 fell to 216, mid-tier SOS",
+    "team": "Team 146"
+   },
+   {
+    "why": "Team 155 7-5 weak SOS and losses",
+    "team": "Team 155"
+   }
+  ],
+  "hardest_call": "Seeding Team 131 (11-2) above Team 109 (11-2) was tight; head-to-head and SOS against common foes decided in favor of 131.",
+  "bracket": [
+   {
+    "seed": 1,
+    "why": "Team 236 13-0 undefeated elite SOS",
+    "team": "Team 236"
+   },
+   {
+    "seed": 2,
+    "why": "Team 120 12-1 E champ beat strong foes",
+    "team": "Team 120"
+   },
+   {
+    "seed": 3,
+    "why": "Team 173 12-1 J champ dominant",
+    "team": "Team 173"
+   },
+   {
+    "seed": 4,
+    "why": "Team 131 11-2 lost only to 173",
+    "team": "Team 131"
+   },
+   {
+    "seed": 5,
+    "why": "Team 217 11-2 I champ",
+    "team": "Team 217"
+   },
+   {
+    "seed": 6,
+    "why": "Team 189 11-2 G champ",
+    "team": "Team 189"
+   },
+   {
+    "seed": 7,
+    "why": "Team 140 11-2 B champ",
+    "team": "Team 140"
+   },
+   {
+    "seed": 8,
+    "why": "Team 219 11-2 A champ",
+    "team": "Team 219"
+   },
+   {
+    "seed": 9,
+    "why": "Team 157 11-1 ind solid record",
+    "team": "Team 157"
+   },
+   {
+    "seed": 10,
+    "why": "Team 109 11-2 C team",
+    "team": "Team 109"
+   },
+   {
+    "seed": 11,
+    "why": "Team 225 10-3 A champ",
+    "team": "Team 225"
+   },
+   {
+    "seed": 12,
+    "why": "Team 184 11-2 H champ",
+    "team": "Team 184"
+   }
+  ],
+  "what_decided_it": "SOS and results vs common opponents weighed heaviest for close teams; conference titles helped but not enough alone.",
+  "followed_automatic_bid_rules": false,
+  "champion_why": "Team 236 undefeated with best SOS and power-conference dominance",
+  "champion": "Team 236"
+ },
+ "input_tokens": 47161,
+ "output_tokens": 3469,
+ "usd": 0.046,
+ "raw_usage": {
+  "context_details": {
+   "output_tokens": 3476,
+   "input_tokens": 47161
+  },
+  "num_sources_used": 0,
+  "input_tokens_details": {
+   "cached_tokens": 128
+  },
+  "num_server_side_tools_used": 0,
+  "total_tokens": 50630,
+  "output_tokens": 3469,
+  "cost_in_usd_ticks": 1149440000,
+  "input_tokens": 47161,
+  "output_tokens_details": {
+   "reasoning_tokens": 2800
+  }
+ },
+ "seconds": 74.1
+}
