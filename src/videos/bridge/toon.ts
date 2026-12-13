@@ -29,6 +29,7 @@ export type Outfit = {
   /** arm colour (default: the jacket darkened toward the ink) */ sleeve?: string;
   /** brows sit under the hat's edge even for a soft cap (default: only for brimmed hats) */ browLow?: boolean;
   /** hat "m1" or "visor": an officer's (captain's) two white bars on the front of the helmet or cap */ bars?: boolean;
+  /** with bars on a "visor" cap: draw the bars in the side view too (Lake Mead fix 8) */ sideBars?: boolean;
   /** round wire spectacles */ glasses?: boolean;
   /** hat "hair": no parting stroke on the crown (at phone size it read as a stray black slash on the scalp) */ noParting?: boolean;
   /** the hat sits level, not tipped with the head (a tipped wide brim reads lopsided: one side flat, the other angled up to a point) */ hatLevel?: boolean;
@@ -672,7 +673,10 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.clip(body, () => p.band(R([[hx - wt - 4 * u, yb - bandH / 2 + 1 * u], [hx + wt + 4 * u, yb - bandH / 2 + 1 * u]]), o.band ?? "#c0353a", bandH, 0.8 * u));
     p.poly(body, null, ow);
     const deg = (a * 180) / Math.PI;
-    if (side) p.poly(R([[hx + 30 * u, yb - 2 * u], [hx + 66 * u, yb + 6 * u], [hx + 30 * u, yb + 5 * u]]), "#16171b", ow);
+    if (side) { p.poly(R([[hx + 30 * u, yb - 2 * u], [hx + 66 * u, yb + 6 * u], [hx + 30 * u, yb + 5 * u]]), "#16171b", ow);
+      // (Lake Mead fix 8, opt-in: a captain's cap seen side-on had no bars, so he read as a different man from the end card's
+      // front view) the two bars on the crown's front quarter, above the band
+      if (o.bars && o.sideBars) { const cy0 = yb - 0.6 * ht; for (const dx of [0.42, 0.66]) p.band(R([[hx + dx * wt, cy0 - 7 * u], [hx + dx * wt, cy0 + 7 * u]]), "#f4f1ea", 6 * u, 1.6 * u); } }
     else {
       if (o.bars) { // a captain: two silver bars on the cap's front, no cockade (Lake Mead review: a crescent badge read as no rank)
         const cy0 = yb - 0.55 * ht; for (const dx of [-6, 6]) p.band(R([[hx + dx * u, cy0 - 8 * u], [hx + dx * u, cy0 + 8 * u]]), "#f4f1ea", 6.5 * u, 1.6 * u);
