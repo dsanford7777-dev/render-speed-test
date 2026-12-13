@@ -53,7 +53,8 @@ const bump = (x: number, z: number, a: number) => a * (0.55 * Math.sin(x * 0.043
 const valley = (x: number, z: number) => {
   let y = 1.5 + bump(x, z, 1.2) + 0.004 * Math.abs(z);
   const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
-  y += 520 * sst(-330, -1000, x) + bump(x, z, 8) * sst(-330, -600, x);
+  // the east wall: a ridge of peaks and saddles along z, never one flat crest line (contact review 2: it read as a curtain)
+  y += (440 + 120 * Math.sin(z * 0.0045 + 0.6) + 80 * Math.sin(z * 0.013 + 2.1) + 35 * Math.sin(z * 0.031)) * sst(-330, -1000, x) + bump(x, z, 30) * sst(-330, -600, x);
   // the plaza's pad
   if (Math.abs(x - PLAZA.x) < PLAZA.hx + 6 && Math.abs(z - PLAZA.z) < PLAZA.hz + 6) { const k = sst(PLAZA.hx + 6, PLAZA.hx, Math.abs(x - PLAZA.x)) * sst(PLAZA.hz + 6, PLAZA.hz, Math.abs(z - PLAZA.z)); y = y * (1 - k) + PLAZA.y * k; }
   // the road's bed

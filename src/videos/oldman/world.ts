@@ -158,7 +158,14 @@ export class OmWorld {
         fg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.08, 14).translate(x, 0.04, z), pole));
         const geo = new THREE.PlaneGeometry(0.95, 0.6, 12, 2), pp = geo.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = pp.getX(i) + 0.475; pp.setZ(i, 0.06 * Math.sin(u * 7)); pp.setY(i, pp.getY(i) - 0.35 * u * u); }
         geo.computeVertexNormals(); const fl = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: flagTex(us as boolean), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(x - (dx as number > 0 ? 0.5 : -0.5) * -1, 2.2, z - 0.02); fl.scale.x = dx as number > 0 ? -1 : 1; fg.add(fl); });
-      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); this.flags = fg; }
+      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); this.flags = fg;
+      // a deep red velvet drape hung across the chamber's back wall, floor to near the ceiling, in soft vertical folds (contact
+      // review 2: the bare plank wainscot behind the lawmakers read as a brick wall)
+      { const geo = new THREE.PlaneGeometry(4.5, 3.3, 90, 1), pp = geo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < pp.count; i++) { const x = pp.getX(i); pp.setZ(i, 0.07 * Math.sin(x * 9.5) + 0.025 * Math.sin(x * 23 + 1)); }
+        geo.computeVertexNormals(); const dr = new THREE.Mesh(geo, lam("omDrape", () => ({ color: "#7a1e26", side: THREE.DoubleSide })));
+        dr.position.set(SET.room[0], 1.65, 3.86); dr.rotation.y = Math.PI; dr.layers.set(NOINK); dr.receiveShadow = true; this.room.dress.leg.add(dr);
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.6, 8).rotateZ(Math.PI / 2), M("omDrapeRod", "#c8a050")); rod.position.set(SET.room[0], 3.32, 3.8); rod.layers.set(NOINK); this.room.dress.leg.add(rod); } }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
     const tool = (name: string, parts: THREE.Mesh[]) => { const g = new THREE.Group(); parts.forEach((p) => g.add(p)); g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.tools[name] = g; };
