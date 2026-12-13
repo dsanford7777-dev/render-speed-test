@@ -397,6 +397,16 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The subscribe card never sits on a grave or memorial picture: give it its own final picture after the voice (`card` shot, `SubscribeTag len`), a living, non-memorial place (the park's entrance sign).
 - (new) "Crawled under / lying in its shade": a kneeling profile at the wheel reaching under, then the profile card on its back under the bed, between the wheels, eyes open, seen from the shaded side; nothing hurt shown.
 
+**Yerkes fix 4 (Dec 13: full review Yerkes-20261212-2145, 17 faults, plus a fresh audit of every picture)**
+- (new) A camera just behind a railing draws a post and the top rail as a huge dark shape across the picture: put the lens above the top rail (or in front of it) and check the still, not only the measure, which knows nothing about set dressing.
+- (new) A prop lifted "into place" that runs straight away from the lens hides behind the man holding it: stand him beside the line it lies on, so the prop rises at his side, and look from far down the line with a narrow lens so the background object (the engine) stays whole.
+- (new) When a picture has a pill on top and captions below, the subject the caption names sits between them; fill the water or floor below with something of the story (a coal lighter in the river under Lots Road) rather than leave a bare third.
+- (new) A tall background object over a walking man (a liner's funnel) is "whole" only when its visible bottom (where the deck hides it) clears his hat: search cameras with the occluding edge, not the object's bounding box (`tools/yk_shipsearch.ts`, `tools/yk_gatesearch.ts`: grid searches on projections that run in seconds).
+- (new) Station name boards repeat every 12 m along both walls: a picture can show the named board whole and still have the next one cut by an edge. `hideBoards` (`wall` and a z range) in `yerkes/story.ts` hides just that one; `noBoards` hides them all.
+- (new) Two pictures of one shot keep everyone where they stood; when one picture packs them together, step its camera back rather than move people between cuts.
+- (new) The projection measure's feet sit a few percent lower than the drawn feet (the box runs to the ground point under the shoes): aim feet near 86 % in the measure to see them near 82 % in the still.
+- (new) Several fixers share one working tree: commit only your own folders by path, pull before every push, and keep stills and bundles in your own TMPDIR.
+
 **Yerkes fix 3 (Dec 12: the Clark fix 5 digest applied to a finished Short before it went public)**
 - (new) Audit every shot against the digest with numbers, not by eye: a projection-only measure (`yk_measure`-style: people boxes, cards, subjects, wholes, the Like column) answers in a second, so search framings with it and render stills only to confirm.
 - (new) Subject size and dead ground fight held props: with the feet near 85 % a standing figure is about 55-60 % tall and a held paper sits near chin height; keep the paper's top at or below the chin and its foot above 61 %.
