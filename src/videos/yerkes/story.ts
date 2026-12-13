@@ -156,7 +156,7 @@ const HOOK_WHIPS = [44, 87];
 const HB = { x: -2.6, z: 1.4, cx: 0.3, cy: 1.5, cz: -5.2, lx: 0.1, ly: 0.8, fov: 46, sx: -1.6, sy: 1.95 };
 const HC2 = { x: -0.1, y: 1.1, z: -0.8, lx: 1.2, ly: 1.3, lz: 3.3, fov: 54 };
 const SL = { x: -2.6, y: 2.9, z: -1.2, lx: 0.4, ly: 0.9, x2: 2.7, y2: 1.5, z2: -0.9, lx2: 0.3, ly2: 1.0 };
-const FI = { x: 1.6, y: 2.6, z: -2.2, lx: -0.5, ly: 0.8, x2: -2.6, y2: 1.35, z2: -1.7, lx2: -0.6, ly2: 1.0 };
+const FI = { x: 1.6, y: 2.6, z: -2.2, lx: -0.5, ly: 0.8, x2: -1.4, y2: 1.4, z2: -0.9, lx2: -0.95, ly2: 1.15 };
 const OW = { x: 0.62, y: 2.3, z: 3.85, lx: 0.74, ly: 0.35, lz: -1.2, fov: 48 };
 const CT = { jx: -0.12, x: 0.32, y: 1.6, z: -0.3, lx: 0.1, ly: 1.38, fov: 52, yx: 0.52, yz: 2.3, sx: 0.55, sy: 2.64, x2: -0.15, y2: 2.6, z2: -0.4, lx2: -0.15, ly2: 1.45, fov2: 44 };
 const PD = { x: 0.0, y: 0.5, d: 2.7, lx: 0.1, ly: 2.2, fov: 78, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
@@ -174,7 +174,7 @@ const BH = { x: 140, y: 75, z: -190, lx: -6, ly: 12, fov: 46 };
 const LT = { px: 30.55, pz: -4.3, x: 30.0, y: 1.6, z: -9.0, lx: 8, ly: 10, fov: 64 };
 const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.75, z: -3.0, lx: -0.38, ly: 0.95, lz: 2.3, fov: 52 };
-const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
+const WD = { dx: -1.4, dz: 98.9, y: 1.3, ly: 8.4 };  // (fix 5) lens a little higher: the doorman's head under the hotel's roofline, not on it
 const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.94, ly: 1.1, lz: 3.4, fov: 55, x2: -0.45, y2: 3.2, z2: -2.4, lx2: -0.9, ly2: 1.4, lz2: 3.0, fov2: 50 };
 const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.6, ly2: 1.2, lz2: 2.4, fov2: 50 };
 const TT = { yx: 0.47, ex: -0.55, z: 4.8, cx: 0.05, cy: 2.5, cz: 0.7, lx: 0.0, ly: -0.7, fov: 54 };
@@ -200,7 +200,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (f < HOOK_WHIPS[0]) { const P1 = Pf(HK.p1x, HK.p1z), P2 = Pf(HK.p2x, HK.p2z), RN = Tb(STA.x + STA.edge + HK.rx, HK.ry, HK.rz);
       const cam = move({ pos: Pf(HK.cx, HK.cz), look: Pf(HK.lx, HK.lz) }, { pos: Pf(HK.cx - 0.1, HK.cz + 0.3), look: Pf(HK.lx - 0.05, HK.lz) }, f, 0, 43);
       const c2: Cam = { pos: add(cam.pos, 0, HK.cy, 0), look: add(cam.look, 0, HK.ly, 0), fov: HK.fov, roll: 0 };
-      return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: RN, people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
+      return { light: "bakerloo", dof: 0.08, focus: head(P1), cam: c2, train: { z: 20 }, roundel: RN, noBoards: true /* (fix 5) a board was cut by the left edge */, people: [P("pass1", P1, "smile", -0.5, { heading: PI }), P("pass2", P2, "smile", -0.6, { heading: PI })],
         subjects: [["the roundel", RN, 0.3], ["the train", Tb(STA.x + 0.32, 2.0, HK.p1z + 3), 0.6], ["a passenger", head(P1), 0.25]] }; }
     // (fix 4: B stood against a bare dark wall that said nowhere, held 2 s) B is now 43 frames in the London office: the
     // UNDERGROUND ELECTRIC RAILWAYS sign over him, the window, the rug; the cell takes over at "done time"
@@ -260,6 +260,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = i === 0 ? slide(ss, f, Rm(FI.x, FI.y, FI.z), Rm(FI.lx, FI.ly, 1.9), 0.1, 48) : slide(ss, f, Rm(FI.x2, FI.y2, FI.z2), Rm(FI.lx2, FI.ly2, 1.9), 0.1, 50);
     // (fix 4, second pass) the two stood head against head: the clerk a step further from him, the second picture a step back
     const H = held(cam, K, "news", 0.9);  // (fix 4: the paper sat against his mouth) its top well under the chin
+    // (fix 5, second pass: B was still the same two-shot as A) B is Yerkes alone, close, the panic on his face
+    if (i === 1) return { light: "broker", rug: OFFICE_RUG, dof: 0.15, focus: head(Y), cam, closeup: true, people: [P("yerkes", Y, "nervous", -0.6, { heading: PI })],
+      subjects: [["Yerkes", head(Y), 0.25]] };
     return { light: "broker", rug: OFFICE_RUG, dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },
   // ...and he couldn't pay the city what he owed.: (faults 4, 5) the reverse angle, from high: the city's treasury man holds the
