@@ -115,7 +115,7 @@ export class LmWorld {
     // the wreck keeps its ink outline: without it the crusted shape melted into the bed (Lake Mead review: unreadable as a bomber)
     this.deep.group.add(this.wreck.g);
     // foreground rocks (Lake Mead fix 6, dead ground): a low mound of stones near the lens, placed per shot (st.fore)
-    { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b4a88e", emissive: "#3a3428" }); this.foreCrust = fm;
+    { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b0a488", emissive: "#2e2a20", flatShading: true }); /* (Lake Mead fix 9: smooth pale unlinked stones drew as flat see-through green blotches in the deep) faceted, darker, inked like the bed's small stones */ this.foreCrust = fm;
       for (let i = 0; i < 10; i++) { const g = rockGeo(1, 7100 + i * 13, 1, 0.55).toNonIndexed(); g.deleteAttribute("normal"); const g2 = new THREE.IcosahedronGeometry(1, 3); { const pa = g2.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.82 + 0.18 * Math.sin(x * 3.1 + i) * Math.sin(z * 2.7 + 2 * i) + 0.1 * Math.sin(y * 4 + i); pa.setXYZ(k, x * n * (1 + 0.25 * Math.sin(i)), y * n * 0.6, z * n); } g2.computeVertexNormals(); } void g; const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true; R.add(m); this.fore.push(m); } }
   }
 
@@ -214,7 +214,7 @@ export class LmWorld {
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide && !st.noConsole; K.cabin.traverse((o) => { if (o.name === "bulkhead" || o.name === "seatback" || o.name === "navbox") o.visible = !st.noConsole; }); K.stool.visible = false; /* (Lake Mead fix 7) noConsole: the glare's over-the-shoulder camera stands behind the bulkhead and the seat backs */ // a dark block in the pilots' foreground otherwise
     }
-    this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : this.foreBare; if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
+    this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : this.foreBare; m.layers.set(st.wreck?.skin === "mussel" ? NOINK : 0); if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };

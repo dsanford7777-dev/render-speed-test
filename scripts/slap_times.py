@@ -9,8 +9,9 @@ comp, total = sys.argv[1].lower(), int(sys.argv[2])
 d = pathlib.Path("src/videos") / comp
 if not d.is_dir() or not any("<SubscribeTag" in p.read_text(errors="ignore") for p in d.glob("*.tsx")):
     sys.exit(0)
-# a quiet card (a Short about a death: no slap on screen) gets no slap sound either
-if any(re.search(r"<SubscribeTag[^\n]*\bquiet\b", p.read_text(errors="ignore")) for p in d.glob("*.tsx")):
+# Daniel, Dec 13 2026: every mascot walks in and smacks Subscribe, so `quiet` no longer silences the slap.
+# Only a card with no mascot (mascot={false}: nobody hits the button) gets no slap sound.
+if any(re.search(r"<SubscribeTag[^\n]*\bmascot=\{false\}", p.read_text(errors="ignore")) for p in d.glob("*.tsx")):
     sys.exit(0)
 HIT, FPS = 0.203, 30
 times = []
