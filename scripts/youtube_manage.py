@@ -165,6 +165,10 @@ def main():
         if not found:
             say(f"- {vid} ({ch}): not found"); failed = True; continue
         sn = found[0]["snippet"]
+        if act == "status":  # read-only: privacy, publishAt and title of one video, looked up by its id
+            st = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+            say(f"- {vid} ({ch}): {st.get('privacyStatus')} | publishAt {st.get('publishAt', '-')} | {sn['title']}")
+            continue
         if act == "delete":
             if sn["title"] != it.get("title"):
                 say(f"- {vid}: NOT deleted, title is {sn['title']!r}, manage.json says {it.get('title')!r}"); failed = True; continue
