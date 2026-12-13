@@ -1017,6 +1017,7 @@ composition `SponsorPreview`.
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
   - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
   - axon: football draft episode, https://youtu.be/xbL4XpmwF-0 (scheduled public Dec 21 2026, 10 AM CT), before semifinal 1
+  - fourpines: bracket long-form (16:9), https://youtu.be/nvLG0cmJsic (public Dec 13 2026, 12 PM CT), before the round-2 number-1 reveal; `<SponsorBreak wide>` puts the flyer on the right third for 16:9
   - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)

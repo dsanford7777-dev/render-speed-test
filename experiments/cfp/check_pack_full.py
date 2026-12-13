@@ -205,6 +205,33 @@ for y, body in zip(seasons[1::2], seasons[2::2]):
         if a != b_:
             bad.append(f"{y}: '{note}' in section 7 {sorted(a)} v on the team lines {sorted(b_)}")
 
+# 3b. section 5: the by-team counts are recounted from the award and All-America lines, and every school is an FBS team
+s5 = sec("\n## 5. Awards and All-America teams", "\n## 6. ")
+if "(to be added when they are announced)" not in s5:
+    from collections import Counter
+    aw, first, second, part = defaultdict(set), Counter(), Counter(), None
+    for line in s5.splitlines():
+        if line.startswith("### "):
+            part = line[4:]
+        elif line.startswith("Counted by team"):
+            part = None
+        elif line.startswith("- ") and part == "National player awards" and not line.startswith("- Heisman voting"):
+            a, rest = line[2:].split(" (", 1)
+            aw[rest.rsplit(", ", 1)[1]].add(a)
+        elif line.startswith("- ") and part and "first team" in part:
+            first[line.rsplit(", ", 1)[1]] += 1
+        elif line.startswith("- ") and part and "second team" in part:
+            second[line.rsplit(", ", 1)[1]] += 1
+    for t in set(aw) | set(first) | set(second):
+        if t not in teams:
+            bad.append(f"section 5: {t} is not an FBS team name of the pack")
+        bits = ([f"{len(aw[t])} national award{'s' if len(aw[t]) > 1 else ''}"] if aw[t] else []) + \
+               ([f"{first[t]} on the Walter Camp first team"] if first[t] else []) + ([f"{second[t]} on the Walter Camp second team"] if second[t] else [])
+        if f"- {t}: " + ", ".join(bits) not in s5.splitlines():
+            bad.append(f"section 5: by-team line for {t} should read {', '.join(bits)}")
+    if sum(first.values()) != 25 or sum(second.values()) != 27:
+        bad.append(f"section 5: {sum(first.values())} first-team and {sum(second.values())} second-team lines (Walter Camp lists 25 and 27)")
+
 # 4. nothing that gives a ranking away
 rank = json.load(open(os.path.join(src, "rankings.json"), encoding="utf-8"))
 for pat in (r"No\. ?\d", r"#\d", r"\bAP\b(?! All-America)", r"Associated Press(?! All-America)", r"top 25", r"\bunranked\b", r"\bseed(ed)? \d", r"(?<!title games )left out", r"December 6", r"first-round bye$", r"Coaches Poll", r"\brated\b"):
