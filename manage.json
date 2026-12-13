@@ -1,9 +1,30 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "XY5u8OnoUG0",
+    "action": "paid_promotion",
+    "title": "We Gave 4 AIs ALL the College Football Data and Asked for the Playoff Bracket #ai #shorts",
+    "value": true
+  },
+  {
+    "channel": "ai",
+    "videoId": "XY5u8OnoUG0",
+    "action": "thumbnail",
+    "title": "We Gave 4 AIs ALL the College Football Data and Asked for the Playoff Bracket #ai #shorts",
+    "file": "thumbs/covers/CfpFull.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "0VlZAB8CVfM",
+    "action": "thumbnail",
+    "title": "Grok Had 10 Years of Data. It Put Two 8-4 Teams in the Playoff. #ai #shorts",
+    "file": "thumbs/covers/FullGrok.jpg"
+  },
+  {
+    "channel": "ai",
+    "videoId": "w3SF4aOK6uM",
+    "action": "thumbnail",
+    "title": "With Just Results, GPT Built the Playoff 3 for 3. With All the Data, 0 for 3. #ai #shorts",
+    "file": "thumbs/covers/FullGpt.jpg"
   }
 ]
