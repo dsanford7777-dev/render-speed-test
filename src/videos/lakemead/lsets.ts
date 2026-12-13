@@ -104,7 +104,7 @@ vec2 grad(vec2 p, float t, float px){
   // different speeds, each broken round its circle by noise and fainter the further out; a patch of churned bubbles at the middle
   float ang = atan(p.y - uRing.y, p.x - uRing.x);
   if (uRing.w > 0.0) { for (int k = 0; k < 3; k++) { float fk = float(k), rk = uRing.z * (0.38 + 0.31 * fk) + 0.6 * sin(ang * 3.0 + fk * 1.7);
-      float cr = exp(-pow((rgD - rk) / (0.55 + 0.25 * fk), 2.0)) * smoothstep(0.35, 0.7, vn(vec2(ang * (3.0 + fk) + fk * 5.1, fk * 2.3))) * (1.0 - 0.28 * fk);
+      float cr = exp(-pow((rgD - rk) / (0.55 + 0.25 * fk), 2.0)) * smoothstep(0.35, 0.7, vn(p * 0.8 + vec2(fk * 5.1, fk * 2.3))) /* (Lake Mead fix 8b: noise round the angle cut small rings into wedges that read as rays) noise over the water */ * (1.0 - 0.28 * fk);
       ring += cr * uRing.w; gr += cr * uRing.w * 0.08 * normalize(p - uRing.xy + 1e-3); }
     float bub = (1.0 - smoothstep(1.2, 3.2, rgD + 1.2 * vn(p * 0.9))) * smoothstep(0.45, 0.65, vn(p * 1.7 + t * 0.4)) * uRing.w; ring += 0.9 * bub; }
   vec3 N = normalize(vec3(-gr.x, 1.0, -gr.y));
@@ -184,7 +184,7 @@ vec2 grad(vec2 p, float t, float px){
   diffuseColor.rgb = wc;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.0; reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.0;");
   };
-  m.customProgramCacheKey = () => "lmWater6_" + key;
+  m.customProgramCacheKey = () => "lmWater7_" + key;
   return { mat: m, U };
 };
 
