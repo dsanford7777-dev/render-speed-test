@@ -30,11 +30,11 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
   // a clear summer day in the notch
-  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.6, 0.59, 0.64], lift: [0.13, 0.13, 0.15], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
+  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.62, 0.62, 0.64], lift: [0.04, 0.045, 0.04], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 1.15, sunI: 1.9, sunCol: "#fff2dc", sky: "#c4c2bc", ground: "#6a6a52", fog: "#c8d8e4" },
   // May 2003: two days of cloud, the mountain lost in it
   grey: { ...D, fogNear: 60, fogFar: 760, lit: [1.0, 1.0, 1.0], shade: [0.62, 0.63, 0.66], lift: [0.08, 0.08, 0.09], charTint: [1.0, 1.0, 1.0], sideTint: [0.94, 0.94, 0.96], hemiI: 1.05, sunI: 0.35, sunCol: "#e8ecf0", sky: "#b4babe", ground: "#6a6a60", fog: "#b8bec2" },
   // Saturday morning, May 3, 2003: the cloud lifting, a pale cool light
-  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.62, 0.63, 0.68], lift: [0.13, 0.13, 0.15], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 0.9, sunI: 1.2, sunCol: "#f4f0e6", sky: "#b4c6d6", ground: "#6a6a5a", fog: "#ccd4da" },
+  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.62, 0.63, 0.66], lift: [0.04, 0.045, 0.04], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 1.25, sunI: 1.1, sunCol: "#f4f0e6", sky: "#c4c6c6", ground: "#6a6a5a", fog: "#ccd4da" },
   // the chamber (1945)
   room: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.0], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#e0d8c4", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -189,7 +189,7 @@ export class OmWorld {
     const sunDir = this.v.set(...(st.sun ?? SUN)).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = true;
-    const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
+    const Rr = THREE.MathUtils.clamp(dist * 2.2 + 8, 10, st.shadowR ?? 360);
     this.sun.position.copy(focus).addScaledVector(sunDir, 600); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 1400; sc.updateProjectionMatrix();

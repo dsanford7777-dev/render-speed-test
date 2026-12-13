@@ -96,6 +96,11 @@ export const buildLedges = (): THREE.Group => {
     const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSm"));
     m.castShadow = true; m.receiveShadow = true; G.add(m);
   }
+  // the core behind the blocks: one mass of granite following the profile 0.7 m further back, so every joint between the
+  // ledges shows rock in shade (contact review 2: the gaps read as flat navy bands)
+  { const sh = new THREE.Shape(); sh.moveTo(3.2, 0.1); for (const [x, y] of PROFILE) sh.lineTo(Math.min(3.0, x + 0.7), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+    const d = FACE.depth * 0.82, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 4 }); geo.translate(0, 0, -d / 2);
+    const m = new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm")); m.castShadow = false; m.receiveShadow = false; G.add(m); }
   return noInk(G);
 };
 
@@ -270,14 +275,14 @@ export function buildNotch(): NotchSet {
       const s = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e);
       if (s > 1.25 || y > 640 || (y > 330 && (x < 22 && Math.abs(z - FACE.z) < 40)) || !keep(x, z)) continue; const sc = 0.9 + 0.8 * rr(i * 2.2), [f, t] = pineGeo(14 * sc, 3.2 * sc, (i % 23) + 3);
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i) * 6), tint: 0.75 + 0.3 * rr(i * 5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i) * 6) }); n++; }
-    const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = true; G.add(a);
+    const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = false; G.add(a);
     const b2 = new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true }))); G.add(b2); }
   // ---- boulders along the shore and the talus at the cliff's foot ----
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
   // ---- the cliff top round the face: low scrub and loose slabs (clear of where people stand: x 0.5..14, |z - FACE.z| < 9) ----
-  { const l: Fol = []; for (let i = 0; i < 90; i++) { const x = 2 + rr(i * 5.3) * 60, z = FACE.z - 40 + rr(i * 3.7) * 80; if (x < 18 && Math.abs(z - FACE.z) < 12) continue; const s = 0.3 + 0.8 * rr(i * 2.1);
+  { const l: Fol = []; for (let i = 0; i < 90; i++) { const x = 2 + rr(i * 5.3) * 60, z = FACE.z - 40 + rr(i * 3.7) * 80; if (x < 18 && Math.abs(z - FACE.z) < 12) continue; { const e = 1.5, sl = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e); if (sl > 0.35) continue; } const s = 0.3 + 0.8 * rr(i * 2.1);
       l.push({ g: rockGeo(s, i + 500, 1, 0.5), m: M4(ox + x, groundY(x, z) - s * 0.25, z, rr(i) * 6), tint: 0.92 + 0.16 * rr(i) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omSlab", () => ({ color: "#a29688", vertexColors: true })), 0.8, 0.08, "omSlabSm"))); }
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----

@@ -516,6 +516,9 @@ const brimBottom = (o: Outfit, H: Blob, hc: number): number | undefined => {
   // a cap's visor: the half-ellipse under the cap's cut line (Crater review 1: brows were drawn on the visor)
   if (o.hat === "cap") return hc - H.b + 0.3 * HH + 1.5 * u + 0.06 * HH + ow / 2 + tip;
   if (o.hat === "fire") return hc - H.b + 0.3 * HH + 1.5 * u + 0.07 * HH + ow / 2 + tip;
+  // a work hard hat's brim (the ellipse 1.5u under the dome's cut line, half-height 0.055 HH; Old Man contact review 2: brows
+  // were drawn on the hard hat above its brim)
+  if (o.hat === "hardhat" || o.hat === "minerhat") return hc - H.b + 0.3 * HH + 1.5 * u + 0.055 * HH + ow / 2 + tip;
   return undefined;
 };
 const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, seed: number, facing: number, side: boolean, lv = 0) => {
