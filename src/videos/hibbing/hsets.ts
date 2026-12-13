@@ -1,0 +1,392 @@
+// The Hibbing sets (place.ts says where) and the movable things: frame houses (whole, or sawn in two), the timbers and logs
+// they roll on, the steam crawler, the farm tractor, the steam shovel and ore cars in the pit, the Mine View's railing.
+// Built to the background rules: sets carry no ink line (NOINK), the ground is shaded per pixel in world space (soft value
+// noise, no tiled bitmap), skies are closed, every post reaches the ground, nothing floats, wheels have all their spokes.
+import * as THREE from "three";
+import { Batch, boxGeo, V, lam } from "../bridge/build";
+import { roofHD, planksHD } from "../bridge/paint";
+import { M } from "../frozen/fsets";
+import { NOINK } from "../bridge/ink";
+import { mergeFacets, pineGeo } from "../bridge/scenery";
+import { SET, TOWN_P, TODAY_P, pitY, DT, VIEW, ROOM, DESK, BOARD, Plateau, V3, BENCH, PIT_DEEP } from "./place";
+import { rep, skyTex, SkyKind, rowFrontTex } from "./cpaint";
+import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex } from "./hpaint";
+
+const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
+const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+const NOISE = `float hbH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float hbN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hbH(i), hbH(i + vec2(1.0, 0.0)), f.x), mix(hbH(i + vec2(0.0, 1.0)), hbH(i + vec2(1.0, 1.0)), f.x), f.y); }
+float hbF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * hbN(p); p = R * p * 2.3 + 7.1; n += 0.3 * hbN(p); p = R * p * 2.3 + 3.7; n += 0.2 * hbN(p); return n; }`;
+const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
+const shadowAll = <O extends THREE.Object3D>(o: O) => { o.traverse((m) => { m.castShadow = true; m.receiveShadow = true; }); return o; };
+
+/** ground: grass and worn dirt on the flat (dirt streets drawn per pixel where `road` says), the pit's benches in rust and
+ *  ochre ore below y -0.6, each band blended over metres; soft value-noise mottling everywhere (no tiles, no ruled lines) */
+const groundMat = (key: string, o: { grass: string; dirt: string; roads: string; pit?: boolean }) => { const m = lam(key, () => ({ color: "#ffffff" }));
+  // every ground has its own shader text: key the program cache by it (three.js otherwise reuses the first one compiled)
+  m.customProgramCacheKey = () => key;
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vHbP; varying vec3 vHbN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvHbP = (modelMatrix * vec4(transformed, 1.0)).xyz; vHbN = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vHbP; varying vec3 vHbN;\n" + NOISE).replace("#include <color_fragment>", `#include <color_fragment>
+  { vec2 p = vHbP.xz; float n = hbF(p * 0.09), n2 = hbF(p * 0.7 + 4.0), y = vHbP.y;
+    vec3 grass = ${lin(o.grass)}, dirt = ${lin(o.dirt)};
+    vec3 c = mix(grass, dirt, smoothstep(0.35, 0.75, hbF(p * 0.03 + 2.0)) * 0.55);
+    float road = 0.0; ${o.roads}
+    c = mix(c, dirt * (0.92 + 0.1 * n2), road);
+    ${o.pit ? `// the pit: rust and ochre bands by depth (blended over metres), the walls a little darker and redder
+    float d = clamp(-y / ${PIT_DEEP.toFixed(1)}, 0.0, 1.0), band = hbF(vec2(y * 0.08, p.x * 0.004 + p.y * 0.003) + 3.0);
+    // a bench's flat top sits at a whole number of bench heights; anything between is the cut wall (steep, rocky, darker)
+    float t = fract(-y / ${BENCH.h.toFixed(1)}), wall = smoothstep(0.03, 0.1, t) * smoothstep(0.03, 0.1, 1.0 - t);
+    float lvl = floor(-y / ${BENCH.h.toFixed(1)} + 0.5);
+    vec3 top = mix(${lin("#c0703e")}, ${lin("#a85434")}, fract(lvl * 0.37) * 0.8 + 0.2 * band);
+    top = mix(top, ${lin("#8a8278")}, step(0.62, fract(lvl * 0.53)) * 0.55);
+    vec3 rock = mix(${lin("#5a3426")}, ${lin("#3e2e2a")}, smoothstep(0.3, 0.7, hbF(vec2(p.x * 0.05 + p.y * 0.05, y * 0.9))));
+    rock *= 0.85 + 0.3 * hbN(vec2((p.x + p.y) * 0.4, y * 2.5));
+    vec3 ore = mix(top, rock, wall);
+    ore = mix(ore, ore * 0.78, d * 0.5);
+    c = mix(c, ore, smoothstep(-0.2, -1.4, y));` : ""}
+    diffuseColor.rgb *= c * (0.86 + 0.2 * n + 0.08 * n2);
+  }`); };
+  return m; };
+
+/** a sky all the way round with a lid in its top colour (skies are closed); mirrored repeat, an even number of times */
+const skyCyl = (G: THREE.Object3D, kind: SkyKind, top: string, x: number, z: number, r: number, h: number, y0: number) => {
+  const tx = skyTex(kind).clone(); tx.wrapS = THREE.MirroredRepeatWrapping; tx.repeat.set(4, 1); tx.needsUpdate = true;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64, 1, true), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
+  m.position.set(x, y0 + h / 2, z); m.layers.set(NOINK); m.renderOrder = -6;
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(top), fog: false, depthWrite: false, side: THREE.DoubleSide }));
+  lid.rotation.x = Math.PI / 2; lid.position.y = h / 2 - 0.5; lid.renderOrder = -5; lid.layers.set(NOINK); m.add(lid); G.add(m); return m; };
+
+/** a terrain sheet over [x0,x1] x [z0,z1] (set-local), cell metres, heights from y(x, z); placed at the set's origin ox */
+const sheet = (ox: number, x0: number, x1: number, z0: number, z1: number, cell: number, y: (x: number, z: number) => number, mat: THREE.Material) => {
+  const nx = Math.round((x1 - x0) / cell), nz = Math.round((z1 - z0) / cell), g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) + (x0 + x1) / 2, z = p.getZ(i) + (z0 + z1) / 2; p.setXYZ(i, x + ox, y(x, z), z); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.layers.set(NOINK); return m; };
+
+/** pines at spots [x, y, z, scale] (world) */
+const pines = (G: THREE.Object3D, spots: [number, number, number, number][], key: string) => {
+  const fol: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [], bark: typeof fol = [];
+  spots.forEach(([x, y, z, s], i) => { const h = 13 * s, [f, t] = pineGeo(h, 2.4 * s, i + 3), m = new THREE.Matrix4().makeRotationY(i * 1.7).setPosition(x, y - 0.2, z);
+    fol.push({ g: f, m, tint: 0.8 + 0.26 * ((i * 3) % 5) / 5 }); bark.push({ g: t, m }); });
+  const mk = (l: typeof fol, k: string, col: string) => { if (!l.length) return; const a = new THREE.Mesh(mergeFacets(l), lam(k, () => ({ color: col, vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = true; a.layers.set(NOINK); G.add(a); };
+  mk(fol, "hbPine" + key, "#34523a"); mk(bark, "hbBark" + key, "#4a3c30");
+};
+
+// =====================================================================================================================
+// a frame house. Local frame: origin on the ground under the middle, the front (door, porch) toward -z, the ridge along x.
+export type HouseSpec = { w: number; d: number; h: number; wall: string; trim: string; roof: string; porch?: boolean; seed: number; storeys?: number; doorX?: number; base?: number };
+export const HOUSES: HouseSpec[] = [
+  { w: 8.4, d: 8.0, h: 5.8, wall: "#e8e0cc", trim: "#5a6a52", roof: "#5a4a44", porch: true, seed: 1, doorX: 0.3 },
+  { w: 7.6, d: 9.0, h: 5.8, wall: "#9ab4c4", trim: "#f2eee4", roof: "#4a4a52", porch: true, seed: 2, doorX: 0.7 },
+  { w: 9.0, d: 8.4, h: 6.0, wall: "#d8b86a", trim: "#f2eee4", roof: "#6a4a3a", porch: false, seed: 3, doorX: 0.5 },
+  { w: 7.2, d: 8.0, h: 3.4, wall: "#c8d0b0", trim: "#f2eee4", roof: "#5a4a44", porch: true, seed: 4, storeys: 1, doorX: 0.5 },
+  { w: 8.0, d: 8.6, h: 5.8, wall: "#b06a4e", trim: "#f2eee4", roof: "#3e3a3e", porch: true, seed: 5, doorX: 0.3 },
+  { w: 8.6, d: 8.0, h: 5.8, wall: "#f0ece0", trim: "#2e4a6a", roof: "#5a4a44", porch: false, seed: 6, doorX: 0.5 },
+];
+/** add a house's pieces to a batch, placed by the matrix m (its local frame as above) */
+export const addHouse = (rb: Batch, G: THREE.Object3D, m: THREE.Matrix4, s: HouseSpec, opts: { noBase?: boolean } = {}) => {
+  const base = opts.noBase ? 0 : (s.base ?? 0.55), w = s.w, d = s.d, h = s.h, rise = d * 0.36, oh = 0.4, st = s.storeys ?? 2;
+  const wallM = M("hbWall" + s.wall, s.wall), trimM = M("hbTrim" + s.trim, s.trim), roofM = lam("hbRoof" + s.roof, () => ({ map: rep(roofHD(s.roof), 2, 2), color: "#ffffff" }));
+  const tex = (key: string, wm: number, door: boolean) => lam(`hbClapM${s.seed}${key}`, () => ({ map: clapTex(`${s.seed}${key}`, wm, h, s.wall, s.trim, { door, doorX: s.doorX, storeys: st, win: door ? undefined : Math.max(1, Math.round(wm / 3.4)) }) }));
+  const add = (g: THREE.BufferGeometry, mat: THREE.Material) => rb.add(g, mat, m);
+  // foundation: grey stone under the walls
+  if (base > 0) add(B(-w / 2 - 0.08, 0, -d / 2 - 0.08, w / 2 + 0.08, base, d / 2 + 0.08), M("hbFound", "#8a8680"));
+  add(B(-w / 2, base, -d / 2, w / 2, base + h, d / 2), wallM);
+  // the painted faces (front with the door, back and sides with windows), a hair proud of the walls
+  const face = (mat: THREE.Material, ww: number, x: number, z: number, ry: number) => { const g = new THREE.PlaneGeometry(ww, h); g.rotateY(ry); g.translate(x, base + h / 2, z); add(g, mat); };
+  face(tex("F", w, true), w, 0, -d / 2 - 0.012, Math.PI); face(tex("B", w, false), w, 0, d / 2 + 0.012, 0);
+  face(tex("S", d, false), d, -w / 2 - 0.012, 0, -Math.PI / 2); face(tex("S", d, false), d, w / 2 + 0.012, 0, Math.PI / 2);
+  // the gable ends: wall-coloured triangles on both sides
+  { const sh = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, rise)]), tg = new THREE.ShapeGeometry(sh);
+    for (const sx of [-1, 1]) { const g = tg.clone(); g.rotateY(sx * Math.PI / 2); g.translate(sx * (w / 2 + 0.01), base + h, 0); add(g, wallM); }
+    // a small attic window in each gable
+    for (const sx of [-1, 1]) { const g = new THREE.PlaneGeometry(0.7, 0.8); g.rotateY(sx * Math.PI / 2); g.translate(sx * (w / 2 + 0.03), base + h + rise * 0.38, 0); add(g, M("hbAttic", "#6a7c8c"));
+      const f2 = new THREE.PlaneGeometry(0.9, 1.0); f2.rotateY(sx * Math.PI / 2); f2.translate(sx * (w / 2 + 0.02), base + h + rise * 0.38, 0); add(f2, trimM); } }
+  // the roof: two shingled slopes from the ridge, overhanging all round; a ridge board
+  { const L = Math.hypot(d / 2, rise) + oh, a = Math.atan2(rise, d / 2);
+    for (const sz of [-1, 1]) { const g = new THREE.BoxGeometry(w + 2 * oh, 0.16, L); g.translate(0, 0.08, sz * (L / 2 - 0.02)); g.rotateX(sz * a); g.translate(0, base + h + rise + 0.02, 0); add(g, roofM); }
+    add(B(-w / 2 - oh, base + h + rise, -0.09, w / 2 + oh, base + h + rise + 0.2, 0.09), M("hbRidge", "#3a3434")); }
+  // the chimney: brick through the back slope
+  add(B(w * 0.22 - 0.35, base + h, d * 0.12 - 0.35, w * 0.22 + 0.35, base + h + rise + 1.1, d * 0.12 + 0.35), M("hbChim", "#8a4030"));
+  add(B(w * 0.22 - 0.42, base + h + rise + 1.1, d * 0.12 - 0.42, w * 0.22 + 0.42, base + h + rise + 1.25, d * 0.12 + 0.42), M("hbChimC", "#5a2a20"));
+  // the porch: a plank floor, steps, turned posts, a low rail and a shed roof
+  if (s.porch) { const pd = 2.2, pf = base, z0 = -d / 2, x0 = -w / 2 + 0.3, x1 = w / 2 - 0.3, plank = lam("hbPorch", () => ({ map: rep(planksHD(), 2, 0.5), color: "#b8a080" }));
+    add(B(x0, 0, z0 - pd, x1, pf + 0.08, z0), plank);
+    const sx = (s.doorX ?? 0.5) * w - w / 2; add(B(sx - 0.7, 0, z0 - pd - 0.6, sx + 0.7, pf * 0.5, z0 - pd), M("hbStep", "#9a8a72"));
+    const py = base + 2.6; for (const px of [x0 + 0.12, (x0 + sx) / 2, sx + (sx > 0 ? -1.0 : 1.0), x1 - 0.12]) add(B(px - 0.09, pf, z0 - pd + 0.05, px + 0.09, py, z0 - pd + 0.23), trimM);
+    for (const [a, b] of [[x0, sx - 0.8], [sx + 0.8, x1]] as [number, number][]) if (b - a > 0.4) { add(B(a, pf + 0.85, z0 - pd + 0.1, b, pf + 0.95, z0 - pd + 0.2), trimM); for (let x = a + 0.25; x < b; x += 0.3) add(B(x - 0.025, pf + 0.08, z0 - pd + 0.12, x + 0.025, pf + 0.85, z0 - pd + 0.18), trimM); }
+    const g = new THREE.BoxGeometry(x1 - x0 + 0.5, 0.12, pd + 0.5); g.translate(0, 0, -(pd + 0.5) / 2); g.rotateX(-0.22); g.translate((x0 + x1) / 2, py + 0.55, z0); add(g, roofM); }
+  void G;
+};
+/** a whole house as its own group (for one that moves) */
+export const houseGroup = (s: HouseSpec, noBase = false) => { const g = new THREE.Group(), rb = new Batch(); addHouse(rb, g, new THREE.Matrix4(), s, { noBase }); rb.build(g, true); return noInk(g); };
+
+/** one half (or third) of a big building sawn through across its width, the cut face toward +x (k = which piece) */
+export const cutPiece = (w: number, d: number, h: number, wall: string, trim: string, roof: string, side: 1 | -1) => {
+  const g = new THREE.Group(), rb = new Batch(), wallM = M("hbWallC" + wall, wall);
+  rb.add(B(-w / 2, 0, -d / 2, w / 2, h, d / 2), wallM);
+  const fr = new THREE.PlaneGeometry(w, h); fr.rotateY(Math.PI); fr.translate(0, h / 2, -d / 2 - 0.012); rb.add(fr, lam("hbCutFront" + side, () => ({ map: clapTex("cutF" + side, w, h, wall, trim, { door: side > 0, doorX: 0.35, storeys: 3 }) })));
+  const bk = new THREE.PlaneGeometry(w, h); bk.translate(0, h / 2, d / 2 + 0.012); rb.add(bk, lam("hbCutBack" + side, () => ({ map: clapTex("cutB" + side, w, h, wall, trim, { storeys: 3 }) })));
+  // the sawn face: floors and rooms, toward the cut side (+x for side 1, -x for side -1); the far end a clapboard side
+  const cf = new THREE.PlaneGeometry(d, h); cf.rotateY(side * Math.PI / 2); cf.translate(side * (w / 2 + 0.012), h / 2, 0); rb.add(cf, lam("hbCutFace", () => ({ map: cutTex(d, h) })));
+  const sf = new THREE.PlaneGeometry(d, h); sf.rotateY(-side * Math.PI / 2); sf.translate(-side * (w / 2 + 0.012), h / 2, 0); rb.add(sf, lam("hbCutSide" + side, () => ({ map: clapTex("cutS" + side, d, h, wall, trim, { storeys: 3 }) })));
+  // a flat roof with a cornice
+  rb.add(B(-w / 2 - 0.2, h, -d / 2 - 0.2, w / 2 + 0.2, h + 0.5, d / 2 + 0.2), M("hbCorn" + trim, trim)); rb.add(B(-w / 2, h + 0.5, -d / 2, w / 2, h + 0.55, d / 2), M("hbFlat", roof));
+  rb.build(g, true); return noInk(g); };
+
+/** the timbers a moved building rides on: two long beams along z under it, crossbeams, and logs across (rollers) under the
+ *  beams; local origin on the ground, length L along z, width W */
+export const cribbing = (W: number, L: number, nLogs = 4) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
+  const r = 0.17;
+  for (let k = 0; k < nLogs; k++) { const z = -L / 2 + 0.6 + (k * (L - 1.2)) / Math.max(1, nLogs - 1), c = new THREE.CylinderGeometry(r, r, W + 1.0, 10); c.rotateZ(Math.PI / 2); c.translate(0, r, z); rb.add(c, log);
+    for (const sx of [-1, 1]) { const e = new THREE.CircleGeometry(r * 0.96, 10); e.rotateY(sx * Math.PI / 2); e.translate(sx * (W / 2 + 0.51), r, z); rb.add(e, end); } }
+  for (const sx of [-1, 1]) rb.add(B(sx * W * 0.36 - 0.18, 2 * r, -L / 2, sx * W * 0.36 + 0.18, 2 * r + 0.36, L / 2), wood);
+  for (let k = 0; k < 5; k++) { const z = -L / 2 + 0.3 + (k * (L - 0.6)) / 4; rb.add(B(-W / 2, 2 * r + 0.36, z - 0.15, W / 2, 2 * r + 0.6, z + 0.15), wood); }
+  // the tow beam across the front with an iron ring in its middle (where the chain is tied)
+  rb.add(B(-W / 2 - 0.2, 2 * r + 0.05, -L / 2 - 0.4, W / 2 + 0.2, 2 * r + 0.4, -L / 2), wood);
+  rb.add(new THREE.TorusGeometry(0.12, 0.03, 6, 14).translate(0, 2 * r + 0.22, -L / 2 - 0.45), M("hbIron", "#3a3a3e"));
+  rb.build(g, true); g.userData.top = 2 * r + 0.6; g.userData.ring = V(0, 2 * r + 0.22, -L / 2 - 0.5); return noInk(g); };
+
+// ---- the steam crawler: two crawler tracks, a black boiler along its length, the stack at the front, a canopy over the
+// driver's stand at the back; local +z back, -z front (it travels toward -z); the drawbar ring at the back ----
+export const crawler = () => { const g = new THREE.Group(), rb = new Batch(), blk = M("hbBoiler", "#26262a"), iron = M("hbIronC", "#4a4a50"), red = M("hbRedC", "#8e2a22"), wood = M("hbCanopy", "#5a4a3a");
+  const tread = lam("hbTreadM", () => ({ map: rep(treadTex(), 1, 3), color: "#ffffff" }));
+  for (const sx of [-1, 1]) { const x = sx * 1.25; rb.add(B(x - 0.4, 0.06, -2.3, x + 0.4, 0.9, 2.3, 0), tread);
+    for (const z of [-2.3, 2.3]) { const c = new THREE.CylinderGeometry(0.42, 0.42, 0.8, 16); c.rotateZ(Math.PI / 2); c.translate(x, 0.48, z); rb.add(c, tread); }
+    for (const z of [-1.4, -0.45, 0.45, 1.4]) { const c = new THREE.CylinderGeometry(0.24, 0.24, 0.84, 12); c.rotateZ(Math.PI / 2); c.translate(x, 0.48, z); rb.add(c, red); } }
+  rb.add(B(-1.6, 0.95, -2.4, 1.6, 1.25, 2.6), red);
+  { const c = new THREE.CylinderGeometry(0.75, 0.75, 3.6, 20); c.rotateX(Math.PI / 2); c.translate(0, 2.0, -0.3); rb.add(c, blk);
+    const fr = new THREE.CircleGeometry(0.75, 20); fr.rotateY(Math.PI); fr.translate(0, 2.0, -2.11); rb.add(fr, iron);
+    for (const z of [-1.6, -0.3, 1.0]) { const b = new THREE.TorusGeometry(0.76, 0.04, 6, 24); b.translate(0, 2.0, z); rb.add(b, M("hbBrass", "#c8a040")); } }
+  { const s = new THREE.CylinderGeometry(0.22, 0.26, 2.3, 14); s.translate(0, 3.6, -1.7); rb.add(s, blk); rb.add(new THREE.CylinderGeometry(0.32, 0.22, 0.3, 14).translate(0, 4.8, -1.7), blk); }
+  // the driver's stand at the back: a floor, a firebox, four posts and a canopy roof
+  rb.add(B(-1.4, 1.25, 1.5, 1.4, 1.35, 2.6), M("hbStand", "#6a5a48"));
+  rb.add(B(-0.7, 1.3, 1.3, 0.7, 2.6, 1.7), blk);
+  for (const [x, z] of [[-1.35, 1.55], [1.35, 1.55], [-1.35, 2.55], [1.35, 2.55]]) rb.add(B(x - 0.06, 1.3, z - 0.06, x + 0.06, 3.7, z + 0.06), iron);
+  rb.add(B(-1.6, 3.7, 1.2, 1.6, 3.85, 2.85), wood);
+  // the steering wheel on its column
+  rb.add(new THREE.TorusGeometry(0.28, 0.035, 6, 20).rotateX(-1.1).translate(0.7, 2.55, 1.85), iron); rb.add(B(0.68, 1.35, 1.95, 0.72, 2.5, 1.99), iron);
+  // the drawbar and its ring at the back
+  rb.add(B(-0.12, 0.75, 2.6, 0.12, 0.9, 3.2), iron); rb.add(new THREE.TorusGeometry(0.12, 0.03, 6, 14).rotateX(Math.PI / 2).translate(0, 0.82, 3.3), iron);
+  rb.build(g, true); g.userData.ring = V(0, 0.82, 3.35); g.userData.driver = V(-0.2, 1.35, 2.1); return noInk(g); };
+
+/** a wheel with all its spokes, its axis along x, at (x, r, z) */
+const ironWheel = (rb: Batch, x: number, z: number, r: number, w: number, iron: THREE.Material, n = 12) => {
+  const rim = new THREE.CylinderGeometry(r, r, w, 28, 1, true); rim.rotateZ(Math.PI / 2); rim.translate(x, r, z); rb.add(rim, iron);
+  const hub = new THREE.CylinderGeometry(0.1, 0.1, w * 0.9, 10); hub.rotateZ(Math.PI / 2); hub.translate(x, r, z); rb.add(hub, iron);
+  for (let k = 0; k < n; k++) { const s = new THREE.BoxGeometry(0.04, r - 0.06, 0.05); s.translate(0, (r - 0.06) / 2, 0); s.rotateX((k / n) * Math.PI * 2); s.translate(x, r, z); rb.add(s, iron); }
+  // cleats on the rim
+  for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2, c = new THREE.BoxGeometry(w, 0.06, 0.08); c.rotateX(a); c.translate(x, r + Math.cos(a) * (r + 0.02), z + Math.sin(a) * (r + 0.02)); rb.add(c, iron); }
+};
+// ---- the farm tractor (a small 1910s machine): grey engine hood, radiator in front, iron wheels with spokes and cleats, a
+// pan seat and steering wheel at the back; forward -z; drawbar ring at the back ----
+export const tractor = () => { const g = new THREE.Group(), rb = new Batch(), grey = M("hbTracG", "#6a6e74"), iron = M("hbTracI", "#3a3a3e"), dark = M("hbTracD", "#2a2a2e");
+  rb.add(B(-0.42, 0.55, -1.5, 0.42, 1.25, 0.3), grey); rb.add(B(-0.48, 0.5, -1.7, 0.48, 1.4, -1.5), dark);
+  { const gr = new THREE.PlaneGeometry(0.7, 0.7); gr.rotateY(Math.PI); gr.translate(0, 0.95, -1.71); rb.add(gr, M("hbGrille", "#8a8e94")); }
+  rb.add(B(-0.3, 0.5, 0.3, 0.3, 0.95, 0.9), grey);
+  ironWheel(rb, -0.95, 0.6, 0.65, 0.32, iron); ironWheel(rb, 0.95, 0.6, 0.65, 0.32, iron);
+  ironWheel(rb, -0.6, -1.25, 0.38, 0.14, iron, 8); ironWheel(rb, 0.6, -1.25, 0.38, 0.14, iron, 8);
+  { const ax = new THREE.CylinderGeometry(0.05, 0.05, 1.9, 8); ax.rotateZ(Math.PI / 2); ax.translate(0, 0.65, 0.6); rb.add(ax, iron); const af = ax.clone(); af.translate(0, -0.27, -1.85); rb.add(af, iron); }
+  rb.add(new THREE.CylinderGeometry(0.06, 0.08, 0.7, 8).translate(0, 1.6, -1.2), dark);
+  rb.add(B(-0.22, 1.2, 0.85, 0.22, 1.27, 1.25), iron); rb.add(B(-0.03, 0.8, 0.95, 0.03, 1.2, 1.05), iron);
+  rb.add(new THREE.TorusGeometry(0.2, 0.025, 6, 18).rotateX(-1.0).translate(0, 1.45, 0.45), iron); rb.add(B(-0.02, 1.2, 0.1, 0.02, 1.45, 0.48), iron);
+  rb.add(B(-0.06, 0.45, 0.9, 0.06, 0.55, 1.5), iron); rb.add(new THREE.TorusGeometry(0.1, 0.025, 6, 14).rotateX(Math.PI / 2).translate(0, 0.5, 1.6), iron);
+  rb.build(g, true); g.userData.ring = V(0, 0.5, 1.65); g.userData.driver = V(0, 1.27, 1.05); return noInk(g); };
+
+// ---- the steam shovel on its tracks in the pit: a house with a stack, the boom forward (-z), the dipper on its stick ----
+export const shovel = () => { const g = new THREE.Group(), rb = new Batch(), body = M("hbShovB", "#2e3a3a"), roofM = M("hbShovR", "#4a3a30"), iron = M("hbShovI", "#3a3a3e");
+  for (const sx of [-1, 1]) rb.add(B(sx * 1.8 - 0.55, 0, -3, sx * 1.8 + 0.55, 1.0, 3), M("hbShovT", "#2a2826"));
+  rb.add(B(-2.0, 1.0, -2.5, 2.0, 1.5, 3.0), iron);
+  rb.add(B(-1.9, 1.5, -1.8, 1.9, 4.6, 3.6), body); rb.add(B(-2.1, 4.6, -2.0, 2.1, 4.9, 3.8), roofM);
+  for (const sx of [-1, 1]) { const wg = new THREE.PlaneGeometry(0.9, 0.8); wg.rotateY(sx * Math.PI / 2); wg.translate(sx * 1.91, 3.6, -0.6); rb.add(wg, M("hbShovW", "#8aa0b0")); }
+  rb.add(new THREE.CylinderGeometry(0.22, 0.25, 2.0, 12).translate(0.6, 5.8, 2.6), M("hbShovS", "#1e1e22"));
+  // the boom: a long tapered beam up and forward, the dipper stick down to the bucket
+  const boomA = V(0, 2.4, -1.9), boomB = V(0, 9.5, -8.5), d = boomB.clone().sub(boomA), bm = new THREE.BoxGeometry(0.55, d.length(), 0.5);
+  bm.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().normalize())); bm.translate((boomA.x + boomB.x) / 2, (boomA.y + boomB.y) / 2, (boomA.z + boomB.z) / 2); rb.add(bm, iron);
+  const st0 = V(0, 4.8, -4.6), st1 = V(0, 1.8, -8.8), ds = st1.clone().sub(st0), sb = new THREE.BoxGeometry(0.32, ds.length(), 0.32);
+  sb.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), ds.clone().normalize())); sb.translate((st0.x + st1.x) / 2, (st0.y + st1.y) / 2, (st0.z + st1.z) / 2); rb.add(sb, iron);
+  rb.add(B(-0.9, 0.4, -9.8, 0.9, 2.0, -8.3), M("hbDipper", "#4a4440"));
+  // the hoist cable from the boom's tip to the dipper
+  { const a = boomB, b = V(0, 2.0, -9.05), dc = b.clone().sub(a), c = new THREE.CylinderGeometry(0.04, 0.04, dc.length(), 6); c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dc.clone().normalize())); c.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); rb.add(c, iron); }
+  rb.build(g, true); return noInk(g); };
+/** an ore car on its rails: a rust-red steel hopper heaped with ore, four wheels */
+const oreCar = (rb: Batch, x: number, y: number, z: number) => {
+  rb.add(B(x - 1.2, y + 0.75, z - 3.2, x + 1.2, y + 2.4, z + 3.2), M("hbOreCar", "#6a2e22"));
+  rb.add(new THREE.SphereGeometry(1, 12, 8).scale(1.1, 0.4, 2.9).translate(x, y + 2.4, z), M("hbOre", "#8a3e28"));
+  for (const sx of [-1, 1]) for (const sz of [-2.2, 2.2]) { const w = new THREE.CylinderGeometry(0.4, 0.4, 0.2, 14); w.rotateZ(Math.PI / 2); w.translate(x + sx * 0.75, y + 0.4, z + sz); rb.add(w, M("hbWheelI", "#2a2a2e")); }
+};
+const rails = (rb: Batch, x: number, y: number, z0: number, z1: number) => {
+  for (const sx of [-0.72, 0.72]) rb.add(B(x + sx - 0.05, y + 0.12, z0, x + sx + 0.05, y + 0.22, z1), M("hbRail", "#5a5a60"));
+  for (let z = z0; z < z1; z += 0.8) rb.add(B(x - 1.1, y, z, x + 1.1, y + 0.12, z + 0.25), M("hbTie", "#4a3a2a"));
+};
+
+// =====================================================================================================================
+const townRoads = `{ float ax = abs(p.x - ${SET.town[0].toFixed(1)});
+      road = max(road, 1.0 - smoothstep(5.5, 7.5, ax + 1.2 * (hbN(p * 0.3) - 0.5)));
+      float zz = mod(p.y + 20.0, 40.0) - 20.0;
+      road = max(road, (1.0 - smoothstep(5.0, 7.0, abs(zz) + 1.2 * (hbN(p * 0.3 + 9.0) - 0.5))) * step(p.y, 68.0)); }`;
+
+export type TownSet = { group: THREE.Group; north: THREE.Group; south: THREE.Group; pitStuff: THREE.Group };
+/** old North Hibbing: houses on lots along the main street (x 0) and the cross streets (z = 0, 40, -40 ...); the pit round it */
+export function buildTown(): TownSet {
+  const G = new THREE.Group(), ox = SET.town[0], north = new THREE.Group(), south = new THREE.Group(), pitStuff = new THREE.Group(); G.add(north, south, pitStuff);
+  skyCyl(G, "old", "#6a8eb8", ox, 0, 1400, 700, -200);
+  G.add(sheet(ox, -560, 560, -520, 520, 2.5, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true })));
+  // houses: rows along the main street both sides, and along the cross streets; north of z 10 is the "north end"
+  const rb = new Batch(), rs = new Batch();
+  let k = 0;
+  for (let z = -100; z <= 56; z += 13) for (const sx of [-1, 1]) {
+    if (Math.abs(((z + 20) % 40 + 40) % 40 - 20) < 9) continue; // the cross streets
+    for (const col of [1, 2, 3]) { const x = sx * (12.5 + (col - 1) * 15 + (rr(k) - 0.5) * 1.5); if (Math.abs(x) > TOWN_P.hx - 8) continue;
+      const s = col === 1 ? HOUSES[[0, 1, 3, 4][Math.floor(rr(k + 101) * 4)]] : HOUSES[Math.floor(rr(k + 57) * 6)], m = new THREE.Matrix4().makeRotationY(sx > 0 ? Math.PI / 2 : -Math.PI / 2).setPosition(ox + x, 0, z);
+      // houses face the main street (or turn to it) at the first column; further out they face south
+      if (col > 1) m.makeRotationY(0).setPosition(ox + x, 0, z);
+      addHouse(z > 8 ? rb : rs, G, m, s); k++; } }
+  rb.build(north, true); rs.build(south, true); noInk(north); noInk(south);
+  // fences of pickets between some lots, posts in the ground
+  // in the pit: a steam shovel on a bench, a train of ore cars on rails along the next bench
+  { const pb = new Batch(); const y1 = -BENCHY(2), y2 = -BENCHY(3);
+    rails(pb, ox - 169.5, y2, -40, 60); for (const z of [-28, -20, -12, -4]) oreCar(pb, ox - 169.5, y2, z);
+    pb.build(pitStuff, true);
+    const sv = shovel(); sv.position.set(ox - 158, y1, 20); sv.rotation.y = -Math.PI / 2; pitStuff.add(sv); noInk(pitStuff); }
+  // pines far off beyond the pit's far rim and south of town
+  { const spots: [number, number, number, number][] = [];
+    for (let i = 0; i < 260; i++) { const a = rr(i + 3) * Math.PI * 2, d = 430 + rr(i + 7) * 200, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150 && Math.abs(x) < 40) continue; spots.push([ox + x, pitY(TOWN_P, x, z), z, 0.9 + rr(i) * 0.6]); }
+    for (let i = 0; i < 80; i++) { const x = (rr(i + 40) - 0.5) * 260, z = -170 - rr(i + 50) * 200; if (Math.abs(x) < 14) continue; spots.push([ox + x, 0, z, 0.8 + rr(i + 2) * 0.5]); }
+    pines(G, spots, "T"); }
+  noInk(G); return { group: G, north, south, pitStuff };
+}
+const BENCHY = (k: number) => k * BENCH.h;
+
+export type RoadSet = { group: THREE.Group };
+/** the road south: a dirt road along z (x 0) through fields, a rail fence along one side, a pine belt, telegraph poles */
+export function buildRoad(): RoadSet {
+  const G = new THREE.Group(), ox = SET.road[0], rb = new Batch();
+  skyCyl(G, "old", "#6a8eb8", ox, 0, 1200, 600, -100);
+  G.add(sheet(ox, -500, 500, -500, 500, 4, (x, z) => 0.6 * Math.sin(x * 0.012) * Math.sin(z * 0.01) * Math.min(1, Math.abs(x) / 40), groundMat("hbRoadG", { grass: "#86904e", dirt: "#9e8462",
+    roads: `{ float ax = abs(p.x - ${ox.toFixed(1)}); road = 1.0 - smoothstep(3.8, 5.6, ax + 0.9 * (hbN(p * 0.4) - 0.5)); }` })));
+  // telegraph poles along the road's west side, every 35 m, their crossarms
+  for (let z = -480; z < 480; z += 35) { rb.add(B(ox + 9 - 0.12, 0, z - 0.12, ox + 9 + 0.12, 8.5, z + 0.12), M("hbPole", "#5a4632")); rb.add(B(ox + 9 - 1.1, 7.8, z - 0.08, ox + 9 + 1.1, 7.98, z + 0.08), M("hbPole", "#5a4632")); }
+  // a split-rail fence along the east side
+  for (let z = -480; z < 480; z += 3) { rb.add(B(ox - 8.6, 0, z - 0.07, ox - 8.45, 1.3, z + 0.07), M("hbFence", "#7a6a52")); for (const y of [0.55, 1.05]) rb.add(B(ox - 8.6, y, z, ox - 8.5, y + 0.09, z + 3), M("hbFence", "#7a6a52")); }
+  rb.build(G, true);
+  { const spots: [number, number, number, number][] = [];
+    for (let i = 0; i < 360; i++) { const sx = rr(i) < 0.5 ? -1 : 1, x = sx * (60 + rr(i + 5) * 260), z = -480 + rr(i + 9) * 960; spots.push([ox + x, 0, z, 0.8 + rr(i + 3) * 0.6]); }
+    pines(G, spots, "R"); }
+  noInk(G); return { group: G };
+}
+
+export type SouthSet = { group: THREE.Group; sign: THREE.Mesh };
+/** the new downtown: a paved street along x, sidewalks, brick blocks of two and three storeys either side of the hotel */
+export function buildSouth(): SouthSet {
+  const G = new THREE.Group(), ox = SET.south[0], rb = new Batch(), z = DT.z;
+  skyCyl(G, "old", "#6a8eb8", ox, 0, 900, 500, -100);
+  G.add(sheet(ox, -400, 400, -400, 400, 8, () => 0, groundMat("hbSouthG", { grass: "#86904e", dirt: "#7a7672",
+    roads: `{ road = (1.0 - smoothstep(${(z - 4.2).toFixed(1)}, ${(z - 3.9).toFixed(1)}, p.y)) * smoothstep(-6.0, -5.7, p.y); }` })));
+  // sidewalk and kerb
+  rb.add(B(ox - 300, 0, z - 4, ox + 300, 0.15, z), M("hbWalkS", "#b8b2a6"));
+  const hw = DT.hotelW, hh = DT.hotelH;
+  rb.add(B(ox - hw / 2, 0, z, ox + hw / 2, hh, z + DT.hotelD), M("hbHotelB", "#8e4430"));
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), lam("hbHotelF", () => ({ map: hotelTex(hw, hh) }))); f.rotation.y = Math.PI; f.position.set(ox, hh / 2, z - 0.02); G.add(f); }
+  rb.add(B(ox - hw / 2 - 0.4, hh, z - 0.6, ox + hw / 2 + 0.4, hh + 0.9, z + DT.hotelD), M("hbCornH", "#dccfb4"));
+  // the entrance canopy on two posts
+  rb.add(B(ox - 3, 3.9, z - 2.6, ox + 3, 4.15, z), M("hbCanopyH", "#3a2a22"));
+  for (const sx of [-1, 1]) rb.add(B(ox + sx * 2.8 - 0.07, 0.15, z - 2.5, ox + sx * 2.8 + 0.07, 3.9, z - 2.36), M("hbCanPost", "#2a2a2e"));
+  // HOTEL on a board over the canopy
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 9 * 320 / 1536), lam("hbHotelSign", () => ({ map: boardTex("HOTEL", "#f2e6c4", "#5a1e18"), emissive: new THREE.Color("#3a3020") })));
+  sign.rotation.y = Math.PI; sign.position.set(ox, 5.6, z - 0.06); G.add(sign);
+  // the blocks either side
+  const blocks: [number, number, number, string][] = [[-110, -70, 11, "#9a5a42"], [-70, -40, 13, "#7a4636"], [-40, -hw / 2 - 2, 10, "#a0644a"], [hw / 2 + 2, 42, 12, "#8a5040"], [42, 74, 10, "#9c6248"], [74, 110, 13, "#7e4838"]];
+  for (const [x0, x1, h, col] of blocks) { rb.add(B(ox + x0, 0, z + 0.4, ox + x1, h, z + 16), M("hbBk" + col, col));
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, h), lam("hbBkF" + col + x0, () => ({ map: rowFrontTex("hb" + col + x0, x1 - x0, h, col, true) }))); f.rotation.y = Math.PI; f.position.set(ox + (x0 + x1) / 2, h / 2, z + 0.38); G.add(f);
+    rb.add(B(ox + x0 - 0.2, h, z + 0.1, ox + x1 + 0.2, h + 0.5, z + 16), M("hbCornB", "#d8ccb4")); }
+  // the near side of the street: a low row of shops far to the sides only (the cameras look across the street at the hotel)
+  for (const lx of [-24, 24, -60, 60]) { rb.add(new THREE.CylinderGeometry(0.07, 0.1, 4.2, 10).translate(ox + lx, 2.1, z - 3.6), M("hbLampP", "#2a2a2e")); rb.add(new THREE.SphereGeometry(0.26, 12, 8).translate(ox + lx, 4.35, z - 3.6), M("hbLampG", "#f2ecd8")); }
+  rb.build(G, true);
+  pines(G, Array.from({ length: 120 }, (_, i) => [ox + (rr(i) - 0.5) * 700, 0, 120 + rr(i + 3) * 250, 0.9 + rr(i + 1) * 0.5] as [number, number, number, number]), "S");
+  noInk(G); return { group: G, sign };
+}
+
+export type TodaySet = { group: THREE.Group };
+/** today: the Hull-Rust pit where north Hibbing stood (the plateau shrunk to a tongue), the Mine View's railing at its tip */
+export function buildToday(): TodaySet {
+  const G = new THREE.Group(), ox = SET.today[0], rb = new Batch();
+  skyCyl(G, "today", "#4a86c8", ox, 0, 1400, 700, -200);
+  const P: Plateau = TODAY_P;
+  G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z), groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true })));
+  // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
+  rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#b4aea2"));
+  const rail = M("hbRailG", "#2e4a3a");
+  for (let x = -13.5; x <= 13.6; x += 1.5) rb.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
+  for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
+  // haul trucks far down on the pit floor (yellow, big tyres)
+  for (const [x, z, yaw] of [[-60, 40, 0.4], [70, 90, -1.0]] as [number, number, number][]) { const y = pitY(P, x, z), m = new THREE.Matrix4().makeRotationY(yaw).setPosition(ox + x, y, z);
+    const t = new Batch(); t.add(B(-2.4, 1.6, -5, 2.4, 3.2, 3), M("hbHaul", "#e0b02a")); t.add(B(-2.4, 3.2, -5, 2.4, 5.0, -1), M("hbHaulBox", "#c89a22")); t.add(B(-2.2, 3.2, 1.0, 2.2, 5.2, 3.0), M("hbHaulCab", "#e0b02a"));
+    for (const sx of [-1, 1]) for (const sz of [-3.6, 1.8]) { const w = new THREE.CylinderGeometry(1.6, 1.6, 1.2, 16); w.rotateZ(Math.PI / 2); w.translate(sx * 2.2, 1.6, sz); t.add(w, M("hbTyre", "#2a2a2c")); }
+    const g = new THREE.Group(); t.build(g, true); g.applyMatrix4(m); G.add(g); }
+  rb.build(G, true);
+  { const spots: [number, number, number, number][] = [];
+    for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
+    for (let i = 0; i < 60; i++) { const x = (rr(i + 60) - 0.5) * 80, z = -175 - rr(i + 70) * 120; if (Math.abs(x) < 16) continue; spots.push([ox + x, 0, z, 0.8 + rr(i + 2) * 0.4]); }
+    pines(G, spots, "D"); }
+  noInk(G); return { group: G };
+}
+
+export type RoomKind = "office" | "hall" | "archive";
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; lamp: THREE.PointLight; win: THREE.PointLight };
+/** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the left wall (glass), a panelled door
+ *  in a frame with a knob on the right wall; three dressings */
+export function buildRoom(): RoomSet {
+  const G = new THREE.Group(), ox = SET.room[0], rb = new Batch(), W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
+  const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
+  rb.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), floorM); rb.add(B(ox - W / 2, h, z0, ox + W / 2, h + 0.1, z1), M("hbCeil", "#e8e0cc"));
+  rb.add(B(ox - W / 2, 0, z1, ox + W / 2, h, z1 + 0.1), plaster); rb.add(B(ox - W / 2 - 0.1, 0, z0, ox - W / 2, h, z1), plaster); rb.add(B(ox + W / 2, 0, z0, ox + W / 2 + 0.1, h, z1), plaster);
+  rb.add(B(ox - W / 2, 0, z1 - 0.04, ox + W / 2, 1.0, z1), wain); rb.add(B(ox - W / 2, 0, z0, ox - W / 2 + 0.04, 1.0, z1), wain); rb.add(B(ox + W / 2 - 0.04, 0, z0, ox + W / 2, 1.0, z1), wain);
+  rb.add(B(ox - W / 2, h - 0.18, z1 - 0.08, ox + W / 2, h, z1), M("hbCrown", "#f0e8d8"));
+  // windows on the +x wall (screen left): glass with white sashes in dark frames
+  for (const wz of [-2.4, 0.6]) { rb.add(B(ox + W / 2 - 0.06, 1.0, wz - 0.75, ox + W / 2 - 0.02, 2.9, wz + 0.75), M("hbWinF", "#4a3424"));
+    const gl = new THREE.PlaneGeometry(1.3, 1.7); gl.rotateY(-Math.PI / 2); gl.translate(ox + W / 2 - 0.07, 1.95, wz); rb.add(gl, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 1.2, 1.25) }));
+    rb.add(B(ox + W / 2 - 0.1, 1.92, wz - 0.65, ox + W / 2 - 0.07, 1.98, wz + 0.65), M("hbSashW", "#f2eee4")); rb.add(B(ox + W / 2 - 0.1, 1.1, wz - 0.03, ox + W / 2 - 0.07, 2.8, wz + 0.03), M("hbSashW", "#f2eee4")); }
+  // the door on the -x wall (screen right): a frame, a panelled leaf, a brass knob
+  { const dz = -1.4; rb.add(B(ox - W / 2 + 0.02, 0, dz - 0.62, ox - W / 2 + 0.1, 2.35, dz + 0.62), M("hbDoorF", "#4a3424")); rb.add(B(ox - W / 2 + 0.06, 0, dz - 0.5, ox - W / 2 + 0.12, 2.2, dz + 0.5), M("hbDoorL", "#6a4428"));
+    for (const [y0, y1] of [[0.25, 1.0], [1.2, 2.0]]) rb.add(B(ox - W / 2 + 0.12, y0, dz - 0.38, ox - W / 2 + 0.14, y1, dz + 0.38), M("hbDoorP", "#5a3820"));
+    rb.add(new THREE.SphereGeometry(0.045, 10, 8).translate(ox - W / 2 + 0.17, 1.05, dz + 0.38), M("hbKnob", "#d8b04a")); }
+  rb.build(G, true);
+  const dress = { office: new THREE.Group(), hall: new THREE.Group(), archive: new THREE.Group() } as Record<RoomKind, THREE.Group>;
+  for (const g of Object.values(dress)) G.add(g);
+  const desk = (R: THREE.Object3D, x: number, z: number, w: number, d: number, col: string) => { const b = new Batch(), m = M("hbDesk" + col, col);
+    b.add(B(ox + x - w / 2, DESK.y - 0.05, z - d / 2, ox + x + w / 2, DESK.y, z + d / 2), m);
+    for (const sx of [-1, 1]) b.add(B(ox + x + sx * (w / 2 - 0.08) - 0.05, 0, z - d / 2 + 0.05, ox + x + sx * (w / 2 - 0.08) + 0.05, DESK.y - 0.05, z + d / 2 - 0.05), m);
+    b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, DESK.y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
+  // office: the company's map board on the back wall, a desk, the company's name over the board
+  let map: THREE.Mesh, mapMarked: THREE.Mesh;
+  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
+    const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(R, true);
+    map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); R.add(map);
+    mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); R.add(mapMarked);
+    // a filing cabinet and a hat stand, both standing on the floor
+    const fc = new Batch(); fc.add(B(ox + 2.1, 0, 3.3, ox + 2.8, 1.35, 3.9), M("hbFile", "#4a4a44")); for (let k = 0; k < 3; k++) fc.add(B(ox + 2.15, 0.15 + k * 0.42, 3.27, ox + 2.75, 0.5 + k * 0.42, 3.3), M("hbFileD", "#5a5a52")); fc.build(R, true); }
+  // the village hall: a long council table across the room, chairs, a flag on a pole standing on the floor
+  { const R = dress.hall; desk(R, 0, 1.4, 3.6, 1.0, "#6a4428");
+    const fb = new Batch(); fb.add(new THREE.CylinderGeometry(0.03, 0.03, 2.6, 8).translate(ox - 2.0, 1.3, 3.3), M("hbFlagP", "#c8a040")); fb.add(new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12).translate(ox - 2.0, 0.05, 3.3), M("hbFlagB", "#3a2a1e")); fb.build(R, true);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), lam("hbFlag", () => ({ map: usFlag(), side: THREE.DoubleSide }))); fl.position.set(ox - 2.57, 2.25, 3.3); fl.rotation.y = Math.PI; R.add(fl); }
+  // the historical society's reading room: shelves of books along the back wall, a reading table
+  { const R = dress.archive, b = new Batch(); desk(R, 0.4, 1.2, 1.8, 0.9, "#5a3a24");
+    const cols = ["#7a2a22", "#2a4a3a", "#3a3a5a", "#8a6a2a", "#5a3a2a", "#2a3a4a"];
+    for (let s = 0; s < 5; s++) { const y = 0.25 + s * 0.62; b.add(B(ox - 3.0, y - 0.04, 3.55, ox + 3.0, y, 3.98), M("hbShelf", "#5a3a22"));
+      let x = -2.95; let i = s * 5; while (x < 2.9) { const w = 0.05 + rr(i) * 0.05, hh = 0.36 + rr(i + 1) * 0.16; b.add(B(ox + x, y, 3.62, ox + x + w, y + hh, 3.95), M("hbBk" + cols[i % 6], cols[i % 6])); x += w + 0.008; i++; } }
+    for (const sx of [-3.0, 3.0]) b.add(B(ox + sx - 0.05, 0, 3.55, ox + sx + 0.05, 3.3, 3.98), M("hbShelf", "#5a3a22"));
+    b.build(R, true); }
+  const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
+  const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
+  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, lamp, win };
+}
+/** a 48-star flag (1912-1959) */
+const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
+  for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? "#f4f0e6" : "#b22234"; g.fillRect(0, (i * 200) / 13, 380, 200 / 13 + 1); }
+  g.fillStyle = "#3c3b6e"; g.fillRect(0, 0, 152, 108); g.fillStyle = "#f4f0e6"; for (let r = 0; r < 6; r++) for (let k = 0; k < 8; k++) { g.beginPath(); g.arc(10 + k * 19, 9 + r * 18, 3.2, 0, 6.3); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+export { shadowAll };
+export type { V3 };
