@@ -44,6 +44,7 @@ import { Doss, DOSS_FRAMES } from "./videos/doss/Doss";
 import { WindRiver, WINDRIVER_FRAMES } from "./videos/windriver/WindRiver";
 import { Sinks, SINKS_FRAMES } from "./videos/sinks/Sinks";
 import { LakeMead, LAKEMEAD_FRAMES } from "./videos/lakemead/LakeMead";
+import { LostCity, LOSTCITY_FRAMES } from "./videos/lostcity/LostCity";
 import { Showdown, SHOWDOWN_FRAMES } from "./videos/showdown/Showdown";
 import { ShowdownGpt, SHOWDOWN_GPT_FRAMES } from "./videos/showdowngpt/ShowdownGpt";
 import { ShowdownGrok, SHOWDOWN_GROK_FRAMES } from "./videos/showdowngrok/ShowdownGrok";
@@ -155,6 +156,7 @@ const DossPadded = padded(Doss);
 const WindRiverPadded = padded(WindRiver);
 const SinksPadded = padded(Sinks);
 const LakeMeadPadded = padded(LakeMead);
+const LostCityPadded = padded(LostCity);
 const ShowdownPadded = padded(Showdown);
 const ShowdownGptPadded = padded(ShowdownGpt);
 const ShowdownGrokPadded = padded(ShowdownGrok);
@@ -306,6 +308,8 @@ export const Root: React.FC = () => (<>
   <Composition id="SinksPadded" component={SinksPadded} durationInFrames={SINKS_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="LakeMead" component={LakeMead} durationInFrames={LAKEMEAD_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LakeMeadPadded" component={LakeMeadPadded} durationInFrames={LAKEMEAD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="LostCity" component={LostCity} durationInFrames={LOSTCITY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LostCityPadded" component={LostCityPadded} durationInFrames={LOSTCITY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Showdown" component={Showdown} durationInFrames={SHOWDOWN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownPadded" component={ShowdownPadded} durationInFrames={SHOWDOWN_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="ShowdownGpt" component={ShowdownGpt} durationInFrames={SHOWDOWN_GPT_FRAMES} fps={30} width={1080} height={1920} />
