@@ -7,7 +7,7 @@ import { planksHD, stoneHD, facadeHD, roofHD } from "../bridge/paint";
 import { M, noInk, shadowAll } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, BLK, PRISON, CHI, QUAY, LOTS, WAL, ROOM, EASEL, TABLE, CELLBED, BENCH, TUN, STA, CELL_DOOR, CELL_WIN, HOTEL, TERRACE, SCAR } from "./place";
-import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex } from "./cpaint";
+import { rep, skyTex, SkyKind, signTex, wallpaperTex, roundelTex, passageTex, hotelDoorTex, windowTex, paintingTex, ringTex, tileTex, litWinTex, nameBoardTex, lotsFrontTex, paperEdgeTex, curtainTex, nightWinTex } from "./cpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
@@ -64,12 +64,12 @@ const at = (g: THREE.BufferGeometry, x: number, y: number, z: number, rx = 0, rz
 
 // =====================================================================================================================
 export type BlockKey = "prison" | "chi" | "quay" | "lots" | "waldorf";
-export type StreetSet = { group: THREE.Group; blocks: Record<BlockKey, THREE.Group>; elCar: THREE.Group; streetCar: THREE.Group; gateLeaves: THREE.Group; doorman: THREE.Group };
+export type StreetSet = { group: THREE.Group; blocks: Record<BlockKey, THREE.Group>; elCar: THREE.Group; streetCar: THREE.Group; gateLeaves: THREE.Group; doorman: THREE.Group; prSign: THREE.Mesh };
 export function buildStreet(): StreetSet {
   const G = new THREE.Group();
   const blocks = { prison: new THREE.Group(), chi: new THREE.Group(), quay: new THREE.Group(), lots: new THREE.Group(), waldorf: new THREE.Group() } as Record<BlockKey, THREE.Group>;
   for (const g of Object.values(blocks)) G.add(g);
-  const gateLeaves = new THREE.Group(), doorman = new THREE.Group();
+  const gateLeaves = new THREE.Group(), doorman = new THREE.Group(); let prSign!: THREE.Mesh;
   const stone = lam("ykStone", () => ({ map: rep(stoneHD("ykStoneHD"), 1, 1), color: "#d2c8b6" }));
   const iron = M("ykIron", "#3a4048"), ironG = M("ykIronG", "#45504a");
   const plane = (R: THREE.Object3D, x0: number, x1: number, z0: number, z1: number, mat: THREE.Material, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.receiveShadow = true; R.add(m); return m; };
@@ -110,7 +110,8 @@ export function buildStreet(): StreetSet {
       lb.add(B(-0.18, 2.9, -0.14, -0.04, 3.2, -0.1), M("ykRing2", "#2a2a2e")); lb.add(B(0.04, 2.9, -0.14, 0.18, 3.2, -0.1), M("ykRing2", "#2a2a2e"));
       lb.build(gateLeaves, true); gateLeaves.position.set(ox, 0, zf - 0.04); R.add(gateLeaves); }
     // the name over the gate (switched on in the shots that say it)
-    face(R, signTex("EASTERN STATE", "PENITENTIARY", "#2a2a2e", "#ece6d2", 1536, 420), ox, gh + ar + 2.2, zf - 0.08, 7.2, 7.2 * 420 / 1536, "ykPrSign");
+    prSign = face(R, signTex("EASTERN STATE", "PENITENTIARY", "#2a2a2e", "#ece6d2", 1536, 420), ox, gh + ar + 2.2, zf - 0.08, 7.2, 7.2 * 420 / 1536, "ykPrSign");
+    { const sm = prSign.material as THREE.MeshLambertMaterial; sm.transparent = true; }  // (fix 5) the world fades it in after the 33 MONTHS stamp
     for (const s of [-1, 1]) lamp(rb, R, ox + s * 6, P.z - 6.4, false);
     rb.build(R, true); }
 
@@ -171,7 +172,9 @@ export function buildStreet(): StreetSet {
     sb.add(B(-1.5, 0.5, -1.0, 1.5, 0.62, 1.0), iron);
     // its track: two rails in the roadway under it, running the length of the street
     for (const s of [-1, 1]) sb.add(B(-200, 0, s * 0.72 - 0.04, 200, 0.03, s * 0.72 + 0.04), M("ykRail", "#6a6a6e"));
-    sb.build(streetCar, true); R.add(streetCar); }
+    sb.build(streetCar, true); R.add(streetCar);
+    // (fix 5) the cars take no shadows: the edge of the sun's shadow box crossed the street car as a see-through wedge
+    for (const g of [streetCar, elCar]) g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.receiveShadow = false; }); }
 
   // ---- QUAY: a stone quay, the water, a steamship alongside (black hull, red boot-top, white decks, two buff funnels) ----
   { const R = blocks.quay, ox = BLK.QUAY, rb = new Batch(), e = QUAY.edge;
@@ -180,10 +183,15 @@ export function buildStreet(): StreetSet {
     rb.add(B(ox - 280, QUAY.waterY - 3, e - 0.6, ox + 280, 0, e), stone);
     const wat = plane(R, ox - 300, ox + 300, e, 300, waterMat("#3e5a5e", "#a8bcc8"), QUAY.waterY); wat.receiveShadow = false;
     const zs = QUAY.ship, L = QUAY.shipL / 2, hull = M("ykHull", "#1e1e22"), boot = M("ykBoot", "#9a2a22"), white = M("ykWhite", "#ece8dc"), buff = M("ykBuff", "#c89a52");
-    rb.add(B(ox - L, QUAY.waterY - 1, zs, ox + L, 7.0, zs + 15), hull);
-    rb.add(B(ox - L - 0.02, QUAY.waterY - 0.3, zs - 0.02, ox + L + 0.02, QUAY.waterY + 0.5, zs + 15.02), boot);
-    rb.add(B(ox - L + 0.5, 6.6, zs - 0.03, ox + L - 0.5, 6.9, zs), white);
-    for (let i = -L + 3; i < L - 3; i += 2.2) { const ph = new THREE.CircleGeometry(0.22, 14); ph.rotateY(Math.PI); ph.translate(ox + i, 5.4, zs - 0.03); rb.add(ph, M("ykPort", "#c8d0d8")); }
+    // (fix 5: a flat dark wall did not read as a liner) the hull ends in a raked, pointed bow (the box runs to L - 12)
+    rb.add(B(ox - L, QUAY.waterY - 1, zs, ox + L - 12, 7.0, zs + 15), hull);
+    rb.add(B(ox - L - 0.02, QUAY.waterY - 0.3, zs - 0.02, ox + L - 12, QUAY.waterY + 0.5, zs + 15.02), boot);
+    { const bow = (x0: number, tip: number, y0: number, y1: number, grow: number, m: THREE.Material) => { const sh = new THREE.Shape(); sh.moveTo(x0, zs - grow); sh.lineTo(tip, zs + 7.5); sh.lineTo(x0, zs + 15 + grow); sh.lineTo(x0, zs - grow);
+        const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false }); g.rotateX(Math.PI / 2); g.translate(0, y1, 0); rb.add(g, m); };
+      bow(ox + L - 12, ox + L + 6, QUAY.waterY - 1, 7.0, 0, hull); bow(ox + L - 12, ox + L + 6.05, QUAY.waterY - 0.3, QUAY.waterY + 0.5, 0.02, boot);
+      bow(ox + L - 12, ox + L + 6.2, 6.95, 7.15, 0.05, white); }
+    rb.add(B(ox - L + 0.5, 6.6, zs - 0.03, ox + L - 12.5, 6.9, zs), white);
+    for (let i = -L + 3; i < L - 14; i += 2.2) { const ph = new THREE.CircleGeometry(0.22, 14); ph.rotateY(Math.PI); ph.translate(ox + i, 5.4, zs - 0.03); rb.add(ph, M("ykPort", "#c8d0d8")); }
     rb.add(B(ox - 26, 7.0, zs + 2, ox + 26, 10.5, zs + 13), white); rb.add(B(ox - 14, 10.5, zs + 3, ox + 14, 13.2, zs + 12), white);
     for (let i = -24; i < 24; i += 2) rb.add(B(ox + i + 0.3, 8.0, zs + 1.97, ox + i + 1.3, 9.2, zs + 2), M("ykShipWin", "#3a4a5a"));
     for (const fx of [-8, 8]) { rb.add(at(cyl(2.0, 2.2, 8, 20), ox + fx, 13.2 + 4, zs + 7.5), buff); rb.add(at(cyl(2.05, 2.05, 1.6, 20), ox + fx, 13.2 + 7.4, zs + 7.5), hull); }
@@ -208,8 +216,12 @@ export function buildStreet(): StreetSet {
     rb.add(B(ox - w, 0, z0, ox + w, h, z0 + LOTS.d), M("ykLotsB", brickC));
     face(R, lotsFrontTex(), ox, h / 2, z0 - 0.03, LOTS.w, h, "ykLotsFM");
     for (const s of [-1, 1]) { const rf = new THREE.BoxGeometry(LOTS.w + 1, 0.5, LOTS.d / 2 * 1.16); rf.rotateX(s * 0.5); rf.translate(ox, h + 4.6, z0 + LOTS.d / 2 + s * (LOTS.d / 4)); rb.add(rf, lam("ykSlate", () => ({ map: rep(roofHD("#4a4e58", true), 8, 2), color: "#7a7e88" }))); }
-    for (const s of [-1, 1]) rb.add(B(ox + s * w - 0.01, h, z0, ox + s * w + 0.01, h + 9.6, z0 + LOTS.d), M("ykLotsB", brickC));
-    for (const cx of [-27, -9, 9, 27]) { rb.add(at(cyl(2.6, 3.4, LOTS.chimH, 24), ox + cx, LOTS.chimH / 2, z0 + LOTS.d / 2), lam("ykChim", () => ({ map: rep(facadeHD("ykChimB", 4, 4, { wall: brickC, shutter: "#333", brick: true }), 3, 14), color: "#c8b0a0" })));
+    // (fix 5) the gable ends are triangles under the roof's slopes (full rectangles stuck out above the eaves as brick wedges)
+    for (const s of [-1, 1]) { const gs = new THREE.Shape(); gs.moveTo(z0, h - 0.2); gs.lineTo(z0 + LOTS.d / 2, h + 9.2); gs.lineTo(z0 + LOTS.d, h - 0.2); gs.lineTo(z0, h - 0.2);
+      const gg = new THREE.ExtrudeGeometry(gs, { depth: 0.3, bevelEnabled: false }); gg.rotateY(-Math.PI / 2); gg.translate(ox + s * w + 0.15, 0, 0); rb.add(gg, M("ykLotsB", brickC)); }
+    // (fix 5) plain brick chimneys with two dark bands (the window-facade texture put shuttered windows on them)
+    for (const cx of [-27, -9, 9, 27]) { rb.add(at(cyl(2.6, 3.4, LOTS.chimH, 24), ox + cx, LOTS.chimH / 2, z0 + LOTS.d / 2), M("ykChimP", "#94502f"));
+      for (const yy of [LOTS.chimH * 0.55, LOTS.chimH * 0.82]) rb.add(at(cyl(2.75, 2.8, 1.2, 24), ox + cx, yy, z0 + LOTS.d / 2), M("ykChimBand", "#6e3a26"));
       rb.add(at(cyl(2.75, 2.75, 3, 24), ox + cx, LOTS.chimH - 1.5, z0 + LOTS.d / 2), M("ykChimTop", "#2a2624")); }
     // the station's own forecourt on its bank (the camera's ground for the close shots) and a door
     // (no name sign on the front: the caption sat on it, and the pill names it; Yerkes review 1, fault 16)
@@ -224,7 +236,12 @@ export function buildStreet(): StreetSet {
       for (let x = T.x0 + 0.3; x < T.x1; x += 1.3) rb.add(B(ox + x - 0.03, T.y + 0.18, T.z1 - 0.18, ox + x + 0.03, T.y + 1.05, T.z1 - 0.12), iron);
       for (const yy of [0.55, 1.02]) rb.add(B(ox + T.x0, T.y + yy, T.z1 - 0.19, ox + T.x1, T.y + yy + 0.05, T.z1 - 0.11), iron);
       rb.add(B(ox + T.x0, T.y, T.z0, ox + T.x0 + 0.5, T.y + 1.0, T.z1), stone); }
-    rb.build(R, true); }
+    rb.build(R, true);
+    // (fix 5) the far station takes no shadows: the sun's shadow box ends somewhere across it and drew a pale wedge over its roof
+    // (fix 5, second pass: the front was a positioned plane whose own geometry box sits at z 0, so it kept taking shadows) the
+    // test uses each mesh's box in world space
+    R.updateMatrixWorld(true);
+    R.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; const bb = new THREE.Box3().setFromObject(m); if (bb.min.z > LOTS.far - 1) m.receiveShadow = false; }); }
 
   // ---- WALDORF: the Waldorf-Astoria's front at night: a tall brick-and-stone front with lit windows, a canopy, its name ----
   { const R = blocks.waldorf, ox = BLK.WALDORF, rb = new Batch(), z = WAL.z;
@@ -251,12 +268,12 @@ export function buildStreet(): StreetSet {
       const dw = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), new THREE.MeshBasicMaterial({ map: litWinTex() })); dw.rotation.y = Math.PI; dw.position.set(dx, WAL.h + 1.9, z + 0.17); R.add(dw); }
     rb.add(B(ox - 4, 4.2, z - 5.2, ox + 4, 4.5, z - 0.3), M("ykCanopy", "#3a2a22"));
     for (const sx of [-1, 1]) rb.add(B(ox + sx * 3.8 - 0.08, 0, z - 5.1, ox + sx * 3.8 + 0.08, 4.2, z - 4.9), M("ykBrass", "#b8964a"));
-    face(R, signTex("WALDORF-ASTORIA", "", "#2a2420", "#f2dca0", 1536, 300), ox, 5.6, z - 0.34, 9.6, 9.6 * 300 / 1536, "ykWalSign", true);
+    // (fix 4) no name sign on the front: at this size its letters were 10 px; the name is a pill over the room shot
     for (const xx of [-14, 14]) lamp(rb, R, ox + xx, z - 6.6, true);
     rb.build(R, true); }
   noInk(G); shadowAll(G);
   G.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (m.material as THREE.Material).userData?.noShadow) m.castShadow = false; });
-  return { group: G, blocks, elCar, streetCar, gateLeaves, doorman };
+  return { group: G, blocks, elCar, streetCar, gateLeaves, doorman, prSign };
 }
 
 // =====================================================================================================================
@@ -274,12 +291,22 @@ export function buildRoom(): RoomSet {
     rb.add(B(ox + wx - wd / 2 - 0.08, wy - ht / 2 - 0.08, z1 - 0.1, ox + wx + wd / 2 + 0.08, wy - ht / 2, z1 - 0.02), trim); };
   // ---- the broker's office (Philadelphia, 1871): green-grey walls, a window, a tall wooden counter-desk at the left ----
   { const R = dress.broker, rb = new Batch(); walls(rb, M("ykBrWall", "#9aa88e"), M("ykBrCeil", "#e8e4d4"));
+    // (fix 5: the reverse angle saw the same green wall as the front-on shots) the office's front side: a long oak counter across
+    // the whole room (past both edges of any view of it), so the treasury man's reverse angle is another side
+    rb.add(B(ox - w, 0, z0 + 0.15, ox + w, 1.05, z0 + 0.85), oak); rb.add(B(ox - w, 1.05, z0 + 0.1, ox + w, 1.11, z0 + 0.95), darkOak);
     rb.build(R, true); } // no window: it was cut by the frame edge in two shots (Yerkes review 1, fault 5)
   // ---- the courtroom: dark panelled walls, the judge's raised bench across the back ----
-  { const R = dress.court, rb = new Batch(); walls(rb, lam("ykCtWall", () => ({ map: rep(planksHD(), 2, 1), color: "#6a4a34" })), M("ykCtCeil", "#d8d0bc"), null);
+  { const R = dress.court, rb = new Batch(); walls(rb, M("ykCtWall", "#c8b898"), M("ykCtCeil", "#d8d0bc"));  // (fix 4) plaster over a dark wainscot: the oak bench reads against it
     rb.add(B(ox + BENCH.x - BENCH.w / 2, 0, BENCH.z, ox + BENCH.x + BENCH.w / 2, BENCH.y, z1 - 0.2), oak);
     rb.add(B(ox + BENCH.x - BENCH.w / 2 - 0.05, BENCH.y, BENCH.z - 0.08, ox + BENCH.x + BENCH.w / 2 + 0.05, BENCH.y + 0.08, z1 - 0.2), darkOak);
     rb.add(B(ox + BENCH.x - BENCH.w / 2, 0, z1 - 0.2, ox + BENCH.x + BENCH.w / 2, BENCH.y + 0.4, z1 - 0.05), darkOak);
+    // (fix 5: the bench top was bare, the close shot an empty desk) law books stacked at one end, an ink stand with its quill at
+    // the other, a gavel block in the middle
+    { const bt = BENCH.y + 0.08, bx0 = ox + BENCH.x, zz = BENCH.z + 0.35;
+      for (const [dx, dy, c, rot] of [[0.62, 0, "#6a2a22", 0.1], [0.6, 0.075, "#2a3a5a", -0.08], [0.63, 0.15, "#5a4a2a", 0.05]] as [number, number, string, number][]) { const bk = new THREE.BoxGeometry(0.34, 0.07, 0.24); bk.rotateY(rot); bk.translate(bx0 + dx, bt + dy + 0.035, zz); rb.add(bk, M("ykBook" + c, c)); const pg = new THREE.BoxGeometry(0.33, 0.05, 0.005); pg.rotateY(rot); pg.translate(bx0 + dx, bt + dy + 0.035, zz - 0.121); rb.add(pg, M("ykPages", "#efe6d0")); }
+      rb.add(B(bx0 - 0.78, bt, zz - 0.1, bx0 - 0.48, bt + 0.04, zz + 0.1), M("ykInkB", "#3a2a1e")); rb.add(at(cyl(0.045, 0.05, 0.08, 12), bx0 - 0.63, bt + 0.08, zz), M("ykInk", "#1a1a22"));
+      { const q = new THREE.CylinderGeometry(0.006, 0.012, 0.3, 6); q.rotateZ(0.5); q.translate(bx0 - 0.58, bt + 0.2, zz); rb.add(q, M("ykQuill", "#f2ece0")); }
+      rb.add(at(cyl(0.09, 0.1, 0.04, 16), bx0 - 0.15, bt + 0.02, zz), M("ykGavB", "#4a2e1c")); }
     rb.build(R, true); }
   // ---- the cell: whitewashed stone, a low vaulted ceiling with the skylight, an iron bed along the back wall, a stool ----
   { const R = dress.cell, rb = new Batch(), lime = lam("ykCellW", () => ({ map: rep(stoneHD("ykCellHD", ["#e2ddd2", "#d8d2c6", "#e8e4da", "#d2ccc0"], "#bab2a4"), 2, 1), color: "#ffffff" }));
@@ -322,7 +349,7 @@ export function buildRoom(): RoomSet {
     { const l = new THREE.BoxGeometry(0.05, 1.9, 0.05); l.rotateX(-0.25); l.translate(ex, 0.92, ez + 0.24); rb.add(l, wood); }
     rb.add(B(ex - 0.55, 0.86, ez - 0.08, ex + 0.55, 0.92, ez + 0.04), wood);
     const pt = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), lam("ykPaintM", () => ({ map: paintingTex() }))); pt.rotation.set(-0.12, Math.PI, 0, "YXZ"); pt.position.set(ex, 1.35, ez - 0.07); R.add(pt);
-    rb.add(B(ox - 2.0, 0, 2.4, ox - 0.9, 1.05, 3.2), oak);
+    rb.add(B(ox - 0.7, 0, 2.55, ox + 0.08, 1.05, 3.2), oak);  // (fix 4) the rostrum behind the auctioneer (it was cut by the frame edge)
     rb.build(R, true); }
   // ---- the hotel room (the Waldorf-Astoria, December 1905): papered walls, a made bed nobody is in, an empty armchair, his top
   // hat on the hat stand, the curtains drawn, a lamp lit. No figure (Yerkes review 1, fault 20) ----
@@ -340,8 +367,11 @@ export function buildRoom(): RoomSet {
     rb.add(at(cyl(0.03, 0.08, 0.36, 12), tx, 0.84, z1 - 0.28), M("ykBrassL", "#b8964a"));
     const shade = new THREE.Mesh(cyl(0.11, 0.2, 0.22, 16), new THREE.MeshBasicMaterial({ color: "#f2d898" })); shade.position.set(tx, 1.1, z1 - 0.28); R.add(shade);
     // the window, its heavy curtains drawn shut
-    const wx = ox + H2.winX, cw = 0.62; for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(cw, 2.3, 0.06), lam("ykCurtain", () => ({ map: rep(planksHD(), 0.5, 1), color: "#9a3a3a" }))); c.position.set(wx + s2 * cw / 2, 1.45, z1 - 0.12); R.add(c); }
-    rb.add(B(wx - 0.75, 2.62, z1 - 0.2, wx + 0.75, 2.68, z1 - 0.04), M("ykBrassL", "#b8964a"));
+    // (fix 4) parted a little: cloth folds, and the night window shows between them
+    // (fix 5: the window was cut by an edge in both pictures) over the bed's head, higher: whole in the bed picture, out of the other
+    const wx = ox + H2.winX, cw = 0.5; { const wn = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.9), new THREE.MeshBasicMaterial({ map: nightWinTex() })); wn.rotation.y = Math.PI; wn.position.set(wx, 1.75, z1 - 0.03); R.add(wn); }
+    for (const s2 of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(cw, 2.3, 0.06), lam("ykCurtain2", () => ({ map: curtainTex(), color: "#ffffff" }))); c.position.set(wx + s2 * (cw / 2 + 0.2), 1.7, z1 - 0.12); R.add(c); }
+    rb.add(B(wx - 0.75, 2.86, z1 - 0.2, wx + 0.75, 2.92, z1 - 0.04), M("ykBrassL", "#b8964a"));
     // the empty armchair, turned a little toward the bed
     { const ch = new THREE.Group(), red = M("ykChair", "#6a2a2a"), cb = new Batch();
       cb.add(B(-0.36, 0.0, -0.34, 0.36, 0.44, 0.34), red); cb.add(B(-0.36, 0.44, 0.22, 0.36, 1.05, 0.36), red); for (const s2 of [-1, 1]) cb.add(B(s2 * 0.36 - 0.07, 0.44, -0.34, s2 * 0.36 + 0.07, 0.66, 0.34), red);
@@ -351,7 +381,15 @@ export function buildRoom(): RoomSet {
       for (const a of [0, 2.1, 4.2]) { const pg = new THREE.CylinderGeometry(0.012, 0.012, 0.22, 6); pg.rotateZ(1.0); pg.rotateY(a); pg.translate(sx2 + 0.08 * Math.cos(a), 1.62, sz - 0.08 * Math.sin(a)); rb.add(pg, wood); }
       const blk = M("ykHatBlk", "#1a1a20"); rb.add(at(cyl(0.16, 0.15, 0.24, 20), sx2, 1.86, sz), blk); rb.add(at(cyl(0.25, 0.25, 0.02, 24), sx2, 1.74, sz), blk);
       rb.add(at(cyl(0.162, 0.162, 0.04, 20), sx2, 1.77, sz), M("ykHatBand", "#3a3a44"));
-      rb.add(B(sx2 - 0.2, 0.75, sz - 0.07, sx2 + 0.2, 1.6, sz + 0.07), M("ykCoat", "#22222a")); rb.add(B(sx2 - 0.24, 1.48, sz - 0.08, sx2 + 0.24, 1.6, sz + 0.08), M("ykCoat", "#22222a")); }
+      // (fix 5: a plain black box read as no coat) a frock coat hung by its collar: sloping shoulders, sleeves hanging at its
+      // sides, the skirt flaring to the knee, a grey lapel V and a row of buttons
+      { const cs = new THREE.Shape(); cs.moveTo(-0.05, 1.64); cs.lineTo(-0.2, 1.56); cs.lineTo(-0.25, 1.5); cs.lineTo(-0.26, 1.02); cs.lineTo(-0.2, 1.0); cs.lineTo(-0.2, 0.98);
+        cs.lineTo(-0.27, 0.72); cs.lineTo(0.27, 0.72); cs.lineTo(0.2, 0.98); cs.lineTo(0.2, 1.0); cs.lineTo(0.26, 1.02); cs.lineTo(0.25, 1.5); cs.lineTo(0.2, 1.56); cs.lineTo(0.05, 1.64); cs.lineTo(-0.05, 1.64);
+        const cg = new THREE.ExtrudeGeometry(cs, { depth: 0.12, bevelEnabled: false }); cg.translate(sx2, 0, sz - 0.06); rb.add(cg, M("ykCoat", "#24242c"));
+        const lp = new THREE.Shape(); lp.moveTo(-0.09, 1.6); lp.lineTo(0.09, 1.6); lp.lineTo(0.0, 1.3); lp.lineTo(-0.09, 1.6);
+        const lg = new THREE.ShapeGeometry(lp); lg.rotateY(Math.PI); lg.translate(sx2, 0, sz - 0.065); rb.add(lg, M("ykLapel", "#5a5a66"));
+        for (const sl of [-1, 1]) rb.add(B(sx2 + sl * 0.205 - 0.004, 1.03, sz - 0.068, sx2 + sl * 0.205 + 0.004, 1.48, sz - 0.062), M("ykCoatSeam", "#3e3e4a"));
+        for (const by of [1.24, 1.14, 1.04]) { const bt = new THREE.CircleGeometry(0.014, 10); bt.rotateY(Math.PI); bt.translate(sx2, by, sz - 0.066); rb.add(bt, M("ykCoatBtn", "#6a6a76")); } } }
     rb.build(R, true); }
   const win = new THREE.PointLight("#fff6e0", 0, 14, 1.1); win.position.set(ox + 1.6, 2.5, 1.0); G.add(win);
   const lamp = new THREE.PointLight("#ffe0a8", 0, 10, 1.2); lamp.position.set(ox - 0.5, h - 0.7, -0.6); G.add(lamp);
@@ -361,7 +399,7 @@ export function buildRoom(): RoomSet {
 
 // =====================================================================================================================
 export type TubeKind = "dig" | "bakerloo" | "picc" | "hamp" | "district" | "empty";
-export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial; band: THREE.MeshLambertMaterial; roundel: THREE.Group; loco: THREE.Group; crail: THREE.Group };
+export type TubeSet = { group: THREE.Group; tunnel: THREE.Group; station: THREE.Group; boards: Record<Exclude<TubeKind, "dig">, THREE.Group>; train: THREE.Group; lamps: THREE.PointLight[]; tiles: THREE.MeshLambertMaterial; band: THREE.MeshLambertMaterial; roundel: THREE.Group; loco: THREE.Group; crail: THREE.Group; lift: THREE.Mesh };
 export const STA_AY = 2.4;
 export function buildTube(): TubeSet {
   const G = new THREE.Group(), ox = SET.tube[0], tunnel = new THREE.Group(), station = new THREE.Group(); G.add(tunnel, station);
@@ -379,8 +417,13 @@ export function buildTube(): TubeSet {
     rb.add(B(ox - r + 0.2, ay - 0.06, L - 0.3, ox + r - 0.2, ay + 0.06, L - 0.1), steel);
     for (const s of [-1, 1]) rb.add(at(cyl(0.08, 0.08, 1.4, 10), ox + s * 1.0, ay + 0.5, L - 0.9, Math.PI / 2), steel);
     // a tip wagon on the rails with spoil in it
-    rb.add(B(ox - 0.45, 0.15, L - 6.2, ox + 0.45, 0.8, L - 4.6), M("ykTip", "#5a4a3a")); rb.add(B(ox - 0.4, 0.8, L - 6.1, ox + 0.4, 0.98, L - 4.7), M("ykClay", "#8a7458"));
+    rb.add(B(ox - 0.45, 0.15, L - 14.2, ox + 0.45, 0.8, L - 12.6), M("ykTip", "#5a4a3a")); rb.add(B(ox - 0.4, 0.8, L - 14.1, ox + 0.4, 0.98, L - 12.7), M("ykClay", "#8a7458"));  // (fix 4) behind every camera: it was cut by the frame edge
     rb.build(tunnel, true);
+    // (fix 5) the tunnel's far end (seen in the reverse angle from the shield): the lit working shaft's foot, never a black hole
+    { const cv = document.createElement("canvas"); cv.width = 256; cv.height = 256; const g = cv.getContext("2d")!; const gr = g.createRadialGradient(128, 150, 10, 128, 128, 128);
+      gr.addColorStop(0, "#fff0c8"); gr.addColorStop(0.45, "#e0c088"); gr.addColorStop(1, "#7a6040"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+      const cap = new THREE.Mesh(new THREE.CircleGeometry(r + 0.02, 40), new THREE.MeshBasicMaterial({ map: tx })); cap.position.set(ox, ay, -19.9); tunnel.add(cap); }
     for (const z of [8, 24, L - 3]) { const gl = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffe2a0" })); gl.position.set(ox + r * 0.62, ay + r * 0.62, z); tunnel.add(gl);
       const pl = new THREE.PointLight("#ffd898", 0, 16, 1.3); pl.position.copy(gl.position).add(V(-0.3, -0.3, 0)); tunnel.add(pl); lamps.push(pl); } }
   // ---- the station tunnel: glazed tiles, the platform along +x, the track bed and rails, name boards, a train ----
@@ -409,11 +452,11 @@ export function buildTube(): TubeSet {
     const BD: Record<Exclude<TubeKind, "dig">, [string, string]> = { bakerloo: ["BAKER STREET", "#7a3a20"], picc: ["PICCADILLY CIRCUS", "#2a3a7a"], hamp: ["HAMPSTEAD", "#1e1e1e"], district: ["DISTRICT RAILWAY", "#2a5a3a"], empty: ["", "#000"] };
     const wy = 2.7, wx = Math.sqrt(r * r - (wy - ay) * (wy - ay)) - 0.06;
     for (const [k, [txt, bg]] of Object.entries(BD) as [Exclude<TubeKind, "dig">, [string, string]][]) { if (!txt) continue; station.add(boards[k]);
-      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); boards[k].add(m); }
+      for (let z = 8; z < L - 6; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.585), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) }))); m.position.set(sx + wx, wy, z); m.rotation.y = -Math.PI / 2; m.rotateX(0); m.name = "pw"; boards[k].add(m); }
       // the same name on the far (track-side) wall, high above the train's roof, readable from the platform across the track
       // (Yerkes review 1, fault 22: the platform-wall boards are seen edge-on from every platform camera)
       for (let z = 14; z < L - 6; z += 12) { const yb = 3.75, xb = -Math.sqrt(r * r - (yb - ay) * (yb - ay)) + 0.1; const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.7), lam("ykBd" + k, () => ({ map: nameBoardTex(txt, bg) })));
-        m.position.set(sx + xb, yb, z); m.lookAt(sx, ay, z); boards[k].add(m); } }
+        m.position.set(sx + xb, yb, z); m.lookAt(sx, ay, z); m.name = "tw"; boards[k].add(m); } }
     station.add(boards.empty);
     // the train: three cars (maroon, a cream window band, gated ends), along the track, posed by the world
     const tb = new Batch(), body = M("ykTrBody", "#6e2a24"), band = M("ykTrBand", "#e8dcc0"), roofM = M("ykTrRoof", "#2e2a2a"), glass = M("ykTrGlass", "#c8b888"), iron = M("ykTrIron", "#2a2a2e");
@@ -465,6 +508,8 @@ export function buildTube(): TubeSet {
     const pots = new THREE.Group(); pots.name = "pots"; crail.add(pots);
     for (let k = 0; k < 40; k++) for (const xx of [0, -1.15]) { const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 10), pot); pm.position.set(xx, 0.06, k * 2.0); pots.add(pm); }
     crail.visible = false; station.add(crail); }
+  // (fix 4) the next length of conductor rail, lifted at one end by the workman laying it (posed by the world, 1 m long along z)
+  const lift = new THREE.Mesh(B(-0.07, -0.06, 0, 0.07, 0.06, 1), M("ykCrail", "#d8d8dc")); lift.visible = false; station.add(lift);
   noInk(G); shadowAll(G);
-  return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze, roundel, loco, crail };
+  return { group: G, tunnel, station, boards, train, lamps, tiles, band: frieze, roundel, loco, crail, lift };
 }

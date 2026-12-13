@@ -57,7 +57,7 @@ export const LakeMead: React.FC = () => {
       <Captions />
       {/* the Crater/Clark end card: opaque and in place from its first frame (solid), never sliding or fading over the captain's
           cap (Lake Mead review 3, fault 30); the mascot on the sand left of centre (feet 57 %), the captain right of centre under it */}
-      <SubscribeTag total={TOTAL} top={37.5} cardScale={0.86} feet={57} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn solid />
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={53.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn solid />
       {voice ? <Audio src={staticFile("lakemead/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

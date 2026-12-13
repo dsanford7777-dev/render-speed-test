@@ -53,7 +53,7 @@ const OUT: Record<string, Who> = {
   // and side alike (Lake Mead review 4: seen from the front, Rico's open jacket over a tan shirt read as a second costume);
   // the sergeants wear their chevrons (Clark rule)
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#6e6a4a" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, sideBars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#6e6a4a" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
   hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#7e7654" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
@@ -67,7 +67,9 @@ const OUT: Record<string, Who> = {
   // (Lake Mead review 2: a white cap with dark stripes read as a head bandage: bareheaded, dark hair)
   sonar2: who({ jacket: "#e8c030", pants: "#3a4a6a", boots: "#2a2a2a", hat: "hair", hair: "#2a1e16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8c030", skin: "#e8c09c" }, 807, "sonar2"),
   // a park ranger today: grey-green shirt, green trousers, the flat hat (level, brows kept under its brim)
-  ranger: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 808, "ranger"),
+  // (Lake Mead fix 7: in the 1948 boatman's fedora and grey-green jacket he read as the same man 70 years on) a different man:
+  // a dark green ball cap, a khaki shirt, darker skin, no tie
+  ranger: who({ jacket: "#c8a86a", pants: "#3e4a30", boots: "#2a2018", hat: "cap", cap: "#24402c", buttons: "#c8a86a", skin: "#b98660", shirt: "#c8a86a" }, 818, "ranger"),
   // the Park Service boatman of 1948 who brought the launch out: a ranger's flat hat, a grey-green shirt
   boatman: who({ jacket: "#9a9a84", pants: "#4a5a3a", boots: "#3a2a1a", hat: "fedora", cap: "#8a6a3a", buttons: "#e8c060", skin: "#e4b892", shirt: "#9a9a84", tie: "#2a3a2a", hatLevel: true, browUnderBrim: true }, 809, "boatman"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
@@ -210,7 +212,7 @@ export class LmWorld {
       K.sonar.visible = !!st.sonar; if (st.sonar) { K.sonar.position.set(...st.sonar.p); K.sonar.rotation.set(0, st.sonar.yaw, 0); }
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
-      K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide; K.stool.visible = false; // a dark block in the pilots' foreground otherwise
+      K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide && !st.noConsole; K.cabin.traverse((o) => { if (o.name === "bulkhead" || o.name === "seatback" || o.name === "navbox") o.visible = !st.noConsole; }); K.stool.visible = false; /* (Lake Mead fix 7) noConsole: the glare's over-the-shoulder camera stands behind the bulkhead and the seat backs */ // a dark block in the pilots' foreground otherwise
     }
     this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : this.foreBare; if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {
@@ -225,7 +227,7 @@ export class LmWorld {
     // no blinks: a review still that lands on a blink reads as shut, bored eyes (Sinks review 3, shot 12)
     const blink = (seed: number) => { void seed; return 0; };
     const riders: Person3[] = [];
-    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && (q0.expr === "shock" || q0.expr === "nervous") ? { ...q0, expr: "firm" as const } : q0, w }; }); // (Lake Mead fix 8: the nervous wavy mouth under a moustache read as a second moustache)
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - 0.42, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
