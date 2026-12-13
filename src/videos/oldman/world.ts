@@ -72,7 +72,7 @@ export const OUT: Record<string, Who> = {
   // 2003: the state's people who chose not to rebuild (a grey suit and red tie; a camel jacket and glasses; a green cardigan)
   off1: who(H({ jacket: "#4a4c52", pants: "#4a4c52", boots: "#141418", hat: "hair", hair: "#b8b4ae", browCol: "#8a8680", buttons: "#2a2a2e", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#a82a2a" }) as Outfit, 7081, "off1"),
   off2: who(H({ jacket: "#a8865a", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", buttons: "#6a5030", skin: "#d8a47e", shirt: "#e8e4d8", tie: "#2a3a5a", glasses: true }) as Outfit, 7082, "off2"),
-  off3: who(H({ jacket: "#7a2e34", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#4a1a1e", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
+  off3: who(H({ jacket: "#2e5a66", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#1e3a44", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
   // a hiker on the cliff top, the size cue for the face (a look nobody else wears: a purple jacket, a teal cap)
   hiker: who({ jacket: "#6a3a7a", pants: "#3a3a44", boots: "#3a2a1e", hat: "cap", cap: "#2a7a8a", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#6a3a7a", shirt: "#6a3a7a", sleeve: "#6a3a7a" } as Outfit, 7091, "hiker"),
   // a boy in 2000 with the new quarter: a yellow jacket, bare-headed

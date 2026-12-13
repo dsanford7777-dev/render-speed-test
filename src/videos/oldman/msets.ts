@@ -168,14 +168,14 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
   const h = (x: number, y: number, z: number) => { const v = Math.sin(Math.round(x * 2.5) * 127.1 + Math.round(y * 2.5) * 311.7 + Math.round(z * 2.5) * 74.7) * 43758.5453; return v - Math.floor(v); };
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + (h(x, y, z) - 0.5) * 0.3 + 0.18 * Math.sin(y * 1.7 + z * 0.8), y + (h(y, z, x) - 0.5) * 0.15, z + (h(z, x, y) - 0.5) * 0.25); }
   let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals();
-  const m = new THREE.Mesh(mg, smoothShade(lam("omScar3", () => ({ color: "#b2aaa0" })), 0.9, 0.1, "omScarSm3")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+  const m = new THREE.Mesh(mg, smoothShade(lam("omScar3", () => ({ color: "#a39c94" })), 0.9, 0.1, "omScarSm3")); m.castShadow = true; m.receiveShadow = true; G.add(m);
   // the old epoxy: seams across the stump's near (-z) face and over its front, where the joints were
-  const ep = M("omEpoxyOld", "#d8d4ca");
+  const ep = M("omEpoxyOld", "#5e5a56");
   LEDGE_Y.slice(1, 5).forEach((y, j) => { const x0 = Math.min(2.9, (PROFILE.find(([, py]) => py <= y)?.[0] ?? -4) * 0.55 + 1.1) + 0.05;
     const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.3 + 0.06 * Math.sin(k * 2.3)));
-    G.add(seam(pts, 0.07, ep));
+    G.add(seam(pts, 0.14, ep));
     const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.05 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
-    G.add(seam(fr, 0.07, ep)); });
+    G.add(seam(fr, 0.14, ep)); });
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
@@ -290,14 +290,15 @@ export function buildNotch(): NotchSet {
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
-  // ---- the cliff top round the face: low scrub and loose slabs (clear of where people stand: x 0.5..14, |z - FACE.z| < 9) ----
-  { const l: Fol = []; for (let i = 0; i < 90; i++) { const x = 2 + rr(i * 5.3) * 60, z = FACE.z - 40 + rr(i * 3.7) * 80; if (x < 18 && Math.abs(z - FACE.z) < 12) continue; { const e = 1.5, sl = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e); if (sl > 0.35) continue; } const s = 0.3 + 0.8 * rr(i * 2.1);
-      l.push({ g: rockGeo(s, i + 500, 1, 0.5), m: M4(ox + x, groundY(x, z) - s * 0.25, z, rr(i) * 6), tint: 0.92 + 0.16 * rr(i) }); }
-    G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omSlab", () => ({ color: "#a29688", vertexColors: true })), 0.8, 0.08, "omSlabSm"))); }
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
   const plaza = new THREE.Group(); G.add(plaza);
   { const pav = smoothShade(lam("omPaver", () => ({ color: "#b4aca2" })), 1.6, 0.06, "omPaverSm"); const pad = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.4, PLAZA.z - PLAZA.hz, PLAZA.x + PLAZA.hx, PLAZA.y + 0.02, PLAZA.z + PLAZA.hz), pav); pad.position.x += ox; pad.receiveShadow = true; plaza.add(pad);
     const wall = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, PLAZA.z + PLAZA.hz - 0.5, PLAZA.x + PLAZA.hx, PLAZA.y + 0.55, PLAZA.z + PLAZA.hz), smoothShade(lam("omWall", () => ({ color: "#8e867c" })), 1.4, 0.1, "omWallSm")); wall.position.x += ox; wall.castShadow = true; wall.receiveShadow = true; plaza.add(wall);
+    // its near face laid in coursed granite blocks with dark joints (contact review 2: the bare face read as a featureless plane)
+    { const wb = new Batch(), ms = ["#9a9288", "#8a8379", "#a39b90", "#938b80"].map((c, i) => smoothShade(lam("omWallBlk" + i, () => ({ color: c })), 2.2, 0.08, "omWallBlkSm" + i)), zf = PLAZA.z + PLAZA.hz - 0.5, gap = 0.012;
+      for (let row = 0; row < 3; row++) { const y0 = PLAZA.y - 0.2 + row * 0.25; let x = PLAZA.x - PLAZA.hx + (row % 2) * 0.3, k = row * 17;
+        while (x < PLAZA.x + PLAZA.hx - 0.05) { const L = Math.min(0.38 + 0.4 * rr(k * 3.7 + 1), PLAZA.x + PLAZA.hx - x); wb.add(B(ox + x + gap / 2, y0 + gap / 2, zf - 0.025, ox + x + L - gap / 2, y0 + 0.25 - gap / 2, zf + 0.01), ms[Math.floor(rr(k * 5.3) * 4) % 4]); x += L; k++; } }
+      wb.add(B(ox + PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, zf - 0.014, ox + PLAZA.x + PLAZA.hx, PLAZA.y + 0.549, zf - 0.006), M("omMortar", "#4a443e")); wb.build(plaza, true); }
     const ft = new THREE.MeshLambertMaterial({ map: footTex() }), bronze = M("omMarker", "#6a4e2a"); for (const x of PROFILERS) { const mk = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.025, 0.42), [bronze, bronze, ft, bronze, bronze, bronze]); mk.position.set(ox + x, PLAZA.y + 0.02, PLAZA.rowZ - PLAZA.markD); plaza.add(mk); } }
   const profilers = PROFILERS.map((x, i) => { const p = buildProfiler(1.85 + 0.04 * (i % 3)); p.position.set(ox + x, PLAZA.y, PLAZA.rowZ); plaza.add(p); return p; });
   noInk(plaza);
