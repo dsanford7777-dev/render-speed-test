@@ -13,16 +13,18 @@ real bracket anywhere in the data. What changes is the pack.
 |---|---|---|
 | format / season folder | cfp12nr / season-2026-norank | cfp12full / season-2026-full |
 | prompt | prompt-norank.md | prompt-full.md |
-| pack | 108,297 characters with the prompt | about 273,000 characters with the prompt (before the awards) |
+| pack | 108,297 characters with the prompt | 279,038 characters with the prompt |
 | extra answers | | stats_effect, history_effect, awards_effect: one place each kind of new data decided or changed, or "changed nothing" |
 
 ## What the pack adds (season-2026-full/data-pack.md, written by build_pack_full.py)
 
 1. Rules, title games and the conference-against-conference table: the same text as the no-rankings pack.
 2. Head-to-head: every 2026 game between two teams that won 9 or more (29 teams).
-3. Awards and All-America teams (awards.json). NOT IN YET: the awards show is Dec 11 and the Heisman Dec 12, and no
-   2026 postseason All-America team had been published on Dec 10. Until awards.json exists the section says "(to be
-   added when they are announced)" and bracket.py refuses to ask any model.
+3. Awards and All-America teams (awards.json, written Dec 12-13 2026 after the Heisman): 19 national player awards
+   (winners), the Heisman's top four in points, and the Walter Camp All-America first and second teams, with a count
+   by team. The other four official All-America teams (AFCA, AP, FWAA, Sporting News) were not out by Dec 12, and the
+   pack says so. Coaching, academic and community-service awards are left out. Sources, two per line:
+   season-2026-full/sources/awards-sources.md. check_pack_full.py recounts the by-team lines.
 4. For each of the 138 teams: the no-rankings schedule line, winning margins, points by quarter, per-game points and
    yards for and against, season totals (turnovers, sacks, penalties, passing), its record in each of the ten seasons
    2016 to 2025 with title-game and playoff notes, and every 2026 game with its score by quarter.
