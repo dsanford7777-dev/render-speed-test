@@ -284,8 +284,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (fix 4: the gate read as a dark void, the lower third bare floor) low and wide: the whole stone arch and its fan window
     // (the gate the last shot named) over him as he walks out, his feet near the bottom fifth
     return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: i === 0 ? undefined : H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: i === 0 ? [] : [H.card], grips: i === 0 ? [] : H.grips,
-      subjects: [["Yerkes", head(C), 0.25], ...(i === 0 ? [["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6] as [string, V3, number]] : [["the pardon", H.card.p, 0.05] as [string, V3, number]])],
-      wholes: i === 0 ? [["the gate arch", Pr3(-2.6, 0, PRISON.z - 0.6), Pr3(2.6, 6.9, PRISON.z)]] : undefined }; },
+      subjects: [["Yerkes", head(C), 0.25], ...(i === 0 ? [["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6] as [string, V3, number]] : [["the pardon", H.card.p, 0.05] as [string, V3, number]])] }; },  // (the arch fills the picture behind him: a background, not a "whole")
   // So he started over in Chicago, buying up street railways: (fault 9; recheck 2: the long car was a yellow band with its wheels
   // under the captions) from high over the two men, a short street-railway car whole on its far track behind them, wheels on
   // its rails, clear above the hats; the camera stands between two of the elevated's spans so no column crosses the car.
@@ -337,7 +336,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   ship: (s, f) => { const u = u01(s, f), gx = BLK.QUAY + 6, zz = 6.6 + 1.9 * u, C: V3 = [gx, Math.max(0, (zz - 5.4) * 0.836), zz], [i] = beat(s, f, [Wc(8, "from")]);
     const cam: Cam = i === 0 ? { pos: add(C, SP.x, SP.y, SP.z), look: add(C, SP.lx, SP.ly, SP.lz), fov: SP.fov, roll: 0 } : { pos: [gx + SP.x2, SP.y2, SP.z2], look: [gx + SP.lx2, SP.ly2, SP.lz2], fov: SP.fov2, roll: 0 };
     return { light: "philly", dof: 0, focus: head(C), cam, shadowR: 50, people: [P("yerkes", C, "smile", 0, { air: true, side: { phase: (f * 0.03) % 1, mirror: true, stride: 0.6 } })],
-      subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 4.8, 9.6], 1.5], ...(i === 1 ? [["the funnel", [gx + 2, 15.5, QUAY.ship + 5.5], 1.0] as [string, V3, number]] : [])],
+      subjects: [["Yerkes", head(C), 0.25], ["the ship", [gx - 0.5, 4.8, 9.6], 1.5]],
       wholes: i === 1 ? [["the funnel", [gx + 2 - 2.2, 13.2, QUAY.ship + 5.3], [gx + 2 + 2.2, 21.4, QUAY.ship + 9.7]]] : undefined }; },
   // From 1900, he took over stalled tube schemes:: in a half-dug tube tunnel at its stopped shield, Yerkes and the engineer
   // looking over the tunnel plan held between them (framed lower: fault 13, the stamp clear of the hat)
