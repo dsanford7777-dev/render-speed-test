@@ -158,6 +158,8 @@ const leX = (z: number) => 3.0 - Math.max(0, Math.abs(z) - 1.4) * 0.06;
 const teX = (z: number) => -2.6 + Math.max(0, Math.abs(z) - 1.4) * 0.085;
 const wingY = (z: number) => -0.55 + Math.max(0, Math.abs(z) - 1.4) * 0.045;
 export const FIN_BASE: [number, number, number] = [-10.5, 1.1, 0];
+/** the fallen fin's tilt off the flat (radians) */
+export const FIN_TILT = 0.28;
 
 export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: number; roll?: number; prop?: number; skin?: Skin;
   /** which engines are still on (default all four) */ engines?: [boolean, boolean, boolean, boolean];
@@ -190,7 +192,10 @@ export class B29 {
     // the tall fin (its own group, so the wreck can lose it), the serial on both sides
     { const F = this.fin; F.position.set(...FIN_BASE); this.body.add(F);
       const pts: [number, number][] = [[4.5, -0.3], [2.6, 0.6], [-1.4, 4.2], [-2.2, 5.2], [-3.2, 5.6], [-3.9, 5.2], [-4.2, 3.6], [-4.4, -0.4]];
-      add(plate(pts, 0.26), F);
+      { const fm = add(plate(pts, 0.26), F); const pt = this.parts[this.parts.length - 1]; pt.sets.mussel = pt.sets.mussel.map((v) => v * 0.6) as typeof pt.sets.mussel; void fm; } // (Lake Mead fix 10: the fallen fin's crust was the silt's own beige) a darker, thicker crust
+      // the rudder: its hinge line and its trim tab, dark lines on both sides, so the plate reads as a tail fin (Lake Mead fix 10)
+      for (const s of [-1, 1]) { const hl = new THREE.Mesh(new THREE.BoxGeometry(0.09, 5.0, 0.02), DARK_M()); hl.position.set(-2.15, 2.75, s * 0.14); hl.rotation.z = -0.1; F.add(hl);
+        const tb = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 0.02), DARK_M()); tb.position.set(-3.2, 1.0, s * 0.14); F.add(tb); }
       for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.68), new THREE.MeshBasicMaterial({ map: serialTex(), transparent: true, alphaTest: 0.3, fog: true })); d.position.set(-2.4, 2.6, s * 0.14); d.rotation.y = s > 0 ? 0 : Math.PI; F.add(d); this.decals.push(d); } }
     // (Lake Mead fix 9: with the fin lying on the bed the rear fuselage ended in a smooth point, so "broken off" did not show) the
     // fin's broken root: a low jagged stub left standing on the fuselage where the fin tore away
@@ -253,12 +258,12 @@ export class B29 {
       pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent;
         // (Lake Mead fix 8: on the wreck the one engine's four long curled blades, spread out with one standing up, read as a toy
         // airplane lying beside the wing) on the wreck the blades are broken off short: crusted stubs round the hub
-        bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") !== "metal" && j < 2)); } }); }); // (Lake Mead fix 9: after the hit, the curled blades seen from above read as little planes or birds) on the crashing plane the blades are gone, the hub only
+        bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") !== "metal" && j < (q.skin === "mussel" ? 1 : 2))); /* (Lake Mead fix 10: close up, two-piece crusted stubs read as a big crossed paddle) one short stub each */ } }); }); // (Lake Mead fix 9: after the hit, the curled blades seen from above read as little planes or birds) on the crashing plane the blades are gone, the hub only
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     this.stub.visible = !!q.finDown;
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
-      this.fin.position.set(-17.6, -1.3, -1.6); this.fin.rotation.set(-(Math.PI / 2 - 0.04), 0, 0.45); /* its serial side up, so it reads as the fin (Lake Mead review 4: seen edge-on it read as a tent) */ /* behind the tail on its right, root toward the stub, tip out (Lake Mead review 3: lying just past the tail it read as standing on it from high off the nose) */ /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
+      this.fin.position.set(-17.6, -1.3, -1.6); this.fin.rotation.set(-(Math.PI / 2 - FIN_TILT), 0, 0.45); /* (Lake Mead fix 10: lying dead flat it read as a beige slab, a pyramid or a board) its tip propped up off the bed a little, so its edge and shadow show */ /* its serial side up, so it reads as the fin (Lake Mead review 4: seen edge-on it read as a tent) */ /* behind the tail on its right, root toward the stub, tip out (Lake Mead review 3: lying just past the tail it read as standing on it from high off the nose) */ /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
     else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }
     this.skin(q.skin ?? "metal");
   }
