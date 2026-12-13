@@ -82,6 +82,9 @@ import { AbsoluteFill as AF } from "remotion";
 import { Picks, PICKS_FRAMES } from "./videos/picks/Picks";
 import { PicksByu, PICKSBYU_FRAMES } from "./videos/picksbyu/PicksByu";
 import { PicksGrok, PICKSGROK_FRAMES } from "./videos/picksgrok/PicksGrok";
+import { R1Card, R1CARD_FRAMES } from "./videos/r1card/R1Card";
+import { R1CardByu, R1CARDBYU_FRAMES } from "./videos/r1cardbyu/R1CardByu";
+import { R1CardX, R1CARDX_FRAMES } from "./videos/r1cardx/R1CardX";
 import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
@@ -216,6 +219,9 @@ const CrashThumbPadded = padded(CrashThumb);
 const PicksPadded = padded(Picks);
 const PicksByuPadded = padded(PicksByu);
 const PicksGrokPadded = padded(PicksGrok);
+const R1CardPadded = padded(R1Card);
+const R1CardByuPadded = padded(R1CardByu);
+const R1CardXPadded = padded(R1CardX);
 const CountryPadded = padded(Country);
 const CtyGrokPadded = padded(CtyGrok);
 const CtyGemPadded = padded(CtyGem);
@@ -445,6 +451,12 @@ export const Root: React.FC = () => (<>
   <Composition id="PicksByuPadded" component={PicksByuPadded} durationInFrames={PICKSBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="PicksGrok" component={PicksGrok} durationInFrames={PICKSGROK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PicksGrokPadded" component={PicksGrokPadded} durationInFrames={PICKSGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="R1Card" component={R1Card} durationInFrames={R1CARD_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="R1CardPadded" component={R1CardPadded} durationInFrames={R1CARD_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="R1CardByu" component={R1CardByu} durationInFrames={R1CARDBYU_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="R1CardByuPadded" component={R1CardByuPadded} durationInFrames={R1CARDBYU_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="R1CardX" component={R1CardX} durationInFrames={R1CARDX_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="R1CardXPadded" component={R1CardXPadded} durationInFrames={R1CARDX_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Country" component={Country} durationInFrames={COUNTRY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CountryPadded" component={CountryPadded} durationInFrames={COUNTRY_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CtyGrok" component={CtyGrok} durationInFrames={CTYGROK_FRAMES} fps={30} width={1080} height={1920} />
