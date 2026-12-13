@@ -507,7 +507,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the bomber", WR_MID, 4]] };
     return { light: "lake", dof: 0, focus: Lk(PX, 0, STOP_Z - 12), plane: q, ring: { c: [PX, STOP_Z - 10], r: 5 + 8 * u, s: 0.9 }, rip: 0.6,
       cam: mv(s, f, GONE_A, { ...GONE_A, pos: add(GONE_A.pos, -0.3, -0.1, 0.2), roll: -0.02 }),
-      subjects: [["where it went down", Lk(PX, 0.1, STOP_Z - 10), 3]] }; },
+      subjects: [["where it went down", Lk(PX, 2.2, STOP_Z - 10), 3]] }; }, // (Lake Mead fix 7) the fin above the water, not the water under the captions
   // In 2001, a private team searching with sonar found it...: the team's boat, two of them at the screen, the plane's shape on it
   sonar: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(9, "searching"))]), OP = sb(-0.12, 0.06, 0.86), O2 = sb(-0.5, 0.06, -0.9), SC = sb(0.11, 1.36, 0);
     return { light: "lake", level: -3, dof: 0.3, focus: SC, sonar: { p: SB, yaw: 0 },
@@ -542,7 +542,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // wings past both edges, the fallen fin by the tail
     const c: Cam = i === 0 ? mv(s, f, { pos: Dp(TA[0], TA[1], TA[2]), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: 0.02 }, { pos: Dp(TA[0] + 0.6, TA[1] + 0.3, TA[2] - 0.4), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: -0.01 })
       : { pos: Dp(TB[0], TB[1] - 1.6 + 1.6 * smooth(u), TB[2] - 0.5 + 0.5 * smooth(u)), look: Dp(TB[3], TB[4], TB[5]), fov: TB[6], roll: 0.02 - 0.03 * u };
-    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: c, subjects: [["the bomber", i === 0 ? WR_NOSE : WR_MID, 4]] }; },
+    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: c, subjects: [["the bomber", i === 0 ? add(WR_NOSE, -0.6, 1.0, -6) : WR_MID, 4]] }; },
   // Drought has dropped Lake Mead so far...: a bank of the arm, its pale bathtub ring growing as the water drops down it
   drought: (s, f) => { const u = u01(s, f);
     return { light: "today", dof: 0, focus: gL(230, 30), shadowR: 200, level: -24 - 7 * smooth(u * 1.2),
@@ -558,7 +558,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const c0: Shot = i === 0 ? { pos: Dp(10.9, 26.8, -29.9), look: Dp(0, -8.5, 0), fov: 62, roll: -0.02 } : { pos: Dp(SB2[0], SB2[1], SB2[2]), look: Dp(SB2[3], SB2[4], SB2[5]), fov: SB2[6], roll: 0.02 };
     const c1: Shot = i === 0 ? { pos: Dp(10.6, 26.4, -29.3), look: Dp(0, -8.5, 0), fov: 62, roll: 0.02 } : { pos: Dp(SB2[0] + 0.5, SB2[1] - 0.6, SB2[2] - 0.3), look: Dp(SB2[3], SB2[4], SB2[5]), fov: SB2[6], roll: -0.01 };
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true,
-      cam: mv(s, f, c0, c1), subjects: [["the bomber", i === 0 ? WR_MID : WR_NOSE, 4]] }; },
+      cam: mv(s, f, c0, c1), subjects: [["the bomber", i === 0 ? WR_MID : add(WR_NOSE, -0.6, 1.0, -6), 4]] }; },
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
   // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
   mussels: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(11, "mussels"))]);
