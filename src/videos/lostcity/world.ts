@@ -11,7 +11,7 @@ import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SUN_DAY, lakeY, damY, RIVER, BIG, SMALL, RIDGEP, Plan, PropKind } from "./place";
+import { V3, FPS, SET, lakeY, damY, RIVER, BIG, SMALL, RIDGEP, Plan, PropKind } from "./place";
 import { rockGeo } from "../bridge/scenery";
 import { buildValley, buildDam, Valley, DamSet } from "./csets";
 import type { St3, Person3 } from "./story";
@@ -35,12 +35,14 @@ const LP: Record<Light, LightPreset> = {
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dfe0da", old: "#e4d8c8", late: "#e0bc98", dam: "#e2e2dc" };
-const SUN: Record<Light, V3> = { day: SUN_DAY, old: [-0.62, 0.5, 0.45], late: [-0.55, 0.3, 0.78], dam: [0.35, 0.75, 0.55] };
+// (Lost City review 2: loose dark shadow blobs on the sand at the bottom of the frame, cast by things behind the lens, and a ladder's
+// long shadow on a wall read as a ghost ladder) a high sun everywhere in the valley: short shadows that stay under what casts them
+const SUN: Record<Light, V3> = { day: [0.36, 1.25, 0.42], old: [-0.5, 1.15, 0.36], late: [-0.5, 0.8, 0.62], dam: [0.35, 0.75, 0.55] };
 type SetKey = "lake" | "dam";
 const SETOF: Record<Light, SetKey> = { day: "lake", old: "lake", late: "lake", dam: "dam" };
 const LAMPLIT = new Set<Light>([]);
 /** the river's water (muddy green-brown) and the lake's (blue-green): one body of water, one colour family per picture */
-const WATER: Record<"river" | "flood" | "lake", [string, string]> = { river: ["#3e5236", "#5e6a48"], flood: ["#4a5236", "#6a6a48"], lake: ["#1f5670", "#4f8a8a"] };
+const WATER: Record<"river" | "flood" | "lake", [string, string]> = { river: ["#3e5236", "#5e6a48"], flood: ["#44503a", "#6e6c4c"], lake: ["#1f5670", "#4f8a8a"] };
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -54,7 +56,7 @@ const OUT: Record<string, Who> = {
   // suit and a tie (Lost City review 1: grey side hair read as earmuffs)
   fayOld: who({ jacket: "#6a5240", pants: "#4a3a2e", boots: "#2a2018", hat: "cowboy", cap: "#6e6862", buttons: "#6a5240", skin: "#ecc6a0", shirt: "#f2eee4", tie: "#2a4a3a", noseOut: true, levelBrim: true, hatLevel: true, browUnderBrim: true }, 902, "fayOld"),
   // Governor James Scrugham, 1924: a navy suit, a charcoal fedora, a blue tie; no glasses or moustache (unlike Harrington)
-  gov: who({ jacket: "#2e3a56", pants: "#2a3040", boots: "#1a1614", hat: "fedora", cap: "#3a3a42", buttons: "#2e3a56", skin: "#f0cfae", shirt: "#f2eee4", tie: "#3a6aa0", noseOut: true, hatLevel: true, browUnderBrim: true }, 914, "gov"),
+  gov: who({ jacket: "#3e3a38", pants: "#34302e", boots: "#1a1614", hat: "fedora", cap: "#2a2624", buttons: "#3e3a38", skin: "#f0cfae", shirt: "#f2eee4", tie: "#8a2a2a", noseOut: true, hatLevel: true, browUnderBrim: true }, 914, "gov"),
   // Mark Harrington, the archaeologist: a fedora, glasses, a moustache, a grey-tan field jacket and a tie
   harrington: who({ jacket: "#8a8070", pants: "#5a5246", boots: "#2a2018", hat: "fedora", cap: "#5a4a3a", buttons: "#8a8070", skin: "#f0d0ae", glasses: true, moustache: "#5a4232", shirt: "#ece6da", tie: "#6a2a2a", noseOut: true, hatLevel: true, browUnderBrim: true }, 903, "harrington"),
   // young men of the CCC, 1934: work clothes in three shades, caps or bare heads
@@ -63,7 +65,7 @@ const OUT: Record<string, Who> = {
   ccc3: who({ jacket: "#7a8068", pants: "#3e4234", boots: "#3a2a1a", hat: "cap", cap: "#5a5a46", buttons: "#7a8068", skin: "#f4d6b8", shirt: "#7a8068", noseOut: true }, 906, "ccc3"),
   ccc4: who({ jacket: "#8a7458", pants: "#4a4034", boots: "#3a2a1a", hat: "hair", hair: "#8a5a32", noParting: true, hairTop: 0.15, browY: 15, buttons: "#8a7458", skin: "#f2d2b0", shirt: "#8a7458", noseOut: true }, 907, "ccc4"),
   // the Park Service archaeologist, 1934-35: a wide-brimmed field hat, a khaki shirt, dark green trousers
-  arch: who({ jacket: "#c0a878", pants: "#4a5038", boots: "#2a2018", hat: "broad", cap: "#8a7a5a", buttons: "#c0a878", skin: "#eccaa8", shirt: "#c0a878", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
+  arch: who({ jacket: "#56664a", pants: "#4a4a38", boots: "#2a2018", hat: "broad", cap: "#a88a5a", buttons: "#c8a040", skin: "#eccaa8", shirt: "#e4dcc4", tie: "#2e3426", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
   // the Ancestral Puebloan people who built and lived in it (about AD 1100): plain woven cotton and hide, black hair; drawn
   // as ordinary people at work, never as a costume
   pw: who({ jacket: "#e0d2b0", pants: "#8a6a48", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.22, browY: 15, buttons: "#e0d2b0", skin: "#a8724e", noseOut: true, chest: " ", chestBig: true, sash: "#8a4a2e" }, 910, "pw"),
@@ -138,7 +140,7 @@ export class LcWorld {
     K.group.visible = set === "lake"; Dm.group.visible = set === "dam";
     K.props.begin();
     const setWater = (U: ReturnType<typeof buildValley>["water"]["U"], lvl: number, tint: [string, string], rip: number) => { U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = rip; U.uGlare.value = st.glare ?? 1;
-      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? 1; U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
+      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? (st.water === "flood" || st.water === "river" ? 0 : 1); U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); U.uMud.value = tint === WATER.lake ? 0 : 0.88; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
       const lvl = st.level ?? RIVER; K.waterMesh.position.y = lvl; setWater(K.water.U, lvl, WATER[st.water ?? "river"], st.rip ?? 1);
