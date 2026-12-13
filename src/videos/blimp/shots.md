@@ -26,4 +26,4 @@
 | 22 | conject | 1485-1537 | 0:49.5-0:51.3 | moves, whip | Even the Navy called that conjecture. |
 | 23 | repaired | 1538-1626 | 0:51.3-0:54.2 | moves, whip | And the blimp? It was repaired, and it flew for the Navy again. |
 | 24 | museum | 1627-1759 | 0:54.2-0:58.7 | moves, whip | Today its empty control car sits in the National Naval Aviation Museum in Pensacola, Florida. |
-| 25 | end | 1760-1905 | 0:58.7-1:03.5 | moves | What do you think happened out there? |
+| 25 | end | 1760-1905 | 0:58.7-1:03.5 | still | What do you think happened out there? |

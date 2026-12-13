@@ -147,6 +147,12 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
   const rimG = new THREE.ExtrudeGeometry(rimS, { depth: 0.08, bevelEnabled: false }); rimG.rotateX(-Math.PI / 2); rimG.translate(0, h - 0.6, 0);
   g.add(new THREE.Mesh(rimG, lam(key + "R", () => ({ color: rim, flatShading: true }))));
   const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.08; g.add(fl);
+  // the waterline: a dark boot-top band round the hull where it meets the water, and a ring of white foam on the water round it
+  // (Contact review 1: with a flat bottom edge and no waterline the boat sat on top of the sea)
+  { const bt = new THREE.ExtrudeGeometry(new THREE.Shape(out.getPoints(24)), { depth: 0.22, bevelEnabled: false }); bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
+    g.add(new THREE.Mesh(bt, lam("blBootTop", () => ({ color: "#2a2e32" }))));
+    const pts = out.getPoints(32), fo = new THREE.Shape(pts.map((q) => new THREE.Vector2(q.x * 1.06 + (q.x < 0 ? -0.35 : 0.2), q.y * 1.35))); fo.holes.push(new THREE.Path(pts.map((q) => new THREE.Vector2(q.x * 0.99, q.y * 0.99))));
+    const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); g.add(fm); }
   shadowAll(g); return g; };
 /** a Navy patrol boat, 1942: a long grey hull, a wheelhouse forward with dark windows, a mast, the hull number in white */
 const numTex = () => ctex("blHullNo", 256, 128, (g) => { g.clearRect(0, 0, 256, 128); g.fillStyle = "#f2f2ee"; g.font = "900 96px Montserrat, Arial Black, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("32", 128, 68); });
