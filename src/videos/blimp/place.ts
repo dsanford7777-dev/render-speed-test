@@ -1,91 +1,97 @@
-// The Lake Mead B-29 Short: where things stand. Three sets far apart along x.
-//   lake   the Overton Arm of Lake Mead, Nevada: a long arm of calm water running along +z between bare desert hills.
-//          In 1948 the water stands at y = 0 (WATER_1948). Today it stands far lower (WATER_NOW): the slopes between the two
-//          levels are the pale "bathtub ring", and the drowned town of St. Thomas lies dry on a flat between them (ST).
-//          The plane flies up the arm (+z) a few metres over the water; the rafts and the boats sit on it.
-//          The cabin (the B-29's nose, from inside) hangs over the water at CAB: its windows show the lake and the sky.
-//   deep   the lake bed today, about 30 m (100 ft) under the surface, and in 2001 at 85 m (280 ft): the wreck on the silt.
-// Scale: metres. Cameras mostly look toward +z (world +x is screen LEFT then).
+// The ghost blimp L-8 Short: where things stand. Five sets far apart along x (only the one in shot is switched on).
+//   coast   the Pacific off San Francisco and the beach it drifted onto: open sea toward +z, the beach along x at z ~ 0 rising
+//           to soft sand bluffs (z ~ -55) and dry golden hills behind. The water stands at y = 0.
+//   island  Treasure Island at dawn: a flat field on the bay (y = 1.6), the mooring mast and a hangar; bay water all round.
+//   street  Bellevue Avenue, Daly City: a street running along x, rising gently, stucco houses on both sides, hills behind.
+//   room    a Navy room (radio room / board's office): walls, a window, a desk.
+//   museum  the National Naval Aviation Museum's hall today: the control car on a low stand.
+// Scale: metres. The blimp's own frame (bmodel.ts): +x is its nose.
 export type V3 = [number, number, number];
 export const FPS = 30;
 
-export type SetKey = "lake" | "deep";
-export const SET: Record<SetKey, V3> = { lake: [0, 0, 0], deep: [9000, 0, 0] };
+export type SetKey = "coast" | "island" | "street" | "room" | "museum";
+export const SET: Record<SetKey, V3> = { coast: [0, 0, 0], island: [6000, 0, 0], street: [12000, 0, 0], room: [18000, 0, 0], museum: [24000, 0, 0] };
 const at = (k: SetKey) => (x: number, y: number, z: number): V3 => [SET[k][0] + x, SET[k][1] + y, SET[k][2] + z];
-export const Lk = at("lake"), Dp = at("deep");
+export const Co = at("coast"), Is = at("island"), St = at("street"), Rm = at("room"), Mu = at("museum");
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const sstep = (a: number, b: number, x: number) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 
-// ---- the lake ----
-export const WATER_1948 = 0, WATER_NOW = -40;
-/** the arm's middle line (x at z) */
-export const midX = (z: number) => 60 * Math.sin(z * 0.0021) + 30 * Math.sin(z * 0.0053 + 1);
-/** St. Thomas: a level flat on the arm's +x side, under 1948's water and dry today */
-export const ST = { x: 245, z: 300, r: 70, y: -27 };
-/** the shoreline's distance from the middle line wanders, so no bank runs straight */
-const shoreD = (z: number) => 40 * Math.sin(z * 0.007) + 25 * Math.sin(z * 0.017 + 2);
-/** the 1948 shore's headlands and coves (metres up or down) */
-const shoreBump = (x: number, z: number) => 4.2 * Math.sin(z * 0.021 + x * 0.006 + 0.5) * Math.sin(z * 0.0093 - x * 0.011 + 1.1) + 2.4 * Math.sin(z * 0.053 - x * 0.017 + 1.9) + 1.1 * Math.sin(z * 0.13 + x * 0.07);
-/** ground height (set-local x, z). The same function is written in GLSL for the water's shallows (lakeGLSL below) */
-export const lakeY = (x: number, z: number) => {
-  const d = Math.abs(x - midX(z)) + shoreD(z);
-  let y = -62 + 62 * sstep(60, 340, d);
-  // the desert hills above the 1948 shore: rounded, uneven, rising to ranges further back
-  y += 22 * sstep(330, 430, d) + 95 * sstep(420, 950, d) * (0.65 + 0.35 * Math.sin(z * 0.004 + x * 0.002))
-    + 14 * Math.sin(z * 0.011 + x * 0.007) * Math.sin(x * 0.013 - z * 0.005) * sstep(340, 520, d);
-  // the drowned banks: spurs and gullies down the slope, so today's shoreline wanders in and out (Lake Mead review 2: one
-  // smooth slope cut a dead-straight shoreline on a flat tilted sheet). None in the channel or at the 1948 shore
-  y += (6 * Math.sin(z * 0.043 + x * 0.011) * Math.sin(x * 0.029 + 1.3) + 3.5 * Math.sin(z * 0.071 - x * 0.023 + 0.7)) * sstep(80, 150, d) * (1 - sstep(260, 320, d));
-  // the 1948 shore: headlands and coves (Lake Mead review 3: flat sand meeting flat water drew one ruled straight shoreline in
-  // every water shot), so the waterline wanders in and out and the near bank rises from it in uneven humps
-  y += shoreBump(x, z) * sstep(250, 320, d) * (1 - sstep(430, 520, d));
-  // the St. Thomas flat: levelled, a gentle slope down toward today's water
-  const sd = Math.hypot(x - ST.x, z - ST.z), k = 1 - sstep(ST.r * 0.6, ST.r * 1.4, sd);
-  y = y * (1 - k) + (ST.y - 0.02 * (ST.x - x)) * k;
+// ---------------- the coast ----------------
+/** the shoreline's z (it wanders a little, so the waterline never runs ruler straight) */
+export const shoreZ = (x: number) => 4 * Math.sin(x * 0.021) + 2.2 * Math.sin(x * 0.057 + 1.3);
+/** the foot of the sand bluffs (z) */
+export const bluffZ = (x: number) => -58 + 6 * Math.sin(x * 0.013 + 0.4) + 3 * Math.sin(x * 0.041 + 2.0);
+/** ground height on the coast (set-local x, z): sea bed, beach, the bluffs, the hills behind */
+export const coastY = (x: number, z: number) => {
+  const d = shoreZ(x) - z; // metres inland from the waterline (negative: out at sea)
+  let y = d < 0 ? Math.max(-18, d * 0.06) : d * 0.045; // the sea bed shelving away; the beach rising gently
+  const b = bluffZ(x) - z; // metres in from the bluff's foot
+  y += 26 * sstep(0, 16, b) + 6 * sstep(14, 40, b); // a steep sand bluff, rounding over at the top
+  y += 1.4 * Math.sin(x * 0.11 + z * 0.07) * Math.sin(x * 0.05 - z * 0.13) * sstep(-4, 10, b); // its face is not one flat plane
+  y += (8 * Math.sin(x * 0.006 + z * 0.004) * Math.sin(z * 0.009 - x * 0.003) + 30 * sstep(60, 400, b)) * sstep(30, 80, b); // the hills behind
   return y;
 };
-/** the same in GLSL (for the water: depth under the surface, the shore's edge) */
-export const lakeGLSL = `
-float sst(float a, float b, float x){ float u = clamp((x - a) / (b - a), 0.0, 1.0); return u * u * (3.0 - 2.0 * u); }
-float midX(float z){ return 60.0 * sin(z * 0.0021) + 30.0 * sin(z * 0.0053 + 1.0); }
-float lakeY(float x, float z){
-  float d = abs(x - midX(z)) + 40.0 * sin(z * 0.007) + 25.0 * sin(z * 0.017 + 2.0);
-  float y = -62.0 + 62.0 * sst(60.0, 340.0, d);
-  y += 22.0 * sst(330.0, 430.0, d) + 95.0 * sst(420.0, 950.0, d) * (0.65 + 0.35 * sin(z * 0.004 + x * 0.002)) + 14.0 * sin(z * 0.011 + x * 0.007) * sin(x * 0.013 - z * 0.005) * sst(340.0, 520.0, d);
-  y += (6.0 * sin(z * 0.043 + x * 0.011) * sin(x * 0.029 + 1.3) + 3.5 * sin(z * 0.071 - x * 0.023 + 0.7)) * sst(80.0, 150.0, d) * (1.0 - sst(260.0, 320.0, d));
-  y += (4.2 * sin(z * 0.021 + x * 0.006 + 0.5) * sin(z * 0.0093 - x * 0.011 + 1.1) + 2.4 * sin(z * 0.053 - x * 0.017 + 1.9) + 1.1 * sin(z * 0.13 + x * 0.07)) * sst(250.0, 320.0, d) * (1.0 - sst(430.0, 520.0, d));
-  float sd = length(vec2(x - ${ST.x.toFixed(1)}, z - ${ST.z.toFixed(1)})), k = 1.0 - sst(${(ST.r * 0.6).toFixed(1)}, ${(ST.r * 1.4).toFixed(1)}, sd);
-  y = y * (1.0 - k) + (${ST.y.toFixed(1)} - 0.02 * (${ST.x.toFixed(1)} - x)) * k;
-  return y;
-}`;
-/** the cabin (the B-29's nose seen from inside): where it hangs over the 1948 water, facing +z */
-export const CAB: V3 = [midX(-900), 520, -900]; // high over the lake: the windows show sky at eye level, the lake and desert far below (Lake Mead review 4: dunes at eye level read as parked)
-/** the cockpit's instrument panel: pivot (its bottom front edge, cabin-local) and rake (about x; its face tilts up toward the
- *  pilots). panelPt maps a point on the panel (panel-local, z = its face side) to cabin-local */
-export const PANEL_PIVOT: V3 = [0, 0, 0.42], PANEL_RAKE = 0.55;
-export const panelPt = (x: number, y: number, z: number): V3 => { const c = Math.cos(PANEL_RAKE), s = Math.sin(PANEL_RAKE);
-  return [PANEL_PIVOT[0] + x, PANEL_PIVOT[1] + y * c - z * s, PANEL_PIVOT[2] + y * s + z * c]; };
-/** the panel face's normal (toward the pilots), cabin-local */
-export const PANEL_N: V3 = [0, Math.sin(PANEL_RAKE), -Math.cos(PANEL_RAKE)];
-/** where the plane comes down onto the water and slides to a stop (z), and where it sinks */
-export const HIT_Z = 400, STOP_Z = 600;
-/** the crash runs up a straight line x = PX */
-export const PX = 45;
-export const SINK: V3 = [PX, 0, STOP_Z];
-/** the two rafts off the sinking plane's tail, on its +x side (every crash camera is on +x, so the plane always flies screen
- *  left); their long axes along x and side by side across z, so a camera on +x looking back toward the tail
- *  sees both rafts whole in a tall frame and all five faces */
-export const RAFT1: V3 = [PX + 12, 0, STOP_Z - 16.4], RAFT2: V3 = [PX + 11.6, 0, STOP_Z - 14.1];
-/** the sonar boat in 2001 */
-export const SONAR: V3 = [midX(1400) - 20, 0, 1400];
-/** the end card: Capt. Madison on the 1948 shore above the crash site, the lake behind him */
-export const SHORE: V3 = [392, 0, 700];
-/** the ranger today: on the dry flat at St. Thomas, near the water's edge */
-export const SUN_DAY: V3 = [0.45, 0.62, 0.62];
+export const coastGLSL = `
+float sstp(float a, float b, float x){ float u = clamp((x - a) / (b - a), 0.0, 1.0); return u * u * (3.0 - 2.0 * u); }
+float shoreZ(float x){ return 4.0 * sin(x * 0.021) + 2.2 * sin(x * 0.057 + 1.3); }
+float groundY(float x, float z){ float d = shoreZ(x) - z; return d < 0.0 ? max(-18.0, d * 0.06) : d * 0.045; }`;
+/** where the blimp is first seen off the coast, and the oil slick under it */
+export const SLICK: V3 = Co(-120, 0, 620);
+/** the beach where it bumped down; the two fishermen there */
+export const BEACH: V3 = Co(0, 0, -16);
 
-// ---- the deep ----
-/** the lake bed under the wreck (set-local); the wreck rests on it with its belly at y = 0 */
-export const bedY = (x: number, z: number) => 0.35 * Math.sin(x * 0.11 + z * 0.07) + 0.25 * Math.sin(x * 0.23 - z * 0.19 + 1.3) - 0.004 * (x * x + z * z) * 0.02;
-/** the fuselage axis's height above the bed when the wreck lies on its belly */
-export const WRECK_AXIS = 1.42;
+// ---------------- Treasure Island ----------------
+export const ISLAND_Y = 1.6;
+/** the island's ground (set-local): a flat field ending in a low seawall, bay water beyond */
+export const islandY = (x: number, z: number) => { const r = Math.hypot(x * 0.8, z); return r < 260 ? ISLAND_Y : r < 268 ? ISLAND_Y - (r - 260) * 0.5 : -6; };
+export const islandGLSL = `
+float groundY(float x, float z){ float r = length(vec2(x * 0.8, z)); return r < 260.0 ? ${ISLAND_Y.toFixed(2)} : r < 268.0 ? ${ISLAND_Y.toFixed(2)} - (r - 260.0) * 0.5 : -6.0; }`;
+/** the mooring mast (set-local, its foot) and its height; the blimp's nose is made fast to its top */
+export const MAST: V3 = [0, ISLAND_Y, 0];
+export const MAST_H = 12.5;
+
+// ---------------- Bellevue Avenue, Daly City ----------------
+/** the street runs along x, rising toward +x; houses face it from both sides (fronts at z = +-HOUSE_Z) */
+export const HOUSE_Z = 13.5;
+export const streetY = (x: number, z: number) => 0.045 * x + (Math.abs(z) > HOUSE_Z - 1 ? 0 : 0) + 0.0 * z;
+/** where the blimp came to rest: its control car on the street at x = REST_X */
+export const REST_X = 0;
+
+// ---------------- the room and the museum ----------------
+export const ROOM = { w: 6.4, d: 5.2, h: 3.0 };
+export const HALL = { w: 40, d: 50, h: 14 };
+/** the control car on its stand in the hall (its floor's middle) */
+export const CAR_MU: V3 = [0, 0.5, 0];
+
+export const SUN_DAY: V3 = [0.5, 0.7, 0.45];
+
+// ---------------- the blimp's pose (pure maths, shared by the model and the story) ----------------
+/** Goodyear L-class: envelope 45 m long, 11.5 m across. Its frame: +x the nose, +y up; origin at the control car's floor,
+ *  under the middle of the car. The envelope's axis runs ENV_Y above the car floor, its middle ENV_X behind the car. */
+export const ENV_L = 45, ENV_R = 5.75, ENV_X = -3.0, ENV_Y = 8.3;
+export const CAR_L = 7.0, CAR_W = 1.9, CAR_H = 2.0;
+/** the door on the car's right (+z) side, aft of the middle: x from DOOR_X0 to DOOR_X1 */
+export const DOOR_X0 = -1.55, DOOR_X1 = -0.7, DOOR_H = 1.75;
+export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
+  /** 0 taut .. 1 deflated (sagging, then lying folded over the street) */ sag?: number;
+  /** the door: 0 shut .. 1 latched open */ door?: number;
+  /** props turning (0 stopped) */ prop?: number;
+  /** the two depth charges on their racks (left, right) */ charges?: [boolean, boolean];
+  /** the control car alone (the museum): no envelope, fins, engines */ carOnly?: boolean;
+  /** the car's inside lit for a shot from inside it */ inside?: boolean };
+/** a point in the blimp's own frame to the world */
+export const bw = (q: BlimpPose, l: V3): V3 => {
+  const [x0, y0, z0] = l, pi = q.pitch ?? 0, ro = q.roll ?? 0, ya = q.yaw;
+  // roll about x, then pitch about z, then yaw about y (three.js Euler order "YZX" applied as R = Ry * Rz * Rx)
+  const y1 = y0 * Math.cos(ro) - z0 * Math.sin(ro), z1 = y0 * Math.sin(ro) + z0 * Math.cos(ro);
+  const x2 = x0 * Math.cos(pi) - y1 * Math.sin(pi), y2 = x0 * Math.sin(pi) + y1 * Math.cos(pi);
+  const x3 = x2 * Math.cos(ya) + z1 * Math.sin(ya), z3 = -x2 * Math.sin(ya) + z1 * Math.cos(ya);
+  return [q.p[0] + x3, q.p[1] + y2, q.p[2] + z3];
+};
+/** the envelope's middle (a subject point on its near flank is better: use bw with a side offset) */
+export const envMid = (q: BlimpPose): V3 => bw(q, [ENV_X, ENV_Y, 0]);
+/** the envelope's radius along its length (x in the blimp frame) */
+export const envR = (x: number) => { const u = (x - ENV_X + ENV_L / 2) / ENV_L; // 0 tail .. 1 nose
+  if (u <= 0 || u >= 1) return 0;
+  return u > 0.62 ? ENV_R * Math.sqrt(Math.max(0, 1 - ((u - 0.62) / 0.38) ** 2)) : ENV_R * Math.pow(Math.max(0, 1 - ((0.62 - u) / 0.62) ** 2), 0.75) * 0.97 + 0.03 * ENV_R * (u / 0.62); };
