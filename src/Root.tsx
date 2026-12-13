@@ -59,6 +59,7 @@ import { Crater, CRATER_FRAMES } from "./videos/crater/Crater";
 import { Clark, CLARK_FRAMES } from "./videos/clark/Clark";
 import { Yerkes, YERKES_FRAMES } from "./videos/yerkes/Yerkes";
 import { Fdny, FDNY_FRAMES } from "./videos/fdny/Fdny";
+import { Blimp, BLIMP_FRAMES } from "./videos/blimp/Blimp";
 import { Cfp, CFP_FRAMES } from "./videos/cfp/Cfp";
 import { LooksSheet, LOOKS_SHEET_FRAMES } from "./videos/looks/LooksSheet";
 import { FootballPreview, FOOTBALL_PREVIEW_FRAMES } from "./videos/football/FootballPreview";
@@ -170,6 +171,7 @@ const CraterPadded = padded(Crater);
 const ClarkPadded = padded(Clark);
 const YerkesPadded = padded(Yerkes);
 const FdnyPadded = padded(Fdny);
+const BlimpPadded = padded(Blimp);
 const CfpPadded = padded(Cfp);
 const FootballPreviewPadded = padded(FootballPreview);
 const CrossingPreviewPadded = padded(CrossingPreview);
@@ -336,6 +338,8 @@ export const Root: React.FC = () => (<>
   <Composition id="YerkesPadded" component={YerkesPadded} durationInFrames={YERKES_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Fdny" component={Fdny} durationInFrames={FDNY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="FdnyPadded" component={FdnyPadded} durationInFrames={FDNY_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="Blimp" component={Blimp} durationInFrames={BLIMP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="BlimpPadded" component={BlimpPadded} durationInFrames={BLIMP_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="CrossingPreview" component={CrossingPreview} durationInFrames={CROSSING_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Crossing" component={Crossing} durationInFrames={CROSSING_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="CrossingPadded" component={CrossingPadded} durationInFrames={CROSSING_FRAMES + PAD} fps={30} width={1080} height={1920} />
