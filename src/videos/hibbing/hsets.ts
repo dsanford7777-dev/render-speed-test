@@ -10,7 +10,7 @@ import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, TOWN_P, TODAY_P, pitY, DT, VIEW, ROOM, DESK, BOARD, Plateau, V3, BENCH, PIT_DEEP } from "./place";
 import { rep, skyTex, SkyKind, rowFrontTex } from "./cpaint";
-import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex } from "./hpaint";
+import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex, roomInTex } from "./hpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -32,17 +32,28 @@ const groundMat = (key: string, o: { grass: string; dirt: string; roads: string;
   { vec2 p = vHbP.xz; float n = hbF(p * 0.09), n2 = hbF(p * 0.7 + 4.0), y = vHbP.y;
     vec3 grass = ${lin(o.grass)}, dirt = ${lin(o.dirt)};
     vec3 c = mix(grass, dirt, smoothstep(0.35, 0.75, hbF(p * 0.03 + 2.0)) * 0.55);
-    float road = 0.0; ${o.roads}
+    float road = 0.0, hbRut = 0.0; ${o.roads}
     c = mix(c, dirt * (0.92 + 0.1 * n2), road);
+    c *= 1.0 - hbRut;
     ${o.pit ? `// the pit: rust and ochre bands by depth (blended over metres), the walls a little darker and redder
     float d = clamp(-y / ${PIT_DEEP.toFixed(1)}, 0.0, 1.0), band = hbF(vec2(y * 0.08, p.x * 0.004 + p.y * 0.003) + 3.0);
     // a bench's flat top sits at a whole number of bench heights; anything between is the cut wall (steep, rocky, darker)
-    float t = fract(-y / ${BENCH.h.toFixed(1)}), wall = smoothstep(0.03, 0.1, t) * smoothstep(0.03, 0.1, 1.0 - t);
-    float lvl = floor(-y / ${BENCH.h.toFixed(1)} + 0.5);
-    vec3 top = mix(${lin("#c0703e")}, ${lin("#a85434")}, fract(lvl * 0.37) * 0.8 + 0.2 * band);
-    top = mix(top, ${lin("#8a8278")}, step(0.62, fract(lvl * 0.53)) * 0.55);
-    vec3 rock = mix(${lin("#5a3426")}, ${lin("#3e2e2a")}, smoothstep(0.3, 0.7, hbF(vec2(p.x * 0.05 + p.y * 0.05, y * 0.9))));
-    rock *= 0.85 + 0.3 * hbN(vec2((p.x + p.y) * 0.4, y * 2.5));
+    // steep ground (by its normal) is the cut wall: rough dark rock; the flat tops are broken ore and gravel. Colours wander
+    // with big soft noise across the pit (never one colour per level: that read as ruled planks)
+    float wall = 1.0 - smoothstep(0.5, 0.85, vHbN.y);
+    float big = hbF(p * 0.012 + 11.0), mid = hbF(p * 0.06 + 5.0);
+    vec3 top = mix(${lin("#b86a40")}, ${lin("#9a4e32")}, big);
+    top = mix(top, ${lin("#8e8478")}, smoothstep(0.55, 0.8, hbF(p * 0.02 + y * 0.01 + 2.0)) * 0.6);
+    top *= 0.82 + 0.3 * mid;
+    // gravel speckle on the tops
+    top *= 0.9 + 0.2 * hbN(p * 2.1);
+    vec3 rock = mix(${lin("#6a3a28")}, ${lin("#4a3a34")}, smoothstep(0.3, 0.7, hbF(vec2(p.x * 0.05 + p.y * 0.05, y * 0.15))));
+    // rock faces: blocky light and dark patches and vertical cracks (never horizontal lines)
+    rock *= 0.72 + 0.5 * hbN(vec2((p.x - p.y) * 0.35, y * 0.35)) ;
+    rock *= 0.85 + 0.25 * hbN(vec2((p.x + p.y) * 1.6, y * 0.25));
+    // crisp broken-rock blocks and fine grit, so a wall seen up close is sharp, not a soft smear
+    rock *= 0.8 + 0.32 * smoothstep(0.45, 0.55, hbN(vec2((p.x + p.y) * 0.9, y * 0.7) + 7.0));
+    rock *= 0.86 + 0.26 * hbN(vec2(p.x + p.y, y) * 4.5);
     vec3 ore = mix(top, rock, wall);
     ore = mix(ore, ore * 0.78, d * 0.5);
     c = mix(c, ore, 1.0 - smoothstep(-1.4, -0.2, y));` : ""}
@@ -114,7 +125,7 @@ export const addHouse = (rb: Batch, G: THREE.Object3D, m: THREE.Matrix4, s: Hous
   // the porch: a plank floor, steps, turned posts, a low rail and a shed roof
   if (s.porch) { const pd = 2.2, pf = base, z0 = -d / 2, x0 = -w / 2 + 0.3, x1 = w / 2 - 0.3, plank = lam("hbPorch", () => ({ map: rep(planksHD(), 2, 0.5), color: "#b8a080" }));
     add(B(x0, 0, z0 - pd, x1, pf + 0.08, z0), plank);
-    const sx = (s.doorX ?? 0.5) * w - w / 2; add(B(sx - 0.7, 0, z0 - pd - 0.6, sx + 0.7, pf * 0.5, z0 - pd), M("hbStep", "#9a8a72"));
+    const sx = (s.doorX ?? 0.5) * w - w / 2; // (no loose step: on the dirt it read as a floating slab)
     const py = base + 2.6; for (const px of [x0 + 0.12, (x0 + sx) / 2, sx + (sx > 0 ? -1.0 : 1.0), x1 - 0.12]) add(B(px - 0.09, pf, z0 - pd + 0.05, px + 0.09, py, z0 - pd + 0.23), trimM);
     for (const [a, b] of [[x0, sx - 0.8], [sx + 0.8, x1]] as [number, number][]) if (b - a > 0.4) { add(B(a, pf + 0.85, z0 - pd + 0.1, b, pf + 0.95, z0 - pd + 0.2), trimM); for (let x = a + 0.25; x < b; x += 0.3) add(B(x - 0.025, pf + 0.08, z0 - pd + 0.12, x + 0.025, pf + 0.85, z0 - pd + 0.18), trimM); }
     const g = new THREE.BoxGeometry(x1 - x0 + 0.5, 0.12, pd + 0.5); g.translate(0, 0, -(pd + 0.5) / 2); g.rotateX(-0.22); g.translate((x0 + x1) / 2, py + 0.55, z0); add(g, roofM); }
@@ -136,6 +147,36 @@ export const cutPiece = (w: number, d: number, h: number, wall: string, trim: st
   rb.add(B(-w / 2 - 0.2, h, -d / 2 - 0.2, w / 2 + 0.2, h + 0.5, d / 2 + 0.2), M("hbCorn" + trim, trim)); rb.add(B(-w / 2, h + 0.5, -d / 2, w / 2, h + 0.55, d / 2), M("hbFlat", roof));
   rb.build(g, true); return noInk(g); };
 
+/** a lot the company cleared: the old stone foundation (a low wall round a dirt-filled cellar), a broken brick chimney stump,
+ *  and the house's boards stacked beside it (local origin on the ground at the lot's middle) */
+export const ruinGroup = (i: number) => { const g = new THREE.Group(), rb = new Batch(), stone = lam("hbRuinS", () => ({ color: "#8a8680" })), dirt = M("hbRuinD", "#7a6450"), brick = M("hbChim", "#8a4030"), board = lam("hbRuinB", () => ({ color: "#9a7a58" })), board2 = M("hbRuinB2", "#7a5e42");
+  const w = 7.6 + (i % 3) * 0.5, d = 7.8, t = 0.35, h = 0.5;
+  rb.add(B(-w / 2, 0, -d / 2, w / 2, h, -d / 2 + t), stone); rb.add(B(-w / 2, 0, d / 2 - t, w / 2, h * 0.7, d / 2), stone);
+  rb.add(B(-w / 2, 0, -d / 2, -w / 2 + t, h * 0.85, d / 2), stone); rb.add(B(w / 2 - t, 0, -d / 2, w / 2, h, d / 2), stone);
+  rb.add(B(-w / 2 + t, 0, -d / 2 + t, w / 2 - t, 0.18, d / 2 - t), dirt);
+  // the chimney stump
+  // (no chimney stump: alone on the lot it read as an unexplained red block)
+  // a stack of boards beside the lot: crossed layers, each board its own shade
+  const sx = (i % 2 ? -1 : 1) * (w / 2 + 1.6);
+  for (let k = 0; k < 6; k++) { const along = k % 2 === 0; const y = 0.06 + k * 0.12;
+    for (let j = -1; j <= 1; j++) rb.add(along ? B(sx - 0.5 + j * 0.36 - 0.15, y, -1.8, sx - 0.5 + j * 0.36 + 0.15, y + 0.1, 1.8) : B(sx - 1.4, y, j * 0.9 - 0.15, sx + 0.4, y + 0.1, j * 0.9 + 0.15), (k + j) % 2 ? board : board2); }
+  rb.build(g, true); return noInk(g); };
+
+/** a window seen from outside with someone inside it: the room behind (wallpaper, a lamp's warm light, a picture), the frame,
+ *  the sill, and the wall below the sill (clapboard, hides the legs of whoever stands inside). Local origin on the wall's face
+ *  at the middle of the sill; the room toward +z, the street toward -z. People stand at z -0.07 (between room and frame). */
+export const winBox = (w: number, h: number, apron: number, wall: string, trim: string) => { const g = new THREE.Group(), rb = new Batch(), trimM = M("hbTrim" + trim, trim);
+  const room = new THREE.PlaneGeometry(w + 0.1, h + 0.1); room.rotateY(Math.PI); room.translate(0, h / 2, -0.02);
+  rb.add(room, lam("hbRoomIn", () => ({ map: roomInTex(), emissive: new THREE.Color("#2a1e10") })));
+  const ap = new THREE.PlaneGeometry(w + 0.36, apron + 0.3); ap.rotateY(Math.PI); ap.translate(0, -apron / 2 - 0.15, -0.42);
+  rb.add(ap, lam("hbApron" + wall, () => ({ map: clapTex("apron" + wall, w + 0.36, apron, wall, wall, { win: 0 }) })));
+  rb.add(B(-w / 2 - 0.22, -0.06, -0.56, w / 2 + 0.22, 0.04, -0.1), trimM);
+  // the wall's thickness round the opening (the jambs run back to the room)
+  for (const sx of [-1, 1]) rb.add(B(sx * (w / 2 + 0.02) - 0.04, -apron - 0.3, -0.5, sx * (w / 2 + 0.02) + 0.04, 0, -0.1), M("hbWall" + wall, wall));
+  for (const sx of [-1, 1]) rb.add(B(sx * (w / 2 + 0.06) - 0.08, 0, -0.56, sx * (w / 2 + 0.06) + 0.08, h, -0.1), trimM);
+  rb.add(B(-w / 2 - 0.22, h, -0.56, w / 2 + 0.22, h + 0.16, -0.1), trimM);
+  rb.build(g, true); return noInk(g); };
+
 /** the timbers a moved building rides on: two long beams along z under it, crossbeams, and logs across (rollers) under the
  *  beams; local origin on the ground, length L along z, width W */
 export const cribbing = (W: number, L: number, nLogs = 4) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
@@ -146,8 +187,8 @@ export const cribbing = (W: number, L: number, nLogs = 4) => { const g = new THR
   for (let k = 0; k < 5; k++) { const z = -L / 2 + 0.3 + (k * (L - 0.6)) / 4; rb.add(B(-W / 2, 2 * r + 0.36, z - 0.15, W / 2, 2 * r + 0.6, z + 0.15), wood); }
   // the tow beam across the front with an iron ring in its middle (where the chain is tied)
   rb.add(B(-W / 2 - 0.2, 2 * r + 0.05, -L / 2 - 0.4, W / 2 + 0.2, 2 * r + 0.4, -L / 2), wood);
-  rb.add(new THREE.TorusGeometry(0.12, 0.03, 6, 14).translate(0, 2 * r + 0.22, -L / 2 - 0.45), M("hbIron", "#3a3a3e"));
-  rb.build(g, true); g.userData.top = 2 * r + 0.6; g.userData.ring = V(0, 2 * r + 0.22, -L / 2 - 0.5); return noInk(g); };
+  // (no hanging iron ring: under a porch it read as a dark hook; the chain ties to the beam's middle)
+  rb.build(g, true); g.userData.top = 2 * r + 0.6; g.userData.ring = V(0, 2 * r + 0.22, -L / 2 - 0.38); return noInk(g); };
 
 // ---- the steam crawler: two crawler tracks, a black boiler along its length, the stack at the front, a canopy over the
 // driver's stand at the back; local +z back, -z front (it travels toward -z); the drawbar ring at the back ----
@@ -233,7 +274,7 @@ export type TownSet = { group: THREE.Group; north: THREE.Group; south: THREE.Gro
 export function buildTown(): TownSet {
   const G = new THREE.Group(), ox = SET.town[0], north = new THREE.Group(), south = new THREE.Group(), pitStuff = new THREE.Group(); G.add(north, south, pitStuff);
   skyCyl(G, "old", "#6a8eb8", ox, 0, 1400, 700, -200);
-  G.add(sheet(ox, -560, 560, -520, 520, 2.5, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true })));
+  G.add(sheet(ox, -560, 560, -520, 520, 1.25, (x, z) => pitY(TOWN_P, x, z), groundMat("hbTownG", { grass: "#7e8a50", dirt: "#9a7e5c", roads: townRoads, pit: true })));
   // houses: rows along the main street both sides, and along the cross streets; north of z 10 is the "north end"
   const rb = new Batch(), rs = new Batch();
   let k = 0;
@@ -266,7 +307,10 @@ export function buildRoad(): RoadSet {
   const G = new THREE.Group(), ox = SET.road[0], rb = new Batch();
   skyCyl(G, "old", "#6a8eb8", ox, 0, 1200, 600, -100);
   G.add(sheet(ox, -500, 500, -500, 500, 4, (x, z) => 0.6 * Math.sin(x * 0.012) * Math.sin(z * 0.01) * Math.min(1, Math.abs(x) / 40), groundMat("hbRoadG", { grass: "#86904e", dirt: "#9e8462",
-    roads: `{ float ax = abs(p.x - ${ox.toFixed(1)}); road = 1.0 - smoothstep(3.8, 5.6, ax + 0.9 * (hbN(p * 0.4) - 0.5)); }` })));
+    roads: `{ float ax = abs(p.x - ${ox.toFixed(1)}); road = 1.0 - smoothstep(3.8, 5.6, ax + 0.9 * (hbN(p * 0.4) - 0.5));
+      // wheel ruts and hoof-trodden middle: darker worn strips along the road (they run toward the distance)
+      float rut = (1.0 - smoothstep(0.15, 0.45, abs(ax - 1.7 + 0.15 * sin(p.y * 0.05)))) * 0.22 + (1.0 - smoothstep(0.2, 0.9, ax)) * 0.08;
+      hbRut = rut * road * (0.7 + 0.6 * hbN(p * vec2(0.6, 0.08))); }` })));
   // telegraph poles along the road's west side, every 35 m, their crossarms
   for (let z = -480; z < 480; z += 35) { rb.add(B(ox + 9 - 0.12, 0, z - 0.12, ox + 9 + 0.12, 8.5, z + 0.12), M("hbPole", "#5a4632")); rb.add(B(ox + 9 - 1.1, 7.8, z - 0.08, ox + 9 + 1.1, 7.98, z + 0.08), M("hbPole", "#5a4632")); }
   // a split-rail fence along the east side
@@ -322,7 +366,7 @@ export function buildToday(): TodaySet {
   for (let x = -13.5; x <= 13.6; x += 1.5) rb.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
   for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
   // haul trucks far down on the pit floor (yellow, big tyres)
-  for (const [x, z, yaw] of [[-60, 40, 0.4], [70, 90, -1.0], [172, -110, 0.3]] as [number, number, number][]) { const y = pitY(P, x, z), m = new THREE.Matrix4().makeRotationY(yaw).setPosition(ox + x, y, z);
+  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [180, -55, 0.9, 2.6]] as [number, number, number, number][]) { const y = pitY(P, x, z) - 0.3, m = new THREE.Matrix4().makeRotationY(yaw).scale(new THREE.Vector3(sc, sc, sc)).setPosition(ox + x, y, z);
     const t = new Batch(); t.add(B(-2.4, 1.6, -5, 2.4, 3.2, 3), M("hbHaul", "#e0b02a")); t.add(B(-2.4, 3.2, -5, 2.4, 5.0, -1), M("hbHaulBox", "#c89a22")); t.add(B(-2.2, 3.2, 1.0, 2.2, 5.2, 3.0), M("hbHaulCab", "#e0b02a"));
     for (const sx of [-1, 1]) for (const sz of [-3.6, 1.8]) { const w = new THREE.CylinderGeometry(1.6, 1.6, 1.2, 16); w.rotateZ(Math.PI / 2); w.translate(sx * 2.2, 1.6, sz); t.add(w, M("hbTyre", "#2a2a2c")); }
     const g = new THREE.Group(); t.build(g, true); g.applyMatrix4(m); G.add(g); }

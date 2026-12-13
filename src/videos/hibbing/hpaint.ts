@@ -71,17 +71,26 @@ export const hotelTex = (wm: number, hm: number) => { const PX = 40, W = Math.ro
 
 /** the face of a building sawn in two: the floors' joists, plaster walls of the rooms, a staircase, wallpaper strips */
 export const cutTex = (wm: number, hm: number) => { const PX = 48, W = Math.round(wm * PX), H = Math.round(hm * PX);
-  return ctex("hbCut" + wm + "_" + hm, W, H, (g, r) => {
-    g.fillStyle = "#e4d6bc"; g.fillRect(0, 0, W, H);
-    const floors = Math.max(1, Math.round(hm / 3.2)), fh = H / floors;
-    const papers = ["#c8b48a", "#b8c4a2", "#d4b8a0", "#a8b8c4", "#d8c890"];
-    for (let f = 0; f < floors; f++) { const y0 = f * fh; let x = 0, k = f * 3;
-      while (x < W) { const w = (2.8 + r() * 2.2) * PX; g.fillStyle = papers[k++ % papers.length]; g.fillRect(x + 6, y0 + 10, Math.min(w, W - x) - 12, fh - 26);
-        g.fillStyle = "rgba(255,255,255,0.18)"; for (let s = x + 14; s < x + w - 12; s += 18) g.fillRect(s, y0 + 12, 6, fh - 30);
-        g.fillStyle = "#6a4a30"; g.fillRect(x, y0, 9, fh); x += w; }
-      // the floor's joists and boards: a thick brown band
-      g.fillStyle = "#6a4a2e"; g.fillRect(0, y0 + fh - 18, W, 18); g.fillStyle = "#8a6440"; for (let s = 0; s < W; s += 24) g.fillRect(s, y0 + fh - 18, 12, 18); }
-    g.fillStyle = "#5a3a22"; g.fillRect(0, 0, W, 10);
+  return ctex("hbCut2" + wm + "_" + hm, W, H, (g, r) => {
+    // the sawn end of a building: its rooms open to the air, floor by floor (wallpaper, a door to the next room, a picture,
+    // a hanging lamp), thick sawn floors between them, the raw stud ends at both edges
+    g.fillStyle = "#c8b08a"; g.fillRect(0, 0, W, H);
+    const floors = Math.max(1, Math.round(hm / 3.2)), fh = H / floors, slab = 0.36 * PX;
+    const papers = ["#c4a878", "#a8a880", "#c09a7a", "#a0a4a0"];
+    for (let f = 0; f < floors; f++) { const y0 = f * fh; let x = 0.2 * PX, k = f * 2;
+      while (x < W - 0.3 * PX) { const w = Math.min((3.6 + r() * 1.6) * PX, W - 0.2 * PX - x), col = papers[k++ % papers.length];
+        const gr = g.createLinearGradient(0, y0, 0, y0 + fh - slab); gr.addColorStop(0, col); gr.addColorStop(1, "#7a6248"); g.fillStyle = gr; g.fillRect(x, y0 + slab * 0.5, w, fh - slab * 1.5);
+        // a door to the next room: a darker wallpaper opening in a brown frame
+        const dx = x + w * (0.25 + 0.5 * r()); g.fillStyle = "#5a3e26"; g.fillRect(dx - 0.5 * PX, y0 + fh - slab - 2.1 * PX, 1.0 * PX, 2.1 * PX); g.fillStyle = "#8a6a4a"; g.fillRect(dx - 0.4 * PX, y0 + fh - slab - 2.0 * PX, 0.8 * PX, 2.0 * PX);
+        // a framed picture and a hanging lamp
+        const px = x + (dx - x > w / 2 ? 0.3 : 0.62) * w; g.fillStyle = "#4a3020"; g.fillRect(px - 0.35 * PX, y0 + 0.9 * PX, 0.7 * PX, 0.55 * PX); g.fillStyle = "#d8c8a0"; g.fillRect(px - 0.27 * PX, y0 + 0.97 * PX, 0.54 * PX, 0.41 * PX);
+        g.fillStyle = "#2a2a2a"; g.fillRect(x + w / 2 - 2, y0 + slab * 0.5, 4, 0.5 * PX); g.fillStyle = "#f2e2a0"; g.beginPath(); g.arc(x + w / 2, y0 + slab * 0.5 + 0.6 * PX, 0.14 * PX, 0, 7); g.fill();
+        // the floor boards along the bottom of the room
+        g.fillStyle = "#9a7650"; g.fillRect(x, y0 + fh - slab - 0.25 * PX, w, 0.25 * PX);
+        x += w + 0.2 * PX; g.fillStyle = "#e0cca4"; g.fillRect(x - 0.2 * PX, y0, 0.2 * PX, fh); }
+      // the sawn floor: joists and boards, light sawn wood with dark joist ends
+      g.fillStyle = "#d8bc8a"; g.fillRect(0, y0 + fh - slab, W, slab); g.fillStyle = "#8a6440"; for (let s = 10; s < W; s += 30) g.fillRect(s, y0 + fh - slab + 6, 14, slab - 12); }
+    g.fillStyle = "#d8bc8a"; g.fillRect(0, 0, W, slab * 0.5); g.fillStyle = "#e0cca4"; g.fillRect(0, 0, 0.2 * PX, H); g.fillRect(W - 0.2 * PX, 0, 0.2 * PX, H);
   }); };
 
 /** crawler tread: dark steel plates with raised grousers */
@@ -117,4 +126,15 @@ export const bookTex = () => ctex("hbBook", 512, 360, (g) => {
   g.fillStyle = "#5a2a22"; g.fillRect(0, 0, 512, 360);
   for (const x0 of [16, 262]) { g.fillStyle = "#f2ead6"; g.fillRect(x0, 14, 234, 332); g.fillStyle = "#6a5a4a"; for (let y = 50; y < 320; y += 22) g.fillRect(x0 + 22, y, 190 - ((y * 7) % 40), 5); }
   g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(250, 14, 12, 332);
+});
+
+/** the room seen through a window from outside: warm wallpaper lit by a lamp, a framed picture, a dark door frame at one side
+ *  (never a flat dark hole) */
+export const roomInTex = () => ctex("hbRoomIn", 512, 512, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#8a6a48"); gr.addColorStop(0.5, "#b8946a"); gr.addColorStop(1, "#9a7a56"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "rgba(255,240,210,0.12)"; for (let x = 0; x < 512; x += 36) g.fillRect(x, 0, 14, 512);
+  const rg = g.createRadialGradient(380, 180, 10, 380, 180, 260); rg.addColorStop(0, "rgba(255,226,160,0.55)"); rg.addColorStop(1, "rgba(255,226,160,0)"); g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#5a3a22"; g.fillRect(60, 120, 120, 92); g.fillStyle = "#c8b890"; g.fillRect(72, 132, 96, 68); g.fillStyle = "#7a8a6a"; g.beginPath(); g.moveTo(72, 200); g.lineTo(110, 160); g.lineTo(140, 185); g.lineTo(168, 150); g.lineTo(168, 200); g.fill();
+  g.fillStyle = "#4a3020"; g.fillRect(430, 60, 82, 452); g.fillStyle = "#6a4a30"; g.fillRect(446, 80, 66, 432);
+  g.fillStyle = "#6a4a2e"; g.fillRect(0, 440, 512, 72); void r;
 });

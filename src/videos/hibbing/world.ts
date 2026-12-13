@@ -14,7 +14,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
 import { V3, FPS, SUN, groundY, SetKey } from "./place";
-import { buildTown, buildRoad, buildSouth, buildToday, buildRoom, houseGroup, cutPiece, cribbing, crawler, tractor, HOUSES, TownSet, RoadSet, SouthSet, TodaySet, RoomSet, RoomKind } from "./hsets";
+import { buildTown, buildRoad, buildSouth, buildToday, buildRoom, houseGroup, cutPiece, cribbing, crawler, tractor, ruinGroup, winBox, HOUSES, TownSet, RoadSet, SouthSet, TodaySet, RoomSet, RoomKind } from "./hsets";
 import { signTex } from "./cpaint";
 import { bookTex } from "./hpaint";
 import { ctex } from "../bridge/paint";
@@ -33,11 +33,12 @@ const OLD: LightPreset = { ...D, fogNear: 260, fogFar: 1600, lit: [1.28, 1.22, 1
 const LP: Record<Light, LightPreset> = {
   town: OLD, road: OLD, south: OLD,
   today: { ...D, fogNear: 300, fogFar: 1800, lit: [1.34, 1.28, 1.16], shade: [0.54, 0.52, 0.56], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.3, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#8a8478", fog: "#d8dce0" },
+  canyon: { ...D, fogNear: 40, fogFar: 1100, lit: [1.34, 1.28, 1.16], shade: [0.54, 0.52, 0.56], lift: [0.065, 0.065, 0.075], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.72, sunI: 2.3, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#8a8478", fog: "#c8d2dc" },
   office: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), hall: ROOMP("#e0d8c4", [1.12, 1.08, 1.0]), archive: ROOMP("#d8c8a8", [1.1, 1.04, 0.95]),
 };
 const LK: WorldLook = LOOK.day;
-const BG: Record<Light, string> = { town: "#dcdcd4", road: "#dcdcd4", south: "#dcdcd4", today: "#d8dce0", office: "#2a2420", hall: "#2a2420", archive: "#2a2420" };
-const SETOF: Record<Light, SetKey> = { town: "town", road: "road", south: "south", today: "today", office: "room", hall: "room", archive: "room" };
+const BG: Record<Light, string> = { town: "#dcdcd4", road: "#dcdcd4", south: "#dcdcd4", today: "#d8dce0", canyon: "#c8d2dc", office: "#2a2420", hall: "#2a2420", archive: "#2a2420" };
+const SETOF: Record<Light, SetKey> = { town: "town", road: "road", south: "south", today: "today", canyon: "today", office: "room", hall: "room", archive: "room" };
 const LAMPLIT = (l: Light) => SETOF[l] === "room";
 
 // ---------------- cast ----------------
@@ -66,8 +67,9 @@ export const OUT: Record<string, Who> = {
   teamster: who({ jacket: "#9a3e2a", pants: "#4a4038", boots: "#2a1e18", hat: "broad", cap: "#4a3a2a", hatLevel: true, browUnderBrim: true, skin: "#f0caa4", hair: "#7a5434", moustache: "#7a5434", plaid: "#5a2418", sleeve: "#9a3e2a", buttons: "#9a3e2a", shirt: "#9a3e2a" } as Outfit, 7024, "teamster"),
   engineer: who({ jacket: "#2a2a2e", pants: "#3a3a40", boots: "#141418", hat: "cap", cap: "#5a6a8a", skin: "#e8bc96", hair: "#4a3424", buttons: "#2a2a2e", sleeve: "#2a2a2e", shirt: "#d8d0c0" } as Outfit, 7025, "engineer"),
   farmer: who({ jacket: "#4a5a3a", pants: "#5a5046", boots: "#2a1e18", hat: "broad", cap: "#8a7a5a", hatLevel: true, browUnderBrim: true, skin: "#eec4a0", hair: "#8e8a86", moustache: "#8e8a86", sleeve: "#4a5a3a", buttons: "#4a5a3a", shirt: "#d8d0c0" } as Outfit, 7026, "farmer"),
-  // the historical society's historian today: a teal cardigan, glasses, grey bob
-  historian: who(H({ jacket: "#2e7a7a", pants: "#3a3a44", boots: "#2a2a2e", hat: "hair", hair: "#8e8a86", browCol: "#6a6662", skin: "#f2cca8", glasses: true, buttons: "#2e7a7a", shirt: "#f2eee4" }) as Outfit, 7031, "historian"),
+  // the historical society's historian today: a young woman with red hair up, a teal dress, no glasses (never the grey,
+  // bespectacled council member's look)
+  historian: who(H({ jacket: "#2e7a7a", pants: "#2e7a7a", dress: "#2e7a7a", boots: "#2a2a2e", hat: "hair", hair: "#a8482a", browCol: "#7a3018", skin: "#f2cca8", buttons: "#f2eee4", shirt: "#f2eee4" }) as Outfit, 7031, "historian"),
   // a visitor at the Mine View today: a straw hat and an orange shirt (the tourist look: never the mascot's)
   tourist: who({ jacket: "#e07a2a", pants: "#6a6a5a", boots: "#4a3a2e", hat: "cowboy", cap: "#e8d49a", hatLevel: true, levelBrim: true, browUnderBrim: true, skin: "#eec4a0", hair: "#5a3a24", buttons: "#e07a2a", sleeve: "#e07a2a", shirt: "#e07a2a" } as Outfit, 7032, "tourist"),
   man: who({ jacket: "#5a5a5a", pants: "#5a5a5a", boots: "#2a1e18", hat: "hair", hair: "#3a2a20" } as Outfit, 999, "man"),
@@ -80,13 +82,25 @@ const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0
 /** papers people hold: a lined notice, the deed, a bundle of banknotes, the history book (open) */
 const noticeTex = () => ctex("hbNotice", 432, 558, (g) => { g.fillStyle = "#f2ead6"; g.fillRect(0, 0, 432, 558); g.fillStyle = "#2a1e16"; g.fillRect(40, 40, 352, 26); for (let y = 110; y < 500; y += 30) g.fillRect(40, y, 300 - ((y * 13) % 70), 8); });
 const moneyTex = () => ctex("hbMoney", 400, 200, (g) => { g.fillStyle = "#5a7a4a"; g.fillRect(0, 0, 400, 200); g.fillStyle = "#cfe0b8"; g.fillRect(14, 14, 372, 172); g.fillStyle = "#3a5a2a"; g.font = "900 130px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("$", 200, 104); g.strokeStyle = "#3a5a2a"; g.lineWidth = 8; g.strokeRect(30, 30, 340, 140); });
-/** a baby swaddled in a cream blanket, the small face at the top end (seen from the front, held across the chest) */
-const babyTex = () => ctex("hbBaby", 460, 300, (g) => { g.clearRect(0, 0, 460, 300); g.fillStyle = "#f2ead6"; g.strokeStyle = "#120c16"; g.lineWidth = 10;
-  g.beginPath(); g.ellipse(230, 160, 200, 112, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.strokeStyle = "#c8b898"; g.lineWidth = 6; for (const x of [150, 230, 310]) { g.beginPath(); g.moveTo(x - 30, 70); g.quadraticCurveTo(x + 20, 160, x - 30, 250); g.stroke(); }
-  g.fillStyle = "#f2cca8"; g.strokeStyle = "#120c16"; g.lineWidth = 8; g.beginPath(); g.arc(110, 150, 62, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.fillStyle = "#120c16"; g.beginPath(); g.arc(90, 140, 6, 0, 7); g.arc(130, 140, 6, 0, 7); g.fill(); g.lineWidth = 5; g.beginPath(); g.arc(110, 162, 14, 0.2, Math.PI - 0.2); g.stroke(); });
-export const CARD_SIZE: Record<CardKind, [number, number]> = { notice: [0.216, 0.279], deed: [0.216, 0.279], money: [0.2, 0.1], book: [0.36, 0.25], baby: [0.46, 0.3] };
+/** a baby swaddled in a pale blue blanket: a white fold framing a round face (sleeping eyes, rosy cheeks), seen from the front
+ *  held across the chest (no ribbing lines: those read as a grub) */
+const babyTex = () => ctex("hbBaby2", 460, 300, (g) => { g.clearRect(0, 0, 460, 300); g.strokeStyle = "#120c16"; g.lineWidth = 10;
+  g.fillStyle = "#8ab4dc"; g.beginPath(); g.ellipse(250, 160, 196, 110, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.strokeStyle = "#6a94bc"; g.lineWidth = 7; g.beginPath(); g.moveTo(230, 62); g.quadraticCurveTo(300, 150, 420, 170); g.stroke();
+  g.fillStyle = "#f4f0e8"; g.strokeStyle = "#120c16"; g.lineWidth = 8; g.beginPath(); g.arc(128, 152, 86, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "#f2cca8"; g.beginPath(); g.arc(128, 156, 60, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "rgba(230,120,110,0.45)"; g.beginPath(); g.arc(100, 172, 12, 0, 7); g.arc(156, 172, 12, 0, 7); g.fill();
+  g.strokeStyle = "#120c16"; g.lineWidth = 6; g.beginPath(); g.arc(108, 150, 10, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); g.beginPath(); g.arc(148, 150, 10, Math.PI * 0.15, Math.PI * 0.85); g.stroke();
+  g.lineWidth = 5; g.beginPath(); g.arc(128, 180, 9, 0.25, Math.PI - 0.25); g.stroke(); });
+/** a lump of iron ore: a rough rust-red rock with dark facets and an ink outline (held up in both hands) */
+const oreTex = () => ctex("hbOreLump", 400, 300, (g) => { g.clearRect(0, 0, 400, 300);
+  const pts = [[40, 170], [70, 90], [140, 50], [230, 44], [310, 70], [360, 130], [356, 210], [300, 262], [190, 270], [90, 250]];
+  g.fillStyle = "#9a3e24"; g.strokeStyle = "#120c16"; g.lineWidth = 12; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
+  g.fillStyle = "#c25a32"; g.beginPath(); g.moveTo(140, 50); g.lineTo(230, 44); g.lineTo(250, 130); g.lineTo(150, 140); g.lineTo(70, 90); g.closePath(); g.fill();
+  g.fillStyle = "#6a2a1a"; g.beginPath(); g.moveTo(250, 130); g.lineTo(360, 130); g.lineTo(356, 210); g.lineTo(300, 262); g.lineTo(230, 200); g.closePath(); g.fill();
+  g.fillStyle = "#8a8078"; for (const [x, y, r2] of [[120, 190, 10], [200, 220, 7], [290, 170, 8], [180, 100, 6]]) { g.beginPath(); g.arc(x, y, r2, 0, 7); g.fill(); }
+  g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.stroke(); });
+export const CARD_SIZE: Record<CardKind, [number, number]> = { notice: [0.216, 0.279], deed: [0.216, 0.279], money: [0.2, 0.1], book: [0.36, 0.25], baby: [0.46, 0.3], ore: [0.3, 0.225] };
 class CardPool {
   list: THREE.Mesh[] = [];
   constructor(root: THREE.Object3D, tex: THREE.Texture, n: number, w: number, h: number, layer: number) {
@@ -113,7 +127,8 @@ export class HbWorld {
   private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh;
   /** movable houses: a pool per house spec (each shot uses at most two of one kind) */
   private houses: THREE.Group[][] = []; private cribs: THREE.Group[] = []; private pieces: THREE.Group[] = [];
-  private crawler = crawler(); private tractor = tractor(); private horses: Horse[] = []; private chains: THREE.Mesh[] = []; private reins: THREE.Mesh[] = [];
+  private crawlers = [crawler(), crawler()]; private tractors = [tractor(), tractor(), tractor()]; private get crawler() { return this.crawlers[0]; } private get tractor() { return this.tractors[0]; }
+  private bars: THREE.Mesh[] = []; private wins: THREE.Group[] = []; private ruins: THREE.Group[] = []; private horses: Horse[] = []; private chains: THREE.Mesh[] = []; private reins: THREE.Mesh[] = [];
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -129,19 +144,21 @@ export class HbWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.town = buildTown(); this.road = buildRoad(); this.south = buildSouth(); this.today = buildToday(); this.room = buildRoom();
     R.add(this.town.group, this.road.group, this.south.group, this.today.group, this.room.group);
-    for (const s of HOUSES) { const list: THREE.Group[] = []; for (let k = 0; k < 2; k++) { const g = houseGroup(s, true); g.visible = false; R.add(g); list.push(g); } this.houses.push(list); }
-    for (let k = 0; k < 12; k++) { const c = cribbing(10.4, 10.2); c.visible = false; R.add(c); this.cribs.push(c); }
+    for (const s of HOUSES) { const list: THREE.Group[] = []; for (let k = 0; k < 3; k++) { const g = houseGroup(s, true); g.visible = false; R.add(g); list.push(g); } this.houses.push(list); }
+    for (let k = 0; k < 16; k++) { const c = cribbing(10.4, 10.2); c.visible = false; R.add(c); this.cribs.push(c); }
     for (const side of [1, -1] as const) { const g = cutPiece(9, 12, 9.2, "#e8dcc0", "#4a5a6a", "#3a3434", side); g.visible = false; R.add(g); this.pieces.push(g); }
-    this.crawler.visible = false; this.tractor.visible = false; R.add(this.crawler, this.tractor);
+    for (const o of [...this.crawlers, ...this.tractors]) { o.visible = false; R.add(o); }
+    { const im = lam("hbBar", () => ({ color: "#2e2e32" })); for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), im); m.visible = false; m.layers.set(NOINK); R.add(m); this.bars.push(m); } }
+    for (let i = 0; i < 12; i++) { const g = ruinGroup(i); g.visible = false; R.add(g); this.ruins.push(g); }
     const coats = [COATS.bay, COATS.darkbay, COATS.chestnut, COATS.grey];
     coats.forEach((c, i) => { const h = new Horse(c, 0, "hb" + i, "#5a3a26"); h.rider(false, false); h.g.visible = false; R.add(h.g); this.horses.push(h);
       const tack = lam("hbTack", () => ({ color: "#2a1c14" })), t = new THREE.TorusGeometry(0.27, 0.06, 8, 20);
       t.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), V(Math.sin(0.62), Math.cos(0.62), 0))); t.scale(1, 1, 0.85);
       const col = new THREE.Mesh(t, tack); col.position.set(0.74, 0.22, 0); h.body.add(col); });
-    { const cm = lam("hbChain", () => ({ color: "#3a3a3e" })); for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6), cm); m.visible = false; m.layers.set(NOINK); R.add(m); this.chains.push(m); } }
+    { const cm = lam("hbChain", () => ({ color: "#3a3a3e" })); for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6), cm); m.visible = false; m.layers.set(NOINK); R.add(m); this.chains.push(m); } }
     { const rm = lam("hbRein", () => ({ color: "#2a1c14" })); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 5), rm); m.visible = false; m.layers.set(NOINK); R.add(m); this.reins.push(m); } }
     { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2); m.visible = false; m.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
-    const tx: Record<CardKind, () => THREE.Texture> = { notice: noticeTex, deed: noticeTex, money: moneyTex, book: bookTex, baby: babyTex };
+    const tx: Record<CardKind, () => THREE.Texture> = { notice: noticeTex, deed: noticeTex, money: moneyTex, book: bookTex, baby: babyTex, ore: oreTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
     this.roomSign = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" })); this.roomSign.rotation.y = Math.PI; this.roomSign.layers.set(NOINK); this.roomSign.visible = false; R.add(this.roomSign);
   }
@@ -158,14 +175,15 @@ export class HbWorld {
     for (const l of this.houses) for (const g of l) g.visible = false;
     this.cribs.forEach((c) => (c.visible = false)); this.pieces.forEach((c) => (c.visible = false));
     this.chains.forEach((m) => (m.visible = false)); this.reins.forEach((m) => (m.visible = false)); this.horses.forEach((h) => (h.g.visible = false));
-    const used: number[] = HOUSES.map(() => 0); let ci = 0, chi = 0;
+    for (const o of [...this.crawlers, ...this.tractors]) o.visible = false;
+    const used: number[] = HOUSES.map(() => 0); let ci = 0, chi = 0, cwi = 0, tri = 0, hsi = 0;
     for (const q of st.houses ?? []) { const g = this.houses[q.kind][used[q.kind]++]; if (!g) continue; const yaw = q.yaw ?? 0;
       let top = 0, ring: THREE.Vector3 | null = null;
       if (q.logs !== false) { const c = this.cribs[ci++]; place(c, { p: q.p, yaw }); top = c.userData.top as number; ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); this.shown.push([q.crop ? "~crib" : `${q.name ?? "the house"}'s timbers`, c]); }
       place(g, { p: [q.p[0], q.p[1] + top, q.p[2]], yaw }); this.shown.push([q.crop ? "~house" : q.name ?? "the house", g]);
-      if (q.pull && ring) { const from = q.pull === "crawler" ? this.crawler : q.pull === "tractor" ? this.tractor : null;
+      if (q.pull && ring) { const from = q.pull === "crawler" ? this.crawlers[cwi++] : q.pull === "tractor" ? this.tractors[tri++] : null;
         if (from) { place(from, { p: q.pullAt!, yaw }); this.shown.push([q.pullCrop ? "~puller" : `the ${q.pull}`, from]); const a = (from.userData.ring as THREE.Vector3).clone().applyMatrix4(from.matrixWorld); rod(this.chains[chi++], a, ring); }
-        if (q.pull === "horses") { const hp = q.pullAt!, fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw), ph = q.phase ?? 0;
+        if (q.pull === "horses" && hsi++ === 0) { const hp = q.pullAt!, fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw), ph = q.phase ?? 0;
           // two pairs, one ahead of the other; each pair's traces run back to an evener bar tied at the ring
           this.horses.forEach((h, i) => { const pair = Math.floor(i / 2), side = i % 2 ? 1 : -1, x = hp[0] + fx * pair * 3.2 + rx * side * 0.62, z = hp[2] + fz * pair * 3.2 + rz * side * 0.62;
             h.g.visible = true; h.g.position.set(x, groundY(SETOF[st.light], x, z), z); h.g.rotation.set(0, yaw + Math.PI / 2, 0); h.pose({ gait: q.moving ? "walk" : "stand", phase: (ph + i * 0.23) % 1, head: q.moving ? 0 : 0.1 }); h.g.updateMatrixWorld(true);
@@ -175,9 +193,9 @@ export class HbWorld {
           if (q.reins) for (let k = 0; k < 2; k++) { const h = this.horses[k], bit = h.bit.getWorldPosition(new THREE.Vector3()); rod(this.reins[k], bit, V(...q.reins)); } } } }
     { const q = st.pieces; if (q) q.forEach((pp, i) => { const g = this.pieces[i]; const c = this.cribs[ci++]; if (!g || !c) return; place(c, { p: pp.p, yaw: pp.yaw ?? 0 }); place(g, { p: [pp.p[0], pp.p[1] + (c.userData.top as number), pp.p[2]], yaw: pp.yaw ?? 0 });
       this.shown.push([pp.crop ? "~piece" : `piece ${i + 1}`, g], [pp.crop ? "~crib" : `piece ${i + 1}'s timbers`, c]);
-      if (pp.pull === "crawler" && pp.pullAt) { place(this.crawler, { p: pp.pullAt, yaw: pp.yaw ?? 0 }); this.shown.push(["the crawler", this.crawler]);
-        const a = (this.crawler.userData.ring as THREE.Vector3).clone().applyMatrix4(this.crawler.matrixWorld), ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); rod(this.chains[chi++], a, ring); } }); }
-    for (const [k, o] of [["tractor", this.tractor], ["crawler", this.crawler]] as const) { const q = st[k]; if (!q) continue; place(o, q); this.shown.push([q.crop ? "~" + k : `the ${k}`, o]); }
+      if (pp.pull === "crawler" && pp.pullAt) { const cw = this.crawlers[cwi++]; place(cw, { p: pp.pullAt, yaw: pp.yaw ?? 0 }); this.shown.push(["the crawler", cw]);
+        const a = (cw.userData.ring as THREE.Vector3).clone().applyMatrix4(cw.matrixWorld), ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); rod(this.chains[chi++], a, ring); } }); }
+    for (const [k, o] of [["tractor", this.tractors[tri]], ["crawler", this.crawlers[cwi]]] as const) { const q = st[k]; if (!q || !o) continue; place(o, q); this.shown.push([q.crop ? "~" + k : `the ${k}`, o]); }
   }
 
   /** pose the world for shot `id` (spec st) at frame f */
@@ -211,6 +229,12 @@ export class HbWorld {
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     this.poseMovers(st);
+    this.bars.forEach((m, i) => { const q = st.bars?.[i]; m.visible = !!q; if (q) rod(m, V(...q[0]), V(...q[1])); });
+    this.ruins.forEach((g, i) => { const q = st.ruins?.[i]; place(g, q ? { p: q, yaw: (i % 3) * 0.04 } : undefined); });
+    while (this.wins.length < (st.wins?.length ?? 0)) { const g = new THREE.Group(); g.visible = false; this.root.add(g); this.wins.push(g); }
+    this.wins.forEach((g, i) => { const q = st.wins?.[i]; g.visible = !!q; if (!q) return; const key = `${q.w}|${q.h}|${q.apron}|${q.wall}`;
+      if (g.userData.key !== key) { g.clear(); g.add(winBox(q.w, q.h, q.apron, q.wall, q.trim)); g.userData.key = key; }
+      g.position.set(...q.p); g.rotation.set(0, q.yaw ?? 0, 0); });
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
     { const used: Record<string, number> = {};

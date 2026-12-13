@@ -21,21 +21,32 @@ export const BENCH = { h: 12, w: 15, wall: 4, n: 7, floor: 60 };
 export type Plateau = { hx: number; hz: number };
 export const TOWN_P: Plateau = { hx: 72, hz: 70 };
 /** today the town is gone: only a narrow tongue of the old ground's south end is left, the Mine View on its tip */
-export const TODAY_P: Plateau = { hx: 42, hz: -150 };
+export const TODAY_P: Plateau = { hx: 42, hz: -153.5 };
 const sm = (e0: number, e1: number, x: number) => { const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return u * u * (3 - 2 * u); };
 /** how far a point is outside the plateau (metres; <= 0 on it), measured on its east, north and west sides */
 export const outside = (P: Plateau, x: number, z: number) => Math.max(Math.abs(x) - P.hx, z - P.hz);
-/** the ground height at a set-local point (the steps' walls are steep slopes, their tops nearly flat, a gentle wobble) */
+/** smooth wobble (0..1) from a few sines, deterministic: the pit's rim and benches wander instead of running ruler-straight */
+const wob = (x: number, z: number) => 0.5 + 0.22 * Math.sin(x * 0.031 + z * 0.017) + 0.16 * Math.sin(z * 0.043 - x * 0.012 + 1.7) + 0.12 * Math.sin((x + z) * 0.071 + 0.4);
+/** the ground height at a set-local point: benches whose edges wander (each bench its own width along the rim), rough rock on
+ *  the cut walls, nearly flat tops with a gentle wobble */
 export const pitY = (P: Plateau, x: number, z: number) => {
-  const d = outside(P, x, z); if (d <= 0) return 0;
+  // the rim wanders up to 7 m outward (never inward: the town's houses stay on solid ground)
+  const d = outside(P, x, z) - 7 * wob(x, z); if (d <= 0) return 0;
   const span = BENCH.n * BENCH.w, far = span + BENCH.floor;
   // down the benches, across the floor, then back up the far side's benches
-  const dd = d < span + BENCH.floor / 2 ? d : Math.max(0, span - (d - far));
+  let dd = d < span + BENCH.floor / 2 ? d : Math.max(0, span - (d - far));
+  // the benches' widths wander along the pit (a bench narrows to a slope in places, widens elsewhere)
+  dd = dd * (0.82 + 0.36 * wob(z * 1.3 + 40, x * 1.3 - 20));
   const k = Math.min(BENCH.n - 1, Math.floor(dd / BENCH.w)), u = dd - k * BENCH.w;
-  let y = -(k * BENCH.h + BENCH.h * sm(0, BENCH.wall, u));
+  // each wall its own height and steepness: the walls take 3-7 m of the bench
+  const wl = BENCH.wall * (0.8 + 0.9 * wob(x * 0.7 + k * 31, z * 0.7 - k * 17));
+  let y = -(k * BENCH.h + BENCH.h * sm(0, wl, u));
   if (dd >= span) y = -BENCH.n * BENCH.h;
   if (d > far + span) y = 0;
-  return y + 0.25 * Math.sin(x * 0.07 + z * 0.05) * sm(0, 6, d);
+  // rough rock: bumps on the walls (where the slope is), a little on the tops
+  const onWall = u < wl ? Math.sin((u / wl) * Math.PI) : 0;
+  const rough = (Math.sin(x * 0.53 + z * 0.29) * Math.sin(z * 0.61 - x * 0.37) + 0.5 * Math.sin(x * 1.3 + z * 1.1)) * (0.25 + 1.4 * onWall);
+  return y + (0.25 * Math.sin(x * 0.07 + z * 0.05) + rough) * sm(0, 6, d);
 };
 export const PIT_DEEP = BENCH.n * BENCH.h;
 

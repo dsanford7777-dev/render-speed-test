@@ -9,7 +9,7 @@ import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
-export type Light = "town" | "road" | "south" | "today" | "office" | "hall" | "archive";
+export type Light = "town" | "road" | "south" | "today" | "canyon" | "office" | "hall" | "archive";
 
 /** the captions' tidy grouping (shared/capgroup.ts) and the phrases it must never split */
 export const CAP_TIDY = { size: 55, width: 690, keep: ["victor power's", "oliver iron mining company's", "north hibbing", "hull-rust mine", "grand canyon | of the north", "steam crawler"] };
@@ -58,7 +58,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   /** in profile: walking (phase) or standing (stand) or seated (sit); mirror = facing -x; carry = hands out to a point */
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
-export type CardKind = "notice" | "deed" | "money" | "book" | "baby";
+export type CardKind = "notice" | "deed" | "money" | "book" | "baby" | "ore";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number; flat?: boolean; wall?: boolean };
 /** a house that moves: one of HOUSES (hsets.ts) on its timbers (logs) at p (the ground under its middle), yaw 0 = front toward
  *  -z (it travels front first); pull = what tows it (standing at pullAt, the wheel pair's middle for horses) */
@@ -83,6 +83,12 @@ export type St3 = {
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
+  /** iron bars (pry levers): from a to b */
+  bars?: [V3, V3][];
+  /** windows with someone inside (hsets winBox): p on the wall's face at the sill's middle, yaw 0 = facing -z */
+  wins?: { p: V3; w: number; h: number; apron: number; wall: string; trim: string; yaw?: number }[];
+  /** cleared lots: an old foundation, a chimney stump and a stack of boards (ground point of each lot's middle) */
+  ruins?: V3[];
 };
 
 // ---------------- helpers ----------------
@@ -99,7 +105,7 @@ const add = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const head = (p: V3, y = 1.5): V3 => add(p, 0, y, 0);
 const PI = Math.PI;
 const camRight = (c: Cam): V3 => { const fx = c.look[0] - c.pos[0], fz = c.look[2] - c.pos[2], l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; };
-export const CARD_W: Record<CardKind, number> = { notice: 0.216, deed: 0.216, money: 0.2, book: 0.36, baby: 0.46 };
+export const CARD_W: Record<CardKind, number> = { notice: 0.216, deed: 0.216, money: 0.2, book: 0.36, baby: 0.46, ore: 0.3 };
 /** a paper held up in front of a standing figure at p: centred at y, 0.22 m toward the camera; both hands on its side edges */
 const held = (c: Cam, p: V3, kind: CardKind, y = 0.95, s = 1): { card: Card; hw: V3[]; grips: V3[] } => {
   const tx = c.pos[0] - p[0], tz = c.pos[2] - p[2], l = Math.hypot(tx, tz) || 1, cp = add(p, (tx / l) * 0.22, y, (tz / l) * 0.22), r = camRight(c), e = (CARD_W[kind] / 2 - 0.002) * s;
@@ -140,43 +146,44 @@ const FAM = { x: 12.48, z: 17, front: 8.18, porch: 5.98, door: 18.6 };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In Minnesota, a mining company told...: on North Hibbing's main street the company's man (grey suit, fedora) shakes the
-  // father's hand in front of the family's house; the mother on the porch behind them, smiling
-  hookA: (s, f) => { const D = Tw(4.3, 0, 17.75), A = Tw(4.25, 0, 18.65), M = Tw(7.0, 0.63, 18.3);
-    const cam = orbit(s, f, Tw(4.4, 0, 18.2), 4.3, -98, -86, 1.5, 1.45, 46, 1.05);
-    const hs = between(D, A, 1.05, cam, 0.12);
+  // father's hand in front of the family's house, their hands meeting at chest height between them; the mother stands on the
+  // porch off to the left, smiling
+  hookA: (s, f) => { const D = Tw(4.3, 0, 17.95), A = Tw(4.25, 0, 18.8), M = Tw(7.2, 0.63, 19.85);
+    const cam = orbit(s, f, Tw(4.4, 0, 18.4), 4.9, -96, -89, 1.5, 1.45, 46, 1.42);
+    const hs = between(D, A, 1.34, cam, 0.12);
     return { light: "town", dof: 0.08, focus: hs, cam,
-      people: [P("dad", D, "beam", -0.45, { heading: -PI / 2, hw: [hs] }), P("agent", A, "smile", 0.45, { heading: -PI / 2, hw: [hs] }), P("mom", M, "smile", -0.2, { heading: -PI / 2, y0: 0.63 })],
+      people: [P("dad", D, "beam", -0.45, { heading: -PI / 2, hw: [hs] }), P("agent", A, "smile", 0.45, { heading: -PI / 2, hw: [hs] })],
       subjects: [["the agent", head(A), 0.25], ["the father", head(D), 0.25], ["the handshake", hs, 0.05]] }; },
-  // ...a whole town it could stay.: the company's man on a porch, his hand up, talking to the townsfolk gathered in the street
-  hookA2: (s, f) => { const A = Tw(5.75, 0.63, -7.6);
-    const crowd: Person3[] = [P("dad", Tw(3.3, 0, -8.35), "smile", 0.5, { heading: -0.5 }), P("mom", Tw(3.5, 0, -6.95), "smile", -0.5, { heading: PI + 0.5 }),
-      P("crew1", Tw(5.0, 0, -8.85), "beam", 0.6, { heading: -0.3 })];
-    const cam = move({ pos: Tw(-2.6, 2.05, -7.9), look: Tw(5.75, 1.45, -7.6), fov: 46 }, { pos: Tw(-2.2, 2.0, -7.6), look: Tw(5.75, 1.45, -7.6), fov: 46 }, f, s.a, s.b);
-    return { light: "town", dof: 0.05, focus: head(A), cam,
-      people: [P("agent", A, "talk", 0, { heading: -PI / 2, wave: 0.6, y0: 0.63 }), ...crowd],
-      subjects: [["the agent", head(A), 0.25], ["the father", head(Tw(3.3, 0, -8.35)), 0.25]] }; },
-  // Several years later, that town was rolling down the road.: a house on its timbers rolls toward us down the dirt road behind a
-  // team of four horses, the teamster walking beside the leaders; the camera backs away in front of them
-  hookB: (s, f) => { const u = u01(s, f), zH = 30 - 3.2 * u, hp = Rd(0, 0, zH);
-    const T = Rd(-1.95, 0, zH - 11.3);
-    const cam = full({ pos: Rd(-4.6 + 0.6 * u, 2.4, zH - 21.5 + 0.8 * u), look: Rd(-0.9, 1.2, zH - 6.0), fov: 46 });
-    return { light: "road", dof: 0.03, focus: head(T), cam, shadowR: 40,
-      houses: [{ kind: 3, p: hp, pull: "horses", pullAt: horsesFor(hp), moving: true, phase: f * 0.035, name: "the rolling house" }],
-      people: [P("teamster", T, "firm", 0.3, { heading: PI, march: ph(f, 0.035) })],
-      subjects: [["the teamster", head(T), 0.25], ["the house", add(hp, 0, 4.5, -4), 0.6]] }; },
-  // Hibbing sat on iron ore, and by the 1910s: North Hibbing's main street, frame houses both sides, the street running north to
-  // the rim of the pit; the camera cranes up as a man walks down the street toward us
-  town: (s, f) => { const C1 = Tw(-2.5, 0, -27.2), C2 = Tw(-1.55, 0, -27.0);
-    const cs = (g: number) => move({ pos: Tw(-2.6, 1.9, -35.5), look: Tw(-1.2, 1.0, -20), fov: 46 }, { pos: Tw(-2.4, 2.6, -35.0), look: Tw(-1.2, 1.05, -20), fov: 46 }, g, s.a, s.b), cam = cs(f), c0 = cs(midOf(s.a, s.b));
-    return { light: "town", dof: 0.02, focus: head(C1), cam,
-      fg: [fgAt(c0, "barrel", 3.4, 1.05, 0.3), fgAt(c0, "crate", 3.2, -1.0, 0.2)],
-      people: [P("coun2", C1, "talk", -0.5, { heading: PI - 0.5 }), P("crew2", C2, "beam", 0.5, { heading: PI + 0.5 })],
-      subjects: [["a townsman", head(C1), 0.25], ["the other townsman", head(C2), 0.25]] }; },
-  // the Oliver Iron Mining Company's open pit surrounded it on three sides.: down in the pit by the steam shovel and the ore
-  // train, the camera climbs up out of it and high over the town: the pit's benches round it east, north and west
-  pit: (s, f) => { const k = smooth(u01(s, f)), k2 = smooth(clamp01((u01(s, f) - 0.15) / 0.85));
-    const a = full({ pos: Tw(-70, 9, -14), look: Tw(-100, -22, 20), fov: 48 }), b = full({ pos: Tw(0, 230, -250), look: Tw(0, -40, 50), fov: 50 });
-    const cam: Cam = { pos: L3(a.pos, b.pos, k), look: L3(a.look, b.look, k2), fov: 48, roll: 0 };
+  // ...a whole town it could stay.: from up high, looking south down the main street: the company's man in the middle of the
+  // street, one hand raised as he speaks; the townsfolk round him in profile, turned to him and listening (the mother with a hand
+  // on her heart), a workman behind waving his cap
+  hookA2: (s, f) => { const A = Tw(-0.5, 0, 19.6), Dd = Tw(0.45, 0, 21.0), Mm = Tw(-1.45, 0, 21.0), W = Tw(0.5, 0, 18.3);
+    const cam = move({ pos: Tw(-0.4, 2.5, 25.9), look: Tw(-0.5, 1.05, 19.4), fov: 46 }, { pos: Tw(-0.5, 2.45, 25.6), look: Tw(-0.5, 1.05, 19.4), fov: 46 }, f, s.a, s.b);
+    return { light: "town", dof: 0.04, focus: head(A), cam,
+      people: [P("agent", A, "talk", 0, { heading: 0, wave: 0.7 }),
+        P("dad", Dd, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }),
+        P("mom", Mm, "relief", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(Mm, 0.05, 1.22, 0) } }),
+        P("crew1", W, "beam", -0.4, { heading: 0, wave: 0.9 })],
+      subjects: [["the agent", head(A), 0.25], ["the father", head(Dd), 0.25], ["the mother", head(Mm), 0.25]] }; },
+  // Several years later, that town was rolling down the road.: low at the roadside, a house up on its timbers and log rollers
+  // comes down the dirt road toward us behind a steam crawler, its engineer at the wheel; the camera backs away in front of them
+  hookB: (s, f) => { const u = u01(s, f), zH = 30 - 3.2 * u, hp = Rd(0, 0, zH), cw = crawlerFor(hp), E = add(cw, -0.2, 1.35, 2.1);
+    const cam = full({ pos: Rd(-3.4 + 0.3 * u, 2.3, zH - 25.5 + 0.8 * u), look: Rd(0.2, 2.8, zH - 6.5), fov: 46 });
+    return { light: "road", dof: 0.03, focus: add(cw, 0, 2, 0), cam, shadowR: 40,
+      houses: [{ kind: 3, p: hp, pull: "crawler", pullAt: cw, name: "the rolling house" }],
+      people: [P("engineer", E, "firm", 0.3, { onBoard: true, heading: PI })],
+      subjects: [["the crawler", add(cw, 0, 2, 0), 0.6], ["the house", add(hp, 0, 4.5, -4), 0.6], ["the logs under the house", add(hp, -5.5, 0.17, -4.5), 0.3]] }; },
+  // Hibbing sat on iron ore, and by the 1910s: on North Hibbing's main street a miner holds up a big lump of red iron ore, a
+  // heap of ore dumped beside him, the frame houses behind
+  town: (s, f) => { const C1 = Tw(-1.3, 0, -27.0);
+    const cs = (g: number) => move({ pos: Tw(-2.1, 1.4, -31.4), look: Tw(-1.0, 1.42, -20), fov: 46 }, { pos: Tw(-2.0, 1.45, -31.0), look: Tw(-1.0, 1.45, -20), fov: 46 }, g, s.a, s.b), cam = cs(f);
+    const H = held(cam, C1, "ore", 1.16, 1.7);
+    return { light: "town", dof: 0.02, focus: H.card.p, cam, sun: [0.35, 0.8, -0.5], cards: [H.card], grips: H.grips,
+      people: [P("crew1", C1, "beam", 0, { heading: PI, hw: H.hw })],
+      subjects: [["the miner", head(C1), 0.25], ["the ore", H.card.p, 0.05]] }; },
+  // the Oliver Iron Mining Company's open pit surrounded it on three sides.: high over the south edge of town, looking north:
+  // the town's grid of houses, and round it on east, north and west the pit's rough terraces of red rock stepping down
+  pit: (s, f) => { const cam = move({ pos: Tw(0, 250, -300), look: Tw(0, -40, 25), fov: 50 }, { pos: Tw(0, 238, -280), look: Tw(0, -40, 28), fov: 50 }, f, s.a, s.b);
     return { light: "town", dof: 0, cam, shadowR: 400 }; },
   // In 1912, the company said it had no plans to move the town.: the company's office; the agent, smiling, hands a townsman
   // the company's letter across the desk, the map of the town on the wall behind
@@ -186,148 +193,160 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", dof: 0.08, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
       people: [P("agent", A, "smile", 0.4, { heading: PI, hw: [S2.a] }), P("coun1", C, "relief", -0.5, { heading: -PI * 0.75, hw: [S2.b] })],
       subjects: [["the agent", head(A), 0.25], ["the townsman", head(C), 0.25], ["the letter", S2.card.p, 0.05]] }; },
-  // In 1918, it changed its mind.: at the map on the wall, the agent's hand on the north end; on "it changed its mind" it turns red
-  y1918: (s, f) => { const A = Rm(-0.3, 0, 3.35), mk: V3 = Rm(-1.08, 1.95, 3.87);
-    const cam = orbit(s, f, Rm(-1.25, 0, 3.3), 5.8, -8, 2, 1.5, 1.55, 52, 1.45);
-    return { light: "office", dof: 0.06, focus: mk, cam, mapMarked: f >= G("it changed"),
+  // In 1918, it changed its mind.: close on the agent at the map on the wall, his hand on the north end; on "it changed its mind"
+  // it turns red (the map framed past the right edge on purpose: the red north end and his hand are what matter)
+  y1918: (s, f) => { const A = Rm(-0.5, 0, 3.3), mk: V3 = Rm(-1.15, 1.8, 3.87);
+    const cam = move({ pos: Rm(-0.82, 1.4, -0.4), look: Rm(-0.82, 1.38, 3.9), fov: 44 }, { pos: Rm(-0.84, 1.4, -0.2), look: Rm(-0.84, 1.38, 3.9), fov: 44 }, f, s.a, s.b);
+    return { light: "office", dof: 0.06, focus: mk, cam, mapMarked: f >= G("it changed"), crop: ["the map"],
       people: [P("agent", A, "firm", -0.5, { heading: PI, hw: [mk] })],
-      subjects: [["the agent", head(A), 0.25], ["the map", Rm(BOARD.x, BOARD.y + 0.1, BOARD.z - 0.04), 0.1]],
-      wholes: [["the map", Rm(BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.05), Rm(BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z)]] }; },
-  // The north end of Hibbing had to go.: at the top of main street, where it ends at the pit's rim, the father reads the
-  // company's notice, the mother beside him, both worried
-  north: (s, f) => { const D = Tw(-2.2, 0, 52.5), M = Tw(-1.3, 0, 53.1);
-    const cam = orbit(s, f, Tw(-1.75, 0, 52.9), 5.0, -22, -12, 1.5, 1.6, 46, 1.2);
+      subjects: [["the agent", head(A), 0.25], ["the north end on the map", mk, 0.1]] }; },
+  // The north end of Hibbing had to go.: on their street at the north end, in front of their own house, the father reads the
+  // company's notice, the mother beside him, both worried; the north end's houses run on down the street behind them
+  north: (s, f) => { const D = Tw(3.55, 0, 59.35), M = Tw(4.5, 0, 59.7);
+    const cam = move({ pos: Tw(2.4, 1.5, 63.9), look: Tw(6.4, 1.5, 53.0), fov: 46 }, { pos: Tw(2.5, 1.5, 63.7), look: Tw(6.4, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
     const H = held(cam, D, "notice", 0.98);
-    return { light: "town", dof: 0.06, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
-      people: [P("dad", D, "nervous", 0, { heading: PI, hw: H.hw }), P("mom", M, "nervous", 0.5, { heading: PI })],
+    return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
+      people: [P("dad", D, "nervous", 0, { hw: H.hw }), P("mom", M, "nervous", 0.5)],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the notice", H.card.p, 0.05]] }; },
-  // Mayor Victor Power's village agreed, and the company: the village hall; the mayor (black coat) shakes the agent's hand in
-  // front of the council table, two council members seated at it, smiling
-  mayor: (s, f) => { const Mr = Rm(-0.25, 0, 0.5), A = Rm(0.6, 0, 0.6);
-    const cam = orbit(s, f, Rm(0.15, 0, 0.8), 4.6, -5, 4, 1.5, 1.45, 46, 1.15);
-    const hs = between(Mr, A, 1.05, cam, 0.12);
-    return { light: "hall", dof: 0.07, focus: hs, cam,
-      people: [P("mayor", Mr, "beam", 0.45, { heading: PI, hw: [hs] }), P("agent", A, "smile", -0.45, { heading: PI, hw: [hs] }),
-        P("coun1", Rm(0.17, 0.42, 2.3), "smile", 0, { heading: PI, mode: "sit", seated: true, onBoard: true })],
+  // Mayor Victor Power's village agreed, and the company: the village hall; the mayor (black coat) front and centre under his
+  // name, shaking the hand of the company's man, who stands in profile at the side
+  mayor: (s, f) => { const Mr = Rm(0.2, 0, 0.6), A = Rm(-0.6, 0, 0.55), hs: V3 = Rm(-0.22, 1.12, 0.45);
+    const cam = move({ pos: Rm(-0.2, 1.5, -3.3), look: Rm(-0.22, 1.3, 0.6), fov: 46 }, { pos: Rm(-0.22, 1.5, -3.0), look: Rm(-0.22, 1.3, 0.6), fov: 46 }, f, s.a, s.b);
+    return { light: "hall", dof: 0.05, focus: head(Mr), cam,
+      people: [P("mayor", Mr, "beam", -0.2, { heading: PI, hw: [hs] }), P("agent", A, "smile", 0, { side: { phase: 0, mirror: false, stand: true, carry: hs } })],
       subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the handshake", hs, 0.05]] }; },
-  // paid for a new downtown to the south,: the new downtown: brick blocks with shop windows along a paved street; two townsfolk
-  // on the new sidewalk, pleased; the camera slides along the block
-  downtown: (s, f) => { const M = So(-49.7, 0.15, 6.3), Gl = So(-50.4, 0.15, 6.2);
-    const cam = move({ pos: So(-49.4, 1.55, 1.4), look: So(-50.2, 1.15, 9), fov: 46 }, { pos: So(-49.9, 1.6, 1.2), look: So(-50.4, 1.15, 9), fov: 46 }, f, s.a, s.b);
-    return { light: "south", dof: 0.05, focus: head(M), cam,
-      people: [P("mom", M, "beam", -0.4, { heading: PI, y0: 0.15 }), P("girl", Gl, "beam", 0.4, { heading: PI, y0: 0.15, wave: 0.5 })],
+  // paid for a new downtown to the south,: the new downtown: a row of brick blocks with glass shop windows along the new street;
+  // a mother and her girl on the new sidewalk in front of them, pleased
+  downtown: (s, f) => { const M = So(-49.4, 0.15, 6.2), Gl = So(-50.3, 0.15, 6.0);
+    const cam = move({ pos: So(-46.6, 1.0, 1.0), look: So(-52.2, 2.1, 8.5), fov: 46 }, { pos: So(-46.9, 1.0, 0.9), look: So(-52.4, 2.1, 8.5), fov: 46 }, f, s.a, s.b);
+    return { light: "south", dof: 0.03, focus: head(M), cam,
+      fg: [{ kind: "lamp", p: So(-47.6, 0.15, 5.4) }],
+      people: [P("mom", M, "beam", -0.4, { y0: 0.15 }), P("girl", Gl, "beam", 0.4, { y0: 0.15, wave: 0.5 })],
       subjects: [["the mother", head(M), 0.25], ["the girl", head(Gl, 1.0), 0.2]] }; },
-  // with a grand new hotel.: the new hotel whole across the street, HOTEL over its canopy; the mayor and the agent in front,
-  // looking up at it
-  hotel: (s, f) => { const Mr = So(0.55, 0, -48), A = So(-0.55, 0, -47.8);
-    const cam = move({ pos: So(0.08, 1.72, -53.6), look: So(0.0, 0.95, -20), fov: 50 }, { pos: So(-0.08, 1.8, -52.6), look: So(0.0, 1.05, -20), fov: 50 }, f, s.a, s.b);
+  // with a grand new hotel.: in the street in front of the new hotel, the mayor points up at it, the agent beside him looking up;
+  // HOTEL over the canopy
+  hotel: (s, f) => { const Mr = So(0.9, 0, 1.2), A = So(-0.4, 0, 1.0);
+    const cam = move({ pos: So(0.6, 1.0, -4.6), look: So(0.0, 1.9, 9), fov: 50 }, { pos: So(0.4, 1.05, -4.3), look: So(0.0, 2.0, 9), fov: 50 }, f, s.a, s.b);
     return { light: "south", dof: 0.02, focus: head(Mr), cam,
-      people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15 }), P("agent", A, "smile", 0.3, { heading: PI, headTilt: 0.15 })],
+      people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15, hw: [add(Mr, 0.5, 1.72, 0.1)] }), P("agent", A, "smile", 0.4, { heading: PI, headTilt: 0.2 })],
       subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the HOTEL board", So(0, 5.6, 8.9), 0.3]],
       wholes: [["the HOTEL board", So(-4.5, 5.6 - 0.95, 8.9), So(4.5, 5.6 + 0.95, 8.94)]] }; },
-  // Crews set houses on logs and rolled them south: a house jacked up on its timbers in the street; a workman on one knee pushes a
-  // log in under it, another shoves the beam, the crew boss points
-  crews: (s, f) => { const hp = Tw(0, 0, 41), C1 = Tw(-5.8, 0, 38.6), C2 = Tw(-5.8, 0, 41.0), B = Tw(-7.5, 0, 40.0);
-    const cs = (g: number) => move({ pos: Tw(-10.9, 1.5, 32.2), look: Tw(-6.4, 1.3, 40.3), fov: 46 }, { pos: Tw(-10.65, 1.48, 32.4), look: Tw(-6.35, 1.3, 40.3), fov: 46 }, g, s.a, s.b), cam = cs(f), c0 = cs(midOf(s.a, s.b));
-    const push = (x: number) => ph(f, 0.02, x) < 0.5 ? 0 : 0.04;
-    return { light: "town", dof: 0.05, focus: head(C1), cam,
-      fg: [fgAt(c0, "crate", 3.6, -0.75, 0.25), fgAt(c0, "barrel", 3.9, 0.8, 0.1)],
+  // Crews set houses on logs and rolled them south: low at the side of a house jacked up on its timbers and log rollers; two
+  // workmen heave on long iron pry bars set under the beam, spare logs stacked in front of us
+  crews: (s, f) => { const hp = Tw(0, 0, 45), C1 = Tw(6.7, 0, 42.2), C2 = Tw(6.7, 0, 45.4);
+    const cs = (g: number) => move({ pos: Tw(7.8, 0.8, 36.6), look: Tw(5.0, 0.4, 45), fov: 46 }, { pos: Tw(7.75, 0.8, 36.9), look: Tw(5.0, 0.4, 45), fov: 46 }, g, s.a, s.b), cam = cs(f);
+    const heave = (o: number) => 0.06 * Math.sin(f * 0.18 + o);
+    const h1: V3 = Tw(6.15, 1.02 + heave(0), 42.2), h2: V3 = Tw(6.15, 1.02 + heave(1.5), 45.4);
+    return { light: "town", dof: 0.03, focus: head(C1), cam, sun: [0.2, 0.9, -0.45],
       houses: [{ kind: 0, p: hp, crop: true }],
-      people: [P("crew1", C1, "firm", 0, { side: { phase: 0, mirror: false, stand: true, carry: Tw(-5.24 + push(0), 0.88, 38.6), carry2: Tw(-5.24 + push(0), 0.8, 38.65) } }),
-        P("crew2", C2, "resolve", 0, { side: { phase: 0, mirror: false, stand: true, carry: Tw(-5.24 + push(0.5), 0.88, 41.0), carry2: Tw(-5.24 + push(0.5), 0.8, 41.05) } }),
-        P("boss", B, "talk", 0.5, { heading: PI * 0.85, hw: [add(B, 0.45, 1.5, -0.2)] })],
-      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the crew boss", head(B), 0.25]] }; },
-  // with horses, tractors and a steam crawler.: the move down the road: nearest us the steam crawler towing a house, behind it a
-  // tractor with another, behind that a horse team with a third; the camera slides along the roadside
-  team: (s, f) => { const u = u01(s, f), dz = -2.4 * u, hA = Rd(0, 0, 25.5 + dz), hB = Rd(0, 0, 48 + dz), hC = Rd(0, 0, 71 + dz), cw = crawlerFor(hA);
-    const E = add(cw, -0.2, 1.35, 2.1), tr = tractorFor(hB), Dv = add(tr, 0, 1.27, 1.05);
-    const cam = full({ pos: add(cw, -6.6 + 0.6 * u, 2.3, -9.0 - 0.6 * u), look: add(cw, -0.3, 2.0, 2.5), fov: 46 });
-    return { light: "road", dof: 0.02, focus: E, cam, shadowR: 60,
+      bars: [[add(h1, 0.25, 0.12, 0), Tw(3.6, 0.42, 42.2)], [add(h2, 0.25, 0.12, 0), Tw(3.6, 0.42, 45.4)]],
+      people: [P("crew1", C1, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: h1, carry2: add(h1, 0.2, -0.08, 0) } }),
+        P("crew2", C2, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: h2, carry2: add(h2, 0.2, -0.08, 0) } })],
+      subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", Tw(5.6, 0.17, 43.5), 0.2]] }; },
+  // with horses, tractors and a steam crawler.: the camera runs fast up the roadside past the convoy, each puller as it is
+  // named: a horse team towing a house, a tractor towing another, then the steam crawler at the head with its engineer
+  team: (s, f) => { const hA = Rd(0, 0, 25.5), hB = Rd(0, 0, 48), hC = Rd(0, 0, 71), cw = crawlerFor(hA), E = add(cw, -0.2, 1.35, 2.1), tr = tractorFor(hB), Dv = add(tr, 0, 1.27, 1.05);
+    const fT = G("tractors"), fC = G("and a steam");
+    const K: [number, Shot][] = [[s.a, { pos: Rd(-8.0, 2.3, 59.5), look: Rd(0, 1.3, 64.0) }], [fT + 2, { pos: Rd(-8.0, 2.3, 31), look: Rd(0, 1.3, 41) }],
+      [fC + 8, { pos: Rd(-8.0, 2.7, 3.5), look: Rd(0.2, 1.9, 15.5) }], [s.b, { pos: Rd(-7.6, 2.75, 4.2), look: Rd(0.2, 1.9, 15.5) }]];
+    let k = 0; while (k < K.length - 2 && f >= K[k + 1][0]) k++;
+    const cam = move(K[k][1], K[k + 1][1], f, K[k][0], K[k + 1][0]);
+    const ph2 = f * 0.035;
+    return { light: "road", dof: 0.02, sun: [0.15, 0.95, -0.3], focus: f < fT ? add(hC, 0, 1.5, -8) : f < fC ? Dv : E, cam, shadowR: 60,
       houses: [{ kind: 5, p: hA, pull: "crawler", pullAt: cw, crop: true }, { kind: 2, p: hB, pull: "tractor", pullAt: tr, crop: true, pullCrop: true },
-        { kind: 4, p: hC, pull: "horses", pullAt: horsesFor(hC), moving: true, phase: f * 0.035, crop: true, pullCrop: true }],
-      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true, extra: true })],
-      subjects: [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5]] }; },
-  // About 200 buildings made the trip.: from high over the road, the line of houses rolling south between the fields
-  trip: (s, f) => { const u = u01(s, f), dz = -2.4 * u, hA = Rd(0, 0, 8 + dz), hB = Rd(0, 0, 34 + dz), hC = Rd(0, 0, 60 + dz);
-    const cam = move({ pos: Rd(-8, 52, -24), look: Rd(0, 0, 22), fov: 50 }, { pos: Rd(-5, 58, -20), look: Rd(0, 0, 24), fov: 50 }, f, s.a, s.b);
-    return { light: "road", dof: 0, cam, shadowR: 120,
-      houses: [{ kind: 1, p: hA, pull: "crawler", pullAt: crawlerFor(hA), name: "house A" }, { kind: 0, p: hB, pull: "tractor", pullAt: tractorFor(hB), name: "house B" },
-        { kind: 3, p: hC, pull: "horses", pullAt: horsesFor(hC), moving: true, phase: f * 0.035, name: "house C" }] }; },
-  // The biggest were cut into two or three pieces and moved separately.: a big three-storey building sawn in two, its rooms open on
-  // the cut face; the crawler tows the first piece away down the road, the second waits on its timbers
-  cut: (s, f) => { const u = u01(s, f), p1 = Rd(-5.6, 0, 26 - 0.8 * u), B = Rd(0.6, 0, 24.2), face = add(p1, 4.55, 4.6, 0);
-    const cam = orbit(s, f, Rd(-1.6, 0, 25), 27, 48, 40, 2.2, 3.0, 46, 5.2);
-    return { light: "road", dof: 0.02, focus: face, cam, shadowR: 60,
-      pieces: [{ p: p1 }, { p: Rd(13.5, 0, 46), crop: true }],
-      people: [P("boss", B, "talk", 0.3, { heading: -PI / 2, hw: [add(B, -0.5, 1.7, 0.3)] })],
-      subjects: [["the cut face", face, 0.5], ["the crew boss", head(B), 0.25]] }; },
-  // Stories say families rode along inside,: a house rolling down the road on its rollers, the girl waving from its porch and
-  // her mother at the porch rail
-  families: (s, f) => { const u = u01(s, f), zH = 26 - 2.6 * u, hp = Rd(0, 0, zH), Gl = add(hp, 1.5, TOP + 0.08, -5.1), M = add(hp, 0.45, TOP + 0.08, -5.3);
-    const cam = full({ pos: Rd(-6.5, 3.0, zH - 13.5 + 0.6 * u), look: Rd(0.7, 2.3, zH - 5.5), fov: 46 });
-    return { light: "road", dof: 0.04, focus: head(M), cam, shadowR: 40,
-      houses: [{ kind: 0, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true }],
-      people: [P("girl", Gl, "laugh", 0, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4) }), P("mom", M, "smile", 0.4, { onBoard: true, heading: PI })],
-      subjects: [["the girl", head(Gl, 1.0), 0.2], ["the mother", head(M), 0.25]] }; },
-  // and one mother went into labor at the old address: the house up on its timbers in the street in front of its old lot; on the
-  // porch the mother, a hand on her belly, the father at her side, worried
-  labor: (s, f) => { const hp = Tw(0, 0, 50), M = add(hp, 1.52, TOP + 0.08, -5.5), D = add(hp, 0.1, TOP + 0.08, -5.3);
-    const cam = orbit(s, f, add(hp, 0.82, 0, -5.4), 5.6, -7, 5, 2.3, 2.4, 46, 2.3);
-    return { light: "town", dof: 0.06, focus: head(M), cam,
-      houses: [{ kind: 1, p: hp, crop: true }],
-      people: [P("mom", M, "pained", -0.4, { onBoard: true, heading: PI, hw: [add(M, -0.05, 0.92, -0.2)] }), P("dad", D, "nervous", 0.6, { onBoard: true, heading: PI })],
+        { kind: 4, p: hC, pull: "horses", pullAt: horsesFor(hC), moving: true, phase: ph2, crop: true, pullCrop: true }],
+      people: [P("engineer", E, "beam", 0, { onBoard: true, heading: PI, extra: f < fC }), P("crew2", Dv, "smile", 0, { onBoard: true, heading: PI, mode: "sit", seated: true, extra: true })],
+      subjects: f >= fC + 8 ? [["the crawler's driver", head(E), 0.25], ["the crawler", add(cw, 0, 2, 0), 0.5]] : [] }; },
+  // About 200 buildings made the trip.: from high over the road, a long line of houses on their timbers rolling south between the
+  // fields, each behind its crawler, tractor or horse team, the line running away into the distance
+  trip: (s, f) => { const u = u01(s, f), dz = -2.4 * u, at = (z: number) => Rd(0, 0, z + dz);
+    const H6: [number, number, "crawler" | "tractor" | "horses"][] = [[1, 0, "crawler"], [0, 24, "tractor"], [3, 48, "horses"], [2, 72, "tractor"], [5, 96, "crawler"], [4, 120, "tractor"]];
+    const cam = move({ pos: Rd(-15, 34, -44), look: Rd(1, 0, 50), fov: 50 }, { pos: Rd(-14, 35, -40), look: Rd(1, 0, 54), fov: 50 }, f, s.a, s.b);
+    return { light: "road", dof: 0, cam, shadowR: 160,
+      houses: H6.map(([kind, z, pull], i) => { const p = at(z); return { kind, p, pull, pullAt: pull === "crawler" ? crawlerFor(p) : pull === "tractor" ? tractorFor(p) : horsesFor(p), moving: pull === "horses", phase: f * 0.035, name: `house ${i + 1}`, crop: i > 3, pullCrop: i > 3 }; }) }; },
+  // The biggest were cut into two or three pieces and moved separately.: a big three-storey building sawn in two across its
+  // width, a clear gap between the halves with their rooms open on the cut faces; the crawler tows the near half away on its
+  // timbers while the other waits; the crew boss in front points at the gap
+  cut: (s, f) => { const u = u01(s, f), p1 = Rd(-6.6, 0, 20 - 1.2 * u), p2 = Rd(6.6, 0, 27.5), B = Rd(6.4, 0, 4.6);
+    const cam = move({ pos: Rd(9.8, 1.45, -0.6), look: Rd(-1.6, 2.5, 22), fov: 50 }, { pos: Rd(9.6, 1.5, -0.2), look: Rd(-1.6, 2.6, 22), fov: 50 }, f, s.a, s.b);
+    return { light: "road", dof: 0.02, focus: Rd(0, 4.5, 22), cam, shadowR: 70,
+      pieces: [{ p: p1, pull: "crawler", pullAt: crawlerFor(p1) }, { p: p2 }],
+      people: [P("boss", B, "talk", -0.4, { hw: [add(B, -0.62, 1.32, 0.35)] })],
+      subjects: [["the cut face", Rd(-2.0, 4.5, 20), 0.5], ["the crew boss", head(B), 0.25]] }; },
+  // Stories say families rode along inside,: close on a house rolling down the road on its timbers and logs: in its front window a
+  // mother and her girl look out, the girl waving; the logs and the road below
+  families: (s, f) => { const u = u01(s, f), zH = 26 - 2.6 * u, hp = Rd(0, 0, zH), zf = zH - 4.012, wx = 2.87;
+    const wp: V3 = Rd(wx, TOP + 0.95, zf), M = Rd(wx + 0.32, TOP, zf - 0.07), Gl = Rd(wx - 0.42, TOP + 0.42, zf - 0.075);
+    const cam = full({ pos: Rd(0.9, 2.2, zf - 5.6 + 0.4 * u), look: Rd(wx - 0.4, 1.75, zf), fov: 46 });
+    return { light: "road", dof: 0.03, focus: head(M), cam, shadowR: 40,
+      houses: [{ kind: 5, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true }],
+      wins: [{ p: wp, w: 1.7, h: 1.42, apron: 0.95, wall: "#f0ece0", trim: "#2e4a6a" }],
+      people: [P("mom", M, "smile", -0.3, { onBoard: true, heading: PI }), P("girl", Gl, "laugh", 0.2, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4) })],
+      subjects: [["the girl", head(Gl, 1.0), 0.15], ["the mother", head(M), 0.15], ["the logs", Rd(3.5, 0.17, zH - 4.5), 0.3]] }; },
+  // and one mother went into labor at the old address: the cream house up on its timbers in front of its old lot; at the porch's
+  // open front the mother, eyes shut in pain, a hand on her belly; the father turned to her, holding her arm
+  labor: (s, f) => { const hp = Tw(0, 0, 50), M = add(hp, -1.3, TOP + 0.08, -5.7), D = add(hp, -2.12, TOP + 0.08, -5.55);
+    const cam = move({ pos: add(hp, -1.65, 2.35, -10.9), look: add(hp, -1.7, 2.15, -5.5), fov: 46 }, { pos: add(hp, -1.7, 2.35, -10.5), look: add(hp, -1.7, 2.15, -5.5), fov: 46 }, f, s.a, s.b);
+    return { light: "town", dof: 0.05, focus: head(M), cam,
+      houses: [{ kind: 0, p: hp, crop: true }],
+      people: [P("mom", M, "nervous", -0.3, { onBoard: true, heading: PI, headTilt: 0.1, hw: [add(M, 0.02, 0.82, -0.2)] }),
+        P("dad", D, "nervous", 0, { onBoard: true, side: { phase: 0, mirror: false, stand: true, carry: add(M, -0.2, 1.08, 0) } })],
       subjects: [["the mother", head(M), 0.25], ["the father", head(D), 0.25]] }; },
-  // and gave birth at the new one.: the same house set down at its new lot on the town's south side; the father on the porch with
-  // the baby in his arms, the mother beside him, both beaming
-  birth: (s, f) => { const hp = Tw(18, 0, -128), D = add(hp, 2.0, TOP + 0.08, -5.5), M = add(hp, 0.95, TOP + 0.08, -5.3);
-    const cam = orbit(s, f, add(hp, 1.47, 0, -5.4), 5.2, 8, -4, 2.3, 2.2, 46, 2.05);
-    const H = held(cam, D, "baby", 0.98);
-    return { light: "town", dof: 0.06, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
-      houses: [{ kind: 1, p: hp, crop: true }],
-      people: [P("dad", D, "beam", 0, { onBoard: true, heading: PI, hw: H.hw }), P("mom", M, "beam", 0.5, { onBoard: true, heading: PI })],
+  // and gave birth at the new one.: the same cream house set down at its new lot on the town's south side, seen from low at its
+  // corner; in front of it on the new ground the father holds the baby wrapped in blue, the mother beside him, both beaming
+  birth: (s, f) => { const hp = Tw(18, 0, -128), D = add(hp, 3.3, 0, -7.4), M = add(hp, 2.4, 0, -7.2);
+    const cam = move({ pos: add(hp, 6.0, 1.45, -10.9), look: add(hp, 2.8, 1.25, -7.0), fov: 46 }, { pos: add(hp, 5.8, 1.45, -10.7), look: add(hp, 2.8, 1.25, -7.0), fov: 46 }, f, s.a, s.b);
+    const H = held(cam, D, "baby", 1.02);
+    return { light: "town", dof: 0.05, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
+      houses: [{ kind: 0, p: hp, crop: true }],
+      people: [P("dad", D, "beam", 0, { hw: H.hw }), P("mom", M, "beam", 0.5)],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the baby", H.card.p, 0.05]] }; },
-  // Minnesota's historical society calls those stories legends.: the society's reading room, shelves of books; a historian holds
-  // an open history book up for us
+  // Minnesota's historical society calls those stories legends.: the society's reading room, shelves of books; from a little
+  // above, a historian behind the reading table holds an open history book up for us
   legend: (s, f) => { const Hs = Rm(0.4, 0, 1.95);
-    const cam = orbit(s, f, Rm(0.4, 0, 1.6), 3.4, -16, 4, 1.5, 1.42, 46, 1.38);
+    const cam = orbit(s, f, Rm(0.4, 0, 1.6), 3.3, -14, 4, 2.15, 2.1, 46, 1.2);
     const H = held(cam, Hs, "book", 1.08);
     return { light: "archive", dof: 0.06, focus: H.card.p, cam, cards: [H.card], grips: H.grips,
       people: [P("historian", Hs, "smile", 0, { heading: PI, hw: H.hw })],
       subjects: [["the historian", head(Hs), 0.25], ["the book", H.card.p, 0.05]] }; },
-  // But moving the town didn't save the old one.: from down in the pit, its benches climbing to the rim, the last of the north
-  // end's houses standing right at the edge
-  save: (s, f) => { const cam = move({ pos: Tw(-1, 18, 128), look: Tw(2.5, 0.5, 60), fov: 46 }, { pos: Tw(1, 19, 123), look: Tw(2.5, 0.5, 60), fov: 46 }, f, s.a, s.b);
-    return { light: "town", dof: 0, cam, northGone: true, shadowR: 120, sun: [0.3, 0.75, 0.6],
-      houses: [{ kind: 4, p: Tw(-6.5, 0, 59), yaw: PI, logs: false, name: "the last house" }, { kind: 1, p: Tw(2.5, 0, 61), yaw: PI, logs: false, name: "another house" }, { kind: 5, p: Tw(11.5, 0, 59.5), yaw: PI + 0.1, logs: false, name: "a third house" }] }; },
-  // The company came back for what was left of North Hibbing, bought it up and cleared it.: at the last house the agent counts
-  // banknotes into its owner's hand; the camera rises and pulls back over the cleared north end, the pit all round it
-  bought: (s, f) => { const O = Tw(-7.4, 0, 52.2), A = Tw(-6.3, 0, 52.0), k = smooth(u01(s, f)), k0 = smooth(clamp01(u01(s, f) / 0.35));
-    const c0 = orbit(s, s.a, Tw(-6.85, 0, 52.1), 5.0, -10, -10, 1.5, 1.5, 46, 1.55);
-    const cam: Cam = { pos: L3(c0.pos, Tw(2, 13, 28), k * k), look: L3(c0.look, Tw(-7, 3.2, 56), k0), fov: 46, roll: 0 };
-    const S2 = swap(c0, A, O, "money", 1.32);
-    return { light: "town", dof: 0, cam, northGone: true, cards: [S2.card], grips: [S2.a, S2.b],
-      houses: [{ kind: 4, p: Tw(-9, 0, 60), logs: false, crop: true }],
-      people: [P("agent", A, "smile", -0.4, { heading: PI, hw: [S2.a] }), P("farmer", O, "weary", 0.4, { heading: PI, hw: [S2.b] })],
+  // But moving the town didn't save the old one.: on the pit's very rim at the north end, the rough rock edge close at our feet
+  // and the pit dropping away on the left; the north end's houses left behind stand right along the edge, the rest of the town
+  // far off to the south
+  save: (s, f) => { const cam = move({ pos: Tw(-48, 3.5, 79), look: Tw(0, -1, 70), fov: 50 }, { pos: Tw(-47.2, 3.5, 79.2), look: Tw(0, -1, 70), fov: 50 }, f, s.a, s.b);
+    return { light: "town", dof: 0, cam, shadowR: 120, sun: [0.3, 0.75, 0.6],
+      houses: [{ kind: 4, p: Tw(-8, 0, 66.5), yaw: PI + 0.5, logs: false, name: "the last house" }, { kind: 1, p: Tw(4, 0, 67), yaw: PI + 0.45, logs: false, name: "another house" }, { kind: 5, p: Tw(16, 0, 66.5), yaw: PI + 0.4, logs: false, name: "a third house" }] }; },
+  // The company came back for what was left of North Hibbing, bought it up and cleared it.: on the main street's edge the agent
+  // counts banknotes into an owner's hand; behind them the lots stand cleared to their old stone foundations, chimney stumps and
+  // stacked boards; the camera rises and pulls back over the cleared north end, the pit all round it
+  bought: (s, f) => { const O = Tw(-6.95, 0, 49.3), A = Tw(-6.0, 0, 50.0), k = smooth(u01(s, f)), k0 = smooth(clamp01(u01(s, f) / 0.35));
+    const c0: Cam = { pos: Tw(-2.6, 1.45, 45.6), look: Tw(-10.5, 1.55, 55.5), fov: 46, roll: 0 };
+    const k2 = smooth(clamp01((u01(s, f) - 0.55) / 0.45)); void k; void k0;
+    const cam: Cam = { pos: L3(c0.pos, Tw(6, 16, 26), k2), look: L3(c0.look, Tw(-8, 0, 52), k2), fov: 46, roll: 0 };
+    const S2 = swap(c0, A, O, "money", 1.3);
+    const lots: [number, number][] = [[-12.5, 56], [-27.5, 56], [-42.5, 56], [12.5, 56], [27.5, 56], [-12.5, 30], [-27.5, 30], [12.5, 30], [27.5, 30], [-12.5, 17], [12.5, 17], [-27.5, 17]];
+    return { light: "town", dof: 0, cam, northGone: true, cards: [S2.card], grips: [S2.a, S2.b], ruins: lots.map(([x, z]) => Tw(x, 0, z)),
+      people: [P("agent", A, "smile", -0.4, { hw: [S2.a] }), P("farmer", O, "weary", 0.4, { hw: [S2.b] })],
       subjects: f < s.a + 30 ? [["the agent", head(A), 0.25], ["the owner", head(O), 0.25]] : [] }; },
-  // Today part of old Hibbing lies inside the Hull-Rust mine,: today, from high over the Mine View: the pit's red and grey benches
-  // stepping down where the north end stood
-  hullrust: (s, f) => { const cam = move({ pos: Td(-40, 75, -250), look: Td(0, -48, 20), fov: 50 }, { pos: Td(-10, 70, -235), look: Td(10, -48, 30), fov: 50 }, f, s.a, s.b);
-    return { light: "today", dof: 0, cam, shadowR: 500 }; },
-  // a pit people call the Grand Canyon of the North.: low at the rim, across the canyon of benches, a yellow haul truck far down
-  // on the floor
-  canyon: (s, f) => { const cam = move({ pos: Td(22, 34, -330), look: Td(185, -80, -120), fov: 50 }, { pos: Td(24, 35, -320), look: Td(187, -82, -110), fov: 50 }, f, s.a, s.b);
-    return { light: "today", dof: 0, cam, shadowR: 400 }; },
-  // You can stand at the edge and look down at where part of Hibbing: a visitor in a straw hat at the Mine View's railing, leaning
-  // on it and pointing down into the pit
-  view: (s, f) => { const T = Td(0.6, 0.08, VIEW.z - 0.5);
-    const cam = orbit(s, f, add(T, 0.6, 0, 1.0), 5.4, -52, -36, 1.8, 2.0, 46, 1.05);
-    return { light: "today", dof: 0.03, focus: head(T), cam,
-      people: [P("tourist", T, "beam", 0, { y0: 0.08, side: { phase: 0, mirror: true, stand: true, carry: Td(0.95, 1.05, VIEW.z + 1.3), point: Td(1.9, 0.2, VIEW.z + 4.0) } })],
+  // Today part of old Hibbing lies inside the Hull-Rust mine,: today, from high over the rim: the pit's rough red and grey
+  // terraces stepping down where the north end stood, the old stone foundations of a few houses still on a bench
+  hullrust: (s, f) => { const cam = move({ pos: Td(-92, 52, -180), look: Td(-40, -24, -100), fov: 48 }, { pos: Td(-90, 51, -177), look: Td(-38, -24, -98), fov: 48 }, f, s.a, s.b);
+    const R: [number, number][] = [[-66, -125.5], [-55, -124.5], [-44, -127.5], [18, -125.5], [29, -124.5]];
+    return { light: "today", dof: 0, cam, shadowR: 300, ruins: R.map(([x, z]) => Td(x, groundY("today", Td(x, 0, z)[0], z) - 0.15, z)) }; },
+  // a pit people call the Grand Canyon of the North.: low at the rim, looking out across the canyon's depth through the haze to
+  // the far wall, a giant haul truck on the bench just below us for scale
+  canyon: (s, f) => { const cam = move({ pos: Td(44, 9, -150), look: Td(200, -60, -40), fov: 52 }, { pos: Td(45.2, 9.1, -149), look: Td(201, -60, -39), fov: 52 }, f, s.a, s.b);
+    return { light: "canyon", dof: 0, cam, shadowR: 300 }; },
+  // You can stand at the edge and look down at where part of Hibbing: from above and behind a visitor at the Mine View's railing,
+  // looking past him and down into the pit; he points out over the rail at the terraces below
+  view: (s, f) => { const T = Td(-1.0, 0.08, VIEW.z + 0.75);
+    const cam = move({ pos: Td(-2.7, 2.35, VIEW.z - 0.9), look: Td(6.5, -3, VIEW.z + 10), fov: 54 }, { pos: Td(-2.65, 2.3, VIEW.z - 0.75), look: Td(6.5, -3.2, VIEW.z + 10), fov: 54 }, f, s.a, s.b);
+    return { light: "today", dof: 0.02, focus: head(T), cam,
+      people: [P("tourist", T, "beam", 0, { y0: 0.08, low: true, side: { phase: 0, mirror: true, stand: true, carry: Td(-0.95, 1.05, VIEW.z + 1.3), point: Td(-3.5, 1.5, VIEW.z + 6) } })],
       subjects: [["the visitor", head(T), 0.25]] }; },
   // used to be. Would you have moved?: the visitor turns to us at the railing, smiling, the pit behind him (the end card: the
-  // mascot walks in at the left and smacks Subscribe)
+  // mascot walks in at the left and smacks Subscribe; the visitor framed low so the card clears his hat)
   end: (s, f) => { const T = Td(-1.6, 0.08, VIEW.z - 0.6);
-    const cam = move({ pos: Td(-1.05, 1.75, VIEW.z - 6.4), look: Td(-1.0, 1.32, VIEW.z + 2), fov: 46 }, { pos: Td(-1.2, 1.75, VIEW.z - 6.0), look: Td(-1.15, 1.32, VIEW.z + 2), fov: 46 }, f, s.a, s.b);
+    const cam = move({ pos: Td(-1.05, 1.75, VIEW.z - 6.4), look: Td(-1.0, 1.95, VIEW.z + 2), fov: 46 }, { pos: Td(-1.2, 1.75, VIEW.z - 6.0), look: Td(-1.15, 1.95, VIEW.z + 2), fov: 46 }, f, s.a, s.b);
     return { light: "today", dof: 0.04, focus: head(T), cam,
       people: [P("tourist", T, "beam", 0.3, { y0: 0.08, heading: PI })],
       subjects: [["the visitor", head(T), 0.25]] }; },

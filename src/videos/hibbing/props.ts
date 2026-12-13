@@ -8,10 +8,10 @@ import { M } from "../frozen/fsets";
 import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [3.0, 1.2], logs: [3.2, 0.8], lamp: [0.4, 4.4] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -62,5 +62,16 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const pap = M("fdPapers", "#ece4cc"); b.add(B(-w / 2, 0, -0.28, w / 2, 0.8, 0.28), dark); b.add(B(-w / 2 - 0.03, 0.8, -0.31, w / 2 + 0.03, 0.84, 0.31), oak);
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
+  if (kind === "ore") { // a heap of iron ore dumped by the street: rust-red lumps, flat-shaded, heaped up to the middle
+    const ore = lam("hbOreHeap", () => ({ color: "#9a4428", flatShading: true })), ore2 = lam("hbOreHeap2", () => ({ color: "#7a3220", flatShading: true }));
+    b.add(new THREE.DodecahedronGeometry(1, 1).scale(w / 2, 0.75, 0.9).translate(0, 0.05, 0), ore);
+    for (let k = 0; k < 9; k++) { const a = k * 2.4, rr2 = 0.18 + ((k * 37) % 10) / 40; b.add(new THREE.DodecahedronGeometry(rr2, 0).rotateY(a).translate(Math.cos(a) * w * 0.42, rr2 * 0.6, Math.sin(a) * 0.85), k % 2 ? ore : ore2); } }
+  if (kind === "logs") { // spare rollers: peeled logs stacked in a low pyramid across the ground (round ends toward the cameras' sides)
+    const log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
+    const lay = [[-0.36, 0.17], [0, 0.17], [0.36, 0.17], [-0.18, 0.47], [0.18, 0.47]];
+    for (const [z, y] of lay) { b.add(cyl(0.17, 0.17, w, 0, 0, 0, 12).rotateZ(Math.PI / 2).translate(0, y, z), log);
+      for (const sx of [-1, 1]) b.add(new THREE.CircleGeometry(0.163, 12).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.002), y, z), end); } }
+  if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
+    b.add(cyl(0.16, 0.2, 0.3, 0, 0.15, 0), iron); b.add(cyl(0.06, 0.08, 4.0, 0, 2.3, 0), iron); b.add(new THREE.SphereGeometry(0.24, 14, 10).translate(0, 4.5, 0), M("hbLampG", "#f2ecd8")); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };
