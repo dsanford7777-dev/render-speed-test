@@ -151,7 +151,7 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 const HOOK_WHIPS = [44, 87];
 /** (fix 4) hook B in the London office; the cell split into two pictures at "prison." */
 const HB = { x: -2.6, z: 1.4, cx: 0.3, cy: 1.5, cz: -3.3, lx: 0.1, ly: 1.32, fov: 46, sx: -2.5, sy: 2.55 };
-const HC2 = { x: 0.2, y: 0.95, z: 0.4, lx: 1.15, ly: 1.2, lz: 3.3, fov: 44 };
+const HC2 = { x: -0.1, y: 1.1, z: -0.8, lx: 1.2, ly: 1.3, lz: 3.3, fov: 54 };
 const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
 const CT = { jx: -0.12, x: 0.32, y: 1.6, z: -0.3, lx: 0.1, ly: 1.38, fov: 52, yx: 0.52, yz: 2.3, sx: 0.55, sy: 2.64, x2: -0.15, y2: 1.8, z2: -0.4, lx2: -0.15, ly2: 1.5, fov2: 42 };
 const PD = { x: 0.0, y: 0.5, d: 2.7, lx: 0.1, ly: 2.2, fov: 78, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
@@ -204,7 +204,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       : move({ pos: Rm(HC2.x + 0.05, HC2.y, HC2.z), look: Rm(HC2.lx, HC2.ly, HC2.lz), fov: HC2.fov }, { pos: Rm(HC2.x - 0.05, HC2.y, HC2.z), look: Rm(HC2.lx, HC2.ly, HC2.lz), fov: HC2.fov }, f, c1, s.b);
     const cellWholes: [string, V3, V3][] = f < c1 ? [["the cell bed", Rm(CELLBED.x - CELLBED.l / 2, 0, CELLBED.z - CELLBED.w / 2), Rm(CELLBED.x + CELLBED.l / 2, CELLBED.y + 0.4, CELLBED.z + CELLBED.w / 2)],
         ["the barred door", Rm(CELL_DOOR.x - CELL_DOOR.w / 2 - 0.1, 0, ROOM.z1 - 0.1), Rm(CELL_DOOR.x + CELL_DOOR.w / 2 + 0.1, CELL_DOOR.h + 0.1, ROOM.z1)]]
-      : [];  // (fix 4, second pass) in the close picture the bed runs past both side edges (it was cut by the left edge only)
+      // (fix 4, second pass: the bed was cut by the left edge only, then a closer try put the window under the top label band)
+      // front-on from the bed's foot, the bed whole, the window clear of the top band
+      : [["the cell bed", Rm(CELLBED.x - CELLBED.l / 2, 0, CELLBED.z - CELLBED.w / 2), Rm(CELLBED.x + CELLBED.l / 2, CELLBED.y + 0.4, CELLBED.z + CELLBED.w / 2)]];  // the barred door wholly out past the right edge
     return { light: "cell", dof: 0.12, focus: add(C, 0, 0.9, 0), cam, people: [P("convict", C, "nervous", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI })],
       subjects: [["Yerkes", add(C, 0, 0.9, 0), 0.25], ["the barred window", Rm(CELL_WIN.x, CELL_WIN.y, ROOM.z1 - 0.05), 0.2]],
       wholes: cellWholes };
