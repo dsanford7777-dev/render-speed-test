@@ -51,7 +51,7 @@ export const coinTex = () => ctex("omCoin", 512, 512, (g) => {
 export const plateTex = () => ctex("omPlate", 600, 300, (g) => {
   g.fillStyle = "#f4f6f0"; g.fillRect(0, 0, 600, 300); g.strokeStyle = "#1e6a3a"; g.lineWidth = 12; g.strokeRect(8, 8, 584, 284);
   g.fillStyle = "#1e6a3a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 40px sans-serif"; g.fillText("NEW HAMPSHIRE", 300, 46);
-  g.font = "bold 128px sans-serif"; g.fillText("238 401", 340, 160); g.font = "bold 32px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 262);
+  g.font = "bold 112px sans-serif"; g.fillText("238 401", 368, 160); g.font = "bold 32px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 262);
   g.fillStyle = "#3a5a4a"; profilePath(g, 22, 92, 130, true); g.fill();
 });
 
@@ -74,9 +74,20 @@ export const emblemTex = () => ctex("omEmblem", 640, 820, (g, r) => {
   g.fillStyle = "#2a3a5a"; g.font = "bold 56px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("NEW HAMPSHIRE", 320, 46); g.fillText("1945", 320, 780);
 });
 
-/** the steel profilers' cut plates: the profile in weathered steel on a transparent ground (alpha-tested), facing left */
-export const steelTex = () => ctex("omSteel", 512, 512, (g, r) => {
-  g.clearRect(0, 0, 512, 512); g.fillStyle = "#5a3a2a"; profilePath(g, 90, 20, 470, true, 0.3); g.fill();
-  g.save(); g.globalCompositeOperation = "source-atop"; for (let i = 0; i < 400; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,80,40,0.25)" : "rgba(40,24,18,0.25)"; g.beginPath(); g.arc(r() * 512, r() * 512, 4 + r() * 14, 0, 6.283); g.fill(); } g.restore();
+/** the steel profilers' cut plates: the profile cut from dark weathered steel on a transparent ground (alpha-tested), facing
+ *  left, a lighter rim along its cut edge so the outline reads at a distance */
+export const steelTex = () => ctex("omSteel2", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512); g.fillStyle = "#4e4440"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
+  g.save(); g.globalCompositeOperation = "source-atop"; for (let i = 0; i < 160; i++) { g.fillStyle = r() > 0.5 ? "rgba(120,80,50,0.18)" : "rgba(30,24,22,0.18)"; g.beginPath(); g.arc(r() * 512, r() * 512, 10 + r() * 30, 0, 6.283); g.fill(); } g.restore();
+  g.strokeStyle = "#8a7a6c"; g.lineWidth = 8; profilePath(g, 60, 12, 488, true, 0.3); g.stroke();
 });
 export const texRep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
+
+/** Profile Plaza's standing marks: a bronze plaque with a pair of footprints cast in it (where to stand) */
+export const footTex = () => ctex("omFoot", 256, 200, (g) => {
+  g.fillStyle = "#7a5a32"; g.fillRect(0, 0, 256, 200); g.strokeStyle = "#4a3418"; g.lineWidth = 10; g.strokeRect(5, 5, 246, 190);
+  const foot = (x: number, y: number, a: number) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = "#3e2a14";
+    g.beginPath(); g.ellipse(0, 10, 20, 38, 0, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(0, -36, 15, 17, 0, 0, 6.283); g.fill();
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(-14 + k * 7, -60 + Math.abs(k - 1.5) * 3, 5 - k * 0.5, 0, 6.283); g.fill(); } g.restore(); };
+  foot(98, 112, -0.12); foot(158, 112, 0.12);
+});

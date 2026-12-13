@@ -35,15 +35,17 @@ export const LAKE = { x: -6, z: 0, rx: 70, rz: 150 };
 /** the plaza: a paved pad (its middle, half sizes, its top); the seven profilers stand in a row along x at z = PLAZA.rowZ,
  *  each with its marker 1.5 m behind it (toward -z) */
 export const PLAZA = { x: -8, z: -192, hx: 18, hz: 9, y: 1.6, rowZ: -190, markD: 1.5 };
-export const PROFILERS: number[] = [-20, -16, -12, -8, -4, 0, 4];
+export const PROFILERS: number[] = [-12.8, -11.2, -9.6, -8, -6.4, -4.8, -3.2];
 /** the highway along the valley (its middle line x), a car parked on its shoulder, the route sign beside it */
 export const ROAD = { x: -118, w: 9, carX: -111.5, carZ: -70, signX: -108.5, signZ: -56 };
+/** a steel truss bridge across the lake's south outlet (along x; its deck's top at y): the state bridge man's work */
+export const BRIDGE = { x: -6, z: 158, L: 40, y: 4.2, w: 3.4 };
 /** the 1805 surveyors' spot on the valley floor, looking up at the cliff */
-export const SURVEY = { x: -40, z: 330 };
+export const SURVEY = { x: -60, z: 300 };
 
 /** the crest of Cannon Mountain's ridge along z (its height on the cliff's edge, x = 0): the face's promontory at z ~ 806-834,
  *  a steep north end falling toward the lake, rising slowly to the summit behind */
-const crest = (z: number) => z >= 806 ? 366 + 70 * sst(840, 1700, z) : 150 * sst(120, 760, z) + 216 * sst(758, 806, z);
+const crest = (z: number) => z >= 806 ? 366 + 70 * sst(840, 1700, z) : 150 * sst(120, 700, z) + 216 * sst(700, 806, z) * (0.35 + 0.65 * sst(700, 806, z));
 /** a little round unevenness (products of sines: no long ridges) */
 const bump = (x: number, z: number, a: number) => a * (0.55 * Math.sin(x * 0.043 + 1.3) * Math.sin(z * 0.037 + 0.4) + 0.3 * Math.sin(x * 0.11 + z * 0.07) * Math.sin(z * 0.13 - x * 0.05 + 2.1) + 0.15 * Math.sin(x * 0.29 + 0.7) * Math.sin(z * 0.31 + 1.9));
 /** the valley floor: about 1.5 m above the lake, Profile Lake's bed sunk under it, the east wall (Eagle Cliff, Lafayette)
@@ -58,13 +60,19 @@ const valley = (x: number, z: number) => {
   { const k = sst(ROAD.w / 2 + 5, ROAD.w / 2, Math.abs(x - ROAD.x)); y = y * (1 - k) + (1.8 + 0.002 * z) * k; }
   return y;
 };
-/** Cannon Mountain: its cliff top level near the face, falling gently to the west (+x), the east face (-x) dropping almost
- *  sheer for the first few metres under the edge and then steeply down to the talus */
+/** where the cliff's edge runs (x, metres): straight through the face's promontory (z 800-842), then curling away west (+x)
+ *  behind it, ragged, so that from the lake the cliff behind the face is a shoulder rising to the upper left (contact review
+ *  1: an edge straight along z, seen end-on from the lake, read as a flat-topped concrete pillar) */
+export const edgeX = (z: number) => z > 842 ? 0.42 * (z - 842) + 5 * Math.sin(z * 0.031) * sst(842, 900, z) + 3 * Math.sin(z * 0.087 + 1.3) * sst(842, 900, z)
+  : z < 800 ? -0.05 * (800 - z) + 3 * Math.sin(z * 0.07) * sst(800, 760, z) : 0;
+/** Cannon Mountain: its cliff top level near the face (where people stand), rising behind toward the summit to the west (+x),
+ *  the east face (-x) dropping almost sheer for the first few metres under the edge, then steeply (buttresses and gullies,
+ *  round bumps, never one straight plane) down to the talus */
 const cannon = (x: number, z: number) => {
-  const t = crest(z);
-  if (x >= 0) return t - (0.1 * x + 0.0012 * x * x) * sst(6, 24, x) + bump(x, z, 2.5) * sst(8, 40, x);
-  const d = -x, drop = 5 * Math.min(d, 3) + (d > 3 ? 2.75 * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0);
-  return t - drop + bump(x, z, 6) * sst(3, 20, d);
+  const t = crest(z), xr = x - edgeX(z);
+  if (xr >= 0) return t + 0.22 * Math.max(0, xr - 3) * sst(3, 14, xr) * sst(740, 806, z) + 150 * sst(18, 420, xr) * sst(700, 860, z) + bump(x, z, 3) * sst(10, 40, xr);
+  const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = 5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0);
+  return t - drop + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
 };
 /** ground height anywhere in the notch set (set-local x, z) */
 export const groundY = (x: number, z: number) => Math.max(valley(x, z), cannon(x, z));
