@@ -8,7 +8,7 @@ export const SEGMENTS: Segment[] = [
   { say: "An ancient city in the Nevada desert was about to go underwater, and a crew was racing the lake.", show: "An ancient city in the Nevada desert was about to go underwater, and a crew was racing the lake." },
   { say: "In nineteen twenty-four, two brothers from Overton, John and Fay Perkins, reported ruins along the Muddy River.", show: "In 1924, two brothers from Overton, John and Fay Perkins, reported ruins along the Muddy River." },
   { say: "The governor sent for archaeologist Mark Harrington, and the ruins held houses of twenty rooms or more, one with over a hundred.", show: "The governor sent for archaeologist Mark Harrington, and the ruins held houses of 20 rooms or more, one with over 100." },
-  { say: "He named it Pueblo Grande de Nevada. The newspapers called it the Lost City.", show: "He named it Pueblo Grande de Nevada. The newspapers called it the Lost City." },
+  { say: "He named it Pueblo Grande day Nevada. The newspapers called it the Lost City.", show: "He named it Pueblo Grande de Nevada. The newspapers called it the Lost City." },
   { say: "Ancestral Puebloan people built it, at the far western edge of their world, and lived there until around eleven fifty.", show: "Ancestral Puebloan people built it, at the far western edge of their world, and lived there until around 1150." },
   { say: "Then came Hoover Dam.", show: "Then came Hoover Dam." },
   { say: "On February first, nineteen thirty-five, the dam began holding back the Colorado, and the water started to rise.", show: "On February 1, 1935, the dam began holding back the Colorado, and the water started to rise." },
