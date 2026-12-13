@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "2l7RUUHx8Xc",
-    "action": "delete",
-    "title": "Grok's Grocer Starved Next to 50 Meals. He Followed the Ration. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
