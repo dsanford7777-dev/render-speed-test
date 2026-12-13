@@ -56,8 +56,8 @@ export const OUT: Record<string, Who> = {
   convict: who(H({ jacket: "#8a8478", pants: "#7a746a", boots: "#2a2420", hat: "hair", hair: "#5e4c40", browCol: "#4a3a30", moustache: "#5e4c40", buttons: "#8a8478", skin: "#eec4a0", shirt: "#d8d2c4" }) as Outfit, 5002, "convict"),
   // a client buying the city's bonds (1871): a brown coat, a bowler-like dark hat is avoided; bare light-brown hair
   client: who(H({ jacket: "#6a4a32", pants: "#4a4038", boots: "#2a1e18", hat: "hair", hair: "#8a6a44", browCol: "#6a4a2a", buttons: "#6a4a32", skin: "#f0caa4", shirt: "#ece4d2" }) as Outfit, 5011, "client"),
-  // a clerk with the evening paper: shirt-sleeves, a green waistcoat, sleeve garters
-  clerk: who(H({ jacket: "#3e5a3a", pants: "#4a4440", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#d8c090", skin: "#f2cca8", shirt: "#f2eee4", sleeve: "#f2eee4" }) as Outfit, 5012, "clerk"),
+  // a clerk with the evening paper: a green jacket (fix 4: white shirt-sleeves read as flaps beside the paper, no hands)
+  clerk: who(H({ jacket: "#3e5a3a", pants: "#4a4440", boots: "#2a1e18", hat: "hair", hair: "#5a3a24", browCol: "#4a2e1e", buttons: "#d8c090", skin: "#f2cca8", shirt: "#f2eee4" }) as Outfit, 5012, "clerk"),
   // the city's treasury man with the ledger: a grey coat, spectacles, grey-brown hair
   official: who(H({ jacket: "#5a5e66", pants: "#4a4e56", boots: "#1e1e22", hat: "hair", hair: "#6a5a4a", browCol: "#5a4a3a", glasses: true, buttons: "#5a5e66", skin: "#eec6a2", shirt: "#ece8de", tie: "#2a2a30" }) as Outfit, 5013, "official"),
   // the judge: a black robe, white hair in mid grey, a white collar
@@ -116,7 +116,7 @@ export class YkWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private street: StreetSet; private room: RoomSet; private tube: TubeSet;
   private cards: Record<CardKind, CardPool>;
-  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh;
+  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh; private barge: THREE.Group;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -141,6 +141,14 @@ export class YkWorld {
     this.gavel.visible = false; this.gavel.traverse((o) => o.layers.set(NOINK)); R.add(this.gavel);
     this.lampProp = new THREE.Group(); { const br = new THREE.MeshLambertMaterial({ color: "#b8903e" }); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.08, 12), br); const gl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: "#ffe6a0" })); gl.position.y = 0.09; const tp = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.05, 12), br); tp.position.y = 0.16; const hd = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 6, 16, Math.PI), br); hd.position.y = 0.2; this.lampProp.add(b, gl, tp, hd); }
     this.lampProp.visible = false; this.lampProp.traverse((o) => o.layers.set(NOINK)); R.add(this.lampProp);
+    // (fix 4) a coal lighter (a black hull, a tan rubbing strake, heaped coal): fill the river under Lots Road
+    { const G = new THREE.Group(), L = (c: string) => new THREE.MeshLambertMaterial({ color: c });
+      for (const [dz, dx] of [[0, 0]]) {
+        const hull = new THREE.Shape(); hull.moveTo(-12, -0.6); hull.lineTo(10.5, -0.6); hull.lineTo(12.5, 1.6); hull.lineTo(-12.3, 1.6); hull.lineTo(-12, -0.6);
+        const hg = new THREE.ExtrudeGeometry(hull, { depth: 5.2, bevelEnabled: false }); hg.translate(dx, 0, dz - 2.6); G.add(new THREE.Mesh(hg, L("#3a2a22")));
+        const wale = new THREE.BoxGeometry(24.4, 0.3, 5.3); wale.translate(dx + 0.2, 1.4, dz); G.add(new THREE.Mesh(wale, L("#b89a60")));
+        for (const hx of [-7, 0, 7]) { const heap = new THREE.ConeGeometry(1, 1, 12, 1); heap.scale(3.6, 2.2, 2.3); heap.translate(dx + hx, 1.6 + 1.1, dz); G.add(new THREE.Mesh(heap, L("#5a5a62"))); } }
+      this.barge = G; G.visible = false; R.add(G); }
     // (fix 3) a patterned oval rug for room shots, so the floor in front of the people is not bare boards (Clark fix 5)
     { const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 640; const g = cv.getContext("2d")!; const cx = 512, cy = 320;
       // a quiet braided oval: a wide deep-red field, a navy band and a dull gold band at the rim, a small medallion
@@ -198,11 +206,12 @@ export class YkWorld {
       Rm.stack.forEach((m, i) => { const hgt = 0.02 + (st.stack ?? 0) * (0.22 + 0.08 * i); m.scale.set(1, hgt, 1); }); }
     if (set === "tube") { const T = this.tube, kind = light as TubeKind;
       T.tunnel.visible = kind === "dig"; T.station.visible = kind !== "dig";
-      for (const [k, g] of Object.entries(T.boards)) g.visible = k === kind;
+      for (const [k, g] of Object.entries(T.boards)) { g.visible = k === kind && !st.noBoards; const hb = st.hideBoards; g.children.forEach((m) => (m.visible = !(hb && (!hb.wall || m.name === hb.wall) && m.position.z >= hb.z0 && m.position.z <= hb.z1))); }
       T.band.color.set(TILEBAND[kind] ?? "#7a3a20"); void tileTex; void rep;
       T.lamps.forEach((l) => (l.intensity = 6));
       T.train.visible = !!st.train; if (st.train) T.train.position.set(SET.tube[0] + STA.x - 1.0, 0, st.train.z);
       T.loco.visible = !!st.loco; if (st.loco) T.loco.position.set(SET.tube[0] + STA.x - 1.0, 0, st.loco.z);
+      T.lift.visible = !!st.liftRail; if (st.liftRail) { const [a, b] = st.liftRail, va = V(...a), vb = V(...b); T.lift.position.copy(va); T.lift.lookAt(vb); T.lift.scale.set(1, 1, va.distanceTo(vb)); }
       T.crail.visible = !!st.crail; if (st.crail) { const [z0, z1] = st.crail, Lc = Math.max(0.1, z1 - z0); T.crail.position.set(SET.tube[0] + STA.x - 1.0, 0, z0); T.crail.scale.set(1, 1, Lc);
         const pots = T.crail.getObjectByName("pots")!; pots.scale.set(1, 1, 1 / Lc); pots.children.forEach((m) => (m.visible = m.position.z <= Lc)); }
       T.roundel.visible = !!st.roundel; if (st.roundel) { const r0 = st.roundel; T.roundel.position.set(...r0); T.roundel.rotation.set(0, Math.PI, 0);
@@ -221,6 +230,7 @@ export class YkWorld {
       const dn = V(0, -1, 0).applyQuaternion(this.stick.quaternion); this.stick.position.set(...pc.p).addScaledVector(dn, 0.3 * pc.s + PLACARD_STICK / 2); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, PLACARD_STICK, 1); } }
     this.gavel.visible = !!st.gavel; if (st.gavel) { this.gavel.position.set(...st.gavel.p); this.gavel.rotation.set(0, 0, st.gavel.tilt ?? 0); }
     this.lampProp.visible = !!st.lamp; if (st.lamp) this.lampProp.position.set(...st.lamp);
+    this.barge.visible = !!st.barge; if (st.barge) { this.barge.position.set(...st.barge.p); this.barge.rotation.y = st.barge.rotY ?? 0; this.barge.scale.setScalar(st.barge.s ?? 1); }
     this.rug.visible = !!st.rug; if (st.rug) { this.rug.position.set(st.rug.p[0], 0.006, st.rug.p[2]); this.rug.scale.set(st.rug.w, st.rug.d, 1); this.rug.rotation.z = st.rug.rot ?? 0; }
     const riders: Person3[] = [];
     // ---- cast ----

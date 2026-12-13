@@ -42,7 +42,13 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
       .replace("#include <color_fragment>", `#include <color_fragment>
   { vec3 b = pow(abs(normalize(vSgN)), vec3(4.0)); b /= (b.x + b.y + b.z); float kk = ${k.toFixed(4)};
     float n = sgF(vSgP.zy * kk) * b.x + sgF(vSgP.xz * kk) * b.y + sgF(vSgP.xy * kk) * b.z;
-    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0; }`); };
+    diffuseColor.rgb *= 1.0 + ${amp.toFixed(3)} * (n - 0.5) * 2.0;
+    ${key === "lmGroundSm" ? `// the bathtub ring (Lake Mead fix 7): chalky near-white crust from the old 1948 waterline down to today's water, its top a
+    // sharp line under the tan desert (only seen when the water is low: in 1948 it is all under the lake)
+    float rk = (1.0 - smoothstep(-0.9, -0.25, vSgP.y)) * smoothstep(${(WATER_NOW - 1).toFixed(1)}, ${(WATER_NOW + 1).toFixed(1)}, vSgP.y)
+      * smoothstep(${(ST.r * 0.55).toFixed(1)}, ${(ST.r * 1.25).toFixed(1)}, length(vSgP.xz - vec2(${(SET.lake[0] + ST.x).toFixed(1)}, ${ST.z.toFixed(1)}))); // not on St. Thomas's dried flat
+    float bands = 0.93 + 0.07 * sin(vSgP.y * 2.1 + 0.6 * sgN(vSgP.xz * 0.05));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.91, 0.87) * bands * (0.97 + 0.06 * n), 0.9 * rk);` : ""} }`); };
   m.customProgramCacheKey = () => key; return m; };
 
 // ---------------- the sky ----------------
@@ -180,7 +186,7 @@ vec2 grad(vec2 p, float t, float px){
 
 // ---------------- the ground's colour ----------------
 const hex = (s: string) => new THREE.Color(s);
-const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), RING = [hex("#d6cab4"), hex("#c8baa2")], MUD = hex("#8a7a62"), FLAT = [hex("#c2ad8c"), hex("#b29c7a")];
+const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), RING = [hex("#f2eee6"), hex("#e6e0d4")], MUD = hex("#8a7a62"), FLAT = [hex("#c2ad8c"), hex("#b29c7a")];
 const groundCol = (x: number, z: number, out: THREE.Color) => {
   const y = lakeY(x, z), e = 1.5, s = Math.hypot(lakeY(x + e, z) - lakeY(x - e, z), lakeY(x, z + e) - lakeY(x, z - e)) / (2 * e);
   const a = z + 0.6 * x, b = y + 0.3 * x;
@@ -188,7 +194,9 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   out.copy(DES[0]).lerp(DES[1], n).lerp(DES[2], 0.4 * clamp01(0.5 + 0.5 * Math.sin(a * 0.011 - 0.7) * Math.sin(x * 0.017 + 1.9)));
   out.lerp(DES_DK, 0.6 * sstep(0.35, 0.9, s) * (0.6 + 0.4 * n));
   // the bathtub ring: the slopes the lake has left, pale with its mineral crust (blended over metres: no sawtooth edge)
-  const kr = sstep(-0.4, -5, y) * sstep(WATER_NOW - 0.5, WATER_NOW + 3, y);
+  // (Lake Mead fix 7: a pale beige ring blended over 5 m read as plain beach sand, so nothing showed the lake had dropped) a
+  // near-white mineral band with a sharp top edge at the old waterline, under the tan desert
+  const kr = sstep(-0.3, -1.8, y) * sstep(WATER_NOW - 0.5, WATER_NOW + 3, y);
   if (kr > 0) out.lerp(RING[0].clone().lerp(RING[1], n), kr);
   // the drowned town's flat: dried mud, a little darker and browner
   const sd = Math.hypot(x - ST.x, z - ST.z), kf = 1 - sstep(ST.r * 0.5, ST.r * 1.2, sd);
@@ -351,7 +359,7 @@ export function buildLake(): LakeSet {
     const S = new THREE.Group(); C.add(S); cabShell = S;
     // the floor, the bulkhead behind the seats (round, filling the tube), low side walls under the glazing
     S.add(new THREE.Mesh(boxGeo(V(-1.3, -0.08, -1.2), V(1.3, 0, 2.7)), floorM)); // a mid-tone floor (Lake Mead review 2: a near-black floor filled the lower third)
-    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); S.add(bh); S.add(new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall)); }
+    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); bh.name = "bulkhead"; S.add(bh); const bb = new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall); bb.name = "bulkhead"; S.add(bb); }
     for (const s of [-1, 1]) S.add(new THREE.Mesh(boxGeo(V(s > 0 ? 1.3 : -1.45, 0, -1.2), V(s > 0 ? 1.45 : -1.3, 0.62, 1.6)), wall));
     // the glass: a faint tint over the whole greenhouse (seen from inside, never between a camera and the people)
     { const NZ = 24, NT = 30, pos: number[] = [], z0 = -1.2, z1 = DL - 0.02, t0 = -2.45, t1 = 2.45, at = (i: number, j: number) => dome(t0 + (t1 - t0) * j / NT, z0 + (z1 - z0) * i / NZ);
@@ -375,7 +383,7 @@ export function buildLake(): LakeSet {
       { const zt = DL - 0.05, rt = rz(zt); S.add(tube(Array.from({ length: 41 }, (_, i) => V(rt * Math.sin(i / 40 * Math.PI * 2), DY + rt * Math.cos(i / 40 * Math.PI * 2), zt)), 0.04)); }
       for (const sx of [-1, 1]) S.add(tube(Array.from({ length: 25 }, (_, i) => { const z = -1.2 + (DL - 0.1 + 1.2) * i / 24, r = rz(z), th = Math.acos(Math.max(-1, Math.min(1, (0.02 - DY) / Math.max(r, 0.2)))); return V(sx * r * Math.sin(th), 0.02, z); }), 0.04)); }
     // the two seats (pilot on +x, co-pilot on -x), each with a back, and a control wheel on a column in front of each
-    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat)); // cushion at the side-on figure's hip (0.35 m)
+    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); { const sb = new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat); sb.name = "seatback"; C.add(sb); } // cushion at the side-on figure's hip (0.35 m)
       C.add(new THREE.Mesh(boxGeo(V(x - 0.035, 0, -0.16), V(x + 0.035, 0.74, -0.09)), dk));
       const wh = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 24, Math.PI), frame); wh.rotation.z = Math.PI; wh.position.set(x, 0.82, -0.14); C.add(wh);
       const hb = new THREE.Mesh(boxGeo(V(x - 0.17, 0.8, -0.16), V(x + 0.17, 0.84, -0.12)), frame); C.add(hb); }
@@ -403,7 +411,7 @@ export function buildLake(): LakeSet {
       bx.add(new THREE.Mesh(boxGeo(V(-0.31, 0.62, -0.22), V(0.31, 1.32, 0.2)), M("lmBox", "#4a5a48", { flatShading: true })));
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.66), lam("lmNavF", () => ({ map: navTex(), emissive: "#181818" }))); pl.position.set(0, 0.97, 0.203); bx.add(pl);
       for (const dx of [0.2, 0.04]) { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.05, 12), M("lmKnob2", "#1a1a1a")); k.position.set(dx, 1.345, 0.12); bx.add(k); }
-      C.add(bx); }
+      bx.name = "navbox"; C.add(bx); }
     // the captain's side console beside his right knee, raked up and out toward the cameras on his right, its gauges facing them
     { const cg = new THREE.Group(); cg.name = "console"; cg.position.set(1.08, 0, -0.32); C.add(cg); consoleG = cg;
       cg.add(new THREE.Mesh(boxGeo(V(-0.14, 0, -0.62), V(0.1, 0.5, 0.62)), dk));
