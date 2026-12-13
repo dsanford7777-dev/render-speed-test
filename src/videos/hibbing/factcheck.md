@@ -1,0 +1,48 @@
+VERIFIED
+
+Independent fact check of the hibbing script (round 4 input), Dec 13, 2026. Sources found and read by the checker.
+
+Sources read:
+- [MNopedia] Eric W. Weber, "Relocation of Hibbing, 1919–1921", MNopedia, Minnesota Historical Society: https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921
+- [City] City of Hibbing, "Historical" (Hull Rust Mine View tab): https://www.hibbingmn.gov/474/Historical
+- [MineView] City of Hibbing, Hull Rust Mine View site: https://hibbingmineview.org/hull-rust-mine-view/
+- [MPR] Dan Kraker, "New Iron Range overlook offers views of massive mine", MPR News, May 25, 2019: https://www.mprnews.org/story/2019/05/25/new-iron-range-overlook-massive-mine
+
+## Claims
+
+| # | Claim (as said) | Status | Source (URL) | Note |
+|---|---|---|---|---|
+| 1 | A mining company told a whole town (Hibbing, Minnesota) it could stay | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "As late as 1912, the Oliver Mining Company ... announced that it had no plans to move the town." "Told it could stay" is a fair paraphrase. |
+| 2 | Several years later, that town was rolling down the road | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | Move ran 1919–1921 (7 years after 1912); buildings rolled on logs to the south. Only the north part moved, which line 4 makes clear. |
+| 3 | Hibbing sat on iron ore | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: company "wanted the valuable iron ore underneath North Hibbing"; town nicknamed "richest village in the world". |
+| 4 | By the 1910s the Oliver Iron Mining Company's open pit surrounded it on three sides | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "by the 1910s, the mine surrounded the city on three sides." |
+| 5 | In 1912, the company said it had no plans to move the town | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | Exact match. |
+| 6 | In 1918, it changed its mind; the north end of Hibbing had to go | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "Six years later [after 1912] ... the company reversed course and declared that the northern part of Hibbing ... had to be moved"; proposal accepted in 1918. |
+| 7 | Mayor Victor Power's village agreed | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "The town council and Mayor Victor Power agreed." City/MineView call it "the village of Hibbing". |
+| 8 | The company paid for a new downtown to the south, with a grand new hotel | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: in 1918 they "accepted a proposal from the company to build a new downtown for Hibbing south of the city"; company "built the Androy Hotel, City Hall, and a new high school." "Grand" is descriptive, not a factual claim. |
+| 9 | Crews set houses on logs and rolled them south with horses, tractors and a steam crawler | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "Using horses, farm tractors, and a steam crawler ... workers placed logs underneath the structures ... rolled the buildings to their new locations." |
+| 10 | About two hundred buildings made the trip | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 ; https://www.hibbingmn.gov/474/Historical | MNopedia: "nearly two hundred structures" / "188 buildings"; City of Hibbing: "185 houses and 20 businesses" (205). Sources differ; "about two hundred" fits both. |
+| 11 | The biggest were cut into two or three pieces and moved separately | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "If a building was too large, they cut it into two or three pieces and moved each piece separately." |
+| 12 | Stories say families rode along inside | verified (as a story) | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "In some accounts, families continued to live in the houses as they moved." Script frames it as stories. |
+| 13 | One mother went into labor at the old address and gave birth at the new one (story) | verified (as a story) | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "In one story, a woman went into labor at the old address and gave birth to the child at the new one." |
+| 14 | Minnesota's historical society calls those stories legends | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia (a Minnesota Historical Society publication): "the people of Hibbing constructed legends about it. In some accounts..." |
+| 15 | Moving the town didn't save the old one | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: houses remained in what became North Hibbing; the company later mined that land too. |
+| 16 | The company came back for what was left of North Hibbing, bought it up and cleared it | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "In 1935, the mining company decided that they needed to mine that land as well ... they tore them down, paying their owners just a fraction of their value." |
+| 17 | Today part of old Hibbing lies inside the Hull-Rust mine | verified | https://www.hibbingmn.gov/474/Historical ; https://hibbingmineview.org/hull-rust-mine-view/ | City of Hibbing: "Six blocks of Old North Hibbing became part of the mine." |
+| 18 | A pit people call the Grand Canyon of the North | verified | https://www.hibbingmn.gov/474/Historical ; https://www.mprnews.org/story/2019/05/25/new-iron-range-overlook-massive-mine | City: "Hull Rust Mine View - 'Grand Canyon of the North'"; MPR: "It's been dubbed the 'Grand Canyon of the North.'" |
+| 19 | You can stand at the edge and look down at where part of Hibbing used to be | verified | https://www.mprnews.org/story/2019/05/25/new-iron-range-overlook-massive-mine ; https://www.hibbingmn.gov/474/Historical | Public Hull Rust Mine View overlooks the pit (relocated and reopened May 2019; open May–Sept per City page); the pit holds six blocks of old North Hibbing. |
+
+## On-screen text
+
+No labels yet (story.ts not written). This table must be filled and checked once labels exist.
+
+| Text | Status | Claim # |
+|---|---|---|
+
+## Fixes
+
+None. Every claim is verified.
+
+Optional precision notes (not required for VERIFIED):
+- Line 7: MNopedia's own wording is "nearly two hundred" (188); the City of Hibbing gives 185 houses and 20 businesses. "About two hundred" is acceptable; "nearly two hundred" would match MNopedia word-for-word if a label quotes a number.
+- Line 12: the mine view is seasonal (May through September per the City of Hibbing).

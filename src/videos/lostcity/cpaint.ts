@@ -49,13 +49,26 @@ export const paperTex = () => ctex("lcPaper", 700, 900, (g, r) => {
   for (let l = 0; l < 16; l++) { g.fillStyle = "rgba(42,38,34,0.5)"; g.fillRect(400, 660 + l * 13, 240 * (0.7 + 0.3 * r()), 5); }
 });
 /** the museum's routed board over its door: BOULDER DAM PARK MUSEUM */
-export const museumSignTex = () => ctex("lcMusSign", 1600, 400, (g, r) => {
-  g.fillStyle = "#6a4426"; g.fillRect(0, 0, 1600, 400);
-  for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(40,24,12,${(0.1 + 0.15 * r()).toFixed(2)})`; g.lineWidth = 2 + r() * 3; const y = r() * 400; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(500, y + (r() - 0.5) * 20, 1100, y + (r() - 0.5) * 20, 1600, y + (r() - 0.5) * 10); g.stroke(); }
-  g.strokeStyle = "#efe2c4"; g.lineWidth = 12; g.strokeRect(22, 22, 1556, 356);
-  g.fillStyle = "#f4e8cc"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = "900 128px Montserrat, sans-serif"; g.fillText("BOULDER DAM", 800, 130, 1480);
-  g.font = "900 128px Montserrat, sans-serif"; g.fillText("PARK MUSEUM", 800, 280, 1480);
+export const museumSignTex = () => ctex("lcMusSign2", 1600, 560, (g, r) => {
+  // a cream painted board with dark brown letters (Lost City review 1: grey on brown could not be read on a phone)
+  g.fillStyle = "#f1e6c8"; g.fillRect(0, 0, 1600, 560);
+  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(120,90,50,${(0.05 + 0.06 * r()).toFixed(2)})`; g.lineWidth = 2 + r() * 3; const y = r() * 560; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(500, y + (r() - 0.5) * 20, 1100, y + (r() - 0.5) * 20, 1600, y + (r() - 0.5) * 10); g.stroke(); }
+  g.strokeStyle = "#4a2c16"; g.lineWidth = 26; g.strokeRect(13, 13, 1574, 534);
+  g.fillStyle = "#3a2010"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = "900 170px Montserrat, sans-serif"; g.fillText("BOULDER DAM", 800, 180, 1460);
+  g.font = "900 170px Montserrat, sans-serif"; g.fillText("PARK MUSEUM", 800, 385, 1460);
+});
+/** a window's glass: the sky's pale blue-grey reflected, darker low, a white sash with a cross of muntins */
+export const windowTex = () => ctex("lcWinGlass", 256, 256, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#a8c4d4"); gr.addColorStop(0.55, "#6f8c9e"); gr.addColorStop(1, "#4a5e6c"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.moveTo(30, 0); g.lineTo(90, 0); g.lineTo(20, 256); g.lineTo(-40, 256); g.fill();
+  g.fillStyle = "#efe8da"; g.fillRect(0, 0, 256, 18); g.fillRect(0, 238, 256, 18); g.fillRect(0, 0, 18, 256); g.fillRect(238, 0, 18, 256); g.fillRect(120, 0, 16, 256); g.fillRect(0, 120, 256, 16);
+});
+/** a plank door: vertical boards, two cross battens, a dark iron knob plate */
+export const doorTex = () => ctex("lcDoorT", 256, 512, (g, r) => {
+  g.fillStyle = "#8a5c36"; g.fillRect(0, 0, 256, 512);
+  for (let i = 0; i < 5; i++) { g.fillStyle = `rgb(${130 + Math.round(r() * 20)},${86 + Math.round(r() * 14)},${50 + Math.round(r() * 10)})`; g.fillRect(i * 51 + 3, 0, 46, 512); }
+  g.fillStyle = "#6a4426"; g.fillRect(0, 90, 256, 34); g.fillRect(0, 390, 256, 34);
 });
 /** a field notebook's open page: a ruled room plan sketch and lines of notes */
 export const noteTex = () => ctex("lcNote", 512, 360, (g, r) => {
