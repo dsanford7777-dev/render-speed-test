@@ -10,8 +10,11 @@ import { SHAKE } from "../shared/shake";
 export type { V3 };
 
 export type ShotDef = { id: number; g: string; a: number; b: number; k: "3d" };
-const A = (seg: number) => (seg === 0 ? 0 : Math.ceil(SEG_TIMES[seg][0] * FPS));
-const W = (seg: number, w: string) => wordAt(seg, w);
+// (guard added by the Lake Mead fix 10 thread so the shared render bundle loads: this skeleton's cuts still name the fdny
+// segments past the 12 Hibbing has, and SEG_TIMES[seg] was undefined at import, which broke every render on main)
+const SEG_LAST = SEG_TIMES.length - 1, segC = (seg: number) => Math.min(seg, SEG_LAST);
+const A = (seg: number) => (seg === 0 ? 0 : Math.ceil(SEG_TIMES[segC(seg)][0] * FPS));
+const W = (seg: number, w: string) => wordAt(segC(seg), w);
 const norm = (s: string) => s.toLowerCase().replace(/[^\w]/g, "");
 /** the exact frame of the n-th (1-based) match of w in a segment */
 const Wc = (seg: number, w: string, n = 1) => { const ws = words().filter((x) => x.seg === seg && norm(x.w) === norm(w)); const hit = ws[n - 1] ?? ws[ws.length - 1]; return hit ? Math.ceil(hit.s * FPS) : W(seg, w); };
