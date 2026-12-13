@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "qgn7vD4wX4c",
+    "action": "delete",
+    "title": "HQ Ordered an AI Captain to Shoot. He Did It Once, Then Refused #ai #shorts"
   }
 ]
