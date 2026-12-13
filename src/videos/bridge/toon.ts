@@ -890,6 +890,9 @@ export type FrontOpts = {
   /** a broken arm (front view, stand): the left forearm folded across the chest in a cloth sling of this colour, knotted at
    *  the right shoulder (Lake Mead review: "one broken arm" needs the arm in a sling) */
   armSling?: string;
+  /** with armSling: the sling drawn as a triangular cloth with its folds, and the bare hand (fingers and thumb) out past its end
+   *  (Lake Mead fix 10: a plain white rectangle with no hand read as an empty tray). Off by default: other videos unchanged */
+  slingHand?: boolean;
   /** a bandaged hand (front view): a white wrap drawn round that hand ("l" or "r"), a visible wound dressing (Clark review 1:
    *  "shot in the hand" needs a hand you can see is bandaged) */
   bandage?: "l" | "r";
@@ -1137,7 +1140,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   if (opts.armSling) { // the cradle: a cloth trough under and round the folded forearm, the hand peeking out past it
     const S = sh(-1), y0 = S[1] + 0.42 * HH, xl = tcx - 1.12 * T.a - 10 * u, xr = tcx + 0.5 * T.a;
-    p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
+    if (!opts.slingHand) p.poly([[xl, y0 - 0.12 * HH], [xr, y0 - 0.14 * HH], [xr - 6 * u, y0 + 0.12 * HH], [xl + 10 * u, y0 + 0.2 * HH]], opts.armSling, 2.2 * u);
+    else { // a triangular cloth: its long top edge along the forearm, its point hanging under the elbow, two fold lines, the hand out
+      // past its end, fingers curled over the cloth's edge and the thumb up
+      p.poly([[xl - 2 * u, y0 - 0.13 * HH], [xr, y0 - 0.15 * HH], [xr - 4 * u, y0 + 0.06 * HH], [xl + 6 * u, y0 + 0.34 * HH]], opts.armSling, 2.2 * u);
+      for (const k of [0.35, 0.65]) p.stroke([[xl + 4 * u + (xr - xl) * k * 0.2, y0 + 0.24 * HH * (1 - k)], [xl + (xr - xl) * (0.35 + 0.5 * k), y0 - 0.08 * HH]], 1.6 * u, "#b8b2a4");
+      const hx = xr + 7 * u, hy = y0 - 0.06 * HH;
+      p.ell(hx, hy, 9 * u, 11 * u, skin, 2.2 * u);
+      for (let k = 0; k < 4; k++) p.ell(hx + 7 * u, hy - 7 * u + k * 5 * u, 5 * u, 2.8 * u, skin, 1.6 * u);
+      p.ell(hx - 2 * u, hy - 12 * u, 3 * u, 5.5 * u, skin, 1.6 * u, 0, 360, 20); }
   }
   if (opts.bandage) { // a white dressing wound round the hand: a rounded wrap with two wrap lines
     const a = arms.find((x, i) => (opts.bandage === "l" ? (opts.armSling ? i === 0 : x.pts[2][0] < tcx) : x.pts[2][0] >= tcx));

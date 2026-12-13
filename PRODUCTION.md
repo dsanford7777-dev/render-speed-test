@@ -505,6 +505,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A launch read as a tub from straight astern; turn it to a three-quarter view so its bow and cabin show.
 - (new) Look at `sed`/Python edits that put a comment in the middle of a line: in fix 9 a comment again swallowed a `found(...)` call after it.
 
+**Lake Mead fix 10 (Dec 13: 15 review faults)**
+- (new) Three wreck shots on the bed need three different places, not three distances: low off a front quarter (hook), from behind a rear quarter craning up (shallow), head-on rising (raise). Keep the elevation at 20 degrees or less; a high rear view reads as an X and a high nose view as a cross.
+- (new) A glare sprite far out past the glazing sits behind the pilot's head and only greys the glass. Put the bloom just inside the glazing, ahead of his face, with a starburst of thin rays, so it reads as the sun and not as haze.
+- (new) A seated figure needs a seat back, a post and a foot plate, and a wheel his hands are on. A box with no back reads as a crate.
+- (new) A sling drawn as a flat white shape reads as a tray. Draw a triangle of cloth with fold lines and a bare hand past its end (`slingHand` in bridge/toon.ts, off by default).
+- (new) Foreground stones need an opaque, textured material that fits the set. Transparent green discs read as glass.
+- (new) A lone set rock near the lens is cut by the frame edge as the camera moves. Find it by its index (the set's `rr()` formula is plain JS) and skip it, instead of moving the camera.
+- (new) Ruins read as low dry-stone walls only when they are courses of rounded stones with a few fallen ones. Thin jagged slabs read as crystals.
+- (new) From water level a far shore is always close to one horizontal line. Break its top with outcrops (rocks only on the far bank: on the near side they rose as a boulder behind the St. Thomas sign). Islets 40-150 m out did not show from the rafts and were dropped.
+- (new) A flat fallen part on a bed of the same colour disappears. Tilt it a little, darken it, and give it panel lines (rudder hinge, trim tabs).
+
 **Yerkes review 1 (Dec 11: 24 faults)**
 - (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
 - (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.
