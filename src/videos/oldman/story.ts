@@ -213,7 +213,7 @@ const SPOT_I = 6;
 /** the bosun's chair: Niels sits on its plank in front of the nose; the plank's ends along the camera's right (so the ropes run
  *  up beside him, never across his head) to a ring 1 m above his hard hat */
 const SEAT: V3 = FL(-5.5, -3.35, -1.2);
-const chairAt = (r: V3) => { const p = add(SEAT, 0, -0.3, 0), a = add(SEAT, r[0] * 0.46, -0.02, r[2] * 0.46), b = add(SEAT, -r[0] * 0.46, -0.02, -r[2] * 0.46), ring = add(p, 0, 3.1, 0);
+const chairAt = (r: V3) => { const p = add(SEAT, 0, -0.3, 0), a = add(SEAT, r[0] * 0.3, -0.02, r[2] * 0.3), b = add(SEAT, -r[0] * 0.3, -0.02, -r[2] * 0.3), ring = add(p, 0, 3.1, 0);
   const at = (e: V3, h: number) => L3(e, ring, (h - 0.28) / 2.82);
   return { p, chair: { a, b, ring }, hw: [at(a, 0.92), at(b, 0.92)] as V3[], cable: [FL(6.2, 0.3, ring[2] - FACE.z), FL(3.6, 0.42, ring[2] - FACE.z), FL(-1.0, 0.42, ring[2] - FACE.z), FL(-1.9, 0.3, ring[2] - FACE.z), ring] as V3[] }; };
 const HUNG_R: V3 = nrm([0.97, 0, -0.25]);
@@ -236,7 +236,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // And in 2000, New Hampshire put it on the quarter.: the new quarter stood on its edge on a stone wall by the lake, the face's
   // side up, the mountain behind it across the water
   quarter: (s, f) => { const c: V3 = [COIN_WALL[0], PLAZA.y + 0.55 + 0.01213, COIN_WALL[2]];
-    const cam = move({ pos: add(c, 0.012, -0.0085, -0.118), look: add(c, 0, -0.0022, 0), fov: 40 }, { pos: add(c, -0.006, -0.0085, -0.106), look: add(c, 0, -0.0022, 0), fov: 40 }, f, s.a, s.b);
+    const cam = move({ pos: add(c, 0.014, -0.0052, -0.158), look: add(c, 0.002, -0.0052, 0), fov: 40 }, { pos: add(c, -0.006, -0.0052, -0.148), look: add(c, 0, -0.0052, 0), fov: 40 }, f, s.a, s.b);
     return { light: "summer", dof: 0.3, focus: c, cam, closeup: true, near: 0.01, coin: { p: c, rx: -PI / 2 }, subjects: [["the quarter", c, 0.012]] }; },
   // Surveyors first spotted it in 1805:: two surveyors in the valley seen from behind and to one side, low, both turned up to
   // the cliff, one pointing at it, the other with his compass on its staff; the mountain rising behind them with the face on
@@ -345,8 +345,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The face rode on license plates,: a parked car on the highway's shoulder from behind, low and close: its New Hampshire plate
   // with the profile; on "highway signs" a whip to the route sign beside the road, the profile on its shield
   plates: (s, f) => { const car = gp(ROAD.carX, ROAD.carZ);
-    if (f < PL2) { const cam = move({ pos: add(car, -2.3, 1.05, -7.2), look: add(car, -0.1, 0.95, -1.4), fov: 40 }, { pos: add(car, -2.1, 1.02, -6.8), look: add(car, -0.1, 0.95, -1.4), fov: 40 }, f, s.a, PL2);
-      return { light: "summer", dof: 0.03, focus: PLATE, cam, subjects: [["the plate", PLATE, 0.05]], wholes: [["the car", add(car, -0.95, 0.05, -2.5), add(car, 0.95, 1.44, 2.5)]] }; }
+    if (f < PL2) { const cam = move({ pos: add(car, -2.0, 0.72, -6.6), look: add(car, -0.1, 0.62, -1.4), fov: 40 }, { pos: add(car, -1.8, 0.7, -6.2), look: add(car, -0.1, 0.62, -1.4), fov: 40 }, f, s.a, PL2);
+      return { light: "summer", dof: 0.03, focus: PLATE, cam, fg: [fgAt(cam, "shrub", 2.3, -0.75, 0.4, 0.8)], subjects: [["the plate", PLATE, 0.05]], wholes: [["the car", add(car, -0.95, 0.05, -2.5), add(car, 0.95, 1.44, 2.5)]] }; }
     const cam = move({ pos: add(SIGN, 0.6, -0.3, -3.6), look: add(SIGN, 0, -0.35, 0), fov: 44 }, { pos: add(SIGN, 0.2, -0.35, -3.3), look: add(SIGN, 0, -0.35, 0), fov: 44 }, f, PL2, s.b);
     return { light: "summer", dof: 0.05, focus: SIGN, cam, subjects: [["the route sign", SIGN, 0.05]],
       wholes: [["the route sign", add(SIGN, -0.39, -0.39, -0.02), add(SIGN, 0.39, 0.39, 0.02)]] }; },
@@ -409,15 +409,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.02, focus: head(V), face: "gone", cam, people: [P("visitor", V, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75 } })],
         subjects: [["the visitor", head(V), 0.25]] }; }
     const mx = (PROFILERS[0] + PROFILERS[6]) / 2, cam = move({ pos: [mx + 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 24.0], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, { pos: [mx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ - 23.2], look: [mx, PLAZA.y + 1.75, PLAZA.rowZ], fov: 46 }, f, PZ2, s.b);
-    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 4.2, -1.25, 0, 1.4), fgAt(cam, "shrub", 4.8, 1.35, 0.6, 1.2), fgAt(cam, "rock", 6.5, 0.1, 0.3, 1.0)], subjects: [["a profiler", PLATE_AT(3), 0.2], ["the far profiler", PLATE_AT(0), 0.2], ["the near profiler", PLATE_AT(6), 0.2]],
+    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 3.4, -0.68, 0, 0.9), fgAt(cam, "shrub", 3.9, 0.74, 0.6, 0.85), fgAt(cam, "rock", 2.35, 0.32, 0.3, 0.5)], subjects: [["a profiler", PLATE_AT(3), 0.2], ["the far profiler", PLATE_AT(0), 0.2], ["the near profiler", PLATE_AT(6), 0.2]],
       wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.5, PLAZA.y + PROF_H(i) + 0.92, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
   // Stand on the right spot, line one up: over the visitor's shoulder as he stands on the marker's footprints, his profiler in
   // front of him and the empty cliff far beyond; on "with the cliff, and the Old Man is back." a whip to his eye line: the steel
   // profile sits on the cliff's edge where the face was, high in the frame
   spot: (s, f) => { const m = MARK(SPOT_I), V: V3 = [m[0], groundY(m[0], m[2]), m[2]], pl = PLATE_AT(SPOT_I);
     if (f < BK2) { const dl = nrm(sub(FL(-0.5, -7.0, 0), pl)), pr: V3 = nrm([dl[2], 0, -dl[0]]);
-      const p0 = add(V, -dl[0] * 2.8 - pr[0] * 0.4, 1.75, -dl[2] * 2.8 - pr[2] * 0.4), lk = [pl[0] + dl[0] * 30, PLAZA.y + 2.6, pl[2] + dl[2] * 30] as V3;
-      const cam = slide({ a: s.a, b: BK2 }, f, p0, lk, 0.25, 44);
+      const p0 = add(V, -dl[0] * 2.0 - pr[0] * 0.35, 3.05, -dl[2] * 2.0 - pr[2] * 0.35), lk = [pl[0] + dl[0] * 30, PLAZA.y - 9.6, pl[2] + dl[2] * 30] as V3;
+      const cam = slide({ a: s.a, b: BK2 }, f, p0, lk, 0.25, 52);
       return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
         subjects: [["the visitor", head(V), 0.25], ["the profiler", pl, 0.2]],
         wholes: [["the profiler", [m[0] - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [m[0] + 0.5, PLAZA.y + PROF_H(SPOT_I) + 0.92, PLAZA.rowZ + 0.05]]] }; }
@@ -459,6 +459,14 @@ const S = (g: string) => SHOTS.find((x) => x.g === g)!.a;
 const DARK = "#2f2a3a", RED = "#c0402a", GREEN = "#2e6a44";
 /** the pill's second line size */
 export const SUB = 50;
+/** a label never repeats the caption on screen with it (contact review 2: "a stamp that repeats the caption's words is not
+ *  made"): it is kept to the longest stretch of its frames during which no caption group showing one of its words is up */
+const tok = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 1);
+const offCaption = (i: Item): Item => { const mine = new Set(tok(i.text));
+  const bad = GROUPS.map((g, k) => [GROUP_STARTS[k], GROUP_STARTS[k + 1] ?? TOTAL, g] as const).filter(([a, b, g]) => b > i.f0 && a < i.f1 && g.ws.some((w) => tok(w.w).some((t) => mine.has(t))));
+  let best: [number, number] = [i.f0, i.f0], cur = i.f0;
+  for (const [a, b] of [...bad, [i.f1, i.f1] as const].sort((x, y) => x[0] - y[0])) { if (Math.min(a, i.f1) - cur > best[1] - best[0]) best = [cur, Math.min(a, i.f1)]; cur = Math.max(cur, b); }
+  return { ...i, f0: best[0], f1: best[1] }; };
 export const ITEMS = (): Item[] => ([
   { key: "2000", kind: "stamp", text: "2000", f0: S("quarter"), f1: B("quarter"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
   { key: "1805", kind: "stamp", text: "1805", f0: S("surveyors"), f1: B("surveyors"), x: 26, y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 150 },
@@ -473,7 +481,7 @@ export const ITEMS = (): Item[] => ([
   { key: "david", kind: "pill", text: "DAVID NIELSEN", sub: "Caretaker", f0: snap(W(9, "david")), f1: B("david"), x: 64, y: 21, size: 66, tail: true, tailPx: 60 },
   { key: "may3", kind: "stamp", text: "MAY 3, 2003", f0: S("trail"), f1: B("trail"), y: 21.5, rot: -3, bg: DARK, fg: "#ffffff", size: 120 },
   { key: "lake", kind: "pill", text: "PROFILE LAKE", f0: snap(Wc(17, "by")), f1: PZ2, y: 21, size: 74 },
-] as Item[]).filter((i) => i.f1 > i.f0)
+] as Item[]).map(offCaption).filter((i) => i.f1 - i.f0 >= 18)
   .map((i) => ({ ...i, f0: Math.max(i.f0, shotAt(i.f1 - 1).a) })).map((i) => ({ ...i, size: i.kind === "stamp" ? Math.min(i.size ?? 160, 900 / i.text.length) : i.kind === "call" ? Math.min(i.size ?? 130, 1150 / i.text.length) : i.size }))
   .map((i) => { const n = i.text.length, fit = i.kind === "stamp" ? Math.min(i.size ?? 160, 700 / (n * 0.75)) : i.kind === "pill" ? Math.min(i.size ?? 66, 840 / (n * 0.68)) : Math.min(i.size ?? 130, 960 / (n * 0.7));
     const halfPx = i.kind === "stamp" ? (fit + 80) / 2 + 24 : i.kind === "pill" ? (fit * 1.05 + (i.sub ? SUB * 1.1 : 0) + 60) / 2 : fit / 2;

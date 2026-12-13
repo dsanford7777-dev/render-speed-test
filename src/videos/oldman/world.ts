@@ -190,7 +190,7 @@ export class OmWorld {
     const light: Light = st.light, L = LP[light], set = SETOF(light);
     const c = st.cam;
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = set !== "notch" || st.closeup ? 0.02 : st.near ?? 0.1; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = st.near ?? (set !== "notch" || st.closeup ? 0.02 : 0.1); cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...(st.focus ?? c.look)), dist = cam.position.distanceTo(focus);
     cam.layers.enable(NOINK);
     // ---- lights ----

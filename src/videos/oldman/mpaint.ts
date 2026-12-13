@@ -83,6 +83,12 @@ export const steelTex = () => ctex("omSteel3", 512, 512, (g, r) => {
   g.fillStyle = "#6a4430"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,90,56,0.22)" : "rgba(40,28,22,0.16)"; g.fillRect(r() * 512, r() * 512, 1.5 + r() * 2.5, 20 + r() * 70); } g.restore();
   g.strokeStyle = "#8a7a6c"; g.lineWidth = 8; profilePath(g, 60, 12, 488, true, 0.3); g.stroke();
 });
+/** the plaza wall's cap stone: speckled grey granite (feldspar, mica and quartz grains), seen up close round the quarter */
+export const graniteTex = () => ctex("omGranite2", 512, 512, (g, r) => {
+  g.fillStyle = "#9c968e"; g.fillRect(0, 0, 512, 512);
+  const cols = ["rgba(70,66,62,0.35)", "rgba(50,48,46,0.4)", "rgba(214,208,200,0.4)", "rgba(178,152,134,0.3)", "rgba(124,118,112,0.35)"];
+  for (let i = 0; i < 9000; i++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.ellipse(r() * 512, r() * 512, 1 + r() * 3.5, 1 + r() * 2.5, r() * 3.14, 0, 6.283); g.fill(); }
+});
 export const texRep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
 
 /** Profile Plaza's standing marks: a bronze plaque with a pair of footprints cast in it (where to stand) */

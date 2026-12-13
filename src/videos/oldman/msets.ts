@@ -11,7 +11,7 @@ import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, groundY, sst } from "./place";
-import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex } from "./mpaint";
+import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex, graniteTex, texRep } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -168,14 +168,14 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
   const h = (x: number, y: number, z: number) => { const v = Math.sin(Math.round(x * 2.5) * 127.1 + Math.round(y * 2.5) * 311.7 + Math.round(z * 2.5) * 74.7) * 43758.5453; return v - Math.floor(v); };
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + (h(x, y, z) - 0.5) * 0.3 + 0.18 * Math.sin(y * 1.7 + z * 0.8), y + (h(y, z, x) - 0.5) * 0.15, z + (h(z, x, y) - 0.5) * 0.25); }
   let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals();
-  const m = new THREE.Mesh(mg, smoothShade(lam("omScar3", () => ({ color: "#a39c94" })), 0.9, 0.1, "omScarSm3")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+  const m = new THREE.Mesh(mg, smoothShade(lam("omScar4", () => ({ color: "#8e8780" })), 0.9, 0.1, "omScarSm4")); m.castShadow = true; m.receiveShadow = true; G.add(m);
   // the old epoxy: seams across the stump's near (-z) face and over its front, where the joints were
-  const ep = M("omEpoxyOld", "#5e5a56");
+  const ep = M("omEpoxyOld2", "#dcd8ce");
   LEDGE_Y.slice(1, 5).forEach((y, j) => { const x0 = Math.min(2.9, (PROFILE.find(([, py]) => py <= y)?.[0] ?? -4) * 0.55 + 1.1) + 0.05;
-    const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.3 + 0.06 * Math.sin(k * 2.3)));
-    G.add(seam(pts, 0.14, ep));
-    const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.05 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
-    G.add(seam(fr, 0.14, ep)); });
+    const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.47 + 0.06 * Math.sin(k * 2.3)));
+    G.add(seam(pts, 0.16, ep));
+    const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.38 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
+    G.add(seam(fr, 0.16, ep)); });
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
@@ -294,6 +294,8 @@ export function buildNotch(): NotchSet {
   const plaza = new THREE.Group(); G.add(plaza);
   { const pav = smoothShade(lam("omPaver", () => ({ color: "#b4aca2" })), 1.6, 0.06, "omPaverSm"); const pad = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.4, PLAZA.z - PLAZA.hz, PLAZA.x + PLAZA.hx, PLAZA.y + 0.02, PLAZA.z + PLAZA.hz), pav); pad.position.x += ox; pad.receiveShadow = true; plaza.add(pad);
     const wall = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, PLAZA.z + PLAZA.hz - 0.5, PLAZA.x + PLAZA.hx, PLAZA.y + 0.55, PLAZA.z + PLAZA.hz), smoothShade(lam("omWall", () => ({ color: "#8e867c" })), 1.4, 0.1, "omWallSm")); wall.position.x += ox; wall.castShadow = true; wall.receiveShadow = true; plaza.add(wall);
+    // the cap: a speckled granite top (the quarter stands on it in two close-ups; contact review 2: a plain flat top was dead ground)
+    { const cap = new THREE.Mesh(new THREE.PlaneGeometry(2 * PLAZA.hx, 0.5), new THREE.MeshLambertMaterial({ map: texRep(graniteTex(), (2 * PLAZA.hx) / 0.08, 0.5 / 0.08) })); cap.rotation.x = -Math.PI / 2; cap.position.set(ox + PLAZA.x, PLAZA.y + 0.5505, PLAZA.z + PLAZA.hz - 0.25); cap.receiveShadow = true; plaza.add(cap); }
     // its near face laid in coursed granite blocks with dark joints (contact review 2: the bare face read as a featureless plane)
     { const wb = new Batch(), ms = ["#9a9288", "#8a8379", "#a39b90", "#938b80"].map((c, i) => smoothShade(lam("omWallBlk" + i, () => ({ color: c })), 2.2, 0.08, "omWallBlkSm" + i)), zf = PLAZA.z + PLAZA.hz - 0.5, gap = 0.012;
       for (let row = 0; row < 3; row++) { const y0 = PLAZA.y - 0.2 + row * 0.25; let x = PLAZA.x - PLAZA.hx + (row % 2) * 0.3, k = row * 17;
