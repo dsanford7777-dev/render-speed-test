@@ -1,9 +1,8 @@
 [
   {
-    "channel": "shorts",
-    "videoId": "hVtV4zXzdjA",
-    "action": "replace_text",
-    "find": "the New York Times of November 19, 1883",
-    "replace": "the New York Times (November 1883)"
+    "channel": "ai",
+    "videoId": "_Xx7eW1HnZY",
+    "action": "delete",
+    "title": "An AI Soldier Said Merry Christmas. Then He Shot a Man Burying His Dead #ai #shorts"
   }
 ]
