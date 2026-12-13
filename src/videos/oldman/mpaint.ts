@@ -76,9 +76,11 @@ export const emblemTex = () => ctex("omEmblem", 640, 820, (g, r) => {
 
 /** the steel profilers' cut plates: the profile cut from dark weathered steel on a transparent ground (alpha-tested), facing
  *  left, a lighter rim along its cut edge so the outline reads at a distance */
-export const steelTex = () => ctex("omSteel2", 512, 512, (g, r) => {
+export const steelTex = () => ctex("omSteel3", 512, 512, (g, r) => {
   g.clearRect(0, 0, 512, 512); g.fillStyle = "#4e4440"; profilePath(g, 60, 12, 488, true, 0.3); g.fill();
-  g.save(); g.globalCompositeOperation = "source-atop"; for (let i = 0; i < 160; i++) { g.fillStyle = r() > 0.5 ? "rgba(120,80,50,0.18)" : "rgba(30,24,22,0.18)"; g.beginPath(); g.arc(r() * 512, r() * 512, 10 + r() * 30, 0, 6.283); g.fill(); } g.restore();
+  g.save(); g.globalCompositeOperation = "source-atop"; // weathering steel: an even rust brown with fine vertical run-off streaks (contact review 2: big round blotches read as a
+  // leopard print)
+  g.fillStyle = "#6a4430"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,90,56,0.22)" : "rgba(40,28,22,0.16)"; g.fillRect(r() * 512, r() * 512, 1.5 + r() * 2.5, 20 + r() * 70); } g.restore();
   g.strokeStyle = "#8a7a6c"; g.lineWidth = 8; profilePath(g, 60, 12, 488, true, 0.3); g.stroke();
 });
 export const texRep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };

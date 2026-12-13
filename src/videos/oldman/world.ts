@@ -65,13 +65,14 @@ export const OUT: Record<string, Who> = {
   crew1: who({ jacket: "#8a8c90", pants: "#3a4a6a", boots: "#3a2a1e", hat: "cap", cap: "#d8702a", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a8c90", shirt: "#8a8c90", sleeve: "#8a8c90" } as Outfit, 7041, "crew1"),
   crew2: who({ jacket: "#6a7040", pants: "#5a4e3e", boots: "#3a2a1e", hat: "cap", cap: "#c8b080", skin: "#e8bc96", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#6a7040", shirt: "#6a7040", sleeve: "#6a7040" } as Outfit, 7042, "crew2"),
   // the state park trail crew, May 3, 2003: forest-green park shirts, tan trousers, orange hard hats
-  trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#f0caa4", hair: "#4a3424", buttons: "#2e5a3a", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
+  // (contact review 2: a park cue) a ranger's tan campaign hat with a brown band over the forest-green park uniform
+  trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "broad", cap: "#c8a870", band: "#5a3a22", hatLevel: true, skin: "#f0caa4", hair: "#4a3424", buttons: "#c8a050", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
   // the second trail-crew member: a tan park shirt, a dark green cap, no moustache (contact review 1: the two read as twins)
-  trail2: who({ jacket: "#b8a070", pants: "#4a4a3a", boots: "#3a2a1e", hat: "cap", cap: "#2e4a2e", skin: "#c8946a", hair: "#2a2018", buttons: "#8a7448", shirt: "#b8a070", sleeve: "#b8a070", browLow: true, browUnderBrim: true } as Outfit, 7053, "trail2"),
+  trail2: who({ jacket: "#2e5a3a", pants: "#4a4a3a", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#c8946a", hair: "#2a2018", buttons: "#c8a050", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7053, "trail2"),
   // 2003: the state's people who chose not to rebuild (a grey suit and red tie; a camel jacket and glasses; a green cardigan)
   off1: who(H({ jacket: "#4a4c52", pants: "#4a4c52", boots: "#141418", hat: "hair", hair: "#b8b4ae", browCol: "#8a8680", buttons: "#2a2a2e", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#a82a2a" }) as Outfit, 7081, "off1"),
   off2: who(H({ jacket: "#a8865a", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", buttons: "#6a5030", skin: "#d8a47e", shirt: "#e8e4d8", tie: "#2a3a5a", glasses: true }) as Outfit, 7082, "off2"),
-  off3: who(H({ jacket: "#3e6a4a", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#2a4a32", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
+  off3: who(H({ jacket: "#7a2e34", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#4a1a1e", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
   // a hiker on the cliff top, the size cue for the face (a look nobody else wears: a purple jacket, a teal cap)
   hiker: who({ jacket: "#6a3a7a", pants: "#3a3a44", boots: "#3a2a1e", hat: "cap", cap: "#2a7a8a", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#6a3a7a", shirt: "#6a3a7a", sleeve: "#6a3a7a" } as Outfit, 7091, "hiker"),
   // a boy in 2000 with the new quarter: a yellow jacket, bare-headed
@@ -204,11 +205,12 @@ export class OmWorld {
     this.notch.group.visible = set === "notch"; this.room.group.visible = set === "room";
     if (set === "notch") { const N = this.notch;
       N.skies.summer.visible = light !== "grey"; N.skies.grey.visible = light === "grey";
-      const gone = st.face === "gone"; N.ledges.visible = !gone; N.rodsOn.visible = !gone && st.face !== "bare"; N.rodsGone.visible = gone; N.scar.visible = gone;
+      const gone = st.face === "gone"; N.ledges.visible = !gone; N.rodsOn.visible = !gone; N.rodsGone.visible = gone; N.scar.visible = gone;
       // the rods' hardware (anchors, rods, turnbuckles; "later": the cables) can be left out of a shot where a person works on
       // the forehead (contact review 1: rods ran through legs); the crack, the epoxy and the moss stay
       const hw = st.rods !== false;
-      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      const bare = st.face === "bare";
+      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
       { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });

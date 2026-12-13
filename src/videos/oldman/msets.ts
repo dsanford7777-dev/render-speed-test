@@ -132,7 +132,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
       const tb = turnbuckle(0.6, iron); tb.position.copy(mid); tb.quaternion.setFromUnitVectors(V(0, 1, 0), bolt.clone().sub(a).normalize()); G.add(tb);
       anchor(G, V(a.x, 0.2, z), iron); }
     else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar
-      const e = V(0.2, 0.06, z + 0.1 * i), d1 = V(-1.6, -1.6 - 0.5 * i, z + 0.2), d2 = V(-1.75, -2.9 - 0.8 * i, z + 0.35);
+      const e = V(0.3, 0.06, z + 0.1 * i), d1 = V(-0.9, -0.9 - 0.4 * i, z + 0.2), d2 = V(-2.35, -2.6 - 0.8 * i, z + 0.35); // off the edge and down clear of the stump
       rod(bolt, e, 0.055, rust); rod(e, d1, 0.055, rust); rod(d1, d2, 0.055, rust);
       const tb = turnbuckle(0.6, iron); tb.position.copy(e.clone().lerp(d1, 0.6)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d1.clone().sub(e).normalize()); G.add(tb); }
   });
@@ -140,7 +140,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
   [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const b = V(bx, 0.16, z), m = M("omCable", "#7a7c80");
     const u = anchor(G, V(bx, 0.04, z), iron); u.name = "later";
     if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
-    else { rod(b, V(0.1, 0.06, z), 0.025, m); rod(V(0.1, 0.06, z), V(-1.6, -3.5 - i, z + 0.2), 0.035, m); } });
+    else { rod(b, V(0.3, 0.06, z), 0.025, m); rod(V(0.3, 0.06, z), V(-0.8, -0.6, z + 0.1), 0.035, m); rod(V(-0.8, -0.6, z + 0.1), V(-2.3, -3.6 - i, z + 0.2), 0.035, m); } });
   // the epoxy: grey seams the caretakers pressed into the cracks: the long crack across the forehead's top (a dark crack, its
   // filled middle stretch grey), and the joints between the ledges on the near (-z) side
   const ep = M("omEpoxy2", "#9a968e"), crackM = M("omCrack", "#3a3430");
@@ -151,23 +151,32 @@ export const buildRods = (gone: boolean): THREE.Group => {
     LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.12, x0 = -3.4, x1 = 1.4;
       const pts = Array.from({ length: 9 }, (_, k) => V(x0 + ((x1 - x0) * k) / 8, y + 0.07 * Math.sin(k * 1.9 + j), zf + 0.05 * Math.sin(k * 2.7)));
       const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
-  else { // pale lenses of old epoxy left on the bare rock, pressed into it (no blocks standing out of the wall)
-    const l: Fol = []; for (let i = 0; i < 7; i++) { const y = -1.0 - rr(i * 3.1) * 9, z = -2.8 + rr(i * 5.7) * 5.2;
-      l.push({ g: rockGeo(0.5, i + 900, 1, 0.3), m: new THREE.Matrix4().compose(V(0.35, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2)), V(1, 0.5 + 0.4 * rr(i), 1.4)), tint: 1 }); }
-    G.add(new THREE.Mesh(mergeFacets(l), M("omEpoxyG", "#c4c0b6"))); }
+  // (gone: the old epoxy is on the scar, buildScar)
   // moss on the forehead's top near the brow (dark green patches lying on the rock; the caretakers sprayed it off)
   if (!gone) { const l: Fol = []; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.12 + 0.5 * rr(i * 3.3); l.push({ g: rockGeo(0.09 + 0.07 * rr(i * 4.4), i + 950, 1, 0.35), m: M4(-0.7 + r * Math.cos(a) * 0.6, 0.175, -1.6 + r * Math.sin(a), rr(i) * 6, 1), tint: 0.85 + 0.3 * rr(i) }); }
     const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#55683a")); mo.name = "moss"; G.add(mo); }
   G.traverse((o) => { o.castShadow = false; }); return noInk(G);
 };
 
-/** the bare scar where the face hung (gone): fresher granite, a broken stump of blocks standing a little out from the cliff's
- *  edge down the old face's height and a few boulders on the top's corner, so the empty skyline is ragged, never one straight
- *  sheet edge (contact review 1) */
-const buildScar = (): THREE.Group => { const G = new THREE.Group(), l: Fol = [];
-  for (let i = 0; i < 30; i++) { const y = -0.6 - rr(i * 3.1) * 13.5, z = -3.6 + rr(i * 5.7) * 7.2, s = 0.55 + rr(i * 2.3) * 0.6; l.push({ g: rockGeo(s, i + 70, 1, 0.8), m: M4(0.1 - 0.4 * rr(i * 7.7), y, z, rr(i) * 6, 1), tint: 0.92 + 0.1 * rr(i * 9) }); }
-  for (let i = 0; i < 7; i++) { const s = 0.7 + 0.8 * rr(i * 4.9); l.push({ g: rockGeo(s, i + 120, 1, 0.6), m: M4(0.6 + 2.4 * rr(i * 1.3), 0.1, -3 + i, rr(i) * 6, 1), tint: 0.95 }); }
-  const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omScar2", () => ({ color: "#a29c94", vertexColors: true })), 0.9, 0.1, "omScarSm2")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+/** the bare scar where the face hung (gone): a broken stump of fresher, paler granite following the old profile 2.3 m further
+ *  back (so the empty skyline is ragged, never one straight sheet edge), no loose boulders on the wall (contact review 2), and
+ *  the caretakers' old epoxy left in it: pale grey seams along the old joints and cracks, standing proud of the raw rock */
+const buildScar = (): THREE.Group => { const G = new THREE.Group();
+  const sh = new THREE.Shape(); sh.moveTo(3.2, 0.05); for (const [x, y] of PROFILE) sh.lineTo(Math.min(2.9, x * 0.55 + 1.1), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+  const d = FACE.depth * 0.9, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 2, curveSegments: 4, steps: 5 }); geo.translate(0, 0, -d / 2);
+  const g2 = geo.toNonIndexed(), p = g2.attributes.position as THREE.BufferAttribute;
+  const h = (x: number, y: number, z: number) => { const v = Math.sin(Math.round(x * 2.5) * 127.1 + Math.round(y * 2.5) * 311.7 + Math.round(z * 2.5) * 74.7) * 43758.5453; return v - Math.floor(v); };
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + (h(x, y, z) - 0.5) * 0.3 + 0.18 * Math.sin(y * 1.7 + z * 0.8), y + (h(y, z, x) - 0.5) * 0.15, z + (h(z, x, y) - 0.5) * 0.25); }
+  let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals();
+  const m = new THREE.Mesh(mg, smoothShade(lam("omScar3", () => ({ color: "#b2aaa0" })), 0.9, 0.1, "omScarSm3")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+  // the old epoxy: seams across the stump's near (-z) face and over its front, where the joints were
+  const ep = M("omEpoxyOld", "#d8d4ca");
+  LEDGE_Y.slice(1, 5).forEach((y, j) => { const x0 = Math.min(2.9, (PROFILE.find(([, py]) => py <= y)?.[0] ?? -4) * 0.55 + 1.1) + 0.05;
+    const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.3 + 0.06 * Math.sin(k * 2.3)));
+    G.add(seam(pts, 0.07, ep));
+    const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.05 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
+    G.add(seam(fr, 0.07, ep)); });
+  G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
 /** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z) */
