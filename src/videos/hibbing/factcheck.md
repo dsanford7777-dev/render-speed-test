@@ -1,6 +1,7 @@
 VERIFIED
 
 Independent fact check of the hibbing script (round 4 input), Dec 13, 2026. Sources found and read by the checker.
+On-screen label check redone Dec 13, 2026 by a fresh checker against the revised labels in hibbing-labels.md (text and second-line columns); MNopedia, City of Hibbing "Historical" and MPR News re-opened and read for this check. Former claim rows 22 ("NEARLY 200 BUILDINGS") and 23 (quoted "no plans to move") belonged to labels that are no longer planned and were removed.
 
 Sources read:
 - [MNopedia] Eric W. Weber, "Relocation of Hibbing, 1919–1921", MNopedia, Minnesota Historical Society: https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921
@@ -31,18 +32,45 @@ Sources read:
 | 17 | Today part of old Hibbing lies inside the Hull-Rust mine | verified | https://www.hibbingmn.gov/474/Historical ; https://hibbingmineview.org/hull-rust-mine-view/ | City of Hibbing: "Six blocks of Old North Hibbing became part of the mine." |
 | 18 | A pit people call the Grand Canyon of the North | verified | https://www.hibbingmn.gov/474/Historical ; https://www.mprnews.org/story/2019/05/25/new-iron-range-overlook-massive-mine | City: "Hull Rust Mine View - 'Grand Canyon of the North'"; MPR: "It's been dubbed the 'Grand Canyon of the North.'" |
 | 19 | You can stand at the edge and look down at where part of Hibbing used to be | verified | https://www.mprnews.org/story/2019/05/25/new-iron-range-overlook-massive-mine ; https://www.hibbingmn.gov/474/Historical | Public Hull Rust Mine View overlooks the pit (relocated and reopened May 2019; open May–Sept per City page); the pit holds six blocks of old North Hibbing. |
+| 20 | (label) The move ran from 1919 to 1921 | verified | https://www.mnhs.org/mnopedia/search/index/event/relocation-hibbing-1919-1921 | MNopedia: "From 1919 to 1921, the people of Hibbing moved nearly two hundred structures". (City of Hibbing says the move "took two years" starting 1918; MNopedia gives the exact span.) |
+| 21 | (label) The overlook is the Hull Rust Mine View, in Hibbing, Minnesota | verified | https://www.hibbingmn.gov/474/Historical | City: "Hull Rust Mine View - 'Grand Canyon of the North'", 611 McKinley Street, Hibbing, MN. |
 
 ## On-screen text
 
-No labels yet (story.ts not written). This table must be filled and checked once labels exist.
+Labels as planned in hibbing-labels.md (text and second line). Label 7 (STEAM CRAWLER) and label 9 (CUT IN 2 OR 3 PIECES) have no second line.
+Spelling note: the City of Hibbing and MPR write "Hull Rust" without a hyphen; "HULL-RUST MINE" follows the script's verified claim 17 and is a spelling variant of the same name, not a different fact.
 
 | Text | Status | Claim # |
 |---|---|---|
+| HIBBING | verified | 1, 3 |
+| minnesota | verified | 1 |
+| OLIVER IRON MINING CO. | verified | 4 |
+| open pit on 3 sides | verified | 4 |
+| 1912 | verified | 5 |
+| no plans to move | verified | 5 |
+| 1918 | verified | 6 |
+| north hibbing must move | verified | 6 |
+| VICTOR POWER | verified | 7 |
+| mayor | verified | 7 |
+| NEW DOWNTOWN | verified | 8 |
+| to the south | verified | 8 |
+| STEAM CRAWLER | verified | 9 |
+| ABOUT 200 BUILDINGS | verified | 10 |
+| 1919-1921 | verified | 20 |
+| CUT IN 2 OR 3 PIECES | verified | 11 |
+| LEGEND | verified | 12, 13, 14 |
+| minnesota historical society | verified | 14 |
+| NORTH HIBBING | verified | 16 |
+| bought up & cleared | verified | 16 |
+| HULL-RUST MINE | verified | 17 |
+| "grand canyon of the north" | verified | 18 |
+| HULL RUST MINE VIEW | verified | 21 |
+| hibbing, minnesota | verified | 21 |
 
 ## Fixes
 
-None. Every claim is verified.
+none
 
 Optional precision notes (not required for VERIFIED):
-- Line 7: MNopedia's own wording is "nearly two hundred" (188); the City of Hibbing gives 185 houses and 20 businesses. "About two hundred" is acceptable; "nearly two hundred" would match MNopedia word-for-word if a label quotes a number.
+- Line 7 / label 8: MNopedia gives "nearly two hundred" (188); the City of Hibbing gives 185 houses and 20 businesses (205). "About 200" fits both; do not change it to "nearly".
 - Line 12: the mine view is seasonal (May through September per the City of Hibbing).
