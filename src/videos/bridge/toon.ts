@@ -301,7 +301,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary";
+  | "pained" | "smile" | "smile_closed" | "lick" | "set" | "pray" | "resolve" | "firm" | "angry" | "beam" | "sly" | "weary" | "talk";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -338,6 +338,9 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   // tired or unwell, not hurt (Clark fix 5): heavy lids, brows raised a little at the middle, the mouth turned down. Use it in
   // place of `nervous`, whose wavy mouth read as a moustache on a clean-shaven man
   weary: { eye: ["lid", "lid"], brow: [-3, 2], mouth: "frown" },
+  // speaking (blimp contact review 1: a dash mouth on the man the line says "radioed" read as silent): eyes open, brows level,
+  // the mouth a small open "o"
+  talk: { eye: ["dot", "dot"], brow: [0, 0], mouth: "o" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>

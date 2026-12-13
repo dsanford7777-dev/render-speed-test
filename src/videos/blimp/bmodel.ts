@@ -8,6 +8,7 @@ import { lam, boxGeo, V } from "../bridge/build";
 import { ctex } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 import { slab } from "../bomber/b17";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { BlimpPose, ENV_L, ENV_R, ENV_X, ENV_Y, CAR_L, CAR_W, CAR_H, DOOR_X0, DOOR_X1, DOOR_H, envR } from "./place";
 
 const NS = 72, NA = 40;
@@ -52,7 +53,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -69,8 +70,8 @@ export class Blimp {
     this.env = new THREE.Mesh(eg, lam("blEnvM", () => ({ map: etx, side: THREE.DoubleSide })));
     this.env.castShadow = this.env.receiveShadow = true; this.body.add(this.env);
     // the nose cap and its battens: a darker cone at the very front, where the mast's cup takes hold
-    { const nx = ENV_X + ENV_L / 2; const cap = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), lam("blNoseM", () => ({ color: "#7c8288" })));
-      cap.rotation.z = -Math.PI / 2; cap.position.set(nx - 0.55, ENV_Y, 0); cap.scale.set(1, 0.7, 1); this.body.add(cap); this.nose = cap; }
+    { const nx = ENV_X + ENV_L / 2; const cap = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), lam("blNoseM", () => ({ color: "#c2c6ca" })));
+      cap.rotation.z = -Math.PI / 2; cap.position.set(nx - 0.7, ENV_Y, 0); cap.scale.set(1, 0.6, 1); this.body.add(cap); this.nose = cap; }
     // ---- four tail fins, a cross, each with its hinged rudder or elevator in a darker shade ----
     { const fm = lam("blFinM", () => ({ color: "#c6cacf", side: THREE.DoubleSide })), rm = lam("blRudM", () => ({ color: "#9aa0a6", side: THREE.DoubleSide }));
       const x0 = ENV_X - ENV_L / 2 + 1.2, x1 = x0 + 8.5;
@@ -84,18 +85,27 @@ export class Blimp {
     // ---- the control car ----
     this.buildCar();
     this.body.add(this.car);
+    // the car hangs from the envelope: a faired curtain strip along the envelope's belly and the suspension cables down to
+    // the car's roof (Contact review 1: with a gap and nothing joining them the car read as floating under the envelope)
+    { const cm = lam("blCable", () => ({ color: "#3a3e44" })), hl = CAR_L / 2, hw = CAR_W / 2;
+      const cab = (a: THREE.Vector3, b: THREE.Vector3, r = 0.03) => { const d = b.clone().sub(a), L = d.length(); const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 6), cm); c.position.copy(a).add(b).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); this.cables.add(c); };
+      const bot = (x: number, z: number) => V(x, ENV_Y - Math.sqrt(Math.max(0, envR(x) ** 2 - z * z)) + 0.05, z);
+      for (const x of [-hl + 0.4, -1.2, 0.9, hl - 1.0]) for (const s of [-1, 1]) { const top = V(x, CAR_H + 0.08, s * hw * 0.85);
+        cab(top, bot(x - 1.6, s * 1.5)); cab(top, bot(x + 1.6, s * 1.5)); }
+      const strip = new THREE.Mesh(boxGeo(V(-hl - 2.5, -0.12, -0.18), V(hl + 2.0, 0.12, 0.18)), lam("blCurtain", () => ({ color: "#a8adb2" }))); strip.position.y = ENV_Y - envR(0) + 0.08; this.cables.add(strip);
+      this.cables.traverse((o) => { (o as THREE.Mesh).castShadow = true; }); this.body.add(this.cables); }
     this.lamp = new THREE.PointLight("#fff1d8", 0, 6, 1.6); this.lamp.position.set(0.6, 1.75, 0); this.car.add(this.lamp);
   }
   private nose!: THREE.Mesh;
 
   private buildCar() {
-    const C = this.car, sk = lam("blCarM", () => ({ color: "#c4c8cc", side: THREE.DoubleSide })), dk = lam("blCarDk", () => ({ color: "#5a6068" })), fl = lam("blFloor", () => ({ color: "#6a5642" }));
+    const C = this.car, sk = lam("blCarM", () => ({ color: "#c4c8cc", side: THREE.DoubleSide })), dk = lam("blCarDk", () => ({ color: "#5a6068" })), fl = lam("blFloor", () => ({ color: "#55534e" }));
     const hl = CAR_L / 2, hw = CAR_W / 2, wy0 = 0.95, wy1 = 1.62;
     const add = (g: THREE.BufferGeometry, m: THREE.Material, to: THREE.Object3D = C) => { const ms = new THREE.Mesh(g, m); ms.castShadow = ms.receiveShadow = true; to.add(ms); return ms; };
     // floor, roof, the lower walls, the band over the windows, window posts; the door's gap on the right
     add(boxGeo(V(-hl, -0.08, -hw), V(hl - 0.6, 0.02, hw)), fl);
     add(boxGeo(V(-hl, CAR_H, -hw), V(hl - 0.6, CAR_H + 0.08, hw)), sk);
-    add(boxGeo(V(-hl, -0.22, -hw - 0.02), V(hl - 0.6, -0.08, hw + 0.02)), dk); // the keel strip under it
+    add(boxGeo(V(-hl, -0.24, -hw - 0.03), V(hl - 0.6, 0.0, hw + 0.03)), sk); // the skin down over the floor's edge to the keel
     for (const s of [-1, 1]) { const z = s * hw;
       const segs: [number, number][] = s > 0 ? [[-hl, DOOR_X0], [DOOR_X1, hl - 0.6]] : [[-hl, hl - 0.6]];
       for (const [a, b] of segs) add(boxGeo(V(a, 0, z - 0.04), V(b, wy0, z + 0.04)), sk);
@@ -123,6 +133,21 @@ export class Blimp {
       const leaf = add(boxGeo(V(-w, 0.02, -0.03), V(0, DOOR_H - 0.02, 0.03)), dm, this.door);
       const win = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.6, 0.45), lam("blDoorWin", () => ({ color: "#3a4a58" }))); win.position.set(-w / 2, 1.3, 0.035); this.door.add(win);
       const win2 = win.clone(); win2.position.z = -0.035; win2.rotation.y = Math.PI; this.door.add(win2); void leaf;
+      // it reads as a door: a darker inset panel round its window, a brass handle on both faces near its free edge, two hinges
+      const trim = lam("blDoorTrim", () => ({ color: "#4a5058" })), brass = lam("blBrass", () => ({ color: "#c8a040" }));
+      for (const zz of [0.036, -0.036]) { const fr = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.72, 0.58), trim); fr.position.set(-w / 2, 1.3, zz * 0.98); if (zz < 0) fr.rotation.y = Math.PI; this.door.add(fr);
+        const w3 = win.clone(); w3.position.set(-w / 2, 1.3, zz * 1.02); if (zz < 0) w3.rotation.y = Math.PI; this.door.add(w3);
+        const lo = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.72, 0.62), trim); lo.position.set(-w / 2, 0.5, zz * 0.98); if (zz < 0) lo.rotation.y = Math.PI; this.door.add(lo);
+        const lo2 = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.6, 0.5), dm); lo2.position.set(-w / 2, 0.5, zz * 1.02); if (zz < 0) lo2.rotation.y = Math.PI; this.door.add(lo2);
+        const hd = new THREE.Mesh(boxGeo(V(-0.05, -0.02, -0.02), V(0.05, 0.02, 0.02)), brass); hd.position.set(-w + 0.12, 0.98, zz * 2.4); this.door.add(hd);
+        const kn = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), brass); kn.position.set(-w + 0.12, 0.98, zz * 1.6); this.door.add(kn); }
+      for (const y of [0.35, 1.45]) { const hg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.18, 8), trim); hg.position.set(0.01, y, 0); this.door.add(hg); }
+      // the opening's frame: a raised dark surround, a sill and a fold-down step under it
+      add(boxGeo(V(DOOR_X0 - 0.12, 0, hw - 0.02), V(DOOR_X0, DOOR_H + 0.1, hw + 0.09)), trim); add(boxGeo(V(DOOR_X1, 0, hw - 0.02), V(DOOR_X1 + 0.12, DOOR_H + 0.1, hw + 0.09)), trim);
+      add(boxGeo(V(DOOR_X0 - 0.12, DOOR_H, hw - 0.02), V(DOOR_X1 + 0.12, DOOR_H + 0.1, hw + 0.09)), trim);
+      add(boxGeo(V(DOOR_X0 - 0.05, -0.02, hw - 0.02), V(DOOR_X1 + 0.05, 0.03, hw + 0.12)), trim);
+      add(boxGeo(V(DOOR_X0 + 0.08, -0.36, hw + 0.08), V(DOOR_X1 - 0.08, -0.32, hw + 0.36)), trim);
+      for (const x of [DOOR_X0 + 0.1, DOOR_X1 - 0.1]) add(boxGeo(V(x - 0.02, -0.34, hw + 0.06), V(x + 0.02, 0.0, hw + 0.1)), trim);
       this.door.position.set(DOOR_X1, 0, hw + 0.03); C.add(this.door); }
     // ---- outriggers: an engine either side, a two-blade prop at its front ----
     { const nm = lam("blNac", () => ({ color: "#8e949a" })), pm = lam("blProp", () => ({ color: "#2a2a2c" }));
@@ -141,8 +166,15 @@ export class Blimp {
       C.add(this.engines); }
     // ---- the inside ----
     const I = this.inside, seatM = lam("blSeat", () => ({ color: "#5a3e2c" })), metal = lam("blMetal", () => ({ color: "#6e747a" }));
-    const seat = (x: number, z: number) => { add(boxGeo(V(x - 0.25, 0.42, z - 0.24), V(x + 0.25, 0.5, z + 0.24)), seatM, I); add(boxGeo(V(x - 0.31, 0.5, z - 0.24), V(x - 0.25, 1.15, z + 0.24)), seatM, I);
-      add(boxGeo(V(x - 0.05, 0.02, z - 0.05), V(x + 0.05, 0.42, z + 0.05)), metal, I); };
+    // a seat: a rounded tan leather cushion and back with a darker welt, on a metal pedestal with a foot ring
+    const seatL = lam("blSeatL", () => ({ color: "#9a6a44" })), seatW = lam("blSeatW", () => ({ color: "#5a3a24" }));
+    const rb = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 3, r);
+    const seat = (x: number, z: number) => { const c = add(rb(0.5, 0.12, 0.5, 0.05), seatL, I); c.position.set(x, 0.48, z);
+      const bk = add(rb(0.1, 0.62, 0.48, 0.045), seatL, I); bk.position.set(x - 0.27, 0.86, z); bk.rotation.z = -0.12;
+      const wl = add(rb(0.12, 0.08, 0.5, 0.03), seatW, I); wl.position.set(x - 0.29, 1.17, z); wl.rotation.z = -0.12;
+      add(boxGeo(V(x - 0.05, 0.02, z - 0.05), V(x + 0.05, 0.42, z + 0.05)), metal, I);
+      const ring = add(new THREE.TorusGeometry(0.16, 0.02, 6, 18), metal, I); ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.18, z);
+      const ft = add(new THREE.CylinderGeometry(0.2, 0.22, 0.04, 16), metal, I); ft.position.set(x, 0.02, z); void seatM; };
     // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
     seat(2.0, -0.1); seat(0.75, -0.35);
     { const wm = lam("blWheel", () => ({ color: "#2e2a26" }));
@@ -155,16 +187,30 @@ export class Blimp {
     { add(boxGeo(V(0.35, 0.72, -hw + 0.04), V(1.25, 0.8, -hw + 0.55)), dk, I);
       add(boxGeo(V(0.42, 0.8, -hw + 0.06), V(1.18, 1.42, -hw + 0.46)), lam("blRadioB", () => ({ color: "#3a3e40" })), I);
       const face = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.46), new THREE.MeshBasicMaterial({ map: radioTex(), toneMapped: true })); face.position.set(0.8, 1.11, -hw + 0.465); I.add(face); this.radioFace = face;
-      // the microphone on its hook and a headset over it
-      const mic = add(new THREE.CylinderGeometry(0.04, 0.05, 0.12, 10), wmOr(metal), I); mic.position.set(1.22, 1.3, -hw + 0.5); }
-    // three parachute packs stowed on a rack on the left wall aft
-    { const cm = lam("blChuteM", () => ({ map: chuteTex() })); add(boxGeo(V(-2.95, 1.0, -hw + 0.02), V(-1.15, 1.04, -hw + 0.45)), dk, I);
-      for (let k = 0; k < 3; k++) { const x = -2.75 + k * 0.6; add(boxGeo(V(x - 0.24, 1.04, -hw + 0.06), V(x + 0.24, 1.42, -hw + 0.4)), cm, I); } }
-    // the life raft: a bright yellow rolled bundle on the floor aft, strapped
-    { const rm = lam("blRaftM", () => ({ color: "#f0b81e" })); const raft = add(new THREE.CylinderGeometry(0.3, 0.3, 1.1, 18), rm, I); raft.rotation.x = Math.PI / 2; raft.position.set(-2.95, 0.32, 0.25);
-      for (const dz of [-0.3, 0.3]) { const st = add(new THREE.TorusGeometry(0.31, 0.03, 6, 20), lam("blStrap", () => ({ color: "#5a4a2a" })), I); st.position.set(-2.95, 0.32, 0.25 + dz); } }
-    // two empty pegs on the right wall forward of the door, where the two yellow life jackets hung
-    for (const x of [-0.25, 0.15]) { const pg = add(new THREE.CylinderGeometry(0.025, 0.025, 0.16, 8), metal, I); pg.rotation.x = Math.PI / 2; pg.position.set(x, 1.45, hw - 0.1); }
+      // the power lamp: lit red (the radio worked), and a soft glow on the dials
+      const lampG = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(4.0, 0.9, 0.4), toneMapped: false })); lampG.position.set(1.12, 1.33, -hw + 0.47); I.add(lampG);
+      const glow = new THREE.PointLight("#ffcc88", 0.6, 1.2, 2); glow.position.set(0.8, 1.15, -hw + 0.75); I.add(glow); }
+    // three parachute packs on a rack on the left wall aft: soft rounded olive packs, the harness straps hanging below each with
+    // its steel buckles, a chrome ripcord handle on the front (Contact review 1: square packs read as crates)
+    { const cm = lam("blChuteM", () => ({ color: "#7d7a48" })), strap = lam("blStrapW", () => ({ color: "#4a4428" })), chrome = lam("blChrome", () => ({ color: "#e4e6ea" }));
+      add(boxGeo(V(-3.0, 0.98, -hw + 0.02), V(-1.1, 1.03, -hw + 0.5)), dk, I);
+      for (const x of [-2.9, -1.2]) add(boxGeo(V(x - 0.03, 0.82, -hw + 0.02), V(x + 0.03, 1.0, -hw + 0.45)), dk, I);
+      for (let k = 0; k < 3; k++) { const x = -2.7 + k * 0.62;
+        const pk = add(rb(0.5, 0.4, 0.36, 0.11), cm, I); pk.position.set(x, 1.24, -hw + 0.25);
+        const st = add(boxGeo(V(-0.025, -0.2, -0.004), V(0.025, 0.2, 0.004)), strap, I); st.position.set(x - 0.12, 1.24, -hw + 0.435);
+        const st2 = st.clone(); st2.position.x = x + 0.12; I.add(st2);
+        const rc = add(new THREE.TorusGeometry(0.045, 0.012, 6, 14), chrome, I); rc.position.set(x + 0.12, 1.16, -hw + 0.445);
+        for (const dx of [-0.14, 0.14]) { const leg = add(boxGeo(V(-0.035, -0.32, -0.006), V(0.035, 0, 0.006)), strap, I); leg.position.set(x + dx, 1.05, -hw + 0.43); leg.rotation.z = dx * 0.6;
+          const bk = add(boxGeo(V(-0.04, -0.03, -0.01), V(0.04, 0.03, 0.01)), chrome, I); bk.position.set(x + dx * 1.15, 0.77, -hw + 0.44); } }
+      }
+    // the life raft: a yellow rubber raft folded into a fat rounded bundle on the floor aft, two wooden paddles and a CO2 bottle
+    // strapped on top of it
+    { const rm = lam("blRaftM", () => ({ color: "#f0b81e" })), wood = lam("blPaddle", () => ({ color: "#b07a44" })), st = lam("blStrap", () => ({ color: "#5a4a2a" }));
+      const raft = add(rb(0.75, 0.42, 1.15, 0.16), rm, I); raft.position.set(-2.95, 0.23, 0.25);
+      for (const dz of [-0.3, 0.3]) { const b2 = add(boxGeo(V(-0.4, -0.23, -0.035), V(0.4, 0.23, 0.035)), st, I); b2.position.set(-2.95, 0.23, 0.25 + dz); b2.scale.set(1.0, 1.0, 1); }
+      for (const dx of [-0.16, 0.12]) { const sh = add(boxGeo(V(-0.025, -0.012, -0.55), V(0.025, 0.012, 0.3)), wood, I); sh.position.set(-2.95 + dx, 0.47, 0.25); sh.rotation.y = dx * 0.4;
+        const bl = add(rb(0.17, 0.03, 0.34, 0.012), wood, I); bl.position.set(-2.95 + dx, 0.47, 0.25 + 0.47); bl.rotation.y = dx * 0.4; }
+      const co2 = add(new THREE.CylinderGeometry(0.06, 0.06, 0.4, 12), lam("blCO2", () => ({ color: "#3a4a6a" })), I); co2.rotation.x = Math.PI / 2; co2.position.set(-2.62, 0.3, 0.25); }
     C.add(I);
   }
   radioFace!: THREE.Mesh;
@@ -178,7 +224,8 @@ export class Blimp {
         if (k <= 0) { P.setXYZ(j, x, b[j * 3 + 1], z0); continue; }
         const mid = Math.sin(Math.PI * u), wr = 1 + k * 0.06 * Math.sin(ang * 7 + u * 23) * Math.sin(u * 37 + ang * 2) * mid;
         let y = y0 * (1 - 0.5 * k * mid) * wr, z = z0 * (1 + 0.16 * k * mid) * wr;
-        y -= k * 3.4 * (1 - (2 * u - 1) ** 2); // the V: the middle sinks, the nose and tail stay up
+        const e2 = (2 * u - 1) ** 2; y -= k * (3.4 * (1 - e2) + 4.6 * e2 * e2); // the middle sinks, and lying in the street the nose and tail droop down too
+        { const ax = Math.abs(x), r0 = CAR_L / 2 + 1, r1 = CAR_L / 2 + 7, sm = Math.min(1, Math.max(0, (ax - r0) / (r1 - r0))); y -= k * 2.2 * sm * sm * (3 - 2 * sm); } // away from the car the whole skin slumps onto the street
         y -= k * 1.8 * Math.max(0, ca) ** 2 * mid * (0.6 + 0.4 * Math.sin(u * 9)); // the top caves in
         let Y = ENV_Y + y; const nearCar = Math.abs(x) < CAR_L / 2 + 0.6 && Math.abs(z) < CAR_W / 2 + 0.5;
         if (nearCar) Y = Math.max(Y, CAR_H + 0.15 + 0.05 * Math.abs(z));
@@ -189,13 +236,14 @@ export class Blimp {
   pose(q: BlimpPose, t: number) {
     this.g.position.set(...q.p); this.body.rotation.set(q.roll ?? 0, q.yaw, q.pitch ?? 0, "YZX");
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
-    const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.engines.visible = !only;
+    const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.cables.visible = !only && sag < 0.7; this.engines.visible = !only;
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
-    this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2; }); // stopped: blades level
+    this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
-    this.fins.position.y = -(sag * 0.4);
+    this.fins.position.y = -(sag * 5.6); this.fins.rotation.x = sag * 0.35; // lying in the street the tail sinks with the skin and the fins lean over
+    this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose
   }
   /** key points of the whole blimp in its own frame, for the "whole in frame" check */
   static keyPoints(): [string, [number, number, number]][] {
