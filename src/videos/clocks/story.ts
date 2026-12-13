@@ -5,6 +5,7 @@
 // the room (S: kitchen, clock depot, power company), the field of clocks (F), the row of refrigerators (Fr), the old
 // generator (G). Every set faces -z: cameras sit on the -z side and look toward +z.
 import { FPS, SHOTS, wordAt } from "./timeline";
+import { SHAKE, kickWave } from "../shared/shake";
 
 export type V3 = [number, number, number];
 export const D0 = 6.0;
@@ -237,10 +238,10 @@ export const camAt = (id: number, f: number): Cam => {
   CAMS ??= keys(); SH ??= SHAKES();
   const c = run(CAMS[id], f);
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
-  const sw = (id === LAST && f >= LOOP_F()) || (id === 1 && f < 2) ? 0 : (SWAY[id] ?? 1) * 0.0035 * Math.min(d, 12);
+  const sw = (id === LAST && f >= LOOP_F()) || (id === 1 && f < 2) ? 0 : (SWAY[id] ?? 1) * SHAKE.sway * 0.0035 * Math.min(d, 12);
   c.look = [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)];
   for (const [sid, f0, k] of SH) if (sid === id && f >= f0 && f < f0 + 7) {
-    const e = f - f0, s = (e % 2 ? -1 : 1) * k * (1 - e / 7), a = 0.012 * Math.max(1.2, Math.min(40, d));
+    const e = f - f0, s = kickWave(e, k), a = 0.012 * Math.max(1.2, Math.min(40, d));
     c.pos = [c.pos[0], c.pos[1] + a * s, c.pos[2] + 0.6 * a * s]; c.roll += 0.014 * s;
   }
   return c;
