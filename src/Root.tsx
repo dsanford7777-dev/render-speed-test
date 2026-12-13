@@ -70,6 +70,7 @@ import { Crossing, CROSSING_FRAMES, CrossGrok, CROSSGROK_FRAMES, CrossClaude, CR
 import { Dream, DREAM_FRAMES } from "./videos/dream/Dream";
 import { DreamLead, DREAMLEAD_FRAMES } from "./videos/dreamlead/DreamLead";
 import { DreamWall, DREAMWALL_FRAMES } from "./videos/dreamwall/DreamWall";
+import { BracketLong, BRACKETLONG_FRAMES } from "./videos/bracketlong/BracketLong";
 import { BomberLong, BomberThumb, BOMBERLONG_FRAMES } from "./videos/bomberlong/BomberLong";
 import { Dutchman, DUTCHMAN_FRAMES } from "./videos/dutchman/Dutchman";
 import { DutchmanLong, DutchmanThumb, DUTCHMANLONG_FRAMES } from "./videos/dutchmanlong/DutchmanLong";
@@ -185,6 +186,7 @@ const CrossClaudePadded = padded(CrossClaude);
 const DreamPadded = padded(Dream);
 const DreamLeadPadded = padded(DreamLead);
 const DreamWallPadded = padded(DreamWall);
+const BracketLongPadded = padded(BracketLong);
 const BomberLongPadded = padded(BomberLong);
 const BomberThumbPadded = padded(BomberThumb);
 const DutchmanPadded = padded(Dutchman);
@@ -368,6 +370,8 @@ export const Root: React.FC = () => (<>
   <Composition id="LooksSheetPadded" component={LooksSheet} durationInFrames={LOOKS_SHEET_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Cfp" component={Cfp} durationInFrames={CFP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CfpPadded" component={CfpPadded} durationInFrames={CFP_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="BracketLong" component={BracketLong} durationInFrames={BRACKETLONG_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="BracketLongPadded" component={BracketLongPadded} durationInFrames={BRACKETLONG_FRAMES + PAD} fps={30} width={1920} height={1080} />
   <Composition id="Bomber" component={Bomber} durationInFrames={BOMBER_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BomberPadded" component={BomberPadded} durationInFrames={BOMBER_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="BomberLong" component={BomberLong} durationInFrames={BOMBERLONG_FRAMES} fps={30} width={1920} height={1080} />
