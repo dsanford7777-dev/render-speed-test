@@ -16,9 +16,9 @@
 | 12 | hit | 672-745 | 0:22.4-0:24.9 | moves | the bomber hit the lake. It skipped across the water, |
 | 13 | engines | 746-809 | 0:24.9-0:27.0 | moves | tore off three engines, and slid to a stop. |
 | 14 | rafts2 | 810-856 | 0:27.0-0:28.6 | moves | All 5 men got into 2 |
-| 15 | watch | 857-916 | 0:28.6-0:30.6 | moves | life rafts and watched their plane sink. |
+| 15 | watch | 857-916 | 0:28.6-0:30.6 | still | life rafts and watched their plane sink. |
 | 16 | rescue | 917-961 | 0:30.6-0:32.1 | moves | They were rescued hours later. |
-| 17 | arm | 962-1019 | 0:32.1-0:34.0 | still | The worst injury? One broken arm. |
+| 17 | arm | 962-1019 | 0:32.1-0:34.0 | moves | The worst injury? One broken arm. |
 | 18 | gone | 1020-1085 | 0:34.0-0:36.2 | moves | Then it was gone for over 50 years. |
 | 19 | sonar | 1086-1173 | 0:36.2-0:39.1 | moves, whip | In 2001, a private team searching with sonar found it, |
 | 20 | found | 1174-1255 | 0:39.1-0:41.9 | moves | almost in one piece, about 280 feet down. |
@@ -26,7 +26,7 @@
 | 22 | drought | 1320-1376 | 0:44.0-0:45.9 | moves | Drought has dropped Lake Mead so far that the bomber |
 | 23 | shallow | 1377-1441 | 0:45.9-0:48.1 | moves | sits only about 100 feet down, depending on the |
 | 24 | mussels | 1442-1503 | 0:48.1-0:50.1 | moves | water. Tons of invasive mussels cover it, |
-| 25 | fin | 1504-1559 | 0:50.1-0:52.0 | still | and its tail fin has already broken off. |
+| 25 | fin | 1504-1559 | 0:50.1-0:52.0 | moves | and its tail fin has already broken off. |
 | 26 | town | 1560-1605 | 0:52.0-0:53.5 | still, whip | The same shrinking lake has even brought |
 | 27 | thomas | 1606-1658 | 0:53.5-0:55.3 | moves | back a drowned town, St. Thomas. |
 | 28 | raise | 1659-1718 | 0:55.3-0:57.3 | moves | So... should they raise the bomber, |

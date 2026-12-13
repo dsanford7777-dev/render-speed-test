@@ -478,6 +478,22 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) The lakemead qa flags a subject point that projects below 74 % as "under the subtitles". Put subject points on a visible part above that line (the cockpit top, not the nose tip, in low views).
 - (new) A close detail shot still has to keep every separate object (a bent prop, a fallen fin) whole or out of frame. Shift the camera with a TU() tuning array and check the keypoints with `tools/lm_measure.ts` before rendering.
 
+**Lake Mead fix 8 (Dec 13: 22 review faults, new kinds: things that read as something else)**
+- (new) Every object has to read as what it is at phone size. A crusted glazed nose with dark frame rings reads as a barrel or a pinecone. Draw panes of dark glass with crust in clumps and a plain crust tip. An engine lying apart with spread blades reads as a toy plane, so keep it on the wing with short crusted prop stubs (`b29.ts` hides the outer blades on non-metal skins).
+- (new) After editing a line, check that a `//` comment did not swallow the code after it. In fix 8 `E.add(pg)` ended up inside a comment, and every engine silently lost its propeller.
+- (new) Splash and wake: a fan of white streaks behind a plane reads as a beam of light. Round white puffs read as clouds or cotton balls. Use a thin broken foam ring round a thing in the water, and no wake fan in the air.
+- (new) Rings where something sank must be centred on it and small. Rings spread under the lens read as white blobs. Noise that follows the angle round a small ring cuts it into wedges that read as rays, so use noise over the water's position.
+- (new) Soft white vertical streaks on near water (glare) read as rain or scratches. Turn the glare off on bank views.
+- (new) A wreck seen from above, or from a high quarter, is a cross. Use a low view (elevation about 20 degrees or less): in profile from the side, or low off a front quarter. Put crusted stones near the lens (`foreAt(cam, gy, MOUND)`) so the bed below is not dead ground. Use `tools/lm8_find.sh` (a constrained camera search) and `tools/lm8_cam.sh` to project the keypoints.
+- (new) A cap's bars must show in every view of the character. The toon visor side view draws them only with `sideBars: true`.
+- (new) A moustache over a "nervous" wavy mouth reads as two moustaches. Faces with a moustache map nervous and shock to firm.
+- (new) A picture of 0.8 s or less (about 25 frames) is a flash. A still hold of about 1.9 s is a hold. Make it one picture with a real camera move (a crane, an arc or a push of several metres), not two beats.
+- (new) Rubble is irregular: jittered icosahedra, and walls with hashed-vertex jagged tops. Boxes and slabs read as clean grey crates.
+- (new) The end card needs a visible gap above the cap. Raise the card (`SubscribeTag top` 34, mascot `feet` 53.5) and pull the camera back, so the head sits between the card and the captions.
+- (new) "Looking into the glare": put the camera behind the empty seat across the cabin, so the pilot sits at one side of the frame in profile, facing the bright glazing that is ahead of his face. From behind his own shoulder, the glare sits behind his head.
+- (new) A pill over a far raft: bring the far raft nearer and to one side, so that its men sit under the pill with a gap.
+- (new) Parallel still renders each need their own TMPDIR. One run's clean-up of `remotion-*` deletes the other run's bundle.
+
 **Yerkes review 1 (Dec 11: 24 faults)**
 - (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
 - (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.

@@ -281,7 +281,7 @@ const WA = TU("WA", [15, 1.6, 34, 10, -11.5, 3.3, 0.0]), WB = TU("WB", [14, 1.6,
 const RS = TU("RS", [3.2, -1.5, 4.0, -2, 4, 12]);
 const EN8 = TU("EN8", [4.6, 1.6, 1.58, 50]); // (Lake Mead fix 8b: the card sat on his cap) further back, aimed lower: his head under the raised card
 const AR = TU("AR", [-0.2, 2.0, -1.15, 1.05, 58, -1.5, 2.0, -1.1]); // (Lake Mead fix 8b: a life ring cut by the right edge, a small arc) closer, a wider arc
-const R2 = TU("R2", [19, 4.8, -8, 0.3, -6, 4.4, 5, 7.5, 60]); // (Lake Mead fix 8b: the 5 MEN pill sat on the far men) the far raft nearer and right, under the pill
+const R2 = TU("R2", [19, 4.8, -8, 0.3, -6, 4.4, 5, 7.2, 64]); // (Lake Mead fix 8b: the 5 MEN pill sat on the far men) the far raft nearer and right, under the pill
 const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]), SE8 = TU("SE8", [1.0, 1.2, 1.3, -0.55, 0.95, 1.22, 88]), SS8 = TU("SS8", [1.15, 1.25, 1.32, -0.55, 1.0, 1.18, 94]);
 const GL = TU("GL", [-0.3, 1.7, -3.2, 0.6, 0.4, 2.0, 72, 0, 90]); // (Lake Mead fix 8b: the glare sat behind his head) from behind the empty right seat: he sits left of the frame facing right, the blazing glazing ahead of his face // (Lake Mead fix 8: from behind him the captain's profile faced away from the glare) from his left side, the glare ahead of his face
 const FB = TU("FB", [-30, 24, -34, -1, 0, -3, 60]); // (Lake Mead fix 8: the bomber sat in the caption band over bare silt) off its right rear quarter, higher in the frame
