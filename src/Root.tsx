@@ -82,6 +82,9 @@ import { ToledoLong, ToledoThumb, TOLEDOLONG_FRAMES } from "./videos/toledolong/
 import { SubscribeTag } from "./videos/shared/SubscribeTag";
 import { AbsoluteFill as AF } from "remotion";
 import { Draft, DRAFT_FRAMES } from "./videos/draft/Draft";
+import { CfpFull, CFPFULL_FRAMES } from "./videos/cfpfull/CfpFull";
+import { FullGrok, FULLGROK_FRAMES } from "./videos/fullgrok/FullGrok";
+import { FullGpt, FULLGPT_FRAMES } from "./videos/fullgpt/FullGpt";
 import { DraftGrok, DRAFTGROK_FRAMES } from "./videos/draftgrok/DraftGrok";
 import { DraftPunt, DRAFTPUNT_FRAMES } from "./videos/draftpunt/DraftPunt";
 import { Hunger, HUNGER_FRAMES } from "./videos/hunger/Hunger";
@@ -108,6 +111,9 @@ const padded = (C: React.FC) => {
 };
 const BridgeShortPadded = padded(BridgeShort);
 const DraftPadded = padded(Draft);
+const CfpFullPadded = padded(CfpFull);
+const FullGrokPadded = padded(FullGrok);
+const FullGptPadded = padded(FullGpt);
 const DraftGrokPadded = padded(DraftGrok);
 const DraftPuntPadded = padded(DraftPunt);
 const HungerPadded = padded(Hunger);
@@ -428,6 +434,12 @@ export const Root: React.FC = () => (<>
   <Composition id="PhoneThumbPadded" component={PhoneThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumb" component={CrashThumb} durationInFrames={3} fps={30} width={1920} height={1080} />
   <Composition id="CrashThumbPadded" component={CrashThumbPadded} durationInFrames={3 + PAD} fps={30} width={1920} height={1080} />
+  <Composition id="CfpFull" component={CfpFull} durationInFrames={CFPFULL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CfpFullPadded" component={CfpFullPadded} durationInFrames={CFPFULL_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FullGrok" component={FullGrok} durationInFrames={FULLGROK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="FullGrokPadded" component={FullGrokPadded} durationInFrames={FULLGROK_FRAMES + PAD} fps={30} width={1080} height={1920} />
+  <Composition id="FullGpt" component={FullGpt} durationInFrames={FULLGPT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="FullGptPadded" component={FullGptPadded} durationInFrames={FULLGPT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="Draft" component={Draft} durationInFrames={DRAFT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DraftPadded" component={DraftPadded} durationInFrames={DRAFT_FRAMES + PAD} fps={30} width={1080} height={1920} />
   <Composition id="DraftGrok" component={DraftGrok} durationInFrames={DRAFTGROK_FRAMES} fps={30} width={1080} height={1920} />
