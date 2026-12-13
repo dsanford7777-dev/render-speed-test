@@ -110,7 +110,7 @@ const glazeCrustTex = () => ctex("lmGlazeCrust", 512, 256, (g) => {
   g.strokeStyle = "#17130f"; g.lineWidth = 12; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo((i * 512) / 8, 0); g.lineTo((i * 512) / 8, 256); g.stroke(); }
   for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(0, (j * 256) / 4); g.lineTo(512, (j * 256) / 4); g.stroke(); }
 });
-const GLAZE_CRUST_M = () => lam("lmGlazeCrustM", () => ({ map: glazeCrustTex(), color: "#c8b8a0" }));
+const GLAZE_CRUST_M = () => lam("lmGlazeCrustM", () => ({ map: glazeCrustTex(), color: "#c8b8a0", side: THREE.DoubleSide }));
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 /** a prop blade's piece: a flat paddle (thickness along x), w0 wide at its root, w1 at its end, its end rounded when tip; drawn
