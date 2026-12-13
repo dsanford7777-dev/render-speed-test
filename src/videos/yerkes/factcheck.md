@@ -54,6 +54,8 @@ says "convicted of larceny", the verdict.
 | power station | verified | 14, 15 |
 | DEC. 29, 1905 | verified | 17 |
 | MARCH 1906 | verified | 20 |
+| WALDORF-ASTORIA | verified | 17 (the pill in the hotel-room shot) |
+| new york | verified | 17 |
 | BANKER & BROKER / PHILADELPHIA (in-world room sign; generic, no firm name) | verified | 4 |
 | CITY LOAN / CITY OF PHILADELPHIA (the bond he holds and sells; generic) | verified | 4 |
 | THE EVENING NEWS / CHICAGO / IN FLAMES (a generic newspaper for the fire; no real masthead) | verified | 5 |

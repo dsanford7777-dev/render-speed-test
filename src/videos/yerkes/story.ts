@@ -231,12 +231,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["Yerkes", head(Y), 0.25], ["the buyer", head(Cl), 0.25], ["the bond", S2.card.p, 0.05]] }; },
   // Then the Great Chicago Fire set off a panic,: (faults 4, 24) low and from the left, closer: the clerk holds up the evening
   // paper (CHICAGO IN FLAMES) above the captions, Yerkes beside him, worried
-  fire: (s, f) => { const K = Rm(-0.15, 0, 1.75), Y = Rm(-0.88, 0, 2.05);
+  fire: (s, f) => { const K = Rm(0.0, 0, 1.75), Y = Rm(-0.95, 0, 2.05);
     // (recheck 2, fault 24: the caption ran across the paper's foot) the camera tilts down a little so the whole paper sits above
     // the caption band
     // (fix 3: one setup 2.3 s) a second picture at "off a panic": from the other side, closer on the two worried faces and the paper
     const [i, ss] = beat(s, f, [Wc(3, "off")]);
-    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 0.94, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.75, 1.2, -1.5), Rm(-0.62, 0.96, 1.9), 0.1, 48);
+    const cam = i === 0 ? slide(ss, f, Rm(1.0, 1.25, -1.6), Rm(-0.55, 0.94, 1.9), 0.1, 48) : slide(ss, f, Rm(-1.75, 1.2, -2.1), Rm(-0.62, 1.04, 1.9), 0.1, 50);
+    // (fix 4, second pass) the two stood head against head: the clerk a step further from him, the second picture a step back
     const H = held(cam, K, "news", 0.9);  // (fix 4: the paper sat against his mouth) its top well under the chin
     return { light: "broker", rug: OFFICE_RUG, dof: 0.15, focus: H.card.p, cam, closeup: true, people: [P("clerk", K, "nervous", 0, { hw: H.hw, heading: PI }), P("yerkes", Y, "nervous", -0.6, { heading: PI })], cards: [H.card], grips: H.grips,
       subjects: [["the paper", H.card.p, 0.06], ["Yerkes", head(Y), 0.25]] }; },

@@ -1263,6 +1263,13 @@
    "f1": 1165
   },
   {
+   "key": "wal",
+   "kind": "pill",
+   "text": "WALDORF-ASTORIA",
+   "f0": 1358,
+   "f1": 1407
+  },
+  {
    "key": "died",
    "kind": "stamp",
    "text": "DEC. 29, 1905",
