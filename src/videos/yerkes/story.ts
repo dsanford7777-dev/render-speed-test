@@ -150,10 +150,10 @@ const ROOMSIGN = (text: string, sub: string | undefined, x: number, y: number, w
 const HOOK_WHIPS = [44, 87];
 /** (fix 4) hook B in the London office; the cell split into two pictures at "prison." */
 const HB = { x: -2.6, z: 1.4, cx: 0.3, cy: 1.5, cz: -3.3, lx: 0.1, ly: 1.32, fov: 46, sx: -2.5, sy: 2.55 };
-const HC2 = { x: -0.1, y: 0.95, z: 0.0, lx: 1.1, ly: 1.2, lz: 3.3, fov: 50 };
+const HC2 = { x: 0.2, y: 0.95, z: 0.4, lx: 1.15, ly: 1.2, lz: 3.3, fov: 44 };
 const SL = { x: 0.42, y: 1.75, z: -2.0, ly: 1.3, x2: 1.6, y2: 1.45, z2: -1.6, ly2: 1.25 };
 const CT = { jx: -0.12, x: 0.32, y: 1.6, z: -0.3, lx: 0.24, ly: 1.5, fov: 52, yx: 0.52, yz: 2.3, sx: 0.55, sy: 2.64, x2: -0.15, y2: 1.8, z2: -0.4, lx2: -0.15, ly2: 1.5, fov2: 42 };
-const PD = { x: 0.35, y: 0.7, d: 3.4, lx: 0.1, ly: 1.85, fov: 58, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
+const PD = { x: 0.0, y: 0.5, d: 3.4, lx: 0.1, ly: 2.2, fov: 74, x2: -1.6, y2: 1.2, d2: 2.6, lx2: 1.25, ly2: 1.12, fov2: 50 };
 const CG = { x: 4.55, y: 2.25, z: -1.7, ly: 1.18, fov: 50, x2: 4.56, y2: 1.6, z2: -1.9, ly2: 1.12, fov2: 46 };
 const LP = { x: 2.9, z: 3.4, lx: 40, lz: 9.5, y: 1.2, ly: 3.6, fov: 56, ex0: 66, exv: -8 };
 const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
@@ -164,7 +164,7 @@ const LS = { gs: 0.6, gr: 0, gx: 27.5, gz: 28, bx: 30, by: 2.6, bz: -4.8, blx: 2
 const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
 const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
-const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.88, ly: 1.1, lz: 3.4, fov: 52, x2: -0.45, y2: 2.1, z2: -2.7, lx2: -0.9, ly2: 0.75, lz2: 3.0, fov2: 50 };
+const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.88, ly: 1.1, lz: 3.4, fov: 52, x2: -0.45, y2: 3.2, z2: -2.4, lx2: -0.9, ly2: 1.2, lz2: 3.0, fov2: 50 };
 const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.25, ly2: 1.2, lz2: 2.4, fov2: 50 };
 const SC = { x: 0.9, y: 1.0, d: 5.6, lx: -0.6, ly: 1.45, fov: 56 };
 const BK = { gx: 0.4, gap: 0.62, z: 33.0, cx: 2.6, cz: 29.2, lx: -1.85, lz: 37, cy: 1.5, ly: 1.3, fov: 54 };
@@ -202,7 +202,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = f < c1 ? move({ pos: Rm(HC.x + 0.06, HC.y, HC.z), look: Rm(HC.lx, HC.ly, HC.lz), fov: HC.fov }, { pos: Rm(HC.x - 0.06, HC.y, HC.z), look: Rm(HC.lx - 0.04, HC.ly, HC.lz), fov: HC.fov }, f, HOOK_WHIPS[1], c1)
       : move({ pos: Rm(HC2.x + 0.05, HC2.y, HC2.z), look: Rm(HC2.lx, HC2.ly, HC2.lz), fov: HC2.fov }, { pos: Rm(HC2.x - 0.05, HC2.y, HC2.z), look: Rm(HC2.lx, HC2.ly, HC2.lz), fov: HC2.fov }, f, c1, s.b);
     const cellWholes: [string, V3, V3][] = f < c1 ? [["the cell bed", Rm(CELLBED.x - CELLBED.l / 2, 0, CELLBED.z - CELLBED.w / 2), Rm(CELLBED.x + CELLBED.l / 2, CELLBED.y + 0.4, CELLBED.z + CELLBED.w / 2)],
-        ["the barred door", Rm(CELL_DOOR.x - CELL_DOOR.w / 2 - 0.1, 0, ROOM.z1 - 0.1), Rm(CELL_DOOR.x + CELL_DOOR.w / 2 + 0.1, CELL_DOOR.h + 0.1, ROOM.z1)]] : [];
+        ["the barred door", Rm(CELL_DOOR.x - CELL_DOOR.w / 2 - 0.1, 0, ROOM.z1 - 0.1), Rm(CELL_DOOR.x + CELL_DOOR.w / 2 + 0.1, CELL_DOOR.h + 0.1, ROOM.z1)]]
+      : [];  // (fix 4, second pass) in the close picture the bed runs past both side edges (it was cut by the left edge only)
     return { light: "cell", dof: 0.12, focus: add(C, 0, 0.9, 0), cam, people: [P("convict", C, "nervous", 0.2, { mode: "sit", seated: true, onBoard: true, heading: PI })],
       subjects: [["Yerkes", add(C, 0, 0.9, 0), 0.25], ["the barred window", Rm(CELL_WIN.x, CELL_WIN.y, ROOM.z1 - 0.05), 0.2]],
       wholes: cellWholes };
@@ -276,8 +277,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       : { pos: Pr3(PD.x2, PD.y2, PRISON.z - 3.4 - 3.0 * u - PD.d2), look: Pr3(PD.lx2, PD.ly2, PRISON.z - 1.5 - 3.0 * u), fov: PD.fov2, roll: 0 };
     const H = held(cam, C, "pardon", 1.06, 0.85);
     // (fix 3) the pardon shows in his hands in the second picture, the one its words fall on
+    // (fix 4: the gate read as a dark void, the lower third bare floor) low and wide: the whole stone arch and its fan window
+    // (the gate the last shot named) over him as he walks out, his feet near the bottom fifth
     return { light: "philly", dof: 0.1, focus: head(C), cam, gateOpen: true, people: [P("yerkes", C, "smile", 0, { hw: i === 0 ? undefined : H.hw, heading: PI, march: (u * 3.2) % 1 })], cards: i === 0 ? [] : [H.card], grips: i === 0 ? [] : H.grips,
-      subjects: [["Yerkes", head(C), 0.25], ...(i === 0 ? [["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6] as [string, V3, number]] : [["the pardon", H.card.p, 0.05] as [string, V3, number]])] }; },
+      subjects: [["Yerkes", head(C), 0.25], ...(i === 0 ? [["the open gate", Pr3(0, 3.2, PRISON.z - 1.6), 0.6] as [string, V3, number]] : [["the pardon", H.card.p, 0.05] as [string, V3, number]])],
+      wholes: i === 0 ? [["the gate arch", Pr3(-2.6, 0, PRISON.z - 0.6), Pr3(2.6, 6.9, PRISON.z)]] : undefined }; },
   // So he started over in Chicago, buying up street railways: (fault 9; recheck 2: the long car was a yellow band with its wheels
   // under the captions) from high over the two men, a short street-railway car whole on its far track behind them, wheels on
   // its rails, clear above the hats; the camera stands between two of the elevated's spans so no column crosses the car.
@@ -436,6 +440,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (fix 4: the hat was 3 % of the frame, the red curtains read as a block, the room sign was too small, one view 2.3 s) two
     // pictures: first his top hat and black coat on the stand beside the empty armchair, close; at "in New York" the made bed
     // from its foot, the lamp lit, the curtains drawn. The hotel's name is a pill, not a tiny wall sign
+    // (fix 4, second pass) the bed seen from higher so it reaches the bottom fifth (the floor under it was a third of the frame)
     const [i, ss] = beat(s, f, [Wc(11, "in")]);
     const cam = i === 0 ? slide(ss, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, DD.lz), 0.08, DD.fov) : slide(ss, f, Rm(DD.x2, DD.y2, DD.z2), Rm(DD.lx2, DD.ly2, DD.lz2), 0.12, DD.fov2);
     return { light: "hotel", dof: 0.05, focus: i === 0 ? Rm(HOTEL.standX, 1.6, HOTEL.standZ) : Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.0), cam, rug: { p: Rm(0.1, 0, 0.9), w: 2.9, d: 2.6 },
