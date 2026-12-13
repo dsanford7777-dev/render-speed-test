@@ -40,7 +40,7 @@ type SetKey = "lake" | "dam";
 const SETOF: Record<Light, SetKey> = { day: "lake", old: "lake", late: "lake", dam: "dam" };
 const LAMPLIT = new Set<Light>([]);
 /** the river's water (muddy green-brown) and the lake's (blue-green): one body of water, one colour family per picture */
-const WATER: Record<"river" | "flood" | "lake", [string, string]> = { river: ["#4e5a3e", "#7a7a56"], flood: ["#5a6046", "#8a8660"], lake: ["#1f5670", "#4f8a8a"] };
+const WATER: Record<"river" | "flood" | "lake", [string, string]> = { river: ["#3e5236", "#5e6a48"], flood: ["#4a5236", "#6a6a48"], lake: ["#1f5670", "#4f8a8a"] };
 
 // ---------------- cast ----------------
 type Who = { o: Outfit; seed: number; key: string };
@@ -50,7 +50,11 @@ const OUT: Record<string, Who> = {
   john: who({ jacket: "#6a7a4a", pants: "#4e4436", boots: "#3a2a1a", hat: "cowboy", cap: "#b08a5a", buttons: "#6a7a4a", skin: "#e8c09a", shirt: "#6a7a4a", noseOut: true, levelBrim: true, hatLevel: true, browUnderBrim: true }, 901, "john"),
   fay: who({ jacket: "#9a5a3a", pants: "#5a4a3a", boots: "#3a2a1a", hat: "cowboy", cap: "#6e6862", buttons: "#9a5a3a", skin: "#ecc6a0", shirt: "#9a5a3a", braces: "#3a2a1a", noseOut: true, levelBrim: true, hatLevel: true, browUnderBrim: true }, 902, "fay"),
   // Fay Perkins later, the museum's curator: the same face, grey at the sides, a brown suit, a tie
-  fayOld: who({ jacket: "#6a5240", pants: "#4a3a2e", boots: "#2a2018", hat: "balding", hair: "#8e8a86", buttons: "#6a5240", skin: "#ecc6a0", shirt: "#f2eee4", tie: "#2a4a3a", noseOut: true, glasses: true }, 902, "fayOld"),
+  // Fay Perkins later, the museum's curator: the same face and the same grey hat as in 1924 (one look per person), a brown
+  // suit and a tie (Lost City review 1: grey side hair read as earmuffs)
+  fayOld: who({ jacket: "#6a5240", pants: "#4a3a2e", boots: "#2a2018", hat: "cowboy", cap: "#6e6862", buttons: "#6a5240", skin: "#ecc6a0", shirt: "#f2eee4", tie: "#2a4a3a", noseOut: true, levelBrim: true, hatLevel: true, browUnderBrim: true }, 902, "fayOld"),
+  // Governor James Scrugham, 1924: a navy suit, a charcoal fedora, a blue tie; no glasses or moustache (unlike Harrington)
+  gov: who({ jacket: "#2e3a56", pants: "#2a3040", boots: "#1a1614", hat: "fedora", cap: "#3a3a42", buttons: "#2e3a56", skin: "#f0cfae", shirt: "#f2eee4", tie: "#3a6aa0", noseOut: true, hatLevel: true, browUnderBrim: true }, 914, "gov"),
   // Mark Harrington, the archaeologist: a fedora, glasses, a moustache, a grey-tan field jacket and a tie
   harrington: who({ jacket: "#8a8070", pants: "#5a5246", boots: "#2a2018", hat: "fedora", cap: "#5a4a3a", buttons: "#8a8070", skin: "#f0d0ae", glasses: true, moustache: "#5a4232", shirt: "#ece6da", tie: "#6a2a2a", noseOut: true, hatLevel: true, browUnderBrim: true }, 903, "harrington"),
   // young men of the CCC, 1934: work clothes in three shades, caps or bare heads
@@ -117,7 +121,7 @@ export class LcWorld {
     const sunDir = this.v.set(...SUN[light]).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; // castShadow stays on (Yerkes fix 5: switching it between pictures rendered black frames)
-    const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
+    const Rr = Math.max(st.shadowR ?? 90, Math.min(dist * 1.15 + 6, 300)); // (Lost City review 1: the shadow box ending across far walls drew grey see-through boxes) the box always reaches past the set in shot
     this.sun.position.copy(focus).addScaledVector(sunDir, 200); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 420; sc.updateProjectionMatrix();
@@ -133,7 +137,7 @@ export class LcWorld {
     K.group.visible = set === "lake"; Dm.group.visible = set === "dam";
     K.props.begin();
     const setWater = (U: ReturnType<typeof buildValley>["water"]["U"], lvl: number, tint: [string, string], rip: number) => { U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = rip; U.uGlare.value = st.glare ?? 1;
-      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? 1; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
+      U.uDeep.value.set(tint[0]); U.uShal.value.set(tint[1]); U.uBank.value = st.bank ?? 1; U.uMir.value = st.mir ?? (st.water === "flood" || st.water === "river" ? 0.4 : 1); (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); };
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
       const lvl = st.level ?? RIVER; K.waterMesh.position.y = lvl; setWater(K.water.U, lvl, WATER[st.water ?? "river"], st.rip ?? 1);
@@ -146,6 +150,7 @@ export class LcWorld {
     const used: Partial<Record<PropKind, number>> = {};
     for (const pr of st.props ?? []) { const i = used[pr.k] ?? 0; used[pr.k] = i + 1; const o = K.props.use(pr.k, i); if (o.parent !== (set === "lake" ? K.group : Dm.group)) (set === "lake" ? K.group : Dm.group).add(o);
       o.position.set(...pr.p); o.scale.setScalar(pr.s ?? 1);
+      if (pr.col) ((o.children[0] as THREE.Mesh).material as THREE.MeshLambertMaterial).color.set(pr.col);
       // a prop laid along a line (a shovel from its blade to its grip): its +y turned onto the line, then spun about it
       if (pr.to) { const d = V(pr.to[0] - pr.p[0], pr.to[1] - pr.p[1], pr.to[2] - pr.p[2]).normalize(); o.quaternion.setFromUnitVectors(this.up, d); o.rotateY(pr.r?.[1] ?? 0); }
       else o.rotation.set(pr.r?.[0] ?? 0, pr.r?.[1] ?? 0, pr.r?.[2] ?? 0, "YXZ"); }
@@ -194,7 +199,8 @@ export class LcWorld {
       act.mesh.rotation.set(0, Math.atan2(cam.position.x - q.p[0], cam.position.z - q.p[2]), q.ride ? q.ride.tilt ?? 0 : q.tilt ?? 0);
       act.mesh.scale.set((mirror ? -1 : 1) * ks, ks, 1);
       act.mesh.castShadow = false; act.mesh.receiveShadow = false;
-      act.caster.visible = !q.air && !q.ride && !q.noCast; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
+      // card shadows off everywhere (Crater; Lost City review 1: grey ghost silhouettes)
+      act.caster.visible = false; void q.noCast; act.caster.position.set(...q.p); act.caster.scale.copy(act.mesh.scale);
       act.caster.rotation.set(0, L.sunI <= 0 || LAMPLIT.has(light) ? Math.atan2(key[0] - q.p[0], key[2] - q.p[2]) : Math.atan2(sunDir.x, sunDir.z), 0);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = this.actors[i].caster.visible = false;

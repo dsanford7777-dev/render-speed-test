@@ -7,7 +7,7 @@ import { View3D, useKit } from "./View3D";
 import { shotAt, ITEMS, SUB } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
-import { SubscribeTag } from "../shared/SubscribeTag";
+import { SubscribeTag } from "./EndCard";
 
 export const LOSTCITY_FRAMES = TOTAL;
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
@@ -55,9 +55,11 @@ export const LostCity: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* the Crater/Clark end card: opaque and in place from its first frame (solid), never sliding or fading over the captain's
-          cap (Lake Mead review 3, fault 30); the mascot on the sand left of centre (feet 57 %), the captain right of centre under it */}
-      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={53.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop popIn solid />
+      {/* the end card (EndCard.tsx, this Short's copy of the shared card): opaque and in place from its first frame (solid); the
+          mascot walks in toward the camera from further back in the museum's yard (walkIn: from x 27 %, feet 43 %, 0.42 of his
+          size), stops left of the card with the button in one arm's reach (feet 50.5 %, x 11 %), raises his arm and smacks
+          SUBSCRIBE 70 frames before the end (len 104, tail 0), the button pressing in and flipping to SUBSCRIBED */}
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={50.5} scale={0.9} tail={0} len={104} hold reach={280} mascotX={11} walkIn={[27, 43, 0.42]} solid />
       {voice ? <Audio src={staticFile("lostcity/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
