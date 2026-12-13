@@ -91,8 +91,10 @@ vec2 grad(vec2 p, float t, float px){
   vec2 fw = fwidth(p); float px = max(fw.x, fw.y);
   vec2 gr = grad(p, t, px);
   // the slick: calm (the ripples damped), dark, a ragged edge
-  float sd = length(p - uSlick.xy), sr = uSlick.z * (0.82 + 0.3 * vn(p * 0.035 + 3.1) + 0.12 * vn(p * 0.11));
-  float slick = (1.0 - smoothstep(sr * 0.85, sr, sd)) * uSlick.w;
+  vec2 sq = p - uSlick.xy; sq = vec2(sq.x * 0.36, sq.y * 1.5); // drawn out along the wind into a long ragged streak
+  float sd = length(sq), sr = uSlick.z * (0.7 + 0.42 * vn(p * 0.03 + 3.1) + 0.18 * vn(p * 0.09));
+  float slick = (1.0 - smoothstep(sr * 0.97, sr, sd)) * uSlick.w;
+  slick *= 0.35 + 0.65 * smoothstep(0.3, 0.55, vn(vec2((p.x - uSlick.x) * 0.04, (p.y - uSlick.y) * 0.35))); // broken into long ribbons of film with water between
   gr *= 1.0 - 0.8 * slick;
   vec3 N = normalize(vec3(-gr.x, 1.0, -gr.y));
   vec3 R = reflect(-Vd, N); R.y = max(R.y, 0.002);
@@ -114,17 +116,15 @@ vec2 grad(vec2 p, float t, float px){
     float wash = (1.0 - smoothstep(0.0, 0.35, dep)) * (0.55 + 0.45 * vn(vec2(p.x * 0.2, t * 0.3)));
     wc = mix(wc, vec3(0.92, 0.95, 0.95), clamp((lines * br + wash) * sfk, 0.0, 0.9) * (1.0 - smoothstep(0.08, 0.6, px))); }
   // the slick's colour: dark olive-black, a thin oily rainbow sheen at its rim
-  if (slick > 0.0) { float rim = smoothstep(sr * 0.72, sr * 0.95, sd) * (1.0 - smoothstep(sr * 0.95, sr * 1.02, sd));
-    vec3 oil = mix(vec3(0.05, 0.06, 0.06), vec3(0.12, 0.13, 0.12), vn(p * 0.06));
-    vec3 sheen = 0.5 + 0.5 * cos(6.2831 * (sd * 0.03 + vec3(0.0, 0.33, 0.67)));
-    oil = mix(oil, mix(oil, sheen * 0.35 + 0.12, 0.3), rim);
-    wc = mix(wc, oil + skyC * fr * 0.25, slick * 0.88); }
+  if (slick > 0.0) { // a dark brown-black film, calm and glossy: soft lighter streaks along it, the sky's sheen on it, a crisp edge
+    vec3 oil = mix(vec3(0.04, 0.035, 0.03), vec3(0.1, 0.09, 0.08), smoothstep(0.35, 0.75, vn(vec2(p.x * 0.02, p.y * 0.12))));
+    wc = mix(wc, oil + skyC * fr * 0.15, slick * 0.95); }
   // a boat's wake: a pale V of churned water behind it
   if (uWake.w > 0.0) { vec2 q = p - uWake.xy; float al = -dot(q, uWakeD), ac = abs(dot(q, vec2(-uWakeD.y, uWakeD.x)));
     float v = step(0.0, al) * (1.0 - smoothstep(0.0, uWake.z, al)) * (1.0 - smoothstep(0.5 + al * 0.32, 1.4 + al * 0.36, ac)) * smoothstep(0.42, 0.7, vn(vec2(al * 0.3, ac * 1.2) + t * 0.5));
     wc = mix(wc, vec3(0.9, 0.94, 0.94), v * uWake.w * 0.8); }
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
-  wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 80.0) * 0.5 + pow(sp, 12.0) * 0.07) * uGlare;
+  wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 80.0) * 0.5 + pow(sp, 12.0) * 0.07) * uGlare * (1.0 - 0.9 * slick);
   diffuseColor.rgb = wc;`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.0; reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.0;");
   };
@@ -149,7 +149,7 @@ const hull = (len: number, w: number, h: number, col: string, rim: string, key: 
   const fl = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.getPoints(24))), lam(key + "F", () => ({ color: "#6a6a66" }))); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.08; g.add(fl);
   // the waterline: a dark boot-top band round the hull where it meets the water, and a ring of white foam on the water round it
   // (Contact review 1: with a flat bottom edge and no waterline the boat sat on top of the sea)
-  { const bt = new THREE.ExtrudeGeometry(new THREE.Shape(out.getPoints(24)), { depth: 0.22, bevelEnabled: false }); bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
+  { const btS = new THREE.Shape(out.getPoints(24)); btS.holes.push(new THREE.Path(inner.getPoints(24))); const bt = new THREE.ExtrudeGeometry(btS, { depth: 0.22, bevelEnabled: false }); // a band, not a lid over the deck bt.rotateX(-Math.PI / 2); bt.scale(1.01, 1, 1.02); bt.translate(0, -0.12, 0);
     g.add(new THREE.Mesh(bt, lam("blBootTop", () => ({ color: "#2a2e32" }))));
     const pts = out.getPoints(32), fo = new THREE.Shape(pts.map((q) => new THREE.Vector2(q.x * 1.06 + (q.x < 0 ? -0.35 : 0.2), q.y * 1.35))); fo.holes.push(new THREE.Path(pts.map((q) => new THREE.Vector2(q.x * 0.99, q.y * 0.99))));
     const fm = new THREE.Mesh(new THREE.ShapeGeometry(fo), new THREE.MeshBasicMaterial({ color: "#eef2f2", transparent: true, opacity: 0.75, depthWrite: false })); fm.rotation.x = -Math.PI / 2; fm.position.y = 0.04; fm.layers.set(NOINK); g.add(fm); }
@@ -165,7 +165,7 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
   const yard = new THREE.Mesh(boxGeo(V(1.95, 5.2, -0.8), V(2.05, 5.28, 0.8)), grey); cab.add(yard);
   for (const s of [-1, 1]) { const n = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: numTex(), transparent: true, depthWrite: false })); n.position.set(4.6, 0.75, s * 1.92 * (1 - 0.12)); n.rotation.y = s > 0 ? -0.18 : Math.PI + 0.18; n.layers.set(NOINK); g.add(n); }
   // a coil of line and a life ring aft
-  const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(-1.0, 1.8, -1.22); cab.add(lr);
+  const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(1.4, 1.5, -1.25); // hung on the wheelhouse side cab.add(lr);
   shadowAll(cab); g.add(cab); return g; };
 /** the lost depth charge: a heavy dark drum with domed ends, a yellow band (live), lifting lugs and its arming pistol; and the
  *  burst of sand it throws up where it lands (child "puff": scaled 0..1 by the story) */
@@ -177,9 +177,9 @@ export const looseCharge = () => { const g = new THREE.Group(), body = lam("blCh
   for (const dx of [-0.2, 0.2]) { const lug = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 6, 12), dk); lug.position.set(dx, 0.36, 0); g.add(lug); }
   const pis = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 12), dk); pis.rotation.z = Math.PI / 2; pis.position.x = 0.58; g.add(pis);
   g.traverse((c) => { (c as THREE.Mesh).castShadow = true; });
-  const puff = new THREE.Group(); puff.name = "puff"; const sm = new THREE.MeshLambertMaterial({ color: "#d8c49c", transparent: true, opacity: 0.85 });
+  const puff = new THREE.Group(); puff.name = "puff"; const sm = new THREE.MeshLambertMaterial({ color: "#e6d6b0", transparent: true, opacity: 0.55, depthWrite: false });
   for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2, r = 0.5 + 0.35 * rr(k); const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.16 + 0.1 * rr(k + 3), 10, 8), sm); b2.position.set(Math.cos(a) * r, 0.1 + 0.35 * rr(k + 7), Math.sin(a) * r); puff.add(b2); }
-  g.add(puff); puff.visible = false; return g; };
+  puff.traverse((c) => c.layers.set(NOINK)); g.add(puff); puff.visible = false; return g; };
 
 // ---------------- vertex colours for ground ----------------
 const hex = (s: string) => new THREE.Color(s);
@@ -301,6 +301,9 @@ export function buildSets(): Sets {
       E.add(new THREE.Mesh(boxGeo(V(1.2, 0.55, -1.1), V(2.9, 2.6, 1.1)), red)); // the cab
       E.add(new THREE.Mesh(boxGeo(V(2.9, 0.55, -0.95), V(4.0, 1.75, 0.95)), red)); // the hood
       E.add(new THREE.Mesh(boxGeo(V(3.98, 0.7, -0.8), V(4.08, 1.6, 0.8)), chr)); // the grille
+      E.add(new THREE.Mesh(boxGeo(V(3.95, 0.35, -1.15), V(4.25, 0.55, 1.15)), chr)); // the bumper
+      for (const z of [-0.75, 0.75]) { const hl = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.1, 1.6) })); hl.position.set(4.1, 1.55, z); E.add(hl); }
+      for (const z of [-1.16, 1.16]) { const fl = new THREE.Mesh(boxGeo(V(2.4, 0.45, z - 0.12), V(3.7, 1.05, z + 0.12)), red); E.add(fl); } // the front fenders
       for (const z of [-1.11, 1.11]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.7), blk); w.position.set(2.05, 2.05, z); w.rotation.y = z > 0 ? 0 : Math.PI; E.add(w); }
       const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.7), blk); ws.position.set(2.91, 2.05, 0); ws.rotation.y = Math.PI / 2; E.add(ws);
       for (const z of [-1.0, 1.0]) for (const x of [-2.6, 3.0]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.35, 18), blk); wh.rotation.x = Math.PI / 2; wh.position.set(x, 0.55, z); E.add(wh);

@@ -192,14 +192,14 @@ export class Blimp {
       const glow = new THREE.PointLight("#ffcc88", 0.6, 1.2, 2); glow.position.set(0.8, 1.15, -hw + 0.75); I.add(glow); }
     // three parachute packs on a rack on the left wall aft: soft rounded olive packs, the harness straps hanging below each with
     // its steel buckles, a chrome ripcord handle on the front (Contact review 1: square packs read as crates)
-    { const cm = lam("blChuteM", () => ({ color: "#6e6a40" })), strap = lam("blStrapW", () => ({ color: "#c8b888" })), chrome = lam("blChrome", () => ({ color: "#e4e6ea" }));
+    { const cm = lam("blChuteM", () => ({ color: "#7d7a48" })), strap = lam("blStrapW", () => ({ color: "#4a4428" })), chrome = lam("blChrome", () => ({ color: "#e4e6ea" }));
       add(boxGeo(V(-3.0, 0.98, -hw + 0.02), V(-1.1, 1.03, -hw + 0.5)), dk, I);
       for (const x of [-2.9, -1.2]) add(boxGeo(V(x - 0.03, 0.82, -hw + 0.02), V(x + 0.03, 1.0, -hw + 0.45)), dk, I);
       for (let k = 0; k < 3; k++) { const x = -2.7 + k * 0.62;
         const pk = add(rb(0.5, 0.4, 0.36, 0.11), cm, I); pk.position.set(x, 1.24, -hw + 0.25);
-        const st = add(boxGeo(V(-0.05, -0.2, -0.004), V(0.05, 0.2, 0.004)), strap, I); st.position.set(x - 0.12, 1.24, -hw + 0.435);
+        const st = add(boxGeo(V(-0.025, -0.2, -0.004), V(0.025, 0.2, 0.004)), strap, I); st.position.set(x - 0.12, 1.24, -hw + 0.435);
         const st2 = st.clone(); st2.position.x = x + 0.12; I.add(st2);
-        const hz = add(boxGeo(V(-0.25, -0.03, -0.004), V(0.25, 0.03, 0.004)), strap, I); hz.position.set(x, 1.3, -hw + 0.437);
+        const hz = add(boxGeo(V(-0.25, -0.018, -0.004), V(0.25, 0.018, 0.004)), strap, I); hz.position.set(x, 1.3, -hw + 0.437);
         const rc = add(new THREE.TorusGeometry(0.045, 0.012, 6, 14), chrome, I); rc.position.set(x + 0.12, 1.16, -hw + 0.445);
         for (const dx of [-0.14, 0.14]) { const leg = add(boxGeo(V(-0.035, -0.32, -0.006), V(0.035, 0, 0.006)), strap, I); leg.position.set(x + dx, 1.05, -hw + 0.43); leg.rotation.z = dx * 0.6;
           const bk = add(boxGeo(V(-0.04, -0.03, -0.01), V(0.04, 0.03, 0.01)), chrome, I); bk.position.set(x + dx * 1.15, 0.77, -hw + 0.44); } }
@@ -226,7 +226,8 @@ export class Blimp {
         if (k <= 0) { P.setXYZ(j, x, b[j * 3 + 1], z0); continue; }
         const mid = Math.sin(Math.PI * u), wr = 1 + k * 0.06 * Math.sin(ang * 7 + u * 23) * Math.sin(u * 37 + ang * 2) * mid;
         let y = y0 * (1 - 0.5 * k * mid) * wr, z = z0 * (1 + 0.16 * k * mid) * wr;
-        y -= k * 3.4 * (1 - (2 * u - 1) ** 2); // the V: the middle sinks, the nose and tail stay up
+        const e2 = (2 * u - 1) ** 2; y -= k * (3.4 * (1 - e2) + 4.6 * e2 * e2); // the middle sinks, and lying in the street the nose and tail droop down too
+        { const ax = Math.abs(x), r0 = CAR_L / 2 + 1, r1 = CAR_L / 2 + 7, sm = Math.min(1, Math.max(0, (ax - r0) / (r1 - r0))); y -= k * 2.2 * sm * sm * (3 - 2 * sm); } // away from the car the whole skin slumps onto the street
         y -= k * 1.8 * Math.max(0, ca) ** 2 * mid * (0.6 + 0.4 * Math.sin(u * 9)); // the top caves in
         let Y = ENV_Y + y; const nearCar = Math.abs(x) < CAR_L / 2 + 0.6 && Math.abs(z) < CAR_W / 2 + 0.5;
         if (nearCar) Y = Math.max(Y, CAR_H + 0.15 + 0.05 * Math.abs(z));
@@ -239,11 +240,12 @@ export class Blimp {
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
     const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.cables.visible = !only && sag < 0.7; this.engines.visible = !only;
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
-    this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2; }); // stopped: blades level
+    this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0;
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
-    this.fins.position.y = -(sag * 0.4);
+    this.fins.position.y = -(sag * 5.6); this.fins.rotation.x = sag * 0.35; // lying in the street the tail sinks with the skin and the fins lean over
+    this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose
   }
   /** key points of the whole blimp in its own frame, for the "whole in frame" check */
   static keyPoints(): [string, [number, number, number]][] {

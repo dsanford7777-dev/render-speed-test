@@ -1301,13 +1301,6 @@
  ],
  "labels": [
   {
-   "key": "daly",
-   "kind": "pill",
-   "text": "DALY CITY",
-   "f0": 44,
-   "f1": 96
-  },
-  {
    "key": "date",
    "kind": "stamp",
    "text": "AUG. 16, 1942",
@@ -1336,10 +1329,31 @@
    "f1": 464
   },
   {
+   "key": "charge",
+   "kind": "pill",
+   "text": "DEPTH CHARGE",
+   "f0": 768,
+   "f1": 789
+  },
+  {
+   "key": "chutes",
+   "kind": "pill",
+   "text": "PARACHUTES",
+   "f0": 1046,
+   "f1": 1088
+  },
+  {
+   "key": "raft",
+   "kind": "pill",
+   "text": "LIFE RAFT",
+   "f0": 1100,
+   "f1": 1122
+  },
+  {
    "key": "pens",
    "kind": "pill",
    "text": "PENSACOLA, FLORIDA",
-   "f0": 1726,
+   "f0": 1679,
    "f1": 1760
   }
  ]

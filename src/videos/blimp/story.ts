@@ -136,13 +136,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   hook: (s0, f) => { const [i, s] = beat(s0, f, [gs(40), gs(71)]), q = REST(), m = envMid(q);
     if (i === 0) { const H = TU("HKA", [52, 34, 14, -2, -9, -4, 46]);
       return { light: "street", set: "street", dof: 0, focus: m, shadowR: 70, blimp: q, blimpCrop: true, cam: mv(s, f, CT(m, H), slide(CT(m, H), -1.5, -0.3, 0.6)), subjects: [["the blimp", flank(q, -1), 3]] }; }
-    if (i === 1) { const o = gS(0, 0), H = TU("HKB", [55, 1.8, 10, 0, 0.5, -1, 56]);
+    if (i === 1) { const o = gS(0, 0), H = TU("HKB", [-42, 2.0, 7, 0, 2.5, 0, 54]);
       return { light: "street", set: "street", dof: 0, focus: m, shadowR: 80, blimp: q, blimpCrop: true, cam: mv(s, f, CT(o, H), slide(CT(o, H), -1.2, 0, -0.3)), subjects: [["the blimp", bw(q, [12, 4, 3]), 3]] }; }
-    const c = carIn(q, -0.5, 1, 0), H = TU("HKC", [6.5, 0.4, 10.5, -0.6, 0.4, 0, 52]);
+    const c = carIn(q, -0.5, 1, 0), H = TU("HKC", [3, 0.2, 13, 0, -0.6, 0, 46]);
     return { light: "street", set: "street", dof: 0.15, focus: c, shadowR: 50, blimp: q, blimpCrop: true, cam: mv(s, f, CT(c, H), slide(CT(c, H), -0.6, 0.05, -0.2)), subjects: [["the car", c, 1]] }; },
   // ...and there was nobody inside.: from the street at the open door, looking in: the two empty seats, the wheel, the panel,
   // the windscreen; the door's frame round the picture
-  empty: (s, f) => { const q = REST(), H = TU("EM", [-1.05, 1.45, 1.55, 1.6, 0.85, -0.35, 62]);
+  empty: (s, f) => { const q = REST(), H = TU("EM", [-1.1, 1.45, 0.7, 1.6, 0.85, -0.35, 62]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
     return { light: "street", set: "street", dof: 0.25, focus: carIn(q, 1.5, 0.9, -0.2), shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
       cam: mv(s, f, c0, push(c0, 0.1)), subjects: [["the empty seat", carIn(q, 2.0, 0.8, -0.1), 0.2]] }; },
@@ -157,36 +157,36 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...the L-8 had lifted off from Treasure Island: free of the mast, rising over the field, the props turning; the two ground
   // crew in their whites in the near ground watching it go, one waving
   liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), q = { ...q0, p: add(q0.p, 4 * u, 4 + 22 * smooth(u), 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
-    const H = TU("LO", [50, -7.6, 100, 8, -1.5, 0, 44, 11, -1.6, 13, 1.8, 3]), cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
+    const H = TU("LO", [50, -7.6, 100, 8, -1.5, 0, 44, 8, -1.4, 9.5, 1.6, 3]), cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
     const g1 = fgPt(cp, lk0, H[7], H[8], gI, SET.island[0]), g2 = fgPt(cp, lk0, H[9], H[10], gI, SET.island[0]);
     return { light: "dawn", set: "island", dof: 0, focus: envMid(q), shadowR: 120, blimp: q,
       people: [P("crew1", g1, "smile", 0, { wave: 1, heading: Math.atan2(cp[0] - g1[0], cp[2] - g1[2]) + 0.6 }), P("crew2", g2, "smile", 0, { heading: Math.atan2(cp[0] - g2[0], cp[2] - g2[2]) + 0.6 })],
       cam: mv(s, f, { pos: cp, look: lk0, fov: H[6] }, { pos: add(cp, 0, -0.2, 0), look: add(lk0, 0, H[11], 0), fov: H[6] }),
       subjects: [["the blimp", flank(q, 1), 3], ["the sailors", head(g1, 1.45), 0.25]] }; },
-  // ...to hunt for Japanese submarines.: out over the open sea, from just outside the car's left windows: Adams in his yellow
-  // life jacket with binoculars to his eyes, scanning the water ahead and below; the sea far below, the envelope's belly above
-  hunt: (s, f) => { const tt = t(f - s.a), q = fly(Co(-60, 150, 300 + 20 * tt), YAW_PZ, { pitch: 0.02 }), hd = carIn(q, 0.92, 1.22, -0.35), H = TU("HU", [1.4, 0.35, -2.6, 0.25, -0.25, 0.4, 52]);
-    const bp = carIn(q, 1.12, 1.24, -0.38), look = carIn(q, 20, -60, -8);
-    const c0: Shot = { pos: carIn(q, 0.9 + H[0], 1.22 + H[1], H[2]), look: carIn(q, 0.9 + H[3], 1.22 + H[4], -0.35 + H[5]), fov: H[6] };
-    return { light: "day", set: "coast", dof: 0.25, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
+  // ...to hunt for Japanese submarines.: out over the open sea, from just outside the car's right windows, wide: Adams in
+  // his yellow life jacket with binoculars to his eyes, scanning the water out of the far windows; the sea far below
+  hunt: (s, f) => { const tt = t(f - s.a), q = fly(Co(-60, 150, 300 + 20 * tt), YAW_PZ, { pitch: 0.02 }), hd = carIn(q, 0.92, 1.22, -0.35), H = TU("HU", [0.2, 1.5, 2.0, 0.9, 1.05, -0.5, 60]);
+    const bp = carIn(q, 1.12, 1.24, -0.38), look = carIn(q, 30, -80, -40);
+    const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
+    return { light: "day", set: "coast", dof: 0.2, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
       people: [P("adams", carIn(q, 1.0, 0, -0.35), "set", 0, { onBoard: true, seated: true, noCast: true, side: { phase: 0, mirror: false, sit: true, carry: add(bp, 0, -0.03, 0.06), carry2: add(bp, 0, -0.03, -0.06) } })],
       props: [{ k: "bino", p: bp, q: look }],
-      cam: mv(s, f, c0, slide(c0, 0.1, 0, 0)), subjects: [["Adams", hd, 0.2]] }; },
-  // Aboard were two officers: Lieutenant Ernest Cody...: inside the car, from across it: Cody in profile at the rudder wheel in
-  // his yellow life jacket, the windscreen and the sea beyond
-  cody: (s, f) => { const q = fly(Co(-60, 150, 520 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 2.15, 1.25, -0.1), H = TU("CO", [0.15, 0.05, 0.85, 0.05, -0.08, -0.3, 62]);
+      cam: mv(s, f, c0, slide(c0, 0.06, 0, 0)), subjects: [["Adams", hd, 0.2]] }; },
+  // Aboard were two officers: Lieutenant Ernest Cody...: from just outside the car's left windows: Cody in profile at the
+  // rudder wheel in his yellow life jacket, framed by the window, the far windows and the sea beyond
+  cody: (s, f) => { const q = fly(Co(-60, 150, 520 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 2.15, 1.25, -0.1), H = TU("CO", [0.8, 0.15, -1.7, 0, -0.12, -0.1, 50]);
     const c0: Shot = { pos: carIn(q, 2.15 + H[0], 1.25 + H[1], H[2]), look: carIn(q, 2.15 + H[3], 1.25 + H[4], H[5]), fov: H[6] };
     return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, people: [crewIn(q, false)[0]],
       cam: mv(s, f, c0, slide(c0, 0, 0, -0.08)), subjects: [["Cody", hd, 0.2]] }; },
-  // ...and Ensign Charles Adams.: across the car further aft: Adams in profile at his seat, the radio on the wall behind him, his
-  // headset on
-  adams: (s, f) => { const q = fly(Co(-60, 150, 540 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 0.9, 1.2, -0.35), H = TU("AD", [-0.15, 0.08, 0.95, 0.0, -0.12, -0.5, 60]);
+  // ...and Ensign Charles Adams.: close through the right windows: Adams in profile at his seat, his headset on, the radio's lit
+  // dials on the wall behind him
+  adams: (s, f) => { const q = fly(Co(-60, 150, 540 + 20 * t(f - s.a)), YAW_PZ), hd = carIn(q, 0.9, 1.2, -0.35), H = TU("AD", [0.1, 0.2, 2.0, 0.25, -0.05, -0.35, 48]);
     const c0: Shot = { pos: carIn(q, 0.9 + H[0], 1.2 + H[1], H[2]), look: carIn(q, 0.9 + H[3], 1.2 + H[4], H[5]), fov: H[6] };
     return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, people: [crewIn(q, false)[1]],
       cam: mv(s, f, c0, slide(c0, 0.08, 0, 0)), subjects: [["Adams", hd, 0.2]] }; },
   // Off the coast, they radioed...: Adams from the front, three-quarter, talking into the hand microphone (its cord running back
   // to the radio), the headset on, the radio's lit dials beside him and the coast through the windows
-  radio: (s, f) => { const q = fly(Co(-180, 120, 700), YAW_MZ + 0.4), seat = carIn(q, 0.98, 0.5, -0.35), hd = carIn(q, 0.98, 1.25, -0.35), H = TU("RA", [1.25, 0.05, 0.55, -0.05, -0.05, -0.15, 56]);
+  radio: (s, f) => { const q = fly(Co(-180, 120, 700), YAW_MZ + 0.4), seat = carIn(q, 0.98, 0.5, -0.35), hd = carIn(q, 0.98, 1.25, -0.35), H = TU("RA", [1.2, 0.2, 1.15, 0, -0.1, 0, 56]);
     const mic = carIn(q, 1.2, 1.18, -0.3);
     const c0: Shot = { pos: carIn(q, 0.98 + H[0], 1.25 + H[1], -0.35 + H[2]), look: carIn(q, 0.98 + H[3], 1.25 + H[4], -0.35 + H[5]), fov: H[6] };
     return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
@@ -196,14 +196,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...an oil slick. It was the last anyone heard from them.: from high off its side, the whole blimp low over the sea, its car
   // under it, the dark slick spreading on the water ahead of it; slowly pulling back
   slick: (s, f) => { const tt = t(f - s.a), q = fly(add(SLICK, -40 + 2.5 * tt, 55, 0), 0, { roll: -0.03 }), m = envMid(q);
-    const H = TU("SL", [-50, 90, 90, 15, -40, 0, 46, 1.2, 1.0, 55, 0, -20]), sp = add(SLICK, H[10], 0, H[11]), c0: Shot = { pos: add(m, H[0], H[1], H[2]), look: add(m, H[3], H[4], H[5]), fov: H[6] };
+    const H = TU("SL", [-50, 90, 90, 15, -40, 0, 46, 1.2, 1.0, 24, 0, -20]), sp = add(SLICK, H[10], 0, H[11]), c0: Shot = { pos: add(m, H[0], H[1], H[2]), look: add(m, H[3], H[4], H[5]), fov: H[6] };
     return { light: "day", set: "coast", dof: 0, focus: m, shadowR: 200, blimp: q, glare: 0.15, slick: [sp[0], sp[2], H[9], H[8]],
       cam: move(c0, { ...c0, pos: add(m, H[0] * H[7], H[1] * H[7], H[2] * H[7]) }, f, s.a, s.b, (x) => smooth(x) * 0.9 + 0.1 * x), subjects: [["the blimp", m, 4], ["the slick", sp, 20]] }; },
   // Hours later, the blimp drifted in and bumped down on a beach.: from up the sand, the whole blimp coming in nose first over
   // the surf and its car bumping down; the two surf fishermen with their rods at the water's edge, turned to it
-  beach: (s, f) => { const fb = Wc(5, "bumped") + 6, q = beachPose(f, s.a, fb), qe = beachPose(fb, s.a, fb), me = envMid(qe), H = TU("BE", [42, 2.6, -38, -2, 2, 6, 52, 9, -1.2, 12, 1.6]);
+  beach: (s, f) => { const fb = Wc(5, "bumped") + 6, q = beachPose(f, s.a, fb), qe = beachPose(fb, s.a, fb), me = envMid(qe), H = TU("BE", [100, 2.2, -8, 0, 1, 0, 52, 10, -1.6, 12, 1.8]);
     const cp = add(me, H[0], H[1] - me[1] + BEACH[1], H[2]), lk = add(me, H[3], H[4] - me[1] + 6, H[5]), w1 = fgPt(cp, lk, H[7], H[8], gC, SET.coast[0]), w2 = fgPt(cp, lk, H[9], H[10], gC, SET.coast[0]);
-    const rod = (w: V3, sx: number): [V3, V3] => [add(w, 0.25 * sx, 0.95, 0.3), add(w, 1.6 * sx, 3.1, 1.6)];
+    const rod = (w: V3, sx: number): [V3, V3] => [add(w, 0.25 * sx, 0.95, 0.3), add(w, 0.6 * sx, 2.5, 2.8)];
     const r1 = rod(w1, -1), r2 = rod(w2, -1);
     return { light: "day", set: "coast", dof: 0, focus: envMid(q), shadowR: 120, blimp: q, glare: 0.8,
       people: [P("fish1", w1, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r1[0] } }), P("fish2", w2, "shock", 0, { side: { phase: 0, mirror: true, stand: true, carry: r2[0] } })],
@@ -229,17 +229,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // us and throwing up a burst of sand, the surf behind; B (on "and rose again"), wide and side-on, the whole blimp climbing
   // away inland over the bluff
   charge: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(6, "and"))]), q0 = beachPose(s0.a + 999, 0, 1);
-    if (i === 0) { const land = gC(3.0, BEACH[2] - 6), dropF = s.a + 4, fall = clamp01((f - dropF) / 10), top = add(land, 0, 9, 0);
+    if (i === 0) { const land = gC(3.0, BEACH[2] - 6), dropF = s.a + 2, fall = clamp01((f - dropF) / 12), top = add(land, 0, 5.5, 0);
       const chP: V3 = L3(top, add(land, 0, 0.3, 0), fall * fall), H = TU("CH", [-2.2, 1.0, -4.6, 0.1, 0.0, 0, 52]);
       return { light: "day", set: "coast", dof: 0.1, focus: land, shadowR: 40, charge: { p: chP, r: [0, 0.4, 0.25 * fall], puff: fall >= 1 ? clamp01((f - dropF - 10) / 18) : 0 },
         cam: mv(s, f, CT(land, H), slide(CT(land, H), 0, -0.1, 0.15)), subjects: [["the depth charge", add(land, 0, 0.3, 0), 0.2]] }; }
     const u = u01(s, f), q = { ...q0, p: add(q0.p, 0, 12 + 16 * smooth(u), -24 - 10 * smooth(u)), pitch: 0.06, charges: [true, false] as [boolean, boolean] }, m = envMid(q);
-    const H = TU("CR", [110, -10, -30, -4, 2, -8, 46]);
-    return { light: "day", set: "coast", dof: 0, focus: m, shadowR: 150, blimp: q, charge: { p: gC(3.0, BEACH[2] - 6 + 0.3), r: [0, 0.4, 0.25] },
+    const H = TU("CR", [120, -6, -30, 6, -6, -8, 50]);
+    return { light: "day", set: "coast", dof: 0, focus: m, shadowR: 150, blimp: q,
       cam: mv(s, f, CT(envMid({ ...q0, p: add(q0.p, 0, 20, -29) }), H), slide(CT(envMid({ ...q0, p: add(q0.p, 0, 20, -29) }), H), -2, 0, 0)), subjects: [["the blimp", flank(q, 1), 4]] }; },
   // Sagging as it lost helium, it scraped over rooftops...: from the street, the sagging blimp drifting in just over the roofs of
   // the houses across the road, its car brushing the ridges
-  sag: (s, f) => { const qa = (u: number) => fly(add(gS(-6, 27 - 12 * u), 0, 9.4 - 0.8 * u, 0), H[7], { sag: 0.45 + 0.15 * u, prop: 0, roll: 0.05, pitch: 0.03, charges: [true, false] }), H = TU("SA", [-75, 1.8, -3, -6, 9, 16, 46, -0.4]);
+  sag: (s, f) => { const qa = (u: number) => fly(add(gS(-6, 27 - 12 * u), 0, 9.4 - 0.8 * u, 0), H[7], { sag: 0.45 + 0.15 * u, prop: 0, roll: 0.05, pitch: 0.03, charges: [true, false] }), H = TU("SA", [-95, 1.8, -3, -6, 9, 16, 46, 2.24]);
     const u = u01(s, f), q = qa(u), m = envMid(q);
     return { light: "street", set: "street", dof: 0, focus: m, shadowR: 80, blimp: q,
       cam: mv(s, f, C(add(gS(H[0], H[2]), 0, H[1], 0), add(gS(H[3], H[5]), 0, H[4], 0), H[6]), C(add(gS(H[0] + 2, H[2]), 0, H[1], 0), add(gS(H[3], H[5] - 2), 0, H[4], 0), H[6])), subjects: [["the blimp", flank(q, -1), 3]] }; },
@@ -252,14 +252,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Firemen ran to the control car. Its door was standing open.: A, two Daly City firemen running up the street from their red
   // engine toward us (the car is just behind the camera); B (on "Its door"), at the car's open door, side-on: the two firemen
   // stopped either side of it, the nearer one leaning in to look
-  fire: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "its"))]), q = REST(), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 0, CAR_W / 2), eng = gS(-24, 3.2);
-    if (i === 0) { const u = u01(s, f), H = TU("FR", [3.0, 1.6, 4.4, -12, 1.3, 2.6, 50]), ph = t(f) * 1.7;
-      const p1 = gS(-15 + 6.5 * u, 3.0), p2 = gS(-17.5 + 6.5 * u, 4.6);
-      return { light: "street", set: "street", dof: 0.15, focus: head(p1), shadowR: 50, blimp: q, blimpCrop: true, engine: eng, engineYaw: 0,
+  fire: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(8, "its"))]), q = REST(), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 0, CAR_W / 2), eng = gS(-31, 4.0);
+    if (i === 0) { const u = u01(s, f), H = TU("FR", [3.0, 1.4, 2.8, -12, 0.1, 3.4, 52]), ph = t(f) * 1.7;
+      const p1 = gS(-11 + 6 * u, 3.0), p2 = gS(-13 + 6 * u, 4.6);
+      return { light: "street", set: "street", dof: 0.15, focus: head(p1), shadowR: 50, blimp: q, blimpCrop: true, engine: eng, engineYaw: 0.75,
         people: [P("fire1", p1, "set", 0, { march: ph % 1, facing: 0, extra: false }), P("fire2", p2, "set", 0, { march: (ph + 0.5) % 1, facing: 0 })],
         cam: mv(s, f, CT(d, H), slide(CT(d, H), 0, 0, -0.3)), subjects: [["the fireman", head(p1, 1.45), 0.25], ["the second fireman", head(p2, 1.45), 0.25]] }; }
-    const H = TU("FD", [1.0, 0.9, 8.0, 0.2, 0.9, 0, 54, 0.9, 1.9, 1.1, 2.0]), e1 = gS(d[0] - SET.street[0] - H[7], H[8]), e2 = gS(d[0] - SET.street[0] + H[9], H[10]);
-    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: q, blimpCrop: true, engine: eng, engineYaw: 0,
+    const H = TU("FD", [2.5, 1.4, 6.0, 0, 0.5, 0, 54, 1.0, 1.6, 1.1, 1.9]), e1 = gS(d[0] - SET.street[0] - H[7], H[8]), e2 = gS(d[0] - SET.street[0] + H[9], H[10]);
+    return { light: "street", set: "street", dof: 0.15, focus: add(d, 0, 1.0, 0), shadowR: 40, blimp: { ...q, door: 0.55 }, blimpCrop: true, engine: eng, engineYaw: 0.75,
       people: [P("fire1", e1, "set", 0, { lean: 0.15, side: { phase: 0, mirror: false, stand: true, point: add(d, 0, 1.2, -0.6) } }), P("fire2", e2, "firm", 0, { side: { phase: 0, mirror: true, stand: true } })],
       cam: mv(s, f, CT(d, H), slide(CT(d, H), -0.4, 0, -0.2)), subjects: [["the door", add(d, 0, 1.0, 0), 0.3], ["the fireman", head(e1, 1.45), 0.25]] }; },
   // The parachutes were still aboard.: inside, looking aft along the left wall: the three parachute packs stowed on their rack,
@@ -279,23 +279,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "street", set: "street", dof: 0.25, focus: rd, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, push(c0, 0.1)), subjects: [["the radio", rd, 0.2]] }; },
   // The only things missing were the two men, and their life jackets.: A, from the windscreen looking aft down the empty car:
   // the two empty seats, the stowed packs, the raft, the open door with the street outside; B (on "and their life jackets"),
-  // the two men as they were that morning, at their posts in their yellow life jackets, from ahead through the windscreen
+  // the two men as they were that morning, at their posts in their yellow life jackets, seen through the car's right windows, the sea beyond
   missing: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "and"))]);
-    if (i === 0) { const q = REST(), c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.55, 0.45, 0.2, 0.75, -0.25, 60]);
+    if (i === 0) { const q = REST(), c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.2, 1.85, 0.7, 1.0, 0.5, -0.35, 64]);
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
       return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.08, 0, -0.08)), subjects: [["the empty seats", c, 0.2]] }; }
-    const q = fly(Co(-60, 150, 560), YAW_PZ), H = TU("MB", [5.2, 1.35, 1.4, 1.2, 1.05, -0.25, 44]);
+    const q = fly(Co(-60, 150, 560), YAW_PZ), H = TU("MB", [3.5, 1.45, 4.0, 1.6, 1.25, -0.25, 38]);
     const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-    const cw = carIn(q, 2.72, 1.0, -0.1);
     return { light: "day", set: "coast", dof: 0.2, focus: carIn(q, 1.6, 1.2, -0.2), shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
-      people: [P("cody", carIn(q, 2.2, 0.5, -0.1), "firm", 0, { mode: "sit", onBoard: true, seated: true, noCast: true, hw: [add(cw, 0, 0.1, 0.22), add(cw, 0, 0.1, -0.22)] }),
-        P("adams", carIn(q, 0.95, 0.5, -0.4), "firm", 0, { mode: "sit", onBoard: true, seated: true, noCast: true })],
-      cam: mv(s, f, c0, slide(c0, 0, 0, 0.1)), subjects: [["Cody", carIn(q, 2.2, 1.3, -0.1), 0.2], ["Adams", carIn(q, 0.95, 1.3, -0.4), 0.2]] }; },
-  // The Navy searched the sea and the coast.: on the patrol boat's deck behind two sailors at the rail: one with binoculars to his
-  // eyes on the water, the other pointing at the coast and the bluffs beyond
+      people: crewIn(q, false),
+      cam: mv(s, f, c0, slide(c0, 0, 0, 0.1)), subjects: [["Cody", carIn(q, 2.25, 1.25, -0.1), 0.2], ["Adams", carIn(q, 1.0, 1.2, -0.35), 0.2]] }; },
+  // The Navy searched the sea and the coast.: from behind two sailors at the patrol boat's far rail, across its deck: one with
+  // binoculars to his eyes on the water, the other pointing at the coast and the bluffs beyond
   search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 120), deck = add(bp, 0, 0.08, 0);
     const s1 = add(deck, 0.6, 0.55, -1.15), s2 = add(deck, 2.1, 0.55, -1.2), coastP = Co(0, 30, -70), seaP = add(bp, -30, -0.5, -60);
-    const bi = add(s1, 0.0, 1.42, -0.18), H = TU("SR", [-1.8, 2.0, 1.6, 1.5, 1.5, -1.6, 56]);
+    const bi = add(s1, 0.0, 1.42, -0.18), H = TU("SR", [1.35, 2.4, 4.0, 1.35, 1.2, -4, 46]);
     return { light: "day", set: "coast", dof: 0.15, focus: head(s1, 1.4), shadowR: 40, boat: { p: bp, yaw: Math.PI, wake: 1 },
       people: [P("sail1", s1, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, carry: add(bi, 0.05, -0.02, 0.05), carry2: add(bi, -0.05, -0.02, 0.05) } }),
         P("sail2", s2, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: true, stand: true, point: L3(head(s2, 1.4), coastP, 0.02) } })],
@@ -314,9 +312,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", set: "coast", dof: 0, focus: d, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
       cam: mv(s, f, c0, push(c0, 0.18)), subjects: [["the open door", d, 0.2]] }; },
   // Even the Navy called that conjecture.: a Navy officer in his office reading the report, held up, unsure, the flag behind him
-  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, 0, 1.22, 0.3), H = TU("CJ", [0.5, 1.4, 2.4, 0, 1.25, 0, 54]);
+  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, -0.42, 1.15, 0.3), H = TU("CJ", [0.9, 1.4, 2.9, -0.5, 1.2, 0, 56]);
     return { light: "room", set: "room", dof: 0.3, focus: head(o, 1.45), shadowR: 12, roomMode: "report", paper: { p: pp, yaw: 0 },
-      people: [P("officer", o, "nervous", 0, { heading: 0, hw: [add(pp, -0.14, 0, 0.01), add(pp, 0.14, 0, 0.01)] })],
+      people: [P("officer", o, "nervous", 0, { heading: 0, hw: [add(pp, 0.13, -0.04, 0.01)] })],
       cam: mv(s, f, CT(o, H), slide(CT(o, H), -0.25, 0, -0.2)), subjects: [["the officer", head(o, 1.45), 0.25], ["the report", pp, 0.1]] }; },
   // And the blimp? It was repaired, and it flew for the Navy again.: the L-8 taut and whole again, flying high over the bay and
   // Treasure Island in the morning sun, seen from the field below, its props turning

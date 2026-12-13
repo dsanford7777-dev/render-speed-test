@@ -168,7 +168,7 @@ export class BlWorld {
     S.boat.visible = !!st.boat; if (st.boat) { S.boat.position.set(...st.boat.p); S.boat.rotation.set(0, st.boat.yaw, 0.02 * Math.sin(t * 1.3)); }
     this.paper.visible = !!st.paper; if (st.paper) { this.paper.position.set(...st.paper.p); this.paper.rotation.set(-0.9, st.paper.yaw, 0); }
     S.charge.visible = !!st.charge; if (st.charge) { S.charge.position.set(...st.charge.p); S.charge.rotation.set(st.charge.r[0], st.charge.r[1], st.charge.r[2]);
-      const pf = S.charge.getObjectByName("puff")!, k = st.charge.puff ?? 0; pf.visible = k > 0; pf.rotation.set(-st.charge.r[0], 0, -st.charge.r[2]); pf.scale.setScalar(0.6 + 1.6 * k); pf.position.y = -0.25;
+      const pf = S.charge.getObjectByName("puff")!, k = st.charge.puff ?? 0; pf.visible = k > 0 && k < 1; pf.traverse((c) => { const mm = (c as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined; if (mm && "opacity" in mm) mm.opacity = 0.55 * (1 - k); }); pf.rotation.set(-st.charge.r[0], 0, -st.charge.r[2]); pf.scale.setScalar(0.6 + 1.6 * k); pf.position.y = -0.25;
       pf.children.forEach((c) => { ((c as THREE.Mesh).material as THREE.MeshLambertMaterial).opacity = 0.85 * (1 - k); }); }
     S.engine.visible = !!st.engine; if (st.engine) { S.engine.position.set(...st.engine); S.engine.rotation.y = st.engineYaw ?? 0; }
     S.roomDress.radio.visible = st.roomMode !== "report"; S.roomDress.report.visible = st.roomMode === "report";
