@@ -37,7 +37,8 @@ const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dfe0da", old: "#e4d8c8", late: "#e0bc98", dam: "#e2e2dc" };
 // (Lost City review 2: loose dark shadow blobs on the sand at the bottom of the frame, cast by things behind the lens, and a ladder's
 // long shadow on a wall read as a ghost ladder) a high sun everywhere in the valley: short shadows that stay under what casts them
-const SUN: Record<Light, V3> = { day: [0.36, 1.25, 0.42], old: [-0.5, 1.15, 0.36], late: [-0.5, 0.8, 0.62], dam: [0.35, 0.75, 0.55] };
+const HELD = new Set<PropKind>(["grip", "pencil", "notebook", "paper", "pot", "stone", "brick"]);
+const SUN: Record<Light, V3> = { day: [0.36, 1.25, 0.42], old: [-0.5, 1.15, 0.36], late: [-0.42, 1.35, 0.5], dam: [0.35, 0.75, 0.55] };
 type SetKey = "lake" | "dam";
 const SETOF: Record<Light, SetKey> = { day: "lake", old: "lake", late: "lake", dam: "dam" };
 const LAMPLIT = new Set<Light>([]);
@@ -153,6 +154,10 @@ export class LcWorld {
     const used: Partial<Record<PropKind, number>> = {};
     for (const pr of st.props ?? []) { const i = used[pr.k] ?? 0; used[pr.k] = i + 1; const o = K.props.use(pr.k, i); if (o.parent !== (set === "lake" ? K.group : Dm.group)) (set === "lake" ? K.group : Dm.group).add(o);
       o.position.set(...pr.p); o.scale.setScalar(pr.s ?? 1);
+      // (Lost City review 2: loose dark shadow blobs on the sand with nothing casting them) the people are cards that cast no
+      // shadow, so nothing they hold casts one either: a held pot, stone, brick or notebook's shadow lay on the ground apart from
+      // anyone's feet
+      if (HELD.has(pr.k)) o.traverse((m) => { m.castShadow = false; });
       if (pr.col) ((o.children[0] as THREE.Mesh).material as THREE.MeshLambertMaterial).color.set(pr.col);
       // a prop laid along a line (a shovel from its blade to its grip): its +y turned onto the line, then spun about it
       if (pr.to) { const d = V(pr.to[0] - pr.p[0], pr.to[1] - pr.p[1], pr.to[2] - pr.p[2]).normalize(); o.quaternion.setFromUnitVectors(this.up, d); o.rotateY(pr.r?.[1] ?? 0);

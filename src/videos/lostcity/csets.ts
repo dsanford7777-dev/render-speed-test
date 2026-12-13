@@ -140,7 +140,7 @@ vec2 grad(vec2 p, float t, float px){
   wc = mix(wc, mix(uShal, skyC, fr), 0.4 * (1.0 - smoothstep(0.2, 3.0, dep))); // a narrower, fainter band (Lake Mead review 4: a wide pale band read as a flat sheet)
   // a thin soft wet line where the water meets the shore (Lake Mead review 4: thresholded noise drew blocky white dashes)
   float sf = (1.0 - smoothstep(0.0, 0.3, dep)) * (0.6 + 0.4 * vn(vec2(p.x * 0.11 + p.y * 0.07, p.y * 0.11)));
-  wc = mix(wc, vec3(0.86, 0.9, 0.9), 0.45 * sf);
+  wc = mix(wc, vec3(0.86, 0.9, 0.9), 0.45 * sf * (1.0 - uMud));
   // the crash's wake: churned pale-green water with long white streaks of foam along it, brightest at its fresh end
   if (uWakeP.y > 0.0) { float u; float d = segD(p, uWake.xy, uWake.zw, u); vec2 dir = normalize(uWake.zw - uWake.xy + 1e-4); float al = dot(p - uWake.xy, dir);
     float w = uWakeP.x * (0.45 + 0.55 * (1.0 - u)); float mk = (1.0 - smoothstep(w * 0.55, w, d)) * uWakeP.y * (0.4 + 0.6 * u + 0.4 * uWakeP.z);
@@ -177,12 +177,13 @@ vec2 grad(vec2 p, float t, float px){
   if (uMud > 0.0) { float pxm = max(fw.x, fw.y);
     float n1 = vn(p * 0.23 + vec2(t * 0.04, 0.0)), n2 = vn(p * 0.9 - vec2(0.0, t * 0.07));
     vec3 mud = mix(uDeep, uShal, clamp(0.25 + 0.45 * n1 + 0.3 * n2 * (1.0 - smoothstep(0.05, 0.3, pxm)), 0.0, 1.0));
-    float cr = smoothstep(0.62, 0.8, vn(vec2(p.x * 1.3 + p.y * 0.4 + t * 0.9, p.y * 3.4 - p.x * 0.5))) * (1.0 - smoothstep(0.04, 0.16, pxm));
+    float cr = smoothstep(0.66, 0.8, vn(vec2(p.x * 2.2 + p.y * 0.6 + t * 0.9, p.y * 6.0 - p.x * 0.8))) * (1.0 - smoothstep(0.04, 0.16, pxm));
     float cr2 = smoothstep(0.6, 0.78, vn(vec2(p.x * 0.4 + p.y * 0.15 + t * 0.3, p.y * 1.1 - p.x * 0.2 + 7.0))) * (1.0 - smoothstep(0.15, 0.6, pxm));
-    mud = mix(mud, vec3(0.80, 0.76, 0.64), 0.45 * max(cr, 0.7 * cr2));
+    mud = mix(mud, vec3(0.74, 0.72, 0.62), 0.12 * max(cr, 0.6 * cr2));
     mud = mix(mud, skyC, 0.18 * clamp(fr / max(uMir, 0.05), 0.0, 1.0));
     wc = mix(wc, mud, uMud);
-    wc = mix(wc, vec3(0.86, 0.82, 0.72), 0.55 * sf * uMud); }
+    float edge = (1.0 - smoothstep(0.0, 0.045, dep)) * (0.6 + 0.4 * vn(vec2(p.x * 0.5 + p.y * 0.3, p.y * 0.5)));
+    wc = mix(wc, vec3(0.80, 0.76, 0.64), 0.5 * edge * uMud); }
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
   wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 60.0) * 0.4 + pow(sp, 10.0) * 0.06) * uGlare; // a soft glare only (calm water: no glinting flecks)
@@ -266,7 +267,7 @@ export const stoneMats = () => [M("lcStone1", "#a89074", { flatShading: true }),
 const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
   plans.forEach((P, pi) => { walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < 0.24) return;
-      const h = 0.5 + 0.8 * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true); });
+      const h = 0.6 + 0.9 * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true); });
   });
   b.build(G); shadowAll(G); };
 
@@ -285,7 +286,7 @@ const hatch = (b: Batch, x: number, y: number, z: number, ry: number, log: THREE
 export const ladder = (b: Batch, log: THREE.Material, x: number, y: number, z: number, ry: number, h: number, lean: number) => { const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(lean, ry, 0, "YXZ"));
   const at = (lx: number, ly: number) => V(lx, ly, 0).applyQuaternion(q).add(V(x, y, z));
   for (const sd of [-1, 1]) { const g = new THREE.CylinderGeometry(0.05, 0.06, h, 6); g.rotateZ(sd * 0.04); b.add(g, log, new THREE.Matrix4().compose(at(sd * 0.27, h / 2), q, V(1, 1, 1))); }
-  for (let r = 0; r < Math.floor(h / 0.38); r++) { const ly = 0.95 + r * 0.38; if (ly > h - 0.15) break; const g = new THREE.CylinderGeometry(0.032, 0.032, 0.62, 5); g.rotateZ(Math.PI / 2); b.add(g, log, new THREE.Matrix4().compose(at(0, ly), q, V(1, 1, 1))); } };
+  for (let r = 0; r < Math.floor(h / 0.38); r++) { const ly = 0.95 + r * 0.38; if (ly > h - 0.15) break; const g = new THREE.CylinderGeometry(0.05, 0.05, 0.66, 8); g.rotateZ(Math.PI / 2); b.add(g, log, new THREE.Matrix4().compose(at(0, ly), q, V(1, 1, 1))); } };
 /** a doorway in a wall face (the wall's outward normal along local +z after ry): plaster jambs proud of the wall, a log lintel,
  *  a stone sill, the opening a deep brown under a hide hung over its upper half */
 const doorway = (b: Batch, x: number, gy0: number, z: number, ry: number, wm: THREE.Material, log: THREE.Material) => { const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0));
@@ -315,12 +316,14 @@ const pueblo = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), wm = 
       // a hatch and a ladder on every fourth roof: a raised coping of logs round the opening, the opening's inside walls
       // shaded down into the room, the ladder standing up out of it (Lost City review 1: a flat black square read as a hole)
       if ((i * 7 + k * 3 + pi) % 4 === 0 && !P.two.has(`${i},${k}`)) { const hx = x + 0.3 * c, hz = z + 0.3 * s; hatch(b, hx, y + 0.19, hz, -P.ry, log, roof);
-        ladder(b, log, hx, y + 0.19 - 0.9, hz, -P.ry, 3.0, 0.16); } }
+        // turned 45 degrees off the walls (alternating), so no camera sees a ladder edge-on as a bare pole (Lost City review 2, fault 24)
+        ladder(b, log, hx, y + 0.19 - 0.9, hz, -P.ry + Math.PI / 4 + ((i + k) % 2) * Math.PI / 2, 2.5, 0.16); } }
     // doorways on the outer walls: a plastered frame standing proud of the wall, a log lintel, a sill, and a hide hung over the
     // upper part (never a flat dark rectangle)
     for (let k = 0; k < P.nz; k += 3) { const i = 0; if (!has(P, i, k)) continue; const [x, z] = cellAt(P, i, k), lx = -P.cell / 2 - 0.21; const dx = x + lx * c, dz = z + lx * s;
       doorway(b, dx, gy(dx, dz), dz, -P.ry - Math.PI / 2, wm, log); } });
-  b.build(G); shadowAll(G); };
+  // logs and ladders cast no shadow: their card-thin shadows read as slanted streaks and ghost ladders on the walls (review 2, 14)
+  b.build(G); shadowAll(G); G.traverse((o) => { if ((o as THREE.Mesh).isMesh && (o as THREE.Mesh).material === log) o.castShadow = false; }); };
 
 // ---------------- props (posed per shot) ----------------
 const wood = () => M("lcWood", "#8a6440"), steel = () => M("lcSteel", "#5a5e62");
@@ -391,10 +394,16 @@ const stone = () => { const b = new Batch(), g = new THREE.Group(); b.add(stoneG
 const newwall = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, stoneMats(), M("lcMound", "#b99a78"), -1.1, 0, 1.1, 0, () => 0, 0.62, 0.4, 41, false);
   b.build(g); shadowAll(g); return g; };
 /** a stack of adobe bricks */
-const bricks = () => { const b = new Batch(), m = M("lcBrick", "#9a7050", { flatShading: true }), m2 = M("lcBrick2", "#8a6446", { flatShading: true }); for (let l = 0; l < 3; l++) for (let i = 0; i < 3 - l; i++) for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(g, 0.025, 0.025, l * 9 + i * 3 + k); b.add(g, (i + k + l) % 2 ? m : m2, new THREE.Matrix4().makeTranslation((i - (2 - l) / 2) * 0.5, 0.08 + l * 0.17, (k - 0.5) * 0.34)); }
+/** a sun-dried adobe block's face: mud brown, darker toward the edges, flecked with straw (round 3: plain flat-shaded boxes read as
+ *  planks and cardboard boxes) */
+const adobeBlockM = (k: number) => lam(`lcAdobeBlk${k}`, () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
+  g.fillStyle = k ? "#6e4c34" : "#7a5638"; g.fillRect(0, 0, 64, 64); g.fillStyle = k ? "#86603e" : "#916a46"; g.fillRect(5, 5, 54, 54);
+  g.fillStyle = "rgba(220,190,120,0.8)"; for (let i = 0; i < 26; i++) { const x = (i * 37 + k * 11) % 56 + 4, y = (i * 23 + k * 5) % 56 + 4; g.save(); g.translate(x, y); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
+const bricks = () => { const b = new Batch(), m = adobeBlockM(0), m2 = adobeBlockM(1); for (let l = 0; l < 3; l++) for (let i = 0; i < 3 - l; i++) for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(g, 0.025, 0.025, l * 9 + i * 3 + k); b.add(g, (i + k + l) % 2 ? m : m2, new THREE.Matrix4().makeTranslation((i - (2 - l) / 2) * 0.5, 0.08 + l * 0.17, (k - 0.5) * 0.34)); }
   const g = new THREE.Group(); b.build(g); shadowAll(g); return g; };
 /** one adobe brick (carried) */
-const brick = () => { const bg = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(bg, 0.025, 0.025, 7); const g = new THREE.Mesh(bg, M("lcBrick", "#9a7050", { flatShading: true })); shadowAll(g); const o = new THREE.Group(); o.add(g); return o; };
+const brick = () => { const bg = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(bg, 0.025, 0.025, 7); const g = new THREE.Mesh(bg, adobeBlockM(0)); shadowAll(g); const o = new THREE.Group(); o.add(g); return o; };
 /** a white canvas wall tent */
 const tent = () => { const g = new THREE.Group(), cm = M("lcCanvas", "#e8e2d2", { flatShading: true, side: THREE.DoubleSide });
   const sh = new THREE.Shape(); sh.moveTo(-1.6, 0); sh.lineTo(-1.6, 1.1); sh.lineTo(0, 2.3); sh.lineTo(1.6, 1.1); sh.lineTo(1.6, 0); sh.closePath();
@@ -458,8 +467,8 @@ let adobeBrickC: THREE.Material | null = null;
 /** memoised: triplanar() chains onBeforeCompile, so applying it twice to the cached material redefined vTpP/vTpN and the shader
  *  failed (the half-built museum's walls drew nothing but their shadows) */
 const adobeBrickM = () => adobeBrickC ?? (adobeBrickC = adobeBrickM0());
-const adobeBrickM0 = () => { const m = lam("lcAdobeBrick", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!; g.fillStyle = "#b89870"; g.fillRect(0, 0, 256, 256);
-    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 5, y = r * 64 + 5; g.fillStyle = `rgb(${142 + ((r * 7 + c * 13) % 5) * 6},${100 + ((r * 3 + c * 7) % 5) * 5},${66 + ((r + c) % 3) * 5})`; g.fillRect(x, y, 118, 54);
+const adobeBrickM0 = () => { const m = lam("lcAdobeBrick", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!; g.fillStyle = "#a88866"; g.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 5, y = r * 64 + 5; g.fillStyle = `rgb(${150 + ((r * 7 + c * 13) % 5) * 3},${112 + ((r * 3 + c * 7) % 5) * 3},${78 + ((r + c) % 3) * 3})`; g.fillRect(x, y, 118, 54);
       g.fillStyle = "rgba(210,180,120,0.5)"; for (let k = 0; k < 14; k++) g.fillRect(x + ((k * 37 + r * 11 + c * 5) % 110), y + ((k * 23 + c * 7) % 48), 7, 2); }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() }));
   return triplanar(m as THREE.MeshLambertMaterial, 1.6, "lcAdobeBrickTp"); };
