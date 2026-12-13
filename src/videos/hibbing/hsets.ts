@@ -45,7 +45,7 @@ const groundMat = (key: string, o: { grass: string; dirt: string; roads: string;
     rock *= 0.85 + 0.3 * hbN(vec2((p.x + p.y) * 0.4, y * 2.5));
     vec3 ore = mix(top, rock, wall);
     ore = mix(ore, ore * 0.78, d * 0.5);
-    c = mix(c, ore, smoothstep(-0.2, -1.4, y));` : ""}
+    c = mix(c, ore, 1.0 - smoothstep(-1.4, -0.2, y));` : ""}
     diffuseColor.rgb *= c * (0.86 + 0.2 * n + 0.08 * n2);
   }`); };
   return m; };
@@ -248,9 +248,9 @@ export function buildTown(): TownSet {
   // fences of pickets between some lots, posts in the ground
   // in the pit: a steam shovel on a bench, a train of ore cars on rails along the next bench
   { const pb = new Batch(); const y1 = -BENCHY(2), y2 = -BENCHY(3);
-    rails(pb, ox - 169.5, y2, -40, 60); for (const z of [-28, -20, -12, -4]) oreCar(pb, ox - 169.5, y2, z);
+    rails(pb, ox - TOWN_P.hx - 39.5, y2, -40, 60); for (const z of [-28, -20, -12, -4]) oreCar(pb, ox - TOWN_P.hx - 39.5, y2, z);
     pb.build(pitStuff, true);
-    const sv = shovel(); sv.position.set(ox - 158, y1, 20); sv.rotation.y = -Math.PI / 2; pitStuff.add(sv); noInk(pitStuff); }
+    const sv = shovel(); sv.position.set(ox - TOWN_P.hx - 28, y1, 20); sv.rotation.y = -Math.PI / 2; pitStuff.add(sv); noInk(pitStuff); }
   // pines far off beyond the pit's far rim and south of town
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 3) * Math.PI * 2, d = 430 + rr(i + 7) * 200, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150 && Math.abs(x) < 40) continue; spots.push([ox + x, pitY(TOWN_P, x, z), z, 0.9 + rr(i) * 0.6]); }
@@ -317,19 +317,18 @@ export function buildToday(): TodaySet {
   const P: Plateau = TODAY_P;
   G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z), groundMat("hbTodayG", { grass: "#7a8a4e", dirt: "#a08870", roads: `{ road = (1.0 - smoothstep(3.0, 4.5, abs(p.x - ${ox.toFixed(1)}))) * step(p.y, ${(VIEW.z - 6).toFixed(1)}); }`, pit: true })));
   // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
-  rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#b4aea2"));
+  rb.add(B(ox - 14, 0, VIEW.z - 8, ox + 14, 0.08, VIEW.z + 1.6), M("hbPad", "#8a857c"));
   const rail = M("hbRailG", "#2e4a3a");
   for (let x = -13.5; x <= 13.6; x += 1.5) rb.add(B(ox + x - 0.04, 0, VIEW.z + 1.3, ox + x + 0.04, VIEW.railY, VIEW.z + 1.38), rail);
   for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
   // haul trucks far down on the pit floor (yellow, big tyres)
-  for (const [x, z, yaw] of [[-60, 40, 0.4], [70, 90, -1.0]] as [number, number, number][]) { const y = pitY(P, x, z), m = new THREE.Matrix4().makeRotationY(yaw).setPosition(ox + x, y, z);
+  for (const [x, z, yaw] of [[-60, 40, 0.4], [70, 90, -1.0], [172, -110, 0.3]] as [number, number, number][]) { const y = pitY(P, x, z), m = new THREE.Matrix4().makeRotationY(yaw).setPosition(ox + x, y, z);
     const t = new Batch(); t.add(B(-2.4, 1.6, -5, 2.4, 3.2, 3), M("hbHaul", "#e0b02a")); t.add(B(-2.4, 3.2, -5, 2.4, 5.0, -1), M("hbHaulBox", "#c89a22")); t.add(B(-2.2, 3.2, 1.0, 2.2, 5.2, 3.0), M("hbHaulCab", "#e0b02a"));
     for (const sx of [-1, 1]) for (const sz of [-3.6, 1.8]) { const w = new THREE.CylinderGeometry(1.6, 1.6, 1.2, 16); w.rotateZ(Math.PI / 2); w.translate(sx * 2.2, 1.6, sz); t.add(w, M("hbTyre", "#2a2a2c")); }
     const g = new THREE.Group(); t.build(g, true); g.applyMatrix4(m); G.add(g); }
   rb.build(G, true);
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
-    for (let i = 0; i < 60; i++) { const x = (rr(i + 60) - 0.5) * 80, z = -175 - rr(i + 70) * 120; if (Math.abs(x) < 16) continue; spots.push([ox + x, 0, z, 0.8 + rr(i + 2) * 0.4]); }
     pines(G, spots, "D"); }
   noInk(G); return { group: G };
 }

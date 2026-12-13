@@ -19,7 +19,7 @@ export const Tw = at("town"), Rd = at("road"), So = at("south"), Td = at("today"
  *  far rim */
 export const BENCH = { h: 12, w: 15, wall: 4, n: 7, floor: 60 };
 export type Plateau = { hx: number; hz: number };
-export const TOWN_P: Plateau = { hx: 130, hz: 70 };
+export const TOWN_P: Plateau = { hx: 72, hz: 70 };
 /** today the town is gone: only a narrow tongue of the old ground's south end is left, the Mine View on its tip */
 export const TODAY_P: Plateau = { hx: 42, hz: -150 };
 const sm = (e0: number, e1: number, x: number) => { const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return u * u * (3 - 2 * u); };
