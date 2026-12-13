@@ -383,7 +383,7 @@ export function buildLake(): LakeSet {
       { const zt = DL - 0.05, rt = rz(zt); S.add(tube(Array.from({ length: 41 }, (_, i) => V(rt * Math.sin(i / 40 * Math.PI * 2), DY + rt * Math.cos(i / 40 * Math.PI * 2), zt)), 0.04)); }
       for (const sx of [-1, 1]) S.add(tube(Array.from({ length: 25 }, (_, i) => { const z = -1.2 + (DL - 0.1 + 1.2) * i / 24, r = rz(z), th = Math.acos(Math.max(-1, Math.min(1, (0.02 - DY) / Math.max(r, 0.2)))); return V(sx * r * Math.sin(th), 0.02, z); }), 0.04)); }
     // the two seats (pilot on +x, co-pilot on -x), each with a back, and a control wheel on a column in front of each
-    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat)); // cushion at the side-on figure's hip (0.35 m)
+    for (const x of [0.55, -0.55]) { C.add(new THREE.Mesh(boxGeo(V(x - 0.26, 0.2, -0.88), V(x + 0.26, 0.33, -0.42)), seat)); { const sb = new THREE.Mesh(boxGeo(V(x - 0.26, 0.33, -0.98), V(x + 0.26, 0.98, -0.88)), seat); sb.name = "seatback"; C.add(sb); } // cushion at the side-on figure's hip (0.35 m)
       C.add(new THREE.Mesh(boxGeo(V(x - 0.035, 0, -0.16), V(x + 0.035, 0.74, -0.09)), dk));
       const wh = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 24, Math.PI), frame); wh.rotation.z = Math.PI; wh.position.set(x, 0.82, -0.14); C.add(wh);
       const hb = new THREE.Mesh(boxGeo(V(x - 0.17, 0.8, -0.16), V(x + 0.17, 0.84, -0.12)), frame); C.add(hb); }
@@ -411,7 +411,7 @@ export function buildLake(): LakeSet {
       bx.add(new THREE.Mesh(boxGeo(V(-0.31, 0.62, -0.22), V(0.31, 1.32, 0.2)), M("lmBox", "#4a5a48", { flatShading: true })));
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.66), lam("lmNavF", () => ({ map: navTex(), emissive: "#181818" }))); pl.position.set(0, 0.97, 0.203); bx.add(pl);
       for (const dx of [0.2, 0.04]) { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.05, 12), M("lmKnob2", "#1a1a1a")); k.position.set(dx, 1.345, 0.12); bx.add(k); }
-      C.add(bx); }
+      bx.name = "navbox"; C.add(bx); }
     // the captain's side console beside his right knee, raked up and out toward the cameras on his right, its gauges facing them
     { const cg = new THREE.Group(); cg.name = "console"; cg.position.set(1.08, 0, -0.32); C.add(cg); consoleG = cg;
       cg.add(new THREE.Mesh(boxGeo(V(-0.14, 0, -0.62), V(0.1, 0.5, 0.62)), dk));

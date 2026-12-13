@@ -2,7 +2,7 @@
 // Cuts come from the narration (timeline.ts), so re-timing the voice re-times the shots. Sets are in place.ts. On the lake
 // the plane flies up the arm (+z); cameras mostly look toward +z (world +x is screen LEFT then).
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Lk, Dp, lakeY, midX, CAB, PX, PANEL_RAKE, PANEL_N, panelPt, HIT_Z, STOP_Z, SINK, RAFT1, RAFT2, SONAR, ST, WATER_NOW, bedY, WRECK_AXIS, SHORE } from "./place";
+import { V3, FPS, Lk, Dp, lakeY, midX, CAB, PX, PANEL_RAKE, PANEL_N, panelPt, HIT_Z, STOP_Z, SINK, RAFT1, RAFT2, SONAR, ST, WATER_NOW, bedY, WRECK_AXIS, SHORE, SET } from "./place";
 import type { PlanePose, Skin } from "./b29";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
 import { SHAKE, kickWave } from "../shared/shake";
@@ -276,15 +276,15 @@ const WA = TU("WA", [15, 1.6, 34, 10, -11.5, 3.3, 0.0]), WB = TU("WB", [14, 1.6,
 // (Lake Mead fix 7: the raft ended at 77 % over empty water; the launch ran past the right edge with its stern inside) the near
 // raft closer, its tube into the bottom tenth; the launch smaller and whole above and right of the men
 const RS = TU("RS", [3.2, -1.5, 4.0, -2, 4, 12]);
-const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.22, 1.6, 64]);
-const GL = TU("GL", [1.4, 1.45, -2.4, -0.25, 0.2, 2.0, 74, 0, 90]);
+const SE = TU("SE", [1.12, 1.38, 1.3, 0.8, 1.25, 1.66, 1.10, 1.6, 64]);
+const GL = TU("GL", [0.9, 1.2, -2.6, 0.0, 0.3, 2.5, 54, 0, 90]);
 const FB = TU("FB", [-51.5, 36.9, -18.7, -0.5, 8.5, 0, 58]);
 const GB = TU("GB", [35.4, 47.9, 6.3, 0.0, 5.0, -2.0, 64]);
 const SN = TU("SN", [-4.2, 1.55, 0.35, 0.1, 1.1, 0.35, 58]);
 const FN = TU("FN", [1.2, 16.5, 2.5, 2, 0, -17, 58]);
 const HA = TU("HA", [10.4, 35.4, 21.3, 3.9, 4, -2, 60]);
-const MU = TU("MU", [-5.5, 3.2, 3.5, 3.0, -0.6, -2.5, 60]);
-const TA = TU("TA", [-16.5, 16.6, 30.5, 3.3, 10.5, 2.3, 62]), TB = TU("TB", [0.9, 1.8, 22, 0.5, 8, 0, 64]);
+const MU = TU("MU", [-4, 3.6, 9.5, 0.8, 0.6, 0, 56]);
+const TA = TU("TA", [-3.9, 7.8, 22.5, 3.8, 1.0, 1.4, 62]), TB = TU("TB", [-6, 24, 19, 2, 2, 1, 70]);
 const SB2 = TU("SB2", [5, 7.1, 20.2, -5.8, 2, 1.7, 66]);
 const DR = TU("DR", [0.3, 2.3, 30, 2, 12, 6, 5, 56]);
 const RZ = TU("RZ", [0.6, 12.3, 13, 22.9, 0, -2, 3, 0, 62]);
@@ -343,7 +343,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       // (Lake Mead fix 7: his nose and the back of his head touched the right edge; in B a sliver of his head poked in at the top
       // right and the SECRET plate ran out of the left edge with its right end inside) A: the camera turned toward him, his whole
       // head inside; B: the instrument board whole in frame, from further left so his head is well out to the right
-      cam: i === 0 ? mv(s, f, { pos: C(SE[0], 1.2, SE[1]), look: C(-0.55, 0.9, SE[2]), fov: 74, roll: 0.0 }, { pos: C(SE[0] - 0.02, 1.19, SE[1] + 0.02), look: C(-0.55, 0.9, SE[2]), fov: 74, roll: 0.01 })
+      cam: i === 0 ? mv(s, f, { pos: C(SE[0], 1.2, SE[1]), look: C(-0.55, 0.9, SE[2]), fov: 78, roll: 0.0 }, { pos: C(SE[0] - 0.02, 1.19, SE[1] + 0.02), look: C(-0.55, 0.9, SE[2]), fov: 78, roll: 0.01 })
         : mv(s, f, { pos: C(SE[3], SE[4], SE[5]), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.0 }, { pos: C(SE[3] - 0.04, SE[4], SE[5] + 0.02), look: C(-0.45, SE[6], SE[7]), fov: SE[8], roll: 0.01 }),
       subjects: i === 0 ? [["the scientist", head(SIM), 0.25], ["the instrument", C(-0.4, 1.05, 1.62), 0.2]] : [["the instrument", C(-0.4, 1.05, 1.62), 0.2]] }; },
   // Then the pilots dropped low over the lake.: from the water on its right, the bomber coming down out of the sky
@@ -534,11 +534,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the frame and the shape in the water beyond
   today: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(10, "giving"))]), u = u01(s, f);
     // (Lake Mead fix 7: a blurred dark cross-shaped shadow on blue water, twice: nothing read as a bomber, and a dark cross read as
-    // a grave) under the water today, in the bright shallows: A low off its left front quarter, the crusted bomber big across
-    // the lower frame, the shimmering surface not far above it; B (on "giving it back"): beside its fuselage, the camera rising
-    // from the wreck toward the bright surface overhead, the plane below reaching up toward the light
+    // a grave) under the water today, in the bright shallows: A low off its left front quarter, looking up a little, the
+    // crusted nose big in the lower frame, the wings out past both edges, the bright water toward the surface above it; B (on
+    // "giving it back"): the camera rising toward the surface over its nose, the whole crusted plane below from nose to tail,
+    // wings past both edges, the fallen fin by the tail
     const c: Cam = i === 0 ? mv(s, f, { pos: Dp(TA[0], TA[1], TA[2]), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: 0.02 }, { pos: Dp(TA[0] + 0.6, TA[1] + 0.3, TA[2] - 0.4), look: Dp(TA[3], TA[4], TA[5]), fov: TA[6], roll: -0.01 })
-      : { pos: Dp(TB[0], TB[1] + 3.5 * smooth(u), TB[2]), look: Dp(TB[3], TB[4] + 4 * smooth(u), TB[5]), fov: TB[6], roll: 0.02 - 0.03 * u };
+      : { pos: Dp(TB[0], TB[1] - 1.6 + 1.6 * smooth(u), TB[2] - 0.5 + 0.5 * smooth(u)), look: Dp(TB[3], TB[4], TB[5]), fov: TB[6], roll: 0.02 - 0.03 * u };
     return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: c, subjects: [["the bomber", i === 0 ? WR_NOSE : WR_MID, 4]] }; },
   // Drought has dropped Lake Mead so far...: a bank of the arm, its pale bathtub ring growing as the water drops down it
   drought: (s, f) => { const u = u01(s, f);
@@ -573,6 +574,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 7: from above, the crusted engine read as a brown figure with bent arms over a flat slab) low off its front
     // quarter: the crusted cowling's round face and its curled blades, the wing's leading edge running off both sides, the
     // fuselage beyond
+    // the bed in front of the engine: a low mound of crusted stones near the lens fills the bottom fifth (dead ground)
+    fore: foreAt({ pos: add(WR_ENG3, MU[0], MU[1], MU[2]), look: add(WR_ENG3, MU[3], MU[4], MU[5]), fov: MU[6] }, bedY(WR_ENG3[0] - SET.deep[0] + MU[0] / 2, WR_ENG3[2] + MU[2] / 2), MOUND),
     cam: mv(s, f, { pos: add(WR_ENG3, MU[0], MU[1], MU[2]), look: add(WR_ENG3, MU[3], MU[4], MU[5]), fov: MU[6], roll: 0.03 }, { pos: add(WR_ENG3, MU[0] + 0.2, MU[1] + 0.1, MU[2] - 0.3), look: add(WR_ENG3, MU[3], MU[4], MU[5]), fov: MU[6], roll: -0.02 }),
     subjects: [["the crusted engine", WR_ENG3, 1.2]] }; },
   // ...and its tail fin has already broken off.: from behind and above, the bare tail stub and the tall fin lying flat on the
