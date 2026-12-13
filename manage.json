@@ -1,8 +1,9 @@
 [
   {
-    "channel": "ai",
-    "videoId": "168_AlcpCNU",
-    "action": "delete",
-    "title": "Four AIs Ran a Snowed-In Town. One Grocer Starved Next to 50 Meals. #ai #shorts"
+    "channel": "shorts",
+    "videoId": "hVtV4zXzdjA",
+    "action": "replace_text",
+    "find": "the New York Times of November 19, 1883",
+    "replace": "the New York Times (November 1883)"
   }
 ]
