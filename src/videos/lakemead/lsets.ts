@@ -359,7 +359,7 @@ export function buildLake(): LakeSet {
     const S = new THREE.Group(); C.add(S); cabShell = S;
     // the floor, the bulkhead behind the seats (round, filling the tube), low side walls under the glazing
     S.add(new THREE.Mesh(boxGeo(V(-1.3, -0.08, -1.2), V(1.3, 0, 2.7)), floorM)); // a mid-tone floor (Lake Mead review 2: a near-black floor filled the lower third)
-    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); S.add(bh); S.add(new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall)); }
+    { const bh = new THREE.Mesh(new THREE.CircleGeometry(DR, 40), wall); bh.position.set(0, DY, -1.2); bh.name = "bulkhead"; S.add(bh); const bb = new THREE.Mesh(boxGeo(V(-DR, 0, -1.25), V(DR, DY, -1.2)), wall); bb.name = "bulkhead"; S.add(bb); }
     for (const s of [-1, 1]) S.add(new THREE.Mesh(boxGeo(V(s > 0 ? 1.3 : -1.45, 0, -1.2), V(s > 0 ? 1.45 : -1.3, 0.62, 1.6)), wall));
     // the glass: a faint tint over the whole greenhouse (seen from inside, never between a camera and the people)
     { const NZ = 24, NT = 30, pos: number[] = [], z0 = -1.2, z1 = DL - 0.02, t0 = -2.45, t1 = 2.45, at = (i: number, j: number) => dome(t0 + (t1 - t0) * j / NT, z0 + (z1 - z0) * i / NZ);
