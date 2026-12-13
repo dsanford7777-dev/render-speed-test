@@ -82,6 +82,7 @@ export type St3 = {
   gavel?: { p: V3; tilt?: number };
   /** (fix 3) a patterned oval rug on a room's floor: its middle, its width (x) and depth (z) */
   rug?: { p: V3; w: number; d: number; rot?: number };
+  barge?: { p: V3; rotY?: number; s?: number };  // (fix 4) two coal lighters moored in the river (p: the near hull's waterline centre)
   /** an oil lamp (its base) */
   lamp?: V3;
   /** the Underground roundel hung from the station's vault (its middle) */
@@ -159,7 +160,7 @@ const PT = { y: 1.6, z: -3.4, ly: 1.42, fov: 54 };
 const PR = { a1: -20.65, gap: 0.58, z: 4.7, cx: -20.08, cy: 1.45, cz: 0.7, lx: -20.12, ly: 1.48, fov: 56 };
 const SP = { x: 2.0, y: 0.4, z: -2.6, lx: -0.6, ly: 1.75, lz: 1.0, fov: 54, x2: -1.0, y2: 1.5, z2: 5.5, lx2: 1.0, ly2: 7.0, lz2: 12.0, fov2: 60 };
 const DS = { x: 0.95, z: 30.2, y: 1.5, lx: 0.55, ly: 1.75, cx: 0.85, lz: 38.0, fov: 54, x2: -0.4, z2: 24.5, y2: 2.2, lx2: -1.9, ly2: 1.2, lz2: 40, fov2: 24, wz: 35.65, lo: 44 };
-const LS = { bx: 30, by: 1.0, bz: -4.8, blx: 2, bly: 27, bfov: 56, x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
+const LS = { gs: 0.6, gr: 0, gx: 27.5, gz: 28, bx: 30, by: 2.6, bz: -4.8, blx: 2, bly: 24, bfov: 68, x: 33.55, y: 1.5, z: -9.4, lx: 4, ly: 13, fov: 56, x2: 20.0, y2: 0.4, z2: -6.0, lx2: 0, ly2: 21, fov2: 50 };
 const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg: 0.62, cx: 8.95, cy: 1.2, cd: 4.6, cly: 1.75, cfov: 58 };  // (fix 3) station runs past both sides, chimneys whole, water only in the bottom fifth
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
 const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
@@ -378,10 +379,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // between and above them (64 frames: a split would leave a 21-frame piece, so one setup with a slow slide)
     // (fix 4: one setup 2.1 s, the LOTS ROAD pill landed on the chimney tops) a second picture at "Lots": from the railing in
     // front of them, the station alone, framed low so the chimney tops sit well under the pill
+    // (fix 4, second pass: the camera stood just behind the railing, a post and the top rail drew a huge dark T over the picture)
+    // the camera above the railing; the station whole between the pill and the captions (the captions not on it), and a coal
+    // lighter moored in the river below so the water is not bare
     const [i, ss] = beat(s, f, [Wc(9, "lots")]);
     if (i === 1) { const cam = slide(ss, f, St(BLK.LOTS + LS.bx, TERRACE.y + LS.by, LS.bz), St(BLK.LOTS + LS.blx, LS.bly, LOTS.st), 2.0, LS.bfov);
-      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st), 6]],
-        wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; }
+      const bg = St(BLK.LOTS + LS.gx, LOTS.waterY + 0.5 * LS.gs, LS.gz), gr = (x: number, y: number, z: number): V3 => add(bg, LS.gs * (x * Math.cos(LS.gr) + z * Math.sin(LS.gr)), LS.gs * y, LS.gs * (-x * Math.sin(LS.gr) + z * Math.cos(LS.gr)));
+      const gbox = (): [V3, V3] => { const cs: V3[] = []; for (const x of [-12.5, 12.6]) for (const y of [-0.5, 3.2]) for (const z of [-2.6, 2.6]) cs.push(gr(x, y, z)); return [[0, 1, 2].map((k) => Math.min(...cs.map((c) => c[k]))) as V3, [0, 1, 2].map((k) => Math.max(...cs.map((c) => c[k]))) as V3]; };
+      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, barge: { p: bg, rotY: LS.gr, s: LS.gs }, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st), 6], ["the coal lighter", gr(-0.5, 3.0, 0), 1.0]],
+        wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)], ["the coal lighter", ...gbox()]] }; }
     const cam = slide(ss, f, St(BLK.LOTS + LS.x, TERRACE.y + LS.y, LS.z), St(BLK.LOTS + LS.lx, LS.ly, LOTS.st), 0.2, LS.fov);
     return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, people: [P("yerkes", add(C, 0, TERRACE.y, 0), "smile", 0.5, { heading: PI, y0: TERRACE.y }), P("engineer", add(E, 0, TERRACE.y, 0), "smile", 0.4, { heading: PI, y0: TERRACE.y })],
       subjects: [["the power station", St(BLK.LOTS, 44, LOTS.st), 6], ["Yerkes", head(add(C, 0, TERRACE.y, 0)), 0.25]],

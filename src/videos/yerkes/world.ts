@@ -116,7 +116,7 @@ export class YkWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private street: StreetSet; private room: RoomSet; private tube: TubeSet;
   private cards: Record<CardKind, CardPool>;
-  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh;
+  private grips: THREE.Mesh[] = []; private roomSign: THREE.Mesh; private stick: THREE.Mesh; private gavel: THREE.Group; private lampProp: THREE.Group; private rug: THREE.Mesh; private barge: THREE.Group;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -141,6 +141,14 @@ export class YkWorld {
     this.gavel.visible = false; this.gavel.traverse((o) => o.layers.set(NOINK)); R.add(this.gavel);
     this.lampProp = new THREE.Group(); { const br = new THREE.MeshLambertMaterial({ color: "#b8903e" }); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.08, 12), br); const gl = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), new THREE.MeshBasicMaterial({ color: "#ffe6a0" })); gl.position.y = 0.09; const tp = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.05, 12), br); tp.position.y = 0.16; const hd = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 6, 16, Math.PI), br); hd.position.y = 0.2; this.lampProp.add(b, gl, tp, hd); }
     this.lampProp.visible = false; this.lampProp.traverse((o) => o.layers.set(NOINK)); R.add(this.lampProp);
+    // (fix 4) a coal lighter (a black hull, a tan rubbing strake, heaped coal): fill the river under Lots Road
+    { const G = new THREE.Group(), L = (c: string) => new THREE.MeshLambertMaterial({ color: c });
+      for (const [dz, dx] of [[0, 0]]) {
+        const hull = new THREE.Shape(); hull.moveTo(-12, -0.6); hull.lineTo(10.5, -0.6); hull.lineTo(12.5, 1.6); hull.lineTo(-12.3, 1.6); hull.lineTo(-12, -0.6);
+        const hg = new THREE.ExtrudeGeometry(hull, { depth: 5.2, bevelEnabled: false }); hg.translate(dx, 0, dz - 2.6); G.add(new THREE.Mesh(hg, L("#3a2a22")));
+        const wale = new THREE.BoxGeometry(24.4, 0.3, 5.3); wale.translate(dx + 0.2, 1.4, dz); G.add(new THREE.Mesh(wale, L("#b89a60")));
+        for (const hx of [-7, 0, 7]) { const heap = new THREE.ConeGeometry(1, 1, 12, 1); heap.scale(3.6, 2.2, 2.3); heap.translate(dx + hx, 1.6 + 1.1, dz); G.add(new THREE.Mesh(heap, L("#5a5a62"))); } }
+      this.barge = G; G.visible = false; R.add(G); }
     // (fix 3) a patterned oval rug for room shots, so the floor in front of the people is not bare boards (Clark fix 5)
     { const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 640; const g = cv.getContext("2d")!; const cx = 512, cy = 320;
       // a quiet braided oval: a wide deep-red field, a navy band and a dull gold band at the rim, a small medallion
@@ -222,6 +230,7 @@ export class YkWorld {
       const dn = V(0, -1, 0).applyQuaternion(this.stick.quaternion); this.stick.position.set(...pc.p).addScaledVector(dn, 0.3 * pc.s + PLACARD_STICK / 2); this.stick.position.addScaledVector(cam.getWorldDirection(this.v), 0.02); this.stick.scale.set(1, PLACARD_STICK, 1); } }
     this.gavel.visible = !!st.gavel; if (st.gavel) { this.gavel.position.set(...st.gavel.p); this.gavel.rotation.set(0, 0, st.gavel.tilt ?? 0); }
     this.lampProp.visible = !!st.lamp; if (st.lamp) this.lampProp.position.set(...st.lamp);
+    this.barge.visible = !!st.barge; if (st.barge) { this.barge.position.set(...st.barge.p); this.barge.rotation.y = st.barge.rotY ?? 0; this.barge.scale.setScalar(st.barge.s ?? 1); }
     this.rug.visible = !!st.rug; if (st.rug) { this.rug.position.set(st.rug.p[0], 0.006, st.rug.p[2]); this.rug.scale.set(st.rug.w, st.rug.d, 1); this.rug.rotation.z = st.rug.rot ?? 0; }
     const riders: Person3[] = [];
     // ---- cast ----
