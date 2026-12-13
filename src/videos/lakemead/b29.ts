@@ -104,13 +104,23 @@ const U_MUS = { value: 0 };
 const CRUST_M = () => triMap(lam("lmCrustM", () => ({ color: "#9a8670", flatShading: true, map: musselTex(), side: THREE.DoubleSide })) as THREE.MeshLambertMaterial, 1.5, "lmCrustTri2");
 /** the glazing under the crust: shells packed over the panes, the dark frame lines still showing through (Lake Mead review 4:
  *  the crusted wreck read as a cigar with no glazed nose) */
-const glazeCrustTex = () => ctex("lmGlazeCrust", 512, 256, (g) => {
-  const m = musselTex().image as HTMLCanvasElement; g.drawImage(m, 0, 0, 512, 512, 0, 0, 512, 256); g.drawImage(m, 512, 0, 512, 512, 0, 128, 512, 256);
-  g.fillStyle = "rgba(120,104,84,0.25)"; g.fillRect(0, 0, 512, 256);
-  g.strokeStyle = "#17130f"; g.lineWidth = 12; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo((i * 512) / 8, 0); g.lineTo((i * 512) / 8, 256); g.stroke(); }
-  for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(0, (j * 256) / 4); g.lineTo(512, (j * 256) / 4); g.stroke(); }
+const glazeCrustTex = () => ctex("lmGlazeCrust2", 512, 256, (g, r) => {
+  // (Lake Mead fix 8: thick dark hoops round a shell-covered cone read as a wooden barrel, and shells squeezed toward the tip read
+  // as a pinecone) a glazed nose under a patchy crust: many small panes of dark murky glass in thin frames, the crust clumped
+  // over the frames and spilling over some panes, the tip a plain crusted cap
+  g.fillStyle = "#24302e"; g.fillRect(0, 0, 512, 256);
+  const m = musselTex().image as HTMLCanvasElement, cols = 6, rows = 5, pw = 512 / cols, ph = 200 / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const x = i * pw, y = 56 + j * ph, gl = 0.55 + 0.25 * r();
+    const gr = g.createLinearGradient(0, y, 0, y + ph); gr.addColorStop(0, `rgba(70,96,96,${gl})`); gr.addColorStop(1, `rgba(20,30,30,${gl})`); g.fillStyle = gr; g.fillRect(x + 3, y + 3, pw - 6, ph - 6);
+    if (r() < 0.45) { g.save(); g.beginPath(); g.ellipse(x + pw * (0.2 + 0.6 * r()), y + ph * (0.2 + 0.6 * r()), pw * (0.3 + 0.3 * r()), ph * (0.3 + 0.3 * r()), 0, 0, Math.PI * 2); g.clip(); g.drawImage(m, (i * 83) % 600, (j * 131) % 600, 320, 320, x - 20, y - 20, pw + 40, ph + 40); g.restore(); } }
+  // the frames: crust along every bar (a band of shells), a thin dark line in its middle
+  g.save(); g.beginPath(); for (let i = 0; i <= cols; i++) g.rect(i * pw - 6, 50, 12, 210); for (let j = 0; j <= rows; j++) g.rect(0, 56 + j * ph - 6, 512, 12); g.clip(); g.drawImage(m, 0, 0, 1024, 512, 0, 0, 512, 256); g.restore();
+  g.strokeStyle = "rgba(23,19,15,0.7)"; g.lineWidth = 2.5; for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(i * pw, 56); g.lineTo(i * pw, 256); g.stroke(); }
+  for (let j = 0; j <= rows; j++) { g.beginPath(); g.moveTo(0, 56 + j * ph); g.lineTo(512, 56 + j * ph); g.stroke(); }
+  // the tip (v near 1: the canvas top): a plain crusted cap, its colour the crust's average, no shells squeezed to a point
+  g.fillStyle = "#6e604e"; g.fillRect(0, 0, 512, 50); const tg = g.createLinearGradient(0, 40, 0, 62); tg.addColorStop(0, "rgba(110,96,78,1)"); tg.addColorStop(1, "rgba(110,96,78,0)"); g.fillStyle = tg; g.fillRect(0, 40, 512, 22);
 });
-const GLAZE_CRUST_M = () => lam("lmGlazeCrustM", () => ({ map: glazeCrustTex(), color: "#c8b8a0", side: THREE.DoubleSide }));
+const GLAZE_CRUST_M = () => lam("lmGlazeCrustM2", () => ({ map: glazeCrustTex(), color: "#d8ccb8", side: THREE.DoubleSide }));
 const blank = () => ctex("lmBlank", 4, 4, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 4, 4); });
 
 /** a prop blade's piece: a flat paddle (thickness along x), w0 wide at its root, w1 at its end, its end rounded when tip; drawn
@@ -195,7 +205,7 @@ export class B29 {
       add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
       { const lip = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 8, 24), METAL_M()); lip.rotation.y = Math.PI / 2; lip.position.set(x0 + 0.02, y, 0); E.add(lip); } // the cowling's round lip: a radial engine's face
-      const pg = new THREE.Group(); pg.position.set(x0 + 0.25, y, 0); E.add(pg); this.props.push(pg);
+      const pg = new THREE.Group(); pg.position.set(x0 + 0.1, y, 0); // (Lake Mead fix 8: a prop 0.25 m ahead of the cowling read as floating in front of it) E.add(pg); this.props.push(pg);
       const hub = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.75, 14), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.22; pg.add(hub);
       for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(bg);
         // straight (turning, or caught by the blur) and bent: after the hit each blade is a short root and an outer part curled
@@ -205,7 +215,7 @@ export class B29 {
         const bent = new THREE.Group(); bent.name = "bent"; bg.add(bent);
         curl(bent, 0.25 * Math.sin(k * 2.3 + z)); // curled back in a smooth arc (Lake Mead review 4: two straight pieces read as flat rocket fins)
         }
-      const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.28, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 32), new THREE.MeshBasicMaterial({ map: discTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true })); disc.rotation.y = Math.PI / 2; disc.position.set(x0 + 0.13, y, 0); disc.layers.set(NOINK); E.add(disc); this.discs.push(disc);
     });
   }
   /** the points that must stay inside the frame (body frame): nose, tail, both wingtips, the stabilizer tips, every prop disc's
@@ -236,7 +246,10 @@ export class B29 {
     const sp = q.prop ?? 0;
     const bent = sp < 0.5;
     this.props.forEach((pg, i) => { pg.rotation.x = bent ? Math.PI / 4 + 0.2 * i : (t * 40 + i * 1.3) % (Math.PI * 2);
-      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent; } }); });
+      pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent;
+        // (Lake Mead fix 8: on the wreck the one engine's four long curled blades, spread out with one standing up, read as a toy
+        // airplane lying beside the wing) on the wreck the blades are broken off short: crusted stubs round the hub
+        bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") === "metal" || j < 2)); } }); });
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub

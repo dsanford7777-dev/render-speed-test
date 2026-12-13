@@ -53,7 +53,7 @@ const OUT: Record<string, Who> = {
   // and side alike (Lake Mead review 4: seen from the front, Rico's open jacket over a tan shirt read as a second costume);
   // the sergeants wear their chevrons (Clark rule)
   // Capt. Robert Madison, the pilot: an officer's crush cap (dark olive, a band), a moustache
-  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#6e6a4a" }, 801, "madison"),
+  madison: who({ jacket: "#6e6a4a", pants: "#6e6a4a", boots: "#3a2a1a", hat: "visor", bars: true, sideBars: true, cap: "#4a4a36", band: "#2a2a20", buttons: "#c8b060", noseOut: true, skin: "#f0d2b0", moustache: "#5a3a22", shirt: "#6e6a4a" }, 801, "madison"),
   // Lt. Paul Hesler, the co-pilot: bareheaded, dark hair
   hesler: who({ jacket: "#7e7654", pants: "#7e7654", boots: "#3a2a1a", hat: "hair", hair: "#3a2a1c", noParting: true, hairTop: 0.15, browY: 15, buttons: "#7e7654", noseOut: true, skin: "#f2d4b2", shirt: "#7e7654" }, 802, "hesler"),
   // Sgt. Frank Rico: black hair, an olive-drab suit a shade greener
@@ -227,7 +227,7 @@ export class LmWorld {
     // no blinks: a review still that lands on a blink reads as shut, bored eyes (Sinks review 3, shot 12)
     const blink = (seed: number) => { void seed; return 0; };
     const riders: Person3[] = [];
-    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && q0.expr === "shock" ? { ...q0, expr: "nervous" as const } : q0, w }; });
+    const people = [...(st.people ?? []), ...riders].map((q0) => { const w = OUT[q0.who] ?? OUT.man; return { q: (w.o.moustache || w.o.beard) && (q0.expr === "shock" || q0.expr === "nervous") ? { ...q0, expr: "firm" as const } : q0, w }; }); // (Lake Mead fix 8: the nervous wavy mouth under a moustache read as a second moustache)
     // someone lying down is left out of the framing measurements (their card is turned on its side); they are checked by eye
     this.lastPeople = people.map(({ q }) => ({ back: backTo(q, cam), name: q.who, p: (q.side?.sit ? [q.p[0], q.p[1] - 0.42, q.p[2]] : q.mode === "sit" ? [q.p[0], q.p[1] - 0.8, q.p[2]] : q.mode === "kneel" || q.mode === "kneel2" ? [q.p[0], q.p[1] - (q.mode === "kneel2" ? KNEEL_DROP + 0.08 : KNEEL_DROP), q.p[2]] : q.p) as V3, low: !!q.low || !!q.ride, extra: !!q.extra || !!q.side || !!q.ride, s: q.s ?? (OUT[q.who]?.o.build === "kid" ? 0.72 : 1), mode: q.mode, seated: !!q.seated, holds: !!q.hw?.length || !!q.side?.carry }));
     const key = st.key ?? [focus.x, focus.y + 2.2, focus.z - 1.5] as V3;
