@@ -494,6 +494,17 @@ Thirty Shorts and twenty long-forms went out with faults that Daniel caught afte
 - (new) A pill over a far raft: bring the far raft nearer and to one side, so that its men sit under the pill with a gap.
 - (new) Parallel still renders each need their own TMPDIR. One run's clean-up of `remotion-*` deletes the other run's bundle.
 
+**Lake Mead fix 9 (Dec 13: 19 review faults)**
+- (new) A whole plane in a 9:16 frame is at most about a fifth of the frame high. Shoot it low (15-23 degrees) in profile from the side or off a front quarter, all of it between the label band and the captions; a camera from behind the tail with both wings past both edges is the other choice. Search with a projection tool that rejects a wing inside the frame while the other is past an edge, any key point under the pill, and the Like column (`/home/user/tools/lm9_find3.ts`).
+- (new) A propeller torn off in a crash, with blades, reads as a bird or a little plane. Draw the crashing plane's bent props as hubs only.
+- (new) Splash foam: a soft gaussian ring with noise breaks, never dashes spaced round the angle (they read as rays or wedges).
+- (new) A camera on the water tilted up 10-12 degrees puts the waterline in the bottom fifth: the near water shrinks to a band and the sinking thing fills the frame.
+- (new) A torn engine that skids on behind the plane is hidden from a camera ahead of the plane. Keep the engines near the wing roots and look from a front quarter, a little above, so all three sit behind the wings above the captions.
+- (new) A standing man at a waist-high box: the box's plate sits just over the captions only if the box is high enough; to lose the bare floor under his feet, zoom (NUDGE k about 0.96) and raise the box rather than tilting the camera.
+- (new) A broken-off fin needs a jagged stub plate on the fuselage where it stood (`B29.stub`, shown with `finDown`).
+- (new) A launch read as a tub from straight astern; turn it to a three-quarter view so its bow and cabin show.
+- (new) Look at `sed`/Python edits that put a comment in the middle of a line: in fix 9 a comment again swallowed a `found(...)` call after it.
+
 **Yerkes review 1 (Dec 11: 24 faults)**
 - (new) One costume per character, and it is defined once: a single outfit key (`yerkes`) is used in every shot. In prison he wears grey, with the same face seed and moustache. A younger or older variant reads as a different man.
 - (new) Every shot shows its own words. The opening line about the Tube shows the Underground roundel and a train at frame 0. "Done time" shows a cell with a barred door and window. "The elevated Loop" shows a car on the structure. "Electrified the steam-hauled railway" shows a steam engine with the conductor rail being laid.
@@ -1006,6 +1017,7 @@ composition `SponsorPreview`.
   - healthcareready: Christmas Truce episode (Dec 24), planned by its thread Dec 10
   - fourpines: college vs NFL dream matchup episode, https://youtu.be/2iYbUqygByE (scheduled public Dec 22 2026, 10 AM CT), before game 1
   - axon: football draft episode, https://youtu.be/xbL4XpmwF-0 (scheduled public Dec 21 2026, 10 AM CT), before semifinal 1
+  - fourpines: bracket long-form (16:9), https://youtu.be/nvLG0cmJsic (public Dec 13 2026, 12 PM CT), before the round-2 number-1 reveal; `<SponsorBreak wide>` puts the flyer on the right third for 16:9
   - next: see the episodes scheduled before and after yours
 
 ## Real people, team looks, the football set and brand spots (AIRunsEverything, Daniel, Dec 10 2026)
@@ -1074,3 +1086,9 @@ in `upload.json` where the upload script supports it, else `manage.json` action 
 `node scripts/stills.mjs LooksSheet 1 0,10,20,30 out/looks` and
 `node scripts/stills.mjs FootballPreview 1 3,13,23,33,43,53,63,73,83 out/fb`. Not proven yet: the football set has
 only been seen in these stills (no framing check, no full render), and no brand spot has been placed in the town set.
+
+## Daniel's notes on the public Yerkes Short (Dec 13, 2026), for every video going forward
+- **End card: the mascot walks in from the frame edge and smacks Subscribe, on every video** (SMACK!, the button flips to SUBSCRIBED, the slap sound). Daniel: "At the end character is not walking into the screen and smacking the subscribe button like it's supposed to." `popIn` (Lake Mead review 1) and `quiet` (Clark review 1, death stories) removed that; `shared/SubscribeTag.tsx` now ignores both, and `scripts/slap_times.py` silences the slap only for a card with `mascot={false}`. This overrides the earlier "quiet card for a death story" and "mascot appears in place" rules. A reviewer never faults the mascot being part-way in frame while he walks in.
+- **Walking must look like walking, on something.** A figure walking up a gangway or ramp has his feet on it with a normal stride, and he walks along it toward the door, never into the side of a ship or a wall (Yerkes "sailed for London": odd stride, the plank lying flat across the hull, walking into the hull).
+- **No odd blocks.** Every prop must read as a real object at phone size. A flat brick-textured slab in a hotel room read as "weird brick" (Yerkes, New York). If a prop can't be made to read, take it out.
+- **No unexplained holes.** A dark circle or opening in a wall or behind a head reads as a hole unless its shape and context make it a tunnel mouth, window or door (Yerkes, "had opened": the tube tunnel read as a weird hole). Light it, frame it with a portal and track, or keep it out of shot.

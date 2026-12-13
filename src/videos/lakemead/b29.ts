@@ -164,7 +164,7 @@ export type PlanePose = { p: [number, number, number]; yaw: number; pitch?: numb
   /** today: the fin broken off and lying on the bed, beside the tail */ finDown?: boolean };
 
 export class B29 {
-  g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group();
+  g = new THREE.Group(); body = new THREE.Group(); fin = new THREE.Group(); stub = new THREE.Group();
   private parts: Part[] = []; private engs: THREE.Group[] = []; private props: THREE.Group[] = []; private discs: THREE.Mesh[] = []; private decals: THREE.Mesh[] = []; private glass: THREE.Mesh[] = [];
   private mat: THREE.MeshLambertMaterial;
   constructor() {
@@ -192,6 +192,10 @@ export class B29 {
       const pts: [number, number][] = [[4.5, -0.3], [2.6, 0.6], [-1.4, 4.2], [-2.2, 5.2], [-3.2, 5.6], [-3.9, 5.2], [-4.2, 3.6], [-4.4, -0.4]];
       add(plate(pts, 0.26), F);
       for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.68), new THREE.MeshBasicMaterial({ map: serialTex(), transparent: true, alphaTest: 0.3, fog: true })); d.position.set(-2.4, 2.6, s * 0.14); d.rotation.y = s > 0 ? 0 : Math.PI; F.add(d); this.decals.push(d); } }
+    // (Lake Mead fix 9: with the fin lying on the bed the rear fuselage ended in a smooth point, so "broken off" did not show) the
+    // fin's broken root: a low jagged stub left standing on the fuselage where the fin tore away
+    { const S = this.stub; S.position.set(...FIN_BASE); this.body.add(S); S.visible = false;
+      add(plate([[4.5, -0.3], [3.0, 0.45], [2.1, 1.05], [1.5, 0.7], [0.7, 1.35], [0.0, 0.85], [-0.9, 1.5], [-1.7, 0.95], [-2.6, 1.45], [-3.3, 1.0], [-4.0, 1.3], [-4.4, -0.4]], 0.3), S); }
     // insignia on both sides of the rear fuselage, the left upper wing, the right lower wing
     { const mk = (w: number, h: number) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: starTex(), transparent: true, alphaTest: 0.3, fog: true, polygonOffset: true, polygonOffsetFactor: -2 }));
       for (const s of [-1, 1]) { const d = mk(3.4, 1.7); d.position.set(-7.0, 0.15, s * 1.47); d.rotation.y = s > 0 ? 0 : Math.PI; this.body.add(d); this.decals.push(d); }
@@ -249,9 +253,10 @@ export class B29 {
       pg.children.forEach((c, k) => { if (k > 0) { c.visible = sp < 0.85; const [straight, bb] = c.children; straight.visible = !bent; bb.visible = bent;
         // (Lake Mead fix 8: on the wreck the one engine's four long curled blades, spread out with one standing up, read as a toy
         // airplane lying beside the wing) on the wreck the blades are broken off short: crusted stubs round the hub
-        bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") === "metal" || j < 2)); } }); });
+        bb.children.forEach((piece, j) => (piece.visible = (q.skin ?? "metal") !== "metal" && j < 2)); } }); }); // (Lake Mead fix 9: after the hit, the curled blades seen from above read as little planes or birds) on the crashing plane the blades are gone, the hub only
     this.discs.forEach((d) => { d.visible = sp > 0.4; (d.material as THREE.MeshBasicMaterial).opacity = Math.min(1, (sp - 0.4) * 2.5); });
     const en = q.engines ?? [true, true, true, true]; this.engs.forEach((e, i) => (e.visible = en[i]));
+    this.stub.visible = !!q.finDown;
     if (q.finDown) { // lying flat on the bed beside the tail, its root broken off a metre from the stub
       this.fin.position.set(-17.6, -1.3, -1.6); this.fin.rotation.set(-(Math.PI / 2 - 0.04), 0, 0.45); /* its serial side up, so it reads as the fin (Lake Mead review 4: seen edge-on it read as a tent) */ /* behind the tail on its right, root toward the stub, tip out (Lake Mead review 3: lying just past the tail it read as standing on it from high off the nose) */ /* clear of the stabilizer's tip (seen from above it read as crossing it) */ }
     else { this.fin.position.set(...FIN_BASE); this.fin.rotation.set(0, 0, 0); }

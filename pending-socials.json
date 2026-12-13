@@ -166,5 +166,19 @@
       "facebook",
       "instagram"
     ]
+  },
+  {
+    "channel": "shorts",
+    "videoId": "bLez63f2ciE",
+    "release": "Fdny-20261212-2240-patch",
+    "asset": "Fdny.mp4",
+    "publishAt": "2026-12-16T16:00:00Z",
+    "title": "Why It's FDNY, Not NYFD #history #shorts",
+    "caption": "Why It's FDNY, Not NYFD #history\n\nFirehouse legend says it's FDNY because the fire department is older than New York City. The real reason is a name: in 1798 New York's lawmakers incorporated the city's volunteer firemen as The Fire Department of the City of New York. The state took the department over in 1865 as the Metropolitan Fire Department (M.F.D.), and after Boss Tweed's 1870 city charter the lettering on the engines became F.D.N.Y.\n\nMore on YouTube: @ParadoxTownhq",
+    "ai": true,
+    "platforms": [
+      "facebook",
+      "instagram"
+    ]
   }
 ]
