@@ -1,4 +1,4 @@
-// The FDNY Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
+// The Old Man Short's 3D layer: one persistent canvas (the world is built once per render tab), posed per frame from the
 // current shot's spec (story.ts). Same render stack as the Shorts: InkPass -> lens blur -> bloom + tone map + grade.
 // Hidden (and the world switched off) while a non-3D shot is on screen.
 import React, { useEffect, useMemo, useState } from "react";
@@ -13,12 +13,12 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GradeParams } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { FdWorld } from "./world";
+import { OmWorld } from "./world";
 import { SPECS, specAt, whipAt, ShotDef } from "./story";
 
 const sat = (k: number) => GRADES.day.sat.map((x) => x * k) as [number, number, number];
 const G0 = { ...GRADES.day, sat: sat(1.0), vig: [0.3, 0.36] as [number, number] }, GI = { ...GRADES.day, sat: sat(0.95), vig: [0.38, 0.3] as [number, number] };
-const GR: Record<string, GradeParams> = { today: G0, dutch: G0, old: { ...GRADES.day, sat: sat(0.94), vig: [0.3, 0.36] }, leg: GI, club: GI };
+const GR: Record<string, GradeParams> = { summer: G0, grey: { ...GRADES.day, sat: sat(0.85), vig: [0.3, 0.36] }, morning: { ...GRADES.day, sat: sat(0.94), vig: [0.3, 0.36] }, room: GI };
 const QA = !!(getInputProps() as { qa?: boolean }).qa;
 
 const makeBloom = () => {
@@ -40,7 +40,7 @@ export const has3D = (s: ShotDef | null | undefined) => !!s && s.k === "3d" && !
 
 const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, shot, f }) => {
   const { camera, scene } = useThree();
-  const world = useMemo(() => new FdWorld(kit), [kit]);
+  const world = useMemo(() => new OmWorld(kit), [kit]);
   const fx = useMemo(() => ({
     ink: Object.assign(new InkPass(scene, camera as THREE.PerspectiveCamera), { afterInk: true }),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -78,10 +78,10 @@ const Inner: React.FC<{ kit: Kit; shot: ShotDef | null; f: number }> = ({ kit, s
 export const View3D: React.FC<{ kit: Kit; shot: ShotDef | null; f: number; visible: boolean; w?: number; h?: number }> = ({ kit, shot, f, visible, w = 1080, h = 1920 }) => {
   const whip = visible && shot && has3D(shot) ? whipAt(shot, f) : 0;
   return (
-  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#fdwhip)" : undefined }}>
-    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="fdwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
+  <div style={{ position: "absolute", inset: 0, opacity: visible ? 1 : 0, filter: whip > 0.01 ? "url(#omwhip)" : undefined }}>
+    <svg width="0" height="0" style={{ position: "absolute" }}><filter id="omwhip" x="-12%" y="0%" width="124%" height="100%"><feGaussianBlur stdDeviation={`${(whip * 46).toFixed(1)} 0`} /></filter></svg>
     <ThreeCanvas width={w} height={h} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
-      camera={{ fov: 40, near: 0.05, far: 4000 }}>
+      camera={{ fov: 40, near: 0.05, far: 9000 }}>
       <Inner kit={kit} shot={visible ? shot : null} f={f} />
     </ThreeCanvas>
   </div>
