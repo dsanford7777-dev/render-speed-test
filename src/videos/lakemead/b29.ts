@@ -205,7 +205,7 @@ export class B29 {
       add(loft([[x0, 0.66, 0.66, y], [x0 - 0.5, 0.76, 0.76, y], [leX(z) + 0.2, 0.7, 0.68, y]], 16, true, false), E);
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16), METAL_M()); face.rotation.y = Math.PI / 2; face.position.set(x0 + 0.01, y, 0); E.add(face);
       { const lip = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.09, 8, 24), METAL_M()); lip.rotation.y = Math.PI / 2; lip.position.set(x0 + 0.02, y, 0); E.add(lip); } // the cowling's round lip: a radial engine's face
-      const pg = new THREE.Group(); pg.position.set(x0 + 0.1, y, 0); // (Lake Mead fix 8: a prop 0.25 m ahead of the cowling read as floating in front of it) E.add(pg); this.props.push(pg);
+      const pg = new THREE.Group(); pg.position.set(x0 + 0.1, y, 0); E.add(pg); this.props.push(pg); // (Lake Mead fix 8: a prop 0.25 m ahead of the cowling read as floating in front of it)
       const hub = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.75, 14), METAL_M()); hub.rotation.z = -Math.PI / 2; hub.position.x = 0.22; pg.add(hub);
       for (let k = 0; k < 4; k++) { const bg = new THREE.Group(); bg.rotation.x = (k * Math.PI) / 2 + 0.4; pg.add(bg);
         // straight (turning, or caught by the blur) and bent: after the hit each blade is a short root and an outer part curled
