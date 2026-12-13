@@ -30,7 +30,7 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
   // a clear summer day in the notch
-  summer: { ...D, fogNear: 600, fogFar: 4200, lit: [1.32, 1.27, 1.16], shade: [0.54, 0.53, 0.58], lift: [0.065, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
+  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.54, 0.53, 0.58], lift: [0.065, 0.065, 0.08], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
   // May 2003: two days of cloud, the mountain lost in it
   grey: { ...D, fogNear: 60, fogFar: 760, lit: [1.0, 1.0, 1.0], shade: [0.62, 0.63, 0.66], lift: [0.08, 0.08, 0.09], charTint: [1.0, 1.0, 1.0], sideTint: [0.94, 0.94, 0.96], hemiI: 1.05, sunI: 0.35, sunCol: "#e8ecf0", sky: "#b4babe", ground: "#6a6a60", fog: "#b8bec2" },
   // Saturday morning, May 3, 2003: the cloud lifting, a pale cool light
@@ -134,7 +134,7 @@ export class OmWorld {
     const wood = M("omWood", "#8a5a32"), brass = M("omBrass", "#d8aa48"), steel = M("omSteelT", "#a8acb4"), dark = M("omToolD", "#2a2a2c");
     tool("compass", [new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 1.3, 8).translate(0, 0.65, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.2).translate(0, 1.33, 0), wood),
       new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 18).translate(0, 1.38, 0), brass), new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.12, 0.03).translate(-0.09, 1.42, 0), brass), new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.12, 0.03).translate(0.09, 1.42, 0), brass)]);
-    tool("trowel", [new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.12, 8).translate(0, 0.0, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.13, 0.008).translate(0, 0.13, 0), steel)]);
+    tool("trowel", [new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.12, 8).translate(0, 0.0, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.2, 0.01).translate(0, 0.16, 0), steel)]);
     tool("wand", [new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 6).translate(0, 0.25, 0), dark), new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.012, 0.07, 8).translate(0, 0.58, 0), brass)]);
     tool("broom", [new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.3, 8).translate(0, 0.15, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.06).translate(0, -0.55, 0), M("omBristle", "#c8a050"))]);
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);

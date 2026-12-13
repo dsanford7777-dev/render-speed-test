@@ -22,9 +22,9 @@ export const FACE = { x: 0, y: 366, z: 820, depth: 7.5 };
 /** the profile's outline, face-local (x toward the face's front is negative, y down from the forehead's top), from the
  *  forehead's top to the neck; five ledges: forehead, nose, upper lip, mouth / lower lip, chin. [x, y] metres */
 export const PROFILE: [number, number][] = [
-  [0.6, 0], [-1.6, 0.05], [-3.4, -0.7], [-4.3, -1.8], [-4.6, -3.0], [-4.1, -3.55], [-3.5, -3.75], [-3.8, -4.3], [-4.9, -5.1], [-5.9, -5.9], [-6.7, -6.55],
-  [-5.6, -6.85], [-4.4, -7.0], [-4.7, -7.55], [-4.6, -8.1], [-3.7, -8.45], [-3.9, -8.9], [-4.5, -9.35], [-4.4, -9.8], [-5.0, -10.4], [-5.3, -11.1],
-  [-4.9, -11.8], [-3.6, -12.3], [-2.2, -12.6], [-1.0, -13.0]];
+  [0.6, 0], [-1.2, 0.0], [-2.8, -0.5], [-4.0, -1.4], [-4.8, -2.5], [-4.9, -3.1], [-4.0, -3.5], [-3.4, -3.9], [-3.8, -4.5], [-4.9, -5.2], [-6.1, -5.9],
+  [-7.4, -6.5], [-6.6, -6.75], [-5.0, -6.95], [-4.6, -7.2], [-5.3, -7.7], [-5.2, -8.2], [-4.0, -8.5], [-3.8, -8.9], [-4.8, -9.3], [-5.2, -9.9],
+  [-5.9, -10.6], [-6.0, -11.2], [-5.2, -11.9], [-3.6, -12.4], [-2.2, -12.7], [-1.0, -13.0]];
 /** where each ledge ends (y, face-local, top down): the joints between the five blocks */
 export const LEDGE_Y = [0, -3.65, -7.0, -8.55, -9.75, -13.1];
 /** the forehead's top, where the 1916 tie rods are anchored (face-local x on the forehead; the U-bolts back on the cliff) */
@@ -51,7 +51,7 @@ const bump = (x: number, z: number, a: number) => a * (0.55 * Math.sin(x * 0.043
 const valley = (x: number, z: number) => {
   let y = 1.5 + bump(x, z, 1.2) + 0.004 * Math.abs(z);
   const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
-  y += 520 * sst(-230, -900, x) + bump(x, z, 18) * sst(-230, -500, x);
+  y += 520 * sst(-330, -1000, x) + bump(x, z, 8) * sst(-330, -600, x);
   // the plaza's pad
   if (Math.abs(x - PLAZA.x) < PLAZA.hx + 6 && Math.abs(z - PLAZA.z) < PLAZA.hz + 6) { const k = sst(PLAZA.hx + 6, PLAZA.hx, Math.abs(x - PLAZA.x)) * sst(PLAZA.hz + 6, PLAZA.hz, Math.abs(z - PLAZA.z)); y = y * (1 - k) + PLAZA.y * k; }
   // the road's bed
@@ -71,7 +71,7 @@ export const groundY = (x: number, z: number) => Math.max(valley(x, z), cannon(x
 /** the cliff-top ground near the face (people stand here: x 0.5 .. 14 behind the forehead) */
 export const topY = (x: number, z: number) => groundY(x, z);
 
-export const SUN: V3 = [0.45, 0.75, -0.5];
+export const SUN: V3 = [-0.5, 0.72, -0.48];
 
 // ---- the room (room-local): the FDNY room's layout ----
 export { ROOM, DESK } from "../fdny/place";

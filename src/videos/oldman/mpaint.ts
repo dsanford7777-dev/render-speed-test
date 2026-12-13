@@ -76,7 +76,7 @@ export const emblemTex = () => ctex("omEmblem", 640, 820, (g, r) => {
 
 /** the steel profilers' cut plates: the profile in weathered steel on a transparent ground (alpha-tested), facing left */
 export const steelTex = () => ctex("omSteel", 512, 512, (g, r) => {
-  g.clearRect(0, 0, 512, 512); g.fillStyle = "#5a3a2a"; profilePath(g, 70, 20, 470, true, 0.3); g.fill();
+  g.clearRect(0, 0, 512, 512); g.fillStyle = "#5a3a2a"; profilePath(g, 90, 20, 470, true, 0.3); g.fill();
   g.save(); g.globalCompositeOperation = "source-atop"; for (let i = 0; i < 400; i++) { g.fillStyle = r() > 0.5 ? "rgba(140,80,40,0.25)" : "rgba(40,24,18,0.25)"; g.beginPath(); g.arc(r() * 512, r() * 512, 4 + r() * 14, 0, 6.283); g.fill(); } g.restore();
 });
 export const texRep = (t: THREE.Texture, x: number, y: number) => { const c = t.clone(); c.repeat.set(x, y); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };

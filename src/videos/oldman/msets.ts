@@ -5,6 +5,7 @@
 // the rods and the epoxy left), the 1916 tie rods and turnbuckles, Profile Plaza's seven steel profilers, the highway with
 // a parked car and the state route sign, the cloud bank of May 2003.
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
@@ -80,16 +81,16 @@ export const buildLedges = (): THREE.Group => {
     const ya = LEDGE_Y[k], yb = LEDGE_Y[k + 1], seg = PROFILE.filter(([, y]) => y < ya && y > yb);
     const outline: [number, number][] = [[yAt(PROFILE, ya), ya], ...seg, [yAt(PROFILE, yb), yb]];
     const sh = new THREE.Shape(); sh.moveTo(3.2, ya); for (const [x, y] of outline) sh.lineTo(x, y); sh.lineTo(3.2, yb); sh.closePath();
-    const d = LEDGE_D(k), geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.3, bevelSegments: 2, curveSegments: 4, steps: 6 });
+    const d = LEDGE_D(k), geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.14, bevelSegments: 2, curveSegments: 4, steps: 6 });
     geo.translate(0, 0, -d / 2 + (k % 2 ? 0.25 : -0.2));
     const g2 = geo.toNonIndexed(), p = g2.attributes.position as THREE.BufferAttribute;
     const h = (x: number, y: number, z: number) => { const s = Math.sin(Math.round(x * 3) * 127.1 + Math.round(y * 3) * 311.7 + Math.round(z * 3) * 74.7 + k * 13.1) * 43758.5453; return s - Math.floor(s); };
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), j = 0.16;
       p.setXYZ(i, x + (h(x, y, z) - 0.5) * j + 0.12 * Math.sin(y * 2.1 + z * 0.9), y + (h(y, z, x) - 0.5) * j * 0.6, z + (h(z, x, y) - 0.5) * j + 0.3 * Math.sin(y * 1.3 + k)); }
-    const mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg.computeVertexNormals();
+    let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals(); const pm = mg.attributes.position as THREE.BufferAttribute;
     // moss in the joints and the shaded underside (green), lichen on top (pale): vertex colours
-    const n = mg.attributes.normal as THREE.BufferAttribute, c = new Float32Array(p.count * 3), base = new THREE.Color(cols[k]), moss = new THREE.Color("#5e7040"), t = new THREE.Color();
-    for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), under = sst(-0.2, -0.8, n.getY(i)), joint = Math.max(sst(ya - 0.5, ya, y), sst(yb + 0.5, yb, y));
+    const n = mg.attributes.normal as THREE.BufferAttribute, c = new Float32Array(pm.count * 3), base = new THREE.Color(cols[k]), moss = new THREE.Color("#5e7040"), t = new THREE.Color();
+    for (let i = 0; i < pm.count; i++) { const y = pm.getY(i), z = pm.getZ(i), under = sst(-0.2, -0.8, n.getY(i)), joint = Math.max(sst(ya - 0.5, ya, y), sst(yb + 0.5, yb, y));
       t.copy(base).lerp(moss, 0.45 * Math.max(under, joint) * (0.5 + 0.5 * Math.sin(z * 1.7 + y))); c.set([t.r, t.g, t.b], i * 3); }
     mg.setAttribute("color", new THREE.BufferAttribute(c, 3));
     const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSm"));
@@ -123,7 +124,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
     u.name = "later"; if (!gone) { rod(b, V(3.7, 0.44, z), 0.022, m).name = "later"; rod(V(3.7, 0.44, z), V(-1.2, 0.46, z), 0.022, m).name = "later"; rod(V(-1.2, 0.46, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.022, m).name = "later"; }
     else { rod(b, V(0.1, 0.06, z), 0.022, m); rod(V(0.1, 0.06, z), V(-1.0, -3.5 - i, z + 0.2), 0.022, m); } });
   // the epoxy: pale grey seams along the joints the caretakers sealed (on the ledges' near side, or on the bare scar)
-  const ep = M("omEpoxy", "#d6d2c6");
+  const ep = M("omEpoxy", "#b9b5ab");
   // the long crack across the forehead's top, filled (the caretakers' main seam)
   if (!gone) { const m = new THREE.Mesh(B(-1.05, 0.24, -3.3, -0.8, 0.38, 3.1), ep); m.name = "later"; G.add(m); }
   if (!gone) LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.3, x0 = -3.6, x1 = 1.5, m = new THREE.Mesh(B(x0, y - 0.07, zf - 0.1, x1, y + 0.07, zf + 0.15), ep); m.name = "later"; G.add(m); });
@@ -143,8 +144,8 @@ const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(),
   G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, h, 10).translate(0, h / 2, 0), steel));
   G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.12, 14).translate(0, 0.06, 0), M("omPostBase", "#6a6460")));
   const tx = steelTex().clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; tx.needsUpdate = true;
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.14, 0); pl.name = "plate"; G.add(pl);
-  G.add(new THREE.Mesh(B(-0.03, h - 0.02, -0.03, 0.03, h + 0.06, 0.03), steel));
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.24, 0); pl.name = "plate"; G.add(pl);
+  G.add(new THREE.Mesh(B(-0.03, h - 0.02, -0.03, 0.03, h + 0.1, 0.03), steel));
   return noInk(G); };
 
 /** a 1990s sedan (nose toward +z), its plate on the rear (toward -z) */
