@@ -166,7 +166,7 @@ const BG = { x: 0, y: 0.15, d: 138, lx: 0, ly: 40, fov: 46, wz: 3.0, wx: 9.0, wg
 const DB = { x: -0.45, y: 1.55, z: -3.0, lx: -0.38, ly: 1.4, lz: 2.3, fov: 52 };
 const WD = { dx: -1.4, dz: 98.9, y: 1.0, ly: 8.4 };
 const DD = { x: 1.88, y: 1.4, z: -0.9, lx: 1.94, ly: 1.1, lz: 3.4, fov: 55, x2: -0.45, y2: 3.2, z2: -2.4, lx2: -0.9, ly2: 1.2, lz2: 3.0, fov2: 50 };
-const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.25, ly2: 1.2, lz2: 2.4, fov2: 50 };
+const AU = { x: 1.9, y: 1.5, z: -0.6, lx: 0.1, ly: 1.25, lz: 2.6, fov: 50, x2: -0.2, y2: 1.35, z2: -1.1, lx2: -0.6, ly2: 1.2, lz2: 2.4, fov2: 50 };
 const SC = { x: 0.9, y: 1.0, d: 5.6, lx: -0.6, ly: 1.45, fov: 56 };
 const BK = { gx: 0.4, gap: 0.62, z: 33.0, cx: 2.6, cz: 29.2, lx: -1.85, lz: 37, cy: 1.5, ly: 1.3, fov: 54 };
 const HM = { x: 0.6, z: 17.2, y: 1.5, lx: -0.6, ly: 2.2, fov: 52, x2: 2.3, z2: 17.4, y2: 1.4, lx2: -1.35, ly2: 2.2, lz2: 27, fov2: 54 };
@@ -377,7 +377,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "district", dof: 0.08, focus: head(C), cam: c2, loco: { z: i === 1 ? 70.0 : DS.lo }, crail: [18, 35.0], liftRail: i === 1 ? [lift0, lift1] : undefined, noBoards: i === 1,
       people: i === 0 ? [P("yerkes", C, "smile", -0.6, { heading: PI })] : [P("navvy1", W1, "set", 0.4, { heading: PI, hw: [hA, hB] })],
       grips: i === 1 ? [hA, hB] : [],
-      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, DS.lo + 0.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 69.9), 0.6], ["the workman", head(W1), 0.25], ["the new rail", add(lift1, 0, 0.05, 0.3), 0.1], ["the rail foot", add(lift0, 0, 0.1, 0), 0.1]],
+      subjects: i === 0 ? [["Yerkes", head(C), 0.25], ["the engine", Tb(STA.x - 1.0, 2.2, DS.lo + 0.5), 0.6]] : [["the engine", Tb(STA.x - 1.0, 2.2, 69.9), 0.6], ["the workman", head(W1), 0.25], ["the new rail", add(lift1, 0, 0.05, 0.3), 0.1]],
       wholes: i === 0 ? [["the name board", Tb(STA.x - 3.35, 3.4, 36.2), Tb(STA.x - 3.1, 4.1, 39.8)], ["the engine", Tb(STA.x - 2.3, 0, DS.lo), Tb(STA.x + 0.3, 3.6, DS.lo + 9.4)]] : [["the engine", Tb(STA.x - 2.3, 0, 70.0), Tb(STA.x + 0.3, 3.6, 79.4)]] }; },
   // ...and beside the Thames he built Lots Road,: (fault 16) from the raised terrace across the river: the whole power station on
   // its bank, Yerkes and his engineer at the parapet in front, the river's ripples between
@@ -393,7 +393,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     if (i === 1) { const cam = slide(ss, f, St(BLK.LOTS + LS.bx, TERRACE.y + LS.by, LS.bz), St(BLK.LOTS + LS.blx, LS.bly, LOTS.st), 2.0, LS.bfov);
       const bg = St(BLK.LOTS + LS.gx, LOTS.waterY + 0.5 * LS.gs, LS.gz), gr = (x: number, y: number, z: number): V3 => add(bg, LS.gs * (x * Math.cos(LS.gr) + z * Math.sin(LS.gr)), LS.gs * y, LS.gs * (-x * Math.sin(LS.gr) + z * Math.cos(LS.gr)));
       const gbox = (): [V3, V3] => { const cs: V3[] = []; for (const x of [-12.5, 12.6]) for (const y of [-0.5, 3.2]) for (const z of [-2.6, 2.6]) cs.push(gr(x, y, z)); return [[0, 1, 2].map((k) => Math.min(...cs.map((c) => c[k]))) as V3, [0, 1, 2].map((k) => Math.max(...cs.map((c) => c[k]))) as V3]; };
-      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, barge: { p: bg, rotY: LS.gr, s: LS.gs }, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st), 6], ["the coal lighter", gr(-0.5, 3.0, 0), 1.0]],
+      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, barge: { p: bg, rotY: LS.gr, s: LS.gs }, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st), 6]],
         wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)], ["the coal lighter", ...gbox()]] }; }
     const cam = slide(ss, f, St(BLK.LOTS + LS.x, TERRACE.y + LS.y, LS.z), St(BLK.LOTS + LS.lx, LS.ly, LOTS.st), 0.2, LS.fov);
     return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 30, people: [P("yerkes", add(C, 0, TERRACE.y, 0), "smile", 0.5, { heading: PI, y0: TERRACE.y }), P("engineer", add(E, 0, TERRACE.y, 0), "smile", 0.4, { heading: PI, y0: TERRACE.y })],
@@ -447,7 +447,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const [i, ss] = beat(s, f, [Wc(11, "in")]);
     const cam = i === 0 ? slide(ss, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, DD.lz), 0.08, DD.fov) : slide(ss, f, Rm(DD.x2, DD.y2, DD.z2), Rm(DD.lx2, DD.ly2, DD.lz2), 0.12, DD.fov2);
     return { light: "hotel", dof: 0.05, focus: i === 0 ? Rm(HOTEL.standX, 1.6, HOTEL.standZ) : Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.0), cam, rug: { p: Rm(0.1, 0, 0.9), w: 2.9, d: 2.6 },
-      subjects: i === 0 ? [["the empty chair", Rm(HOTEL.chairX, 0.7, HOTEL.chairZ - 0.2), 0.3], ["his top hat", Rm(HOTEL.standX, 1.9, HOTEL.standZ - 0.17), 0.2]] : [["the made bed", Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.2), 0.3]],
+      subjects: i === 0 ? [["the empty chair", Rm(HOTEL.chairX, 0.95, HOTEL.chairZ - 0.2), 0.3], ["his top hat", Rm(HOTEL.standX, 1.9, HOTEL.standZ - 0.17), 0.2]] : [["the made bed", Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.2), 0.3]],
       wholes: i === 0 ? [["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)], ["the armchair", Rm(HOTEL.chairX - 0.5, 0, HOTEL.chairZ - 0.5), Rm(HOTEL.chairX + 0.5, 1.05, HOTEL.chairZ + 0.5)]]
         : [["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the bedside lamp", Rm(HOTEL.bedX + 0.8, 0, ROOM.z1 - 0.5), Rm(HOTEL.bedX + 1.3, 1.22, ROOM.z1 - 0.06)]] }; },
   // Not one of his tube lines had opened.: an unfinished station: tiled but no boards, no train, no passengers: one navvy holding
@@ -461,7 +461,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the easel, a bidder (fault 21: a blue-grey coat, nobody else's, a serious face) with his hand up
   auction: (s, f) => { const Au = Rm(-0.3, 0, 2.3), B2 = Rm(0.55, 0, 0.9), u = u01(s, f), gp: V3 = add(Au, -0.42, 1.35 + 0.12 * Math.sin(u * PI * 3), -0.25);
     // (fix 4: one view held 2.3 s) a second picture at "pay his debts": from the rostrum's side, the auctioneer's gavel coming
-    // down beside the painting, the bidder out of frame
+    // down, the bidder out of frame (fix 4, second pass: the painting was cut by the left edge; now out of frame)
     const [i, ss] = beat(s, f, [Wc(13, "pay")]);
     const cam = i === 0 ? slide(ss, f, Rm(0.3, 1.55, -2.4), Rm(0.3, 1.3, 2.2), 0.08, 58) : slide(ss, f, Rm(AU.x2, AU.y2, AU.z2), Rm(AU.lx2, AU.ly2, AU.lz2), 0.08, AU.fov2);
     return { light: "auction", dof: 0.15, focus: head(Au), cam, gavel: { p: gp, tilt: 0.3 }, roomSign: i === 0 ? ROOMSIGN("AUCTION", "TODAY", 0.35, 2.6, 1.1) : undefined,
