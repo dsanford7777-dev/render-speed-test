@@ -48,7 +48,9 @@ const OUT: Record<string, Who> = {
   // Lt. Ernest Cody, the pilot: Navy khakis, an officer's khaki cap with his bars (front and side), a small moustache
   cody: who({ jacket: "#e8b62a", sleeve: "#a8946a", pants: "#a8946a", boots: "#3a2a1a", hat: "visor", bars: true, sideBars: true, cap: "#9a8660", band: "#3a3226", buttons: "#7a6a4a", noseOut: true, skin: "#f0d2b0", shirt: "#a8946a", tie: "#2a2a24" }, 811, "cody"),
   // Ensign Charles Adams: khakis a shade greener, bareheaded, dark hair, a headset round his neck (the radio)
-  adams: who({ jacket: "#e8b62a", sleeve: "#94906a", headset: "#2a2a2a", pants: "#94906a", boots: "#3a2a1a", hat: "hair", hair: "#2e2218", ...HAIR, buttons: "#94906a", skin: "#ecc8a4", shirt: "#94906a", tie: "#2a2a24" }, 812, "adams"),
+  // (Contact review 2: in profile the headset band drew as a rod through his head) bareheaded; "adamsR" wears it, front-on, at the radio
+  adams: who({ jacket: "#e8b62a", sleeve: "#94906a", pants: "#94906a", boots: "#3a2a1a", hat: "hair", hair: "#2e2218", ...HAIR, buttons: "#94906a", skin: "#ecc8a4", shirt: "#94906a", tie: "#2a2a24" }, 812, "adams"),
+  adamsR: who({ jacket: "#e8b62a", sleeve: "#94906a", headset: "#2a2a2a", pants: "#94906a", boots: "#3a2a1a", hat: "hair", hair: "#2e2218", ...HAIR, buttons: "#94906a", skin: "#ecc8a4", shirt: "#94906a", tie: "#2a2a24" }, 812, "adamsR"),
   // the ground crew at the mast: blue dungarees, white sailor caps (one bareheaded)
   crew1: who({ jacket: "#ecebe4", pants: "#e2e0d8", boots: "#2a2a2a", hat: "hair", hair: "#3a2a1a", ...HAIR, buttons: "#c8c6be", skin: "#e8c4a0", tie: "#1e2436", noseOut: true }, 813, "crew1"),
   crew2: who({ jacket: "#ecebe4", pants: "#e2e0d8", boots: "#2a2a2a", hat: "hair", hair: "#6a4a2a", ...HAIR, buttons: "#c8c6be", skin: "#d8a882", tie: "#1e2436" }, 814, "crew2"),
@@ -110,20 +112,39 @@ export class BlWorld {
     this.cord = new RopeLine(R, new THREE.MeshLambertMaterial({ color: "#1e1e22" }), 24, 0.012);
     // hand props: a radio microphone, binoculars, a surf rod (posed per shot from St3.props)
     { const blk = new THREE.MeshLambertMaterial({ color: "#1e1e22" }), chr = new THREE.MeshLambertMaterial({ color: "#d8dade" });
-      const mic = new THREE.Group(); const mb = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.16, 12), blk); mic.add(mb);
-      const mh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), chr); mh.position.y = 0.1; mic.add(mh);
+      const mic = new THREE.Group(); const mb = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.16, 12), new THREE.MeshLambertMaterial({ color: "#6a7078", emissive: "#6a7078", emissiveIntensity: 0.4 })); mic.add(mb);
+      const mh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshLambertMaterial({ color: "#d8dade", emissive: "#d8dade", emissiveIntensity: 0.4 })); mh.position.y = 0.1; mic.add(mh);
       const ms = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.02), chr); ms.position.set(0, 0.02, 0.045); mic.add(ms);
-      const bino = new THREE.Group(); for (const x of [-0.045, 0.045]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.042, 0.16, 12), blk); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2); }
-      const br = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.06), blk); bino.add(br);
+      // olive-drab binoculars with pale metal rims, long enough to read as two barrels (Contact review 3 prep: a black pair end-on read as a black disc)
+      const od = new THREE.MeshLambertMaterial({ color: "#5e6b4a" }), bino = new THREE.Group(); for (const x of [-0.05, 0.05]) { const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.046, 0.2, 12), od); t2.rotation.x = Math.PI / 2; t2.position.x = x; bino.add(t2);
+        for (const z of [-0.1, 0.1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(z > 0 ? 0.044 : 0.034, 0.008, 6, 16), chr); rim.position.set(x, 0, z); bino.add(rim); } }
+      const br = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.08), od); bino.add(br);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 1, 6), new THREE.MeshLambertMaterial({ color: "#6a4a2a" })); rod.geometry.translate(0, 0.5, 0);
       const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 12), chr);
       this.propM = { mic: [mic], bino: [bino, bino.clone()], rod: [rod, rod.clone()], reel: [reel, reel.clone()] };
       for (const L2 of Object.values(this.propM)) for (const o of L2) { o.visible = false; o.traverse((c) => { (c as THREE.Mesh).castShadow = true; }); R.add(o); } }
+    this.buildFore();
     // the report in the officer's hands: a buff folder open on two typed sheets
     { const pg = new THREE.Group(), fold = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.25), new THREE.MeshLambertMaterial({ color: "#c9a96a" }));
       const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.014, 0.22), new THREE.MeshLambertMaterial({ color: "#f2ede0" })); sheet.position.y = 0.006;
       for (let i = 0; i < 7; i++) { const ln = new THREE.Mesh(new THREE.BoxGeometry(0.22 - (i % 3) * 0.04, 0.016, 0.008), new THREE.MeshBasicMaterial({ color: "#6b6676" })); ln.position.set(-0.02, 0.007, -0.08 + i * 0.026); pg.add(ln); }
       pg.add(fold, sheet); pg.rotation.order = "YXZ"; this.paper = pg; R.add(pg); pg.visible = false; }
+  }
+  /** foreground dressing near the lens (Clark fix 5: a bush, a tuft of grass or a stone reaching the bottom fifth) */
+  private fore: Record<string, THREE.Object3D[]> = {};
+  private buildFore() { const mk = (k: string, n: number, f: () => THREE.Object3D) => { this.fore[k] = []; for (let i = 0; i < n; i++) { const o = f(); o.visible = false; o.traverse((c) => { (c as THREE.Mesh).castShadow = true; (c as THREE.Mesh).receiveShadow = true; }); this.root.add(o); this.fore[k].push(o); } };
+    const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const bushM = [new THREE.MeshLambertMaterial({ color: "#6f9a48", emissive: "#6f9a48", emissiveIntensity: 0.35 }), new THREE.MeshLambertMaterial({ color: "#7eaa52", emissive: "#7eaa52", emissiveIntensity: 0.35 }), new THREE.MeshLambertMaterial({ color: "#5f8a3e", emissive: "#5f8a3e", emissiveIntensity: 0.35 })];
+    // a rounded garden shrub: many small leafy balls in a dome (sets carry no ink line)
+    mk("bush", 8, () => { const g = new THREE.Group(); for (let k = 0; k < 16; k++) { const a = k * 2.39, r = 0.55 * Math.sqrt((k + 0.5) / 16), hgt = 0.3 + 0.55 * (1 - r / 0.6) + 0.15 * rnd(k + 9);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.26 + 0.1 * rnd(k), 12, 9), bushM[k % 3]); b.position.set(Math.cos(a) * r, hgt, Math.sin(a) * r); g.add(b); } g.traverse((c) => c.layers.set(NOINK)); return g; });
+    const gm = [new THREE.MeshLambertMaterial({ color: "#a89a52", emissive: "#a89a52", emissiveIntensity: 0.35 }), new THREE.MeshLambertMaterial({ color: "#8a8a44", emissive: "#8a8a44", emissiveIntensity: 0.35 }), new THREE.MeshLambertMaterial({ color: "#c2b468", emissive: "#c2b468", emissiveIntensity: 0.35 })];
+    mk("grass", 10, () => { const g = new THREE.Group(); for (let k = 0; k < 16; k++) { const bl = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.7 + 0.5 * rnd(k), 4), gm[k % 3]); bl.geometry.translate(0, (0.7 + 0.5 * rnd(k)) / 2, 0); const a = k * 2.39, r = 0.25 * rnd(k + 4);
+      bl.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); bl.rotation.set(0.35 * Math.sin(a), 0, 0.35 * Math.cos(a)); g.add(bl); } g.traverse((c) => c.layers.set(NOINK)); return g; });
+    const rm = new THREE.MeshLambertMaterial({ color: "#8a8478", flatShading: true });
+    mk("rock", 6, () => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6, 0), rm); m.scale.set(1.3, 0.6, 1); m.position.y = 0.15; const g = new THREE.Group(); g.add(m); return g; });
+    const wd = new THREE.MeshLambertMaterial({ color: "#b39c7a", emissive: "#b39c7a", emissiveIntensity: 0.35 });
+    mk("log", 3, () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 2.6, 8), wd); m.rotation.z = Math.PI / 2; m.position.y = 0.15; g.add(m); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 6), wd); b.rotation.set(0, 0, 0.9); b.position.set(0.6, 0.35, 0.1); g.add(b); return g; });
   }
   private paper!: THREE.Group; private cord!: RopeLine; private propM!: Record<string, THREE.Object3D[]>;
 
@@ -175,6 +196,9 @@ export class BlWorld {
     // ---------------- the blimp ----------------
     this.blimp.g.visible = !!st.blimp; if (st.blimp) this.blimp.pose(st.blimp, t);
     this.ropes.forEach((r, i) => r.set(st.lines?.[i], cam));
+    for (const L2 of Object.values(this.fore)) for (const o of L2) o.visible = false;
+    { const used: Record<string, number> = {}; for (const fp of st.fore ?? []) { const i = used[fp.k] ?? 0; used[fp.k] = i + 1; const o = this.fore[fp.k]?.[i]; if (!o) continue;
+      o.visible = true; o.position.set(...fp.p); o.scale.setScalar(fp.s ?? 1); o.rotation.set(0, fp.yaw ?? i * 1.7, 0); } }
     for (const L2 of Object.values(this.propM)) for (const o of L2) o.visible = false;
     { const used: Record<string, number> = {}; let cord: V3[] | null = null;
       for (const pr of st.props ?? []) { const k = pr.k, i = used[k] ?? 0; used[k] = i + 1; const o = this.propM[k]?.[i]; if (!o) continue; o.visible = true; o.position.set(...pr.p);

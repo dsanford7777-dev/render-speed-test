@@ -15,7 +15,7 @@
 | 11 | fish | 687-753 | 0:22.9-0:25.1 | moves | Two fishermen grabbed its lines, but it tore free, |
 | 12 | charge | 754-823 | 0:25.1-0:27.5 | moves | dropped one of its depth charges, and rose again. |
 | 13 | sag | 824-897 | 0:27.5-0:29.9 | moves, whip | Sagging as it lost helium, it scraped over rooftops and |
-| 14 | settle | 898-956 | 0:29.9-0:31.9 | moves | settled into a Daly City street. |
+| 14 | settle | 898-956 | 0:29.9-0:31.9 | still | settled into a Daly City street. |
 | 15 | fire | 957-1042 | 0:31.9-0:34.8 | moves | Firemen ran to the control car. Its door was standing open. |
 | 16 | chutes | 1043-1087 | 0:34.8-0:36.3 | moves | The parachutes were still aboard. |
 | 17 | raft | 1088-1157 | 0:36.3-0:38.6 | moves | So was the life raft. The radio worked. |
@@ -24,6 +24,6 @@
 | 20 | never | 1315-1391 | 0:43.8-0:46.4 | moves | Neither man was ever found. The Navy's best guess: |
 | 21 | door | 1392-1484 | 0:46.4-0:49.5 | moves | one slipped from the open door, and the other fell trying to save him. |
 | 22 | conject | 1485-1537 | 0:49.5-0:51.3 | moves, whip | Even the Navy called that conjecture. |
-| 23 | repaired | 1538-1626 | 0:51.3-0:54.2 | moves, whip | And the blimp? It was repaired, and it flew for the Navy again. |
+| 23 | repaired | 1538-1626 | 0:51.3-0:54.2 | still, whip | And the blimp? It was repaired, and it flew for the Navy again. |
 | 24 | museum | 1627-1759 | 0:54.2-0:58.7 | moves, whip | Today its empty control car sits in the National Naval Aviation Museum in Pensacola, Florida. |
 | 25 | end | 1760-1905 | 0:58.7-1:03.5 | still | What do you think happened out there? |

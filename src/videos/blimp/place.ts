@@ -79,7 +79,9 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** props turning (0 stopped) */ prop?: number;
   /** the two depth charges on their racks (left, right) */ charges?: [boolean, boolean];
   /** the control car alone (the museum): no envelope, fins, engines */ carOnly?: boolean;
-  /** the car's inside lit for a shot from inside it */ inside?: boolean };
+  /** the car's inside lit for a shot from inside it */ inside?: boolean;
+  /** the radio's headset and hand microphone hung up on their hooks (nobody using them) */ hung?: boolean;
+  /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean };
 /** a point in the blimp's own frame to the world */
 export const bw = (q: BlimpPose, l: V3): V3 => {
   const [x0, y0, z0] = l, pi = q.pitch ?? 0, ro = q.roll ?? 0, ya = q.yaw;

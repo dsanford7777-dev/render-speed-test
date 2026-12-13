@@ -91,7 +91,7 @@ vec2 grad(vec2 p, float t, float px){
   vec2 fw = fwidth(p); float px = max(fw.x, fw.y);
   vec2 gr = grad(p, t, px);
   // the slick: calm (the ripples damped), dark, a ragged edge
-  vec2 sq = p - uSlick.xy; sq = vec2(sq.x * 0.36, sq.y * 1.5); // drawn out along the wind into a long ragged streak
+  vec2 sq = p - uSlick.xy; sq = vec2(sq.x * 0.75 + sq.y * 0.2, sq.y * 1.05); // drawn out along the wind into a long ragged streak
   float sd = length(sq), sr = uSlick.z * (0.7 + 0.42 * vn(p * 0.03 + 3.1) + 0.18 * vn(p * 0.09));
   float slick = (1.0 - smoothstep(sr * 0.97, sr, sd)) * uSlick.w;
   slick *= 0.35 + 0.65 * smoothstep(0.3, 0.55, vn(vec2((p.x - uSlick.x) * 0.04, (p.y - uSlick.y) * 0.35))); // broken into long ribbons of film with water between
@@ -118,7 +118,11 @@ vec2 grad(vec2 p, float t, float px){
   // the slick's colour: dark olive-black, a thin oily rainbow sheen at its rim
   if (slick > 0.0) { // a dark brown-black film, calm and glossy: soft lighter streaks along it, the sky's sheen on it, a crisp edge
     vec3 oil = mix(vec3(0.04, 0.035, 0.03), vec3(0.1, 0.09, 0.08), smoothstep(0.35, 0.75, vn(vec2(p.x * 0.02, p.y * 0.12))));
-    wc = mix(wc, oil + skyC * fr * 0.15, slick * 0.95); }
+    // a rainbow sheen in swirled bands, strongest toward the edge (Contact review 2: a plain dark patch read as a shadow or a hole)
+    float edge = smoothstep(sr * 0.45, sr * 0.97, sd), sw = sd * 0.09 + 2.5 * vn(p * 0.05 + 7.0) + 1.2 * vn(p * 0.15);
+    vec3 rb = mix(vec3(0.45), 0.5 + 0.5 * cos(6.2831 * (vec3(0.0, 0.33, 0.67) + sw)), 0.35);
+    vec3 film = mix(oil + skyC * fr * 0.15, mix(vec3(0.12, 0.1, 0.08), rb * 0.4, 0.4), clamp(0.25 + 0.75 * edge, 0.0, 1.0) * smoothstep(0.25, 0.6, vn(p * 0.07 + 2.0) + 0.3 * edge));
+    wc = mix(wc, film, slick * 0.95); }
   // a boat's wake: a pale V of churned water behind it
   if (uWake.w > 0.0) { vec2 q = p - uWake.xy; float al = -dot(q, uWakeD), ac = abs(dot(q, vec2(-uWakeD.y, uWakeD.x)));
     float v = step(0.0, al) * (1.0 - smoothstep(0.0, uWake.z, al)) * (1.0 - smoothstep(0.5 + al * 0.32, 1.4 + al * 0.36, ac)) * smoothstep(0.42, 0.7, vn(vec2(al * 0.3, ac * 1.2) + t * 0.5));
@@ -162,7 +166,8 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
   for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), dark); w.position.set(2.1, 2.05, s * 1.21); w.rotation.y = s > 0 ? 0 : Math.PI; cab.add(w); }
   const fw = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.6), dark); fw.position.set(3.61, 2.05, 0); fw.rotation.y = Math.PI / 2; cab.add(fw);
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), grey); mast.position.set(2.0, 4.3, 0); cab.add(mast);
-  const yard = new THREE.Mesh(boxGeo(V(1.95, 5.2, -0.8), V(2.05, 5.28, 0.8)), grey); cab.add(yard);
+  // no yard across the mast (Contact review 2: mast and yard read as a cross over "neither man was ever found"); a small ensign on a halyard
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), lam("blPBflag", () => ({ color: "#2a3a6a", side: THREE.DoubleSide }))); flag.position.set(1.62, 5.5, 0); cab.add(flag);
   for (const s of [-1, 1]) { const n = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: numTex(), transparent: true, depthWrite: false })); n.position.set(4.6, 0.75, s * 1.92 * (1 - 0.12)); n.rotation.y = s > 0 ? -0.18 : Math.PI + 0.18; n.layers.set(NOINK); g.add(n); }
   // a coil of line and a life ring aft
   const lr = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.09, 10, 24), lam("blLifeR", () => ({ color: "#f0ece2" }))); lr.position.set(1.4, 1.5, -1.25); // hung on the wheelhouse side cab.add(lr);
@@ -170,12 +175,14 @@ export const patrolBoat = () => { const g = hull(14, 3.8, 1.9, "#8a9096", "#5c62
 /** the lost depth charge: a heavy dark drum with domed ends, a yellow band (live), lifting lugs and its arming pistol; and the
  *  burst of sand it throws up where it lands (child "puff": scaled 0..1 by the story) */
 export const looseCharge = () => { const g = new THREE.Group(), body = lam("blCharge", () => ({ color: "#3a4038" })), dk = lam("blCarDk", () => ({ color: "#5a6068" }));
-  const cy = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.95, 20), body); cy.rotation.z = Math.PI / 2; g.add(cy);
-  for (const s2 of [-1, 1]) { const dm = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), body); dm.rotation.z = -s2 * Math.PI / 2; dm.scale.set(1, 0.28, 1); dm.position.x = s2 * 0.475; g.add(dm);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 6, 22), dk); rim.rotation.y = Math.PI / 2; rim.position.x = s2 * 0.47; g.add(rim); }
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.345, 0.345, 0.12, 20), lam("blChargeY", () => ({ color: "#e8c020" }))); band.rotation.z = Math.PI / 2; band.position.x = 0.22; g.add(band);
-  for (const dx of [-0.2, 0.2]) { const lug = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 6, 12), dk); lug.position.set(dx, 0.36, 0); g.add(lug); }
-  const pis = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 12), dk); pis.rotation.z = Math.PI / 2; pis.position.x = 0.58; g.add(pis);
+  // (Contact review 2: a drum with lugs read as a paint tin) an aerial depth bomb: a fat body with a round nose, a tapered tail
+  // with four fins in a box ring, a yellow nose band; nose toward +x
+  const cy = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.8, 20), body); cy.rotation.z = Math.PI / 2; g.add(cy);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), body); nose.rotation.z = -Math.PI / 2; nose.scale.set(1, 0.75, 1); nose.position.x = 0.4; g.add(nose);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.1, 0.6, 20), body); cone.rotation.z = Math.PI / 2; cone.position.x = -0.7; g.add(cone);
+  for (let k = 0; k < 4; k++) { const fin = new THREE.Mesh(boxGeo(V(-1.25, -0.012, 0), V(-0.75, 0.012, 0.42)), dk); fin.rotation.x = k * Math.PI / 2 + Math.PI / 4; g.add(fin); }
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 4, 1, true), dk); ring.rotation.z = Math.PI / 2; ring.rotation.x = Math.PI / 4; ring.position.x = -1.05; (ring.material as THREE.Material).side = THREE.DoubleSide; g.add(ring);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.345, 0.345, 0.12, 20), lam("blChargeY", () => ({ color: "#e8c020" }))); band.rotation.z = Math.PI / 2; band.position.x = 0.3; g.add(band);
   g.traverse((c) => { (c as THREE.Mesh).castShadow = true; });
   const puff = new THREE.Group(); puff.name = "puff"; const sm = new THREE.MeshLambertMaterial({ color: "#e6d6b0", transparent: true, opacity: 0.55, depthWrite: false });
   for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2, r = 0.5 + 0.35 * rr(k); const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.16 + 0.1 * rr(k + 3), 10, 8), sm); b2.position.set(Math.cos(a) * r, 0.1 + 0.35 * rr(k + 7), Math.sin(a) * r); puff.add(b2); }
