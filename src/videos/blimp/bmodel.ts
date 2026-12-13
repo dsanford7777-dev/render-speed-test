@@ -199,12 +199,10 @@ export class Blimp {
         const pk = add(rb(0.5, 0.4, 0.36, 0.11), cm, I); pk.position.set(x, 1.24, -hw + 0.25);
         const st = add(boxGeo(V(-0.025, -0.2, -0.004), V(0.025, 0.2, 0.004)), strap, I); st.position.set(x - 0.12, 1.24, -hw + 0.435);
         const st2 = st.clone(); st2.position.x = x + 0.12; I.add(st2);
-        const hz = add(boxGeo(V(-0.25, -0.018, -0.004), V(0.25, 0.018, 0.004)), strap, I); hz.position.set(x, 1.3, -hw + 0.437);
         const rc = add(new THREE.TorusGeometry(0.045, 0.012, 6, 14), chrome, I); rc.position.set(x + 0.12, 1.16, -hw + 0.445);
         for (const dx of [-0.14, 0.14]) { const leg = add(boxGeo(V(-0.035, -0.32, -0.006), V(0.035, 0, 0.006)), strap, I); leg.position.set(x + dx, 1.05, -hw + 0.43); leg.rotation.z = dx * 0.6;
           const bk = add(boxGeo(V(-0.04, -0.03, -0.01), V(0.04, 0.03, 0.01)), chrome, I); bk.position.set(x + dx * 1.15, 0.77, -hw + 0.44); } }
-      // a restraining strap across the front of the packs
-      add(boxGeo(V(-3.0, 1.12, -hw + 0.43), V(-1.1, 1.16, -hw + 0.45)), dk, I); }
+      }
     // the life raft: a yellow rubber raft folded into a fat rounded bundle on the floor aft, two wooden paddles and a CO2 bottle
     // strapped on top of it
     { const rm = lam("blRaftM", () => ({ color: "#f0b81e" })), wood = lam("blPaddle", () => ({ color: "#b07a44" })), st = lam("blStrap", () => ({ color: "#5a4a2a" }));
