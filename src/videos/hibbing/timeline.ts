@@ -5,7 +5,7 @@ export const FPS = 30;
 /** one narration line per segment: `say` is what the voice reads, `show` is the caption text (numbers as digits) */
 export type Segment = { say: string; show: string };
 export const SEGMENTS: Segment[] = [
-  { say: "In Minnesota, a mining company told a whole town it could stay. Six years later, that town was rolling down the road.", show: "In Minnesota, a mining company told a whole town it could stay. Six years later, that town was rolling down the road." },
+  { say: "In Minnesota, a mining company told a whole town it could stay. A few years later, that town was rolling down the road.", show: "In Minnesota, a mining company told a whole town it could stay. A few years later, that town was rolling down the road." },
   { say: "Hibbing sat on iron ore, and by the nineteen-tens the Oliver Iron Mining Company's open pit surrounded it on three sides.", show: "Hibbing sat on iron ore, and by the 1910s the Oliver Iron Mining Company's open pit surrounded it on three sides." },
   { say: "In nineteen twelve, the company said it had no plans to move the town.", show: "In 1912, the company said it had no plans to move the town." },
   { say: "In nineteen eighteen, it changed its mind. The north end of Hibbing had to go.", show: "In 1918, it changed its mind. The north end of Hibbing had to go." },
@@ -18,7 +18,7 @@ export const SEGMENTS: Segment[] = [
   { say: "Today the old streets are part of the Hull-Rust mine, a pit people call the Grand Canyon of the North.", show: "Today the old streets are part of the Hull-Rust mine, a pit people call the Grand Canyon of the North." },
   { say: "You can stand at the edge and look down at where Hibbing used to be. Would you have moved?", show: "You can stand at the edge and look down at where Hibbing used to be. Would you have moved?" },
 ];
-// Word count (say): 226
+// Word count (say): 227
 
 const WPS = 3.4, PAUSE = 0.3;
 const spoken = (s: string) => s.split(/[\s-]+/).filter(Boolean).length;
