@@ -2,22 +2,22 @@
   "channel": "ai",
   "channelId": "UCx1xmhy5MastJ1ug1-KqygA",
   "paidPromotion": true,
-  "release": "FullGrok-20261213-0336",
-  "title": "Grok Had 10 Years of Data. It Put Two 8-4 Teams in the Playoff. #ai #shorts",
-  "description": "We gave Grok 4.7 this college football season game by game, every team's stats, 10 past seasons and the award winners, with no rankings, and asked for the 12-team playoff. Its first try broke the rules of the job (Miami both in and left out). This is its second.\n\nGrok's bracket: Georgia, Utah, Wake Forest, Indiana, Texas Tech, Miami, Notre Dame, Ohio State, Clemson, Louisiana, Army, SMU.\n- Ohio State and Clemson, both 8-4, for their \"historical success\".\n- Army at 6-5.\n- It called Texas Tech a Big 12 champ; Utah won that title game 34-33. It called Miami an ACC champ; Wake Forest won that one.\n- It said the awards lifted Texas to a higher seed. Texas is not in its bracket.\n- Its own note: it did not follow the real automatic-bid rules.\nIts third try was different again: 11 of the committee's 12.\n\nThe full episode, with all four AIs: https://youtu.be/XY5u8OnoUG0\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real bracket was set by the selection committee; it is shown for comparison only and the AIs never saw it.\n- Three tries per model is a small sample, and answers change from try to try.\n- An answer did not count if it broke the job's own rules (for example, the same team both in the bracket and in the \"first four out\").\n- No polls, rankings or committee lists were given to the AIs.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Games and game results from ESPN, team stats from cfbstats.com checked against ESPN, the 10 past seasons from ESPN checked against Wikipedia, awards from each award's own announcement.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #cfp #grok #shorts",
+  "release": "FullGpt-20261213-0336",
+  "title": "With Just Results, GPT Built the Playoff 3 for 3. With All the Data, 0 for 3. #ai #shorts",
+  "description": "With only this season's results, GPT-6.1 Terra built a usable 12-team playoff bracket three times out of three. Then we gave it everything: every game quarter by quarter, every team's stats, 10 past seasons and the award winners. No rankings.\n\n0 for 3. Every try put a team in its playoff and then listed the same team as left out. Try 1 did it twice: Texas Tech and Iowa.\n- It said Texas Tech had nine wins (it had 11) and losses to Utah and to Texas Tech. Texas Tech lost to Cincinnati and Utah.\n- It called Oregon State's season an \"excellent 11-2\". Oregon State went 7-5.\n\nThe full episode, with all four AIs: https://youtu.be/XY5u8OnoUG0\n\nThe fine print:\n- This is not a prediction, and we are not saying the AIs are right. The real bracket was set by the selection committee; it is shown for comparison only and the AIs never saw it.\n- Three tries per model is a small sample, and answers change from try to try.\n- An answer did not count if it broke the job's own rules (for example, the same team both in the bracket and in the \"first four out\").\n- No polls, rankings or committee lists were given to the AIs.\n- Claude ran as its smallest model, Haiku 5.5. The others: GPT-6.1 Terra, Grok 4.7, Gemini 4 Hydrogen.\n- Games and game results from ESPN, team stats from cfbstats.com checked against ESPN, the 10 past seasons from ESPN checked against Wikipedia, awards from each award's own announcement.\n\nThe scenes are an animation of the answers.\n\n#ai #collegefootball #cfp #chatgpt #shorts",
   "tags": [
     "ai",
     "shorts",
-    "grok",
+    "chatgpt",
+    "gpt",
     "college football playoff",
     "cfp bracket",
     "college football",
-    "ohio state",
-    "clemson",
-    "army football",
+    "texas tech",
+    "oregon state",
     "ai experiment",
     "ai runs everything"
   ],
-  "publishAt": "2026-12-15T16:00:00-06:00",
-  "comment": "Who did it leave out that you'd put in?"
+  "publishAt": "2026-12-15T19:00:00-06:00",
+  "comment": "Which AI would you trust with your bracket?"
 }
