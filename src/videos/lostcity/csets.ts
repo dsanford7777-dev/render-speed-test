@@ -110,7 +110,7 @@ vec2 grad(vec2 p, float t, float px){
   float su = atan(R.x, R.z) / 6.2831853 * 4.0;
   // the mirror shows only the sky above the painted far ranges (Lake Mead review 3: the cylinder's ranges, mirrored from its own
   // centre and not from the camera, floated on open water as purple blobs with nothing above them) ...
-  vec3 skyC = texture2D(uSky, vec2(su, max(sv, 0.25)), 7.0).rgb; // (Lake Mead review 4: mirrored clouds read as pale ovals floating on the water) a very soft mirror: the sky's gradient only // a soft mirror: a sharp one showed the clouds in blocky stripes
+  vec3 skyC = textureLod(uSky, vec2(su, max(sv, 0.25)), 7.0).rgb; /* (Lost City review 1: the atan seam's derivative picked a sharp mip along R.x = 0, a dark crack line down the middle of the water) an explicit level */ // (Lake Mead review 4: mirrored clouds read as pale ovals floating on the water) a very soft mirror: the sky's gradient only // a soft mirror: a sharp one showed the clouds in blocky stripes
   // ... and the real banks and hills: the reflected ray is marched over the ground (the same lakeY), so the sand bank above the
   // water is mirrored under it in its own colour, hazing with distance like the bank itself (Lake Mead review 3: the water
   // mirrored the far ranges but not the orange bank in front of them)
@@ -232,18 +232,18 @@ const stoneG = (l: number, h: number, t: number, k: number) => { const g = new T
  *  a low earth mound of fallen stuff along its foot (Lost City review 1: box slabs read as crates, a lattice or a trellis) */
 export const stoneWall = (b: Batch, mats: THREE.Material[], mound: THREE.Material, ax: number, az: number, bx: number, bz: number, gy: (x: number, z: number) => number, h: number, t: number, k: number, broken = true) => {
   const L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, ang = Math.atan2(bz - az, bx - ax), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -ang, 0));
-  const CH = 0.2, nc = Math.max(1, Math.round(h / CH));
+  const CH = 0.15, nc = Math.max(1, Math.round(h / CH));
   for (let c = 0; c < nc; c++) { let s0 = (c % 2) * 0.17 - 0.1; let j = 0;
     // how far along the wall this course still stands (the top courses broken back)
     const keep0 = broken && c >= nc - 2 ? 0.25 * rr(k * 3.7 + c) : 0, keep1 = broken && c >= nc - 2 ? 1 - 0.3 * rr(k * 5.9 + c) : 1;
-    while (s0 < L + 0.1) { const sl = 0.26 + 0.18 * rr(k * 13.1 + c * 7 + j); const u = (s0 + sl / 2) / L; j++;
+    while (s0 < L + 0.1) { const sl = 0.2 + 0.16 * rr(k * 13.1 + c * 7 + j); const u = (s0 + sl / 2) / L; j++;
       if (u < keep0 || u > keep1 || (broken && c === nc - 1 && rr(k * 2.3 + c * 11 + j) < 0.35)) { s0 += sl + 0.02; continue; }
       const x = ax + ux * (s0 + sl / 2) + (rr(k + j * 3.3 + c) - 0.5) * 0.04 * uz, z = az + uz * (s0 + sl / 2) - (rr(k + j * 3.3 + c) - 0.5) * 0.04 * ux, sh = CH * (0.85 + 0.3 * rr(k * 7 + j + c * 5));
       const y = gy(x, z) - 0.05 + c * CH + sh / 2;
       b.add(stoneG(sl + 0.04, sh, t * (0.85 + 0.2 * rr(k * 9 + j * 2 + c)), k * 31 + j * 7 + c), mats[Math.floor(rr(k * 17.3 + j * 5.1 + c * 2.7) * mats.length)], new THREE.Matrix4().compose(V(x, y, z), q, V(1, 1, 1)));
       s0 += sl + 0.015; } }
   if (broken) { // the mound of fallen stone and melted mud along the foot, on both sides
-    const g = new THREE.SphereGeometry(0.5, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(L + 0.5, 0.42 + 0.3 * h, t + 1.0); const p = g.attributes.position as THREE.BufferAttribute;
+    const g = new THREE.SphereGeometry(0.5, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(L + 0.3, 0.22 + 0.18 * h, t + 0.6); const p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setY(i, y * (0.8 + 0.4 * (ph(x * 2, 0, z * 2, k) + 0.5))); } g.computeVertexNormals();
     const x = (ax + bx) / 2, z = (az + bz) / 2; b.add(g, mound, new THREE.Matrix4().compose(V(x, gy(x, z) - 0.08, z), q, V(1, 1, 1)));
     for (let r = 0; r < 4; r++) { const u = rr(k * 4.1 + r), sd = (rr(k * 6.6 + r) < 0.5 ? -1 : 1) * (t * 0.5 + 0.25 + 0.5 * rr(k * 8.8 + r)), w = 0.16 + 0.16 * rr(k + r * 5);
@@ -254,11 +254,8 @@ export const stoneMats = () => [M("lcStone1", "#a89074", { flatShading: true }),
 const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
   plans.forEach((P, pi) => { walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < 0.16) return;
-      const h = 0.4 + 0.7 * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true); });
-    // a few rooms heaped with rubble
-    for (let i = 0; i < P.nx; i++) for (let k = 0; k < P.nz; k++) { if (!has(P, i, k) || rr(i * 7.1 + k * 3.3 + pi) > 0.22) continue; const [x, z] = cellAt(P, i, k);
-      const g = new THREE.SphereGeometry(0.5, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(P.cell * 0.8, 0.6, P.cell * 0.7); b.add(g, mound, new THREE.Matrix4().makeTranslation(x, gy(x, z) - 0.05, z));
-      for (let r = 0; r < 5; r++) { const w = 0.14 + 0.12 * rr(i + k * 3 + r); const x2 = x + (rr(r * 3 + i) - 0.5) * P.cell * 0.6, z2 = z + (rr(r * 5 + k) - 0.5) * P.cell * 0.6; b.add(stoneG(w * 1.5, w * 0.8, w, i * 9 + k + r), ms[r % 4], new THREE.Matrix4().makeTranslation(x2, gy(x2, z2) + 0.12, z2)); } } });
+      const h = 0.5 + 0.8 * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true); });
+  });
   b.build(G); shadowAll(G); };
 
 /** a roof hatch: a coping of four peeled logs round a 0.75 m opening, the opening's walls stepping down in darkening browns */
@@ -373,6 +370,9 @@ const grip = () => { const g = new THREE.Group(); const m = new THREE.Mesh(new T
 /** a pencil (yellow, a dark point) */
 const pencil = () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.15, 6), M("lcPencil", "#e8b830")); g.add(m);
   const tip = new THREE.Mesh(new THREE.ConeGeometry(0.006, 0.02, 6), M("lcPencilT", "#3a2a20")); tip.position.y = -0.085; tip.rotation.x = Math.PI; g.add(tip); return g; };
+/** a low heap of loose dug earth where a spade is driven in */
+const heap = () => { const g = new THREE.IcosahedronGeometry(0.3, 2); const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.22 * ph(x * 6, y * 6, z * 6, 5); p.setXYZ(i, x * n * 1.1, Math.max(-0.02, y) * n * 0.5, z * n); } g.computeVertexNormals();
+  const o = new THREE.Group(); const b = new Batch(); b.add(g, M("lcSoil2", "#86684a", { flatShading: true })); lumps(b, [M("lcSoil", "#9a7a58", { flatShading: true })], 5, 0.25, 0.25, 0.02, 21, 0.05); b.build(o); shadowAll(o); return o; };
 /** a rough building stone, carried in two hands */
 const stone = () => { const b = new Batch(), g = new THREE.Group(); b.add(stoneG(0.36, 0.2, 0.26, 77), M("lcStone3", "#b49c7c", { flatShading: true })); b.build(g); shadowAll(g); return g; };
 /** a wall being built about AD 1100: three courses of stone laid in mud, the top one half laid, a mud pot beside it */
@@ -388,7 +388,7 @@ const tent = () => { const g = new THREE.Group(), cm = M("lcCanvas", "#e8e2d2", 
   const sh = new THREE.Shape(); sh.moveTo(-1.6, 0); sh.lineTo(-1.6, 1.1); sh.lineTo(0, 2.3); sh.lineTo(1.6, 1.1); sh.lineTo(1.6, 0); sh.closePath();
   const e = new THREE.ExtrudeGeometry(sh, { depth: 3.6, bevelEnabled: false }); e.translate(0, 0, -1.8); g.add(new THREE.Mesh(e, cm));
   const door = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), M("lcTentD", "#8a7a5a")); door.position.set(0, 0.7, 1.81); g.add(door); shadowAll(g); return g; };
-const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall };
+const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall, heap };
 export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); constructor(private G: THREE.Group) {}
   begin() { for (const l of this.pool.values()) l.forEach((o) => (o.visible = false)); }
   use(kind: PropKind, i: number) { let l = this.pool.get(kind); if (!l) this.pool.set(kind, (l = [])); while (l.length <= i) { const o = MAKERS[kind](); o.visible = false; this.G.add(o); l.push(o); } l[i].visible = true; return l[i]; } }
@@ -397,11 +397,11 @@ export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); const
 /** the museum on its hilltop pad in Overton: a long adobe building with a flat roof and log ends, a deep porch at its door
  *  facing -x (down toward the valley), the sign board over the porch; the rebuilt pueblo and the pit house beside it. `build`
  *  is the half-built state (walls a few courses up, no roof, stacks of bricks) */
-const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = M("lcMusW", "#c8986a", { flatShading: true }), wm2 = M("lcMusW2", "#bb8c60", { flatShading: true }), log = M("lcViga", "#6e4e30"), dark = M("lcWin", "#2c2a2a"), trim = M("lcTrim", "#5a3a24");
-  const gy = (x: number, z: number) => lakeY(x, z), x0 = MUS.x - 5, x1 = MUS.x + 5, z0 = MUS.z - 13, z1 = MUS.z + 13, H = done ? 4.6 : 1.6;
-  const top = (k: number) => done ? 0 : 0.5 * rr(k);
+const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = done ? M("lcMusW", "#c8986a", { flatShading: true }) : adobeBrickM(), wm2 = done ? M("lcMusW2", "#bb8c60", { flatShading: true }) : adobeBrickM(), log = M("lcViga", "#6e4e30"), dark = M("lcWin", "#2c2a2a"), trim = M("lcTrim", "#5a3a24");
+  const gy = (x: number, z: number) => lakeY(x, z), x0 = MUS.x - 5, x1 = MUS.x + 5, z0 = MUS.z - 13, z1 = MUS.z + 13, H = done ? 4.6 : 1.25;
+  const top = (k: number) => 0 * k;
   // four walls (the front, facing -x, has the door's gap)
-  const seg = (ax: number, az: number, bx: number, bz: number, k: number) => wallSeg(b, rr(k) > 0.5 ? wm : wm2, ax, az, bx, bz, gy, H - top(k), 0.6, k, !done);
+  const seg = (ax: number, az: number, bx: number, bz: number, k: number) => wallSeg(b, rr(k) > 0.5 ? wm : wm2, ax, az, bx, bz, gy, H - top(k), 0.6, k, false);
   seg(x0, z0, x0, MUS.z - 1.2, 1); seg(x0, MUS.z + 1.2, x0, z1, 2); seg(x1, z0, x1, z1, 3); seg(x0, z0, x1, z0, 4); seg(x0, z1, x1, z1, 5);
   if (done) {
     // over the door: the wall above the opening, the roof, the parapet, the log ends
@@ -427,10 +427,20 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
   }
   b.build(G);
   // the sign: a painted board on two posts in the yard beside the path to the door, low enough for a hand on it
-  if (done) { const sx = SIGN[0], sz = SIGN[1], g0 = gy(sx, sz), face = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.84), new THREE.MeshLambertMaterial({ map: museumSignTex() })); face.rotation.y = -Math.PI / 2; face.position.set(sx - 0.05, g0 + 1.32, sz); G.add(face);
+  if (done) { const sx = SIGN[0], sz = SIGN[1], g0 = gy(sx, sz), face = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.84), new THREE.MeshLambertMaterial({ map: museumSignTex(), emissive: "#ffffff", emissiveIntensity: 0.55, emissiveMap: museumSignTex() })); face.rotation.y = -Math.PI / 2; face.position.set(sx - 0.05, g0 + 1.32, sz); G.add(face);
     const bd = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.96, 2.56), M("lcSignBd", "#4a3020")); bd.position.set(sx, g0 + 1.32, sz); G.add(bd);
     for (const d of [-1.15, 1.15]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 1.9, 7), log); p.position.set(sx + 0.06, g0 + 0.9, sz + d); G.add(p); } }
   shadowAll(G); };
+/** the half-built museum's walls: sun-dried adobe bricks in courses (a world-space brick pattern, so every wall shows the same
+ *  brick size), mud joints */
+let adobeBrickC: THREE.Material | null = null;
+/** memoised: triplanar() chains onBeforeCompile, so applying it twice to the cached material redefined vTpP/vTpN and the shader
+ *  failed (the half-built museum's walls drew nothing but their shadows) */
+const adobeBrickM = () => adobeBrickC ?? (adobeBrickC = adobeBrickM0());
+const adobeBrickM0 = () => { const m = lam("lcAdobeBrick", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const g = cv.getContext("2d")!; g.fillStyle = "#7e5c40"; g.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 7; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 3, y = r * (256 / 7) + 3; g.fillStyle = `rgb(${196 + ((r * 7 + c * 13) % 5) * 5},${150 + ((r * 3 + c * 7) % 5) * 4},${108 + ((r + c) % 3) * 5})`; g.fillRect(x, y, 122, 256 / 7 - 6); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() }));
+  return triplanar(m as THREE.MeshLambertMaterial, 0.84, "lcAdobeBrickTp"); };
 /** the rebuilt pueblo (a two-storey block of rooms, a ladder) and the pit house (an earth mound, a hatch, ladder poles) */
 const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]); const m = new THREE.Mesh(new THREE.SphereGeometry(4.2, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.32, 1), M("lcPit", "#a88262", { flatShading: true }));
   m.position.set(PIT[0], gy - 0.1, PIT[1]); G.add(m);
@@ -459,10 +469,10 @@ export function buildValley(): Valley {
   { const bl: Fol = [], rl: Fol = [];
     for (let i = 0; i < 3200; i++) { const x = -1400 + rr(i * 3.1) * 2800, z = -1200 + rr(i * 7.3 + 1) * 3200, y = lakeY(x, z);
       const e = 2, s = Math.hypot(lakeY(x + e, z) - lakeY(x - e, z), lakeY(x, z + e) - lakeY(x, z - e)) / (2 * e);
-      if (y < -57 || s > 0.5 || clearOf(x, z)) continue;
+      if (y < -57 || s > 0.5 || clearOf(x, z) || (y < -26.7 && Math.hypot(x - LC.x, z - LC.z) < 260)) continue;
       bl.push({ g: bushGeo(0.6 + 0.5 * rr(i), i, 4), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, 1.2 + rr(i * 2.2), 0.8), tint: 0.85 + 0.2 * rr(i * 5) }); }
     // the terrace: scattered low brush and stones round the houses (never inside them)
-    for (let i = 0; i < 420; i++) { const x = LC.x - 70 + rr(i * 4.7) * 140, z = LC.z - 70 + rr(i * 9.1) * 140, y = lakeY(x, z); if (clearOf(x, z) || y < -57) continue;
+    for (let i = 0; i < 420; i++) { const x = LC.x - 70 + rr(i * 4.7) * 140, z = LC.z - 70 + rr(i * 9.1) * 140, y = lakeY(x, z); if (clearOf(x, z) || y < -26.7) continue;
       if (rr(i * 2.2) < 0.55) { const sc = 0.6 + 0.6 * rr(i * 3.2); bl.push({ g: bushGeo(0.7, i + 900, 5), m: M4(x, y - 0.1, z, rr(i * 1.7) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
       else { const s = 0.2 + 0.4 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); } }
     for (let i = 0; i < 160; i++) { const x = MUS.x - 90 + rr(i * 2.9) * 180, z = MUS.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (Math.hypot(x - MUS.x, z - MUS.z) < 50) continue;

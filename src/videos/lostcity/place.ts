@@ -94,7 +94,7 @@ export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4,
 /** a cell's centre (world, set-local lake) */
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);
   return [P.cx + lx * c - lz * s, P.cz + lx * s + lz * c]; };
-export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall";
+export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap";
 export const MUS_DOOR: [number, number] = [MUS.x - 6.2, MUS.z];
 export const RE_PUEBLO: Plan = { cx: MUS.x - 4, cz: MUS.z - 21, nx: 3, nz: 2, cell: 2.5, ry: 0, skip: new Set(), two: new Set(["2,0", "2,1"]) };
 export const PIT: [number, number] = [MUS.x + 5, MUS.z - 31];

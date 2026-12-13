@@ -66,14 +66,15 @@ const OUT: Record<string, Who> = {
   arch: who({ jacket: "#c0a878", pants: "#4a5038", boots: "#2a2018", hat: "broad", cap: "#8a7a5a", buttons: "#c0a878", skin: "#eccaa8", shirt: "#c0a878", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
   // the Ancestral Puebloan people who built and lived in it (about AD 1100): plain woven cotton and hide, black hair; drawn
   // as ordinary people at work, never as a costume
-  pw: who({ jacket: "#e0d2b0", pants: "#8a6a48", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.22, browY: 15, buttons: "#e0d2b0", skin: "#a8724e", shirt: "#e0d2b0", noseOut: true }, 910, "pw"),
-  pm: who({ jacket: "#b88a5e", pants: "#6a5038", boots: "#5a4028", hat: "hair", hair: "#1a1612", noParting: true, hairTop: 0.15, browY: 15, buttons: "#b88a5e", skin: "#9a6644", shirt: "#b88a5e", noseOut: true }, 911, "pm"),
-  pk: who({ jacket: "#e8dcc0", pants: "#9a7a58", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8dcc0", skin: "#a8724e", build: "kid", noseOut: true }, 912, "pk"),
-  pe: who({ jacket: "#c8b490", pants: "#5a4430", boots: "#5a4028", hat: "hair", hair: "#2a2420", noParting: true, hairTop: 0.15, browY: 15, buttons: "#c8b490", skin: "#966444", shirt: "#c8b490", noseOut: true }, 913, "pe"),
+  pw: who({ jacket: "#e0d2b0", pants: "#8a6a48", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.22, browY: 15, buttons: "#e0d2b0", skin: "#a8724e", noseOut: true, chest: " ", chestBig: true, sash: "#8a4a2e" }, 910, "pw"),
+  pm: who({ jacket: "#b88a5e", pants: "#6a5038", boots: "#5a4028", hat: "hair", hair: "#1a1612", noParting: true, hairTop: 0.15, browY: 15, buttons: "#b88a5e", skin: "#9a6644", noseOut: true, chest: " ", chestBig: true, sash: "#7a3a24" }, 911, "pm"),
+  pk: who({ jacket: "#e8dcc0", pants: "#9a7a58", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.15, browY: 15, buttons: "#e8dcc0", skin: "#a8724e", build: "kid", noseOut: true, chest: " ", chestBig: true }, 912, "pk"),
+  pe: who({ jacket: "#c8b490", pants: "#5a4430", boots: "#5a4028", hat: "hair", hair: "#2a2420", noParting: true, hairTop: 0.15, browY: 15, buttons: "#c8b490", skin: "#966444", noseOut: true, chest: " ", chestBig: true, sash: "#7a3a24" }, 913, "pe"),
   man: who({ jacket: "#5a5a5a", pants: "#3a3640", boots: "#4a3020", hat: "hair", hair: "#3a2a20", buttons: "#5a5a5a", skin: "#f0d2b0" }, 999, "man"),
 };
 // nobody carries the "nervous" sweat drop; brows sit under every cap
-for (const w of Object.values(OUT)) { w.o.noDrop = true; if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
+for (const w of Object.values(OUT)) { w.o.noDrop = true; w.o.browLevel = true; // (Lost City review 1: V brows read angry or sullen) friendly level brows on everyone
+  if (w.o.hat === "cap" || w.o.hat === "visor") w.o.browLow = true; }
 
 /** how far below a standing figure a kneeling one carries its head (metres) */
 export const KNEEL_DROP = 0.4;
@@ -152,7 +153,9 @@ export class LcWorld {
       o.position.set(...pr.p); o.scale.setScalar(pr.s ?? 1);
       if (pr.col) ((o.children[0] as THREE.Mesh).material as THREE.MeshLambertMaterial).color.set(pr.col);
       // a prop laid along a line (a shovel from its blade to its grip): its +y turned onto the line, then spun about it
-      if (pr.to) { const d = V(pr.to[0] - pr.p[0], pr.to[1] - pr.p[1], pr.to[2] - pr.p[2]).normalize(); o.quaternion.setFromUnitVectors(this.up, d); o.rotateY(pr.r?.[1] ?? 0); }
+      if (pr.to) { const d = V(pr.to[0] - pr.p[0], pr.to[1] - pr.p[1], pr.to[2] - pr.p[2]).normalize(); o.quaternion.setFromUnitVectors(this.up, d); o.rotateY(pr.r?.[1] ?? 0);
+        // a shovel's blade turned flat to the lens (edge-on it read as a spear point)
+        if (pr.face) { const lc = cam.position.clone().sub(o.position).applyQuaternion(o.quaternion.clone().invert()); o.rotateY(Math.atan2(lc.x, lc.z)); } }
       else o.rotation.set(pr.r?.[0] ?? 0, pr.r?.[1] ?? 0, pr.r?.[2] ?? 0, "YXZ"); }
     this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; if (r) { const [x, z, sc2] = r, gy = set === "dam" ? damY(x - SET.dam[0], z) : lakeY(x, z); m.position.set(x, gy - sc2 * 0.22, z); m.scale.setScalar(sc2); m.rotation.set(0, i * 1.7, 0); } });
     // ---- cast ----

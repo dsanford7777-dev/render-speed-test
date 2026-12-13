@@ -62,7 +62,7 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   heading?: number;
   sling?: string; bandage?: "l" | "r";
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean }; ride?: Ride };
-export type Prop = { k: PropKind; p: V3; r?: V3; to?: V3; s?: number; col?: string };
+export type Prop = { k: PropKind; p: V3; r?: V3; to?: V3; s?: number; col?: string; /** a prop laid along a line turns its flat face to the camera */ face?: boolean };
 export type St3 = {
   light: "day" | "old" | "late" | "dam";
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; shadowR?: number; key?: V3;
@@ -140,8 +140,8 @@ const writing = (who: string, p: V3, c: Shot, y: number, out = 0.26): { props: P
  *  waist (never across the face), a clod of dirt heaped at the blade (Lost City review 1: a spade held upright like a cane, its
  *  handle in his eye) */
 const dig = (p: V3, c: Shot, side = 1, lift = 0): { props: Prop[]; hands: V3[] } => { const a = axes(p, c);
-  const B = add(p, a.rx * 0.62 * side + a.tx * 0.55, -0.08 + lift, a.rz * 0.62 * side + a.tz * 0.55), T = add(p, -a.rx * 0.12 * side + a.tx * 0.2, 1.02 + lift * 0.5, -a.rz * 0.12 * side + a.tz * 0.2);
-  const at = (u: number): V3 => L3(B, T, u); return { props: [{ k: "shovel", p: B, to: T }, { k: "stone", p: add(B, a.tx * 0.12, 0.02 - lift, a.tz * 0.12), s: 1.4 }], hands: [at(0.55), at(0.9)] }; };
+  const B = add(p, a.rx * 0.62 * side + a.tx * 0.55, -0.04 + lift, a.rz * 0.62 * side + a.tz * 0.55), T = add(p, -a.rx * 0.12 * side + a.tx * 0.2, 1.0 + lift * 0.1, -a.rz * 0.12 * side + a.tz * 0.2);
+  const at = (u: number): V3 => L3(B, T, u); return { props: [{ k: "shovel", p: B, to: T, face: true }, ...(lift < 0.2 ? [{ k: "heap" as PropKind, p: add(B, a.tx * 0.04, -0.12, a.tz * 0.04), s: 0.9 }] : [])], hands: [at(0.55), at(0.9)] }; };
 /** a pot held in both hands at the waist, its rim up */
 const holdPot = (who: string, p: V3, c: Shot, y = 0.9): { props: Prop[]; hands: V3[] } => { const a = axes(p, c), m = add(p, a.tx * 0.26, y, a.tz * 0.26);
   const hands = [add(m, a.rx * 0.19, 0, a.rz * 0.19), add(m, -a.rx * 0.19, 0, -a.rz * 0.19)];
@@ -154,8 +154,12 @@ const carryStone = (who: string, p: V3, c: Shot, y = 0.95): { props: Prop[]; han
 // ---------------- places ----------------
 const SEEP0 = -27.24, SEEP1 = -27.02;
 // the Perkins brothers, 1924: on the terrace among the low broken walls; Fay half a step behind John so their brims have a gap
-const JOHN: V3 = room(1, 2, -0.4, -0.5), FAY: V3 = room(1, 2, 0.45, 0.4);
+const JOHN: V3 = room(1, 2, -0.4, -0.6), FAY: V3 = room(1, 2, 0.45, 0.65);
 const HARR: V3 = room(2, 5), GOV: V3 = room(2, 5, -0.35, -1.15);
+// on the open terrace just outside the big house (no wall between them and the lens, the ruins behind): the brothers west of it, the
+// governor and Harrington east of it
+const JOHN2: V3 = room(-1.3, 3, 0, -0.55), FAY2: V3 = room(-1.3, 3, 0.35, 0.6);
+const HARR2: V3 = room(10.4, 4, 0, 0.6), GOV2: V3 = room(10.4, 4, 0.3, -0.6);
 // the museum's yard
 const MDOOR: V3 = gL(MUS_DOOR[0] - 3.6, MUS_DOOR[1] - 0.8);
 /** the wall-building spot about AD 1100 (outside the big house's west rooms, where a new room is going up) */
@@ -163,13 +167,13 @@ const NEW: V3 = gL(BIG.cx + 17.5, BIG.cz + 3);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // An ancient city in the...: the ruins of the big house close and high, three CCC men digging in its rooms, the tents behind
-  hookA: (s, f) => { const p1 = room(4, 6, 0, -0.3), p2 = room(5, 7, 0.3, 0.4), p3 = room(3, 7, -0.2, 0.7), m = cen(p1, p2, p3), c = mv(s, f, orb(m, 112, 30, 15, 50, 0.8), orb(m, 104, 29, 14, 50, 0.8));
+  hookA: (s, f) => { const p1 = room(4, 6, 0, -0.3), p2 = room(5, 7, 0.3, 0.4), p3 = room(3, 7, -0.2, 0.7), m = cen(p1, p2, p3), c = mv(s, f, orb(m, 112, 28, 14, 50, 0.8), orb(m, 104, 27, 13.2, 50, 0.8));
     const d1 = dig(p1, c, 1), d2 = dig(p2, c, -1), d3 = dig(p3, c, 1);
     return { light: "day", level: SEEP0 + 0.04, water: "flood", rip: 2, dof: 0.1, focus: head(p1), camp: true, cam: c, props: [...d1.props, ...d2.props, ...d3.props],
       people: [P("ccc1", p1, "set", 0, { hw: d1.hands }), P("ccc2", p2, "set", 0, { hw: d2.hands }), P("ccc4", p3, "set", 0, { hw: d3.hands })], subjects: [["the crew", head(p1), 0.4]] }; },
   // ...Nevada desert was about to go underwater: low at the west wall, the muddy water sliding in round the stones
   hookB: (s, f) => { const u = u01(s, f), t = room(0, 6, -1.3, 0), c = mv(s, f, orb(t, 200, 14, 6.5, 50, 0.3), orb(t, 192, 12, 6.0, 50, 0.3));
-    return { light: "day", level: SEEP0 + 0.1 * u, water: "flood", rip: 2.2, dof: 0, focus: t, cam: c, subjects: [["the wall", add(t, 0, 0.4, 0), 0.5]] }; },
+    return { light: "day", level: -27.1 + 0.12 * u, water: "flood", rip: 2.2, dof: 0, focus: t, cam: c, subjects: [["the wall", add(t, 0, 0.4, 0), 0.5]] }; },
   // ...and a crew was racing the lake: the archaeologist kneeling with his notebook, a CCC man digging beside him, the water close
   hookC: (s, f) => { const pa = room(1, 5, 0.3, 0), pb = room(1, 4, 0.2, 0.3), m = L3(pa, pb, 0.5), c = mv(s, f, orb(m, 42, 26, 6.4, 50, 0.7), orb(m, 34, 25, 6.0, 50, 0.7));
     const d = dig(pa, c, 1, 0.04 * Math.sin(f * 0.4)), w = writing("arch", pb, c, 0.55, 0.32);
@@ -177,24 +181,24 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       people: [P("ccc3", pa, "set", 0, { hw: d.hands }), P("arch", pb, "set", 0, { mode: "kneel", hw: w.hands })], subjects: [["the archaeologist", add(pb, 0, 1.0, 0), 0.3]] }; },
   // In 1924, two brothers from Overton: the brothers on the terrace among the broken walls, John pointing at the wall stub beside him
   y1924: (s, f) => { const m = L3(JOHN, FAY, 0.5), c = mv(s, f, orb(m, 96, 24, 7.4, 46, 0.9), orb(m, 84, 22, 6.8, 46, 0.9)), wp = room(1, 2, -0.2, -1.6);
-    return { light: "day", dof: 0.2, focus: head(m), cam: c, people: [P("john", JOHN, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(wp, 0, 0.55, 0) } }), P("fay", FAY, "smile")], subjects: [["the brothers", head(m), 0.4]] }; },
+    return { light: "day", dof: 0.2, focus: head(m), cam: c, people: [P("john", JOHN, "smile", 0, { side: { phase: 0, mirror: false, stand: true, point: add(wp, 0, 0.55, 0) } }), P("fay", FAY, "smile")], subjects: [["the brothers", head(m), 0.4]] }; },
   // John and Fay Perkins, reported ruins: close two-shot, low, from the other side (west, the valley behind them)
-  perkins: (s, f) => { const m = L3(JOHN, FAY, 0.5), c = mv(s, f, orb(m, 262, 8, 4.6, 46, 1.15), orb(m, 270, 8, 4.3, 46, 1.15));
-    return { light: "day", dof: 0.3, focus: head(m), cam: c, people: [P("john", JOHN, "smile"), P("fay", FAY, "smile")], subjects: [["john", head(JOHN), 0.25], ["fay", head(FAY), 0.25]] }; },
-  // ...along the Muddy River: high over them, the brothers small at the terrace's edge, the ruins round them, the river below
-  river: (s, f) => { const m = L3(JOHN, FAY, 0.5), rv = gL(midX(m[2] - 50) + 35, m[2] - 50), c = mv(s, f, along(m, rv, 9, 6.5, 0.05, 62, 1.5), along(m, rv, 8.4, 6.2, 0.05, 62, 1.2));
-    return { light: "day", level: RIVER, water: "river", dof: 0, focus: m, shadowR: 200, cam: c, people: [P("john", JOHN, "smile"), P("fay", FAY, "smile")],
-      subjects: [["the brothers", head(m), 0.4], ["the river", add(rv, 0, 1, 0), 10]] }; },
+  perkins: (s, f) => { const m = L3(JOHN2, FAY2, 0.5), c = mv(s, f, orb(m, 262, 9, 5.4, 46, 1.15), orb(m, 270, 9, 5.1, 46, 1.15));
+    return { light: "day", dof: 0.3, focus: head(m), cam: c, people: [P("john", JOHN2, "smile"), P("fay", FAY2, "smile")], subjects: [["john", head(JOHN2), 0.25], ["fay", head(FAY2), 0.25]] }; },
+  // ...along the Muddy River: high over the ruins at the terrace's edge, the valley falling away to the river below
+  river: (s, f) => { const m = L3(JOHN, FAY, 0.5), rv = gL(midX(m[2] - 50) + 35, m[2] - 50), c = mv(s, f, along(m, rv, 40, 35, 0.3, 50, 4), along(m, rv, 38, 33, 0.3, 50, -2));
+    return { light: "day", level: RIVER, water: "river", dof: 0, focus: m, shadowR: 200, cam: c,
+      subjects: [["the ruins", add(m, 0, 0.5, 0), 2], ["the river", add(rv, 0, 1, 0), 10]] }; },
   // The governor sent for archaeologist Mark Harrington: the governor (navy suit) shaking Harrington's hand among the walls
-  gov: (s, f) => { const m = L3(GOV, HARR, 0.5), c = mv(s, f, orb(m, 60, 12, 5.4, 46, 1.1), orb(m, 50, 11, 5.0, 46, 1.1)), a = axes(m, c), hs = add(m, a.tx * 0.25, 1.0, a.tz * 0.25);
+  gov: (s, f) => { const m = L3(GOV2, HARR2, 0.5), c = mv(s, f, orb(m, 96, 12, 5.4, 46, 1.1), orb(m, 86, 11, 5.0, 46, 1.1)), a = axes(m, c), hs = add(m, a.tx * 0.25, 1.0, a.tz * 0.25);
     return { light: "day", dof: 0.25, focus: head(m), cam: c, props: grips("gov", c, [hs]),
-      people: [P("gov", GOV, "smile", 0, { hw: [hs] }), P("harrington", HARR, "smile", 0, { hw: [hs] })], subjects: [["the governor", head(GOV), 0.25], ["harrington", head(HARR), 0.25]] }; },
+      people: [P("gov", GOV2, "smile", 0, { hw: [hs] }), P("harrington", HARR2, "smile", 0, { hw: [hs] })], subjects: [["the governor", head(GOV2), 0.25], ["harrington", head(HARR2), 0.25]] }; },
   // ...and the ruins held houses of 20 rooms or more: Harrington near the lens with his notebook, the small house's rooms behind him
   rooms: (s, f) => { const hp = sroom(2, -1.6), t = sroom(2, 1.5), c = mv(s, f, along(head(hp, 1.0), t, 4.6, 2.0, 0.45, 52, 0.8), along(head(hp, 1.0), t, 4.2, 1.9, 0.45, 52, 0.4)), nb = held("harrington", hp, c, "notebook", 0.92, 0.17);
     return { light: "day", dof: 0, focus: t, shadowR: 60, cam: c, whole: ["small"], props: nb.props, people: [P("harrington", hp, "smile", 0, { hw: nb.hands })], subjects: [["harrington", head(hp), 0.25], ["the house", t, 2]] }; },
   // ...one with over 100: high over the big house, its rooms whole in the frame, the crane coming round
   big: (s, f) => { const t = gL(BIG.cx, BIG.cz);
-    return { light: "day", dof: 0, focus: t, shadowR: 80, cam: mv(s, f, orb(t, 40, 52, 48, 54, 0), orb(t, 25, 55, 46, 54, 0)), whole: ["big"], subjects: [["the big house", t, 3]] }; },
+    return { light: "day", dof: 0, focus: t, shadowR: 80, cam: mv(s, f, orb(t, 40, 42, 40, 54, 0), orb(t, 25, 44, 38, 54, 0)), whole: ["big"], subjects: [["the big house", t, 3]] }; },
   // He named it Pueblo Grande de Nevada: Harrington writing it in his notebook, a low angle from the west, the sky behind
   named: (s, f) => { const hp = room(2, 5), c = mv(s, f, orb(hp, 250, 4, 3.3, 46, 1.25), orb(hp, 238, 4, 3.1, 46, 1.25)), w = writing("harrington", hp, c, 1.0);
     return { light: "day", dof: 0.35, focus: head(hp), cam: c, props: w.props, people: [P("harrington", hp, "set", 0, { hw: w.hands })], subjects: [["harrington", head(hp), 0.25]] }; },
@@ -203,32 +207,32 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0.4, focus: np.props[0].p, cam: c, props: np.props, people: [P("fay", fp, "smile", 0, { hw: np.hands })], subjects: [["the newspaper", np.props[0].p, 0.2], ["fay", head(fp), 0.25]] }; },
   // Ancestral Puebloan people built it: a new room's stone wall going up beside the house, a man setting a stone on it, a woman
   // bringing mud in a pot, a boy carrying a small stone; friendly faces, plain cotton and hide
-  built: (s, f) => { const pm = add(NEW, 0.1, 0, -0.5), pw = add(NEW, -0.5, 0, 0.6), pk = add(NEW, 0.6, 0, 1.3), cc = cen(pm, pw, pk), c = mv(s, f, orb(cc, 262, 14, 8.2, 50, 1.0), orb(cc, 254, 13, 7.8, 50, 1.0));
+  built: (s, f) => { const pm = add(NEW, 0.1, 0, -0.5), pw = add(NEW, -0.5, 0, 0.6), pk = add(NEW, 0.6, 0, 1.3), cc = cen(pm, pw, pk), c = mv(s, f, orb(cc, 100, 12, 6.6, 50, 0.7), orb(cc, 90, 11, 6.3, 50, 0.7));
     const g = (p: V3): V3 => gL(p[0], p[2]); const st = carryStone("pm", g(pm), c, 1.0), pt = holdPot("pw", g(pw), c, 0.95), ks = carryStone("pk", g(pk), c, 0.7);
-    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0.2, focus: head(g(pm)), cam: c, props: [{ k: "newwall", p: g(add(NEW, 0.7, 0, 0)), r: [0, Math.PI / 2, 0] }, ...st.props, ...pt.props, ...ks.props.map((x) => x.k === "stone" ? { ...x, s: 0.6 } : x)],
+    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0.2, focus: head(g(pm)), cam: c, props: [{ k: "newwall", p: g(add(NEW, -1.4, 0, 0.1)), r: [0, Math.PI / 2, 0] }, ...st.props, ...pt.props, ...ks.props.map((x) => x.k === "stone" ? { ...x, s: 0.6 } : x)],
       people: [P("pm", g(pm), "smile", 0, { hw: st.hands }), P("pw", g(pw), "smile", 0, { hw: pt.hands }), P("pk", g(pk), "smile", 0, { hw: ks.hands })], subjects: [["the builders", head(g(pm)), 0.4]] }; },
   // ...at the far western edge of their world: high, the village whole on its terrace, the empty desert running off to the
   // west beyond the narrow river
   edge: (s, f) => { const t = gL(BIG.cx - 6, BIG.cz);
-    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0, focus: t, shadowR: 220, cam: mv(s, f, orb(t, 70, 22, 95, 56, 3), orb(t, 62, 23, 90, 56, 3)), whole: ["big", "small"], subjects: [["the village", add(t, 6, 2, 0), 6]] }; },
+    return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0, focus: t, shadowR: 220, cam: mv(s, f, orb(t, 232, 26, 64, 52, 3), orb(t, 224, 27, 60, 52, 3)), whole: ["big", "small"], subjects: [["the village", add(t, 6, 2, 0), 6]] }; },
   // ...and lived there until around 1150: late light at a house front, a family at home: the woman with a pot at the doorway,
   // the man on the roof by the ladder, the boy beside her
-  lived: (s, f) => { const d = cellAt(BIG, 0, 3), dx = d[0] - BIG.cell / 2 - 1.3, pw = gL(dx, d[1] + 0.5), pk = gL(dx - 0.3, d[1] + 1.4), pm = gL(dx + 0.2, d[1] - 0.6), cc = cen(pw, pk, pm), c = mv(s, f, orb(cc, 262, 12, 7.2, 50, 1.4), orb(cc, 252, 11, 6.8, 50, 1.4)), pt = holdPot("pw", pw, c, 0.95);
+  lived: (s, f) => { const d = cellAt(BIG, 0, 3), dx = d[0] - BIG.cell / 2 - 1.3, pw = gL(dx, d[1] + 0.5), pk = gL(dx - 0.3, d[1] + 1.4), pm = gL(dx + 0.2, d[1] - 0.6), cc = cen(pw, pk, pm), c = mv(s, f, orb(cc, 262, 9, 6.6, 50, 1.25), orb(cc, 252, 8, 6.3, 50, 1.25)), pt = holdPot("pw", pw, c, 0.95);
     return { light: "late", era: "whole", level: -61.5, water: "river", dof: 0.2, focus: head(pw), cam: c, props: pt.props,
       people: [P("pw", pw, "smile", 0, { hw: pt.hands }), P("pk", pk, "smile", 0, { wave: 1 }), P("pm", pm, "smile", 0, { wave: 1 })], subjects: [["the family", head(pw), 0.4]] }; },
   // Then came Hoover Dam.: the arch across Black Canyon from downstream, low on the river, the powerhouses at its foot
   dam: (s, f) => { const t = Dm(0, DAM_H * 0.5, archZ(0)), c = mv(s, f, { pos: Dm(6, 18, 235), look: t, fov: 54, roll: 0.02 }, { pos: Dm(3, 24, 222), look: t, fov: 54, roll: -0.01 });
-    return { light: "dam", damUp: DAM_H - 22, bank: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the dam", Dm(0, DAM_H - 6, archZ(0)), 6]] }; },
+    return { light: "dam", damUp: DAM_H - 22, bank: 0, glare: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the dam", Dm(0, DAM_H - 6, archZ(0)), 6]] }; },
   // On February 1, 1935: from the canyon's rim, the crest and the gorge below, a quarter view (the stamp over the sky)
-  feb: (s, f) => { const t = Dm(0, DAM_H * 0.55, archZ(0) + 10), c = mv(s, f, { pos: Dm(150, DAM_H + 60, 160), look: t, fov: 50, roll: 0 }, { pos: Dm(135, DAM_H + 55, 150), look: t, fov: 50, roll: 0 });
-    return { light: "dam", damUp: DAM_H - 22, bank: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the dam", Dm(0, DAM_H - 4, archZ(0)), 6]] }; },
+  feb: (s, f) => { const t = Dm(0, DAM_H * 0.45, archZ(0)), c = mv(s, f, { pos: Dm(70, DAM_H + 8, 190), look: t, fov: 50, roll: 0 }, { pos: Dm(62, DAM_H + 4, 180), look: t, fov: 50, roll: 0 });
+    return { light: "dam", damUp: DAM_H - 22, bank: 0, glare: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the dam", Dm(0, DAM_H - 4, archZ(0)), 6]] }; },
   // ...the dam began holding back the Colorado: high over the lake side, the reservoir right up the dam's face, the towers
   // standing in it, the canyon dropping away below the crest to the low river
-  towers: (s, f) => { const u = u01(s, f), t = Dm(0, DAM_H * 0.35, 60), c = mv(s, f, { pos: Dm(-18, DAM_H + 72, -210), look: t, fov: 54, roll: 0 }, { pos: Dm(-14, DAM_H + 68, -200), look: t, fov: 54, roll: 0 });
-    return { light: "dam", damUp: DAM_H - 14 + 4 * u, bank: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the towers", Dm(26, DAM_H + 8, -40), 6]] }; },
+  towers: (s, f) => { const u = u01(s, f), t = Dm(0, DAM_H * 0.4, 30), c = mv(s, f, { pos: Dm(0, DAM_H + 80, -250), look: t, fov: 50, roll: 0 }, { pos: Dm(0, DAM_H + 76, -238), look: t, fov: 50, roll: 0 });
+    return { light: "dam", damUp: DAM_H - 14 + 4 * u, bank: 0, glare: 0, dof: 0, focus: t, shadowR: 300, cam: c, subjects: [["the towers", Dm(26, DAM_H + 8, -40), 6]] }; },
   // ...and the water started to rise: at the terrace's edge, the wall stubs near, the brown water climbing up the slope toward them
-  rise: (s, f) => { const u = u01(s, f), t = room(0, 6, -1.3, 0), c = mv(s, f, orb(t, 75, 22, 9, 50, 0), orb(t, 82, 21, 8.5, 50, 0));
-    return { light: "day", level: -28.4 + 1.0 * smooth(u), water: "flood", rip: 2, dof: 0, focus: t, shadowR: 120, cam: c, subjects: [["the ruins", add(t, 0, 0.4, 0), 2]] }; },
+  rise: (s, f) => { const u = u01(s, f), t = room(0, 6, -1.3, 0), o1 = orb(add(t, -4, 0, 0), 75, 22, 12, 50, 0), o2 = orb(add(t, -4, 0, 0), 82, 21, 11.4, 50, 0), c = mv(s, f, { ...o1, look: add(t, -15, -0.3, 0) }, { ...o2, look: add(t, -15, -0.3, 0) });
+    return { light: "day", level: -27.75 + 0.6 * smooth(u), water: "flood", rip: 2, dof: 0, focus: t, shadowR: 120, cam: c, subjects: [["the ruins", add(t, 0, 0.4, 0), 2]] }; },
   // The Park Service had already sent young men of the: three young CCC men in the rooms, shovels in the dirt, the tents behind
   ccc: (s, f) => { const p1 = room(6, 6, -0.6, -0.3), p2 = room(6, 6, 0.7, 0.5), p3 = room(6, 7, -0.1, 0.6), m = cen(p1, p2, p3), c = mv(s, f, orb(m, 160, 22, 9.6, 50, 0.9), orb(m, 168, 21, 9.2, 50, 0.9));
     const d1 = dig(p1, c, 1), d2 = dig(p2, c, -1), d3 = dig(p3, c, 1);
@@ -242,35 +246,35 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", level: -48, dof: 0.25, focus: head(p), camp: true, cam: c, props: [...d.props, { k: "sifter", p: add(p, a.rx * 1.0 - a.tx * 0.4, 0, a.rz * 1.0 - a.tz * 0.4), r: [0, faceYaw(p, c) + Math.PI / 2, 0] }],
       people: [P("ccc2", p, "set", 0, { hw: d.hands })], subjects: [["the digger", head(p), 0.25]] }; },
   // By the Park Service's account: the dig from above its west end, the crew at work and the water at the wall
-  account: (s, f) => { const p1 = room(1, 6, 0.2, 0), p2 = room(2, 7, 0, 0.3), pa = room(1, 7, 0.3, 0.4), m = cen(p1, p2, pa), c = mv(s, f, orb(m, 128, 36, 13, 50, 0.6), orb(m, 120, 34, 12.4, 50, 0.6)), d1 = dig(p1, c, 1), d2 = dig(p2, c, -1), w = writing("arch", pa, c, 0.55, 0.32);
+  account: (s, f) => { const p1 = room(1, 6, 0.2, 0), p2 = room(2, 7, 0, 0.3), pa = room(1, 7, 0.3, 0.4), m = cen(p1, p2, pa), c = mv(s, f, orb(m, 128, 31, 11.2, 50, 0.6), orb(m, 120, 30, 10.6, 50, 0.6)), d1 = dig(p1, c, 1), d2 = dig(p2, c, -1), w = writing("arch", pa, c, 0.55, 0.32);
     return { light: "day", level: SEEP0, water: "flood", rip: 2, dof: 0.05, focus: m, camp: true, cam: c, props: [...d1.props, ...d2.props, ...w.props],
       people: [P("ccc1", p1, "set", 0, { hw: d1.hands }), P("ccc3", p2, "set", 0, { hw: d2.hands }), P("arch", pa, "set", 0, { mode: "kneel", hw: w.hands })], subjects: [["the dig", head(p1), 0.4]] }; },
   // ...its archaeologists kept recording: close on him writing in his notebook, pencil on the page
-  record: (s, f) => { const p = room(0, 6, 0.4, 0), c = mv(s, f, orb(p, 70, 22, 3.0, 46, 0.75), orb(p, 60, 20, 2.8, 46, 0.75)), w = writing("arch", p, c, 0.6, 0.3);
+  record: (s, f) => { const p = room(0, 6, 0.4, 0), c = mv(s, f, orb(p, 70, 22, 3.4, 46, 0.6), orb(p, 60, 20, 3.2, 46, 0.6)), w = writing("arch", p, c, 0.78, 0.3);
     return { light: "day", level: SEEP0, water: "flood", rip: 2, dof: 0.3, focus: add(p, 0, 0.9, 0), cam: c, props: w.props, people: [P("arch", p, "set", 0, { mode: "kneel", hw: w.hands })], subjects: [["the archaeologist", add(p, 0, 1.0, 0), 0.25]] }; },
   // ...as water began to seep into the site: low and wide across the west rooms, the water's edge creeping in over the floor
   // in the foreground, him writing on beyond it
   seep: (s, f) => { const u = u01(s, f), p = room(0, 6, 0.4, 0), t = add(p, -0.8, 0, 0.2), c = mv(s, f, orb(t, 205, 10, 6.6, 50, 0.5), orb(t, 198, 9, 6.2, 50, 0.5)), w = writing("arch", p, c, 0.6, 0.3);
-    return { light: "day", level: SEEP0 + (SEEP1 - SEEP0) * smooth(u), water: "flood", rip: 2.4, dof: 0.1, focus: add(p, 0, 0.9, 0), cam: c, props: w.props, people: [P("arch", p, "set", 0, { mode: "kneel", hw: w.hands })], subjects: [["the archaeologist", add(p, 0, 1.0, 0), 0.25]] }; },
+    return { light: "day", level: SEEP0 + (SEEP1 - SEEP0) * smooth(u), water: "flood", rip: 2.4, mir: 0.22, dof: 0.1, focus: add(p, 0, 0.9, 0), cam: c, props: w.props, people: [P("arch", p, "set", 0, { mode: "kneel", hw: w.hands })], subjects: [["the archaeologist", add(p, 0, 1.0, 0), 0.25]] }; },
   // What they saved needed a home: a CCC man kneeling, packing a painted pot into a slatted crate of finds
-  saved: (s, f) => { const p = room(4, 2, 0, 0), c = mv(s, f, orb(p, 82, 9, 3.8, 48, 0.45), orb(p, 74, 8, 3.6, 48, 0.45)), a = axes(p, c), cr = add(p, a.tx * 0.75 + a.rx * 0.15, 0, a.tz * 0.75 + a.rz * 0.15), pt = add(p, a.tx * 0.45, 0.7, a.tz * 0.45);
+  saved: (s, f) => { const p = room(4, 2, 0, 0), c0 = orb(p, 82, 16, 4.4, 48, 1.0), a = axes(p, c0), c = mv(s, f, orb(add(p, a.rx * 0.3, 0, a.rz * 0.3), 82, 16, 4.4, 48, 1.0), orb(add(p, a.rx * 0.3, 0, a.rz * 0.3), 74, 15, 4.2, 48, 1.0)), wl = add(p, a.rx * 0.55 + a.tx * 0.45, 0, a.rz * 0.55 + a.tz * 0.45), cr = add(wl, 0, 0.62, 0), pt = add(p, a.rx * 0.32 + a.tx * 0.35, 1.0, a.rz * 0.32 + a.tz * 0.35);
     const hs = [add(pt, a.rx * 0.17, 0.04, a.rz * 0.17), add(pt, -a.rx * 0.17, 0.04, -a.rz * 0.17)];
-    return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "crate", p: cr, r: [0, faceYaw(p, c), 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
-      people: [P("ccc3", p, "smile", 0, { mode: "kneel", hw: hs })], subjects: [["the crate", add(cr, 0, 0.3, 0), 0.25]] }; },
+    return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "newwall", p: wl, r: [0, faceYaw(p, c), 0], s: 0.5 }, { k: "crate", p: cr, r: [0, faceYaw(p, c), 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
+      people: [P("ccc3", p, "smile", 0, { hw: hs })], subjects: [["the crate", add(cr, 0, 0.3, 0), 0.25]] }; },
   // ...so another CCC crew built an adobe museum on: the museum's adobe walls going up course by course on the hilltop, one man
   // laying a brick on the wall, another bringing one
-  museum: (s, f) => { const w = gL(MUS.x - 5, MUS.z + 6.5), m1 = gL(MUS.x - 6.0, MUS.z + 6.5), m2 = gL(MUS.x - 6.8, MUS.z + 4.6), c = mv(s, f, orb(cen(m1, m2), 248, 14, 7.2, 50, 1.0), orb(cen(m1, m2), 238, 13, 6.8, 50, 1.0)), a = axes(m2, c), br = add(m2, a.tx * 0.28, 0.95, a.tz * 0.28), lb = add(w, 0, 1.25, 0);
+  museum: (s, f) => { const w = gL(MUS.x - 5, MUS.z + 6.5), m1 = gL(MUS.x - 5.6, MUS.z + 6.5), m2 = gL(MUS.x - 6.6, MUS.z + 4.9), c = mv(s, f, orb(cen(m1, m2), 236, 16, 6.4, 50, 1.0), orb(cen(m1, m2), 228, 15, 6.0, 50, 1.0)), a = axes(m2, c), br = add(m2, a.tx * 0.28, 0.95, a.tz * 0.28), lb = add(w, 0, 1.25 + 0.06, 0);
     const h1 = [add(lb, 0, 0.06, 0.18), add(lb, 0, 0.06, -0.18)], h2 = [add(br, a.rx * 0.2, 0, a.rz * 0.2), add(br, -a.rx * 0.2, 0, -a.rz * 0.2)];
     return { light: "day", museum: "build", dof: 0.15, focus: head(m1), cam: c, props: [{ k: "brick", p: lb, r: [0, Math.PI / 2, 0] }, { k: "brick", p: br, r: [0, faceYaw(m2, c), 0] }, ...grips("ccc1", c, h1), ...grips("ccc2", c, h2)],
       people: [P("ccc1", m1, "smile", 0, { hw: h1 }), P("ccc2", m2, "smile", 0, { hw: h2 })], subjects: [["the wall", add(w, 0, 1.0, 0), 0.4]] }; },
   // ...a hill in Overton.: the finished museum on its hilltop from below, the slope in front
-  hill: (s, f) => { const t = gL(MUS.x, MUS.z), c = mv(s, f, orb(t, 262, 8, 70, 46, 2), orb(t, 256, 9, 66, 46, 2));
-    return { light: "day", museum: "done", dof: 0, focus: t, shadowR: 120, cam: c, subjects: [["the museum", add(t, -5, 3, 0), 3]] }; },
+  hill: (s, f) => { const t = gL(MUS.x, MUS.z), c = mv(s, f, orb(t, 262, 9, 52, 46, 2), orb(t, 256, 10, 49, 46, 2));
+    return { light: "day", museum: "done", dof: 0, focus: t, shadowR: 120, cam: c, fore: foreAt(c, lakeY(c.pos[0], c.pos[2]) - 0.5, MOUND), subjects: [["the museum", add(t, -5, 3, 0), 3]] }; },
   // Beside it, they rebuilt a pueblo and a pit house: close on the two, a CCC man at the pit house ladder, the camera arcing
-  rebuilt: (s, f) => { const u = u01(s, f), t = L3(gL(RE_PUEBLO.cx, RE_PUEBLO.cz), gL(PIT[0], PIT[1]), 0.5), pm = gL(RE_PUEBLO.cx + 4.3, RE_PUEBLO.cz + 2.5), c = { ...full(orb(t, 150 - 20 * smooth(u), 16, 26, 50, 1.5)) };
-    return { light: "day", museum: "done", dof: 0, focus: t, shadowR: 80, cam: c, people: [P("ccc4", pm, "smile", 0, { wave: 1 })], subjects: [["the pueblo", gL(RE_PUEBLO.cx, RE_PUEBLO.cz), 2], ["the pit house", add(gL(PIT[0], PIT[1]), 0, 1.4, 0), 2]] }; },
+  rebuilt: (s, f) => { const u = u01(s, f), t = L3(gL(RE_PUEBLO.cx, RE_PUEBLO.cz), gL(PIT[0], PIT[1]), 0.5), pm = L3(gL(PIT[0], PIT[1]), gL(RE_PUEBLO.cx, RE_PUEBLO.cz), 0.42), c = { ...full(orb(L3(t, gL(RE_PUEBLO.cx, RE_PUEBLO.cz), 0.3), 95 - 4 * smooth(u), 17, 41, 50, 1.5)) };
+    return { light: "day", museum: "done", dof: 0, focus: t, shadowR: 80, cam: c, fore: foreAt(c, lakeY(c.pos[0], c.pos[2]) - 0.5, MOUND), subjects: [["the pueblo", gL(RE_PUEBLO.cx, RE_PUEBLO.cz), 2], ["the pit house", add(gL(PIT[0], PIT[1]), 0, 1.4, 0), 2]] }; },
   // It was first called the Boulder Dam Park Museum: a CCC man with his hand on the sign in the yard, the museum's door behind
-  sign: (s, f) => { const sp = gL(SIGN[0], SIGN[1]), man = gL(SIGN[0] - 0.5, SIGN[1] - 1.7), t = add(sp, 0, 1.3, 0), c = mv(s, f, { pos: add(sp, -7.0, 2.0, -3.4), look: add(sp, 0, 1.0, -0.4), fov: 48, roll: 0 }, { pos: add(sp, -6.6, 1.9, -2.2), look: add(sp, 0, 1.0, -0.4), fov: 48, roll: 0 });
+  sign: (s, f) => { const sp = gL(SIGN[0], SIGN[1]), man = gL(SIGN[0] - 0.5, SIGN[1] - 1.7), t = add(sp, 0, 1.3, 0), c = mv(s, f, { pos: add(sp, -6.2, 1.1, -3.2), look: add(sp, 0, 1.15, -0.4), fov: 48, roll: 0 }, { pos: add(sp, -5.8, 1.05, -2.0), look: add(sp, 0, 1.15, -0.4), fov: 48, roll: 0 });
     const hs = [add(sp, -0.08, 1.05, -1.22)];
     return { light: "day", museum: "done", dof: 0.1, focus: t, cam: c, props: grips("ccc3", c, hs), people: [P("ccc3", man, "smile", 0, { hw: hs })], subjects: [["the sign", add(t, -0.1, 0, 0), 0.6], ["the man", head(man), 0.25]] }; },
   // Parts of the Lost City went under the lake.: the lake over the terrace, the broken walls' tops just showing, the shore near
@@ -280,19 +284,19 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   fayYoung: (s, f) => { const fp = room(2, 1, -0.4, 0), c = mv(s, f, orb(fp, 196, 14, 4.2, 46, 1.1), orb(fp, 186, 13, 3.9, 46, 1.1)), wt = room(2, 1, -1.3, 0);
     return { light: "day", dof: 0.3, focus: head(fp), cam: c, people: [P("fay", fp, "smile", 0, { side: { phase: 0, mirror: true, stand: true, point: add(wt, 0, 0.5, 0) } })], subjects: [["fay", head(fp), 0.25]] }; },
   // ...Fay Perkins, ended up as the museum's curator.: Fay older, in his suit, at the museum's door with a painted pot
-  fay: (s, f) => { const p = MDOOR, c = mv(s, f, orb(p, 232, 10, 4.4, 46, 1.3), orb(p, 224, 10, 4.1, 46, 1.3)), pt = holdPot("fayOld", p, c, 1.0);
+  fay: (s, f) => { const p = MDOOR, c = mv(s, f, orb(p, 232, 10, 7.0, 46, 1.05), orb(p, 224, 10, 6.7, 46, 1.05)), pt = holdPot("fayOld", p, c, 1.05);
     return { light: "day", museum: "done", dof: 0.2, focus: head(p), cam: c, props: pt.props, people: [P("fayOld", p, "smile", 0, { hw: pt.hands })], subjects: [["the curator", head(p), 0.25]] }; },
   // Would you have kept digging with the water coming in?: a CCC man digging ankle-deep in a west room, the water round him
-  q: (s, f) => { const p = room(0, 5, 0.3, 0), c = mv(s, f, orb(p, 300, 18, 4.6, 48, 0.9), orb(p, 292, 17, 4.3, 48, 0.9)), d = dig(p, c, 1, 0.04 * Math.sin(f * 0.35));
+  q: (s, f) => { const p = room(0, 5, 0.3, 0), c = mv(s, f, orb(p, 300, 18, 5.4, 48, 0.9), orb(p, 292, 17, 5.1, 48, 0.9)), d = dig(p, c, -1, 0.32 + 0.04 * Math.sin(f * 0.35));
     return { light: "day", level: SEEP1 + 0.05, water: "flood", rip: 2.4, dof: 0.3, focus: head(p), cam: c, props: d.props, people: [P("ccc1", p, "set", 0, { hw: d.hands, wade: true })], subjects: [["the digger", head(p), 0.25]] }; },
   // the end card's own picture: the museum's yard, Fay the curator standing right of centre with a friendly face, the open yard
   // left of him (floor under the mascot's walk), sky above for the card
-  end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), c0 = orb(p, 248, 8, 7.4, 50, 1.6), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * 0.6, 0.2, -a.rz * 0.6) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
+  end: (s, f) => { const p = gL(MUS_DOOR[0] - 7.5, MUS_DOOR[1] + 2.0), c0 = orb(p, 248, 32, 6.0, 50, 1.6), a = axes(p, c0), hold: Shot = { ...c0, look: add(c0.look, -a.rx * 0.55, 0, -a.rz * 0.55) }, c = move({ ...hold, pos: add(hold.pos, 0, 0.2, 0.5) }, hold, f, s.a, s.a + 24);
     return { light: "day", museum: "done", dof: 0.15, focus: head(p), cam: c, people: [P("fayOld", p, "smile")], subjects: [["the curator", head(p), 0.25]] }; },
 };
 
 /** a shot's framing nudged across the screen (NDC: + moves the picture left / up) and widened (k > 1) */
-const NUDGE: Record<string, [number, number, number]> = { account: [0.14, 0, 1.05] };
+const NUDGE: Record<string, [number, number, number]> = { account: [0.14, 0, 1.05], rebuilt: [0.2, 0, 1.0], sign: [-0.12, 0, 1.0] };
 const nudge = (c: Cam, n?: [number, number, number]): Cam => { if (!n) return c;
   const fw = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], d = Math.hypot(fw[0], fw[1], fw[2]), F = fw.map((x) => x / d);
   const r0 = [-F[2], 0, F[0]], rl = Math.hypot(r0[0], r0[2]) || 1, R = [r0[0] / rl, 0, r0[2] / rl], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];

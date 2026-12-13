@@ -56,10 +56,10 @@ export const LostCity: React.FC = () => {
       <Overlays />
       <Captions />
       {/* the end card (EndCard.tsx, this Short's copy of the shared card): opaque and in place from its first frame (solid); the
-          mascot walks in toward the camera from further back in the museum's yard (walkIn: from x 27 %, feet 43 %, 0.42 of his
-          size), stops left of the card with the button in one arm's reach (feet 50.5 %, x 11 %), raises his arm and smacks
+          mascot walks in toward the camera from further back in the museum's yard (walkIn: from x 8 %, feet 51 %, half his
+          size), stops left of the card with the button in one arm's reach (feet 56.5 %, x 11 %, card centre 40 %), raises his arm and smacks
           SUBSCRIBE 70 frames before the end (len 104, tail 0), the button pressing in and flipping to SUBSCRIBED */}
-      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={50.5} scale={0.9} tail={0} len={104} hold reach={280} mascotX={11} walkIn={[27, 43, 0.42]} solid />
+      <SubscribeTag total={TOTAL} top={40} cardScale={0.86} feet={56.5} scale={0.9} tail={0} len={104} hold reach={280} mascotX={11} walkIn={[8, 51, 0.5]} solid />
       {voice ? <Audio src={staticFile("lostcity/voice.mp3")} /> : null}
     </AbsoluteFill>
   );
