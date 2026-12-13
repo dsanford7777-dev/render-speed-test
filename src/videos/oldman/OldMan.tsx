@@ -7,7 +7,7 @@ import { View3D, useKit } from "./View3D";
 import { shotAt, ITEMS, SUB } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
-import { SubscribeTag } from "./EndCard";
+import { SubscribeTag } from "../shared/SubscribeTag";
 
 export const OLDMAN_FRAMES = TOTAL;
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
@@ -56,7 +56,7 @@ export const OldMan: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      <SubscribeTag total={TOTAL} />
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={53.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
       {voice ? <Audio src={staticFile("oldman/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

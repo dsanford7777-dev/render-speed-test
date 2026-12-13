@@ -10,10 +10,10 @@ import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { smoothShade } from "./msets";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub" | "trailsign" | "toolbox";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], rock: [1.2, 0.7], shrub: [1.0, 0.8] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], rock: [1.2, 0.7], shrub: [1.0, 0.8], trailsign: [0.9, 1.6], toolbox: [0.6, 0.32] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -72,5 +72,14 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const s = w / 1.0, l: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [];
     [[0, 0, 1], [0.32, 0.12, 0.7], [-0.3, -0.1, 0.8], [0.1, -0.28, 0.6]].forEach(([x, z, k], i) => { const [f2] = pineGeo(0.9 * k * s, 0.38 * k * s, 31 + i); l.push({ g: f2, m: new THREE.Matrix4().makeTranslation(x * s, -0.15 * 0.9 * k * s, z * s), tint: 0.9 + 0.08 * i }); });
     const m = new THREE.Mesh(mergeFacets(l), lam("omShrub", () => ({ color: "#3e5a34", vertexColors: true }))); m.castShadow = true; g.add(m); }
+  if (kind === "trailsign") { // a park trail sign: a square cedar post, an arrow-shaped brown board with a routed yellow border (no words)
+    const brown = M("omTsBrown", "#5a3a22"), yel = M("omTsYel", "#e0b840");
+    b.add(B(-0.06, 0, -0.06, 0.06, 1.6, 0.06), M("omTsPost", "#7a5a3a"));
+    const arrow = (sc: number, d: number, m: THREE.Material) => { const sh = new THREE.Shape(); sh.moveTo(-0.38 * sc, -0.11 * sc); sh.lineTo(0.3 * sc, -0.11 * sc); sh.lineTo(0.46 * sc, 0); sh.lineTo(0.3 * sc, 0.11 * sc); sh.lineTo(-0.38 * sc, 0.11 * sc); sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }).translate(0.12, 1.38, -0.1 - d); };
+    b.add(arrow(1, 0.035, brown), brown); b.add(arrow(0.82, 0.04, yel).translate(0.02, 0, 0), yel); b.add(arrow(0.7, 0.045, brown).translate(0.035, 0, 0), brown); }
+  if (kind === "toolbox") { // a red steel toolbox with a handle on top
+    const red = M("omTbRed", "#b83a2a"); b.add(B(-0.3, 0, -0.14, 0.3, 0.26, 0.14), red); b.add(B(-0.31, 0.24, -0.15, 0.31, 0.27, 0.15), M("omTbLid", "#9a2e22"));
+    for (const sx of [-1, 1]) b.add(B(sx * 0.12 - 0.015, 0.27, -0.015, sx * 0.12 + 0.015, 0.34, 0.015), iron); b.add(B(-0.13, 0.33, -0.018, 0.13, 0.35, 0.018), iron); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };

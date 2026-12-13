@@ -30,11 +30,11 @@ export const backTo = (q: Person3, cam: THREE.Camera) => { if (q.heading === und
 const D = LIGHTS.day;
 const LP: Record<Light, LightPreset> = {
   // a clear summer day in the notch
-  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.6, 0.59, 0.64], lift: [0.13, 0.13, 0.15], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 0.74, sunI: 2.2, sunCol: "#fff2dc", sky: "#a2c4e2", ground: "#6a6a52", fog: "#c8d8e4" },
+  summer: { ...D, fogNear: 300, fogFar: 2800, lit: [1.32, 1.27, 1.16], shade: [0.62, 0.62, 0.64], lift: [0.04, 0.045, 0.04], charTint: [1.02, 0.99, 0.95], sideTint: [0.9, 0.9, 0.94], hemiI: 1.15, sunI: 1.9, sunCol: "#fff2dc", sky: "#c4c2bc", ground: "#6a6a52", fog: "#c8d8e4" },
   // May 2003: two days of cloud, the mountain lost in it
   grey: { ...D, fogNear: 60, fogFar: 760, lit: [1.0, 1.0, 1.0], shade: [0.62, 0.63, 0.66], lift: [0.08, 0.08, 0.09], charTint: [1.0, 1.0, 1.0], sideTint: [0.94, 0.94, 0.96], hemiI: 1.05, sunI: 0.35, sunCol: "#e8ecf0", sky: "#b4babe", ground: "#6a6a60", fog: "#b8bec2" },
   // Saturday morning, May 3, 2003: the cloud lifting, a pale cool light
-  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.62, 0.63, 0.68], lift: [0.13, 0.13, 0.15], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 0.9, sunI: 1.2, sunCol: "#f4f0e6", sky: "#b4c6d6", ground: "#6a6a5a", fog: "#ccd4da" },
+  morning: { ...D, fogNear: 300, fogFar: 2600, lit: [1.16, 1.15, 1.12], shade: [0.62, 0.63, 0.66], lift: [0.04, 0.045, 0.04], charTint: [1.0, 0.99, 0.97], sideTint: [0.92, 0.92, 0.95], hemiI: 1.25, sunI: 1.1, sunCol: "#f4f0e6", sky: "#c4c6c6", ground: "#6a6a5a", fog: "#ccd4da" },
   // the chamber (1945)
   room: { ...D, fogNear: 30, fogFar: 200, lit: [1.12, 1.08, 1.0], shade: [0.38, 0.37, 0.38], lift: [0.05, 0.05, 0.06], charTint: [1.02, 0.98, 0.94], sideTint: [0.92, 0.9, 0.9], hemiI: 0.74, sunI: 0, sunCol: "#ffffff", sky: "#e0d8c4", ground: "#6a5a48", fog: "#2a2420" },
 };
@@ -65,13 +65,14 @@ export const OUT: Record<string, Who> = {
   crew1: who({ jacket: "#8a8c90", pants: "#3a4a6a", boots: "#3a2a1e", hat: "cap", cap: "#d8702a", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a8c90", shirt: "#8a8c90", sleeve: "#8a8c90" } as Outfit, 7041, "crew1"),
   crew2: who({ jacket: "#6a7040", pants: "#5a4e3e", boots: "#3a2a1e", hat: "cap", cap: "#c8b080", skin: "#e8bc96", hair: "#8a6a44", moustache: "#8a6a44", buttons: "#6a7040", shirt: "#6a7040", sleeve: "#6a7040" } as Outfit, 7042, "crew2"),
   // the state park trail crew, May 3, 2003: forest-green park shirts, tan trousers, orange hard hats
-  trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#f0caa4", hair: "#4a3424", buttons: "#2e5a3a", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
+  // (contact review 2: a park cue) a ranger's tan campaign hat with a brown band over the forest-green park uniform
+  trail1: who({ jacket: "#2e5a3a", pants: "#a8946a", boots: "#3a2a1e", hat: "broad", cap: "#c8a870", band: "#5a3a22", hatLevel: true, skin: "#f0caa4", hair: "#4a3424", buttons: "#c8a050", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7051, "trail1"),
   // the second trail-crew member: a tan park shirt, a dark green cap, no moustache (contact review 1: the two read as twins)
-  trail2: who({ jacket: "#b8a070", pants: "#4a4a3a", boots: "#3a2a1e", hat: "cap", cap: "#2e4a2e", skin: "#c8946a", hair: "#2a2018", buttons: "#8a7448", shirt: "#b8a070", sleeve: "#b8a070", browLow: true, browUnderBrim: true } as Outfit, 7053, "trail2"),
+  trail2: who({ jacket: "#2e5a3a", pants: "#4a4a3a", boots: "#3a2a1e", hat: "hardhat", cap: "#e0782a", skin: "#c8946a", hair: "#2a2018", buttons: "#c8a050", shirt: "#2e5a3a", sleeve: "#2e5a3a", browLow: true, browUnderBrim: true } as Outfit, 7053, "trail2"),
   // 2003: the state's people who chose not to rebuild (a grey suit and red tie; a camel jacket and glasses; a green cardigan)
   off1: who(H({ jacket: "#4a4c52", pants: "#4a4c52", boots: "#141418", hat: "hair", hair: "#b8b4ae", browCol: "#8a8680", buttons: "#2a2a2e", skin: "#eec4a0", shirt: "#f4f4f0", tie: "#a82a2a" }) as Outfit, 7081, "off1"),
   off2: who(H({ jacket: "#a8865a", pants: "#4a3a2e", boots: "#141418", hat: "hair", hair: "#3a2a1e", browCol: "#3a2a1e", buttons: "#6a5030", skin: "#d8a47e", shirt: "#e8e4d8", tie: "#2a3a5a", glasses: true }) as Outfit, 7082, "off2"),
-  off3: who(H({ jacket: "#3e6a4a", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#2a4a32", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
+  off3: who(H({ jacket: "#2e5a66", pants: "#3a3a40", boots: "#141418", hat: "hair", hair: "#8a5a34", browCol: "#5a3a20", buttons: "#1e3a44", skin: "#f2cca8", shirt: "#ece6d6", moustache: "#8a5a34" }) as Outfit, 7083, "off3"),
   // a hiker on the cliff top, the size cue for the face (a look nobody else wears: a purple jacket, a teal cap)
   hiker: who({ jacket: "#6a3a7a", pants: "#3a3a44", boots: "#3a2a1e", hat: "cap", cap: "#2a7a8a", skin: "#eec4a0", hair: "#3a2a1e", buttons: "#6a3a7a", shirt: "#6a3a7a", sleeve: "#6a3a7a" } as Outfit, 7091, "hiker"),
   // a boy in 2000 with the new quarter: a yellow jacket, bare-headed
@@ -157,7 +158,14 @@ export class OmWorld {
         fg.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.08, 14).translate(x, 0.04, z), pole));
         const geo = new THREE.PlaneGeometry(0.95, 0.6, 12, 2), pp = geo.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = pp.getX(i) + 0.475; pp.setZ(i, 0.06 * Math.sin(u * 7)); pp.setY(i, pp.getY(i) - 0.35 * u * u); }
         geo.computeVertexNormals(); const fl = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: flagTex(us as boolean), side: THREE.DoubleSide })); fl.rotation.y = Math.PI; fl.position.set(x - (dx as number > 0 ? 0.5 : -0.5) * -1, 2.2, z - 0.02); fl.scale.x = dx as number > 0 ? -1 : 1; fg.add(fl); });
-      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); this.flags = fg; }
+      fg.traverse((o) => o.layers.set(NOINK)); this.room.dress.leg.add(fg); this.flags = fg;
+      // a deep red velvet drape hung across the chamber's back wall, floor to near the ceiling, in soft vertical folds (contact
+      // review 2: the bare plank wainscot behind the lawmakers read as a brick wall)
+      { const geo = new THREE.PlaneGeometry(4.5, 3.3, 90, 1), pp = geo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < pp.count; i++) { const x = pp.getX(i); pp.setZ(i, 0.07 * Math.sin(x * 9.5) + 0.025 * Math.sin(x * 23 + 1)); }
+        geo.computeVertexNormals(); const dr = new THREE.Mesh(geo, lam("omDrape", () => ({ color: "#7a1e26", side: THREE.DoubleSide })));
+        dr.position.set(SET.room[0], 1.65, 3.86); dr.rotation.y = Math.PI; dr.layers.set(NOINK); dr.receiveShadow = true; this.room.dress.leg.add(dr);
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.6, 8).rotateZ(Math.PI / 2), M("omDrapeRod", "#c8a050")); rod.position.set(SET.room[0], 3.32, 3.8); rod.layers.set(NOINK); this.room.dress.leg.add(rod); } }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
     const tool = (name: string, parts: THREE.Mesh[]) => { const g = new THREE.Group(); parts.forEach((p) => g.add(p)); g.visible = false; g.traverse((o) => o.layers.set(NOINK)); R.add(g); this.tools[name] = g; };
@@ -182,14 +190,14 @@ export class OmWorld {
     const light: Light = st.light, L = LP[light], set = SETOF(light);
     const c = st.cam;
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = set !== "notch" || st.closeup ? 0.02 : st.near ?? 0.1; cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = st.near ?? (set !== "notch" || st.closeup ? 0.02 : 0.1); cam.far = 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...(st.focus ?? c.look)), dist = cam.position.distanceTo(focus);
     cam.layers.enable(NOINK);
     // ---- lights ----
     const sunDir = this.v.set(...(st.sun ?? SUN)).normalize().clone();
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI; this.sun.castShadow = true;
-    const Rr = THREE.MathUtils.clamp(dist * 1.15 + 6, 10, st.shadowR ?? 70);
+    const Rr = THREE.MathUtils.clamp(dist * 2.2 + 8, 10, st.shadowR ?? 360);
     this.sun.position.copy(focus).addScaledVector(sunDir, 600); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 1400; sc.updateProjectionMatrix();
@@ -204,11 +212,12 @@ export class OmWorld {
     this.notch.group.visible = set === "notch"; this.room.group.visible = set === "room";
     if (set === "notch") { const N = this.notch;
       N.skies.summer.visible = light !== "grey"; N.skies.grey.visible = light === "grey";
-      const gone = st.face === "gone"; N.ledges.visible = !gone; N.rodsOn.visible = !gone && st.face !== "bare"; N.rodsGone.visible = gone; N.scar.visible = gone;
+      const gone = st.face === "gone"; N.ledges.visible = !gone; N.rodsOn.visible = !gone; N.rodsGone.visible = gone; N.scar.visible = gone;
       // the rods' hardware (anchors, rods, turnbuckles; "later": the cables) can be left out of a shot where a person works on
       // the forehead (contact review 1: rods ran through legs); the crack, the epoxy and the moss stay
       const hw = st.rods !== false;
-      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      const bare = st.face === "bare";
+      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
       { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });

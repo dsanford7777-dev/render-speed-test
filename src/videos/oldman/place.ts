@@ -53,7 +53,8 @@ const bump = (x: number, z: number, a: number) => a * (0.55 * Math.sin(x * 0.043
 const valley = (x: number, z: number) => {
   let y = 1.5 + bump(x, z, 1.2) + 0.004 * Math.abs(z);
   const q = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (q < 1.15) y -= 5.5 * sst(1.15, 0.55, q) + 0.3 * (1 - sst(0.9, 1.15, q));
-  y += 520 * sst(-330, -1000, x) + bump(x, z, 8) * sst(-330, -600, x);
+  // the east wall: a ridge of peaks and saddles along z, never one flat crest line (contact review 2: it read as a curtain)
+  y += (440 + 120 * Math.sin(z * 0.0045 + 0.6) + 80 * Math.sin(z * 0.013 + 2.1) + 35 * Math.sin(z * 0.031)) * sst(-330, -1000, x) + bump(x, z, 30) * sst(-330, -600, x);
   // the plaza's pad
   if (Math.abs(x - PLAZA.x) < PLAZA.hx + 6 && Math.abs(z - PLAZA.z) < PLAZA.hz + 6) { const k = sst(PLAZA.hx + 6, PLAZA.hx, Math.abs(x - PLAZA.x)) * sst(PLAZA.hz + 6, PLAZA.hz, Math.abs(z - PLAZA.z)); y = y * (1 - k) + PLAZA.y * k; }
   // the road's bed
@@ -72,7 +73,9 @@ const cannon = (x: number, z: number) => {
   const t = crest(z), xr = x - edgeX(z);
   if (xr >= 0) return t + 0.22 * Math.max(0, xr - 3) * sst(3, 14, xr) * sst(740, 806, z) + 150 * sst(18, 420, xr) * sst(700, 860, z) + bump(x, z, 3) * sst(10, 40, xr);
   const d = -xr, k = 2.75 + 0.7 * Math.sin(z * 0.045 + 0.8) * sst(4, 30, d), drop = 5 * Math.min(d, 3) + (d > 3 ? k * (d - 3) : 0) - (d > 90 ? 1.2 * (d - 90) : 0);
-  return t - drop + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
+  // buttresses and ribs down the wall (contact review 2: the edge seen from the lake ran ruler-straight from top to foot)
+  const rib = (3.2 * Math.sin(d * 0.19 + z * 0.045) + 1.6 * Math.sin(d * 0.47 + z * 0.11 + 1.7) + 0.8 * Math.sin(d * 1.1 + z * 0.23)) * sst(5, 14, d);
+  return t - drop + rib + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
 };
 /** ground height anywhere in the notch set (set-local x, z) */
 export const groundY = (x: number, z: number) => Math.max(valley(x, z), cannon(x, z));
