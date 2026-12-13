@@ -7,11 +7,13 @@ import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
+import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
+import { smoothShade } from "./msets";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "rock" | "shrub";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], rock: [1.2, 0.7], shrub: [1.0, 0.8] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -62,5 +64,13 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const pap = M("fdPapers", "#ece4cc"); b.add(B(-w / 2, 0, -0.28, w / 2, 0.8, 0.28), dark); b.add(B(-w / 2 - 0.03, 0.8, -0.31, w / 2 + 0.03, 0.84, 0.31), oak);
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
+  if (kind === "rock") { // a granite boulder (w its width), sunk a little into the ground, lichen-grey, softly shaded
+    const s = w / 1.2, l = [{ g: rockGeo(0.6 * s, 11 + Math.round(w * 7), 1, 0.62), m: new THREE.Matrix4().makeTranslation(0, 0.12 * s, 0), tint: 1 },
+      { g: rockGeo(0.32 * s, 23 + Math.round(w * 5), 1, 0.7), m: new THREE.Matrix4().makeTranslation(0.5 * s, 0.05 * s, -0.25 * s), tint: 0.93 }];
+    const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omRockFg", () => ({ color: "#a39a90", vertexColors: true })), 1.4, 0.1, "omRockFgSm")); m.castShadow = true; m.receiveShadow = true; g.add(m); }
+  if (kind === "shrub") { // a low clump of young spruce and blueberry scrub
+    const s = w / 1.0, l: { g: THREE.BufferGeometry; m: THREE.Matrix4; tint?: number }[] = [];
+    [[0, 0, 1], [0.32, 0.12, 0.7], [-0.3, -0.1, 0.8], [0.1, -0.28, 0.6]].forEach(([x, z, k], i) => { const [f2] = pineGeo(0.9 * k * s, 0.38 * k * s, 31 + i); l.push({ g: f2, m: new THREE.Matrix4().makeTranslation(x * s, -0.15 * 0.9 * k * s, z * s), tint: 0.9 + 0.08 * i }); });
+    const m = new THREE.Mesh(mergeFacets(l), lam("omShrub", () => ({ color: "#3e5a34", vertexColors: true }))); m.castShadow = true; g.add(m); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };
