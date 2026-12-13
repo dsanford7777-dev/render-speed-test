@@ -187,7 +187,7 @@ const HC = { x: -1.45, y: 1.55, z: -0.2, lx: 1.27, lz: 3.6, ly: 1.3, fov: 52 };
 /** (fix 5) loop A: Yerkes stands to the left of the car's line so the car on the El never sits on his hat */
 const LA = { x: 3.8, z: 5.6 };  // (fix 5, second pass) loop A: Yerkes further off and the lens higher, so his hat sits under the elevated deck, not on it
 const i0C = (s: { a: number; b: number }, f: number): V3 => (f < Wc(6, "elevated") ? Ch(LA.x, LA.z) : Ch(6.76, 3.5));
-const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.85, rz: 35.5, cx: 1.6, cz: 26.4, lx: 1.2, lz: 34, cy: 1.6, ly: 0.6, fov: 50 };
+const HK = { p1x: 1.1, p1z: 33.0, p2x: 1.9, p2z: 33.8, rx: 1.05, ry: 3.55, rz: 35.5, cx: 1.6, cz: 26.4, lx: 1.2, lz: 34, cy: 1.6, ly: 0.6, fov: 50 };
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Three of London's Tube lines / were financed by an American who'd done time / in a Philadelphia prison.
@@ -331,8 +331,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Yerkes in the foreground from the knees up, well under the pill
   // (fix 3: one setup 2.1 s) a second picture at "elevated": from his other side and low, the train passing over him on the Loop
   loop: (s, f) => { const C = i0C(s, f), u = u01(s, f), [i, ss] = beat(s, f, [Wc(6, "elevated")]), ex = i === 0 ? -22 - 4 * u : LP.ex0 + LP.exv * u01(ss, f);
-    const cam = i === 0 ? slide(ss, f, Ch(10.1, 2.2), Ch(-16, 13.5), 0.15, 50) : slide(ss, f, Ch(LP.x, LP.z), Ch(LP.lx, LP.lz), 0.15, LP.fov);
-    const c2: Cam = i === 0 ? { ...cam, pos: [cam.pos[0], 1.75, cam.pos[2]], look: [cam.look[0], 2.5, cam.look[2]] } : { ...cam, pos: [cam.pos[0], LP.y, cam.pos[2]], look: [cam.look[0], LP.ly, cam.look[2]] };
+    const cam = i === 0 ? slide(ss, f, Ch(10.1, 2.2), Ch(-16, 13.5), 0.15, 56) : slide(ss, f, Ch(LP.x, LP.z), Ch(LP.lx, LP.lz), 0.15, LP.fov);
+    const c2: Cam = i === 0 ? { ...cam, pos: [cam.pos[0], 1.75, cam.pos[2]], look: [cam.look[0], 2.3, cam.look[2]] } : { ...cam, pos: [cam.pos[0], LP.y, cam.pos[2]], look: [cam.look[0], LP.ly, cam.look[2]] };
     return { light: "chicago", dof: 0.05, focus: head(C), cam: c2, closeup: true, el: { x: ex }, elCrop: true, people: [P("yerkes", C, "smile", -0.6, { heading: i === 0 ? PI / 2 : faceTo(C, c2.pos) })],
       subjects: [["the elevated car", St(BLK.CHI + ex, CHI.elY + 1.9, CHI.elZ - 1.5), 1.0], ["Yerkes", head(C), 0.25]],
       // (fix 5: the car was cut by the left and top edges with its right end in frame) the car whole on the structure
@@ -382,7 +382,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const C: V3 = [BLK.QUAY + SB.x, 7.0, QUAY.ship + 0.6];
     const cam = slide(ss, f, [BLK.QUAY + SB.x, SB.y, SB.z], [BLK.QUAY + SB.x, SB.ly, QUAY.ship], 0.3, SB.fov);
     return { light: "philly", dof: 0, focus: head(C), cam, shadowR: 50, people: [P("yerkes", C, "smile", 0, { air: true, heading: PI, wave: 1 })],
-      subjects: [["Yerkes", head(C), 0.25], ["the ship", [BLK.QUAY + SB.x + 1.2, 5.4, QUAY.ship - 0.05], 0.5]] }; },
+      subjects: [["Yerkes", head(C), 0.25], ["the ship", [BLK.QUAY + SB.x + 1.2, 7.6, QUAY.ship - 0.05], 0.5]] }; },
   // From 1900, he took over stalled tube schemes:: in a half-dug tube tunnel at its stopped shield, Yerkes and the engineer
   // looking over the tunnel plan held between them (framed lower: fault 13, the stamp clear of the hat)
   tunnel: (s, f) => { const Y = Tb(TUN.x + TT.yx, 0, TUN.face - TT.z), E = Tb(TUN.x + TT.ex, 0, TUN.face - TT.z + 0.15);
@@ -464,7 +464,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // alike) no people: from high over the far bank, a three-quarter view of the whole station, hall, roof and four chimneys,
     // its river front and the water below
     if (i === 1) { const cam = slide(ss, f, St(BLK.LOTS + BH.x, BH.y, LOTS.st + BH.z), St(BLK.LOTS + BH.lx, BH.ly, LOTS.st + LOTS.d / 2), 3.0, BH.fov);
-      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 90, subjects: [["the power station", St(BLK.LOTS, 30, LOTS.st + LOTS.d / 2), 6]],
+      return { light: "london", dof: 0, focus: Lt(0, LOTS.st), cam, shadowR: 90, subjects: [["the power station", St(BLK.LOTS, 12, LOTS.st - 0.2), 6]],
         wholes: [["the power station", St(BLK.LOTS - LOTS.w / 2, 0, LOTS.st), St(BLK.LOTS + LOTS.w / 2, LOTS.chimH, LOTS.st + LOTS.d)]] }; }
     const cam = slide(ss, f, St(BLK.LOTS + BG.x, BG.y, LOTS.st - BG.d), St(BLK.LOTS + BG.lx, BG.ly, LOTS.st), 2.0, BG.fov);
     // (fix 5) no specks of idle workmen at the door (2 % tall, three in a row doing nothing)
@@ -502,7 +502,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const cam = i === 0 ? slide(ss, f, Rm(DD.x, DD.y, DD.z), Rm(DD.lx, DD.ly, DD.lz), 0.08, DD.fov) : slide(ss, f, Rm(DD.x2, DD.y2, DD.z2), Rm(DD.lx2, DD.ly2, DD.lz2), 0.12, DD.fov2);
     return { light: "hotel", dof: 0.05, focus: i === 0 ? Rm(HOTEL.standX, 1.6, HOTEL.standZ) : Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.0), cam, rug: i === 1 ? { p: Rm(-0.3, 0, 0.9), w: 4.0, d: 2.6 } : undefined,  // (fix 5) the rug past both edges in the bed picture; none in the first (it was cut by one edge)
      
-      subjects: i === 0 ? [["the empty chair", Rm(HOTEL.chairX, 0.95, HOTEL.chairZ - 0.2), 0.3], ["his top hat", Rm(HOTEL.standX, 1.9, HOTEL.standZ - 0.17), 0.2]] : [["the made bed", Rm(HOTEL.bedX, 0.7, ROOM.z1 - 1.2), 0.3]],
+      subjects: i === 0 ? [["the empty chair", Rm(HOTEL.chairX, 0.95, HOTEL.chairZ - 0.2), 0.3], ["his top hat", Rm(HOTEL.standX, 1.9, HOTEL.standZ - 0.17), 0.2]] : [["the made bed", Rm(HOTEL.bedX, 0.85, ROOM.z1 - 0.45), 0.3]],
       wholes: i === 0 ? [["the hat stand", Rm(HOTEL.standX - 0.26, 0, HOTEL.standZ - 0.25), Rm(HOTEL.standX + 0.26, 2.0, HOTEL.standZ + 0.25)], ["the armchair", Rm(HOTEL.chairX - 0.5, 0, HOTEL.chairZ - 0.5), Rm(HOTEL.chairX + 0.5, 1.05, HOTEL.chairZ + 0.5)]]
         : [["the window", Rm(HOTEL.winX - 0.75, 0.55, ROOM.z1 - 0.2), Rm(HOTEL.winX + 0.75, 2.92, ROOM.z1)], ["the bed", Rm(HOTEL.bedX - 0.66, 0, ROOM.z1 - 2.05), Rm(HOTEL.bedX + 0.66, 1.25, ROOM.z1)], ["the bedside lamp", Rm(HOTEL.bedX + 0.8, 0, ROOM.z1 - 0.5), Rm(HOTEL.bedX + 1.3, 1.22, ROOM.z1 - 0.06)]] }; },
   // Not one of his tube lines had opened.: an unfinished station: tiled but no boards, no train, no passengers: one navvy holding
