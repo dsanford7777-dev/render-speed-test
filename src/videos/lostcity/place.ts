@@ -96,7 +96,7 @@ export const cellAt = (P: Plan, i: number, k: number): [number, number] => { con
   return [P.cx + lx * c - lz * s, P.cz + lx * s + lz * c]; };
 export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent";
 export const MUS_DOOR: [number, number] = [MUS.x - 6.2, MUS.z];
-export const RE_PUEBLO: Plan = { cx: MUS.x - 2, cz: MUS.z + 24, nx: 3, nz: 2, cell: 2.5, ry: 0, skip: new Set(), two: new Set(["2,0", "2,1"]) };
-export const PIT: [number, number] = [MUS.x - 6, MUS.z - 24];
+export const RE_PUEBLO: Plan = { cx: MUS.x - 4, cz: MUS.z - 21, nx: 3, nz: 2, cell: 2.5, ry: 0, skip: new Set(), two: new Set(["2,0", "2,1"]) };
+export const PIT: [number, number] = [MUS.x + 5, MUS.z - 31];
 export const ARCH_R = 140;
 export const archZ = (x: number) => DAM_Z + ARCH_R - Math.sqrt(Math.max(0, ARCH_R * ARCH_R - x * x));

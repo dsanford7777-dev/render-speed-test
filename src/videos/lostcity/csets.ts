@@ -183,7 +183,7 @@ vec2 grad(vec2 p, float t, float px){
 
 // ---------------- the ground's colour ----------------
 const hex = (s: string) => new THREE.Color(s);
-const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), FLAT = [hex("#c2a482"), hex("#b0946e")], WET = hex("#8a7660");
+const DES = [hex("#c09a76"), hex("#b0835e"), hex("#cdaa84")], DES_DK = hex("#8e6348"), FLAT = [hex("#d8bc96"), hex("#ccae88")], WET = hex("#8a7660");
 const groundCol = (x: number, z: number, out: THREE.Color) => {
   const y = lakeY(x, z), e = 1.5, s = Math.hypot(lakeY(x + e, z) - lakeY(x - e, z), lakeY(x, z + e) - lakeY(x, z - e)) / (2 * e);
   const a = z + 0.6 * x, b = y + 0.3 * x;
@@ -212,7 +212,7 @@ const jag = (g: THREE.BufferGeometry, top: number, side: number, k: number) => {
 const wallSeg = (b: Batch, mat: THREE.Material, ax: number, az: number, bx: number, bz: number, gy: (x: number, z: number) => number, h: number, t: number, k: number, broken: boolean) => {
   const L = Math.hypot(bx - ax, bz - az), x = (ax + bx) / 2, z = (az + bz) / 2, y = gy(x, z) - 0.3, ang = Math.atan2(bz - az, bx - ax);
   const g = new THREE.BoxGeometry(L + t * 0.9, h + 0.3, t, Math.max(2, Math.round(L / 0.5)), broken ? 3 : 1, 1);
-  if (broken) jag(g, h * 0.5, 0.05, k); else jag(g, 0.04, 0.025, k);
+  if (broken) jag(g, h * 0.28, 0.04, k); else jag(g, 0.04, 0.025, k);
   b.add(g, mat, new THREE.Matrix4().compose(V(x, y + (h + 0.3) / 2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -ang, 0)), V(1, 1, 1))); };
 
 // ---------------- the Lost City ----------------
@@ -226,14 +226,14 @@ const walls = (P: Plan) => { const out: [number, number, number, number, number]
   for (let k = 0; k <= P.nz; k++) for (let i = 0; i < P.nx; i++) if (has(P, i, k - 1) || has(P, i, k)) { const lz = (k - P.nz / 2) * P.cell, lx = (i - (P.nx - 1) / 2) * P.cell; const [ax, az] = w(lx - h, lz), [bx, bz] = w(lx + h, lz); out.push([ax, az, bx, bz, i * 13 + k * 29 + 500]); }
   return out; };
 /** the houses as ruins (1924-1935): low broken adobe and stone walls, rubble along them */
-const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), m1 = M("lcAdobeR1", "#b48a66", { flatShading: true }), m2 = M("lcAdobeR2", "#a27a58", { flatShading: true }), m3 = M("lcStoneR", "#9a8670", { flatShading: true });
+const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), m1 = M("lcAdobeR1", "#9c6848", { flatShading: true }), m2 = M("lcAdobeR2", "#885a3e", { flatShading: true }), m3 = M("lcStoneR", "#86766a", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
   plans.forEach((P, pi) => walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < 0.08) return;
     const L = Math.hypot(bx - ax, bz - az), n = 2;
     for (let j = 0; j < n; j++) { const u0 = j / n, u1 = (j + 1) / n, h = 0.35 + 0.75 * rr(kk * 3.1 + j * 5.3);
       wallSeg(b, rr(kk + j) > 0.6 ? m2 : rr(kk * 2 + j) > 0.25 ? m1 : m3, ax + (bx - ax) * u0, az + (bz - az) * u0, ax + (bx - ax) * u1, az + (bz - az) * u1, gy, h, 0.42, kk * 3 + j, true); }
     // fallen adobe along the wall's foot
-    for (let q = 0; q < 3; q++) { const u = rr(kk * 7.7 + q), sd = (rr(kk * 3.3 + q) - 0.5) * 1.1, x = ax + (bx - ax) * u - (bz - az) / L * sd, z = az + (bz - az) * u + (bx - ax) / L * sd, w = 0.18 + 0.22 * rr(kk + q * 9);
+    for (let q = 0; q < 3; q++) { const u = rr(kk * 7.7 + q), sd = (rr(kk * 3.3 + q) - 0.5) * 1.1, x = ax + (bx - ax) * u - (bz - az) / L * sd, z = az + (bz - az) * u + (bx - ax) / L * sd, w = 0.07 + 0.12 * rr(kk + q * 9);
       const g = new THREE.IcosahedronGeometry(1, 0); g.scale(w, w * 0.55, w * 0.8); jag(g, 0.05, w * 0.4, kk + q);
       b.add(g, m2, new THREE.Matrix4().compose(V(x, gy(x, z) + w * 0.15, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2 * rr(q), rr(kk * q) * 3, 0)), V(1, 1, 1))); } }));
   b.build(G); shadowAll(G); };
@@ -343,7 +343,7 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
     for (let k = 0; k < 6; k++) { const bs = bricks(); bs.position.set(x0 - 1.6, gy(x0 - 1.6, z0 + 3 + k * 4), z0 + 3 + k * 4); bs.rotation.y = 0.2 * rr(k); G.add(bs); }
   }
   b.build(G);
-  if (done) { const sx = x0 - 0.36, sy = gy(x0, MUS.z) + 3.9, face = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), new THREE.MeshLambertMaterial({ map: museumSignTex() })); face.rotation.y = -Math.PI / 2; face.position.set(sx - 1.82, sy - 0.25, MUS.z); G.add(face); }
+  if (done) { const sx = x0 - 0.36, sy = gy(x0, MUS.z) + 4.15, face = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), new THREE.MeshLambertMaterial({ map: museumSignTex() })); face.rotation.y = -Math.PI / 2; face.position.set(x0 - 2.52, sy, MUS.z); const bd = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.0, 3.7), M("lcSignBd", "#4a3020")); bd.position.set(x0 - 2.47, sy, MUS.z); G.add(bd); void sx; G.add(face); }
   shadowAll(G); };
 /** the rebuilt pueblo (a two-storey block of rooms, a ladder) and the pit house (an earth mound, a hatch, ladder poles) */
 const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]); const m = new THREE.Mesh(new THREE.SphereGeometry(4.2, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.32, 1), M("lcPit", "#a88262", { flatShading: true }));
@@ -391,6 +391,8 @@ export function buildValley(): Valley {
   // the museum (half-built and done), the rebuilt pueblo and the pit house
   const musDone = new THREE.Group(), musBuild = new THREE.Group(); G.add(musDone, musBuild); museum(musDone, true); museum(musBuild, false);
   { const rg = new THREE.Group(); pueblo(rg, [RE_PUEBLO]); pithouse(rg); musDone.add(rg); }
+  // sets carry no ink line (background rules): only the people and the props in hands are inked
+  G.traverse((o) => o.layers.set(NOINK));
   const props = new Props(G);
   return { group: G, water, waterMesh, skies, ruins: ruinsG, pueblo: puebloG, camp, musDone, musBuild, props };
 }
@@ -440,5 +442,6 @@ export function buildDam(): DamSet {
   const sh = new THREE.Shape(); sh.moveTo(-700, 900); for (let i = 0; i <= 40; i++) { const x = -90 + 180 * i / 40; sh.lineTo(x, -(archZ(x) - 3.5)); } sh.lineTo(700, 900); sh.closePath();
   const upMesh = new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2), up.mat); upMesh.position.set(ox, 0, 0); upMesh.layers.set(NOINK); G.add(upMesh);
   const downMesh = new THREE.Mesh(new THREE.PlaneGeometry(1400, 700, 1, 1).rotateX(-Math.PI / 2), down.mat); downMesh.position.set(ox, 1.2, archZ(0) + 350 + 2); downMesh.layers.set(NOINK); G.add(downMesh);
+  G.traverse((o) => o.layers.set(NOINK));
   return { group: G, up, upMesh, down, downMesh };
 }

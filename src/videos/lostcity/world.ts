@@ -35,7 +35,7 @@ const LP: Record<Light, LightPreset> = {
 };
 const LK: WorldLook = LOOK.day;
 const BG: Record<Light, string> = { day: "#dfe0da", old: "#e4d8c8", late: "#e0bc98", dam: "#e2e2dc" };
-const SUN: Record<Light, V3> = { day: SUN_DAY, old: [0.62, 0.5, 0.6], late: [-0.55, 0.3, 0.78], dam: [0.35, 0.75, 0.55] };
+const SUN: Record<Light, V3> = { day: SUN_DAY, old: [-0.62, 0.5, 0.45], late: [-0.55, 0.3, 0.78], dam: [0.35, 0.75, 0.55] };
 type SetKey = "lake" | "dam";
 const SETOF: Record<Light, SetKey> = { day: "lake", old: "lake", late: "lake", dam: "dam" };
 const LAMPLIT = new Set<Light>([]);
