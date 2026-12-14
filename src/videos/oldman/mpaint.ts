@@ -55,13 +55,14 @@ export const coinTex = () => ctex("omCoin2", 512, 512, (g) => {
   g.font = "bold 22px serif"; for (let i = 0; i < 9; i++) { const a = ((-30 + i * 8.5) * Math.PI) / 180; g.fillText("\u2605", c + Math.cos(a) * 184, c + Math.sin(a) * 184); }
 });
 
-/** a 1990s New Hampshire plate: white, green letters, NEW HAMPSHIRE across the top, the profile at the left, LIVE FREE OR DIE
- *  along the bottom (30 x 15 cm) */
-export const plateTex = () => ctex("omPlate", 600, 300, (g) => {
+/** a 1990s New Hampshire plate: white, green letters, NEW HAMPSHIRE across the top, the Old Man's profile big in the middle
+ *  between the two groups of figures (as on the 1987-98 plates), LIVE FREE OR DIE along the bottom (30 x 15 cm) (contact review
+ *  3: a small profile at the left edge read as a dark blob at phone size) */
+export const plateTex = () => ctex("omPlate2", 600, 300, (g) => {
   g.fillStyle = "#f4f6f0"; g.fillRect(0, 0, 600, 300); g.strokeStyle = "#1e6a3a"; g.lineWidth = 12; g.strokeRect(8, 8, 584, 284);
-  g.fillStyle = "#1e6a3a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 40px sans-serif"; g.fillText("NEW HAMPSHIRE", 300, 46);
-  g.font = "bold 112px sans-serif"; g.fillText("238 401", 368, 160); g.font = "bold 32px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 262);
-  g.fillStyle = "#3a5a4a"; profilePath(g, 22, 92, 130, true); g.fill();
+  g.fillStyle = "#1e6a3a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 38px sans-serif"; g.fillText("NEW HAMPSHIRE", 300, 40);
+  g.font = "bold 104px sans-serif"; g.fillText("238", 128, 160); g.fillText("401", 486, 160); g.font = "bold 28px sans-serif"; g.fillText("LIVE FREE OR DIE", 300, 274);
+  g.fillStyle = "#1e6a3a"; profilePath(g, 238, 64, 192, true); g.fill();
 });
 
 /** the state route sign: a white square, the Old Man's profile in black, the route number in it (NH 18 runs through the notch) */

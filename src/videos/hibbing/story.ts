@@ -404,7 +404,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the visitor", head(T), 0.25]] }; },
   // used to be. Would you have moved?: the visitor turns to us at the railing, smiling, the pit behind him (the end card: the
   // mascot walks in at the left and smacks Subscribe; the visitor framed low so the card clears his hat)
-  end: (s, f) => { const T = Td(-1.6, 0.08, VIEW.z - 0.6);
+  // (round 5 g05: the visitor stands 0.17 m further along the rail, toward screen left, so his hat brim stays left of the
+  // Like/Share column, x 84 %)
+  end: (s, f) => { const T = Td(-1.43, 0.08, VIEW.z - 0.6);
     const cam = move({ pos: Td(-1.05, 1.75, VIEW.z - 6.4), look: Td(-1.0, 1.68, VIEW.z + 2), fov: 46 }, { pos: Td(-1.2, 1.75, VIEW.z - 6.0), look: Td(-1.15, 1.68, VIEW.z + 2), fov: 46 }, f, s.a, s.b);
     return { light: "today", dof: 0.04, focus: head(T), cam,
       people: [P("tourist", T, "beam", 0.3, { y0: 0.08, heading: PI })],
