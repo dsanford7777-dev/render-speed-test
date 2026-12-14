@@ -95,12 +95,17 @@ export const damY = (x: number, z: number) => { const c = 6 * Math.sin(z * 0.013
   // walls: steep, bulging, rounded (no strata), up to a rough rim, then rolling desert
   let y = d < 14 ? 0 : Math.min(CANYON_H, (d - 14) / 0.55); y += (4 * Math.sin(z * 0.07 + x * 0.05) * Math.sin(x * 0.11 - z * 0.03) + 2.5 * Math.sin(z * 0.19 + 1.3 * x * 0.1)) * sstep(14, 30, d);
   y += 25 * sstep(CANYON_H + 30, 400, d * 0.55 + 14) * (0.6 + 0.4 * Math.sin(z * 0.01 + x * 0.007));
-  return y + damRock(x, z) * sstep(14.5, 19, d) * (1 - sstep(178, 196, d)); };
+  return y + damRock(x, z) * sstep(14.5, 19, d) * (1 - sstep(ROCK_TOP[0], ROCK_TOP[1], d)); };
 /** (Lost City review 3, N15: both canyon walls read as smooth flat brown slabs, cardboard) rounded rock bosses on the walls only (from the waterline to the rim; the desert above stays smooth) at
  *  three sizes (about 40, 17 and 8 m across on the face), products of sines on a lightly warped grid, so they are round on the
  *  61-degree face (x is squeezed about 2:1 by the slope) and never run in long slanted ridges or ruled lines. Mirrored in damGLSL */
+// (Lost City review 4, new fault 5: from high over the canyon the walls read as crumpled foil with needle-spike skylines) the
+// bosses had run on past the rim (d 66) across the flat desert top to d 178, where their 4-9 m bumps stood up as spikes along
+// both skylines: they now stop at the rim (ROCK_TOP, d 58-70), and the smallest bosses are cut to a trace, the big ones grown,
+// so what is left reads as large round lumps at a distance
+export const ROCK_TOP: [number, number] = [58, 70];
 export const damRock = (x: number, z: number) => { const zz = z + 5 * Math.sin(x * 0.29 + 0.4), xx = x + 1.6 * Math.sin(z * 0.21 + 1.2);
-  return 3.6 * Math.sin(zz * 0.15) * Math.sin(xx * 0.31 + 1) + 2.1 * Math.sin(zz * 0.36 + 2) * Math.sin(xx * 0.72 + 0.3) + 1.0 * Math.sin(zz * 0.8 + 0.5) * Math.sin(xx * 1.6 + 1.3); };
+  return 4.4 * Math.sin(zz * 0.15) * Math.sin(xx * 0.31 + 1) + 1.7 * Math.sin(zz * 0.36 + 2) * Math.sin(xx * 0.72 + 0.3) + 0.3 * Math.sin(zz * 0.8 + 0.5) * Math.sin(xx * 1.6 + 1.3); };
 
 // ---- the houses (plans shared by the sets and the story) ----
 /** a house of rooms: nx by nz cells of `cell` metres round (cx, cz), turned ry; rooms in `skip` left out; `two`: a second storey */
