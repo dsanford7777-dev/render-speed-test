@@ -204,6 +204,8 @@ export class HbWorld {
       this.shown.push([pp.crop ? "~piece" : `piece ${i + 1}`, g], [pp.crop ? "~crib" : `piece ${i + 1}'s timbers`, c]);
       if (pp.pull === "crawler" && pp.pullAt) { const cw = this.crawlers[cwi++]; place(cw, { p: pp.pullAt, yaw: pp.yaw ?? 0 }); this.shown.push(["the crawler", cw]);
         const a = (cw.userData.ring as THREE.Vector3).clone().applyMatrix4(cw.matrixWorld), ring = (c.userData.ring as THREE.Vector3).clone().applyMatrix4(c.matrixWorld); rod(this.chains[chi++], a, ring); } }); }
+    // a thicker tow chain where the picture is about the tow (it must read as joining the puller to the house)
+    if (st.chainW) for (const m of this.chains) if (m.visible) { m.scale.x = st.chainW; m.scale.z = st.chainW; }
     for (const [k, o] of [["tractor", this.tractors[tri]], ["crawler", this.crawlers[cwi]]] as const) { const q = st[k]; if (!q || !o) continue; place(o, q); this.shown.push([q.crop ? "~" + k : `the ${k}`, o]); }
   }
 
@@ -236,7 +238,7 @@ export class HbWorld {
     this.town.group.visible = set === "town"; this.road.group.visible = set === "road"; this.south.group.visible = set === "south"; this.today.group.visible = set === "today"; this.room.group.visible = set === "room";
     if (set === "town") { this.town.north.visible = !st.northGone; this.town.pitStuff.visible = !st.noPitStuff; }
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
-      this.room.mapMarked.visible = !!st.mapMarked; this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
+      this.room.mapMarked.visible = !!st.mapMarked; this.room.officeDesk.visible = !st.noDesk; this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);
         if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } this.roomSign.position.set(...rs.p); this.roomSign.scale.set(rs.w, rs.w * (rs.sub ? 420 : 320) / 1536, 1); } }
     this.poseMovers(st);

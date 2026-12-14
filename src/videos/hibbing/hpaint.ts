@@ -104,21 +104,41 @@ export const treadTex = () => ctex("hbTread", 128, 512, (g) => {
   for (let y = 0; y < 512; y += 32) { g.fillStyle = "#4a4642"; g.fillRect(0, y, 128, 12); g.fillStyle = "#1a1816"; g.fillRect(0, y + 12, 128, 3); }
 });
 
-/** the company's map of the town: the street grid on the plateau, the pit round it on three sides in rust, the north end
- *  hatched red (no words) */
-export const mapTex = (marked: boolean) => ctex("hbMap" + (marked ? "M" : ""), 1024, 720, (g) => {
-  g.fillStyle = "#efe4c8"; g.fillRect(0, 0, 1024, 720); g.strokeStyle = "#3a2a1e"; g.lineWidth = 14; g.strokeRect(10, 10, 1004, 700);
-  // the pit: concentric rust bands round the plateau (east, north, west)
-  for (let k = 0; k < 5; k++) { g.fillStyle = ["#c86a3a", "#b45a32", "#9e4c2a", "#8a4024", "#76361e"][k]; const m = 40 + k * 34;
-    g.fillRect(m, m, 1024 - 2 * m, 720 - m - 10); }
-  g.fillStyle = "#e8dcbc"; g.fillRect(230, 220, 564, 490);
-  g.strokeStyle = "#5a4a3a"; g.lineWidth = 6;
-  for (let x = 270; x < 794; x += 70) { g.beginPath(); g.moveTo(x, 220); g.lineTo(x, 710); g.stroke(); }
-  for (let y = 260; y < 710; y += 60) { g.beginPath(); g.moveTo(230, y); g.lineTo(794, y); g.stroke(); }
-  if (marked) { g.fillStyle = "rgba(210,40,30,0.38)"; g.fillRect(232, 222, 560, 210); g.strokeStyle = "#c82a22"; g.lineWidth = 12; g.strokeRect(232, 222, 560, 210);
-    g.lineWidth = 6; for (let s = -200; s < 560; s += 36) { g.beginPath(); g.moveTo(232 + Math.max(0, s), 222 + Math.max(0, -s)); g.lineTo(232 + Math.min(560, s + 210), 222 + Math.min(210, 210 - Math.max(0, s + 210 - 560))); g.stroke(); } }
-  // a north arrow
-  g.fillStyle = "#2a1e16"; g.beginPath(); g.moveTo(940, 70); g.lineTo(915, 140); g.lineTo(965, 140); g.closePath(); g.fill();
+/** the company's paper map of Hibbing: the town's street grid (blocks with little houses) on its plateau, the open pit drawn
+ *  round it on the east, north and west as a rust-coloured hole with bench contour lines, a north
+ *  arrow; marked: the north end of town hatched red (round 4: the old one read as a window, all frames and panes) */
+export const mapTex = (marked: boolean) => ctex("hbMap2" + (marked ? "M" : ""), 1024, 720, (g) => {
+  g.fillStyle = "#f1e7cc"; g.fillRect(0, 0, 1024, 720);
+  // the town's plateau (x 190-834, y 190-700); the pit round it, its rim wavy
+  const X0 = 190, X1 = 834, Y0 = 190, wav = (k: number) => Math.sin(k * 0.9) * 9 + Math.sin(k * 2.3) * 5;
+  const ring = (d: number) => { const pts: [number, number][] = []; let k = 0;
+    for (let y = 700; y >= Y0 - d; y -= 30) pts.push([X0 - d + wav(k++), y]);
+    for (let x = X0 - d; x <= X1 + d; x += 30) pts.push([x, Y0 - d + wav(k++)]);
+    for (let y = Y0 - d; y <= 700; y += 30) pts.push([X1 + d + wav(k++), y]); return pts; };
+  const poly = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); };
+  // pit: the outer rim filled light rust, each bench down darker, the floor darkest
+  // (benches step down from both rims to a dark floor in the middle of the band, so it reads as a hole round the town)
+  ([[150, "#d8966a"], [128, "#c27a4a"], [106, "#a45c36"], [84, "#8a4a2c"], [62, "#a45c36"], [40, "#c27a4a"], [18, "#d8966a"]] as [number, string][]).forEach(([d, c]) => {
+    poly(ring(d)); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = "#5a2e1a"; g.lineWidth = 3.5; poly(ring(d)); g.stroke(); });
+  // the plateau the town sits on
+  poly(ring(0)); g.closePath(); g.fillStyle = "#eadfbe"; g.fill(); g.strokeStyle = "#3a2a1e"; g.lineWidth = 6; poly(ring(0)); g.stroke();
+  // streets and blocks: pale streets between tan blocks, each block with a row of little red-roofed houses
+  const SW = 18, BW = 82, BH = 64;
+  for (let y = Y0 + 22; y + BH < 696; y += BH + SW) for (let x = X0 + 24; x + BW < X1 - 16; x += BW + SW) {
+    g.fillStyle = "#cfb07e"; g.fillRect(x, y, BW, BH); g.strokeStyle = "#7a5a3a"; g.lineWidth = 2.5; g.strokeRect(x, y, BW, BH);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { g.fillStyle = "#9a3e2a"; g.fillRect(x + 8 + i * 25, y + 8 + j * 30, 17, 18); } }
+  // the main street down the middle, wider
+  g.fillStyle = "#f6efda"; g.fillRect(500, Y0 + 6, 22, 500);
+  // (no words on the map: the y1912 shot frames it past the right edge, and a cut word reads as a cut sign)
+  // the north arrow in a circle, bottom left
+  g.fillStyle = "#f6efda"; g.beginPath(); g.arc(96, 620, 52, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#2a1e16"; g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#2a1e16"; g.beginPath(); g.moveTo(96, 574); g.lineTo(76, 640); g.lineTo(96, 626); g.lineTo(116, 640); g.closePath(); g.fill();
+  if (marked) { const y1 = 410; g.save(); g.beginPath(); g.rect(X0 + 4, Y0 + 4, X1 - X0 - 8, y1 - Y0); g.clip();
+    g.fillStyle = "rgba(214,36,28,0.42)"; g.fillRect(X0, Y0, X1 - X0, y1 - Y0); g.strokeStyle = "#c41e18"; g.lineWidth = 9;
+    for (let s = -400; s < 700; s += 38) { g.beginPath(); g.moveTo(X0 + s, y1); g.lineTo(X0 + s + 260, Y0 - 40); g.stroke(); } g.restore();
+    g.strokeStyle = "#c41e18"; g.lineWidth = 12; g.strokeRect(X0 + 4, Y0 + 4, X1 - X0 - 8, y1 - Y0); }
+  // the map's own edge
+  g.strokeStyle = "#3a2a1e"; g.lineWidth = 14; g.strokeRect(7, 7, 1010, 706);
 });
 
 /** a painted board with one line (no frame line inside: framed by its own wooden rim in the set) */

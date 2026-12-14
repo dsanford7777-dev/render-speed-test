@@ -480,13 +480,13 @@ export function buildToday(): TodaySet {
 }
 
 export type RoomKind = "office" | "hall" | "archive";
-export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; lamp: THREE.PointLight; win: THREE.PointLight };
+export type RoomSet = { group: THREE.Group; dress: Record<RoomKind, THREE.Group>; map: THREE.Mesh; mapMarked: THREE.Mesh; lamp: THREE.PointLight; win: THREE.PointLight; officeDesk: THREE.Group };
 /** one room: plaster walls over a wood wainscot, a plank floor, a ceiling, tall windows on the left wall (glass), a panelled door
  *  in a frame with a knob on the right wall; three dressings */
 export function buildRoom(): RoomSet {
   const G = new THREE.Group(), ox = SET.room[0], rb = new Batch(), W = ROOM.w, z0 = ROOM.z0, z1 = ROOM.z1, h = ROOM.h;
   const plaster = M("hbPlaster", "#d8ccb0"), wain = lam("hbWain", () => ({ map: rep(planksHD(), 1, 0.4), color: "#7a5434" })), floorM = lam("hbFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#9a7a58" }));
-  rb.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), floorM); rb.add(B(ox - W / 2, h, z0, ox + W / 2, h + 0.1, z1), M("hbCeil", "#e8e0cc"));
+  rb.add(B(ox - W / 2, -0.1, z0, ox + W / 2, 0, z1), floorM); rb.add(boxGeo(V(ox - W / 2, h, z0), V(ox + W / 2, h + 0.1, z1), 0, true), new THREE.MeshBasicMaterial({ color: "#c2b8a2" })); // (its underside drawn: a box has no bottom face by default, so the ceiling was the dark background)
   rb.add(B(ox - W / 2, 0, z1, ox + W / 2, h, z1 + 0.1), plaster); rb.add(B(ox - W / 2 - 0.1, 0, z0, ox - W / 2, h, z1), plaster); rb.add(B(ox + W / 2, 0, z0, ox + W / 2 + 0.1, h, z1), plaster);
   rb.add(B(ox - W / 2, 0, z1 - 0.04, ox + W / 2, 1.0, z1), wain); rb.add(B(ox - W / 2, 0, z0, ox - W / 2 + 0.04, 1.0, z1), wain); rb.add(B(ox + W / 2 - 0.04, 0, z0, ox + W / 2, 1.0, z1), wain);
   rb.add(B(ox - W / 2, h - 0.18, z1 - 0.08, ox + W / 2, h, z1), M("hbCrown", "#f0e8d8"));
@@ -507,7 +507,8 @@ export function buildRoom(): RoomSet {
     b.add(B(ox + x - w / 2 + 0.05, 0.3, z + d / 2 - 0.08, ox + x + w / 2 - 0.05, DESK.y - 0.05, z + d / 2 - 0.04), m); b.build(R, true); };
   // office: the company's map board on the back wall, a desk, the company's name over the board
   let map: THREE.Mesh, mapMarked: THREE.Mesh;
-  { const R = dress.office; desk(R, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
+  const officeDesk = new THREE.Group(); dress.office.add(officeDesk);
+  { const R = dress.office; desk(officeDesk, DESK.x, DESK.z, DESK.w, DESK.d, "#5a3a24");
     const fb = new Batch(); fb.add(B(ox + BOARD.x - BOARD.w / 2 - 0.08, BOARD.y - BOARD.h / 2 - 0.08, BOARD.z - 0.02, ox + BOARD.x + BOARD.w / 2 + 0.08, BOARD.y + BOARD.h / 2 + 0.08, BOARD.z + 0.04), M("hbMapF", "#3a2416")); fb.build(R, true);
     map = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapA", () => ({ map: mapTex(false) }))); map.rotation.y = Math.PI; map.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.03); R.add(map);
     mapMarked = new THREE.Mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), lam("hbMapB", () => ({ map: mapTex(true) }))); mapMarked.rotation.y = Math.PI; mapMarked.position.set(ox + BOARD.x, BOARD.y, BOARD.z - 0.031); R.add(mapMarked);
@@ -534,7 +535,7 @@ export function buildRoom(): RoomSet {
     b.build(R, true); }
   const lamp = new THREE.PointLight("#ffe2b0", 4, 12, 1.4); lamp.position.set(ox, 3.2, 0.4); G.add(lamp);
   const win = new THREE.PointLight("#e8f0ff", 6, 14, 1.2); win.position.set(ox + W / 2 - 0.8, 2.2, -0.9); G.add(win);
-  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, lamp, win };
+  noInk(G); return { group: G, dress, map: map!, mapMarked: mapMarked!, lamp, win, officeDesk };
 }
 /** a 48-star flag (1912-1959) */
 const usFlag = () => { const c = document.createElement("canvas"); c.width = 380; c.height = 200; const g = c.getContext("2d")!;
