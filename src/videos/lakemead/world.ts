@@ -253,7 +253,7 @@ export class LmWorld {
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
-      this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown }, t);
+      this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown, macro: w.macro }, t);
     }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));

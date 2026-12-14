@@ -83,7 +83,7 @@ export type St3 = {
   /** where the cabin (the nose from inside) is, when not at its usual place high over the lake (set-local) */ cabinAt?: V3;
   /** today: the wreck's dark shape under the water at (x, z), this strong */ ghost?: [number, number, number];
   /** the sun as the water's glare sees it (a shot's own glare spot), when it is not the set's sun */ glareSun?: V3;
-  wreck?: { skin: Skin; finDown: boolean };
+  wreck?: { skin: Skin; finDown: boolean; macro?: boolean };
   /** foam round the torn-off engines lying in the water: (x, z, radius, strength) */ splash?: [number, number, number, number][];
   /** the whole town must be in frame: every foundation whole or fully out (Lake Mead recheck 5) */ townWhole?: boolean;
   /** the splash collar of thrown water round the belly where it meets the water, 0..1 (Lake Mead recheck 5) */ collar?: number;
@@ -324,7 +324,7 @@ const SB2 = TU("SB2", [5, 7.1, 20.2, -5.8, 2, 1.7, 66]);
 const DR = TU("DR", [0.3, 2.3, 20, 2, 12, 7, 3.0, 58]); // (Lake Mead fix 9: at the end of the swing the nose sat in the captions over empty water) closer, aimed higher: the nose runs into the bottom fifth // (Lake Mead fix 8: the bomber sat in the caption band over an empty lower quarter) closer, aimed at the plane
 const RZ = TU("RZ", [-1.8, 12.3, 13, 22.9, -2.4, -2, 3, 0, 62]); // (Lake Mead fix 7: engine 3's prop ran out of the left edge at the start) shifted left
 const MB = TU("MB", [3.2, 2.2, 2.6, -0.2, 52]); void MB;
-const MB2 = TU("MB2", [-2.0, 3.4, 4.1, 0.6, -1.9, -1.0, 50, 0.15, -0.15, -0.4]); // (Lake Mead fix 11: 2.7 m under the cowling the shells filled the frame like leaves) the same line as A, half as far: the cowling and its stubs on the crusted wing, the shells small, in clumps, crusted stones below
+const MB2 = TU("MB2", [-0.38, 0.8, -0.02, -0.2, 0.55, -0.4, 50, 0.06, -0.06, -0.06]); // (Lake Mead fix 12: the crust read as popcorn or cork at phone size) right up to the cowling's top and outboard flank, about half a metre off: its real shells (b29 macro) one by one, each a dark striped D-shaped dome big on screen // (Lake Mead fix 11: 2.7 m under the cowling the shells filled the frame like leaves) the same line as A, half as far
 const RB = TU("RB", [-3, 0, 0, -2, 0, 62]);
 const RA = TU("RA", [3.6, -0.6, 3.5, 3.3, -0.7, 3.3, -4.5, -3]); // (Lake Mead fix 11) A: the near raft a little left, the man in white clear of the Like column; was -3
 const T2A = TU("T2A", [0.0, 0.5, 0.5, 40, 12]); // (Lake Mead fix 11) rafts A: the captain's place in the raft (across, along the view), the side men's distance out, the far raft's bearing and distance
@@ -661,17 +661,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 11: from far behind the wreck was 9 % of the frame, a barrel with sticks, and the camera hardly moved) closer, off
     // its right rear quarter, craning up and round toward the tail
     const c0: Shot = { pos: Dp(SH11[0], SH11[1], SH11[2]), look: Dp(SH11[3], SH11[4], SH11[5]), fov: SH11[6], roll: -0.02 }, c1: Shot = { pos: Dp(SH11[7], SH11[8], SH11[9]), look: Dp(SH11[10], SH11[11], SH11[12]), fov: SH11[13], roll: 0.02 };
-    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: mv(s, f, c0, c1), fore: foreAt(mix(full(c0), full(c1), 0.5), 0.15, MOUND), subjects: [["the bomber", Dp(-1.2, 3.4, -6.2), 4] /* (Lake Mead fix 10: from behind, the mid point sat under the rear fuselage's top) a point on the rear fuselage's top */] }; },
+    return { light: "shallow", dof: 0, focus: WR_MID, wreck: MUSSEL, planeCrop: true, cam: mv(s, f, c0, c1), fore: foreAt(mix(full(c0), full(c1), 0.5), 0.15, MOUND), subjects: [["the bomber", Dp(-1.2, 3.4, -6.8), 4] /* (Lake Mead fix 12: the new ragged fin stump hid the old point from the low start; a little aft, still on the top, clear of it) (Lake Mead fix 10: from behind, the mid point sat under the rear fuselage's top) a point on the rear fuselage's top */] }; },
   // Tons of invasive mussels cover it...: close on the one engine still on the wing, its bent prop and nacelle crusted over
   // with shells, the wing and the fuselage behind it (Lake Mead review 2: a crust with no bomber part in it showed nothing)
   mussels: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(11, "mussels"))]);
     // (Lake Mead fix 6: one setup 2.1 s) B (on "mussels cover it"): close on the crusted nose, its glazing frames thick with shells
     // (Lake Mead fix 10: the crust read as sand or cork grain, and the glazed nose as white smears with its brown tip in the
     // captions) B: right up to the crusted engine's face, the shells big enough to see one by one, the hub and the blade stubs
-    if (i === 1) return { light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
-      fore: foreAt({ pos: add(WR_ENG3, MB2[0], MB2[1], MB2[2]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6] }, bedY(WR_ENG3[0] - SET.deep[0] + MB2[0] / 2, WR_ENG3[2] + MB2[2] / 2), MOUND),
+    if (i === 1) return { light: "shallow", dof: 0, focus: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), wreck: { ...MUSSEL!, macro: true }, planeCrop: true,
       cam: mv(s, f, { pos: add(WR_ENG3, MB2[0], MB2[1], MB2[2]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6], roll: 0.02 }, { pos: add(WR_ENG3, MB2[0] + MB2[7], MB2[1] + MB2[8], MB2[2] + MB2[9]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6], roll: -0.01 }),
-      subjects: [["the crusted engine", WR_ENG3, 1.2]] };
+      subjects: [["the crusted engine", add(WR_ENG3, MB2[3], MB2[4], MB2[5]), 0.3]] /* (Lake Mead fix 12) the macro view's own spot on the cowling: the engine's centre is out of this close frame */ };
     return { light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
     // (Lake Mead review 4: the engine filled the frame under the caption and read as lying loose in front of the wing) from above
     // and behind the wing: the crusted wing running up from the bottom of the frame into the nacelle, the engine and its curled
