@@ -394,15 +394,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // (round 4 group 12) the car keeps its engines and stopped props on their outriggers (withEngines) so it reads as an airship's
   // gondola; A is shot off the bow quarter (glazed bow, both props, the model overhead) with a bench near the lens; B cuts in on
   // "National", as the PENSACOLA pill lands, so the pill never covers the model in A
+  // (round 4 group 13) B: the visitor stands at the frame's left, facing right toward the car and its open door, his head
+  // over the plain wall left of the car's tail (out of the Like/Share column, clear of the banner, the nacelle and the prop), face
+  // above the caption band; the camera pans a little toward the tail end and holds nearly still so he does not drift
   museum: (s0, f) => { const [i, s] = beat(s0, f, [Wc(15, "national")]), q: BlimpPose = { p: Mu(0, 0.45 + 0.62 + MU_LIFT, 0), yaw: 0.0, carOnly: true, withEngines: true, door: 1, prop: 0, inside: true }, c = carIn(q, 0, 1.0, 0);
     let vis = Mu(0, 0, 0);
     if (i === 0) { const H = TU("MU", [13.5, -0.6, 6, -1.3, -0.3, -1.1, 57]);
       return { light: "museum", set: "museum", dof: 0, focus: c, shadowR: 30, blimp: q, blimpCrop: true,
         cam: mv(s, f, CT(c, H), slide(CT(c, H), -0.9, -0.2, -0.3)), subjects: [["the control car", c, 1]] }; }
-    const H = TU("MV", [11, -0.9, 13, -1, 1.0, 0, 50, 4.0, 0.9]); vis = fgPt(add(c, H[0], H[1], H[2]), add(c, H[3], H[4], H[5]), H[7], H[8], (x, z) => Mu(x, 0, z), SET.museum[0]);
+    const H = TU("MV", [11, -1.45, 13, -1, 1.0, 1.3, 56, 3.6, -0.78, 0.05, 0]); vis = fgPt(add(c, H[0], H[1], H[2]), add(c, H[3], H[4], H[5]), H[7], H[8], (x, z) => Mu(x, 0, z), SET.museum[0]);
     return { light: "museum", set: "museum", dof: 0.15, focus: head(vis, 1.4), shadowR: 20, blimp: q, blimpCrop: true,
-      people: [P("visitor", vis, "firm", 0, { side: { phase: 0, mirror: true, stand: true } })],
-      cam: mv(s, f, CT(c, H), slide(CT(c, H), 0.4, 0, -0.3)), subjects: [["the visitor", head(vis, 1.4), 0.25], ["the car's door", carIn(q, -1.1, 1.0, CAR_W / 2), 0.2]] }; },
+      people: [P("visitor", vis, "firm", 0, { side: { phase: 0, mirror: false, stand: true } })],
+      cam: mv(s, f, CT(c, H), slide(CT(c, H), H[9] ?? 0.4, 0, H[10] ?? -0.3)), subjects: [["the visitor", head(vis, 1.4), 0.25], ["the car's door", carIn(q, -1.1, 1.0, CAR_W / 2), 0.2]] }; },
   // What do you think happened out there?: the beach in the late light: one of the surf fishermen at the water's edge, looking
   // out to sea, driftwood near us; no blimp (the subscribe card comes in over it: the shared card, the mascot walks in and
   // smacks Subscribe)

@@ -64,7 +64,7 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
   if (kind === "ore") { // a heap of iron ore dumped by the street: rust-red lumps, flat-shaded, heaped up to the middle
-    const ore = lam("hbOreHeap", () => ({ color: "#9a4428", flatShading: true })), ore2 = lam("hbOreHeap2", () => ({ color: "#7a3220", flatShading: true }));
+    const ore = lam("hbOreHeap", () => ({ color: "#74301e", flatShading: true })), ore2 = lam("hbOreHeap2", () => ({ color: "#5a2416", flatShading: true }));
     b.add(new THREE.DodecahedronGeometry(1, 1).scale(w / 2, 0.75, 0.9).translate(0, 0.05, 0), ore);
     for (let k = 0; k < 9; k++) { const a = k * 2.4, rr2 = 0.18 + ((k * 37) % 10) / 40; b.add(new THREE.DodecahedronGeometry(rr2, 0).rotateY(a).translate(Math.cos(a) * w * 0.42, rr2 * 0.6, Math.sin(a) * 0.85), k % 2 ? ore : ore2); } }
   if (kind === "logs") { // spare rollers: peeled logs stacked in a low pyramid across the ground (round ends toward the cameras' sides)
