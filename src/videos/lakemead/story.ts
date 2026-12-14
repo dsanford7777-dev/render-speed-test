@@ -297,13 +297,13 @@ const SN = TU("SN", [-4.2, 1.55, 0.35, 0.1, 1.1, 0.35, 58]);
 const FN = TU("FN", [1.2, 16.5, 2.5, 2, 0, -17, 58]);
 const HA = TU("HA", [10.4, 35.4, 21.3, 3.9, 4, -2, 60]), HB8 = TU("HB8", [7.5, 11.5, 18.5, -2.5, 0.2, 1, 60]); // (Lake Mead fix 8: hit B's nose ended at 68 % over empty water) closer, the nose into the bottom fifth
 const EA = TU("EA", [12, 7, 20, -4, 3.5, 4, 60]), EB = TU("EB", [5.5, 7.5, 25, -2.8, 1.6, 1, 56]), EC = TU("EC", [-10, 18, 36, 2, 3, -12, 52]);
-const MU = TU("MU", [-4, 3.6, 9.5, 0.8, -0.4, 0, 56]); // (Lake Mead fix 10: the crusted engine sat in the caption band) aimed lower, so the engine sits above the captions; the shells themselves are read in the close-up B
+const MU = TU("MU", [-3.5, 6.0, 7.5, 0.8, -1.5, -1.5, 56]); // (Lake Mead fix 11: from low the crusted nacelle hung under the wing like a log) higher off its outboard front quarter: the nacelle running back into the wing's top, its round face and prop stubs, the fuselage beyond // (Lake Mead fix 10: the crusted engine sat in the caption band) aimed lower, so the engine sits above the captions; the shells themselves are read in the close-up B
 const TA = TU("TA", [-3.9, 7.8, 22.5, 3.8, 1.0, 1.4, 62]), TB = TU("TB", [-6, 24, 19, 2, 2, 1, 70]);
 const SB2 = TU("SB2", [5, 7.1, 20.2, -5.8, 2, 1.7, 66]);
 const DR = TU("DR", [0.3, 2.3, 20, 2, 12, 7, 3.0, 58]); // (Lake Mead fix 9: at the end of the swing the nose sat in the captions over empty water) closer, aimed higher: the nose runs into the bottom fifth // (Lake Mead fix 8: the bomber sat in the caption band over an empty lower quarter) closer, aimed at the plane
 const RZ = TU("RZ", [-1.8, 12.3, 13, 22.9, -2.4, -2, 3, 0, 62]); // (Lake Mead fix 7: engine 3's prop ran out of the left edge at the start) shifted left
 const MB = TU("MB", [3.2, 2.2, 2.6, -0.2, 52]); void MB;
-const MB2 = TU("MB2", [-1.0, 0.55, 2.6, 0.25, 0.0, 0.0, 50, 0.25, -0.1, -0.3]);
+const MB2 = TU("MB2", [-2.0, 3.4, 4.1, 0.6, -1.9, -1.0, 50, 0.15, -0.15, -0.4]); // (Lake Mead fix 11: 2.7 m under the cowling the shells filled the frame like leaves) the same line as A, half as far: the cowling and its stubs on the crusted wing, the shells small, in clumps, crusted stones below
 const RB = TU("RB", [-3, 0, 0, -2, 0, 62]);
 const RA = TU("RA", [3.6, -0.6, 3.5, 3.3, -0.7, 3.3, -3, -3]);
 // Lake Mead fix 8 tuning: hook A (oblique off the left rear quarter), today A/B, shallow's orbit, raise's rise (front-left
@@ -613,6 +613,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (Lake Mead fix 10: the crust read as sand or cork grain, and the glazed nose as white smears with its brown tip in the
     // captions) B: right up to the crusted engine's face, the shells big enough to see one by one, the hub and the blade stubs
     if (i === 1) return { light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
+      fore: foreAt({ pos: add(WR_ENG3, MB2[0], MB2[1], MB2[2]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6] }, bedY(WR_ENG3[0] - SET.deep[0] + MB2[0] / 2, WR_ENG3[2] + MB2[2] / 2), MOUND),
       cam: mv(s, f, { pos: add(WR_ENG3, MB2[0], MB2[1], MB2[2]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6], roll: 0.02 }, { pos: add(WR_ENG3, MB2[0] + MB2[7], MB2[1] + MB2[8], MB2[2] + MB2[9]), look: add(WR_ENG3, MB2[3], MB2[4], MB2[5]), fov: MB2[6], roll: -0.01 }),
       subjects: [["the crusted engine", WR_ENG3, 1.2]] };
     return { light: "shallow", dof: 0.2, focus: WR_ENG3, wreck: MUSSEL, planeCrop: true,
