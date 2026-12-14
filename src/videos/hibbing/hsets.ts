@@ -434,16 +434,38 @@ export const haulTruck = () => { const g = new THREE.Group(), rb = new Batch(), 
   // a ladder up to the cab
   for (const y of [0.6, 1.1, 1.6, 2.1]) rb.add(B(1.4, y, -4.7, 2.2, y + 0.06, -4.6), dark);
   rb.build(g, true); return noInk(g); };
-/** an old foundation on a cleared lot, grown over: a low stone wall round a grassy cellar hollow, a front step, a broken
- *  corner (local front toward -z) */
-const oldFoundation = (i: number) => { const g = new THREE.Group(), rb = new Batch(), stone = lam("hbOldStone", () => ({ color: "#a8a196" })), stone2 = lam("hbOldStone2", () => ({ color: "#8e877c" })), grass = M("hbOldGrass", "#6e7a46");
-  const w = 7.0 + (i % 3) * 0.6, d = 7.6, t = 0.4, h = 0.55 + (i % 2) * 0.2;
-  rb.add(B(-w / 2, 0, -d / 2, w / 2 - 1.6, h, -d / 2 + t), stone); rb.add(B(w / 2 - 0.8, 0, -d / 2, w / 2, h * 0.6, -d / 2 + t), stone2);
-  rb.add(B(-w / 2, 0, d / 2 - t, w / 2, h * 0.8, d / 2), stone2);
-  rb.add(B(-w / 2, 0, -d / 2, -w / 2 + t, h, d / 2), stone); rb.add(B(w / 2 - t, 0, -d / 2 + 2.2, w / 2, h * 0.9, d / 2), stone);
-  rb.add(B(-w / 2 + t, 0, -d / 2 + t, w / 2 - t, 0.12, d / 2 - t), grass);
-  rb.add(B(-1.0, 0, -d / 2 - 1.0, 0.4, 0.22, -d / 2), stone2);
-  rb.build(g, true); return noInk(g); };
+/** old North Hibbing's lots today: the stone foundation of a house (walls of rough stone blocks in courses, broken to
+ *  different heights, a cellar of dirt, rubble and weeds inside, stone steps up from the walk, a lilac bush), built in world
+ *  space and cut off where the pit has taken the ground (`solid` says where the ground is still the old level) */
+const oldLot = (rb: Batch, i: number, cx: number, cz: number, face: 1 | -1, solid: (x: number, z: number) => boolean, ox: number) => {
+  const stones = ["#80766a", "#6e665c", "#8c8070", "#766a5c"].map((c, k) => lam("hbOldSt" + k, () => ({ color: c })));
+  const dirt = M("hbCellar", "#6a5644"), weed = lam("hbWeed", () => ({ color: "#4e6a32" })), lilac = lam("hbLilac", () => ({ color: "#3e5e2e" })), bloom = M("hbBloom", "#9a7ab8");
+  const w = 7.2 + (i % 3) * 0.6, d = 8.0, t = 0.5, bl = 0.7;
+  // the walls run round the rectangle; each is laid block by block (one course high, each block its own height: broken tops)
+  const wall = (x0: number, z0: number, x1: number, z1: number, k0: number) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / bl));
+    for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, xa = x0 + (x1 - x0) * u0, za = z0 + (z1 - z0) * u0, xb = x0 + (x1 - x0) * u1, zb = z0 + (z1 - z0) * u1;
+      if (!solid((xa + xb) / 2, (za + zb) / 2) || !solid(xa, za) || !solid(xb, zb)) continue;
+      // the top wanders (a slow rise and fall, a little jitter), slumped low in a few places where stones have fallen out
+      const r = rr(i * 97 + k0 * 13 + k), hgt = (r < 0.1 ? 0.45 : 0.8 + 0.28 * Math.sin(k * 0.55 + i * 1.7 + k0 * 2.3)) + rr(i * 31 + k0 * 7 + k * 3) * 0.12;
+      const along = Math.abs(x1 - x0) > Math.abs(z1 - z0);
+      rb.add(along ? B(ox + xa, 0, za - t / 2, ox + xb - 0.04, hgt, za + t / 2) : B(ox + xa - t / 2, 0, za, ox + xa + t / 2, hgt, zb - 0.04), stones[Math.floor(rr(i * 5 + k0 * 3 + k * 11) * 4)]);
+      // a second, offset course on the taller blocks (the joints between courses show)
+      if (hgt > 0.98) rb.add(along ? B(ox + xa + 0.2, hgt, za - t / 2 + 0.04, ox + xb - 0.25, hgt + 0.22, za + t / 2 - 0.04) : B(ox + xa - t / 2 + 0.04, hgt, za + 0.2, ox + xa + t / 2 - 0.04, hgt + 0.22, zb - 0.25), stones[Math.floor(rr(i * 9 + k0 * 5 + k * 7) * 4)]); } };
+  const x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2;
+  wall(x0, z0, x1, z0, 1); wall(x0, z1, x1, z1, 2); wall(x0, z0 + t / 2, x0, z1 - t / 2, 3); wall(x1, z0 + t / 2, x1, z1 - t / 2, 4);
+  // the cellar: dirt, a few fallen stones and weeds (never a flat lawn)
+  for (let gx = x0 + t; gx < x1 - t - 0.01; gx += 1) for (let gz = z0 + t; gz < z1 - t - 0.01; gz += 1) { const ex = Math.min(gx + 1, x1 - t), ez = Math.min(gz + 1, z1 - t);
+    if (solid(gx, gz) && solid(ex, ez) && solid(gx, ez) && solid(ex, gz)) rb.add(B(ox + gx, 0, gz, ox + ex, 0.1, ez), dirt); }
+  for (let k = 0; k < 7; k++) { const x = x0 + 1 + rr(i * 3 + k) * (w - 2), z = z0 + 1 + rr(i * 7 + k * 2) * (d - 2); if (!solid(x, z)) continue;
+    const r = 0.25 + rr(i + k * 5) * 0.35; rb.add(new THREE.SphereGeometry(1, 7, 5).scale(r * 1.3, r * 0.7, r).translate(ox + x, 0.1 + r * 0.3, z), k % 3 ? stones[k % 4] : weed); }
+  // stone steps up from the walk to where the front door stood (the street side: -x for face 1, +x for face -1)
+  const fx = face > 0 ? x0 : x1;
+  if (solid(fx, cz)) for (let k = 0; k < 3; k++) { const o = (3 - k) * 0.4; rb.add(B(ox + fx - face * o, 0, cz - 0.8, ox + fx - face * (o - 0.42), 0.22 + k * 0.22, cz + 0.8), stones[(k + i) % 4]); }
+  // a lilac grown up at the back corner of the lot
+  const lx = face > 0 ? x1 + 1.2 : x0 - 1.2, lz = z0 + (i % 2 ? 1.5 : d - 1.5);
+  if (solid(lx, lz)) for (let k = 0; k < 4; k++) { const r = 0.9 + rr(i * 11 + k) * 0.5, a = k * 1.6 + i;
+    rb.add(new THREE.SphereGeometry(r, 10, 8).translate(ox + lx + Math.cos(a) * 0.7, r * 0.85, lz + Math.sin(a) * 0.7), lilac);
+    if (k % 2 === 0) rb.add(new THREE.SphereGeometry(0.3, 8, 6).translate(ox + lx + Math.cos(a) * 0.9, r * 1.5, lz + Math.sin(a) * 0.9), bloom); } };
 export type TodaySet = { group: THREE.Group };
 /** today: the Hull-Rust pit where north Hibbing stood (the plateau shrunk to a tongue), the Mine View's railing at its tip */
 export function buildToday(): TodaySet {
@@ -462,23 +484,39 @@ export function buildToday(): TodaySet {
   for (const y of [VIEW.railY - 0.04, 0.55]) rb.add(B(ox - 13.6, y, VIEW.z + 1.28, ox + 13.6, y + 0.06, VIEW.z + 1.4), rail);
   // haul trucks on the benches and the floor (a dump body with its canopy over the cab, the cab on the deck, a dark grille,
   // huge tyres with grey hubs): the size cue
-  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [150, -95, 2.2, 1], [40, -70, -0.6, 1.1]] as [number, number, number, number][]) {
+  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [40, -86, -0.6, 1.1], [-56, -130, 1.2, 1]] as [number, number, number, number][]) {
     const g = haulTruck(); g.scale.setScalar(sc); g.position.set(ox + x, pitY(P, x, z) - 0.2, z); g.rotation.y = yaw; G.add(g); }
-  // old North Hibbing's streets where they run into the pit: two avenues and a cross street of broken old paving with kerbs,
-  // the stone foundations of the houses on their lots, steps up from the walk, grass over everything; the streets end at the rim
-  { const st = new Batch(), pave = lam("hbOldPave", () => ({ color: "#6e6a64" })), walk = M("hbOldWalk", "#9a948a"), kerb = M("hbOldKerb", "#b4aea2");
-    const rimZ = (xa: number, xb: number) => { let z = -200; while (z < -100) { let ok = true; for (let x = xa; x <= xb; x += 0.5) if (pitY(P, x, z + 0.5) < -0.03) ok = false; if (!ok) break; z += 0.5; } return z - 0.6; };
-    for (const sx of [-24, 24]) { const z0 = -262, z1 = rimZ(sx - 7, sx + 7);
-      st.add(B(ox + sx - 4, 0, z0, ox + sx + 4, 0.06, z1), pave);
-      for (const e of [-1, 1]) { st.add(B(ox + sx + e * 4 - 0.15, 0, z0, ox + sx + e * 4 + 0.15, 0.2, z1), kerb); st.add(B(ox + sx + e * 5.6 - 1.4, 0, z0, ox + sx + e * 5.6 + 1.4, 0.1, z1), walk); } }
+  // old North Hibbing's streets where they run into the pit: two avenues and a cross street of old paving between kerbs, the
+  // walks beside them, the stone foundations of the houses on their lots; the paving, the walks and the foundations run on
+  // to the rim and stop, broken off, where the pit has eaten the ground (the rest of the town was there, now the benches)
+  { const st = new Batch(), pave = lam("hbOldPave", () => ({ color: "#78746c" })), walk = M("hbOldWalk", "#a29c90"), kerb = M("hbOldKerb", "#bab4a8");
+    // the ground sheet is 2 m cells: a piece stands only where its whole cell is still at the old level (nothing hangs in air)
+    const c2 = (v: number) => { const a = Math.floor(v / 2) * 2; return [a, a + 2]; };
+    const solid = (x: number, z: number) => { for (const a of c2(x)) for (const b of c2(z)) if (pitY(P, a, b) < -0.04) return false; return true; };
+    // strips 0.5 m wide along z, each running north until its own ground gives out (a ragged broken end)
+    const strip = (xa: number, xb: number, z0: number, y1: number, m: THREE.Material, seed: number) => { for (let x = xa; x < xb - 0.01; x += 0.5) { const xe = Math.min(x + 0.5, xb);
+      let z = z0; while (z < -100 && solid(x, z + 0.5) && solid(xe, z + 0.5)) z += 0.5; z -= 0.3 + rr(seed + x * 3.1) * 1.6; if (z > z0) st.add(B(ox + x, 0, z0, ox + xe, y1, z), m); } };
+    for (const sx of [-24, 24]) { const z0 = -262;
+      strip(sx - 4, sx + 4, z0, 0.06, pave, 11);
+      for (const e of [-1, 1]) { strip(sx + e * 4 - 0.15, sx + e * 4 + 0.15, z0, 0.2, kerb, 21 + e); strip(sx + e * 5.6 - 1.4, sx + e * 5.6 + 1.4, z0, 0.1, walk, 31 + e); } }
     st.add(B(ox - 42, 0, -214, ox + 42, 0.06, -206), pave);
     for (const e of [-1, 1]) st.add(B(ox - 42, 0, -210 + e * 4 - 0.15, ox + 42, 0.2, -210 + e * 4 + 0.15), kerb);
-    // broken patches in the paving: darker cracked squares
-    for (let i = 0; i < 40; i++) { const sx = i % 2 ? -24 : 24, z = -258 + rr(i + 70) * 100; if (z > rimZ(sx - 4, sx + 4) - 4) continue; const w = 1 + rr(i + 71) * 2.5, d = 1 + rr(i + 72) * 3; st.add(B(ox + sx - 3 + rr(i + 73) * 4, 0.06, z, ox + sx - 3 + rr(i + 73) * 4 + w, 0.075, z + d), M("hbOldCrack", "#56524e")); }
-    st.build(G, true);
-    const lots: [number, number, number][] = [];
-    for (const sx of [-24, 24]) for (const e of [-1, 1]) for (let z = -252; z < -150; z += 13) { if (Math.abs(z + 210) < 9) continue; const x = sx + e * 13; if (Math.abs(x) > 40 || z + 5 > rimZ(x - 5, x + 5) || (Math.abs(x) < 17 && z > -172)) continue; lots.push([x, z, e]); }
-    lots.forEach(([x, z, e], i) => { const g = oldFoundation(i); g.position.set(ox + x, pitY(P, x, z), z); g.rotation.y = e > 0 ? -Math.PI / 2 : Math.PI / 2; G.add(g); }); }
+    // the lots: on both sides of both avenues, right up to the rim (the last ones cut off by it)
+    let i = 0;
+    for (const sx of [-24, 24]) for (const e of [-1, 1]) for (let z = -151.5; z > -260; z -= 13) { if (Math.abs(z + 210) < 9) continue; const x = sx + e * 13;
+      // (the Mine View's pad is on the lots by the tip; the hullrust shot looks along the east side from over the pit, so the
+      // lots it would cut at its left and right edges are left open: grass)
+      if (Math.abs(x) > 40 || (Math.abs(x) < 17 && z > -176) || (x === -37 && z < -205) || (x === 37 && z > -200)) continue; if (!solid(x, z - 3.5)) continue;
+      oldLot(st, i++, x, z, e > 0 ? 1 : -1, solid, ox); }
+    // what went over the edge: broken slabs of the street's paving and foundation stones lying on the first bench below its
+    // end (each flat on the bench top, tipped a little, never in the air)
+    { const stoneM = lam("hbOldSt0", () => ({ color: "#80766a" }));
+      for (const [sx, hw, nMax] of [[-24, 7, 16], [24, 7, 8], [-37, 4, 8]]) for (let n = 0, k = 0; n < 400 && k < nMax; n++) { const x = sx - hw + rr(n * 3 + sx) * hw * 2, z = -156 + rr(n * 5 + sx + 1) * 22, y = pitY(P, x, z);
+        if (y > -9 || y < -15) continue; let sl = 0; for (const [dx, dz] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5]]) sl = Math.max(sl, Math.abs(pitY(P, x + dx, z + dz) - y)); if (sl > 0.25) continue;
+        const slab = k % 3 !== 2, w2 = slab ? 1.2 + rr(n) * 1.2 : 0.5, d2 = slab ? 0.9 + rr(n + 1) * 1.0 : 0.4, h2 = slab ? 0.16 : 0.35;
+        const m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + h2 / 2 + 0.05, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(n + 2) - 0.5) * 0.25, rr(n + 3) * 6.28, (rr(n + 4) - 0.5) * 0.25)), new THREE.Vector3(w2, h2, d2));
+        st.add(new THREE.BoxGeometry(1, 1, 1), slab ? pave : stoneM, m); k++; } }
+    st.build(G, true); }
   rb.build(G, true);
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }

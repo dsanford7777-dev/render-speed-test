@@ -365,11 +365,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today part of old Hibbing lies inside the Hull-Rust mine,: today, from high over the old town site: two of old North
   // Hibbing's streets, broken paving between kerbs, the stone foundations of its houses in rows on the grass, run north and stop
   // dead at the rim; beyond, the pit's rough rock benches step down where the rest of the town stood
-  hullrust: (s, f) => { const cam = move({ pos: Td(-6, 70, -262), look: Td(-2, -40, -130), fov: 48 }, { pos: Td(-5, 69, -259), look: Td(-1, -40, -128), fov: 48 }, f, s.a, s.b);
-    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true }; },
+  hullrust: (s, f) => { const cam = move({ pos: Td(-86, 100, -88), look: Td(-28, -10, -170), fov: 50 }, { pos: Td(-80, 95, -95), look: Td(-28, -10, -172), fov: 50 }, f, s.a, s.b);
+    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true, sun: [-0.4, 0.75, 0.6] }; },
   // a pit people call the Grand Canyon of the North.: from over the rim, looking across the canyon's depth, bench under bench
   // through the haze to the far wall and the pines on its rim; a giant haul truck on a bench below us for scale, more far down
-  canyon: (s, f) => { const cam = move({ pos: Td(44, 20, -158), look: Td(200, -38, -40), fov: 52 }, { pos: Td(45.2, 20.1, -157), look: Td(201, -38, -39), fov: 52 }, f, s.a, s.b);
+  canyon: (s, f) => { const cam = move({ pos: Td(50, 34, -160), look: Td(205, -22, -40), fov: 52 }, { pos: Td(57, 22, -146), look: Td(205, -18, -40), fov: 52 }, f, s.a, s.b);
     return { light: "canyon", dof: 0, cam, shadowR: 300, flatSun: true }; },
   // You can stand at the edge and look down at where part of Hibbing: from above and behind a visitor at the Mine View's railing,
   // looking past his shoulder and DOWN the drop: the rim falls away just beyond the rail, bench under bench to the pit floor, a
