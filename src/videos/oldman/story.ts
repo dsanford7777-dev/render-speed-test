@@ -478,7 +478,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // stood on the lawn: now the car is on the road and the camera is 1.6-1.8 m behind the plate); on "highway signs" a whip to
   // the route sign beside the road, the profile on its shield
   plates: (s, f) => {
-    if (f < PL2) { const lk = add(PLATE, -0.12, -0.24, 0.3), cam = move({ pos: add(PLATE, -1.95, 0.82, -2.3), look: lk, fov: 40 }, { pos: add(PLATE, -1.82, 0.76, -2.12), look: lk, fov: 40 }, f, s.a, PL2);
+    if (f < PL2) { const lk = add(PLATE, 0.0, -0.045, 0.3), cam = move({ pos: add(PLATE, -0.4, 0.26, -1.05), look: lk, fov: 46 }, { pos: add(PLATE, -0.3, 0.24, -0.95), look: lk, fov: 46 }, f, s.a, PL2);
       return { light: "summer", dof: 0.03, focus: PLATE, cam, subjects: [["the plate", PLATE, 0.05]], crop: ["the car"], wholes: [["the plate", add(PLATE, -0.16, -0.08, -0.01), add(PLATE, 0.16, 0.08, 0.01)]] }; }
     const cam = move({ pos: add(SIGN, 0.6, -0.3, -3.6), look: add(SIGN, 0, -0.35, 0), fov: 44 }, { pos: add(SIGN, 0.2, -0.35, -3.3), look: add(SIGN, 0, -0.35, 0), fov: 44 }, f, PL2, s.b);
     return { light: "summer", dof: 0.05, focus: SIGN, cam, subjects: [["the route sign", SIGN, 0.05]],
@@ -495,7 +495,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   clouds: (s, f) => { const k = smooth(u01({ a: s.a, b: CL2 }, f));
     if (f < CL2) { const cam = move(prof(900, 3, 5.5, FL(-5, -7, 0)), prof(900, 1.5, 5.5, FL(-5, -7, 0)), f, s.a, CL2);
       return { light: "grey", dof: 0.0, focus: FC, cam, fogNear: 300 - 120 * k, fogFar: 1500 - 300 * k, subjects: [["the face", FACE_PT, 5]] }; }
-    const c0 = add(gp(30, -160), 0, 1.6, 0), cam = move({ pos: c0, look: FL(-40, -200, -80), fov: 46 }, { pos: add(c0, 1.5, 0.3, 4), look: FL(-40, -196, -80), fov: 46 }, f, CL2, s.b);
+    const c0 = add(gp(30, -160), 0, 6.5, 0), cam = move({ pos: c0, look: [-120, 36, 40], fov: 46 }, { pos: add(c0, 1.5, 0.3, 4), look: [-120, 36, 44], fov: 46 }, f, CL2, s.b);
     return { light: "grey", dof: 0.0, focus: FC, cam, clouds: true, fogNear: 120, fogFar: 1350, fg: [fgAt(cam, "rock", 3.2, 0.9, 0.3, 1.6), fgAt(cam, "shrub", 2.6, -1.2, 0, 1.1)] }; },
   // On Saturday morning, a park trail crew looked up.: two of the park's trail crew on the shore path, a ranger in a campaign hat
   // and a crewman in an orange hard hat (contact review 3: seen from behind with their heads level, and the trail sign in the
