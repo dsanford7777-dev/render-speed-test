@@ -264,14 +264,29 @@ const launch = () => { const g = hull(7.2, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
     const ax = new THREE.Mesh(boxGeo(V(0.15, 1.02, 0.42), V(0.3, 1.08, 0.48)), rf); cab.add(ax); }
   // a bench along the starboard side and a life ring hung on the cabin's side: it reads as a boat from on board (Lake Mead
   // review 3: the arm shot's background was blank brown planes)
-  g.add(new THREE.Mesh(boxGeo(V(-2.9, 0.06, 0.78), V(-0.15, 0.44, 1.22)), lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true }))));
+  // (Lake Mead fix 14: the solid bench's front face and the plain floor read as flat bands under Rico) a slatted seat on legs, the
+  // dark gap under it, and a deck of boards running across the boat
+  { const bm = lam("lmBench", () => ({ color: "#9a6a3e", flatShading: true })), bl = lam("lmBenchLeg", () => ({ color: "#6e4626", flatShading: true }));
+    for (let k = 0; k < 3; k++) g.add(new THREE.Mesh(boxGeo(V(-2.9, 0.39, 0.8 + k * 0.145), V(-0.15, 0.44, 0.92 + k * 0.145)), bm));
+    for (const x of [-2.8, -1.55, -0.28]) for (const z of [0.84, 1.16]) g.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0.06, z - 0.04), V(x + 0.04, 0.39, z + 0.04)), bl));
+    const deck = new THREE.Mesh(new THREE.PlaneGeometry(3.75, 2.4), lam("lmDeck", () => ({ map: deckTex() }))); deck.rotation.x = -Math.PI / 2; deck.position.set(-1.575, 0.075, 0); deck.receiveShadow = true; g.add(deck); }
   { const lr = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.085, 10, 24), lam("lmLifeR", () => ({ color: "#f2efe6" }))); lr.add(ring);
     for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 10, 5, 0.5), lam("lmLifeRed", () => ({ color: "#d8382e" }))); b.rotation.z = k * Math.PI / 2 - 0.25; lr.add(b); }
     lr.position.set(1.1, 1.15, -0.99); cab.add(lr); }
   // a first-aid kit (white, a red cross) and a coil of rope on the deck aft (Lake Mead review 4: a blank deck under Rico)
-  { const kit = new THREE.Mesh(boxGeo(V(-1.25, 0.06, 0.1), V(-0.85, 0.34, 0.4)) /* (Lake Mead fix 13: Rico small over a lower half of bare planking) on the deck in front of his feet, low in the closer arm shot, under the captions */ /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
+  // (Lake Mead fix 14) the kit at his feet, a roll of bandage beside it, a coil of rope on the other side
+  { const wm2 = lam("lmBandage", () => ({ color: "#f4f1ea" })), cm = lam("lmRope", () => ({ color: "#b8a070" }));
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.11, 16), wm2); roll.rotation.z = Math.PI / 2; roll.position.set(-0.85, 0.14, 0.26); g.add(roll);
+    const tail = new THREE.Mesh(boxGeo(V(-0.9, 0.08, 0.02), V(-0.8, 0.085, 0.2)), wm2); g.add(tail);
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.2 - k * 0.04, 0.03, 8, 28), cm); c.rotation.x = Math.PI / 2; c.position.set(-1.78, 0.1 + k * 0.05, 0.4); g.add(c); } }
+  { const kit = new THREE.Mesh(boxGeo(V(-1.1, 0.08, 0.38), V(-0.74, 0.3, 0.64)) /* (Lake Mead fix 13: Rico small over a lower half of bare planking) on the deck in front of his feet, low in the closer arm shot, under the captions */ /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
     /* (Lake Mead fix 9: the rope coil was cut by the right edge of the arm shot) no coil */ }
   shadowAll(cab); g.add(cab); return g; };
+/** the launch's deck: varnished boards running across the boat, dark seams between them (Lake Mead fix 14) */
+const deckTex = () => { const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d")!; const cols = ["#8a6a48", "#7e6040", "#94744e", "#86663f"];
+  for (let k = 0; k < 20; k++) { g.fillStyle = cols[(k * 7) % 4]; g.fillRect(k * 51.2, 0, 51.2, 512); g.fillStyle = "rgba(60,40,20,0.18)"; for (let j = 0; j < 4; j++) g.fillRect(k * 51.2 + 8 + j * 11, 0, 2, 512);
+    g.fillStyle = "#3a2a1a"; g.fillRect(k * 51.2, 0, 4, 512); const y = ((k * 173) % 400) + 50; g.fillRect(k * 51.2, y, 51.2, 3); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 /** a first-aid kit's sides: white with a red cross */
 const kitTex = () => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; g.fillStyle = "#f2f0ea"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#8a8680"; g.lineWidth = 8; g.strokeRect(4, 4, 248, 248); g.fillStyle = "#d8302a"; g.fillRect(98, 48, 60, 160); g.fillRect(48, 98, 160, 60); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 /** the sonar team's aluminium boat in 2001, a console amidships with the screen on it, facing aft (toward -x) */
