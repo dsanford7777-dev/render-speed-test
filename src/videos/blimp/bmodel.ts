@@ -330,7 +330,7 @@ export class Blimp {
     this.g.position.set(...q.p); this.body.rotation.set(q.roll ?? 0, q.yaw, q.pitch ?? 0, "YZX");
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
     { const em = this.env.material as THREE.MeshLambertMaterial, want = this.envMaps[q.plain ? 1 : 0]; if (want && em.map !== want) { em.map = want; em.needsUpdate = true; } }
-    const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.cables.visible = !only && sag < 0.7; this.engines.visible = !only;
+    const only = !!q.carOnly; this.env.visible = this.fins.visible = this.nose.visible = !only; this.cables.visible = !only && sag < 0.7; this.engines.visible = !only || !!q.withEngines;
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });

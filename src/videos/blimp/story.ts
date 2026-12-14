@@ -376,10 +376,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", set: "coast", dof: 0, focus: d, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
       cam: mv(s, f, c0, push(c0, 0.18)), subjects: [["the open door", d, 0.2]] }; },
   // Even the Navy called that conjecture.: a Navy officer in his office reading the report, held up, unsure, the flag behind him
-  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, -0.42, 1.15, 0.3), H = TU("CJ", [0.5, 1.25, 3.1, 0.1, 1.1, 0, 56]);
+  // (round 4 group 12: `firm`, open eyes, not the bored lidded `stern`; wider so the flag and the Navy crest beside the window show)
+  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, -0.42, 1.15, 0.3), H = TU("CJ", [0.5, 1.25, 3.1, 0.1, 1.1, 0, 62]);
     return { light: "room", set: "room", dof: 0.3, focus: head(o, 1.45), shadowR: 12, roomMode: "report", paper: { p: pp, yaw: 0 },
-      people: [P("officer", o, "stern", -0.4, { heading: 0, hw: [add(pp, 0.13, -0.04, 0.01)] })],
-      cam: mv(s, f, CT(o, H), slide(CT(o, H), -0.2, 0, -0.15)), subjects: [["the officer", head(o, 1.45), 0.25], ["the report", pp, 0.1]] }; },
+      people: [P("officer", o, "firm", -0.4, { heading: 0, hw: [add(pp, 0.13, -0.04, 0.01)] })],
+      cam: mv(s, f, CT(o, H), slide(CT(o, H), -0.08, 0, -0.06)), subjects: [["the officer", head(o, 1.45), 0.25], ["the report", pp, 0.1]] }; },
   // And the blimp? It was repaired, and it flew for the Navy again.: the L-8 taut and whole again, flying over Treasure Island in
   // the morning sun, seen from the field: the hangar and the mast below it
   repaired: (s, f) => { const tt = t(f - s.a), H = TU("RP", [-10, 2.4, 80, -75, 24, -80, 44, -76, 42, -60, 6]), q = fly(Is(H[7] + 4 * tt, H[8], H[9]), 0.25, { pitch: 0.03 }), m = envMid(q);
@@ -390,9 +391,12 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Today its empty control car sits in the National Naval Aviation Museum...: A, the museum hall: the car on its plinth behind
   // a rope, the model of the blimp hanging above it, banners on the walls, the rope near us; B (on "Naval Aviation"), a visitor
   // at the rope, quiet, looking at the car's open door
-  museum: (s0, f) => { const [i, s] = beat(s0, f, [gs(Wc(15, "naval"))]), q: BlimpPose = { p: Mu(0, 0.45 + 0.62 + MU_LIFT, 0), yaw: 0.0, carOnly: true, door: 1, prop: 0, inside: true }, c = carIn(q, 0, 1.0, 0);
+  // (round 4 group 12) the car keeps its engines and stopped props on their outriggers (withEngines) so it reads as an airship's
+  // gondola; A is shot off the bow quarter (glazed bow, both props, the model overhead) with a bench near the lens; B cuts in on
+  // "National", as the PENSACOLA pill lands, so the pill never covers the model in A
+  museum: (s0, f) => { const [i, s] = beat(s0, f, [Wc(15, "national")]), q: BlimpPose = { p: Mu(0, 0.45 + 0.62 + MU_LIFT, 0), yaw: 0.0, carOnly: true, withEngines: true, door: 1, prop: 0, inside: true }, c = carIn(q, 0, 1.0, 0);
     let vis = Mu(0, 0, 0);
-    if (i === 0) { const H = TU("MU", [11, -1.2, 16, -1, 2.0, -1, 46]);
+    if (i === 0) { const H = TU("MU", [13.5, -0.6, 6, -1.3, -0.3, -1.1, 57]);
       return { light: "museum", set: "museum", dof: 0, focus: c, shadowR: 30, blimp: q, blimpCrop: true,
         cam: mv(s, f, CT(c, H), slide(CT(c, H), -0.9, -0.2, -0.3)), subjects: [["the control car", c, 1]] }; }
     const H = TU("MV", [11, -0.9, 13, -1, 1.0, 0, 50, 4.0, 0.9]); vis = fgPt(add(c, H[0], H[1], H[2]), add(c, H[3], H[4], H[5]), H[7], H[8], (x, z) => Mu(x, 0, z), SET.museum[0]);

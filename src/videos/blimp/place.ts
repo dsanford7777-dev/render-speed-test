@@ -65,6 +65,11 @@ export const HALL = { w: 40, d: 50, h: 14 };
 export const CAR_MU: V3 = [0, 0.5, 0];
 /** how far the museum car stands up off its plinth on its two cradles, so its boat-shaped belly shows (Contact review 3, round 4) */
 export const MU_LIFT = 0.35;
+/** (round 4 group 12) the visitors' bench near museum A's lens: x, z on the hall floor and its yaw */
+/** (round 4 group 12) the hanging model of the L-8 in the hall: x, y, z, yaw, scale. Lower and smaller than before so it sits
+ *  whole between the frame top and the car in museum A, and whole under the PENSACOLA pill in museum B (Contact review 3, #25) */
+export const MU_MODEL: [number, number, number, number, number] = [-3, 5.8, -4, 0.6, 0.12];
+export const MU_BENCH: [number, number, number] = [9.5, 4.5, 1.84];
 
 export const SUN_DAY: V3 = [0.5, 0.7, 0.45];
 
@@ -81,6 +86,8 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** props turning (0 stopped) */ prop?: number;
   /** the two depth charges on their racks (left, right) */ charges?: [boolean, boolean];
   /** the control car alone (the museum): no envelope, fins, engines */ carOnly?: boolean;
+  /** (round 4 group 12) with carOnly: the car keeps its two engines on their outriggers, props stopped (no depth charges), so
+   *  on its museum stand it reads as an airship's gondola, not a bus or RV body (Contact review 3, R1-31) */ withEngines?: boolean;
   /** the car's inside lit for a shot from inside it */ inside?: boolean;
   /** the instrument panel and its console left out (a camera standing where they are, looking aft at the pilot) */ noDash?: boolean;
   /** the pilot's seat left out (a camera standing just above it, looking aft at Adams at the radio) */ noPilotSeat?: boolean;

@@ -475,25 +475,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "grey", dof: 0.0, focus: FC, cam, fogNear: 300 - 120 * k, fogFar: 1500 - 300 * k, subjects: [["the face", FACE_PT, 5]] }; }
     const c0 = add(gp(30, -160), 0, 1.6, 0), cam = move({ pos: c0, look: FL(-40, -200, -80), fov: 46 }, { pos: add(c0, 1.5, 0.3, 4), look: FL(-40, -196, -80), fov: 46 }, f, CL2, s.b);
     return { light: "grey", dof: 0.0, focus: FC, cam, clouds: true, fogNear: 120, fogFar: 1350, fg: [fgAt(cam, "rock", 3.2, 0.9, 0.3, 1.6), fgAt(cam, "shrub", 2.6, -1.2, 0, 1.1)] }; },
-  // On Saturday morning, a park trail crew looked up.: two of the park's trail crew on the shore path seen from behind, low, both
-  // looking up at the cliff, one pointing at it: a ranger in a campaign hat and a crewman in an orange hard hat; the trail sign
-  // beside the path; the mountain rising in front of them
+  // On Saturday morning, a park trail crew looked up.: two of the park's trail crew on the shore path, a ranger in a campaign hat
+  // and a crewman in an orange hard hat (contact review 3: seen from behind with their heads level, and the trail sign in the
+  // Like/Share column): from low in front of them, turned three-quarters up toward the cliff that rises above them, shocked,
+  // the ranger pointing up at its edge; the trail sign whole at the screen-left end of the path, low scrub in front
+  // (the cards face the lens: drawn front-on, turned and tipped back toward the cliff)
   trail: (s, f) => { const t0 = gp(TRAIL[0], TRAIL[2]), dS = nrm([FC[0] - t0[0], 0, FC[2] - t0[2]]), pr: V3 = [dS[2], 0, -dS[0]];
-    const T1 = gp(t0[0] + pr[0] * 0.5, t0[2] + pr[2] * 0.5), T2 = gp(t0[0] - pr[0] * 0.55 + dS[0] * 0.4, t0[2] - pr[2] * 0.55 + dS[2] * 0.4);
-    const p0 = add(t0, -dS[0] * 4.6 - pr[0] * 0.25, 0.95, -dS[2] * 4.6 - pr[2] * 0.25), lk = add(t0, dS[0] * 30, 3.85, dS[2] * 30), cam = slide(s, f, p0, lk, 0.4, 52);
-    const up = add(T1, dS[0] * 0.25 + pr[0] * 0.25, 1.95, dS[2] * 0.25 + pr[2] * 0.25);
-    const sg = gp(t0[0] - pr[0] * 1.45 + dS[0] * 0.9, t0[2] - pr[2] * 1.45 + dS[2] * 0.9);
-    return { light: "morning", dof: 0.0, focus: head(T1), cam,
-      fg: [{ kind: "trailsign", p: sg, yaw: yawTo(sg, cam.pos) + PI - 0.5 }],
-      people: [P("trail1", T1, "shock", 0, { heading: yawTo(T1, FC), hw: [up] }), P("trail2", T2, "nervous", 0, { heading: yawTo(T2, FC) })],
+    // the camera low in front of them, panned left of the line to the face, so Cannon's cliff fills the sky over them
+    const p0 = add(t0, -dS[0] * 4.2, 0.5, -dS[2] * 4.2), lk = add(t0, dS[0] * 30 + pr[0] * 6, 6.4, dS[2] * 30 + pr[2] * 6), cam = slide(s, f, p0, lk, -0.14, 54);
+    const c0: Cam = { pos: p0, look: lk, fov: 54, roll: 0 }, r = camRight(c0), fw = nrm([lk[0] - p0[0], 0, lk[2] - p0[2]]);
+    const at = (d: number, x: number) => gp(p0[0] + fw[0] * d + r[0] * x, p0[2] + fw[2] * d + r[2] * x);
+    const T1 = at(4.5, 0.32), T2 = at(4.2, -0.42), sg = at(6.4, -1.0);
+    const up = add(T1, r[0] * 0.45 - fw[0] * 0.1, 1.9, r[2] * 0.45 - fw[2] * 0.1);
+    return { light: "morning", dof: 0.0, focus: head(T1), cam, face: "gone",
+      fg: [{ kind: "trailsign", p: sg, yaw: yawTo(sg, cam.pos) + PI + 0.75 }, fgAt(cam, "shrub", 1.75, -0.3, 0, 0.34), fgAt(cam, "shrub", 1.7, 0.12, 1.3, 0.3)],
+      people: [P("trail1", T1, "shock", 1, { facing: 1, headTilt: -12, hw: [up] }), P("trail2", T2, "shock", 1, { facing: 1, headTilt: -10 })],
       subjects: [["a ranger", head(T1), 0.25], ["the other ranger", head(T2), 0.25]] }; },
   // The face was gone.: the face's old place from the hook's angle, nothing on it: the broken stump of paler rock, the rods
   // hanging off the edge; on "Only the cables" a whip in close to the stump, the rods and cables hanging over it, the old grey
   // epoxy still in its joints
   gone: (s, f) => {
-    // (contact review 3: not the hook's low view up the slab) from high out over the notch, as in the hook's second picture but
-    // further round: the empty cliff top, the broken stump where the face was, the wall dropping to the forest
-    if (f < GN2) { const cam = move({ pos: FL(-40, 18, -80), look: FL(-2, -14, 0), fov: 30 }, { pos: FL(-37, 17, -75), look: FL(-2, -14, 0), fov: 30 }, f, s.a, GN2);
+    // (contact review 3: not the hook's low view up the slab; round 4: from high over the notch the stump still read as the
+    // face partly there) from out in front of the cliff and to its south, a little under its top: the empty promontory edge
+    // against the sky at the right, and where the face hung, a raw pale scar on the wall with the rods hanging down it
+    if (f < GN2) { const cam = move({ pos: FL(-31, -6, -56), look: FL(0, -10, 0), fov: 34 }, { pos: FL(-28.5, -5.6, -53), look: FL(0, -10, 0), fov: 34 }, f, s.a, GN2);
       return { light: "summer", dof: 0.0, focus: FC, face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; }
     const cam = move({ pos: FL(-13.5, -1.4, -8.5), look: FL(-1.6, -3.4, 0.2), fov: 40 }, { pos: FL(-12.8, -1.45, -8.0), look: FL(-1.6, -3.4, 0.2), fov: 40 }, f, GN2, s.b);
     return { light: "morning", dof: 0.02, focus: FL(-1.6, -3.0, -1.5), face: "gone", cam, subjects: [["the hanging rods", FL(-2.3, -2.2, -1.4), 0.6]] }; },
