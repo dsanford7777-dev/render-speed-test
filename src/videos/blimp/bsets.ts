@@ -8,7 +8,7 @@ import { mergeFacets, bushGeo } from "../bridge/scenery";
 import { shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { radioTex } from "./bmodel";
-import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ } from "./place";
+import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT } from "./place";
 
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
@@ -383,6 +383,10 @@ export function buildSets(): Sets {
     for (let k = -4; k <= 4; k++) R.add(new THREE.Mesh(boxGeo(V(-w / 2, h - 1.0, k * 5.5 - 0.15), V(w / 2, h - 0.7, k * 5.5 + 0.15)), lam("blTruss", () => ({ color: "#8a9098" }))));
     // the stand: a low black plinth with a rail round it
     R.add(new THREE.Mesh(boxGeo(V(-5, 0, -2.6), V(5, 0.45, 2.6)), lam("blPlinth", () => ({ color: "#2a2e34" }))));
+    // two dark steel cradles on the plinth that the car's rounded belly rests in (its wheel clear of the plinth)
+    for (const [x, top] of [[-1.8, 0.45 + 0.62 + MU_LIFT - 0.38], [1.5, 0.45 + 0.62 + MU_LIFT - 0.42]]) {
+      const cr = new THREE.Mesh(boxGeo(V(x - 0.12, 0.45, -0.6), V(x + 0.12, top, 0.6)), lam("blCradle", () => ({ color: "#3a4048" }))); R.add(cr);
+      const ft = new THREE.Mesh(boxGeo(V(x - 0.25, 0.45, -0.75), V(x + 0.25, 0.53, 0.75)), lam("blCradle", () => ({ color: "#3a4048" }))); R.add(ft); }
     for (const [x, z] of [[-5.6, -3.2], [5.6, -3.2], [-5.6, 3.2], [5.6, 3.2], [0, 3.2], [0, -3.2]]) R.add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.95, 8), lam("blRail", () => ({ color: "#b8bcc0" }))).translateX(x).translateY(0.47).translateZ(z));
     for (const [a, b] of [[V(-5.6, 0.92, -3.24), V(5.6, 0.97, -3.16)], [V(-5.6, 0.92, 3.16), V(5.6, 0.97, 3.24)], [V(-5.64, 0.92, -3.2), V(-5.56, 0.97, 3.2)], [V(5.56, 0.92, -3.2), V(5.64, 0.97, 3.2)]] as [THREE.Vector3, THREE.Vector3][]) R.add(new THREE.Mesh(boxGeo(a, b), lam("blRail", () => ({ color: "#b8bcc0" }))));
     // the placard on its post at the front of the rail (no words to read: the pill names the place)
