@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN } from "./place";
+import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN, damRock } from "./place";
 export type { PropKind };
 import { desertSkyTex, planformTex, museumSignTex, paperTex, noteTex, windowTex, doorTex } from "./cpaint";
 
@@ -576,6 +576,8 @@ float lakeY(float x, float z){ x -= ${SET.dam[0].toFixed(1)};
   float y = d < 14.0 ? 0.0 : min(${CANYON_H.toFixed(1)}, (d - 14.0) / 0.55);
   y += (4.0 * sin(z * 0.07 + x * 0.05) * sin(x * 0.11 - z * 0.03) + 2.5 * sin(z * 0.19 + 1.3 * x * 0.1)) * sst(14.0, 30.0, d);
   y += 25.0 * sst(${(CANYON_H + 30).toFixed(1)}, 400.0, d * 0.55 + 14.0) * (0.6 + 0.4 * sin(z * 0.01 + x * 0.007));
+  float zz = z + 5.0 * sin(x * 0.29 + 0.4), xx = x + 1.6 * sin(z * 0.21 + 1.2);
+  y += (3.6 * sin(zz * 0.15) * sin(xx * 0.31 + 1.0) + 2.1 * sin(zz * 0.36 + 2.0) * sin(xx * 0.72 + 0.3) + 1.0 * sin(zz * 0.8 + 0.5) * sin(xx * 1.6 + 1.3)) * sst(14.5, 19.0, d) * (1.0 - sst(178.0, 196.0, d));
   return y; }`;
 const ROCK = [hex("#7a5a46"), hex("#6a4c3c"), hex("#8a6a52")];
 const damCol = (x: number, z: number, out: THREE.Color) => { const n = clamp01(0.5 + 0.3 * Math.sin(z * 0.031 + x * 0.02) * Math.sin(x * 0.05 - 0.3) + 0.2 * Math.sin(z * 0.09 + 2) * Math.sin(x * 0.07 + 1));
@@ -584,8 +586,23 @@ const damCol = (x: number, z: number, out: THREE.Color) => { const n = clamp01(0
 export type DamSet = { group: THREE.Group; up: ReturnType<typeof lakeWater>; upMesh: THREE.Mesh; down: ReturnType<typeof lakeWater>; downMesh: THREE.Mesh };
 export function buildDam(): DamSet {
   const G = new THREE.Group(), ox = SET.dam[0];
-  const gm = smoothGround(lam("lcDamGround", () => ({ vertexColors: true })), 0.12, 0.12, "lcDamSm");
-  { const g = colourSheet(sheet(-700, 700, -900, 700, 280, 320, (x, z) => damY(x, z), 4), (x, z, o) => damCol(x, z, o)); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
+  const gm = smoothGround(lam("lcDamGround", () => ({ vertexColors: true })), 0.3, 0.24, "lcDamSm3");
+  // (Lost City review 3, N15: flat cardboard walls) a grid fine enough (1 m across, 2 m along the gorge near the dam) to carry the
+  // walls' rock bosses (place.ts damRock), coarse further out; each vertex shaded by its boss (hollows darker, bosses lighter),
+  // dust on the flatter ledges and round darker patches of varnish, so the walls read as broken stone
+  { const axis = (a: number, b: number, i0: number, i1: number, fine: number, coarse: number) => { const o: number[] = []; let v = a; while (v < b) { o.push(v); v += v >= i0 && v < i1 ? fine : coarse; } o.push(b); return o; };
+    const xs = axis(-700, 700, -205, 205, 1, 5), zs = axis(-900, 700, -330, 450, 2, 5), NX = xs.length, pos = new Float32Array(NX * zs.length * 3), idx: number[] = [];
+    zs.forEach((z, j) => xs.forEach((x, i) => { const k = (j * NX + i) * 3; pos[k] = x; pos[k + 1] = damY(x, z); pos[k + 2] = z; }));
+    for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i, b = a + 1, c = a + NX, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const nrm = g.attributes.normal as THREE.BufferAttribute, col = new Float32Array(pos.length), t = new THREE.Color(), DUST = hex("#a88d72"), VARN = hex("#4a362c"), HOLLOW = hex("#4c3a30"), BOSS = hex("#b08c70"), t2 = new THREE.Color();
+    for (let i = 0; i < pos.length / 3; i++) { const x = pos[i * 3], z = pos[i * 3 + 2], c0 = 6 * Math.sin(z * 0.013) + 3 * Math.sin(z * 0.041 + 1), wall = sstep(14.5, 19, Math.abs(x - c0)) * (1 - sstep(178, 196, Math.abs(x - c0)));
+      damCol(x, z, t); const b = clamp01(0.5 + damRock(x, z) / 9), ny = nrm.getY(i);
+      t.lerp(t2.copy(HOLLOW).lerp(BOSS, b), wall * 0.7);
+      t.lerp(VARN, wall * 0.45 * sstep(0.25, 0.75, Math.sin(z * 0.045 + 1.3) * Math.sin(x * 0.09 - 0.7) + 0.35 * Math.sin(z * 0.11) * Math.sin(x * 0.23 + 2)));
+      t.lerp(DUST, wall * 0.55 * sstep(0.62, 0.86, ny));
+      col[i * 3] = t.r; col[i * 3 + 1] = t.g; col[i * 3 + 2] = t.b; }
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.translate(ox, 0, 0); const m = new THREE.Mesh(g, gm); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   // the arch: a curved concrete wall keyed into both walls, thick at its foot, thin at the crest; a road along the crest
   { const conc = M("lcConc", "#d6d0c4", { flatShading: false }), NX = 60, NY = 30, pos: number[] = [];
     const P = (u: number, v: number, back: boolean): THREE.Vector3 => { const y = v * DAM_H, hw = gorgeW(y) + 6, x = u * hw, th = 4 + 26 * Math.pow(1 - v, 1.4), z = archZ(x) - (back ? th : 0); return V(ox + x, y - 2, z); };

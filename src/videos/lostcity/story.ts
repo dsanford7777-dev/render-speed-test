@@ -293,7 +293,11 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the bottom of the picture. (N13: "the far western edge" was not shown) the EdgeMap overlay (LostCity.tsx) pins the village
   // at the west tip of the Ancestral Puebloan world as the crane rises (the crane starts about "far": the work holds for 1.7 s)
   built: (s, f) => { const W0 = gL(NEW[0], NEW[2]), o = TU("bu", [96, 10, 4.5, 50, 1.0, 1.3]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
-    const t2 = gL(BIG.cx - 4, BIG.cz), o2 = TU("bu2", [110, 20, 66, 54, 9]), c = crane(s, f, a0, orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]), 0.52);
+    // (Lost City review 3, fault 8: as the camera craned up, the three builders sank through the caption band and stayed as specks
+    // at the bottom left) the camera first pans right along the wall, so the builders leave by the left edge at chest height,
+    // then cranes up and back to the village from further round (az 128), where the builders stay off the left edge
+    const t2 = gL(BIG.cx - 4, BIG.cz), o2 = TU("bu2", [128, 22, 64, 54, 9]), pp = TU("buP", [0.5, 0.6, 3.2]), b2 = orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]);
+    const aP: Shot = { ...a0, look: add(a0.look, a.rx * pp[2], 0, a.rz * pp[2]) }, c = f < s.a + pp[1] * (s.b - s.a) ? move(a0, aP, f, s.a + pp[0] * (s.b - s.a), s.a + pp[1] * (s.b - s.a)) : move(aP, b2, f, s.a + pp[1] * (s.b - s.a), s.b);
     // the wall (newwall: 2.2 m long at s 1) square to the first frame's lens; `top`: where its top course reads on screen (measured on stills)
     const ws = o[5], top = 0.62 * ws - 0.1, at = (r: number, t: number, y = 0): V3 => { const q = gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t); return add(q, 0, y, 0); };
     const pm = at(-0.62, -0.4), pk = at(0.06, -1.7), pw = at(0.68, -0.42);
@@ -311,11 +315,18 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       { k: "pot", p: pot, s: 1.0 }, { k: "heap", p: mud, s: 0.42 }, ...grips("pw", a0, wh)];
     return { light: "old", era: "whole", level: -61.5, water: "river", dof: 0.1, focus: head(pm), shadowR: 200, cam: c, fore: fr, props,
       people: [P("pm", pm, "beam", 0, { hw: mh }), P("pk", pk, "beam", 0, { hw: kh }), P("pw", pw, "smile", 0, { hw: wh })], subjects: [["the builders", head(pm), 0.4], ["the boy", add(pk, 0, 1.05, 0), 0.25], ["the woman", head(pw), 0.25]] }; },
-  // ...and lived there until around 1150: late light at a house front, a family at home: the woman with a pot at the doorway, the
-  // man and the boy waving
-  lived: (s, f) => { const d = cellAt(BIG, 0, 3), dx = d[0] - BIG.cell / 2 - 1.3, pw = gL(dx, d[1] + 0.5), pk = gL(dx - 0.3, d[1] + 1.0), pm = gL(dx + 0.2, d[1] - 0.3), cc = cen(pw, pk, pm), c = mv(s, f, orb(cc, 262, 7, 5.2, 50, 1.45), orb(cc, 254, 7, 5.0, 50, 1.45)), pt = holdPot("pw", pw, c, 1.05);
-    return { light: "late", era: "whole", level: -61.5, water: "river", dof: 0.2, focus: head(pw), cam: c, props: pt.props,
-      people: [P("pw", pw, "smile", 0, { hw: pt.hands }), P("pk", pk, "beam", 0, { wave: 1 }), P("pm", pm, "smile", 0, { wave: 1 })], subjects: [["the family", head(pw), 0.4]] }; },
+  // ...and lived there until around 1150: late light at a house front, a family at home. (Lost City review 3, fault 9: the pot
+  // floated over the woman's chin with no hands on it, the 1150 caption across it, and the same three front-on in a row, at the
+  // same low height, right after shot 10) seen from higher and from the south-west, the house's wall running away on a slant:
+  // the woman nearest us with the pot held at her waist in both hands on its sides, the man behind her in front of the doorway waving,
+  // the boy between them waving, staged in depth; the pot sits well above the caption band
+  lived: (s, f) => { const d = cellAt(BIG, 0, 3), wx = d[0] - BIG.cell / 2, o = TU("lv", [-1.4, -1.75, -1.0, -0.2, -0.8, 0.8, 228, 21, 6.6, 46, 0.4]);
+    const pw = gL(wx + o[0], d[1] + o[1]), pm = gL(wx + o[2], d[1] + o[3]), pk = gL(wx + o[4], d[1] + o[5]), cc = cen(pw, pk, pm);
+    const c = mv(s, f, orb(cc, o[6], o[7], o[8], o[9], o[10]), orb(cc, o[6] - 3, o[7] - 1, o[8] - 0.3, o[9], o[10])), pt = holdPot("pw", pw, c, TU("lvP", [0.8])[0]);
+    // stones along the bottom of the picture (no bare sand under the woman's feet), from the first frame's camera
+    const c0 = orb(cc, o[6], o[7], o[8], o[9], o[10]), fr = foreAt(c0, pw[1], TU("lvF", [-0.75, -0.8, 1.1, 0.05, -0.86, 1.2, 0.78, -0.78, 1.0]).reduce((L: [number, number, number][], v, i, A) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []));
+    return { light: "late", era: "whole", level: -61.5, water: "river", dof: 0.2, focus: head(pw), cam: c, props: pt.props, fore: fr,
+      people: [P("pw", pw, "smile", 0, { hw: pt.hands }), P("pk", pk, "beam", 0, { wave: 1 }), P("pm", pm, "smile", 0, { wave: 1 })], subjects: [["the family", head(pw), 0.4], ["the pot", pt.props[0].p, 0.15]] }; },
   // Then came Hoover Dam. On February 1, 1935,: the arch across Black Canyon from downstream, low on the river, the powerhouses at
   // its foot; the camera creeps in toward it (one picture for both lines, the stamp over the sky)
   dam: (s, f) => { const t = Dm(0, DAM_H * 0.5, archZ(0)), c = mv(s, f, { pos: Dm(6, 18, 250), look: t, fov: 54, roll: 0.02 }, { pos: Dm(2, 26, 214), look: t, fov: 54, roll: -0.01 });
@@ -407,8 +418,9 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), id = s.id, loop = s.g === "hookA" ? clamp01(f / 20) : s.g === "end" ? clamp01((TOTAL - 3 - f) / 20) : 1, sw = SHAKE.sway * 0.0032 * Math.min(d, 60) * loop;
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
-/** the EdgeMap card (LostCity.tsx) comes up on "far" in the built shot */
-export const EDGE_MAP_F0 = Wc(4, "far");
+/** the EdgeMap card (LostCity.tsx) comes up just after "far" in the built shot, once the pan has taken the builders out of the
+ *  frame (round-4 group 07: the card landed on the woman's head as she left) */
+export const EDGE_MAP_F0 = Wc(4, "far") + 6;
 /** a sideways blur on the cuts that whip */
 const WHIP = new Set(["y1924", "built", "dam", "rise", "saved", "under"]);
 export const whipAt = (s: ShotDef, f: number) => WHIP.has(s.g) ? Math.max(0, 1 - Math.abs(f - (s.a + 2)) / 4) : 0;
