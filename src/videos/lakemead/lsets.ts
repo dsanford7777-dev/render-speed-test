@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, SHORE, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
+import { headK, SET, SHORE, lakeY, lakeGLSL, midX, ST, CAB, WATER_NOW, bedY, sstep, PANEL_RAKE, PANEL_PIVOT } from "./place";
 import { desertSkyTex, sonarTex, altTex, panelTex, signTex, planformTex, navTex, consoleTex } from "./lpaint";
 import { loft } from "../bomber/b17";
 
@@ -30,12 +30,14 @@ export const triplanar = (m: THREE.MeshLambertMaterial, tile: number, key: strin
 
 /** smooth seamless ground shading (Lake Mead review: tiled grit/silt textures drew tile seams and ruled lines): soft value
  *  noise in world space over the ground's own directions (triplanar), a few octaves, multiplied onto the vertex colour */
+/** (Lake Mead fix 12) per shot: 1 draws the bathtub ring as tan-brown desert rock (no pale crust, no stripes) */
+export const RING_U = { uRingTan: { value: 0 } };
 const smoothGround = (m: THREE.MeshLambertMaterial, k: number, amp: number, key: string) => { const prev = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r);
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); if (key === "lmGroundSm") sh.uniforms.uRingTan = RING_U.uRingTan;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSgP; varying vec3 vSgN;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSgP = (modelMatrix * vec4(transformed, 1.0)).xyz; vSgN = normalize(mat3(modelMatrix) * objectNormal);");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-varying vec3 vSgP; varying vec3 vSgN;
+varying vec3 vSgP; varying vec3 vSgN;${key === "lmGroundSm" ? " uniform float uRingTan;" : ""}
 float sgH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float sgN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(sgH(i), sgH(i + vec2(1.0, 0.0)), f.x), mix(sgH(i + vec2(0.0, 1.0)), sgH(i + vec2(1.0, 1.0)), f.x), f.y); }
 float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p = R * p * 2.3 + 7.1; n += 0.3 * sgN(p); p = R * p * 2.3 + 3.7; n += 0.2 * sgN(p); return n; }`)
@@ -53,6 +55,11 @@ float sgF(vec2 p){ mat2 R = mat2(0.8, -0.6, 0.6, 0.8); float n = 0.5 * sgN(p); p
     vec3 crust = vec3(0.7, 0.66, 0.58) * bands * (0.94 + 0.12 * n);
     float lines = smoothstep(0.78, 0.97, sin(vSgP.y * 1.3 + 1.2 * sgN(vSgP.xz * 0.04))) * (0.6 + 0.4 * sgN(vSgP.xz * 0.15 + 3.0));
     crust = mix(crust, vec3(0.48, 0.41, 0.33), 0.6 * lines);
+    // (Lake Mead fix 12: behind the St. Thomas sign the pale crust still read as a snowy slope, and seen far off from above its
+    // stripes read as a band of wood grain) in those shots: tan-brown desert rock, mottled in patches, darker brown rock showing
+    vec3 rock = vec3(0.52, 0.31, 0.16) * (0.9 + 0.2 * n) * (0.92 + 0.16 * sgF(vSgP.xz * 0.03 + vSgP.y * 0.02));
+    rock = mix(rock, vec3(0.33, 0.19, 0.1), 0.55 * smoothstep(0.55, 0.75, sgF(vSgP.xz * 0.045 + vec2(vSgP.y * 0.04, 0.0))));
+    crust = mix(crust, rock, uRingTan);
     diffuseColor.rgb = mix(diffuseColor.rgb, crust, 0.9 * rk);` : ""} }`); };
   m.customProgramCacheKey = () => key; return m; };
 
@@ -210,7 +217,7 @@ const groundCol = (x: number, z: number, out: THREE.Color) => {
   // the bathtub ring: the slopes the lake has left, pale with its mineral crust (blended over metres: no sawtooth edge)
   // (Lake Mead fix 7: a pale beige ring blended over 5 m read as plain beach sand, so nothing showed the lake had dropped) a
   // near-white mineral band with a sharp top edge at the old waterline, under the tan desert
-  const kr = sstep(-0.3, -1.8, y) * sstep(WATER_NOW - 0.5, WATER_NOW + 3, y);
+  const kr = sstep(-0.3, -1.8, y) * sstep(WATER_NOW - 0.5, WATER_NOW + 3, y) * (1 - headK(x, z)) /* (Lake Mead fix 12) */;
   if (kr > 0) out.lerp(RING[0].clone().lerp(RING[1], n), kr);
   // the drowned town's flat: dried mud, a little darker and browner
   const sd = Math.hypot(x - ST.x, z - ST.z), kf = 1 - sstep(ST.r * 0.5, ST.r * 1.2, sd);
@@ -335,8 +342,8 @@ export function buildLake(): LakeSet {
     // far from St. Thomas, the drought bank and the end card's shore
     for (let k = 0; k < 420; k++) { const side = k % 2 ? 1 : -1, z = -1150 + (k >> 1) * 14 + 6 * rr(k * 4.1 + 3); if (rr(k * 6.7 + 5) < 0.3) continue;
       if (side < 0 && z >= 245 && z <= 1035) continue; if (side > 0 && z < 950) continue;
-      let x = midX(z), found = false; for (let d = 200; d < 520; d += 2) { x = midX(z) + side * d; if (lakeY(x, z) > -0.5) { found = true; break; } }
-      if (!found || Math.hypot(x - SHORE[0], z - SHORE[2]) < 250) continue;
+      let x = midX(z), found = false; for (let d = 40 /* (Lake Mead fix 12) from 40: the glass shot's headlands reach further out */; d < 520; d += 2) { x = midX(z) + side * d; if (lakeY(x, z) > -0.5) { found = true; break; } }
+      if (!found || Math.hypot(x - SHORE[0], z - SHORE[2]) < 250 || headK(x, z) > 0.45 /* (Lake Mead fix 12) near, at a headland's tip, one read as a big odd block */) continue;
       const sc = 6 + 12 * Math.pow(rr(k * 3.3 + 8), 1.5), y = lakeY(x, z); rh.push({ g: rockGeo(sc, k + 9400, 1, 0.6), m: M4(x - side * sc * 0.3, Math.min(y, 0) - sc * 0.12, z, rr(k * 2.7) * 6, 1, 1.1 + 0.5 * rr(k * 6.9)) }); }
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); const rhm = facets(G, rh, "lmRockH", "#8c7058");
     // (Lake Mead fix 11: the outcrops stood on the glassy water with no mirror image under them) their mirror image: the same rocks

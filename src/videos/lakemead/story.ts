@@ -90,6 +90,7 @@ export type St3 = {
   /** the water mirrors the banks (default on) */ bank?: number;
   /** the pilots' instrument panel hidden (where it stood cut in a corner of the frame) */ noPanel?: boolean;
   /** the plane's mirror image in glassy water (a dim copy under the surface) */ mirror?: number;
+  /** (Lake Mead fix 12) the bathtub ring drawn as tan-brown desert rock in this shot */ ringTan?: number;
   /** foreground rocks on the bed or the shore near the lens (world x, z, radius), so no lower half is bare (Lake Mead fix 6) */
   fore?: [number, number, number][];
   /** a deliberate close-up on part of the aircraft: the whole-plane-in-frame check is off */ planeCrop?: boolean;
@@ -706,7 +707,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
   // (Lake Mead review 4: the foundations filled the lower half under the caption, walls cut by the edges, the lake ruled) from
   // further and higher: the whole cluster of broken walls above the captions, the sand flat in front, the calm lake beyond
-  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0, townWhole: true,
+  town: (s, f) => ({ light: "today", dof: 0, focus: gL(ST.x, ST.z), shadowR: 160, rip: 0.02, bank: 0, townWhole: true, ringTan: 1,
     // (Lake Mead fix 11: the far bank's rock outcrops hung cut from the top edge above the pale band) aimed a little lower, so the
     // top edge falls in the pale band below them (the foundations rise further from the captions)
     cam: nudge(mv(s, f, { pos: Lk(ST.x + 60, ST.y + 46, ST.z + 8), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: 0.03 }, { pos: Lk(ST.x + 59, ST.y + 45, ST.z + 7), look: Lk(ST.x - 14, ST.y - 14, ST.z + 5), fov: 67, roll: -0.02 }), [0, 0.06, 1]), // (Lake Mead fix 6: the foundations were specks) closer // (Lake Mead recheck 5: walls cut by the edges) further back, centred on the cluster: every foundation whole
@@ -717,7 +718,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   thomas: (s, f) => { const u = u01(s, f), RG = gL(ST.x - 34.35, ST.z - 19.75), hand = add(SIGN, -0.07, -0.4, -1.22);
     // (Lake Mead review 4: a sign with nobody at it, the ruins hidden behind it, empty sand below) a park ranger beside the sign,
     // his hand on its board, the town's broken walls round it and behind it, the camera arcing in
-    return { light: "today", dof: 0.2, focus: SIGN, shadowR: 60,
+    return { light: "today", dof: 0.2, focus: SIGN, shadowR: 60, ringTan: 1,
       people: [P("ranger", RG, "smile", 0, { noCast: true, side: { phase: 0, mirror: true, stand: true, carry: hand } })],
       cam: { pos: add(SIGN, -8.6 + TH[1] * smooth(u), -0.2 - 0.2 * u, -3.4 + TH[2] * smooth(u)), look: add(SIGN, 0, -0.75, TH[0]), fov: TH[3], roll: -0.02 + 0.04 * u }, // (Lake Mead fix 8b: he slid out of the left edge) aimed between him and the sign, a shorter arc
       subjects: [["the sign", SIGN, 0.8], ["the ranger", head(RG), 0.25]] }; },
