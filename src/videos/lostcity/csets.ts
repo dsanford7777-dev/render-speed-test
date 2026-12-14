@@ -6,7 +6,7 @@ import { Batch, boxGeo, V, lam } from "../bridge/build";
 import { mergeFacets, bushGeo, rockGeo } from "../bridge/scenery";
 import { M, shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
-import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN, damRock } from "./place";
+import { SET, lakeY, lakeGLSL, midX, ST, LC, MUS, RIDGE, sstep, damY, CANYON_H, DAM_H, DAM_Z, gorgeW, Plan, BIG, BIG_ROOMS, SMALL, RIDGEP, cellAt, PropKind, MUS_DOOR, RE_PUEBLO, PIT, ARCH_R, archZ, SIGN, damRock, MUS_BACK_H, MUS_STACK, MUS_KNOLL } from "./place";
 export type { PropKind };
 import { desertSkyTex, planformTex, museumSignTex, paperTex, noteTex, windowTex, doorTex } from "./cpaint";
 
@@ -421,21 +421,28 @@ const newwall = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(
 let ruinN = 0;
 const ruin = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, stoneMats(), M("lcMound", "#b99a78", { flatShading: true }), -1.3, 0, 1.3, 0, () => 0, 0.75, 0.42, 61 + 37 * ruinN++, true);
   b.build(g); shadowAll(g); return g; };
-/** a stack of adobe bricks */
-/** a sun-dried adobe block's face: mud brown, darker toward the edges, flecked with straw (round 3: plain flat-shaded boxes read as
- *  planks and cardboard boxes) */
-const adobeBlockM = (k: number) => lam(`lcAdobeBlkE${k}`, () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
-  // (round-4 group 10, review 3 R1-46: straw-yellow hatched tops read as hay bales) the same mud as the walls, a darker rim, only
-  // a few faint straw flecks
-  g.fillStyle = k ? "#866448" : "#8e6a4c"; g.fillRect(0, 0, 64, 64); g.fillStyle = k ? "#a07c5a" : "#a8835e"; g.fillRect(5, 5, 54, 54);
-  // rough dried mud, not card: blotches lighter and darker and a few pits
-  for (let i = 0; i < 46; i++) { const x = 6 + ((i * 41 + k * 17) % 52), y = 6 + ((i * 29 + k * 13) % 52), r = 1.5 + ((i * 7) % 4); g.fillStyle = i % 3 ? "rgba(120,88,58,0.28)" : "rgba(196,160,118,0.3)"; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
-  g.fillStyle = "rgba(190,164,112,0.3)"; for (let i = 0; i < 5; i++) { const x = (i * 37 + k * 11) % 48 + 8, y = (i * 23 + k * 5) % 48 + 8; g.save(); g.translate(x, y); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
+/** a sun-dried adobe brick's mud: the same mud as the half-built walls' blocks, mottled lighter and darker, a few pits and straw
+ *  flecks, and no painted rim (round-4 group 11, review 3 N20: the stacked and carried blocks, sharp boxes with a dark painted
+ *  rim and lighter tops, read as hay bales or wooden crates) */
+const adobeMudM = () => lam("lcAdobeMudR", () => ({ map: (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d")!;
+  g.fillStyle = "#b88758"; g.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 60; i++) { const x = (i * 41) % 64, y = (i * 29 + 7) % 64, r = 1.5 + ((i * 7) % 4); g.fillStyle = i % 3 ? "rgba(122,86,54,0.25)" : "rgba(214,172,124,0.28)"; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
+  g.fillStyle = "rgba(214,180,118,0.35)"; for (let i = 0; i < 4; i++) { g.save(); g.translate((i * 37) % 52 + 6, (i * 23) % 52 + 6); g.rotate(i * 1.3); g.fillRect(-3, -0.6, 6, 1.2); g.restore(); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
-const bricks = () => { const b = new Batch(), m = adobeBlockM(0), m2 = adobeBlockM(1); for (let l = 0; l < 3; l++) for (let i = 0; i < 3 - l; i++) for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(g, 0.025, 0.025, l * 9 + i * 3 + k); b.add(g, (i + k + l) % 2 ? m : m2, new THREE.Matrix4().makeTranslation((i - (2 - l) / 2) * 0.5, 0.08 + l * 0.17, (k - 0.5) * 0.34)); }
+/** one hand-moulded mud brick: a box with soft, slumped, rounded edges and a slightly uneven top (never a sharp-cornered box) */
+const mudBrickG = (w: number, h: number, d: number, k: number) => { const g = new THREE.BoxGeometry(w, h, d, 5, 2, 4), p = g.attributes.position as THREE.BufferAttribute, r = Math.min(h, d) * 0.32;
+  const ix = w / 2 - r, iy = h / 2 - r, iz = d / 2 - r, c = (v: number, m: number) => Math.max(-m, Math.min(m, v));
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), cx = c(x, ix), cy = c(y, iy), cz = c(z, iz), dx = x - cx, dy = y - cy, dz = z - cz, l = Math.hypot(dx, dy, dz) || 1;
+    const n = 1 + 0.08 * ph(x, y, z, k); p.setXYZ(i, cx + (dx / l) * r * n, cy + (dy / l) * r * n + (y > 0 ? 0.012 * ph(z, x, 0, k + 3) : 0), cz + (dz / l) * r * n); }
+  g.computeVertexNormals(); return g; };
+/** a stack of adobe bricks as a brickyard piles them: courses of bricks laid crosswise (two across, three along, turned a quarter
+ *  each course), small gaps between, so it reads as a pile of many bricks */
+const bricks = () => { const b = new Batch(), m = adobeMudM(); let n = 0;
+  for (let l = 0; l < 5; l++) for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) { const g = mudBrickG(0.4, 0.12, 0.26, 3 + n++), a = (i - 1) * 0.29, bb = (k - 0.5) * 0.43, rot = l % 2 ? Math.PI / 2 : 0;
+    const mt = new THREE.Matrix4().compose(V(l % 2 ? a : bb, 0.065 + l * 0.128, l % 2 ? bb : a), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rot + 0.04 * ph(l, i, k, 9), 0)), V(1, 1, 1)); b.add(g, m, mt); }
   const g = new THREE.Group(); b.build(g); shadowAll(g); return g; };
-/** one adobe brick (carried) */
-const brick = () => { const bg = new THREE.BoxGeometry(0.46, 0.16, 0.3, 2, 1, 2); jag(bg, 0.025, 0.025, 7); const g = new THREE.Mesh(bg, adobeBlockM(0)); shadowAll(g); const o = new THREE.Group(); o.add(g); return o; };
+/** one adobe brick (carried, or being laid) */
+const brick = () => { const g = new THREE.Mesh(mudBrickG(0.4, 0.12, 0.26, 7), adobeMudM()); shadowAll(g); const o = new THREE.Group(); o.add(g); return o; };
 /** a white canvas wall tent */
 const tent = () => { const g = new THREE.Group(), cm = M("lcCanvas", "#e8e2d2", { flatShading: true, side: THREE.DoubleSide });
   const sh = new THREE.Shape(); sh.moveTo(-1.6, 0); sh.lineTo(-1.6, 1.1); sh.lineTo(0, 2.3); sh.lineTo(1.6, 1.1); sh.lineTo(1.6, 0); sh.closePath();
@@ -468,6 +475,13 @@ export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); const
   use(kind: PropKind, i: number) { let l = this.pool.get(kind); if (!l) this.pool.set(kind, (l = [])); while (l.length <= i) { const o = MAKERS[kind](); o.visible = false; this.G.add(o); l.push(o); } l[i].visible = true; return l[i]; } }
 
 // ---------------- the museum ----------------
+/** the cart track up the museum's hill (u 0: the yard north of the building; 1: down the north slope toward the valley), x, z */
+const trackP = (u: number): [number, number] => [MUS.x - 8 - 30 * u + 7 * Math.sin(u * 6.5), MUS.z + 19 + 95 * u];
+/** how far a point lies off the museum shot's camera lane (from the low north wall down the slope, north-north-west) */
+const camLane = (x: number, z: number) => { const ax = MUS.x, az = MUS.z + 14, bx = MUS.x - 26, bz = MUS.z + 90, vx = bx - ax, vz = bz - az, t = clamp01(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); return Math.hypot(x - ax - vx * t, z - az - vz * t); };
+/** roughly how far (metres, signed) a point lies off the track */
+const trackD = (x: number, z: number) => { let b = 1e9; for (let i = 0; i <= 40; i++) { const [px, pz] = trackP(i / 40), d = Math.hypot(x - px, z - pz); if (d < b) b = d; } return b; };
+// ----
 /** the museum on its hilltop pad in Overton: a long adobe building with a flat roof and log ends, a deep porch at its door
  *  facing -x (down toward the valley), the sign board over the porch; the rebuilt pueblo and the pit house beside it. `build`
  *  is the half-built state (walls a few courses up, no roof, stacks of bricks) */
@@ -495,7 +509,9 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
     // the door frame: two posts and a head beam, standing a little over the walls (the door's height)
     for (const dz of [-0.88, 0.88]) b.add(new THREE.BoxGeometry(0.66, 2.5, 0.14), tm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + 1.25, MUS.z + dz));
     b.add(new THREE.BoxGeometry(0.7, 0.16, 2.0), tm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + 2.5, MUS.z)); }
-  seg(x1, z0, x1, z1, 3); seg(x0, z0, x1, z0, 4); seg(x0, z1, x1, z1, 5);
+  // (round-4 group 11) half-built, the north end wall is only a few courses up (0.85 m): the museum shot's bricklayers stand
+  // inside and lay the next course on its top, the camera outside it
+  seg(x1, z0, x1, z1, 3); seg(x0, z0, x1, z0, 4); seg(x0, z1, x1, z1, 5, done ? H : MUS_BACK_H);
   if (done) {
     // over the door: the wall above the opening, the roof, the parapet, the log ends
     b.add(new THREE.BoxGeometry(0.6, 1.6, 2.6), wm, new THREE.Matrix4().makeTranslation(x0, gy(x0, MUS.z) + H - 0.8, MUS.z));
@@ -517,6 +533,8 @@ const museum = (G: THREE.Group, done: boolean) => { const b = new Batch(), wm = 
   } else {
     // stacks of bricks along the walls
     for (let k = 0; k < 6; k++) { const bs = bricks(); bs.position.set(x0 - 1.6, gy(x0 - 1.6, z0 + 3 + k * 4), z0 + 3 + k * 4); bs.rotation.y = 0.2 * rr(k); G.add(bs); }
+    // and in the yard north of the low end wall, where the next courses come from (the museum shot's first picture)
+    for (const [x, z, ry] of [[MUS_STACK[0], MUS_STACK[1], 0.35], [MUS.x - 3.4, MUS.z + 15.0, -0.2], [MUS.x + 3.8, MUS.z + 14.6, 0.1]] as [number, number, number][]) { const bs = bricks(); bs.position.set(x, gy(x, z), z); bs.rotation.y = ry; G.add(bs); }
   }
   b.build(G);
   // the sign: a painted board on two posts in the yard beside the path to the door, low enough for a hand on it
@@ -581,7 +599,7 @@ export function buildValley(): Valley {
   // fine sheets over the Lost City's terrace (and the river below it) and the museum's hilltop; the coarse sheet sinks under them
   const FX0 = -60, FX1 = 400, FZ0 = 150, FZ1 = 460, MX0 = MUS.x - 110, MX1 = MUS.x + 90, MZ0 = MUS.z - 100, MZ1 = MUS.z + 100;
   const inF = (x: number, z: number, a: number, b: number, c: number, d: number) => x > a + 25 && x < b - 25 && z > c + 25 && z < d - 25;
-  ground(-2600, 2600, -2600, 3400, 300, 340, (x, z) => (inF(x, z, FX0, FX1, FZ0, FZ1) || inF(x, z, MX0, MX1, MZ0, MZ1) ? 4 : 0));
+  ground(-2600, 2600, -2600, 3400, 300, 340, (x, z) => (inF(x, z, FX0, FX1, FZ0, FZ1) ? 4 : inF(x, z, MX0, MX1, MZ0, MZ1) ? 4 + MUS_KNOLL : 0)); // (round-4 group 11) under the museum's knoll the coarse sheet's long chords would cut through its slopes
   ground(FX0, FX1, FZ0, FZ1, 460, 310); ground(MX0, MX1, MZ0, MZ1, 200, 200);
   const skies = { day: skyCyl(G, "day", "#3f78c0", ox, 400), late: skyCyl(G, "late", "#4e6a9a", ox, 400) };
   const skyT = desertSkyTex("day").clone(); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.needsUpdate = true;
@@ -600,7 +618,33 @@ export function buildValley(): Valley {
       else { const s = 0.2 + 0.4 * rr(i * 4.4); rl.push({ g: rockGeo(s, i, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); } }
     for (let i = 0; i < 160; i++) { const x = MUS.x - 90 + rr(i * 2.9) * 180, z = MUS.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (Math.hypot(x - MUS.x, z - MUS.z) < 50) continue;
       const s = 0.25 + 0.5 * rr(i * 4.4); rl.push({ g: rockGeo(s, i + 300, 1, 0.6), m: M4(x, y - s * 0.25, z, rr(i) * 6, 1) }); }
+    // (round-4 group 11, review 3 N21: "on a hill in Overton" showed no hill: the museum's hillside was one even sheet of sand,
+    // so its slope read as flat ground) creosote and boulders down the knoll's north slope (behind the building's north end)
+    // and its west slope below the yard (from 30 m west of the building: the yard itself stays clear) and on the back yard east
+    // of the building, so the slope falling away reads as a hillside
+    for (let i = 0; i < 700; i++) { const a = rr(i * 5.3 + 2) * Math.PI * 2, d = 26 + Math.sqrt(rr(i * 6.7 + 4)) * 170, x = MUS.x + Math.cos(a) * d, z = MUS.z + Math.sin(a) * d, y = lakeY(x, z);
+      if ((x > MUS.x - 30 && z < MUS.z + 22) || trackD(x, z) < 3 || camLane(x, z) < 1.5) continue;
+      if (rr(i * 2.7) < 0.62) { const sc = 0.8 + 0.9 * rr(i * 3.9); bl.push({ g: bushGeo(0.7, i + 4000, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.85 + 0.2 * rr(i * 6.1) }); }
+      else { const sz = 0.35 + 0.8 * rr(i * 4.1); rl.push({ g: rockGeo(sz, i + 5000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
+    // the north slope itself (the museum shot looks up it): creosote and stones every few metres on a jittered grid
+    for (let gx = -46; gx <= 34; gx += 3.6) for (let gz = 19; gz <= 96; gz += 3.6) { const i = Math.round(gx * 31 + gz * 7 + 9000), x = MUS.x + gx + 2.6 * (rr(i * 1.1) - 0.5), z = MUS.z + gz + 2.6 * (rr(i * 2.3) - 0.5), y = lakeY(x, z), q = rr(i * 3.7);
+      if (trackD(x, z) < 2.6 || camLane(x, z) < 1.2 || (Math.abs(x - MUS.x) < 9 && z < MUS.z + 20)) continue;
+      if (q < 0.42) { const sc = 0.9 + 0.9 * rr(i * 3.9); bl.push({ g: bushGeo(0.7, i, 5), m: M4(x, y - 0.12, z, rr(i * 1.9) * 6, sc, sc * 0.8), tint: 0.82 + 0.22 * rr(i * 6.1) }); }
+      else if (q < 0.7) { const sz = 0.3 + 0.7 * rr(i * 4.1); rl.push({ g: rockGeo(sz, i + 500, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
+    for (let i = 0; i < 70; i++) { const x = MUS.x + 14 + rr(i * 3.3 + 9) * 30, z = MUS.z - 30 + rr(i * 7.7 + 5) * 60, y = lakeY(x, z);
+      if (rr(i * 2.1) < 0.5) { const sc = 0.7 + 0.6 * rr(i * 3.1); bl.push({ g: bushGeo(0.7, i + 6000, 5), m: M4(x, y - 0.1, z, rr(i * 1.3) * 6, sc, sc * 0.8), tint: 0.9 + 0.15 * rr(i * 6) }); }
+      else { const sz = 0.3 + 0.5 * rr(i * 4.7); rl.push({ g: rockGeo(sz, i + 7000, 1, 0.6), m: M4(x, y - sz * 0.25, z, rr(i) * 6, 1) }); } }
     facets(G, bl, "lcBush", "#7c8460", false); facets(G, rl, "lcRock", "#a58a6c"); }
+  // the cart track climbing the museum's hill from the valley: a strip of packed, wheel-rutted earth winding down the north slope
+  // from the yard behind the building's north end (no other shot looks there)
+  { const pts: THREE.Vector3[] = [], N = 90; for (let i = 0; i <= N; i++) { const [x, z] = trackP(i / N); pts.push(V(x, 0, z)); }
+    const pos: number[] = [], idx: number[] = [], col: number[] = [], W = 1.7;
+    for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+      for (const [k, sd] of [[0, -1], [1, -0.55], [2, -0.35], [3, 0.35], [4, 0.55], [5, 1]] as [number, number][]) { const x = pts[i].x + nx * W * sd, z = pts[i].z + nz * W * sd; pos.push(x, lakeY(x, z) + 0.1, z);
+        const rut = k === 1 || k === 4 ? 0.82 : 1, e = k === 0 || k === 5 ? 0.92 : 1; col.push(0.44 * rut * e, 0.23 * rut * e, 0.11 * rut * e); } // linear (about sRGB #a8805c: packed earth a shade darker than the sand)
+      if (i < N) for (let k = 0; k < 5; k++) { const q = i * 6 + k; idx.push(q, q + 1, q + 6, q + 1, q + 7, q + 6); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const tm = new THREE.Mesh(g, lam("lcTrack", () => ({ color: "#ffffff", vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); tm.receiveShadow = true; G.add(tm); }
   // the houses: ruined (1924-1935, and under the lake) and whole (about AD 1100)
   // (the big house in its own group, built with the same seeds as before, so shot 7 can swap it for BIG_ROOMS: the same 118
   // rooms with standing walls and earth floors; Lost City review 3, shot 7: "the over 100 ruin is a pebble maze")

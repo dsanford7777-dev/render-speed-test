@@ -3,7 +3,7 @@
 // In the valley the river runs along +z at x ~ 50; the Lost City's terrace is on its +x side (x ~ 250). Cameras mostly stand
 // east of what they show (+x) and look west, so the river valley and the far ranges are behind the people.
 import { Expr } from "../bridge/toon";
-import { V3, FPS, Lk, Dm, lakeY, damY, LC, MUS, RIDGE, RIVER, DAM_H, SET, BIG, SMALL, cellAt, MUS_DOOR, RE_PUEBLO, PIT, SIGN, archZ, PropKind, midX } from "./place";
+import { V3, FPS, Lk, Dm, lakeY, damY, LC, MUS, RIDGE, RIVER, DAM_H, SET, BIG, SMALL, cellAt, MUS_DOOR, RE_PUEBLO, PIT, SIGN, archZ, PropKind, midX, MUS_BACK_H } from "./place";
 import { SEG_TIMES, TOTAL, VOICE_END, wordAt, words } from "./timeline";
 import { SHAKE } from "../shared/shake";
 export type { V3 };
@@ -395,13 +395,30 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const hs = [add(pt, a.rx * 0.17, 0.06, a.rz * 0.17), add(pt, -a.rx * 0.17, 0.06, -a.rz * 0.17)];
     return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "crate", p: cb, r: [0, faceYaw(cb, c), 0] }, { k: "crate", p: add(cb, 0, 0.43, 0), r: [0, faceYaw(cb, c) + 0.06, 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
       people: [P("ccc3", p, "beam", 0, { hw: hs })], subjects: [["the crate", add(cb, 0, 0.75, 0), 0.3], ["the pot", pt, 0.15]] }; },
-  // ...crew built an adobe museum on a hill in Overton.: two CCC men laying the big mud bricks on the museum's rising wall, then
-  // the camera pulls back and down the slope to the whole half-built museum on its hilltop
-  museum: (s, f) => { const w = gL(MUS.x - 5, MUS.z + 6.5), m1 = gL(MUS.x - 5.7, MUS.z + 6.6), m2 = gL(MUS.x - 6.8, MUS.z + 4.6), o = TU("mu", [236, 12, 5.8, 50, 1.0]), a0 = orb(cen(m1, m2), o[0], o[1], o[2], o[3], o[4]);
-    const o2 = TU("mu2", [20, 6, 50, 0.6, 8]), lowP = gL(MUS.x - o2[0], MUS.z - o2[4]), c = crane(s, f, a0, { pos: add(lowP, 0, o2[1], 0), look: add(gL(MUS.x - 5, MUS.z + 6), 0, o2[3], 0), fov: o2[2], roll: 0 }, 0.38), a = axes(m2, a0), br = add(m2, a.tx * 0.28, 0.98, a.tz * 0.28), a1 = axes(m1, a0), lb = add(m1, a1.tx * 0.28, 1.0, a1.tz * 0.28);
-    const h1 = [add(lb, a1.rx * 0.22, 0, a1.rz * 0.22), add(lb, -a1.rx * 0.22, 0, -a1.rz * 0.22)], h2 = [add(br, a.rx * 0.22, 0, a.rz * 0.22), add(br, -a.rx * 0.22, 0, -a.rz * 0.22)];
-    return { light: "day", museum: "build", dof: 0.1, focus: head(m1), shadowR: 160, cam: c, props: [{ k: "brick", p: lb, r: [0, faceYaw(lb, a0), 0] }, { k: "brick", p: br, r: [0, faceYaw(m2, a0), 0] }, ...grips("ccc1", a0, h1), ...grips("ccc2", a0, h2)],
-      people: [P("ccc1", m1, "beam", 0, { hw: h1 }), P("ccc2", m2, "smile", 0, { hw: h2 })], subjects: [["the wall", add(w, 0, 1.0, 0), 0.4]] }; },
+  // ...crew built an adobe museum on a hill in Overton.: (round-4 group 11, review 3 R1-47/N20/N21: the bare sand bottom third,
+  // bricks that read as hay bales or crates, and "on a hill" falling on a picture with no hill) close and low outside the
+  // half-built museum's low north end wall: one CCC man inside lays a mud brick on its top course, both hands on it, the other
+  // brings the next; the wall's face and a stack of bricks fill the bottom. Then (from "adobe") the camera rises and pulls back
+  // down the knoll's north slope until, on "on a hill", it looks up the slope (creosote, boulders, the cart track) at the
+  // whole half-built museum standing on the hilltop against the sky
+  museum: (s, f) => { const W0 = gL(MUS.x - 1.4, MUS.z + 13), o = TU("mu", [6, 4, 3.5, 50, 0.85]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
+    const at = (r: number, t: number): V3 => gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t), top = W0[1] + MUS_BACK_H;
+    const o2 = TU("mu2", [-18, 76, 8, -1, 3.5, 30]), b1: Shot = { pos: add(gL(MUS.x + o2[0], MUS.z + o2[1]), 0, o2[2], 0), look: add(gL(MUS.x + o2[3], MUS.z), 0, o2[4], 0), fov: o2[5], roll: 0 };
+    const b2: Shot = { ...b1, pos: L3(b1.pos, b1.look, 0.05) }, mt = TU("muT", [0.13, 0.47, 9]), n = s.b - s.a, f0 = s.a + mt[0] * n, f1 = s.a + mt[1] * n;
+    // the crane: up and back on an arc (rising mt[2] m over the straight line at its middle), so it never dips into the slope
+    const k = smooth((f - f0) / (f1 - f0)), arc = (A: V3, B: V3): V3 => add(L3(A, B, k), 0, 4 * k * (1 - k) * mt[2], 0);
+    const c: Cam = f < f1 ? { pos: arc(a0.pos, b1.pos), look: L3(a0.look, b1.look, k), fov: 50, roll: 0 } : full(move(b1, b2, f, f1, s.b, (x) => x));
+    const m1 = at(-0.45, -0.62), m2 = at(0.62, -1.9);
+    // the laying man: a brick in both hands comes down onto the wall's top over the first part of the shot, then sits there
+    const u = smooth(u01(s, f) / 0.3), lb: V3 = [...at(-0.42 + 0.18 * (1 - u), -0.04)].map((v, i) => (i === 1 ? top + 0.064 + 0.14 * (1 - u) : v)) as V3;
+    const h1 = [add(lb, a.rx * 0.2, 0.02, a.rz * 0.2), add(lb, -a.rx * 0.2, 0.02, -a.rz * 0.2)];
+    // the other brings the next brick in both hands at his chest
+    const bb = add(m2, a.tx * 0.28, 0.95, a.tz * 0.28), h2 = [add(bb, a.rx * 0.2, 0, a.rz * 0.2), add(bb, -a.rx * 0.2, 0, -a.rz * 0.2)];
+    // the yard in front of the wall (the bottom of the first picture): a few stones placed from the first frame's camera
+    const fr = foreAt(a0, W0[1], TU("muF", [-0.78, -0.9, 0.9, -0.1, -0.97, 0.8]).reduce((L: [number, number, number][], v, i, A) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []));
+    return { light: "day", museum: "build", dof: 0.1 * (1 - k), focus: head(m1), shadowR: 160, cam: c, fore: fr,
+      props: [{ k: "brick", p: lb, r: [0, faceYaw(lb, a0) + 0.45, 0] }, { k: "brick", p: bb, r: [0.25, faceYaw(bb, a0) - 0.5, 0] }, ...grips("ccc1", a0, h1), ...grips("ccc2", a0, h2)],
+      people: [P("ccc1", m1, "beam", 0, { hw: h1 }), P("ccc2", m2, "smile", 0, { hw: h2 })], subjects: [["the wall", add(W0, 0, MUS_BACK_H, 0), 0.4], ["the museum", add(gL(MUS.x, MUS.z), 0, 1, 0), 8]] }; },
   // Beside it, they rebuilt a pueblo and a pit house.: from the south, the pit house near (its domed earth roof, its log-framed
   // door, the ladder out of its hatch), the rebuilt pueblo beyond it, the museum behind both; a CCC man at work at each
   rebuilt: (s, f) => { const pp = gL(RE_PUEBLO.cx, RE_PUEBLO.cz), pit = gL(PIT[0], PIT[1]), t = gL(MUS.x, MUS.z - 16), o = TU("rb", [180, 16, 52, 40, -2.0]), c = mv(s, f, orb(t, o[0], o[1], o[2], o[3], o[4]), orb(t, o[0] - 2.5, o[1], o[2] - 1.5, o[3], o[4]));
