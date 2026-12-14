@@ -13,7 +13,7 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
 import { rockGeo } from "../bridge/scenery";
-import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet } from "./lsets";
+import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet, RING_U } from "./lsets";
 import { B29, LooseEngine, hullAt, musselTex } from "./b29";
 import type { St3, Person3 } from "./story";
 import { ITEMS, CAPTION_MUTE } from "./story";
@@ -202,7 +202,7 @@ export class LmWorld {
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
       const lvl = st.level ?? (light === "today" ? WATER_NOW : WATER_1948), U = K.water.U;
-      K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
+      RING_U.uRingTan.value = st.ringTan ?? 0; K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
       const wk = st.wake; U.uWakeP.value.set(wk ? wk.w : 4, wk ? wk.s : 0, wk?.fresh ?? 0, 0); if (wk) U.uWake.value.set(wk.a[0], wk.a[1], wk.b[0], wk.b[1]);
       const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
