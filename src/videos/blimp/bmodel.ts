@@ -63,7 +63,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; board: THREE.Object3D[] = []; raft: THREE.Object3D[] = []; helm: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; board: THREE.Object3D[] = []; raft: THREE.Object3D[] = []; chutes: THREE.Object3D[] = []; radioSeat: THREE.Object3D[] = []; helm: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -236,7 +236,7 @@ export class Blimp {
       const ring = add(new THREE.TorusGeometry(0.16, 0.02, 6, 18), metal, I); ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.18, z);
       const ft = add(new THREE.CylinderGeometry(0.2, 0.22, 0.04, 16), metal, I); ft.position.set(x, 0.02, z); void seatM; keep?.push(c, bk, wl, pd, ring, ft); };
     // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
-    seat(2.0, -0.1, this.pilotSeat); seat(0.75, -0.35);
+    seat(2.0, -0.1, this.pilotSeat); seat(0.75, -0.35, this.radioSeat);
     { const wm = lam("blWheel", () => ({ color: "#8a5a32" }));
       const n0h = I.children.length, rw = add(new THREE.TorusGeometry(0.2, 0.028, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
       add(boxGeo(V(2.72, 0.02, -0.15), V(2.82, 0.95, -0.05)), metal, I);
@@ -268,7 +268,7 @@ export class Blimp {
       const glow = new THREE.PointLight("#ffcc88", 0.6, 1.2, 2); glow.position.set(0.8, 1.15, -hw + 0.75); I.add(glow); }
     // three parachute packs on a rack on the left wall aft: soft rounded olive packs, the harness straps hanging below each with
     // its steel buckles, a chrome ripcord handle on the front (Contact review 1: square packs read as crates)
-    { const cm = lam("blChuteM", () => ({ color: "#7d7a48" })), strap = lam("blStrapW", () => ({ color: "#4a4428" })), chrome = lam("blChrome", () => ({ color: "#e4e6ea" }));
+    { const n0c = I.children.length, cm = lam("blChuteM", () => ({ color: "#7d7a48" })), strap = lam("blStrapW", () => ({ color: "#4a4428" })), chrome = lam("blChrome", () => ({ color: "#e4e6ea" }));
       add(boxGeo(V(-3.0, 0.98, -hw + 0.02), V(-1.1, 1.03, -hw + 0.5)), dk, I);
       for (const x of [-2.9, -1.2]) add(boxGeo(V(x - 0.03, 0.82, -hw + 0.02), V(x + 0.03, 1.0, -hw + 0.45)), dk, I);
       for (let k = 0; k < 3; k++) { const x = -2.7 + k * 0.62;
@@ -278,7 +278,7 @@ export class Blimp {
         const rc = add(new THREE.TorusGeometry(0.045, 0.012, 6, 14), chrome, I); rc.position.set(x + 0.12, 1.16, -hw + 0.445);
         for (const dx of [-0.14, 0.14]) { const leg = add(boxGeo(V(-0.035, -0.32, -0.006), V(0.035, 0, 0.006)), strap, I); leg.position.set(x + dx, 1.05, -hw + 0.43); leg.rotation.z = dx * 0.6;
           const bk = add(boxGeo(V(-0.04, -0.03, -0.01), V(0.04, 0.03, 0.01)), chrome, I); bk.position.set(x + dx * 1.15, 0.77, -hw + 0.44); } }
-      }
+      this.chutes.push(...I.children.slice(n0c)); }
     // the life raft: a yellow rubber raft folded into a fat rounded bundle on the floor aft, two wooden paddles and a CO2 bottle
     // strapped on top of it
     { const rm = lam("blRaftM", () => ({ color: "#f0b81e" })), wood = lam("blPaddle", () => ({ color: "#b07a44" })), st = lam("blStrap", () => ({ color: "#5a4a2a" }));
@@ -346,7 +346,7 @@ export class Blimp {
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
-    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard; for (const d of this.raft) d.visible = !q.noRaft; for (const d of this.helm) d.visible = !q.noHelm;
+    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard; for (const d of this.raft) d.visible = !q.noRaft; for (const d of this.helm) d.visible = !q.noHelm; for (const d of this.chutes) d.visible = !q.noChutes; for (const d of this.radioSeat) d.visible = !q.noRadioSeat;
     this.env.castShadow = !q.softShadow; this.fins.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = !q.softShadow; });
     // (Contact review 4, #1 A: the fins lay as loose white boards beside the tail) the tail unit sits on the sagged skin's own
     // axis, tilted with it; lying in the street the cross turns to an X (two fins up in a V), and the two lower fins splay out
