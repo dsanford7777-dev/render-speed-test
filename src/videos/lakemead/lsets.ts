@@ -311,7 +311,7 @@ export function buildLake(): LakeSet {
     // boulders and rock ledges along the 1948 waterline, in clusters, half in the water (Lake Mead review 3: flat sand meeting
     // flat water drew one ruled straight shoreline): they break the line into an uneven edge, each with its mirror below it
     { let n = 0; for (let i = 0; i < 60000 && n < 1400; i++) { const x = -900 + rr(i * 5.7 + 3) * 1900, z = -1400 + rr(i * 9.1 + 7) * 3800, y = lakeY(x, z);
-        if (y < -0.9 || y > 1.8 || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
+        if (y < -0.9 || y > 1.8 || z < -760 /* (Lake Mead fix 11: from the drop's height they read as shards floating on the water) */ || Math.hypot(x - SHORE[0], z - SHORE[2]) < 28) continue; if (rr(Math.floor(z / 37) * 3.3 + Math.floor(x / 37) * 7.7) < 0.35) continue;
         const sc = 0.8 + 3.2 * Math.pow(rr(i * 1.9), 2); rl.push({ g: rockGeo(sc, i + 5000, 1, 0.6), m: M4(x, y - sc * 0.3, z, rr(i * 2.3) * 6, 1, 0.75) }); n++; } }
     // (Lake Mead fix 10: from the rafts the far shore still met the water on one ruled line: at 300 m a 4 m boulder is a speck) big
     // dark rock outcrops and headlands standing in the water along the 1948 shore, 6-18 m, so the far waterline is broken by rock
@@ -427,7 +427,7 @@ export function buildLake(): LakeSet {
     // the instrument panel in front of the seats (its top below their chins), the altimeter on its face (facing the pilots).
     // Raked back (PANEL_RAKE) so its dials face up toward the pilots and read from the side-on cameras beside them (Lake Mead
     // review 2: seen edge-on or from behind, the panel read as an empty green box)
-    const PG = new THREE.Group(); PG.position.set(...PANEL_PIVOT); PG.rotation.x = PANEL_RAKE; C.add(PG);
+    const PG = new THREE.Group(); PG.position.set(...PANEL_PIVOT); PG.rotation.x = PANEL_RAKE; PG.name = "panel"; C.add(PG);
     PG.add(new THREE.Mesh(boxGeo(V(-1.1, 0, -0.07), V(1.1, 0.8, 0.08)), M("lmPanelBox", "#4e5648", { flatShading: true })));
     { const pf = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.75), lam("lmPanelF2", () => ({ map: panelTex(), emissive: "#101010" }))); pf.rotation.y = Math.PI; pf.position.set(0, 0.42, -0.075); PG.add(pf);
       // the altimeter: its face and bezel are one painted disc (a separate ring read as broken segments, off centre)
