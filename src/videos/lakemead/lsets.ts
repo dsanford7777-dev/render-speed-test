@@ -276,10 +276,10 @@ const launch = () => { const g = hull(7.2, 2.7, 1.25, "#eeeae0", "#8a5a32", "lmL
   // a first-aid kit (white, a red cross) and a coil of rope on the deck aft (Lake Mead review 4: a blank deck under Rico)
   // (Lake Mead fix 14) the kit at his feet, a roll of bandage beside it, a coil of rope on the other side
   { const wm2 = lam("lmBandage", () => ({ color: "#f4f1ea" })), cm = lam("lmRope", () => ({ color: "#b8a070" }));
-    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.11, 16), wm2); roll.rotation.z = Math.PI / 2; roll.position.set(-0.85, 0.14, 0.26); g.add(roll);
-    const tail = new THREE.Mesh(boxGeo(V(-0.9, 0.08, 0.02), V(-0.8, 0.085, 0.2)), wm2); g.add(tail);
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.11, 16), wm2); roll.rotation.z = Math.PI / 2; roll.position.set(-0.85, 0.14, 0.2); g.add(roll);
+    const tail = new THREE.Mesh(boxGeo(V(-0.9, 0.08, 0.0), V(-0.8, 0.085, 0.14)), wm2); g.add(tail);
     for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.2 - k * 0.04, 0.03, 8, 28), cm); c.rotation.x = Math.PI / 2; c.position.set(-1.78, 0.1 + k * 0.05, 0.4); g.add(c); } }
-  { const kit = new THREE.Mesh(boxGeo(V(-1.1, 0.08, 0.38), V(-0.74, 0.3, 0.64)) /* (Lake Mead fix 13: Rico small over a lower half of bare planking) on the deck in front of his feet, low in the closer arm shot, under the captions */ /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
+  { const kit = new THREE.Mesh(boxGeo(V(-1.1, 0.08, 0.3), V(-0.74, 0.3, 0.56)) /* (Lake Mead fix 13: Rico small over a lower half of bare planking) on the deck in front of his feet, low in the closer arm shot, under the captions */ /* (Lake Mead fix 12: on the deck the caption sat on it) on the bench beside Rico, above the captions */, lam("lmKit", () => ({ map: kitTex() }))); g.add(kit);
     /* (Lake Mead fix 9: the rope coil was cut by the right edge of the arm shot) no coil */ }
   shadowAll(cab); g.add(cab); return g; };
 /** the launch's deck: varnished boards running across the boat, dark seams between them (Lake Mead fix 14) */
