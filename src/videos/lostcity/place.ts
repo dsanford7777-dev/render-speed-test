@@ -121,7 +121,7 @@ export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4,
 /** a cell's centre (world, set-local lake) */
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);
   return [P.cx + lx * c - lz * s, P.cz + lx * s + lz * c]; };
-export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap" | "flag" | "ruin";
+export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap" | "flag" | "ruin" | "agave";
 /** the half-built museum's back wall height (a few courses up: the museum shot lays the next course on it) */
 export const MUS_BACK_H = 0.85;
 /** a stack of mud bricks in the yard north of the half-built museum (the museum shot's first picture: x, z) */

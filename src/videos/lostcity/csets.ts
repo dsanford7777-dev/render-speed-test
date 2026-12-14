@@ -67,13 +67,13 @@ export const lakeWater = (skyT: THREE.Texture, key: string, groundGLSL = lakeGLS
     uWake: { value: new THREE.Vector4(0, 0, 0, 1) }, uWakeP: { value: new THREE.Vector4(4, 0, 0, 0) },
     uHull: { value: new THREE.Vector4(0, 0, 0, 1) }, uHullP: { value: new THREE.Vector4(1.5, 0, 0, 0) }, uRing: { value: new THREE.Vector4(0, 0, 1, 0) },
     uGhost: { value: new THREE.Vector4(0, 0, 0, 0) }, uGhostT: { value: planformTex() },
-    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uCrest: { value: new THREE.Vector4(1, 0, 1, 0.045) }, uVP: { value: new THREE.Matrix4() } };
+    uSpl: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uBank: { value: 1 }, uMir: { value: 1 }, uMud: { value: 0 }, uCrest: { value: new THREE.Vector4(1, 0, 1, 0.045) }, uVP: { value: new THREE.Matrix4() }, uSee: { value: new THREE.Vector2(0, 3) }, uSeeC: { value: new THREE.Vector4(0, 0, 1e5, 2e5) } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[4]; uniform float uBank; uniform float uMir; uniform float uMud; uniform vec4 uCrest; uniform mat4 uVP; varying vec3 vWP;
+uniform float uTime, uRip, uLevel, uGlare; uniform vec3 uSun, uDeep, uShal; uniform sampler2D uSky, uGhostT; uniform vec4 uWake, uWakeP, uHull, uHullP, uRing, uGhost; uniform vec4 uSpl[4]; uniform float uBank; uniform float uMir; uniform float uMud; uniform vec4 uCrest; uniform mat4 uVP; uniform vec2 uSee; uniform vec4 uSeeC; varying vec3 vWP;
 float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }
 float segD(vec2 p, vec2 a, vec2 b, out float u){ vec2 v = b - a; u = clamp(dot(p - a, v) / max(dot(v, v), 1e-4), 0.0, 1.0); return length(p - a - u * v); }
@@ -174,6 +174,7 @@ vec2 grad(vec2 p, float t, float px){
   // silty river and flood water (Lost City review 2: the flood water was one flat pale grey sheet, read as fog, glass, concrete
   // or snow): its own muddy olive-brown, mottled in slow drifting patches, light ripple crests in short broken streaks across
   // the flow that fade out before they get finer than a few pixels, a little of the sky, and the wet line at its edge
+  float crestK = 0.0;
   if (uMud > 0.0) { float pxm = max(fw.x, fw.y);
     float n1 = vn(p * 0.23 + vec2(t * 0.04, 0.0)), n2 = vn(p * 0.9 * uCrest.z - vec2(0.0, t * 0.07));
     vec3 mud = mix(uDeep, uShal, clamp(0.25 + 0.45 * n1 + 0.3 * n2 * (1.0 - smoothstep(0.05, 0.3, pxm * uCrest.z)), 0.0, 1.0));
@@ -184,6 +185,7 @@ vec2 grad(vec2 p, float t, float px){
     float cr = smoothstep(0.66, 0.8, vn(vec2(pq.x * 2.2 + pq.y * 0.6 + t * 0.9, pq.y * 6.0 - pq.x * 0.8))) * (1.0 - smoothstep(0.04, 0.16, pxm * uCrest.z));
     float cr2 = smoothstep(0.6, 0.78, vn(vec2(pq.x * 0.4 + pq.y * 0.15 + t * 0.3, pq.y * 1.1 - pq.x * 0.2 + 7.0))) * (1.0 - smoothstep(0.15, 0.6, pxm * uCrest.z));
     mud = mix(mud, vec3(0.74, 0.72, 0.62), clamp(0.12 * uCrest.x, 0.0, 0.6) * max(cr, 0.6 * cr2));
+    crestK = max(cr, 0.6 * cr2);
     mud = mix(mud, skyC, 0.18 * clamp(fr / max(uMir, 0.05), 0.0, 1.0));
     wc = mix(wc, mud, uMud);
     // (uCrest.w: the wet line's depth, default 0.045 m; 0 or less: none. On the flat terrace, where the ground sheet's 4 cm ripple
@@ -193,7 +195,17 @@ vec2 grad(vec2 p, float t, float px){
   // the sun on the water: a soft glare
   vec3 sD = normalize(uSun); float sp = max(dot(R, sD), 0.0);
   wc += vec3(1.0, 0.95, 0.85) * (pow(sp, 60.0) * 0.4 + pow(sp, 10.0) * 0.06) * uGlare; // a soft glare only (calm water: no glinting flecks)
-  diffuseColor.rgb = wc;`)
+  diffuseColor.rgb = wc;
+  // (round-4 group 13, review 3 N24: "under the lake" showed the drowned city as pebble walls standing above the water) clear
+  // shallow water you see into: what lies under the surface shows through it, fainter the deeper the bottom and the flatter the
+  // view (uSee.x: how clear, 0 = opaque, the default; uSee.y: metres of depth over which the bottom fades out). Only drawn
+  // with the material made transparent for that shot (world.ts)
+  // what shows through is darkened and turned green-blue by a multiply pass drawn first (seeMat, buildValley), so here the
+  // water's own colour is only added on top, weaker where the bottom shows (premultiplied: the material is blended One + One
+  // in that shot); a pale sky mirror over the see-through water read as fog or frosted glass, so it is pulled to deep teal;
+  // the ripple crests stay nearly opaque, so the surface itself still reads over what lies under it
+  if (uSee.x > 0.0) { float sk = uSee.x * exp(-max(dep, 0.0) / uSee.y) * smoothstep(0.04, 0.45, Vd.y) * (1.0 - smoothstep(uSeeC.z, uSeeC.w, length(p - uSeeC.xy))) * (1.0 - 0.85 * crestK);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02, 0.16, 0.24), 0.5 * (1.0 - crestK)) * (1.0 - sk); }`)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * 0.0; reflectedLight.indirectDiffuse = diffuseColor.rgb * 1.0;");
   };
   m.customProgramCacheKey = () => "lcWater4_" + key;
@@ -469,7 +481,15 @@ const flag = () => { const g = new THREE.Group(); const pole = new THREE.Mesh(ne
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
   const fg = new THREE.PlaneGeometry(1.2, 0.7, 16, 1); const pp = fg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = (pp.getX(i) + 0.6) / 1.2; pp.setZ(i, 0.07 * Math.sin(u * 9) * u); pp.setY(i, pp.getY(i) - 0.12 * u * u); } fg.computeVertexNormals();
   const f = new THREE.Mesh(fg, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide, emissive: "#ffffff", emissiveIntensity: 0.25, emissiveMap: t })); f.position.set(0.63, 2.6, 0); g.add(f); shadowAll(g); return g; };
-const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall, heap, flag, ruin };
+/** an agave (century plant): a rosette of thick, pointed blue-green leaves fanning up and out from the ground, so it reads as a
+ *  desert plant even close to the lens (round-4 group 13: dressing for the museum yard's foreground); each copy a new seed */
+let agaveN = 0;
+const agave = () => { const g = new THREE.Group(), b = new Batch(), k = 31 * agaveN++, lf = M("lcAgave", "#6f8c76", { flatShading: true }), lf2 = M("lcAgave2", "#5e7c68", { flatShading: true });
+  for (let i = 0; i < 22; i++) { const ring = i < 11 ? 0 : i < 18 ? 1 : 2, n = [11, 7, 4][ring], a = ((i - [0, 11, 18][ring]) / n) * Math.PI * 2 + ring * 0.4 + 0.35 * rr(k + i * 1.7), L = [0.85, 0.7, 0.5][ring] * (0.85 + 0.3 * rr(k + i * 2.3)), tilt = [0.95, 0.55, 0.2][ring] + 0.25 * rr(k + i * 3.7);
+    const lg = new THREE.ConeGeometry(0.13, L, 5); lg.scale(1, 1, 0.4); lg.translate(0, L / 2, 0); lg.rotateX(tilt); lg.rotateY(a);
+    b.add(lg, i % 3 ? lf : lf2, new THREE.Matrix4().makeTranslation(0, 0.02, 0)); }
+  b.build(g); g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; o.layers.set(NOINK); }); return g; };
+const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall, heap, flag, ruin, agave };
 export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); constructor(private G: THREE.Group) {}
   begin() { for (const l of this.pool.values()) l.forEach((o) => (o.visible = false)); }
   use(kind: PropKind, i: number) { let l = this.pool.get(kind); if (!l) this.pool.set(kind, (l = [])); while (l.length <= i) { const o = MAKERS[kind](); o.visible = false; this.G.add(o); l.push(o); } l[i].visible = true; return l[i]; } }
@@ -592,8 +612,20 @@ const pithouse = (G: THREE.Group) => { const gy = lakeY(PIT[0], PIT[1]), R = 3.6
   b.build(G); shadowAll(G); };
 
 // =====================================================================================================================
-export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
-  ruins: THREE.Group; bigOld: THREE.Group; bigRooms: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
+/** (round-4 group 13) the see-through water's first pass: multiplies what lies under the surface by the water's transmission,
+ *  green-blue and darker the deeper the bottom, so drowned walls read as under the water (uSee as on the water) */
+const seeMat = (U: ReturnType<typeof lakeWater>["U"]) => new THREE.ShaderMaterial({ uniforms: { uLevel: U.uLevel, uSee: U.uSee, uSeeC: U.uSeeC }, transparent: true, depthWrite: false, fog: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor,
+  vertexShader: "varying vec3 vWP; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+  fragmentShader: `uniform float uLevel; uniform vec2 uSee; uniform vec4 uSeeC; varying vec3 vWP;
+${lakeGLSL}
+void main(){ float dep = max(uLevel - lakeY(vWP.x, vWP.z), 0.0); vec3 Vd = normalize(cameraPosition - vWP);
+  // (only round the drowned houses, uSeeC: centre x, z and the radii where it fades out; elsewhere the lake stays opaque, so
+  // the brush drowned on the terrace does not show through as blobs)
+  float k = uSee.x * exp(-dep / uSee.y) * smoothstep(0.04, 0.45, Vd.y) * (1.0 - smoothstep(uSeeC.z, uSeeC.w, length(vWP.xz - uSeeC.xy)));
+  gl_FragColor = vec4(k * vec3(0.42, 0.74, 0.80), 1.0); }` });
+export type Valley = { group: THREE.Group; water: ReturnType<typeof lakeWater>; waterMesh: THREE.Mesh; seeMesh: THREE.Mesh; skies: Record<"day" | "late", THREE.Mesh>;
+  ruins: THREE.Group; ridge: THREE.Group; bigOld: THREE.Group; bigRooms: THREE.Group; pueblo: THREE.Group; camp: THREE.Group; musDone: THREE.Group; musBuild: THREE.Group; props: Props };
 /** per-shot ground uniforms (world.ts sets them each frame) */
 export const GROUND_U = { uShore: { value: 0 } };
 export function buildValley(): Valley {
@@ -619,6 +651,7 @@ export function buildValley(): Valley {
   const skyT = desertSkyTex("day").clone(); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.needsUpdate = true;
   const water = lakeWater(skyT, "lake");
   const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(7000, 7000, 1, 1).rotateX(-Math.PI / 2), water.mat); waterMesh.position.set(ox, 0, 400); waterMesh.receiveShadow = false; waterMesh.layers.set(NOINK); G.add(waterMesh);
+  const seeMesh = new THREE.Mesh(waterMesh.geometry, seeMat(water.U)); seeMesh.position.set(ox, 0, 400); seeMesh.renderOrder = 1; seeMesh.visible = false; seeMesh.frustumCulled = false; G.add(seeMesh);
   // creosote on the desert slopes, mesquite and arrowweed along the river's banks; boulders; all clear of the houses
   const clearOf = (x: number, z: number) => Math.hypot(x - BIG.cx, z - BIG.cz) < 24 || Math.hypot(x - SMALL.cx, z - SMALL.cz) < 12 || Math.hypot(x - RIDGE.x, z - RIDGE.z) < 9 || Math.hypot(x - MUS.x, z - MUS.z) < 52;
   { const bl: Fol = [], rl: Fol = [];
@@ -663,7 +696,10 @@ export function buildValley(): Valley {
   // (the big house in its own group, built with the same seeds as before, so shot 7 can swap it for BIG_ROOMS: the same 118
   // rooms with standing walls and earth floors; Lost City review 3, shot 7: "the over 100 ruin is a pebble maze")
   const ruinsG = new THREE.Group(); G.add(ruinsG); const bigOld = new THREE.Group(), bigRooms = new THREE.Group(), rest = new THREE.Group(); ruinsG.add(bigOld, bigRooms, rest);
-  ruins(bigOld, [BIG], 0); ruins(rest, [SMALL, RIDGEP], 1); ruins(bigRooms, [BIG_ROOMS], 3); bigRooms.visible = false;
+  ruins(bigOld, [BIG], 0); ruins(rest, [SMALL], 1);
+  // (round-4 group 13, review 3 fault 15: the ridge house, a speck on the far dune, read as scribbled letters in the drowned-city
+  // shot) in its own group, with the same seeds as before, so a shot can leave it out
+  const ridgeG = new THREE.Group(); ruinsG.add(ridgeG); ruins(ridgeG, [RIDGEP], 2); ruins(bigRooms, [BIG_ROOMS], 3); bigRooms.visible = false;
   const puebloG = new THREE.Group(); G.add(puebloG); pueblo(puebloG, [BIG, SMALL, RIDGEP]);
   // the 1934 dig camp: wall tents on the terrace's back
   const camp = new THREE.Group(); G.add(camp);
@@ -674,7 +710,7 @@ export function buildValley(): Valley {
   // sets carry no ink line (background rules): only the people and the props in hands are inked
   G.traverse((o) => o.layers.set(NOINK));
   const props = new Props(G);
-  return { group: G, water, waterMesh, skies, ruins: ruinsG, bigOld, bigRooms, pueblo: puebloG, camp, musDone, musBuild, props };
+  return { group: G, water, waterMesh, seeMesh, skies, ruins: ruinsG, ridge: ridgeG, bigOld, bigRooms, pueblo: puebloG, camp, musDone, musBuild, props };
 }
 
 // ---------------- Black Canyon and the dam ----------------

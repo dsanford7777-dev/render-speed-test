@@ -87,9 +87,14 @@ export type St3 = {
   /** foreground stones near the lens (world x, z, radius), so no lower half is bare (Lake Mead fix 6) */
   fore?: [number, number, number][];
   /** shot 7: the big house drawn as rooms (standing walls, earth floors; place.ts BIG_ROOMS) instead of the rubble ruin */ bigRooms?: boolean;
+  /** (round-4 group 13) clear water you see into: [clearness 0-1, metres of depth over which the bottom fades, and optionally
+   *  the centre x, z and the inner and outer radii (m) of the patch it is clear in]; default opaque */ see?: number[];
+  /** the small ruin on the ridge above the terrace drawn (default) or left out */ ridge?: boolean;
   /** houses that must be whole or fully out of the frame */ whole?: ("big" | "small" | "ridge")[];
 };
 
+/** the lake over the drowned city in shot 23: every wall top of the big and small houses a little under the surface */
+const UNDER_LVL = lakeY(BIG.cx, BIG.cz) + 2.9;
 // ---------------- helpers (the house kit) ----------------
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -450,11 +455,22 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // margin round it, the museum's porch behind
   sign: (s, f) => { const sp = gL(SIGN[0], SIGN[1]), man = gL(SIGN[0] - 0.5, SIGN[1] - 1.8), t = add(sp, 0, 1.45, -0.15), o = TU("sg", [-8.4, 0.4, -3.3, 50]), c = mv(s, f, { pos: add(sp, o[0], o[1], o[2]), look: t, fov: o[3], roll: 0 }, { pos: add(sp, o[0] * 0.93, o[1], o[2] * 0.93), look: t, fov: o[3], roll: 0 });
     const hs = [add(sp, -0.08, 1.05, -1.22)];
-    return { light: "day", museum: "done", dof: 0.1, focus: t, cam: c, props: grips("ccc3", c, hs), people: [P("ccc3", man, "beam", 0, { hw: hs })], subjects: [["the sign", add(sp, 0, 1.32, 0), 1.3], ["sign L", add(sp, 0, 1.32, -1.28), 0.1], ["sign R", add(sp, 0, 1.32, 1.28), 0.1], ["the man", head(man), 0.25]] }; },
-  // Parts of the Lost City went under the lake.: from over the lake, the drowned walls' tops just breaking the water near, the
-  // small house up on the ridge beyond still dry
-  under: (s, f) => { const t = room(4, 5), rg = gL(RIDGE.x, RIDGE.z), o = TU("un", [262, 4, 44, 50, 0.6]), c = mv(s, f, orb(L3(t, rg, 0.15), o[0], o[1], o[2], o[3], o[4]), orb(L3(t, rg, 0.15), o[0] + 6, o[1], o[2] - 2, o[3], o[4]));
-    return { light: "day", level: -26.7, water: "lake", rip: 1.4, mir: 0.6, bank: 0, dof: 0, focus: t, shadowR: 140, cam: c, subjects: [["the drowned walls", add(t, 0, 0.3, 0), 3], ["the ridge house", add(rg, 0, 1, 0), 4]] }; },
+    // (round-4 group 13, review 3 N23: the bottom 32 % was bare sand below the man's feet) the yard in front of the sign planted
+    // as a desert bed: agaves low in the two corners and a curb of fieldstones edging the walk up to the porch, all
+    // placed from the first frame's camera, below the man's feet and the sign's posts (screen x -1..1, y -1 the bottom edge)
+    const c0: Shot = { pos: add(sp, o[0], o[1], o[2]), look: t, fov: o[3] }, trip = (v: number[]) => v.reduce((L: [number, number, number][], _, i, A) => (i % 3 === 0 ? [...L, [A[i], A[i + 1], A[i + 2]] as [number, number, number]] : L), []);
+    const fr = foreAt(c0, sp[1], trip(TU("sgF", [-0.92, -0.95, 0.5, -0.5, -0.9, 0.42, -0.1, -0.96, 0.46, 0.32, -0.88, 0.4, 0.75, -0.97, 0.5, -0.75, -0.66, 0.3, -0.3, -0.7, 0.26, 0.1, -0.64, 0.24, 0.5, -0.62, 0.26, 0.95, -0.7, 0.3])));
+    const bz = foreAt(c0, sp[1], trip(TU("sgB", [-0.85, -0.78, 1.0, 0.8, -0.7, 0.95, 0.0, -0.86, 0.8, -0.2, -0.58, 0.5, 0.42, -0.54, 0.45])));
+    const bushes: Prop[] = bz.map(([x, z, rad], i) => ({ k: "agave", p: gL(x, z), r: [0, i * 2.1, 0], s: rad / 0.45 }));
+    return { light: "day", museum: "done", dof: 0.1, focus: t, cam: c, fore: fr, props: [...bushes, ...grips("ccc3", c, hs)], people: [P("ccc3", man, "beam", 0, { hw: hs })], subjects: [["the sign", add(sp, 0, 1.32, 0), 1.3], ["sign L", add(sp, 0, 1.32, -1.28), 0.1], ["sign R", add(sp, 0, 1.32, 1.28), 0.1], ["the man", head(man), 0.25]] }; },
+  // Parts of the Lost City went under the lake.: (round-4 group 13, review 3 N24 / fault 15: the drowned city was a grid of pebble
+  // walls standing above the water, like a waffle or rice paddies, not "under" anything; the ridge house on the far dune read as
+  // scribbled letters; the near water was flat) from over the lake, looking down through clear shallow water at the big house's
+  // rooms lying under the surface (every wall top under it), the lake's shore and the empty terrace beyond, the ridge house left
+  // out; ripple crests over the near water
+  under: (s, f) => { const t = gL(BIG.cx, BIG.cz), o = TU("un", [252, 34, 46, 50, 0, 6, 4]), c = mv(s, f, orb(t, o[0], o[1], o[2], o[3], o[4]), orb(t, o[0] + o[5], o[1] + 2, o[2] - o[6], o[3], o[4]));
+    return { light: "day", level: UNDER_LVL, water: "lake", rip: 1.6, mir: 0.5, bank: 0, see: [...TU("unS", [0.85, 4.5]), BIG.cx, BIG.cz, TU("unR", [19, 26])[0], TU("unR", [19, 26])[1]], lakeMud: 0.35, crest: TU("unC", [3, Math.PI / 2, 0.6, 0]) as [number, number, number, number], glare: 1.2,
+      ridge: false, bigRooms: true, dof: 0, focus: t, shadowR: 140, cam: c, subjects: [["the drowned walls", add(t, 0, 0.3, 0), 6]] }; },
   // And the brother who first reported the ruins, Fay Perkins,: young Fay in 1924, front-on and smiling, his hand on a wall stub of
   // the ruins he found; low from the west
   fayYoung: (s, f) => { const fp = room(2, 1, -0.4, 0), o = TU("fy", [236, 6, 4.4, 46, 1.45]), c = mv(s, f, orb(fp, o[0], o[1], o[2], o[3], o[4]), orb(fp, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), st = stub(fp, c, 1);
