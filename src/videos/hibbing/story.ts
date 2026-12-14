@@ -267,16 +267,17 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   crews: (s, f) => { const u = u01(s, f), hp = Tw(0, 0, 45 - 0.35 * u);
     const cam = move({ pos: Tw(7.9, 1.05, 34.6), look: Tw(4.2, 1.55, 46), fov: 46 }, { pos: Tw(7.85, 1.05, 34.8), look: Tw(4.2, 1.55, 46), fov: 46 }, f, s.a, s.b);
     const heave = (o: number) => 0.05 * Math.sin(f * 0.18 + o);
-    // each bar: its tip under a crossbeam's end, rising out past the wall to the workman's two hands
-    const bar = (z: number, o: number) => { const T: V3 = add(hp, 4.3, 0.72, z - 45), H: V3 = add(hp, 5.0, 1.15 + heave(o), z - 45), d = [H[0] - T[0], H[1] - T[1], 0], l = Math.hypot(d[0], d[1]), e: V3 = [d[0] / l, d[1] / l, 0];
-      return { T, h1: add(T, e[0] * 0.75, e[1] * 0.75, 0), h2: add(T, e[0] * 0.95, e[1] * 0.95, 0), end: add(T, e[0] * 1.05, e[1] * 1.05, 0) }; };
-    const b1 = bar(42.6, 0), b2 = bar(47.4, 1.5), C1 = Tw(b1.h1[0] + 0.5, 0, 42.6), C2 = Tw(b2.h1[0] + 0.5, 0, 47.4);
+    // each bar (round 5): its tip down on the ground under the timbers' edge, running steeply up out past the wall to the
+    // workman's two hands at his waist; he leans in over it (a pry bar, never held level like a rifle)
+    const bar = (z: number, o: number) => { const T: V3 = add(hp, 4.25, 0.16, z - 45), H: V3 = add(hp, 4.85, 1.12 + heave(o), z - 45), d = [H[0] - T[0], H[1] - T[1], 0], l = Math.hypot(d[0], d[1]), e: V3 = [d[0] / l, d[1] / l, 0];
+      return { T, h1: add(T, e[0] * 0.9, e[1] * 0.9, 0), h2: add(T, e[0] * 1.08, e[1] * 1.08, 0), end: add(T, e[0] * 1.2, e[1] * 1.2, 0) }; };
+    const b1 = bar(42.6, 0), b2 = bar(47.4, 1.5), C1 = Tw(b1.h1[0] + 0.62, 0, 42.6), C2 = Tw(b2.h1[0] + 0.62, 0, 47.4);
     return { light: "town", dof: 0.03, focus: head(C1), cam, flatSun: true,
       houses: [{ kind: 0, p: hp, crop: true }],
       fg: [fgAt(cam, "logs", 4.2, 0.95, PI / 2 - 0.35, 1.3)],
       bars: [[b1.end, b1.T], [b2.end, b2.T]],
-      people: [P("crew1", C1, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: b1.h1, carry2: b1.h2 } }),
-        P("crew2", C2, "set", 0, { side: { phase: 0, mirror: true, stand: true, carry: b2.h1, carry2: b2.h2 } })],
+      people: [P("crew1", C1, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b1.h1, carry2: b1.h2 } }),
+        P("crew2", C2, "set", 0, { tilt: CREW_LEAN, side: { phase: 0, mirror: true, stand: true, carry: b2.h1, carry2: b2.h2 } })],
       subjects: [["a workman", head(C1), 0.25], ["the other workman", head(C2), 0.25], ["the logs under the house", add(hp, 4.4, 0.2, -2.7), 0.2]] }; },
   // with horses, tractors and a steam crawler.: a heavy two-storey house on its timbers and rollers, hitched to all three at once
   // (each on its own chain to the drawbar): the horse team on the left, the steam crawler in the middle (its boiler, stack,
@@ -411,6 +412,8 @@ export const specAt = (s: ShotDef, f: number): St3 => {
   return { ...st, focus: st.focus ?? c.look, cam: { ...c, look: [c.look[0] + sw * Math.sin(f * 0.21 + id), c.look[1] + sw * 0.8 * Math.sin(f * 0.17 + 1.3 * id), c.look[2] + sw * Math.sin(f * 0.13 + 2.1 * id)] } };
 };
 /** a sideways blur on the cuts that whip */
+/** crews: how far the two workmen lean in over their pry bars (card roll, radians; negative leans toward screen right) */
+const CREW_LEAN = -0.24;
 const WHIP = new Set(["hookB", "pit", "y1912", "crews", "legend", "hullrust"]);
 export const innerCuts = (g: string): number[] => (({} as Record<string, number[]>)[g] ?? []);
 export const whipAt = (s: ShotDef, f: number) => { const inner = innerCuts(s.g);
