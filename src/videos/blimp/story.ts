@@ -131,19 +131,19 @@ const push = (c: Shot, k: number): Shot => ({ ...c, pos: L3(c.pos, c.look, k) })
 const slide = (c: Shot, x: number, y: number, z: number): Shot => ({ ...c, pos: add(c.pos, x, y, z) });
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
-  // A Navy blimp came down on a street in Daly City, California...: A, high off its side, the long silver envelope lying folded
-  // over the street between the stucco houses; B (on "a street in"), low in the street behind its tail, the fins and L-8, bushes
-  // on the lawns either side near the lens; C (on "California..."), off the car's nose quarter from the lawn: the slanted
-  // windscreen, the propeller, the door standing open, the envelope folded over it, a bush near the lens
+  // A Navy blimp came down on a street in Daly City, California...: A, high off its tail quarter on the car's side, the long
+  // silver envelope lying sagged along the street between the stucco houses, L-8 and NAVY on it, the car under it, the fins; B (on "a street in"), low in the street behind its tail, the fins and L-8, bushes
+  // on the lawns either side near the lens (the lettering left off: crumpled edge-on it read as holes or an eye); C (on
+  // "California..."), off the car's nose quarter: the rounded glazed bow, the propeller, the door standing open, the envelope folded over it, a bush near the lens
   hook: (s0, f) => { const [i, s] = beat(s0, f, [gs(40), gs(71)]), q = REST(), m = envMid(q);
-    if (i === 0) { const H = TU("HKA", [55, 50, -25, -4, -3, 0, 42]);
-      return { light: "street", set: "street", dof: 0, focus: m, shadowR: 70, blimp: q, blimpCrop: true, cam: mv(s, f, CT(m, H), slide(CT(m, H), -1.5, -0.3, 0.6)), subjects: [["the blimp", flank(q, -1), 3]] }; }
-    if (i === 1) { const o = gS(0, 0), H = TU("HKB", [-45, -0.5, 8, -8, 1.5, 0, 52, 3.5, -1.3, 4, 1.4]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
+    if (i === 0) { const H = TU("HKA", [-46, 26, 24, 0, -17, -4, 56]); // (Contact review 3: from straight above, with no lettering or car, it read as an egg or a rock) high off its tail quarter on the car side: L-8 and NAVY on the flank, the car and its door, the tail fins in an X
+      return { light: "street", set: "street", dof: 0, focus: m, shadowR: 70, blimp: q, blimpCrop: true, cam: mv(s, f, CT(m, H), slide(CT(m, H), -1.5, -0.3, 0.6)), subjects: [["the blimp", flank(q, 1), 3]] }; }
+    if (i === 1) { const q = { ...REST(), plain: true }, o = gS(0, 0), H = TU("HKB", [-45, -0.5, 8, -8, 1.5, 0, 52, 3.5, -1.3, 4, 1.4]), cp = add(o, H[0], H[1], H[2]), lk = add(o, H[3], H[4], H[5]);
       return { light: "street", set: "street", dof: 0, focus: m, shadowR: 80, blimp: q, blimpCrop: true, cam: mv(s, f, CT(o, H), slide(CT(o, H), -1.2, 0, -0.3)), subjects: [["the blimp", bw(q, [-12, 4, 0]), 3]],
         fore: [{ k: "bush", p: fgPt(cp, lk, H[7], H[8], gS, SET.street[0]), s: 1.0 }, { k: "bush", p: fgPt(cp, lk, H[9], H[10], gS, SET.street[0]), s: 0.9 }] }; }
-    const c = carIn(q, 2.0, 1, 0), H = TU("HKC", [16, 3.2, 11, -3, -1.8, 0, 42, 6, 0.8]), cp = add(c, H[0], H[1], H[2]), lk = add(c, H[3], H[4], H[5]);
+    const c = carIn(q, 2.0, 1, 0), H = TU("HKC", [12, 2.4, 6, -3, -1.6, 0, 50, 4.5, 0.8, 2.8, -0.75]), cp = add(c, H[0], H[1], H[2]), lk = add(c, H[3], H[4], H[5]);
     return { light: "street", set: "street", dof: 0.15, focus: c, shadowR: 50, blimp: q, blimpCrop: true, cam: mv(s, f, CT(c, H), slide(CT(c, H), -0.6, 0.05, -0.2)), subjects: [["the car", c, 1]],
-      fore: [{ k: "bush", p: fgPt(cp, lk, H[7], H[8], gS, SET.street[0]), s: 1.4 }] }; },
+      fore: [{ k: "bush", p: fgPt(cp, lk, H[7], H[8], gS, SET.street[0]), s: 1.4 }, { k: "bush", p: fgPt(cp, lk, H[9], H[10], gS, SET.street[0]), s: 1.7 }] }; },
   // ...and there was nobody inside.: from the street at the open door, looking in: the two empty seats, the wheel, the panel,
   // the windscreen; the door's frame round the picture
   empty: (s, f) => { const q = REST(), H = TU("EM", [-1.1, 1.45, 0.7, 1.6, 0.85, -0.35, 62]);
