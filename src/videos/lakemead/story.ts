@@ -133,11 +133,16 @@ const foreAt = (c: Shot, gy: number, pts: [number, number, number][]): [number, 
   const Rr = [-F[2], 0, F[0]], rl = Math.hypot(Rr[0], Rr[2]); Rr[0] /= rl; Rr[2] /= rl; const U = [Rr[1] * F[2] - Rr[2] * F[1], Rr[2] * F[0] - Rr[0] * F[2], Rr[0] * F[1] - Rr[1] * F[0]];
   const tv = Math.tan((fov * Math.PI) / 360), th = tv * (9 / 16);
   return pts.map(([x, y, r]) => { const d = [F[0] + Rr[0] * x * th + U[0] * y * tv, F[1] + Rr[1] * x * th + U[1] * y * tv, F[2] + Rr[2] * x * th + U[2] * y * tv];
-    const k0 = (gy - c.pos[1]) / Math.min(-1e-3, d[1]), rad = r * k0 * Math.hypot(d[0], d[1], d[2]) * 0.075, k = (gy + 0.25 * rad - c.pos[1]) / Math.min(-1e-3, d[1]); return [c.pos[0] + d[0] * k, c.pos[2] + d[2] * k, rad]; }); };
+    let g = gy; for (let it = 0; it < (pts === MOUND ? 3 : 1); it++) { // (Lake Mead fix 13) on the bed: aimed at the real silt height under each stone (a stone aimed at a nominal height sank out of the frame's bottom)
+      const k0 = (g - c.pos[1]) / Math.min(-1e-3, d[1]), rad = r * k0 * Math.hypot(d[0], d[1], d[2]) * 0.075, k = (g + 0.25 * rad - c.pos[1]) / Math.min(-1e-3, d[1]), out: [number, number, number] = [c.pos[0] + d[0] * k, c.pos[2] + d[2] * k, rad];
+      if (pts !== MOUND || it === 2) return out; g = bedY(out[0] - SET.deep[0], out[1]); }
+    return [0, 0, 0] as [number, number, number]; }); };
 /** stones across the bottom of the end card, clear of the captain's feet in the middle */
 const END_STONES: [number, number, number][] = [[-0.82, -0.62, 0.7], [-0.5, -0.86, 1.0], [-0.9, -0.95, 0.9], [0.55, -0.84, 0.9], [0.86, -0.6, 0.6], [0.88, -0.97, 1.0], [0.05, -0.98, 0.55], [-0.3, -0.7, 0.4], [0.32, -0.66, 0.35], [-0.15, -0.9, 0.5]];
 /** the standard low mound of stones across the bottom of a frame (radii relative to the distance) */
-const MOUND: [number, number, number][] = [[-0.72, -0.52, 0.8], [-0.25, -0.64, 1.0], [0.3, -0.56, 0.9], [0.8, -0.58, 0.8], [-0.88, -0.9, 1.0], [-0.05, -0.92, 1.3], [0.62, -0.9, 1.1], [0.05, -0.4, 0.5], [-0.5, -0.36, 0.4], [0.55, -0.38, 0.4]];
+// (Lake Mead fix 13: ten big stones filled the bottom 30-45 % of every bed shot as flat brown blobs) two small groups of
+// round crusted boulders low in the bottom corners, soft silt showing between and above them
+const MOUND: [number, number, number][] = [[-0.48, -0.72, 0.7], [-0.2, -0.79, 0.4], [-0.4, -0.55, 0.3], [0.48, -0.7, 0.75], [0.2, -0.78, 0.38], [0.4, -0.54, 0.28], [0.02, -0.64, 0.2]];
 
 // ---------------- the plane ----------------
 /** flying up the arm (+z) along its middle: the nose toward +z */
@@ -702,7 +707,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the fuselage; the camera cranes down from high over the rear fuselage to low behind the tail on its left, crusted stones near
     // the lens at the end
     // (Lake Mead fix 11: it ended on a high left rear quarter, an X) lower all the way, ending low behind the tail on its left
-    fore: foreAt({ pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13] }, 0.15, MOUND),
+    fore: foreAt(mix(full({ pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6] }), full({ pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13] }), 0.6), 0.15, MOUND), // (Lake Mead fix 13: aimed at the crane's end they sat cut by the frame's bottom mid-shot)
     cam: mv(s, f, { pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6], roll: 0.0 }, { pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13], roll: 0.02 }),
     subjects: [["the fin", Dp(2.8, 2.05, -20.0), 1.5] /* (Lake Mead fix 10: tilted, the fin plate covered the old point) on its upper face */, ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
