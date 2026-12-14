@@ -300,12 +300,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Stories say families rode along inside,: low on the road in front of a house rolling on its timbers and log rollers: in its
   // front window a mother and her girl look out, the girl waving; the timbers and the round logs under the house fill the bottom
   families: (s, f) => { const u = u01(s, f), zH = 26 - 2.6 * u, hp = Rd(0, 0, zH), zf = zH - 4.012, wx = 2.87;
-    const wp: V3 = Rd(wx, TOP + 0.95, zf), M = Rd(wx + 0.32, TOP, zf - 0.07), Gl = Rd(wx - 0.42, TOP + 0.42, zf - 0.075);
-    const cam = full({ pos: Rd(wx + 0.35, 0.75, zf - 4.6 + 0.25 * u), look: Rd(wx - 0.1, 2.0, zf), fov: 46 });
-    return { light: "road", dof: 0, focus: head(M), cam, shadowR: 40, flatSun: true,
-      houses: [{ kind: 5, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true }],
+    const wp: V3 = Rd(wx, TOP + 0.95, zf), M = Rd(wx + 0.12, TOP, zf - 0.2), Gl = Rd(wx - 0.45, TOP + 0.42, zf - 0.2);
+    // (round 4 g03: a front-quarter view from the roadside, so the house reads as travelling: its window with the mother and
+    // girl, under it the timbers on the log rollers, the tow chain running off ahead to the crawler, a workman walking
+    // alongside; the camera keeps pace with the house, so the road and the fields slide by)
+    const cam = full({ pos: Rd(wx + 4.8, 1.75, zf - 9.2), look: Rd(wx - 1.6, 1.8, zf - 0.6), fov: 48 });
+    return { light: "road", dof: 0, focus: head(M), cam, shadowR: 40, flatSun: true, chainW: 2.5, fg: [fgAt(cam, "logs", 4.6, -0.7, PI / 2, 2.4)],
+      houses: [{ kind: 5, p: hp, moving: true, phase: f * 0.035, name: "the family's house", crop: true, pull: "crawler", pullAt: crawlerFor(hp), pullCrop: true }],
       wins: [{ p: wp, w: 1.7, h: 1.42, apron: 0.95, wall: "#f0ece0", trim: "#2e4a6a" }],
-      people: [P("mom", M, "smile", -0.3, { onBoard: true, heading: PI }), P("girl", Gl, "laugh", 0.2, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4) })],
+      people: [P("mom", M, "smile", -0.3, { onBoard: true, heading: PI, s: 1.08 }), P("girl", Gl, "laugh", 0.2, { onBoard: true, heading: PI, wave: Math.sin(f * 0.4), s: 1.08 }),
+        P("crew1", Rd(2.3, 0, zf - 2.9), "beam", 0.6, { heading: PI - 0.5, headTilt: -0.15, march: ph(f, 0.05) })],
       subjects: [["the girl", head(Gl, 1.0), 0.15], ["the mother", head(M), 0.15], ["the logs", Rd(wx, 0.2, zH - 4.5), 0.3]] }; },
   // and one mother went into labor at the old address: the cream house up on its timbers in front of its old lot; at the porch's
   // open front the mother, eyes shut in pain, a hand on her belly; the father turned to her, holding her arm
@@ -337,12 +341,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // But moving the town didn't save the old one.: from out over the pit, looking back at the north end's rim: a father and mother
   // stand at the very edge in front of their house, left behind, the rest of the north end gone round them; the cut rock wall
   // drops away right under their feet
-  save: (s, f) => { const D = Tw(-2.4, 0, 72.8), Mo = Tw(-1.4, 0, 73.0);
-    const cam = move({ pos: Tw(-1.9, 1.0, 79.0), look: Tw(-1.9, 1.5, 70), fov: 46 }, { pos: Tw(-1.9, 1.0, 78.7), look: Tw(-1.9, 1.5, 70), fov: 46 }, f, s.a, s.b);
-    return { light: "town", dof: 0, cam, shadowR: 60, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true,
-      houses: [{ kind: 4, p: Tw(-2, 0, 62.5), yaw: PI, logs: false, name: "their house" }, { kind: 1, p: Tw(11.5, 0, 62.5), yaw: PI + 0.25, logs: false, crop: true }, { kind: 5, p: Tw(-15.5, 0, 62.5), yaw: PI - 0.25, logs: false, crop: true }],
-      people: [P("dad", D, "weary", 0.2, { heading: 0, headTilt: 0.3 }), P("mom", Mo, "nervous", -0.2, { heading: 0, headTilt: 0.3 })],
-      subjects: [["the father", head(D), 0.25], ["the mother", head(Mo), 0.25]] }; },
+  // (round 4 g03: no couple up close any more (north and labor are that picture): the old town's last row of houses left
+  // standing at the rim, the rock benches dropping away right below them, a steam shovel on the first bench biting into the
+  // rim under them; the camera hangs out over the pit and drifts in)
+  save: (s, f) => {
+    const cam = move({ pos: Tw(-6, 1.5, 116), look: Tw(-4, -7.5, 66), fov: 46 }, { pos: Tw(-5.7, 1.4, 113.5), look: Tw(-4, -7.5, 66), fov: 46 }, f, s.a, s.b);
+    return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true,
+      houses: [{ kind: 4, p: Tw(-3, 0, 64), yaw: PI, logs: false, name: "a house left behind" }, { kind: 1, p: Tw(9.5, 0, 63.5), yaw: PI + 0.1, logs: false, name: "the next house" },
+        { kind: 5, p: Tw(-16, 0, 63), yaw: PI - 0.08, logs: false, crop: true }, { kind: 0, p: Tw(22, 0, 62.5), yaw: PI, logs: false, crop: true }],
+      subjects: [["the house at the rim", Tw(-3, 4, 60), 0.6]] }; },
   // The company came back for what was left of North Hibbing, bought it up and cleared it.: on the main street's edge the agent
   // counts banknotes into an owner's hand; behind them the lots stand cleared to their old stone foundations and stacked boards;
   // the camera rises and pulls back over the cleared north end, the pit all round it
