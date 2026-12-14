@@ -88,6 +88,10 @@ export type St3 = {
   cab?: boolean;
   /** the north end's houses gone (only the movers drawn), the pit's shovel and ore train hidden, the office map marked */
   northGone?: boolean; noPitStuff?: boolean; mapMarked?: boolean;
+  /** town: the south end's houses left out too (save: their far roofs were cut by the frame edges) */
+  southGone?: boolean;
+  /** today: the Mine View's pad and railing left out (a view that would cut them at its edge) */
+  noMineView?: boolean;
   /** the office's own desk left out (y1918 puts a desk in the foreground instead) */
   noDesk?: boolean;
   /** the office's map board (frame and map) left out */
@@ -363,9 +367,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // (round 5 g03: the camera hangs below the rim, out over the pit, and looks across at the cut wall under the houses, so
     // the wall's rounded rock fills the lower half down to the bottom edge, no foreshortened bench floor or boulder there)
     const cam = move({ pos: Tw(-6, -3, 106), look: Tw(-4, -1.4, 66), fov: 46 }, { pos: Tw(-5.7, -3.1, 103.5), look: Tw(-4, -1.5, 66), fov: 46 }, f, s.a, s.b);
-    return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true,
-      houses: [{ kind: 4, p: Tw(-3, 0, 64), yaw: PI, logs: false, name: "a house left behind" }, { kind: 1, p: Tw(9.5, 0, 63.5), yaw: PI + 0.1, logs: false, name: "the next house" },
-        { kind: 5, p: Tw(-16, 0, 63), yaw: PI - 0.08, logs: false, crop: true }, { kind: 0, p: Tw(22, 0, 62.5), yaw: PI, logs: false, crop: true }],
+    return { light: "town", dof: 0, cam, shadowR: 90, flatSun: true, sun: [0.3, 0.75, 0.6], northGone: true, southGone: true,
+      // (round 5 g04: only the one house at the rim; its neighbours on either side were each cut in half by the frame edges)
+      houses: [{ kind: 4, p: Tw(-3, 0, 64), yaw: PI, logs: false, name: "a house left behind" }],
       subjects: [["the house at the rim", Tw(-3, 4, 60), 0.6]] }; },
   // The company came back for what was left of North Hibbing, bought it up and cleared it.: on the main street's edge the agent
   // counts banknotes into an owner's hand; behind them the lots stand cleared to their old stone foundations and stacked boards;
@@ -383,7 +387,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Hibbing's streets, broken paving between kerbs, the stone foundations of its houses in rows on the grass, run north and stop
   // dead at the rim; beyond, the pit's rough rock benches step down where the rest of the town stood
   hullrust: (s, f) => { const cam = move({ pos: Td(-86, 100, -88), look: Td(-28, -10, -170), fov: 50 }, { pos: Td(-80, 95, -95), look: Td(-28, -10, -172), fov: 50 }, f, s.a, s.b);
-    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true, sun: [-0.4, 0.75, 0.6] }; },
+    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true, sun: [-0.4, 0.75, 0.6], noMineView: true }; }, // (round 5 g04: the Mine View's pad was cut by the right edge)
   // a pit people call the Grand Canyon of the North.: from over the rim, looking across the canyon's depth, bench under bench
   // through the haze to the far wall and the pines on its rim; a giant haul truck on a bench below us for scale, more far down
   canyon: (s, f) => { const cam = move({ pos: Td(50, 34, -160), look: Td(205, -22, -40), fov: 52 }, { pos: Td(57, 22, -146), look: Td(205, -18, -40), fov: 52 }, f, s.a, s.b);

@@ -387,13 +387,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // in the foreground, him writing on beyond it
   seep: (s, f) => { const u = u01(s, f), p = room(0, 6, 0.4, 0), t = add(p, -0.8, 0, 0.2), c = mv(s, f, orb(t, 205, 10, 6.2, 50, 0.6), orb(t, 198, 9, 5.8, 50, 0.6)), w = writing("arch", p, c, 0.6, 0.3);
     return { light: "day", level: SEEP0 + (SEEP1 - SEEP0) * smooth(u), water: "flood", rip: 2.4, mir: 0.22, dof: 0.1, focus: add(p, 0, 0.9, 0), cam: c, props: w.props, people: [P("arch", p, "firm", 0, { mode: "kneel", hw: w.hands })], subjects: [["the archaeologist", add(p, 0, 1.0, 0), 0.25]] }; },
-  // What they saved needed a home, so another CCC: a CCC man lowering a painted pot into a slatted crate of finds, the crate on
-  // another at chest height
-  saved: (s, f) => { const p = room(4, 2, 0, 0), o = TU("sv", [82, 8, 3.4, 48, 1.15]), c0 = orb(p, o[0], o[1], o[2], o[3], o[4]), a = axes(p, c0), side = (k: number) => add(p, a.rx * 0.55 * k + a.tx * 0.35, 0, a.rz * 0.55 * k + a.tz * 0.35);
-    const ctr = add(p, a.rx * 0.28, 0, a.rz * 0.28), c = mv(s, f, orb(ctr, o[0], o[1], o[2], o[3], o[4]), orb(ctr, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), cb = side(1), u = u01(s, f), pt = add(cb, -a.tx * 0.15, 1.12 - 0.1 * smooth(u), -a.tz * 0.15);
+  // What they saved needed a home, so another CCC: a CCC man lowering a painted pot into a plank crate packed with straw, the
+  // crate standing on another (round-4 group 10, review 3 fault 13: the slatted crate low by his feet read as a chest of drawers
+  // with a ring on top) so the pot goes down into the straw in both hands through the shot
+  saved: (s, f) => { const p = room(4, 2, 0, 0), o = TU("sv", [82, 8, 4.2, 48, 0.85]), c0 = orb(p, o[0], o[1], o[2], o[3], o[4]), a = axes(p, c0), side = (k: number) => add(p, a.rx * 0.55 * k + a.tx * 0.35, 0, a.rz * 0.55 * k + a.tz * 0.35);
+    const ctr = add(p, a.rx * 0.36, 0, a.rz * 0.36), c = mv(s, f, orb(ctr, o[0], o[1], o[2], o[3], o[4]), orb(ctr, o[0] - 8, o[1], o[2] - 0.3, o[3], o[4])), cb = side(1), u = u01(s, f), sv2 = TU("sv2", [1.22, 0.3]), pt = add(cb, -a.tx * 0.02, sv2[0] - sv2[1] * smooth(u), -a.tz * 0.02);
     const hs = [add(pt, a.rx * 0.17, 0.06, a.rz * 0.17), add(pt, -a.rx * 0.17, 0.06, -a.rz * 0.17)];
-    return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "crate", p: cb, r: [0, faceYaw(cb, c), 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
-      people: [P("ccc3", p, "beam", 0, { hw: hs })], subjects: [["the crate", add(cb, 0, 0.3, 0), 0.3], ["the pot", pt, 0.15]] }; },
+    return { light: "day", level: -46, dof: 0.25, focus: head(p), camp: true, cam: c, props: [{ k: "crate", p: cb, r: [0, faceYaw(cb, c), 0] }, { k: "crate", p: add(cb, 0, 0.43, 0), r: [0, faceYaw(cb, c) + 0.06, 0] }, { k: "pot", p: add(pt, 0, -0.15, 0), s: 0.9 }, ...grips("ccc3", c, hs)],
+      people: [P("ccc3", p, "beam", 0, { hw: hs })], subjects: [["the crate", add(cb, 0, 0.75, 0), 0.3], ["the pot", pt, 0.15]] }; },
   // ...crew built an adobe museum on a hill in Overton.: two CCC men laying the big mud bricks on the museum's rising wall, then
   // the camera pulls back and down the slope to the whole half-built museum on its hilltop
   museum: (s, f) => { const w = gL(MUS.x - 5, MUS.z + 6.5), m1 = gL(MUS.x - 5.7, MUS.z + 6.6), m2 = gL(MUS.x - 6.8, MUS.z + 4.6), o = TU("mu", [236, 12, 5.8, 50, 1.0]), a0 = orb(cen(m1, m2), o[0], o[1], o[2], o[3], o[4]);

@@ -89,7 +89,10 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** the envelope and fins cast no shadow (Contact review 3: its shadow lay as a flat grey slab over the sand under it) */ softShadow?: boolean;
   /** close on the board by the door where the two life jackets hung (its hooks empty) */ jackets?: boolean;
   /** the life-jacket board and its hooks left out (Contact review 3: in the raft shot it was cut by the edge and gave the
-   *  missing-jackets reveal away two lines early) */ noBoard?: boolean };
+   *  missing-jackets reveal away two lines early) */ noBoard?: boolean;
+  /** the life raft left out (Contact review 3, round 4: in the jacket-board close its corner showed cut by the right edge) */ noRaft?: boolean;
+  /** the helm and its post left out (Contact review 3, round 4: a camera standing just aft of the windscreen, looking down the
+   *  car, had it cut across the bottom edge) */ noHelm?: boolean };
 /** a point in the blimp's own frame to the world */
 export const bw = (q: BlimpPose, l: V3): V3 => {
   const [x0, y0, z0] = l, pi = q.pitch ?? 0, ro = q.roll ?? 0, ya = q.yaw;

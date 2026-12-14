@@ -96,7 +96,9 @@ const OUT: Record<string, Who> = {
   // (Lost City review 3, N18: "By the Park Service's account" showed nothing of the Park Service) he wears the Park Service
   // ranger's flat-brimmed campaign hat with its pinched "Montana peak" crown and the ranger's gold shield badge on his left
   // chest: no toon hat draws that crown, so `hat` is left off here and parkRanger() paints both over his card (front view)
-  arch: who({ jacket: "#56664a", pants: "#4a4a38", boots: "#2a2018", hat: null, cap: "#a88a5a", buttons: "#c8a040", skin: "#eccaa8", shirt: "#e4dcc4", tie: "#2e3426", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
+  // (round-4 group 10, review 3 fault 12: his tan hat and green coat were brother John's look, tan hat and green vest) a
+  // charcoal-slate coat and trousers and a pale grey felt hat: no other character wears either
+  arch: who({ jacket: "#46505a", pants: "#34383e", boots: "#2a2018", hat: null, cap: "#bdb4a2", buttons: "#c8a040", skin: "#eccaa8", shirt: "#e4dcc4", tie: "#2e3426", noseOut: true, hatLevel: true, browUnderBrim: true }, 908, "arch"),
   // the Ancestral Puebloan people who built and lived in it (about AD 1100): plain woven cotton and hide, black hair; drawn
   // as ordinary people at work, never as a costume
   pw: who({ jacket: "#e0d2b0", pants: "#8a6a48", boots: "#6a4a30", hat: "hair", hair: "#1e1a16", noParting: true, hairTop: 0.22, browY: 15, buttons: "#e0d2b0", skin: "#a8724e", noseOut: true, chest: " ", chestBig: true, sash: "#8a4a2e" }, 910, "pw"),

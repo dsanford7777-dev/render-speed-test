@@ -61,7 +61,7 @@ const chuteTex = () => ctex("blChute", 256, 256, (g) => {
 export class Blimp {
   g = new THREE.Group(); body = new THREE.Group();
   env: THREE.Mesh; fins = new THREE.Group(); car = new THREE.Group(); engines = new THREE.Group();
-  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; board: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
+  cables = new THREE.Group(); hung = new THREE.Group(); dash: THREE.Object3D[] = []; pilotSeat: THREE.Object3D[] = []; board: THREE.Object3D[] = []; raft: THREE.Object3D[] = []; helm: THREE.Object3D[] = []; inside = new THREE.Group(); door = new THREE.Group(); props: THREE.Object3D[] = []; charges: THREE.Object3D[] = []; lamp: THREE.PointLight;
   private base: Float32Array; private lastSag = -1;
   constructor() {
     this.g.add(this.body);
@@ -113,7 +113,9 @@ export class Blimp {
     const hl = CAR_L / 2, hw = CAR_W / 2, wy0 = 0.95, wy1 = 1.62;
     const add = (g: THREE.BufferGeometry, m: THREE.Material, to: THREE.Object3D = C) => { const ms = new THREE.Mesh(g, m); ms.castShadow = ms.receiveShadow = true; to.add(ms); return ms; };
     // floor, roof, the lower walls, the band over the windows, window posts; the door's gap on the right
-    add(boxGeo(V(-hl, -0.08, -hw), V(hl - 0.6, 0.02, hw)), fl);
+    // (Contact review 3, round 4: the sun through the windows threw pale dashed patches and triangles on the floor that read as
+    // painted road markings) the floor takes no sun shadows, so it is one even tone with no window-shaped light patches on it
+    add(boxGeo(V(-hl, -0.08, -hw), V(hl - 0.6, 0.02, hw)), fl).receiveShadow = false;
     add(boxGeo(V(-hl, CAR_H, -hw), V(hl - 0.6, CAR_H + 0.08, hw)), sk);
     for (const s of [-1, 1]) { const z = s * hw;
       const segs: [number, number][] = s > 0 ? [[-hl, DOOR_X0], [DOOR_X1, hl - 0.6]] : [[-hl, hl - 0.6]];
@@ -155,7 +157,7 @@ export class Blimp {
       for (const t of [0.02, 0.4, 0.72]) for (const [a0, a1] of [[GL0, GL1], [1 - GL1, 1 - GL0]]) tube(Array.from({ length: 7 }, (_, i) => V(...bowRing(t, a0 + ((a1 - a0) * i) / 6))));
     }
     // the floor inside the bow, kept inside its skin (no plank under the nose)
-    add(boxGeo(V(n0, -0.08, -hw + 0.1), V(n0 + 0.45, 0.02, hw - 0.1)), fl);
+    add(boxGeo(V(n0, -0.08, -hw + 0.1), V(n0 + 0.45, 0.02, hw - 0.1)), fl).receiveShadow = false;
     // (Contact review 3, round 4: a straight skirt along the whole car under a straight window row still read as a bus) the
     // hull under the floor is a boat's: a deep rounded belly whose keel line curves up toward the tail and into the bow (the
     // L-class car was built to float), round in section in the middle, squaring off only where it meets the bow
@@ -232,7 +234,7 @@ export class Blimp {
     // the pilot's seat facing the nose, the rudder wheel ahead of him (the elevator wheel left out: it hid his face from the windows)
     seat(2.0, -0.1, this.pilotSeat); seat(0.75, -0.35);
     { const wm = lam("blWheel", () => ({ color: "#8a5a32" }));
-      const rw = add(new THREE.TorusGeometry(0.2, 0.028, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
+      const n0h = I.children.length, rw = add(new THREE.TorusGeometry(0.2, 0.028, 8, 28), wm, I); rw.rotation.y = Math.PI / 2; rw.position.set(2.75, 1.0, -0.1); // the rudder wheel ahead
       add(boxGeo(V(2.72, 0.02, -0.15), V(2.82, 0.95, -0.05)), metal, I);
       // (Contact review 3: a plain ring facing him read as a car's steering wheel) a ship's helm: eight spokes through the rim,
       // each ending in a turned wooden handle, and a brass hub
@@ -240,6 +242,7 @@ export class Blimp {
         for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, sp = add(new THREE.CylinderGeometry(0.014, 0.014, 0.5, 6), wood, I); sp.position.set(2.75, 1.0, -0.1); sp.rotation.x = a;
           const hd = add(new THREE.CylinderGeometry(0.024, 0.018, 0.09, 8), wood, I); hd.position.set(2.75, 1.0 + Math.cos(a) * 0.29, -0.1 + Math.sin(a) * 0.29); hd.rotation.x = a; }
         const hub = add(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 12), hubM, I); hub.rotation.z = Math.PI / 2; hub.position.set(2.75, 1.0, -0.1); }
+      this.helm.push(...I.children.slice(n0h));
       // the instrument panel under the windscreen, tipped up toward him
       const pn = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.62), lam("blPanelM", () => ({ map: panelTex() }))); pn.position.set(3.0, 1.12, -0.1); pn.rotation.set(0, -Math.PI / 2, 0); pn.rotateX(-0.45); I.add(pn);
       this.dash.push(pn, add(boxGeo(V(2.95, 0.02, -0.75), V(3.2, 0.86, 0.6)), dk, I)); }
@@ -275,25 +278,31 @@ export class Blimp {
     // the life raft: a yellow rubber raft folded into a fat rounded bundle on the floor aft, two wooden paddles and a CO2 bottle
     // strapped on top of it
     { const rm = lam("blRaftM", () => ({ color: "#f0b81e" })), wood = lam("blPaddle", () => ({ color: "#b07a44" })), st = lam("blStrap", () => ({ color: "#5a4a2a" }));
-      const raft = add(rb(0.75, 0.42, 1.15, 0.16), rm, I); raft.position.set(-2.95, 0.23, 0.25);
+      const n0r = I.children.length, raft = add(rb(0.75, 0.42, 1.15, 0.16), rm, I); raft.position.set(-2.95, 0.23, 0.25);
       for (const dz of [-0.3, 0.3]) { const b2 = add(boxGeo(V(-0.4, -0.23, -0.035), V(0.4, 0.23, 0.035)), st, I); b2.position.set(-2.95, 0.23, 0.25 + dz); b2.scale.set(1.0, 1.0, 1); }
       for (const dx of [-0.16, 0.12]) { const sh = add(boxGeo(V(-0.025, -0.012, -0.55), V(0.025, 0.012, 0.3)), wood, I); sh.position.set(-2.95 + dx, 0.47, 0.25); sh.rotation.y = dx * 0.4;
         const bl = add(rb(0.17, 0.03, 0.34, 0.012), wood, I); bl.position.set(-2.95 + dx, 0.47, 0.25 + 0.47); bl.rotation.y = dx * 0.4; }
-      const co2 = add(new THREE.CylinderGeometry(0.06, 0.06, 0.4, 12), lam("blCO2", () => ({ color: "#3a4a6a" })), I); co2.rotation.x = Math.PI / 2; co2.position.set(-2.62, 0.3, 0.25); }
-    // the life-jacket board on the right wall aft of the door: two stencilled jacket outlines, each over its hook; the hooks
-    // are empty (the two men went with their jackets)
-    { const bt = ctex("blJacketBoard", 512, 384, (g) => { g.fillStyle = "#8a8f86"; g.fillRect(0, 0, 512, 384); g.strokeStyle = "#4a4e48"; g.lineWidth = 10; g.strokeRect(5, 5, 502, 374);
-        for (const cx of [140, 372]) { g.strokeStyle = "#e8b62a"; g.lineWidth = 9; g.setLineDash([22, 12]); g.beginPath();
-          g.moveTo(cx - 34, 70); g.quadraticCurveTo(cx, 112, cx + 34, 70); g.lineTo(cx + 80, 92); g.lineTo(cx + 74, 300); g.quadraticCurveTo(cx + 40, 326, cx + 10, 300); g.lineTo(cx + 8, 150);
-          g.lineTo(cx - 8, 150); g.lineTo(cx - 10, 300); g.quadraticCurveTo(cx - 40, 326, cx - 74, 300); g.lineTo(cx - 80, 92); g.closePath();
-          g.fillStyle = "rgba(232,182,42,0.28)"; g.fill(); g.stroke(); g.setLineDash([]);
-          // the painted vest's buckled straps, so the empty outline reads as a life jacket that is gone
-          g.strokeStyle = "rgba(232,182,42,0.8)"; g.lineWidth = 7; for (const y of [200, 250]) { g.beginPath(); g.moveTo(cx - 72, y); g.lineTo(cx + 72, y); g.stroke(); g.strokeRect(cx - 10, y - 9, 20, 18); } }
-        g.fillStyle = "#f2efe4"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("LIFE JACKETS", 256, 50); });
-      const bd = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), lam("blJBoardM", () => ({ map: bt }))); bd.position.set(-2.25, 0.55, hw - 0.05); bd.rotation.y = Math.PI; I.add(bd); this.board.push(bd);
+      const co2 = add(new THREE.CylinderGeometry(0.06, 0.06, 0.4, 12), lam("blCO2", () => ({ color: "#3a4a6a" })), I); co2.rotation.x = Math.PI / 2; co2.position.set(-2.62, 0.3, 0.25); this.raft.push(...I.children.slice(n0r)); }
+    // the life-jacket board on the right wall aft of the door: two stencilled jacket outlines, each under its hook; the hooks
+    // are empty (the two men went with their jackets). (Contact review 3, round 4: a wide low board was cut by both frame edges,
+    // had blank wall under it, and its painted "LIFE JACKETS" title repeated the caption and was no verified label) a tall
+    // board from near the floor to the window band, the two outlines one above the other, and no writing on it, so the close
+    // shot holds the whole board in the 9:16 frame and its lower part fills the bottom of the picture
+    { const BW = 0.8, BH = 1.2, BX = -2.07, BY0 = 0.08, BZ = hw - 0.09, PX = 384, PY = 576, ppy = PY / BH;
+      const VS = 0.98, vest = (g: CanvasRenderingContext2D, cx: number, oy: number) => { const Y = (y: number) => oy + (y - 70) * VS, X = (x: number) => cx + x * VS;
+        g.strokeStyle = "#e8b62a"; g.lineWidth = 9; g.setLineDash([22, 12]); g.beginPath();
+        g.moveTo(X(-34), Y(70)); g.quadraticCurveTo(X(0), Y(112), X(34), Y(70)); g.lineTo(X(80), Y(92)); g.lineTo(X(74), Y(300)); g.quadraticCurveTo(X(40), Y(326), X(10), Y(300)); g.lineTo(X(8), Y(150));
+        g.lineTo(X(-8), Y(150)); g.lineTo(X(-10), Y(300)); g.quadraticCurveTo(X(-40), Y(326), X(-74), Y(300)); g.lineTo(X(-80), Y(92)); g.closePath();
+        g.fillStyle = "rgba(232,182,42,0.28)"; g.fill(); g.stroke(); g.setLineDash([]);
+        // the painted vest's buckled straps, so the empty outline reads as a life jacket that is gone
+        g.strokeStyle = "rgba(232,182,42,0.8)"; g.lineWidth = 7; for (const y of [200, 250]) { g.beginPath(); g.moveTo(X(-72), Y(y)); g.lineTo(X(72), Y(y)); g.stroke(); g.strokeRect(X(-10), Y(y - 9), 20 * VS, 18 * VS); } };
+      const tops = [30, 302];
+      const bt = ctex("blJacketBoard2", PX, PY, (g) => { g.fillStyle = "#8a8f86"; g.fillRect(0, 0, PX, PY); g.strokeStyle = "#4a4e48"; g.lineWidth = 10; g.strokeRect(5, 5, PX - 10, PY - 10);
+        for (const ty of tops) vest(g, PX / 2, ty); });
+      const bd = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), lam("blJBoardM", () => ({ map: bt }))); bd.position.set(BX, BY0 + BH / 2, BZ); bd.rotation.y = Math.PI; I.add(bd); this.board.push(bd);
       const hm = lam("blBrass", () => ({ color: "#c8a040" }));
-      for (const x of [-2.5, -2.0]) { const st = add(boxGeo(V(x - 0.015, 0.68, hw - 0.12), V(x + 0.015, 0.71, hw - 0.05)), hm, I);
-        const tip = add(boxGeo(V(x - 0.015, 0.71, hw - 0.13), V(x + 0.015, 0.76, hw - 0.1)), hm, I); this.board.push(st, tip); } }
+      for (const ty of tops) { const y = BY0 + BH - (ty - 4) / ppy, st = add(boxGeo(V(BX - 0.015, y - 0.03, BZ - 0.07), V(BX + 0.015, y, BZ)), hm, I);
+        const tip = add(boxGeo(V(BX - 0.015, y, BZ - 0.08), V(BX + 0.015, y + 0.05, BZ - 0.05)), hm, I); this.board.push(st, tip); } }
     C.add(I);
   }
   radioFace!: THREE.Mesh;
@@ -325,7 +334,7 @@ export class Blimp {
     this.door.rotation.y = (q.door ?? 0) * 1.6; // swung out from the side (the leaf lies aft of the hinge when shut)
     this.props.forEach((p, i) => { p.rotation.x = q.prop ? q.prop * t * 31 + i * 0.9 : Math.PI / 2 + 0.9; }); // stopped: blades at a slant, so they read as a propeller
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
-    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard;
+    this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard; for (const d of this.raft) d.visible = !q.noRaft; for (const d of this.helm) d.visible = !q.noHelm;
     this.env.castShadow = !q.softShadow; this.fins.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = !q.softShadow; });
     // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
     this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
