@@ -65,7 +65,7 @@ export type St3 = {
   props?: { k: "mic" | "bino" | "rod"; p: V3; q?: V3; cord?: V3[]; /** size (binoculars, the mic) */ s?: number }[];
   /** the fire engine in the street, where it stands and its heading */ engine?: V3; engineYaw?: number;
   /** foreground dressing near the lens: a bush, dune grass, a stone, driftwood (reaches the bottom fifth) */
-  fore?: { k: "bush" | "grass" | "rock" | "log"; p: V3; s?: number; yaw?: number }[];
+  fore?: { k: "bush" | "grass" | "rock" | "log" | "fence"; p: V3; s?: number; yaw?: number }[];
 };
 
 // ---------------- helpers (the house kit) ----------------
@@ -263,22 +263,28 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
         fore: [{ k: "grass", p: fgPt(cp, lk, H[11] ?? 5, -1.2, gC, 0), s: 1.3 }, { k: "grass", p: fgPt(cp, lk, (H[11] ?? 5) + 0.6, 1.4, gC, 0), s: 1.1 }, { k: "rock", p: fgPt(cp, lk, (H[11] ?? 5) + 0.3, 0.2, gC, 0), s: 0.6 }],
         people: [P("fish1", fgPt(cp, lk, H[7], H[8], gC, 0), "shock", 0, { side: { phase: 0, mirror: false, stand: true } }), P("fish2", fgPt(cp, lk, H[9], H[10], gC, 0), "shock", 0, { side: { phase: 0, mirror: true, stand: true } })],
         cam: mv(s, f, CT(o, H), { ...slide(CT(o, H), 0, -0.15, 0.2), look: add(lk, 0, H[12] ?? 0, 0) }), subjects: [["the depth charge", chP, 0.2], ["the car", o, 1]] }; }
-    const u = u01(s, f), q = { ...q0, p: add(q0.p, 0, 16 + 6 * smooth(u), -45 - 5 * smooth(u)), yaw: q0.yaw - 0.4, pitch: 0.06, charges: [true, false] as [boolean, boolean] }, m = envMid(q);
-    const H = TU("CR", [0.8, 1.0, 2.2, -6, 15, -50, 52, 4, 12, 0.0, -3.8]), land = gC(H[7], BEACH[2] + H[8]);
+    // (Contact review 3: seen nose-away from below it read as diving nose-down into the dune, under a dark shadow wedge) now
+    // side-on across the sky, nose to the right and up, climbing clear above the bluff; the envelope casts no shadow
+    const Q = TU("CRQ", [-110, 30, 0, 1.57, 7, 0.24]), u = u01(s, f), q: BlimpPose = { ...q0, p: add(q0.p, Q[0], Q[1] + Q[4] * smooth(u), Q[2]), yaw: Q[3], pitch: Q[5], charges: [true, false], softShadow: true }, m = envMid(q);
+    const H = TU("CR", [0.8, 1.0, 2.2, -50, 10, -3, 52, 4, 12, -4.5, 2.0]), land = gC(H[7], BEACH[2] + H[8]);
     return { light: "day", set: "coast", dof: 0, focus: m, shadowR: 150, blimp: q, charge: { p: add(land, H[9] ?? 0, 0.3, H[10] ?? 0), r: [0, 0.5, 0.12] },
       cam: mv(s, f, CT(land, H), slide(CT(land, H), -0.3, 0, 0)), subjects: [["the blimp", flank(q, 1), 4], ["the depth charge", add(land, H[9] ?? 0, 0.3, H[10] ?? 0), 0.2]] }; },
   // Sagging as it lost helium, it scraped over rooftops...: from up on the hillside, over the near rooftops: the sagging blimp
-  // drifting in nose first just over the roofs across the road, its car brushing the ridges
-  sag: (s, f) => { const qa = (u: number) => fly(add(gS(-6, 27 - 12 * u), 0, 9.4 - 0.8 * u, 0), H[7], { sag: 0.45 + 0.15 * u, prop: 0, roll: 0.05, pitch: 0.03, charges: [true, false] }), H = TU("SA", [-55, 11, -25, -6, 8, 18, 46, 2.7]);
+  // drifting in nose first just over the roofs across the road, its car brushing the ridges (Contact review 3: the lower third
+  // was one flat roof plane read as bare orange ground; now higher and further up the hill, so the near row's hipped roofs and
+  // ridges fill the bottom and read as rooftops)
+  sag: (s, f) => { const qa = (u: number) => fly(add(gS(-6, 27 - 12 * u), 0, 9.4 - 0.8 * u, 0), H[7], { sag: 0.45 + 0.15 * u, prop: 0, roll: 0.05, pitch: 0.03, charges: [true, false] }), H = TU("SA", [-60, 24, -50, -2, 5, 24, 40, 2.7]);
     const u = u01(s, f), q = qa(u), m = envMid(q);
     return { light: "street", set: "street", dof: 0, focus: m, shadowR: 80, blimp: q,
-      cam: mv(s, f, C(add(gS(H[0], H[2]), 0, H[1], 0), add(gS(H[3], H[5]), 0, H[4], 0), H[6]), C(add(gS(H[0] + 2, H[2]), 0, H[1], 0), add(gS(H[3], H[5] - 2), 0, H[4], 0), H[6])), subjects: [["the blimp", flank(q, -1), 3]] }; },
-  // ...and settled into a Daly City street.: from a front lawn up the street ahead of it, low behind a bush: the blimp sinking
-  // the last few metres onto the road between the houses, its envelope folding
-  settle: (s, f) => { const u = u01(s, f), r = REST(), k = smooth(clamp01(u * 1.4)), q: BlimpPose = { ...r, p: add(r.p, 0, 5 * (1 - k), 0), sag: 0.6 + 0.4 * k, door: 0, roll: 0.04 * (1 - k) }, m = envMid(r);
-    const H = TU("SE", [60, 3, 13, -8, 2, -8, 52, 2.8, -0.42, 3.1, 0.48]), cp = add(m, H[0], H[1] - m[1] + r.p[1], H[2]), lk = add(m, H[3], H[4] - m[1] + r.p[1], H[5]);
-    return { light: "street", set: "street", dof: 0, focus: m, shadowR: 90, blimp: q, blimpCrop: true, fore: [{ k: "bush", p: fgPt(cp, lk, H[7], H[8], gS, SET.street[0]), s: 0.7 }, { k: "bush", p: fgPt(cp, lk, H[9], H[10], gS, SET.street[0]), s: 0.65 }],
-      cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: add(cp, -0.4, 0, 0), look: lk, fov: H[6] }), subjects: [["the blimp", envMid(q), 4]] }; },
+      cam: mv(s, f, C(add(gS(H[0], H[2]), 0, H[1], 0), add(gS(H[3], H[5]), 0, H[4], 0), H[6]), C(add(gS(H[0] + 6, H[2] + 2), 0, H[1] - 1.5, 0), add(gS(H[3], H[5] - 2), 0, H[4], 0), H[6])), subjects: [["the blimp", flank(q, -1), 3]] }; },
+  // ...and settled into a Daly City street.: (Contact review 3: low in the street with a bush each side and the blimp in the
+  // middle third, it repeated hook B) from a front porch up the street ahead of its nose, over the white picket fences round its front lawn: the blimp
+  // sinking the last few metres onto the road between the row houses, its envelope folding; it
+  // swings into line with the street as it comes down (seen 3/4, not nose-on: nose-on the folded envelope read as a blob)
+  settle: (s, f) => { const u = u01(s, f), r = REST(), k = smooth(clamp01(u * 1.4)), q: BlimpPose = { ...r, p: add(r.p, 0, 5 * (1 - k), 0), yaw: TU("SEY", [-0.06, -0.19])[0] * (1 - u) + TU("SEY", [-0.06, -0.19])[1], sag: 0.6 + 0.4 * k, door: 0, roll: 0.04 * (1 - k) };
+    const o = gS(0, 0), H = TU("SE", [58, 2.7, -12.2, -4, 3, 1, 46, 54.5, -9.7]), cp = add(gS(H[0], H[2]), 0, H[1], 0), lk = add(o, H[3], H[4], H[5]);
+    return { light: "street", set: "street", dof: 0, focus: envMid(q), shadowR: 90, blimp: q, blimpCrop: true, fore: [{ k: "fence", p: gS(H[7], H[8]), yaw: 0 }, { k: "fence", p: gS(H[7] - 5, H[8] - 4.9), yaw: Math.PI / 2 }],
+      cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: add(cp, -0.3, -0.1, 0), look: add(lk, 0, -0.5, 0), fov: H[6] }), subjects: [["the blimp", envMid(q), 4]] }; },
   // Firemen ran to the control car. Its door was standing open.: A, side-on down the street: two Daly City firemen running from
   // their red engine toward the car (right), its open door ahead of them; B (on "Its door"), at the car's open door: the two
   // firemen at it, the nearer one leaning in to look, the other looking at it
