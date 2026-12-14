@@ -104,7 +104,8 @@ export type BlimpPose = { p: V3; yaw: number; pitch?: number; roll?: number;
   /** Adams's seat left out (round 5: in the radio close its back, cut by the frame edge, read as a brown slab) */ noRadioSeat?: boolean;
   /** the life raft left out (Contact review 3, round 4: in the jacket-board close its corner showed cut by the right edge) */ noRaft?: boolean;
   /** the helm and its post left out (Contact review 3, round 4: a camera standing just aft of the windscreen, looking down the
-   *  car, had it cut across the bottom edge) */ noHelm?: boolean };
+   *  car, had it cut across the bottom edge) */ noHelm?: boolean;
+  /** the seat cushions take no window-sun patch: one even brown (round 6: a sunlit patch on the near cushion in missing A read as an orange stain) */ seatShade?: boolean };
 /** a point in the blimp's own frame to the world */
 export const bw = (q: BlimpPose, l: V3): V3 => {
   const [x0, y0, z0] = l, pi = q.pitch ?? 0, ro = q.roll ?? 0, ya = q.yaw;

@@ -58,7 +58,7 @@ export type St3 = {
   people?: Person3[]; subjects?: [string, V3, number][];
   blimp?: BlimpPose; /** a deliberate close-up on part of the blimp (the whole-blimp check is off) */ blimpCrop?: boolean;
   glare?: number; /** the oil slick: x, z, radius, strength */ slick?: [number, number, number, number];
-  boat?: { p: V3; yaw: number; wake?: number }; charge?: { p: V3; r: V3; puff?: number };
+  boat?: { p: V3; yaw: number; wake?: number; /** the coils of line on the after deck left out */ noCoils?: boolean; /** the mast and its ensign left out */ noMast?: boolean; /** the flat foam ring round the hull left out (from high it showed as a white slab when the swell dipped) */ noFoam?: boolean }; charge?: { p: V3; r: V3; puff?: number };
   /** the handling lines, each through these points (world) */ lines?: V3[][];
   roomMode?: "radio" | "report"; paper?: { p: V3; yaw: number };
   /** hand props: a microphone (with its cord's points back to the radio), binoculars (q: the point they look at), a surf rod (p butt, q tip) */
@@ -374,7 +374,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // cut shape across the bottom
     if (i === 0) { const c = carIn(q, 1.4, 0.8, -0.2), H = TU("MS", [3.0, 1.9, 0.0, 0.0, -0.3, -0.5, 74]); // (Contact review 3: the raft bag was cut by the left edge) wider, from the windscreen's middle, so the raft and the radio are whole; the jacket board (the next beat's reveal, here a sideways sliver at the edge) is left out
       const c0: Shot = { pos: carIn(q, H[0], H[1], H[2]), look: carIn(q, H[3], H[4], H[5]), fov: H[6] };
-      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true, noBoard: true, noHelm: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.04, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
+      return { light: "street", set: "street", dof: 0.25, focus: c, shadowR: 30, blimp: { ...q, inside: true, hung: true, noBoard: true, noHelm: true, seatShade: true }, blimpCrop: true, near: 0.05, cam: mv(s, f, c0, slide(c0, -0.04, 0, -0.04)), subjects: [["the empty seats", c, 0.2]] }; }
     // (Contact review 3, round 4: the board was cut by both edges, blank wall filled the lower 22 %, and its painted title repeated
     // the caption) the board is now tall and has no writing (bmodel.ts); the camera stands across the aisle in front of the parachute rack, square on,
     // so the whole board stands in the frame from just under the top safe line to the bottom fifth, with a slow settle, no push
@@ -388,24 +388,29 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // black slab (the boat's boot-top band, never rotated) ran across their legs) both now face the coast (mirror false), the
   // binoculars held ahead of the face at 3/4 with both hands under the barrels; the deck is 0.6 m up so they stand on it at the
   // port bulwark; the lens is high (horizon and coast above the heads) and aft of them, the wheelhouse out at the left; a coil of
-  // line on the deck fills the bottom fifth
+  // line on the deck fills the bottom fifth. (Contact review 5, round 6 group 3: from 3.4 m up and far aft, looking along the
+  // bulwark, its top edge rose through both heads) the lens is now just over their heads (~2.5 m over the deck) and nearer, aft
+  // and inboard, looking across the deck toward the coast-side rail: the rail runs at their chests, the sea and the horizon sit
+  // above and behind their heads
   search: (s, f) => { const tt = t(f - s.a), bp = Co(40 - 4 * tt, 0, 120), deck = add(bp, 0, 0.08, 0);
-    const H = TU("SR", [7.4, 3.4, 1.4, 2.1, 1.3, -2.2, 48, 0.52, 3.6, 2.1]), s1 = add(deck, H[8], H[7], -1.15), s2 = add(deck, H[9], H[7], -1.25), coastP = Co(0, 30, -70);
+    const H = TU("SR", [6.3, 2.45, 1.2, 2.6, 1.7, -1.9, 52, 0.52, 3.6, 2.1]), s1 = add(deck, H[8], H[7], -1.38), s2 = add(deck, H[9], H[7], -1.48), coastP = Co(0, 30, -70);
     const bi = add(s1, 0.07, 1.41, -0.34), bq = add(bi, 12, -2, -60);
     return { light: "day", set: "coast", dof: 0.15, focus: head(s1, 1.4), shadowR: 40, boat: { p: bp, yaw: Math.PI, wake: 1 },
       people: [P("sail1", s1, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, carry: add(bi, 0.03, -0.09, -0.05), carry2: add(bi, -0.02, -0.09, 0.04) } }),
         P("sail2", s2, "set", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true, point: L3(head(s2, 1.35), coastP, 0.012) } })],
       props: [{ k: "bino", p: bi, q: bq, s: 1.4 }],
       cam: mv(s, f, CT(deck, H), slide(CT(deck, H), 0.25, 0, 0)), subjects: [["the sailor", head(s1, 1.4), 0.25], ["the second sailor", head(s2, 1.4), 0.25]] }; },
-  // Neither man was ever found. The Navy's best guess:: on the patrol boat's stern in the late light, from above it: a sailor at
-  // the stern rail looking back over the empty sea, the wake running away behind. (Contact review 3, round 4 group 11: the coast's
-  // horizon ran through his face and a dithered smear showed on the bulwark) the lens is raised to ~2.9 m over the deck looking
-  // down, so the horizon and the coast sit above his head; the smear was the boot-top slab, now fixed in bsets.ts; a coil of line
-  // beside him in the bottom fifth
-  never: (s, f) => { const tt = t(f - s.a), bp = Co(-60 - 3 * tt, 0, 520), sp = add(bp, 5.4, 0.63, 0.3), H = TU("NV", [-1.9, 2.3, 1.9, 0.5, 1.15, -0.3, 52]);
-    return { light: "late", set: "coast", dof: 0.15, focus: head(sp, 1.4), shadowR: 60, boat: { p: bp, yaw: Math.PI, wake: 0.6 }, glare: 1.2,
-      people: [P("sail1", sp, "weary", 0, { onBoard: true, noCast: true, side: { phase: 0, mirror: false, stand: true } })],
-      cam: mv(s, f, CT(sp, H), slide(CT(sp, H), -0.15, -0.03, 0.1)), subjects: [["the sailor", head(sp, 1.4), 0.25]] }; },
+  // Neither man was ever found. The Navy's best guess:: one sailor alone on the patrol boat's stern in the late light, looking
+  // back over the empty sea. (Contact review 5, round 6 group 3: shot from the deck like #19 just before, with the same rail,
+  // coil and coast, it read as the same picture held, and the bulwark ran behind his chin) now from high astern, over the wake:
+  // the whole stern and the wheelhouse below the lens, the lone sailor at the transom facing aft (toward the lens), his head
+  // against the empty deck; no horizon, no coast, the coils and the mast left out (noCoils, noMast: the mast ran off the top),
+  // and the flat foam ring (noFoam: from up here it showed as a white slab round the stern); the sea and the wake fill the bottom
+  never: (s, f) => { const tt = t(f - s.a), bp = Co(-60 - 3 * tt, 0, 520), sp = add(bp, 6.35, 0.63, 0.1), H = TU("NV", [10.5, 6, 0.4, -2.0, -0.1, -0.1, 42]);
+    const cN = CT(sp, H), hd = Math.atan2(cN.pos[0] - sp[0], cN.pos[2] - sp[2]);
+    return { light: "late", set: "coast", dof: 0.15, focus: head(sp, 1.4), shadowR: 60, boat: { p: bp, yaw: Math.PI, wake: 0.4, noCoils: true, noMast: true, noFoam: true }, glare: 1.2,
+      people: [P("sail1", sp, "weary", 0, { onBoard: true, noCast: true, heading: hd })],
+      cam: mv(s, f, cN, push(cN, 0.08)), subjects: [["the sailor", head(sp, 1.4), 0.25]] }; },
   // ...one slipped from the open door, and the other fell trying to save him.: inside the empty car over the sea, looking out
   // through the open door (its frame, the swung-out leaf with its handle) at the sea far below, the coast and the horizon
   door: (s, f) => { const q = fly(Co(-100, 140, 620), YAW_MZ, { door: 1, prop: 1 }), d = carIn(q, (DOOR_X0 + DOOR_X1) / 2, 1.0, CAR_W / 2), H = TU("DO", [-1.1, 1.3, -0.75, -1.05, 0.55, 3.0, 64]);

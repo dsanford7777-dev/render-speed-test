@@ -436,10 +436,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // broad hat) close, writing in his notebook, the crew digging behind him. (Lost City review 3, N18: nothing showed the Park
   // Service) he wears the ranger's campaign hat and gold badge (world.ts parkRanger); his tall crown and wide brim sit at the
   // far diggers' head height, so they stand clear of it, one each side (acP), and the orbit is cut to 3 degrees so they stay there
-  account: (s, f) => { const qa = TU("acP", [4.2, 5.0, 4.9, 6.6, 3]), pa = room(1, 7, 0.3, 0.4), p1 = room(qa[0], qa[1], 0, 0), p2 = room(qa[2], qa[3], 0, 0), o = TU("ac", [290, 10, 4.2, 46, 1.0]), c = mv(s, f, orb(pa, o[0], o[1], o[2], o[3], o[4]), orb(pa, o[0] - qa[4], o[1], o[2] - 0.3, o[3], o[4])), w = writing("arch", pa, c, 0.9, 0.3);
-    const d1 = digS(p1, cyc(s, f, 36), c, true), d2 = digS(p2, cyc(s, f, 36, 2), c, false);
-    return { light: "day", level: SEEP0, water: "flood", rip: 2, dof: 0.25, focus: add(pa, 0, 1.2, 0), camp: true, cam: c, props: [...w.props, ...d1.props, ...d2.props],
-      people: [P("arch", pa, "smile", 0, { hw: w.hands }), P("ccc1", p1, "firm", 0, { side: d1.side }), P("ccc3", p2, "firm", 0, { side: d2.side })], subjects: [["the archaeologist", add(pa, 0, 1.3, 0), 0.3]] }; },
+  account: (s, f) => { const qa = TU("acP", [4.2, 5.0, 4.9, 6.6, 3]), pa = room(1, 7, 0.3, 0.4), p1 = room(qa[0], qa[1], 0, 0), o = TU("ac", [290, 10, 4.2, 46, 1.0]), c = mv(s, f, orb(pa, o[0], o[1], o[2], o[3], o[4]), orb(pa, o[0] - qa[4], o[1], o[2] - 0.3, o[3], o[4])), w = writing("arch", pa, c, 0.9, 0.3);
+    // (Lost City review 4, new fault 9: the right man's spade, dug toward the ranger, sank behind the rubble between them and only
+    // its dark blade tip showed, a detached V floating left of him) the right man is gone: from this low lens the rubble hides
+    // everything below his chest (a carried stone sank behind it too, leaving only his arms' outline), so the ranger writes with
+    // one digger behind him on the left, whose whole spade and blade show over the open floor; the right side is the ruin's rubble
+    const d1 = digS(p1, cyc(s, f, 36), c, true);
+    return { light: "day", level: SEEP0, water: "flood", rip: 2, dof: 0.25, focus: add(pa, 0, 1.2, 0), camp: true, cam: c, props: [...w.props, ...d1.props],
+      people: [P("arch", pa, "smile", 0, { hw: w.hands }), P("ccc1", p1, "firm", 0, { side: d1.side })], subjects: [["the archaeologist", add(pa, 0, 1.3, 0), 0.3]] }; },
   // ...as water began to seep into the site.: low and wide across the west rooms, the muddy water's edge creeping in over the floor
   // in the foreground, him writing on beyond it
   seep: (s, f) => { const u = u01(s, f), p = room(0, 6, 0.4, 0), t = add(p, -0.8, 0, 0.2), c = mv(s, f, orb(t, 205, 10, 6.2, 50, 0.6), orb(t, 198, 9, 5.8, 50, 0.6)), w = writing("arch", p, c, 0.6, 0.3);
@@ -458,26 +462,42 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // brings the next; the wall's face and a stack of bricks fill the bottom. Then (from "adobe") the camera rises and pulls back
   // down the knoll's north slope until, on "on a hill", it looks up the slope (creosote, boulders, the cart track) at the
   // whole half-built museum standing on the hilltop against the sky
-  museum: (s, f) => { const W0 = gL(MUS.x - 1.4, MUS.z + 13), o = TU("mu", [6, 4, 3.5, 50, 0.85]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
+  // (Lost City review 4, R1-46/R1-47/new fault 6: the hill view at the end of the crane showed the half-built museum as a thin
+  // 2 m strip on the horizon, about 8 % of the frame tall, over a bare slope, so no building read) the shot is now two pictures.
+  // 1 (crew built an adobe museum): the bricklayers close at the low north end wall, then the camera rises and swings round
+  // the north-west corner until the half-built museum reads as a building going up: its mud-brick walls, the front wall's door
+  // frame and window frames, the two men laying the north wall, brick stacks in the yard. 2 (from "a hill", f1388): a cut to the
+  // finished adobe museum seen from down its west slope, near enough that the building (plastered walls, flat roof with its
+  // log ends, the porch, door and glass windows) fills most of the width on the hilltop against the sky, creosote and stones
+  // on the slope across the bottom
+  museum: (s0, f) => { const [bi, s] = beat(s0, f, [gs(Wc(9, "hill"))]), W0 = gL(MUS.x - 1.4, MUS.z + 13), o = TU("mu", [6, 4, 3.5, 50, 0.85]), a0 = orb(W0, o[0], o[1], o[2], o[3], o[4]), a = axes(W0, a0);
     const at = (r: number, t: number): V3 => gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t), top = W0[1] + MUS_BACK_H;
-    const o2 = TU("mu2", [-10, 42, 9, 2.5, -1.5, 44]), b1: Shot = { pos: add(gL(MUS.x + o2[0], MUS.z + o2[1]), 0, o2[2], 0), look: add(gL(MUS.x + o2[3], MUS.z), 0, o2[4], 0), fov: o2[5], roll: 0 };
-    const b2: Shot = { ...b1, pos: L3(b1.pos, b1.look, 0.05) }, mt = TU("muT", [0.13, 0.47, 9]), n = s.b - s.a, f0 = s.a + mt[0] * n, f1 = s.a + mt[1] * n;
+    const o2 = TU("mu2", [-10, 46, 22, 3, 0, 0, 46]), b1: Shot = { pos: add(gL(MUS.x + o2[0], MUS.z + o2[1]), 0, o2[2], 0), look: add(gL(MUS.x + o2[3], MUS.z + o2[4]), 0, o2[5], 0), fov: o2[6], roll: 0 };
+    const b2: Shot = { ...b1, pos: L3(b1.pos, b1.look, 0.04) }, mt = TU("muT", [0.12, 0.8, 5]), n = s.b - s.a, f0 = s.a + mt[0] * n, f1 = s.a + mt[1] * n;
     // the crane: up and back on an arc (rising mt[2] m over the straight line at its middle), so it never dips into the slope
-    const k = smooth((f - f0) / (f1 - f0)), arc = (A: V3, B: V3): V3 => add(L3(A, B, k), 0, 4 * k * (1 - k) * mt[2], 0);
-    const c: Cam = f < f1 ? { pos: arc(a0.pos, b1.pos), look: L3(a0.look, b1.look, k), fov: 50, roll: 0 } : full(move(b1, b2, f, f1, s.b, (x) => x));
+    const k = bi === 0 ? smooth((f - f0) / (f1 - f0)) : 1, arc = (A: V3, B: V3): V3 => add(L3(A, B, k), 0, 4 * k * (1 - k) * mt[2], 0);
+    const o3 = TU("mu3", [-24, 58, 12, 3.2, 0, 1.6, 44]), h1: Shot = { pos: add(gL(MUS.x + o3[0], MUS.z + o3[1]), 0, o3[2], 0), look: add(gL(MUS.x + o3[3], MUS.z + o3[4]), 0, o3[5], 0), fov: o3[6], roll: 0 };
+    const h2: Shot = { ...h1, pos: L3(h1.pos, h1.look, 0.03) };
+    const c: Cam = bi === 1 ? full(mv(s, f, h1, h2)) : f < f1 ? { pos: arc(a0.pos, b1.pos), look: L3(a0.look, b1.look, k), fov: a0.fov! + (b1.fov! - a0.fov!) * k, roll: 0 } : full(move(b1, b2, f, f1, s.b, (x) => x));
     const m1 = at(-0.45, -0.62), m2 = at(0.62, -1.9);
     // the laying man: a brick in both hands comes down onto the wall's top over the first part of the shot, then sits there
     const u = smooth(u01(s, f) / 0.3), lb: V3 = [...at(-0.42 + 0.18 * (1 - u), -0.04)].map((v, i) => (i === 1 ? top + 0.064 + 0.14 * (1 - u) : v)) as V3;
-    const h1 = [add(lb, a.rx * 0.2, 0.02, a.rz * 0.2), add(lb, -a.rx * 0.2, 0.02, -a.rz * 0.2)];
+    const hb = [add(lb, a.rx * 0.2, 0.02, a.rz * 0.2), add(lb, -a.rx * 0.2, 0.02, -a.rz * 0.2)];
     // the other brings the next brick in both hands at his chest
-    const bb = add(m2, a.tx * 0.28, 0.95, a.tz * 0.28), h2 = [add(bb, a.rx * 0.2, 0, a.rz * 0.2), add(bb, -a.rx * 0.2, 0, -a.rz * 0.2)];
+    const bb = add(m2, a.tx * 0.28, 0.95, a.tz * 0.28), hb2 = [add(bb, a.rx * 0.2, 0, a.rz * 0.2), add(bb, -a.rx * 0.2, 0, -a.rz * 0.2)];
+    const tri = (A: number[]) => A.reduce((L: [number, number, number][], v, i) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []);
+    if (bi === 1) {
+      // the finished museum's west slope: stones and creosote placed from the camera across the bottom of the picture
+      const fr3 = foreAt(h1, 0, tri(TU("muF3", [-0.8, -0.9, 0.8, -0.2, -0.95, 0.6, 0.45, -0.88, 0.75, 0.88, -0.8, 0.6, -0.5, -0.62, 0.4, 0.2, -0.6, 0.35, 0.7, -0.55, 0.3])), lakeY);
+      return { light: "day", museum: "done", dof: 0, focus: add(gL(MUS.x, MUS.z), 0, 2, 0), shadowR: 160, cam: c, fore: fr3, subjects: [["the museum", add(gL(MUS.x, MUS.z), 0, 2.3, 0), 8]] };
+    }
     // the yard in front of the wall (the bottom of the first picture): a few stones placed from the first frame's camera
-    const fr = foreAt(a0, W0[1], TU("muF", [-0.78, -0.9, 0.9, -0.1, -0.97, 0.8]).reduce((L: [number, number, number][], v, i, A) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []));
-    // (round-4 group 12) the hill view's own foreground: stones on the slope at the bottom of the frame (dead ground otherwise)
-    const fr2 = foreAt(b1, 0, TU("muF2", [-0.78, -0.86, 0.75, 0.05, -0.95, 0.55, 0.72, -0.84, 0.85, 0.38, -0.66, 0.4, -0.45, -0.5, 0.35, 0.6, -0.36, 0.3, -0.15, -0.68, 0.4]).reduce((L: [number, number, number][], v, i, A) => (i % 3 === 0 ? [...L, [v, A[i + 1], A[i + 2]] as [number, number, number]] : L), []), lakeY);
+    const fr = foreAt(a0, W0[1], tri(TU("muF", [-0.78, -0.9, 0.9, -0.1, -0.97, 0.8])));
+    // the risen view's own foreground: stones in the yard at the bottom of the frame
+    const fr2 = foreAt(b1, 0, tri(TU("muF2", [-0.78, -0.88, 0.6, 0.05, -0.95, 0.5, 0.75, -0.86, 0.6, -0.4, -0.6, 0.4, 0.3, -0.52, 0.35, 0.62, -0.68, 0.45, -0.1, -0.75, 0.4])), lakeY);
     return { light: "day", museum: "build", dof: 0.1 * (1 - k), focus: head(m1), shadowR: 160, cam: c, fore: [...fr, ...fr2],
-      props: [{ k: "brick", p: lb, r: [0, faceYaw(lb, a0) + 0.45, 0] }, { k: "brick", p: bb, r: [0.25, faceYaw(bb, a0) - 0.5, 0] }, ...grips("ccc1", a0, h1), ...grips("ccc2", a0, h2)],
-      people: [P("ccc1", m1, "beam", 0, { hw: h1 }), P("ccc2", m2, "smile", 0, { hw: h2 })], subjects: [["the wall", add(W0, 0, MUS_BACK_H, 0), 0.4], ["the museum", add(gL(MUS.x, MUS.z), 0, 1, 0), 8]] }; },
+      props: [{ k: "brick", p: lb, r: [0, faceYaw(lb, a0) + 0.45, 0] }, { k: "brick", p: bb, r: [0.25, faceYaw(bb, a0) - 0.5, 0] }, ...grips("ccc1", a0, hb), ...grips("ccc2", a0, hb2)],
+      people: [P("ccc1", m1, "beam", 0, { hw: hb }), P("ccc2", m2, "smile", 0, { hw: hb2 })], subjects: [["the wall", add(W0, 0, MUS_BACK_H, 0), 0.4], ["the museum", add(gL(MUS.x, MUS.z), 0, 1, 0), 8]] }; },
   // Beside it, they rebuilt a pueblo and a pit house.: (round-4 group 12, review 3 N22 / fault 14: from due south the museum was
   // its blank south end, a plain box that read as nothing; the pit house was cut by the left edge; the near worker's head was
   // under the captions and a tiny idle man stood at the pueblo) from the south-west and a little higher: the finished museum's
