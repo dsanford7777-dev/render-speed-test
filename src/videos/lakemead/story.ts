@@ -604,7 +604,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       // (Lake Mead fix 9: from high above, the clean wreck read as a cross on the bed) low off its left front quarter, the whole
       // plane in profile on the bed under the stamp, its tall fin standing; stones near the lens
       fore: foreAt({ pos: Dp(GB[0], GB[1], GB[2]), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6] }, 0.15, MOUND),
-      cam: mv(s, f, { pos: Dp(GB[0], GB[1], GB[2]), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: 0.02 }, { pos: Dp(GB[0] - 1.2, GB[1] - 0.6, GB[2] + 0.8), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: -0.01 }),
+      cam: mv(s, f, { pos: Dp(GB[0], GB[1], GB[2]), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: 0.02 }, { pos: Dp(GB[0] + 1.2, GB[1] + 0.4, GB[2] + 0.9), look: Dp(GB[3], GB[4], GB[5]), fov: GB[6], roll: -0.01 }),
       subjects: [["the bomber", WR_MID, 4]] };
     // (Lake Mead fix 10: from the lens on the water the lake was a pale featureless sheet, the fin a grey gravestone in fog, the
     // bottom third empty white) from inside the near raft, a man's eye height over the water: the raft's yellow front tube across the
