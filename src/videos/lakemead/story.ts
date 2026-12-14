@@ -706,7 +706,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // the fuselage; the camera cranes down from high over the rear fuselage to low behind the tail on its left, crusted stones near
     // the lens at the end
     // (Lake Mead fix 11: it ended on a high left rear quarter, an X) lower all the way, ending low behind the tail on its left
-    fore: foreAt(mix(full({ pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6] }), full({ pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13] }), 0.7), 0.15, MOUND), // (Lake Mead fix 13: aimed at the crane's end they sat cut by the frame's bottom mid-shot)
+    fore: foreAt(mix(full({ pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6] }), full({ pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13] }), 0.6), 0.15, MOUND), // (Lake Mead fix 13: aimed at the crane's end they sat cut by the frame's bottom mid-shot)
     cam: mv(s, f, { pos: Dp(FN11[0], FN11[1], FN11[2]), look: Dp(FN11[3], FN11[4], FN11[5]), fov: FN11[6], roll: 0.0 }, { pos: Dp(FN11[7], FN11[8], FN11[9]), look: Dp(FN11[10], FN11[11], FN11[12]), fov: FN11[13], roll: 0.02 }),
     subjects: [["the fin", Dp(2.8, 2.05, -20.0), 1.5] /* (Lake Mead fix 10: tilted, the fin plate covered the old point) on its upper face */, ["the tail", Dp(0.3, WRECK_AXIS + 1.3, -12.0), 1]] }),
   // The same shrinking lake has even brought back a drowned town...: from above, the old town's foundations on the dry flat
