@@ -35,7 +35,10 @@ export const LAKE = { x: -6, z: 0, rx: 70, rz: 150 };
 /** the lake's shore wobble (contact review 3: from the brow the lake read as a puddle in a hard ring): coves and points round its
  *  south, east and west sides; none north of z -40, so the north shore (the plaza, the quarter, David, the trail crew) stays put */
 export const lakeWob = (x: number, z: number) => { const a = Math.atan2((z - LAKE.z) / LAKE.rz, (x - LAKE.x) / LAKE.rx), w = sst(-40, 20, z);
-  return 1 + w * (0.11 * Math.sin(3 * a + 1.0) + 0.06 * Math.sin(5 * a + 2.3) + 0.035 * Math.sin(11 * a + 0.4)); };
+  // (contact review 4, #16 cloudsb: seen from the north shore the lake lay between two ruler-straight shores; the north end now
+  // has its own finer wobble, coves and points a few metres deep along x, fading in as the south's bigger one fades out)
+  return 1 + w * (0.11 * Math.sin(3 * a + 1.0) + 0.06 * Math.sin(5 * a + 2.3) + 0.035 * Math.sin(11 * a + 0.4))
+    + (1 - w) * (0.042 * Math.sin(7 * a + 0.7) + 0.03 * Math.sin(13 * a + 1.9) + 0.02 * Math.sin(23 * a + 0.3) + 0.012 * Math.sin(37 * a + 2.1)); };
 /** how far out from the lake's middle (1 = about its shore), wobble included */
 export const lakeQ = (x: number, z: number) => Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) / lakeWob(x, z);
 /** the plaza: a paved pad (its middle, half sizes, its top); the seven profilers stand in a row along x at z = PLAZA.rowZ,
@@ -109,7 +112,7 @@ const TERR_H = 26;
 const terr = (v: number, z: number) => { const ph = 0.55 * Math.sin(z * 0.029 + 0.7) + 0.4 * Math.sin(z * 0.083 + 2.3), u = v / TERR_H + ph, fl = Math.floor(u), fr = u - fl;
   // patchy: the bands fade in and out along the wall and down it, so they break into short steps instead of running as stripes
   const patch = sst(-0.2, 0.6, Math.sin(z * 0.047 + v * 0.031 + 1.7) * Math.sin(z * 0.019 - v * 0.013 + 0.4) + 0.25 * Math.sin(z * 0.11 + v * 0.07));
-  return v + 0.5 * TERR_H * (sst(0.3, 1.0, fr) - fr) * patch * sst(14, 30, v) * sst(690, 730, z) * sst(1145, 1105, z); };
+  return v + 0.5 * TERR_H * (sst(0.3, 1.0, fr) - fr) * patch * 0.4 * sst(14, 30, v) * sst(690, 730, z) * sst(1145, 1105, z); };
 const cannon = (x: number, z: number) => {
   const t0 = crest(z), t = 366 - terr(366 - t0, z), xr = x - edgeX(z), w = rimW(z), sharp = cannonSharp(x, z, t, xr);
   if (w <= 0) return sharp;
@@ -127,15 +130,22 @@ const cannonSharp = (x: number, z: number, t: number, xr: number) => {
   // the sheer top wall (its first ~15 m, the face's own height): lumps and shallow grooves so, seen edge-on, it is not one flat
   // ruler-straight plane (contact review 4: the opener's wall read as concrete); none on the rock right round the ledges
   const lump = (2.6 * Math.sin(z * 0.41 + d * 1.3 + 0.7) * Math.sin(d * 2.1 - z * 0.17) + 1.6 * Math.sin(z * 0.93 + d * 0.6 + 2.2) + 0.9 * Math.sin(z * 1.7 - d * 2.7)) * sst(0.2, 1.4, d) * sst(6, 1, d) * sst(5.2, 8.5, Math.abs(z - 820.5));
-  return t - drop + rib + lump + bump(x, z, 7) * sst(3, 20, d) + 6 * Math.sin(z * 0.06 + d * 0.03) * sst(6, 30, d);
+  // round bosses and hollows over the wall's own two directions (along it and down it: functions of z and the depth under the top,
+  // never of d alone), as a horizontal give of the wall turned into height by its slope. (Contact review 4, new 3: the old
+  // z-heavy terms, a 100 m fold and a bump in x, gave the cliff seen from the valley fine vertical striations like a curtain.)
+  return t - drop + rib + lump + k * wallBoss(z, drop) * sst(5, 30, d);
 };
+const wallBoss = (z: number, v: number) => 1.8 * Math.sin(z * 0.071 + v * 0.043 + 0.8) * Math.sin(z * 0.052 - v * 0.061 + 2.1)
+  + 0.8 * Math.sin(z * 0.13 + v * 0.097 + 1.9) * Math.sin(z * 0.109 - v * 0.12 + 0.3) + 0.35 * Math.sin(z * 0.27 + v * 0.24) * Math.sin(z * 0.23 - v * 0.31 + 1.7);
 /** rock relief on Cannon's steep faces: bosses and hollows a few metres across (products of sines: no long ridges), none on
  *  the face's own wall round the ledges, faded in with the slope so the cliff top and the forest stay as they are */
 const relief = (x: number, z: number, y: number) => {
   const e = 1.5, sl = Math.abs(cannon(x + e, z) - cannon(x - e, z)) / (2 * e) + Math.abs(cannon(x, z + e) - cannon(x, z - e)) / (2 * e);
   const w = sst(0.9, 1.8, sl) * sst(690, 730, z) * sst(1145, 1105, z) * sst(1.5, 6, Math.hypot(Math.max(0, Math.abs(z - 820.5) - 4.5), Math.max(0, 352.5 - y)));
   if (w <= 0) return 0;
-  return w * (1.6 * Math.sin(x * 0.37 + z * 0.21 + y * 0.11) * Math.sin(z * 0.33 - x * 0.17 + y * 0.19 + 1.3) + 0.9 * Math.sin(x * 0.71 + y * 0.29 + 0.5) * Math.sin(z * 0.63 + y * 0.23 + 2.2) + 0.45 * Math.sin(x * 1.37 + z * 0.9 + 1.1) * Math.sin(z * 1.21 - y * 0.5));
+  // (contact review 4, new 3: the old terms ran x through the wall's depth, so they stretched down the wall into fine vertical
+  // striations like a curtain: now products of sines of z and the height y only, so the bosses are as tall as they are wide)
+  return w * (1.5 * Math.sin(z * 0.21 + y * 0.17 + 1.3) * Math.sin(z * 0.17 - y * 0.23 + 0.4) + 0.9 * Math.sin(z * 0.43 + y * 0.37 + 0.5) * Math.sin(z * 0.37 - y * 0.41 + 2.2) + 0.45 * Math.sin(z * 0.9 + y * 0.83 + 1.1) * Math.sin(z * 0.77 - y * 0.91 + 0.3));
 };
 /** ground height anywhere in the notch set (set-local x, z) */
 export const groundY = (x: number, z: number) => { const qL = lakeQ(x, z), c = cannon(x, z) - (qL < 0.97 ? 40 * sst(0.97, 0.8, qL) : 0), v = valley(x, z);

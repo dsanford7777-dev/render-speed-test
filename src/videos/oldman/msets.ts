@@ -194,6 +194,12 @@ export const buildLedges = (): THREE.Group => {
 
 /** a seam of grey epoxy along a wobbly line (a tube, smooth, sitting in the joint): face-local points */
 const seam = (pts: THREE.Vector3[], r: number, m: THREE.Material) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(8, pts.length * 6), r, 6, false), m);
+/** a flat seam: a thin ribbon of fill lying in the wall's own plane (the wall faces -x), `w` wide, following the face-local points
+ *  (contact review 4, #18: tubes read as white noodles; the old epoxy is a flush grey-white fill pressed into the joint) */
+const flatSeam = (pts: THREE.Vector3[], w: number, m: THREE.Material) => { const c = new THREE.CatmullRomCurve3(pts), n = Math.max(12, pts.length * 6), P: number[] = [], I: number[] = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, p = c.getPoint(u), t = c.getTangent(u), ww = w * (0.75 + 0.25 * Math.sin(u * 23 + w * 90)) * Math.min(1, u * 14, (1 - u) * 14 + 0.25);
+    const nx = -t.z, nz = t.y, l = Math.hypot(nx, nz) || 1; P.push(p.x, p.y + (nx / l) * ww / 2, p.z + (nz / l) * ww / 2, p.x, p.y - (nx / l) * ww / 2, p.z - (nz / l) * ww / 2); if (i < n) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return new THREE.Mesh(g, m); };
 /** a turnbuckle (contact review 1: a half-ring read as a horseshoe): an open steel frame, two side bars and two threaded end
  *  barrels, along +y, `len` long */
 const turnbuckle = (len: number, m: THREE.Material) => { const g = new THREE.Group();
@@ -348,19 +354,19 @@ const buildScar = (): THREE.Group => { const G = new THREE.Group();
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, smoothShade(lam("omScar5", () => ({ vertexColors: true, side: THREE.DoubleSide })), 1.6, 0.08, "omScarSm5", 1)); m.castShadow = true; m.receiveShadow = true; m.name = "scar"; G.add(m);
   // the old epoxy: pale grey seams along the old joints and a few cracks, lying on the broken rock
-  const ep = M("omEpoxyOld3", "#c8c3b7");
+  const ep = M("omEpoxyOld3", "#c8c3b7"), epF = M("omEpoxyOld4", "#bab6ad").clone(); epF.side = THREE.DoubleSide;
   const onRock = (y: number, z: number, lift = 0.05) => V(scarX(y, z) - lift, y, z);
   LEDGE_Y.slice(1, 5).forEach((yj, j) => { const za = -3.0 + 0.4 * Math.sin(j * 2.1), zb = 2.8 + 0.4 * Math.sin(j * 1.3 + 1);
-    const pts = Array.from({ length: 10 }, (_, k) => { const z = za + ((zb - za) * k) / 9; return onRock(yj + 0.22 + 0.14 * Math.sin(k * 1.9 + j), z, 0.07); });
-    G.add(seam(pts, 0.05, ep)); });
+    const pts = Array.from({ length: 10 }, (_, k) => { const z = za + ((zb - za) * k) / 9; return onRock(yj + 0.22 + 0.14 * Math.sin(k * 1.9 + j), z, 0.025); });
+    G.add(flatSeam(pts, 0.11, epF)); });
   for (const [za, ya, zb, yb] of [[-1.6, -1.2, -0.6, -3.4], [1.4, -4.4, 2.2, -6.6], [-2.4, -8.8, -1.4, -9.5], [0.4, -10.4, 1.2, -12.2]] as [number, number, number, number][]) {
-    const pts = Array.from({ length: 7 }, (_, k) => { const u = k / 6; return onRock(ya + (yb - ya) * u, za + (zb - za) * u + 0.12 * Math.sin(k * 2.7), 0.06); });
-    G.add(seam(pts, 0.042, ep)); }
+    const pts = Array.from({ length: 7 }, (_, k) => { const u = k / 6; return onRock(ya + (yb - ya) * u, za + (zb - za) * u + 0.12 * Math.sin(k * 2.7), 0.025); });
+    G.add(flatSeam(pts, 0.09, epF)); }
   // the rod stubs: short bent ends of the steel pins that held the lower ledges, each in a collar of old epoxy
   const iron = M("omRust2", "#8a5232");
   for (const [sz, sy] of STUBS) { const b0 = onRock(sy, sz, -0.1), b1 = b0.clone().add(V(-0.55, 0.02, 0)), b2 = b1.clone().add(V(-0.25, -0.32, 0.04));
     for (const [p, q] of [[b0, b1], [b1, b2]]) { const d = q.clone().sub(p), g = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, d.length(), 8), iron); g.position.copy(p).addScaledVector(d, 0.5); g.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); G.add(g); }
-    const col = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 6), ep); col.scale.set(0.45, 0.8, 0.8); col.position.copy(onRock(sy, sz, 0.02)); G.add(col); }
+    const col = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), epF); col.scale.set(0.1, 0.8, 0.8); col.position.copy(onRock(sy, sz, -0.005)); G.add(col); }
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
@@ -437,21 +443,44 @@ const asphaltTex = () => { const c = document.createElement("canvas"); c.width =
   g.fillStyle = "#e0c040"; g.fillRect(122, 0, 5, 1024); g.fillRect(131, 0, 5, 1024); g.fillStyle = "#e8e8e2"; g.fillRect(12, 0, 6, 1024); g.fillRect(238, 0, 6, 1024);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
+/** the lake's own shore function in GLSL: the same as place.ts lakeQ (1 = about the shore), wobble included */
+const LAKEQ_GLSL = `float lkQ(vec2 p){ vec2 e = (p - vec2(${LAKE.x.toFixed(1)}, ${LAKE.z.toFixed(1)})) / vec2(${LAKE.rx.toFixed(1)}, ${LAKE.rz.toFixed(1)}); float an = atan(e.y, e.x);
+  float wS = smoothstep(-40.0, 20.0, p.y);
+  return length(e) / (1.0 + wS * (0.11 * sin(3.0 * an + 1.0) + 0.06 * sin(5.0 * an + 2.3) + 0.035 * sin(11.0 * an + 0.4))
+    + (1.0 - wS) * (0.042 * sin(7.0 * an + 0.7) + 0.03 * sin(13.0 * an + 1.9) + 0.02 * sin(23.0 * an + 0.3) + 0.012 * sin(37.0 * an + 2.1))); }`;
 /** calm lake water: the sky's colour mirrored more at grazing angles, slow broad ripples and a fine ruffle (faded out before they
  *  alias), darker over the deep middle, a pale line at the shore */
 const lakeMat = () => { const U = { uTime: { value: 0 }, uSky: { value: new THREE.Color("#a8c4dc") }, uDeep: { value: new THREE.Color("#24424a") }, uShal: { value: new THREE.Color("#4a6a5a") } };
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vWP; uniform float uTime; uniform vec3 uSky; uniform vec3 uDeep; uniform vec3 uShal;\n${NOISE}`)
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vWP; uniform float uTime; uniform vec3 uSky; uniform vec3 uDeep; uniform vec3 uShal;\n${NOISE}\n${LAKEQ_GLSL}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
-  { vec2 p = vWP.xz; vec3 V = normalize(cameraPosition - vWP); vec2 e = (p - vec2(${LAKE.x.toFixed(1)}, ${LAKE.z.toFixed(1)})) / vec2(${LAKE.rx.toFixed(1)}, ${LAKE.rz.toFixed(1)}); float an = atan(e.y, e.x);
-    float q = length(e) / (1.0 + smoothstep(-40.0, 20.0, p.y) * (0.11 * sin(3.0 * an + 1.0) + 0.06 * sin(5.0 * an + 2.3) + 0.035 * sin(11.0 * an + 0.4)));
+  { vec2 p = vWP.xz; vec3 V = normalize(cameraPosition - vWP); float q = lkQ(p);
     float r1 = sgF(p * 0.06 + vec2(uTime * 0.02, uTime * 0.013)), r2 = sgF(p * 0.7 + vec2(-uTime * 0.11, uTime * 0.07));
     float fine = 1.0 - smoothstep(0.2, 0.9, fwidth(p.x * 0.7) + fwidth(p.y * 0.7));
     float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0);
     vec3 body = mix(uDeep, uShal, smoothstep(0.75, 1.0, q));
     vec3 col = mix(body, uSky, 0.25 + 0.55 * fres) * (0.9 + 0.16 * r1 + 0.1 * (r2 - 0.5) * fine);
+    // (contact review 4, #16: the lake read as one flat plane) long ripple bands across the water, fading out before they alias,
+    // pale glints on the crests, and the woods along the south, east and west shores mirrored in it: a dark spruce green that
+    // thickens toward the shore and breaks into vertical streaks and slivers where the ripples move it
+    float fb = 1.0 - smoothstep(0.25, 0.8, fwidth(p.y * 1.1));
+    float rb = sgF(vec2(p.x * 0.11, p.y * 1.1 + uTime * 0.18)), rc = sgF(vec2(p.x * 0.3 + uTime * 0.05, p.y * 2.6 - uTime * 0.1));
+    col *= 1.0 + fb * (0.22 * (rb - 0.5) + 0.1 * (rc - 0.5) * (1.0 - smoothstep(0.2, 0.6, fwidth(p.y * 2.6))));
+    col += uSky * 0.16 * fb * smoothstep(0.62, 0.86, rc) * (0.4 + 0.6 * fres);
+    // far water, where the small ripples have faded: broad lanes and patches of wind-ruffled water, lighter toward the horizon
+    float dd = length(cameraPosition - vWP);
+    float wl = sgF(vec2(p.x * 0.028, p.y * 0.11 + uTime * 0.02)), wp = sgF(vec2(p.x * 0.09 + 5.0, p.y * 0.35));
+    col *= 0.86 + 0.34 * wl + 0.12 * (wp - 0.5) * (1.0 - smoothstep(0.3, 1.2, fwidth(p.y * 0.35)));
+    col = mix(col, uSky * 1.05, 0.3 * smoothstep(60.0, 520.0, dd));
+    // the woods mirrored: the ray bouncing off this bit of water rises at slope V.y / |V.xz|; where it meets the far woods (south, east
+    // and west of the lake, up to a spruce's height) the water shows dark spruce, thicker the nearer the woods
+    vec2 dh = normalize(p - cameraPosition.xz); float sl = V.y / max(length(V.xz), 0.001), wood = 0.0;
+    for (int k = 0; k < 7; k++) { float s = 22.0 + 52.0 * float(k) * (1.0 + 0.18 * float(k)); vec2 p2 = p + dh * s; float q2 = lkQ(p2);
+      wood += smoothstep(0.99, 1.07, q2) * smoothstep(-45.0, -5.0, p2.y) * (1.0 - smoothstep(14.0, 24.0, sl * s)) / 7.0; }
+    float stk = smoothstep(0.25, 0.7, sgF(vec2(p.x * 0.3, p.y * 0.022 + 2.0))) * (0.55 + 0.45 * smoothstep(0.3, 0.65, sgF(vec2(p.x * 0.2, p.y * 1.8 + uTime * 0.12))));
+    col = mix(col, vec3(0.1, 0.22, 0.15), clamp(wood * 3.0, 0.0, 1.0) * (0.35 + 0.6 * stk) * (0.5 + 0.5 * fres));
     diffuseColor.rgb = col; }`); };
   return { mat: m, U }; };
 
@@ -555,6 +584,19 @@ export function buildNotch(): NotchSet {
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: roundRock(s, i + 200, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.25, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     // (contact review 4: flat-faceted rocks read as crumpled paper: rounded, weathered boulders)
     G.add(new THREE.Mesh(mergeSmooth(l), smoothShade(lam("omBoulder2", () => ({ color: "#9a9088", vertexColors: true })), 1.6, 0.1, "omBoulderSm2", 1))); }
+  // ---- sedge and rushes along the whole shore (contact review 4, #16: ruled, bare shores): clumps of thin blades leaning out,
+  // thickest where the shore bends in, set on the sheet's own height at the water's edge ----
+  { const l: Fol = []; let n = 0;
+    for (let i = 0; i < 6000 && n < 1500; i++) { const a = rr(i * 5.3 + 3) * 6.283, k = 0.93 + 0.2 * rr(i * 2.3 + 1), wb = lakeWob(LAKE.x + Math.cos(a) * LAKE.rx, LAKE.z + Math.sin(a) * LAKE.rz),
+        x = LAKE.x + Math.cos(a) * LAKE.rx * k * wb, z = LAKE.z + Math.sin(a) * LAKE.rz * k * wb, y = groundY(x, z);
+      if (y < 0.02 || y > 0.9) continue; if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue;
+      const nb = 5 + Math.floor(rr(i * 1.9) * 4), hh = 0.4 + 0.55 * rr(i * 3.1), sp = 0.12 + 0.25 * rr(i * 4.7);
+      for (let j = 0; j < nb; j++) { const h = hh * (0.6 + 0.6 * rr(i * 7.7 + j)), ang = rr(i * 9.1 + j * 3.3) * 6.283, tl = 0.18 + 0.32 * rr(i * 2.9 + j * 5.1);
+        const g = new THREE.ConeGeometry(0.03, h, 3, 1); g.translate(0, h / 2, 0);
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(ang) * tl, 0, Math.cos(ang) * tl, "XYZ"));
+        l.push({ g, m: new THREE.Matrix4().compose(V(ox + x + Math.cos(ang) * sp * rr(j + i), y - 0.05, z + Math.sin(ang) * sp * rr(j + i * 2)), q, V(1, 1, 1)), tint: 0.7 + 0.5 * rr(i * 1.3 + j) }); }
+      n++; }
+    const se = new THREE.Mesh(mergeFacets(l), lam("omSedge", () => ({ color: "#5c6a32", vertexColors: true, flatShading: true }))); se.castShadow = false; se.receiveShadow = false; G.add(se); }
   const markers: THREE.Mesh[] = [];
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
   const plaza = new THREE.Group(); G.add(plaza);

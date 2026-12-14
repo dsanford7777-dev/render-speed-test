@@ -555,14 +555,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   plaza: (s, f) => {
     if (f < PZ2) { const u = u01({ a: s.a, b: PZ2 }, f), vx = 1.9 - 2.0 * u, V = gp(vx, PLAZA.rowZ - 3.8), cx = vx - 0.6;
       const cam: Cam = { pos: [cx, PLAZA.y + 1.75, PLAZA.rowZ - 9.2], look: [cx - 0.5, PLAZA.y + 0.95, PLAZA.rowZ + 10], fov: 44, roll: 0 };
-      return { light: "summer", dof: 0.02, focus: head(V), face: "gone", cam, people: [P("visitor", V, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75 } })],
+      return { light: "summer", dof: 0.02, focus: head(V), face: "gone", cam, fogNear: 220, fogFar: 2200, people: [P("visitor", V, "smile", 0, { side: { phase: (f * 0.05) % 1, mirror: true, stride: 0.75 } })],
         subjects: [["the visitor", head(V), 0.25]] }; }
     // (contact review 3, fault 24: front-on, the row ran into the Like column and the profilers were small and half behind
     // pines) seven in a row cannot be big front-on in a tall frame, so the row is seen at an angle from above one end:
     // all seven whole and apart from about 3 % to 81 % across, the nearest the biggest, each against the pale lawn behind
     // the plaza (so the cut profile reads), nothing in front of them; scrub and a rock in the bottom fifth
     const cam = move({ pos: [-27.0, PLAZA.y + 4.5, PLAZA.rowZ - 23.5], look: [-9.3, PLAZA.y - 0.8, PLAZA.rowZ], fov: 36 }, { pos: [-26.0, PLAZA.y + 4.0, PLAZA.rowZ - 21.0], look: [-9.8, PLAZA.y - 0.6, PLAZA.rowZ], fov: 38 }, f, PZ2, s.b);
-    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fg: [fgAt(cam, "shrub", 8.6, -1.4, 0, 1.2), fgAt(cam, "rock", 8.8, 1.5, 0.4, 1.0), fgAt(cam, "shrub", 10.0, 2.7, 0.8, 1.1)],
+    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fogNear: 220, fogFar: 2200, fg: [fgAt(cam, "shrub", 8.6, -1.4, 0, 1.2), fgAt(cam, "rock", 8.8, 1.5, 0.4, 1.0), fgAt(cam, "shrub", 10.0, 2.7, 0.8, 1.1)],
       wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.5, PLAZA.y + PROF_H(i) + 0.92, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
   // Stand on the right spot, line one up: over the visitor's shoulder as he stands on the marker's footprints, his profiler in
   // front of him and the empty cliff far beyond; on "with the cliff, and the Old Man is back." a whip to his eye line: the steel
@@ -580,7 +580,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       const p0: V3 = [V[0] + Math.sin(a) * R, V[1] + 1.0, V[2] - Math.cos(a) * R];
       const yw = Math.atan2(pl[0] - p0[0], pl[2] - p0[2]) + (5 * PI) / 180, el = (4 * PI) / 180;
       const cam: Cam = { pos: p0, look: add(p0, Math.sin(yw) * Math.cos(el) * 10, Math.sin(el) * 10, Math.cos(yw) * Math.cos(el) * 10), fov: 46, roll: 0 };
-      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 700, fogFar: 4200, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
+      return { light: "summer", dof: 0.0, focus: pl, face: "gone", cam, solo: SPOT_I, fogNear: 220, fogFar: 2200, people: [P("visitor", V, "smile", 0, { heading: yawTo(V, pl) })],
         subjects: [["the visitor", head(V), 0.25], ["the profiler", pl, 0.2]],
         wholes: [["the profiler", [m[0] - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [m[0] + 0.5, PLAZA.y + PROF_H(SPOT_I) + 0.92, PLAZA.rowZ + 0.05]]] }; }
     const d = nrm(sub(FL(-0.5, -7.0, 0), pl)), k = smooth(u01({ a: BK2, b: s.b }, f)), a = (3.0 * PI) / 180, t = 4.5;
@@ -595,7 +595,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   end: (s, f) => { const V = gp(-0.38, PLAZA.rowZ - 1.9);
     const cam = move({ pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.4], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, { pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.15], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, f, s.a, s.b);
     const c0: Cam = { pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.4], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10], fov: 48, roll: 0 };
-    return { light: "summer", dof: 0.03, focus: head(V), face: "gone", cam: { ...cam, fov: 48 }, people: [P("visitor", V, "smile", 0.3, { heading: yawTo(V, cam.pos) })],
+    return { light: "summer", dof: 0.03, focus: head(V), face: "gone", cam: { ...cam, fov: 48 }, fogNear: 220, fogFar: 2200, people: [P("visitor", V, "smile", 0.3, { heading: yawTo(V, cam.pos) })],
       fg: [fgAt(c0, "rock", 4.3, -0.35, 0.5, 0.75), fgAt(c0, "shrub", 4.8, -0.95, 0, 1.0), fgAt(c0, "rock", 4.4, 0.55, 1.9, 0.45)],
       subjects: [["the visitor", head(V), 0.25]] }; },
 };
