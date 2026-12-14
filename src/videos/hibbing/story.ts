@@ -163,7 +163,7 @@ const TOP = 1.0;
 /** the house at the north end the family lives in (static, main street's east side, porch toward the street) */
 const FAM = { x: 12.48, z: 17, front: 8.18, porch: 5.98, door: 18.6 };
 
-const NORTH_SWING = 15;
+const NORTH_SWING = 25;
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // In Minnesota, a mining company told...: on North Hibbing's main street the company's man (grey suit, fedora) shakes the
   // father's hand in front of the family's house, their hands meeting at chest height between them; the mother stands on the
@@ -179,10 +179,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // ...a whole town it could stay.: from up high, looking south down the main street: the company's man in the middle of the
   // street, one hand raised as he speaks; the townsfolk round him in profile, turned to him and listening (the mother with a hand
   // on her heart), a workman behind waving his cap; everyone well inside the frame and clear of the button column
-  hookA2: (s, f) => { const A = Tw(-0.5, 0, 19.6), Dd = Tw(0.0, 0, 21.0), Mm = Tw(-1.0, 0, 21.0), W = Tw(0.4, 0, 18.0);
-    const cam = move({ pos: Tw(-0.45, 2.6, 26.2), look: Tw(-0.5, 1.25, 19.4), fov: 46 }, { pos: Tw(-0.5, 2.58, 26.0), look: Tw(-0.5, 1.25, 19.4), fov: 46 }, f, s.a, s.b);
+  hookA2: (s, f) => { const A = Tw(-0.7, 0, 19.6), Dd = Tw(0.2, 0, 21.0), Mm = Tw(-1.15, 0, 21.0), W = Tw(0.4, 0, 18.0);
+    // (round 6: no waving arm (its hand ended on the father's cap visor): the agent holds his right hand out open, palm up, in the
+    // clear air between him and the father, a "you can stay" gesture; agent and mother stepped left, the father right, for the gap)
+    const open = add(A, 0.46, 0.99, 0);
+    const cam = move({ pos: Tw(-0.4, 2.6, 26.2), look: Tw(-0.45, 1.25, 19.4), fov: 46 }, { pos: Tw(-0.45, 2.58, 26.0), look: Tw(-0.45, 1.25, 19.4), fov: 46 }, f, s.a, s.b);
     return { light: "town", dof: 0.04, focus: head(A), cam,
-      people: [P("agent", A, "talk", 0, { heading: 0, wave: 0.7 }),
+      people: [P("agent", A, "talk", 0, { heading: 0, hw: [open] }),
         P("dad", Dd, "smile", 0, { side: { phase: 0, mirror: true, stand: true } }),
         P("mom", Mm, "relief", 0, { side: { phase: 0, mirror: false, stand: true, carry: add(Mm, 0.05, 1.22, 0) } }),
         P("crew1", W, "beam", -0.4, { heading: 0, wave: 0.9 })],
@@ -203,11 +206,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       subjects: [["the crawler", add(cw, 0, 2, 0), 0.6], ["the house", add(hp, 0, 4.5, -4), 0.6]] }; },
   // Hibbing sat on iron ore, and by the 1910s: on North Hibbing's main street a miner holds up a big lump of iron ore on his two
   // palms (hands under its bottom edge), just below his chin, the frame houses behind
+  // (round 6: the ore held lower, at the belly, with the hands on its side edges (not just past them), so the arms bend out round
+  // it and no sleeve hangs below it; the camera aims lower so rock and head sit between the pill and the captions; a small heap of
+  // the same ore on the street in front fills the bottom of the frame)
   town: (s, f) => { const C1 = Tw(-1.3, 0, -27.0);
-    const cam = move({ pos: Tw(-2.1, 1.3, -31.4), look: Tw(-1.0, 1.15, -20), fov: 46 }, { pos: Tw(-2.0, 1.33, -31.0), look: Tw(-1.0, 1.18, -20), fov: 46 }, f, s.a, s.b);
-    const tx = cam.pos[0] - C1[0], tz = cam.pos[2] - C1[2], l = Math.hypot(tx, tz), cp = add(C1, (tx / l) * 0.3, 1.06, (tz / l) * 0.3), r = camRight(cam), sc = 1.55, hw = CARD_W.ore * sc * 0.44, hy = 0.225 * sc * 0.12;
+    const cam = move({ pos: Tw(-2.1, 1.3, -31.4), look: Tw(-1.0, 0.64, -20), fov: 46 }, { pos: Tw(-2.0, 1.33, -31.0), look: Tw(-1.0, 0.67, -20), fov: 46 }, f, s.a, s.b);
+    const tx = cam.pos[0] - C1[0], tz = cam.pos[2] - C1[2], l = Math.hypot(tx, tz), cp = add(C1, (tx / l) * 0.3, 0.94, (tz / l) * 0.3), r = camRight(cam), sc = 1.55, hw = CARD_W.ore * sc * 0.37, hy = 0.225 * sc * 0.12;
     const hl = add(cp, -r[0] * hw, -hy, -r[2] * hw), hr = add(cp, r[0] * hw, -hy, r[2] * hw);
     return { light: "town", dof: 0.02, focus: cp, cam, sun: [0.35, 0.8, -0.5], cards: [{ kind: "ore", p: cp, spin: 0, s: sc }], grips: [hl, hr],
+      fg: [fgAt(cam, "ore", 3.2, 0.2, 0.4, 1.0)].map((q) => ({ ...q, s: 0.3 })),
       people: [P("crew1", C1, "beam", 0, { heading: PI, hw: [hl, hr] })],
       subjects: [["the miner", head(C1), 0.25], ["the ore", cp, 0.05]] }; },
   // the Oliver Iron Mining Company's open pit surrounded it on three sides.: from high over the pit's north side, looking south
@@ -237,7 +244,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // The north end of Hibbing had to go.: on their street at the north end, in front of their own house, the mother holds up the
   // company's notice (a pale printed sheet in both hands), the father beside her reading it, both worried; the north end's houses behind
   // (round 5: the camera swung NORTH_SWING degrees round the pair, looking more down the street, so the porch posts of the
-  // house behind them slide off to the right instead of one rising out of the mother's head)
+  // house behind them slide off to the right instead of one rising out of the mother's head; round 6: 25 degrees, so that
+  // near porch house (its slanted roof, post and plank skirting were cut by the right edge) is out of frame all shot long and the
+  // red house's gable wall fills the right side)
   north: (s, f) => { const D = Tw(3.55, 0, 59.35), M = Tw(4.5, 0, 59.7);
     const sw = (x: number, y: number, z: number) => { const t = (NORTH_SWING * PI) / 180, vx = x - 4.0, vz = z - 59.5; return Tw(4.0 + vx * Math.cos(t) + vz * Math.sin(t), y, 59.5 - vx * Math.sin(t) + vz * Math.cos(t)); };
     const cam = move({ pos: sw(2.4, 1.5, 63.9), look: sw(6.65, 1.5, 53.0), fov: 46 }, { pos: sw(2.5, 1.5, 63.7), look: sw(6.65, 1.5, 53.0), fov: 46 }, f, s.a, s.b);
