@@ -10,6 +10,7 @@ import { Pen, bodyFront, bodySide, fxContact, Outfit, sideSitUp } from "../bridg
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
+import { Grass } from "../bridge/grass";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { Horse, COATS } from "../hayes/horse";
@@ -140,6 +141,8 @@ export class HbWorld {
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
   private shown: [string, THREE.Object3D][] = [];
+  /** a mown lawn on the town's ground, grown only where a shot asks for it (St3.lawn) */
+  private lawn!: Grass; private lawnZ: number | null = null; private lawnWas = false; private lawnFeet: V3[] = [];
   private ray = new THREE.Raycaster();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -151,6 +154,9 @@ export class HbWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.town = buildTown(); this.road = buildRoad(); this.south = buildSouth(); this.today = buildToday(); this.room = buildRoom();
     R.add(this.town.group, this.road.group, this.south.group, this.today.group, this.room.group);
+    // (cut low round the cast's feet: the turf sinks within 0.8 m of each, so no blade stands up over a shoe)
+    this.lawn = new Grass(this.town.group, (x, z) => { if (this.lawnZ === null || z >= this.lawnZ) return null; let k = 0;
+      for (const p of this.lawnFeet) k = Math.max(k, 1 - Math.hypot(x - p[0], z - p[2]) / 0.8); return groundY("town", x, z) - 0.12 * k; }, 0.38);
     for (const s of HOUSES) { const list: THREE.Group[] = []; for (let k = 0; k < 3; k++) { const g = houseGroup(s, true); g.visible = false; R.add(g); list.push(g); } this.houses.push(list); }
     for (let k = 0; k < 16; k++) { const c = cribbing(10.4, 10.2); c.visible = false; R.add(c); this.cribs.push(c); }
     for (const side of [1, -1] as const) { const g = cutPiece(7, 8, 8.2, "#e8dcc0", "#4a5a6a", "#3a3434", side); g.visible = false; R.add(g); this.pieces.push(g); const c = cribbing(7.6, 8.4); c.visible = false; R.add(c); this.pieceCribs.push(c); }
@@ -247,7 +253,8 @@ export class HbWorld {
     // ---------------- the sets ----------------
     this.town.group.visible = set === "town"; this.road.group.visible = set === "road"; this.south.group.visible = set === "south"; this.today.group.visible = set === "today"; this.room.group.visible = set === "room";
     if (set === "town") { this.town.north.visible = !st.northGone; this.town.pitStuff.visible = !st.noPitStuff; this.town.south.visible = !st.southGone; }
-    if (set === "today") this.today.mineView.visible = !st.noMineView;
+    if (set === "today") { this.today.mineView.visible = !st.noMineView; for (const g of this.today.talus) g.visible = !st.noTalus; }
+    { const on = set === "town" && st.lawn !== undefined; this.lawnZ = on ? st.lawn! : null; this.lawnFeet = (st.people ?? []).map((q) => q.p); if (on || this.lawnWas) this.lawn.update(cam); this.lawnWas = on; }
     if (set === "room") { const kind = light as RoomKind; for (const [k, g] of Object.entries(this.room.dress)) g.visible = k === kind;
       this.room.mapMarked.visible = !!st.mapMarked; this.room.officeDesk.visible = !st.noDesk; this.room.board.visible = !st.noMap; this.room.win.intensity = 6; this.room.lamp.intensity = 4; }
     { const rs = st.roomSign; this.roomSign.visible = !!rs; if (rs) { const m = this.roomSign.material as THREE.MeshLambertMaterial; const tx = signTex(rs.text, rs.sub ?? "", rs.bg ?? "#2a3a2e", rs.fg ?? "#f2e6c4", 1536, rs.sub ? 420 : 320);

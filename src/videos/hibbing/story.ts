@@ -86,12 +86,16 @@ export type St3 = {
   tractor?: { p: V3; yaw?: number; crop?: boolean }; crawler?: { p: V3; yaw?: number; crop?: boolean };
   /** the crawlers' cab back wall shown (a driver seen from the front then stands against the machine, not what is behind it) */
   cab?: boolean;
+  /** a mown lawn (the shared short grass, bridge/grass.ts) on the town's ground in front of z < lawn (world z): no flat bare lawn near the lens */
+  lawn?: number;
   /** the north end's houses gone (only the movers drawn), the pit's shovel and ore train hidden, the office map marked */
   northGone?: boolean; noPitStuff?: boolean; mapMarked?: boolean;
   /** town: the south end's houses left out too (save: their far roofs were cut by the frame edges) */
   southGone?: boolean;
   /** today: the Mine View's pad and railing left out (a view that would cut them at its edge) */
   noMineView?: boolean;
+  /** today: the loose boulders on the benches left out (seen from high above they read as blobs stuck on the walls or flat discs) */
+  noTalus?: boolean;
   /** the office's own desk left out (y1918 puts a desk in the foreground instead) */
   noDesk?: boolean;
   /** the office's map board (frame and map) left out */
@@ -375,7 +379,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   birth: (s, f) => { const hp = Tw(18, 0, -128), D = add(hp, 3.3, 0, -7.4), M = add(hp, 2.4, 0, -7.2);
     const cam = move({ pos: add(hp, 6.0, 1.45, -10.9), look: add(hp, 2.8, 1.25, -7.0), fov: 46 }, { pos: add(hp, 5.8, 1.45, -10.7), look: add(hp, 2.8, 1.25, -7.0), fov: 46 }, f, s.a, s.b);
     const H = held(cam, D, "baby", 1.02);
-    return { light: "town", dof: 0.05, focus: H.card.p, cam, flatSun: true, cards: [H.card], grips: H.grips,
+    // (round 7 g03: the near ground under their feet was one flat smooth green gradient: a short mown lawn (the shared grass,
+    // 0.38 high) now grows on it from the porch's front edge out past the lens)
+    return { light: "town", dof: 0.05, focus: H.card.p, cam, flatSun: true, cards: [H.card], grips: H.grips, lawn: hp[2] - 5.3,
       houses: [{ kind: 0, p: hp, crop: true }],
       people: [P("dad", D, "beam", 0, { hw: H.hw }), P("mom", M, "beam", 0.5)],
       subjects: [["the father", head(D), 0.25], ["the mother", head(M), 0.25], ["the baby", H.card.p, 0.05]] }; },
@@ -421,7 +427,9 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // Hibbing's streets, broken paving between kerbs, the stone foundations of its houses in rows on the grass, run north and stop
   // dead at the rim; beyond, the pit's rough rock benches step down where the rest of the town stood
   hullrust: (s, f) => { const cam = move({ pos: Td(-86, 100, -88), look: Td(-28, -10, -170), fov: 50 }, { pos: Td(-80, 95, -95), look: Td(-28, -10, -172), fov: 50 }, f, s.a, s.b);
-    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true, sun: [-0.4, 0.75, 0.6], noMineView: true }; }, // (round 5 g04: the Mine View's pad was cut by the right edge)
+    // (round 7 g03: no boulders on the benches or against the walls and no rubble down the faces (noTalus; the lip rubble goes with the Mine View);
+    // the street ends' broken paving lies in a heap on the bench floor below them; the haul truck stands on a flat bench)
+    return { light: "today", dof: 0, cam, shadowR: 300, flatSun: true, sun: [-0.4, 0.75, 0.6], noMineView: true, noTalus: true }; }, // (round 5 g04: the Mine View's pad was cut by the right edge)
   // a pit people call the Grand Canyon of the North.: from over the rim, looking across the canyon's depth, bench under bench
   // through the haze to the far wall and the pines on its rim; a giant haul truck on a bench below us for scale, more far down
   canyon: (s, f) => { const cam = move({ pos: Td(50, 34, -160), look: Td(205, -22, -40), fov: 52 }, { pos: Td(57, 22, -146), look: Td(205, -18, -40), fov: 52 }, f, s.a, s.b);

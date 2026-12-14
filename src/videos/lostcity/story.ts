@@ -316,17 +316,23 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0, focus: head(hp), shadowR: 60, cam: c, props: rus,
       fore: foreAt(c0, hp[1], [[-0.8, -0.4, 0.4], [0.1, -0.45, 0.32], [0.75, -0.38, 0.4]], lakeY),
       people: [P("harrington", hp, "smile")], subjects: [["harrington", head(hp), 0.25], ["the house", t, 6]] }; },
-  // ...more, one with over 100.: (Lost City review 3, shot 7: a pebble maze with no one house of rooms, the two men under the
-  // captions) the big house drawn as rooms (place.ts BIG_ROOMS: its 118 rooms with chest-high walls of big blocks and earth
-  // floors round an open plaza), seen whole from high over its south-east corner, much higher than shot 6's 32 degrees; the two
-  // men stand in its plaza, among the rooms, waving, so they sit well above the captions and give the house its size
-  big: (s, f) => { const o = TU("bg", [178, 52, 98, 50, 0, 15, -3, 1.5, 2]), o1 = TU("bg1", [176, 34, 9, 50, 1.0, 0.55, 5, 9]), t = gL(BIG.cx + o[6], BIG.cz + o[5]), pc = room(o1[6], o1[7]);
-    // a crane: close on the two men in a room at the far side, up and back over the whole house by the middle of the shot, then a
-    // slow drift round
-    const c0 = orb(pc, o1[0], o1[1], o1[2], o1[3], o1[4]), cW = orb(t, o[0], o[1], o[2], o[3], o[4]), cE = orb(t, o[0] - o[7], o[1], o[2] - o[8], o[3], o[4]), m = s.a + o1[5] * (s.b - s.a);
-    const c = f < m ? move(c0, cW, f, s.a, m) : move(cW, cE, f, m, s.b, (u) => u);
-    const a = axes(pc, c0), p1 = gL(pc[0] - a.rx * 0.55, pc[2] - a.rz * 0.55), p2 = gL(pc[0] + a.rx * 0.55, pc[2] + a.rz * 0.55);
-    return { light: "day", dof: 0, focus: t, shadowR: 80, cam: c, bigRooms: true, whole: f >= m - 4 ? ["big"] : [], fore: foreAt(cE, t[1], [[-0.85, -0.74, 0.24], [-0.55, -0.9, 0.36], [-0.22, -0.76, 0.22], [0.08, -0.93, 0.3], [0.32, -0.78, 0.26], [0.6, -0.9, 0.34], [0.86, -0.75, 0.24], [-0.05, -0.85, 0.18], [0.82, -0.95, 0.3]]),
+  // ...more, one with over 100.: the big house drawn as rooms (place.ts BIG_ROOMS: its 118 rooms with chest-high walls of big
+  // blocks and earth floors round an open plaza). (Lost City review 4, new fault 3: the near top-down plan read as a map or an
+  // ice-cube tray, the two men were 1-2 % specks with no size cue, and the top 45 % was empty sand) a lower oblique (el ~30-35)
+  // off the house's north-east corner, so the walls show their height and the rooms run back in rows: Harrington and a CCC man
+  // stand waving in the corner room right behind the near wall (the wall round their chests gives the size), ~12 %+ tall and
+  // above the captions; the house runs off both side edges and back to the far rooms near the top, the desert and sky above
+  // it. A slow rise and pull back over the shot (a real crane, not a creep). Shot 6 is the small house low (el 20) from the
+  // south-east with one man; this is the big one from the north-east, higher, with two
+  big: (s, f) => { const q = TU("bgP", [9, 8, 0, 0, 0.55]), pc = room(q[0], q[1], q[2], q[3]), t = gL(BIG.cx, BIG.cz);
+    const o = TU("bg", [48, 34, 13, 50, 0.3, -1, 0, 12, 2]);
+    // the look point: o[4] of the way from the men to the house's middle, lifted o[5]; the camera rises o[8] degrees, backs off
+    // o[6] m and swings o[7] degrees round over the shot
+    const lk = (k: number): V3 => add(L3(pc, t, k), 0, o[5], 0);
+    const cam = (az: number, el: number, d: number): Shot => { const c0 = orb(pc, az, el, d, o[3]); return { ...c0, look: lk(o[4]) }; };
+    const c0 = cam(o[0], o[1], o[2]), c = mv(s, f, c0, cam(o[0] + o[7], o[1] + o[8], o[2] + o[6]));
+    const a = axes(pc, c0), p1 = gL(pc[0] - a.rx * q[4], pc[2] - a.rz * q[4]), p2 = gL(pc[0] + a.rx * q[4], pc[2] + a.rz * q[4]);
+    return { light: "day", dof: 0, focus: head(pc), shadowR: 80, cam: c, bigRooms: true,
       people: [P("harrington", p1, "smile", 0, { wave: 1 }), P("ccc1", p2, "beam", 0, { wave: 1 })],
       subjects: [["the big house", t, 14], ["harrington", head(p1), 0.25], ["the ccc man", head(p2), 0.25]] }; },
   // He named it Pueblo Grande de Nevada: Harrington writing it in his notebook, pleased, a low angle from the west, the sky behind
@@ -348,7 +354,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // at the bottom left) the camera first pans right along the wall, so the builders leave by the left edge at chest height,
     // then cranes up and back to the village from further round (az 128), where the builders stay off the left edge
     const t2 = gL(BIG.cx - 4, BIG.cz), o2 = TU("bu2", [128, 22, 64, 54, 9]), pp = TU("buP", [0.5, 0.6, 3.2]), b2 = orb(t2, o2[0], o2[1], o2[2], o2[3], o2[4]);
-    const aP: Shot = { ...a0, look: add(a0.look, a.rx * pp[2], 0, a.rz * pp[2]) }, c = f < s.a + pp[1] * (s.b - s.a) ? move(a0, aP, f, s.a + pp[0] * (s.b - s.a), s.a + pp[1] * (s.b - s.a)) : move(aP, b2, f, s.a + pp[1] * (s.b - s.a), s.b);
+    // (Lost City review 4, N13: the map card came up over the bare wall face and empty sand of the early crane) the crane eases
+    // OUT (fast start, slow settle), so by the card's first frames the camera is already up over the village on its terrace with
+    // the river and the empty west beyond it
+    const aP: Shot = { ...a0, look: add(a0.look, a.rx * pp[2], 0, a.rz * pp[2]) }, c = f < s.a + pp[1] * (s.b - s.a) ? move(a0, aP, f, s.a + pp[0] * (s.b - s.a), s.a + pp[1] * (s.b - s.a)) : move(aP, b2, f, s.a + pp[1] * (s.b - s.a), s.b, (u) => 1 - Math.pow(1 - clamp01(u), TU("buE", [2.6])[0]));
     // the wall (newwall: 2.2 m long at s 1) square to the first frame's lens; `top`: where its top course reads on screen (measured on stills)
     const ws = o[5], top = 0.62 * ws - 0.1, at = (r: number, t: number, y = 0): V3 => { const q = gL(W0[0] + a.rx * r + a.tx * t, W0[2] + a.rz * r + a.tz * t); return add(q, 0, y, 0); };
     const pm = at(-0.62, -0.4), pk = at(0.06, -1.7), pw = at(0.68, -0.42);

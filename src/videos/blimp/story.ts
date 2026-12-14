@@ -152,10 +152,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, c0, push(c0, 0.1)), subjects: [["the empty seat", carIn(q, 2.0, 0.8, -0.1), 0.2]] }; },
   // That morning in August 1942...: Treasure Island at dawn, the whole blimp at its mast from off its nose quarter, a sailor of
   // the ground crew in his whites in the near ground turned to it, another by the car
-  mast: (s, f) => { const q = MOORED(), m = envMid(q), H = TU("MA", [75, -6.9, 58, 10, -9.5, 0, 46, 7.5, -0.85, 5.6, 0.5, 6.0, -1.15]);
-    const cp = add(m, H[0], H[1], H[2]), lk = add(m, H[3], H[4], H[5]), w1 = fgPt(cp, lk, H[7], H[8], gI, SET.island[0]), c1 = carIn(q, 0, 0, 0), w2 = gI(c1[0] - SET.island[0] + 0.6, c1[2] + 2.4);
+  // (Contact review 5, #3: the hangar's long front ran off the right edge, half a building at one edge) seen from the other
+  // flank, off the nose quarter on the bay side, so the hangar and the barracks stand behind the lens, wholly out of frame;
+  // the nose and the mast now at the left, the sailor in the near ground at the right under the envelope's after half, turned
+  // to the mast; the second sailor stands at the car on the near side
+  mast: (s, f) => { const q = MOORED(), m = envMid(q), H = TU("MA", [81.4, -6.9, -47, 10, -9.5, 0, 46, 7.5, 0.62, 5.6, 0.5, 6.0, -1.15]), sd = Math.sign(H[2]) || 1;
+    const cp = add(m, H[0], H[1], H[2]), lk = add(m, H[3], H[4], H[5]), w1 = fgPt(cp, lk, H[7], H[8], gI, SET.island[0]), c1 = carIn(q, 0, 0, 0), w2 = gI(c1[0] - SET.island[0] + 0.6, c1[2] + 2.4 * sd);
     return { light: "dawn", set: "island", dof: 0, focus: m, shadowR: 90, blimp: q, glare: 0.6,
-      people: [P("crew1", w1, "smile", 0, { side: { phase: 0, mirror: false, stand: true } }), P("crew2", w2, "smile", 0, { extra: true, side: { phase: 0, mirror: false, stand: true, carry: carIn(q, 0.8, 0.95, CAR_W / 2 + 0.05) } })],
+      people: [P("crew1", w1, "smile", 0, { side: { phase: 0, mirror: H[8] > 0, stand: true } }), P("crew2", w2, "smile", 0, { extra: true, side: { phase: 0, mirror: false, stand: true, carry: carIn(q, 0.8, 0.95, sd * (CAR_W / 2 + 0.05)) } })],
       cam: mv(s, f, { pos: cp, look: lk, fov: H[6] }, { pos: L3(cp, lk, 0.015), look: add(lk, 0, 0.3, 0), fov: H[6] }),
       // (Contact review 3: the envelope and the car sat on his head) the lens a little higher and the sailor further left, so
       // his head sits below the far car and clear of it; dry grass near the lens fills the bottom fifth
@@ -169,7 +173,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // hats and their heads are seen against the near grass; the camera swung round toward the nose so the hangar sits off at the
   // right, the two men a little further apart (his wave clear of the other's head), the blimp further off and rising less
   // steeply so it stays whole under the TREASURE ISLAND pill
-  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), H = TU("LO", [150, -6.9, 105, 8, -22, 0, 44, 5.3, -0.9, 5.8, -0.15, 3, 2, 5, 4.0, 0.55, 3.7, 1.05]);
+  // (Contact review 5, #4: the hangar's front ran off the right edge, and the waving sailor touched the left edge) seen from
+  // the bay side, like the mast shot before it, so the hangar and barracks are behind the lens; the two sailors moved in from
+  // the left edge (the waver's whole figure has a margin, his wave clear of the other man)
+  liftoff: (s, f) => { const u = u01(s, f), q0 = MOORED(), H = TU("LO", [158.5, -6.9, -91.5, 8, -22, 0, 44, 5.3, -0.75, 5.8, 0.0, 3, 2, 5, 4.0, 0.55, 3.7, 1.05]);
     const q = { ...q0, p: add(q0.p, 4 * u, H[12] + H[13] * u * u, 0), pitch: 0.06, prop: 1 }, m0 = envMid(q0);
     const cp = add(m0, H[0], H[1], H[2]), lk0 = add(m0, H[3], H[4], H[5]);
     const g1 = fgPt(cp, lk0, H[7], H[8], gI, SET.island[0]), g2 = fgPt(cp, lk0, H[9], H[10], gI, SET.island[0]);
@@ -212,7 +219,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   radio: (s, f) => { const q = fly(Co(-180, 120, 700), YAW_MZ + 0.4), seat = carIn(q, 0.98, 0.5, -0.12), hd = carIn(q, 0.98, 1.25, -0.12), H = TU("RA", [1.4, 0.15, 0.8, 0, -0.15, -0.1, 52]);
     const mic = carIn(q, 1.2, 1.18, -0.05);
     const c0: Shot = { pos: carIn(q, 0.98 + H[0], 1.25 + H[1], -0.12 + H[2]), look: carIn(q, 0.98 + H[3], 1.25 + H[4], -0.12 + H[5]), fov: H[6] };
-    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true }, blimpCrop: true, near: 0.05,
+    // (Contact review 5, #8: the pilot's seat, standing right at the lens, was a big brown slab cut by the right and bottom
+    // edges against his arm) the pilot's seat is left out of this close (noPilotSeat), and the parachute rack, cut by the left
+    // edge, with it (noChutes)
+    return { light: "day", set: "coast", dof: 0.3, focus: hd, closeup: true, shadowR: 30, blimp: { ...q, inside: true, noPilotSeat: true, noChutes: true }, blimpCrop: true, near: 0.05,
       people: [P("adamsR", seat, "talk", 0, { mode: "sit", onBoard: true, seated: true, noCast: true, hw: [add(mic, 0, -0.08, 0), carIn(q, 0.7, 1.0, -CAR_W / 2 + 0.47)] })],
       props: [{ k: "mic", p: mic, q: add(mic, 0, 1, 0), cord: [carIn(q, 1.15, 0.95, -0.4), carIn(q, 1.0, 1.0, -0.9)] }],
       cam: mv(s, f, c0, slide(c0, -0.06, 0.02, 0)), subjects: [["Adams", hd, 0.2]] }; },

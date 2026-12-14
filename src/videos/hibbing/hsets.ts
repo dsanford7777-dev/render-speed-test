@@ -102,7 +102,7 @@ const boulderGeo = (seed: number) => { let g: THREE.BufferGeometry = new THREE.I
 /** loose rock on the pit's bench tops: boulders heaped at the foot of each wall (talus) and scattered across the tops, so a
  *  bench reads as broken rock, never a painted stripe. Nothing on the steep walls (their shadows would run down as wedges). */
 const talus = (G: THREE.Object3D, P: Plateau, ox: number, n: number, x0: number, x1: number, z0: number, z1: number, keep: (x: number, z: number) => boolean = () => true) => {
-  const rb = new Batch(), geos = [0, 1, 2, 3, 4, 5].map((k) => boulderGeo(k * 1.7 + 0.3));
+  const rbT = new Batch(), rbL = new Batch(), geos = [0, 1, 2, 3, 4, 5].map((k) => boulderGeo(k * 1.7 + 0.3));
   const mats = ["#7e5a48", "#766c64", "#86604c", "#6a564c"].map((c, i) => lam("hbBoulder2" + i, () => ({ color: c })));
   let placed = 0;
   for (let i = 0; i < n * 6 && placed < n; i++) { const x = x0 + rr(i * 3 + 1) * (x1 - x0), z = z0 + rr(i * 3 + 2) * (z1 - z0); if (!keep(x, z)) continue;
@@ -111,8 +111,11 @@ const talus = (G: THREE.Object3D, P: Plateau, ox: number, n: number, x0: number,
     let up = -1e9; for (const [dx, dz] of [[5, 0], [-5, 0], [0, 5], [0, -5]]) up = Math.max(up, pitY(P, x + dx, z + dz));
     const toe = up > y + 4; if (!toe && rr(i * 7 + 5) > 0.08) continue;
     const r = (toe ? 0.9 : 0.6) + rr(i * 5 + 3) * (toe ? 2.4 : 1.4), m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + r * 0.25, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(i) * 6.28, 0)), new THREE.Vector3(r * (0.9 + rr(i + 9) * 0.5), r * (0.55 + rr(i + 11) * 0.3), r * (0.8 + rr(i + 13) * 0.5)));
-    rb.add(geos[i % 6], mats[Math.floor(rr(i * 11 + 7) * 4)], m); placed++; }
-  const g = new THREE.Group(); rb.build(g, false); g.traverse((o) => { o.layers.set(NOINK); (o as THREE.Mesh).castShadow = false; }); G.add(g); };
+    (toe ? rbT : rbL).add(geos[i % 6], mats[Math.floor(rr(i * 11 + 7) * 4)], m); placed++; }
+  // two groups: the big ones heaped at the walls' feet, and the loose ones out on the bench tops (a shot looking down the walls
+  // from high up hides the first: seen from above they sit against the walls and read as blobs stuck on the faces)
+  const out = [rbT, rbL].map((rb) => { const g = new THREE.Group(); rb.build(g, false); g.traverse((o) => { o.layers.set(NOINK); (o as THREE.Mesh).castShadow = false; }); G.add(g); return g; });
+  return { toe: out[0], loose: out[1] }; };
 
 /** a sky all the way round with a lid in its top colour (skies are closed); mirrored repeat, an even number of times */
 const skyCyl = (G: THREE.Object3D, kind: SkyKind, top: string, x: number, z: number, r: number, h: number, y0: number) => {
@@ -506,7 +509,8 @@ const oldLot = (rb: Batch, i: number, cx: number, cz: number, face: 1 | -1, soli
   if (solid(lx, lz)) for (let k = 0; k < 4; k++) { const r = 0.9 + rr(i * 11 + k) * 0.5, a = k * 1.6 + i;
     rb.add(new THREE.SphereGeometry(r, 10, 8).translate(ox + lx + Math.cos(a) * 0.7, r * 0.85, lz + Math.sin(a) * 0.7), lilac);
     if (k % 2 === 0) rb.add(new THREE.SphereGeometry(0.3, 8, 6).translate(ox + lx + Math.cos(a) * 0.9, r * 1.5, lz + Math.sin(a) * 0.9), bloom); } };
-export type TodaySet = { group: THREE.Group; mineView: THREE.Group };
+/** mineView: the pad, its railing and the rubble along the lip below it; talus: the loose boulders on the benches */
+export type TodaySet = { group: THREE.Group; mineView: THREE.Group; talus: THREE.Group[] };
 /** today: the Hull-Rust pit where north Hibbing stood (the plateau shrunk to a tongue), the Mine View's railing at its tip */
 export function buildToday(): TodaySet {
   const G = new THREE.Group(), ox = SET.today[0], rb = new Batch();
@@ -519,7 +523,7 @@ export function buildToday(): TodaySet {
   const NP = { x0: -40, x1: 70, z0: -152, z1: -50 }, sink = (x: number, z: number) => 3 * Math.max(0, Math.min(1, Math.min(x - NP.x0, NP.x1 - x, z - NP.z0, NP.z1 - z) / 2));
   G.add(sheet(ox, -600, 600, -560, 560, 2, (x, z) => pitY(P, x, z) - sink(x, z), todayG));
   G.add(sheet(ox, NP.x0, NP.x1, NP.z0, NP.z1, 0.5, (x, z) => pitY(P, x, z), todayG));
-  talus(G, P, ox, 4000, -330, 330, -230, 330);
+  const tal = talus(G, P, ox, 4000, -330, 330, -230, 330);
   // the Mine View: a paved pad (its own group: hullrust hides it, a pad cut by the frame edge read as a floor tile patch)
   const mv = new Batch(), mineView = new THREE.Group(); G.add(mineView);
   // the Mine View: a paved pad, a steel railing along the rim (posts, two rails), a bench
@@ -533,7 +537,9 @@ export function buildToday(): TodaySet {
   mv.build(mineView, true);
   // haul trucks on the benches and the floor (a dump body with its canopy over the cab, the cab on the deck, a dark grille,
   // huge tyres with grey hubs): the size cue
-  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [62, -86, -0.6, 1.1], [-56, -130, 1.2, 1]] as [number, number, number, number][]) {
+  // (round 7 g03: the one hullrust sees was on a wall face at (-56, -130) and read as stuck to the slope; now it stands lengthwise
+  // in the middle of the first bench's 15 m wide floor west of the street ends, like on a haul road, its footprint near level)
+  for (const [x, z, yaw, sc] of [[-60, 40, 0.4, 1], [70, 90, -1.0, 1], [205, -80, 0.3, 1], [200, -30, 2.2, 1], [62, -86, -0.6, 1.1], [-56, -146.5, 0.1, 1]] as [number, number, number, number][]) {
     const g = haulTruck(); g.scale.setScalar(sc); g.position.set(ox + x, pitY(P, x, z) - 0.2, z); g.rotation.y = yaw; G.add(g); }
   // old North Hibbing's streets where they run into the pit: two avenues and a cross street of old paving between kerbs, the
   // walks beside them, the stone foundations of the houses on their lots; the paving, the walks and the foundations run on
@@ -557,14 +563,17 @@ export function buildToday(): TodaySet {
       // lots it would cut at its left and right edges are left open: grass)
       if (Math.abs(x) > 40 || (Math.abs(x) < 17 && z > -176) || (x === -37 && z < -205) || (x === 37 && z > -200)) continue; if (!solid(x, z - 3.5)) continue;
       oldLot(st, i++, x, z, e > 0 ? 1 : -1, solid, ox); }
-    // what went over the edge: broken slabs of the street's paving and foundation stones lying on the first bench below its
-    // end (each flat on the bench top, tipped a little, never in the air)
-    { const stoneM = lam("hbOldSt0", () => ({ color: "#80766a" }));
-      for (const [sx, hw, nMax] of [[-24, 7, 16], [24, 7, 8], [-37, 4, 8]]) for (let n = 0, k = 0; n < 400 && k < nMax; n++) { const x = sx - hw + rr(n * 3 + sx) * hw * 2, z = -156 + rr(n * 5 + sx + 1) * 22, y = pitY(P, x, z);
-        if (y > -9 || y < -15) continue; let sl = 0; for (const [dx, dz] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5]]) sl = Math.max(sl, Math.abs(pitY(P, x + dx, z + dz) - y)); if (sl > 0.25) continue;
-        const slab = k % 3 !== 2, w2 = slab ? 1.2 + rr(n) * 1.2 : 0.5, d2 = slab ? 0.9 + rr(n + 1) * 1.0 : 0.4, h2 = slab ? 0.16 : 0.35;
-        const m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y + h2 / 2 + 0.05, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rr(n + 2) - 0.5) * 0.25, rr(n + 3) * 6.28, (rr(n + 4) - 0.5) * 0.25)), new THREE.Vector3(w2, h2, d2));
-        st.add(new THREE.BoxGeometry(1, 1, 1), slab ? pave : stoneM, m); k++; } }
+    // what went over the edge: below each avenue's broken end, a heap of its paving slabs and foundation stones on the first
+    // bench's floor (round 7 g03: the slabs were strewn over 22 m of bench and wall and read as pale chips falling down the
+    // face): a low mound of broken rock with the pieces lying on its surface, each tipped to the mound's slope, none in air
+    { const stoneM = lam("hbOldSt0", () => ({ color: "#80766a" })), moundM = lam("hbHeapM", () => ({ color: "#5e5048" })), darkSt = lam("hbOldSt1", () => ({ color: "#5a544e" })), mg = boulderGeo(4.1);
+      for (const [hx, hz, R, H, n0] of [[-24, -138.5, 4.6, 1.6, 7], [23, -140, 3.6, 1.2, 41]] as [number, number, number, number, number][]) { const gy = pitY(P, hx, hz);
+        st.add(mg, moundM, new THREE.Matrix4().compose(new THREE.Vector3(ox + hx, gy - 0.1, hz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, n0, 0)), new THREE.Vector3(R, H, R * 0.85)));
+        for (let k = 0; k < 26; k++) { const n = n0 * 13 + k, a = rr(n) * 6.283, rho = Math.sqrt(rr(n + 1)) * R * 0.78, x = hx + Math.cos(a) * rho, z = hz + Math.sin(a) * rho * 0.85;
+          const top = H * Math.sqrt(Math.max(0, 1 - (rho / R) ** 2)), slope = Math.atan2(H * (rho / R), R * Math.max(0.2, Math.sqrt(Math.max(0.04, 1 - (rho / R) ** 2))));
+          const slab = k % 3 !== 2, w2 = slab ? 1.6 + rr(n + 2) * 1.2 : 0.9 + rr(n + 2) * 0.5, d2 = slab ? 1.1 + rr(n + 3) * 0.9 : 0.7, h2 = slab ? 0.25 : 0.6;
+          const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), -slope * 0.8 + (rr(n + 5) - 0.5) * 0.5).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(n + 4) * 6.28, 0)));
+          st.add(new THREE.BoxGeometry(1, 1, 1), slab ? (k % 4 === 1 ? darkSt : pave) : stoneM, new THREE.Matrix4().compose(new THREE.Vector3(ox + x, gy - 0.1 + top * 0.92 + h2 * 0.2, z), q, new THREE.Vector3(w2, h2, d2))); } } }
     st.build(G, true); }
   // the lip just past the railing: a row of rounded, half-buried boulders along the broken edge (the ground sheet's 2 m
   // cells there read as flat triangular facets), a few smaller ones tumbled a step further out
@@ -578,7 +587,7 @@ export function buildToday(): TodaySet {
     for (let i = 0; i < 900; i++) { const x = -22 + rr(i * 3 + 701) * 44, z = VIEW.z + 0.5 + rr(i * 3 + 702) * 7, y = pitY(P, x, z); if (y > -0.4 || y < -6) continue;
       const r = 0.4 + rr(i * 5 + 703) * 0.6, m = new THREE.Matrix4().compose(new THREE.Vector3(ox + x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rr(i + 704) * 0.6, rr(i + 705) * 6.28, 0)), new THREE.Vector3(r * 1.3, r, r * 1.1));
       lb.add(geos[i % 4], mats[Math.floor(rr(i * 7 + 706) * 4)], m); }
-    lb.build(G, true); }
+    lb.build(mineView, true); } // (round 7 g03: part of the Mine View's group, so hullrust, which hides the pad, hides this rubble on the face too)
   // the pit's far (north) wall, the one the Mine View looks across at: haul ramps cut down across the benches in a zigzag (a
   // dusty road on top, a rock face in front, each ramp dropping one bench), and stands of pines grown up on the old bench
   // tops, so the wall reads as a worked, overgrown pit and never as ruled stripes running edge to edge
@@ -614,7 +623,7 @@ export function buildToday(): TodaySet {
   { const spots: [number, number, number, number][] = [];
     for (let i = 0; i < 260; i++) { const a = rr(i + 13) * Math.PI * 2, d = 420 + rr(i + 17) * 160, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z < -150) continue; spots.push([ox + x, pitY(P, x, z), z, 0.9 + rr(i) * 0.6]); }
     pines(G, spots, "D"); }
-  noInk(G); return { group: G, mineView };
+  noInk(G); return { group: G, mineView, talus: [tal.toe, tal.loose] };
 }
 
 export type RoomKind = "office" | "hall" | "archive";
