@@ -101,6 +101,8 @@ export type St3 = {
   far?: boolean;
   /** only this profiler (index into PROFILERS) and its marker are drawn: a close view that could only cut the others by its edge */
   solo?: number;
+  /** every profiler's plate this high in metres (default 1): the row of seven seen at phone size */
+  bigPlates?: number;
   /** the May 2003 cloud bank across the mountainside */
   clouds?: boolean;
   people?: Person3[]; subjects?: [string, V3, number][];
@@ -525,14 +527,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // David Nielsen said: "The oldest person in my family just died.": David (the same brown jacket and white hard hat) by the
   // lake that morning, the empty cliff behind; on "in my family" a whip in close on his face, the face high in the frame
   david2: (s, f) => {
-    if (f < DV2) { const cam = slide({ a: s.a, b: DV2 }, f, add(DAV, -0.25, 1.5, -2.3), add(DAV, -0.05, 1.2, 0), 0.4, 42);
-      return { light: "morning", dof: 0.05, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]],
+    if (f < DV2) { const cam = slide({ a: s.a, b: DV2 }, f, add(DAV, -0.25, 1.5, -2.3), add(DAV, -0.05, 1.2, 0), 0.22, 42);
+      return { light: "morning", dof: 0.05, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "sad", 0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]],
         fg: [fgAt(cam, "shrub", 3.1, -0.62, 0, 0.42), fgAt(cam, "shrub", 3.3, 0.66, 0.8, 0.4)] }; }
     // (contact review 3, fault 21: the second picture was the same front-on view, only closer) from low and off to his other
     // side, David turned three-quarters toward the cliff, looking up at it, the empty cliff where the face was behind him
     // (the face's cliff is about 20 degrees up, straight down the camera's line, so it rises just right of his head)
     const cam = move({ pos: add(DAV, -0.45, 0.75, -2.6), look: add(DAV, 0.25, 3.06, 7.4), fov: 50 }, { pos: add(DAV, -0.42, 0.76, -2.45), look: add(DAV, 0.28, 3.07, 7.55), fov: 50 }, f, DV2, s.b);
-    return { light: "morning", dof: 0.0, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 1, { facing: 1, headTilt: -8 })], subjects: [["David", head(DAV), 0.25]],
+    return { light: "morning", dof: 0.0, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "sad", 1, { facing: 1, headTilt: -8 })], subjects: [["David", head(DAV), 0.25]],
       fg: [fgAt(cam, "shrub", 4.1, 0.85, 0.4, 0.5), fgAt(cam, "rock", 3.9, -0.62, 0.3, 0.4)] }; },
   // The state chose not to rebuild him on the cliff.: three of the state's people standing together in the chamber, two raising
   // a hand straight up in the vote, for the whole line. (Round-4 g14, contact review 3 fault 23: the second picture, a high
@@ -561,9 +563,13 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     // pines) seven in a row cannot be big front-on in a tall frame, so the row is seen at an angle from above one end:
     // all seven whole and apart from about 3 % to 81 % across, the nearest the biggest, each against the pale lawn behind
     // the plaza (so the cut profile reads), nothing in front of them; scrub and a rock in the bottom fifth
-    const cam = move({ pos: [-27.0, PLAZA.y + 4.5, PLAZA.rowZ - 23.5], look: [-9.3, PLAZA.y - 0.8, PLAZA.rowZ], fov: 36 }, { pos: [-26.0, PLAZA.y + 4.0, PLAZA.rowZ - 21.0], look: [-9.8, PLAZA.y - 0.6, PLAZA.rowZ], fov: 38 }, f, PZ2, s.b);
-    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fogNear: 220, fogFar: 2200, fg: [fgAt(cam, "shrub", 8.6, -1.4, 0, 1.2), fgAt(cam, "rock", 8.8, 1.5, 0.4, 1.0), fgAt(cam, "shrub", 10.0, 2.7, 0.8, 1.1)],
-      wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.5, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.5, PLAZA.y + PROF_H(i) + 0.92, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
+    // (contact review 4, #21b NOT FIXED three rounds running: the plates were ~6 % of the frame high, little red flags) seven in a
+    // row cannot be big in a tall frame, so the plates themselves are bigger (1.8 m high, cropped to their cut-out so they still
+    // stand apart on the 1.6 m spacing) and the lens is nearer the row's west end: every plate 8-11 % high and whole, the row at
+    // 5-79 % across, 32-44 % down; the paving and scrub fill the lower half
+    const PB = 1.8, cam = move({ pos: [-26.0, PLAZA.y + 3.0, PLAZA.rowZ - 17.0], look: [-10.0, PLAZA.y + 0.5, PLAZA.rowZ], fov: 42 }, { pos: [-25.2, PLAZA.y + 2.8, PLAZA.rowZ - 16.2], look: [-10.0, PLAZA.y + 0.5, PLAZA.rowZ], fov: 43 }, f, PZ2, s.b);
+    return { light: "summer", dof: 0.0, focus: PLATE_AT(3), face: "gone", cam, fogNear: 220, fogFar: 2200, bigPlates: PB, fg: [fgAt(cam, "shrub", 8.6, -1.4, 0, 1.2), fgAt(cam, "rock", 8.8, 1.5, 0.4, 1.0), fgAt(cam, "shrub", 10.0, 2.7, 0.8, 1.1), fgAt(cam, "shrub", 6.9, -0.5, 0.3, 1.3), fgAt(cam, "rock", 6.4, 0.7, 1.1, 0.9)],
+      wholes: PROFILERS.map((x, i) => [`profiler ${i + 1}`, [x - 0.41 * PB, PLAZA.y, PLAZA.rowZ - 0.05], [x + 0.41 * PB, PLAZA.y + PROF_H(i) - 0.08 + PB, PLAZA.rowZ + 0.05]] as [string, V3, V3]) }; },
   // Stand on the right spot, line one up: over the visitor's shoulder as he stands on the marker's footprints, his profiler in
   // front of him and the empty cliff far beyond; on "with the cliff, and the Old Man is back." a whip to his eye line: the steel
   // profile sits on the cliff's edge where the face was, high in the frame

@@ -63,7 +63,7 @@ export const OUT: Record<string, Who> = {
   // David Nielsen, his son: a white hard hat, a blue work shirt, brown hair, clean-shaven
   david: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david"),
   // David in 2003, at the lake: the same man in the same brown work jacket and white hard hat (one costume per character)
-  david03: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, browUnderBrim: true } as Outfit, 7032, "david03"),
+  david03: who({ jacket: "#8a6038", pants: "#3a3a44", boots: "#3a2a1e", hat: "hardhat", cap: "#f2f0ea", skin: "#f0c8a4", hair: "#5a3e28", buttons: "#5a3e22", shirt: "#8a6038", sleeve: "#8a6038", browLow: true, hatUp: 0.2, browY: 13, browUnderBrim: true } as Outfit, 7032, "david03"),
   // the volunteer crew: an orange cap and a grey T-shirt; a royal-blue cap and an olive shirt (contact review 3: his pale tan
   // cap was close to his skin and read as a bald head with a stripe)
   crew1: who({ jacket: "#8a8c90", pants: "#3a4a6a", boots: "#3a2a1e", hat: "cap", cap: "#d8702a", skin: "#f0caa4", hair: "#3a2a1e", buttons: "#8a8c90", shirt: "#8a8c90", sleeve: "#8a8c90" } as Outfit, 7041, "crew1"),
@@ -360,6 +360,9 @@ export class OmWorld {
       // one profiler alone (St3.solo): the others and their markers are left out of a close view in which they could only be
       // cut by the frame's edge
       N.profilers.forEach((g, i) => { g.visible = st.solo === undefined || st.solo === i; N.markers[i].visible = g.visible; });
+      // bigger plates (St3.bigPlates, the plate's height in metres; default 1): the plate grows up from the post's top, so seven in
+      // a row read as profiles at phone size
+      N.profilers.forEach((g) => { const pl = g.getObjectByName("plate")!, k = st.bigPlates ?? 1; pl.scale.set(k, k, 1); pl.position.y = (pl.userData.y0 as number) - 0.5 + 0.5 * k; });
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }

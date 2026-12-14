@@ -378,8 +378,10 @@ const buildProfiler = (h: number): THREE.Group => { const G = new THREE.Group(),
   G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, h, 12).translate(0, h / 2, 0), steel));
   G.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.34).translate(0, 0.015, 0), M("omPostBase2", "#4a4744")));
   for (const [bx, bz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.022, 6).translate(bx, 0.04, bz), steel));
-  const tx = steelTex().clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; tx.needsUpdate = true;
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.42, 0); pl.name = "plate"; G.add(pl);
+  // (contact review 4, #21b: the plate was a square whose cut-out filled only 80 % of its width, so seven in a row could not be
+  // big) the plane is cropped to the cut-out (texture x 28..444 of 512, mirrored): 0.812 m wide and 1 m high
+  const tx = steelTex().clone(); tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -0.812; tx.offset.x = 0.945; tx.needsUpdate = true;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.812, 1.0), new THREE.MeshLambertMaterial({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide })); pl.rotation.y = Math.PI; pl.position.set(0.0, h + 0.42, 0); pl.userData.y0 = h + 0.42; pl.name = "plate"; G.add(pl);
   G.add(new THREE.Mesh(B(-0.03, h - 0.02, 0.008, 0.03, h + 0.2, 0.024), steel));
   for (const by of [h + 0.03, h + 0.15]) for (const bz of [-0.012, 0.03]) G.add(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.016, 6).rotateX(Math.PI / 2).translate(0, by, bz), bolt));
   return noInk(G); };
