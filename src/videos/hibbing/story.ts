@@ -84,9 +84,13 @@ export type St3 = {
   tractor?: { p: V3; yaw?: number; crop?: boolean }; crawler?: { p: V3; yaw?: number; crop?: boolean };
   /** the north end's houses gone (only the movers drawn), the pit's shovel and ore train hidden, the office map marked */
   northGone?: boolean; noPitStuff?: boolean; mapMarked?: boolean;
+  /** the office's own desk left out (y1918 puts a desk in the foreground instead) */
+  noDesk?: boolean;
   fg?: { kind: string; p: V3; yaw?: number; w?: number; s?: number }[];
   likeOk?: string[];
   crop?: string[];
+  /** tow chains drawn this many times their normal thickness */
+  chainW?: number;
   /** iron bars (pry levers): from a to b */
   bars?: [V3, V3][];
   /** windows with someone inside (hsets winBox): p on the wall's face at the sill's middle, yaw 0 = facing -z */
@@ -173,12 +177,15 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // the steam crawler (its long boiler from above and the side, the engineer at the wheel) leads, its chain taut back to a whole
   // two-storey house riding on its timbers and log rollers behind it; a flagman walks the road ahead with his arm up, a workman
   // beside the tracks; the road runs on behind them through the fields
-  hookB: (s, f) => { const u = u01(s, f), zH = 30 - 2.4 * u, hp = Rd(0, 0, zH), cw = crawlerFor(hp), E = add(cw, -0.2, 1.35, 2.1), c0 = crawlerFor(Rd(0, 0, 30));
-    const cam = move({ pos: add(c0, -7, 15, -18), look: add(c0, 0, 0, 7), fov: 46 }, { pos: add(c0, -6.7, 14.4, -17.4), look: add(c0, 0, 0.1, 6.0), fov: 46 }, f, s.a, s.b, (x) => x);
-    return { light: "road", dof: 0, cam, shadowR: 50, flatSun: true,
+  hookB: (s, f) => { const u = u01(s, f), zH = 30 - 2.4 * u, hp = Rd(0, 0, zH), cw = add(crawlerFor(hp), 0, 0, -4.0), E = add(cw, -0.2, 1.35, 2.1);
+    // (round 4: lower, so the crew's faces show and the whole house with its chimney is in; the crawler a little further
+    // ahead so the thick tow chain from its back to the timbers' drawbar shows in the gap)
+    const cam = move({ pos: add(cw, -8.2, 14, -20.2), look: add(cw, 1, 0, 9), fov: 46 }, { pos: add(cw, -8.0, 13.9, -19.8), look: add(cw, 1, 0, 9), fov: 46 }, f, s.a, s.b, (x) => x);
+    return { light: "road", dof: 0, cam, shadowR: 50, flatSun: true, chainW: 3,
+      fg: [{ kind: "logs", p: add(crawlerFor(Rd(0, 0, 28.8)), -5.0, 0, -4.0 - 3.6), yaw: PI / 2, w: 3.0 }],
       houses: [{ kind: 0, p: hp, pull: "crawler", pullAt: cw, name: "the rolling house" }],
       people: [P("engineer", E, "firm", 0.3, { onBoard: true, heading: PI, extra: true }),
-        P("crew1", add(cw, -1.0, 0, -6.3), "beam", 0, { heading: 0, wave: 0.8 }), P("crew2", add(cw, -2.4, 0, -1.2), "set", 0, { heading: 0.4 })],
+        P("crew1", add(hp, -2.1, 0, -8.9), "beam", -0.3, { heading: PI, wave: 0.8, march: (f * 0.03) % 1 }), P("crew2", add(hp, -3.4, 0, -8.6), "set", -0.3, { heading: PI - 0.5, march: (f * 0.03 + 0.5) % 1 })],
       subjects: [["the crawler", add(cw, 0, 2, 0), 0.6], ["the house", add(hp, 0, 4.5, -4), 0.6]] }; },
   // Hibbing sat on iron ore, and by the 1910s: on North Hibbing's main street a miner holds up a big lump of iron ore on his two
   // palms (hands under its bottom edge), just below his chin, the frame houses behind
@@ -202,13 +209,16 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "office", dof: 0.08, focus: S2.card.p, cam, cards: [S2.card], grips: [S2.a, S2.b],
       people: [P("agent", A, "smile", 0.4, { heading: PI, hw: [S2.a] }), P("coun1", C, "relief", -0.5, { heading: -PI * 0.75, hw: [S2.b] })],
       subjects: [["the agent", head(A), 0.25], ["the townsman", head(C), 0.25], ["the letter", S2.card.p, 0.05]] }; },
-  // In 1918, it changed its mind.: close on the agent at the map on the wall, his hand on the north end; on "it changed its mind"
-  // it turns red (the map framed past the right edge on purpose: the red north end and his hand are what matter)
-  y1918: (s, f) => { const A = Rm(-0.5, 0, 3.3), mk: V3 = Rm(-1.15, 1.8, 3.87);
-    const cam = move({ pos: Rm(-0.66, 1.5, 0.3), look: Rm(-0.7, 1.4, 3.9), fov: 44 }, { pos: Rm(-0.68, 1.5, 0.45), look: Rm(-0.72, 1.4, 3.9), fov: 44 }, f, s.a, s.b);
-    return { light: "office", dof: 0.06, focus: mk, cam, mapMarked: f >= G("it changed"), crop: ["the map"],
-      people: [P("agent", A, "firm", -0.5, { heading: PI, hw: [mk] })],
-      subjects: [["the agent", head(A), 0.25], ["the north end on the map", mk, 0.1]] }; },
+  // In 1918, it changed its mind.: the company's map of Hibbing on the office wall, whole between the year pill and the captions
+  // (the street grid, the pit drawn round it on three sides); the agent stands at its left edge and lays a pointer on the north
+  // end, which turns red-hatched on "it changed its mind"
+  y1918: (s, f) => { const A = Rm(-0.1, 0, 3.45), tip: V3 = Rm(-0.98, 1.86, 3.86), hand: V3 = add(A, -0.42, 1.22, 0.12);
+    const cam = move({ pos: Rm(-1.47, 1.5, -4.8), look: Rm(-1.47, 1.42, 3.9), fov: 46 }, { pos: Rm(-1.47, 1.5, -4.5), look: Rm(-1.47, 1.42, 3.9), fov: 46 }, f, s.a, s.b);
+    return { light: "office", dof: 0.04, focus: tip, cam, mapMarked: f >= G("it changed"), bars: [[hand, tip]], noDesk: true,
+      fg: [{ kind: "desk", p: Rm(-1.3, 0, 0.95), yaw: 0, w: 1.9, s: 1.1 }],
+      people: [P("agent", A, "firm", -0.6, { heading: PI, hw: [hand] })],
+      subjects: [["the agent", head(A), 0.25], ["the north end on the map", tip, 0.1]],
+      wholes: [["the map", Rm(-2.78, 0.92, 3.9), Rm(-0.42, 2.58, 3.94)]] }; },
   // The north end of Hibbing had to go.: on their street at the north end, in front of their own house, the mother holds up the
   // company's notice (a pale printed sheet in both hands), the father beside her reading it, both worried; the north end's houses behind
   north: (s, f) => { const D = Tw(3.55, 0, 59.35), M = Tw(4.5, 0, 59.7);
@@ -235,7 +245,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // HOTEL over the canopy; the two close enough that their feet stand near the bottom of the picture
   hotel: (s, f) => { const Mr = So(1.0, 0, -5.2), A = So(-0.1, 0, -5.3);
     const cam = move({ pos: So(0.5, 2.0, -10.2), look: So(0.0, 1.0, 9), fov: 54 }, { pos: So(0.45, 2.0, -10.0), look: So(0.0, 1.02, 9), fov: 54 }, f, s.a, s.b);
-    return { light: "south", dof: 0.02, focus: head(Mr), cam,
+    return { light: "south", dof: 0.02, focus: head(Mr), cam, flatSun: true,
       people: [P("mayor", Mr, "beam", -0.3, { heading: PI, headTilt: 0.15, hw: [add(Mr, 0.5, 1.72, 0.1)] }), P("agent", A, "smile", 0.4, { heading: PI, headTilt: 0.2 })],
       subjects: [["the mayor", head(Mr), 0.25], ["the agent", head(A), 0.25], ["the HOTEL board", So(0, 5.6, 8.9), 0.3]],
       wholes: [["the HOTEL board", So(-4.5, 5.6 - 0.95, 8.9), So(4.5, 5.6 + 0.95, 8.94)]] }; },

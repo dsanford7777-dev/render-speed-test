@@ -72,6 +72,9 @@ export type St3 = {
   /** the valley's water: its level (default the river's), its colour family, ripples, glare, the bank mirror */
   /** the water's mirror strength (default 0.4 on river and flood water, 1 on the lake) */ mir?: number;
   level?: number; water?: "river" | "flood" | "lake"; rip?: number; glare?: number; bank?: number;
+  /** silty water: how muddy (default 0.88), and its ripple crests' strength (1 = default), turn (radians, so their long axis
+   *  runs across the picture), fineness (1 = default) and the wet line's depth
+   *  (metres, default 0.045; 0: no wet line) */ mud?: number; crest?: [number, number, number?, number?];
   /** the houses as ruins (1924-35) or whole (about AD 1100) */ era?: "ruin" | "whole";
   /** the 1934 dig's tents */ camp?: boolean;
   /** the museum half-built or done (hidden otherwise) */ museum?: "build" | "done";
@@ -184,17 +187,24 @@ const NEW: V3 = gL(BIG.cx + 20, BIG.cz + 3);
 
 export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // An ancient city in the Nevada desert was about to go...: from over the flood water at the west edge, two CCC men digging in a
-  // west room close to the water, the ruined city's stone walls running back behind them to the hills
-  hookA: (s, f) => { const p1 = room(1, 5, 0.1, 0.2), p2 = room(1, 5, 1.4, 1.3), m = L3(p1, p2, 0.5), o = TU("hA", [262, 16, 9.5, 52, 0.2, 0.0]), a0 = orb(m, o[0], o[1], o[2], o[3], o[4]), a1 = orb(m, o[0] - 8, o[1] + 1, o[2] - 0.6, o[3], o[4]);
+  // west room close to the water, the ruined city's stone walls running back behind them to the hills. (Lost City review 3: the
+  // second man stood behind a wall with his blade floating over its top) both stand on open floor in front of every wall: the
+  // second in the west room whose outer wall has fallen, a step from the water, his whole spade in both hands, blade in the soil
+  hookA: (s, f) => { const q2 = TU("hA2", [0, 6, 0.8, -0.9, 1]), q1 = TU("hA1", [0.1, 0.6]), p1 = room(1, 5, q1[0], q1[1]), p2 = room(q2[0], q2[1], q2[2], q2[3]), m = L3(p1, p2, 0.58), o = TU("hA", [256, 17, 10.5, 52, 0.2, 0.0]), a0 = orb(m, o[0], o[1], o[2], o[3], o[4]), a1 = orb(m, o[0] + 8, o[1] + 1, o[2] - 0.6, o[3], o[4]);
     const sh = (c: Shot): Shot => { const a = axes(m, c); return { ...c, look: add(c.look, a.tx * o[5], -0.6, a.tz * o[5]) }; }, c = mv(s, f, sh(a0), sh(a1));
-    const d1 = digS(p1, cyc(s, f, 34), c, false), d2 = digS(p2, cyc(s, f, 34, 2.2), c, true);
-    return { light: "day", level: SEEP0 + 0.06, water: "flood", rip: 2, dof: 0.1, focus: head(m), camp: true, cam: c, props: [...d1.props, ...d2.props],
+    const d1 = digS(p1, cyc(s, f, 34), c, false), d2 = digS(p2, cyc(s, f, 34, 2.2), c, q2[4] > 0);
+    // (Lost City review 3: the near water was a blurred grey smear with pale vertical streaks) no lens blur, and the crests turned
+    // across the view and made finer, so the near water reads as rippling water; no pale wet-line sheet over the flat floor
+    return { light: "day", level: SEEP0 + 0.05, water: "flood", rip: 2, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, Math.PI / 2, 3, 0], props: [...d1.props, ...d2.props],
       people: [P("ccc1", p1, "firm", 0, { side: d1.side }), P("ccc4", p2, "firm", 0, { side: d2.side })], subjects: [["the crew", head(m), 0.5], ["the water", add(m, -6, -0.2, 0), 1]] }; },
   // ...underwater, and a crew was racing the lake: close and low from the east on the crew in the westmost room, both digging fast,
-  // the archaeologist kneeling with his notebook, the muddy water right behind them at the wall
-  hookB: (s, f) => { const pa = room(0, 5, 0.6, -0.7), pb = room(0, 5, -0.4, 0.4), pc = room(0, 5, 1.6, -1.9), m = cen(pa, pb), o = TU("hB", [84, 10, 6.6, 50, 0.7]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 7, o[1], o[2] - 0.4, o[3], o[4]));
+  // the archaeologist kneeling with his notebook, the muddy water right behind them at the wall. (Lost City review 3: the bottom
+  // 28 % was bare sand with three loose rocks) seen over a broken rubble wall of the rooms between, whose top runs across the
+  // bottom fifth below the captions; the archaeologist kneels just out of the picture (never half in it). The water stands just
+  // behind the outer wall, not over their floor (no pale shallow sheet under their feet)
+  hookB: (s, f) => { const pa = room(0, 5, 0.6, -0.7), pb = room(0, 5, -0.4, 0.4), pc = room(0, 5, 1.6, -2.9), m = cen(pa, pb), o = TU("hB", [84, 10, 9, 44, 0.5, 5]), cA = orb(m, o[0], o[1], o[2], o[3], o[4]), cB = orb(m, o[0] + o[5], o[1], o[2] - 0.4, o[3], o[4]), c = mv(s, f, cA, cB);
     const d1 = digS(pa, cyc(s, f, 26), c, false), d2 = digS(pb, cyc(s, f, 26, 2.6), c, false), w = writing("arch", pc, c, 0.62, 0.3);
-    return { light: "day", level: SEEP0 + 0.12, water: "flood", rip: 2.4, dof: 0.15, focus: head(m), camp: true, cam: c, props: [...d1.props, ...d2.props, ...w.props],
+    return { light: "day", level: SEEP0 + 0.02, water: "flood", rip: 2.4, dof: 0, focus: head(m), camp: true, cam: c, crest: [1, 0, 1, 0], props: [...d1.props, ...d2.props, ...w.props],
       people: [P("ccc3", pa, "firm", 0, { side: d1.side }), P("ccc2", pb, "firm", 0, { side: d2.side }), P("arch", pc, "talk", 0, { mode: "kneel", hw: w.hands })], subjects: [["the crew", head(m), 0.4], ["the archaeologist", add(pc, 0, 1.0, 0), 0.3]] }; },
   // In 1924, two brothers from Overton: the two brothers side by side among the broken walls, smiling at us, arms at their sides
   y1924: (s, f) => { const m = L3(JOHN, FAY, 0.5), o = TU("y24", [96, 10, 4.6, 46, 1.5]), c = mv(s, f, orb(m, o[0], o[1], o[2], o[3], o[4]), orb(m, o[0] - 10, o[1], o[2] - 0.3, o[3], o[4])), a = axes(m, c);

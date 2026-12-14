@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 1 | hookA | 0-54 | 0:00.0-0:01.8 | moves | In Minnesota, a mining company told |
 | 2 | hookA2 | 55-112 | 0:01.8-0:03.8 | still | a whole town it could stay. |
-| 3 | hookB | 113-205 | 0:03.8-0:06.9 | still, whip | Several years later, that town was rolling down the road. |
+| 3 | hookB | 113-205 | 0:03.8-0:06.9 | moves, whip | Several years later, that town was rolling down the road. |
 | 4 | town | 206-283 | 0:06.9-0:09.5 | moves | Hibbing sat on iron ore, and by the 1910s |
 | 5 | pit | 284-400 | 0:09.5-0:13.4 | still, whip | the Oliver Iron Mining Company's open pit surrounded it on three sides. |
 | 6 | y1912 | 401-499 | 0:13.4-0:16.7 | moves, whip | In 1912, the company said it had no plans to move the town. |
