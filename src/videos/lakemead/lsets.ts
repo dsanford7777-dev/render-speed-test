@@ -337,6 +337,9 @@ export function buildLake(): LakeSet {
     // the town's flat: tamarisk thickets round its edges, clear of the ruins and the cameras' spots
     for (let i = 0; i < 260; i++) { const a = rr(i * 4.7) * 6.283, r0 = ST.r * (0.55 + 0.6 * rr(i * 9.1)), x = ST.x + Math.cos(a) * r0, z = ST.z + Math.sin(a) * r0, y = lakeY(x, z);
       if (y < WATER_NOW + 1.5 || y > ST.y + 5 /* (Lake Mead fix 11: bushes stuck on the pale ring slope read as a snowy hillside) on the flat only */ || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 26) continue;
+      // (Lake Mead fix 14: in the town shot big round clumps filled the bottom 40 %, cut by the edges, and read as cabbages) none
+      // between the town shot's lens (St. Thomas + 25.9, 73.8) and the ruins, nor beside that path: the sand runs to the bottom
+      { const cx = x - (ST.x + 25.9), cz = z - (ST.z + 73.8), t = (cx * -0.341 + cz * -0.94), l = Math.abs(cx * 0.94 - cz * 0.341); if (t > -6 && t < 70 && l < 6 + 0.45 * t) continue; }
       // upright clumps sunk into the ground, taller than wide (Lake Mead review 2: wide flat ones read as discs hovering on pale rings)
       { const sc = 1.1 + 1.1 * rr(i * 3.2); bl.push({ g: bushGeo(0.9 + 0.6 * rr(i), i + 900, 6), m: M4(x, y - 0.55 * sc, z, rr(i * 1.7) * 6, sc, sc * 1.9), tint: 0.9 + 0.15 * rr(i * 6) }); } }
     for (let i = 0; i < 160; i++) { const x = ST.x - 90 + rr(i * 2.9) * 180, z = ST.z - 90 + rr(i * 8.1) * 180, y = lakeY(x, z); if (y < WATER_NOW + 0.5 || Math.hypot(x - (ST.x - 30), z - (ST.z - 22)) < 28) continue;
@@ -360,6 +363,9 @@ export function buildLake(): LakeSet {
       if (side < 0 && z >= 245 && z <= 1035) continue; if (side > 0 && z < 950) continue;
       let x = midX(z), found = false; for (let d = 40 /* (Lake Mead fix 12) from 40: the glass shot's headlands reach further out */; d < 520; d += 2) { x = midX(z) + side * d; if (lakeY(x, z) > -0.5) { found = true; break; } }
       if (!found || Math.hypot(x - SHORE[0], z - SHORE[2]) < 250 || headK(x, z) > 0.2 /* (Lake Mead fix 12) near, at a headland's tip, one read as a big odd block */ /* (Lake Mead fix 13: four more at the foot of the glass shot's far headland, z -620 to -570, read as a row of square brown crates on the waterline) none on a headland's flanks either */) continue;
+      // (Lake Mead fix 14: in the sonar shot's close picture two dark outcrops on the far shore sat on the searcher's head and read
+      // as a box on it) none in the narrow band of shore seen behind his head from the sonar boat (midX(1400) - 20, z 1400)
+      { const dx = x - (midX(1400) - 24.2), dz = z - 1400.35, a = Math.atan2(dz, dx) - Math.atan2(0.51, 4.08); if (dx > 0 && Math.abs(a) < 0.3) continue; }
       const sc = 6 + 12 * Math.pow(rr(k * 3.3 + 8), 1.5), y = lakeY(x, z); rh.push({ g: rockGeo(sc, k + 9400, 1, 0.6), m: M4(x - side * sc * 0.3, Math.min(y, 0) - sc * 0.12, z, rr(k * 2.7) * 6, 1, 1.1 + 0.5 * rr(k * 6.9)) }); }
     facets(G, bl, "lmBush", "#7c8460", false); facets(G, rl, "lmRock", "#a58a6c"); const rhm = facets(G, rh, "lmRockH", "#8c7058");
     // (Lake Mead fix 11: the outcrops stood on the glassy water with no mirror image under them) their mirror image: the same rocks
@@ -409,13 +415,29 @@ export function buildLake(): LakeSet {
     // (Lake Mead fix 13) the town's own foundations: walls about twice as tall, in stones half as big again
     found(ST.x - 6, ST.z + 10, 9, 7, 2.3, 1, 0.1, 1.5); found(ST.x + 10, ST.z + 1, 6, 4, 1.9, 2, 0.12, 1.5); /* (Lake Mead fix 13) smaller and moved: taller, it ran off the right edge behind the sign shot's ranger */ found(ST.x - 4, ST.z - 8, 11, 6, 1.7, 3, 0.08, 1.5);
     found(ST.x + 14, ST.z - 12, 6, 5, 2.5, 4, 0.1, 1.5);
+    // (Lake Mead fix 14: with the tamarisk cleared from the town shot's lens the bottom third was bare sand) one more broken
+    // foundation nearer that lens, so the ruins reach the frame's bottom fifth
+    found(ST.x + 15, ST.z + 44, 8, 5, 1.6, 9, 0.1, 1.5);
     // the ruins round the Park Service sign (Lake Mead review 4: the sign stood alone on empty sand)
     found(ST.x - 26.5, ST.z - 17.3, 7, 3.6, 0.75, 7, 0.1); /* (Lake Mead fix 11: its right side ran off the right edge into the Like column) narrower, its right side nearer the sign */ found(ST.x - 29, ST.z - 23.5, 5, 4, 0.6, 8, 0.05); /* (Lake Mead fix 10: its walls sat in the Like column of the sign shot) the small one right of the sign left out */ // (Lake Mead fix 9: a wall piece cut by the left edge) no foundation in front of the sign's left end
     // broken chunks of concrete scattered on the sand in front of the sign, small enough that one at the frame's edge is rubble,
     // not a cut wall (Lake Mead review 4: an empty lower third)
+    const stones: THREE.BufferGeometry[] = [];
     for (let i = 0; i < 26; i++) { const x = ST.x - 39.8 + rr(i * 4.7 + 11) * 4.6, z = ST.z - 22 + rr(i * 8.3 + 5) * 8, w = 0.16 + 0.3 * rr(i * 2.2 + 1), h = 0.06 + 0.1 * rr(i * 3.1 + 2), y = lakeY(x, z);
       if (Math.abs(z - (ST.z - 18)) < 1.3 && x > ST.x - 35.5) continue;
-      b.add(chunk(w, h * 1.6, w * (0.6 + 0.8 * rr(i * 5.5)), i), rr(i * 1.3) > 0.5 ? conc : conc2, new THREE.Matrix4().compose(V(x, y + h * 0.3, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15 * rr(i), rr(i * 7.1) * 3, 0.15 * rr(i * 2))), V(1, 1, 1))); } found(ST.x - 22, ST.z + 2, 8, 8, 2.1, 5, 0.06, 1.5); found(ST.x + 2, ST.z + 24, 10, 6, 1.8, 6, 0.1, 1.5);
+      // (Lake Mead fix 14: pale faceted inked chunks read as crumpled paper or ice cubes) rounded smooth desert stones, half sunk,
+      // warm tan tops and dark brown sides, like the bed's stones: no facets, so no inner ink lines
+      // (Lake Mead fix 14: one touched the frame's bottom edge and three sat cut by the side edges as the camera arcs in) left out,
+      // and the one at the bottom middle smaller
+      if ([0, 3, 6, 12, 22, 23].includes(i)) continue; const ws = i === 21 ? w * 0.6 : w;
+      { const sd = i * 7.31 + 3, g0 = new THREE.IcosahedronGeometry(1, 2); g0.deleteAttribute("uv"); g0.deleteAttribute("normal");
+        const g = mergeVertices(g0), p = g.attributes.position as THREE.BufferAttribute, q = new THREE.Vector3();
+        for (let k = 0; k < p.count; k++) { q.fromBufferAttribute(p, k).normalize(); const n = 0.84 + 0.16 * Math.sin(q.x * 2.3 + sd) * Math.sin(q.z * 2.1 + sd * 1.7) + 0.08 * Math.sin(q.y * 3.1 + q.x * 1.3 + sd * 0.7);
+          p.setXYZ(k, q.x * n * ws * 0.55, q.y * n * ws * 0.44, q.z * n * ws * (0.35 + 0.3 * rr(i * 5.5))); }
+        g.computeVertexNormals(); const nr = g.attributes.normal as THREE.BufferAttribute, col = new Float32Array(p.count * 3), cc = new THREE.Color(), cTop = new THREE.Color("#9c8a74"), cSide = new THREE.Color("#544638");
+        for (let k = 0; k < p.count; k++) { cc.copy(cSide).lerp(cTop, clamp01((nr.getY(k) - 0.3) / 0.5) * (0.8 + 0.2 * Math.sin(k * 1.7 + sd))); col[k * 3] = cc.r; col[k * 3 + 1] = cc.g; col[k * 3 + 2] = cc.b; }
+        g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.applyMatrix4(new THREE.Matrix4().compose(V(x, y - ws * 0.04, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rr(i * 7.1) * 3, 0)), V(1, 1, 1))); stones.push(g); void h; } }
+    if (stones.length) { const sm = new THREE.Mesh(mergeGeometries(stones), smoothGround(lam("lmTownStone", () => ({ vertexColors: true, color: "#ffffff" })), 3.0, 0.14, "lmTownStoneSm")); sm.castShadow = sm.receiveShadow = true; town.add(sm); } found(ST.x - 22, ST.z + 2, 8, 8, 2.1, 5, 0.06, 1.5); found(ST.x + 2, ST.z + 24, 10, 6, 1.8, 6, 0.1, 1.5);
     // a cistern's round rim, a short flight of steps up to nothing
     { const x = ST.x + 3, z = ST.z - 1, y = lakeY(x, z); b.add(new THREE.CylinderGeometry(1.3, 1.3, 0.7, 20, 1, true).translate(x, y + 0.2, z), conc2); }
     { const x = ST.x - 12, z = ST.z + 14, y = lakeY(x, z); for (let k = 0; k < 3; k++) b.add(boxGeo(V(x - 0.9, y - 0.2, z - 0.3 * k), V(x + 0.9, y + 0.2 + 0.18 * k, z - 0.3 * k + 0.3)), conc); }
