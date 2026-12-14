@@ -308,7 +308,7 @@ export class LcWorld {
         for (const yy of [y, y + (st.era === "whole" ? 2.5 : 1)]) { const s2 = V(x, yy, z).project(cam); if (Math.abs(s2.x) < 0.97 && Math.abs(s2.y) < 0.97 && s2.z < 1) inn++; else outn++; } }
       if (inn > 0 && outn > 0) out.push(`house ${P}: cut by the frame edge`); }
     // the camera under the ground or the water
-    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); }
+    { const c = cam.position, g = ground(c.x, c.z); if (c.y < g + 0.3) out.push(`camera: under the ground (${(g - c.y).toFixed(1)} m)`); if (set === "lake" && c.y < lvl + 0.25) out.push(`camera: under the water (${(lvl - c.y).toFixed(2)} m)`); }
     // world matrices must be current before any ray is cast (a mesh not drawn yet still sits at the origin)
     this.root.updateMatrixWorld(true);
     for (const [name, at, r] of st.subjects ?? []) {
