@@ -105,6 +105,9 @@ export type St3 = {
   cards?: Card[];
   /** hands on a held card or tool: ink dots at these points (the holder's hands end there too), gripR their radius */
   grips?: V3[]; gripR?: number;
+  /** the grips drawn as raised open hands (palm to the lens, four fingers and a thumb up) instead of ink dots: a hand up in a vote */
+  /** the chamber's red carpet in front of the clerk's desk */ rug?: boolean;
+  gripOpen?: boolean; /** per open hand: true puts its thumb on the screen-right side (default: screen left) */ gripFlip?: boolean[];
   /** the caretaker's steel cable (points from the hoist to the harness knot) and the grip hoist it runs from */
   cable?: V3[]; hoist?: { p: V3; yaw: number };
   tools?: Tool[];
@@ -506,17 +509,27 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
   // lake that morning, the empty cliff behind; on "in my family" a whip in close on his face, the face high in the frame
   david2: (s, f) => {
     if (f < DV2) { const cam = slide({ a: s.a, b: DV2 }, f, add(DAV, -0.25, 1.5, -2.3), add(DAV, -0.05, 1.2, 0), 0.4, 42);
-      return { light: "morning", dof: 0.05, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]] }; }
-    const cam = move({ pos: add(DAV, 0.3, 1.56, -1.95), look: add(DAV, 0, 1.18, 0), fov: 38 }, { pos: add(DAV, 0.2, 1.56, -1.82), look: add(DAV, 0, 1.18, 0), fov: 38 }, f, DV2, s.b);
-    return { light: "morning", dof: 0.08, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", -0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]] }; },
+      return { light: "morning", dof: 0.05, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 0.2, { heading: PI })], subjects: [["David", head(DAV), 0.25]],
+        fg: [fgAt(cam, "shrub", 3.1, -0.62, 0, 0.42), fgAt(cam, "shrub", 3.3, 0.66, 0.8, 0.4)] }; }
+    // (contact review 3, fault 21: the second picture was the same front-on view, only closer) from low and off to his other
+    // side, David turned three-quarters toward the cliff, looking up at it, the empty cliff where the face was behind him
+    // (the face's cliff is about 20 degrees up, straight down the camera's line, so it rises just right of his head)
+    const cam = move({ pos: add(DAV, -0.45, 0.75, -2.6), look: add(DAV, 0.25, 3.06, 7.4), fov: 50 }, { pos: add(DAV, -0.42, 0.76, -2.45), look: add(DAV, 0.28, 3.07, 7.55), fov: 50 }, f, DV2, s.b);
+    return { light: "morning", dof: 0.0, focus: head(DAV), face: "gone", cam, closeup: true, people: [P("david03", DAV, "weary", 1, { facing: 1, headTilt: -8 })], subjects: [["David", head(DAV), 0.25]],
+      fg: [fgAt(cam, "shrub", 4.1, 0.85, 0.4, 0.5), fgAt(cam, "rock", 3.9, -0.62, 0.3, 0.4)] }; },
   // The state chose not to rebuild him on the cliff.: three of the state's people standing together in the chamber, two raising
   // a hand straight up in the vote; on "not to rebuild" a whip to a high view of the empty cliff top, the broken stump where he was
   rebuild: (s, f) => {
-    if (f < RB2) { const cam = slide({ a: s.a, b: RB2 }, f, Rm(0, 1.45, -1.7), Rm(0, 1.12, 2.6), 0.4, 46);
-      const O1 = Rm(-0.62, 0, 2.2), O2 = Rm(0.0, 0, 2.35), O3 = Rm(0.62, 0, 2.2), r = camRight(cam);
-      const up1: V3 = add(O1, -r[0] * 0.26, 1.86, -r[2] * 0.26), up3: V3 = add(O3, r[0] * 0.26, 1.86, r[2] * 0.26);
-      return { light: "room", dof: 0.03, focus: head(O2), cam, grips: [up1, up3], gripR: 0.034,
-        people: [P("off1", O1, "firm", 0.2, { heading: PI, hw: [up1] }), P("off2", O2, "firm", 0, { heading: PI }), P("off3", O3, "firm", -0.2, { heading: PI, hw: [up3] })],
+    if (f < RB2) {
+      // (contact review 3, R2-25: the raised arms rose from the gaps between the bodies and ended in balls, and the screen-right
+      // head ran into the Like column) the three stand closer together and the camera is farther back, so all three heads sit
+      // between 16 % and 80 % across; each outer official raises his OUTER arm straight up from his own shoulder, ending in an
+      // open hand (palm to the lens, thumb toward his head), so whose hand is whose is plain; the state seal over their heads
+      const cam = slide({ a: s.a, b: RB2 }, f, Rm(0, 1.5, -2.55), Rm(0, 1.22, 2.6), 0.12, 46);
+      const O1 = Rm(-0.47, 0, 2.2), O2 = Rm(0.0, 0, 2.35), O3 = Rm(0.47, 0, 2.2), r = camRight(cam);
+      const up1: V3 = add(O1, r[0] * 0.3, 1.9, r[2] * 0.3), up3: V3 = add(O3, -r[0] * 0.3, 1.9, -r[2] * 0.3);
+      return { light: "room", dof: 0.03, focus: head(O2), cam, grips: [up1, up3], gripR: 0.05, gripOpen: true, rug: true, gripFlip: [false, true],
+        people: [P("off1", O1, "firm", -0.2, { heading: PI, hw: [up1] }), P("off2", O2, "firm", 0, { heading: PI }), P("off3", O3, "firm", 0.2, { heading: PI, hw: [up3] })],
         subjects: [["the officials", head(O2), 0.25]] }; }
     const cam = move({ pos: FL(-44, 30, -66), look: FL(0, -14, 4), fov: 30 }, { pos: FL(-41, 29, -62), look: FL(0, -14, 4), fov: 30 }, f, RB2, s.b);
     return { light: "summer", dof: 0.0, focus: FL(0, -2, 0), face: "gone", cam, subjects: [["the empty cliff", FL(0.6, -3, -3.2), 6]] }; },
