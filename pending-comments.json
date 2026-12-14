@@ -173,5 +173,12 @@
     "release": "CrossGrok-20261213-0915",
     "publishAt": "2026-12-25T22:00:00Z",
     "comment": "Which Grok would you follow?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "tL1M04wqLbA",
+    "release": "CrossClaude-20261213-0914",
+    "publishAt": "2026-12-26T01:00:00Z",
+    "comment": "Would you have crossed?"
   }
 ]
