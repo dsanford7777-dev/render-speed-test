@@ -282,7 +282,7 @@ export class OmWorld {
     // toward local -z (Tool.up sets which way that is): a white cartridge with a blue label in a steel cradle, a pale pointed
     // nozzle, a black pistol grip with its trigger, and the plunger rod out the back with its thumb ring (contact review 3: a
     // thin orange stick with a white wire did not read as a caulking gun)
-    { const k = 1.6, B = 0.05 * k, red = M("omCaulkF", "#c23a26"), cart = M("omCaulkC", "#efebe2"), lab = M("omCaulkL", "#2f5aa0"), noz = M("omCaulkN", "#e2d6b4"), blk = M("omCaulkG", "#1e1e20");
+    { const k = 1.6, B = 0.05 * k, red = M("omCaulkF", "#c23a26"), cart = M("omCaulkC", "#efebe2"), lab = M("omCaulkL", "#2f5aa0"), noz = M("omCaulkN", "#e2d6b4");
       const cy = (r0: number, r1: number, y0: number, y1: number, m: THREE.Material, z = B) => new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 14).translate(0, (y0 + y1) / 2, z), m);
       const bx = (w: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, x = 0) => new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, z1 - z0).translate(x, (y0 + y1) / 2, (z0 + z1) / 2), m);
       const L = 0.24 * k, r = 0.03 * k;
@@ -290,7 +290,7 @@ export class OmWorld {
         cy(0.014 * k, 0.003 * k, L + 0.012 * k, L + 0.11 * k, noz),
         bx(0.012 * k, -0.01 * k, L + 0.004 * k, B - r - 0.012 * k, B - r + 0.002 * k, red), bx(0.008 * k, -0.01 * k, L + 0.004 * k, B - 0.004 * k, B + 0.004 * k, red, r + 0.002 * k), bx(0.008 * k, -0.01 * k, L + 0.004 * k, B - 0.004 * k, B + 0.004 * k, red, -r - 0.002 * k),
         cy(r * 1.18, r * 1.18, L - 0.004 * k, L + 0.01 * k, red), cy(r * 1.18, r * 1.18, -0.022 * k, -0.006 * k, red),
-        bx(0.026 * k, -0.035 * k, 0.0, -0.075 * k, B - r, blk), bx(0.014 * k, 0.012 * k, 0.03 * k, -0.06 * k, B - r - 0.005 * k, red),
+        bx(0.026 * k, -0.035 * k, 0.0, -0.075 * k, B - r, red), bx(0.014 * k, 0.012 * k, 0.03 * k, -0.06 * k, B - r - 0.005 * k, red),
         cy(0.0055 * k, 0.0055 * k, -0.17 * k, -0.02 * k, M("omCaulkR", "#a8acb4")), bx(0.04 * k, -0.18 * k, -0.165 * k, B - 0.02 * k, B + 0.02 * k, red)]); }
     // the sprayer's jet (epoxy b): a thin water jet of unit length along +y (Tool.len stretches it), and its splash where it hits
     // the moss: a little foam and short droplet streaks thrown up and out from that point (contact review 3: a translucent white
