@@ -419,7 +419,8 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       cam: mv(s, f, c0, push(c0, 0.18)), subjects: [["the open door", d, 0.2]] }; },
   // Even the Navy called that conjecture.: a Navy officer in his office reading the report, held up, unsure, the flag behind him
   // (round 4 group 12: `firm`, open eyes, not the bored lidded `stern`; wider so the flag and the Navy crest beside the window show)
-  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, -0.42, 1.15, 0.3), H = TU("CJ", [0.5, 1.25, 3.1, 0.1, 1.1, 0, 62]);
+  // (round 6 group 4: look point raised 1.1 -> 1.3 so his feet sit ~85 % down and the rug stripe + floor no longer leave dead ground)
+  conject: (s, f) => { const o = Rm(0.15, 0, -ROOM.d / 2 + 1.75), pp = add(o, -0.42, 1.15, 0.3), H = TU("CJ", [0.5, 1.25, 3.1, 0.1, 1.3, 0, 62]);
     return { light: "room", set: "room", dof: 0.3, focus: head(o, 1.45), shadowR: 12, roomMode: "report", paper: { p: pp, yaw: 0 },
       people: [P("officer", o, "firm", -0.4, { heading: 0, hw: [add(pp, 0.13, -0.04, 0.01)] })],
       cam: mv(s, f, CT(o, H), slide(CT(o, H), -0.08, 0, -0.06)), subjects: [["the officer", head(o, 1.45), 0.25], ["the report", pp, 0.1]] }; },
