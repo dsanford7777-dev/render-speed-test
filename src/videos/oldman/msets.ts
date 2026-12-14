@@ -268,7 +268,13 @@ const buildCar = (): THREE.Group => { const G = new THREE.Group(), b = new Batch
   b.add(slope(0.55, 1.44, 1.15, 1.02, 1.42).translate(0, 0.015, 0.03), glass);
   for (const sx of [-1, 1]) b.add(B(sx * 0.88, 1.06, -1.12, sx * 0.9, 1.36, 0.78), glass);
   b.add(B(-0.92, 0.28, -2.5, 0.92, 0.42, -2.36), chrome); b.add(B(-0.92, 0.28, 2.36, 0.92, 0.42, 2.48), chrome);
-  for (const sx of [-1, 1]) { b.add(B(sx * 0.72 - 0.16, 0.66, -2.56, sx * 0.72 + 0.16, 0.84, -2.53), lamp);
+  // the tail lamps: a chrome bezel round a two-tone red lens with ribs across it and a white reversing lamp at its inner end
+  // (contact review 3: one flat red block read as a red card stuck on the car)
+  const lampD = M("omTailD", "#7e1a16"), rev = M("omTailW", "#eae6dc");
+  for (const sx of [-1, 1]) { const x0 = sx * 0.72 - 0.17, x1 = sx * 0.72 + 0.17, xi = sx > 0 ? x0 : x1;
+    b.add(B(x0 - 0.02, 0.645, -2.55, x1 + 0.02, 0.855, -2.525), chrome); b.add(B(x0, 0.66, -2.565, x1, 0.84, -2.54), lampD);
+    for (let k = 0; k < 3; k++) { const y = 0.672 + k * 0.058; b.add(B(Math.min(xi, xi + sx * 0.25), y, -2.575, Math.max(xi, xi + sx * 0.25), y + 0.04, -2.555).translate(sx * 0.07, 0, 0), lamp); }
+    b.add(B(Math.min(xi + sx * 0.01, xi + sx * 0.07), 0.672, -2.575, Math.max(xi + sx * 0.01, xi + sx * 0.07), 0.828, -2.555), rev);
     for (const z of [-1.45, 1.45]) { b.add(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 18).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), tire); b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.23, 14).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), hub); } }
   b.build(G, true);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.305, 0.152), new THREE.MeshLambertMaterial({ map: plateTex() })); pl.rotation.y = Math.PI; pl.position.set(0, 0.58, -2.56); pl.name = "plate"; G.add(pl);
@@ -402,7 +408,7 @@ export function buildNotch(): NotchSet {
     for (let i = 0; i < p.count; i++) { const x = ROAD.x + p.getX(i), z = p.getZ(i) + 200; p.setXYZ(i, ox + x, groundY(x, z) + 0.06, z); } g.computeVertexNormals();
     const t = asphaltTex(); t.repeat.set(1, 140); const m = new THREE.Mesh(g, lam("omRoad", () => ({ map: t }))); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   const bridge = buildBridge(BRIDGE.L); bridge.position.set(ox + BRIDGE.x, BRIDGE.y, BRIDGE.z); G.add(bridge);
-  const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ), ROAD.carZ); G.add(car);
+  const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ) + 0.06, ROAD.carZ); G.add(car);
   const sign = buildRouteSign(2.1); sign.position.set(ox + ROAD.signX, groundY(ROAD.signX, ROAD.signZ), ROAD.signZ); G.add(sign);
   // ---- the cloud bank (May 2003): soft grey cloud cards across the mountainside, turned to the lake ----
   const clouds: THREE.Mesh[] = [];

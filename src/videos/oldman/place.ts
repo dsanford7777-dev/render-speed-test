@@ -42,8 +42,8 @@ export const lakeQ = (x: number, z: number) => Math.hypot((x - LAKE.x) / LAKE.rx
  *  each with its marker 1.5 m behind it (toward -z) */
 export const PLAZA = { x: -8, z: -192, hx: 18, hz: 9, y: 1.6, rowZ: -190, markD: 1.5 };
 export const PROFILERS: number[] = [-12.8, -11.2, -9.6, -8, -6.4, -4.8, -3.2];
-/** the highway along the valley (its middle line x), a car parked on its shoulder, the route sign beside it */
-export const ROAD = { x: -118, w: 9, carX: -111.5, carZ: -70, signX: -108.5, signZ: -56 };
+/** the highway along the valley (its middle line x), a car in its lane (on the asphalt: contact review 3 saw it on the lawn), the route sign beside it */
+export const ROAD = { x: -118, w: 9, carX: -116.75, carZ: -70, signX: -108.5, signZ: -56 };
 /** a steel truss bridge across the lake's south outlet (along x; its deck's top at y): the state bridge man's work */
 export const BRIDGE = { x: -6, z: 158, L: 40, y: 4.2, w: 3.4 };
 /** the 1805 surveyors' spot on the valley floor, looking up at the cliff */

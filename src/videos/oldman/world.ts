@@ -229,6 +229,11 @@ export class OmWorld {
         new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.085).translate(0, -0.085, 0), bris)]); }
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
     tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
+    // the big wrench handed over (david): origin at the grip end, along +y: a red rubber grip, a thick steel shaft and a wide
+    // open-ended jaw, larger and darker than the work wrench so it reads at phone size between the two men
+    { const st2 = M("omWr2", "#6e7278"), grip = M("omWr2G", "#b8322a");
+      tool("wrench2", [new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.22, 10).translate(0, 0.09, 0), grip), new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.42, 10).translate(0, 0.4, 0), st2),
+        new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.075, 0.06).translate(0, 0.63, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(-0.08, 0.73, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(0.08, 0.73, 0), st2)]); }
     tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
     // the caulking gun (epoxy a): origin at the hand on its pistol grip, the barrel along +y toward the nozzle, the grip hanging
     // toward local -z (Tool.up sets which way that is): a white cartridge with a blue label in a steel cradle, a pale pointed
