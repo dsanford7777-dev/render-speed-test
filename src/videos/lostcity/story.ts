@@ -479,9 +479,10 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "day", dof: 0.3, focus: head(fp), cam: c, props: [st.prop, ...grips("fay", c, [st.hand])], people: [P("fay", fp, "beam", 0, { hw: [st.hand] })], subjects: [["fay", head(fp), 0.25]] }; },
   // ...ended up as the museum's curator.: Fay older, in his suit, in the museum's yard with a painted pot, the museum's front door
   // whole behind him on the left. (round-4 group 14, review 3 fault 17: no hands on the pot, it floated on his chest under the
-  // caption; the door was cut by the left edge) he stands south of the porch, the camera further back from the south-south-west
-  // with a slow push-in (no orbit, so the door does not slide out of the frame), the door with its frame whole at ~6-41 % across,
-  // Fay right of it (brim inside ~43-79 %), the pot held at the waist with both hands on its belly's sides (pot bottom ~56 %,
+  // caption; the door was cut by the left edge) he stands 6 m out in the yard, a metre south of the door's line, the camera further
+  // back from the south-west (az 239, so the yard sign stays off the left edge) with a slow push-in (no orbit, so the door does not
+  // slide out of the frame), the door with its frame whole at ~5-42 % across,
+  // Fay right of it (brim inside ~46-80 %), the pot held at the waist with both hands on its belly's sides (pot bottom ~56 %,
   // above the caption band), and the yard below his feet planted like the sign's (agaves, a fieldstone curb), not bare sand
   fay: (s, f) => { const q = TU("foP", [-6, -1]), p = gL(MUS.x - 5 + q[0], MUS.z + q[1]), o = TU("fo", [239, 8, 7.2, 44, 1.15, -0.4, 0.4]), sh = (c: Shot): Shot => { const a = axes(p, c); return { ...c, look: add(c.look, a.rx * o[5], 0, a.rz * o[5]) }; };
     const c0 = sh(orb(p, o[0], o[1], o[2], o[3], o[4])), c = mv(s, f, c0, sh(orb(p, o[0] + 1, o[1], o[2] - o[6], o[3], o[4]))), pt = holdPot("fayOld", p, c, 1.0, 0.25);
