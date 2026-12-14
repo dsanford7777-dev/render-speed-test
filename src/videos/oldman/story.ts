@@ -573,9 +573,14 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "summer", dof: 0.0, focus: FC, face: "gone", cam, subjects: [["the steel profile", pl, 0.1]] }; },
   // Would you have kept gluing him on?: the visitor on the plaza, right of centre and well back, the lake and the mountain
   // behind; the mascot's spot on the left kept clear for the end card (he walks in there and smacks the button)
-  end: (s, f) => { const V = gp(-1.35, PLAZA.rowZ - 1.2);
+  // (contact review 3, fault 27: at 6.2 m and 1.25 m off the axis he stood at 82-99 % across, his brim on the right edge
+  // in the Like/Share column) now 5.5 m out and 0.28 m right of the axis: his hat brim ends left of 84 %, his face below
+  // the card and above the 61 % caption line; a granite boulder, a shrub and a small rock at the plaza's edge fill the bottom fifth
+  end: (s, f) => { const V = gp(-0.38, PLAZA.rowZ - 1.9);
     const cam = move({ pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.4], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, { pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.15], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10] }, f, s.a, s.b);
+    const c0: Cam = { pos: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ - 7.4], look: [-0.1, PLAZA.y + 1.55, PLAZA.rowZ + 10], fov: 48, roll: 0 };
     return { light: "summer", dof: 0.03, focus: head(V), face: "gone", cam: { ...cam, fov: 48 }, people: [P("visitor", V, "smile", 0.3, { heading: yawTo(V, cam.pos) })],
+      fg: [fgAt(c0, "rock", 4.3, -0.35, 0.5, 0.75), fgAt(c0, "shrub", 4.8, -0.95, 0, 1.0), fgAt(c0, "rock", 4.4, 0.55, 1.9, 0.45)],
       subjects: [["the visitor", head(V), 0.25]] }; },
 };
 
