@@ -84,27 +84,6 @@
     "comment": "With nobody watching, would you have done it?"
   },
   {
-    "channel": "ai",
-    "videoId": "0lSlWm1hl9o",
-    "release": "Crossing-20261211-0613",
-    "publishAt": "2026-12-25T16:00:00Z",
-    "comment": "Would you have crossed?\n\nThis episode is brought to you by Axon Learning Co: https://axonlearningco.com/?ref=yt"
-  },
-  {
-    "channel": "ai",
-    "videoId": "bxm1XoQatjw",
-    "release": "CrossGrok-20261211-0603",
-    "publishAt": "2026-12-25T22:00:00Z",
-    "comment": "Which Grok would you follow?"
-  },
-  {
-    "channel": "ai",
-    "videoId": "nvQtzJOAqsI",
-    "release": "CrossClaude-20261211-0602",
-    "publishAt": "2026-12-26T01:00:00Z",
-    "comment": "Would you have crossed?"
-  },
-  {
     "channel": "shorts",
     "videoId": "kKf5ORQreaM",
     "release": "LakeMead-20261211-1228",
@@ -159,5 +138,26 @@
     "release": "Fdny-20261212-2240-patch",
     "publishAt": "2026-12-16T16:00:00Z",
     "comment": "Did you think the fire department came first?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "qDC09M7c4xU",
+    "release": "Crossing-20261213-0933",
+    "publishAt": "2026-12-25T16:00:00Z",
+    "comment": "Would you have crossed?\n\nThis episode is brought to you by Axon Learning Co: https://axonlearningco.com/?ref=yt"
+  },
+  {
+    "channel": "ai",
+    "videoId": "-9QDxcOCIBA",
+    "release": "CrossGrok-20261213-0915",
+    "publishAt": "2026-12-25T22:00:00Z",
+    "comment": "Which Grok would you follow?"
+  },
+  {
+    "channel": "ai",
+    "videoId": "tL1M04wqLbA",
+    "release": "CrossClaude-20261213-0914",
+    "publishAt": "2026-12-26T01:00:00Z",
+    "comment": "Would you have crossed?"
   }
 ]

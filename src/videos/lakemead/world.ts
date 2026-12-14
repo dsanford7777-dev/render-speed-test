@@ -13,9 +13,13 @@ import { Pool, Actor, Fx } from "../bridge/cast";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
 import { V3, FPS, SET, SUN_DAY, lakeY, bedY, WATER_1948, WATER_NOW, WRECK_AXIS, CAB } from "./place";
 import { rockGeo } from "../bridge/scenery";
-import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet } from "./lsets";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { buildLake, buildDeep, buildCollar, FOUNDS, LakeSet, DeepSet, RING_U, triplanar } from "./lsets";
 import { B29, LooseEngine, hullAt, musselTex } from "./b29";
 import type { St3, Person3 } from "./story";
+/** (Lake Mead fix 13) a soft round contact shadow for the foreground boulders */
+const ctexFore = () => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.45, "rgba(255,255,255,0.75)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); };
 import { ITEMS, CAPTION_MUTE } from "./story";
 import { words } from "./timeline";
 type Light = St3["light"];
@@ -89,7 +93,7 @@ export class LmWorld {
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private lake: LakeSet; private deep: DeepSet;
-  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private collar: THREE.Mesh; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private glow!: THREE.Sprite; private foreBare!: THREE.Material; private foreCrust!: THREE.Material; private foreDeep!: THREE.Material; private foreLake!: THREE.Material;
+  private plane = new B29(); private wreck = new B29(); private mirror = new B29(); private mirU = { uMir: { value: new THREE.Vector4(0, 0.3, 0, 1) }, uMirOn: { value: 0 } }; private collar: THREE.Mesh; private shade!: THREE.Group; private loose: LooseEngine[] = []; private fore: THREE.Mesh[] = []; private glow!: THREE.Sprite; private foreBare!: THREE.Material; private foreCrust!: THREE.Material; private foreDeep!: THREE.Material; private foreLake!: THREE.Material;
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private ray = new THREE.Raycaster();
@@ -107,9 +111,30 @@ export class LmWorld {
     this.collar = buildCollar(); this.plane.body.add(this.collar);
     // the plane's mirror image in glassy water ("smooth as glass", Lake Mead review 3): a dim, blue-tinted copy flipped under the
     // surface, drawn over the water (the water is opaque) after everything else, never inked
-    { const mm = new THREE.MeshBasicMaterial({ color: "#6f8a9c", transparent: true, opacity: 0.42, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: true });
-      this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { m.material = (m.material as THREE.Material).transparent ? new THREE.MeshBasicMaterial({ visible: false }) : mm; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
+    // (Lake Mead review 12: a pale see-through copy drawn over everything showed every part at once, wings through the body, as an
+    // X of ghost glass bars) now solid: each part in its own colours, darker and bluer, the near parts hiding the far ones; its
+    // depth is moved up onto the water's surface along the line of sight (same place on screen), so the water no longer hides it
+    // but the plane itself, standing above the water, still does
+    { const own = new Map<THREE.Material, THREE.Material>(), hide = new THREE.MeshBasicMaterial({ visible: false }), U_M = this.mirU;
+      const mk = (src: THREE.Material) => { const a = src as THREE.MeshLambertMaterial; const m = new THREE.MeshLambertMaterial({ emissive: "#1c2a34", color: a.color ? a.color.clone() : new THREE.Color("#9aa0a8"), vertexColors: !!a.vertexColors, map: (a as unknown as { _tri?: boolean })._tri ? null : a.map ?? null, side: THREE.DoubleSide, fog: true });
+        m.onBeforeCompile = (sh) => { sh.uniforms.uMir = U_M.uMir; sh.uniforms.uMirOn = U_M.uMirOn;
+          sh.vertexShader = "uniform vec4 uMir; uniform float uMirOn;\n" + sh.vertexShader.replace("#include <project_vertex>", `vec4 mvPosition = vec4(transformed, 1.0); vec4 mwp = modelMatrix * mvPosition;
+  float hY = uMir.x + 0.02 + uMir.y * clamp((uMir.w - distance(mwp.xyz, cameraPosition)) / max(uMir.w - uMir.z, 1.0), 0.0, 1.0);
+  if (uMirOn > 0.5 && mwp.y < hY && cameraPosition.y > hY + 0.01) mwp.xyz = cameraPosition + (mwp.xyz - cameraPosition) * ((cameraPosition.y - hY) / (cameraPosition.y - mwp.y));
+  mvPosition = viewMatrix * mwp; gl_Position = projectionMatrix * mvPosition;`);
+          sh.fragmentShader = sh.fragmentShader.replace("#include <fog_fragment>", "gl_FragColor.rgb = mix(gl_FragColor.rgb * 0.62, vec3(0.18, 0.32, 0.44), 0.4);\n#include <fog_fragment>"); };
+        m.customProgramCacheKey = () => "lmMirror1"; return m; };
+      this.mirror.g.traverse((o) => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (m.isMesh) { const src = m.material as THREE.Material; m.material = src.transparent ? hide : own.get(src) ?? own.set(src, mk(src)).get(src)!; m.userData.own = m.material; m.renderOrder = 5; m.castShadow = m.receiveShadow = false; } });
       this.mirror.g.visible = false; this.lake.group.add(this.mirror.g); }
+    // (Lake Mead fix 12: the mirror image still read as a see-through ghost of a second plane under glass) the plane's shadow on
+    // the water instead: one soft dark blur of its shape (body, wings, tailplane), no edges, never a second plane
+    { const N = 128, d = new Uint8Array(N * N * 4), sm = (e: number) => { const k = Math.max(0, Math.min(1, (1.6 - e) / 1.3)); return k * k * (3 - 2 * k); };
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = -22 + 36 * i / (N - 1), z = -25 + 50 * j / (N - 1);
+        const a = Math.max(sm(((x + 3.5) / 15.5) ** 2 + (z / 2.4) ** 2), 0.9 * sm(((x + 0.3) / 3.6) ** 2 + (z / 21.5) ** 2), 0.75 * sm(((x + 17) / 2.2) ** 2 + (z / 6.2) ** 2));
+        d.set([255, 255, 255, Math.round(255 * a)], (j * N + i) * 4); }
+      const tx = new THREE.DataTexture(d, N, N); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(36, 50).rotateX(-Math.PI / 2).translate(-4, 0, 0), new THREE.MeshBasicMaterial({ color: "#0b2230", map: tx, transparent: true, depthWrite: false, fog: true }));
+      m.layers.set(NOINK); m.renderOrder = 4; m.castShadow = m.receiveShadow = false; this.shade = new THREE.Group(); this.shade.add(m); this.shade.visible = false; this.lake.group.add(this.shade); }
     for (let i = 0; i < 3; i++) { const e = new LooseEngine(); e.g.visible = false; this.lake.group.add(e.g); this.loose.push(e); }
     // the sun's glare blazing off the water ahead of the nose (Lake Mead fix 10: "with the glare, they couldn't tell where the water
     // was" showed clear sky and a sharp shore through the glazing): a big soft white bloom, drawn after the cabin's frame
@@ -126,7 +151,20 @@ export class LmWorld {
     this.deep.group.add(this.wreck.g);
     // foreground rocks (Lake Mead fix 6, dead ground): a low mound of stones near the lens, placed per shot (st.fore)
     { const fm = new THREE.MeshLambertMaterial({ color: "#d8c8a8", emissive: "#3a3226", map: musselTex() }); this.foreBare = new THREE.MeshLambertMaterial({ color: "#b0a488", emissive: "#2e2a20", flatShading: true }); /* (Lake Mead fix 9: smooth pale unlinked stones drew as flat see-through green blotches in the deep) faceted, darker, inked like the bed's small stones */ this.foreCrust = fm; this.foreLake = new THREE.MeshLambertMaterial({ color: "#d8bc98", emissive: "#5a4430", flatShading: true }); /* (Lake Mead fix 10: the end card's stones drew near-black on the sand) */ this.foreDeep = new THREE.MeshLambertMaterial({ color: "#d4c8aa", emissive: "#5a5242", map: musselTex() }); /* (Lake Mead fix 10: the deep's inked stones still read as flat see-through green discs) textured like the shallows' stones, darker, no ink */
-      for (let i = 0; i < 10; i++) { const g = rockGeo(1, 7100 + i * 13, 1, 0.55).toNonIndexed(); g.deleteAttribute("normal"); const g2 = new THREE.IcosahedronGeometry(1, 3); { const pa = g2.attributes.position as THREE.BufferAttribute; for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), n = 0.82 + 0.18 * Math.sin(x * 3.1 + i) * Math.sin(z * 2.7 + 2 * i) + 0.1 * Math.sin(y * 4 + i); pa.setXYZ(k, x * n * (1 + 0.25 * Math.sin(i)), y * n * 0.6, z * n); } g2.computeVertexNormals(); } void g; const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true; R.add(m); this.fore.push(m); } }
+      // (Lake Mead fix 13: squashed smooth stones under a flat glow read as hard flat brown blobs, mud patches or cow pats) round,
+      // standing boulders: taller, lumpy with shell clusters, the crust mapped in world space at shell size, dark round their
+      // sides and under them, pale silt on their tops, a soft dark contact shadow on the silt
+      { const sh = ctexFore(), fd = this.foreDeep as THREE.MeshLambertMaterial; triplanar(fm, 3.5, "lmForeCrustTp"); triplanar(fd, 3.5, "lmForeDeepTp"); fm.emissive.set("#1c1812"); fd.emissive.set("#26221a"); fm.color.set("#f4d8b0"); fd.color.set("#f4d8b0");
+        for (const [mm, key] of [[fm, "lmForeCrust13"], [fd, "lmForeDeep13"]] as [THREE.MeshLambertMaterial, string][]) { const prev = mm.onBeforeCompile;
+          mm.onBeforeCompile = (sh2, r) => { prev.call(mm, sh2, r); sh2.fragmentShader = sh2.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+  vec3 fNw = normalize(normal) * mat3(viewMatrix); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.44, 0.33, 0.21), 0.3 * smoothstep(0.75, 0.97, fNw.y));`)
+            .replace("#include <opaque_fragment>", `{ float fac = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+  outgoingLight *= mix(0.3, 1.0, smoothstep(0.04, 0.6, fac)) * mix(0.45, 1.1, smoothstep(-0.5, 0.75, fNw.y)); }
+#include <opaque_fragment>`); }; mm.customProgramCacheKey = () => key; }
+      for (let i = 0; i < 10; i++) { const g0 = new THREE.IcosahedronGeometry(1, 4); g0.deleteAttribute("uv"); g0.deleteAttribute("normal"); const g2 = mergeVertices(g0); { const pa = g2.attributes.position as THREE.BufferAttribute, q = new THREE.Vector3(); for (let k = 0; k < pa.count; k++) { q.fromBufferAttribute(pa, k).normalize(); const { x, y, z } = q, n = 0.84 + 0.12 * Math.sin(x * 2.6 + i) * Math.sin(z * 2.3 + 2 * i) + 0.06 * Math.sin(y * 3.4 + i) + 0.03 * Math.sin(x * 11 + i) * Math.sin(y * 13) * Math.sin(z * 12 + i); pa.setXYZ(k, x * n * (1 + 0.15 * Math.sin(i)), y * n * 0.82, z * n); } g2.computeVertexNormals(); }
+        const m = new THREE.Mesh(g2, fm); m.layers.set(NOINK); m.visible = false; m.castShadow = m.receiveShadow = true;
+        const cs = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#000000", map: sh, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); cs.position.y = 0.33; /* above the bed's rise under it: a plane sunk into the slope drew hard wedges */ cs.layers.set(NOINK); cs.renderOrder = 1; m.add(cs);
+        R.add(m); this.fore.push(m); } } }
   }
 
   /** the splash collar (Lake Mead recheck 5): its loop round the hull's waterline in the body's own frame, from the tail's
@@ -190,17 +228,19 @@ export class LmWorld {
     if (set === "lake") {
       K.skies.day.visible = light !== "late"; K.skies.late.visible = light === "late";
       const lvl = st.level ?? (light === "today" ? WATER_NOW : WATER_1948), U = K.water.U;
-      K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
+      RING_U.uRingTan.value = st.ringTan ?? 0; K.waterMesh.position.y = lvl; U.uLevel.value = lvl; U.uTime.value = t; U.uSun.value.copy(sunDir); U.uRip.value = st.rip ?? 1; U.uGlare.value = st.glare ?? 1;
       const wk = st.wake; U.uWakeP.value.set(wk ? wk.w : 4, wk ? wk.s : 0, wk?.fresh ?? 0, 0); if (wk) U.uWake.value.set(wk.a[0], wk.a[1], wk.b[0], wk.b[1]);
       const hl = st.hull; U.uHullP.value.set(hl ? hl.r : 1.5, hl ? hl.s : 0, 0, 0); if (hl) U.uHull.value.set(hl.a[0], hl.a[1], hl.b[0], hl.b[1]);
       if (st.glareSun) U.uSun.value.set(...st.glareSun).normalize();
       U.uGhost.value.set(st.ghost ? st.ghost[0] : 0, st.ghost ? st.ghost[1] : 0, st.ghost ? st.ghost[2] : 0, 0);
       for (let k = 0; k < 3; k++) { const sp = st.splash?.[k]; (U.uSpl.value as THREE.Vector4[])[k].set(sp ? sp[0] : 0, sp ? sp[1] : 0, sp ? sp[2] : 1, sp ? sp[3] : 0); }
-      U.uBank.value = st.bank ?? 1; (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+      U.uBank.value = st.bank ?? 1; if (K.rockMirror) K.rockMirror.visible = (st.bank ?? 1) > 0 && Math.abs(lvl) < 0.5; /* (Lake Mead fix 11) the outcrops' mirror image, on the 1948 water only */ (U.uVP.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       const rg = st.ring; U.uRing.value.set(rg ? rg.c[0] : 0, rg ? rg.c[1] : 0, rg ? rg.r : 1, rg ? rg.s : 0);
       // the plane, the engines torn off, the spray
       this.plane.g.visible = !!st.plane; if (st.plane) this.plane.pose(st.plane, t);
+      this.shade.visible = !!st.plane && (st.shade ?? 0) > 0; if (st.plane && this.shade.visible) { this.shade.position.set(st.plane.p[0], lvl + 0.04, st.plane.p[2]); this.shade.rotation.set(0, st.plane.yaw, 0); ((this.shade.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = st.shade!; } // (Lake Mead fix 12)
       this.mirror.g.visible = !!st.plane && !!st.mirror; if (st.plane && st.mirror) { const mg = this.mirror.g; this.mirror.pose(st.plane, t);
+        { const dP = cam.position.distanceTo(V(...st.plane.p)); this.mirU.uMir.value.set(lvl, 0.3, dP - 30, dP + 30); this.mirU.uMirOn.value = st.mirror === 1 ? 1 : 0; } // near parts lifted a little higher, so they win over the far ones
         if (st.mirror === 2) {
           // (Lake Mead recheck 5: the mirror image showed a different plane, wing spread, far below the waterline) the plane as
           // drawn, turned over on screen: reflected about the plane through the camera that holds the camera's right axis and
@@ -224,12 +264,13 @@ export class LmWorld {
       // the altimeter: hundreds on the long hand, thousands on the short
       const ft = st.alt ?? 400; K.alt.hand.rotation.set(0, Math.PI, -((ft % 1000) / 1000) * Math.PI * 2); K.alt.small.rotation.set(0, Math.PI, -(ft / 10000) * Math.PI * 2);
       K.cabin.visible = !!st.cabin; K.cabShell.scale.x = st.cabinWide ?? 1; K.cabin.position.set(...(st.cabinAt ? [SET.lake[0] + st.cabinAt[0], st.cabinAt[1], st.cabinAt[2]] as V3 : [SET.lake[0] + CAB[0], CAB[1], CAB[2]] as V3)); K.console.visible = !!st.cabinWide && !st.noConsole; K.cabin.traverse((o) => { if (o.name === "bulkhead" || o.name === "seatback" || o.name === "navbox") o.visible = !st.noConsole; }); K.stool.visible = false; /* (Lake Mead fix 7) noConsole: the glare's over-the-shoulder camera stands behind the bulkhead and the seat backs */ // a dark block in the pilots' foreground otherwise
+      K.cabin.traverse((o) => { if (o.name === "panel") o.visible = !st.noPanel; }); // (Lake Mead fix 11)
     }
     this.fore.forEach((m, i) => { const r = st.fore?.[i]; m.visible = !!r; m.material = st.wreck?.skin === "mussel" ? this.foreCrust : st.wreck ? this.foreDeep : set === "lake" ? this.foreLake : this.foreBare; m.layers.set(st.wreck ? NOINK : 0); if (r) { const [x, z, sc] = r, gy = set === "deep" ? bedY(x - SET.deep[0], z) : lakeY(x - SET.lake[0], z); m.position.set(x, gy - sc * 0.22, z); m.scale.setScalar(sc); m.rotation.set(0, i * 1.7, 0); } });
     if (set === "deep") {
       Dd.surface.visible = light === "shallow"; Dd.surfU.uTime.value = t; Dd.surfU.uFog.value.copy(this.bg); // fades into exactly the background (Lake Mead review 3: a hard line across the water above)
       const w = st.wreck ?? { skin: "mussel" as const, finDown: true };
-      this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown }, t);
+      this.wreck.pose({ p: [SET.deep[0], bedY(0, 0) + WRECK_AXIS, 0], yaw: -Math.PI / 2 + 0.06, pitch: -0.025, roll: 0.03, prop: 0, skin: w.skin, engines: [false, false, true, false], finDown: w.finDown, macro: w.macro }, t);
     }
     // ---- cast ----
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
