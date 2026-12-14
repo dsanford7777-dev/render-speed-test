@@ -11,7 +11,7 @@ import { NOINK } from "../bridge/ink";
 import { mergeFacets, pineGeo } from "../bridge/scenery";
 import { SET, TOWN_P, TODAY_P, pitY, DT, VIEW, ROOM, DESK, BOARD, Plateau, V3, BENCH, PIT_DEEP } from "./place";
 import { rep, skyTex, SkyKind, rowFrontTex } from "./cpaint";
-import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex, roomInTex } from "./hpaint";
+import { clapTex, hotelTex, cutTex, treadTex, mapTex, boardTex, roomInTex, barkTex } from "./hpaint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -239,7 +239,7 @@ const logEnd = (rb: Batch, sx: number, x: number, y: number, z: number, r: numbe
   const e = new THREE.CircleGeometry(r * 0.96, 16); e.userData.m = end; put(e, 0);
   const b = new THREE.RingGeometry(r * 0.84, r * 1.0, 16); b.userData.m = bark; put(b, 0.004);
   for (const k of [0.52, 0.22]) { const g = new THREE.RingGeometry(r * k, r * (k + 0.07), 16); g.userData.m = ring; put(g, 0.004); } };
-export const cribbing = (W: number, L: number, nLogs = 6) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
+export const cribbing = (W: number, L: number, nLogs = 6) => { const g = new THREE.Group(), rb = new Batch(), wood = lam("hbBeam", () => ({ color: "#7a5a3a" })), log = lam("hbLogBk", () => ({ map: barkTex(), color: "#ffffff" })), end = M("hbLogEnd", "#c8a878");
   const r = 0.2;
   // the rollers reach just past the house's walls (W * 0.86 long), their pale sawn ends showing
   const LL = W * 0.86;
