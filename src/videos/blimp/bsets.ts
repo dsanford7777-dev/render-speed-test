@@ -8,7 +8,7 @@ import { mergeFacets, bushGeo } from "../bridge/scenery";
 import { shadowAll, sheet } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { radioTex } from "./bmodel";
-import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT } from "./place";
+import { SET, coastY, coastGLSL, islandY, islandGLSL, ISLAND_Y, MAST, MAST_H, HOUSE_Z, streetY, ROOM, HALL, sstep, shoreZ, bluffZ, MU_LIFT, MU_BENCH } from "./place";
 
 const rr = (k: number) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const noInk = <O extends THREE.Object3D>(o: O) => { o.traverse((c) => c.layers.set(NOINK)); return o; };
@@ -343,12 +343,15 @@ export function buildSets(): Sets {
     R.add(new THREE.Mesh(boxGeo(V(-w / 2, h, -d / 2), V(w / 2, h + 0.1, d / 2), 0, true), wu));
     const wall = (a: THREE.Vector3, b: THREE.Vector3) => { R.add(new THREE.Mesh(boxGeo(a, V(b.x, 1.1, b.z)), wl)); R.add(new THREE.Mesh(boxGeo(V(a.x, 1.1, a.z), b), wu)); };
     // the back wall with a window onto the bay; the side walls; a front wall behind the camera (the fourth wall)
-    wall(V(-w / 2, 0, -d / 2 - 0.1), V(-0.9, h, -d / 2)); wall(V(0.9, 0, -d / 2 - 0.1), V(w / 2, h, -d / 2));
-    R.add(new THREE.Mesh(boxGeo(V(-0.9, 0, -d / 2 - 0.1), V(0.9, 1.0, -d / 2)), wl)); R.add(new THREE.Mesh(boxGeo(V(-0.9, 2.3, -d / 2 - 0.1), V(0.9, h, -d / 2)), wu));
+    // (round 4 group 12) the window is narrower (1.3 m, was 1.8), so the back wall beside it shows the Navy's crest on one side
+    // and the flag on the other in the conjecture shot (Contact review 3, R1-29: nothing in the room said Navy office)
+    const WX = 0.65;
+    wall(V(-w / 2, 0, -d / 2 - 0.1), V(-WX, h, -d / 2)); wall(V(WX, 0, -d / 2 - 0.1), V(w / 2, h, -d / 2));
+    R.add(new THREE.Mesh(boxGeo(V(-WX, 0, -d / 2 - 0.1), V(WX, 1.0, -d / 2)), wl)); R.add(new THREE.Mesh(boxGeo(V(-WX, 2.3, -d / 2 - 0.1), V(WX, h, -d / 2)), wu));
     wall(V(-w / 2 - 0.1, 0, -d / 2), V(-w / 2, h, d / 2)); wall(V(w / 2, 0, -d / 2), V(w / 2 + 0.1, h, d / 2)); wall(V(-w / 2, 0, d / 2), V(w / 2, h, d / 2 + 0.1));
-    const view = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.3), new THREE.MeshBasicMaterial({ map: ctex("blRmView", 512, 384, (g) => { const gr = g.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, "#8ab0d8"); gr.addColorStop(0.55, "#dce6ea"); gr.addColorStop(0.56, "#6a8aa0"); gr.addColorStop(1, "#4a6a80"); g.fillStyle = gr; g.fillRect(0, 0, 512, 384); g.fillStyle = "#7a7a8a"; g.beginPath(); g.moveTo(0, 215); for (let x = 0; x <= 512; x += 16) g.lineTo(x, 200 - 18 * Math.sin(x * 0.02) - 8 * Math.sin(x * 0.07)); g.lineTo(512, 215); g.fill(); }) }));
+    const view = new THREE.Mesh(new THREE.PlaneGeometry(2 * WX, 1.3), new THREE.MeshBasicMaterial({ map: ctex("blRmView", 512, 384, (g) => { const gr = g.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, "#8ab0d8"); gr.addColorStop(0.55, "#dce6ea"); gr.addColorStop(0.56, "#6a8aa0"); gr.addColorStop(1, "#4a6a80"); g.fillStyle = gr; g.fillRect(0, 0, 512, 384); g.fillStyle = "#7a7a8a"; g.beginPath(); g.moveTo(0, 215); for (let x = 0; x <= 512; x += 16) g.lineTo(x, 200 - 18 * Math.sin(x * 0.02) - 8 * Math.sin(x * 0.07)); g.lineTo(512, 215); g.fill(); }) }));
     view.position.set(0, 1.65, -d / 2 - 0.12); R.add(view); roomDress.window = view;
-    { const fm = lam("blWinF", () => ({ color: "#f4f0e8" })); for (const x of [-0.92, 0, 0.92]) R.add(new THREE.Mesh(boxGeo(V(x - 0.04, 1.0, -d / 2 - 0.08), V(x + 0.04, 2.3, -d / 2 + 0.02)), fm)); for (const y of [1.0, 1.65, 2.3]) R.add(new THREE.Mesh(boxGeo(V(-0.95, y - 0.04, -d / 2 - 0.08), V(0.95, y + 0.04, -d / 2 + 0.02)), fm)); }
+    { const fm = lam("blWinF", () => ({ color: "#f4f0e8" })); for (const x of [-WX - 0.02, 0, WX + 0.02]) R.add(new THREE.Mesh(boxGeo(V(x - 0.04, 1.0, -d / 2 - 0.08), V(x + 0.04, 2.3, -d / 2 + 0.02)), fm)); for (const y of [1.0, 1.65, 2.3]) R.add(new THREE.Mesh(boxGeo(V(-WX - 0.05, y - 0.04, -d / 2 - 0.08), V(WX + 0.05, y + 0.04, -d / 2 + 0.02)), fm)); }
     // the desk under the window, a chair, a filing cabinet, a ceiling lamp
     R.add(new THREE.Mesh(boxGeo(V(-1.1, 0.74, -d / 2 + 0.3), V(1.1, 0.8, -d / 2 + 1.2)), wd));
     for (const [x, z] of [[-1.0, -d / 2 + 0.4], [1.0, -d / 2 + 0.4], [-1.0, -d / 2 + 1.1], [1.0, -d / 2 + 1.1]]) R.add(new THREE.Mesh(boxGeo(V(x - 0.05, 0, z - 0.05), V(x + 0.05, 0.74, z + 0.05)), wd));
@@ -364,10 +367,22 @@ export function buildSets(): Sets {
     // it reads as a Navy office: the national flag on its pole in the corner, a framed picture of a Navy blimp on the wall
     { const flagT = ctex("blFlag48", 512, 320, (g) => { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f2ec" : "#b8282e"; g.fillRect(0, (k * 320) / 13, 512, 320 / 13 + 1); }
         g.fillStyle = "#26386a"; g.fillRect(0, 0, 220, (7 * 320) / 13); g.fillStyle = "#f4f2ec"; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { g.beginPath(); g.arc(16 + c * 27, 14 + r * 26, 5, 0, 7); g.fill(); } });
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.5, 10), lam("blPole", () => ({ color: "#8a6a3a" }))); pole.position.set(-w / 2 + 0.6, 1.25, -d / 2 + 0.5); R.add(pole);
-      const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), lam("blBrass", () => ({ color: "#c8a040" }))); fin.position.set(-w / 2 + 0.6, 2.53, -d / 2 + 0.5); R.add(fin);
+      // (round 4 group 12) the flag stands just left of the window (it was in the far corner, out of every shot) and its cloth
+      // flies toward the window, the stars at the pole
+      const FX = -WX - 0.6, FZ = -d / 2 + 0.3;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 2.5, 10), lam("blPole", () => ({ color: "#8a6a3a" }))); pole.position.set(FX, 1.25, FZ); R.add(pole);
+      const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), lam("blBrass", () => ({ color: "#c8a040" }))); fin.position.set(FX, 2.53, FZ); R.add(fin);
+      const fbase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.06, 14), lam("blBrass", () => ({ color: "#c8a040" }))); fbase.position.set(FX, 0.03, FZ); R.add(fbase);
       const fg = new THREE.PlaneGeometry(1.1, 0.7, 12, 1); const fp = fg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < fp.count; i++) { const x = fp.getX(i); fp.setZ(i, 0.06 * Math.sin((x + 0.55) * 6)); fp.setY(i, fp.getY(i) - 0.25 * (x + 0.55) * (x + 0.55)); } fg.computeVertexNormals();
-      const flag = new THREE.Mesh(fg, lam("blFlagM", () => ({ map: flagT, side: THREE.DoubleSide }))); flag.position.set(-w / 2 + 0.6 + 0.57, 2.05, -d / 2 + 0.5); flag.rotation.y = 0.5; R.add(flag);
+      const flag = new THREE.Mesh(fg, lam("blFlagM", () => ({ map: flagT, side: THREE.DoubleSide }))); flag.rotation.y = -0.75; flag.position.set(FX + 0.57 * Math.cos(0.75), 2.05, FZ + 0.57 * Math.sin(0.75)); R.add(flag);
+      // the Navy's crest on the wall right of the window: a navy-blue disc in a gold ring with a gold fouled anchor (no words)
+      { const crT = ctex("blNavyCrest", 256, 256, (g) => { g.fillStyle = "#c8a040"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.fillStyle = "#1e2e5a"; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.fill();
+          g.strokeStyle = "#e0b848"; g.fillStyle = "#e0b848"; g.lineCap = "round"; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 58); g.lineTo(128, 196); g.stroke();
+          g.beginPath(); g.moveTo(92, 84); g.lineTo(164, 84); g.stroke(); g.lineWidth = 10; g.beginPath(); g.arc(128, 48, 13, 0, 7); g.stroke();
+          g.lineWidth = 14; g.beginPath(); g.arc(128, 142, 58, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
+          for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(128 + sx * 41, 183); g.lineTo(128 + sx * 66, 170); g.lineTo(128 + sx * 52, 198); g.closePath(); g.fill(); }
+          g.strokeStyle = "#f2eee4"; g.lineWidth = 4; g.beginPath(); g.moveTo(100, 70); g.bezierCurveTo(150, 100, 90, 130, 150, 160); g.stroke(); });
+        const crest = new THREE.Mesh(new THREE.CircleGeometry(0.3, 40), lam("blCrest", () => ({ map: crT }))); crest.position.set(WX + 0.42, 1.85, -d / 2 + 0.01); R.add(crest); }
       const picT = ctex("blPicBlimp", 512, 360, (g) => { g.fillStyle = "#d8dee4"; g.fillRect(0, 0, 512, 360); g.fillStyle = "#8a96a4"; g.fillRect(0, 250, 512, 110);
         g.fillStyle = "#c4c8cc"; g.strokeStyle = "#1a1c20"; g.lineWidth = 8; g.beginPath(); g.ellipse(250, 140, 180, 62, 0, 0, 7); g.fill(); g.stroke();
         g.beginPath(); g.moveTo(90, 140); g.lineTo(52, 92); g.lineTo(110, 112); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(90, 140); g.lineTo(52, 188); g.lineTo(110, 168); g.closePath(); g.fill(); g.stroke();
@@ -376,8 +391,14 @@ export function buildSets(): Sets {
       const pf = new THREE.Mesh(boxGeo(V(-0.04, -0.36, -0.5), V(0.0, 0.36, 0.5)), lam("blPicF", () => ({ color: "#3a2a1a" }))); pf.position.set(w / 2 - 0.0, 1.75, -0.6); R.add(pf);
       const pic2 = pic.clone(); pic2.position.set(-w / 2 + 0.02, 1.75, 0.4); pic2.rotation.y = Math.PI / 2; R.add(pic2);
       const pf2 = pf.clone(); pf2.position.set(-w / 2 + 0.04, 1.75, 0.4); R.add(pf2); }
-    const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), lam("blLampS", () => ({ color: "#2e4a3a", side: THREE.DoubleSide }))); lampS.position.set(0, h - 0.55, 0); R.add(lampS);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.6, 2) })); bulb.position.set(0, h - 0.6, 0); R.add(bulb);
+    // (round 4 group 12) the ceiling lamp's shade hangs nearer the front wall, behind the conjecture shot's lens (it showed cut
+    // by the top edge once that shot was widened); its light stays over the middle of the room
+    const LZ = d / 2 - 0.2;
+    // a navy-blue rug with a gold border on the floor, so the bottom fifth of the office shots is not bare boards
+    { const rugT = ctex("blRug", 256, 256, (g) => { g.fillStyle = "#26355e"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "#c8a040"; g.lineWidth = 10; g.strokeRect(14, 14, 228, 228); g.lineWidth = 3; g.strokeRect(30, 30, 196, 196); });
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.0), lam("blRugM", () => ({ map: rugT }))); rug.rotation.x = -Math.PI / 2; rug.position.set(0.15, 0.005, 0.1); R.add(rug); }
+    const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), lam("blLampS", () => ({ color: "#2e4a3a", side: THREE.DoubleSide }))); lampS.position.set(0, h - 0.55, LZ); R.add(lampS);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.6, 2) })); bulb.position.set(0, h - 0.6, LZ); R.add(bulb);
     const pl = new THREE.PointLight("#ffe8c8", 4, 12, 1.4); pl.position.set(0, h - 0.7, 0.3); R.add(pl);
     R.position.set(ox, 0, 0); shadowAll(R); noInk(R); room.add(R); }
   // ---------------- the museum hall ----------------
@@ -402,6 +423,13 @@ export function buildSets(): Sets {
     // the placard on its post at the front of the rail (no words to read: the pill names the place)
     { const pst = new THREE.Mesh(boxGeo(V(-0.04, 0, -0.04), V(0.04, 1.0, 0.04)), dark); pst.position.set(3.2, 0, 3.6); R.add(pst);
       const pl = new THREE.Mesh(boxGeo(V(-0.4, 0, -0.03), V(0.4, 0.5, 0.03)), dark); pl.position.set(3.2, 1.0, 3.6); pl.rotation.x = -0.5; R.add(pl); }
+    // (round 4 group 12) a visitors' bench off the car's bow quarter, near the lens of museum A, so the hall's floor in the
+    // bottom fifth is not bare (Contact review 3, R1-31): dark wooden slats on two black steel legs
+    { const B = new THREE.Group(), wood = lam("blBenchW", () => ({ color: "#6a4a32" })), stl = lam("blBenchS", () => ({ color: "#26282c" }));
+      for (let k = 0; k < 4; k++) B.add(new THREE.Mesh(boxGeo(V(-1.1, 0.42, -0.24 + k * 0.125), V(1.1, 0.47, -0.15 + k * 0.125)), wood));
+      for (const x of [-0.85, 0.85]) { B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, -0.22), V(x + 0.04, 0.42, -0.16)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0, 0.16), V(x + 0.04, 0.42, 0.22)), stl));
+        B.add(new THREE.Mesh(boxGeo(V(x - 0.04, 0.36, -0.24), V(x + 0.04, 0.42, 0.24)), stl)); B.add(new THREE.Mesh(boxGeo(V(x - 0.05, 0, -0.26), V(x + 0.05, 0.03, 0.26)), stl)); }
+      B.position.set(MU_BENCH[0], 0, MU_BENCH[1]); B.rotation.y = MU_BENCH[2]; R.add(B); }
     // it reads as a museum: tall navy banners with a gold stripe down the walls, framed photograph panels, a second rope
     // barrier with brass posts, a few more exhibits in the hall (a propeller on a stand, an anchor)
     { const ban = lam("blBanner", () => ({ color: "#22386a", side: THREE.DoubleSide })), gold = lam("blBanG", () => ({ color: "#d8b040", side: THREE.DoubleSide }));
