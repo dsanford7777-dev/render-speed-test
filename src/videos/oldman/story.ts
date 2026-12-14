@@ -304,19 +304,25 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     return { light: "summer", dof: 0.0, focus: tg, cam, rods: false, far: true, subjects: [["the lake far below", tg, 30]] }; },
   // By 1916 the forehead was slipping,: the upper face in profile from a little above, the forehead block (no rods yet) tipping
   // slowly forward off the nose, the crack behind it opening
-  slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(-7.4, 2.6, -21), look: FL(-2.4, -2.6, 0), fov: 34 }, { pos: FL(-7.0, 2.5, -19.5), look: FL(-2.4, -2.6, 0), fov: 34 }, f, s.a, s.b);
-    return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.04 + 0.11 * k, cam, subjects: [["the forehead", FL(-3.6, -1.4, -4.2), 1.2]] }; },
+  // (contact review 3: nothing read as slipping and the 1916 stamp hid the crack's end: now from above the cliff top just behind
+  // the forehead, looking along its crack toward the valley: the brow, cut from the cliff along the crack, tips out toward the
+  // drop and the dark crack opens into a V between it and the cliff; the brow's top sits a clear gap under the stamp, which is
+  // on the sky and far valley; scrub spruce on the cliff top fill the bottom left)
+  slip: (s, f) => { const k = smooth(u01(s, f)), cam = move({ pos: FL(0.2, 5.2, -15), look: FL(-2.2, 0.3, 0), fov: 44 }, { pos: FL(0.1, 5.0, -14.3), look: FL(-2.2, 0.3, 0), fov: 44 }, f, s.a, s.b);
+    return { light: "summer", dof: 0.0, focus: FL(-3.4, -1.6, -3.8), face: "bare", slip: 0.07 + 0.18 * k, cam, fg: [fgAt(cam, "shrub", 6.2, -1.9, 0.3, 1.6), fgAt(cam, "shrub", 7.6, -0.8, 1.1, 1.1), fgAt(cam, "shrub", 8.4, -2.4, 2.0, 1.3), fgAt(cam, "shrub", 9.4, -1.5, 0.7, 1.2), fgAt(cam, "shrub", 7.0, -1.35, 1.6, 1.4), fgAt(cam, "shrub", 5.3, -1.15, 2.6, 1.2)], subjects: [["the forehead", FL(-3.6, -1.4, -4.2), 1.2]] }; },
   // so a quarry man named Edward Geddes tied it back to the cliff.: on the cliff top behind the forehead, the quarry
   // superintendent on one knee at the anchor hole, a steel drill in one hand, the sledge held up beside him in the other (its
   // handle clear of his head), his toolbox in front; on "tied it back" a whip to him behind the new tie rod, both hands on a
   // long wrench tightening its turnbuckle
   geddes: (s, f) => {
-    if (f < GD2) { const cam = move({ pos: FL(1.4, 1.1, -6.0), look: FL(4.3, 0.55, -1.9), fov: 46 }, { pos: FL(1.7, 1.05, -5.7), look: FL(4.3, 0.55, -1.9), fov: 46 }, f, s.a, GD2);
+    // (contact review 3: the sledge's head was cut by the right edge and the faceted rock read as crumpled paper: the look is
+    // turned right so he and the raised sledge sit left of the edge, and a scrub clump stands in the rock's place)
+    if (f < GD2) { const cam = move({ pos: FL(1.4, 1.1, -6.0), look: FL(3.95, 0.72, -1.65), fov: 46 }, { pos: FL(1.7, 1.05, -5.7), look: FL(3.95, 0.72, -1.65), fov: 46 }, f, s.a, GD2);
       const r = camRight(cam), tw = nrm([cam.pos[0] - FACE.x - 4.2, 0, cam.pos[2] - FACE.z + 1.6]), dp = FL(4.2, 0.62, -1.6);
       const G = gp(dp[0] + r[0] * 0.3 - tw[0] * 0.15, dp[2] + r[2] * 0.3 - tw[2] * 0.15), sg = add(G, r[0] * 0.42 + tw[0] * 0.15, 0.62, r[2] * 0.42 + tw[2] * 0.15);
       const sd = nrm([r[0] * 0.35, 1, r[2] * 0.35]);
       return { light: "summer", dof: 0.03, focus: head(G), face: "bare", cam, tools: [{ kind: "drill", p: dp, dir: [0, 1, 0] }, { kind: "sledge", p: sg, dir: sd }], grips: [dp, sg], gripR: 0.024,
-        fg: [fgAt(cam, "toolbox", 3.2, -0.35, 0.4), fgAt(cam, "rock", 2.6, 0.6, 0.2, 0.9)],
+        fg: [fgAt(cam, "toolbox", 3.2, -0.35, 0.4), fgAt(cam, "shrub", 2.15, 0.17, 0.2, 0.5)],
         people: [P("geddes", G, "firm", 0, { mode: "kneel", heading: yawTo(G, cam.pos), hw: [dp, sg] })], subjects: [["Geddes", head(G, 1.05), 0.25], ["the drill", dp, 0.1]] }; }
     const t = TB(0), cam = move({ pos: FL(1.9, 1.75, -5.9), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, { pos: FL(2.2, 1.7, -5.6), look: add(t, -0.2, 0.35, -0.5), fov: 44 }, f, GD2, s.b);
     const w = wrenchOn(t, cam, 1, true);

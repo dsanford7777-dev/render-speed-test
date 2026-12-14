@@ -92,13 +92,14 @@ const groundSheet = (x0: number, x1: number, z0: number, z1: number, nx: number,
 /** the near (-z) face of ledge k, face-local (before the bevel) */
 const LEDGE_D = (k: number) => FACE.depth * (k === 0 ? 1.1 : k === 4 ? 1.0 : 0.86 + 0.08 * k);
 const LEDGE_FRONT = (k: number) => -LEDGE_D(k) / 2 + (k % 2 ? 0.25 : -0.2);
+/** the forehead's crack (face-local x, the same line as the crack drawn in buildRods) and the brow's bottom front edge it tips on */
+const SLIP_X = -0.95, SLIP_PIVOT: [number, number] = [-3.6, -3.65];
 export const buildLedges = (): THREE.Group => {
   const G = new THREE.Group(), cols = ["#a0948a", "#968b82", "#a69a8e", "#93887f", "#9c9086"];
   const yAt = (pts: [number, number][], y: number) => { for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; if ((y0 - y) * (y1 - y) <= 0 && y0 !== y1) return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0); } return pts[pts.length - 1][0]; };
-  for (let k = 0; k < 5; k++) {
-    const ya = LEDGE_Y[k], yb = LEDGE_Y[k + 1], seg = PROFILE.filter(([, y]) => y < ya && y > yb);
-    const outline: [number, number][] = [[yAt(PROFILE, ya), ya], ...seg, [yAt(PROFILE, yb), yb]];
-    const sh = new THREE.Shape(); sh.moveTo(3.2, ya); for (const [x, y] of outline) sh.lineTo(x, y); sh.lineTo(3.2, yb); sh.closePath();
+  /** one block from its x-y outline (closed by the cliff side), extruded along z, jittered by position (so two pieces cut from
+   *  one block still meet along their cut), moss-coloured in its joints */
+  const block = (sh: THREE.Shape, k: number, ya: number, yb: number) => {
     const d = LEDGE_D(k), geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.14, bevelSegments: 2, curveSegments: 4, steps: 6 });
     geo.translate(0, 0, -d / 2 + (k % 2 ? 0.25 : -0.2));
     const g2 = geo.toNonIndexed(), p = g2.attributes.position as THREE.BufferAttribute;
@@ -112,13 +113,53 @@ export const buildLedges = (): THREE.Group => {
       t.copy(base).lerp(moss, 0.45 * Math.max(under, joint) * (0.5 + 0.5 * Math.sin(z * 1.7 + y))); c.set([t.r, t.g, t.b], i * 3); }
     mg.setAttribute("color", new THREE.BufferAttribute(c, 3));
     const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSmG", 1));
-    m.castShadow = true; m.receiveShadow = true; G.add(m);
+    m.castShadow = true; m.receiveShadow = true; return m; };
+  const outlineOf = (k: number): [number, number][] => { const ya = LEDGE_Y[k], yb = LEDGE_Y[k + 1], seg = PROFILE.filter(([, y]) => y < ya && y > yb);
+    return [[yAt(PROFILE, ya), ya], ...seg, [yAt(PROFILE, yb), yb]]; };
+  for (let k = 0; k < 5; k++) {
+    const ya = LEDGE_Y[k], yb = LEDGE_Y[k + 1], outline = outlineOf(k);
+    const sh = new THREE.Shape(); sh.moveTo(3.2, ya); for (const [x, y] of outline) sh.lineTo(x, y); sh.lineTo(3.2, yb); sh.closePath();
+    G.add(block(sh, k, ya, yb));
   }
   // the core behind the blocks: one mass of granite following the profile 0.7 m further back, so every joint between the
   // ledges shows rock in shade (contact review 2: the gaps read as flat navy bands)
   { const sh = new THREE.Shape(); sh.moveTo(3.2, 0.1); for (const [x, y] of PROFILE) sh.lineTo(Math.min(3.0, x + 0.7), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
     const d = FACE.depth * 0.82, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 4 }); geo.translate(0, 0, -d / 2);
-    const m = new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm")); m.castShadow = false; m.receiveShadow = false; G.add(m); }
+    const m = new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm")); m.castShadow = false; m.receiveShadow = false; m.name = "core"; G.add(m); }
+  // the slipping forehead ("By 1916 the forehead was slipping", contact review 3: nothing read as slipping): the forehead cut
+  // in two along its crack (x = SLIP_X); the back stays on the cliff, the front (the brow) sits in a pivot on its bottom front
+  // edge, so tipping it (world.ts, st.slip) swings its top out and opens a wedge-shaped gap behind it. Shown only in that shot,
+  // in place of the whole forehead (children[0]); it is the last child, named "slip"
+  { const ya = LEDGE_Y[0], yb = LEDGE_Y[1], o = outlineOf(0), S = new THREE.Group(); S.name = "slip"; S.visible = false;
+    const back = new THREE.Shape(); back.moveTo(3.2, ya); back.lineTo(SLIP_X, ya); back.lineTo(SLIP_X, yb); back.lineTo(3.2, yb); back.closePath(); S.add(block(back, 0, ya, yb));
+    // the crack's raw insides: dark rock lining both cut faces (hidden while the brow sits shut; unlit, a lit lining caught the
+    // sky and read as a pale hole), so the open gap reads as a deep crack in shade, not as more lit rock
+    const crackM = new THREE.MeshBasicMaterial({ color: "#2c2622" }), d0 = LEDGE_D(0) * 0.96, z0 = -LEDGE_D(0) / 2 - 0.2 + LEDGE_D(0) / 2;
+    const lin = (x: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3.3, d0), crackM); m.position.set(x, (ya + yb) / 2 + 0.05, z0); m.castShadow = false; return m; };
+    S.add(lin(SLIP_X - 0.02));
+    // the core again, but only under the forehead (in this shot the full core would fill the opened crack with lit rock)
+    { const sh = new THREE.Shape(); sh.moveTo(3.2, yb - 0.1); for (const [x, y] of PROFILE) if (y < yb - 0.1) sh.lineTo(Math.min(3.0, x + 0.7), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+      const d = FACE.depth * 0.82, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 4 }); geo.translate(0, 0, -d / 2);
+      S.add(new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm"))); }
+    // the core again, but only under the forehead (in this shot the full core would fill the opened crack with lit rock)
+    { const sh = new THREE.Shape(); sh.moveTo(3.2, yb - 0.1); for (const [x, y] of PROFILE) if (y < yb - 0.1) sh.lineTo(Math.min(3.0, x + 0.7), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+      const d = FACE.depth * 0.82, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 4 }); geo.translate(0, 0, -d / 2);
+      S.add(new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm"))); }
+    // and a dark back wall a little inside each end of the forehead, seen through the opened V from the side (inside the
+    // solid rock while the brow sits shut)
+    for (const zz of [-LEDGE_D(0) / 2 - 0.2 + 0.45, LEDGE_D(0) / 2 - 0.2 - 0.45]) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.3, 3.45, 0.08), crackM); w.position.set(SLIP_X - 0.3, (ya + yb) / 2 - 0.05, zz); w.castShadow = false; S.add(w); }
+    const front = new THREE.Shape(); front.moveTo(SLIP_X, ya); for (const [x, y] of o) if (x < SLIP_X) front.lineTo(x, y); front.lineTo(SLIP_X, yb); front.closePath();
+    const pv = new THREE.Group(); pv.name = "pivot"; pv.position.set(SLIP_PIVOT[0], SLIP_PIVOT[1], 0); const fm = block(front, 0, ya, yb); fm.position.set(-SLIP_PIVOT[0], -SLIP_PIVOT[1], 0); pv.add(fm);
+    const li = lin(SLIP_X + 0.02 - SLIP_PIVOT[0]); li.position.y -= SLIP_PIVOT[1]; pv.add(li); S.add(pv);
+    // the V's ends: a dark quad across the opened crack a little inside each end of the forehead, refitted to the tilt each
+    // frame (S.userData.set), so the crack reads deep and is never see-through
+    const caps = [-LEDGE_D(0) / 2 - 0.2 + 0.5, LEDGE_D(0) / 2 - 0.2 - 0.5].map((zz) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(18), 3));
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#2c2622", side: THREE.DoubleSide })); m.position.z = zz; m.castShadow = false; m.frustumCulled = false; S.add(m); return g; });
+    S.userData.set = (th: number) => { pv.rotation.z = th; const c = Math.cos(th), s = Math.sin(th);
+      const rot = (x: number, y: number): [number, number] => { const dx = x - SLIP_PIVOT[0], dy = y - SLIP_PIVOT[1]; return [SLIP_PIVOT[0] + dx * c - dy * s, SLIP_PIVOT[1] + dx * s + dy * c]; };
+      const q: [number, number][] = [[SLIP_X + 0.12, ya - 0.04], rot(SLIP_X - 0.12, ya - 0.04), rot(SLIP_X - 0.12, yb + 0.05), [SLIP_X + 0.12, yb + 0.05]];
+      for (const g of caps) { const a = g.attributes.position as THREE.BufferAttribute; [0, 1, 2, 0, 2, 3].forEach((k, i) => a.setXYZ(i, q[k][0], q[k][1], 0)); a.needsUpdate = true; g.computeVertexNormals(); } };
+    G.add(S); }
   return noInk(G);
 };
 

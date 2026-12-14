@@ -233,8 +233,12 @@ export class OmWorld {
       // the forehead (contact review 1: rods ran through legs); the crack, the epoxy and the moss stay
       const hw = st.rods !== false;
       const bare = st.face === "bare";
-      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? true : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
-      { const L0 = N.ledges.children[0]; L0.rotation.z = st.slip ?? 0; }
+      const slipping = st.slip != null;
+      for (const o of N.rodsOn.children) o.visible = o.name === "crack" ? !slipping : bare ? false : o.name === "moss" ? !!st.moss : o.name === "epoxy" ? st.face !== "1916" : hw && (o.name !== "later" || st.face !== "1916");
+      // the slipping forehead: the forehead cut along its crack, its brow tipped out on its bottom front edge (the open crack is
+      // the gap behind it, so the drawn crack is hidden); every other shot shows the whole forehead
+      { const L0 = N.ledges.children[0], S = N.ledges.getObjectByName("slip")!; L0.visible = !slipping; S.visible = slipping; N.ledges.getObjectByName("core")!.visible = !slipping;
+        (S.userData.set as (th: number) => void)(st.slip ?? 0); }
       // seen from far above, the plaza's pad and the bridge read as two white cards floating by the lake (contact review 3)
       N.plaza.visible = !st.far; N.bridge.visible = !st.far;
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
