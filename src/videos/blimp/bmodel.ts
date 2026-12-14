@@ -12,6 +12,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { BlimpPose, ENV_L, ENV_R, ENV_X, ENV_Y, CAR_L, CAR_W, CAR_H, DOOR_X0, DOOR_X1, DOOR_H, envR } from "./place";
 
 const NS = 72, NA = 40;
+/** the tail fins' trailing end (blimp frame x) */
+const FIN_X0 = ENV_X - ENV_L / 2 + 1.2;
 /** how far the deflated envelope falls over to the car's left (-z) when it lies in the street (Contact review 2: draped
  *  evenly over the car, its skin hid the car behind a grey wall) */
 const LIE_Z = 4.6;
@@ -83,14 +85,16 @@ export class Blimp {
       cap.rotation.z = -Math.PI / 2; cap.position.set(nx - 0.7, ENV_Y, 0); cap.scale.set(1, 0.6, 1); this.body.add(cap); this.nose = cap; }
     // ---- four tail fins, a cross, each with its hinged rudder or elevator in a darker shade ----
     { const fm = lam("blFinM", () => ({ color: "#c6cacf", side: THREE.DoubleSide })), rm = lam("blRudM", () => ({ color: "#9aa0a6", side: THREE.DoubleSide }));
-      const x0 = ENV_X - ENV_L / 2 + 1.2, x1 = x0 + 8.5;
+      const x0 = FIN_X0, x1 = x0 + 8.5;
       for (let k = 0; k < 4; k++) { const fin = new THREE.Group();
         const r0 = envR(x0 + 1.6) * 0.95, r1 = envR(x0 + 0.3) * 0.95, tip = r0 + 3.6;
         fin.add(new THREE.Mesh(slab([x1, x0 + 1.6, r0, 0, 0.22], [x1 - 3.2, x0 + 1.6, tip, 0, 0.12]), fm));
         fin.add(new THREE.Mesh(slab([x0 + 1.6, x0 + 0.2, r1, 0, 0.12], [x0 + 1.6, x0 + 0.5, tip, 0, 0.08]), rm));
         fin.children.forEach((c) => { (c as THREE.Mesh).castShadow = true; });
-        fin.position.y = ENV_Y; fin.rotation.x = Math.PI / 4 + (k * Math.PI) / 2 + Math.PI / 4; this.fins.add(fin); }
-      this.body.add(this.fins); }
+        // (Contact review 4, #1 A) each fin rolls about the envelope's own axis (the group's x axis), not about the car's floor:
+        // rolled about the floor, the X turned the whole tail unit 6 m off the envelope and it lay beside it as loose boards
+        fin.rotation.x = Math.PI / 2 + (k * Math.PI) / 2; fin.userData.r0 = fin.rotation.x; this.fins.add(fin); }
+      this.fins.position.y = ENV_Y; this.body.add(this.fins); }
     // ---- the control car ----
     this.buildCar();
     this.body.add(this.car);
@@ -325,7 +329,15 @@ export class Blimp {
         else Y = Math.max(Y, 0.25 + 0.1 * Math.abs(z) * k); // lying on the street: never through the ground under it
         P.setXYZ(j, x, Y, z); } }
     P.needsUpdate = true; this.env.geometry.computeVertexNormals(); this.env.geometry.computeBoundingSphere();
+    // where the sagged skin's axis runs through the tail unit (the middle of two rings, at the fins' roots and near their
+    // leading edges), so the fins stay set into the skin whatever the sag
+    const ring = (x: number) => { const i = Math.round(((x - (ENV_X - ENV_L / 2)) / ENV_L) * NS); let y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+      for (let a = 0; a < NA; a++) { const j = i * (NA + 1) + a; y0 = Math.min(y0, P.getY(j)); y1 = Math.max(y1, P.getY(j)); z0 = Math.min(z0, P.getZ(j)); z1 = Math.max(z1, P.getZ(j)); }
+      return [b[i * (NA + 1) * 3], (y0 + y1) / 2, (z0 + z1) / 2]; };
+    this.tailAxis = [ring(FIN_X0 + 1.6), ring(FIN_X0 + 7.5)];
   }
+  /** two points on the envelope's axis through the tail unit (blimp frame), for the fins */
+  private tailAxis: number[][] = [[FIN_X0 + 1.6, ENV_Y, 0], [FIN_X0 + 7.5, ENV_Y, 0]];
   pose(q: BlimpPose, t: number) {
     this.g.position.set(...q.p); this.body.rotation.set(q.roll ?? 0, q.yaw, q.pitch ?? 0, "YZX");
     const sag = Math.round((q.sag ?? 0) * 40) / 40; if (sag !== this.lastSag) { this.shape(sag); this.lastSag = sag; }
@@ -336,12 +348,19 @@ export class Blimp {
     const ch = q.charges ?? [true, true]; this.charges.forEach((c, i) => { c.visible = !only && ch[i]; });
     this.lamp.intensity = q.inside ? 2.2 : 0; this.hung.visible = !!q.hung; for (const d of this.dash) d.visible = !q.noDash; for (const d of this.pilotSeat) d.visible = !q.noPilotSeat; for (const d of this.board) d.visible = !q.noBoard; for (const d of this.raft) d.visible = !q.noRaft; for (const d of this.helm) d.visible = !q.noHelm;
     this.env.castShadow = !q.softShadow; this.fins.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = !q.softShadow; });
-    // the lettering faces sun or shade as the rest of the skin; the fins sag a little with the envelope
-    this.fins.position.y = -(sag * 4.6); // lying in the street the tail sinks with the skin and the fins lean over
+    // (Contact review 4, #1 A: the fins lay as loose white boards beside the tail) the tail unit sits on the sagged skin's own
+    // axis, tilted with it; lying in the street the cross turns to an X (two fins up in a V), and the two lower fins splay out
+    // only as far as lets their tips rest on the road, so the tail stands on them and nothing goes through the street
+    { const [a, c] = this.tailAxis, sl = (c[1] - a[1]) / (c[0] - a[0]), an = Math.atan(sl);
+      this.fins.rotation.set(0, 0, an); this.fins.position.set(a[0] - a[0] * Math.cos(an), a[1] - a[0] * Math.sin(an), a[2]);
+      const tipR = envR(FIN_X0 + 1.6) * 0.95 + 3.6, h = a[1] - sl * 1.1 - (-0.62 + 0.15); // the aft tip's height over the road (blimp frame)
+      const phi = Math.max(Math.PI / 4, Math.acos(Math.min(1, Math.max(0, h / tipR)))); // the lower fins' angle out from straight down
+      this.fins.children.forEach((fn, i) => { const b = fn.userData.r0 as number;
+        fn.rotation.x = i === 0 ? b + sag * phi : i === 3 ? b + sag * (Math.PI / 2 - phi) : b + sag * (i === 2 ? 0.35 : Math.PI / 4); }); }
+    // (the upper right fin stands nearer upright, 20 degrees off: at 45 degrees it faced the high street camera edge-on and read
+    // as a black slit along the tail)
     this.nose.position.y = Math.max(ENV_Y - sag * 6.8, 0.9); // the nose cap stays on the drooping nose
-    this.nose.position.z = this.fins.position.z = -sag * sag * LIE_Z;
-    this.fins.rotation.x = sag * Math.PI / 4; // (Contact review 3: the bottom fin lay flat on the street like a card) lying down the cross turns to an X: two fins up in a V, two dug in at the sides // the fins flop over with the skin (edge-on from behind the top fin read as a spike)
-    this.fins.children.forEach((fn, i) => { const b = (fn.userData.r0 ??= fn.rotation.x) as number; fn.rotation.x = b + sag * 0.12 * (i % 2 ? -1 : 1); });
+    this.nose.position.z = -sag * sag * LIE_Z;
   }
   /** key points of the whole blimp in its own frame, for the "whole in frame" check */
   static keyPoints(): [string, [number, number, number]][] {
