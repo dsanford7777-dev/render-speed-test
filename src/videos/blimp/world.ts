@@ -10,7 +10,7 @@ import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
 import { RopeLine } from "../bridge/rope";
 import { screenChecks, labelEchoes, QaPerson, Rect } from "../bridge/checks";
-import { V3, FPS, SET, SetKey, SUN_DAY, coastY, islandY, streetY, HOUSE_Z } from "./place";
+import { V3, FPS, SET, SetKey, SUN_DAY, coastY, islandY, streetY, HOUSE_Z, HALL, MU_MODEL } from "./place";
 import { buildSets, Sets } from "./bsets";
 import { Blimp } from "./bmodel";
 import type { St3, Person3 } from "./story";
@@ -103,9 +103,10 @@ export class BlWorld {
     R.add(this.blimp.g); this.blimp.g.visible = false;
     // the museum's model of an L-class blimp hanging from the hall's roof on two wires (Contact review 1: the car alone on its
     // stand read as a shipping container; the model says what it hung from)
-    { const mdl = new Blimp(); mdl.pose({ p: [0, 0, 0], yaw: 0, prop: 0, sag: 0, door: 0 }, 0); mdl.g.scale.setScalar(0.16); mdl.g.position.set(SET.museum[0] - 1.5, 7.6, -3.0); mdl.g.rotation.y = 0.35;
-      const wm = new THREE.MeshLambertMaterial({ color: "#2a2a2e" });
-      for (const dx of [-12, 9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 26, 4), wm); w.position.set(dx, 27, 0); mdl.g.add(w); }
+    { const mdl = new Blimp(); mdl.pose({ p: [0, 0, 0], yaw: 0, prop: 0, sag: 0, door: 0 }, 0); const [mx, my, mz, myaw, ms] = MU_MODEL; mdl.g.scale.setScalar(ms); mdl.g.position.set(SET.museum[0] + mx, my, mz); mdl.g.rotation.y = myaw;
+      // its two wires run from the envelope's top up to the roof trusses (model units: the envelope's top is at y 14)
+      const wm = new THREE.MeshLambertMaterial({ color: "#2a2a2e" }), wTop = (HALL.h - my) / ms, wLen = wTop - 13.5;
+      for (const dx of [-12, 9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.08 * 0.16 / ms, 0.08 * 0.16 / ms, wLen, 4), wm); w.position.set(dx, 13.5 + wLen / 2, 0); mdl.g.add(w); }
       this.S.museum.add(mdl.g); }
     const rm = new THREE.MeshLambertMaterial({ color: "#c8b48a" });
     for (let i = 0; i < 2; i++) this.ropes.push(new RopeLine(R, rm, 48, 0.035));

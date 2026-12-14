@@ -110,8 +110,8 @@ export class OmWorld {
   private fog = new THREE.Fog("#2a2024", 80, 600); private bg = new THREE.Color();
   private notch: NotchSet; private room: RoomSet;
   private cards: Record<CardKind, CardPool>;
-  private grips: THREE.Mesh[] = [];
-  private cable: RopeLine; private coin!: THREE.Mesh; private palm!: THREE.Group; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private flags!: THREE.Group; private tools: Record<string, THREE.Group> = {};
+  private grips: THREE.Mesh[] = []; private openHands: THREE.Group[] = [];
+  private cable: RopeLine; private coin!: THREE.Mesh; private palm!: THREE.Group; private plank!: THREE.Mesh; private ropes!: RopeLine[]; private ring!: THREE.Mesh; private hoist: THREE.Group; private flags!: THREE.Group; private rug!: THREE.Mesh; private tools: Record<string, THREE.Group> = {};
   private labels = ITEMS(); private echoes = labelEchoes(ITEMS(), words().map((w) => ({ w: w.w, f: Math.round(w.s * FPS) })), (f) => CAPTION_MUTE.some(([a, b]) => f >= a && f < b));
   private lastPeople: { back: boolean; name: string; p: V3; low: boolean; extra: boolean; s: number; mode?: string; seated: boolean; holds: boolean }[] = [];
   private fgPool = new Map<string, THREE.Group[]>();
@@ -126,9 +126,22 @@ export class OmWorld {
     R.add(this.hemi, this.sun, this.sun.target);
     this.notch = buildNotch(); this.room = buildRoom();
     R.add(this.notch.group, this.room.group);
-    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16" }), sk = new THREE.MeshBasicMaterial({ color: "#e8b894" });
+    { const gm2 = new THREE.MeshBasicMaterial({ color: "#120c16", side: THREE.DoubleSide }), sk = new THREE.MeshBasicMaterial({ color: "#e8b894", side: THREE.DoubleSide });
       for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), gm2), f2 = new THREE.Mesh(new THREE.CircleGeometry(0.74, 20), sk); f2.position.z = 0.02; f2.renderOrder = 4; m.add(f2);
-        m.visible = false; m.layers.set(NOINK); f2.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); } }
+        m.visible = false; m.layers.set(NOINK); f2.layers.set(NOINK); m.renderOrder = 3; R.add(m); this.grips.push(m); }
+      // an open hand raised in a vote (units of gripR; the wrist at the origin): a round palm, four fingers and a thumb, an ink
+      // outline round a skin fill, so a raised arm ends in a hand and not in a ball
+      const rr = (x: number, y: number, w: number, h: number, r: number) => { const sh = new THREE.Shape(), x0 = x - w / 2, y0 = y;
+        sh.moveTo(x0 + r, y0); sh.lineTo(x0 + w - r, y0); sh.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); sh.lineTo(x0 + w, y0 + h - r);
+        sh.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); sh.lineTo(x0 + r, y0 + h); sh.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+        sh.lineTo(x0, y0 + r); sh.quadraticCurveTo(x0, y0, x0 + r, y0); return new THREE.ShapeGeometry(sh, 6); };
+      const parts = (k: number) => { const fw = 0.36 + k * 2, g: THREE.BufferGeometry[] = [new THREE.CircleGeometry(0.95 + k, 24)];
+        [[-0.6, 1.55, 0.1], [-0.2, 1.8, 0.03], [0.2, 1.75, -0.03], [0.58, 1.45, -0.1]].forEach(([x, h, tl]) => { const q = rr(x, 0.2 - k, fw, h + 2 * k, fw / 2); q.rotateZ(tl); g.push(q); });
+        const th = rr(0, -k, fw * 1.05, 1.15 + 2 * k, fw / 2); th.translate(0, 0, 0); th.rotateZ(1.05); th.translate(-0.62, -0.25, 0); g.push(th); return g; };
+      for (let i = 0; i < 2; i++) { const g = new THREE.Group();
+        for (const q of parts(0.17)) { const m = new THREE.Mesh(q, gm2); m.renderOrder = 3; m.layers.set(NOINK); g.add(m); }
+        for (const q of parts(0)) { const m = new THREE.Mesh(q, sk); m.position.z = 0.02; m.renderOrder = 4; m.layers.set(NOINK); g.add(m); }
+        g.visible = false; R.add(g); this.openHands.push(g); } }
     const tx: Record<CardKind, () => THREE.Texture> = { emblem: emblemTex, coin: coinTex };
     this.cards = Object.fromEntries((Object.keys(tx) as CardKind[]).map((k) => [k, new CardPool(R, tx[k](), 2, CARD_SIZE[k][0], CARD_SIZE[k][1], NOINK)])) as Record<CardKind, CardPool>;
     // the caretaker's steel cable (a smooth line through the story's points, ending in the harness knot) and the grip hoist
@@ -206,6 +219,15 @@ export class OmWorld {
         const bx = (a: number, b: number, y0: number, y1: number, dz: number, m: THREE.Material) => { const mm = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, dz), m); mm.position.set((a + b) / 2, (y0 + y1) / 2, zf - dz / 2 + 0.04); mm.layers.set(NOINK); this.room.dress.leg.add(mm); };
         bx(x0 - 0.02, x1 + 0.02, 0, 0.86, 0.05, frame); bx(x0 - 0.04, x1 + 0.04, 0.76, 0.81, 0.08, gilt); bx(x0 - 0.03, x1 + 0.03, 0, 0.09, 0.07, frame);
         for (let k = 0; k < 4; k++) { const a = x0 + 0.1 + k * 0.52, b = a + 0.42; bx(a, b, 0.17, 0.68, 0.08, pan); bx(a + 0.05, b - 0.05, 0.22, 0.63, 0.1, frame); } }
+      // a red chamber carpet with a gold border in front of the clerk's desk (rebuild a only, St3.rug: the bare plank floor filled
+      // the bottom fifth under the three officials)
+      { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d")!;
+        g.fillStyle = "#c89a40"; g.fillRect(0, 0, 512, 512); g.fillStyle = "#6e1820"; g.fillRect(22, 22, 468, 468); g.strokeStyle = "#d8b050"; g.lineWidth = 6; g.strokeRect(44, 44, 424, 424);
+        g.fillStyle = "#7e2028"; for (let y = 70; y < 450; y += 64) for (let x = 70 + ((y / 64) % 2) * 32; x < 450; x += 64) { g.beginPath(); g.moveTo(x, y - 14); g.lineTo(x + 14, y); g.lineTo(x, y + 14); g.lineTo(x - 14, y); g.closePath(); g.fill(); }
+        g.fillStyle = "#a8783a"; for (let y = 70; y < 450; y += 64) for (let x = 70 + ((y / 64) % 2) * 32; x < 450; x += 64) { g.beginPath(); g.arc(x, y, 3, 0, 6.283); g.fill(); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+        const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.0).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: t }));
+        rug.position.set(SET.room[0], SET.room[1] + 0.006, SET.room[2] + 0.75); rug.receiveShadow = true; rug.layers.set(NOINK); rug.visible = false; this.room.dress.leg.add(rug); this.rug = rug; }
     }
     // tools, each with its origin at the grip and running along +y: the surveyor's compass on its staff (origin at the staff's
     // foot), a trowel, a sprayer's wand and tank hose, a broom, a sledge
@@ -229,6 +251,11 @@ export class OmWorld {
         new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.085).translate(0, -0.085, 0), bris)]); }
     tool("sledge", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.8, 8).translate(0, 0.2, 0), wood), new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.09).translate(0, 0.62, 0), dark)]);
     tool("wrench", [new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.9, 8).translate(0, 0.25, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05).translate(0, 0.72, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(-0.08, 0.8, 0), steel), new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.05).translate(0.08, 0.8, 0), steel)]);
+    // the big wrench handed over (david): origin at the grip end, along +y: a red rubber grip, a thick steel shaft and a wide
+    // open-ended jaw, larger and darker than the work wrench so it reads at phone size between the two men
+    { const st2 = M("omWr2", "#6e7278"), grip = M("omWr2G", "#b8322a");
+      tool("wrench2", [new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.22, 10).translate(0, 0.09, 0), grip), new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.42, 10).translate(0, 0.4, 0), st2),
+        new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.075, 0.06).translate(0, 0.63, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(-0.08, 0.73, 0), st2), new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.15, 0.06).translate(0.08, 0.73, 0), st2)]); }
     tool("drill", [new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8).translate(0, -0.2, 0), steel), new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.06, 8).rotateX(Math.PI).translate(0, -0.58, 0), steel)]);
     // the caulking gun (epoxy a): origin at the hand on its pistol grip, the barrel along +y toward the nozzle, the grip hanging
     // toward local -z (Tool.up sets which way that is): a white cartridge with a blue label in a steel cradle, a pale pointed
@@ -305,7 +332,7 @@ export class OmWorld {
       N.clouds.forEach((m) => { m.visible = !!st.clouds; m.quaternion.copy(cam.quaternion); m.position.x += 0; });
       if (st.clouds) N.clouds.forEach((m, i) => { m.position.x = SET.notch[0] - 260 + 90 * i + ((f * 0.35 + i * 37) % 120) - 60; });
       N.lake.U.uTime.value = f / FPS; N.lake.U.uSky.value.set(light === "grey" ? "#a8aeb2" : light === "morning" ? "#b8c6d2" : "#a8c4dc"); }
-    if (set === "room") { const Rm = this.room; for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === "leg"; Rm.table.visible = false; this.flags.visible = !!st.flags; Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
+    if (set === "room") { const Rm = this.room; for (const [k, g] of Object.entries(Rm.dress)) g.visible = k === "leg"; Rm.table.visible = false; this.flags.visible = !!st.flags; this.rug.visible = !!st.rug; Rm.win.intensity = 7; Rm.lamp.intensity = 4; }
     // ---------------- props ----------------
     for (const list of this.fgPool.values()) for (const g of list) g.visible = false;
     { const used: Record<string, number> = {};
@@ -316,7 +343,8 @@ export class OmWorld {
     for (const p of Object.values(this.cards)) p.hide();
     const cn: Record<string, number> = {};
     for (const cd of st.cards ?? []) { const k = cn[cd.kind] ?? 0; cn[cd.kind] = k + 1; this.cards[cd.kind].put(k, cd.p, cam, cd.spin, cd.s); }
-    this.grips.forEach((m, i) => { const q = st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(st.gripR ?? 0.026); });
+    this.openHands.forEach((g, i) => { const q = st.gripOpen ? st.grips?.[i] : undefined; g.visible = !!q; if (!q) return; g.position.set(...q); g.quaternion.copy(cam.quaternion); g.translateZ(0.012); const gs = st.gripR ?? 0.026; g.scale.set(st.gripFlip?.[i] ? -gs : gs, gs, gs); });
+    this.grips.forEach((m, i) => { const q = st.gripOpen ? undefined : st.grips?.[i]; m.visible = !!q; if (!q) return; m.position.set(...q); m.quaternion.copy(cam.quaternion); m.translateZ(0.012); m.scale.setScalar(st.gripR ?? 0.026); });
     this.cable.set(st.cable, cam, false);
     this.palm.visible = !!st.palm; if (st.palm) { this.palm.position.set(...st.palm.p); this.palm.rotation.set(st.palm.rx, st.palm.ry ?? 0, 0); }
     this.coin.visible = !!st.coin; if (st.coin) { this.coin.position.set(...st.coin.p); this.coin.rotation.set(st.coin.rx ?? 0, st.coin.ry ?? 0, 0); }

@@ -190,16 +190,17 @@ export const buildRods = (gone: boolean): THREE.Group => {
       rod(a, bolt, 0.04, rust);
       const tb = turnbuckle(0.6, iron); tb.position.copy(mid); tb.quaternion.setFromUnitVectors(V(0, 1, 0), bolt.clone().sub(a).normalize()); G.add(tb);
       anchor(G, V(a.x, 0.2, z), iron); }
-    else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar
-      const e = V(0.3, 0.06, z + 0.1 * i), d1 = V(-0.9, -0.9 - 0.4 * i, z + 0.2), d2 = V(-2.35, -2.6 - 0.8 * i, z + 0.35); // off the edge and down clear of the stump
+    else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar, close over the broken rock
+      // (contact review 3: rods standing out over a stump read as skewers)
+      const zz = z + 0.15 * i, e = V(0.3, 0.06, zz), y1 = -1.3, y2 = -3.0 - 0.9 * i, d1 = V(scarX(y1, zz) - 0.22, y1, zz + 0.1), d2 = V(scarX(y2, zz + 0.25) - 0.3, y2, zz + 0.25);
       rod(bolt, e, 0.055, rust); rod(e, d1, 0.055, rust); rod(d1, d2, 0.055, rust);
-      const tb = turnbuckle(0.6, iron); tb.position.copy(e.clone().lerp(d1, 0.6)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d1.clone().sub(e).normalize()); G.add(tb); }
+      const tb = turnbuckle(0.6, iron); tb.position.copy(d1.clone().lerp(d2, 0.45)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d2.clone().sub(d1).normalize()); G.add(tb); }
   });
   // the steel cables of later years: two lines from anchors further back, over the brow (or hanging when gone)
   [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const b = V(bx, 0.16, z), m = M("omCable", "#7a7c80");
     const u = anchor(G, V(bx, 0.04, z), iron); u.name = "later";
     if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
-    else { rod(b, V(0.3, 0.06, z), 0.025, m); rod(V(0.3, 0.06, z), V(-0.8, -0.6, z + 0.1), 0.035, m); rod(V(-0.8, -0.6, z + 0.1), V(-2.3, -3.6 - i, z + 0.2), 0.035, m); } });
+    else { const ya = -0.9, yb = -5.6 - 1.6 * i, a1 = V(scarX(ya, z + 0.1) - 0.2, ya, z + 0.1), a2 = V(scarX(yb, z + 0.3) - 0.28, yb, z + 0.3); rod(b, V(0.3, 0.06, z), 0.025, m); rod(V(0.3, 0.06, z), a1, 0.035, m); rod(a1, a2, 0.035, m); } });
   // the epoxy: grey seams the caretakers pressed into the cracks: the long crack across the forehead's top (a dark crack, its
   // filled middle stretch grey), and the joints between the ledges on the near (-z) side
   const ep = M("omEpoxy2", "#9a968e"), crackM = M("omCrack", "#3a3430");
@@ -224,24 +225,57 @@ export const buildRods = (gone: boolean): THREE.Group => {
   G.traverse((o) => { o.castShadow = false; }); return noInk(G);
 };
 
-/** the bare scar where the face hung (gone): a broken stump of fresher, paler granite following the old profile 2.3 m further
- *  back (so the empty skyline is ragged, never one straight sheet edge), no loose boulders on the wall (contact review 2), and
- *  the caretakers' old epoxy left in it: pale grey seams along the old joints and cracks, standing proud of the raw rock */
+/** the bare scar where the face hung (gone; contact review 3: a smooth stump following the old profile read as a loaf, or as
+ *  the face still partly there): the cliff's own wall (face-local x = y / 5 under the edge) broken and raw where the five ledges
+ *  tore away: a ragged patch of fresh, paler granite only a little proud of the wall, rough and angular (flat-shaded facets on a
+ *  jittered grid, broken lips along the old joints, its outline buried in the wall), rust streaks under the rod stubs, and the
+ *  caretakers' old epoxy: pale grey seams along the old joints and cracks, and collars round the stubs */
+export const SCAR_Y0 = -13.6;
+/** how far the broken face stands out from the wall at (y, z) (0 outside the patch), and the scar's surface x there */
+const scarOut = (y: number, z: number) => {
+  const h = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+  // the ragged outline: a rounded patch about the old face's size, its rim wandering
+  const rz = 4.1 + 0.55 * Math.sin(y * 0.9 + 0.4) + 0.3 * Math.sin(y * 2.3 + 1.1), yb = SCAR_Y0 + 0.6 * Math.sin(z * 1.3 + 0.7) + 0.3 * Math.sin(z * 3.1);
+  const m = sst(0, 1.6, rz - Math.abs(z)) * sst(yb, yb + 1.6, y);
+  if (m <= 0) return 0;
+  // broken lips along the old joints (where the ledges sat on one another), uneven along z
+  let lip = 0; for (const yj of LEDGE_Y.slice(1, 5)) { const e = (y - yj + 0.25) / 0.55; lip += (0.2 + 0.12 * Math.sin(z * 1.7 + yj)) * Math.exp(-e * e) * (y > yj - 0.25 ? 1 : 0.55); }
+  const c = Math.floor(y / 0.9), cz = Math.floor(z / 1.1), chunk = 0.12 * h(c, cz) + 0.07 * h(c + 7, cz + 3);
+  return m * (0.12 + 0.08 * Math.sin(y * 0.7 + z * 0.5) + lip + chunk);
+};
+const scarX = (y: number, z: number) => Math.min(0.02, y / 5) - scarOut(y, z);
 const buildScar = (): THREE.Group => { const G = new THREE.Group();
-  const sh = new THREE.Shape(); sh.moveTo(3.2, 0.05); for (const [x, y] of PROFILE) sh.lineTo(Math.min(2.9, x * 0.55 + 1.1), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
-  const d = FACE.depth * 0.9, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 2, curveSegments: 4, steps: 5 }); geo.translate(0, 0, -d / 2);
-  const g2 = geo.toNonIndexed(), p = g2.attributes.position as THREE.BufferAttribute;
-  const h = (x: number, y: number, z: number) => { const v = Math.sin(Math.round(x * 2.5) * 127.1 + Math.round(y * 2.5) * 311.7 + Math.round(z * 2.5) * 74.7) * 43758.5453; return v - Math.floor(v); };
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + (h(x, y, z) - 0.5) * 0.3 + 0.18 * Math.sin(y * 1.7 + z * 0.8), y + (h(y, z, x) - 0.5) * 0.15, z + (h(z, x, y) - 0.5) * 0.25); }
-  let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals();
-  const m = new THREE.Mesh(mg, smoothShade(lam("omScar4", () => ({ color: "#8e8780" })), 0.9, 0.1, "omScarSm4")); m.castShadow = true; m.receiveShadow = true; G.add(m);
-  // the old epoxy: seams across the stump's near (-z) face and over its front, where the joints were
-  const ep = M("omEpoxyOld2", "#dcd8ce");
-  LEDGE_Y.slice(1, 5).forEach((y, j) => { const x0 = Math.min(2.9, (PROFILE.find(([, py]) => py <= y)?.[0] ?? -4) * 0.55 + 1.1) + 0.05;
-    const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.47 + 0.06 * Math.sin(k * 2.3)));
-    G.add(seam(pts, 0.16, ep));
-    const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.38 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
-    G.add(seam(fr, 0.16, ep)); });
+  const nz = 26, ny = 42, z0 = -5.8, z1 = 5.8, y0 = SCAR_Y0 - 1.5, y1 = -0.04, P: number[] = [], C: number[] = [];
+  const fresh = new THREE.Color("#a6a39e"), deep = new THREE.Color("#6c6a67"), rust = new THREE.Color("#94603e"), wall = new THREE.Color("#8a8886"), t = new THREE.Color();
+  const jit = (i: number, j: number, k: number) => { const v = Math.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453; return v - Math.floor(v) - 0.5; };
+  const vtx = (i: number, j: number): [number, number, number] => { const z = z0 + ((z1 - z0) * i) / nz + (i > 0 && i < nz ? 0.18 * jit(i, j, 1) : 0), y = y0 + ((y1 - y0) * j) / ny + (j > 0 && j < ny ? 0.14 * jit(i, j, 2) : 0);
+    // outside the patch the grid is buried in the wall (it would sit in the terrain's own shadow there)
+    const o = scarOut(y, z); return [scarX(y, z) - (o > 0.01 ? 0.09 * jit(i, j, 3) : 0) + (o <= 0.01 ? 0.3 : 0), y, z]; };
+  // rust streaks run down the rock under the rod stubs (face-local z of each stub, and the y it starts at)
+  const STUBS: [number, number][] = [[-2.2, -3.75], [0.9, -3.8], [2.6, -7.1], [-1.1, -7.05], [1.7, -9.85]];
+  const colAt = (x: number, y: number, z: number) => { const o = scarOut(y, z), k = sst(0.01, 0.12, o);
+    t.copy(wall).lerp(fresh, k); t.lerp(deep, k * sst(0.35, 0.08, o) * 0.4);
+    for (const [sz, sy] of STUBS) if (y < sy) t.lerp(rust, 0.4 * k * Math.exp(-(((z - sz) / 0.16) ** 2)) * sst(sy - 3.5, sy - 0.2, y));
+    void x; return t; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nz; i++) { const a = vtx(i, j), b = vtx(i + 1, j), c = vtx(i + 1, j + 1), d = vtx(i, j + 1);
+    for (const tri of [[a, b, c], [a, c, d]]) { const mx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, my = (tri[0][1] + tri[1][1] + tri[2][1]) / 3, mz = (tri[0][2] + tri[1][2] + tri[2][2]) / 3, cc = colAt(mx, my, mz);
+      for (const v of tri) { P.push(...v); C.push(cc.r, cc.g, cc.b); } } }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, smoothShade(lam("omScar5", () => ({ vertexColors: true, side: THREE.DoubleSide })), 1.6, 0.08, "omScarSm5", 1)); m.castShadow = true; m.receiveShadow = true; m.name = "scar"; G.add(m);
+  // the old epoxy: pale grey seams along the old joints and a few cracks, lying on the broken rock
+  const ep = M("omEpoxyOld3", "#c8c3b7");
+  const onRock = (y: number, z: number, lift = 0.05) => V(scarX(y, z) - lift, y, z);
+  LEDGE_Y.slice(1, 5).forEach((yj, j) => { const za = -3.0 + 0.4 * Math.sin(j * 2.1), zb = 2.8 + 0.4 * Math.sin(j * 1.3 + 1);
+    const pts = Array.from({ length: 10 }, (_, k) => { const z = za + ((zb - za) * k) / 9; return onRock(yj + 0.22 + 0.14 * Math.sin(k * 1.9 + j), z, 0.07); });
+    G.add(seam(pts, 0.05, ep)); });
+  for (const [za, ya, zb, yb] of [[-1.6, -1.2, -0.6, -3.4], [1.4, -4.4, 2.2, -6.6], [-2.4, -8.8, -1.4, -9.5], [0.4, -10.4, 1.2, -12.2]] as [number, number, number, number][]) {
+    const pts = Array.from({ length: 7 }, (_, k) => { const u = k / 6; return onRock(ya + (yb - ya) * u, za + (zb - za) * u + 0.12 * Math.sin(k * 2.7), 0.06); });
+    G.add(seam(pts, 0.042, ep)); }
+  // the rod stubs: short bent ends of the steel pins that held the lower ledges, each in a collar of old epoxy
+  const iron = M("omRust2", "#8a5232");
+  for (const [sz, sy] of STUBS) { const b0 = onRock(sy, sz, -0.1), b1 = b0.clone().add(V(-0.55, 0.02, 0)), b2 = b1.clone().add(V(-0.25, -0.32, 0.04));
+    for (const [p, q] of [[b0, b1], [b1, b2]]) { const d = q.clone().sub(p), g = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, d.length(), 8), iron); g.position.copy(p).addScaledVector(d, 0.5); g.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); G.add(g); }
+    const col = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 6), ep); col.scale.set(0.45, 0.8, 0.8); col.position.copy(onRock(sy, sz, 0.02)); G.add(col); }
   G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
@@ -268,7 +302,13 @@ const buildCar = (): THREE.Group => { const G = new THREE.Group(), b = new Batch
   b.add(slope(0.55, 1.44, 1.15, 1.02, 1.42).translate(0, 0.015, 0.03), glass);
   for (const sx of [-1, 1]) b.add(B(sx * 0.88, 1.06, -1.12, sx * 0.9, 1.36, 0.78), glass);
   b.add(B(-0.92, 0.28, -2.5, 0.92, 0.42, -2.36), chrome); b.add(B(-0.92, 0.28, 2.36, 0.92, 0.42, 2.48), chrome);
-  for (const sx of [-1, 1]) { b.add(B(sx * 0.72 - 0.16, 0.66, -2.56, sx * 0.72 + 0.16, 0.84, -2.53), lamp);
+  // the tail lamps: a chrome bezel round a two-tone red lens with ribs across it and a white reversing lamp at its inner end
+  // (contact review 3: one flat red block read as a red card stuck on the car)
+  const lampD = M("omTailD", "#7e1a16"), rev = M("omTailW", "#eae6dc");
+  for (const sx of [-1, 1]) { const x0 = sx * 0.72 - 0.17, x1 = sx * 0.72 + 0.17, xi = sx > 0 ? x0 : x1;
+    b.add(B(x0 - 0.02, 0.645, -2.55, x1 + 0.02, 0.855, -2.525), chrome); b.add(B(x0, 0.66, -2.565, x1, 0.84, -2.54), lampD);
+    for (let k = 0; k < 3; k++) { const y = 0.672 + k * 0.058; b.add(B(Math.min(xi, xi + sx * 0.25), y, -2.575, Math.max(xi, xi + sx * 0.25), y + 0.04, -2.555).translate(sx * 0.07, 0, 0), lamp); }
+    b.add(B(Math.min(xi + sx * 0.01, xi + sx * 0.07), 0.672, -2.575, Math.max(xi + sx * 0.01, xi + sx * 0.07), 0.828, -2.555), rev);
     for (const z of [-1.45, 1.45]) { b.add(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 18).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), tire); b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.23, 14).rotateZ(Math.PI / 2).translate(sx * 0.8, 0.33, z), hub); } }
   b.build(G, true);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.305, 0.152), new THREE.MeshLambertMaterial({ map: plateTex() })); pl.rotation.y = Math.PI; pl.position.set(0, 0.58, -2.56); pl.name = "plate"; G.add(pl);
@@ -402,7 +442,7 @@ export function buildNotch(): NotchSet {
     for (let i = 0; i < p.count; i++) { const x = ROAD.x + p.getX(i), z = p.getZ(i) + 200; p.setXYZ(i, ox + x, groundY(x, z) + 0.06, z); } g.computeVertexNormals();
     const t = asphaltTex(); t.repeat.set(1, 140); const m = new THREE.Mesh(g, lam("omRoad", () => ({ map: t }))); m.receiveShadow = true; m.layers.set(NOINK); G.add(m); }
   const bridge = buildBridge(BRIDGE.L); bridge.position.set(ox + BRIDGE.x, BRIDGE.y, BRIDGE.z); G.add(bridge);
-  const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ), ROAD.carZ); G.add(car);
+  const car = buildCar(); car.position.set(ox + ROAD.carX, groundY(ROAD.carX, ROAD.carZ) + 0.06, ROAD.carZ); G.add(car);
   const sign = buildRouteSign(2.1); sign.position.set(ox + ROAD.signX, groundY(ROAD.signX, ROAD.signZ), ROAD.signZ); G.add(sign);
   // ---- the cloud bank (May 2003): soft grey cloud cards across the mountainside, turned to the lake ----
   const clouds: THREE.Mesh[] = [];

@@ -27,6 +27,8 @@ export const ST = { x: 245, z: 300, r: 70, y: -27 };
 export const LC = ST;
 /** the museum's hilltop pad, Overton */
 export const MUS = { x: 500, z: 1100, r: 42, y: 25 };
+/** how far the museum's knoll lifts its yard over the old pad (metres) */
+export const MUS_KNOLL = 11;
 /** the small house on the ridge above the terrace (stays above the lake) */
 export const RIDGE = { x: 334, z: 300 };
 /** the Muddy River's level before the dam (the channel bottom is at -62) */
@@ -54,6 +56,17 @@ export const lakeY = (x: number, z: number) => {
   // the museum's hilltop pad in Overton (level, its edge rounding down into the hill)
   const md = Math.hypot(x - MUS.x, z - MUS.z), km = 1 - sstep(MUS.r * 0.7, MUS.r * 1.6, md);
   y = y * (1 - km) + (MUS.y + 0.004 * (x - MUS.x)) * km;
+  // (round-4 group 11, review 3 N21: "on a hill in Overton" showed no hill: the pad was a shelf cut into the slope, the land
+  // rising behind it) the pad stands on its own knoll: its yard (34 m round to the west, south and east: every other museum
+  // shot's ground) is lifted MUS_KNOLL m and the knoll's sides fall away all round to the old ground by about 60 m out (inside
+  // the fine ground sheet's sunk margin)
+  // its north side (behind the building's north end, where no other shot stands) falls away close to the building, so from
+  // down that slope the museum stands at the top of the hill
+  // (a concave profile there, steepest at the brow, so the brow hides little of the building from down the slope); its south
+  // side's top reaches out to 57 m (the rebuilt pueblo's and pit house's yard, where shot 21's far worker stands)
+  const tn = md > 1e-3 ? clamp01((z - MUS.z) / md) : 0, ts = md > 1e-3 ? clamp01((MUS.z - z) / md) : 0, rf = 34 - 18 * tn * tn + 23 * ts * ts, rk = 62 - 4 * tn * tn + 10 * ts * ts;
+  const ku = clamp01((md - rf) / (rk - rf)), pS = 1 - ku * ku * (3 - 2 * ku), pN = (1 - ku) * (1 - ku);
+  y += MUS_KNOLL * (pS + (pN - pS) * tn * tn);
   return y;
 };
 /** the same in GLSL (for the water: depth under the surface, the shore's edge) */
@@ -109,6 +122,10 @@ export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4,
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);
   return [P.cx + lx * c - lz * s, P.cz + lx * s + lz * c]; };
 export type PropKind = "shovel" | "sifter" | "barrow" | "pot" | "notebook" | "paper" | "crate" | "bricks" | "brick" | "tent" | "grip" | "pencil" | "stone" | "newwall" | "heap" | "flag" | "ruin";
+/** the half-built museum's back wall height (a few courses up: the museum shot lays the next course on it) */
+export const MUS_BACK_H = 0.85;
+/** a stack of mud bricks in the yard north of the half-built museum (the museum shot's first picture: x, z) */
+export const MUS_STACK: [number, number] = [MUS.x - 0.85, MUS.z + 14.4];
 export const MUS_DOOR: [number, number] = [MUS.x - 6.2, MUS.z];
 export const RE_PUEBLO: Plan = { cx: MUS.x - 4, cz: MUS.z - 21, nx: 3, nz: 2, cell: 2.5, ry: 0, skip: new Set(), two: new Set(["2,0", "2,1"]) };
 export const PIT: [number, number] = [MUS.x + 5, MUS.z - 31];
