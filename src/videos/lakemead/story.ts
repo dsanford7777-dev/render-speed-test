@@ -630,7 +630,7 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const c0: Shot = i === 0 ? /* (Lake Mead fix 9: from high off the nose the clean wreck read as a cross, captions on the fuselage) low off its right front quarter */ { pos: Dp(FA[0], FA[1], FA[2]), look: Dp(FA[3], FA[4], FA[5]), fov: FA[6], roll: 0.03 } : { pos: Dp(FB[0], FB[1], FB[2]), look: Dp(FB[3], FB[4], FB[5]), fov: FB[6], roll: -0.02 };
     const c1: Shot = i === 0 ? { pos: Dp(FA[0] - 0.9, FA[1] - 0.4, FA[2] - 0.6), look: Dp(FA[3], FA[4], FA[5]), fov: FA[6], roll: -0.02 } : { pos: Dp(FB[0] + 2.4, FB[1] - 0.8, FB[2] + 2.0), look: Dp(FB[3], FB[4], FB[5]), fov: FB[6], roll: 0.01 };
     return { light: "deep", dof: 0, focus: WR_MID, wreck: Y2001, planeCrop: true, fore: foreAt(c0, 0.15, MOUND),
-      cam: mv(s, f, c0, c1), subjects: [["the bomber", WR_MID, 4]] }; },
+      cam: mv(s, f, c0, c1), subjects: [["the bomber", i === 0 ? WR_NOSE : WR_MID, 4]] /* (Lake Mead fix 13) A head-on: its middle is behind the nose */ }; },
   // And now, the lake is giving it back.: today, from high over the shrunken lake, its pale bathtub ring, and the bomber's dark
   // shape under the water where it lies
   // (Lake Mead fix 6: a small shape over a lower half of empty blue, one setup 2.1 s) A: high and close over the water, the
