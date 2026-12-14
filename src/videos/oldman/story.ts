@@ -273,18 +273,21 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
     const lk = add(e, Math.sin(az) * Math.cos(el) * 100, Math.sin(el) * 100, Math.cos(az) * Math.cos(el) * 100);
     // the surveyors' own eye line from the valley floor, on a medium-long lens (contact review 3: four pictures shared one low
     // view up the slab; the other two now look from out over the notch): the face high on the top of its cliff, the wall under it
-    const lk2 = add(lk, 0, -100 * Math.tan((2.8 * PI) / 180), 0);
-    const cam = move({ pos: e, look: lk2, fov: 9.2 }, { pos: add(e, 0.4, 0, 0), look: lk2, fov: 9 }, f, SV2, s.b);
-    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, subjects: [["the face", FACE_PT, 5]] }; },
+    // (contact review 3: the caption ran across the chin ledges: the face now sits whole at about 20-42 % down, a tighter lens so
+    // it reads bigger, the captions on the wall well under the chin)
+    const lk2 = add(lk, 0, -100 * Math.tan((1.3 * PI) / 180), 0);
+    const cam = move({ pos: e, look: lk2, fov: 7.2 }, { pos: add(e, 0.4, 0, 0), look: lk2, fov: 7.0 }, f, SV2, s.b);
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 700, fogFar: 4200, face: "bare", subjects: [["the face", FACE_PT, 5]] }; },
   // five granite ledges on Cannon Mountain that made an old man's profile.: close round the five ledges from below their front,
   // the face high in the frame; on "that made an old man's profile" a whip to the long lens from the lake: the profile on the sky
   ledges: (s, f) => {
     if (f < L2) { const cam = orbit({ a: s.a, b: L2 }, f, FL(-3.5, -8.0, -1), 42, -34, -22, -6, -4, 42, -3.2);
-      return { light: "summer", dof: 0.02, focus: FC, cam, subjects: [["the face", FACE_PT, 5]] }; }
+      // no rods and no epoxy in 1805 (contact review 3: the rods' ends on the forehead's top read as arrows or twigs stuck in the rock)
+      return { light: "summer", dof: 0.02, focus: FC, cam, face: "bare", subjects: [["the face", FACE_PT, 5]] }; }
     // from out over the notch and a little above the face (contact review 3: not the hook's low view up the slab's edge): the
     // profile against the forest far below, the face above the captions
     const cam = move({ pos: FL(-14, 6, -45), look: FL(-4, -10.9, 0), fov: 48 }, { pos: FL(-13.4, 5.8, -43), look: FL(-4, -10.9, 0), fov: 48 }, f, L2, s.b);
-    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, subjects: [["the face", FACE_PT, 5]] }; },
+    return { light: "summer", dof: 0.0, focus: FC, cam, fogNear: 900, fogFar: 5200, face: "bare", subjects: [["the face", FACE_PT, 5]] }; },
   // 40 feet tall, 1,200 feet up.: the face in profile with a hiker on the forehead's top pointing down at it (his size against
   // its 40 feet); on "1,200 feet up" a whip to the view from the forehead's top: the brow's rock in front, and far below it the
   // lake, the forest and the highway

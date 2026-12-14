@@ -249,19 +249,19 @@ const stoneG = (l: number, h: number, t: number, k: number) => { const g = new T
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.16 * ph(x * 3, y * 3, z * 3, k); p.setXYZ(i, x * n, y * (0.86 + 0.14 * n), z * n); } g.computeVertexNormals(); return g; };
 /** a rubble-stone wall stub from (ax, az) to (bx, bz): courses of rough stones laid in mud, the top course broken off unevenly,
  *  a low earth mound of fallen stuff along its foot (Lost City review 1: box slabs read as crates, a lattice or a trellis) */
-export const stoneWall = (b: Batch, mats: THREE.Material[], mound: THREE.Material, ax: number, az: number, bx: number, bz: number, gy: (x: number, z: number) => number, h: number, t: number, k: number, broken = true) => {
+export const stoneWall = (b: Batch, mats: THREE.Material[], mound: THREE.Material, ax: number, az: number, bx: number, bz: number, gy: (x: number, z: number) => number, h: number, t: number, k: number, broken = true, ss = 1) => {
   const L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, ang = Math.atan2(bz - az, bx - ax), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -ang, 0));
-  const CH = 0.15, nc = Math.max(1, Math.round(h / CH));
+  const CH = 0.15 * ss, nc = Math.max(1, Math.round(h / CH));
   for (let c = 0; c < nc; c++) { let s0 = (c % 2) * 0.17 - 0.1; let j = 0;
     // how far along the wall this course still stands (the top courses broken back)
     const keep0 = broken && c >= nc - 2 ? 0.25 * rr(k * 3.7 + c) : 0, keep1 = broken && c >= nc - 2 ? 1 - 0.3 * rr(k * 5.9 + c) : 1;
-    while (s0 < L + 0.1) { const sl = 0.2 + 0.16 * rr(k * 13.1 + c * 7 + j); const u = (s0 + sl / 2) / L; j++;
+    while (s0 < L + 0.1) { const sl = (0.2 + 0.16 * rr(k * 13.1 + c * 7 + j)) * ss; const u = (s0 + sl / 2) / L; j++;
       if (u < keep0 || u > keep1 || (broken && c === nc - 1 && rr(k * 2.3 + c * 11 + j) < 0.35)) { s0 += sl + 0.02; continue; }
       const x = ax + ux * (s0 + sl / 2) + (rr(k + j * 3.3 + c) - 0.5) * 0.04 * uz, z = az + uz * (s0 + sl / 2) - (rr(k + j * 3.3 + c) - 0.5) * 0.04 * ux, sh = CH * (0.85 + 0.3 * rr(k * 7 + j + c * 5));
       const y = gy(x, z) - 0.05 + c * CH + sh / 2;
       b.add(stoneG(sl + 0.04, sh, t * (0.85 + 0.2 * rr(k * 9 + j * 2 + c)), k * 31 + j * 7 + c), mats[Math.floor(rr(k * 17.3 + j * 5.1 + c * 2.7) * mats.length)], new THREE.Matrix4().compose(V(x, y, z), q, V(1, 1, 1)));
       s0 += sl + 0.015; } }
-  if (broken) { // the mound of fallen stone and melted mud along the foot, on both sides
+  if (broken && ss <= 1) { // the mound of fallen stone and melted mud along the foot, on both sides
     const g = new THREE.SphereGeometry(0.5, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(L + 0.3, 0.22 + 0.18 * h, t + 0.6); const p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setY(i, y * (0.8 + 0.4 * (ph(x * 2, 0, z * 2, k) + 0.5))); } g.computeVertexNormals();
     const x = (ax + bx) / 2, z = (az + bz) / 2; b.add(g, mound, new THREE.Matrix4().compose(V(x, gy(x, z) - 0.08, z), q, V(1, 1, 1)));
@@ -272,8 +272,16 @@ export const stoneMats = () => [M("lcStone1", "#a89074", { flatShading: true }),
  *  heaped with rubble; muted tan and grey (never one saturated orange) */
 const ruins = (G: THREE.Group, plans: Plan[]) => { const b = new Batch(), ms = stoneMats(), mound = M("lcMound", "#b99a78", { flatShading: true });
   const gy = (x: number, z: number) => lakeY(x, z);
-  plans.forEach((P, pi) => { walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < 0.24) return;
-      const h = 0.6 + 0.9 * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true); });
+  plans.forEach((P, pi) => { walls(P).forEach(([ax, az, bx, bz, k]) => { const kk = k + pi * 1000; if (rr(kk * 1.7) < (P.gap ?? 0.24)) return;
+      const [h0, hx] = P.ruinH ?? [0.6, 0.9], h = h0 + hx * rr(kk * 3.1); stoneWall(b, ms, mound, ax, az, bx, bz, gy, h, 0.4, kk, true, P.stoneS ?? 1); });
+    // a packed-earth floor in every room, darker than the sand, so each room reads as a room between its walls
+    if (P.floor) { const fm = M(`lcFloor${pi}`, P.floor, { flatShading: true }), w = P.cell - 0.45, c = Math.cos(P.ry), sn = Math.sin(P.ry);
+      for (let i = 0; i < P.nx; i++) for (let kq = 0; kq < P.nz; kq++) { if (P.skip.has(`${i},${kq}`)) continue; const [x0, z0] = cellAt(P, i, kq), g = new THREE.PlaneGeometry(w, w, 8, 8); g.rotateX(-Math.PI / 2);
+        const pp = g.attributes.position as THREE.BufferAttribute; for (let v = 0; v < pp.count; v++) { const lx = pp.getX(v), lz = pp.getZ(v), x = x0 + lx * c - lz * sn, z = z0 + lx * sn + lz * c; pp.setXYZ(v, x, gy(x, z) + 0.06, z); }
+        g.computeVertexNormals(); b.add(g, fm, new THREE.Matrix4());
+        // a fallen stone or two lying on the floor of about half the rooms
+        for (let r = 0; r < 2; r++) { const kk = i * 17 + kq * 5 + r * 3 + pi * 100; if (rr(kk * 2.9) < 0.55) continue; const sz = (0.22 + 0.14 * rr(kk * 1.3)) * (P.stoneS ?? 1), lx = (rr(kk * 4.7) - 0.5) * w * 0.6, lz = (rr(kk * 6.1) - 0.5) * w * 0.6, x = x0 + lx * c - lz * sn, z = z0 + lx * sn + lz * c;
+          b.add(stoneG(sz * 1.3, sz * 0.55, sz, kk), ms[r % ms.length], new THREE.Matrix4().compose(V(x, gy(x, z) + 0.06 + sz * 0.15, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15, rr(kk) * 3, 0.1)), V(1, 1, 1))); } } }
   });
   b.build(G); shadowAll(G); };
 

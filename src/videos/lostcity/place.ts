@@ -86,10 +86,15 @@ export const damY = (x: number, z: number) => { const c = 6 * Math.sin(z * 0.013
 
 // ---- the houses (plans shared by the sets and the story) ----
 /** a house of rooms: nx by nz cells of `cell` metres round (cx, cz), turned ry; rooms in `skip` left out; `two`: a second storey */
-export type Plan = { cx: number; cz: number; nx: number; nz: number; cell: number; ry: number; skip: Set<string>; two: Set<string> };
+export type Plan = { cx: number; cz: number; nx: number; nz: number; cell: number; ry: number; skip: Set<string>; two: Set<string>;
+  /** as a ruin: its walls' lowest height and the extra up to the tallest (metres), and the share of wall pieces fallen away */ ruinH?: [number, number]; gap?: number;
+  /** as a ruin: its stones' size (1 = the city's rubble; bigger: no rubble mound along the feet) and a packed-earth floor colour in every room */ stoneS?: number; floor?: string };
 export const BIG: Plan = { cx: LC.x + 6, cz: LC.z + 4, nx: 12, nz: 11, cell: 2.6, ry: 0.06,
   skip: new Set(["0,0", "1,0", "0,1", "9,10", "8,10", "9,9", "0,10", "9,0", "4,5", "5,5", "4,6", "5,6", "4,4", "5,4"]), two: new Set(["6,7", "7,7", "6,8", "7,8", "8,7", "8,8", "1,3", "2,3", "1,4", "2,4"]) };
-export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 6, nz: 4, cell: 2.5, ry: -0.08, skip: new Set(), two: new Set() };
+// (Lost City review 3, shot 6: "houses of 20 rooms" read as an even rubble field) the small house's walls stand taller and
+// nearly whole (a few fallen pieces for doorways), of bigger blocks (not pebbles), with dark packed-earth floors, so its 20 rooms
+// (4 across, 5 deep) read as rooms
+export const SMALL: Plan = { cx: LC.x + 30, cz: LC.z - 26, nx: 4, nz: 5, cell: 2.3, ry: -0.08, skip: new Set(), two: new Set(), ruinH: [1.0, 0.45], gap: 0.1, stoneS: 1.7, floor: "#9a7b5c" };
 export const RIDGEP: Plan = { cx: RIDGE.x, cz: RIDGE.z, nx: 3, nz: 2, cell: 2.4, ry: 0.2, skip: new Set(), two: new Set() };
 /** a cell's centre (world, set-local lake) */
 export const cellAt = (P: Plan, i: number, k: number): [number, number] => { const lx = (i - (P.nx - 1) / 2) * P.cell, lz = (k - (P.nz - 1) / 2) * P.cell, c = Math.cos(P.ry), s = Math.sin(P.ry);
