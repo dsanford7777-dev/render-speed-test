@@ -399,6 +399,11 @@ const stone = () => { const b = new Batch(), g = new THREE.Group(); b.add(stoneG
 /** a wall being built about AD 1100: three courses of stone laid in mud, the top one half laid, a mud pot beside it */
 const newwall = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, stoneMats(), M("lcMound", "#b99a78"), -1.1, 0, 1.1, 0, () => 0, 0.62, 0.4, 41, false);
   b.build(g); shadowAll(g); return g; };
+/** a ruined wall stub of the 1920s city, 2.6 m long, broken off unevenly with its mound of fallen stone (Lost City review 3,
+ *  shot 4: "reported ruins along the Muddy River" showed no ruins): laid out as rooms in a shot's props; each copy a new seed */
+let ruinN = 0;
+const ruin = () => { const b = new Batch(), g = new THREE.Group(); stoneWall(b, stoneMats(), M("lcMound", "#b99a78", { flatShading: true }), -1.3, 0, 1.3, 0, () => 0, 0.75, 0.42, 61 + 37 * ruinN++, true);
+  b.build(g); shadowAll(g); return g; };
 /** a stack of adobe bricks */
 /** a sun-dried adobe block's face: mud brown, darker toward the edges, flecked with straw (round 3: plain flat-shaded boxes read as
  *  planks and cardboard boxes) */
@@ -415,16 +420,28 @@ const tent = () => { const g = new THREE.Group(), cm = M("lcCanvas", "#e8e2d2", 
   const sh = new THREE.Shape(); sh.moveTo(-1.6, 0); sh.lineTo(-1.6, 1.1); sh.lineTo(0, 2.3); sh.lineTo(1.6, 1.1); sh.lineTo(1.6, 0); sh.closePath();
   const e = new THREE.ExtrudeGeometry(sh, { depth: 3.6, bevelEnabled: false }); e.translate(0, 0, -1.8); g.add(new THREE.Mesh(e, cm));
   const door = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), M("lcTentD", "#8a7a5a")); door.position.set(0, 0.7, 1.81); g.add(door); shadowAll(g); return g; };
-/** a flag on a pole: a 3 m pole with a gilt ball, the Stars and Stripes (13 stripes, a blue canton with white dots), hanging in
- *  gentle folds (the governor's visit: the line names him, so his office is shown) */
+/** a flag on a pole: a 3 m pole with a gilt ball, flying Nevada's state flag as it was in 1924 (Clara Crisler's 1915 design:
+ *  a blue field, the state seal in the middle, 36 stars round it for the 36th state), hanging in gentle folds. (Lost City
+ *  review 3: the Stars and Stripes is federal and said nothing about a governor or Nevada; no lettering, so no unverified text) */
 const flag = () => { const g = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 3.0, 8), M("lcPole", "#6a5a48")); pole.position.y = 1.5; g.add(pole);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), M("lcGilt", "#d8b040")); ball.position.y = 3.04; g.add(ball);
-  const cv = document.createElement("canvas"); cv.width = 380; cv.height = 200; const x = cv.getContext("2d")!; for (let i = 0; i < 13; i++) { x.fillStyle = i % 2 ? "#f4f0e8" : "#c8302c"; x.fillRect(0, (i * 200) / 13, 380, 200 / 13 + 1); }
-  x.fillStyle = "#283c78"; x.fillRect(0, 0, 152, 108); x.fillStyle = "#f4f0e8"; for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { x.beginPath(); x.arc(14 + c * 25 + (r % 2) * 12, 12 + r * 21, 4.5, 0, 7); x.fill(); }
+  const cv = document.createElement("canvas"); cv.width = 380; cv.height = 220; const x = cv.getContext("2d")!; x.fillStyle = "#24408c"; x.fillRect(0, 0, 380, 220);
+  const cx = 190, cy = 110;
+  // the ring of 36 stars
+  const star = (sx: number, sy: number, r: number) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.42 : r; x.lineTo(sx + rr * Math.cos(a), sy + rr * Math.sin(a)); } x.closePath(); x.fill(); };
+  x.fillStyle = "#f4f0e0"; for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; star(cx + 92 * Math.cos(a), cy + 84 * Math.sin(a), 6.5); }
+  // the seal: a gold ring round a little picture of the state (sky, sun over snowy mountains, green valley, a mine's trestle)
+  x.fillStyle = "#d8b040"; x.beginPath(); x.arc(cx, cy, 62, 0, 7); x.fill(); x.fillStyle = "#f4ecd0"; x.beginPath(); x.arc(cx, cy, 55, 0, 7); x.fill();
+  x.save(); x.beginPath(); x.arc(cx, cy, 50, 0, 7); x.clip(); x.fillStyle = "#8cc4e8"; x.fillRect(cx - 50, cy - 50, 100, 100);
+  x.fillStyle = "#f2c840"; x.beginPath(); x.arc(cx + 2, cy - 8, 14, 0, 7); x.fill();
+  x.fillStyle = "#7a6a8a"; x.beginPath(); x.moveTo(cx - 52, cy + 10); x.lineTo(cx - 26, cy - 22); x.lineTo(cx - 8, cy + 2); x.lineTo(cx + 18, cy - 26); x.lineTo(cx + 52, cy + 8); x.lineTo(cx + 52, cy + 20); x.lineTo(cx - 52, cy + 20); x.fill();
+  x.fillStyle = "#f4f4f4"; x.beginPath(); x.moveTo(cx - 33, cy - 14); x.lineTo(cx - 26, cy - 22); x.lineTo(cx - 19, cy - 14); x.fill(); x.beginPath(); x.moveTo(cx + 11, cy - 18); x.lineTo(cx + 18, cy - 26); x.lineTo(cx + 25, cy - 18); x.fill();
+  x.fillStyle = "#5a9a48"; x.fillRect(cx - 52, cy + 12, 104, 40); x.fillStyle = "#c8a050"; x.fillRect(cx - 52, cy + 30, 104, 22);
+  x.strokeStyle = "#5a4030"; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - 40, cy + 28); x.lineTo(cx - 40, cy + 8); x.lineTo(cx - 14, cy + 8); x.lineTo(cx - 14, cy + 28); x.stroke(); x.restore();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-  const fg = new THREE.PlaneGeometry(1.2, 0.66, 16, 1); const pp = fg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = (pp.getX(i) + 0.6) / 1.2; pp.setZ(i, 0.07 * Math.sin(u * 9) * u); pp.setY(i, pp.getY(i) - 0.12 * u * u); } fg.computeVertexNormals();
+  const fg = new THREE.PlaneGeometry(1.2, 0.7, 16, 1); const pp = fg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pp.count; i++) { const u = (pp.getX(i) + 0.6) / 1.2; pp.setZ(i, 0.07 * Math.sin(u * 9) * u); pp.setY(i, pp.getY(i) - 0.12 * u * u); } fg.computeVertexNormals();
   const f = new THREE.Mesh(fg, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide, emissive: "#ffffff", emissiveIntensity: 0.25, emissiveMap: t })); f.position.set(0.63, 2.6, 0); g.add(f); shadowAll(g); return g; };
-const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall, heap, flag };
+const MAKERS: Record<PropKind, () => THREE.Object3D> = { shovel, sifter, barrow, pot, notebook, paper: newspaper, crate, bricks, brick, tent, grip, pencil, stone, newwall, heap, flag, ruin };
 export class Props { private pool = new Map<PropKind, THREE.Object3D[]>(); constructor(private G: THREE.Group) {}
   begin() { for (const l of this.pool.values()) l.forEach((o) => (o.visible = false)); }
   use(kind: PropKind, i: number) { let l = this.pool.get(kind); if (!l) this.pool.set(kind, (l = [])); while (l.length <= i) { const o = MAKERS[kind](); o.visible = false; this.G.add(o); l.push(o); } l[i].visible = true; return l[i]; } }
