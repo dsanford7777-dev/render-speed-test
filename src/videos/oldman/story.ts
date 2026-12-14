@@ -67,7 +67,11 @@ export type Person3 = { who: string; p: V3; expr: Expr; look?: number; headTilt?
   side?: { phase: number; mirror: boolean; stride?: number; carry?: V3; carry2?: V3; stand?: boolean; point?: V3; sit?: boolean } };
 export type CardKind = "emblem" | "coin";
 export type Card = { kind: CardKind; p: V3; spin: number; s: number };
-export type Tool = { kind: "compass" | "trowel" | "wand" | "broom" | "sledge" | "tank" | "wrench" | "drill" | "mist"; p: V3; dir: V3 };
+export type Tool = { kind: "compass" | "trowel" | "wand" | "broom" | "sledge" | "tank" | "wrench" | "drill" | "mist" | "caulk" | "jet" | "splash"; p: V3; dir: V3;
+  /** which way the tool's local +z points (its roll about dir), e.g. a caulking gun's barrel side, its grip hanging opposite */
+  up?: V3;
+  /** stretch along dir (the jet: its length in metres) */
+  len?: number };
 export type St3 = {
   light: "summer" | "grey" | "morning" | "room";
   cam: Cam; dof?: number; focus?: V3; closeup?: boolean; near?: number; shadowR?: number; sun?: V3; fogNear?: number; fogFar?: number;
@@ -77,6 +81,8 @@ export type St3 = {
   rods?: boolean;
   /** the moss patches on the forehead's top (only where the caretakers spray it off) */
   moss?: boolean;
+  /** a paler, wider contact shadow under people (close views down onto bare rock, where the dark blob read as a hole) */
+  softShadow?: boolean;
   /** the chamber's flags (1945 only) */
   flags?: boolean;
   /** the forehead block tipped forward (radians, about its top back edge): "the forehead was slipping" */
@@ -153,6 +159,8 @@ const FL = (x: number, y: number, z: number): V3 => [FACE.x + x, FACE.y + y, FAC
 const FC: V3 = FL(-3.5, -6.5, 0), FACE_PT: V3 = FL(-5.2, -6.2, -3.6);
 /** the ledges' top (the forehead's flat top, with its bevel) */
 const TOPY = 0.17;
+/** the caulking gun (world.ts tool "caulk"): its nozzle tip from the hand on its grip, along the barrel and to the barrel side */
+const CAULK_TIP = 0.56, CAULK_UP = 0.08;
 /** someone standing (or kneeling) on the forehead's top: y0 says how far that is above the ground model under them */
 const onTop = (x: number, z: number): { p: V3; y0: number } => { const p = FL(x, TOPY, z); return { p, y0: p[1] - groundY(p[0], p[2]) }; };
 /** the classic view: from Profile Plaza's markers up to the face (a unit vector from the face toward the viewer) */
@@ -382,18 +390,26 @@ export const SPECS: Record<string, (s: ShotDef, f: number) => St3> = {
       return { light: "summer", dof: 0.0, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4], ["the face", FACE_PT, 5]] }; }
     const cam = move({ pos: FL(-3.4, -3.55, -6.2), look: add(NP, 0, 0.3, 0), fov: 46 }, { pos: FL(-3.7, -3.5, -5.85), look: add(NP, 0, 0.3, 0), fov: 46 }, f, HG2, s.b), h = hang(cam);
     return { light: "summer", dof: 0.03, focus: NP, cam, cable: h.cable, hoist: HOIST, people: h.people, grips: h.hw, gripR: 0.024, subjects: [["Niels", add(NP, 0, 0.8, 0), 0.4]] }; },
-  // sealed the cracks with epoxy: on the forehead's top, on one knee, pressing grey epoxy into the long crack with a trowel, the
-  // trowel's tip high in the frame, clear of the captions; on "and sprayed off the moss" a whip round to him at the brow's edge,
-  // a mist from the sprayer's wand onto a patch of moss
+  // sealed the cracks with epoxy: seen from the cliff top inland, low, looking out across the forehead toward the brow and the
+  // far side of the notch (the sky and the far mountains fill the top); Niels kneels beyond the long crack, smiling, a caulking
+  // gun in both hands (one on its pistol grip, one under the barrel), its nozzle on the crack at screen right, the grey epoxy bead
+  // along it; the 1916 rods run out from the bottom of the frame (contact review 3: the nozzle met the crack behind the caption,
+  // the top quarter was a flat grey wall, a dark blob under him read as a hole, a dash mouth, a thin stick for a gun)
+  // on "and sprayed off the moss" a whip round to him at the brow's edge, a thin jet from the sprayer's wand onto a patch of moss
   epoxy: (s, f) => {
-    if (f < EP2) { const T = onTop(-0.3, -1.05), g: V3 = FL(-0.82, 0.5, -1.1), tip: V3 = FL(-0.95, 0.24, -1.15);
-      const cam = move({ pos: FL(-3.3, 2.7, -3.6), look: FL(-0.6, 0.53, -1.05), fov: 44 }, { pos: FL(-3.0, 2.6, -3.3), look: FL(-0.6, 0.53, -1.05), fov: 44 }, f, s.a, EP2);
-      return { light: "summer", dof: 0.04, focus: g, cam, rods: false, tools: [{ kind: "trowel", p: g, dir: nrm(sub(tip, g)) }], grips: [g], gripR: 0.024,
-        people: [P("niels", T.p, "set", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [g] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the crack", tip, 0.1]] }; }
+    if (f < EP2) { const T = onTop(-1.25, -0.1), tip: V3 = FL(-0.97, 0.2, -1.0), up: V3 = [0, 1, 0];
+      const cam = move({ pos: FL(2.45, 1.55, -2.9), look: FL(-0.93, 0.2, -0.55), fov: 46 }, { pos: FL(2.25, 1.5, -2.75), look: FL(-0.93, 0.2, -0.55), fov: 46 }, f, s.a, EP2), r = camRight(cam);
+      // the gun lies across him in the picture's plane: its barrel running down to screen right onto the crack
+      const d = nrm([r[0] * 0.75, -0.55, r[2] * 0.75]), uz = nrm(sub(up, sc(d, d[1])));
+      const g = sub(sub(tip, sc(d, CAULK_TIP)), sc(uz, CAULK_UP)), g2 = add(g, ...add(sc(d, 0.2), ...sc(uz, 0.03)));
+      return { light: "summer", dof: 0.03, focus: tip, cam, rods: false, softShadow: true, tools: [{ kind: "caulk", p: g, dir: d, up }], grips: [g, g2], gripR: 0.024,
+        fg: [fgAt(cam, "toolbox", 2.0, -0.1, 0.5), fgAt(cam, "shrub", 2.1, 0.33, 0.2, 0.4)],
+        people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [g, g2] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the crack", tip, 0.1]] }; }
     const T = onTop(-1.25, -0.35), w0: V3 = FL(-1.72, 0.78, -0.75), moss: V3 = FL(-0.7, 0.2, -1.6), wd = nrm(sub(moss, w0)), w1 = add(w0, ...sc(wd, 0.3)), nz = add(w0, ...sc(wd, 0.6));
-    // turned toward the brow (contact review 3: the cliff top's rise behind read as a grey block at the left); the tank is out of frame
+    // turned toward the brow (contact review 3: the cliff top's rise behind read as a grey block at the left); the tank is out of frame;
+    // the spray is a thin jet with a splash where it hits the moss (contact review 3: a translucent white cone read as a torch beam)
     const cam = move({ pos: FL(0.4, 1.6, -5.2), look: FL(-1.5, 0.4, -1.4), fov: 46 }, { pos: FL(0.2, 1.55, -4.9), look: FL(-1.5, 0.4, -1.4), fov: 46 }, f, EP2, s.b);
-    return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "mist", p: nz, dir: wd }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
+    return { light: "summer", dof: 0.04, focus: w0, cam, rods: false, moss: true, softShadow: true, tools: [{ kind: "wand", p: w0, dir: wd }, { kind: "jet", p: nz, dir: wd, len: Math.hypot(...sub(moss, nz)) }, { kind: "splash", p: moss, dir: [0, 1, 0] }, { kind: "tank", p: FL(-0.55, TOPY, 0.45), dir: [0, 1, 0] }], grips: [w0, w1], gripR: 0.024,
       people: [P("niels", T.p, "smile", 0, { mode: "kneel", y0: T.y0, heading: yawTo(T.p, cam.pos), hw: [w0, w1] })], subjects: [["Niels", head(T.p, 1.05), 0.25], ["the moss", moss, 0.2]] }; },
   // The crew called it the Old Man's shave and a haircut.: two of the crew laughing on the forehead's top, seen from the cliff
   // top behind them: one sweeping the loosened moss off with a broom, the other laughing beside him; beyond them the brow's
