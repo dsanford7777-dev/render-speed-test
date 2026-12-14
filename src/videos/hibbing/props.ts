@@ -2,16 +2,17 @@
 // it). Each is built once per use, local origin on the ground under its middle, its front toward local -z (the cameras' side);
 // `w` stretches the long ones (bench, rail, bar, kerb). Sets' rules: no ink line, nothing floats, every leg reaches the floor.
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Batch, boxGeo, V } from "../bridge/build";
 import { planksHD } from "../bridge/paint";
 import { M } from "../frozen/fsets";
 import { lam } from "../bridge/build";
 import { NOINK } from "../bridge/ink";
 
-export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk";
+export type FgKind = "bench" | "rail" | "barrel" | "crate" | "hydrant" | "hydrantOld" | "post" | "buckets" | "chair" | "bar" | "kerb" | "reel" | "ladder" | "desk" | "ore" | "logs" | "lamp" | "boulders" | "viewer";
 /** width (along local x) and height of each, for the framing measurements */
 export const FG_SIZE: Record<FgKind, [number, number]> = { bench: [1.6, 0.9], rail: [2.4, 1.0], barrel: [0.62, 0.9], crate: [0.62, 0.62], hydrant: [0.42, 0.78], hydrantOld: [0.4, 0.95],
-  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84] };
+  post: [0.2, 1.05], buckets: [0.7, 0.38], chair: [0.48, 0.95], bar: [2.4, 1.1], kerb: [3.0, 0.16], reel: [1.5, 1.35], ladder: [0.5, 3.2], desk: [2.0, 0.84], ore: [3.0, 1.2], logs: [3.2, 0.8], lamp: [0.4, 4.4], boulders: [4.5, 1.6], viewer: [0.5, 1.45] };
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
 const cyl = (rt: number, rb: number, h: number, x: number, y: number, z: number, n = 16) => new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
 
@@ -62,5 +63,31 @@ export const buildProp = (kind: FgKind, w0 = 0): THREE.Group => {
     const pap = M("fdPapers", "#ece4cc"); b.add(B(-w / 2, 0, -0.28, w / 2, 0.8, 0.28), dark); b.add(B(-w / 2 - 0.03, 0.8, -0.31, w / 2 + 0.03, 0.84, 0.31), oak);
     for (let x = -w / 2 + 0.3; x < w / 2 - 0.15; x += 0.6) b.add(B(x - 0.22, 0.12, -0.29, x + 0.22, 0.7, -0.28), oak);
     for (const x of [-w / 4, w / 4]) b.add(new THREE.BoxGeometry(0.22, 0.004, 0.28).rotateY(0.15 * Math.sign(x)).translate(x, 0.845, 0.02), pap); }
+  if (kind === "ore") { // a heap of iron ore dumped by the street: rust-red lumps, flat-shaded, heaped up to the middle
+    const ore = lam("hbOreHeap", () => ({ color: "#9a4428", flatShading: true })), ore2 = lam("hbOreHeap2", () => ({ color: "#7a3220", flatShading: true }));
+    b.add(new THREE.DodecahedronGeometry(1, 1).scale(w / 2, 0.75, 0.9).translate(0, 0.05, 0), ore);
+    for (let k = 0; k < 9; k++) { const a = k * 2.4, rr2 = 0.18 + ((k * 37) % 10) / 40; b.add(new THREE.DodecahedronGeometry(rr2, 0).rotateY(a).translate(Math.cos(a) * w * 0.42, rr2 * 0.6, Math.sin(a) * 0.85), k % 2 ? ore : ore2); } }
+  if (kind === "logs") { // spare rollers: peeled logs stacked in a low pyramid across the ground (round ends toward the cameras' sides)
+    const log = lam("hbLog", () => ({ color: "#8a6a48" })), end = M("hbLogEnd", "#c8a878");
+    const lay = [[-0.36, 0.17], [0, 0.17], [0.36, 0.17], [-0.18, 0.47], [0.18, 0.47]];
+    for (const [z, y] of lay) { b.add(cyl(0.17, 0.17, w, 0, 0, 0, 12).rotateZ(Math.PI / 2).translate(0, y, z), log);
+      for (const sx of [-1, 1]) b.add(new THREE.CircleGeometry(0.163, 12).rotateY(sx * Math.PI / 2).translate(sx * (w / 2 + 0.002), y, z), end); } }
+  if (kind === "viewer") { // a coin-operated viewer at a lookout: a green pedestal on a round foot, a head with two big lenses
+    // toward the view (+z) and a hood over the eyepieces on the back
+    const grn = M("fdPrViewG", "#2e5a44"), dk = M("fdPrViewD", "#1e2a26"), gl = M("fdPrViewL", "#9ab8c8");
+    b.add(cyl(0.2, 0.24, 0.08, 0, 0.04, 0), grn); b.add(cyl(0.06, 0.08, 1.12, 0, 0.62, 0), grn);
+    b.add(B(-0.24, 1.12, -0.16, 0.24, 1.4, 0.14), grn); b.add(B(-0.2, 1.36, -0.24, 0.2, 1.44, -0.12), dk);
+    for (const sx of [-1, 1]) { b.add(new THREE.CylinderGeometry(0.08, 0.09, 0.16, 14).rotateX(Math.PI / 2).translate(sx * 0.11, 1.26, 0.2), grn); b.add(new THREE.CircleGeometry(0.07, 14).translate(sx * 0.11, 1.26, 0.285), gl);
+      b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.08, 10).rotateX(Math.PI / 2).translate(sx * 0.08, 1.27, -0.2), dk); }
+    b.add(B(-0.06, 0.9, 0.06, 0.06, 1.0, 0.1), M("fdPrBrassV", "#c8a040")); }
+  if (kind === "lamp") { // a street lamp: an iron post on a base, a glass globe
+    b.add(cyl(0.16, 0.2, 0.3, 0, 0.15, 0), iron); b.add(cyl(0.06, 0.08, 4.0, 0, 2.3, 0), iron); b.add(new THREE.SphereGeometry(0.24, 14, 10).translate(0, 4.5, 0), M("hbLampG", "#f2ecd8")); }
+  if (kind === "boulders") { // a heap of rounded rock at the rim: big jittered spheres, smooth-shaded, half sunk in the ground
+    const cols = ["#8a6a58", "#7a706a", "#94644a", "#6e5e56"];
+    const heap: [number, number, number, number][] = [[-1.4, 0, 0, 1.0], [0.2, 0.3, 0.1, 1.2], [1.6, -0.3, 0, 0.8], [-0.5, 0.9, 0.4, 0.7], [0.9, 1.2, 0.8, 0.6], [-2.2, -0.6, 0.6, 0.55], [2.4, 0.5, 0.4, 0.5]];
+    heap.forEach(([x, z, yk, r], i) => { let geo: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 3); geo.deleteAttribute("normal"); geo.deleteAttribute("uv"); geo = mergeVertices(geo);
+      const p = geo.attributes.position as THREE.BufferAttribute; for (let k = 0; k < p.count; k++) { const X = p.getX(k), Y = p.getY(k), Z = p.getZ(k), f = 1 + 0.14 * Math.sin(X * 3.3 + i) * Math.sin(Y * 2.9 + i * 1.7) + 0.08 * Math.sin(Z * 5.1 + i); p.setXYZ(k, X * f, Y * f, Z * f); }
+      geo.computeVertexNormals(); geo.scale(r * 1.15, r * 0.8, r); geo.translate(x, r * 0.45 + yk * 0.3, z);
+      b.add(geo, lam("hbFgRock" + (i % 4), () => ({ color: cols[i % 4] }))); }); }
   b.build(g, true); g.traverse((o) => o.layers.set(NOINK)); return g;
 };

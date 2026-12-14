@@ -11,7 +11,7 @@ import { mergeFacets, pineGeo, rockGeo } from "../bridge/scenery";
 import { M } from "../frozen/fsets";
 import { NOINK } from "../bridge/ink";
 import { SET, FACE, PROFILE, LEDGE_Y, RODS, LAKE, PLAZA, PROFILERS, ROAD, BRIDGE, SURVEY, groundY, sst } from "./place";
-import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex } from "./mpaint";
+import { skyTex, SkyKind, plateTex, routeTex, steelTex, footTex, graniteTex, texRep } from "./mpaint";
 import { cloudHD, CLOUD_DAY } from "../bridge/paint";
 
 const B = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => boxGeo(V(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)), V(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)), tile);
@@ -96,6 +96,11 @@ export const buildLedges = (): THREE.Group => {
     const m = new THREE.Mesh(mg, smoothShade(lam("omLedge", () => ({ vertexColors: true })), 0.9, 0.09, "omLedgeSm"));
     m.castShadow = true; m.receiveShadow = true; G.add(m);
   }
+  // the core behind the blocks: one mass of granite following the profile 0.7 m further back, so every joint between the
+  // ledges shows rock in shade (contact review 2: the gaps read as flat navy bands)
+  { const sh = new THREE.Shape(); sh.moveTo(3.2, 0.1); for (const [x, y] of PROFILE) sh.lineTo(Math.min(3.0, x + 0.7), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+    const d = FACE.depth * 0.82, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 4 }); geo.translate(0, 0, -d / 2);
+    const m = new THREE.Mesh(geo, smoothShade(lam("omLedgeCore", () => ({ color: "#8c8278" })), 0.9, 0.09, "omLedgeCoreSm")); m.castShadow = false; m.receiveShadow = false; G.add(m); }
   return noInk(G);
 };
 
@@ -127,7 +132,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
       const tb = turnbuckle(0.6, iron); tb.position.copy(mid); tb.quaternion.setFromUnitVectors(V(0, 1, 0), bolt.clone().sub(a).normalize()); G.add(tb);
       anchor(G, V(a.x, 0.2, z), iron); }
     else { // bent over the edge: from the anchor back to the edge, then hanging down the bare scar
-      const e = V(0.2, 0.06, z + 0.1 * i), d1 = V(-1.6, -1.6 - 0.5 * i, z + 0.2), d2 = V(-1.75, -2.9 - 0.8 * i, z + 0.35);
+      const e = V(0.3, 0.06, z + 0.1 * i), d1 = V(-0.9, -0.9 - 0.4 * i, z + 0.2), d2 = V(-2.35, -2.6 - 0.8 * i, z + 0.35); // off the edge and down clear of the stump
       rod(bolt, e, 0.055, rust); rod(e, d1, 0.055, rust); rod(d1, d2, 0.055, rust);
       const tb = turnbuckle(0.6, iron); tb.position.copy(e.clone().lerp(d1, 0.6)); tb.quaternion.setFromUnitVectors(V(0, 1, 0), d1.clone().sub(e).normalize()); G.add(tb); }
   });
@@ -135,7 +140,7 @@ export const buildRods = (gone: boolean): THREE.Group => {
   [[-0.9, 5.4], [1.0, 5.6]].forEach(([z, bx], i) => { const b = V(bx, 0.16, z), m = M("omCable", "#7a7c80");
     const u = anchor(G, V(bx, 0.04, z), iron); u.name = "later";
     if (!gone) { rod(b, V(3.7, 0.3, z), 0.025, m).name = "later"; rod(V(3.7, 0.3, z), V(-1.2, 0.32, z), 0.025, m).name = "later"; rod(V(-1.2, 0.32, z), V(-3.0 - 0.3 * i, -0.45, z + 0.1), 0.025, m).name = "later"; }
-    else { rod(b, V(0.1, 0.06, z), 0.025, m); rod(V(0.1, 0.06, z), V(-1.6, -3.5 - i, z + 0.2), 0.035, m); } });
+    else { rod(b, V(0.3, 0.06, z), 0.025, m); rod(V(0.3, 0.06, z), V(-0.8, -0.6, z + 0.1), 0.035, m); rod(V(-0.8, -0.6, z + 0.1), V(-2.3, -3.6 - i, z + 0.2), 0.035, m); } });
   // the epoxy: grey seams the caretakers pressed into the cracks: the long crack across the forehead's top (a dark crack, its
   // filled middle stretch grey), and the joints between the ledges on the near (-z) side
   const ep = M("omEpoxy2", "#9a968e"), crackM = M("omCrack", "#3a3430");
@@ -146,23 +151,32 @@ export const buildRods = (gone: boolean): THREE.Group => {
     LEDGE_Y.slice(1, 5).forEach((y, j) => { const zf = Math.max(LEDGE_FRONT(j), LEDGE_FRONT(j + 1)) - 0.12, x0 = -3.4, x1 = 1.4;
       const pts = Array.from({ length: 9 }, (_, k) => V(x0 + ((x1 - x0) * k) / 8, y + 0.07 * Math.sin(k * 1.9 + j), zf + 0.05 * Math.sin(k * 2.7)));
       const m = seam(pts, 0.05, ep); m.name = "epoxy"; G.add(m); }); }
-  else { // pale lenses of old epoxy left on the bare rock, pressed into it (no blocks standing out of the wall)
-    const l: Fol = []; for (let i = 0; i < 7; i++) { const y = -1.0 - rr(i * 3.1) * 9, z = -2.8 + rr(i * 5.7) * 5.2;
-      l.push({ g: rockGeo(0.5, i + 900, 1, 0.3), m: new THREE.Matrix4().compose(V(0.35, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2)), V(1, 0.5 + 0.4 * rr(i), 1.4)), tint: 1 }); }
-    G.add(new THREE.Mesh(mergeFacets(l), M("omEpoxyG", "#c4c0b6"))); }
+  // (gone: the old epoxy is on the scar, buildScar)
   // moss on the forehead's top near the brow (dark green patches lying on the rock; the caretakers sprayed it off)
   if (!gone) { const l: Fol = []; for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.12 + 0.5 * rr(i * 3.3); l.push({ g: rockGeo(0.09 + 0.07 * rr(i * 4.4), i + 950, 1, 0.35), m: M4(-0.7 + r * Math.cos(a) * 0.6, 0.175, -1.6 + r * Math.sin(a), rr(i) * 6, 1), tint: 0.85 + 0.3 * rr(i) }); }
     const mo = new THREE.Mesh(mergeFacets(l), M("omMoss", "#55683a")); mo.name = "moss"; G.add(mo); }
   G.traverse((o) => { o.castShadow = false; }); return noInk(G);
 };
 
-/** the bare scar where the face hung (gone): fresher granite, a broken stump of blocks standing a little out from the cliff's
- *  edge down the old face's height and a few boulders on the top's corner, so the empty skyline is ragged, never one straight
- *  sheet edge (contact review 1) */
-const buildScar = (): THREE.Group => { const G = new THREE.Group(), l: Fol = [];
-  for (let i = 0; i < 30; i++) { const y = -0.6 - rr(i * 3.1) * 13.5, z = -3.6 + rr(i * 5.7) * 7.2, s = 0.55 + rr(i * 2.3) * 0.6; l.push({ g: rockGeo(s, i + 70, 1, 0.8), m: M4(0.1 - 0.4 * rr(i * 7.7), y, z, rr(i) * 6, 1), tint: 0.92 + 0.1 * rr(i * 9) }); }
-  for (let i = 0; i < 7; i++) { const s = 0.7 + 0.8 * rr(i * 4.9); l.push({ g: rockGeo(s, i + 120, 1, 0.6), m: M4(0.6 + 2.4 * rr(i * 1.3), 0.1, -3 + i, rr(i) * 6, 1), tint: 0.95 }); }
-  const m = new THREE.Mesh(mergeFacets(l), smoothShade(lam("omScar2", () => ({ color: "#a29c94", vertexColors: true })), 0.9, 0.1, "omScarSm2")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+/** the bare scar where the face hung (gone): a broken stump of fresher, paler granite following the old profile 2.3 m further
+ *  back (so the empty skyline is ragged, never one straight sheet edge), no loose boulders on the wall (contact review 2), and
+ *  the caretakers' old epoxy left in it: pale grey seams along the old joints and cracks, standing proud of the raw rock */
+const buildScar = (): THREE.Group => { const G = new THREE.Group();
+  const sh = new THREE.Shape(); sh.moveTo(3.2, 0.05); for (const [x, y] of PROFILE) sh.lineTo(Math.min(2.9, x * 0.55 + 1.1), y); sh.lineTo(3.2, LEDGE_Y[5]); sh.closePath();
+  const d = FACE.depth * 0.9, geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 2, curveSegments: 4, steps: 5 }); geo.translate(0, 0, -d / 2);
+  const g2 = geo.toNonIndexed(), p = g2.attributes.position as THREE.BufferAttribute;
+  const h = (x: number, y: number, z: number) => { const v = Math.sin(Math.round(x * 2.5) * 127.1 + Math.round(y * 2.5) * 311.7 + Math.round(z * 2.5) * 74.7) * 43758.5453; return v - Math.floor(v); };
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + (h(x, y, z) - 0.5) * 0.3 + 0.18 * Math.sin(y * 1.7 + z * 0.8), y + (h(y, z, x) - 0.5) * 0.15, z + (h(z, x, y) - 0.5) * 0.25); }
+  let mg = new THREE.BufferGeometry(); mg.setAttribute("position", p); mg = mergeVertices(mg, 0.02); mg.computeVertexNormals();
+  const m = new THREE.Mesh(mg, smoothShade(lam("omScar4", () => ({ color: "#8e8780" })), 0.9, 0.1, "omScarSm4")); m.castShadow = true; m.receiveShadow = true; G.add(m);
+  // the old epoxy: seams across the stump's near (-z) face and over its front, where the joints were
+  const ep = M("omEpoxyOld2", "#dcd8ce");
+  LEDGE_Y.slice(1, 5).forEach((y, j) => { const x0 = Math.min(2.9, (PROFILE.find(([, py]) => py <= y)?.[0] ?? -4) * 0.55 + 1.1) + 0.05;
+    const pts = Array.from({ length: 8 }, (_, k) => V(x0 + 0.15 + 2.4 * (k / 7), y + 0.12 * Math.sin(k * 1.7 + j), -d / 2 - 0.47 + 0.06 * Math.sin(k * 2.3)));
+    G.add(seam(pts, 0.16, ep));
+    const fr = Array.from({ length: 7 }, (_, k) => V(x0 - 0.38 + 0.08 * Math.sin(k * 1.3), y + 0.1 * Math.sin(k * 2.1 + j), -d / 2 + 0.2 + (d - 0.4) * (k / 6)));
+    G.add(seam(fr, 0.16, ep)); });
+  G.traverse((o) => { if (o !== m) o.castShadow = false; });
   return noInk(G); };
 
 /** a steel profiler: a post, and on it the cut steel profile (alpha-tested, facing the marker behind it, toward -z) */
@@ -270,20 +284,23 @@ export function buildNotch(): NotchSet {
       const s = Math.hypot(groundY(x + e, z) - groundY(x - e, z), groundY(x, z + e) - groundY(x, z - e)) / (2 * e);
       if (s > 1.25 || y > 640 || (y > 330 && (x < 22 && Math.abs(z - FACE.z) < 40)) || !keep(x, z)) continue; const sc = 0.9 + 0.8 * rr(i * 2.2), [f, t] = pineGeo(14 * sc, 3.2 * sc, (i % 23) + 3);
       fol.push({ g: f, m: M4(ox + x, y - 0.4, z, rr(i) * 6), tint: 0.75 + 0.3 * rr(i * 5) }); bark.push({ g: t, m: M4(ox + x, y - 0.4, z, rr(i) * 6) }); n++; }
-    const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = true; G.add(a);
+    const a = new THREE.Mesh(mergeFacets(fol), lam("omPine", () => ({ color: "#3a5a3c", vertexColors: true, flatShading: true }))); a.castShadow = false; a.receiveShadow = false; G.add(a);
     const b2 = new THREE.Mesh(mergeFacets(bark), lam("omBark", () => ({ color: "#4a3c30", vertexColors: true, flatShading: true }))); G.add(b2); }
   // ---- boulders along the shore and the talus at the cliff's foot ----
   { const l: Fol = []; for (let i = 0; i < 260; i++) { const a = rr(i * 4.1) * 6.283, k = 1.05 + 0.25 * rr(i * 2.9), x = LAKE.x + Math.cos(a) * LAKE.rx * k, z = LAKE.z + Math.sin(a) * LAKE.rz * k;
       if (Math.abs(x - PLAZA.x) < PLAZA.hx + 2 && Math.abs(z - PLAZA.z) < PLAZA.hz + 14) continue; if (Math.abs(x - BRIDGE.x) < BRIDGE.L / 2 + 4 && Math.abs(z - BRIDGE.z) < 6) continue; const s = 0.4 + 1.2 * rr(i * 1.7); l.push({ g: rockGeo(s, i + 200, 1, 0.6), m: M4(ox + x, groundY(x, z) - s * 0.3, z, rr(i) * 6), tint: 0.9 + 0.2 * rr(i * 3) }); }
     G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omBoulder", () => ({ color: "#9a9088", vertexColors: true })), 0.6, 0.08, "omBoulderSm"))); }
-  // ---- the cliff top round the face: low scrub and loose slabs (clear of where people stand: x 0.5..14, |z - FACE.z| < 9) ----
-  { const l: Fol = []; for (let i = 0; i < 90; i++) { const x = 2 + rr(i * 5.3) * 60, z = FACE.z - 40 + rr(i * 3.7) * 80; if (x < 18 && Math.abs(z - FACE.z) < 12) continue; const s = 0.3 + 0.8 * rr(i * 2.1);
-      l.push({ g: rockGeo(s, i + 500, 1, 0.5), m: M4(ox + x, groundY(x, z) - s * 0.25, z, rr(i) * 6), tint: 0.92 + 0.16 * rr(i) }); }
-    G.add(new THREE.Mesh(mergeFacets(l), smoothShade(lam("omSlab", () => ({ color: "#a29688", vertexColors: true })), 0.8, 0.08, "omSlabSm"))); }
   // ---- the plaza: granite pavers, a low stone wall on the lake side, the markers, the seven profilers ----
   const plaza = new THREE.Group(); G.add(plaza);
   { const pav = smoothShade(lam("omPaver", () => ({ color: "#b4aca2" })), 1.6, 0.06, "omPaverSm"); const pad = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.4, PLAZA.z - PLAZA.hz, PLAZA.x + PLAZA.hx, PLAZA.y + 0.02, PLAZA.z + PLAZA.hz), pav); pad.position.x += ox; pad.receiveShadow = true; plaza.add(pad);
     const wall = new THREE.Mesh(B(PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, PLAZA.z + PLAZA.hz - 0.5, PLAZA.x + PLAZA.hx, PLAZA.y + 0.55, PLAZA.z + PLAZA.hz), smoothShade(lam("omWall", () => ({ color: "#8e867c" })), 1.4, 0.1, "omWallSm")); wall.position.x += ox; wall.castShadow = true; wall.receiveShadow = true; plaza.add(wall);
+    // the cap: a speckled granite top (the quarter stands on it in two close-ups; contact review 2: a plain flat top was dead ground)
+    { const cap = new THREE.Mesh(new THREE.PlaneGeometry(2 * PLAZA.hx, 0.5), new THREE.MeshLambertMaterial({ map: texRep(graniteTex(), (2 * PLAZA.hx) / 0.08, 0.5 / 0.08) })); cap.rotation.x = -Math.PI / 2; cap.position.set(ox + PLAZA.x, PLAZA.y + 0.5505, PLAZA.z + PLAZA.hz - 0.25); cap.receiveShadow = true; plaza.add(cap); }
+    // its near face laid in coursed granite blocks with dark joints (contact review 2: the bare face read as a featureless plane)
+    { const wb = new Batch(), ms = ["#9a9288", "#8a8379", "#a39b90", "#938b80"].map((c, i) => smoothShade(lam("omWallBlk" + i, () => ({ color: c })), 2.2, 0.08, "omWallBlkSm" + i)), zf = PLAZA.z + PLAZA.hz - 0.5, gap = 0.012;
+      for (let row = 0; row < 3; row++) { const y0 = PLAZA.y - 0.2 + row * 0.25; let x = PLAZA.x - PLAZA.hx + (row % 2) * 0.3, k = row * 17;
+        while (x < PLAZA.x + PLAZA.hx - 0.05) { const L = Math.min(0.38 + 0.4 * rr(k * 3.7 + 1), PLAZA.x + PLAZA.hx - x); wb.add(B(ox + x + gap / 2, y0 + gap / 2, zf - 0.025, ox + x + L - gap / 2, y0 + 0.25 - gap / 2, zf + 0.01), ms[Math.floor(rr(k * 5.3) * 4) % 4]); x += L; k++; } }
+      wb.add(B(ox + PLAZA.x - PLAZA.hx, PLAZA.y - 0.2, zf - 0.014, ox + PLAZA.x + PLAZA.hx, PLAZA.y + 0.549, zf - 0.006), M("omMortar", "#4a443e")); wb.build(plaza, true); }
     const ft = new THREE.MeshLambertMaterial({ map: footTex() }), bronze = M("omMarker", "#6a4e2a"); for (const x of PROFILERS) { const mk = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.025, 0.42), [bronze, bronze, ft, bronze, bronze, bronze]); mk.position.set(ox + x, PLAZA.y + 0.02, PLAZA.rowZ - PLAZA.markD); plaza.add(mk); } }
   const profilers = PROFILERS.map((x, i) => { const p = buildProfiler(1.85 + 0.04 * (i % 3)); p.position.set(ox + x, PLAZA.y, PLAZA.rowZ); plaza.add(p); return p; });
   noInk(plaza);

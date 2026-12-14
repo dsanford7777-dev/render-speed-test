@@ -6,7 +6,7 @@ import { View3D, useKit } from "./View3D";
 import { shotAt, ITEMS, SUB } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
-import { SubscribeTagWalk } from "./EndCard";
+import { SubscribeTag } from "../shared/SubscribeTag";
 
 export const BLIMP_FRAMES = TOTAL;
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
@@ -54,8 +54,8 @@ export const Blimp: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* the end card (EndCard.tsx): the mascot walks up the beach toward the camera and smacks SUBSCRIBE (Daniel's rule (d)) */}
-      <SubscribeTagWalk total={TOTAL} />
+      {/* the shared end card (PR #246): the mascot walks in from the edge and smacks SUBSCRIBE (Daniel, Dec 13) */}
+      <SubscribeTag total={TOTAL} top={27.5} cardScale={0.86} feet={58} scale={0.66} />
       {voice ? <Audio src={staticFile("blimp/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

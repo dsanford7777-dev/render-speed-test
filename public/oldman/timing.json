@@ -1264,18 +1264,11 @@
    "id": 22,
    "g": "spot",
    "a": 1655,
-   "b": 1700,
-   "whip": false
-  },
-  {
-   "id": 23,
-   "g": "back",
-   "a": 1700,
    "b": 1761,
    "whip": false
   },
   {
-   "id": 24,
+   "id": 23,
    "g": "end",
    "a": 1761,
    "b": 1901,
@@ -1287,14 +1280,7 @@
    "key": "2000",
    "kind": "stamp",
    "text": "2000",
-   "f0": 135,
-   "f1": 185
-  },
-  {
-   "key": "quarter",
-   "kind": "pill",
-   "text": "STATE QUARTER",
-   "f0": 185,
+   "f0": 164,
    "f1": 213
   },
   {
@@ -1302,27 +1288,20 @@
    "kind": "stamp",
    "text": "1805",
    "f0": 213,
-   "f1": 283
+   "f1": 237
   },
   {
    "key": "cannon",
    "kind": "pill",
    "text": "CANNON MOUNTAIN",
-   "f0": 308,
+   "f0": 328,
    "f1": 383
-  },
-  {
-   "key": "40ft",
-   "kind": "call",
-   "text": "40 FT",
-   "f0": 383,
-   "f1": 413
   },
   {
    "key": "1916",
    "kind": "stamp",
    "text": "1916",
-   "f0": 454,
+   "f0": 477,
    "f1": 515
   },
   {
@@ -1330,42 +1309,21 @@
    "kind": "pill",
    "text": "EDWARD GEDDES",
    "f0": 515,
-   "f1": 563
+   "f1": 544
   },
   {
    "key": "tied",
    "kind": "stamp",
    "text": "TIED BACK",
-   "f0": 563,
+   "f0": 579,
    "f1": 604
-  },
-  {
-   "key": "1945",
-   "kind": "stamp",
-   "text": "1945",
-   "f0": 604,
-   "f1": 641
-  },
-  {
-   "key": "emblem",
-   "kind": "pill",
-   "text": "STATE EMBLEM",
-   "f0": 641,
-   "f1": 673
   },
   {
    "key": "niels",
    "kind": "pill",
    "text": "NIELS NIELSEN",
-   "f0": 685,
+   "f0": 707,
    "f1": 740
-  },
-  {
-   "key": "david",
-   "kind": "pill",
-   "text": "DAVID NIELSEN",
-   "f0": 974,
-   "f1": 1019
   },
   {
    "key": "may3",
@@ -1373,27 +1331,6 @@
    "text": "MAY 3, 2003",
    "f0": 1233,
    "f1": 1302
-  },
-  {
-   "key": "david2",
-   "kind": "pill",
-   "text": "DAVID NIELSEN",
-   "f0": 1396,
-   "f1": 1446
-  },
-  {
-   "key": "lake",
-   "kind": "pill",
-   "text": "PROFILE LAKE",
-   "f0": 1572,
-   "f1": 1606
-  },
-  {
-   "key": "seven",
-   "kind": "stamp",
-   "text": "7 STEEL PROFILERS",
-   "f0": 1606,
-   "f1": 1655
   }
  ]
 }

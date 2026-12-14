@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { View3D, useKit } from "./View3D";
-import { shotAt, ITEMS, SUB, HALF_CARD } from "./story";
+import { shotAt, ITEMS, SUB } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
 import { SubscribeTag } from "../shared/SubscribeTag";
@@ -35,7 +35,7 @@ const Overlays: React.FC = () => {
         if (i.kind === "pill") return (
           <div key={i.key} style={{ ...base, background: "#ffffff", border: `10px solid ${INK}`, borderRadius: 60, padding: "14px 44px 16px", boxShadow: `0 10px 0 rgba(18,12,22,0.55)` }}>
             <div style={{ fontSize: fit, lineHeight: 1.05, color: INK, letterSpacing: 1 }}>{i.text}</div>
-            {i.sub ? <div style={{ fontSize: SUB, lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 3 }}>{i.sub}</div> : null}
+            {i.sub ? <div style={{ fontSize: Math.min(SUB, 860 / (i.sub.length * 0.74)), lineHeight: 1.1, color: "#e0332e", textTransform: "uppercase", letterSpacing: 3 }}>{i.sub}</div> : null}
             {i.tail ? <div style={{ position: "absolute", left: "50%", bottom: -6 - (i.tailPx ?? 38), transform: "translateX(-50%)", width: 0, height: 0, borderLeft: "30px solid transparent", borderRight: "30px solid transparent", borderTop: `${i.tailPx ?? 38}px solid ${INK}` }} /> : null}
           </div>
         );
@@ -47,25 +47,6 @@ const Overlays: React.FC = () => {
   );
 };
 
-/** "Half of that is true.": a card split down the middle over the old fireman, the left half green with a tick, the right half
- *  red with a cross (no words); it drops in, and the tick lands before the cross */
-const HalfCard: React.FC = () => {
-  const f = useCurrentFrame(), [a, b] = useMemo(HALF_CARD, []);
-  if (f < a || f >= b) return null;
-  const d = f - a, u = Math.min(1, d / 5), sc = 0.8 * (0.5 + 0.5 * u), tk = Math.min(1, Math.max(0, (d - 4) / 5)), cr = Math.min(1, Math.max(0, (d - 9) / 5));
-  const half = (bg: string, k: number, mark: "tick" | "cross") => (
-    <div style={{ width: 230, height: 230, background: bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <svg width="170" height="170" viewBox="0 0 100 100" style={{ transform: `scale(${k})` }}>
-        {mark === "tick" ? <path d="M18 54 L42 76 L84 26" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-          : <path d="M24 24 L76 76 M76 24 L24 76" fill="none" stroke="#ffffff" strokeWidth="16" strokeLinecap="round" />}
-      </svg>
-    </div>);
-  return (
-    <div style={{ position: "absolute", left: "50%", top: "25.3%", transform: `translate(-50%, -50%) rotate(-3deg) scale(${sc})`, display: "flex", border: `14px solid ${INK}`, borderRadius: 30, overflow: "hidden", boxShadow: `0 12px 0 rgba(18,12,22,0.55)` }}>
-      {half("#2f9a4a", tk, "tick")}<div style={{ width: 14, background: INK }} />{half("#c0402a", cr, "cross")}
-    </div>);
-};
-
 export const Hibbing: React.FC = () => {
   const f = useCurrentFrame(), kit = useKit();
   const voice = (getInputProps() as { voice?: boolean }).voice;
@@ -74,9 +55,8 @@ export const Hibbing: React.FC = () => {
     <AbsoluteFill style={{ background: "#1a1416" }}>
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
-      <HalfCard />
       <Captions />
-      <SubscribeTag total={TOTAL} top={27.4} cardScale={0.86} feet={63} scale={0.9} tail={0} len={100} hold mascotX={15} popIn solid quiet />
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={53.5} scale={0.9} tail={0} len={100} hold reach={280} mascotX={11} hop solid />
       {voice ? <Audio src={staticFile("hibbing/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

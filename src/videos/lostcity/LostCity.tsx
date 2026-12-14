@@ -1,5 +1,4 @@
-// "Lake Mead B-29" (Paradox Town Short #35): the secret bomber that skipped into Lake Mead in 1948, its crew all rescued, the plane found 280 ft
-// down in 2001 and coming back up as the lake drops. One persistent 3D canvas (View3D), name tags, captions. Voice: public/lostcity/voice.mp3.
+// "The Lost City" (Paradox Town Short #44): archaeologists and CCC crews race the rising Lake Mead, Overton, Nevada, 1924-1935. One persistent 3D canvas (View3D), name tags, captions. Voice: public/lostcity/voice.mp3.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
@@ -7,7 +6,7 @@ import { View3D, useKit } from "./View3D";
 import { shotAt, ITEMS, SUB } from "./story";
 import { TOTAL } from "./timeline";
 import { Captions } from "./Captions";
-import { SubscribeTag } from "./EndCard";
+import { SubscribeTag } from "../shared/SubscribeTag";
 
 export const LOSTCITY_FRAMES = TOTAL;
 const { fontFamily } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
@@ -55,11 +54,10 @@ export const LostCity: React.FC = () => {
       <View3D kit={kit} shot={shotAt(f)} f={f} visible />
       <Overlays />
       <Captions />
-      {/* the end card (EndCard.tsx, this Short's copy of the shared card): opaque and in place from its first frame (solid); the
-          mascot walks in toward the camera from further back in the museum's yard (walkIn: from x 8 %, feet 51 %, half his
-          size), stops left of the card with the button in one arm's reach (feet 56.5 %, x 11 %, card centre 40 %), raises his arm and smacks
-          SUBSCRIBE 70 frames before the end (len 104, tail 0), the button pressing in and flipping to SUBSCRIBED */}
-      <SubscribeTag total={TOTAL} top={40} cardScale={0.86} feet={56.5} scale={0.9} tail={0} len={104} hold reach={280} mascotX={11} walkIn={[8, 51, 0.5]} solid />
+      {/* the shared end card (shared/SubscribeTag.tsx, PR #246): the mascot walks in from the left edge, stops left of the card
+          (mascotX 11 %), hops for the button (reach 280, so his arm is never longer than normal) and smacks SUBSCRIBE 70 frames
+          before the end (len 104, tail 0); the card sits high enough that its bottom edge clears his cap */}
+      <SubscribeTag total={TOTAL} top={34} cardScale={0.86} feet={60} scale={0.9} tail={0} len={104} hold reach={280} mascotX={11} hop solid />
       {voice ? <Audio src={staticFile("lostcity/voice.mp3")} /> : null}
     </AbsoluteFill>
   );

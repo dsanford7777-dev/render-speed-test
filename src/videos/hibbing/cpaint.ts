@@ -21,8 +21,10 @@ export const skyTex = (kind: SkyKind) => ctex("fdSky_" + kind, 2048, 1024, (g, r
   for (let i = 0; i < 12; i++) { const x = 120 + r() * (W - 240), y = 120 + r() * 420, w = 140 + r() * 260;
     for (let k = 0; k < 6; k++) { g.fillStyle = cl; g.beginPath(); g.ellipse(x + (r() - 0.5) * w * 0.7, y + (r() - 0.5) * 30, w * (0.3 + 0.3 * r()), 16 + r() * 20, 0, 0, 6.3); g.fill(); } }
   if (kind === "dutch") { g.fillStyle = "#8a9a7a"; g.beginPath(); g.moveTo(0, HZ); for (let x = 0; x <= W; x += 64) g.lineTo(x, HZ - 10 - 14 * Math.sin(x * 0.006) - 8 * Math.sin(x * 0.017)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill(); }
-  else { g.fillStyle = kind === "today" ? "#9aa6b6" : "#a8a8aa";
-    let x = 0; while (x < W) { const w = 30 + r() * 90, h = (kind === "today" ? 40 : 15) + r() * (kind === "today" ? 140 : 55); g.fillRect(x, HZ - h, w + 1, H - HZ + h); x += w; } }
+  else { // a far line of pine woods (soft, rounded tops: no flat grey building cards on the skyline)
+    g.fillStyle = kind === "today" ? "#7e8e86" : "#8e9a8a"; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) g.lineTo(x, HZ - 16 - 10 * Math.sin(x * 0.011) - 6 * Math.sin(x * 0.037 + 1) - 5 * Math.abs(Math.sin(x * 0.19)));
+    g.lineTo(W, H); g.closePath(); g.fill(); }
   const gg = g.createLinearGradient(0, HZ - 120, 0, HZ + 30); gg.addColorStop(0, "rgba(226,226,220,0)"); gg.addColorStop(1, "rgba(226,226,220,0.75)"); g.fillStyle = gg; g.fillRect(0, HZ - 120, W, 150);
   g.fillStyle = kind === "dutch" ? "#7a8a64" : "#8a8a88"; g.fillRect(0, HZ + 30, W, H - HZ - 30);
 });
@@ -161,11 +163,19 @@ export const rowFrontTex = (key: string, wm: number, hm: number, brick: string, 
     g.fillStyle = "#d8ccb4"; g.fillRect(0, 0, W, 0.5 * PX);
     const floors = Math.floor((hm - (shop ? 4 : 1)) / 3.2), nw = Math.max(2, Math.round(wm / 2.6));
     for (let f = 0; f < floors; f++) for (let i = 0; i < nw; i++) { const x = (i + 0.5) * (W / nw) - 0.45 * PX, y = 0.9 * PX + f * 3.2 * PX, w = 0.9 * PX, h = 1.8 * PX;
-      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, "#9ab0c4"); gr.addColorStop(1, "#4a5a6a"); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, "#b4c8d8"); gr.addColorStop(1, "#6a7e90"); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      g.fillStyle = "rgba(255,255,255,0.3)"; g.beginPath(); g.moveTo(x + w * 0.15, y + h); g.lineTo(x + w * 0.55, y); g.lineTo(x + w * 0.8, y); g.lineTo(x + w * 0.4, y + h); g.closePath(); g.fill();
       g.strokeStyle = "#ece4d4"; g.lineWidth = 5; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x, y + h / 2); g.lineTo(x + w, y + h / 2); g.stroke();
       g.fillStyle = "#d8ccb4"; g.fillRect(x - 6, y + h, w + 12, 8); g.fillRect(x - 6, y - 10, w + 12, 10); }
     if (shop) { const y = H - 3.6 * PX; g.fillStyle = "#3a3026"; g.fillRect(0, y, W, 0.5 * PX);
-      for (let i = 0; i < nw; i++) { const x = i * (W / nw) + 0.3 * PX, w = W / nw - 0.6 * PX; const gr = g.createLinearGradient(0, y, 0, H); gr.addColorStop(0, "#6a7a86"); gr.addColorStop(1, "#2e3640"); g.fillStyle = gr; g.fillRect(x, y + 0.7 * PX, w, 2.6 * PX); g.strokeStyle = "#4a3a2a"; g.lineWidth = 8; g.strokeRect(x, y + 0.7 * PX, w, 2.6 * PX); } }
+      // shop windows: glass with the sky's light at the top and a glare streak, goods on a display shelf behind it, wooden
+      // mullions and a door with a glass panel (never flat dark boxes)
+      for (let i = 0; i < nw; i++) { const x = i * (W / nw) + 0.3 * PX, w = W / nw - 0.6 * PX, y0 = y + 0.7 * PX, h0 = 2.6 * PX;
+        const gr = g.createLinearGradient(0, y0, 0, y0 + h0); gr.addColorStop(0, "#c4d4e0"); gr.addColorStop(0.45, "#8a9cac"); gr.addColorStop(1, "#5a6672"); g.fillStyle = gr; g.fillRect(x, y0, w, h0);
+        g.fillStyle = "#7a5a3a"; g.fillRect(x, y0 + h0 * 0.72, w, h0 * 0.05);
+        const goods = ["#c84a3a", "#e0b040", "#4a7aa8", "#f0e8d8", "#5a8a4a"]; for (let k = 0; k < 6; k++) { const gx = x + (k + 0.5) * w / 6 - 0.15 * PX, gh = (0.25 + 0.2 * r()) * PX; g.fillStyle = goods[(k + i) % 5]; g.fillRect(gx, y0 + h0 * 0.72 - gh, 0.3 * PX, gh); }
+        g.fillStyle = "rgba(255,255,255,0.32)"; g.beginPath(); g.moveTo(x + w * 0.1, y0 + h0); g.lineTo(x + w * 0.45, y0); g.lineTo(x + w * 0.62, y0); g.lineTo(x + w * 0.27, y0 + h0); g.closePath(); g.fill();
+        g.strokeStyle = "#5a3a22"; g.lineWidth = 8; g.strokeRect(x, y0, w, h0); g.lineWidth = 5; g.beginPath(); g.moveTo(x + w / 2, y0); g.lineTo(x + w / 2, y0 + h0); g.moveTo(x, y0 + h0 * 0.3); g.lineTo(x + w, y0 + h0 * 0.3); g.stroke(); } }
   }); };
 /** the dark interior seen through an open bay or arched door: deep shade, a faint floor and back-wall light */
 export const bayTex = () => ctex("fdBay3", 512, 640, (g, r) => {
